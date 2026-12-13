@@ -1,0 +1,282 @@
+{
+  "version": "tw-profile/2",
+  "base_sha256": "5200637a73b4fe008309b0d82a406f08795d2334b4ebd970be08908bef952d86",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {
+    "glimepiride": {
+      "ingredient": {
+        "names": {
+          "6820601200": "GLIMEPIRIDE"
+        },
+        "target": "sulfonylurea receptor",
+        "action": "結合受體，促使胰島 β 細胞 ATP 敏感型鉀通道關閉並促進胰島素釋放",
+        "active_entity": "glimepiride",
+        "label": "glimepiride",
+        "prodrug": null
+      },
+      "source": {
+        "id": "26cca05b-82f8-e191-e063-6394a90a56bd",
+        "version": "11",
+        "title": "GLIMEPIRIDE",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:26cca05b-82f8-e191-e063-6394a90a56bd",
+        "effective_on": "2024-11-13",
+        "section": "12.1, 12.3",
+        "sha256": "4a6b56cf99dee0ba69873585bcb04831dcdbdc7ee1fefea17d00aa1fe717122c",
+        "fields_sha256": {
+          "mechanism_of_action": "cdbfa95ea269fb1d3e59145cb601e0ac447aa864e6ebd52f2e7c02ad8cf6cefd",
+          "pharmacokinetics": "53be726063c641e3a7b8b480613b10660c8496461f428083c50a2fa409596bfe"
+        },
+        "observed_at": "2026-12-13T23:26:48.147086+00:00",
+        "limitation": "M1 的動物活性不能確立人體臨床作用。"
+      }
+    },
+    "ezetimibe": {
+      "ingredient": {
+        "names": {
+          "9200095600": "EZETIMIBE"
+        },
+        "target": "NPC1L1",
+        "action": "inhibition",
+        "active_entity": "ezetimibe and ezetimibe-glucuronide",
+        "label": "ezetimibe",
+        "prodrug": null
+      },
+      "source": {
+        "id": "697ae8a7-2359-455f-9c21-e266f1c31288",
+        "version": "10",
+        "title": "EZETIMIBE AND SIMVASTATIN",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:697ae8a7-2359-455f-9c21-e266f1c31288",
+        "effective_on": "2025-07-18",
+        "section": "12.1, 12.3",
+        "sha256": "ca9149cafb99e7e14ee7cd8133d9d2f705b6ae73557dfddb637e4b3bbbc566c5",
+        "fields_sha256": {
+          "mechanism_of_action": "97794f8fb8d7b9441787f89279b01703a6245f7bc2bb878ba4e955c420428740",
+          "pharmacokinetics": "02c03f73fed0ccd43b8e89733f8af9c8d89425fb88d7c9d7cb652c1a5d3df037"
+        },
+        "observed_at": "2026-12-13T23:26:49.295114+00:00",
+        "limitation": "保留活性葡萄糖醛酸結合物。此來源另含 simvastatin。"
+      }
+    },
+    "empagliflozin": {
+      "ingredient": {
+        "names": {
+          "6820401000": "Empagliflozin"
+        },
+        "target": "SGLT2",
+        "action": "inhibition",
+        "active_entity": "empagliflozin",
+        "label": "empagliflozin",
+        "prodrug": null
+      },
+      "source": {
+        "id": "74e3dfbf-03de-4d8f-b900-955d45db5ab6",
+        "version": "23",
+        "title": "EMPAGLIFLOZIN AND METFORMIN HYDROCHLORIDE",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:74e3dfbf-03de-4d8f-b900-955d45db5ab6",
+        "effective_on": "2026-08-25",
+        "section": "12.1",
+        "sha256": "902ab44e614368f033982d99bf4e7c0e48eae78f7316be6773b724e4f5b10e0d",
+        "fields_sha256": {
+          "mechanism_of_action": "d8c01c633cb611f6ee02d869892dd308fa6202edf106bcc9acde3711d4ddd8f9"
+        },
+        "observed_at": "2026-12-13T23:26:50.019132+00:00",
+        "limitation": "此來源含一般及緩釋配方，未比對台灣劑型。"
+      }
+    },
+    "pioglitazone": {
+      "ingredient": {
+        "names": {
+          "6820400910": "PIOGLITAZONE HYDROCHLORIDE"
+        },
+        "target": "PPARγ",
+        "action": "agonism",
+        "active_entity": "pioglitazone and active metabolites M-III, M-IV",
+        "label": "pioglitazone",
+        "prodrug": null
+      },
+      "source": {
+        "id": "c628bc60-920f-4d54-b41e-820aaccff112",
+        "version": "3",
+        "title": "PIOGLITAZONE HYDROCHLORIDE",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:c628bc60-920f-4d54-b41e-820aaccff112",
+        "effective_on": "2025-05-17",
+        "section": "12.1, 12.3",
+        "sha256": "b268f836963b957820ab7faf765aa00e15f8fa66540f1246815240018d010f95",
+        "fields_sha256": {
+          "mechanism_of_action": "7b1a453f413aaed12eeb47c595f01a1bf1e3633f7f733ae1014df089091f600e",
+          "pharmacokinetics": "acc9fb869a14f91c1b38797ef6c24746e8e119d6ec9344861337a6ad25616e94"
+        },
+        "observed_at": "2026-12-13T23:26:50.787151+00:00",
+        "limitation": "機制指向 pioglitazone，未比較各代謝物的效力。"
+      }
+    },
+    "vildagliptin": {
+      "ingredient": {
+        "names": {
+          "6820601900": "VILDAGLIPTIN"
+        },
+        "target": "DPP-4",
+        "action": "inhibition",
+        "active_entity": "vildagliptin",
+        "label": "vildagliptin",
+        "prodrug": null
+      },
+      "source": {
+        "id": "EU/1/07/414",
+        "version": "sha256:6d897e06d8818bc6a22f8fab8970bc5d1189a89a8f20d5e88a2537e7247206b7",
+        "title": "Galvus (vildagliptin) · EMA product information",
+        "jurisdiction": "EU",
+        "url": "https://www.ema.europa.eu/en/documents/product-information/galvus-epar-product-information_en.pdf",
+        "effective_on": null,
+        "section": "5.1",
+        "sha256": "6d897e06d8818bc6a22f8fab8970bc5d1189a89a8f20d5e88a2537e7247206b7",
+        "fields_sha256": {},
+        "observed_at": "2026-12-13T23:27:20.215885+00:00",
+        "limitation": "歐盟 Galvus 單方資料。第 10 節未列修訂日。"
+      }
+    },
+    "linagliptin": {
+      "ingredient": {
+        "names": {
+          "6820602000": "LINAGLIPTIN"
+        },
+        "target": "DPP-4",
+        "action": "inhibition",
+        "active_entity": "linagliptin",
+        "label": "linagliptin",
+        "prodrug": null
+      },
+      "source": {
+        "id": "531ccbe1-c1f4-46c9-bf98-9df46dafb23c",
+        "version": "10",
+        "title": "LINAGLIPTIN AND METFORMIN HYDROCHLORIDE",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:531ccbe1-c1f4-46c9-bf98-9df46dafb23c",
+        "effective_on": "2026-08-19",
+        "section": "12.1",
+        "sha256": "f4a68bc4c4bdebe425e37e984df3ee4bd2d9512b4260e1b5c77c0592ac742662",
+        "fields_sha256": {
+          "mechanism_of_action": "5ea34d45a02fb82acbb49426243781f5a373c663c47d0480a40bda1a435761f8"
+        },
+        "observed_at": "2026-12-13T23:26:51.335165+00:00",
+        "limitation": "此來源為含 metformin 的緩釋複方。"
+      }
+    },
+    "alogliptin": {
+      "ingredient": {
+        "names": {
+          "6820602100": "Alogliptin benzoate"
+        },
+        "target": "DPP-4",
+        "action": "inhibition",
+        "active_entity": "alogliptin and active metabolite M-I",
+        "label": "alogliptin",
+        "prodrug": null
+      },
+      "source": {
+        "id": "22c2a94d-75f7-46ad-9f5c-3e6bb0747a3c",
+        "version": "20",
+        "title": "ALOGLIPTIN AND METFORMIN HYDROCHLORIDE",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:22c2a94d-75f7-46ad-9f5c-3e6bb0747a3c",
+        "effective_on": "2026-11-30",
+        "section": "12.1, 12.3, 11",
+        "sha256": "28d42dab2f3c45948e4946c60e448e9a1446d1389bb661fd882c54f4bd1287ac",
+        "fields_sha256": {
+          "mechanism_of_action": "ce2a1c603734cc45a21d0e453317d26e2e6264fa4df17f6bd644c3f6a949dba7",
+          "pharmacokinetics": "931e00a9945a033b86ae4cd9acbb9ea54f5c8f3e94f49d5e2ac457a8fb2e7c92",
+          "description": "30905b6ddbbff181f051dbe9bb0ddaefb2be5aa9b58c22f5ce20ef4d7dc95d8b"
+        },
+        "observed_at": "2026-12-13T23:26:52.043183+00:00",
+        "limitation": "來源記載苯甲酸鹽及 M-I 活性，未推定代謝物的臨床貢獻。"
+      }
+    },
+    "repaglinide": {
+      "ingredient": {
+        "names": {
+          "6820601100": "REPAGLINIDE"
+        },
+        "target": "ATP-sensitive potassium channel",
+        "action": "關閉胰島 β 細胞 ATP 敏感型鉀通道，促進胰島素分泌",
+        "active_entity": "repaglinide",
+        "label": "repaglinide",
+        "prodrug": null
+      },
+      "source": {
+        "id": "3511b6fb-ead0-43db-ba3e-15dff208f04b",
+        "version": "1",
+        "title": "REPAGLINIDE",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:3511b6fb-ead0-43db-ba3e-15dff208f04b",
+        "effective_on": "2025-01-16",
+        "section": "12.1",
+        "sha256": "ed92b23769ff31d6dd5902471f943f3fd191590f48a9736c285df20248a90b3f",
+        "fields_sha256": {
+          "mechanism_of_action": "cf9487d8e0900729f0de67a1ebcdab2872edfa92b4da6ddba3c4f3bbf39579ec"
+        },
+        "observed_at": "2026-12-13T23:26:52.691200+00:00",
+        "limitation": "該作用依賴有功能的 β 細胞，不能據此推論臨床效果大小。"
+      }
+    },
+    "glyburide": {
+      "ingredient": {
+        "names": {
+          "6820600720": "GLYBURIDE MICRONIZED (EQ TO GLIBENCLAMIDE MICRONIZED)"
+        },
+        "target": null,
+        "action": "急性促進胰島素釋放，依賴有功能的胰島 β 細胞",
+        "active_entity": "glyburide",
+        "label": "glyburide",
+        "prodrug": null
+      },
+      "source": {
+        "id": "5e1bb26d-3543-48d5-9a08-c07f5dd5a688",
+        "version": "103",
+        "title": "GLYBURIDE",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:5e1bb26d-3543-48d5-9a08-c07f5dd5a688",
+        "effective_on": "2025-01-28",
+        "section": "Clinical Pharmacology / Actions, Description",
+        "sha256": "36927fdec7f8349560319b61d6abf5a0bf113544b595658219ee676ef6a27055",
+        "fields_sha256": {
+          "clinical_pharmacology": "6a69679900a573336abdee6e4c2491d707830fcddde5573b856e7f607fd4cba2",
+          "description": "ee60883d55d83bbe61bf8e1586b84372c4a5626170315aa268e222b18d405799"
+        },
+        "observed_at": "2026-12-13T23:26:53.256666+00:00",
+        "limitation": "此節未確立長期降血糖機制，不填分子標的或推定粒徑等效。"
+      }
+    },
+    "aspirin": {
+      "ingredient": {
+        "names": {
+          "2808691110": "ACETYLSALICYLIC ACID"
+        },
+        "target": "platelet cyclooxygenase",
+        "action": "irreversible inhibition",
+        "active_entity": "aspirin",
+        "label": "aspirin",
+        "prodrug": null
+      },
+      "source": {
+        "id": "336d06cd-6aab-a167-e063-6294a90ad16d",
+        "version": "6",
+        "title": "ASPIRIN AND EXTENDED-RELEASE DIPYRIDAMOLE",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:336d06cd-6aab-a167-e063-6294a90ad16d",
+        "effective_on": "2025-04-23",
+        "section": "12.1, 11",
+        "sha256": "6cb816d99d3d23e3cdd261e2125f33e99ffa73fcef450927ca5e59b9ae7cc3f2",
+        "fields_sha256": {
+          "mechanism_of_action": "52d9ca746e57f7334968969a596e4ac54a57978c20d40c5fb57d1ccc5ee0bd3a",
+          "description": "c367ef2920b9bf4a7386e1463e35cd9a93de96d15300ed47d79972019e59aa08"
+        },
+        "observed_at": "2026-12-13T23:27:21.447915+00:00",
+        "limitation": "來源第 11 節確認 acetylsalicylic acid 同名。僅採 aspirin 段落，不能外推 dipyridamole 複方療效。"
+      }
+    }
+  }
+}

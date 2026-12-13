@@ -1,0 +1,455 @@
+{
+  "snapshot": "dd606cd18110b6fdc92aac6af2af7a4a7062cecb5c60949a63b28c309af835d4",
+  "profile_sha256": "92372b724599b7fb481ee0a3ce2e1062a3ba8e01df3979aa49d6520d31d60ea5",
+  "ddi_snapshot": "f72e411b04b096fefae658e93e716cfb8fe4f503bec656a710118eedd0bbc038",
+  "examples": {
+    "衛部藥製字第062376號": {
+      "request": {
+        "query": "衛部藥製字第062376號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "interactor": "rifampin"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "apixaban"
+      ],
+      "source_rows": [
+        85313
+      ],
+      "label_ids": [
+        "6a6e421b-6ed3-403c-b07d-09dbbd6a487c"
+      ],
+      "document_hashes": [
+        "5e839c92e9d63209ed55e1b7e8fa0c1fe864418258693222c1e746d6adcba398"
+      ],
+      "notice_rows": [],
+      "pmids": [
+        "26749408"
+      ],
+      "comparison": null,
+      "us_context_available": true
+    },
+    "衛署藥輸字第025041號": {
+      "request": {
+        "query": "衛署藥輸字第025041號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "metformin",
+        "sitagliptin"
+      ],
+      "source_rows": [
+        54038,
+        54039
+      ],
+      "label_ids": [
+        "8c26dc1a-fba3-4266-bfaf-624b0941ef8b"
+      ],
+      "document_hashes": [
+        "586b57ca8c3094ea58e900182b3c5bd162261f56ccb56715a85cb99290eebfe7"
+      ],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": true
+    },
+    "衛署藥製字第049719號": {
+      "request": {
+        "query": "衛署藥製字第049719號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "interactor": "esomeprazole"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "clopidogrel"
+      ],
+      "source_rows": [
+        87642
+      ],
+      "label_ids": [
+        "ff58c1f3-4875-4d10-aca7-c622af163cef"
+      ],
+      "document_hashes": [
+        "ca898229747f17ce8023349b7a22cfd7394a4b644cffdffb9b71d3bd30cf8ace"
+      ],
+      "notice_rows": [
+        [
+          34,
+          86
+        ]
+      ],
+      "pmids": [
+        "21696537",
+        "22093203",
+        "26549402"
+      ],
+      "comparison": null,
+      "us_context_available": true
+    },
+    "衛署藥製字第049792號": {
+      "request": {
+        "query": "衛署藥製字第049792號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "compare_permit": "衛署藥製字第057940號",
+          "interactor": "fostamatinib"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "simvastatin"
+      ],
+      "source_rows": [
+        51293
+      ],
+      "label_ids": [
+        "4bbbb5c9-6c29-bc3b-e063-6294a90a6cce",
+        "6075a1b9-2f16-dfe3-e063-6294a90a62cf"
+      ],
+      "document_hashes": [
+        "4fa62ff9c9ebd843b45fcec2b6d867d74fa3f7ae006b7e0b73fba929ec419cc2"
+      ],
+      "notice_rows": [
+        [
+          34,
+          38
+        ]
+      ],
+      "pmids": [
+        "26748647"
+      ],
+      "comparison": {
+        "status": "research_only",
+        "components": [
+          {
+            "left": "simvastatin",
+            "right": "rosuvastatin",
+            "same_ingredient": false,
+            "target": "same",
+            "same_target_action": true,
+            "prodrug_difference": true
+          }
+        ],
+        "therapeutic_equivalence": "not_assessed"
+      },
+      "us_context_available": true
+    },
+    "衛部藥製字第062378號": {
+      "request": {
+        "query": "衛部藥製字第062378號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "compare_permit": "衛署藥製字第049719號"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "apixaban"
+      ],
+      "source_rows": [
+        85315
+      ],
+      "label_ids": [
+        "6a6e421b-6ed3-403c-b07d-09dbbd6a487c",
+        "ff58c1f3-4875-4d10-aca7-c622af163cef"
+      ],
+      "document_hashes": [
+        "30f54ef5d9d4db99d00161d0d2d7c794acf13cfa0863ddebae3fff949c08a0be"
+      ],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": {
+        "status": "research_only",
+        "components": [
+          {
+            "left": "apixaban",
+            "right": "clopidogrel",
+            "same_ingredient": false,
+            "target": "different",
+            "same_target_action": null,
+            "prodrug_difference": true
+          }
+        ],
+        "therapeutic_equivalence": "not_assessed"
+      },
+      "us_context_available": true
+    },
+    "衛署藥輸字第025326號": {
+      "request": {
+        "query": "衛署藥輸字第025326號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "aspirin",
+        "clopidogrel"
+      ],
+      "source_rows": [
+        17425,
+        17426
+      ],
+      "label_ids": [
+        "336d06cd-6aab-a167-e063-6294a90ad16d",
+        "ff58c1f3-4875-4d10-aca7-c622af163cef"
+      ],
+      "document_hashes": [
+        "01f4453f7d8241b18acaae4a6126fe670944eca97a5ff7fe80d2fa20ce4a7405"
+      ],
+      "notice_rows": [
+        [
+          106,
+          253
+        ]
+      ],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥輸字第025284號": {
+      "request": {
+        "query": "衛署藥輸字第025284號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "interactor": "clopidogrel"
+        }
+      },
+      "mapping": "incomplete",
+      "ingredients": [],
+      "source_rows": [
+        119620,
+        119621,
+        119622
+      ],
+      "label_ids": [],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第057860號": {
+      "request": {
+        "query": "衛署藥製字第057860號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "interactor": "clopidogrel"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "metformin",
+        "repaglinide"
+      ],
+      "source_rows": [
+        43439,
+        43440
+      ],
+      "label_ids": [
+        "8c26dc1a-fba3-4266-bfaf-624b0941ef8b",
+        "3511b6fb-ead0-43db-ba3e-15dff208f04b"
+      ],
+      "document_hashes": [],
+      "notice_rows": [
+        [
+          34,
+          995
+        ]
+      ],
+      "pmids": [
+        "24971633"
+      ],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥輸字第025480號": {
+      "request": {
+        "query": "衛署藥輸字第025480號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "compare_permit": "衛署藥輸字第025792號"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "metformin",
+        "vildagliptin"
+      ],
+      "source_rows": [
+        17616,
+        17617
+      ],
+      "label_ids": [
+        "8c26dc1a-fba3-4266-bfaf-624b0941ef8b",
+        "EU/1/07/414",
+        "531ccbe1-c1f4-46c9-bf98-9df46dafb23c"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": {
+        "status": "research_only",
+        "components": [
+          {
+            "left": "metformin",
+            "right": "linagliptin",
+            "same_ingredient": false,
+            "target": "unknown",
+            "same_target_action": null,
+            "prodrug_difference": null
+          },
+          {
+            "left": "metformin",
+            "right": "metformin",
+            "same_ingredient": true,
+            "target": "unknown",
+            "same_target_action": null,
+            "prodrug_difference": false
+          },
+          {
+            "left": "vildagliptin",
+            "right": "linagliptin",
+            "same_ingredient": false,
+            "target": "same",
+            "same_target_action": true,
+            "prodrug_difference": null
+          },
+          {
+            "left": "vildagliptin",
+            "right": "metformin",
+            "same_ingredient": false,
+            "target": "unknown",
+            "same_target_action": null,
+            "prodrug_difference": null
+          }
+        ],
+        "therapeutic_equivalence": "not_assessed"
+      },
+      "us_context_available": false
+    },
+    "衛署藥輸字第024876號": {
+      "request": {
+        "query": "衛署藥輸字第024876號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "glimepiride",
+        "metformin"
+      ],
+      "source_rows": [
+        126048,
+        126049
+      ],
+      "label_ids": [
+        "26cca05b-82f8-e191-e063-6394a90a56bd",
+        "8c26dc1a-fba3-4266-bfaf-624b0941ef8b"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛部藥輸字第028181號": {
+      "request": {
+        "query": "衛部藥輸字第028181號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "ezetimibe",
+        "rosuvastatin"
+      ],
+      "source_rows": [
+        30657,
+        30658
+      ],
+      "label_ids": [
+        "697ae8a7-2359-455f-9c21-e266f1c31288",
+        "6075a1b9-2f16-dfe3-e063-6294a90a62cf"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥輸字第009714號": {
+      "request": {
+        "query": "衛署藥輸字第009714號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "digoxin"
+      ],
+      "source_rows": [
+        35948
+      ],
+      "label_ids": [
+        "20347bf0-6858-4d38-b1f6-8ec210d2bb1a"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第043330號": {
+      "request": {
+        "query": "衛署藥製字第043330號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "unknown",
+      "ingredients": [],
+      "source_rows": [
+        93857
+      ],
+      "label_ids": [],
+      "document_hashes": [
+        "034a4677ddde385ef698fc42b96caddce2a96ccbf66b655341af18dece0be4a2"
+      ],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    }
+  }
+}

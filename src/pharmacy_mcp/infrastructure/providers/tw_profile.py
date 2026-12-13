@@ -3,6 +3,7 @@
 import asyncio
 import hashlib
 import sqlite3
+from functools import lru_cache
 from importlib.resources import files
 from pathlib import Path
 from typing import Any
@@ -14,10 +15,28 @@ from pharmacy_mcp.domain.models.response import (
     ResponseStatus,
     SourceReference,
 )
-from pharmacy_mcp.domain.models.tw_profile import ProfileFilters, Profiles
+from pharmacy_mcp.domain.models.tw_profile import (
+    MechanismBatch,
+    ProfileFilters,
+    Profiles,
+)
 from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descriptor
 from pharmacy_mcp.infrastructure.providers.ddi import load_graph
 from pharmacy_mcp.infrastructure.storage.tw_graph import profile_inputs
+
+
+@lru_cache(maxsize=1)
+def load_profiles() -> tuple[Profiles, str]:
+    """Pin the immutable baseline and the separately versioned mechanism addendum."""
+    data = files("pharmacy_mcp").joinpath("data")
+    base = data.joinpath("tw_profiles.json").read_bytes()
+    raw = data.joinpath("tw_profile_mechanisms_20261213.json").read_bytes()
+    batch = MechanismBatch.model_validate_json(raw)
+    book = Profiles.model_validate_json(base).extend(
+        batch, hashlib.sha256(base).hexdigest()
+    )
+    book.check_sources(load_graph().reports["labels"])
+    return book, hashlib.sha256(base + raw).hexdigest()
 
 
 class TaiwanProfileProvider:
@@ -51,20 +70,18 @@ class TaiwanProfileProvider:
         if filters.compare_permit:
             permits.append(filters.compare_permit)
         info, records = profile_inputs(self.path, permits)
-        raw = files("pharmacy_mcp").joinpath("data/tw_profiles.json").read_bytes()
-        profiles = Profiles.model_validate_json(raw)
+        profiles, profile_hash = load_profiles()
         graph = load_graph()
-        profiles.check_sources(graph.reports["labels"])
         data = build_profile(records, profiles, graph, filters, request.limit)
         data.update(
             snapshot=info["snapshot"],
             indexed_at=info["indexed_at"],
             mapping_source=profiles.mapping_source,
-            profile_sha256=hashlib.sha256(raw).hexdigest(),
+            profile_sha256=profile_hash,
             profile_observed=profiles.observed,
         )
         warnings = [
-            "僅供研究。美國仿單適用其版本、組成及途徑，不能代替台灣標示。台灣途徑候選尚未覆核，不能推定可換藥、調整劑量或判定安全。",
+            "僅供研究。美國與歐盟成分機制資料不代表整份產品標示，須核對版本、組成及途徑，不能代替台灣標示。台灣途徑候選尚未覆核，不能推定可換藥、調整劑量或判定安全。",
             "未獨立覆核。回收批號、供應公告與註銷不同，不能由單一事件認定停產。",
         ]
         sources: dict[tuple[str, str], SourceReference] = {}
@@ -88,7 +105,11 @@ class TaiwanProfileProvider:
 
         def labels(values: dict[str, Any]) -> None:
             for label in values.values():
-                cite("US label · " + label["title"], label["url"], label["version"])
+                cite(
+                    label["jurisdiction"] + " label · " + label["title"],
+                    label["url"],
+                    label["version"],
+                )
 
         labels(data["labels"])
         for lookup in data["ddi"]:

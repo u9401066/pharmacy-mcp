@@ -24,11 +24,11 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [1.0.0a2 發布準備](docs/release-alpha2.md)提供移轉步驟、離線案例、資料授權範圍和回滾方式。
 
-[台灣藥證藥理查詢](docs/agent-plugin.md#tw-profile)以 `tw-profile` 精確比對成分碼與名稱，可比較標的、前驅藥、併用研究與異動。需本機 tw-graph/2 快照。美國仿單參考資料有版本及地區限制。
+[台灣藥證藥理查詢](docs/agent-plugin.md#tw-profile)以 `tw-profile` 精確比對成分碼與名稱，可比較標的、前驅藥、併用研究與異動。需本機 tw-graph/2 快照。美國與歐盟機制來源保留版本及地區限制。
 
 [交互作用機制圖譜](docs/architecture/ddi-evidence.md)支援配對、機制、PMID、未解差異與藥物比較。418 條角色關係、112 組配對，其中 105 組連到原始研究。原先 8 個待補終點與 6 組未解差異均已再查，仍需追蹤。藥理比較限研究用途，尚未獨立覆核。見[兩條長期主線](ROADMAP.md)。
 
-[逐張成分缺口](docs/architecture/audits/tw-profile-gaps-r4.json)列出 39 張複方的 10 種未收錄成分碼。完整映射維持 237/276 張，未完整者停止機制推論。
+[固定 276 張藥證](docs/architecture/audits/tw-profile-gaps-r4-v2.json)的完整成分映射由 237 張增至 276 張。[擴大詞表後](docs/architecture/audits/tw-profile-expanded-r4-v2.json)共 372 張候選，357 張完整、15 張停止。這只計算 TFDA 所列成分的映射，不代表全台覆蓋、臨床覆核或交互作用證據充分。
 
 [台灣結構化查詢](docs/agent-plugin.md)可用 `tw-facts` 依藥證、成分碼、ATC 或概念查未覆核候選。[資料完整性報告](docs/architecture/audits/tw-20261213-r4.json)分開統計仿單連結、藥證欄位對照及實際抽取。
 

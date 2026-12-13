@@ -8,6 +8,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Added an immutable ten-ingredient addendum and US/EU source fingerprints.
+  The fixed cohort moved from 237 to 276 complete mappings. An expanded
+  372-permit cohort retains 15 gaps.
+
 - Added per-component mapping reasons and a TFDA 43 reconciliation report for
   the fixed 276-permit cohort. No new pharmacological claims were inferred.
 
@@ -51,6 +55,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
   preserving exact identifiers, literal substring filters and pagination.
 
 ### Migration
+- Read `tw-profile/2` mechanism sections per ingredient. Both `prodrug` and
+  `prodrug_difference` can be null. An ingredient citation alone cannot
+  establish a product-level label match.
+
 - Remove `context.patient_id` from tool calls. Bind each subject at the trusted
   host. Use `PHARMACY_MCP_FHIR_TW_CORE_ONLY=true` for projected searches on
   shared gateways. FHIR responses are limited to 2 MiB and ignore proxy

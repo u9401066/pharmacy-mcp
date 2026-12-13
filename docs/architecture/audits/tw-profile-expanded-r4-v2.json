@@ -1,0 +1,305 @@
+{
+  "snapshot": "dd606cd18110b6fdc92aac6af2af7a4a7062cecb5c60949a63b28c309af835d4",
+  "indexed_at": "2026-12-13T15:44:51.423475+00:00",
+  "source": {
+    "id": 43,
+    "url": "https://data.gov.tw/dataset/9121",
+    "sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+    "rows": 126071,
+    "unmatched_at_import": 0,
+    "empty_marker": false
+  },
+  "cohort_codes": [
+    "2012600210",
+    "2012600220",
+    "2012600222",
+    "2012600230",
+    "2404100900",
+    "2406002900",
+    "2406003210",
+    "2808691110",
+    "6820400700",
+    "6820400710",
+    "6820400910",
+    "6820401000",
+    "6820600720",
+    "6820601100",
+    "6820601200",
+    "6820601900",
+    "6820602000",
+    "6820602100",
+    "9200088200",
+    "9200088510",
+    "9200088530",
+    "9200094000",
+    "9200095600",
+    "A10BH01042",
+    "A10BH01061"
+  ],
+  "listed": 22281,
+  "permits": 372,
+  "cohort_sha256": "4b97fbda6a791b0a288aafb70ea61ab505b7e042f55754c3eeb9ffdd6ad55e99",
+  "mapping": {
+    "mapped": 357,
+    "incomplete": 15
+  },
+  "unresolved_rows_by_code": {
+    "2808000100": 1,
+    "2820000400": 1,
+    "2406003310": 1,
+    "2406003150": 7,
+    "2406003320": 3,
+    "2406003110": 2,
+    "C10AX15000": 1
+  },
+  "gaps": [
+    {
+      "permit": "衛署藥輸字第025284號",
+      "rows": [
+        119620,
+        119621,
+        119622
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 119620,
+          "code": "2808000100",
+          "name": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+          "reason": "uncurated_code"
+        },
+        {
+          "row": 119622,
+          "code": "2820000400",
+          "name": "CAFFEINE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第061165號",
+      "rows": [
+        65376,
+        65377
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 65376,
+          "code": "2406003310",
+          "name": "PITAVASTATIN CALCIUM",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第062052號",
+      "rows": [
+        85227,
+        85228
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 85227,
+          "code": "2406003150",
+          "name": "ATORVASTATIN CALCIUM TRIHYDRATE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第062053號",
+      "rows": [
+        85229,
+        85230
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 85229,
+          "code": "2406003150",
+          "name": "ATORVASTATIN CALCIUM TRIHYDRATE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第062066號",
+      "rows": [
+        85239,
+        85240
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 85239,
+          "code": "2406003320",
+          "name": "Pitavastatin Calcium Hydrate",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第062139號",
+      "rows": [
+        85288,
+        85289
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 85288,
+          "code": "2406003150",
+          "name": "ATORVASTATIN CALCIUM TRIHYDRATE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第062140號",
+      "rows": [
+        85290,
+        85291
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 85290,
+          "code": "2406003150",
+          "name": "ATORVASTATIN CALCIUM TRIHYDRATE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第062384號",
+      "rows": [
+        85318,
+        85319
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 85319,
+          "code": "2406003150",
+          "name": "ATORVASTATIN CALCIUM TRIHYDRATE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第062385號",
+      "rows": [
+        85320,
+        85321
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 85321,
+          "code": "2406003150",
+          "name": "ATORVASTATIN CALCIUM TRIHYDRATE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第026643號",
+      "rows": [
+        10956,
+        10957
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 10957,
+          "code": "2406003110",
+          "name": "ATORVASTATIN CALCIUM",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第027283號",
+      "rows": [
+        5461,
+        5462
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 5462,
+          "code": "2406003110",
+          "name": "ATORVASTATIN CALCIUM",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第028884號",
+      "rows": [
+        55007,
+        55008
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 55007,
+          "code": "2406003320",
+          "name": "Pitavastatin Calcium Hydrate",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第028885號",
+      "rows": [
+        55009,
+        55010
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 55009,
+          "code": "2406003320",
+          "name": "Pitavastatin Calcium Hydrate",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第029062號",
+      "rows": [
+        55168,
+        55169
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 55168,
+          "code": "C10AX15000",
+          "name": "Bempedoic Acid",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第029240號",
+      "rows": [
+        19553,
+        19554
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 19553,
+          "code": "2406003150",
+          "name": "ATORVASTATIN CALCIUM TRIHYDRATE",
+          "reason": "uncurated_code"
+        }
+      ]
+    }
+  ],
+  "profile_sha256": "92372b724599b7fb481ee0a3ce2e1062a3ba8e01df3979aa49d6520d31d60ea5"
+}

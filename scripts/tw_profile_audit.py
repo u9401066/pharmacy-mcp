@@ -5,11 +5,9 @@ import hashlib
 import json
 from collections import Counter
 from contextlib import closing
-from importlib.resources import files
 from pathlib import Path
 
-from pharmacy_mcp.domain.models.tw_profile import Profiles
-from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 from pharmacy_mcp.infrastructure.storage.tw_graph import _edges, connect, metadata
 
 
@@ -81,12 +79,10 @@ def main():
     parser.add_argument("after", type=Path)
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    book = Profiles.model_validate_json(
-        files("pharmacy_mcp").joinpath("data/tw_profiles.json").read_bytes()
-    )
-    book.check_sources(load_graph().reports["labels"])
+    book, profile_hash = load_profiles()
     with closing(connect(args.before)) as old, closing(connect(args.after)) as new:
         result = compare(old, new)
+        result["profile_sha256"] = profile_hash
         result["listed_with_curated_code"] = mapping_summary(new, book)
     with args.output.open("x", encoding="utf8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)

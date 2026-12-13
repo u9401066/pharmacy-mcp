@@ -14,7 +14,12 @@ CASES = [
     ("衛署藥製字第049719號", "mapped", None, "esomeprazole"),
     ("衛署藥製字第049792號", "mapped", "衛署藥製字第057940號", "fostamatinib"),
     ("衛部藥製字第062378號", "mapped", "衛署藥製字第049719號", None),
-    ("衛署藥輸字第025326號", "incomplete", None, None),
+    ("衛署藥輸字第025326號", "mapped", None, None),
+    ("衛署藥輸字第025284號", "incomplete", None, "clopidogrel"),
+    ("衛署藥製字第057860號", "mapped", None, "clopidogrel"),
+    ("衛署藥輸字第025480號", "mapped", "衛署藥輸字第025792號", None),
+    ("衛署藥輸字第024876號", "mapped", None, None),
+    ("衛部藥輸字第028181號", "mapped", None, None),
     ("衛署藥輸字第009714號", "mapped", None, None),
     ("衛署藥製字第043330號", "unknown", None, None),
 ]

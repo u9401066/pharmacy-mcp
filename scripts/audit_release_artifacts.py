@@ -46,6 +46,7 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/formulas/trusted_pk_ddi.json",
     "pharmacy_mcp/data/formulary.json",
     "pharmacy_mcp/data/tw_profiles.json",
+    "pharmacy_mcp/data/tw_profile_mechanisms_20261213.json",
     "pharmacy_mcp/data/ddi_evidence.json",
     "pharmacy_mcp/data/ddi_roles.json",
     "pharmacy_mcp/data/ddi_comparisons.json",

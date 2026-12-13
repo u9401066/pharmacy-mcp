@@ -220,3 +220,99 @@ def test_reconcile_rejects_wrong_tfda_source_and_preserves_gaps(profiles):
         assert report["gaps"][0]["unresolved"][0]["code"] == "0000"
         with pytest.raises(ValueError, match="does not match"):
             reconcile(db, path.parent / "tfda-41.csv", book, {"2012600220"})
+
+
+def test_mechanism_batch_preserves_baseline_and_rejects_drift():
+    import hashlib
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+
+    root = Path(__file__).parents[1] / "src/pharmacy_mcp/data"
+    base = (root / "tw_profiles.json").read_bytes()
+    batch = MechanismBatch.model_validate_json(
+        (root / "tw_profile_mechanisms_20261213.json").read_bytes()
+    )
+    original = Profiles.model_validate_json(base)
+    digest = hashlib.sha256(base).hexdigest()
+    current = original.extend(batch, digest)
+    assert original.version == "tw-profile/1" and current.version == "tw-profile/2"
+    assert len(original.ingredients) == 7 and len(current.ingredients) == 17
+    assert current.ingredients["glyburide"].target is None
+    with pytest.raises(ValueError, match="Mismatched"):
+        original.extend(batch, "f" * 64)
+    batch.entries["aspirin"].ingredient.names = {"2012600220": "ACETYLSALICYLIC ACID"}
+    with pytest.raises(ValueError, match="Conflicting"):
+        original.extend(batch, digest)
+
+
+def test_mechanism_only_does_not_transfer_combination_labels():
+    from pharmacy_mcp.application.tw_profile import build_profile
+    from pharmacy_mcp.domain.models.tw_profile import ProfileFilters
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles()
+
+    def product(permit, *ingredients):
+        edges = [{"source": 37, "row": 1, "attributes": {"劑型": "膜衣錠"}}]
+        for idx, name in enumerate(ingredients, 2):
+            code, spelling = next(iter(book.ingredients[name].names.items()))
+            edges.append(
+                {
+                    "source": 43,
+                    "row": idx,
+                    "attributes": {"成分代碼": code, "成分名稱": spelling},
+                }
+            )
+        return {
+            "permit": permit,
+            "edges": edges,
+            "facts": [],
+            "edges_truncated": False,
+            "facts_truncated": False,
+        }
+
+    raw = [
+        product("R", "metformin", "repaglinide"),
+        product("V", "metformin", "vildagliptin"),
+    ]
+    result = build_profile(
+        raw, book, load_graph(), ProfileFilters(interactor="clopidogrel"), 10
+    )
+    assert result["labels"]["vildagliptin"]["jurisdiction"] == "EU"
+    assert result["labels"]["vildagliptin"]["effective_on"] is None
+    assert result["products"][1]["mechanisms"]["vildagliptin"]["section"] == "5.1"
+    assert not any(p["us_references"] for p in result["products"])
+    assert any(
+        "24971633" in d["result"]["research"]
+        for d in result["ddi"]
+        if d["query"] == "repaglinide"
+    )
+    assert all(
+        c["prodrug_difference"] is None
+        for c in result["comparison"]["components"]
+        if c["left"] == "repaglinide"
+    )
+    raw[0]["edges"][-1]["attributes"]["成分名稱"] = "different"
+    assert book.resolve(raw[0])["mechanisms"] == {}
+
+
+def test_label_verification_rejects_changed_content():
+    import runpy
+
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    verify = runpy.run_path(
+        str(Path(__file__).parents[1] / "scripts/tw_profile_verify.py")
+    )["verify"]
+    book, _ = load_profiles()
+    with pytest.raises(ValueError, match="document changed"):
+        verify(book.mechanism_sources["vildagliptin"], b"unverified")
+    src = book.mechanism_sources["repaglinide"]
+    payload = {
+        "id": src.id,
+        "version": src.version,
+        "effective_time": "20250116",
+        "mechanism_of_action": ["changed"],
+    }
+    with pytest.raises(ValueError, match="Changed source field"):
+        verify(src, json.dumps({"results": [payload]}).encode())

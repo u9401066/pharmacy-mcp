@@ -136,7 +136,7 @@ Graphviz 只用於渲染。圖會合併相同顯示內容並節錄長文字，�
 
 `products` 保留 TFDA 43 成分碼、原名稱、鹽型與處方標示。代碼須完全一致，名稱僅正規化 Unicode、大小寫、空白。組合缺項、重複成分、超過四個成分或證據列截斷即停止該產品的機制對照。若原來源未列出全部成分，本庫無法獨立發現。不同商品的一致標的只提供研究方向。`tw_route_candidate` 只讀本機明載的單筆肯定候選。缺漏、多筆或不確定時為空。來源章節可在 `taiwan_candidates` 核對。台灣仿單未明示版本生效日時保留 null。
 
-`mechanisms` 的 label 對應 `labels` 的美國仿單 ID、版本、生效日和網址。其第 12.1 節用於標的及作用。僅當組成符合、單一相容劑型且無已知途徑衝突時，另提供 `us_references` 的適應症節錄、腎肝功能及兒童族群摘要。未知台灣途徑時仍可讀取美國資料，但不得推論台灣核准途徑。來源欄位指紋取 openFDA 回傳陣列以 Python json.dumps 且 ensure_ascii=False 序列化後的 UTF-8 SHA-256。台美標示不可互換。獨立研究關聯由 `ddi` 逐成分傳回，若截斷，用該筆 query、context 和 next_cursor 改查 `ddi-evidence`。
+`tw-profile/2` 的 `mechanisms[成分名稱].label`對應 `labels` 中的仿單識別碼、管轄區、版本和網址。以各成分的 `section` 定位原始章節。未核實前驅藥狀態時，`prodrug` 及依此比較的 `prodrug_difference` 為 null。僅當組成符合、單一相容劑型且無已知途徑衝突時，另提供 `us_references` 的適應症節錄、腎肝功能及兒童族群摘要。未知台灣途徑時仍可讀取美國資料，但不得推論台灣核准途徑。新增的機制欄位指紋取 openFDA 原陣列以 Python `json.dumps(values, ensure_ascii=False, separators=(",", ":"))` 序列化後的 UTF-8 SHA-256。舊基線使用預設分隔符。台美標示不可互換。獨立研究關聯由 `ddi` 逐成分傳回，若截斷，用該筆 query、context 和 next_cursor 改查 `ddi-evidence`。
 
 | 重播字號 | 觀察與停止條件 |
 |---|---|
@@ -145,7 +145,10 @@ Graphviz 只用於渲染。圖會合併相同顯示內容並節錄長文字，�
 | 衛署藥製字第049719號 | Clopidogrel 由活性代謝物作用於 P2Y12。加 esomeprazole 可見研究差異。2012 年回收限公告批號，不能推定已停產 |
 | 衛署藥製字第049792號、衛署藥製字第057940號 | 兩者抑制 HMG-CoA reductase，但活化方式有別。合併 fostamatinib 的研究分別測 simvastatin acid 與 rosuvastatin。兒童 HeFH 年齡條件按仿單分列，不推定替代 |
 | 衛部藥製字第062378號、衛署藥製字第049719號 | 抗凝與抗血小板作用標的相異。此比較不回答兩藥可否併用 |
-| 衛署藥輸字第025326號 | 複方部分成分未映射，即使有解除短缺公告仍停止藥理比較 |
+| 衛署藥輸字第025326號 | 基線因 aspirin 缺項停止。新版可辨認 aspirin 與 clopidogrel，仍不能將其他複方的臨床結果套用到這張藥證 |
+| 衛署藥輸字第025284號 | 三成分中缺 acetaminophen 與 caffeine 的藥理對照，停止整體機制和 DDI 查詢 |
+| 衛署藥製字第057860號 | 併用 clopidogrel 時，PMID 24971633 對應 repaglinide，不可套給 metformin |
+| 衛署藥輸字第025480號與第025792號 | 依 EMA 第 5.1 節及美國第 12.1 節比較 vildagliptin 與 linagliptin 的 DPP-4 作用，不推定可互換 |
 | 衛署藥輸字第009714號 | Digoxin 注射劑不套用美國口服錠劑之產品條件 |
 | 衛署藥製字第043330號 | 有本機仿單候選，成分對照仍未知 |
 
@@ -156,11 +159,11 @@ uv run --locked python scripts/tw_profile_audit.py .cache/tw/r2.db .cache/tw/r4.
 uv run --locked python scripts/tw_profile_replay.py .cache/tw/r4.db .cache/tw/profile-replay.json
 ```
 
-見[固定分母差異](architecture/audits/tw-profile-20261213.json)、[來源案例](architecture/audits/tw-profile-cases-20261213.json)及 [r4 清冊](architecture/audits/tw-20261213-r4.json)。同批 22,281 張未註銷藥證中，18,981 張有仿單連結，仿單候選由 1 張 6 筆增加至 11 張 23 筆。候選含 15 筆適應症、4 筆交互作用與 4 筆給藥途徑。獨立覆核為零。私有 HTML、候選與快照不隨套件發行，重播缺文件時無法重現其候選。15 組成分碼與名稱對應 7 個成分。含這些碼的 276 張藥證中，237 張能對上來源所列全部成分，39 張只對上部分成分。分母限此快照與詞表。
+見[固定分母差異](architecture/audits/tw-profile-20261213.json)、[來源案例](architecture/audits/tw-profile-cases-20261213.json)及 [r4 清冊](architecture/audits/tw-20261213-r4.json)。同批 22,281 張未註銷藥證中，18,981 張有仿單連結，仿單候選由 1 張 6 筆增加至 11 張 23 筆。候選含 15 筆適應症、4 筆交互作用與 4 筆給藥途徑。獨立覆核為零。私有 HTML、候選與快照不隨套件發行，重播缺文件時無法重現其候選。第一版 15 組成分碼與名稱對應 7 個成分。含這些碼的 276 張藥證中，237 張能對上來源所列全部成分，39 張只對上部分成分。分母限此快照與詞表。
 
 ### 定位不完整的成分
 
-依[逐張缺口清單](architecture/audits/tw-profile-gaps-r4.json)核對 r4 快照。先比對 TFDA 43 原檔 SHA-256，再逐列核對固定群組 276 張的成分欄、來源列號和藥證。237 張完整，39 張各有一個未收錄的成分碼，共 10 種。完整率仍為 237/276（85.87%）。不能把找到原始成分列當成已查證作用標的。
+依[逐張缺口清單](architecture/audits/tw-profile-gaps-r4.json)核對 r4 快照。先比對 TFDA 43 原檔 SHA-256，再逐列核對固定群組 276 張的成分欄、來源列號和藥證。237 張完整，39 張各有一個未收錄的成分碼，共 10 種。基線完整率為 237/276（85.87%）。不能把找到原始成分列當成已查證作用標的。
 
 `tw-profile` 的 `components[].mapping_status` 分為 `matched`、`missing_identifier`、`uncurated_code`、`name_mismatch`。先讀產品層的 `mapping`。即使個別成分已辨識，整體映射不完整、含混或截斷時，停止產品機制與 DDI 推論。
 
@@ -170,4 +173,15 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r4.db .cache/tw/pr
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/tw/gaps-recheck.json --baseline docs/architecture/audits/tw-profile-gaps-r4.json
 ```
 
-下一批優先核對 glimepiride（8 張）、ezetimibe（7 張）、empagliflozin（6 張）各自的活性實體、標的及仿單版本。缺直接證據時保留未解。TFDA 成分表本身不能支持臨床推論。
+### 第二版成分映射與來源回查
+
+新版新增 10 組碼名對照，累計 25 組對應 17 種成分。9 份美國 openFDA 標示和 1 份歐盟 EMA 仿單只支持個別成分機制，未將複方的適應症、劑型、族群或療效一併轉移。glyburide 的來源描述急性作用，但長期機制仍不清楚。EMA Galvus 第 10 節未列修訂日，版本用文件指紋識別。全批待獨立覆核。
+
+| r4 未註銷藥證範圍 | 完整映射 | 未完整 | 來源 |
+|---|---:|---:|---|
+| 固定原 15 組碼名選出的 276 張 | 237 → 276 | 39 → 0 | [同分母前後差異](architecture/audits/tw-profile-gaps-r4-v2.json) |
+| 新 25 組碼名選出的 372 張 | 357 | 15 | [擴大群組及逐張缺口](architecture/audits/tw-profile-expanded-r4-v2.json) |
+
+上述比率只描述已列成分與詞表的對應情形。其餘未進入候選的藥證不在分母。未新增台灣仿單候選或原始研究。[13 組重播](architecture/audits/tw-profile-cases-r4-v2.json)保留新版來源識別與限制。重播舊行為請使用提交 `89fac5d`。
+
+[機制來源清冊](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_profile_mechanisms_20261213.json)包含來源連結及觀測時間。將取得的 openFDA 單筆回應以成分名存為 JSON，Galvus 文件存為 `vildagliptin.pdf`，均留在 repo 外或受忽略的本機目錄。暫存增量或來源核對腳本後使用 `PHARMACY_VERIFY_LABEL_DIR=.cache/label-mechanisms git hook run pre-commit`。FDA 重查時回應層的時間或排序可能不同，腳本核對 ID、版本、生效日和所用欄位指紋。EMA 核對完整 PDF。若變更則另建版本，不覆寫原紀錄。

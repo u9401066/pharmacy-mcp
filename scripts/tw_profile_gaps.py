@@ -6,11 +6,9 @@ import hashlib
 import json
 from collections import Counter, defaultdict
 from contextlib import closing
-from importlib.resources import files
 from pathlib import Path
 
-from pharmacy_mcp.domain.models.tw_profile import Profiles
-from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 from pharmacy_mcp.infrastructure.storage.tw_graph import (
     PERMIT,
     SOURCES,
@@ -106,9 +104,7 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--baseline", type=Path)
     args = parser.parse_args()
-    data = files("pharmacy_mcp").joinpath("data/tw_profiles.json").read_bytes()
-    book = Profiles.model_validate_json(data)
-    book.check_sources(load_graph().reports["labels"])
+    book, profile_hash = load_profiles()
     old = json.loads(args.baseline.read_bytes()) if args.baseline else None
     codes = (
         set(old["cohort_codes"])
@@ -117,7 +113,7 @@ def main():
     )
     with closing(connect(args.snapshot)) as db:
         report = reconcile(db, args.tfda43, book, codes)
-    report["profile_sha256"] = hashlib.sha256(data).hexdigest()
+    report["profile_sha256"] = profile_hash
     if old:
         if old["cohort_sha256"] != report["cohort_sha256"]:
             raise ValueError(

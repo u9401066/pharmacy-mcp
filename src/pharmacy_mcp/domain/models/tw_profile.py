@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from typing import Any, Literal
+from datetime import date
+from typing import Annotated, Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from pharmacy_mcp.domain.models.tw_graph import normalize
 
@@ -25,7 +26,7 @@ class Ingredient(Strict):
     target: str | None
     action: str
     active_entity: str
-    prodrug: bool
+    prodrug: bool | None
     label: str
 
 
@@ -42,16 +43,101 @@ class Reference(Strict):
     pediatric: str
 
 
+Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
+
+
+class MechanismSource(Strict):
+    """An ingredient-specific observation, never a matching product label."""
+
+    id: str = Field(min_length=1)
+    title: str = Field(min_length=1)
+    version: str = Field(min_length=1)
+    jurisdiction: Literal["US", "EU"]
+    url: str
+    section: str = Field(min_length=1)
+    effective_on: date | None
+    observed_at: AwareDatetime
+    sha256: Digest
+    fields_sha256: dict[str, Digest]
+    limitation: str = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def validate_locator(self) -> MechanismSource:
+        if self.jurisdiction == "US":
+            if (
+                self.url != "https://api.fda.gov/drug/label.json?search=id:" + self.id
+                or not {"mechanism_of_action", "clinical_pharmacology"}.intersection(
+                    self.fields_sha256
+                )
+            ):
+                raise ValueError("Missing FDA mechanism locator")
+        elif (
+            not self.url.startswith(
+                "https://www.ema.europa.eu/en/documents/product-information/"
+            )
+            or self.version != "sha256:" + self.sha256
+        ):
+            raise ValueError("Missing EMA document fingerprint")
+        return self
+
+
+class MechanismEntry(Strict):
+    ingredient: Ingredient
+    source: MechanismSource
+
+
+class MechanismBatch(Strict):
+    version: Literal["tw-profile/2"]
+    base_sha256: Digest
+    tfda43_sha256: Digest
+    entries: dict[str, MechanismEntry] = Field(min_length=1)
+
+
 class Profiles(Strict):
-    version: Literal["tw-profile/1"]
+    version: Literal["tw-profile/1", "tw-profile/2"]
     observed: str
     mapping_source: Record
     ingredients: dict[str, Ingredient]
     references: dict[str, Reference]
+    mechanism_sources: dict[str, MechanismSource] = Field(default_factory=dict)
+
+    def extend(self, batch: MechanismBatch, base_sha256: str) -> Profiles:
+        if (
+            batch.base_sha256 != base_sha256
+            or batch.tfda43_sha256 != self.mapping_source["sha256"]
+        ):
+            raise ValueError("Mismatched profile or TFDA source")
+        result = self.model_copy(deep=True)
+        codes = {code for item in result.ingredients.values() for code in item.names}
+        for name, entry in batch.entries.items():
+            item = entry.ingredient
+            if (
+                name in result.ingredients
+                or name in result.references
+                or item.label != name
+                or codes.intersection(item.names)
+                or not all(item.names)
+                or not all(item.names.values())
+            ):
+                raise ValueError("Conflicting mechanism crosswalk")
+            codes.update(item.names)
+            result.ingredients[name] = item
+            result.mechanism_sources[name] = entry.source
+        result.version = batch.version
+        return result
 
     def check_sources(self, labels: Record) -> None:
         seen: set[str] = set()
         for drug, item in self.ingredients.items():
+            if item.label in self.mechanism_sources:
+                if (
+                    drug != item.label
+                    or item.label in labels
+                    or seen.intersection(item.names)
+                ):
+                    raise ValueError("Unverified mechanism mapping")
+                seen.update(item.names)
+                continue
             ref = self.references[item.label]
             if drug not in ref.composition or seen.intersection(item.names):
                 raise ValueError("Inconsistent ingredient crosswalk")
@@ -146,13 +232,16 @@ class Profiles(Strict):
             return result
         for name in known:
             item = self.ingredients[name]
+            source = self.mechanism_sources.get(item.label)
             result["mechanisms"][name] = {
                 **item.model_dump(exclude={"names"}),
-                "section": "12.1",
+                "section": source.section if source else "12.1",
             }
             result["interaction_queries"].append(
                 {"query": name, "sources": ["ddi-evidence"]}
             )
+            if source:
+                continue
             ref = self.references[item.label]
             if (
                 (not routes or route == ref.route)
@@ -193,7 +282,9 @@ def compare_profiles(left: Record, right: Record) -> Record:
                     "same_target_action": x["action"] == y["action"]
                     if target == "same"
                     else None,
-                    "prodrug_difference": x["prodrug"] != y["prodrug"],
+                    "prodrug_difference": x["prodrug"] != y["prodrug"]
+                    if None not in (x["prodrug"], y["prodrug"])
+                    else None,
                 }
             )
     return {

@@ -3,6 +3,7 @@ set -euo pipefail
 git diff --cached --check
 python_files=()
 tests=()
+verify_mechanisms=false
 while IFS= read -r -d '' path; do
     case "$path" in
         *.py) python_files+=("$path") ;;
@@ -18,11 +19,14 @@ while IFS= read -r -d '' path; do
             match="tests/test_${path##*/}"
             if [[ -f "$match" ]]; then tests+=("$match"); fi ;;
     esac
+    if [[ "$path" == src/pharmacy_mcp/data/tw_profile_mechanisms_20261213.json || "$path" == scripts/tw_profile_verify.py ]]; then
+        verify_mechanisms=true
+    fi
     case "$path" in
         evals/*.json) tests+=(tests/test_evaluation_docs.py) ;;
         */tw_core.py|*/api/fhir.py|*/providers/builtin.py) tests+=(tests/test_tw_core.py tests/test_fhir.py) ;;
         plugins/*|.agents/plugins/*|agent-contract.json|*/ddi*.py|*/ddi*.json) tests+=(tests/test_agent_plugin.py tests/test_ddi.py) ;;
-        */tw_profile*.py|*/tw_profiles.json) tests+=(tests/test_tw_profile.py tests/test_tw_graph.py tests/test_agent_plugin.py) ;;
+        */tw_profile*.py|*/tw_profile*.json) tests+=(tests/test_tw_profile.py tests/test_tw_graph.py tests/test_agent_plugin.py) ;;
         */tw_graph*.py|*/tw_facts*.py|*/tw_label_html.py|*/tw_snapshot*.py) tests+=(tests/test_tw_graph.py) ;;
     esac
 done < <(git diff --cached --name-only -z --diff-filter=ACMR)
@@ -48,6 +52,10 @@ if (( ${#tests[@]} )); then
     mapfile -t selected < <(printf '%s\n' "${tests[@]}" | sort -u)
     printf 'Selected %s\n' "${selected[@]}"
     "${run[@]}" pytest -q --tb=short -o addopts= "${selected[@]}"
+fi
+
+if [[ "$verify_mechanisms" == true && -n "${PHARMACY_VERIFY_LABEL_DIR:-}" ]]; then
+    "${run[@]}" python scripts/tw_profile_verify.py "$PHARMACY_VERIFY_LABEL_DIR"
 fi
 
 # Optional local package preparation after the selected staged tests.

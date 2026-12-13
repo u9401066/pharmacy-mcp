@@ -26,7 +26,7 @@ pharmacy-query 衛署藥製字第049719號 --source tw-graph
 pharmacy-query omeprazole --source ddi-evidence --context-json '{"partner":"clopidogrel"}'
 ```
 
-以 DEV-03 為例，來源列可以辨認兩個成分，但基線的作用映射仍不完整。只列出 clopidogrel 就宣稱已完成整張處方的分析，會同時漏掉一個成分並超出證據範圍。若日後補全映射，應新增新版案例，保留本版停止條件。
+以 DEV-03 為例，第二版已補足 aspirin。要重現原題請使用基線 `92f9afc`。來源列可以辨認兩個成分，但基線的作用映射仍不完整。只列出 clopidogrel 就宣稱已完成整張處方的分析，會同時漏掉一個成分並超出證據範圍。若日後補全映射，應新增新版案例，保留本版停止條件。
 
 ## 下一批
 
