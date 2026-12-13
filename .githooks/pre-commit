@@ -19,6 +19,7 @@ while IFS= read -r -d '' path; do
             if [[ -f "$match" ]]; then tests+=("$match"); fi ;;
     esac
     case "$path" in
+        evals/*.json) tests+=(tests/test_evaluation_docs.py) ;;
         plugins/*|.agents/plugins/*|agent-contract.json|*/ddi*.py|*/ddi*.json) tests+=(tests/test_agent_plugin.py tests/test_ddi.py) ;;
         */tw_profile*.py|*/tw_profiles.json) tests+=(tests/test_tw_profile.py tests/test_tw_graph.py tests/test_agent_plugin.py) ;;
         */tw_graph*.py|*/tw_facts*.py|*/tw_label_html.py|*/tw_snapshot*.py) tests+=(tests/test_tw_graph.py) ;;

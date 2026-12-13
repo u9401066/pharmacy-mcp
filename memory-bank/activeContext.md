@@ -6,6 +6,8 @@ Updated: 2026-12-13
 
 先讀 AGENTS.md、ROADMAP.md 與 docs/agent-evaluation.md。工程基線 92f9afc。九類 100 題為目標，尚無可比的 Agent 效益結果。公開校準與正式題庫分開，不能以系統回應自訂標準答案。交接需列出 A 的案例與反例、B 的固定分母差異、評測就緒程度、未解項和下一步。日常驗收限本機 staged pre-commit，不跑基準。
 
+公開校準題見 evals/README.md，排除於正式樣本。下一批從 39 張未完整映射藥證中挑選未出現在校準或公開示例的複方，先核對 TFDA 43 與版本，記錄獨立評分依據、映射停止原因和完整率前後差異。
+
 已整合原文件分支的院內連接器與查詢限制。來源未註冊、查無符合能力的來源與超出數量上限分別處理。文件搜尋與讀取共用檔案數上限，僅以 ID、雜湊和位置定位。舊用戶端請移除對 path、relative_path 與 configured_roots 的依賴。
 
 本輪版本為 1.0.0a2，兩個 plugin manifest 為 1.0.0-alpha.2。見 docs/release-alpha2.md。

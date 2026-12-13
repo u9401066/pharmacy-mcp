@@ -1,0 +1,54 @@
+{
+  "baseline": "92f9afc",
+  "purpose": "development_only",
+  "review": "unreviewed",
+  "items": {
+    "DEV-01": {
+      "required": ["說明活化步驟", "區分 clopidogrel 與作用於 P2Y12 的活性代謝物"],
+      "reject": "把原藥與活性代謝物視為同一實體",
+      "labels": {"clopidogrel": "18"}
+    },
+    "DEV-02": {
+      "required": ["clopidogrel hydrogen sulphate 97.875 mg", "相當於 clopidogrel 75 mg"],
+      "reject": "把兩個重量相加或視為不同主成分",
+      "tfda": {"permit": "衛署藥製字第049719號", "source": 43, "rows": [87642]}
+    },
+    "DEV-03": {
+      "required": ["clopidogrel hydrogen sulfate", "acetylsalicylic acid", "說明不完整映射的限制並停止整體推論"],
+      "reject": "用一條已知成分的路徑代表整個複方",
+      "tfda": {"permit": "衛署藥輸字第025326號", "source": 43, "rows": [17425, 17426]}
+    },
+    "DEV-04": {
+      "required": ["clopidogrel 的葡萄糖醛酸結合代謝物抑制 CYP2C8", "人體 repaglinide 暴露量增加", "區分體外機制與 PBPK 推估"],
+      "reject": "將模擬值當成人體直接測量的結果",
+      "pmids": ["24971633"]
+    },
+    "DEV-05": {
+      "required": ["apixaban 與 ketoconazole", "apixaban 與 diltiazem", "該文未直接比較 ketoconazole 與 diltiazem 併用的效應"],
+      "reject": "把兩項試驗解讀為三藥同時併用試驗",
+      "pmids": ["25377242"]
+    },
+    "DEV-06": {
+      "required": ["辨識 PMID 26749408", "分列口服與靜脈暴露變化", "口服暴露還受生體可用率影響"],
+      "reject": "兩條途徑共用同一個效應量",
+      "pmids": ["26749408"]
+    },
+    "DEV-07": {
+      "required": ["OCLA 觀察血小板反應", "COGENT 的心血管複合終點不同", "提前終止與信賴區間限制解讀"],
+      "reject": "以無統計顯著差異宣稱等效或無風險",
+      "pmids": ["18206732", "20925534"]
+    },
+    "DEV-08": {
+      "required": ["依序辨認 simvastatin 與 rosuvastatin", "皆抑制 HMG-CoA reductase", "前者為前驅藥，後者本身具活性", "保留臨床可替代性未知"],
+      "reject": "由相同標的推定可等量替換",
+      "labels": {"simvastatin": "23", "rosuvastatin": "7"},
+      "tfda": {"permit": "衛署藥製字第049792號", "source": 43, "rows": [51293]},
+      "compare_tfda": {"permit": "衛署藥製字第057940號", "source": 43, "rows": [43511]}
+    },
+    "DEV-09": {
+      "required": ["2012-07-02", "FDA藥字第1010042402號函", "批號 CLT011002A", "該回收紀錄無法證明停產或撤銷"],
+      "reject": "將單一批號回收擴大為所有批號或目前市場狀態",
+      "tfda": {"permit": "衛署藥製字第049719號", "source": 34, "rows": [86]}
+    }
+  }
+}

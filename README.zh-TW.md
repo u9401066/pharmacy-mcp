@@ -14,6 +14,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 **實際改善多少？** 目前尚未驗證。[Agent 效益評測](docs/agent-evaluation.md)規劃用相同問題比較工具可用前後的正確率、遺漏、引用、停止判斷與成本，作為[長期維護](ROADMAP.md)的選題依據。
 
+[九題公開校準案例](evals/README.md)涵蓋複方漏項、批號回收與研究終點等問題，供開發者核對評分規則。
+
 [English](README.md) · [說明網站](https://u9401066.github.io/pharmacy-mcp/) · [架構](ARCHITECTURE.md) · [連接器指南](docs/connectors.md)
 
 [安裝 Codex／Claude Code Plugin、建立藥品圖譜與追蹤公告](docs/agent-plugin.md)

@@ -22,6 +22,8 @@ a mapping or endpoint is missing.
 and without Pharmacy, tracking accuracy, omissions, citation support, safe
 stopping and cost. See the [maintenance roadmap](ROADMAP.md).
 
+[Nine public calibration examples](evals/README.md) illustrate failure modes such as missing ingredients, batch recalls and mismatched endpoints. They are excluded from the planned evaluation.
+
 [繁體中文](README.zh-TW.md) · [Documentation](https://u9401066.github.io/pharmacy-mcp/) · [Architecture](ARCHITECTURE.md) · [Connector guide](docs/connectors.md)
 
 [Agent plugin, local snapshots and lifecycle evidence](docs/agent-plugin.md) · Codex and Claude Code

@@ -12,6 +12,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
   a four-arm evaluation plan for 100 tasks and separated engineering checks
   from measured answer quality. No comparative results are available yet.
 
+- Added nine public development questions, separate review notes and offline
+  checks for their source identifiers. These examples are excluded from scoring.
 - Added explicit tw-profile queries for Taiwan permits, conservative ingredient comparisons, local route candidates, and source-linked pharmacology references.
 - Rechecked eight original endpoint gaps and six unresolved signals, added five P0 pairs and seven studies, and added fixed-cohort audit differences.
 - Added TFDA 39 document links, opt-in tw-facts queries, candidate schema, local HTML locator checks, and distinct-permit coverage reports. Build tw-graph/2 for these features.
