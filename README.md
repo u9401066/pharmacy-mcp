@@ -24,7 +24,7 @@ stopping and cost. See the [maintenance roadmap](ROADMAP.md).
 
 [Taiwan FHIR integration](docs/fhir.md) covers TW Core medication codes, host-scoped patient searches and shared query limits. The integration tests use real HTTP on loopback with synthetic records. Hospital authorization and capacity remain unverified.
 
-[Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. Independent review and controlled agent runs are pending.
+[Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 
 [Nine public calibration examples](evals/README.md) illustrate failure modes such as missing ingredients, batch recalls and mismatched endpoints. They are excluded from the planned evaluation.
 

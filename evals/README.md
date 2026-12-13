@@ -11,6 +11,8 @@
 | 四組比較 | 未執行，品質與成本增量未知 |
 | 工程與資料 | 程式基線 `92f9afc`，台灣 [r4 快照與來源指紋](../docs/architecture/audits/tw-20261213-r4.json)，[八組案例及圖譜指紋](../docs/architecture/audits/tw-profile-cases-20261213.json) |
 
+[第一期就緒報告](phase1/readiness.md)列出固定分母、未解項目、離線評分流程與下一期清單。
+
 ## 如何校準
 
 1. 同一批次只讀 [questions.json](questions.json) 的問題。時間範圍固定於 2026-12-13 的資料觀測，不能據此宣稱後續狀態。

@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Added offline adjudication aggregation, pairing by task and repeat, and a phase 1 readiness report.
 - Completed the nine-category candidate set with 65 more questions, primary source locators and frozen input hashes. Independent review remains pending.
 - Added 35 Taiwan evaluation candidates and TFDA source locator checks. No
   model performance was measured.
