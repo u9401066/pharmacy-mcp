@@ -1,0 +1,176 @@
+{
+  "manifest": {
+    "facts": {
+      "schema": "tw-facts/1",
+      "input_sha256": "fd065c33b67e570b6f90c69448edc2cc0c10f2dec34fa95fbea9eda4ddb2c871",
+      "origins": {
+        "label": {
+          "rows": 19,
+          "permits": 10
+        },
+        "permit_field": {
+          "rows": 1511,
+          "permits": 1431
+        }
+      }
+    },
+    "schema": "tw-graph/2",
+    "indexed_at": "2026-12-13T15:41:55.063484+00:00",
+    "snapshot": "fd5146b6fdbea9cb4899ab37b4c3c0445a1e37229a9f66c0f8b786d08388c90b",
+    "sources": [
+      {
+        "id": 36,
+        "url": "https://data.gov.tw/dataset/9122",
+        "sha256": "d2c9a9e17e7efc539f8e355a387841ad6e972a19c735438641b47294f6c0c1af",
+        "rows": 72168,
+        "unmatched_at_import": 0,
+        "empty_marker": false
+      },
+      {
+        "id": 37,
+        "url": "https://data.gov.tw/dataset/9123",
+        "sha256": "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654",
+        "rows": 25993,
+        "unmatched_at_import": 0,
+        "empty_marker": false
+      },
+      {
+        "id": 39,
+        "url": "https://data.gov.tw/dataset/9117",
+        "sha256": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+        "rows": 29954,
+        "unmatched_at_import": 863,
+        "empty_marker": false
+      },
+      {
+        "id": 43,
+        "url": "https://data.gov.tw/dataset/9121",
+        "sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+        "rows": 126071,
+        "unmatched_at_import": 0,
+        "empty_marker": false
+      },
+      {
+        "id": 41,
+        "url": "https://data.gov.tw/dataset/9119",
+        "sha256": "3f64610af6dfa0bcb922e144770c506c5484070c3b92796c64a7a6dec39887b3",
+        "rows": 80609,
+        "unmatched_at_import": 0,
+        "empty_marker": false
+      },
+      {
+        "id": 42,
+        "url": "https://data.gov.tw/dataset/9120",
+        "sha256": "17ce0a374d40ee4bf27ec812c293b66c0f19e309e917b4709534494a8e83a12b",
+        "rows": 6455,
+        "unmatched_at_import": 24,
+        "empty_marker": false
+      },
+      {
+        "id": 34,
+        "url": "https://data.gov.tw/dataset/6947",
+        "sha256": "b3e1d3e9724ae4b3785182074878b3c86346854f0e9ea3473b40c4dbcd67099b",
+        "rows": 1718,
+        "unmatched_at_import": 62,
+        "empty_marker": false
+      },
+      {
+        "id": 104,
+        "url": "https://data.gov.tw/dataset/54504",
+        "sha256": "c19598ebe55501b31ee8089fe5f3cd5f4e310a254ff7cdd38c980c9fbc9de76f",
+        "rows": 244,
+        "unmatched_at_import": 0,
+        "empty_marker": false
+      },
+      {
+        "id": 105,
+        "url": "https://data.gov.tw/dataset/54505",
+        "sha256": "cb40289b9b5a3e0da5c988b18ce1650f21b31289a65c33c3813ed6eea2a699e5",
+        "rows": 0,
+        "unmatched_at_import": 0,
+        "empty_marker": true
+      },
+      {
+        "id": 106,
+        "url": "https://data.gov.tw/dataset/54506",
+        "sha256": "315e7b14d834943ef0acb27c6e3aed6795f4e12fbffcdef114b976cc752cf1c3",
+        "rows": 407,
+        "unmatched_at_import": 0,
+        "empty_marker": false
+      }
+    ],
+    "permits": 66586
+  },
+  "listed": {
+    "permits": 22281,
+    "ingredient_code": 19696,
+    "atc": 21534,
+    "appearance": 6381,
+    "box": 18381,
+    "insert": 18981,
+    "multiple_inserts": 1592,
+    "ingredient_atc_insert": 18292,
+    "permit_mapping": 1431,
+    "mapping_without_insert": 116,
+    "label_candidate": 10,
+    "reviewed": 0
+  },
+  "by_category": {
+    "製劑": {
+      "permits": 18830,
+      "ingredient_code": 18750,
+      "atc": 18711,
+      "appearance": 6351,
+      "box": 15735,
+      "insert": 17861,
+      "multiple_inserts": 1524,
+      "ingredient_atc_insert": 17677,
+      "permit_mapping": 1363,
+      "mapping_without_insert": 72,
+      "label_candidate": 10,
+      "reviewed": 0
+    },
+    "原料藥": {
+      "permits": 2884,
+      "ingredient_code": 381,
+      "atc": 2293,
+      "appearance": 4,
+      "box": 2097,
+      "insert": 562,
+      "multiple_inserts": 51,
+      "ingredient_atc_insert": 85,
+      "permit_mapping": 53,
+      "mapping_without_insert": 44,
+      "label_candidate": 0,
+      "reviewed": 0
+    },
+    "菌疫": {
+      "permits": 538,
+      "ingredient_code": 536,
+      "atc": 508,
+      "appearance": 26,
+      "box": 532,
+      "insert": 535,
+      "multiple_inserts": 12,
+      "ingredient_atc_insert": 508,
+      "permit_mapping": 15,
+      "mapping_without_insert": 0,
+      "label_candidate": 0,
+      "reviewed": 0
+    },
+    "硬空膠囊": {
+      "permits": 29,
+      "ingredient_code": 29,
+      "atc": 22,
+      "appearance": 0,
+      "box": 17,
+      "insert": 23,
+      "multiple_inserts": 5,
+      "ingredient_atc_insert": 22,
+      "permit_mapping": 0,
+      "mapping_without_insert": 0,
+      "label_candidate": 0,
+      "reviewed": 0
+    }
+  }
+}

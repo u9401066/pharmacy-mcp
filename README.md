@@ -19,7 +19,9 @@ search, files, fixed web documents, and a trusted PK/DDI simulation catalog.
 
 [Interaction mechanism graph](docs/architecture/ddi-evidence.md) · Use `ddi-evidence` to investigate interactions, conflicting findings and drug comparisons. 105 of 112 pairs link to original studies. Eight original endpoint gaps remain open. Comparisons describe pharmacology and study context. Clinical review is pending. See the [two workstreams](ROADMAP.md).
 
-[Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261213-r2.json) separates links from extracted records.
+[Taiwan pharmacology profiles](docs/agent-plugin.md#tw-profile) link exact permits to ingredient mechanisms, P0 interaction studies, local product events and versioned US references. Use the explicit `tw-profile` source with a local tw-graph/2 snapshot. Uncertain product mappings stop interpretation.
+
+[Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261213-r4.json) separates links from extracted records.
 
 ## Why this gateway
 

@@ -15,6 +15,7 @@ catalog status and whether an executable adapter is actually registered.
 | `chembl` | [EMBL-EBI ChEMBL REST](https://www.ebi.ac.uk/chembl/api/data/docs) | molecule identity, chemistry, mechanisms, targets and bioactivity | ready |
 | `open-targets` | [Open Targets GraphQL](https://platform-docs.opentargets.org/data-access/graphql-api) | drug targets, mechanisms and indications | ready |
 | `tw-graph` | [TFDA snapshot](agent-plugin.md) | permits, ATC, ingredients, appearance, recalls and notices | operator path |
+| `tw-profile` | [Taiwan pharmacology](agent-plugin.md#tw-profile) | exact permit, ingredient targets, US label contexts and DDI evidence | explicit source, tw-graph/2 required |
 | `tw-facts` | [Taiwan structured candidates](agent-plugin.md) | unreviewed permit indication mappings and label observations | explicit source, tw-graph/2 required |
 | `ddi-evidence` | [DDI graph](architecture/ddi-evidence.md) | US labels, original study abstracts, selected PMC tables, comparison contexts and FDA mechanism roles, pending review | ready |
 | `tw-tfda` | [TFDA open data](https://data.gov.tw/dataset/9122) | permits, ingredients, product identity | ready |

@@ -1,0 +1,87 @@
+"""Run public permit examples through the harness. Persist only IDs and provenance."""
+
+import argparse
+import asyncio
+import json
+from pathlib import Path
+
+from pharmacy_mcp.application.harness import PharmacyHarness
+from pharmacy_mcp.config import settings
+
+CASES = [
+    ("衛部藥製字第062376號", "mapped", None, "rifampin"),
+    ("衛署藥輸字第025041號", "mapped", None, None),
+    ("衛署藥製字第049719號", "mapped", None, "esomeprazole"),
+    ("衛署藥製字第049792號", "mapped", "衛署藥製字第057940號", "fostamatinib"),
+    ("衛部藥製字第062378號", "mapped", "衛署藥製字第049719號", None),
+    ("衛署藥輸字第025326號", "incomplete", None, None),
+    ("衛署藥輸字第009714號", "mapped", None, None),
+    ("衛署藥製字第043330號", "unknown", None, None),
+]
+
+
+async def replay():
+    harness = PharmacyHarness()
+    summary = {}
+    for permit, expected, other, drug in CASES:
+        context = {}
+        if other:
+            context["compare_permit"] = other
+        if drug:
+            context["interactor"] = drug
+        query = {"query": permit, "sources": ["tw-profile"], "context": context}
+        response = await harness.query(
+            permit, sources=query["sources"], context=context
+        )
+        if response.status != "partial":
+            raise ValueError(f"Missing profile snapshot or source for {permit}")
+        data = response.data["provider_results"]["tw-profile"]
+        product = data["products"][0]
+        if product["mapping"] != expected:
+            raise ValueError(f"Review mapping change for {permit}")
+        summary[permit] = {
+            "request": query,
+            "mapping": expected,
+            "ingredients": sorted(product["mechanisms"]),
+            "source_rows": [r["row"] for r in product["components"]],
+            "label_ids": [v["id"] for v in data["labels"].values()],
+            "document_hashes": sorted(
+                {
+                    f["document_sha256"]
+                    for f in product["taiwan_candidates"]
+                    if f["origin"] == "label"
+                }
+            ),
+            "notice_rows": [
+                [e["source"], e["row"]]
+                for e in product["lifecycle"]
+                if e["source"] not in (36, 37)
+            ],
+            "pmids": sorted({p for d in data["ddi"] for p in d["result"]["research"]}),
+            "comparison": data["comparison"],
+            "us_context_available": bool(product["us_references"]),
+        }
+        identity = {
+            key: data[key] for key in ["snapshot", "profile_sha256", "ddi_snapshot"]
+        }
+        if len(summary) == 1:
+            version = identity
+        elif identity != version:
+            raise ValueError("Changed snapshot during replay")
+    return {**version, "examples": summary}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("snapshot", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    settings.tw_graph_path = str(args.snapshot.resolve())
+    results = asyncio.run(replay())
+    with args.output.open("x") as f:
+        json.dump(results, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+if __name__ == "__main__":
+    main()

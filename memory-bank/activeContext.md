@@ -8,6 +8,8 @@ ddi-evidence/3 新增藥理比較與未解差異。20261213-p0 已回查原 70 �
 6 組差異仍未解，皆未獨立覆核。詳見 docs/architecture/ddi-evidence.md。
 20261213-update 已逐一重查 8 個終點缺口與 6 組未解差異。112 組中 105 組有研究，91 篇。抗 Xa 檢測干擾不能補足出血終點。用 plan --scope follow-up 追蹤。
 
+r4 沿用同一批十個來源，11 張藥證、23 筆本機仿單候選，獨立覆核為零。tw-profile 依 15 組代碼名稱對照連結 7 個成分。276 張含已收錄代碼的未註銷藥證中，237 張完整映射、39 張停止。八組實例見 docs/architecture/audits/tw-profile-cases-20261213.json。勿外傳本機候選或原文。
+
 TFDA 39 is integrated into tw-graph/2. The local r2.db includes six
 unreviewed observations from one HTML label. tw-facts requires explicit
 source selection. Only open permit field mappings may be exported through

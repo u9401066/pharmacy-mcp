@@ -1,0 +1,209 @@
+{
+  "version": "tw-profile/1",
+  "observed": "2026-12-13",
+  "mapping_source": {
+    "id": 43,
+    "url": "https://data.gov.tw/dataset/9121",
+    "sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+    "rows": 126071,
+    "unmatched_at_import": 0,
+    "empty_marker": false
+  },
+  "ingredients": {
+    "rosuvastatin": {
+      "names": {
+        "2406003210": "ROSUVASTATIN CALCIUM"
+      },
+      "target": "HMG-CoA reductase",
+      "action": "inhibition",
+      "active_entity": "rosuvastatin",
+      "prodrug": false,
+      "label": "rosuvastatin"
+    },
+    "simvastatin": {
+      "names": {
+        "2406002900": "SIMVASTATIN"
+      },
+      "target": "HMG-CoA reductase",
+      "action": "inhibition",
+      "active_entity": "simvastatin acid and its metabolites",
+      "prodrug": true,
+      "label": "simvastatin"
+    },
+    "clopidogrel": {
+      "names": {
+        "2012600210": "CLOPIDOGREL HYDROGEN SULFATE",
+        "2012600220": "CLOPIDOGREL HYDROGEN SULPHATE",
+        "2012600222": "CLOPIDOGREL HYDROGENSULFATE",
+        "2012600230": "CLOPIDOGREL BISULFATE"
+      },
+      "target": "P2Y12",
+      "action": "irreversible inhibition",
+      "active_entity": "clopidogrel active metabolite",
+      "prodrug": true,
+      "label": "clopidogrel"
+    },
+    "apixaban": {
+      "names": {
+        "9200094000": "Apixaban"
+      },
+      "target": "factor Xa",
+      "action": "inhibition",
+      "active_entity": "apixaban",
+      "prodrug": false,
+      "label": "apixaban"
+    },
+    "digoxin": {
+      "names": {
+        "2404100900": "DIGOXIN"
+      },
+      "target": "Na+/K+-ATPase",
+      "action": "inhibition",
+      "active_entity": "digoxin",
+      "prodrug": false,
+      "label": "digoxin"
+    },
+    "sitagliptin": {
+      "names": {
+        "9200088200": "Sitagliptin phosphate monohydrate",
+        "9200088510": "SITAGLIPTIN (AS MONOHYDRATE PHOSPHATE SALT)",
+        "9200088530": "SITAGLIPTIN PHOSPHATE(AS MONOHYDRATE PHOSPHATE SALT)",
+        "A10BH01042": "SITAGLIPTIN PHOSPHATE",
+        "A10BH01061": "SITAGLIPTIN PHOSPHATE ANHYDROUS"
+      },
+      "target": "DPP-4",
+      "action": "inhibition",
+      "active_entity": "sitagliptin",
+      "prodrug": false,
+      "label": "metformin"
+    },
+    "metformin": {
+      "names": {
+        "6820400700": "METFORMIN",
+        "6820400710": "METFORMIN HCL (EQ TO METFORMIN HYDROCHLORIDE)"
+      },
+      "target": null,
+      "action": "降低肝糖生成並改善胰島素敏感性",
+      "active_entity": "metformin",
+      "prodrug": false,
+      "label": "metformin"
+    }
+  },
+  "references": {
+    "apixaban": {
+      "label_id": "6a6e421b-6ed3-403c-b07d-09dbbd6a487c",
+      "version": "7",
+      "composition": [
+        "apixaban"
+      ],
+      "fields_sha256": {
+        "indications_and_usage": "bba991cbfd8914f91950fa8a8c4c0c47cfd8c729a39f8af15dde019040ace684",
+        "use_in_specific_populations": "a73c281f1b67fb0ae90c080fd9d16d35e8a2f3be24ab889897cd0e51b198c929",
+        "dosage_forms_and_strengths": "9723e76bf1cce767d3c73ab2fecc1cf3f7e4eb591a44b4ce4665b7dc9b18ccc9",
+        "mechanism_of_action": "692d2e772d4d22605560bb18a7e457818eaebffebbc482d9e59c82725b356804"
+      },
+      "form": "tablet",
+      "route": "oral",
+      "indication": "預防非瓣膜性心房顫動患者中風與全身性栓塞",
+      "renal": "末期腎病接受透析者未納入該仿單所述療效與安全性試驗。",
+      "hepatic": "Child–Pugh B 經驗有限，無法提供劑量建議。重度肝損害不建議使用。",
+      "pediatric": "此 2021 年版本未確立兒童安全性與療效。"
+    },
+    "clopidogrel": {
+      "label_id": "ff58c1f3-4875-4d10-aca7-c622af163cef",
+      "version": "18",
+      "composition": [
+        "clopidogrel"
+      ],
+      "fields_sha256": {
+        "indications_and_usage": "fe015361ef77bf979beec8517443c79efa0f97c33fd396e210a3243c2ea965df",
+        "use_in_specific_populations": "e75374f440abb13e904f078ac29d77ca5947f1e111105b798f248d8a06577495",
+        "dosage_forms_and_strengths": "6a95a7f24947d1e348f6484e952dd26737cabb9d5fa0687c701d66aa7f9512f1",
+        "mechanism_of_action": "491ec38c3bb5e372436920dc4eaab2103191d134071a43213abfb64a7d843f17"
+      },
+      "form": "tablet",
+      "route": "oral",
+      "indication": "急性冠心症的抗血小板治療",
+      "renal": "中重度腎功能不全經驗有限。",
+      "hepatic": "該版標示肝功能不全無須調整劑量。",
+      "pediatric": "尚未確立兒童安全性與療效。"
+    },
+    "digoxin": {
+      "label_id": "20347bf0-6858-4d38-b1f6-8ec210d2bb1a",
+      "version": "100",
+      "composition": [
+        "digoxin"
+      ],
+      "fields_sha256": {
+        "indications_and_usage": "ace8759fd8224438abe53e6d8772ab3e05bf278b5543c96d934d4d2efbf62982",
+        "use_in_specific_populations": "27464dd5cf90b3394b59292d7e7e9d0a0dbbd167de77aff1ede0f6dd06759c17",
+        "dosage_forms_and_strengths": "d9c16bfc099d871e73973bd023b2549cebb42b78edbce0fab5734510b654d795",
+        "clinical_pharmacology": "2e6491c6814959317052d98749945172521cb9b5ec004ab83ca4564d0b5e5250"
+      },
+      "form": "tablet",
+      "route": "oral",
+      "indication": "成人輕至中度心臟衰竭",
+      "renal": "清除與肌酸酐清除率相關。",
+      "hepatic": "急性肝炎患者濃度通常落在健康受試者範圍，不能外推所有肝病。",
+      "pediatric": "未確立兒童心房顫動的心室率控制安全性與療效。"
+    },
+    "metformin": {
+      "label_id": "8c26dc1a-fba3-4266-bfaf-624b0941ef8b",
+      "version": "6",
+      "composition": [
+        "metformin",
+        "sitagliptin"
+      ],
+      "fields_sha256": {
+        "indications_and_usage": "ab0e748fc3cb8c8640d6f8fa59411aeec0fc9e03bc71d9173a589f5aaec18e8a",
+        "use_in_specific_populations": "e5d36326c99aa1f72ff95ce16da87ac7e6f1c279f91e9b6f3e6529bf2b503e91",
+        "dosage_forms_and_strengths": "e3312c0e0444dd287b0dafdfd1b04ed95bfc21f8a05a51d522444055ec6ac5bf",
+        "mechanism_of_action": "a4f0ef83972541a3d490e8e7812b3d72ef5cb8ed201bb2a8affe4518baedfb03"
+      },
+      "form": "tablet",
+      "route": "oral",
+      "indication": "成人第二型糖尿病配合飲食與運動改善血糖控制",
+      "renal": "eGFR 30 至未滿 45 mL/min/1.73 m² 時不建議使用此固定複方，因 sitagliptin 規格限制。",
+      "hepatic": "不建議肝功能受損者使用此複方。",
+      "pediatric": "此固定複方的兒童安全性與療效未確立。"
+    },
+    "rosuvastatin": {
+      "label_id": "6075a1b9-2f16-dfe3-e063-6294a90a62cf",
+      "version": "7",
+      "composition": [
+        "rosuvastatin"
+      ],
+      "fields_sha256": {
+        "indications_and_usage": "9581d942a9756398f8de39be0e166369dec6a37d392b682199d650fcd53a2f85",
+        "use_in_specific_populations": "3814b00b07b0bc14f5e6bd87b97fad418336cf8d72f72be0278f8121e721c143",
+        "dosage_forms_and_strengths": "f0e66e3e9f635dda72cd55d919d1e908566e1841b32563a74dcd99c19cc8a0a6",
+        "mechanism_of_action": "c45090c47e5a4ab571c486a8b9b02da008b8f0d775bca70395198de39751bc8b"
+      },
+      "form": "tablet",
+      "route": "oral",
+      "indication": "配合飲食降低成人原發性高脂血症的 LDL-C",
+      "renal": "嚴重腎功能不全會增加暴露量。",
+      "hepatic": "急性肝衰竭或失代償性肝硬化屬禁忌。",
+      "pediatric": "異型合子家族性高膽固醇血症，8 歲以上有配合飲食降低 LDL-C 的依據。"
+    },
+    "simvastatin": {
+      "label_id": "4bbbb5c9-6c29-bc3b-e063-6294a90a6cce",
+      "version": "23",
+      "composition": [
+        "simvastatin"
+      ],
+      "fields_sha256": {
+        "indications_and_usage": "ae60582b60cb0f5a26dbcda870152276c6a59649ba7e07b5df5478e1d42672aa",
+        "use_in_specific_populations": "2f12e7f9c89737e43977b5c95632a0d8d7adc97a593c1e594d53087516fa8013",
+        "dosage_forms_and_strengths": "f120fd92bd1cde82d7942e963c70b1502f6099c809857393468e9f7b71c2107c",
+        "mechanism_of_action": "bb45bd9ef1d7f52a28377a7b7efc7580388d95ebb0e2ad1acd031f47b6902c1f"
+      },
+      "form": "tablet",
+      "route": "oral",
+      "indication": "配合飲食降低成人原發性高脂血症的 LDL-C",
+      "renal": "腎功能不全是肌病和橫紋肌溶解的風險因子。",
+      "hepatic": "急性肝衰竭或失代償性肝硬化屬禁忌。",
+      "pediatric": "異型合子家族性高膽固醇血症，10 歲以上有配合飲食降低 LDL-C 的依據。"
+    }
+  }
+}

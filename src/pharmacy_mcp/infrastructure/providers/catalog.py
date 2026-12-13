@@ -150,6 +150,22 @@ PROVIDER_CATALOG: tuple[ProviderDescriptor, ...] = (
         enabled_by_default=True,
     ),
     ProviderDescriptor(
+        id="tw-profile",
+        title="Taiwan permit pharmacology and study comparisons",
+        kind=ProviderKind.LOCAL,
+        state=ProviderState.CONFIGURABLE,
+        capabilities=(
+            C.IDENTITY,
+            C.TARGET,
+            C.INTERACTION,
+            C.LABEL,
+            C.INDICATION,
+            C.LIFECYCLE,
+        ),
+        enabled_by_default=False,
+        notes="Explicit exact permit on tw-graph/2. Optional compare_permit and interactor. Research only.",
+    ),
+    ProviderDescriptor(
         id="tw-graph",
         title="TFDA permit, ingredient, appearance and lifecycle snapshot",
         kind=ProviderKind.TAIWAN_OPEN_DATA,

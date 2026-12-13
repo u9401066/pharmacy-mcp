@@ -36,6 +36,7 @@ from pharmacy_mcp.infrastructure.providers.sql import (
 )
 from pharmacy_mcp.infrastructure.providers.tw_facts import TaiwanFactsProvider
 from pharmacy_mcp.infrastructure.providers.tw_graph import TaiwanGraphProvider
+from pharmacy_mcp.infrastructure.providers.tw_profile import TaiwanProfileProvider
 from pharmacy_mcp.infrastructure.providers.vector import (
     VectorKnowledgeProvider,
     VectorSearchClient,
@@ -170,6 +171,7 @@ def build_default_registry() -> ProviderRegistry:
     registry.register(NHIProvider())
     registry.register(DDIEvidenceProvider())
     if settings.tw_graph_path:
+        registry.register(TaiwanProfileProvider(Path(settings.tw_graph_path)))
         registry.register(TaiwanGraphProvider(Path(settings.tw_graph_path)))
         registry.register(TaiwanFactsProvider(Path(settings.tw_graph_path)))
     registry.register(FormularyKnowledgeProvider())

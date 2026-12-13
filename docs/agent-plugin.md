@@ -113,3 +113,36 @@ Graphviz 只用於渲染。圖會合併相同顯示內容並節錄長文字，�
 優先保存三種可重用成果。第一是許可證、成分與時序事件，第二是有原文定位的交互作用主張和反例，第三是經人工覆核的跨碼對照及離線評測資料。先用獨立版本的 JSONL 與來源清單，資料量增加再按年度或事件類別分割 Parquet。切分評測集時依成分或時間隔離，避免相同藥物的不同品牌跨訓練與評測集。
 
 公開查閱不代表授權再散布。發布前逐項核對原始資料、圖片、仿單、第三方詞彙、個資及衍生資料權利，依[政府資料開放授權條款第 1 版](https://data.gov.tw/license)標示來源。程式碼授權不涵蓋上游資料。Hugging Face 版本應附 Dataset Card、來源與轉換雜湊、涵蓋範圍、缺漏、校訂方法與授權聲明。未核實權利的資料只提供建置方法或來源連結。未完成覆核的 DDI 紀錄不可當作臨床標準答案。
+
+## tw-profile
+
+明確指定此來源，將台灣許可證字號、產品關係及藥理資料一起查回。需設定 `PHARMACY_MCP_TW_GRAPH_PATH` 指向本機 tw-graph/2。沒有仿單候選時仍能比對成分。沒有藥證快照時停止。此來源回傳 `partial`，無法提供臨床處方等效判定。
+
+```jsonl
+{"query":"衛部藥製字第062376號","sources":["tw-profile"],"context":{"interactor":"rifampin"}}
+{"query":"衛署藥製字第049792號","sources":["tw-profile"],"context":{"compare_permit":"衛署藥製字第057940號","interactor":"fostamatinib"}}
+```
+
+`products` 保留 TFDA 43 成分碼、原名稱、鹽型與處方標示。代碼須完全一致，名稱僅正規化 Unicode、大小寫、空白。組合缺項、重複成分、超過四個成分或證據列截斷即停止該產品的機制對照。若原來源未列出全部成分，本庫無法獨立發現。不同商品的一致標的只提供研究方向。`tw_route_candidate` 只讀本機明載的單筆肯定候選。缺漏、多筆或不確定時為空。來源章節可在 `taiwan_candidates` 核對。台灣仿單未明示版本生效日時保留 null。
+
+`mechanisms` 的 label 對應 `labels` 的美國仿單 ID、版本、生效日和網址。其第 12.1 節用於標的及作用。僅當組成符合、單一相容劑型且無已知途徑衝突時，另提供 `us_references` 的適應症節錄、腎肝功能及兒童族群摘要。未知台灣途徑時仍可讀取美國資料，但不得推論台灣核准途徑。來源欄位指紋取 openFDA 回傳陣列以 Python json.dumps 且 ensure_ascii=False 序列化後的 UTF-8 SHA-256。台美標示不可互換。獨立研究關聯由 `ddi` 逐成分傳回，若截斷，用該筆 query、context 和 next_cursor 改查 `ddi-evidence`。
+
+| 重播字號 | 觀察與停止條件 |
+|---|---|
+| 衛部藥製字第062376號 | Apixaban 單方。核對台灣膜衣錠與本機途徑候選。美國 2021 年仿單談到透析族群試驗限制，不外推到目前台灣核准適應症 |
+| 衛署藥輸字第025041號 | Sitagliptin 與 metformin 複方，兩成分分列。前者的 DPP-4 標的不可套給後者。美國固定複方腎肝功能條件不可套給單方 |
+| 衛署藥製字第049719號 | Clopidogrel 由活性代謝物作用於 P2Y12。加 esomeprazole 可見研究差異。2012 年回收限公告批號，不能推定已停產 |
+| 衛署藥製字第049792號、衛署藥製字第057940號 | 兩者抑制 HMG-CoA reductase，但活化方式有別。合併 fostamatinib 的研究分別測 simvastatin acid 與 rosuvastatin。兒童 HeFH 年齡條件按仿單分列，不推定替代 |
+| 衛部藥製字第062378號、衛署藥製字第049719號 | 抗凝與抗血小板作用標的相異。此比較不回答兩藥可否併用 |
+| 衛署藥輸字第025326號 | 複方部分成分未映射，即使有解除短缺公告仍停止藥理比較 |
+| 衛署藥輸字第009714號 | Digoxin 注射劑不套用美國口服錠劑之產品條件 |
+| 衛署藥製字第043330號 | 有本機仿單候選，成分對照仍未知 |
+
+以 repo 工具重播，指定輸出須為新檔。兩份快照須為同版 schema。若來源更新，先查差異再重建案例基線。
+
+```bash
+uv run --locked python scripts/tw_profile_audit.py .cache/tw/r2.db .cache/tw/r4.db .cache/tw/profile-delta.json
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r4.db .cache/tw/profile-replay.json
+```
+
+見[固定分母差異](architecture/audits/tw-profile-20261213.json)、[來源案例](architecture/audits/tw-profile-cases-20261213.json)及 [r4 清冊](architecture/audits/tw-20261213-r4.json)。同批 22,281 張未註銷藥證中，18,981 張有仿單連結，仿單候選由 1 張 6 筆增加至 11 張 23 筆。候選含 15 筆適應症、4 筆交互作用與 4 筆給藥途徑。獨立覆核為零。私有 HTML、候選與快照不隨套件發行，重播缺文件時無法重現其候選。15 組成分碼與名稱對應 7 個成分。含這些碼的 276 張藥證中，237 張能對上來源所列全部成分，39 張只對上部分成分。分母限此快照與詞表。

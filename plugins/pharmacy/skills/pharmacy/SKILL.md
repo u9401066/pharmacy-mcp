@@ -8,6 +8,9 @@ unknown. Use query_pharmacy with explicit sources and minimal public identifiers
 Do not send patient records, credentials or hospital context. Never install or
 refresh datasets from a query. For missing software or snapshots, report the gap.
 
+- Use tw-profile only with exact Taiwan permits. Compare with compare_permit
+  or add an English ingredient as interactor. Keep Taiwan candidates and US
+  labels separate. Stop at incomplete mapping, unknown route or mismatched form.
 - For local TFDA relationships use tw-graph. For payment items use tw-nhi.
   For interactions, comparisons, unresolved differences, pathways or PMID use ddi-evidence. Never infer therapeutic substitution. Keep claims, study endpoints and shared-path hypotheses separate. See [examples](references/query.md).
 - Prefer exact identifiers. For ambiguous names show candidates and ask for a

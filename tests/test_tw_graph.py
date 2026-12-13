@@ -362,3 +362,12 @@ async def test_facts_through_sdk_stdio(graph):
         assert (
             result.data["provider_results"]["tw-facts"]["results"][0]["permit"] == "P1"
         )
+        profile = await session.call_tool(
+            "query_pharmacy", {"query": "P1", "sources": ["tw-profile"]}
+        )
+        response = QueryResponse.model_validate(profile.structuredContent)
+        assert response.status == "partial"
+        assert (
+            response.data["provider_results"]["tw-profile"]["products"][0]["mapping"]
+            == "unknown"
+        )

@@ -101,7 +101,9 @@ def verify_html(html: Path, candidates: Path) -> dict[str, str | int]:
                 or digest != item.document_sha256
                 or item.url != f"https://mcp.fda.gov.tw/exportpdf/{item.permit}"
                 or not page.sections.get(item.section, "").startswith(
-                    headings[item.kind]
+                    ("性狀" if item.section == "1" else "用法")
+                    if item.kind == "route"
+                    else headings[item.kind]
                 )
                 or page.paragraphs[item.section] < item.paragraph
             ):

@@ -39,7 +39,12 @@ def indication_code(value: str) -> str | None:
 
 Concept = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{0,79}$")]
 Kind = Literal[
-    "indication", "contraindication", "warning", "interaction", "adverse_effect"
+    "indication",
+    "contraindication",
+    "warning",
+    "interaction",
+    "adverse_effect",
+    "route",
 ]
 Origin = Literal["permit_field", "label"]
 
@@ -69,6 +74,24 @@ class LabelCandidate(BaseModel):
 
     @model_validator(mode="after")
     def require_context(self) -> Self:
+        if self.kind == "route" and (
+            self.concept
+            not in {
+                "oral",
+                "intravenous",
+                "intramuscular",
+                "subcutaneous",
+                "topical",
+                "inhaled",
+            }
+            or self.section not in {"1", "3"}
+            or self.direction
+            or self.exposure
+            or self.comparator
+        ):
+            raise ValueError(
+                "Route requires an explicit product or administration section"
+            )
         if self.kind == "interaction" and not (self.exposure and self.direction):
             raise ValueError("Missing interaction context")
         if self.direction and self.direction != "unknown" and not self.comparator:

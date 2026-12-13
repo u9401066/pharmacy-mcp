@@ -383,3 +383,29 @@ def diff_graph(before: Path, after: Path, out: TextIO) -> None:
                 ),
                 file=out,
             )
+
+
+def profile_inputs(
+    path: Path, permits: list[str]
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Use the same read-only connection for both product records and their facts."""
+    with closing(connect(path)) as db:
+        info = metadata(db)
+        if info["schema"] != SCHEMA:
+            raise ValueError("Profile queries require a tw-graph/2 snapshot")
+        records = []
+        for permit in permits:
+            if (
+                db.execute("SELECT 1 FROM permits WHERE id=?", (permit,)).fetchone()
+                is None
+            ):
+                record = {"permit": permit, "edges": [], "edges_truncated": False}
+            else:
+                record = _edges(db, permit)
+            facts = db.execute(
+                "SELECT body FROM facts WHERE permit=? ORDER BY id LIMIT 51", (permit,)
+            ).fetchall()
+            record["facts"] = [json.loads(row[0]) for row in facts[:50]]
+            record["facts_truncated"] = len(facts) > 50
+            records.append(record)
+        return info, records

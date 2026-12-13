@@ -1,0 +1,185 @@
+"""Local profiles stop when identity, product composition or evidence is missing."""
+
+import csv
+import json
+from pathlib import Path
+
+import pytest
+from pydantic import ValidationError
+
+from pharmacy_mcp.application.harness import PharmacyHarness
+from pharmacy_mcp.config import settings
+from pharmacy_mcp.domain.models.tw_facts import LabelCandidate
+from pharmacy_mcp.domain.models.tw_profile import Profiles
+from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+from pharmacy_mcp.infrastructure.storage.tw_graph import SOURCES, build_graph
+
+
+@pytest.fixture
+def profiles(tmp_path, monkeypatch):
+    ingredients = {
+        "A": [("9200094000", "Apixaban")],
+        "B": [("2406003210", "ROSUVASTATIN CALCIUM")],
+        "C": [("2406002900", "SIMVASTATIN")],
+        "D": [("2012600220", "CLOPIDOGREL HYDROGEN SULPHATE")],
+        "E": [
+            ("9200088530", "SITAGLIPTIN PHOSPHATE(AS MONOHYDRATE PHOSPHATE SALT)"),
+            ("6820400710", "METFORMIN HCL (EQ TO METFORMIN HYDROCHLORIDE)"),
+        ],
+        "F": [("9200094000", "wrong")],
+        "G": [("2404100900", "DIGOXIN")],
+    }
+    ingredients["H"] = ingredients["D"] + [("0000", "unmapped")]
+    ingredients["I"] = ingredients["E"][1:]
+    ingredients["J"] = ingredients["A"] * 101
+    for source, (_, _, keys) in SOURCES.items():
+        with (tmp_path / f"tfda-{source}.csv").open(
+            "w", encoding="utf-8-sig", newline=""
+        ) as out:
+            w = csv.DictWriter(out, fieldnames=["許可證字號", *keys.split()])
+            w.writeheader()
+            for name, items in ingredients.items():
+                row = {"許可證字號": name}
+                if source in (36, 37):
+                    w.writerow({**row, "劑型": "注射劑" if name == "G" else "膜衣錠"})
+                elif source == 43:
+                    for code, drug in items:
+                        w.writerow({**row, "成分代碼": code, "成分名稱": drug})
+                elif source == 39:
+                    w.writerow(
+                        {
+                            **row,
+                            "仿單圖檔連結": "https://mcp.fda.gov.tw/exportpdf/" + name,
+                        }
+                    )
+                elif source == 34 and name == "D":
+                    w.writerow({**row, "批號": "recall-1"})
+                elif name == "A":
+                    w.writerow(row)
+    route = {
+        "permit": "A",
+        "url": "https://mcp.fda.gov.tw/exportpdf/A",
+        "document_sha256": "c" * 64,
+        "observed_at": "2026-12-13T01:00:00Z",
+        "effective_on": None,
+        "extractor": "fixture",
+        "kind": "route",
+        "section": "1",
+        "paragraph": 3,
+        "concept": "oral",
+        "population": "unspecified",
+        "assertion": "affirmed",
+    }
+    facts = tmp_path / "facts.jsonl"
+    facts.write_text(json.dumps(route))
+    with pytest.raises(ValidationError):
+        LabelCandidate.model_validate_json(json.dumps({**route, "section": "7"}))
+    path = tmp_path / "snapshot.db"
+    build_graph(tmp_path, path, facts=facts)
+    monkeypatch.setattr(settings, "tw_graph_path", str(path))
+    return PharmacyHarness()
+
+
+async def read(harness, permit, **ctx):
+    result = await harness.query(permit, sources=["tw-profile"], context=ctx)
+    assert result.status == "partial", result.errors
+    return result.data["provider_results"]["tw-profile"]
+
+
+@pytest.mark.asyncio
+async def test_single_combination_and_role_boundaries(profiles):
+    data = await read(profiles, "A", compare_permit="E", interactor="rifampin")
+    first, second = data["products"]
+    assert (
+        first["tw_route_candidate"] == "oral"
+        and first["taiwan_candidates"][0]["effective_on"] is None
+    )
+    assert first["us_references"]["apixaban"]["route"] == "oral"
+    assert data["labels"]["apixaban"]["jurisdiction"] == "US"
+    assert set(second["mechanisms"]) == {"metformin", "sitagliptin"}
+    assert second["us_references"]["metformin"]["composition"] == [
+        "metformin",
+        "sitagliptin",
+    ]
+    assert all(
+        second["us_references"]["metformin"][k]
+        for k in ("indication", "renal", "hepatic", "pediatric")
+    )
+    assert {r["target"] for r in data["comparison"]["components"]} == {
+        "different",
+        "unknown",
+    }
+    assert data["ddi"][0]["result"]["claims"][0]["direction"] == "decreased"
+    for permit in ["G", "I"]:
+        product = (await read(profiles, permit))["products"][0]
+        assert product["mapping"] == "mapped" and not product["us_references"]
+        assert product["tw_route_candidate"] is None
+
+
+@pytest.mark.asyncio
+async def test_prodrug_and_lifecycle_are_independent(profiles):
+    data = await read(profiles, "D", interactor="esomeprazole")
+    assert data["products"][0]["mechanisms"]["clopidogrel"]["prodrug"]
+    assert any(
+        e["attributes"].get("批號") == "recall-1"
+        for e in data["products"][0]["lifecycle"]
+    )
+    assert data["ddi"][0]["result"]["uncertainty"] == "unresolved"
+    report = await read(profiles, "B", compare_permit="C")
+    row = report["comparison"]["components"][0]
+    assert (
+        row["target"] == "same"
+        and row["same_target_action"]
+        and row["prodrug_difference"]
+    )
+    assert report["comparison"]["therapeutic_equivalence"] == "not_assessed"
+
+
+@pytest.mark.asyncio
+async def test_profile_fail_closed(profiles):
+    for permit, reason in [
+        ("F", "unknown"),
+        ("H", "incomplete"),
+        ("missing", "unknown"),
+        ("J", "truncated"),
+    ]:
+        data = await read(profiles, permit, compare_permit="A")
+        product = data["products"][0]
+        assert product["mapping"] == reason and not product["mechanisms"]
+        assert data["comparison"] == {"status": "insufficient_mapping"}
+    for ctx in [{"compare_permit": "A"}, {"interactor": "apixaban"}, {"dose": "10"}]:
+        assert (
+            await profiles.query("A", sources=["tw-profile"], context=ctx)
+        ).status == "error"
+
+
+def test_profiles_reject_label_drift():
+    book = Profiles.model_validate_json(
+        (
+            Path(__file__).parents[1] / "src/pharmacy_mcp/data/tw_profiles.json"
+        ).read_bytes()
+    )
+    book.references["metformin"].version = "bad"
+    with pytest.raises(ValueError):
+        book.check_sources(load_graph().reports["labels"])
+
+
+def test_fixed_denominator_keeps_permit_changes_separate(profiles):
+    import runpy
+    from contextlib import closing
+
+    from pharmacy_mcp.infrastructure.storage.tw_graph import connect
+
+    cli = runpy.run_path(str(Path(__file__).parents[1] / "scripts/tw_profile_audit.py"))
+    assert profiles
+    with closing(connect(Path(settings.tw_graph_path))) as db:
+        report = cli["compare"](db, db)
+        assert report["before"] == report["after"]
+        assert report["before"]["kinds"] == {"route": 1}
+        assert report["fixed_listed"] == 10 and report["source_changes"] == []
+        book = Profiles.model_validate_json(
+            (
+                Path(__file__).parents[1] / "src/pharmacy_mcp/data/tw_profiles.json"
+            ).read_bytes()
+        )
+        assert cli["mapping_summary"](db, book)["incomplete"] == 1

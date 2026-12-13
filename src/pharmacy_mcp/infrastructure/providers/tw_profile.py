@@ -1,0 +1,115 @@
+"""Explicit local crosswalk. Return source-linked comparisons and stopping conditions."""
+
+import asyncio
+import hashlib
+import sqlite3
+from importlib.resources import files
+from pathlib import Path
+from typing import Any
+
+from pharmacy_mcp.application.tw_profile import build_profile
+from pharmacy_mcp.domain.models.provider import ProviderQuery, ProviderResult
+from pharmacy_mcp.domain.models.response import (
+    ErrorDetail,
+    ResponseStatus,
+    SourceReference,
+)
+from pharmacy_mcp.domain.models.tw_profile import ProfileFilters, Profiles
+from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descriptor
+from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+from pharmacy_mcp.infrastructure.storage.tw_graph import profile_inputs
+
+
+class TaiwanProfileProvider:
+    descriptor = get_provider_descriptor("tw-profile")
+
+    def __init__(self, path: Path):
+        self.path = path
+
+    async def query(self, request: ProviderQuery) -> ProviderResult:
+        try:
+            return await asyncio.to_thread(self._read, request)
+        except (KeyError, ValueError, OSError, sqlite3.DatabaseError):
+            return ProviderResult(
+                provider_id=self.descriptor.id,
+                status=ResponseStatus.ERROR,
+                data=None,
+                errors=[
+                    ErrorDetail(
+                        provider=self.descriptor.id,
+                        code="invalid_profile",
+                        message="Check distinct permits, interactor, evidence versions and tw-graph/2 snapshot.",
+                    )
+                ],
+            )
+
+    def _read(self, request: ProviderQuery) -> ProviderResult:
+        filters = ProfileFilters.model_validate(request.context)
+        permits = [request.text.strip()]
+        if not permits[0] or permits[0] == filters.compare_permit:
+            raise ValueError("Invalid permits")
+        if filters.compare_permit:
+            permits.append(filters.compare_permit)
+        info, records = profile_inputs(self.path, permits)
+        raw = files("pharmacy_mcp").joinpath("data/tw_profiles.json").read_bytes()
+        profiles = Profiles.model_validate_json(raw)
+        graph = load_graph()
+        profiles.check_sources(graph.reports["labels"])
+        data = build_profile(records, profiles, graph, filters, request.limit)
+        data.update(
+            snapshot=info["snapshot"],
+            indexed_at=info["indexed_at"],
+            mapping_source=profiles.mapping_source,
+            profile_sha256=hashlib.sha256(raw).hexdigest(),
+            profile_observed=profiles.observed,
+        )
+        warnings = [
+            "僅供研究。美國仿單適用其版本、組成及途徑，不能代替台灣標示。台灣途徑候選尚未覆核，不能推定可換藥、調整劑量或判定安全。",
+            "未獨立覆核。回收批號、供應公告與註銷不同，不能由單一事件認定停產。",
+        ]
+        sources: dict[tuple[str, str], SourceReference] = {}
+
+        def cite(title: str, url: str, version: str) -> None:
+            sources[url, version] = SourceReference(
+                provider=self.descriptor.id, title=title, uri=url, version=version
+            )
+
+        for s in [*info["sources"], profiles.mapping_source]:
+            if s["id"] in {34, 36, 37, 39, 43, 104, 105, 106}:
+                cite(f"TFDA export {s['id']}", s["url"], s["sha256"])
+        for p in data["products"]:
+            if p["mapping"] != "mapped":
+                warnings.append("成分映射缺漏、含混或截斷，停止該藥品的機制推論。")
+            if p["facts_truncated"]:
+                warnings.append("仿單候選有截斷，請用 tw-facts 分頁。")
+            for fact in p["taiwan_candidates"]:
+                if fact["origin"] == "label":
+                    cite(p["permit"], fact["url"], fact["document_sha256"])
+
+        def labels(values: dict[str, Any]) -> None:
+            for label in values.values():
+                cite("US label · " + label["title"], label["url"], label["version"])
+
+        labels(data["labels"])
+        for lookup in data["ddi"]:
+            result = lookup["result"]
+            labels(result["labels"])
+            for study in result["research"].values():
+                cite(
+                    study["title"],
+                    study["url"],
+                    study.get("xml_sha256") or study["abstract_sha256"],
+                )
+            if table := result["role_source"]:
+                cite("FDA · Table 1", table["url"], table["table_sha256"])
+            if result["uncertainty"] == "unresolved":
+                warnings.append("研究差異未解，變因需另行驗證。")
+            if result["truncated"]:
+                warnings.append("使用 ddi-evidence 搭配原查詢與 next_cursor 續查。")
+        return ProviderResult(
+            provider_id=self.descriptor.id,
+            status=ResponseStatus.PARTIAL,
+            data=data,
+            sources=list(sources.values()),
+            warnings=list(dict.fromkeys(warnings)),
+        )

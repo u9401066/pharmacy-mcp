@@ -22,6 +22,15 @@ Taiwan candidate queries require a tw-graph/2 snapshot. Preserve partial status.
 {"query":"衛署藥製字第043330號","sources":["tw-facts"],"context":{"origin":"label","kind":"interaction","section":"7"}}
 ```
 
+## Taiwan pharmacology
+
+```jsonl
+{"query":"衛署藥製字第049719號","sources":["tw-profile"],"context":{"interactor":"esomeprazole"}}
+{"query":"衛署藥製字第049792號","sources":["tw-profile"],"context":{"compare_permit":"衛署藥製字第057940號","interactor":"fostamatinib"}}
+```
+
+Read products separately. Use the US label only as a jurisdiction-specific reference. Explain both the shared target and any difference in activation or measured entity. Preserve product restrictions and open questions. Follow a nested DDI cursor using ddi-evidence with its query and context.
+
 ## Interaction graph
 
 ```jsonl
