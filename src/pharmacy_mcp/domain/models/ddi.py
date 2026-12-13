@@ -1,0 +1,326 @@
+"""Keep substance roles, pair-specific reports and study endpoints distinct."""
+
+import hashlib
+import json
+from collections import defaultdict
+from copy import deepcopy
+from typing import Any, Literal
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class DDIFilters(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    system: Literal["drug", "pathway", "pmid", "signal", "compare"] = "drug"
+    axis: Literal["role", "study"] | None = None
+    partner: str | None = Field(default=None, min_length=1, max_length=150)
+    role: Literal["inhibitor", "inducer", "substrate"] | None = None
+    cursor: str | None = Field(default=None, max_length=100)
+
+
+def key(value: str) -> str:
+    return " ".join(value.casefold().replace("’", "'").split())
+
+
+Record = dict[str, Any]
+
+
+class StudyGroup(BaseModel):
+    """Curated co-exposures, not inferred from sharing a PMID."""
+
+    model_config = ConfigDict(extra="forbid")
+    pmid: str
+    context: str = Field(min_length=1)
+    coexposures: list[str] = Field(min_length=1)
+    targets: list[str] = Field(min_length=2)
+
+
+class DDIGraph:
+    """Exact-name adjacency indexes. No class expansion or strength extrapolation."""
+
+    def __init__(
+        self,
+        reports: Record,
+        table: Record,
+        snapshot: str,
+        groups: list[StudyGroup] | None = None,
+    ):
+        self.snapshot = snapshot
+        self.reports = reports
+        self.table = table
+        self.claims: dict[tuple[str, str], list[Record]] = defaultdict(list)
+        self.roles: dict[tuple[str, str], list[Record]] = defaultdict(list)
+        self.comparisons: dict[str, list[Record]] = defaultdict(list)
+        for claim in reports["claims"]:
+            trace = reports.get("traces", {}).get(tuple(sorted(claim["pair"])))
+            if trace:
+                claim.update(
+                    {
+                        "trace": trace["history"],
+                        "signals": trace["signals"],
+                        "studies": [*claim.get("studies", []), *trace["findings"]],
+                    }
+                )
+            for kind in {sig["kind"] for sig in claim.get("signals", [])}:
+                self.claims["signal", kind].append(claim)
+            for drug in claim["pair"]:
+                self.claims["drug", key(drug)].append(claim)
+            pathways = {
+                *claim["pathways"],
+                *(
+                    path
+                    for study in claim.get("studies", [])
+                    for path in study.get("pathways", [])
+                ),
+            }
+            for pathway in pathways:
+                self.claims["pathway", key(pathway)].append(claim)
+            for pmid in sorted({r["pmid"] for r in claim.get("studies", [])}):
+                self.claims["pmid", pmid].append(claim)
+        for row in table["edges"]:
+            for field in ("drug", "pathway"):
+                self.roles[field, key(row[field])].append(row)
+
+        for group in groups or []:
+            for fixed in group.coexposures:
+                observations: dict[str, Record] = {}
+                for target in group.targets:
+                    trace = reports["traces"].get(tuple(sorted((fixed, target))), {})
+                    matched = [
+                        f
+                        for f in trace.get("findings", [])
+                        if f["pmid"] == group.pmid
+                        and f["design"] == "human_pk"
+                        and f["endpoint"].startswith(target + " AUC")
+                    ]
+                    if len(matched) != 1 or target in observations or target == fixed:
+                        raise ValueError("Invalid or ambiguous study comparison")
+                    observations[target] = {
+                        "drug": target,
+                        "finding": matched[0],
+                        "signals": trace["signals"],
+                    }
+                for drug, anchor in observations.items():
+                    for other, candidate in observations.items():
+                        if other != drug:
+                            self.comparisons[drug].append(
+                                {
+                                    "basis": "same_study",
+                                    "coexposure": fixed,
+                                    "pmid": group.pmid,
+                                    "context": group.context,
+                                    "endpoint": "AUC",
+                                    "anchor": anchor,
+                                    "candidate": candidate,
+                                }
+                            )
+
+    def _compare(self, drug: str, partner: str, axis: str | None) -> list[Record]:
+        rows = (
+            []
+            if axis == "role"
+            else [
+                r
+                for r in self.comparisons.get(drug, [])
+                if not partner or partner == r["candidate"]["drug"]
+            ]
+        )
+        if axis != "study":
+            for anchor in self.roles.get(("drug", drug), []):
+                for other in self.roles["pathway", key(anchor["pathway"])]:
+                    if other["drug"] == drug or (partner and other["drug"] != partner):
+                        continue
+                    if anchor["role"] == other["role"]:
+                        basis = "same_role"
+                    elif {anchor["role"], other["role"]} == {"inducer", "inhibitor"}:
+                        basis = "opposite_modulation"
+                    else:
+                        continue
+                    rows.append({"basis": basis, "anchor": anchor, "candidate": other})
+        return sorted(
+            rows,
+            key=lambda r: (
+                r["basis"] != "same_study",
+                r["candidate"]["drug"],
+                r["basis"],
+            ),
+        )
+
+    def _paths(self, a: str, b: str) -> list[Record]:
+        paths = []
+        for actor, target in sorted(((a, b), (b, a))):
+            for mod in self.roles.get(("drug", actor), []):
+                if mod["role"] == "substrate":
+                    continue
+                for sub in self.roles.get(("drug", target), []):
+                    if sub["role"] == "substrate" and mod["pathway"] == sub["pathway"]:
+                        paths.append(
+                            {
+                                "basis": "shared_pathway_only",
+                                "modulator": mod,
+                                "substrate": sub,
+                            }
+                        )
+        return paths
+
+    def lookup(self, text: str, filters: DDIFilters, limit: int) -> Record:
+        q = key(text)
+        partner = key(filters.partner or "")
+        if not q or (
+            "partner" in filters.model_fields_set
+            and (
+                not partner
+                or q == partner
+                or filters.system not in {"drug", "compare"}
+                or filters.role
+            )
+        ):
+            raise ValueError("Invalid partner")
+        if (filters.system == "compare" and filters.role) or (
+            filters.axis and filters.system != "compare"
+        ):
+            raise ValueError("Invalid comparison filters")
+        if filters.system == "signal" and (
+            filters.role
+            or q
+            not in {"context_difference", "discordant_results", "source_discrepancy"}
+        ):
+            raise ValueError("Invalid signal")
+        if filters.system == "pmid" and (
+            filters.role or not q.isascii() or not q.isdecimal()
+        ):
+            raise ValueError("Invalid PMID")
+        token = hashlib.sha256(
+            json.dumps(
+                [self.snapshot, q, filters.model_dump(exclude={"cursor"})]
+            ).encode()
+        ).hexdigest()
+        start = 0
+        if filters.cursor is not None:
+            prefix, _, pos = filters.cursor.partition(".")
+            if (
+                prefix != token
+                or not pos.isascii()
+                or not pos.isdecimal()
+                or len(pos) > 9
+            ):
+                raise ValueError("Invalid cursor")
+            start = int(pos)
+        index = (filters.system, q)
+        claims = [
+            c
+            for c in self.claims.get(index, [])
+            if not filters.role and (not partner or partner in c["pair"])
+        ]
+        roles = [
+            r
+            for r in self.roles.get(index, [])
+            if not partner and (not filters.role or filters.role == r["role"])
+        ]
+        paths = self._paths(q, partner) if partner and filters.system == "drug" else []
+        comparisons = (
+            self._compare(q, partner, filters.axis)
+            if filters.system == "compare"
+            else []
+        )
+        items = [
+            (name, row)
+            for name, group in (
+                ("claims", claims),
+                ("paths", paths),
+                ("roles", roles),
+                ("comparisons", comparisons),
+            )
+            for row in group
+        ]
+        if start and start >= len(items):
+            raise ValueError("Out of range")
+        page: dict[str, list[Record]] = {
+            "claims": [],
+            "paths": [],
+            "roles": [],
+            "comparisons": [],
+        }
+        for name, row in items[start : start + limit]:
+            page[name].append(row)
+        for n, c in enumerate(page["claims"]):
+            findings = c.get("studies", [])
+            levels = {self.reports["research"][s["pmid"]]["checked"] for s in findings}
+            page["claims"][n] = {
+                **c,
+                "research_status": "section_checked"
+                if "fulltext_section" in levels
+                else "abstract_checked"
+                if findings
+                else "not_linked",
+                "research_scope": "pair" if findings else "none",
+            }
+        labels = {
+            c["label"]: self.reports["labels"][c["label"]]
+            for c in page["claims"]
+            if c["label"]
+        }
+        studies = {
+            s["pmid"]: self.reports["research"][s["pmid"]]
+            for c in page["claims"]
+            for s in c.get("studies", [])
+        }
+        edges = page["roles"] + [
+            path[field]
+            for path in page["paths"]
+            for field in ("modulator", "substrate")
+        ]
+        for comparison in page["comparisons"]:
+            if comparison["basis"] == "same_study":
+                for member in ("anchor", "candidate"):
+                    for signal in comparison[member]["signals"]:
+                        for pid in signal["contexts"]:
+                            studies[pid] = self.reports["research"][pid]
+                pid = comparison["pmid"]
+                studies[pid] = self.reports["research"][pid]
+            else:
+                edges.extend([comparison["anchor"], comparison["candidate"]])
+        table = None
+        if edges:
+            table = {k: self.table[k] for k in ("url", "version", "table_sha256")}
+            table["notes"] = {
+                str(i): self.table["notes"][str(i)]
+                for edge in edges
+                for i in edge["notes"]
+            }
+        more = start + limit < len(items)
+        return deepcopy(
+            {
+                "schema": "ddi-evidence/3",
+                "snapshot": self.snapshot,
+                "review": self.reports["review"],
+                "retrieved_on": self.reports["retrieved_on"],
+                "resolution": "comparison_only"
+                if comparisons
+                else "reported"
+                if claims
+                else "mechanism_only"
+                if paths or roles
+                else "unknown",
+                "counts": {
+                    "claims": len(claims),
+                    "roles": len(roles),
+                    "paths": len(paths),
+                    "comparisons": len(comparisons),
+                },
+                **page,
+                "labels": labels,
+                "research": studies,
+                "role_source": table,
+                "uncertainty": "unresolved"
+                if any(c.get("signals") for c in claims)
+                or any(
+                    r[side].get("signals")
+                    for r in comparisons
+                    for side in ("anchor", "candidate")
+                )
+                else "not_assessed",
+                "truncated": more,
+                "next_cursor": f"{token}.{start + limit}" if more else None,
+            }
+        )

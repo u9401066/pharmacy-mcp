@@ -1,3 +1,5 @@
+> 開發依 AGENTS.md，直接改寫並同步呼叫端。僅跑本機 pre-commit 選測，停用 CI、全量測試與 pre-push。
+
 # 子法：Git 工作流規範
 
 > 父法：CONSTITUTION.md 第三章

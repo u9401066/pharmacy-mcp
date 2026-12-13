@@ -97,7 +97,7 @@ class TaiwanDrugService:
 
         return {
             "drug_name": drug_name,
-            "found": coverage_check.get("is_covered", False),
+            "found": coverage_check.get("listed", coverage_check.get("is_covered")),
             "coverage": coverage_check,
             "source": "NHI Query",
         }
@@ -122,11 +122,14 @@ class TaiwanDrugService:
                 "note": "價格為健保支付點數，實際金額依健保署公告為準",
             }
 
+        status = self._nhi_client.get_index_status()
         return {
             "nhi_code": nhi_code,
-            "found": False,
+            "found": False
+            if status.get("fresh", True) and status.get("ready")
+            else None,
             "price_info": None,
-            "note": "未找到此健保代碼，請確認代碼正確性",
+            "note": "未取得有效支付價，請核對資料版本、代碼與有效期間。",
         }
 
     async def search_nhi_drugs(

@@ -14,6 +14,12 @@ PK/DDI 模擬整合成一個可追溯的藥品查詢入口。
 > 目前為 1.0 prerelease。所有內容只供參考，不構成醫療建議，也不能取代藥師、醫師或
 > 經驗證的臨床決策支援系統。
 
+[安裝 Codex／Claude Code Plugin、建立藥品圖譜與追蹤公告](docs/agent-plugin.md)
+
+[交互作用機制圖譜](docs/architecture/ddi-evidence.md)支援配對、機制、PMID、未解差異與藥物比較。418 條角色關係、107 組配對，其中 99 組有原始研究連結。藥理比較限研究用途，尚未獨立覆核。見[兩條長期主線](ROADMAP.md)。
+
+[台灣結構化查詢](docs/agent-plugin.md)可用 `tw-facts` 依藥證、成分碼、ATC 或概念查未覆核候選。[資料完整性報告](docs/architecture/audits/tw-20261213-r2.json)分開統計仿單連結、藥證欄位對照及實際抽取。
+
 ## 為什麼需要這個入口
 
 - **Agent 只需一個入口：** `query_pharmacy` 依 capability 或明確來源路由，
@@ -27,7 +33,7 @@ PK/DDI 模擬整合成一個可追溯的藥品查詢入口。
   來源失敗時，其餘成功資料以 `partial` 回傳。
 - **預設能接醫院：** FHIR 只讀；file/SQL/vector/web 都由管理者設定邊界，
   agent 不能自行指定路徑、SQL、endpoint 或 URL。
-- **主動偵測來源漂移：** 每週排程檢查 18 個官方 API/資料集入口，且不下載
+- **主動偵測來源漂移：** 維運工具可檢查 18 個官方 API/資料集入口，且不下載
   台灣的大型資料檔。
 - **FastMCP 可部署：** 本機可用 stdio，也可把同一份工具目錄掛載成
   SSE/Streamable HTTP；service 與 ASGI app 都採 lazy initialization。
@@ -106,8 +112,7 @@ credential 需求與 adapter 是否已註冊。完整內容見[資料來源總�
 
 ## 台灣健保與院內設定
 
-NHI provider 會按需下載官方月 CSV，再以 atomic replace 建立版本化 SQLite
-索引。同一查詢可合併健保碼、支付價、ATC、有效日期、TFDA 與給付規則。詳見
+NHI 預設使用維運方匯入的月資料，依台北日期檢查支付價起迄。TFDA 與 NHI 各自查詢。詳見
 [台灣健保複合查詢](docs/taiwan-nhi.md)。
 
 設定 `PHARMACY_MCP_FHIR_BASE_URL` 後才會註冊醫院 adapter。Bearer token 由
@@ -131,17 +136,13 @@ Agent 必須保留七個欄位、不得自行補足缺失的臨床事實，
 ## 開發
 
 ```bash
-uv sync --all-extras
-uv run pytest
-uv run ruff check src tests examples scripts
-uv run mypy src
-uv run mkdocs build --strict
-uv run python scripts/check_source_health.py
+uv sync --locked --extra dev
+git config --local core.hooksPath .githooks
+# Stage only the intended changes first
+git hook run pre-commit
 ```
 
-本 repo 使用分段 Conventional Commits、持續更新 Memory Bank、多 Python 版本
-CI、每週公共來源健康檢查和 GitHub Pages 文件部署。詳見
-[CONTRIBUTING.md](CONTRIBUTING.md) 與
+[AGENTS.md](AGENTS.md) · [CONTRIBUTING.md](CONTRIBUTING.md) 與
 [SECURITY.md](SECURITY.md)。
 
 ## 授權

@@ -1,0 +1,56 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261213-study",
+  "observed": "2026-12-13",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "p8": {
+      "query": "\"Perpetrator Characteristics\" AND azole",
+      "observed": "2026-12-13",
+      "limit": 12,
+      "pmids": [
+        "34273071"
+      ],
+      "total": 1,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "34273071": {
+      "pmid": "34273071",
+      "title": "Perpetrator Characteristics of Azole Antifungal Drugs on Three Oral Factor Xa Inhibitors Administered as a Microdosed Cocktail.",
+      "year": "2022",
+      "doi": "10.1007/s40262-021-01051-9",
+      "abstract_sha256": "49b7b14c82c05986398bfaa0e288380cc596fe324d25b6b94d49147b0dda868c",
+      "pmcid": "PMC8761715",
+      "xml_sha256": "d7b95e23dbb1c11d7bdf6b59822c9cdbc85ced73ce62e90b29abac7c0b65b75b"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "ketoconazole",
+        "apixaban"
+      ],
+      "searches": [
+        "p8"
+      ],
+      "findings": [
+        {
+          "pmid": "34273071",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "apixaban AUC and Cmax",
+          "direction": "increased",
+          "observation": "Twelve healthy volunteers, single oral 25 microgram apixaban dose in cocktail, single ketoconazole dose one hour earlier. Separate from the longer pretreatment in PMID 25377242.",
+          "pathways": [],
+          "measurements": {
+            "auc_ratio": 1.64,
+            "cmax_ratio": 1.5
+          },
+          "locator": "Table 1 and Results"
+        }
+      ]
+    }
+  ]
+}

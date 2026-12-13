@@ -66,6 +66,13 @@ class UnifiedQueryService:
             )
             for provider_id in missing
         ]
+        if not providers and not errors:
+            errors.append(
+                ErrorDetail(
+                    code="no_matching_provider",
+                    message="No configured provider supports these capabilities.",
+                )
+            )
         results = await asyncio.gather(
             *(self._query_provider(provider, request) for provider in providers)
         )
@@ -147,7 +154,7 @@ class UnifiedQueryService:
 
 
 def _deduplicate_sources(sources: list[SourceReference]) -> list[SourceReference]:
-    unique: dict[tuple[str, str | None], SourceReference] = {}
+    unique: dict[tuple[str, str | None, str | None], SourceReference] = {}
     for source in sources:
-        unique[(source.provider, source.uri)] = source
+        unique[(source.provider, source.uri, source.version)] = source
     return list(unique.values())

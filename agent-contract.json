@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "display_name": "Pharmacy",
+  "repository": "https://github.com/u9401066/pharmacy-mcp",
+  "runtime_peer_dependencies": [],
+  "optional_inputs": ["medication_identifier", "ingredient", "evidence_question"],
+  "provides": {
+    "kind": "medication_evidence",
+    "required_fields": ["schema_version", "status", "data", "sources", "warnings", "errors", "meta"],
+    "supports": ["identity", "lifecycle", "reimbursement", "interaction", "label", "indication"]
+  },
+  "handoff_fields": ["kind", "source_commit", "input_sha256", "limitations", "payload"],
+  "agent_guidance": [
+    "Wrap the unmodified QueryResponse v1 in payload. Use the verified software commit and the SHA-256 of authorized de-identified input bytes. Stop if either is unknown.",
+    "Preserve uncertainty, jurisdiction, dates and snapshot identity. Never infer clinical suitability or current availability from absence."
+  ]
+}

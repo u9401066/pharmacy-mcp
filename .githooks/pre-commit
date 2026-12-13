@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+git diff --cached --check
+python_files=()
+tests=()
+while IFS= read -r -d '' path; do
+    case "$path" in
+        *.py) python_files+=("$path") ;;
+    esac
+    case "$path" in
+        tests/test_*.py) tests+=("$path") ;;
+        src/*/providers/*.py|src/*/models/provider.py) tests+=(tests/test_unified_query.py) ;;
+        src/*/nhi.py|src/*/nhi_index.py|src/*/taiwan_drug.py)
+            tests+=(tests/test_nhi_index.py tests/test_taiwan_api.py tests/test_legacy_gateways.py::test_taiwan_service_routes_all_atomic_query_modes) ;;
+        src/*/interaction.py|src/*/ddi*.py|src/*/data/ddi*.json) tests+=(tests/test_interaction_simulation.py) ;;
+        src/*/cli.py|src/*/harness.py) tests+=(tests/test_harness.py) ;;
+        src/*.py)
+            match="tests/test_${path##*/}"
+            if [[ -f "$match" ]]; then tests+=("$match"); fi ;;
+    esac
+    case "$path" in
+        plugins/*|.agents/plugins/*|agent-contract.json|*/ddi*.py|*/ddi*.json) tests+=(tests/test_agent_plugin.py tests/test_ddi.py) ;;
+        */tw_graph*.py|*/tw_facts*.py|*/tw_label_html.py|*/tw_snapshot*.py) tests+=(tests/test_tw_graph.py) ;;
+    esac
+done < <(git diff --cached --name-only -z --diff-filter=ACMR)
+run=(uv run --locked --extra dev)
+if (( ${#python_files[@]} )); then
+    if [[ "${1:-}" == "--format" ]]; then
+        git diff --quiet -- "${python_files[@]}" || { echo "Stage or separate partial changes first"; exit 1; }
+        "${run[@]}" ruff check --fix --select I,F401 "${python_files[@]}"
+        "${run[@]}" ruff format "${python_files[@]}"
+        exit 0
+    fi
+    "${run[@]}" ruff check "${python_files[@]}"
+    "${run[@]}" ruff format --check "${python_files[@]}"
+    sources=()
+    for path in "${python_files[@]}"; do
+        if [[ "$path" == src/* ]]; then sources+=("$path"); fi
+    done
+    if (( ${#sources[@]} )); then
+        "${run[@]}" mypy --follow-imports=silent "${sources[@]}"
+    fi
+fi
+if (( ${#tests[@]} )); then
+    mapfile -t selected < <(printf '%s\n' "${tests[@]}" | sort -u)
+    printf 'Selected %s\n' "${selected[@]}"
+    "${run[@]}" pytest -q --tb=short -o addopts= "${selected[@]}"
+fi

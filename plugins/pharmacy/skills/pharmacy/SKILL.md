@@ -1,0 +1,28 @@
+---
+name: pharmacy
+description: Resolve Taiwan drug permits, ingredients and product history, inspect NHI listings and explain drug interaction evidence. Use for traceable medication facts, including recalls, supply notices and cancellations.
+---
+
+Use the pharmacy MCP server. Call list_knowledge_sources first if readiness is
+unknown. Use query_pharmacy with explicit sources and minimal public identifiers.
+Do not send patient records, credentials or hospital context. Never install or
+refresh datasets from a query. For missing software or snapshots, report the gap.
+
+- For local TFDA relationships use tw-graph. For payment items use tw-nhi.
+  For interactions, comparisons, unresolved differences, pathways or PMID use ddi-evidence. Never infer therapeutic substitution. Keep claims, study endpoints and shared-path hypotheses separate. See [examples](references/query.md).
+- Prefer exact identifiers. For ambiguous names show candidates and ask for a
+  permit, form or strength. Never collapse salts, combinations or strengths.
+- Preserve structuredContent, sources, limitations, dates, errors and warnings.
+  Do not infer a discontinuation from a missing listing, lack of reimbursement
+  from missing data, or safety from a missing interaction. Label simulation
+  separately. Never generate individual treatment or substitution advice.
+- For a literature handoff pass only verified ingredient names and public IDs.
+  The host manages other plugins. Do not recursively call another agent.
+
+If MCP is unavailable, the installed pharmacy-query CLI has the same v1 envelope.
+Read status even when the process exits successfully. Stop on error.
+
+For TW structured candidates explicitly request tw-facts. Keep permit_field
+and label origins separate. Report assertion, population, exposure, comparator,
+source section and unreviewed status. Unknown never means safe. For authorized
+offline curation only, use the [curation steps](references/tw-curation.md).

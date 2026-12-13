@@ -1,24 +1,13 @@
 # Operations and source health
 
-## Quality gates
+## Local pre-commit
 
-Run the same local gates used by CI before release:
-
-```bash
-uv sync --locked --all-extras --dev
-uv run ruff format --check src tests examples scripts
-uv run ruff check src tests examples scripts
-uv run mypy src
-uv run bandit -r src -c pyproject.toml -q
-uv run pytest --cov=pharmacy_mcp --cov-report=term
-uv run mkdocs build --strict
-uv build
-```
+Configure `git config --local core.hooksPath .githooks`, stage the intended files,
+then run `git hook run pre-commit`. Follow AGENTS.md for focused checks only.
 
 ## Public-source drift
 
-`.github/workflows/source-health.yml` runs every Monday and can also be started
-manually. It executes `scripts/check_source_health.py`, which concurrently
+For operational use outside the development checks, `scripts/check_source_health.py`
 probes 18 surfaces:
 
 - RxNorm and RxClass
@@ -49,9 +38,3 @@ index only after validation succeeds.
 TFDA publishes the permit datasets as ZIP-compressed JSON. The adapter accepts
 exactly one JSON member, enforces an uncompressed-size ceiling, and caches the
 validated records for seven days.
-
-## GitHub Pages
-
-The Pages workflow builds MkDocs in strict mode, uploads the official Pages
-artifact, and deploys only from `main`. In repository Settings → Pages, select
-**GitHub Actions** as the source after the first push.

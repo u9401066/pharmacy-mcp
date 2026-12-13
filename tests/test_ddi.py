@@ -1,0 +1,280 @@
+"""Guard the distinction between mechanism roles, reports and original evidence."""
+
+import json
+import runpy
+from pathlib import Path
+
+import pytest
+
+from pharmacy_mcp.application.harness import PharmacyHarness
+from pharmacy_mcp.domain.models.ddi import DDIFilters
+from pharmacy_mcp.domain.models.ddi_batch import EvidenceBatch
+from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+
+DATA = Path(__file__).resolve().parents[1] / "src/pharmacy_mcp/data"
+SCRIPT = Path(__file__).resolve().parents[1] / "scripts/ddi_update.py"
+
+
+def lookup(q, limit=10, **ctx):
+    return load_graph().lookup(q, DDIFilters(**ctx), limit)
+
+
+def test_frozen_table_and_reference_integrity():
+    graph = load_graph()
+    table = graph.table
+    assert len(table["edges"]) == 418
+    assert len({r["drug"] for r in table["edges"]}) == 244
+    assert len({r["pathway"] for r in table["edges"]}) == 17
+    for edge in table["edges"]:
+        assert edge["role"] in {"substrate", "inducer", "inhibitor"}
+        assert all(str(i) in table["notes"] for i in edge["notes"])
+        assert 1 <= edge["row"] <= table["rows"]
+    base = json.loads((DATA / "ddi_evidence.json").read_text())
+    assert len(base["claims"]) == 86
+    assert len({frozenset(c["pair"]) for c in base["claims"]}) == 75
+    reports = graph.reports
+    assert len({c["id"] for c in reports["claims"]}) == len(reports["claims"]) >= 118
+    assert len({frozenset(c["pair"]) for c in reports["claims"]}) >= 107
+    for claim in reports["claims"]:
+        assert len(set(claim["pair"])) == 2
+        assert all(d == d.casefold() for d in claim["pair"])
+        if claim["label"]:
+            assert claim["sections"] and reports["labels"][claim["label"]]["version"]
+        else:
+            assert any(s["relation"] == "primary_source" for s in claim["studies"])
+        for study in claim.get("studies", []):
+            meta = reports["research"][study["pmid"]]
+            assert (
+                meta["checked"] in {"abstract", "fulltext_section"}
+                and meta["pmid"] == study["pmid"]
+            )
+            assert not meta.get("doi") or meta["doi"].startswith("10.")
+
+
+def test_role_context_footnotes_and_metabolites():
+    assert not lookup("bupropion", role="substrate")["roles"]
+    assert lookup("selexipag")["roles"][0]["entity"] == "ACT-333679"
+    assert lookup("warfarin", role="substrate")["roles"][0]["entity"] == "S-warfarin"
+    assert lookup("rifampin", role="inhibitor")["role_source"]["notes"] == {
+        "13": "限單次給藥。"
+    }
+    data = lookup("ketoconazole", partner="midazolam")
+    assert data["resolution"] == "mechanism_only" and not data["claims"]
+    assert data["paths"] == lookup("midazolam", partner="ketoconazole")["paths"]
+    assert data["paths"][0]["modulator"]["pathway"] == "CYP3A"
+    assert lookup("midazolam", partner="triazolam")["resolution"] == "unknown"
+    assert lookup("CYP3A4", system="pathway", role="inhibitor")["roles"] == []
+
+
+def test_study_links_preserve_surrogates_modeling_and_outcomes():
+    data = lookup("omeprazole", partner="clopidogrel")
+    assert set(data["research"]) == {"20925534", "18206732"}
+    assert [s["relation"] for s in data["claims"][0]["studies"]] == [
+        "supporting_endpoint",
+        "different_endpoint",
+    ]
+    data = lookup("24971633", system="pmid")
+    assert {s["design"] for s in data["claims"][0]["studies"]} == {
+        "human_pk",
+        "in_vitro",
+        "PBPK",
+    }
+    assert data["claims"][0]["research_status"] == "abstract_checked"
+    assert (
+        lookup("conivaptan", partner="digoxin")["claims"][0]["research_status"]
+        == "not_linked"
+    )
+    assert {
+        c["direction"] for c in lookup("rifampin", partner="clopidogrel")["claims"]
+    } == {"increased"}
+    assert (
+        lookup("rifampin", partner="apixaban")["claims"][0]["direction"] == "decreased"
+    )
+    assert lookup("diltiazem", partner="apixaban")["labels"] == {}
+    assert len(lookup("25377242", system="pmid")["claims"]) == 2
+    data["claims"][0]["studies"].clear()
+    assert lookup("24971633", system="pmid")["claims"][0]["studies"]
+
+
+def test_pathway_paging_is_bounded_and_scoped():
+    page = lookup("CYP3A", system="pathway", role="inhibitor", limit=2)
+    assert page["truncated"] and len(page["roles"]) == 2
+    next_page = lookup(
+        "CYP3A", system="pathway", role="inhibitor", limit=2, cursor=page["next_cursor"]
+    )
+    assert page["roles"] != next_page["roles"]
+    with pytest.raises(ValueError):
+        lookup("CYP3A", system="pathway", role="substrate", cursor=page["next_cursor"])
+    assert len(lookup("digoxin", partner="captopril")["claims"]) == 2
+
+
+@pytest.mark.asyncio
+async def test_harness_citations_and_failures():
+    harness = PharmacyHarness()
+    source = ["ddi-evidence"]
+    report = await harness.query(
+        "repaglinide", sources=source, context={"partner": "clopidogrel"}
+    )
+    assert len(report.sources) == 3
+    assert any(s.uri.endswith("/24971633/") for s in report.sources)
+    hypothesis = await harness.query(
+        "ketoconazole", sources=source, context={"partner": "midazolam"}
+    )
+    assert hypothesis.status == "partial"
+    for ctx in [
+        {"partner": None},
+        {"partner": "a"},
+        {"system": "pmid", "partner": "b"},
+        {"role": "bogus"},
+        {"drug": "x"},
+    ]:
+        assert (await harness.query("a", sources=source, context=ctx)).status == "error"
+
+
+def test_trace_all_70_and_exclude_unverified_leads():
+    batch = EvidenceBatch.model_validate_json(
+        (DATA / "ddi_batches/20261213-p0.json").read_bytes()
+    )
+    base = json.loads((DATA / "ddi_evidence.json").read_text())["claims"]
+    missing = {frozenset(c["pair"]) for c in base} - {
+        frozenset(c["pair"]) for c in base if c.get("studies")
+    }
+    assert {frozenset(d.pair) for d in batch.decisions if not d.new} == missing
+    assert len(missing) == 70
+    assert sum(d.new for d in batch.decisions) == 32
+    assert sum(bool(d.gap) for d in batch.decisions) == 8
+    assert len(batch.papers) == 79 and len(batch.searches) == 151
+    assert sum(len(d.findings) for d in batch.decisions) == 113
+    data = lookup("apixaban", partner="heparin")
+    assert not data["research"] and data["claims"][0]["trace"][0]["lead_pmids"] == [
+        "22398784"
+    ]
+    assert "22398784" in lookup("apixaban", partner="enoxaparin")["research"]
+    assert {
+        f["relation"]
+        for f in lookup("warfarin", partner="clopidogrel")["claims"][0]["studies"]
+    } == {"association", "different_endpoint"}
+    assert (
+        lookup("34273071", system="pmid", limit=1)["claims"][0]["research_status"]
+        == "section_checked"
+    )
+
+
+@pytest.mark.asyncio
+async def test_signal_keeps_context_and_uncertainty():
+    result = await PharmacyHarness().query(
+        "captopril", sources=["ddi-evidence"], context={"partner": "digoxin"}
+    )
+    assert result.status == "partial"
+    data = result.data["provider_results"]["ddi-evidence"]
+    assert data["uncertainty"] == "unresolved"
+    assert set(data["research"]) == {"11471775", "1711623"}
+    claim = data["claims"][0]
+    assert claim["research_scope"] == "pair"
+    assert {s["direction"] for s in claim["studies"]} == {
+        "increased",
+        "no_significant_change",
+    }
+    assert "heart_failure_severity" in claim["signals"][0]["variables"]
+    assert (
+        len(
+            {
+                frozenset(c["pair"])
+                for c in lookup("discordant_results", system="signal")["claims"]
+            }
+        )
+        >= 3
+    )
+    study = lookup("source_discrepancy", system="signal")["claims"][0]["studies"][0]
+    assert "auc_ratio" not in study["measurements"]
+    with pytest.raises(ValueError):
+        lookup("unconfirmed", system="signal")
+
+
+def test_comparison_roles_and_study_endpoints_are_separate():
+    data = lookup("midazolam", system="compare", partner="triazolam")
+    assert (
+        data["resolution"] == "comparison_only"
+        and not data["paths"]
+        and not data["claims"]
+    )
+    assert data["comparisons"][0]["basis"] == "same_role" and data["role_source"]
+    assert (
+        lookup("rifampin", system="compare", partner="ketoconazole", axis="role")[
+            "comparisons"
+        ][0]["basis"]
+        == "opposite_modulation"
+    )
+    assert (
+        lookup("ketoconazole", system="compare", partner="midazolam")["resolution"]
+        == "unknown"
+    )
+    data = lookup("apixaban", system="compare", partner="rivaroxaban", axis="study")
+    row = next(c for c in data["comparisons"] if c["coexposure"] == "fluconazole")
+    assert row["pmid"] in data["research"] and not data["role_source"]
+    paired = lookup("apixaban", partner="ketoconazole")
+    assert {"25377242", "34273071"} <= paired["research"].keys()
+    assert any(
+        d["coexposure"] == "ketoconazole"
+        and d["anchor"]["finding"]["measurements"]["auc_ratio"] == 1.64
+        for d in data["comparisons"]
+    )
+    assert row["anchor"]["finding"]["direction"] == "no_significant_change"
+    assert row["candidate"]["finding"]["measurements"]["auc_ratio"] == 1.27
+    page = lookup("edoxaban", system="compare", limit=1)
+    assert page["uncertainty"] == "unresolved" and page["truncated"]
+    with pytest.raises(ValueError):
+        lookup("edoxaban", system="compare", axis="role", cursor=page["next_cursor"])
+    with pytest.raises(ValueError):
+        lookup("midazolam", axis="study")
+
+
+def test_local_pack_and_reject_unlinked_evidence(tmp_path):
+    script = runpy.run_path(str(SCRIPT))
+    assert len(script["plan"]("all", None, 10)) >= 107
+    assert len(script["plan"]("signals", None, 10)) >= 6
+    summary = script["audit"]()
+    assert summary["pairs"] - summary["linked_pairs"] == len(
+        script["plan"]("gaps", None, 10)
+    )
+    assert summary["linked_pairs"] >= 99
+    path = tmp_path / "extra.json"
+    path.write_text('[["alpha", "beta"],["beta", "alpha"]]')
+    assert len(script["plan"]("all", None, 10, path)) == summary["pairs"] + 1
+    batch = json.loads((DATA / "ddi_batches/20261213-p0.json").read_text())
+    first = batch["decisions"][0]
+    first["findings"][0]["pmid"] = "999999999"
+    review = tmp_path / "review.jsonl"
+    review.write_text(json.dumps(first))
+    out = tmp_path / "20261214-test.json"
+    search = {
+        "q": "example",
+        "limit": 10,
+        "observed": "2026-12-14",
+        "warnings": [],
+        "total": 1,
+        "items": [
+            {
+                "pmid": "999999999",
+                "abstract": "private synthetic text",
+                "title": "example",
+                "year": 2026,
+                "publication_types": ["Review"],
+            }
+        ],
+    }
+    (tmp_path / "1.json").write_text(json.dumps(search))
+    with pytest.raises(ValueError, match="primary article"):
+        script["pack"](tmp_path, review, out)
+    search["items"][0]["publication_types"] = ["Clinical Trial"]
+    (tmp_path / "1.json").write_text(json.dumps(search))
+    script["pack"](tmp_path, review, out)
+    assert "private synthetic text" not in out.read_text()
+    with pytest.raises(FileExistsError):
+        script["pack"](tmp_path, review, out)
+    payload = json.loads(out.read_text())
+    payload["searches"]["1"]["pmids"] = []
+    with pytest.raises(ValueError, match="retrieved article"):
+        EvidenceBatch.model_validate(payload)
+    with pytest.raises(ValueError):
+        script["search_file"](tmp_path, "../bad")

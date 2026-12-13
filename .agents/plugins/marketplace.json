@@ -1,0 +1,10 @@
+{
+  "name": "pharmacy-tools",
+  "interface": {"displayName": "Pharmacy"},
+  "plugins": [{
+    "name": "pharmacy",
+    "source": {"source": "local", "path": "./plugins/pharmacy"},
+    "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+    "category": "Productivity"
+  }]
+}

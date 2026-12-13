@@ -1,0 +1,122 @@
+# 交互作用機制圖譜與文獻回查
+
+藥品查詢層對每個配對回答三件事。哪個成分或代謝物影響哪個路徑、哪個終點在什麼條件下改變，以及資料能支持到哪裡。文獻探索交給 PubMed Search MCP。圖譜保存能檢驗特定主張的來源關係，使用者不必為每次查詢重新搜尋文獻。
+
+## 何時追到原研究
+
+| 問題 | 最適合的來源與處理方式 |
+|---|---|
+| 特定產品在某地區如何標示 | 保留該地區仿單、版本、生效日與章節。研究不能代替主管機關的標示 |
+| 哪些成分是受質、抑制劑、誘導劑 | 保留主管機關的角色分類、註腳、作用實體與來源座標。相同路徑只產生候選 |
+| 作用是直接抑制、代謝物介導或藥效加成 | 優先比對原始體外實驗、人體探針試驗和機制研究。模型另列 |
+| AUC、Cmax 或 INR 變化多大 | 回查受試族群、給藥途徑、時間、對照、量測對象與單位。仿單明載值可註明來源先收錄，未比對研究時不得稱為已獨立驗證 |
+| 臨床結果、矛盾訊號或高風險警示 | 另查相應終點的試驗、觀察研究及系統性回顧。辨別無顯著差異、證據不足與等效性。不得用體外活性或替代終點推算臨床事件 |
+
+若仿單有參考文獻，先比對作者、年份、題名、DOI 或 PMID 與研究條件。只有確認原始引用關係才能稱為「仿單引用」。自行找到的研究標為獨立支持、其他終點或模型。未公開的廠商試驗可能沒有 PMID，保留仿單錨點及未連結狀態。摘要不足時由有權限的維運者回查全文及表格。文獻庫、PDF、OCR、版本核對與審閱屬於內部建檔流程，不要求查詢宿主安裝這些工具。
+
+## Agent 直接查詢
+
+明確指定 `ddi-evidence`，使用本機隨套件提供的基線、比較群組與增量 JSON。無外部連線。英文名稱不分大小寫，保留鹽型、組合、立體異構物和代謝物差異。台灣商品名應先經 `tw-graph` 核對實際成分，尚未完成自動跨語言對照。
+
+```jsonl
+{"query":"clopidogrel","sources":["ddi-evidence"],"context":{"partner":"repaglinide"}}
+{"query":"omeprazole","sources":["ddi-evidence"],"context":{"partner":"clopidogrel"}}
+{"query":"CYP2C8","sources":["ddi-evidence"],"context":{"system":"pathway","role":"inhibitor"}}
+{"query":"25377242","sources":["ddi-evidence"],"context":{"system":"pmid"}}
+```
+
+- 預設 `system=drug`。配對查詢保留原本作用方向，另找同一路徑的調節者與受質。兩者都是受質不建立影響關係。查精確 `pathway` 可跨藥查機制。`role` 限制只查分類，為 `inhibitor`、`inducer` 或 `substrate`，不能和 partner 或 PMID 共用。CYP3A 和 CYP3A4 分列，OATP1B 和其亞型亦分列。
+- 讀取 `data.provider_results["ddi-evidence"]`。`claims` 為有來源的配對主張，`labels` 含美國版本，`studies` 依配對連至 `research` 的 PMID、DOI 和查核層級。`research_status=not_linked` 僅說明本庫缺連結。PMID 反查會保留同一主張的其他研究，須按各自的 `relation` 解讀。
+- `roles` 為 FDA 表列角色，`paths` 為兩條角色關係構成的假說。讀取 `entity` 與 `role_source.notes` 的適用條件。`reported` 表示此查詢有配對紀錄，其中也含類別列舉、風險或可能性陳述。`mechanism_only` 只表示有路徑或角色，`unknown` 表示本庫未命中。各狀態均不能判定病人安全或直接調整治療。
+- `counts` 與 `resolution` 描述整個查詢，來源僅列本頁。按主張、路徑、角色依序分頁。保持原條件，在 `context.cursor` 傳入 `next_cursor`。結果截斷或只有機制時回傳 `partial`。與模擬工具及舊版 28 組本機警示規則各自獨立。
+
+## 例子與反例
+
+1. [Tornio 等人](https://pubmed.ncbi.nlm.nih.gov/24971633/)的研究同時涵蓋健康受試者 repaglinide 的暴露量、clopidogrel 代謝物對 CYP2C8 的體外抑制與 PBPK 推估。這三者分開保存。FDA 表中的原藥分類與代謝物試驗強度不可互換。
+2. [OCLA](https://pubmed.ncbi.nlm.nih.gov/18206732/) 的血小板反應指數與 [COGENT](https://pubmed.ncbi.nlm.nih.gov/20925534/) 的心血管複合終點回答不同問題。COGENT 提前結束，心血管事件 HR 0.99，95% CI 0.68–1.44，無法排除有臨床意義的差異。
+3. [Rifampin 與 apixaban](https://pubmed.ncbi.nlm.nih.gov/26749408/) 的口服、靜脈結果需分開。[Ketoconazole 和 diltiazem](https://pubmed.ncbi.nlm.nih.gov/25377242/) 在同文不同試驗，不能共用一個比值。Diltiazem 這筆只引研究，未將它歸給 apixaban 仿單。
+4. Digoxin 仿單第 7.2 節的濃度與 AUC 分列。特定配對的分子機制若未確立，就不自動填入 P-gp。
+
+## 資料來源及覆蓋率
+
+2026-12-13 建檔，全部待獨立覆核。這份圖譜無法代表市場或所有可能配對。
+
+| 資料單位 | 本批 |
+|---|---:|
+| [FDA 表 1](https://www.fda.gov/drugs/drug-interactions-labeling/healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems)，2026-05-29 | 245 列，244 個名稱，含複方和其他物質 |
+| 角色關係 | 418 條，涵蓋 17 個路徑名稱，含 203 抑制、56 誘導、159 受質 |
+| [openFDA](https://open.fda.gov/apis/drug/label/) 美國仿單 | 6 個指定版本，2021 至 2026，含一份 sitagliptin/metformin 複方 |
+| 配對與主張 | 基線 75 組、86 筆。增量後共 107 組、118 筆 |
+| 原始論文 | 84 篇，涵蓋 99 組配對。82 篇限摘要，2 篇另核對指定全文表格 |
+
+原始表格的同一名稱可有多列。以不含表頭的資料列及包含名稱欄的欄號定位，皆從 1 起算。註腳 2 排除 bupropion 原藥的敏感受質分類。註腳 19、21 限於 S-warfarin、ACT-333679。保留 rifampin 單次使用對轉運蛋白的限制。使用本機保存之該版 FDA 網頁執行 `python scripts/ddi_roles.py PAGE.html NEW.json`，表格雜湊改變即停止，重新檢查當版註腳及欄位。仿單主張由開發者逐條編碼，文件識別碼、版本與章節保存在 `ddi_evidence.json`。
+
+基線 5 篇的文獻搜尋使用 PubMed Search MCP 0.12.0 的 `unified_search`，PubMed 與 Europe PMC，單次上限 5，部分 Europe PMC 請求逾時。檢索字串為 `clopidogrel repaglinide CYP2C8 Tornio`、`apixaban rifampin pharmacokinetics Vakkalagadda`、`apixaban ketoconazole diltiazem Frost`、`clopidogrel omeprazole OCLA Gilard`。用 `fetch_article_details` 核對入選 PMID 的題名、DOI 與摘要。摘要雜湊取回傳文字 UTF-8 位元組。此為定向查核，沒有進行系統性回顧。未收錄全文。
+
+## 原始研究追溯與衝突
+
+[20261213-p0](../../src/pharmacy_mcp/data/ddi_batches/20261213-p0.json) 收錄 151 筆相關檢索紀錄、79 篇新論文與 113 筆研究觀察。PubMed Search MCP 0.12.0 先以成分標題與摘要欄位搜尋，再用別名、作者、機制、研究設計及類別補查。每筆保留查詢式、日期、上限、命中 PMID、總數與警告。上限以外的結果未窮盡。Europe PMC 補查有逾時，未將失敗視為陰性結果。以 PubMed 摘要及另取的 [PMC8761715 表 1 至 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC8761715/) 和 [PMC8851583 表 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC8851583/) 核對。保留 SHA-256、PMID、可得的 DOI 及表格定位，不隨套件散布摘要和全文。
+
+| 原 70 組的查核結果 | 組數 |
+|---|---:|
+| 有關聯原始研究，至少一筆支持所查終點 | 39 |
+| 有關聯研究，但僅有其他條件、個案、關聯、機制或其他結果 | 23 |
+| 原研究尚未核實 | 8 |
+
+[後續批次](../../src/pharmacy_mcp/data/ddi_batches/20261213-study.json) 另補基線已有文獻的 ketoconazole 與 apixaban，分列同向但前處理時間不同的兩次試驗。
+
+另有 32 組新配對，由研究觀察建檔，其中 3 組未見顯著改變。不可據此斷言等效或無風險。原 70 組固定追蹤，後續擴充不改寫這個分母。
+
+| 待補配對 | 下一步 |
+|---|---|
+| apixaban × heparin | 區分未分段肝素與 enoxaparin，區分抗 Xa 活性與出血 |
+| apixaban × St. John’s wort | 查 apixaban 專屬研究，避免外推 rivaroxaban |
+| boceprevir × simvastatin | 查監管試驗報告，排除只有其他 statin 的研究 |
+| conivaptan × digoxin | 找出原始暴露量表與試驗條件 |
+| digoxin × rabeprazole | [PMID 12901036](https://pubmed.ncbi.nlm.nih.gov/12901036/) 缺可核對摘要，待查全文 |
+| digoxin × ranolazine | 循二手資料追原始試驗與審查報告 |
+| dronedarone × simvastatin | 核對肌肉相關臨床結果的個別藥物與族群 |
+| simvastatin × voriconazole | 確認受影響的藥物，排除反向個案 |
+
+`ddi-evidence/3` 的 `trace` 用批次及檢索 ID 回指檢索紀錄。`lead_pmids` 僅供追查。`research_scope=pair` 表示同配對的研究可能與某一則仿單主張的終點或方向不同。依各筆 `relation`、`locator`、`design`、`endpoint` 解讀。`section_checked` 表示至少一篇另核對指定段落，不能外推整個配對均曾全文覆核。新建研究配對以 `coadministered` 與 `affected` 標記併用和量測對象。
+
+```jsonl
+{"query":"discordant_results","sources":["ddi-evidence"],"context":{"system":"signal"}}
+{"query":"captopril","sources":["ddi-evidence"],"context":{"partner":"digoxin"}}
+{"query":"midazolam","sources":["ddi-evidence"],"context":{"system":"compare","axis":"role"}}
+{"query":"apixaban","sources":["ddi-evidence"],"context":{"system":"compare","axis":"study","partner":"rivaroxaban"}}
+```
+
+三種 `signal` 共 6 組。結果不一致 `discordant_results` 有 3 組，研究條件有別 `context_difference` 有 2 組，同一來源內的數值待釐清 `source_discrepancy` 有 1 組。查詢有未解差異時回傳 `partial` 和 `uncertainty=unresolved`。其餘標為 `not_assessed`，未宣稱一致。依配對去重，同一訊號可能出現在不同仿單終點。
+
+例如 captopril 與 digoxin 併用七天，[NYHA IV 的 8 人研究](https://pubmed.ncbi.nlm.nih.gov/11471775/) 報告 digoxin 峰濃度增加，[NYHA I–II 的 12 人研究](https://pubmed.ncbi.nlm.nih.gov/1711623/) 未見顯著變化。疾病嚴重度、樣本量與基線暴露是待檢驗的變因。單靠兩篇摘要無法證實效應修飾。另一例 itraconazole 與 edoxaban，表格和結果段的比值疑義仍未解，本批保留方向並暫缺比值。
+
+## 比較能力的界線
+
+`system=compare` 可省略 `partner` 尋找研究候選，指定時只比較這兩個成分。省略 `axis` 時列出兩種依據。`comparisons` 每列保留兩端，按研究優先與名稱排列。同一成分可有多個比較條件。命中回傳 `partial` 和 `comparison_only`，無命中為未知。
+
+- `role` 比對精確路徑。相同角色為 `same_role`，同路徑抑制與誘導為 `opposite_modulation`。兩端的強度、作用實體和註腳分列。midazolam 和 triazolam 都是 CYP3A 敏感受質，單憑這點不能判定彼此有交互作用。
+- `study` 限 [明列的試驗組別](../../src/pharmacy_mcp/data/ddi_comparisons.json)，依相同併用藥與試驗條件並列 AUC。首批 3 篇研究，24 個不分順序的比較情境。以 [PMID 34273071](https://pubmed.ncbi.nlm.nih.gov/34273071/) 為例，健康受試者在短期 fluconazole 與微劑量試驗中，rivaroxaban 的 AUC 比值 1.27，apixaban 未見顯著變化。各自與對照比較的顯著性，無法證明兩藥間具統計差異，也不能推算常規劑量的出血風險。
+- 未支援療效排序、化學相似度或替代處方。後續須分辨成分、作用標的、作用方式、適應症、劑型、給藥途徑及病人條件。ATC 可供尋找候選。
+
+## 本機增量建檔
+
+用新目錄保存每輪輸出。在 repo 根目錄以 uv 執行，網路依賴只用於維運的收集步驟。沿用 NCBI_EMAIL 及 NCBI_API_KEY，僅送公開藥名與文獻檢索條件。
+
+```bash
+uv run --locked python scripts/ddi_update.py audit .cache/ddi/next/before.json
+uv run --locked python scripts/ddi_update.py plan .cache/ddi/next/search.json --scope gaps
+uv run --no-project --with pubmed-search-mcp==0.12.0 python scripts/ddi_update.py collect .cache/ddi/next/search.json .cache/ddi/next/lit
+```
+
+1. `plan` 支援 `gaps`、`signals`、`all`。可用 `--add-pairs pairs.json` 附加二元素陣列清單。新文獻用 `--since YYYY-MM-DD` 篩 PubMed 入庫日期，與前輪重疊取樣。定期不加日期回查補登、更正及撤稿。每式預設 20 篇，上限 100 篇。總數超限時拆分檢索式或時間窗。不得宣稱已搜盡。
+2. `collect` 同輪同式可續跑。重試有錯的項目，保留查詢警告。新一輪改用新目錄以免沿用舊快取。查核原始研究設計、途徑、對照、條件和終點。同篇不同試驗要拆開。保留反例及待解變因。不要上傳原文或私有內容。
+3. 參照批次的 `decisions` 內容建立 `review.jsonl`，每行一組。指定 `pair`、`searches`、`findings`。無可核實研究時用空陣列與 `gap`，可附 `lead_pmids`。新配對須有 `new=true` 與一筆 `primary_source`，依併用藥、量測藥排列。引用表格時該筆另加 `pmc_file` 如 `PMC8761715`，XML 存在 lit 上層。訊號以 `signal.contexts` 對應本批已查核的 PMID，同時列出變因和仍未解的問題。
+4. `pack` 只寫新檔。以下使用示例批號，實作時換成按日期及檔名字典序接續的批號。核對 PMID、文獻類型、表格定位與雜湊，內容與因果解讀仍須獨立核實。若文獻識別或雜湊衝突就停止查核，保留舊版。研究結果不一致時並列觀察。既有訊號持續保留，尚無自動解除機制。
+5. 重啟長駐服務以載入新版本。比較兩份 audit 的固定配對、終點關聯、未解訊號及新配對。`pairs_by_relation` 可重疊。檢查變更後暫存本批與必要反例，依 AGENTS.md 跑本機 hook。無自動上架或定時寫入。
+
+```bash
+uv run --locked python scripts/ddi_update.py pack .cache/ddi/next/lit .cache/ddi/next/review.jsonl src/pharmacy_mcp/data/ddi_batches/20261214-p0.json
+uv run --locked python scripts/ddi_update.py audit .cache/ddi/next/after.json
+git hook run pre-commit
+```

@@ -14,6 +14,9 @@ catalog status and whether an executable adapter is actually registered.
 | `clinical-trials-gov` | [ClinicalTrials.gov API v2](https://clinicaltrials.gov/data-api/api) | intervention studies, phases, status and indications | ready |
 | `chembl` | [EMBL-EBI ChEMBL REST](https://www.ebi.ac.uk/chembl/api/data/docs) | molecule identity, chemistry, mechanisms, targets and bioactivity | ready |
 | `open-targets` | [Open Targets GraphQL](https://platform-docs.opentargets.org/data-access/graphql-api) | drug targets, mechanisms and indications | ready |
+| `tw-graph` | [TFDA snapshot](agent-plugin.md) | permits, ATC, ingredients, appearance, recalls and notices | operator path |
+| `tw-facts` | [Taiwan structured candidates](agent-plugin.md) | unreviewed permit indication mappings and label observations | explicit source, tw-graph/2 required |
+| `ddi-evidence` | [DDI graph](architecture/ddi-evidence.md) | US labels, original study abstracts, selected PMC tables, comparison contexts and FDA mechanism roles, pending review | ready |
 | `tw-tfda` | [TFDA open data](https://data.gov.tw/dataset/9122) | permits, ingredients, product identity | ready |
 | `tw-nhi` | [NHI drug-item dataset](https://info.nhi.gov.tw/IODE0000/IODE0000S09?id=111) | reimbursement item and coverage metadata | ready |
 | `fhir` | [HL7 FHIR](https://hl7.org/fhir/) | hospital medications, formulary, orders, dispense and inventory | ready; endpoint required |
@@ -32,7 +35,7 @@ without an organization's credentials and data license.
 
 See [organization knowledge connectors](connectors.md) for file formats,
 environment settings, vector request shape, and the SQL/web security boundary.
-See [operations and source health](operations.md) for the scheduled live probes.
+See [operations and source health](operations.md) for the operator probes.
 The [coverage and evidence matrix](coverage-matrix.md) maps each requested
 knowledge surface to executable code, tests, and its safety boundary.
 

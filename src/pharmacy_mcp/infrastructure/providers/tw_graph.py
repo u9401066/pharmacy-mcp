@@ -1,0 +1,79 @@
+"""Read-only adapter for a locally selected TFDA graph."""
+
+import asyncio
+import sqlite3
+from pathlib import Path
+
+from pharmacy_mcp.domain.models.provider import ProviderQuery, ProviderResult
+from pharmacy_mcp.domain.models.response import (
+    ErrorDetail,
+    ResponseStatus,
+    SourceReference,
+)
+from pharmacy_mcp.domain.models.tw_graph import GraphFilters
+from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descriptor
+from pharmacy_mcp.infrastructure.storage.tw_graph import query_graph
+
+
+class TaiwanGraphProvider:
+    descriptor = get_provider_descriptor("tw-graph")
+
+    def __init__(self, path: Path):
+        self.path = path
+
+    async def query(self, request: ProviderQuery) -> ProviderResult:
+        try:
+            filters = GraphFilters.model_validate(request.context)
+            data = await asyncio.to_thread(
+                query_graph, self.path, request.text, filters, request.limit
+            )
+        except (OSError, sqlite3.DatabaseError):
+            return ProviderResult(
+                provider_id=self.descriptor.id,
+                status=ResponseStatus.ERROR,
+                data=None,
+                errors=[
+                    ErrorDetail(
+                        code="index_unavailable",
+                        message="TFDA graph snapshot unavailable.",
+                        provider=self.descriptor.id,
+                    )
+                ],
+            )
+        except ValueError:
+            return ProviderResult(
+                provider_id=self.descriptor.id,
+                status=ResponseStatus.ERROR,
+                data=None,
+                errors=[
+                    ErrorDetail(
+                        code="invalid_graph_request",
+                        message="Check graph system, scope, snapshot and cursor.",
+                        provider=self.descriptor.id,
+                    )
+                ],
+            )
+        sources = [
+            SourceReference(
+                provider=self.descriptor.id,
+                title=f"TFDA export {r['id']}",
+                uri=r["url"],
+                version=r["sha256"],
+            )
+            for r in data.pop("sources")
+        ]
+        truncated = any(item["edges_truncated"] for item in data["results"])
+        warnings = [
+            "Listings, cancellation, production, reimbursement, batch recalls and supply are independent. Verify notice text, dates and batches. Missing rows do not establish absence."
+        ]
+        if truncated:
+            warnings.append(
+                "More than 100 evidence rows for a permit. Review the original records."
+            )
+        return ProviderResult(
+            provider_id=self.descriptor.id,
+            status=ResponseStatus.PARTIAL if truncated else ResponseStatus.OK,
+            data=data,
+            sources=sources,
+            warnings=warnings,
+        )

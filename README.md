@@ -15,6 +15,12 @@ search, files, fixed web documents, and a trusted PK/DDI simulation catalog.
 > Version 1.0 prerelease. Reference data only; not medical advice or a replacement for
 > a pharmacist, physician, or validated clinical decision-support system.
 
+[Agent plugin, local snapshots and lifecycle evidence](docs/agent-plugin.md) · Codex and Claude Code
+
+[Interaction mechanism graph](docs/architecture/ddi-evidence.md) · Use `ddi-evidence` to investigate interactions, conflicting findings and drug comparisons. 99 of 107 pairs link to original studies. Comparisons describe pharmacology and study context. Clinical review is pending. See the [two workstreams](ROADMAP.md).
+
+[Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261213-r2.json) separates links from extracted records.
+
 ## Why this gateway
 
 - **One agent entry point:** `query_pharmacy` routes by capability or explicit
@@ -30,8 +36,8 @@ search, files, fixed web documents, and a trusted PK/DDI simulation catalog.
 - **Hospital-ready boundaries:** FHIR is read-only; file, SQL, vector, and web
   connectors are configured by operators instead of accepting arbitrary agent
   paths, SQL, endpoints, or URLs.
-- **Drift detection:** a scheduled health workflow probes 18 official API and
-  dataset surfaces every week without downloading the large Taiwan datasets.
+- **Drift detection:** an operator tool can probe 18 official API and
+  dataset surfaces without downloading the large Taiwan datasets.
 - **Deployable FastMCP:** use stdio locally or mount the same tool catalog over
   SSE/Streamable HTTP; service creation and the ASGI export remain lazy.
 - **Auditable simulation:** trusted formulas include units, assumptions,
@@ -111,9 +117,7 @@ See the [complete data-source catalog](docs/data-sources.md).
 
 ## Taiwan NHI and hospital setup
 
-The NHI provider downloads the official monthly CSV on demand and atomically
-builds a versioned SQLite index. It can combine reimbursement code, price, ATC,
-effective dates, TFDA results, and coverage-rule metadata in one query. See
+The NHI provider reads an operator-prepared monthly CSV index by default. TFDA and NHI execute independently. See
 [Taiwan NHI compound queries](docs/taiwan-nhi.md).
 
 Set `PHARMACY_MCP_FHIR_BASE_URL` to register the hospital adapter. Bearer tokens
@@ -139,18 +143,13 @@ and [response contract](docs/architecture/response-contract.md).
 ## Development
 
 ```bash
-uv sync --all-extras
-uv run pytest
-uv run ruff check src tests examples scripts
-uv run mypy src
-uv run mkdocs build --strict
-uv run python scripts/check_source_health.py
+uv sync --locked --extra dev
+git config --local core.hooksPath .githooks
+# Stage only the intended changes first
+git hook run pre-commit
 ```
 
-The repository uses segmented Conventional Commits, an updated Memory Bank, CI
-across supported Python versions, weekly public-source health checks, and a
-GitHub Pages documentation workflow.
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+[AGENTS.md](AGENTS.md) · [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 ## License
 

@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import asyncio
 import csv
+import math
 import os
 import sqlite3
 import tempfile
 import threading
 from collections.abc import Sequence
 from contextlib import closing
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta, timezone
+from hashlib import file_digest
 from pathlib import Path
 from typing import Any
 
@@ -19,7 +21,7 @@ import httpx
 from pharmacy_mcp.config import settings
 
 NHI_RESOURCE_ID = "A21030000I-E41001-001"
-NHI_INDEX_SCHEMA_VERSION = "2"
+NHI_INDEX_SCHEMA_VERSION = "3"
 NHI_DATASET_URL = (
     f"https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId={NHI_RESOURCE_ID}"
 )
@@ -45,7 +47,6 @@ _COLUMNS = (
     "coverage_rule_chapter",
     "license_url",
     "coverage_rule_url",
-    "is_current",
 )
 
 _CSV_FIELDS = {
@@ -105,7 +106,7 @@ class NHIIndex:
     ) -> list[dict[str, Any]]:
         """Search code, names, ingredient, and ATC fields."""
 
-        if not await self.ensure_ready():
+        if not query.strip() or not await self.ensure_ready():
             return []
         return await asyncio.to_thread(
             self._search_sync,
@@ -121,7 +122,7 @@ class NHIIndex:
             return None
         return await asyncio.to_thread(self._get_by_code_sync, nhi_code)
 
-    def build_from_csv(self, csv_path: str | Path) -> int:
+    def build_from_csv(self, csv_path: str | Path, *, replace: bool = True) -> int:
         """Build a new index atomically from an official-format CSV file."""
 
         source = Path(csv_path)
@@ -135,7 +136,11 @@ class NHIIndex:
         temporary_path = Path(temporary_name)
         try:
             count = self._populate_database(temporary_path, source)
-            os.replace(temporary_path, self.database_path)
+            if replace:
+                os.replace(temporary_path, self.database_path)
+            else:
+                os.link(temporary_path, self.database_path)
+                temporary_path.unlink()
             return count
         except Exception:
             temporary_path.unlink(missing_ok=True)
@@ -158,6 +163,8 @@ class NHIIndex:
             "database_path": str(self.database_path),
             "dataset_url": metadata.get("source_url", self.dataset_url),
             "indexed_at": metadata.get("indexed_at"),
+            "fresh": self._is_fresh(),
+            "sha256": metadata["sha256"],
             "row_count": int(metadata.get("row_count", "0")),
             "auto_download": self.auto_download,
         }
@@ -166,7 +173,7 @@ class NHIIndex:
         if self._is_fresh():
             return True
         if not self.auto_download:
-            return self._is_valid_database()
+            return False
 
         with self._build_lock:
             if self._is_fresh():
@@ -229,8 +236,7 @@ class NHIIndex:
                     atc_code TEXT NOT NULL,
                     coverage_rule_chapter TEXT NOT NULL,
                     license_url TEXT NOT NULL,
-                    coverage_rule_url TEXT NOT NULL,
-                    is_current INTEGER NOT NULL
+                    coverage_rule_url TEXT NOT NULL
                 );
                 CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
                 """
@@ -256,19 +262,23 @@ class NHIIndex:
                         batch,
                     )
                     count += len(batch)
+            if not count:
+                raise ValueError("NHI CSV contains no records")
+            with csv_path.open("rb") as stream:
+                digest = file_digest(stream, "sha256").hexdigest()
             connection.executescript(
                 """
-                CREATE INDEX idx_nhi_code ON nhi_drugs(nhi_code);
+                CREATE INDEX idx_nhi_code ON nhi_drugs(nhi_code COLLATE NOCASE);
                 CREATE INDEX idx_nhi_english ON nhi_drugs(english_name);
                 CREATE INDEX idx_nhi_ingredient ON nhi_drugs(ingredient);
                 CREATE INDEX idx_nhi_atc ON nhi_drugs(atc_code);
-                CREATE INDEX idx_nhi_current ON nhi_drugs(is_current);
                 """
             )
             connection.executemany(
                 "INSERT INTO metadata(key, value) VALUES (?, ?)",
                 (
                     ("source_url", self.dataset_url),
+                    ("sha256", digest),
                     ("resource_id", NHI_RESOURCE_ID),
                     ("schema_version", NHI_INDEX_SCHEMA_VERSION),
                     ("indexed_at", datetime.now(UTC).isoformat()),
@@ -286,38 +296,47 @@ class NHIIndex:
         limit: int,
         current_only: bool,
     ) -> list[dict[str, Any]]:
-        term = f"%{query.casefold()}%"
+        term = query.strip().casefold()
+        today = int(_roc_today())
         current_clause = "AND is_current = 1" if current_only else ""
         # Column names and the optional clause are internal constants; search
         # text and limit remain bound parameters.
         statement = f"""
-            SELECT {",".join(_COLUMNS)} FROM nhi_drugs
+            SELECT {",".join(_COLUMNS)}, {_CURRENT} AS is_current FROM nhi_drugs
             WHERE (
-                lower(nhi_code) LIKE ? OR lower(english_name) LIKE ? OR
-                lower(chinese_name) LIKE ? OR lower(ingredient) LIKE ? OR
-                lower(atc_code) LIKE ?
+                instr(lower(nhi_code), ?) OR instr(lower(english_name), ?) OR
+                instr(lower(chinese_name), ?) OR instr(lower(ingredient), ?) OR
+                instr(lower(atc_code), ?)
             ) {current_clause}
-            ORDER BY is_current DESC, effective_start DESC, nhi_code
+            ORDER BY is_current DESC, CAST(effective_start AS INTEGER) DESC, nhi_code
             LIMIT ?
         """  # nosec B608
         with closing(self._connect()) as connection:
-            rows = connection.execute(statement, (*([term] * 5), limit)).fetchall()
+            rows = connection.execute(
+                statement, (today, *([term] * 5), limit)
+            ).fetchall()
         return [self._row_to_dict(row) for row in rows]
 
     def _get_by_code_sync(self, nhi_code: str) -> dict[str, Any] | None:
         # Column names are internal constants; the NHI code remains bound.
         statement = f"""
             SELECT {",".join(_COLUMNS)} FROM nhi_drugs
-            WHERE upper(nhi_code) = upper(?)
-            ORDER BY is_current DESC, effective_start DESC
-            LIMIT 1
+            WHERE nhi_code = ? COLLATE NOCASE AND {_CURRENT}
+            ORDER BY CAST(effective_start AS INTEGER) DESC
         """  # nosec B608
         with closing(self._connect()) as connection:
-            row = connection.execute(statement, (nhi_code,)).fetchone()
-        return self._row_to_dict(row) if row else None
+            rows = connection.execute(
+                statement, (nhi_code.strip(), int(_roc_today()))
+            ).fetchall()
+        if not rows:
+            return None
+        records = [self._row_to_dict((*row, 1)) for row in rows]
+        if len({row["price"] for row in records}) > 1:
+            raise ValueError("Conflicting active NHI prices for this code")
+        return records[0]
 
     def _row_to_dict(self, row: tuple[Any, ...]) -> dict[str, Any]:
-        result = dict(zip(_COLUMNS, row, strict=True))
+        result = dict(zip((*_COLUMNS, "is_current"), row, strict=True))
         result["is_current"] = bool(result["is_current"])
         result["source"] = "Taiwan NHI Open Data"
         result["dataset_resource_id"] = NHI_RESOURCE_ID
@@ -332,7 +351,14 @@ class NHIIndex:
             normalized["price"] = float(normalized["price"])
         except ValueError:
             normalized["price"] = None
-        normalized["is_current"] = int(_is_current_date(normalized["effective_end"]))
+        if normalized["price"] is not None and not math.isfinite(normalized["price"]):
+            raise ValueError("Invalid NHI price")
+        if not normalized["nhi_code"] or None in row or None in row.values():
+            raise ValueError("Incomplete NHI record")
+        start = _roc_date(normalized["effective_start"])
+        end = _roc_date(normalized["effective_end"] or "9991231")
+        if end < start:
+            raise ValueError("Reversed NHI effective interval")
         return tuple(normalized[column] for column in _COLUMNS)
 
     def _validate_headers(self, fieldnames: Sequence[str] | None) -> None:
@@ -352,8 +378,10 @@ class NHIIndex:
                 return (
                     metadata.get("indexed_at") is not None
                     and metadata.get("schema_version") == NHI_INDEX_SCHEMA_VERSION
+                    and bool(metadata.get("sha256"))
+                    and int(metadata.get("row_count", "0")) > 0
                 )
-        except sqlite3.DatabaseError:
+        except (sqlite3.DatabaseError, ValueError):
             return False
 
     def _is_fresh(self) -> bool:
@@ -372,15 +400,16 @@ class NHIIndex:
         return sqlite3.connect(self.database_path)
 
 
-def _is_current_date(effective_end: str) -> bool:
-    if not effective_end or effective_end == "9991231":
-        return True
-    try:
-        return int(effective_end) >= int(_roc_today())
-    except ValueError:
-        return False
+_CURRENT = """? BETWEEN CAST(effective_start AS INTEGER)
+             AND CAST(COALESCE(NULLIF(effective_end, ''), '9991231') AS INTEGER)"""
+
+
+def _roc_date(value: str) -> date:
+    if len(value) not in (6, 7) or not value.isascii() or not value.isdecimal():
+        raise ValueError("Invalid NHI ROC date")
+    return date(int(value[:-4]) + 1911, int(value[-4:-2]), int(value[-2:]))
 
 
 def _roc_today() -> str:
-    today = datetime.now(UTC).date()
+    today = datetime.now(timezone(timedelta(hours=8))).date()
     return f"{today.year - 1911:03d}{today.month:02d}{today.day:02d}"

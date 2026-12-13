@@ -1,0 +1,385 @@
+"""Build immutable TFDA evidence graphs and read bounded pages without network I/O."""
+
+from __future__ import annotations
+
+import csv
+import hashlib
+import io
+import json
+import os
+import sqlite3
+import tempfile
+import zipfile
+from collections.abc import Iterator
+from contextlib import closing, contextmanager
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any, TextIO
+
+import httpx
+
+from pharmacy_mcp.domain.models.tw_graph import GraphFilters, normalize, supply_signal
+from pharmacy_mcp.infrastructure.storage.tw_facts import (
+    add_indication,
+    index_candidates,
+)
+
+# Export ID, data.gov.tw ID, relation, fields retained verbatim per source row.
+NOTICE = "公告更新時間 中文品名 供應狀態"
+SOURCES = {
+    36: (
+        9122,
+        "permit_record",
+        "中文品名 英文品名 劑型 註銷狀態 註銷日期 註銷理由 有效日期 異動日期 舊證字號",
+    ),
+    37: (
+        9123,
+        "listed_in_uncancelled_file",
+        "中文品名 英文品名 許可證種類 劑型 藥品類別 適應症",
+    ),
+    39: (9117, "document_links", "仿單圖檔連結 外盒圖檔連結"),
+    43: (9121, "lists_ingredient", "成分名稱 成分代碼 處方標示 含量描述 含量 含量單位"),
+    41: (9119, "classified_as", "代碼 主或次項"),
+    42: (9120, "appearance", "形狀 顏色 刻痕 外觀尺寸 標註一 標註二 外觀圖檔連結"),
+    34: (6947, "recall_notice", "日期 文號 回收分級 批號 原因"),
+    104: (54504, "supply_with_alternatives", NOTICE),
+    105: (54505, "supply_without_alternatives", NOTICE),
+    106: (54506, "shortage_resolved_notice", NOTICE),
+}
+SCHEMA = "tw-graph/2"
+PERMIT = "許可證字號"
+MAX_BYTES = 256 * 1024 * 1024
+
+
+def fetch_sources(folder: Path) -> None:
+    """Fetch fixed public exports into a new directory, retaining source times."""
+    folder.parent.mkdir(parents=True, exist_ok=True)
+    if folder.exists():
+        raise FileExistsError(folder)
+    with (
+        tempfile.TemporaryDirectory(dir=folder.parent) as work,
+        httpx.Client(timeout=120) as client,
+    ):
+        stage = Path(work) / "raw"
+        stage.mkdir()
+        log = []
+        for source in SOURCES:
+            url = f"https://data.fda.gov.tw/data/opendata/export/{source}/csv"
+            path = stage / f"tfda-{source}.csv"
+            with client.stream("GET", url) as response, path.open("xb") as output:
+                response.raise_for_status()
+                for block in response.iter_bytes():
+                    if output.tell() + len(block) > MAX_BYTES:
+                        raise ValueError("Oversized TFDA response")
+                    output.write(block)
+                log.append(
+                    {
+                        "source": source,
+                        "url": url,
+                        "retrieved_at": datetime.now(UTC).isoformat(),
+                        "last_modified": response.headers.get("last-modified"),
+                    }
+                )
+        (stage / "retrieval.json").write_text(
+            json.dumps(log, indent=2), encoding="utf-8"
+        )
+        stage.rename(folder)
+
+
+def _digest(text: str) -> str:
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+@contextmanager
+def _csv_file(path: Path) -> Iterator[TextIO]:
+    if path.stat().st_size > MAX_BYTES:
+        raise ValueError("TFDA file too large")
+    if zipfile.is_zipfile(path):
+        with zipfile.ZipFile(path) as archive:
+            files = archive.infolist()
+            if (
+                len(files) != 1
+                or not files[0].filename.lower().endswith(".csv")
+                or files[0].file_size > MAX_BYTES
+            ):
+                raise ValueError("Expected one bounded CSV member")
+            with (
+                archive.open(files[0]) as raw,
+                io.TextIOWrapper(raw, encoding="utf-8-sig", newline="") as stream,
+            ):
+                yield stream
+    else:
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            yield stream
+
+
+def _import(db: sqlite3.Connection, folder: Path, source: int) -> dict[str, Any]:
+    dataset, relation, columns = SOURCES[source]
+    fields = columns.split()
+    path = folder / f"tfda-{source}.csv"
+    if path.stat().st_size > MAX_BYTES:
+        raise ValueError("Oversized TFDA source")
+    with path.open("rb") as raw:
+        digest = hashlib.file_digest(raw, "sha256").hexdigest()
+    count = 0
+    empty_marker = False
+    with _csv_file(path) as stream:
+        reader = csv.DictReader(stream, strict=True)
+        header = reader.fieldnames or []
+        if len(set(header)) != len(header) or not {PERMIT, *fields}.issubset(header):
+            raise ValueError(f"Unexpected TFDA {source} columns")
+        for number, row in enumerate(reader, 1):
+            if None in row or None in row.values():
+                raise ValueError(f"Incomplete TFDA {source} row {number}")
+            if (
+                source in (104, 105, 106)
+                and row.get("編號") == "沒有資料"
+                and not any(row[k] for k in [PERMIT, *fields])
+            ):
+                empty_marker = True
+                continue
+            permit = row[PERMIT].strip()
+            if source in (36, 37) and not permit:
+                raise ValueError("Missing permit key")
+            attrs: dict[str, Any] = {key: row[key].strip() for key in fields}
+            if source == 37:
+                add_indication(db, permit, number, attrs.pop("適應症"))
+            if source == 39:
+                for field, name in (
+                    ("仿單圖檔連結", "insert_urls"),
+                    ("外盒圖檔連結", "box_urls"),
+                ):
+                    links = sorted(
+                        {u.strip() for u in attrs.pop(field).split(";") if u.strip()}
+                    )
+                    if any(not u.startswith("https://mcp.fda.gov.tw/") for u in links):
+                        raise ValueError(f"Unexpected TFDA link at row {number}")
+                    attrs[name] = links
+            if "供應狀態" in attrs:
+                attrs["review"] = supply_signal(attrs["供應狀態"])
+            body = json.dumps(attrs, ensure_ascii=False, sort_keys=True)
+            db.execute(
+                "INSERT INTO edges VALUES (?,?,?,?,?,?)",
+                (
+                    permit,
+                    source,
+                    number,
+                    relation,
+                    body,
+                    _digest(json.dumps([permit, source, body])),
+                ),
+            )
+            if source in (36, 37):
+                db.execute("INSERT OR IGNORE INTO permits VALUES (?)", (permit,))
+            if source == 37:
+                db.execute("INSERT OR IGNORE INTO listed VALUES (?)", (permit,))
+            if source in (36, 37, 41, 43):
+                for system, field in (
+                    ("name", "中文品名"),
+                    ("name", "英文品名"),
+                    ("ingredient", "成分名稱"),
+                    ("ingredient_code", "成分代碼"),
+                    ("atc", "代碼"),
+                ):
+                    if attrs.get(field):
+                        db.execute(
+                            "INSERT OR IGNORE INTO lookup VALUES (?,?,?)",
+                            (system, normalize(attrs[field]), permit),
+                        )
+            count += 1
+    if (count == 0 and not empty_marker) or (count > 0 and empty_marker):
+        raise ValueError(f"Unexpected empty or mixed TFDA {source} file")
+    with path.open("rb") as raw:
+        if hashlib.file_digest(raw, "sha256").hexdigest() != digest:
+            raise ValueError("TFDA source changed during import")
+    unmatched = db.execute(
+        "SELECT count(*) FROM edges e WHERE source=? AND NOT EXISTS (SELECT 1 FROM permits p WHERE p.id=e.permit)",
+        (source,),
+    ).fetchone()[0]
+    return {
+        "id": source,
+        "url": f"https://data.gov.tw/dataset/{dataset}",
+        "sha256": digest,
+        "rows": count,
+        "unmatched_at_import": unmatched,
+        "empty_marker": empty_marker,
+    }
+
+
+def build_graph(
+    folder: Path, target: Path, *, facts: Path | None = None
+) -> dict[str, Any]:
+    """Build a new snapshot. Never replace an earlier observation."""
+    if target.exists():
+        raise FileExistsError(target)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=target.parent) as temp:
+        stage = Path(temp) / "graph.db"
+        with closing(sqlite3.connect(stage)) as db:
+            db.executescript("""
+                CREATE TABLE permits(id TEXT PRIMARY KEY);
+                CREATE TABLE listed(id TEXT PRIMARY KEY);
+                CREATE TABLE lookup(system TEXT, value TEXT, permit TEXT, PRIMARY KEY(system,value,permit)) WITHOUT ROWID;
+                CREATE TABLE edges(permit TEXT, source INTEGER, row_no INTEGER, relation TEXT, body TEXT, fingerprint TEXT);
+                CREATE INDEX by_permit ON edges(permit,source,row_no);
+                CREATE TABLE facts(id TEXT PRIMARY KEY, permit TEXT, concept TEXT, kind TEXT, origin TEXT, section TEXT, body TEXT);
+                CREATE INDEX facts_by_permit ON facts(permit,id);
+                CREATE INDEX facts_by_concept ON facts(concept,permit,id);
+                CREATE TABLE manifest(body TEXT NOT NULL);
+            """)
+            sources = [_import(db, folder, n) for n in SOURCES]
+            fact_info = index_candidates(db, facts)
+            manifest = {
+                "facts": fact_info,
+                "schema": SCHEMA,
+                "indexed_at": datetime.now(UTC).isoformat(),
+                "snapshot": _digest(
+                    SCHEMA + json.dumps([sources, fact_info], sort_keys=True)
+                ),
+                "sources": sources,
+                "permits": db.execute("SELECT count(*) FROM permits").fetchone()[0],
+            }
+            db.execute("INSERT INTO manifest VALUES (?)", (json.dumps(manifest),))
+            db.commit()
+        os.link(stage, target)
+    return manifest
+
+
+def connect(path: Path) -> sqlite3.Connection:
+    return sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
+
+
+def metadata(db: sqlite3.Connection) -> dict[str, Any]:
+    info: dict[str, Any] = json.loads(
+        db.execute("SELECT body FROM manifest").fetchone()[0]
+    )
+    if info["schema"] not in ("tw-graph/1", SCHEMA):
+        raise ValueError("Incompatible graph snapshot")
+    return info
+
+
+def _edges(db: sqlite3.Connection, permit: str) -> dict[str, Any]:
+    rows = db.execute(
+        "SELECT source,row_no,relation,body FROM edges WHERE permit=? ORDER BY source,row_no LIMIT 101",
+        (permit,),
+    ).fetchall()
+    return {
+        "permit": permit,
+        "edges_truncated": len(rows) > 100,
+        "edges": [
+            {"source": s, "row": n, "relation": rel, "attributes": json.loads(body)}
+            for s, n, rel, body in rows[:100]
+        ],
+    }
+
+
+def query_graph(
+    path: Path, text: str, filters: GraphFilters, limit: int
+) -> dict[str, Any]:
+    key = normalize(text)
+    if not key:
+        raise ValueError("Empty identifier")
+    with closing(connect(path)) as db:
+        info = metadata(db)
+        token = _digest(
+            json.dumps([info["snapshot"], filters.system, filters.scope, key])
+        )
+        offset = 0
+        if filters.cursor is not None:
+            prefix, _, pos = filters.cursor.partition(".")
+            if (
+                prefix != token
+                or not pos.isascii()
+                or not pos.isdecimal()
+                or len(pos) > 9
+            ):
+                raise ValueError("Cursor does not match query and snapshot")
+            offset = int(pos)
+        clause = "id IN (SELECT id FROM listed)" if filters.scope == "listed" else "1"
+        params: tuple[object, ...]
+        if filters.system == "permit":
+            condition = "id=?"
+            params = (text.strip(),)
+        else:
+            comparison = (
+                "instr(value,?)>0"
+                if filters.system in ("name", "ingredient")
+                else "value=?"
+            )
+            condition = (
+                f"id IN (SELECT permit FROM lookup WHERE system=? AND {comparison})"
+            )
+            params = (filters.system, key)
+        sql = f"SELECT id FROM permits WHERE {clause} AND {condition} ORDER BY id LIMIT ? OFFSET ?"  # nosec B608
+        rows = db.execute(sql, (*params, limit + 1, offset)).fetchall()
+        return {
+            "snapshot": info["snapshot"],
+            "indexed_at": info["indexed_at"],
+            "scope": filters.scope,
+            "system": filters.system,
+            "next_cursor": f"{token}.{offset + limit}" if len(rows) > limit else None,
+            "unlinked_source_rows": {
+                str(s["id"]): s["unmatched_at_import"]
+                for s in info["sources"]
+                if s["unmatched_at_import"]
+            },
+            "results": [_edges(db, row[0]) for row in rows[:limit]],
+            "sources": info["sources"],
+        }
+
+
+def export_events(path: Path, out: TextIO) -> None:
+    """One row per notice. Preserve unlinked notices for independent review."""
+    with closing(connect(path)) as db:
+        info = metadata(db)
+        for key, source, row, rel, body, matched, listed in db.execute("""
+          SELECT e.permit,e.source,e.row_no,e.relation,e.body,p.id IS NOT NULL,l.id IS NOT NULL
+          FROM edges e LEFT JOIN permits p ON p.id=e.permit LEFT JOIN listed l ON l.id=e.permit
+          WHERE e.source IN (34,104,105,106) ORDER BY source,row_no"""):
+            event = {
+                "snapshot": info["snapshot"],
+                "source": source,
+                "row": row,
+                "permit_raw": key,
+                "linked": bool(matched),
+                "in_uncancelled_file": bool(listed),
+                "relation": rel,
+                "attributes": json.loads(body),
+            }
+            print(json.dumps(event, ensure_ascii=False), file=out)
+
+
+def diff_graph(before: Path, after: Path, out: TextIO) -> None:
+    """Report observed changes. A disappeared row cannot establish cessation."""
+    with closing(connect(before)) as db, closing(connect(after)) as other:
+        left, right = metadata(db), metadata(other)
+        if left["schema"] != right["schema"]:
+            raise ValueError(
+                "Rebuild both source sets with the same graph schema before diff"
+            )
+        old, new = left["snapshot"], right["snapshot"]
+        db.execute(
+            "ATTACH DATABASE ? AS newer", (after.resolve().as_uri() + "?mode=ro",)
+        )
+        for key, source, relation, fp, body, delta in db.execute("""
+          SELECT permit,source,relation,fingerprint,body,sum(delta) FROM (
+            SELECT permit,source,relation,fingerprint,body,-1 AS delta FROM main.edges
+            UNION ALL
+            SELECT permit,source,relation,fingerprint,body,1 FROM newer.edges
+          ) GROUP BY permit,source,relation,fingerprint HAVING sum(delta)<>0 ORDER BY permit,source,fingerprint"""):
+            print(
+                json.dumps(
+                    {
+                        "before": old,
+                        "after": new,
+                        "permit_raw": key,
+                        "source": source,
+                        "relation": relation,
+                        "fingerprint": fp,
+                        "attributes": json.loads(body),
+                        "observed_count_delta": delta,
+                    },
+                    ensure_ascii=False,
+                ),
+                file=out,
+            )

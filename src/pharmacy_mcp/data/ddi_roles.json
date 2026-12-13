@@ -1,0 +1,4300 @@
+{
+  "url": "https://www.fda.gov/drugs/drug-interactions-labeling/healthcare-professionals-fdas-examples-drugs-interact-cyp-enzymes-and-transporter-systems",
+  "version": "2026-05-29",
+  "table_sha256": "4e410d8dbbbadf89361fe38ce8a1ece987b66079b3a1f948642fc27e9b2ccdce",
+  "rows": 245,
+  "notes": {
+    "1": "活性成分與前驅藥的運輸角色須分開。",
+    "2": "原藥不屬敏感受質。CYP2B6 參與活性代謝物生成。",
+    "3": "分類來自藥物遺傳學研究。",
+    "4": "分類基於每日 200 mg，較高劑量可能不同。",
+    "5": "限靜脈給藥研究。",
+    "6": "常與 ritonavir 合用，須分辨合併療法。",
+    "7": "對特定受質的作用可能更強。",
+    "8": "對部分 CYP3A 受質的作用可能更強。",
+    "9": "濃度、製備與用量影響強度。",
+    "10": "依據 PBPK 模擬。",
+    "11": "S 異構物的敏感度與 CYP2C19 表型有關。",
+    "12": "分類基於每日 200 mg，較高劑量誘導可能更強。",
+    "13": "限單次給藥。",
+    "14": "單方效應不可直接套用於合併抗病毒療法。",
+    "15": "高劑量 CYP1A2 誘導資料不適用於低劑量。",
+    "16": "誘導強度依單用劑量而異。",
+    "17": "靜脈給藥不適用此 P-gp 和 BCRP 抑制分類。",
+    "18": "製備方式影響效應。",
+    "19": "限 S-warfarin。",
+    "20": "對特定 CYP1A2 受質可能表現強抑制。",
+    "21": "敏感受質為活性代謝物 ACT-333679。"
+  },
+  "excluded": [
+    {
+      "row": 24,
+      "column": 8,
+      "note": 2
+    }
+  ],
+  "edges": [
+    {
+      "row": 1,
+      "column": 3,
+      "drug": "abiraterone",
+      "entity": "abiraterone",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 2,
+      "column": 4,
+      "drug": "acyclovir",
+      "entity": "acyclovir",
+      "role": "inhibitor",
+      "pathway": "CYP1A2",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 3,
+      "column": 2,
+      "drug": "adagrasib",
+      "entity": "adagrasib",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 4,
+      "column": 11,
+      "drug": "adefovir",
+      "entity": "adefovir",
+      "role": "substrate",
+      "pathway": "OAT1",
+      "grade": null,
+      "notes": [
+        1
+      ]
+    },
+    {
+      "row": 5,
+      "column": 8,
+      "drug": "alfentanil",
+      "entity": "alfentanil",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 6,
+      "column": 4,
+      "drug": "allopurinol",
+      "entity": "allopurinol",
+      "role": "inhibitor",
+      "pathway": "CYP1A2",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 7,
+      "column": 8,
+      "drug": "alosetron",
+      "entity": "alosetron",
+      "role": "substrate",
+      "pathway": "CYP1A2",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 8,
+      "column": 9,
+      "drug": "alprazolam",
+      "entity": "alprazolam",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 9,
+      "column": 3,
+      "drug": "amiodarone",
+      "entity": "amiodarone",
+      "role": "inhibitor",
+      "pathway": "CYP2C9",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 9,
+      "column": 4,
+      "drug": "amiodarone",
+      "entity": "amiodarone",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 9,
+      "column": 4,
+      "drug": "amiodarone",
+      "entity": "amiodarone",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 9,
+      "column": 10,
+      "drug": "amiodarone",
+      "entity": "amiodarone",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 10,
+      "column": 5,
+      "drug": "apalutamide",
+      "entity": "apalutamide",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 10,
+      "column": 6,
+      "drug": "apalutamide",
+      "entity": "apalutamide",
+      "role": "inducer",
+      "pathway": "CYP2C19",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 10,
+      "column": 7,
+      "drug": "apalutamide",
+      "entity": "apalutamide",
+      "role": "inducer",
+      "pathway": "CYP2C9",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 11,
+      "column": 7,
+      "drug": "aprepitant",
+      "entity": "aprepitant",
+      "role": "inducer",
+      "pathway": "CYP2C9",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 11,
+      "column": 9,
+      "drug": "aprepitant",
+      "entity": "aprepitant",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 12,
+      "column": 3,
+      "drug": "aprepitant",
+      "entity": "aprepitant",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 13,
+      "column": 7,
+      "drug": "armodafinil",
+      "entity": "armodafinil",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 14,
+      "column": 10,
+      "drug": "atazanavir and ritonavir",
+      "entity": "atazanavir and ritonavir",
+      "role": "inhibitor",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 14,
+      "column": 10,
+      "drug": "atazanavir and ritonavir",
+      "entity": "atazanavir and ritonavir",
+      "role": "inhibitor",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 15,
+      "column": 8,
+      "drug": "atomoxetine",
+      "entity": "atomoxetine",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 16,
+      "column": 9,
+      "drug": "atorvastatin",
+      "entity": "atorvastatin",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 16,
+      "column": 11,
+      "drug": "atorvastatin",
+      "entity": "atorvastatin",
+      "role": "substrate",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 16,
+      "column": 11,
+      "drug": "atorvastatin",
+      "entity": "atorvastatin",
+      "role": "substrate",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 17,
+      "column": 8,
+      "drug": "avanafil",
+      "entity": "avanafil",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 18,
+      "column": 11,
+      "drug": "baricitinib",
+      "entity": "baricitinib",
+      "role": "substrate",
+      "pathway": "OAT3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 19,
+      "column": 10,
+      "drug": "belumosudil",
+      "entity": "belumosudil",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 19,
+      "column": 10,
+      "drug": "belumosudil",
+      "entity": "belumosudil",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 20,
+      "column": 6,
+      "drug": "bosentan",
+      "entity": "bosentan",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 20,
+      "column": 11,
+      "drug": "bosentan",
+      "entity": "bosentan",
+      "role": "substrate",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 20,
+      "column": 11,
+      "drug": "bosentan",
+      "entity": "bosentan",
+      "role": "substrate",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 21,
+      "column": 9,
+      "drug": "brigatinib",
+      "entity": "brigatinib",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 22,
+      "column": 8,
+      "drug": "budesonide",
+      "entity": "budesonide",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 23,
+      "column": 11,
+      "drug": "bumetanide",
+      "entity": "bumetanide",
+      "role": "substrate",
+      "pathway": "OAT3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 24,
+      "column": 2,
+      "drug": "bupropion",
+      "entity": "bupropion",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "strong",
+      "notes": [
+        2
+      ]
+    },
+    {
+      "row": 25,
+      "column": 8,
+      "drug": "buspirone",
+      "entity": "buspirone",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 26,
+      "column": 8,
+      "drug": "caffeine",
+      "entity": "caffeine",
+      "role": "substrate",
+      "pathway": "CYP1A2",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 27,
+      "column": 3,
+      "drug": "capmatinib",
+      "entity": "capmatinib",
+      "role": "inhibitor",
+      "pathway": "CYP1A2",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 27,
+      "column": 10,
+      "drug": "capmatinib",
+      "entity": "capmatinib",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 27,
+      "column": 10,
+      "drug": "capmatinib",
+      "entity": "capmatinib",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 28,
+      "column": 5,
+      "drug": "carbamazepine",
+      "entity": "carbamazepine",
+      "role": "inducer",
+      "pathway": "CYP2B6",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 28,
+      "column": 5,
+      "drug": "carbamazepine",
+      "entity": "carbamazepine",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 28,
+      "column": 7,
+      "drug": "carbamazepine",
+      "entity": "carbamazepine",
+      "role": "inducer",
+      "pathway": "CYP2C9",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 29,
+      "column": 11,
+      "drug": "cefaclor",
+      "entity": "cefaclor",
+      "role": "substrate",
+      "pathway": "OAT3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 30,
+      "column": 11,
+      "drug": "ceftizoxime",
+      "entity": "ceftizoxime",
+      "role": "substrate",
+      "pathway": "OAT3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 31,
+      "column": 4,
+      "drug": "celecoxib",
+      "entity": "celecoxib",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "weak",
+      "notes": [
+        3
+      ]
+    },
+    {
+      "row": 31,
+      "column": 8,
+      "drug": "celecoxib",
+      "entity": "celecoxib",
+      "role": "substrate",
+      "pathway": "CYP2C9",
+      "grade": "sensitive",
+      "notes": [
+        3
+      ]
+    },
+    {
+      "row": 32,
+      "column": 3,
+      "drug": "cenobamate",
+      "entity": "cenobamate",
+      "role": "inhibitor",
+      "pathway": "CYP2C19",
+      "grade": "moderate",
+      "notes": [
+        4
+      ]
+    },
+    {
+      "row": 32,
+      "column": 6,
+      "drug": "cenobamate",
+      "entity": "cenobamate",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": [
+        4
+      ]
+    },
+    {
+      "row": 33,
+      "column": 2,
+      "drug": "ceritinib",
+      "entity": "ceritinib",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 33,
+      "column": 4,
+      "drug": "ceritinib",
+      "entity": "ceritinib",
+      "role": "inhibitor",
+      "pathway": "CYP2C9",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 34,
+      "column": 4,
+      "drug": "chlorzoxazone",
+      "entity": "chlorzoxazone",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 35,
+      "column": 4,
+      "drug": "cilostazol",
+      "entity": "cilostazol",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 36,
+      "column": 4,
+      "drug": "cimetidine",
+      "entity": "cimetidine",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 36,
+      "column": 4,
+      "drug": "cimetidine",
+      "entity": "cimetidine",
+      "role": "inhibitor",
+      "pathway": "CYP1A2",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 36,
+      "column": 4,
+      "drug": "cimetidine",
+      "entity": "cimetidine",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 36,
+      "column": 10,
+      "drug": "cimetidine",
+      "entity": "cimetidine",
+      "role": "inhibitor",
+      "pathway": "OCT2",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 36,
+      "column": 10,
+      "drug": "cimetidine",
+      "entity": "cimetidine",
+      "role": "inhibitor",
+      "pathway": "MATE1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 36,
+      "column": 10,
+      "drug": "cimetidine",
+      "entity": "cimetidine",
+      "role": "inhibitor",
+      "pathway": "MATE2-K",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 37,
+      "column": 3,
+      "drug": "cinacalcet",
+      "entity": "cinacalcet",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 38,
+      "column": 3,
+      "drug": "ciprofloxacin",
+      "entity": "ciprofloxacin",
+      "role": "inhibitor",
+      "pathway": "CYP1A2",
+      "grade": "moderate",
+      "notes": [
+        20
+      ]
+    },
+    {
+      "row": 38,
+      "column": 3,
+      "drug": "ciprofloxacin",
+      "entity": "ciprofloxacin",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 38,
+      "column": 11,
+      "drug": "ciprofloxacin",
+      "entity": "ciprofloxacin",
+      "role": "substrate",
+      "pathway": "OAT1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 38,
+      "column": 11,
+      "drug": "ciprofloxacin",
+      "entity": "ciprofloxacin",
+      "role": "substrate",
+      "pathway": "OAT3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 39,
+      "column": 2,
+      "drug": "clarithromycin",
+      "entity": "clarithromycin",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 39,
+      "column": 10,
+      "drug": "clarithromycin",
+      "entity": "clarithromycin",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 39,
+      "column": 10,
+      "drug": "clarithromycin",
+      "entity": "clarithromycin",
+      "role": "inhibitor",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 39,
+      "column": 10,
+      "drug": "clarithromycin",
+      "entity": "clarithromycin",
+      "role": "inhibitor",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 40,
+      "column": 4,
+      "drug": "clobazam",
+      "entity": "clobazam",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 41,
+      "column": 3,
+      "drug": "clopidogrel",
+      "entity": "clopidogrel",
+      "role": "inhibitor",
+      "pathway": "CYP2C8",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 41,
+      "column": 4,
+      "drug": "clopidogrel",
+      "entity": "clopidogrel",
+      "role": "inhibitor",
+      "pathway": "CYP2B6",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 42,
+      "column": 4,
+      "drug": "clotrimazole",
+      "entity": "clotrimazole",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 43,
+      "column": 9,
+      "drug": "clozapine",
+      "entity": "clozapine",
+      "role": "substrate",
+      "pathway": "CYP1A2",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 44,
+      "column": 2,
+      "drug": "cobicistat",
+      "entity": "cobicistat",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 44,
+      "column": 4,
+      "drug": "cobicistat",
+      "entity": "cobicistat",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 44,
+      "column": 10,
+      "drug": "cobicistat",
+      "entity": "cobicistat",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 45,
+      "column": 9,
+      "drug": "colchicine",
+      "entity": "colchicine",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 46,
+      "column": 3,
+      "drug": "conivaptan",
+      "entity": "conivaptan",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": [
+        5
+      ]
+    },
+    {
+      "row": 46,
+      "column": 8,
+      "drug": "conivaptan",
+      "entity": "conivaptan",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 47,
+      "column": 3,
+      "drug": "crizotinib",
+      "entity": "crizotinib",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 48,
+      "column": 10,
+      "drug": "curcumin",
+      "entity": "curcumin",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 49,
+      "column": 4,
+      "drug": "cyclosporine",
+      "entity": "cyclosporine",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 49,
+      "column": 10,
+      "drug": "cyclosporine",
+      "entity": "cyclosporine",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 49,
+      "column": 10,
+      "drug": "cyclosporine",
+      "entity": "cyclosporine",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 49,
+      "column": 10,
+      "drug": "cyclosporine",
+      "entity": "cyclosporine",
+      "role": "inhibitor",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 49,
+      "column": 10,
+      "drug": "cyclosporine",
+      "entity": "cyclosporine",
+      "role": "inhibitor",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 50,
+      "column": 11,
+      "drug": "dabigatran etexilate",
+      "entity": "dabigatran etexilate",
+      "role": "substrate",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 51,
+      "column": 6,
+      "drug": "dabrafenib",
+      "entity": "dabrafenib",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 51,
+      "column": 7,
+      "drug": "dabrafenib",
+      "entity": "dabrafenib",
+      "role": "inducer",
+      "pathway": "CYP2C9",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 52,
+      "column": 10,
+      "drug": "danicopan",
+      "entity": "danicopan",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 52,
+      "column": 10,
+      "drug": "danicopan",
+      "entity": "danicopan",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 53,
+      "column": 8,
+      "drug": "darifenacin",
+      "entity": "darifenacin",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 54,
+      "column": 10,
+      "drug": "darolutamide",
+      "entity": "darolutamide",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 54,
+      "column": 10,
+      "drug": "darolutamide",
+      "entity": "darolutamide",
+      "role": "inhibitor",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 54,
+      "column": 10,
+      "drug": "darolutamide",
+      "entity": "darolutamide",
+      "role": "inhibitor",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 55,
+      "column": 8,
+      "drug": "darunavir",
+      "entity": "darunavir",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": [
+        6
+      ]
+    },
+    {
+      "row": 56,
+      "column": 8,
+      "drug": "dasatinib",
+      "entity": "dasatinib",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 57,
+      "column": 3,
+      "drug": "deferasirox",
+      "entity": "deferasirox",
+      "role": "inhibitor",
+      "pathway": "CYP2C8",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 58,
+      "column": 8,
+      "drug": "desipramine",
+      "entity": "desipramine",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 59,
+      "column": 9,
+      "drug": "desloratadine",
+      "entity": "desloratadine",
+      "role": "substrate",
+      "pathway": "CYP2C8",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 60,
+      "column": 8,
+      "drug": "dextromethorphan",
+      "entity": "dextromethorphan",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 61,
+      "column": 9,
+      "drug": "diazepam",
+      "entity": "diazepam",
+      "role": "substrate",
+      "pathway": "CYP2C19",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 62,
+      "column": 11,
+      "drug": "digoxin",
+      "entity": "digoxin",
+      "role": "substrate",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 63,
+      "column": 3,
+      "drug": "diltiazem",
+      "entity": "diltiazem",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": [
+        7
+      ]
+    },
+    {
+      "row": 64,
+      "column": 4,
+      "drug": "diosmin",
+      "entity": "diosmin",
+      "role": "inhibitor",
+      "pathway": "CYP2C9",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 65,
+      "column": 4,
+      "drug": "disulfiram",
+      "entity": "disulfiram",
+      "role": "inhibitor",
+      "pathway": "CYP2C9",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 66,
+      "column": 11,
+      "drug": "docetaxel",
+      "entity": "docetaxel",
+      "role": "substrate",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 66,
+      "column": 11,
+      "drug": "docetaxel",
+      "entity": "docetaxel",
+      "role": "substrate",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 67,
+      "column": 10,
+      "drug": "dolutegravir",
+      "entity": "dolutegravir",
+      "role": "inhibitor",
+      "pathway": "OCT2",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 68,
+      "column": 3,
+      "drug": "dronedarone",
+      "entity": "dronedarone",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 68,
+      "column": 8,
+      "drug": "dronedarone",
+      "entity": "dronedarone",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 68,
+      "column": 10,
+      "drug": "dronedarone",
+      "entity": "dronedarone",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 69,
+      "column": 3,
+      "drug": "duloxetine",
+      "entity": "duloxetine",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 69,
+      "column": 8,
+      "drug": "duloxetine",
+      "entity": "duloxetine",
+      "role": "substrate",
+      "pathway": "CYP1A2",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 70,
+      "column": 11,
+      "drug": "edoxaban",
+      "entity": "edoxaban",
+      "role": "substrate",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 71,
+      "column": 6,
+      "drug": "efavirenz",
+      "entity": "efavirenz",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 71,
+      "column": 6,
+      "drug": "efavirenz",
+      "entity": "efavirenz",
+      "role": "inducer",
+      "pathway": "CYP2B6",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 71,
+      "column": 6,
+      "drug": "efavirenz",
+      "entity": "efavirenz",
+      "role": "inducer",
+      "pathway": "CYP2C19",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 71,
+      "column": 9,
+      "drug": "efavirenz",
+      "entity": "efavirenz",
+      "role": "substrate",
+      "pathway": "CYP2B6",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 72,
+      "column": 7,
+      "drug": "elagolix",
+      "entity": "elagolix",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 72,
+      "column": 11,
+      "drug": "elagolix",
+      "entity": "elagolix",
+      "role": "substrate",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 72,
+      "column": 11,
+      "drug": "elagolix",
+      "entity": "elagolix",
+      "role": "substrate",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 73,
+      "column": 8,
+      "drug": "eletriptan",
+      "entity": "eletriptan",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 74,
+      "column": 8,
+      "drug": "eliglustat",
+      "entity": "eliglustat",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 74,
+      "column": 9,
+      "drug": "eliglustat",
+      "entity": "eliglustat",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 75,
+      "column": 10,
+      "drug": "eltrombopag",
+      "entity": "eltrombopag",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 76,
+      "column": 2,
+      "drug": "elvitegravir and ritonavir",
+      "entity": "elvitegravir and ritonavir",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 77,
+      "column": 4,
+      "drug": "entrectinib",
+      "entity": "entrectinib",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 77,
+      "column": 8,
+      "drug": "entrectinib",
+      "entity": "entrectinib",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 78,
+      "column": 5,
+      "drug": "enzalutamide",
+      "entity": "enzalutamide",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 78,
+      "column": 6,
+      "drug": "enzalutamide",
+      "entity": "enzalutamide",
+      "role": "inducer",
+      "pathway": "CYP2C9",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 78,
+      "column": 6,
+      "drug": "enzalutamide",
+      "entity": "enzalutamide",
+      "role": "inducer",
+      "pathway": "CYP2C19",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 79,
+      "column": 8,
+      "drug": "eplerenone",
+      "entity": "eplerenone",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 80,
+      "column": 3,
+      "drug": "erythromycin",
+      "entity": "erythromycin",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 80,
+      "column": 10,
+      "drug": "erythromycin",
+      "entity": "erythromycin",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 81,
+      "column": 4,
+      "drug": "escitalopram",
+      "entity": "escitalopram",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 82,
+      "column": 6,
+      "drug": "etravirine",
+      "entity": "etravirine",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 83,
+      "column": 8,
+      "drug": "everolimus",
+      "entity": "everolimus",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 84,
+      "column": 11,
+      "drug": "famotidine",
+      "entity": "famotidine",
+      "role": "substrate",
+      "pathway": "OAT3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 85,
+      "column": 10,
+      "drug": "febuxostat",
+      "entity": "febuxostat",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 86,
+      "column": 3,
+      "drug": "felbamate",
+      "entity": "felbamate",
+      "role": "inhibitor",
+      "pathway": "CYP2C19",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 87,
+      "column": 8,
+      "drug": "felodipine",
+      "entity": "felodipine",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 88,
+      "column": 11,
+      "drug": "fexofenadine",
+      "entity": "fexofenadine",
+      "role": "substrate",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 88,
+      "column": 11,
+      "drug": "fexofenadine",
+      "entity": "fexofenadine",
+      "role": "substrate",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 88,
+      "column": 11,
+      "drug": "fexofenadine",
+      "entity": "fexofenadine",
+      "role": "substrate",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 89,
+      "column": 8,
+      "drug": "fezolinetant",
+      "entity": "fezolinetant",
+      "role": "substrate",
+      "pathway": "CYP1A2",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 90,
+      "column": 2,
+      "drug": "fluconazole",
+      "entity": "fluconazole",
+      "role": "inhibitor",
+      "pathway": "CYP2C19",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 90,
+      "column": 3,
+      "drug": "fluconazole",
+      "entity": "fluconazole",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 90,
+      "column": 3,
+      "drug": "fluconazole",
+      "entity": "fluconazole",
+      "role": "inhibitor",
+      "pathway": "CYP2C9",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 91,
+      "column": 2,
+      "drug": "fluoxetine",
+      "entity": "fluoxetine",
+      "role": "inhibitor",
+      "pathway": "CYP2C19",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 91,
+      "column": 2,
+      "drug": "fluoxetine",
+      "entity": "fluoxetine",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 92,
+      "column": 4,
+      "drug": "fluvastatin",
+      "entity": "fluvastatin",
+      "role": "inhibitor",
+      "pathway": "CYP2C9",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 93,
+      "column": 2,
+      "drug": "fluvoxamine",
+      "entity": "fluvoxamine",
+      "role": "inhibitor",
+      "pathway": "CYP1A2",
+      "grade": "strong",
+      "notes": [
+        8
+      ]
+    },
+    {
+      "row": 93,
+      "column": 2,
+      "drug": "fluvoxamine",
+      "entity": "fluvoxamine",
+      "role": "inhibitor",
+      "pathway": "CYP2C19",
+      "grade": "strong",
+      "notes": [
+        8
+      ]
+    },
+    {
+      "row": 93,
+      "column": 4,
+      "drug": "fluvoxamine",
+      "entity": "fluvoxamine",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": [
+        8
+      ]
+    },
+    {
+      "row": 93,
+      "column": 4,
+      "drug": "fluvoxamine",
+      "entity": "fluvoxamine",
+      "role": "inhibitor",
+      "pathway": "CYP2C9",
+      "grade": "weak",
+      "notes": [
+        8
+      ]
+    },
+    {
+      "row": 93,
+      "column": 4,
+      "drug": "fluvoxamine",
+      "entity": "fluvoxamine",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "weak",
+      "notes": [
+        8
+      ]
+    },
+    {
+      "row": 94,
+      "column": 4,
+      "drug": "fosaprepitant",
+      "entity": "fosaprepitant",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 95,
+      "column": 9,
+      "drug": "fostamatinib",
+      "entity": "fostamatinib",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 95,
+      "column": 10,
+      "drug": "fostamatinib",
+      "entity": "fostamatinib",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 95,
+      "column": 10,
+      "drug": "fostamatinib",
+      "entity": "fostamatinib",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 96,
+      "column": 11,
+      "drug": "furosemide",
+      "entity": "furosemide",
+      "role": "substrate",
+      "pathway": "OAT1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 96,
+      "column": 11,
+      "drug": "furosemide",
+      "entity": "furosemide",
+      "role": "substrate",
+      "pathway": "OAT3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 97,
+      "column": 2,
+      "drug": "gemfibrozil",
+      "entity": "gemfibrozil",
+      "role": "inhibitor",
+      "pathway": "CYP2C8",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 97,
+      "column": 10,
+      "drug": "gemfibrozil",
+      "entity": "gemfibrozil",
+      "role": "inhibitor",
+      "pathway": "OAT3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 97,
+      "column": 10,
+      "drug": "gemfibrozil",
+      "entity": "gemfibrozil",
+      "role": "inhibitor",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 97,
+      "column": 10,
+      "drug": "gemfibrozil",
+      "entity": "gemfibrozil",
+      "role": "inhibitor",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 98,
+      "column": 9,
+      "drug": "glimepiride",
+      "entity": "glimepiride",
+      "role": "substrate",
+      "pathway": "CYP2C9",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 99,
+      "column": 11,
+      "drug": "glyburide",
+      "entity": "glyburide",
+      "role": "substrate",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 99,
+      "column": 11,
+      "drug": "glyburide",
+      "entity": "glyburide",
+      "role": "substrate",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 100,
+      "column": 3,
+      "drug": "grapefruit juice",
+      "entity": "grapefruit juice",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": [
+        9
+      ]
+    },
+    {
+      "row": 101,
+      "column": 8,
+      "drug": "ibrutinib",
+      "entity": "ibrutinib",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 102,
+      "column": 2,
+      "drug": "idelalisib",
+      "entity": "idelalisib",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 103,
+      "column": 3,
+      "drug": "imatinib",
+      "entity": "imatinib",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 104,
+      "column": 9,
+      "drug": "imipramine",
+      "entity": "imipramine",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 105,
+      "column": 8,
+      "drug": "indinavir",
+      "entity": "indinavir",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": [
+        6
+      ]
+    },
+    {
+      "row": 106,
+      "column": 2,
+      "drug": "indinavir and ritonavir",
+      "entity": "indinavir and ritonavir",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 107,
+      "column": 3,
+      "drug": "isavuconazole",
+      "entity": "isavuconazole",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 107,
+      "column": 7,
+      "drug": "isavuconazole",
+      "entity": "isavuconazole",
+      "role": "inducer",
+      "pathway": "CYP2B6",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 107,
+      "column": 8,
+      "drug": "isavuconazole",
+      "entity": "isavuconazole",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 107,
+      "column": 10,
+      "drug": "isavuconazole",
+      "entity": "isavuconazole",
+      "role": "inhibitor",
+      "pathway": "OCT2",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 107,
+      "column": 10,
+      "drug": "isavuconazole",
+      "entity": "isavuconazole",
+      "role": "inhibitor",
+      "pathway": "MATE1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 107,
+      "column": 10,
+      "drug": "isavuconazole",
+      "entity": "isavuconazole",
+      "role": "inhibitor",
+      "pathway": "MATE2-K",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 108,
+      "column": 4,
+      "drug": "istradefylline",
+      "entity": "istradefylline",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 109,
+      "column": 2,
+      "drug": "itraconazole",
+      "entity": "itraconazole",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 109,
+      "column": 10,
+      "drug": "itraconazole",
+      "entity": "itraconazole",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 110,
+      "column": 8,
+      "drug": "ivabradine",
+      "entity": "ivabradine",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 111,
+      "column": 4,
+      "drug": "ivacaftor",
+      "entity": "ivacaftor",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 112,
+      "column": 5,
+      "drug": "ivosidenib",
+      "entity": "ivosidenib",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": [
+        10
+      ]
+    },
+    {
+      "row": 113,
+      "column": 2,
+      "drug": "ketoconazole",
+      "entity": "ketoconazole",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 113,
+      "column": 10,
+      "drug": "ketoconazole",
+      "entity": "ketoconazole",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 114,
+      "column": 4,
+      "drug": "labetalol",
+      "entity": "labetalol",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 115,
+      "column": 9,
+      "drug": "lansoprazole",
+      "entity": "lansoprazole",
+      "role": "substrate",
+      "pathway": "CYP2C19",
+      "grade": "moderately_sensitive",
+      "notes": [
+        11
+      ]
+    },
+    {
+      "row": 116,
+      "column": 10,
+      "drug": "lapatinib",
+      "entity": "lapatinib",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 117,
+      "column": 4,
+      "drug": "larotrectinib",
+      "entity": "larotrectinib",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 117,
+      "column": 9,
+      "drug": "larotrectinib",
+      "entity": "larotrectinib",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 118,
+      "column": 4,
+      "drug": "lazertinib",
+      "entity": "lazertinib",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 118,
+      "column": 10,
+      "drug": "lazertinib",
+      "entity": "lazertinib",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 119,
+      "column": 7,
+      "drug": "lemborexant",
+      "entity": "lemborexant",
+      "role": "inducer",
+      "pathway": "CYP2B6",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 119,
+      "column": 8,
+      "drug": "lemborexant",
+      "entity": "lemborexant",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 120,
+      "column": 9,
+      "drug": "leniolisib",
+      "entity": "leniolisib",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 120,
+      "column": 10,
+      "drug": "leniolisib",
+      "entity": "leniolisib",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 120,
+      "column": 10,
+      "drug": "leniolisib",
+      "entity": "leniolisib",
+      "role": "inhibitor",
+      "pathway": "OATP1B",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 121,
+      "column": 4,
+      "drug": "lomitapide",
+      "entity": "lomitapide",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 121,
+      "column": 8,
+      "drug": "lomitapide",
+      "entity": "lomitapide",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 122,
+      "column": 9,
+      "drug": "loperamide",
+      "entity": "loperamide",
+      "role": "substrate",
+      "pathway": "CYP2C8",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 122,
+      "column": 9,
+      "drug": "loperamide",
+      "entity": "loperamide",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 122,
+      "column": 11,
+      "drug": "loperamide",
+      "entity": "loperamide",
+      "role": "substrate",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 123,
+      "column": 2,
+      "drug": "lopinavir and ritonavir",
+      "entity": "lopinavir and ritonavir",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 123,
+      "column": 10,
+      "drug": "lopinavir and ritonavir",
+      "entity": "lopinavir and ritonavir",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 123,
+      "column": 10,
+      "drug": "lopinavir and ritonavir",
+      "entity": "lopinavir and ritonavir",
+      "role": "inhibitor",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 123,
+      "column": 10,
+      "drug": "lopinavir and ritonavir",
+      "entity": "lopinavir and ritonavir",
+      "role": "inhibitor",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 124,
+      "column": 3,
+      "drug": "lorcaserin",
+      "entity": "lorcaserin",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 125,
+      "column": 6,
+      "drug": "lorlatinib",
+      "entity": "lorlatinib",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 125,
+      "column": 7,
+      "drug": "lorlatinib",
+      "entity": "lorlatinib",
+      "role": "inducer",
+      "pathway": "CYP2B6",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 125,
+      "column": 7,
+      "drug": "lorlatinib",
+      "entity": "lorlatinib",
+      "role": "inducer",
+      "pathway": "CYP2C9",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 126,
+      "column": 8,
+      "drug": "lovastatin",
+      "entity": "lovastatin",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 126,
+      "column": 11,
+      "drug": "lovastatin",
+      "entity": "lovastatin",
+      "role": "substrate",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 127,
+      "column": 5,
+      "drug": "lumacaftor and ivacaftor",
+      "entity": "lumacaftor and ivacaftor",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 128,
+      "column": 8,
+      "drug": "lurasidone",
+      "entity": "lurasidone",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 129,
+      "column": 8,
+      "drug": "maraviroc",
+      "entity": "maraviroc",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 130,
+      "column": 8,
+      "drug": "melatonin",
+      "entity": "melatonin",
+      "role": "substrate",
+      "pathway": "CYP1A2",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 131,
+      "column": 11,
+      "drug": "metformin",
+      "entity": "metformin",
+      "role": "substrate",
+      "pathway": "MATE1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 131,
+      "column": 11,
+      "drug": "metformin",
+      "entity": "metformin",
+      "role": "substrate",
+      "pathway": "MATE2-K",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 131,
+      "column": 11,
+      "drug": "metformin",
+      "entity": "metformin",
+      "role": "substrate",
+      "pathway": "OCT2",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 132,
+      "column": 11,
+      "drug": "methotrexate",
+      "entity": "methotrexate",
+      "role": "substrate",
+      "pathway": "OAT3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 133,
+      "column": 3,
+      "drug": "methoxsalen",
+      "entity": "methoxsalen",
+      "role": "inhibitor",
+      "pathway": "CYP1A2",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 134,
+      "column": 9,
+      "drug": "metoprolol",
+      "entity": "metoprolol",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 135,
+      "column": 3,
+      "drug": "mexiletine",
+      "entity": "mexiletine",
+      "role": "inhibitor",
+      "pathway": "CYP1A2",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 136,
+      "column": 3,
+      "drug": "miconazole",
+      "entity": "miconazole",
+      "role": "inhibitor",
+      "pathway": "CYP2C9",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 137,
+      "column": 8,
+      "drug": "midazolam",
+      "entity": "midazolam",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 138,
+      "column": 3,
+      "drug": "mirabegron",
+      "entity": "mirabegron",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 139,
+      "column": 5,
+      "drug": "mitotane",
+      "entity": "mitotane",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 140,
+      "column": 7,
+      "drug": "mobocertinib",
+      "entity": "mobocertinib",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 140,
+      "column": 8,
+      "drug": "mobocertinib",
+      "entity": "mobocertinib",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 141,
+      "column": 7,
+      "drug": "modafinil",
+      "entity": "modafinil",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": [
+        12
+      ]
+    },
+    {
+      "row": 142,
+      "column": 10,
+      "drug": "momelotinib",
+      "entity": "momelotinib",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 143,
+      "column": 9,
+      "drug": "montelukast",
+      "entity": "montelukast",
+      "role": "substrate",
+      "pathway": "CYP2C8",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 144,
+      "column": 8,
+      "drug": "naloxegol",
+      "entity": "naloxegol",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 145,
+      "column": 8,
+      "drug": "nebivolol",
+      "entity": "nebivolol",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 146,
+      "column": 2,
+      "drug": "nefazodone",
+      "entity": "nefazodone",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 147,
+      "column": 2,
+      "drug": "nelfinavir",
+      "entity": "nelfinavir",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 148,
+      "column": 7,
+      "drug": "nevirapine",
+      "entity": "nevirapine",
+      "role": "inducer",
+      "pathway": "CYP2B6",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 149,
+      "column": 8,
+      "drug": "nisoldipine",
+      "entity": "nisoldipine",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 150,
+      "column": 9,
+      "drug": "nortriptyline",
+      "entity": "nortriptyline",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 151,
+      "column": 4,
+      "drug": "omeprazole",
+      "entity": "omeprazole",
+      "role": "inhibitor",
+      "pathway": "CYP2C19",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 151,
+      "column": 8,
+      "drug": "omeprazole",
+      "entity": "omeprazole",
+      "role": "substrate",
+      "pathway": "CYP2C19",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 152,
+      "column": 3,
+      "drug": "oral contraceptives",
+      "entity": "oral contraceptives",
+      "role": "inhibitor",
+      "pathway": "CYP1A2",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 153,
+      "column": 11,
+      "drug": "oseltamivir carboxylate",
+      "entity": "oseltamivir carboxylate",
+      "role": "substrate",
+      "pathway": "OAT3",
+      "grade": null,
+      "notes": [
+        1
+      ]
+    },
+    {
+      "row": 154,
+      "column": 10,
+      "drug": "oteseconazole",
+      "entity": "oteseconazole",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 155,
+      "column": 11,
+      "drug": "paclitaxel",
+      "entity": "paclitaxel",
+      "role": "substrate",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 155,
+      "column": 11,
+      "drug": "paclitaxel",
+      "entity": "paclitaxel",
+      "role": "substrate",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 156,
+      "column": 2,
+      "drug": "paritaprevir and ritonavir and (ombitasvir and/or dasabuvir)",
+      "entity": "paritaprevir and ritonavir and (ombitasvir and/or dasabuvir)",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 157,
+      "column": 2,
+      "drug": "paroxetine",
+      "entity": "paroxetine",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 158,
+      "column": 4,
+      "drug": "peginterferon alpha-2a",
+      "entity": "peginterferon alpha-2a",
+      "role": "inhibitor",
+      "pathway": "CYP1A2",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 159,
+      "column": 11,
+      "drug": "penicillin g",
+      "entity": "penicillin g",
+      "role": "substrate",
+      "pathway": "OAT3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 160,
+      "column": 8,
+      "drug": "perphenazine",
+      "entity": "perphenazine",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 161,
+      "column": 6,
+      "drug": "pexidartinib",
+      "entity": "pexidartinib",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 162,
+      "column": 6,
+      "drug": "phenobarbital",
+      "entity": "phenobarbital",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 163,
+      "column": 5,
+      "drug": "phenytoin",
+      "entity": "phenytoin",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 163,
+      "column": 6,
+      "drug": "phenytoin",
+      "entity": "phenytoin",
+      "role": "inducer",
+      "pathway": "CYP1A2",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 163,
+      "column": 6,
+      "drug": "phenytoin",
+      "entity": "phenytoin",
+      "role": "inducer",
+      "pathway": "CYP2C19",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 163,
+      "column": 9,
+      "drug": "phenytoin",
+      "entity": "phenytoin",
+      "role": "substrate",
+      "pathway": "CYP2C9",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 164,
+      "column": 9,
+      "drug": "pimozide",
+      "entity": "pimozide",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 164,
+      "column": 9,
+      "drug": "pimozide",
+      "entity": "pimozide",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 165,
+      "column": 9,
+      "drug": "pioglitazone",
+      "entity": "pioglitazone",
+      "role": "substrate",
+      "pathway": "CYP2C8",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 166,
+      "column": 3,
+      "drug": "piperine",
+      "entity": "piperine",
+      "role": "inhibitor",
+      "pathway": "CYP2C9",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 166,
+      "column": 4,
+      "drug": "piperine",
+      "entity": "piperine",
+      "role": "inhibitor",
+      "pathway": "CYP1A2",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 167,
+      "column": 9,
+      "drug": "pirfenidone",
+      "entity": "pirfenidone",
+      "role": "substrate",
+      "pathway": "CYP1A2",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 168,
+      "column": 3,
+      "drug": "pirtobrutinib",
+      "entity": "pirtobrutinib",
+      "role": "inhibitor",
+      "pathway": "CYP2C8",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 168,
+      "column": 4,
+      "drug": "pirtobrutinib",
+      "entity": "pirtobrutinib",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 168,
+      "column": 4,
+      "drug": "pirtobrutinib",
+      "entity": "pirtobrutinib",
+      "role": "inhibitor",
+      "pathway": "CYP2C19",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 168,
+      "column": 10,
+      "drug": "pirtobrutinib",
+      "entity": "pirtobrutinib",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 168,
+      "column": 10,
+      "drug": "pirtobrutinib",
+      "entity": "pirtobrutinib",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 169,
+      "column": 11,
+      "drug": "pitavastatin",
+      "entity": "pitavastatin",
+      "role": "substrate",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 169,
+      "column": 11,
+      "drug": "pitavastatin",
+      "entity": "pitavastatin",
+      "role": "substrate",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 170,
+      "column": 2,
+      "drug": "posaconazole",
+      "entity": "posaconazole",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 171,
+      "column": 9,
+      "drug": "pralsetinib",
+      "entity": "pralsetinib",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 172,
+      "column": 11,
+      "drug": "pravastatin",
+      "entity": "pravastatin",
+      "role": "substrate",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 172,
+      "column": 11,
+      "drug": "pravastatin",
+      "entity": "pravastatin",
+      "role": "substrate",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 173,
+      "column": 6,
+      "drug": "primidone",
+      "entity": "primidone",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 174,
+      "column": 10,
+      "drug": "probenecid",
+      "entity": "probenecid",
+      "role": "inhibitor",
+      "pathway": "OAT1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 174,
+      "column": 10,
+      "drug": "probenecid",
+      "entity": "probenecid",
+      "role": "inhibitor",
+      "pathway": "OAT3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 175,
+      "column": 9,
+      "drug": "propafenone",
+      "entity": "propafenone",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 175,
+      "column": 10,
+      "drug": "propafenone",
+      "entity": "propafenone",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 176,
+      "column": 9,
+      "drug": "propranolol",
+      "entity": "propranolol",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 177,
+      "column": 10,
+      "drug": "pyrimethamine",
+      "entity": "pyrimethamine",
+      "role": "inhibitor",
+      "pathway": "MATE1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 177,
+      "column": 10,
+      "drug": "pyrimethamine",
+      "entity": "pyrimethamine",
+      "role": "inhibitor",
+      "pathway": "MATE2-K",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 178,
+      "column": 8,
+      "drug": "quetiapine",
+      "entity": "quetiapine",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 179,
+      "column": 2,
+      "drug": "quinidine",
+      "entity": "quinidine",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 179,
+      "column": 10,
+      "drug": "quinidine",
+      "entity": "quinidine",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 180,
+      "column": 8,
+      "drug": "r-venlafaxine",
+      "entity": "r-venlafaxine",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 181,
+      "column": 9,
+      "drug": "rabeprazole",
+      "entity": "rabeprazole",
+      "role": "substrate",
+      "pathway": "CYP2C19",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 182,
+      "column": 8,
+      "drug": "ramelteon",
+      "entity": "ramelteon",
+      "role": "substrate",
+      "pathway": "CYP1A2",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 183,
+      "column": 4,
+      "drug": "ranitidine",
+      "entity": "ranitidine",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 184,
+      "column": 4,
+      "drug": "ranolazine",
+      "entity": "ranolazine",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 184,
+      "column": 10,
+      "drug": "ranolazine",
+      "entity": "ranolazine",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 184,
+      "column": 10,
+      "drug": "ranolazine",
+      "entity": "ranolazine",
+      "role": "inhibitor",
+      "pathway": "OCT2",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 184,
+      "column": 10,
+      "drug": "ranolazine",
+      "entity": "ranolazine",
+      "role": "inhibitor",
+      "pathway": "MATE1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 184,
+      "column": 10,
+      "drug": "ranolazine",
+      "entity": "ranolazine",
+      "role": "inhibitor",
+      "pathway": "MATE2-K",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 185,
+      "column": 8,
+      "drug": "repaglinide",
+      "entity": "repaglinide",
+      "role": "substrate",
+      "pathway": "CYP2C8",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 185,
+      "column": 11,
+      "drug": "repaglinide",
+      "entity": "repaglinide",
+      "role": "substrate",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 185,
+      "column": 11,
+      "drug": "repaglinide",
+      "entity": "repaglinide",
+      "role": "substrate",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 186,
+      "column": 4,
+      "drug": "resmetirom",
+      "entity": "resmetirom",
+      "role": "inhibitor",
+      "pathway": "CYP2C8",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 186,
+      "column": 9,
+      "drug": "resmetirom",
+      "entity": "resmetirom",
+      "role": "substrate",
+      "pathway": "CYP2C8",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 186,
+      "column": 10,
+      "drug": "resmetirom",
+      "entity": "resmetirom",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 186,
+      "column": 10,
+      "drug": "resmetirom",
+      "entity": "resmetirom",
+      "role": "inhibitor",
+      "pathway": "OATP1B",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 186,
+      "column": 11,
+      "drug": "resmetirom",
+      "entity": "resmetirom",
+      "role": "substrate",
+      "pathway": "OATP1B",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 187,
+      "column": 6,
+      "drug": "repotrectinib",
+      "entity": "repotrectinib",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 187,
+      "column": 8,
+      "drug": "repotrectinib",
+      "entity": "repotrectinib",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 188,
+      "column": 5,
+      "drug": "rifampin",
+      "entity": "rifampin",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 188,
+      "column": 5,
+      "drug": "rifampin",
+      "entity": "rifampin",
+      "role": "inducer",
+      "pathway": "CYP2C19",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 188,
+      "column": 6,
+      "drug": "rifampin",
+      "entity": "rifampin",
+      "role": "inducer",
+      "pathway": "CYP1A2",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 188,
+      "column": 6,
+      "drug": "rifampin",
+      "entity": "rifampin",
+      "role": "inducer",
+      "pathway": "CYP2B6",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 188,
+      "column": 6,
+      "drug": "rifampin",
+      "entity": "rifampin",
+      "role": "inducer",
+      "pathway": "CYP2C8",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 188,
+      "column": 6,
+      "drug": "rifampin",
+      "entity": "rifampin",
+      "role": "inducer",
+      "pathway": "CYP2C9",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 188,
+      "column": 10,
+      "drug": "rifampin",
+      "entity": "rifampin",
+      "role": "inhibitor",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": [
+        13
+      ]
+    },
+    {
+      "row": 188,
+      "column": 10,
+      "drug": "rifampin",
+      "entity": "rifampin",
+      "role": "inhibitor",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": [
+        13
+      ]
+    },
+    {
+      "row": 189,
+      "column": 9,
+      "drug": "rilpivirine",
+      "entity": "rilpivirine",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 190,
+      "column": 2,
+      "drug": "ritonavir",
+      "entity": "ritonavir",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": [
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "row": 190,
+      "column": 7,
+      "drug": "ritonavir",
+      "entity": "ritonavir",
+      "role": "inducer",
+      "pathway": "CYP2B6",
+      "grade": "weak",
+      "notes": [
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "row": 190,
+      "column": 7,
+      "drug": "ritonavir",
+      "entity": "ritonavir",
+      "role": "inducer",
+      "pathway": "CYP2C9",
+      "grade": "weak",
+      "notes": [
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "row": 190,
+      "column": 7,
+      "drug": "ritonavir",
+      "entity": "ritonavir",
+      "role": "inducer",
+      "pathway": "CYP2C19",
+      "grade": "weak",
+      "notes": [
+        14,
+        15,
+        16
+      ]
+    },
+    {
+      "row": 191,
+      "column": 9,
+      "drug": "rivaroxaban",
+      "entity": "rivaroxaban",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 192,
+      "column": 3,
+      "drug": "rolapitant",
+      "entity": "rolapitant",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "moderate",
+      "notes": [
+        17
+      ]
+    },
+    {
+      "row": 192,
+      "column": 10,
+      "drug": "rolapitant",
+      "entity": "rolapitant",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": [
+        17
+      ]
+    },
+    {
+      "row": 192,
+      "column": 10,
+      "drug": "rolapitant",
+      "entity": "rolapitant",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": [
+        17
+      ]
+    },
+    {
+      "row": 193,
+      "column": 9,
+      "drug": "rosiglitazone",
+      "entity": "rosiglitazone",
+      "role": "substrate",
+      "pathway": "CYP2C8",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 194,
+      "column": 11,
+      "drug": "rosuvastatin",
+      "entity": "rosuvastatin",
+      "role": "substrate",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 194,
+      "column": 11,
+      "drug": "rosuvastatin",
+      "entity": "rosuvastatin",
+      "role": "substrate",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 194,
+      "column": 11,
+      "drug": "rosuvastatin",
+      "entity": "rosuvastatin",
+      "role": "substrate",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 195,
+      "column": 7,
+      "drug": "rufinamide",
+      "entity": "rufinamide",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 196,
+      "column": 8,
+      "drug": "s-mephenytoin",
+      "entity": "s-mephenytoin",
+      "role": "substrate",
+      "pathway": "CYP2C19",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 197,
+      "column": 9,
+      "drug": "s-venlafaxine",
+      "entity": "s-venlafaxine",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 198,
+      "column": 8,
+      "drug": "saquinavir",
+      "entity": "saquinavir",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": [
+        6
+      ]
+    },
+    {
+      "row": 199,
+      "column": 2,
+      "drug": "saquinavir and ritonavir",
+      "entity": "saquinavir and ritonavir",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 199,
+      "column": 10,
+      "drug": "saquinavir and ritonavir",
+      "entity": "saquinavir and ritonavir",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 200,
+      "column": 8,
+      "drug": "selexipag",
+      "entity": "ACT-333679",
+      "role": "substrate",
+      "pathway": "CYP2C8",
+      "grade": "sensitive",
+      "notes": [
+        21
+      ]
+    },
+    {
+      "row": 201,
+      "column": 3,
+      "drug": "selpercatinib",
+      "entity": "selpercatinib",
+      "role": "inhibitor",
+      "pathway": "CYP2C8",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 201,
+      "column": 4,
+      "drug": "selpercatinib",
+      "entity": "selpercatinib",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 201,
+      "column": 9,
+      "drug": "selpercatinib",
+      "entity": "selpercatinib",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 202,
+      "column": 4,
+      "drug": "sertraline",
+      "entity": "sertraline",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 203,
+      "column": 4,
+      "drug": "sevabertinib",
+      "entity": "sevabertinib",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 203,
+      "column": 9,
+      "drug": "sevabertinib",
+      "entity": "sevabertinib",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 204,
+      "column": 8,
+      "drug": "sildenafil",
+      "entity": "sildenafil",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 205,
+      "column": 8,
+      "drug": "simvastatin",
+      "entity": "simvastatin",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 205,
+      "column": 11,
+      "drug": "simvastatin",
+      "entity": "simvastatin",
+      "role": "substrate",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 205,
+      "column": 11,
+      "drug": "simvastatin",
+      "entity": "simvastatin",
+      "role": "substrate",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 206,
+      "column": 8,
+      "drug": "sirolimus",
+      "entity": "sirolimus",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 207,
+      "column": 10,
+      "drug": "sofosbuvir and velpatasvir and voxilaprevir",
+      "entity": "sofosbuvir and velpatasvir and voxilaprevir",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 207,
+      "column": 10,
+      "drug": "sofosbuvir and velpatasvir and voxilaprevir",
+      "entity": "sofosbuvir and velpatasvir and voxilaprevir",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 207,
+      "column": 10,
+      "drug": "sofosbuvir and velpatasvir and voxilaprevir",
+      "entity": "sofosbuvir and velpatasvir and voxilaprevir",
+      "role": "inhibitor",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 207,
+      "column": 10,
+      "drug": "sofosbuvir and velpatasvir and voxilaprevir",
+      "entity": "sofosbuvir and velpatasvir and voxilaprevir",
+      "role": "inhibitor",
+      "pathway": "OATP1B3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 208,
+      "column": 6,
+      "drug": "sotorasib",
+      "entity": "sotorasib",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 209,
+      "column": 5,
+      "drug": "st. john's wort",
+      "entity": "st. john's wort",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": [
+        18
+      ]
+    },
+    {
+      "row": 210,
+      "column": 11,
+      "drug": "sulfasalazine",
+      "entity": "sulfasalazine",
+      "role": "substrate",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 211,
+      "column": 8,
+      "drug": "tacrolimus",
+      "entity": "tacrolimus",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 212,
+      "column": 9,
+      "drug": "tadalafil",
+      "entity": "tadalafil",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 213,
+      "column": 9,
+      "drug": "taletrectinib",
+      "entity": "taletrectinib",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 214,
+      "column": 8,
+      "drug": "tasimelteon",
+      "entity": "tasimelteon",
+      "role": "substrate",
+      "pathway": "CYP1A2",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 215,
+      "column": 4,
+      "drug": "tazemetostat",
+      "entity": "tazemetostat",
+      "role": "inhibitor",
+      "pathway": "CYP2C8",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 215,
+      "column": 7,
+      "drug": "tazemetostat",
+      "entity": "tazemetostat",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 215,
+      "column": 9,
+      "drug": "tazemetostat",
+      "entity": "tazemetostat",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 216,
+      "column": 2,
+      "drug": "telithromycin",
+      "entity": "telithromycin",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 217,
+      "column": 4,
+      "drug": "tenofovir",
+      "entity": "tenofovir",
+      "role": "inhibitor",
+      "pathway": "CYP2B6",
+      "grade": "weak",
+      "notes": [
+        1
+      ]
+    },
+    {
+      "row": 217,
+      "column": 11,
+      "drug": "tenofovir",
+      "entity": "tenofovir",
+      "role": "substrate",
+      "pathway": "OAT1",
+      "grade": null,
+      "notes": [
+        1
+      ]
+    },
+    {
+      "row": 218,
+      "column": 2,
+      "drug": "terbinafine",
+      "entity": "terbinafine",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 219,
+      "column": 3,
+      "drug": "teriflunomide",
+      "entity": "teriflunomide",
+      "role": "inhibitor",
+      "pathway": "CYP2C8",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 219,
+      "column": 6,
+      "drug": "teriflunomide",
+      "entity": "teriflunomide",
+      "role": "inducer",
+      "pathway": "CYP1A2",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 219,
+      "column": 10,
+      "drug": "teriflunomide",
+      "entity": "teriflunomide",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 219,
+      "column": 10,
+      "drug": "teriflunomide",
+      "entity": "teriflunomide",
+      "role": "inhibitor",
+      "pathway": "OATP1B1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 219,
+      "column": 10,
+      "drug": "teriflunomide",
+      "entity": "teriflunomide",
+      "role": "inhibitor",
+      "pathway": "OAT3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 220,
+      "column": 9,
+      "drug": "theophylline",
+      "entity": "theophylline",
+      "role": "substrate",
+      "pathway": "CYP1A2",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 221,
+      "column": 4,
+      "drug": "ticagrelor",
+      "entity": "ticagrelor",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 221,
+      "column": 8,
+      "drug": "ticagrelor",
+      "entity": "ticagrelor",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 221,
+      "column": 10,
+      "drug": "ticagrelor",
+      "entity": "ticagrelor",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 222,
+      "column": 2,
+      "drug": "ticlopidine",
+      "entity": "ticlopidine",
+      "role": "inhibitor",
+      "pathway": "CYP2C19",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 222,
+      "column": 4,
+      "drug": "ticlopidine",
+      "entity": "ticlopidine",
+      "role": "inhibitor",
+      "pathway": "CYP2B6",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 223,
+      "column": 8,
+      "drug": "tipranavir",
+      "entity": "tipranavir",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": [
+        6
+      ]
+    },
+    {
+      "row": 224,
+      "column": 2,
+      "drug": "tipranavir and ritonavir",
+      "entity": "tipranavir and ritonavir",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 225,
+      "column": 8,
+      "drug": "tizanidine",
+      "entity": "tizanidine",
+      "role": "substrate",
+      "pathway": "CYP1A2",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 226,
+      "column": 6,
+      "drug": "tobacco (smoking)",
+      "entity": "tobacco (smoking)",
+      "role": "inducer",
+      "pathway": "CYP1A2",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 227,
+      "column": 9,
+      "drug": "tolbutamide",
+      "entity": "tolbutamide",
+      "role": "substrate",
+      "pathway": "CYP2C9",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 228,
+      "column": 8,
+      "drug": "tolterodine",
+      "entity": "tolterodine",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 229,
+      "column": 8,
+      "drug": "tolvaptan",
+      "entity": "tolvaptan",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 230,
+      "column": 9,
+      "drug": "tramadol",
+      "entity": "tramadol",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 231,
+      "column": 8,
+      "drug": "triazolam",
+      "entity": "triazolam",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 232,
+      "column": 4,
+      "drug": "trimethoprim",
+      "entity": "trimethoprim",
+      "role": "inhibitor",
+      "pathway": "CYP2C8",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 232,
+      "column": 10,
+      "drug": "trimethoprim",
+      "entity": "trimethoprim",
+      "role": "inhibitor",
+      "pathway": "MATE1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 232,
+      "column": 10,
+      "drug": "trimethoprim",
+      "entity": "trimethoprim",
+      "role": "inhibitor",
+      "pathway": "MATE2-K",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 233,
+      "column": 9,
+      "drug": "trimipramine",
+      "entity": "trimipramine",
+      "role": "substrate",
+      "pathway": "CYP2D6",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 234,
+      "column": 2,
+      "drug": "tucatinib",
+      "entity": "tucatinib",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 234,
+      "column": 4,
+      "drug": "tucatinib",
+      "entity": "tucatinib",
+      "role": "inhibitor",
+      "pathway": "CYP2C8",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 234,
+      "column": 9,
+      "drug": "tucatinib",
+      "entity": "tucatinib",
+      "role": "substrate",
+      "pathway": "CYP2C8",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 234,
+      "column": 10,
+      "drug": "tucatinib",
+      "entity": "tucatinib",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 235,
+      "column": 10,
+      "drug": "vadadustat",
+      "entity": "vadadustat",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 235,
+      "column": 10,
+      "drug": "vadadustat",
+      "entity": "vadadustat",
+      "role": "inhibitor",
+      "pathway": "OAT3",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 236,
+      "column": 10,
+      "drug": "vandetanib",
+      "entity": "vandetanib",
+      "role": "inhibitor",
+      "pathway": "MATE1",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 236,
+      "column": 10,
+      "drug": "vandetanib",
+      "entity": "vandetanib",
+      "role": "inhibitor",
+      "pathway": "MATE2-K",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 237,
+      "column": 8,
+      "drug": "vardenafil",
+      "entity": "vardenafil",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 238,
+      "column": 3,
+      "drug": "vemurafenib",
+      "entity": "vemurafenib",
+      "role": "inhibitor",
+      "pathway": "CYP1A2",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 238,
+      "column": 4,
+      "drug": "vemurafenib",
+      "entity": "vemurafenib",
+      "role": "inhibitor",
+      "pathway": "CYP2D6",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 238,
+      "column": 7,
+      "drug": "vemurafenib",
+      "entity": "vemurafenib",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 239,
+      "column": 8,
+      "drug": "venetoclax",
+      "entity": "venetoclax",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "sensitive",
+      "notes": []
+    },
+    {
+      "row": 240,
+      "column": 3,
+      "drug": "verapamil",
+      "entity": "verapamil",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 240,
+      "column": 10,
+      "drug": "verapamil",
+      "entity": "verapamil",
+      "role": "inhibitor",
+      "pathway": "P-gp",
+      "grade": null,
+      "notes": []
+    },
+    {
+      "row": 241,
+      "column": 2,
+      "drug": "voriconazole",
+      "entity": "voriconazole",
+      "role": "inhibitor",
+      "pathway": "CYP3A",
+      "grade": "strong",
+      "notes": []
+    },
+    {
+      "row": 241,
+      "column": 3,
+      "drug": "voriconazole",
+      "entity": "voriconazole",
+      "role": "inhibitor",
+      "pathway": "CYP2C19",
+      "grade": "moderate",
+      "notes": []
+    },
+    {
+      "row": 241,
+      "column": 4,
+      "drug": "voriconazole",
+      "entity": "voriconazole",
+      "role": "inhibitor",
+      "pathway": "CYP2B6",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 241,
+      "column": 4,
+      "drug": "voriconazole",
+      "entity": "voriconazole",
+      "role": "inhibitor",
+      "pathway": "CYP2C9",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 241,
+      "column": 9,
+      "drug": "voriconazole",
+      "entity": "voriconazole",
+      "role": "substrate",
+      "pathway": "CYP2C19",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 242,
+      "column": 9,
+      "drug": "warfarin",
+      "entity": "S-warfarin",
+      "role": "substrate",
+      "pathway": "CYP2C9",
+      "grade": "moderately_sensitive",
+      "notes": [
+        19
+      ]
+    },
+    {
+      "row": 243,
+      "column": 7,
+      "drug": "zanubrutinib",
+      "entity": "zanubrutinib",
+      "role": "inducer",
+      "pathway": "CYP3A",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 243,
+      "column": 7,
+      "drug": "zanubrutinib",
+      "entity": "zanubrutinib",
+      "role": "inducer",
+      "pathway": "CYP2C19",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 243,
+      "column": 9,
+      "drug": "zanubrutinib",
+      "entity": "zanubrutinib",
+      "role": "substrate",
+      "pathway": "CYP3A",
+      "grade": "moderately_sensitive",
+      "notes": []
+    },
+    {
+      "row": 244,
+      "column": 4,
+      "drug": "zileuton",
+      "entity": "zileuton",
+      "role": "inhibitor",
+      "pathway": "CYP1A2",
+      "grade": "weak",
+      "notes": []
+    },
+    {
+      "row": 245,
+      "column": 10,
+      "drug": "zongertinib",
+      "entity": "zongertinib",
+      "role": "inhibitor",
+      "pathway": "BCRP",
+      "grade": null,
+      "notes": []
+    }
+  ]
+}

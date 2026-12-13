@@ -1,0 +1,121 @@
+"""Offline evidence graph shared by Python, CLI and the MCP plugin."""
+
+import hashlib
+import json
+from functools import lru_cache
+from importlib.resources import files
+
+from pharmacy_mcp.domain.models.ddi import DDIFilters, DDIGraph, StudyGroup
+from pharmacy_mcp.domain.models.ddi_batch import EvidenceBatch, apply_batch
+from pharmacy_mcp.domain.models.provider import ProviderQuery, ProviderResult
+from pharmacy_mcp.domain.models.response import (
+    ErrorDetail,
+    ResponseStatus,
+    SourceReference,
+)
+from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descriptor
+
+
+@lru_cache(maxsize=1)
+def load_graph() -> DDIGraph:
+    data = files("pharmacy_mcp").joinpath("data")
+    reports = data.joinpath("ddi_evidence.json").read_bytes()
+    table = data.joinpath("ddi_roles.json").read_bytes()
+    merged = json.loads(reports)
+    digest = hashlib.sha256(reports + table)
+    for file in sorted(data.joinpath("ddi_batches").iterdir(), key=lambda p: p.name):
+        if file.name.endswith(".json"):
+            raw = file.read_bytes()
+            batch = EvidenceBatch.model_validate_json(raw)
+            if file.name != batch.batch_id + ".json":
+                raise ValueError("Unexpected DDI batch filename")
+            apply_batch(merged, batch)
+            digest.update(raw)
+    comparisons = data.joinpath("ddi_comparisons.json").read_bytes()
+    digest.update(comparisons)
+    return DDIGraph(
+        merged,
+        json.loads(table),
+        digest.hexdigest(),
+        [StudyGroup.model_validate(g) for g in json.loads(comparisons)],
+    )
+
+
+class DDIEvidenceProvider:
+    descriptor = get_provider_descriptor("ddi-evidence")
+
+    async def query(self, request: ProviderQuery) -> ProviderResult:
+        graph = load_graph()
+        try:
+            data = graph.lookup(
+                request.text, DDIFilters.model_validate(request.context), request.limit
+            )
+        except ValueError:
+            return ProviderResult(
+                provider_id=self.descriptor.id,
+                status=ResponseStatus.ERROR,
+                data=None,
+                errors=[
+                    ErrorDetail(
+                        code="invalid_ddi_query",
+                        provider=self.descriptor.id,
+                        message="Check system, drug, pathway, PMID, signal, axis, role, distinct partner and cursor.",
+                    )
+                ],
+            )
+        sources = []
+        for label in data["labels"].values():
+            sources.append(
+                SourceReference(
+                    provider=self.descriptor.id,
+                    title="US label · " + label["title"],
+                    uri=label["url"],
+                    version=label["version"],
+                )
+            )
+        for study in data["research"].values():
+            sources.append(
+                SourceReference(
+                    provider=self.descriptor.id,
+                    title=study["title"],
+                    uri=study["url"],
+                    version=study.get("xml_sha256") or study["abstract_sha256"],
+                )
+            )
+        if table := data["role_source"]:
+            sources.append(
+                SourceReference(
+                    provider=self.descriptor.id,
+                    title="US FDA · CYP and transporter examples, Table 1",
+                    uri=table["url"],
+                    version=table["table_sha256"],
+                )
+            )
+        warnings = [
+            "未經專業覆核。美國仿單有版本及地區限制。查核範圍以各筆摘要或全文定位為準，無資料不能推論安全。"
+        ]
+        if data["uncertainty"] == "unresolved":
+            warnings.append(
+                "有未解差異。並列各研究的條件與結果，變因僅供查證，不代表已證實的原因。"
+            )
+        if data["resolution"] == "comparison_only":
+            warnings.append(
+                "僅列研究比較候選。相同角色不能證明療效相同，個別組內顯著性不能證明藥物間差異。不得據此換藥。"
+            )
+        if table:
+            warnings.append(
+                "酵素及轉運蛋白角色只提示可能機制。保留註腳與代謝物限制，不得外推個別配對的方向、強度或臨床結果。"
+            )
+        if data["truncated"]:
+            warnings.append("尚有後續資料，請使用 next_cursor。")
+        return ProviderResult(
+            provider_id=self.descriptor.id,
+            status=ResponseStatus.PARTIAL
+            if data["truncated"]
+            or data["resolution"] in {"mechanism_only", "comparison_only"}
+            or data["uncertainty"] == "unresolved"
+            else ResponseStatus.OK,
+            data=data,
+            sources=sources,
+            warnings=warnings,
+        )

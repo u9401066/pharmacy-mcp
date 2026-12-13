@@ -2,8 +2,6 @@
 
 from typing import Any
 
-from pharmacy_mcp.config import settings
-from pharmacy_mcp.infrastructure.cache.disk_cache import CacheService
 from pharmacy_mcp.infrastructure.storage.nhi_index import NHI_DATASET_URL, NHIIndex
 
 
@@ -21,18 +19,12 @@ class NHIClient:
     # 健保藥品開放資料 URL (政府資料開放平台)
     NHI_DRUG_PRICE_URL = NHI_DATASET_URL
 
-    # Cache TTL: 30 days (NHI updates less frequently)
-    CACHE_TTL = 30 * 24 * 60 * 60  # 2592000 seconds
-
     def __init__(
         self,
-        cache_service: CacheService | None = None,
         index: NHIIndex | None = None,
         *,
         auto_download: bool | None = None,
     ) -> None:
-        self.timeout = settings.request_timeout
-        self._cache = cache_service or CacheService()
         self._index = index or NHIIndex(auto_download=auto_download)
 
     def get_index_status(self) -> dict[str, Any]:
@@ -50,21 +42,7 @@ class NHIClient:
         Returns:
             Drug coverage information or None
         """
-        # Check cache first
-        cache_key = f"nhi:code:{nhi_code}"
-        cached = self._cache.get(cache_key)
-        if isinstance(cached, dict):
-            return cached
-
-        # Preserve the small offline fallback, then query the official index.
-        result = self._lookup_nhi_code(nhi_code)
-        if result is None:
-            result = await self._index.get_by_code(nhi_code)
-
-        if result:
-            self._cache.set(cache_key, result, ttl=self.CACHE_TTL)
-
-        return result
+        return await self._index.get_by_code(nhi_code)
 
     async def search_by_drug_name(
         self, drug_name: str, limit: int = 20
@@ -92,11 +70,12 @@ class NHIClient:
             Price information or None
         """
         drug_info = await self.search_by_nhi_code(nhi_code)
-        if drug_info:
+        if drug_info and drug_info.get("price") is not None:
             return {
                 "nhi_code": nhi_code,
                 "price": drug_info.get("price"),
-                "unit": drug_info.get("unit") or drug_info.get("strength_unit"),
+                "strength_unit": drug_info.get("strength_unit"),
+                "effective_end": drug_info["effective_end"],
                 "effective_date": drug_info.get("effective_date")
                 or drug_info.get("effective_start"),
             }
@@ -123,54 +102,13 @@ class NHIClient:
 
         results = await self.search_by_drug_name(drug_name)
 
-        if results:
-            return {
-                "is_covered": True,
-                "drug_name": drug_name,
-                "coverage_details": results,
-                "note": "此藥品有健保給付",
-            }
-        else:
-            return {
-                "is_covered": False,
-                "drug_name": drug_name,
-                "coverage_details": [],
-                "note": "此藥品可能為自費藥品或需查詢更詳細資料",
-            }
-
-    def _lookup_nhi_code(self, nhi_code: str) -> dict[str, Any] | None:
-        """
-        Internal lookup for NHI code.
-
-        This is a placeholder - in production, this would query
-        a proper database or downloaded NHI data.
-        """
-        # Common NHI codes for reference
-        common_drugs: dict[str, dict[str, Any]] = {
-            "A022664100": {
-                "nhi_code": "A022664100",
-                "chinese_name": "可邁丁錠 5毫克",
-                "english_name": "COUMADIN TABLETS 5MG",
-                "ingredient": "WARFARIN SODIUM",
-                "price": 5.50,
-                "unit": "錠",
-                "manufacturer": "臺灣百乃愛藥品股份有限公司",
-                "effective_date": "2024-01-01",
-                "notes": "需定期監測INR",
-            },
-            "BC26aborvsc": {
-                "nhi_code": "BC26aborvsc",
-                "chinese_name": "立普妥膜衣錠 20毫克",
-                "english_name": "LIPITOR F.C. TABLETS 20MG",
-                "ingredient": "ATORVASTATIN CALCIUM",
-                "price": 18.80,
-                "unit": "錠",
-                "manufacturer": "輝瑞大藥廠股份有限公司",
-                "effective_date": "2024-01-01",
-            },
+        return {
+            "is_covered": None,
+            "listed": bool(results) if self._index.status().get("fresh") else None,
+            "drug_name": drug_name,
+            "coverage_details": results,
+            "note": "品項查詢無法判定個別給付資格，請核對現行給付規定。",
         }
-
-        return common_drugs.get(nhi_code.upper())
 
     async def get_prior_authorization_drugs(self) -> list[dict[str, Any]]:
         """

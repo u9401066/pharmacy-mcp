@@ -1,0 +1,239 @@
+"""Append-only DDI evidence. Search hits cannot create clinical statements."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from datetime import date
+from typing import Annotated, Any, Literal, Self
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+PMID = Annotated[str, Field(pattern=r"^[1-9][0-9]{0,11}$")]
+Hash = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+Text = Annotated[str, Field(min_length=1, max_length=800)]
+Record = dict[str, Any]
+
+
+class StrictRecord(BaseModel):
+    model_config = ConfigDict(
+        extra="forbid", allow_inf_nan=False, str_strip_whitespace=True
+    )
+
+
+class Finding(StrictRecord):
+    pmid: PMID
+    design: Literal[
+        "human_pk",
+        "human_pk_pd",
+        "human_pd",
+        "observational",
+        "subgroup",
+        "in_vitro",
+        "in_vitro_model",
+        "case_report",
+        "human_mechanistic",
+    ]
+    relation: Literal[
+        "primary_source",
+        "supporting_endpoint",
+        "supporting_mechanism",
+        "case_signal",
+        "association",
+        "different_endpoint",
+        "different_regimen",
+        "contrasting_result",
+    ]
+    endpoint: Text
+    direction: Literal[
+        "increased",
+        "decreased",
+        "inhibited",
+        "mixed",
+        "undetermined",
+        "reported",
+        "no_significant_change",
+    ]
+    observation: Text
+    pathways: list[Text]
+    measurements: dict[str, float] = Field(default_factory=dict)
+    locator: Text = "abstract"
+
+    @model_validator(mode="after")
+    def check(self) -> Self:
+        if (self.relation == "case_signal") != (self.design == "case_report"):
+            raise ValueError("Case reports must be identified as case signals")
+        if (
+            self.design.startswith("in_vitro")
+            and self.relation != "supporting_mechanism"
+        ):
+            raise ValueError("An assay cannot establish a human outcome")
+        for name, value in self.measurements.items():
+            if not name.isidentifier() or ("ratio" in name.split("_") and value <= 0):
+                raise ValueError("Invalid measurement name or ratio")
+        return self
+
+
+class Paper(StrictRecord):
+    pmid: PMID
+    title: Text
+    year: str
+    doi: str | None
+    abstract_sha256: Hash
+    pmcid: str | None = Field(default=None, pattern=r"^PMC[0-9]+$")
+    xml_sha256: Hash | None = None
+
+
+class Search(StrictRecord):
+    query: Text
+    observed: date
+    limit: int = Field(ge=1, le=100)
+    pmids: list[PMID]
+    total: int | None
+    warnings: list[str]
+
+
+SignalKind = Literal["discordant_results", "context_difference", "source_discrepancy"]
+
+
+class Signal(StrictRecord):
+    kind: SignalKind
+    status: Literal["unresolved"] = "unresolved"
+    contexts: dict[PMID, Text] = Field(min_length=1)
+    variables: list[Text] = Field(min_length=1)
+    uncertainty: Text
+
+
+class Decision(StrictRecord):
+    signal: Signal | None = None
+    pair: tuple[Text, Text]
+    searches: list[Text] = Field(min_length=1)
+    findings: list[Finding]
+    gap: Text | None = None
+    lead_pmids: list[PMID] = Field(default_factory=list)
+    new: bool = False
+
+
+class EvidenceBatch(StrictRecord):
+    version: Literal["ddi-batch/1"]
+    batch_id: str = Field(pattern=r"^[0-9]{8}-[a-z0-9-]{1,60}$")
+    observed: date
+    engine: Text
+    searches: dict[str, Search]
+    papers: dict[PMID, Paper]
+    decisions: list[Decision] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def check_links(self) -> Self:
+        if not self.searches or self.observed != max(
+            r.observed for r in self.searches.values()
+        ):
+            raise ValueError("Batch must use the last search date")
+        seen = set()
+        cited = set()
+        for decision in self.decisions:
+            a, b = decision.pair
+            if (
+                a == b
+                or a != a.casefold()
+                or b != b.casefold()
+                or tuple(sorted((a, b))) in seen
+            ):
+                raise ValueError("Invalid or repeated substance pair")
+            seen.add(tuple(sorted((a, b))))
+            if bool(decision.findings) == bool(decision.gap):
+                raise ValueError("Provide either checked findings or an explicit gap")
+            if set(decision.searches) - self.searches.keys():
+                raise ValueError("No search record")
+            hits = {p for k in decision.searches for p in self.searches[k].pmids}
+            if set(decision.lead_pmids) - hits:
+                raise ValueError("Lead is absent from search results")
+            if decision.new and (
+                len(decision.findings) != 1
+                or decision.findings[0].relation != "primary_source"
+            ):
+                raise ValueError("A new graph edge requires its own original study")
+            if decision.signal:
+                signal = decision.signal
+                if not signal.contexts.keys() <= {f.pmid for f in decision.findings}:
+                    raise ValueError("Every signal needs checked evidence")
+                if signal.kind != "source_discrepancy" and len(signal.contexts) < 2:
+                    raise ValueError(
+                        "Between-study differences require multiple studies"
+                    )
+            for f in decision.findings:
+                paper = self.papers.get(f.pmid)
+                if f.pmid not in hits or not paper or paper.pmid != f.pmid:
+                    raise ValueError("Finding has no retrieved article")
+                if f.locator != "abstract" and not (paper.pmcid and paper.xml_sha256):
+                    raise ValueError("Missing original document for locator")
+                cited.add(f.pmid)
+        if cited != self.papers.keys():
+            raise ValueError("Unreferenced paper")
+        return self
+
+
+def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
+    """Merge into a private build copy. A later gap never erases earlier studies."""
+    pairs = {tuple(sorted(c["pair"])) for c in reports["claims"]}
+    status = reports.setdefault("traces", {})
+    for pmid, paper in batch.papers.items():
+        record = paper.model_dump(exclude_none=True)
+        record.update(
+            url=f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+            checked="fulltext_section" if paper.xml_sha256 else "abstract",
+        )
+        other = reports["research"].get(pmid)
+        if other and any(
+            other.get(k) != record.get(k) for k in ("abstract_sha256", "doi", "title")
+        ):
+            raise ValueError(f"Changed article requires review: {pmid}")
+        if (
+            other
+            and other.get("xml_sha256")
+            and paper.xml_sha256
+            and other["xml_sha256"] != paper.xml_sha256
+        ):
+            raise ValueError(f"Changed full text requires review: {pmid}")
+        if not other or paper.xml_sha256:
+            reports["research"][pmid] = record
+    for d in batch.decisions:
+        pair = tuple(sorted(d.pair))
+        if (pair in pairs) == d.new:
+            raise ValueError(f"Unexpected new/existing pair: {pair}")
+        if d.new:
+            study = d.findings[0]
+            stable = json.dumps([d.pair, study.pmid, study.endpoint])
+            reports["claims"].append(
+                {
+                    "id": hashlib.sha256(stable.encode()).hexdigest()[:16],
+                    "pair": list(d.pair),
+                    "label": None,
+                    "sections": [],
+                    "type": study.design,
+                    "mechanism": "Study observation. Pathway context does not establish individual mediation.",
+                    "pathways": study.pathways,
+                    "endpoint": study.endpoint,
+                    "direction": study.direction,
+                    "limitations": study.observation,
+                    "coadministered": d.pair[0],
+                    "affected": d.pair[1],
+                }
+            )
+        trace = status.setdefault(pair, {"history": [], "findings": [], "signals": []})
+        trace["history"].append(
+            {
+                "batch": batch.batch_id,
+                "observed": batch.observed.isoformat(),
+                "gap": d.gap,
+                "lead_pmids": d.lead_pmids,
+                "searches": d.searches,
+            }
+        )
+        if d.signal and d.signal.model_dump() not in trace["signals"]:
+            trace["signals"].append(d.signal.model_dump())
+        for finding in d.findings:
+            obj = finding.model_dump()
+            if obj not in trace["findings"]:
+                trace["findings"].append(obj)
+    reports["retrieved_on"] = max(reports["retrieved_on"], batch.observed.isoformat())

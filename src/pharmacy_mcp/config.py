@@ -60,7 +60,8 @@ class Settings(BaseSettings):
 
     # Taiwan NHI official monthly CSV index
     nhi_index_path: str = ".cache/nhi/drug-items.sqlite3"
-    nhi_auto_download: bool = True
+    nhi_auto_download: bool = False
+    tw_graph_path: str | None = None
     nhi_refresh_days: int = 7
     nhi_download_timeout_seconds: float = 300.0
 

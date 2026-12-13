@@ -1,48 +1,17 @@
-# Taiwan NHI compound queries
+# 台灣健保品項與支付價
 
-Pharmacy MCP uses the National Health Insurance Administration's official
-monthly **健保用藥品項查詢項目檔** rather than the retired `data.nhi.gov.tw` URL.
+`tw-nhi` 與 `tw-tfda` 各自執行，明確指定來源即可限制查詢。原有台灣複合結果請改讀 `data.provider_results["tw-nhi"]` 和 `data.provider_results["tw-tfda"]`。另可選用 [tw-graph 與歷史藥證](agent-plugin.md)。
 
-- Dataset page: <https://info.nhi.gov.tw/IODE0000/IODE0000S09?id=111>
-- OAS resource ID: `A21030000I-E41001-001`
-- Current CSV endpoint: `https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001`
-- Published encoding: UTF-8 CSV
-- Refresh policy: local index is considered fresh for 7 days
+健保署[健保用藥品項查詢項目檔](https://info.nhi.gov.tw/IODE0000/IODE0000S09?id=111) 是月檔。預設不由 agent 查詢觸發下載。舊版 SQLite 請從官方 CSV 重建 v3 格式，使用新的資料庫檔名。
 
-The upstream CSV is currently about 97 MB and contains historical price rows.
-The first NHI item query streams it to a temporary file, validates headers,
-builds a new SQLite database, and atomically replaces the previous index. No
-partial database is exposed to queries.
-
-## Compound result
-
-The Taiwan provider merges, without flattening provenance:
-
-1. TFDA permit/product matches.
-2. NHI current item rows and payment prices.
-3. NHI coverage-rule metadata, including prior authorization when known.
-4. Chinese/English normalization from the local fallback map.
-
-Historical NHI rows remain in the index, but normal agent queries return only
-currently effective rows. ROC dates are compared numerically so six-digit dates
-from years before ROC 100 are not mistaken for future dates.
-
-## Configuration
-
-```dotenv
-PHARMACY_MCP_NHI_INDEX_PATH=.cache/nhi/drug-items.sqlite3
-PHARMACY_MCP_NHI_AUTO_DOWNLOAD=true
-PHARMACY_MCP_NHI_REFRESH_DAYS=7
-PHARMACY_MCP_NHI_DOWNLOAD_TIMEOUT_SECONDS=300
+```bash
+mkdir -p .cache/nhi
+curl -fL 'https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001' -o .cache/nhi/r1.csv
+uv run --locked python -m pharmacy_mcp.presentation.tw_snapshot nhi .cache/nhi/r1.csv .cache/nhi/r1.db
+export PHARMACY_MCP_NHI_INDEX_PATH="$PWD/.cache/nhi/r1.db"
+uv run --locked pharmacy-query warfarin --capability reimbursement
 ```
 
-Set `PHARMACY_MCP_NHI_AUTO_DOWNLOAD=false` in offline or tightly controlled
-environments. Existing indexes remain queryable. Use the
-`get_nhi_data_status` MCP tool to inspect readiness and provenance without
-triggering a download.
+`get_nhi_data_status` 回傳建置狀態及可用的時間、列數和 SHA-256。預設建置後七天需更新（`PHARMACY_MCP_NHI_REFRESH_DAYS`）。這個時限只衡量索引年齡，仍須核對原始檔版本。既有的 `PHARMACY_MCP_NHI_AUTO_DOWNLOAD=true` 供維運方選用，會自動替換指定快取，勿指向要保留的凍結檔案。
 
-## Operational note
-
-Payment prices and coverage rules change. Every result includes effective dates
-and source links; agents must not present cached values as current without
-checking index freshness and the official NHI publication.
+搜尋與精確碼取價皆依台北當日檢查民國起迄日，包含邊界。空檔、無效日期與不完整資料列不可發布。未取得新鮮索引時，統一入口回 `index_unavailable` 或 `index_stale`。同碼多筆有效價格相異時，精確碼查價停止。結果不宣告個別給付資格、供貨或可替代性。支付價為零也要回查官方規定。內建規則僅供參考。

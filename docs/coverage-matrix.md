@@ -11,7 +11,7 @@ are cataloged honestly and are never scraped.
 
 | Required surface | Executable integration | Capability or route | Verification |
 |---|---|---|---|
-| Drug name and identifier normalization | RxNorm; ChEMBL; PubChem | `identity`, `chemistry` | mocked API contracts + weekly live probe |
+| Drug name and identifier normalization | RxNorm; ChEMBL; PubChem | `identity`, `chemistry` | mocked API contracts + operator probe |
 | Classes and mechanisms | RxClass; ChEMBL; Open Targets | `drug_class`, `target` | capability routing + normalized target projections |
 | Official product labels and dosing text | DailyMed; openFDA label | `label`, `dosing`, `safety`, `interaction` | current SPL and bounded label contract tests |
 | Regulatory and surveillance | openFDA label/event/NDC/enforcement/Drugs@FDA/Orange Book/shortages | explicit endpoint capability | seven independent adapters + seven live probes |
@@ -20,9 +20,11 @@ are cataloged honestly and are never scraped.
 | Clinical studies | ClinicalTrials.gov API v2 | `clinical_trial`, `indication` | intervention-specific query contract + live probe |
 | Targets and experimental bioactivity | ChEMBL REST | `target`, `bioactivity` | molecule/mechanism/activity contracts + live probe |
 | Drug–disease evidence | Open Targets GraphQL | `target`, `indication` | schema-checked search/detail contract + live probe |
-| Taiwan product and reimbursement | TFDA permits + NHI monthly drug items/rules | `identity`, `label`, `reimbursement` | compound provider, atomic SQLite index, source probes |
+| Taiwan structured observations | tw-facts | explicit source, `label`, `indication`, `interaction` | offline contract, provenance and pagination cases in test_tw_graph.py. Unreviewed, returns partial |
+| Taiwan product and reimbursement | TFDA permits + NHI monthly drug items/rules | `identity`, `label`, `reimbursement` | separate providers, atomic SQLite index, source probes |
 | Hospital formulary and inventory | FHIR R4/R5 + local formulary | `formulary`, `inventory` | resource fallback and patient-context tests |
 | Organization knowledge | files, SQLite, vector gateway, fixed web pages | `document`, `literature`, `formulary`, `inventory` | allowlist/read-only/size and transport tests |
+| Interaction mechanisms | ddi-evidence | pair, pathway, PMID | directional paths, evidence types and footnotes in test_ddi.py |
 | Deterministic PK/DDI calculation | trusted formula catalog | dedicated MCP simulation tools | fixtures, provenance, numeric fail-closed tests |
 
 ## Input and output coverage

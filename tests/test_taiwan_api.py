@@ -163,19 +163,13 @@ class TestNHIClient:
         """Create NHI client instance."""
         return NHIClient(auto_download=False)
 
-    def test_lookup_known_nhi_code(self, client):
-        """Test looking up known NHI code."""
-        result = client._lookup_nhi_code("A022664100")
+    @pytest.mark.asyncio
+    async def test_no_placeholder_price(self, tmp_path):
+        from pharmacy_mcp.infrastructure.storage.nhi_index import NHIIndex
 
-        assert result is not None
-        assert result["ingredient"] == "WARFARIN SODIUM"
-        assert "可邁丁" in result["chinese_name"]
-
-    def test_lookup_unknown_nhi_code(self, client):
-        """Test looking up unknown NHI code."""
-        result = client._lookup_nhi_code("UNKNOWN123")
-
-        assert result is None
+        client = NHIClient(index=NHIIndex(tmp_path / "absent", auto_download=False))
+        assert await client.get_drug_price("A022664100") is None
+        assert (await client.check_coverage("unlisted-xyz"))["is_covered"] is None
 
     @pytest.mark.asyncio
     async def test_check_coverage(self, client):

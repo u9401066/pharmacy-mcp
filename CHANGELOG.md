@@ -8,6 +8,16 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased]
 
 ### Added
+- Added TFDA 39 document links, opt-in tw-facts queries, candidate schema, local HTML locator checks, and distinct-permit coverage reports. Build tw-graph/2 for these features.
+- Added portable Codex and Claude Code agent plugin manifests and a shared MCP stdio skill.
+- Added versioned TFDA evidence graphs, notice exports, snapshot differences and DOT diagrams.
+- Expanded ddi-evidence to a versioned CYP/transporter graph with pair, pathway and PMID queries. The ddi-evidence/3 payload adds pair-level research, unresolved signals and drug comparisons. New study observations use coadministered and affected. All observations await expert review.
+- Added append-only PubMed batches, local discovery and coverage reports. Traced 70 baseline gaps and added 32 pairs.
+
+### Migration
+- Read tw-nhi and tw-tfda separately. Rebuild the NHI SQLite v3 snapshot. Automatic NHI downloads now default to off. Exact prices no longer use example data.
+- Moved the GitHub workflows to inactive storage and adopted staged local pre-commit checks.
+
 - Added the `QueryResponse` v1.0 envelope to every FastMCP tool, with
   deterministic JSON, compact JSON, and Markdown renderings.
 - Added `query_pharmacy`, `list_knowledge_sources`, `get_nhi_data_status`, the

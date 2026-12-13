@@ -449,50 +449,55 @@ class FHIRKnowledgeProvider:
         )
 
 
-class TaiwanKnowledgeProvider:
-    """Compound TFDA permit and NHI reimbursement lookup."""
-
+class TFDAPermitProvider:
     descriptor = get_provider_descriptor("tw-tfda")
 
     def __init__(self, service: TaiwanDrugService | None = None) -> None:
         self.service = service or TaiwanDrugService()
 
     async def query(self, request: ProviderQuery) -> ProviderResult:
-        results: tuple[
-            dict[str, Any] | BaseException,
-            dict[str, Any] | BaseException,
-            dict[str, Any] | BaseException,
-        ] = await asyncio.gather(
-            self.service.search_tfda_drug(request.text, limit=request.limit),
-            self.service.search_nhi_drugs(request.text, limit=request.limit),
-            self.service.get_nhi_coverage(request.text),
-            return_exceptions=True,
-        )
-        tfda_result, nhi_items_result, nhi_coverage_result = results
-        warnings: list[str] = []
-        data: dict[str, object] = {}
-        if isinstance(tfda_result, BaseException):
-            warnings.append(f"TFDA query unavailable: {tfda_result}")
-        else:
-            data["tfda"] = tfda_result
-        nhi: dict[str, object] = {}
-        if isinstance(nhi_items_result, BaseException):
-            warnings.append(f"NHI item query unavailable: {nhi_items_result}")
-        else:
-            nhi["items"] = nhi_items_result
-        if isinstance(nhi_coverage_result, BaseException):
-            warnings.append(f"NHI coverage query unavailable: {nhi_coverage_result}")
-        else:
-            nhi["coverage"] = nhi_coverage_result
-        if nhi:
-            data["nhi"] = nhi
-
+        data = await self.service.search_tfda_drug(request.text, limit=request.limit)
         return ProviderResult(
-            provider_id="taiwan",
-            status=ResponseStatus.PARTIAL if warnings else ResponseStatus.OK,
+            provider_id=self.descriptor.id,
             data=data,
-            sources=[_source("tw-tfda"), _source("tw-nhi")],
-            warnings=warnings,
+            sources=[_source(self.descriptor.id)],
+        )
+
+
+class NHIProvider:
+    descriptor = get_provider_descriptor("tw-nhi")
+
+    def __init__(self, service: TaiwanDrugService | None = None) -> None:
+        self.service = service or TaiwanDrugService()
+
+    async def query(self, request: ProviderQuery) -> ProviderResult:
+        data = await self.service.search_nhi_drugs(request.text, limit=request.limit)
+        info = data["index"]
+        info.pop("database_path", None)
+        if not info.get("fresh"):
+            return ProviderResult(
+                provider_id=self.descriptor.id,
+                status=ResponseStatus.ERROR,
+                data=None,
+                errors=[
+                    ErrorDetail(
+                        code="index_stale"
+                        if info.get("ready")
+                        else "index_unavailable",
+                        provider=self.descriptor.id,
+                        message="A fresh NHI snapshot is required.",
+                    )
+                ],
+            )
+        source = _source(self.descriptor.id)
+        source.version = info["sha256"]
+        return ProviderResult(
+            provider_id=self.descriptor.id,
+            data=data,
+            sources=[source],
+            warnings=[
+                "A listed item does not establish patient eligibility or availability."
+            ],
         )
 
 

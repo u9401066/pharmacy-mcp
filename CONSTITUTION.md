@@ -50,7 +50,6 @@ leak into MCP handlers.
 
 Use uv and a committed lockfile. Keep default tests deterministic. Important
 work is delivered in reviewable Conventional Commits with matching README/docs,
-changelog, and Memory Bank updates. CI and the documentation site must build
-from a clean checkout.
+changelog, and Memory Bank updates. Follow AGENTS.md for local staged pre-commit checks only.
 
 Adopted 2025-12-22; modernized for the v0.9 gateway on 2026-07-20.

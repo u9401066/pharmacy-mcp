@@ -1,0 +1,49 @@
+# Minimal requests
+
+Use only the source needed. Each line is a separate query_pharmacy request.
+
+```jsonl
+{"query":"衛署藥製字第041628號","sources":["tw-graph"],"capabilities":["lifecycle"],"context":{"system":"permit"}}
+{"query":"2808000100","sources":["tw-graph"],"context":{"system":"ingredient_code","scope":"listed"},"limit":5}
+{"query":"N02BE01","sources":["tw-graph"],"context":{"system":"atc"},"limit":5}
+{"query":"clopidogrel","sources":["ddi-evidence"],"capabilities":["interaction"],"context":{"partner":"warfarin"}}
+{"query":"A000000001","sources":["tw-nhi"],"capabilities":["reimbursement"]}
+```
+
+The last code is synthetic. Use the next cursor with the same query and filters
+until it is null. Preserve the snapshot identifier. A notice date may differ
+from its effective date. Respect batch boundaries and review the original notice.
+For DDI, report the measured endpoint, direction, evidence type and study context.
+
+Taiwan candidate queries require a tw-graph/2 snapshot. Preserve partial status.
+
+```jsonl
+{"query":"高血壓","sources":["tw-facts"],"context":{"system":"concept","origin":"permit_field","scope":"listed"},"limit":5}
+{"query":"衛署藥製字第043330號","sources":["tw-facts"],"context":{"origin":"label","kind":"interaction","section":"7"}}
+```
+
+## Interaction graph
+
+```jsonl
+{"query":"clopidogrel","sources":["ddi-evidence"],"context":{"partner":"repaglinide"}}
+{"query":"CYP2C8","sources":["ddi-evidence"],"context":{"system":"pathway","role":"inhibitor"}}
+{"query":"discordant_results","sources":["ddi-evidence"],"context":{"system":"signal"}}
+{"query":"midazolam","sources":["ddi-evidence"],"context":{"system":"compare","axis":"role","partner":"triazolam"}}
+{"query":"apixaban","sources":["ddi-evidence"],"context":{"system":"compare","axis":"study","partner":"rivaroxaban"}}
+{"query":"24971633","sources":["ddi-evidence"],"context":{"system":"pmid"}}
+```
+
+Compare drugs only on the requested axis. Read both entities and footnotes for same_role and opposite_modulation. For same_study keep coexposure, regimen, endpoints and uncertainty. Different within-group significance cannot prove between-drug differences. Do not rank replacements or infer equivalent efficacy.
+
+For unresolved signals report both contexts and the open question. Variables are hypotheses. A lead PMID has no verified finding for this pair. Check research_scope and each relation before linking a paper to a label endpoint.
+
+Use claims for reported endpoints. Read the label version, limitations and
+study relations. A paper linked by endpoint may have been found independently
+of the label bibliography. Keep in vitro, modeled, human PK, surrogate and
+clinical outcomes separate. A PMID may link to several claims. Distinguish
+abstract checks from full-text review. For missing primary links use PubMed
+Search with public substances and endpoint terms when authorized.
+
+Read roles with their entity and footnotes. Paths describe hypotheses only.
+Never convert mechanism_only to an observed effect or unknown to safety.
+Use next_cursor until null with the same query and context.

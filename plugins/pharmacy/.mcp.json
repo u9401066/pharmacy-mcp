@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "pharmacy": {
+      "command": "pharmacy-mcp",
+      "args": ["--transport", "stdio"],
+      "env": {"PHARMACY_MCP_FILE_ROOTS": "", "PHARMACY_MCP_NHI_AUTO_DOWNLOAD": "false"}
+    }
+  }
+}

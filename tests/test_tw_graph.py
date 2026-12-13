@@ -1,0 +1,364 @@
+"""Offline regression cases for evidence links, lifecycle and paging."""
+
+import csv
+import io
+import json
+import zipfile
+
+import pytest
+
+from pharmacy_mcp.domain.models.provider import ProviderQuery
+from pharmacy_mcp.domain.models.tw_graph import GraphFilters
+from pharmacy_mcp.infrastructure.providers.tw_graph import TaiwanGraphProvider
+from pharmacy_mcp.infrastructure.storage.tw_graph import (
+    SOURCES,
+    build_graph,
+    diff_graph,
+    export_events,
+    query_graph,
+)
+
+
+@pytest.fixture
+def graph(tmp_path):
+    for source, (_, _, columns) in SOURCES.items():
+        path = tmp_path / f"tfda-{source}.csv"
+        fields = ["許可證字號", *columns.split()]
+        if source >= 104:
+            fields.append("編號")
+        with path.open("w", encoding="utf-8-sig", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields)
+            writer.writeheader()
+            if source == 105:
+                writer.writerow({"編號": "沒有資料"})
+                continue
+            values = {
+                36: {"中文品名": "測試Ａ"},
+                37: {"許可證種類": "製　劑", "適應症": "高血壓。"},
+                39: {
+                    "仿單圖檔連結": "https://mcp.fda.gov.tw/exportpdf/P1; https://mcp.fda.gov.tw/exportpdf/P1;https://mcp.fda.gov.tw/insert/b",
+                    "外盒圖檔連結": "https://mcp.fda.gov.tw/insert/box",
+                },
+                43: {"成分代碼": "0100", "成分名稱": "Example"},
+                41: {"代碼": "N02BE01"},
+                104: {"供應狀態": "未停產"},
+                34: {"批號": "L-1"},
+            }
+            writer.writerow({"許可證字號": "P1", **values.get(source, {})})
+            if source in (36, 43):
+                writer.writerow({"許可證字號": "P2", **values[source]})
+            if source == 34:
+                writer.writerow({"許可證字號": "unlinked", "批號": "L-2"})
+        if source == 43:
+            body = path.read_bytes()
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr("ingredients.csv", body)
+    path = tmp_path / "snapshot.db"
+    build_graph(tmp_path, path)
+    return path
+
+
+def test_filters_retain_combinations_and_do_not_infer_status(graph):
+    data = query_graph(graph, "0100", GraphFilters(system="ingredient_code"), 1)
+    assert data["results"][0]["permit"] == "P1"
+    edges = data["results"][0]["edges"]
+    assert any(
+        e["attributes"].get("review") == "review_production_mention" for e in edges
+    )
+    assert any(e["attributes"].get("批號") == "L-1" for e in edges)
+    assert "discontinued" not in json.dumps(data)
+    page = GraphFilters(system="ingredient_code", cursor=data["next_cursor"])
+    assert query_graph(graph, "0100", page, 1)["results"][0]["permit"] == "P2"
+    with pytest.raises(ValueError):
+        query_graph(graph, "0101", page, 1)
+    assert not query_graph(graph, "100", GraphFilters(system="ingredient_code"), 5)[
+        "results"
+    ]
+    assert (
+        len(
+            query_graph(graph, "測試a", GraphFilters(system="name", scope="listed"), 5)[
+                "results"
+            ]
+        )
+        == 1
+    )
+    assert (
+        query_graph(graph, "n02be01", GraphFilters(system="atc"), 1)["results"][0][
+            "permit"
+        ]
+        == "P1"
+    )
+
+
+def test_frozen_snapshot_diff_and_unmatched_rows(graph, tmp_path):
+    with pytest.raises(FileExistsError):
+        build_graph(tmp_path, graph)
+    events = io.StringIO()
+    export_events(graph, events)
+    rows = [json.loads(r) for r in events.getvalue().splitlines()]
+    assert len(rows) == 4
+    assert sum(not row["linked"] for row in rows) == 1
+    file = tmp_path / "tfda-104.csv"
+    file.write_text(file.read_text().replace("未停產", "暫停供應"))
+    new = tmp_path / "new.db"
+    build_graph(tmp_path, new)
+    stream = io.StringIO()
+    diff_graph(graph, new, stream)
+    changes = [json.loads(r) for r in stream.getvalue().splitlines()]
+    assert sorted(r["observed_count_delta"] for r in changes) == [-1, 1]
+    assert all(r["source"] == 104 for r in changes)
+    file.write_text("bad header")
+    with pytest.raises(ValueError):
+        build_graph(tmp_path, tmp_path / "bad.db")
+    assert not (tmp_path / "bad.db").exists()
+
+
+@pytest.mark.asyncio
+async def test_graph_provider_invalid_input_and_provenance(graph):
+    provider = TaiwanGraphProvider(graph)
+    invalid = await provider.query(ProviderQuery(text="P1", context={"path": "other"}))
+    assert invalid.status == "error"
+    result = await provider.query(ProviderQuery(text="P1"))
+    assert result.data["results"][0]["permit"] == "P1"
+    assert len(result.sources) == 10
+    assert all(len(r.version) == 64 for r in result.sources)
+
+
+def test_diagram_shows_notice_and_not_a_publication(graph):
+    from pharmacy_mcp.presentation.tw_snapshot import render_dot
+
+    diagram = render_dot(graph, "P1")
+    assert "未停產" in diagram and "TFDA 104" in diagram and "L-1" in diagram
+    with pytest.raises(ValueError):
+        render_dot(graph, "missing")
+
+
+def test_fetch_fixed_urls_and_rollback(tmp_path, respx_mock):
+    import httpx
+
+    from pharmacy_mcp.infrastructure.storage.tw_graph import fetch_sources
+
+    first = next(iter(SOURCES))
+    url = f"https://data.fda.gov.tw/data/opendata/export/{first}/csv"
+    respx_mock.get(url).mock(return_value=httpx.Response(503))
+    with pytest.raises(httpx.HTTPStatusError):
+        fetch_sources(tmp_path / "missing")
+    assert not (tmp_path / "missing").exists()
+    for source in SOURCES:
+        url = f"https://data.fda.gov.tw/data/opendata/export/{source}/csv"
+        respx_mock.get(url).mock(return_value=httpx.Response(200, content=b"data"))
+    fetch_sources(tmp_path / "inputs")
+    assert len(json.loads((tmp_path / "inputs/retrieval.json").read_text())) == len(
+        SOURCES
+    )
+    with pytest.raises(FileExistsError):
+        fetch_sources(tmp_path / "inputs")
+
+
+@pytest.mark.asyncio
+async def test_graph_capability_through_harness(graph, monkeypatch):
+    from pharmacy_mcp.application.harness import PharmacyHarness
+    from pharmacy_mcp.config import settings
+
+    monkeypatch.setattr(settings, "tw_graph_path", str(graph))
+    result = await PharmacyHarness().query("P1", capabilities=["lifecycle"])
+    assert result.status == "ok"
+    assert result.data["providers_queried"] == ["tw-graph"]
+    assert result.data["provider_results"]["tw-graph"]["unlinked_source_rows"] == {
+        "34": 1
+    }
+
+
+def _candidate(**changes):
+    return {
+        "permit": "P1",
+        "url": "https://mcp.fda.gov.tw/exportpdf/P1",
+        "document_sha256": "d" * 64,
+        "observed_at": "2026-12-13T00:00:00Z",
+        "effective_on": None,
+        "extractor": "fixture-v1",
+        "section": "7",
+        "paragraph": 1,
+        "kind": "interaction",
+        "exposure": "example_pair",
+        "comparator": "example_alone",
+        "direction": "increased",
+        "assertion": "negated",
+        "population": "unspecified",
+        "concept": "example_endpoint",
+        **changes,
+    }
+
+
+@pytest.mark.asyncio
+async def test_tw_facts_use_explicit_source_and_keep_provenance(
+    graph, tmp_path, monkeypatch
+):
+    from contextlib import closing
+
+    from pharmacy_mcp.application.harness import PharmacyHarness
+    from pharmacy_mcp.config import settings
+    from pharmacy_mcp.domain.models.tw_facts import indication_code
+    from pharmacy_mcp.infrastructure.storage.tw_facts import (
+        coverage_rows,
+        coverage_summary,
+        export_indications,
+    )
+    from pharmacy_mcp.infrastructure.storage.tw_graph import connect
+
+    assert indication_code("不適用於高血壓") is None
+    assert indication_code("高血壓、心絞痛") is None
+    assert indication_code("第二型糖尿病") != indication_code("糖尿病")
+    path = tmp_path / "candidates.jsonl"
+    path.write_text(
+        json.dumps(_candidate())
+        + "\n"
+        + json.dumps(_candidate(document_sha256="f" * 64, assertion="affirmed"))
+    )
+    target = tmp_path / "facts.db"
+    info = build_graph(tmp_path, target, facts=path)
+    assert info["snapshot"] != query_graph(graph, "P1", GraphFilters(), 1)["snapshot"]
+    with closing(connect(target)) as db:
+        summary = coverage_summary(db, info)
+        assert summary["by_category"]["製劑"]["multiple_inserts"] == 1
+        assert summary["listed"]["label_candidate"] == 1
+        assert summary["listed"]["reviewed"] == 0
+        data = list(coverage_rows(db))
+        assert len(data) == 1
+        assert data[0]["insert_links"] == 2 and data[0]["box_links"] == 1
+        assert data[0]["label_candidates"] == 2 and data[0]["reviewed"] == 0
+        out = io.StringIO()
+        export_indications(db, out)
+        assert json.loads(out.getvalue())["concept"] == "hypertension"
+        assert "document_sha256" not in out.getvalue()
+
+    monkeypatch.setattr(settings, "tw_graph_path", str(target))
+    harness = PharmacyHarness()
+
+    async def get(text, limit=10, **filters):
+        return await harness.query(
+            text, limit=limit, sources=["tw-facts"], context=filters
+        )
+
+    response = await get("0100", system="ingredient_code", origin="label", section="7")
+    assert response.status == "partial"
+    assert {s.version for s in response.sources if s.title == "P1"} == {
+        "d" * 64,
+        "f" * 64,
+    }
+    results = response.data["provider_results"]["tw-facts"]["results"]
+    assert {r["assertion"] for r in results} == {"negated", "affirmed"}
+    assert all(r["review"] == "unreviewed" for r in results)
+    first = (await get("P1", 1, kind="interaction")).data["provider_results"][
+        "tw-facts"
+    ]
+    second = (await get("P1", 1, kind="interaction", cursor=first["next_cursor"])).data[
+        "provider_results"
+    ]["tw-facts"]
+    assert second["results"] != first["results"] and second["next_cursor"] is None
+    assert (await get("P1", 1, cursor=first["next_cursor"])).status == "error"
+    assert (await get("P1", path="invalid")).status == "error"
+    for text, system in [
+        ("高血壓", "concept"),
+        ("hypertension", "concept"),
+        ("n02be01", "atc"),
+    ]:
+        hit = (await get(text, system=system, origin="permit_field")).data[
+            "provider_results"
+        ]["tw-facts"]
+        assert hit["results"][0]["permit"] == "P1"
+    none = await get("P1", kind="warning")
+    assert none.data["provider_results"]["tw-facts"]["resolution"] == "unknown"
+    hit = await get(
+        "example_endpoint",
+        system="concept",
+        assertion="negated",
+        exposure="example_pair",
+    )
+    assert len(hit.data["provider_results"]["tw-facts"]["results"]) == 1
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"permit": "P2"},
+        {"review": "reviewed"},
+        {"fulltext": "do not store"},
+        {"url": "https://mcp.fda.gov.tw/insert/box"},
+        {"url": "https://other.invalid/insert/b"},
+        {"document_sha256": "missing"},
+        {"observed_at": "2026-12-13"},
+        {"exposure": None},
+        {"comparator": None},
+        {"paragraph": 0},
+    ],
+)
+def test_fact_import_rejects_invalid_rows_atomically(graph, tmp_path, changes):
+    path = tmp_path / "bad.jsonl"
+    path.write_text(json.dumps(_candidate(**changes)))
+    target = tmp_path / "bad.db"
+    with pytest.raises(ValueError):
+        build_graph(graph.parent, target, facts=path)
+    assert not target.exists()
+
+
+def test_html_locator_excludes_menu_empty_paragraphs_and_wrong_permit(tmp_path):
+    from hashlib import sha256
+
+    from pharmacy_mcp.infrastructure.storage.tw_label_html import verify_html
+
+    html = tmp_path / "page.html"
+    proposals = tmp_path / "agent.jsonl"
+    html.write_text("""<span class="title-name">7 交互作用</span>
+    <div class="toggle-inner"><div><p>&nbsp;</p><p>fixture <b>one</b></p></div></div>
+    <div class="popup"><span class="title-name">7 交互作用</span>
+    <div class="toggle-inner"><p>menu</p></div></div>
+    <input id="txtPdrNo" value="P1">""")
+    row = _candidate(document_sha256=sha256(html.read_bytes()).hexdigest())
+    proposals.write_text(json.dumps(row))
+    assert verify_html(html, proposals)["locators_checked"] == 1
+    for changes in [
+        {"paragraph": 2},
+        {"section": "8"},
+        {"permit": "P2", "url": "https://mcp.fda.gov.tw/exportpdf/P2"},
+        {"document_sha256": "a" * 64},
+    ]:
+        proposals.write_text(json.dumps({**row, **changes}))
+        with pytest.raises(ValueError):
+            verify_html(html, proposals)
+
+
+@pytest.mark.asyncio
+async def test_facts_through_sdk_stdio(graph):
+    from pathlib import Path
+
+    from mcp import ClientSession, StdioServerParameters
+    from mcp.client.stdio import stdio_client
+
+    from pharmacy_mcp.domain.models.response import QueryResponse
+
+    config = json.loads(
+        (Path(__file__).resolve().parents[1] / "plugins/pharmacy/.mcp.json").read_text()
+    )["mcpServers"]["pharmacy"]
+    config["env"].update(
+        PHARMACY_MCP_CACHE_DIR=str(graph.parent), PHARMACY_MCP_TW_GRAPH_PATH=str(graph)
+    )
+    server = StdioServerParameters(**config, cwd=graph.parent)
+    async with (
+        stdio_client(server) as (reader, writer),
+        ClientSession(reader, writer) as session,
+    ):
+        await session.initialize()
+        raw = await session.call_tool(
+            "query_pharmacy",
+            {
+                "query": "高血壓",
+                "sources": ["tw-facts"],
+                "context": {"system": "concept", "origin": "permit_field"},
+            },
+        )
+        result = QueryResponse.model_validate(raw.structuredContent)
+        assert result.status == "partial"
+        assert (
+            result.data["provider_results"]["tw-facts"]["results"][0]["permit"] == "P1"
+        )

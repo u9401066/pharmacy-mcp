@@ -9,19 +9,21 @@ the effective date and jurisdiction explicit.
 ```bash
 git clone https://github.com/u9401066/pharmacy-mcp.git
 cd pharmacy-mcp
-uv sync --all-extras
+uv sync --locked --extra dev
 ```
 
 Use a focused branch and Conventional Commits (`feat:`, `fix:`, `docs:`,
 `refactor:`, `test:`, `chore:`). Keep unrelated changes in separate commits.
 
-## Required checks
+## Local checks
+
+Follow AGENTS.md. Configure the local hook once, stage the relevant files and
+run the hook. Report only the selected tests. Do not run full checks, benchmarks,
+pre-push checks or Actions.
 
 ```bash
-uv run pytest
-uv run ruff check src tests examples
-uv run mypy src
-uv run mkdocs build --strict
+git config --local core.hooksPath .githooks
+git hook run pre-commit
 ```
 
 Network-dependent checks must be explicit integration tests; the default suite
@@ -54,5 +56,5 @@ change requires a new schema version, migration notes, renderer updates, MCP
 
 Explain the user-facing outcome, source/legal assumptions, security or clinical
 risk, verification performed, and documentation changes. Small reviewable
-commits are preferred. CI must pass and review discussion should be resolved
+commits are preferred. Resolve review comments
 before merge. Participation follows [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

@@ -1,0 +1,289 @@
+"""Local PubMed discovery and append-only curation. Never auto-promote a hit."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import hashlib
+import importlib
+import json
+import os
+import re
+import xml.etree.ElementTree as ET
+from collections import Counter
+from copy import deepcopy
+from datetime import date
+from pathlib import Path
+from typing import Any
+
+ENGINE = "PubMed Search MCP 0.12.0 / PubMed"
+ALIASES = {
+    "aluminum and magnesium hydroxide": "(antacid[tiab] OR hydroxide[tiab])",
+    "st. john's wort": """(hypericum[tiab] OR "john's wort"[tiab] OR hyperforin[tiab])""",
+    "rifampin": "(rifampin[tiab] OR rifampicin[tiab])",
+    "cyclosporine": "(cyclosporine[tiab] OR ciclosporin[tiab])",
+    "heparin": "(heparin[tiab] OR unfractionated[tiab])",
+}
+
+
+def write(path: Path, data: Any) -> None:
+    content = (
+        json.dumps(data, ensure_ascii=False, indent=2, default=str, allow_nan=False)
+        + "\n"
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf8") as out:
+        out.write(content)
+
+
+def audit() -> dict:
+    from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+
+    graph = load_graph()
+    records = {}
+    for claim in graph.reports["claims"]:
+        key = tuple(sorted(claim["pair"]))
+        entry = records.setdefault(
+            key,
+            {
+                "pair": key,
+                "pmids": set(),
+                "relations": set(),
+                "signals": set(),
+                "claims": 0,
+            },
+        )
+        entry["claims"] += 1
+        for study in claim.get("studies", []):
+            entry["pmids"].add(study["pmid"])
+            entry["relations"].add(study["relation"])
+        for signal in claim.get("signals", []):
+            entry["signals"].add(signal["kind"])
+        if claim.get("trace"):
+            entry["latest_search"] = claim["trace"][-1]
+    for entry in records.values():
+        for field in ("pmids", "relations", "signals"):
+            entry[field] = sorted(entry[field])
+    rows = [records[k] for k in sorted(records)]
+    return {
+        "snapshot": graph.snapshot,
+        "observed": graph.reports["retrieved_on"],
+        "pairs": len(rows),
+        "claims": len(graph.reports["claims"]),
+        "papers": len(graph.reports["research"]),
+        "linked_pairs": sum(bool(r["pmids"]) for r in rows),
+        "pairs_by_relation": Counter(k for r in rows for k in r["relations"]),
+        "pairs_by_signal": Counter(k for r in rows for k in r["signals"]),
+        "records": rows,
+    }
+
+
+def plan(
+    scope: str, since: date | None, limit: int, extra: Path | None = None
+) -> list[dict]:
+    from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+
+    if not 1 <= limit <= 100 or (since and since > date.today()):
+        raise ValueError("Invalid date or search limit")
+    claims = load_graph().reports["claims"]
+    pairs = {tuple(sorted(c["pair"])) for c in claims}
+    if scope == "gaps":
+        pairs -= {tuple(sorted(c["pair"])) for c in claims if c.get("studies")}
+    if scope == "signals":
+        pairs = {tuple(sorted(c["pair"])) for c in claims if c.get("signals")}
+    if extra:
+        for row in json.loads(extra.read_text()):
+            if (
+                not isinstance(row, list)
+                or len(row) != 2
+                or not all(isinstance(d, str) and d.strip() for d in row)
+            ):
+                raise ValueError("Expected two public substance names")
+            pair = tuple(sorted(d.casefold().strip() for d in row))
+            if pair[0] == pair[1]:
+                raise ValueError("Duplicate substance")
+            pairs.add(pair)
+    rows = []
+    for pair in sorted(pairs):
+        query = " AND ".join(ALIASES.get(d, d + "[tiab]") for d in pair)
+        if since:
+            query += f" AND {since:%Y/%m/%d}:{date.today():%Y/%m/%d}[edat]"
+        code = hashlib.sha256(f"{query}|{limit}".encode()).hexdigest()[:20]
+        rows.append({"id": code, "pair": pair, "q": query, "limit": limit})
+    return rows
+
+
+def search_file(cache: Path, code: str) -> Path:
+    if not re.fullmatch("[a-zA-Z0-9_-]{1,80}", code):
+        raise ValueError("Invalid search id")
+    return cache / (code + ".json")
+
+
+async def collect(rows: list[dict], cache: Path) -> None:
+    from importlib.metadata import version
+
+    if version("pubmed-search-mcp") != "0.12.0":
+        raise ValueError("Check SDK version before changing collection engine")
+    sdk = importlib.import_module("pubmed_search.api")
+    config = sdk.PubMedSearchConfig
+    cfg = config(
+        email=os.getenv("NCBI_EMAIL", config().email), api_key=os.getenv("NCBI_API_KEY")
+    )
+    failures = []
+    async with sdk.PubMedSearchClient(cfg) as client:
+        for row in rows:
+            path = search_file(cache, row["id"])
+            query, n = row["q"], row["limit"]
+            if not query.strip() or not 1 <= n <= 100:
+                raise ValueError("Invalid search")
+            if path.exists():
+                hit = json.loads(path.read_text())
+                if (hit["q"], hit["limit"]) != (query, n):
+                    raise ValueError("Different query in cache")
+                continue
+            try:
+                page = await client.search_pubmed_page(query, limit=n)
+                if not page.items and (page.total != 0 or page.warnings):
+                    raise ValueError("Ambiguous empty result")
+                write(
+                    path,
+                    {
+                        "q": query,
+                        "limit": n,
+                        "observed": date.today().isoformat(),
+                        "items": page.items,
+                        "total": page.total,
+                        "warnings": page.warnings,
+                    },
+                )
+                print(row["id"], len(page.items), page.total, page.warnings)
+            except Exception as exc:
+                failures.append((row["id"], type(exc).__name__))
+            await asyncio.sleep(0.7)
+    if failures:
+        raise RuntimeError(f"Retry these searches: {failures}")
+
+
+def sha(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def xml_hash(path: Path, pmid: str, locator: str) -> str:
+    raw = path.read_bytes()
+    root = ET.fromstring(raw)
+    for article in root.iter("article"):
+        if (
+            article.findtext("./front/article-meta/article-id[@pub-id-type='pmid']")
+            != pmid
+        ):
+            continue
+        for table in article.findall("./body//table-wrap"):
+            label = table.findtext("label", "").strip().rstrip(".")
+            if label and re.match(re.escape(label) + r"\b", locator, re.I):
+                return sha(raw)
+    raise ValueError(f"Unknown PMID or table {pmid} {locator}")
+
+
+def pack(cache: Path, review: Path, output: Path) -> None:
+    from pharmacy_mcp.domain.models.ddi_batch import EvidenceBatch, apply_batch
+    from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+
+    if output.exists():
+        raise FileExistsError(output)
+    decisions = [
+        json.loads(line) for line in review.read_text().splitlines() if line.strip()
+    ]
+    searches = {}
+    papers = {}
+    results = {}
+    for row in decisions:
+        hits = {}
+        for code in row["searches"]:
+            if code not in results:
+                raw = json.loads(search_file(cache, code).read_text())
+                results[code] = {str(i["pmid"]): i for i in raw["items"]}
+                if not results[code] and (raw["total"] != 0 or raw["warnings"]):
+                    raise ValueError("Unconfirmed empty result")
+                searches[code] = {
+                    "query": raw["q"],
+                    "observed": raw["observed"],
+                    "limit": raw["limit"],
+                    "pmids": list(results[code]),
+                    "total": raw["total"],
+                    "warnings": raw["warnings"],
+                }
+            hits.update(results[code])
+        for f in row["findings"]:
+            pmid = f["pmid"]
+            item = hits[pmid]
+            if not item["abstract"] or re.search(
+                "review|retract|preprint|meta-analysis|expression of concern",
+                str(item["publication_types"]),
+                re.I,
+            ):
+                raise ValueError(f"Check primary article {pmid}")
+            paper = {
+                "pmid": pmid,
+                "title": item["title"],
+                "year": str(item["year"]),
+                "doi": item.get("doi") or None,
+                "abstract_sha256": sha(item["abstract"].encode()),
+                "pmcid": item.get("pmc_id") or None,
+            }
+            previous = papers.setdefault(pmid, paper.copy())
+            if any(previous[k] != v for k, v in paper.items()):
+                raise ValueError(f"Conflicting metadata for {pmid}")
+            if doc := f.pop("pmc_file", None):
+                if not re.fullmatch("PMC[0-9]+", doc) or doc != paper["pmcid"]:
+                    raise ValueError("Wrong PMC file")
+                papers[pmid]["xml_sha256"] = xml_hash(
+                    cache.parent / (doc + ".xml"), pmid, f["locator"]
+                )
+            elif f.get("locator", "abstract") != "abstract":
+                raise ValueError("Missing checked source file")
+    batch = EvidenceBatch.model_validate(
+        {
+            "version": "ddi-batch/1",
+            "batch_id": output.stem,
+            "observed": max(s["observed"] for s in searches.values()),
+            "engine": ENGINE,
+            "searches": searches,
+            "papers": papers,
+            "decisions": decisions,
+        }
+    )
+    apply_batch(deepcopy(load_graph().reports), batch)
+    write(output, batch.model_dump(mode="json", exclude_defaults=True))
+    print(len(searches), "searches,", len(papers), "papers,", len(decisions), "pairs")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("audit").add_argument("output", type=Path)
+    p = sub.add_parser("plan")
+    p.add_argument("--add-pairs", type=Path)
+    p.add_argument("output", type=Path)
+    p.add_argument("--scope", choices=["gaps", "signals", "all"], default="gaps")
+    p.add_argument("--since", type=date.fromisoformat)
+    p.add_argument("--limit", type=int, default=20)
+    c = sub.add_parser("collect")
+    c.add_argument("plan", type=Path)
+    c.add_argument("cache", type=Path)
+    b = sub.add_parser("pack")
+    b.add_argument("cache", type=Path)
+    b.add_argument("review", type=Path)
+    b.add_argument("output", type=Path)
+    args = parser.parse_args()
+    if args.command == "audit":
+        write(args.output, audit())
+    elif args.command == "plan":
+        write(args.output, plan(args.scope, args.since, args.limit, args.add_pairs))
+    elif args.command == "collect":
+        asyncio.run(collect(json.loads(args.plan.read_text()), args.cache))
+    else:
+        pack(args.cache, args.review, args.output)
+
+
+if __name__ == "__main__":
+    main()

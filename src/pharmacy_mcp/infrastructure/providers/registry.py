@@ -18,20 +18,24 @@ from pharmacy_mcp.infrastructure.providers.builtin import (
     FHIRKnowledgeProvider,
     FormularyKnowledgeProvider,
     MedlinePlusKnowledgeProvider,
+    NHIProvider,
     OpenFDAKnowledgeProvider,
     OpenTargetsKnowledgeProvider,
     PubChemKnowledgeProvider,
     PubMedKnowledgeProvider,
     RxClassKnowledgeProvider,
     RxNormKnowledgeProvider,
-    TaiwanKnowledgeProvider,
+    TFDAPermitProvider,
 )
 from pharmacy_mcp.infrastructure.providers.catalog import PROVIDER_CATALOG
+from pharmacy_mcp.infrastructure.providers.ddi import DDIEvidenceProvider
 from pharmacy_mcp.infrastructure.providers.file import FileKnowledgeProvider
 from pharmacy_mcp.infrastructure.providers.sql import (
     SQLiteKnowledgeProvider,
     mappings_from_settings,
 )
+from pharmacy_mcp.infrastructure.providers.tw_facts import TaiwanFactsProvider
+from pharmacy_mcp.infrastructure.providers.tw_graph import TaiwanGraphProvider
 from pharmacy_mcp.infrastructure.providers.vector import (
     VectorKnowledgeProvider,
     VectorSearchClient,
@@ -48,17 +52,13 @@ class ProviderRegistry:
     def register(
         self,
         provider: KnowledgeProvider,
-        *,
-        aliases: tuple[str, ...] = (),
     ) -> None:
-        """Register one executable provider and optional catalog aliases."""
+        """Register a source under its unique descriptor ID."""
 
-        provider_ids = (provider.descriptor.id, *aliases)
-        duplicates = [key for key in provider_ids if key in self._providers]
-        if duplicates:
-            raise ValueError(f"Providers already registered: {', '.join(duplicates)}")
-        for provider_id in provider_ids:
-            self._providers[provider_id] = provider
+        key = provider.descriptor.id
+        if key in self._providers:
+            raise ValueError(f"Provider already registered: {key}")
+        self._providers[key] = provider
 
     def resolve(
         self,
@@ -93,13 +93,14 @@ class ProviderRegistry:
     def catalog(self) -> list[dict[str, Any]]:
         """Return the full catalog with actual runtime registration state."""
 
-        registered_ids = set(self._providers)
+        descriptors = {entry.id: entry for entry in PROVIDER_CATALOG}
+        descriptors.update({d.id: d for d in self.descriptors})
         return [
             {
                 **descriptor.model_dump(mode="json"),
-                "registered": descriptor.id in registered_ids,
+                "registered": descriptor.id in self._providers,
             }
-            for descriptor in PROVIDER_CATALOG
+            for descriptor in descriptors.values()
         ]
 
     @property
@@ -165,6 +166,11 @@ def build_default_registry() -> ProviderRegistry:
                 max_bytes=settings.web_max_bytes,
             )
         )
-    registry.register(TaiwanKnowledgeProvider(), aliases=("tw-nhi",))
+    registry.register(TFDAPermitProvider())
+    registry.register(NHIProvider())
+    registry.register(DDIEvidenceProvider())
+    if settings.tw_graph_path:
+        registry.register(TaiwanGraphProvider(Path(settings.tw_graph_path)))
+        registry.register(TaiwanFactsProvider(Path(settings.tw_graph_path)))
     registry.register(FormularyKnowledgeProvider())
     return registry

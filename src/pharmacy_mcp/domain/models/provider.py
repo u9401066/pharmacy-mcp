@@ -38,6 +38,7 @@ class QueryCapability(StrEnum):
     INDICATION = "indication"
     TARGET = "target"
     BIOACTIVITY = "bioactivity"
+    LIFECYCLE = "lifecycle"
     RECALL = "recall"
     SHORTAGE = "shortage"
 

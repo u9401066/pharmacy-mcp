@@ -83,3 +83,64 @@ async def test_nhi_client_queries_official_index_adapter(index: NHIIndex) -> Non
 
     assert len(results) == 1
     assert results[0]["ingredient"] == "ASPIRIN"
+
+
+@pytest.mark.asyncio
+async def test_query_day_boundaries_and_no_placeholder(tmp_path, monkeypatch):
+    from pharmacy_mcp.infrastructure.storage import nhi_index
+
+    day = "1151201"
+    monkeypatch.setattr(nhi_index, "_roc_today", lambda: day)
+    source = tmp_path / "prices.csv"
+    db = NHIIndex(tmp_path / "index.db", auto_download=False)
+    row = CSV_ROWS.splitlines()[1].replace("A000000001", "A022664100")
+    source.write_text(
+        CSV_HEADER
+        + row.replace("9991231", "1151231")
+        + "\n"
+        + row.replace("1150101", "1160101").replace("4.20", "6.20")
+    )
+    db.build_from_csv(source)
+    client = NHIClient(index=db)
+    assert (await client.get_drug_price("A022664100"))["price"] == 4.2
+    assert len(await db.search("warfarin")) == 1
+    day = "1151231"
+    assert (await db.get_by_code("A022664100"))["price"] == 4.2
+    day = "1160101"
+    assert (await client.get_drug_price("A022664100"))["price"] == 6.2
+    source.write_text(CSV_HEADER + row + "\n" + row.replace("4.20", "1.50"))
+    db.build_from_csv(source)
+    with pytest.raises(ValueError, match="Conflicting"):
+        await client.get_drug_price("A022664100")
+    day = "1141231"
+    assert await db.get_by_code("A022664100") is None
+
+
+def test_empty_or_corrupt_import_keeps_snapshot(index, tmp_path):
+    digest = index.status()["sha256"]
+    for rows in (
+        "",
+        CSV_ROWS.replace("1150101", "1150230"),
+        CSV_ROWS.replace("4.20", "NaN"),
+    ):
+        source = tmp_path / "invalid.csv"
+        source.write_text(CSV_HEADER + rows)
+        with pytest.raises(ValueError):
+            index.build_from_csv(source)
+        assert index.status()["sha256"] == digest
+
+
+@pytest.mark.asyncio
+async def test_stale_index_requires_refresh(index):
+    import sqlite3
+    from contextlib import closing
+    from datetime import UTC, datetime, timedelta
+
+    with closing(sqlite3.connect(index.database_path)) as db:
+        db.execute(
+            "UPDATE metadata SET value=? WHERE key='indexed_at'",
+            ((datetime.now(UTC) - timedelta(days=8)).isoformat(),),
+        )
+        db.commit()
+    assert index.status()["fresh"] is False
+    assert await index.get_by_code("A000000001") is None
