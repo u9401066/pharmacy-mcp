@@ -34,7 +34,7 @@ The single `query_pharmacy` entry accepts an explicit source list or routes by
 capability. Organization adapters cover PDF, DOC/DOCX, CSV, XLS/XLSX, Markdown,
 text, read-only SQLite, configured SOAP/WCF, vector HTTP search, and fixed HTTPS pages. FHIR is
 registered after an operator sets its endpoint; patient medication resources
-require an explicit authorized `context.patient_id`.
+require a trusted request-scoped patient grant. See [TW Core](fhir.md).
 
 Every MCP tool returns `QueryResponse` schema version `1.0` with exactly:
 

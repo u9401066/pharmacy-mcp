@@ -14,6 +14,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 **實際改善多少？** 目前尚未驗證。[Agent 效益評測](docs/agent-evaluation.md)規劃用相同問題比較工具可用前後的正確率、遺漏、引用、停止判斷與成本，作為[長期維護](ROADMAP.md)的選題依據。
 
+[台灣 TW Core 與院區部署](docs/fhir.md)說明如何由 FHIR 藥品代碼查藥證、健保和成分，以及多 Agent 共用服務的容量與授權界線。已用合成資料實測本機 HTTP，院區正式授權和吞吐量仍待驗收。
+
 [九題公開校準案例](evals/README.md)涵蓋複方漏項、批號回收與研究終點等問題，供開發者核對評分規則。
 
 [English](README.md) · [說明網站](https://u9401066.github.io/pharmacy-mcp/) · [架構](ARCHITECTURE.md) · [連接器指南](docs/connectors.md)
@@ -104,7 +106,7 @@ FHIR adapter 對準常見藥事 workflow，但不會把不同 resource 強壓成
 | 查詢意圖 | FHIR resources | Guardrail |
 |---|---|---|
 | 藥品識別與 formulary | `Medication`、`MedicationKnowledge` | 可設定 resource allowlist；有界搜尋結果 |
-| 病人醫囑與調劑 | `MedicationRequest`、`MedicationDispense` | 只有授權 caller 明確提供 `context.patient_id` 才查詢 |
+| 病人醫囑與調劑 | `MedicationRequest`、`MedicationDispense` | TW Core 模式限可信宿主綁定授權，拒絕工具傳入病人 ID |
 | R5 庫存 | `InventoryItem`、`InventoryReport` | 依 capability 啟動；不支援的 resource 降級為 warning |
 | R4 供應 fallback | `SupplyDelivery`，可選 `SupplyRequest` | 上線前可比對 server 宣告的能力 |
 
@@ -251,8 +253,7 @@ NHI 預設使用維運方匯入的月資料，依台北日期檢查支付價起�
 [台灣健保複合查詢](docs/taiwan-nhi.md)。
 
 設定 `PHARMACY_MCP_FHIR_BASE_URL` 後才會註冊醫院 adapter。Bearer token 由
-`SecretStr` 設定讀取；只有授權呼叫方明確傳入 `context.patient_id` 時才會查
-病人資源。院內資料連接器也採同樣的 allowlist 原則。請從 [.env.example](.env.example)、
+`SecretStr` 設定讀取。病人資料另需宿主逐次授權。院內資料連接器也採同樣的 allowlist 原則。請從 [.env.example](.env.example)、
 [FHIR 與庫存](docs/fhir.md)及[組織資料連接器](docs/connectors.md)開始。
 
 ## 開發

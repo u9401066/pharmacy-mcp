@@ -35,6 +35,7 @@ class Settings(BaseSettings):
     fhir_bearer_token: SecretStr | None = None
     fhir_version: Literal["R4", "R5"] = "R4"
     fhir_verify_tls: bool = True
+    fhir_tw_core_only: bool = False
     fhir_timeout_seconds: float = 20.0
     fhir_medication_resources: str = "MedicationKnowledge,Medication"
     fhir_inventory_resources: str = "InventoryItem,InventoryReport,SupplyDelivery"
@@ -70,6 +71,8 @@ class Settings(BaseSettings):
     request_timeout: int = 30
     max_retries: int = 3
     provider_timeout_seconds: float = 20.0
+    query_max_inflight: int = Field(default=16, ge=1, le=512)
+    fhir_max_parallel: int = Field(default=4, ge=1, le=64)
     provider_max_parallel: int = Field(default=6, ge=1, le=64)
     provider_max_per_query: int = Field(default=24, ge=1, le=100)
 

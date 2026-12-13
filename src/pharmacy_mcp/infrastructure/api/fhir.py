@@ -10,6 +10,7 @@ from typing import Any
 import httpx
 
 from pharmacy_mcp.config import settings
+from pharmacy_mcp.domain.models.tw_core import PATIENT_TYPES
 
 FHIR_RESOURCE_ALLOWLIST = frozenset(
     {
@@ -17,9 +18,8 @@ FHIR_RESOURCE_ALLOWLIST = frozenset(
         "InventoryItem",
         "InventoryReport",
         "Medication",
-        "MedicationDispense",
+        *PATIENT_TYPES,
         "MedicationKnowledge",
-        "MedicationRequest",
         "SupplyDelivery",
         "SupplyRequest",
     }
@@ -71,22 +71,31 @@ class FHIRClient:
         self.verify_tls = settings.fhir_verify_tls if verify_tls is None else verify_tls
         self.timeout = settings.fhir_timeout_seconds
         self.transport = transport
+        self._http_slots = asyncio.BoundedSemaphore(settings.fhir_max_parallel)
         _validate_resources(self.medication_resources + self.inventory_resources)
+        if PATIENT_TYPES.intersection(
+            self.medication_resources + self.inventory_resources
+        ):
+            raise ValueError("Patient resources require a host-scoped TW Core search")
 
-    async def capability_statement(self) -> dict[str, Any]:
+    async def capability_statement(
+        self, *, access_token: str | None = None
+    ) -> dict[str, Any]:
         """Read the server CapabilityStatement from `[base]/metadata`."""
 
-        response = await self._get("metadata", {})
+        response = await self._request("metadata", {}, access_token=access_token)
         response.raise_for_status()
         payload = response.json()
         if not isinstance(payload, dict):
             raise ValueError("FHIR metadata did not return a JSON object")
         return payload
 
-    async def inspect_capabilities(self) -> dict[str, Any]:
+    async def inspect_capabilities(
+        self, *, access_token: str | None = None
+    ) -> dict[str, Any]:
         """Return a bounded pharmacy-focused projection of CapabilityStatement."""
 
-        payload = await self.capability_statement()
+        payload = await self.capability_statement(access_token=access_token)
         if payload.get("resourceType") != "CapabilityStatement":
             raise ValueError("FHIR metadata did not return a CapabilityStatement")
 
@@ -181,21 +190,22 @@ class FHIRClient:
 
         return await self._search_group(self.inventory_resources, params)
 
-    async def search_patient_medications(
+    async def search_http(
         self,
-        patient_id: str,
-        limit: int,
-    ) -> FHIRSearchBatch:
-        """Search patient medication orders/dispenses only with explicit context."""
-
-        resources = ("MedicationRequest", "MedicationDispense")
-        return await self._search_group(
-            resources,
-            lambda _resource_type: {
-                "_count": str(limit),
-                "patient": patient_id,
-            },
-        )
+        resource_type: str,
+        params: dict[str, str],
+        *,
+        access_token: str | None = None,
+    ) -> httpx.Response:
+        """Use POST _search for subject filters so identifiers stay out of request URLs."""
+        _validate_resources((resource_type,))
+        if resource_type in PATIENT_TYPES:
+            if not access_token or not params.get("subject"):
+                raise PermissionError("Missing subject context")
+            return await self._request(
+                resource_type + "/_search", params, access_token=access_token, post=True
+            )
+        return await self._request(resource_type, params, access_token=access_token)
 
     async def search_resource(
         self,
@@ -205,7 +215,7 @@ class FHIRClient:
         """Execute one bounded FHIR search and normalize its searchset Bundle."""
 
         _validate_resources((resource_type,))
-        response = await self._get(resource_type, params)
+        response = await self.search_http(resource_type, params)
         if response.status_code in {400, 404, 405}:
             return [], _operation_warning(resource_type, response)
         response.raise_for_status()
@@ -262,7 +272,9 @@ class FHIRClient:
         batch = FHIRSearchBatch()
         for resource_type, result in zip(resource_types, results, strict=True):
             if isinstance(result, BaseException):
-                batch.warnings.append(f"{resource_type} query failed: {result}")
+                batch.warnings.append(
+                    f"{resource_type} query failed ({type(result).__name__})"
+                )
                 continue
             resources, warning = result
             batch.resources[resource_type] = resources
@@ -270,25 +282,45 @@ class FHIRClient:
                 batch.warnings.append(warning)
         return batch
 
-    async def _get(
+    async def _request(
         self,
         path: str,
         params: dict[str, str],
+        *,
+        access_token: str | None = None,
+        post: bool = False,
     ) -> httpx.Response:
         headers = {
             "Accept": "application/fhir+json",
             "User-Agent": "pharmacy-mcp/0.9",
         }
-        if self.bearer_token:
-            headers["Authorization"] = f"Bearer {self.bearer_token}"
-        async with httpx.AsyncClient(
-            base_url=self.base_url,
-            headers=headers,
-            timeout=self.timeout,
-            verify=self.verify_tls,
-            transport=self.transport,
-        ) as client:
-            return await client.get(path, params=params)
+        if token := access_token or self.bearer_token:
+            headers["Authorization"] = f"Bearer {token}"
+        async with (
+            self._http_slots,
+            httpx.AsyncClient(
+                base_url=self.base_url,
+                headers=headers,
+                timeout=self.timeout,
+                verify=self.verify_tls,
+                transport=self.transport,
+                trust_env=False,
+            ) as client,
+            client.stream(
+                "POST" if post else "GET",
+                path,
+                params=None if post else params,
+                data=params if post else None,
+            ) as response,
+        ):
+            body = bytearray()
+            async for chunk in response.aiter_bytes():
+                if len(body) + len(chunk) > 2 * 1024 * 1024:
+                    raise ValueError("FHIR response exceeds byte limit")
+                body.extend(chunk)
+            return httpx.Response(
+                response.status_code, content=bytes(body), request=response.request
+            )
 
 
 def _resource_list(value: str) -> tuple[str, ...]:
@@ -314,14 +346,4 @@ def _validate_resources(resource_types: tuple[str, ...]) -> None:
 
 
 def _operation_warning(resource_type: str, response: httpx.Response) -> str:
-    detail = ""
-    try:
-        issues = response.json().get("issue", [])
-        if issues:
-            detail = issues[0].get("diagnostics") or issues[0].get("details", {}).get(
-                "text", ""
-            )
-    except ValueError:
-        detail = ""
-    suffix = f": {detail}" if detail else ""
-    return f"{resource_type} unsupported or search rejected ({response.status_code}){suffix}"
+    return f"{resource_type} unsupported or search rejected ({response.status_code})"

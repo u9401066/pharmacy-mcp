@@ -67,22 +67,71 @@ are preserved rather than flattened into a lossy internal schema.
 }
 ```
 
-Patient medication resources are not queried unless an explicit patient ID is
-present:
+## 台灣藥品 API 串接
+
+### 衛福部規格涵蓋多少病歷？
+
+[衛福部 TW Core IG](https://twcore.mohw.gov.tw/ig/twcore/) 本次核對為 `tw.gov.mohw.twcore#1.0.0`，依據 FHIR R4.0.1，頁面生成日為 2025-12-10。它定義核心資料的交換方式，無法保證院方已提供全部病歷。實際可讀範圍取決於院方建檔、支援的 Profile、查詢參數、期間、同意及授權。缺資料不可解讀成未用藥。
+
+[SMART App Launch 2.2.0](https://hl7.org/fhir/smart-app-launch/) 說明應用程式如何啟動與取得授權。`[base]/.well-known/smart-configuration` 用於查詢 SMART 端點，`[base]/metadata` 提供 FHIR 能力。這次查核的是衛福部公開 IG 與 HL7 規格，沒有登入衛福部或院方授權服務。Token 簽發、驗證、更新與撤銷由可信宿主處理。
+
+| [TW Core 資源](https://twcore.mohw.gov.tw/ig/twcore/artifacts.html) | 本版唯讀路徑 | 能支持的結論 |
+|---|---|---|
+| [Medication](https://twcore.mohw.gov.tw/ig/twcore/StructureDefinition-Medication-twcore.html) | GET，`code=system\|code` | 藥品目錄中的識別候選 |
+| [MedicationRequest](https://twcore.mohw.gov.tw/ig/twcore/StructureDefinition-MedicationRequest-twcore.html) | POST `_search`，`subject=Patient/{id}` | 醫囑中的藥品，不能推定已領用 |
+| [MedicationDispense](https://twcore.mohw.gov.tw/ig/twcore/StructureDefinition-MedicationDispense-twcore.html) | 同上 | 調劑紀錄中的藥品，不能推定已服用 |
+| [MedicationStatement](https://twcore.mohw.gov.tw/ig/twcore/StructureDefinition-MedicationStatement-twcore.html) | 同上 | 用藥陳述中的藥品，須另核對時間與狀態 |
+
+### 產品查詢
+
+先用 `inspect_fhir_server` 檢查設定。此模式每次查詢會再次核對 FHIR 4.0.1、`search-type` 及對應的 token 或 reference 搜尋能力。這是有限的相容性檢查，不包含完整 Profile 驗證。請單獨指定來源。
 
 ```json
-{
-  "query": "current medications",
-  "sources": ["fhir"],
-  "capabilities": ["formulary"],
-  "context": {"patient_id": "hospital-patient-id"}
-}
+{"query":"衛署藥製字第049719號","sources":["fhir"],"limit":2,"context":{"tw_core":"Medication","system":"fda"}}
 ```
 
-FHIR search parameters can contain PHI and must be protected as strongly as the
-returned resources. Do not enable verbose HTTP access logs in production, use
-TLS 1.2+, and grant only the SMART `system/*.rs` or patient/user scopes required
-for the selected resources.
+只從 `data.provider_results.fhir.results[].lookups[]` 取出 `query` 和 `sources` 另做本機查詢。保留 `system` 供核對，不要將完整回應轉交外部服務。
+
+- [TFDA 藥證](https://twcore.mohw.gov.tw/ig/twcore/CodeSystem-medication-fda-tw.html)採 `https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/medication-fda-tw`。目前接受中文「字第」及六位數「號」格式，再由 `tw-profile` 核對成分和機制。官方 [Medication 範例](https://twcore.mohw.gov.tw/ig/twcore/Medication-med-example.json)也使用此系統。
+- [健保碼](https://twcore.mohw.gov.tw/ig/twcore/CodeSystem-medication-nhi-tw.html)採 `https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/medication-nhi-tw`。目前接受十位大寫英數碼，對應 `system=nhi`。用 `tw-nhi` 查新鮮索引，須再比對完全相符的健保碼與生效區間。不可從健保碼猜藥證。
+- 保留兩種代碼的獨立候選，不據此建立跨表映射。只有 ATC、院內碼或文字時停止。支援直接編碼及同筆內嵌的 `#id` Medication。外部或跨筆參照不發出追查。衝突的同系統代碼、錯置病人、無效搜尋集合或授權拒絕均停止。
+- TW Core 模式只輸出識別候選，維持 `partial`。只處理第一頁，`has_next` 為真時不可宣稱完整。每個 HTTP 回應上限 2 MiB。院區端請設定 `PHARMACY_MCP_FHIR_TW_CORE_ONLY=true`，拒絕一般 FHIR 查詢。未指定時保留一般模式，仍可能回傳院內自訂欄位，不得對院區共用 Agent 開放未經篩選的一般模式。
+
+### 病人範圍與多 Agent
+
+已移除由工具參數指定 `context.patient_id` 的做法。獨立 MCP 程序沒有病人授權，預設拒絕。可信宿主必須在同一 Python 程序驗證 SMART 發行者、受眾、期限、主體、資源讀取與搜尋權限、操作者和同意，再將結果轉成單次 `PatientGrant`。下例中的 `grant` 必須由受信任的院方元件提供，不能由模型填寫。
+
+```python
+from pharmacy_mcp.infrastructure.api.tw_core import patient_scope
+
+with patient_scope(grant):
+    result = await shared_harness.query(
+        "medications", sources=["fhir"], context={"tw_core": "MedicationRequest"}
+    )
+```
+
+同一授權範圍內不得啟動脫離請求生命週期的背景任務。令牌不放入參數或快取。上游以 POST `_search` 執行唯讀搜尋，病人 ID 不進 URL。禁止轉送病人、自由文字或完整 Bundle。即使只有藥碼，個人用藥組合仍須受保護。
+
+| 設定 | 預設值與邊界 |
+|---|---|
+| `PHARMACY_MCP_QUERY_MAX_INFLIGHT` | 每個共用 UnifiedQueryService 同時 16 個查詢，額滿回傳可重試的 `query_busy`，不排無界佇列 |
+| `PHARMACY_MCP_PROVIDER_MAX_PARALLEL` | 每個查詢同時最多 6 個來源，另有單次來源總數上限 |
+| `PHARMACY_MCP_FHIR_MAX_PARALLEL` | 同一 FHIRClient 最多 4 個 HTTP 請求，含 metadata。取消時釋放名額 |
+| `PHARMACY_MCP_PROVIDER_TIMEOUT_SECONDS` | 每個來源預設 20 秒，涵蓋該來源等待 HTTP 名額的時間 |
+
+部署時在同一事件迴圈重用一個 Harness。MCP 的共用查詢服務使用相同限制。不同 stdio、worker、pod 及其他工具各有自己的邊界，院區總量不能直接套用單程序數字。
+
+### 實測與上線前清單
+
+本機 `tests/test_tw_core.py` 以隨機埠啟動合成 R4 伺服器，僅監聽 127.0.0.1。MCP SDK stdio 客戶端經 HTTP 讀 metadata 和 Medication，另以本機圖譜核對成分及未解終點。病人情境以共用 Python Harness 並行重播。HTTP 明文僅供本機合成測例，院內必須驗證 HTTPS。只依暫存 pre-commit 驗收。測例無須外部帳密或真實病歷。
+
+院區正式導入前尚需完成下列驗收。
+
+- [ ] 由院方驗證授權流程、最小權限、撤銷、緊急權限、存取目的與跨病人拒絕規則。依用途隔離目錄與病人服務帳號。
+- [ ] 在入口驗證每個 Agent 的身分，按院區與呼叫者設定公平配額、總併發、逾時、退避與重試上限。只開放核准工具、來源和欄位，隔離院內網路與外部檢索。
+- [ ] 核對實際 Profile、院內碼、停用藥品、相對參照、分頁、搜尋期間及資料新鮮度。用核准的測試租戶執行端對端驗收。
+- [ ] 將 `pharmacy_mcp.audit` 的 TW Core 事件與院方受保護的身分及授權稽核整合。應用僅記錄事件 ID、狀態與耗時。停用會記錄請求內容的代理與 HTTP 日誌。
+- [ ] 另行授權多程序壓力與故障測試，確認服務目標、隔離與回復。合成測例不能證明全院吞吐、完整病歷、SMART 相容認證或正式上線就緒。
 
 Official references:
 

@@ -30,8 +30,8 @@ def build_agent_contract(
 4. Do not invent, complete, reconcile, or silently discard missing clinical
    facts. Keep each provider payload and provenance distinct. Surface partial
    failures, warnings, and the medical disclaimer.
-5. Never place credentials in tool arguments. Include patient identifiers only
-   when an authorized workflow explicitly requires a patient-scoped FHIR query.
+5. Never place credentials or patient identifiers in tool arguments. A trusted
+   host must authorize and bind patient-scoped requests outside the model.
 6. Request `output_format={output_format.value}` and `locale={locale}`. For JSON
    formats, emit only the validated response object with no prose or code fence.
    For Markdown, reproduce the gateway rendering without changing its meaning.

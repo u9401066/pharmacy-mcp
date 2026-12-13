@@ -96,9 +96,12 @@ Adapters are selected by normalized capabilities such as `identity`, `label`,
 ## Security and privacy
 
 - Credentials come from server settings and never from MCP arguments.
-- FHIR is read-only. Patient resources require explicit `context.patient_id`;
-  authentication, SMART token rotation, consent, audit, and authorization stay
-  with the hospital environment.
+- [TW Core patient searches](docs/fhir.md) use an isolated host-supplied grant.
+  The hospital verifies SMART tokens, consent, purpose and audit identity. MCP
+  callers cannot select patients. Limit shared services to projected queries.
+- Reuse a single UnifiedQueryService and FHIRClient per event loop. Admission
+  limits apply across queries on that instance. Each deployment still needs
+  per-agent and aggregate limits across processes at the ingress.
 - Vector forwarding includes only query, limit, and explicit `vector_filters`.
 - Fixed web retrieval accepts only operator-configured, credential-free HTTPS
   URLs, does not follow redirects, and enforces byte limits.

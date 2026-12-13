@@ -387,3 +387,51 @@ async def test_query_pharmacy_routes_to_explicit_local_source() -> None:
     assert result.status is ResponseStatus.OK
     payload = result.data["provider_results"]["local-formulary"]
     assert payload[0]["generic_name"] == "Warfarin"
+
+
+@pytest.mark.asyncio
+async def test_shared_capacity_sheds_load_and_recovers_after_cancellation(monkeypatch):
+    from pharmacy_mcp.config import settings
+
+    monkeypatch.setattr(settings, "query_max_inflight", 1)
+    registry = ProviderRegistry()
+    ready = asyncio.Event()
+    blocked = asyncio.Event()
+
+    class Slow(FakeProvider):
+        async def query(self, request: ProviderQuery) -> ProviderResult:
+            ready.set()
+            await blocked.wait()
+            return await super().query(request)
+
+    registry.register(Slow("slow"))
+    service = UnifiedQueryService(registry)
+    first = asyncio.create_task(service.query(text="first"))
+    await asyncio.wait_for(ready.wait(), 2)
+    try:
+        refused = await service.query(text="second")
+        assert refused.errors[0].code == "query_busy" and refused.errors[0].retryable
+        assert not refused.data["providers_queried"]
+    finally:
+        first.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await first
+    blocked.set()
+    result = await service.query(text="third")
+    assert result.data["provider_results"]["slow"]["query"] == "third"
+    assert result.data["execution"]["max_inflight"] == 1
+
+
+@pytest.mark.asyncio
+async def test_fhir_context_never_fans_out_to_other_providers():
+    public = FakeProvider("public")
+    registry = ProviderRegistry()
+    registry.register(public)
+    service = UnifiedQueryService(registry)
+    for context in [{"patient_id": "private"}, {"tw_core": "Medication"}]:
+        response = await service.query(
+            text="hidden", sources=["public", "fhir"], context=context
+        )
+        assert response.errors[0].code == "invalid_fhir_context"
+        assert "hidden" not in response.model_dump_json()
+    assert public.calls == 0

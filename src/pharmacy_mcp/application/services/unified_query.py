@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import asyncio
+import logging
+import time
+from uuid import uuid4
 
 from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.provider import (
@@ -32,6 +35,8 @@ class UnifiedQueryService:
         max_providers: int | None = None,
     ) -> None:
         self.registry = registry
+        self.max_inflight = settings.query_max_inflight
+        self._slots = asyncio.BoundedSemaphore(self.max_inflight)
         self.provider_timeout = (
             settings.provider_timeout_seconds
             if provider_timeout is None
@@ -61,6 +66,70 @@ class UnifiedQueryService:
     ) -> ServiceResult:
         """Execute providers concurrently with isolated timeout/error handling."""
 
+        if context and ("tw_core" in context or "patient_id" in context):
+            started = time.monotonic()
+            event_id = uuid4().hex
+            outcome = "interrupted"
+            try:
+                result = await self._admit(text, capabilities, sources, limit, context)
+                outcome = str(result.status)
+                return result
+            finally:
+                logging.getLogger("pharmacy_mcp.audit").info(
+                    "fhir_query id=%s outcome=%s elapsed_ms=%d",
+                    event_id,
+                    outcome,
+                    int((time.monotonic() - started) * 1000),
+                )
+        return await self._admit(text, capabilities, sources, limit, context)
+
+    async def _admit(
+        self,
+        text: str,
+        capabilities: list[str] | None,
+        sources: list[str] | None,
+        limit: int,
+        context: dict[str, object] | None,
+    ) -> ServiceResult:
+        # Never fan out a patient or TW Core context to public providers.
+        if context and (
+            "patient_id" in context or ("tw_core" in context and sources != ["fhir"])
+        ):
+            return ServiceResult(
+                status=ResponseStatus.ERROR,
+                data={"providers_queried": [], "provider_results": {}},
+                errors=[
+                    ErrorDetail(
+                        code="invalid_fhir_context",
+                        message="Use only fhir for TW Core. Patient context must come from the trusted host.",
+                    )
+                ],
+            )
+        # On this event loop a non-contended acquire completes without yielding.
+        # Reject overflow before spawning tasks. No unbounded backlog of agents.
+        if self._slots.locked():
+            return ServiceResult(
+                status=ResponseStatus.ERROR,
+                data={"providers_queried": [], "provider_results": {}},
+                errors=[
+                    ErrorDetail(
+                        code="query_busy",
+                        message="Shared query capacity reached.",
+                        retryable=True,
+                    )
+                ],
+            )
+        async with self._slots:
+            return await self._execute(text, capabilities, sources, limit, context)
+
+    async def _execute(
+        self,
+        text: str,
+        capabilities: list[str] | None,
+        sources: list[str] | None,
+        limit: int,
+        context: dict[str, object] | None,
+    ) -> ServiceResult:
         requested_capabilities = tuple(
             QueryCapability(value)
             for value in (capabilities or [QueryCapability.SEARCH.value])
@@ -94,6 +163,7 @@ class UnifiedQueryService:
         execution = {
             "provider_count": len(providers),
             "max_parallel": self.max_parallel,
+            "max_inflight": self.max_inflight,
             "max_providers": self.max_providers,
             "provider_timeout_seconds": self.provider_timeout,
         }

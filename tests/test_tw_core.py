@@ -1,0 +1,366 @@
+"""Real TCP loopback with synthetic R4 records and no hospital dependencies."""
+
+import asyncio
+import csv
+import json
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
+
+import httpx
+import pytest
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+from pydantic import SecretStr
+
+from pharmacy_mcp.application.harness import PharmacyHarness
+from pharmacy_mcp.config import settings
+from pharmacy_mcp.domain.models.tw_core import SYSTEMS, project
+from pharmacy_mcp.infrastructure.api.fhir import FHIRClient
+from pharmacy_mcp.infrastructure.api.tw_core import PatientGrant, patient_scope
+from pharmacy_mcp.infrastructure.providers.builtin import FHIRKnowledgeProvider
+from pharmacy_mcp.infrastructure.providers.registry import ProviderRegistry
+from pharmacy_mcp.infrastructure.storage.tw_graph import SOURCES, build_graph
+
+PERMIT = "衛署藥製字第049719號"
+
+
+def concept(system, code):
+    return {
+        "coding": [{"system": SYSTEMS[system], "code": code}],
+        "text": "internal-note",
+    }
+
+
+@pytest.fixture
+def loopback():
+    seen = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def respond(self, payload, status=200):
+            self.send_response(status)
+            self.send_header("Content-Type", "application/fhir+json")
+            self.end_headers()
+            self.wfile.write(json.dumps(payload).encode())
+
+        def search(self, r):
+            self.respond(
+                {
+                    "resourceType": "Bundle",
+                    "type": "searchset",
+                    "entry": [{"resource": r}],
+                }
+            )
+
+        def do_GET(self):
+            url = urlsplit(self.path)
+            seen.append(url.path)
+            if url.path == "/r4/metadata":
+                resources = []
+                for kind in [
+                    "Medication",
+                    "MedicationRequest",
+                    "MedicationDispense",
+                    "MedicationStatement",
+                ]:
+                    param = (
+                        {"name": "code", "type": "token"}
+                        if kind == "Medication"
+                        else {"name": "subject", "type": "reference"}
+                    )
+                    resources.append(
+                        {
+                            "type": kind,
+                            "interaction": [{"code": "search-type"}],
+                            "searchParam": [param],
+                        }
+                    )
+                self.respond(
+                    {
+                        "resourceType": "CapabilityStatement",
+                        "fhirVersion": "4.0.1",
+                        "rest": [{"mode": "server", "resource": resources}],
+                    }
+                )
+                return
+            assert url.path == "/r4/Medication"
+            assert self.headers["Authorization"] == "Bearer synthetic-catalog"
+            params = parse_qs(url.query)
+            assert params["_count"] == ["2"]
+            system, code = params["code"][0].split("|")
+            if system == SYSTEMS["nhi"]:
+                self.respond(
+                    {
+                        "resourceType": "OperationOutcome",
+                        "issue": [{"diagnostics": "internal-note"}],
+                    },
+                    403,
+                )
+                return
+            assert system == SYSTEMS["fda"] and code == PERMIT
+            self.search({"resourceType": "Medication", "code": concept("fda", code)})
+
+        def do_POST(self):
+            seen.append(self.path)
+            _, _, kind, suffix = self.path.split("/")
+            assert suffix == "_search"
+            params = parse_qs(
+                self.rfile.read(int(self.headers["Content-Length"])).decode()
+            )
+            subject = params["subject"][0]
+            identifier = subject.split("/")[1]
+            assert self.headers["Authorization"] == "Bearer synthetic-" + identifier
+            code = "A000015421" if identifier == "one" else "B000015421"
+            if identifier == "mismatch":
+                subject = "Patient/other"
+            self.search(
+                {
+                    "resourceType": kind,
+                    "subject": {"reference": subject},
+                    "medicationCodeableConcept": concept("nhi", code),
+                    "note": [{"text": "internal-note"}],
+                }
+            )
+
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/r4/", seen
+        finally:
+            server.shutdown()
+            thread.join(timeout=2)
+
+
+@pytest.mark.asyncio
+async def test_stdio_to_real_http_and_denial(loopback, tmp_path):
+    base, seen = loopback
+    for source, (_, _, keys) in SOURCES.items():
+        with (tmp_path / f"tfda-{source}.csv").open(
+            "w", encoding="utf-8-sig", newline=""
+        ) as out:
+            writer = csv.DictWriter(out, fieldnames=["許可證字號", *keys.split()])
+            writer.writeheader()
+            row = {"許可證字號": PERMIT}
+            if source == 43:
+                row.update(
+                    {
+                        "成分代碼": "2012600220",
+                        "成分名稱": "CLOPIDOGREL HYDROGEN SULPHATE",
+                    }
+                )
+            writer.writerow(row)
+    graph = tmp_path / "demo.db"
+    build_graph(tmp_path, graph)
+    command = StdioServerParameters(
+        command="pharmacy-mcp",
+        args=["--transport", "stdio"],
+        cwd=tmp_path,
+        env={
+            "PHARMACY_MCP_FHIR_BASE_URL": base,
+            "PHARMACY_MCP_TW_GRAPH_PATH": str(graph),
+            "PHARMACY_MCP_FHIR_BEARER_TOKEN": "synthetic-catalog",
+            "PHARMACY_MCP_CACHE_DIR": str(tmp_path),
+        },
+    )
+    async with stdio_client(command) as streams, ClientSession(*streams) as session:
+        await session.initialize()
+
+        async def call(system, text):
+            raw = await session.call_tool(
+                "query_pharmacy",
+                {
+                    "query": text,
+                    "sources": ["fhir"],
+                    "limit": 2,
+                    "context": {"tw_core": "Medication", "system": system},
+                },
+            )
+            assert raw.structuredContent
+            assert "internal-note" not in str(raw) and "synthetic-catalog" not in str(
+                raw
+            )
+            return raw.structuredContent
+
+        found = await call("fda", PERMIT)
+        assert found["status"] == "partial"
+        links = found["data"]["provider_results"]["fhir"]["results"][0]["lookups"]
+        assert links == [
+            {"query": PERMIT, "sources": ["tw-profile"], "system": SYSTEMS["fda"]}
+        ]
+        lookup = links[0]
+        local = await session.call_tool(
+            "query_pharmacy",
+            {
+                "query": lookup["query"],
+                "sources": lookup["sources"],
+                "context": {"interactor": "esomeprazole"},
+            },
+        )
+        profile = local.structuredContent["data"]["provider_results"]["tw-profile"]
+        assert profile["products"][0]["mechanisms"]["clopidogrel"]["target"] == "P2Y12"
+        assert profile["ddi"][0]["result"]["uncertainty"] == "unresolved"
+        denied = await call("nhi", "A000015421")
+        assert denied["errors"][0]["code"] == "fhir_access_denied"
+    assert seen == ["/r4/metadata", "/r4/Medication"] * 2
+
+
+@pytest.mark.asyncio
+async def test_patient_grants_are_isolated_and_expire(loopback, monkeypatch):
+    base, seen = loopback
+    monkeypatch.setattr(settings, "fhir_max_parallel", 1)
+    registry = ProviderRegistry()
+    registry.register(FHIRKnowledgeProvider(FHIRClient(base)))
+    harness = PharmacyHarness(registry)
+
+    async def query(kind):
+        return await harness.query(
+            "medications", sources=["fhir"], context={"tw_core": kind}
+        )
+
+    async def scoped(subject, kind, ttl=60):
+        grant = PatientGrant(
+            base,
+            subject,
+            frozenset({kind}),
+            SecretStr("synthetic-" + subject),
+            time.time() + ttl,
+        )
+        with patient_scope(grant):
+            return await query(kind)
+
+    denied = await query("MedicationRequest")
+    expired = await scoped("one", "MedicationRequest", -10)
+    assert denied.errors[0].code == expired.errors[0].code == "fhir_access_denied"
+    assert not seen
+    first, second = await asyncio.gather(
+        scoped("one", "MedicationRequest"), scoped("two", "MedicationDispense")
+    )
+    for result, code in [(first, "A000015421"), (second, "B000015421")]:
+        assert result.status == "partial", result.errors
+        row = result.data["provider_results"]["fhir"]["results"][0]
+        assert row["lookups"] == [
+            {"query": code, "sources": ["tw-nhi"], "system": SYSTEMS["nhi"]}
+        ]
+        assert all(
+            s not in result.model_dump_json()
+            for s in ["internal-note", "synthetic-", "Patient/"]
+        )
+    mixed = await scoped("mismatch", "MedicationStatement")
+    assert (
+        mixed.errors[0].code == "fhir_access_denied"
+        and not mixed.data["provider_results"]
+    )
+    assert (await query("MedicationStatement")).errors[0].code == "fhir_access_denied"
+    assert len(seen) == 6
+
+
+def test_reference_and_conflicting_identifiers_stop():
+    resource = {
+        "medicationReference": {"reference": "https://outside.invalid/Medication/id"}
+    }
+    assert not project(resource, "MedicationRequest", None)["lookups"]
+    resource["medicationReference"]["reference"] = "#rx"
+    resource["contained"] = [
+        {"resourceType": "Medication", "id": "rx", "code": concept("fda", PERMIT)}
+    ]
+    assert project(resource, "MedicationRequest", None)["lookups"][0]["query"] == PERMIT
+    different = concept("fda", "衛署藥製字第000001號")
+    different["coding"].extend(concept("fda", PERMIT)["coding"])
+    with pytest.raises(ValueError):
+        project({"code": different}, "Medication", None)
+    with pytest.raises(ValueError):
+        project({"code": concept("fda", PERMIT)}, "Medication", ("nhi", "A000015421"))
+
+
+@pytest.mark.asyncio
+async def test_capability_and_scope_fail_before_search(monkeypatch, caplog):
+    monkeypatch.setattr(settings, "fhir_tw_core_only", True)
+    caplog.set_level("INFO", logger="pharmacy_mcp.audit")
+    calls = []
+
+    async def handle(request):
+        calls.append(request.url.path)
+        return httpx.Response(
+            200,
+            json={
+                "resourceType": "CapabilityStatement",
+                "fhirVersion": "4.0.1",
+                "rest": [],
+            },
+        )
+
+    base = "https://synthetic.invalid/r4/"
+    registry = ProviderRegistry()
+    registry.register(
+        FHIRKnowledgeProvider(FHIRClient(base, transport=httpx.MockTransport(handle)))
+    )
+    h = PharmacyHarness(registry)
+    raw = await h.query("raw", sources=["fhir"])
+    assert raw.errors[0].code == "invalid_fhir_context"
+    for audience, kind in [
+        (base + "wrong", "MedicationRequest"),
+        (base, "MedicationDispense"),
+    ]:
+        with patient_scope(
+            PatientGrant(
+                audience,
+                "demo",
+                frozenset({"MedicationRequest"}),
+                SecretStr("unused"),
+                time.time() + 30,
+            )
+        ):
+            denied = await h.query(
+                "medications", sources=["fhir"], context={"tw_core": kind}
+            )
+            assert denied.errors[0].code == "fhir_access_denied"
+    assert not calls
+    invalid = await h.query(
+        PERMIT, sources=["fhir"], context={"tw_core": "Medication", "system": "fda"}
+    )
+    assert invalid.errors[0].code == "fhir_contract_mismatch"
+    assert calls == ["/r4/metadata"]
+    events = [
+        rec.getMessage() for rec in caplog.records if rec.name == "pharmacy_mcp.audit"
+    ]
+    assert len(events) == 3 and all(
+        PERMIT not in e and "demo" not in e and "unused" not in e for e in events
+    )
+
+
+@pytest.mark.asyncio
+async def test_shared_http_capacity_and_cancellation_recovery(monkeypatch):
+    monkeypatch.setattr(settings, "fhir_max_parallel", 1)
+    started = asyncio.Event()
+    release = asyncio.Event()
+    active = peak = 0
+
+    async def handle(_request):
+        nonlocal active, peak
+        active += 1
+        peak = max(active, peak)
+        started.set()
+        try:
+            await release.wait()
+            return httpx.Response(200, json={"resourceType": "CapabilityStatement"})
+        finally:
+            active -= 1
+
+    client = FHIRClient(
+        "https://example.invalid", transport=httpx.MockTransport(handle)
+    )
+    first = asyncio.create_task(client.capability_statement())
+    await asyncio.wait_for(started.wait(), 1)
+    second = asyncio.create_task(client.capability_statement())
+    await asyncio.sleep(0)
+    first.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await first
+    release.set()
+    await asyncio.wait_for(second, 1)
+    assert peak == 1 and active == 0

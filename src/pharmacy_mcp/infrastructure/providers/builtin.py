@@ -6,7 +6,10 @@ import asyncio
 from collections.abc import Awaitable
 from typing import Any
 
+import httpx
+
 from pharmacy_mcp.application.services.taiwan_drug import TaiwanDrugService
+from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.provider import (
     ProviderQuery,
     ProviderResult,
@@ -27,6 +30,7 @@ from pharmacy_mcp.infrastructure.api.open_targets import OpenTargetsClient
 from pharmacy_mcp.infrastructure.api.pubchem import PubChemClient
 from pharmacy_mcp.infrastructure.api.pubmed import PubMedClient
 from pharmacy_mcp.infrastructure.api.rxnorm import RxNormClient
+from pharmacy_mcp.infrastructure.api.tw_core import search_tw_core
 from pharmacy_mcp.infrastructure.knowledge.formulary import FormularyKnowledge
 from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descriptor
 
@@ -386,6 +390,41 @@ class FHIRKnowledgeProvider:
         return await self.client.inspect_capabilities()
 
     async def query(self, request: ProviderQuery) -> ProviderResult:
+        if "patient_id" in request.context or (
+            settings.fhir_tw_core_only and "tw_core" not in request.context
+        ):
+            return _fhir_error("invalid_fhir_context")
+        if "tw_core" in request.context:
+            try:
+                projected = await search_tw_core(
+                    self.client, request.context, request.text, request.limit
+                )
+            except PermissionError:
+                return _fhir_error("fhir_access_denied")
+            except httpx.HTTPStatusError as exc:
+                if exc.response.status_code in {401, 403}:
+                    return _fhir_error("fhir_access_denied")
+                return _fhir_error("fhir_upstream_error")
+            except httpx.HTTPError:
+                return _fhir_error("fhir_upstream_error")
+            except (KeyError, AttributeError, ValueError, TypeError):
+                return _fhir_error("fhir_contract_mismatch")
+            return ProviderResult(
+                provider_id="fhir",
+                status=ResponseStatus.PARTIAL,
+                data=projected,
+                warnings=[
+                    "僅列本頁可辨識的代碼候選，須另查本機版本與映射。不能推定實際服藥或可替代性。"
+                ],
+                sources=[
+                    SourceReference(
+                        provider="fhir",
+                        title="FHIR R4 search",
+                        uri=self.client.base_url,
+                        version="4.0.1",
+                    )
+                ],
+            )
         requested = set(request.capabilities)
         jobs: list[tuple[str, Awaitable[FHIRSearchBatch]]] = []
         if requested.intersection(
@@ -406,15 +445,6 @@ class FHIRKnowledgeProvider:
                 ("inventory", self.client.search_inventory(request.text, request.limit))
             )
 
-        patient_id = request.context.get("patient_id")
-        if isinstance(patient_id, str) and patient_id:
-            jobs.append(
-                (
-                    "patient_medications",
-                    self.client.search_patient_medications(patient_id, request.limit),
-                )
-            )
-
         data: dict[str, object] = {
             "fhir_version": self.client.fhir_version,
             "server": self.client.base_url,
@@ -427,7 +457,7 @@ class FHIRKnowledgeProvider:
             )
             for (name, _), result in zip(jobs, results, strict=True):
                 if isinstance(result, BaseException):
-                    warnings.append(f"{name} query failed: {result}")
+                    warnings.append(f"{name} query failed ({type(result).__name__})")
                     continue
                 batch = result
                 if not isinstance(batch, FHIRSearchBatch):
@@ -752,3 +782,19 @@ def _bounded_records(
         for item in values[:max_items]
         if isinstance(item, dict)
     ]
+
+
+def _fhir_error(code: str) -> ProviderResult:
+    return ProviderResult(
+        provider_id="fhir",
+        status=ResponseStatus.ERROR,
+        data=None,
+        errors=[
+            ErrorDetail(
+                provider="fhir",
+                code=code,
+                message="FHIR search stopped. Verify host authorization, capability and product coding.",
+                retryable=code == "fhir_upstream_error",
+            )
+        ],
+    )

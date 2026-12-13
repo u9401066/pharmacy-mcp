@@ -8,6 +8,9 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Added TW Core 1.0.0 medication lookups, host-scoped patient searches,
+  per-instance query and FHIR limits, and synthetic loopback HTTP tests.
+
 - Documented when an agent should verify evidence or answer directly. Defined
   a four-arm evaluation plan for 100 tasks and separated engineering checks
   from measured answer quality. No comparative results are available yet.
@@ -45,6 +48,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
   preserving exact identifiers, literal substring filters and pagination.
 
 ### Migration
+- Remove `context.patient_id` from tool calls. Bind each subject at the trusted
+  host. Use `PHARMACY_MCP_FHIR_TW_CORE_ONLY=true` for projected searches on
+  shared gateways. FHIR responses are limited to 2 MiB and ignore proxy
+  environment variables. See [deployment requirements](docs/fhir.md).
 - Read tw-nhi and tw-tfda separately. Rebuild the NHI SQLite v3 snapshot. Automatic NHI downloads now default to off. Exact prices no longer use example data.
 - Moved the GitHub workflows to inactive storage and adopted staged local pre-commit checks.
 

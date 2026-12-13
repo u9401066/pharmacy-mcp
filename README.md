@@ -22,6 +22,8 @@ a mapping or endpoint is missing.
 and without Pharmacy, tracking accuracy, omissions, citation support, safe
 stopping and cost. See the [maintenance roadmap](ROADMAP.md).
 
+[Taiwan FHIR integration](docs/fhir.md) covers TW Core medication codes, host-scoped patient searches and shared query limits. The integration tests use real HTTP on loopback with synthetic records. Hospital authorization and capacity remain unverified.
+
 [Nine public calibration examples](evals/README.md) illustrate failure modes such as missing ingredients, batch recalls and mismatched endpoints. They are excluded from the planned evaluation.
 
 [繁體中文](README.zh-TW.md) · [Documentation](https://u9401066.github.io/pharmacy-mcp/) · [Architecture](ARCHITECTURE.md) · [Connector guide](docs/connectors.md)
@@ -115,7 +117,7 @@ query and response envelope—not the clinical resource itself.
 | Intent | FHIR resources | Guardrail |
 |---|---|---|
 | Identity and formulary | `Medication`, `MedicationKnowledge` | Configurable resource allowlist; bounded search results |
-| Patient orders and dispensing | `MedicationRequest`, `MedicationDispense` | Queried only when authorized callers explicitly provide `context.patient_id` |
+| Patient orders and dispensing | `MedicationRequest`, `MedicationDispense` | TW Core mode requires a trusted host grant. Tool-supplied patient IDs are rejected |
 | R5 inventory | `InventoryItem`, `InventoryReport` | Capability-specific query; unsupported resources become warnings |
 | R4 supply fallback | `SupplyDelivery`, optionally `SupplyRequest` | Server-advertised support can be compared before rollout |
 

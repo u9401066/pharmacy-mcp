@@ -101,14 +101,14 @@ class ConnectorAccessService:
             )
         try:
             capabilities = await provider.inspect_capabilities()
-        except Exception as exc:
+        except Exception:
             return ServiceResult(
                 status=ResponseStatus.ERROR,
                 data={"configured": True},
                 errors=[
                     ErrorDetail(
                         code="fhir_capability_error",
-                        message=str(exc),
+                        message="FHIR capability inspection failed.",
                         provider="fhir",
                         retryable=True,
                     )

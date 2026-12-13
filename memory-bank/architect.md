@@ -113,9 +113,8 @@ including standard fields, extensions, profiles, and hospital-defined keys.
 | R4 supply fallback | `SupplyDelivery`, optional `SupplyRequest` |
 | Capability inspection | `CapabilityStatement` from `[base]/metadata` |
 
-The FHIR adapter is read-only. Patient-scoped searches require explicit
-`context.patient_id`; authorization acquisition and rotation belong to hospital
-infrastructure. Unsupported resources, search parameters, or profiles become
+The FHIR adapter is read-only. Patient searches require a trusted host grant
+per call. Authorization and rotation belong to hospital infrastructure. Unsupported resources, search parameters, or profiles become
 observable compatibility data or warnings.
 
 ## Organization connector boundary

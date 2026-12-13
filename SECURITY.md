@@ -42,9 +42,9 @@ Built-in safeguards include:
 
 Never commit `.env`, access tokens, FHIR exports, production database files,
 patient documents, or local indexes. Prefer short-lived workload credentials.
-Use synthetic data in tests and examples. Treat query text and
-`context.patient_id` as potentially sensitive, and configure transport/logging
-accordingly in the deployment environment.
+Use synthetic data in tests and examples. Reject patient IDs in tool arguments.
+Keep query text and response bodies out of logs. On shared deployments enable
+`PHARMACY_MCP_FHIR_TW_CORE_ONLY=true` and enforce the [hospital controls](docs/fhir.md).
 
 ## Clinical safety
 

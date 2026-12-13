@@ -243,11 +243,14 @@ async def test_fhir_inventory_falls_back_across_r4_and_r5_resources() -> None:
 
     assert result.resources["InventoryItem"] == []
     assert result.resources["SupplyDelivery"][0]["id"] == "stock-1"
-    assert "R5 resource not supported" in result.warnings[0]
+    assert (
+        "404" in result.warnings[0]
+        and "R5 resource not supported" not in result.warnings[0]
+    )
 
 
 @pytest.mark.asyncio
-async def test_fhir_provider_queries_patient_only_with_explicit_context() -> None:
+async def test_fhir_provider_rejects_model_supplied_patient_ids() -> None:
     seen_paths: list[str] = []
 
     async def handler(request: httpx.Request) -> httpx.Response:
@@ -272,10 +275,9 @@ async def test_fhir_provider_queries_patient_only_with_explicit_context() -> Non
         )
     )
 
-    assert result.status is ResponseStatus.OK
-    assert any(path.endswith("/Medication") for path in seen_paths)
-    assert any(path.endswith("/MedicationRequest") for path in seen_paths)
-    assert any(path.endswith("/MedicationDispense") for path in seen_paths)
+    assert result.status is ResponseStatus.ERROR
+    assert result.errors[0].code == "invalid_fhir_context"
+    assert seen_paths == []
 
 
 def test_default_registry_enables_fhir_only_when_base_url_is_set(monkeypatch) -> None:

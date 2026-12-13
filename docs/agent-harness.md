@@ -60,8 +60,8 @@ uv run pharmacy-query warfarin \
 ```
 
 Repeat `--capability` and `--source` as needed. `--context-json` accepts an
-authorized provider context object, for example an explicit FHIR patient scope;
-never place access tokens in it. The process exits with status 2 only when the
+authorized provider context object. Keep patient identifiers and access tokens
+out of it. For host-scoped requests see [TW Core](fhir.md). The process exits with status 2 only when the
 compound response status is `error`; a traceable `partial` result exits 0.
 
 ## Routing expectations
