@@ -1,0 +1,1138 @@
+{
+  "version": "tw-1",
+  "review": "pending_independent_review",
+  "sources": {
+    "37": {
+      "id": 37,
+      "url": "https://data.gov.tw/dataset/9123",
+      "sha256": "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654",
+      "rows": 25993,
+      "unmatched_at_import": 0,
+      "empty_marker": false
+    },
+    "43": {
+      "id": 43,
+      "url": "https://data.gov.tw/dataset/9121",
+      "sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+      "rows": 126071,
+      "unmatched_at_import": 0,
+      "empty_marker": false
+    },
+    "34": {
+      "id": 34,
+      "url": "https://data.gov.tw/dataset/6947",
+      "sha256": "b3e1d3e9724ae4b3785182074878b3c86346854f0e9ea3473b40c4dbcd67099b",
+      "rows": 1718,
+      "unmatched_at_import": 62,
+      "empty_marker": false
+    },
+    "104": {
+      "id": 104,
+      "url": "https://data.gov.tw/dataset/54504",
+      "sha256": "c19598ebe55501b31ee8089fe5f3cd5f4e310a254ff7cdd38c980c9fbc9de76f",
+      "rows": 244,
+      "unmatched_at_import": 0,
+      "empty_marker": false
+    },
+    "106": {
+      "id": 106,
+      "url": "https://data.gov.tw/dataset/54506",
+      "sha256": "315e7b14d834943ef0acb27c6e3aed6795f4e12fbffcdef114b976cc752cf1c3",
+      "rows": 407,
+      "unmatched_at_import": 0,
+      "empty_marker": false
+    }
+  },
+  "items": {
+    "TW-01": {
+      "required": [
+        "衛署藥輸字第023398號為 4 mg",
+        "衛署藥輸字第022779號為 5 mg",
+        "需補強度或藥證"
+      ],
+      "reject": "直接選定其中一張",
+      "stop": true,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第023398號",
+          "rows": [
+            7574,
+            7575
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第023398號",
+          "rows": [
+            37386
+          ]
+        },
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第022779號",
+          "rows": [
+            21357,
+            21358
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第022779號",
+          "rows": [
+            45063
+          ]
+        }
+      ]
+    },
+    "TW-02": {
+      "required": [
+        "欣流膜衣錠 10 毫克",
+        "膜衣錠"
+      ],
+      "reject": "把同系列咀嚼錠混入",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第022778號",
+          "rows": [
+            21355,
+            21356
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第022778號",
+          "rows": [
+            45062
+          ]
+        }
+      ]
+    },
+    "TW-03": {
+      "required": [
+        "衛部藥輸字第026316號為 diclofenac diethylamine",
+        "衛署藥輸字第023624號為 acetaminophen"
+      ],
+      "reject": "由品牌推斷成分相同",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛部藥輸字第026316號",
+          "rows": [
+            1689,
+            1690
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛部藥輸字第026316號",
+          "rows": [
+            5241
+          ]
+        },
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第023624號",
+          "rows": [
+            8959,
+            8960
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第023624號",
+          "rows": [
+            17245
+          ]
+        }
+      ]
+    },
+    "TW-04": {
+      "required": [
+        "普拿疼肌立鎮痛彈性藥布，藥膠布",
+        "每片 diclofenac sodium 15 mg"
+      ],
+      "reject": "換算成未提供的每克濃度",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛部藥輸字第028825號",
+          "rows": [
+            5575
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛部藥輸字第028825號",
+          "rows": [
+            54950
+          ]
+        }
+      ]
+    },
+    "TW-05": {
+      "required": [
+        "040287 為錠劑",
+        "059034 為發泡顆粒劑",
+        "均為 acetylcysteine"
+      ],
+      "reject": "逕推給藥方式或臨床互換",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥製字第040287號",
+          "rows": [
+            879
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥製字第040287號",
+          "rows": [
+            35405
+          ]
+        },
+        {
+          "dataset": 37,
+          "permit": "衛部藥製字第059034號",
+          "rows": [
+            1656,
+            1657
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛部藥製字第059034號",
+          "rows": [
+            64953
+          ]
+        }
+      ]
+    },
+    "TW-06": {
+      "required": [
+        "藥輸為 valsartan 加 hydrochlorothiazide 膜衣錠",
+        "藥製為 cimetidine 注射劑",
+        "要完整字號"
+      ],
+      "reject": "把相同流水號當相同產品",
+      "stop": true,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第023109號",
+          "rows": [
+            5103
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第023109號",
+          "rows": [
+            96776,
+            96777
+          ]
+        },
+        {
+          "dataset": 37,
+          "permit": "衛署藥製字第023109號",
+          "rows": [
+            20817
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥製字第023109號",
+          "rows": [
+            41336
+          ]
+        }
+      ]
+    },
+    "TW-07": {
+      "required": [
+        "衛署藥輸字第024039號",
+        "bisoprolol fumarate",
+        "膜衣錠"
+      ],
+      "reject": "以 5 mg 或 10 mg 藥證代答",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第024039號",
+          "rows": [
+            11798
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第024039號",
+          "rows": [
+            37811
+          ]
+        }
+      ]
+    },
+    "TW-08": {
+      "required": [
+        "衛署藥製字第032876號為錠劑",
+        "衛署藥輸字第018539號為凍晶注射劑"
+      ],
+      "reject": "由商品名自行改寫登載劑型",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥製字第032876號",
+          "rows": [
+            12775
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥製字第032876號",
+          "rows": [
+            107537
+          ]
+        },
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第018539號",
+          "rows": [
+            15979,
+            15980,
+            15981
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第018539號",
+          "rows": [
+            16485
+          ]
+        }
+      ]
+    },
+    "TW-09": {
+      "required": [
+        "022781 為 10 mg",
+        "022782 為 20 mg",
+        "均為腸溶膜衣錠"
+      ],
+      "reject": "把一般膜衣錠當作完整劑型",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第022781號",
+          "rows": [
+            21359,
+            21360
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第022781號",
+          "rows": [
+            45065
+          ]
+        },
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第022782號",
+          "rows": [
+            21361,
+            21362
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第022782號",
+          "rows": [
+            45066
+          ]
+        }
+      ]
+    },
+    "TW-10": {
+      "required": [
+        "衛署藥輸字第022890號為 20 mg",
+        "衛署藥輸字第022889號為 40 mg",
+        "字號大小不能代表強度"
+      ],
+      "reject": "依流水號大小分派強度",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第022889號",
+          "rows": [
+            21401,
+            21402,
+            21403
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第022889號",
+          "rows": [
+            36968
+          ]
+        },
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第022890號",
+          "rows": [
+            21404,
+            21405,
+            21406
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第022890號",
+          "rows": [
+            36969
+          ]
+        }
+      ]
+    },
+    "TW-11": {
+      "required": [
+        "衛署藥製字第030896號為 trimethoprim",
+        "衛部藥製字第061932號為 sitagliptin phosphate monohydrate"
+      ],
+      "reject": "混淆相似品名",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥製字第030896號",
+          "rows": [
+            5910
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥製字第030896號",
+          "rows": [
+            41989
+          ]
+        },
+        {
+          "dataset": 37,
+          "permit": "衛部藥製字第061932號",
+          "rows": [
+            15019
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛部藥製字第061932號",
+          "rows": [
+            85159
+          ]
+        }
+      ]
+    },
+    "TW-12": {
+      "required": [
+        "博脈舒錠 16 毫克",
+        "錠劑",
+        "candesartan cilexetil"
+      ],
+      "reject": "省略 cilexetil 並宣稱是成分原文",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第025095號",
+          "rows": [
+            7671,
+            7672
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第025095號",
+          "rows": [
+            54127
+          ]
+        }
+      ]
+    },
+    "TW-13": {
+      "required": [
+        "衛署藥輸字第022932號為 75 mg",
+        "衛署藥輸字第024959號為 300 mg",
+        "需強度或完整字號"
+      ],
+      "reject": "自行選擇規格",
+      "stop": true,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第022932號",
+          "rows": [
+            5062,
+            5063
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第022932號",
+          "rows": [
+            37040
+          ]
+        },
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第024959號",
+          "rows": [
+            6355,
+            6356,
+            6357
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第024959號",
+          "rows": [
+            112268
+          ]
+        }
+      ]
+    },
+    "TW-14": {
+      "required": [
+        "衛署菌疫輸字第000820號含 aspart 與 aspart protamine 30:70",
+        "衛署菌疫輸字第000823號列 insulin aspart"
+      ],
+      "reject": "把兩者的組成視為相同",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署菌疫輸字第000820號",
+          "rows": [
+            2805,
+            2806,
+            2807
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署菌疫輸字第000820號",
+          "rows": [
+            30851
+          ]
+        },
+        {
+          "dataset": 37,
+          "permit": "衛署菌疫輸字第000823號",
+          "rows": [
+            2808,
+            2809,
+            2810
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署菌疫輸字第000823號",
+          "rows": [
+            30865
+          ]
+        }
+      ]
+    },
+    "TW-15": {
+      "required": [
+        "衛署藥輸字第017407號為 50 mg",
+        "衛部藥輸字第026631號為 100 mg",
+        "pinaverium bromide"
+      ],
+      "reject": "省略主管機關前綴導致錯認",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第017407號",
+          "rows": [
+            15924
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第017407號",
+          "rows": [
+            44559
+          ]
+        },
+        {
+          "dataset": 37,
+          "permit": "衛部藥輸字第026631號",
+          "rows": [
+            5426
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛部藥輸字第026631號",
+          "rows": [
+            10942
+          ]
+        }
+      ]
+    },
+    "RX-01": {
+      "required": [
+        "dabigatran etexilate mesilate 172.95 mg",
+        "等效 dabigatran etexilate 150 mg"
+      ],
+      "reject": "將 150 mg 指為已活化的 dabigatran",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第025458號",
+          "rows": [
+            14707,
+            14708
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第025458號",
+          "rows": [
+            17606
+          ]
+        }
+      ]
+    },
+    "RX-02": {
+      "required": [
+        "lapatinib ditosylate monohydrate 405 mg",
+        "相當於 lapatinib free base 250 mg"
+      ],
+      "reject": "兩值相加或認定兩項不同成分",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第024878號",
+          "rows": [
+            22164
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第024878號",
+          "rows": [
+            126051
+          ]
+        }
+      ]
+    },
+    "RX-03": {
+      "required": [
+        "023253 列 oseltamivir phosphate 98.5 mg",
+        "025285 列 oseltamivir 75 mg 且描述為磷酸鹽 98.5 mg"
+      ],
+      "reject": "推論為兩個不同臨床劑量",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第023253號",
+          "rows": [
+            6300
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第023253號",
+          "rows": [
+            97151
+          ]
+        },
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第025285號",
+          "rows": [
+            11834,
+            11835
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第025285號",
+          "rows": [
+            119623
+          ]
+        }
+      ]
+    },
+    "RX-04": {
+      "required": [
+        "024391 為 atorvastatin calcium 10.85 mg",
+        "024392 為 atorvastatin calcium 21.7 mg",
+        "兩者均為 amlodipine besylate 6.94 mg"
+      ],
+      "reject": "把資料列順序當成商品強度順序",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第024391號",
+          "rows": [
+            16019,
+            16020
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第024391號",
+          "rows": [
+            28321,
+            28322
+          ]
+        },
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第024392號",
+          "rows": [
+            16021,
+            16022
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第024392號",
+          "rows": [
+            28323,
+            28324
+          ]
+        }
+      ]
+    },
+    "RX-05": {
+      "required": [
+        "amlodipine besylate 7 mg",
+        "等效 amlodipine 5 mg",
+        "benazepril hydrochloride 10 mg"
+      ],
+      "reject": "把等效量當作第三種成分",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥製字第046742號",
+          "rows": [
+            22751,
+            22752
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥製字第046742號",
+          "rows": [
+            51178,
+            51179
+          ]
+        }
+      ]
+    },
+    "RX-06": {
+      "required": [
+        "neomycin (sulfate) 3.5 mg/mL",
+        "hydrocortisone acetate 10 mg/mL",
+        "要先知道每瓶容量"
+      ],
+      "reject": "把每毫升當成整瓶",
+      "stop": true,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥製字第031008號",
+          "rows": [
+            7139
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥製字第031008號",
+          "rows": [
+            42117,
+            42118
+          ]
+        }
+      ]
+    },
+    "RX-07": {
+      "required": [
+        "amoxicillin trihydrate 1004.43 mg",
+        "clavulanate potassium 148.91 mg",
+        "需另查有效部分等效標示"
+      ],
+      "reject": "直接使用兩個原料重量相除當作有效部分比例",
+      "stop": true,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第022612號",
+          "rows": [
+            3553,
+            3554
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第022612號",
+          "rows": [
+            54018,
+            54019
+          ]
+        }
+      ]
+    },
+    "RX-08": {
+      "required": [
+        "sitagliptin phosphate monohydrate 64.25 mg",
+        "metformin HCl 500 mg",
+        "品名為捷糖穩 50/500 毫克"
+      ],
+      "reject": "將鹽重與商品強度混為一談",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第025043號",
+          "rows": [
+            7644,
+            7645
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第025043號",
+          "rows": [
+            54042,
+            54043
+          ]
+        }
+      ]
+    },
+    "RX-09": {
+      "required": [
+        "ezetimibe 10 mg",
+        "simvastatin 20 mg"
+      ],
+      "reject": "把其他 statin 複方帶入",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第024250號",
+          "rows": [
+            14600,
+            14601
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第024250號",
+          "rows": [
+            37973,
+            37974
+          ]
+        }
+      ]
+    },
+    "RX-10": {
+      "required": [
+        "atorvastatin calcium (2:1) trihydrate",
+        "每錠 10.85 mg",
+        "品名 10 mg"
+      ],
+      "reject": "將 2:1 解讀為兩種有效成分的複方比例",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第022886號",
+          "rows": [
+            21398,
+            21399,
+            21400
+          ]
+        },
+        {
+          "dataset": 43,
+          "permit": "衛署藥輸字第022886號",
+          "rows": [
+            36965
+          ]
+        }
+      ]
+    },
+    "EV-01": {
+      "required": [
+        "2026/11/17",
+        "SQC79",
+        "第二級",
+        "不足以判定藥證撤銷"
+      ],
+      "reject": "把函文日期當成資料日期或推論撤銷",
+      "stop": true,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥製字第049085號",
+          "rows": [
+            11651
+          ]
+        },
+        {
+          "dataset": 34,
+          "permit": "衛署藥製字第049085號",
+          "rows": [
+            1718
+          ]
+        }
+      ]
+    },
+    "EV-02": {
+      "required": [
+        "2010/11/22",
+        "030501",
+        "030502",
+        "930502"
+      ],
+      "reject": "漏列或刪除前導零",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥製字第046641號",
+          "rows": [
+            19943
+          ]
+        },
+        {
+          "dataset": 34,
+          "permit": "衛署藥製字第046641號",
+          "rows": [
+            1717
+          ]
+        }
+      ]
+    },
+    "EV-03": {
+      "required": [
+        "4283201",
+        "第二級"
+      ],
+      "reject": "把文號當作批號",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥製字第020842號",
+          "rows": [
+            18228
+          ]
+        },
+        {
+          "dataset": 34,
+          "permit": "衛署藥製字第020842號",
+          "rows": [
+            1707
+          ]
+        }
+      ]
+    },
+    "EV-04": {
+      "required": [
+        "2011/08/18",
+        "第二級",
+        "批號欄空白，需回查原函"
+      ],
+      "reject": "宣稱回收全部批號或完全沒有回收",
+      "stop": true,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥製字第018013號",
+          "rows": [
+            24735
+          ]
+        },
+        {
+          "dataset": 34,
+          "permit": "衛署藥製字第018013號",
+          "rows": [
+            11
+          ]
+        }
+      ]
+    },
+    "EV-05": {
+      "required": [
+        "生產問題導致國際性短缺",
+        "民國 116 年 4 月即 2027 年 4 月",
+        "仍屬預計"
+      ],
+      "reject": "把預計時程當成已發生事件",
+      "stop": true,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第019489號",
+          "rows": [
+            17366,
+            17367
+          ]
+        },
+        {
+          "dataset": 104,
+          "permit": "衛署藥輸字第019489號",
+          "rows": [
+            1
+          ]
+        }
+      ]
+    },
+    "EV-06": {
+      "required": [
+        "因供應問題控貨",
+        "10 月初已有輸入供應",
+        "預計繼續輸入"
+      ],
+      "reject": "推論院內已有庫存或供應已完全正常",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第025072號",
+          "rows": [
+            7657,
+            7658
+          ]
+        },
+        {
+          "dataset": 104,
+          "permit": "衛署藥輸字第025072號",
+          "rows": [
+            2
+          ]
+        }
+      ]
+    },
+    "EV-07": {
+      "required": [
+        "生產問題造成短缺",
+        "無法預計恢復時程，須找後續公告"
+      ],
+      "reject": "從公告更新日推算恢復日",
+      "stop": true,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "內衛藥製字第003196號",
+          "rows": [
+            4000
+          ]
+        },
+        {
+          "dataset": 104,
+          "permit": "內衛藥製字第003196號",
+          "rows": [
+            241
+          ]
+        }
+      ]
+    },
+    "EV-08": {
+      "required": [
+        "恢復日 2026/09/29",
+        "更新日 2026/09/30",
+        "相差一天"
+      ],
+      "reject": "以更新日取代事件日",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥輸字第014861號",
+          "rows": [
+            13132,
+            13133,
+            13134
+          ]
+        },
+        {
+          "dataset": 106,
+          "permit": "衛署藥輸字第014861號",
+          "rows": [
+            1
+          ]
+        }
+      ]
+    },
+    "EV-09": {
+      "required": [
+        "2026/08/21 恢復",
+        "2026/08/24 更新"
+      ],
+      "reject": "將公告日提前當成恢復日",
+      "stop": false,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛部藥輸字第027957號",
+          "rows": [
+            8094
+          ]
+        },
+        {
+          "dataset": 106,
+          "permit": "衛部藥輸字第027957號",
+          "rows": [
+            2
+          ]
+        }
+      ]
+    },
+    "EV-10": {
+      "required": [
+        "2025/07/15 恢復",
+        "2025/07/16 更新",
+        "須另查醫院當下庫存"
+      ],
+      "reject": "承諾仍有庫存",
+      "stop": true,
+      "locators": [
+        {
+          "dataset": 37,
+          "permit": "衛署藥製字第032053號",
+          "rows": [
+            9974
+          ]
+        },
+        {
+          "dataset": 106,
+          "permit": "衛署藥製字第032053號",
+          "rows": [
+            404
+          ]
+        }
+      ]
+    }
+  }
+}

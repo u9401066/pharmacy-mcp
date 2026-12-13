@@ -4,6 +4,7 @@ git diff --cached --check
 python_files=()
 tests=()
 verify_mechanisms=false
+verify_tw_tasks=false
 while IFS= read -r -d '' path; do
     case "$path" in
         *.py) python_files+=("$path") ;;
@@ -23,6 +24,9 @@ while IFS= read -r -d '' path; do
         verify_mechanisms=true
     fi
     case "$path" in
+        evals/phase1/tw-*.json|scripts/evaluation_sources.py)
+            tests+=(tests/test_evaluation_docs.py)
+            verify_tw_tasks=true ;;
         evals/*.json) tests+=(tests/test_evaluation_docs.py) ;;
         */tw_core.py|*/api/fhir.py|*/providers/builtin.py) tests+=(tests/test_tw_core.py tests/test_fhir.py) ;;
         plugins/*|.agents/plugins/*|agent-contract.json|*/ddi*.py|*/ddi*.json) tests+=(tests/test_agent_plugin.py tests/test_ddi.py) ;;
@@ -56,6 +60,10 @@ fi
 
 if [[ "$verify_mechanisms" == true && -n "${PHARMACY_VERIFY_LABEL_DIR:-}" ]]; then
     "${run[@]}" python scripts/tw_profile_verify.py "$PHARMACY_VERIFY_LABEL_DIR"
+fi
+
+if [[ "$verify_tw_tasks" == true && -n "${PHARMACY_VERIFY_TFDA_DIR:-}" ]]; then
+    "${run[@]}" python scripts/evaluation_sources.py "$PHARMACY_VERIFY_TFDA_DIR"
 fi
 
 # Optional local package preparation after the selected staged tests.

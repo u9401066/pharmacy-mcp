@@ -8,6 +8,9 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Added 35 Taiwan evaluation candidates and TFDA source locator checks. No
+  model performance was measured.
+
 - Added an immutable ten-ingredient addendum and US/EU source fingerprints.
   The fixed cohort moved from 237 to 276 complete mappings. An expanded
   372-permit cohort retains 15 gaps.

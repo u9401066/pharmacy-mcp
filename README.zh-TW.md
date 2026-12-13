@@ -16,6 +16,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [台灣 TW Core 與院區部署](docs/fhir.md)說明如何由 FHIR 藥品代碼查藥證、健保和成分，以及多 Agent 共用服務的容量與授權界線。已用合成資料實測本機 HTTP，院區正式授權和吞吐量仍待驗收。
 
+[第一期評測候選](evals/README.md)已建立 35 題，涵蓋商品辨識、成分和產品異動。原始列可重播，尚未獨立審閱或執行 Agent 對照。
+
 [九題公開校準案例](evals/README.md)涵蓋複方漏項、批號回收與研究終點等問題，供開發者核對評分規則。
 
 [English](README.md) · [說明網站](https://u9401066.github.io/pharmacy-mcp/) · [架構](ARCHITECTURE.md) · [連接器指南](docs/connectors.md)

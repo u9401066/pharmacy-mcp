@@ -24,6 +24,8 @@ stopping and cost. See the [maintenance roadmap](ROADMAP.md).
 
 [Taiwan FHIR integration](docs/fhir.md) covers TW Core medication codes, host-scoped patient searches and shared query limits. The integration tests use real HTTP on loopback with synthetic records. Hospital authorization and capacity remain unverified.
 
+[Phase 1](evals/README.md) has 35 Taiwan task candidates with source row locators. Independent review and controlled agent runs are pending.
+
 [Nine public calibration examples](evals/README.md) illustrate failure modes such as missing ingredients, batch recalls and mismatched endpoints. They are excluded from the planned evaluation.
 
 [繁體中文](README.zh-TW.md) · [Documentation](https://u9401066.github.io/pharmacy-mcp/) · [Architecture](ARCHITECTURE.md) · [Connector guide](docs/connectors.md)
