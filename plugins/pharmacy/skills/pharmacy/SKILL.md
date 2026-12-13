@@ -3,7 +3,12 @@ name: pharmacy
 description: Resolve Taiwan drug permits, ingredients and product history, inspect NHI listings and explain drug interaction evidence. Use for traceable medication facts, including recalls, supply notices and cancellations.
 ---
 
-Use the pharmacy MCP server. Call list_knowledge_sources first if readiness is
+A general concept may need no lookup. Use Pharmacy for exact product identity,
+dated events, multi-drug comparisons or claims that need source verification.
+Tie each finding to its source and endpoint. If evidence is missing, state what
+remains unknown and what would resolve it.
+
+When using the server, call list_knowledge_sources first if readiness is
 unknown. Use query_pharmacy with explicit sources and minimal public identifiers.
 Do not send patient records, credentials or hospital context. Never install or
 refresh datasets from a query. For missing software or snapshots, report the gap.

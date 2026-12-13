@@ -2,6 +2,17 @@
 
 這個 plugin 讓 Agent 宿主載入共用 Skill、MCP 啟動設定和操作範例。後端沿用 Python MCP SDK、`query_pharmacy` 與 [QueryResponse v1](architecture/response-contract.md)。`tw-graph`、`tw-nhi`、`ddi-evidence` 是伺服器內部的資料來源。每個來源都可獨立查詢。
 
+## 何時需要工具
+
+| Agent 收到的問題 | 最少需要的查證 |
+|---|---|
+| 什麼是前驅藥？ | 一般概念可直接回答。若要求引用或指定產品，再查來源 |
+| 這個台灣商品有哪些成分？ | 先以 `tw-graph` 消歧，再以精確藥證查 `tw-profile`。未解的複方不可用已知成分代表整張處方 |
+| 兩藥併用對某個終點有何影響？ | 用 `ddi-evidence` 分開角色、配對主張和研究條件。缺直接研究時，將公開識別碼交給 PubMed Search MCP 查證 |
+| 某藥今天還有供應嗎？ | 查事件日期、批號及主管機關。藥證與健保紀錄不能單獨證明庫存 |
+
+保留來源版本與限制，說明哪項觀察支持哪個結論。沒有可比研究時列出仍須確認的條件。工具回傳成功與答案品質分開驗收，詳見 [Agent 效益評測](agent-evaluation.md)。
+
 ## 安裝與交接
 
 在信任的 repo 根目錄執行。Python 至少 3.11。先讓宿主的 PATH 找到 `pharmacy-mcp` 與 `pharmacy-query`，以下為獨立工具安裝方式。開發環境也可用 `uv sync --locked --extra dev` 並把專案的 `.venv/bin` 加入宿主 PATH。

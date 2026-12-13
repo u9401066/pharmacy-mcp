@@ -1,13 +1,12 @@
-# 一個入口，查完整的藥品知識
+# 讓 Agent 查證藥品身分、作用機制與研究差異
 
 ![Pharmacy MCP 以單一受控查詢路由至 FHIR、公共 API 與組織知識](assets/pharmacy-mcp-hero.svg)
 
 <div class="pharmacy-hero" markdown>
 
-Pharmacy MCP 是一個 **MCP server + agent harness**。它把公共藥品 API、台灣
-TFDA/NHI、醫院 FHIR/庫存、設定式 SOAP/WCF、SQLite、向量搜尋、文件與固定 Web 資料整合成
-`query_pharmacy` 單一入口，另提供可信任 PK/DDI 模擬，並以可驗證的
-`QueryResponse` 回傳。
+從一張台灣藥證出發，核對完整成分、連結交互作用機制，並分辨研究量測的是藥物濃度、替代終點或臨床事件。Agent 可以透過 Plugin 使用 `query_pharmacy`，保留來源、日期與尚未解決的差異。
+
+一般概念可直接解釋。需要核對產品或研究時，先讀[查詢與停止規則](agent-plugin.md)。[Agent 效益評測](agent-evaluation.md)說明如何驗證工具是否改善回答，目前未有對照結果。
 
 [5 分鐘開始使用](agent-harness.md){ .md-button .md-button--primary }
 [查看資料來源](data-sources.md){ .md-button }
@@ -36,8 +35,8 @@ TFDA/NHI、醫院 FHIR/庫存、設定式 SOAP/WCF、SQLite、向量搜尋、文
 
     ---
 
-    官方 NHI 月資料建立版本化 SQLite 索引，和 TFDA、給付規則在同一查詢內
-    合併，支援健保碼、藥價、ATC 與有效日期。
+    以版本化 NHI 索引核對健保碼、藥價和有效日期。TFDA 藥證另查，
+    未確認產品映射前分開呈現。
 
 -   :material-hospital-building:{ .lg .middle } **院內預設接軌**
 

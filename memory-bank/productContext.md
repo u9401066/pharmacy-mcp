@@ -1,75 +1,12 @@
-# Product Context
+# Agent 的使用情境
 
-## 📋 專案概述
+更新於 2026-12-13。Agent 先判斷需要查證的事實，再選擇最少的來源。一般藥理概念可以直接解釋。指定產品、日期、文獻、跨藥比較或爭議結論時，應說明資料能支持的範圍。
 
-**專案名稱**：藥品資訊 MCP Server (Pharmacy MCP)
+| 工作 | 查證方法 | 停止條件 |
+|---|---|---|
+| 台灣商品辨識 | tw-graph 找藥證，再用 tw-profile 核對每一成分與作用實體 | 商品歧義、複方不完整、劑型不符時請求缺少的識別資料 |
+| 交互作用與比較 | ddi-evidence 核對路徑、配對、研究條件及未解差異 | 只有機制線索或終點不同時保留限制，不推斷可互換 |
+| 研究追溯 | 由 PubMed Search MCP 找文獻，保留 PMID、對照、終點與核對層級 | 未取得全文時標明摘要範圍，矛盾結果並列 |
+| 異動與給付 | 以產品、批號及日期查事件，另核對 NHI 的生效區間 | 回收、短缺、撤銷與給付各自成立，不能推定現有庫存 |
 
-**一句話描述**：透過 Model Context Protocol 提供完整藥品查詢、資訊取得、劑量計算、交互作用檢查的 AI 工具。
-
-**目標用戶**：
-- 醫療專業人員
-- 藥師
-- 開發 AI 醫療應用的工程師
-
-## 🏗️ 架構
-
-```
-MCP Server
-├── Presentation (MCP Tools)
-├── Application (Services)
-├── Domain (Entities, Value Objects)
-└── Infrastructure (API Clients, Cache)
-```
-
-### 分層架構 (DDD)
-
-```
-Presentation → Application → Domain ← Infrastructure
-```
-
-## ✨ 核心功能
-
-- 🔍 藥品查詢 (RxNorm)
-- 📋 藥品資訊 (FDA, DailyMed)
-- 🧮 劑量計算
-- ⚠️ 交互作用檢查
-- 🍎 食品藥品衝突
-- 🇹🇼 台灣健保整合 (TFDA, NHI)
-
-## 🇹🇼 台灣本土化功能
-
-| 功能 | 說明 |
-|------|------|
-| TFDA 藥品查詢 | 台灣藥品許可證資料 |
-| 健保給付查詢 | 給付狀態、事前審查 |
-| 健保藥價查詢 | 健保支付價格 |
-| 藥名中英對照 | 120+ 常用藥品翻譯 |
-| 給付規則資料庫 | 60+ 藥品給付規定 |
-
-## 🔧 技術棧
-
-| 類別 | 技術 |
-|------|------|
-| 語言 | Python 3.11+ |
-| 套件管理 | uv |
-| MCP SDK | mcp |
-| HTTP | httpx (async) |
-| 驗證 | Pydantic v2 |
-| 快取 | diskcache |
-| Linting | Ruff, MyPy, Bandit |
-| 測試 | pytest |
-
-## 📦 依賴
-
-### 核心依賴
-- mcp >= 1.0.0
-- httpx >= 0.27.0
-- pydantic >= 2.5.0
-- diskcache >= 5.6.0
-
-### 開發依賴
-- pytest, pytest-cov, pytest-asyncio
-- ruff, mypy, bandit
-
----
-*Last updated: 2025-12-22*
+Plugin 將上述流程交給宿主。MCP SDK、CLI 和 Python 共用服務及 QueryResponse。安裝與移轉見 [Plugin 指南](../docs/agent-plugin.md)，架構見 [ARCHITECTURE](../ARCHITECTURE.md)。歷史版本數字見 [進度](progress.md)。

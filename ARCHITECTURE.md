@@ -2,9 +2,14 @@
 
 ## System boundary
 
-Pharmacy MCP is a read-mostly pharmaceutical knowledge gateway with one
-versioned agent-facing response. MCP, Python, and CLI are transports over the
-same application service; they are not independent implementations.
+The agent plugin selects evidence sources and explains when to stop. MCP,
+Python and CLI share one application service and versioned response. The host
+interprets the evidence. Persisted assets include product mappings, mechanism
+edges, original study links, conflicting observations and dated product events.
+
+The [evaluation protocol](docs/agent-evaluation.md) separates correctness of
+the service response from the quality and cost of the agent's final answer.
+Evaluation keys and reference answers stay outside the runtime providers.
 
 ```text
 MCP client             Python agent              shell/job

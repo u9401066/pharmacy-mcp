@@ -8,6 +8,10 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Documented when an agent should verify evidence or answer directly. Defined
+  a four-arm evaluation plan for 100 tasks and separated engineering checks
+  from measured answer quality. No comparative results are available yet.
+
 - Added explicit tw-profile queries for Taiwan permits, conservative ingredient comparisons, local route candidates, and source-linked pharmacology references.
 - Rechecked eight original endpoint gaps and six unresolved signals, added five P0 pairs and seven studies, and added fixed-cohort audit differences.
 - Added TFDA 39 document links, opt-in tw-facts queries, candidate schema, local HTML locator checks, and distinct-permit coverage reports. Build tw-graph/2 for these features.

@@ -1,4 +1,4 @@
-# Pharmacy MCP 藥品知識閘道
+# Pharmacy MCP · 給 AI Agent 的藥品證據工具
 
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/Model_Context_Protocol-server-00695C.svg)](https://modelcontextprotocol.io/)
@@ -8,9 +8,11 @@
 
 ![Pharmacy MCP 以單一受控查詢路由至 FHIR、公共 API 與組織知識](docs/assets/pharmacy-mcp-hero.svg)
 
-Pharmacy MCP 是為 Agent 設計的現代化、read-mostly 藥品知識閘道。它以一份可追溯
-契約整合公共藥品 API、台灣 TFDA/NHI、醫院 FHIR 與庫存、設定式 SOAP/WCF、
-院內文件、唯讀 SQL、向量搜尋、固定 Web 資源，以及可信任 PK/DDI 模擬。
+Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用機制追到原始研究，判斷哪些問題有證據、哪些仍有爭議。Plugin 使用 MCP SDK，與 CLI、Python 共用查詢及證據規則。
+
+**什麼時候值得查？** 一般藥理概念可以直接解釋。涉及特定藥證、指定日期的異動、多藥比對或研究衝突時，應查證來源。成分對照不完整或研究終點不符時，清楚說明還缺什麼。
+
+**實際改善多少？** 目前尚未驗證。[Agent 效益評測](docs/agent-evaluation.md)規劃用相同問題比較工具可用前後的正確率、遺漏、引用、停止判斷與成本，作為[長期維護](ROADMAP.md)的選題依據。
 
 [English](README.md) · [說明網站](https://u9401066.github.io/pharmacy-mcp/) · [架構](ARCHITECTURE.md) · [連接器指南](docs/connectors.md)
 

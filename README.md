@@ -1,4 +1,4 @@
-# Pharmacy MCP Gateway
+# Pharmacy MCP · Drug evidence for AI agents
 
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg)](https://www.python.org/)
 [![MCP](https://img.shields.io/badge/Model_Context_Protocol-server-00695C.svg)](https://modelcontextprotocol.io/)
@@ -8,10 +8,19 @@
 
 ![Pharmacy MCP Gateway routes one bounded query to FHIR, public APIs, and organization knowledge](docs/assets/pharmacy-mcp-hero.svg)
 
-Pharmacy MCP is a modern, read-mostly pharmaceutical knowledge gateway for
-agents. One traceable contract connects public drug APIs, Taiwan TFDA/NHI,
-hospital FHIR and inventory, configured SOAP/WCF, local documents, read-only
-SQL, vector search, fixed web resources, and trusted PK/DDI simulations.
+Pharmacy helps agents trace a Taiwan product to its ingredients, investigate
+interaction mechanisms and check what the underlying studies actually measured.
+The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
+
+**When to use it.** A general pharmacology explanation can stand on its own.
+Use Pharmacy when the answer depends on an exact permit, a dated product event,
+a comparison across drugs or conflicting studies. Preserve uncertainty when
+a mapping or endpoint is missing.
+
+**Does the plugin improve answers?** This is still unverified. Our
+[Agent evaluation plan](docs/agent-evaluation.md) compares the same tasks with
+and without Pharmacy, tracking accuracy, omissions, citation support, safe
+stopping and cost. See the [maintenance roadmap](ROADMAP.md).
 
 [繁體中文](README.zh-TW.md) · [Documentation](https://u9401066.github.io/pharmacy-mcp/) · [Architecture](ARCHITECTURE.md) · [Connector guide](docs/connectors.md)
 

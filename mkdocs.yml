@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=https://squidfunk.github.io/mkdocs-material/schema.json
-site_name: Pharmacy MCP Gateway
+site_name: Pharmacy MCP · Drug evidence for AI agents
 site_description: MCP + agent harness for traceable, multi-source pharmaceutical knowledge
 site_url: https://u9401066.github.io/pharmacy-mcp/
 repo_url: https://github.com/u9401066/pharmacy-mcp
@@ -39,6 +39,7 @@ theme:
 
 nav:
   - 首頁: index.md
+  - Agent 效益評測: agent-evaluation.md
   - 發布準備: release-alpha2.md
   - Agent 單一入口:
       - 交互作用機制圖譜: architecture/ddi-evidence.md
