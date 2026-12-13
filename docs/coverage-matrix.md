@@ -20,11 +20,12 @@ are cataloged honestly and are never scraped.
 | Clinical studies | ClinicalTrials.gov API v2 | `clinical_trial`, `indication` | intervention-specific query contract + live probe |
 | Targets and experimental bioactivity | ChEMBL REST | `target`, `bioactivity` | molecule/mechanism/activity contracts + live probe |
 | Drug–disease evidence | Open Targets GraphQL | `target`, `indication` | schema-checked search/detail contract + live probe |
+| Taiwan pharmacology | tw-profile | explicit source, tw-graph/2 | test_tw_profile.py and eight public permit examples, clinical review pending |
 | Taiwan structured observations | tw-facts | explicit source, `label`, `indication`, `interaction` | offline contract, provenance and pagination cases in test_tw_graph.py. Unreviewed, returns partial |
 | Taiwan product and reimbursement | TFDA permits + NHI monthly drug items/rules | `identity`, `label`, `reimbursement` | separate providers, atomic SQLite index, source probes |
 | Hospital formulary and inventory | FHIR R4/R5 + local formulary | `formulary`, `inventory` | resource fallback and patient-context tests |
 | Organization knowledge | files, SQLite, vector gateway, fixed web pages | `document`, `literature`, `formulary`, `inventory` | allowlist/read-only/size and transport tests |
-| Interaction mechanisms | ddi-evidence | pair, pathway, PMID | directional paths, evidence types and footnotes in test_ddi.py |
+| Interaction mechanisms | ddi-evidence | pair, pathway, PMID, signal, compare | directional paths, evidence types and footnotes in test_ddi.py |
 | Deterministic PK/DDI calculation | trusted formula catalog | dedicated MCP simulation tools | fixtures, provenance, numeric fail-closed tests |
 
 ## Input and output coverage

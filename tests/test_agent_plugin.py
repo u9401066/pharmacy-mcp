@@ -1,12 +1,15 @@
 """Host manifests, plugin discovery and actual MCP SDK stdio calls."""
 
 import json
+import runpy
+import tomllib
 from pathlib import Path
 
 import pytest
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+from pharmacy_mcp import __version__
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.domain.models.provider import QueryCapability
 from pharmacy_mcp.domain.models.response import QueryResponse
@@ -27,6 +30,13 @@ def test_manifests_and_contract():
     for host in ("codex", "claude"):
         manifest = json.loads((PLUGIN / f".{host}-plugin/plugin.json").read_text())
         assert manifest["name"] == item["name"]
+        assert (
+            __version__
+            == tomllib.loads((ROOT / "pyproject.toml").read_text())["project"][
+                "version"
+            ]
+        )
+        assert manifest["version"] == __version__.replace("a", "-alpha.")
         assert (PLUGIN / manifest["skills"] / "pharmacy/SKILL.md").is_file()
         assert (PLUGIN / manifest["mcpServers"]).is_file()
     contract = json.loads((ROOT / "agent-contract.json").read_text())
@@ -104,3 +114,26 @@ async def test_ddi_direction_and_unknown():
         "clopidogrel", sources=["ddi-evidence"], context={"partner": "unknown"}
     )
     assert result.data["provider_results"]["ddi-evidence"]["resolution"] == "unknown"
+
+
+def test_release_assets_exclude_local_evidence():
+    check = runpy.run_path(str(ROOT / "scripts/audit_release_artifacts.py"))[
+        "_forbidden_name_errors"
+    ]
+    assert (
+        len(
+            check(
+                "sdist",
+                [
+                    "root/.cache/x",
+                    "root/.env",
+                    "root/local.db",
+                    "root/raw.PDF",
+                    "root/facts.jsonl",
+                    "root/data/ddi.json",
+                ],
+                strip_root=True,
+            )
+        )
+        == 5
+    )

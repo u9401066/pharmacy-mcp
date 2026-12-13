@@ -8,10 +8,8 @@ Updated: 2026-12-13
 
 | 主線 | 已達基線 | 下一輪驗收 |
 |---|---|---|
-| A · Repo 醫藥能力擴充 | 可查交互作用機制、終點、相同角色、相反調節、同研究 AUC 和三種未解差異 | 由台灣藥證追到成分、作用標的與藥效，再詢問同類或相異藥。至少涵蓋單方、複方、前驅藥及不明映射各一個可重播案例。每個回答可回到來源，缺資料就停在已知層次 |
-| B · 內部資料完整性 | DDI 107 組中 99 組連到研究，8 組缺原研究，6 組未解差異。台灣 r2 未註銷檔 22,281 張中 18,981 張有仿單連結，僅 1 張有仿單結構化候選 | 逐一回查 8 組的原始報告及 6 組差異，按同終點、其他條件、未取得或不適用紀錄。台灣先用 A 的案例檢查成分對照、仿單版本和來源。逐批列出新增、仍缺、衝突及來源異動，零筆無來源新增 |
-
-A 的後續題目依序涵蓋作用標的與藥效、適應症和途徑限制、腎肝功能、特殊族群與產品異動。比較結果列出相同處、差異與尚無法比較的項目。ATC 分類、化學結構或共用代謝路徑皆不能獨立確立可替代性。
+| A · Repo 醫藥能力擴充 | [八組藥證重播](docs/architecture/audits/tw-profile-cases-20261213.json) 涵蓋成分、標的、前驅藥、複方、劑型及途徑、適應症、腎肝功能、兒童標示、產品異動和未知映射 | 擴充未涵蓋的複方與特殊族群，維持來源條件與停止規則 |
+| B · 內部資料完整性 | 112 組中 105 組有研究。8 個終點及 6 組差異已再查，仍待釐清。台灣 22,281 張未註銷藥證中 11 張有仿單候選 | 先查原始審查報告，逐批處理 39 張不完整映射。分開報告可追溯性與內容覆核 |
 
 B 的分母按藥證、成分、藥物配對、終點及文獻分列。連結、擷取、覆核各自計數。新增候選不抵銷原有缺口。資料更新以版本、雜湊及來源差異為準，保留舊觀測。缺乏足夠依據時記錄原因及下一個取證方向，無須強制消除衝突。
 
@@ -23,7 +21,7 @@ B 的分母按藥證、成分、藥物配對、終點及文獻分列。連結、
 - [x] [DDI mechanism graph](docs/architecture/ddi-evidence.md) with source-linked reports, pathway roles and PMID lookup
 - [x] Trace the 70 initial evidence gaps and expose comparison and uncertainty queries
 - [ ] Prioritize direct study links for unresolved mechanisms, high-risk combinations and conflicting endpoints
-- [ ] Map verified Taiwan product ingredients to mechanistic evidence without collapsing combinations or metabolites
+- [x] Map an initial seven ingredients and stop on incomplete product composition
 
 - [x] Local Codex and Claude manifests, skill, SDK stdio and host handoff contract
 - [x] TFDA snapshot graph, appearance links, event export, difference and DOT

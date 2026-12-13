@@ -5,7 +5,7 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
 - Added explicit tw-profile queries for Taiwan permits, conservative ingredient comparisons, local route candidates, and source-linked pharmacology references.
@@ -20,6 +20,9 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Read tw-nhi and tw-tfda separately. Rebuild the NHI SQLite v3 snapshot. Automatic NHI downloads now default to off. Exact prices no longer use example data.
 - Moved the GitHub workflows to inactive storage and adopted staged local pre-commit checks.
 
+## [1.0.0a1] · Previous baseline
+
+### Added
 - Added the `QueryResponse` v1.0 envelope to every FastMCP tool, with
   deterministic JSON, compact JSON, and Markdown renderings.
 - Added `query_pharmacy`, `list_knowledge_sources`, `get_nhi_data_status`, the

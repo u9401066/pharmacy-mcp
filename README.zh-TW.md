@@ -16,6 +16,8 @@ PK/DDI 模擬整合成一個可追溯的藥品查詢入口。
 
 [安裝 Codex／Claude Code Plugin、建立藥品圖譜與追蹤公告](docs/agent-plugin.md)
 
+[1.0.0a2 發布準備](docs/release-alpha2.md)提供移轉步驟、離線案例、資料授權範圍和回滾方式。
+
 [台灣藥證藥理查詢](docs/agent-plugin.md#tw-profile)以 `tw-profile` 精確比對成分碼與名稱，可比較標的、前驅藥、併用研究與異動。需本機 tw-graph/2 快照。美國仿單參考資料有版本及地區限制。
 
 [交互作用機制圖譜](docs/architecture/ddi-evidence.md)支援配對、機制、PMID、未解差異與藥物比較。418 條角色關係、112 組配對，其中 105 組連到原始研究。原先 8 個待補終點與 6 組未解差異均已再查，仍需追蹤。藥理比較限研究用途，尚未獨立覆核。見[兩條長期主線](ROADMAP.md)。

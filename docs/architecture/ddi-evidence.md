@@ -55,7 +55,7 @@
 
 ## 原始研究追溯與衝突
 
-[20261213-p0](../../src/pharmacy_mcp/data/ddi_batches/20261213-p0.json) 收錄 151 筆相關檢索紀錄、79 篇新論文與 113 筆研究觀察。PubMed Search MCP 0.12.0 先以成分標題與摘要欄位搜尋，再用別名、作者、機制、研究設計及類別補查。每筆保留查詢式、日期、上限、命中 PMID、總數與警告。上限以外的結果未窮盡。Europe PMC 補查有逾時，未將失敗視為陰性結果。以 PubMed 摘要及另取的 [PMC8761715 表 1 至 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC8761715/) 和 [PMC8851583 表 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC8851583/) 核對。保留 SHA-256、PMID、可得的 DOI 及表格定位，不隨套件散布摘要和全文。
+[20261213-p0](https://github.com/u9401066/pharmacy-mcp/blob/089fabb672beaf8495249188f70757649e5b87aa/src/pharmacy_mcp/data/ddi_batches/20261213-p0.json) 收錄 151 筆相關檢索紀錄、79 篇新論文與 113 筆研究觀察。PubMed Search MCP 0.12.0 先以成分標題與摘要欄位搜尋，再用別名、作者、機制、研究設計及類別補查。每筆保留查詢式、日期、上限、命中 PMID、總數與警告。上限以外的結果未窮盡。Europe PMC 補查有逾時，未將失敗視為陰性結果。以 PubMed 摘要及另取的 [PMC8761715 表 1 至 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC8761715/) 和 [PMC8851583 表 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC8851583/) 核對。保留 SHA-256、PMID、可得的 DOI 及表格定位，不隨套件散布摘要和全文。
 
 | 原 70 組的查核結果 | 組數 |
 |---|---:|
@@ -63,7 +63,7 @@
 | 有關聯研究，但僅有其他條件、個案、關聯、機制或其他結果 | 23 |
 | 原研究尚未核實 | 8 |
 
-[後續批次](../../src/pharmacy_mcp/data/ddi_batches/20261213-study.json) 另補基線已有文獻的 ketoconazole 與 apixaban，分列同向但前處理時間不同的兩次試驗。
+[後續批次](https://github.com/u9401066/pharmacy-mcp/blob/089fabb672beaf8495249188f70757649e5b87aa/src/pharmacy_mcp/data/ddi_batches/20261213-study.json) 另補基線已有文獻的 ketoconazole 與 apixaban，分列同向但前處理時間不同的兩次試驗。
 
 另有 32 組新配對，由研究觀察建檔，其中 3 組未見顯著改變。不可據此斷言等效或無風險。原 70 組固定追蹤，後續擴充不改寫這個分母。
 
@@ -96,7 +96,7 @@
 `system=compare` 可省略 `partner` 尋找研究候選，指定時只比較這兩個成分。省略 `axis` 時列出兩種依據。`comparisons` 每列保留兩端，按研究優先與名稱排列。同一成分可有多個比較條件。命中回傳 `partial` 和 `comparison_only`，無命中為未知。
 
 - `role` 比對精確路徑。相同角色為 `same_role`，同路徑抑制與誘導為 `opposite_modulation`。兩端的強度、作用實體和註腳分列。midazolam 和 triazolam 都是 CYP3A 敏感受質，單憑這點不能判定彼此有交互作用。
-- `study` 限 [明列的試驗組別](../../src/pharmacy_mcp/data/ddi_comparisons.json)，依相同併用藥與試驗條件並列 AUC。首批 3 篇研究，24 個不分順序的比較情境。以 [PMID 34273071](https://pubmed.ncbi.nlm.nih.gov/34273071/) 為例，健康受試者在短期 fluconazole 與微劑量試驗中，rivaroxaban 的 AUC 比值 1.27，apixaban 未見顯著變化。各自與對照比較的顯著性，無法證明兩藥間具統計差異，也不能推算常規劑量的出血風險。
+- `study` 限 [明列的試驗組別](https://github.com/u9401066/pharmacy-mcp/blob/089fabb672beaf8495249188f70757649e5b87aa/src/pharmacy_mcp/data/ddi_comparisons.json)，依相同併用藥與試驗條件並列 AUC。首批 3 篇研究，24 個不分順序的比較情境。以 [PMID 34273071](https://pubmed.ncbi.nlm.nih.gov/34273071/) 為例，健康受試者在短期 fluconazole 與微劑量試驗中，rivaroxaban 的 AUC 比值 1.27，apixaban 未見顯著變化。各自與對照比較的顯著性，無法證明兩藥間具統計差異，也不能推算常規劑量的出血風險。
 - 未支援療效排序、化學相似度或替代處方。後續須分辨成分、作用標的、作用方式、適應症、劑型、給藥途徑及病人條件。ATC 可供尋找候選。
 
 ## 本機增量建檔
@@ -123,7 +123,7 @@ git hook run pre-commit
 
 ### 第二輪固定分母稽核
 
-[20261213-update](../../src/pharmacy_mcp/data/ddi_batches/20261213-update.json) 再查全部 8 個原始缺口與 6 組未解差異。14 個查詢各取前 40 篇以內，截斷與零命中均不能排除其他文獻。新增 7 篇研究、5 組配對，共 112 組、123 則主張、91 篇研究。原 107 組的研究連結由 99 變成 100。加上新增配對後共 105 組。仍無研究連結的 7 組與已有研究但缺出血終點的 apixaban × heparin 分列。[更新差異](audits/ddi-20261213-update.json) 保存逐項原因及下一步。
+[20261213-update](https://github.com/u9401066/pharmacy-mcp/blob/089fabb672beaf8495249188f70757649e5b87aa/src/pharmacy_mcp/data/ddi_batches/20261213-update.json) 再查全部 8 個原始缺口與 6 組未解差異。14 個查詢各取前 40 篇以內，截斷與零命中均不能排除其他文獻。新增 7 篇研究、5 組配對，共 112 組、123 則主張、91 篇研究。原 107 組的研究連結由 99 變成 100。加上新增配對後共 105 組。仍無研究連結的 7 組與已有研究但缺出血終點的 apixaban × heparin 分列。[更新差異](audits/ddi-20261213-update.json) 保存逐項原因及下一步。
 
 [PMID 38803134](https://pubmed.ncbi.nlm.nih.gov/38803134/) 觀察抗 Xa 檢驗干擾，不推定併用出血風險。另有 [PMID 20724802](https://pubmed.ncbi.nlm.nih.gov/20724802/) 的細胞實驗可區分大環內酯對 digoxin 原藥及代謝物的作用。這也不足以解釋不同給藥途徑的人體差異。回查時同時讀取 trace 的 follow_up、各篇 relation 與 signals。
 

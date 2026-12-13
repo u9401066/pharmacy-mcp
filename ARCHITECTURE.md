@@ -23,6 +23,10 @@ MCP client             Python agent              shell/job
                     QueryResponse v1.0
 ```
 
+## Evidence composition
+
+The opt-in `tw-profile` provider reads permit edges and local label candidates from one read-only snapshot. The domain maps complete ingredient sets by TFDA code and name. The application joins them to versioned US label references and optional P0 studies. It preserves each jurisdiction, the original entity and unresolved findings. Only the request's exact permit and optional comparison permit are used. No remote calls are made. See [source and stopping rules](docs/agent-plugin.md#tw-profile).
+
 ## Layers
 
 - `domain/` defines the provider port, capabilities, response contract, drug

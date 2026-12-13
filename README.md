@@ -23,6 +23,8 @@ search, files, fixed web documents, and a trusted PK/DDI simulation catalog.
 
 [Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261213-r4.json) separates links from extracted records.
 
+[1.0.0a2 release preparation](docs/release-alpha2.md) · Local wheel and source build, data boundaries and migration steps.
+
 ## Why this gateway
 
 - **One agent entry point:** `query_pharmacy` routes by capability or explicit

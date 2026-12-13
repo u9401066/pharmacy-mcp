@@ -19,6 +19,10 @@ FORBIDDEN_PARTS = {
     ".venv",
     "__pycache__",
     "dist",
+    ".env",
+    ".env.local",
+    "daily_update.zip",
+    "fetch_data_wcf.zip",
     "htmlcov",
 }
 
@@ -39,6 +43,10 @@ FORBIDDEN_PREFIXES = (
 REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/formulas/trusted_pk_ddi.json",
     "pharmacy_mcp/data/formulary.json",
+    "pharmacy_mcp/data/tw_profiles.json",
+    "pharmacy_mcp/data/ddi_evidence.json",
+    "pharmacy_mcp/data/ddi_roles.json",
+    "pharmacy_mcp/data/ddi_comparisons.json",
     "pharmacy_mcp/data/renal_adjustments.json",
 )
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -92,7 +100,14 @@ def main() -> int:
             metadata = _read_wheel_metadata(archive, names)
         errors.extend(_forbidden_name_errors(wheel.name, names, strip_root=False))
         errors.extend(_metadata_errors(wheel.name, metadata, expected_version))
-        for suffix in REQUIRED_WHEEL_SUFFIXES:
+        batch_dir = PROJECT_ROOT / "src/pharmacy_mcp/data/ddi_batches"
+        batches = [
+            p.relative_to(PROJECT_ROOT / "src").as_posix()
+            for p in batch_dir.glob("*.json")
+        ]
+        if not batches:
+            errors.append("Missing DDI evidence batches")
+        for suffix in (*REQUIRED_WHEEL_SUFFIXES, *batches):
             if not any(name.endswith(suffix) for name in names):
                 errors.append(f"wheel missing required package data: {suffix}")
 
@@ -171,7 +186,9 @@ def _forbidden_name_errors(
         if strip_root and "/" in normalized:
             normalized = normalized.split("/", 1)[1]
         parts = set(normalized.split("/"))
-        if parts & FORBIDDEN_PARTS:
+        if parts & FORBIDDEN_PARTS or normalized.lower().endswith(
+            (".db", ".sqlite", ".sqlite3", ".pdf", ".jsonl")
+        ):
             errors.append(f"{artifact_name} contains forbidden path: {name}")
             continue
         if normalized.startswith(FORBIDDEN_PREFIXES):

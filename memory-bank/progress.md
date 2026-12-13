@@ -1,4 +1,8 @@
-# Progress (Updated: 2026-07-20)
+# Progress (Updated: 2026-12-13)
+
+## 1.0.0a2 發布候選
+
+兩條主線的本輪成果已實作。tw-profile 有 8 組可重播案例，DDI 的 14 個未解問題皆記錄回查結果和下一步。參見 docs/release-alpha2.md。未公開上架。
 
 ## Done
 

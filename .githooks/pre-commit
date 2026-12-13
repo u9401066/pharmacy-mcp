@@ -47,3 +47,21 @@ if (( ${#tests[@]} )); then
     printf 'Selected %s\n' "${selected[@]}"
     "${run[@]}" pytest -q --tb=short -o addopts= "${selected[@]}"
 fi
+
+# Optional local package preparation after the selected staged tests.
+if [[ "${1:-}" == "--release" ]]; then
+    if ! git diff --cached --name-only --diff-filter=ACMR | grep -E '^(pyproject.toml|scripts/audit_release_artifacts.py|src/pharmacy_mcp/__init__.py)$' >/dev/null; then
+        echo "Stage release metadata first"
+        exit 1
+    fi
+    git diff --quiet || { echo "Separate unstaged changes before packaging"; exit 1; }
+    mkdir -p .cache
+    out="$(mktemp -d "$PWD/.cache/release.XXXXXXXX")"
+    echo "Local release output $out"
+    # Only tracked, staged inputs can enter the archives.
+    mkdir "$out/source"
+    git checkout-index --all --prefix="$out/source/"
+    (cd "$out/source" && uv build --out-dir "$out")
+    "${run[@]}" python scripts/audit_release_artifacts.py "$out"
+    uv run --locked --extra docs mkdocs build -f "$out/source/mkdocs.yml" -d "$out/site"
+fi

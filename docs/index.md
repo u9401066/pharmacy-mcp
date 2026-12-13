@@ -12,6 +12,8 @@ TFDA/NHI、醫院 FHIR/庫存、SQLite、向量搜尋、文件與固定 Web 資�
 
 </div>
 
+[台灣藥證藥理比較](agent-plugin.md#tw-profile) · [研究追溯與未解差異](architecture/ddi-evidence.md) · [1.0.0a2 發布準備](release-alpha2.md)
+
 <div class="grid cards" markdown>
 
 -   :material-shield-check:{ .lg .middle } **穩定的 Agent 輸出**
