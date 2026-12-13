@@ -1,0 +1,675 @@
+{
+  "snapshot": "dd606cd18110b6fdc92aac6af2af7a4a7062cecb5c60949a63b28c309af835d4",
+  "indexed_at": "2026-12-13T15:44:51.423475+00:00",
+  "source": {
+    "id": 43,
+    "url": "https://data.gov.tw/dataset/9121",
+    "sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+    "rows": 126071,
+    "unmatched_at_import": 0,
+    "empty_marker": false
+  },
+  "cohort_codes": [
+    "2012600210",
+    "2012600220",
+    "2012600222",
+    "2012600230",
+    "2404100900",
+    "2406002900",
+    "2406003210",
+    "6820400700",
+    "6820400710",
+    "9200088200",
+    "9200088510",
+    "9200088530",
+    "9200094000",
+    "A10BH01042",
+    "A10BH01061"
+  ],
+  "listed": 22281,
+  "permits": 276,
+  "cohort_sha256": "e32cd0e65464b6a0bd56a0f32fe6bbd59666c9408471e1a4b86a46734069dfb1",
+  "mapping": {
+    "mapped": 237,
+    "incomplete": 39
+  },
+  "unresolved_rows_by_code": {
+    "6820600720": 2,
+    "6820400910": 5,
+    "6820601100": 2,
+    "9200095600": 7,
+    "6820601200": 8,
+    "2808691110": 1,
+    "6820601900": 4,
+    "6820602000": 2,
+    "6820602100": 2,
+    "6820401000": 6
+  },
+  "gaps": [
+    {
+      "permit": "衛署藥製字第046732號",
+      "rows": [
+        51174,
+        51175
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 51174,
+          "code": "6820600720",
+          "name": "GLYBURIDE MICRONIZED (EQ TO GLIBENCLAMIDE MICRONIZED)",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛署藥製字第046733號",
+      "rows": [
+        51176,
+        51177
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 51177,
+          "code": "6820600720",
+          "name": "GLYBURIDE MICRONIZED (EQ TO GLIBENCLAMIDE MICRONIZED)",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛署藥製字第057799號",
+      "rows": [
+        43387,
+        43388
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 43387,
+          "code": "6820400910",
+          "name": "PIOGLITAZONE HYDROCHLORIDE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛署藥製字第057860號",
+      "rows": [
+        43439,
+        43440
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 43440,
+          "code": "6820601100",
+          "name": "REPAGLINIDE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛署藥製字第057861號",
+      "rows": [
+        43441,
+        43442
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 43442,
+          "code": "6820601100",
+          "name": "REPAGLINIDE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛署藥輸字第024250號",
+      "rows": [
+        37973,
+        37974
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 37973,
+          "code": "9200095600",
+          "name": "EZETIMIBE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛署藥輸字第024876號",
+      "rows": [
+        126048,
+        126049
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 126048,
+          "code": "6820601200",
+          "name": "GLIMEPIRIDE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛署藥輸字第025326號",
+      "rows": [
+        17425,
+        17426
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 17426,
+          "code": "2808691110",
+          "name": "ACETYLSALICYLIC ACID",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛署藥輸字第025480號",
+      "rows": [
+        17616,
+        17617
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 17616,
+          "code": "6820601900",
+          "name": "VILDAGLIPTIN",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛署藥輸字第025481號",
+      "rows": [
+        17618,
+        17619
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 17618,
+          "code": "6820601900",
+          "name": "VILDAGLIPTIN",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛署藥輸字第025482號",
+      "rows": [
+        17620,
+        17621
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 17620,
+          "code": "6820601900",
+          "name": "VILDAGLIPTIN",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛署藥輸字第025792號",
+      "rows": [
+        1571,
+        1572
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 1571,
+          "code": "6820602000",
+          "name": "LINAGLIPTIN",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第058071號",
+      "rows": [
+        4678,
+        4679
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 4679,
+          "code": "6820601200",
+          "name": "GLIMEPIRIDE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第058954號",
+      "rows": [
+        64885,
+        64886
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 64885,
+          "code": "6820601200",
+          "name": "GLIMEPIRIDE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第059251號",
+      "rows": [
+        65040,
+        65041
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 65040,
+          "code": "9200095600",
+          "name": "EZETIMIBE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第059300號",
+      "rows": [
+        65083,
+        65084
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 65084,
+          "code": "6820601200",
+          "name": "GLIMEPIRIDE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第059362號",
+      "rows": [
+        65092,
+        65093
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 65093,
+          "code": "6820400910",
+          "name": "PIOGLITAZONE HYDROCHLORIDE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第059393號",
+      "rows": [
+        65120,
+        65121
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 65120,
+          "code": "6820400910",
+          "name": "PIOGLITAZONE HYDROCHLORIDE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第059759號",
+      "rows": [
+        78883,
+        78884
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 78883,
+          "code": "6820601200",
+          "name": "GLIMEPIRIDE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第060134號",
+      "rows": [
+        119862,
+        119863
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 119863,
+          "code": "6820601200",
+          "name": "GLIMEPIRIDE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第060402號",
+      "rows": [
+        40114,
+        40115
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 40114,
+          "code": "9200095600",
+          "name": "EZETIMIBE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第061096號",
+      "rows": [
+        65325,
+        65326
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 65325,
+          "code": "6820400910",
+          "name": "PIOGLITAZONE HYDROCHLORIDE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第061867號",
+      "rows": [
+        120202,
+        120203
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 120202,
+          "code": "6820400910",
+          "name": "PIOGLITAZONE HYDROCHLORIDE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第061905號",
+      "rows": [
+        85127,
+        85128
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 85127,
+          "code": "6820601900",
+          "name": "VILDAGLIPTIN",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第062043號",
+      "rows": [
+        85220,
+        85221
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 85221,
+          "code": "6820601200",
+          "name": "GLIMEPIRIDE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥製字第062390號",
+      "rows": [
+        85328,
+        85329
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 85328,
+          "code": "6820601200",
+          "name": "GLIMEPIRIDE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第026685號",
+      "rows": [
+        11011,
+        11012
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 11011,
+          "code": "6820602100",
+          "name": "Alogliptin benzoate",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第026686號",
+      "rows": [
+        11013,
+        11014
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 11013,
+          "code": "6820602100",
+          "name": "Alogliptin benzoate",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第027035號",
+      "rows": [
+        85585,
+        85586
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 85585,
+          "code": "6820401000",
+          "name": "Empagliflozin",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第027036號",
+      "rows": [
+        85587,
+        85588
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 85587,
+          "code": "6820401000",
+          "name": "Empagliflozin",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第027037號",
+      "rows": [
+        85589,
+        85590
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 85589,
+          "code": "6820401000",
+          "name": "Empagliflozin",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第027038號",
+      "rows": [
+        85591,
+        85592
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 85591,
+          "code": "6820401000",
+          "name": "Empagliflozin",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第027039號",
+      "rows": [
+        85593,
+        85594
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 85593,
+          "code": "6820401000",
+          "name": "Empagliflozin",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第027040號",
+      "rows": [
+        85595,
+        85596
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 85595,
+          "code": "6820401000",
+          "name": "Empagliflozin",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第028181號",
+      "rows": [
+        30657,
+        30658
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 30658,
+          "code": "9200095600",
+          "name": "EZETIMIBE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第028182號",
+      "rows": [
+        30659,
+        30660
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 30660,
+          "code": "9200095600",
+          "name": "EZETIMIBE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第028502號",
+      "rows": [
+        90859,
+        90860
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 90859,
+          "code": "9200095600",
+          "name": "EZETIMIBE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第028503號",
+      "rows": [
+        90861,
+        90862
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 90861,
+          "code": "9200095600",
+          "name": "EZETIMIBE",
+          "reason": "uncurated_code"
+        }
+      ]
+    },
+    {
+      "permit": "衛部藥輸字第028907號",
+      "rows": [
+        55031,
+        55032
+      ],
+      "mapping": "incomplete",
+      "unresolved": [
+        {
+          "row": 55031,
+          "code": "6820602000",
+          "name": "LINAGLIPTIN",
+          "reason": "uncurated_code"
+        }
+      ]
+    }
+  ],
+  "profile_sha256": "5200637a73b4fe008309b0d82a406f08795d2334b4ebd970be08908bef952d86"
+}

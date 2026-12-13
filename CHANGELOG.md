@@ -8,6 +8,9 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Added per-component mapping reasons and a TFDA 43 reconciliation report for
+  the fixed 276-permit cohort. No new pharmacological claims were inferred.
+
 - Added TW Core 1.0.0 medication lookups, host-scoped patient searches,
   per-instance query and FHIR limits, and synthetic loopback HTTP tests.
 

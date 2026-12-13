@@ -183,3 +183,40 @@ def test_fixed_denominator_keeps_permit_changes_separate(profiles):
             ).read_bytes()
         )
         assert cli["mapping_summary"](db, book)["incomplete"] == 1
+
+
+@pytest.mark.asyncio
+async def test_distinguish_unknown_codes_from_spelling_conflicts(profiles):
+    mismatch = (await read(profiles, "F"))["products"][0]
+    assert mismatch["components"][0]["mapping_status"] == "name_mismatch"
+    incomplete = await read(profiles, "H", interactor="esomeprazole")
+    product = incomplete["products"][0]
+    assert [x["mapping_status"] for x in product["components"]] == [
+        "matched",
+        "uncurated_code",
+    ]
+    assert not product["mechanisms"] and not incomplete["ddi"]
+
+
+def test_reconcile_rejects_wrong_tfda_source_and_preserves_gaps(profiles):
+    import runpy
+    from contextlib import closing
+
+    from pharmacy_mcp.infrastructure.storage.tw_graph import connect
+
+    assert profiles
+    root = Path(__file__).parents[1]
+    reconcile = runpy.run_path(str(root / "scripts/tw_profile_gaps.py"))["reconcile"]
+    book = Profiles.model_validate_json(
+        (root / "src/pharmacy_mcp/data/tw_profiles.json").read_bytes()
+    )
+    path = Path(settings.tw_graph_path)
+    with closing(connect(path)) as db:
+        report = reconcile(db, path.parent / "tfda-43.csv", book, {"2012600220"})
+        assert report["permits"] == 2 and report["mapping"] == {
+            "incomplete": 1,
+            "mapped": 1,
+        }
+        assert report["gaps"][0]["unresolved"][0]["code"] == "0000"
+        with pytest.raises(ValueError, match="does not match"):
+            reconcile(db, path.parent / "tfda-41.csv", book, {"2012600220"})

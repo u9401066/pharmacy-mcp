@@ -157,3 +157,17 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r4.db .cache/tw/pr
 ```
 
 見[固定分母差異](architecture/audits/tw-profile-20261213.json)、[來源案例](architecture/audits/tw-profile-cases-20261213.json)及 [r4 清冊](architecture/audits/tw-20261213-r4.json)。同批 22,281 張未註銷藥證中，18,981 張有仿單連結，仿單候選由 1 張 6 筆增加至 11 張 23 筆。候選含 15 筆適應症、4 筆交互作用與 4 筆給藥途徑。獨立覆核為零。私有 HTML、候選與快照不隨套件發行，重播缺文件時無法重現其候選。15 組成分碼與名稱對應 7 個成分。含這些碼的 276 張藥證中，237 張能對上來源所列全部成分，39 張只對上部分成分。分母限此快照與詞表。
+
+### 定位不完整的成分
+
+依[逐張缺口清單](architecture/audits/tw-profile-gaps-r4.json)核對 r4 快照。先比對 TFDA 43 原檔 SHA-256，再逐列核對固定群組 276 張的成分欄、來源列號和藥證。237 張完整，39 張各有一個未收錄的成分碼，共 10 種。完整率仍為 237/276（85.87%）。不能把找到原始成分列當成已查證作用標的。
+
+`tw-profile` 的 `components[].mapping_status` 分為 `matched`、`missing_identifier`、`uncurated_code`、`name_mismatch`。先讀產品層的 `mapping`。即使個別成分已辨識，整體映射不完整、含混或截斷時，停止產品機制與 DDI 推論。
+
+下列命令重用既有 15 個成分碼固定分母，輸出僅能建立新檔。原始檔須與所用快照一致。若藥證集合改變，先另建新群組，不能沿用舊基線比較。
+
+```bash
+uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/tw/gaps-recheck.json --baseline docs/architecture/audits/tw-profile-gaps-r4.json
+```
+
+下一批優先核對 glimepiride（8 張）、ezetimibe（7 張）、empagliflozin（6 張）各自的活性實體、標的及仿單版本。缺直接證據時保留未解。TFDA 成分表本身不能支持臨床推論。

@@ -34,6 +34,8 @@ stopping and cost. See the [maintenance roadmap](ROADMAP.md).
 
 [Taiwan pharmacology profiles](docs/agent-plugin.md#tw-profile) link exact permits to ingredient mechanisms, P0 interaction studies, local product events and versioned US references. Use the explicit `tw-profile` source with a local tw-graph/2 snapshot. Uncertain product mappings stop interpretation.
 
+[Component gaps](docs/architecture/audits/tw-profile-gaps-r4.json) identify 39 incomplete permits across 10 uncurated ingredient codes. Mechanism coverage remains 237 of 276 in this fixed cohort.
+
 [Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261213-r4.json) separates links from extracted records.
 
 [1.0.0a2 release preparation](docs/release-alpha2.md) · Local wheel and source build, data boundaries and migration steps.

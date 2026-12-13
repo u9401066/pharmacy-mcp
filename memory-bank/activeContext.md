@@ -8,6 +8,8 @@ Updated: 2026-12-13
 
 新增院區共用目標。先讀 docs/fhir.md。TW Core 1.0.0、R4.0.1 藥品代碼接台灣來源。病人查詢限定可信宿主逐次綁定，禁用工具參數傳入病人 ID。共用服務與 HTTP 並行限制只在單實例有效。未驗證院內授權、完整病歷與多程序吞吐。
 
+已新增 scripts/tw_profile_gaps.py 及 docs/architecture/audits/tw-profile-gaps-r4.json。39 張均為 uncurated_code。以 --baseline 固定 276 張，優先查 glimepiride、ezetimibe、empagliflozin 的機制來源，凍結資料須保留。
+
 公開校準題見 evals/README.md，排除於正式樣本。下一批從 39 張未完整映射藥證中挑選未出現在校準或公開示例的複方，先核對 TFDA 43 與版本，記錄獨立評分依據、映射停止原因和完整率前後差異。
 
 已整合原文件分支的院內連接器與查詢限制。來源未註冊、查無符合能力的來源與超出數量上限分別處理。文件搜尋與讀取共用檔案數上限，僅以 ID、雜湊和位置定位。舊用戶端請移除對 path、relative_path 與 configured_roots 的依賴。

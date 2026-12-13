@@ -68,24 +68,34 @@ class Profiles(Strict):
     def resolve(self, record: Record) -> Record:
         edges = record["edges"]
         components = []
+        crosswalk = {
+            code: (normalize(spelling), ingredient)
+            for ingredient, item in self.ingredients.items()
+            for code, spelling in item.names.items()
+        }
         for edge in edges:
             if edge["source"] != 43:
                 continue
             attrs = edge["attributes"]
             code = attrs["成分代碼"]
             name = normalize(attrs["成分名稱"])
-            drug = next(
-                (
-                    d
-                    for d, i in self.ingredients.items()
-                    if name
-                    and code
-                    and code in i.names
-                    and name == normalize(i.names[code])
-                ),
-                None,
+            match = crosswalk.get(code)
+            if not code or not name:
+                status = "missing_identifier"
+            elif not match:
+                status = "uncurated_code"
+            elif match[0] != name:
+                status = "name_mismatch"
+            else:
+                status = "matched"
+            components.append(
+                {
+                    "row": edge["row"],
+                    "raw": attrs,
+                    "ingredient": match[1] if match and status == "matched" else None,
+                    "mapping_status": status,
+                }
             )
-            components.append({"row": edge["row"], "raw": attrs, "ingredient": drug})
         known = sorted({x["ingredient"] for x in components if x["ingredient"]})
         if record["edges_truncated"]:
             reason = "truncated"

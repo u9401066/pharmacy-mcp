@@ -28,6 +28,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [交互作用機制圖譜](docs/architecture/ddi-evidence.md)支援配對、機制、PMID、未解差異與藥物比較。418 條角色關係、112 組配對，其中 105 組連到原始研究。原先 8 個待補終點與 6 組未解差異均已再查，仍需追蹤。藥理比較限研究用途，尚未獨立覆核。見[兩條長期主線](ROADMAP.md)。
 
+[逐張成分缺口](docs/architecture/audits/tw-profile-gaps-r4.json)列出 39 張複方的 10 種未收錄成分碼。完整映射維持 237/276 張，未完整者停止機制推論。
+
 [台灣結構化查詢](docs/agent-plugin.md)可用 `tw-facts` 依藥證、成分碼、ATC 或概念查未覆核候選。[資料完整性報告](docs/architecture/audits/tw-20261213-r4.json)分開統計仿單連結、藥證欄位對照及實際抽取。
 
 > **1.0 prerelease：** 所有內容只供參考，不構成醫療建議，也不能取代藥師、
