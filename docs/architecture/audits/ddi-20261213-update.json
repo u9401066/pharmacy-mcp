@@ -1,0 +1,222 @@
+{
+  "from": "929bd06182c3cb68212a906167844e86dc6efd0e3f8ce63c9e75c5d9ebaf2375",
+  "to": "f72e411b04b096fefae658e93e716cfb8fe4f503bec656a710118eedd0bbc038",
+  "fixed_pairs": 107,
+  "linked_before": 99,
+  "linked_after_on_baseline": 100,
+  "added_pairs": [
+    [
+      "atorvastatin",
+      "warfarin"
+    ],
+    [
+      "digoxin",
+      "ramipril"
+    ],
+    [
+      "fostamatinib",
+      "rosuvastatin"
+    ],
+    [
+      "fostamatinib",
+      "simvastatin"
+    ],
+    [
+      "simvastatin",
+      "warfarin"
+    ]
+  ],
+  "added_pmids": [
+    "20724802",
+    "22093203",
+    "2562844",
+    "26748647",
+    "3034035",
+    "32533893",
+    "38803134"
+  ],
+  "unlinked": [
+    [
+      "apixaban",
+      "st. john's wort"
+    ],
+    [
+      "boceprevir",
+      "simvastatin"
+    ],
+    [
+      "conivaptan",
+      "digoxin"
+    ],
+    [
+      "digoxin",
+      "rabeprazole"
+    ],
+    [
+      "digoxin",
+      "ranolazine"
+    ],
+    [
+      "dronedarone",
+      "simvastatin"
+    ],
+    [
+      "simvastatin",
+      "voriconazole"
+    ]
+  ],
+  "open": [
+    {
+      "pair": [
+        "apixaban",
+        "heparin"
+      ],
+      "reason": "轉換至未分段肝素的檢測干擾研究無法量化刻意併用的出血風險。",
+      "next_step": "查同時暴露且分藥報告出血的原研究，排除低分子量肝素。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "apixaban",
+        "st. john's wort"
+      ],
+      "reason": "本次命中食物或草藥綜述，未核實該配對的實測暴露量。",
+      "next_step": "追溯 Hypericum 製劑、hyperforin 含量和 apixaban 專屬 PK 試驗。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "boceprevir",
+        "simvastatin"
+      ],
+      "reason": "未核實 simvastatin 的直接試驗，其他 statin 資料不可移植。",
+      "next_step": "比對 Victrelis 藥審報告，區分機制禁忌與實測。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "captopril",
+        "digoxin"
+      ],
+      "reason": "靜脈試驗測血流動力學，無法解釋兩項藥動研究的差異。",
+      "next_step": "查病情分層及腎功能配對的 PK 資料。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "clarithromycin",
+        "digoxin"
+      ],
+      "reason": "細胞試驗支持外排抑制，仍無法拆分口服與腎排除的相對貢獻。",
+      "next_step": "核對靜脈與口服 AUC、腎清除及腎功能。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "clopidogrel",
+        "esomeprazole"
+      ],
+      "reason": "新增主動對照研究，缺乏未用抑酸藥對照。",
+      "next_step": "按 CYP2C19、對照及血小板檢測方法分層。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "conivaptan",
+        "digoxin"
+      ],
+      "reason": "未辨識出 digoxin 暴露量的原始表格，檢索有截斷。",
+      "next_step": "追查 Vaprisol 臨床藥理審查與受試者給藥途徑。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "digoxin",
+        "erythromycin"
+      ],
+      "reason": "細胞試驗中原藥與代謝物反應不同，不能解釋病例的全部變化。",
+      "next_step": "區分腸道還原代謝與運輸，核對菌相及給藥途徑。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "digoxin",
+        "rabeprazole"
+      ],
+      "reason": "找到換藥研究 DOI 10.1093/ajhp/60.13.1343，PubMed 尚缺可核實摘要。",
+      "next_step": "取得合法全文並核對處方轉換的對照、採血時間與濃度。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "digoxin",
+        "ranolazine"
+      ],
+      "reason": "仍僅能核對到藥動學綜述，未確認原始試驗。",
+      "next_step": "查 Ranexa 審查資料中的穩態 digoxin 濃度與試驗編號。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "dronedarone",
+        "simvastatin"
+      ],
+      "reason": "模型與其他藥物資料不足以確認此配對的肌肉事件。",
+      "next_step": "查 Multaq 審查資料與個別 statin 肌病分層。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "edoxaban",
+        "itraconazole"
+      ],
+      "reason": "交叉檢索沒有命中。重讀 PMC8761715 表 2 與結果段仍見不同數值。",
+      "next_step": "查勘誤、估計量及分析集，未釐清前不補比值。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "rosuvastatin",
+        "warfarin"
+      ],
+      "reason": "登錄研究 rosuvastatin 樣本小，INR 變化的信賴區間跨零。",
+      "next_step": "追查基線 INR、劑量調整與抗凝穩定度。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "simvastatin",
+        "voriconazole"
+      ],
+      "reason": "查到的肝炎個案關注 voriconazole 暴露，未解決反方向問題。",
+      "next_step": "分開查 simvastatin acid 暴露及肌病病例，排除其他 azole。",
+      "scope": "endpoint"
+    }
+  ],
+  "signals": [
+    [
+      "captopril",
+      "digoxin"
+    ],
+    [
+      "clarithromycin",
+      "digoxin"
+    ],
+    [
+      "clopidogrel",
+      "esomeprazole"
+    ],
+    [
+      "digoxin",
+      "erythromycin"
+    ],
+    [
+      "edoxaban",
+      "itraconazole"
+    ],
+    [
+      "rosuvastatin",
+      "warfarin"
+    ]
+  ]
+}

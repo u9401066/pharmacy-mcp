@@ -6,7 +6,7 @@ Updated: 2026-12-13
 ddi-evidence/3 新增藥理比較與未解差異。20261213-p0 已回查原 70 組，62 組連到相關研究，
 39 組有支持終點的紀錄，8 組仍缺。另新增 32 組，累計 107 組，84 篇研究中 2 篇核對指定表格。
 6 組差異仍未解，皆未獨立覆核。詳見 docs/architecture/ddi-evidence.md。
-下一批由 scripts/ddi_update.py audit 重算缺口，優先處理原始試驗報告及台灣成分映射。
+20261213-update 已逐一重查 8 個終點缺口與 6 組未解差異。112 組中 105 組有研究，91 篇。抗 Xa 檢測干擾不能補足出血終點。用 plan --scope follow-up 追蹤。
 
 TFDA 39 is integrated into tw-graph/2. The local r2.db includes six
 unreviewed observations from one HTML label. tw-facts requires explicit

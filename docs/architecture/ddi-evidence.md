@@ -120,3 +120,16 @@ uv run --locked python scripts/ddi_update.py pack .cache/ddi/next/lit .cache/ddi
 uv run --locked python scripts/ddi_update.py audit .cache/ddi/next/after.json
 git hook run pre-commit
 ```
+
+### 第二輪固定分母稽核
+
+[20261213-update](../../src/pharmacy_mcp/data/ddi_batches/20261213-update.json) 再查全部 8 個原始缺口與 6 組未解差異。14 個查詢各取前 40 篇以內，截斷與零命中均不能排除其他文獻。新增 7 篇研究、5 組配對，共 112 組、123 則主張、91 篇研究。原 107 組的研究連結由 99 變成 100。加上新增配對後共 105 組。仍無研究連結的 7 組與已有研究但缺出血終點的 apixaban × heparin 分列。[更新差異](audits/ddi-20261213-update.json) 保存逐項原因及下一步。
+
+[PMID 38803134](https://pubmed.ncbi.nlm.nih.gov/38803134/) 觀察抗 Xa 檢驗干擾，不推定併用出血風險。另有 [PMID 20724802](https://pubmed.ncbi.nlm.nih.gov/20724802/) 的細胞實驗可區分大環內酯對 digoxin 原藥及代謝物的作用。這也不足以解釋不同給藥途徑的人體差異。回查時同時讀取 trace 的 follow_up、各篇 relation 與 signals。
+
+```bash
+uv run --locked python scripts/ddi_update.py audit .cache/old.json --through 20261213-study
+uv run --locked python scripts/ddi_update.py audit .cache/current.json --through 20261213-update
+uv run --locked python scripts/ddi_update.py diff .cache/old.json .cache/current.json .cache/delta.json
+uv run --locked python scripts/ddi_update.py plan .cache/follow.json --scope follow-up
+```

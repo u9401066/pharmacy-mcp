@@ -146,9 +146,10 @@ def test_trace_all_70_and_exclude_unverified_leads():
     assert len(batch.papers) == 79 and len(batch.searches) == 151
     assert sum(len(d.findings) for d in batch.decisions) == 113
     data = lookup("apixaban", partner="heparin")
-    assert not data["research"] and data["claims"][0]["trace"][0]["lead_pmids"] == [
-        "22398784"
-    ]
+    assert "38803134" in data["research"] and "22398784" not in data["research"]
+    assert data["claims"][0]["studies"][0]["relation"] == "different_endpoint"
+    assert data["claims"][0]["trace"][1]["follow_up"]["scope"] == "endpoint"
+    assert data["claims"][0]["trace"][0]["lead_pmids"] == ["22398784"]
     assert "22398784" in lookup("apixaban", partner="enoxaparin")["research"]
     assert {
         f["relation"]
@@ -168,7 +169,7 @@ async def test_signal_keeps_context_and_uncertainty():
     assert result.status == "partial"
     data = result.data["provider_results"]["ddi-evidence"]
     assert data["uncertainty"] == "unresolved"
-    assert set(data["research"]) == {"11471775", "1711623"}
+    assert {"11471775", "1711623", "2562844"} <= set(data["research"])
     claim = data["claims"][0]
     assert claim["research_scope"] == "pair"
     assert {s["direction"] for s in claim["studies"]} == {
@@ -278,3 +279,23 @@ def test_local_pack_and_reject_unlinked_evidence(tmp_path):
         EvidenceBatch.model_validate(payload)
     with pytest.raises(ValueError):
         script["search_file"](tmp_path, "../bad")
+
+
+def test_incremental_recheck_does_not_erase_original_uncertainties():
+    cli = runpy.run_path(str(SCRIPT))
+    before = cli["audit"]("20261213-study")
+    after = cli["audit"]("20261213-update")
+    delta = cli["diff"](before, after)
+    saved = json.loads(
+        (
+            SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261213-update.json"
+        ).read_text()
+    )
+    assert json.loads(json.dumps(delta)) == saved
+    assert len(delta["added_pairs"]) == 5 and len(delta["added_pmids"]) == 7
+    assert len(delta["open"]) == 14 and len(delta["unlinked"]) == 7
+    assert len(cli["plan"]("follow-up", None, 10)) >= 14
+    with pytest.raises(ValueError, match="Missing baseline"):
+        cli["diff"](after, before)
+    with pytest.raises(ValueError, match="Unknown batch"):
+        cli["audit"]("bogus")

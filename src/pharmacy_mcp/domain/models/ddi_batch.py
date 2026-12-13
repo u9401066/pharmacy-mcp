@@ -104,7 +104,14 @@ class Signal(StrictRecord):
     uncertainty: Text
 
 
+class FollowUp(StrictRecord):
+    reason: Text
+    next_step: Text
+    scope: Literal["endpoint", "signal"]
+
+
 class Decision(StrictRecord):
+    follow_up: FollowUp | None = None
     signal: Signal | None = None
     pair: tuple[Text, Text]
     searches: list[Text] = Field(min_length=1)
@@ -141,7 +148,9 @@ class EvidenceBatch(StrictRecord):
             ):
                 raise ValueError("Invalid or repeated substance pair")
             seen.add(tuple(sorted((a, b))))
-            if bool(decision.findings) == bool(decision.gap):
+            if (decision.findings and decision.gap) or not (
+                decision.findings or decision.gap or decision.follow_up
+            ):
                 raise ValueError("Provide either checked findings or an explicit gap")
             if set(decision.searches) - self.searches.keys():
                 raise ValueError("No search record")
@@ -221,11 +230,14 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                 }
             )
         trace = status.setdefault(pair, {"history": [], "findings": [], "signals": []})
+        if d.follow_up and d.follow_up.scope == "signal" and not trace["signals"]:
+            raise ValueError("No prior signal to follow up")
         trace["history"].append(
             {
                 "batch": batch.batch_id,
                 "observed": batch.observed.isoformat(),
                 "gap": d.gap,
+                **({"follow_up": d.follow_up.model_dump()} if d.follow_up else {}),
                 "lead_pmids": d.lead_pmids,
                 "searches": d.searches,
             }

@@ -1,0 +1,997 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261213-update",
+  "observed": "2026-12-13",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "heparin": {
+      "query": "(apixaban OR BMS-562247) AND (heparin OR UFH) AND (coadministration OR concomitant OR switching OR overlap OR transition) AND (bleeding OR pharmacodynamic)",
+      "observed": "2026-12-13",
+      "limit": 40,
+      "pmids": [
+        "31155730",
+        "41916693",
+        "35593449",
+        "37278934",
+        "36607730",
+        "24182642",
+        "27653758",
+        "39151451",
+        "37598021",
+        "34704283",
+        "43018034",
+        "40028301",
+        "36731488",
+        "33243038",
+        "31233222",
+        "23292752",
+        "24316087",
+        "30036900",
+        "40056991",
+        "36571839",
+        "41232561",
+        "30949848",
+        "31573167",
+        "24383983",
+        "39089758",
+        "36700247",
+        "37962053",
+        "27734642",
+        "33780665",
+        "36905769",
+        "29973997",
+        "26637711",
+        "36208925",
+        "32719867",
+        "33737025",
+        "42079675",
+        "42730421",
+        "27917710",
+        "41450710",
+        "38803134"
+      ],
+      "total": 112,
+      "warnings": []
+    },
+    "hypericum": {
+      "query": "(apixaban OR Eliquis) AND (Hypericum OR wort OR hyperforin OR herbal)",
+      "observed": "2026-12-13",
+      "limit": 40,
+      "pmids": [
+        "34445237",
+        "28196633",
+        "25616425",
+        "20584229",
+        "37534003",
+        "42812739",
+        "38290897",
+        "42432791"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "boceprevir": {
+      "query": "(boceprevir OR SCH503034 OR Victrelis) AND (simvastatin OR Zocor OR statins OR rhabdomyolysis)",
+      "observed": "2026-12-13",
+      "limit": 40,
+      "pmids": [
+        "23367709",
+        "25536641",
+        "23703578",
+        "22959093",
+        "25561795",
+        "24726408",
+        "23529734",
+        "23137766",
+        "18193114"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "conivaptan": {
+      "query": "(conivaptan OR YM087 OR Vaprisol) AND (digoxin OR glycosides OR P-glycoprotein OR interaction)",
+      "observed": "2026-12-13",
+      "limit": 40,
+      "pmids": [
+        "41017714",
+        "34676519",
+        "12160092",
+        "43090142",
+        "24223323",
+        "9884074",
+        "41352711",
+        "23118660",
+        "16845441",
+        "16553642",
+        "38640424",
+        "17273084",
+        "36907015",
+        "16785851",
+        "42929081",
+        "39585882",
+        "36744334",
+        "32838660",
+        "31786251",
+        "36946432",
+        "42093818",
+        "33715594",
+        "34354677",
+        "10694212",
+        "18728836",
+        "38938756",
+        "37692019",
+        "28924378",
+        "39071866",
+        "40774564",
+        "32752938",
+        "40058577",
+        "42570071",
+        "33617948",
+        "34423145",
+        "32308266",
+        "17592003",
+        "20926941",
+        "36998727",
+        "39639095"
+      ],
+      "total": 45,
+      "warnings": []
+    },
+    "rabeprazole": {
+      "query": "(rabeprazole OR E3810 OR Aciphex) AND (digoxin OR digitalis OR glycosides OR Lanoxin)",
+      "observed": "2026-12-13",
+      "limit": 40,
+      "pmids": [
+        "11980386",
+        "12428432",
+        "12369444",
+        "10491725",
+        "16944963",
+        "14664653",
+        "10555604",
+        "40589842",
+        "19462924",
+        "39041097",
+        "12901036",
+        "43013937"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "ranolazine": {
+      "query": "(ranolazine OR Ranexa) AND (digoxin OR Lanoxin OR digitalis OR P-glycoprotein OR glycosides)",
+      "observed": "2026-12-13",
+      "limit": 40,
+      "pmids": [
+        "11980386",
+        "20876828",
+        "16640453",
+        "30515668",
+        "35882281",
+        "24269342",
+        "39894481",
+        "29508636",
+        "16686681",
+        "39917926",
+        "28656516",
+        "22920483",
+        "38324103",
+        "28601914",
+        "36555798",
+        "12693736",
+        "24464789",
+        "23748539",
+        "22688623",
+        "18593082",
+        "31905748",
+        "32023991",
+        "28320043",
+        "23577423",
+        "21325441",
+        "38857206",
+        "36316614",
+        "24662047",
+        "22817837",
+        "35659376",
+        "22879384",
+        "39641137",
+        "20393344",
+        "34851748",
+        "33832341",
+        "31101682",
+        "22707076",
+        "40681739",
+        "19743543",
+        "22407414"
+      ],
+      "total": 45,
+      "warnings": []
+    },
+    "dronedarone": {
+      "query": "(dronedarone OR SR33589 OR Multaq) AND (simvastatin OR rhabdomyolysis OR statin OR myopathy)",
+      "observed": "2026-12-13",
+      "limit": 40,
+      "pmids": [
+        "36683488",
+        "35278085",
+        "17605649",
+        "37777293",
+        "42260802",
+        "29200287",
+        "21453027",
+        "36316614",
+        "18515286",
+        "23553811",
+        "18704341",
+        "38962834",
+        "33899093",
+        "20383346",
+        "32350680",
+        "17136234",
+        "31898737",
+        "18523740",
+        "21126225",
+        "21086684",
+        "21166558",
+        "20334907",
+        "19441867",
+        "20509177",
+        "18790110",
+        "42947670",
+        "28770804",
+        "21098417",
+        "18850047"
+      ],
+      "total": 29,
+      "warnings": []
+    },
+    "voriconazole": {
+      "query": "(voriconazole OR Vfend) AND (simvastatin OR Zocor OR rhabdomyolysis OR myopathy)",
+      "observed": "2026-12-13",
+      "limit": 40,
+      "pmids": [
+        "19719333",
+        "20009971",
+        "16082422",
+        "41233373",
+        "19734738",
+        "17655375",
+        "29982245",
+        "26502771",
+        "39585167",
+        "35573070",
+        "23136913",
+        "25733513",
+        "37573427",
+        "37203807",
+        "16982117",
+        "18033614",
+        "29793534",
+        "32662547",
+        "20508873",
+        "18025525",
+        "18985183",
+        "26524731",
+        "20664824",
+        "26105580",
+        "40266041",
+        "39917625",
+        "25088481",
+        "20383346",
+        "16179960",
+        "25772285",
+        "40419927",
+        "30989007",
+        "28377567",
+        "30632048",
+        "28297781",
+        "41985740",
+        "19448060",
+        "43057345",
+        "28131735",
+        "16918066"
+      ],
+      "total": 51,
+      "warnings": []
+    },
+    "captopril": {
+      "query": "digoxin AND captopril AND (pharmacokinetics OR clearance OR absorption OR concentrations)",
+      "observed": "2026-12-13",
+      "limit": 40,
+      "pmids": [
+        "11368286",
+        "12076183",
+        "1546641",
+        "2674438",
+        "11929321",
+        "3064953",
+        "3063499",
+        "10852646",
+        "41304732",
+        "3325393",
+        "7906158",
+        "2837564",
+        "3018566",
+        "11126988",
+        "2562844",
+        "3524169",
+        "18304952",
+        "3034035",
+        "2441203",
+        "3308715",
+        "1532321",
+        "10099034",
+        "2701893",
+        "19907087",
+        "3037896",
+        "16078122",
+        "3292102",
+        "16494512",
+        "2132302",
+        "1969784",
+        "2412751",
+        "1711623",
+        "9061270",
+        "7837109",
+        "24013190",
+        "2688852",
+        "11185636",
+        "11471775",
+        "6372563",
+        "2186579"
+      ],
+      "total": 42,
+      "warnings": []
+    },
+    "esomeprazole": {
+      "query": "clopidogrel AND esomeprazole AND (VASP OR platelet reactivity OR aggregometry) AND (randomized OR crossover)",
+      "observed": "2026-12-13",
+      "limit": 40,
+      "pmids": [
+        "22093203",
+        "21771377",
+        "21696537",
+        "22464259",
+        "42949291",
+        "31660706",
+        "26549402",
+        "26815196",
+        "33327360",
+        "23333143",
+        "21777954",
+        "19350116"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "rosuvastatin": {
+      "query": "rosuvastatin AND warfarin AND (INR OR anticoagulation OR prothrombin)",
+      "observed": "2026-12-13",
+      "limit": 40,
+      "pmids": [
+        "15871634",
+        "33459228",
+        "37565307",
+        "15031044",
+        "14751711",
+        "16133549",
+        "29399524",
+        "16027403",
+        "23613095",
+        "39122204",
+        "24135208",
+        "37609533",
+        "26748647",
+        "22360448",
+        "38878216",
+        "29269848",
+        "22149769",
+        "34688823",
+        "30921829",
+        "40448807",
+        "27386858",
+        "16053477",
+        "32533893",
+        "38252758",
+        "28808886",
+        "41430024",
+        "41896467",
+        "26459906",
+        "36154845",
+        "33341662"
+      ],
+      "total": 30,
+      "warnings": []
+    },
+    "clarithromycin": {
+      "query": "digoxin AND clarithromycin AND (route OR intravenous OR renal clearance OR intestinal OR transporter)",
+      "observed": "2026-12-13",
+      "limit": 40,
+      "pmids": [
+        "30091221",
+        "42399716",
+        "10589373",
+        "9296239",
+        "11678058",
+        "15704612",
+        "11510629",
+        "12848773",
+        "11963641",
+        "12362931",
+        "10630847",
+        "9695727",
+        "27822600",
+        "19606089",
+        "18277121",
+        "12549942",
+        "20724802",
+        "11808341",
+        "18214850",
+        "34260894",
+        "16779700",
+        "17079360",
+        "16221754",
+        "12189368",
+        "24212378",
+        "18027988",
+        "34193275",
+        "17253595",
+        "24283665",
+        "9447898",
+        "32616067",
+        "15546530"
+      ],
+      "total": 32,
+      "warnings": []
+    },
+    "erythromycin": {
+      "query": "digoxin AND erythromycin AND (absorption OR intravenous OR clearance OR metabolism OR intestinal OR gut)",
+      "observed": "2026-12-13",
+      "limit": 40,
+      "pmids": [
+        "14531725",
+        "19719333",
+        "7903448",
+        "3056649",
+        "11510627",
+        "10589373",
+        "9296239",
+        "1511528",
+        "7094655",
+        "2800579",
+        "25828570",
+        "11574199",
+        "12036392",
+        "3882305",
+        "7576262",
+        "8906896",
+        "12688833",
+        "8879971",
+        "15704612",
+        "31804919",
+        "12848773",
+        "2497912",
+        "16123912",
+        "11963641",
+        "25998320",
+        "18673195",
+        "12362931",
+        "9740537",
+        "10630847",
+        "11180019",
+        "8913245",
+        "9695727",
+        "11678058",
+        "10036847",
+        "27822600",
+        "12549942",
+        "15760093",
+        "10213372",
+        "20724802",
+        "10466907"
+      ],
+      "total": 92,
+      "warnings": []
+    },
+    "itraconazole": {
+      "query": "edoxaban AND itraconazole AND (microdose OR interaction OR pharmacokinetic OR correction OR erratum)",
+      "observed": "2026-12-13",
+      "limit": 40,
+      "pmids": [],
+      "total": 0,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "38803134": {
+      "pmid": "38803134",
+      "title": "DOAC-Remove to counteract the interference of anti-Xa oral anticoagulants on the monitoring of heparin.",
+      "year": "2024",
+      "doi": "10.1111/ijlh.14321",
+      "abstract_sha256": "c9d23e38d80988d54725d66d721f78e008012bbae796522d784e25d73225b17a"
+    },
+    "2562844": {
+      "pmid": "2562844",
+      "title": "Comparative hemodynamic and neurohormonal effects of intravenous captopril and digoxin and their combinations in patients with severe heart failure.",
+      "year": "1989",
+      "doi": "10.1016/0735-1097(89)90561-5",
+      "abstract_sha256": "7e6bcc598fd926261b36e950cddc5449510fe0fa2f969769601ceff9d582ad02"
+    },
+    "22093203": {
+      "pmid": "22093203",
+      "title": "Effect of esomeprazole versus famotidine on platelet inhibition by clopidogrel: a double-blind, randomized trial.",
+      "year": "2011",
+      "doi": "10.1016/j.ahj.2011.08.007",
+      "abstract_sha256": "be080ce5be13910492890f366f961806c8efeb775d9e5001902d15e74ce66cd5"
+    },
+    "32533893": {
+      "pmid": "32533893",
+      "title": "Drug-drug interaction between warfarin and statins: A Danish cohort study.",
+      "year": "2021",
+      "doi": "10.1111/bcp.14428",
+      "abstract_sha256": "c155160d5f74f51126254854db60799346d122a83e221b6c6272726eac86fdc9"
+    },
+    "20724802": {
+      "pmid": "20724802",
+      "title": "Inhibition of P-glycoprotein-mediated efflux of digoxin and its metabolites by macrolide antibiotics.",
+      "year": "2010",
+      "doi": "10.1254/jphs.10109fp",
+      "abstract_sha256": "cb5c1a21855756b68cf6c382f45d0dcc92df9bf3bdcdbbfcaab95fa914bac736"
+    },
+    "3034035": {
+      "pmid": "3034035",
+      "title": "Pharmacokinetic interaction study with ramipril and digoxin in healthy volunteers.",
+      "year": "1987",
+      "doi": "10.1016/0002-9149(87)90055-5",
+      "abstract_sha256": "1c81b6ddf7f0b3602c6426d5010b481aedaee9eb614ada37e72bd47980ce8430"
+    },
+    "26748647": {
+      "pmid": "26748647",
+      "title": "Effects of Fostamatinib on the Pharmacokinetics of Oral Contraceptive, Warfarin, and the Statins Rosuvastatin and Simvastatin: Results From Phase I Clinical Studies.",
+      "year": "2016",
+      "doi": "10.1007/s40268-015-0120-x",
+      "abstract_sha256": "dcc1c3185f4f5c152c2bd58d2ada8fd25394eb96dbbdbedb658e665cc0122255",
+      "pmcid": "PMC4767723"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "轉換至未分段肝素的檢測干擾研究無法量化刻意併用的出血風險。",
+        "next_step": "查同時暴露且分藥報告出血的原研究，排除低分子量肝素。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "apixaban",
+        "heparin"
+      ],
+      "searches": [
+        "heparin"
+      ],
+      "findings": [
+        {
+          "pmid": "38803134",
+          "design": "observational",
+          "relation": "different_endpoint",
+          "endpoint": "UFH anti-Xa assay interference after apixaban",
+          "direction": "reported",
+          "observation": "Selected patients with suspected interference during transition. Median interference 6 days (IQR 3–11) in 26 apixaban cases. Not a washout recommendation or a bleeding estimate.",
+          "pathways": [],
+          "measurements": {
+            "n": 26.0,
+            "median_days": 6.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "本次命中食物或草藥綜述，未核實該配對的實測暴露量。",
+        "next_step": "追溯 Hypericum 製劑、hyperforin 含量和 apixaban 專屬 PK 試驗。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "apixaban",
+        "st. john's wort"
+      ],
+      "searches": [
+        "hypericum"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "34445237"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "未核實 simvastatin 的直接試驗，其他 statin 資料不可移植。",
+        "next_step": "比對 Victrelis 藥審報告，區分機制禁忌與實測。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "boceprevir",
+        "simvastatin"
+      ],
+      "searches": [
+        "boceprevir"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "23703578"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "未辨識出 digoxin 暴露量的原始表格，檢索有截斷。",
+        "next_step": "追查 Vaprisol 臨床藥理審查與受試者給藥途徑。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "conivaptan",
+        "digoxin"
+      ],
+      "searches": [
+        "conivaptan"
+      ],
+      "findings": []
+    },
+    {
+      "follow_up": {
+        "reason": "找到換藥研究 DOI 10.1093/ajhp/60.13.1343，PubMed 尚缺可核實摘要。",
+        "next_step": "取得合法全文並核對處方轉換的對照、採血時間與濃度。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "digoxin",
+        "rabeprazole"
+      ],
+      "searches": [
+        "rabeprazole"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "12901036"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "仍僅能核對到藥動學綜述，未確認原始試驗。",
+        "next_step": "查 Ranexa 審查資料中的穩態 digoxin 濃度與試驗編號。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "digoxin",
+        "ranolazine"
+      ],
+      "searches": [
+        "ranolazine"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "16640453"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "模型與其他藥物資料不足以確認此配對的肌肉事件。",
+        "next_step": "查 Multaq 審查資料與個別 statin 肌病分層。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "dronedarone",
+        "simvastatin"
+      ],
+      "searches": [
+        "dronedarone"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "36683488"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "查到的肝炎個案關注 voriconazole 暴露，未解決反方向問題。",
+        "next_step": "分開查 simvastatin acid 暴露及肌病病例，排除其他 azole。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "simvastatin",
+        "voriconazole"
+      ],
+      "searches": [
+        "voriconazole"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "26502771"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "靜脈試驗測血流動力學，無法解釋兩項藥動研究的差異。",
+        "next_step": "查病情分層及腎功能配對的 PK 資料。",
+        "scope": "signal"
+      },
+      "pair": [
+        "captopril",
+        "digoxin"
+      ],
+      "searches": [
+        "captopril"
+      ],
+      "findings": [
+        {
+          "pmid": "2562844",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "rest and exercise cardiac index",
+          "direction": "increased",
+          "observation": "16 patients with severe heart failure in sinus rhythm. IV combination produced greater increases than either alone. Does not measure digoxin AUC.",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "新增主動對照研究，缺乏未用抑酸藥對照。",
+        "next_step": "按 CYP2C19、對照及血小板檢測方法分層。",
+        "scope": "signal"
+      },
+      "pair": [
+        "clopidogrel",
+        "esomeprazole"
+      ],
+      "searches": [
+        "esomeprazole"
+      ],
+      "findings": [
+        {
+          "pmid": "22093203",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "day 28 platelet reactivity units",
+          "direction": "no_significant_change",
+          "observation": "Randomized dual antiplatelet therapy with esomeprazole versus famotidine, 44 per arm. Mean difference 5.1 PRU (95% CI −30.8 to 41.0). No equivalence conclusion.",
+          "pathways": [],
+          "measurements": {
+            "mean_difference_pru": 5.1,
+            "ci95_low": -30.8,
+            "ci95_high": 41.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "登錄研究 rosuvastatin 樣本小，INR 變化的信賴區間跨零。",
+        "next_step": "追查基線 INR、劑量調整與抗凝穩定度。",
+        "scope": "signal"
+      },
+      "pair": [
+        "rosuvastatin",
+        "warfarin"
+      ],
+      "searches": [
+        "rosuvastatin"
+      ],
+      "findings": [
+        {
+          "pmid": "32533893",
+          "design": "observational",
+          "relation": "association",
+          "endpoint": "mean INR change",
+          "direction": "undetermined",
+          "observation": "Danish register cohort. Initiation of rosuvastatin in 23 warfarin users, 95% CI includes zero. Not a bleeding outcome.",
+          "pathways": [],
+          "measurements": {
+            "n": 23.0,
+            "mean_inr_change": 0.3,
+            "ci95_low": -0.09,
+            "ci95_high": 0.69
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "細胞試驗支持外排抑制，仍無法拆分口服與腎排除的相對貢獻。",
+        "next_step": "核對靜脈與口服 AUC、腎清除及腎功能。",
+        "scope": "signal"
+      },
+      "pair": [
+        "clarithromycin",
+        "digoxin"
+      ],
+      "searches": [
+        "clarithromycin"
+      ],
+      "findings": [
+        {
+          "pmid": "20724802",
+          "design": "in_vitro",
+          "relation": "supporting_mechanism",
+          "endpoint": "digoxin efflux in CLEFF9 cells",
+          "direction": "inhibited",
+          "observation": "Clarithromycin nearly abolished basolateral to apical efflux in a Caco-2 subclone. No human effect estimate.",
+          "pathways": [
+            "P-gp"
+          ]
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "細胞試驗中原藥與代謝物反應不同，不能解釋病例的全部變化。",
+        "next_step": "區分腸道還原代謝與運輸，核對菌相及給藥途徑。",
+        "scope": "signal"
+      },
+      "pair": [
+        "digoxin",
+        "erythromycin"
+      ],
+      "searches": [
+        "erythromycin"
+      ],
+      "findings": [
+        {
+          "pmid": "20724802",
+          "design": "in_vitro",
+          "relation": "supporting_mechanism",
+          "endpoint": "digoxin versus metabolite efflux in CLEFF9 cells",
+          "direction": "mixed",
+          "observation": "Erythromycin did not affect digoxin transport in this assay. Efflux ratios for dihydrodigoxin and digoxigenin decreased by 34% and 43%, respectively.",
+          "pathways": [
+            "P-gp"
+          ]
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "交叉檢索沒有命中。重讀 PMC8761715 表 2 與結果段仍見不同數值。",
+        "next_step": "查勘誤、估計量及分析集，未釐清前不補比值。",
+        "scope": "signal"
+      },
+      "pair": [
+        "edoxaban",
+        "itraconazole"
+      ],
+      "searches": [
+        "itraconazole"
+      ],
+      "findings": []
+    },
+    {
+      "pair": [
+        "ramipril",
+        "digoxin"
+      ],
+      "searches": [
+        "captopril"
+      ],
+      "findings": [
+        {
+          "pmid": "3034035",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "digoxin trough concentration",
+          "direction": "no_significant_change",
+          "observation": "12 healthy volunteers, 14 days of ramipril. Mean trough before and during 0.90 and 0.93 ng/mL. Cannot extrapolate to captopril in heart failure.",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "simvastatin",
+        "warfarin"
+      ],
+      "searches": [
+        "rosuvastatin"
+      ],
+      "findings": [
+        {
+          "pmid": "32533893",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "mean INR change",
+          "direction": "increased",
+          "observation": "Danish register study after statin initiation among warfarin users. Observational change with 95% CI, no causal bleeding estimate.",
+          "pathways": [],
+          "measurements": {
+            "n": 1363.0,
+            "mean_inr_change": 0.32,
+            "ci95_low": 0.25,
+            "ci95_high": 0.38
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "atorvastatin",
+        "warfarin"
+      ],
+      "searches": [
+        "rosuvastatin"
+      ],
+      "findings": [
+        {
+          "pmid": "32533893",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "mean INR change",
+          "direction": "increased",
+          "observation": "Danish register study after statin initiation among warfarin users. Observational change with 95% CI, no causal bleeding estimate.",
+          "pathways": [],
+          "measurements": {
+            "n": 165.0,
+            "mean_inr_change": 0.27,
+            "ci95_low": 0.12,
+            "ci95_high": 0.42
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fostamatinib",
+        "simvastatin"
+      ],
+      "searches": [
+        "rosuvastatin"
+      ],
+      "findings": [
+        {
+          "pmid": "26748647",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "simvastatin acid AUC and Cmax",
+          "direction": "increased",
+          "observation": "Phase I fixed sequence with single statin doses in healthy volunteers. Separate from the warfarin study.",
+          "pathways": [],
+          "measurements": {
+            "auc_change_percent": 74.0,
+            "cmax_change_percent": 83.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fostamatinib",
+        "rosuvastatin"
+      ],
+      "searches": [
+        "rosuvastatin"
+      ],
+      "findings": [
+        {
+          "pmid": "26748647",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "rosuvastatin AUC and Cmax",
+          "direction": "increased",
+          "observation": "Phase I fixed sequence with single statin doses in healthy volunteers. Separate from the warfarin study.",
+          "pathways": [],
+          "measurements": {
+            "auc_change_percent": 96.0,
+            "cmax_change_percent": 88.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

@@ -36,10 +36,10 @@ def write(path: Path, data: Any) -> None:
         out.write(content)
 
 
-def audit() -> dict:
+def audit(through: str | None = None) -> dict:
     from pharmacy_mcp.infrastructure.providers.ddi import load_graph
 
-    graph = load_graph()
+    graph = load_graph(through)
     records = {}
     for claim in graph.reports["claims"]:
         key = tuple(sorted(claim["pair"]))
@@ -78,6 +78,43 @@ def audit() -> dict:
     }
 
 
+def diff(before: dict, after: dict) -> dict:
+    def index(data: dict) -> dict:
+        records = {tuple(sorted(r["pair"])): r for r in data["records"]}
+        if len(records) != len(data["records"]) or len(records) != data["pairs"]:
+            raise ValueError("Invalid pair denominator")
+        return records
+
+    left, right = index(before), index(after)
+    if not left.keys() <= right.keys():
+        raise ValueError("Missing baseline pairs")
+    for pair, r in left.items():
+        if any(
+            set(r[field]) - set(right[pair][field])
+            for field in ("signals", "pmids", "relations")
+        ):
+            raise ValueError("Evidence lost from baseline")
+    return {
+        "from": before["snapshot"],
+        "to": after["snapshot"],
+        "fixed_pairs": len(left),
+        "linked_before": sum(bool(r["pmids"]) for r in left.values()),
+        "linked_after_on_baseline": sum(bool(right[k]["pmids"]) for k in left),
+        "added_pairs": sorted(right.keys() - left.keys()),
+        "added_pmids": sorted(
+            {p for r in right.values() for p in r["pmids"]}
+            - {p for r in left.values() for p in r["pmids"]}
+        ),
+        "unlinked": [k for k, r in right.items() if not r["pmids"]],
+        "open": [
+            {"pair": k, **r["latest_search"]["follow_up"]}
+            for k, r in right.items()
+            if r.get("latest_search", {}).get("follow_up")
+        ],
+        "signals": [k for k, r in right.items() if r["signals"]],
+    }
+
+
 def plan(
     scope: str, since: date | None, limit: int, extra: Path | None = None
 ) -> list[dict]:
@@ -89,6 +126,12 @@ def plan(
     pairs = {tuple(sorted(c["pair"])) for c in claims}
     if scope == "gaps":
         pairs -= {tuple(sorted(c["pair"])) for c in claims if c.get("studies")}
+    if scope == "follow-up":
+        pairs = {
+            tuple(sorted(c["pair"]))
+            for c in claims
+            if c.get("trace") and c["trace"][-1].get("follow_up")
+        }
     if scope == "signals":
         pairs = {tuple(sorted(c["pair"])) for c in claims if c.get("signals")}
     if extra:
@@ -260,11 +303,18 @@ def pack(cache: Path, review: Path, output: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("audit").add_argument("output", type=Path)
+    report = sub.add_parser("audit")
+    report.add_argument("output", type=Path)
+    report.add_argument("--through")
+    delta = sub.add_parser("diff")
+    for name in ("before", "after", "output"):
+        delta.add_argument(name, type=Path)
     p = sub.add_parser("plan")
     p.add_argument("--add-pairs", type=Path)
     p.add_argument("output", type=Path)
-    p.add_argument("--scope", choices=["gaps", "signals", "all"], default="gaps")
+    p.add_argument(
+        "--scope", choices=["gaps", "signals", "all", "follow-up"], default="gaps"
+    )
     p.add_argument("--since", type=date.fromisoformat)
     p.add_argument("--limit", type=int, default=20)
     c = sub.add_parser("collect")
@@ -276,7 +326,14 @@ def main() -> None:
     b.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.command == "audit":
-        write(args.output, audit())
+        write(args.output, audit(args.through))
+    elif args.command == "diff":
+        write(
+            args.output,
+            diff(
+                json.loads(args.before.read_text()), json.loads(args.after.read_text())
+            ),
+        )
     elif args.command == "plan":
         write(args.output, plan(args.scope, args.since, args.limit, args.add_pairs))
     elif args.command == "collect":

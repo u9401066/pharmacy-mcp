@@ -17,7 +17,7 @@ from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descripto
 
 
 @lru_cache(maxsize=1)
-def load_graph() -> DDIGraph:
+def load_graph(through: str | None = None) -> DDIGraph:
     data = files("pharmacy_mcp").joinpath("data")
     reports = data.joinpath("ddi_evidence.json").read_bytes()
     table = data.joinpath("ddi_roles.json").read_bytes()
@@ -31,6 +31,11 @@ def load_graph() -> DDIGraph:
                 raise ValueError("Unexpected DDI batch filename")
             apply_batch(merged, batch)
             digest.update(raw)
+            if through == batch.batch_id:
+                break
+    else:
+        if through is not None:
+            raise ValueError("Unknown batch")
     comparisons = data.joinpath("ddi_comparisons.json").read_bytes()
     digest.update(comparisons)
     return DDIGraph(
