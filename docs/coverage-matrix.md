@@ -23,7 +23,7 @@ are cataloged honestly and are never scraped.
 | Taiwan pharmacology | tw-profile | explicit source, tw-graph/2 | test_tw_profile.py and eight public permit examples, clinical review pending |
 | Taiwan structured observations | tw-facts | explicit source, `label`, `indication`, `interaction` | offline contract, provenance and pagination cases in test_tw_graph.py. Unreviewed, returns partial |
 | Taiwan product and reimbursement | TFDA permits + NHI monthly drug items/rules | `identity`, `label`, `reimbursement` | separate providers, atomic SQLite index, source probes |
-| Hospital formulary and inventory | FHIR R4/R5 + local formulary | `formulary`, `inventory` | resource fallback and patient-context tests |
+| Hospital formulary and inventory | FHIR R4/R5 + local formulary + configured SOAP/WCF | `formulary`, `inventory` | capability/resource validation, patient context, WCF allowlist/cache tests |
 | Organization knowledge | files, SQLite, vector gateway, fixed web pages | `document`, `literature`, `formulary`, `inventory` | allowlist/read-only/size and transport tests |
 | Interaction mechanisms | ddi-evidence | pair, pathway, PMID, signal, compare | directional paths, evidence types and footnotes in test_ddi.py |
 | Deterministic PK/DDI calculation | trusted formula catalog | dedicated MCP simulation tools | fixtures, provenance, numeric fail-closed tests |
@@ -32,7 +32,7 @@ are cataloged honestly and are never scraped.
 
 The single `query_pharmacy` entry accepts an explicit source list or routes by
 capability. Organization adapters cover PDF, DOC/DOCX, CSV, XLS/XLSX, Markdown,
-text, read-only SQLite, vector HTTP search, and fixed HTTPS pages. FHIR is
+text, read-only SQLite, configured SOAP/WCF, vector HTTP search, and fixed HTTPS pages. FHIR is
 registered after an operator sets its endpoint; patient medication resources
 require an explicit authorized `context.patient_id`.
 

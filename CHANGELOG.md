@@ -15,6 +15,28 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Added versioned TFDA evidence graphs, notice exports, snapshot differences and DOT diagrams.
 - Expanded ddi-evidence to a versioned CYP/transporter graph with pair, pathway and PMID queries. The ddi-evidence/3 payload adds pair-level research, unresolved signals and drug comparisons. New study observations use coadministered and affected. All observations await expert review.
 - Added append-only PubMed batches, local discovery and coverage reports. Traced 70 baseline gaps and added 32 pairs.
+- Added `read_knowledge_document` with opaque IDs, SHA-256 revisions, exact
+  line/character locators, and bounded path-free document retrieval.
+- Added `inspect_fhir_server` with a credential-safe CapabilityStatement
+  projection and configured-resource compatibility reporting.
+- Added an operator-configured SOAP/WCF medication provider with HTTPS/TLS,
+  defused XML parsing, response limits, snapshot caching, and field allowlists;
+  private endpoint and contract values remain deployment-only.
+
+### Changed
+- Bounded unified-query provider fan-out and parallel execution through
+  operator-controlled budgets exposed in response execution metadata.
+- Hardened FHIR search contract validation while preserving raw standard fields,
+  extensions, profiles, and hospital-defined keys on valid resources.
+- Redesigned both READMEs and the documentation landing page around two
+  accessible repo-native SVGs plus Mermaid flows for bounded fan-out, FHIR
+  compatibility inspection, and citation-ready document retrieval.
+
+### Fixed
+- Omitted local paths from file metadata and extraction errors. Applied the
+  same file-count limit to lookup and retrieval by document ID.
+- Used fixed SQLite statements for Taiwan evidence and permit lookups while
+  preserving exact identifiers, literal substring filters and pagination.
 
 ### Migration
 - Read tw-nhi and tw-tfda separately. Rebuild the NHI SQLite v3 snapshot. Automatic NHI downloads now default to off. Exact prices no longer use example data.

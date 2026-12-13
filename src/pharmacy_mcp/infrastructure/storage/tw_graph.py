@@ -295,23 +295,31 @@ def query_graph(
             ):
                 raise ValueError("Cursor does not match query and snapshot")
             offset = int(pos)
-        clause = "id IN (SELECT id FROM listed)" if filters.scope == "listed" else "1"
-        params: tuple[object, ...]
-        if filters.system == "permit":
-            condition = "id=?"
-            params = (text.strip(),)
-        else:
-            comparison = (
-                "instr(value,?)>0"
-                if filters.system in ("name", "ingredient")
-                else "value=?"
+        # Permit numbers are exact. Only name and ingredient allow substring matching.
+        rows = db.execute(
+            """
+            SELECT id FROM permits
+            WHERE id IN (
+                SELECT :permit WHERE :system = 'permit'
+                UNION ALL
+                SELECT permit FROM lookup
+                WHERE :system IN ('atc', 'ingredient_code') AND system = :system AND value = :key
+                UNION ALL
+                SELECT permit FROM lookup
+                WHERE :system IN ('name', 'ingredient') AND system = :system AND instr(value, :key) > 0
             )
-            condition = (
-                f"id IN (SELECT permit FROM lookup WHERE system=? AND {comparison})"
-            )
-            params = (filters.system, key)
-        sql = f"SELECT id FROM permits WHERE {clause} AND {condition} ORDER BY id LIMIT ? OFFSET ?"  # nosec B608
-        rows = db.execute(sql, (*params, limit + 1, offset)).fetchall()
+            AND (:scope = 'all' OR id IN (SELECT id FROM listed))
+            ORDER BY id LIMIT :size OFFSET :offset
+            """,
+            {
+                "system": filters.system,
+                "permit": text.strip(),
+                "key": key,
+                "scope": filters.scope,
+                "size": limit + 1,
+                "offset": offset,
+            },
+        ).fetchall()
         return {
             "snapshot": info["snapshot"],
             "indexed_at": info["indexed_at"],

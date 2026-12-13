@@ -90,6 +90,19 @@ def test_filters_retain_combinations_and_do_not_infer_status(graph):
     )
 
 
+def test_graph_literal_substring_and_permit_scopes(graph):
+    def permits(text, system, scope="all"):
+        result = query_graph(graph, text, GraphFilters(system=system, scope=scope), 5)
+        return [row["permit"] for row in result["results"]]
+
+    assert permits("amp", "ingredient") == ["P1", "P2"]
+    assert permits("AMP", "ingredient", "listed") == ["P1"]
+    assert permits("%", "ingredient") == []
+    assert permits("P", "permit") == []
+    assert permits(" P2 ", "permit") == ["P2"]
+    assert permits("P2", "permit", "listed") == []
+
+
 def test_frozen_snapshot_diff_and_unmatched_rows(graph, tmp_path):
     with pytest.raises(FileExistsError):
         build_graph(tmp_path, graph)

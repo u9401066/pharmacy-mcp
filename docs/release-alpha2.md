@@ -9,6 +9,10 @@
 - [本輪差異報告](architecture/audits/ddi-20261213-update.json) 固定前一版 107 組，99 組有研究連結，本輪增為 100 組。5 組新配對另列。8 個原終點及 6 組差異均持續追蹤。不要把缺證據當成無風險。
 - [台灣固定分母](architecture/audits/tw-profile-20261213.json) 使用 22,281 張未註銷藥證。由 [r2](architecture/audits/tw-20261213-r2.json) 經 [r3](architecture/audits/tw-20261213-r3.json) 到 [r4](architecture/audits/tw-20261213-r4.json)，本機候選由 6 筆增至 23 筆。文件雜湊識別觀測內容，無明文生效日時留空。所有候選均待獨立覆核。
 
+## 合併後的介面
+
+共 35 個 MCP 工具。新增 `inspect_fhir_server` 與 `read_knowledge_document`，並整合選用的 SOAP/WCF 來源。查詢超出來源上限時會回傳 `provider_budget_exceeded`，請先縮小來源範圍。文件引用請改用文件 ID、雜湊與字元區間。搜尋與讀取不再回傳檔案路徑或根目錄清單。詳見[連接器說明](connectors.md)。
+
 ## 安裝及移轉
 
 1. 需要 Python 3.11 以上及 uv。從已驗證的工作分支根目錄執行 `uv sync --locked`，在宿主可存取的環境中提供 `pharmacy-mcp` 執行檔，再依[宿主設定](agent-plugin.md)載入 plugin。使用 wheel 時先驗證 SHA256SUMS，再以 `uv tool install ./pharmacy_mcp-1.0.0a2-py3-none-any.whl` 安裝。宿主的 plugin 設定檔位於 repo 或獨立的 plugin 壓縮包。

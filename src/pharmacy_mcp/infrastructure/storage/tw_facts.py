@@ -131,35 +131,31 @@ def query_facts(
         if prefix != token or not pos.isascii() or not pos.isdecimal() or len(pos) > 9:
             raise ValueError("Invalid fact cursor")
         offset = int(pos)
-    terms = []
-    args: list[str] = []
-    if filters.system in ("atc", "ingredient_code"):
-        terms.append("permit IN (SELECT permit FROM lookup WHERE system=? AND value=?)")
-        args.extend([filters.system, key])
-    else:
-        terms.append("permit=?" if filters.system == "permit" else "concept=?")
-        args.append(key)
-    if filters.scope == "listed":
-        terms.append("permit IN (SELECT id FROM listed)")
-    for column, field in (
-        ("origin", filters.origin),
-        ("kind", filters.kind),
-        ("section", filters.section),
-    ):
-        if field:
-            terms.append(column + "=?")
-            args.append(field)
-    if filters.exposure:
-        terms.append("json_extract(body, '$.exposure')=?")
-        args.append(filters.exposure)
-    if filters.assertion:
-        terms.append("json_extract(body, '$.assertion')=?")
-        args.append(filters.assertion)
+    # Keep the indexed lookup paths separate and bind all filter values.
     rows = db.execute(
-        "SELECT id,body FROM facts WHERE "
-        + " AND ".join(terms)
-        + " ORDER BY permit,id LIMIT ? OFFSET ?",
-        (*args, limit + 1, offset),
+        """
+        SELECT id, body FROM facts
+        WHERE (
+            (:system = 'permit' AND permit = :key)
+            OR (:system = 'concept' AND concept = :key)
+            OR (:system IN ('atc', 'ingredient_code') AND permit IN (
+                SELECT permit FROM lookup WHERE system = :system AND value = :key
+            ))
+        )
+        AND (:scope = 'all' OR permit IN (SELECT id FROM listed))
+        AND (:origin IS NULL OR origin = :origin)
+        AND (:kind IS NULL OR kind = :kind)
+        AND (:section IS NULL OR section = :section)
+        AND (:exposure IS NULL OR json_extract(body, '$.exposure') = :exposure)
+        AND (:assertion IS NULL OR json_extract(body, '$.assertion') = :assertion)
+        ORDER BY permit, id LIMIT :size OFFSET :offset
+        """,
+        {
+            **filters.model_dump(exclude={"cursor"}),
+            "key": key,
+            "size": limit + 1,
+            "offset": offset,
+        },
     ).fetchall()
     return {
         "jurisdiction": "TW",
