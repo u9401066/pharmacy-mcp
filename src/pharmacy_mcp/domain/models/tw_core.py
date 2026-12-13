@@ -67,6 +67,7 @@ def project(
                 "query": code,
                 "sources": ["tw-profile" if key == "fda" else "tw-nhi"],
                 "system": SYSTEMS[key],
+                **({"context": {"nhi_exact": True}} if key == "nhi" else {}),
             }
             for key, code in sorted(identifiers.items())
         ],

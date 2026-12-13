@@ -506,7 +506,13 @@ class NHIProvider:
         self.service = service or TaiwanDrugService()
 
     async def query(self, request: ProviderQuery) -> ProviderResult:
-        data = await self.service.search_nhi_drugs(request.text, limit=request.limit)
+        exact = request.context.get("nhi_exact") is True
+        if exact:
+            data = await self.service.resolve_nhi_code(request.text)
+        else:
+            data = await self.service.search_nhi_drugs(
+                request.text, limit=request.limit
+            )
         info = data["index"]
         info.pop("database_path", None)
         if not info.get("fresh"):
@@ -526,6 +532,14 @@ class NHIProvider:
             )
         source = _source(self.descriptor.id)
         source.version = info["sha256"]
+        if exact and data["resolution"] != "exact":
+            return ProviderResult(
+                provider_id=self.descriptor.id,
+                status=ResponseStatus.PARTIAL,
+                data=data,
+                sources=[source],
+                warnings=["No unique current NHI record. Stop product identification."],
+            )
         return ProviderResult(
             provider_id=self.descriptor.id,
             data=data,

@@ -32,6 +32,9 @@ class NHIClient:
 
         return self._index.status()
 
+    async def local_code_snapshot(self, code: str) -> dict[str, Any]:
+        return await self._index.local_code_snapshot(code)
+
     async def search_by_nhi_code(self, nhi_code: str) -> dict[str, Any] | None:
         """
         Search drug by NHI code (健保代碼).

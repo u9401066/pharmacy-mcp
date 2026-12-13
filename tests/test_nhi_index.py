@@ -144,3 +144,25 @@ async def test_stale_index_requires_refresh(index):
         db.commit()
     assert index.status()["fresh"] is False
     assert await index.get_by_code("A000000001") is None
+
+
+@pytest.mark.asyncio
+async def test_exact_local_read_never_refreshes_or_uses_stale_data(
+    tmp_path, monkeypatch
+):
+    import sqlite3
+
+    db = NHIIndex(tmp_path / "index.db", auto_download=True)
+    monkeypatch.setattr(db, "_download_csv", lambda: pytest.fail("Unexpected download"))
+    assert not (await db.local_code_snapshot("A000000001"))["index"]["ready"]
+    assert not db.database_path.exists()
+    source = tmp_path / "nhi.csv"
+    source.write_text(CSV_HEADER + CSV_ROWS)
+    db.build_from_csv(source)
+    with sqlite3.connect(db.database_path) as connection:
+        connection.execute(
+            "UPDATE metadata SET value='2001-01-01T00:00:00+00:00' WHERE key='indexed_at'"
+        )
+    data = await db.local_code_snapshot("A000000001")
+    assert data["index"]["ready"] and not data["index"]["fresh"]
+    assert data["results"] == []

@@ -115,6 +115,64 @@ class NHIIndex:
             current_only,
         )
 
+    async def local_code_snapshot(self, code: str) -> dict[str, Any]:
+        """Read matching rows and provenance from one local file, without refresh."""
+        return await asyncio.to_thread(self._local_code_snapshot, code)
+
+    def _local_code_snapshot(self, code: str) -> dict[str, Any]:
+        day = _roc_today()
+        info: dict[str, Any] = {"ready": False, "fresh": False}
+        data: dict[str, Any] = {
+            "query": code,
+            "index": info,
+            "as_of_roc": day,
+            "results": [],
+            "result_count": 0,
+        }
+        if not self.database_path.is_file():
+            return data
+        uri = self.database_path.resolve().as_uri() + "?mode=ro"
+        try:
+            with closing(sqlite3.connect(uri, uri=True)) as connection:
+                connection.execute("BEGIN")
+                meta = dict(connection.execute("SELECT key, value FROM metadata"))
+                if (
+                    meta.get("schema_version") != NHI_INDEX_SCHEMA_VERSION
+                    or not meta.get("sha256")
+                    or int(meta["row_count"]) <= 0
+                ):
+                    return data
+                indexed = datetime.fromisoformat(meta["indexed_at"])
+                age = datetime.now(UTC) - indexed
+                info.update(
+                    ready=True,
+                    fresh=timedelta(0) <= age < timedelta(days=self.refresh_days),
+                    sha256=meta["sha256"],
+                    indexed_at=meta["indexed_at"],
+                    row_count=int(meta["row_count"]),
+                )
+                if not info["fresh"]:
+                    return data
+                # Two distinct rows already prove ambiguity. Never rank by date or price.
+                rows = connection.execute(
+                    f"SELECT DISTINCT {','.join(_COLUMNS)} FROM nhi_drugs WHERE nhi_code=? COLLATE NOCASE AND {_CURRENT} LIMIT 2",  # nosec B608
+                    (code, int(day)),
+                ).fetchall()
+        except (sqlite3.DatabaseError, KeyError, ValueError, TypeError):
+            data["index"] = {"ready": False, "fresh": False}
+            return data
+        if len(rows) > 1:
+            data["resolution"] = "ambiguous"
+        elif not rows:
+            data["resolution"] = "no_current_match"
+        else:
+            data.update(
+                resolution="exact",
+                result_count=1,
+                results=[self._row_to_dict((*rows[0], 1))],
+            )
+        return data
+
     async def get_by_code(self, nhi_code: str) -> dict[str, Any] | None:
         """Return the newest active record for an exact NHI code."""
 

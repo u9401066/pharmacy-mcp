@@ -20,6 +20,7 @@ from pharmacy_mcp.domain.models.response import (
     ServiceResult,
     SourceReference,
 )
+from pharmacy_mcp.domain.models.tw_core import valid_code
 from pharmacy_mcp.infrastructure.providers.registry import ProviderRegistry
 
 
@@ -66,7 +67,7 @@ class UnifiedQueryService:
     ) -> ServiceResult:
         """Execute providers concurrently with isolated timeout/error handling."""
 
-        if context and ("tw_core" in context or "patient_id" in context):
+        if context and ({"tw_core", "patient_id", "nhi_exact"} & context.keys()):
             started = time.monotonic()
             event_id = uuid4().hex
             outcome = "interrupted"
@@ -102,6 +103,26 @@ class UnifiedQueryService:
                     ErrorDetail(
                         code="invalid_fhir_context",
                         message="Use only fhir for TW Core. Patient context must come from the trusted host.",
+                    )
+                ],
+            )
+        if (
+            context
+            and "nhi_exact" in context
+            and (
+                sources != ["tw-nhi"]
+                or set(context) != {"nhi_exact"}
+                or context["nhi_exact"] is not True
+                or not valid_code("nhi", text)
+            )
+        ):
+            return ServiceResult(
+                status=ResponseStatus.ERROR,
+                data={"providers_queried": [], "provider_results": {}},
+                errors=[
+                    ErrorDetail(
+                        code="invalid_nhi_context",
+                        message="Use one NHI code with only tw-nhi and nhi_exact=true.",
                     )
                 ],
             )

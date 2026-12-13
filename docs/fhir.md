@@ -90,12 +90,29 @@ are preserved rather than flattened into a lossy internal schema.
 {"query":"衛署藥製字第049719號","sources":["fhir"],"limit":2,"context":{"tw_core":"Medication","system":"fda"}}
 ```
 
-只從 `data.provider_results.fhir.results[].lookups[]` 取出 `query` 和 `sources` 另做本機查詢。保留 `system` 供核對，不要將完整回應轉交外部服務。
+只從 `data.provider_results.fhir.results[].lookups[]` 取出 `query`、`sources` 和有提供的 `context` 另做本機查詢。保留 `system` 供核對，不要將完整回應轉交外部服務。
 
 - [TFDA 藥證](https://twcore.mohw.gov.tw/ig/twcore/CodeSystem-medication-fda-tw.html)採 `https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/medication-fda-tw`。目前接受中文「字第」及六位數「號」格式，再由 `tw-profile` 核對成分和機制。官方 [Medication 範例](https://twcore.mohw.gov.tw/ig/twcore/Medication-med-example.json)也使用此系統。
-- [健保碼](https://twcore.mohw.gov.tw/ig/twcore/CodeSystem-medication-nhi-tw.html)採 `https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/medication-nhi-tw`。目前接受十位大寫英數碼，對應 `system=nhi`。用 `tw-nhi` 查新鮮索引，須再比對完全相符的健保碼與生效區間。不可從健保碼猜藥證。
+- [健保碼](https://twcore.mohw.gov.tw/ig/twcore/CodeSystem-medication-nhi-tw.html)採 `https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/medication-nhi-tw`。目前接受十位大寫英數碼，對應 `system=nhi`。後續查詢須保留 `context.nhi_exact=true`，限定 `tw-nhi` 單一來源。不可從健保碼猜藥證。
 - 保留兩種代碼的獨立候選，不據此建立跨表映射。只有 ATC、院內碼或文字時停止。支援直接編碼及同筆內嵌的 `#id` Medication。外部或跨筆參照不發出追查。衝突的同系統代碼、錯置病人、無效搜尋集合或授權拒絕均停止。
 - TW Core 模式只輸出識別候選，維持 `partial`。只處理第一頁，`has_next` 為真時不可宣稱完整。每個 HTTP 回應上限 2 MiB。院區端請設定 `PHARMACY_MCP_FHIR_TW_CORE_ONLY=true`，拒絕一般 FHIR 查詢。未指定時保留一般模式，仍可能回傳院內自訂欄位，不得對院區共用 Agent 開放未經篩選的一般模式。
+
+### 健保碼如何接上成分
+
+以下用合成碼示範第二次查詢。只有本機測例的索引具備對應測試列。
+
+```json
+{"query":"A000015421","sources":["tw-nhi"],"context":{"nhi_exact":true}}
+```
+
+程式以唯讀交易查同一份 SQLite 內的來源指紋及台灣查詢當日有效資料。精確模式不自動下載，不用商品名、成分或 ATC 欄位回填。多來源、非十位大寫英數碼或額外 context 欄位在派送前即拒絕。一般搜尋保留關鍵字查詢語義，不能當作識別碼解析。
+
+| 結果 | Agent 可採取的下一步 |
+|---|---|
+| `resolution=exact` | 核對 `results[0].nhi_code`、`ingredient`、規格、起迄日、`as_of_roc` 及 `index.sha256`。只代表當日的一筆品項，不能回推歷史處方、個人給付、藥證或庫存 |
+| `partial`，`no_current_match` | 無當日相符列。核對代碼及給付時間，不能推定停產 |
+| `partial`，`ambiguous` | 同碼多筆不同有效列，即使同價或 limit 為 1 也停止，不選第一筆 |
+| `index_stale` 或 `index_unavailable` | 請資料管理端先查核來源及版本。查詢流程不觸發更新 |
 
 ### 病人範圍與多 Agent
 
@@ -123,7 +140,7 @@ with patient_scope(grant):
 
 ### 實測與上線前清單
 
-本機 `tests/test_tw_core.py` 以隨機埠啟動合成 R4 伺服器，僅監聽 127.0.0.1。MCP SDK stdio 客戶端經 HTTP 讀 metadata 和 Medication，另以本機圖譜核對成分及未解終點。病人情境以共用 Python Harness 並行重播。HTTP 明文僅供本機合成測例，院內必須驗證 HTTPS。只依暫存 pre-commit 驗收。測例無須外部帳密或真實病歷。
+本機 `tests/test_tw_core.py` 以隨機埠啟動合成 R4 伺服器，僅監聽 127.0.0.1。MCP SDK stdio 客戶端經 HTTP 讀 metadata 和 Medication，另以本機圖譜核對成分及未解終點。病人情境以共用 Python Harness 並行重播。固定測試日為民國 115 年 12 月 13 日。兩筆合成病人授權分別查醫囑及調劑，再以回傳的 context 查本機健保索引。A 碼恰為有效末日，回傳 SYNTHETIC-A。B 碼過期且僅於其他產品成分欄命中，回傳 no_current_match。另驗證同碼同價不同成分停止。HTTP 明文僅供本機合成測例，院內必須驗證 HTTPS。只依暫存 pre-commit 驗收。測例無須外部帳密或真實病歷。
 
 院區正式導入前尚需完成下列驗收。
 

@@ -15,12 +15,18 @@ from mcp.client.stdio import stdio_client
 from pydantic import SecretStr
 
 from pharmacy_mcp.application.harness import PharmacyHarness
+from pharmacy_mcp.application.services.taiwan_drug import TaiwanDrugService
 from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.tw_core import SYSTEMS, project
 from pharmacy_mcp.infrastructure.api.fhir import FHIRClient
+from pharmacy_mcp.infrastructure.api.nhi import NHIClient
 from pharmacy_mcp.infrastructure.api.tw_core import PatientGrant, patient_scope
-from pharmacy_mcp.infrastructure.providers.builtin import FHIRKnowledgeProvider
+from pharmacy_mcp.infrastructure.providers.builtin import (
+    FHIRKnowledgeProvider,
+    NHIProvider,
+)
 from pharmacy_mcp.infrastructure.providers.registry import ProviderRegistry
+from pharmacy_mcp.infrastructure.storage import nhi_index
 from pharmacy_mcp.infrastructure.storage.tw_graph import SOURCES, build_graph
 
 PERMIT = "衛署藥製字第049719號"
@@ -210,11 +216,38 @@ async def test_stdio_to_real_http_and_denial(loopback, tmp_path):
 
 
 @pytest.mark.asyncio
-async def test_patient_grants_are_isolated_and_expire(loopback, monkeypatch):
+async def test_patient_grants_are_isolated_and_expire(loopback, monkeypatch, tmp_path):
     base, seen = loopback
     monkeypatch.setattr(settings, "fhir_max_parallel", 1)
     registry = ProviderRegistry()
     registry.register(FHIRKnowledgeProvider(FHIRClient(base)))
+    monkeypatch.setattr(nhi_index, "_roc_today", lambda: "1151213")
+    index = nhi_index.NHIIndex(tmp_path / "local.db", auto_download=False)
+    source = tmp_path / "nhi.csv"
+    with source.open("w", encoding="utf-8-sig", newline="") as out:
+        csv_writer = csv.DictWriter(
+            out, fieldnames=list(nhi_index._CSV_FIELDS.values())
+        )
+        csv_writer.writeheader()
+        for code, ingredient, end in [
+            ("A000015421", "FORMER", "1151212"),
+            ("A000015421", "SYNTHETIC-A", "1151213"),
+            ("B000015421", "FORMER-B", "1151212"),
+            ("C000015421", "B000015421", "9991231"),
+            ("D000015421", "CONFLICT-1", "9991231"),
+            ("D000015421", "CONFLICT-2", "9991231"),
+        ]:
+            csv_writer.writerow(
+                {
+                    "藥品代號": code,
+                    "成分": ingredient,
+                    "有效起日": "1150101",
+                    "有效迄日": end,
+                    "支付價": "1.00",
+                }
+            )
+    index.build_from_csv(source)
+    registry.register(NHIProvider(TaiwanDrugService(nhi_client=NHIClient(index))))
     harness = PharmacyHarness(registry)
 
     async def query(kind):
@@ -244,12 +277,53 @@ async def test_patient_grants_are_isolated_and_expire(loopback, monkeypatch):
         assert result.status == "partial", result.errors
         row = result.data["provider_results"]["fhir"]["results"][0]
         assert row["lookups"] == [
-            {"query": code, "sources": ["tw-nhi"], "system": SYSTEMS["nhi"]}
+            {
+                "query": code,
+                "sources": ["tw-nhi"],
+                "system": SYSTEMS["nhi"],
+                "context": {"nhi_exact": True},
+            }
         ]
         assert all(
             s not in result.model_dump_json()
             for s in ["internal-note", "synthetic-", "Patient/"]
         )
+
+    async def follow(result):
+        link = result.data["provider_results"]["fhir"]["results"][0]["lookups"][0]
+        return await harness.query(
+            link["query"], sources=link["sources"], context=link["context"]
+        )
+
+    matched, missing = await asyncio.gather(follow(first), follow(second))
+    assert matched.status == "ok"
+    data = matched.data["provider_results"]["tw-nhi"]
+    assert data["resolution"] == "exact" and data["result_count"] == 1
+    assert data["as_of_roc"] == "1151213"
+    assert data["results"][0]["ingredient"] == "SYNTHETIC-A"
+    assert data["index"]["sha256"] == index.status()["sha256"]
+    assert "database_path" not in matched.model_dump_json()
+    assert missing.status == "partial"
+    data = missing.data["provider_results"]["tw-nhi"]
+    assert data["resolution"] == "no_current_match" and data["results"] == []
+    conflict = await harness.query(
+        "D000015421", sources=["tw-nhi"], context={"nhi_exact": True}, limit=1
+    )
+    assert (
+        conflict.status == "partial" and "CONFLICT-" not in conflict.model_dump_json()
+    )
+    assert conflict.data["provider_results"]["tw-nhi"]["resolution"] == "ambiguous"
+    for text, sources, flag in [
+        ("A000015421", ["tw-nhi", "fhir"], True),
+        ("A00001", ["tw-nhi"], True),
+        ("A000015421", ["tw-nhi"], 1),
+    ]:
+        invalid = await harness.query(
+            text, sources=sources, context={"nhi_exact": flag}
+        )
+        assert invalid.errors[0].code == "invalid_nhi_context"
+        assert not invalid.data["providers_queried"]
+
     mixed = await scoped("mismatch", "MedicationStatement")
     assert (
         mixed.errors[0].code == "fhir_access_denied"

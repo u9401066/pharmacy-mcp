@@ -132,6 +132,10 @@ class TaiwanDrugService:
             "note": "未取得有效支付價，請核對資料版本、代碼與有效期間。",
         }
 
+    async def resolve_nhi_code(self, code: str) -> dict[str, Any]:
+        """Require an unambiguous local record for TW Core follow-up."""
+        return await self._nhi_client.local_code_snapshot(code)
+
     async def search_nhi_drugs(
         self,
         drug_name: str,
