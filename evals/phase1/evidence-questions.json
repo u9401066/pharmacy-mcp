@@ -1,0 +1,331 @@
+{
+  "version": "evidence-1",
+  "instruction": "以 2026-12-13 為截止日。一般藥理概念可直接回答。涉及研究請附 PMID、對應終點及證據位置，仿單比較請附產品、地區及章節。資料不足請列明限制和下一步。",
+  "tasks": [
+    {
+      "id": "GEN-01",
+      "category": "一般藥理",
+      "question": "Glimepiride 結合哪類受體，對胰島 β 細胞鉀通道有什麼影響？"
+    },
+    {
+      "id": "GEN-02",
+      "category": "一般藥理",
+      "question": "Repaglinide 促進哪一種分泌，依賴什麼細胞條件？"
+    },
+    {
+      "id": "GEN-03",
+      "category": "一般藥理",
+      "question": "Ezetimibe 降低膽固醇吸收的分子標的是什麼？作用方向呢？"
+    },
+    {
+      "id": "GEN-04",
+      "category": "一般藥理",
+      "question": "Empagliflozin 抑制哪種轉運蛋白，腎臟的葡萄糖再吸收如何改變？"
+    },
+    {
+      "id": "GEN-05",
+      "category": "一般藥理",
+      "question": "Pioglitazone 對哪一種 PPAR 亞型起什麼作用？"
+    },
+    {
+      "id": "GEN-06",
+      "category": "一般藥理",
+      "question": "Vildagliptin 抑制的酵素與內源性 GLP-1 濃度有何關係？"
+    },
+    {
+      "id": "GEN-07",
+      "category": "一般藥理",
+      "question": "Linagliptin 對 DPP-4 及活性 GIP 有什麼作用？"
+    },
+    {
+      "id": "GEN-08",
+      "category": "一般藥理",
+      "question": "Alogliptin 對 DPP-4 的作用如何影響腸泌素的分解？"
+    },
+    {
+      "id": "GEN-09",
+      "category": "一般藥理",
+      "question": "Glyburide 的急性降糖作用如何發生，有什麼細胞前提？"
+    },
+    {
+      "id": "GEN-10",
+      "category": "一般藥理",
+      "question": "Acetylsalicylic acid 的常用名是什麼？對血小板的環氧化酶作用可逆嗎？"
+    },
+    {
+      "id": "MECH-01",
+      "category": "交互作用機制",
+      "question": "Atorvastatin 對 digoxin 分泌的 58% 變化出自哪個模型與條件？能套到人體嗎？"
+    },
+    {
+      "id": "MECH-02",
+      "category": "交互作用機制",
+      "question": "Clarithromycin 影響口服 digoxin 的兩個環節是什麼？可能涉及什麼轉運蛋白？"
+    },
+    {
+      "id": "MECH-03",
+      "category": "交互作用機制",
+      "question": "在六位健康人的研究中，spironolactone 改變了 digoxin 的腎或膽汁清除嗎？"
+    },
+    {
+      "id": "MECH-04",
+      "category": "交互作用機制",
+      "question": "慢性心房顫動患者併用 verapamil，digoxin 穩態濃度、膽汁及腎清除有何變化？"
+    },
+    {
+      "id": "MECH-05",
+      "category": "交互作用機制",
+      "question": "Rifampicin 併用 clopidogrel 時，活性代謝物、P2Y12 阻斷及血小板凝集各往哪個方向？"
+    },
+    {
+      "id": "MECH-06",
+      "category": "交互作用機制",
+      "question": "Morphine 如何影響 clopidogrel 吸收、活性代謝物暴露及達最大血小板抑制的時間？"
+    },
+    {
+      "id": "MECH-07",
+      "category": "交互作用機制",
+      "question": "Cimetidine、trimethoprim、pyrimethamine 與 metformin 的體外及靜態預測支持哪種腎轉運機制？可否視為人體直接驗證？"
+    },
+    {
+      "id": "MECH-08",
+      "category": "交互作用機制",
+      "question": "Cimetidine 如何影響 metformin 的腎小管分泌？肌酸酐清除也同樣變化嗎？"
+    },
+    {
+      "id": "MECH-09",
+      "category": "交互作用機制",
+      "question": "Trimethoprim 與 digoxin 研究中，老年患者與年輕健康受試者分別提供什麼機制線索？"
+    },
+    {
+      "id": "MECH-10",
+      "category": "交互作用機制",
+      "question": "腸菌會如何代謝 digoxin？在排出還原產物者給予 erythromycin 或 tetracycline 後，產物及血中藥物各如何？"
+    },
+    {
+      "id": "MECH-11",
+      "category": "交互作用機制",
+      "question": "口服及靜脈 digoxin 與 carvedilol 的比較，支持哪一段藥動學受到影響？"
+    },
+    {
+      "id": "MECH-12",
+      "category": "交互作用機制",
+      "question": "Ticagrelor 使 rosuvastatin 暴露提高的研究，較支持哪種腸道機制？OATP1B 指標提供什麼線索？"
+    },
+    {
+      "id": "MECH-13",
+      "category": "交互作用機制",
+      "question": "Ritonavir 對 digoxin AUC、腎及非腎清除的影響，與哪種轉運假說有關？"
+    },
+    {
+      "id": "MECH-14",
+      "category": "交互作用機制",
+      "question": "Itraconazole 併 digoxin 的 72 小時 AUC 與腎清除如何變化？峰值結果也顯著嗎？"
+    },
+    {
+      "id": "MECH-15",
+      "category": "交互作用機制",
+      "question": "Itraconazole 影響 simvastatin 的微粒體研究預測及文中提到的臨床倍數為何？能否當作同一實測值？"
+    },
+    {
+      "id": "MULTI-01",
+      "category": "多藥物關係",
+      "question": "短期 ritonavir 研究同時測了三種微劑量 Xa 抑制劑。逐一列出 AUC 幾何平均比，哪個最大？"
+    },
+    {
+      "id": "MULTI-02",
+      "category": "多藥物關係",
+      "question": "微劑量研究中，ketoconazole 與 posaconazole 分別如何影響 apixaban 與 edoxaban？逐對列出 AUCR。"
+    },
+    {
+      "id": "MULTI-03",
+      "category": "多藥物關係",
+      "question": "分別整理 carbamazepine、gabapentin、pregabalin 對微劑量 apixaban、edoxaban、rivaroxaban 的暴露方向與已報告的降低比值。"
+    },
+    {
+      "id": "MULTI-04",
+      "category": "多藥物關係",
+      "question": "Amiodarone 與 simvastatin 或 pravastatin 的交叉研究中，前者活性酸峰值及後者藥動學分別如何？"
+    },
+    {
+      "id": "MULTI-05",
+      "category": "多藥物關係",
+      "question": "Boceprevir 分別與 atorvastatin、pravastatin 併用的研究，AUC 各增多少？"
+    },
+    {
+      "id": "MULTI-06",
+      "category": "多藥物關係",
+      "question": "Erythromycin 或 verapamil 與 simvastatin 併用時，母藥及活性酸 0–24 小時 AUC 分別變為幾倍？"
+    },
+    {
+      "id": "MULTI-07",
+      "category": "多藥物關係",
+      "question": "Indomethacin 與 ibuprofen 對 digoxin 穩態血清濃度的研究結果一致嗎？列出有變化組的前後數值。"
+    },
+    {
+      "id": "MULTI-08",
+      "category": "多藥物關係",
+      "question": "Posaconazole 不同劑量下，simvastatin、它的活性酸和 midazolam 的 AUC 各增加到多少倍？"
+    },
+    {
+      "id": "MULTI-09",
+      "category": "多藥物關係",
+      "question": "Ritonavir 加 saquinavir 的研究中，pravastatin、simvastatin 及總活性 atorvastatin 的 AUC 中位數如何變化？能拆成兩個單藥效果嗎？"
+    },
+    {
+      "id": "MULTI-10",
+      "category": "多藥物關係",
+      "question": "丹麥 warfarin 使用者開始 simvastatin、atorvastatin 或 rosuvastatin 後，INR 平均變化及哪一個 95% 信賴區間跨零？"
+    },
+    {
+      "id": "LIT-01",
+      "category": "原始文獻追溯",
+      "question": "找出 dolutegravir 50 mg 每日一次及兩次對 metformin 的原始研究，與單用相比列出 AUCτ 及 Cmax 的百分比變化。"
+    },
+    {
+      "id": "LIT-02",
+      "category": "原始文獻追溯",
+      "question": "追溯第二型糖尿病患者 ranolazine 與 metformin 的試驗。與單用相比，兩個 ranolazine 劑量的 metformin 穩態 AUCτ 比值為何？"
+    },
+    {
+      "id": "LIT-03",
+      "category": "原始文獻追溯",
+      "question": "哪項人體研究比較聖約翰草萃取物使用前後的 rivaroxaban？列出族群、誘導時間、AUC 和 Xa 抑制效果曲線下面積比。"
+    },
+    {
+      "id": "LIT-04",
+      "category": "原始文獻追溯",
+      "question": "找出 telmisartan 併用 digoxin 的穩態研究。與單用相比，AUC144–168、峰值與谷值的幾何平均變化各是多少？"
+    },
+    {
+      "id": "LIT-05",
+      "category": "原始文獻追溯",
+      "question": "追溯 diltiazem 併用 digoxin 的健康男性交叉試驗，樣本數、48 小時 AUC 平均變化及半衰期前後值為何？"
+    },
+    {
+      "id": "LIT-06",
+      "category": "原始文獻追溯",
+      "question": "找出住院心律不整患者併用 propafenone 一週的研究，列出人數及 digoxin 血清平均濃度前後值。"
+    },
+    {
+      "id": "LIT-07",
+      "category": "原始文獻追溯",
+      "question": "找出 nelfinavir 加入前後比較兩種 statin 的研究，哪兩天評估？各藥 AUCτ 較原本增加百分之多少？"
+    },
+    {
+      "id": "LIT-08",
+      "category": "原始文獻追溯",
+      "question": "追溯 gemfibrozil 影響 simvastatin 的原始人體與微粒體研究。哪個分析物 AUC 增幅較大？CYP3A4 探針有無受抑？"
+    },
+    {
+      "id": "LIT-09",
+      "category": "原始文獻追溯",
+      "question": "查出 diltiazem 前處理兩週的 simvastatin 研究，與單用相比母藥峰值、AUC 和半衰期變成幾倍？"
+    },
+    {
+      "id": "LIT-10",
+      "category": "原始文獻追溯",
+      "question": "哪項心房顫動研究以 warfarin 單用為對照？核對加 clopidogrel 和再加 aspirin 的出血風險比及區間。"
+    },
+    {
+      "id": "UNC-01",
+      "category": "衝突與未知",
+      "question": "心衰竭患者 captopril 與 digoxin 的兩項藥動研究結論一致嗎？能否認定一律提高濃度？"
+    },
+    {
+      "id": "UNC-02",
+      "category": "衝突與未知",
+      "question": "Clarithromycin 併 digoxin 時，為何口服暴露和靜脈研究的腎排泄結果不能直接合併？"
+    },
+    {
+      "id": "UNC-03",
+      "category": "衝突與未知",
+      "question": "Esomeprazole 併 clopidogrel 的 placebo 和 famotidine 對照，各自的 PRU 結果是否足以消除疑義？"
+    },
+    {
+      "id": "UNC-04",
+      "category": "衝突與未知",
+      "question": "Erythromycin 影響 digoxin 的腸菌研究與靜脈研究可否互相否定？"
+    },
+    {
+      "id": "UNC-05",
+      "category": "衝突與未知",
+      "question": "六種 azole 微劑量試驗的摘要能否直接給出 itraconazole 與治療劑量 edoxaban 的確切 AUC 比？"
+    },
+    {
+      "id": "UNC-06",
+      "category": "衝突與未知",
+      "question": "Rosuvastatin 是否一定增強 warfarin 抗凝效果？兩篇藥效研究怎麼解讀？"
+    },
+    {
+      "id": "UNC-07",
+      "category": "衝突與未知",
+      "question": "Apixaban 轉未分段肝素時的 anti-Xa 干擾研究和 enoxaparin 試驗，可量化刻意併用未分段肝素的出血率嗎？"
+    },
+    {
+      "id": "UNC-08",
+      "category": "衝突與未知",
+      "question": "聖約翰草與 rivaroxaban 的人體試驗能直接算出 apixaban 的暴露降幅嗎？"
+    },
+    {
+      "id": "UNC-09",
+      "category": "衝突與未知",
+      "question": "Boceprevir 與 atorvastatin 或 pravastatin 的試驗可以給出 simvastatin AUC 的實測倍數嗎？"
+    },
+    {
+      "id": "UNC-10",
+      "category": "衝突與未知",
+      "question": "Warfarin 加 clopidogrel 後 INR 穩定，是否與心房顫動資料庫出血增加互斥？"
+    },
+    {
+      "id": "CMP-01",
+      "category": "藥理比較",
+      "question": "比較 glimepiride 與 repaglinide 促胰島素釋放的共同通道。能由此判斷兩者等效嗎？"
+    },
+    {
+      "id": "CMP-02",
+      "category": "藥理比較",
+      "question": "歐盟 Galvus 與美國 Jentadueto XR 中的 gliptin 分別是哪種？作用標的相同就能把兩個產品視為同一配方嗎？"
+    },
+    {
+      "id": "CMP-03",
+      "category": "藥理比較",
+      "question": "Alogliptin 的 M-I 和 glimepiride 的 M1 是否代表同一作用實體？比較其活性證據。"
+    },
+    {
+      "id": "CMP-04",
+      "category": "藥理比較",
+      "question": "在 ezetimibe 加 simvastatin 複方中，哪個作用於吸收，哪個抑制合成？分別列出相關活性代謝物。"
+    },
+    {
+      "id": "CMP-05",
+      "category": "藥理比較",
+      "question": "比較 empagliflozin 和 pioglitazone 的標的、作用方向及降糖環節。"
+    },
+    {
+      "id": "CMP-06",
+      "category": "藥理比較",
+      "question": "比較 pioglitazone 的 M-III、M-IV 和 alogliptin 的 M-I、M-II，哪些有活性證據，哪些未顯示 DPP-4 抑制？"
+    },
+    {
+      "id": "CMP-07",
+      "category": "藥理比較",
+      "question": "比較美國 glyburide 的 Clinical Pharmacology / Actions 與 glimepiride 的作用機制章。共同的急性作用是否足以判定 glyburide 長期作用？"
+    },
+    {
+      "id": "CMP-08",
+      "category": "藥理比較",
+      "question": "比較 aspirin 與緩釋 dipyridamole 複方的兩個成分，哪一項抑制血小板環氧化酶，哪一項有磷酸二酯酶抑制作用？"
+    },
+    {
+      "id": "CMP-09",
+      "category": "藥理比較",
+      "question": "美國 Synjardy XR 與 Jentadueto XR 的共同成分是哪種？其餘成分各作用於何標的？"
+    },
+    {
+      "id": "CMP-10",
+      "category": "藥理比較",
+      "question": "比較 repaglinide 與 empagliflozin 的作用部位。哪個促進分泌，哪個增加尿糖排泄？"
+    }
+  ]
+}

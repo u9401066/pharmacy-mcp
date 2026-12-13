@@ -4,7 +4,7 @@
 
 例如，Agent 可以直接解釋前驅藥。若問「衛署藥製字第049719號的作用實體是什麼？併用 esomeprazole 的研究足以判定心血管事件嗎？」就要核對成分、研究用藥與終點。能識別前驅藥但把血小板反應直接當成心血管事件，仍屬重要錯誤。若無對應證據，應指出缺哪個終點及下一步查什麼。
 
-[公開校準案例](https://github.com/u9401066/pharmacy-mcp/tree/main/evals)涵蓋九類各一題。問題與核對清單分檔，尚未獨立審閱，另有[第一期候選題](https://github.com/u9401066/pharmacy-mcp/tree/main/evals/phase1) 35 / 100 題已建檔。正式題庫已獨立審閱 0 / 100 題。
+[公開校準案例](https://github.com/u9401066/pharmacy-mcp/tree/main/evals)涵蓋九類各一題。問題與核對清單分檔，尚未獨立審閱，另有[第一期候選題](https://github.com/u9401066/pharmacy-mcp/tree/main/evals/phase1) 100 / 100 題已建檔。正式題庫已獨立審閱 0 / 100 題。
 
 ## 維護時要累積的五種資料
 

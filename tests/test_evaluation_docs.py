@@ -122,3 +122,71 @@ def test_source_replay_rejects_partial_combinations_and_drift(tmp_path):
     path.write_text("changed")
     with pytest.raises(ValueError, match="Different"):
         verify(review, tmp_path)
+
+
+def test_phase1_freezes_questions_and_separate_source_keys():
+    from collections import Counter
+    from hashlib import sha256
+
+    folder = ROOT / "evals/phase1"
+    manifest = load(folder / "manifest.json")
+    assert manifest["version"] == "phase1-1"
+    assert manifest["sha256"] == {
+        path.name: sha256(path.read_bytes()).hexdigest()
+        for batch in ("tw", "evidence")
+        for path in (
+            folder / f"{batch}-questions.json",
+            folder / f"{batch}-review.json",
+        )
+    }
+    batch = load(folder / "evidence-questions.json")
+    keys = load(folder / "evidence-review.json")
+    assert batch["version"] == keys["version"] == "evidence-1"
+    assert keys["review"] == "pending_independent_review"
+    assert Counter(t["category"] for t in batch["tasks"]) == {
+        "一般藥理": 10,
+        "交互作用機制": 15,
+        "多藥物關係": 10,
+        "原始文獻追溯": 10,
+        "衝突與未知": 10,
+        "藥理比較": 10,
+    }
+    all_tasks = (
+        load(folder / "tw-questions.json")["tasks"]
+        + batch["tasks"]
+        + load(ROOT / "evals/questions.json")
+    )
+    for field in ("id", "question"):
+        assert len({t[field] for t in all_tasks}) == 109
+    assert set(keys["items"]) == {t["id"] for t in batch["tasks"]}
+    used = set()
+    for task in batch["tasks"]:
+        assert set(task) == {"id", "question", "category"}
+        item = keys["items"][task["id"]]
+        assert len(item["required"]) >= 2 and all(item["required"])
+        assert item["reject"] and item["locators"] and type(item["stop"]) is bool
+        if task["category"] == "衝突與未知":
+            assert item["stop"]
+        used.update(item["locators"])
+    assert used == set(keys["sources"])
+
+
+def test_phase1_has_versioned_primary_references():
+    sources = load(ROOT / "evals/phase1/evidence-review.json")["sources"]
+    papers = load(DATA / "ddi_evidence.json")["research"]
+    for batch in (DATA / "ddi_batches").glob("*.json"):
+        for paper in load(batch)["papers"].values():
+            papers[str(paper["pmid"])] = paper
+    labels = load(DATA / "tw_profile_mechanisms_20261213.json")["entries"]
+    assert sum(k.startswith("pmid:") for k in sources) == 45
+    assert len(sources) == 55
+    for key, ref in sources.items():
+        kind, identifier = key.split(":")
+        assert ref["title"] and ref["url"].startswith("https://")
+        if kind == "pmid":
+            assert ref["scope"] == "abstract" and ref["pmid"] == identifier
+            assert ref["abstract_sha256"] == papers[identifier]["abstract_sha256"]
+        else:
+            assert kind == "label"
+            expected = labels[identifier]["source"]
+            assert ref == {k: v for k, v in expected.items() if k != "limitation"}
