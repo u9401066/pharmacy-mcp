@@ -1,0 +1,258 @@
+{
+  "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3",
+  "tfda43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+  "cohort_sha256": "f5c7998bb903eedfd94ec9b1ba5f38db78d385947852f7efcb43cd8c218ea4da",
+  "permits": 1402,
+  "reports": [
+    "e367a80ea6ebf3272fd3f29687533984f6e663bbe87a5972359da9065c87bda2",
+    "cfc0d052410d356880f68af3be9bfa903165b97807be0112024f5011f5f10a6c"
+  ],
+  "profiles": [
+    "73539523e0c7a7e21151d264f07b9fc624383e46efbbf91ecbe3b64a4ab8e298",
+    "62ab8f17eb2318813cb3735b982ebd37cbf9c6991ebf1f5174efbf2beb0f9569"
+  ],
+  "scope": "ingredient_study_links_only",
+  "members_sha256": "a536b2303f3d2a03e25ff16cd6768e2b1d325ab389074ba4368bfe29e21ef947",
+  "before": {
+    "ingredient_groups": 48,
+    "groups_with_studies": 13,
+    "distinct_pmids": 43,
+    "permits_with_any_study": 932,
+    "ingredient_permit_pairs": 2472,
+    "pairs_with_studies": 2140,
+    "material_groups_excluded": 45
+  },
+  "after": {
+    "ingredient_groups": 48,
+    "groups_with_studies": 20,
+    "distinct_pmids": 61,
+    "permits_with_any_study": 932,
+    "ingredient_permit_pairs": 2472,
+    "pairs_with_studies": 2291,
+    "material_groups_excluded": 45
+  },
+  "changes": [
+    {
+      "ingredient": "ascorbic acid",
+      "permits": 10,
+      "before": [],
+      "after": [
+        "31819875",
+        "8218961"
+      ],
+      "scope": "route_and_absorption"
+    },
+    {
+      "ingredient": "chlormezanone",
+      "permits": 18,
+      "before": [],
+      "after": [
+        "1815974",
+        "1936060"
+      ],
+      "scope": "age_and_accumulation"
+    },
+    {
+      "ingredient": "chlorzoxazone",
+      "permits": 22,
+      "before": [],
+      "after": [
+        "11736864",
+        "16397290",
+        "31222796",
+        "8513656",
+        "9597564"
+      ],
+      "scope": "probe_disposition"
+    },
+    {
+      "ingredient": "riboflavin",
+      "permits": 35,
+      "before": [],
+      "after": [
+        "24264046",
+        "8604671"
+      ],
+      "scope": "vitamin_transport"
+    },
+    {
+      "ingredient": "salicylamide",
+      "permits": 22,
+      "before": [],
+      "after": [
+        "5080420",
+        "7104464"
+      ],
+      "scope": "conjugation"
+    },
+    {
+      "ingredient": "thiamine",
+      "permits": 35,
+      "before": [],
+      "after": [
+        "22305197",
+        "37151050"
+      ],
+      "scope": "vitamin_transport"
+    },
+    {
+      "ingredient": "thiamine disulfide",
+      "permits": 9,
+      "before": [],
+      "after": [
+        "35725834",
+        "38945083",
+        "39302148"
+      ],
+      "scope": "disulfide_metabolism"
+    }
+  ],
+  "separate_contrasts": {
+    "ethenzamide": {
+      "status": "unresolved",
+      "pmid": "32147623"
+    }
+  },
+  "without_study_links": [
+    {
+      "ingredient": "potassium guaiacolsulfonate",
+      "permits": 67,
+      "next_step": "另查明確使用 potassium guaiacolsulfonate 的人體排痰或清除研究。分析法、標準品與不同鹽類不能補足此缺口。"
+    },
+    {
+      "ingredient": "apronalide",
+      "permits": 10,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "ergotamine",
+      "permits": 10,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "carbinoxamine",
+      "permits": 9,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "carisoprodol",
+      "permits": 8,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "orphenadrine",
+      "permits": 8,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "tramadol",
+      "permits": 8,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "diphenhydramine",
+      "permits": 7,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "mephenoxalone",
+      "permits": 6,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "taurine",
+      "permits": 6,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "niacinamide",
+      "permits": 5,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "pentoxyverine",
+      "permits": 5,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "prosultiamine",
+      "permits": 5,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "pyridoxine",
+      "permits": 4,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "tipepidine",
+      "permits": 4,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "scopolamine",
+      "permits": 3,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "dyphylline",
+      "permits": 2,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "glyburide",
+      "permits": 2,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "methyltestosterone",
+      "permits": 2,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "pantothenic acid",
+      "permits": 2,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "ammonium chloride",
+      "permits": 1,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "bromhexine",
+      "permits": 1,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "cyanocobalamin",
+      "permits": 1,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "dimenhydrinate",
+      "permits": 1,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "ephedrine",
+      "permits": 1,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "meclizine",
+      "permits": 1,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "phenobarbital",
+      "permits": 1,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    },
+    {
+      "ingredient": "quinine",
+      "permits": 1,
+      "next_step": "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+    }
+  ]
+}

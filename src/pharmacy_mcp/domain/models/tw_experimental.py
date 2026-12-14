@@ -445,6 +445,12 @@ class EndpointEvidence(Strict):
         "mucus_and_reflex",
         "sedation_and_disposition",
         "cough_and_cyp",
+        "vitamin_transport",
+        "probe_disposition",
+        "conjugation",
+        "age_and_accumulation",
+        "route_and_absorption",
+        "disulfide_metabolism",
     ]
     searches: list[str] = Field(min_length=1)
     studies: list[EndpointStudy] = Field(min_length=1)

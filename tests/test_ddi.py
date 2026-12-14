@@ -904,17 +904,19 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-probes-queue.json"
+    path = (
+        SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-kinetics-queue.json"
+    )
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 119 and result["counts"] == {"endpoint": 8, "signal": 6}
+    assert result["pairs"] == 123 and result["counts"] == {"endpoint": 8, "signal": 7}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 5,
+        "search_history": 6,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -1263,3 +1265,63 @@ def test_registry_rejects_false_precision_and_double_counting():
     ):
         with pytest.raises(ValueError):
             RegistrySignal.model_validate({**signal, **update})
+
+
+@pytest.mark.asyncio
+async def test_oral_probe_keeps_table_separate_from_abstract_and_single_timepoint():
+    from pharmacy_mcp.domain.models.ddi_batch import Finding
+
+    cli = runpy.run_path(str(SCRIPT))
+    baseline = cli["audit"]("20261214-z03-probes")
+    current = cli["audit"]("20261214-z05-cocktail")
+    delta = cli["diff"](baseline, current)
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-kinetics.json"
+    assert json.loads(json.dumps(delta)) == json.loads(path.read_bytes())
+    assert (
+        delta["fixed_pairs"] == 119
+        and delta["linked_before"] == delta["linked_after_on_baseline"] == 112
+    )
+    assert (current["pairs"], current["linked_pairs"], current["papers"]) == (
+        123,
+        116,
+        117,
+    )
+    assert len(delta["unlinked"]) == 7 and len(delta["open"]) == 15
+    reply = await PharmacyHarness().query(
+        "midazolam", sources=["ddi-evidence"], context={"partner": "chlorzoxazone"}
+    )
+    assert reply.status == "partial"
+    page = reply.data["provider_results"]["ddi-evidence"]
+    assert (
+        page["uncertainty"] == "unresolved"
+        and page["open_questions"][0]["scope"] == "signal"
+    )
+    paper = page["research"]["31222796"]
+    assert paper["checked"] == "fulltext_section"
+    assert any(
+        s.uri == paper["url"] and s.version == paper["html_sha256"]
+        for s in reply.sources
+    )
+    table, cocktail = page["claims"][0]["studies"]
+    assert cocktail["pmid"] == "11736864" and "oral_auc_strata" not in cocktail
+    low, high = table["oral_auc_strata"]
+    assert low["auc_obs_gmr"] == 0.97 and low["ci90"] == [0.77, 1.21]
+    assert high["auc_obs_gmr"] == 2.5 and high["abstract_auc_fold"] == 2
+    assert low["n"] == high["n"] == table["kinetic_arm"]["participants"] == 12
+    for rows in (
+        [low, low],
+        [high, low],
+        [low, {**high, "n": 13}],
+        [low, {**high, "ci90": [0.77, 1.21]}],
+    ):
+        with pytest.raises(ValueError):
+            Finding.model_validate({**table, "oral_auc_strata": rows})
+    with pytest.raises(ValueError, match="Wrong midazolam"):
+        cli["midazolam_table"](b"Table 4. N = 12 12")
+    (claim,) = lookup("chlorzoxazone", partner="aspirin")["claims"]
+    assert claim["direction"] == "undetermined"
+    assert claim["studies"][0]["measurements"]["oral_clearance_p"] == 0.24
+    (claim,) = lookup("chlorzoxazone", partner="disulfiram")["claims"]
+    assert claim["studies"][0]["measurements"]["clearance_percent_of_control"] == 15
+    (claim,) = lookup("thiamine", partner="trimethoprim")["claims"]
+    assert claim["studies"][0]["measurements"] == {"auc_p": 0.031}

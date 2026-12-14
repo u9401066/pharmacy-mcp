@@ -13,7 +13,7 @@ from tw_profile_gaps import reconcile
 
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
-from pharmacy_mcp.domain.models.tw_formulation import ProductNameFormula
+from pharmacy_mcp.domain.models.tw_formulation import PackFormula, ProductNameFormula
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 from pharmacy_mcp.infrastructure.storage.tw_graph import connect
 
@@ -23,6 +23,28 @@ def expected_names(permit, codes, ordinary, scoped):
     return {name for name, ids in ordinary.items() if codes & ids} | {
         name for (p, code), name in scoped.items() if p == permit and code in codes
     }
+
+
+def scoped_names(book, evidence):
+    """Use only form- and permit-bound identities, including prepared materials."""
+    scoped = {
+        (p, formula.code): formula.ingredient
+        for batch in book.combinations
+        for p, formula in batch.permits.items()
+        if isinstance(formula, (ProductNameFormula, PackFormula))
+        and formula.ingredient in evidence
+    }
+    for permit, prep in book.preparations.items():
+        if prep.stop is not None:
+            continue
+        for code, part in prep.parts.items():
+            if (
+                part.ingredient in evidence
+                and scoped.setdefault((permit, code), part.ingredient)
+                != part.ingredient
+            ):
+                raise ValueError("Conflicting permit-specific identities")
+    return scoped
 
 
 def check_product(product, mapping, expected, evidence, refs, warnings):
@@ -93,12 +115,7 @@ async def replay(args):
         raise ValueError("Wrong endpoint evidence version")
     evidence = {k: v.model_dump(mode="json") for k, v in book.endpoint_evidence.items()}
     ordinary = {name: set(book.ingredients[name].names) for name in evidence}
-    scoped = {
-        (p, formula.code): formula.ingredient
-        for batch in book.combinations
-        for p, formula in batch.permits.items()
-        if isinstance(formula, ProductNameFormula) and formula.ingredient in evidence
-    }
+    scoped = scoped_names(book, evidence)
     expected = {}
 
     def capture(product):

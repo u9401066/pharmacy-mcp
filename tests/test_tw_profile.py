@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/84"
+    assert data["schema"] == "tw-profile/85"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -8897,3 +8897,43 @@ def test_reject_promotion_of_model_to_observed_effect():
     batch.endpoint_evidence["noscapine"].studies[-1].observations[0].result = "increase"
     with pytest.raises(ValueError, match="ingredient study scope"):
         prior.extend(batch, digest)
+
+
+@pytest.mark.asyncio
+async def test_disposition_cannot_merge_vitamin_derivatives_or_age_groups(
+    tmp_path, monkeypatch
+):
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles()
+
+    def first(name):
+        return next(iter(book.ingredients[name].names.items()))
+
+    harness = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {
+            "A": [first("thiamine")],
+            "B": [first("thiamine disulfide")],
+            "C": [first("chlormezanone")],
+            "D": [first("chlorzoxazone"), ("0000", "unknown")],
+        },
+    )
+    a = await read(harness, "A", interactor="trimethoprim")
+    b = await read(harness, "B", interactor="trimethoprim")
+    c = await read(harness, "C")
+    d = await read(harness, "D", interactor="midazolam")
+    assert a["ddi"][0]["result"]["claims"][0]["affected"] == "thiamine"
+    assert not b["ddi"][0]["result"]["claims"]
+    group = b["products"][0]["mechanisms"]["thiamine disulfide"]["endpoint_evidence"]
+    assert {s["model"] for s in group["studies"]} == {"animal", "in_vitro"}
+    assert (
+        group["product_effect"] == "not_established"
+        and group["clinical_target"] is None
+    )
+    group = c["products"][0]["mechanisms"]["chlormezanone"]["endpoint_evidence"]
+    age, repeat = group["studies"]
+    assert age["participants"] == 13 and repeat["participants"] is None
+    assert "7 of 10" in repeat["observations"][0]["stratum"]
+    assert not d["products"][0]["mechanisms"] and not d["ddi"]

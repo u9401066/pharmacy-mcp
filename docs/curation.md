@@ -42,11 +42,11 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第八十四版](architecture/audits/tw-profile-gaps-r4-v84.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第八十五版](architecture/audits/tw-profile-gaps-r4-v85.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
-[14 組研究待辦](architecture/audits/ddi-20261214-probes-queue.json)可藉由 ddi_update.py review-queue 重建。若下一批僅新增研究而沒有處理既有缺口，載入與差異稽核均拒絕悄悄移除或重新分類待辦。
+[15 組研究待辦](architecture/audits/ddi-20261214-kinetics-queue.json)可藉由 ddi_update.py review-queue 重建。若下一批僅新增研究而沒有處理既有缺口，載入與差異稽核均拒絕悄悄移除或重新分類待辦。
 
 - 來源建檔以原始版本、雜湊、章節、司法管轄區及觀測日期為單位。藥證、成分、原始研究、交互作用終點及產品異動各自有分母。維持來源變更、編碼衝突與缺證三種待辦。
 - 查核交互作用先看 [研究取證流程](architecture/ddi-evidence.md)。資料收錄與查詢輸出分開。研究命中須確認對象、途徑、對照、時間與終點後才可建立關聯。
@@ -58,7 +58,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v84.json .cache/v84-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v83.json --bind-current docs/architecture/audits/ddi-20261214-probes-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v85.json .cache/v85-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v84.json --bind-current docs/architecture/audits/ddi-20261214-kinetics-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/84`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -1276,7 +1276,49 @@ uv run python scripts/tw_history_inventory.py .cache/tw/r4.db .cache/tw/r11.db .
 
 [固定群組](architecture/audits/tw-profile-gaps-r4-v71.json)由 1,226 增至 1,227/1,402（87.45% → 87.52%），缺漏 86、含混 89，零退步。[494 例](architecture/audits/tw-profile-cases-r11-v71.json)僅上述兩例變更。沿用[上游重取紀錄](architecture/audits/tw-20261214-selection-v70.json)及 r11、健保 r2。[完整度](architecture/audits/tw-20261214-completeness-r11-v71.json)仍未達標。新映射的 017425 也缺至少一項單一標的，合計 928 張。研究終點缺口 8、未解差異 6、未連 PMID 的配對 7。
 
+### Disposition studies
+
+第 85 版沿用 r12 和健保 r2。[固定 2,472 組成分與藥證](architecture/audits/tw-20261214-target-diff-r12-v85.json)中，有研究的配對從 2,140 增至 2,291（86.57% → 92.68%），13 → 20/48 群、43 → 61 篇不重複 PMID。其餘 28 群、181 組列在 without_study_links。收錄條件是有對應成分的原始藥理研究，包含體外與動物研究。[完整度](architecture/audits/tw-20261214-completeness-r12-v85.json)仍未達標，1,231/1,402 張已映射，171 張停止，已映射中 932 張至少一項缺單一標的。
+
+```jsonl
+{"query":"衛署藥製字第002573號","sources":["tw-profile"],"context":{"interactor":"midazolam"}}
+{"query":"內衛藥製字第000050號","sources":["tw-profile"],"context":{"interactor":"trimethoprim"}}
+{"query":"衛署藥製字第019260號","sources":["tw-profile"]}
+```
+
+| 成分與新增配對 | Agent 應保留的條件 |
+|---|---|
+| riboflavin 35 | [健康成人口服與靜注](https://pubmed.ncbi.nlm.nih.gov/8604671/)的吸收估值限該模型。[RFVT3](https://pubmed.ncbi.nlm.nih.gov/24264046/) 的證據來自細胞與小鼠。 |
+| thiamine 35 | [HCl 試驗](https://pubmed.ncbi.nlm.nih.gov/22305197/)不能推到其他鹽類。[7 人交叉試驗](https://pubmed.ncbi.nlm.nih.gov/37151050/)併用 trimethoprim 時 AUC 上升，p = 0.031，未列倍數。 |
+| chlorzoxazone 22 | [探針研究](https://pubmed.ncbi.nlm.nih.gov/9597564/)的 16 人中僅 6 人參與兩劑量比較。另見[併用研究](architecture/ddi-evidence.md#dose-strata)。 |
+| salicylamide 22 | [飲食改變結合物比例](https://pubmed.ncbi.nlm.nih.gov/7104464/)時，吸收程度未見顯著差異。摘要的倍數排印不明，未轉錄數值。[發熱與外部加熱](https://pubmed.ncbi.nlm.nih.gov/5080420/)的排泄半衰期變化方向不同。 |
+| chlormezanone 18 | [5 名年輕志願者、8 名高齡患者](https://pubmed.ncbi.nlm.nih.gov/1815974/)的單次暴露資料與[重複給藥後停藥](https://pubmed.ncbi.nlm.nih.gov/1936060/)分列。7/10 僅限後者第三組，摘要截短。 |
+| ascorbic acid 10 | [9 人口服模型](https://pubmed.ncbi.nlm.nih.gov/8218961/)與[犬隻靜脈試驗](https://pubmed.ncbi.nlm.nih.gov/31819875/)分開。057190 的每包配方及 024428 的製備原料只按該證核對。 |
+| thiamine disulfide 9 | [動物](https://pubmed.ncbi.nlm.nih.gov/35725834/)及[體外研究](https://pubmed.ncbi.nlm.nih.gov/39302148/)不能推論人體效果。尚未收錄該成分的人體試驗。 |
+
+取證使用 PubMed Search MCP 0.12.0，按[批次](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_profile_mechanisms_20261214bb.json)的 searches 執行 unified_search，指定 pubmed、JSON、上限 40，按 studies 順序取 fetch_article_details。交互作用的五篇與此批重疊，不重複計數。所有觀察未獨立覆核，不能作為產品效應或處方依據。
+
+另於 2026-12-14 檢索下式，返回 33 項，未找到可直接核實成分及排痰終點的原始研究。PMID 5610819、5129517 題錄均缺摘要，待取原刊核對配方。這 67 組仍待補。
+
+```text
+(sulfogaiacol OR sulfoguaiacol OR thiocol OR sulphoguaiacol OR guaiacolsulfonic OR guaiacolsulphonic OR guaiacolsulphonate OR guaiacolsulfonate OR guaiacol sulphonate OR guaiacol sulfonate) AND (sputum OR mucus OR expectorant OR cough OR bronchitis OR airway)
+```
+
+[逐證重播](architecture/audits/tw-20261214-endpoints-r12-v85.json)檢查 12 種成分，涵蓋 399 張已映射及 171 張停止藥證。354 張至少一項成分連到這批人體研究，不能推論整個複方都經人體驗證。[495 例](architecture/audits/tw-20261214-cases-delta-r12-v85.json)沿用第 83 版案例，核對輸出 SHA-256 與 replay_sha256。
+
+```bash
+d=docs/architecture/audits
+uv run --locked python scripts/tw_target_diff.py .cache/tw/r12.db .cache/p82/verified/tfda-43.csv "$d/tw-profile-gaps-r4-v84.json" "$d/tw-profile-gaps-r4-v85.json" .cache/diff85.json --through 20261214ba 20261214bb
+cmp .cache/diff85.json "$d/tw-20261214-target-diff-r12-v85.json"
+uv run --locked python scripts/tw_endpoint_replay.py .cache/tw/r12.db .cache/p82/verified/tfda-43.csv "$d/tw-profile-gaps-r4-v85.json" .cache/endpoints85.json
+cmp .cache/endpoints85.json "$d/tw-20261214-endpoints-r12-v85.json"
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r12.db .cache/cases85.json
+sha256sum .cache/cases85.json
+```
+
 ### Ingredient endpoints
+
+下列第 84 版重播使用 `009786d`。目前版本請見[第 85 版](#disposition-studies)。
 
 第 84 版以第 83 版為基線，沿用 TFDA r12 和健保 r2。用下列查詢按成分讀取研究，回傳 partial。觀測僅限所引研究，未獨立覆核。
 

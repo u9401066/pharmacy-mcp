@@ -2565,6 +2565,19 @@ def main():
     verify_prescription(args.folder, book)
     verify_grouped_prescription(args.folder, book)
     verify_spelling(args.folder, book)
+    for name in (
+        "thiamine",
+        "riboflavin",
+        "thiamine disulfide",
+        "ascorbic acid",
+        "chlorzoxazone",
+        "salicylamide",
+        "chlormezanone",
+    ):
+        if group := book.endpoint_evidence.get(name):
+            verify_studies(
+                args.folder, group, "endpoint-" + name, (0,) * len(group.studies)
+            )
     if book.identity_evidence:
         name = "potassium guaiacolsulfonate"
         verify_studies(

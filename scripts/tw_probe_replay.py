@@ -8,6 +8,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from curation import read
+from ddi_update import midazolam_table
 from tw_target_diff import collect
 
 from pharmacy_mcp.application.harness import PharmacyHarness
@@ -147,10 +148,45 @@ def check_series(page, refs, capture=None):
         raise ValueError("Review PMC narrative and table independently")
 
 
+KINETICS = {
+    ("chlorzoxazone", "midazolam"): {"31222796", "11736864"},
+    ("chlorzoxazone", "aspirin"): {"16397290"},
+    ("chlorzoxazone", "disulfiram"): {"8513656"},
+    ("thiamine", "trimethoprim"): {"37151050"},
+}
+
+
+def check_table(page, capture):
+    paper = page["research"]["31222796"]
+    (claim,) = page["claims"]
+    (study,) = [f for f in claim["studies"] if f["pmid"] == "31222796"]
+    low, high = study["oral_auc_strata"]
+    if (
+        page["uncertainty"] != "unresolved"
+        or page["open_questions"][0]["scope"] != "signal"
+        or claim["affected"] != "midazolam"
+        or low["auc_obs_gmr"] != 0.97
+        or high["auc_obs_gmr"] != 2.50
+        or high["abstract_auc_fold"] != 2
+        or "abstract_auc_fold" in low
+        or low["n"] != 12
+        or high["n"] != 12
+        or study["locator"] != "Table 4, AUCobs and abstract"
+    ):
+        raise ValueError("Changed AUC estimates, exposure or follow-up")
+    if capture:
+        raw = capture.read_bytes()
+        if (
+            sha256(raw).hexdigest() != paper["html_sha256"]
+            or midazolam_table(raw) != study["oral_auc_strata"]
+        ):
+            raise ValueError("Changed table 4 capture")
+
+
 async def replay(args):
     report, digest = read(args.fixed)
     with closing(connect(args.database)) as db:
-        current, groups = collect(db, args.tfda43, report, "20261214ba")
+        current, groups = collect(db, args.tfda43, report, None)
     by_name = {g["name"]: g for g in groups if g["kind"] == "ingredient"}
     ingredient = by_name["noscapine"]
     material = by_name[MATERIAL]
@@ -161,7 +197,7 @@ async def replay(args):
         or len(set(material["permits"])) != 67
         or len(set(ingredient["permits"])) != 39
     ):
-        raise ValueError("Expected v84 study groups")
+        raise ValueError("Unexpected probe or analytical groups")
     settings.tw_graph_path = str(args.database.resolve())
     harness = PharmacyHarness()
     direct = {}
@@ -190,9 +226,25 @@ async def replay(args):
                 raise ValueError("Missing direct probe")
             if direct.setdefault(partner, page) != page:
                 raise ValueError("Direction-dependent result")
-    (snapshot,) = {page["snapshot"] for page in direct.values()}
+    kinetics = {}
+    for pair, pmids in KINETICS.items():
+        for a, b in (pair, pair[::-1]):
+            reply = await harness.query(
+                a, sources=["ddi-evidence"], context={"partner": b}
+            )
+            page = reply.data["provider_results"]["ddi-evidence"]
+            if (
+                reply.status != ("partial" if "31222796" in pmids else "ok")
+                or set(page["research"]) != pmids
+                or page["truncated"]
+                or kinetics.setdefault(pair, page) != page
+            ):
+                raise ValueError("Changed pair, evidence or query direction")
+            if "31222796" in pmids:
+                check_table(page, args.table)
+    (snapshot,) = {p["snapshot"] for p in (*kinetics.values(), *direct.values())}
 
-    async def query(permit, partner):
+    async def query(permit, name, partner):
         response = await harness.query(
             permit,
             sources=["tw-profile"],
@@ -213,17 +265,32 @@ async def replay(args):
         if not partner:
             check_material(product["mechanisms"][MATERIAL], refs)
             return
-        (row,) = [r for r in data["ddi"] if r["query"] == "noscapine"]
+        (row,) = [r for r in data["ddi"] if r["query"] == name]
+        expected = direct[partner] if name == "noscapine" else kinetics[name, partner]
         if (
             row["permit"] != permit
             or row["context"] != {"system": "drug", "partner": partner}
-            or row["result"] != direct[partner]
+            or row["result"] != expected
         ):
             raise ValueError("Nested DDI and direct pair disagree")
         studies = {
             s["pmid"]: s
-            for s in product["mechanisms"]["noscapine"]["endpoint_evidence"]["studies"]
+            for s in product["mechanisms"][name]["endpoint_evidence"]["studies"]
         }
+        if name != "noscapine":
+            for pmid, paper in expected["research"].items():
+                if (
+                    studies[pmid]["abstract_sha256"] != paper["abstract_sha256"]
+                    or (
+                        paper["url"],
+                        paper.get("html_sha256") or paper["abstract_sha256"],
+                    )
+                    not in refs
+                ):
+                    raise ValueError(
+                        "Missing or mismatched ingredient / interaction source"
+                    )
+            return
         if partner in PROBES:
             check_probe(partner, row["result"], studies[PMID])
             return
@@ -249,8 +316,12 @@ async def replay(args):
             ):
                 raise ValueError("Missing model context")
 
-    tasks = [(p, partner) for p in ingredient["permits"] for partner in direct]
-    tasks.extend((p, None) for p in material["permits"])
+    tasks = [
+        (p, "noscapine", partner) for p in ingredient["permits"] for partner in direct
+    ]
+    tasks.extend((p, MATERIAL, None) for p in material["permits"])
+    for name, partner in kinetics:
+        tasks.extend((p, name, partner) for p in by_name[name]["permits"])
     for i in range(0, len(tasks), 4):
         await asyncio.gather(*(query(*task) for task in tasks[i : i + 4]))
     return {
@@ -261,7 +332,18 @@ async def replay(args):
         "ddi_snapshot": snapshot,
         "registry_sha256": direct["warfarin"]["registry_sha256"],
         "registry_pmids": [s["pmid"] for s in direct["warfarin"]["registry_signals"]],
-        "direct_queries": 2 * len(direct),
+        "direct_queries": 2 * (len(direct) + len(kinetics)),
+        "kinetics": [
+            {
+                "pair": list(pair),
+                "pmids": sorted(page["research"]),
+                "uncertainty": page["uncertainty"],
+            }
+            for pair, page in kinetics.items()
+        ],
+        "table4_sha256": kinetics["chlorzoxazone", "midazolam"]["research"]["31222796"][
+            "html_sha256"
+        ],
         "product_queries": len(tasks),
         "groups": {
             g["name"]: {
@@ -270,7 +352,12 @@ async def replay(args):
                     "\n".join(sorted(g["permits"])).encode()
                 ).hexdigest(),
             }
-            for g in (ingredient, material)
+            for g in (
+                ingredient,
+                material,
+                by_name["thiamine"],
+                by_name["chlorzoxazone"],
+            )
         },
         "pair_resolution": {k: v["resolution"] for k, v in direct.items()},
         "probe_study": PMID,
@@ -287,6 +374,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--capture", nargs=2, metavar=("SWEDIS_HTML", "RELIS_HTML"), type=Path
     )
+    parser.add_argument("--table", type=Path)
     args = parser.parse_args()
     result = asyncio.run(replay(args))
     with args.output.open("x") as dest:

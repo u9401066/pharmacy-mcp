@@ -1,5 +1,32 @@
 # 交互作用機制圖譜與文獻回查
 
+## Dose strata
+
+```jsonl
+{"query":"chlorzoxazone","sources":["ddi-evidence"],"context":{"partner":"midazolam"}}
+{"query":"31222796","sources":["ddi-evidence"],"context":{"system":"pmid"}}
+{"query":"衛署藥製字第002573號","sources":["tw-profile"],"context":{"interactor":"midazolam"}}
+```
+
+[原文 2.1 節、3.3 節及表 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC6783597/#bcp14040-tbl-0004)比較同一批 12 名健康志願者單用口服 midazolam 0.003 mg 與另外兩個條件。先前劑量遞增階段採兩組各 6 人，不能將該分母用於交互作用階段。
+
+| 研究中的 chlorzoxazone | midazolam 觀察期間 AUC 幾何平均比 | 90% 信賴區間 | p |
+|---|---:|---|---:|
+| 0.1 mg 口服溶液 | 0.97 | 0.77–1.21 | 0.8525 |
+| 500 mg 錠劑 | 2.50 | 2.09–2.98 | <0.0001 |
+
+在 claims[].studies[] 按 PMID 取 oral_auc_strata。摘要及討論概述為兩倍，表 4 和 3.3 節為 2.50。保留 source_discrepancy，需核對摘要所指時窗或作者說明。不能自行視為四捨五入，也不能改報為外推至無窮大的 AUC。劑型與劑量同時變動，不推定安全閾值。[另一研究](https://pubmed.ncbi.nlm.nih.gov/11736864/)比較多種探針同時使用時的兩小時代謝物與原藥濃度比，不能用來裁定上述倍數。
+
+同一成分亦可作為受影響的 CYP2E1 探針。[disulfiram 研究](https://pubmed.ncbi.nlm.nih.gov/8513656/)的清除率降至對照的 15%。[aspirin 研究](https://pubmed.ncbi.nlm.nih.gov/16397290/)口服清除率未見顯著差異。與[trimethoprim 和 thiamine](https://pubmed.ncbi.nlm.nih.gov/37151050/)一同建檔。[差異](audits/ddi-20261214-kinetics.json)保留原 112/119 組連結，擴大後 116/123 組，論文 112 → 117 篇，7 組仍無研究連結。原先 8 項終點和 6 項差異全部保留，新增表 4 差異。另列的[通報](#registry-signals)不併入。
+
+[重播](audits/tw-20261214-probes-r12-v85.json)共 16 次直接雙向查詢與 324 次藥證查詢，包括先前 223 次及新增 22 張各三個配對、35 張各一個配對。可選擇加上 `--table /path/to/PMC6783597.html` 核對 2026-12-14 取得的 PMC 原件。程式比對完整指紋、PMID、DOI、表頭、分母、估值及信賴區間。原件變動須另行複核。藥證僅用於確認成分，不代表臺灣產品曾接受該試驗。
+
+```bash
+d=docs/architecture/audits
+uv run --locked python scripts/tw_probe_replay.py .cache/tw/r12.db .cache/p82/verified/tfda-43.csv "$d/tw-profile-gaps-r4-v85.json" .cache/probes85.json
+cmp .cache/probes85.json "$d/tw-20261214-probes-r12-v85.json"
+```
+
 ## Registry signals
 
 同一個問題，三種能回答的範圍。先查[臺灣複方的成分](../curation.md#ingredient-endpoints)，再按配對或文獻鍵找直接資料。
@@ -37,7 +64,7 @@
 
 ### Replay registry queries
 
-使用 2026.12.14.84.1 證據包、同版 r12 與 TFDA 43。重播 8 次雙向查詢和 223 次藥證查詢（39 張各 4 次，另 67 張原料分析各 1 次）。只核對原有觀察。另加 `--capture /path/to/PMC2291222.html /path/to/RELIS.html` 可逐項比對本機原件，頁面指紋異動須重新覆核。未提供原件時只重播查詢。
+此段重播使用 `009786d` 與 2026.12.14.84.1 證據包、同版 r12 與 TFDA 43。重播 8 次雙向查詢和 223 次藥證查詢（39 張各 4 次，另 67 張原料分析各 1 次）。只核對原有觀察。另加 `--capture /path/to/PMC2291222.html /path/to/RELIS.html` 可逐項比對本機原件，頁面指紋異動須重新覆核。未提供原件時只重播查詢。
 
 ```bash
 d=docs/architecture/audits
@@ -162,7 +189,7 @@ uv run --locked python scripts/ddi_label_history.py .cache/aciphex --observed 20
 - P08124 須找到 simvastatin 或其酸型實測組，其他 statin 的暴露量不能移用。
 - E3810-A001-102 須核對申辦者原報告與標示沿革。維持量相差十倍，採樣點仍不明，保留差異並停止劑量推論。
 
-[本次追查清單](audits/ddi-20261214-actions-probes.json)以[原始搜尋待辦](audits/ddi-20261214-probes-queue.json)為基線，逐一重播 14 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，五組沿用原先的追查方向。消融研究已計入搜尋紀錄，8 項終點與 6 項差異仍未解。
+[本次追查清單](audits/ddi-20261214-actions-kinetics.json)以[原始搜尋待辦](audits/ddi-20261214-kinetics-queue.json)為基線，逐一重播 15 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，六組依搜尋紀錄追查。消融研究已計入搜尋紀錄，8 項終點與 7 項差異仍未解。
 
 | 後續證據 | 組數 | 判讀例 |
 |---|---:|---|
@@ -170,11 +197,11 @@ uv run --locked python scripts/ddi_label_history.py .cache/aciphex --observed 20
 | 來源適用範圍 | 2 | boceprevir 與其他 statin 的測量不能替代 simvastatin |
 | 病例 | 1 | simvastatin 與 voriconazole 的病例沒有發生率分母 |
 | 藥動學表格 | 2 | edoxaban 與 itraconazole 的數值衝突仍在，禁止回填比值 |
-| 原始查證紀錄 | 5 | apixaban 與 heparin 仍須確認實際同時暴露與出血事件分母 |
+| 原始查證紀錄 | 6 | apixaban 與 heparin 仍須確認實際同時暴露與出血事件分母 |
 
 ```sh
-uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-probes-queue.json .cache/actions.json
-cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-probes.json
+uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-kinetics-queue.json .cache/actions.json
+cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-kinetics.json
 ```
 
 輸出使用新檔名。來源清單和本機圖譜不一致、結果截斷、雙向資料不同或衝突消失時停止。新搜尋批次需另行建立 review-queue 並比較差異，保留歷史清單。藥審、表格、病例及範圍資料各自固定來源指紋。這份衍生清單保留在 Git，可由原始碼發行包重建。
@@ -425,7 +452,7 @@ uv run --locked python scripts/ddi_update.py review-queue .cache/review-queue.js
 {"query":"apixaban","sources":["ddi-evidence"],"context":{"system":"compare","axis":"study","partner":"rivaroxaban"}}
 ```
 
-三種 `signal` 共 6 組。結果不一致 `discordant_results` 有 3 組，研究條件有別 `context_difference` 有 2 組，同一來源內的數值待釐清 `source_discrepancy` 有 1 組。查詢有未解差異時回傳 `partial` 和 `uncertainty=unresolved`。其餘標為 `not_assessed`，未宣稱一致。依配對去重，同一訊號可能出現在不同仿單終點。
+定量圖譜的三種 `signal` 共 7 組。結果不一致 `discordant_results` 有 3 組，研究條件有別 `context_difference` 有 2 組，同一來源內的數值待釐清 `source_discrepancy` 有 2 組。查詢有未解差異時回傳 `partial` 和 `uncertainty=unresolved`。其餘標為 `not_assessed`，未宣稱一致。依配對去重，同一訊號可能出現在不同仿單終點。
 
 例如 captopril 與 digoxin 併用七天，[NYHA IV 的 8 人研究](https://pubmed.ncbi.nlm.nih.gov/11471775/) 報告 digoxin 峰濃度增加，[NYHA I–II 的 12 人研究](https://pubmed.ncbi.nlm.nih.gov/1711623/) 未見顯著變化。疾病嚴重度、樣本量與基線暴露是待檢驗的變因。單靠兩篇摘要無法證實效應修飾。另一例 itraconazole 與 edoxaban，表格和結果段的比值疑義仍未解，本批保留方向並暫缺比值。
 

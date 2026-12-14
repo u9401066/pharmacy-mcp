@@ -156,6 +156,10 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
     warnings = [
         "人體藥動學限於列出的試驗條件，不能推定個別產品的效應、調整劑量或外推整類藥物。"
     ]
+    if any(s.get("oral_auc_strata") for s in findings):
+        warnings.append(
+            "請按 oral_auc_strata 分列觀察期間的 AUC 比值及摘要概述。未見改變不等於比值為 1，不能由兩點推算劑量閾值。"
+        )
     if any(arm["observation"] == "no_apparent_change" for arm in arms):
         warnings.append(
             "有研究未觀察到明顯改變。reported 表示有資料，不能推論已排除交互作用或證實等效。"
@@ -296,7 +300,9 @@ class DDIEvidenceProvider:
                     provider=self.descriptor.id,
                     title=study["title"],
                     uri=study["url"],
-                    version=study.get("xml_sha256") or study["abstract_sha256"],
+                    version=study.get("html_sha256")
+                    or study.get("xml_sha256")
+                    or study["abstract_sha256"],
                 )
             )
         if table := data["role_source"]:

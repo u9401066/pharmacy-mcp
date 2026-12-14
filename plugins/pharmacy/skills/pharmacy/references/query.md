@@ -112,6 +112,8 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 
 ## Interaction graph
 
+For chlorzoxazone with midazolam, read oral_auc_strata by dose and cite table 4 separately from the abstract. Keep the same 12 participants across both comparisons. Preserve the exposure window, confidence interval and unresolved discrepancy. Never infer a safe dose threshold.
+
 Read registry_signals even if claims is empty. For noscapine with warfarin, case_signal_only identifies spontaneous reports. Keep jurisdictions and the narrative and table dates separate. Verify the actual body before citing a paper. An API may flag an access notice as full text. A reporting ratio cannot estimate incidence or individual risk. For unknown, stop and verify the search terms. Both return partial.
 
 ```jsonl
@@ -123,6 +125,7 @@ Read registry_signals even if claims is empty. For noscapine with warfarin, case
 {"query":"apixaban","sources":["ddi-evidence"],"context":{"system":"compare","axis":"study","partner":"rivaroxaban"}}
 {"query":"24971633","sources":["ddi-evidence"],"context":{"system":"pmid"}}
 {"query":"noscapine","sources":["ddi-evidence"],"context":{"partner":"warfarin"}}
+{"query":"chlorzoxazone","sources":["ddi-evidence"],"context":{"partner":"midazolam"}}
 {"query":"10.18773/austprescr.2012.040","sources":["ddi-evidence"],"context":{"system":"doi"}}
 ```
 

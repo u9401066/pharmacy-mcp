@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import hashlib
+import html
 import importlib
 import json
 import os
@@ -387,6 +388,58 @@ def sha(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
+def midazolam_table(raw: bytes) -> list[dict]:
+    """Check PMC6783597 table 4 independently of the rounded abstract."""
+    page = raw.decode()
+    marker = 'id="bcp14040-tbl-0004"'
+    if (
+        page.count(marker) != 1
+        or 'name="citation_pmid" content="31222796"' not in page
+        or 'name="citation_doi" content="10.1111/bcp.14040"' not in page
+    ):
+        raise ValueError("Wrong midazolam study or table")
+    section = page.split(marker)[1].split("</section>", 1)[0]
+    text = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", section)).split())
+    if not all(
+        piece in text
+        for piece in (
+            "Table 4.",
+            "N = 12 12",
+            "GMR of midazolam AUC obs",
+            "0.003 mg midazolam vs 0.003 mg midazolam (+ 0.1 mg chlorzoxazone) 0.003 mg midazolam vs 0.003 mg midazolam (+ 500 mg chlorzoxazone)",
+            "90% confidence interval",
+            "without chlorzoxazone served as a control.",
+        )
+    ):
+        raise ValueError("Changed trial denominator, control or formulation")
+    match = re.search(
+        r"GMR of midazolam AUC obs (\d+\.\d+) \[(\d+\.\d+)–(\d+\.\d+)\] (\d+\.\d+) \[(\d+\.\d+)–(\d+\.\d+)\] P ‐value (\.\d+) <(\.\d+)",
+        text,
+    )
+    if not match:
+        raise ValueError("Review AUC observations")
+    a, b, c, d, e, f, p, q = match.groups()
+    return [
+        {
+            "coadministered_mg": 0.1,
+            "n": 12,
+            "result": "no_apparent_change",
+            "auc_obs_gmr": float(a),
+            "ci90": [float(b), float(c)],
+            "p_value": "0" + p,
+        },
+        {
+            "coadministered_mg": 500,
+            "n": 12,
+            "result": "increase",
+            "auc_obs_gmr": float(d),
+            "ci90": [float(e), float(f)],
+            "p_value": "<0" + q,
+            "abstract_auc_fold": 2.0,
+        },
+    ]
+
+
 def xml_hash(path: Path, pmid: str, locator: str) -> str:
     raw = path.read_bytes()
     root = ET.fromstring(raw)
@@ -452,7 +505,19 @@ def pack(cache: Path, review: Path, output: Path) -> None:
             previous = papers.setdefault(pmid, paper.copy())
             if any(previous[k] != v for k, v in paper.items()):
                 raise ValueError(f"Conflicting metadata for {pmid}")
-            if doc := f.pop("pmc_file", None):
+            if f.get("oral_auc_strata"):
+                if (
+                    pmid != "31222796"
+                    or paper["pmcid"] != "PMC6783597"
+                    or f["locator"] != "Table 4, AUCobs and abstract"
+                    or "increased 2-fold" not in item["abstract"]
+                ):
+                    raise ValueError("Unverified midazolam source")
+                body = (cache.parent / "PMC6783597.html").read_bytes()
+                if f["oral_auc_strata"] != midazolam_table(body):
+                    raise ValueError("AUC values differ from table 4")
+                papers[pmid]["html_sha256"] = sha(body)
+            elif doc := f.pop("pmc_file", None):
                 if not re.fullmatch("PMC[0-9]+", doc) or doc != paper["pmcid"]:
                     raise ValueError("Wrong PMC file")
                 papers[pmid]["xml_sha256"] = xml_hash(

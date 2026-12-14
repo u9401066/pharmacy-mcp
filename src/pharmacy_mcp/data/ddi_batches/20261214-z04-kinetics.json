@@ -1,0 +1,326 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261214-z04-kinetics",
+  "observed": "2026-12-14",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "cyp": {
+      "query": "(chlorzoxazone[tiab] AND (midazolam[tiab] OR disulfiram[tiab] OR aspirin[tiab])) AND humans[mh]",
+      "observed": "2026-12-14",
+      "limit": 50,
+      "pmids": [
+        "19719333",
+        "27127017",
+        "31099895",
+        "31222796",
+        "34456561",
+        "11719732",
+        "12235448",
+        "17521300",
+        "16978661",
+        "26932161",
+        "39252619",
+        "36571702",
+        "15841467",
+        "30817016",
+        "29439084",
+        "9141232",
+        "10429839",
+        "11602509",
+        "16865818",
+        "10579149",
+        "15155557",
+        "15788366",
+        "22258993",
+        "10803676",
+        "31375472",
+        "15626586",
+        "16272753",
+        "26007223",
+        "23844611",
+        "22087867",
+        "10473105",
+        "15204697",
+        "20609060",
+        "9548204",
+        "34843882",
+        "9744576",
+        "30747554",
+        "21815912",
+        "23245243",
+        "11868802",
+        "19019380",
+        "19422358",
+        "29719052",
+        "28220713",
+        "29448869",
+        "21915887",
+        "8870687",
+        "23221528",
+        "12621391",
+        "30730576"
+      ],
+      "total": 97,
+      "warnings": []
+    },
+    "papers": {
+      "query": "31222796[pmid] OR 8513656[pmid] OR 16397290[pmid] OR 37151050[pmid] OR 11736864[pmid]",
+      "observed": "2026-12-14",
+      "limit": 5,
+      "pmids": [
+        "37151050",
+        "8513656",
+        "31222796",
+        "16397290",
+        "11736864"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "vit": {
+      "query": "(thiamine[tiab] AND trimethoprim[tiab] AND transporters[tiab])",
+      "observed": "2026-12-14",
+      "limit": 20,
+      "pmids": [
+        "27803021",
+        "37151050",
+        "28974558"
+      ],
+      "total": 3,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "31222796": {
+      "pmid": "31222796",
+      "title": "Simultaneous phenotyping of CYP2E1 and CYP3A using oral chlorzoxazone and midazolam microdoses.",
+      "year": "2019",
+      "doi": "10.1111/bcp.14040",
+      "abstract_sha256": "9a75b80381da163d0d7fbbcba91fefada13c01c9ee44cf4ac7ec2b44cb030ab2",
+      "pmcid": "PMC6783597",
+      "html_sha256": "fd811d64c15e63a9abcba1bfe89bd4726cef987647627fadf682e2e98c430e38"
+    },
+    "8513656": {
+      "pmid": "8513656",
+      "title": "Single-dose disulfiram inhibition of chlorzoxazone metabolism: a clinical probe for P450 2E1.",
+      "year": "1993",
+      "doi": "10.1038/clpt.1993.85",
+      "abstract_sha256": "a8f4cf150d71fce50e09e76a3e9a5a9c64f315a21da8eb719659ad5bcf06b88c"
+    },
+    "16397290": {
+      "pmid": "16397290",
+      "title": "Effect of high-dose aspirin on CYP2E1 activity in healthy subjects measured using chlorzoxazone as a probe.",
+      "year": "2006",
+      "doi": "10.1177/0091270005282635",
+      "abstract_sha256": "69757d0a04bebf5e7864a18aa60c0604cee8ad23ef2944b8ce2909948958eafc"
+    },
+    "37151050": {
+      "pmid": "37151050",
+      "title": "The Effect of Trimethoprim on Thiamine Absorption: A Transporter-Mediated Drug-Nutrient Interaction.",
+      "year": "2023",
+      "doi": "10.1002/cpt.2932",
+      "abstract_sha256": "57339bed550707fe919643d2e19aebe9c9b80c0a53a23b477b6afc0841377816"
+    }
+  },
+  "decisions": [
+    {
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "31222796": "500 mg 組摘要與討論概述為 2 倍，結果段第 3.3 節及表 4 則列 AUCobs 幾何平均比 2.50。"
+        },
+        "variables": [
+          "auc_window",
+          "rounding",
+          "dosage_form"
+        ],
+        "uncertainty": "摘要未指明積分時窗，不能認定差異源自四捨五入，也不可移用至 AUC0–∞。"
+      },
+      "pair": [
+        "chlorzoxazone",
+        "midazolam"
+      ],
+      "searches": [
+        "cyp",
+        "papers"
+      ],
+      "findings": [
+        {
+          "oral_auc_strata": [
+            {
+              "coadministered_mg": 0.1,
+              "result": "no_apparent_change",
+              "n": 12,
+              "auc_obs_gmr": 0.97,
+              "ci90": [
+                0.77,
+                1.21
+              ],
+              "p_value": "0.8525"
+            },
+            {
+              "coadministered_mg": 500.0,
+              "result": "increase",
+              "n": 12,
+              "auc_obs_gmr": 2.5,
+              "ci90": [
+                2.09,
+                2.98
+              ],
+              "p_value": "<0.0001",
+              "abstract_auc_fold": 2.0
+            }
+          ],
+          "kinetic_arm": {
+            "probe": "midazolam",
+            "coadministered": "chlorzoxazone",
+            "cohort": "同一批健康志願者，按固定順序比較三個條件",
+            "participants": 12,
+            "probe_regimen": "0.003 mg oral",
+            "coadministered_regimen": "0.1 mg oral solution or 500 mg tablets",
+            "comparator": "0.003 mg midazolam alone",
+            "design": "within_subject",
+            "observation": "stratified",
+            "applicability": "study_only"
+          },
+          "pmid": "31222796",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "midazolam oral AUC by chlorzoxazone dose",
+          "direction": "mixed",
+          "observation": "同一批 12 人依序口服 midazolam 0.003 mg 單用及兩個併用條件。表 4 列 AUCobs 幾何平均比 0.97 和 2.50。摘要將較高劑量概述為 2 倍。低劑量為溶液、高劑量為錠劑，不能推算效應閾值或個別處方。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "locator": "Table 4, AUCobs and abstract"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "disulfiram",
+        "chlorzoxazone"
+      ],
+      "searches": [
+        "cyp",
+        "papers"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "chlorzoxazone",
+            "coadministered": "disulfiram",
+            "cohort": "健康志願者",
+            "participants": 6,
+            "probe_regimen": "750 mg oral",
+            "coadministered_regimen": "500 mg oral 10 h before probe",
+            "comparator": "no pretreatment",
+            "design": "crossover",
+            "observation": "change",
+            "applicability": "study_only"
+          },
+          "pmid": "8513656",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "chlorzoxazone elimination clearance",
+          "direction": "decreased",
+          "observation": "六名健康受試者交叉研究。預處理後清除率降至對照的 15%，半衰期延長，6-羥基代謝物的生成清除率也下降。15% 指剩餘清除率，不是下降幅度。",
+          "pathways": [
+            "CYP2E1"
+          ],
+          "measurements": {
+            "clearance_control_ml_kg_min": 3.28,
+            "clearance_pretreated_ml_kg_min": 0.49,
+            "clearance_percent_of_control": 15.0,
+            "half_life_control_h": 0.92,
+            "half_life_pretreated_h": 5.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aspirin",
+        "chlorzoxazone"
+      ],
+      "searches": [
+        "cyp",
+        "papers"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "chlorzoxazone",
+            "coadministered": "aspirin",
+            "cohort": "健康男性",
+            "participants": 10,
+            "probe_regimen": "400 mg oral day 7",
+            "coadministered_regimen": "1 g three times daily for six days",
+            "comparator": "placebo",
+            "design": "randomized_crossover",
+            "observation": "no_apparent_change",
+            "applicability": "study_only"
+          },
+          "pmid": "16397290",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "chlorzoxazone oral clearance",
+          "direction": "undetermined",
+          "observation": "十名健康男性隨機交叉研究。口服清除率與安慰劑期間的差異未達顯著，AUC 比值的 90% 信賴區間為 0.87 至 1.03。僅限本試驗條件。",
+          "pathways": [
+            "CYP2E1"
+          ],
+          "measurements": {
+            "oral_clearance_p": 0.24,
+            "auc_ratio": 0.95,
+            "auc_ratio_ci90_lower": 0.87,
+            "auc_ratio_ci90_upper": 1.03,
+            "cmax_ratio": 0.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "trimethoprim",
+        "thiamine"
+      ],
+      "searches": [
+        "vit",
+        "papers"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "thiamine",
+            "coadministered": "trimethoprim",
+            "cohort": "健康志願者",
+            "participants": 7,
+            "probe_regimen": "single oral dose",
+            "coadministered_regimen": "coadministration",
+            "comparator": "thiamine alone",
+            "design": "randomized_crossover",
+            "observation": "change",
+            "applicability": "study_only"
+          },
+          "pmid": "37151050",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "thiamine plasma AUC",
+          "direction": "increased",
+          "observation": "七名健康志願者隨機交叉比較單次口服 thiamine 加與不加 trimethoprim。AUC 增加，摘要只列 p 值，沒有倍數。肝臟 OCT1 抑制是作者提出的機制解釋，不能推論不同鹽類或長期營養結果。",
+          "pathways": [
+            "OCT1"
+          ],
+          "measurements": {
+            "auc_p": 0.031
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

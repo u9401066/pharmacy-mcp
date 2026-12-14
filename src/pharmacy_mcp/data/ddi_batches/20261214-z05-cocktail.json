@@ -1,0 +1,126 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261214-z05-cocktail",
+  "observed": "2026-12-14",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "cyp": {
+      "query": "(chlorzoxazone[tiab] AND (midazolam[tiab] OR disulfiram[tiab] OR aspirin[tiab])) AND humans[mh]",
+      "observed": "2026-12-14",
+      "limit": 50,
+      "pmids": [
+        "19719333",
+        "27127017",
+        "31099895",
+        "31222796",
+        "34456561",
+        "11719732",
+        "12235448",
+        "17521300",
+        "16978661",
+        "26932161",
+        "39252619",
+        "36571702",
+        "15841467",
+        "30817016",
+        "29439084",
+        "9141232",
+        "10429839",
+        "11602509",
+        "16865818",
+        "10579149",
+        "15155557",
+        "15788366",
+        "22258993",
+        "10803676",
+        "31375472",
+        "15626586",
+        "16272753",
+        "26007223",
+        "23844611",
+        "22087867",
+        "10473105",
+        "15204697",
+        "20609060",
+        "9548204",
+        "34843882",
+        "9744576",
+        "30747554",
+        "21815912",
+        "23245243",
+        "11868802",
+        "19019380",
+        "19422358",
+        "29719052",
+        "28220713",
+        "29448869",
+        "21915887",
+        "8870687",
+        "23221528",
+        "12621391",
+        "30730576"
+      ],
+      "total": 97,
+      "warnings": []
+    },
+    "papers": {
+      "query": "31222796[pmid] OR 8513656[pmid] OR 16397290[pmid] OR 37151050[pmid] OR 11736864[pmid]",
+      "observed": "2026-12-14",
+      "limit": 5,
+      "pmids": [
+        "37151050",
+        "8513656",
+        "31222796",
+        "16397290",
+        "11736864"
+      ],
+      "total": 5,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "11736864": {
+      "pmid": "11736864",
+      "title": "An interaction between the cytochrome P450 probe substrates chlorzoxazone (CYP2E1) and midazolam (CYP3A).",
+      "year": "2001",
+      "doi": "10.1046/j.0306-5251.2001.01479.x",
+      "abstract_sha256": "2f8504148458f880695b3847a754ec3a29384a133886791e70ef9aeb37ff224e",
+      "pmcid": "PMC2014607"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "PMID 31222796 摘要概述與表 4 的觀察期間 AUC 倍數不同。另一篇兩小時代謝物比值不能裁定差異。",
+        "next_step": "查 PMID 31222796 作者澄清、勘誤或統計分析計畫，核對摘要所指積分時窗與概述精度。",
+        "scope": "signal"
+      },
+      "pair": [
+        "chlorzoxazone",
+        "midazolam"
+      ],
+      "searches": [
+        "cyp",
+        "papers"
+      ],
+      "findings": [
+        {
+          "pmid": "11736864",
+          "design": "human_pk",
+          "relation": "different_endpoint",
+          "endpoint": "plasma 1-hydroxymidazolam to midazolam ratio at 2 h",
+          "direction": "decreased",
+          "observation": "兩項開放交叉試驗各列 16 名健康者，不能直接相加。研究一比較單用與六藥，研究二比較五藥與另加 250 mg chlorzoxazone 的六藥。研究二口服 midazolam 5 mg，兩小時代謝物與原藥濃度比下降。首渡代謝受抑制為假說。這個比值不是 AUC。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "study2_participants": 16.0,
+            "study2_ratio_without_chlorzoxazone": 7.64,
+            "study2_ratio_with_chlorzoxazone": 4.6
+          }
+        }
+      ]
+    }
+  ]
+}

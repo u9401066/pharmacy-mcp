@@ -1,0 +1,619 @@
+{
+  "version": "tw-profile/85",
+  "base_sha256": "73539523e0c7a7e21151d264f07b9fc624383e46efbbf91ecbe3b64a4ab8e298",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "endpoint_evidence": {
+    "riboflavin": {
+      "source_type": "vitamin_transport",
+      "searches": [
+        "riboflavin[ti] AND (pharmacokinetics[tiab] OR bioavailability[tiab] OR absorption[ti]) AND (human[tiab] OR humans[mh])"
+      ],
+      "studies": [
+        {
+          "pmid": "8604671",
+          "title": "Pharmacokinetics of orally and intravenously administered riboflavin in healthy humans.",
+          "doi": "10.1093/ajcn/63.1.54",
+          "year": "1996",
+          "abstract_sha256": "ee8e1ca307ec409ea1793a1ef4989e75e6784154d15787ddd2509d5fa3f1f9aa",
+          "observed_at": "2026-12-14T21:03:13.729796Z",
+          "scope": "abstract",
+          "study_context": "隨機交叉觀察口服 20、40、60 mg 及靜脈注射 11.6 mg。各期相隔兩週，採集 48 小時血漿與尿液。",
+          "finding": "雙室模型估計單次最大吸收量 27 mg，吸收半衰期 1.1 小時。靜注後分布與排除速率常數較口服高。",
+          "model": "human",
+          "population": "9 名健康成人（4 男、5 女）",
+          "participants": 9,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "distribution_and_elimination_rate_constants",
+              "comparison": "oral",
+              "stratum": "intravenous",
+              "result": "increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "absorption_half_life",
+              "comparison": "two-compartment model",
+              "stratum": "1.1 h",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "24264046",
+          "title": "Functional involvement of RFVT3/SLC52A3 in intestinal riboflavin absorption.",
+          "doi": "10.1152/ajpgi.00349.2013",
+          "year": "2014",
+          "abstract_sha256": "9d520d4ed6f807f126956dd6a768818a7f478d37eb1fa5bbecc1f4c511d660d1",
+          "observed_at": "2026-12-14T21:03:13.729796Z",
+          "scope": "abstract",
+          "study_context": "分別評估細胞頂端攝取與小鼠空腸、迴腸通透性。",
+          "finding": "降低 RFVT3 表現後細胞攝取減少。小鼠腸道通透性在抑制條件下下降，支持 RFVT3 參與吸收。",
+          "model": "isolated_tissue_and_animal",
+          "population": "T84 腸上皮細胞與小鼠腸道",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "apical_riboflavin_uptake",
+              "comparison": "control",
+              "stratum": "T84, RFVT3 knockdown",
+              "result": "decrease",
+              "p_value": null
+            },
+            {
+              "endpoint": "jejunal_and_ileal_permeability",
+              "comparison": "control",
+              "stratum": "mouse, methylene blue",
+              "result": "decrease",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "人體模型估值不能當作個人吸收上限。細胞及小鼠吸收路徑不足以確定人體治療標的。",
+      "next_step": "核對不同劑型的釋放與吸收，並區分血中核黃素與輔酶濃度。"
+    },
+    "thiamine": {
+      "source_type": "vitamin_transport",
+      "searches": [
+        "thiamine[ti] AND (pharmacokinetics[tiab] OR bioavailability[tiab] OR absorption[ti]) AND (healthy[tiab] OR volunteers[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "22305197",
+          "title": "Pharmacokinetics of high-dose oral thiamine hydrochloride in healthy subjects.",
+          "doi": "10.1186/1472-6904-12-4",
+          "year": "2012",
+          "abstract_sha256": "4008f52430f962fc95572e1f71f965cce7f89a9aa34e335c92e59c594ea48df2",
+          "observed_at": "2026-12-14T21:03:14.137317Z",
+          "scope": "abstract",
+          "study_context": "隨機雙盲四期交叉，單次口服 thiamine hydrochloride 100、500、1500 mg。",
+          "finding": "AUC 與 Cmax 隨劑量非線性增加，低劑量區間斜率較大。",
+          "model": "human",
+          "population": "健康受試者，摘要未列樣本數",
+          "participants": null,
+          "count_basis": null,
+          "trial": "NCT00981877",
+          "observations": [
+            {
+              "endpoint": "AUC_0_10h",
+              "comparison": "lower dose",
+              "stratum": "thiamine hydrochloride, nonlinear",
+              "result": "increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "Cmax",
+              "comparison": "lower dose",
+              "stratum": "thiamine hydrochloride, nonlinear",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "37151050",
+          "title": "The Effect of Trimethoprim on Thiamine Absorption: A Transporter-Mediated Drug-Nutrient Interaction.",
+          "doi": "10.1002/cpt.2932",
+          "year": "2023",
+          "abstract_sha256": "57339bed550707fe919643d2e19aebe9c9b80c0a53a23b477b6afc0841377816",
+          "observed_at": "2026-12-14T21:03:14.137317Z",
+          "scope": "abstract",
+          "study_context": "隨機交叉比較單次口服 thiamine 與併用 trimethoprim。此處只列人體試驗結果。",
+          "finding": "併用期間 thiamine AUC 增加。作者以肝臟 OCT1 抑制解釋，沒有直接證實個別受試者的機制。",
+          "model": "human",
+          "population": "7 名健康志願者",
+          "participants": 7,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "thiamine_AUC",
+              "comparison": "thiamine alone",
+              "stratum": "with trimethoprim",
+              "result": "increase",
+              "p_value": 0.031
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "HCl 試驗不能證明硝酸鹽、二硫化物或複方的吸收相同。AUC 的 p 值不代表暴露倍數或長期營養效果。",
+      "next_step": "另核對特定鹽類、載體、腎功能與併用條件下的暴露研究。"
+    },
+    "chlorzoxazone": {
+      "source_type": "probe_disposition",
+      "searches": [
+        "chlorzoxazone[ti] AND (hydroxylation[tiab] OR CYP2E1[tiab]) AND (healthy[tiab] OR volunteers[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "9597564",
+          "title": "Use of chlorzoxazone as an in vivo probe of cytochrome P450 2E1: choice of dose and phenotypic trait measure.",
+          "doi": "10.1002/j.1552-4604.1998.tb04381.x",
+          "year": "1998",
+          "abstract_sha256": "76cc03bf9c528ff4e03813dea7bbc0668ac5f9e48b250d171ba63ae66851faa3",
+          "observed_at": "2026-12-14T21:03:14.562479Z",
+          "scope": "abstract",
+          "study_context": "健康者口服 250 或 750 mg，觀察 10 小時。兩劑量比較僅 6 人。",
+          "finding": "750 mg 下劑量校正 AUC 增加 30%。2 至 4 小時血漿代謝物與原藥比值和代謝物生成清除率相關，尿液參數未見顯著相關。",
+          "model": "human",
+          "population": "6 人參與兩劑量比較，另 10 人只接受 250 mg",
+          "participants": 16,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "dose_normalized_AUC",
+              "comparison": "250 mg",
+              "stratum": "750 mg, n=6",
+              "result": "increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "plasma_ratio_correlation",
+              "comparison": "formation clearance",
+              "stratum": "2-4 h, r=0.9",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "11736864",
+          "title": "An interaction between the cytochrome P450 probe substrates chlorzoxazone (CYP2E1) and midazolam (CYP3A).",
+          "doi": "10.1046/j.0306-5251.2001.01479.x",
+          "year": "2001",
+          "abstract_sha256": "2f8504148458f880695b3847a754ec3a29384a133886791e70ef9aeb37ff224e",
+          "observed_at": "2026-12-14T21:03:14.562479Z",
+          "scope": "abstract",
+          "study_context": "開放交叉。研究一比較單用與六藥，研究二比較五藥與另加 250 mg chlorzoxazone 的六藥。",
+          "finding": "研究二中 midazolam 給藥後兩小時的代謝物與原藥濃度比由 7.64 降至 4.60。",
+          "model": "human",
+          "population": "兩項試驗各列 16 名健康者，不合計人數",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "plasma_1_hydroxymidazolam_to_midazolam_at_2h",
+              "comparison": "five probes",
+              "stratum": "study 2, six probes",
+              "result": "decrease",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "31222796",
+          "title": "Simultaneous phenotyping of CYP2E1 and CYP3A using oral chlorzoxazone and midazolam microdoses.",
+          "doi": "10.1111/bcp.14040",
+          "year": "2019",
+          "abstract_sha256": "9a75b80381da163d0d7fbbcba91fefada13c01c9ee44cf4ac7ec2b44cb030ab2",
+          "observed_at": "2026-12-14T21:03:14.562479Z",
+          "scope": "abstract",
+          "study_context": "比較不同 chlorzoxazone 劑量對口服 midazolam 0.003 mg 的影響。",
+          "finding": "配 0.1 mg 未見交互作用，配 500 mg 摘要概述為兩倍。查 midazolam 配對另見原文表 4 的 AUCobs 比值 2.50，兩處須分列。",
+          "model": "human",
+          "population": "12 名健康志願者入組",
+          "participants": 12,
+          "count_basis": "enrolled",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "oral_midazolam_AUC",
+              "comparison": "midazolam reference",
+              "stratum": "chlorzoxazone 0.1 mg",
+              "result": "no_effect_observed",
+              "p_value": null
+            },
+            {
+              "endpoint": "oral_midazolam_AUC",
+              "comparison": "midazolam reference",
+              "stratum": "chlorzoxazone 500 mg",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "8513656",
+          "title": "Single-dose disulfiram inhibition of chlorzoxazone metabolism: a clinical probe for P450 2E1.",
+          "doi": "10.1038/clpt.1993.85",
+          "year": "1993",
+          "abstract_sha256": "a8f4cf150d71fce50e09e76a3e9a5a9c64f315a21da8eb719659ad5bcf06b88c",
+          "observed_at": "2026-12-14T21:03:14.562479Z",
+          "scope": "abstract",
+          "study_context": "交叉研究比較 disulfiram 預處理與無預處理。",
+          "finding": "預處理後 chlorzoxazone 排除清除率降至對照的 15%，半衰期延長。",
+          "model": "human",
+          "population": "6 名健康志願者",
+          "participants": 6,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "elimination_clearance",
+              "comparison": "no pretreatment",
+              "stratum": "disulfiram",
+              "result": "decrease",
+              "p_value": null
+            },
+            {
+              "endpoint": "elimination_half_life",
+              "comparison": "no pretreatment",
+              "stratum": "disulfiram",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "16397290",
+          "title": "Effect of high-dose aspirin on CYP2E1 activity in healthy subjects measured using chlorzoxazone as a probe.",
+          "doi": "10.1177/0091270005282635",
+          "year": "2006",
+          "abstract_sha256": "69757d0a04bebf5e7864a18aa60c0604cee8ad23ef2944b8ce2909948958eafc",
+          "observed_at": "2026-12-14T21:03:14.562479Z",
+          "scope": "abstract",
+          "study_context": "隨機開放交叉，比較 aspirin 及安慰劑各六日後，第七日口服 chlorzoxazone。",
+          "finding": "口服清除率未見顯著差異，AUC 比值為 0.95（90% 信賴區間 0.87 至 1.03）。",
+          "model": "human",
+          "population": "10 名健康男性",
+          "participants": 10,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "oral_clearance",
+              "comparison": "placebo",
+              "stratum": "aspirin",
+              "result": "no_significant_difference",
+              "p_value": 0.24
+            },
+            {
+              "endpoint": "AUC_ratio",
+              "comparison": "placebo",
+              "stratum": "aspirin",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "chlorzoxazone 可同時是 CYP2E1 探針和影響其他探針的併用物。兩小時濃度比不同於 AUC。未見改變不等於已排除交互作用。",
+      "next_step": "核對探針劑量、採樣點、原藥和代謝物，另查肌肉鬆弛相關終點。"
+    },
+    "salicylamide": {
+      "source_type": "conjugation",
+      "searches": [
+        "salicylamide[ti] AND (absorption[tiab] OR pharmacokinetics[tiab] OR metabolism[tiab]) AND (volunteers[tiab] OR humans[mh])"
+      ],
+      "studies": [
+        {
+          "pmid": "7104464",
+          "title": "Salicylamide pharmacokinetics in healthy males: dietary effect.",
+          "doi": "10.1002/bdd.2510030208",
+          "year": "1982",
+          "abstract_sha256": "2e146aea63bde7aabaa8ef867b21a9ab8071ab2df8e28ba3525e99e9d13302c2",
+          "observed_at": "2026-12-14T21:03:14.937015Z",
+          "scope": "abstract",
+          "study_context": "三期交叉，300 mg 膠囊於空腹、碳水化合物及脂質飲食條件比較。",
+          "finding": "脂質條件下尿中硫酸結合物排泄占比增加。吸收程度及表觀排除半衰期未見顯著差異。摘要的結合物比值倍數排印不明，暫不採用。",
+          "model": "human",
+          "population": "5 名健康男性",
+          "participants": 5,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "urinary_sulfate_fraction",
+              "comparison": "fasting or carbohydrate",
+              "stratum": "lipid diet",
+              "result": "increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "extent_of_absorption",
+              "comparison": "other dietary periods",
+              "stratum": null,
+              "result": "no_significant_difference",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "5080420",
+          "title": "The influence of pyrogen-induced fever on salicylamide metabolism in man.",
+          "doi": "10.1172/JCI107120",
+          "year": "1972",
+          "abstract_sha256": "23f6acfb61c7e9a143bee49cee0bb97ab8938d25e0feacd91767f248c1dbf9d0",
+          "observed_at": "2026-12-14T21:03:14.937015Z",
+          "scope": "abstract",
+          "study_context": "分開觀察發熱與外部加熱對代謝物尿中排出的影響。",
+          "finding": "發熱時代謝物排泄半衰期縮短，葡萄糖醛酸結合物比例下降。兩名處於高溫環境者排泄半衰期反而延長。",
+          "model": "human",
+          "population": "志願者，摘要未列總數。另有兩人處於高溫環境。",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "metabolite_excretion_half_life",
+              "comparison": "reference condition",
+              "stratum": "fever",
+              "result": "decrease",
+              "p_value": null
+            },
+            {
+              "endpoint": "metabolite_excretion_half_life",
+              "comparison": "reference condition",
+              "stratum": "environmental heat, n=2",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "飲食與發熱條件不同。尿中代謝物分布無法估計退燒療效或個別清除率。",
+      "next_step": "回查飲食試驗原刊的硫酸與葡萄糖醛酸結合物比值，核對發熱組分母及採樣時間。"
+    },
+    "chlormezanone": {
+      "source_type": "age_and_accumulation",
+      "searches": [
+        "chlormezanone[ti] AND (pharmacokinetics[tiab] OR volunteers[tiab] OR pharmacodynamics[tiab] OR trial[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "1815974",
+          "title": "Pharmacokinetics of chlormezanone in elderly patients.",
+          "doi": "10.1007/BF00314993",
+          "year": "1991",
+          "abstract_sha256": "79327e803887b2c998e3113af018dbed686343607467f13cd1f81560b9e98903",
+          "observed_at": "2026-12-14T21:03:15.869292Z",
+          "scope": "abstract",
+          "study_context": "單次口服 400 mg，比較年齡組別。",
+          "finding": "高齡組吸收較慢、排除半衰期較長（54 對 38 小時），Cmax 與 AUC 未見差異。腎功能與代謝變化為可能因素。",
+          "model": "human",
+          "population": "5 名年輕志願者和 8 名高齡患者",
+          "participants": 13,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "elimination_half_life",
+              "comparison": "younger volunteers, n=5",
+              "stratum": "elderly patients, n=8",
+              "result": "increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "Cmax_and_AUC",
+              "comparison": "younger volunteers",
+              "stratum": "elderly patients",
+              "result": "no_effect_observed",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "1936060",
+          "title": "Chlormezanone plasma and blood levels in patients after single and repeated oral doses and after suicidal drug overdose.",
+          "doi": "10.1007/BF03189873",
+          "year": "1991",
+          "abstract_sha256": "78073ef13d283cfc1b268fded028f39b759300c74474ca145ffc56de45220b01",
+          "observed_at": "2026-12-14T21:03:15.869292Z",
+          "scope": "abstract",
+          "study_context": "分組觀察血漿濃度及停藥。摘要截短，僅記錄已列出的組別。",
+          "finding": "重複給藥第 5 天，第三組 10 名中有 7 名因肌無力、共濟失調及運動誘發心搏過速而停止用藥。",
+          "model": "human",
+          "population": "單次組 5 名志願者，兩個重複給藥組各 12 及 10 名患者，另有 5 名負荷量組",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "discontinuations",
+              "comparison": "within group, no concurrent control",
+              "stratum": "group 3, 7 of 10 on day 5",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "單次給藥的年齡比較不能代替重複暴露觀察。停藥僅屬該組，不能推算一般發生率或個別劑量。",
+      "next_step": "追查完整分組資料、腎功能分層、追蹤與停藥原因。"
+    },
+    "ascorbic acid": {
+      "source_type": "route_and_absorption",
+      "searches": [
+        "ascorbic acid[ti] AND (pharmacokinetics[ti] OR bioavailability[ti]) AND (healthy[tiab] OR volunteers[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "8218961",
+          "title": "The use of a nonlinear absorption model in the study of ascorbic acid bioavailability in man.",
+          "doi": "10.1002/bdd.2510140509",
+          "year": "1993",
+          "abstract_sha256": "2a71c033e410f4ea37a39a6cff0c2e7462346d79e1399b7d5961a432436420b7",
+          "observed_at": "2026-12-14T21:03:16.843812Z",
+          "scope": "abstract",
+          "study_context": "觀察 60 與 500 mg 兩種口服發泡劑型，以雙室模型擬合平均濃度與時間。",
+          "finding": "研究以飽和且時間受限的吸收模型估計吸收期約 3.2 小時。",
+          "model": "human",
+          "population": "9 名健康志願者",
+          "participants": 9,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "modelled_absorption_duration",
+              "comparison": "two-compartment fit",
+              "stratum": "oral effervescent formulations",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "31819875",
+          "title": "Pharmacokinetics of intravenous administered two different high doses of ascorbic acid in healthy beagle dogs.",
+          "doi": "10.5455/javar.2019.f371",
+          "year": "2019",
+          "abstract_sha256": "64339fda43e07f2f525d988878d7635522df4904887cdd0ac0444bc98bd69d3d",
+          "observed_at": "2026-12-14T21:03:16.843812Z",
+          "scope": "abstract",
+          "study_context": "隨機交叉比較兩種靜脈輸注條件。",
+          "finding": "血漿濃度皆於 3 小時達峰，兩組尿液 pH 未見顯著差異。",
+          "model": "animal",
+          "population": "健康米格魯犬",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "urine_pH",
+              "comparison": "other infusion arm",
+              "stratum": "dog, intravenous",
+              "result": "no_significant_difference",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "口服模型與犬隻靜脈試驗不能互推。不得推定人體靜脈安全性或口服用法。",
+      "next_step": "另查人體口服與靜脈直接比較及腎功能條件。"
+    },
+    "thiamine disulfide": {
+      "source_type": "disulfide_metabolism",
+      "searches": [
+        "thiamine disulfide[ti] OR thiamine disulphide[ti]"
+      ],
+      "studies": [
+        {
+          "pmid": "35725834",
+          "title": "The role of pancreas to improve hyperglycemia in STZ-induced diabetic rats by thiamine disulfide.",
+          "doi": "10.1038/s41387-022-00211-5",
+          "year": "2022",
+          "abstract_sha256": "b9416b2d2e3631aebefe2c77547257e25a92966e88eddb4a3378deba28b34284",
+          "observed_at": "2026-12-14T21:03:17.238053Z",
+          "scope": "abstract",
+          "study_context": "比較二硫化物組與糖尿病對照組。",
+          "finding": "血糖降低，胰臟 Pdx1 與 Glut2 基因表現增加。",
+          "model": "animal",
+          "population": "糖尿病雄鼠",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "pancreatic_Pdx1_and_Glut2_expression",
+              "comparison": "diabetic control",
+              "stratum": "rat pancreas",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "38945083",
+          "title": "Long term administration of thiamine disulfide improves FOXO1/PEPCK pathway in liver to reduce insulin resistance in type 1 diabetes rat model.",
+          "doi": "10.1016/j.biopha.2024.117053",
+          "year": "2024",
+          "abstract_sha256": "6ff727b2d884c393ccbe9a5eaefff9eb030b245c280078c89e73933bffed213c",
+          "observed_at": "2026-12-14T21:03:17.238053Z",
+          "scope": "abstract",
+          "study_context": "分開觀察肝與骨骼肌代謝。",
+          "finding": "作者報告治療各組 Foxo1、Pepck 基因表現下降，二硫化物未影響 Glut4 基因表現。",
+          "model": "animal",
+          "population": "50 隻雄性大鼠，五組",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "Glut4_expression",
+              "comparison": "diabetic control",
+              "stratum": "rat",
+              "result": "no_effect_observed",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "39302148",
+          "title": "Thiamine disulfide derivatives in thiol redox regulation: Role of thioredoxin and glutathione systems.",
+          "doi": "10.1002/biof.2121",
+          "year": "2025",
+          "abstract_sha256": "af38e858a6ecd782325f1d05fdacb04a369bb870269d40dcfb07390585863bfe",
+          "observed_at": "2026-12-14T21:03:17.238053Z",
+          "scope": "abstract",
+          "study_context": "分列 thiamine disulfide、sulbutiamine 與 fursultiamine。",
+          "finding": "受測三種衍生物均能由穀胱甘肽及硫氧還蛋白系統還原。",
+          "model": "in_vitro",
+          "population": "體外還原系統與 Caco-2 細胞",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "disulfide_reduction",
+              "comparison": "biochemical systems",
+              "stratum": "thiamine disulfide among three derivatives",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "未收錄此成分的人體研究。大鼠與體外結果不能用來調整血糖治療，也不可套用 thiamine 鹽類的研究。",
+      "next_step": "尋找明列 thiamine disulfide 本身的人體研究，排除不同衍生物。"
+    }
+  }
+}

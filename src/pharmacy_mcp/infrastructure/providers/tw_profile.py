@@ -95,8 +95,9 @@ _MECHANISMS = (
     "20261214ay",
     "20261214az",
     "20261214ba",
+    "20261214bb",
 )
-_MECHANISM_ROOT = "745df8bcaf9eba8026beb57cb6bd0df349788f0d63ccf2a49734bcb901c8cb02"
+_MECHANISM_ROOT = "ba31aeb18cb6a3b6ad8ec50e4ca9ed74f5c19dce57ca13e6a48b2715b3ece5d6"
 
 
 def _pinned_mechanisms() -> dict[str, bytes]:
@@ -1104,7 +1105,9 @@ class TaiwanProfileProvider:
                 cite(
                     study["title"],
                     study["url"],
-                    study.get("xml_sha256") or study["abstract_sha256"],
+                    study.get("html_sha256")
+                    or study.get("xml_sha256")
+                    or study["abstract_sha256"],
                 )
             if table := result["role_source"]:
                 cite("FDA · Table 1", table["url"], table["table_sha256"])

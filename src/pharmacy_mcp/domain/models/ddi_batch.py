@@ -69,7 +69,30 @@ class KineticArm(StrictRecord):
         return self
 
 
+class OralAUCStratum(StrictRecord):
+    """An oral probe observation at one studied co-exposure, never a dose rule."""
+
+    coadministered_mg: float = Field(gt=0, strict=True)
+    result: Literal["increase", "no_apparent_change"]
+    n: int = Field(strict=True, gt=0)
+    auc_obs_gmr: float = Field(strict=True, gt=0)
+    ci90: tuple[float, float]
+    p_value: str = Field(pattern=r"^<?0[.][0-9]+$")
+    abstract_auc_fold: float | None = Field(default=None, gt=0)
+
+    @model_validator(mode="after")
+    def observed(self) -> Self:
+        low, high = self.ci90
+        if not 0 < low <= self.auc_obs_gmr <= high or (
+            (self.result == "increase" and self.auc_obs_gmr <= 1)
+            or (self.result == "no_apparent_change" and not low <= 1 <= high)
+        ):
+            raise ValueError("Inconsistent reported oral AUC interval")
+        return self
+
+
 class Finding(StrictRecord):
+    oral_auc_strata: list[OralAUCStratum] | None = Field(default=None, min_length=2)
     kinetic_arm: KineticArm | None = None
     exposure: Exposure | None = None
     pmid: PMID
@@ -112,6 +135,21 @@ class Finding(StrictRecord):
 
     @model_validator(mode="after")
     def check(self) -> Self:
+        if self.oral_auc_strata is not None:
+            arm = self.kinetic_arm
+            doses = [s.coadministered_mg for s in self.oral_auc_strata]
+            if (
+                self.design != "human_pk"
+                or not arm
+                or arm.observation != "stratified"
+                or self.direction != "mixed"
+                or self.endpoint != f"{arm.probe} oral AUC by {arm.coadministered} dose"
+                or any(row.n > arm.participants for row in self.oral_auc_strata)
+                or self.measurements
+                or doses != sorted(set(doses))
+                or len({s.result for s in self.oral_auc_strata}) != 2
+            ):
+                raise ValueError("Check dose-specific oral AUC observations")
         if (self.relation == "case_signal") != (self.design == "case_report"):
             raise ValueError("Case reports must be identified as case signals")
         if (
@@ -133,6 +171,7 @@ class Paper(StrictRecord):
     abstract_sha256: Hash
     pmcid: str | None = Field(default=None, pattern=r"^PMC[0-9]+$")
     xml_sha256: Hash | None = None
+    html_sha256: Hash | None = None
 
 
 class Search(StrictRecord):
@@ -242,7 +281,16 @@ class EvidenceBatch(StrictRecord):
                 paper = self.papers.get(f.pmid)
                 if f.pmid not in hits or not paper or paper.pmid != f.pmid:
                     raise ValueError("Finding has no retrieved article")
-                if f.locator != "abstract" and not (paper.pmcid and paper.xml_sha256):
+                if f.oral_auc_strata or paper.html_sha256:
+                    if not (
+                        paper.html_sha256
+                        and paper.pmcid
+                        and not paper.xml_sha256
+                        and f.oral_auc_strata
+                        and f.locator != "abstract"
+                    ):
+                        raise ValueError("Missing source for stratified AUC")
+                elif f.locator != "abstract" and not (paper.pmcid and paper.xml_sha256):
                     raise ValueError("Missing original document for locator")
                 cited.add(f.pmid)
         if cited != self.papers.keys():
@@ -258,7 +306,9 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
         record = paper.model_dump(exclude_none=True)
         record.update(
             url=f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
-            checked="fulltext_section" if paper.xml_sha256 else "abstract",
+            checked="fulltext_section"
+            if paper.xml_sha256 or paper.html_sha256
+            else "abstract",
         )
         other = reports["research"].get(pmid)
         if other and any(
@@ -272,7 +322,11 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
             and other["xml_sha256"] != paper.xml_sha256
         ):
             raise ValueError(f"Changed full text requires review: {pmid}")
-        if not other or paper.xml_sha256:
+        if paper.html_sha256:
+            record["url"] = f"https://pmc.ncbi.nlm.nih.gov/articles/{paper.pmcid}/"
+            if other and other.get("html_sha256") not in (None, paper.html_sha256):
+                raise ValueError("Changed article HTML requires review")
+        if not other or paper.xml_sha256 or paper.html_sha256:
             reports["research"][pmid] = record
     for d in batch.decisions:
         pair = tuple(sorted(d.pair))
@@ -319,7 +373,7 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
         if d.signal and d.signal.model_dump() not in trace["signals"]:
             trace["signals"].append(d.signal.model_dump())
         for finding in d.findings:
-            obj = finding.model_dump(exclude_none=True)
+            obj = finding.model_dump(mode="json", exclude_none=True)
             if obj not in trace["findings"]:
                 trace["findings"].append(obj)
     reports["retrieved_on"] = max(reports["retrieved_on"], batch.observed.isoformat())

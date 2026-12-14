@@ -76,8 +76,8 @@ def test_phase3_before_and_after_are_pinned():
 
 
 def test_current_binding_rejects_stale_profiles_or_hidden_open_questions():
-    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v84.json")
-    queue, _ = OPS["read"](AUDITS / "ddi-20261214-probes-queue.json")
+    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v85.json")
+    queue, _ = OPS["read"](AUDITS / "ddi-20261214-kinetics-queue.json")
     bound = OPS["bind_current"](report, queue)
     assert bound["status"] == "bound_unreviewed"
     with pytest.raises(ValueError, match="Profile"):
@@ -244,7 +244,7 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     path = tmp_path / history.HISTORY
     path.write_bytes(history.history_bytes(AUDITS))
     latest = history.REPORTS[-1]
-    assert latest == "tw-profile-gaps-r4-v84.json"
+    assert latest == "tw-profile-gaps-r4-v85.json"
     restored, _ = OPS["read"](tmp_path / latest)
     by_permit = {row["permit"]: row for row in restored["gaps"]}
     assert "衛署藥製字第001343號" not in by_permit
@@ -1210,3 +1210,20 @@ def test_probe_replay_rejects_wrong_compartment_and_model_promotion(tmp_path):
     html.write_text("17875192")
     with pytest.raises(ValueError, match="Changed HTML"):
         checks["check_series"](series, sources, (html, html))
+
+
+def test_probe_replay_scopes_vitamin_c_to_pack_and_declared_preparation():
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    replay = runpy.run_path(str(ROOT / "scripts/tw_endpoint_replay.py"))
+    book, _ = load_profiles()
+    scoped = replay["scoped_names"](book, book.endpoint_evidence)
+    for p, code in (
+        ("衛署藥製字第057190號", "8816000102"),
+        ("衛署藥輸字第024428號", "8816000130"),
+    ):
+        assert scoped[p, code] == "ascorbic acid"
+        assert not replay["expected_names"]("other", {code}, {}, scoped)
+    assert not replay["expected_names"](
+        "衛署藥製字第050050號", {"8816000130"}, {}, scoped
+    )

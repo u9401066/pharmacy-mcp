@@ -730,6 +730,7 @@ class MechanismBatch(Strict):
         "tw-profile/82",
         "tw-profile/83",
         "tw-profile/84",
+        "tw-profile/85",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -829,6 +830,7 @@ class Profiles(Strict):
         "tw-profile/82",
         "tw-profile/83",
         "tw-profile/84",
+        "tw-profile/85",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -1016,6 +1018,7 @@ class Profiles(Strict):
                 ("tw-profile/81", "tw-profile/82"),
                 ("tw-profile/82", "tw-profile/83"),
                 ("tw-profile/83", "tw-profile/84"),
+                ("tw-profile/84", "tw-profile/85"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1180,7 +1183,30 @@ class Profiles(Strict):
             raise ValueError("Unexpected citrate evidence")
         if batch.identity_evidence and batch.version != "tw-profile/84":
             raise ValueError("Unexpected analytical evidence")
-        if batch.version == "tw-profile/84":
+        if batch.version == "tw-profile/85":
+            groups = batch.endpoint_evidence
+            if (
+                batch.entries
+                or self.endpoint_evidence.keys() & groups.keys()
+                or self.identity_evidence.keys() & groups.keys()
+                or any(
+                    name not in self.ingredients
+                    or self.ingredients[name].target is not None
+                    for name in groups
+                )
+                or rows_digest(
+                    [
+                        {
+                            name: group.model_dump(mode="json")
+                            for name, group in groups.items()
+                        }
+                    ]
+                )
+                != "c8735ff0426750b322105578b345e938a2f63419c1df542422e44fcb19fc4c28"
+            ):
+                raise ValueError("Changed disposition studies or scope")
+            result.endpoint_evidence = {**self.endpoint_evidence, **deepcopy(groups)}
+        elif batch.version == "tw-profile/84":
             groups = batch.endpoint_evidence
             identities = batch.identity_evidence
             if (
