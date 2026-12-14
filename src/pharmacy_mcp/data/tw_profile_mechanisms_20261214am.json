@@ -1,0 +1,231 @@
+{
+  "version": "tw-profile/70",
+  "base_sha256": "32fbd661af0b02b996f47e541e6e749fabc927d6fcc6ded54160927c42b04a21",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "maleate": {
+    "jurisdiction": "TW",
+    "effective_on": null,
+    "review": "unreviewed",
+    "scope": "salt_name_only",
+    "product_unii": null,
+    "matched_unii": "V1Q0O9OJ9Z",
+    "excluded_unii": "B10YD955QW",
+    "references": {
+      "V1Q0O9OJ9Z": {
+        "url": "https://gsrs.ncats.nih.gov/api/v1/substances/V1Q0O9OJ9Z",
+        "observed_at": "2026-12-14T15:38:23.360719Z",
+        "version": "41",
+        "document_sha256": "f4b2fc9e86b7ec3a43ab8b1268cb8f0079aa81ff63e096cc3c8ee72a699b7e74",
+        "rechecked_at": "2026-12-14T15:38:25.294812Z"
+      },
+      "B10YD955QW": {
+        "url": "https://gsrs.ncats.nih.gov/api/v1/substances/B10YD955QW",
+        "observed_at": "2026-12-14T15:38:23.677332Z",
+        "version": "29",
+        "document_sha256": "838d73f7fa95538df2fa5ddc989a22fbdf5b25cf1397faf68378e8c098926bc7",
+        "rechecked_at": "2026-12-14T15:38:25.620580Z"
+      },
+      "5281068": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5281068/synonyms/JSON",
+        "observed_at": "2026-12-14T15:38:24.528682Z",
+        "version": null,
+        "document_sha256": "5015306d7f91f1051ea5284f6325eb508dfe52e24b97150ad2b3d924145ac2f9",
+        "rechecked_at": "2026-12-14T15:38:26.076739Z"
+      },
+      "5281070": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5281070/synonyms/JSON",
+        "observed_at": "2026-12-14T15:38:24.964695Z",
+        "version": null,
+        "document_sha256": "6179eabbd55da39c5a73985607193f5cc5ed7e69ac0abba2c55e80a60977eeda",
+        "rechecked_at": "2026-12-14T15:38:26.444754Z"
+      }
+    },
+    "products": {
+      "衛署藥製字第031056號": {
+        "documents": [
+          {
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_4ddec808-679f-439f-b699-665ee9b6c7ed?c=2",
+            "document_sha256": "68b198aed29d83bc702b5b492abc68549a5a286596709f65881ad19c2efe08a3",
+            "observed_at": "2026-12-14T15:38:07.961364Z",
+            "locator": "p.1 左欄每 mL 成分",
+            "role": "insert",
+            "rechecked_at": "2026-12-14T15:38:33.549925Z",
+            "repeat_sha256": "68b198aed29d83bc702b5b492abc68549a5a286596709f65881ad19c2efe08a3"
+          }
+        ],
+        "signatures": {
+          "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "97bfb7297e1fbd1fee56e469831d621e1f924a0e09dafb80c9d7c30eeb6e4c85",
+          "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "5575603e543e8174a8443ced2e6caf331ab3e95e8284d2810bb6feb0ef67c519"
+        },
+        "prior_stop": "stereochemistry",
+        "finding": "GSRS 將 chlorpheniramine maleate 列為外消旋體，PubChem 同列 dl 名。排除 dexchlorpheniramine。僅核對鹽名與標示量，非產品批次分析。",
+        "next_step": "如立體標記、鹽型或劑量改變須重查。不得推論原料純度或替代性。",
+        "stop": null,
+        "code": "0400000810",
+        "printed_name": "dl-Chlorpheniramine Maleate",
+        "basis": "per_ml",
+        "printed_mg": {
+          "2808000100": "10",
+          "0400000810": "0.083",
+          "4800002410": "0.33",
+          "1212001813": "0.33",
+          "4800001420": "3.33",
+          "2820000450": "1"
+        },
+        "section_sha256": null
+      },
+      "衛署藥製字第042436號": {
+        "documents": [
+          {
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9df0f8a4-ffc6-4f64-84d0-9226eb1b84e4?c=2",
+            "document_sha256": "75369dab8c7260ca999a0874aa2d02e838510c4f43420aabdb5acc61bf87629b",
+            "observed_at": "2026-12-14T15:38:10.347631Z",
+            "locator": "p.1 每粒成分",
+            "role": "insert",
+            "rechecked_at": "2026-12-14T15:38:34.612107Z",
+            "repeat_sha256": "75369dab8c7260ca999a0874aa2d02e838510c4f43420aabdb5acc61bf87629b"
+          },
+          {
+            "url": "https://mcp.fda.gov.tw/insert/lablefiles/bacc4f53-01b7-4b6f-a938-168f07eb9dc3_3?c=2",
+            "document_sha256": "26a188e6e8ba56faa24ba6daf3c7c5b1cdfd75a9d961ea0f9cc8e6c3affcb157",
+            "observed_at": "2026-12-14T15:38:11.185401Z",
+            "locator": "p.1 盒側每粒成分",
+            "role": "active_list",
+            "rechecked_at": "2026-12-14T15:38:35.132804Z",
+            "repeat_sha256": "26a188e6e8ba56faa24ba6daf3c7c5b1cdfd75a9d961ea0f9cc8e6c3affcb157"
+          }
+        ],
+        "signatures": {
+          "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "603497c7312194b94a80c846c424b813a6acd5436618641fc878c71eb1af73c0",
+          "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "5fa675f67a2af3aaa0d1e3b52c5bc35a42fa0221f60ee9ddb43f33c0d8cf828a"
+        },
+        "prior_stop": "stereochemistry",
+        "finding": "GSRS 將 chlorpheniramine maleate 列為外消旋體，PubChem 同列 dl 名。排除 dexchlorpheniramine。僅核對鹽名與標示量，非產品批次分析。",
+        "next_step": "如立體標記、鹽型或劑量改變須重查。不得推論原料純度或替代性。",
+        "stop": null,
+        "code": "0400000813",
+        "printed_name": "Chlorpheniramine maleate",
+        "basis": "per_capsule",
+        "printed_mg": {
+          "4800002400": "10",
+          "1212001813": "10",
+          "0400000813": "2",
+          "2808000100": "325",
+          "2820000450": "30"
+        },
+        "section_sha256": null
+      },
+      "衛署藥製字第043792號": {
+        "documents": [
+          {
+            "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043792號",
+            "document_sha256": "26b88e93176a83e3aabaa870c5d154f9b33c1df8a010c01cd6b4b7458e7636f8",
+            "observed_at": "2026-12-14T15:38:13.705249Z",
+            "locator": "§1.1",
+            "role": "insert",
+            "rechecked_at": "2026-12-14T15:38:35.947232Z",
+            "repeat_sha256": "949edc3faa256cf11f9202e700ddd5874874c8b395a3e0a0cd2527e667f194b7"
+          },
+          {
+            "url": "https://mcp.fda.gov.tw/insert/lablefiles/1089c134-74a0-448d-bb8e-ae0d0f6c8d05?c=2",
+            "document_sha256": "a70f248a833f1bb1a62f09af5beb5ddccdcac3e64189e7b5bad0b4e20807545f",
+            "observed_at": "2026-12-14T15:38:25.379849Z",
+            "locator": "p.1、3、4 每公克成分",
+            "role": "active_list",
+            "rechecked_at": "2026-12-14T15:38:48.915843Z",
+            "repeat_sha256": "e1e1965263bb40746dc36ffdc9c44c43fc91f725242c71967556444231639bc1"
+          },
+          {
+            "url": "https://mcp.fda.gov.tw/insert/lablefiles/1bf491b3-4816-44e9-9606-76e4e5b42165_0?c=2",
+            "document_sha256": "27656c5cd16205a627a83024bc68ab394f4457de48761ca8a24541f99e83c5b4",
+            "observed_at": "2026-12-14T15:38:27.911231Z",
+            "locator": "p.1 每公克成分",
+            "role": "active_list",
+            "rechecked_at": "2026-12-14T15:39:01.007473Z",
+            "repeat_sha256": "27656c5cd16205a627a83024bc68ab394f4457de48761ca8a24541f99e83c5b4"
+          },
+          {
+            "url": "https://mcp.fda.gov.tw/insert/lablefiles/1bf491b3-4816-44e9-9606-76e4e5b42165_1?c=2",
+            "document_sha256": "60e84cebd8dd38d3d22097e874ba5ae0ce5ca83faad3b096884f1a93769814e0",
+            "observed_at": "2026-12-14T15:38:17.541837Z",
+            "locator": "p.1 每公克成分",
+            "role": "active_list",
+            "rechecked_at": "2026-12-14T15:38:41.157477Z",
+            "repeat_sha256": "60e84cebd8dd38d3d22097e874ba5ae0ce5ca83faad3b096884f1a93769814e0"
+          },
+          {
+            "url": "https://mcp.fda.gov.tw/insert/lablefiles/f8644d27-accd-47a3-bb14-6e2034a9205d?c=2",
+            "document_sha256": "df11cfe18018e2c7bf90f1391f5c23382807e86380dfac72ef59d8b4c0db362c",
+            "observed_at": "2026-12-14T15:38:21.732080Z",
+            "locator": "p.1、3、5 每公克成分",
+            "role": "active_list",
+            "rechecked_at": "2026-12-14T15:38:47.650363Z",
+            "repeat_sha256": "df11cfe18018e2c7bf90f1391f5c23382807e86380dfac72ef59d8b4c0db362c"
+          }
+        ],
+        "signatures": {
+          "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "80a5219023f388e61ea8bfb895d62b5580db30a4990f76d23f70c4d7112a2777",
+          "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "8c219183236a5220e97c0ad6580b9855e905e5ad019184bc772a3455e94e0f11"
+        },
+        "prior_stop": "stereochemistry",
+        "finding": "GSRS 將 chlorpheniramine maleate 列為外消旋體，PubChem 同列 dl 名。排除 dexchlorpheniramine。僅核對鹽名與標示量，非產品批次分析。",
+        "next_step": "如立體標記、鹽型或劑量改變須重查。不得推論原料純度或替代性。",
+        "stop": null,
+        "code": "0400000810",
+        "printed_name": "dl-chlorpheniramine maleate",
+        "basis": "per_gram",
+        "printed_mg": {
+          "4800001420": "100",
+          "4800002400": "15",
+          "2820000400": "30",
+          "0400000810": "2",
+          "1212001813": "10"
+        },
+        "section_sha256": "43c4c6502929a6c8b98b7c692967582a432e45e7cd6f08eaab10c48984532c9a"
+      },
+      "衛署藥製字第011879號": {
+        "documents": [
+          {
+            "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第011879號",
+            "document_sha256": "2b9969c66f181c38fc4a583d1b877e8d2ab485f9d3bc971d5683e3f1ff363417",
+            "observed_at": "2026-12-14T15:38:09.373601Z",
+            "locator": "§1.1",
+            "role": "insert",
+            "rechecked_at": "2026-12-14T15:38:32.811946Z",
+            "repeat_sha256": "55d2de4cdff9508c8f6748ed9f7bc118ac2d21f52e341bd3315c1b6da95287d2"
+          },
+          {
+            "url": "https://mcp.fda.gov.tw/insert/lablefiles/2d4c282c-7e78-4dcf-910b-7aa08d74e3fc?c=2",
+            "document_sha256": "ce451c2bda7cf0be235618aa297a842cceb2739c90d334c4146dc34833cd8b8b",
+            "observed_at": "2026-12-14T15:38:11.588043Z",
+            "locator": "p.1、2 每毫升成分",
+            "role": "active_list",
+            "rechecked_at": "2026-12-14T15:38:33.315829Z",
+            "repeat_sha256": "7622ded05b3ad339af021432d70c6a681ace16ed015d34c9796e30f28ac725fe"
+          }
+        ],
+        "signatures": {
+          "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "e88613406cb5e79c30253a899b766c7de2b3a8141047773671fffdf3f599977c",
+          "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "986494c1e7eb5c21167dc1874901c4f49f527f4172ee9c95d2e8b9b00727d072"
+        },
+        "prior_stop": "stereochemistry",
+        "finding": "GSRS 將 chlorpheniramine maleate 列為外消旋體，PubChem 同列 dl 名。排除 dexchlorpheniramine。僅核對鹽名與標示量，非產品批次分析。 甘草萃取物登記另註 (PURE)，兩次包裝 PDF 指紋不同，未確認版本相同。",
+        "next_step": "查同證甘草萃取物規格與計量基準，仍停止整證推論。",
+        "stop": "extract_specification",
+        "code": "0400000813",
+        "printed_name": "Chlorpheniramine Maleate",
+        "basis": "per_ml",
+        "printed_mg": {
+          "2808000100": "15",
+          "4800001420": "2.49",
+          "0400000813": "0.12",
+          "2820000400": "1.5",
+          "1212001813": "0.495",
+          "9200004401": "6"
+        },
+        "section_sha256": "21c0e28b6412ae92562fdb9f4f979fe66be9c2b18484955a8a83ac7f4855c45d"
+      }
+    }
+  }
+}

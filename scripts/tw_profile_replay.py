@@ -150,6 +150,13 @@ async def replay():
     additional.extend((p, "mapped", None, None) for p in repeats)
     shared = book.shared_liquids.permits if book.shared_liquids else {}
     additional.extend((p, "mapped", None, None) for p in shared)
+    maleates = book.maleate.products if book.maleate else {}
+    if {p for p, x in maleates.items() if not x.stop} != {
+        "衛署藥製字第031056號",
+        "衛署藥製字第042436號",
+        "衛署藥製字第043792號",
+    } or maleates["衛署藥製字第011879號"].stop != "extract_specification":
+        raise ValueError("Changed maleate cohort")
     packages = {
         p: item for batch in book.package_batches() for p, item in batch.permits.items()
     }
@@ -157,7 +164,7 @@ async def replay():
         (
             p,
             e.previous_mapping
-            if e.stop and p not in book.capsule_variants
+            if e.stop and p not in book.capsule_variants and p not in maleates
             else "mapped",
             None,
             None,
@@ -173,6 +180,7 @@ async def replay():
     }:
         raise ValueError("Changed permit imprint decisions")
     printed.add("衛署藥製字第037172號")
+    printed.add("衛署藥製字第031056號")
     stops = {
         p: v
         for b in book.combinations
@@ -283,7 +291,7 @@ async def replay():
         product = data["products"][0]
         if product["mapping"] != expected:
             raise ValueError(f"Review mapping change for {permit}")
-        if permit in stops and permit not in printed:
+        if permit in stops and permit not in printed and permit not in maleates:
             stop = stops[permit]
             if (
                 product.get("page_stop") != stop.model_dump(mode="json")
@@ -830,7 +838,60 @@ async def replay():
             ):
                 raise ValueError("Missing unresolved registry lookup")
             multi["alias_check"] = product["alias_check"]
-        if permit in book.capsule_variants:
+        if permit in maleates:
+            evidence = product["maleate_check"]
+            panel = maleates[permit]
+            refs = {(s.uri, s.version) for s in response.sources}
+            prior_stop = product["prior_page_stop"]
+            if (
+                evidence
+                != {
+                    **book.maleate.model_dump(mode="json", exclude={"products"}),
+                    **panel.model_dump(mode="json"),
+                }
+                or prior_stop["reason"] != "stereochemistry"
+                or (prior_stop["url"], prior_stop["document_sha256"]) not in refs
+                or product.get("formulation_stop") != panel.stop
+                or product["us_references"]
+                or any(
+                    (r.url, r.document_sha256) not in refs
+                    for r in book.maleate.references.values()
+                )
+                or any(
+                    (d.url, h) not in refs
+                    for d in panel.documents
+                    for h in (d.document_sha256, d.repeat_sha256)
+                )
+                or not any(panel.finding in w for w in response.warnings)
+                or (
+                    panel.stop
+                    and (product["interaction_queries"] or product["mechanisms"])
+                )
+                or (
+                    not panel.stop
+                    and (
+                        len(product["interaction_queries"]) != len(panel.printed_mg)
+                        or "chlorpheniramine" not in product["mechanisms"]
+                        or "dexchlorpheniramine" in product["mechanisms"]
+                        or {q["query"] for q in product["interaction_queries"]}
+                        != set(product["mechanisms"])
+                    )
+                )
+            ):
+                raise ValueError("Changed salt identity or inference")
+            if permit in packages:
+                if product["prior_package_review"] != packages[permit].model_dump(
+                    mode="json", exclude_unset=True
+                ) or any(
+                    (d.url, d.document_sha256) not in refs
+                    for d in packages[permit].documents
+                ):
+                    raise ValueError("Missing prior package evidence")
+                multi["prior_package_review"] = product["prior_package_review"]
+            multi.update(maleate_check=evidence, prior_page_stop=prior_stop)
+            if panel.stop:
+                multi["formulation_stop"] = panel.stop
+        elif permit in book.capsule_variants:
             shell = book.capsule_variants[permit]
             package = packages[permit]
             refs = {(s.uri, s.version) for s in response.sources}
@@ -1375,7 +1436,7 @@ async def replay():
                         else {}
                     ),
                 }
-                if permit in stops and permit not in printed
+                if permit in stops and permit not in printed and permit not in maleates
                 else {}
             ),
             **(

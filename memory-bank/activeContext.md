@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[核對氯苯那敏的立體化學](../docs/curation.md#maleate-names)。永信風咳液、派感膠囊與咳精散可查標示成分。陽生感冒液仍缺甘草萃取物規格。
+
 用 [profile_followup](../docs/curation.md#固定分母驗收) 逐證安排取件。先核對版本後依 actions 排查。未取得同證證據不更改映射。
 
 [從包裝核對藥證](../docs/curation.md#permit-imprints)。國安愛爾感冒液可查每毫升五項成分。滅那通糖漿的兩個連結是同一份掃描，製造商有差異，暫停推論。
@@ -68,7 +70,7 @@ Updated: 2026-12-14
 
 [膠囊殼與有效成分](../docs/curation.md#capsule-shell)把生達的 11 列登記分成 6 種有效成分及 5 種膠殼材料。固定群組達 1,203/1,402。另有一張複方錠的抗壞血酸含量不符，保留停查。
 
-[歷史重建](../docs/curation.md#固定分母驗收)涵蓋第 3 至 69 版共 67 份凍結報告。用 tw_gap_history.py plan 核對既有指紋和逐版退步。
+[歷史重建](../docs/curation.md#固定分母驗收)涵蓋第 3 至 70 版共 68 份凍結報告。用 tw_gap_history.py plan 核對既有指紋和逐版退步。
 
 [製劑重量與成分量](../docs/curation.md#prepared-materials)讓 Agent 分辨衛克感每顆 209.91 mg 原料中的 200 mg 乙醯胺酚。固定群組 1,202/1,402，衛格熱飲的包衣組成仍待核對。
 

@@ -126,6 +126,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214aj",
         "20261214ak",
         "20261214al",
+        "20261214am",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -267,6 +268,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214am"
+                and hashlib.sha256(raw).hexdigest()
+                != "db8915459dd4896652c55989ddf131108a909800c5844b2bb0ed41fd906a11c0"
+            ):
+                raise ValueError("Changed maleate evidence")
             if (
                 key == "20261214al"
                 and hashlib.sha256(raw).hexdigest()
@@ -539,7 +546,14 @@ class TaiwanProfileProvider:
                         ref["document_sha256"],
                     )
                 warnings.append(lookup["finding"])
-            if capsule := p.get("capsule_variants"):
+            if salt_check := p.get("maleate_check"):
+                for key, ref in salt_check["references"].items():
+                    cite(
+                        ("PubChem CID " if key.isdigit() else "GSRS UNII ") + key,
+                        ref["url"],
+                        ref["document_sha256"],
+                    )
+            if capsule := p.get("capsule_variants") or p.get("maleate_check"):
                 for panel in capsule["documents"]:
                     for key in ("document_sha256", "repeat_sha256"):
                         cite(
@@ -554,7 +568,7 @@ class TaiwanProfileProvider:
                     + capsule["next_step"]
                     + "包裝由 Agent 轉錄，未獨立覆核。"
                 )
-                for panel in p["prior_package_review"]["documents"]:
+                for panel in p.get("prior_package_review", {}).get("documents", []):
                     cite(
                         p["permit"] + " · " + panel["locator"],
                         panel["url"],

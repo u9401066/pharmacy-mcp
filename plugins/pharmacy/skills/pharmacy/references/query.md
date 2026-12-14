@@ -1,5 +1,7 @@
 # Minimal requests
 
+Use maleate_check only for the named salt on that permit. Keep dexchlorpheniramine separate. Do not infer product purity or interchangeability. Respect extract_specification even after salt identity is resolved.
+
 Use permit_imprint.printed_names and printed_mg together by code for per-mL amounts. A duplicate PDF adds no independent support. For 衛署藥製字第031698號 retain both the unclear handwriting and the conflicting manufacturer. Do not infer company succession or product interactions.
 
 For 衛署藥製字第038624號 use per-gram label_mg. Keep the eight botanical materials unassessed even when the other four ingredients have interaction results. Do not infer molecular amounts, free-base equivalents or a product-level safety conclusion.

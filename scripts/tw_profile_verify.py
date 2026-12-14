@@ -1162,6 +1162,100 @@ def verify_capsules(folder, book):
         print(permit, len(docs), "capsule sources")
 
 
+def verify_maleate(folder, book):
+    from tw_small_products import extract
+
+    salt = book.maleate
+
+    def checked(name, h):
+        data = (folder / ("stereo-" + name)).read_bytes()
+        if sha256(data).hexdigest() != h:
+            raise ValueError("Changed salt evidence " + name)
+        return data
+
+    sources = {}
+    for key, ref in salt.references.items():
+        if ref.observed_at >= ref.rechecked_at:
+            raise ValueError("Review salt observation times")
+        for tag in ("first", "again"):
+            sources[key] = json.loads(checked(f"{tag}-{key}.json", ref.document_sha256))
+    for unii, cid, stereo, activity, term in (
+        (
+            salt.matched_unii,
+            "5281068",
+            "RACEMIC",
+            "( + / - )",
+            "dl-Chlorpheniramine maleate",
+        ),
+        (
+            salt.excluded_unii,
+            "5281070",
+            "ABSOLUTE",
+            "( + )",
+            "d-Chlorpheniramine maleate",
+        ),
+    ):
+        record = sources[unii]
+        (item,) = sources[cid]["InformationList"]["Information"]
+        names = item["Synonym"]
+        if (
+            record["approvalID"] != unii
+            or record["version"] != salt.references[unii].version
+            or record["deprecated"]
+            or record["status"] != "approved"
+            or record["structure"]["stereochemistry"] != stereo
+            or record["structure"]["opticalActivity"] != activity
+            or str(item["CID"]) != cid
+            or not {unii, term, record["_name"]}.issubset(names)
+        ):
+            raise ValueError("Changed maleate stereochemistry")
+    for permit, panel in salt.products.items():
+        stem = permit[-7:-1]
+        prior = next(
+            b.stops[permit]
+            for b in book.combinations
+            if permit in getattr(b, "stops", {})
+        )
+        for i, doc in enumerate(panel.documents):
+            html = "/exportpdf/" in doc.url
+            filename = f"{stem}-{i}." + ("html" if html else "pdf")
+            first = checked("first-" + filename, doc.document_sha256)
+            again = checked("again-" + filename, doc.repeat_sha256)
+            if doc.observed_at >= doc.rechecked_at:
+                raise ValueError("Review panel times")
+            if html:
+                earlier = checked("prev-" + filename, prior.document_sha256)
+                for body in (first, again, earlier):
+                    section = extract(permit, body)
+                    if (
+                        sha256(section.encode()).hexdigest() != panel.section_sha256
+                        or panel.printed_name.replace(" ", "") not in section
+                    ):
+                        raise ValueError("Changed electronic salt panel")
+            else:
+                if not all(b.startswith(b"%PDF-") for b in (first, again)):
+                    raise ValueError("Expected printed salt source")
+                if i == 0 and doc.document_sha256 != prior.document_sha256:
+                    raise ValueError("Changed printed insert")
+                if not panel.stop and pdf_payload(first) != pdf_payload(again):
+                    raise ValueError("Review changed package")
+                for batch in book.package_batches():
+                    if permit in batch.permits:
+                        (old,) = (
+                            d
+                            for d in batch.permits[permit].documents
+                            if d.url == doc.url
+                        )
+                        raw = (folder / f"panel-{old.document_sha256}.pdf").read_bytes()
+                        if sha256(
+                            raw
+                        ).hexdigest() != old.document_sha256 or pdf_payload(
+                            first
+                        ) != pdf_payload(raw):
+                            raise ValueError("Prior package changed")
+        print(permit, panel.stop or "maleate names")
+
+
 def verify_imprints(folder, book):
     import csv
     import io
@@ -1812,6 +1906,7 @@ def main():
     verify_column_checks(args.folder, book)
     verify_citrate(args.folder, book)
     verify_capsules(args.folder, book)
+    verify_maleate(args.folder, book)
     verify_imprints(args.folder, book)
     verify_spelling(args.folder, book)
     if book.caffeine_pet:

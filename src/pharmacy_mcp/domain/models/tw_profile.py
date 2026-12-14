@@ -15,6 +15,7 @@ from pharmacy_mcp.domain.models.tw_columns import (
     CapsuleVariants,
     CitrateCheck,
     ColumnCheck,
+    MaleateNames,
     PermitImprint,
     PrintedSpelling,
 )
@@ -602,6 +603,7 @@ class UnitStop(Strict):
 
 class MechanismBatch(Strict):
     capsule_variants: dict[str, CapsuleVariants] = Field(default_factory=dict)
+    maleate: MaleateNames | None = None
     imprints: dict[str, PermitImprint] = Field(default_factory=dict)
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
@@ -669,6 +671,7 @@ class MechanismBatch(Strict):
         "tw-profile/67",
         "tw-profile/68",
         "tw-profile/69",
+        "tw-profile/70",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -753,6 +756,7 @@ class Profiles(Strict):
         "tw-profile/67",
         "tw-profile/68",
         "tw-profile/69",
+        "tw-profile/70",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -761,6 +765,7 @@ class Profiles(Strict):
     units: dict[str, ProductUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
     capsule_variants: dict[str, CapsuleVariants] = Field(default_factory=dict)
+    maleate: MaleateNames | None = None
     imprints: dict[str, PermitImprint] = Field(default_factory=dict)
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
@@ -911,6 +916,7 @@ class Profiles(Strict):
                 ("tw-profile/66", "tw-profile/67"),
                 ("tw-profile/67", "tw-profile/68"),
                 ("tw-profile/68", "tw-profile/69"),
+                ("tw-profile/69", "tw-profile/70"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1005,6 +1011,18 @@ class Profiles(Strict):
             "tw-profile/64": {CASPIN},
             "tw-profile/68": {CHISIONHON},
         }
+        if batch.version == "tw-profile/70":
+            if (
+                batch.entries
+                or self.maleate
+                or not batch.maleate
+                or rows_digest([batch.maleate.model_dump(mode="json")])
+                != "246cb0b39eadf15793a4d398cf11eaa021d2fea722ee4b0a7dcb983570147bb9"
+            ):
+                raise ValueError("Changed maleate evidence")
+            result.maleate = deepcopy(batch.maleate)
+        elif batch.maleate:
+            raise ValueError("Unexpected maleate evidence")
         if batch.version == "tw-profile/69":
             if (
                 batch.entries
@@ -1272,6 +1290,7 @@ class Profiles(Strict):
             and not batch.compositions
             and not batch.botanicals
             and not batch.capsule_variants
+            and not batch.maleate
             and not batch.imprints
             and not batch.spellings
             and not batch.citrate
@@ -2168,7 +2187,43 @@ class Profiles(Strict):
                 variant = True
             elif not result.get("formulation_stop"):
                 result["formulation_stop"] = "unresolved_day_night"
-        if self.packages:
+        if self.maleate and (salt_panel := self.maleate.products.get(record["permit"])):
+            if not salt_panel.matches(record, result):
+                if result["mapping"] == "mapped":
+                    result["mapping"] = "ambiguous"
+                    result["formulation_stop"] = "maleate_mismatch"
+                return result
+            for previous_package in self.package_batches():
+                if old_panel := previous_package.permits.get(record["permit"]):
+                    if (
+                        not self.packages
+                        or old_panel.stop != salt_panel.prior_stop
+                        or not old_panel.matches(record, result, self.packages.exports)
+                    ):
+                        result["formulation_stop"] = "package_evidence_mismatch"
+                        return result
+                    result["prior_package_review"] = old_panel.model_dump(
+                        mode="json", exclude_unset=True
+                    )
+            if (
+                not salt_panel.stop
+                and len(salt_panel.documents) > 1
+                and "prior_package_review" not in result
+            ):
+                result["formulation_stop"] = "package_evidence_mismatch"
+                return result
+            result["maleate_check"] = {
+                **self.maleate.model_dump(mode="json", exclude={"products"}),
+                **salt_panel.model_dump(mode="json"),
+            }
+            result["prior_page_stop"] = result.pop("page_stop")
+            if salt_panel.stop:
+                result["formulation_stop"] = salt_panel.stop
+                return result
+            result.pop("formulation_stop")
+            result["mapping"] = reason = "mapped"
+            variant = True
+        elif self.packages:
             alias = self.packages.alias_check
             if record["permit"] in alias.permits and result.get("formulation_stop") in (
                 "alias",

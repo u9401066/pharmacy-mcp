@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/69"
+    assert data["schema"] == "tw-profile/70"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -6147,3 +6147,222 @@ def test_printed_permit_binds_maker_both_pdfs_and_every_amount():
     held.stop = None
     with pytest.raises(ValueError, match="Changed permit imprint"):
         old.extend(batch, version)
+
+
+def test_maleate_names_do_not_bridge_single_enantiomer_or_incomplete_extract():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214al")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214am.json")
+    )
+    book = old.extend(batch, version)
+    data = {
+        "permit": "衛署藥製字第031056號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 64327,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": "永信風咳液",
+                    "劑型": "內服液劑",
+                    "有效日期": "2028/09/13",
+                    "申請商名稱": "永信藥品工業股份有限公司",
+                    "申請商統一編號": "56065601",
+                    "異動日期": "2023/05/29",
+                    "發證日期": "1988/09/13",
+                    "舊證字號": "",
+                    "英文品名": 'UCOLE SOLUTION "YUNG SHIN"',
+                    "製程": "",
+                    "製造商名稱": "永信藥品工業股份有限公司台中幼獅廠",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 5144,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": "永信風咳液",
+                    "劑型": "內服液劑",
+                    "申請商名稱": "永信藥品工業股份有限公司",
+                    "申請商統一編號": "56065601",
+                    "異動日期": "2023/05/29",
+                    "發證日期": "1988/09/13",
+                    "英文品名": 'UCOLE SOLUTION "YUNG SHIN"',
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "永信藥品工業股份有限公司台中幼獅廠",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 15256,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_4ddec808-679f-439f-b699-665ee9b6c7ed?c=2"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 3887,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "10.000000",
+                    "含量單位": "MG",
+                    "含量描述": "10",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 3888,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.083000",
+                    "含量單位": "MG",
+                    "含量描述": "0.083",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 3889,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.330000",
+                    "含量單位": "MG",
+                    "含量描述": "0.33",
+                    "成分代碼": "4800002410",
+                    "成分名稱": "NOSCAPINE HCL",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 3890,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.330000",
+                    "含量單位": "MG",
+                    "含量描述": "0.33",
+                    "成分代碼": "1212001813",
+                    "成分名稱": "DL-METHYLEPHEDRINE HCL",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 3891,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "3.330000",
+                    "含量單位": "MG",
+                    "含量描述": "3.33",
+                    "成分代碼": "4800001420",
+                    "成分名稱": "GUAIACOL GLYCERYL ETHER (EQ TO GUAIFENESIN)",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 3892,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "1.000000",
+                    "含量單位": "MG",
+                    "含量描述": "1",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [
+            {
+                "assertion": "affirmed",
+                "concept": "common_cold_symptom_relief",
+                "extractor": "exact-field-v2",
+                "field": "適應症",
+                "kind": "indication",
+                "origin": "permit_field",
+                "permit": "衛署藥製字第031056號",
+                "review": "unreviewed",
+                "row": 5144,
+                "source": 37,
+            }
+        ],
+        "facts_truncated": False,
+    }
+    prior = old.resolve(data)
+    assert prior["formulation_stop"] == "stereochemistry"
+    result = book.resolve(data)
+    assert (
+        result["mapping"] == "mapped"
+        and result["prior_page_stop"] == prior["page_stop"]
+    )
+    assert result["maleate_check"]["product_unii"] is None
+    assert result["maleate_check"]["printed_mg"]["0400000810"] == "0.083"
+    assert {q["query"] for q in result["interaction_queries"]} == {
+        "acetaminophen",
+        "chlorpheniramine",
+        "dl-methylephedrine",
+        "noscapine",
+        "guaifenesin",
+        "caffeine",
+    }
+    for key, value in (
+        ("成分名稱", "DEXCHLORPHENIRAMINE MALEATE"),
+        ("成分代碼", "0400000813"),
+        ("含量", "0.830000"),
+        ("處方標示", "EACH GRAM CONTAINS:"),
+    ):
+        changed = deepcopy(data)
+        next(
+            e["attributes"]
+            for e in changed["edges"]
+            if e["source"] == 43 and e["attributes"]["成分代碼"] == "0400000810"
+        )[key] = value
+        assert not book.resolve(changed)["interaction_queries"]
+    single = deepcopy(data)
+    single["edges"] = [
+        e
+        for e in single["edges"]
+        if e["source"] != 43 or e["attributes"]["成分代碼"] == "0400000810"
+    ]
+    for bad in (
+        single,
+        dict(data, edges_truncated=True),
+        dict(data, facts_truncated=True),
+    ):
+        assert not book.resolve(bad)["interaction_queries"]
+    for permit, field, value in [
+        ("031056", "printed_name", "d-Chlorpheniramine maleate"),
+        ("011879", "stop", None),
+    ]:
+        changed_batch = batch.model_copy(deep=True)
+        setattr(changed_batch.maleate.products[f"衛署藥製字第{permit}號"], field, value)
+        with pytest.raises(ValueError, match="Changed maleate"):
+            old.extend(changed_batch, version)

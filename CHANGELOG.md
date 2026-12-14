@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Check chlorpheniramine stereochemistry](docs/curation.md#maleate-names) across three Taiwanese products. A fourth still lacks a specification for its licorice extract.
 - Include concurrent evidence gaps and acquisition steps in the local TFDA worklist. Verify the four reconstruction scripts in the source distribution.
 - [Check printed permit numbers](docs/curation.md#permit-imprints) to trace five ingredients per mL for 國安愛爾感冒液. For Venatan syrup, two links lead to one scan and the manufacturer names disagree. Inference stops there.
 - Add an offline follow-up report linking open DDI questions to regulatory reviews, evidence limitations, case reports and human PK tables.

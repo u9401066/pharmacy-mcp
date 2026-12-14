@@ -3,6 +3,8 @@
 from decimal import Decimal
 from typing import Any, Literal
 
+from pydantic import AwareDatetime
+
 from pharmacy_mcp.domain.models.tw_experimental import ExperimentalBinding, Strict
 from pharmacy_mcp.domain.models.tw_formulation import (
     Code,
@@ -329,3 +331,66 @@ class PermitImprint(BoundPanel):
                 for c in rows
             )
         )
+
+
+class StereoPanel(BoundPanel):
+    """Only the name of the maleate is reconciled, not product stereopurity."""
+
+    prior_stop: Literal["stereochemistry"]
+    stop: Literal["extract_specification"] | None
+    code: Literal["0400000810", "0400000813"]
+    printed_name: str
+    basis: Literal["per_ml", "per_gram", "per_capsule"]
+    printed_mg: dict[Code, str]
+    section_sha256: Digest | None
+
+    def matches(self, record: dict[str, Any], result: dict[str, Any]) -> bool:
+        if (
+            not super().matches(record, result)
+            or result.get("page_stop", {}).get("reason") != self.prior_stop
+        ):
+            return False
+        mark = {"per_ml": "ML", "per_capsule": "CAPSULE", "per_gram": "GRAM"}[
+            self.basis
+        ]
+        rows = result["components"]
+        pending = {"9200004401"} if self.stop else set()
+        return (
+            result["mapping"] == ("incomplete" if pending else "ambiguous")
+            and self.printed_name.lower()
+            == (
+                "dl-chlorpheniramine maleate"
+                if self.code == "0400000810"
+                else "chlorpheniramine maleate"
+            )
+            and self.code in self.printed_mg
+            and len(rows)
+            == len(self.printed_mg)
+            == len({c["ingredient"] for c in rows})
+            and {c["raw"]["成分代碼"] for c in rows} == self.printed_mg.keys()
+            and {c["raw"]["成分代碼"] for c in rows if c["mapping_status"] != "matched"}
+            == pending
+            and all(
+                c["raw"]["處方標示"] == f"EACH {mark} CONTAINS:"
+                and c["raw"]["含量單位"] == "MG"
+                and Decimal(c["raw"]["含量"])
+                == Decimal(self.printed_mg[c["raw"]["成分代碼"]])
+                for c in rows
+            )
+        )
+
+
+class SaltObservation(RegistryObservation):
+    rechecked_at: AwareDatetime
+
+
+class MaleateNames(Strict):
+    jurisdiction: Literal["TW"]
+    effective_on: None
+    review: Literal["unreviewed"]
+    scope: Literal["salt_name_only"]
+    product_unii: None
+    matched_unii: Literal["V1Q0O9OJ9Z"]
+    excluded_unii: Literal["B10YD955QW"]
+    references: dict[str, SaltObservation]
+    products: dict[str, StereoPanel]

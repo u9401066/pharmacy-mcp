@@ -2,6 +2,8 @@
 
 下列各項為當批結論，依新到舊排列，保留當時的分母與待辦。最新查詢與驗收方式見[資料維運](curation.md)。
 
+[從包裝核對藥證](curation.md#permit-imprints)。國安愛爾感冒液可查每毫升五項成分。滅那通糖漿的兩個連結是同一份掃描，製造商有差異，暫停推論。
+
 [明通治傷風顆粒](curation.md#granule-materials)逐項核對每公克 12 項含量。四項可查交互作用，其餘八項只記原料與重量，交互作用未評估。
 
 [力克感膠囊](curation.md#capsule-variants)有 12 列登記，每粒含六種有效成分。查詢時保留兩組原始列，每個成分只送出一次交互作用查詢。
@@ -186,6 +188,8 @@
 ## English
 
 Each entry records the evidence and limits at the time of that update, newest first. See [curation](curation.md) for the current baseline and replay instructions.
+
+[Check printed permit numbers](curation.md#permit-imprints) to trace five ingredients per mL for 國安愛爾感冒液. For Venatan syrup, two links lead to one scan and the manufacturer names disagree. Inference stops there.
 
 [Chisionhon granules](curation.md#granule-materials) have 12 declared ingredients per gram. Four can be queried for interactions. Eight botanical materials retain their labeled masses and remain unassessed.
 
