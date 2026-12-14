@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Kanzeton solution](docs/curation.md#shared-liquid) reports shared strengths per mL across three flavors. Six TFDA panels corroborate the insert. All 18 rows remain separate. Coverage reached 1,182/1,402.
+
 [Release data](docs/curation.md) now stores Taiwan profile batches in one XZ member in the wheel. The source distribution retains individual JSON files and the release audit checks every original byte.
 
 [Rivaroxaban and itraconazole](docs/curation.md#oral-units) add 29/29 and 2/5 permit mappings. Three products retain explicit stops for missing mechanisms or a mismatched insert.

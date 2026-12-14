@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第三十九版](architecture/audits/tw-profile-gaps-r4-v39.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第四十版](architecture/audits/tw-profile-gaps-r4-v40.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v39.json .cache/v39-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v38.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v40.json .cache/v40-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v39.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -700,6 +700,21 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases39.json
 ```
 
+### Shared liquid
+
+以 `{"query":"衛署藥製字第025784號","sources":["tw-profile"]}` 查感熱痛液。舊版因 18 列僅有兩種處方標示停止。第 39 項的杏仁、香蕉、草莓口味各有一張標籤及一份外盒，逐一核讀每毫升成分，與兩次取得的[仿單第 1.1 節](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第025784號)一致。兩次抓取僅供比對版本。沒有生效日或獨立覆核。
+
+`shared_liquid.mg_by_code` 回傳每毫升標示量。Acetaminophen 為 15 mg，甘草萃取物為 6 mg。其餘四項及來源指紋見隨包紀錄 `tw_profile_repeats_20261214b.json`。18 列不加總，保留 `prior_repeat_stop`。仍不能把重複列逐一分配給口味，不能推論賦形劑、現售規格或臨床替代性。只為五種成分產生交互作用查詢，萃取物未評估。
+
+仿單原件放在 PHARMACY_VERIFY_LABEL_DIR，以藥證全名加 -prior.html、-current.html 命名。依 boxes 順序加 -pack-0.pdf 至 -pack-5.pdf。暫存驗收核對仿單、章節與包裝指紋。影像由 Agent 逐欄轉錄，換檔需重讀。來源版、品名、包裝連結或登記列改變時停止沿用。
+
+[第四十版](architecture/audits/tw-profile-gaps-r4-v40.json)固定群組 1,181 → 1,182/1,402（84.24% → 84.31%），零退步。餘 108 張不完整、112 張含混。已映射但有未知或多重標的由 882 增至 883。研究缺口、未解差異及未連結配對仍為 8、6、7 組。TFDA r11 與健保 r2 不變。[447 個案例](architecture/audits/tw-profile-cases-r11-v40.json)僅此證改變，另 8 項分時比較與 34 張其他成分藥證不變。
+
+```bash
+uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/gaps40.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v39.json --compact
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases40.json
+```
+
 ### 固定分母驗收
 
 原始碼發行包將 第 3 版擴充群組與第 4 至 38 版的 12,696 個缺口列位置指向 2,408 筆不同內容。完整報告與[共用列及版本索引](architecture/audits/tw-gap-history-r4-v3-38.json)均保留在 Git。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 36 份，按原始順序、SHA-256 與暫存原件逐一核對。舊版 v17–31、v17–35 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
@@ -720,12 +735,12 @@ Git 與 sdist 保存獨立 JSON。Hatchling 從這些檔案建置 wheel，將 tw
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第三十八版、第三十九版。第二步固定第三十九版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v39.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第三十九版、第四十版。第二步固定第四十版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v40.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v39.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v40.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

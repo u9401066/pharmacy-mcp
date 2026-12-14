@@ -194,6 +194,32 @@ def verify_repeats(folder, batch):
         print(permit, "shared tablet strength")
 
 
+def verify_shared_liquids(folder, batch):
+    from tw_small_products import extract
+
+    for permit, common in batch.permits.items():
+        for tag, digest in [
+            ("prior", common.prior_sha256),
+            ("current", common.document_sha256),
+        ]:
+            raw = (folder / f"{permit}-{tag}.html").read_bytes()
+            active = extract(permit, raw)
+            if (
+                sha256(raw).hexdigest() != digest
+                or sha256(active.encode()).hexdigest() != common.section_sha256
+            ):
+                raise ValueError("Changed active liquid section")
+        # Image panels must be read again on any change, even at the same URL.
+        for i, panel in enumerate(common.boxes):
+            box = (folder / f"{permit}-pack-{i}.pdf").read_bytes()
+            if (
+                not box.startswith(b"%PDF-")
+                or sha256(box).hexdigest() != panel.document_sha256
+            ):
+                raise ValueError("Changed flavor panel")
+        print(permit, "shared per mL strengths", len(common.boxes), "panels")
+
+
 def verify_oral_units(folder, book):
     from unicodedata import normalize
 
@@ -275,6 +301,8 @@ def main():
         verify_oral_units(args.folder, book)
     if book.repeats:
         verify_repeats(args.folder, book.repeats)
+    if book.shared_liquids:
+        verify_shared_liquids(args.folder, book.shared_liquids)
     if book.strengths:
         from tw_formulation_html import visible
 

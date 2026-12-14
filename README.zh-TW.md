@@ -23,6 +23,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
+[感熱痛液](docs/curation.md#shared-liquid)逐一核對三種口味的六份包裝與仿單。可查每毫升共通成分，保留 18 列且不加總。固定群組 1,182/1,402。
+
 [發布資料](docs/curation.md)在 wheel 內合併壓縮台灣藥品批次。原始碼包保留各批 JSON，離線查詢不須解壓到磁碟。
 
 [Rivaroxaban 與 itraconazole](docs/curation.md#oral-units)分別核對 29/29、2/5 張藥證。另三證保留仿單機轉缺漏或跨證衝突，不套用同成分其他產品的研究。

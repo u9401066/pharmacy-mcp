@@ -352,7 +352,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/39"
+    assert data["schema"] == "tw-profile/40"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -1194,3 +1194,109 @@ def test_approved_unit_does_not_spread_to_sibling_strength_or_another_insert():
     )
     record["edges"][1]["attributes"]["insert_urls"].pop()
     assert book.resolve(record)["formulation_stop"] == "source_version"
+
+
+def test_shared_per_ml_strength_does_not_pool_flavors_or_infer_a_molecule():
+    from copy import deepcopy
+    from decimal import Decimal
+
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles()
+    permit = "衛署藥製字第025784號"
+    item = book.shared_liquids.permits[permit]
+    edges = [
+        {
+            "source": 37,
+            "row": 1,
+            "attributes": {
+                "中文品名": "感熱痛液",
+                "英文品名": "KANZETON SOLUTION",
+                "劑型": "內服液劑",
+                "藥品類別": "醫師藥師藥劑生指示藥品",
+                "許可證種類": "製\u3000劑",
+            },
+        },
+        {
+            "source": 39,
+            "row": 2,
+            "attributes": {
+                "insert_urls": [item.url],
+                "box_urls": [b.url for b in item.boxes],
+            },
+        },
+    ]
+    amounts = [
+        ("0400000810", "CHLORPHENIRAMINE MALEATE", "0.12"),
+        ("1212001813", "DL-METHYLEPHEDRINE HCL", "0.495"),
+        ("2820000450", "CAFFEINE ANHYDROUS", "1.5"),
+        ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)", "15"),
+        ("4800001420", "GUAIACOL GLYCERYL ETHER (EQ TO GUAIFENESIN)", "2.49"),
+        ("9200004401", "GLYCYRRHIZA EXTRACT", "6"),
+    ]
+    for mark in ("EACH ML CONTAINS :", "EACH ML CONTAINS :", "草莓口味"):
+        for code, name, mg in amounts:
+            edges.append(
+                {
+                    "source": 43,
+                    "row": len(edges) + 1,
+                    "attributes": {
+                        "成分代碼": code,
+                        "成分名稱": name,
+                        "處方標示": mark,
+                        "含量描述": mg,
+                        "含量單位": "MG",
+                        "含量": format(Decimal(mg), ".6f"),
+                    },
+                }
+            )
+    record = {
+        "permit": permit,
+        "edges": edges,
+        "edges_truncated": False,
+        "facts": [],
+        "facts_truncated": False,
+        "formula_exports": book.strengths.exports[0],
+    }
+    before, _ = load_profiles("20261214o")
+    current = book.resolve(record)
+    assert current["prior_repeat_stop"] == before.resolve(record)["page_stop"]
+    assert current["mapping"] == "mapped" and len(current["components"]) == 18
+    assert current["shared_liquid"]["mg_by_code"] == {
+        code: mg for code, _, mg in amounts
+    }
+    assert (
+        current["shared_liquid"]["row_assignment"] == "unknown"
+        and "variant_rows" not in current
+    )
+    material = current["materials"]["glycyrrhiza extract"]
+    assert material["extract_mg"] == "6" and material["glycyrrhizin_mg"] is None
+    assert len(current["interaction_queries"]) == 5
+    assert {q["query"] for q in current["interaction_queries"]} == {
+        "chlorpheniramine",
+        "dl-methylephedrine",
+        "caffeine",
+        "acetaminophen",
+        "guaifenesin",
+    }
+    for i, field, value in [
+        (0, "中文品名", "異動"),
+        (1, "box_urls", []),
+        (1, "insert_urls", ["changed"]),
+        (-1, "含量", "6.100000"),
+        (-1, "處方標示", "杏仁口味"),
+    ]:
+        altered = deepcopy(record)
+        altered["edges"][i]["attributes"][field] = value
+        assert not book.resolve(altered)["mechanisms"]
+    for change in (
+        {"edges": edges[:3]},
+        {"edges": edges[:-1]},
+        {"edges": edges + edges[-1:]},
+        {"facts_truncated": True},
+        {"edges_truncated": True},
+        {"formula_exports": {}},
+    ):
+        stopped = book.resolve({**record, **change})
+        assert stopped["mapping"] != "mapped" and "shared_liquid" not in stopped
+        assert not stopped["interaction_queries"] and not stopped["mechanisms"]

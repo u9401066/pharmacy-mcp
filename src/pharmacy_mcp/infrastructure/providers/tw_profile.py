@@ -35,7 +35,7 @@ from pharmacy_mcp.domain.models.tw_profile import (
     ProfileFilters,
     Profiles,
 )
-from pharmacy_mcp.domain.models.tw_profile_repeats import RepeatBatch
+from pharmacy_mcp.domain.models.tw_profile_repeats import RepeatBatch, SharedLiquidBatch
 from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descriptor
 from pharmacy_mcp.infrastructure.providers.ddi import (
     CONFLICT_WARNING,
@@ -93,6 +93,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214n",
         "20261214-repeats",
         "20261214o",
+        "20261214b-repeats",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -110,6 +111,19 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 raise ValueError("Changed repeat evidence or baseline")
             book = book.model_copy(
                 update={"repeats": repeats, "version": repeats.version}
+            )
+        elif key == "20261214b-repeats":
+            raw = read_batch("tw_profile_repeats_20261214b.json")
+            liquids = SharedLiquidBatch.model_validate_json(raw)
+            if (
+                book.version != "tw-profile/39"
+                or liquids.base_sha256 != digest.hexdigest()
+                or hashlib.sha256(raw).hexdigest()
+                != "c7d9b7d798466958655a6b5bb8731a7ac2a978a1ff9abd67b4b95192ef346cb8"
+            ):
+                raise ValueError("Changed shared liquid evidence or baseline")
+            book = book.model_copy(
+                update={"shared_liquids": liquids, "version": liquids.version}
             )
         elif date != key:
             raw = read_batch(f"tw_profile_formulations_{date}.json")
@@ -226,6 +240,12 @@ class TaiwanProfileProvider:
                     )
             if oral := p.get("oral_unit"):
                 warnings.append(oral["source"]["limitation"])
+            if liquid := p.get("shared_liquid"):
+                for key in ("prior_sha256", "document_sha256"):
+                    cite(p["permit"] + " · 1.1", liquid["url"], liquid[key])
+                warnings.append(
+                    "僅核對三種口味共通的每毫升有效成分，登記列不加總、不分派口味。包裝由 Agent 逐欄轉錄，未獨立覆核。甘草萃取物不換算甘草酸，不推論分子機轉或交互作用。"
+                )
             if common := p.get("shared_tablet"):
                 for key in ("prior_sha256", "document_sha256"):
                     cite(p["permit"] + " · 1.1", common["url"], common[key])
@@ -267,7 +287,12 @@ class TaiwanProfileProvider:
                     warnings.append(
                         "每錠成分已與資料列比對，未獨立覆核。六錠欄如有列出僅供核對，不推論建議劑量。"
                     )
-            evidence_set = p.get("formulation") or p.get("page_stop") or {}
+            evidence_set = (
+                p.get("formulation")
+                or p.get("shared_liquid")
+                or p.get("page_stop")
+                or {}
+            )
             for key, ref in evidence_set.get("references", {}).items():
                 cite(
                     ("GSRS · " if ref["version"] else "PubChem · ") + key,

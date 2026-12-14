@@ -45,7 +45,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     rows_digest,
 )
 from pharmacy_mcp.domain.models.tw_graph import normalize
-from pharmacy_mcp.domain.models.tw_profile_repeats import RepeatBatch
+from pharmacy_mcp.domain.models.tw_profile_repeats import RepeatBatch, SharedLiquidBatch
 from pharmacy_mcp.domain.models.tw_small_products import ProductChecks
 
 Record = dict[str, Any]
@@ -575,7 +575,9 @@ class Profiles(Strict):
         "tw-profile/37",
         "tw-profile/38",
         "tw-profile/39",
+        "tw-profile/40",
     ]
+    shared_liquids: SharedLiquidBatch | None = None
     units: dict[str, OralUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
     unit_stops: dict[str, UnitStop] = Field(default_factory=dict)
@@ -1435,7 +1437,11 @@ class Profiles(Strict):
                 variant = True
             elif not result.get("formulation_stop"):
                 result["formulation_stop"] = "unresolved_day_night"
-        if self.repeats and (common := self.repeats.permits.get(record["permit"])):
+        tablet = self.repeats and self.repeats.permits.get(record["permit"])
+        liquid = self.shared_liquids and self.shared_liquids.permits.get(
+            record["permit"]
+        )
+        if common := tablet or liquid:
             if not common.matches(record, result):
                 # Even a single row left after a deletion needs new evidence.
                 if result["mapping"] == "mapped":
@@ -1445,7 +1451,14 @@ class Profiles(Strict):
                 return result
             result["prior_repeat_stop"] = result.pop("page_stop")
             result.pop("formulation_stop")
-            result["shared_tablet"] = common.model_dump(mode="json")
+            if liquid:
+                result["shared_liquid"] = liquid.model_dump(mode="json")
+                result["materials"] = liquid.materials()
+                for row in components:
+                    if row["raw"]["成分代碼"] == EXTRACT_CODE:
+                        row.update(ingredient=EXTRACT_NAME, mapping_status="matched")
+            else:
+                result["shared_tablet"] = common.model_dump(mode="json")
             result["mapping"] = reason = "mapped"
             variant = True
         if reason != "mapped":

@@ -130,6 +130,8 @@ async def replay():
     additional = [(p, "mapped", None, None) for p in formulas]
     repeats = book.repeats.permits if book.repeats else {}
     additional.extend((p, "mapped", None, None) for p in repeats)
+    shared = book.shared_liquids.permits if book.shared_liquids else {}
+    additional.extend((p, "mapped", None, None) for p in shared)
     stops = {
         p: v
         for b in book.combinations
@@ -137,6 +139,7 @@ async def replay():
         for p, v in b.stops.items()
         if not isinstance(formulas.get(p), (EmbeddedFormula, PackFormula))
         and p not in repeats
+        and p not in shared
     }
     additional.extend(
         (
@@ -317,6 +320,39 @@ async def replay():
                 raise ValueError(f"Missing salt conflict for {permit}")
         entry = formulas.get(permit) or stops.get(permit)
         multi = {}
+        if permit in shared:
+            common = shared[permit]
+            refs = {(s.uri, s.version) for s in response.sources}
+            molecular = {row["ingredient"] for row in product["components"]} - {
+                EXTRACT_NAME
+            }
+            if (
+                product.get("shared_liquid") != common.model_dump(mode="json")
+                or product["prior_repeat_stop"]["reason"] != "repeated_rows"
+                or len(product["components"]) != common.row_count
+                or product.get("materials") != common.materials()
+                or "variant_rows" in product
+                or product["us_references"]
+                or len(molecular) != 5
+                or set(product["mechanisms"]) != molecular
+                or sorted(q["query"] for q in product["interaction_queries"])
+                != sorted(molecular)
+                or not {
+                    (common.url, common.prior_sha256),
+                    (common.url, common.document_sha256),
+                    *((panel.url, panel.document_sha256) for panel in common.boxes),
+                }
+                <= refs
+                or not any("不加總" in w for w in response.warnings)
+            ):
+                raise ValueError("Changed shared liquid evidence")
+            multi["shared_liquid"] = {
+                "boxes": [panel.document_sha256 for panel in common.boxes],
+                "prior_sha256": common.prior_sha256,
+                "current_sha256": common.document_sha256,
+                "mg_per_ml": common.mg_by_code,
+                "row_assignment": common.row_assignment,
+            }
         if permit in repeats:
             repeat = repeats[permit]
             refs = {(s.uri, s.version) for s in response.sources}
