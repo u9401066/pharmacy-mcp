@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+dc1e622 後以 r12 與健保 r2 重播 73ff72ac 目錄，[成分候選](../docs/antibiotic-handoff.md#compare-modes)從目錄 ATC 的 44 筆增至獨立分類的 52 筆，新增 29 組配對，零流失。僅限查法比較。
+
 1e1c3f9 後重播 UFH 原文。20/40 是服用 apixaban 的人數，41/136 是配對後持續用藥組中使用 apixaban 的人數。兩篇事件各一例，定義與時間窗有別。
 
 1831801 後以 PubMed Search MCP 複查 9 份 XML，建檔 [36983237 和 32528566](../docs/architecture/ddi-evidence.md#ufh)。109 → 111 篇，110/117 組仍有研究連結，8 個終點、6 組差異保留。

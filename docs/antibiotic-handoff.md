@@ -1,5 +1,27 @@
 # 抗生素藥物識別交接
 
+## Compare modes
+
+如果下游學名已知，但分類碼缺漏，獨立核對分類能找回多少台灣成分候選？[r12 實測](architecture/audits/tw-antibiotics-r12-modes.json)使用同一份下游目錄、139 筆 TFDA 成分對照、37 筆 ATC 來源及健保 r2。兩種模式都檢查藥證成分。差異在於是否允許已收錄的精確學名使用獨立分類來源。
+
+| 觀察項目 | 目錄 ATC | 允許獨立分類 |
+|---|---:|---:|
+| 啟用中且有成分候選的目錄項目 | 44/82（53.66%） | 52/82（63.41%） |
+| 目錄項目與藥證的候選配對 | 422 | 451 |
+| 原有配對流失 | 基線 | 0 |
+
+目錄共 83 筆，兩邊均保留 1 筆未啟用紀錄。22 筆原本缺碼或待查的啟用項目中，8 筆取得候選，另 3 筆全部停止、3 筆查無分類對應列、4 筆只有相關分類、4 筆學名待核。完整的 82 筆仍有 30 筆無候選。配對增加 29 組，同一學名可對應多張藥證。這是同一版資料的兩種查詢比較，未測量治療建議正確率或下游搜尋引擎的回答品質。
+
+用下游 mcp-medicine-recommendation 的 73ff72ac 版目錄，以內容指紋確認版本。依下節說明準備 ATC 原頁。僅需本次兩份本機結果，以新路徑執行。不得公開含 local_only 的目錄明細。舊的三檔比較仍可用於歷史版本差異。
+
+```bash
+catalog=../mcp-medicine-recommendation/data/drugs/antibiotics
+uv run --locked --extra dev python scripts/tw_antibiotic_handoff.py "$catalog" .cache/strict-r12.json audit .cache/tw/r12.db .cache/nhi/r2.db
+uv run --locked --extra dev python scripts/tw_antibiotic_handoff.py "$catalog" .cache/national-r12.json --national audit .cache/tw/r12.db .cache/nhi/r2.db
+uv run --locked python scripts/tw_antibiotic_replay.py .cache/p10/atc .cache/p78/verified/tfda-43.csv .cache/tw/r12.db .cache/abx-r12.json --compare-modes .cache/strict-r12.json .cache/national-r12.json
+cmp .cache/abx-r12.json docs/architecture/audits/tw-antibiotics-r12-modes.json
+```
+
 [咖啡因與喹諾酮](architecture/ddi-evidence.md#caffeine)可由藥證及抗生素成分查詢人體藥動學，再以 study 比較共同試驗內的合併用藥。保留未觀察到明顯改變的結果，不作抗生素替換或劑量建議。
 
 ## 由精確學名獨立核對分類

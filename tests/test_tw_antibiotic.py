@@ -397,3 +397,61 @@ def test_single_vial_salt_requires_a_declared_equivalent_and_all_documents():
         drift = deepcopy(record)
         drift["edges"][index]["attributes"][field] = value
         assert catalog.check(drift, "J01DF51", active, terms)["status"] == "stop"
+
+
+def test_compare_modes_uses_same_snapshot_and_counts_catalog_rows_once():
+    import json
+    from copy import deepcopy
+    from hashlib import sha256
+
+    compare_modes = runpy.run_path("scripts/tw_antibiotic_replay.py")["compare_modes"]
+    strict = {
+        "summary": {
+            "mode": "catalog_atc",
+            "graph": "r",
+            "names_sha256": "v",
+            "records": 1,
+            "status": {"missing_or_unverified_atc": 1},
+            "nhi_sha256": "n",
+            "catalog_sha256": sha256(json.dumps(["c"]).encode()).hexdigest(),
+            "candidate_pairs": 0,
+            "stopped_pairs": 0,
+            "scope": "discovery_only",
+        },
+        "local_only": [
+            {
+                "catalog_row_sha256": "c",
+                "status": "missing_or_unverified_atc",
+                "id": "private-catalog-id",
+                "results": [],
+            }
+        ],
+    }
+    national = deepcopy(strict)
+    national["summary"].update(
+        mode="national", candidate_pairs=2, status={"candidate_only": 1}
+    )
+    item = national["local_only"][0]
+    item.update(
+        status="candidate_only",
+        results=[{"permit": p, "status": "ingredient_candidate"} for p in ("P", "Q")],
+    )
+    report = compare_modes(strict, national)
+    assert report["active"] == 1 and report["gained_pairs"] == 2
+    assert report["transitions"] == [
+        {"from": "missing_or_unverified_atc", "to": "candidate_only", "records": 1}
+    ]
+    assert "private-catalog-id" not in json.dumps(report)
+    for key, value in [
+        ("graph", "other"),
+        ("names_sha256", "x"),
+        ("candidate_pairs", 1),
+        ("mode", "catalog_atc"),
+    ]:
+        bad = deepcopy(national)
+        bad["summary"][key] = value
+        with pytest.raises(ValueError):
+            compare_modes(strict, bad)
+    item["results"][1]["permit"] = "P"
+    with pytest.raises(ValueError, match="Repeated"):
+        compare_modes(strict, national)

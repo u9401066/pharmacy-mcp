@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[下游目錄同版比較](../docs/antibiotic-handoff.md#compare-modes)使用 --compare-modes。82 筆啟用中仍有 30 筆無成分候選。單複方及前驅藥不得互推，另計 agent 回答品質。
+
 [原文重播](../docs/architecture/ddi-evidence.md#verify-ufh-cohorts)需 PMC10054854 與 PMC7280006 原始 XML。只驗這兩份，遇版本漂移停止。
 
 證據包 2026.12.14.83.1 使用 [UFH 待辦](../docs/architecture/audits/ddi-20261214-ufh-queue.json)，台灣仍為 r12、v83、健保 r2。分開術後事件及配對後 30 日重大出血，未查明事件是否在重疊期，不可歸因。

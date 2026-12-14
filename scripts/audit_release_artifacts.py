@@ -300,6 +300,8 @@ def main() -> int:
             "curation.py",
             "ddi_ablation_replay.py",
             "ddi_ufh_replay.py",
+            "tw_antibiotic_handoff.py",
+            "tw_antibiotic_replay.py",
             "ddi_label_history.py",
             "tw_azole_history.py",
             "tw_gap_history.py",

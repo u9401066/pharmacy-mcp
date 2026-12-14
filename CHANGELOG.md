@@ -8,6 +8,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Compare antibiotic classification modes](docs/antibiotic-handoff.md#compare-modes) on one snapshot without requiring an earlier private audit. Report candidate pairs separately from catalog entries.
+
 - [Replay UFH cohort membership](docs/architecture/ddi-evidence.md#verify-ufh-cohorts) from pinned XML and reject source changes or mismatched treatment arms.
 
 - [Two ablation studies](docs/architecture/ddi-evidence.md#ufh) link uninterrupted apixaban and procedural UFH to separate bleeding observations. Evidence 2026.12.14.83.1 preserves all 14 open questions.

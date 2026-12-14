@@ -99,6 +99,59 @@ def compare(old, new):
     }
 
 
+def compare_modes(strict, national):
+    """Compare national screening against the same catalog without a private old audit."""
+    comparison = compare(strict, national)
+    if (strict["summary"]["mode"], national["summary"]["mode"]) != (
+        "catalog_atc",
+        "national",
+    ):
+        raise ValueError("Wrong audit modes")
+    if any(
+        strict["summary"][key] != national["summary"][key]
+        for key in ("graph", "names_sha256")
+    ):
+        raise ValueError("Different graph or ingredient vocabulary")
+    for report in (strict, national):
+        summary = report["summary"]
+        pairs = {}
+        for item in report["local_only"]:
+            for row in item["results"]:
+                key = (item["catalog_row_sha256"], row["permit"])
+                if key in pairs or row["status"] not in (
+                    "ingredient_candidate",
+                    "stop",
+                ):
+                    raise ValueError("Repeated or invalid permit result")
+                pairs[key] = row["status"]
+        counts = Counter(pairs.values())
+        if (
+            counts["ingredient_candidate"] != summary["candidate_pairs"]
+            or counts["stop"] != summary["stopped_pairs"]
+            or summary["scope"] != "discovery_only"
+            or sha256(
+                json.dumps(
+                    sorted(x["catalog_row_sha256"] for x in report["local_only"])
+                ).encode()
+            ).hexdigest()
+            != summary["catalog_sha256"]
+        ):
+            raise ValueError("Inconsistent catalog or pair counts")
+    prior = {x["catalog_row_sha256"]: x["status"] for x in strict["local_only"]}
+    transitions = Counter(
+        (prior[x["catalog_row_sha256"]], x["status"]) for x in national["local_only"]
+    )
+    active = len(prior) - strict["summary"]["status"].get("inactive", 0)
+    return {
+        **comparison,
+        "active": active,
+        "transitions": [
+            {"from": a, "to": b, "records": n}
+            for (a, b), n in sorted(transitions.items())
+        ],
+    }
+
+
 async def replay(snapshot):
     settings.tw_graph_path = str(snapshot.resolve())
     harness = PharmacyHarness()
@@ -162,14 +215,18 @@ def main():
     parser.add_argument("tfda43", type=Path)
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument(
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
+        "--compare-modes", nargs=2, type=Path, metavar=("STRICT", "NATIONAL")
+    )
+    modes.add_argument(
         "--compare", nargs=3, type=Path, metavar=("OLD", "STRICT", "NATIONAL")
     )
     args = parser.parse_args()
     verify_sources(args.atc, args.tfda43)
     result = asyncio.run(replay(args.snapshot))
-    if args.compare:
-        old, strict, national = [json.loads(p.read_bytes()) for p in args.compare]
+    if paths := args.compare or args.compare_modes:
+        strict, national = [json.loads(p.read_bytes()) for p in paths[-2:]]
         if (
             strict["summary"]["mode"] != "catalog_atc"
             or national["summary"]["mode"] != "national"
@@ -181,8 +238,11 @@ def main():
             )
         ):
             raise ValueError("Rebuild the catalog audit against this version")
-        result["strict"] = compare(old, strict)
-        result["national"] = compare(strict, national)
+        if args.compare:
+            result["strict"] = compare(json.loads(paths[0].read_bytes()), strict)
+            result["national"] = compare(strict, national)
+        else:
+            result["national"] = compare_modes(strict, national)
         for item in national["local_only"]:
             if item["national_screen"]:
                 example = result["examples"][item["classification"]["query_name"]]
