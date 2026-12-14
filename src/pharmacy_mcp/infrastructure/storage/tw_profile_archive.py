@@ -7,7 +7,7 @@ from functools import lru_cache
 from importlib.resources import files
 from pathlib import Path
 
-ARCHIVE = "pharmacy_evidence.v4.xz"
+ARCHIVE = "pharmacy_evidence.v5.xz"
 MAX_BYTES = 8 * 1024 * 1024
 DDI_DIR = "ddi_batches"
 DDI_PATTERN = r"ddi_batches/[0-9]{8}-[a-z0-9]+(?:-[a-z0-9]+)*\.json"
@@ -31,13 +31,15 @@ NAME = re.compile(
 )
 
 
-# Raw JSON cannot contain bytes 0 through 5. Mark each new digest, UUID or
+# Reserve 14–24 for LF plus pairs of spaces and 27 for a JSON key suffix.
+# Mark each new digest, UUID or
 # microsecond clock reading once, and refer to repeats by encounter order.
-_MAGIC = b"PE4"
+_MAGIC = b"PE5"
 _TOKEN = re.compile(
+    rb'\n(?:  ){0,10}|": |'
     rb"[0-9a-f]{64}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}|\d\d:\d\d:\d\d\.\d{6}(?!\d)"
 )
-_MARK = re.compile(rb"[\x00-\x03]")
+_MARK = re.compile(rb"[\x00-\x03\x0e-\x18\x1b]")
 _WIDTH = (0, 32, 16, 5)
 
 
@@ -47,6 +49,10 @@ def _index(raw: bytes) -> bytes:
 
     def ref(match: re.Match[bytes]) -> bytes:
         token = match[0]
+        if token.startswith(b"\n"):
+            return bytes([14 + len(token) // 2])
+        if token == b'": ':
+            return b"\x1b"
         if token in table:
             return b"\0" + table[token].to_bytes(2, "big")
         if len(table) >= 65535:
@@ -98,6 +104,8 @@ def _expand(raw: bytes) -> bytes:
             if pos > len(raw) or idx >= len(table):
                 raise ValueError("Invalid evidence reference")
             token = table[idx]
+        elif kind >= 14:
+            token = b'": ' if kind == 27 else b"\n" + b"  " * (kind - 14)
         else:
             width = _WIDTH[kind]
             if len(table) >= 65535 or len(pools[kind]) < width:
@@ -149,7 +157,7 @@ def pack(root: Path) -> bytes:
         name = path.relative_to(root).as_posix()
         body = path.read_bytes()
         body.decode("utf-8")
-        if not NAME.fullmatch(name) or re.search(rb"[\x00-\x05]", body):
+        if not NAME.fullmatch(name) or re.search(rb"[\x00-\x05\x0e-\x18\x1b]", body):
             raise ValueError("Invalid profile name or reserved byte")
         rows.append(name.encode() + b"\x05" + body)
     raw = b"\x04".join(rows)

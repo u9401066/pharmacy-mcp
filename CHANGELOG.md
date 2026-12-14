@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Archive v5 preserves exact JSON spacing and reduces the size of packaged evidence.
 - [Aciphex history](docs/architecture/ddi-evidence.md#aciphex) links 20 FDA documents to the open digoxin discrepancy.
 - Preserve three more catalogs in the evidence archive and four Taiwan records in the lossless source history.
 - Verify AXAFA Table 3 and all six linked counts against the original XML with `scripts/ddi_ablation_replay.py`.

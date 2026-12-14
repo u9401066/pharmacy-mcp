@@ -624,7 +624,7 @@ def test_digest_index_is_canonical_and_bounds_expansion(tmp_path, monkeypatch):
     packed = storage.pack(tmp_path)
     assert storage.unpack(packed) == {name: raw}
     index = lzma.decompress(packed)
-    assert index[:7] == b"PE4" + (32).to_bytes(4, "big")
+    assert index[:7] == b"PE5" + (32).to_bytes(4, "big")
     assert index[47:].count(b"\x01") == 1
     assert index[47:].count(b"\x00\x00\x00") == 1
     for corrupt in (
@@ -816,7 +816,7 @@ def test_time_uuid_roundtrip_and_incompatible_archives(tmp_path, monkeypatch):
     name = "tw_profiles.json"
     (root / name).write_bytes(raw)
     assert storage.unpack(storage.pack(root)) == {name: raw}
-    (root / "pharmacy_evidence.v3.xz").write_bytes(b"")
+    (root / "pharmacy_evidence.v4.xz").write_bytes(b"")
     with pytest.raises(ValueError, match="Incompatible"):
         storage.pack(root)
     with pytest.raises(ValueError, match="Incompatible"):
@@ -956,7 +956,7 @@ def test_evidence_framing_rejects_ambiguous_members(tmp_path):
     ):
         with pytest.raises(ValueError):
             storage.unpack(lzma.compress(storage._index(bad)))
-    for marker in range(6):
+    for marker in (*range(6), *range(14, 25), 27):
         (tmp_path / name).write_bytes(raw + bytes([marker]))
         with pytest.raises(ValueError, match="reserved"):
             storage.pack(tmp_path)
@@ -973,3 +973,17 @@ def test_packaged_formula_cannot_be_shadowed_by_a_nested_file(tmp_path, monkeypa
     monkeypatch.setattr(storage, "files", lambda _package: tmp_path)
     with pytest.raises(ValueError, match="Ambiguous"):
         storage._archive.__wrapped__()
+
+
+def test_index_preserves_whitespace_and_rejects_noncanonical_indent():
+    import lzma
+
+    from pharmacy_mcp.infrastructure.storage import tw_profile_archive as storage
+
+    raw = b'{\r\n   "field": [\n' + b" " * 25 + b"1\n  ]\n}\n"
+    assert storage._expand(storage._index(raw)) == raw
+    index = storage._index(b"tw_profiles.json\x05" + raw)
+    with pytest.raises(ValueError, match="Noncanonical"):
+        storage.unpack(lzma.compress(index.replace(b"\x1b", b'": ')))
+    with pytest.raises(ValueError, match="version"):
+        storage.unpack(lzma.compress(b"PE4" + index[3:]))
