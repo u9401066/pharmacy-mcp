@@ -107,6 +107,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214q",
         "20261214r",
         "20261214s",
+        "20261214t",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -248,6 +249,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214t"
+                and hashlib.sha256(raw).hexdigest()
+                != "73cb9ce4515235a5e57e26b5b9b2af24682592c58ac67e1aacee853cb6fa5778"
+            ):
+                raise ValueError("Changed botanical evidence")
             if (
                 key == "20261214s"
                 and hashlib.sha256(raw).hexdigest()
@@ -452,6 +459,24 @@ class TaiwanProfileProvider:
                     + review["finding"]
                     + review.get("next_step", "")
                     + "包裝由 Agent 逐欄轉錄，未獨立覆核。"
+                )
+            if plant := p.get("botanical_check"):
+                for doc in [plant["earlier"], *plant["documents"], plant["attachment"]]:
+                    if doc:
+                        cite(
+                            p["permit"] + " · " + doc["locator"],
+                            doc["url"],
+                            doc["document_sha256"],
+                        )
+                if plant["site_role_stop"]:
+                    warnings.append(
+                        p["permit"]
+                        + " TFDA 36、37 的製程欄記載不一致，無法確定廠址分工。"
+                    )
+                warnings.append(
+                    p["permit"]
+                    + " 仿單及包裝轉錄未獨立覆核。每單位與一日欄數值無法精確互推，停止換算。藥材交互作用未評估。"
+                    + plant["next_step"]
                 )
             if roles := p.get("composition_check"):
                 for doc in [roles["earlier"], *roles["documents"]]:

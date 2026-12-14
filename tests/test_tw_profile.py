@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/50"
+    assert data["schema"] == "tw-profile/51"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -2311,7 +2311,7 @@ def test_capsule_shell_is_never_selected_by_code_alone():
     from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
     before, digest = load_profiles("20261214r")
-    book, _ = load_profiles()
+    book, _ = load_profiles("20261214s")
     batch = MechanismBatch.model_validate_json(
         read_batch("tw_profile_mechanisms_20261214s.json")
     )
@@ -2435,3 +2435,123 @@ def test_capsule_shell_is_never_selected_by_code_alone():
     batch.compositions[TMAO].stop = None
     with pytest.raises(ValueError, match="composition evidence"):
         before.extend(batch, digest)
+
+
+def test_powder_evidence_cannot_supply_molecular_amounts_or_merge_site_roles():
+    from copy import deepcopy
+    from decimal import Decimal
+
+    from pharmacy_mcp.domain.models.tw_composition import GRANULES, TABLETS
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch, compare_profiles
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, digest = load_profiles("20261214s")
+    book, _ = load_profiles()
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214t.json")
+    )
+    assert old.extend(batch, digest) == book
+    panel = book.botanicals[TABLETS]
+    title = {
+        "中文品名": "改源感冒錠",
+        "英文品名": "Kaigen Tablets (Film-Coated Tablets)",
+        "劑型": "膜衣錠",
+    }
+    attrs = {
+        36: {
+            **title,
+            "有效日期": "2027/01/05",
+            "異動日期": "2026/09/10",
+            "舊證字號": "",
+            "註銷日期": "",
+            "註銷狀態": "",
+            "註銷理由": "",
+        },
+        37: {**title, "藥品類別": "醫師藥師藥劑生指示藥品", "許可證種類": "製　劑"},
+    }
+    edges = [{"source": n, "attributes": attrs[n].copy()} for n in (36, 36, 37, 37)]
+    edges.append(
+        {
+            "source": 39,
+            "attributes": {
+                "insert_urls": [panel.earlier.url],
+                "box_urls": [d.url for d in panel.documents[1:]],
+            },
+        }
+    )
+    for i, (code, name, description) in enumerate(
+        [
+            ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)", ""),
+            ("1212001813", "DL-METHYLEPHEDRINE HCL", ""),
+            ("2820000450", "CAFFEINE ANHYDROUS", "Anhydrous Caffeine"),
+            ("9200004404", "POWDERED GLYCYRRHIZA", ""),
+            ("5610000107", "CINNAMON BARK POWDER ( EQ TO POWDERED CINNAMON BARK )", ""),
+            ("5610000401", "GINGER POWDER", "Powdered Ginger"),
+        ]
+    ):
+        edges.append(
+            {
+                "source": 43,
+                "row": i,
+                "attributes": {
+                    "成分代碼": code,
+                    "成分名稱": name,
+                    "含量描述": description,
+                    "含量": f"{Decimal(panel.unit_mg[code]):.6f}",
+                    "含量單位": "MG",
+                    "處方標示": "Each Tablet contains:",
+                },
+            }
+        )
+    exports = next(
+        e for e in book.product_checks.exports if e["37"].startswith("5bf6ae1b")
+    )
+    record = {
+        "permit": TABLETS,
+        "edges": edges,
+        "formula_exports": exports,
+        "edges_truncated": False,
+        "facts": [],
+        "facts_truncated": False,
+    }
+    assert old.resolve(record)["mapping"] == "incomplete"
+    product = book.resolve(record)
+    check = product["botanical_check"]
+    assert check["site_role_stop"] == "inconsistent_process_field"
+    assert check["conversion_stop"] == "nonadditive_columns"
+    assert check["nonadditive_codes"] == ["2820000450", "5610000107", "5610000401"]
+    assert (
+        check["unit_mg"]["2820000450"] == "8.33"
+        and check["daily_mg"]["2820000450"] == "75"
+    )
+    assert (
+        set(product["mechanisms"])
+        == {q["query"] for q in product["interaction_queries"]}
+        == {"acetaminophen", "dl-methylephedrine", "caffeine"}
+    )
+    assert not product["us_references"]
+    for material in product["materials"].values():
+        assert material["ddi_status"] == "not_assessed"
+        assert material["molecular_identity"] is material["pure_ingredient_mg"] is None
+    other = {**product, "materials": book.botanicals[GRANULES].materials()}
+    compared = compare_profiles(product, other)
+    assert {
+        x["name"] for x in compared["materials"] if x["same_registered_material"]
+    } == {"powdered glycyrrhiza", "powdered cinnamon bark"}
+    assert all(x["same_molecular_composition"] is None for x in compared["materials"])
+    for idx, key, value in [
+        (0, "異動日期", ""),
+        (1, "製程", "二級包裝廠"),
+        (4, "box_urls", []),
+        (-1, "處方標示", "Each gram contains:"),
+        (-2, "含量", "200"),
+        (-3, "成分名稱", "Glycyrrhizic acid"),
+    ]:
+        changed = deepcopy(record)
+        changed["edges"][idx]["attributes"][key] = value
+        result = book.resolve(changed)
+        assert result["formulation_stop"] == "botanical_version"
+        assert not result["interaction_queries"] and "materials" not in result
+    batch.botanicals[TABLETS].attachment = None
+    with pytest.raises(ValueError, match="botanical evidence"):
+        old.extend(batch, digest)

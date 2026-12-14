@@ -128,6 +128,7 @@ async def replay():
         p: d for batch in book.formula_batches() for p, d in batch.permits.items()
     }
     additional = [(p, "mapped", None, None) for p in formulas]
+    additional.extend((p, "mapped", None, "warfarin") for p in book.botanicals)
     additional.extend(
         (p, "incomplete" if x.stop else "mapped", None, "warfarin")
         for p, x in book.compositions.items()
@@ -309,6 +310,30 @@ async def replay():
             and not any("逐欄轉錄" in w for w in response.warnings)
         ):
             raise ValueError(f"Missing unreviewed disclosure for {permit}")
+        if plant := book.botanicals.get(permit):
+            refs = {(s.uri, s.version) for s in response.sources}
+            terms = {"acetaminophen", "caffeine", "dl-methylephedrine"}
+            if plant.basis == "per_gram":
+                terms.update(["chlorpheniramine", "noscapine"])
+            check = product["botanical_check"]
+            if (
+                check["nonadditive_codes"] != plant.discrepancies()
+                or check["conversion_stop"] != "nonadditive_columns"
+                or any(
+                    (d.url, d.document_sha256) not in refs
+                    for d in [plant.earlier, *plant.documents, plant.attachment]
+                    if d
+                )
+                or not any(plant.next_step in w for w in response.warnings)
+                or set(product["mechanisms"]) != terms
+                or sorted(row["query"] for row in data["ddi"]) != sorted(terms)
+                or product["materials"] != plant.materials()
+                or {x["ingredient"] for x in product["components"]}
+                != terms | product["materials"].keys()
+            ):
+                raise ValueError(
+                    "Missing powder evidence or unexpected interaction scope"
+                )
         if roles := book.compositions.get(permit):
             refs = {(s.uri, s.version) for s in response.sources}
             active_terms = (
@@ -764,6 +789,14 @@ async def replay():
                 raise ValueError("Unbounded material inference")
             multi["materials"] = product["materials"]
         summary[permit] = {
+            **(
+                {
+                    "botanical_check": product["botanical_check"],
+                    "materials": product["materials"],
+                }
+                if permit in book.botanicals
+                else {}
+            ),
             **(
                 {
                     "composition_check": product["composition_check"],

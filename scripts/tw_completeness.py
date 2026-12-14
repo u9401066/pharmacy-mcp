@@ -298,11 +298,13 @@ def run(args):
             for p, review in book.compositions.items()
             if not review.stop
         }
+        powders = {p: entry.powders for p, entry in book.botanicals.items()}
         unknown_targets = sorted(
             p
             for p in cohort - unresolved
             if any(
                 c == EXTRACT_CODE
+                or c in powders.get(p, {})
                 or c == registered.get(p)
                 or c in ALUMINUM_CODES
                 or c in declarations

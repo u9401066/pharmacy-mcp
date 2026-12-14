@@ -1,4 +1,4 @@
-"""Evidence for active and shell rows within a single licensed presentation."""
+"""Permit-specific evidence for licensed ingredients, materials and excipients."""
 
 from decimal import Decimal
 from typing import Any, Literal
@@ -21,17 +21,70 @@ class AmountConflict(Strict):
     separate_rows_mg: list[Amount]
 
 
-class Composition(Strict):
+class Presentation(Strict):
     jurisdiction: Literal["TW"]
     effective_on: None
     review: Literal["unreviewed"]
     title: str
     form: str
-    basis: Literal["per_capsule", "per_caplet"]
+    basis: str
     rows_sha256: Digest
     section_sha256: Digest
     earlier: Panel
     documents: list[Panel] = Field(min_length=3)
+
+    def sources_match(self, permit: str) -> bool:
+        insert, *boxes = self.documents
+        return not (
+            self.earlier.url != insert.url
+            or insert.url != "https://mcp.fda.gov.tw/exportpdf/" + permit
+            or self.earlier.observed_at >= insert.observed_at
+            or self.earlier.role != "insert"
+            or insert.role != "insert"
+            or len({d.document_sha256 for d in boxes if d.role == "active_list"}) != 2
+            or len({d.url for d in boxes}) != len(boxes)
+        )
+
+    def presentation_matches(
+        self, record: dict[str, Any], components: list[dict[str, Any]], repeats: int = 1
+    ) -> bool:
+        edges = record["edges"]
+        rows = [c["raw"] for c in components]
+        return not (
+            record["edges_truncated"]
+            or record["facts_truncated"]
+            or rows_digest(rows) != self.rows_sha256
+            or len({c["row"] for c in components}) != len(rows)
+            or [
+                (e["attributes"].get("中文品名"), e["attributes"].get("劑型"))
+                for e in edges
+                if e["source"] in (36, 37)
+            ]
+            != [(self.title, self.form)] * (2 * repeats)
+            or {e["source"] for e in edges if e["source"] in (36, 37)} != {36, 37}
+            or [
+                (e["attributes"].get("insert_urls"), e["attributes"].get("box_urls"))
+                for e in edges
+                if e["source"] == 39
+            ]
+            != [([self.earlier.url], [d.url for d in self.documents[1:]])]
+            or any(
+                f.get("origin") == "label"
+                and (
+                    f.get("url") != self.earlier.url
+                    or f.get("document_sha256")
+                    not in {
+                        self.earlier.document_sha256,
+                        self.documents[0].document_sha256,
+                    }
+                )
+                for f in record["facts"]
+            )
+        )
+
+
+class Composition(Presentation):
+    basis: Literal["per_capsule", "per_caplet"]
     label_mg: dict[Code, Amount] = Field(min_length=6, max_length=6)
     shell_by_code: dict[Code, str]
     synonyms: NameEvidence | None
@@ -41,16 +94,7 @@ class Composition(Strict):
     next_step: str
 
     def bound(self, permit: str) -> bool:
-        insert, *boxes = self.documents
-        if (
-            self.earlier.url != insert.url
-            or insert.url != "https://mcp.fda.gov.tw/exportpdf/" + permit
-            or self.earlier.observed_at >= insert.observed_at
-            or self.earlier.role != "insert"
-            or insert.role != "insert"
-            or len({d.document_sha256 for d in boxes if d.role == "active_list"}) != 2
-            or len({d.url for d in boxes}) != len(boxes)
-        ):
+        if not self.sources_match(permit):
             return False
         if permit == RELECOLD:
             return (
@@ -78,40 +122,9 @@ class Composition(Strict):
         )
 
     def matches(self, record: dict[str, Any], components: list[dict[str, Any]]) -> bool:
-        edges = record["edges"]
-        rows = [c["raw"] for c in components]
-        if (
-            record["edges_truncated"]
-            or record["facts_truncated"]
-            or rows_digest(rows) != self.rows_sha256
-            or len({c["row"] for c in components}) != len(rows)
-            or [
-                (e["attributes"].get("中文品名"), e["attributes"].get("劑型"))
-                for e in edges
-                if e["source"] in (36, 37)
-            ]
-            != [(self.title, self.form)] * 2
-            or {e["source"] for e in edges if e["source"] in (36, 37)} != {36, 37}
-            or [
-                (e["attributes"].get("insert_urls"), e["attributes"].get("box_urls"))
-                for e in edges
-                if e["source"] == 39
-            ]
-            != [([self.earlier.url], [d.url for d in self.documents[1:]])]
-            or any(
-                f.get("origin") == "label"
-                and (
-                    f.get("url") != self.earlier.url
-                    or f.get("document_sha256")
-                    not in {
-                        self.earlier.document_sha256,
-                        self.documents[0].document_sha256,
-                    }
-                )
-                for f in record["facts"]
-            )
-        ):
+        if not self.presentation_matches(record, components):
             return False
+        rows = [c["raw"] for c in components]
         if self.conflict:
 
             def amounts(code: str) -> list[Decimal]:
@@ -144,3 +157,123 @@ class Composition(Strict):
                 for r in (c["raw"] for c in actives)
             )
         )
+
+
+GRANULES = "衛部藥輸字第026856號"
+TABLETS = "衛部藥輸字第028241號"
+
+
+class Powder(Strict):
+    name: str
+    local_name: str
+
+
+class BotanicalCheck(Presentation):
+    basis: Literal["per_gram", "per_tablet"]
+    lifecycle_by_export: dict[Digest, Digest] = Field(min_length=2, max_length=2)
+    site_role_stop: Literal["inconsistent_process_field"] | None
+    attachment: Panel | None
+    unit_mg: dict[Code, Amount]
+    daily_mg: dict[Code, Amount]
+    daily_units: Literal[6, 9]
+    powders: dict[Code, Powder] = Field(min_length=3, max_length=3)
+    next_step: str
+
+    def discrepancies(self) -> list[str]:
+        return sorted(
+            code
+            for code, mg in self.unit_mg.items()
+            if Decimal(mg) * self.daily_units != Decimal(self.daily_mg[code])
+        )
+
+    def bound(self, permit: str) -> bool:
+        if (
+            not self.sources_match(permit)
+            or self.unit_mg.keys() != self.daily_mg.keys()
+            or not self.powders.keys() < self.unit_mg.keys()
+            or len({x.name for x in self.powders.values()}) != 3
+            or any(
+                Decimal(x) <= 0
+                for x in [*self.unit_mg.values(), *self.daily_mg.values()]
+            )
+            or len(self.discrepancies()) != 3
+        ):
+            return False
+        if permit == GRANULES:
+            return (
+                self.site_role_stop is None
+                and self.form == "內服顆粒劑"
+                and self.basis == "per_gram"
+                and self.daily_units == 6
+                and len(self.unit_mg) == 8
+                and not self.attachment
+            )
+        return (
+            self.site_role_stop == "inconsistent_process_field"
+            and permit == TABLETS
+            and self.form == "膜衣錠"
+            and self.basis == "per_tablet"
+            and self.daily_units == 9
+            and len(self.unit_mg) == 6
+            and self.attachment is not None
+            and self.attachment.role == "active_list"
+            and self.attachment.url.startswith(
+                "https://mcp.fda.gov.tw/insert/imagedata/"
+            )
+        )
+
+    def matches(self, record: dict[str, Any], components: list[dict[str, Any]]) -> bool:
+        repeats = 2 if record["permit"] == TABLETS else 1
+        anchors = [
+            {"source": e["source"], "attributes": e["attributes"]}
+            for e in record["edges"]
+            if e["source"] in (36, 37)
+        ]
+        if not self.presentation_matches(record, components, repeats) or rows_digest(
+            anchors
+        ) != self.lifecycle_by_export.get(record["formula_exports"]["37"]):
+            return False
+        basis = (
+            "Each gram contains:"
+            if self.basis == "per_gram"
+            else "Each Tablet contains:"
+        )
+        rows = [c["raw"] for c in components]
+        return (
+            len(rows) == len(self.unit_mg)
+            and {r["成分代碼"] for r in rows} == self.unit_mg.keys()
+            and all(
+                r["處方標示"] == basis
+                and r["含量單位"] == "MG"
+                and Decimal(r["含量"]) == Decimal(self.unit_mg[r["成分代碼"]])
+                for r in rows
+            )
+            and all(
+                c["mapping_status"]
+                == (
+                    "uncurated_code"
+                    if c["raw"]["成分代碼"] in self.powders
+                    else "matched"
+                )
+                for c in components
+            )
+            and len({c["ingredient"] for c in components if c["ingredient"]})
+            == len(rows) - len(self.powders)
+        )
+
+    def materials(self) -> dict[str, dict[str, Any]]:
+        return {
+            item.name.lower(): {
+                "code": code,
+                "scope": "registered_material_only",
+                "basis": self.basis,
+                "declared_mg": self.unit_mg[code],
+                "local_name": item.local_name,
+                "molecular_identity": None,
+                "pure_ingredient_mg": None,
+                "product_unii": None,
+                "target": None,
+                "ddi_status": "not_assessed",
+            }
+            for code, item in self.powders.items()
+        }

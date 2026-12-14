@@ -11,7 +11,14 @@ from typing import Annotated, Any, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
-from pharmacy_mcp.domain.models.tw_composition import RELECOLD, TMAO, Composition
+from pharmacy_mcp.domain.models.tw_composition import (
+    GRANULES,
+    RELECOLD,
+    TABLETS,
+    TMAO,
+    BotanicalCheck,
+    Composition,
+)
 from pharmacy_mcp.domain.models.tw_experimental import (
     ACID,
     ACID_CODE,
@@ -534,6 +541,7 @@ class UnitStop(Strict):
 
 
 class MechanismBatch(Strict):
+    botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
     preparations: dict[str, Preparation] = Field(default_factory=dict)
     pack_checks: dict[str, PackCheck] = Field(default_factory=dict)
@@ -561,6 +569,7 @@ class MechanismBatch(Strict):
         "tw-profile/48",
         "tw-profile/49",
         "tw-profile/50",
+        "tw-profile/51",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -626,6 +635,7 @@ class Profiles(Strict):
         "tw-profile/48",
         "tw-profile/49",
         "tw-profile/50",
+        "tw-profile/51",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -633,6 +643,7 @@ class Profiles(Strict):
     shared_liquids: SharedLiquidBatch | None = None
     units: dict[str, ProductUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
+    botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
     preparations: dict[str, Preparation] = Field(default_factory=dict)
     pack_checks: dict[str, PackCheck] = Field(default_factory=dict)
@@ -741,6 +752,7 @@ class Profiles(Strict):
                 ("tw-profile/47", "tw-profile/48"),
                 ("tw-profile/48", "tw-profile/49"),
                 ("tw-profile/49", "tw-profile/50"),
+                ("tw-profile/50", "tw-profile/51"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -801,6 +813,22 @@ class Profiles(Strict):
         elif batch.salt_forms or batch.salt_conflicts:
             raise ValueError("Unexpected salt identity batch")
         result = self.model_copy(deep=True)
+        if batch.version == "tw-profile/51":
+            if (
+                not self.product_checks
+                or batch.entries
+                or set(batch.botanicals) != {GRANULES, TABLETS}
+                or any(
+                    not plant.bound(p)
+                    or self.formula_batch(p)
+                    or p in self.compositions
+                    for p, plant in batch.botanicals.items()
+                )
+            ):
+                raise ValueError("Unbound botanical evidence")
+            result.botanicals = deepcopy(batch.botanicals)
+        elif batch.botanicals:
+            raise ValueError("Unexpected botanical evidence")
         if batch.version == "tw-profile/50":
             if (
                 not self.product_checks
@@ -899,6 +927,7 @@ class Profiles(Strict):
             not batch.entries
             and not batch.preparations
             and not batch.compositions
+            and not batch.botanicals
             and (batch.version != "tw-profile/7" or not aliases)
         ):
             raise ValueError("Empty mechanism batch")
@@ -1533,6 +1562,28 @@ class Profiles(Strict):
             "us_references": {},
             "interaction_queries": [],
         }
+        if plant := self.botanicals.get(record["permit"]):
+            if (
+                conflict
+                or not self.product_checks
+                or record.get("formula_exports") not in self.product_checks.exports
+                or not plant.matches(record, components)
+            ):
+                if reason == "mapped":
+                    result["mapping"] = "ambiguous"
+                result["formulation_stop"] = conflict or "botanical_version"
+                return result
+            result["botanical_check"] = {
+                **plant.model_dump(mode="json"),
+                "nonadditive_codes": plant.discrepancies(),
+                "conversion_stop": "nonadditive_columns",
+            }
+            result["materials"] = plant.materials()
+            for c in components:
+                if powder := plant.powders.get(c["raw"]["成分代碼"]):
+                    c.update(mapping_status="matched", ingredient=powder.name.lower())
+            variant = True
+            result["mapping"] = reason = "mapped"
         if panel := self.compositions.get(record["permit"]):
             if (
                 conflict

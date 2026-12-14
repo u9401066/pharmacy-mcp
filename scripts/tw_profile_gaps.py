@@ -55,6 +55,7 @@ def reconcile(db, source_file, book, cohort_codes):
         if (
             permit in book.unit_stops
             or permit in book.compositions
+            or permit in book.botanicals
             or permit in book.units
             or (book.reviews and permit in book.reviews.permits)
             or any(permit in batch.permits for batch in book.package_batches())

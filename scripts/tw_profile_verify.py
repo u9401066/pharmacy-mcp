@@ -560,6 +560,65 @@ def verify_packages(folder, batch):
         raise ValueError("Review registry result")
 
 
+def verify_botanicals(folder, book):
+    from tw_formulation_html import visible
+
+    for permit, panel in book.botanicals.items():
+        for i, doc in enumerate([panel.earlier, *panel.documents], -1):
+            name = (
+                permit + ".html"
+                if i < 0
+                else f"{permit[-7:-1]}-{i}" + (".pdf" if i else ".html")
+            )
+            body = (folder / ("plant-" + name)).read_bytes()
+            if sha256(body).hexdigest() != doc.document_sha256:
+                raise ValueError("Changed botanical document")
+            if i > 0:
+                if not body.startswith(b"%PDF-"):
+                    raise ValueError("Expected package PDF")
+                continue
+            html = body.decode("utf-8-sig")
+            section = (
+                visible(html).split("1.1有效成分及含量")[1].split("2用途(適應症)")[0]
+            )
+            if sha256(section.encode()).hexdigest() != panel.section_sha256:
+                raise ValueError("Changed botanical section")
+            active, _ = section.split("1.2其他成分(賦形劑)")
+            if attachment := panel.attachment:
+                block = html.split(">有效成分及含量</td>")[1].split(">1.2</td>")[0]
+                image = (folder / "plant-table").read_bytes()
+                if (
+                    active
+                    or block.count("<img") != 1
+                    or block.count(
+                        '<img src="'
+                        + attachment.url.removeprefix("https://mcp.fda.gov.tw")
+                        + '" />'
+                    )
+                    != 1
+                    or not image.startswith(b"\xff\xd8\xff")
+                    or sha256(image).hexdigest() != attachment.document_sha256
+                ):
+                    raise ValueError("Changed tablet ingredient image")
+            else:
+                if not active.startswith("有效成分一日含量(3包/6g)每公克含量作用"):
+                    raise ValueError("Unexpected granule headings")
+                for code, mg in panel.unit_mg.items():
+                    amounts = panel.daily_mg[code] + "mg" + mg + "mg"
+                    if code in panel.powders:
+                        item = panel.powders[code]
+                        amounts = (
+                            item.name.replace(" ", "")
+                            + "("
+                            + item.local_name
+                            + ")"
+                            + amounts
+                        )
+                    if amounts not in active.replace(",", ""):
+                        raise ValueError("Missing granule quantity")
+        print(permit, "powders", panel.discrepancies())
+
+
 def verify_compositions(folder, book):
     from tw_formulation_html import visible
     from tw_small_products import extract
@@ -697,6 +756,7 @@ def main():
     verify_packs(args.folder, book)
     verify_preparations(args.folder, book)
     verify_compositions(args.folder, book)
+    verify_botanicals(args.folder, book)
     if book.units:
         verify_product_units(args.folder, book)
     if book.repeats:

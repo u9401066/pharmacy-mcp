@@ -23,6 +23,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
+[改源兩種製劑](docs/curation.md#botanical-powders)分開顯示藥材與單一成分。兩份仿單各有三項單位量和一日量無法精確互推。固定群組達 1,205/1,402。
+
 [膠囊殼與有效成分](docs/curation.md#capsule-shell)把生達的 11 列登記分成 6 種有效成分及 5 種膠殼材料。固定群組達 1,203/1,402。另有一張複方錠的抗壞血酸含量不符，保留停查。
 
 [歷史重建](docs/curation.md#固定分母驗收)涵蓋第 3 至 49 版，可逐份還原原始缺口報告。
