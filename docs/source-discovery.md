@@ -1,5 +1,30 @@
 # 從醫院藥品頁找到可核實的資料
 
+## NHI title leads
+
+依[固定分母驗收](curation.md#worklist-replay)重建本機 worklist.json。讀取 nhi_title_leads.permits 的完整證號，before 與 after 保留兩個健保索引的所有命中列。rowid 只在該索引有意義，給付起迄保留原值。TFDA 37 和健保中英文品名各自採 NFKC、大小寫折疊與空白整理後完全比對，忽略空欄。both 要求同一列中英文都符合。other_bilingual_permits 列出同一對名稱在 TFDA 37 的其他許可證。只讀取指定 TFDA 網址中的八碼 licId，比對 TFDA 36 的舊證字號。排除全零與額外參數，不從健保代碼截取證號。
+
+第 73 版 175 張未解藥證，r1、r2 各有 17 張雙語同名，1 張僅中文同名，157 張無名稱線索。各 78 筆給付列、20 個健保代碼。名稱比對沒有確認任何新增映射，也不能確認在售狀態。
+
+- 衛署藥製字第017127號「感冒錠」只與 A017633100 中文同名。英文名及成分不同。該列雙語對應第017633號，不能移植到第017127號。
+- 衛部藥製字第058952號與 N009544118 雙語同名，連結的 12009544 見於舊證欄。須查兩證的核定版本與處方，不能認定現行供應。
+- 029862、048659、044808、049170 在兩版健保均未命中。2026-12-14 查 info.fda.gov.tw 舊明細頁回應 403，依健保連結格式試查 lmspiq.fda.gov.tw 回應 404。未取得登記更正本，仍待更新 TFDA 43 或正式核定文件。網址錯誤或存取失敗不能視為撤證。
+
+```python
+import json
+from pathlib import Path
+
+leads = json.loads(Path(".cache/readiness/worklist.json").read_text())["nhi_title_leads"]
+for permit, versions in leads["permits"].items():
+    for hit in versions["after"]:
+        if hit["other_bilingual_permits"] or hit["appears_in_prior_ids"]:
+            print(permit, hit["nhi_code"], hit["link_id"], hit["other_bilingual_permits"])
+```
+
+舊院網觀測檔保留於 Git。發布包不含逐張工作清單。
+
+## 公開頁面查證
+
 **範圍**　院網只提供找回公開藥證、仿單與規格差異的線索。歷史案例保留作為拒絕誤配的反例。個別醫院藥品管理、院內碼編修、沿革標註及生效期間確認均由該機構負責。
 
 本機維運工具只產生查詢式、重播公開頁及比對試算表。無自動連網、無 FHIR 寫入，也不會更新院內碼表。只有公開藥品目錄或已獲授權的非病人資料能進這條流程。遵守各站使用、重製與存取限制，不上傳原頁或表格。
@@ -8,7 +33,7 @@
 
 第七版搜尋清單由提交 d3f8f5d 重播。第八版再沿同一成分找到 [TFDA 舒得善](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044086號)和[愛絡舒](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043038號)兩份單方機轉描述。分別保存反射弧傳導和次皮質作用的描述，不移植為 Melux 或 Doflex 的仿單內容。
 
-[觀測紀錄](architecture/audits/tw-20261214-hospital.json)保存 2026-12-14 七張查詢頁及來源指紋。用完整藥證查 TFDA 37、39、43，另依健保代碼查歷史。36、37 沿用舊檔。觀測日期、頁面異動日、藥證有效期及院內供應期間應各自保存。
+[觀測紀錄](https://github.com/u9401066/pharmacy-mcp/blob/main/docs/architecture/audits/tw-20261214-hospital.json)保存 2026-12-14 七張查詢頁及來源指紋。用完整藥證查 TFDA 37、39、43，另依健保代碼查歷史。36、37 沿用舊檔。觀測日期、頁面異動日、藥證有效期及院內供應期間應各自保存。
 
 | 起點 | 交叉核對 | 停止條件 |
 |---|---|---|

@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Check NHI name collisions](docs/source-discovery.md#nhi-title-leads). Compare payment periods and previous permit identifiers before interpreting a name match. The worklist cannot approve a mapping.
 - [Does metformin always reduce endogenous glucose production?](docs/curation.md#glucose-kinetics) Seven studies distinguish glucose production, clearance and intestinal imaging. Compare their results across 131 mapped permits.
 - [Trace acetaminophen and AM404](docs/curation.md#am404). Agents can check four primary studies across 774 mapped permits. Human metabolite detection, animal responses and cell experiments have separate endpoints.
 - [Prioritize mechanism research](docs/curation.md#target-followup) by counting overlapping permits and checking which receptor studies, label sections and conflicting findings are already available.

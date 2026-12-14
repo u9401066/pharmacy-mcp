@@ -27,6 +27,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [為什麼 Metformin 降血糖時，內生性葡萄糖生成可能上升？](docs/curation.md#glucose-kinetics) 七篇研究分開記錄生成、清除和腸道示蹤。131 張已映射藥證可查研究條件及未解差異。
 
+[健保品名交叉查找](docs/source-discovery.md#nhi-title-leads)會列出同名異證、舊證字號與歷次給付紀錄。名稱相同只作查證線索。
+
 [依成分安排藥理研究](docs/curation.md#target-followup)。928 張未指定單一標的的藥證中，320 張僅一項待查，608 張有多項。可追查既有受體研究、仿單章節與未解差異。
 
 [交互作用追查](docs/architecture/ddi-evidence.md#current-follow-up)整合 14 組待辦及下一步。九組已有補充來源，仍保留原始問題。

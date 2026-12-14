@@ -1336,6 +1336,8 @@ for group in queue["groups"][:5]:
 
 ### 固定分母驗收
 
+[健保歷史品名線索](source-discovery.md#nhi-title-leads)在同一份本機 worklist.json 的 nhi_title_leads。按 36、37 檔案與前後健保指紋核對，分開比對名稱和處方。
+
 下方 tw_completeness.py 同步寫入本機 worklist.json 的 `profile_followup`。先比對 snapshot、profile_sha256、cohort_sha256 及 TFDA 36、37、39、43 四檔指紋，再按完整藥證字號對照 `profile` 的未配對成分。pending 每證一筆，保留圖中的來源列號、全部仿單與包裝連結、原停止原因及逐項 actions。field 指向 tw-profile 查詢的證據欄位，tfda39 表示待取件。連結無法證明已取得原文，多個連結也可能是同一份文件。
 
 第 73 版 175 張共 219 項待查，132 張一項、42 張兩項、1 張三項。145 張有仿單連結，4 張有 39 列但缺仿單連結，26 張沒有 39 列。後兩組需查後續 TFDA 匯出或申請商核准版本。取件後仍須對回藥證、製造商、劑型與計量。031698 同時保留 unclear_permit 和 manufacturer_conflict，不因其中一項取得新材料而消除另一項。凍結報告不合計重疊的待查事項。
@@ -1382,6 +1384,8 @@ Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB �
 從 sdist 建立 wheel 時，先解碼檢查完整性，再沿用同一個壓縮檔。同時存在獨立批次和封裝檔時停止。兩種發布包皆以 read_batch 讀取各批。直接依賴安裝路徑內獨立 DDI JSON 的程式需改用[共用介面](architecture/ddi-evidence.md#packaged-evidence)。本機暫存發布檢查分別還原兩包內的各批位元組與 Git 原件比對，並還原 sdist 的缺口歷史報告。歷史報告與執行時資料分開，台灣資料庫仍須另建。
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
+
+#### Worklist replay
 
 分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第七十二版、第七十三版。第二步固定第七十三版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[v46 原驗收](architecture/audits/tw-20261214-completeness-r11-v46.json)與[加入 INR 研究後的完整度](architecture/audits/tw-20261214-completeness-r11-v46-inr.json)是兩次核對後的第二步。
 

@@ -849,3 +849,34 @@ def test_target_followup_distinguishes_overlap_studies_and_materials():
     for invalid in ([], items * 2, [dict(items[0], study_pmids=[])]):
         with pytest.raises(ValueError, match="target evidence"):
             group(dict(index, b=invalid), ["a", "b"])
+
+
+def test_nhi_names_are_leads_even_with_a_previous_license_url():
+    leads = runpy.run_path(str(ROOT / "scripts/tw_completeness.py"))["title_leads"]
+    prior = {"P": {"00000000"}, "Q": {"12009544"}, "R": set()}
+    titles = [
+        ("P", "感冒錠", "CANMOR"),
+        ("other", "感冒錠", "COLD"),
+        ("Q", "糖漿", "Syrup 1"),
+        ("R", "", "Another"),
+    ]
+    root = "https://lmspiq.fda.gov.tw/web/DRPIQ/DRPIQ1000Result?licId="
+    records = [
+        (1, "A", "感冒錠", "cold", root + "01017633", "840301", "970630", "four"),
+        (2, "B", "糖漿", " SYRUP  １ ", root + "12009544", "1", "2", "first"),
+        (3, "B", "糖漿", "Syrup 1", root + "12009544", "3", "4", "second"),
+        (4, "C", "", "", root + "00000000", "", "", ""),
+        (5, "D", "", "CANMOR", root + "00000000", "", "", ""),
+        (6, "E", "糖漿", "", root + "12009544&other=1", "", "", ""),
+    ]
+    out = leads(prior, titles, records)
+    assert out["R"] == []
+    assert [r["name_match"] for r in out["P"]] == ["chinese", "english"]
+    assert out["P"][0]["other_bilingual_permits"] == ["other"]
+    assert out["P"][1]["link_id"] is None
+    assert [r["appears_in_prior_ids"] for r in out["Q"]] == [True, True, False]
+    assert [r["ingredient"] for r in out["Q"]] == ["first", "second", ""]
+    assert out["Q"][0]["name_match"] == "both"
+    assert out["Q"][2]["link_id"] is None
+    with pytest.raises(ValueError, match="Missing TFDA"):
+        leads(prior, titles[:-1], records)

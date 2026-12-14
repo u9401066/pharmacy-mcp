@@ -35,6 +35,8 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Does metformin always reduce endogenous glucose production?](docs/curation.md#glucose-kinetics) Seven studies distinguish glucose production, clearance and intestinal imaging. Compare their results across 131 mapped permits.
 
+[Check NHI name collisions](docs/source-discovery.md#nhi-title-leads). Compare payment periods and previous permit identifiers before interpreting a name match. The worklist cannot approve a mapping.
+
 [Prioritize mechanism research](docs/curation.md#target-followup) by counting overlapping permits and checking which receptor studies, label sections and conflicting findings are already available.
 
 [Interaction follow-up](docs/architecture/ddi-evidence.md#current-follow-up) links 14 open questions to the next evidence needed. Nine have supplementary sources.

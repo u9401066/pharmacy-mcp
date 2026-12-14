@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from collections import Counter, defaultdict
 from contextlib import closing
 from pathlib import Path
@@ -172,6 +173,69 @@ def followup(raw, product, gap):
         "box_urls": boxes,
         "actions": steps,
     }
+
+
+def title_leads(permits, registry, records):
+    """Find candidate rows only. Never turn a name or URL into a permit mapping."""
+    pairs = defaultdict(set)
+    by_chinese = defaultdict(set)
+    by_english = defaultdict(set)
+    observed = set()
+    for permit, cn, en in registry:
+        cn, en = normalize(cn), normalize(en)
+        if cn and en:
+            pairs[cn, en].add(permit)
+        if permit in permits:
+            observed.add(permit)
+            if cn:
+                by_chinese[cn].add(permit)
+            if en:
+                by_english[en].add(permit)
+    if observed != set(permits):
+        raise ValueError("Missing TFDA 37 permit for NHI search")
+    result = {p: [] for p in sorted(permits)}
+    for row, code, cn, en, url, start, end, ingredient in records:
+        cn, en = normalize(cn), normalize(en)
+        zh = by_chinese.get(cn, set())
+        english = by_english.get(en, set())
+        for permit in zh | english:
+            match = re.fullmatch(
+                r"https://lmspiq\.fda\.gov\.tw/web/DRPIQ/DRPIQ1000Result\?licId=([0-9]{8})",
+                url,
+            )
+            locator = match[1] if match and match[1] != "00000000" else None
+            both = pairs.get((cn, en), set())
+            result[permit].append(
+                {
+                    "rowid": row,
+                    "nhi_code": code,
+                    "name_match": "both"
+                    if permit in both
+                    else "separate_rows"
+                    if permit in zh and permit in english
+                    else "chinese"
+                    if permit in zh
+                    else "english",
+                    "other_bilingual_permits": sorted(both - {permit}),
+                    "link_id": locator,
+                    "appears_in_prior_ids": bool(
+                        locator and locator in permits[permit]
+                    ),
+                    "effective_start": start,
+                    "effective_end": end,
+                    "ingredient": ingredient,
+                }
+            )
+    return result
+
+
+def nhi_leads(path, metadata, permits, registry):
+    with closing(connect(path)) as db:
+        if dict(db.execute("SELECT * FROM metadata")) != metadata:
+            raise ValueError("Changed NHI index during reconciliation")
+        rows = db.execute("""SELECT rowid,nhi_code,chinese_name,english_name,license_url,
+            effective_start,effective_end,ingredient FROM nhi_drugs ORDER BY rowid""")
+        return title_leads(permits, registry, rows)
 
 
 def target_evidence(product):
@@ -392,7 +456,14 @@ def run(args):
             if items:
                 targets[product["permit"]] = items
 
+        prior_ids = {}
+
         def capture(raw, product, gap):
+            prior_ids[gap["permit"]] = {
+                e["attributes"].get("舊證字號", "")
+                for e in raw["edges"]
+                if e["source"] == 36
+            }
             actions.append(followup(raw, product, gap))
 
         replay = reconcile(
@@ -531,6 +602,10 @@ def run(args):
             for field, s in after.items()
             if field != "listed"
         }
+        registry = []
+        for permit, body in db.execute("SELECT permit,body FROM edges WHERE source=37"):
+            attrs = json.loads(body)
+            registry.append((permit, attrs["中文品名"], attrs["英文品名"]))
         gaps.update(
             profile=replay["gaps"],
             profile_followup={
@@ -560,6 +635,17 @@ def run(args):
         or first["resource_id"] != last["resource_id"]
     ):
         raise ValueError("Wrong NHI source")
+    # A matched title can refer to a different product or an obsolete permit.
+    earlier = nhi_leads(args.old_nhi, first, prior_ids, registry)
+    later = nhi_leads(args.nhi, last, prior_ids, registry)
+    gaps["nhi_title_leads"] = {
+        "scope": "discovery_only",
+        "tfda37": exports["37"],
+        "tfda36": exports["36"],
+        "before": first["sha256"],
+        "after": last["sha256"],
+        "permits": {p: {"before": earlier[p], "after": later[p]} for p in later},
+    }
     from pharmacy_mcp.infrastructure.providers.ddi import load_graph
 
     claims = load_graph().reports["claims"]

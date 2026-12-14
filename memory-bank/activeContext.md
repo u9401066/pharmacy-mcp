@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[健保品名交叉查找](../docs/source-discovery.md#nhi-title-leads)會列出同名異證、舊證字號與歷次給付紀錄。名稱相同只作查證線索。
+
 [為什麼 Metformin 降血糖時，內生性葡萄糖生成可能上升？](../docs/curation.md#glucose-kinetics) 七篇研究分開記錄生成、清除和腸道示蹤。131 張已映射藥證可查研究條件及未解差異。
 
 [追查 acetaminophen 的代謝物 AM404](../docs/curation.md#am404)。人體腦脊髓液、動物行為與細胞通道研究各自記錄。774 張已映射藥證可沿用研究，人體止痛標的仍未確立。
