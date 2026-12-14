@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+837f3e0 後加入[錠劑重播](../docs/antibiotic-handoff.md#tablet-replay)，三張藥證的每錠量與鹽重分開，反例在兩張錯配的藥證均停止。
+
 ae32885 後核對三張藥證、11 份包裝及一份歷史仿單。[每錠觀測](../docs/antibiotic-handoff.md#tablet-evidence)保留 025757 和 028210 缺基準停止。026692 限既有候選。52/82 與固定群組映射未變。
 
 dc1e622 後以 r12 與健保 r2 重播 73ff72ac 目錄，[成分候選](../docs/antibiotic-handoff.md#compare-modes)從目錄 ATC 的 44 筆增至獨立分類的 52 筆，新增 29 組配對，零流失。僅限查法比較。

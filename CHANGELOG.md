@@ -8,6 +8,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Offline tablet replay](docs/antibiotic-handoff.md#tablet-replay) checks permit, antibiotic name, ATC and wrong-ingredient queries. Optional source checks require the original captures.
+
 - [Per-tablet observations](docs/antibiotic-handoff.md#tablet-evidence) for fidaxomicin and two bedaquiline permits in evidence 2026.12.14.83.2. Retain missing registry fields and report only the strength linked to each permit.
 
 - [Compare antibiotic classification modes](docs/antibiotic-handoff.md#compare-modes) on one snapshot without requiring an earlier private audit. Report candidate pairs separately from catalog entries.

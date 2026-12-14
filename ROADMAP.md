@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 長期目標
 
+[錠劑原件重播](docs/antibiotic-handoff.md#tablet-replay)已區分查詢快照與原件版本。變更時分別比對第 1.1 節、包裝與登記列，不以網頁指紋異動推定處方變更。
+
 [三張錠劑藥證](docs/antibiotic-handoff.md#tablet-evidence)已交叉核對仿單與包裝。待補 025757、028210 的登記計量基準，需有新版原列或明示更正的來源。
 
 [抗生素兩種查法](docs/antibiotic-handoff.md#compare-modes)固定目錄與來源，44 → 52/82 筆有候選。下一步按未解原因查剩餘 30 筆，另以單複方誤判、前驅藥與未知名稱測量 Agent 回答品質。

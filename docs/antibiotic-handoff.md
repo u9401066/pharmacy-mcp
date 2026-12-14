@@ -21,6 +21,19 @@
 
 [取件紀錄](architecture/audits/tw-20261214-selection-tablets.json)所列十份 TFDA 匯出及健保資料與 r12 和健保 r2 相符。證據包 2026.12.14.83.2 收錄三份電子仿單各兩次取件的指紋、十一份包裝首頁及一份鼎腹欣歷史仿單首頁的結構化觀測。來源位置及時間在每筆 sources。歷史檔名與上傳日不證明核准生效日。包裝以人工可讀畫面由 Agent 轉錄，尚未獨立覆核。觀測不補寫登記欄位，也不改變 52/82 或 1,231/1,402 的分母與命中數。
 
+### Tablet replay
+
+[重播紀錄](architecture/audits/tw-tablets-r12.json)涵蓋三張藥證、兩項學名、兩個正確 ATC 與一次錯配。最後一筆查詢必須在兩張藥證上都停止。只需要本機 r12 與證據包即可重播查詢。
+
+```sh
+uv run --locked python scripts/tw_tablets_replay.py .cache/tw/r12.db .cache/tablets-query.json
+cmp .cache/tablets-query.json docs/architecture/audits/tw-tablets-r12.json
+```
+
+有同版取件原檔時，可另加 `--captures .cache/tablets`。這一步需要 pdftotext。兩次取件各用 first、second 開頭，例如 first-025757-0.html、second-025757-0.html。數字用六位證號，0 為電子仿單，1 起依 TFDA 39 外盒連結原順序保存 PDF（例如 first-025757-1.pdf）。鼎腹欣歷史檔用 prior-025757.pdf。可從[隨包結構化觀測](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_tablets_20261214.json)取得各檔網址及版本指紋。原件只在本機保留。
+
+完整驗收核對兩次電子仿單原檔與第 1.1 節指紋、核准證號、成對的鹽量與活性量。斯耐瑞的分子結構圖位於數值段落之後，未用圖估算。包裝的逐份圖面判讀由 Agent 完成，重播只核實兩次取件與該版 PDF 位元組相同。歷史 PDF 另核對原頁證號與每錠含量。重取網頁即使只有動態內容改變也可能無法通過原件驗收，應另建批次核對，勿用新指紋改寫舊版。
+
 ## Compare modes
 
 如果下游學名已知，但分類碼缺漏，獨立核對分類能找回多少台灣成分候選？[r12 實測](architecture/audits/tw-antibiotics-r12-modes.json)使用同一份下游目錄、139 筆 TFDA 成分對照、37 筆 ATC 來源及健保 r2。兩種模式都檢查藥證成分。差異在於是否允許已收錄的精確學名使用獨立分類來源。

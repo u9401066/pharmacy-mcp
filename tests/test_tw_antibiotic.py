@@ -518,3 +518,22 @@ def test_shared_label_does_not_share_permit_strength_or_repair_missing_basis():
     raw["permits"][permit]["active_mg"] = 100
     with pytest.raises(ValueError, match="Inconsistent tablet"):
         TabletCatalog.model_validate(raw)
+
+
+def test_tablet_replay_separates_strengths_and_rejects_changed_captures(
+    monkeypatch, tmp_path
+):
+    scripts = Path(__file__).parents[1] / "scripts"
+    monkeypatch.syspath_prepend(str(scripts))
+    replay = runpy.run_path(str(scripts / "tw_tablets_replay.py"))
+    parse = replay["declarations"]
+    twenty = "每顆SIRTURO®20毫克錠劑含有20毫克bedaquiline(相當於24.18毫克bedaquilinefumarate)。"
+    hundred = "每顆SIRTURO®100毫克錠劑含有100毫克bedaquiline(相當於120.89毫克bedaquilinefumarate)。"
+    assert parse(twenty + hundred) == ("bedaquiline", {20: "24.18", 100: "120.89"})
+    for text in [twenty, twenty * 2, twenty.replace("含有20", "含有100") + hundred]:
+        with pytest.raises(ValueError, match="Ambiguous"):
+            parse(text)
+    path = tmp_path / "first-025757-0.html"
+    path.write_bytes(b"changed")
+    with pytest.raises(ValueError, match="Source changed"):
+        replay["read_capture"](path, "0" * 64)

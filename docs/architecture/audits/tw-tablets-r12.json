@@ -1,0 +1,65 @@
+{
+  "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3",
+  "catalog_sha256": "09f80866849b5b9a5cb4b1cc49df121040f45c98e6528237247ce9319d3886ae",
+  "observations": [
+    {
+      "permit": "衛部藥輸字第026692號",
+      "atc": "J04AK05",
+      "ingredient": "bedaquiline",
+      "active_mg_per_tablet": 100,
+      "registered_mg": "120.890000",
+      "composition": {
+        "status": "ingredient_candidate",
+        "reasons": [],
+        "rows": [
+          110856
+        ],
+        "observed": [
+          "bedaquiline"
+        ]
+      },
+      "sources": 9
+    },
+    {
+      "permit": "衛部藥輸字第028210號",
+      "atc": "J04AK05",
+      "ingredient": "bedaquiline",
+      "active_mg_per_tablet": 20,
+      "registered_mg": "24.180000",
+      "composition": {
+        "status": "stop",
+        "reasons": [
+          "uncertain_basis"
+        ],
+        "rows": [
+          40044
+        ],
+        "observed": [
+          "bedaquiline"
+        ]
+      },
+      "sources": 4
+    },
+    {
+      "permit": "衛署藥輸字第025757號",
+      "atc": "A07AA12",
+      "ingredient": "fidaxomicin",
+      "active_mg_per_tablet": 200,
+      "registered_mg": "200.000000",
+      "composition": {
+        "status": "stop",
+        "reasons": [
+          "uncertain_basis"
+        ],
+        "rows": [
+          78053
+        ],
+        "observed": [
+          "fidaxomicin"
+        ]
+      },
+      "sources": 5
+    }
+  ],
+  "wrong_ingredient_stops": 2
+}
