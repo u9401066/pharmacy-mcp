@@ -8,6 +8,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Swedish and Norwegian registry signals](docs/architecture/ddi-evidence.md#registry-signals) in evidence 2026.12.14.84.1. Query both drug orders, PMID, DOI or source discrepancy. Unknown results now return partial. Keep the timing discrepancy separate from the original study backlog.
+
 - [Taiwan v84](docs/curation.md#ingredient-endpoints) links 100 more ingredient and permit pairs to ten studies. Keep one analytical study outside the pharmacology counts. [Two noscapine probe pairs](docs/architecture/ddi-evidence.md#noscapine) share one human cohort.
 
 - [Offline tablet replay](docs/antibiotic-handoff.md#tablet-replay) checks permit, antibiotic name, ATC and wrong-ingredient queries. Optional source checks require the original captures.

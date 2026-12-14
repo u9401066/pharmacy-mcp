@@ -120,7 +120,7 @@ Graphviz 只用於渲染。圖會合併相同顯示內容並節錄長文字，�
 {"query":"clopidogrel","sources":["ddi-evidence"],"capabilities":["interaction"],"context":{"partner":"warfarin"}}
 ```
 
-[交互作用機制圖譜](architecture/ddi-evidence.md)可依成分配對、路徑或 PMID 查詢。使用 `system=compare` 比對角色或同研究暴露量，`system=signal` 找出未解差異。比較候選僅供檢索，不能推論換藥。回傳配對主張、來源版本與專屬研究終點。共享酵素路徑只列為假說，無命中為未知。原始文獻查核與仿單整理在維運端進行。
+[交互作用機制圖譜](architecture/ddi-evidence.md)可依成分配對、路徑或 PMID 查詢。[通報案例](architecture/ddi-evidence.md#registry-signals)展示 case_signal_only 與 unknown 的差異。兩者都回傳 partial，請查 registry_signals 與各成分的停止條件。使用 `system=compare` 比對角色或同研究暴露量，`system=signal` 找出未解差異。比較候選僅供檢索，不能推論換藥。回傳配對主張、來源版本與專屬研究終點。共享酵素路徑只列為假說，無命中為未知。原始文獻查核與仿單整理在維運端進行。
 
 ## 長期維護與發行
 

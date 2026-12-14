@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+2026.12.14.84.1 的[瑞典通報](../docs/architecture/ddi-evidence.md#swedis)保留 5 與 6 天差異。PMID 17875192 與 19282895 已取得公開正文，挪威件數須與引述的瑞典資料分開。PMID 18303135 的 API 回應是權限提示，原刊 403。下一步查原通報、勘誤及 18303135，核對病例重疊。仍有 7 組缺原研究、8 項終點及 6 組既有差異。
+
 [第 84 版](../docs/curation.md#ingredient-endpoints)使用證據包 2026.12.14.84、r12、健保 r2 及 probes 待辦。剩 332 組研究配對。只有原料分析的 67 組維持缺口。臨床 warfarin 暴露、INR 未由模型證實。
 
 [錠劑重播](../docs/antibiotic-handoff.md#tablet-replay)無原件可重播查詢。原件模式需要同版兩次取件，包裝只核實指紋，不能用新下載的動態網頁指紋覆蓋舊版。

@@ -114,6 +114,8 @@ async def test_ddi_direction_and_unknown():
         "clopidogrel", sources=["ddi-evidence"], context={"partner": "unknown"}
     )
     assert result.data["provider_results"]["ddi-evidence"]["resolution"] == "unknown"
+    assert result.status == "partial"
+    assert any("不能排除交互作用" in w for w in result.warnings)
 
 
 def test_release_assets_exclude_local_evidence():

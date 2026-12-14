@@ -14,6 +14,8 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 [Does a change in cough reflex mean patients cough less?](docs/curation.md#endpoint-evidence) Compare 003241 and 003809. Separate provoked cough, spontaneous symptoms and mucus clearance. The studies cannot rank the two drugs.
 
+[Can an agent tell an observed interaction from a prediction?](docs/architecture/ddi-evidence.md#registry-signals) Follow Taiwan permit 001535 to noscapine. Two human probe results, Swedish and Norwegian reports and two models answer different questions. The Swedish source disagrees on day five versus day six. Both readings remain visible.
+
 [Metabolic probes](docs/architecture/ddi-evidence.md#noscapine) distinguish measured ratios from warfarin predictions. [Taiwan v84](docs/curation.md#ingredient-endpoints) links 2,140 of 2,472 ingredient and permit pairs to original pharmacology studies.
 
 [Replay the endpoint queries](docs/curation.md#ingredient-endpoints) for 327 affected permits and 171 unresolved permits. Among the 327, 271 have an ingredient linked to human research in this batch.

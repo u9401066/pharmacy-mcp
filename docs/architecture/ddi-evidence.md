@@ -1,5 +1,52 @@
 # 交互作用機制圖譜與文獻回查
 
+## Registry signals
+
+同一個問題，三種能回答的範圍。先查[臺灣複方的成分](../curation.md#ingredient-endpoints)，再按配對或文獻鍵找直接資料。
+
+```jsonl
+{"query":"衛署藥製字第001535號","sources":["tw-profile"],"context":{"interactor":"warfarin"}}
+{"query":"noscapine","sources":["ddi-evidence"],"context":{"partner":"warfarin"}}
+{"query":"19282895","sources":["ddi-evidence"],"context":{"system":"pmid"}}
+{"query":"17875192","sources":["ddi-evidence"],"context":{"system":"pmid"}}
+{"query":"10.1111/j.1365-2125.2007.03018.x","sources":["ddi-evidence"],"context":{"system":"doi"}}
+{"query":"source_discrepancy","sources":["ddi-evidence"],"context":{"system":"signal"}}
+```
+
+| noscapine 配對 | resolution | Agent 可引用的觀察 |
+|---|---|---|
+| losartan、omeprazole | reported | [人體代謝探針](#noscapine)比值，分開看尿液與血漿。 |
+| warfarin | case_signal_only | registry_signals 有疑似通報，沒有相應的定量配對主張。成分欄另有體外模型。 |
+| midazolam | unknown | 本版查無相符資料。先核對名稱和條件，再查原文。不能推論安全。 |
+
+後兩列均回傳 partial。查看每個成分的 ddi[].result，不能以空的 claims 或整個複方的狀態判定安全。單藥檢索會分頁，請沿 next_cursor 讀完。DOI 命中通報用 doi_match.registry_pmids。登錄資料另以 registry_sha256 固定版本，舊版 through 查詢不會帶入後補的通報。
+
+### SWEDIS
+
+[PMID 17875192 正文與表 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC2291222/#tbl1)記載截至 2006 年 12 月瑞典 SWEDIS 接獲 8 件疑似併用通報。作者歸為出血 1 件、INR 升高 7 件，只有 4 件有追蹤。表 1 第一列原始指標為 Thrombotest，不可當成直接測量的 INR。PRR 11.9（95% 信賴區間 4.1–34.4）描述通報比例。缺少暴露人口分母，無法計算發生率、風險倍數或推定因果。
+
+同一筆 INR 7.2，正文首段列第 6 天，表 1 第 6 列寫第 5 天。保留 discrepancy 的 narrative 和 table，禁止選擇其一或平均。部分通報另涉及其他用藥或多項處置。需追查原通報或勘誤，以及 [PMID 18303135](https://pubmed.ncbi.nlm.nih.gov/18303135/) 的原文與病例重疊。尚未取得該篇摘要或原文，不能按標題加總。
+
+### RELIS
+
+[挪威期刊原文第 2 段](https://tidsskriftet.no/2009/03/brev-til-redaktoren/noskapin-og-warfarin-en-potensielt-farlig-interaksjon)記載 RELIS Øst 在 2008 年收到 1 件、2009 年另有 3 件。只有首件明列 INR 大於 8，其他三件沒有逐筆數值。第 4 段引述的瑞典研究不列入挪威件數。兩地沒有可用的共同暴露分母。用 PMID 19282895 可單查挪威資料，無法據此解決瑞典的時序差異。
+
+2026-12-14 按 DOI 回查 PMID 18303135 與 19282895，兩次 get_fulltext 都回傳 fulltext_available=true，但 content 是相同的 35 位元組存取限制提示（SHA-256 `91bed26ba5197a0af0bc82f57bfdf9ffc2aec38691a55ad840bf0019ab65d8a0`），沒有正文段落。原刊前者 HTTP 403，須另取合法館藏或作者版本。後者 HTTP 200，核對 DOI、日期及原文後才收錄。遇到缺文或權限提示時停止抽取，保留失敗原因，不能以命中旗標、標題或他文轉述替代原件。
+
+本次由 PubMed Search MCP 0.12.0 找到瑞典研究 PMCID。get_fulltext 取得的 XML 只有書目，依單篇公開頁面取件指引核對正文與表格。僅隨包發送結構化觀察、來源指紋和限制，未獨立覆核。兩篇原始通報及一項時序差異另列，原圖譜的 119 組、112 篇、8 項終點及 6 組差異維持原分母。勿將兩項體外預測當作實測結果。
+
+### Replay registry queries
+
+使用 2026.12.14.84.1 證據包、同版 r12 與 TFDA 43。重播 8 次雙向查詢和 223 次藥證查詢（39 張各 4 次，另 67 張原料分析各 1 次）。只核對原有觀察。另加 `--capture /path/to/PMC2291222.html /path/to/RELIS.html` 可逐項比對本機原件，頁面指紋異動須重新覆核。未提供原件時只重播查詢。
+
+```bash
+d=docs/architecture/audits
+uv run --locked python scripts/tw_probe_replay.py .cache/tw/r12.db .cache/p82/verified/tfda-43.csv "$d/tw-profile-gaps-r4-v84.json" .cache/probes84.json
+cmp .cache/probes84.json "$d/tw-20261214-probes-r12-v84.json"
+```
+
+[重播紀錄](audits/tw-20261214-probes-r12-v84.json)保留群組與資料指紋。藥證查詢命中成分只支持成分層級的資料連結，不能宣稱該複方曾納入研究。
+
 ## Noscapine
 
 ```jsonl
@@ -9,7 +56,7 @@
 
 兩個配對來自[同一組 12 名健康受試者](https://pubmed.ncbi.nlm.nih.gov/20668444/)。noscapine 期間尿中 losartan/E3174 比值為基線的 4.9 倍，血漿 omeprazole/5-hydroxyomeprazole 比值為 3.6 倍。比值上升支持 CYP2C9、CYP2C19 受抑制。不能當成暴露量、臨床療效或出血風險的倍數。glucosamine 為另一處置期。
 
-[臺灣藥證](../curation.md#ingredient-endpoints)的 endpoint_evidence 可另查[48 人口服液劑比較](https://pubmed.ncbi.nlm.nih.gov/38809387/)，以及 [PMID 24046330](https://pubmed.ncbi.nlm.nih.gov/24046330/) 與 [PMID 20233183](https://pubmed.ncbi.nlm.nih.gov/20233183/) 的 warfarin 外推結果。基因型、抑制模型及總濃度或游離濃度都會改變預測。沒有用模型預測建立人體 warfarin 配對。PMID 17875192 與 18303135 取得的題錄缺摘要，需追查原文中的實際併藥時序及 INR。未查得配對不能解讀為沒有交互作用。
+[臺灣藥證](../curation.md#ingredient-endpoints)的 endpoint_evidence 可另查[48 人口服液劑比較](https://pubmed.ncbi.nlm.nih.gov/38809387/)，以及 [PMID 24046330](https://pubmed.ncbi.nlm.nih.gov/24046330/) 與 [PMID 20233183](https://pubmed.ncbi.nlm.nih.gov/20233183/) 的 warfarin 外推結果。基因型、抑制模型及總濃度或游離濃度都會改變預測。沒有用模型預測建立人體 warfarin 配對。[瑞典](#swedis)及[挪威通報](#relis)另列。未查得配對不能解讀為沒有交互作用。
 
 [差異](audits/ddi-20261214-probes.json)固定 117 組仍連結 110 組，加入兩個探針配對後共 112/119 組，論文 111 → 112 篇。PMID 20668444 同時支援成分與交互作用，跨表統計需去重。[追查清單](audits/ddi-20261214-actions-probes.json)保留八個終點和六組差異。
 

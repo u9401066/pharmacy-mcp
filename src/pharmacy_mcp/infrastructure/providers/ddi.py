@@ -6,9 +6,11 @@ from collections.abc import Iterator
 from functools import lru_cache
 from typing import Any
 
+from pydantic import TypeAdapter
+
 from pharmacy_mcp.domain.models.ddi import DDIFilters, DDIGraph, StudyGroup
 from pharmacy_mcp.domain.models.ddi_batch import EvidenceBatch, apply_batch
-from pharmacy_mcp.domain.models.ddi_case import CaseReports
+from pharmacy_mcp.domain.models.ddi_case import CaseReports, RegistrySignal
 from pharmacy_mcp.domain.models.ddi_pk import PKTables
 from pharmacy_mcp.domain.models.ddi_regulatory import (
     RegulatoryAddition,
@@ -43,8 +45,21 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
     layer_snapshot = None
     signals = None
     case_snapshot = None
+    registry = None
+    registry_sha256 = None
     case_sha256 = None
     if through is None:
+        raw_registry = read_batch("ddi_registry.json")
+        registry_sha256 = hashlib.sha256(raw_registry).hexdigest()
+        if (
+            registry_sha256
+            != "910fba5faca893f06f11a010fd8e9abf4cba3b73bc5866b577b08fb2d9741374"
+        ):
+            raise ValueError("Changed registry evidence")
+        registry = [
+            s.model_dump(mode="json")
+            for s in TypeAdapter(list[RegistrySignal]).validate_json(raw_registry)
+        ]
         case_raw = read_batch("ddi_case_reports.json")
         case_sha256 = hashlib.sha256(case_raw).hexdigest()
         if (
@@ -116,9 +131,14 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         else None,
         case_sha256,
         read_batch("ddi_scope.json") if through is None else None,
+        registry,
+        registry_sha256,
     )
 
 
+UNKNOWN_WARNING = (
+    "本次條件未命中圖譜，不能排除交互作用。請核對成分、查詢條件與原始資料。"
+)
 CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一致。兩個網站呈現同一份仿單。禁止用這些研究數值推定用藥劑量或採樣時點。"
 
 
@@ -182,6 +202,9 @@ def scope_sources(
 def case_sources(
     data: dict[str, Any], warnings: list[str]
 ) -> Iterator[tuple[str, str, str]]:
+    for signal in data["registry_signals"]:
+        warnings.append(signal["stop"])
+        yield signal["title"], signal["html"]["url"], signal["html"]["sha256"]
     for report in data["case_reports"]:
         if report["stop"] not in warnings:
             warnings.append(report["stop"])
@@ -313,6 +336,8 @@ class DDIEvidenceProvider:
             warnings.append(
                 "有未解差異。並列各研究的條件與結果，變因僅供查證，不代表已證實的原因。"
             )
+        if data["resolution"] == "unknown":
+            warnings.append(UNKNOWN_WARNING)
         if data["resolution"] == "comparison_only":
             warnings.append(
                 "僅列研究比較候選。相同角色不能證明療效相同，個別組內顯著性不能證明藥物間差異。不得據此換藥。"
@@ -328,7 +353,9 @@ class DDIEvidenceProvider:
             status=ResponseStatus.PARTIAL
             if data["truncated"]
             or data["open_questions"]
-            or data["resolution"] in {"mechanism_only", "comparison_only"}
+            or data["registry_signals"]
+            or data["resolution"]
+            in {"unknown", "case_signal_only", "mechanism_only", "comparison_only"}
             or data["uncertainty"] == "unresolved"
             else ResponseStatus.OK,
             data=data,

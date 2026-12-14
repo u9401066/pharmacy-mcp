@@ -1198,3 +1198,68 @@ def test_noscapine_probe_ratios_are_two_pairs_in_one_cohort():
             (study,) = claim["studies"]
             assert study["pmid"] == "20668444"
             assert study["measurements"] == {"participants": 12, metric: value}
+
+
+@pytest.mark.asyncio
+async def test_registry_signal_separates_publication_from_quantitative_pair():
+    pair = lookup("warfarin", partner="noscapine")
+    signal, norway = pair["registry_signals"]
+    assert norway["reports_by_year"] == {"2008": 1, "2009": 3}
+    assert norway["reports"] == 4 and norway["reporting_ratio"] is None
+    assert not norway["discrepancy"] and norway["reported_events"] is None
+    assert lookup("19282895", system="pmid")["registry_signals"] == [norway]
+    assert lookup(norway["doi"], system="doi")["registry_signals"] == [norway]
+    assert (
+        pair["resolution"] == "case_signal_only" and pair["uncertainty"] == "unresolved"
+    )
+    assert not pair["claims"] and not pair["research"] and not pair["case_reports"]
+    assert not signal["incidence"] and not signal["exposure_ratio"]
+    assert signal["reports"] == 8 and signal["follow_up_reported"] == 4
+    assert signal["discrepancy"]["table"]["days"] == 5
+    assert signal["discrepancy"]["narrative"]["days"] == 6
+    assert lookup("17875192", system="pmid")["registry_signals"] == [signal]
+    assert lookup("source_discrepancy", system="signal")["registry_signals"] == [signal]
+    assert not lookup("noscapine", partner="losartan")["registry_signals"]
+    assert not lookup("noscapine", role="inhibitor")["registry_signals"]
+    old = load_graph("20261214-z03-probes").lookup(
+        "warfarin", DDIFilters(partner="noscapine"), 10
+    )
+    assert old["resolution"] == "unknown" and not old["registry_signals"]
+    reply = await PharmacyHarness().query(
+        signal["doi"].upper(), sources=["ddi-evidence"], context={"system": "doi"}
+    )
+    result = reply.data["provider_results"]["ddi-evidence"]
+    assert reply.status == "partial" and signal["stop"] in reply.warnings
+    assert (
+        result["doi_match"]["registry_pmids"] == ["17875192"]
+        and not result["doi_match"]["pmids"]
+    )
+    assert any(
+        s.uri == signal["html"]["url"] and s.version == signal["html"]["sha256"]
+        for s in reply.sources
+    )
+    page = lookup("noscapine", limit=1)
+    pages = []
+    while True:
+        pages.extend(page["registry_signals"])
+        if not page["next_cursor"]:
+            break
+        page = lookup("noscapine", limit=1, cursor=page["next_cursor"])
+    assert pages == [signal, norway]
+
+
+def test_registry_rejects_false_precision_and_double_counting():
+    from pharmacy_mcp.domain.models.ddi_case import RegistrySignal
+
+    (signal,) = lookup("17875192", system="pmid")["registry_signals"]
+    diff = signal["discrepancy"]
+    for update in (
+        {"reports": 9},
+        {"follow_up_reported": 9},
+        {"incidence": 1 / 8},
+        {"exposure_ratio": 11.9},
+        {"discrepancy": {**diff, "table": diff["narrative"]}},
+        {"pmcid": "PMC123"},
+    ):
+        with pytest.raises(ValueError):
+            RegistrySignal.model_validate({**signal, **update})

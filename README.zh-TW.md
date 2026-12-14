@@ -12,6 +12,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [咳嗽反射改變，患者的咳嗽也改善嗎？](docs/curation.md#endpoint-evidence) 比較 003241 和 003809，分開查看誘發咳嗽、自然咳嗽與痰液清除的研究。研究條件不同，無法由此排列兩藥的療效。
 
+[同一筆 INR 7.2，發生在第幾天？](docs/architecture/ddi-evidence.md#registry-signals) 從台灣藥證 001535 查到 noscapine，能分開查瑞典 8 件與挪威 4 件疑似通報。瑞典正文寫第 6 天，表格寫第 5 天。Agent 可分別引用兩處，並停止推算發生時間。
+
 [代謝探針](docs/architecture/ddi-evidence.md#noscapine)把實測比值與 warfarin 模型預測分開。[第 84 版](docs/curation.md#ingredient-endpoints)有藥理研究的成分與藥證配對由 2,040 增至 2,140/2,472。
 
 [逐證查詢驗收](docs/curation.md#ingredient-endpoints)涵蓋本批 327 張相關藥證及 171 張停止案例。前者有 271 張至少一項成分連到本批人體研究。

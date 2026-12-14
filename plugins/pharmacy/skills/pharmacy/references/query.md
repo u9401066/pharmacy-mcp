@@ -112,6 +112,8 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 
 ## Interaction graph
 
+Read registry_signals even if claims is empty. For noscapine with warfarin, case_signal_only identifies spontaneous reports. Keep jurisdictions and the narrative and table dates separate. Verify the actual body before citing a paper. An API may flag an access notice as full text. A reporting ratio cannot estimate incidence or individual risk. For unknown, stop and verify the search terms. Both return partial.
+
 ```jsonl
 {"query":"clopidogrel","sources":["ddi-evidence"],"context":{"partner":"repaglinide"}}
 {"query":"digoxin","sources":["ddi-evidence"],"context":{"partner":"conivaptan"}}
@@ -120,6 +122,7 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 {"query":"midazolam","sources":["ddi-evidence"],"context":{"system":"compare","axis":"role","partner":"triazolam"}}
 {"query":"apixaban","sources":["ddi-evidence"],"context":{"system":"compare","axis":"study","partner":"rivaroxaban"}}
 {"query":"24971633","sources":["ddi-evidence"],"context":{"system":"pmid"}}
+{"query":"noscapine","sources":["ddi-evidence"],"context":{"partner":"warfarin"}}
 {"query":"10.18773/austprescr.2012.040","sources":["ddi-evidence"],"context":{"system":"doi"}}
 ```
 

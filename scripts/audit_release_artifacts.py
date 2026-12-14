@@ -139,6 +139,7 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/tw_profile_mechanisms_20261213.json",
     "pharmacy_mcp/data/ddi_evidence.json",
     "pharmacy_mcp/data/ddi_case_reports.json",
+    "pharmacy_mcp/data/ddi_registry.json",
     "pharmacy_mcp/data/ddi_scope.json",
     "pharmacy_mcp/data/ddi_batches/20261214-warfarin-inr.json",
     "pharmacy_mcp/data/ddi_batches/20261214-warfarin-trials.json",
@@ -317,6 +318,7 @@ def main() -> int:
             "tw_refresh.py",
             "tw_target_diff.py",
             "tw_endpoint_replay.py",
+            "tw_probe_replay.py",
         ):
             path = f"{ARTIFACT_STEM}-{expected_version}/scripts/{file}"
             expected = (PROJECT_ROOT / "scripts" / file).read_bytes()

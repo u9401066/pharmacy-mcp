@@ -1,0 +1,107 @@
+[
+  {
+    "pair": [
+      "noscapine",
+      "warfarin"
+    ],
+    "title": "Noscapine may increase the effect of warfarin",
+    "doi": "10.1111/j.1365-2125.2007.03018.x",
+    "pmid": "17875192",
+    "pmcid": "PMC2291222",
+    "online_date": "2007-09-15",
+    "issue": "Br J Clin Pharmacol. 2008 Feb, 65(2), 277–278",
+    "html": {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2291222/",
+      "sha256": "4ed4e13cc9cc6c81ace8db08aebbf560f4bc91ca3e48d93caccf75b3dbc5a4a0",
+      "observed_at": "2026-12-14T20:49:39.476313Z"
+    },
+    "locator": "正文前兩段、表 1 與表下注、表後首段",
+    "jurisdiction": "SE",
+    "registry": "SWEDIS",
+    "through_month": "2006-12",
+    "design": "spontaneous_reports",
+    "relation": "case_signal",
+    "review": "unreviewed",
+    "reports": 8,
+    "reported_events": {
+      "bleeding": 1,
+      "increased_inr": 7
+    },
+    "follow_up_reported": 4,
+    "finding": "作者將一件通報歸為出血，另七件為 INR 升高。四件有追蹤紀錄者回報 INR 回到原有水準。表 1 第一列使用 Thrombotest，不能當作直接測定的 INR。",
+    "reporting_ratio": {
+      "measure": "PRR",
+      "value": 11.9,
+      "ci95": [
+        4.1,
+        34.4
+      ]
+    },
+    "discrepancy": {
+      "kind": "source_discrepancy",
+      "status": "unresolved",
+      "endpoint": "INR 7.2",
+      "narrative": {
+        "locator": "正文第 1 段",
+        "days": 6
+      },
+      "table": {
+        "locator": "表 1 第 6 列",
+        "days": 5
+      }
+    },
+    "limitations": [
+      "缺乏所有暴露者分母及同期對照。",
+      "部分通報涉及 paracetamol 等其他用藥或同時變更多項處置。原文亦提出發炎的影響，未能確定個別機制。"
+    ],
+    "causality": "suspected",
+    "incidence": null,
+    "exposure_ratio": null,
+    "stop": "疑似通報只能提示訊號。PRR 是通報比例比，不能估計發生率、相對風險、暴露倍數、因果或個別劑量。正文與表格天數不一致，不得選定發生時間。",
+    "next_step": "核對 SWEDIS 原始通報或作者勘誤，另追查 PMID 18303135 原文及病例重疊。未確認前不合併件數。",
+    "reports_by_year": null
+  },
+  {
+    "pair": [
+      "noscapine",
+      "warfarin"
+    ],
+    "title": "Noskapin og warfarin – en potensielt farlig interaksjon",
+    "doi": "10.4045/tidsskr.09.0123",
+    "pmid": "19282895",
+    "pmcid": null,
+    "online_date": "2009-03-12",
+    "issue": "Tidsskr Nor Legeforen 2009, 129(6), 540",
+    "html": {
+      "url": "https://tidsskriftet.no/2009/03/brev-til-redaktoren/noskapin-og-warfarin-en-potensielt-farlig-interaksjon",
+      "sha256": "3b59d89b70fd9b95524cd255caa22fbd118d3ce6ce05075b95b0b5295d4cc30b",
+      "observed_at": "2026-12-14T20:55:46.005427Z"
+    },
+    "locator": "正文第 2 段。第 4 段為瑞典文獻回顧，排除於挪威件數之外。",
+    "jurisdiction": "NO",
+    "registry": "RELIS Øst",
+    "through_month": null,
+    "design": "spontaneous_reports",
+    "relation": "case_signal",
+    "review": "unreviewed",
+    "reports": 4,
+    "reported_events": null,
+    "reports_by_year": {
+      "2008": 1,
+      "2009": 3
+    },
+    "follow_up_reported": null,
+    "finding": "2008 年一件通報於開始使用 noscapine 後測得 INR 大於 8。2009 年另收到三件，未逐例列值。作者表示四件均於例行檢查發現，未報告醫療後果。",
+    "reporting_ratio": null,
+    "discrepancy": null,
+    "limitations": [
+      "未列各例追蹤期間、暴露人口或對照組。",
+      "文章另引兩篇瑞典報告，不能當作挪威新增病例。"
+    ],
+    "causality": "suspected",
+    "incidence": null,
+    "exposure_ratio": null,
+    "stop": "僅第一件明示 INR 大於 8，不能將此數值套用其餘三件。不得跨來源加總、推定因果或安全性。",
+    "next_step": "另查 RELIS 原始通報與各例的時序、併藥、檢驗和追蹤。"
+  }
+]

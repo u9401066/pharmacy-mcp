@@ -1157,3 +1157,56 @@ def test_endpoint_replay_rejects_unbound_sources_and_leaking_stops():
     ]:
         with pytest.raises(ValueError, match="Unresolved"):
             check(changed, "ambiguous", set(), group, refs, [])
+
+
+def test_probe_replay_rejects_wrong_compartment_and_model_promotion(tmp_path):
+    from pharmacy_mcp.domain.models.ddi import DDIFilters
+    from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    checks = runpy.run_path(str(ROOT / "scripts/tw_probe_replay.py"))
+    book, _ = load_profiles()
+    study = next(
+        s.model_dump(mode="json")
+        for s in book.endpoint_evidence["noscapine"].studies
+        if s.pmid == "20668444"
+    )
+    page = load_graph().lookup("noscapine", DDIFilters(partner="losartan"), 10)
+    checks["check_probe"]("losartan", page, study)
+    for change in (
+        {"model": "in_vitro_model"},
+        {"participants": None},
+        {"abstract_sha256": "a" * 64},
+        {"observations": study["observations"][1:]},
+    ):
+        with pytest.raises(ValueError):
+            checks["check_probe"]("losartan", page, {**study, **change})
+    page["claims"][0]["studies"][0]["measurements"] = {
+        "participants": 12,
+        "auc_ratio": 4.9,
+    }
+    with pytest.raises(ValueError):
+        checks["check_probe"]("losartan", page, study)
+    item = {
+        "target": None,
+        "identity_evidence": book.identity_evidence[checks["MATERIAL"]].model_dump(
+            mode="json"
+        ),
+    }
+    ref = {
+        (
+            "https://pubmed.ncbi.nlm.nih.gov/6491940/",
+            item["identity_evidence"]["studies"][0]["abstract_sha256"],
+        )
+    }
+    checks["check_material"](item, ref)
+    with pytest.raises(ValueError):
+        checks["check_material"]({**item, "endpoint_evidence": {}}, ref)
+    series = load_graph().lookup("warfarin", DDIFilters(partner="noscapine"), 10)
+    sources = {
+        (r["html"]["url"], r["html"]["sha256"]) for r in series["registry_signals"]
+    }
+    html = tmp_path / "wrong.html"
+    html.write_text("17875192")
+    with pytest.raises(ValueError, match="Changed HTML"):
+        checks["check_series"](series, sources, (html, html))

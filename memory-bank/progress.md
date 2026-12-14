@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+4f027d9 後補入 SWEDIS 及 RELIS Øst 疑似通報。逐一重播 39 張藥證的 4 種配對、67 張原料分析及 8 次雙向查詢。[結果](../docs/architecture/audits/tw-20261214-probes-r12-v84.json)分開標記人體探針、僅有通報與未命中。通報未增計定量配對。
+
 0c7aded 後補 bromovalerylurea 61 組與 noscapine 39 組，重播 327 張含終點研究及 171 張停止案例。兩項[探針研究結果](../docs/architecture/ddi-evidence.md#noscapine)同屬 PMID 20668444。固定 110/117 組，擴充後 112/119。
 
 837f3e0 後加入[錠劑重播](../docs/antibiotic-handoff.md#tablet-replay)，三張藥證的每錠量與鹽重分開，反例在兩張錯配的藥證均停止。

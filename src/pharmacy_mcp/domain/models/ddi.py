@@ -54,8 +54,22 @@ class DDIGraph:
         cases: dict[str, list[Record]] | None = None,
         case_sha256: str | None = None,
         scope_raw: bytes | None = None,
+        registry: list[Record] | None = None,
+        registry_sha256: str | None = None,
     ):
         self.snapshot = snapshot
+        self.registry_sha256 = registry_sha256
+        self.registry: dict[tuple[str, str], list[Record]] = defaultdict(list)
+        for signal in registry or []:
+            for field in ("pmid", "doi"):
+                idx = (field, key(signal[field]))
+                if idx in self.registry:
+                    raise ValueError("Duplicate registry publication")
+                self.registry[idx].append(signal)
+            if discrepancy := signal["discrepancy"]:
+                self.registry["signal", discrepancy["kind"]].append(signal)
+            for name in signal["pair"]:
+                self.registry["drug", key(name)].append(signal)
         self.cases = cases or {}
         self.case_sha256 = case_sha256
         self.pk_tables = pk_tables
@@ -290,6 +304,7 @@ class DDIGraph:
                     self.regulatory_sha256,
                     self.pk_sha256,
                     self.case_sha256,
+                    self.registry_sha256,
                     self.scope.sha256 if self.scope else None,
                     q,
                     filters.model_dump(exclude={"cursor"}),
@@ -324,10 +339,16 @@ class DDIGraph:
             if filters.system == "compare"
             else []
         )
+        signals = [
+            s
+            for s in self.registry.get(index, [])
+            if not filters.role and (not partner or partner in s["pair"])
+        ]
         items = [
             (name, row)
             for name, group in (
                 ("claims", claims),
+                ("registry_signals", signals),
                 ("paths", paths),
                 ("roles", roles),
                 ("comparisons", comparisons),
@@ -338,6 +359,7 @@ class DDIGraph:
             raise ValueError("Out of range")
         page: dict[str, list[Record]] = {
             "claims": [],
+            "registry_signals": [],
             "paths": [],
             "roles": [],
             "comparisons": [],
@@ -437,6 +459,7 @@ class DDIGraph:
                 "regulatory_sha256": self.regulatory_sha256,
                 "pk_sha256": self.pk_sha256,
                 "case_sha256": self.case_sha256,
+                "registry_sha256": self.registry_sha256,
                 "case_reports": case_reports,
                 "endpoint_scope": scope,
                 "doi_match": {
@@ -447,6 +470,15 @@ class DDIGraph:
                         if (study.get("doi") or "").casefold() == q
                     ),
                     "case_dois": [report["doi"] for report in case_reports],
+                    **(
+                        {
+                            "registry_pmids": [
+                                s["pmid"] for s in page["registry_signals"]
+                            ]
+                        }
+                        if page["registry_signals"]
+                        else {}
+                    ),
                 }
                 if filters.system == "doi"
                 else None,
@@ -460,11 +492,14 @@ class DDIGraph:
                 if comparisons
                 else "reported"
                 if claims
+                else "case_signal_only"
+                if signals
                 else "mechanism_only"
                 if paths or roles
                 else "unknown",
                 "counts": {
                     "claims": len(claims),
+                    "registry_signals": len(signals),
                     "roles": len(roles),
                     "paths": len(paths),
                     "comparisons": len(comparisons),
@@ -475,7 +510,8 @@ class DDIGraph:
                 "role_source": table,
                 "open_questions": list(open_questions.values()),
                 "uncertainty": "unresolved"
-                if any("dose_conflict" in r for r in reviews)
+                if any(s["discrepancy"] for s in page["registry_signals"])
+                or any("dose_conflict" in r for r in reviews)
                 or any(c.get("signals") for c in claims)
                 or any(
                     r[side].get("signals")

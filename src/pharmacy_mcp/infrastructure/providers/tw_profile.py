@@ -42,6 +42,7 @@ from pharmacy_mcp.domain.models.tw_profile_repeats import RepeatBatch, SharedLiq
 from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descriptor
 from pharmacy_mcp.infrastructure.providers.ddi import (
     CONFLICT_WARNING,
+    UNKNOWN_WARNING,
     case_sources,
     conflict_sources,
     kinetic_warnings,
@@ -1065,6 +1066,10 @@ class TaiwanProfileProvider:
         labels(data["labels"])
         for lookup in data["ddi"]:
             result = lookup["result"]
+            if result["resolution"] == "unknown":
+                warnings.append(
+                    f"{lookup['permit']} · {lookup['query']}。{UNKNOWN_WARNING}"
+                )
             warnings.extend(kinetic_warnings(result))
             if scope := lookup.get("study_scope"):
                 warnings.append(
