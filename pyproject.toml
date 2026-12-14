@@ -129,9 +129,10 @@ exclude = [
     # Internal planning notes stay in Git. Keep locked builds and source ledgers.
     "/memory-bank",
     "/ROADMAP.md",
-    "/docs/architecture/agent-drug-identity.md",
-    "/docs/architecture/retrieval-roadmap.md",
-    "/docs/architecture/ddi-evidence.md",
+    # The documentation site is published separately from the Python source.
+    "/docs/**/*.md",
+    "/docs/assets",
+    "/mkdocs.yml",
     "/scripts/hooks",
     "/scripts/check_source_health.py",
     "/fetch_data_wcf.py",

@@ -67,6 +67,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214k-formulas",
         "20261214l-formulas",
         "20261214m-formulas",
+        "20261214m",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -271,7 +272,9 @@ class TaiwanProfileProvider:
                 if other := mechanism.get("additional_source"):
                     cite(other["title"], other["url"], other["version"])
                     warnings.append(
-                        "機轉來源為不同單方的台灣仿單，保留各自描述。不得推定待查藥證也載有該機轉。"
+                        "日本與台灣單方仿單描述範圍不同。保留周邊及中樞等可能途徑，不推定主導機轉。"
+                        if mechanism["label"] == "pentoxyverine"
+                        else "機轉來源為不同單方的台灣仿單，保留各自描述。不得推定待查藥證也載有該機轉。"
                     )
                 if study := mechanism.get("contrast"):
                     warnings.append(

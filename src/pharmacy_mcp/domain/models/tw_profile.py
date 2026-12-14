@@ -363,6 +363,7 @@ class MechanismBatch(Strict):
         "tw-profile/15",
         "tw-profile/19",
         "tw-profile/21",
+        "tw-profile/28",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -405,6 +406,7 @@ class Profiles(Strict):
         "tw-profile/25",
         "tw-profile/26",
         "tw-profile/27",
+        "tw-profile/28",
     ]
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
@@ -441,6 +443,7 @@ class Profiles(Strict):
                 ("tw-profile/14", "tw-profile/15"),
                 ("tw-profile/18", "tw-profile/19"),
                 ("tw-profile/20", "tw-profile/21"),
+                ("tw-profile/27", "tw-profile/28"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -448,6 +451,36 @@ class Profiles(Strict):
             raise ValueError("Mismatched profile or TFDA source")
         if (batch.version == "tw-profile/19") != (batch.product_checks is not None):
             raise ValueError("Missing or unexpected product evidence")
+        cough = batch.version == "tw-profile/28"
+        if cough:
+            expected = {
+                "pentoxyverine": (
+                    "00065574",
+                    {
+                        "4800000510": "CARBETAPENTANE CITRATE (eq to Pentoxyverine Citrate)",
+                        "4800000520": "Pentoxyverine Citrate",
+                    },
+                ),
+                "bromhexine": ("00066792", {"4800000310": "BROMHEXINE HCL"}),
+                "tipepidine": ("00050617", {"4800003320": "TIPEPIDINE HIBENZATE"}),
+            }
+            if expected.keys() != batch.entries.keys():
+                raise ValueError("Missing cough ingredient")
+            for key, (doc, names) in expected.items():
+                observation = batch.entries[key]
+                extra = observation.additional_source
+                if (
+                    observation.source.jurisdiction != "JP"
+                    or observation.source.id != doc
+                    or observation.source.section != "18.1, 19"
+                    or observation.ingredient.names != names
+                    or observation.ingredient.active_entity != key
+                    or observation.ingredient.target is not None
+                    or observation.ingredient.prodrug is not None
+                    or (extra.id if extra else None)
+                    != ("衛署藥製字第024236號" if key == "pentoxyverine" else None)
+                ):
+                    raise ValueError("Unverified cough ingredient or mechanism scope")
         if batch.version == "tw-profile/21":
             if (
                 batch.salt_forms.keys() != SALT_FORMS.keys()
@@ -592,7 +625,7 @@ class Profiles(Strict):
             if other := entry.additional_source:
                 if (
                     other.jurisdiction != "TW"
-                    or entry.source.jurisdiction != "TW"
+                    or (not cough and entry.source.jurisdiction != "TW")
                     or entry.source.id == other.id
                     or item.target is not None
                 ):

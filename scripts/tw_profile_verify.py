@@ -200,11 +200,16 @@ def main():
                 name, verify(source, (args.folder / f"{source.id}.json").read_bytes())
             )
             continue
-        if source.jurisdiction == "TW":
-            for doc in (source, book.additional_sources.get(name)):
+        if source.jurisdiction == "TW" or name in book.additional_sources:
+            for doc in (
+                source if source.jurisdiction == "TW" else None,
+                book.additional_sources.get(name),
+            ):
                 if doc:
                     raw = (args.folder / f"{doc.id}.html").read_bytes()
                     names = book.ingredients[name].names
+                    if name == "pentoxyverine":
+                        names = {"4800000510": names["4800000510"]}
                     if (
                         len(names) != 1
                         or f'data-label="成分名稱">{next(iter(names.values()))}</td>'
@@ -213,7 +218,8 @@ def main():
                     ):
                         raise ValueError("Check TFDA single ingredient")
                     print(doc.id, verify(doc, raw))
-            continue
+            if source.jurisdiction == "TW":
+                continue
         ext = "json" if source.jurisdiction == "US" else "pdf"
         print(name, verify(source, (args.folder / f"{name}.{ext}").read_bytes()))
 

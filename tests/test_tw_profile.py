@@ -344,7 +344,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/27"
+    assert data["schema"] == "tw-profile/28"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -871,3 +871,30 @@ def test_salt_requires_component_and_parent_and_retains_conflict():
     batch.salt_conflicts.clear()
     with pytest.raises(ValueError, match="discrepancy"):
         old.extend(batch, digest)
+
+
+def test_cough_labels_do_not_establish_a_single_target_or_other_salt():
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    prior, digest = load_profiles("20261214m-formulas")
+    batch = MechanismBatch.model_validate_json(
+        (
+            Path("src/pharmacy_mcp/data") / "tw_profile_mechanisms_20261214m.json"
+        ).read_bytes()
+    )
+    current = prior.extend(batch, digest)
+    assert current.additional_sources["pentoxyverine"].jurisdiction == "TW"
+    assert current.mechanism_sources["pentoxyverine"].jurisdiction == "JP"
+    for field, value in [
+        ("target", "single"),
+        ("prodrug", False),
+        ("names", {"4800003320": "TIPEPIDINE CITRATE"}),
+    ]:
+        wrong = batch.model_copy(deep=True)
+        setattr(wrong.entries["tipepidine"].ingredient, field, value)
+        with pytest.raises(ValueError, match="Unverified cough"):
+            prior.extend(wrong, digest)
+    batch.entries["pentoxyverine"].additional_source = None
+    with pytest.raises(ValueError, match="Unverified cough"):
+        prior.extend(batch, digest)

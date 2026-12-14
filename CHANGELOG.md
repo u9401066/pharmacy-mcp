@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Profile v28](docs/curation.md) links Japanese and Taiwanese ingredient evidence for three cough medicines. Eleven combinations still need product checks. Coverage remains 1,146/1,402.
 - [Profile v27](docs/curation.md) adds 16 product mappings, reaching 1,146/1,402 (81.74%). The 6 mg/mL in permit 011195 refers to the extract. Glycyrrhizin content is unknown. Automated interaction queries exclude this material.
 - [Profile v26](docs/curation.md) compares all indexed inserts for 19 permits. It distinguishes the shared ingredient of two tablet colors (013666) from conflicting product titles (031388). Nine new mappings bring the total to 1,130/1,402 (80.60%).
 - [Profile v25](docs/curation.md) checks 28 PDFs and adds seven formulations, reaching 1,121/1,402 (79.96%). Permit 036487 flags different antihistamines in the registry and label. Permit 050166 preserves separate day and night tablets.

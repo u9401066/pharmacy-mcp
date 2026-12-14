@@ -1,0 +1,96 @@
+{
+  "version": "tw-profile/28",
+  "base_sha256": "a8fc250e8e2fa779197b8e4719f59840e3dca1ad59041153bd699025fa25eeb3",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {
+    "pentoxyverine": {
+      "ingredient": {
+        "names": {
+          "4800000510": "CARBETAPENTANE CITRATE (eq to Pentoxyverine Citrate)",
+          "4800000520": "Pentoxyverine Citrate"
+        },
+        "target": null,
+        "action": "日本單方仿單描述直接抑制延髓咳嗽中樞以減弱咳嗽反射。台灣單方另列數種可能途徑，包含肺伸展感受器局部麻醉、中樞抑制或呼吸道局部乾燥，無法確認哪一途徑主導。",
+        "active_entity": "pentoxyverine",
+        "prodrug": null,
+        "label": "pentoxyverine"
+      },
+      "source": {
+        "id": "00065574",
+        "title": "Pentoxyverine Citrate Tablets 15 mg TSURUHARA",
+        "version": "2023-02 rev 1 sha256:bca3cda0ab401d071de83dde74cebee775ac2082c1eef4b01117eaba11bba0ee",
+        "jurisdiction": "JP",
+        "url": "https://pins.japic.or.jp/pdf/newPINS/00065574.pdf",
+        "section": "18.1, 19",
+        "effective_on": null,
+        "observed_at": "2026-12-14T05:53:05.851063+00:00",
+        "sha256": "bca3cda0ab401d071de83dde74cebee775ac2082c1eef4b01117eaba11bba0ee",
+        "fields_sha256": {},
+        "limitation": "日本單方仿單的成分作用，未定位單一分子標的。不得推論台灣複方療效、等效劑量或可替代性。"
+      },
+      "additional_source": {
+        "id": "衛署藥製字第024236號",
+        "title": "\"井田\" 咳必坦膜衣錠３０毫克（咳貝坦）",
+        "version": "sha256:e7c6c0cef197828ce72cbbd50f7c9f396fdb29e7a7f4e56bdc9709d28aef5bfa",
+        "jurisdiction": "TW",
+        "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第024236號",
+        "section": "10.1",
+        "effective_on": null,
+        "observed_at": "2026-12-14T05:52:40.421436+00:00",
+        "sha256": "e7c6c0cef197828ce72cbbd50f7c9f396fdb29e7a7f4e56bdc9709d28aef5bfa",
+        "fields_sha256": {},
+        "limitation": "台灣單方列出多個可能途徑。不能據此判定各途徑的相對貢獻。"
+      }
+    },
+    "tipepidine": {
+      "ingredient": {
+        "names": {
+          "4800003320": "TIPEPIDINE HIBENZATE"
+        },
+        "target": null,
+        "action": "抑制延髓咳嗽中樞，降低咳嗽敏感性。促進支氣管腺分泌與呼吸道纖毛運動以利排痰。",
+        "active_entity": "tipepidine",
+        "prodrug": null,
+        "label": "tipepidine"
+      },
+      "source": {
+        "id": "00050617",
+        "title": "Asverin · Tipepidine Hibenzate",
+        "version": "2025-04 rev 1 sha256:bf734ca2f4dd693fa87771395eceec6fa91d21bed8d7d19271319ffc39428695",
+        "jurisdiction": "JP",
+        "url": "https://pins.japic.or.jp/pdf/newPINS/00050617.pdf",
+        "section": "18.1, 19",
+        "effective_on": null,
+        "observed_at": "2026-12-14T05:52:58.604704+00:00",
+        "sha256": "bf734ca2f4dd693fa87771395eceec6fa91d21bed8d7d19271319ffc39428695",
+        "fields_sha256": {},
+        "limitation": "日本單方仿單的成分作用，未定位單一分子標的。不得推論台灣複方療效、等效劑量或可替代性。"
+      }
+    },
+    "bromhexine": {
+      "ingredient": {
+        "names": {
+          "4800000310": "BROMHEXINE HCL"
+        },
+        "target": null,
+        "action": "增加呼吸道漿液性分泌。溶酶體酵素參與分解酸性糖蛋白纖維網。仿單也描述促進肺表面活性物質分泌與纖毛運動。",
+        "active_entity": "bromhexine",
+        "prodrug": null,
+        "label": "bromhexine"
+      },
+      "source": {
+        "id": "00066792",
+        "title": "Bromhexine Hydrochloride Tablets 4 mg / Syrup 0.08% TOWA",
+        "version": "2023-11 rev 1 sha256:c028bfbb242b182163c641383b50dffbcec376cbf204a942c4c463920b704094",
+        "jurisdiction": "JP",
+        "url": "https://pins.japic.or.jp/pdf/newPINS/00066792.pdf",
+        "section": "18.1, 19",
+        "effective_on": null,
+        "observed_at": "2026-12-14T05:52:58.956835+00:00",
+        "sha256": "c028bfbb242b182163c641383b50dffbcec376cbf204a942c4c463920b704094",
+        "fields_sha256": {},
+        "limitation": "日本單方仿單的成分作用，未定位單一分子標的。不得推論台灣複方療效、等效劑量或可替代性。"
+      }
+    }
+  }
+}
