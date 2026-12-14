@@ -715,6 +715,34 @@ def verify_nested_insert(folder, permit, mixture):
             raise ValueError("Changed nested extract basis or label amounts")
 
 
+def verify_scan(folder, study, hit, article):
+    html = (folder / f"{study.pmcid}.html").read_text(encoding="utf-8")
+    canonical = f"https://pmc.ncbi.nlm.nih.gov/articles/{study.pmcid}/"
+    if (
+        hit["retrieval"]["tier"] != "exact"
+        or hit["pmc"] != study.pmcid
+        or article["pmc_id"] != study.pmcid
+        or article["abstract"]
+        or hit["abstract_snippet"]
+        or article["pages"] != "220-3"
+        or f'<meta name="citation_pmid" content="{study.pmid}">' not in html
+        or f'<link rel="canonical" href="{canonical}">' not in html
+        or f'<meta name="citation_title" content="{study.title.rstrip(".")}">'
+        not in html
+    ):
+        raise ValueError("Mismatched scanned article")
+    links = re.findall(r'<img class="graphic" src="([^"]+)"[^>]*?alt="([0-9]+)"', html)
+    if links != [(page.url, str(page.page)) for page in study.pages]:
+        raise ValueError("Mismatched page order or source")
+    for page in study.pages:
+        image = (folder / f"{study.pmcid}-{page.page}.png").read_bytes()
+        if (
+            not image.startswith(b"\x89PNG\r\n\x1a\n")
+            or sha256(image).hexdigest() != page.sha256
+        ):
+            raise ValueError("Mismatched scan fingerprint")
+
+
 def verify_studies(folder, evidence, group, indices):
     raw = json.loads((folder / f"{group}-details.json").read_bytes())
     if raw["tool"] != "fetch_article_details" or raw["pmids_requested"] != [
@@ -746,7 +774,12 @@ def verify_studies(folder, evidence, group, indices):
             )
             or hit["doi"] != a["doi"]
             or s.doi != (a["doi"] or None)
-            or not a["abstract"].strip()
+        ):
+            raise ValueError(f"Review {group} study " + s.pmid)
+        if s.scope == "scanned_pages":
+            verify_scan(folder, s, hit, a)
+        elif (
+            not a["abstract"].strip()
             or sha256(a["abstract"].encode()).hexdigest() != s.abstract_sha256
         ):
             raise ValueError(f"Review {group} study " + s.pmid)

@@ -299,6 +299,13 @@ def target_evidence(product):
                 if "regimen_evidence" in item
                 else {}
             ),
+            **(
+                {"animal_only_pmids": [s["pmid"] for s in experimental["studies"]]}
+                if experimental.get("studies")
+                and all(s.get("model") == "animal" for s in experimental["studies"])
+                and not studies
+                else {}
+            ),
             "next_step": experimental.get("next_step")
             or item.get("regimen_evidence", {}).get("next_step")
             or item.get("identity_evidence", {}).get("next_step")

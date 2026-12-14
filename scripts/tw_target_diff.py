@@ -78,6 +78,7 @@ def compare(before, after):
     changes = []
     missing = []
     contrasts = {}
+    animal_only = []
     members = sha256()
     for key, row in sorted(right.items()):
         old = left[key]
@@ -95,6 +96,17 @@ def compare(before, after):
             row.get("identity_only_pmids", [])
         ):
             raise ValueError("Non-attributable evidence counted as ingredient study")
+        if animal := row.get("animal_only_pmids"):
+            if set(animal) != now:
+                raise ValueError("Mismatched animal study scope")
+            animal_only.append(
+                {
+                    "ingredient": row["name"],
+                    "permits": len(row["permits"]),
+                    "pmids": sorted(animal),
+                    "next_step": row["next_step"],
+                }
+            )
         if prior - now:
             raise ValueError("Lost study linkage")
         if now - prior:
@@ -127,6 +139,7 @@ def compare(before, after):
         "after": summarize(after),
         "changes": changes,
         "separate_contrasts": contrasts,
+        "animal_only_followup": animal_only,
         "without_study_links": sorted(
             missing, key=lambda r: (-r["permits"], r["ingredient"])
         ),

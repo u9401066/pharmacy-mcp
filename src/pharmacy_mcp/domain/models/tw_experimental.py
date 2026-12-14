@@ -475,6 +475,54 @@ class RegimenEvidence(Strict):
     next_step: str
 
 
+class ScanPage(Strict):
+    page: int = Field(gt=0, strict=True)
+    url: str = Field(
+        pattern=r"^https://cdn\.ncbi\.nlm\.nih\.gov/pmc/blobs/[a-z0-9/_.-]+\.png$"
+    )
+    sha256: Digest
+    observed_at: AwareDatetime
+
+
+class RatWaterStudy(Strict):
+    """The potassium salt paragraph has no count, dose, control details or effect size."""
+
+    pmid: Literal["20321635"]
+    pmcid: Literal["PMC537807"]
+    title: str
+    doi: None
+    year: Literal["1940"]
+    scope: Literal["scanned_pages"]
+    pages: list[ScanPage] = Field(min_length=4, max_length=4)
+    locator: Literal["p. 223, Potassium guaiacolsulphonate, N.F."]
+    model: Literal["animal"]
+    population: Literal["rat"]
+    route: Literal["injection"]
+    participants: None
+    count_basis: None
+    dose: None
+    comparator: None
+    effect_size: None
+    human_expectorant_effect: None
+    study_context: str
+    finding: str
+    observations: list[Observation] = Field(min_length=1, max_length=1)
+
+    @model_validator(mode="after")
+    def check_scope(self) -> Self:
+        observation = self.observations[0]
+        if (
+            [p.page for p in self.pages] != [220, 221, 222, 223]
+            or len({p.sha256 for p in self.pages}) != 4
+            or len({p.url for p in self.pages}) != 4
+            or observation.endpoint != "respiratory_tract_water_content"
+            or observation.result != "no_effect_observed"
+            or observation.p_value is not None
+        ):
+            raise ValueError("Incorrect scan pages or potassium salt endpoint")
+        return self
+
+
 class EndpointEvidence(Strict):
     """Keep the indication and trial population distinct from the marketed product."""
 
@@ -499,9 +547,10 @@ class EndpointEvidence(Strict):
         "acid_base_response",
         "particle_size_and_absorption",
         "phenotype_and_prediction",
+        "respiratory_water_proxy",
     ]
     searches: list[str] = Field(min_length=1)
-    studies: list[EndpointStudy] = Field(min_length=1)
+    studies: list[EndpointStudy | RatWaterStudy] = Field(min_length=1)
     clinical_target: None
     product_effect: Literal["not_established"]
     review: Literal["unreviewed"]

@@ -6,10 +6,10 @@ from hashlib import sha256
 from pathlib import Path
 
 AUDITS = Path(__file__).resolve().parents[1] / "docs/architecture/audits"
-LAST_VERSION = 87
+LAST_VERSION = 88
 HISTORY = f"tw-gap-history-r4-v3-{LAST_VERSION}.json"
 COMPRESSED = HISTORY + ".xz"
-HISTORY_SHA256 = "35c5cff7da20d5c376e80b9d0df0c931d34e0883240772d1870cfdcace662d9a"
+HISTORY_SHA256 = "faf435495a6e40e7e3335eea407afe5e51723e66b99e7451d620dfa4f58f04a4"
 MAX_BYTES = 2 * 1024 * 1024
 
 
@@ -228,6 +228,13 @@ def ledger_bytes(audits):
 
 
 def history_bytes(audits):
+    # The source distribution omits these files in favour of the pinned index.
+    # Never silently drop a newly staged report that has yet to be indexed.
+    unindexed = {
+        p.name for p in audits.glob("tw-profile-gaps-r4-v[0-9][0-9]*.json")
+    } - set(REPORTS)
+    if unindexed:
+        raise ValueError(f"Unindexed gap reports: {sorted(unindexed)}")
     archive = audits / COMPRESSED
     if archive.exists():
         if (audits / HISTORY).exists():

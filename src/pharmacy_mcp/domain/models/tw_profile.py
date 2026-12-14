@@ -735,6 +735,7 @@ class MechanismBatch(Strict):
         "tw-profile/85",
         "tw-profile/86",
         "tw-profile/87",
+        "tw-profile/88",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -837,6 +838,7 @@ class Profiles(Strict):
         "tw-profile/85",
         "tw-profile/86",
         "tw-profile/87",
+        "tw-profile/88",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -1028,6 +1030,7 @@ class Profiles(Strict):
                 ("tw-profile/84", "tw-profile/85"),
                 ("tw-profile/85", "tw-profile/86"),
                 ("tw-profile/86", "tw-profile/87"),
+                ("tw-profile/87", "tw-profile/88"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1205,7 +1208,23 @@ class Profiles(Strict):
             result.regimen_evidence = deepcopy(regimens)
         elif batch.regimen_evidence:
             raise ValueError("Unexpected regimen evidence")
-        if batch.version in {"tw-profile/85", "tw-profile/86", "tw-profile/87"}:
+        if batch.version == "tw-profile/88":
+            salt = "potassium guaiacolsulfonate"
+            groups = batch.endpoint_evidence
+            if (
+                batch.entries
+                or set(groups) != {salt}
+                or salt in self.endpoint_evidence
+                or salt not in self.identity_evidence
+                or salt not in self.regimen_evidence
+                or salt not in self.ingredients
+                or self.ingredients[salt].target is not None
+                or rows_digest([{salt: groups[salt].model_dump(mode="json")}])
+                != "a63e290adf8e34c1a45af6fea0320284c8e54fca6c66d1abb6d2da5a1ff65522"
+            ):
+                raise ValueError("Changed potassium salt experiment or scope")
+            result.endpoint_evidence = {**self.endpoint_evidence, **deepcopy(groups)}
+        elif batch.version in {"tw-profile/85", "tw-profile/86", "tw-profile/87"}:
             expected_studies = {
                 "tw-profile/87": "d47fd8047ef7ab857140432456ae042ca510cc699636bc04d2eacf1715ba51e3",
                 "tw-profile/85": "c8735ff0426750b322105578b345e938a2f63419c1df542422e44fcb19fc4c28",

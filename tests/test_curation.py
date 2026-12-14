@@ -76,7 +76,7 @@ def test_phase3_before_and_after_are_pinned():
 
 
 def test_current_binding_rejects_stale_profiles_or_hidden_open_questions():
-    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v87.json")
+    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v88.json")
     queue, _ = OPS["read"](AUDITS / "ddi-20261214-formulation-queue.json")
     bound = OPS["bind_current"](report, queue)
     assert bound["status"] == "bound_unreviewed"
@@ -196,6 +196,11 @@ def test_gap_history_preserves_frozen_rows_and_rejects_changed_indices(
     # The Git checkout can build the pinned index from individual reports alone.
     (tmp_path / history.HISTORY).unlink()
     assert history.history_bytes(tmp_path) == raw
+    future = tmp_path / f"tw-profile-gaps-r4-v{history.LAST_VERSION + 1}.json"
+    future.write_bytes(b"{}")
+    with pytest.raises(ValueError, match="Unindexed gap"):
+        history.history_bytes(tmp_path)
+    future.unlink()
     changed_report = tmp_path / history.REPORTS[-1]
     frozen = changed_report.read_bytes()
     changed_report.write_bytes(
@@ -244,7 +249,7 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     path = tmp_path / history.HISTORY
     path.write_bytes(history.history_bytes(AUDITS))
     latest = history.REPORTS[-1]
-    assert latest == "tw-profile-gaps-r4-v87.json"
+    assert latest == "tw-profile-gaps-r4-v88.json"
     restored, _ = OPS["read"](tmp_path / latest)
     by_permit = {row["permit"]: row for row in restored["gaps"]}
     assert "衛署藥製字第001343號" not in by_permit
@@ -1094,6 +1099,7 @@ def test_fixed_study_links_count_ingredients_without_double_counting_papers():
     for invalid, reason in [
         ([a, dict(linked, regimen_only_pmids=["111"]), material], "Non-attributable"),
         ([a, dict(linked, identity_only_pmids=["111"]), material], "Non-attributable"),
+        ([a, dict(linked, animal_only_pmids=["222"]), material], "Mismatched animal"),
         ([a, linked], "target groups"),
         ([a, linked, material, material], "Duplicate"),
         ([a, dict(b, permits=["2"]), material], "target permits"),
@@ -1212,6 +1218,15 @@ def test_probe_replay_rejects_wrong_compartment_and_model_promotion(tmp_path):
             item["regimen_evidence"]["studies"][0]["abstract_sha256"],
         )
     )
+    with pytest.raises(ValueError, match="independent"):
+        checks["check_material"](item, ref)
+    item["endpoint_evidence"] = book.endpoint_evidence[checks["MATERIAL"]].model_dump(
+        mode="json"
+    )
+    (scan,) = item["endpoint_evidence"]["studies"]
+    with pytest.raises(ValueError, match="page citation"):
+        checks["check_material"](item, ref)
+    ref.update((p["url"], p["sha256"]) for p in scan["pages"])
     checks["check_material"](item, ref)
     with pytest.raises(ValueError):
         checks["check_material"]({**item, "endpoint_evidence": {}}, ref)
@@ -1244,3 +1259,30 @@ def test_probe_replay_scopes_vitamins_to_pack_salt_and_declared_preparation():
     assert not replay["expected_names"](
         "衛署藥製字第050050號", {"8816000130"}, {}, scoped
     )
+
+
+def test_scanned_article_verifier_rejects_wrong_index_page_and_png(tmp_path):
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    verify = runpy.run_path(str(ROOT / "scripts/tw_profile_verify.py"))["verify_scan"]
+    book, _ = load_profiles()
+    (study,) = book.endpoint_evidence["potassium guaiacolsulfonate"].studies
+    hit = {"retrieval": {"tier": "exact"}, "pmc": study.pmcid, "abstract_snippet": None}
+    article = {"pmc_id": study.pmcid, "abstract": "", "pages": "220-3"}
+    html = tmp_path / "PMC537807.html"
+    header = (
+        f'<meta name="citation_pmid" content="{study.pmid}">'
+        f'<link rel="canonical" href="https://pmc.ncbi.nlm.nih.gov/articles/{study.pmcid}/">'
+        f'<meta name="citation_title" content="{study.title.rstrip(".")}">'
+    )
+    links = [f'<img class="graphic" src="{p.url}" alt="{p.page}">' for p in study.pages]
+    html.write_text(header.replace(study.pmid, "6491940"))
+    with pytest.raises(ValueError, match="article"):
+        verify(tmp_path, study, hit, article)
+    html.write_text(header + "".join(reversed(links)))
+    with pytest.raises(ValueError, match="page order"):
+        verify(tmp_path, study, hit, article)
+    html.write_text(header + "".join(links))
+    (tmp_path / "PMC537807-220.png").write_bytes(b"<html>not a scan</html>")
+    with pytest.raises(ValueError, match="fingerprint"):
+        verify(tmp_path, study, hit, article)

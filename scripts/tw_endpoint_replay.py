@@ -53,6 +53,14 @@ def scoped_names(book, evidence):
     return scoped
 
 
+def study_sources(study):
+    if study.get("scope") == "scanned_pages":
+        return {(p["url"], p["sha256"]) for p in study["pages"]}
+    return {
+        (f"https://pubmed.ncbi.nlm.nih.gov/{study['pmid']}/", study["abstract_sha256"])
+    }
+
+
 def check_product(product, mapping, expected, evidence, refs, warnings):
     if product["mapping"] != mapping:
         raise ValueError("Unexpected mapping")
@@ -72,11 +80,7 @@ def check_product(product, mapping, expected, evidence, refs, warnings):
             or mechanism["target"] is not None
             or group["product_effect"] != "not_established"
             or not any(group["limitation"] in w for w in warnings)
-            or any(
-                (f"https://pubmed.ncbi.nlm.nih.gov/{s['pmid']}/", s["abstract_sha256"])
-                not in refs
-                for s in group["studies"]
-            )
+            or any(not study_sources(s) <= refs for s in group["studies"])
         ):
             raise ValueError("Changed endpoint, source or scope")
 

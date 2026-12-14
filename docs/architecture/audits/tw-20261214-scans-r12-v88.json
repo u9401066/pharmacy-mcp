@@ -1,0 +1,156 @@
+{
+  "engine": "PubMed Search MCP 0.12.0",
+  "source": "pubmed",
+  "scope": "retrieval_and_manual_page_review",
+  "searches": [
+    {
+      "sha256": "093013acf5559def166fd60ab10c3a2ebc2599f22d824a40941faed1de3ac359",
+      "observed_at": "2026-12-14T21:59:18.520730+00:00",
+      "query": "(\"thiocol\"[tiab] OR \"thiocole\"[tiab] OR \"sulfogaiacol\"[tiab] OR \"sulphogaiacol\"[tiab] OR \"sulfoguaiacolate\"[tiab] OR \"sulphoguaiacolate\"[tiab] OR \"guaiacolsulphonic\"[tiab] OR \"guaiacolsulfonic\"[tiab] OR \"sulfoguaiacolum\"[tiab])",
+      "limit": 40,
+      "returned": 10,
+      "original_pmids": [
+        "13542175",
+        "28800836",
+        "5882896",
+        "21408354",
+        "758448",
+        "5275054",
+        "16828870",
+        "15648308",
+        "674942",
+        "14899239"
+      ],
+      "other_results_excluded": 0
+    },
+    {
+      "sha256": "94d048fe974e35612e0822bb49688d8a3065f41efb1ee542e9943ed977736da1",
+      "observed_at": "2026-12-14T21:59:22.920124+00:00",
+      "query": "(guaiacol*[tiab] OR sulfoguaiacol*[tiab] OR sulphoguaiacol*[tiab] OR thiocol[tiab]) AND (expectorant*[tiab] OR expectoration[tiab] OR sputum[tiab] OR mucociliary[tiab] OR bronchial secretion*[tiab])",
+      "limit": 40,
+      "returned": 40,
+      "original_pmids": [
+        "24003241",
+        "21180082",
+        "33668607",
+        "4567445",
+        "4618378",
+        "6137400",
+        "14084008",
+        "22128432",
+        "3572846",
+        "19407945",
+        "39011322",
+        "20322688",
+        "15446204",
+        "20321635",
+        "2092574",
+        "7017485",
+        "7469789",
+        "30364978",
+        "6038746",
+        "18803215",
+        "7452972",
+        "18008",
+        "14137965",
+        "14215932",
+        "14281927",
+        "13542175"
+      ],
+      "other_results_excluded": 14
+    }
+  ],
+  "accepted": {
+    "pmid": "20321635",
+    "pmcid": "PMC537807",
+    "article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC537807/",
+    "metadata": {
+      "sha256": "b76f1b3809c02f1caebab47853678e566f9fd3fe1e7e83aeef3279ce2d92104f",
+      "observed_at": "2026-12-14T22:03:02.402503+00:00"
+    },
+    "page_index": {
+      "sha256": "9ef618114b17b8455c0be4af4dffbbaf7df259de63df4b86bfc46a6e0ed65f31",
+      "observed_at": "2026-12-14T22:01:45.048727+00:00"
+    },
+    "locator": "p. 223, Potassium guaiacolsulphonate, N.F.",
+    "pages": [
+      {
+        "page": 220,
+        "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7ff1/537807/e1e3238719d7/canmedaj00215-0012.png",
+        "sha256": "9125c6772812e1a2d81a7554ec7ea5b8ce89ba48468261995db166224be04401",
+        "observed_at": "2026-12-14T22:01:54.396864Z"
+      },
+      {
+        "page": 221,
+        "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7ff1/537807/53551ea23674/canmedaj00215-0013.png",
+        "sha256": "e8007d74ba130e081cd9b65850a831a99a946f960d6502fe7cba6df7c6ed02cf",
+        "observed_at": "2026-12-14T22:01:56.140885Z"
+      },
+      {
+        "page": 222,
+        "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7ff1/537807/313d3efe0ff3/canmedaj00215-0014.png",
+        "sha256": "5a328c97e5059c4e3feba1617900da6b8088e6e3b18d624955b91d8ec3289544",
+        "observed_at": "2026-12-14T22:01:57.916922Z"
+      },
+      {
+        "page": 223,
+        "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7ff1/537807/58a49019f3f1/canmedaj00215-0015.png",
+        "sha256": "5ae329996d8db6bef91c764bae20a7336ac20c35175e8025600a758dfc5b0427",
+        "observed_at": "2026-12-14T22:01:59.596963Z"
+      }
+    ],
+    "source_note": "PubMed 無摘要，全文工具回報 partial。另以已定位的 PMC 原頁核對四張圖像，結果見第 223 頁。第 221 頁其他實驗的樣本數不適用。"
+  },
+  "excluded": [
+    {
+      "pmid": "21408354",
+      "pmcid": "PMC2262526",
+      "scope": "case_series",
+      "pages": {
+        "185": {
+          "sha256": "a547f588b41ae3f960ebf4f254f9c79b3d107e40850e42746918e2dbb2e10d3e",
+          "observed_at": "2026-12-14T22:00:47.963128+00:00"
+        },
+        "186": {
+          "sha256": "362a17e90eca2d2ee610031cbd2cf8a3155faf71a34588067dd795e4ab7b72bd",
+          "observed_at": "2026-12-14T22:01:10.755705+00:00"
+        },
+        "193": {
+          "sha256": "1b2aed8ecf6b5f330a6f5105c26fbae6f8ef0fbfa074885ba84741613d1a4c8e",
+          "observed_at": "2026-12-14T22:01:13.587787+00:00"
+        }
+      },
+      "reason": "Thiocol 名稱對應鉀鹽。肺炎病例另有同時治療，無從歸因，未列入排痰實驗。"
+    },
+    {
+      "pmid": "20322688",
+      "pmcid": "PMC1827660",
+      "scope": "other_substances",
+      "pages": {
+        "126": {
+          "sha256": "e7492fc17459a6afe542e3dd00283b59146a73ef626e7604ece882242df1d0ad",
+          "observed_at": "2026-12-14T22:01:31.900360+00:00"
+        },
+        "127": {
+          "sha256": "8137c7128196d485dee21d6d95f206f7df1ebb9016a2261da0c9474bc88ff6a7",
+          "observed_at": "2026-12-14T22:01:33.780416+00:00"
+        }
+      },
+      "reason": "第 126 頁背景提到 Thiocol。第 127 頁總結的實驗物質未列該鉀鹽，不借用其他 guaiacol 衍生物的結果。"
+    },
+    {
+      "pmid": "21180082",
+      "scope": "regimen_only",
+      "reason": "206 人，使用複方與 ribavirin，兩組另有不同介入。與 PMID 19407945 的受試者是否重疊未定，不能計為獨立的單方試驗。"
+    },
+    {
+      "pmid": "13542175",
+      "scope": "metadata_only",
+      "reason": "1958 年文獻有物質名稱，索引無摘要，無法確認研究終點。"
+    }
+  ],
+  "followup": [
+    "回查第 223 頁參考文獻 7、8 原文。",
+    "另找明確使用該鉀鹽、其餘治療一致且測量排痰的人體比較研究。"
+  ]
+}

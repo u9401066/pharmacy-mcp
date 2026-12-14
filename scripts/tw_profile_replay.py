@@ -5,6 +5,8 @@ import asyncio
 import json
 from pathlib import Path
 
+from tw_endpoint_replay import study_sources
+
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.tw_formulation import (
@@ -501,11 +503,7 @@ async def replay():
                         and item["contrast"]["status"] != "unresolved"
                     )
                     or any(
-                        (
-                            f"https://pubmed.ncbi.nlm.nih.gov/{study['pmid']}/",
-                            study["abstract_sha256"],
-                        )
-                        not in refs
+                        not study_sources(study) <= refs
                         for study in endpoint["studies"]
                     )
                 ):
@@ -2064,8 +2062,19 @@ async def replay():
         "endpoint_evidence": {
             "permits": {name: sorted(ids) for name, ids in endpoint_permits.items()},
             "abstracts": {
-                name: {s.pmid: s.abstract_sha256 for s in group.studies}
+                name: {
+                    s.pmid: s.abstract_sha256
+                    for s in group.studies
+                    if s.scope == "abstract"
+                }
                 for name, group in book.endpoint_evidence.items()
+                if any(s.scope == "abstract" for s in group.studies)
+            },
+            "scanned_pages": {
+                s.pmid: {str(p.page): p.sha256 for p in s.pages}
+                for group in book.endpoint_evidence.values()
+                for s in group.studies
+                if s.scope == "scanned_pages"
             },
             "comparisons": await compare_cough_endpoints(harness),
         },

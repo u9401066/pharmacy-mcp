@@ -75,7 +75,7 @@ def check_material(item, refs):
     (paper,) = identity["studies"]
     if (
         item["target"] is not None
-        or "endpoint_evidence" in item
+        or identity["source_type"] != "reference_material"
         or identity["product_effect"] != "not_established"
         or identity["clinical_target"] is not None
         or paper["pmid"] != "6491940"
@@ -85,6 +85,31 @@ def check_material(item, refs):
         raise ValueError(
             "Material analysis cannot establish a pharmacological endpoint"
         )
+
+    endpoint = item.get("endpoint_evidence", {})
+    scans = endpoint.get("studies", [])
+    if len(scans) != 1 or endpoint.get("source_type") != "respiratory_water_proxy":
+        raise ValueError("Missing independent potassium experiment")
+    (study,) = scans
+    if (
+        study["pmid"] != "20321635"
+        or study["model"] != "animal"
+        or study["route"] != "injection"
+        or study["observations"][0]["result"] != "no_effect_observed"
+        or study["observations"][0]["endpoint"] != "respiratory_tract_water_content"
+        or any(
+            study[k] is not None
+            for k in (
+                "participants",
+                "comparator",
+                "effect_size",
+                "human_expectorant_effect",
+            )
+        )
+        or [p["page"] for p in study["pages"]] != [220, 221, 222, 223]
+        or any((p["url"], p["sha256"]) not in refs for p in study["pages"])
+    ):
+        raise ValueError("Changed potassium endpoint or page citation")
 
 
 def check_series(page, refs, capture=None):
@@ -208,7 +233,7 @@ async def replay(args):
     if (
         PMID not in ingredient["study_pmids"]
         or material["identity_only_pmids"] != ["6491940"]
-        or material["study_pmids"]
+        or material["study_pmids"] != ["20321635"]
         or material["regimen_only_pmids"] != ["19407945"]
         or len(set(material["permits"])) != 67
         or len(set(ingredient["permits"])) != 39
@@ -362,6 +387,7 @@ async def replay(args):
         ],
         "product_queries": len(tasks),
         "regimen_only_pmids": material["regimen_only_pmids"],
+        "rat_water_pmids": material["study_pmids"],
         "groups": {
             g["name"]: {
                 "permits": len(g["permits"]),

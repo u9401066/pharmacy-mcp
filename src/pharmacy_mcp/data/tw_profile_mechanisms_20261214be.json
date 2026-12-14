@@ -1,0 +1,76 @@
+{
+  "version": "tw-profile/88",
+  "base_sha256": "35d3afbb709199f89e6d99e4ccabe1a8312fabbe759be33d42b0f75e7b1e580b",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "endpoint_evidence": {
+    "potassium guaiacolsulfonate": {
+      "source_type": "respiratory_water_proxy",
+      "searches": [
+        "(guaiacol*[tiab] OR sulfoguaiacol*[tiab] OR sulphoguaiacol*[tiab] OR thiocol[tiab]) AND (expectorant*[tiab] OR expectoration[tiab] OR sputum[tiab] OR mucociliary[tiab] OR bronchial secretion*[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "20321635",
+          "pmcid": "PMC537807",
+          "title": "ON THE EXPECTORANT ACTION OF RESYL AND OTHER GUAIACOLS.",
+          "doi": null,
+          "year": "1940",
+          "scope": "scanned_pages",
+          "pages": [
+            {
+              "page": 220,
+              "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7ff1/537807/e1e3238719d7/canmedaj00215-0012.png",
+              "sha256": "9125c6772812e1a2d81a7554ec7ea5b8ce89ba48468261995db166224be04401",
+              "observed_at": "2026-12-14T22:01:54.396864Z"
+            },
+            {
+              "page": 221,
+              "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7ff1/537807/53551ea23674/canmedaj00215-0013.png",
+              "sha256": "e8007d74ba130e081cd9b65850a831a99a946f960d6502fe7cba6df7c6ed02cf",
+              "observed_at": "2026-12-14T22:01:56.140885Z"
+            },
+            {
+              "page": 222,
+              "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7ff1/537807/313d3efe0ff3/canmedaj00215-0014.png",
+              "sha256": "5a328c97e5059c4e3feba1617900da6b8088e6e3b18d624955b91d8ec3289544",
+              "observed_at": "2026-12-14T22:01:57.916922Z"
+            },
+            {
+              "page": 223,
+              "url": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/7ff1/537807/58a49019f3f1/canmedaj00215-0015.png",
+              "sha256": "5ae329996d8db6bef91c764bae20a7336ac20c35175e8025600a758dfc5b0427",
+              "observed_at": "2026-12-14T22:01:59.596963Z"
+            }
+          ],
+          "locator": "p. 223, Potassium guaiacolsulphonate, N.F.",
+          "model": "animal",
+          "population": "rat",
+          "route": "injection",
+          "participants": null,
+          "count_basis": null,
+          "dose": null,
+          "comparator": null,
+          "effect_size": null,
+          "human_expectorant_effect": null,
+          "study_context": "第 220 至 221 頁說明以呼吸道組織含水量作為間接指標。第 223 頁另述鉀鹽注射實驗，未列該組樣本數、劑量、注射部位、對照細節或觀察時窗。",
+          "finding": "作者報告大鼠注射 potassium guaiacolsulphonate 後，未能觀察到呼吸道含水量改變。未提供鉀鹽組效應量或統計檢定。",
+          "observations": [
+            {
+              "endpoint": "respiratory_tract_water_content",
+              "comparison": "鉀鹽段落未列對照細節",
+              "stratum": null,
+              "result": "no_effect_observed",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "大鼠注射的組織含水量不能代表人體口服排痰效果。第 221 頁 141 隻大鼠及 72 隻對照屬於其他化合物，Resyl 人體觀察亦不屬於此鉀鹽。無法推論臨床無效、等效或台灣產品作用。",
+      "next_step": "追查同一鉀鹽口服人體單方或其他治療相同的對照，分別核對痰量、黏液清除、症狀及樣本數。"
+    }
+  }
+}

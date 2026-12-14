@@ -112,6 +112,8 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 
 ## Interaction graph
 
+For 衛署藥製字第011061號, read each ingredient separately. A study with scope `scanned_pages` cites individual page URLs and hashes in pages, without an abstract. For potassium guaiacolsulfonate cite PMID 20321635 p. 223 for rat respiratory tissue water after injection. The sample sizes on p. 221 belong to other compounds. Keep the human oral effect unknown.
+
 Match each formulation_arms entry to the registered form and its own comparator. For 046732 the threefold total AUC comes from the separate non-micronized experiment. Leave the micronized ratio unknown. For 011061 keep regimen_evidence separate from endpoint_evidence. Several treatments changed together, so the isolated effect remains unknown.
 
 ```jsonl

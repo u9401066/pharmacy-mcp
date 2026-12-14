@@ -2,6 +2,8 @@
 
 ## Formulation arms
 
+本節第 87 版重播請用 `598606a`。目前版本請依[第 88 版指令](../curation.md#scanned-endpoints)核對相同的交互作用配對及新增的動物研究。
+
 ```jsonl
 {"query":"衛署藥製字第046732號","sources":["tw-profile"],"context":{"interactor":"magnesium hydroxide"}}
 {"query":"內衛藥製字第008544號","sources":["tw-profile"],"context":{"interactor":"probenecid"}}

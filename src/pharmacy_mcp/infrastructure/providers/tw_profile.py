@@ -98,8 +98,9 @@ _MECHANISMS = (
     "20261214bb",
     "20261214bc",
     "20261214bd",
+    "20261214be",
 )
-_MECHANISM_ROOT = "5648f8bc3c8823375f92fed76b73914ef197691d67f9d6fe0abd0f56b136db5c"
+_MECHANISM_ROOT = "4ddeab899f0036c8562f52d38e384688754d37e77138ca05da02514b3419dc4f"
 
 
 def _pinned_mechanisms() -> dict[str, bytes]:
@@ -1019,6 +1020,14 @@ class TaiwanProfileProvider:
                         continue
                     warnings.append(evidence["limitation"])
                     for study in evidence["studies"]:
+                        if study.get("scope") == "scanned_pages":
+                            for page in study["pages"]:
+                                cite(
+                                    f"{study['pmcid']} · p. {page['page']}",
+                                    page["url"],
+                                    page["sha256"],
+                                )
+                            continue
                         cite(
                             study["title"],
                             f"https://pubmed.ncbi.nlm.nih.gov/{study['pmid']}/",

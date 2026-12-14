@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/87"
+    assert data["schema"] == "tw-profile/88"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -8875,7 +8875,13 @@ async def test_probe_measurements_are_not_warfarin_exposure_or_chemical_identity
     assert not no_direct["ddi"][0]["result"]["claims"]
     identity = (await read(h, "P"))["products"][0]["mechanisms"][raw]
     assert identity["identity_evidence"]["studies"][0]["pmid"] == "6491940"
-    assert identity["target"] is None and "endpoint_evidence" not in identity
+    assert identity["target"] is None
+    (rat,) = identity["endpoint_evidence"]["studies"]
+    assert rat["pmid"] == "20321635" and rat["model"] == "animal"
+    assert "abstract_sha256" not in rat and rat["participants"] is None
+    assert rat["human_expectorant_effect"] is None
+    assert rat["observations"][0]["result"] == "no_effect_observed"
+    assert [p["page"] for p in rat["pages"]] == [220, 221, 222, 223]
     (trial,) = identity["regimen_evidence"]["studies"]
     assert (
         trial["exposed"] == 98
@@ -9061,3 +9067,34 @@ async def test_predicted_exposure_is_not_a_measured_interaction(tmp_path, monkey
     assert not result["ddi"][0]["result"]["claims"]
     stopped = await read(h, "U", interactor="quinidine")
     assert not stopped["ddi"] and not stopped["products"][0]["mechanisms"]
+
+
+def test_scanned_potassium_paragraph_rejects_other_arms_and_missing_pages():
+    from pharmacy_mcp.domain.models.tw_experimental import RatWaterStudy
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    salt = "potassium guaiacolsulfonate"
+    before, digest = load_profiles("20261214bd")
+    assert salt not in before.endpoint_evidence
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214be.json")
+    )
+    (study,) = batch.endpoint_evidence[salt].studies
+    for override in (
+        {"participants": 141},
+        {"participants": 72},
+        {"model": "human"},
+        {"effect_size": 0},
+        {"human_expectorant_effect": "ineffective"},
+        {"pages": study.pages[:-1]},
+        {"pages": list(reversed(study.pages))},
+        {"pages": [study.pages[0], *study.pages[1:3], study.pages[0]]},
+        {"observations": [dict(study.observations[0].model_dump(), p_value=0.9)]},
+        {"observations": [dict(study.observations[0].model_dump(), result="increase")]},
+    ):
+        with pytest.raises(ValueError):
+            RatWaterStudy.model_validate({**study.model_dump(), **override})
+    study.pages[-1].sha256 = "0" * 64
+    with pytest.raises(ValueError, match="potassium salt"):
+        before.extend(batch, digest)
