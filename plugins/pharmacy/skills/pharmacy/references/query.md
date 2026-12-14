@@ -88,6 +88,8 @@ Read roles with their entity and footnotes. Paths describe hypotheses only.
 Never convert mechanism_only to an observed effect or unknown to safety.
 Use next_cursor until null with the same query and context.
 
+Follow extract_input.parent_code to the extract. Never add input_g to the product or assign a molecule or DDI to a botanical input. Keep per_sachet_mg and three_sachets_mg independent. Honor conversion_stop and stop the whole permit on missing_sachet_panel.
+
 In mixture_check, keep salt mass and its declared equivalent on one row. Never add them. Preserve extract ratios without inferring constituent exposure. Stop the whole permit on unit_conflict or herb_spelling.
 
 Keep botanical_check.unit_mg and daily_mg separate. Stop conversion on nonadditive_columns. Compare material names only. A powder with ddi_status not_assessed cannot inherit a constituent’s study or imply safety. Preserve site_role_stop when describing manufacturing records.

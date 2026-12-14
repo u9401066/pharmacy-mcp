@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/52"
+    assert data["schema"] == "tw-profile/53"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -2566,7 +2566,7 @@ def test_mixtures_require_same_dimension_spelling_and_extract_ratio():
     from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
     before, digest = load_profiles("20261214t")
-    book, _ = load_profiles()
+    book, _ = load_profiles("20261214u")
     batch = MechanismBatch.model_validate_json(
         read_batch("tw_profile_mechanisms_20261214u.json")
     )
@@ -2767,3 +2767,194 @@ def test_mixtures_require_same_dimension_spelling_and_extract_ratio():
     batch.mixtures[CHINTENG].herbs["1212003611"].ratio = "5:1"
     with pytest.raises(ValueError, match="mixture evidence"):
         before.extend(batch, digest)
+
+
+def test_extract_inputs_do_not_add_to_sachet_or_authorize_a_daily_conversion():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_mixture import KAZERYU, NETSURYU
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch, compare_profiles
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    before, digest = load_profiles("20261214u")
+    book, _ = load_profiles()
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214v.json")
+    )
+    assert before.extend(batch, digest) == book
+    exports = next(
+        e for e in book.product_checks.exports if e["37"].startswith("5bf6ae1b")
+    )
+    cases = {
+        "衛署藥輸字第025057號": (
+            {
+                36: {
+                    "中文品名": "熱龍漢方綜合感冒顆粒",
+                    "劑型": "顆粒劑",
+                    "有效日期": "2029/07/23",
+                    "異動日期": "2025/02/10",
+                    "舊證字號": "",
+                    "英文品名": "NETSURYU GRANULE",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+                37: {
+                    "中文品名": "熱龍漢方綜合感冒顆粒",
+                    "劑型": "顆粒劑",
+                    "英文品名": "NETSURYU GRANULE",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            [
+                ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)", "100.000000", "MG"),
+                ("2808600900", "ETHENZAMIDE (ETHOXYBENZAMIDE)", "166.670000", "MG"),
+                ("0400000810", "CHLORPHENIRAMINE MALEATE", "2.330000", "MG"),
+                ("4800002400", "NOSCAPINE", "10.000000", "MG"),
+                ("2820000450", "CAFFEINE ANHYDROUS", "33.330000", "MG"),
+                ("9200033901", "KAKKONTOO EXTRACT", "500.000000", "MG"),
+                ("9200032110", "PUERARIA ROOT", "0.800000", "GM"),
+                ("5610000109", "CINNAMON BARK", "0.300000", "GM"),
+                ("5610000400", "GINGER", "0.100000", "GM"),
+                ("1212003620", "EPHEDRAE HERBA", "0.400000", "GM"),
+                ("9200004400", "GLYCYRRHIZA (LIQUORICE)", "0.200000", "GM"),
+                ("8412001502", "PEONY ROOT", "0.300000", "GM"),
+                ("9200024810", "JUJUBE", "0.400000", "GM"),
+            ],
+            "EACH SACHET CONTAINS：",
+        ),
+        "衛署藥輸字第025415號": (
+            {
+                36: {
+                    "中文品名": "風龍綜合感冒顆粒",
+                    "劑型": "顆粒劑",
+                    "有效日期": "2031/05/12",
+                    "異動日期": "2026/09/21",
+                    "舊證字號": "",
+                    "英文品名": "Kazeryu DX Granule",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+                37: {
+                    "中文品名": "風龍綜合感冒顆粒",
+                    "劑型": "顆粒劑",
+                    "英文品名": "Kazeryu DX Granule",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            [
+                ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)", "100.000000", "MG"),
+                ("2808600900", "ETHENZAMIDE (ETHOXYBENZAMIDE)", "150.000000", "MG"),
+                ("0400000810", "CHLORPHENIRAMINE MALEATE", "2.330000", "MG"),
+                ("4800003320", "TIPEPIDINE HIBENZATE", "20.000000", "MG"),
+                ("2820000450", "CAFFEINE ANHYDROUS", "33.330000", "MG"),
+                ("9200033901", "KAKKONTOO EXTRACT", "500.000000", "MG"),
+                ("9200032110", "PUERARIA ROOT", "0.800000", "GM"),
+                ("1212003620", "EPHEDRAE HERBA", "0.400000", "GM"),
+                ("9200024810", "JUJUBE", "0.400000", "GM"),
+                ("5610000109", "CINNAMON BARK", "0.300000", "GM"),
+                ("8412001502", "PEONY ROOT", "0.300000", "GM"),
+                ("9200004400", "GLYCYRRHIZA (LIQUORICE)", "0.200000", "GM"),
+                ("5610000400", "GINGER", "0.100000", "GM"),
+            ],
+            "each sachet contains:",
+        ),
+    }
+    products = {}
+    for p, (anchors, items, mark) in cases.items():
+        check = book.mixtures[p]
+        edges = [{"source": n, "attributes": a} for n, a in anchors.items()]
+        edges.append(
+            {
+                "source": 39,
+                "attributes": {
+                    "insert_urls": [check.documents[0].url],
+                    "box_urls": [d.url for d in check.documents[1:]],
+                },
+            }
+        )
+        for i, (code, name, qty, unit) in enumerate(items):
+            edges.append(
+                {
+                    "source": 43,
+                    "row": i,
+                    "attributes": {
+                        "成分代碼": code,
+                        "成分名稱": name,
+                        "含量": qty,
+                        "含量單位": unit,
+                        "含量描述": "",
+                        "處方標示": mark if unit == "MG" else "",
+                    },
+                }
+            )
+        record = {
+            "permit": p,
+            "edges": edges,
+            "formula_exports": exports,
+            "facts": [
+                {
+                    "origin": "label",
+                    "kind": "indication",
+                    "url": check.documents[0].url,
+                    "document_sha256": check.prior_sha256,
+                }
+            ],
+            "edges_truncated": False,
+            "facts_truncated": False,
+        }
+        assert before.resolve(record)["mapping"] == "incomplete"
+        products[p] = book.resolve(record)
+        for attr, value in [
+            ("含量", "800.000000"),
+            ("含量單位", "MG"),
+            ("處方標示", mark),
+            ("成分代碼", "9200033901"),
+        ]:
+            changed = deepcopy(record)
+            changed["edges"][9]["attributes"][attr] = value
+            result = book.resolve(changed)
+            assert result["formulation_stop"] == "mixture_version"
+            assert not result["interaction_queries"] and not result["mechanisms"]
+        record["facts"][0]["document_sha256"] = "0" * 64
+        assert book.resolve(record)["formulation_stop"] == "mixture_version"
+    product = products[NETSURYU]
+    assert product["mapping"] == "mapped"
+    panel = product["mixture_check"]
+    assert panel["per_sachet_mg"]["2808600900"] == "166.67"
+    assert panel["three_sachets_mg"]["2808600900"] == "500"
+    assert panel["conversion_stop"] == "nonadditive_columns"
+    materials = product["materials"]
+    assert materials["kakkontoo extract"]["declared_mg"] == "500"
+    children = [m for m in materials.values() if m["scope"] == "extract_input"]
+    assert len(children) == 7 and materials["pueraria root"]["input_g"] == "0.8"
+    assert all(
+        m["parent_code"] == "9200033901"
+        and not m["add_to_product_mass"]
+        and m["ddi_status"] == "not_assessed"
+        and m["pure_ingredient_mg"] is None
+        for m in children
+    )
+    assert sorted(q["query"] for q in product["interaction_queries"]) == [
+        "acetaminophen",
+        "caffeine",
+        "chlorpheniramine",
+        "ethenzamide",
+        "noscapine",
+    ]
+    held = products[KAZERYU]
+    assert held["formulation_stop"] == "missing_sachet_panel"
+    assert held["mixture_check"]["per_sachet_mg"] is None
+    assert not held["mechanisms"] and not held["interaction_queries"]
+    assert compare_profiles(product, held) == {"status": "insufficient_mapping"}
+    for permit, key, value in [
+        (KAZERYU, "stop", None),
+        (NETSURYU, "nonadditive_codes", []),
+    ]:
+        altered = batch.model_copy(deep=True)
+        setattr(altered.mixtures[permit], key, value)
+        with pytest.raises(ValueError, match="mixture evidence"):
+            before.extend(altered, digest)

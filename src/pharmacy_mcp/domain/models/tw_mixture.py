@@ -24,16 +24,62 @@ class Herb(Strict):
     ratio: Literal["5:1", "3.75:1"] | None
 
 
-class Mixture(Strict):
+class MixtureSource(Strict):
     jurisdiction: Literal["TW"]
     effective_on: None
     review: Literal["unreviewed"]
     title: str
     form: str
-    basis: Literal["per_gram", "per_ml"]
     rows_sha256: Digest
     lifecycle_by_export: dict[Digest, Digest] = Field(min_length=2, max_length=2)
     documents: list[CheckedPanel]
+
+    def matches_source(
+        self,
+        record: dict[str, Any],
+        components: list[dict[str, Any]],
+        codes: set[str],
+        versions: set[tuple[str, str]],
+    ) -> bool:
+        edges = record["edges"]
+        rows = [c["raw"] for c in components]
+        anchors = [
+            {"source": e["source"], "attributes": e["attributes"]}
+            for e in edges
+            if e["source"] in (36, 37)
+        ]
+        inserts = [d.url for d in self.documents if d.role == "insert"]
+        boxes = [d.url for d in self.documents if d.role != "insert"]
+        return not (
+            record["edges_truncated"]
+            or record["facts_truncated"]
+            or len(rows) != len(codes)
+            or {r["成分代碼"] for r in rows} != codes
+            or len({c["row"] for c in components}) != len(rows)
+            or rows_digest(rows) != self.rows_sha256
+            or rows_digest(anchors)
+            != self.lifecycle_by_export.get(record["formula_exports"]["37"])
+            or any(
+                e["attributes"].get("中文品名") != self.title
+                or e["attributes"].get("劑型") != self.form
+                for e in anchors
+            )
+            or [
+                (e["attributes"].get("insert_urls"), e["attributes"].get("box_urls"))
+                for e in edges
+                if e["source"] == 39
+            ]
+            != [(inserts, boxes)]
+            or any(
+                f.get("origin") == "label"
+                and (f.get("url"), f.get("document_sha256")) not in versions
+                for f in record["facts"]
+            )
+        )
+
+
+class Mixture(MixtureSource):
+    basis: Literal["per_gram", "per_ml"]
     label_mg: dict[Code, Amount]
     herbs: dict[Code, Herb]
     declared_noscapine_mg: Amount | None
@@ -96,47 +142,14 @@ class Mixture(Strict):
         )
 
     def matches(self, record: dict[str, Any], components: list[dict[str, Any]]) -> bool:
-        edges = record["edges"]
-        rows = [c["raw"] for c in components]
-        anchors = [
-            {"source": e["source"], "attributes": e["attributes"]}
-            for e in edges
-            if e["source"] in (36, 37)
-        ]
-        inserts = [d.url for d in self.documents if d.role == "insert"]
-        boxes = [d.url for d in self.documents if d.role != "insert"]
-        if (
-            record["edges_truncated"]
-            or record["facts_truncated"]
-            or len(rows) != len(self.label_mg)
-            or {r["成分代碼"] for r in rows} != self.label_mg.keys()
-            or len({c["row"] for c in components}) != len(rows)
-            or rows_digest(rows) != self.rows_sha256
-            or rows_digest(anchors)
-            != self.lifecycle_by_export.get(record["formula_exports"]["37"])
-            or any(
-                e["attributes"].get("中文品名") != self.title
-                or e["attributes"].get("劑型") != self.form
-                for e in anchors
-            )
-            or [
-                (e["attributes"].get("insert_urls"), e["attributes"].get("box_urls"))
-                for e in edges
-                if e["source"] == 39
-            ]
-            != [(inserts, boxes)]
-            or any(
-                f.get("origin") == "label"
-                and (f.get("url"), f.get("document_sha256"))
-                not in {
-                    (d.url, d.document_sha256)
-                    for d in self.documents
-                    if d.role == "insert"
-                }
-                for f in record["facts"]
-            )
+        if not self.matches_source(
+            record,
+            components,
+            set(self.label_mg),
+            {(d.url, d.document_sha256) for d in self.documents if d.role == "insert"},
         ):
             return False
+        rows = [c["raw"] for c in components]
         mark = {
             CHINTENG: "Each gm contains:",
             ANTICOL: "EACH ML CONTAINS:",
@@ -185,4 +198,159 @@ class Mixture(Strict):
                 "ddi_status": "not_assessed",
             }
             for code, item in self.herbs.items()
+        }
+
+
+NETSURYU = "衛署藥輸字第025057號"
+KAZERYU = "衛署藥輸字第025415號"
+
+
+class ExtractInput(Strict):
+    name: str
+    local_name: str
+    per_sachet_g: Amount | None
+    three_sachets_g: Amount
+
+
+class NestedExtract(MixtureSource):
+    """One declared extract with raw material inputs, never seven extra doses."""
+
+    basis: Literal["per_sachet", "three_sachets"]
+    sachet_g: Literal["1.1"]
+    prior_sha256: Digest
+    prior_at: AwareDatetime
+    recheck_sha256: Digest
+    section_sha256: Digest
+    visible_sha256: Digest
+    parent_code: Literal["9200033901"]
+    registered_name: Literal["KAKKONTOO EXTRACT"]
+    label_name: Literal["Kakkonto Extract"]
+    inputs: dict[Code, ExtractInput] = Field(min_length=7, max_length=7)
+    per_sachet_mg: dict[Code, Amount] | None
+    three_sachets_mg: dict[Code, Amount] = Field(min_length=6, max_length=6)
+    nonadditive_codes: list[Code]
+    stop: Literal["missing_sachet_panel"] | None
+    finding: str
+    next_step: str
+
+    def bound(self, permit: str) -> bool:
+        both = permit == NETSURYU
+        roles = (
+            ["active_list", "appearance", "active_list"]
+            if both
+            else ["active_list"] * 4
+        )
+        if (
+            permit not in {NETSURYU, KAZERYU}
+            or self.form != "顆粒劑"
+            or [d.role for d in self.documents] != ["insert", *roles]
+            or self.documents[0].url != "https://mcp.fda.gov.tw/exportpdf/" + permit
+            or len({d.url for d in self.documents}) != len(self.documents)
+            or len({d.document_sha256 for d in self.documents}) != len(self.documents)
+            or self.prior_at >= self.documents[0].observed_at
+            or any(d.rechecked_at <= d.observed_at for d in self.documents)
+            or self.inputs.keys() & self.three_sachets_mg.keys()
+            or len({x.name.lower() for x in self.inputs.values()}) != 7
+            or self.three_sachets_mg.get(self.parent_code) != "1500"
+            or any(Decimal(n) <= 0 for n in self.three_sachets_mg.values())
+            or any(Decimal(i.three_sachets_g) <= 0 for i in self.inputs.values())
+        ):
+            return False
+        single = self.per_sachet_mg
+        if not both:
+            return (
+                self.stop == "missing_sachet_panel"
+                and self.basis == "three_sachets"
+                and single is None
+                and not self.nonadditive_codes
+                and all(i.per_sachet_g is None for i in self.inputs.values())
+            )
+        return bool(
+            self.stop is None
+            and self.basis == "per_sachet"
+            and single
+            and single.keys() == self.three_sachets_mg.keys()
+            and single[self.parent_code] == "500"
+            and all(Decimal(n) > 0 for n in single.values())
+            and all(
+                i.per_sachet_g
+                and Decimal(i.per_sachet_g) * 3 == Decimal(i.three_sachets_g)
+                for i in self.inputs.values()
+            )
+            and sorted(
+                code
+                for code, n in single.items()
+                if Decimal(n) * 3 != Decimal(self.three_sachets_mg[code])
+            )
+            == self.nonadditive_codes
+            == ["0400000810", "2808600900", "2820000450"]
+        )
+
+    def matches(self, record: dict[str, Any], components: list[dict[str, Any]]) -> bool:
+        codes = self.inputs.keys() | self.three_sachets_mg.keys()
+        versions = {
+            self.prior_sha256,
+            self.documents[0].document_sha256,
+            self.recheck_sha256,
+        }
+        if not self.matches_source(
+            record, components, codes, {(self.documents[0].url, h) for h in versions}
+        ):
+            return False
+        mark = (
+            "EACH SACHET CONTAINS：" if self.per_sachet_mg else "each sachet contains:"
+        )
+        for c in components:
+            row = c["raw"]
+            code = row["成分代碼"]
+            child = self.inputs.get(code)
+            parent = code == self.parent_code
+            if (
+                row["處方標示"] != ("" if child else mark)
+                or row["含量單位"] != ("GM" if child else "MG")
+                or row["含量描述"]
+                or (parent and row["成分名稱"] != self.registered_name)
+                or (child and row["成分名稱"] != child.name)
+                or c["mapping_status"]
+                != ("uncurated_code" if child or parent else "matched")
+            ):
+                return False
+            if self.per_sachet_mg:
+                amount = child.per_sachet_g if child else self.per_sachet_mg[code]
+                if amount is None or Decimal(row["含量"]) != Decimal(amount):
+                    return False
+        return len({c["ingredient"] for c in components if c["ingredient"]}) == 5
+
+    def materials(self) -> dict[str, dict[str, Any]]:
+        if self.stop or not self.per_sachet_mg:
+            return {}
+        base = {
+            "basis": "per_sachet",
+            "molecular_identity": None,
+            "pure_ingredient_mg": None,
+            "product_unii": None,
+            "target": None,
+            "ddi_status": "not_assessed",
+        }
+        return {
+            self.registered_name.lower(): {
+                **base,
+                "code": self.parent_code,
+                "local_name": "葛根湯萃取物",
+                "scope": "registered_material_only",
+                "declared_mg": self.per_sachet_mg[self.parent_code],
+                "input_codes": list(self.inputs),
+            },
+            **{
+                x.name.lower(): {
+                    **base,
+                    "code": code,
+                    "local_name": x.local_name,
+                    "scope": "extract_input",
+                    "parent_code": self.parent_code,
+                    "input_g": x.per_sachet_g,
+                    "add_to_product_mass": False,
+                }
+                for code, x in self.inputs.items()
+            },
         }

@@ -109,6 +109,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214s",
         "20261214t",
         "20261214u",
+        "20261214v",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -250,6 +251,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214v"
+                and hashlib.sha256(raw).hexdigest()
+                != "b4b3ab06691d7f2f5da1f5297ab1ecce2fbade9390a05d2337eaf1d534478191"
+            ):
+                raise ValueError("Changed nested extract evidence")
             if (
                 key == "20261214u"
                 and hashlib.sha256(raw).hexdigest()
@@ -468,6 +475,17 @@ class TaiwanProfileProvider:
                     + "包裝由 Agent 逐欄轉錄，未獨立覆核。"
                 )
             if mixture := p.get("mixture_check"):
+                if "inputs" in mixture:
+                    for k in ("prior_sha256", "recheck_sha256"):
+                        cite(
+                            p["permit"] + " · 1.1",
+                            mixture["documents"][0]["url"],
+                            mixture[k],
+                        )
+                    warnings.append(
+                        p["permit"]
+                        + " 每包與三包量不可互推。原藥材投料不計入成品重量。"
+                    )
                 for doc in mixture["documents"]:
                     cite(
                         p["permit"] + " · " + doc["locator"],
@@ -650,6 +668,8 @@ class TaiwanProfileProvider:
                 )
                 warnings.append(p["permit"] + " 暫停映射。" + stop["next_step"])
             for material in p.get("materials", {}).values():
+                if material["scope"] == "extract_input":
+                    continue
                 if material["scope"] == "registered_material_only":
                     warnings.append(
                         "此項僅核對登記用字與標示量，不指派產品 UNII、推定純成分重量或查詢此項交互作用。"

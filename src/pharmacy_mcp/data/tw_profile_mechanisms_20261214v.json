@@ -1,0 +1,253 @@
+{
+  "version": "tw-profile/53",
+  "base_sha256": "18ce0d65dd17652ef43a669d0c3df24db2c9755a193412dd2ee4b53de7e62ef3",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "mixtures": {
+    "衛署藥輸字第025057號": {
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "title": "熱龍漢方綜合感冒顆粒",
+      "form": "顆粒劑",
+      "basis": "per_sachet",
+      "sachet_g": "1.1",
+      "rows_sha256": "54f2f81c5f49dbdf16c668f1e399d504058f4db2ed3080fa33b1e7c562e97465",
+      "lifecycle_by_export": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "687a8dc2fa2b691a7b08626c086d2e73c47e31d4920e8dfb0caac526012c0406",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "088c281309d7b3b651830c0405bc8e1bf41203a55ba929d341e9586742336542"
+      },
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025057號",
+          "role": "insert",
+          "locator": "1.1 每包及三包與同頁處方成分",
+          "document_sha256": "0ab0612f8ec36301337bd03e203d9abb49b454ec5dd76552b0ac4e1b345a1a10",
+          "observed_at": "2026-12-14T11:14:37.819247+00:00",
+          "rechecked_at": "2026-12-14T11:31:38.078164+00:00"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/94f6ac53-159c-4548-ad45-f388aeb78c32_0?c=2",
+          "role": "active_list",
+          "locator": "第 1、2 頁三包成分表",
+          "document_sha256": "a3cf68d90e6c13d6a3a3dc795d47b693c24931d45c7afa7ea19c6a8b6b9e3f5d",
+          "observed_at": "2026-12-14T11:26:01.623348+00:00",
+          "rechecked_at": "2026-12-14T11:32:02.653402+00:00"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/94f6ac53-159c-4548-ad45-f388aeb78c32_1?c=2",
+          "role": "appearance",
+          "locator": "第 1 頁 QR 圖，無成分表",
+          "document_sha256": "75e731861b46c9614874a80e04c5e1f9174f3286d08009150b15f5dd6735a75b",
+          "observed_at": "2026-12-14T11:14:42.031189+00:00",
+          "rechecked_at": "2026-12-14T11:31:36.366536+00:00"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/94f6ac53-159c-4548-ad45-f388aeb78c32_2?c=2",
+          "role": "active_list",
+          "locator": "第 1、2 頁三包成分表",
+          "document_sha256": "8c73c8a20fdcb024194b78bcff43fe37007c33eb7b55ecde8e86b0907fe755f5",
+          "observed_at": "2026-12-14T11:14:51.628788+00:00",
+          "rechecked_at": "2026-12-14T11:31:39.852259+00:00"
+        }
+      ],
+      "prior_sha256": "65b076ccd2135d4d3ab2e69eba569f762b3525056ab31fb5b83df8c88e610d3e",
+      "prior_at": "2026-12-14T02:58:40.944547+00:00",
+      "recheck_sha256": "44972de4591facea424a5cf625367cf370e7d56b96053f6af025940da8795b21",
+      "section_sha256": "ce59bdae8fb0b55efa4696e13ec8a93340e9f2dde5a3f3f16e6882f5dd411abd",
+      "visible_sha256": "f5354afc81c7c2a5de61ab0491f0be8a4b6367cae1a8dfde9110710303ffb2cf",
+      "parent_code": "9200033901",
+      "registered_name": "KAKKONTOO EXTRACT",
+      "label_name": "Kakkonto Extract",
+      "inputs": {
+        "9200032110": {
+          "name": "PUERARIA ROOT",
+          "local_name": "葛根",
+          "per_sachet_g": "0.8",
+          "three_sachets_g": "2.4"
+        },
+        "1212003620": {
+          "name": "EPHEDRAE HERBA",
+          "local_name": "麻黃",
+          "per_sachet_g": "0.4",
+          "three_sachets_g": "1.2"
+        },
+        "9200024810": {
+          "name": "JUJUBE",
+          "local_name": "大棗",
+          "per_sachet_g": "0.4",
+          "three_sachets_g": "1.2"
+        },
+        "5610000109": {
+          "name": "CINNAMON BARK",
+          "local_name": "桂皮",
+          "per_sachet_g": "0.3",
+          "three_sachets_g": "0.9"
+        },
+        "8412001502": {
+          "name": "PEONY ROOT",
+          "local_name": "芍藥",
+          "per_sachet_g": "0.3",
+          "three_sachets_g": "0.9"
+        },
+        "9200004400": {
+          "name": "GLYCYRRHIZA (LIQUORICE)",
+          "local_name": "甘草",
+          "per_sachet_g": "0.2",
+          "three_sachets_g": "0.6"
+        },
+        "5610000400": {
+          "name": "GINGER",
+          "local_name": "生薑",
+          "per_sachet_g": "0.1",
+          "three_sachets_g": "0.3"
+        }
+      },
+      "per_sachet_mg": {
+        "2808000100": "100",
+        "2808600900": "166.67",
+        "0400000810": "2.33",
+        "2820000450": "33.33",
+        "9200033901": "500",
+        "4800002400": "10"
+      },
+      "three_sachets_mg": {
+        "2808000100": "300",
+        "2808600900": "500",
+        "0400000810": "7",
+        "2820000450": "100",
+        "9200033901": "1500",
+        "4800002400": "30"
+      },
+      "nonadditive_codes": [
+        "0400000810",
+        "2808600900",
+        "2820000450"
+      ],
+      "stop": null,
+      "finding": "本證處方與仿單用字分別為 KAKKONTOO EXTRACT、Kakkonto Extract。同證每包六項含量及七項原藥材均吻合，三包量另列。浸膏與投料不可相加。",
+      "next_step": "查各藥材定量及萃取規格，不推定分子暴露。"
+    },
+    "衛署藥輸字第025415號": {
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "title": "風龍綜合感冒顆粒",
+      "form": "顆粒劑",
+      "basis": "three_sachets",
+      "sachet_g": "1.1",
+      "rows_sha256": "3169477204cb6d4cca00b3e6ef95372af79a4e3b1b4f4e7ed90734634ba1b24b",
+      "lifecycle_by_export": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "8ad681c55d8ba41c1dd7aefafb4eacce97d3e48b7e8a588ff8b8d1b3c1faf91f",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "47e8e01a1a8f0cefbc1087be789b309c46d782e7f7684d0b60d07194bef6829e"
+      },
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025415號",
+          "role": "insert",
+          "locator": "1.1 三包與同頁處方成分",
+          "document_sha256": "2924142900a3a454018f22025516cf88b71f11bee28c12a32ac1ea694e64cb19",
+          "observed_at": "2026-12-14T11:14:46.896301+00:00",
+          "rechecked_at": "2026-12-14T11:31:41.353513+00:00"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/c551c79a-bde0-4f4f-b42c-01827ec5077f_0?c=2",
+          "role": "active_list",
+          "locator": "第 1 頁日文三包成分及原生藥合計",
+          "document_sha256": "b5df872aa13ae96578603bcc4ca47a8eaac0f268dac088ec9edd6885facd74d1",
+          "observed_at": "2026-12-14T11:14:52.668263+00:00",
+          "rechecked_at": "2026-12-14T11:31:42.681031+00:00"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/c551c79a-bde0-4f4f-b42c-01827ec5077f_1?c=2",
+          "role": "active_list",
+          "locator": "第 1 頁下方放大三包標示",
+          "document_sha256": "964a468009f812cfe08624dad5829519c4e9951991b34d965773da73018a29d9",
+          "observed_at": "2026-12-14T11:14:49.816792+00:00",
+          "rechecked_at": "2026-12-14T11:31:47.164603+00:00"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/c551c79a-bde0-4f4f-b42c-01827ec5077f_2?c=2",
+          "role": "active_list",
+          "locator": "第 1 頁左側三包成分表",
+          "document_sha256": "11e44b76a5358db39a065f128d00df20535fde108d9c79e5b1a965e1f647ff3d",
+          "observed_at": "2026-12-14T11:26:45.094091+00:00",
+          "rechecked_at": "2026-12-14T11:32:05.641989+00:00"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/c551c79a-bde0-4f4f-b42c-01827ec5077f_3?c=2",
+          "role": "active_list",
+          "locator": "第 1 頁右側三包成分表",
+          "document_sha256": "fdf95de6f218fb1cebd108ec5e2d9bbbc7a013c2712316c8f13ff2d0e4cebb50",
+          "observed_at": "2026-12-14T11:14:56.591528+00:00",
+          "rechecked_at": "2026-12-14T11:31:52.707013+00:00"
+        }
+      ],
+      "prior_sha256": "f542d62c03057f4849b45c4c3e21954fc85b78945c96a16238a04957bb3a1dad",
+      "prior_at": "2026-12-14T02:58:43.794989+00:00",
+      "recheck_sha256": "b9f64b29cf8c300b5fb07634c73546a6ffc50fb0c621f80b8882c95cab80f132",
+      "section_sha256": "e6727ffeb9af08e30b55a9b82c0c5c51c331144d5f119fae98ada4e3d72dc118",
+      "visible_sha256": "133a6fe8e17389312569e7dabae569a3222f8f3f46606d333fc525642f1ccdce",
+      "parent_code": "9200033901",
+      "registered_name": "KAKKONTOO EXTRACT",
+      "label_name": "Kakkonto Extract",
+      "inputs": {
+        "9200032110": {
+          "name": "PUERARIA ROOT",
+          "local_name": "葛根",
+          "per_sachet_g": null,
+          "three_sachets_g": "2.4"
+        },
+        "1212003620": {
+          "name": "EPHEDRAE HERBA",
+          "local_name": "麻黃",
+          "per_sachet_g": null,
+          "three_sachets_g": "1.2"
+        },
+        "9200024810": {
+          "name": "JUJUBE",
+          "local_name": "大棗",
+          "per_sachet_g": null,
+          "three_sachets_g": "1.2"
+        },
+        "5610000109": {
+          "name": "CINNAMON BARK",
+          "local_name": "桂皮",
+          "per_sachet_g": null,
+          "three_sachets_g": "0.9"
+        },
+        "8412001502": {
+          "name": "PEONY ROOT",
+          "local_name": "芍藥",
+          "per_sachet_g": null,
+          "three_sachets_g": "0.9"
+        },
+        "9200004400": {
+          "name": "GLYCYRRHIZA (LIQUORICE)",
+          "local_name": "甘草",
+          "per_sachet_g": null,
+          "three_sachets_g": "0.6"
+        },
+        "5610000400": {
+          "name": "GINGER",
+          "local_name": "生薑",
+          "per_sachet_g": null,
+          "three_sachets_g": "0.3"
+        }
+      },
+      "per_sachet_mg": null,
+      "three_sachets_mg": {
+        "2808000100": "300",
+        "2808600900": "450",
+        "0400000810": "7",
+        "2820000450": "100",
+        "9200033901": "1500",
+        "4800003320": "60"
+      },
+      "nonadditive_codes": [],
+      "stop": "missing_sachet_panel",
+      "finding": "本證處方與仿單用字分別為 KAKKONTOO EXTRACT、Kakkonto Extract。仿單及四件包裝只列三包量，每包標示未獨立核實。不可由三包量回推。",
+      "next_step": "取得本證每包定量表及投料基準，另核對氯苯那敏與咖啡因標示精度。"
+    }
+  }
+}

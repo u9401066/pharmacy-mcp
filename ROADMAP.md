@@ -10,6 +10,8 @@ Updated: 2026-12-14
 
 ## 哪些藥品知識值得長期維護
 
+[葛根湯複方](docs/curation.md#nested-extract)分離浸膏與投料。續查風龍同證每包含量表及原料規格。
+
 [共用證據封裝](docs/curation.md#profile-archive)保留台灣配方與交互作用的原始批次，新增來源要核對各自雜湊、歷史順序與實際查詢結果。
 
 [複方浸膏與標示當量](docs/curation.md#mixed-formulas)保留每單位含量與藥材浸膏比例。下階段追查 032102 桂皮浸膏單位及 045968 原料拼名。

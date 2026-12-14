@@ -560,11 +560,78 @@ def verify_packages(folder, batch):
         raise ValueError("Review registry result")
 
 
+def verify_nested_insert(folder, permit, mixture):
+    from tw_formulation_html import visible
+    from tw_small_products import extract
+
+    versions = {
+        "prior": mixture.prior_sha256,
+        "first": mixture.documents[0].document_sha256,
+        "again": mixture.recheck_sha256,
+    }
+    for tag, digest in versions.items():
+        name = permit if tag == "prior" else f"{permit[-7:-1]}-0.html"
+        body = (folder / f"nested-{tag}-{name}").read_bytes()
+        active = extract(permit, body)
+        page = visible(body.decode("utf-8-sig"))
+        if (
+            sha256(body).hexdigest() != digest
+            or sha256(active.encode()).hexdigest() != mixture.section_sha256
+            or sha256(page.encode()).hexdigest() != mixture.visible_sha256
+            or "中文品名" + mixture.title not in page
+            or page.count(
+                "主成分" + mixture.parent_code + "KAKKONTOOEXTRACT500.000000MG"
+            )
+            != 1
+            or len(re.findall(r"主成分[0-9]{10}", page)) != 13
+        ):
+            raise ValueError("Changed nested insert or registry")
+        quantities = mixture.per_sachet_mg
+        herbs = "、".join(
+            x.local_name
+            + str(x.per_sachet_g if quantities else x.three_sachets_g)
+            + "g"
+            for x in mixture.inputs.values()
+        )
+        names = {
+            "2808000100": "Acetaminophen",
+            "2808600900": "Ethenzamide",
+            "0400000810": "ChlorpheniramineMaleate",
+            "4800002400": "Noscapine",
+            "4800003320": "TipepidineHibenzate",
+            "2820000450": "CaffeineAnhydrous" if quantities else "AnhydrousCaffeine",
+            mixture.parent_code: "KakkontoExtract(" + herbs + ")",
+        }
+        heading = (
+            "每1包(1.1g)中：有效成分每包1日量3包"
+            if quantities
+            else "一日量3包(每包1.1g)中：有效成分含量"
+        )
+        if heading not in active or any(
+            active.count(
+                names[code]
+                + (quantities[code] + "mg" if quantities else "")
+                + mg
+                + "mg"
+            )
+            != 1
+            for code, mg in mixture.three_sachets_mg.items()
+        ):
+            raise ValueError("Changed nested extract basis or label amounts")
+
+
 def verify_mixtures(folder, book):
+    from pharmacy_mcp.domain.models.tw_mixture import NestedExtract
+
     for permit, mixture in book.mixtures.items():
+        nested = isinstance(mixture, NestedExtract)
+        prefix = "nested" if nested else "mixed"
         for i, doc in enumerate(mixture.documents):
+            if nested and not i:
+                verify_nested_insert(folder, permit, mixture)
+                continue
             for stage in ("first", "again"):
-                path = folder / f"mixed-{stage}-{permit[-7:-1]}-{i}.pdf"
+                path = folder / f"{prefix}-{stage}-{permit[-7:-1]}-{i}.pdf"
                 raw = path.read_bytes()
                 if (
                     not raw.startswith(b"%PDF-")

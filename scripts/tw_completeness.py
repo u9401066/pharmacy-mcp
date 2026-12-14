@@ -300,7 +300,11 @@ def run(args):
         }
         powders = {p: entry.powders for p, entry in book.botanicals.items()}
         powders.update(
-            {p: entry.herbs for p, entry in book.mixtures.items() if not entry.stop}
+            {
+                p: {m["code"]: m for m in entry.materials().values()}
+                for p, entry in book.mixtures.items()
+                if not entry.stop
+            }
         )
         unknown_targets = sorted(
             p

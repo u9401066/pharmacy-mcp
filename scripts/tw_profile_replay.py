@@ -315,6 +315,20 @@ async def replay():
         ):
             raise ValueError(f"Missing unreviewed disclosure for {permit}")
         if mixture := book.mixtures.get(permit):
+            expected_check = mixture.model_dump(mode="json")
+            if "inputs" in expected_check:
+                expected_check["conversion_stop"] = (
+                    mixture.stop or "nonadditive_columns"
+                )
+                if not mixture.stop and (
+                    len(product.get("materials", {})) != 8
+                    or sum(
+                        m.get("scope") == "extract_input"
+                        for m in product["materials"].values()
+                    )
+                    != 7
+                ):
+                    raise ValueError("Unexpected extract inputs")
             refs = {(s.uri, s.version) for s in response.sources}
             terms = (
                 set()
@@ -328,7 +342,7 @@ async def replay():
                 }
             )
             if (
-                product.get("mixture_check") != mixture.model_dump(mode="json")
+                product.get("mixture_check") != expected_check
                 or product.get("formulation_stop") != mixture.stop
                 or any(
                     (d.url, d.document_sha256) not in refs for d in mixture.documents

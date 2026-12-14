@@ -42,7 +42,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第五十二版](architecture/audits/tw-profile-gaps-r4-v52.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第五十三版](architecture/audits/tw-profile-gaps-r4-v53.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -58,10 +58,10 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v52.json .cache/v52-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v51.json --bind-current docs/architecture/audits/ddi-20261214-inr-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v53.json .cache/v53-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v52.json --bind-current docs/architecture/audits/ddi-20261214-inr-queue.json
 ```
 
-輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/52`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
+輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/53`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
 
 `bound_unreviewed` 只表示報告與載入版本及待辦一致。要查出原始列是否抄錯，仍需用相同來源重新建表。當來源內容變動、臨床意義不明或資料權利不清時，保留候選並停止升級。
 
@@ -960,6 +960,19 @@ TFDA 43 另五列均明載 capsule shell，與第 1.2 節及包裝的 gelatin、
 
 [第 52 版](architecture/audits/tw-profile-gaps-r4-v52.json)固定 1,205 → 1,206/1,402（85.95% → 86.02%），沒有退步。[467 例](architecture/audits/tw-profile-cases-r11-v52.json)新增三證，原 464 例、8 組日夜比較及 46 張其他藥證不變。[完整度](architecture/audits/tw-20261214-completeness-r11-v52.json)仍有 97 張不完整、99 張含混，已映射仍缺單一標的由 906 增至 907。
 
+### Nested extract
+
+用本機 r11 索引重播 `{"query":"衛署藥輸字第025057號","sources":["tw-profile"],"context":{"interactor":"warfarin"}}`。核對[熱龍](https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025057號)第 1.1 節、同頁處方、TFDA 43 和[包裝](https://mcp.fda.gov.tw/insert/lablefiles/94f6ac53-159c-4548-ad45-f388aeb78c32_0?c=2)兩頁。處方 KAKKONTOO EXTRACT 與標示 Kakkonto Extract 只在同證每包的六項含量、七種原料及各量逐項相符時連結。兩種寫法分存，未新增通用別名。
+
+- 一包 1.1 g，葛根湯萃取物 500 mg。七個 `scope=extract_input` 項目以 `parent_code` 連回浸膏，葛根 0.8 g 等投料不加到成品重量。未確認個別分子、標的及交互作用。
+- `mixture_check.per_sachet_mg` 與 `three_sachets_mg` 分別依標示。Ethenzamide 166.67 與 500、chlorpheniramine maleate 2.33 與 7、無水咖啡因 33.33 與 100 的兩欄均無法精確互推。以 `nonadditive_codes` 及 `conversion_stop` 標記，勿估算實際用量。
+- 只查 acetaminophen、caffeine、chlorpheniramine、ethenzamide、noscapine。不得以單一成分的研究代替整包的風險結論。
+- 改查[衛署藥輸字第025415號風龍](https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025415號)。仿單及四份包裝均為三包量，包含 tipepidine hibenzate，與熱龍不同。即使登記有每包列，仍缺相同基準的獨立核對。`missing_sachet_panel` 保留三包表，整證停止，待查同證單包標示。兩證比較回傳 `insufficient_mapping`。
+
+2026-12-14 兩輪重取上述仿單與七件包裝。各 PDF 兩次雜湊相同。每證 HTML 原始指紋變動，但兩輪與 r11 庫內原頁之可見文字和 1.1 指紋相同。生效日未知，未獨立覆核。依 `tw_profile_mechanisms_20261214v.json` 的 documents 順序，將原頁置於 PHARMACY_VERIFY_LABEL_DIR 下的 nested-prior-完整藥證號，兩輪仿單使用 nested-first-六位證號-0.html 和 nested-again-六位證號-0.html。同前綴下包裝由 1.pdf 起編。暫存 pre-commit 比對原件、段落、欄位與指紋，未列入版本需重新核對。
+
+[第 53 版](architecture/audits/tw-profile-gaps-r4-v53.json)固定 1,206 → 1,207/1,402（86.02% → 86.09%），零退步。[469 例](architecture/audits/tw-profile-cases-r11-v53.json)新增兩證，原 467 例、8 組日夜比較與 46 張其他藥證不變。[完整度](architecture/audits/tw-20261214-completeness-r11-v53.json)仍缺 96 張不完整及 99 張含混，已映射仍缺單一標的由 907 增至 908。
+
 ### 固定分母驗收
 
 sdist 只將歷史索引以 XZ 無損壓縮。讀取時限制解壓大小，核對原始 JSON 的 SHA-256，拒收截斷、附加內容與雙份索引。Git 的凍結報告及原索引均維持原樣。
@@ -985,12 +998,12 @@ Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB �
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第五十一版、第五十二版。第二步固定第五十二版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[v46 原驗收](architecture/audits/tw-20261214-completeness-r11-v46.json)與[加入 INR 研究後的完整度](architecture/audits/tw-20261214-completeness-r11-v46-inr.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第五十二版、第五十三版。第二步固定第五十三版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[v46 原驗收](architecture/audits/tw-20261214-completeness-r11-v46.json)與[加入 INR 研究後的完整度](architecture/audits/tw-20261214-completeness-r11-v46-inr.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v52.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v53.json \
   docs/architecture/audits/ddi-20261214-inr-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

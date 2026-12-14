@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Nested extracts](docs/curation.md#nested-extract) keep seven raw inputs separate from the extract and five molecular queries. A second permit stops at a three-sachet label. Coverage reaches 1,207/1,402.
+
 [Packaged evidence](docs/curation.md#profile-archive) keeps interaction files and Taiwan profiles in one lossless archive. Use read_batch for installed data and ddi_batch_names for the ordered interaction batches.
 
 [Extracts and declared equivalents](docs/curation.md#mixed-formulas) separate seven herbal materials from five molecular queries in a 12-row product. Two other permits stop on a unit conflict or an unresolved spelling. Coverage reaches 1,206/1,402.

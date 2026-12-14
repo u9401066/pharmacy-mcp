@@ -61,7 +61,15 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     rows_digest,
 )
 from pharmacy_mcp.domain.models.tw_graph import normalize
-from pharmacy_mcp.domain.models.tw_mixture import ANTICOL, CHINTENG, YULUAN, Mixture
+from pharmacy_mcp.domain.models.tw_mixture import (
+    ANTICOL,
+    CHINTENG,
+    KAZERYU,
+    NETSURYU,
+    YULUAN,
+    Mixture,
+    NestedExtract,
+)
 from pharmacy_mcp.domain.models.tw_package_review import PackageBatch, UnitBatch
 from pharmacy_mcp.domain.models.tw_preparation import CAPSULE, DRINK, Preparation
 from pharmacy_mcp.domain.models.tw_product_review import (
@@ -542,7 +550,7 @@ class UnitStop(Strict):
 
 
 class MechanismBatch(Strict):
-    mixtures: dict[str, Mixture] = Field(default_factory=dict)
+    mixtures: dict[str, Mixture | NestedExtract] = Field(default_factory=dict)
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
     preparations: dict[str, Preparation] = Field(default_factory=dict)
@@ -573,6 +581,7 @@ class MechanismBatch(Strict):
         "tw-profile/50",
         "tw-profile/51",
         "tw-profile/52",
+        "tw-profile/53",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -640,6 +649,7 @@ class Profiles(Strict):
         "tw-profile/50",
         "tw-profile/51",
         "tw-profile/52",
+        "tw-profile/53",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -647,7 +657,7 @@ class Profiles(Strict):
     shared_liquids: SharedLiquidBatch | None = None
     units: dict[str, ProductUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
-    mixtures: dict[str, Mixture] = Field(default_factory=dict)
+    mixtures: dict[str, Mixture | NestedExtract] = Field(default_factory=dict)
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
     preparations: dict[str, Preparation] = Field(default_factory=dict)
@@ -759,6 +769,7 @@ class Profiles(Strict):
                 ("tw-profile/49", "tw-profile/50"),
                 ("tw-profile/50", "tw-profile/51"),
                 ("tw-profile/51", "tw-profile/52"),
+                ("tw-profile/52", "tw-profile/53"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -819,11 +830,16 @@ class Profiles(Strict):
         elif batch.salt_forms or batch.salt_conflicts:
             raise ValueError("Unexpected salt identity batch")
         result = self.model_copy(deep=True)
-        if batch.version == "tw-profile/52":
+        mixture_permits = {
+            "tw-profile/52": {ANTICOL, CHINTENG, YULUAN},
+            "tw-profile/53": {NETSURYU, KAZERYU},
+        }
+        if batch.version in mixture_permits:
             if (
                 not self.product_checks
                 or batch.entries
-                or set(batch.mixtures) != {ANTICOL, CHINTENG, YULUAN}
+                or set(batch.mixtures) != mixture_permits[batch.version]
+                or batch.mixtures.keys() & self.mixtures.keys()
                 or any(
                     not mixture.bound(p)
                     or self.formula_batch(p)
@@ -833,7 +849,7 @@ class Profiles(Strict):
                 )
             ):
                 raise ValueError("Unbound mixture evidence")
-            result.mixtures = deepcopy(batch.mixtures)
+            result.mixtures.update(deepcopy(batch.mixtures))
         elif batch.mixtures:
             raise ValueError("Unexpected mixture evidence")
         if batch.version == "tw-profile/51":
@@ -1598,6 +1614,10 @@ class Profiles(Strict):
                 result["formulation_stop"] = conflict or "mixture_version"
                 return result
             result["mixture_check"] = mix.model_dump(mode="json")
+            if isinstance(mix, NestedExtract):
+                result["mixture_check"]["conversion_stop"] = (
+                    mix.stop or "nonadditive_columns"
+                )
             if mix.stop:
                 result["mapping"] = "incomplete"
                 result["formulation_stop"] = mix.stop
