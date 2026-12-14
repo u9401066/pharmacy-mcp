@@ -56,7 +56,7 @@ r10 已用相同目錄與健保 r2 實測。[83 筆目錄的稽核摘要](archit
 
 [TFDA 1.1](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第029036號)及[包裝第 1、2 頁](https://mcp.fda.gov.tw/insert/lablefiles/1988d3cc-4f77-4357-a9b7-3242e5f4efdd?c=2)標示每瓶 aztreonam 1,500 mg、avibactam 500 mg。TFDA 43 第 56564 列的 542 mg 指 avibactam sodium，含量描述另明載相當於 avibactam 500 mg。配製後每 mL 分別為 131.2、43.7 mg，僅列在 `reconstituted_mg_per_ml`。沒有以分子量或濃度推算每瓶含量。
 
-[11 組重播](architecture/audits/tw-vials-r11-v2.json)保留原來九組結果。新增兩筆分別得到 label_strength_match 和 no_exact_strength。兩筆的 composition_check 仍為 stop，因兩列處方標示皆空白。次 ATC J01DF01 不得替代主碼。單一規格核對未改變 52/82 筆抗生素候選、固定群組或臨床判斷。
+Git 與文件網站保存的[11 組重播](architecture/audits/tw-vials-r11-v2.json)保留原來九組結果。新增兩筆分別得到 label_strength_match 和 no_exact_strength。兩筆的 composition_check 仍為 stop，因兩列處方標示皆空白。次 ATC J01DF01 不得替代主碼。單一規格核對未改變 52/82 筆抗生素候選、固定群組或臨床判斷。
 
 tw_vial_equivalents.json 以指紋綁定 tw_vials.json。將兩份仿單分別保存為「vial-prior-完整證號.html」和「完整證號.html」，包裝保存為「vial-panel-完整證號.pdf」。與原有 12 份仿單放在同一目錄。兩次取得的 HTML 指紋不同，第 1.1 節正規化內容相符。生效日未知，Agent 轉錄尚未獨立覆核。
 

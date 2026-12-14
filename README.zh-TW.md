@@ -10,7 +10,7 @@
 
 Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用機制追到原始研究，判斷哪些問題有證據、哪些仍有爭議。Plugin 使用 MCP SDK，與 CLI、Python 共用查詢及證據規則。
 
-[心房顫動消融案例](docs/architecture/ddi-evidence.md#ablation)展示怎樣用藥證追到原文表格。109 篇原始研究可查。出血定義、分母和實際暴露時間分開核對，無法確定時回傳 `partial`。
+[心房顫動消融案例](docs/architecture/ddi-evidence.md#ablation)展示怎樣用藥證追到原文表格。109 篇原始研究可查。出血定義、分母和實際暴露時間分開核對，無法確定時回傳 `partial`。原始碼套件附[原文表 3 核對工具](docs/architecture/ddi-evidence.md#verify-table-3)。
 
 兩種發布套件共用[第 4 版證據索引](docs/curation.md#固定分母驗收)。藥證基線、針劑、抗生素學名與 ATC 對照也可由同一讀取介面還原原始位元組與來源指紋。原始碼套件另保留可無損還原的歷版缺口與處方核對紀錄。
 

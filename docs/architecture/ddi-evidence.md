@@ -28,6 +28,16 @@ uv run --locked python scripts/ddi_update.py diff .cache/prior.json .cache/next.
 cmp .cache/ablation.json docs/architecture/audits/ddi-20261214-ablation.json
 ```
 
+### Verify Table 3
+
+使用 PubMed Search MCP 0.12.0 的 EuropePMCClient.get_fulltext_xml 取得 PMC6110196，將回傳字串以 UTF-8 原樣寫成 .cache/PMC6110196.xml。原文不入庫。於 Git 或解開的原始碼套件執行以下指令。
+
+```sh
+uv run --locked python scripts/ddi_ablation_replay.py .cache/PMC6110196.xml
+```
+
+程式先比對收錄的 XML SHA-256 與 PMID，再讀取表 3 的組別。只取複合終點分數的分母 318、315。分別檢查兩組樣本數與 633、BARC 2–5 與 45、ISTH 與 24 的加總關係，並比對查詢結果的六項數值。來源更新、欄序改變、重複列或缺少其中一定義均須停止並另版核對。此工具只檢驗表格，暴露時窗仍須查讀研究方法。其他四份案例重播輸出保留在 Git 與文件網站，重播程式隨原始碼發行。
+
 ## Current follow-up
 
 [研究編號追查](audits/ddi-20261214-study-ids.json)記錄 2026-12-14 兩次 PubMed 查詢。P08124 和 E3810-A001-102 的原檢索各回傳零筆。自動擴大後改以 OR 連接詞項，分別回傳 11 筆及 10 筆，只要命中單一藥名也可能入列。這批結果無法確認研究身分，亦無法排除研究存在。

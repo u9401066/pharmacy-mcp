@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+以 [AXAFA 原表核對](../docs/architecture/ddi-evidence.md#verify-table-3)作為有分母研究的維護範例。只驗證表格和來源，實際暴露時窗另查。
+
 [消融研究](../docs/architecture/ddi-evidence.md#ablation)已核對 AXAFA 表 3。以 026124、正反向藥名及 DOI 實查，四路均保留 partial。下一步追查 UFH 實際重疊時段與期內臨床分母。
 
 [同樣是 10 mg，成分就相同嗎？](../docs/curation.md#panel-comparisons) 034818 的 TFDA 登記和仿單寫 HBr，健保五個期間都寫 HCl。查詢保留兩種鹽名和原始計量疑義，停止整證推論。

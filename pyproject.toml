@@ -144,6 +144,7 @@ exclude = [
     "/docs/architecture/audits/tw-vials-r9.json",
     "/docs/architecture/audits/tw-vials-r10.json",
     "/docs/architecture/audits/tw-vials-r11.json",
+    "/docs/architecture/audits/tw-vials-r11-v2.json",
     "/docs/architecture/audits/tw-20261214-selection-v46-cases.json",
     "/docs/architecture/audits/ddi-20261214-*-v4[7-9].json",
     # Superseded diffs and queues remain in Git. Retain the regulatory replay baseline.
@@ -153,6 +154,8 @@ exclude = [
     "/docs/architecture/audits/ddi-20261214-xanthine.json",
     "/docs/architecture/audits/ddi-20261214-xanthine-queue.json",
     "/docs/architecture/audits/ddi-20261214-actions-ablation.json",
+    # Reproducible case outputs live in Git alongside the published documentation.
+    "/docs/architecture/audits/ddi-20261214-*-v76-ablation.json",
     "/docs/architecture/audits/ddi-20261214-*-v5[0-9].json",
     "/docs/architecture/audits/ddi-20261214-*-v6[0-9].json",
     "/docs/architecture/audits/ddi-20261214-*-v53-xanthine.json",

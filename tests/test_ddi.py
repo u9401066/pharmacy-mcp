@@ -988,3 +988,38 @@ def test_ablation_bleeding_definitions_and_ufh_assays_stay_separate():
     pd = studies["28735423"]
     assert pd["relation"] == "different_endpoint" and pd["direction"] == "mixed"
     assert pd["measurements"] == {"apixaban_n": 17, "rivaroxaban_n": 73}
+
+
+def test_ablation_table_stops_on_source_or_denominator_drift():
+    replay = runpy.run_path(str(SCRIPT.with_name("ddi_ablation_replay.py")))
+    with pytest.raises(ValueError, match="Changed source"):
+        replay["verify"](b"<article/>")
+    # Synthetic table, with composite numerators distinct from each bleeding row.
+    rows = [
+        ["", "All patients", "Apixaban", "VKA"],
+        [
+            "Patients with primary endpoint: composite of all-cause death, stroke or major bleeding",
+            "4/20 (20%)",
+            "3/10 (30%)",
+            "1/10 (10%)",
+        ],
+        ["Major bleeding (BARC 2–5)", "3 (15%)", "2 (20%)", "1 (10%)"],
+        ["ISTH major bleeding", "1 (5%)", "1 (10%)", "0 (0%)"],
+    ]
+    extract = replay["counts"]
+    assert extract(rows) == {
+        "apixaban_n": 10,
+        "vka_n": 10,
+        "apixaban_barc_2_5": 2,
+        "vka_barc_2_5": 1,
+        "apixaban_isth_major": 1,
+        "vka_isth_major": 0,
+    }
+    for invalid in (
+        rows[:-1],
+        [*rows, rows[-1]],
+        [rows[0][::-1], *rows[1:]],
+        [*rows[:-1], [rows[-1][0], "2 (10%)", *rows[-1][2:]]],
+    ):
+        with pytest.raises(ValueError):
+            extract(invalid)

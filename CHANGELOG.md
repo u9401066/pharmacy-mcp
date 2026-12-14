@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Verify AXAFA Table 3 and all six linked counts against the original XML with `scripts/ddi_ablation_replay.py`.
 - [Three ablation studies](docs/architecture/ddi-evidence.md#ablation) with separate clinical definitions and coagulation measurements. The apixaban and heparin question stays open.
 
 - [Same amount, different salts](docs/curation.md#panel-comparisons). For 034818, the TFDA registry and insert report dextromethorphan hydrobromide. All five NHI periods list the hydrochloride. Both say 10 mg. Keep the discrepancy open.

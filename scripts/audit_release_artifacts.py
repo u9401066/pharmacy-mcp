@@ -226,6 +226,7 @@ def main() -> int:
             # The private worklist must be reproducible without shipping it.
             for file in (
                 "curation.py",
+                "ddi_ablation_replay.py",
                 "tw_gap_history.py",
                 "tw_completeness.py",
                 "tw_profile_gaps.py",
