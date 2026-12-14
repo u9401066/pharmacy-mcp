@@ -1,5 +1,26 @@
 # 抗生素藥物識別交接
 
+## Tablet evidence
+
+三張藥證的仿單可回答每錠活性量。先按證號查看 `tablet_evidence.status`，只有 `label_observation` 帶回仿單與包裝的觀測值。`active_mg` 限該證每錠，`registered_mg` 保留 TFDA 43 原始重量，`label_strengths_mg` 是同一份仿單提到的規格，不能全數歸到這張藥證。
+
+| 藥證與仿單第 1.1 節 | TFDA 43 列 | 登記量 | 該證每錠活性量 | 成分比對 |
+|---|---:|---|---|---|
+| [鼎腹欣 025757](https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025757號) | 78053 | fidaxomicin 200 mg | 200 mg | 缺處方標示，停止 |
+| [斯耐瑞 028210](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第028210號) | 40044 | bedaquiline fumarate 24.18 mg | bedaquiline 20 mg | 缺處方標示，停止 |
+| [斯耐瑞 026692](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026692號) | 110856 | bedaquiline fumarate 120.89 mg | bedaquiline 100 mg | 成分候選 |
+
+```jsonl
+{"query":"fidaxomicin","sources":["tw-graph"],"context":{"system":"antibiotic","scope":"listed"}}
+{"query":"bedaquiline","sources":["tw-graph"],"context":{"system":"antibiotic","scope":"listed"}}
+{"query":"衛部藥輸字第028210號","sources":["tw-graph"]}
+{"query":"J04AK05","sources":["tw-graph"],"context":{"system":"atc","scope":"listed","expected_ingredients":["fidaxomicin"]}}
+```
+
+最後一筆故意把 fidaxomicin 配上另一個 ATC，必須停止，不能夾帶其他成分的規格。若 TFDA 37、39、41、43 的來源、列或文件連結變動，原有規格觀測不得沿用。未收錄的藥證不附 tablet_evidence，不代表沒有仿單。每錠含量不提供療程劑量、調劑或替代建議。
+
+[取件紀錄](architecture/audits/tw-20261214-selection-tablets.json)所列十份 TFDA 匯出及健保資料與 r12 和健保 r2 相符。證據包 2026.12.14.83.2 收錄三份電子仿單各兩次取件的指紋、十一份包裝首頁及一份鼎腹欣歷史仿單首頁的結構化觀測。來源位置及時間在每筆 sources。歷史檔名與上傳日不證明核准生效日。包裝以人工可讀畫面由 Agent 轉錄，尚未獨立覆核。觀測不補寫登記欄位，也不改變 52/82 或 1,231/1,402 的分母與命中數。
+
 ## Compare modes
 
 如果下游學名已知，但分類碼缺漏，獨立核對分類能找回多少台灣成分候選？[r12 實測](architecture/audits/tw-antibiotics-r12-modes.json)使用同一份下游目錄、139 筆 TFDA 成分對照、37 筆 ATC 來源及健保 r2。兩種模式都檢查藥證成分。差異在於是否允許已收錄的精確學名使用獨立分類來源。

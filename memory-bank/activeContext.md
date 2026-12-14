@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+證據包 2026.12.14.83.2 追加 [tablet_evidence](../docs/antibiotic-handoff.md#tablet-evidence)，十份 TFDA 與健保重取一致。共用仿單的 20、100 mg 按證分開，切勿以鹽重填入活性量。來源有效日未明。
+
 [下游目錄同版比較](../docs/antibiotic-handoff.md#compare-modes)使用 --compare-modes。82 筆啟用中仍有 30 筆無成分候選。單複方及前驅藥不得互推，另計 agent 回答品質。
 
 [原文重播](../docs/architecture/ddi-evidence.md#verify-ufh-cohorts)需 PMC10054854 與 PMC7280006 原始 XML。只驗這兩份，遇版本漂移停止。

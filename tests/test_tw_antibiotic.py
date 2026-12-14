@@ -455,3 +455,66 @@ def test_compare_modes_uses_same_snapshot_and_counts_catalog_rows_once():
     item["results"][1]["permit"] = "P"
     with pytest.raises(ValueError, match="Repeated"):
         compare_modes(strict, national)
+
+
+def test_shared_label_does_not_share_permit_strength_or_repair_missing_basis():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_tablets import TabletCatalog, tablet_rows
+    from pharmacy_mcp.infrastructure.storage.tw_graph import load_tablets
+
+    catalog, _ = load_tablets()
+    permit = "衛部藥輸字第028210號"
+    t = catalog.permits[permit]
+    other = catalog.permits["衛部藥輸字第026692號"]
+    assert t.label_strengths_mg == other.label_strengths_mg == [20, 100]
+    assert (t.active_mg, other.active_mg) == (20, 100)
+    assert t.registered_mg == "24.180000" and other.registered_mg == "120.890000"
+    exports = [{"id": int(i), "sha256": value} for i, value in catalog.exports.items()]
+    links = {
+        "insert_urls": [t.sources[0].url],
+        "box_urls": [s.url for s in t.sources if s.kind == "package"],
+    }
+    row = {
+        "成分名稱": t.registered_name,
+        "含量單位": "MG",
+        "含量": t.registered_mg,
+        "含量描述": "(equivalent to Bedaquiline……...20 MG )",
+        "處方標示": "",
+    }
+    product = {
+        "permit": permit,
+        "edges_truncated": False,
+        "edges": [
+            {"source": 37, "row": 1, "attributes": {"劑型": t.form}},
+            {"source": 39, "row": 2, "attributes": links},
+            {"source": 41, "row": 3, "attributes": {"代碼": t.atc, "主或次項": "主"}},
+            {"source": 43, "row": t.ingredient_row, "attributes": row},
+        ],
+    }
+
+    def check():
+        copy = deepcopy(catalog)
+        copy.permits[permit].rows_sha256 = tablet_rows(product)
+        return copy.observe(product, exports)
+
+    observation = check()
+    assert observation["active_mg"] == 20 and observation["registry_basis"] is None
+    assert catalog.observe(product, exports) == {
+        "status": "stop",
+        "reason": "tablet_rows_changed",
+    }
+    product["edges_truncated"] = True
+    assert check()["reason"] == "tablet_rows_changed"
+    product["edges_truncated"] = False
+    exports[0]["retained_from"] = "old"
+    assert check()["reason"] == "tablet_export_changed"
+    exports[0].pop("retained_from")
+    row["含量描述"] = "(equivalent to Bedaquiline......100 MG)"
+    assert check()["reason"] == "tablet_amount_conflict"
+    links["box_urls"] = [s.url for s in other.sources if s.kind == "package"]
+    assert check()["reason"] == "tablet_identification_conflict"
+    raw = catalog.model_dump(mode="json")
+    raw["permits"][permit]["active_mg"] = 100
+    with pytest.raises(ValueError, match="Inconsistent tablet"):
+        TabletCatalog.model_validate(raw)

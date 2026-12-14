@@ -69,7 +69,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [歷史仿單清單](docs/curation.md#history-inventory)保留第 66 版全部 182 張未解藥證。89 個歷史 PDF 連結中有 3 個指向同證相同檔案。
 
-**如何交給下游 Agent？** [同版目錄實測](docs/antibiotic-handoff.md#compare-modes)顯示，啟用中的 82 筆抗生素有 44 筆可用目錄 ATC 找到成分候選，加入獨立分類後有 52 筆。仍有 30 筆無候選。[抗生素辨識](docs/antibiotic-handoff.md)保留成分、劑型、單位與未解欄位。[原始研究](docs/architecture/ddi-evidence.md)目前連結 110/117 組，仍有 8 個研究終點缺證和 6 組未解差異。配對、終點與差異分開計數。
+**如何交給下游 Agent？** [每錠含量案例](docs/antibiotic-handoff.md#tablet-evidence)區分 bedaquiline 的兩種規格、鹽重及活性量。[同版目錄實測](docs/antibiotic-handoff.md#compare-modes)顯示，啟用中的 82 筆抗生素有 44 筆可用目錄 ATC 找到成分候選，加入獨立分類後有 52 筆。仍有 30 筆無候選。[抗生素辨識](docs/antibiotic-handoff.md)保留成分、劑型、單位與未解欄位。[原始研究](docs/architecture/ddi-evidence.md)目前連結 110/117 組，仍有 8 個研究終點缺證和 6 組未解差異。配對、終點與差異分開計數。
 
 [原料藥名稱對照](docs/curation.md#material-names)可追查拼法差異。已註銷藥證只供核對歷史名稱，同碼不能證明供應商或劑量當量。
 

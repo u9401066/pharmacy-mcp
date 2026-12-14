@@ -14,6 +14,7 @@ import zipfile
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
 from datetime import UTC, datetime
+from functools import lru_cache
 from pathlib import Path
 from typing import Any, TextIO
 
@@ -25,6 +26,7 @@ from pharmacy_mcp.domain.models.tw_graph import (
     normalize,
     supply_signal,
 )
+from pharmacy_mcp.domain.models.tw_tablets import TabletCatalog
 from pharmacy_mcp.domain.models.tw_vials import VialCatalog, VialSupplement
 from pharmacy_mcp.infrastructure.storage.tw_antibiotic import (
     COMBINATIONS,
@@ -72,6 +74,15 @@ SOURCES = {
 SCHEMA = "tw-graph/2"
 PERMIT = "許可證字號"
 MAX_BYTES = 256 * 1024 * 1024
+
+
+@lru_cache(maxsize=1)
+def load_tablets() -> tuple[TabletCatalog, str]:
+    raw = read_batch("tw_tablets_20261214.json")
+    digest = hashlib.sha256(raw).hexdigest()
+    if digest != "09f80866849b5b9a5cb4b1cc49df121040f45c98e6528237247ce9319d3886ae":
+        raise ValueError("Changed tablet evidence")
+    return TabletCatalog.model_validate_json(raw), digest
 
 
 def load_vials() -> tuple[VialCatalog, str]:
@@ -453,6 +464,18 @@ def query_graph(
                 vial_schema=vials.schema_id,
                 vial_sha256=vial_digest,
             )
+        tablets = None
+        if system == "permit" or (expected and not filters.vial_mg):
+            catalog, tablet_digest = load_tablets()
+            if (system == "permit" and text.strip() in catalog.permits) or (
+                expected
+                and any(
+                    key == t.atc.casefold() and expected == [t.ingredient]
+                    for t in catalog.permits.values()
+                )
+            ):
+                tablets = catalog
+                evidence["tablet_sha256"] = tablet_digest
         token = _digest(
             json.dumps(
                 [
@@ -507,6 +530,16 @@ def query_graph(
             },
         ).fetchall()
         products = [_edges(db, row[0]) for row in rows[:limit]]
+        if tablets:
+            for product in products:
+                if (entry := tablets.permits.get(product["permit"])) and (
+                    system == "permit"
+                    or (key == entry.atc.casefold() and expected == [entry.ingredient])
+                ):
+                    product["tablet_evidence"] = {
+                        "catalog_sha256": evidence["tablet_sha256"],
+                        **tablets.observe(product, info["sources"]),
+                    }
         if field := RECALL_SYSTEMS.get(system):
             for product in products:
                 matches = []

@@ -88,6 +88,24 @@ class TaiwanGraphProvider:
             warnings.append(
                 "僅比對 TFDA 主 ATC 及完整成分列。stop 必須停止。其餘仍須核實鹽類、劑型、途徑、規格與給付，不可據此選藥或替代。"
             )
+        has_tablets = False
+        for product in data["results"]:
+            if tablet := product.get("tablet_evidence"):
+                has_tablets = True
+                for proof in tablet.get("sources", []):
+                    sources.append(
+                        SourceReference(
+                            provider=self.descriptor.id,
+                            title=f"{product['permit']} · {proof['kind']} {proof['section']}",
+                            uri=proof["url"],
+                            version=proof["sha256"],
+                            retrieved_at=proof["observed_at"],
+                        )
+                    )
+        if has_tablets:
+            warnings.append(
+                "tablet_evidence 僅為該證每錠活性量的仿單與包裝觀測，尚未獨立覆核。不得移用共用仿單的其他規格、把鹽重當活性量、推定劑量或解除成分停止條件。"
+            )
         if filters.vial_mg:
             warnings.append(
                 "指定規格只看 vial_check。仿單第 1.1 節的每瓶活性含量不代表劑量、鹽重、現貨或可替代性。不得解除整證停止條件。"
@@ -131,7 +149,11 @@ class TaiwanGraphProvider:
         return ProviderResult(
             provider_id=self.descriptor.id,
             status=ResponseStatus.PARTIAL
-            if truncated or retained or filters.expected_ingredients or classification
+            if truncated
+            or retained
+            or filters.expected_ingredients
+            or classification
+            or has_tablets
             else ResponseStatus.OK,
             data=data,
             sources=sources,

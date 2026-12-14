@@ -77,7 +77,7 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Historical insert inventory](docs/curation.md#history-inventory) covers all 182 unresolved permits in v66. Three of 89 PDF links repeat a file for the same permit.
 
-**What can a downstream agent reuse?** [A paired comparison](docs/antibiotic-handoff.md#compare-modes) found Taiwan ingredient candidates for 44 of 82 active antibiotic entries using catalog ATC codes and 52 with independently sourced classifications. The [antibiotic handoff](docs/antibiotic-handoff.md) preserves ingredients, forms, units and missing fields. [Study links](docs/architecture/ddi-evidence.md) cover 110 of 117 interaction pairs. Eight endpoints lack evidence and six discrepancies remain open. Count pairs, endpoints and discrepancies separately.
+**What can a downstream agent reuse?** [Three tablet labels](docs/antibiotic-handoff.md#tablet-evidence) separate per-tablet active amounts from registered salt mass and other strengths on the same label. [A paired comparison](docs/antibiotic-handoff.md#compare-modes) found Taiwan ingredient candidates for 44 of 82 active antibiotic entries using catalog ATC codes and 52 with independently sourced classifications. The [antibiotic handoff](docs/antibiotic-handoff.md) preserves ingredients, forms, units and missing fields. [Study links](docs/architecture/ddi-evidence.md) cover 110 of 117 interaction pairs. Eight endpoints lack evidence and six discrepancies remain open. Count pairs, endpoints and discrepancies separately.
 
 [Historical ingredient names](docs/curation.md#material-names) can help resolve spelling discrepancies. Cancelled permits provide historical names only. A shared code cannot establish a current supplier or an equivalent dose.
 
