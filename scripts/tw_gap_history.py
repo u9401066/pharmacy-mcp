@@ -6,10 +6,10 @@ from hashlib import sha256
 from pathlib import Path
 
 AUDITS = Path(__file__).resolve().parents[1] / "docs/architecture/audits"
-HISTORY = "tw-gap-history-r4-v3-38.json"
-HISTORY_SHA256 = "3d07e2a754d213a2899844a38ba6c04fa57e7ce0d49d9d0772951c8ef50c3e2b"
+HISTORY = "tw-gap-history-r4-v3-41.json"
+HISTORY_SHA256 = "ec577b7e46b9edd2a480bfa2f1b78d2fa8ad5ea7a4dd9016d6267df0441e3d08"
 REPORTS = ("tw-profile-expanded-r4-v3.json",) + tuple(
-    f"tw-profile-gaps-r4-v{n}.json" for n in range(4, 39)
+    f"tw-profile-gaps-r4-v{n}.json" for n in range(4, 42)
 )
 
 

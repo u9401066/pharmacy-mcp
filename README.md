@@ -53,7 +53,7 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Profile v33](docs/curation.md) verifies three more products for 1,171/1,402 permits (83.52%). Queries retain conflicting senega units, different structure keys for two similar names, and the stated weight of coated vitamin C.
 
-[Source distributions](docs/curation.md) can reconstruct the expanded v3 cohort and v4–38 gap reports. Release checks compare each restored file byte for byte with its frozen original.
+[Source distributions](docs/curation.md) can reconstruct the expanded v3 cohort and v4–41 gap reports. Release checks compare each restored file byte for byte with its frozen original.
 
 [Profile v32](docs/curation.md) verifies seven aspirin aluminum products for 1,168/1,402 permits (83.31%). Salt mass stays separate from aspirin. Two distinct GSRS records explain a PubChem synonym conflict.
 

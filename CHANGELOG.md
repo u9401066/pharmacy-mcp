@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Source distributions now restore 39 frozen cohort reports through v41, including the latest shell and stereochemistry stops.
 - [Product reviews](docs/curation.md#product-reviews) resolve one of four products sharing a methylephedrine code and retain a separate gelatin weight discrepancy. Coverage reached 1,183/1,402.
 - [Kanzeton solution](docs/curation.md#shared-liquid) reports shared strengths per mL across three flavors. Six TFDA panels corroborate the insert. All 18 rows remain separate. Coverage reached 1,182/1,402.
 - [Release data](docs/curation.md) now stores Taiwan profile batches in one XZ member in the wheel. The source distribution retains individual JSON files and the release audit checks every original byte.
