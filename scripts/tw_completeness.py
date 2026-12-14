@@ -10,8 +10,11 @@ from curation import bind_current, read, validate
 from tw_profile_gaps import digest, reconcile
 
 from pharmacy_mcp.domain.models.tw_formulation import (
+    ALUMINUM_CODES,
+    ALUMINUM_NAME,
     EXTRACT_CODE,
     EXTRACT_NAME,
+    AluminumBatch,
     ExtractBatch,
     ProductNameFormula,
 )
@@ -127,6 +130,13 @@ def run(args):
         }
         if any(isinstance(b, ExtractBatch) for b in book.combinations):
             crosswalk[EXTRACT_CODE] = (normalize(EXTRACT_NAME), EXTRACT_NAME)
+        if any(isinstance(b, AluminumBatch) for b in book.combinations):
+            crosswalk.update(
+                {
+                    c: (normalize(term), ALUMINUM_NAME)
+                    for c, term in ALUMINUM_CODES.items()
+                }
+            )
         for batch in book.combinations:
             for formula in batch.permits.values():
                 if isinstance(formula, ProductNameFormula):
@@ -171,7 +181,9 @@ def run(args):
             p
             for p in cohort - unresolved
             if any(
-                c == EXTRACT_CODE or book.ingredients[crosswalk[c][1]].target is None
+                c == EXTRACT_CODE
+                or c in ALUMINUM_CODES
+                or book.ingredients[crosswalk[c][1]].target is None
                 for c in row_by_permit[p]
             )
         )

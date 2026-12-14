@@ -1296,3 +1296,87 @@ def test_rechecked_day_night_requires_exact_separate_columns(monkeypatch):
             "衛署藥製字第047047號",
             "有效成分及含量有效成分及含量：每膠囊中含：Acetaminophen325mg",
         )
+
+
+def test_aluminum_identity_never_projects_an_aspirin_weight_or_query():
+    from pharmacy_mcp.domain.models.tw_formulation import ALUMINUM_NAME
+
+    permit = "衛署藥製字第029243號"
+    before = load_profiles("20261214p-formulas")[0]
+    after = load_profiles("20261214q-formulas")[0]
+    batch = after.combinations[-1]
+    item = batch.permits[permit]
+    rows = [
+        {
+            "處方標示": "EACH PACKAGE (GM) CONTAINS:",
+            "含量單位": "MG",
+            "含量": mg + ".000000",
+            "含量描述": mg,
+            "成分代碼": code,
+            "成分名稱": name,
+        }
+        for code, name, mg in [
+            ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)", "300"),
+            ("2808600320", "ASPIRIN ALUMINUM", "333"),
+            ("2820000450", "CAFFEINE ANHYDROUS", "83"),
+        ]
+    ]
+    record = {
+        "permit": permit,
+        "formula_exports": batch.exports[1],
+        "facts": [],
+        "facts_truncated": False,
+        "edges_truncated": False,
+        "edges": [
+            {"source": 37, "attributes": {"劑型": "散劑"}},
+            {"source": 39, "attributes": {"insert_urls": [item.url]}},
+            *[
+                {"source": 43, "row": i, "attributes": row}
+                for i, row in enumerate(rows)
+            ],
+        ],
+    }
+    assert before.resolve(record)["formulation_stop"] == "aluminum"
+    result = after.resolve(record)
+    assert (
+        result["mapping"] == "mapped"
+        and result["prior_product_check"]["stop"] == "aluminum"
+    )
+    material = result["materials"][ALUMINUM_NAME]
+    assert material["salt_mg"] == "333" and material["aspirin_equivalent_mg"] is None
+    assert (
+        material["product_unii"] is None and material["reference_unii"] == "E33TS05V6B"
+    )
+    assert material["synonym_conflict"]["excluded_unii"] == "ED7L5F608H"
+    assert {q["query"] for q in result["interaction_queries"]} == {
+        "acetaminophen",
+        "caffeine",
+    }
+    assert set(result["mechanisms"]) == {"acetaminophen", "caffeine"}
+    for changes in (
+        {"formula_exports": {}},
+        {"permit": "衛署藥製字第000001號"},
+        {"facts_truncated": True},
+    ):
+        assert after.resolve({**record, **changes})["mapping"] != "mapped"
+    rows[1]["成分名稱"] = "ALUMINUM ACETYLSALICYLATE"
+    rejected = after.resolve(record)
+    assert not rejected["interaction_queries"] and "materials" not in rejected
+
+
+def test_salt_resolution_requires_unchanged_previous_stop_and_both_records():
+    from pharmacy_mcp.domain.models.tw_formulation import AluminumBatch
+
+    book = load_profiles("20261214q-formulas")[0]
+    batch = book.combinations[-1]
+    permit = "衛署藥製字第034517號"
+    prior = book.product_checks.permits[permit]
+    item = batch.permits[permit]
+    assert item.matches_previous(prior)
+    assert not item.matches_previous({**prior, "stop": "salt_conflict"})
+    assert not item.matches_previous(None)
+    raw = batch.model_dump()
+    del raw["references"]["ED7L5F608H-record"]
+    with pytest.raises(ValueError):
+        AluminumBatch.model_validate(raw)
+    assert not item.valid_link("衛署藥製字第020553號")

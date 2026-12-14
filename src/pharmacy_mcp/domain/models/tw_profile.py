@@ -10,8 +10,12 @@ from typing import Annotated, Any, Literal
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from pharmacy_mcp.domain.models.tw_formulation import (
+    ALUMINUM_CODES,
+    ALUMINUM_NAME,
     EXTRACT_CODE,
     EXTRACT_NAME,
+    AluminumBatch,
+    AluminumFormula,
     BatchWithStops,
     CoughBatch,
     EmbeddedFormula,
@@ -414,6 +418,7 @@ class Profiles(Strict):
         "tw-profile/29",
         "tw-profile/30",
         "tw-profile/31",
+        "tw-profile/32",
     ]
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
@@ -681,6 +686,7 @@ class Profiles(Strict):
                 ("tw-profile/28", "tw-profile/29"),
                 ("tw-profile/29", "tw-profile/30"),
                 ("tw-profile/30", "tw-profile/31"),
+                ("tw-profile/31", "tw-profile/32"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
             or bool(self.variants)
@@ -700,6 +706,7 @@ class Profiles(Strict):
                     "tw-profile/29",
                     "tw-profile/30",
                     "tw-profile/31",
+                    "tw-profile/32",
                 }
             )
             or len(self.combinations)
@@ -716,9 +723,11 @@ class Profiles(Strict):
                 "tw-profile/29": 10,
                 "tw-profile/30": 11,
                 "tw-profile/31": 12,
+                "tw-profile/32": 13,
             }.get(batch.version, 0)
             or (
                 self.product_checks is not None
+                and not isinstance(batch, AluminumBatch)
                 and bool(self.product_checks.permits.keys() & batch.permits.keys())
             )
             or bool(self.salt_conflicts.keys() & batch.permits.keys())
@@ -728,6 +737,7 @@ class Profiles(Strict):
             or (batch.version == "tw-profile/26") != isinstance(batch, MultiBatch)
             or (batch.version == "tw-profile/27") != isinstance(batch, ExtractBatch)
             or (batch.version == "tw-profile/29") != isinstance(batch, CoughBatch)
+            or (batch.version == "tw-profile/32") != isinstance(batch, AluminumBatch)
             or (batch.version == "tw-profile/31") != isinstance(batch, ObservedBatch)
             or (batch.version == "tw-profile/30") != isinstance(batch, ProductNameBatch)
             or batch.base_sha256 != base_sha256
@@ -766,6 +776,20 @@ class Profiles(Strict):
             if EXTRACT_CODE in code_index or EXTRACT_NAME in self.ingredients:
                 raise ValueError("Material cannot be a molecular ingredient")
             code_index[EXTRACT_CODE] = EXTRACT_NAME
+        if isinstance(batch, AluminumBatch):
+            if (
+                not self.product_checks
+                or self.product_checks.exports != batch.exports
+                or ALUMINUM_NAME in self.ingredients
+                or ALUMINUM_CODES.keys() & code_index.keys()
+                or any(
+                    not isinstance(f, AluminumFormula)
+                    or not f.matches_previous(self.product_checks.permits.get(p))
+                    for p, f in batch.permits.items()
+                )
+            ):
+                raise ValueError("Unverified prior salt stop or conflicting name")
+            code_index.update(dict.fromkeys(ALUMINUM_CODES, ALUMINUM_NAME))
         for item in batch.permits.values():
             index = code_index
             if isinstance(item, ProductNameFormula):
@@ -804,6 +828,7 @@ class Profiles(Strict):
                 "tw-profile/29",
                 "tw-profile/30",
                 "tw-profile/31",
+                "tw-profile/32",
                 "tw-profile/16",
                 "tw-profile/17",
                 "tw-profile/18",
@@ -882,6 +907,21 @@ class Profiles(Strict):
                 if record.get("formula_exports") in batch.exports
                 else "source_version"
             )
+        check = None
+        if self.product_checks and record["permit"] in self.product_checks.permits:
+            conflict = conflict or self.product_checks.conflict(record)
+            if not conflict:
+                check = deepcopy(self.product_checks.permits[record["permit"]])
+                if isinstance(formula, AluminumFormula):
+                    if not formula.matches_previous(check):
+                        conflict = "prior_check"
+                else:
+                    conflict = check.get("stop")
+        if isinstance(formula, AluminumFormula) and not conflict:
+            crosswalk[formula.code] = (
+                normalize(ALUMINUM_CODES[formula.code]),
+                ALUMINUM_NAME,
+            )
         if isinstance(formula, ProductNameFormula) and not conflict:
             crosswalk[formula.code] = (
                 normalize(formula.registered),
@@ -915,12 +955,6 @@ class Profiles(Strict):
             isinstance(formula, (PrintedFormula, MultiFormula, ExtractFormula))
             and bool(formula.marks)
         )
-        check = None
-        if self.product_checks and record["permit"] in self.product_checks.permits:
-            conflict = self.product_checks.conflict(record)
-            if not conflict:
-                check = deepcopy(self.product_checks.permits[record["permit"]])
-                conflict = check.get("stop")
         discrepancy = self.salt_conflicts.get(record["permit"])
         mismatch = None
         if discrepancy:
@@ -984,7 +1018,11 @@ class Profiles(Strict):
         if discrepancy and not mismatch:
             result["salt_conflict"] = discrepancy.model_dump(mode="json")
         if check:
-            result["product_check"] = {
+            result[
+                "prior_product_check"
+                if isinstance(formula, AluminumFormula)
+                else "product_check"
+            ] = {
                 "review": "unreviewed",
                 "jurisdiction": "TW",
                 "effective_on": None,
@@ -1031,6 +1069,36 @@ class Profiles(Strict):
         if reason != "mapped":
             return result
         for name in known:
+            if (
+                name == ALUMINUM_NAME
+                and isinstance(batch, AluminumBatch)
+                and isinstance(formula, AluminumFormula)
+            ):
+                result["materials"] = {
+                    name: {
+                        "code": formula.code,
+                        "scope": "registered_salt_only",
+                        "basis": formula.basis,
+                        "salt_mg": formula.mg_by_code[formula.code],
+                        "aspirin_equivalent_mg": None,
+                        "ddi_status": "not_assessed",
+                        "target": None,
+                        "product_unii": None,
+                        "registry_alias_truncated": formula.code == "2808600200",
+                        "reference_unii": "E33TS05V6B",
+                        "active_moiety": {"name": "aspirin", "unii": "R16CO5Y76E"},
+                        "synonym_conflict": {
+                            "cid": 3032790,
+                            "excluded_unii": "ED7L5F608H",
+                            "reason": "different_stoichiometry",
+                        },
+                        "references": {
+                            k: v.model_dump(mode="json")
+                            for k, v in batch.references.items()
+                        },
+                    }
+                }
+                continue
             if name == EXTRACT_NAME and isinstance(batch, ExtractBatch) and formula:
                 result["materials"] = {
                     name: {

@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第三十一版](architecture/audits/tw-profile-gaps-r4-v31.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第三十二版](architecture/audits/tw-profile-gaps-r4-v32.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v31.json .cache/v31-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v30.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v32.json .cache/v32-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v31.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -538,16 +538,35 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/case
 cmp .cache/cases31.json docs/architecture/audits/tw-profile-cases-r11-v31.json
 ```
 
+### 鋁鹽、活性部分與相衝突的異名
+
+[第三十二版](architecture/audits/tw-profile-gaps-r4-v32.json)由 1,161 增至 1,168/1,402（82.81% → 83.31%），零退步。119 張成分未完整，115 張含混。869 張已映射仍有至少一項未知或多重標的，前次 862 張。原始研究缺口 8 組、未解差異 6 組、未連結配對 7 組。TFDA r11、健保 r2 沿用同一快照。增量來自隨包的逐證成分資料。
+
+[逐證來源](architecture/audits/tw-aspirin-aluminum-r11-v32.json)涵蓋 v31 僅缺 2808600200 或 2808600320 的全部七張。5 份 PDF 兩次取得位元相同，Agent 核對第一頁證號與成分。2 份 HTML 兩次核對第 1.1 節與正規化第 2 節。未獨立覆核。016751、016861、018750、020553、034517 的 2808600200 主名完整，後方括註截斷，僅以 ALUMINUM BIS(ACETYLSALICYLATE) 與同證仿單異名核對，拒絕延伸括註。019260、029243 的 2808600320 為 ASPIRIN ALUMINUM。只在兩版完整登記列、劑型、標示基準、各項含量、仿單與來源版本吻合時啟用。
+
+[PubChem CID 3032790](https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/aspirin%20aluminum/synonyms/JSON) 異名列出兩個 UNII。[GSRS E33TS05V6B 第 16 版](https://gsrs.ncats.nih.gov/api/v1/substances/E33TS05V6B) 列出對應主名及仿單用字，組成為 `2C9H7O4.Al.HO`，活性部分為 aspirin（R16CO5Y76E）。[ED7L5F608H 第 6 版](https://gsrs.ncats.nih.gov/api/v1/substances/ED7L5F608H) 的組成為 `3C9H7O4.Al`。兩者不合併。保留名稱參照及差異，台灣產品的實際 UNII、化驗規格、等效劑量與適用機制仍未知。
+
+以 `{"query":"衛署藥製字第029243號","sources":["tw-profile"],"context":{"compare_permit":"衛署藥製字第019260號","interactor":"warfarin"}}` 查詢。`materials["aspirin aluminum"]` 分別為每包 1 公克中 333 mg、每膠囊 67.50 mg。兩者的 `aspirin_equivalent_mg` 皆為空。僅其餘已建檔成分參與 DDI，不能推定整張處方安全或可替代。[420 項重播](architecture/audits/tw-profile-cases-r11-v32.json)保留 413 項原結果。020553、034517、029243 以相同來源檔及新增身分證據更新，回傳 `prior_product_check`，原版三筆仍可重播。
+
+本機原件依來源表命名為 `unii-<references 鍵>.json`、`unii-first-<完整證號>.pdf` 和 `unii-latest-<完整證號>.pdf`，網頁改用 `.html`。指紋改變須另建觀測。評估說明 Markdown、LangGraph 示例及已取代的 r2、r3、早期來源選擇與 v31 完整度報告隨 Git 保存，原始碼發行包保留評估資料及鎖檔。
+
+```bash
+uv run --locked python scripts/tw_formulation_aluminum.py .cache/tw/r4.db .cache/tw/r11.db .cache/aluminum32 .cache/formulas32.json
+cmp .cache/formulas32.json src/pharmacy_mcp/data/tw_profile_formulations_20261214q.json
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases32.json
+cmp .cache/cases32.json docs/architecture/audits/tw-profile-cases-r11-v32.json
+```
+
 ### 固定分母驗收
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第三十版、第三十一版。第二步固定第三十一版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v31.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第三十一版、第三十二版。第二步固定第三十二版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v32.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v31.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v32.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

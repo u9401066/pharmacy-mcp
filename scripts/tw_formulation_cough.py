@@ -13,6 +13,8 @@ from tw_small_products import check_file
 
 from pharmacy_mcp.domain.models.tw_facts import indication_text
 from pharmacy_mcp.domain.models.tw_formulation import (
+    ALUMINUM_NAME,
+    AluminumBatch,
     CoughBatch,
     CoughFormula,
     CoughStop,
@@ -236,7 +238,7 @@ def check_products(batch, base, r4, r11, previous, mapping):
     rows = {x["permit"]: x["rows"] for x in base["gaps"]}
     before, digest = load_profiles(previous)
     after = before.with_formulas(batch, digest)
-    cohort = [*batch.permits, *batch.stops]
+    cohort = [*batch.permits, *getattr(batch, "stops", {})]
     for i, path in enumerate((r4, r11)):
         info, records = profile_inputs(path, cohort)
         if not i and info["snapshot"] != base["snapshot"]:
@@ -252,9 +254,13 @@ def check_products(batch, base, r4, r11, previous, mapping):
                 raise ValueError("Changed source or baseline for " + p)
             result = after.resolve(r)
             if p in batch.permits:
-                if result["mapping"] != "mapped" or len(result["mechanisms"]) != len(
-                    batch.permits[p].mg_by_code
+                if set(result.get("materials", {})) != (
+                    {ALUMINUM_NAME} if isinstance(batch, AluminumBatch) else set()
                 ):
+                    raise ValueError("Unexpected material identity")
+                if result["mapping"] != "mapped" or len(result["mechanisms"]) + len(
+                    result.get("materials", {})
+                ) != len(batch.permits[p].mg_by_code):
                     raise ValueError(
                         f"Check formula for {p}: {result.get('formulation_stop')}"
                     )

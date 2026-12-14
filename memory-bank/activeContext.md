@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[第三十二版](../docs/curation.md)核對 7 張 aspirin aluminum 藥證，達 1,168/1,402（83.31%）。分開鋁鹽標示量與 aspirin 母體，保留 PubChem 異名與 GSRS 組成差異。
+
 [第三十一版](../docs/curation.md)重查 25 張含混藥證。3 張核實完整成分，22 張回傳停止原因。固定群組達 1,161/1,402（82.81%）。查詢 048683 可分辨日夜錠，藥證層級停止合併。
 
 [交互作用查證](../docs/architecture/ddi-evidence.md)新增 E3810-A001-102 與 CVT 3011。查台灣 digoxin 藥證與 rabeprazole 時，仿單和試驗的維持量差異會觸發 `do_not_infer_dose`。

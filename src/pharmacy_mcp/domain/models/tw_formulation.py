@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Mapping, Sequence
 from decimal import Decimal
 from typing import Annotated, Any, Literal
 
@@ -54,7 +55,7 @@ MARKS = {
 }
 
 
-def rows_digest(rows: list[dict[str, str]]) -> str:
+def rows_digest(rows: Sequence[Mapping[str, object]]) -> str:
     """Row numbers may shift across exports. Keep the full ordered raw values."""
     return hashlib.sha256(
         json.dumps(
@@ -1438,6 +1439,117 @@ class ObservedStop(ObservedSource):
         return None
 
 
+# The primary name before the second parenthesis is complete. The remainder
+# of the registry field is truncated and must never become an alias.
+ALUMINUM_NAME = "aspirin aluminum"
+ALUMINUM_CODES = {
+    "2808600200": "ALUMINUM BIS(ACETYLSALICYLATE)(ALUMINUM ACETYLSALICYLA",
+    "2808600320": "ASPIRIN ALUMINUM",
+}
+ALUMINUM_LABELS = {
+    "016751": (
+        "Each Tablet contains",
+        "糖衣錠",
+        "tablet",
+        9,
+        "2808600200",
+        "Aluminum Aspirin",
+    ),
+    "016861": ("每膠囊含", "膠囊劑", "capsule", 8, "2808600200", "Aluminum Aspirin"),
+    "018750": (
+        "Each Capsule contains",
+        "膠囊劑",
+        "capsule",
+        9,
+        "2808600200",
+        "Aluminum Aspirin",
+    ),
+    "019260": ("每膠囊含", "膠囊劑", "capsule", 9, "2808600320", "Aspirin Aluminium"),
+    "020553": ("每粒含有", "錠劑", "tablet", 3, "2808600200", "Aluminum Aspirin"),
+    "029243": (
+        "每包(1公克)中含有",
+        "散劑",
+        "pack_1g",
+        3,
+        "2808600320",
+        "Aspirin Aluminum",
+    ),
+    "034517": ("每錠含", "錠劑", "tablet", 4, "2808600200", "Aspirin Aluminum"),
+}
+
+
+class AluminumFormula(Formula, ObservedSource):
+    section: Literal["1.1", "PDF p.1 成分"]
+    heading: str
+    printed_permit: str | None
+    title_form: Literal["保利痛錠"] | None
+    code: Literal["2808600200", "2808600320"]
+    label_name: str
+    prior_check_sha256: Digest | None
+    mg_by_code: dict[Code, Amount] = Field(min_length=3, max_length=9)
+
+    def compatible_form(self) -> bool:
+        return (
+            (self.section == "1.1") == (self.printed_permit is None)
+            and self.mg_by_code.keys() & ALUMINUM_CODES.keys() == {self.code}
+            and super().compatible_form()
+        )
+
+    def valid_link(self, permit: str) -> bool:
+        k = permit[-7:-1]
+        return (
+            permit == "衛署藥製字第" + k + "號"
+            and ALUMINUM_LABELS.get(k)
+            == (
+                self.heading,
+                self.form,
+                self.basis,
+                len(self.mg_by_code),
+                self.code,
+                self.label_name,
+            )
+            and (self.title_form is not None) == (k == "020553")
+            and self.printed_permit
+            == (
+                None if k in {"016861", "019260"} else permit.replace("020553", "20553")
+            )
+            and super().valid_link(permit)
+        )
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if [r["成分名稱"] for r in rows if r["成分代碼"] == self.code] != [
+            ALUMINUM_CODES[self.code]
+        ]:
+            return "name_mismatch"
+        if self.title_form:
+            if {r["處方標示"] for r in rows} != {"EACH TABLET (400MG) CONTAINS:"}:
+                return "basis"
+            return self.check_amounts(rows)
+        return super().check_rows(rows)
+
+    def matches_previous(self, prior: dict[str, Any] | None) -> bool:
+        if not prior:
+            return self.prior_check_sha256 is None and len(self.mg_by_code) > 4
+        return (
+            rows_digest([prior]) == self.prior_check_sha256
+            and prior["stop"]
+            == ("truncated" if self.code == "2808600200" else "aluminum")
+            and prior["missing_codes"] == [self.code]
+            and prior["links"] == [self.url]
+            and prior["latest"]["document_sha256"] == self.document_sha256
+            and set(prior["rows_sha256"]) == {self.rows_sha256}
+            and prior["form"] == self.form
+        )
+
+
+class RegistryObservation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    url: str
+    observed_at: AwareDatetime
+    version: str | None
+    document_sha256: Digest
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[
@@ -1457,12 +1569,14 @@ class FormulationBatch(BaseModel):
         "tw-profile/29",
         "tw-profile/30",
         "tw-profile/31",
+        "tw-profile/32",
     ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
     permits: dict[
         str,
-        ServingFormula
+        AluminumFormula
+        | ServingFormula
         | ProductNameFormula
         | CoughFormula
         | ExtractFormula
@@ -1499,7 +1613,10 @@ class FormulationBatch(BaseModel):
             raise ValueError("Missing product name evidence")
         if self.version == "tw-profile/31" and not isinstance(self, ObservedBatch):
             raise ValueError("Missing observed products")
+        if self.version == "tw-profile/32" and not isinstance(self, AluminumBatch):
+            raise ValueError("Missing substance references")
         allowed = {
+            "tw-profile/32": (AluminumFormula,),
             "tw-profile/31": (ServingFormula,),
             "tw-profile/30": (ProductNameFormula,),
             "tw-profile/29": (CoughFormula,),
@@ -1646,6 +1763,22 @@ class ObservedBatch(FormulationBatch):
             for p, stop in self.stops.items()
         ):
             raise ValueError("Invalid or overlapping observed stops")
+        return self
+
+
+class AluminumBatch(FormulationBatch):
+    version: Literal["tw-profile/32"]
+    references: dict[str, RegistryObservation]
+
+    @model_validator(mode="after")
+    def verify_references(self) -> AluminumBatch:
+        docs = {k: v.model_dump(mode="json") for k, v in self.references.items()}
+        if (
+            set(self.permits) != {"衛署藥製字第" + k + "號" for k in ALUMINUM_LABELS}
+            or rows_digest([docs])
+            != "f1451bb8a4d645d68e11749071e2eb634da9a06b0a0ca82b30813ab37b4fa20b"
+        ):
+            raise ValueError("Unverified substance references or permits")
         return self
 
 

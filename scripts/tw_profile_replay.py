@@ -8,7 +8,9 @@ from pathlib import Path
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.tw_formulation import (
+    ALUMINUM_NAME,
     EXTRACT_NAME,
+    AluminumFormula,
     BatchWithStops,
     CoughFormula,
     EmbeddedFormula,
@@ -146,7 +148,8 @@ async def replay():
             "內衛藥製字第010387號",
         ]
     )
-    checked = book.product_checks.permits if book.product_checks else {}
+    prior = book.product_checks.permits if book.product_checks else {}
+    checked = {p: e for p, e in prior.items() if p not in formulas}
     additional.extend(
         (
             p,
@@ -236,6 +239,7 @@ async def replay():
                     CoughFormula,
                     ProductNameFormula,
                     ServingFormula,
+                    AluminumFormula,
                     ExtractFormula,
                     ReconciledFormula,
                     SaltFormula,
@@ -287,7 +291,29 @@ async def replay():
                 raise ValueError(f"Missing salt conflict for {permit}")
         entry = formulas.get(permit) or stops.get(permit)
         multi = {}
-        if isinstance(entry, (ServingFormula, ObservedStop)):
+        if isinstance(entry, AluminumFormula):
+            material = product["materials"][ALUMINUM_NAME]
+            refs = {(s.uri, s.version) for s in response.sources}
+            if (
+                material["aspirin_equivalent_mg"] is not None
+                or material["product_unii"] is not None
+                or any(
+                    q["query"] in {ALUMINUM_NAME, "aspirin"}
+                    for q in product["interaction_queries"]
+                )
+                or not all(
+                    (v["url"], v["document_sha256"]) in refs
+                    for v in material["references"].values()
+                )
+                or not any("不換算 aspirin" in w for w in response.warnings)
+            ):
+                raise ValueError("Missing identity evidence or unsupported inference")
+            if permit in prior:
+                if product["prior_product_check"]["stop"] != prior[permit]["stop"]:
+                    raise ValueError("Missing historical stop")
+                multi["prior_stop"] = prior[permit]["stop"]
+            multi["materials"] = product["materials"]
+        if isinstance(entry, (ServingFormula, ObservedStop, AluminumFormula)):
             if not any(
                 s.uri == entry.url and s.version == entry.latest_sha256
                 for s in response.sources
@@ -366,6 +392,7 @@ async def replay():
                         CoughFormula,
                         ProductNameFormula,
                         ServingFormula,
+                        AluminumFormula,
                         ExtractFormula,
                         PageFormula,
                         EmbeddedFormula,

@@ -1,0 +1,160 @@
+{
+  "before": "dd606cd18110b6fdc92aac6af2af7a4a7062cecb5c60949a63b28c309af835d4",
+  "after": "45c79da365917a5d87ca69250da38efb1efacb420e3f1ca4f0dfc83ba6d22de2",
+  "profile_report_sha256": "16b599fa4a77f28962f47fc2ed77f5121efd5844334ffd8a1a52384c83948e93",
+  "queue_sha256": "ca3ed6414a6c0a16de7db0fb62c724b5148d714b5e9dba3475584c47cc11d1ce",
+  "binding": {
+    "profile": "tw-profile/32",
+    "profile_sha256": "e97348f2064f1171f95de7d2137224dc32e5b79acc6f847ad39b1c0b1c4e18ab",
+    "ddi_snapshot": "8c02953ae97b89237b7866ece6df8c168188c5dbc5a9b125dc1924bb7ca50c37",
+    "open": {
+      "endpoint": 8,
+      "signal": 6
+    },
+    "status": "bound_unreviewed"
+  },
+  "coverage": {
+    "listed": {
+      "before": 22281,
+      "after": 22281,
+      "missing": 0
+    },
+    "ingredient_code": {
+      "before": 19696,
+      "after": 19703,
+      "missing": 2578
+    },
+    "atc": {
+      "before": 21534,
+      "after": 21537,
+      "missing": 744
+    },
+    "insert_links": {
+      "before": 18981,
+      "after": 18981,
+      "missing": 3300
+    },
+    "permit_mappings": {
+      "before": 1431,
+      "after": 3474,
+      "missing": 18807
+    },
+    "label_candidates": {
+      "before": 11,
+      "after": 207,
+      "missing": 22074
+    },
+    "reviewed": {
+      "before": 0,
+      "after": 0,
+      "missing": 22281
+    }
+  },
+  "retained_exports": [],
+  "tfda43": {
+    "id": 43,
+    "url": "https://data.gov.tw/dataset/9121",
+    "sha256": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+    "rows": 126078,
+    "unmatched_at_import": 0,
+    "empty_marker": false
+  },
+  "codes_verified": 118,
+  "profile_cohort": 1402,
+  "all_raw_rows_have_unambiguous_code_name": 1402,
+  "profile_mapping": {
+    "incomplete": 119,
+    "mapped": 1168,
+    "ambiguous": 115
+  },
+  "unresolved_profiles": 234,
+  "unmapped_targets_in_mapped_permits": 869,
+  "pairs": 112,
+  "linked_pairs": 105,
+  "nhi": {
+    "before": {
+      "source_url": "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001",
+      "sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+      "resource_id": "A21030000I-E41001-001",
+      "schema_version": "3",
+      "indexed_at": "2026-12-13T14:17:53.411236+00:00",
+      "row_count": "225124"
+    },
+    "after": {
+      "source_url": "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001",
+      "sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+      "resource_id": "A21030000I-E41001-001",
+      "schema_version": "3",
+      "indexed_at": "2026-12-14T01:26:58.652632+00:00",
+      "row_count": "225124"
+    },
+    "source_changed": false
+  },
+  "profile_stop_reasons_overlapping": {
+    "over_component_limit": 213,
+    "uncurated_code": 119,
+    "no_link": 2,
+    "component_scope": 2,
+    "spelling": 22,
+    "active_boundary": 1,
+    "no_permit": 2,
+    "basis_typo": 5,
+    "duplicate_ingredient": 34,
+    "product_title": 1,
+    "missing_basis": 13,
+    "stereochemistry": 7,
+    "salt_unspecified": 1,
+    "no_insert": 1,
+    "extract_name": 2,
+    "hydration": 7,
+    "repeated_rows": 8,
+    "amount_conflict": 11,
+    "permit_spelling": 1,
+    "heading": 1,
+    "tannate": 2,
+    "mechanism": 2,
+    "preparation": 2,
+    "partial_page": 1,
+    "basis_mismatch": 3,
+    "component_form": 1,
+    "truncated_marks": 1,
+    "flavor_scope": 2,
+    "missing_amount": 2,
+    "missing_unit": 2,
+    "title_conflict": 1,
+    "equivalent_mass": 3,
+    "unclear_permit": 1,
+    "narrative": 1,
+    "coating": 1,
+    "missing_extract": 1,
+    "abbreviation": 1,
+    "salt_conflict": 2,
+    "ingredient_conflict": 2,
+    "numbered_groups": 1,
+    "unit_conflict": 1,
+    "salt_basis": 1,
+    "layers": 1,
+    "effervescent": 1,
+    "day_night": 5,
+    "role": 1,
+    "alias": 1,
+    "extra_identifier": 1,
+    "salt_spelling": 1,
+    "multiple_pages": 1,
+    "unclear_salt": 1
+  },
+  "blockers": {
+    "ingredient_code": 2578,
+    "atc": 744,
+    "insert_links": 3300,
+    "permit_mappings": 18807,
+    "label_candidates": 22074,
+    "reviewed": 22281,
+    "unresolved_profiles": 234,
+    "unmapped_targets_in_mapped_permits": 869,
+    "endpoint": 8,
+    "signal": 6,
+    "unlinked_pairs": 7
+  },
+  "status": "incomplete"
+}

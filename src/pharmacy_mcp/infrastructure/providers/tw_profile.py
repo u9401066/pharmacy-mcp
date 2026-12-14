@@ -16,6 +16,7 @@ from pharmacy_mcp.domain.models.response import (
     SourceReference,
 )
 from pharmacy_mcp.domain.models.tw_formulation import (
+    AluminumBatch,
     CoughBatch,
     ExtractBatch,
     FormulationBatch,
@@ -78,6 +79,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214n-formulas",
         "20261214o-formulas",
         "20261214p-formulas",
+        "20261214q-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -94,6 +96,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 "20261214n-formulas": CoughBatch,
                 "20261214o-formulas": ProductNameBatch,
                 "20261214p-formulas": ObservedBatch,
+                "20261214q-formulas": AluminumBatch,
             }
             model = models.get(key, FormulationBatch)
             book = book.with_formulas(
@@ -224,6 +227,23 @@ class TaiwanProfileProvider:
                 )
                 warnings.append(p["permit"] + " 暫停映射。" + stop["next_step"])
             for material in p.get("materials", {}).values():
+                if material["scope"] == "registered_salt_only":
+                    for key, ref in material["references"].items():
+                        cite(
+                            "PubChem CID 3032790"
+                            if key == "synonyms"
+                            else "GSRS · " + key,
+                            ref["url"],
+                            ref["document_sha256"],
+                        )
+                    warnings.append(
+                        "Aspirin aluminum 僅核對登記鋁鹽。PubChem 異名含不同組成的 UNII，GSRS 分別列出含兩個與三個乙醯水楊酸根的物質。未指派產品 UNII，不換算 aspirin 等重，不自動查詢該鹽或母體交互作用。"
+                    )
+                    if material["registry_alias_truncated"]:
+                        warnings.append(
+                            "TFDA 43 括註截斷，只核對完整主名與仿單，不補寫別名。"
+                        )
+                    continue
                 ctx = material["context_only"]
                 cite(
                     "NCCIH · Licorice Root · " + ctx["section"],
