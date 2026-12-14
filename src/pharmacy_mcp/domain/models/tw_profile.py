@@ -54,6 +54,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
 )
 from pharmacy_mcp.domain.models.tw_graph import normalize
 from pharmacy_mcp.domain.models.tw_package_review import PackageBatch, UnitBatch
+from pharmacy_mcp.domain.models.tw_preparation import CAPSULE, DRINK, Preparation
 from pharmacy_mcp.domain.models.tw_product_review import (
     DL_CODE,
     DL_NAME,
@@ -532,6 +533,7 @@ class UnitStop(Strict):
 
 
 class MechanismBatch(Strict):
+    preparations: dict[str, Preparation] = Field(default_factory=dict)
     pack_checks: dict[str, PackCheck] = Field(default_factory=dict)
     unit_stops: dict[str, UnitStop] = Field(default_factory=dict)
     units: dict[str, ProductUnit] = Field(default_factory=dict)
@@ -555,6 +557,7 @@ class MechanismBatch(Strict):
         "tw-profile/39",
         "tw-profile/47",
         "tw-profile/48",
+        "tw-profile/49",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -618,6 +621,7 @@ class Profiles(Strict):
         "tw-profile/46",
         "tw-profile/47",
         "tw-profile/48",
+        "tw-profile/49",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -625,6 +629,7 @@ class Profiles(Strict):
     shared_liquids: SharedLiquidBatch | None = None
     units: dict[str, ProductUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
+    preparations: dict[str, Preparation] = Field(default_factory=dict)
     pack_checks: dict[str, PackCheck] = Field(default_factory=dict)
     unit_stops: dict[str, UnitStop] = Field(default_factory=dict)
     strengths: TabletSeries | None = None
@@ -729,6 +734,7 @@ class Profiles(Strict):
                 ("tw-profile/38", "tw-profile/39"),
                 ("tw-profile/46", "tw-profile/47"),
                 ("tw-profile/47", "tw-profile/48"),
+                ("tw-profile/48", "tw-profile/49"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -789,6 +795,20 @@ class Profiles(Strict):
         elif batch.salt_forms or batch.salt_conflicts:
             raise ValueError("Unexpected salt identity batch")
         result = self.model_copy(deep=True)
+        if batch.version == "tw-profile/49":
+            if (
+                not self.product_checks
+                or batch.entries
+                or set(batch.preparations) != {CAPSULE, DRINK}
+                or any(
+                    not prep.matches_prior(p, self.product_checks.permits[p])
+                    for p, prep in batch.preparations.items()
+                )
+            ):
+                raise ValueError("Unbound preparation evidence")
+            result.preparations = deepcopy(batch.preparations)
+        elif batch.preparations:
+            raise ValueError("Unexpected preparation evidence")
         if batch.version == "tw-profile/48":
             if (
                 not self.product_checks
@@ -855,7 +875,11 @@ class Profiles(Strict):
             and aliases != batch.alias_sources.keys()
         ) or not batch.alias_sources.keys() <= aliases:
             raise ValueError("Missing or unrelated alias evidence")
-        if not batch.entries and (batch.version != "tw-profile/7" or not aliases):
+        if (
+            not batch.entries
+            and not batch.preparations
+            and (batch.version != "tw-profile/7" or not aliases)
+        ):
             raise ValueError("Empty mechanism batch")
         result.alias_sources.update(batch.alias_sources)
         for name, names in batch.additional_names.items():
@@ -1335,6 +1359,20 @@ class Profiles(Strict):
                         conflict = "prior_check"
                 else:
                     conflict = check.get("stop")
+        prep = self.preparations.get(record["permit"])
+        if prep:
+            if check and conflict == "equivalent_mass" and prep.matches(record):
+                conflict = prep.stop
+                if not conflict:
+                    for code, part in prep.parts.items():
+                        if part.ingredient:
+                            crosswalk[code] = (
+                                normalize(part.registered_name),
+                                part.ingredient,
+                            )
+            else:
+                conflict = conflict if not check else "preparation_version"
+                prep = None
         pack = self.pack_checks.get(record["permit"])
         if pack:
             if check and conflict == "mechanism" and pack.matches(record):
@@ -1503,12 +1541,15 @@ class Profiles(Strict):
             }
         if discrepancy and not mismatch:
             result["salt_conflict"] = discrepancy.model_dump(mode="json")
+        if prep:
+            result["preparation_check"] = prep.model_dump(mode="json")
         if pack:
             result["pack_check"] = pack.model_dump(mode="json")
         if check:
             result[
                 "prior_product_check"
                 if pack
+                or prep
                 or isinstance(formula, AluminumFormula)
                 or (review and review.shells)
                 else "product_check"

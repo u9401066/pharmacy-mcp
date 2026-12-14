@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/48"
+    assert data["schema"] == "tw-profile/49"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -2112,7 +2112,7 @@ def test_pack_composition_cannot_promote_experimental_binding_to_product_evidenc
     from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
     before, digest = load_profiles("20261214p")
-    book, _ = load_profiles()
+    book, _ = load_profiles("20261214q")
     batch = MechanismBatch.model_validate_json(
         read_batch("tw_profile_mechanisms_20261214q.json")
     )
@@ -2194,4 +2194,109 @@ def test_pack_composition_cannot_promote_experimental_binding_to_product_evidenc
         before.extend(changed, digest)
     batch.entries[ACID].ingredient.target = "HMGB1"
     with pytest.raises(ValueError, match="experimental binding"):
+        before.extend(batch, digest)
+
+
+def test_preparation_mass_requires_the_same_permit_rows_insert_and_boxes():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_preparation import CAPSULE, DRINK
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    before, digest = load_profiles("20261214q")
+    book, _ = load_profiles()
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214r.json")
+    )
+    assert before.extend(batch, digest) == book
+    prep = book.preparations[CAPSULE]
+    edges = [
+        {"source": 37, "attributes": {"中文品名": prep.title, "劑型": "膠囊劑"}},
+        {
+            "source": 39,
+            "attributes": {
+                "insert_urls": [prep.insert.url],
+                "box_urls": [doc.url for doc in prep.packages],
+            },
+        },
+    ]
+    for n, (code, term, amount, description) in enumerate(
+        [
+            (
+                "2808000150",
+                "PARACETAMOL DC",
+                "209.910000",
+                "paracetamol...200.0 mg\ngelatin....9.91 mg",
+            ),
+            (
+                "8816000130",
+                "ASCORBIC ACID FC",
+                "157.560000",
+                "ascorbic acid....150 mg\nglycerol tristearate....7.56 mg",
+            ),
+            ("2820000400", "CAFFEINE", "25.000000", ""),
+            ("0400000810", "CHLORPHENIRAMINE MALEATE", "2.500000", ""),
+        ],
+        1,
+    ):
+        edges.append(
+            {
+                "source": 43,
+                "row": n,
+                "attributes": {
+                    "成分代碼": code,
+                    "成分名稱": term,
+                    "含量": amount,
+                    "含量單位": "MG",
+                    "含量描述": description,
+                    "處方標示": "Each capsule contains：",
+                },
+            }
+        )
+    record = {
+        "permit": CAPSULE,
+        "formula_exports": book.product_checks.exports[0],
+        "edges": edges,
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "facts": [],
+    }
+    assert before.resolve(record)["formulation_stop"] == "equivalent_mass"
+    product = book.resolve(record)
+    assert product["mapping"] == "mapped"
+    assert set(product["mechanisms"]) == {
+        "acetaminophen",
+        "ascorbic acid",
+        "caffeine",
+        "chlorpheniramine",
+    }
+    assert product["preparation_check"]["parts"]["2808000150"]["declared_mg"] == "200"
+    for index, key, value in [
+        (0, "劑型", "散劑"),
+        (1, "box_urls", []),
+        (1, "insert_urls", []),
+        (2, "含量", "200.000000"),
+        (3, "含量描述", ""),
+        (4, "含量單位", "G"),
+    ]:
+        altered = deepcopy(record)
+        altered["edges"][index]["attributes"][key] = value
+        result = book.resolve(altered)
+        assert not result["interaction_queries"] and "preparation_check" not in result
+    for changed in [
+        {"permit": "衛署藥輸字第999999號"},
+        {"formula_exports": {}},
+        {"facts_truncated": True},
+        {"edges": edges + [edges[-1]]},
+    ]:
+        result = book.resolve({**record, **changed})
+        assert not result["mechanisms"] and "preparation_check" not in result
+    powder = batch.preparations[DRINK]
+    assert (
+        powder.parts["8816000620"].declared_mg == "9.75"
+        and powder.stop == "equivalent_mass"
+    )
+    powder.stop = None
+    with pytest.raises(ValueError, match="preparation evidence"):
         before.extend(batch, digest)

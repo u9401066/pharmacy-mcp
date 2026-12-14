@@ -181,6 +181,14 @@ def run(args):
                         normalize(formula.registered),
                         formula.ingredient,
                     )
+        for preparation in book.preparations.values():
+            if not preparation.stop:
+                for c, part in preparation.parts.items():
+                    if part.ingredient:
+                        crosswalk[c] = (
+                            normalize(part.registered_name),
+                            part.ingredient,
+                        )
         seen = set()
         names = defaultdict(set)
         row_by_permit = defaultdict(list)

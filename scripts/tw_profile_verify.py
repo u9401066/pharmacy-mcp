@@ -560,6 +560,50 @@ def verify_packages(folder, batch):
         raise ValueError("Review registry result")
 
 
+def verify_preparations(folder, book):
+    from tw_formulation_html import visible
+    from tw_small_products import extract
+
+    for permit, prep in book.preparations.items():
+        stem = "prep-" + permit[-7:-1]
+        for i, doc in enumerate([prep.insert, *prep.packages]):
+            html = not i and prep.section_sha256
+            suffix = ".html" if html else ".pdf"
+            raw = (folder / f"{stem}-{i}{suffix}").read_bytes()
+            if sha256(raw).hexdigest() != doc.document_sha256:
+                raise ValueError("Changed preparation document")
+            if html:
+                prior = (folder / f"prep-{permit}.html").read_bytes()
+                if sha256(prior).hexdigest() != prep.prior_sha256:
+                    raise ValueError("Changed earlier insert")
+                for body in (prior, raw):
+                    text = visible(body.decode())
+                    start = extract(permit, body)
+                    section = (
+                        start
+                        + "1.2其他成分(賦形劑)Gelatin,Glyceroltristearate,Lactosemonohydrate,Water,Quinolineyellow,Erythrosine,Titaniumdioxide."
+                    )
+                    if (
+                        text.count(section + "2用途") != 1
+                        or sha256(section.encode()).hexdigest() != prep.section_sha256
+                    ):
+                        raise ValueError("Changed actives or excipients")
+            elif not raw.startswith(b"%PDF-"):
+                raise ValueError("Expected a preparation PDF")
+        for source in prep.synonyms:
+            raw = (
+                folder / ("prep-" + source.url.split("/")[-3] + ".json")
+            ).read_bytes()
+            (item,) = json.loads(raw)["InformationList"]["Information"]
+            if (
+                sha256(raw).hexdigest() != source.document_sha256
+                or item["CID"] != source.cid
+                or not set(source.terms) <= set(item["Synonym"])
+            ):
+                raise ValueError("Changed preparation name evidence")
+        print(permit, "insert and packaging", prep.stop or prep.basis)
+
+
 def verify_packs(folder, book):
     for permit, panel in book.pack_checks.items():
         pdf = (folder / (permit + ".pdf")).read_bytes()
@@ -599,6 +643,7 @@ def main():
     args = parser.parse_args()
     book, _ = load_profiles()
     verify_packs(args.folder, book)
+    verify_preparations(args.folder, book)
     if book.units:
         verify_product_units(args.folder, book)
     if book.repeats:

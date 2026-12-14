@@ -105,6 +105,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214aa-formulas",
         "20261214p",
         "20261214q",
+        "20261214r",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -246,6 +247,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214r"
+                and hashlib.sha256(raw).hexdigest()
+                != "dfe1a7a146ab494766291187cdb580eabb50f78fd163107253608e7b3ebdf408"
+            ):
+                raise ValueError("Changed preparation evidence")
             if (
                 key == "20261214q"
                 and hashlib.sha256(raw).hexdigest()
@@ -438,6 +445,25 @@ class TaiwanProfileProvider:
                     + review["finding"]
                     + review.get("next_step", "")
                     + "包裝由 Agent 逐欄轉錄，未獨立覆核。"
+                )
+            if prep := p.get("preparation_check"):
+                for source in [prep["insert"], *prep["packages"]]:
+                    cite(
+                        p["permit"] + " · " + source["locator"],
+                        source["url"],
+                        source["document_sha256"],
+                    )
+                for synonym in prep["synonyms"]:
+                    cite(
+                        f"PubChem CID {synonym['cid']}",
+                        synonym["url"],
+                        synonym["document_sha256"],
+                    )
+                warnings.append(
+                    p["permit"]
+                    + " 仿單與包裝逐欄轉錄未獨立覆核。"
+                    + prep["limitation"]
+                    + prep["next_step"]
                 )
             if pack := p.get("pack_check"):
                 cite(

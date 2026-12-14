@@ -187,11 +187,18 @@ async def replay():
     checked = {
         p: e
         for p, e in prior.items()
-        if p not in formulas and p not in reviews and p not in book.pack_checks
+        if p not in formulas
+        and p not in reviews
+        and p not in book.pack_checks
+        and p not in book.preparations
     }
     additional.extend(
         (p, "incomplete" if panel.stop else "mapped", None, "warfarin")
         for p, panel in book.pack_checks.items()
+    )
+    additional.extend(
+        (p, "incomplete" if x.stop else "mapped", None, "warfarin")
+        for p, x in book.preparations.items()
     )
     additional.extend(
         (
@@ -298,6 +305,27 @@ async def replay():
             and not any("逐欄轉錄" in w for w in response.warnings)
         ):
             raise ValueError(f"Missing unreviewed disclosure for {permit}")
+        if prep := book.preparations.get(permit):
+            refs = {(s.uri, s.version) for s in response.sources}
+            expected_actives = (
+                set()
+                if prep.stop
+                else {"acetaminophen", "ascorbic acid", "caffeine", "chlorpheniramine"}
+            )
+            if (
+                product["prior_product_check"]["stop"] != "equivalent_mass"
+                or product.get("preparation_check") != prep.model_dump(mode="json")
+                or product.get("formulation_stop") != prep.stop
+                or any(
+                    (d.url, d.document_sha256) not in refs
+                    for d in [prep.insert, *prep.packages, *prep.synonyms]
+                )
+                or not any(prep.limitation in w for w in response.warnings)
+                or set(product["mechanisms"]) != expected_actives
+                or sorted(row["query"] for row in data["ddi"])
+                != sorted(expected_actives)
+            ):
+                raise ValueError("Missing preparation or unexpected active component")
         if panel := book.pack_checks.get(permit):
             refs = {(s.uri, s.version) for s in response.sources}
             if (
@@ -698,6 +726,14 @@ async def replay():
                 raise ValueError("Unbounded material inference")
             multi["materials"] = product["materials"]
         summary[permit] = {
+            **(
+                {
+                    "preparation_check": product["preparation_check"],
+                    "prior_stop": product["prior_product_check"]["stop"],
+                }
+                if permit in book.preparations
+                else {}
+            ),
             **(
                 {
                     "pack_check": product["pack_check"],

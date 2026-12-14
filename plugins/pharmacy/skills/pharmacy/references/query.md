@@ -88,6 +88,8 @@ Read roles with their entity and footnotes. Paths describe hypotheses only.
 Never convert mechanism_only to an observed effect or unknown to safety.
 Use next_cursor until null with the same query and context.
 
+Use preparation_check.basis and parts to distinguish registered_mg from declared_mg. Keep the stated salt and denominator. Exclude excipients from interaction queries. Stop on equivalent_mass.
+
 Keep experimental_evidence separate from clinical targets. Read pack_check for per-pack amounts and stop on extra_label_ingredient. Never map an extract using the isolated compound.
 
 Read oral_unit per tablet or capsule and vial_unit per vial. Keep conflicting amounts in unit_stop separate. Do not apply an oral interaction signal to an injectable product.

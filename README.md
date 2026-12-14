@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Prepared materials](docs/curation.md#prepared-materials) separate 209.91 mg of a registered preparation from 200 mg of acetaminophen per capsule. Coverage reaches 1,202/1,402. A powder with an unresolved coating stays on hold.
+
 [Glycyrrhizic acid](docs/curation.md#experimental-binding) adds one verified ingredient mapping to the fixed cohort (1,201/1,402). Two experimental studies retain their scope. A different product stops at an additional ingredient on the insert.
 
 The source distribution and wheel now share a [lossless profile archive](docs/curation.md#profile-archive). Each release checks every reconstructed batch against the staged originals.

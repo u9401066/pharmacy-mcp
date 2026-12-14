@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Prepared materials](docs/curation.md#prepared-materials) separate 209.91 mg of a registered preparation from 200 mg of acetaminophen per capsule. Coverage reaches 1,202/1,402. A powder with an unresolved coating stays on hold.
 - [Glycyrrhizic acid](docs/curation.md#experimental-binding) adds one verified ingredient mapping to the fixed cohort (1,201/1,402). Two experimental studies retain their scope. A different product stops at an additional ingredient on the insert.
 - The source distribution and wheel now share a [lossless profile archive](docs/curation.md#profile-archive). Each release checks every reconstructed batch against the staged originals.
 - [Voriconazole lookup](docs/curation.md#voriconazole) links seven tablet and two vial permits to the interaction graph. Two amount discrepancies and one unresolved version stop the lookup. This separate cohort moved from 0 to 9 of 12.

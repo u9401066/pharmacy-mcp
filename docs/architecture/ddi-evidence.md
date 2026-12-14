@@ -12,7 +12,7 @@
 
 ```bash
 uv run --locked python scripts/ddi_case_replay.py .cache/tw/r11.db .cache/case-replay.json
-cmp .cache/case-replay.json docs/architecture/audits/ddi-20261214-case-replay-v48.json
+cmp .cache/case-replay.json docs/architecture/audits/ddi-20261214-case-replay-v49.json
 ```
 
 若有同一版原件，可在第一行末加 `--captures 目錄`。從 ddi_case_reports.json 的 html、pdf、metadata 取得原件，依序命名 aust.html、aust.pdf、crossref.json。使用 pdftotext 核對頁面。檔案指紋變更時停止並重新核實，勿覆寫舊收據。
@@ -37,7 +37,7 @@ cmp .cache/case-replay.json docs/architecture/audits/ddi-20261214-case-replay-v4
 
 ```bash
 uv run --locked python scripts/ddi_inr_replay.py .cache/tw/r11.db .cache/inr-product.json
-cmp .cache/inr-product.json docs/architecture/audits/ddi-20261214-inr-product-v48.json
+cmp .cache/inr-product.json docs/architecture/audits/ddi-20261214-inr-product-v49.json
 uv run --locked python scripts/ddi_update.py audit .cache/inr-before.json --through 20261214-revisit
 uv run --locked python scripts/ddi_update.py audit .cache/inr-after.json --through 20261214-warfarin-trials
 uv run --locked python scripts/ddi_update.py diff .cache/inr-before.json .cache/inr-after.json .cache/inr-diff.json
