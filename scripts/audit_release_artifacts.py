@@ -13,6 +13,9 @@ from pathlib import Path
 
 FORBIDDEN_PARTS = {
     ".cache",
+    "worklist.json",
+    "authorized-pages",
+    "verified_pages",
     ".env",
     ".mypy_cache",
     ".pytest_cache",
@@ -234,7 +237,9 @@ def _forbidden_name_errors(
         if strip_root and "/" in normalized:
             normalized = normalized.split("/", 1)[1]
         parts = set(normalized.split("/"))
-        if parts & FORBIDDEN_PARTS or normalized.lower().endswith(
+        if {
+            part.lower() for part in parts
+        } & FORBIDDEN_PARTS or normalized.lower().endswith(
             (".db", ".sqlite", ".sqlite3", ".pdf", ".jsonl")
         ):
             errors.append(f"{artifact_name} contains forbidden path: {name}")

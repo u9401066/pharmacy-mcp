@@ -38,11 +38,11 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-下一輪固定群組請改用第四版作基線。擴大詞表另計，不能拿其他 22,281 張藥證的狀態補這個分母。
+第四期以第四版為基線，後續請用[第五版](architecture/audits/tw-profile-gaps-r4-v5.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
-[14 組研究待辦](architecture/audits/ddi-20261214-queue.json)可藉由 ddi_update.py review-queue 重建。若下一批僅新增研究而沒有處理既有缺口，載入與差異稽核均拒絕悄悄移除或重新分類待辦。
+[14 組研究待辦](architecture/audits/ddi-20261214-revisit-queue.json)可藉由 ddi_update.py review-queue 重建。若下一批僅新增研究而沒有處理既有缺口，載入與差異稽核均拒絕悄悄移除或重新分類待辦。
 
 - 來源建檔以原始版本、雜湊、章節、司法管轄區及觀測日期為單位。藥證、成分、原始研究、交互作用終點及產品異動各自有分母。維持來源變更、編碼衝突與缺證三種待辦。
 - 查核交互作用先看 [研究取證流程](architecture/ddi-evidence.md)。資料收錄與查詢輸出分開。研究命中須確認對象、途徑、對照、時間與終點後才可建立關聯。
@@ -54,10 +54,10 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v4.json .cache/phase3-review.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --bind-current docs/architecture/audits/ddi-20261214-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v5.json .cache/phase4-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v4.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
-輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/4`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
+輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/5`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
 
 `bound_unreviewed` 只表示報告與載入版本及待辦一致。要查出原始列是否抄錯，仍需用相同來源重新建表。當來源內容變動、臨床意義不明或資料權利不清時，保留候選並停止升級。
 
@@ -94,3 +94,21 @@ uv run --locked pharmacy-query A000015421 --source tw-nhi --context-json '{"nhi_
 ```
 
 上述為本機路徑示例。新環境需自行建庫，沒有預載資料庫。上游網址會更新，重播歷史批次須持有相同雜湊的來源檔。
+
+## 完整度如何驗收
+
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第四版、第五版。第二步固定第五版，用新版原始 TFDA 43 逐列重播 r5。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness.json)是兩次核對後的第二步。
+
+```bash
+uv run --locked python scripts/tw_completeness.py \
+  .cache/tw/r4.db .cache/tw/r5.db .cache/p4/selected/tfda-43.csv \
+  docs/architecture/audits/tw-profile-gaps-r4-v5.json \
+  docs/architecture/audits/ddi-20261214-revisit-queue.json \
+  .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
+  .cache/readiness --require-complete
+```
+
+- 使用新的輸出目錄。僅在來源可比且結構核對通過後，寫入 report.json 與本機 worklist.json。後者含逐證清單，不放入發布包。健保檢查核實同一資料集、實際列數及 CSV 指紋，不保證個別品項在指定日期有效。
+- 藥證集合異動、先前有資料的藥證失去對應、既有仿單候選消失、對照碼名漂移或實際研究待辦不符時停止，須重建或另建新基線。
+- 省略 `--require-complete` 可以盤點未解工作。加上後只要仍有缺口就以退出碼 2 結束，本批確實如此。結構錯誤請讀錯誤訊息。無缺口也僅可送審，沒有自動核准或發布。
+- 這是保守的全涵蓋檢查。完整覆核目前未接入，計數為零。單一標的空白包括多重作用及機制尚未知，不能為消除警示擅選一個標的。部分藥證可能不適用 ATC 或沒有公開仿單，未具備逐項依據與獨立裁決前仍保留原分母。

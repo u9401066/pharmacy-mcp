@@ -136,7 +136,7 @@ Graphviz 只用於渲染。圖會合併相同顯示內容並節錄長文字，�
 
 `products` 保留 TFDA 43 成分碼、原名稱、鹽型與處方標示。代碼須完全一致，名稱僅正規化 Unicode、大小寫、空白。組合缺項、重複成分、超過四個成分或證據列截斷即停止該產品的機制對照。若原來源未列出全部成分，本庫無法獨立發現。不同商品的一致標的只提供研究方向。`tw_route_candidate` 只讀本機明載的單筆肯定候選。缺漏、多筆或不確定時為空。來源章節可在 `taiwan_candidates` 核對。台灣仿單未明示版本生效日時保留 null。
 
-`tw-profile/4` 的 `mechanisms[成分名稱].label`對應 `labels` 中的仿單識別碼、管轄區、版本和網址。以各成分的 `section` 定位原始章節。未核實前驅藥狀態時，`prodrug` 及依此比較的 `prodrug_difference` 為 null。僅當組成符合、單一相容劑型且無已知途徑衝突時，另提供 `us_references` 的適應症節錄、腎肝功能及兒童族群摘要。未知台灣途徑時仍可讀取美國資料，但不得推論台灣核准途徑。新增的機制欄位指紋取 openFDA 原陣列以 Python `json.dumps(values, ensure_ascii=False, separators=(",", ":"))` 序列化後的 UTF-8 SHA-256。舊基線使用預設分隔符。台美標示不可互換。獨立研究關聯由 `ddi` 逐成分傳回，若截斷，用該筆 query、context 和 next_cursor 改查 `ddi-evidence`。
+`tw-profile/5` 的 `mechanisms[成分名稱].label`對應 `labels` 中的仿單識別碼、管轄區、版本和網址。以各成分的 `section` 定位原始章節。未核實前驅藥狀態時，`prodrug` 及依此比較的 `prodrug_difference` 為 null。僅當組成符合、單一相容劑型且無已知途徑衝突時，另提供 `us_references` 的適應症節錄、腎肝功能及兒童族群摘要。未知台灣途徑時仍可讀取美國資料，但不得推論台灣核准途徑。新增的機制欄位指紋取 openFDA 原陣列以 Python `json.dumps(values, ensure_ascii=False, separators=(",", ":"))` 序列化後的 UTF-8 SHA-256。舊基線使用預設分隔符。台美標示不可互換。獨立研究關聯由 `ddi` 逐成分傳回，若截斷，用該筆 query、context 和 next_cursor 改查 `ddi-evidence`。
 
 | 重播字號 | 觀察與停止條件 |
 |---|---|

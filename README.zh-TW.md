@@ -12,6 +12,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 **什麼時候值得查？** 一般藥理概念可以直接解釋。涉及特定藥證、指定日期的異動、多藥比對或研究衝突時，應查證來源。成分對照不完整或研究終點不符時，清楚說明還缺什麼。
 
+**目前資料到哪裡？** [第四期交接](evals/phase4/readiness.md)分開列出本機資料庫、套件資料與未解缺口。[完整度檢查](docs/curation.md)目前為 incomplete。安裝套件不會自動取得台灣索引。
+
 **實際改善多少？** 目前尚未驗證。[Agent 效益評測](docs/agent-evaluation.md)規劃用相同問題比較工具可用前後的正確率、遺漏、引用、停止判斷與成本，作為[長期維護](ROADMAP.md)的選題依據。
 
 [台灣 TW Core 與院區部署](docs/fhir.md)說明如何由 FHIR 藥品代碼查藥證、健保和成分，以及多 Agent 共用服務的容量與授權界線。已用合成資料實測本機 HTTP 及健保碼精確查詢。應保留 `context.nhi_exact=true`，同碼多筆有效資料時停止，院區正式授權和吞吐量仍待驗收。
@@ -20,8 +22,6 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
-
-[研究待辦](docs/architecture/audits/ddi-20261214-queue.json)將已連結的 PMID 與排除或待查線索分開。112 組配對共 92 篇研究，仍有 8 個終點與 6 組差異待查。
 
 [第三期內部維運](docs/curation.md)可依完整藥證排定收錄順序，並攔下來源變更與映射退步。
 [第三期交接](evals/phase3/readiness.md)列出未解清單，以及如何核對載入版本、研究待辦與套件內容。
@@ -45,9 +45,9 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [交互作用機制圖譜](docs/architecture/ddi-evidence.md)支援配對、機制、PMID、未解差異與藥物比較。418 條角色關係、112 組配對，其中 105 組連到原始研究。原先 8 個待補終點與 6 組未解差異均已再查，仍需追蹤。藥理比較限研究用途，尚未獨立覆核。見[兩條長期主線](ROADMAP.md)。
 查交互作用時讀取 `open_questions`。即使已有 PMID，仍可能缺少指定終點，回應會標為 `partial`。
 
-[固定 276 張藥證](docs/architecture/audits/tw-profile-gaps-r4-v2.json)的完整成分映射由 237 張增至 276 張。[固定 372 張](docs/architecture/audits/tw-profile-gaps-r4-v3.json)由 357 張增至 372 張完整。[固定 1,402 張](docs/architecture/audits/tw-profile-gaps-r4-v4.json)完整映射由 593 增至 657 張，745 張須停止。這只計算 TFDA 所列成分的映射，不代表全台覆蓋、臨床覆核或交互作用證據充分。
+[固定 276 張藥證](docs/architecture/audits/tw-profile-gaps-r4-v2.json)的完整成分映射由 237 張增至 276 張。[固定 372 張](docs/architecture/audits/tw-profile-gaps-r4-v3.json)由 357 張增至 372 張完整。[固定 1,402 張](docs/architecture/audits/tw-profile-gaps-r4-v5.json)完整映射由 657 增至 753 張，649 張須停止。這只計算 TFDA 所列成分的映射，不代表全台覆蓋、臨床覆核或交互作用證據充分。
 
-[台灣結構化查詢](docs/agent-plugin.md)可用 `tw-facts` 依藥證、成分碼、ATC 或概念查未覆核候選。[資料完整性報告](docs/architecture/audits/tw-20261213-r4.json)分開統計仿單連結、藥證欄位對照及實際抽取。
+[台灣結構化查詢](docs/agent-plugin.md)可用 `tw-facts` 依藥證、成分碼、ATC 或概念查未覆核候選。[資料完整性報告](docs/architecture/audits/tw-20261214-r5.json)分開統計仿單連結、藥證欄位對照及實際抽取。
 
 > **1.0 prerelease：** 所有內容只供參考，不構成醫療建議，也不能取代藥師、
 > 醫師或經驗證的臨床決策支援系統。

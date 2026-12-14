@@ -1,0 +1,257 @@
+"""Compare two local databases. Write a bounded public report and a private worklist."""
+
+import argparse
+import json
+from collections import Counter, defaultdict
+from contextlib import closing
+from pathlib import Path
+
+from curation import bind_current, read, validate
+from tw_profile_gaps import digest, reconcile
+
+from pharmacy_mcp.domain.models.tw_graph import normalize
+from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+from pharmacy_mcp.infrastructure.storage.tw_facts import coverage_rows
+from pharmacy_mcp.infrastructure.storage.tw_graph import connect, metadata
+
+
+def fields(db):
+    values = defaultdict(set)
+    for item in coverage_rows(db):
+        permit = item["permit"]
+        values["listed"].add(permit)
+        for field in (
+            "ingredient_code",
+            "atc",
+            "insert_links",
+            "permit_mappings",
+            "label_candidates",
+            "reviewed",
+        ):
+            if item[field]:
+                values[field].add(permit)
+            else:
+                values.setdefault(field, set())
+    if not values["listed"]:
+        raise ValueError("Empty listing")
+    return values
+
+
+def compare(before, after):
+    if not before["listed"] or before["listed"] != after["listed"]:
+        raise ValueError("Reconcile changed permit cohort separately")
+    counts = {}
+    for field, permits in before.items():
+        lost = permits - after[field]
+        if lost:
+            raise ValueError(f"Review regression in {field}: {sorted(lost)[:3]}")
+        counts[field] = {
+            "before": len(permits),
+            "after": len(after[field]),
+            "missing": len(after["listed"] - after[field]),
+        }
+    return counts
+
+
+def check_nhi(database):
+    with closing(connect(database)) as db:
+        info = dict(db.execute("SELECT * FROM metadata"))
+        count = db.execute("SELECT count(*) FROM nhi_drugs").fetchone()[0]
+        if not count or count != int(info["row_count"]):
+            raise ValueError("NHI index count mismatch")
+        return info
+
+
+def blockers(report):
+    if report["profile_cohort"] <= 0 or report["profile_cohort"] != sum(
+        report["profile_mapping"].values()
+    ):
+        raise ValueError("Invalid cohort size")
+    gaps = {
+        k: row["missing"] for k, row in report["coverage"].items() if row["missing"]
+    }
+    if report["all_raw_rows_have_unambiguous_code_name"] != report["profile_cohort"]:
+        gaps["raw_identifiers"] = (
+            report["profile_cohort"] - report["all_raw_rows_have_unambiguous_code_name"]
+        )
+    if report["retained_exports"]:
+        gaps["retained_exports"] = len(report["retained_exports"])
+    if report["unresolved_profiles"]:
+        gaps["unresolved_profiles"] = report["unresolved_profiles"]
+    if report["unmapped_targets_in_mapped_permits"]:
+        gaps["unmapped_targets_in_mapped_permits"] = report[
+            "unmapped_targets_in_mapped_permits"
+        ]
+    for scope, n in report["binding"]["open"].items():
+        if n:
+            gaps[scope] = n
+    if report["pairs"] != report["linked_pairs"]:
+        gaps["unlinked_pairs"] = report["pairs"] - report["linked_pairs"]
+    return gaps
+
+
+def run(args):
+    fixed, fixed_hash = read(args.fixed)
+    pending, queue_hash = read(args.queue)
+    binding = bind_current(fixed, pending)
+    book, _ = load_profiles()
+    with closing(connect(args.before)) as old, closing(connect(args.after)) as db:
+        base = metadata(old)
+        info = metadata(db)
+        if base["snapshot"] != fixed["snapshot"]:
+            raise ValueError("Wrong historical database")
+        before = fields(old)
+        after = fields(db)
+        coverage = compare(before, after)
+        for conn in (old, db):
+            if conn.execute("PRAGMA quick_check").fetchone() != ("ok",):
+                raise ValueError("Damaged database")
+
+        def label_ids(conn):
+            return {
+                r[0] for r in conn.execute("SELECT id FROM facts WHERE origin='label'")
+            }
+
+        if label_ids(old) - label_ids(db):
+            raise ValueError("Existing label candidate disappeared")
+        crosswalk = {
+            code: (normalize(spelling), key)
+            for key, item in book.ingredients.items()
+            for code, spelling in item.names.items()
+        }
+        seen = set()
+        names = defaultdict(set)
+        row_by_permit = defaultdict(list)
+        for permit, raw in db.execute("SELECT permit,body FROM edges WHERE source=43"):
+            row = json.loads(raw)
+            code = row["成分代碼"]
+            spelling = normalize(row["成分名稱"])
+            names[code].add(spelling)
+            if code in crosswalk:
+                if crosswalk[code][0] != spelling:
+                    raise ValueError(f"Conflicting spelling: {code}")
+                seen.add(code)
+            row_by_permit[permit].append(code)
+        if seen != crosswalk.keys():
+            raise ValueError("Missing mapped code")
+        cohort = {
+            p
+            for p in after["listed"]
+            if set(row_by_permit[p]).intersection(fixed["cohort_codes"])
+        }
+        replay = reconcile(db, args.tfda43, book, set(fixed["cohort_codes"]))
+        replay["profile_sha256"] = binding["profile_sha256"]
+        if (
+            replay["cohort_sha256"] != fixed["cohort_sha256"]
+            or replay["permits"] != fixed["permits"]
+            or fixed["listed"] != len(before["listed"])
+        ):
+            raise ValueError("Different profile denominator")
+        if validate(replay) != validate(fixed) or replay["mapping"] != fixed["mapping"]:
+            raise ValueError(
+                "Changed mapping on source refresh, establish new baseline"
+            )
+        unresolved = validate(replay)
+        unknown_targets = sorted(
+            p
+            for p in cohort - unresolved
+            if any(
+                book.ingredients[crosswalk[c][1]].target is None
+                for c in row_by_permit[p]
+            )
+        )
+        raw_ambiguous = sorted(
+            p
+            for p in cohort
+            if any(
+                not c or len(names[c]) != 1 or not all(names[c])
+                for c in row_by_permit[p]
+            )
+        )
+        gaps = {
+            field: sorted(after["listed"] - s)
+            for field, s in after.items()
+            if field != "listed"
+        }
+        gaps.update(
+            profile=replay["gaps"],
+            unknown_targets=unknown_targets,
+            raw_identifiers=raw_ambiguous,
+        )
+    if len(unknown_targets) > replay["mapping"]["mapped"]:
+        raise ValueError("Invalid target denominator")
+    first = check_nhi(args.old_nhi)
+    last = check_nhi(args.nhi)
+    if first["sha256"] == last["sha256"] and first["row_count"] != last["row_count"]:
+        raise ValueError("Unchanged NHI file has a different row count")
+    if (
+        last["sha256"] != digest(args.nhi_csv)
+        or first["resource_id"] != last["resource_id"]
+    ):
+        raise ValueError("Wrong NHI source")
+    from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+
+    claims = load_graph().reports["claims"]
+    linked = {tuple(sorted(c["pair"])) for c in claims if c.get("studies")}
+    result = {
+        "before": base["snapshot"],
+        "after": info["snapshot"],
+        "profile_report_sha256": fixed_hash,
+        "queue_sha256": queue_hash,
+        "binding": binding,
+        "coverage": coverage,
+        "retained_exports": [
+            s["id"] for s in info["sources"] if s.get("retained_from")
+        ],
+        "tfda43": replay["source"],
+        "codes_verified": len(seen),
+        "profile_cohort": len(cohort),
+        "all_raw_rows_have_unambiguous_code_name": len(cohort) - len(raw_ambiguous),
+        "profile_mapping": dict(replay["mapping"]),
+        "unresolved_profiles": len(unresolved),
+        "unmapped_targets_in_mapped_permits": len(unknown_targets),
+        "pairs": pending["pairs"],
+        "linked_pairs": len(linked),
+        "nhi": {
+            "before": first,
+            "after": last,
+            "source_changed": first["sha256"] != last["sha256"],
+        },
+        "profile_stop_reasons_overlapping": dict(
+            Counter(reason for gap in replay["gaps"] for reason in gap["stop_reasons"])
+        ),
+    }
+    result["blockers"] = blockers(result)
+    result["status"] = "incomplete" if result["blockers"] else "awaiting_review"
+    return result, gaps
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for arg in (
+        "before",
+        "after",
+        "tfda43",
+        "fixed",
+        "queue",
+        "old_nhi",
+        "nhi",
+        "nhi_csv",
+        "output",
+    ):
+        parser.add_argument(arg, type=Path)
+    parser.add_argument("--require-complete", action="store_true")
+    args = parser.parse_args()
+    result, gaps = run(args)
+    args.output.mkdir(parents=True)
+    for name, data in (("report", result), ("worklist", gaps)):
+        with (args.output / (name + ".json")).open("x", encoding="utf-8") as out:
+            json.dump(data, out, indent=2, ensure_ascii=False)
+            out.write("\n")
+    print(result["status"], result["blockers"])
+    if args.require_complete and result["blockers"]:
+        raise SystemExit(2)
+
+
+if __name__ == "__main__":
+    main()

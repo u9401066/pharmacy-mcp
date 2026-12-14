@@ -17,6 +17,8 @@ Use Pharmacy when the answer depends on an exact permit, a dated product event,
 a comparison across drugs or conflicting studies. Preserve uncertainty when
 a mapping or endpoint is missing.
 
+**Data readiness.** The [phase 4 handoff](evals/phase4/readiness.md) distinguishes installed evidence from local Taiwan indexes. The [completeness check](docs/curation.md) reports incomplete coverage. Taiwan indexes require a separate local build.
+
 **Does the plugin improve answers?** This is still unverified. Our
 [Agent evaluation plan](docs/agent-evaluation.md) compares the same tasks with
 and without Pharmacy, tracking accuracy, omissions, citation support, safe
@@ -28,8 +30,6 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
-
-The [study review queue](docs/architecture/audits/ddi-20261214-queue.json) separates linked papers from unverified leads. One new case report leaves all 14 open questions unresolved.
 
 [Internal curation](docs/curation.md) ranks ingredient gaps by distinct permits and checks source drift and regressions.
 The [phase 3 handoff](evals/phase3/readiness.md) lists remaining gaps and explains how to verify the loaded data, review queue and packaged files.
@@ -52,9 +52,9 @@ Interaction lookups expose `open_questions` with reasons and next steps. A linke
 
 [Taiwan pharmacology profiles](docs/agent-plugin.md#tw-profile) link exact permits to ingredient mechanisms, P0 interaction studies, local product events and versioned US references. Use the explicit `tw-profile` source with a local tw-graph/2 snapshot. Uncertain product mappings stop interpretation.
 
-[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. A [fixed cohort of 1,402](docs/architecture/audits/tw-profile-gaps-r4-v4.json) improved from 593 to 657 complete mappings with 745 unresolved permits. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
+[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. A [fixed cohort of 1,402](docs/architecture/audits/tw-profile-gaps-r4-v5.json) improved from 657 to 753 complete mappings with 649 unresolved permits. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
 
-[Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261213-r4.json) separates links from extracted records.
+[Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261214-r5.json) separates links from extracted records.
 
 [1.0.0a2 release preparation](docs/release-alpha2.md) · Local wheel and source build, data boundaries and migration steps.
 

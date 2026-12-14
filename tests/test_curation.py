@@ -99,3 +99,63 @@ def test_packages_require_matching_data_not_just_filenames(tmp_path):
     assert not check({name: b"frozen"}, tmp_path)
     for files in ({}, {name: b"stale"}, {name: b"frozen", "other.json": b"extra"}):
         assert check(files, tmp_path)
+
+
+def test_database_coverage_rejects_swapped_permits_and_hidden_losses(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    checks = runpy.run_path(str(ROOT / "scripts/tw_completeness.py"))
+    historical = {"listed": {"a", "b"}, "atc": {"a"}}
+    with pytest.raises(ValueError, match="cohort"):
+        checks["compare"](historical, {"listed": {"a", "c"}, "atc": {"a"}})
+    with pytest.raises(ValueError, match="regression"):
+        checks["compare"](historical, {"listed": {"a", "b"}, "atc": {"b"}})
+    report, _ = OPS["read"](AUDITS / "tw-20261214-completeness.json")
+    assert report["blockers"] == checks["blockers"](report)
+    assert report["status"] == "incomplete"
+    assert (
+        report["all_raw_rows_have_unambiguous_code_name"]
+        == report["profile_cohort"]
+        == 1402
+    )
+    assert report["blockers"]["unresolved_profiles"] == 649
+    assert report["blockers"]["reviewed"] == 22281
+    assert report["blockers"]["endpoint"] == 8 and report["blockers"]["signal"] == 6
+    assert report["retained_exports"] == [36, 37]
+    assert report["blockers"]["unlinked_pairs"] == 7
+    assert report["nhi"]["source_changed"] is False
+    for key, name in [
+        ("after", "tw-20261214-r5.json"),
+        ("before", "tw-20261213-r4.json"),
+    ]:
+        snapshot, _ = OPS["read"](AUDITS / name)
+        assert report[key] == snapshot["manifest"]["snapshot"]
+    for key, name in [
+        ("profile_report_sha256", "tw-profile-gaps-r4-v5.json"),
+        ("queue_sha256", "ddi-20261214-revisit-queue.json"),
+    ]:
+        assert report[key] == OPS["read"](AUDITS / name)[1]
+
+
+def test_release_excludes_local_reconciliation_files():
+    check = runpy.run_path(str(ROOT / "scripts/audit_release_artifacts.py"))[
+        "_forbidden_name_errors"
+    ]
+    assert (
+        len(
+            check(
+                "package",
+                [
+                    "pkg/local/worklist.json",
+                    "pkg/verified_pages/permit",
+                    "pkg/authorized-pages/permit",
+                ],
+                strip_root=True,
+            )
+        )
+        == 3
+    )
+    assert not check(
+        "package",
+        ["pkg/docs/architecture/audits/tw-20261214-completeness.json"],
+        strip_root=True,
+    )

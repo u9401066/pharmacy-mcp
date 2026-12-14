@@ -4,19 +4,15 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[第四期交接](../evals/phase4/readiness.md)狀態 incomplete，勿宣稱最新或已結案。先重取 TFDA 36、37，未成功前保留 retained_exports。以 r4 和第五版作固定群組回歸，r5 核對來源更新，健保 r2 未改資料內容。尚有 196 個缺碼、649 張停止，已再查全部 14 對。
+
 [台灣候選庫 r5](../docs/architecture/audits/tw-20261214-r5.json)更新成分、ATC 及外觀。TFDA 36、37 下載不完整，沿用舊版，查詢回傳 partial。仿單候選 44/22,281，獨立覆核 0。
 
 [研究再查](../docs/architecture/audits/ddi-20261214-revisit-queue.json)新增 6 篇原始研究，98 篇研究連結到 105/112 組。8 個終點與 6 組差異仍未解。
 
 [第五版成分對照](../docs/architecture/audits/tw-profile-gaps-r4-v5.json)在相同 1,402 張中由 657 增至 753 張，仍有 649 張須停止。這個分母不代表全部台灣藥證。
 
-先讀[第三期交接](../evals/phase3/readiness.md)。下一批沿用第四版 1,402 張基線。研究待辦尚有 11 組本期未再查。更新後以 [--bind-current](../docs/curation.md) 核對載入版本，禁止視為獨立審閱。
-
 院內碼綁定 PatientGrant，另由宿主授權 vread。不得在工具參數指定碼表、病人或授權。詳見 [FHIR](../docs/fhir.md)。
-
-[研究待辦](../docs/architecture/audits/ddi-20261214-queue.json)將已連結的 PMID 與排除或待查線索分開。112 組配對共 92 篇研究，仍有 8 個終點與 6 組差異待查。
-
-目前 tw-profile/4。下一輪固定分母請用 tw-profile-gaps-r4-v4.json。657/1,402 張，745 張仍須停止。
 
 [第三期內部維運](../docs/curation.md)可依完整藥證排定收錄順序，並攔下來源變更與映射退步。
 
