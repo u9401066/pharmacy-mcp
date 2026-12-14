@@ -1,5 +1,21 @@
 # 交互作用機制圖譜與文獻回查
 
+## Packaged evidence
+
+Git 工作區保留獨立 JSON。sdist 與 wheel 內的 DDI 檔案改存於 pharmacy_evidence.json.xz。Agent 使用的查詢格式不變。開發工具若原先直接開啟安裝目錄中的資料檔，改用以下介面讀取。原始位元組含換行，計算指紋前不得重排 JSON。
+
+```python
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import (
+    ddi_batch_names, read_batch,
+)
+
+initial = read_batch("ddi_evidence.json")
+for name in ddi_batch_names():
+    payload = read_batch(name)
+```
+
+ddi_batch_names 按檔名字典序回傳含 ddi_batches/ 的相對路徑，沿用歷史批次指紋順序。路徑、批次 ID 與來源檔名必須一致。禁止未列入的目錄、重複項與壓縮檔外的混合資料。發行時由暫存 Git 原件逐一核對兩包的檔名及 SHA-256。仍須另建台灣產品索引。
+
 ## DOI
 
 `{"query":"10.18773/austprescr.2012.040","sources":["ddi-evidence"],"context":{"system":"doi"}}` 以裸 DOI 精確查詢，忽略大小寫。`doi_match` 列出本頁確實命中的 PMID 或個案文獻 DOI。`research` 保留同配對的 PMID 研究脈絡，例如查 10.1007/s00228-010-0975-2 僅 21191575 直接命中。未收錄的 DOI 不能推論沒有研究。

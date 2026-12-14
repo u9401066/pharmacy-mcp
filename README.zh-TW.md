@@ -23,6 +23,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
+[隨包證據](docs/curation.md#profile-archive)合併封裝台灣配方及交互作用資料，保留每份原始位元組和批次順序。
+
 [複方浸膏與標示當量](docs/curation.md#mixed-formulas)核對井田 12 列，七項藥材不外推單一分子。克傷風與友露安分別因單位和拼寫疑義停查。固定群組達 1,206/1,402。
 
 [甘草萃取物複查](docs/curation.md#extract-recheck)逐張核對 14 張藥證，保留同證異名、原料規格、口味及日夜欄位疑義。

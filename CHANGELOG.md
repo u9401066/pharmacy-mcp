@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Packaged evidence](docs/curation.md#profile-archive) keeps interaction files and Taiwan profiles in one lossless archive. Use read_batch for installed data and ddi_batch_names for the ordered interaction batches.
 - [Extracts and declared equivalents](docs/curation.md#mixed-formulas) separate seven herbal materials from five molecular queries in a 12-row product. Two other permits stop on a unit conflict or an unresolved spelling. Coverage reaches 1,206/1,402.
 - [Licorice extract review](docs/curation.md#extract-recheck) records 14 unresolved permits including a packaging name discrepancy and a missing night-tablet amount.
 - [Two Kaigen products](docs/curation.md#botanical-powders) distinguish botanical powders from individual compounds. Both retain discrepancies between unit and daily amounts. Coverage reaches 1,205/1,402.

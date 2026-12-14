@@ -979,9 +979,9 @@ cmp .cache/restored-v3-51/tw-profile-gaps-r4-v51.json docs/architecture/audits/t
 
 ### Profile archive
 
-Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB 解碼記憶體與 8 MiB 還原上限。Hatchling 建置 sdist 和 wheel 時，將 tw_profile_ 開頭的機制、配方與重複列批次封裝為一個 tw_profile_batches.json.xz。載入器以 Python 標準函式庫 lzma 在記憶體還原，沿用原始位元組計算各版本指紋。若壓縮資料截斷、重複、超出還原上限或少了所需版本，停止讀取。安裝 wheel 的 Python 須具備 lzma 模組。
+Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB 解碼記憶體與 8 MiB 還原上限。Hatchling 建置 sdist 和 wheel 時，將 tw_profile_ 開頭的機制、配方與重複列批次、交互作用主表、角色、比較、個案、審查、藥動學及 ddi_batches 內的增量封裝為一個 pharmacy_evidence.json.xz。載入器以 Python 標準函式庫 lzma 在記憶體還原，沿用原始位元組計算各版本指紋。若壓縮資料截斷、重複、超出還原上限或少了所需版本，停止讀取。安裝 wheel 的 Python 須具備 lzma 模組。
 
-從 sdist 建立 wheel 時，先解碼檢查完整性，再沿用同一個壓縮檔。同時存在獨立批次和封裝檔時停止。兩種發布包皆以 read_batch 讀取各批。本機暫存發布檢查分別還原兩包內的各批位元組與 Git 原件比對，並還原 sdist 的缺口歷史報告。歷史報告與執行時資料分開，台灣資料庫仍須另建。
+從 sdist 建立 wheel 時，先解碼檢查完整性，再沿用同一個壓縮檔。同時存在獨立批次和封裝檔時停止。兩種發布包皆以 read_batch 讀取各批。直接依賴安裝路徑內獨立 DDI JSON 的程式需改用[共用介面](architecture/ddi-evidence.md#packaged-evidence)。本機暫存發布檢查分別還原兩包內的各批位元組與 Git 原件比對，並還原 sdist 的缺口歷史報告。歷史報告與執行時資料分開，台灣資料庫仍須另建。
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 

@@ -4,7 +4,6 @@ import argparse
 import asyncio
 import hashlib
 import json
-from importlib.resources import files
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -12,6 +11,7 @@ from defusedxml import ElementTree
 
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
 
 def verify(root, review):
@@ -91,7 +91,7 @@ def coverage(graph):
     queue = json.loads(raw)
     if queue["snapshot"] != graph.snapshot:
         raise ValueError("Different DDI baseline")
-    baseline = files("pharmacy_mcp").joinpath("data/ddi_regulatory.json").read_bytes()
+    baseline = read_batch("ddi_regulatory.json")
     before = RegulatoryEvidence.model_validate_json(baseline).bind(
         graph.snapshot, graph.reports["claims"]
     )

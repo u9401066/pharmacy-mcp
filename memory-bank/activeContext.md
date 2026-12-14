@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[隨包證據](../docs/curation.md#profile-archive)合併封裝台灣配方及交互作用資料，保留每份原始位元組和批次順序。
+
 [複方浸膏與標示當量](../docs/curation.md#mixed-formulas)核對井田 12 列，七項藥材不外推單一分子。克傷風與友露安分別因單位和拼寫疑義停查。固定群組達 1,206/1,402。
 
 [甘草萃取物複查](../docs/curation.md#extract-recheck)逐張核對 14 張藥證，保留同證異名、原料規格、口味及日夜欄位疑義。

@@ -364,3 +364,34 @@ def test_extract_recheck_never_converts_a_lookup_or_changed_package_into_evidenc
         )["comparison"]
         == "same_bytes"
     )
+
+
+def test_packaged_ddi_uses_only_ordered_evidence_paths(tmp_path, monkeypatch):
+    from pharmacy_mcp.infrastructure.storage import tw_profile_archive as storage
+
+    names = [
+        "ddi_batches/20261213-p0.json",
+        "ddi_batches/20261214-warfarin-trials.json",
+    ]
+    (tmp_path / "ddi_batches").mkdir()
+    evidence = {"ddi_evidence.json": b"{}\r\n", names[1]: b"[]", names[0]: b"[]\n"}
+    for key, raw in evidence.items():
+        (tmp_path / key).write_bytes(raw)
+    payload = storage.pack(tmp_path)
+    assert storage.unpack(payload) == evidence
+    monkeypatch.setattr(storage, "_archive", lambda: evidence)
+    assert storage.ddi_batch_names() == names
+    assert [storage.read_batch(n) for n in names] == [b"[]\n", b"[]"]
+    for key in [
+        "ddi_batches/../ddi_roles.json",
+        "ddi_batches/20261213-p0.json/extra",
+        "ddi_batches//20261213-p0.json",
+    ]:
+        with pytest.raises(ValueError, match="Invalid"):
+            storage.read_batch(key)
+    (tmp_path / storage.ARCHIVE).write_bytes(payload)
+    with pytest.raises(ValueError, match="Ambiguous"):
+        storage.pack(tmp_path)
+    monkeypatch.setattr(storage, "_archive", lambda: {"ddi_roles.json": b"{}"})
+    with pytest.raises(ValueError, match="Missing"):
+        storage.ddi_batch_names()

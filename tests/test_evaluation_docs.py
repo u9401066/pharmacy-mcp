@@ -3,7 +3,10 @@
 import json
 from pathlib import Path
 
-from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import (
+    ddi_batch_names,
+    read_batch,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDITS = ROOT / "docs/architecture/audits"
@@ -31,7 +34,7 @@ def test_public_questions_have_separate_unreviewed_keys():
 def test_calibration_references_resolve_in_the_baseline():
     tasks = load(ROOT / "evals/questions.json")
     keys = load(ROOT / "evals/review.json")["items"]
-    research = load(DATA / "ddi_evidence.json")["research"]
+    research = json.loads(read_batch("ddi_evidence.json"))["research"]
     labels = load(DATA / "tw_profiles.json")["references"]
     profiles = load(AUDITS / "tw-profile-cases-20261213.json")
     manifest = load(AUDITS / "tw-20261213-r4.json")["manifest"]
@@ -175,9 +178,9 @@ def test_phase1_freezes_questions_and_separate_source_keys():
 
 def test_phase1_has_versioned_primary_references():
     sources = load(ROOT / "evals/phase1/evidence-review.json")["sources"]
-    papers = load(DATA / "ddi_evidence.json")["research"]
-    for batch in (DATA / "ddi_batches").glob("*.json"):
-        for paper in load(batch)["papers"].values():
+    papers = json.loads(read_batch("ddi_evidence.json"))["research"]
+    for batch in ddi_batch_names():
+        for paper in json.loads(read_batch(batch))["papers"].values():
             papers[str(paper["pmid"])] = paper
     labels = json.loads(read_batch("tw_profile_mechanisms_20261213.json"))["entries"]
     assert sum(k.startswith("pmid:") for k in sources) == 45

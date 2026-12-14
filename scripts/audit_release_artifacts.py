@@ -165,6 +165,7 @@ def main() -> int:
         )
     )
     bundle = "pharmacy_mcp/data/" + codec["ARCHIVE"]
+    packed_prefixes = ("pharmacy_mcp/data/tw_profile_", "pharmacy_mcp/data/ddi_")
     for sdist in sdists:
         expected_name = f"{ARTIFACT_STEM}-{expected_version}.tar.gz"
         if sdist.name != expected_name:
@@ -206,7 +207,7 @@ def main() -> int:
                     else:
                         contents[key] = file.read()
             if names.count(prefix + bundle) != 1 or any(
-                n.startswith("pharmacy_mcp/data/tw_profile_") for n in contents
+                n.startswith(packed_prefixes) for n in contents
             ):
                 errors.append("Missing or duplicate sdist profile archive")
             else:
@@ -245,7 +246,7 @@ def main() -> int:
                 errors.append("Duplicate wheel data")
             logical = {name: archive.read(name) for name in data_names}
             if names.count(bundle) != 1 or any(
-                n.startswith("pharmacy_mcp/data/tw_profile_") for n in data_names
+                n.startswith(packed_prefixes) for n in data_names
             ):
                 errors.append("Missing or duplicate profile archive")
             else:

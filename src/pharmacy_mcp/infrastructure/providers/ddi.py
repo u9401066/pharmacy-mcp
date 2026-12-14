@@ -4,7 +4,6 @@ import hashlib
 import json
 from collections.abc import Iterator
 from functools import lru_cache
-from importlib.resources import files
 from typing import Any
 
 from pharmacy_mcp.domain.models.ddi import DDIFilters, DDIGraph, StudyGroup
@@ -22,6 +21,11 @@ from pharmacy_mcp.domain.models.response import (
     SourceReference,
 )
 from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descriptor
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import (
+    DDI_DIR,
+    ddi_batch_names,
+    read_batch,
+)
 
 LAYER_BATCH = "20261214-revisit"
 
@@ -31,18 +35,17 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
     """Bind the frozen supplemental layers to the exact prefix they audited."""
     if with_layers and through != LAYER_BATCH:
         raise ValueError("Historical layers require the reviewed DDI prefix")
-    data = files("pharmacy_mcp").joinpath("data")
-    reports = data.joinpath("ddi_evidence.json").read_bytes()
-    table = data.joinpath("ddi_roles.json").read_bytes()
+    reports = read_batch("ddi_evidence.json")
+    table = read_batch("ddi_roles.json")
     merged = json.loads(reports)
     digest = hashlib.sha256(reports + table)
-    comparisons = data.joinpath("ddi_comparisons.json").read_bytes()
+    comparisons = read_batch("ddi_comparisons.json")
     layer_snapshot = None
     signals = None
     case_snapshot = None
     case_sha256 = None
     if through is None:
-        case_raw = data.joinpath("ddi_case_reports.json").read_bytes()
+        case_raw = read_batch("ddi_case_reports.json")
         case_sha256 = hashlib.sha256(case_raw).hexdigest()
         if (
             case_sha256
@@ -50,23 +53,22 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         ):
             raise ValueError("Changed case evidence")
         signals = CaseReports.model_validate_json(case_raw)
-    for file in sorted(data.joinpath("ddi_batches").iterdir(), key=lambda p: p.name):
-        if file.name.endswith(".json"):
-            raw = file.read_bytes()
-            batch = EvidenceBatch.model_validate_json(raw)
-            if file.name != batch.batch_id + ".json":
-                raise ValueError("Unexpected DDI batch filename")
-            apply_batch(merged, batch)
-            digest.update(raw)
-            if signals and batch.batch_id == signals.through:
-                case_snapshot = digest.copy()
-                case_snapshot.update(comparisons)
-            if batch.batch_id == LAYER_BATCH:
-                prefix = digest.copy()
-                prefix.update(comparisons)
-                layer_snapshot = prefix.hexdigest()
-            if through == batch.batch_id:
-                break
+    for name in ddi_batch_names():
+        raw = read_batch(name)
+        batch = EvidenceBatch.model_validate_json(raw)
+        if name != f"{DDI_DIR}/{batch.batch_id}.json":
+            raise ValueError("Unexpected DDI batch filename")
+        apply_batch(merged, batch)
+        digest.update(raw)
+        if signals and batch.batch_id == signals.through:
+            case_snapshot = digest.copy()
+            case_snapshot.update(comparisons)
+        if batch.batch_id == LAYER_BATCH:
+            prefix = digest.copy()
+            prefix.update(comparisons)
+            layer_snapshot = prefix.hexdigest()
+        if through == batch.batch_id:
+            break
     else:
         if through is not None:
             raise ValueError("Unknown batch")
@@ -77,14 +79,12 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
     if through is None or with_layers:
         if not layer_snapshot:
             raise ValueError("Missing DDI supplement baseline")
-        pk_tables = PKTables(
-            data.joinpath("ddi_pk_tables.json").read_bytes(), layer_snapshot, merged
-        )
-        raw = data.joinpath("ddi_regulatory.json").read_bytes()
+        pk_tables = PKTables(read_batch("ddi_pk_tables.json"), layer_snapshot, merged)
+        raw = read_batch("ddi_regulatory.json")
         reviews = RegulatoryEvidence.model_validate_json(raw).bind(
             layer_snapshot, merged["claims"]
         )
-        addition = data.joinpath("ddi_regulatory_20261214.json").read_bytes()
+        addition = read_batch("ddi_regulatory_20261214.json")
         reviews = RegulatoryAddition.model_validate_json(addition).extend(
             reviews,
             hashlib.sha256(raw).hexdigest(),

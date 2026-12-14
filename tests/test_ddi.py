@@ -10,8 +10,8 @@ from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.domain.models.ddi import DDIFilters
 from pharmacy_mcp.domain.models.ddi_batch import EvidenceBatch
 from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
-DATA = Path(__file__).resolve().parents[1] / "src/pharmacy_mcp/data"
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts/ddi_update.py"
 
 
@@ -29,7 +29,7 @@ def test_frozen_table_and_reference_integrity():
         assert edge["role"] in {"substrate", "inducer", "inhibitor"}
         assert all(str(i) in table["notes"] for i in edge["notes"])
         assert 1 <= edge["row"] <= table["rows"]
-    base = json.loads((DATA / "ddi_evidence.json").read_text())
+    base = json.loads(read_batch("ddi_evidence.json"))
     assert len(base["claims"]) == 86
     assert len({frozenset(c["pair"]) for c in base["claims"]}) == 75
     reports = graph.reports
@@ -133,9 +133,9 @@ async def test_harness_citations_and_failures():
 
 def test_trace_all_70_and_exclude_unverified_leads():
     batch = EvidenceBatch.model_validate_json(
-        (DATA / "ddi_batches/20261213-p0.json").read_bytes()
+        read_batch("ddi_batches/20261213-p0.json")
     )
-    base = json.loads((DATA / "ddi_evidence.json").read_text())["claims"]
+    base = json.loads(read_batch("ddi_evidence.json"))["claims"]
     missing = {frozenset(c["pair"]) for c in base} - {
         frozenset(c["pair"]) for c in base if c.get("studies")
     }
@@ -242,7 +242,7 @@ def test_local_pack_and_reject_unlinked_evidence(tmp_path):
     path = tmp_path / "extra.json"
     path.write_text('[["alpha", "beta"],["beta", "alpha"]]')
     assert len(script["plan"]("all", None, 10, path)) == summary["pairs"] + 1
-    batch = json.loads((DATA / "ddi_batches/20261213-p0.json").read_text())
+    batch = json.loads(read_batch("ddi_batches/20261213-p0.json"))
     first = batch["decisions"][0]
     first["findings"][0]["pmid"] = "999999999"
     review = tmp_path / "review.jsonl"
@@ -304,7 +304,7 @@ def test_incremental_recheck_does_not_erase_original_uncertainties():
 @pytest.mark.asyncio
 async def test_follow_up_scope_is_explicit_in_either_direction():
     batch = EvidenceBatch.model_validate_json(
-        (DATA / "ddi_batches/20261214-recheck.json").read_bytes()
+        read_batch("ddi_batches/20261214-recheck.json")
     )
     rechecked = {tuple(sorted(d.pair)) for d in batch.decisions}
     snapshot = json.loads(
@@ -376,7 +376,7 @@ def test_recheck_preserves_study_scope_and_separates_leads():
     with pytest.raises(ValueError, match="Open question"):
         cli["diff"](before, after)
     batch = EvidenceBatch.model_validate_json(
-        (DATA / "ddi_batches/20261214-recheck.json").read_bytes()
+        read_batch("ddi_batches/20261214-recheck.json")
     )
     batch.decisions[0].follow_up = None
     with pytest.raises(ValueError, match="Open question"):
@@ -424,9 +424,7 @@ async def test_review_does_not_replace_the_label_or_pmids():
     assert not lookup("simvastatin", partner="voriconazole")["regulatory_reviews"]
     assert not load_graph("20261214-revisit").regulatory
     graph = load_graph("20261214-revisit", with_layers=True)
-    obj = RegulatoryEvidence.model_validate_json(
-        (DATA / "ddi_regulatory.json").read_bytes()
-    )
+    obj = RegulatoryEvidence.model_validate_json(read_batch("ddi_regulatory.json"))
     with pytest.raises(ValueError, match="snapshot"):
         obj.bind("0" * 64, graph.reports["claims"])
     obj.reviews[0].trials[1].contrasts[0].measurements[
@@ -434,7 +432,7 @@ async def test_review_does_not_replace_the_label_or_pmids():
     ].concordant_auc_claim = "03fd4cb3ad6e5b69"
     with pytest.raises(ValueError, match="AUC"):
         obj.bind(graph.snapshot, graph.reports["claims"])
-    raw = json.loads((DATA / "ddi_regulatory.json").read_bytes())
+    raw = json.loads(read_batch("ddi_regulatory.json"))
     raw["reviews"][1]["trials"][0]["contrasts"][0]["measurements"][0]["ci90"] = [2, 1]
     with pytest.raises(ValueError, match="interval"):
         RegulatoryEvidence.model_validate(raw)
@@ -449,13 +447,13 @@ def test_regulatory_increment_preserves_estimands_and_conflicts():
     )
 
     g = load_graph("20261214-revisit", with_layers=True)
-    raw = (DATA / "ddi_regulatory.json").read_bytes()
+    raw = read_batch("ddi_regulatory.json")
     digest = sha256(raw).hexdigest()
     before = RegulatoryEvidence.model_validate_json(raw).bind(
         g.snapshot, g.reports["claims"]
     )
     addition = RegulatoryAddition.model_validate_json(
-        (DATA / "ddi_regulatory_20261214.json").read_bytes()
+        read_batch("ddi_regulatory_20261214.json")
     )
     assert len(before) == 3 and len(g.regulatory) == 4
     assert sum(len(r["trials"]) for r in g.regulatory.values()) == 6
@@ -526,7 +524,7 @@ def test_pk_table_capture_and_open_cohort():
     from pharmacy_mcp.domain.models.ddi_pk import PKTables
 
     ops = runpy.run_path(str(SCRIPT.with_name("ddi_pk_tables.py")))
-    raw = (DATA / "ddi_pk_tables.json").read_bytes()
+    raw = read_batch("ddi_pk_tables.json")
     graph = load_graph("20261214-revisit", with_layers=True)
     if root := os.environ.get("PHARMACY_VERIFY_PK_DIR"):
         assert ops["encode"](ops["rebuild"](Path(root))) == raw
@@ -651,7 +649,7 @@ def test_inr_exposures_do_not_erase_the_frozen_supplements_or_imply_product_effe
         _study_scope(product, "acetaminophen", lookup("warfarin", partner="caffeine"))
         is None
     )
-    payload = json.loads((DATA / "ddi_batches/20261214-warfarin-inr.json").read_bytes())
+    payload = json.loads(read_batch("ddi_batches/20261214-warfarin-inr.json"))
     finding = payload["decisions"][0]["findings"][0]
     finding["exposure"]["substance"] = "other"
     with pytest.raises(ValueError, match="Exposure"):
@@ -740,7 +738,7 @@ def test_published_signal_rejects_duplicate_or_unsupported_evidence():
     from pharmacy_mcp.domain.models.ddi_case import CaseReports
 
     graph = load_graph("20261214-warfarin-trials")
-    raw = (DATA / "ddi_case_reports.json").read_bytes()
+    raw = read_batch("ddi_case_reports.json")
     batch = CaseReports.model_validate_json(raw)
     with pytest.raises(ValueError):
         batch.bind("0" * 64, graph.reports)
