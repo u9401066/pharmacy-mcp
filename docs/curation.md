@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第十二版](architecture/audits/tw-profile-gaps-r4-v12.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第十三版](architecture/audits/tw-profile-gaps-r4-v13.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v12.json .cache/v12-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v11.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v13.json .cache/v13-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v12.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -123,6 +123,15 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r10.db .cache/repl
 
 ### 第八期單一配方證據
 
+[第十三版](architecture/audits/tw-profile-gaps-r4-v13.json)延續第十二版的 997 張，增加 22 張至 1,019/1,402（72.68%），零退步。219 張缺成分，164 張含混。停止原因可能重疊。345 張超過四成分，59 張重複，不能相加。[逐證核對](architecture/audits/tw-formulations-r10-v13.json)涵蓋第十二版只有成分數超限的 146 張，18 份 HTML 和 4 份 PDF 全部相符，124 張保留停止原因。衛署藥製字第015686號含量不合，第048659號單位未通過，均不以名稱補值。每證標的未知另計，新增 22 張均有未知標的。
+
+[136 項查詢](architecture/audits/tw-profile-cases-r10-v13.json)涵蓋 60 張逐證配方。可用 `{"query":"衛署藥製字第011211號","sources":["tw-profile"]}` 核對 PDF 來源與每毫升組成。明列的配方不擴張抗生素交接條件。原廠成分角色按第十二版規則呈現。重建時在本機 verify 依觀測清單保留原檔與時間，前批證據不覆寫。新增證據的第 37、39、43 號匯出指紋須和前批逐一相同。
+
+```bash
+uv run --locked python scripts/tw_formulation_batch.py .cache/verify --extension --build docs/architecture/audits/tw-profile-gaps-r4-v12.json .cache/tw/r4.db .cache/tw/r10.db .cache/rebuilt13
+uv run --locked python scripts/tw_formulation_batch.py .cache/verify
+```
+
 [第十二版](architecture/audits/tw-profile-gaps-r4-v12.json)對照 1,402 張，第十一版 982 張通過，本版 997 張通過，零退步。新增 apronalide 9 張、noscapine 3 張、phenyltoloxamine 3 張。全組仍有 219 張成分不足，186 張含混。78 張由缺碼轉含混。carbinoxamine 與 potassium guaiacolsulfonate 的收錄不單獨解除多成分限制。[114 筆查詢重播](architecture/audits/tw-profile-cases-r10-v12.json)包括全部新增藥證。可查衛署藥製字第015740號，核對 noscapine 與鹽酸鹽界線。
 
 原廠產品頁 [イブA錠](https://www.ssp.co.jp/eve/products/evea/) 及[新ルル-A錠s](https://www.daiichisankyo-hc.co.jp/products/details/lulu_a_tab_s/) 分別以 evea.html 和 lulu_a_tab_s.html 存在本機驗證目錄。美國兩份標示按英文成分名加 .json 存放。逐一比對 tw_profile_mechanisms_20261214i.json 的來源，執行 `uv run python scripts/tw_profile_verify.py 路徑`。保留原廠的日文名稱、版本雜湊、觀測時間，日期未知時留空。產品頁限成分角色，查詢回傳 evidence_scope，不建立分子標的、適應症或台灣產品組合。歷史美國標示不保證核准或現行供應。
@@ -143,6 +152,7 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r10.db .cache/repl
 | pdf_permit、pdf_heading | 核對原件證號和完整成分段。掃描影像或多欄交錯暫停，不用推測補字 |
 | section_locator、unsupported_markup | 核對舊格式與表格邊界，補整段解析反例 |
 | no_explicit_basis、unparsed_component | 另取可確認的每單位基準與完整鹽型。049630 仿單每包，43 每克，不能等同 |
+| basis、incompatible_form | 核對每單位基準、劑型與規格，不能由相似品名推斷 |
 | unit、split_number、amount | 029862 有單位缺值。032044 有多餘小數點。047481 的 0.2475 與 0.248 mg 須取原廠或主管機關確認 |
 | component_set | 033160 的咖啡因形態及含量精度均須回查，不能以相同母成分合併 |
 
@@ -189,12 +199,12 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r8.db .cache/cases
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第十一版、第十二版。第二步固定第十二版，用新版原始 TFDA 43 逐列重播 r10。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r10-v12.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第十二版、第十三版。第二步固定第十三版，用新版原始 TFDA 43 逐列重播 r10。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r10-v13.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r10.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v12.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v13.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

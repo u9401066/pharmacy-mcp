@@ -20,10 +20,10 @@
 
 ## 重播與擴充
 
-從[維運指引](curation.md)取得對應的本機資料庫。每次用新檔名。第一個命令依固定 r4 與第十二版缺口產生 405 張的 3,739 條查詢式，含政府、院校、醫院、藥廠、PDF、XLSX 和 Google Sheets。這是搜尋建議數。第二個命令需先在允許範圍內保存公開查詢結果的 HTML，日期填實際取得日。
+從[維運指引](curation.md)取得對應的本機資料庫。每次用新檔名。第一個命令依固定 r4 與第十三版缺口產生 383 張的 3,563 條查詢式，含政府、院校、醫院、藥廠、PDF、XLSX 和 Google Sheets。這是搜尋建議數。第二個命令需先在允許範圍內保存公開查詢結果的 HTML，日期填實際取得日。
 
 ```bash
-uv run --locked python scripts/tw_leads.py plan .cache/tw/r4.db docs/architecture/audits/tw-profile-gaps-r4-v12.json .cache/search-plan.json
+uv run --locked python scripts/tw_leads.py plan .cache/tw/r4.db docs/architecture/audits/tw-profile-gaps-r4-v13.json .cache/search-plan.json
 uv run --locked python scripts/tw_leads.py hospital .cache/mephenoxalone.html mephenoxalone .cache/page.json --observed 2026-12-14
 ```
 

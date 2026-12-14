@@ -1,0 +1,1799 @@
+{
+  "jurisdiction": "TW",
+  "baseline": "tw-profile/12",
+  "baseline_sha256": "24df02cb22636da5dea8ffdb29cb870e6c1523c56e719e5170d7066aa9365842",
+  "reader": "pdftotext 25.03.0 -layout -enc UTF-8",
+  "exports": [
+    {
+      "37": "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654",
+      "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+      "43": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750"
+    },
+    {
+      "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+      "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+      "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3"
+    }
+  ],
+  "outcomes": {
+    "pdf_permit": 52,
+    "no_insert_link": 10,
+    "multiple_documents": 13,
+    "pdf_heading": 12,
+    "matched": 22,
+    "no_explicit_basis": 15,
+    "basis": 2,
+    "component_set": 6,
+    "unparsed_component": 5,
+    "amount": 2,
+    "section_locator": 3,
+    "unit": 2,
+    "split_number": 1,
+    "unsupported_markup": 1
+  },
+  "permits": {
+    "衛署藥製字第005213號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_bb15eb86-0b92-430d-a9a7-1af0daf48b57?c=2",
+          "sha256": "4827d6619a83ed22c5fc7d08f9b603848cce462fea5bcf9d6258983b648a208b",
+          "observed_at": "2026-12-14T02:49:15.984404+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第005741號": {
+      "outcome": "no_insert_link",
+      "documents": []
+    },
+    "衛署藥製字第006085號": {
+      "outcome": "no_insert_link",
+      "documents": []
+    },
+    "衛署藥製字第006130號": {
+      "outcome": "multiple_documents",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_7f8b35c7-a775-40d8-90a7-a2f81fcd7c00?c=2",
+          "sha256": "ecc242a9c201bab4c975328e74fe624fa0a2e3d6b174326cfa41742d64fb2120",
+          "observed_at": "2026-12-14T02:49:17.044668+00:00",
+          "effective_on": null,
+          "has_text": false
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e34c55e3-6292-440a-a696-16f15f37ca3d?c=2",
+          "sha256": "ecc242a9c201bab4c975328e74fe624fa0a2e3d6b174326cfa41742d64fb2120",
+          "observed_at": "2026-12-14T02:49:27.417926+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第008768號": {
+      "outcome": "pdf_heading",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_8e6e0a00-84dd-48a1-a408-b8e320f0f270?c=2",
+          "sha256": "5048590b6ebf7f19cebc14967d1a259f555ceeb3d51cda680998064a8250b087",
+          "observed_at": "2026-12-14T02:49:19.219588+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第010713號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_c21337eb-0dae-48b1-a786-51829d0a49de?c=2",
+          "sha256": "66d16e8dbed865d5bc26ce1c6840db60249efd6e5e1935ccb1af9682dec18106",
+          "observed_at": "2026-12-14T02:49:26.021766+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第011013號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第011013號",
+          "sha256": "36cdf6c09d799ed55accabeff98ba08a0766ff3e8b74aa73f2f3b626f8c10de3",
+          "observed_at": "2026-12-14T02:56:33.113594+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第011059號": {
+      "outcome": "pdf_heading",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_91188904-5f37-42e6-a94d-4ace808f7ee8?c=2",
+          "sha256": "22a8ccfdbe62a13bd4071eaf05b2367b15d7996ab634c4fd9bb5fa861a0d0fc7",
+          "observed_at": "2026-12-14T02:49:23.059989+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第011061號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第011061號",
+          "sha256": "c56e46c3f4fa7ab5a7abdfb3345028d76836928015ee14162c778777eab26800",
+          "observed_at": "2026-12-14T02:56:33.649583+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第011211號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e6177552-5b2c-47b2-96b4-d8c74a5448fe?c=2",
+          "sha256": "b00293a25bc55b3504bd826cab9fa6bce24af588e82431b5c811adb2fda45428",
+          "observed_at": "2026-12-14T03:18:00.980151+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第011311號": {
+      "outcome": "no_explicit_basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第011311號",
+          "sha256": "b9e0a5eb3e74c2f8d9f3463d6819d8251a6bd1ac739d8dcc2927c709af901752",
+          "observed_at": "2026-12-14T02:38:41.979451+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第011471號": {
+      "outcome": "pdf_heading",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f9d5247d-8b90-4f33-b7f2-c62ab0b1439e?c=2",
+          "sha256": "816a6c9c198921493662c47d0bf70bd1aceaa82c0e28ed760680c852d1480a40",
+          "observed_at": "2026-12-14T03:18:01.600921+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第011493號": {
+      "outcome": "basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_2c45c001-97b5-4606-8e04-3f953805c32a?c=2",
+          "sha256": "a43fa089ada9cf404a10343cfaf2c53f1d84167db8e441084f31c1f5e8451792",
+          "observed_at": "2026-12-14T02:49:25.202476+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第011645號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_5afa63e9-4965-4b05-807c-137d41eaf73a?c=2",
+          "sha256": "25c41c935b2eee766ef1d559a118e32e7d179eae8bddc3935a3bfaebb0f3bd3d",
+          "observed_at": "2026-12-14T02:49:33.056964+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第011753號": {
+      "outcome": "no_insert_link",
+      "documents": []
+    },
+    "衛署藥製字第011902號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_43669fad-3cb9-4ba7-843c-f00dcfe50962?c=2",
+          "sha256": "a16a8d356a3a844aaa4b2e71ed4fd4053b5891aa966999ffc00639f8de36f0d6",
+          "observed_at": "2026-12-14T02:49:31.080411+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第012193號": {
+      "outcome": "multiple_documents",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_bf949693-c607-406d-8386-13e5499e47e6?c=2",
+          "sha256": "fc23fbfd8da2ac8a8ceb3d55453d4a71c047fca96c0106a33297e7719085aea7",
+          "observed_at": "2026-12-14T03:18:04.884762+00:00",
+          "effective_on": null,
+          "has_text": false
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_da57a979-b859-4afb-acc1-83702dd6f459?c=2",
+          "sha256": "9c4e8d7023be5a570ae9721965181870e84c5e079a201e2ed615b59a613f2e00",
+          "observed_at": "2026-12-14T03:18:10.785008+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第012230號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_7f67e5de-ba8a-41f5-89cb-d28c973b5cc4?c=2",
+          "sha256": "94313bf59c66ac477628fd1be02a4991077caf5459c562157598d78fdebd7de3",
+          "observed_at": "2026-12-14T03:18:07.690259+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第012298號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9e26a85c-125d-43de-924b-63f887e2ab72?c=2",
+          "sha256": "47b9a31db27bd259bf246f544e7e557a1ced91b9f48b0cd87eda4a6ce5e7d45b",
+          "observed_at": "2026-12-14T02:49:30.236197+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第012352號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_17c30c95-9b4d-409d-a3cf-4f6281b6f9cc?c=2",
+          "sha256": "e271d60dc44f206f383378592041f9138932cd6970197a956fbec8e5bbb30982",
+          "observed_at": "2026-12-14T02:52:22.546041+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第012816號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_669e5f3e-a7f9-475a-b7df-ecb27fc8289c?c=2",
+          "sha256": "829dd71fea1750bac896e1880d34e034f446f8768d4300a82691ba1d0a238ee0",
+          "observed_at": "2026-12-14T02:49:35.279560+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第013469號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_532627df-432e-4aec-b590-425375a19314?c=2",
+          "sha256": "5814d7aaaaa7324041c040cf0afeb4d757cf9c5286b58ff290cd27d36dfb7635",
+          "observed_at": "2026-12-14T03:18:12.918136+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第013480號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第013480號",
+          "sha256": "e9509023e4edb61c782f4e2d8bcef165eb7c12bee1af108ae11add0fb9e57da9",
+          "observed_at": "2026-12-14T02:56:42.910669+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第013506號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第013506號",
+          "sha256": "f25e7c85cab1de1bf9fe5684c4f0428f75a3aff5152fc2d98fea4cf1ac1a087a",
+          "observed_at": "2026-12-14T02:56:44.075706+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第013694號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_a269feab-9085-42c2-b9b5-fdda317b6f7e?c=2",
+          "sha256": "329fd0bf802cbd8dabb35e422beee4403389704ab97367e9aa62d9bb23c12a39",
+          "observed_at": "2026-12-14T03:18:10.764827+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第013960號": {
+      "outcome": "component_set",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_27c137de-c84f-42b0-8eeb-379a31e69649?c=2",
+          "sha256": "3e1c79189d052612fef2e1cbade9415b91c1b1e0dc1c06de85a1eeef6428f506",
+          "observed_at": "2026-12-14T03:18:13.780214+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第013965號": {
+      "outcome": "pdf_heading",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_69f375d8-e289-45fe-bac5-23abd9a8432d?c=2",
+          "sha256": "85246a3cca8b4216332c582b9deaf3e8c0d703bbef095a45300e172510506d9e",
+          "observed_at": "2026-12-14T02:49:38.227572+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第015280號": {
+      "outcome": "unparsed_component",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第015280號",
+          "sha256": "e55d9b4e07ffe5f6998d1c36a6f94d75dcfcc81fb9fae0b77358376e1d932412",
+          "observed_at": "2026-12-14T02:38:46.604182+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第015461號": {
+      "outcome": "component_set",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第015461號",
+          "sha256": "12e5fb89003354701841009df3aab26e535209d59aa79f7742d09d9966377b76",
+          "observed_at": "2026-12-14T02:56:48.689723+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第015469號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6f60ef78-711e-4440-8543-9c270195643e?c=2",
+          "sha256": "291489b96dbdd94f11475144f7dfa435b62b9814f65f0504c379c115f2f897ab",
+          "observed_at": "2026-12-14T03:18:13.432878+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第015686號": {
+      "outcome": "amount",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第015686號",
+          "sha256": "17f1c5d335add734d1c92565a2895c1361733995ab2b4c6b19877e0665795c56",
+          "observed_at": "2026-12-14T02:58:13.439850+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第016331號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_4a113850-12a5-491f-bbe3-5ff59708bedc?c=2",
+          "sha256": "ee6f4844dfbb7f990a9b026f6aefcc20d79c928fb9461bb5ea113d59c6a6b118",
+          "observed_at": "2026-12-14T03:18:26.198182+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第016367號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_a11747db-87d1-4377-971d-69c161d203b7?c=2",
+          "sha256": "f4d0eab796abd7a3e0b097f8ae438614e5465f620536a7c4263ed148f4c9d56e",
+          "observed_at": "2026-12-14T02:49:40.377962+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第016387號": {
+      "outcome": "multiple_documents",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_203ba05a-1fc8-4487-ba69-e96f0cf27687?c=2",
+          "sha256": "4c577e7d85b17a85aaa15273a8d5e375c08f1bd45db18d286609a38880ed9380",
+          "observed_at": "2026-12-14T03:18:29.117263+00:00",
+          "effective_on": null,
+          "has_text": false
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_5e956ce4-c691-4167-b1b3-fe79b227876f?c=2",
+          "sha256": "bcdf9f4658b813dcd34405d714207699bc013d5f04ef06abd4305f81448f1c0e",
+          "observed_at": "2026-12-14T03:18:17.818980+00:00",
+          "effective_on": null,
+          "has_text": false
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_a0c89c5e-1480-4415-bea3-0446a8dada59?c=2",
+          "sha256": "4c577e7d85b17a85aaa15273a8d5e375c08f1bd45db18d286609a38880ed9380",
+          "observed_at": "2026-12-14T03:18:36.653077+00:00",
+          "effective_on": null,
+          "has_text": false
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_a3a64548-cdc2-4945-a4be-1945598b883d?c=2",
+          "sha256": "894298252ed872c9db40dde6270c2da36622b9c7b749e390e5507b00873064cf",
+          "observed_at": "2026-12-14T03:18:28.763392+00:00",
+          "effective_on": null,
+          "has_text": true
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_cd09c7a9-71cc-435f-9fea-b76c2bd2bd2f?c=2",
+          "sha256": "4c577e7d85b17a85aaa15273a8d5e375c08f1bd45db18d286609a38880ed9380",
+          "observed_at": "2026-12-14T03:18:58.163292+00:00",
+          "effective_on": null,
+          "has_text": false
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_d57c4528-0b2b-485f-889d-06ce8c538a1b?c=2",
+          "sha256": "4c577e7d85b17a85aaa15273a8d5e375c08f1bd45db18d286609a38880ed9380",
+          "observed_at": "2026-12-14T03:18:51.530719+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第016424號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_8e194418-aec4-4f8f-8071-dbfa2ff7a8e0?c=2",
+          "sha256": "6462ec96e7fecfabe9794357afb5bd31a6aa77759fc8486d50110545172ca917",
+          "observed_at": "2026-12-14T02:49:43.370341+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第016490號": {
+      "outcome": "no_explicit_basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第016490號",
+          "sha256": "6ef79b5d206c5398f8f966761dd5b1bac53d05e0c67f130411363594c283295c",
+          "observed_at": "2026-12-14T02:56:51.245705+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第017008號": {
+      "outcome": "multiple_documents",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_0d5aa7cc-8a74-446a-8ebb-4306f0f10f45?c=2",
+          "sha256": "94ecf8829575d0b168f14ac2f80c08232972198d1a2fac87fa8a9d205856af82",
+          "observed_at": "2026-12-14T03:18:39.055864+00:00",
+          "effective_on": null,
+          "has_text": false
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_71b9dbf3-7c0b-4180-9ffa-fc7b8e1ad0e5?c=2",
+          "sha256": "7f833e42c8af02044f76ce9a19da3500d2925ab7f11834589e15aa676b7d65c4",
+          "observed_at": "2026-12-14T03:19:13.374321+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第017127號": {
+      "outcome": "unparsed_component",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第017127號",
+          "sha256": "c3fc4dcac29e8a5c959afd204dea2cecf28c77887560065a358e9b9024b56fd0",
+          "observed_at": "2026-12-14T02:38:46.232475+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第017299號": {
+      "outcome": "section_locator",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第017299號",
+          "sha256": "86ceb4fe9cf7bc9d506ede92800aae435971601c5632e50c1e53e2fa153905d7",
+          "observed_at": "2026-12-14T02:38:46.951321+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第017402號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第017402號",
+          "sha256": "8607237a62a60405ab47cf19d36f0a8901d7051619a57031d393619b7c0960d0",
+          "observed_at": "2026-12-14T02:56:54.769552+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第017425號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_51ab0c22-3b72-41db-b7be-fce47abd27d4?c=2",
+          "sha256": "687b19a918acb9b674a2f36e4d7cc406b017849a6da5ab1316bbd46d86f27fa1",
+          "observed_at": "2026-12-14T03:18:53.775327+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第017806號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第017806號",
+          "sha256": "8e9aec2299cbf6604d7aa448862c580238ceb849fcf35283138c37f01a034e70",
+          "observed_at": "2026-12-14T02:56:57.265774+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第018361號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_01b8e9bf-adaf-4aee-96f4-3870474a1d85?c=2",
+          "sha256": "6f6ab01dfa81bf4c2a52607de4a787af6f7f2b1149afb5ba0b0f0077f0c93633",
+          "observed_at": "2026-12-14T03:18:56.540004+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第018485號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_bebb5ca1-2b56-47ad-afc3-0af6b608a457?c=2",
+          "sha256": "b7d9798e9eb924304cf8c0cf510283c088221e12fcc1d46ed710ec70c573ad74",
+          "observed_at": "2026-12-14T02:49:50.876473+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第018491號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_ded568a6-cdf9-444b-bc44-e28d9196e45e?c=2",
+          "sha256": "7276e89d73acf0b4565c15ea7ecf648802b4400a2546bd3ba57edc707f47c199",
+          "observed_at": "2026-12-14T03:19:05.383196+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第018829號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_d73c074d-1f10-4d99-b0d7-eb994a4b6b8b?c=2",
+          "sha256": "ec170b833e395855795dda960174a159761ece00b13c3002387af3de4695dd85",
+          "observed_at": "2026-12-14T02:49:53.804821+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第019067號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_38873204-98a5-4ca6-a23a-5ce33acaca5d?c=2",
+          "sha256": "c83bd2317ac4380324811962b3fa0e93aaffc91ea041d4383ffb1535435880ce",
+          "observed_at": "2026-12-14T03:19:14.120651+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第019083號": {
+      "outcome": "pdf_heading",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_24719946-cb6a-4bdd-8386-ef11f2734537?c=2",
+          "sha256": "543a016c9dacf4dff326cb8e6efb6a491aa3ed291f1293c1ea3bd363ef5753f2",
+          "observed_at": "2026-12-14T02:52:47.533874+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第019239號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_b419c86d-54b3-4fec-bd1a-f3011fe22b7b?c=2",
+          "sha256": "b30adb92654d329efd6852faa23171f482e5a9fe33434816451a459b066a04f1",
+          "observed_at": "2026-12-14T02:49:56.854681+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第019412號": {
+      "outcome": "no_explicit_basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第019412號",
+          "sha256": "16392ac7623e13c4ab7b0d7c098997172b9152eb62822fe1f76678d8e490a063",
+          "observed_at": "2026-12-14T02:38:50.793818+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第019734號": {
+      "outcome": "component_set",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_2244089f-3a55-46fc-adb6-bad08a9cc7c9?c=2",
+          "sha256": "247d8128ee1bf2bacf0b483517962365dc2a78d856e0d604844910b6539630a8",
+          "observed_at": "2026-12-14T03:19:11.451420+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第019847號": {
+      "outcome": "pdf_heading",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_651aa125-526e-43bd-9064-9db5da9436ee?c=2",
+          "sha256": "884b8621af0832cafcd2e832a53045261bce04bbfd95d6e1f376b16eab3f36b1",
+          "observed_at": "2026-12-14T02:50:06.856948+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第020163號": {
+      "outcome": "multiple_documents",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_802c5a5d-4332-45ad-9c96-9cf55b02ae76?c=2",
+          "sha256": "da495443c302c6b17f9da0ff7ec015cb1c3c58bb3951a0d1785b013288b39f44",
+          "observed_at": "2026-12-14T03:19:14.986338+00:00",
+          "effective_on": null,
+          "has_text": false
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_862aa121-b096-4c92-acb8-f596c5cf9a7e?c=2",
+          "sha256": "810ddcbad6eea014d5ca5a25951d353d6a418a0019f5e64735729ecae485edee",
+          "observed_at": "2026-12-14T03:19:16.750564+00:00",
+          "effective_on": null,
+          "has_text": true
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_98105122-f84f-4f37-afa4-9a36f8025fac?c=2",
+          "sha256": "0b1c6c8ebb80f8294293817f88fce2cffd6b40b037f49aede556aa6be919f7af",
+          "observed_at": "2026-12-14T03:19:16.272957+00:00",
+          "effective_on": null,
+          "has_text": false
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_ad0a6caa-956c-4ee8-9c56-c19dbfe2afbe?c=2",
+          "sha256": "349fa84f2b9e6b7e36dd186783ca15fcf4c980731c521b0448357c9828c03767",
+          "observed_at": "2026-12-14T03:19:17.367242+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第020352號": {
+      "outcome": "unparsed_component",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_d66acc17-8985-4499-871b-3b9660f07585?c=2",
+          "sha256": "0ff9af2374947e62c0d6544d2fe236605f4cbb0bd3689b63526e55e6ed0a7c9b",
+          "observed_at": "2026-12-14T02:50:10.988037+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第020682號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6566f278-0b9e-44f0-90d3-e5cf4d1cf9e9?c=2",
+          "sha256": "8a931e99e54bd754ea4792185d5254a9045659039e1add5d3b4239c5f2fbd134",
+          "observed_at": "2026-12-14T03:19:19.785976+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第021251號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_5cdcb7f9-6db5-4016-b611-05f679f2774e?c=2",
+          "sha256": "6a4a7139edfb007ad8ede9182b91dc69a37b2b9cb3aa38f780d8d67912c30989",
+          "observed_at": "2026-12-14T02:50:08.841763+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第021855號": {
+      "outcome": "pdf_heading",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_c74918c8-1526-45bb-9f72-c355c0abd58e?c=2",
+          "sha256": "2028959f071c739420a5d7c75ca59369722b4b3e6cfdd735a08312e7c6e93a63",
+          "observed_at": "2026-12-14T02:50:19.031319+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第022197號": {
+      "outcome": "multiple_documents",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_c20571f6-048e-49b5-8ce4-68395e0622d9?c=2",
+          "sha256": "5578a5db3fbeb4bfb8479526e49f498a6c613adbc6a9ca044c9746ca72827c33",
+          "observed_at": "2026-12-14T03:19:25.220691+00:00",
+          "effective_on": null,
+          "has_text": false
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f703dd7d-d3bc-4aa8-a670-c770b34e187d?c=2",
+          "sha256": "41177aa4682b14dba469bca0fb36d5b81145bff2b80232baac405f66b0d932d2",
+          "observed_at": "2026-12-14T03:19:22.304574+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第022271號": {
+      "outcome": "no_insert_link",
+      "documents": []
+    },
+    "衛署藥製字第022292號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_a56b8ee8-957e-4760-bd94-fc62dce43af6?c=2",
+          "sha256": "966a399d4044d4e56b809f5e7de5eb3e1534190e037a87d5e1700479c0165998",
+          "observed_at": "2026-12-14T02:50:27.460222+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第022677號": {
+      "outcome": "no_insert_link",
+      "documents": []
+    },
+    "衛署藥製字第024812號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_8a9ca02c-f1c6-4fd2-9364-1b94aaff97c5?c=2",
+          "sha256": "d675adfbe8c2ea11eeebaa7562c17c87eb2bed1660f516c70befe088754ce78a",
+          "observed_at": "2026-12-14T02:50:34.414653+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第025403號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f9f331c5-65c3-4568-863e-061031c75e4e?c=2",
+          "sha256": "a629414099fef33f46a6f8db400390bd43a9f4f879e3b07fbde76b67f4871e60",
+          "observed_at": "2026-12-14T03:19:24.214865+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第025405號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_5a352d28-52e9-4cb6-a869-18eb13d3efb9?c=2",
+          "sha256": "1063133f9b84e569aa925a7f4f4ba8d85dbcfac7f2524f84081c16a74e1adb5f",
+          "observed_at": "2026-12-14T02:50:37.850762+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第027207號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_cddb56c9-2781-4c5b-85b5-d34008cfaf19?c=2",
+          "sha256": "fa7c123e5bba6f7cf829789d3b97b19a9182faaa4a8eb585f847863c81b5db3a",
+          "observed_at": "2026-12-14T02:50:32.412428+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第028114號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第028114號",
+          "sha256": "4c58c2ab82d7230155139cea38ec0dc9e9e744a14e6372ab8a38a923fed4a95a",
+          "observed_at": "2026-12-14T02:57:11.807481+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第028979號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第028979號",
+          "sha256": "da14b9d673b69048b764da15ffb99fa085fb4486cccece6c7b8cba8c5b036d9c",
+          "observed_at": "2026-12-14T02:57:13.397553+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第029002號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_dadf235e-2221-44ba-a7db-64765acda617?c=2",
+          "sha256": "0f16d1510f8cfde762e216a2bc8f6e1a6f2477c99d85d10b95353d2b011fe9f6",
+          "observed_at": "2026-12-14T03:19:26.831636+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第029862號": {
+      "outcome": "unit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第029862號",
+          "sha256": "6ab96f7da9277630bc970f033d0ba8affbc7f5e222ce4fdfd34e497378b5085b",
+          "observed_at": "2026-12-14T02:38:56.737176+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第029914號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_c04fd44d-39b2-42e2-9f6f-d1fc4578f519?c=2",
+          "sha256": "da7b4aa8e3151479e019f0a3fbf27113dff39cbc894758ca2d185a3fa5dac544",
+          "observed_at": "2026-12-14T02:52:47.540202+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第031182號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_941bdcd0-99ff-43ef-9f93-7cbc6847c65b?c=2",
+          "sha256": "c4c71c3dfe46b48f0cf34153e6240c1d3e3a3462c2940477b4f2046ad47c6fa6",
+          "observed_at": "2026-12-14T03:19:41.220345+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第031255號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e9e2a9ef-15c2-45f9-844d-21b0e70cbc21?c=2",
+          "sha256": "a0d2acc417df188f7f4c629917bd2718c2c4ac5c2c77793602d3584b5a7fe0d3",
+          "observed_at": "2026-12-14T03:19:27.585568+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第031301號": {
+      "outcome": "pdf_heading",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_cb5c250a-a7c8-4f39-9925-7b0d8229a912?c=2",
+          "sha256": "09f77695dc33ab81361624a5b929973e40442a12c3e5c9f2d574c19624132f7f",
+          "observed_at": "2026-12-14T03:19:35.031184+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第031326號": {
+      "outcome": "no_explicit_basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第031326號",
+          "sha256": "f9504cd2bd46fa08d11e012f9293e4aac94ea0bf6cd07ba05fe9f1147eb1aa50",
+          "observed_at": "2026-12-14T02:38:58.946551+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第031388號": {
+      "outcome": "multiple_documents",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_0d4a3d2c-b13e-4c59-a818-87d6d65331e6?c=2",
+          "sha256": "20bf8dd593246775e3e98712c672d2359c515e86d51eacb302ac1a2b5c77540e",
+          "observed_at": "2026-12-14T03:19:32.027610+00:00",
+          "effective_on": null,
+          "has_text": false
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_7e8427ad-6c1c-4831-9108-c768d267715b?c=2",
+          "sha256": "3c7c06635b7db4888401a58889a332e2581d3bd7843398b1edaa29008f60447f",
+          "observed_at": "2026-12-14T03:21:26.276571+00:00",
+          "effective_on": null,
+          "has_text": true
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_874ade94-eec8-438c-ace4-abe079321149?c=2",
+          "sha256": "268fa9a5915822b8e3c76282f55bdc5ec0a55e366b3029f6ad435dcc6042612e",
+          "observed_at": "2026-12-14T03:19:45.418050+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第031492號": {
+      "outcome": "no_explicit_basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第031492號",
+          "sha256": "440885d1ef7295c10b0856e50d95e023b8a56e6066d0b11fe2ed999e9560b18f",
+          "observed_at": "2026-12-14T02:39:00.919576+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第031494號": {
+      "outcome": "no_explicit_basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第031494號",
+          "sha256": "080169190aa14a2226365aef5f97451220b7ada29524c0d52f7ee240a849e52c",
+          "observed_at": "2026-12-14T02:57:21.660731+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第031698號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_3bc5fad3-38c3-4ed8-8fc0-d89de2e5fe41?c=2",
+          "sha256": "84995d23effa881f985e1db643ccaeaae2e02ad1f79aa2d6c854400c8894baa5",
+          "observed_at": "2026-12-14T02:50:40.678792+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第031762號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e82c409c-c6db-4cb9-a3c0-366ec5127a73?c=2",
+          "sha256": "4ec05c64d25f8312ec7c4c0fff2f62d6d44c074aa53cb6d717d516108c49ff91",
+          "observed_at": "2026-12-14T02:50:45.448853+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第031765號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_895961e5-0f81-4f09-9b27-9f1a2849187d?c=2",
+          "sha256": "6ab0bff7d73fee0010078c1b22761cab32b3350136e41afc02b1dc1c226cb54f",
+          "observed_at": "2026-12-14T02:50:48.736794+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第032026號": {
+      "outcome": "section_locator",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032026號",
+          "sha256": "9b1677645d2cab9e27ad4bdf9a418f9654c79f895406608c956ea800850158a3",
+          "observed_at": "2026-12-14T02:39:02.281611+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第032043號": {
+      "outcome": "no_explicit_basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032043號",
+          "sha256": "6ef6d230aa92e19342e04945c8937742fdea144600c4080c53ffa6d75f972c5f",
+          "observed_at": "2026-12-14T02:57:22.535464+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第032044號": {
+      "outcome": "split_number",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032044號",
+          "sha256": "ab0757c73d902b37c246d0d0b081e1e89eba923d20697fb4cc9fe6a3f23ec76d",
+          "observed_at": "2026-12-14T02:39:04.772895+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第032062號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032062號",
+          "sha256": "d9bd5a083644d742790df1dc9afc4435308a5b199049dae70326f2481f6dadd7",
+          "observed_at": "2026-12-14T02:57:24.859551+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第032124號": {
+      "outcome": "no_explicit_basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032124號",
+          "sha256": "d1d4d55c3b814107ffc3746dafb4e69f0c68b5739160224c591920e41bc8c9ec",
+          "observed_at": "2026-12-14T02:39:05.725405+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第032245號": {
+      "outcome": "multiple_documents",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_4aee176c-d806-4c07-b378-350d96845b2f?c=2",
+          "sha256": "7d1e4ac7adc462f8c926cf5825f17f0258d8d3b58abb655c0d42d86e060a06c5",
+          "observed_at": "2026-12-14T02:50:49.429729+00:00",
+          "effective_on": null,
+          "has_text": false
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_53eec93d-9fe2-476c-9bb9-12d2426ff521?c=2",
+          "sha256": "bdb376ed8a6bcecf85efaea5f88f578cfd72d854d9e4e3d5f17145ac62a7ba7d",
+          "observed_at": "2026-12-14T02:50:51.071636+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第032262號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_bc23c0a1-3afd-407f-829a-62fca9188fb2?c=2",
+          "sha256": "9ffb5eccd44910512aaac00ec3b68634f10c1e716b8e5ea166304f79cfa75703",
+          "observed_at": "2026-12-14T02:50:56.880385+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第032294號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032294號",
+          "sha256": "60ead26403833f484dfa055644921625044ba5734ca366225df17c427cb74be3",
+          "observed_at": "2026-12-14T02:57:25.746245+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第032633號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032633號",
+          "sha256": "4ddf81055c2c0d9a78051653255168d105f47fc757e52c53337d6c3e7f4681ba",
+          "observed_at": "2026-12-14T02:57:27.613356+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第033160號": {
+      "outcome": "component_set",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第033160號",
+          "sha256": "4d2529fa6f28feec975cd16cc8c6f505a5ffca1255d3df9b3e282adc821da0d2",
+          "observed_at": "2026-12-14T02:39:11.387241+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第033209號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_5b4c4d0b-25fb-472b-bdb8-2081643f8a2e?c=2",
+          "sha256": "04562b3de1b6f17eb08cf022c9e11458241ac60f008de89c38ef36d351535a0c",
+          "observed_at": "2026-12-14T02:52:43.792575+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第033222號": {
+      "outcome": "pdf_heading",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_5b84c4c8-79c7-40d9-b5f2-8edcb306b92c?c=2",
+          "sha256": "e42bedd0afe17401f3b133cf0f0c617c4f851b28e3b280d3d9d6be52e40c5ec4",
+          "observed_at": "2026-12-14T02:51:00.577782+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第033394號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_5b7d485e-1edd-4ec8-847b-4c989e02d44f?c=2",
+          "sha256": "5d74bcc19d8e7072e059392a2a8b6a4f0411af3ef8793d326d3b6de5163a7baf",
+          "observed_at": "2026-12-14T03:19:43.967026+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第033497號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第033497號",
+          "sha256": "8ff42992274548421090e399990e132c03292b40d89b24ccf834ad76c3d2f862",
+          "observed_at": "2026-12-14T02:57:34.343552+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第033941號": {
+      "outcome": "multiple_documents",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_71616d4d-43f3-4a6d-94a9-c28f379f0826?c=2",
+          "sha256": "bf512daefa4babb685e6f30693d4d550ef81fa5cfaca7585a747f293f57252c2",
+          "observed_at": "2026-12-14T03:19:52.107428+00:00",
+          "effective_on": null,
+          "has_text": true
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e47950bd-4226-40d2-bef9-ef9a36befddf?c=2",
+          "sha256": "190ded343149534086dca4d12a306ee936e9e9a836a8aa929d2e946d475e3f3e",
+          "observed_at": "2026-12-14T03:20:13.983166+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第033975號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9138431d-ac3d-4393-ac2f-601c8a139ce4?c=2",
+          "sha256": "ee3548c876ea780cd03af5087a3acf552aa1b653b071532702672bb9f6595e56",
+          "observed_at": "2026-12-14T03:22:43.661608+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第034064號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第034064號",
+          "sha256": "6d112e856e51c7d788ea086076e21f1969db74691b58430c7ba70d8c7d7c85ab",
+          "observed_at": "2026-12-14T02:57:37.676975+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第034818號": {
+      "outcome": "no_explicit_basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第034818號",
+          "sha256": "60ad882436cc2c622354affd14da0c7bed72f688f870518d6d14ee03bd018add",
+          "observed_at": "2026-12-14T02:39:13.896016+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第034828號": {
+      "outcome": "multiple_documents",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_65c781ed-1369-43e5-9c2d-0a18070204a1?c=2",
+          "sha256": "fcb6cc72abcec66ed9bc88e04b57766edad48e0ad47525d47c7586111dca4b01",
+          "observed_at": "2026-12-14T03:20:09.673756+00:00",
+          "effective_on": null,
+          "has_text": true
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_c3b9c26b-a960-44c4-acc7-7a386dcb179e?c=2",
+          "sha256": "56b11013c28fbcce81ab34902fe6854e5a4401ad9ceb569b5d4442c955d99770",
+          "observed_at": "2026-12-14T03:20:15.126291+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第034864號": {
+      "outcome": "no_insert_link",
+      "documents": []
+    },
+    "衛署藥製字第035036號": {
+      "outcome": "no_explicit_basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第035036號",
+          "sha256": "08c015911d11bbd7cb48a67f3f2e204a703f83c169bd3a8bc02b63c4f11770ea",
+          "observed_at": "2026-12-14T02:57:40.879300+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第035125號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_71a9e2d7-f7f4-475b-a50c-155b6d52055d?c=2",
+          "sha256": "6d1c8aaf4f394cdb17d0cac7c8d75c7c6519a0cb8b51186c4d376c2725106a6a",
+          "observed_at": "2026-12-14T02:51:18.448686+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第035200號": {
+      "outcome": "multiple_documents",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_102f55a6-1a67-4c4c-a001-fa61930eb2d9?c=2",
+          "sha256": "d2d99d53629f84c18e381a670c67d3cfecffc45712e0fff6e7bb31e5d81d5614",
+          "observed_at": "2026-12-14T02:51:18.732882+00:00",
+          "effective_on": null,
+          "has_text": false
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_814dad80-f641-4306-93c1-2c85b3fc148f?c=2",
+          "sha256": "f14192bc9b3af258b55dc6708e804967d346952ca88479ede96cb2056b6b09c1",
+          "observed_at": "2026-12-14T02:51:25.157563+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第035543號": {
+      "outcome": "no_insert_link",
+      "documents": []
+    },
+    "衛署藥製字第035636號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_5b3aa376-9414-415f-b308-3c7f0f82600b?c=2",
+          "sha256": "b3ab9266929f17604832cec72465742e7071fd6073bc7027da5a773161aa7e61",
+          "observed_at": "2026-12-14T03:20:25.097430+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第036487號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_eee2fb68-fe7d-471c-aecb-7723aeb2a5e2?c=2",
+          "sha256": "522dedd329dd190f28d3fd74e1460f33f3af7e158d3d161f4c0e0ed50d74f8b9",
+          "observed_at": "2026-12-14T03:20:46.939590+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第036509號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_bf0d961f-4e4a-4ed0-8175-cf8c97adba0c?c=2",
+          "sha256": "a7ac780f1fdc04b8f6263269bbada2a3bd89913fecefd678974b09c15fd614af",
+          "observed_at": "2026-12-14T02:51:33.041438+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第036513號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_d9425894-ae3b-4240-923f-a608c9c6f579?c=2",
+          "sha256": "8c8d5b783981416adfab99e4dc7a354dc21126b06b54427a7bdf321eae6de9e3",
+          "observed_at": "2026-12-14T03:20:37.041918+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第036594號": {
+      "outcome": "no_explicit_basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036594號",
+          "sha256": "dcc7f6d49c4a22da18f12abb5a8ed735ea0e7dc4e938a0c5ede1c61243ec56e8",
+          "observed_at": "2026-12-14T02:57:46.687404+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第037172號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_5c252e2e-3fa2-47fe-b9c4-2b25151435d9?c=2",
+          "sha256": "41b6b2f3d015dc664b73e7acbbe8db26758cda9dce52c4217129947d41d72ca3",
+          "observed_at": "2026-12-14T02:51:32.683425+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第038473號": {
+      "outcome": "pdf_heading",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_19fc342c-8718-40e0-afc0-f682a0d5dece?c=2",
+          "sha256": "204b0927c8a31d7eb7b351563d58d45a3ba49dbd736dbd4ac75d8ac44e725e32",
+          "observed_at": "2026-12-14T02:51:31.333073+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第039386號": {
+      "outcome": "no_insert_link",
+      "documents": []
+    },
+    "衛署藥製字第040348號": {
+      "outcome": "unsupported_markup",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第040348號",
+          "sha256": "035defff411f1dabfecac38583974a0a119f42a52dd1e149d9c9febf35be07be",
+          "observed_at": "2026-12-14T02:39:18.527320+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第041362號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_b055ad8d-8852-4f22-91d7-c595afd04d09?c=2",
+          "sha256": "eaf5aa1cf8c58fa2282da16ebffeba419b7337959880018b631e03e3cdb637be",
+          "observed_at": "2026-12-14T02:52:00.496052+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第041363號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第041363號",
+          "sha256": "b0a2744e10a7669a7ee70535e8333a5d87947fd87ac624d3fd2f2577ec1357b3",
+          "observed_at": "2026-12-14T02:58:01.123499+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第041551號": {
+      "outcome": "no_insert_link",
+      "documents": []
+    },
+    "衛署藥製字第041552號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_27a77154-e3a3-4cf1-94b5-e844310e1c5b?c=2",
+          "sha256": "57cf2ff7c2fad7a681edce990b7464d3d8559b3587d5d589f4181d288ad69ed2",
+          "observed_at": "2026-12-14T02:51:37.050234+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第041582號": {
+      "outcome": "no_insert_link",
+      "documents": []
+    },
+    "衛署藥製字第041686號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_a39c6fce-e947-497e-9114-849152adacf2?c=2",
+          "sha256": "278fd134e2725871b9e8516f65dba655432f00e5f7bacc21ae79386f0151d4d1",
+          "observed_at": "2026-12-14T02:51:41.737858+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第041827號": {
+      "outcome": "unparsed_component",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第041827號",
+          "sha256": "381a68e85e33a13116f4e4228d9f79f922a04a0c0d22e4e1e842c530f1c9716e",
+          "observed_at": "2026-12-14T02:39:21.511747+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第042367號": {
+      "outcome": "multiple_documents",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_2e31e5f2-e90a-4037-8c51-f5e2724d9812?c=2",
+          "sha256": "5ab3071cdfd93cac7332709e6b1fba6f279b3d8b3c1ca205b6898919afcfc4de",
+          "observed_at": "2026-12-14T02:51:42.097650+00:00",
+          "effective_on": null,
+          "has_text": true
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_72f46e7a-e5e7-499f-8259-46246af3c7f3?c=2",
+          "sha256": "42e735d3e8bb81ff24b46e9caa16c520551588a4d815c267ad6cbc277e223f1e",
+          "observed_at": "2026-12-14T02:53:49.516253+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第042436號": {
+      "outcome": "pdf_heading",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9df0f8a4-ffc6-4f64-84d0-9226eb1b84e4?c=2",
+          "sha256": "75369dab8c7260ca999a0874aa2d02e838510c4f43420aabdb5acc61bf87629b",
+          "observed_at": "2026-12-14T03:20:35.303370+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第042670號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第042670號",
+          "sha256": "b19f206e0d9c313a309857bfffbc92dc5c86e0271318571bdffe815787b08b0b",
+          "observed_at": "2026-12-14T02:58:13.101492+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第043792號": {
+      "outcome": "component_set",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043792號",
+          "sha256": "b54b7783a15bcc217897ac76305e97a569fae532a67cc2310bab145dd3a061ad",
+          "observed_at": "2026-12-14T02:58:13.818850+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第043838號": {
+      "outcome": "pdf_heading",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_ab03dd2e-3a32-4adf-a122-23cc35d4c635?c=2",
+          "sha256": "ce243f78ff1c0dd0bdbdc15ac6837fa940a4fae6cc8717d0d03095ff9101625c",
+          "observed_at": "2026-12-14T02:52:23.473034+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第044096號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_8f060b75-b642-49ce-9366-bb662ca1bd3c?c=2",
+          "sha256": "398ced7a34c6c87cc8061df5a54af84131e64cdc10228914476efc88ce75497a",
+          "observed_at": "2026-12-14T02:52:21.056486+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第044808號": {
+      "outcome": "basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_dd826f38-d7d2-4889-b88f-e7ec36bb03bb?c=2",
+          "sha256": "74373072c5cf1cec25a533bd8e90c6381c457e0ab0f0c1b1f39065c61c5e2e90",
+          "observed_at": "2026-12-14T03:20:40.259858+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第045966號": {
+      "outcome": "no_explicit_basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第045966號",
+          "sha256": "01ba581f796a22a5d2992bcca806e93e4dcf7287fce1a23527251ed99d98b186",
+          "observed_at": "2026-12-14T02:58:15.795580+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第046182號": {
+      "outcome": "component_set",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第046182號",
+          "sha256": "9e09845259163d70f19adbe5a51e0a0b33b7022586ddd995a291425c56951726",
+          "observed_at": "2026-12-14T02:58:18.619854+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第046615號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f70c7fb8-3690-4732-8cdf-a40fa620e710?c=2",
+          "sha256": "f1203b0491aeec8e8f2a76622ee7aa2c08665156e48b1cd36d1180370793a010",
+          "observed_at": "2026-12-14T02:52:37.500193+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第047254號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_bfce1cd9-8e08-45eb-a065-2e3cf8f5499e?c=2",
+          "sha256": "46556cbdaab947456658f7002125806d46a1299a224355b38d667fe74f90f985",
+          "observed_at": "2026-12-14T03:20:42.276311+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第047343號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_77529c09-9591-421c-b88a-55b0a9ab8c73?c=2",
+          "sha256": "f96087bf74161f3b31c06c278234f5ac4dd8f86ae10c3bc086ab53c20c681f1f",
+          "observed_at": "2026-12-14T02:52:25.664327+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第047481號": {
+      "outcome": "amount",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047481號",
+          "sha256": "8a4002e06faf6995572295435dfed9873eba8bc0d1c3ffd3f65f57af16cb0bce",
+          "observed_at": "2026-12-14T02:39:27.026681+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第048170號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_c7da0dfe-b347-44ec-96c6-8bb00592649b?c=2",
+          "sha256": "51199dbc05f22e9645daa0cafc57bcf18319beb2090b98eb5e41c2a6c8387086",
+          "observed_at": "2026-12-14T03:20:45.126886+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第048383號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第048383號",
+          "sha256": "2812e2baa3f87d37e598c48b9a1f681eddcfceb06fa8bd5101fd864264bc219d",
+          "observed_at": "2026-12-14T02:58:23.590394+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第048395號": {
+      "outcome": "unparsed_component",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_442ba2d7-c22d-47d6-bd42-d522356b44df?c=2",
+          "sha256": "2ac24f5d8a43606a375e7e35ecc7173e6b9ad73aec3c2f5280d2e25d2f4cf234",
+          "observed_at": "2026-12-14T03:20:46.593553+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第048425號": {
+      "outcome": "multiple_documents",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9e19353d-50cd-4b19-b92c-84428a688c75?c=2",
+          "sha256": "346cfebb89a1b8aad01e39df89760d22ce90646a661dcc29c6b8976e82fbce8e",
+          "observed_at": "2026-12-14T03:20:52.710571+00:00",
+          "effective_on": null,
+          "has_text": false
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e729ca7b-d985-4175-bb70-8afa3e0a476d?c=2",
+          "sha256": "ac3afaf6fa396f49ec68d25303093db60cdd0bbcf66e0c8c5bcf3e54ba08cc31",
+          "observed_at": "2026-12-14T03:20:52.008577+00:00",
+          "effective_on": null,
+          "has_text": true
+        }
+      ]
+    },
+    "衛署藥製字第048632號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第048632號",
+          "sha256": "f0efd2f9ce81d2166d9b12e22bec642bdf3de958268b3c84dbbb12a954b160dd",
+          "observed_at": "2026-12-14T02:58:23.237867+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第048659號": {
+      "outcome": "unit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第048659號",
+          "sha256": "c724028010482f0d61f107e967ddab49be859f63794a095dd7f9dfa4008c328d",
+          "observed_at": "2026-12-14T02:58:26.101627+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第049576號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_de5d2c8f-6fd1-4ea3-9372-7bed2508931b?c=2",
+          "sha256": "2be0ec0d3140bc2e0b6c1a8169988d892f7b9e2ea86d177c7f1a67a1dda8571b",
+          "observed_at": "2026-12-14T02:52:31.023035+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第049630號": {
+      "outcome": "no_explicit_basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第049630號",
+          "sha256": "8d34a8f964508d7bcec4e6ee3d8df8e9f249de7e4ec889472fed1342be99bf79",
+          "observed_at": "2026-12-14T02:52:28.289882+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛署藥製字第050169號": {
+      "outcome": "pdf_permit",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_b643f920-fbda-4424-bc64-13eabd60881a?c=2",
+          "sha256": "1cc54fe7c2bdf03bf4cb3b45a4f5f0e1df325c09495a9fe8762b3c1d91501832",
+          "observed_at": "2026-12-14T03:20:51.622979+00:00",
+          "effective_on": null,
+          "has_text": false
+        }
+      ]
+    },
+    "衛署藥製字第050221號": {
+      "outcome": "no_explicit_basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第050221號",
+          "sha256": "1eef3c2752a520de5cff2b0888bfaccf912013ebb55929460de129324981e5a8",
+          "observed_at": "2026-12-14T02:39:33.177459+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛部藥製字第058634號": {
+      "outcome": "no_explicit_basis",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第058634號",
+          "sha256": "1d0281061293919413240179fdf322cffc28cdf70331afeb6293e6fc7a9167cb",
+          "observed_at": "2026-12-14T02:58:46.223096+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛部藥製字第061472號": {
+      "outcome": "section_locator",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第061472號",
+          "sha256": "8b62dcee72f858ae9a6ad2c9c04ef38ee206f1cd379f44b5ad12bd8498b5f675",
+          "observed_at": "2026-12-14T02:58:53.514249+00:00",
+          "effective_on": null
+        }
+      ]
+    },
+    "衛部藥製字第061574號": {
+      "outcome": "matched",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第061574號",
+          "sha256": "1bac211d53c9b080605c4ee743246a0e47e01b12af7cc939d83b516b7ed74b8c",
+          "observed_at": "2026-12-14T02:58:51.830812+00:00",
+          "effective_on": null
+        }
+      ]
+    }
+  }
+}

@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Complete formulas v13](docs/curation.md) add 22 individually verified Taiwan compositions. Profiles cover 1,019 of 1,402 permits with 383 unresolved. The 60 five- or six-ingredient exceptions are permit-specific.
 - [Ingredient profiles v12](docs/curation.md) map 997 of 1,402 permits, up from 982. Manufacturer component roles retain unknown molecular targets. 405 permits remain unresolved.
 - [FDA reviews](docs/architecture/ddi-evidence.md) add four human PK trials for three pairs. The digoxin and conivaptan query separates single-dose and steady-state results. Eight endpoint questions and six discrepancies remain open.
 - [Local r10](docs/curation.md) adds 84 unreviewed indication candidates after full normalized text checks. It separates 36 text discrepancies and 13 changed page hashes.

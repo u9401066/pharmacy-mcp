@@ -10,6 +10,7 @@ from importlib.resources import files
 from pathlib import Path
 
 from pharmacy_mcp.domain.models.tw_formulation import (
+    FORMS,
     Formula,
     FormulationBatch,
     rows_digest,
@@ -38,11 +39,11 @@ def verify(folder, batch):
     print(len(batch.permits), "complete TFDA formulas")
 
 
-def collect(folder, baseline, snapshots):
-    book, digest = load_profiles("20261214h")
+def collect(folder, baseline, snapshots, extension=False):
+    book, digest = load_profiles("20261214i" if extension else "20261214h")
     prior = json.loads(baseline.read_bytes())
     if prior["profile_sha256"] != digest:
-        raise ValueError("Expected v10 profile gaps")
+        raise ValueError("Unexpected profile baseline")
     outputs = {}
     stops = {}
     with ExitStack() as stack:
@@ -78,8 +79,10 @@ def collect(folder, baseline, snapshots):
             payload = path.read_bytes()
             rows = [e["attributes"] for e in records[0]["edges"] if e["source"] == 43]
             try:
-                basis, amounts = (extract_pdf if pdf else extract_formula)(
-                    permit, payload
+                basis, amounts = (
+                    extract_pdf(permit, payload, extended=extension)
+                    if pdf
+                    else extract_formula(permit, payload)
                 )
             except ValueError as exc:
                 stops[permit] = str(exc)
@@ -91,6 +94,9 @@ def collect(folder, baseline, snapshots):
             ]
             if len(forms) != 1:
                 stops[permit] = "source_or_form"
+                continue
+            if forms[0] not in FORMS[basis]:
+                stops[permit] = "incompatible_form"
                 continue
             item = Formula(
                 form=forms[0],
@@ -123,35 +129,45 @@ def collect(folder, baseline, snapshots):
             else:
                 outputs[permit] = item
     return FormulationBatch(
-        version="tw-profile/11", base_sha256=digest, exports=exports, permits=outputs
+        version="tw-profile/13" if extension else "tw-profile/11",
+        base_sha256=digest,
+        exports=exports,
+        permits=outputs,
     ), stops
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("folder", type=Path)
+    ap.add_argument("--extension", action="store_true", help="build v13 from v12")
     ap.add_argument(
-        "--build", type=Path, nargs=4, metavar=("BASELINE", "R4", "R9", "OUT")
+        "--build", type=Path, nargs=4, metavar=("BASELINE", "R4", "CURRENT", "OUT")
     )
     args = ap.parse_args()
     if args.build:
         baseline, old, new, out = args.build
-        batch, stops = collect(args.folder, baseline, [old, new])
+        batch, stops = collect(args.folder, baseline, [old, new], args.extension)
         verify(args.folder, batch)
         out.mkdir()
-        (out / "tw_profile_formulations_20261214.json").write_text(
-            batch.model_dump_json(indent=2) + "\n"
-        )
+        (
+            out
+            / (
+                "tw_profile_formulations_20261214b.json"
+                if args.extension
+                else "tw_profile_formulations_20261214.json"
+            )
+        ).write_text(batch.model_dump_json(indent=2) + "\n")
         (out / "stops.json").write_text(
             json.dumps(stops, ensure_ascii=False, indent=2) + "\n"
         )
     else:
-        raw = (
-            files("pharmacy_mcp")
-            .joinpath("data/tw_profile_formulations_20261214.json")
-            .read_bytes()
-        )
-        verify(args.folder, FormulationBatch.model_validate_json(raw))
+        for suffix in ("", "b"):
+            raw = (
+                files("pharmacy_mcp")
+                .joinpath(f"data/tw_profile_formulations_20261214{suffix}.json")
+                .read_bytes()
+            )
+            verify(args.folder, FormulationBatch.model_validate_json(raw))
 
 
 if __name__ == "__main__":

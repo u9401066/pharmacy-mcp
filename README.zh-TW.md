@@ -23,6 +23,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
+[第十三版完整複方](docs/curation.md)依台灣仿單再核對 22 張藥證。1,019/1,402 張通過，383 張未解。五、六成分例外累計 60 張，限逐證核對的產品。
+
 [第十二版成分對照](docs/curation.md)將固定群組從 982 推進至 997/1,402 張，405 張仍未解。日本原廠的成分用途以 manufacturer_component_role 區分，未確認標的時維持未知。
 
 [FDA 審查報告](docs/architecture/ddi-evidence.md)補入 3 組配對、4 個人體試驗。查詢 digoxin 與 conivaptan 可分開讀取單次與穩態比較。8 組指定終點及 6 組差異仍待追蹤。

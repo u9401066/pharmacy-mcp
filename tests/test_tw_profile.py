@@ -344,7 +344,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/12"
+    assert data["schema"] == "tw-profile/13"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -692,7 +692,7 @@ async def test_manufacturer_role_cannot_imply_target_or_other_salt(
         "src/pharmacy_mcp/data/tw_profile_mechanisms_20261214i.json"
     ).read_bytes()
     batch = MechanismBatch.model_validate_json(raw)
-    assert old.extend(batch, digest) == book
+    assert old.extend(batch, digest) == load_profiles("20261214i")[0]
     source = book.mechanism_sources["noscapine"]
     verify = runpy.run_path("scripts/tw_profile_verify.py")["verify"]
     with pytest.raises(ValueError, match="manufacturer"):

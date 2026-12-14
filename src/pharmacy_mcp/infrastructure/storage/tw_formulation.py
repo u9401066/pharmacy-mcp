@@ -10,6 +10,10 @@ from pharmacy_mcp.infrastructure.storage.tw_label_html import _Anchors
 
 # Exact spellings for this batch, preserving stereochemistry, salt and hydration.
 NAMES = {
+    "noscapine": "4800002400",
+    "potassiumguaiacolsulfonate": "4800002800",
+    "carbinoxaminemaleate": "0400000610",
+    "caffeine(anhydrous)": "2820000450",
     "acetaminophen(eqtoparacetamol)": "2808000100",
     "phenylephrinehydrochloride": "1212002310",
     "salicylamide": "2808601400",
@@ -35,6 +39,11 @@ NAMES = {
 }
 HEADERS: dict[Basis, tuple[str, ...]] = {
     "capsule": (
+        "每粒中含有:",
+        "有效成分及含量(eachcapsulecontains):",
+        "每一粒膠囊含",
+        "有效成分及含量(每粒含):",
+        "每顆膠囊含",
         "每粒含:有效成分及含量:",
         "每顆膠囊含有:",
         "每膠囊含:",
@@ -49,11 +58,21 @@ HEADERS: dict[Basis, tuple[str, ...]] = {
         "(每粒中含有)",
     ),
     "tablet": (
+        "每錠中含有:",
+        "(每錠)",
         "每錠中含:有效成分及含量:",
         "每錠含有:",
         "每錠中含有:【有效成分及含量】",
     ),
     "mL": (
+        "每ml中含有:",
+        "每ml含有:",
+        "每毫升(ml)中含有有效成分及含量:",
+        "有效成分及含量:每ml中含有下列成分:",
+        "有效成分及含量:每ml中含有下列成分:",
+        "eachmlcontains有效成分及含量:",
+        "有效成分及含量(每毫升ml中含)",
+        "有效成分及含量:eachmlcontains",
         "eachmlcontains:",
         "每ml含有有效成分及含量:",
         "有效成分及含量(eachmlcontains):",
@@ -65,12 +84,12 @@ HEADERS: dict[Basis, tuple[str, ...]] = {
         "每ml中含有下列成分:",
         "有效成分及含量:(每ml中含有)",
     ),
-    "g": ("每g含:",),
+    "g": ("每g含:", "有效成分及含量:eachgramcontains:"),
 }
 ITEM = re.compile(
     r"("
     + "|".join(map(re.escape, sorted(NAMES, key=len, reverse=True)))
-    + r")(?:[.…]{2,}|…)?(\()?([0-9]{1,6}(?:\.[0-9]{1,6})?)mg(?(2)\))"
+    + r")(?:[.…]{2,}|…|-{4,})?(\()?([0-9]{1,6}(?:\.[0-9]{1,6})?)(?:mg|毫克\(mg\))(?(2)\))"
 )
 PUNCT = str.maketrans("︰：（），", "::(),")
 
@@ -146,7 +165,26 @@ PDF_HEADINGS: dict[Basis, tuple[str, ...]] = {
 }
 
 
-def pdf_formula(permit: str, text: str) -> tuple[Basis, dict[str, str]]:
+PDF_EXTENDED: dict[Basis, tuple[str, ...]] = {
+    "tablet": (*PDF_HEADINGS["tablet"], "【成分】eachtabletcontains:"),
+    "capsule": (
+        *PDF_HEADINGS["capsule"],
+        "【主成分】:每膠囊中含有",
+        "【成分】有效成分及含量:每膠囊中含有下列成分:",
+    ),
+    "mL": (
+        *PDF_HEADINGS["mL"],
+        "【成分】有效成分及含量eachmlcontains",
+        "【成分】有效成分及含量:每ml中含有下列成分:",
+        "【成分】eachmlcontains",
+        "〔成份〕:eachmlcontains:",
+    ),
+}
+
+
+def pdf_formula(
+    permit: str, text: str, *, extended: bool = True
+) -> tuple[Basis, dict[str, str]]:
     text = unicodedata.normalize("NFKC", text)
     clean = "".join(text.split())
     if set(re.findall(r"(?:衛[部署]|內衛)藥[製輸]字第[0-9]+號", clean)) != {permit}:
@@ -156,7 +194,7 @@ def pdf_formula(permit: str, text: str) -> tuple[Basis, dict[str, str]]:
     first = "".join(re.sub(r"(?<=\d)\s+(?=\d)", "?", first_page).split())
     matches = [
         (heading, basis)
-        for basis, items in PDF_HEADINGS.items()
+        for basis, items in (PDF_EXTENDED if extended else PDF_HEADINGS).items()
         for heading in items
         if heading in first
     ]
@@ -164,8 +202,10 @@ def pdf_formula(permit: str, text: str) -> tuple[Basis, dict[str, str]]:
         raise ValueError("pdf_heading")
     heading, basis = matches[0]
     section = first.split(heading)[1]
+    if extended:
+        section = section.removeprefix(permit)
     parts = re.split(
-        r"【適應症】|【賦形劑】|【作用】|適應症:|賦形劑:|〔適應症〕",
+        r"其他成分\(賦形劑\)|【適應症】|【賦形劑】|【作用】|適應症:|賦形劑:|〔適應症〕",
         section,
         maxsplit=1,
     )
@@ -174,7 +214,9 @@ def pdf_formula(permit: str, text: str) -> tuple[Basis, dict[str, str]]:
     return basis, parse_amounts(parts[0])
 
 
-def extract_pdf(permit: str, payload: bytes) -> tuple[Basis, dict[str, str]]:
+def extract_pdf(
+    permit: str, payload: bytes, *, extended: bool = True
+) -> tuple[Basis, dict[str, str]]:
     if not payload.startswith(b"%PDF-") or len(payload) > 10485760:
         raise ValueError("pdf_format")
     result = subprocess.run(
@@ -184,4 +226,4 @@ def extract_pdf(permit: str, payload: bytes) -> tuple[Basis, dict[str, str]]:
         timeout=15,
         check=True,
     )
-    return pdf_formula(permit, result.stdout.decode())
+    return pdf_formula(permit, result.stdout.decode(), extended=extended)

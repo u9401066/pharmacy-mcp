@@ -56,7 +56,7 @@ def test_entire_formula_with_unique_basis_and_permit():
 
 
 def test_pinned_formula_fails_closed_on_drift_or_subset():
-    book, _ = load_profiles()
+    book, _ = load_profiles("20261214-formulas")
     old, h = load_profiles("20261214h")
     assert book.formulas.base_sha256 == h
     with pytest.raises(ValueError):
@@ -137,3 +137,45 @@ def test_retained_sources_do_not_unlock_formulas():
     assert len(profile_exports({"sources": sources})) == 3
     sources[-1]["retained_from"] = "earlier"
     assert not profile_exports({"sources": sources})
+
+
+def test_extension_keeps_prior_formulas_and_rejects_reuse():
+    from pathlib import Path
+
+    from pharmacy_mcp.domain.models.tw_formulation import FormulationBatch
+
+    book, digest = load_profiles("20261214i")
+    current, _ = load_profiles()
+    raw = Path(
+        "src/pharmacy_mcp/data/tw_profile_formulations_20261214b.json"
+    ).read_bytes()
+    batch = FormulationBatch.model_validate_json(raw)
+    before = book.formulas.permits
+    assert len(before) == 38 and len(batch.permits) == 22
+    assert len(current.formulas.permits) == 60
+    assert current.formulas.permits == before | batch.permits
+    assert book.with_formulas(batch, digest) == current
+    with pytest.raises(ValueError, match="baseline"):
+        current.with_formulas(batch, digest)
+    for field, change in [("permits", before), ("exports", batch.exports[:1])]:
+        with pytest.raises(ValueError, match="Conflicting"):
+            book.with_formulas(batch.model_copy(update={field: change}), digest)
+
+
+def test_new_formula_requires_exact_names_units_and_single_heading():
+    content = "Noscapine 1mg、Potassium Guaiacol Sulfonate 3mg、Carbinoxamine Maleate 2mg、Caffeine 5mg、Acetaminophen 10mg"
+    heading = "【成分】Each Tablet Contains:"
+    body = PERMIT + heading + content + "【賦形劑】"
+    assert pdf_formula(PERMIT, body)[1]["4800002800"] == "3"
+    with pytest.raises(ValueError):
+        pdf_formula(PERMIT, body, extended=False)
+    for changed in [
+        body.replace("Noscapine", "Noscapine HCl"),
+        body.replace("3mg", "3mL"),
+        body.replace("3mg", "-3mg"),
+        body.replace("5mg", "5 1mg"),
+        body + heading,
+        body.replace("【賦形劑】", ""),
+    ]:
+        with pytest.raises(ValueError):
+            pdf_formula(PERMIT, changed)

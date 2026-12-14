@@ -63,6 +63,14 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 MechanismBatch.model_validate_json(raw), digest.hexdigest()
             )
             digest.update(raw)
+            if through is None:
+                raw = data.joinpath(
+                    "tw_profile_formulations_20261214b.json"
+                ).read_bytes()
+                book = book.with_formulas(
+                    FormulationBatch.model_validate_json(raw), digest.hexdigest()
+                )
+                digest.update(raw)
     book.check_sources(load_graph().reports["labels"])
     return book, digest.hexdigest()
 

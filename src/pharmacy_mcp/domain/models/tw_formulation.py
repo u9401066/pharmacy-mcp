@@ -16,15 +16,21 @@ Code = Annotated[str, Field(pattern=r"^[0-9]{10}$")]
 Basis = Literal["capsule", "tablet", "mL", "g"]
 FORMS = {
     "capsule": {"膠囊劑"},
-    "tablet": {"錠劑"},
+    "tablet": {"錠劑", "糖衣錠"},
     "mL": {"內服液劑", "糖漿劑"},
-    "g": {"內服顆粒劑"},
+    "g": {"內服顆粒劑", "散劑"},
 }
 MARKS = {
-    "capsule": {"eachcapsulecontains:", "eachcapsule(410mg)contains:"},
-    "tablet": {"eachtabletcontains:"},
+    "capsule": {
+        "eachcapsulecontains:",
+        "eachcapsule(410mg)contains:",
+        "eachcapsule(425mg)contains:",
+        "eachcapsule(490mg)contains:",
+        "eachcapsule(500mg)contains:",
+    },
+    "tablet": {"eachtabletcontains:", "eachtablet(300mg)contains:"},
     "mL": {"eachmlcontains:"},
-    "g": {"eachgmcontains:"},
+    "g": {"eachgmcontains:", "eachgramcontains:"},
 }
 
 
@@ -116,7 +122,7 @@ class Formula(BaseModel):
 
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    version: Literal["tw-profile/11"]
+    version: Literal["tw-profile/11", "tw-profile/13"]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
     permits: dict[str, Formula] = Field(min_length=1)

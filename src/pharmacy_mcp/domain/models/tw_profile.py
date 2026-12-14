@@ -250,6 +250,7 @@ class Profiles(Strict):
         "tw-profile/9",
         "tw-profile/10",
         "tw-profile/11",
+        "tw-profile/13",
         "tw-profile/12",
     ]
     formulas: FormulationBatch | None = None
@@ -366,8 +367,12 @@ class Profiles(Strict):
 
     def with_formulas(self, batch: FormulationBatch, base_sha256: str) -> Profiles:
         if (
-            self.version != "tw-profile/10"
-            or self.formulas
+            (self.version, batch.version)
+            not in {
+                ("tw-profile/10", "tw-profile/11"),
+                ("tw-profile/12", "tw-profile/13"),
+            }
+            or bool(self.formulas) != (batch.version == "tw-profile/13")
             or batch.base_sha256 != base_sha256
         ):
             raise ValueError("Mismatched formulation baseline")
@@ -378,6 +383,15 @@ class Profiles(Strict):
             names = {code_index.get(code) for code in item.mg_by_code}
             if None in names or len(names) != len(item.mg_by_code):
                 raise ValueError("Unknown or duplicate formula ingredient")
+        if self.formulas:
+            if (
+                self.formulas.exports != batch.exports
+                or self.formulas.permits.keys() & batch.permits.keys()
+            ):
+                raise ValueError("Conflicting formulation extension")
+            batch = batch.model_copy(
+                update={"permits": {**self.formulas.permits, **batch.permits}}
+            )
         return self.model_copy(
             update={"formulas": batch, "version": batch.version}, deep=True
         )
