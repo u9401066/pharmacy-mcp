@@ -2774,6 +2774,9 @@ def main():
     verify_comparisons(args.folder, book)
     verify_prescription(args.folder, book)
     verify_grouped_prescription(args.folder, book)
+    from tw_prescription_tables import verify_tables
+
+    verify_tables(args.folder, book)
     verify_flavors(args.folder, book)
     verify_spelling(args.folder, book)
     # Each new group is checked automatically. Multi-query batches must record

@@ -112,6 +112,8 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 
 ## Interaction graph
 
+For prescription_table, use registry_candidates_by_display_row to find every matching TFDA 43 row in components. Preserve nonunique matches, missing units and separate day/night or flavor marks. Never assign the displayed heading to the whole table. Request a specific portion only when supported.
+
 When flavor_evidence is present, cite the exact document and locator. Compare only the listed markers. Report conflicts and missing panels separately. Preserve formulation_stop. Never infer a lot, sum repeated registry rows, assign a draft to a flavor or apply a carton to other versions.
 
 For spelling_check.web_page, quote manufacturer wording separately. Confirm the permit and per-unit basis. Never transfer a listing to another permit based on matching quantities. Preserve formulation_stop even when all quantities agree.

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections import Counter
 from copy import deepcopy
 from datetime import date
 from typing import Annotated, Any, Literal
@@ -950,6 +951,77 @@ class FlavorEvidence(Strict):
         }
 
 
+class PrescriptionTable(Strict):
+    """The portal prints one heading even when TFDA 43 has multiple marks."""
+
+    permit: str
+    detail: LabelCapture
+    heading: str
+    block_sha256: Digest
+    row_keys: tuple[Digest, ...] = Field(min_length=1)
+
+    @staticmethod
+    def key(fields: tuple[str, ...]) -> str:
+        # Positional comparison only. Keep the two numeric/text columns separate.
+        return rows_digest([{"cells": [value.strip() for value in fields]}])
+
+    def public(self, record: Record, source: PrecautionSource) -> Record | None:
+        if self.permit != source.permit or not source.matches(record):
+            return None
+        marks: dict[str, list[int]] = {}
+        by_key: dict[str, list[int]] = {}
+        missing_units = []
+        missing_values = []
+        for edge in record["edges"]:
+            if edge["source"] != 43:
+                continue
+            row = edge["row"]
+            attrs = edge["attributes"]
+            marks.setdefault(attrs["處方標示"], []).append(row)
+            key = self.key(
+                tuple(
+                    attrs[k]
+                    for k in ("成分代碼", "成分名稱", "含量", "含量描述", "含量單位")
+                )
+            )
+            by_key.setdefault(key, []).append(row)
+            if not attrs["含量單位"]:
+                missing_units.append(row)
+            if not attrs["含量"]:
+                missing_values.append(row)
+        if (
+            Counter(self.row_keys) != {k: len(v) for k, v in by_key.items()}
+            or self.heading not in marks
+        ):
+            return None
+        multiple = len(marks) > 1
+        ambiguous = sum(len(by_key[k]) > 1 for k in self.row_keys)
+        return {
+            "scope": "document_rows_only",
+            "jurisdiction": "TW",
+            "review": "unreviewed",
+            "effective_on": None,
+            "url": "https://mcp.fda.gov.tw/im_detail_1/" + self.permit,
+            "detail": self.detail.model_dump(mode="json"),
+            "block_sha256": self.block_sha256,
+            "displayed_heading": self.heading,
+            "multiple_registry_marks": multiple,
+            "registry_rows_by_mark": marks,
+            "registry_candidates_by_display_row": [
+                list(by_key[k]) for k in self.row_keys
+            ],
+            "nonunique_display_rows": ambiguous,
+            "missing_registry_units": missing_units,
+            "missing_registry_amounts": missing_values,
+            "limitation": (
+                "詳細處方僅有一個表頭，登記有多種標示，不能把整表歸給單一組別。"
+                if multiple
+                else "單一表頭不能證明成分與版本已核定。"
+            )
+            + "依代碼、名稱、兩個內容欄與單位逐列比對，未獨立覆核。網頁的含量描述及含量依序對照登記的含量及含量描述，保留原欄位。不得據此合計、補值或推定可併用。",
+        }
+
+
 class MechanismBatch(Strict):
     capsule_variants: dict[str, CapsuleVariants] = Field(default_factory=dict)
     maleate: MaleateNames | None = None
@@ -975,6 +1047,7 @@ class MechanismBatch(Strict):
     precautions: dict[str, PrecautionPanel] = Field(default_factory=dict)
     other_precautions: dict[str, OtherPrecautions] = Field(default_factory=dict)
     flavor_evidence: dict[str, FlavorEvidence] = Field(default_factory=dict)
+    prescription_tables: dict[str, PrescriptionTable] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -1062,6 +1135,7 @@ class MechanismBatch(Strict):
         "tw-profile/91",
         "tw-profile/92",
         "tw-profile/93",
+        "tw-profile/94",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -1170,6 +1244,7 @@ class Profiles(Strict):
         "tw-profile/91",
         "tw-profile/92",
         "tw-profile/93",
+        "tw-profile/94",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -1201,6 +1276,7 @@ class Profiles(Strict):
     precautions: dict[str, PrecautionPanel] = Field(default_factory=dict)
     other_precautions: dict[str, OtherPrecautions] = Field(default_factory=dict)
     flavor_evidence: dict[str, FlavorEvidence] = Field(default_factory=dict)
+    prescription_tables: dict[str, PrescriptionTable] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -1371,6 +1447,7 @@ class Profiles(Strict):
                 ("tw-profile/90", "tw-profile/91"),
                 ("tw-profile/91", "tw-profile/92"),
                 ("tw-profile/92", "tw-profile/93"),
+                ("tw-profile/93", "tw-profile/94"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1557,6 +1634,21 @@ class Profiles(Strict):
             result.regimen_evidence = deepcopy(regimens)
         elif batch.regimen_evidence:
             raise ValueError("Unexpected regimen evidence")
+        if batch.version == "tw-profile/94":
+            tables = batch.prescription_tables
+            if (
+                batch.entries
+                or self.prescription_tables
+                or tables.keys()
+                != self.precautions.keys() | self.other_precautions.keys()
+                or any(p != table.permit for p, table in tables.items())
+                or rows_digest([batch.model_dump(mode="json")["prescription_tables"]])
+                != "a63dbf01de9a20a018643f31b569d6cf1fad4d0d3b415e3681f5a1cb664581be"
+            ):
+                raise ValueError("Changed prescription table coverage")
+            result.prescription_tables = deepcopy(tables)
+        elif batch.prescription_tables:
+            raise ValueError("Unexpected prescription tables")
         if batch.version == "tw-profile/93":
             if (
                 batch.entries
@@ -2076,6 +2168,7 @@ class Profiles(Strict):
             and not batch.precautions
             and not batch.other_precautions
             and not batch.flavor_evidence
+            and not batch.prescription_tables
             and not batch.isomer_evidence
             and not batch.am404
             and not batch.maleate
@@ -2519,6 +2612,10 @@ class Profiles(Strict):
             and precautions.matches(record)
         ):
             result["label_precautions"] = precautions.public()
+            if (table := self.prescription_tables.get(record["permit"])) and (
+                comparison := table.public(record, precautions)
+            ):
+                result["prescription_table"] = comparison
             if (
                 isinstance(precautions, OtherPrecautions)
                 and precautions.context_pmid

@@ -2,6 +2,8 @@
 
 下列各項為當批結論，依新到舊排列，保留當時的分母與待辦。最新查詢與驗收方式見[資料維運](curation.md)。
 
+[第 94 版](curation.md#prescription-tables)逐列核對 49 張電子仿單，保留 102 筆非唯一對應。
+
 [第 93 版](curation.md#flavor-evidence)提供六張藥證的口味與文件比對，保留四張含混及兩張缺漏。
 
 [第 92 版](curation.md#manufacturer-listing)核對三份電子仿單、十個包裝連結、六個歷史連結及一份廠商頁。三張藥證仍保留拼字疑義。
@@ -206,6 +208,8 @@
 ## English
 
 Each entry records the evidence and limits at the time of that update, newest first. See [curation](curation.md) for the current baseline and replay instructions.
+
+[Version 94](curation.md#prescription-tables) identifies 102 rows with multiple matching registration rows among 343 displayed entries.
 
 [Version 93](curation.md#flavor-evidence) compares six permits across 22 documents. Four ambiguous and two incomplete mappings remain open.
 

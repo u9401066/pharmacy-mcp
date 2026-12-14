@@ -40,6 +40,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     SaltFormula,
     ServingFormula,
     VariantFormula,
+    rows_digest,
 )
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
@@ -1318,6 +1319,25 @@ async def replay():
                 prescription_check=product["prescription_check"],
                 prior_page_stop=product["prior_page_stop"],
             )
+        if table := book.prescription_tables.get(permit):
+            view = product.get("prescription_table", {})
+            refs = {(s.uri, s.version) for s in response.sources}
+            if (
+                not view
+                or product["interaction_queries"]
+                or product["mechanisms"]
+                or view["block_sha256"] != table.block_sha256
+                or (view["url"], table.detail.sha256) not in refs
+                or not any(view["limitation"] in w for w in response.warnings)
+                or len(view["registry_candidates_by_display_row"])
+                != len(table.row_keys)
+                or sorted(
+                    r for ids in view["registry_rows_by_mark"].values() for r in ids
+                )
+                != sorted(c["row"] for c in product["components"])
+            ):
+                raise ValueError("Lost registry or table rows")
+            multi["prescription_table_sha256"] = rows_digest([view])
         if flavors := book.flavor_evidence.get(permit):
             refs = {(s.uri, s.version) for s in response.sources}
             if (

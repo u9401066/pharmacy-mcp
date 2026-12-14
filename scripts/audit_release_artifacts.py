@@ -115,6 +115,7 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/tw_profile_mechanisms_20261214bh.json",
     "pharmacy_mcp/data/tw_profile_mechanisms_20261214bi.json",
     "pharmacy_mcp/data/tw_profile_mechanisms_20261214bj.json",
+    "pharmacy_mcp/data/tw_profile_mechanisms_20261214bk.json",
     "pharmacy_mcp/data/ddi_batches/20261214-z08-psychomotor.json",
     "pharmacy_mcp/data/ddi_batches/20261214-z07-formulation.json",
     "pharmacy_mcp/data/ddi_batches/20261214-z06-tramadol.json",

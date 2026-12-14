@@ -1,0 +1,558 @@
+{
+  "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3",
+  "tfda43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+  "report_sha256": "7badf92cf19cb66b4526df3b7d5f78dccd224e16f739241a061dd3ae7f8e11b2",
+  "profile_sha256": "9fdced3762e57465f633cd4ad93249ec3f473164aa897b0dea91cea078bf0590",
+  "cohort": 1402,
+  "cohort_sha256": "f5c7998bb903eedfd94ec9b1ba5f38db78d385947852f7efcb43cd8c218ea4da",
+  "queries": 662,
+  "stopped": 171,
+  "additional_label_sections": {
+    "衛署藥製字第000977號": {
+      "items": 3,
+      "sections": {
+        "3": "reported",
+        "5": "reported"
+      },
+      "differences": []
+    },
+    "衛署藥製字第016490號": {
+      "items": 4,
+      "sections": {
+        "3": "reported",
+        "5": "reported"
+      },
+      "differences": []
+    },
+    "衛署藥製字第033580號": {
+      "items": 4,
+      "sections": {
+        "4": "no_information_stated",
+        "5": "reported",
+        "7": "no_information_stated",
+        "10": "reported",
+        "11": "no_information_stated",
+        "12": "no_information_stated"
+      },
+      "differences": [
+        "unresolved"
+      ]
+    },
+    "衛署藥製字第047807號": {
+      "items": 5,
+      "sections": {
+        "unnumbered": "reported"
+      },
+      "differences": []
+    },
+    "衛署藥製字第047884號": {
+      "items": 8,
+      "sections": {
+        "4": "reported",
+        "5": "reported",
+        "7": "no_information_stated",
+        "10": "reported",
+        "11": "no_information_stated",
+        "12": "no_information_stated"
+      },
+      "differences": [
+        "information_elsewhere",
+        "unresolved",
+        "trial_source_unknown"
+      ]
+    },
+    "衛部藥製字第058952號": {
+      "items": 1,
+      "sections": {
+        "4": "no_information_stated",
+        "5": "reported",
+        "7": "no_information_stated",
+        "10": "no_information_stated",
+        "11": "no_information_stated",
+        "12": "no_information_stated"
+      },
+      "differences": []
+    }
+  },
+  "label_precautions_only": {
+    "衛署藥製字第011879號": 10,
+    "衛署藥製字第013908號": 10,
+    "衛署藥製字第015280號": 12,
+    "衛署藥製字第015461號": 17,
+    "衛署藥製字第015686號": 17,
+    "衛署藥製字第017127號": 18,
+    "衛署藥製字第018819號": 13,
+    "衛署藥製字第022117號": 6,
+    "衛署藥製字第027096號": 11,
+    "衛署藥製字第029862號": 9,
+    "衛署藥製字第029941號": 17,
+    "衛署藥製字第031326號": 10,
+    "衛署藥製字第031494號": 9,
+    "衛署藥製字第032043號": 10,
+    "衛署藥製字第032124號": 15,
+    "衛署藥製字第032944號": 10,
+    "衛署藥製字第033160號": 11,
+    "衛署藥製字第033257號": 10,
+    "衛署藥製字第033442號": 12,
+    "衛署藥製字第034273號": 17,
+    "衛署藥製字第034818號": 18,
+    "衛署藥製字第034951號": 11,
+    "衛署藥製字第035036號": 10,
+    "衛署藥製字第036594號": 11,
+    "衛署藥製字第041469號": 10,
+    "衛署藥製字第041479號": 10,
+    "衛署藥製字第041729號": 17,
+    "衛署藥製字第041828號": 11,
+    "衛署藥製字第042248號": 14,
+    "衛署藥製字第045350號": 10,
+    "衛署藥製字第047481號": 11,
+    "衛署藥製字第048659號": 10,
+    "衛署藥製字第048683號": 16,
+    "衛署藥製字第048766號": 8,
+    "衛署藥製字第049596號": 11,
+    "衛署藥製字第055055號": 13,
+    "衛署藥製字第055986號": 9,
+    "衛署藥輸字第024438號": 13,
+    "衛署藥輸字第025415號": 18,
+    "衛署藥輸字第025742號": 10,
+    "衛部藥製字第058175號": 10,
+    "衛部藥製字第058634號": 11,
+    "衛部藥輸字第028248號": 12
+  },
+  "scope": "endpoint_evidence_only",
+  "groups": {
+    "ethenzamide": {
+      "permits": 152,
+      "permits_sha256": "b6ebd974e48cd85f55dbb0e83d598668ff4ef260237b323a054376066a535940",
+      "study_models": {
+        "33342935": "isolated_tissue_and_animal"
+      }
+    },
+    "dextromethorphan": {
+      "permits": 118,
+      "permits_sha256": "ae10062532e95047b984c0ad525da1518d724b5ef2819a2655757ba6f4279829",
+      "study_models": {
+        "14691051": "animal",
+        "8680708": "cultured_cells",
+        "24995954": "human",
+        "11045895": "human"
+      }
+    },
+    "guaifenesin": {
+      "permits": 99,
+      "permits_sha256": "ea5e9d0b257b56a145641a160824fc644931159567365d314622d39155f811d5",
+      "study_models": {
+        "14665498": "human",
+        "19121573": "human",
+        "22044398": "cultured_cells",
+        "24003241": "human",
+        "26462765": "human"
+      }
+    },
+    "bromovalerylurea": {
+      "permits": 61,
+      "permits_sha256": "89719e8ed6b0b220f0e8f0fb905780183b4a6121d71178174cc04e1cede9d3d7",
+      "study_models": {
+        "36462491": "isolated_tissue_and_animal",
+        "41621858": "animal",
+        "8422741": "human"
+      }
+    },
+    "noscapine": {
+      "permits": 39,
+      "permits_sha256": "c5ad7558beac580945988bcc3e24000dc4e342f8d20220c7ddb85b77e9040d68",
+      "study_models": {
+        "527635": "human",
+        "12903913": "animal",
+        "16109080": "human",
+        "38809387": "human",
+        "20668444": "human",
+        "24046330": "in_vitro_model",
+        "20233183": "in_vitro_model"
+      }
+    },
+    "riboflavin": {
+      "permits": 35,
+      "permits_sha256": "bc4583b79d1346edb6b422075aed138956a2c392a8a02e84440939d97492713c",
+      "study_models": {
+        "8604671": "human",
+        "24264046": "isolated_tissue_and_animal"
+      }
+    },
+    "thiamine": {
+      "permits": 35,
+      "permits_sha256": "5120018f453f9ecca6f14786acb2b9357e72652bc4825e05e3b71123d9dcaa6e",
+      "study_models": {
+        "22305197": "human",
+        "37151050": "human"
+      }
+    },
+    "chlorzoxazone": {
+      "permits": 22,
+      "permits_sha256": "6360827795c8917fd592597d0060686943c3327ee6f2fd8c1c06e71b3c99d889",
+      "study_models": {
+        "9597564": "human",
+        "11736864": "human",
+        "31222796": "human",
+        "8513656": "human",
+        "16397290": "human"
+      }
+    },
+    "salicylamide": {
+      "permits": 22,
+      "permits_sha256": "40130712783ae7d47c39edf0fdfc2f732a2be876c05dc98cfa509fa670b03a5c",
+      "study_models": {
+        "7104464": "human",
+        "5080420": "human"
+      }
+    },
+    "chlormezanone": {
+      "permits": 18,
+      "permits_sha256": "b5988772c9a6c5e977b7342495bec6776cba4474ed4e1c8e3cedf3b6991ea693",
+      "study_models": {
+        "1815974": "human",
+        "1936060": "human"
+      }
+    },
+    "ascorbic acid": {
+      "permits": 10,
+      "permits_sha256": "b65d716a7649d08831046935e80baed3fee52b76760f736a9164613accd6a45f",
+      "study_models": {
+        "8218961": "human",
+        "31819875": "animal"
+      }
+    },
+    "thiamine disulfide": {
+      "permits": 9,
+      "permits_sha256": "33c2bdacedfdc74718cf9158b6660f2f8bf20d56882b99b6ef9496293273fa84",
+      "study_models": {
+        "35725834": "animal",
+        "38945083": "animal",
+        "39302148": "in_vitro"
+      }
+    },
+    "ergotamine": {
+      "permits": 10,
+      "permits_sha256": "dbf51038eb2e157badd892afb02ac2150a4c02a271ac165ef6d22f614225c1bf",
+      "study_models": {
+        "6419759": "human",
+        "3732370": "human"
+      }
+    },
+    "carbinoxamine": {
+      "permits": 9,
+      "permits_sha256": "d62c7e86d32d4cb9ed5232640782951356a64683b5bdec21e3fe07d716063057",
+      "study_models": {
+        "30032018": "animal",
+        "7488301": "human"
+      }
+    },
+    "carisoprodol": {
+      "permits": 8,
+      "permits_sha256": "eb93d340f14eb649ba1d1b58af1e45aea6628921c88446aadc1a223a016fb21f",
+      "study_models": {
+        "8946470": "human",
+        "16021435": "human",
+        "35160309": "human"
+      }
+    },
+    "orphenadrine": {
+      "permits": 8,
+      "permits_sha256": "c08820386b08dc7f10bc4128c8178465cd2c598d4562faeafa6f5cc17089ca5b",
+      "study_models": {
+        "7056281": "human",
+        "15553107": "human",
+        "8788072": "in_vitro"
+      }
+    },
+    "tramadol": {
+      "permits": 8,
+      "permits_sha256": "0c59be464be87760fa0b1da27282c72b3bcc1eaad85ee7c244576fcf782f8c32",
+      "study_models": {
+        "15903129": "human",
+        "19710642": "human",
+        "16368820": "human"
+      }
+    },
+    "diphenhydramine": {
+      "permits": 7,
+      "permits_sha256": "16d794513e9fe383912e5c53c61ef26ea45ad7b7b445316c8b075a96f7a077d6",
+      "study_models": {
+        "18410464": "human",
+        "21105284": "human"
+      }
+    },
+    "mephenoxalone": {
+      "permits": 6,
+      "permits_sha256": "da8a49971c9c491c6e922f9a340e205a5da2455de7eb1a1ffacca062c3f40b2b",
+      "study_models": {
+        "786667": "human",
+        "576873": "human"
+      }
+    },
+    "apronalide": {
+      "permits": 10,
+      "permits_sha256": "22820f901d093c3b9da00e64a09bd05fa5f829c502372b53fed55e4f57e093de",
+      "study_models": {
+        "1213998": "animal"
+      }
+    },
+    "taurine": {
+      "permits": 6,
+      "permits_sha256": "568fdc788172d95fef563f8df003e1ccf140cfc4b605ef5573a53edc1ff1f2f6",
+      "study_models": {
+        "22331997": "human",
+        "1417050": "human"
+      }
+    },
+    "niacinamide": {
+      "permits": 5,
+      "permits_sha256": "d56bbe52f4ddd8bdb32d9e21851f896413d680fced75365259de8b68f55a54ff",
+      "study_models": {
+        "38093631": "human",
+        "1410588": "human"
+      }
+    },
+    "pentoxyverine": {
+      "permits": 5,
+      "permits_sha256": "0b01abde310517d010c69de60419fb646fada7ea20f6f24ac3593adf19880e17",
+      "study_models": {
+        "20650784": "human"
+      }
+    },
+    "prosultiamine": {
+      "permits": 5,
+      "permits_sha256": "d0785f7868571ad4eadde3c3d0ea298ac5e894507078409f7c7928abccf31a00",
+      "study_models": {
+        "6500755": "human"
+      }
+    },
+    "pyridoxine": {
+      "permits": 4,
+      "permits_sha256": "7b4bcd72550e700472e84f73143eb93502ca784236ecd8f45c50cdb51ea54259",
+      "study_models": {
+        "19923636": "human",
+        "24123059": "human"
+      }
+    },
+    "tipepidine": {
+      "permits": 4,
+      "permits_sha256": "a3fb26c7a946180821509bcd395d6b573fb55ae998e0a117e78521625d20bcb9",
+      "study_models": {
+        "33167920": "human",
+        "37305902": "animal",
+        "38193900": "pbpk_model"
+      }
+    },
+    "scopolamine": {
+      "permits": 3,
+      "permits_sha256": "78d9e9beea234c0af86511d2b70ca584df4c8723561de138e0904b4c98f46e97",
+      "study_models": {
+        "11028944": "human",
+        "3295650": "human"
+      }
+    },
+    "dyphylline": {
+      "permits": 2,
+      "permits_sha256": "4ae121f3573cefe4a2c10aca1ae70c0ddb2e68aaeff8c654edec58f4c491a344",
+      "study_models": {
+        "7229976": "human",
+        "6851414": "human",
+        "7309903": "human"
+      }
+    },
+    "glyburide": {
+      "permits": 2,
+      "permits_sha256": "82987fd1962f1ab8409e30acc7bf43bf2630c7c44a47a2443739661a28f9dd81",
+      "study_models": {
+        "1931470": "human",
+        "6433769": "human"
+      }
+    },
+    "methyltestosterone": {
+      "permits": 2,
+      "permits_sha256": "83b2e91ae272a40628f66f6079e6a115c4e9771f0bca830a68f7b1fa962908d4",
+      "study_models": {
+        "3958925": "human"
+      }
+    },
+    "pantothenic acid": {
+      "permits": 2,
+      "permits_sha256": "7e4822da3c973367d4c67ec1494676e6b8ee11784d355c8aac8741497540abcf",
+      "study_models": {
+        "7336654": "human",
+        "2978017": "animal"
+      }
+    },
+    "ammonium chloride": {
+      "permits": 1,
+      "permits_sha256": "cf279c49e0a24bbf0282066731afe926a72a44217a96c78ff506ec7f6e58ad1c",
+      "study_models": {
+        "3214123": "human"
+      }
+    },
+    "bromhexine": {
+      "permits": 1,
+      "permits_sha256": "0df87783703ed7166203d41759354d6db1505b71c5e02b5054248852b676100b",
+      "study_models": {
+        "6897618": "human"
+      }
+    },
+    "cyanocobalamin": {
+      "permits": 1,
+      "permits_sha256": "bb4cb37bf3348a69754756098306cd729a61da4406b3d3642adb2f97cc0c3839",
+      "study_models": {
+        "1190217": "human"
+      }
+    },
+    "dimenhydrinate": {
+      "permits": 1,
+      "permits_sha256": "d6955e01f6ccb3015a7d8a872395405759c246629ffc02558688715ca8685b82",
+      "study_models": {
+        "2328304": "human"
+      }
+    },
+    "ephedrine": {
+      "permits": 1,
+      "permits_sha256": "038a0f2b2fd799119bb74e521c47b506443cb39e04ce65459e5d830b621149a9",
+      "study_models": {
+        "973934": "human"
+      }
+    },
+    "meclizine": {
+      "permits": 1,
+      "permits_sha256": "1a26d108af2d5b6bd6313221916829e786a80e97e0136e86ce275e3a6a282f23",
+      "study_models": {
+        "21903894": "human"
+      }
+    },
+    "phenobarbital": {
+      "permits": 1,
+      "permits_sha256": "330400cd5f884d283cdddae48f707d1550e0d9564f21ddabac91a3efd8e6e4e5",
+      "study_models": {
+        "7068937": "human"
+      }
+    },
+    "quinine": {
+      "permits": 1,
+      "permits_sha256": "e0b8805c3b36c17a75bd5d15b2f89814f1b46b05ecf51726166c67da34a70f08",
+      "study_models": {
+        "7604754": "human"
+      }
+    },
+    "potassium guaiacolsulfonate": {
+      "permits": 67,
+      "permits_sha256": "e9c0f9087ab47739f0e7716ff8df79f6e2453147aaced3c7f1d5ae8b72605e52",
+      "study_models": {
+        "20321635": "animal"
+      }
+    }
+  },
+  "distinct_permits": 491,
+  "pairs": 801,
+  "with_human_ingredient_study": 409,
+  "without_human_ingredient_study": 82,
+  "overlap": {
+    "ammonium chloride + guaifenesin + noscapine": 1,
+    "apronalide": 3,
+    "apronalide + ethenzamide": 7,
+    "ascorbic acid": 2,
+    "ascorbic acid + dextromethorphan": 2,
+    "ascorbic acid + ethenzamide + noscapine + pantothenic acid + riboflavin + thiamine": 1,
+    "ascorbic acid + noscapine": 1,
+    "ascorbic acid + noscapine + salicylamide": 1,
+    "ascorbic acid + riboflavin + thiamine": 1,
+    "ascorbic acid + salicylamide": 2,
+    "bromhexine + dextromethorphan": 1,
+    "bromovalerylurea": 3,
+    "bromovalerylurea + ethenzamide": 57,
+    "bromovalerylurea + ethenzamide + guaifenesin + niacinamide + riboflavin + taurine + thiamine": 1,
+    "carbinoxamine + dextromethorphan": 1,
+    "carbinoxamine + dextromethorphan + guaifenesin": 1,
+    "carbinoxamine + dextromethorphan + guaifenesin + riboflavin + thiamine": 1,
+    "carbinoxamine + dextromethorphan + potassium guaiacolsulfonate": 1,
+    "carbinoxamine + dextromethorphan + potassium guaiacolsulfonate + riboflavin": 3,
+    "carbinoxamine + dextromethorphan + potassium guaiacolsulfonate + riboflavin + thiamine": 1,
+    "carbinoxamine + pentoxyverine": 1,
+    "carisoprodol": 8,
+    "chlormezanone": 18,
+    "chlorzoxazone": 13,
+    "chlorzoxazone + prosultiamine": 5,
+    "chlorzoxazone + thiamine disulfide": 4,
+    "cyanocobalamin + methyltestosterone + niacinamide + pyridoxine + riboflavin + taurine + thiamine": 1,
+    "dextromethorphan": 37,
+    "dextromethorphan + diphenhydramine": 1,
+    "dextromethorphan + diphenhydramine + riboflavin": 1,
+    "dextromethorphan + ethenzamide": 19,
+    "dextromethorphan + guaifenesin": 33,
+    "dextromethorphan + potassium guaiacolsulfonate": 6,
+    "dextromethorphan + potassium guaiacolsulfonate + riboflavin + taurine + thiamine": 1,
+    "dextromethorphan + potassium guaiacolsulfonate + riboflavin + thiamine": 6,
+    "dextromethorphan + potassium guaiacolsulfonate + thiamine": 1,
+    "dextromethorphan + riboflavin + thiamine": 1,
+    "dextromethorphan + salicylamide + thiamine": 1,
+    "dimenhydrinate + scopolamine": 1,
+    "diphenhydramine": 3,
+    "diphenhydramine + ephedrine": 1,
+    "diphenhydramine + ergotamine": 1,
+    "dyphylline + guaifenesin + noscapine + taurine": 1,
+    "dyphylline + guaifenesin + taurine": 1,
+    "ergotamine": 8,
+    "ergotamine + phenobarbital + scopolamine": 1,
+    "ethenzamide": 36,
+    "ethenzamide + noscapine": 13,
+    "ethenzamide + noscapine + potassium guaiacolsulfonate": 2,
+    "ethenzamide + noscapine + potassium guaiacolsulfonate + riboflavin + thiamine": 2,
+    "ethenzamide + noscapine + thiamine": 1,
+    "ethenzamide + potassium guaiacolsulfonate + riboflavin + thiamine": 1,
+    "ethenzamide + potassium guaiacolsulfonate + riboflavin + thiamine disulfide": 1,
+    "ethenzamide + potassium guaiacolsulfonate + thiamine disulfide": 1,
+    "ethenzamide + quinine + thiamine": 1,
+    "ethenzamide + riboflavin": 1,
+    "ethenzamide + riboflavin + thiamine": 1,
+    "ethenzamide + riboflavin + thiamine disulfide": 1,
+    "ethenzamide + thiamine": 5,
+    "ethenzamide + tipepidine": 1,
+    "glyburide": 2,
+    "guaifenesin": 52,
+    "guaifenesin + noscapine": 8,
+    "meclizine + pyridoxine": 1,
+    "mephenoxalone": 6,
+    "methyltestosterone + niacinamide + pyridoxine + riboflavin + thiamine": 1,
+    "niacinamide + pantothenic acid + pyridoxine + riboflavin + taurine + thiamine": 1,
+    "niacinamide + riboflavin + thiamine": 1,
+    "noscapine": 5,
+    "noscapine + potassium guaiacolsulfonate": 1,
+    "noscapine + potassium guaiacolsulfonate + riboflavin + thiamine": 2,
+    "orphenadrine": 8,
+    "pentoxyverine": 1,
+    "pentoxyverine + potassium guaiacolsulfonate": 3,
+    "potassium guaiacolsulfonate": 35,
+    "riboflavin + thiamine": 2,
+    "riboflavin + thiamine disulfide + tipepidine": 2,
+    "riboflavin + tipepidine": 1,
+    "salicylamide": 17,
+    "salicylamide + thiamine": 1,
+    "scopolamine": 1,
+    "tramadol": 8
+  },
+  "separate_reporting_signals": {
+    "apronalide": {
+      "pmid": "28966270",
+      "document_sha256": "c5198d6527757cff1d5fa9f822c04baa3c8a15b230b2919241eba5853608fa22",
+      "permits": [
+        "衛署藥製字第016432號",
+        "衛署藥製字第016598號",
+        "衛署藥製字第017248號",
+        "衛署藥製字第018840號",
+        "衛署藥製字第029352號",
+        "衛署藥製字第029424號",
+        "衛署藥製字第032825號",
+        "衛署藥製字第036007號",
+        "衛署藥輸字第025555號",
+        "衛署藥輸字第026027號"
+      ],
+      "strata": 10
+    }
+  }
+}

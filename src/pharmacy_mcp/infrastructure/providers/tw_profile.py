@@ -104,8 +104,9 @@ _MECHANISMS = (
     "20261214bh",
     "20261214bi",
     "20261214bj",
+    "20261214bk",
 )
-_MECHANISM_ROOT = "471f947abe8d25b2197cbdcdf1f0a80bdca720aeff99398af2c78e6081bfba0a"
+_MECHANISM_ROOT = "ff037b906f1856b3a07619254a7eeb4c2b28241b65cbf6bbf85b629fd71cd87b"
 
 
 def _pinned_mechanisms() -> dict[str, bytes]:
@@ -880,6 +881,13 @@ class TaiwanProfileProvider:
                     + flavors["next_step"]
                     + flavors["limitation"]
                 )
+            if table_view := p.get("prescription_table"):
+                cite(
+                    p["permit"] + " · TFDA 詳細處方成分",
+                    table_view["url"],
+                    table_view["detail"]["sha256"],
+                )
+                warnings.append(p["permit"] + " " + table_view["limitation"])
             if panel := p.get("label_precautions"):
                 for capture in panel["captures"]:
                     cite(

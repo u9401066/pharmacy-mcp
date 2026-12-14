@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 長期目標
 
+[第 94 版](docs/curation.md#prescription-tables)已核對 49 張電子頁表格。後續按不同原始標示追查 14 張多組處方的分組鍵。對缺量及缺單位的四張藥證，追查有該欄的同證登記版本。
+
 [第 93 版](docs/curation.md#flavor-evidence)可查六張藥證的文件適用範圍。下一步查核准樣稿、版本期間及處方分組鍵。以能否排除跨口味誤用衡量價值，不接管院內藥品沿革。
 
 [第 92 版](docs/curation.md#manufacturer-listing)已分開廠商頁和仿單。[036594 的柑橘外盒](docs/curation.md#flavor-labels)有兩種賦形劑標示。接續查核准樣稿、適用版本及同證正式處方，保留停止。

@@ -105,9 +105,9 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Can two factor Xa inhibitors share a study estimate?](docs/architecture/ddi-evidence.md#hypericum) Compare the human study of rivaroxaban with St John’s wort and the class warning for apixaban. Keep the measured exposure with its original drug and extract.
 
-[December 14 export check at 23:07–23:10 UTC](docs/curation.md#unchanged-exports) matched all ten TFDA files to r12 and the 225,124-row NHI index to r2. [Evidence package 2026.12.14.93](docs/curation.md#flavor-evidence) compares six permits. Ask about 036594 to see two citrus cartons with different excipient lists. Ask about 051595 to verify three amounts per packet while keeping the draft insert separate. Neither identifies a specific lot.
+[December 14 export check at 23:07–23:10 UTC](docs/curation.md#unchanged-exports) matched all ten TFDA files to r12 and the 225,124-row NHI index to r2. [Evidence package 2026.12.14.94](docs/curation.md#prescription-tables) compares 343 rows across 49 Taiwan permits. The portal shows a day heading for 048683, but only the night tablet has a matching diphenhydramine row. Query the two portions separately.
 
-[Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v93.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
+[Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v94.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
 
 Interaction lookups expose `open_questions` with reasons and next steps. A linked study may still leave an endpoint unanswered.
 
@@ -121,7 +121,7 @@ The [build hook](docs/curation.md#release-compression) checks every wheel member
 
 [Taiwan pharmacology profiles](docs/agent-plugin.md#tw-profile) link exact permits to ingredient mechanisms, P0 interaction studies, local product events and versioned US references. Use the explicit `tw-profile` source with a local tw-graph/2 snapshot. Uncertain product mappings stop interpretation.
 
-[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. The [1,402-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v93.json) rose from 657 at the [v4 baseline](docs/architecture/audits/tw-profile-gaps-r4-v4.json) to 1,231 (87.80%), leaving 171 open. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
+[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. The [1,402-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v94.json) rose from 657 at the [v4 baseline](docs/architecture/audits/tw-profile-gaps-r4-v4.json) to 1,231 (87.80%), leaving 171 open. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
 
 [Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261214-r5.json) separates links from extracted records.
 

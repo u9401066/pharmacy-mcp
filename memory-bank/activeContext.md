@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[第 94 版](../docs/curation.md#prescription-tables)維持 171 張未解。追查 034273、024438 登記含量與 029862、048659 登記單位，詳細處方同樣缺值。保留 14 張多標示藥證的分組限制。
+
 [聖約翰草補查](../docs/architecture/ddi-evidence.md#hypericum)仍缺同組 apixaban 暴露。查不同製劑、hyperforin 劑量、共用藥與採樣期間，勿跨 Xa 抑制劑移用數值。
 
 [第 93 版](../docs/curation.md#flavor-evidence)保留 036594 同口味衝突。續查同證核准版本、039977 分組鍵、051595 兩份核准處方。維持 171 張未解與 7 組原始研究缺口。

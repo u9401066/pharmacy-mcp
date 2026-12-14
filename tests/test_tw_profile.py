@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/93"
+    assert data["schema"] == "tw-profile/94"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -9650,3 +9650,213 @@ def test_flavor_conflict_is_local_to_the_printed_document():
     powder.box_amounts.per_packet_mg["Acetaminophen"] = "100"
     with pytest.raises(ValueError, match="packet amounts"):
         MechanismBatch.model_validate_json(batch.model_dump_json())
+
+
+def test_one_portal_heading_does_not_merge_day_night_rows():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, digest = load_profiles("20261214bj")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214bk.json")
+    )
+    book = old.extend(batch, digest)
+    record = {
+        "permit": "衛署藥製字第048683號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 57755,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": "普拿疼伏冒日夜膜衣錠",
+                    "劑型": "膜衣錠",
+                    "有效日期": "2027/04/23",
+                    "申請商名稱": "英商赫力昂股份有限公司台灣分公司",
+                    "申請商統一編號": "54396492",
+                    "異動日期": "2023/12/08",
+                    "發證日期": "2007/04/23",
+                    "舊證字號": "",
+                    "英文品名": "Panadol Day & Night Cough, Cold & Flu F.C. Caplets",
+                    "製程": "",
+                    "製造商名稱": "赫力昂生技股份有限公司新竹廠",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 9148,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": "普拿疼伏冒日夜膜衣錠",
+                    "劑型": "膜衣錠",
+                    "申請商名稱": "英商赫力昂股份有限公司台灣分公司",
+                    "申請商統一編號": "54396492",
+                    "異動日期": "2023/12/08",
+                    "發證日期": "2007/04/23",
+                    "英文品名": "Panadol Day & Night Cough, Cold & Flu F.C. Caplets",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "赫力昂生技股份有限公司新竹廠",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 26149,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/4560ea9a-0b34-48e2-b022-4c736d9c358a_0?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/4560ea9a-0b34-48e2-b022-4c736d9c358a_4?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/a56e713e-4050-48d9-a29d-017bea14eb0e?c=2",
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第048683號"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 91717,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "500.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "Each Day caplet contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 91718,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "15.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "4800001010",
+                    "成分名稱": "DEXTROMETHORPHAN HBR",
+                    "處方標示": "Each Day caplet contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 91719,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "10.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "1212002310",
+                    "成分名稱": "PHENYLEPHRINE HCL",
+                    "處方標示": "Each Day caplet contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 91720,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "500.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "Each Night caplet contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 91721,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "15.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "4800001010",
+                    "成分名稱": "DEXTROMETHORPHAN HBR",
+                    "處方標示": "Each Night caplet contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 91722,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "10.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "1212002310",
+                    "成分名稱": "PHENYLEPHRINE HCL",
+                    "處方標示": "Each Night caplet contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 91723,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "25.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "0400001610",
+                    "成分名稱": "DIPHENHYDRAMINE HCL",
+                    "處方標示": "Each Night caplet contains：",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [],
+        "facts_truncated": False,
+    }
+    result = book.resolve(record)
+    panel = result.pop("prescription_table")
+    assert result == old.resolve(record)
+    assert not result["interaction_queries"] and not result["mechanisms"]
+    assert panel["multiple_registry_marks"] and panel["nonunique_display_rows"] == 6
+    assert panel["displayed_heading"] == "Each Day caplet contains："
+    assert panel["registry_rows_by_mark"]["Each Night caplet contains："] == [
+        91720,
+        91721,
+        91722,
+        91723,
+    ]
+    assert panel["registry_candidates_by_display_row"] == [
+        [91717, 91720],
+        [91717, 91720],
+        [91718, 91721],
+        [91718, 91721],
+        [91719, 91722],
+        [91719, 91722],
+        [91723],
+    ]
+    for changed in (
+        dict(record, facts_truncated=True),
+        dict(record, edges_truncated=True),
+        dict(record, formula_exports={}),
+        dict(record, edges=record["edges"][:-1]),
+    ):
+        assert "prescription_table" not in book.resolve(changed)
+    wrong = deepcopy(record)
+    wrong["edges"][-1]["attributes"]["含量單位"] = ""
+    assert "prescription_table" not in book.resolve(wrong)
+    p = record["permit"]
+    table = batch.prescription_tables[p]
+    table.row_keys = (*table.row_keys[:-1], table.row_keys[0])
+    assert table.public(record, book.precautions[p]) is None
+    with pytest.raises(ValueError, match="table coverage"):
+        old.extend(batch, digest)
