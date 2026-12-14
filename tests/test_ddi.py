@@ -423,7 +423,7 @@ async def test_review_does_not_replace_the_label_or_pmids():
     assert not lookup("ranolazine", partner="simvastatin")["regulatory_reviews"]
     assert not lookup("simvastatin", partner="voriconazole")["regulatory_reviews"]
     assert not load_graph("20261214-revisit").regulatory
-    graph = load_graph()
+    graph = load_graph("20261214-revisit", with_layers=True)
     obj = RegulatoryEvidence.model_validate_json(
         (DATA / "ddi_regulatory.json").read_bytes()
     )
@@ -448,7 +448,7 @@ def test_regulatory_increment_preserves_estimands_and_conflicts():
         RegulatoryEvidence,
     )
 
-    g = load_graph()
+    g = load_graph("20261214-revisit", with_layers=True)
     raw = (DATA / "ddi_regulatory.json").read_bytes()
     digest = sha256(raw).hexdigest()
     before = RegulatoryEvidence.model_validate_json(raw).bind(
@@ -527,7 +527,7 @@ def test_pk_table_capture_and_open_cohort():
 
     ops = runpy.run_path(str(SCRIPT.with_name("ddi_pk_tables.py")))
     raw = (DATA / "ddi_pk_tables.json").read_bytes()
-    graph = load_graph()
+    graph = load_graph("20261214-revisit", with_layers=True)
     if root := os.environ.get("PHARMACY_VERIFY_PK_DIR"):
         assert ops["encode"](ops["rebuild"](Path(root))) == raw
     report = ops["coverage"](graph)
@@ -601,3 +601,97 @@ async def test_pk_disputed_text_is_not_an_estimate():
     assert lookup("edoxaban", partner="itraconazole")["pk_tables"]["rows"][0][
         "endpoints"
     ]
+
+
+def test_inr_exposures_do_not_erase_the_frozen_supplements_or_imply_product_effect():
+    from pharmacy_mcp.application.tw_profile import _study_scope
+
+    old = load_graph("20261214-revisit", with_layers=True)
+    new = load_graph()
+    assert old.snapshot != new.snapshot
+    assert old.pk_tables.rows == new.pk_tables.rows
+    assert old.regulatory == new.regulatory
+    assert (
+        old.lookup("acetaminophen", DDIFilters(partner="warfarin"), 10)["resolution"]
+        == "unknown"
+    )
+    with pytest.raises(ValueError, match="reviewed DDI prefix"):
+        load_graph("20261213-update", with_layers=True)
+    page = lookup("warfarin", partner="acetaminophen")
+    assert page["resolution"] == "reported" and not page["pk_tables"]
+    assert set(page["research"]) == {"21191575", "15752384", "17145598", "17461702"}
+    studies = {s["pmid"]: s for s in page["claims"][0]["studies"]}
+    assert studies["17461702"]["exposure"]["planned_days"] == 28
+    assert studies["15752384"]["measurements"]["mean_max_inr_change"] == 1.04
+    assert studies["17145598"]["measurements"]["mean_peak_inr"] == 3.45
+    assert studies["21191575"]["exposure"]["daily_mg"] == [2000, 3000]
+    product = {
+        "components": [
+            {"ingredient": "acetaminophen", "raw": {"成分代碼": "2808000100"}}
+        ],
+        "package_review": {
+            "basis": "six_tablets_per_day",
+            "mg_by_code": {"2808000100": "900"},
+        },
+    }
+    scope = _study_scope(product, "acetaminophen", page)
+    assert (
+        scope["same_daily_amount"] is False
+        and scope["product_effect"] == "not_established"
+    )
+    product["package_review"]["mg_by_code"]["2808000100"] = "2000"
+    assert (
+        _study_scope(product, "acetaminophen", page)["product_effect"]
+        == "not_established"
+    )
+    product["package_review"]["basis"] = "tablet"
+    assert _study_scope(product, "acetaminophen", page)["label_daily_mg"] is None
+    assert _study_scope(product, "warfarin", page) is None
+    assert (
+        _study_scope(product, "acetaminophen", lookup("warfarin", partner="caffeine"))
+        is None
+    )
+    payload = json.loads((DATA / "ddi_batches/20261214-warfarin-inr.json").read_bytes())
+    finding = payload["decisions"][0]["findings"][0]
+    finding["exposure"]["substance"] = "other"
+    with pytest.raises(ValueError, match="Exposure"):
+        EvidenceBatch.model_validate(payload)
+
+
+def test_inr_study_capture_requires_complete_abstract():
+    from hashlib import sha256
+
+    ops = runpy.run_path(str(SCRIPT.with_name("ddi_inr_replay.py")))
+    papers = {
+        pmid: {
+            "year": "2005",
+            "title": pmid,
+            "abstract_sha256": sha256(b"full").hexdigest(),
+        }
+        for pmid in ops["PMIDS"]
+    }
+    search = {
+        "tool": "unified_search",
+        "search_status": {"state": "completed", "failed_sources": []},
+        "articles": [
+            {"pmid": p, "title": p, "retrieval": {"tier": "exact"}} for p in papers
+        ],
+    }
+    details = {
+        "tool": "fetch_article_details",
+        "articles": [
+            {
+                "pmid": p,
+                "title": p,
+                "year": 2005,
+                "doi": "",
+                "abstract": "full",
+                "publication_types": ["Randomized Controlled Trial"],
+            }
+            for p in papers
+        ],
+    }
+    ops["verify_capture"](search, details, papers)
+    details["articles"][0]["abstract"] = "snippet"
+    with pytest.raises(ValueError, match="Changed study"):
+        ops["verify_capture"](search, details, papers)

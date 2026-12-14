@@ -1,0 +1,84 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261214-warfarin-inr",
+  "observed": "2026-12-14",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "apap-warfarin-inr": {
+      "query": "warfarin AND (acetaminophen OR paracetamol) AND INR AND randomized",
+      "observed": "2026-12-14",
+      "limit": 12,
+      "pmids": [
+        "15752384",
+        "21191575",
+        "17145598",
+        "25456003",
+        "12054719",
+        "17461702",
+        "32334790",
+        "12901032",
+        "29863746",
+        "11210057",
+        "11152174",
+        "23882337"
+      ],
+      "total": null,
+      "warnings": [
+        "Bounded unified_search, not exhaustive. Four exact hits checked via fetch_article_details."
+      ]
+    }
+  },
+  "papers": {
+    "21191575": {
+      "pmid": "21191575",
+      "title": "Interaction between acetaminophen and warfarin in adults receiving long-term oral anticoagulants: a randomized controlled trial.",
+      "year": "2011",
+      "doi": "10.1007/s00228-010-0975-2",
+      "abstract_sha256": "33eb1890f0013fa319898e4c918af78959d74c855dfb748da4fadc9e9362c19d"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "acetaminophen",
+        "warfarin"
+      ],
+      "searches": [
+        "apap-warfarin-inr"
+      ],
+      "findings": [
+        {
+          "exposure": {
+            "substance": "acetaminophen",
+            "daily_mg": [
+              2000,
+              3000
+            ],
+            "planned_days": 10,
+            "participants": 45,
+            "design": "randomized_parallel",
+            "comparator": "placebo",
+            "population": "穩定使用 warfarin 的受試者",
+            "applicability": "study_only"
+          },
+          "pmid": "21191575",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "平均最大 INR 升幅",
+          "direction": "increased",
+          "observation": "兩組平均最大升幅各為 0.70、0.67，與安慰劑比較各 P=0.01。第 3 天達顯著。凝血因子 II、VII 下降與升幅相關，未證實個人因果或出血率。不外推到低劑量、偶用或特定複方。",
+          "pathways": [
+            "coagulation factor II",
+            "coagulation factor VII"
+          ],
+          "measurements": {
+            "mean_max_inr_change_2000mg": 0.7,
+            "mean_max_inr_change_3000mg": 0.67,
+            "first_significant_day": 3.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

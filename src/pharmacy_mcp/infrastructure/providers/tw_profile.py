@@ -689,6 +689,19 @@ class TaiwanProfileProvider:
         labels(data["labels"])
         for lookup in data["ddi"]:
             result = lookup["result"]
+            if scope := lookup.get("study_scope"):
+                warnings.append(
+                    lookup["permit"]
+                    + " · "
+                    + lookup["query"]
+                    + "。"
+                    + (
+                        "標示一日量與所列研究各組用量不同。"
+                        if scope["same_daily_amount"] is False
+                        else ""
+                    )
+                    + "研究用量僅描述試驗條件，不能推定特定產品的效應、出血機率或安全劑量。"
+                )
             labels(result["labels"])
             for title, url, version in pk_sources(result, warnings):
                 cite(title, url, version)

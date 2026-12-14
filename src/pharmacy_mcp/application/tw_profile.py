@@ -1,5 +1,7 @@
 """Compose the two local graphs without routing any identifiers off device."""
 
+from decimal import Decimal
+
 from pharmacy_mcp.domain.models.ddi import DDIFilters, DDIGraph, key
 from pharmacy_mcp.domain.models.tw_profile import (
     ProfileFilters,
@@ -7,6 +9,39 @@ from pharmacy_mcp.domain.models.tw_profile import (
     Record,
     compare_profiles,
 )
+
+
+def _study_scope(product: Record, name: str, page: Record) -> Record | None:
+    arms = {
+        study["pmid"]: exposure["daily_mg"]
+        for claim in page["claims"]
+        for study in claim.get("studies", [])
+        if (exposure := study.get("exposure")) and exposure["substance"] == name
+    }
+    if not arms:
+        return None
+    scope: Record = {
+        "study_daily_mg": arms,
+        "label_daily_mg": None,
+        "same_daily_amount": None,
+        "product_effect": "not_established",
+    }
+    panel = product.get("package_review", {})
+    if panel.get("basis") == "six_tablets_per_day":
+        codes = [
+            r["raw"]["成分代碼"]
+            for r in product["components"]
+            if r["ingredient"] == name
+        ]
+        if len(codes) == 1:
+            amount = panel["mg_by_code"][codes[0]]
+            scope.update(
+                label_daily_mg=amount,
+                same_daily_amount=any(
+                    Decimal(amount) == mg for values in arms.values() for mg in values
+                ),
+            )
+    return scope
 
 
 def build_profile(
@@ -46,6 +81,8 @@ def build_profile(
                 if key(filters.interactor) == name:
                     raise ValueError("Interactor must be distinct from each ingredient")
                 ctx = DDIFilters(partner=filters.interactor)
+                page = graph.lookup(name, ctx, limit)
+                scope = _study_scope(product, name, page)
                 data["ddi"].append(
                     {
                         "permit": product["permit"],
@@ -56,7 +93,8 @@ def build_profile(
                         ),
                         "query": name,
                         "context": ctx.model_dump(exclude_none=True),
-                        "result": graph.lookup(name, ctx, limit),
+                        "result": page,
+                        **({"study_scope": scope} if scope else {}),
                     }
                 )
     if len(products) == 2:

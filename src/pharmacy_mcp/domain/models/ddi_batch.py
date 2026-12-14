@@ -21,7 +21,21 @@ class StrictRecord(BaseModel):
     )
 
 
+class Exposure(StrictRecord):
+    """Trial arms as reported, never a product dose recommendation."""
+
+    substance: Text
+    daily_mg: list[Annotated[int, Field(strict=True, gt=0)]] = Field(min_length=1)
+    planned_days: int = Field(strict=True, gt=0)
+    participants: int = Field(strict=True, gt=0)
+    design: Literal["randomized_crossover", "randomized_parallel"]
+    comparator: Literal["placebo"]
+    population: Text
+    applicability: Literal["study_only"]
+
+
 class Finding(StrictRecord):
+    exposure: Exposure | None = None
     pmid: PMID
     design: Literal[
         "human_pk",
@@ -171,6 +185,12 @@ class EvidenceBatch(StrictRecord):
                         "Between-study differences require multiple studies"
                     )
             for f in decision.findings:
+                if f.exposure and (
+                    f.exposure.substance not in decision.pair
+                    or f.design not in {"human_pk", "human_pd", "human_pk_pd"}
+                    or len(set(f.exposure.daily_mg)) != len(f.exposure.daily_mg)
+                ):
+                    raise ValueError("Exposure does not match the human study pair")
                 paper = self.papers.get(f.pmid)
                 if f.pmid not in hits or not paper or paper.pmid != f.pmid:
                     raise ValueError("Finding has no retrieved article")
@@ -251,7 +271,7 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
         if d.signal and d.signal.model_dump() not in trace["signals"]:
             trace["signals"].append(d.signal.model_dump())
         for finding in d.findings:
-            obj = finding.model_dump()
+            obj = finding.model_dump(exclude_none=True)
             if obj not in trace["findings"]:
                 trace["findings"].append(obj)
     reports["retrieved_on"] = max(reports["retrieved_on"], batch.observed.isoformat())

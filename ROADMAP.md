@@ -10,6 +10,8 @@ Updated: 2026-12-14
 
 ## 哪些藥品知識值得長期維護
 
+從台灣產品實查的 unknown 配對回查原始研究。[乙醯胺酚與 warfarin](docs/architecture/ddi-evidence.md#warfarin-inr)同時保留標示量與試驗組別。後續分開追查間歇暴露、較低每日量、出血事件與試驗樣本重疊。
+
 [一日量與單錠](docs/curation.md#daily-total)案例保留原始分母，並區分可核對的登記材料與可查交互作用的成分。對於包裝數值不同，優先找標示修訂與生效日期。
 
 [微膠囊案例](docs/curation.md#microcaps)示範如何保留兩列原料與一個有效成分。後續優先找核准配方、鹽型相當量與品名變更生效日。每一種新關係都要有不能套用的反例。

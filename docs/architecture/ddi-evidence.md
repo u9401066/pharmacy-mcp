@@ -1,5 +1,31 @@
 # 交互作用機制圖譜與文獻回查
 
+## Warfarin INR
+
+[實際重播](audits/ddi-20261214-inr-product.json)使用 `{"query":"衛部藥輸字第027129號","sources":["tw-profile"],"context":{"interactor":"warfarin"}}`。七項查詢中，acetaminophen 從 unknown 變為 reported，六項仍未知。Bezoar Bovis 只記錄登記材料。直接查 `{"query":"acetaminophen","sources":["ddi-evidence"],"context":{"partner":"warfarin"}}` 可回查四篇摘要及各自的 SHA-256。
+
+`ddi[].study_scope` 列出每日研究量與可核實的產品標示一日量。六錠共 900 mg，與下列四項試驗的任一研究組別都不同。每錠或每克資料無法確認每日量時回傳 null。同量也不代表相同暴露或已證實的產品效應。研究條件不可當作建議劑量，INR 是凝血指標，不能從這些數字估計出血機率或認定較低劑量安全。
+
+| PMID | 已穩定使用 warfarin 的隨機安慰劑對照研究 | 可核實終點 |
+|---|---|---|
+| [21191575](https://pubmed.ncbi.nlm.nih.gov/21191575/) | 45 人，平行組，10 日，每日 2 或 3 g | 平均最大 INR 升幅 0.70、0.67，與安慰劑比較各 P=0.01。第 3 日達顯著 |
+| [15752384](https://pubmed.ncbi.nlm.nih.gov/15752384/) | 11 人，雙盲交叉，每期 14 日，每日 4 g | 平均最大升幅 1.04 對 0.20，平均最高值 3.47 對 2.61 |
+| [17145598](https://pubmed.ncbi.nlm.nih.gov/17145598/) | 20 人，雙盲交叉，14 日，每日 4 g | 平均最高 INR 3.45 對 2.66。因子 II、VII、IX、X 活性降低。干擾合成酵素是研究假說 |
+| [17461702](https://pubmed.ncbi.nlm.nih.gov/17461702/) | 36 人，雙盲平行組，每日 2 或 4 g，原訂四週，提前終止 | INR 高於個人治療上限至少 0.3 者，兩組合併為 13/24，安慰劑 2/12 |
+
+兩篇交叉研究是否有樣本重疊尚未核實。不要合併試驗人數。2026-12-14 以 PubMed Search MCP 0.12.0 的 unified_search 限 PubMed 查 `warfarin AND (acetaminophen OR paracetamol) AND INR AND randomized`，上限 12 筆。僅對四筆直接命中以 fetch_article_details 取得完整摘要並核對，未獨立覆核或查核全文。若保有兩份 MCP JSON，可在重播指令末尾加入 `--captures 搜尋檔 詳細資料檔`。摘要原文留在本機。
+
+[新增差異](audits/ddi-20261214-inr.json)保留原有 105/112 組，加入新配對後為 106/113 組，研究由 98 增為 102 篇。[未解待辦](audits/ddi-20261214-inr-queue.json)仍為 8 個終點和 6 組差異。原有 460 例中只有 010588 比較案例的 PMID 清單增加上述四篇。固定的 FDA 與藥動學表格仍以 `load_graph("20261214-revisit", with_layers=True)` 重播。每次載入均以當時的檔案順序重算該版指紋，新圖譜指紋另含後續批次。
+
+```bash
+uv run --locked python scripts/ddi_inr_replay.py .cache/tw/r11.db .cache/inr-product.json
+cmp .cache/inr-product.json docs/architecture/audits/ddi-20261214-inr-product.json
+uv run --locked python scripts/ddi_update.py audit .cache/inr-before.json --through 20261214-revisit
+uv run --locked python scripts/ddi_update.py audit .cache/inr-after.json --through 20261214-warfarin-trials
+uv run --locked python scripts/ddi_update.py diff .cache/inr-before.json .cache/inr-after.json .cache/inr-diff.json
+uv run --locked python scripts/ddi_update.py review-queue .cache/inr-queue.json --through 20261214-warfarin-trials
+```
+
 ## FDA 審查報告與未解終點
 
 2026-12-14 在 112 組固定配對中，105 組有 PMID，7 組沒有。8 組指定終點仍未全解，其中 4 組有審查報告表格，另 6 組差異保留。[14 組重查式與候選 PMID](audits/ddi-20261214-regulatory-search.json)只供查找。其餘未解原因沿用前次判讀，搜尋命中不構成新的判讀。FDA 摘錄按人工核對的表格建檔，尚未獨立複核，未收錄個人資料或原檔。

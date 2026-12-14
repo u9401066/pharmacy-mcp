@@ -44,7 +44,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ### 取證與審閱
 
-[14 組研究待辦](architecture/audits/ddi-20261214-revisit-queue.json)可藉由 ddi_update.py review-queue 重建。若下一批僅新增研究而沒有處理既有缺口，載入與差異稽核均拒絕悄悄移除或重新分類待辦。
+[14 組研究待辦](architecture/audits/ddi-20261214-inr-queue.json)可藉由 ddi_update.py review-queue 重建。若下一批僅新增研究而沒有處理既有缺口，載入與差異稽核均拒絕悄悄移除或重新分類待辦。
 
 - 來源建檔以原始版本、雜湊、章節、司法管轄區及觀測日期為單位。藥證、成分、原始研究、交互作用終點及產品異動各自有分母。維持來源變更、編碼衝突與缺證三種待辦。
 - 查核交互作用先看 [研究取證流程](architecture/ddi-evidence.md)。資料收錄與查詢輸出分開。研究命中須確認對象、途徑、對照、時間與終點後才可建立關聯。
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v46.json .cache/v46-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v45.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v46.json .cache/v46-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v45.json --bind-current docs/architecture/audits/ddi-20261214-inr-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/46`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -831,7 +831,7 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/case
 
 ### Daily total
 
-以 `{"query":"衛部藥輸字第027129號","sources":["tw-profile"],"context":{"interactor":"warfarin"}}` 查[日方綜合感冒糖衣錠](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第027129號)。讀取 `package_review.basis` 的 `six_tablets_per_day`。登記、仿單 1.1 和七份包裝的八項含量都是標示一日量六錠合計，包括 acetaminophen 900 mg。第七份包裝檔只有 QR 文字，保留連結，未當作含量依據。不要當成單錠強度或個人用量。
+以 `{"query":"衛部藥輸字第027129號","sources":["tw-profile"],"context":{"interactor":"warfarin"}}` 查[日方綜合感冒糖衣錠](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第027129號)。讀取 `package_review.basis` 的 `six_tablets_per_day`。登記、仿單 1.1 和七份包裝的八項含量都是標示一日量六錠合計，包括 acetaminophen 900 mg。加入 [INR 配對](architecture/ddi-evidence.md#warfarin-inr)後，乙醯胺酚回傳四篇研究，其餘六項仍為 unknown。第七份包裝檔只有 QR 文字，保留連結，未當作含量依據。不要當成單錠強度或個人用量。
 
 `materials["bezoar bovis"]` 保留登記原名與六錠 3 mg。[GSRS 4162LZ0N4O](https://gsrs.ncats.nih.gov/api/v1/substances/4162LZ0N4O) 第 6 版有相近名稱，不能推定產品 UNII、來源、組成或分子標的。只有另外七項各查一次交互作用。回應為 partial，沒有已確認的安全性或臨床可替代性。
 
@@ -873,13 +873,13 @@ Git 與 sdist 保存獨立 JSON。Hatchling 從這些檔案建置 wheel，將 tw
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第四十五版、第四十六版。第二步固定第四十六版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v46.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第四十五版、第四十六版。第二步固定第四十六版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[v46 原驗收](architecture/audits/tw-20261214-completeness-r11-v46.json)與[加入 INR 研究後的完整度](architecture/audits/tw-20261214-completeness-r11-v46-inr.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
   docs/architecture/audits/tw-profile-gaps-r4-v46.json \
-  docs/architecture/audits/ddi-20261214-revisit-queue.json \
+  docs/architecture/audits/ddi-20261214-inr-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete
 ```

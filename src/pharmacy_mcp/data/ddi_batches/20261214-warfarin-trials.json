@@ -1,0 +1,156 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261214-warfarin-trials",
+  "observed": "2026-12-14",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "apap-warfarin-inr": {
+      "query": "warfarin AND (acetaminophen OR paracetamol) AND INR AND randomized",
+      "observed": "2026-12-14",
+      "limit": 12,
+      "pmids": [
+        "15752384",
+        "21191575",
+        "17145598",
+        "25456003",
+        "12054719",
+        "17461702",
+        "32334790",
+        "12901032",
+        "29863746",
+        "11210057",
+        "11152174",
+        "23882337"
+      ],
+      "total": null,
+      "warnings": [
+        "Bounded unified_search, not exhaustive. Four exact hits checked via fetch_article_details."
+      ]
+    }
+  },
+  "papers": {
+    "15752384": {
+      "pmid": "15752384",
+      "title": "Paracetamol: a haemorrhagic risk factor in patients on warfarin.",
+      "year": "2005",
+      "doi": "10.1111/j.1365-2125.2004.02199.x",
+      "abstract_sha256": "6a5e46f1eadb36e41f1e0ae618b24eedb837c119620bd6eaa418598a817e8b06",
+      "pmcid": "PMC1884780"
+    },
+    "17145598": {
+      "pmid": "17145598",
+      "title": "Interaction between paracetamol and warfarin in patients: a double-blind, placebo-controlled, randomized study.",
+      "year": "2006",
+      "doi": null,
+      "abstract_sha256": "571e43fefd9818cfc6321105da290de55282e9a4c81c9ea3b1e232e918cdf260"
+    },
+    "17461702": {
+      "pmid": "17461702",
+      "title": "The effect of acetaminophen on the international normalized ratio in patients stabilized on warfarin therapy.",
+      "year": "2007",
+      "doi": "10.1592/phco.27.5.675",
+      "abstract_sha256": "9e2038bd156837b20a65c0a3b53cbbd8534a636c3586faf56953d36072ef8c8f"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "acetaminophen",
+        "warfarin"
+      ],
+      "searches": [
+        "apap-warfarin-inr"
+      ],
+      "findings": [
+        {
+          "exposure": {
+            "substance": "acetaminophen",
+            "daily_mg": [
+              4000
+            ],
+            "planned_days": 14,
+            "participants": 11,
+            "design": "randomized_crossover",
+            "comparator": "placebo",
+            "population": "穩定使用 warfarin 的受試者",
+            "applicability": "study_only"
+          },
+          "pmid": "15752384",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "平均最大 INR 升幅與平均最高 INR",
+          "direction": "increased",
+          "observation": "雙盲交叉，洗脫至少 14 天。平均最大升幅 1.04 對 0.20，平均最高值 3.47 對 2.61。第 4 天已見變化。這些數字不是出血事件率。",
+          "pathways": [],
+          "measurements": {
+            "mean_max_inr_change": 1.04,
+            "placebo_mean_max_inr_change": 0.2,
+            "mean_peak_inr": 3.47,
+            "placebo_mean_peak_inr": 2.61
+          }
+        },
+        {
+          "exposure": {
+            "substance": "acetaminophen",
+            "daily_mg": [
+              4000
+            ],
+            "planned_days": 14,
+            "participants": 20,
+            "design": "randomized_crossover",
+            "comparator": "placebo",
+            "population": "穩定使用 warfarin 的受試者",
+            "applicability": "study_only"
+          },
+          "pmid": "17145598",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "INR 與維生素 K 依賴凝血因子活性",
+          "direction": "increased",
+          "observation": "雙盲交叉，一週內 INR 已高於安慰劑。因子 II、VII、IX、X 活性下降。干擾合成酵素是作者假說。與另一交叉試驗是否有受試者重疊未核實，不合計人數。",
+          "pathways": [
+            "coagulation factor II",
+            "coagulation factor VII",
+            "coagulation factor IX",
+            "coagulation factor X"
+          ],
+          "measurements": {
+            "mean_max_inr_change": 1.2,
+            "placebo_mean_max_inr_change": 0.37,
+            "mean_peak_inr": 3.45,
+            "placebo_mean_peak_inr": 2.66
+          }
+        },
+        {
+          "exposure": {
+            "substance": "acetaminophen",
+            "daily_mg": [
+              2000,
+              4000
+            ],
+            "planned_days": 28,
+            "participants": 36,
+            "design": "randomized_parallel",
+            "comparator": "placebo",
+            "population": "穩定使用 warfarin 的受試者",
+            "applicability": "study_only"
+          },
+          "pmid": "17461702",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "各週平均 INR 與超過個別治療上限至少 0.3 的人數",
+          "direction": "increased",
+          "observation": "雙盲，原訂四週，因收案緩慢和初步 INR 升高而提前終止。兩克組第 2 週、四克組第 1 至 3 週平均 INR 高於安慰劑。超標人數合併兩組，低量或偶用仍待研究。",
+          "pathways": [],
+          "measurements": {
+            "combined_above_range_n": 13.0,
+            "combined_n": 24.0,
+            "placebo_above_range_n": 2.0,
+            "placebo_n": 12.0,
+            "threshold_above_upper_limit": 0.3
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -175,7 +175,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     asyncio.run(replay(args.folder))
     if args.report:
-        report = coverage(load_graph())
+        report = coverage(load_graph("20261214-revisit", with_layers=True))
         with args.report.open("x") as out:
             json.dump(report, out, ensure_ascii=False, indent=2)
             out.write("\n")
