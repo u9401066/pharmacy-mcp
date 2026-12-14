@@ -136,6 +136,7 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/ddi_roles.json",
     "pharmacy_mcp/data/ddi_comparisons.json",
     "pharmacy_mcp/data/ddi_regulatory.json",
+    "pharmacy_mcp/data/ddi_aciphex.json",
     "pharmacy_mcp/data/ddi_regulatory_20261214.json",
     "pharmacy_mcp/data/ddi_pk_tables.json",
     "pharmacy_mcp/data/renal_adjustments.json",
@@ -227,6 +228,7 @@ def main() -> int:
             for file in (
                 "curation.py",
                 "ddi_ablation_replay.py",
+                "ddi_label_history.py",
                 "tw_gap_history.py",
                 "tw_completeness.py",
                 "tw_profile_gaps.py",

@@ -26,7 +26,7 @@ NAME = re.compile(
     "|".join(map(re.escape, CATALOGS))
     + "|"
     + DDI_PATTERN
-    + r"|ddi_(?:scope|case_reports|comparisons|evidence|pk_tables|regulatory(?:_[0-9]{8})?|roles)\.json|"
+    + r"|ddi_(?:aciphex|scope|case_reports|comparisons|evidence|pk_tables|regulatory(?:_[0-9]{8})?|roles)\.json|"
     + r"tw_profile_(?:formulations|mechanisms|repeats)_[0-9]{8}[a-z]{0,2}\.json"
 )
 

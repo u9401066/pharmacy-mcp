@@ -620,7 +620,14 @@ def test_inr_exposures_do_not_erase_the_frozen_supplements_or_imply_product_effe
     new = load_graph()
     assert old.snapshot != new.snapshot
     assert old.pk_tables.rows == new.pk_tables.rows
-    assert old.regulatory == new.regulatory
+    from copy import deepcopy
+
+    expected = deepcopy(old.regulatory)
+    aciphex = expected[("digoxin", "rabeprazole")]
+    history = json.loads(read_batch("ddi_aciphex.json"))
+    aciphex["dose_conflict"]["history"] = history
+    aciphex["next_step"] = history["next_step"]
+    assert expected == new.regulatory
     assert (
         old.lookup("acetaminophen", DDIFilters(partner="warfarin"), 10)["resolution"]
         == "unknown"
@@ -1023,3 +1030,70 @@ def test_ablation_table_stops_on_source_or_denominator_drift():
     ):
         with pytest.raises(ValueError):
             extract(invalid)
+
+
+def test_label_chronology_is_bound_to_the_us_review_and_never_resolves_dose(
+    monkeypatch,
+):
+    from collections import Counter
+
+    from pharmacy_mcp.infrastructure.providers import ddi
+
+    page = lookup("digoxin", partner="rabeprazole")
+    (review,) = page["regulatory_reviews"]
+    conflict = review["dose_conflict"]
+    history = conflict["history"]
+    assert history["same_trial"] is None and conflict["stop"] == "do_not_infer_dose"
+    assert len(history["without_label"]) == 13 and history["nda"] == review["nda"]
+    rows = history["labels"]
+    assert Counter(r["statement"] for r in rows) == {
+        "pk_only": 11,
+        "pk_only_scan": 1,
+        "patient_info": 1,
+        "label_value": 7,
+    }
+    assert [r["approved"] for r in rows] == sorted(r["approved"] for r in rows)
+    assert [(r["submission"], r["page"], r["statement"]) for r in rows[12:14]] == [
+        ("SUPPL-35", 5, "pk_only"),
+        ("SUPPL-33", 19, "label_value"),
+    ]
+    assert rows[-1]["approved"] == "2023-07-18"
+    letters = [r["approval_letter"] for r in rows if "approval_letter" in r]
+    assert [r["effective_on"] for r in letters] == ["2014-12-19", "2016-04-04"]
+    assert all(r["digoxin_dose_explained"] is False for r in letters)
+    assert len({r["sha256"] for r in rows}) == 20
+    previous = load_graph("20261214-revisit", with_layers=True)
+    prior = previous.regulatory[("digoxin", "rabeprazole")]
+    assert prior["trials"] == review["trials"]
+    assert prior["dose_conflict"] == {
+        k: v for k, v in conflict.items() if k != "history"
+    }
+    assert previous.regulatory_sha256 != page["regulatory_sha256"]
+    monkeypatch.setattr(
+        ddi,
+        "read_batch",
+        lambda name: read_batch(name) + (b" " if name == "ddi_aciphex.json" else b""),
+    )
+    with pytest.raises(ValueError, match="Changed US label history"):
+        ddi.load_graph.__wrapped__()
+
+
+def test_label_replay_rejects_reversed_endpoints_changed_sources_and_repeated_text(
+    tmp_path,
+):
+    ops = runpy.run_path(str(SCRIPT.with_name("ddi_label_history.py")))
+    text = "AUC and Cmax for digoxin of 19% and 29%, respectively."
+    assert ops["classify"](["", text]) == (2, "pk_only")
+    for pages in (
+        [text, text],
+        [text + " " + text],
+        [text.replace("19% and 29%", "29% and 19%")],
+        [text.replace("digoxin", "another")],
+    ):
+        with pytest.raises(ValueError, match="PK statement"):
+            ops["classify"](pages)
+    for tag in ("first", "again"):
+        (tmp_path / tag).mkdir()
+        (tmp_path / tag / "index.json").write_text(tag)
+    with pytest.raises(ValueError, match="Changed source"):
+        ops["paired"](tmp_path, "index.json")

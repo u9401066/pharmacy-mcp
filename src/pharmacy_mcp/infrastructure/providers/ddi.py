@@ -91,7 +91,18 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
             layer_snapshot,
             merged["claims"],
         )
-        version = hashlib.sha256(raw + addition).hexdigest()
+        history = read_batch("ddi_aciphex.json") if through is None else b""
+        version = hashlib.sha256(raw + addition + history).hexdigest()
+        if through is None:
+            if (
+                version
+                != "c262a4b1b614fca9fbe67bd0d4bb371e11b712a52a332d1b76606a1c46d84c8a"
+            ):
+                raise ValueError("Changed US label history")
+            record = reviews[("digoxin", "rabeprazole")]
+            timeline = json.loads(history)
+            record["dose_conflict"]["history"] = timeline
+            record["next_step"] = timeline["next_step"]
     return DDIGraph(
         merged,
         json.loads(table),
@@ -134,6 +145,20 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
 
 def conflict_sources(review: dict[str, Any]) -> Iterator[tuple[str, str, str]]:
     if conflict := review.get("dose_conflict"):
+        if history := conflict.get("history"):
+            yield "Drugs@FDA · NDA020973", history["index_url"], history["index_sha256"]
+            for label in history["labels"]:
+                yield (
+                    f"Aciphex · {label['approved']} · PDF p.{label['page']}",
+                    label["url"],
+                    label["sha256"],
+                )
+                if letter := label.get("approval_letter"):
+                    yield (
+                        "FDA · " + label["submission"] + " · p.1",
+                        letter["url"],
+                        letter["sha256"],
+                    )
         for name in ("openfda", "dailymed"):
             source = conflict[name]
             yield (

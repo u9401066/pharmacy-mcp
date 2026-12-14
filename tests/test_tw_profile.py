@@ -917,7 +917,14 @@ async def test_digoxin_source_conflict_reaches_the_permit_query(profiles):
     assert (
         result["open_questions"][0]["regulatory_update"]["stop"] == "do_not_infer_dose"
     )
-    assert len([s for s in answer.sources if "Aciphex" in s.title]) == 2
+    history = result["regulatory_reviews"][0]["dose_conflict"]["history"]
+    assert len([s for s in answer.sources if "Aciphex · 12.3" in s.title]) == 2
+    refs = {(s.uri, s.version) for s in answer.sources}
+    assert (history["index_url"], history["index_sha256"]) in refs
+    for row in history["labels"]:
+        if letter := row.get("approval_letter"):
+            assert (letter["url"], letter["sha256"]) in refs
+    assert all((r["url"], r["sha256"]) in refs for r in history["labels"])
     assert any("維持量不一致" in w for w in answer.warnings)
 
 

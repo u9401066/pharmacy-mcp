@@ -38,6 +38,25 @@ uv run --locked python scripts/ddi_ablation_replay.py .cache/PMC6110196.xml
 
 程式先比對收錄的 XML SHA-256 與 PMID，再讀取表 3 的組別。只取複合終點分數的分母 318、315。分別檢查兩組樣本數與 633、BARC 2–5 與 45、ISTH 與 24 的加總關係，並比對查詢結果的六項數值。來源更新、欄序改變、重複列或缺少其中一定義均須停止並另版核對。此工具只檢驗表格，暴露時窗仍須查讀研究方法。其他四份案例重播輸出保留在 Git 與文件網站，重播程式隨原始碼發行。
 
+## Aciphex
+
+用 `{"query":"digoxin","sources":["ddi-evidence"],"context":{"partner":"rabeprazole"}}`，或以 r11 查 `{"query":"衛署藥輸字第009714號","sources":["tw-profile"],"context":{"interactor":"rabeprazole"}}`。讀取 `regulatory_reviews[0].dose_conflict.history`。這是美國仿單的研究條件沿革，不能外推台灣仿單、臨床劑量或採樣時間。
+
+2026-12-14 由 [Drugs@FDA](https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA020973) 的 NDA020973 索引重取兩次，資料更新日為 12 月 11 日。33 筆申請中，20 筆附有 Label，13 筆未附。20 份 PDF 兩次指紋均一致。按申請核准日期排序，版本號碼不一定遞增。核准日不能代替實際生效日。
+
+| 核對範圍 | 已確認 | 仍須停止 |
+|---|---|---|
+| [1999 原版 p.12](https://www.accessdata.fda.gov/drugsatfda_docs/label/1999/20973lbl.pdf)至 [2014 SUPPL-35 p.5](https://www.accessdata.fda.gov/drugsatfda_docs/label/2014/020973s035204736s005lbl.pdf) | 12 份載明 digoxin AUC 和 Cmax 分別增加 19% 和 29%。其中 2001 SUPPL-8 p.4 比對掃描原頁。 | 這些段落未給出 digoxin 維持量。另有 2005 SUPPL-20 病人說明書，不據此判斷研究條件。 |
+| [2016 SUPPL-33 p.19](https://www.accessdata.fda.gov/drugsatfda_docs/label/2016/020973s033lbledt.pdf)至 [2023 SUPPL-43 p.21](https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/020973s043lbl.pdf) | 7 份明列 16 名健康成人、穩態、Cmax 與 AUC(0–24) 分別增加 29% 與 19%。研究條件中的維持量與 2026 年 SPL 文字一致。 | 與 FDA 試驗紀錄仍相差十倍。相同數字不能確認同一試驗，重複刊載不能當成七次驗證。 |
+
+第一次在這批文件讀到該維持量是 2016-04-04，無法證明首次變更日。[SUPPL-35 核准函](https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2014/020973Orig1s035,204736Orig1s005ltr.pdf)列維生素 B12 缺乏及 mycophenolate mofetil，[SUPPL-33 核准函](https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2016/020973Orig1s033,204736Orig1s003ltr.pdf)列錠劑與撒劑仿單分拆、重排與禁忌修訂。兩函明示核准於發函日生效，均未解釋維持量。下一步查 SUPPL-33 送審仿單修訂對照、申辦者原報告與 digoxin 濃度測量定義。維持 `same_trial=null`、`unresolved` 和 `do_not_infer_dose`。
+
+[收錄資料](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/ddi_aciphex.json)逐檔記錄提交編號、日期、SHA-256、URL、PDF 頁碼及判讀。將兩次原始索引分別放入本機 .cache/aciphex 下的 first、again 目錄，命名 index.json。同目錄依 URL 最後一段存放該次的 20 份仿單及兩份核准函 PDF，僅用 HTTPS。安裝 Poppler 的 pdftotext 後執行以下命令。掃描件和病人說明依原件指紋辨識，異動須重新讀頁。新批次以另一目錄及觀測日期存檔，使用 `--output` 另存候選，不能覆寫原件。
+
+```sh
+uv run --locked python scripts/ddi_label_history.py .cache/aciphex --observed 2026-12-14
+```
+
 ## Current follow-up
 
 [研究編號追查](audits/ddi-20261214-study-ids.json)記錄 2026-12-14 兩次 PubMed 查詢。P08124 和 E3810-A001-102 的原檢索各回傳零筆。自動擴大後改以 OR 連接詞項，分別回傳 11 筆及 10 筆，只要命中單一藥名也可能入列。這批結果無法確認研究身分，亦無法排除研究存在。
@@ -47,7 +66,7 @@ uv run --locked python scripts/ddi_ablation_replay.py .cache/PMC6110196.xml
 - P08124 須找到 simvastatin 或其酸型實測組，其他 statin 的暴露量不能移用。
 - E3810-A001-102 須核對申辦者原報告與標示沿革。維持量相差十倍，採樣點仍不明，保留差異並停止劑量推論。
 
-[本次追查清單](audits/ddi-20261214-actions-ablation.json)以[原始搜尋待辦](audits/ddi-20261214-ablation-queue.json)為基線，逐一重播 14 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，五組沿用原先的追查方向。消融研究已計入搜尋紀錄，8 項終點與 6 項差異仍未解。
+[本次追查清單](audits/ddi-20261214-actions-aciphex.json)以[原始搜尋待辦](audits/ddi-20261214-ablation-queue.json)為基線，逐一重播 14 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，五組沿用原先的追查方向。消融研究已計入搜尋紀錄，8 項終點與 6 項差異仍未解。
 
 | 後續證據 | 組數 | 判讀例 |
 |---|---:|---|
@@ -59,7 +78,7 @@ uv run --locked python scripts/ddi_ablation_replay.py .cache/PMC6110196.xml
 
 ```sh
 uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-ablation-queue.json .cache/actions.json
-cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-ablation.json
+cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-aciphex.json
 ```
 
 輸出使用新檔名。來源清單和本機圖譜不一致、結果截斷、雙向資料不同或衝突消失時停止。新搜尋批次需另行建立 review-queue 並比較差異，保留歷史清單。藥審、表格、病例及範圍資料各自固定來源指紋。這份衍生清單保留在 Git，可由原始碼發行包重建。

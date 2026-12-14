@@ -12,6 +12,8 @@ Updated: 2026-12-14
 
 ## 哪些藥品知識值得長期維護
 
+[Aciphex 歷版仿單](docs/architecture/ddi-evidence.md#aciphex)已比對 20 份。兩函未解釋維持量。待查 SUPPL-33 送審修訂對照、申辦者原試驗及濃度採樣時間。
+
 [心房顫動消融](docs/architecture/ddi-evidence.md#ablation)優先查證未分段肝素實際重疊與期內出血分母。持續用藥、停藥殘留和序貫治療分層保存。
 
 [跨來源鹽名核對](docs/curation.md#panel-comparisons)優先追查 034818 的申報原件、處方變更與計量基準。042367 待第二份仿單適用日，044808 待登記更正。獨立計算原件數、給付期間和藥證，不由一致票數決定。

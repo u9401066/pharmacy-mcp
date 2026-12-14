@@ -1399,6 +1399,8 @@ uv run --locked python scripts/tw_history_inventory.py .cache/tw/r4.db .cache/tw
 
 [第 76 版原件清單](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_profile_mechanisms_20261214as.json)的兩次取件按上一節格式存入 PHARMACY_VERIFY_LABEL_DIR。034818 只用第 0 份 .html，另存 payment.csv。暫存驗收比對兩次第 1.1 節、完整證號、健保檔案指紋、雙語名稱、網址、鹽名與全部給付期間。PDF 比對兩次指紋，頁面為 Agent 轉錄，未獨立覆核。沿用[第 75 版來源](architecture/audits/tw-20261214-selection-v75.json)和本機 r11、健保 r2。
 
+[Aciphex 沿革](architecture/ddi-evidence.md#aciphex)只更新[目前完整度報告](architecture/audits/tw-20261214-completeness-r11-v76-aciphex.json)的 regulatory_sha256。固定分母、未解清單及台灣來源未變。
+
 更新[消融研究](architecture/ddi-evidence.md#ablation)後，[完整度報告](architecture/audits/tw-20261214-completeness-r11-v76-ablation.json)只改變清單指紋和綁定。重跑 tw_profile_replay.py，除 ddi_snapshot 外 495 例逐項不變，新輸出 SHA-256 為 `2ded1d330c81acd7c7d9d61f1b1839925667719663822ea5d0d2452128e6b9c8`。
 
 [495 例重播](architecture/audits/tw-profile-cases-r11-v76.json)僅三例增加對照欄位。[固定群組](architecture/audits/tw-profile-gaps-r4-v76.json)仍為 1,229/1,402，85 張缺漏、88 張含混，無新增映射或退步。[完整度](architecture/audits/tw-20261214-completeness-r11-v76.json)仍未達標。

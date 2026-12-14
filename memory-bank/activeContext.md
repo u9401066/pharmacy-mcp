@@ -6,6 +6,8 @@ Updated: 2026-12-14
 
 第 2 版歷史核對檔可由 tw_gap_history.read_report 讀取 20 份紀錄。模擬藥品檔與本機覆寫需分開驗證。
 
+[Aciphex](../docs/architecture/ddi-evidence.md#aciphex)沿革可由成分或台灣 009714 藥證查得。SPL 和歷史仿單重複不代表獨立研究，禁止選用維持量。
+
 以 [AXAFA 原表核對](../docs/architecture/ddi-evidence.md#verify-table-3)作為有分母研究的維護範例。只驗證表格和來源，實際暴露時窗另查。
 
 [消融研究](../docs/architecture/ddi-evidence.md#ablation)已核對 AXAFA 表 3。以 026124、正反向藥名及 DOI 實查，四路均保留 partial。下一步追查 UFH 實際重疊時段與期內臨床分母。
