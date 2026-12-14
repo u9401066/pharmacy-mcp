@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
 from typing import Annotated, Any, Literal
 
@@ -52,7 +53,7 @@ class MechanismSource(Strict):
     id: str = Field(min_length=1)
     title: str = Field(min_length=1)
     version: str = Field(min_length=1)
-    jurisdiction: Literal["US", "EU"]
+    jurisdiction: Literal["US", "EU", "JP"]
     url: str
     section: str = Field(min_length=1)
     effective_on: date | None
@@ -71,6 +72,23 @@ class MechanismSource(Strict):
                 )
             ):
                 raise ValueError("Missing FDA mechanism locator")
+        elif self.jurisdiction == "JP":
+            # The cover gives the revision month, not a day of legal effect.
+            if (
+                not re.fullmatch(r"[0-9]{8}", self.id)
+                or self.url != f"https://pins.japic.or.jp/pdf/newPINS/{self.id}.pdf"
+                or not re.fullmatch(
+                    r"[0-9]{4}-(?:0[1-9]|1[0-2]) rev [1-9][0-9]* sha256:" + self.sha256,
+                    self.version,
+                )
+                or self.version[:7] > self.observed_at.strftime("%Y-%m")
+                or self.effective_on is not None
+                or self.fields_sha256
+                or not re.fullmatch(
+                    r"18\.1(?:\.[0-9]+)?, 19(?:\.[0-9]+)?", self.section
+                )
+            ):
+                raise ValueError("Missing JAPIC document or revision locator")
         elif (
             not self.url.startswith(
                 "https://www.ema.europa.eu/en/documents/product-information/"
@@ -81,27 +99,52 @@ class MechanismSource(Strict):
         return self
 
 
+class MechanismContrast(Strict):
+    """An observation in a different system from the product label."""
+
+    pmid: str = Field(pattern=r"^[1-9][0-9]{0,10}$")
+    title: str = Field(min_length=1)
+    doi: str = Field(min_length=1)
+    abstract_sha256: Digest
+    observed: date
+    status: Literal["unresolved"]
+    study_context: str = Field(min_length=1)
+    finding: str = Field(min_length=1)
+    next_step: str = Field(min_length=1)
+
+
 class MechanismEntry(Strict):
     ingredient: Ingredient
     source: MechanismSource
+    contrast: MechanismContrast | None = None
 
 
 class MechanismBatch(Strict):
-    version: Literal["tw-profile/2", "tw-profile/3", "tw-profile/4", "tw-profile/5"]
+    version: Literal[
+        "tw-profile/2", "tw-profile/3", "tw-profile/4", "tw-profile/5", "tw-profile/6"
+    ]
     base_sha256: Digest
     tfda43_sha256: Digest
     entries: dict[str, MechanismEntry] = Field(min_length=1)
+    alias_sources: dict[str, MechanismSource] = Field(default_factory=dict)
     additional_names: dict[str, dict[str, str]] = Field(default_factory=dict)
 
 
 class Profiles(Strict):
     version: Literal[
-        "tw-profile/1", "tw-profile/2", "tw-profile/3", "tw-profile/4", "tw-profile/5"
+        "tw-profile/1",
+        "tw-profile/2",
+        "tw-profile/3",
+        "tw-profile/4",
+        "tw-profile/5",
+        "tw-profile/6",
     ]
     observed: str
     mapping_source: Record
     ingredients: dict[str, Ingredient]
     references: dict[str, Reference]
+    alias_sources: dict[str, MechanismSource] = Field(default_factory=dict)
+    contrasts: dict[str, MechanismContrast] = Field(default_factory=dict)
     mechanism_sources: dict[str, MechanismSource] = Field(default_factory=dict)
 
     def extend(self, batch: MechanismBatch, base_sha256: str) -> Profiles:
@@ -112,6 +155,7 @@ class Profiles(Strict):
                 ("tw-profile/2", "tw-profile/3"),
                 ("tw-profile/3", "tw-profile/4"),
                 ("tw-profile/4", "tw-profile/5"),
+                ("tw-profile/5", "tw-profile/6"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -119,9 +163,17 @@ class Profiles(Strict):
             raise ValueError("Mismatched profile or TFDA source")
         result = self.model_copy(deep=True)
         codes = {code for item in result.ingredients.values() for code in item.names}
+        aliases = {
+            code for entries in batch.additional_names.values() for code in entries
+        }
+        if (
+            batch.version == "tw-profile/6" and aliases != batch.alias_sources.keys()
+        ) or not batch.alias_sources.keys() <= aliases:
+            raise ValueError("Missing or unrelated alias evidence")
+        result.alias_sources.update(batch.alias_sources)
         for name, names in batch.additional_names.items():
             if (
-                batch.version not in {"tw-profile/4", "tw-profile/5"}
+                batch.version not in {"tw-profile/4", "tw-profile/5", "tw-profile/6"}
                 or name not in self.mechanism_sources
                 or not names
                 or not all(names)
@@ -142,6 +194,10 @@ class Profiles(Strict):
                 or not all(item.names.values())
             ):
                 raise ValueError("Conflicting mechanism crosswalk")
+            if entry.contrast:
+                if item.target is not None:
+                    raise ValueError("Cannot compare unresolved target as settled")
+                result.contrasts[name] = entry.contrast
             codes.update(item.names)
             result.ingredients[name] = item
             result.mechanism_sources[name] = entry.source
@@ -250,6 +306,10 @@ class Profiles(Strict):
             "us_references": {},
             "interaction_queries": [],
         }
+        for component in components:
+            evidence = self.alias_sources.get(component["raw"]["成分代碼"])
+            if component["ingredient"] and evidence:
+                component["form_evidence"] = evidence.model_dump(mode="json")
         if reason != "mapped":
             return result
         for name in known:
@@ -259,6 +319,10 @@ class Profiles(Strict):
                 **item.model_dump(exclude={"names"}),
                 "section": source.section if source else "12.1",
             }
+            if contrast := self.contrasts.get(name):
+                result["mechanisms"][name]["contrast"] = contrast.model_dump(
+                    mode="json"
+                )
             result["interaction_queries"].append(
                 {"query": name, "sources": ["ddi-evidence"]}
             )

@@ -10,13 +10,15 @@ Updated: 2026-12-14
 
 ## 兩條長期主線
 
+[第六版](docs/architecture/audits/tw-profile-gaps-r4-v6.json)固定群組 910/1,402。新補 157 張，492 張停止。JP 來源按修訂月份及 PDF 指紋核對。母藥與代謝物的機制不一致時先分層。
+
 [第四期未解清單與達標條件](evals/phase4/readiness.md)以可重播的本機工作清單交接。未完成的來源、機制、覆核與交互作用各自驗收，不能互抵。
 
 [台灣候選庫 r5](docs/architecture/audits/tw-20261214-r5.json)更新成分、ATC 及外觀。TFDA 36、37 下載不完整，沿用舊版，查詢回傳 partial。仿單候選 44/22,281，獨立覆核 0。
 
 [研究再查](docs/architecture/audits/ddi-20261214-revisit-queue.json)新增 6 篇原始研究，98 篇研究連結到 105/112 組。8 個終點與 6 組差異仍未解。
 
-[第五版成分對照](docs/architecture/audits/tw-profile-gaps-r4-v5.json)在相同 1,402 張中由 657 增至 753 張，仍有 649 張須停止。這個分母不代表全部台灣藥證。
+[第五版成分對照](docs/architecture/audits/tw-profile-gaps-r4-v5.json)在相同 1,402 張中由 657 增至 753 張，仍有 492 張須停止。這個分母不代表全部台灣藥證。
 
 第三期將[內部維運](docs/curation.md)納入兩線共用工作，從資料缺口、來源版本、退步與審閱待辦決定收錄順序。
 
@@ -62,7 +64,7 @@ B 的分母按藥證、成分、藥物配對、終點及文獻分列。連結、
 
 研究再查使用 [14 組待辦](docs/architecture/audits/ddi-20261214-queue.json)。本期重查 3 組，仍有 8 個終點及 6 組差異，下一批優先看尚未重查者。
 
-[第四版固定群組](docs/architecture/audits/tw-profile-gaps-r4-v4.json)新增 64 張完整對照。第五版已納入 phenylephrine HCl，繼續核對 dl-methylephedrine HCl 和 chlormezanone，不從同類藥補值。
+[第四版固定群組](docs/architecture/audits/tw-profile-gaps-r4-v4.json)新增 64 張完整對照。第五版已納入 phenylephrine HCl，第六版已補 dl-methylephedrine HCl，繼續核對 chlormezanone，不從同類藥補值。
 
 1. 讀取 AGENTS.md、此頁與 Memory Bank。從未解清單挑選可能誤認產品、漏掉配對或過度推論的案例，寫下要避免的錯誤和判定依據。
 2. 先在原快照重現問題，再補來源或修正查詢。保留新舊版本、觀測日期及雜湊。A 線補正例和停止反例，B 線核對舊分母，新增樣本另列。

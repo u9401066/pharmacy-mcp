@@ -32,7 +32,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
     base = data.joinpath("tw_profiles.json").read_bytes()
     book = Profiles.model_validate_json(base)
     digest = hashlib.sha256(base)
-    for date in ("20261213", "20261214", "20261214b", "20261214c"):
+    for date in ("20261213", "20261214", "20261214b", "20261214c", "20261214d"):
         raw = data.joinpath(f"tw_profile_mechanisms_{date}.json").read_bytes()
         book = book.extend(MechanismBatch.model_validate_json(raw), digest.hexdigest())
         digest.update(raw)
@@ -87,7 +87,7 @@ class TaiwanProfileProvider:
             profile_observed=profiles.observed,
         )
         warnings = [
-            "僅供研究。美國與歐盟成分機制資料不代表整份產品標示，須核對版本、組成及途徑，不能代替台灣標示。台灣途徑候選尚未覆核，不能推定可換藥、調整劑量或判定安全。",
+            "僅供研究。美國、歐盟與日本成分機制資料不代表整份產品標示，須核對版本、組成及途徑，不能代替台灣標示。台灣途徑候選尚未覆核，不能推定可換藥、調整劑量或判定安全。",
             "未獨立覆核。回收批號、供應公告與註銷不同，不能由單一事件認定停產。",
         ]
         if retained := [s["id"] for s in info["sources"] if "retained_from" in s]:
@@ -104,6 +104,19 @@ class TaiwanProfileProvider:
             if s["id"] in {34, 36, 37, 39, 43, 104, 105, 106}:
                 cite(f"TFDA export {s['id']}", s["url"], s["sha256"])
         for p in data["products"]:
+            for component in p["components"]:
+                if evidence := component.get("form_evidence"):
+                    cite(evidence["title"], evidence["url"], evidence["version"])
+            for mechanism in p["mechanisms"].values():
+                if study := mechanism.get("contrast"):
+                    warnings.append(
+                        "仿單機制與特定研究的觀察不同。請保留試驗條件，停止單一標的推論。"
+                    )
+                    cite(
+                        study["title"],
+                        f"https://pubmed.ncbi.nlm.nih.gov/{study['pmid']}/",
+                        study["abstract_sha256"],
+                    )
             if p["mapping"] != "mapped":
                 warnings.append("成分映射缺漏、含混或截斷，停止該藥品的機制推論。")
             if p["facts_truncated"]:

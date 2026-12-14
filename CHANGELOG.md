@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Added eight Japanese inserts and one US ingredient reference, including separate evidence for the DL form of chlorpheniramine. Profile v6 retains target uncertainty for ethenzamide.
 - Added a local completeness gate with a per-permit worklist, evidence and index checks, and safeguards against packaging private files.
 - [Taiwan candidate r5](docs/architecture/audits/tw-20261214-r5.json) refreshes ingredients, ATC and appearance records. Two incomplete downloads require retained exports and partial answers. Label candidates cover 44/22,281 listed permits, none independently reviewed.
 - [Study follow-up](docs/architecture/audits/ddi-20261214-revisit-queue.json) adds six original studies for three pairs. All 14 open questions remain visible.

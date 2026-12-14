@@ -38,7 +38,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第五版](architecture/audits/tw-profile-gaps-r4-v5.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第六版](architecture/audits/tw-profile-gaps-r4-v6.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -54,10 +54,10 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v5.json .cache/phase4-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v4.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v6.json .cache/phase5-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v5.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
-輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/5`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
+輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/6`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
 
 `bound_unreviewed` 只表示報告與載入版本及待辦一致。要查出原始列是否抄錯，仍需用相同來源重新建表。當來源內容變動、臨床意義不明或資料權利不清時，保留候選並停止升級。
 
@@ -112,3 +112,9 @@ uv run --locked python scripts/tw_completeness.py \
 - 藥證集合異動、先前有資料的藥證失去對應、既有仿單候選消失、對照碼名漂移或實際研究待辦不符時停止，須重建或另建新基線。
 - 省略 `--require-complete` 可以盤點未解工作。加上後只要仍有缺口就以退出碼 2 結束，本批確實如此。結構錯誤請讀錯誤訊息。無缺口也僅可送審，沒有自動核准或發布。
 - 這是保守的全涵蓋檢查。完整覆核目前未接入，計數為零。單一標的空白包括多重作用及機制尚未知，不能為消除警示擅選一個標的。部分藥證可能不適用 ATC 或沒有公開仿單，未具備逐項依據與獨立裁決前仍保留原分母。
+
+### 第五期相同分母重播
+
+上面的完整度命令使用第六版。依 [v6 結果](architecture/audits/tw-20261214-completeness-v6.json)，910 張通過碼名及組成檢查，359 張不完整、133 張含混。611 張映射結果仍有至少一項無單一標的，含多重作用及未解證據。新批不變更 r4 與 r5 的原始列。使用 4ca33bd 可回到上期結果。
+
+日本來源在 JAPIC 的 newPINS 以編號提供。依機制資料內的 URL 取得 PDF，保留指紋相同的檔案。機制以英文成分名、別名依 TFDA 代碼命名 PDF。另以 PMID 命名 PubMed Search MCP 取得的 JSON 紀錄。使用 tw_profile_verify.py 比對。來源改版不可覆寫既有檔案。

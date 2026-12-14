@@ -34,11 +34,11 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 [Internal curation](docs/curation.md) ranks ingredient gaps by distinct permits and checks source drift and regressions.
 The [phase 3 handoff](evals/phase3/readiness.md) lists remaining gaps and explains how to verify the loaded data, review queue and packaged files.
 
+[Profile v6](docs/architecture/audits/tw-20261214-completeness-v6.json) adds Japanese and US label evidence and retains an unresolved contrast between the ethenzamide label and a preclinical study.
+
 [Taiwan candidate r5](docs/architecture/audits/tw-20261214-r5.json) refreshes ingredients, ATC and appearance records. Two incomplete downloads require retained exports and partial answers. Label candidates cover 44/22,281 listed permits, none independently reviewed.
 
 [Study follow-up](docs/architecture/audits/ddi-20261214-revisit-queue.json) adds six original studies for three pairs. All 14 open questions remain visible.
-
-[Ingredient crosswalk v5](docs/architecture/audits/tw-profile-gaps-r4-v5.json) maps 753 of 1,402 permits, up from 657. The fixed cohort excludes other listed products.
 
 [Nine public calibration examples](evals/README.md) illustrate failure modes such as missing ingredients, batch recalls and mismatched endpoints. They are excluded from the planned evaluation.
 
@@ -52,7 +52,7 @@ Interaction lookups expose `open_questions` with reasons and next steps. A linke
 
 [Taiwan pharmacology profiles](docs/agent-plugin.md#tw-profile) link exact permits to ingredient mechanisms, P0 interaction studies, local product events and versioned US references. Use the explicit `tw-profile` source with a local tw-graph/2 snapshot. Uncertain product mappings stop interpretation.
 
-[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. A [fixed cohort of 1,402](docs/architecture/audits/tw-profile-gaps-r4-v5.json) improved from 657 to 753 complete mappings with 649 unresolved permits. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
+[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. A [fixed cohort of 1,402](docs/architecture/audits/tw-profile-gaps-r4-v6.json) improved from 753 to 910 complete mappings with 492 unresolved permits. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
 
 [Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261214-r5.json) separates links from extracted records.
 

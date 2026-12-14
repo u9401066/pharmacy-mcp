@@ -136,7 +136,7 @@ Graphviz 只用於渲染。圖會合併相同顯示內容並節錄長文字，�
 
 `products` 保留 TFDA 43 成分碼、原名稱、鹽型與處方標示。代碼須完全一致，名稱僅正規化 Unicode、大小寫、空白。組合缺項、重複成分、超過四個成分或證據列截斷即停止該產品的機制對照。若原來源未列出全部成分，本庫無法獨立發現。不同商品的一致標的只提供研究方向。`tw_route_candidate` 只讀本機明載的單筆肯定候選。缺漏、多筆或不確定時為空。來源章節可在 `taiwan_candidates` 核對。台灣仿單未明示版本生效日時保留 null。
 
-`tw-profile/5` 的 `mechanisms[成分名稱].label`對應 `labels` 中的仿單識別碼、管轄區、版本和網址。以各成分的 `section` 定位原始章節。未核實前驅藥狀態時，`prodrug` 及依此比較的 `prodrug_difference` 為 null。僅當組成符合、單一相容劑型且無已知途徑衝突時，另提供 `us_references` 的適應症節錄、腎肝功能及兒童族群摘要。未知台灣途徑時仍可讀取美國資料，但不得推論台灣核准途徑。新增的機制欄位指紋取 openFDA 原陣列以 Python `json.dumps(values, ensure_ascii=False, separators=(",", ":"))` 序列化後的 UTF-8 SHA-256。舊基線使用預設分隔符。台美標示不可互換。獨立研究關聯由 `ddi` 逐成分傳回，若截斷，用該筆 query、context 和 next_cursor 改查 `ddi-evidence`。
+`tw-profile/6` 的 `mechanisms[成分名稱].label`對應 `labels` 中的仿單識別碼、管轄區、版本和網址。以各成分的 `section` 定位原始章節。未核實前驅藥狀態時，`prodrug` 及依此比較的 `prodrug_difference` 為 null。僅當組成符合、單一相容劑型且無已知途徑衝突時，另提供 `us_references` 的適應症節錄、腎肝功能及兒童族群摘要。未知台灣途徑時仍可讀取美國資料，但不得推論台灣核准途徑。新增的機制欄位指紋取 openFDA 原陣列以 Python `json.dumps(values, ensure_ascii=False, separators=(",", ":"))` 序列化後的 UTF-8 SHA-256。舊基線使用預設分隔符。台美標示不可互換。獨立研究關聯由 `ddi` 逐成分傳回，若截斷，用該筆 query、context 和 next_cursor 改查 `ddi-evidence`。
 
 | 重播字號 | 觀察與停止條件 |
 |---|---|
@@ -164,6 +164,11 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r4.db .cache/tw/pr
 見[固定分母差異](architecture/audits/tw-profile-20261213.json)、[來源案例](architecture/audits/tw-profile-cases-20261213.json)及 [r4 清冊](architecture/audits/tw-20261213-r4.json)。同批 22,281 張未註銷藥證中，18,981 張有仿單連結，仿單候選由 1 張 6 筆增加至 11 張 23 筆。候選含 15 筆適應症、4 筆交互作用與 4 筆給藥途徑。獨立覆核為零。私有 HTML、候選與快照不隨套件發行，重播缺文件時無法重現其候選。第一版 15 組成分碼與名稱對應 7 個成分。含這些碼的 276 張藥證中，237 張能對上來源所列全部成分，39 張只對上部分成分。分母限此快照與詞表。
 
 ### 定位不完整的成分
+
+[第六版 40 項重播](architecture/audits/tw-profile-cases-r4-v6.json)加入 JAPIC 日本仿單。版本保存 PDF 修訂月、版次和檔案 SHA-256，未提供完整生效日就留空。第 19 節核對身分，第 18 節取藥理。DL chlorpheniramine 使用 components 的 form_evidence，不能當作單一 d 異構物。
+
+以衛署藥製字第013977號為例，ethenzamide 的 mechanisms 內有 contrast。日本[仿單](https://pins.japic.or.jp/pdf/newPINS/00006569.pdf)描述 COX 抑制，[PMID 32147623](https://pubmed.ncbi.nlm.nih.gov/32147623/) 摘要的體外試驗未見 COX-1、COX-2 抑制，另見 5-HT2B 拮抗。物種、母藥與代謝物不同，單一標的留空，不推論人體止痛效果。這是單成分研究，不計入 DDI 配對文獻數。
+
 
 第四版藥證案例的交互作用快照取自提交 `e557e42`。重播該批舊雜湊時使用同一提交。後續研究增量會改變 ddi_snapshot。
 

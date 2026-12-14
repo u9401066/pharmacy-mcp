@@ -1,4 +1,4 @@
-"""Verify local openFDA/EMA material without retaining or emitting label text."""
+"""Verify local openFDA/EMA/JAPIC material without retaining or emitting label text."""
 
 import argparse
 import json
@@ -9,9 +9,9 @@ from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
 
 def verify(source, payload):
-    if source.jurisdiction == "EU":
+    if source.jurisdiction in {"EU", "JP"}:
         if sha256(payload).hexdigest() != source.sha256:
-            raise ValueError("EMA document changed")
+            raise ValueError(f"{source.jurisdiction} document changed")
         return "document"
     records = json.loads(payload)["results"]
     if len(records) != 1 or (records[0]["id"], records[0]["version"]) != (
@@ -36,9 +36,21 @@ def main():
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
     book, _ = load_profiles()
-    for name, source in book.mechanism_sources.items():
+    for name, source in {**book.mechanism_sources, **book.alias_sources}.items():
         ext = "json" if source.jurisdiction == "US" else "pdf"
         print(name, verify(source, (args.folder / f"{name}.{ext}").read_bytes()))
+
+    for name, contrast in book.contrasts.items():
+        record = json.loads((args.folder / f"{contrast.pmid}.json").read_bytes())
+        if (
+            str(record["pmid"]) != contrast.pmid
+            or record["doi"] != contrast.doi
+            or record["title"] != contrast.title
+            or sha256(record["abstract"].encode()).hexdigest()
+            != contrast.abstract_sha256
+        ):
+            raise ValueError("Changed contrasting study")
+        print(name, contrast.pmid, "abstract")
 
 
 if __name__ == "__main__":

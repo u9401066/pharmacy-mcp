@@ -344,7 +344,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/5"
+    assert data["schema"] == "tw-profile/6"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -457,7 +457,7 @@ async def test_phase4_does_not_transfer_foreign_form_or_guess_missing_targets(
             "N": [("1212002310", "PSEUDOEPHEDRINE HCL")],
             "O": [
                 ("2412402210", "AMLODIPINE BESYLATE"),
-                ("1212001813", "DL-METHYLEPHEDRINE HCL"),
+                ("1220000400", "CHLORMEZANONE"),
             ],
         },
     )
@@ -469,3 +469,67 @@ async def test_phase4_does_not_transfer_foreign_form_or_guess_missing_targets(
         out = await read(harness, p, interactor="warfarin")
         assert out["products"][0]["mapping"] == s
         assert not out["ddi"] and not out["products"][0]["mechanisms"]
+
+
+@pytest.mark.asyncio
+async def test_japanese_labels_retain_form_and_target_uncertainty(
+    tmp_path, monkeypatch
+):
+    from pharmacy_mcp.domain.models.tw_profile import MechanismSource
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles()
+
+    def pair(code):
+        return next(
+            (code, item.names[code])
+            for item in book.ingredients.values()
+            if code in item.names
+        )
+
+    h = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {
+            "K": [pair("2808600900"), pair("2824000300")],
+            "L": [pair("0400000813")],
+            "M": [pair("0400000811")],
+            "N": [pair("0400000813"), pair("0400000810")],
+            "O": [pair("1212001813")],
+            "P": [("1212001813", "L-METHYLEPHEDRINE HCL")],
+            "Q": [
+                pair(c)
+                for c in [
+                    "2808600900",
+                    "2824000300",
+                    "1212001813",
+                    "4800001420",
+                    "2808601400",
+                ]
+            ],
+        },
+    )
+    out = await h.query("K", sources=["tw-profile"], context={"compare_permit": "O"})
+    data = out.data["provider_results"]["tw-profile"]
+    item = data["products"][0]
+    assert not item["us_references"] and item["mapping"] == "mapped"
+    assert data["labels"]["bromovalerylurea"]["section"] == "18.1.4, 19.6"
+    assert data["labels"]["bromovalerylurea"]["effective_on"] is None
+    assert all(row["target"] == "unknown" for row in data["comparison"]["components"])
+    assert item["mechanisms"]["ethenzamide"]["contrast"]["pmid"] == "32147623"
+    assert any("32147623" in str(s.uri) for s in out.sources)
+    forms = await read(h, "L", compare_permit="M")
+    assert not forms["comparison"]["components"][0]["same_ingredient"]
+    assert forms["products"][0]["components"][0]["form_evidence"]["id"] == "00054833"
+    for permit in ["N", "P", "Q"]:
+        stopped = await read(h, permit, interactor="warfarin")
+        assert not stopped["products"][0]["mechanisms"] and not stopped["ddi"]
+    source = book.mechanism_sources["ethenzamide"].model_dump()
+    for change in [
+        {"url": source["url"] + "?v=1"},
+        {"id": "00000000"},
+        {"sha256": "f" * 64},
+        {"effective_on": "2024-10-01"},
+    ]:
+        with pytest.raises(ValueError, match="JAPIC"):
+            MechanismSource.model_validate({**source, **change})

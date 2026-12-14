@@ -1,0 +1,241 @@
+{
+  "version": "tw-profile/6",
+  "base_sha256": "050cf64a2cabec6dd87b0a3554b0229914e61bb6410cc3311a72af0983c27adb",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {
+    "ethenzamide": {
+      "ingredient": {
+        "names": {
+          "2808600900": "ETHENZAMIDE (ETHOXYBENZAMIDE)"
+        },
+        "target": null,
+        "action": "日本標示描述經 COX 抑制降低前列腺素生成，與體外觀察有差異，人體主導機制未確立。",
+        "active_entity": "ethenzamide",
+        "label": "ethenzamide",
+        "prodrug": null
+      },
+      "source": {
+        "id": "00006569",
+        "title": "エテンザミド「ヨシダ」",
+        "version": "2024-10 rev 2 sha256:56c86c1d1294e82b0ccb66ebafc3faaadbffc1f835eb9bd5603c54585a00ce64",
+        "jurisdiction": "JP",
+        "url": "https://pins.japic.or.jp/pdf/newPINS/00006569.pdf",
+        "section": "18.1, 19",
+        "sha256": "56c86c1d1294e82b0ccb66ebafc3faaadbffc1f835eb9bd5603c54585a00ce64",
+        "fields_sha256": {},
+        "effective_on": null,
+        "observed_at": "2026-12-14T01:48:39.079833+00:00",
+        "limitation": "僅採日本標示描述。母藥與代謝物、體外試驗及動物結果不可合併，不能確認人體單一標的。"
+      },
+      "contrast": {
+        "pmid": "32147623",
+        "doi": "10.1248/bpb.b19-01050",
+        "title": "Ethenzamide Exerts Analgesic Effect at the Spinal Cord via Multiple Mechanisms of Action Including the 5HT<sub>2B</sub> Receptor Blockade in the Rat Formalin Test.",
+        "abstract_sha256": "fade258391befaf1ca1b9f6c1403c781fe765694200c0a46c40c9f0210825a45",
+        "observed": "2026-12-14",
+        "status": "unresolved",
+        "study_context": "摘要。體外藥理試驗及大鼠福馬林試驗。",
+        "finding": "該試驗未觀察到 ethenzamide 抑制 COX-1 或 COX-2，細胞試驗見 5-HT2B 拮抗。不能以此排除不同代謝物的作用。",
+        "next_step": "分別核對母藥與代謝物、物種、濃度、試驗模型及人體暴露。"
+      }
+    },
+    "bromovalerylurea": {
+      "ingredient": {
+        "names": {
+          "2824000300": "BROMISOVALUM ( EQ TO BROMOVALERYLUREA) ( EQ TO BROMVALETONE)"
+        },
+        "target": null,
+        "action": "日本標示描述體內釋出溴離子、抑制神經細胞興奮性，具有鎮靜催眠作用。",
+        "active_entity": "bromovalerylurea",
+        "label": "bromovalerylurea",
+        "prodrug": null
+      },
+      "source": {
+        "id": "00057165",
+        "title": "カフコデN配合錠",
+        "version": "2026-08 rev 5 sha256:d3916f20ff92202cb9004d64489913f697cdbed22579c931a226c0388920cec7",
+        "jurisdiction": "JP",
+        "url": "https://pins.japic.or.jp/pdf/newPINS/00057165.pdf",
+        "section": "18.1.4, 19.6",
+        "sha256": "d3916f20ff92202cb9004d64489913f697cdbed22579c931a226c0388920cec7",
+        "fields_sha256": {},
+        "effective_on": null,
+        "observed_at": "2026-12-14T01:48:46.260006+00:00",
+        "limitation": "只採 bromovalerylurea 段落，不能由日本複方推定台灣產品含其他成分或具有相同適應症。"
+      }
+    },
+    "dl-methylephedrine": {
+      "ingredient": {
+        "names": {
+          "1212001813": "DL-METHYLEPHEDRINE HCL"
+        },
+        "target": null,
+        "action": "刺激 α 與 β 腎上腺素受體，部分作用經交感神經末梢釋放正腎上腺素。",
+        "active_entity": "dl-methylephedrine",
+        "label": "dl-methylephedrine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "00069067",
+        "title": "dl-メチルエフェドリン塩酸塩散10%「メタル」",
+        "version": "2023-07 rev 1 sha256:6ca6c387b0d5a0caee6060cdffa9e6717b93503fa88aae9b4d3743052a970384",
+        "jurisdiction": "JP",
+        "url": "https://pins.japic.or.jp/pdf/newPINS/00069067.pdf",
+        "section": "18.1, 19",
+        "sha256": "6ca6c387b0d5a0caee6060cdffa9e6717b93503fa88aae9b4d3743052a970384",
+        "fields_sha256": {},
+        "effective_on": null,
+        "observed_at": "2026-12-14T01:48:41.707898+00:00",
+        "limitation": "限 dl 鹽酸鹽，未外推至單一旋光異構物、游離鹼或動物實驗療效。"
+      }
+    },
+    "salicylamide": {
+      "ingredient": {
+        "names": {
+          "2808601400": "SALICYLAMIDE"
+        },
+        "target": null,
+        "action": "標示描述作用於體溫調節中樞，促進散熱，另有周邊止痛作用。",
+        "active_entity": "salicylamide",
+        "label": "salicylamide",
+        "prodrug": null
+      },
+      "source": {
+        "id": "00057615",
+        "title": "幼児用PL配合顆粒",
+        "version": "2026-08 rev 4 sha256:31abf1a2fa942c59d31abd41ce5f2c60bc3b0256e52e7ee91292a54899cb0fec",
+        "jurisdiction": "JP",
+        "url": "https://pins.japic.or.jp/pdf/newPINS/00057615.pdf",
+        "section": "18.1, 19.1",
+        "sha256": "31abf1a2fa942c59d31abd41ce5f2c60bc3b0256e52e7ee91292a54899cb0fec",
+        "fields_sha256": {},
+        "effective_on": null,
+        "observed_at": "2026-12-14T01:48:43.995953+00:00",
+        "limitation": "標示合述 salicylamide 與 acetaminophen 的作用，無法分離各自的臨床效果，不外推兒童用法。"
+      }
+    },
+    "prosultiamine": {
+      "ingredient": {
+        "names": {
+          "8810101500": "PROSULTIAMINE (THIAMINE PROPYL DISULFIDE)"
+        },
+        "target": null,
+        "action": "標示描述細胞攝取後產生輔羧酶並參與代謝。",
+        "active_entity": "prosultiamine",
+        "label": "prosultiamine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "00048904",
+        "title": "アリナミン注射液10mg",
+        "version": "2025-09 rev 2 sha256:5ffbc261c8993235bfbe5f7a2370f6b710b9946a6f8301697ae86e6c094febd0",
+        "jurisdiction": "JP",
+        "url": "https://pins.japic.or.jp/pdf/newPINS/00048904.pdf",
+        "section": "18.1, 19",
+        "sha256": "5ffbc261c8993235bfbe5f7a2370f6b710b9946a6f8301697ae86e6c094febd0",
+        "fields_sha256": {},
+        "effective_on": null,
+        "observed_at": "2026-12-14T01:49:53.451017+00:00",
+        "limitation": "限成分與輔酶描述，未推論台灣產品的劑型、生體可用率或靜脈途徑。"
+      }
+    },
+    "thiamine disulfide": {
+      "ingredient": {
+        "names": {
+          "8810100800": "THIAMINE DISULFIDE"
+        },
+        "target": null,
+        "action": "還原為 thiamine 後，在 ATP 存在下轉為 thiamine diphosphate，參與丙酮酸及 α-酮戊二酸脫羧。",
+        "active_entity": "thiamine diphosphate",
+        "label": "thiamine disulfide",
+        "prodrug": null
+      },
+      "source": {
+        "id": "00068438",
+        "title": "チアミンジスルフィド錠10mg「ツルハラ」",
+        "version": "2022-08 rev 1 sha256:30470db588e9db7af5b2c279d8dc64c2ac44fbe0b23a7496dd543663b0f38a26",
+        "jurisdiction": "JP",
+        "url": "https://pins.japic.or.jp/pdf/newPINS/00068438.pdf",
+        "section": "18.1, 19",
+        "sha256": "30470db588e9db7af5b2c279d8dc64c2ac44fbe0b23a7496dd543663b0f38a26",
+        "fields_sha256": {},
+        "effective_on": null,
+        "observed_at": "2026-12-14T01:50:01.359884+00:00",
+        "limitation": "僅採轉化與代謝機制，不與其他 B1 鹽或衍生物合併。"
+      }
+    },
+    "d-chlorpheniramine": {
+      "ingredient": {
+        "names": {
+          "0400000811": "D-CHLORPHENIRAMINE MALEATE"
+        },
+        "target": "histamine H1 receptor",
+        "action": "antagonism",
+        "active_entity": "d-chlorpheniramine",
+        "label": "d-chlorpheniramine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "00003358",
+        "title": "ポララミン注5mg",
+        "version": "2023-07 rev 1 sha256:1728a3ba7304a7ac1132a5349f0a975687d67188619903b28d2c370401713241",
+        "jurisdiction": "JP",
+        "url": "https://pins.japic.or.jp/pdf/newPINS/00003358.pdf",
+        "section": "18.1, 19",
+        "sha256": "1728a3ba7304a7ac1132a5349f0a975687d67188619903b28d2c370401713241",
+        "fields_sha256": {},
+        "effective_on": null,
+        "observed_at": "2026-12-14T01:50:14.114601+00:00",
+        "limitation": "只用 d 型的 H1 阻斷資料。原標示為注射劑，不能外推台灣產品途徑或等量。"
+      }
+    },
+    "guaifenesin": {
+      "ingredient": {
+        "names": {
+          "4800001420": "GUAIACOL GLYCERYL ETHER (EQ TO GUAIFENESIN)"
+        },
+        "target": null,
+        "action": "可能藉增加氣管及支氣管分泌物體積、降低黏度促進排痰，精確機制未知。",
+        "active_entity": "guaifenesin",
+        "label": "guaifenesin",
+        "prodrug": null
+      },
+      "source": {
+        "id": "5b21dbc4-23fe-1d3b-e053-2a91aa0adfef",
+        "title": "OBREDON Oral Solution",
+        "version": "3",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:5b21dbc4-23fe-1d3b-e053-2a91aa0adfef",
+        "effective_on": "2016-11-30",
+        "section": "11.2, 12.1",
+        "sha256": "a57c9d1d6ed2c3b96b8fe7d17163e03ac259e5ec57a014451069d2cc57150d8b",
+        "fields_sha256": {
+          "description": "035be429df81d5f87c8b8109bcbcfc467d6b991649fbf87442f3c92420c785ba",
+          "mechanism_of_action": "2fc71fe1056ca9519094634c74ab5b77fa0841d35f031e6a48f2db3fc1c1d6d5"
+        },
+        "observed_at": "2026-12-14T01:47:28.339653+00:00",
+        "limitation": "只採 guaifenesin 段落。TFDA 明列等同名稱，未從其他相似拼法推定同成分，亦未移植 hydrocodone 作用。"
+      }
+    }
+  },
+  "additional_names": {
+    "chlorpheniramine": {
+      "0400000813": "DL-CHLORPHENIRAMINE MALEATE"
+    }
+  },
+  "alias_sources": {
+    "0400000813": {
+      "id": "00054833",
+      "title": "アレルギン散1%",
+      "version": "2022-08 rev 1 sha256:b55b67a4a0a1dbd54d9dcce77c75df1d02556c3a3f6d204ae5cc8ab45cba724e",
+      "jurisdiction": "JP",
+      "url": "https://pins.japic.or.jp/pdf/newPINS/00054833.pdf",
+      "section": "18.1, 19",
+      "sha256": "b55b67a4a0a1dbd54d9dcce77c75df1d02556c3a3f6d204ae5cc8ab45cba724e",
+      "fields_sha256": {},
+      "effective_on": null,
+      "observed_at": "2026-12-14T01:50:07.613472+00:00",
+      "limitation": "以第 19 節 3RS 核對 DL 消旋型，勿合併 d 型。僅支持身分及 H1 拮抗。"
+    }
+  }
+}

@@ -9,6 +9,13 @@ from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
 
 CASES = [
+    ("衛署藥製字第012545號", "mapped", None, None),
+    ("衛署藥製字第013977號", "mapped", None, None),
+    ("衛署藥製字第015564號", "mapped", None, None),
+    ("衛署藥製字第016348號", "mapped", None, None),
+    ("衛署藥製字第017979號", "mapped", None, None),
+    ("衛署藥製字第029253號", "mapped", None, None),
+    ("衛署藥製字第039851號", "mapped", None, None),
     ("衛署藥製字第003241號", "mapped", None, None),
     ("衛署藥製字第014437號", "mapped", None, None),
     ("衛署藥製字第014755號", "mapped", None, None),
@@ -68,6 +75,16 @@ async def replay():
             "request": query,
             "mapping": expected,
             "ingredients": sorted(product["mechanisms"]),
+            "mechanism_contrasts": [
+                m["contrast"]["pmid"]
+                for m in product["mechanisms"].values()
+                if m.get("contrast")
+            ],
+            "form_evidence": [
+                c["form_evidence"]["id"]
+                for c in product["components"]
+                if c.get("form_evidence")
+            ],
             "source_rows": [r["row"] for r in product["components"]],
             "label_ids": [v["id"] for v in data["labels"].values()],
             "document_hashes": sorted(
