@@ -1,0 +1,184 @@
+{
+  "observed": "2026-12-14",
+  "jurisdiction": "TW",
+  "effective_on": null,
+  "status": "discovery_only",
+  "plan": {
+    "report": "tw-profile-gaps-r4-v7.json",
+    "sha256": "7727d253cef0c3c5c3dd2c8e8b63bd7dffb0eb7a721d466bc246afa711f7b33f",
+    "permits": 488,
+    "query_count": 4623
+  },
+  "hospital": [
+    {
+      "url": "https://www.cgmh.org.tw/tw/Services/DrugSearch?keyword=guaifenesin",
+      "observed": "2026-12-14",
+      "html_sha256": "927e7fb19996376c69f2c7f2e52c07961cbfee1e8c19dafbfa45c02aacf43bc6",
+      "scope": "CGMH",
+      "status": "review",
+      "rows": [
+        {
+          "ordinal": 1,
+          "local_code": "PQA041S",
+          "change_date": "2020-10-08",
+          "product_sha256": "9b7943d98cf6fa97226bb186185ff951db33a400c5b8d44100fbc402b302ba0a",
+          "status": "candidate_only"
+        }
+      ]
+    },
+    {
+      "url": "https://www.cgmh.org.tw/tw/Services/DrugSearch?keyword=ethenzamide",
+      "observed": "2026-12-14",
+      "html_sha256": "8f2475f0110d4ff00c1823de6e3e786698de76760a051adc55b326b9d8ce819b",
+      "scope": "CGMH",
+      "status": "no_result_on_page",
+      "rows": []
+    },
+    {
+      "url": "https://www.cgmh.org.tw/tw/Services/DrugSearch?keyword=chlormezanone",
+      "observed": "2026-12-14",
+      "html_sha256": "981875ec2e85aed4c867062692dea8c0a7780e4462154f1b969093bb0dac9be5",
+      "scope": "CGMH",
+      "status": "no_result_on_page",
+      "rows": []
+    },
+    {
+      "url": "https://www.cgmh.org.tw/tw/Services/DrugSearch?keyword=apronalide",
+      "observed": "2026-12-14",
+      "html_sha256": "5587e4c951a4fa8d7fbdcc937d9be4ed582afd5914d05d75a40c80692610ab86",
+      "scope": "CGMH",
+      "status": "no_result_on_page",
+      "rows": []
+    },
+    {
+      "url": "https://www.cgmh.org.tw/tw/Services/DrugSearch?keyword=mephenoxalone",
+      "observed": "2026-12-14",
+      "html_sha256": "ecd5ce7774311529b8b8caefcdd50eaedbe384f98c7c843b446287813d4f8e5d",
+      "scope": "CGMH",
+      "status": "review",
+      "rows": [
+        {
+          "ordinal": 1,
+          "local_code": "PRA040M",
+          "change_date": "2022-07-14",
+          "product_sha256": "a32c67ef83557ce51cf3df88a5409dd807f79001788097d7f92342daae796dd2",
+          "status": "stop_multiple_products"
+        },
+        {
+          "ordinal": 2,
+          "local_code": "PRA040M",
+          "change_date": "2023-03-21",
+          "product_sha256": "e618845551e102b4ff56ebab41ca20ad5dd25b8a6b814529d011b223fb587b80",
+          "status": "stop_multiple_products"
+        }
+      ]
+    },
+    {
+      "url": "https://www.cgmh.org.tw/tw/Services/DrugSearch?keyword=phenyltoloxamine",
+      "observed": "2026-12-14",
+      "html_sha256": "cdc6f378db6d25026b4ff4da933ee9753cc1c6cb5f3aeca389e0b8dafc1352c3",
+      "scope": "CGMH",
+      "status": "no_result_on_page",
+      "rows": []
+    },
+    {
+      "url": "https://www.cgmh.org.tw/tw/Services/DrugSearch?keyword=noscapine",
+      "observed": "2026-12-14",
+      "html_sha256": "22583f2d113591d02b3c143ed0b9ddac34fad73baabcc29f226f65b2294bc4a1",
+      "scope": "CGMH",
+      "status": "no_result_on_page",
+      "rows": []
+    }
+  ],
+  "site_catalog_imported": false,
+  "change_index": {
+    "url": "https://www.cgmh.org.tw/tw/News/DrugChangeList",
+    "sha256": "1a41421d87fe449c6307dc5ab15cac7c3ba9866a381917b463cc00cb32723b06"
+  },
+  "unavailable": [
+    {
+      "url": "https://webapp.cgmh.org.tw/data/medic_data/D2611001.pdf",
+      "http": 503
+    },
+    {
+      "url": "https://webapp.cgmh.org.tw/stor/picture/PQA041S20201008172726.PDF",
+      "http": 503
+    }
+  ],
+  "manufacturer": {
+    "url": "https://www.centerlab.com.tw/business/product_detail/7?product_id=17",
+    "sha256": "1e97e98f490af9c15ef34b0e21f7153caaeb490b6a19a5173f884f18f33e60a4",
+    "issuer": "晟德大藥廠",
+    "nhi_code": "A036094157",
+    "permit": "衛署藥製字第036094號"
+  },
+  "nhi": {
+    "csv_sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+    "history_rows": 4,
+    "licId": "01036094",
+    "scope": "identity_only"
+  },
+  "tfda_snapshot": "db577d6e6e68d0d45732796a6a0c5de1ac885f4292ad2c096e185c629a12d443",
+  "tfda": [
+    {
+      "permit": "衛署藥製字第036094號",
+      "tfda37": 20997,
+      "tfda43": 82577,
+      "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036094號",
+      "sha256": "c7a487a201b7189d0440df3aea7961fe78f629970516934d065a9ffb35a985ba"
+    },
+    {
+      "permit": "衛署藥製字第017112號",
+      "tfda37": 24707,
+      "tfda43": 104613,
+      "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第017112號",
+      "sha256": "7fd988cf60d7134c15d454972fef53e179cb86ca5c6beeb823eff7bc6f38ed92"
+    },
+    {
+      "permit": "衛署藥製字第047374號",
+      "tfda37": 22788,
+      "tfda43": 60049,
+      "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047374號",
+      "sha256": "e85ce799e8e960f6dd0ed0c310669506a861a0d52091972c3ddbc720e9c228f5"
+    },
+    {
+      "permit": "衛署藥製字第042919號",
+      "tfda37": 21660,
+      "tfda43": 91229,
+      "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第042919號",
+      "sha256": "0b83bc75961378f2636f394c8795e0f578ad1ad0543a13b47631359b6746f159"
+    },
+    {
+      "permit": "衛署藥製字第047399號",
+      "tfda37": 3371,
+      "tfda43": 60056,
+      "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047399號",
+      "sha256": "08bb5e3acf403877ca69777ee08ebf36577d0a23a13b4927748fd0cf91970143"
+    }
+  ],
+  "decisions": [
+    {
+      "local_code": "PQA041S",
+      "status": "candidate_only",
+      "candidate": "036094",
+      "exclude": "048603",
+      "reason": "院網未明列藥證。600 mg 緩釋錠不符 20 mg/mL 糖漿。",
+      "next_step": "取得對應日期的院內碼表與仿單。"
+    },
+    {
+      "local_code": "PRA040M",
+      "status": "stop_multiple_products",
+      "candidates": [
+        "047374",
+        "042919"
+      ],
+      "exclude": "047399",
+      "reason": "同碼兩商品均 200 mg。排除 500 mg。三份仿單第 10.1 節均缺資料。",
+      "next_step": "核對院區、生效期間與官方異動公告。另尋成分作用原始證據。"
+    },
+    {
+      "status": "no_result_on_page",
+      "next_step": "改按商品名、原廠名及完整藥證查找。保留無命中紀錄，不推論停售。"
+    }
+  ]
+}

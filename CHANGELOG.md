@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Source discovery](docs/source-discovery.md) generates queries from unresolved permits and checks saved hospital results and authorized spreadsheet exports offline. Reused hospital codes stop matching.
 - [Profile v7](docs/architecture/audits/tw-profile-gaps-r4-v7.json) maps 914 of 1,402 permits, up from 910. It requires both TFDA code and spelling for two guaifenesin aliases. Neither alias establishes product interchangeability.
 - Added eight Japanese inserts and one US ingredient reference, including separate evidence for the DL form of chlorpheniramine. Profile v6 retains target uncertainty for ethenzamide.
 - Added a local completeness gate with a per-permit worklist, evidence and index checks, and safeguards against packaging private files.

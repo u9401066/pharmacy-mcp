@@ -23,6 +23,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
+[多來源檢索](docs/source-discovery.md)由未解藥證產生搜尋式，離線比對長庚藥品頁及授權表格。同一院內碼有多筆商品時保留所有候選。
+
 第七版在固定 1,402 張中由 910 增至 [914 張](docs/architecture/audits/tw-profile-gaps-r4-v7.json)。Guaifenesin 兩種別名以 TFDA 43 碼名及 PubChem CID 3516 核對，未推定劑型等效。
 
 [第三期內部維運](docs/curation.md)可依完整藥證排定收錄順序，並攔下來源變更與映射退步。

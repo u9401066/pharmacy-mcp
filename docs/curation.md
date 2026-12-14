@@ -4,6 +4,8 @@
 
 ## 如何決定下一批
 
+用[院網、廠商與試算表](source-discovery.md)找線索。先以固定群組定位缺碼，再核對官方欄位和版本。
+
 ```bash
 uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-expanded-r4-v3.json .cache/priorities.json
 ```
