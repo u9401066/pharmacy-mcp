@@ -76,7 +76,7 @@ def test_phase3_before_and_after_are_pinned():
 
 
 def test_current_binding_rejects_stale_profiles_or_hidden_open_questions():
-    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v73.json")
+    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v74.json")
     queue, _ = OPS["read"](AUDITS / "ddi-20261214-xanthine-queue.json")
     bound = OPS["bind_current"](report, queue)
     assert bound["status"] == "bound_unreviewed"
@@ -244,7 +244,7 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     path = tmp_path / history.HISTORY
     path.write_bytes(history.history_bytes(AUDITS))
     latest = history.REPORTS[-1]
-    assert latest == "tw-profile-gaps-r4-v73.json"
+    assert latest == "tw-profile-gaps-r4-v74.json"
     restored, _ = OPS["read"](tmp_path / latest)
     by_permit = {row["permit"]: row for row in restored["gaps"]}
     assert "衛署藥製字第001343號" not in by_permit
@@ -258,7 +258,10 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     assert "excipient_letter" in by_permit["衛署藥製字第055050號"]["stop_reasons"]
     assert "single_flavor_only" in by_permit["衛署藥製字第039977號"]["stop_reasons"]
     assert "unclear_strength" in by_permit["衛署藥製字第052574號"]["stop_reasons"]
-    assert restored["mapping"] == {"mapped": 1227, "ambiguous": 89, "incomplete": 86}
+    assert restored["mapping"] == {"mapped": 1228, "ambiguous": 89, "incomplete": 85}
+    assert restored["delta"]["resolved"] == ["內衛藥製字第003159號"]
+    assert "內衛藥製字第003159號" not in by_permit
+    assert "衛署藥製字第040707號" in by_permit
     assert "衛署藥製字第017425號" not in by_permit
     assert "active_boundary" in by_permit["內衛藥製字第009495號"]["stop_reasons"]
     assert "extract_specification" in by_permit["衛署藥製字第011879號"]["stop_reasons"]
@@ -880,3 +883,49 @@ def test_nhi_names_are_leads_even_with_a_previous_license_url():
     assert out["Q"][2]["link_id"] is None
     with pytest.raises(ValueError, match="Missing TFDA"):
         leads(prior, titles[:-1], records)
+
+
+def test_paper_upload_identity_and_date_are_independent_of_link_position(tmp_path):
+    from tw_history_inventory import inspect_link
+    from tw_insert_history import paper_pair
+
+    permit = "內衛藥製字第003159號"
+    uuid = "45a735c0-fada-4e2b-bd86-aed79efe659d"
+    route = "/fileshow/" + uuid
+    stamp = "2026-10-21 13:12:34"
+    body = f'''<input id="txtPdrNo" value="{permit}">
+    <div data_popup="popup-new2">紙本仿單樣式(自行上傳)
+    <tr><td data-label="檔案名稱"><a href="{route}">仿單.pdf</a></td>
+    <td data-label="上傳日期">{stamp}</td></tr>
+    <a data-popup_close="popup-new2">✖</a></div>'''
+    data = body.encode()
+    (ref,) = paper_pair(permit, data, data)
+    assert ref["uploaded"] == stamp
+    assert ref["url"] == "https://mcp.fda.gov.tw" + route
+    # A positional cache may belong to another upload when the list changes.
+    for tag in ("first", "again"):
+        (tmp_path / f"{tag}-003159-p0.pdf").write_bytes(b"%PDF-1.7\n%%EOF")
+    assert not inspect_link(permit, ref, tmp_path, 0, {})["observations"]
+    legacy = body.replace(uuid, "trans0506" + uuid).replace(stamp, "").encode()
+    (old,) = paper_pair(permit, legacy, legacy)
+    assert old["uploaded"] is None
+    for changed in (
+        body.replace(permit, "衛署藥製字第040707號"),
+        body.replace(stamp, ""),
+        body.replace(route, "https://invalid.example/a"),
+        body.replace(route, route + "?a"),
+        body.replace("仿單.pdf", "仿單.docx"),
+        body + body,
+    ):
+        with pytest.raises(ValueError):
+            paper_pair(permit, data, changed.encode())
+        if stamp in changed:
+            with pytest.raises(ValueError):
+                paper_pair(permit, changed.encode(), changed.encode())
+
+
+def test_paper_comparison_rejects_unpinned_history():
+    from tw_history_inventory import compare_uploads
+
+    with pytest.raises(ValueError, match="frozen"):
+        compare_uploads({"scope": "paper_uploads_only"}, b"{}")

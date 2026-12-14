@@ -19,6 +19,7 @@ from pharmacy_mcp.domain.models.tw_columns import (
     MaleateNames,
     PermitImprint,
     PrintedSpelling,
+    RegisteredSalt,
 )
 from pharmacy_mcp.domain.models.tw_composition import (
     GRANULES,
@@ -613,6 +614,7 @@ class MechanismBatch(Strict):
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
+    registered_salt: RegisteredSalt | None = None
     glucose: GlucoseEvidence | None = None
     am404: AM404Evidence | None = None
     caffeine_pet: CaffeinePET | None = None
@@ -682,6 +684,7 @@ class MechanismBatch(Strict):
         "tw-profile/71",
         "tw-profile/72",
         "tw-profile/73",
+        "tw-profile/74",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -770,6 +773,7 @@ class Profiles(Strict):
         "tw-profile/71",
         "tw-profile/72",
         "tw-profile/73",
+        "tw-profile/74",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -785,6 +789,7 @@ class Profiles(Strict):
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
+    registered_salt: RegisteredSalt | None = None
     glucose: GlucoseEvidence | None = None
     am404: AM404Evidence | None = None
     caffeine_pet: CaffeinePET | None = None
@@ -937,6 +942,7 @@ class Profiles(Strict):
                 ("tw-profile/70", "tw-profile/71"),
                 ("tw-profile/71", "tw-profile/72"),
                 ("tw-profile/72", "tw-profile/73"),
+                ("tw-profile/73", "tw-profile/74"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1099,6 +1105,20 @@ class Profiles(Strict):
             result.citrate = deepcopy(batch.citrate)
         elif batch.citrate:
             raise ValueError("Unexpected citrate evidence")
+        if batch.version == "tw-profile/74":
+            if (
+                batch.entries
+                or self.registered_salt
+                or not batch.registered_salt
+                or self.ingredients["pyridoxine"].names
+                != {"8810600300": "PYRIDOXINE HCL"}
+                or rows_digest([batch.registered_salt.model_dump(mode="json")])
+                != "b108e6208fede8d8f53b1ac7b906a94238077d63d63353e251ddf8ac42d03174"
+            ):
+                raise ValueError("Changed registered salt evidence")
+            result.registered_salt = deepcopy(batch.registered_salt)
+        elif batch.registered_salt:
+            raise ValueError("Unexpected registered salt evidence")
         if batch.version == "tw-profile/73":
             if (
                 batch.entries
@@ -1345,6 +1365,7 @@ class Profiles(Strict):
             and not batch.compositions
             and not batch.botanicals
             and not batch.capsule_variants
+            and not batch.registered_salt
             and not batch.glucose
             and not batch.am404
             and not batch.maleate
@@ -2391,6 +2412,21 @@ class Profiles(Strict):
                 result.pop("formulation_stop")
                 result["mapping"] = reason = "mapped"
                 variant = True
+        if (b6_panel := self.registered_salt) and record["permit"] == b6_panel.permit:
+            if not b6_panel.matches(record, result):
+                if result["mapping"] == "mapped":
+                    result["mapping"] = "ambiguous"
+                    result["formulation_stop"] = "b6_panel_mismatch"
+                return result
+            result["registered_salt"] = b6_panel.model_dump(mode="json")
+            result["prior_page_stop"] = result.pop("page_stop")
+            result.pop("formulation_stop")
+            for row in components:
+                if row["raw"]["成分代碼"] == b6_panel.code:
+                    row.update(ingredient="pyridoxine", mapping_status="matched")
+            known = sorted({row["ingredient"] for row in components})
+            result["mapping"] = reason = "mapped"
+            variant = True
         if imprint := self.imprints.get(record["permit"]):
             if not imprint.matches(record, result):
                 if result["mapping"] == "mapped":

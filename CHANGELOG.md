@@ -8,6 +8,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Replay paper inserts](docs/curation.md#paper-uploads) and compare exact PDF contents with the same permit’s history. Retain undated uploads and distinguish them from approvals.
+- [Which form of vitamin B6 is in this capsule?](docs/curation.md#registered-salt) The detailed prescription for permit 003159 specifies a salt. The box alone does not. Inspect the registry names and original spelling before answering.
 - Reduced the size of the two source archives while retaining every original report and hash.
 - [Check NHI name collisions](docs/source-discovery.md#nhi-title-leads). Compare payment periods and previous permit identifiers before interpreting a name match. The worklist cannot approve a mapping.
 - [Does metformin always reduce endogenous glucose production?](docs/curation.md#glucose-kinetics) Seven studies distinguish glucose production, clearance and intestinal imaging. Compare their results across 131 mapped permits.

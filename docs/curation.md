@@ -42,7 +42,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第七十三版](architecture/audits/tw-profile-gaps-r4-v73.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第七十四版](architecture/audits/tw-profile-gaps-r4-v74.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -58,10 +58,10 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v73.json .cache/v73-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v72.json --bind-current docs/architecture/audits/ddi-20261214-xanthine-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v74.json .cache/v74-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v73.json --bind-current docs/architecture/audits/ddi-20261214-xanthine-queue.json
 ```
 
-輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/73`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
+輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/74`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
 
 `bound_unreviewed` 只表示報告與載入版本及待辦一致。要查出原始列是否抄錯，仍需用相同來源重新建表。當來源內容變動、臨床意義不明或資料權利不清時，保留候選並停止升級。
 
@@ -506,7 +506,7 @@ cmp .cache/cases29.json docs/architecture/audits/tw-profile-cases-r11-v29.json
 
 - 以 `{"query":"衛署藥製字第015919號","sources":["tw-profile"],"context":{"compare_permit":"衛署藥製字第057943號"}}` 查詢。兩者登記 GUAIACOL POTASSIUM SULPHONATE。第 1.1 節分別寫 Potassium Guaiacol Sulfonate 與 Potassium Guaiacolsulfonate，單位為每毫升 3.0 mg、每膠囊 70 mg。PubChem CID 102601439 只佐證 sulfonate 與 sulphonate 拼寫，實際登記名稱由兩次台灣資料核對。015919 的兩筆 TFDA 37 僅製造商名稱、廠址與國別有別，兩版分別鎖定完整索引列，缺列即停。
 - 038769 每毫升 dextromethorphan HBr 0.75 mg，另有 Glyceryl Guaiacyl Ether 4 mg。保留 CID 5464025 與 3516 的異名依據。010479 每粒 ascorbic acid 16.6 mg（CID 54670067）。033286 的 caffeine hydrate 每毫升 1.5 mg（CID 64119），不換算無水咖啡因。
-- 查詢衛署藥製字第039056號，讀取 `page_stop.difference` 中 chlorpheniramine maleate 的登記與仿單數值。每錠 0.84 和 0.83 mg 有差異，不能推定四捨五入。057190 每克、每包基準不同，058175 成分文字 HC1 未釐清，003159 的 Vitmin B6 (HCL) 尚缺明確身分，均不發出成分交互作用查詢。
+- 查詢衛署藥製字第039056號，讀取 `page_stop.difference` 中 chlorpheniramine maleate 的登記與仿單數值。每錠 0.84 和 0.83 mg 有差異，不能推定四捨五入。057190 每克、每包基準不同，058175 成分文字 HC1 未釐清，003159 的 Vitmin B6 (HCL) 在本版尚缺明確身分（[後續鹽型核對](#registered-salt)），均不發出成分交互作用查詢。
 
 依來源表保存 `name-<CID>.json`、`name-first-<完整證號>.html` 與 `name-latest-<完整證號>.html`。PDF 改用 `.pdf`，兩版原始 TFDA 37 沿用前批檔名。重建時遇原件變更須新增觀測。
 
@@ -1278,19 +1278,19 @@ uv run python scripts/tw_history_inventory.py .cache/tw/r4.db .cache/tw/r11.db .
 
 ### Target followup
 
-執行下方 tw_completeness.py 後，在本機 worklist.json 讀取 `target_followup`。從所有已映射產品的 mechanisms 和 materials 建立清單，再逐證比對既有按 TFDA 原始碼計算的 unknown_targets。集合不同、重複或證據不一致即停止。固定群組 1,402 張中，175 張產品尚待解析，299 張已映射且各項有單一標的，928 張已映射但至少一項沒有單一標的。三組分開計算。
+執行下方 tw_completeness.py 後，在本機 worklist.json 讀取 `target_followup`。從所有已映射產品的 mechanisms 和 materials 建立清單，再逐證比對既有按 TFDA 原始碼計算的 unknown_targets。集合不同、重複或證據不一致即停止。固定群組 1,402 張中，174 張產品尚待解析，299 張已映射且各項有單一標的，929 張已映射但至少一項沒有單一標的。三組分開計算。
 
-v73 的 928 張有 320 張僅一個待查項目，608 張有多項。清單按成分或原料、名稱、證據範圍和原料代碼分為 48 組成分、45 組原料或投入物。每組 permits 是涉及的藥證，only_gap_permits 是其中僅有該項待查的藥證。不同組可能重疊。萃取投入物不是另一個已確定的有效成分。這些數字反映核對範圍，不保證能找到唯一標的。
+v74 的 929 張有 320 張僅一個待查項目，609 張有多項。清單按成分或原料、名稱、證據範圍和原料代碼分為 48 組成分、45 組原料或投入物。每組 permits 是涉及的藥證，only_gap_permits 是其中僅有該項待查的藥證。不同組可能重疊。萃取投入物不是另一個已確定的有效成分。這些數字反映核對範圍，不保證能找到唯一標的。
 
 | 成分 | 涉及藥證 | 僅該項待查 | 回查重點 |
 |---|---:|---:|---|
 | acetaminophen | 774 | 190 | 保留止痛機制尚未確立的限制 |
-| caffeine | 474 | 1 | [兩份受體研究](#receptor-studies)依暴露和研究條件分列 |
+| caffeine | 475 | 1 | [兩份受體研究](#receptor-studies)依暴露和研究條件分列 |
 | dl-methylephedrine | 236 | 0 | 區分直接作用與間接作用 |
 | ethenzamide | 150 | 0 | 保留 [PMID 32147623](https://pubmed.ncbi.nlm.nih.gov/32147623/) 的動物研究與標示差異 |
 | metformin | 131 | 129 | [人體葡萄糖代謝研究](#glucose-kinetics)保留生成率的方向差異 |
 
-例如前兩組取聯集為 797 張。調查時依 snapshot、profile_sha256 與 cohort_sha256 回查相同版本，以 permits 中的藥證查 tw-profile。label 是機制來源鍵，section 是章節，study_pmids 僅列該項的 receptor_studies、metabolite_evidence、glucose_evidence 或 experimental_evidence 所載研究。contrast 另列衝突及 PMID。空陣列不表示沒有文獻。只在工作清單內保留逐證明細。
+例如前兩組取聯集為 798 張。調查時依 snapshot、profile_sha256 與 cohort_sha256 回查相同版本，以 permits 中的藥證查 tw-profile。label 是機制來源鍵，section 是章節，study_pmids 僅列該項的 receptor_studies、metabolite_evidence、glucose_evidence 或 experimental_evidence 所載研究。contrast 另列衝突及 PMID。空陣列不表示沒有文獻。只在工作清單內保留逐證明細。
 
 ```python
 import json
@@ -1334,13 +1334,45 @@ for group in queue["groups"][:5]:
 
 [第 73 版研究資料](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_profile_mechanisms_20261214ap.json)保存三條 PubMed Search MCP 檢索式。依 searches 順序用 unified_search 查 PubMed，各限 12 筆，保留 glucose-search-0.json 至 glucose-search-2.json。用 fetch_article_details 依 studies 順序取得 glucose-details.json，置於 PHARMACY_VERIFY_LABEL_DIR 重播。核對原始命中、識別碼、題名與摘要指紋。當期 [495 例](architecture/audits/tw-profile-cases-r11-v73.json)保留原 494 例，增加 034096。五例含 Metformin。固定群組裏 131 張已映射藥證新增七篇成分研究，並無新增藥證映射。沿用[第 72 版上游](architecture/audits/tw-20261214-selection-v72.json)及 r11、健保 r2。[固定群組](architecture/audits/tw-profile-gaps-r4-v73.json)為 1,227/1,402，缺漏 86、含混 89，零退步。[完整度](architecture/audits/tw-20261214-completeness-r11-v73.json)仍有 928 張缺單一標的、8 個研究終點、6 組差異及 7 組未連 PMID。舊版交互作用待辦 queue、inr-queue 和差異 inr 由 Git 保存，原始碼發布包保留現行待辦與重播所需基線。
 
+### Paper uploads
+
+以原第 66 版未解的 182 張為獨立探索群組。先核對 r4 與 r11 的 39 連結和 43 全列。使用以下命令時，擷取資料夾須使用新路徑。省略 --fetch 即可離線重播。
+
+```bash
+uv run --locked python scripts/tw_history_inventory.py .cache/tw/r4.db .cache/tw/r11.db .cache/paper .cache/paper.json --uploads --fetch --compare-history docs/architecture/audits/tw-history-inventory-r11-v66.json
+```
+
+同一來源頁的歷史仿單與廠商上傳紙本分開儲存。紙本須兩次來源頁的完整證號、相對路徑、檔名與上傳日期一致。只接受 TFDA 紙本區段和指定 /fileshow/ 路徑。上傳時間空白保留 null。檔名使用 first 或 again、證號數字段、p 與檔案識別碼，防止多份檔案重排後拿到其他版本。同組證號數字段衝突時停止。穩定 PDF 只表示兩次內容一致，不能視為核准或獨立實證。上傳紀錄另存於 Git，sdist 保留重建程式。
+
+指定 --compare-history 時，先驗證 Git [歷史清單](architecture/audits/tw-history-inventory-r11-v66.json)指紋，再將相同藥證、同一 PDF 的歷史索引（從 0 起算）記在 same_bytes_as_history。空陣列僅表示未匹配歷史 PDF。缺檔、重取不一致不會寫入比對結論。此次[紙本檔案清單](architecture/audits/tw-paper-inventory-r11-v66.json)在 55 張電子仿單中找到 33 張列有紙本，共 52 個連結。44 個與同證歷史 PDF 位元相同，另 8 個保留上傳時間，逐一核對如下。
+
+| 藥證數字段 | 紙本確認範圍 | 查詢限制 |
+|---|---|---|
+| 003159 | 第 1 頁 Vitmin B6(HCL) | 另依詳細處方及物質名核對，見下節 |
+| 016490 | Ethenamide 83.33 mg | 與登記 Ethenzamide 拼字不同，待核定勘誤 |
+| 029941、041729 | 分別列 Caffeine Dehydrate、Caffeine Dehydrated 30 mg | 需要原料水合狀態 |
+| 032124 | Methylephedrine HCl 15 mg | 紙本缺 dl 標記，待核對立體化學 |
+| 049596 | Thiamine Hydrochloride 8 mg | 無法解釋登記括註 BIOTAMINE |
+| 047807 | 日夜包各 5 g，pseudoephedrine hydrochloride 分別 60 及 30 mg | 保留既有分欄，不合併 |
+| 055055 | 日夜錠兩欄，diphenhydramine HCl 日欄橫線、夜欄 25 mg | 未明列登記錠型對應，不能由橫線推定零 |
+
+### Registered salt
+
+查詢 `{"query":"內衛藥製字第003159號","sources":["tw-profile"],"context":{"interactor":"ciprofloxacin"}}`。先讀 registered_salt、prior_page_stop，再讀六項 components 與 mechanisms。逐項查詢不代表整個複方已做安全性評估。
+
+- [TFDA 詳細處方](https://mcp.fda.gov.tw/exportpdf/內衛藥製字第003159號)及 TFDA 43 列 8810609300、VITAMIN B6 (HCL)、每粒 2 mg。[紙本](https://mcp.fda.gov.tw/fileshow/45a735c0-fada-4e2b-bd86-aed79efe659d)第 1 頁與電子版 1.1 都印 Vitmin B6(HCL)，紙本第 2 頁 10.1 第 5 項及[外盒](https://mcp.fda.gov.tw/insert/lablefiles/ec218f82-0e0f-4311-9404-15056fcbda81_0?c=2)只有 Vitamin B6。紙本上傳時間不代表生效日期。
+- [GSRS 第 54 版名稱](https://gsrs.ncats.nih.gov/api/v1/substances%2828411f45-8e88-4d49-8ce3-51d9dcc84ba0%29/names)同列 VITAMIN B6 HYDROCHLORIDE、PYRIDOXINE HYDROCHLORIDE，[PubChem 6019](https://pubchem.ncbi.nlm.nih.gov/compound/6019)同列 Vitamin B6 (hydrochloride)、Pyridoxine HCl、68Y4CF58BV。這是鹽名對照，未替台灣產品指定 UNII。未認定核准勘誤、原料純度、游離量或臨床等效。
+- 兩份匯出各自鎖定證號、36/37/39/43、成分全列及舊停止紀錄。只在該證保留登記鹽名與六項每粒含量時映射。缺鹽名、改為 pyridoxal、含量改變、截斷或證號不符時停止。040707 同碼仍未解。沒有套用通用錯字規則。
+- [隨包批次](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_profile_mechanisms_20261214aq.json)列出網址、觀測時間和指紋。在 PHARMACY_VERIFY_LABEL_DIR 以 b6-prev.html 保存舊快照。兩次取件分別以 b6-first-、b6-again- 為前綴，依 documents 順序保存 003159-0.html、003159-p0.pdf、003159-1.pdf，依 references 鍵保存同名 .json。tw_profile_verify.py 比對原件、重取、成分與登記名稱。包裝經 Agent 轉錄，未獨立覆核。原件僅供本機重播。
+- [495 例](architecture/audits/tw-profile-cases-r11-v74.json)只有此證改變。[固定群組](architecture/audits/tw-profile-gaps-r4-v74.json)從 1,227 增至 1,228/1,402（87.52% → 87.59%），85 缺漏、89 含混，零退步。沿用[第 72 版上游](architecture/audits/tw-20261214-selection-v72.json)、r11 和健保 r2。[完整度](architecture/audits/tw-20261214-completeness-r11-v74.json)仍未通過。新映射有多項單一標的未知，待查從 928 增為 929。8 個交互作用終點、6 組差異與 7 組未連 PMID 維持追蹤。
+
 ### 固定分母驗收
 
 [健保歷史品名線索](source-discovery.md#nhi-title-leads)在同一份本機 worklist.json 的 nhi_title_leads。按 36、37 檔案與前後健保指紋核對，分開比對名稱和處方。
 
 下方 tw_completeness.py 同步寫入本機 worklist.json 的 `profile_followup`。先比對 snapshot、profile_sha256、cohort_sha256 及 TFDA 36、37、39、43 四檔指紋，再按完整藥證字號對照 `profile` 的未配對成分。pending 每證一筆，保留圖中的來源列號、全部仿單與包裝連結、原停止原因及逐項 actions。field 指向 tw-profile 查詢的證據欄位，tfda39 表示待取件。連結無法證明已取得原文，多個連結也可能是同一份文件。
 
-第 73 版 175 張共 219 項待查，132 張一項、42 張兩項、1 張三項。145 張有仿單連結，4 張有 39 列但缺仿單連結，26 張沒有 39 列。後兩組需查後續 TFDA 匯出或申請商核准版本。取件後仍須對回藥證、製造商、劑型與計量。031698 同時保留 unclear_permit 和 manufacturer_conflict，不因其中一項取得新材料而消除另一項。凍結報告不合計重疊的待查事項。
+第 74 版 174 張共 218 項待查，131 張一項、42 張兩項、1 張三項。144 張有仿單連結，4 張有 39 列但缺仿單連結，26 張沒有 39 列。後兩組需查後續 TFDA 匯出或申請商核准版本。取件後仍須對回藥證、製造商、劑型與計量。031698 同時保留 unclear_permit 和 manufacturer_conflict，不因其中一項取得新材料而消除另一項。凍結報告不合計重疊的待查事項。
 
 例如從本機工作清單列出同時有多項待查的藥證
 
@@ -1352,18 +1384,18 @@ jq '.profile_followup.pending[] | select(.actions | length > 1) | {permit, actio
 
 sdist 以 XZ 無損壓縮歷史索引與 16 份處方核對紀錄。兩個檔案採 LZMA2 preset 6 extreme、pb=0，解壓後仍是原始 JSON，沿用 32 MiB 解碼記憶體限制。後者存放在 tw-formulation-ledgers-v1.json.xz，經 tw_gap_history.read_report 以原檔名讀取。讀取時限制解壓大小，核對原始 JSON 的 SHA-256，拒收截斷、附加內容與雙份索引。Git 的凍結報告及原索引均維持原樣。 舊版針劑重播與第 46 版個案選取收據保留在 Git 和文件網站。sdist 保留 r11-v2 針劑重播。
 
-原始碼發行包將第 3 版擴充群組與第 4 至 73 版的 19,466 個缺口列位置指向 2,455 筆不同內容。從 Git 中的凍結原件直接組成索引，整份原始 JSON 的 SHA-256 固定於 scripts/tw_gap_history.py，不再為每一批提交重複的共用列。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 71 份，按原始順序、SHA-256 與暫存原件逐一核對。建檔與驗收均重算 70 組相鄰版本的固定分母差異，若來源、前一版指紋、已解或退步名單不符則停止。舊版 v17–31、v17–35、v3–38、v3–41、v3–43、v3–45、v3–47、[v3–49](architecture/audits/tw-gap-history-r4-v3-49.json) 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
+原始碼發行包將第 3 版擴充群組與第 4 至 74 版的 19,640 個缺口列位置指向 2,455 筆不同內容。從 Git 中的凍結原件直接組成索引，整份原始 JSON 的 SHA-256 固定於 scripts/tw_gap_history.py，不再為每一批提交重複的共用列。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 72 份，按原始順序、SHA-256 與暫存原件逐一核對。建檔與驗收均重算 71 組相鄰版本的固定分母差異，若來源、前一版指紋、已解或退步名單不符則停止。舊版 v17–31、v17–35、v3–38、v3–41、v3–43、v3–45、v3–47、[v3–49](architecture/audits/tw-gap-history-r4-v3-49.json) 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
 
 ```bash
 # Git 與 sdist 都可還原
-uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v3-73
+uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v3-74
 # 由 Git 原件重建索引
-uv run --locked python scripts/tw_gap_history.py pack .cache/history-v3-73.json
-sha256sum .cache/history-v3-73.json
-cmp .cache/restored-v3-73/tw-profile-gaps-r4-v73.json docs/architecture/audits/tw-profile-gaps-r4-v73.json
+uv run --locked python scripts/tw_gap_history.py pack .cache/history-v3-74.json
+sha256sum .cache/history-v3-74.json
+cmp .cache/restored-v3-74/tw-profile-gaps-r4-v74.json docs/architecture/audits/tw-profile-gaps-r4-v74.json
 ```
 
-第 73 版索引指紋為 `aab895394ecaa0d5d17aa280d77ad072ca2e451ebf080cf2129d19d88ea75821`。在 Git 原件目錄執行 `uv run --locked python scripts/tw_gap_history.py plan 73` 可重算本版索引摘要。追加版本時先凍結新報告，再以相同指令指定新末版號。此步驟唯讀，先核對既有整份索引指紋，再重算逐版分母、已解與退步名單，並檢查 2 MiB 解壓上限。缺版、舊檔竄改、基線錯誤或映射退步時停止。核對每筆差異與來源後才更新 LAST_VERSION、HISTORY_SHA256、sdist 個別報告排除範圍和最新案例測試。以本機暫存 pre-commit 發行驗收從 sdist 逐份還原比對。缺檔、內容異動或基線不符時不得重新指定雜湊來跳過問題。
+第 74 版索引指紋為 `7e0f58a255121296c42369d017b30024be0f37d6e47d9b5b5914eda22a914712`。在 Git 原件目錄執行 `uv run --locked python scripts/tw_gap_history.py plan 74` 可重算本版索引摘要。追加版本時先凍結新報告，再以相同指令指定新末版號。此步驟唯讀，先核對既有整份索引指紋，再重算逐版分母、已解與退步名單，並檢查 2 MiB 解壓上限。缺版、舊檔竄改、基線錯誤或映射退步時停止。核對每筆差異與來源後才更新 LAST_VERSION、HISTORY_SHA256、sdist 個別報告排除範圍和最新案例測試。以本機暫存 pre-commit 發行驗收從 sdist 逐份還原比對。缺檔、內容異動或基線不符時不得重新指定雜湊來跳過問題。
 
 ### Release compression
 
@@ -1387,12 +1419,12 @@ Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB �
 
 #### Worklist replay
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第七十二版、第七十三版。第二步固定第七十三版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[v46 原驗收](architecture/audits/tw-20261214-completeness-r11-v46.json)與[加入 INR 研究後的完整度](architecture/audits/tw-20261214-completeness-r11-v46-inr.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第七十三版、第七十四版。第二步固定第七十四版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[v46 原驗收](architecture/audits/tw-20261214-completeness-r11-v46.json)與[加入 INR 研究後的完整度](architecture/audits/tw-20261214-completeness-r11-v46-inr.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v73.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v74.json \
   docs/architecture/audits/ddi-20261214-xanthine-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

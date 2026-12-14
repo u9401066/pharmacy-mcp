@@ -476,3 +476,48 @@ class MaleateNames(Strict):
     excluded_unii: Literal["B10YD955QW"]
     references: dict[str, SaltObservation]
     products: dict[str, StereoPanel]
+
+
+class RegisteredSalt(BoundPanel):
+    permit: str
+    jurisdiction: Literal["TW"]
+    effective_on: None
+    review: Literal["unreviewed"]
+    scope: Literal["permit_salt_name_only"]
+    product_unii: None
+    matched_unii: str
+    references: dict[str, SaltObservation]
+    code: Code
+    registered_name: str
+    insert_text: str
+    packaging_text: str
+    paper_uploaded: str
+    basis: Literal["per_capsule"]
+    prior_stop: Literal["spelling"]
+    printed_mg: dict[Code, str]
+
+    def matches(self, record: dict[str, Any], result: dict[str, Any]) -> bool:
+        if record["permit"] != self.permit or not super().matches(record, result):
+            return False
+        rows = result["components"]
+        return (
+            result["mapping"] == "incomplete"
+            and result.get("page_stop", {}).get("reason") == self.prior_stop
+            and len(rows)
+            == len({r["raw"]["成分代碼"] for r in rows})
+            == len(self.printed_mg)
+            and self.code in self.printed_mg
+            and all(
+                r["raw"]["處方標示"] == "EACH CAPSULE CONTAINS:"
+                and r["raw"]["含量單位"] == "MG"
+                and Decimal(r["raw"]["含量"])
+                == Decimal(self.printed_mg[r["raw"]["成分代碼"]])
+                and (
+                    r["mapping_status"] == "uncurated_code"
+                    and r["raw"]["成分名稱"] == self.registered_name
+                    if r["raw"]["成分代碼"] == self.code
+                    else r["mapping_status"] == "matched"
+                )
+                for r in rows
+            )
+        )

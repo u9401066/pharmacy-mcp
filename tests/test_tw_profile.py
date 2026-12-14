@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/73"
+    assert data["schema"] == "tw-profile/74"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -6907,3 +6907,202 @@ async def test_metformin_keeps_competing_egp_results_separate_from_gut_and_share
     other = (await read(harness, "K"))["products"][0]["mechanisms"]["sitagliptin"]
     assert other["label"] == "metformin" and "glucose_evidence" not in other
     assert not (await read(harness, "L"))["products"][0]["mechanisms"]
+
+
+def test_b6_hydrochloride_requires_exact_product_and_registered_salt():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214ap")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214aq.json")
+    )
+    book = old.extend(batch, version)
+    data = {
+        "permit": "內衛藥製字第003159號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 64067,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": "奧林比克荷爾蒙膠囊",
+                    "劑型": "膠囊劑",
+                    "有效日期": "2030/05/02",
+                    "申請商名稱": "天下生物科技股份有限公司",
+                    "申請商統一編號": "28059641",
+                    "異動日期": "2026/10/22",
+                    "發證日期": "1970/05/02",
+                    "舊證字號": "",
+                    "英文品名": "OLYMPIC HORMONE CAPSULES",
+                    "製程": "",
+                    "製造商名稱": "井田國際醫藥廠股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 4376,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": "奧林比克荷爾蒙膠囊",
+                    "劑型": "膠囊劑",
+                    "申請商名稱": "天下生物科技股份有限公司",
+                    "申請商統一編號": "28059641",
+                    "異動日期": "2026/10/22",
+                    "發證日期": "1970/05/02",
+                    "英文品名": "OLYMPIC HORMONE CAPSULES",
+                    "藥品類別": "須由醫師處方使用",
+                    "製程": "",
+                    "製造商名稱": "井田國際醫藥廠股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 4139,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/ec218f82-0e0f-4311-9404-15056fcbda81_0?c=2"
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第003159號"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 101786,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "30.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "6808001300",
+                    "成分名稱": "METHYLTESTOSTERONE",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 101787,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "25.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "8810100900",
+                    "成分名稱": "THIAMINE HYDROCHLORIDE",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 101788,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "2.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "8810200400",
+                    "成分名稱": "RIBOFLAVIN (VIT B2)",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 101789,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "2.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "8810609300",
+                    "成分名稱": "VITAMIN B6 (HCL)",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 101790,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "50.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "8810000300",
+                    "成分名稱": "NIACINAMIDE (NICOTINAMIDE)",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 101791,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "30.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2820000400",
+                    "成分名稱": "CAFFEINE",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [],
+        "facts_truncated": False,
+    }
+    prior = old.resolve(data)
+    assert prior["formulation_stop"] == "spelling" and not prior["mechanisms"]
+    result = book.resolve(data)
+    assert (
+        result["mapping"] == "mapped"
+        and result["prior_page_stop"] == prior["page_stop"]
+    )
+    evidence = result["registered_salt"]
+    assert (
+        evidence["insert_text"] == "Vitmin B6(HCL)"
+        and evidence["packaging_text"] == "Vitamin B6"
+    )
+    assert (
+        evidence["product_unii"] is None
+        and "8810609300" not in book.ingredients["pyridoxine"].names
+    )
+    assert (
+        "pyridoxine" in result["mechanisms"] and len(result["interaction_queries"]) == 6
+    )
+    for key, value in (
+        ("成分名稱", "VITAMIN B6"),
+        ("成分名稱", "PYRIDOXAL HCL"),
+        ("含量", "3.000000"),
+        ("含量單位", ""),
+    ):
+        bad = deepcopy(data)
+        next(
+            e["attributes"]
+            for e in bad["edges"]
+            if e["source"] == 43 and e["attributes"]["成分代碼"] == "8810609300"
+        )[key] = value
+        assert not book.resolve(bad)["interaction_queries"]
+    for bad in (
+        dict(data, edges_truncated=True),
+        dict(data, facts_truncated=True),
+        dict(data, permit="衛署藥製字第040707號"),
+    ):
+        assert not book.resolve(bad)["mechanisms"]
+    batch.registered_salt.references["6019"].document_sha256 = "0" * 64
+    with pytest.raises(ValueError, match="Changed registered salt"):
+        old.extend(batch, version)

@@ -2,6 +2,8 @@
 
 下列各項為當批結論，依新到舊排列，保留當時的分母與待辦。最新查詢與驗收方式見[資料維運](curation.md)。
 
+[為什麼 Metformin 降血糖時，內生性葡萄糖生成可能上升？](curation.md#glucose-kinetics) 七篇研究分開記錄生成、清除和腸道示蹤。131 張已映射藥證可查研究條件及未解差異。
+
 [追查 acetaminophen 的代謝物 AM404](curation.md#am404)。人體腦脊髓液、動物行為與細胞通道研究各自記錄。774 張已映射藥證可沿用研究，人體止痛標的仍未確立。
 
 [從仿單與外盒核對藥證](curation.md#cross-checked-imprints)。上讚感冒液可查六項成分。免風寧液有兩版製造廠記載，保留兩份原文差異，暫停整證推論。
@@ -194,6 +196,8 @@
 ## English
 
 Each entry records the evidence and limits at the time of that update, newest first. See [curation](curation.md) for the current baseline and replay instructions.
+
+[Does metformin always reduce endogenous glucose production?](curation.md#glucose-kinetics) Seven studies distinguish glucose production, clearance and intestinal imaging. Compare their results across 131 mapped permits.
 
 [Trace acetaminophen and AM404](curation.md#am404). Agents can check four primary studies across 774 mapped permits. Human metabolite detection, animal responses and cell experiments have separate endpoints.
 

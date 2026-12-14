@@ -184,6 +184,8 @@ async def replay():
         raise ValueError("Changed permit imprint decisions")
     printed.update({"衛署藥製字第037172號", "衛署藥製字第017425號"})
     printed.add("衛署藥製字第031056號")
+    b6 = "內衛藥製字第003159號"
+    printed.add(b6)
     stops = {
         p: v
         for b in book.combinations
@@ -1039,6 +1041,34 @@ async def replay():
                     raise ValueError("Incomplete package group")
                 multi["variant_rows"] = groups
             multi["package_review"] = product["package_review"]
+        if permit == b6:
+            panel_b6 = book.registered_salt
+            refs = {(s.uri, s.version) for s in response.sources}
+            if (
+                product["registered_salt"] != panel_b6.model_dump(mode="json")
+                or product["prior_page_stop"] != stops[permit].model_dump(mode="json")
+                or (stops[permit].url, stops[permit].document_sha256) not in refs
+                or not any(panel_b6.next_step in w for w in response.warnings)
+                or any(
+                    (d.url, h) not in refs
+                    for d in panel_b6.documents
+                    for h in (d.document_sha256, d.repeat_sha256)
+                )
+                or any(
+                    (r.url, r.document_sha256) not in refs
+                    for r in panel_b6.references.values()
+                )
+                or product["us_references"]
+                or len(product["interaction_queries"]) != 6
+                or {q["query"] for q in product["interaction_queries"]}
+                != set(product["mechanisms"])
+                or "pyridoxine" not in product["mechanisms"]
+            ):
+                raise ValueError("Changed registered salt or missing sources")
+            multi.update(
+                registered_salt=product["registered_salt"],
+                prior_page_stop=product["prior_page_stop"],
+            )
         if permit in book.spellings or permit in book.imprints:
             key = "permit_imprint" if permit in book.imprints else "spelling_check"
             spelling = (

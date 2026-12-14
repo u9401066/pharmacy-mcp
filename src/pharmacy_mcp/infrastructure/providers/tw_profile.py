@@ -130,6 +130,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214an",
         "20261214ao",
         "20261214ap",
+        "20261214aq",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -271,6 +272,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214aq"
+                and hashlib.sha256(raw).hexdigest()
+                != "ae83a6825cba379f661d8d8fcad635f2c78cd5353e111fa923b9991657504199"
+            ):
+                raise ValueError("Changed registered salt source")
             if (
                 key == "20261214ap"
                 and hashlib.sha256(raw).hexdigest()
@@ -567,10 +574,17 @@ class TaiwanProfileProvider:
                         ref["document_sha256"],
                     )
                 warnings.append(lookup["finding"])
-            if salt_check := p.get("maleate_check"):
+            if salt_check := p.get("maleate_check") or p.get("registered_salt"):
                 for key, ref in salt_check["references"].items():
                     cite(
-                        ("PubChem CID " if key.isdigit() else "GSRS UNII ") + key,
+                        (
+                            "PubChem CID "
+                            if key.isdigit()
+                            else "GSRS names · UNII "
+                            if key.startswith("names-")
+                            else "GSRS UNII "
+                        )
+                        + key.removeprefix("names-"),
                         ref["url"],
                         ref["document_sha256"],
                     )
@@ -887,7 +901,11 @@ class TaiwanProfileProvider:
                     )
                 else:
                     warnings.append(p["permit"] + " " + unit["stop"])
-            if spelling := p.get("spelling_check") or p.get("permit_imprint"):
+            if (
+                spelling := p.get("spelling_check")
+                or p.get("permit_imprint")
+                or p.get("registered_salt")
+            ):
                 for panel in [*spelling["documents"], *spelling.get("history", [])]:
                     for key in ("document_sha256", "repeat_sha256"):
                         cite(

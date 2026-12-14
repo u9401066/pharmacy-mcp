@@ -1,0 +1,88 @@
+{
+  "version": "tw-profile/74",
+  "base_sha256": "4a13c23b50a1513cf752d1482ac401a1acf209552142edcb6ab90294485ed81c",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "registered_salt": {
+    "documents": [
+      {
+        "url": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第003159號",
+        "document_sha256": "386fb97a699ef26314547b6eea348c9d556634a0e6a611c86544a86a9df44b0c",
+        "observed_at": "2026-12-14T16:37:39.524725Z",
+        "locator": "1.1、詳細處方成分及紙本仿單樣式",
+        "role": "insert",
+        "rechecked_at": "2026-12-14T16:37:54.339541Z",
+        "repeat_sha256": "d2ca28b0b560b7d951cbc238300b5be880a8a04beab31695e468b961f4246446"
+      },
+      {
+        "url": "https://mcp.fda.gov.tw/fileshow/45a735c0-fada-4e2b-bd86-aed79efe659d",
+        "document_sha256": "02ccb75b12d9e702715bca7e89c51003686e97f75664be45505883161aeede12",
+        "observed_at": "2026-12-14T16:38:32.898538Z",
+        "locator": "p.1 §1.1、p.2 §10.1 第 5 項",
+        "role": "insert",
+        "rechecked_at": "2026-12-14T16:38:49.293370Z",
+        "repeat_sha256": "02ccb75b12d9e702715bca7e89c51003686e97f75664be45505883161aeede12"
+      },
+      {
+        "url": "https://mcp.fda.gov.tw/insert/lablefiles/ec218f82-0e0f-4311-9404-15056fcbda81_0?c=2",
+        "document_sha256": "acdbcfed997fcbc42012745a766ac7f098a76d2928ce8ae13b4584aa05d9cf93",
+        "observed_at": "2026-12-14T16:37:41.995233Z",
+        "locator": "p.1 盒背每膠囊成分",
+        "role": "active_list",
+        "rechecked_at": "2026-12-14T16:38:02.110085Z",
+        "repeat_sha256": "acdbcfed997fcbc42012745a766ac7f098a76d2928ce8ae13b4584aa05d9cf93"
+      }
+    ],
+    "signatures": {
+      "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "ac2563e09bd91b4777bbd75c60560a2f614b57373421d66635ae09d365ae1c2c",
+      "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "304f72b1b4beef1082123233aa7c3fdd84d005d8a2f5bb228fec402048846124"
+    },
+    "prior_stop": "spelling",
+    "finding": "登記與詳細處方同列 VITAMIN B6 (HCL) 2 mg。GSRS 同列 VITAMIN B6 HYDROCHLORIDE 與 PYRIDOXINE HYDROCHLORIDE，PubChem 同列 Vitamin B6 (hydrochloride) 與 Pyridoxine HCl。電子及紙本 1.1 作 Vitmin，盒上未標鹽型。",
+    "next_step": "僅核對此證六項成分名稱與標示量。保留原字，待查核准勘誤。單憑 Vitamin B6 不指定成分，不能推論游離量或替代性。",
+    "permit": "內衛藥製字第003159號",
+    "jurisdiction": "TW",
+    "effective_on": null,
+    "review": "unreviewed",
+    "scope": "permit_salt_name_only",
+    "product_unii": null,
+    "matched_unii": "68Y4CF58BV",
+    "references": {
+      "68Y4CF58BV": {
+        "url": "https://gsrs.ncats.nih.gov/api/v1/substances/68Y4CF58BV",
+        "observed_at": "2026-12-14T16:40:07.862600Z",
+        "version": "54",
+        "document_sha256": "aeaaf81cb46540b4b52065412b9f115cf69bcaafb1559c2769a20d98b4948c3b",
+        "rechecked_at": "2026-12-14T16:40:09.777436Z"
+      },
+      "names-68Y4CF58BV": {
+        "url": "https://gsrs.ncats.nih.gov/api/v1/substances(28411f45-8e88-4d49-8ce3-51d9dcc84ba0)/names",
+        "observed_at": "2026-12-14T16:40:27.021847Z",
+        "version": "54",
+        "document_sha256": "a1d4166cbf973efb6700c24a31113debdd8b2d0da6ed490765b03e58a972b0f1",
+        "rechecked_at": "2026-12-14T16:40:28.090626Z"
+      },
+      "6019": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/6019/synonyms/JSON",
+        "observed_at": "2026-12-14T16:40:08.319586Z",
+        "version": null,
+        "document_sha256": "4a787a7618c16c0044059639cea8ff8735202e91359cf625e33a8b2b293faeac",
+        "rechecked_at": "2026-12-14T16:40:11.160638Z"
+      }
+    },
+    "code": "8810609300",
+    "registered_name": "VITAMIN B6 (HCL)",
+    "insert_text": "Vitmin B6(HCL)",
+    "packaging_text": "Vitamin B6",
+    "paper_uploaded": "2026-10-21 13:12:34",
+    "basis": "per_capsule",
+    "printed_mg": {
+      "6808001300": "30",
+      "8810100900": "25",
+      "8810200400": "2",
+      "8810609300": "2",
+      "8810000300": "50",
+      "2820000400": "30"
+    }
+  }
+}

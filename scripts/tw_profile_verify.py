@@ -1197,6 +1197,98 @@ def verify_capsules(folder, book):
         print(permit, len(docs), "capsule sources")
 
 
+def verify_registered_salt(folder, book):
+    from tw_insert_history import paper_links
+    from tw_small_products import extract
+
+    panel = book.registered_salt
+    if not panel:
+        return
+
+    def read(name, expected):
+        raw = (folder / ("b6-" + name)).read_bytes()
+        if sha256(raw).hexdigest() != expected:
+            raise ValueError("Changed registered salt source " + name)
+        return raw
+
+    permit = panel.permit
+    (stop,) = [
+        b.stops[permit] for b in book.combinations if permit in getattr(b, "stops", {})
+    ]
+    active = extract(permit, read("prev.html", stop.document_sha256))
+    page, paper, box = panel.documents
+    terms = [
+        "Methyltestosterone",
+        "ThiamineHydrochloride",
+        "Riboflavin",
+        "VitminB6(HCL)",
+        "Nicotinamide",
+        "Caffeine",
+    ]
+    expected = [
+        term + amount + "mg"
+        for term, amount in zip(terms, panel.printed_mg.values(), strict=True)
+    ]
+    for tag, field in (("first", "document_sha256"), ("again", "repeat_sha256")):
+        for reference in [*panel.documents, *panel.references.values()]:
+            if reference.observed_at >= reference.rechecked_at:
+                raise ValueError("Invalid registered salt timestamp")
+        reg, names, pub = (
+            json.loads(read(f"{tag}-{k}.json", panel.references[k].document_sha256))
+            for k in (panel.matched_unii, "names-" + panel.matched_unii, "6019")
+        )
+        (item,) = pub["InformationList"]["Information"]
+        if (
+            reg["approvalID"] != panel.matched_unii
+            or reg["status"] != "approved"
+            or reg["deprecated"]
+            or reg["_names"]["url"]
+            != panel.references["names-" + panel.matched_unii].url
+            or reg["version"] != panel.references[panel.matched_unii].version
+            or not {"PYRIDOXINE HYDROCHLORIDE", "VITAMIN B6 HYDROCHLORIDE"}
+            <= {x["name"] for x in names if not x["deprecated"]}
+            or item["CID"] != 6019
+            or not {panel.matched_unii, "Vitamin B6 (hydrochloride)", "Pyridoxine HCl"}
+            <= set(item["Synonym"])
+        ):
+            raise ValueError("Review B6 salt identity")
+        html = read(tag + "-003159-0.html", getattr(page, field))
+        pdf = read(tag + "-003159-p0.pdf", getattr(paper, field))
+        pack = read(tag + "-003159-1.pdf", getattr(box, field))
+        text = run(
+            ["pdftotext", "-layout", "-", "-"],
+            input=pdf,
+            capture_output=True,
+            check=True,
+        ).stdout.decode()
+        first, second, *_ = text.split("\f")
+
+        def compact(s):
+            return re.sub(r"\.{2,}", "", "".join(s.split()))
+
+        (upload,) = paper_links(permit, html)
+        (row,) = [r for r in html.decode().split("</tr>") if f">{panel.code}</td>" in r]
+        if (
+            extract(permit, html) != active
+            or f">{panel.registered_name}</td>" not in row
+            or ">2.000000</td>" not in row
+            or ">MG</td>" not in row
+            or paper.url != upload["url"]
+            or panel.paper_uploaded != upload["uploaded"]
+            or not pack.startswith(b"%PDF")
+            or paper.document_sha256 != paper.repeat_sha256
+            or box.document_sha256 != box.repeat_sha256
+            or permit not in compact(first)
+            or "5.Vitamin B6" not in second
+            or any(
+                term not in compact(first) or term not in compact(active)
+                for term in expected
+            )
+        ):
+            raise ValueError("Review B6 insert, prescription and print")
+    print(permit, "registered salt name only")
+
+
 def verify_maleate(folder, book):
     from tw_small_products import extract
 
@@ -1942,6 +2034,7 @@ def main():
     verify_citrate(args.folder, book)
     verify_capsules(args.folder, book)
     verify_maleate(args.folder, book)
+    verify_registered_salt(args.folder, book)
     verify_imprints(args.folder, book)
     verify_spelling(args.folder, book)
     if book.am404:

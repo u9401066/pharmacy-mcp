@@ -12,7 +12,7 @@ from urllib.parse import quote
 from curation import validate
 from tw_formulation_html import sections
 from tw_gap_history import AUDITS, read_report
-from tw_insert_history import pair
+from tw_insert_history import pair, paper_pair
 
 from pharmacy_mcp.infrastructure.storage.tw_graph import profile_inputs
 
@@ -20,6 +20,7 @@ R11 = "45c79da365917a5d87ca69250da38efb1efacb420e3f1ca4f0dfc83ba6d22de2"
 REPORT = "4bd52937807f7fc0257928936ea3bcd0a2576088219fe5ecad681dce6c2ab196"
 MAX = 20_000_000
 NEXT = {
+    "no_upload": "當期頁未列紙本上傳，另查歷史仿單。",
     "no_record": "查 TFDA 39 同證新列或核准仿單。",
     "no_insert": "保留包裝，查同證核准仿單。",
     "pdf_only": "查同證 PDF 及變更紀錄，不能從靜態檔推定歷史清單。",
@@ -77,7 +78,8 @@ def captures(folder, name, url, fetch):
 
 def inspect_link(permit, ref, folder, index, seen, fetch=False):
     pdf = ref["filename"] is not None
-    stem = f"{permit[-7:-1]}-h{index}." + ("pdf" if pdf else "html")
+    key = "p-" + ref["url"].rsplit("/", 1)[-1] if "uploaded" in ref else f"h{index}"
+    stem = f"{permit[-7:-1]}-{key}." + ("pdf" if pdf else "html")
     obs, bodies = captures(folder, stem, ref["url"], fetch)
     entry = {
         **ref,
@@ -142,7 +144,8 @@ def compare(old, new):
     return old[43] != new[43]
 
 
-def inventory(frozen, current, folder, fetch=False):
+def inventory(frozen, current, folder, fetch=False, uploads=False):
+    group = "uploads" if uploads else "history"
     raw = read_report(AUDITS, "tw-profile-gaps-r4-v66.json")
     if sha256(raw).hexdigest() != REPORT:
         raise ValueError("Wrong baseline")
@@ -158,7 +161,7 @@ def inventory(frozen, current, folder, fetch=False):
         item = {
             "rows_reordered": compare(old[p], new[p]),
             "insert_urls": urls,
-            "history": [],
+            group: [],
         }
         rows[p] = item
         status = "pdf_only" if urls else "no_insert" if links else "no_record"
@@ -171,7 +174,9 @@ def inventory(frozen, current, folder, fetch=False):
             status = "unverified"
             if bodies:
                 try:
-                    refs = pair(p, *bodies)["links"]
+                    refs = (
+                        paper_pair(p, *bodies) if uploads else pair(p, *bodies)["links"]
+                    )
                 except ValueError as exc:
                     item["error"] = str(exc)
                 else:
@@ -180,7 +185,7 @@ def inventory(frozen, current, folder, fetch=False):
                         inspect_link(p, r, folder, i, seen, fetch)
                         for i, r in enumerate(refs)
                     ]
-                    item["history"] = files
+                    item[group] = files
                     status = (
                         "listed"
                         if files
@@ -191,13 +196,15 @@ def inventory(frozen, current, folder, fetch=False):
                         )
                         else "pending"
                     )
+                    if uploads and not files:
+                        status = "no_upload"
         item.update(status=status, next_step=NEXT[status])
-    files = [f for item in rows.values() for f in item["history"]]
+    files = [f for item in rows.values() for f in item[group]]
     return {
         "jurisdiction": "TW",
         "review": "unreviewed",
         "effective_on": None,
-        "scope": "history_links_only",
+        "scope": "paper_uploads_only" if uploads else "history_links_only",
         "r4_v66_sha256": REPORT,
         "snapshot": R11,
         "cohort": report["permits"],
@@ -209,6 +216,30 @@ def inventory(frozen, current, folder, fetch=False):
     }
 
 
+def compare_uploads(result, history_bytes):
+    """Cross-reference identical PDF bytes within one permit only."""
+    digest = sha256(history_bytes).hexdigest()
+    if (
+        digest != "ed33aabcce487583900a0206eb657bb9e8b092f4ba9037c27d51e81e4ce5bf96"
+        or result["scope"] != "paper_uploads_only"
+    ):
+        raise ValueError("Expected frozen v66 history and paper uploads")
+    historical = json.loads(history_bytes)["permits"]
+    if historical.keys() != result["permits"].keys():
+        raise ValueError("Mismatched paper cohort")
+    result["history_sha256"] = digest
+    for permit, entry in result["permits"].items():
+        for pdf in entry["uploads"]:
+            if pdf["status"] in {"stable_pdf", "duplicate_pdf"}:
+                pdf["same_bytes_as_history"] = [
+                    i
+                    for i, item in enumerate(historical[permit]["history"])
+                    if item["status"] in {"stable_pdf", "duplicate_pdf"}
+                    and item["observations"][0]["sha256"]
+                    == pdf["observations"][0]["sha256"]
+                ]
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("frozen", "current", "captures", "output"):
@@ -218,10 +249,26 @@ if __name__ == "__main__":
         action="store_true",
         help="Download absent captures via validated TFDA links only",
     )
+    parser.add_argument(
+        "--uploads",
+        action="store_true",
+        help="Read the separate TFDA paper insert popup",
+    )
+    parser.add_argument(
+        "--compare-history",
+        type=Path,
+        help="Match uploads against the frozen v66 history report",
+    )
     args = parser.parse_args()
+    if args.compare_history and not args.uploads:
+        parser.error("--compare-history requires --uploads")
     if args.fetch:
         args.captures.mkdir(exist_ok=True, parents=True)
-    result = inventory(args.frozen, args.current, args.captures, args.fetch)
+    result = inventory(
+        args.frozen, args.current, args.captures, args.fetch, args.uploads
+    )
+    if args.compare_history:
+        compare_uploads(result, args.compare_history.read_bytes())
     with args.output.open("x") as out:
         json.dump(result, out, ensure_ascii=False, indent=2)
         out.write("\n")

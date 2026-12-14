@@ -55,6 +55,64 @@ def history_links(permit: str, body: bytes) -> list[dict[str, str | None]]:
     return links
 
 
+def paper_links(permit, body):
+    """Return manufacturer uploads separately, preserving missing upload times."""
+    html = body.decode("utf-8-sig")
+    anchors = _Anchors()
+    anchors.feed(html)
+    anchors.close()
+    opening = 'data_popup="popup-new2">'
+    closing = 'data-popup_close="popup-new2"'
+    if (
+        anchors.permits != [permit]
+        or html.count(opening) != 1
+        or html.count(closing) != 1
+    ):
+        raise ValueError("Missing or ambiguous permit/paper section")
+    section, sep, _ = html.split(opening)[1].partition(closing)
+    if not sep or "紙本仿單樣式(自行上傳)" not in section:
+        raise ValueError("Invalid paper section")
+    entries = []
+    for attrs, title, date in re.findall(
+        r'<a\b([^>]+)>([^<]+)</a></td>\s*<td data-label="上傳日期">([^<]*)</td>',
+        section,
+        re.I,
+    ):
+        href = re.findall(r'\shref="([^"]+)"', attrs)
+        if (
+            len(href) != 1
+            or not re.fullmatch(
+                r"/fileshow/(?:trans0506)?[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}",
+                href[0],
+            )
+            or not title.strip().lower().endswith(".pdf")
+            or date
+            and not re.fullmatch(
+                r"[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}", date
+            )
+        ):
+            raise ValueError("Unexpected paper link or upload date")
+        entries.append(
+            {
+                "url": "https://mcp.fda.gov.tw" + href[0],
+                "filename": title.strip(),
+                "uploaded": date or None,
+            }
+        )
+    if len(re.findall(r"<a\b[^>]*>", section, re.I)) != len(entries) or section.count(
+        'data-label="檔案名稱"'
+    ) != len(entries):
+        raise ValueError("Unparsed paper link")
+    return entries
+
+
+def paper_pair(permit, first, again):
+    entries = paper_links(permit, first)
+    if entries != paper_links(permit, again):
+        raise ValueError("Paper file list changed")
+    return entries
+
+
 def pair(permit, first, again):
     links = history_links(permit, first)
     if links != history_links(permit, again):
