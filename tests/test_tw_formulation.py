@@ -1642,3 +1642,106 @@ def test_pack_requires_explicit_weight_and_exact_per_gram_values(monkeypatch):
     )
     with pytest.raises(ValueError, match="Unverified pack"):
         PortionBatch.model_validate(raw)
+
+
+def test_liquid_checks_both_flavors_before_exposing_materials():
+    book = load_profiles("20261214u-formulas")[0]
+    batch = book.combinations[-1]
+    p = "衛署藥製字第010743號"
+    item = batch.permits[p]
+    names = {
+        code: term
+        for ingredient in book.ingredients.values()
+        for code, term in ingredient.names.items()
+    }
+    assert "9200004405" not in names
+    names["9200004405"] = "GLYCYRRHIZAE EXTRACT"
+    rows = [
+        {
+            "處方標示": mark,
+            "成分代碼": code,
+            "成分名稱": names[code],
+            "含量單位": "MG",
+            "含量": mg,
+            "含量描述": "",
+        }
+        for mark in item.marks
+        for code, mg in [
+            ("0400000810", "0.120000"),
+            ("1212001813", "0.495000"),
+            ("2820000450", "1.500000"),
+            ("2808000100", "15.000000"),
+            ("4800001420", "2.490000"),
+            ("9200004405", "6.000000"),
+        ]
+    ]
+    assert rows_digest(rows) == item.rows_sha256
+    assert item.check_rows(rows) is None
+    assert item.materials()["glycyrrhizae extract"]["extract_mg"] == "6"
+    assert item.materials()["glycyrrhizae extract"]["glycyrrhizin_mg"] is None
+    rows[-1]["含量"] = "6.000001"
+    assert item.check_rows(rows) == "amount"
+    rows[-1]["成分名稱"] = "GLYCYRRHIZA EXTRACT"
+    assert item.check_rows(rows) == "name_mismatch"
+    assert item.check_rows(rows[:6]) == "variant_set"
+    assert item.check_rows(rows[:6] * 2) == "variant_set"
+
+
+def test_liquid_keeps_the_denominator_and_multiple_materials(monkeypatch):
+    monkeypatch.syspath_prepend("scripts")
+    from tw_formulation_liquids import amounts
+
+    from pharmacy_mcp.domain.models.tw_formulation import LiquidBatch
+
+    batch = load_profiles("20261214u-formulas")[0].combinations[-1]
+    p = "內衛藥製字第008544號"
+    item = batch.permits[p]
+    assert item.basis == "100mL" and item.heading == "每100cc中含有"
+    assert (
+        item.check_rows(
+            [
+                {"成分代碼": code, "成分名稱": term, "處方標示": "EACH ML CONTAINS:"}
+                for code, (term, _) in item.local_terms().items()
+            ]
+        )
+        == "basis"
+    )
+    materials = item.materials()
+    assert materials["glycyrrhiza extract"]["extract_mg"] == "50"
+    salt = materials["methoxyphenamine hydrochloride"]
+    assert (
+        salt["declared_mg"] == "100"
+        and salt["product_unii"] is None
+        and salt["ddi_status"] == "not_assessed"
+    )
+    assert set(materials) == {"glycyrrhiza extract", "methoxyphenamine hydrochloride"}
+    raw = batch.model_dump()
+    raw["permits"][p]["basis"] = "mL"
+    with pytest.raises(ValueError):
+        LiquidBatch.model_validate(raw)
+    with pytest.raises(ValueError):
+        amounts("033287", "有效成分及含量每毫升含有GlycyrrhizineExtract……6mg", {})
+    stopped = batch.stops["內衛藥製字第014467號"]
+    assert stopped.differences["9200004401"] == ("2 mg/25 mL", "0.2 mg/mL")
+    assert (
+        stopped.check_rows(
+            [
+                {
+                    "處方標示": "EACH 25ML CONTAINS:",
+                    "成分代碼": "9200004401",
+                    "含量": "5.000000",
+                    "含量單位": "MG",
+                }
+            ]
+        )
+        == "changed_row"
+    )
+
+
+def test_package_agreement_does_not_correct_a_label_typo():
+    batch = load_profiles("20261214u-formulas")[0].combinations[-1]
+    stop = batch.stops["衛部藥製字第058952號"]
+    assert stop.reason == "spelling" and len(stop.boxes) == 1
+    assert stop.differences["1212001710"][1] == "Methoxyphenamine HC1"
+    assert stop.box_mg_by_code["1212001710"] == "2.0" and len(stop.box_mg_by_code) == 8
+    assert stop.check_rows([]) == "package_amount"

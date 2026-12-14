@@ -19,6 +19,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     CoughBatch,
     CoughFormula,
     CoughStop,
+    LiquidBatch,
     MultiStop,
     PdfReference,
     PreparationBatch,
@@ -261,6 +262,8 @@ def check_products(batch, base, r4, r11, previous, mapping):
                     if isinstance(batch, AluminumBatch)
                     else {DECLARATIONS[batch.permits[p].code][1]}
                     if isinstance(batch, PreparationBatch)
+                    else set(batch.permits[p].materials())
+                    if isinstance(batch, LiquidBatch)
                     else set()
                 ):
                     raise ValueError("Unexpected material identity")

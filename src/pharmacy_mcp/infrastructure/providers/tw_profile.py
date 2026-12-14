@@ -21,6 +21,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     ExtractBatch,
     FormulationBatch,
     HtmlBatch,
+    LiquidBatch,
     MultiBatch,
     ObservedBatch,
     PageBatch,
@@ -85,6 +86,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214r-formulas",
         "20261214s-formulas",
         "20261214t-formulas",
+        "20261214u-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -105,6 +107,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 "20261214r-formulas": PreparationBatch,
                 "20261214s-formulas": PreparationBatch,
                 "20261214t-formulas": PortionBatch,
+                "20261214u-formulas": LiquidBatch,
             }
             model = models.get(key, FormulationBatch)
             book = book.with_formulas(
@@ -216,6 +219,19 @@ class TaiwanProfileProvider:
                     ref["url"],
                     ref["document_sha256"],
                 )
+            for i, box in enumerate(evidence_set.get("boxes", []), 1):
+                cite(
+                    p["permit"] + " · TFDA 包裝 " + str(i),
+                    box["url"],
+                    box["document_sha256"],
+                )
+            if jp := evidence_set.get("nomenclature"):
+                cite(jp["version"], jp["url"], jp["document_sha256"])
+                warnings.append(
+                    "日本藥典只供甘草名稱參照。保留台灣原始成分碼及仿單用字，不推定相同規格、物種、萃取比例或甘草酸含量。交互作用不含該萃取物。"
+                )
+                if evidence_set["basis"] == "100mL":
+                    warnings.append("此證標示量為每 100 mL，不是每毫升含量或建議用量。")
             if documents := evidence_set.get("documents"):
                 for document in documents:
                     cite(
@@ -299,6 +315,8 @@ class TaiwanProfileProvider:
                         warnings.append(
                             "TFDA 43 括註截斷，只核對完整主名與仿單，不補寫別名。"
                         )
+                    continue
+                if "label_name" in material:
                     continue
                 ctx = material["context_only"]
                 cite(

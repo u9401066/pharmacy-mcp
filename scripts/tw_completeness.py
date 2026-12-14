@@ -18,6 +18,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     AluminumBatch,
     DeclaredFormula,
     ExtractBatch,
+    LiquidFormula,
     PackFormula,
     ProductNameFormula,
 )
@@ -143,6 +144,11 @@ def run(args):
         declarations = set()
         for batch in book.combinations:
             for formula in batch.permits.values():
+                if isinstance(formula, LiquidFormula):
+                    for c, (term, name) in formula.local_terms().items():
+                        crosswalk[c] = (normalize(term), name)
+                        if name in formula.materials():
+                            declarations.add(c)
                 if isinstance(formula, DeclaredFormula):
                     declarations.add(formula.code)
                     term, material = DECLARATIONS[formula.code]

@@ -15,6 +15,7 @@ Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 Amount = Annotated[str, Field(pattern=r"^[0-9]{1,6}(?:\.[0-9]{1,6})?$")]
 Code = Annotated[str, Field(pattern=r"^[0-9]{10}$")]
 Basis = Literal[
+    "100mL",
     "5mL",
     "capsule",
     "tablet",
@@ -27,6 +28,7 @@ Basis = Literal[
     "pack",
 ]
 FORMS = {
+    "100mL": set(),
     "5mL": set(),  # Only ServingFormula with an explicitly verified heading.
     "two_capsules": {"膠囊劑"},
     "pack_1g": {"散劑"},
@@ -1872,6 +1874,176 @@ class TimedLabel(BaseModel):
         return groups[0 if part == "day" else 1]
 
 
+# Keep both botanical code spellings. Do not merge them into a molecule.
+LIQUID_TERMS = {
+    EXTRACT_CODE: ("GLYCYRRHIZA EXTRACT", EXTRACT_NAME),
+    "9200004405": ("GLYCYRRHIZAE EXTRACT", "glycyrrhizae extract"),
+    "1212001710": ("METHOXYPHENAMINE HCL", "methoxyphenamine hydrochloride"),
+    "2820000460": ("CAFFEINE HYDRATE", "caffeine"),
+}
+
+
+class LiquidSource(ObservedSource):
+    printed_permit: str | None
+    product_hashes: dict[Digest, Digest]
+    boxes: list[RegistryObservation]
+    references: dict[str, RegistryObservation]
+
+    def valid_link(self, permit: str) -> bool:
+        printed = permit if self.section.startswith("PDF") else None
+        return self.printed_permit == printed and super().valid_link(permit)
+
+    def source_conflict(self, record: dict[str, Any]) -> str | None:
+        if reason := super().source_conflict(record):
+            return reason
+        product = [e["attributes"] for e in record["edges"] if e["source"] == 37]
+        version = record.get("formula_exports", {}).get("37")
+        if rows_digest(product) != self.product_hashes.get(version):
+            return "product_version"
+        if self.boxes and [
+            e["attributes"].get("box_urls")
+            for e in record["edges"]
+            if e["source"] == 39
+        ] != [[b.url for b in self.boxes]]:
+            return "box_version"
+        return None
+
+
+class LiquidFormula(LiquidSource, Formula):
+    section: Literal["1.1", "PDF p.1 成分"]
+    basis: Literal["mL", "100mL"]
+    mg_by_code: dict[Code, Amount] = Field(min_length=6, max_length=9)
+    marks: list[str] | None
+    nomenclature: RegistryObservation
+    extract_label: Literal[
+        "Glycyrrhiza Extract", "Ext. Glycyrrhiza", "Glycyrrhiza Ext."
+    ]
+    heading: str
+
+    def compatible_form(self) -> bool:
+        extra = self.mg_by_code.keys() & LIQUID_TERMS.keys()
+        return (
+            self.form,
+            self.basis,
+            self.section,
+            len(self.mg_by_code),
+            frozenset(extra),
+            bool(self.marks),
+        ) in {
+            (
+                "內服液劑",
+                "100mL",
+                "PDF p.1 成分",
+                8,
+                frozenset({EXTRACT_CODE, "1212001710"}),
+                False,
+            ),
+            ("糖漿劑", "mL", "1.1", 9, frozenset({"9200004405", "1212001710"}), False),
+            ("內服液劑", "mL", "1.1", 6, frozenset({"9200004405"}), True),
+            (
+                "內服液劑",
+                "mL",
+                "1.1",
+                6,
+                frozenset({EXTRACT_CODE, "2820000460"}),
+                False,
+            ),
+        }
+
+    def local_terms(self) -> dict[str, tuple[str, str]]:
+        return {c: LIQUID_TERMS[c] for c in self.mg_by_code if c in LIQUID_TERMS}
+
+    def materials(self) -> dict[str, dict[str, Any]]:
+        result = {}
+        for code, (registered, name) in self.local_terms().items():
+            if name == "caffeine":
+                continue
+            common = {
+                "code": code,
+                "registered": registered,
+                "basis": self.basis,
+                "target": None,
+                "product_unii": None,
+                "ddi_status": "not_assessed",
+            }
+            if code == "1212001710":
+                result[name] = {
+                    **common,
+                    "scope": "registered_material_only",
+                    "declared_mg": self.mg_by_code[code],
+                    "pure_ingredient_mg": None,
+                    "reference_unii": "52V8BVV7FX",
+                }
+            else:
+                result[name] = {
+                    **common,
+                    "scope": "registered_extract_only",
+                    "label_name": self.extract_label,
+                    "extract_mg": self.mg_by_code[code],
+                    "species": None,
+                    "extraction_ratio": None,
+                    "glycyrrhizin_mg": None,
+                    "molecular_identity": None,
+                }
+        return result
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        for code, (term, _) in self.local_terms().items():
+            if {r["成分名稱"] for r in rows if r["成分代碼"] == code} != {term}:
+                return "name_mismatch"
+        if self.marks:
+            return check_groups(self, self.marks, rows)
+        mark = "EACH 100ML CONTAINS:" if self.basis == "100mL" else "EACH ML CONTAINS:"
+        if {r["處方標示"] for r in rows} != {mark}:
+            return "basis"
+        return self.check_amounts(rows)
+
+
+class LiquidStop(LiquidSource):
+    box_mg_by_code: dict[Code, Amount] | None = None
+    section: Literal["1.1", "PDF p.1"]
+    reason: Literal[
+        "hydration",
+        "amount_conflict",
+        "spelling",
+        "extract_name_conflict",
+        "product_name_conflict",
+    ]
+    differences: dict[str, tuple[str, str]] = Field(min_length=1)
+    next_step: str = Field(min_length=1)
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if self.box_mg_by_code is not None:
+            panel = self.box_mg_by_code
+            if (
+                len(rows) != len(panel)
+                or {r["成分代碼"] for r in rows} != panel.keys()
+                or any(
+                    r["處方標示"] != "Each ml contains:"
+                    or r["含量單位"] != "MG"
+                    or r["含量描述"]
+                    or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", r["含量"])
+                    or Decimal(r["含量"]) != Decimal(panel[r["成分代碼"]])
+                    for r in rows
+                )
+            ):
+                return "package_amount"
+        for code, (term, _) in self.differences.items():
+            if (
+                code.isdigit()
+                and self.reason != "amount_conflict"
+                and {r["成分名稱"] for r in rows if r["成分代碼"] == code} != {term}
+            ):
+                return "name_mismatch"
+        if self.reason == "amount_conflict" and [
+            (r["處方標示"], r["含量"], r["含量單位"])
+            for r in rows
+            if r["成分代碼"] == EXTRACT_CODE
+        ] != [("EACH 25ML CONTAINS:", "2.000000", "MG")]:
+            return "changed_row"
+        return None if rows_digest(rows) == self.rows_sha256 else "changed_row"
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[
@@ -1895,12 +2067,14 @@ class FormulationBatch(BaseModel):
         "tw-profile/33",
         "tw-profile/34",
         "tw-profile/35",
+        "tw-profile/36",
     ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
     permits: dict[
         str,
-        PackFormula
+        LiquidFormula
+        | PackFormula
         | DeclaredFormula
         | AluminumFormula
         | ServingFormula
@@ -1948,7 +2122,10 @@ class FormulationBatch(BaseModel):
             raise ValueError("Missing preparation evidence")
         if self.version == "tw-profile/35" and not isinstance(self, PortionBatch):
             raise ValueError("Missing portion evidence")
+        if self.version == "tw-profile/36" and not isinstance(self, LiquidBatch):
+            raise ValueError("Missing liquid evidence")
         allowed = {
+            "tw-profile/36": (LiquidFormula,),
             "tw-profile/35": (PackFormula,),
             "tw-profile/33": (DeclaredFormula,),
             "tw-profile/34": (DeclaredFormula,),
@@ -2153,8 +2330,25 @@ class PortionBatch(FormulationBatch):
         return self
 
 
+class LiquidBatch(FormulationBatch):
+    version: Literal["tw-profile/36"]
+    stops: dict[str, LiquidStop]
+
+    @model_validator(mode="after")
+    def verify_liquids(self) -> LiquidBatch:
+        if (
+            self.permits.keys() & self.stops.keys()
+            or any(not s.valid_link(p) for p, s in self.stops.items())
+            or rows_digest([self.model_dump(mode="json")])
+            != "c1de0cdc97ae8228f8e97cc4133cdfa00d920d50790789065413e1bf75dd165f"
+        ):
+            raise ValueError("Unverified liquid evidence")
+        return self
+
+
 BatchWithStops = (
-    PreparationBatch
+    LiquidBatch
+    | PreparationBatch
     | ObservedBatch
     | ProductNameBatch
     | (CoughBatch | ExtractBatch | PageBatch | HtmlBatch | PdfBatch | MultiBatch)

@@ -26,6 +26,8 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     FormulaSource,
     FormulationBatch,
     HtmlBatch,
+    LiquidBatch,
+    LiquidFormula,
     MultiBatch,
     MultiFormula,
     ObservedBatch,
@@ -429,6 +431,7 @@ class Profiles(Strict):
         "tw-profile/33",
         "tw-profile/34",
         "tw-profile/35",
+        "tw-profile/36",
     ]
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
@@ -700,6 +703,7 @@ class Profiles(Strict):
                 ("tw-profile/32", "tw-profile/33"),
                 ("tw-profile/33", "tw-profile/34"),
                 ("tw-profile/34", "tw-profile/35"),
+                ("tw-profile/35", "tw-profile/36"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
             or bool(self.variants)
@@ -723,6 +727,7 @@ class Profiles(Strict):
                     "tw-profile/33",
                     "tw-profile/34",
                     "tw-profile/35",
+                    "tw-profile/36",
                 }
             )
             or len(self.combinations)
@@ -743,6 +748,7 @@ class Profiles(Strict):
                 "tw-profile/33": 14,
                 "tw-profile/34": 15,
                 "tw-profile/35": 16,
+                "tw-profile/36": 17,
             }.get(batch.version, 0)
             or (
                 self.product_checks is not None
@@ -758,6 +764,7 @@ class Profiles(Strict):
             or (batch.version == "tw-profile/29") != isinstance(batch, CoughBatch)
             or (batch.version in ("tw-profile/33", "tw-profile/34"))
             != isinstance(batch, PreparationBatch)
+            or (batch.version == "tw-profile/36") != isinstance(batch, LiquidBatch)
             or (batch.version == "tw-profile/35") != isinstance(batch, PortionBatch)
             or (batch.version == "tw-profile/32") != isinstance(batch, AluminumBatch)
             or (batch.version == "tw-profile/31") != isinstance(batch, ObservedBatch)
@@ -832,6 +839,16 @@ class Profiles(Strict):
                 code_index[code] = material
         for item in batch.permits.values():
             index = code_index
+            if isinstance(item, LiquidFormula):
+                local = {c: name for c, (_, name) in item.local_terms().items()}
+                if (
+                    local.keys() & index.keys()
+                    or item.materials().keys() & self.ingredients.keys()
+                    or not set(local.values())
+                    <= self.ingredients.keys() | item.materials().keys()
+                ):
+                    raise ValueError("Conflicting liquid identity")
+                index = {**index, **local}
             if isinstance(item, (ProductNameFormula, PackFormula)):
                 if item.code in index or item.ingredient not in self.ingredients:
                     raise ValueError("Conflicting product-local mapping")
@@ -872,6 +889,7 @@ class Profiles(Strict):
                 "tw-profile/33",
                 "tw-profile/34",
                 "tw-profile/35",
+                "tw-profile/36",
                 "tw-profile/16",
                 "tw-profile/17",
                 "tw-profile/18",
@@ -967,6 +985,13 @@ class Profiles(Strict):
                 normalize(ALUMINUM_CODES[formula.code]),
                 ALUMINUM_NAME,
             )
+        if isinstance(formula, LiquidFormula) and not conflict:
+            crosswalk.update(
+                {
+                    c: (normalize(term), name)
+                    for c, (term, name) in formula.local_terms().items()
+                }
+            )
         if isinstance(formula, DeclaredFormula) and not conflict:
             spelling, material = DECLARATIONS[formula.code]
             crosswalk[formula.code] = (normalize(spelling), material)
@@ -1000,7 +1025,9 @@ class Profiles(Strict):
             )
         known = sorted({x["ingredient"] for x in components if x["ingredient"]})
         variant = isinstance(formula, VariantFormula) or (
-            isinstance(formula, (PrintedFormula, MultiFormula, ExtractFormula))
+            isinstance(
+                formula, (PrintedFormula, MultiFormula, ExtractFormula, LiquidFormula)
+            )
             and bool(formula.marks)
         )
         discrepancy = self.salt_conflicts.get(record["permit"])
@@ -1097,7 +1124,8 @@ class Profiles(Strict):
         if not formula and reason in ("ambiguous", "incomplete"):
             for prior in self.combinations:
                 if reason == "incomplete" and not isinstance(
-                    prior, (ExtractBatch, ProductNameBatch, PreparationBatch)
+                    prior,
+                    (ExtractBatch, ProductNameBatch, PreparationBatch, LiquidBatch),
                 ):
                     continue
                 if isinstance(prior, BatchWithStops) and (
@@ -1155,7 +1183,11 @@ class Profiles(Strict):
                 result["formulation_stop"] = "unresolved_day_night"
         if reason != "mapped":
             return result
+        if isinstance(formula, LiquidFormula):
+            result["materials"] = formula.materials()
         for name in known:
+            if name in result.get("materials", {}):
+                continue
             if (
                 isinstance(formula, DeclaredFormula)
                 and name == DECLARATIONS[formula.code][1]

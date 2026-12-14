@@ -205,13 +205,20 @@ def main():
             "r",
             "s",
             "t",
+            "u",
         ):
             raw = (
                 files("pharmacy_mcp")
                 .joinpath(f"data/tw_profile_formulations_20261214{suffix}.json")
                 .read_bytes()
             )
-            if suffix == "t":
+            if suffix == "u":
+                from tw_formulation_liquids import verify_liquids
+
+                from pharmacy_mcp.domain.models.tw_formulation import LiquidBatch
+
+                verify_liquids(args.folder, LiquidBatch.model_validate_json(raw))
+            elif suffix == "t":
                 from tw_formulation_portions import verify_portions
 
                 from pharmacy_mcp.domain.models.tw_formulation import PortionBatch

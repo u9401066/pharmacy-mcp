@@ -22,6 +22,8 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     ExtractStop,
     HtmlFormula,
     HtmlVariants,
+    LiquidFormula,
+    LiquidStop,
     MultiFormula,
     MultiSource,
     ObservedStop,
@@ -139,7 +141,13 @@ async def replay():
             "incomplete"
             if isinstance(
                 stops[p],
-                (ExtractStop, ProductNameStop, PreparationStop, DeclarationStop),
+                (
+                    ExtractStop,
+                    ProductNameStop,
+                    PreparationStop,
+                    DeclarationStop,
+                    LiquidStop,
+                ),
             )
             else "ambiguous",
             None,
@@ -176,7 +184,7 @@ async def replay():
         [
             ("衛署藥製字第034273號", "incomplete", None, None),
             ("衛署藥製字第046051號", "incomplete", None, None),
-            ("衛署藥製字第003809號", "incomplete", None, None),
+            ("衛署藥製字第043803號", "incomplete", None, None),
         ]
     )
     portions = next(
@@ -231,7 +239,8 @@ async def replay():
             raise ValueError("Missing attachment citation")
         if isinstance(formulas.get(permit), VariantFormula) or (
             isinstance(
-                formulas.get(permit), (PrintedFormula, MultiFormula, ExtractFormula)
+                formulas.get(permit),
+                (PrintedFormula, MultiFormula, ExtractFormula, LiquidFormula),
             )
             and doc.marks
         ):
@@ -248,6 +257,7 @@ async def replay():
                 formulas.get(permit),
                 (
                     PageFormula,
+                    LiquidFormula,
                     MultiFormula,
                     CoughFormula,
                     ProductNameFormula,
@@ -304,6 +314,30 @@ async def replay():
                 raise ValueError(f"Missing salt conflict for {permit}")
         entry = formulas.get(permit) or stops.get(permit)
         multi = {}
+        if isinstance(entry, (LiquidFormula, LiquidStop)):
+            refs = {(s.uri, s.version) for s in response.sources}
+            if not all(
+                (ref.url, ref.document_sha256) in refs
+                for ref in [*entry.boxes, *entry.references.values()]
+            ):
+                raise ValueError("Missing liquid references")
+            if isinstance(entry, LiquidFormula):
+                materials = product["materials"]
+                if (
+                    materials != entry.materials()
+                    or (entry.nomenclature.url, entry.nomenclature.document_sha256)
+                    not in refs
+                    or set(materials) & product["mechanisms"].keys()
+                    or any(
+                        q["query"] in {*materials, "methoxyphenamine", "glycyrrhizin"}
+                        for q in product["interaction_queries"]
+                    )
+                ):
+                    raise ValueError("Unsupported material inference")
+                multi["materials"] = materials
+            else:
+                multi["differences"] = product["page_stop"]["differences"]
+            multi["box_versions"] = [v.document_sha256 for v in entry.boxes]
         if isinstance(entry, PackFormula):
             if not {
                 (entry.box.url, entry.box.document_sha256),
@@ -392,6 +426,8 @@ async def replay():
                 DeclaredFormula,
                 PreparationStop,
                 DeclarationStop,
+                LiquidFormula,
+                LiquidStop,
             ),
         ):
             if not any(
@@ -477,6 +513,7 @@ async def replay():
                         PackFormula,
                         ExtractFormula,
                         PageFormula,
+                        LiquidFormula,
                         EmbeddedFormula,
                         ReconciledFormula,
                         SaltFormula,
