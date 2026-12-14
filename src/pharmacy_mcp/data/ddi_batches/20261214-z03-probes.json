@@ -1,0 +1,104 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261214-z03-probes",
+  "observed": "2026-12-14",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "phenotype": {
+      "query": "(noscapine[tiab] AND (warfarin[tiab] OR CYP2C9[tiab]))",
+      "observed": "2026-12-14",
+      "limit": 40,
+      "pmids": [
+        "25527252",
+        "38809387",
+        "20233183",
+        "19282895",
+        "20536185",
+        "35778873",
+        "20668444",
+        "24046330",
+        "17875192",
+        "18303135"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "probe": {
+      "query": "20668444[pmid]",
+      "observed": "2026-12-14",
+      "limit": 1,
+      "pmids": [
+        "20668444"
+      ],
+      "total": 1,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "20668444": {
+      "pmid": "20668444",
+      "title": "Clinically significant CYP2C inhibition by noscapine but not by glucosamine.",
+      "year": "2010",
+      "doi": "10.1038/clpt.2010.107",
+      "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "noscapine",
+        "losartan"
+      ],
+      "searches": [
+        "phenotype",
+        "probe"
+      ],
+      "findings": [
+        {
+          "pmid": "20668444",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "urinary losartan / E3174 probe ratio vs baseline",
+          "direction": "increased",
+          "observation": "同一批 12 名健康受試者，以基線對照 noscapine 期間的 CYP2C9 代謝探針。比值上升支持酵素抑制。另有 glucosamine 期，非三藥合用。未測得此倍數的藥物暴露量、治療效果或出血風險，不能推算 warfarin 劑量。",
+          "pathways": [
+            "CYP2C9"
+          ],
+          "measurements": {
+            "participants": 12.0,
+            "urinary_losartan_to_E3174_ratio_fold": 4.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "noscapine",
+        "omeprazole"
+      ],
+      "searches": [
+        "phenotype",
+        "probe"
+      ],
+      "findings": [
+        {
+          "pmid": "20668444",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "plasma omeprazole / 5-hydroxyomeprazole probe ratio vs baseline",
+          "direction": "increased",
+          "observation": "同一批 12 名健康受試者，以基線對照 noscapine 期間的 CYP2C19 代謝探針。比值上升支持酵素抑制。另有 glucosamine 期，非三藥合用。未測得此倍數的藥物暴露量、治療效果或出血風險，不能推算 warfarin 劑量。",
+          "pathways": [
+            "CYP2C19"
+          ],
+          "measurements": {
+            "participants": 12.0,
+            "plasma_omeprazole_to_5_hydroxyomeprazole_ratio_fold": 3.6
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

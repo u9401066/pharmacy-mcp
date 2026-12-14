@@ -1,0 +1,381 @@
+{
+  "version": "tw-profile/84",
+  "base_sha256": "88755ede63f964ca2a512d55a3d444cf37aaa2c626f44647761c8b39209cc977",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "endpoint_evidence": {
+    "bromovalerylurea": {
+      "source_type": "sedation_and_disposition",
+      "searches": [
+        "(bromisoval[tiab] OR bromovalerylurea[tiab] OR bromisovalum[tiab] OR bromural[tiab]) AND (kinetics OR pharmacokinetics OR metabolism OR sedative OR analgesic OR plasma OR human OR receptor)"
+      ],
+      "studies": [
+        {
+          "pmid": "36462491",
+          "title": "Bromovalerylurea modulates GABA<sub>A</sub> receptor-mediated inhibitory neurotransmission while inducing sleep.",
+          "doi": "10.1016/j.bbrc.2022.11.062",
+          "year": "2023",
+          "abstract_sha256": "fda8288152c898144b0a8ceba2f26d8574b963d26da0bcfd1d7b367a8c6dda89",
+          "observed_at": "2026-12-14T20:36:09.774137Z",
+          "scope": "abstract",
+          "study_context": "以腦電圖分辨睡眠時相，另測錐體神經元自發性 GABA-A 抑制性突觸後電流。",
+          "finding": "大鼠較高劑量下非快速動眼睡眠延長，快速動眼睡眠縮短。切片電流延長，flumazenil 未減弱此現象，不能據此確立人體結合位點。",
+          "model": "isolated_tissue_and_animal",
+          "population": "Wistar 大鼠及大鼠皮質切片",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "NREM_duration",
+              "comparison": "control",
+              "stratum": ">125 mg/kg, rat",
+              "result": "increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "NREM_duration",
+              "comparison": "control",
+              "stratum": "50 mg/kg, rat",
+              "result": "no_effect_observed",
+              "p_value": null
+            },
+            {
+              "endpoint": "REM_duration",
+              "comparison": "control",
+              "stratum": "dose response, rat",
+              "result": "decrease",
+              "p_value": null
+            },
+            {
+              "endpoint": "GABA_A_IPSC_duration",
+              "comparison": "control",
+              "stratum": "cortical slices",
+              "result": "increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "attenuation_by_flumazenil",
+              "comparison": "bromovalerylurea alone",
+              "stratum": "cortical slices",
+              "result": "no_effect_observed",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "41621858",
+          "title": "Caffeine potentiates the dependence induced by central nervous system depressants contained in over-the-counter medications in mice.",
+          "doi": "10.2131/jts.51.131",
+          "year": "2026",
+          "abstract_sha256": "9e024ded197cacaaa1aec340e1c6617e588e18e29b51787df1d5e77be84f787c",
+          "observed_at": "2026-12-14T20:36:09.774137Z",
+          "scope": "abstract",
+          "study_context": "條件性位置偏好試驗，比較單用及併用咖啡因。",
+          "finding": "合用咖啡因時形成位置偏好所需時間縮短。此行為終點不等於人體依賴發生率。",
+          "model": "animal",
+          "population": "小鼠",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "time_to_conditioned_place_preference",
+              "comparison": "bromovalerylurea alone",
+              "stratum": "with caffeine",
+              "result": "decrease",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "8422741",
+          "title": "Characterization of glutathione conjugation in humans: stereoselectivity in plasma elimination pharmacokinetics and urinary excretion of (R)- and (S)-2-bromoisovalerylurea in healthy volunteers.",
+          "doi": "10.1038/clpt.1993.8",
+          "year": "1993",
+          "abstract_sha256": "81bf0fdb6860b8f22800e4d01c2c2c0fe3d95ceae23405f93f7aab6d2f083ffb",
+          "observed_at": "2026-12-14T20:36:09.774137Z",
+          "scope": "abstract",
+          "study_context": "口服消旋 bromisovalum，區分血漿清除與尿中代謝物。",
+          "finding": "R 型血漿清除約為 S 型的 12 倍。尿中對應 mercapturate 累積排泄各為劑量的 26% 與 8%。兩種 GST Mu 表型未見差異。",
+          "model": "human",
+          "population": "12 名健康男性，GST Mu 缺乏與非缺乏各 6 人",
+          "participants": 12,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "plasma_clearance",
+              "comparison": "S enantiomer",
+              "stratum": "R enantiomer",
+              "result": "increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "urinary_mercapturate_fraction",
+              "comparison": "S enantiomer",
+              "stratum": "R enantiomer",
+              "result": "increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "stereoselective_disposition",
+              "comparison": "GST Mu nondeficient",
+              "stratum": "GST Mu deficient",
+              "result": "no_effect_observed",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "TFDA 43 直接同列 bromisovalum 與 bromovalerylurea。人體只測代謝，動物睡眠、切片電流和位置偏好不能證實人體鎮靜機制或複方風險。",
+      "next_step": "追查人體受體、反應與暴露對應資料，分開消旋體、個別異構物與劑型。"
+    },
+    "noscapine": {
+      "source_type": "cough_and_cyp",
+      "searches": [
+        "(noscapine[ti] AND (cough[ti] OR antitussive[ti] OR antitussives[ti]))",
+        "(noscapine[tiab] AND (warfarin[tiab] OR CYP2C9[tiab]))"
+      ],
+      "studies": [
+        {
+          "pmid": "527635",
+          "title": "Comparison of the antitussive effects of codeine phosphate 20 mg, dextromethorphan 30 mg and noscapine 30 mg using citric acid-induced cough in normal subjects.",
+          "doi": "10.1007/BF00568199",
+          "year": "1979",
+          "abstract_sha256": "1f406ec89a973e12c153a652b5b84ccc100ce0b23ea585fd006fca1e45f36945",
+          "observed_at": "2026-12-14T20:36:46.975682Z",
+          "scope": "abstract",
+          "study_context": "檸檬酸誘發咳嗽，比較 noscapine、codeine、dextromethorphan 及安慰劑。",
+          "finding": "摘要僅報 codeine 優於安慰劑。各藥差異出現在 2.5 小時，1.25 小時未見。不能解讀為各藥等效。",
+          "model": "human",
+          "population": "18 名健康受試者",
+          "participants": 18,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "citric_acid_cough_protection",
+              "comparison": "placebo",
+              "stratum": "noscapine 30 mg",
+              "result": "superiority_not_shown",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "12903913",
+          "title": "Interaction of noscapine with the bradykinin mediation of the cough response.",
+          "doi": "10.1556/APhysiol.90.2003.2.7",
+          "year": "2003",
+          "abstract_sha256": "e177dfc602d34f9d464f01f4a55419a15e6064adf5c01674c90a3756a35ece1d",
+          "observed_at": "2026-12-14T20:36:46.975682Z",
+          "scope": "abstract",
+          "study_context": "辣椒素誘發咳嗽，分開觀察 ACE 抑制劑及 B2 受體促效劑引起的咳嗽增強。",
+          "finding": "Noscapine 逆轉咳嗽增強，支持 bradykinin 參與的假說。此模型不能指定人體受體。",
+          "model": "animal",
+          "population": "天竺鼠",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "potentiated_capsaicin_cough",
+              "comparison": "ACE inhibitor or FR190997 without noscapine",
+              "stratum": null,
+              "result": "decrease",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "16109080",
+          "title": "Noscapine suppresses angiotensin converting enzyme inhibitors-induced cough.",
+          "doi": "10.1111/j.1440-1797.2005.00429.x",
+          "year": "2005",
+          "abstract_sha256": "3d1bf77a8a5b4dbe66ecc0ccf27b6f265333410b10209cf3acf2ed46a5553537",
+          "observed_at": "2026-12-14T20:36:46.975682Z",
+          "scope": "abstract",
+          "study_context": "611 人接受評估，65 人發生咳嗽，其中 21 名中重度咳嗽者持續使用 ACE 抑制劑並接受 noscapine。",
+          "finding": "21 人中 19 人於 4 至 9 天內咳嗽消失，摘要未列同期未治療對照。不可用 611 或 65 為治療分母。",
+          "model": "human",
+          "population": "使用 ACE 抑制劑的高血壓病人",
+          "participants": 21,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "cough_resolution",
+              "comparison": "no concurrent control reported",
+              "stratum": "19/21, days 4-9",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "38809387",
+          "title": "A Semi-Mechanistic Population Pharmacokinetic Model of Noscapine in Healthy Subjects Considering Hepatic First-Pass Extraction and CYP2C9 Genotypes.",
+          "doi": "10.1007/s40268-024-00466-6",
+          "year": "2024",
+          "abstract_sha256": "9fa811e00d8b3d3566042a0c4515b5c0c7a9f50e280c49e7ad9761dad74b7430",
+          "observed_at": "2026-12-14T20:36:46.975682Z",
+          "scope": "abstract",
+          "study_context": "隨機交叉比較兩種口服液劑，DRKS00017760。另評估 CYP2C9 預測表型及體重與表觀清除的關係。",
+          "finding": "試驗劑型相對參考劑型的 Cmax 比值 0.784，AUC 比值 0.827。兩者為劑型比較，不能當成併用其他藥物的變化。",
+          "model": "human",
+          "population": "健康志願者",
+          "participants": 48,
+          "count_basis": "enrolled",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "noscapine_Cmax",
+              "comparison": "reference liquid formulation",
+              "stratum": null,
+              "result": "decrease",
+              "p_value": null
+            },
+            {
+              "endpoint": "noscapine_AUC",
+              "comparison": "reference liquid formulation",
+              "stratum": null,
+              "result": "decrease",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "20668444",
+          "title": "Clinically significant CYP2C inhibition by noscapine but not by glucosamine.",
+          "doi": "10.1038/clpt.2010.107",
+          "year": "2010",
+          "abstract_sha256": "91d12e97a0bbc6f6f2fe0fc78016765a53acec9cda961eb7cb672d7c85515b3c",
+          "observed_at": "2026-12-14T20:36:46.975682Z",
+          "scope": "abstract",
+          "study_context": "分別在基線、使用 noscapine 及使用 glucosamine 期間測 CYP 活性指標。",
+          "finding": "Noscapine 期間尿液 losartan/E3174 比值升至 4.9 倍，血漿 omeprazole/5-hydroxyomeprazole 比值升至 3.6 倍，支持 CYP2C9 與 CYP2C19 受抑制。",
+          "model": "human",
+          "population": "12 名健康受試者",
+          "participants": 12,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "urinary_losartan_E3174_ratio",
+              "comparison": "baseline",
+              "stratum": null,
+              "result": "increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "plasma_omeprazole_5_hydroxyomeprazole_ratio",
+              "comparison": "baseline",
+              "stratum": null,
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "24046330",
+          "title": "Characterization of inhibition kinetics of (S)-warfarin hydroxylation by noscapine: implications in warfarin therapy.",
+          "doi": "10.1124/dmd.113.053330",
+          "year": "2013",
+          "abstract_sha256": "36a84d11facd44426ce2a97c0c74cf696c1126f19fbbc6c0a5c8b901e3a9da20",
+          "observed_at": "2026-12-14T20:36:46.975682Z",
+          "scope": "abstract",
+          "study_context": "S-warfarin 7-羥化反應，考察時間依賴性和 CYP2C9 變異。",
+          "finding": "觀察到代謝抑制。不同基因型模型預測的暴露增幅上限為 7 倍，並非人體量測。",
+          "model": "in_vitro_model",
+          "population": "人肝微粒體及重組 CYP2C9",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "S_warfarin_7_hydroxylation",
+              "comparison": "without noscapine",
+              "stratum": null,
+              "result": "decrease",
+              "p_value": null
+            },
+            {
+              "endpoint": "S_warfarin_exposure",
+              "comparison": "model without noscapine",
+              "stratum": "genotype-dependent projection",
+              "result": "predicted_increase",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "20233183",
+          "title": "Time-dependent inhibition (TDI) of CYP3A4 and CYP2C9 by noscapine potentially explains clinical noscapine-warfarin interaction.",
+          "doi": "10.1111/j.1365-2125.2009.03572.x",
+          "year": "2010",
+          "abstract_sha256": "0819c56d77b99d408a34b8d4c3d361a41a85c2ffccc3e46ab79ae8918d30aa75",
+          "observed_at": "2026-12-14T20:36:46.975682Z",
+          "scope": "abstract",
+          "study_context": "比較可逆抑制與時間依賴抑制模型，分別使用總濃度及游離濃度。",
+          "finding": "以總 Cmax 預測的 S-warfarin AUC 增幅分別為 1.5% 及 110.9%。不同模型預測不可合併，均未實測 INR 或出血。",
+          "model": "in_vitro_model",
+          "population": "人肝微粒體及體外外推模型",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "S_warfarin_AUC",
+              "comparison": "model without noscapine",
+              "stratum": "reversible, total Cmax",
+              "result": "predicted_increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "S_warfarin_AUC",
+              "comparison": "model without noscapine",
+              "stratum": "time-dependent, total Cmax",
+              "result": "predicted_increase",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "檸檬酸誘發試驗、ACE 抑制劑相關咳嗽與代謝探針是不同終點。體外預測不是人體 warfarin 暴露、INR 或出血數值。未證明台灣複方療效、鹽型等量或可替代性。",
+      "next_step": "追查人體同時暴露、基因型與 INR 原始時序。另查有對照的 ACE 抑制劑相關咳嗽資料。"
+    }
+  },
+  "identity_evidence": {
+    "potassium guaiacolsulfonate": {
+      "source_type": "reference_material",
+      "searches": [
+        "(guaiacolsulfonate[tiab] OR guaiacol sulfonate[tiab] OR sulfoguaiacol[tiab] OR potassium guaiacolsulfonate[tiab] OR guaiacolsulphonate[tiab] OR potassium guaiacolsulphonate[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "6491940",
+          "title": "Determination of the chemical constituents and spectral properties of commercial and NF reference standard potassium guaiacolsulfonate: implications of the findings on compendial analytical methodology.",
+          "doi": "10.1002/jps.2600730911",
+          "year": "1984",
+          "abstract_sha256": "086c4cd01bdda3263c429e8911194638676541df4799735e4529784a06d55036",
+          "observed_at": "2026-12-14T20:36:10.099727Z",
+          "scope": "abstract",
+          "study_context": "以 HPLC 和光譜分析商業原料與 NF 參考標準品。",
+          "finding": "受測商業原料含 4-及 5-磺酸鉀異構物，以 4-位為主。該標準品為 4-位異構物。"
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "僅為原料分析，無法判定台灣個別產品的異構物比例、臨床標的或排痰效應。不可借用 guaifenesin 研究。",
+      "next_step": "另查明確使用 potassium guaiacolsulfonate 的人體排痰或清除研究。分析法、標準品與不同鹽類不能補足此缺口。"
+    }
+  }
+}

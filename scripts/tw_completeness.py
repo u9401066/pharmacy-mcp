@@ -281,7 +281,17 @@ def target_evidence(product):
                     for s in group.get("studies", [])
                 }
             ),
+            **(
+                {
+                    "identity_only_pmids": [
+                        s["pmid"] for s in item["identity_evidence"]["studies"]
+                    ]
+                }
+                if "identity_evidence" in item
+                else {}
+            ),
             "next_step": experimental.get("next_step")
+            or item.get("identity_evidence", {}).get("next_step")
             or (
                 "查原研究的物質、受體或終點、暴露及適用族群，保留多標的和實驗限制。"
                 if studies or experimental

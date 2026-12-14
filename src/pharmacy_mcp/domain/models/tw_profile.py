@@ -48,6 +48,7 @@ from pharmacy_mcp.domain.models.tw_experimental import (
     FormComparison,
     GlucoseEvidence,
     HumanMetabolism,
+    IdentityEvidence,
     IsomerEvidence,
     PackCheck,
     compare_challenges,
@@ -650,6 +651,7 @@ class MechanismBatch(Strict):
     am404: AM404Evidence | None = None
     isomer_evidence: IsomerEvidence | None = None
     endpoint_evidence: dict[str, EndpointEvidence] = Field(default_factory=dict)
+    identity_evidence: dict[str, IdentityEvidence] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -727,6 +729,7 @@ class MechanismBatch(Strict):
         "tw-profile/81",
         "tw-profile/82",
         "tw-profile/83",
+        "tw-profile/84",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -825,6 +828,7 @@ class Profiles(Strict):
         "tw-profile/81",
         "tw-profile/82",
         "tw-profile/83",
+        "tw-profile/84",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -850,6 +854,7 @@ class Profiles(Strict):
     am404: AM404Evidence | None = None
     isomer_evidence: IsomerEvidence | None = None
     endpoint_evidence: dict[str, EndpointEvidence] = Field(default_factory=dict)
+    identity_evidence: dict[str, IdentityEvidence] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -1010,6 +1015,7 @@ class Profiles(Strict):
                 ("tw-profile/80", "tw-profile/81"),
                 ("tw-profile/81", "tw-profile/82"),
                 ("tw-profile/82", "tw-profile/83"),
+                ("tw-profile/83", "tw-profile/84"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1172,7 +1178,33 @@ class Profiles(Strict):
             result.citrate = deepcopy(batch.citrate)
         elif batch.citrate:
             raise ValueError("Unexpected citrate evidence")
-        if batch.version == "tw-profile/83":
+        if batch.identity_evidence and batch.version != "tw-profile/84":
+            raise ValueError("Unexpected analytical evidence")
+        if batch.version == "tw-profile/84":
+            groups = batch.endpoint_evidence
+            identities = batch.identity_evidence
+            if (
+                batch.entries
+                or set(groups) != {"bromovalerylurea", "noscapine"}
+                or set(identities) != {"potassium guaiacolsulfonate"}
+                or self.identity_evidence
+                or self.endpoint_evidence.keys() & groups.keys()
+                or any(
+                    self.ingredients[name].target is not None
+                    for name in (*groups, *identities)
+                )
+                or rows_digest(
+                    [
+                        {name: e.model_dump(mode="json") for name, e in group.items()}
+                        for group in (groups, identities)
+                    ]
+                )
+                != "0ef321e9012fc63fbd7d1ab17e126f57a398de5e8ad10577b699b131e93031e9"
+            ):
+                raise ValueError("Changed ingredient study scope or observations")
+            result.endpoint_evidence = {**self.endpoint_evidence, **deepcopy(groups)}
+            result.identity_evidence = deepcopy(identities)
+        elif batch.version == "tw-profile/83":
             endpoints = batch.endpoint_evidence
             if (
                 batch.entries
@@ -2815,6 +2847,10 @@ class Profiles(Strict):
             ):
                 result["mechanisms"][name]["isomer_evidence"] = (
                     self.isomer_evidence.for_ingredient(name)
+                )
+            if identity := self.identity_evidence.get(name):
+                result["mechanisms"][name]["identity_evidence"] = identity.model_dump(
+                    mode="json"
                 )
             if endpoint := self.endpoint_evidence.get(name):
                 result["mechanisms"][name]["endpoint_evidence"] = endpoint.model_dump(

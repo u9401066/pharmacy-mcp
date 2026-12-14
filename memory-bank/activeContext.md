@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[第 84 版](../docs/curation.md#ingredient-endpoints)使用證據包 2026.12.14.84、r12、健保 r2 及 probes 待辦。剩 332 組研究配對。只有原料分析的 67 組維持缺口。臨床 warfarin 暴露、INR 未由模型證實。
+
 [錠劑重播](../docs/antibiotic-handoff.md#tablet-replay)無原件可重播查詢。原件模式需要同版兩次取件，包裝只核實指紋，不能用新下載的動態網頁指紋覆蓋舊版。
 
 證據包 2026.12.14.83.2 追加 [tablet_evidence](../docs/antibiotic-handoff.md#tablet-evidence)，十份 TFDA 與健保重取一致。共用仿單的 20、100 mg 按證分開，切勿以鹽重填入活性量。來源有效日未明。

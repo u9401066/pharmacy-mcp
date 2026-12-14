@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/83"
+    assert data["schema"] == "tw-profile/84"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -8837,3 +8837,63 @@ def test_cannot_reassign_cough_sound_result_to_cough_frequency():
     study.observations[1].p_value = study.observations[0].p_value
     with pytest.raises(ValueError, match="Changed endpoint evidence"):
         old.extend(batch, version)
+
+
+@pytest.mark.asyncio
+async def test_probe_measurements_are_not_warfarin_exposure_or_chemical_identity(
+    tmp_path, monkeypatch
+):
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles()
+
+    def codes(name):
+        return list(book.ingredients[name].names.items())[:1]
+
+    raw = "potassium guaiacolsulfonate"
+    h = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {
+            "N": codes("noscapine"),
+            "P": codes(raw),
+            "U": codes("bromovalerylurea"),
+            "Z": codes("noscapine") + [("0000", "unknown")],
+        },
+    )
+    case = await read(h, "N", interactor="losartan")
+    (link,) = case["ddi"]
+    assert set(link["result"]["research"]) == {"20668444"}
+    group = case["products"][0]["mechanisms"]["noscapine"]["endpoint_evidence"]
+    studies = {s["pmid"]: s for s in group["studies"]}
+    assert studies["527635"]["observations"][0]["result"] == "superiority_not_shown"
+    assert studies["16109080"]["participants"] == 21
+    for pmid in ("20233183", "24046330"):
+        assert studies[pmid]["model"] == "in_vitro_model"
+        assert studies[pmid]["observations"][-1]["result"] == "predicted_increase"
+    no_direct = await read(h, "N", interactor="warfarin")
+    assert not no_direct["ddi"][0]["result"]["claims"]
+    identity = (await read(h, "P"))["products"][0]["mechanisms"][raw]
+    assert identity["identity_evidence"]["studies"][0]["pmid"] == "6491940"
+    assert identity["target"] is None and "endpoint_evidence" not in identity
+    sedation = (await read(h, "U"))["products"][0]["mechanisms"]["bromovalerylurea"][
+        "endpoint_evidence"
+    ]
+    assert [s["pmid"] for s in sedation["studies"] if s["model"] == "human"] == [
+        "8422741"
+    ]
+    stopped = await read(h, "Z", interactor="losartan")
+    assert not stopped["products"][0]["mechanisms"] and not stopped["ddi"]
+
+
+def test_reject_promotion_of_model_to_observed_effect():
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    prior, digest = load_profiles("20261214az")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214ba.json")
+    )
+    batch.endpoint_evidence["noscapine"].studies[-1].observations[0].result = "increase"
+    with pytest.raises(ValueError, match="ingredient study scope"):
+        prior.extend(batch, digest)

@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+0c7aded 後補 bromovalerylurea 61 組與 noscapine 39 組，重播 327 張含終點研究及 171 張停止案例。兩項[探針研究結果](../docs/architecture/ddi-evidence.md#noscapine)同屬 PMID 20668444。固定 110/117 組，擴充後 112/119。
+
 837f3e0 後加入[錠劑重播](../docs/antibiotic-handoff.md#tablet-replay)，三張藥證的每錠量與鹽重分開，反例在兩張錯配的藥證均停止。
 
 ae32885 後核對三張藥證、11 份包裝及一份歷史仿單。[每錠觀測](../docs/antibiotic-handoff.md#tablet-evidence)保留 025757 和 028210 缺基準停止。026692 限既有候選。52/82 與固定群組映射未變。

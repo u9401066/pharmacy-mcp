@@ -1,0 +1,431 @@
+{
+  "queue_sha256": "07ca26ab61238fbdd1e3b8db146195a622f0532043987ab70fdd1aeb6bb22b57",
+  "snapshot": "0c8fd28a905a32409a7b2c8a49f40ad40d28a2cbcb495ea751f8e508645d8ccd",
+  "regulatory_sha256": "c262a4b1b614fca9fbe67bd0d4bb371e11b712a52a332d1b76606a1c46d84c8a",
+  "scope_sha256": "94fe1fe65fe6b9301ba13d13e20cf90a810e2c4c9d78d0c39f604c12921bf2b7",
+  "case_sha256": "f41a5657e22bdc3ab96cd7402fccea7b29e49f2e70806d862c85a9f4019d2794",
+  "pk_sha256": "9eafa63ccf25a66f249fd390e82a60cc6ef8eb2718c392fabdd2f09f64c5b233",
+  "pairs": 119,
+  "counts": {
+    "endpoint": 8,
+    "signal": 6
+  },
+  "review": "pending_expert_review",
+  "actions_by_source": {
+    "search_history": 5,
+    "endpoint_scope": 2,
+    "regulatory_review": 4,
+    "case_report": 1,
+    "pk_table": 2
+  },
+  "pending": [
+    {
+      "pair": [
+        "apixaban",
+        "heparin"
+      ],
+      "scope": "endpoint",
+      "uncertainty": "not_assessed",
+      "linked_pmids": [
+        "28735423",
+        "29579168",
+        "31104262",
+        "32528566",
+        "36983237",
+        "38803134"
+      ],
+      "signals": [],
+      "actions": [
+        {
+          "source": "search_history",
+          "remaining": "已查得當晨或持續 apixaban 加術中 UFH 的術後出血及 30 日重大出血，兩研究均無未加 UFH 對照，無法判定重疊期事件數或額外風險。",
+          "next_step": "查事件時間、UFH 停用或逆轉時間、重疊期暴露分母與可比的未加 UFH 組。分開術前停藥、序貫換藥、檢驗指標及未明示肝素類型的研究。"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "apixaban",
+        "st. john's wort"
+      ],
+      "scope": "endpoint",
+      "uncertainty": "not_assessed",
+      "linked_pmids": [],
+      "signals": [],
+      "actions": [
+        {
+          "source": "endpoint_scope",
+          "basis": "class_warning",
+          "stop": "不可將類別警語或 rifampicin 的觀察值當作聖約翰草對 apixaban 的實測值。",
+          "next_step": "追查指明 Hypericum 製劑、hyperforin 含量、給藥途徑及 apixaban 暴露的研究組。",
+          "references": [
+            {
+              "file": "eliquis-product.pdf",
+              "url": "https://www.ema.europa.eu/en/documents/product-information/eliquis-epar-product-information_en.pdf",
+              "sha256": "2c0830820630062f4840bfa3480c75f2e906f4d88046edf420c3e31195b50b2d",
+              "title": "EMA · Eliquis 2.5 mg",
+              "locator": "SmPC §§4.4, 4.5 pp. 10–11",
+              "observed_on": "2026-12-14",
+              "jurisdiction": "EU",
+              "effective_date": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "boceprevir",
+        "simvastatin"
+      ],
+      "scope": "endpoint",
+      "uncertainty": "not_assessed",
+      "linked_pmids": [],
+      "signals": [],
+      "actions": [
+        {
+          "source": "endpoint_scope",
+          "basis": "historical_contraindication",
+          "stop": "歷史歐盟禁忌未提供此配對的實測暴露量。不得轉用其他 statin 數值或判定台灣現行標示。",
+          "next_step": "按 P08124 追查完整試驗報告與研究承諾履行情形，核對是否另有 simvastatin 或其酸型的實測組。",
+          "references": [
+            {
+              "file": "victrelis.pdf",
+              "url": "https://www.ema.europa.eu/en/documents/assessment-report/victrelis-epar-public-assessment-report_en.pdf",
+              "sha256": "98894b54630dd233d0b73566b9a5f9067814769989859789b4d2b976fbe95d20",
+              "title": "EMA/CHMP/314280/2011 · Victrelis",
+              "locator": "2011-05-26 p. 35",
+              "observed_on": "2026-12-14",
+              "jurisdiction": "EU",
+              "effective_date": null
+            },
+            {
+              "file": "victrelis-post.pdf",
+              "url": "https://www.ema.europa.eu/en/documents/procedural-steps-after/victrelis-epar-procedural-steps-taken-scientific-information-after-authorisation_en.pdf",
+              "sha256": "d1bb94189b164987fafdee79e3855370a3643a66d5f4a46ba23265d0646981bd",
+              "title": "EMA/757077/2017 · Victrelis",
+              "locator": "II/0005 pp. 14–15",
+              "observed_on": "2026-12-14",
+              "jurisdiction": "EU",
+              "effective_date": null
+            },
+            {
+              "file": "victrelis-product.pdf",
+              "url": "https://www.ema.europa.eu/en/documents/product-information/victrelis-epar-product-information_en.pdf",
+              "sha256": "02a5f43971930a645377e15f263305cfaa0bcb2d49b29ef1c8c1251e69f3c8e8",
+              "title": "EMA · Victrelis",
+              "locator": "SmPC §§4.3, 4.5 pp. 5, 8–9, 14",
+              "observed_on": "2026-12-14",
+              "jurisdiction": "EU",
+              "effective_date": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "conivaptan",
+        "digoxin"
+      ],
+      "scope": "endpoint",
+      "uncertainty": "not_assessed",
+      "linked_pmids": [],
+      "signals": [],
+      "actions": [
+        {
+          "source": "regulatory_review",
+          "nda": "NDA021697",
+          "status": "partial_human_pk",
+          "remaining": "048 的 AUC0–24 與仿單 AUC 增幅 43% 相符。Cmin 133% 的數字雖相近，仿單未指明血清濃度的採樣點。兩試驗設計不同，不能外推至靜脈 conivaptan。",
+          "next_step": "追查 048 完整試驗報告的檢體、digoxin 途徑與仿單 7.2 的濃度定義。",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2005/021697s000_Vaprisol_BIOPHARMR.pdf",
+          "sha256": "7e4aa4959c24787658bd08a5b335a8e8947d73a478494856ad4b3e33c079e1df",
+          "trials": [
+            {
+              "trial": "011",
+              "locator": "§2.4.4 pp.31–32, Table 20 (PDF 43–44)"
+            },
+            {
+              "trial": "048",
+              "locator": "§2.4.4 p.32, Table 21 (PDF 44)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "digoxin",
+        "rabeprazole"
+      ],
+      "scope": "endpoint",
+      "uncertainty": "unresolved",
+      "linked_pmids": [],
+      "signals": [],
+      "actions": [
+        {
+          "source": "regulatory_review",
+          "nda": "NDA020973",
+          "status": "partial_human_pk",
+          "remaining": "已查得穩態 AUC0–24 與峰值。AUC 增幅與 digoxin 仿單相符。峰值不能代入未指明採樣點的血清濃度。試驗與 Aciphex 仿單的 digoxin 維持量相差十倍，是否同一試驗尚待確認。",
+          "next_step": "兩函未解釋維持量。查 SUPPL-33 送審仿單修訂對照及原試驗報告，另核實檢體及採樣點。不得由版本重複推定劑量。",
+          "stop": "do_not_infer_dose",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/99/20973_Aciphex_clinphrmr_P10.pdf",
+          "sha256": "dd971a38dbc3afc591202a94de1cdd60db67263637b363d0399463ba1680e2a4",
+          "trials": [
+            {
+              "trial": "E3810-A001-102",
+              "locator": "Part 10 pp.132–136, Tables 1–3 p.135, Conclusions p.136 (PDF 8–12)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "digoxin",
+        "ranolazine"
+      ],
+      "scope": "endpoint",
+      "uncertainty": "not_assessed",
+      "linked_pmids": [],
+      "signals": [],
+      "actions": [
+        {
+          "source": "regulatory_review",
+          "nda": "NDA021526",
+          "status": "partial_human_pk",
+          "remaining": "兩項試驗評估血漿藥動學。健康男性與心衰竭患者、組間與組內比較不同，無法確認 digoxin 仿單所列血清濃度增加 50% 的原試驗或採樣點。",
+          "next_step": "追查 digoxin 仿單第 7.2 節血清濃度的原始引用與採樣時間。不得以最接近 150% 的數字配對。",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2006/021526_s000_Ranexa_BioPharmr.pdf",
+          "sha256": "9f30c605b6294ac24619a510626e2e3ad1a3b0e65b98c3574f0f65afc3b68580",
+          "trials": [
+            {
+              "trial": "CVT 3021",
+              "locator": "pp.197–203, Table 1 p.202 + Interaction Analysis p.203 (PDF 249–254)"
+            },
+            {
+              "trial": "CVT 3011",
+              "locator": "pp.206–210, PK table p.208 (PDF 257–261)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "dronedarone",
+        "simvastatin"
+      ],
+      "scope": "endpoint",
+      "uncertainty": "not_assessed",
+      "linked_pmids": [],
+      "signals": [],
+      "actions": [
+        {
+          "source": "regulatory_review",
+          "nda": "NDA022425",
+          "status": "partial_human_pk",
+          "remaining": "已取得人體暴露資料。暴露比不能量化肌病或橫紋肌溶解風險。",
+          "next_step": "查明併用個別 statin 的肌病與橫紋肌溶解病例數、分母及比較組。",
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2009/022425s000_ClinPharm_P2.pdf",
+          "sha256": "d6c9cf8ab8012919c25a6079c5377f2657db45270b1f7dab498f737059a67702",
+          "trials": [
+            {
+              "trial": "INT 4880",
+              "locator": "§4.2.22 pp.194–200, Table 144 p.199 (PDF 37)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "simvastatin",
+        "voriconazole"
+      ],
+      "scope": "endpoint",
+      "uncertainty": "not_assessed",
+      "linked_pmids": [],
+      "signals": [],
+      "actions": [
+        {
+          "source": "case_report",
+          "doi": "10.18773/austprescr.2012.040",
+          "endpoint": "rhabdomyolysis",
+          "remaining": "未提供 simvastatin 或其酸型的暴露測量及肌病風險分母。",
+          "next_step": "分別查母藥與酸型的人體藥動學資料，以及有比較組與分母的肌病研究。",
+          "stop": "單一病例不能確定因果、估計發生率或補入藥動學比值。",
+          "reference": {
+            "url": "https://australianprescriber.tg.org.au/assets/00f051c86d629a23-7ffc28311330-7cfe201d1feb0e48083ceeeca319fb760cfccfc1afad87181c2fdbde72d4.pdf",
+            "sha256": "439ce95b1bbd468fdcf99c623a0d90b09a2a725cf7e516e95e52bb452ace0bb0",
+            "observed_at": "2026-12-14T10:07:21.730102Z"
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "captopril",
+        "digoxin"
+      ],
+      "scope": "signal",
+      "uncertainty": "unresolved",
+      "linked_pmids": [
+        "11471775",
+        "1711623",
+        "2562844",
+        "3524169",
+        "7971502"
+      ],
+      "signals": [
+        "discordant_results"
+      ],
+      "actions": [
+        {
+          "source": "search_history",
+          "remaining": "新增雙盲試驗和開放研究及 NYHA II 男性資料。血清濃度上升仍與其他研究不一致，腎功能與病情分層不足以合併。",
+          "next_step": "查病情分層及腎功能配對的 PK 資料。"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "clarithromycin",
+        "digoxin"
+      ],
+      "scope": "signal",
+      "uncertainty": "unresolved",
+      "linked_pmids": [
+        "12362931",
+        "12848773",
+        "20724802",
+        "9296239"
+      ],
+      "signals": [
+        "context_difference"
+      ],
+      "actions": [
+        {
+          "source": "pk_table",
+          "reference": {
+            "file": "PMC1884337.html",
+            "observed_on": "2026-12-14",
+            "sha256": "0d210c5e58178c2a52e2dd7baca5c44110e8b7c4732e70a6b81f6505f07ec788",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1884337/"
+          },
+          "pmid": "12848773",
+          "locator": "Methods, Table 1 and footnotes, Results",
+          "remaining": "與 PMID 12362931 的條件差異仍在，尚無法定量拆分腸道與腎臟作用。",
+          "stop": "靜脈子組僅 3 人且提前停止，未列差值信賴區間及 p 值。勿合併途徑或將總腎清除率與非腎絲球清除率混用。",
+          "next_step": "核對對照研究的採樣、併用時序、尿液回收及個體配對值。"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "clopidogrel",
+        "esomeprazole"
+      ],
+      "scope": "signal",
+      "uncertainty": "unresolved",
+      "linked_pmids": [
+        "21696537",
+        "22093203",
+        "23474843",
+        "25891840",
+        "26549402",
+        "31660706"
+      ],
+      "signals": [
+        "discordant_results"
+      ],
+      "actions": [
+        {
+          "source": "search_history",
+          "remaining": "新增 CYP2C19 分層、VASP-PRI 與 LTA 研究，未見顯著組間差異不代表等效。既有相異結果保留，對照與抗血小板方案不一。",
+          "next_step": "按 CYP2C19、對照及血小板檢測方法分層。"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "digoxin",
+        "erythromycin"
+      ],
+      "scope": "signal",
+      "uncertainty": "unresolved",
+      "linked_pmids": [
+        "12362931",
+        "20724802",
+        "2800579",
+        "7266632"
+      ],
+      "signals": [
+        "context_difference"
+      ],
+      "actions": [
+        {
+          "source": "search_history",
+          "remaining": "再查命中 PMID 12362931 的靜脈研究，無法用總腎清除變化排除口服後腸菌還原途徑。病例與健康志願者也缺乏相同基線。",
+          "next_step": "查相同受試者的口服及靜脈對照，並依還原產物排出狀態、腎功能和抗生素暴露分層。"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "edoxaban",
+        "itraconazole"
+      ],
+      "scope": "signal",
+      "uncertainty": "unresolved",
+      "linked_pmids": [
+        "34273071"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ],
+      "actions": [
+        {
+          "source": "pk_table",
+          "reference": {
+            "file": "PMC8761715.html",
+            "observed_on": "2026-12-14",
+            "sha256": "e8e59cfb5aebe98dadec7144c795640583a59832a051e57c951b712897ea4f14",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8761715/"
+          },
+          "pmid": "34273071",
+          "locator": "Table 2",
+          "remaining": "正文的 AUC 與 Cmax 倍數亦出現在 isavuconazole 段落，無從確定原因。",
+          "stop": "僅限健康受試者的微劑量與短期暴露。組內顯著性不能用於藥間排名，勿外推治療劑量、出血或替代性。 AUC 與 Cmax 僅保留方向，禁採正文倍數或由表格反算。",
+          "next_step": "需作者的估計方法、原始配對值或正式更正。"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "rosuvastatin",
+        "warfarin"
+      ],
+      "scope": "signal",
+      "uncertainty": "unresolved",
+      "linked_pmids": [
+        "16027403",
+        "16133549",
+        "22149769",
+        "32533893"
+      ],
+      "signals": [
+        "discordant_results"
+      ],
+      "actions": [
+        {
+          "source": "search_history",
+          "remaining": "新增健康人調整至穩態後的交叉試驗。起始 INR、族群與觀察時窗仍異，不能直接換算臨床出血風險。",
+          "next_step": "追查基線 INR、劑量調整與抗凝穩定度。"
+        }
+      ]
+    }
+  ]
+}

@@ -904,10 +904,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-ufh-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-probes-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 117 and result["counts"] == {"endpoint": 8, "signal": 6}
+    assert result["pairs"] == 119 and result["counts"] == {"endpoint": 8, "signal": 6}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -1166,3 +1166,35 @@ def test_ufh_raw_replay_rejects_source_drift_and_mixed_arms(tmp_path):
     arms[3] = arms[0]
     with pytest.raises(ValueError, match="matched arms"):
         replay["matched_counts"]([header, arms], patients)
+
+
+def test_noscapine_probe_ratios_are_two_pairs_in_one_cohort():
+    cli = runpy.run_path(str(SCRIPT))
+    before = cli["audit"]("20261214-z02-ufh")
+    after = cli["audit"]("20261214-z03-probes")
+    delta = cli["diff"](before, after)
+    saved = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-probes.json"
+    assert json.loads(json.dumps(delta)) == json.loads(saved.read_bytes())
+    assert (after["pairs"], after["linked_pairs"], after["papers"]) == (119, 112, 112)
+    assert delta["fixed_pairs"] == 117 and delta["linked_after_on_baseline"] == 110
+    assert delta["added_pmids"] == ["20668444"]
+    assert len(delta["unlinked"]) == 7 and len(delta["open"]) == 14
+    for partner, pathway, metric, value in (
+        ("losartan", "CYP2C9", "urinary_losartan_to_E3174_ratio_fold", 4.9),
+        (
+            "omeprazole",
+            "CYP2C19",
+            "plasma_omeprazole_to_5_hydroxyomeprazole_ratio_fold",
+            3.6,
+        ),
+    ):
+        for a, b in [("noscapine", partner), (partner, "noscapine")]:
+            page = lookup(a, partner=b)
+            (claim,) = page["claims"]
+            assert (
+                claim["affected"] == partner and claim["coadministered"] == "noscapine"
+            )
+            assert claim["pathways"] == [pathway]
+            (study,) = claim["studies"]
+            assert study["pmid"] == "20668444"
+            assert study["measurements"] == {"participants": 12, metric: value}

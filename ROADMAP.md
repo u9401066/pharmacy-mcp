@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 長期目標
 
+[第 84 版](docs/curation.md#ingredient-endpoints)保留 35 群、332 組缺藥理研究的配對。優先追查 potassium guaiacolsulfonate 排痰研究及兩篇缺摘要的 noscapine 與 warfarin 病例。不能以代謝探針倍數替代人體 INR。
+
 [錠劑原件重播](docs/antibiotic-handoff.md#tablet-replay)已區分查詢快照與原件版本。變更時分別比對第 1.1 節、包裝與登記列，不以網頁指紋異動推定處方變更。
 
 [三張錠劑藥證](docs/antibiotic-handoff.md#tablet-evidence)已交叉核對仿單與包裝。待補 025757、028210 的登記計量基準，需有新版原列或明示更正的來源。

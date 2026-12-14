@@ -2565,6 +2565,23 @@ def main():
     verify_prescription(args.folder, book)
     verify_grouped_prescription(args.folder, book)
     verify_spelling(args.folder, book)
+    if book.identity_evidence:
+        name = "potassium guaiacolsulfonate"
+        verify_studies(
+            args.folder, book.identity_evidence[name], "identity-" + name, (0,)
+        )
+        verify_studies(
+            args.folder,
+            book.endpoint_evidence["bromovalerylurea"],
+            "endpoint-bromovalerylurea",
+            (0, 0, 0),
+        )
+        verify_studies(
+            args.folder,
+            book.endpoint_evidence["noscapine"],
+            "endpoint-noscapine",
+            (0, 0, 0, 1, 1, 1, 1),
+        )
     if book.endpoint_evidence:
         for name, indices in {
             "ethenzamide": (0,),

@@ -1,0 +1,117 @@
+{
+  "graph": "0c8fd28a905a32409a7b2c8a49f40ad40d28a2cbcb495ea751f8e508645d8ccd",
+  "scope": "94fe1fe65fe6b9301ba13d13e20cf90a810e2c4c9d78d0c39f604c12921bf2b7",
+  "routes": [
+    {
+      "query": "boceprevir",
+      "context": {
+        "partner": "simvastatin"
+      },
+      "basis": "historical_contraindication",
+      "pmids": [],
+      "status": "partial"
+    },
+    {
+      "query": "simvastatin",
+      "context": {
+        "partner": "boceprevir"
+      },
+      "basis": "historical_contraindication",
+      "pmids": [],
+      "status": "partial"
+    },
+    {
+      "query": "衛署藥製字第043151號",
+      "context": {
+        "interactor": "boceprevir"
+      },
+      "basis": "historical_contraindication",
+      "pmids": [],
+      "status": "partial"
+    },
+    {
+      "query": "st. john's wort",
+      "context": {
+        "partner": "apixaban"
+      },
+      "basis": "class_warning",
+      "pmids": [],
+      "status": "partial"
+    },
+    {
+      "query": "apixaban",
+      "context": {
+        "partner": "st. john's wort"
+      },
+      "basis": "class_warning",
+      "pmids": [],
+      "status": "partial"
+    },
+    {
+      "query": "rifampin",
+      "context": {
+        "partner": "apixaban"
+      },
+      "basis": "label_measurement",
+      "pmids": [
+        "26749408"
+      ],
+      "status": "ok"
+    },
+    {
+      "query": "apixaban",
+      "context": {
+        "partner": "rifampin"
+      },
+      "basis": "label_measurement",
+      "pmids": [
+        "26749408"
+      ],
+      "status": "ok"
+    },
+    {
+      "query": "boceprevir",
+      "context": {
+        "partner": "atorvastatin"
+      },
+      "basis": "trial_table",
+      "pmids": [
+        "23529734"
+      ],
+      "status": "ok"
+    },
+    {
+      "query": "atorvastatin",
+      "context": {
+        "partner": "boceprevir"
+      },
+      "basis": "trial_table",
+      "pmids": [
+        "23529734"
+      ],
+      "status": "ok"
+    },
+    {
+      "query": "boceprevir",
+      "context": {
+        "partner": "pravastatin"
+      },
+      "basis": "trial_table",
+      "pmids": [
+        "23529734"
+      ],
+      "status": "ok"
+    },
+    {
+      "query": "pravastatin",
+      "context": {
+        "partner": "boceprevir"
+      },
+      "basis": "trial_table",
+      "pmids": [
+        "23529734"
+      ],
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3",
+  "tfda43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+  "report_sha256": "e367a80ea6ebf3272fd3f29687533984f6e663bbe87a5972359da9065c87bda2",
+  "profile_sha256": "73539523e0c7a7e21151d264f07b9fc624383e46efbbf91ecbe3b64a4ab8e298",
+  "cohort": 1402,
+  "cohort_sha256": "f5c7998bb903eedfd94ec9b1ba5f38db78d385947852f7efcb43cd8c218ea4da",
+  "queries": 498,
+  "stopped": 171,
+  "scope": "endpoint_evidence_only",
+  "groups": {
+    "ethenzamide": {
+      "permits": 152,
+      "permits_sha256": "b6ebd974e48cd85f55dbb0e83d598668ff4ef260237b323a054376066a535940",
+      "study_models": {
+        "33342935": "isolated_tissue_and_animal"
+      }
+    },
+    "dextromethorphan": {
+      "permits": 118,
+      "permits_sha256": "ae10062532e95047b984c0ad525da1518d724b5ef2819a2655757ba6f4279829",
+      "study_models": {
+        "14691051": "animal",
+        "8680708": "cultured_cells",
+        "24995954": "human",
+        "11045895": "human"
+      }
+    },
+    "guaifenesin": {
+      "permits": 99,
+      "permits_sha256": "ea5e9d0b257b56a145641a160824fc644931159567365d314622d39155f811d5",
+      "study_models": {
+        "14665498": "human",
+        "19121573": "human",
+        "22044398": "cultured_cells",
+        "24003241": "human",
+        "26462765": "human"
+      }
+    },
+    "bromovalerylurea": {
+      "permits": 61,
+      "permits_sha256": "89719e8ed6b0b220f0e8f0fb905780183b4a6121d71178174cc04e1cede9d3d7",
+      "study_models": {
+        "36462491": "isolated_tissue_and_animal",
+        "41621858": "animal",
+        "8422741": "human"
+      }
+    },
+    "noscapine": {
+      "permits": 39,
+      "permits_sha256": "c5ad7558beac580945988bcc3e24000dc4e342f8d20220c7ddb85b77e9040d68",
+      "study_models": {
+        "527635": "human",
+        "12903913": "animal",
+        "16109080": "human",
+        "38809387": "human",
+        "20668444": "human",
+        "24046330": "in_vitro_model",
+        "20233183": "in_vitro_model"
+      }
+    }
+  },
+  "distinct_permits": 327,
+  "pairs": 469,
+  "with_human_ingredient_study": 271,
+  "without_human_ingredient_study": 56,
+  "overlap": {
+    "bromovalerylurea": 3,
+    "bromovalerylurea + ethenzamide": 57,
+    "bromovalerylurea + ethenzamide + guaifenesin": 1,
+    "dextromethorphan": 64,
+    "dextromethorphan + ethenzamide": 19,
+    "dextromethorphan + guaifenesin": 35,
+    "ethenzamide": 56,
+    "ethenzamide + noscapine": 19,
+    "guaifenesin": 53,
+    "guaifenesin + noscapine": 10,
+    "noscapine": 10
+  }
+}

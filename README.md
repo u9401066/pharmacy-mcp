@@ -14,11 +14,13 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 [Does a change in cough reflex mean patients cough less?](docs/curation.md#endpoint-evidence) Compare 003241 and 003809. Separate provoked cough, spontaneous symptoms and mucus clearance. The studies cannot rank the two drugs.
 
-[Replay the endpoint queries](docs/curation.md#endpoint-replay) for 314 affected permits and 171 unresolved permits. Among the 314, 182 have an ingredient linked to human research in this batch.
+[Metabolic probes](docs/architecture/ddi-evidence.md#noscapine) distinguish measured ratios from warfarin predictions. [Taiwan v84](docs/curation.md#ingredient-endpoints) links 2,140 of 2,472 ingredient and permit pairs to original pharmacology studies.
+
+[Replay the endpoint queries](docs/curation.md#ingredient-endpoints) for 327 affected permits and 171 unresolved permits. Among the 327, 271 have an ingredient linked to human research in this batch.
 
 [Do these two p-values compare the drugs?](docs/curation.md#isomer-evidence) Compare 049170 and 003241. Both reported PET comparisons use placebo. Keep the direct comparison unknown and isolate stereoisomer experiments from human evidence.
 
-[How many ingredients link to research?](docs/curation.md#study-link-delta) Among 2,472 fixed permit–ingredient pairs awaiting target review, study links increased from 1,671 to 2,040. Conflicting findings remain separate.
+[How many ingredients link to research?](docs/curation.md#ingredient-endpoints) Among 2,472 fixed permit–ingredient pairs awaiting target review, study links increased from 1,671 to 2,140. Conflicting findings remain separate.
 
 [What does a blank prescription field mean?](docs/curation.md#grouped-prescription) Permit 049170 has seven blank row markers. A single TFDA table heading and two insert versions explicitly give the per-capsule basis for all eight ingredients. The original fields remain blank.
 
@@ -38,7 +40,7 @@ Querying 049170 with warfarin links acetaminophen to four studies. The 300 mg st
 
 [Compare 20 US Aciphex documents](docs/architecture/ddi-evidence.md#aciphex) and see why a tenfold discrepancy in the study description remains unresolved.
 
-[Trace a Taiwan permit to an ablation trial](docs/architecture/ddi-evidence.md#ablation). The interaction graph links 111 papers. [Two studies with explicit UFH exposure](docs/architecture/ddi-evidence.md#ufh) separate postoperative bleeding from a 30-day major bleeding endpoint. Neither isolates the additional risk attributable to UFH. The source package includes a [Table 3 check](docs/architecture/ddi-evidence.md#verify-table-3) and an [offline check of the two UFH cohorts](docs/architecture/ddi-evidence.md#verify-ufh-cohorts).
+[Trace a Taiwan permit to an ablation trial](docs/architecture/ddi-evidence.md#ablation). The interaction graph links 112 papers. [Two studies with explicit UFH exposure](docs/architecture/ddi-evidence.md#ufh) separate postoperative bleeding from a 30-day major bleeding endpoint. Neither isolates the additional risk attributable to UFH. The source package includes a [Table 3 check](docs/architecture/ddi-evidence.md#verify-table-3) and an [offline check of the two UFH cohorts](docs/architecture/ddi-evidence.md#verify-ufh-cohorts).
 
 [Mechanism integrity](docs/curation.md#mechanism-integrity) covers the ordered file names and every byte of the pinned batches, including when replaying earlier results.
 
@@ -77,11 +79,11 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Historical insert inventory](docs/curation.md#history-inventory) covers all 182 unresolved permits in v66. Three of 89 PDF links repeat a file for the same permit.
 
-**What can a downstream agent reuse?** [Three tablet labels](docs/antibiotic-handoff.md#tablet-evidence) separate per-tablet active amounts from registered salt mass and other strengths on the same label. [Replay the permit and mismatch cases](docs/antibiotic-handoff.md#tablet-replay) offline. [A paired comparison](docs/antibiotic-handoff.md#compare-modes) found Taiwan ingredient candidates for 44 of 82 active antibiotic entries using catalog ATC codes and 52 with independently sourced classifications. The [antibiotic handoff](docs/antibiotic-handoff.md) preserves ingredients, forms, units and missing fields. [Study links](docs/architecture/ddi-evidence.md) cover 110 of 117 interaction pairs. Eight endpoints lack evidence and six discrepancies remain open. Count pairs, endpoints and discrepancies separately.
+**What can a downstream agent reuse?** [Three tablet labels](docs/antibiotic-handoff.md#tablet-evidence) separate per-tablet active amounts from registered salt mass and other strengths on the same label. [Replay the permit and mismatch cases](docs/antibiotic-handoff.md#tablet-replay) offline. [A paired comparison](docs/antibiotic-handoff.md#compare-modes) found Taiwan ingredient candidates for 44 of 82 active antibiotic entries using catalog ATC codes and 52 with independently sourced classifications. The [antibiotic handoff](docs/antibiotic-handoff.md) preserves ingredients, forms, units and missing fields. [Study links](docs/architecture/ddi-evidence.md) cover 112 of 119 interaction pairs. Eight endpoints lack evidence and six discrepancies remain open. Count pairs, endpoints and discrepancies separately.
 
 [Historical ingredient names](docs/curation.md#material-names) can help resolve spelling discrepancies. Cancelled permits provide historical names only. A shared code cannot establish a current supplier or an equivalent dose.
 
-[Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v83.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
+[Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v84.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
 
 Interaction lookups expose `open_questions` with reasons and next steps. A linked study may still leave an endpoint unanswered.
 
@@ -95,7 +97,7 @@ The [build hook](docs/curation.md#release-compression) checks every wheel member
 
 [Taiwan pharmacology profiles](docs/agent-plugin.md#tw-profile) link exact permits to ingredient mechanisms, P0 interaction studies, local product events and versioned US references. Use the explicit `tw-profile` source with a local tw-graph/2 snapshot. Uncertain product mappings stop interpretation.
 
-[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. The [1,402-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v83.json) rose from 657 at the [v4 baseline](docs/architecture/audits/tw-profile-gaps-r4-v4.json) to 1,231 (87.80%), leaving 171 open. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
+[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. The [1,402-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v84.json) rose from 657 at the [v4 baseline](docs/architecture/audits/tw-profile-gaps-r4-v4.json) to 1,231 (87.80%), leaving 171 open. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
 
 [Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261214-r5.json) separates links from extracted records.
 

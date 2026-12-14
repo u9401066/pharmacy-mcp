@@ -1,5 +1,18 @@
 # 交互作用機制圖譜與文獻回查
 
+## Noscapine
+
+```jsonl
+{"query":"noscapine","sources":["ddi-evidence"],"context":{"partner":"losartan"}}
+{"query":"omeprazole","sources":["ddi-evidence"],"context":{"partner":"noscapine"}}
+```
+
+兩個配對來自[同一組 12 名健康受試者](https://pubmed.ncbi.nlm.nih.gov/20668444/)。noscapine 期間尿中 losartan/E3174 比值為基線的 4.9 倍，血漿 omeprazole/5-hydroxyomeprazole 比值為 3.6 倍。比值上升支持 CYP2C9、CYP2C19 受抑制。不能當成暴露量、臨床療效或出血風險的倍數。glucosamine 為另一處置期。
+
+[臺灣藥證](../curation.md#ingredient-endpoints)的 endpoint_evidence 可另查[48 人口服液劑比較](https://pubmed.ncbi.nlm.nih.gov/38809387/)，以及 [PMID 24046330](https://pubmed.ncbi.nlm.nih.gov/24046330/) 與 [PMID 20233183](https://pubmed.ncbi.nlm.nih.gov/20233183/) 的 warfarin 外推結果。基因型、抑制模型及總濃度或游離濃度都會改變預測。沒有用模型預測建立人體 warfarin 配對。PMID 17875192 與 18303135 取得的題錄缺摘要，需追查原文中的實際併藥時序及 INR。未查得配對不能解讀為沒有交互作用。
+
+[差異](audits/ddi-20261214-probes.json)固定 117 組仍連結 110 組，加入兩個探針配對後共 112/119 組，論文 111 → 112 篇。PMID 20668444 同時支援成分與交互作用，跨表統計需去重。[追查清單](audits/ddi-20261214-actions-probes.json)保留八個終點和六組差異。
+
 ## UFH
 
 ### Verify UFH cohorts
@@ -21,7 +34,7 @@ uv run --locked python scripts/ddi_ufh_replay.py .cache/ufh
 
 查詢時保留兩種終點，不能合算成 2/61。2026-12-14 用 PubMed Search MCP 擴大檢索，消融式命中 39 筆，重疊式命中 10 筆，可能重複。[批次原件](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/ddi_batches/20261214-z02-ufh.json)保存搜尋式和兩篇原文的指紋。另查到的 [29021846](https://pmc.ncbi.nlm.nih.gov/articles/PMC5634723/) 停當晨劑量，[31624510](https://pmc.ncbi.nlm.nih.gov/articles/PMC6786984/) 間隔至少 24 小時，[34196416](https://pmc.ncbi.nlm.nih.gov/articles/PMC8364723/) 表 3 為凝血時間，均未當成持續用藥的出血資料。
 
-[本批差異](audits/ddi-20261214-ufh.json)為 109 → 111 篇，固定 110/117 組連結。[待追查](audits/ddi-20261214-actions-ufh.json)保留八個終點和六組差異。[完整度](audits/tw-20261214-completeness-r12-v83-ufh.json)仍未達標。台灣藥證成分對照維持 1,231/1,402。[重播指紋](audits/ddi-20261214-ufh-replays.json)記錄 495 個藥證案例及四份交互作用報告的前後 SHA-256。重播與舊版僅差指定欄位中的圖譜指紋，沿用原報告。下列指令可核對藥證輸出，應符合第一筆 replay_sha256。
+[本批差異](audits/ddi-20261214-ufh.json)為 109 → 111 篇，固定 110/117 組連結。[待追查](audits/ddi-20261214-actions-ufh.json)保留八個終點和六組差異。[完整度](audits/tw-20261214-completeness-r12-v83-ufh.json)仍未達標。台灣藥證成分對照維持 1,231/1,402。[重播指紋](audits/ddi-20261214-ufh-replays.json)記錄 495 個藥證案例及四份交互作用報告的前後 SHA-256。重播與舊版僅差指定欄位中的圖譜指紋，沿用原報告。在 `0c7aded` 用下列指令核對藥證輸出，應符合第一筆 replay_sha256。
 
 ```sh
 uv run --locked python scripts/tw_profile_replay.py .cache/tw/r12.db .cache/ufh-cases.json
@@ -102,7 +115,7 @@ uv run --locked python scripts/ddi_label_history.py .cache/aciphex --observed 20
 - P08124 須找到 simvastatin 或其酸型實測組，其他 statin 的暴露量不能移用。
 - E3810-A001-102 須核對申辦者原報告與標示沿革。維持量相差十倍，採樣點仍不明，保留差異並停止劑量推論。
 
-[本次追查清單](audits/ddi-20261214-actions-ufh.json)以[原始搜尋待辦](audits/ddi-20261214-ufh-queue.json)為基線，逐一重播 14 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，五組沿用原先的追查方向。消融研究已計入搜尋紀錄，8 項終點與 6 項差異仍未解。
+[本次追查清單](audits/ddi-20261214-actions-probes.json)以[原始搜尋待辦](audits/ddi-20261214-probes-queue.json)為基線，逐一重播 14 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，五組沿用原先的追查方向。消融研究已計入搜尋紀錄，8 項終點與 6 項差異仍未解。
 
 | 後續證據 | 組數 | 判讀例 |
 |---|---:|---|
@@ -113,8 +126,8 @@ uv run --locked python scripts/ddi_label_history.py .cache/aciphex --observed 20
 | 原始查證紀錄 | 5 | apixaban 與 heparin 仍須確認實際同時暴露與出血事件分母 |
 
 ```sh
-uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-ufh-queue.json .cache/actions.json
-cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-ufh.json
+uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-probes-queue.json .cache/actions.json
+cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-probes.json
 ```
 
 輸出使用新檔名。來源清單和本機圖譜不一致、結果截斷、雙向資料不同或衝突消失時停止。新搜尋批次需另行建立 review-queue 並比較差異，保留歷史清單。藥審、表格、病例及範圍資料各自固定來源指紋。這份衍生清單保留在 Git，可由原始碼發行包重建。

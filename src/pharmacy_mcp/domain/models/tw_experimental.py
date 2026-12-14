@@ -400,12 +400,22 @@ class Observation(Strict):
         "no_effect_observed",
         "difference_direction_unspecified",
         "reported_superior",
+        "superiority_not_shown",
+        "reported",
+        "predicted_increase",
     ]
     p_value: float | None = Field(ge=0, le=1)
 
 
 class EndpointStudy(Abstract):
-    model: Literal["human", "animal", "cultured_cells", "isolated_tissue_and_animal"]
+    model: Literal[
+        "human",
+        "animal",
+        "cultured_cells",
+        "isolated_tissue_and_animal",
+        "in_vitro",
+        "in_vitro_model",
+    ]
     population: str
     participants: int | None = Field(strict=True, gt=0)
     count_basis: Literal["enrolled", "completed", "studied"] | None
@@ -413,10 +423,29 @@ class EndpointStudy(Abstract):
     observations: list[Observation] = Field(min_length=1)
 
 
+class IdentityEvidence(Strict):
+    """Analytical composition is separate from pharmacological endpoints."""
+
+    source_type: Literal["reference_material"]
+    searches: list[str] = Field(min_length=1)
+    studies: list[Abstract] = Field(min_length=1)
+    clinical_target: None
+    product_effect: Literal["not_established"]
+    review: Literal["unreviewed"]
+    limitation: str
+    next_step: str
+
+
 class EndpointEvidence(Strict):
     """Keep the indication and trial population distinct from the marketed product."""
 
-    source_type: Literal["gastric_model", "cough_mechanisms", "mucus_and_reflex"]
+    source_type: Literal[
+        "gastric_model",
+        "cough_mechanisms",
+        "mucus_and_reflex",
+        "sedation_and_disposition",
+        "cough_and_cyp",
+    ]
     searches: list[str] = Field(min_length=1)
     studies: list[EndpointStudy] = Field(min_length=1)
     clinical_target: None
