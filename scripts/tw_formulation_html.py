@@ -51,6 +51,7 @@ HEADS = {
     "061472": ("pack", "每包中含有"),
 }
 TABLES = {
+    "023984": ["有效成分", "1日量(3粒)中", "1粒量中", "說明"],
     "038478": ["有效成分", "含量"],
     "040348": ["主成分名", "含量(mg)"],
     "055055": ["每一錠含有：", "日錠", "夜錠"],
@@ -85,7 +86,7 @@ def columns(k, html, active):
         ]
         if (
             len(cells) != len(TABLES[k])
-            or not all(cells)
+            or not all(cells[:3] if k == "023984" else cells)
             or "".join(cells) != visible(row)
         ):
             raise ValueError("Incomplete table row")

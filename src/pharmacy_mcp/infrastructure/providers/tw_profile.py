@@ -16,6 +16,7 @@ from pharmacy_mcp.domain.models.response import (
     SourceReference,
 )
 from pharmacy_mcp.domain.models.tw_formulation import (
+    CoughBatch,
     ExtractBatch,
     FormulationBatch,
     HtmlBatch,
@@ -68,6 +69,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214l-formulas",
         "20261214m-formulas",
         "20261214m",
+        "20261214n-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -81,6 +83,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 "20261214k-formulas": PdfBatch,
                 "20261214l-formulas": MultiBatch,
                 "20261214m-formulas": ExtractBatch,
+                "20261214n-formulas": CoughBatch,
             }
             model = models.get(key, FormulationBatch)
             book = book.with_formulas(
@@ -240,6 +243,14 @@ class TaiwanProfileProvider:
                 if formula.get("method") == "agent_page_transcription":
                     warnings.append(
                         "仿單影像由 Agent 逐欄轉錄，尚未獨立覆核。僅支持列示成分，請核對原頁。"
+                    )
+                if formula.get("manufacturer_rows"):
+                    warnings.append(
+                        "此證 TFDA 37 有三列，僅製造商名稱及廠址有別。保留各列，不據此推定三種配方、委製關係或供應狀態。"
+                    )
+                if formula.get("heading") == "1粒量中":
+                    warnings.append(
+                        "只取仿單明列的單粒含量，不從三粒欄推算或建議劑量。"
                     )
                 if formula["basis"] == "two_capsules":
                     warnings.append(

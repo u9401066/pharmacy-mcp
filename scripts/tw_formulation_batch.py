@@ -184,13 +184,34 @@ def main():
 
         from pharmacy_mcp.domain.models.tw_formulation import PageBatch
 
-        for suffix in ("", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m"):
+        for suffix in (
+            "",
+            "b",
+            "c",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h",
+            "i",
+            "j",
+            "k",
+            "l",
+            "m",
+            "n",
+        ):
             raw = (
                 files("pharmacy_mcp")
                 .joinpath(f"data/tw_profile_formulations_20261214{suffix}.json")
                 .read_bytes()
             )
-            if suffix == "m":
+            if suffix == "n":
+                from tw_formulation_cough import verify_cough
+
+                from pharmacy_mcp.domain.models.tw_formulation import CoughBatch
+
+                verify_cough(args.folder, CoughBatch.model_validate_json(raw))
+            elif suffix == "m":
                 from tw_formulation_extract import verify_extract
 
                 from pharmacy_mcp.domain.models.tw_formulation import ExtractBatch

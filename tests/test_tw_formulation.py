@@ -1089,3 +1089,61 @@ def test_extract_scopes_and_conflicts_are_not_interchangeable(monkeypatch):
         == "CARBINOXAMINE MALEATE"
     )
     assert batch.stops["衛署藥製字第032218號"].reason == "missing_extract"
+
+
+def test_cough_table_requires_explicit_capsule_column_and_salt(monkeypatch):
+    import runpy
+    from pathlib import Path
+
+    scripts = Path(__file__).resolve().parents[1] / "scripts"
+    monkeypatch.syspath_prepend(str(scripts))
+    ops = runpy.run_path(str(scripts / "tw_formulation_cough.py"))
+    from tw_formulation_html import columns
+
+    p = "衛署藥輸字第023984號"
+    html = ">1.1</td><table><tr><th>有效成分</th><th>1日量(3粒)中</th><th>1粒量中</th><th>說明</th></tr><tr><td>TipepidineHibenzate</td><td>40mg</td><td>13.33mg</td><td></td></tr></table>>1.2</td>"
+    active = (
+        "有效成分及含量有效成分1日量(3粒)中1粒量中說明TipepidineHibenzate40mg13.33mg"
+    )
+    table = columns("023984", html, active)
+    assert ops["parse_active"](p, active, table)[2] == [
+        ("TipepidineHibenzate", "13.33")
+    ]
+    for word in ("13.33mg", "1粒量中"):
+        with pytest.raises(ValueError):
+            columns("023984", html.replace(word, ""), active.replace(word, ""))
+    with pytest.raises(ValueError, match="unit"):
+        ops["parse_active"](p, active, [["TipepidineHibenzate", "40mg", "13.33", ""]])
+    with pytest.raises(ValueError, match="Unknown"):
+        ops["amounts"](p, [("Tipepidine citrate", "1")])
+
+
+def test_cough_registration_multiplicity_requires_all_pinned_rows():
+    from pharmacy_mcp.domain.models.tw_formulation import CoughBatch
+
+    book, _ = load_profiles("20261214n-formulas")
+    batch = book.combinations[-1]
+    assert isinstance(batch, CoughBatch)
+    assert (len(batch.permits), len(batch.stops)) == (7, 4)
+    p = "衛部藥輸字第026488號"
+    item = batch.permits[p]
+    rows = [
+        {
+            "source": 37,
+            "row": i,
+            "attributes": {"劑型": item.form, "製造商名稱": str(i)},
+        }
+        for i in range(3)
+    ]
+    record = {"permit": p, "edges": rows, "formula_exports": batch.exports[0]}
+    assert not item.matches_forms(record, [item.form] * 3)
+    item.manufacturer_rows = {batch.exports[0]["37"]: rows_digest(rows)}
+    assert item.matches_forms(record, [item.form] * 3)
+    assert not item.matches_forms(record, [item.form])
+    assert not item.matches_forms(
+        {**record, "formula_exports": batch.exports[1]}, [item.form] * 3
+    )
+    rows[0]["attributes"]["製造商名稱"] = "changed"
+    assert not item.matches_forms(record, [item.form] * 3)
+    assert batch.stops["衛署藥製字第041790號"].reason == "salt_basis"
+    assert batch.stops["衛署藥製字第033026號"].reason == "repeated_rows"

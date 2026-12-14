@@ -82,6 +82,9 @@ class FormulaSource(BaseModel):
             )
         )
 
+    def matches_forms(self, _record: dict[str, Any], forms: list[str]) -> bool:
+        return forms == [self.form]
+
     def source_conflict(self, record: dict[str, Any]) -> str | None:
         if record.get("facts_truncated") or any(
             f.get("origin") == "label"
@@ -100,7 +103,7 @@ class FormulaSource(BaseModel):
             record["edges_truncated"]
             or links != [[self.url]]
             or not self.valid_link(record["permit"])
-            or forms != [self.form]
+            or not self.matches_forms(record, forms)
         ):
             return "source_or_form"
         return None
@@ -1018,6 +1021,102 @@ class ExtractStop(FormulaSource):
         return None
 
 
+class CoughFormula(Formula):
+    """Only the explicit, single-unit column of the observed product."""
+
+    basis: Literal["tablet", "capsule", "mL"]
+    section: Literal["1.1", "PDF p.1 成分"]
+    method: Literal["html_table", "html_active_section", "agent_page_transcription"]
+    mg_by_code: dict[Code, Amount] = Field(min_length=5, max_length=7)
+    heading: str
+    printed_permit: str | None
+    review: Literal["unreviewed"]
+    observation_sha256: Digest
+    latest_sha256: Digest
+    latest_at: AwareDatetime
+    manufacturer_rows: dict[Digest, Digest] | None
+
+    def matches_forms(self, record: dict[str, Any], forms: list[str]) -> bool:
+        if self.manufacturer_rows is None:
+            return super().matches_forms(record, forms)
+        rows = [e for e in record["edges"] if e["source"] == 37]
+        export = record.get("formula_exports", {}).get("37")
+        return (
+            record["permit"] == "衛部藥輸字第026488號"
+            and forms == [self.form] * 3
+            and self.manufacturer_rows.get(export) == rows_digest(rows)
+        )
+
+    def compatible_form(self) -> bool:
+        if (self.printed_permit == "衛部藥輸字第026488號") != (
+            self.manufacturer_rows is not None
+        ):
+            return False
+        if not super().compatible_form() or self.latest_at <= self.observed_at:
+            return False
+        if self.section == "PDF p.1 成分":
+            if (
+                not self.printed_permit
+                or self.method != "agent_page_transcription"
+                or self.document_sha256 != self.latest_sha256
+            ):
+                return False
+        elif (
+            self.printed_permit is not None or self.method == "agent_page_transcription"
+        ):
+            return False
+        if (self.method == "html_table") != (self.heading == "1粒量中"):
+            return False
+        codes = self.mg_by_code.keys() & {
+            "4800000510",
+            "4800000520",
+            "4800003320",
+            "4800000310",
+        }
+        return (
+            len(codes) == 1
+            and (codes.pop(), self.form, self.basis, len(self.mg_by_code), self.heading)
+            in {
+                ("4800000510", "內服液劑", "mL", 6, "每ml中含有下列成分"),
+                ("4800000510", "膠囊劑", "capsule", 5, "每顆膠囊含以下成分"),
+                ("4800003320", "膠囊劑", "capsule", 6, "每膠囊含"),
+                ("4800003320", "膠囊劑", "capsule", 7, "1粒量中"),
+                ("4800000310", "膠囊劑", "capsule", 6, "每粒膠囊含有"),
+                ("4800003320", "錠劑", "tablet", 5, "每錠含"),
+                ("4800000520", "糖衣錠", "tablet", 5, "Each Tablet Contains"),
+            }
+            and (self.basis == "tablet") == bool(self.printed_permit)
+        )
+
+    def valid_link(self, permit: str) -> bool:
+        return (
+            self.printed_permit is None or self.printed_permit == permit
+        ) and super().valid_link(permit)
+
+
+class CoughStop(FormulaSource):
+    section: Literal["PDF p.1"]
+    review: Literal["unreviewed"]
+    method: Literal["agent_page_transcription"]
+    observation_sha256: Digest
+    reason: Literal["basis_mismatch", "flavor_scope", "salt_basis"]
+    next_step: str = Field(min_length=1)
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if self.reason == "salt_basis" and [
+            (r["成分代碼"], r["含量"], r["含量描述"])
+            for r in rows
+            if r["成分代碼"] == "4800003320"
+        ] != [("4800003320", "1.107000", "(EQ. TO TIPEPIDINE CITRATE 1 MG)")]:
+            return "changed_row"
+        return (
+            None
+            if len(rows)
+            == {"basis_mismatch": 7, "flavor_scope": 24, "salt_basis": 6}[self.reason]
+            else "component_set"
+        )
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[
@@ -1034,12 +1133,14 @@ class FormulationBatch(BaseModel):
         "tw-profile/25",
         "tw-profile/26",
         "tw-profile/27",
+        "tw-profile/29",
     ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
     permits: dict[
         str,
-        ExtractFormula
+        CoughFormula
+        | ExtractFormula
         | ExtractMulti
         | MultiFormula
         | PrintedFormula
@@ -1067,7 +1168,10 @@ class FormulationBatch(BaseModel):
             raise ValueError("Missing multi-document stops")
         if self.version == "tw-profile/27" and not isinstance(self, ExtractBatch):
             raise ValueError("Missing extract context")
+        if self.version == "tw-profile/29" and not isinstance(self, CoughBatch):
+            raise ValueError("Missing cough evidence")
         allowed = {
+            "tw-profile/29": (CoughFormula,),
             "tw-profile/27": (ExtractFormula, ExtractMulti),
             "tw-profile/26": (MultiFormula,),
             "tw-profile/11": (Formula,),
@@ -1165,4 +1269,25 @@ class ExtractBatch(FormulationBatch):
         return self
 
 
-BatchWithStops = ExtractBatch | PageBatch | HtmlBatch | PdfBatch | MultiBatch
+class CoughBatch(FormulationBatch):
+    version: Literal["tw-profile/29"]
+    stops: dict[str, CoughStop | MultiStop] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def separate_outcomes(self) -> CoughBatch:
+        if self.permits.keys() & self.stops.keys() or any(
+            not re.fullmatch(r"衛署藥製字第[0-9]{6}號", p)
+            or not stop.valid_link(p)
+            or (
+                isinstance(stop, MultiStop)
+                and (stop.reason != "repeated_rows" or len(stop.documents) != 3)
+            )
+            for p, stop in self.stops.items()
+        ):
+            raise ValueError("Invalid or overlapping cough stops")
+        return self
+
+
+BatchWithStops = (
+    CoughBatch | ExtractBatch | PageBatch | HtmlBatch | PdfBatch | MultiBatch
+)

@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第二十八版](architecture/audits/tw-profile-gaps-r4-v28.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第二十九版](architecture/audits/tw-profile-gaps-r4-v29.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v28.json .cache/v28-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v27.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v29.json .cache/v29-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v28.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -477,16 +477,35 @@ cmp .cache/cases27.json docs/architecture/audits/tw-profile-cases-r11-v27.json
 - [Tipepidine hibenzate](https://pins.japic.or.jp/pdf/newPINS/00050617.pdf) 存為 `tipepidine.pdf`。僅限 4800003320。禁止直接套用 citrate 含量。
 - [Bromhexine hydrochloride](https://pins.japic.or.jp/pdf/newPINS/00066792.pdf) 存為 `bromhexine.pdf`。只對照 4800000310。分泌、糖蛋白和纖毛作用不代表單一分子標的。
 
+### 從止咳祛痰成分回到台灣複方
+
+[第二十九版](architecture/audits/tw-profile-gaps-r4-v29.json)對照 v28，1,146 → 1,153/1,402（81.74% → 82.24%）。131 張成分尚未完全對照、118 張含混，無退步。新七張都有至少一個未知或多重標的，該項計數由 847 增至 854。交互作用原始研究缺口、未解差異、未連結配對仍各為 8、6、7。[407 項重播](architecture/audits/tw-profile-cases-r11-v29.json)保留舊 396 項結果。
+
+[逐證觀測與下一步](architecture/audits/tw-cough-r11-v29.json)涵蓋 v27 僅缺這四個代碼之一的 11 張。核對五份 HTML 的兩次第 1.1 節與正規化第 2 節，以及八份 PDF 各兩次原檔。PDF 成分由 Agent 逐欄轉錄，重建驗證原件、轉錄及登記指紋，未獨立覆核。藥證與單方機轉分開引用。
+
+- 查詢 `{"query":"衛署藥輸字第023984號","sources":["tw-profile"],"context":{"compare_permit":"衛署藥製字第055944號"}}`。兩者均含 tipepidine hibenzate，分別為每膠囊 13.33 mg 與每錠 20 mg。只讀「1粒量中」，不由三粒 40 mg 換算。比較限研究用途，不推定替代性。
+- 查詢衛部藥輸字第026488號與衛署藥製字第031124號，保留 pentoxyverine citrate 的兩個登記名稱與台日單方機轉。026488 的兩份 TFDA 37 原檔各有三列，逐欄差異僅為製造商名稱、廠址。各版本分別鎖定三筆索引列及順序，保留所有列。缺列、更名或劑型變動停止。不可外推委製關係。另三張通過者為衛署藥製字第 037947、038117、041792 號。
+- 衛署藥製字第 041790 號登記 hibenzate 1.107 mg，描述相當於 citrate 1 mg，仿單只列 citrate。033026 的十列沒有分組鍵。比較這兩張回傳 `insufficient_mapping`，不發出交互作用查詢。024082 每包與每克基準不同，028469 口味對應未明，皆保留缺口。
+
+原件依紀錄命名為 `cough-first-<完整證號>.html` 和 `cough-latest-<完整證號>.html`，PDF 改用 `.pdf`，033026 證號後依連結順序加 `-0` 到 `-2`。另備兩版原檔 `cough-r4-37.csv` 與 `cough-r11-37.csv`。原件不隨包。新版本需新增觀測，勿覆寫凍結指紋。
+
+```bash
+uv run --locked python scripts/tw_formulation_cough.py .cache/tw/r4.db .cache/tw/r11.db .cache/cough29 .cache/formulas29.json
+cmp .cache/formulas29.json src/pharmacy_mcp/data/tw_profile_formulations_20261214n.json
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases29.json
+cmp .cache/cases29.json docs/architecture/audits/tw-profile-cases-r11-v29.json
+```
+
 ### 固定分母驗收
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第二十七版、第二十八版。第二步固定第二十八版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v28.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第二十八版、第二十九版。第二步固定第二十九版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v29.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v28.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v29.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

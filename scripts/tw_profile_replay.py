@@ -10,6 +10,7 @@ from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.tw_formulation import (
     EXTRACT_NAME,
     BatchWithStops,
+    CoughFormula,
     EmbeddedFormula,
     ExtractFormula,
     ExtractMulti,
@@ -251,6 +252,7 @@ async def replay():
                 (
                     PageFormula,
                     MultiFormula,
+                    CoughFormula,
                     ExtractFormula,
                     ReconciledFormula,
                     SaltFormula,
@@ -362,6 +364,7 @@ async def replay():
                     formulas.get(permit),
                     (
                         MultiFormula,
+                        CoughFormula,
                         ExtractFormula,
                         PageFormula,
                         EmbeddedFormula,
