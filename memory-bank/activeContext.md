@@ -34,7 +34,7 @@ Updated: 2026-12-14
 
 [跨版核對成分拼字](../docs/curation.md#printed-spelling)。七張藥證中，龍杏有同證紙本仿單、外盒及歷史版本支持鹽型。其餘六張保留差異。
 
-隨包證據改用 pharmacy_evidence.v3.xz。維持 8 MiB 展開上限、32 MiB 解碼上限及原始指紋。跨套件比較封裝位元組。
+隨包證據改用 pharmacy_evidence.v4.xz。維持 8 MiB 展開上限、32 MiB 解碼上限及原始指紋。跨套件比較封裝位元組。
 
 [同一成分，兩種查詢結果](../docs/curation.md#citrate)。熱龍可核對每粒七項成分，六項能延伸查詢。天仙另有鉀鹽名稱衝突，整方仍須停止。
 

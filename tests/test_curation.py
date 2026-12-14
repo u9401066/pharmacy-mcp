@@ -621,7 +621,7 @@ def test_digest_index_is_canonical_and_bounds_expansion(tmp_path, monkeypatch):
     packed = storage.pack(tmp_path)
     assert storage.unpack(packed) == {name: raw}
     index = lzma.decompress(packed)
-    assert index[:7] == b"PE3" + (32).to_bytes(4, "big")
+    assert index[:7] == b"PE4" + (32).to_bytes(4, "big")
     assert index[47:].count(b"\x01") == 1
     assert index[47:].count(b"\x00\x00\x00") == 1
     for corrupt in (
@@ -812,7 +812,7 @@ def test_time_uuid_roundtrip_and_incompatible_archives(tmp_path, monkeypatch):
     name = "tw_profiles.json"
     (root / name).write_bytes(raw)
     assert storage.unpack(storage.pack(root)) == {name: raw}
-    (root / "pharmacy_evidence.v2.xz").write_bytes(b"")
+    (root / "pharmacy_evidence.v3.xz").write_bytes(b"")
     with pytest.raises(ValueError, match="Incompatible"):
         storage.pack(root)
     with pytest.raises(ValueError, match="Incompatible"):
@@ -931,3 +931,28 @@ def test_paper_comparison_rejects_unpinned_history():
 
     with pytest.raises(ValueError, match="frozen"):
         compare_uploads({"scope": "paper_uploads_only"}, b"{}")
+
+
+def test_evidence_framing_rejects_ambiguous_members(tmp_path):
+    import lzma
+
+    from pharmacy_mcp.infrastructure.storage import tw_profile_archive as storage
+
+    name = "tw_profiles.json"
+    raw = b'["\\u0004","\\u0005","10:11:12.123456","19:55:43.210987"]\r\n'
+    (tmp_path / name).write_bytes(raw)
+    assert storage.unpack(storage.pack(tmp_path)) == {name: raw}
+    item = name.encode() + b"\x05" + raw
+    for bad in (
+        item + b"\x04" + item,
+        item + b"\x05",
+        b"../file\x05{}",
+        item + b"\x04",
+        item + b"\xff",
+    ):
+        with pytest.raises(ValueError):
+            storage.unpack(lzma.compress(storage._index(bad)))
+    for marker in range(6):
+        (tmp_path / name).write_bytes(raw + bytes([marker]))
+        with pytest.raises(ValueError, match="reserved"):
+            storage.pack(tmp_path)

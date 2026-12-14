@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-import json
 import re
 from functools import lru_cache
 from importlib.resources import files
 from pathlib import Path
 
-ARCHIVE = "pharmacy_evidence.v3.xz"
+ARCHIVE = "pharmacy_evidence.v4.xz"
 MAX_BYTES = 8 * 1024 * 1024
 DDI_DIR = "ddi_batches"
 DDI_PATTERN = r"ddi_batches/[0-9]{8}-[a-z0-9]+(?:-[a-z0-9]+)*\.json"
@@ -29,9 +28,9 @@ NAME = re.compile(
 )
 
 
-# The outer JSON escapes control bytes. Mark each new digest, UUID or
+# Raw JSON cannot contain bytes 0 through 5. Mark each new digest, UUID or
 # microsecond clock reading once, and refer to repeats by encounter order.
-_MAGIC = b"PE3"
+_MAGIC = b"PE4"
 _TOKEN = re.compile(
     rb"[0-9a-f]{64}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}|\d\d:\d\d:\d\d\.\d{6}(?!\d)"
 )
@@ -60,6 +59,9 @@ def _index(raw: bytes) -> bytes:
         return bytes([kind])
 
     body = _TOKEN.sub(ref, raw)
+    # Clock readings have common high bytes. Store each byte position together.
+    clock = pools[3]
+    pools[3] = bytearray().join(clock[i::5] for i in range(5))
     lengths = b"".join(len(pool).to_bytes(4, "big") for pool in pools[1:])
     return _MAGIC + lengths + b"".join(pools) + body
 
@@ -75,6 +77,11 @@ def _expand(raw: bytes) -> bytes:
             raise ValueError("Truncated evidence table")
         pools.append(memoryview(raw)[start:end])
         start = end
+    readings = bytearray(len(pools[3]))
+    size = len(readings) // 5
+    for i in range(5):
+        readings[i::5] = pools[3][size * i : size * (i + 1)]
+    pools[3] = memoryview(readings)
     table: list[bytes] = []
     data = bytearray()
     pos = start
@@ -134,19 +141,30 @@ def pack(root: Path) -> bytes:
         payload = bundle.read_bytes()
         unpack(payload)
         return payload
-    rows = [
-        [path.relative_to(root).as_posix(), path.read_bytes().decode("utf-8")]
-        for path in paths
-    ]
-    raw = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode()
-    if len(raw) > MAX_BYTES or not rows or not all(NAME.fullmatch(r[0]) for r in rows):
+    rows = []
+    for path in paths:
+        name = path.relative_to(root).as_posix()
+        body = path.read_bytes()
+        body.decode("utf-8")
+        if not NAME.fullmatch(name) or re.search(rb"[\x00-\x05]", body):
+            raise ValueError("Invalid profile name or reserved byte")
+        rows.append(name.encode() + b"\x05" + body)
+    raw = b"\x04".join(rows)
+    if len(raw) > MAX_BYTES or not rows:
         raise ValueError("Check profile archive inputs")
     indexed = _index(raw)
     if len(indexed) > MAX_BYTES or _expand(indexed) != raw:
         raise ValueError("Evidence index mismatch")
     return lzma.compress(
         indexed,
-        filters=[{"id": lzma.FILTER_LZMA2, "preset": 6 | lzma.PRESET_EXTREME, "pb": 0}],
+        filters=[
+            {
+                "id": lzma.FILTER_LZMA2,
+                "preset": 6 | lzma.PRESET_EXTREME,
+                "pb": 0,
+                "lc": 4,
+            }
+        ],
     )
 
 
@@ -160,20 +178,14 @@ def unpack(payload: bytes) -> dict[str, bytes]:
     restored = _expand(raw)
     if _index(restored) != raw:
         raise ValueError("Noncanonical evidence index")
-    entries = json.loads(restored)
-    if not isinstance(entries, list) or not entries:
-        raise ValueError("Empty profile archive")
     result = {}
-    for row in entries:
-        if (
-            not isinstance(row, list)
-            or len(row) != 2
-            or not all(isinstance(x, str) for x in row)
-            or not NAME.fullmatch(row[0])
-            or row[0] in result
-        ):
+    for row in restored.split(b"\x04"):
+        key, sep, body = row.partition(b"\x05")
+        name = key.decode("ascii")
+        if not sep or not NAME.fullmatch(name) or name in result or b"\x05" in body:
             raise ValueError("Invalid or duplicate profile entry")
-        result[row[0]] = row[1].encode()
+        body.decode("utf-8")
+        result[name] = body
     return result
 
 

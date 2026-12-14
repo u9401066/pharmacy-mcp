@@ -7512,3 +7512,16 @@ def test_unit_basis_is_not_a_package_and_night_rows_cannot_leak_to_day():
     batch.basis_checks[tablet["permit"]].marks = ("day", "night")
     with pytest.raises(ValueError, match="Changed unit evidence"):
         old.extend(batch, version)
+
+
+@pytest.mark.parametrize("key", ["20261214o", "20261214p", "20261214ar"])
+def test_pinned_mechanisms_detect_byte_drift_even_for_old_queries(monkeypatch, key):
+    from pharmacy_mcp.infrastructure.providers import tw_profile as provider
+
+    def changed(name):
+        raw = read_batch(name)
+        return raw + b" " if name == f"tw_profile_mechanisms_{key}.json" else raw
+
+    monkeypatch.setattr(provider, "read_batch", changed)
+    with pytest.raises(ValueError, match="Changed mechanism source " + key):
+        provider.load_profiles.__wrapped__(key)

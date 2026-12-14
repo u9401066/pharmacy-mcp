@@ -50,6 +50,40 @@ from pharmacy_mcp.infrastructure.providers.ddi import (
 from pharmacy_mcp.infrastructure.storage.tw_graph import profile_inputs
 from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
+# The first pinned batch predates the last formulation reviews.
+_MECHANISMS = {
+    "20261214o": "454f62d76a55fbd36ff08d3b85f3cf8665d6a1b598087d361ce52185044d6bc2",
+    "20261214p": "b19bb2c37b478e41801613aad327d84c460016ab629c55a73b14fc36944aff2d",
+    "20261214q": "2a92aab4f69b40634c8ae964725fb3ae6996bf9eb96e4c192d6679c119874776",
+    "20261214r": "dfe1a7a146ab494766291187cdb580eabb50f78fd163107253608e7b3ebdf408",
+    "20261214s": "6f8be3378159304d94aaa91898ff20a917df04fb0ebf3f3f2d98aeed4f6e179b",
+    "20261214t": "73cb9ce4515235a5e57e26b5b9b2af24682592c58ac67e1aacee853cb6fa5778",
+    "20261214u": "be0e1533ce23e82df848350bcaeff08450f258c87322c8e72a94f84d969286ee",
+    "20261214v": "b4b3ab06691d7f2f5da1f5297ab1ecce2fbade9390a05d2337eaf1d534478191",
+    "20261214w": "f706c0413d7f03a6c9256942700c05495a0bc89ae745373202dcae12a092d97a",
+    "20261214x": "2538c55030e9dd7307e5f72561def23f37bce4daee3c3e4d9ece5408d643a3dd",
+    "20261214y": "568708b0d0643c6c211d922e47e9b208143b1488195d3efaded70979cb9229b7",
+    "20261214z": "98197389037fa4a8420a9d1c85d28895ebcb0f09c1f6a5cdc0c648ccaab66cbf",
+    "20261214aa": "12dcaf3d980faeb753c220eab5259202dce14775ee5307aadb211b798a4961ef",
+    "20261214ab": "9ed5fc1d9c9dc64e96cb56e3cb345838a41e52062b6ab6e67833239b029c2a82",
+    "20261214ac": "2b6799147cfcd02b7a8550090380a15e5116f761c3528c668b1e0431ed633033",
+    "20261214ad": "d98dd116b3bdd9eb8864b794a9d8f27eae574134af1666fb771ad77e32f9d8e1",
+    "20261214ae": "1d1216d7c5fe20a702f527e91719a35c2435d83c81dac7934822f66fedda49cb",
+    "20261214af": "bb9f035326718f9077250372d3d359b3f7cdf11fc9051da770a9582f6b18e0fd",
+    "20261214ag": "e5e5571c87bedb084a1d3c3f9a77239f76ad1c7e1f6c8964cf88f44499560b2c",
+    "20261214ah": "91c35f91a1e5fdb6bfc5f69d5b596e2b3c1dc6f472c7fd8ee2c8006d93299a2a",
+    "20261214ai": "d7f33d218c707d5ce064cc139bd530c6c6b254ccc0efbd6b1829a9b715fabb3f",
+    "20261214aj": "cb29dffa95e9eb968c238d1571ac84d8b1239077f1e16106d9117ec60a85b6f2",
+    "20261214ak": "3c6b340c83e31bdcbf3379f32f7a0d2bf2be950d5e7eeffad8b17c093807c842",
+    "20261214al": "d00b97c7c8485c8e483aa05ca17a220936b88343d0c1fa7313640f76eaed6dfa",
+    "20261214am": "db8915459dd4896652c55989ddf131108a909800c5844b2bb0ed41fd906a11c0",
+    "20261214an": "4dddf6bbcdd8df79ac6760f1f85073b16042f12a65c44014062c5d21850f8fe6",
+    "20261214ao": "edfb054ae7979681f67ded3de0808609630c5331842f1a3ad95759c492c7766a",
+    "20261214ap": "6de721ee6a465c3e0cbb832375219ff3b424e7a2202be3731ed65bdd1732acad",
+    "20261214aq": "ae83a6825cba379f661d8d8fcad635f2c78cd5353e111fa923b9991657504199",
+    "20261214ar": "f0cc000d4618952ea9f1f2e9924ae5770f14912a33d4ced22f0fa19389c98ec5",
+}
+
 
 @lru_cache(maxsize=4)
 def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
@@ -103,35 +137,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214y-formulas",
         "20261214z-formulas",
         "20261214aa-formulas",
-        "20261214p",
-        "20261214q",
-        "20261214r",
-        "20261214s",
-        "20261214t",
-        "20261214u",
-        "20261214v",
-        "20261214w",
-        "20261214x",
-        "20261214y",
-        "20261214z",
-        "20261214aa",
-        "20261214ab",
-        "20261214ac",
-        "20261214ad",
-        "20261214ae",
-        "20261214af",
-        "20261214ag",
-        "20261214ah",
-        "20261214ai",
-        "20261214aj",
-        "20261214ak",
-        "20261214al",
-        "20261214am",
-        "20261214an",
-        "20261214ao",
-        "20261214ap",
-        "20261214aq",
-        "20261214ar",
+        *(k for k in _MECHANISMS if k != "20261214o"),
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -274,185 +280,10 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
             if (
-                key == "20261214ar"
-                and hashlib.sha256(raw).hexdigest()
-                != "f0cc000d4618952ea9f1f2e9924ae5770f14912a33d4ced22f0fa19389c98ec5"
+                key in _MECHANISMS
+                and hashlib.sha256(raw).hexdigest() != _MECHANISMS[key]
             ):
-                raise ValueError("Changed unit source")
-            if (
-                key == "20261214aq"
-                and hashlib.sha256(raw).hexdigest()
-                != "ae83a6825cba379f661d8d8fcad635f2c78cd5353e111fa923b9991657504199"
-            ):
-                raise ValueError("Changed registered salt source")
-            if (
-                key == "20261214ap"
-                and hashlib.sha256(raw).hexdigest()
-                != "6de721ee6a465c3e0cbb832375219ff3b424e7a2202be3731ed65bdd1732acad"
-            ):
-                raise ValueError("Changed glucose source")
-            if (
-                key == "20261214ao"
-                and hashlib.sha256(raw).hexdigest()
-                != "edfb054ae7979681f67ded3de0808609630c5331842f1a3ad95759c492c7766a"
-            ):
-                raise ValueError("Changed AM404 source")
-            if (
-                key == "20261214an"
-                and hashlib.sha256(raw).hexdigest()
-                != "4dddf6bbcdd8df79ac6760f1f85073b16042f12a65c44014062c5d21850f8fe6"
-            ):
-                raise ValueError("Changed cross-checked imprints")
-            if (
-                key == "20261214am"
-                and hashlib.sha256(raw).hexdigest()
-                != "db8915459dd4896652c55989ddf131108a909800c5844b2bb0ed41fd906a11c0"
-            ):
-                raise ValueError("Changed maleate evidence")
-            if (
-                key == "20261214al"
-                and hashlib.sha256(raw).hexdigest()
-                != "d00b97c7c8485c8e483aa05ca17a220936b88343d0c1fa7313640f76eaed6dfa"
-            ):
-                raise ValueError("Changed permit imprint source")
-            if (
-                key == "20261214ak"
-                and hashlib.sha256(raw).hexdigest()
-                != "3c6b340c83e31bdcbf3379f32f7a0d2bf2be950d5e7eeffad8b17c093807c842"
-            ):
-                raise ValueError("Changed granule evidence")
-            if (
-                key == "20261214aj"
-                and hashlib.sha256(raw).hexdigest()
-                != "cb29dffa95e9eb968c238d1571ac84d8b1239077f1e16106d9117ec60a85b6f2"
-            ):
-                raise ValueError("Changed capsule evidence")
-            if (
-                key == "20261214ai"
-                and hashlib.sha256(raw).hexdigest()
-                != "d7f33d218c707d5ce064cc139bd530c6c6b254ccc0efbd6b1829a9b715fabb3f"
-            ):
-                raise ValueError("Changed printed spelling evidence")
-            if (
-                key == "20261214ah"
-                and hashlib.sha256(raw).hexdigest()
-                != "91c35f91a1e5fdb6bfc5f69d5b596e2b3c1dc6f472c7fd8ee2c8006d93299a2a"
-            ):
-                raise ValueError("Changed citrate evidence")
-            if (
-                key == "20261214ag"
-                and hashlib.sha256(raw).hexdigest()
-                != "e5e5571c87bedb084a1d3c3f9a77239f76ad1c7e1f6c8964cf88f44499560b2c"
-            ):
-                raise ValueError("Changed historical salt evidence")
-            if (
-                key == "20261214af"
-                and hashlib.sha256(raw).hexdigest()
-                != "bb9f035326718f9077250372d3d359b3f7cdf11fc9051da770a9582f6b18e0fd"
-            ):
-                raise ValueError("Changed printed columns")
-            if (
-                key == "20261214ae"
-                and hashlib.sha256(raw).hexdigest()
-                != "1d1216d7c5fe20a702f527e91719a35c2435d83c81dac7934822f66fedda49cb"
-            ):
-                raise ValueError("Changed declaration evidence")
-            if (
-                key == "20261214ad"
-                and hashlib.sha256(raw).hexdigest()
-                != "d98dd116b3bdd9eb8864b794a9d8f27eae574134af1666fb771ad77e32f9d8e1"
-            ):
-                raise ValueError("Changed tannate evidence")
-            if (
-                key == "20261214ac"
-                and hashlib.sha256(raw).hexdigest()
-                != "2b6799147cfcd02b7a8550090380a15e5116f761c3528c668b1e0431ed633033"
-            ):
-                raise ValueError("Changed flavor evidence")
-            if (
-                key == "20261214ab"
-                and hashlib.sha256(raw).hexdigest()
-                != "9ed5fc1d9c9dc64e96cb56e3cb345838a41e52062b6ab6e67833239b029c2a82"
-            ):
-                raise ValueError("Changed shared panel evidence")
-            if (
-                key == "20261214aa"
-                and hashlib.sha256(raw).hexdigest()
-                != "12dcaf3d980faeb753c220eab5259202dce14775ee5307aadb211b798a4961ef"
-            ):
-                raise ValueError("Changed multi-insert evidence")
-            if (
-                key == "20261214z"
-                and hashlib.sha256(raw).hexdigest()
-                != "98197389037fa4a8420a9d1c85d28895ebcb0f09c1f6a5cdc0c648ccaab66cbf"
-            ):
-                raise ValueError("Changed printing evidence")
-            if (
-                key == "20261214y"
-                and hashlib.sha256(raw).hexdigest()
-                != "568708b0d0643c6c211d922e47e9b208143b1488195d3efaded70979cb9229b7"
-            ):
-                raise ValueError("Changed panel evidence")
-            if (
-                key == "20261214x"
-                and hashlib.sha256(raw).hexdigest()
-                != "2538c55030e9dd7307e5f72561def23f37bce4daee3c3e4d9ece5408d643a3dd"
-            ):
-                raise ValueError("Changed capsule evidence")
-            if (
-                key == "20261214w"
-                and hashlib.sha256(raw).hexdigest()
-                != "f706c0413d7f03a6c9256942700c05495a0bc89ae745373202dcae12a092d97a"
-            ):
-                raise ValueError("Changed caffeine and borneol evidence")
-            if (
-                key == "20261214v"
-                and hashlib.sha256(raw).hexdigest()
-                != "b4b3ab06691d7f2f5da1f5297ab1ecce2fbade9390a05d2337eaf1d534478191"
-            ):
-                raise ValueError("Changed nested extract evidence")
-            if (
-                key == "20261214u"
-                and hashlib.sha256(raw).hexdigest()
-                != "be0e1533ce23e82df848350bcaeff08450f258c87322c8e72a94f84d969286ee"
-            ):
-                raise ValueError("Changed mixed formula evidence")
-            if (
-                key == "20261214t"
-                and hashlib.sha256(raw).hexdigest()
-                != "73cb9ce4515235a5e57e26b5b9b2af24682592c58ac67e1aacee853cb6fa5778"
-            ):
-                raise ValueError("Changed botanical evidence")
-            if (
-                key == "20261214s"
-                and hashlib.sha256(raw).hexdigest()
-                != "6f8be3378159304d94aaa91898ff20a917df04fb0ebf3f3f2d98aeed4f6e179b"
-            ):
-                raise ValueError("Changed composition evidence")
-            if (
-                key == "20261214r"
-                and hashlib.sha256(raw).hexdigest()
-                != "dfe1a7a146ab494766291187cdb580eabb50f78fd163107253608e7b3ebdf408"
-            ):
-                raise ValueError("Changed preparation evidence")
-            if (
-                key == "20261214q"
-                and hashlib.sha256(raw).hexdigest()
-                != "2a92aab4f69b40634c8ae964725fb3ae6996bf9eb96e4c192d6679c119874776"
-            ):
-                raise ValueError("Changed experimental evidence")
-            if (
-                key == "20261214p"
-                and hashlib.sha256(raw).hexdigest()
-                != "b19bb2c37b478e41801613aad327d84c460016ab629c55a73b14fc36944aff2d"
-            ):
-                raise ValueError("Changed voriconazole evidence")
-            if (
-                key == "20261214o"
-                and hashlib.sha256(raw).hexdigest()
-                != "454f62d76a55fbd36ff08d3b85f3cf8665d6a1b598087d361ce52185044d6bc2"
-            ):
-                raise ValueError("Changed oral unit evidence")
+                raise ValueError(f"Changed mechanism source {key}")
             book = book.extend(
                 MechanismBatch.model_validate_json(raw), digest.hexdigest()
             )

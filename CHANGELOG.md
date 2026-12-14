@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Store the original UTF-8 batches directly in the [version 4 evidence archive](docs/curation.md#profile-archive). Preserve each digest and reject mixed versions.
 - [Trace study ID searches](docs/architecture/audits/ddi-20261214-study-ids.json) for P08124 and E3810-A001-102. Separate broadened results from direct matches and preserve both open questions.
 - [What changes between day and night tablets?](docs/curation.md#formula-basis) Permit 049524 lists chlorpheniramine maleate only at night. Select a column before querying interactions. For granules under 020125, compare amounts per gram and keep container sizes separate.
 - [Replay paper inserts](docs/curation.md#paper-uploads) and compare exact PDF contents with the same permit’s history. Retain undated uploads and distinguish them from approvals.
