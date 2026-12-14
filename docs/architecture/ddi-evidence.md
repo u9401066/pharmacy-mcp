@@ -22,6 +22,20 @@
 
 [圖譜差異](audits/ddi-20261214-psychomotor.json)原 127 組仍有 120 組連結研究，新增一組後 121/128，121 → 122 篇。原有 7 組未連結、8 項終點及 7 項差異繼續追蹤。用 ddi_update.py audit --through 20261214-z07-formulation 取得舊版，--through 20261214-z08-psychomotor 取得新版，再以 diff 比對。重建批次須使用 [批次](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/ddi_batches/20261214-z08-psychomotor.json)記錄的搜尋式及同版 PMC3240720.json。取件時 PubMed Search MCP 提供可讀全文，另取 Europe PMC XML 未成功。保留實際核對的章節文字指紋。
 
+## Unnamed trial
+
+衛署藥製字第047884號的[電子仿單](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047884號)第 10.1(2) 節提及 120 人，比較 carisoprodol 與安慰劑。六類病況分別有 18、45、4、35、3、15 人，合計 120。這些是病況人數，不能視為分組人數。仿單稱兩組分別有 2/3 與 1/4 有效，沒有交代各組人數及「有效」的定義。保留原始分數，禁止據此回推有效人數或推論複方效果。
+
+[檢索式、逐篇狀態及下一步](audits/tw-20261214-carisoprodol-trial-r12-v91.json)記錄 2026-12-14 的三次檢索，各取至多 40 筆，實得 40、40、24 筆，合併去重有 100 個 PMID。選出 10 篇追查，尚無一篇能確認，餘 90 筆沒有在此輪逐篇判定。
+
+| 核對結果 | 篇數 | 後續動作 |
+|---|---:|---|
+| [PMID 4262210](https://pubmed.ncbi.nlm.nih.gov/4262210/) 摘要列 48 人，另有 butabarbital 組 | 1 | 排除這個對應，保留摘要指紋 |
+| PMID 14074046、14001807 回報可取全文，實際只回傳存取限制訊息 | 2 | 依期刊與 DOI 尋找合法可讀版本 |
+| 無摘要且未取得正文 | 7 | 依作者、刊名、年份及頁碼查原刊與引文 |
+
+重查時將每筆 `searches` 的 query、sources、limit、output_format 交給 PubMed Search MCP 的 `unified_search`，與當日 PMID 清單比對。對選定的 PMID 用 `fetch_article_details` 核對書目及摘要，缺摘要者用 `get_fulltext` 檢視實際內容。新結果另存觀測時間與指紋。兩篇 Turek 署名的文章標題近似，僅憑書目無法判定是否共用受試者。取得可核對的正文後，須比對病況分布、受試人數、分組及終點，並追查仿單的引用關係。未確認前 `label.pmid` 維持空值。
+
 ## Formulation arms
 
 [第 90 版](../curation.md#label-precautions)按每張藥證分開標示併用警語和原章節。產品仿單提及抗凝血劑，仍須另查特定成分、交互作用配對與原始研究。

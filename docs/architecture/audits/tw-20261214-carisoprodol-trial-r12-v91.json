@@ -1,0 +1,501 @@
+{
+  "scope": "selected_bibliographic_followup",
+  "label": {
+    "permit": "衛署藥製字第047884號",
+    "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047884號",
+    "locator": "10.1(2)",
+    "section_sha256": "0673b50d33f1cb17b1d25561dc0c82cc1e1ff8792554c3b06db587680559953d",
+    "observations": [
+      {
+        "observed_at": "2026-12-14T22:31:57.501997Z",
+        "sha256": "a34ea6940b6e558a4afaa7972c0e15cb13846b202e572bc3f9d9f2f2747b1a96"
+      },
+      {
+        "observed_at": "2026-12-14T22:31:59.034035Z",
+        "sha256": "ff26a36f71c4ce5d6edfbc0be3be9ed77d04135426f0f2dc46e8a4247c3aa0bb"
+      }
+    ],
+    "reported_n": 120,
+    "diagnosis_counts": {
+      "神經痙攣現象": 18,
+      "骨關節炎": 45,
+      "坐骨神經痛及神經炎": 4,
+      "椎間盤損傷": 35,
+      "脊椎炎": 3,
+      "背痛": 15
+    },
+    "reported_fractions": {
+      "carisoprodol": "2/3",
+      "placebo": "1/4"
+    },
+    "arm_sizes": null,
+    "outcome_definition": null,
+    "pmid": null
+  },
+  "searches": [
+    {
+      "tool": "unified_search",
+      "observed_at": "2026-12-14T22:46:32.006465+00:00",
+      "sha256": "8d3bfc3dc9e9e089e2f2ba097ca00f3fca30355c45b17e781412fbed2df21522",
+      "query": "carisoprodol[Title] AND (placebo OR clinical OR double-blind OR trial) AND 1958:1990[dp]",
+      "pmids": [
+        "7022732",
+        "2667860",
+        "134877",
+        "14001807",
+        "4262210",
+        "1097611",
+        "3379924",
+        "13969289",
+        "14143329",
+        "5332660",
+        "14008240",
+        "14090619",
+        "14074046",
+        "4980885",
+        "14209349",
+        "13935567",
+        "14402682",
+        "14158810",
+        "13794194",
+        "13833194",
+        "14213736",
+        "14073661",
+        "14073662",
+        "3365327",
+        "3515527",
+        "6366100",
+        "2530761",
+        "3538987",
+        "4913961",
+        "7011834",
+        "6440090",
+        "6406436",
+        "3906431",
+        "7044154",
+        "2083431",
+        "6999895",
+        "1117271",
+        "14149244",
+        "4979454",
+        "15446206"
+      ],
+      "limit": 40,
+      "sources": "pubmed",
+      "output_format": "json"
+    },
+    {
+      "tool": "unified_search",
+      "observed_at": "2026-12-14T22:46:36.623246+00:00",
+      "sha256": "a78db968e272a2cd0635daf5473f52d0527d84726d864b1e7babf0fdabe5677d",
+      "query": "carisoprodol AND (120 patients OR osteoarthritis OR intervertebral disc) AND placebo",
+      "pmids": [
+        "29457627",
+        "21840651",
+        "14074046",
+        "42719629",
+        "10204979",
+        "31463450",
+        "40595596",
+        "35534553",
+        "39848963",
+        "37661635",
+        "22389123",
+        "27289253",
+        "36291629",
+        "38994033",
+        "37564993",
+        "15509467",
+        "33962698",
+        "14713398",
+        "14436128",
+        "32082013",
+        "36680730",
+        "32211588",
+        "26796346",
+        "30069539",
+        "37275852",
+        "36687189",
+        "36674887",
+        "15541668",
+        "41031189",
+        "34738460",
+        "31435545",
+        "20126303",
+        "38706798",
+        "36860880",
+        "20732594",
+        "31285389",
+        "33796581",
+        "1641922",
+        "27565894",
+        "16291126"
+      ],
+      "limit": 40,
+      "sources": "pubmed",
+      "output_format": "json"
+    },
+    {
+      "tool": "unified_search",
+      "observed_at": "2026-12-14T22:58:12.124002+00:00",
+      "sha256": "a7c4e213ae1b8aae1f95b5f6a1577d840ce53643b65d3e649bef16dddb6209e0",
+      "query": "carisoprodol[Title] AND 1958:1961[dp]",
+      "pmids": [
+        "13799302",
+        "13825365",
+        "13815522",
+        "14454284",
+        "13794194",
+        "13791813",
+        "14418176",
+        "14407661",
+        "13735242",
+        "13886607",
+        "13833194",
+        "14402682",
+        "13706644",
+        "13794192",
+        "15445542",
+        "14454281",
+        "14443993",
+        "13766359",
+        "13766234",
+        "13766685",
+        "14410755",
+        "13799301",
+        "13825366",
+        "13778672"
+      ],
+      "limit": 40,
+      "sources": "pubmed",
+      "output_format": "json"
+    }
+  ],
+  "details": [
+    {
+      "tool": "fetch_article_details",
+      "observed_at": "2026-12-14T22:47:17.041254+00:00",
+      "sha256": "ed1964e738c259392d86eaa45806e798ba05f84a54cc5e91d48f2878bb003d42"
+    },
+    {
+      "tool": "fetch_article_details",
+      "observed_at": "2026-12-14T22:58:35.201837+00:00",
+      "sha256": "aada841272bc0160ff7644de7a3b1d08eb9254e411b92af1d85a8d54da47240d"
+    }
+  ],
+  "candidates": [
+    {
+      "pmid": "14074046",
+      "title": "CARISOPRODOL IN THE MANAGEMENT OF MUSCULOSKELETAL DISORDERS. A CONTROLLED TRIAL.",
+      "journal": "Annals of physical medicine",
+      "year": "1963",
+      "doi": "10.1093/rheumatology/7.4.140",
+      "original_trial_confirmed": false,
+      "abstract_sha256": null,
+      "status": "access_notice_only",
+      "reason": "API 可取得旗標為真，但正文僅有存取限制訊息。",
+      "retrieval": {
+        "tool": "get_fulltext",
+        "observed_at": "2026-12-14T22:47:57.603742+00:00",
+        "sha256": "38aeebe7a43c5f2088ad45fa63a54cd84328c30810da34cc39da3cd91a187d54",
+        "reported_status": "complete",
+        "reported_available": true,
+        "body_sha256": "91bed26ba5197a0af0bc82f57bfdf9ffc2aec38691a55ad840bf0019ab65d8a0",
+        "source_errors": []
+      },
+      "next_step": "按 DOI 查可合法取得的期刊原文及引文。",
+      "authors": [
+        "COWAN I C",
+        "MAPES R E"
+      ],
+      "pages": "140-3"
+    },
+    {
+      "pmid": "14001807",
+      "title": "Double-blind trial of carisoprodol.",
+      "journal": "Developmental medicine and child neurology",
+      "year": "1962",
+      "doi": "10.1111/j.1469-8749.1962.tb03219.x",
+      "original_trial_confirmed": false,
+      "abstract_sha256": null,
+      "status": "access_notice_only",
+      "reason": "API 可取得旗標為真，但正文僅有存取限制訊息。",
+      "retrieval": {
+        "tool": "get_fulltext",
+        "observed_at": "2026-12-14T22:57:15.750597+00:00",
+        "sha256": "a984c73a6b148931fb834a83d7a065a6b53605d616b84103895a0eba50a7620f",
+        "reported_status": "complete",
+        "reported_available": true,
+        "body_sha256": "91bed26ba5197a0af0bc82f57bfdf9ffc2aec38691a55ad840bf0019ab65d8a0",
+        "source_errors": []
+      },
+      "next_step": "按 DOI 查可合法取得的期刊原文及引文。",
+      "authors": [
+        "WOODS G E"
+      ],
+      "pages": "499-506"
+    },
+    {
+      "pmid": "13969289",
+      "title": "Evaluation of carisoprodol in the management of musculo-skeletal disorders. A controlled clinical trial.",
+      "journal": "Annals of physical medicine",
+      "year": "1963",
+      "doi": "10.1093/rheumatology/7.2.59",
+      "original_trial_confirmed": false,
+      "abstract_sha256": null,
+      "status": "no_body_returned",
+      "reason": "未取得可核對的正文。不得把來源未回應解讀成沒有研究。",
+      "retrieval": {
+        "tool": "get_fulltext",
+        "observed_at": "2026-12-14T22:56:08.019799+00:00",
+        "sha256": "eb97984728fb251150ef17207b191c140f2452b6017c85e748e508a43477a2af",
+        "reported_status": "partial",
+        "reported_available": false,
+        "body_sha256": null,
+        "source_errors": [
+          {
+            "source": "core",
+            "code": "timeout"
+          },
+          {
+            "source": "pubmed_linkout",
+            "code": "source_unavailable"
+          },
+          {
+            "source": "crossref",
+            "code": "source_unavailable"
+          },
+          {
+            "source": "doaj",
+            "code": "source_unavailable"
+          },
+          {
+            "source": "zenodo",
+            "code": "source_unavailable"
+          }
+        ]
+      },
+      "next_step": "按 DOI 查可合法取得的期刊原文及引文。",
+      "authors": [
+        "BALCH H W",
+        "BAIN L S"
+      ],
+      "pages": "59-64"
+    },
+    {
+      "pmid": "14209349",
+      "title": "CARISOPRODOL IN THE MANAGEMENT OF MUSCULOSKELETAL DISORDERS IN A GENERAL PRACTICE. (A CONTROLLED TRIAL).",
+      "journal": "The British journal of clinical practice",
+      "year": "1964",
+      "doi": null,
+      "original_trial_confirmed": false,
+      "abstract_sha256": null,
+      "status": "no_body_returned",
+      "reason": "未取得可核對的正文。不得把來源未回應解讀成沒有研究。",
+      "retrieval": {
+        "tool": "get_fulltext",
+        "observed_at": "2026-12-14T22:56:13.743066+00:00",
+        "sha256": "7b359ebf9cbb26bd93b870e84449cc82ffb6a3510991abf975efb22330aa0557",
+        "reported_status": "partial",
+        "reported_available": false,
+        "body_sha256": null,
+        "source_errors": [
+          {
+            "source": "pubmed_linkout",
+            "code": "source_unavailable"
+          }
+        ]
+      },
+      "next_step": "依刊名、年份、作者與頁碼查館藏或同刊索引。",
+      "authors": [
+        "LAWRENCE G B",
+        "FORSYTH J I"
+      ],
+      "pages": "603-4"
+    },
+    {
+      "pmid": "134877",
+      "title": "A double-blind comparative study of carisoprodol, propoxyphene, and placebo in the management of low back syndrome.",
+      "journal": "Current therapeutic research, clinical and experimental",
+      "year": "1976",
+      "doi": null,
+      "original_trial_confirmed": false,
+      "abstract_sha256": null,
+      "status": "no_body_returned",
+      "reason": "未取得可核對的正文。不得把來源未回應解讀成沒有研究。",
+      "retrieval": {
+        "tool": "get_fulltext",
+        "observed_at": "2026-12-14T22:57:16.973469+00:00",
+        "sha256": "ceab587f4f8e1ab2083ed6ad0ecd7228c2b55ec1d8dc2180e1697f1040a9714e",
+        "reported_status": "partial",
+        "reported_available": false,
+        "body_sha256": null,
+        "source_errors": [
+          {
+            "source": "pubmed_linkout",
+            "code": "source_unavailable"
+          }
+        ]
+      },
+      "next_step": "依刊名、年份、作者與頁碼查館藏或同刊索引。",
+      "authors": [
+        "Baratta R R"
+      ],
+      "pages": "233-40"
+    },
+    {
+      "pmid": "4262210",
+      "title": "Comparison of carisoprodol, butabarbital, and placebo in treatment of the low back syndrome.",
+      "journal": "California medicine",
+      "year": "1972",
+      "doi": null,
+      "original_trial_confirmed": false,
+      "status": "different_population_and_comparator",
+      "abstract_sha256": "0606e3563116a5629ba7030dd22e15761d2679df5ac9952991f5547158356a02",
+      "reason": "急性下背拉傷及痙攣的 48 人試驗，另有 butabarbital 組。",
+      "next_step": "分開記錄，不能套用本試驗的人數或終點。"
+    },
+    {
+      "pmid": "14407661",
+      "title": "The role of carisoprodol in physical medicine.",
+      "journal": "Annals of the New York Academy of Sciences",
+      "year": "1960",
+      "doi": "10.1111/j.1749-6632.1960.tb42803.x",
+      "original_trial_confirmed": false,
+      "abstract_sha256": null,
+      "status": "no_body_returned",
+      "reason": "未取得可核對的正文。不得把來源未回應解讀成沒有研究。",
+      "retrieval": {
+        "tool": "get_fulltext",
+        "observed_at": "2026-12-14T23:00:00.375842+00:00",
+        "sha256": "687daf99290a78f84a38fe4ffeab7e9b181cc6a174e1409c55a0ebd1c85f87fe",
+        "reported_status": "partial",
+        "reported_available": false,
+        "body_sha256": null,
+        "source_errors": [
+          {
+            "source": "core",
+            "code": "timeout"
+          },
+          {
+            "source": "pubmed_linkout",
+            "code": "source_unavailable"
+          },
+          {
+            "source": "crossref",
+            "code": "source_unavailable"
+          },
+          {
+            "source": "doaj",
+            "code": "source_unavailable"
+          },
+          {
+            "source": "zenodo",
+            "code": "source_unavailable"
+          }
+        ]
+      },
+      "next_step": "按 DOI 查可合法取得的期刊原文及引文。",
+      "authors": [
+        "JONES A C"
+      ],
+      "pages": "226-30"
+    },
+    {
+      "pmid": "15445542",
+      "title": "Carisoprodol for muscular spasm and pain seen in industrial and general practice.",
+      "journal": "Clinical medicine (Northfield, Ill.)",
+      "year": "1961",
+      "doi": null,
+      "original_trial_confirmed": false,
+      "abstract_sha256": null,
+      "status": "no_body_returned",
+      "reason": "未取得可核對的正文。不得把來源未回應解讀成沒有研究。",
+      "retrieval": {
+        "tool": "get_fulltext",
+        "observed_at": "2026-12-14T23:00:07.560099+00:00",
+        "sha256": "531946ec50de1a49cc52fd837c67ad3d18bc0ef0e12b10a4454c10b95b7b5d3f",
+        "reported_status": "partial",
+        "reported_available": false,
+        "body_sha256": null,
+        "source_errors": [
+          {
+            "source": "pubmed_linkout",
+            "code": "source_unavailable"
+          }
+        ]
+      },
+      "next_step": "依刊名、年份、作者與頁碼查館藏或同刊索引。",
+      "authors": [
+        "TUREK L H"
+      ],
+      "pages": "1728-33"
+    },
+    {
+      "pmid": "14410755",
+      "title": "Carisoprodol as a muscle-relaxant and analgesic in rheumatic and traumatic conditions.",
+      "journal": "Current therapeutic research, clinical and experimental",
+      "year": "1960",
+      "doi": null,
+      "original_trial_confirmed": false,
+      "abstract_sha256": null,
+      "status": "no_body_returned",
+      "reason": "未取得可核對的正文。不得把來源未回應解讀成沒有研究。",
+      "retrieval": {
+        "tool": "get_fulltext",
+        "observed_at": "2026-12-14T23:00:12.809931+00:00",
+        "sha256": "c2fd1b281ae635a639c7db42a780ca7d063b81ab464781ac59693b05ff70b5a7",
+        "reported_status": "partial",
+        "reported_available": false,
+        "body_sha256": null,
+        "source_errors": [
+          {
+            "source": "pubmed_linkout",
+            "code": "source_unavailable"
+          }
+        ]
+      },
+      "next_step": "依刊名、年份、作者與頁碼查館藏或同刊索引。",
+      "authors": [
+        "KOLODNY A L"
+      ],
+      "pages": "436-41"
+    },
+    {
+      "pmid": "13778672",
+      "title": "Muscular spasm and pain. The use of carisoprodol (Soma) in industrial and general practice.",
+      "journal": "Medical times",
+      "year": "1960",
+      "doi": null,
+      "original_trial_confirmed": false,
+      "abstract_sha256": null,
+      "status": "no_body_returned",
+      "reason": "未取得可核對的正文。不得把來源未回應解讀成沒有研究。",
+      "retrieval": {
+        "tool": "get_fulltext",
+        "observed_at": "2026-12-14T23:00:22.107984+00:00",
+        "sha256": "a7b9cb7c9bb8935fa7cf1bea3e79a199f4a855559ac1ed35e033072947c6b883",
+        "reported_status": "partial",
+        "reported_available": false,
+        "body_sha256": null,
+        "source_errors": [
+          {
+            "source": "pubmed_linkout",
+            "code": "source_unavailable"
+          }
+        ]
+      },
+      "next_step": "依刊名、年份、作者與頁碼查館藏或同刊索引。",
+      "authors": [
+        "TUREK L"
+      ],
+      "pages": "1327-31"
+    }
+  ],
+  "confirmed": 0,
+  "reason": "三次搜尋各最多 40 筆，僅對十筆候選逐一核對。未證明其餘文獻皆不相關。原文、分組與六類病況無法同時核實前，禁止認定原始研究、回推有效人數或新增交互作用配對。",
+  "excluded_context_pmids": {
+    "35160309": "原藥及代謝物藥動學，13 人入組。",
+    "21840651": "兩藥併用下的精神動作表現，15 名健康受試者。"
+  }
+}

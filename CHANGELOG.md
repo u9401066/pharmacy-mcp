@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- [Trial provenance for Taiwan permit 047884](docs/architecture/ddi-evidence.md#unnamed-trial) records three searches and ten candidate checks. Two responses flagged as available contained only an access notice. The trial remains unlinked.
+
 - [Evidence 2026.12.14.91](docs/curation.md#selected-sections) adds 23 sections across six Taiwan inserts, four cross-section issues, and distinct day-specific peak concentrations for a parent and its metabolite. [PMID 21840651](docs/architecture/ddi-evidence.md#psychomotor) adds one joint-response pair.
 
 - [Six other TFDA layouts](docs/curation.md#other-precaution-layouts) document 13 sections separately for curation. Three explicitly lack interaction information. None establishes a negative interaction result.

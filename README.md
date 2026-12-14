@@ -24,6 +24,8 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 [Can a label answer a question when ingredient mapping stops?](docs/curation.md#label-precautions) Compare Taiwan permits 048766 and 015461. Both mention anticoagulants, under different instructions. Version 90 indexes 518 entries across 43 labels and preserves the unresolved ingredient issues. [Version 91](docs/curation.md#selected-sections) adds selected sections from the six remaining electronic labels in this cohort. On 047884, section 7 states that no information is available, yet section 5 carries a warning. Compare the [separate crossover study](docs/architecture/ddi-evidence.md#psychomotor).
 
+[Which paper supports the 120-person trial on permit 047884?](docs/architecture/ddi-evidence.md#unnamed-trial) Ten candidates checked so far. The original study remains unidentified.
+
 [Do 7.58 and 1.9 describe the same signal?](docs/curation.md#reporting-signals) Query Taiwan permit 016432. Version 89 separates class reporting odds from ten apronalide strata in a Japanese reporting study. Patient incidence remains unknown. Read the [historical case series](docs/curation.md#historical-case-series) separately.
 
 [Metabolic probes](docs/architecture/ddi-evidence.md#noscapine) distinguish measured ratios from warfarin predictions. [Taiwan v88](docs/curation.md#scanned-endpoints) links all 2,472 fixed permit–ingredient pairs to original research. The last 67 links come from one rat experiment. Human efficacy remains unknown.

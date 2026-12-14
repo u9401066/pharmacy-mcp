@@ -20,7 +20,7 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [活性代謝物變少，止痛作用一定減弱嗎？](docs/architecture/ddi-evidence.md#tramadol) 從藥證 056706 查兩篇 tramadol 併用研究。分開查看原藥、代謝物、冷壓痛與壓痛耐受閾值。
 
-[成分映射卡住，還能查到什麼？](docs/curation.md#label-precautions) 比較衛署藥製字第048766號與第015461號。兩份仿單都提及抗凝血劑，前者列在「請勿使用」，後者列在「使用前請洽醫師診治」。第 90 版收錄 43 份仿單的 518 項警語索引，兩張藥證仍保留成分疑義。[第 91 版](docs/curation.md#selected-sections)接入另外六張的仿單選段。047884 的第 7 節明示缺資訊，第 5 節仍有併用警語。可另查[特定配對研究](docs/architecture/ddi-evidence.md#psychomotor)。
+[成分映射卡住，還能查到什麼？](docs/curation.md#label-precautions) 比較衛署藥製字第048766號與第015461號。兩份仿單都提及抗凝血劑，前者列在「請勿使用」，後者列在「使用前請洽醫師診治」。第 90 版收錄 43 份仿單的 518 項警語索引，兩張藥證仍保留成分疑義。[第 91 版](docs/curation.md#selected-sections)接入另外六張的仿單選段。047884 的第 7 節明示缺資訊，第 5 節仍有併用警語。可另查[特定配對研究](docs/architecture/ddi-evidence.md#psychomotor)。[仿單提到的 120 人試驗](docs/architecture/ddi-evidence.md#unnamed-trial)已追查 10 篇候選，原始研究仍未確認。
 
 [7.58 和 1.9 都在講 apronalide 嗎？](docs/curation.md#reporting-signals) 查衛署藥製字第016432號。第 89 版將日本 JADER 研究的整類藥品通報勝算比與成分分層比較分開。無法據此估計台灣服藥者的發生率。另見[歷史紫斑症研究](docs/curation.md#historical-case-series)的判讀限制。
 
