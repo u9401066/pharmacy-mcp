@@ -87,7 +87,7 @@ class MechanismEntry(Strict):
 
 
 class MechanismBatch(Strict):
-    version: Literal["tw-profile/2", "tw-profile/3", "tw-profile/4"]
+    version: Literal["tw-profile/2", "tw-profile/3", "tw-profile/4", "tw-profile/5"]
     base_sha256: Digest
     tfda43_sha256: Digest
     entries: dict[str, MechanismEntry] = Field(min_length=1)
@@ -95,7 +95,9 @@ class MechanismBatch(Strict):
 
 
 class Profiles(Strict):
-    version: Literal["tw-profile/1", "tw-profile/2", "tw-profile/3", "tw-profile/4"]
+    version: Literal[
+        "tw-profile/1", "tw-profile/2", "tw-profile/3", "tw-profile/4", "tw-profile/5"
+    ]
     observed: str
     mapping_source: Record
     ingredients: dict[str, Ingredient]
@@ -109,6 +111,7 @@ class Profiles(Strict):
                 ("tw-profile/1", "tw-profile/2"),
                 ("tw-profile/2", "tw-profile/3"),
                 ("tw-profile/3", "tw-profile/4"),
+                ("tw-profile/4", "tw-profile/5"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -118,7 +121,7 @@ class Profiles(Strict):
         codes = {code for item in result.ingredients.values() for code in item.names}
         for name, names in batch.additional_names.items():
             if (
-                batch.version != "tw-profile/4"
+                batch.version not in {"tw-profile/4", "tw-profile/5"}
                 or name not in self.mechanism_sources
                 or not names
                 or not all(names)

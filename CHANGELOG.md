@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Ingredient crosswalk v5](docs/architecture/audits/tw-profile-gaps-r4-v5.json) maps 753 of 1,402 permits, up from 657. The fixed cohort excludes other listed products.
 - Added cross-checks for loaded ingredient and interaction data, open study questions and all packaged JSON files in both distribution formats.
 - Added request-scoped local FHIR code maps and optional, bounded Medication history reads with subject and version checks.
 - The [study review queue](docs/architecture/audits/ddi-20261214-queue.json) separates linked papers from unverified leads. One new case report leaves all 14 open questions unresolved.

@@ -1,0 +1,324 @@
+{
+  "version": "tw-profile/5",
+  "base_sha256": "a2141f22020480bbd07953aa8591123905b2db2bb091ddee9473c7a49fc0ba17",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {
+    "phenylephrine": {
+      "ingredient": {
+        "names": {
+          "1212002310": "PHENYLEPHRINE HCL"
+        },
+        "target": "alpha-1 adrenergic receptor",
+        "action": "agonism",
+        "active_entity": "phenylephrine",
+        "label": "phenylephrine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "0930ec92-5653-078f-e063-6294a90aad02",
+        "title": "Phenylephrine hydrochloride",
+        "version": "1",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:0930ec92-5653-078f-e063-6294a90aad02",
+        "effective_on": "2023-11-02",
+        "section": "11, 12.1",
+        "sha256": "58a66d8f0c05ec48a77d330c1559c20c4f4bc1858216aa2f61b58ccb06c5c6c8",
+        "fields_sha256": {
+          "description": "f4278c30a849b44e7ea2ec14279a4a86e059fdb8d265570c86e974bbd2fca612",
+          "mechanism_of_action": "2eb44ad1a03ff67d4177542f1390101377de93b3da58cb54e7fb6813b254add5"
+        },
+        "observed_at": "2026-12-14T01:26:49.524908+00:00",
+        "limitation": "美國靜脈製劑。成分受體作用不能用來推論口服去鼻塞療效或生體可用率。"
+      }
+    },
+    "pseudoephedrine": {
+      "ingredient": {
+        "names": {
+          "1212002610": "PSEUDOEPHEDRINE HCL"
+        },
+        "target": null,
+        "action": "sympathomimetic activity",
+        "active_entity": "pseudoephedrine",
+        "label": "pseudoephedrine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "64c0d4d8-2434-45c4-801e-710026c5b07f",
+        "title": "CLARINEX-D 12 HOUR",
+        "version": "6",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:64c0d4d8-2434-45c4-801e-710026c5b07f",
+        "effective_on": "2025-11-12",
+        "section": "11, 12.1",
+        "sha256": "40435300a3237b06d31f03700962519f8aa6e9af28861890cac59d2434946bef",
+        "fields_sha256": {
+          "description": "f11ee7ba4b9d46f29a3b58872167c741813ae6e61f393aa490190a536bdaebb2",
+          "mechanism_of_action": "59c453a59267b3e32e5a401e1f595b5be11fcdc07a757b68f69ebf1e93e6fee9"
+        },
+        "observed_at": "2026-12-14T01:26:50.759336+00:00",
+        "limitation": "原標示為硫酸鹽複方，僅採 pseudoephedrine 藥理，不移植鹽重、釋放方式或 desloratadine 的 H1 標的。"
+      }
+    },
+    "ergotamine": {
+      "ingredient": {
+        "names": {
+          "1216000910": "ERGOTAMINE TARTRATE"
+        },
+        "target": null,
+        "action": "刺激周邊與顱部血管平滑肌，另具腎上腺素及血清素拮抗作用",
+        "active_entity": "ergotamine",
+        "label": "ergotamine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "ee9c58f6-c353-2cf3-e053-2a95a90a3f5e",
+        "title": "MIGERGOT",
+        "version": "7",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:ee9c58f6-c353-2cf3-e053-2a95a90a3f5e",
+        "effective_on": "2022-11-29",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "78fdf057021609f56414e24a2390babfcd857d85dcb34b214448390b256f13e2",
+        "fields_sha256": {
+          "description": "1313aa7849a044adedcf885d6a91a35bc22809748d3ec553e9dd646f716a582b",
+          "clinical_pharmacology": "2062edd2af5906266e1c47ec044d962621a6fadc2692fa8c27c44d1613f3af6d"
+        },
+        "observed_at": "2026-12-14T01:26:50.635498+00:00",
+        "limitation": "直腸複方。採 ergotamine 段落，未指派單一受體，也不推論台灣劑型及途徑。"
+      }
+    },
+    "carisoprodol": {
+      "ingredient": {
+        "names": {
+          "1220000300": "CARISOPRODOL"
+        },
+        "target": null,
+        "action": "緩解急性肌肉骨骼不適的機制未確立",
+        "active_entity": "carisoprodol",
+        "label": "carisoprodol",
+        "prodrug": null
+      },
+      "source": {
+        "id": "c2798091-3c51-4962-b72d-f11592ec00f5",
+        "title": "Carisoprodol",
+        "version": "2",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:c2798091-3c51-4962-b72d-f11592ec00f5",
+        "effective_on": "2024-12-24",
+        "section": "11, 12.1",
+        "sha256": "d0c3ffbb7fe3c9c4a34efde37698b2d1534d247b957689b183b95e08571ef5e1",
+        "fields_sha256": {
+          "description": "a9f6af3c04de47baf5da5178630df2907e02ff43ec0e782ef6f3d031d2a74476",
+          "mechanism_of_action": "63bf15c551d06e75e543d9b7b29cbc255787b3912a217adfe73c68dbbd96a552"
+        },
+        "observed_at": "2026-12-14T01:26:49.409918+00:00",
+        "limitation": "動物的神經元觀察不能當作已確立的人體標的。"
+      }
+    },
+    "orphenadrine": {
+      "ingredient": {
+        "names": {
+          "1208003420": "ORPHENADRINE CITRATE"
+        },
+        "target": null,
+        "action": "具抗膽鹼作用，治療作用機制未確立",
+        "active_entity": "orphenadrine",
+        "label": "orphenadrine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "47f8f308-ca39-d280-e063-6394a90a49e9",
+        "title": "ORPHENADRINE CITRATE",
+        "version": "2",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:47f8f308-ca39-d280-e063-6394a90a49e9",
+        "effective_on": "2026-01-01",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "20cd3a4bc4e5c8c26c6405a3c3bdb5cd846302e4083c6d3f44abd02c964b6227",
+        "fields_sha256": {
+          "description": "0012c808c4da6ac2dcd26afc672ccb90158bad599f058c07c9c51787b6abf134",
+          "clinical_pharmacology": "231a2db1cbcb5e40cd86e128227e300eb3f14b93e45818f9ca0c43204a8a05aa"
+        },
+        "observed_at": "2026-12-14T01:26:48.474431+00:00",
+        "limitation": "不據此推論直接鬆弛人體緊張肌肉或特定受體。"
+      }
+    },
+    "tramadol": {
+      "ingredient": {
+        "names": {
+          "2808202510": "TRAMADOL HCL"
+        },
+        "target": null,
+        "action": "mu-opioid receptor agonism and inhibition of norepinephrine and serotonin reuptake",
+        "active_entity": "tramadol and M1",
+        "label": "tramadol",
+        "prodrug": null
+      },
+      "source": {
+        "id": "a994e116-d201-47f9-baaf-dd76a84eba7e",
+        "title": "TRAMADOL HYDROCHLORIDE",
+        "version": "24",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:a994e116-d201-47f9-baaf-dd76a84eba7e",
+        "effective_on": "2025-11-20",
+        "section": "11, 12.1",
+        "sha256": "581f3496b78dfa4e7e7d1e3ef344f5cd9dffe5c876b3f70fb3c3615d7e4a52c8",
+        "fields_sha256": {
+          "description": "c7788d902f296dfa615c7e5b7b6f3798018ef00dfe6acab8c7c110a55ff3d65a",
+          "mechanism_of_action": "1dcbffcddee5124a707fbac3ff8d423f350eaf57dbc2328a9d30685f1888c877"
+        },
+        "observed_at": "2026-12-14T01:26:52.313261+00:00",
+        "limitation": "緩釋製劑有多重作用，止痛機制未完全確立，不由母藥推定個人代謝或止痛效果。"
+      }
+    },
+    "amlodipine": {
+      "ingredient": {
+        "names": {
+          "2412402210": "AMLODIPINE BESYLATE"
+        },
+        "target": "slow calcium channels",
+        "action": "inhibition of transmembrane calcium influx",
+        "active_entity": "amlodipine",
+        "label": "amlodipine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "cc27c9a5-dd2e-4a79-af00-28f51408362a",
+        "title": "Amlodipine Besylate",
+        "version": "29",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:cc27c9a5-dd2e-4a79-af00-28f51408362a",
+        "effective_on": "2026-04-20",
+        "section": "11, 12.1",
+        "sha256": "3631749e286832281c312c14d9c5bb3218baea04cbc8e1ab16c2b3848ec2309a",
+        "fields_sha256": {
+          "description": "f81c34091ff74f3dbde53bf0ce690de4159cff4c8d950addced12e982c315092",
+          "mechanism_of_action": "2c5725d02d0a40659397a471f2e2dcd95d4ed61c65f3c6207d396a22e44ff36c"
+        },
+        "observed_at": "2026-12-14T01:26:50.129028+00:00",
+        "limitation": "採血管平滑肌與心肌的鈣流入抑制描述。不推論複方適應症。"
+      }
+    },
+    "diphenhydramine": {
+      "ingredient": {
+        "names": {
+          "0400001610": "DIPHENHYDRAMINE HCL"
+        },
+        "target": null,
+        "action": "antihistamine with anticholinergic and sedative effects",
+        "active_entity": "diphenhydramine",
+        "label": "diphenhydramine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "df06e0f3-c7fb-467f-9762-d8b6db87ab54",
+        "title": "Basic Dental Emergency Kit",
+        "version": "4",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:df06e0f3-c7fb-467f-9762-d8b6db87ab54",
+        "effective_on": "2025-10-16",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "7d924732fee09c0b070e9b3d16bc3bcb3a1b1a64641ab6b540e368a866dcdb1a",
+        "fields_sha256": {
+          "description": "5b1b01fd71b93641b10bdab5951bb0aecc6caf65f7cb0cd8103de18154a35c84",
+          "clinical_pharmacology": "0b927d9c6fcf89ca8b5278f61e1ca36f8cce780ae90fdd96c74401cff38ab059"
+        },
+        "observed_at": "2026-12-14T01:26:51.196923+00:00",
+        "limitation": "急救組合中只採 diphenhydramine hydrochloride 注射劑段，不沿用其他成分受體或給藥途徑。"
+      }
+    },
+    "promethazine": {
+      "ingredient": {
+        "names": {
+          "0400003310": "PROMETHAZINE HCL"
+        },
+        "target": "histamine H1 receptor",
+        "action": "antagonism",
+        "active_entity": "promethazine",
+        "label": "promethazine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "ad6f539c-d968-4a3b-9550-ab7e78bee74c",
+        "title": "Promethazine Hydrochloride and Codeine Phosphate",
+        "version": "1",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:ad6f539c-d968-4a3b-9550-ab7e78bee74c",
+        "effective_on": "2025-12-18",
+        "section": "11, 12.1",
+        "sha256": "6ad2e48137e9c1a33f29bf3b2f065d8924ee698b30b2103438dc98471eaffdc2",
+        "fields_sha256": {
+          "description": "1792755a872332f92e341a947a8e4eb3f207cad2353b8592ac76a8cd561eb8eb",
+          "mechanism_of_action": "07c45bc76298213fdcb304b197c3ba3b7132af6a6486cdc7db3732d6caf3c913"
+        },
+        "observed_at": "2026-12-14T01:26:48.404384+00:00",
+        "limitation": "限 promethazine 的抗組織胺作用，未涵蓋其他效應，不推定含 codeine。"
+      }
+    },
+    "ibuprofen": {
+      "ingredient": {
+        "names": {
+          "2808401340": "Ibuprofen Sodium Dihydrate"
+        },
+        "target": "cyclooxygenase COX-1 and COX-2",
+        "action": "inhibition",
+        "active_entity": "ibuprofen",
+        "label": "ibuprofen",
+        "prodrug": null
+      },
+      "source": {
+        "id": "1d625438-34dd-fbba-e063-6294a90afd2f",
+        "title": "Ibuprofen and famotidine",
+        "version": "1",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:1d625438-34dd-fbba-e063-6294a90afd2f",
+        "effective_on": "2024-07-16",
+        "section": "11, 12.1",
+        "sha256": "580b51266fc05a672ea6629549b1003f0963098b60e867d473e8b4e49656301b",
+        "fields_sha256": {
+          "description": "63cc3166feedae622c785827eb55a909975f2a12b9983774b1866a6e5022161d",
+          "mechanism_of_action": "0b03077b0cc705134ee124d963a335f3e9b9d6cf55fb9d0d1972ea3c60addc8c"
+        },
+        "observed_at": "2026-12-14T01:26:48.643583+00:00",
+        "limitation": "僅採複方中 ibuprofen 的作用，不推定台灣鈉鹽水合物的等重、劑量或含 famotidine。"
+      }
+    },
+    "dextromethorphan": {
+      "ingredient": {
+        "names": {
+          "4800001010": "DEXTROMETHORPHAN HBR"
+        },
+        "target": null,
+        "action": "sigma-1 receptor agonism and uncompetitive NMDA receptor antagonism",
+        "active_entity": "dextromethorphan",
+        "label": "dextromethorphan",
+        "prodrug": null
+      },
+      "source": {
+        "id": "545d121c-01b2-4375-9067-52fc8ad23d74",
+        "title": "NUEDEXTA",
+        "version": "29",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:545d121c-01b2-4375-9067-52fc8ad23d74",
+        "effective_on": "2025-10-21",
+        "section": "11, 12.1",
+        "sha256": "e1011c672c8301348346af52d226b29060e4978b39593474567d53918fbedbab",
+        "fields_sha256": {
+          "description": "e854f901493d6c7ccc9914425775a0e49425f0d0148b0a375dc50e276a60629e",
+          "mechanism_of_action": "e30bd6ae50865ccb1027254b455c1333d454ec79cd8c4cc9483848fef1875d9c"
+        },
+        "observed_at": "2026-12-14T01:26:50.377220+00:00",
+        "limitation": "採 dextromethorphan 藥理。假性延髓情緒障礙療效機制未確立，不推定含 quinidine 或鎮咳作用途徑。"
+      }
+    }
+  },
+  "additional_names": {
+    "aspirin": {
+      "2808600300": "ASPIRIN"
+    },
+    "caffeine": {
+      "2820009450": "CAFFEINE (ANHYDROUS)",
+      "2820009460": "CAFFEINE (HYDRATE)"
+    }
+  }
+}

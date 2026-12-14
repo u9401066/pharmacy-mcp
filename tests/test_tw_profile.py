@@ -344,7 +344,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/4"
+    assert data["schema"] == "tw-profile/5"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -437,4 +437,35 @@ async def test_phase3_matching_retains_raw_form_and_fails_on_duplicate(
     report = json.loads(
         (root / "docs/architecture/audits/tw-profile-gaps-r4-v4.json").read_bytes()
     )
-    assert load_profiles()[1] == report["profile_sha256"]
+    assert load_profiles("20261214b")[1] == report["profile_sha256"]
+
+
+@pytest.mark.asyncio
+async def test_phase4_does_not_transfer_foreign_form_or_guess_missing_targets(
+    tmp_path, monkeypatch
+):
+    harness = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {
+            "K": [("1212002310", "PHENYLEPHRINE HCL")],
+            "L": [("1220000300", "CARISOPRODOL")],
+            "M": [
+                ("2820009460", "CAFFEINE (HYDRATE)"),
+                ("2820009450", "CAFFEINE (ANHYDROUS)"),
+            ],
+            "N": [("1212002310", "PSEUDOEPHEDRINE HCL")],
+            "O": [
+                ("2412402210", "AMLODIPINE BESYLATE"),
+                ("1212001813", "DL-METHYLEPHEDRINE HCL"),
+            ],
+        },
+    )
+    data = await read(harness, "K", compare_permit="L")
+    assert data["products"][0]["mechanisms"]["phenylephrine"]["action"] == "agonism"
+    assert not data["products"][0]["us_references"]
+    assert data["comparison"]["components"][0]["target"] == "unknown"
+    for p, s in [("M", "ambiguous"), ("N", "unknown"), ("O", "incomplete")]:
+        out = await read(harness, p, interactor="warfarin")
+        assert out["products"][0]["mapping"] == s
+        assert not out["ddi"] and not out["products"][0]["mechanisms"]
