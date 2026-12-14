@@ -850,7 +850,9 @@ def verify_printing_set(folder, permit, check):
             ):
                 raise ValueError("Changed printing " + name)
         if shared:
-            if i >= 3 or i == (1 if not check.stop else 2):
+            if doc.role != "insert" or i == (
+                2 if check.stop == "unclear_strength" else 1
+            ):
                 continue  # image-only panels, including one insert
         elif not (check.flavors or check.glucuronic_acid):
             continue  # scans are bound by hash and page locator
@@ -860,7 +862,25 @@ def verify_printing_set(folder, permit, check):
         text = re.sub(r"[\s…]+|\.{2,}", "", text).lower()
         if shared:
             patterns = ["每ml", "acetaminophen10mg", r"chlorpheniraminemaleate0\.083mg"]
-            if i in check.unclear_indices:
+            if check.stop == "single_flavor_only":
+                patterns = [
+                    "香檳口味",
+                    "eachmlcontains",
+                    r"acetaminophen11\.67mg",
+                    r"caffeineanhydrous1\.33mg",
+                    r"chlorpheniraminemaleate0\.13mg",
+                    r"dl-methylephedrinehydrochloride0\.67mg",
+                ]
+            elif permit == "衛署藥製字第048647號":
+                patterns = [
+                    "每ml",
+                    "acetaminophen10mg",
+                    "potassiumguaiacolsulfonate3mg",
+                    r"caffeineanhydrous1\.65mg",
+                    "香檳味",
+                    "玉桂味",
+                ]
+            elif i in check.unclear_indices:
                 patterns.extend(
                     [
                         "potassiumguaiacolsulfonate3mg",

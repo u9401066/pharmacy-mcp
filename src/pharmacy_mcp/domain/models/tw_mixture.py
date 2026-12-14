@@ -1030,6 +1030,8 @@ class PrintingSet(MixtureSource):
 
 TSZ_TUNG = "衛署藥製字第033026號"
 FONANLIN = "衛署藥製字第052574號"
+WUNZUCUN = "衛署藥製字第048647號"
+SUTUNANHOW = "衛署藥製字第039977號"
 
 
 class SharedPanels(MixtureSource):
@@ -1043,75 +1045,87 @@ class SharedPanels(MixtureSource):
     box_flavors: list[str]
     unclear_indices: list[int]
     unclear_code: Code | None
-    stop: Literal["unclear_strength"] | None
+    stop: Literal["unclear_strength", "single_flavor_only"] | None
     finding: str
     next_step: str
 
     def bound(self, permit: str) -> bool:
         docs = self.documents
-        clear = permit == TSZ_TUNG
-        if (
-            permit not in (TSZ_TUNG, FONANLIN)
-            or self.form != "內服液劑"
-            or len(docs) != (11 if clear else 14)
-            or len({d.url for d in docs}) != len(docs)
-            or len(self.box_flavors) != len(docs) - 3
-            or any(
-                d.rechecked_at <= d.observed_at
-                or d.role != ("insert" if i < 3 else "active_list")
-                for i, d in enumerate(docs)
-            )
-            or any(
-                not d.locator.startswith(f + "味")
-                for d, f in zip(docs[3:], self.box_flavors, strict=True)
-            )
-        ):
-            return False
         hashes = [d.document_sha256 for d in docs]
-        if clear:
-            return (
-                self.scope == "shared_active_composition"
-                and not self.stop
-                and not self.unclear_indices
-                and self.unclear_code is None
-                and set(self.box_flavors) == {"草莓", "草莓橘子"}
-                and len(set(hashes)) == 10
-                and hashes[0] == hashes[2]
-                and self.registered_mg
-                == {
-                    "2808000100": "10",
-                    "0400000810": "0.083",
-                    "4800000510": "0.333",
-                    "2820000450": "0.833",
-                    "1212001813": "0.333",
-                }
-            )
-        return (
-            self.scope == "registration_only"
-            and self.stop == "unclear_strength"
-            and self.unclear_indices == [0, 1]
-            and self.unclear_code == "2820000450"
-            and set(self.box_flavors) == {"人蔘", "香檳"}
-            and len(set(hashes)) == 11
-            and hashes[0] == hashes[1]
-            and hashes[8] == hashes[10]
-            and hashes[3] == hashes[11]
-            and self.registered_mg
-            == {
+        if permit == TSZ_TUNG:
+            inserts = 3
+            boxes = "草莓 草莓橘子 草莓橘子 草莓 草莓橘子 草莓橘子 草莓 草莓橘子"
+            amounts = {
+                "2808000100": "10",
+                "0400000810": "0.083",
+                "4800000510": "0.333",
+                "2820000450": "0.833",
+                "1212001813": "0.333",
+            }
+            duplicates = [(0, 2)]
+        elif permit == FONANLIN:
+            inserts = 3
+            boxes = "人蔘 香檳 人蔘 香檳 人蔘 香檳 香檳 香檳 人蔘 人蔘 人蔘"
+            amounts = {
                 "2808000100": "10",
                 "0400000810": "0.083",
                 "4800002800": "3",
                 "2820000450": "1.2",
             }
+            duplicates = [(0, 1), (8, 10), (3, 11)]
+        elif permit == WUNZUCUN:
+            inserts = 2
+            boxes = "香檳 玉桂 玉桂 玉桂 玉桂 玉桂 香檳 玉桂"
+            amounts = {"2808000100": "10", "4800002800": "3", "2820000450": "1.65"}
+            duplicates = []
+        elif permit == SUTUNANHOW:
+            inserts = 1
+            boxes = "香檳"
+            amounts = {
+                "2808000100": "11.67",
+                "2820000450": "1.33",
+                "0400000810": "0.13",
+                "1212001813": "0.67",
+            }
+            duplicates = []
+        else:
+            return False
+        stop = {FONANLIN: "unclear_strength", SUTUNANHOW: "single_flavor_only"}.get(
+            permit
+        )
+        role = "appearance" if permit == SUTUNANHOW else "active_list"
+        return (
+            self.form == "內服液劑"
+            and self.stop == stop
+            and self.scope
+            == ("registration_only" if stop else "shared_active_composition")
+            and self.unclear_indices == ([0, 1] if permit == FONANLIN else [])
+            and self.unclear_code == ("2820000450" if permit == FONANLIN else None)
+            and self.registered_mg == amounts
+            and self.box_flavors == boxes.split()
+            and len(docs) == inserts + len(self.box_flavors)
+            and len({d.url for d in docs}) == len(docs)
+            and len(set(hashes)) == len(docs) - len(duplicates)
+            and all(hashes[i] == hashes[j] for i, j in duplicates)
+            and all(
+                d.rechecked_at > d.observed_at
+                and d.role == ("insert" if i < inserts else role)
+                for i, d in enumerate(docs)
+            )
+            and all(
+                d.locator.startswith(f + "味")
+                for d, f in zip(docs[inserts:], self.box_flavors, strict=True)
+            )
         )
 
     def matches(self, record: dict[str, Any], components: list[dict[str, Any]]) -> bool:
+        copies = 6 if record["permit"] == SUTUNANHOW else 2
         if not self.matches_source(
             record,
             components,
             set(self.registered_mg),
             {(d.url, d.document_sha256) for d in self.documents},
-            groups=2,
+            groups=copies,
         ):
             return False
         counts = dict.fromkeys(self.registered_mg, 0)
@@ -1125,7 +1139,7 @@ class SharedPanels(MixtureSource):
                 or Decimal(r["含量"]) != Decimal(self.registered_mg[code])
             ):
                 return False
-        return all(n == 2 for n in counts.values())
+        return all(n == copies for n in counts.values())
 
     def materials(self) -> dict[str, Any]:
         return {}

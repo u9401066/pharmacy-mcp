@@ -23,11 +23,11 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
-[賜通感冒液](docs/curation.md#shared-panels)十列登記只查五項共通成分，保留口味歸屬未知。風安寧有一份仿單的咖啡因讀值不清，仍停查。固定群組由 1,212 增至 1,213/1,402，189 張待釐清。
+[穩治感與賜痛安好液](docs/curation.md#flavor-coverage)示範重複列的證據門檻。穩治感兩種口味可查三項共通成分。賜痛安好液只見一種口味，仍停查。固定群組由 1,213 增至 1,214/1,402，188 張待釐清。
 
 **如何交給下游 Agent？** [抗生素辨識](docs/antibiotic-handoff.md)保留成分、劑型、單位與未解欄位。[原始研究](docs/architecture/ddi-evidence.md)目前連結 110/117 組，仍有 8 個研究終點缺證和 6 組未解差異。配對、終點與差異分開計數。
 
-[版本紀錄](docs/evidence-history.md) · [固定群組未解清單](docs/architecture/audits/tw-profile-gaps-r4-v59.json) · [重建與來源核對](docs/curation.md#固定分母驗收) · [組織異動](docs/organization-history.md) · [公開線索](docs/source-discovery.md)
+[版本紀錄](docs/evidence-history.md) · [固定群組未解清單](docs/architecture/audits/tw-profile-gaps-r4-v60.json) · [重建與來源核對](docs/curation.md#固定分母驗收) · [組織異動](docs/organization-history.md) · [公開線索](docs/source-discovery.md)
 
 [套件快速入門](PACKAGE.md) · [English](README.md) · [說明網站](https://u9401066.github.io/pharmacy-mcp/) · [架構](ARCHITECTURE.md) · [連接器指南](docs/connectors.md)
 

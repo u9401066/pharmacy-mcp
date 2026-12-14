@@ -1,5 +1,7 @@
 # Minimal requests
 
+A single_flavor_only stop means evidence covers one flavor. Repeated rows alone cannot establish how many flavors exist or whether they share a composition.
+
 When row_assignment is unknown, keep each registered row. Use box_flavors only for packaging. For shared_active_composition, query each common active once. For registration_only, report the stop and do not infer an unreadable digit from another printing.
 
 Keep each variant_rows group separate. Match flavors to documents by index. Identical hashes do not count as independent confirmation. Preserve prior_printing_stop when explaining a corrected reading. Never infer extract mass from a volume.

@@ -132,7 +132,7 @@ async def replay():
         (
             p,
             "ambiguous"
-            if x.stop in ("partial_page", "unclear_strength")
+            if x.stop in ("partial_page", "unclear_strength", "single_flavor_only")
             else "incomplete"
             if x.stop
             else "mapped",
@@ -375,7 +375,8 @@ async def replay():
                     or expected_check["row_assignment"] != "unknown"
                     or "variant_rows" in product
                     or len(product["components"])
-                    != 2 * len(expected_check["registered_mg"])
+                    != (6 if mixture.stop == "single_flavor_only" else 2)
+                    * len(expected_check["registered_mg"])
                     or (mixture.stop and product["interaction_queries"])
                 ):
                     raise ValueError(
@@ -389,6 +390,12 @@ async def replay():
                         "dl-methylephedrine",
                         "pentoxyverine",
                     }
+                    if permit == "衛署藥製字第048647號":
+                        terms = {
+                            "acetaminophen",
+                            "caffeine",
+                            "potassium guaiacolsulfonate",
+                        }
                     if len(product["interaction_queries"]) != len(terms):
                         raise ValueError("Repeated a shared active query")
             if "flavors" in expected_check:

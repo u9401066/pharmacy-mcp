@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/59"
+    assert data["schema"] == "tw-profile/60"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -3950,3 +3950,33 @@ def test_common_strength_requires_every_panel_without_assigning_rows():
         {"scope": "shared_active_composition"},
     ):
         assert not unclear.model_copy(update=updates).bound(FONANLIN)
+
+
+def test_single_flavor_and_incomplete_panel_sets_cannot_unlock_shared_actives():
+    from pharmacy_mcp.domain.models.tw_mixture import SUTUNANHOW, WUNZUCUN
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214ab")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214ac.json")
+    )
+    new = old.extend(batch, version)
+    assert new == load_profiles()[0]
+    assert new.mixtures[WUNZUCUN].row_assignment == "unknown"
+    assert new.mixtures[SUTUNANHOW].stop == "single_flavor_only"
+    for permit, field, change in [
+        (SUTUNANHOW, "stop", None),
+        (SUTUNANHOW, "scope", "shared_active_composition"),
+        (WUNZUCUN, "box_flavors", ["玉桂"] * 8),
+        (WUNZUCUN, "documents", batch.mixtures[WUNZUCUN].documents[:-1]),
+        (
+            WUNZUCUN,
+            "registered_mg",
+            {**batch.mixtures[WUNZUCUN].registered_mg, "2820000450": "3.30"},
+        ),
+    ]:
+        bad = batch.model_copy(deep=True)
+        setattr(bad.mixtures[permit], field, change)
+        with pytest.raises(ValueError, match="mixture evidence"):
+            old.extend(bad, version)
