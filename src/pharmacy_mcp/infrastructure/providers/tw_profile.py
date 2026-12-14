@@ -46,6 +46,7 @@ from pharmacy_mcp.infrastructure.providers.ddi import (
     kinetic_warnings,
     load_graph,
     pk_sources,
+    scope_sources,
 )
 from pharmacy_mcp.infrastructure.storage.tw_graph import profile_inputs
 from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
@@ -879,6 +880,7 @@ class TaiwanProfileProvider:
             for title, url, version in (
                 *pk_sources(result, warnings),
                 *case_sources(result, warnings),
+                *scope_sources(result, warnings),
             ):
                 cite(title, url, version)
             for review in result["regulatory_reviews"]:

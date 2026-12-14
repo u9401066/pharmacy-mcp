@@ -1,0 +1,221 @@
+{
+  "schema": "ddi-scope/1",
+  "sources": {
+    "assessment": {
+      "file": "victrelis.pdf",
+      "url": "https://www.ema.europa.eu/en/documents/assessment-report/victrelis-epar-public-assessment-report_en.pdf",
+      "sha256": "98894b54630dd233d0b73566b9a5f9067814769989859789b4d2b976fbe95d20",
+      "title": "EMA/CHMP/314280/2011 · Victrelis",
+      "locator": "2011-05-26 p. 35",
+      "observed_on": "2026-12-14",
+      "jurisdiction": "EU",
+      "effective_date": null
+    },
+    "variation": {
+      "file": "victrelis-post.pdf",
+      "url": "https://www.ema.europa.eu/en/documents/procedural-steps-after/victrelis-epar-procedural-steps-taken-scientific-information-after-authorisation_en.pdf",
+      "sha256": "d1bb94189b164987fafdee79e3855370a3643a66d5f4a46ba23265d0646981bd",
+      "title": "EMA/757077/2017 · Victrelis",
+      "locator": "II/0005 pp. 14–15",
+      "observed_on": "2026-12-14",
+      "jurisdiction": "EU",
+      "effective_date": null
+    },
+    "victrelis": {
+      "file": "victrelis-product.pdf",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/victrelis-epar-product-information_en.pdf",
+      "sha256": "02a5f43971930a645377e15f263305cfaa0bcb2d49b29ef1c8c1251e69f3c8e8",
+      "title": "EMA · Victrelis",
+      "locator": "SmPC §§4.3, 4.5 pp. 5, 8–9, 14",
+      "observed_on": "2026-12-14",
+      "jurisdiction": "EU",
+      "effective_date": null
+    },
+    "eliquis": {
+      "file": "eliquis-product.pdf",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/eliquis-epar-product-information_en.pdf",
+      "sha256": "2c0830820630062f4840bfa3480c75f2e906f4d88046edf420c3e31195b50b2d",
+      "title": "EMA · Eliquis 2.5 mg",
+      "locator": "SmPC §§4.4, 4.5 pp. 10–11",
+      "observed_on": "2026-12-14",
+      "jurisdiction": "EU",
+      "effective_date": null
+    },
+    "article": {
+      "file": "PMC3716144.html",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3716144/",
+      "sha256": "17c0a84dc77170f80b7113ca0dc6a70c4fd90366465d69c686bce5d090e5c30f",
+      "title": "PMC3716144 · 10.1128/AAC.02347-12",
+      "locator": "Tables 1–2, 4–5",
+      "observed_on": "2026-12-14",
+      "jurisdiction": "study",
+      "effective_date": null
+    }
+  },
+  "rows": [
+    {
+      "claim": "8af56e912f029434",
+      "pair": [
+        "boceprevir",
+        "simvastatin"
+      ],
+      "sources": [
+        "assessment",
+        "variation",
+        "victrelis"
+      ],
+      "basis": "historical_contraindication",
+      "procedure": "II/0005",
+      "opinion": "2012-06-21",
+      "commission_decision": "2012-07-31",
+      "study_reference": "P08124",
+      "finding": "初審列入後續研究承諾。異動文件將 simvastatin 列在新增禁忌，所述試驗的 statin 為 atorvastatin 與 pravastatin。",
+      "stop": "歷史歐盟禁忌未提供此配對的實測暴露量。不得轉用其他 statin 數值或判定台灣現行標示。",
+      "next_step": "按 P08124 追查完整試驗報告與研究承諾履行情形，核對是否另有 simvastatin 或其酸型的實測組。"
+    },
+    {
+      "claim": "71dbc3c54c7591e7",
+      "pair": [
+        "st. john's wort",
+        "apixaban"
+      ],
+      "sources": [
+        "eliquis"
+      ],
+      "basis": "class_warning",
+      "finding": "仿單將聖約翰草列為強誘導劑範例。第 4.5 節量測對象為 rifampicin。",
+      "stop": "不可將類別警語或 rifampicin 的觀察值當作聖約翰草對 apixaban 的實測值。",
+      "next_step": "追查指明 Hypericum 製劑、hyperforin 含量、給藥途徑及 apixaban 暴露的研究組。"
+    },
+    {
+      "claim": "0ee6036f55438361",
+      "pair": [
+        "rifampin",
+        "apixaban"
+      ],
+      "sources": [
+        "eliquis"
+      ],
+      "basis": "label_measurement",
+      "label_name": "rifampicin",
+      "pmid": "26749408",
+      "label_approximate_decrease_percent": {
+        "mean_auc": 54,
+        "mean_cmax": 42
+      },
+      "stop": "量測限 rifampicin。仿單同段未分層列出每種途徑，另依研究辨別口服及靜脈注射。"
+    },
+    {
+      "claim": "560ed1097cd6df43",
+      "pair": [
+        "boceprevir",
+        "atorvastatin"
+      ],
+      "sources": [
+        "victrelis",
+        "article"
+      ],
+      "basis": "trial_table",
+      "pmid": "23529734",
+      "pmcid": "PMC3716144",
+      "table": 2,
+      "cohort": "健康成人，開放固定順序。各 statin 為獨立組。",
+      "enrolled": 10,
+      "completed": 10,
+      "boceprevir_days_inclusive": [
+        4,
+        10
+      ],
+      "regimen_note": "摘要概述 7 至 10 天。方法段明列各組日程，pravastatin 組第 2 至 7 天與摘要天數不一致，保留差異。",
+      "alone_day": 1,
+      "with_day": 9,
+      "statin_single_mg": 40,
+      "boceprevir_mg_three_times_daily": 800,
+      "auc_inf": {
+        "n_alone": 10,
+        "n_with": 10,
+        "ls_geometric_mean_alone": 86.8,
+        "ls_geometric_mean_with": 201,
+        "unit": "ng·h/mL",
+        "gmr": 2.32,
+        "ci90": [
+          1.85,
+          2.9
+        ]
+      },
+      "cmax": {
+        "n_alone": 10,
+        "n_with": 10,
+        "ls_geometric_mean_alone": 9.29,
+        "ls_geometric_mean_with": 24.7,
+        "unit": "ng/mL",
+        "gmr": 2.66,
+        "ci90": [
+          1.81,
+          3.9
+        ]
+      },
+      "label_increase_percent": {
+        "auc": 130,
+        "cmax": 166
+      },
+      "stop": "分開讀取原表幾何平均比、摘要約數及歐盟仿單百分比。各終點分母獨立，不推算配對人數、等效性、建議用量或其他 statin 的效果。"
+    },
+    {
+      "claim": "ec603980faf7b129",
+      "pair": [
+        "boceprevir",
+        "pravastatin"
+      ],
+      "sources": [
+        "victrelis",
+        "article"
+      ],
+      "basis": "trial_table",
+      "pmid": "23529734",
+      "pmcid": "PMC3716144",
+      "table": 5,
+      "cohort": "健康成人，開放固定順序。各 statin 為獨立組。",
+      "enrolled": 10,
+      "completed": 9,
+      "boceprevir_days_inclusive": [
+        2,
+        7
+      ],
+      "regimen_note": "摘要概述 7 至 10 天。方法段明列各組日程，pravastatin 組第 2 至 7 天與摘要天數不一致，保留差異。",
+      "alone_day": 1,
+      "with_day": 7,
+      "statin_single_mg": 40,
+      "boceprevir_mg_three_times_daily": 800,
+      "auc_inf": {
+        "n_alone": 6,
+        "n_with": 7,
+        "ls_geometric_mean_alone": 87.3,
+        "ls_geometric_mean_with": 142,
+        "unit": "ng·h/mL",
+        "gmr": 1.63,
+        "ci90": [
+          1.03,
+          2.58
+        ]
+      },
+      "cmax": {
+        "n_alone": 10,
+        "n_with": 9,
+        "ls_geometric_mean_alone": 30.1,
+        "ls_geometric_mean_with": 44.7,
+        "unit": "ng/mL",
+        "gmr": 1.49,
+        "ci90": [
+          1.03,
+          2.14
+        ]
+      },
+      "label_increase_percent": {
+        "auc": 63,
+        "cmax": 49
+      },
+      "stop": "分開讀取原表幾何平均比、摘要約數及歐盟仿單百分比。各終點分母獨立，不推算配對人數、等效性、建議用量或其他 statin 的效果。"
+    }
+  ]
+}

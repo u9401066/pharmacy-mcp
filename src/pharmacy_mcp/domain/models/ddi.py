@@ -10,6 +10,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from pharmacy_mcp.domain.models.ddi_pk import PKTables
+from pharmacy_mcp.domain.models.ddi_scope import EndpointScope
 
 
 class DDIFilters(BaseModel):
@@ -52,6 +53,7 @@ class DDIGraph:
         pk_tables: PKTables | None = None,
         cases: dict[str, list[Record]] | None = None,
         case_sha256: str | None = None,
+        scope_raw: bytes | None = None,
     ):
         self.snapshot = snapshot
         self.cases = cases or {}
@@ -96,6 +98,11 @@ class DDIGraph:
                 self.claims["pmid", pmid].append(claim)
             for doi in dois:
                 self.claims["doi", doi].append(claim)
+        self.scope = (
+            EndpointScope(scope_raw, reports["claims"])
+            if scope_raw is not None
+            else None
+        )
         for row in table["edges"]:
             for field in ("drug", "pathway"):
                 self.roles[field, key(row[field])].append(row)
@@ -283,6 +290,7 @@ class DDIGraph:
                     self.regulatory_sha256,
                     self.pk_sha256,
                     self.case_sha256,
+                    self.scope.sha256 if self.scope else None,
                     q,
                     filters.model_dump(exclude={"cursor"}),
                 ]
@@ -387,7 +395,8 @@ class DDIGraph:
         # Pair queries retain their stop reason even on a later pathway-only page.
         open_questions: dict[tuple[str, ...], Record] = {}
         case_reports = []
-        for claim in claims if partner and filters.system == "drug" else page["claims"]:
+        relevant = claims if partner and filters.system == "drug" else page["claims"]
+        for claim in relevant:
             for report in self.cases.get(claim["id"], []):
                 if filters.system != "doi" or report["doi"].casefold() == q:
                     case_reports.append(report)
@@ -419,6 +428,7 @@ class DDIGraph:
                     }
                     if conflict := review.get("dose_conflict"):
                         question["regulatory_update"]["stop"] = conflict["stop"]
+        scope = self.scope.select(relevant, open_questions) if self.scope else None
         more = start + limit < len(items)
         return deepcopy(
             {
@@ -428,6 +438,7 @@ class DDIGraph:
                 "pk_sha256": self.pk_sha256,
                 "case_sha256": self.case_sha256,
                 "case_reports": case_reports,
+                "endpoint_scope": scope,
                 "doi_match": {
                     "doi": q,
                     "pmids": sorted(

@@ -1,5 +1,24 @@
 # 交互作用機制圖譜與文獻回查
 
+## Endpoint scope
+
+以 `{"query":"衛署藥製字第043151號","sources":["tw-profile"],"context":{"interactor":"boceprevir"}}` 或 `{"query":"simvastatin","sources":["ddi-evidence"],"context":{"partner":"boceprevir"}}` 查詢。看 `endpoint_scope.rows` 的 claim、basis、sources 及 stop。來源版本以原件 SHA-256 識別，觀測日 2026-12-14，未確認生效日留空。歷史歐盟文件不代表台灣現行許可或供應。
+
+- [初審第 35 頁](https://www.ema.europa.eu/en/documents/assessment-report/victrelis-epar-public-assessment-report_en.pdf)列出研究承諾。[異動 II/0005 第 14–15 頁](https://www.ema.europa.eu/en/documents/procedural-steps-after/victrelis-epar-procedural-steps-taken-scientific-information-after-authorisation_en.pdf)記載 2012-07-31 決定，新增 simvastatin、lovastatin 禁忌。P08124 所列 statin 為 atorvastatin 及 pravastatin。不可把承諾當作試驗結果，也未據此將論文與 P08124 確認為同一試驗。
+- 查 `apixaban` 與 `st. john's wort`。[Eliquis 2.5 mg 第 10–11 頁](https://www.ema.europa.eu/en/documents/product-information/eliquis-epar-product-information_en.pdf)的類別警語無法提供此配對的個別測量。第 4.5 節所述 AUC、Cmax 約降 54%、42% 限 rifampicin，查詢名為 rifampin。另依 PMID 26749408 區分口服及靜脈途徑。
+- 查 `{"query":"23529734","sources":["ddi-evidence"],"context":{"system":"pmid"}}`。[表 2 與 5](https://pmc.ncbi.nlm.nih.gov/articles/PMC3716144/)呈現併用與單用的模型幾何平均比及 90% 信賴區間。Atorvastatin AUC∞、Cmax 比為 2.32、2.66，摘要為 2.3、2.7，[Victrelis 第 14 頁](https://www.ema.europa.eu/en/documents/product-information/victrelis-epar-product-information_en.pdf)記載增加 130%、166%。保留各來源精度。Pravastatin 的單用與併用人數在 AUC∞ 各為 6、7 人，在 Cmax 各為 10、9 人。方法段第 2 至 7 天與摘要的 7 至 10 天不一致。未納入反向影響或推算劑量。
+
+[登錄查核](audits/ddi-20261214-registry.json)保存七條完整查詢、指紋與命中組別。NCT07838987、NCT06899061 的 rabeprazole 與 digoxin 分屬不同組，NCT02297126 評估基因檢測方案。三筆均無登錄結果。另查 P08124 零筆。PubMed Search MCP 對 PMID 12901036 回報完成，但正文僅為公開 API 存取提示，未採用。零命中不能否定試驗存在。原待辦保留，優先讀取 `open_questions[].scope_update` 的後續行動。
+
+[11 次重播](audits/ddi-20261214-scope-v54.json)涵蓋五組雙向與台灣藥證。範圍資料從 0 增至 5 組，原圖譜仍有 110/117 組連到 PMID，八項終點與六組差異未解。歷史批次不套用此層。
+
+```bash
+uv run --locked python scripts/ddi_scope_replay.py .cache/tw/r11.db .cache/scope.json
+cmp .cache/scope.json docs/architecture/audits/ddi-20261214-scope-v54.json
+```
+
+加上 `--captures DIR` 時依 `ddi_scope.json` 的 sources.file 存放四份 PDF 與一份 HTML。用 pdftotext 及原表核對，原件變更須重新審閱。
+
 ## Caffeine
 
 以 `{"query":"衛署藥輸字第025057號","sources":["tw-profile"],"context":{"interactor":"ciprofloxacin"}}` 重播[熱龍案例](audits/ddi-20261214-caffeine-v54.json)。原先只找到 FDA 的 CYP1A2 抑制劑與受質角色，現在可追溯咖啡因人體研究。既有路徑保留，無法僅由路徑認定個人因果。其餘四項化學成分結果皆為 unknown，七項藥材及浸膏未評估。改用衛署藥輸字第025415號風龍時整證停止。

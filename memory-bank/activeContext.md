@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[歐盟仿單與原始研究](../docs/architecture/ddi-evidence.md#endpoint-scope)分開查詢類別警語、禁忌和實測終點。五組配對附來源，七組仍缺對應 PMID。
+
 [咖啡因受體研究與龍腦](../docs/curation.md#receptor-studies)分開標示 A1 配體置換與 A2A 受體占有率。兩張龍腦複方保留異構物和成分疑義。
 
 [咖啡因與喹諾酮](../docs/architecture/ddi-evidence.md#caffeine)可由熱龍藥證追溯四篇人體研究，也可在同一交叉試驗內比較不同抗生素對同一探針的影響。原群組 106/113，擴充後 110/117。

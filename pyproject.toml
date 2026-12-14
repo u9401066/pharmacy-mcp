@@ -121,6 +121,9 @@ exclude = [
     "/daily_update.py",
     "/daily_update.zip",
     # Generated harness reports remain in Git and on the docs site.
+    "/docs/architecture/audits/ddi-20261214-*-v4[7-9].json",
+    "/docs/architecture/audits/ddi-20261214-*-v5[0-3].json",
+    "/docs/architecture/audits/ddi-20261214-*-v53-xanthine.json",
     "/docs/architecture/audits/tw-profile-cases-r*-v[3-9].json",
     "/docs/architecture/audits/tw-profile-cases-r*-v??.json",
     # Reconstructed byte-for-byte by scripts/tw_gap_history.py.
@@ -147,7 +150,8 @@ exclude = [
     "/docs/architecture/audits/tw-20261214-completeness-r11-v46.json",
     "/docs/architecture/audits/tw-20261214-completeness-r11-v46-inr.json",
     "/docs/architecture/audits/tw-20261214-completeness-r11-v46-cases.json",
-    "/docs/architecture/audits/tw-20261214-completeness-r11-v5[01].json",
+    "/docs/architecture/audits/tw-20261214-completeness-r11-v5[0-3].json",
+    "/docs/architecture/audits/tw-20261214-completeness-r11-v53-xanthine.json",
     "/docs/architecture/audits/tw-20261214-selection-v27.json",
     "/docs/architecture/audits/tw-20261214-selection-v44.json",
     "/docs/architecture/audits/tw-20261214-completeness-v[6-8].json",

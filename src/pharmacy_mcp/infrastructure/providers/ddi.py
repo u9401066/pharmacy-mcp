@@ -104,6 +104,7 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         if signals
         else None,
         case_sha256,
+        read_batch("ddi_scope.json") if through is None else None,
     )
 
 
@@ -140,6 +141,17 @@ def conflict_sources(review: dict[str, Any]) -> Iterator[tuple[str, str, str]]:
                 source["url"],
                 source["document_sha256"],
             )
+
+
+def scope_sources(
+    data: dict[str, Any], warnings: list[str]
+) -> Iterator[tuple[str, str, str]]:
+    if scope := data.get("endpoint_scope"):
+        for row in scope["rows"]:
+            if row["stop"] not in warnings:
+                warnings.append(row["stop"])
+        for ref in scope["sources"].values():
+            yield ref["title"] + " · " + ref["locator"], ref["url"], ref["sha256"]
 
 
 def case_sources(
@@ -254,6 +266,7 @@ class DDIEvidenceProvider:
         for title, url, version in (
             *pk_sources(data, warnings),
             *case_sources(data, warnings),
+            *scope_sources(data, warnings),
         ):
             sources.append(
                 SourceReference(

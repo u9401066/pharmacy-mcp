@@ -10,6 +10,8 @@ Updated: 2026-12-14
 
 ## 哪些藥品知識值得長期維護
 
+[歐盟異動與試驗組](docs/architecture/ddi-evidence.md#endpoint-scope)已分開。續查 P08124 完整報告與具製劑資訊的 Hypericum 人體研究。
+
 [咖啡因與龍腦](docs/curation.md#receptor-studies)以研究層保留多個受體，勿用單一標的欄替代。追查 000977 的原料立體化學與 027415 的核准處方。
 
 [咖啡因與喹諾酮](docs/architecture/ddi-evidence.md#caffeine)核對同一研究內的不同合併用藥。續查直接組間比較、研究條件及個別產品適用性。

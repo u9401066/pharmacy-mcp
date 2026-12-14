@@ -1,0 +1,161 @@
+{
+  "observed_on": "2026-12-14",
+  "queue": "ddi-20261214-xanthine-queue.json",
+  "queue_sha256": "d084d4cbc489a48927906ddb295981fa68f91afdfbdf95dbb4cc50427957f843",
+  "scope": "ClinicalTrials.gov v2 full-record search. No matching results established. A zero count does not establish absence.",
+  "queries": [
+    {
+      "pair": [
+        "apixaban",
+        "st. john's wort"
+      ],
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=apixaban+AND+%28hypericum+OR+hyperforin+OR+%22St.+John%27s+wort%22%29&pageSize=75&countTotal=true&format=json",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "hits": []
+    },
+    {
+      "pair": [
+        "boceprevir",
+        "simvastatin"
+      ],
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=boceprevir+AND+simvastatin&pageSize=75&countTotal=true&format=json",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "hits": []
+    },
+    {
+      "pair": [
+        "conivaptan",
+        "digoxin"
+      ],
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=conivaptan+AND+digoxin&pageSize=75&countTotal=true&format=json",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "hits": []
+    },
+    {
+      "pair": [
+        "digoxin",
+        "rabeprazole"
+      ],
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=rabeprazole+AND+digoxin&pageSize=75&countTotal=true&format=json",
+      "sha256": "eb6d55f9e560e5d2eea95c0f299053989a22e69a02ec3341412629e4ee278b7b",
+      "hits": [
+        {
+          "nct": "NCT07838987",
+          "updated": "2026-10-22",
+          "has_results": false,
+          "matched_arms": [
+            {
+              "arm": "Cohort 7: Embibatinib Formulations with Rabeprazole 20 mg",
+              "drugs": [
+                "Drug: Rabeprazole"
+              ]
+            },
+            {
+              "arm": "Cohort 8: Embibatinib + Probe Substrate Cocktail-1",
+              "drugs": [
+                "Drug: Digoxin"
+              ]
+            },
+            {
+              "arm": "Cohort 9: Embibatinib Dose Level 5 + Rabeprazole 20 mg",
+              "drugs": [
+                "Drug: Rabeprazole"
+              ]
+            },
+            {
+              "arm": "Cohort 16: Food Effect on Embibatinib Dose Level 8 Formulations with Rabeprazole 20 mg",
+              "drugs": [
+                "Drug: Rabeprazole"
+              ]
+            },
+            {
+              "arm": "Cohort 17: Food Effect on Embibatinib Dose Level 8 Selected Formulation with Rabeprazole 20 mg",
+              "drugs": [
+                "Drug: Rabeprazole"
+              ]
+            }
+          ],
+          "reason": "separate_arms"
+        },
+        {
+          "nct": "NCT06899061",
+          "updated": "2026-10-01",
+          "has_results": false,
+          "matched_arms": [
+            {
+              "arm": "Treatment Cohort (Module 1)",
+              "drugs": [
+                "Drug: Digoxin"
+              ]
+            },
+            {
+              "arm": "Saruparib RC Cohort (Module 2)",
+              "drugs": [
+                "Drug: Rabeprazole"
+              ]
+            },
+            {
+              "arm": "Saruparib DC Cohort (Module 2)",
+              "drugs": [
+                "Drug: Rabeprazole"
+              ]
+            }
+          ],
+          "reason": "separate_arms"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "digoxin",
+        "ranolazine"
+      ],
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=ranolazine+AND+digoxin&pageSize=75&countTotal=true&format=json",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "hits": []
+    },
+    {
+      "pair": [
+        "dronedarone",
+        "simvastatin"
+      ],
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=dronedarone+AND+simvastatin&pageSize=75&countTotal=true&format=json",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+      "hits": []
+    },
+    {
+      "pair": [
+        "simvastatin",
+        "voriconazole"
+      ],
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=voriconazole+AND+simvastatin&pageSize=75&countTotal=true&format=json",
+      "sha256": "fdeb18e1cae9a8b61b65a021effec09f1ea4ca27f90eb6888fbb650bb0adeec6",
+      "hits": [
+        {
+          "nct": "NCT02297126",
+          "updated": "2021-01-08",
+          "has_results": false,
+          "matched_arms": [],
+          "reason": "testing_program"
+        }
+      ]
+    }
+  ],
+  "follow_up": {
+    "procedure": "II/0005",
+    "url": "https://clinicaltrials.gov/api/v2/studies?query.term=P08124+OR+MK-3034-124+OR+MK3034-124&pageSize=75&countTotal=true&format=json",
+    "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8",
+    "count": 0
+  },
+  "access": {
+    "pmid": "12901036",
+    "doi": "10.1093/ajhp/60.13.1343",
+    "tool": "PubMed Search MCP get_fulltext",
+    "status": "complete",
+    "content_sections": 0,
+    "content_sha256": "91bed26ba5197a0af0bc82f57bfdf9ffc2aec38691a55ad840bf0019ab65d8a0",
+    "result": "placeholder_only",
+    "publisher_http_status": 403,
+    "next_step": "取得可合法查閱的正文，核對對照、採血與終點。"
+  }
+}

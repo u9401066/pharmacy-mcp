@@ -1,5 +1,7 @@
 # Minimal requests
 
+Read endpoint_scope by exact claim and open_questions[].scope_update for later evidence. Keep EU historical warnings distinct from measured effects. Preserve endpoint-specific sample sizes, route, source precision and any regimen discrepancy.
+
 Keep receptor_studies separate from clinical targets. Preserve PET ligand, region, exposure and population. Never equate tracer displacement with occupancy from a different study or infer product stereochemistry from a registry name.
 
 For caffeine and quinolones, inspect kinetic_arm.observation and each endpoint. Reported includes studies with no apparent change. Preserve the probe and comparator. Never use a crossover arm to infer class effects, safety, dose adjustments or therapeutic equivalence.

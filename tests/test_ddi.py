@@ -835,3 +835,50 @@ def test_caffeine_append_preserves_prior_questions_and_fixed_denominator():
         cli["review_queue"]("20261214-warfarin-trials")["pending"]
         == cli["review_queue"]("20261214-xanthine-trials")["pending"]
     )
+
+
+def test_class_warning_cannot_supply_another_drugs_measurements():
+    for a, b, kind in [
+        ("simvastatin", "boceprevir", "historical_contraindication"),
+        ("apixaban", "st. john's wort", "class_warning"),
+    ]:
+        page = lookup(a, partner=b)
+        (row,) = page["endpoint_scope"]["rows"]
+        assert row["basis"] == kind and "pmid" not in row
+        assert (
+            not page["research"]
+            and page["claims"][0]["research_status"] == "not_linked"
+        )
+        assert page["open_questions"][0]["scope_update"]["stop"] == row["stop"]
+        assert "article" not in page["endpoint_scope"]["sources"]
+        assert not load_graph("20261214-xanthine-trials").lookup(
+            a, DDIFilters(partner=b), 10
+        )["endpoint_scope"]
+    assert not lookup("apixaban", partner="phenytoin")["endpoint_scope"]
+    (row,) = lookup("apixaban", partner="rifampin")["endpoint_scope"]["rows"]
+    assert row["label_approximate_decrease_percent"]["mean_auc"] == 54
+
+
+def test_table_denominators_follow_endpoint_and_page():
+    first = lookup("23529734", limit=1, system="pmid")
+    second = lookup("23529734", limit=1, system="pmid", cursor=first["next_cursor"])
+    seen = set()
+    for page in (first, second):
+        (row,) = page["endpoint_scope"]["rows"]
+        assert page["claims"][0]["pair"] == row["pair"]
+        seen.add(row["table"])
+        if row["table"] == 5:
+            assert [row[k]["n_alone"] for k in ("auc_inf", "cmax")] == [6, 10]
+            assert [row[k]["n_with"] for k in ("auc_inf", "cmax")] == [7, 9]
+        else:
+            assert row["auc_inf"]["gmr"] == 2.32 and row["cmax"]["gmr"] == 2.66
+    assert seen == {2, 5}
+    from pharmacy_mcp.domain.models.ddi_scope import EndpointScope
+
+    raw = read_batch("ddi_scope.json")
+    with pytest.raises(ValueError, match="Changed endpoint"):
+        EndpointScope(raw + b" ", [])
+    with pytest.raises(ValueError, match="Endpoint claim"):
+        EndpointScope(
+            raw, [{"id": "8af56e912f029434", "pair": ["boceprevir", "pravastatin"]}]
+        )

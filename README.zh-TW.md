@@ -23,6 +23,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
+[歐盟仿單與原始研究](docs/architecture/ddi-evidence.md#endpoint-scope)分開查詢類別警語、禁忌和實測終點。五組配對附來源，七組仍缺對應 PMID。
+
 [咖啡因受體研究與龍腦](docs/curation.md#receptor-studies)分開標示 A1 配體置換與 A2A 受體占有率。兩張龍腦複方保留異構物和成分疑義。
 
 [咖啡因與喹諾酮](docs/architecture/ddi-evidence.md#caffeine)可由熱龍藥證追溯四篇人體研究，也可在同一交叉試驗內比較不同抗生素對同一探針的影響。原群組 106/113，擴充後 110/117。

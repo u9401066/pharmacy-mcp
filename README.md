@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[EU labels and study endpoints](docs/architecture/ddi-evidence.md#endpoint-scope) distinguish class warnings, historical contraindications and measured results for five pairs. Seven pairs still lack a matching PMID.
+
 [Caffeine receptor studies and borneol](docs/curation.md#receptor-studies) distinguish A1 tracer displacement from A2A occupancy. Two powders stop on unresolved stereochemistry or a conflicting ingredient list.
 
 [Caffeine and quinolones](docs/architecture/ddi-evidence.md#caffeine) link four human studies to a Taiwan combination. Compare antibiotics only within a shared crossover protocol. The original cohort stays at 106/113 linked pairs, with 110/117 after expansion.
