@@ -15,6 +15,12 @@ INDICATIONS = {
     "緩解由脊髓或肌肉痙攣引起的疼痛": "spinal_or_muscle_spasm_pain_relief",
     "緩解由脊髓或肌肉痙攣引起的疼痛、神經緊張、精神性焦慮": "spinal_or_muscle_spasm_pain_relief_nervous_tension_and_anxiety",
     "緩解發炎及因發炎反應引起之疼痛": "inflammation_and_inflammatory_pain_relief",
+    "鎮咳袪痰(支氣管炎、喉頭炎、支氣管氣喘等引起之咳嗽及喀痰)": "cough_and_sputum_relief_bronchitis_laryngitis_bronchial_asthma_etc",
+    "鎮咳、袪痰(支氣管炎、喉頭炎、咽頭炎等引起之咳嗽及喀痰)": "cough_and_sputum_relief_bronchitis_laryngitis_pharyngitis_etc",
+    "暈動病(噁心、眩暈)之預防與治療": "motion_sickness_nausea_vertigo_prevention_and_treatment",
+    "咳嗽、喀痰": "cough_and_sputum",
+    "感冒諸症狀(噴嚏、發熱、流鼻涕、鼻塞、頭痛、肌肉痛、咳嗽、喀痰)之緩解": "common_cold_symptom_relief",
+    "緩解感冒之各種症狀(發燒、頭痛、喉嚨痛、咳嗽、肌肉酸痛、喀痰、畏寒、關節痛)": "common_cold_symptom_relief",
     "鎮咳、袪痰": "cough_suppression_and_expectoration",
     "鎮咳、祛痰": "cough_suppression_and_expectoration",
     "緩解過敏性鼻炎、枯草熱所引起之相關症狀(鼻塞、流鼻水、打噴嚏、眼睛及喉部搔癢)": "allergic_rhinitis_and_hay_fever_symptom_relief",
@@ -94,8 +100,12 @@ SYMPTOM_FIELDS = {
 }
 
 
+def indication_text(value: str) -> str:
+    return "".join(normalize(value).split()).removesuffix("。")
+
+
 def indication_code(value: str) -> str | None:
-    text = "".join(normalize(value).split()).removesuffix("。")
+    text = indication_text(value)
     if exact := INDICATIONS.get(text):
         return exact
     for concept, (templates, allowed) in SYMPTOM_FIELDS.items():

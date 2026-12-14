@@ -58,12 +58,15 @@ def add_indication(db: sqlite3.Connection, permit: str, row: int, text: str) -> 
         )
 
 
+def vocabulary_bytes() -> bytes:
+    """The candidate fingerprint includes the exact indication vocabulary."""
+    return json.dumps(
+        ["exact-field-v2", INDICATIONS, SYMPTOM_FIELDS], sort_keys=True
+    ).encode()
+
+
 def index_candidates(db: sqlite3.Connection, path: Path | None) -> dict[str, Any]:
-    digest = hashlib.sha256(
-        json.dumps(
-            ["exact-field-v2", INDICATIONS, SYMPTOM_FIELDS], sort_keys=True
-        ).encode()
-    )
+    digest = hashlib.sha256(vocabulary_bytes())
     if path is not None:
         with path.open("rb") as stream:
             for row, line in enumerate(iter(lambda: stream.readline(8193), b""), 1):

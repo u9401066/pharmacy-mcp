@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Local r10](docs/curation.md) adds 84 unreviewed indication candidates after full normalized text checks. It separates 36 text discrepancies and 13 changed page hashes.
 - [Profile v11](docs/curation.md) verifies 210 rows on 38 combination permits against Taiwan labels. Fixed mappings rise from 944 to 982 of 1,402. Conflicting units, amounts, forms or versions stop inference.
 - [Antibiotic vial checks](docs/antibiotic-handoff.md) match 34 presentations on 12 permits against TFDA section 1.1. Permit-level stops remain in force.
 - [Profile v10 and r9](docs/curation.md) verify a maleate synonym, add six ingredient mechanisms including three antibiotics and move fixed mappings from 939 to 944 of 1,402. Multiple strengths still stop.

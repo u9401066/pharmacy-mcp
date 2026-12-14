@@ -8,7 +8,11 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from pharmacy_mcp.domain.models.tw_facts import LabelCandidate, indication_code
+from pharmacy_mcp.domain.models.tw_facts import (
+    LabelCandidate,
+    indication_code,
+    indication_text,
+)
 
 
 class _Anchors(HTMLParser):
@@ -95,7 +99,11 @@ def matches_heading(kind: str, section: str, title: str) -> bool:
     )
 
 
-def match_indication(body: bytes, permit: str) -> str | None:
+class IndicationMismatch(ValueError):
+    """Matching a broad concept does not prove matching label text."""
+
+
+def section_two(body: bytes, permit: str) -> str | None:
     """Accept only a single full section matching the narrow permit vocabulary."""
     if len(body) > 8 * 1024 * 1024:
         raise ValueError("Oversized HTML")
@@ -111,7 +119,24 @@ def match_indication(body: bytes, permit: str) -> str | None:
         or not matches_heading("indication", "2", page.sections.get("2", ""))
     ):
         return None
-    return indication_code("".join(page.indication_text))
+    return "".join(page.indication_text)
+
+
+def match_indication(
+    body: bytes, permit: str, *, expected_fields: set[str] | None = None
+) -> str | None:
+    value = section_two(body, permit)
+    if not value:
+        return None
+    field = indication_text(value)
+    code = indication_code(value)
+    if (
+        code
+        and expected_fields is not None
+        and {indication_text(v) for v in expected_fields} != {field}
+    ):
+        raise IndicationMismatch("Different full indication fields")
+    return code
 
 
 def verify_html(html: Path, candidates: Path) -> dict[str, str | int]:

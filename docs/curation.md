@@ -99,6 +99,28 @@ uv run --locked pharmacy-query A000015421 --source tw-nhi --context-json '{"nhi_
 
 ## 完整度如何驗收
 
+### r10 適應症與逐筆重播
+
+[本機 r10](architecture/audits/tw-20261214-r10.json)使用 r8 已取回的十份 TFDA 來源及 r9 的 127 列候選。新增 6 條完整欄位用語，區分有病因限制的咳嗽與喀痰、動暈病及感冒症狀群等。藥證適應症 3,332 → 3,343 列，涉及 3,216 → 3,226 張。仿單候選 127 → 211 列，涉及 115 → 199 張。兩類逐列比對舊資料均無遺失。22,281 張固定清單尚無獨立覆核紀錄。
+
+[觀測表](architecture/audits/tw-20261214-labels-r10.json)涵蓋上批另取的兩頁與其餘未解藥證的 160 頁。tw-section2-v2 限唯一藥證連結及完整單段第二章。統一全半形、大小寫、空白與末尾句號後，文字需與 TFDA 37 欄位一致。症狀清單即使同屬感冒，增減或調換仍停止。36 件文字不同須回查各版內容，29 件段落或詞表未對應須另取證。13 件整頁指紋變動，第二章正規化文字相同，保留前一版並待比其他章節。不得由整頁指紋變動推定醫療內容已改版。
+
+[逐證重播](architecture/audits/tw-section2-replay-r10.json)驗收全部 84 個新增的待覆核候選。[99 個查詢](architecture/audits/tw-profile-cases-r10-v11.json)重驗既有成分與停止條件。以下同一張藥證可查到適應症候選，卻因每包和每克無法核對而維持 ambiguous。
+
+```jsonl
+{"query":"衛署藥製字第049630號","sources":["tw-facts"],"context":{"origin":"label","kind":"indication","section":"2"}}
+{"query":"衛署藥製字第049630號","sources":["tw-profile"]}
+```
+
+重建時以觀測表對應版本、取得時間及完整藥證號命名原件，不加副檔名。pages 放本批 162 份，prior 放符合 previous_sha256 的 13 份舊版。指紋不符另開批次。舊版 r9 及更早擷取使用提交 f5dbc7a 的程式與當時來源。下列輸出路徑必須尚未建立。重播核對詞表加候選檔的合併指紋、每筆原件及 unreviewed 狀態。
+
+```bash
+uv run --locked python scripts/tw_refresh.py extract .cache/p6/selected .cache/p8/pages .cache/p7/extract/candidates.jsonl .cache/p8/check10 --previous-pages .cache/p8/prior
+uv run --locked python -m pharmacy_mcp.presentation.tw_snapshot build .cache/p6/selected .cache/tw/r10.db --facts .cache/p8/check10/candidates.jsonl
+uv run --locked python scripts/tw_refresh.py replay .cache/tw/r10.db .cache/p8/check10 .cache/replay-section2.json
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r10.db .cache/replay-profiles.json
+```
+
 ### 第八期單一配方證據
 
 [第十一版](architecture/audits/tw-profile-gaps-r4-v11.json)從第十版唯一停止原因為超過四成分的 113 張逐張回查。[觀測清單](architecture/audits/tw-formulations-r9-v11.json)有 46 份 HTML 及 62 份 PDF，含 4 張多文件、9 張無連結。PDF 中 34 份有文字，28 份無可擷取文字。僅收單一文件、單一配方且來源一致的 28 張 HTML 和 10 張文字 PDF，合計 17 張膠囊、16 張內服液、3 張錠劑、1 張糖漿、1 張顆粒。核對 210 個成分列。固定 1,402 張由 944 增至 982，退步 0，312 張不完整及 108 張含混。683 張已映射藥證仍涉及多重或未知標的。這批增加的是產品組成證據，沒有新增臨床研究或獨立覆核。
@@ -163,11 +185,11 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r8.db .cache/cases
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第十版、第十一版。第二步固定第十一版，用新版原始 TFDA 43 逐列重播 r9。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r9-v11.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第十版、第十一版。第二步固定第十一版，用新版原始 TFDA 43 逐列重播 r10。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r10-v11.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
-  .cache/tw/r4.db .cache/tw/r9.db .cache/p6/selected/tfda-43.csv \
+  .cache/tw/r4.db .cache/tw/r10.db .cache/p6/selected/tfda-43.csv \
   docs/architecture/audits/tw-profile-gaps-r4-v11.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \

@@ -532,3 +532,45 @@ def test_unknown_tfda_export_does_not_inherit_ingredient_checks(graph):
     )
     with pytest.raises(ValueError, match="vocabulary"):
         query_graph(graph, "J01CA04", filters, 1)
+
+
+def test_full_section_disagreement_cannot_pass_through_shared_concept(tmp_path):
+    import hashlib
+    import runpy
+    from pathlib import Path
+
+    from pharmacy_mcp.domain.models.tw_facts import indication_code
+    from pharmacy_mcp.infrastructure.storage.tw_label_html import (
+        IndicationMismatch,
+        match_indication,
+    )
+
+    def page(text):
+        return f'<input id="txtPdrNo" value="P1"><span class="title-name">2 適應症</span><div class="toggle-inner"><p>{text}</p></div>'.encode()
+
+    a = "感冒諸症狀(頭痛、咳嗽)之緩解"
+    b = a.replace("咳嗽", "流鼻水")
+    assert indication_code(a) == indication_code(b) == "common_cold_symptom_relief"
+    assert (
+        match_indication(page(a + "。"), "P1", expected_fields={a})
+        == "common_cold_symptom_relief"
+    )
+    for expected in [{b}, {a, b}, set()]:
+        with pytest.raises(IndicationMismatch):
+            match_indication(page(a), "P1", expected_fields=expected)
+    compare = runpy.run_path(str(Path(__file__).parents[1] / "scripts/tw_refresh.py"))[
+        "comparison"
+    ]
+    previous = tmp_path / "P1"
+    previous.write_bytes(page(a))
+    prior = {hashlib.sha256(page(a)).hexdigest()}
+    assert compare(previous, prior, "P1", page(a + "。")) == "same_normalized_text"
+    assert compare(previous, prior, "P1", page(b)) == "different_text"
+    with pytest.raises(ValueError, match="Previous page"):
+        compare(previous, {"1" * 64}, "P1", page(a))
+    specific = "鎮咳、袪痰(支氣管炎、喉頭炎、咽頭炎等引起之咳嗽及喀痰)"
+    assert indication_code(specific) and indication_code(specific) != indication_code(
+        "鎮咳、袪痰"
+    )
+    assert not indication_code(specific.replace("咽頭炎", "肺炎"))
+    assert not indication_code("不適用於咳嗽、喀痰")
