@@ -103,9 +103,9 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Historical ingredient names](docs/curation.md#material-names) can help resolve spelling discrepancies. Cancelled permits provide historical names only. A shared code cannot establish a current supplier or an equivalent dose.
 
-[December 14 export check at 22:16–22:17 UTC](docs/curation.md#unchanged-exports) matched all ten TFDA files to r12 and the 225,124-row NHI index to r2. Evidence package 2026.12.14.91 adds label precautions independently of those snapshots.
+[December 14 export check at 23:07–23:10 UTC](docs/curation.md#unchanged-exports) matched all ten TFDA files to r12 and the 225,124-row NHI index to r2. [Evidence package 2026.12.14.92](docs/curation.md#manufacturer-listing) compares three cold medicines. A manufacturer lists the same five amounts as the registry for 032043 with two spelling discrepancies. Its page cannot resolve the other permit with matching quantities.
 
-[Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v91.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
+[Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v92.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
 
 Interaction lookups expose `open_questions` with reasons and next steps. A linked study may still leave an endpoint unanswered.
 
@@ -119,7 +119,7 @@ The [build hook](docs/curation.md#release-compression) checks every wheel member
 
 [Taiwan pharmacology profiles](docs/agent-plugin.md#tw-profile) link exact permits to ingredient mechanisms, P0 interaction studies, local product events and versioned US references. Use the explicit `tw-profile` source with a local tw-graph/2 snapshot. Uncertain product mappings stop interpretation.
 
-[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. The [1,402-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v91.json) rose from 657 at the [v4 baseline](docs/architecture/audits/tw-profile-gaps-r4-v4.json) to 1,231 (87.80%), leaving 171 open. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
+[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. The [1,402-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v92.json) rose from 657 at the [v4 baseline](docs/architecture/audits/tw-profile-gaps-r4-v4.json) to 1,231 (87.80%), leaving 171 open. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
 
 [Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261214-r5.json) separates links from extracted records.
 

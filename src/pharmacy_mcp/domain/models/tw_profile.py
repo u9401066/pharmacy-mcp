@@ -19,6 +19,7 @@ from pharmacy_mcp.domain.models.tw_columns import (
     CrossCheckedImprint,
     GramPanel,
     GroupedPrescription,
+    LiquidSpelling,
     MaleateNames,
     PanelComparison,
     PaymentComparison,
@@ -823,7 +824,7 @@ class MechanismBatch(Strict):
     imprints: dict[str, PermitImprint | CrossCheckedImprint] = Field(
         default_factory=dict
     )
-    spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
+    spellings: dict[str, LiquidSpelling | PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
     comparisons: dict[str, PanelComparison] = Field(default_factory=dict)
@@ -926,6 +927,7 @@ class MechanismBatch(Strict):
         "tw-profile/89",
         "tw-profile/90",
         "tw-profile/91",
+        "tw-profile/92",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -1032,6 +1034,7 @@ class Profiles(Strict):
         "tw-profile/89",
         "tw-profile/90",
         "tw-profile/91",
+        "tw-profile/92",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -1044,7 +1047,7 @@ class Profiles(Strict):
     imprints: dict[str, PermitImprint | CrossCheckedImprint] = Field(
         default_factory=dict
     )
-    spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
+    spellings: dict[str, LiquidSpelling | PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
     comparisons: dict[str, PanelComparison] = Field(default_factory=dict)
@@ -1230,6 +1233,7 @@ class Profiles(Strict):
                 ("tw-profile/88", "tw-profile/89"),
                 ("tw-profile/89", "tw-profile/90"),
                 ("tw-profile/90", "tw-profile/91"),
+                ("tw-profile/91", "tw-profile/92"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1376,6 +1380,15 @@ class Profiles(Strict):
             ):
                 raise ValueError("Changed printed spelling evidence")
             result.spellings = deepcopy(batch.spellings)
+        elif batch.version == "tw-profile/92":
+            if (
+                batch.entries
+                or self.spellings.keys() & batch.spellings.keys()
+                or rows_digest([batch.model_dump(mode="json")["spellings"]])
+                != "2dd2e10da7ef963db1cd2df4a70db6616736dd5ee96f94431c547562aa5a7a34"
+            ):
+                raise ValueError("Changed liquid spelling evidence")
+            result.spellings = deepcopy(self.spellings | batch.spellings)
         elif batch.spellings:
             raise ValueError("Unexpected printed spelling evidence")
         if batch.version == "tw-profile/65":

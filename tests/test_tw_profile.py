@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/91"
+    assert data["schema"] == "tw-profile/92"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -9277,3 +9277,176 @@ def test_other_layouts_preserve_absent_unknown_conflicting_and_night_scope():
     panel.sections["5"].items[0].topic = "沒有風險"
     with pytest.raises(ValueError, match="alternate label"):
         prior.extend(batch, digest)
+
+
+def test_liquid_spelling_is_per_permit_and_never_repairs_registration():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, digest = load_profiles("20261214bh")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214bi.json")
+    )
+    book = old.extend(batch, digest)
+    record = {
+        "permit": "衛署藥製字第032043號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 62477,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": "中美風熱嗽感冒液(無糖)",
+                    "劑型": "內服液劑",
+                    "有效日期": "2030/01/04",
+                    "申請商名稱": "中美兄弟製藥股份有限公司",
+                    "申請商統一編號": "58090015",
+                    "異動日期": "2025/04/11",
+                    "發證日期": "1990/01/04",
+                    "舊證字號": "",
+                    "英文品名": "ANTI-COLD COLD LIQUID（SUGAR FREE）",
+                    "製程": "",
+                    "製造商名稱": "中美兄弟製藥股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 13728,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": "中美風熱嗽感冒液(無糖)",
+                    "劑型": "內服液劑",
+                    "申請商名稱": "中美兄弟製藥股份有限公司",
+                    "申請商統一編號": "58090015",
+                    "異動日期": "2025/04/11",
+                    "發證日期": "1990/01/04",
+                    "英文品名": "ANTI-COLD COLD LIQUID（SUGAR FREE）",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "中美兄弟製藥股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 26878,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/212f6b27-c13f-432a-bff1-23f006551f99_0?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/212f6b27-c13f-432a-bff1-23f006551f99_2?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/212f6b27-c13f-432a-bff1-23f006551f99_5?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/212f6b27-c13f-432a-bff1-23f006551f99_7?c=2",
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032043號"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 26266,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "10.000000",
+                    "含量單位": "MG",
+                    "含量描述": "10",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 26267,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "1.250000",
+                    "含量單位": "MG",
+                    "含量描述": "1.25",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 26268,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "2.500000",
+                    "含量單位": "MG",
+                    "含量描述": "2.5",
+                    "成分代碼": "4800002800",
+                    "成分名稱": "POTASSIUM GUAIACOLSULFONATE",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 26269,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.500000",
+                    "含量單位": "MG",
+                    "含量描述": "0.5",
+                    "成分代碼": "1212001813",
+                    "成分名稱": "DL-METHYLEPHEDRINE HCL",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 26270,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.100000",
+                    "含量單位": "MG",
+                    "含量描述": "0.1",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [],
+        "facts_truncated": False,
+    }
+    permit = record["permit"]
+    result = book.resolve(record)
+    panel = result.pop("spelling_check")
+    assert result == old.resolve(record)
+    assert not result["interaction_queries"] and not result["mechanisms"]
+    assert result["mapping"] == "ambiguous" and result["formulation_stop"] == "spelling"
+    assert panel["web_page"]["permit"] == permit
+    assert panel["web_page"]["listed_mg"]["Acetaminophe"] == "10"
+    assert panel["web_page"]["listed_mg"]["DL-Methylephedrine Hcl"] == "0.5"
+    assert panel["insert_text"] == "DL-Methylephedrine HCI"
+    assert book.spellings["衛署藥製字第035036號"].web_page is None
+    for changed in (
+        dict(record, facts_truncated=True),
+        dict(record, edges_truncated=True),
+        dict(record, edges=record["edges"][:-1]),
+    ):
+        assert "spelling_check" not in book.resolve(changed)
+    changed = deepcopy(record)
+    changed["edges"][-1]["attributes"]["含量"] = "0.333"
+    assert "spelling_check" not in book.resolve(changed)
+    for key, value in (("stop", None), ("web_page", None), ("history", [])):
+        bad = batch.model_copy(deep=True)
+        setattr(bad.spellings[permit], key, value)
+        with pytest.raises(ValueError, match="liquid spelling"):
+            old.extend(bad, digest)

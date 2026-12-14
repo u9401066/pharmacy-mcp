@@ -1986,11 +1986,45 @@ def verify_imprints(folder, book):
                 raise ValueError("Missing permit imprint")
 
 
+def product_listing(payload: bytes, name: str, permit: str) -> dict[str, str]:
+    """Check both rendered layouts on this catalog without executing page scripts."""
+    import html
+
+    page = payload.decode("utf-8")
+    if re.findall(r"<h1>([^<]+)</h1>", page) != [name] or re.findall(
+        r'href="https://mcp\.fda\.gov\.tw/im_detail_1/([^"]+)"', page
+    ) != [permit]:
+        raise ValueError("Unexpected catalog identity")
+    panels = re.findall(r"<p>每ml含：</p>\s*<ul>(.*?)</ul>", page, re.S)
+    if len(panels) != 2 or panels[0] != panels[1]:
+        raise ValueError("Catalog layouts disagree")
+    results = {}
+    for line in panels[0].strip().splitlines():
+        row = re.fullmatch(r"<li>([^<]+?) ([0-9]+(?:\.[0-9]+)?) mg</li>", line.strip())
+        if not row or html.unescape(row[1]) in results:
+            raise ValueError("Missing or duplicate catalog term")
+        results[html.unescape(row[1])] = row[2]
+    if not results:
+        raise ValueError("Empty catalog panel")
+    return results
+
+
 def verify_spelling(folder, book):
     from tw_insert_history import pair
     from tw_small_products import extract
 
     for permit, check in book.spellings.items():
+        if page := getattr(check, "web_page", None):
+            for tag in ("first", "again"):
+                source = (
+                    folder / f"spelling-{tag}-{permit[-7:-1]}-web.html"
+                ).read_bytes()
+                if (
+                    page.permit != permit
+                    or sha256(source).hexdigest() != page.document_sha256
+                    or product_listing(source, page.name, permit) != page.listed_mg
+                ):
+                    raise ValueError("Changed manufacturer listing")
 
         def read(doc, suffix, permit=permit, check=check):
             captures = []

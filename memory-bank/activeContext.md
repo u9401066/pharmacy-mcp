@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[第 92 版](../docs/curation.md#manufacturer-listing)沿用 TFDA r12、健保 r2。三張感冒液保留拼字停止。查同證核准處方、原料規格及正式勘誤。另查 036594 口味對應與未連原始研究的七組交互作用。
+
 047884 的[六份仿單](../docs/architecture/ddi-evidence.md#tolton-history)均已對讀。改查原申請案引文、核准勘誤與膠囊殼規格。未取得前維持成分未解與積蓄差異。
 
 [047884 試驗追溯](../docs/architecture/ddi-evidence.md#unnamed-trial)已排除 48 人試驗，餘九篇須找可讀版本，另有 90 筆本輪未逐篇判定。先查原刊及引用關係，保留兩篇 Turek 書目可能重疊的不確定性。不得用可取得旗標替代正文核對。

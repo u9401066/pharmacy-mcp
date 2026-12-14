@@ -76,7 +76,7 @@ def test_phase3_before_and_after_are_pinned():
 
 
 def test_current_binding_rejects_stale_profiles_or_hidden_open_questions():
-    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v91.json")
+    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v92.json")
     queue, _ = OPS["read"](AUDITS / "ddi-20261214-psychomotor-queue.json")
     bound = OPS["bind_current"](report, queue)
     assert bound["status"] == "bound_unreviewed"
@@ -249,7 +249,7 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     path = tmp_path / history.HISTORY
     path.write_bytes(history.history_bytes(AUDITS))
     latest = history.REPORTS[-1]
-    assert latest == "tw-profile-gaps-r4-v91.json"
+    assert latest == "tw-profile-gaps-r4-v92.json"
     restored, _ = OPS["read"](tmp_path / latest)
     by_permit = {row["permit"]: row for row in restored["gaps"]}
     assert "衛署藥製字第001343號" not in by_permit
@@ -1316,3 +1316,25 @@ def test_reporting_replay_rejects_missing_source_and_wrong_ingredient():
     ]
     with pytest.raises(ValueError, match="Missing JADER"):
         verify(book.reporting_evidence["apronalide"], "abstract only")
+
+
+def test_manufacturer_listing_keeps_source_terms_and_rejects_mixed_layouts():
+    from tw_profile_verify import product_listing
+
+    permit = "衛署藥製字第032043號"
+    name = "風熱嗽感冒液(無糖)"
+    label = (
+        f'<h1>{name}</h1><a href="https://mcp.fda.gov.tw/im_detail_1/{permit}">仿單</a>'
+    )
+    panel = "<p>每ml含：</p><ul><li>Acetaminophe 10 mg</li></ul>"
+    assert product_listing((label + panel * 2).encode(), name, permit) == {
+        "Acetaminophe": "10"
+    }
+    for invalid in (
+        label.replace("032043", "035036") + panel * 2,
+        label + panel + panel.replace("10 mg", "1 mg"),
+        label + panel.replace("每ml", "每瓶") * 2,
+        label + panel.replace("</ul>", "<li>Acetaminophe 10 mg</li></ul>") * 2,
+    ):
+        with pytest.raises(ValueError):
+            product_listing(invalid.encode(), name, permit)

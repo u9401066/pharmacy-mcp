@@ -1,0 +1,313 @@
+{
+  "version": "tw-profile/92",
+  "base_sha256": "7d2ce4a87145b9cfbd40fcaafaa7641f899aabd64c1dbbc77a16274c6040a5ea",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "spellings": {
+    "衛署藥製字第015280號": {
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第015280號",
+          "document_sha256": "8e138bbccc237a91f4c4a81cfd42c537c1b23c60858102f3691f690ae7fdba13",
+          "observed_at": "2026-12-14T14:49:10.452397Z",
+          "locator": "1.1 每毫升",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T14:49:12.531080Z",
+          "repeat_sha256": "1a29bdb7c6c06be46e496ad8c0588b83a06db9f8c1f7c18e9ce6634e30992537"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/a4b58305-6d2e-41ca-98d6-57a8bc4039b8_1?c=2",
+          "document_sha256": "2ee897b0a663ed089ac9982997c70793aaa9cf1dbcc90d99c8c5d1123eaac7ab",
+          "observed_at": "2026-12-14T14:52:41.198211Z",
+          "locator": "外盒 p.1 每毫升六項全名",
+          "role": "active_list",
+          "rechecked_at": "2026-12-14T14:52:57.675710Z",
+          "repeat_sha256": "2ee897b0a663ed089ac9982997c70793aaa9cf1dbcc90d99c8c5d1123eaac7ab"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/a4b58305-6d2e-41ca-98d6-57a8bc4039b8_3?c=2",
+          "document_sha256": "2ee897b0a663ed089ac9982997c70793aaa9cf1dbcc90d99c8c5d1123eaac7ab",
+          "observed_at": "2026-12-14T14:52:41.486734Z",
+          "locator": "外盒 p.1 同一原件",
+          "role": "duplicate",
+          "rechecked_at": "2026-12-14T14:52:57.649408Z",
+          "repeat_sha256": "2ee897b0a663ed089ac9982997c70793aaa9cf1dbcc90d99c8c5d1123eaac7ab"
+        }
+      ],
+      "signatures": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "c3fd1a469243fada32068aaad7ce83106a411405d4acd68a08833bfbdbd42fb2",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "4141f7abdf5e106ab22bf20ee6fe67cf9d5821d1bd815f70378143a84c14181f"
+      },
+      "prior_stop": "spelling",
+      "finding": "外盒每 mL 明列 dl-Methylephedrine Hydrochloride 0.5 mg，六項數值與登記一致。兩個包裝連結僅一份內容，兩個歷史連結也僅一份。歷史影像的末字母未辨，當期電子仿單為 HCI。",
+      "next_step": "查同證可核對鹽型全名的核定處方或勘誤。不得自動改字、沿用他證資料或據此判斷併用。",
+      "history": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9252f1ac-1bc7-4b0a-ba6c-5133ccb14def",
+          "document_sha256": "9fbe6273ef5606394c57ec39b84b5fd6033abbf6d468ed3aa8c8d33dbce474c7",
+          "observed_at": "2026-12-14T14:49:45.140571Z",
+          "locator": "歷史仿單 p.1 成分",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T14:49:45.324285Z",
+          "repeat_sha256": "9fbe6273ef5606394c57ec39b84b5fd6033abbf6d468ed3aa8c8d33dbce474c7",
+          "filename": "理感冒液仿單-107-02-27.pdf",
+          "printed": "dl-Methylephedrine HC[l/I 未辨]"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_946cef1c-1d06-4c6d-9c72-1f51c3dc2310",
+          "document_sha256": "9fbe6273ef5606394c57ec39b84b5fd6033abbf6d468ed3aa8c8d33dbce474c7",
+          "observed_at": "2026-12-14T14:49:44.642749Z",
+          "locator": "歷史仿單 p.1 成分",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T14:49:47.163202Z",
+          "repeat_sha256": "9fbe6273ef5606394c57ec39b84b5fd6033abbf6d468ed3aa8c8d33dbce474c7",
+          "filename": "理感冒液-仿單(廠商自行上傳)1070205-107-10-24(廠商自行上傳).pdf",
+          "printed": "dl-Methylephedrine HC[l/I 未辨]"
+        }
+      ],
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "scope": "permit_only",
+      "basis": "per_ml",
+      "stop": "spelling",
+      "section_sha256": "81d41df669d2e5aeec23ba84849840da12a16a092f558996cf16ad3b0a998166",
+      "printed_mg": {
+        "2808000100": "15",
+        "4800001010": "0.74",
+        "1212001813": "0.5",
+        "4800001420": "3.75",
+        "0400000813": "0.12",
+        "2820000450": "2.25"
+      },
+      "disputed_code": "1212001813",
+      "insert_text": "dl-Methylephedrine HCI",
+      "packaging_text": "dl-Methylephedrine Hydrochloride",
+      "permit": "衛署藥製字第015280號",
+      "web_page": null,
+      "printed_suffix_uncertain": true
+    },
+    "衛署藥製字第032043號": {
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032043號",
+          "document_sha256": "9015fe3912691eba440aa3ef87317e8dde067b225013fa5586b9f1ecb04b9204",
+          "observed_at": "2026-12-14T14:49:14.314978Z",
+          "locator": "1.1 每毫升",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T14:49:16.295745Z",
+          "repeat_sha256": "4480f7a45a50a3a488ba0616953f1ad6608034db37d967a417ff190e09818c68"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/212f6b27-c13f-432a-bff1-23f006551f99_0?c=2",
+          "document_sha256": "7f91989b6ffeaf76f8f2f5647783d4066744769ce049ab17dd012fdc37643125",
+          "observed_at": "2026-12-14T14:52:43.702203Z",
+          "locator": "外盒 p.1",
+          "role": "active_list",
+          "rechecked_at": "2026-12-14T14:53:02.210322Z",
+          "repeat_sha256": "7f91989b6ffeaf76f8f2f5647783d4066744769ce049ab17dd012fdc37643125"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/212f6b27-c13f-432a-bff1-23f006551f99_2?c=2",
+          "document_sha256": "224a7010b585bdac3cea6a869344f711c4719ed9d44711c980ca259bad27acb4",
+          "observed_at": "2026-12-14T14:52:42.978995Z",
+          "locator": "盒內 p.1",
+          "role": "active_list",
+          "rechecked_at": "2026-12-14T14:53:01.329968Z",
+          "repeat_sha256": "224a7010b585bdac3cea6a869344f711c4719ed9d44711c980ca259bad27acb4"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/212f6b27-c13f-432a-bff1-23f006551f99_5?c=2",
+          "document_sha256": "606fe54784e304a8ab43ac4e508cac8a035c7fe3c3c17640766e683e652155fa",
+          "observed_at": "2026-12-14T14:52:43.528837Z",
+          "locator": "瓶標 p.1",
+          "role": "active_list",
+          "rechecked_at": "2026-12-14T14:53:00.313004Z",
+          "repeat_sha256": "606fe54784e304a8ab43ac4e508cac8a035c7fe3c3c17640766e683e652155fa"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/212f6b27-c13f-432a-bff1-23f006551f99_7?c=2",
+          "document_sha256": "549b855effc2e9ef97bd2425d89832cc6704ef14cc3e55959e9f11e971e80154",
+          "observed_at": "2026-12-14T14:52:45.320414Z",
+          "locator": "外盒 p.1",
+          "role": "active_list",
+          "rechecked_at": "2026-12-14T14:53:04.143503Z",
+          "repeat_sha256": "549b855effc2e9ef97bd2425d89832cc6704ef14cc3e55959e9f11e971e80154"
+        }
+      ],
+      "signatures": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "27f7af31e0762e6a4f9025090025b95bf1c844d83c20830821f185c4ab904846",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "8c28bca748ed9a7081b2a2953c25041934cac674959433ea46ff7faa41e9c368"
+      },
+      "prior_stop": "spelling",
+      "finding": "當期電子仿單為 HCI，四份包裝和兩份歷史紙本的末字形不足以確認。廠商網頁連至同證，五項數值相符，但另作 Hcl 和 Acetaminophe。頁內兩組相同清單只計一次。",
+      "next_step": "查同證可核對鹽型全名的核定處方或勘誤。不得自動改字、沿用他證資料或據此判斷併用。",
+      "history": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_547aef6d-3cf3-4753-9bd5-b27e8046cdb3",
+          "document_sha256": "2d31b6520aff7953b36066a9c15004a9197fd2de307558a7b4dfaa57289a3eeb",
+          "observed_at": "2026-12-14T14:49:56.953056Z",
+          "locator": "歷史仿單 p.1 成分",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T14:49:59.050002Z",
+          "repeat_sha256": "2d31b6520aff7953b36066a9c15004a9197fd2de307558a7b4dfaa57289a3eeb",
+          "filename": "風熱嗽-說明書-107-05-18.pdf",
+          "printed": "DL-Methylephedrine HC[l/I 未辨]"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_c77e7783-6097-4088-9246-d74b3b6a2e29",
+          "document_sha256": "9f386bdabc71cfd321038850fb150152ce9088d80c8db8d1c88b04a1a4f62a01",
+          "observed_at": "2026-12-14T14:49:58.537604Z",
+          "locator": "歷史仿單 p.1 成分",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T14:50:00.771226Z",
+          "repeat_sha256": "9f386bdabc71cfd321038850fb150152ce9088d80c8db8d1c88b04a1a4f62a01",
+          "filename": "中美風熱嗽-仿單-109-05-15(廠商自行上傳).pdf",
+          "printed": "DL-Methylephedrine HC[l/I 未辨]"
+        }
+      ],
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "scope": "permit_only",
+      "basis": "per_ml",
+      "stop": "spelling",
+      "section_sha256": "2f891e4083a4cb8ef750fe50b922cf0ab1a0fcbede9cada656d5cf0147de5c7c",
+      "printed_mg": {
+        "2808000100": "10",
+        "2820000450": "1.25",
+        "4800002800": "2.5",
+        "1212001813": "0.5",
+        "0400000810": "0.1"
+      },
+      "disputed_code": "1212001813",
+      "insert_text": "DL-Methylephedrine HCI",
+      "packaging_text": "DL-Methylephedrine HC[l/I 未辨]",
+      "permit": "衛署藥製字第032043號",
+      "web_page": {
+        "permit": "衛署藥製字第032043號",
+        "name": "風熱嗽感冒液(無糖)",
+        "url": "https://syntromed.com/product/%e9%a2%a8%e7%86%b1%e5%97%bd%e6%84%9f%e5%86%92%e6%b6%b2%ef%bc%88%e7%84%a1%e7%b3%96%ef%bc%89/",
+        "permit_url": "https://mcp.fda.gov.tw/im_detail_1/衛署藥製字第032043號",
+        "observed_at": "2026-12-14T23:10:44.328622Z",
+        "rechecked_at": "2026-12-14T23:10:45.312647Z",
+        "document_sha256": "c7e4299a2a31a866a25894d94962d372353fa4fc2129b940cc63be98ad07e007",
+        "scope": "manufacturer_listing_only",
+        "basis": "per_ml",
+        "listed_mg": {
+          "Acetaminophe": "10",
+          "Caffeine Anhydrous": "1.25",
+          "Potassium Guaiacol Sulfonate": "2.5",
+          "DL-Methylephedrine Hcl": "0.5",
+          "Chlorpheniramine Maleate": "0.1"
+        },
+        "conflicts": {
+          "2808000100": "Acetaminophe",
+          "1212001813": "DL-Methylephedrine Hcl"
+        },
+        "effective_on": null
+      },
+      "printed_suffix_uncertain": true
+    },
+    "衛署藥製字第035036號": {
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第035036號",
+          "document_sha256": "a547299f10d912347b4447160a2ff1e8c87bc444ee8901a0717ad1542de2ab30",
+          "observed_at": "2026-12-14T14:49:14.393756Z",
+          "locator": "1.1 每毫升",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T14:49:16.813197Z",
+          "repeat_sha256": "dc84b73e5c346cc28746eeb54ca09dae82096e2617d341fced064e94049e4827"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/b7735eed-4310-4091-9a19-60f1fa12f9b2_3?c=2",
+          "document_sha256": "f01cd8cb4334c66157aa3d84e305d160d8acee77fce2e8fa47b2b2d865a61f78",
+          "observed_at": "2026-12-14T14:52:45.372746Z",
+          "locator": "盒內 p.1",
+          "role": "active_list",
+          "rechecked_at": "2026-12-14T14:53:06.128133Z",
+          "repeat_sha256": "f01cd8cb4334c66157aa3d84e305d160d8acee77fce2e8fa47b2b2d865a61f78"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/b7735eed-4310-4091-9a19-60f1fa12f9b2_4?c=2",
+          "document_sha256": "69b74bbc01ca1e84b4755081ab71645c9298047d599f7b5338fdec1e22a735d2",
+          "observed_at": "2026-12-14T14:52:45.515960Z",
+          "locator": "瓶標 p.1",
+          "role": "active_list",
+          "rechecked_at": "2026-12-14T14:53:04.205269Z",
+          "repeat_sha256": "69b74bbc01ca1e84b4755081ab71645c9298047d599f7b5338fdec1e22a735d2"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/b7735eed-4310-4091-9a19-60f1fa12f9b2_6?c=2",
+          "document_sha256": "5243091b8252d92febbe0ce95a5905bdfbd678a3f88ab9533b6803fa071c34d1",
+          "observed_at": "2026-12-14T14:52:46.990237Z",
+          "locator": "外盒 p.1",
+          "role": "active_list",
+          "rechecked_at": "2026-12-14T14:53:06.773919Z",
+          "repeat_sha256": "5243091b8252d92febbe0ce95a5905bdfbd678a3f88ab9533b6803fa071c34d1"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/b7735eed-4310-4091-9a19-60f1fa12f9b2_7?c=2",
+          "document_sha256": "8e7a817219f30b3f7f335d59c78f2ad9a5f51f97526697d05871bcb45412878a",
+          "observed_at": "2026-12-14T14:52:48.559196Z",
+          "locator": "外盒 p.1 及盒內 p.2",
+          "role": "active_list",
+          "rechecked_at": "2026-12-14T14:53:08.531415Z",
+          "repeat_sha256": "8e7a817219f30b3f7f335d59c78f2ad9a5f51f97526697d05871bcb45412878a"
+        }
+      ],
+      "signatures": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "b699427c8d7bbeff7abe002dbdbea684c99d427bb21557d9cf90db8c44a99fac",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "3f7bb846399d5fde185060d53bb91a1d99e0f61d2324f2f7fc3ffef22863c0e4"
+      },
+      "prior_stop": "spelling",
+      "finding": "兩份歷史仿單和四份包裝均見每 mL 五項數值，末字形不能釐清電子仿單 HCI。032043 雖有相同登記數值，不能借用其廠商資料。",
+      "next_step": "查同證可核對鹽型全名的核定處方或勘誤。不得自動改字、沿用他證資料或據此判斷併用。",
+      "history": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9a6451f4-201f-4d4d-95ab-e28b19097c97",
+          "document_sha256": "0aaedb3107144ffa579c2185468f4252013468a7d7919afb649ca4441eb5c300",
+          "observed_at": "2026-12-14T14:50:03.464662Z",
+          "locator": "歷史仿單 p.1 成分",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T14:50:04.169233Z",
+          "repeat_sha256": "0aaedb3107144ffa579c2185468f4252013468a7d7919afb649ca4441eb5c300",
+          "filename": "感冒優無糖感冒液-說明書-107-05-22.pdf",
+          "printed": "DL-Methylephedrine HC[l/I 未辨]"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_314d3c70-efdd-467b-aad8-19e222b6007d",
+          "document_sha256": "edf810f5f352c54bbdbe8ebb6402ae2f9bf426bc844b7555acdd190bd615775f",
+          "observed_at": "2026-12-14T14:50:05.280555Z",
+          "locator": "歷史仿單 p.2 成分",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T14:50:09.825660Z",
+          "repeat_sha256": "edf810f5f352c54bbdbe8ebb6402ae2f9bf426bc844b7555acdd190bd615775f",
+          "filename": "感冒優無糖感冒液-說明書-109-03-19(廠商自行上傳).pdf",
+          "printed": "DL-Methylephedrine HC[l/I 未辨]"
+        }
+      ],
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "scope": "permit_only",
+      "basis": "per_ml",
+      "stop": "spelling",
+      "section_sha256": "960ff5c65665a83d7918cc924500c5324bba9794d622d5948ba4b035caceb32d",
+      "printed_mg": {
+        "2808000100": "10",
+        "2820000450": "1.25",
+        "4800002800": "2.5",
+        "1212001813": "0.5",
+        "0400000810": "0.1"
+      },
+      "disputed_code": "1212001813",
+      "insert_text": "DL-Methylephedrine HCI",
+      "packaging_text": "DL-Methylephedrine HC[l/I 未辨]",
+      "permit": "衛署藥製字第035036號",
+      "web_page": null,
+      "printed_suffix_uncertain": true
+    }
+  }
+}

@@ -102,8 +102,9 @@ _MECHANISMS = (
     "20261214bf",
     "20261214bg",
     "20261214bh",
+    "20261214bi",
 )
-_MECHANISM_ROOT = "c9b158239009c949a457328b360d9d8b01f98071872b2aa8c6cc36d5bf9f5d15"
+_MECHANISM_ROOT = "5e45f67f30e18fa13c95a537a055b9ea953884b63e70a0e048b86b2c98694648"
 
 
 def _pinned_mechanisms() -> dict[str, bytes]:
@@ -843,6 +844,12 @@ class TaiwanProfileProvider:
                 or p.get("basis_check")
                 or p.get("panel_comparison")
             ):
+                if page := spelling.get("web_page"):
+                    cite(
+                        p["permit"] + " · 廠商產品頁（非核定勘誤）",
+                        page["url"],
+                        page["document_sha256"],
+                    )
                 for panel in [*spelling["documents"], *spelling.get("history", [])]:
                     for key in ("document_sha256", "repeat_sha256"):
                         cite(

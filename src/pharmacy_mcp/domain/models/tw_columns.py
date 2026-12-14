@@ -192,6 +192,51 @@ class PrintedSpelling(BoundPanel):
         )
 
 
+class PublicProductPage(Strict):
+    """Public catalog text has no authority to amend the registered formulation."""
+
+    permit: str
+    name: str
+    url: str
+    permit_url: str
+    observed_at: AwareDatetime
+    rechecked_at: AwareDatetime
+    document_sha256: Digest
+    scope: Literal["manufacturer_listing_only"]
+    basis: Literal["per_ml"]
+    listed_mg: dict[str, str]
+    conflicts: dict[Code, str]
+    effective_on: None
+
+
+class LiquidSpelling(PrintedSpelling):
+    permit: str
+    web_page: PublicProductPage | None
+    printed_suffix_uncertain: Literal[True]
+
+    def matches(self, record: dict[str, Any], result: dict[str, Any]) -> bool:
+        page = self.web_page
+        return (
+            self.stop == "spelling"
+            and self.basis == "per_ml"
+            and self.permit == record["permit"]
+            and bool(self.history)
+            and self.section_sha256 is not None
+            and (
+                page is None
+                or (
+                    page.permit == self.permit
+                    and page.permit_url
+                    == "https://mcp.fda.gov.tw/im_detail_1/" + self.permit
+                    and page.observed_at < page.rechecked_at
+                    and page.conflicts.keys() <= self.printed_mg.keys()
+                    and all(text in page.listed_mg for text in page.conflicts.values())
+                )
+            )
+            and super().matches(record, result)
+        )
+
+
 class CitrateCheck(Strict):
     jurisdiction: Literal["TW"]
     review: Literal["unreviewed"]

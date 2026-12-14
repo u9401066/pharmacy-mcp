@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 長期目標
 
+[第 92 版](docs/curation.md#manufacturer-listing)已分開廠商頁和仿單。接續查同證核准原件及 036594 不同口味的標示，未核實不跨口味推論。
+
 [第 91 版](docs/curation.md#selected-sections)完成本批 49 份電子仿單各至少一項警語查詢。047884 的 120 人試驗[已追查 10 篇候選](docs/architecture/ddi-evidence.md#unnamed-trial)，接續查原刊與核准修訂，保留蓄積差異。另按固定停止清單核對 PDF 來源及未解交互作用。
 
 [第 90 版](docs/curation.md#label-precautions)保留 43 份仿單警語的適用條件。下一批分開處理三份第 4、5 節格式與三份少節或未編號原件。產品標示、研究終點及整證成分各自驗收。下游可沿用證號與版本，不接管院內品項或病人決策。
