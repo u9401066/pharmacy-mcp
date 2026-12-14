@@ -73,6 +73,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [交互作用追查](docs/architecture/ddi-evidence.md#current-follow-up)整合 15 組待辦及下一步。九組已有補充來源，仍保留原始問題。[兩次研究編號檢索](docs/architecture/audits/ddi-20261214-study-ids.json)僅在擴大條件後取得 21 筆，兩項終點仍待查。
 
+[成功連線就取得仿單嗎？](docs/source-discovery.md#missing-insert-links) 30 張缺仿單連結的未解藥證都回傳 HTTP 200，實際只有查詢表單。另用 049170 對照完整證號與成分章節。
+
 [歷史仿單清單](docs/curation.md#history-inventory)保留第 66 版全部 182 張未解藥證。89 個歷史 PDF 連結中有 3 個指向同證相同檔案。
 
 **如何交給下游 Agent？** [每錠含量案例](docs/antibiotic-handoff.md#tablet-evidence)區分 bedaquiline 的兩種規格、鹽重及活性量。可[重播藥證、學名及錯配案例](docs/antibiotic-handoff.md#tablet-replay)。[同版目錄實測](docs/antibiotic-handoff.md#compare-modes)顯示，啟用中的 82 筆抗生素有 44 筆可用目錄 ATC 找到成分候選，加入獨立分類後有 52 筆。仍有 30 筆無候選。[抗生素辨識](docs/antibiotic-handoff.md)保留成分、劑型、單位與未解欄位。[原始研究](docs/architecture/ddi-evidence.md)目前連結 112/119 組，仍有 8 個研究終點缺證和 6 組未解差異。配對、終點與差異分開計數。

@@ -81,6 +81,8 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Interaction follow-up](docs/architecture/ddi-evidence.md#current-follow-up) links 15 open questions to the next evidence needed. Nine have supplementary sources. [Two study ID searches](docs/architecture/audits/ddi-20261214-study-ids.json) returned 21 records only after broadening. Both questions remain open.
 
+[Did TFDA return a label?](docs/source-discovery.md#missing-insert-links) All 30 unresolved permits without an insert link returned a search form with HTTP 200. The control returned a product page.
+
 [Historical insert inventory](docs/curation.md#history-inventory) covers all 182 unresolved permits in v66. Three of 89 PDF links repeat a file for the same permit.
 
 **What can a downstream agent reuse?** [Three tablet labels](docs/antibiotic-handoff.md#tablet-evidence) separate per-tablet active amounts from registered salt mass and other strengths on the same label. [Replay the permit and mismatch cases](docs/antibiotic-handoff.md#tablet-replay) offline. [A paired comparison](docs/antibiotic-handoff.md#compare-modes) found Taiwan ingredient candidates for 44 of 82 active antibiotic entries using catalog ATC codes and 52 with independently sourced classifications. The [antibiotic handoff](docs/antibiotic-handoff.md) preserves ingredients, forms, units and missing fields. [Study links](docs/architecture/ddi-evidence.md) cover 112 of 119 interaction pairs. Eight endpoints lack evidence and six discrepancies remain open. Count pairs, endpoints and discrepancies separately.

@@ -311,6 +311,7 @@ def main() -> int:
             "tw_antibiotic_replay.py",
             "tw_tablets_replay.py",
             "tw_insert_history.py",
+            "tw_leads.py",
             "ddi_label_history.py",
             "tw_azole_history.py",
             "tw_gap_history.py",

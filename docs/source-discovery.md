@@ -1,5 +1,25 @@
 # 從醫院藥品頁找到可核實的資料
 
+## Missing insert links
+
+2026-12-14 以 [v85 固定群組](architecture/audits/tw-profile-gaps-r4-v85.json)的 171 張未解藥證逐張查 r12。TFDA 39 有 141 張附仿單連結、4 張只有外盒、26 張沒有對應列。後兩類共 30 張，[逐張觀測](architecture/audits/tw-20261214-unlinked-r12-v85.json)保留請求網址、回應指紋與外盒數。固定群組仍為 1,231/1,402，未因本次觀測新增映射。
+
+以[衛署藥製字第049170號](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第049170號)作陽性對照。初次使用 urllib 收到 HTTP 403，對照亦然。依既有 curl 取件方式跟隨 HTTPS 轉址，對照及 30 張最終皆為 HTTP 200。只有對照回傳完整證號及「1 成分」章節。另 30 份均是搜尋頁，證號欄空白，沒有編號章節。即使 HTML 有「有效成分及含量」字串也不能算取得仿單。
+
+- `search_form` 只記這次頁面觀測，不能據此判定未核准、停產、註銷或從未有紙本。
+- `stop_unverified` 保留版型差異、錯證或缺章節。缺檔、對照失敗或產品列遭截斷，整批停止。
+- `candidate_only` 須另查歷史版、成分段及逐項計量。只有外盒的 4 張先循包裝上的申請商與完整證號追查核定仿單。無列的 26 張循 TFDA 37 查申請商與產品，等新版 39 或同證原件。不得以相近品名移植含量。
+
+### Replay insert pages
+
+從觀測檔的 control 和 records 讀取 requested_url。UTF-8 編碼網址，將原始 HTML 存成「完整藥證號.raw」，包含證別。原件留本機。下列指令只讀原件，使用原觀測日期重播。重新連線時須另存新目錄、當次 UTC 日期及新輸出。動態欄位可能改變指紋。分開檢查每張的 status、sha256 和 TFDA 39 列，先核對資料版本再解讀差異。
+
+```bash
+d=docs/architecture/audits
+uv run --locked python scripts/tw_leads.py insert-pages .cache/tw/r12.db "$d/tw-profile-gaps-r4-v85.json" .cache/replay-unlinked.json --captures .cache/p85 --observed 2026-12-14 --control 衛署藥製字第049170號
+cmp .cache/replay-unlinked.json "$d/tw-20261214-unlinked-r12-v85.json"
+```
+
 ## NHI title leads
 
 依[固定分母驗收](curation.md#worklist-replay)重建本機 worklist.json。讀取 nhi_title_leads.permits 的完整證號，before 與 after 保留兩個健保索引的所有命中列。rowid 只在該索引有意義，給付起迄保留原值。TFDA 37 和健保中英文品名各自採 NFKC、大小寫折疊與空白整理後完全比對，忽略空欄。both 要求同一列中英文都符合。other_bilingual_permits 列出同一對名稱在 TFDA 37 的其他許可證。只讀取指定 TFDA 網址中的八碼 licId，比對 TFDA 36 的舊證字號。排除全零與額外參數，不從健保代碼截取證號。

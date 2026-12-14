@@ -18,6 +18,7 @@ from curation import read, validate
 from pharmacy_mcp.domain.models.tw_graph import normalize
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 from pharmacy_mcp.infrastructure.storage.tw_graph import _edges, connect, metadata
+from pharmacy_mcp.infrastructure.storage.tw_label_html import _Anchors
 
 
 def plan(db, report):
@@ -234,14 +235,103 @@ def hospital(payload, keyword, observed):
     }
 
 
+EXPORT = "https://mcp.fda.gov.tw/exportpdf/"
+
+
+def page_receipt(folder, permit):
+    """Record only the locator and form structure. Never promote an insert."""
+    if not re.fullmatch(r"[一-鿿]{2,12}第[0-9]{6}號", permit):
+        raise ValueError("Expected full permit")
+    path = folder / (permit + ".raw")
+    if (
+        path.is_symlink()
+        or not path.is_file()
+        or not 0 < path.stat().st_size <= 5_000_000
+    ):
+        raise ValueError(f"Missing or invalid capture for {permit}")
+    payload = path.read_bytes()
+    html = payload.decode("utf-8-sig")
+    parser = _Anchors()
+    parser.feed(html)
+    parser.close()
+    search = "<title>藥品仿單查詢平台-西藥品仿單資料查詢</title>" in html
+    if search and parser.permits == [""] and not parser.sections:
+        status = "search_form"
+    elif (
+        not search
+        and parser.permits == [permit]
+        and parser.sections.get("1") == "成分"
+        and "<title>藥品仿單查詢平台-仿單資料</title>" in html
+    ):
+        status = "candidate_only"
+    else:
+        status = "stop_unverified"
+    return {
+        "permit": permit,
+        "requested_url": EXPORT + permit,
+        "sha256": sha256(payload).hexdigest(),
+        "status": status,
+    }
+
+
+def insert_pages(db, report, folder, observed, control):
+    """Compare frozen unresolved permits against a separately identified snapshot."""
+    permits = validate(report)
+    info = metadata(db)
+    (source,) = [s for s in info["sources"] if s["id"] == 39]
+    rows = []
+    check = page_receipt(folder, control)
+    if control in permits or check["status"] != "candidate_only":
+        raise ValueError("Invalid positive control")
+    for permit in [control, *sorted(permits)]:
+        record = _edges(db, permit)
+        edges = record["edges"]
+        if record["edges_truncated"] or not {37, 43}.issubset(
+            {e["source"] for e in edges}
+        ):
+            raise ValueError("Missing product or incomplete graph")
+        documents = [e for e in edges if e["source"] == 39]
+        links = [url for edge in documents for url in edge["attributes"]["insert_urls"]]
+        if permit == control:
+            if links != [EXPORT + permit]:
+                raise ValueError("Unbound positive control")
+        elif not links:
+            rows.append(
+                {
+                    **page_receipt(folder, permit),
+                    "tfda39_rows": [e["row"] for e in documents],
+                    "box_links": sum(
+                        len(e["attributes"]["box_urls"]) for e in documents
+                    ),
+                }
+            )
+    return {
+        "observed": observed.isoformat(),
+        "snapshot": info["snapshot"],
+        "tfda39": source["sha256"],
+        "baseline_snapshot": report["snapshot"],
+        "cohort_sha256": report["cohort_sha256"],
+        "cohort": report["permits"],
+        "unresolved": len(permits),
+        "without_insert_url": len(rows),
+        "control": check,
+        "counts": dict(Counter(r["status"] for r in rows)),
+        "records": rows,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     actions = parser.add_subparsers(dest="mode", required=True)
-    for name in ("plan", "sheet"):
+    for name in ("plan", "sheet", "insert-pages"):
         cmd = actions.add_parser(name)
         cmd.add_argument("db", type=Path)
         cmd.add_argument("source", type=Path)
         cmd.add_argument("output", type=Path)
+        if name == "insert-pages":
+            cmd.add_argument("--captures", type=Path, required=True)
+            cmd.add_argument("--control", required=True)
+            cmd.add_argument("--observed", type=date.fromisoformat, required=True)
         if name == "sheet":
             cmd.add_argument("--locator-file", type=Path, required=True)
             cmd.add_argument("--observed", type=date.fromisoformat, required=True)
@@ -256,7 +346,15 @@ def main():
             result = hospital(stream.read(5_000_001), args.keyword, args.observed)
     else:
         with closing(connect(args.db)) as db:
-            if args.mode == "plan":
+            if args.mode == "insert-pages":
+                report, digest = read(args.source)
+                result = {
+                    **insert_pages(
+                        db, report, args.captures, args.observed, args.control
+                    ),
+                    "report_sha256": digest,
+                }
+            elif args.mode == "plan":
                 report, digest = read(args.source)
                 result = {**plan(db, report), "report_sha256": digest}
             else:
