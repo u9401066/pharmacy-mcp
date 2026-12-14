@@ -52,6 +52,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = [
+    "zopfli==0.4.3",
     "pyyaml>=6.0.2",
     "pytest>=7.4.0",
     "pytest-cov>=4.1.0",
@@ -75,7 +76,7 @@ pharmacy-mcp = "pharmacy_mcp.presentation.server:main"
 pharmacy-query = "pharmacy_mcp.presentation.cli:main"
 
 [build-system]
-requires = ["hatchling>=1.27,<2"]
+requires = ["hatchling>=1.27,<2", "zopfli==0.4.3"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]

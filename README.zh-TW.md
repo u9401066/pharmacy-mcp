@@ -29,6 +29,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [版本紀錄](docs/evidence-history.md) · [固定群組未解清單](docs/architecture/audits/tw-profile-gaps-r4-v61.json) · [重建與來源核對](docs/curation.md#固定分母驗收) · [組織異動](docs/organization-history.md) · [公開線索](docs/source-discovery.md)
 
+[建置流程](docs/curation.md#release-compression)逐檔核對 wheel，並比對整份原始碼 tar。安裝端沿用標準 ZIP 與 gzip。
+
 [套件快速入門](PACKAGE.md) · [English](README.md) · [說明網站](https://u9401066.github.io/pharmacy-mcp/) · [架構](ARCHITECTURE.md) · [連接器指南](docs/connectors.md)
 
 [安裝 Codex／Claude Code Plugin、建立藥品圖譜與追蹤公告](docs/agent-plugin.md)

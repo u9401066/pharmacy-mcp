@@ -494,3 +494,42 @@ def test_formulation_ledgers_are_lossless_and_unambiguous(tmp_path, monkeypatch)
         history.read_report(tmp_path, name)
     with pytest.raises(ValueError, match="Changed formulation"):
         history.check_ledgers(raw + b" ")
+
+
+def test_release_repack_keeps_member_bytes_and_rejects_corrupt_candidates(
+    tmp_path, monkeypatch
+):
+    import gzip
+    import zipfile
+
+    import zopfli.gzip
+    import zopfli.zlib
+
+    repack = runpy.run_path(str(ROOT / "scripts/repack_release.py"))["repack"]
+    wheel = tmp_path / "demo.whl"
+    source = tmp_path / "demo.tar.gz"
+    payload = "成分及證號\r\n".encode() * 80
+    with zipfile.ZipFile(wheel, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("data/file.json", payload)
+        archive.writestr("data/file.xz", b"\x00\xff")
+        archive.writestr("dist-info/RECORD", b"example\n")
+    source.write_bytes(gzip.compress(payload, compresslevel=0, mtime=0))
+    repack(wheel)
+    repack(source)
+    assert gzip.decompress(source.read_bytes()) == payload
+    with zipfile.ZipFile(wheel) as archive:
+        assert archive.read("data/file.json") == payload
+        assert archive.read("data/file.xz") == b"\x00\xff"
+        assert archive.read("dist-info/RECORD") == b"example\n"
+    old = source.read_bytes()
+    monkeypatch.setattr(
+        zopfli.gzip, "compress", lambda *_a, **_k: gzip.compress(b"wrong")
+    )
+    with pytest.raises(ValueError, match="Source payload"):
+        repack(source)
+    assert source.read_bytes() == old
+    old = wheel.read_bytes()
+    monkeypatch.setattr(zopfli.zlib, "compress", lambda *_a, **_k: b"xx\x03\x00xxxx")
+    with pytest.raises((ValueError, zipfile.BadZipFile)):
+        repack(wheel)
+    assert wheel.read_bytes() == old

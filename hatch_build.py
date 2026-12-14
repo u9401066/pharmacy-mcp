@@ -38,4 +38,10 @@ class ProfileBuildHook(BuildHookInterface):
 
     def finalize(self, version, _build_data, _artifact_path):
         if version != "editable":
-            self._tmp.cleanup()
+            try:
+                repack = runpy.run_path(
+                    str(Path(self.root) / "scripts/repack_release.py")
+                )
+                repack["repack"](Path(_artifact_path))
+            finally:
+                self._tmp.cleanup()

@@ -8,6 +8,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+
+- Verify lossless build-time compression of wheel and source archives while preserving evidence and existing size limits.
 - [Two granule products](docs/curation.md#tannate) link to GSRS salt records and a hesperidin trial. The salt mass does not establish a free base dose. The adult beverage trial cannot establish pediatric efficacy. Coverage rose from 1,214 to 1,216 of 1,402 permits, leaving 186 unresolved.
 - [Flavor coverage](docs/curation.md#flavor-coverage) supports three shared actives for Wunzucun. Sutunanhow remains unresolved because only one flavor is documented across six repetitions of each ingredient. Coverage rose from 1,213 to 1,214 of 1,402 permits, leaving 188 unresolved.
 - [Tsz Tung Cold Solution](docs/curation.md#shared-panels) retains ten rows and queries five shared ingredients. Flavor assignment remains unknown. An unclear caffeine strength keeps Fonanlin unresolved. Coverage rose from 1,212 to 1,213 of 1,402 permits, leaving 189 unresolved.

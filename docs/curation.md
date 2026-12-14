@@ -1120,6 +1120,12 @@ cmp .cache/restored-v3-61/tw-profile-gaps-r4-v61.json docs/architecture/audits/t
 
 第 61 版索引指紋為 `251c9a3bbb83e361a97cec9b3d5a4d7abcca82b152a3066880bbf923d7b6342e`。在 Git 原件目錄執行 `uv run --locked python scripts/tw_gap_history.py plan 61` 可重算本版索引摘要。追加版本時先凍結新報告，再以相同指令指定新末版號。此步驟唯讀，先核對既有整份索引指紋，再重算逐版分母、已解與退步名單，並檢查 2 MiB 解壓上限。缺版、舊檔竄改、基線錯誤或映射退步時停止。核對每筆差異與來源後才更新 LAST_VERSION、HISTORY_SHA256、sdist 個別報告排除範圍和最新案例測試。以本機暫存 pre-commit 發行驗收從 sdist 逐份還原比對。缺檔、內容異動或基線不符時不得重新指定雜湊來跳過問題。
 
+### Release compression
+
+Hatch 建置結束後由 `scripts/repack_release.py` 以 Zopfli 0.4.3 產生標準 DEFLATE 及 gzip。只有建置與開發環境需要此依賴。wheel 僅替換當前 CPython ZIP 寫入器的私有 `_compressor`，缺少該介面時沿用原編碼器。已壓縮的 XZ 資料不套用 Zopfli。升級 Python 時要重驗這個介面及套件容量。
+
+標準函式庫重讀候選檔，比對 wheel 路徑、順序、外部屬性、時間和每一項解壓後的位元組，以及 sdist 的整份 tar。差異或損毀中止建置，保留原件。只在縮小時原子置換。仍執行 staged pre-commit 的 `--release`，維持 500,000 與 1,000,000 bytes 上限。壓縮不改變藥證分母、來源或證據等級。
+
 ### Profile archive
 
 Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB 解碼記憶體與 8 MiB 還原上限。Hatchling 建置 sdist 和 wheel 時，將 tw_profile_ 開頭的機制、配方與重複列批次、交互作用主表、角色、比較、個案、審查、藥動學及 ddi_batches 內的增量封裝為一個 pharmacy_evidence.json.xz。載入器以 Python 標準函式庫 lzma 在記憶體還原，沿用原始位元組計算各版本指紋。若壓縮資料截斷、重複、超出還原上限或少了所需版本，停止讀取。安裝 wheel 的 Python 須具備 lzma 模組。
