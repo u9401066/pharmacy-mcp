@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Taiwan candidate r5](docs/architecture/audits/tw-20261214-r5.json) refreshes ingredients, ATC and appearance records. Two incomplete downloads require retained exports and partial answers. Label candidates cover 44/22,281 listed permits, none independently reviewed.
 - [Study follow-up](docs/architecture/audits/ddi-20261214-revisit-queue.json) adds six original studies for three pairs. All 14 open questions remain visible.
 - [Ingredient crosswalk v5](docs/architecture/audits/tw-profile-gaps-r4-v5.json) maps 753 of 1,402 permits, up from 657. The fixed cohort excludes other listed products.
 - Added cross-checks for loaded ingredient and interaction data, open study questions and all packaged JSON files in both distribution formats.

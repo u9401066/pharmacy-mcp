@@ -80,7 +80,7 @@ uv run --locked pharmacy-query 2808000100 --source tw-graph --limit 3 --context-
 {"query":"C09AA03","sources":["tw-facts"],"context":{"system":"atc","origin":"label","exposure":"dual_raas_blockade"}}
 ```
 
-`context.system` 支援 `permit`（預設）、`ingredient_code`、`atc`、`concept`。概念採本地英文識別碼，首批 16 個適應症概念可用對應的完整中文詞查詢。沒有自動階層擴展。以 `tw-graph` 先解析商品名，ATC 和成分碼只用於篩選產品。可加 `kind`、`origin`、`section`、`exposure`、`assertion`、`scope` 與 `cursor`。預設保留相反記載，篩選肯定句可能隱藏限制或衝突。分頁單位為來源紀錄。讀取 `data.provider_results["tw-facts"]`，其中 `inventory` 是整批統計。未覆核資料一律回 `partial`，無命中回 `resolution=unknown`。不得作為處方依據。
+`context.system` 支援 `permit`（預設）、`ingredient_code`、`atc`、`concept`。概念採本地英文識別碼，第二版支援 35 個適應症概念，以完整欄位或受限的感冒、退燒止痛症狀清單比對。沒有自動階層擴展。以 `tw-graph` 先解析商品名，ATC 和成分碼只用於篩選產品。可加 `kind`、`origin`、`section`、`exposure`、`assertion`、`scope` 與 `cursor`。預設保留相反記載，篩選肯定句可能隱藏限制或衝突。分頁單位為來源紀錄。讀取 `data.provider_results["tw-facts"]`，其中 `inventory` 是整批統計。未覆核資料一律回 `partial`，無命中回 `resolution=unknown`。不得作為處方依據。
 
 ### 離線維運
 

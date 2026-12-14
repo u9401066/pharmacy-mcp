@@ -90,6 +90,9 @@ class TaiwanProfileProvider:
             "僅供研究。美國與歐盟成分機制資料不代表整份產品標示，須核對版本、組成及途徑，不能代替台灣標示。台灣途徑候選尚未覆核，不能推定可換藥、調整劑量或判定安全。",
             "未獨立覆核。回收批號、供應公告與註銷不同，不能由單一事件認定停產。",
         ]
+        if retained := [s["id"] for s in info["sources"] if "retained_from" in s]:
+            data["retained_exports"] = retained
+            warnings.append(f"TFDA {retained} 沿用舊快照，不能據此確認最新狀態。")
         sources: dict[tuple[str, str], SourceReference] = {}
 
         def cite(title: str, url: str, version: str) -> None:

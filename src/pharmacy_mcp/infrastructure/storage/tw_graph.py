@@ -51,7 +51,7 @@ PERMIT = "許可證字號"
 MAX_BYTES = 256 * 1024 * 1024
 
 
-def fetch_sources(folder: Path) -> None:
+def fetch_sources(folder: Path, *, quarantine: bool = False) -> None:
     """Fetch fixed public exports into a new directory, retaining source times."""
     folder.parent.mkdir(parents=True, exist_ok=True)
     if folder.exists():
@@ -72,6 +72,14 @@ def fetch_sources(folder: Path) -> None:
                     if output.tell() + len(block) > MAX_BYTES:
                         raise ValueError("Oversized TFDA response")
                     output.write(block)
+                output.flush()
+                with path.open("rb") as probe:
+                    if (
+                        not quarantine
+                        and probe.read(4) == b"PK\x03\x04"
+                        and not zipfile.is_zipfile(path)
+                    ):
+                        raise ValueError(f"Truncated TFDA ZIP: {source}")
                 log.append(
                     {
                         "source": source,
@@ -228,6 +236,26 @@ def build_graph(
                 CREATE TABLE manifest(body TEXT NOT NULL);
             """)
             sources = [_import(db, folder, n) for n in SOURCES]
+            selection = folder / "selection.json"
+            if selection.exists():
+                records = json.loads(selection.read_bytes())
+                rows = records["sources"]
+                if [item["source"] for item in rows] != list(SOURCES):
+                    raise ValueError("Invalid selection order")
+                for source, item in zip(sources, rows, strict=True):
+                    if source["sha256"] != item["selected_sha256"]:
+                        raise ValueError("Selection hash mismatch")
+                    if item["status"] == "retained_truncated_zip":
+                        if (
+                            source["sha256"] != item["previous_sha256"]
+                            or source["sha256"] == item["received_sha256"]
+                        ):
+                            raise ValueError("Invalid retained source")
+                        source["retained_from"] = records["previous_snapshot"]
+                    elif source["sha256"] != item["received_sha256"] or item[
+                        "status"
+                    ] not in {"unchanged", "changed"}:
+                        raise ValueError("Unexpected source selection")
             fact_info = index_candidates(db, facts)
             manifest = {
                 "facts": fact_info,

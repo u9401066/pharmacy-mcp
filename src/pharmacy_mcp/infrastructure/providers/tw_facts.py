@@ -45,6 +45,9 @@ class TaiwanFactsProvider:
         with closing(connect(self.path)) as db:
             info = metadata(db)
             data = query_facts(db, info, request.text, filters, request.limit)
+        retained = [s["id"] for s in info["sources"] if "retained_from" in s]
+        if retained:
+            data["retained_exports"] = retained
         sources = [
             SourceReference(
                 provider=self.descriptor.id,
@@ -71,7 +74,12 @@ class TaiwanFactsProvider:
             status=ResponseStatus.PARTIAL,
             data=data,
             sources=sources,
-            warnings=[
+            warnings=(
+                [f"TFDA {retained} 沿用舊快照，不能據此確認最新狀態。"]
+                if retained
+                else []
+            )
+            + [
                 "僅供搜尋的未覆核候選。藥證欄位對照與仿單抽取分列。檢查否定、族群、比較條件及版本。未命中代表未知，不能據此判定安全或提供處方。"
             ],
         )

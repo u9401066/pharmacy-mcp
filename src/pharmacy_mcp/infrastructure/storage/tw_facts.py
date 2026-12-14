@@ -13,6 +13,7 @@ from pydantic import ValidationError
 
 from pharmacy_mcp.domain.models.tw_facts import (
     INDICATIONS,
+    SYMPTOM_FIELDS,
     FactFilters,
     LabelCandidate,
     indication_code,
@@ -51,14 +52,18 @@ def add_indication(db: sqlite3.Connection, permit: str, row: int, text: str) -> 
                 "kind": "indication",
                 "assertion": "affirmed",
                 "concept": concept,
-                "extractor": "exact-field-v1",
+                "extractor": "exact-field-v2",
                 "review": "unreviewed",
             },
         )
 
 
 def index_candidates(db: sqlite3.Connection, path: Path | None) -> dict[str, Any]:
-    digest = hashlib.sha256(json.dumps(INDICATIONS, sort_keys=True).encode())
+    digest = hashlib.sha256(
+        json.dumps(
+            ["exact-field-v2", INDICATIONS, SYMPTOM_FIELDS], sort_keys=True
+        ).encode()
+    )
     if path is not None:
         with path.open("rb") as stream:
             for row, line in enumerate(iter(lambda: stream.readline(8193), b""), 1):

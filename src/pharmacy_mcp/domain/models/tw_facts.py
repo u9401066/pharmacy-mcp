@@ -11,6 +11,24 @@ from pharmacy_mcp.domain.models.tw_graph import normalize
 
 # Entire TFDA 37 field only. Versioned local terms, never clinical codes.
 INDICATIONS = {
+    "緩解發炎及因發炎反應引起之疼痛": "inflammation_and_inflammatory_pain_relief",
+    "鎮咳、袪痰": "cough_suppression_and_expectoration",
+    "鎮咳、祛痰": "cough_suppression_and_expectoration",
+    "緩解過敏性鼻炎、枯草熱所引起之相關症狀(鼻塞、流鼻水、打噴嚏、眼睛及喉部搔癢)": "allergic_rhinitis_and_hay_fever_symptom_relief",
+    "緩解過敏性鼻炎、枯草熱所引起之相關症狀(流鼻水、打噴嚏、眼睛及喉部搔癢)及過敏所引起之搔癢、皮膚癢疹": "rhinitis_hay_fever_and_allergic_itch_relief",
+    "短期使用以緩解因發炎反應引起之局部疼痛": "short_term_local_inflammatory_pain_relief",
+    "氣喘及支氣管痙攣": "asthma_and_bronchospasm",
+    "預防或緩解動暈症(暈車、暈船、暈機)引起之頭暈、噁心、嘔吐、頭痛等症狀": "motion_sickness_symptom_prevention_or_relief",
+    "痛風、高尿酸血症": "gout_and_hyperuricemia",
+    "慢性肝病、肝硬變及脂肪肝之佐藥": "adjunct_chronic_liver_disease_cirrhosis_and_fatty_liver",
+    "治療勃起功能障礙": "erectile_dysfunction",
+    "焦慮狀態、失眠、肌肉痙攣": "anxiety_insomnia_and_muscle_spasm",
+    "末梢血行障礙之輔助治療": "adjunct_peripheral_circulatory_disorder",
+    "營養補給": "nutritional_supplementation",
+    "高膽固醇血症、高三酸甘油酯血症": "hypercholesterolemia_and_hypertriglyceridemia",
+    "幫助消化": "digestive_aid",
+    "血管性頭痛,如偏頭痛、組織胺性頭痛": "vascular_headache",
+    "腰痛、背痛、肌肉痙攣僵硬": "lower_back_and_back_pain_muscle_spasm_and_stiffness",
     "高血壓": "hypertension",
     "糖尿病": "diabetes_mellitus",
     "第二型糖尿病": "type_2_diabetes_mellitus",
@@ -33,8 +51,58 @@ INDICATIONS = {
 }
 
 
+# Full-field templates. Do not infer individual symptom indications.
+SYMPTOM_FIELDS = {
+    "common_cold_symptom_relief": (
+        ["緩解感冒之各種症狀({})", "感冒諸症狀({})之緩解"],
+        [
+            "鼻塞",
+            "流鼻水",
+            "打噴嚏",
+            "咳嗽",
+            "咳痰",
+            "咽喉痛",
+            "喀痰",
+            "畏寒",
+            "發燒",
+            "發熱",
+            "頭痛",
+            "關節痛",
+            "關節酸痛",
+            "肌肉痛",
+            "肌肉痠痛",
+            "肌肉酸痛",
+        ],
+    ),
+    "fever_and_pain_relief": (
+        ["退燒、止痛(緩解{})", "解熱、鎮痛({})"],
+        [
+            "頭痛",
+            "牙痛",
+            "咽喉痛",
+            "關節痛",
+            "神經痛",
+            "肌肉痛",
+            "肌肉酸痛",
+            "肌肉痠痛",
+            "月經痛",
+        ],
+    ),
+}
+
+
 def indication_code(value: str) -> str | None:
-    return INDICATIONS.get("".join(normalize(value).split()).removesuffix("。"))
+    text = "".join(normalize(value).split()).removesuffix("。")
+    if exact := INDICATIONS.get(text):
+        return exact
+    for concept, (templates, allowed) in SYMPTOM_FIELDS.items():
+        for template in templates:
+            prefix, suffix = template.split("{}")
+            if text.startswith(prefix) and text.endswith(suffix):
+                terms = text[len(prefix) : -len(suffix)].split("、")
+                if 2 <= len(terms) == len(set(terms)) and set(terms) <= set(allowed):
+                    return concept
+    return None
 
 
 Concept = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{0,79}$")]

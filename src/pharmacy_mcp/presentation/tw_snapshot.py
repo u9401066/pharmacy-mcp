@@ -103,7 +103,13 @@ def render_dot(path: Path, permit: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     tasks = parser.add_subparsers(dest="operation", required=True)
-    tasks.add_parser("fetch").add_argument("source", type=Path)
+    fetch = tasks.add_parser("fetch")
+    fetch.add_argument("source", type=Path)
+    fetch.add_argument(
+        "--quarantine",
+        action="store_true",
+        help="Keep truncated ZIP inputs in a separate folder for explicit reconciliation",
+    )
     diagram = tasks.add_parser("dot")
     diagram.add_argument("source", type=Path)
     diagram.add_argument("permit")
@@ -140,7 +146,7 @@ def main() -> None:
             else:
                 export_indications(db, sys.stdout)
     elif args.operation == "fetch":
-        fetch_sources(args.source)
+        fetch_sources(args.source, quarantine=args.quarantine)
     elif args.operation == "dot":
         print(render_dot(args.source, args.permit))
     elif args.operation == "build":

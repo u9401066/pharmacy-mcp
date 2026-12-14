@@ -62,3 +62,35 @@ uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-g
 `bound_unreviewed` 只表示報告與載入版本及待辦一致。要查出原始列是否抄錯，仍需用相同來源重新建表。當來源內容變動、臨床意義不明或資料權利不清時，保留候選並停止升級。
 
 本機發布準備沿用 `git hook run pre-commit -- --release`，僅在暫存發布相關檔案且無其他未暫存改動時執行。從暫存區建立 wheel 和 sdist，逐檔比對兩者與暫存版 `src/pharmacy_mcp/data` 下的所有 JSON。漏檔、重複、多出或雜湊不同都會阻擋交付。此步驟不會上傳套件。
+
+## 第四期實際更新
+
+[來源選用紀錄](architecture/audits/tw-20261214-selection.json)分開保存下載時間、收到的位元組與採用檔案的 SHA-256。[r5 候選庫](architecture/audits/tw-20261214-r5.json)保留 r4 的 TFDA 36、37。兩份 ZIP 即使回傳 HTTP 200 仍缺結尾。新建置採用完整的 43、41、42，以及內容相同的 34、39、104、105、106。許可證有效性與當日銷售情形不可從本次觀測推論。
+
+在有授權的本機工作區，以新目錄操作。保留輸入及原檔下載時間，仿單 HTML 檔名為完整藥證字號，檔案修改時間須為取得時間。舊版候選 JSONL 及原始文件由維運端保存，不隨套件散布。
+
+```bash
+# 正常 fetch 遇到截斷 ZIP 會停止。需要分開處理時才用隔離目錄。
+uv run --locked python -m pharmacy_mcp.presentation.tw_snapshot fetch .cache/new-raw --quarantine
+# 以下只適用於本次兩檔截斷。完整批次省略 --retain。
+uv run --locked python scripts/tw_refresh.py select .cache/tw/r4.db .cache/tw/r2 .cache/new-raw .cache/new-selected --retain 36 37
+uv run --locked python scripts/tw_refresh.py extract .cache/new-selected .cache/authorized-pages .cache/tw/goal2/candidates.jsonl .cache/new-facts
+uv run --locked python -m pharmacy_mcp.presentation.tw_snapshot build .cache/new-selected .cache/new.db --facts .cache/new-facts/candidates.jsonl
+uv run --locked python -m pharmacy_mcp.presentation.tw_snapshot audit .cache/new.db
+uv run --locked python -m pharmacy_mcp.presentation.tw_snapshot diff .cache/tw/r4.db .cache/new.db
+```
+
+只允許對明列且確實截斷的 ZIP 選用舊檔，雜湊必須符合原快照。其他來源有錯仍須停建。保留 selection.json 與原始檔同目錄。三種台灣圖譜查詢在有沿用來源時均回傳 partial 及 retained_exports。部署前先確認每檔來源差異。切回舊版需一起還原主程式、索引、碼表和套件版本。
+
+此批對 61 份本機 HTML 比對字號、唯一仿單 URL、第二章標題、完整單段詞表及 TFDA 37 同一概念。新增 33 張未覆核候選，21 份無法匹配單段詞表，另 7 份無法從藥證欄位得到同一概念。相同概念不代表兩份標示版本、所有症狀或條件完全相同。沒有標示生效日就留空。頁面有多個連結、內嵌圖片、否定、用量或多段文字時停止自動收錄。已有候選的字號另行比較文件，不能自動覆蓋。
+
+```bash
+export PHARMACY_MCP_TW_GRAPH_PATH="$PWD/.cache/tw/r5.db"
+export PHARMACY_MCP_NHI_INDEX_PATH="$PWD/.cache/nhi/r2.db"
+uv run --locked pharmacy-query 衛部藥輸字第029249號 --source tw-graph
+uv run --locked pharmacy-query 衛署藥製字第015346號 --source tw-facts --context-json '{"origin":"label"}'
+uv run --locked pharmacy-query 衛署藥製字第003241號 --source tw-profile
+uv run --locked pharmacy-query A000015421 --source tw-nhi --context-json '{"nhi_exact":true}'
+```
+
+上述為本機路徑示例。新環境需自行建庫，沒有預載資料庫。上游網址會更新，重播歷史批次須持有相同雜湊的來源檔。

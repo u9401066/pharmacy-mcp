@@ -53,6 +53,7 @@ class TaiwanGraphProvider:
                     )
                 ],
             )
+        retained = [s["id"] for s in data["sources"] if "retained_from" in s]
         sources = [
             SourceReference(
                 provider=self.descriptor.id,
@@ -66,13 +67,18 @@ class TaiwanGraphProvider:
         warnings = [
             "Listings, cancellation, production, reimbursement, batch recalls and supply are independent. Verify notice text, dates and batches. Missing rows do not establish absence."
         ]
+        if retained:
+            data["retained_exports"] = retained
+            warnings.append(f"TFDA {retained} 沿用舊快照，不能據此確認最新狀態。")
         if truncated:
             warnings.append(
                 "More than 100 evidence rows for a permit. Review the original records."
             )
         return ProviderResult(
             provider_id=self.descriptor.id,
-            status=ResponseStatus.PARTIAL if truncated else ResponseStatus.OK,
+            status=ResponseStatus.PARTIAL
+            if truncated or retained
+            else ResponseStatus.OK,
             data=data,
             sources=sources,
             warnings=warnings,

@@ -384,3 +384,72 @@ async def test_facts_through_sdk_stdio(graph):
             response.data["provider_results"]["tw-profile"]["products"][0]["mapping"]
             == "unknown"
         )
+
+
+def test_reject_interrupted_zip_even_on_http_success(tmp_path, respx_mock):
+    import httpx
+
+    from pharmacy_mcp.infrastructure.storage.tw_graph import fetch_sources
+
+    url = "https://data.fda.gov.tw/data/opendata/export/36/csv"
+    respx_mock.get(url).mock(
+        return_value=httpx.Response(200, content=b"PK\x03\x04partial")
+    )
+    with pytest.raises(ValueError, match="Truncated"):
+        fetch_sources(tmp_path / "partial")
+    assert not (tmp_path / "partial").exists()
+
+
+def test_section_two_whole_field_and_no_dose_or_negative_extrapolation():
+    from pharmacy_mcp.infrastructure.storage.tw_label_html import match_indication
+
+    def parse(text, title="用途(適應症)", key="P1"):
+        body = f'<input id="txtPdrNo" value="P1"><span class="title-name">2 {title}</span><div class="toggle-inner"><p>{text}</p></div>'
+        return match_indication(body.encode(), key)
+
+    line = "緩解感冒之各種症狀（頭痛、咽喉痛）。"
+    assert parse(line) == "common_cold_symptom_relief"
+    for value in (
+        "不得" + line,
+        "成人每次服用",
+        line + "</p><p>僅限成人",
+        line + '<img src="figure">',
+        line.replace("頭痛", "未確定"),
+    ):
+        assert parse(value) is None
+    assert parse(line, "適應症限制") is None
+    with pytest.raises(ValueError, match="permit"):
+        parse(line, key="P2")
+
+
+@pytest.mark.asyncio
+async def test_explicit_retain_requires_matching_previous_and_warns(graph, tmp_path):
+    import runpy
+    import shutil
+    from pathlib import Path
+
+    select = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/tw_refresh.py")
+    )["prepare"]
+    received = tmp_path / "incoming"
+    received.mkdir()
+    for no in SOURCES:
+        name = f"tfda-{no}.csv"
+        shutil.copy(tmp_path / name, received / name)
+    (received / "retrieval.json").write_text(
+        json.dumps([{"source": s} for s in SOURCES])
+    )
+    (received / "tfda-37.csv").write_bytes(b"PK\x03\x04partial")
+    with pytest.raises(ValueError, match="retention"):
+        select(graph, tmp_path, received, tmp_path / "bad", set())
+    out = tmp_path / "mixed"
+    select(graph, tmp_path, received, out, {37})
+    path = tmp_path / "mixed.db"
+    build_graph(out, path)
+    response = await TaiwanGraphProvider(path).query(ProviderQuery(text="P1"))
+    assert response.status == "partial" and response.data["retained_exports"] == [37]
+    assert "舊快照" in response.warnings[-1]
+    with (out / "tfda-37.csv").open("a") as file:
+        file.write("\n")
+    with pytest.raises(ValueError, match="Selection hash"):
+        build_graph(out, tmp_path / "mismatch.db")

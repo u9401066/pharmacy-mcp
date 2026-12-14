@@ -8,7 +8,7 @@ from pathlib import Path
 
 from pydantic import ValidationError
 
-from pharmacy_mcp.domain.models.tw_facts import LabelCandidate
+from pharmacy_mcp.domain.models.tw_facts import LabelCandidate, indication_code
 
 
 class _Anchors(HTMLParser):
@@ -25,6 +25,8 @@ class _Anchors(HTMLParser):
         self.paragraph = False
         self.title = ""
         self.stopped = False
+        self.indication_text: list[str] = []
+        self.unsupported = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         fields = dict(attrs)
@@ -35,6 +37,12 @@ class _Anchors(HTMLParser):
             self.stopped = True
         if self.stopped:
             return
+        if (
+            self.section == "2"
+            and self.inner
+            and tag in {"img", "iframe", "object", "svg", "canvas", "video"}
+        ):
+            self.unsupported = True
         if tag == "span" and "title-name" in classes:
             self.title = ""
             self.heading = True
@@ -63,11 +71,47 @@ class _Anchors(HTMLParser):
     def handle_data(self, data: str) -> None:
         if self.stopped:
             return
+        if self.section == "2" and self.inner and data.strip():
+            self.indication_text.append(data)
         if self.heading:
             self.title += data
         if self.paragraph and data.strip():
             self.paragraphs[self.section] += 1
             self.paragraph = False
+
+
+def matches_heading(kind: str, section: str, title: str) -> bool:
+    if kind == "indication":
+        return title in {"適應症", "用途(適應症)", "用途（適應症）"}
+    if kind == "route":
+        return title.startswith("性狀" if section == "1" else "用法")
+    return title.startswith(
+        {
+            "contraindication": "禁忌",
+            "interaction": "交互作用",
+            "warning": "警語",
+            "adverse_effect": "副作用",
+        }[kind]
+    )
+
+
+def match_indication(body: bytes, permit: str) -> str | None:
+    """Accept only a single full section matching the narrow permit vocabulary."""
+    if len(body) > 8 * 1024 * 1024:
+        raise ValueError("Oversized HTML")
+    page = _Anchors()
+    page.feed(body.decode("utf-8-sig"))
+    page.close()
+    if page.permits != [permit]:
+        raise ValueError("Unverified permit")
+    if (
+        page.unsupported
+        or page.inner
+        or page.paragraphs["2"] != 1
+        or not matches_heading("indication", "2", page.sections.get("2", ""))
+    ):
+        return None
+    return indication_code("".join(page.indication_text))
 
 
 def verify_html(html: Path, candidates: Path) -> dict[str, str | int]:
@@ -80,13 +124,6 @@ def verify_html(html: Path, candidates: Path) -> dict[str, str | int]:
     page = _Anchors()
     page.feed(body.decode("utf-8-sig"))
     page.close()
-    headings = {
-        "indication": "適應症",
-        "contraindication": "禁忌",
-        "interaction": "交互作用",
-        "warning": "警語",
-        "adverse_effect": "副作用",
-    }
     count = 0
     with candidates.open("rb") as stream:
         for count, line in enumerate(iter(lambda: stream.readline(8193), b""), 1):
@@ -100,10 +137,8 @@ def verify_html(html: Path, candidates: Path) -> dict[str, str | int]:
                 page.permits != [item.permit]
                 or digest != item.document_sha256
                 or item.url != f"https://mcp.fda.gov.tw/exportpdf/{item.permit}"
-                or not page.sections.get(item.section, "").startswith(
-                    ("性狀" if item.section == "1" else "用法")
-                    if item.kind == "route"
-                    else headings[item.kind]
+                or not matches_heading(
+                    item.kind, item.section, page.sections.get(item.section, "")
                 )
                 or page.paragraphs[item.section] < item.paragraph
             ):
