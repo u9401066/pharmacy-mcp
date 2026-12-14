@@ -724,3 +724,55 @@ def test_catalogs_are_exact_and_never_shadow_a_packaged_copy(tmp_path, monkeypat
     ]:
         with pytest.raises(ValueError, match="Invalid"):
             storage.read_batch(invalid)
+
+
+def test_gap_followup_preserves_distinct_actions_and_stops_on_missing_evidence():
+    followup = runpy.run_path(str(ROOT / "scripts/tw_completeness.py"))["followup"]
+    raw = {
+        "permit": "P",
+        "edges_truncated": False,
+        "edges": [{"source": 37, "row": 1}, {"source": 43, "row": 2}],
+    }
+    gap = {
+        "permit": "P",
+        "mapping": "ambiguous",
+        "rows": [2],
+        "stop_reasons": ["over_component_limit"],
+    }
+    product = {
+        "permit": "P",
+        "mapping": "ambiguous",
+        "facts_truncated": False,
+        "interaction_queries": [],
+        "mechanisms": {},
+    }
+    assert followup(raw, product, gap)["actions"][0]["reason"] == "no_link"
+    raw["edges"].append(
+        {
+            "source": 39,
+            "row": 3,
+            "attributes": {"insert_urls": [], "box_urls": ["label"]},
+        }
+    )
+    assert followup(raw, product, gap)["actions"][0]["reason"] == "no_insert"
+    raw["edges"][-1]["attributes"]["insert_urls"] = ["insert"]
+    with pytest.raises(ValueError, match="lacks follow-up"):
+        followup(raw, product, gap)
+    product.update(
+        page_stop={"reason": "unclear_permit", "next_step": "identify"},
+        permit_imprint={"stop": "manufacturer_conflict", "next_step": "verify"},
+        prior_page_stop={"next_step": "old"},
+    )
+    assert [s["reason"] for s in followup(raw, product, gap)["actions"]] == [
+        "unclear_permit",
+        "manufacturer_conflict",
+    ]
+    for invalid in (
+        dict(product, permit="Q"),
+        dict(product, mechanisms={"unexpected": True}),
+        dict(product, facts_truncated=True),
+    ):
+        with pytest.raises(ValueError):
+            followup(raw, invalid, gap)
+    with pytest.raises(ValueError, match="component rows"):
+        followup(raw, product, dict(gap, rows=[3]))

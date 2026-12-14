@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+用 [profile_followup](../docs/curation.md#固定分母驗收) 逐證安排取件。先核對版本後依 actions 排查。未取得同證證據不更改映射。
+
 [從包裝核對藥證](../docs/curation.md#permit-imprints)。國安愛爾感冒液可查每毫升五項成分。滅那通糖漿的兩個連結是同一份掃描，製造商有差異，暫停推論。
 
 續查交互作用時先讀[追查清單](../docs/architecture/ddi-evidence.md#current-follow-up)的 actions，連同原始 queue 比對。不得用已有間接資料消除原終點缺口。

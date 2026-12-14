@@ -25,7 +25,7 @@ def digest(path):
         return hashlib.file_digest(raw, "sha256").hexdigest()
 
 
-def reconcile(db, source_file, book, cohort_codes):
+def reconcile(db, source_file, book, cohort_codes, *, on_gap=None):
     info = metadata(db)
     source = next(item for item in info["sources"] if item["id"] == 43)
     if source["sha256"] != digest(source_file):
@@ -128,6 +128,8 @@ def reconcile(db, source_file, book, cohort_codes):
                 ),
             }
         )
+        if on_gap is not None:
+            on_gap(raw, product, gaps[-1])
     return {
         "snapshot": info["snapshot"],
         "indexed_at": info["indexed_at"],

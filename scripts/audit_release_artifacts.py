@@ -215,6 +215,23 @@ def main() -> int:
             names = archive.getnames()
             metadata = _read_sdist_metadata(archive, names)
             audits = f"{ARTIFACT_STEM}-{expected_version}/docs/architecture/audits/"
+            # The private worklist must be reproducible without shipping it.
+            for file in (
+                "curation.py",
+                "tw_gap_history.py",
+                "tw_completeness.py",
+                "tw_profile_gaps.py",
+            ):
+                path = f"{ARTIFACT_STEM}-{expected_version}/scripts/{file}"
+                expected = (PROJECT_ROOT / "scripts" / file).read_bytes()
+                if (
+                    names.count(path) != 1
+                    or not (script := archive.getmember(path)).isfile()
+                    or script.size != len(expected)
+                    or not (source := archive.extractfile(script))
+                    or source.read() != expected
+                ):
+                    errors.append(f"Missing or changed reconciliation script: {file}")
             ledgers = audits + LEDGER_ARCHIVE
             if names.count(ledgers) != 1 or any(audits + n in names for n in LEDGERS):
                 errors.append("Missing or redundant formulation ledgers")
