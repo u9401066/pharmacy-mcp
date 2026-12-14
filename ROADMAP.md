@@ -10,6 +10,8 @@ Updated: 2026-12-14
 
 ## 哪些藥品知識值得長期維護
 
+[重複列與每錠含量](docs/curation.md#repeated-tablets)以包裝和仿單共同確認三張單方。保留原列、未解賦形劑及不明列歸屬，022117、042650 的原料製備量仍需個別取證。
+
 [Edoxaban 三個規格](docs/curation.md#edoxaban)已由藥證串到同研究比較。擴充 rivaroxaban 與各 azole 時延用逐證含量與來源核對，另列各成分分母。
 
 [原研究終點表](docs/ddi-pk-tables.md)讓台灣藥證與成分查詢共用 19 組配對的 76 筆結果。口服、靜脈與腎清除率保留各自分母，遇正文與表格不一致時停止採用倍數。6 組差異均未解。 下一批優先核對 PMID 12362931 的同時序靜脈組及原始尿液指標，逐項重播其餘[差異清單](docs/architecture/audits/ddi-20261214-pk-tables.json)。

@@ -352,7 +352,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/37"
+    assert data["schema"] == "tw-profile/38"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -1025,3 +1025,83 @@ def test_edoxaban_tablet_uses_permit_strength_and_stops_on_changed_evidence():
         "(as edoxaban free base.........30 MG)"
     )
     assert book.resolve(changed)["formulation_stop"] == "tablet_strength"
+
+
+def test_repeated_strength_keeps_rows_without_inventing_variant_membership():
+    from copy import deepcopy
+
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    before, _ = load_profiles("20261214n")
+    book, _ = load_profiles("20261214-repeats")
+    p = "衛署藥製字第015346號"
+    item = book.repeats.permits[p]
+    edges = [
+        {"source": 37, "row": 1, "attributes": {"劑型": "錠劑"}},
+        {
+            "source": 39,
+            "row": 2,
+            "attributes": {"insert_urls": [item.url], "box_urls": [item.package_url]},
+        },
+    ]
+    edges.extend(
+        {
+            "source": 43,
+            "row": n,
+            "attributes": {
+                "含量": "500.000000",
+                "含量單位": "MG",
+                "含量描述": "",
+                "成分代碼": "2808000100",
+                "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                "處方標示": "EACH TABLET CONTAINS:",
+            },
+        }
+        for n in range(3, 7)
+    )
+    record = {
+        "permit": p,
+        "edges": edges,
+        "edges_truncated": False,
+        "facts": [],
+        "facts_truncated": False,
+        "formula_exports": book.strengths.exports[1],
+    }
+    old = before.resolve(record)
+    result = book.resolve(record)
+    assert (
+        result["mapping"] == "mapped"
+        and result["prior_repeat_stop"] == old["page_stop"]
+    )
+    assert (
+        result["shared_tablet"]["mg_per_tablet"] == 500
+        and "紫紅色" in item.conflict_or_limit
+    )
+    assert (
+        result["shared_tablet"]["row_assignment"] == "unknown"
+        and "variant_rows" not in result
+    )
+    assert not result["us_references"] and len(result["components"]) == 4
+    assert len(result["interaction_queries"]) == 1
+    for change in (
+        {"edges": edges[:3]},
+        {"edges": edges[:-1]},
+        {"edges": edges + [edges[-1]]},
+        {"formula_exports": {}},
+        {"edges_truncated": True},
+        {"facts_truncated": True},
+        {"edges": [edges[0], *edges[2:]]},
+    ):
+        stopped = book.resolve({**record, **change})
+        assert (
+            stopped["mapping"] != "mapped"
+            and "shared_tablet" not in stopped
+            and not stopped["interaction_queries"]
+        )
+    for field in ("含量", "處方標示", "成分代碼"):
+        altered = deepcopy(record)
+        altered["edges"][2]["attributes"][field] = "changed"
+        assert not book.resolve(altered)["mechanisms"]
+    altered = deepcopy(record)
+    altered["edges"][1]["attributes"]["box_urls"] = []
+    assert book.resolve(altered)["formulation_stop"] == "repeat_evidence_mismatch"

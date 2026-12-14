@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Repeated tablet rows](docs/curation.md#repeated-tablets) now preserve all ten registrations across three permits and return one shared strength per tablet. The fixed cohort moves from 1,178 to 1,181/1,402.
+
 [Three edoxaban permits](docs/curation.md#edoxaban) now distinguish registered salt mass from free base and link to factor Xa inhibition. The separate series moves from 0 to 3/3. The fixed cohort remains at 1,178/1,402.
 
 [Study tables](docs/ddi-pk-tables.md) add 76 endpoint rows across 19 pairs to ingredient and Taiwan permit queries. Route-specific denominators and disputed estimates stay separate. All six signals remain unresolved.

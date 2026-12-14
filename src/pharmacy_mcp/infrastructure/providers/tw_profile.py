@@ -35,6 +35,7 @@ from pharmacy_mcp.domain.models.tw_profile import (
     ProfileFilters,
     Profiles,
 )
+from pharmacy_mcp.domain.models.tw_profile_repeats import RepeatBatch
 from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descriptor
 from pharmacy_mcp.infrastructure.providers.ddi import (
     CONFLICT_WARNING,
@@ -89,12 +90,26 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214t-formulas",
         "20261214u-formulas",
         "20261214n",
+        "20261214-repeats",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
     for key in batches:
         date = key.removesuffix("-formulas")
-        if date != key:
+        if key == "20261214-repeats":
+            raw = data.joinpath("tw_profile_repeats_20261214.json").read_bytes()
+            repeats = RepeatBatch.model_validate_json(raw)
+            if (
+                book.version != "tw-profile/37"
+                or repeats.base_sha256 != digest.hexdigest()
+                or hashlib.sha256(raw).hexdigest()
+                != "d4bd2e364e2038bdc6772caa919f24aa8e5f41396f9e32961f7f861dff27be5c"
+            ):
+                raise ValueError("Changed repeat evidence or baseline")
+            book = book.model_copy(
+                update={"repeats": repeats, "version": repeats.version}
+            )
+        elif date != key:
             raw = data.joinpath(f"tw_profile_formulations_{date}.json").read_bytes()
             models: dict[str, type[FormulationBatch]] = {
                 "20261214f-formulas": PageBatch,
@@ -193,6 +208,20 @@ class TaiwanProfileProvider:
             if s["id"] in {34, 36, 37, 39, 43, 104, 105, 106}:
                 cite(f"TFDA export {s['id']}", s["url"], s["sha256"])
         for p in data["products"]:
+            if common := p.get("shared_tablet"):
+                for key in ("prior_sha256", "document_sha256"):
+                    cite(p["permit"] + " · 1.1", common["url"], common[key])
+                if prior_version := p["prior_repeat_stop"].get("latest_sha256"):
+                    cite(p["permit"] + " · 1.1", common["url"], prior_version)
+                cite(
+                    p["permit"] + " · " + common["package_locator"],
+                    common["package_url"],
+                    common["package_sha256"],
+                )
+                warnings.append(
+                    "僅確認每錠共通有效成分。各列保留，不加總、不分配至個別外觀。"
+                    + common["conflict_or_limit"]
+                )
             if strength := p.get("tablet_strength"):
                 warnings.append(
                     "每錠鹽重與游離鹼量是同一成分的兩種標示，勿相加或套用微劑量研究換算。"

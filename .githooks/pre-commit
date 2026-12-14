@@ -30,7 +30,7 @@ while IFS= read -r -d '' path; do
         verify_vials=true
         tests+=(tests/test_tw_antibiotic.py tests/test_tw_graph.py)
     fi
-    if [[ "$path" == src/pharmacy_mcp/data/tw_profile_mechanisms_*.json || "$path" == scripts/tw_profile_verify.py ]]; then
+    if [[ "$path" == src/pharmacy_mcp/data/tw_profile_mechanisms_*.json || "$path" == src/pharmacy_mcp/data/tw_profile_repeats_*.json || "$path" == scripts/tw_profile_verify.py ]]; then
         verify_mechanisms=true
     fi
     case "$path" in

@@ -128,12 +128,15 @@ async def replay():
         p: d for batch in book.formula_batches() for p, d in batch.permits.items()
     }
     additional = [(p, "mapped", None, None) for p in formulas]
+    repeats = book.repeats.permits if book.repeats else {}
+    additional.extend((p, "mapped", None, None) for p in repeats)
     stops = {
         p: v
         for b in book.combinations
         if isinstance(b, BatchWithStops)
         for p, v in b.stops.items()
         if not isinstance(formulas.get(p), (EmbeddedFormula, PackFormula))
+        and p not in repeats
     }
     additional.extend(
         (
@@ -314,6 +317,31 @@ async def replay():
                 raise ValueError(f"Missing salt conflict for {permit}")
         entry = formulas.get(permit) or stops.get(permit)
         multi = {}
+        if permit in repeats:
+            repeat = repeats[permit]
+            refs = {(s.uri, s.version) for s in response.sources}
+            if (
+                product.get("shared_tablet") != repeat.model_dump(mode="json")
+                or product["prior_repeat_stop"]["reason"] != "repeated_rows"
+                or len(product["components"]) != repeat.row_count
+                or list(product["mechanisms"]) != ["acetaminophen"]
+                or product["us_references"]
+                or len(product["interaction_queries"]) != 1
+                or not {
+                    (repeat.url, repeat.prior_sha256),
+                    (repeat.url, repeat.document_sha256),
+                    (repeat.package_url, repeat.package_sha256),
+                }
+                <= refs
+                or not any("不加總" in w for w in response.warnings)
+            ):
+                raise ValueError("Changed repeated tablet evidence")
+            multi["shared_tablet"] = {
+                "box_sha256": repeat.package_sha256,
+                "prior_sha256": repeat.prior_sha256,
+                "current_sha256": repeat.document_sha256,
+                "row_assignment": repeat.row_assignment,
+            }
         if isinstance(entry, (LiquidFormula, LiquidStop)):
             refs = {(s.uri, s.version) for s in response.sources}
             if not all(

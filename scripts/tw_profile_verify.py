@@ -164,11 +164,43 @@ def verify_discrepancy(permit, source, raw):
         raise ValueError("Missing salt discrepancy")
 
 
+def verify_repeats(folder, batch):
+    from tw_small_products import extract
+
+    for permit, common in batch.permits.items():
+        for tag, digest in [
+            ("prior", common.prior_sha256),
+            ("current", common.document_sha256),
+        ]:
+            raw = (folder / f"{permit}-{tag}.html").read_bytes()
+            active = extract(permit, raw).removeprefix("有效成分及含量")
+            if (
+                sha256(raw).hexdigest() != digest
+                or sha256(active.encode()).hexdigest() != common.section_sha256
+                or not re.fullmatch(
+                    r"(?:每錠中含有：(?:有效成分及含量⇒)?Acetaminophen500\.0毫克\(mg\)。|Eachtabletcontains：Acetaminophen…+500mg)",
+                    active,
+                )
+            ):
+                raise ValueError("Changed active tablet section")
+        # Image-only panels were transcribed at the pinned locator. A new file
+        # cannot inherit those observations, even if it carries the same URL.
+        box = (folder / f"{permit}-pack.pdf").read_bytes()
+        if (
+            not box.startswith(b"%PDF-")
+            or sha256(box).hexdigest() != common.package_sha256
+        ):
+            raise ValueError("Changed package panels")
+        print(permit, "shared tablet strength")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
     book, _ = load_profiles()
+    if book.repeats:
+        verify_repeats(args.folder, book.repeats)
     if book.strengths:
         from tw_formulation_html import visible
 

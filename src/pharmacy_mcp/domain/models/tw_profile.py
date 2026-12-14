@@ -44,6 +44,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     VariantFormula,
 )
 from pharmacy_mcp.domain.models.tw_graph import normalize
+from pharmacy_mcp.domain.models.tw_profile_repeats import RepeatBatch
 from pharmacy_mcp.domain.models.tw_small_products import ProductChecks
 
 Record = dict[str, Any]
@@ -491,7 +492,9 @@ class Profiles(Strict):
         "tw-profile/35",
         "tw-profile/36",
         "tw-profile/37",
+        "tw-profile/38",
     ]
+    repeats: RepeatBatch | None = None
     strengths: TabletSeries | None = None
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
@@ -1284,6 +1287,19 @@ class Profiles(Strict):
                 variant = True
             elif not result.get("formulation_stop"):
                 result["formulation_stop"] = "unresolved_day_night"
+        if self.repeats and (common := self.repeats.permits.get(record["permit"])):
+            if not common.matches(record, result):
+                # Even a single row left after a deletion needs new evidence.
+                if result["mapping"] == "mapped":
+                    result["mapping"] = "ambiguous"
+                if result.get("formulation_stop") in (None, "repeated_rows"):
+                    result["formulation_stop"] = "repeat_evidence_mismatch"
+                return result
+            result["prior_repeat_stop"] = result.pop("page_stop")
+            result.pop("formulation_stop")
+            result["shared_tablet"] = common.model_dump(mode="json")
+            result["mapping"] = reason = "mapped"
+            variant = True
         if reason != "mapped":
             return result
         if isinstance(formula, LiquidFormula):

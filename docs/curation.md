@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第三十七版](architecture/audits/tw-profile-gaps-r4-v37.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第三十八版](architecture/audits/tw-profile-gaps-r4-v38.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v37.json .cache/v37-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v36.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v38.json .cache/v38-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v37.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -660,6 +660,27 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases37.json
 ```
 
+### Repeated tablets
+
+第 38 版以第 37 版限於錠劑、單一 acetaminophen、仍停在 repeated_rows 的三證為分母。兩版仿單第 1.1 節及同證包裝共同支持每錠 500 mg。只確認共通有效成分與每錠含量。十筆原始列都保留，重複原因及個別列歸屬不明，外觀不能用於識別病人的藥品。
+
+| 衛署藥製字第 | 原列 | 包裝核對與限制 |
+|---|---:|---|
+| 015287 | 3 | 標籤第 1 頁白、粉紅、黃錠均列相同成分量。600.22 mg 是整錠標示，不能當成有效成分。 |
+| 015346 | 4 | 包裝第 1–2 頁有四種錠色。仿單第 1.2 節另列紫紅色，錠色及色素差異保留。 |
+| 030759 | 3 | 第 1 頁列共通有效成分及三種外觀的賦形劑。原列冒號有無不能用來分組。 |
+
+用 `{"query":"衛署藥製字第015346號","sources":["tw-profile"],"context":{"interactor":"warfarin"}}` 核對 `shared_tablet`、`prior_repeat_stop` 及四個 `components`。僅觸發一次成分查詢。來源指紋、原列、劑型、包裝連結或前次停止條件變動均停止。022117 與 042650 另有製備量問題，禁止套用。
+
+[固定重播](architecture/audits/tw-profile-cases-r11-v38.json)僅改變上述三證，447 個案例和 8 個分時比較均保留。固定 1,402 張的已映射比例由 84.02% 增至 84.24%，零退步。餘 109 張不完整與 112 張含混。新增三張仍無法指定單一標的，此項由 879 變為 882。
+
+依隨包 tw_profile_repeats_20261214.json 的 URL 和雜湊備妥原件，分別命名為藥證全名加 -prior.html、-current.html、-pack.pdf。PHARMACY_VERIFY_LABEL_DIR 會核對兩次仿單的獨立章節與包裝原件雜湊。包裝採人工可讀頁面轉錄，原件變動須重新核對，尚未獨立覆核。
+
+```bash
+uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/gaps38.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v37.json --compact
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases38.json
+```
+
 ### 固定分母驗收
 
 原始碼發行包將 v17 至 v35 的 5,152 個缺口列位置指向 557 筆不同內容。完整報告與[共用列及版本索引](architecture/audits/tw-gap-history-r4-v17-35.json)均保留在 Git。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 19 份，按原始順序、SHA-256 與暫存原件逐一核對。舊版 v17–31 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
@@ -674,12 +695,12 @@ cmp .cache/history-v17-35.json docs/architecture/audits/tw-gap-history-r4-v17-35
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第三十六版、第三十七版。第二步固定第三十七版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v37.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第三十七版、第三十八版。第二步固定第三十八版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v38.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v37.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v38.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete
