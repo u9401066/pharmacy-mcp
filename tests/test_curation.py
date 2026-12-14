@@ -244,9 +244,12 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     path = tmp_path / history.HISTORY
     path.write_bytes(history.history_bytes(AUDITS))
     latest = history.REPORTS[-1]
-    assert latest == "tw-profile-gaps-r4-v51.json"
+    assert latest == "tw-profile-gaps-r4-v53.json"
     restored, _ = OPS["read"](tmp_path / latest)
     by_permit = {row["permit"]: row for row in restored["gaps"]}
+    assert "衛署藥製字第048194號" not in by_permit
+    assert "衛署藥輸字第025057號" not in by_permit
+    assert "missing_sachet_panel" in by_permit["衛署藥輸字第025415號"]["stop_reasons"]
     assert "衛署藥輸字第024428號" not in by_permit
     assert "equivalent_mass" in by_permit["衛署藥製字第050050號"]["stop_reasons"]
     assert "shell_conflict" in by_permit["衛署藥製字第047884號"]["stop_reasons"]
@@ -272,6 +275,54 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
         OPS["read"](tmp_path / name)
     with pytest.raises(FileNotFoundError):
         OPS["read"](tmp_path / "unknown.json")
+
+
+def test_history_plan_checks_old_pin_before_extending(tmp_path, monkeypatch):
+    import json
+
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    import tw_gap_history as history
+
+    for name in history.report_names(53):
+        (tmp_path / name).write_bytes(history.read_report(AUDITS, name))
+    frozen = "8446ef4cbab49cea490e5d5aa2ec46db234cf0d2e9bf9f53a2289b3c0aab8d82"
+    monkeypatch.setattr(history, "LAST_VERSION", 53)
+    monkeypatch.setattr(history, "REPORTS", history.report_names(53))
+    monkeypatch.setattr(history, "HISTORY_SHA256", frozen)
+    with pytest.raises(ValueError, match="discard"):
+        history.plan(tmp_path, 52)
+    with pytest.raises(FileNotFoundError):
+        history.plan(tmp_path, 55)
+    with (
+        pytest.raises(ValueError, match="decoder limit"),
+        monkeypatch.context() as limits,
+    ):
+        limits.setattr(history, "MAX_BYTES", 128)
+        history.plan(tmp_path, 53)
+    monkeypatch.setattr(history, "LAST_VERSION", 51)
+    monkeypatch.setattr(history, "REPORTS", history.report_names(51))
+    monkeypatch.setattr(
+        history,
+        "HISTORY_SHA256",
+        "0afef1a0191f3356e429b60d44a32423fdf32c653bbb9789409b5fba62d895a3",
+    )
+    result = history.plan(tmp_path, 53)
+    assert result["sha256"] == frozen
+    assert result["reports"] == 51
+    assert [x["resolved"] for x in result["changes"]] == [
+        ["衛署藥製字第048194號"],
+        ["衛署藥輸字第025057號"],
+    ]
+    assert not any(x["regressed"] for x in result["changes"])
+    assert sorted(x.name for x in tmp_path.iterdir()) == sorted(
+        history.report_names(53)
+    )
+    latest = tmp_path / history.REPORTS[-1]
+    changed = json.loads(latest.read_bytes())
+    changed["indexed_at"] = "edited"
+    latest.write_bytes(history.encode(changed))
+    with pytest.raises(ValueError, match="Changed history archive"):
+        history.plan(tmp_path, 53)
 
 
 def test_profile_archive_is_byte_exact_and_never_falls_back(tmp_path, monkeypatch):

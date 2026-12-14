@@ -977,18 +977,18 @@ TFDA 43 另五列均明載 capsule shell，與第 1.2 節及包裝的 gelatin、
 
 sdist 只將歷史索引以 XZ 無損壓縮。讀取時限制解壓大小，核對原始 JSON 的 SHA-256，拒收截斷、附加內容與雙份索引。Git 的凍結報告及原索引均維持原樣。
 
-原始碼發行包將第 3 版擴充群組與第 4 至 51 版的 15,388 個缺口列位置指向 2,429 筆不同內容。從 Git 中的凍結原件直接組成索引，整份原始 JSON 的 SHA-256 固定於 scripts/tw_gap_history.py，不再為每一批提交重複的共用列。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 49 份，按原始順序、SHA-256 與暫存原件逐一核對。建檔與驗收均重算 48 組相鄰版本的固定分母差異，若來源、前一版指紋、已解或退步名單不符則停止。舊版 v17–31、v17–35、v3–38、v3–41、v3–43、v3–45、v3–47、[v3–49](architecture/audits/tw-gap-history-r4-v3-49.json) 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
+原始碼發行包將第 3 版擴充群組與第 4 至 53 版的 15,779 個缺口列位置指向 2,432 筆不同內容。從 Git 中的凍結原件直接組成索引，整份原始 JSON 的 SHA-256 固定於 scripts/tw_gap_history.py，不再為每一批提交重複的共用列。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 51 份，按原始順序、SHA-256 與暫存原件逐一核對。建檔與驗收均重算 50 組相鄰版本的固定分母差異，若來源、前一版指紋、已解或退步名單不符則停止。舊版 v17–31、v17–35、v3–38、v3–41、v3–43、v3–45、v3–47、[v3–49](architecture/audits/tw-gap-history-r4-v3-49.json) 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
 
 ```bash
 # Git 與 sdist 都可還原
-uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v3-51
+uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v3-53
 # 由 Git 原件重建索引
-uv run --locked python scripts/tw_gap_history.py pack .cache/history-v3-51.json
-sha256sum .cache/history-v3-51.json
-cmp .cache/restored-v3-51/tw-profile-gaps-r4-v51.json docs/architecture/audits/tw-profile-gaps-r4-v51.json
+uv run --locked python scripts/tw_gap_history.py pack .cache/history-v3-53.json
+sha256sum .cache/history-v3-53.json
+cmp .cache/restored-v3-53/tw-profile-gaps-r4-v53.json docs/architecture/audits/tw-profile-gaps-r4-v53.json
 ```
 
-第 51 版索引指紋為 `0afef1a0191f3356e429b60d44a32423fdf32c653bbb9789409b5fba62d895a3`。追加版本時先凍結新報告，更新 LAST_VERSION，再以 pack 在新路徑重算相鄰版本差異。核對差異清單及舊檔指紋後才更新 HISTORY_SHA256、sdist 個別報告排除範圍和最新案例測試。以本機暫存 pre-commit 發行驗收從 sdist 逐份還原比對。缺檔、內容異動或基線不符時不得重新指定雜湊來跳過問題。
+第 53 版索引指紋為 `8446ef4cbab49cea490e5d5aa2ec46db234cf0d2e9bf9f53a2289b3c0aab8d82`。在 Git 原件目錄執行 `uv run --locked python scripts/tw_gap_history.py plan 53` 可重算本版索引摘要。追加版本時先凍結新報告，再以相同指令指定新末版號。此步驟唯讀，先核對既有整份索引指紋，再重算逐版分母、已解與退步名單，並檢查 2 MiB 解壓上限。缺版、舊檔竄改、基線錯誤或映射退步時停止。核對每筆差異與來源後才更新 LAST_VERSION、HISTORY_SHA256、sdist 個別報告排除範圍和最新案例測試。以本機暫存 pre-commit 發行驗收從 sdist 逐份還原比對。缺檔、內容異動或基線不符時不得重新指定雜湊來跳過問題。
 
 ### Profile archive
 
