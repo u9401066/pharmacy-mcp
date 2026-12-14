@@ -9,6 +9,13 @@ from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
 
 CASES = [
+    ("衛署藥輸字第023935號", "mapped", None, None),
+    ("衛署藥製字第013001號", "mapped", None, None),
+    ("衛署藥製字第026289號", "mapped", None, None),
+    ("內衛藥製字第006164號", "mapped", None, None),
+    ("衛署藥製字第012332號", "mapped", None, None),
+    ("衛署藥製字第045704號", "ambiguous", None, None),
+    ("衛署藥製字第037741號", "ambiguous", None, None),
     ("衛署藥製字第044479號", "mapped", "衛署藥輸字第023181號", "digoxin"),
     ("衛署藥製字第030058號", "mapped", "衛署藥製字第057842號", "digoxin"),
     ("衛署藥製字第037004號", "mapped", "衛署藥製字第046634號", None),

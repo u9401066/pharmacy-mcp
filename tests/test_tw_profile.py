@@ -344,7 +344,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/9"
+    assert data["schema"] == "tw-profile/10"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -651,3 +651,26 @@ async def test_antibiotic_handoff_preserves_digoxin_signals_and_label_scope(
     assert (await read(h, "Q"))["labels"]["azithromycin"][
         "id"
     ] == "衛署藥製字第057842號"
+
+
+def test_v10_salt_proof_and_separate_antibiotic_actions():
+    from pharmacy_mcp.domain.models.tw_profile import SynonymSource
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles()
+    proof = book.alias_sources["0400001310"]
+    assert isinstance(proof, SynonymSource)
+    assert proof.supports("d-chlorpheniramine", "DEXCHLORPHENIRAMINE MALEATE")
+    assert not proof.supports("chlorpheniramine", "DEXCHLORPHENIRAMINE MALEATE")
+    assert not proof.supports("d-chlorpheniramine", "DEXCHLORPHENIRAMINE")
+    with pytest.raises(ValueError, match="maleate"):
+        SynonymSource.model_validate(
+            {**proof.model_dump(), "salt_term": "d-Chlorpheniramine HCl"}
+        )
+    assert book.ingredients["meclizine"].target is None
+    assert book.ingredients["tazobactam"].target == "class A beta-lactamases"
+    assert book.ingredients["piperacillin"].target is None
+    assert (
+        book.mechanism_sources["piperacillin"].id
+        == book.mechanism_sources["tazobactam"].id
+    )

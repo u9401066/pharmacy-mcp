@@ -1,0 +1,196 @@
+{
+  "version": "tw-profile/10",
+  "base_sha256": "a87f1d64d0c526aa76b7eb8bd72e02e5fbd8bf73f57f7773f10788a9805445e3",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {
+    "meclizine": {
+      "ingredient": {
+        "names": {
+          "0400002611": "MECLIZINE HCL ( EQ TO MECLIZINE HYDROCHLORIDE )"
+        },
+        "target": null,
+        "action": "治療作用的確切機制不明，可能涉及 H1 受體拮抗。",
+        "active_entity": "meclizine",
+        "label": "meclizine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "6c523373-60b5-436e-8e78-10e9bb9c997a",
+        "title": "MECLIZINE HYDROCHLORIDE",
+        "version": "1",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:6c523373-60b5-436e-8e78-10e9bb9c997a",
+        "effective_on": "2026-06-08",
+        "section": "11, 12.1",
+        "sha256": "7785667f2a4002a9437b515c579b2e052f5ffcd2d734dcc84e2e497ccac4352f",
+        "fields_sha256": {
+          "description": "ca8da146f973e104a2108fc037d0b9ee4687b0089b7014c3e6653cb27dd14bb6",
+          "mechanism_of_action": "72b30e8323f2a3ef6dcbc5fd2a3fe34175c3e468c5da918a19d8c80ce9959ec8"
+        },
+        "observed_at": "2026-12-14T02:38:39.359026+00:00",
+        "limitation": "限美國鹽酸鹽標示的假說，未確立單一標的。"
+      }
+    },
+    "brompheniramine": {
+      "ingredient": {
+        "names": {
+          "0400000510": "BROMPHENIRAMINE MALEATE"
+        },
+        "target": "histamine H1 receptor",
+        "action": "antagonism",
+        "active_entity": "brompheniramine",
+        "label": "brompheniramine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "44a05fe1-89fe-4252-b0b8-1ce678a4c6a7",
+        "title": "Brompheniramine Maleate, Pseudoephedrine Hydrochloride and Dextromethorphan Hydrobromide",
+        "version": "7",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:44a05fe1-89fe-4252-b0b8-1ce678a4c6a7",
+        "effective_on": "2025-09-04",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "5f92344095c0367e9656937960f59a752432cd85295d19b346776a088d98133b",
+        "fields_sha256": {
+          "description": "b99409591d8010bd240b86729afe6e63c039657633c4765af9a8c32c62c67b5b",
+          "clinical_pharmacology": "3af603389d2b38d9a7a4587cdfef7a9ca29e38cc9915beaf8a577f0b035d9cc7"
+        },
+        "observed_at": "2026-12-14T02:38:39.436049+00:00",
+        "limitation": "只取美國複方中 brompheniramine maleate 的描述，不套用其他成分或產品用途。"
+      }
+    },
+    "ascorbic acid": {
+      "ingredient": {
+        "names": {
+          "8816000100": "ASCORBIC ACID (VIT C)"
+        },
+        "target": null,
+        "action": "壞血病表徵改善的確切機制不明，可能與補充體內抗壞血酸有關。",
+        "active_entity": "ascorbic acid",
+        "label": "ascorbic acid",
+        "prodrug": null
+      },
+      "source": {
+        "id": "d6fd1a37-70e1-477a-afc9-4977a54c7b75",
+        "title": "Ascorbic Acid",
+        "version": "1",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:d6fd1a37-70e1-477a-afc9-4977a54c7b75",
+        "effective_on": "2025-12-17",
+        "section": "11, 12.1",
+        "sha256": "e9d89d45a7a8a47c66c9e098d8a9d0ede831f3583c61cd46802df262319f24d7",
+        "fields_sha256": {
+          "description": "c1792753476797726e9b6b520f7c6274a4cbb77969c64bb5e48f979aca48216e",
+          "mechanism_of_action": "aa9f60b54921e780fef263d34cf69fb0f0b33a97313a9f9125ce8c4ed46e6419"
+        },
+        "observed_at": "2026-12-14T02:38:39.694760+00:00",
+        "limitation": "美國注射劑的機轉段，不能外推其他用途、給藥途徑或包衣原料。"
+      }
+    },
+    "ceftriaxone": {
+      "ingredient": {
+        "names": {
+          "0812693015": "CEFTRIAXONE (DISODIUM 3.5H2O)",
+          "0812303310": "CEFTRIAXONE SODIUM",
+          "0812693010": "CEFTRIAXONE (DISODIUM)"
+        },
+        "target": null,
+        "action": "抑制細菌細胞壁合成。",
+        "active_entity": "ceftriaxone",
+        "label": "ceftriaxone",
+        "prodrug": null
+      },
+      "source": {
+        "id": "5112a092-8be2-47d6-81f5-10e632329781",
+        "title": "Ceftriaxone Sodium",
+        "version": "2",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:5112a092-8be2-47d6-81f5-10e632329781",
+        "effective_on": "2022-05-02",
+        "section": "Description, Microbiology · Mechanism of Action",
+        "sha256": "32ca99d845537601635fe7e7848a31dadb97782bab5aa601a102ccb62b4ec51c",
+        "fields_sha256": {
+          "description": "5c512c2f8b2a1b20cfa59708b8b61c42b6a82f702a15049ebf3643072a0771ad",
+          "mechanism_of_action": "24cb7a193cdd4ea1e30131acffbda60db7471619c1bf4a833d3858541c847260"
+        },
+        "observed_at": "2026-12-14T02:38:40.219207+00:00",
+        "limitation": "標示描述鈉鹽及其水合物。僅對照活性成分，不能換算效價或推論菌株感受性。"
+      }
+    },
+    "piperacillin": {
+      "ingredient": {
+        "names": {
+          "0812691910": "PIPERACILLIN (SODIUM)",
+          "0812601910": "PIPERACILLIN SODIUM"
+        },
+        "target": null,
+        "action": "抑制敏感細菌的隔膜形成及細胞壁合成。",
+        "active_entity": "piperacillin",
+        "label": "piperacillin",
+        "prodrug": null
+      },
+      "source": {
+        "id": "7db7db57-d221-4183-af97-03bf1a40938b",
+        "title": "Piperacillin and Tazobactam",
+        "version": "16",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:7db7db57-d221-4183-af97-03bf1a40938b",
+        "effective_on": "2026-09-22",
+        "section": "11, 12.4 Microbiology · Mechanism of Action",
+        "sha256": "9862c79e4a7339b36f7be472ed4623f822b2f8c8e95a83dfb1642012d9eab99d",
+        "fields_sha256": {
+          "description": "9d6dd282a868e58c0ef24cd5aaecaa8e51780518965a8ea8923717f56830f9dc",
+          "clinical_pharmacology": "696e08113376dae906f4ecebab3c451fc13cdf470b01fae6128a1da00b2f9ef3"
+        },
+        "observed_at": "2026-12-14T02:38:40.503887+00:00",
+        "limitation": "僅取複方中 piperacillin 的機轉，不據此推定菌株感受性。"
+      }
+    },
+    "tazobactam": {
+      "ingredient": {
+        "names": {
+          "4410000710": "TAZOBACTAM (AS SODIUM)"
+        },
+        "target": "class A beta-lactamases",
+        "action": "抑制部分 A 類 β-內醯胺酶。",
+        "active_entity": "tazobactam",
+        "label": "tazobactam",
+        "prodrug": null
+      },
+      "source": {
+        "id": "7db7db57-d221-4183-af97-03bf1a40938b",
+        "title": "Piperacillin and Tazobactam",
+        "version": "16",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:7db7db57-d221-4183-af97-03bf1a40938b",
+        "effective_on": "2026-09-22",
+        "section": "11, 12.4 Microbiology · Mechanism of Action",
+        "sha256": "9862c79e4a7339b36f7be472ed4623f822b2f8c8e95a83dfb1642012d9eab99d",
+        "fields_sha256": {
+          "description": "9d6dd282a868e58c0ef24cd5aaecaa8e51780518965a8ea8923717f56830f9dc",
+          "clinical_pharmacology": "696e08113376dae906f4ecebab3c451fc13cdf470b01fae6128a1da00b2f9ef3"
+        },
+        "observed_at": "2026-12-14T02:40:11.247241+00:00",
+        "limitation": "僅取複方中的酵素抑制機轉，不代表單獨抗菌效力或涵蓋所有抗藥機制。"
+      }
+    }
+  },
+  "additional_names": {
+    "d-chlorpheniramine": {
+      "0400001310": "DEXCHLORPHENIRAMINE MALEATE"
+    }
+  },
+  "alias_sources": {
+    "0400001310": {
+      "id": "5281070",
+      "canonical": "d-chlorpheniramine",
+      "salt_term": "d-Chlorpheniramine maleate",
+      "term": "Dexchlorpheniramine maleate",
+      "title": "PubChem CID 5281070",
+      "version": "sha256:6179eabbd55da39c5a73985607193f5cc5ed7e69ac0abba2c55e80a60977eeda",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/dexchlorpheniramine%20maleate/synonyms/JSON",
+      "observed_at": "2026-12-14T02:39:19.971648+00:00",
+      "limitation": "僅限同一馬來酸鹽的 d 型名稱，不涵蓋消旋混合物或游離鹼。"
+    }
+  }
+}

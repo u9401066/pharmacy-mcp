@@ -16,7 +16,8 @@ def verify(source, payload):
             source.version != "sha256:" + sha256(payload).hexdigest()
             or len(records) != 1
             or str(records[0]["CID"]) != source.id
-            or not {source.canonical, source.term} <= set(records[0]["Synonym"])
+            or not {source.salt_term or source.canonical, source.term}
+            <= set(records[0]["Synonym"])
         ):
             raise ValueError("Changed or ambiguous PubChem synonym")
         return "synonym"

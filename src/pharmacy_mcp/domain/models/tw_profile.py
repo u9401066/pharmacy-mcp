@@ -136,6 +136,7 @@ class SynonymSource(Strict):
     id: str = Field(pattern=r"^[1-9][0-9]*$")
     canonical: str = Field(pattern=r"^[a-z0-9-]+$")
     term: str = Field(min_length=1)
+    salt_term: str | None = None
     title: str = Field(min_length=1)
     version: str = Field(pattern=r"^sha256:[a-f0-9]{64}$")
     url: str
@@ -144,9 +145,18 @@ class SynonymSource(Strict):
 
     @model_validator(mode="after")
     def check_url(self) -> SynonymSource:
+        lookup = self.canonical
+        if self.salt_term is not None:
+            if normalize(
+                self.salt_term
+            ) != self.canonical + " maleate" or not re.fullmatch(
+                "[a-z-]+ maleate", normalize(self.term)
+            ):
+                raise ValueError("Mismatched maleate synonym")
+            lookup = normalize(self.term).replace(" ", "%20")
         if (
             self.url
-            != f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{self.canonical}/synonyms/JSON"
+            != f"https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/{lookup}/synonyms/JSON"
         ):
             raise ValueError("Invalid PubChem locator")
         return self
@@ -168,6 +178,7 @@ class MechanismBatch(Strict):
         "tw-profile/7",
         "tw-profile/8",
         "tw-profile/9",
+        "tw-profile/10",
     ]
     base_sha256: Digest
     tfda43_sha256: Digest
@@ -189,6 +200,7 @@ class Profiles(Strict):
         "tw-profile/7",
         "tw-profile/8",
         "tw-profile/9",
+        "tw-profile/10",
     ]
     observed: str
     mapping_source: Record
@@ -213,6 +225,7 @@ class Profiles(Strict):
                 ("tw-profile/6", "tw-profile/7"),
                 ("tw-profile/7", "tw-profile/8"),
                 ("tw-profile/8", "tw-profile/9"),
+                ("tw-profile/9", "tw-profile/10"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -224,7 +237,7 @@ class Profiles(Strict):
             code for entries in batch.additional_names.values() for code in entries
         }
         if (
-            batch.version in {"tw-profile/6", "tw-profile/7"}
+            batch.version in {"tw-profile/6", "tw-profile/7", "tw-profile/10"}
             and aliases != batch.alias_sources.keys()
         ) or not batch.alias_sources.keys() <= aliases:
             raise ValueError("Missing or unrelated alias evidence")
@@ -234,7 +247,13 @@ class Profiles(Strict):
         for name, names in batch.additional_names.items():
             if (
                 batch.version
-                not in {"tw-profile/4", "tw-profile/5", "tw-profile/6", "tw-profile/7"}
+                not in {
+                    "tw-profile/4",
+                    "tw-profile/5",
+                    "tw-profile/6",
+                    "tw-profile/7",
+                    "tw-profile/10",
+                }
                 or name not in self.mechanism_sources
                 or not names
                 or not all(names)
@@ -245,9 +264,13 @@ class Profiles(Strict):
             for code, spelling in names.items():
                 proof = batch.alias_sources.get(code)
                 if isinstance(proof, SynonymSource):
+                    if proof.salt_term and normalize(proof.salt_term) not in {
+                        normalize(raw) for raw in self.ingredients[name].names.values()
+                    }:
+                        raise ValueError("Unverified salt form")
                     if not proof.supports(name, spelling):
                         raise ValueError("Unrelated synonym")
-                elif batch.version == "tw-profile/7":
+                elif batch.version in {"tw-profile/7", "tw-profile/10"}:
                     raise ValueError("Missing synonym proof")
             result.ingredients[name].names.update(names)
             codes.update(names)

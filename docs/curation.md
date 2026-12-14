@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第九版](architecture/audits/tw-profile-gaps-r4-v9.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第十版](architecture/audits/tw-profile-gaps-r4-v10.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,10 +56,10 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v9.json .cache/v9-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v8.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v10.json .cache/v10-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v9.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
-輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/9`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
+輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/10`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
 
 `bound_unreviewed` 只表示報告與載入版本及待辦一致。要查出原始列是否抄錯，仍需用相同來源重新建表。當來源內容變動、臨床意義不明或資料權利不清時，保留候選並停止升級。
 
@@ -99,6 +99,18 @@ uv run --locked pharmacy-query A000015421 --source tw-nhi --context-json '{"nhi_
 
 ## 完整度如何驗收
 
+### 第七期同鹽名稱與多規格
+
+[第十版](architecture/audits/tw-profile-gaps-r4-v10.json)以 PubChem CID 5281070 的同鹽兩個名稱核對 d 型，未納入消旋物。另採 openFDA 對 brompheniramine、meclizine、ascorbic acid 的標示。後兩項未指派確定標的。固定 1,402 張補 5 張至 944 張，另 4 張仍含混。剩 312 張不完整及 146 張含混。美國標示另支持 ceftriaxone、piperacillin 與 tazobactam 的成分機制。後兩項分別追到同一標示 12.4，不推定個別產品、菌種或病人適用。[57 例](architecture/audits/tw-profile-cases-r9-v10.json)含兩例重複規格停止。
+
+[r9](architecture/audits/tw-20261214-r9.json)使用 r8 原有十檔與 85 列候選。[105 份仿單](architecture/audits/tw-20261214-labels-r9.json)另增 42 列，49 件段落未對應、5 件藥證欄位無法確認或不符、9 件待比版本。共 127 列涉及 115 張，獨立覆核仍為零。依觀測表將同版本原件存為藥證號，保留取得時間。更版須另建批次。
+
+```bash
+uv run --locked python scripts/tw_refresh.py extract .cache/p6/selected .cache/p7/pages .cache/p6/extract/candidates.jsonl .cache/p7/extract
+uv run --locked python -m pharmacy_mcp.presentation.tw_snapshot build .cache/p6/selected .cache/tw/r9.db --facts .cache/p7/extract/candidates.jsonl
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r9.db .cache/replay10.json
+```
+
 ### 第六期完整來源與抗生素
 
 [r8](architecture/audits/tw-20261214-r8.json)的[十份來源](architecture/audits/tw-20261214-selection-r8.json)都通過匯入。TFDA 36、37 下載時以 HTTP/1.1 並預留大型檔案的傳輸時間，分別取回 10,099,624 與 3,836,849 位元組，ZIP 目錄和 CRC 均完整。36 指紋與前版相同，37 的變動涉及 712 張藥證。圖譜的 4,850 筆增減列只在製程不同，按雙分號分割、去除各段首尾空白並保留重複次數排序後差異消失。此為比對提示。原始列與順序保留，不能據此斷定更名、移轉或製程實質相同。兩檔最高異動日期各為 2026-12-07 和 2026-12-11。12 月 14 日為取檔日。
@@ -122,12 +134,12 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r8.db .cache/cases
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第八版、第九版。第二步固定第九版，用新版原始 TFDA 43 逐列重播 r8。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r8-v9.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第九版、第十版。第二步固定第十版，用新版原始 TFDA 43 逐列重播 r9。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r9-v10.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
-  .cache/tw/r4.db .cache/tw/r8.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v9.json \
+  .cache/tw/r4.db .cache/tw/r9.db .cache/p6/selected/tfda-43.csv \
+  docs/architecture/audits/tw-profile-gaps-r4-v10.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete
