@@ -12,6 +12,7 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validato
 from pharmacy_mcp.domain.models.tw_formulation import (
     FormulaSource,
     FormulationBatch,
+    HtmlBatch,
     PageBatch,
     VariantFormula,
 )
@@ -389,12 +390,13 @@ class Profiles(Strict):
         "tw-profile/20",
         "tw-profile/21",
         "tw-profile/22",
+        "tw-profile/23",
     ]
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
     formulas: FormulationBatch | None = None
     variants: FormulationBatch | None = None
-    combinations: tuple[PageBatch | FormulationBatch, ...] = ()
+    combinations: tuple[PageBatch | HtmlBatch | FormulationBatch, ...] = ()
     observed: str
     mapping_source: Record
     ingredients: dict[str, Ingredient]
@@ -617,6 +619,7 @@ class Profiles(Strict):
                 ("tw-profile/17", "tw-profile/18"),
                 ("tw-profile/19", "tw-profile/20"),
                 ("tw-profile/21", "tw-profile/22"),
+                ("tw-profile/22", "tw-profile/23"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
             or bool(self.variants)
@@ -628,6 +631,7 @@ class Profiles(Strict):
                     "tw-profile/18",
                     "tw-profile/20",
                     "tw-profile/22",
+                    "tw-profile/23",
                 }
             )
             or len(self.combinations)
@@ -636,6 +640,7 @@ class Profiles(Strict):
                 "tw-profile/18": 2,
                 "tw-profile/20": 3,
                 "tw-profile/22": 4,
+                "tw-profile/23": 5,
             }.get(batch.version, 0)
             or (
                 self.product_checks is not None
@@ -643,9 +648,22 @@ class Profiles(Strict):
             )
             or bool(self.salt_conflicts.keys() & batch.permits.keys())
             or (batch.version == "tw-profile/18") != isinstance(batch, PageBatch)
+            or (batch.version == "tw-profile/23") != isinstance(batch, HtmlBatch)
             or batch.base_sha256 != base_sha256
         ):
             raise ValueError("Mismatched formulation baseline")
+        if isinstance(batch, HtmlBatch) and (
+            self.salt_conflicts.keys() & batch.stops.keys()
+            or (
+                self.product_checks
+                and self.product_checks.permits.keys() & batch.stops.keys()
+            )
+            or any(
+                isinstance(b, PageBatch) and b.stops.keys() & batch.stops.keys()
+                for b in self.combinations
+            )
+        ):
+            raise ValueError("Overlapping product checks")
         code_index = {
             code: name for name, item in self.ingredients.items() for code in item.names
         }
@@ -658,11 +676,11 @@ class Profiles(Strict):
                 prior.exports != batch.exports
                 or prior.permits.keys() & batch.permits.keys()
                 or (
-                    isinstance(prior, PageBatch)
+                    isinstance(prior, (PageBatch, HtmlBatch))
                     and prior.stops.keys() & batch.permits.keys()
                 )
                 or (
-                    isinstance(batch, PageBatch)
+                    isinstance(batch, (PageBatch, HtmlBatch))
                     and prior.permits.keys() & batch.stops.keys()
                 )
                 for prior in self.formula_batches()
@@ -673,6 +691,7 @@ class Profiles(Strict):
                     update={"variants": batch, "version": batch.version}, deep=True
                 )
             if batch.version in {
+                "tw-profile/23",
                 "tw-profile/16",
                 "tw-profile/17",
                 "tw-profile/18",
@@ -868,7 +887,7 @@ class Profiles(Strict):
                 result["formulation_stop"] = conflict or reason
         if not formula and reason == "ambiguous":
             for prior in self.combinations:
-                if isinstance(prior, PageBatch) and (
+                if isinstance(prior, (PageBatch, HtmlBatch)) and (
                     stop := prior.stops.get(record["permit"])
                 ):
                     if record.get("formula_exports") not in prior.exports:

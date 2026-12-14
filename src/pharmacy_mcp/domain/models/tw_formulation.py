@@ -14,7 +14,15 @@ Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 Amount = Annotated[str, Field(pattern=r"^[0-9]{1,6}(?:\.[0-9]{1,6})?$")]
 Code = Annotated[str, Field(pattern=r"^[0-9]{10}$")]
 Basis = Literal[
-    "capsule", "tablet", "mL", "g", "pack_1g", "pack_1.2g", "pack_2.5g", "two_capsules"
+    "capsule",
+    "tablet",
+    "mL",
+    "g",
+    "pack_1g",
+    "pack_1.2g",
+    "pack_2.5g",
+    "two_capsules",
+    "pack",
 ]
 FORMS = {
     "two_capsules": {"膠囊劑"},
@@ -56,7 +64,7 @@ def rows_digest(rows: list[dict[str, str]]) -> str:
 class FormulaSource(BaseModel):
     model_config = ConfigDict(extra="forbid")
     url: str
-    section: Literal["1.1", "PDF p.1 成分", "PDF p.1", "PDF p.2 成分"]
+    section: Literal["1.1", "PDF p.1 成分", "PDF p.1", "PDF p.2 成分", "有效成分及含量"]
     jurisdiction: Literal["TW"]
     observed_at: AwareDatetime
     effective_on: None
@@ -65,7 +73,7 @@ class FormulaSource(BaseModel):
     form: str
 
     def valid_link(self, permit: str) -> bool:
-        if self.section == "1.1":
+        if self.section in ("1.1", "有效成分及含量"):
             return self.url == "https://mcp.fda.gov.tw/exportpdf/" + permit
         return bool(
             re.fullmatch(
@@ -130,15 +138,15 @@ class PageStop(FormulaSource):
 
 
 class Formula(FormulaSource):
-    section: Literal["1.1", "PDF p.1 成分", "PDF p.2 成分"]
+    section: Literal["1.1", "PDF p.1 成分", "PDF p.2 成分", "有效成分及含量"]
     basis: Basis
     mg_by_code: dict[Code, Amount] = Field(min_length=5, max_length=6)
 
     def compatible_form(self) -> bool:
         return (
-            self.basis not in {"pack_2.5g", "two_capsules"}
+            self.basis not in {"pack_2.5g", "two_capsules", "pack"}
             and self.form in FORMS[self.basis]
-            and self.section != "PDF p.2 成分"
+            and self.section in ("1.1", "PDF p.1 成分")
         )
 
     @model_validator(mode="after")
@@ -307,17 +315,22 @@ class ReconciledFormula(Formula):
     mg_by_code: dict[Code, Amount] = Field(min_length=6, max_length=11)
 
     def compatible_form(self) -> bool:
-        return self.form in FORMS[self.basis] and (
-            self.section,
-            self.basis,
-            self.method,
-            len(self.mg_by_code),
-        ) in {
-            ("1.1", "mL", "html_section", 6),
-            ("1.1", "capsule", "html_section", 11),
-            ("PDF p.1 成分", "mL", "agent_page_transcription", 9),
-            ("PDF p.2 成分", "two_capsules", "agent_page_transcription", 7),
-        }
+        return (
+            self.basis != "pack"
+            and self.form in FORMS[self.basis]
+            and (
+                self.section,
+                self.basis,
+                self.method,
+                len(self.mg_by_code),
+            )
+            in {
+                ("1.1", "mL", "html_section", 6),
+                ("1.1", "capsule", "html_section", 11),
+                ("PDF p.1 成分", "mL", "agent_page_transcription", 9),
+                ("PDF p.2 成分", "two_capsules", "agent_page_transcription", 7),
+            }
+        )
 
     def check_rows(self, rows: list[dict[str, str]]) -> str | None:
         if self.section == "PDF p.1 成分":
@@ -367,6 +380,158 @@ class SaltFormula(Formula):
         return super().check_rows(rows)
 
 
+class HtmlFormula(Formula):
+    section: Literal["1.1", "有效成分及含量"]
+    method: Literal["html_active_section", "html_table"]
+    review: Literal["unreviewed"]
+    observation_sha256: Digest
+
+    def compatible_form(self) -> bool:
+        if self.basis == "pack":
+            return (
+                self.section == "有效成分及含量"
+                and self.form == "內服顆粒劑"
+                and self.method == "html_active_section"
+                and len(self.mg_by_code) == 6
+            )
+        return (
+            self.section == "1.1"
+            and super().compatible_form()
+            and (self.basis, self.method, len(self.mg_by_code))
+            in {("mL", "html_active_section", 6), ("capsule", "html_table", 6)}
+        )
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if self.basis == "pack":
+            if {r["處方標示"] for r in rows} != {"Each Package contains:"}:
+                return "basis"
+            return self.check_amounts(rows)
+        return super().check_rows(rows)
+
+
+class HtmlVariants(VariantFormula):
+    method: Literal["html_active_section", "html_table"]
+    review: Literal["unreviewed"]
+    observation_sha256: Digest
+
+    def compatible_form(self) -> bool:
+        return (
+            self.form,
+            self.basis,
+            self.method,
+            len(self.mg_by_code),
+            len(self.marks),
+        ) in {
+            ("膠囊劑", "capsule", "html_active_section", 6, 2),
+            ("內服液劑", "mL", "html_active_section", 4, 2),
+            ("內服液劑", "mL", "html_active_section", 6, 2),
+            ("液劑", "mL", "html_active_section", 4, 3),
+            ("錠劑", "tablet", "html_table", 4, 6),
+        }
+
+
+class DayNight(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    basis: Literal["pack_5g", "tablet"]
+    day_mg: dict[Code, Amount]
+    night_mg: dict[Code, Amount]
+    scope: Literal["label_columns_only"]
+
+    def matches(self, rows: list[dict[str, str]]) -> bool:
+        # Tablet registration marks do not assign time of day. Compare the
+        # two whole sets independently of ordering, never by summing rows.
+        groups: dict[str, dict[str, Decimal]] = {}
+        for row in rows:
+            group = groups.setdefault(row["處方標示"], {})
+            code = row["成分代碼"]
+            if (
+                row["含量單位"] != "MG"
+                or row["含量描述"]
+                or code in group
+                or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", row["含量"])
+            ):
+                return False
+            group[code] = Decimal(row["含量"])
+        day, night = (
+            {c: Decimal(m) for c, m in column.items()}
+            for column in (self.day_mg, self.night_mg)
+        )
+        if (
+            not day
+            or not day.keys() < night.keys()
+            or any(n <= 0 for n in [*day.values(), *night.values()])
+        ):
+            return False
+        if self.basis == "pack_5g":
+            return groups == {
+                "Each bag contains:(日間型)": day,
+                "Each bag contains:(夜間型)": night,
+            }
+        return (
+            set(groups) == {"Each F.C. tablet contains：", "Each tablet contains"}
+            and day in groups.values()
+            and night in groups.values()
+        )
+
+
+class PriorOrder(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    export: Digest
+    digest: Digest
+
+
+class HtmlStop(FormulaSource):
+    prior_order: PriorOrder | None = None
+
+    def conflict(self, record: dict[str, Any]) -> str | None:
+        if (
+            self.prior_order
+            and (record.get("formula_exports") or {}).get("43")
+            == self.prior_order.export
+        ):
+            other = self.model_copy(
+                update={"prior_order": None, "rows_sha256": self.prior_order.digest}
+            )
+            return other.conflict(record)
+        return super().conflict(record)
+
+    section: Literal["1.1", "有效成分及含量"]
+    review: Literal["unreviewed"]
+    observation_sha256: Digest
+    reason: Literal[
+        "missing_unit",
+        "spelling",
+        "missing_basis",
+        "repeated_rows",
+        "hydration",
+        "preparation",
+        "amount_conflict",
+        "equivalent_mass",
+        "image",
+        "stereochemistry",
+        "numbered_groups",
+        "day_night",
+    ]
+    next_step: str = Field(min_length=1)
+    separate: DayNight | None = None
+
+    @model_validator(mode="after")
+    def check_columns(self) -> HtmlStop:
+        if (self.reason == "day_night") != (self.separate is not None):
+            raise ValueError("Missing or unexpected day/night evidence")
+        if self.separate and (self.separate.basis, self.form, self.section) not in {
+            ("pack_5g", "溶液用粉劑", "有效成分及含量"),
+            ("tablet", "膜衣錠", "1.1"),
+        }:
+            raise ValueError("Incompatible day/night basis")
+        return self
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if not rows or (self.separate and not self.separate.matches(rows)):
+            return "changed_row"
+        return None
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[
@@ -378,12 +543,15 @@ class FormulationBatch(BaseModel):
         "tw-profile/18",
         "tw-profile/20",
         "tw-profile/22",
+        "tw-profile/23",
     ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
     permits: dict[
         str,
-        SaltFormula
+        HtmlFormula
+        | HtmlVariants
+        | SaltFormula
         | ReconciledFormula
         | PageFormula
         | CapsuleVariants
@@ -396,6 +564,8 @@ class FormulationBatch(BaseModel):
     def check_sources(self) -> FormulationBatch:
         if self.version == "tw-profile/18" and not isinstance(self, PageBatch):
             raise ValueError("Missing page stops")
+        if self.version == "tw-profile/23" and not isinstance(self, HtmlBatch):
+            raise ValueError("Missing HTML stops")
         allowed = {
             "tw-profile/11": (Formula,),
             "tw-profile/13": (Formula,),
@@ -405,6 +575,7 @@ class FormulationBatch(BaseModel):
             "tw-profile/18": (PageFormula,),
             "tw-profile/20": (ReconciledFormula,),
             "tw-profile/22": (SaltFormula,),
+            "tw-profile/23": (HtmlFormula, HtmlVariants),
         }
         if any(type(f) not in allowed[self.version] for f in self.permits.values()):
             raise ValueError("Unexpected formulation evidence type")
@@ -428,4 +599,18 @@ class PageBatch(FormulationBatch):
             for p, stop in self.stops.items()
         ):
             raise ValueError("Invalid or overlapping page stops")
+        return self
+
+
+class HtmlBatch(FormulationBatch):
+    version: Literal["tw-profile/23"]
+    stops: dict[str, HtmlStop] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def separate_outcomes(self) -> HtmlBatch:
+        if self.permits.keys() & self.stops.keys() or any(
+            not re.fullmatch(r"衛[部署]藥製字第[0-9]{6}號", p) or not stop.valid_link(p)
+            for p, stop in self.stops.items()
+        ):
+            raise ValueError("Invalid or overlapping HTML stops")
         return self

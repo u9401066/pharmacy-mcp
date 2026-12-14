@@ -8,6 +8,9 @@ from pathlib import Path
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.tw_formulation import (
+    HtmlBatch,
+    HtmlFormula,
+    HtmlVariants,
     PageBatch,
     PageFormula,
     ReconciledFormula,
@@ -110,7 +113,7 @@ async def replay():
     stops = {
         p: v
         for b in book.combinations
-        if isinstance(b, PageBatch)
+        if isinstance(b, (PageBatch, HtmlBatch))
         for p, v in b.stops.items()
     }
     additional.extend((p, "ambiguous", None, None) for p in stops)
@@ -275,6 +278,11 @@ async def replay():
                 {
                     "formulation_stop": stops[permit].reason,
                     "page_sha256": stops[permit].document_sha256,
+                    **(
+                        {"separate": product["page_stop"]["separate"]}
+                        if product["page_stop"].get("separate")
+                        else {}
+                    ),
                 }
                 if permit in stops
                 else {}
@@ -282,7 +290,14 @@ async def replay():
             **(
                 {"formula_method": doc.method, "review": doc.review}
                 if isinstance(
-                    formulas.get(permit), (PageFormula, ReconciledFormula, SaltFormula)
+                    formulas.get(permit),
+                    (
+                        PageFormula,
+                        ReconciledFormula,
+                        SaltFormula,
+                        HtmlFormula,
+                        HtmlVariants,
+                    ),
                 )
                 else {}
             ),

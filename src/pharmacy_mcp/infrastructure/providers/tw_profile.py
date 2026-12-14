@@ -15,7 +15,11 @@ from pharmacy_mcp.domain.models.response import (
     ResponseStatus,
     SourceReference,
 )
-from pharmacy_mcp.domain.models.tw_formulation import FormulationBatch, PageBatch
+from pharmacy_mcp.domain.models.tw_formulation import (
+    FormulationBatch,
+    HtmlBatch,
+    PageBatch,
+)
 from pharmacy_mcp.domain.models.tw_profile import (
     MechanismBatch,
     ProfileFilters,
@@ -55,6 +59,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214g-formulas",
         "20261214l",
         "20261214h-formulas",
+        "20261214i-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -62,7 +67,11 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         date = key.removesuffix("-formulas")
         if date != key:
             raw = data.joinpath(f"tw_profile_formulations_{date}.json").read_bytes()
-            model = PageBatch if key == "20261214f-formulas" else FormulationBatch
+            models: dict[str, type[FormulationBatch]] = {
+                "20261214f-formulas": PageBatch,
+                "20261214i-formulas": HtmlBatch,
+            }
+            model = models.get(key, FormulationBatch)
             book = book.with_formulas(
                 model.model_validate_json(raw), digest.hexdigest()
             )
@@ -166,6 +175,13 @@ class TaiwanProfileProvider:
                 )
                 warnings.append(p["permit"] + " 暫停映射。" + stop["next_step"])
             if formula := p.get("formulation"):
+                if (
+                    formula.get("method") in ("html_active_section", "html_table")
+                    and formula.get("review") == "unreviewed"
+                ):
+                    warnings.append(
+                        "仿單有效成分欄尚未獨立覆核。只保留標示基準，不推定劑量或替代性。"
+                    )
                 if formula.get("method") == "agent_page_transcription":
                     warnings.append(
                         "仿單影像由 Agent 逐欄轉錄，尚未獨立覆核。僅支持列示成分，請核對原頁。"

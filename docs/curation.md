@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第二十二版](architecture/audits/tw-profile-gaps-r4-v22.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第二十三版](architecture/audits/tw-profile-gaps-r4-v23.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v22.json .cache/v22-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v21.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v23.json .cache/v23-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v22.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -212,7 +212,7 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r8.db .cache/cases
 
 ### 同一藥證的多組處方
 
-第三版起的逐次查詢重播報告及已被後續版本取代的第六、八、九、十一、十四至十六版缺口報告、r8 至 r10 仿單收錄報告、第十一與十三版配方觀測表及第九版重複列報告保留在 Git 和文件站，從 sdist 排除。程式、隨包知識與測試所需的基線仍收錄，套件大小門檻不變。
+第三版起的逐次查詢重播報告及已被後續版本取代的第六、八、九至十六版缺口報告、r8 至 r10 仿單收錄報告、第十一與十三版配方觀測表及第九版重複列報告保留在 Git 和文件站，從 sdist 排除。程式、隨包知識與測試所需的基線仍收錄，套件大小門檻不變。
 
 [重抓紀錄](architecture/audits/tw-20261214-recheck-r11.json)顯示 TFDA 十份檔案及健保 225,124 列均與 r11、r2 的輸入一致。沿用本機庫，抓取時間不代表資料生效日。[第十四版](architecture/audits/tw-profile-gaps-r4-v14.json)隨包增加 14 張逐證配方，1,019 → 1,033/1,402（73.68%），無退步。219 張缺成分，150 張含混。這是成分映射，734 張已映射藥證仍有標的未定。
 
@@ -364,16 +364,33 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/case
 cmp .cache/cases22.json docs/architecture/audits/tw-profile-cases-r11-v22.json
 ```
 
+### 網頁仿單的處方分組與日夜欄
+
+[第二十三版](architecture/audits/tw-profile-gaps-r4-v23.json)由 1,105 增至 1,113/1,402（79.39%），零退步。剩 158 張缺碼、131 張含混。已映射但有未知或多重標的的產品由 806 增至 814。上游 TFDA r11、健保 r2 和交互作用證據未變。
+
+前版含混藥證中，55 張只有一份 TFDA HTML 連結。保留已有重播的 14 張，另核對其餘 [41 張的觀測紀錄](architecture/audits/tw-html-r11-v23.json)。032044、040348、061472 分別核對每毫升、每粒及每包的基準，未將每包當成每克。033902、036441、038478、046753、057156 所有組別都與仿單配方一致，保留各列來源。查 `{"query":"衛署藥製字第038478號","sources":["tw-profile"]}` 可讀到六個口味組的 24 列，只列四種共通有效成分。不得推定賦形劑或臨床替代性。
+
+其餘 33 張均保留停止原因與下一步。查 `{"query":"衛署藥製字第047807號","sources":["tw-profile"]}` 會在 `page_stop.separate` 分開列出日夜兩種每包 5 g 的標示成分。055055 的日夜欄來自仿單，登記列沒有標明時段，只核對兩套配方，不指定錠型和時段的關係。兩張的 `formulation_stop` 均為 `day_night`，不合計、不提供整張藥證的機制或交互作用推論。048659 有兩列登記單位空白。050211 先核對兩版本每一列與重複次數，再按匯出版本驗證不同列序的指紋，仍缺分組計量基準。
+
+按觀測紀錄以 `prior-<完整證號>.html`、`first-<完整證號>.html`、`latest-<完整證號>.html` 保存三次原件。017127 一次未回傳仿單的回應另記失敗指紋，不執行腳本，重試取得的仿單用於核對。比對有效成分欄與適應症欄，032026 只記錄有影像，未辨識圖內資料。新觀測與歷史指紋不同時須另立版本。所有結構化紀錄未經獨立覆核。[321 項重播](architecture/audits/tw-profile-cases-r11-v23.json)保留前版 280 項結果。
+
+```bash
+uv run --locked python scripts/tw_formulation_html.py .cache/tw/r4.db .cache/tw/r11.db .cache/html23 .cache/formulas23.json
+cmp .cache/formulas23.json src/pharmacy_mcp/data/tw_profile_formulations_20261214i.json
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases23.json
+cmp .cache/cases23.json docs/architecture/audits/tw-profile-cases-r11-v23.json
+```
+
 ### 固定分母驗收
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第二十一版、第二十二版。第二步固定第二十二版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v22.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第二十二版、第二十三版。第二步固定第二十三版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v23.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v22.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v23.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

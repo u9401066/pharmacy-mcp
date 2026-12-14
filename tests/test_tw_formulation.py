@@ -578,3 +578,116 @@ def test_salt_products_require_whole_section_and_exact_basis(monkeypatch):
     batch.permits["衛署藥製字第039645號"] = item
     with pytest.raises(ValueError, match="baseline"):
         old.with_formulas(batch, digest)
+
+
+def test_html_day_night_stops_keep_separate_label_columns():
+    from pharmacy_mcp.domain.models.tw_formulation import (
+        HtmlBatch,
+        HtmlStop,
+        rows_digest,
+    )
+
+    prior, digest = load_profiles("20261214h-formulas")
+    book, _ = load_profiles("20261214i-formulas")
+    batch = book.combinations[-1]
+    assert isinstance(batch, HtmlBatch) and (len(batch.permits), len(batch.stops)) == (
+        8,
+        33,
+    )
+    assert prior.with_formulas(batch, digest) == book
+    p = "衛署藥製字第047807號"
+    stop = batch.stops[p]
+    assert stop.separate.day_mg == {"2808000100": "500", "1212002610": "60"}
+    assert stop.separate.night_mg == {
+        "2808000100": "500",
+        "1212002610": "30",
+        "0400001610": "25",
+    }
+    assert batch.stops["衛署藥製字第048659號"].reason == "missing_unit"
+    with pytest.raises(ValueError):
+        HtmlStop.model_validate({**stop.model_dump(), "separate": None})
+    rows = [
+        {
+            "處方標示": f"Each bag contains:({tag}間型)",
+            "成分代碼": code,
+            "含量": amount,
+            "含量單位": "MG",
+            "含量描述": "",
+        }
+        for tag, group in [("日", stop.separate.day_mg), ("夜", stop.separate.night_mg)]
+        for code, amount in group.items()
+    ]
+    assert not stop.check_rows(rows)
+    assert stop.check_rows([*rows, rows[0]]) == "changed_row"
+    rows[1]["含量"] = "30"
+    assert stop.check_rows(rows) == "changed_row"
+    rows[1]["含量"] = "60"
+    edges = [
+        {"source": 37, "attributes": {"劑型": stop.form}},
+        {"source": 39, "attributes": {"insert_urls": [stop.url]}},
+    ]
+    names = {c: s for i in book.ingredients.values() for c, s in i.names.items()}
+    for i, row in enumerate(rows):
+        row["成分名稱"] = names[row["成分代碼"]]
+        edges.append({"source": 43, "row": i, "attributes": row})
+    clone = book.model_copy(deep=True)
+    clone.combinations[-1].stops[p].rows_sha256 = rows_digest(rows)
+    record = {
+        "permit": p,
+        "edges": edges,
+        "facts": [],
+        "facts_truncated": False,
+        "edges_truncated": False,
+        "formula_exports": batch.exports[-1],
+    }
+    result = clone.resolve(record)
+    assert (
+        result["mapping"] == "ambiguous" and result["formulation_stop"] == "day_night"
+    )
+    assert not result["mechanisms"] and not result["interaction_queries"]
+    assert result["page_stop"]["separate"]["scope"] == "label_columns_only"
+    for delta in (
+        {"formula_exports": {}},
+        {"facts_truncated": True},
+        {"edges_truncated": True},
+    ):
+        assert "page_stop" not in clone.resolve({**record, **delta})
+
+
+def test_html_columns_require_units_and_intact_order(monkeypatch):
+    import runpy
+    from pathlib import Path
+
+    scripts = Path(__file__).resolve().parents[1] / "scripts"
+    monkeypatch.syspath_prepend(str(scripts))
+    ops = runpy.run_path(str(scripts / "tw_formulation_html.py"))
+    table = "<table><tr><th>每一錠含有：</th><th>日錠</th><th>夜錠</th></tr><tr><td>Diphenhydramine HCl</td><td>-</td><td>25mg</td></tr></table>"
+    active = "有效成分及含量每一錠含有：日錠夜錠DiphenhydramineHCl-25mg"
+
+    def parse(html):
+        return ops["columns"]("055055", ">1.1</td>" + html + ">1.2</td>", active)
+
+    assert parse(table) == [["DiphenhydramineHCl", "-", "25mg"]]
+    for bad in (
+        table.replace("日錠", "夜錠"),
+        table.replace("<td>-</td>", ""),
+        table.replace("<th>", '<th colspan="2">'),
+        table + table,
+    ):
+        with pytest.raises(ValueError):
+            parse(bad)
+    with pytest.raises(ValueError, match="unit"):
+        ops["day_night"]("055055", active, [["DiphenhydramineHCl", "-", "25"]])
+    with pytest.raises(ValueError):
+        ops["parse_line"]("Acetaminophen...15mgCaffeine...1.5")
+    book, _ = load_profiles("20261214i-formulas")
+    batch = book.combinations[-1]
+    assert (
+        batch.permits["衛部藥製字第061472號"].check_rows(
+            [{"處方標示": "Each Gram contains:"}]
+        )
+        == "basis"
+    )
+    formula = batch.permits["衛署藥製字第038478號"]
+    assert len(formula.marks) == 6
+    assert formula.check_rows([{"處方標示": formula.marks[0]}]) == "variant_set"
