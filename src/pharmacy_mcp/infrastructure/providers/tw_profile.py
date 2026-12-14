@@ -51,6 +51,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214d-formulas",
         "20261214e-formulas",
         "20261214f-formulas",
+        "20261214k",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -133,6 +134,20 @@ class TaiwanProfileProvider:
             if s["id"] in {34, 36, 37, 39, 43, 104, 105, 106}:
                 cite(f"TFDA export {s['id']}", s["url"], s["sha256"])
         for p in data["products"]:
+            if check := p.get("product_check"):
+                for key in ("latest", "indexed"):
+                    if key in check:
+                        cite(
+                            p["permit"] + " · " + check["section"],
+                            check["links"][0],
+                            check[key]["document_sha256"],
+                        )
+                if "stop" in check:
+                    warnings.append(p["permit"] + " 暫停映射。" + check["next_step"])
+                else:
+                    warnings.append(
+                        "每錠成分已與資料列比對，未獨立覆核。六錠欄如有列出僅供核對，不推論建議劑量。"
+                    )
             if stop := p.get("page_stop"):
                 cite(
                     p["permit"] + " · " + stop["section"],

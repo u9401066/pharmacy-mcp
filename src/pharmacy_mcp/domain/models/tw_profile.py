@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from copy import deepcopy
 from datetime import date
 from typing import Annotated, Any, Literal
 
@@ -14,6 +15,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     VariantFormula,
 )
 from pharmacy_mcp.domain.models.tw_graph import normalize
+from pharmacy_mcp.domain.models.tw_small_products import ProductChecks
 
 Record = dict[str, Any]
 
@@ -264,7 +266,9 @@ class MechanismBatch(Strict):
         "tw-profile/10",
         "tw-profile/12",
         "tw-profile/15",
+        "tw-profile/19",
     ]
+    product_checks: ProductChecks | None = None
     base_sha256: Digest
     tfda43_sha256: Digest
     entries: dict[str, MechanismEntry]
@@ -294,7 +298,9 @@ class Profiles(Strict):
         "tw-profile/16",
         "tw-profile/17",
         "tw-profile/18",
+        "tw-profile/19",
     ]
+    product_checks: ProductChecks | None = None
     formulas: FormulationBatch | None = None
     variants: FormulationBatch | None = None
     combinations: tuple[PageBatch | FormulationBatch, ...] = ()
@@ -326,18 +332,33 @@ class Profiles(Strict):
                 ("tw-profile/9", "tw-profile/10"),
                 ("tw-profile/11", "tw-profile/12"),
                 ("tw-profile/14", "tw-profile/15"),
+                ("tw-profile/18", "tw-profile/19"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
         ):
             raise ValueError("Mismatched profile or TFDA source")
+        if (batch.version == "tw-profile/19") != (batch.product_checks is not None):
+            raise ValueError("Missing or unexpected product evidence")
         result = self.model_copy(deep=True)
+        if batch.product_checks:
+            if (
+                not self.formulas
+                or self.formulas.exports != batch.product_checks.exports
+                or any(
+                    b.permits.keys() & batch.product_checks.permits.keys()
+                    for b in self.formula_batches()
+                )
+            ):
+                raise ValueError("Incompatible product evidence")
+            result.product_checks = batch.product_checks.model_copy(deep=True)
         codes = {code for item in result.ingredients.values() for code in item.names}
         aliases = {
             code for entries in batch.additional_names.values() for code in entries
         }
         if (
-            batch.version in {"tw-profile/6", "tw-profile/7", "tw-profile/10"}
+            batch.version
+            in {"tw-profile/6", "tw-profile/7", "tw-profile/10", "tw-profile/19"}
             and aliases != batch.alias_sources.keys()
         ) or not batch.alias_sources.keys() <= aliases:
             raise ValueError("Missing or unrelated alias evidence")
@@ -353,8 +374,12 @@ class Profiles(Strict):
                     "tw-profile/6",
                     "tw-profile/7",
                     "tw-profile/10",
+                    "tw-profile/19",
                 }
-                or name not in self.mechanism_sources
+                or (
+                    name not in self.mechanism_sources
+                    and not (batch.version == "tw-profile/19" and name in batch.entries)
+                )
                 or not names
                 or not all(names)
                 or not all(names.values())
@@ -364,18 +389,32 @@ class Profiles(Strict):
             for code, spelling in names.items():
                 proof = batch.alias_sources.get(code)
                 if isinstance(proof, SynonymSource):
-                    if proof.salt_term and normalize(proof.salt_term) not in {
-                        normalize(raw) for raw in self.ingredients[name].names.values()
-                    }:
+                    if proof.salt_term and (
+                        name not in self.ingredients
+                        or normalize(proof.salt_term)
+                        not in {
+                            normalize(raw)
+                            for raw in self.ingredients[name].names.values()
+                        }
+                    ):
                         raise ValueError("Unverified salt form")
                     if not proof.supports(name, spelling):
                         raise ValueError("Unrelated synonym")
-                elif batch.version in {"tw-profile/7", "tw-profile/10"}:
+                elif batch.version in {
+                    "tw-profile/7",
+                    "tw-profile/10",
+                    "tw-profile/19",
+                }:
                     raise ValueError("Missing synonym proof")
-            result.ingredients[name].names.update(names)
+            if name in result.ingredients:
+                result.ingredients[name].names.update(names)
             codes.update(names)
         for name, entry in batch.entries.items():
-            item = entry.ingredient
+            item = entry.ingredient.model_copy(deep=True)
+            if name == "taurine" and not isinstance(
+                entry.source, BiochemicalRoleSource
+            ):
+                raise ValueError("Missing biochemical scope")
             if isinstance(entry.source, BiochemicalRoleSource):
                 if (
                     item.target is not None
@@ -435,6 +474,7 @@ class Profiles(Strict):
                     raise ValueError("Cannot compare unresolved target as settled")
                 result.contrasts[name] = entry.contrast
             codes.update(item.names)
+            item.names.update(batch.additional_names.get(name, {}))
             result.ingredients[name] = item
             result.mechanism_sources[name] = entry.source
         result.version = batch.version
@@ -577,6 +617,12 @@ class Profiles(Strict):
                 if record.get("formula_exports") in batch.exports
                 else "source_version"
             )
+        check = None
+        if self.product_checks and record["permit"] in self.product_checks.permits:
+            conflict = self.product_checks.conflict(record)
+            if not conflict:
+                check = deepcopy(self.product_checks.permits[record["permit"]])
+                conflict = check.get("stop")
         if record["edges_truncated"]:
             reason = "truncated"
         elif not components or not known:
@@ -627,6 +673,19 @@ class Profiles(Strict):
             "us_references": {},
             "interaction_queries": [],
         }
+        if check:
+            result["product_check"] = {
+                "review": "unreviewed",
+                "jurisdiction": "TW",
+                "effective_on": None,
+                **{
+                    k: v
+                    for k, v in check.items()
+                    if k not in {"rows_sha256", "missing_codes"}
+                },
+            }
+        if not formula and conflict:
+            result["formulation_stop"] = conflict
         if formula:
             if reason == "mapped":
                 result["formulation"] = formula.model_dump(mode="json")

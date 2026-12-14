@@ -132,6 +132,11 @@ async def replay():
             "衛署藥製字第033222號",
         ]
     )
+    checked = book.product_checks.permits if book.product_checks else {}
+    additional.extend(
+        (p, "incomplete" if "stop" in entry else "mapped", None, None)
+        for p, entry in checked.items()
+    )
     for permit, expected, other, drug in [*CASES, *additional]:
         if permit == "衛署藥製字第010588號":
             other = "衛署藥製字第005050號"
@@ -185,7 +190,37 @@ async def replay():
             "逐欄轉錄" in w for w in response.warnings
         ):
             raise ValueError(f"Missing unreviewed disclosure for {permit}")
+        if permit in checked:
+            item = checked[permit]
+            check = product.get("product_check", {})
+            if (
+                check.get("review") != "unreviewed"
+                or any(
+                    not any(
+                        s.version == item[key]["document_sha256"]
+                        for s in response.sources
+                    )
+                    for key in ("latest", "indexed")
+                    if key in item
+                )
+                or (
+                    item.get("stop")
+                    and (
+                        product["mechanisms"]
+                        or product["interaction_queries"]
+                        or product.get("formulation_stop") != item["stop"]
+                    )
+                )
+                or (
+                    not item.get("stop")
+                    and len(product["mechanisms"]) != len(item["per_tablet_mg"])
+                )
+            ):
+                raise ValueError(f"Missing product check for {permit}")
         summary[permit] = {
+            **(
+                {"product_check": product["product_check"]} if permit in checked else {}
+            ),
             **(
                 {
                     "formulation_stop": stops[permit].reason,

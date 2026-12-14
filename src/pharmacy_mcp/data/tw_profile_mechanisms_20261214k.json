@@ -1,0 +1,737 @@
+{
+  "version": "tw-profile/19",
+  "base_sha256": "298138b3c2523da980563f0362d9c7d4597a43bb0bf34d81afca4afc869c8065",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {
+    "scopolamine": {
+      "ingredient": {
+        "names": {
+          "1208004620": "SCOPOLAMINE HBR"
+        },
+        "target": null,
+        "action": "具抗膽鹼作用，抑制周邊副交感神經末梢功能，亦有中樞抑制作用。",
+        "active_entity": "scopolamine",
+        "label": "scopolamine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "865fa4b3-fac1-4ba5-a217-75bba4105ea4",
+        "title": "Scopace",
+        "version": "1",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:865fa4b3-fac1-4ba5-a217-75bba4105ea4",
+        "effective_on": "2012-03-20",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "934ab1540bed734a7e7c6163ea5b76feaab76cb837e787f7b3cdd7a8373f6159",
+        "fields_sha256": {
+          "description": "50869c708e2de1c54325b39d9fb667999da6fcc42e3fcaf001be4a5748a5d345",
+          "clinical_pharmacology": "89773809c0b613d05b58b7ab377bac8b236c4b7442ec6ca8fedd1e5cce672fae",
+          "spl_product_data_elements": "551d67e200587e195f37e38032655bef2e67f3849bbb2ddd40180c5120e5728a"
+        },
+        "observed_at": "2026-12-14T04:30:19.154283+00:00",
+        "limitation": "美國 Scopace 氫溴酸鹽單方舊標示。未據此指定受體亞型，不推論台灣複方療效或美國現行供應。"
+      }
+    },
+    "phenobarbital": {
+      "ingredient": {
+        "names": {
+          "2824401200": "PHENOBARBITAL"
+        },
+        "target": null,
+        "action": "長效巴比妥類，具有中樞抑制與抗痙攣作用。",
+        "active_entity": "phenobarbital",
+        "label": "phenobarbital",
+        "prodrug": null
+      },
+      "source": {
+        "id": "23ac6bc9-5091-567e-e063-6394a90af9bb",
+        "title": "Phenobarbital",
+        "version": "4",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:23ac6bc9-5091-567e-e063-6394a90af9bb",
+        "effective_on": "2024-10-04",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "617c7d08befaa3aa717094b71d33eb657b4e67c88f4750c0e532ba3bb1154ef6",
+        "fields_sha256": {
+          "description": "031313ebe9d79d030d46a2db47953315e74c5fdd6e3ceca4275b0422b54bbc70",
+          "clinical_pharmacology": "9a69f2f86b4f9c3fb99c329db7f1d9c7ca9153591f740413d9824528088b5483",
+          "spl_product_data_elements": "7e1afbae662983a0ab8158c42fbbfec62ce1e4bf964fbbbed20e9cb94f5a3d03"
+        },
+        "observed_at": "2026-12-14T04:30:19.259013+00:00",
+        "limitation": "採美國 phenobarbital 單方標示的類別作用及口服藥理，不推論偏頭痛複方的療效。"
+      }
+    },
+    "dyphylline": {
+      "ingredient": {
+        "names": {
+          "8600000800": "DYPHYLLINE"
+        },
+        "target": null,
+        "action": "黃嘌呤衍生物，具支氣管擴張作用。磷酸二酯酶抑制與 cAMP 增加是標示提出的可能機制。",
+        "active_entity": "dyphylline",
+        "label": "dyphylline",
+        "prodrug": null
+      },
+      "source": {
+        "id": "dbe7c29c-bdbc-422f-94e6-d23c415cf473",
+        "title": "Lufyllin",
+        "version": "4",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:dbe7c29c-bdbc-422f-94e6-d23c415cf473",
+        "effective_on": "2015-01-12",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "e9d858904c38256ccc86b91a84fa55bb761d48ce784626a9725c4c9d1bb341f1",
+        "fields_sha256": {
+          "description": "121ee27fd0f0849a2c8b867f08f3cb8734b0c4dab4849e0bd803a52189895b5e",
+          "clinical_pharmacology": "c98db68842085f0a34e3b07dfe614a44a4052a28d6598bbbf0ce3a5a9530d151",
+          "spl_product_data_elements": "a548d97c7897a8ec3c84f4ddc5bc2cb4df2e1db27827aca5e3ff83d9b6af821a"
+        },
+        "observed_at": "2026-12-14T04:30:20.075741+00:00",
+        "limitation": "美國口服單方舊標示。保留機制假說，不指定酵素亞型，不與 theophylline 等同。"
+      }
+    },
+    "quinine": {
+      "ingredient": {
+        "names": {
+          "0820000630": "QUININE SULFATE"
+        },
+        "target": null,
+        "action": "具抗瘧作用，確切機制尚未完全釐清。",
+        "active_entity": "quinine",
+        "label": "quinine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "8cd4d427-50ac-4f9c-a029-e7c2d063679a",
+        "title": "Quinine sulfate",
+        "version": "14",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:8cd4d427-50ac-4f9c-a029-e7c2d063679a",
+        "effective_on": "2025-10-31",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "5b5ec3fce95c4be3b3fbfb0b392403c747d47ed24e41ce9b9251825c55050073",
+        "fields_sha256": {
+          "description": "49c694f607db0700ca8b30c888072d1b359165a9bedcf3aff8eeccb11827add0",
+          "clinical_pharmacology": "2e960fcbc2a0338b420fb3cea2156f28db8c431496dda675bffcdb47571b0638",
+          "spl_product_data_elements": "7142033e5ca63107f77eb89bb2f2070d160dbba60dc716c73eba788a91ba250b"
+        },
+        "observed_at": "2026-12-14T04:30:19.030703+00:00",
+        "limitation": "美國硫酸奎寧二水合物的標示。未確認台灣原料水合型，不推算等重、適應症或複方效果。"
+      }
+    },
+    "ammonium chloride": {
+      "ingredient": {
+        "names": {
+          "4004000200": "AMMONIUM CHLORIDE"
+        },
+        "target": null,
+        "action": "酸鹼平衡涉及腎臟利用銨離子排出固定陰離子，以及肝臟將氨轉為尿素。",
+        "active_entity": "ammonium chloride",
+        "label": "ammonium chloride",
+        "prodrug": null
+      },
+      "source": {
+        "id": "5236401b-702f-45ae-98fb-ecd23a8c1393",
+        "title": "Ammonium Chloride Injection",
+        "version": "18",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:5236401b-702f-45ae-98fb-ecd23a8c1393",
+        "effective_on": "2026-05-13",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "11de62a2944d74501e0215b81805041071877d49c0035b998d7c3a552f307f42",
+        "fields_sha256": {
+          "description": "18632556d6cbe55894a3fd1a38ee012081a7adefa8b32aa26768fe8712f41cc3",
+          "clinical_pharmacology": "b72a354bb8c3d0898f5c4168304a755088365933ab3ca06cbb8e3d0ca646d6af",
+          "spl_product_data_elements": "65ad6a9f560ec333a4b307309aa1298570992804c025fe4351f053729d9b6924"
+        },
+        "observed_at": "2026-12-14T04:31:42.483372+00:00",
+        "limitation": "美國氯化銨注射液的生理作用。不能用於推定口服複方的祛痰機制、效果或劑量。"
+      }
+    },
+    "methyltestosterone": {
+      "ingredient": {
+        "names": {
+          "6808001300": "METHYLTESTOSTERONE"
+        },
+        "target": null,
+        "action": "屬雄性素類，該類藥物可造成氮與電解質滯留。",
+        "active_entity": "methyltestosterone",
+        "label": "methyltestosterone",
+        "prodrug": null
+      },
+      "source": {
+        "id": "1e0ca8d6-04ec-478a-b4b1-f7e86083526e",
+        "title": "Testred C-III",
+        "version": "8",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:1e0ca8d6-04ec-478a-b4b1-f7e86083526e",
+        "effective_on": "2016-09-06",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "1504f82521339ac963c35dc4956f3b16ffc527960ac8fabd092c8972e1f56f2c",
+        "fields_sha256": {
+          "description": "a2e80666f7bcad131eecd5d6628915cdc6a02fd29767d891e136c6b5cf2123ef",
+          "clinical_pharmacology": "f615b6140cdc1509727f03562ad5b32290bc5627d224bffec9aedecce8fedf78",
+          "spl_product_data_elements": "ea52ad5e4a8f618a9bd8275dcc10dbf8ad024b58aea0e6355e863a2dad307949"
+        },
+        "observed_at": "2026-12-14T04:30:19.938753+00:00",
+        "limitation": "採美國 Testred 單方中的雄性素類別藥理。未由內生性雄性素描述推定特定受體或台灣複方效果。"
+      }
+    },
+    "taurine": {
+      "ingredient": {
+        "names": {
+          "9200000900": "TAURINE (EQ TO 2-AMINOETHANE SULFONIC ACID)"
+        },
+        "target": null,
+        "action": "Taurine 可參與肝臟中 ursodiol 的結合反應，結合物可隨膽汁排出。",
+        "active_entity": "taurine",
+        "label": "taurine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "48bfa576-f7b2-85ff-e063-6394a90a0504",
+        "title": "Ursodiol capsules",
+        "version": "2",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:48bfa576-f7b2-85ff-e063-6394a90a0504",
+        "effective_on": "2026-01-19",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "32f6f0c2a3866f3b82c370f29fde01524cc9d984378ced5ff3ec8760e1f9c138",
+        "fields_sha256": {
+          "description": "7875223e4a7879f2ee39a5fedaa063b1c4deb078fab7bb4bd8e1e7caf0eef5c5",
+          "clinical_pharmacology": "7d0613973a28177e73a6c0663b6a63d1d92e65779d96f35d7645d29407239ed4",
+          "spl_product_data_elements": "decb1ff4a53cddeaedbc54dca1f9ef00bbcf70694d9d7a0d70253920e0245542"
+        },
+        "observed_at": "2026-12-14T04:31:42.480324+00:00",
+        "limitation": "美國 ursodiol 標示僅支持生化反應角色。Taurine 並非此處所述製劑的有效成分，不能推定補充效果或兩藥有臨床交互作用。",
+        "source_type": "biochemical_role"
+      }
+    }
+  },
+  "additional_names": {
+    "caffeine": {
+      "Z102100285": "ANHYDROUS CAFFEINE"
+    },
+    "dyphylline": {
+      "8600100403": "DIHYDROXYPROPYL THEOPHYLLINE"
+    }
+  },
+  "alias_sources": {
+    "Z102100285": {
+      "id": "2519",
+      "canonical": "caffeine",
+      "term": "Anhydrous caffeine",
+      "title": "PubChem · Anhydrous caffeine",
+      "version": "sha256:0698905740fb266363566631f784b016110874d9fe1f311db21de9c5f536114d",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/caffeine/synonyms/JSON",
+      "observed_at": "2026-12-14T04:30:24.623255+00:00",
+      "limitation": "僅作同義詞與成分識別，不能推定產品用途、含量或可替代性。"
+    },
+    "8600100403": {
+      "id": "3182",
+      "canonical": "dyphylline",
+      "term": "Dihydroxypropyl theophylline",
+      "title": "PubChem · Dihydroxypropyl theophylline",
+      "version": "sha256:6812378a0b0fc181e5b7974350a47c3156ddbb52f09824aa8f6e9848548cfcd8",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/dyphylline/synonyms/JSON",
+      "observed_at": "2026-12-14T04:30:22.365736+00:00",
+      "limitation": "僅作同義詞與成分識別，不能推定產品用途、含量或可替代性。"
+    }
+  },
+  "product_checks": {
+    "exports": [
+      {
+        "37": "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654",
+        "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+        "43": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750"
+      },
+      {
+        "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+        "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+        "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3"
+      }
+    ],
+    "permits": {
+      "內衛成製字第000894號": {
+        "links": [],
+        "rows_sha256": [
+          "de784f071f8d4518b03f23970b9c113fe5de46884804447991dff1ff2b7c8969",
+          "de784f071f8d4518b03f23970b9c113fe5de46884804447991dff1ff2b7c8969"
+        ],
+        "form": "糖漿劑",
+        "missing_codes": [
+          "0820000630",
+          "4012004000"
+        ],
+        "stop": "no_link",
+        "next_step": "查艾羅補腦汁仿單及次磷酸鈉身分。僅有硫酸奎寧不能推論整體。"
+      },
+      "衛署藥製字第008465號": {
+        "links": [],
+        "rows_sha256": [
+          "502b3856c59a12fac8e7bb0e382f6cade31d357edcabcfb60008c68b43e35577",
+          "502b3856c59a12fac8e7bb0e382f6cade31d357edcabcfb60008c68b43e35577"
+        ],
+        "form": "糖漿劑",
+        "missing_codes": [
+          "4800003700"
+        ],
+        "stop": "no_link",
+        "next_step": "查有劑量欄的原始處方，不能將 cresolsulfonate 當作 guaiacolsulfonate。"
+      },
+      "衛署藥製字第012217號": {
+        "links": [
+          "https://mcp.fda.gov.tw/insert/pdfcasefile/i_839af28c-ee7f-43ce-8f95-74c7b4fa35be?c=2"
+        ],
+        "rows_sha256": [
+          "2725bfbf7c0ee3bc7d9b44aff58db21d067f692dba387c511e805a1975fb0e38",
+          "2725bfbf7c0ee3bc7d9b44aff58db21d067f692dba387c511e805a1975fb0e38"
+        ],
+        "form": "內服液劑",
+        "missing_codes": [
+          "1212001803"
+        ],
+        "section": "PDF",
+        "latest": {
+          "document_sha256": "e5a892028ffd0d17082edadb2539b55d1bdcb71f14ae038ba5b3da48426adb86",
+          "observed_at": "2026-12-14T04:30:21.610276+00:00"
+        },
+        "stop": "salt_unspecified",
+        "next_step": "43 的 DL-methylephedrine 未明示鹽型，仿單列 HCl。查有明確鹽型的登記列。"
+      },
+      "衛署藥製字第013931號": {
+        "links": [
+          "https://mcp.fda.gov.tw/insert/pdfcasefile/i_cae43a9f-c8b1-4737-bcc0-d46aaefebf79?c=2"
+        ],
+        "rows_sha256": [
+          "be3711bb8ac0e58be2437c4ef34def90754dfa403b1f0044faefde900f86755b",
+          "be3711bb8ac0e58be2437c4ef34def90754dfa403b1f0044faefde900f86755b"
+        ],
+        "form": "錠劑",
+        "missing_codes": [
+          "1208004620",
+          "2824401200"
+        ],
+        "section": "PDF",
+        "latest": {
+          "document_sha256": "b9dcba10fb17a86ead95e4fd227dee95f45f07dafe11b436f6675c29b8bdb99a",
+          "observed_at": "2026-12-14T04:30:20.992971+00:00"
+        },
+        "per_tablet_mg": {
+          "1216000910": "0.5",
+          "2820000400": "100",
+          "1208004620": "0.1",
+          "2824401200": "30"
+        }
+      },
+      "衛署藥製字第019401號": {
+        "links": [
+          "https://mcp.fda.gov.tw/insert/pdfcasefile/i_1db94b63-fbe8-4fd6-bba4-3343817a279e?c=2"
+        ],
+        "rows_sha256": [
+          "5efbe3baa44b7790f7849f0123737ec2610c69a0a44730a4d6f1f3df410965e5",
+          "5efbe3baa44b7790f7849f0123737ec2610c69a0a44730a4d6f1f3df410965e5"
+        ],
+        "form": "內服顆粒劑",
+        "missing_codes": [
+          "0400001650",
+          "8832000200"
+        ],
+        "section": "PDF",
+        "latest": {
+          "document_sha256": "b95703e62d2bc29c6c16cae99c17989e38d3124b85b7aa203161d3b28325d83c",
+          "observed_at": "2026-12-14T04:30:22.898251+00:00"
+        },
+        "stop": "tannate",
+        "next_step": "仿單列 diphenhydramine tannate 和 hesperidin。分別補足單寧酸鹽與成分作用來源。"
+      },
+      "衛署藥製字第019870號": {
+        "links": [
+          "https://mcp.fda.gov.tw/insert/pdfcasefile/i_592ffc7d-968a-4070-904f-d5fad53103fe?c=2"
+        ],
+        "rows_sha256": [
+          "e5407c64b3e67246d27e2611555f286c2e206d12b9abbd8f68fed140531d50a0",
+          "e5407c64b3e67246d27e2611555f286c2e206d12b9abbd8f68fed140531d50a0"
+        ],
+        "form": "散劑",
+        "missing_codes": [
+          "4040000412"
+        ],
+        "section": "PDF",
+        "latest": {
+          "document_sha256": "8bec22f5c5e4e3dc0cfb7abeb7de77cb63b488ed4b10b01dd6583f9056c23bf7",
+          "observed_at": "2026-12-14T04:30:23.791755+00:00"
+        },
+        "stop": "mechanism",
+        "next_step": "仿單列 Bucetin。另查其獨立作用來源，不能套用 acetaminophen 的機制。"
+      },
+      "衛署藥製字第020553號": {
+        "links": [
+          "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9535bdee-a901-4619-881e-f22ab4b7439d?c=2"
+        ],
+        "rows_sha256": [
+          "0bc3c8445aee15ae0c01e45ff3d715d63e566c1ffa3362b23713122767db0c8b",
+          "0bc3c8445aee15ae0c01e45ff3d715d63e566c1ffa3362b23713122767db0c8b"
+        ],
+        "form": "錠劑",
+        "missing_codes": [
+          "2808600200"
+        ],
+        "section": "PDF",
+        "latest": {
+          "document_sha256": "941a2722d460354dd3361b40d283de73c6f54faf52ea7d7a5d0a605dbbcc3bcc",
+          "observed_at": "2026-12-14T04:30:24.954599+00:00"
+        },
+        "stop": "truncated",
+        "next_step": "43 的鋁鹽名稱截斷，查完整原料與鋁鹽化學身分。"
+      },
+      "衛署藥製字第020567號": {
+        "links": [
+          "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f695845e-43f5-40f5-8c49-03bec3bb39b7?c=2"
+        ],
+        "rows_sha256": [
+          "c8c9d7658a1054331664865c1657c0d55e04d42a5c6931732984d9c65ddd01ec",
+          "c8c9d7658a1054331664865c1657c0d55e04d42a5c6931732984d9c65ddd01ec"
+        ],
+        "form": "散劑",
+        "missing_codes": [
+          "2820000470"
+        ],
+        "section": "PDF",
+        "latest": {
+          "document_sha256": "593c1fb9e1c6976e7b39a5ff578152b0e1645bf5d13becd79d9e926f21e9d118",
+          "observed_at": "2026-12-14T04:30:25.680294+00:00"
+        },
+        "stop": "hydration",
+        "next_step": "比對 CAFFEINE DEHYDRATE 和原件 dehydrated 的化學身分，勿自行改為無水型。"
+      },
+      "衛署藥製字第029243號": {
+        "links": [
+          "https://mcp.fda.gov.tw/insert/pdfcasefile/i_34f2b6a8-624a-4891-821d-8b2ec364dc3a?c=2"
+        ],
+        "rows_sha256": [
+          "55fa39310ee08a563abc3854277724c2fa1c440695491af204d5386749723674",
+          "55fa39310ee08a563abc3854277724c2fa1c440695491af204d5386749723674"
+        ],
+        "form": "散劑",
+        "missing_codes": [
+          "2808600320"
+        ],
+        "section": "PDF",
+        "latest": {
+          "document_sha256": "87b44d1881bada1b7170463cdd7f61ffbbb934715e369249f6f22cba2734b9c5",
+          "observed_at": "2026-12-14T04:30:26.458834+00:00"
+        },
+        "stop": "aluminum",
+        "next_step": "查 Aspirin Aluminum 鹽型和母體關係，不套用同重 aspirin。"
+      },
+      "衛署藥製字第031051號": {
+        "links": [
+          "https://mcp.fda.gov.tw/insert/pdfcasefile/i_fc9e7031-a9db-4ea7-ae78-731f27e6bd29?c=2"
+        ],
+        "rows_sha256": [
+          "d28cd30668deaeffd97825670bed5c2d601f6954fc9f41b48013321b633477bc",
+          "d28cd30668deaeffd97825670bed5c2d601f6954fc9f41b48013321b633477bc"
+        ],
+        "form": "內服顆粒劑",
+        "missing_codes": [
+          "0400001650",
+          "8832000200"
+        ],
+        "section": "PDF",
+        "latest": {
+          "document_sha256": "cc438961576b67519c6582569486d0a59d6c3169a143f7b5895c0565241d2198",
+          "observed_at": "2026-12-14T04:30:28.762802+00:00"
+        },
+        "stop": "tannate",
+        "next_step": "影像列 diphenhydramine tannate 和 hesperidin。分別查鹽型與作用來源。"
+      },
+      "衛署藥製字第033395號": {
+        "links": [
+          "https://mcp.fda.gov.tw/insert/pdfcasefile/i_76e4586c-2278-498f-950e-1e78ccc45733?c=2"
+        ],
+        "rows_sha256": [
+          "324f229ff0112f5c9bad2d3f32b957925266da99c4a7da147dd83bf0cddb94ba",
+          "324f229ff0112f5c9bad2d3f32b957925266da99c4a7da147dd83bf0cddb94ba"
+        ],
+        "form": "內服顆粒劑",
+        "missing_codes": [
+          "9200004600"
+        ],
+        "section": "PDF",
+        "latest": {
+          "document_sha256": "f8ad7057da1b23cfd0a2ac2f69dc5550c06f192b8ff583ee3747771e64d3f572",
+          "observed_at": "2026-12-14T04:30:28.359307+00:00"
+        },
+        "stop": "mechanism",
+        "next_step": "每包 2 g 列 Glycyrrhizic Acid。查純成分作用證據，不用甘草萃取物代替。"
+      },
+      "衛署藥製字第034517號": {
+        "links": [
+          "https://mcp.fda.gov.tw/insert/pdfcasefile/i_07bdb62b-dc28-4151-bdee-48693a79ebc8?c=2"
+        ],
+        "rows_sha256": [
+          "32f8d6eccd1bc3c3cb6504b0878c3ee2f73024eb8ff8a9256a7dcf08cd99beb6",
+          "32f8d6eccd1bc3c3cb6504b0878c3ee2f73024eb8ff8a9256a7dcf08cd99beb6"
+        ],
+        "form": "錠劑",
+        "missing_codes": [
+          "2808600200"
+        ],
+        "section": "PDF",
+        "latest": {
+          "document_sha256": "ee8e1b4fe5a497650643cd6f77124223a870ca6e828a7180f6e26b59433a5ccf",
+          "observed_at": "2026-12-14T04:30:31.092697+00:00"
+        },
+        "stop": "truncated",
+        "next_step": "影像列 Aspirin Aluminum，43 名稱截斷。查原料身分與含量基準。"
+      },
+      "衛署藥製字第038592號": {
+        "links": [
+          "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第038592號"
+        ],
+        "rows_sha256": [
+          "947621cbef22b48705b073f37f06cd62df62ddd6899de845ecdbd123f27e2895",
+          "947621cbef22b48705b073f37f06cd62df62ddd6899de845ecdbd123f27e2895"
+        ],
+        "form": "錠劑",
+        "missing_codes": [
+          "1208004620"
+        ],
+        "section": "1.1",
+        "latest": {
+          "document_sha256": "a7c37120f242ec3911a26d6baa4ff5f9f58f62295351ff51306349062c38c3e2",
+          "observed_at": "2026-12-14T04:30:32.065301+00:00"
+        },
+        "per_tablet_mg": {
+          "5622000400": "50",
+          "2820000400": "30",
+          "1208004620": "0.1"
+        }
+      },
+      "衛署藥製字第039645號": {
+        "links": [
+          "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f37f8ee0-0357-4e98-be80-d02925bffe4f?c=2"
+        ],
+        "rows_sha256": [
+          "d8b151ffc89b01009f577fe09aaaca50cdf946828283161d8ce90a1ed671249b",
+          "d8b151ffc89b01009f577fe09aaaca50cdf946828283161d8ce90a1ed671249b"
+        ],
+        "form": "糖漿劑",
+        "missing_codes": [
+          "4800001020"
+        ],
+        "section": "PDF",
+        "latest": {
+          "document_sha256": "3878d95a7a6be19177a40e5704615583f9be36150d7cd5baf892abe11f9257fa",
+          "observed_at": "2026-12-14T04:30:33.434881+00:00"
+        },
+        "stop": "salt_conflict",
+        "next_step": "43 列 DEXTROMETHORPHAN HCL，仿單列 Dextromethorphan Hydrobromide。向來源查明同版鹽型，禁止互換。"
+      },
+      "衛署藥製字第042248號": {
+        "links": [
+          "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第042248號"
+        ],
+        "rows_sha256": [
+          "00e9d66ba94b130a9807081c95bb57149258d17679e7e738cef707827ec9b1b4",
+          "00e9d66ba94b130a9807081c95bb57149258d17679e7e738cef707827ec9b1b4"
+        ],
+        "form": "錠劑",
+        "missing_codes": [
+          "5604000370"
+        ],
+        "section": "1.1",
+        "latest": {
+          "document_sha256": "393a79a8e4b1076a32ea58a667801e25aac8ec6ca16319ebb66d8e787099b182",
+          "observed_at": "2026-12-14T04:30:35.266280+00:00"
+        },
+        "stop": "layers",
+        "next_step": "分別核對藍黃雙層配方、混合乾凝膠的組成與標示基準。"
+      },
+      "衛署藥製字第046047號": {
+        "links": [
+          "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第046047號"
+        ],
+        "rows_sha256": [
+          "0d04fba2018917faac8d8fd6c1f6b895a057bb3d5ce1f20ece5d36490579e596",
+          "bd43b8e9f6ad85b70964b6865f89629a959eecb50532db892473e12ed6e19a21"
+        ],
+        "form": "錠劑",
+        "missing_codes": [
+          "1208004620"
+        ],
+        "section": "1.1",
+        "latest": {
+          "document_sha256": "ae9bb4fadba710cabaa420a54148944da51cd21b9b6f7d9ada9380e16b1a787e",
+          "observed_at": "2026-12-14T04:30:36.469508+00:00"
+        },
+        "indexed": {
+          "document_sha256": "c8e69e2e81480ee4cce54b95c7620f5a0ac5c9f715a2a7aa1a70686de8fdd5c5",
+          "observed_at": "2026-12-14T02:58:17.768975+00:00"
+        },
+        "per_tablet_mg": {
+          "0400003310": "5.0",
+          "1208004620": "0.24",
+          "2820000400": "30.0"
+        }
+      },
+      "衛署藥製字第047884號": {
+        "links": [
+          "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047884號"
+        ],
+        "rows_sha256": [
+          "9369c3a70dd00e1f592bd0bdc02a844c991f74ada0a168fdc8a334dce404d78f",
+          "9369c3a70dd00e1f592bd0bdc02a844c991f74ada0a168fdc8a334dce404d78f"
+        ],
+        "form": "膠囊劑",
+        "missing_codes": [
+          "9600012700"
+        ],
+        "section": "1.1",
+        "latest": {
+          "document_sha256": "daf1dd464f21573a49b64f4ceb40284396ab4bb49c9700aac174f0b44d2af744",
+          "observed_at": "2026-12-14T04:30:38.653915+00:00"
+        },
+        "stop": "role",
+        "next_step": "43 有兩列 GELATIN，有效成分欄只列兩種其他藥物。核對膠囊殼與賦形劑角色，禁止加總。"
+      },
+      "衛署藥製字第048766號": {
+        "links": [
+          "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第048766號"
+        ],
+        "rows_sha256": [
+          "0c0753782e996985ad7edd60fc6f59d0a558fac3f88f0a0a57c63a972a54db8f",
+          "0c0753782e996985ad7edd60fc6f59d0a558fac3f88f0a0a57c63a972a54db8f"
+        ],
+        "form": "膠囊劑",
+        "missing_codes": [
+          "8810181700"
+        ],
+        "section": "1.1",
+        "latest": {
+          "document_sha256": "0db2985c37fb783c60668c96a5e067690217c3a1efd81518ba2c717439c8836c",
+          "observed_at": "2026-12-14T04:30:39.021676+00:00"
+        },
+        "indexed": {
+          "document_sha256": "2bfca630419d04676818e3a78dea12d2d16d7edd42118929e55f7185dcee07c8",
+          "observed_at": "2026-12-14T02:58:25.755030+00:00"
+        },
+        "stop": "alias",
+        "next_step": "仿單列 Thiamine Hydrochloride。查明 43 括號內 BIOTAMINE 的特定身分。"
+      },
+      "衛署藥製字第050050號": {
+        "links": [
+          "https://mcp.fda.gov.tw/insert/pdfcasefile/i_fadc6ebd-2f13-4196-ade9-6cbb6ce7551c?c=2"
+        ],
+        "rows_sha256": [
+          "a1fd832c5fe6d9478d9149c2dd36f521091814c4004d91538fdc042d471a365c",
+          "a1fd832c5fe6d9478d9149c2dd36f521091814c4004d91538fdc042d471a365c"
+        ],
+        "form": "散劑",
+        "missing_codes": [
+          "8816000620"
+        ],
+        "section": "PDF",
+        "latest": {
+          "document_sha256": "4e0296a88f2481122a78ca0154fd7d26656d494a41002d9684102e609f39e4e8",
+          "observed_at": "2026-12-14T04:30:41.055734+00:00"
+        },
+        "stop": "equivalent_mass",
+        "next_step": "影像每公克 10 mg，另列相當於抗壞血酸 9.75 mg。查包衣組成，勿直接按 10 mg 純成分收錄。"
+      },
+      "衛署藥製字第051525號": {
+        "links": [
+          "https://mcp.fda.gov.tw/insert/pdfcasefile/i_37a63f84-2a18-423e-9192-0a4d7808f86c?c=2"
+        ],
+        "rows_sha256": [
+          "cbc67eeaa7021a7890a3f22b835c3972cb7ddf3d04ed410008eaf84efa8aa3b8",
+          "cbc67eeaa7021a7890a3f22b835c3972cb7ddf3d04ed410008eaf84efa8aa3b8"
+        ],
+        "form": "膠囊劑",
+        "missing_codes": [
+          "0400003330"
+        ],
+        "section": "PDF",
+        "latest": {
+          "document_sha256": "71f6c4eb6d7289a47d14ffb296eca14681d4f3b06444ccc4cadf9f74dc57e9ed",
+          "observed_at": "2026-12-14T04:30:42.652656+00:00"
+        },
+        "stop": "salt_spelling",
+        "next_step": "核實 METHYLENDISALICYLATE 拼寫、成分與鹽重，不能自動修正或套用 HCl。"
+      },
+      "衛署藥製字第055050號": {
+        "links": [
+          "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9def98ac-28e6-4b44-969e-5eb81ee1a469?c=2"
+        ],
+        "rows_sha256": [
+          "1357429dfb32f889db014fa88b20249120253441e7940587918218bea16b5ede",
+          "1357429dfb32f889db014fa88b20249120253441e7940587918218bea16b5ede"
+        ],
+        "form": "內服顆粒劑",
+        "missing_codes": [
+          "0400001650",
+          "8832000200"
+        ],
+        "section": "PDF",
+        "latest": {
+          "document_sha256": "e04902d589acf46bb566c5eb857e784b31854d36699838476990d31f36f7f9ba",
+          "observed_at": "2026-12-14T04:30:43.110250+00:00"
+        },
+        "stop": "multiple_pages",
+        "next_step": "首頁是公文。逐頁確認核准版本、單寧酸鹽及 hesperidin 作用。"
+      },
+      "衛署藥輸字第024428號": {
+        "links": [
+          "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024428號"
+        ],
+        "rows_sha256": [
+          "889fb404b92bd43227e5ac7d438dffde475464f39add362049cb367aa356751a",
+          "889fb404b92bd43227e5ac7d438dffde475464f39add362049cb367aa356751a"
+        ],
+        "form": "膠囊劑",
+        "missing_codes": [
+          "2808000150",
+          "8816000130"
+        ],
+        "section": "1.1",
+        "latest": {
+          "document_sha256": "477171c6bba1814dc6d076044882e7d97274f105b5a6eb63738fc39d118c134e",
+          "observed_at": "2026-12-14T04:30:45.947470+00:00"
+        },
+        "stop": "equivalent_mass",
+        "next_step": "43 的 DC 與 FC 含製粒材料。另列每顆 paracetamol 200 mg、ascorbic acid 150 mg，先確認各製劑基準。"
+      },
+      "衛署藥輸字第026027號": {
+        "links": [
+          "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第026027號"
+        ],
+        "rows_sha256": [
+          "3f300383305cc24aeee98b7490477d02881e8f830ce73dec76fb19842a9558d0",
+          "3f300383305cc24aeee98b7490477d02881e8f830ce73dec76fb19842a9558d0"
+        ],
+        "form": "錠劑",
+        "missing_codes": [
+          "Z102100285"
+        ],
+        "section": "1.1",
+        "latest": {
+          "document_sha256": "4b0a9fc7e5e489d93e8cf654d276a1a78c096afc60d83fb279184758831dd2fe",
+          "observed_at": "2026-12-14T04:30:47.107327+00:00"
+        },
+        "per_tablet_mg": {
+          "2808000100": "80",
+          "2808600900": "200",
+          "2824800300": "30",
+          "Z102100285": "40"
+        },
+        "six_tablets_mg": {
+          "2808000100": "480",
+          "2808600900": "1200",
+          "2824800300": "180",
+          "Z102100285": "240"
+        }
+      }
+    }
+  }
+}
