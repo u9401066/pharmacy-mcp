@@ -560,6 +560,58 @@ def verify_packages(folder, batch):
         raise ValueError("Review registry result")
 
 
+def verify_compositions(folder, book):
+    from tw_formulation_html import visible
+    from tw_small_products import extract
+
+    for permit, panel in book.compositions.items():
+        stem = "roles-" + permit[-7:-1]
+        for i, doc in enumerate([panel.earlier, *panel.documents], -1):
+            name = (
+                "roles-" + permit + ".html"
+                if i < 0
+                else f"{stem}-{i}" + (".pdf" if i else ".html")
+            )
+            body = (folder / name).read_bytes()
+            if sha256(body).hexdigest() != doc.document_sha256:
+                raise ValueError("Changed composition source")
+            if i > 0:
+                if not body.startswith(b"%PDF-"):
+                    raise ValueError("Expected package PDF")
+                continue
+            active = extract(permit, body)
+            tail = visible(body.decode()).split(active)
+            if (
+                len(tail) != 2
+                or not tail[1].startswith("1.2其他成分(賦形劑)")
+                or "2用途(適應症)" not in tail[1]
+            ):
+                raise ValueError("Missing excipient boundary")
+            other = tail[1].split("2用途(適應症)")[0]
+            if sha256((active + other).encode()).hexdigest() != panel.section_sha256:
+                raise ValueError("Changed composition section")
+            if panel.shell_by_code:
+                expected = (
+                    "CapsuleShell("
+                    + "、".join(panel.shell_by_code.values()).replace(" ", "")
+                    + ")。"
+                )
+                if not other.endswith(expected):
+                    raise ValueError("Changed capsule shell")
+        if source := panel.synonyms:
+            raw = (
+                folder / ("roles-" + source.url.split("/")[-3] + ".json")
+            ).read_bytes()
+            (item,) = json.loads(raw)["InformationList"]["Information"]
+            if (
+                sha256(raw).hexdigest() != source.document_sha256
+                or item["CID"] != source.cid
+                or not set(source.terms) <= set(item["Synonym"])
+            ):
+                raise ValueError("Changed colorant terms")
+        print(permit, "composition", panel.stop or panel.basis)
+
+
 def verify_preparations(folder, book):
     from tw_formulation_html import visible
     from tw_small_products import extract
@@ -644,6 +696,7 @@ def main():
     book, _ = load_profiles()
     verify_packs(args.folder, book)
     verify_preparations(args.folder, book)
+    verify_compositions(args.folder, book)
     if book.units:
         verify_product_units(args.folder, book)
     if book.repeats:

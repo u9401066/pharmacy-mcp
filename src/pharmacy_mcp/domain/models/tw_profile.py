@@ -11,6 +11,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
+from pharmacy_mcp.domain.models.tw_composition import RELECOLD, TMAO, Composition
 from pharmacy_mcp.domain.models.tw_experimental import (
     ACID,
     ACID_CODE,
@@ -533,6 +534,7 @@ class UnitStop(Strict):
 
 
 class MechanismBatch(Strict):
+    compositions: dict[str, Composition] = Field(default_factory=dict)
     preparations: dict[str, Preparation] = Field(default_factory=dict)
     pack_checks: dict[str, PackCheck] = Field(default_factory=dict)
     unit_stops: dict[str, UnitStop] = Field(default_factory=dict)
@@ -558,6 +560,7 @@ class MechanismBatch(Strict):
         "tw-profile/47",
         "tw-profile/48",
         "tw-profile/49",
+        "tw-profile/50",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -622,6 +625,7 @@ class Profiles(Strict):
         "tw-profile/47",
         "tw-profile/48",
         "tw-profile/49",
+        "tw-profile/50",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -629,6 +633,7 @@ class Profiles(Strict):
     shared_liquids: SharedLiquidBatch | None = None
     units: dict[str, ProductUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
+    compositions: dict[str, Composition] = Field(default_factory=dict)
     preparations: dict[str, Preparation] = Field(default_factory=dict)
     pack_checks: dict[str, PackCheck] = Field(default_factory=dict)
     unit_stops: dict[str, UnitStop] = Field(default_factory=dict)
@@ -735,6 +740,7 @@ class Profiles(Strict):
                 ("tw-profile/46", "tw-profile/47"),
                 ("tw-profile/47", "tw-profile/48"),
                 ("tw-profile/48", "tw-profile/49"),
+                ("tw-profile/49", "tw-profile/50"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -795,6 +801,20 @@ class Profiles(Strict):
         elif batch.salt_forms or batch.salt_conflicts:
             raise ValueError("Unexpected salt identity batch")
         result = self.model_copy(deep=True)
+        if batch.version == "tw-profile/50":
+            if (
+                not self.product_checks
+                or batch.entries
+                or set(batch.compositions) != {RELECOLD, TMAO}
+                or any(
+                    not panel.bound(p) or self.formula_batch(p)
+                    for p, panel in batch.compositions.items()
+                )
+            ):
+                raise ValueError("Unbound composition evidence")
+            result.compositions = deepcopy(batch.compositions)
+        elif batch.compositions:
+            raise ValueError("Unexpected composition evidence")
         if batch.version == "tw-profile/49":
             if (
                 not self.product_checks
@@ -878,6 +898,7 @@ class Profiles(Strict):
         if (
             not batch.entries
             and not batch.preparations
+            and not batch.compositions
             and (batch.version != "tw-profile/7" or not aliases)
         ):
             raise ValueError("Empty mechanism batch")
@@ -1512,6 +1533,27 @@ class Profiles(Strict):
             "us_references": {},
             "interaction_queries": [],
         }
+        if panel := self.compositions.get(record["permit"]):
+            if (
+                conflict
+                or not self.product_checks
+                or record.get("formula_exports") not in self.product_checks.exports
+                or not panel.matches(record, components)
+            ):
+                if reason == "mapped":
+                    result["mapping"] = "ambiguous"
+                result["formulation_stop"] = conflict or "composition_version"
+                return result
+            result["composition_check"] = panel.model_dump(mode="json")
+            if panel.stop:
+                result["mapping"] = "incomplete"
+                result["formulation_stop"] = panel.stop
+                return result
+            for c in components:
+                if c["raw"]["成分代碼"] in panel.shell_by_code:
+                    c.update(mapping_status="shell_excipient", ingredient=None)
+            known = sorted({c["ingredient"] for c in components if c["ingredient"]})
+            result["mapping"] = reason = "mapped"
         if review:
             result["product_review"] = review.model_dump(
                 mode="json", exclude_unset=True

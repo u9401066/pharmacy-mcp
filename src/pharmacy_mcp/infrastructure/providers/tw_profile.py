@@ -106,6 +106,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214p",
         "20261214q",
         "20261214r",
+        "20261214s",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -247,6 +248,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214s"
+                and hashlib.sha256(raw).hexdigest()
+                != "6f8be3378159304d94aaa91898ff20a917df04fb0ebf3f3f2d98aeed4f6e179b"
+            ):
+                raise ValueError("Changed composition evidence")
             if (
                 key == "20261214r"
                 and hashlib.sha256(raw).hexdigest()
@@ -445,6 +452,25 @@ class TaiwanProfileProvider:
                     + review["finding"]
                     + review.get("next_step", "")
                     + "包裝由 Agent 逐欄轉錄，未獨立覆核。"
+                )
+            if roles := p.get("composition_check"):
+                for doc in [roles["earlier"], *roles["documents"]]:
+                    cite(
+                        p["permit"] + " · " + doc["locator"],
+                        doc["url"],
+                        doc["document_sha256"],
+                    )
+                if names := roles["synonyms"]:
+                    cite(
+                        f"PubChem CID {names['cid']}",
+                        names["url"],
+                        names["document_sha256"],
+                    )
+                warnings.append(
+                    p["permit"]
+                    + " 包裝逐欄轉錄未獨立覆核。"
+                    + roles["finding"]
+                    + roles["next_step"]
                 )
             if prep := p.get("preparation_check"):
                 for source in [prep["insert"], *prep["packages"]]:

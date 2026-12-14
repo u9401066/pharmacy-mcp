@@ -17,7 +17,7 @@ class Panel(Strict):
     document_sha256: Digest
     observed_at: AwareDatetime
     locator: str
-    role: Literal["insert", "active_list", "appearance", "nominal_only"]
+    role: Literal["insert", "active_list", "appearance", "nominal_only", "duplicate"]
 
 
 class DeclaredPart(Strict):

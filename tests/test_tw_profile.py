@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/49"
+    assert data["schema"] == "tw-profile/50"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -2205,7 +2205,7 @@ def test_preparation_mass_requires_the_same_permit_rows_insert_and_boxes():
     from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
     before, digest = load_profiles("20261214q")
-    book, _ = load_profiles()
+    book, _ = load_profiles("20261214r")
     batch = MechanismBatch.model_validate_json(
         read_batch("tw_profile_mechanisms_20261214r.json")
     )
@@ -2299,4 +2299,139 @@ def test_preparation_mass_requires_the_same_permit_rows_insert_and_boxes():
     )
     powder.stop = None
     with pytest.raises(ValueError, match="preparation evidence"):
+        before.extend(batch, digest)
+
+
+def test_capsule_shell_is_never_selected_by_code_alone():
+    from copy import deepcopy
+    from decimal import Decimal
+
+    from pharmacy_mcp.domain.models.tw_composition import RELECOLD, TMAO
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    before, digest = load_profiles("20261214r")
+    book, _ = load_profiles()
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214s.json")
+    )
+    assert before.extend(batch, digest) == book
+
+    def record(permit, items):
+        panel = book.compositions[permit]
+        edges = [
+            {"source": n, "attributes": {"中文品名": panel.title, "劑型": panel.form}}
+            for n in (36, 37)
+        ]
+        edges.append(
+            {
+                "source": 39,
+                "attributes": {
+                    "insert_urls": [panel.earlier.url],
+                    "box_urls": [d.url for d in panel.documents[1:]],
+                },
+            }
+        )
+        for i, (code, term, mg) in enumerate(items):
+            mark = (
+                "Each Caplet contains："
+                if permit == TMAO
+                else "EACH CAPSULE CONTAINS:"
+                if mg
+                else "capsule shell"
+            )
+            edges.append(
+                {
+                    "source": 43,
+                    "row": i,
+                    "attributes": {
+                        "成分代碼": code,
+                        "成分名稱": term,
+                        "含量": f"{Decimal(mg):.6f}" if mg else "",
+                        "含量描述": mg if permit == RELECOLD else "",
+                        "含量單位": "MG" if mg else "",
+                        "處方標示": mark,
+                    },
+                }
+            )
+        return {
+            "permit": permit,
+            "edges": edges,
+            "formula_exports": book.product_checks.exports[0],
+            "facts": [],
+            "facts_truncated": False,
+            "edges_truncated": False,
+        }
+
+    original = record(
+        RELECOLD,
+        [
+            ("2808600900", "ETHENZAMIDE (ETHOXYBENZAMIDE)", "166"),
+            ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)", "200"),
+            ("2820000450", "CAFFEINE ANHYDROUS", "30"),
+            ("1212001813", "DL-METHYLEPHEDRINE HCL", "8"),
+            ("4800001010", "DEXTROMETHORPHAN HBR", "10"),
+            ("0400000810", "CHLORPHENIRAMINE MALEATE", "2.5"),
+            ("9600012700", "GELATIN", ""),
+            ("8420000600", "SODIUM LAURYL SULFATE", ""),
+            ("9602040205", "BRILLIANT BLUE FCF", ""),
+            ("9602040301", "NEW COCCINE", ""),
+            ("9602020800", "TITANIUM DIOXIDE (EQ TO TITANIUM OXIDE)", ""),
+        ],
+    )
+    assert before.resolve(original)["mapping"] == "incomplete"
+    product = book.resolve(original)
+    assert product["mapping"] == "mapped"
+    assert [c["mapping_status"] for c in product["components"]] == ["matched"] * 6 + [
+        "shell_excipient"
+    ] * 5
+    assert {i["query"] for i in product["interaction_queries"]} == {
+        "acetaminophen",
+        "ethenzamide",
+        "caffeine",
+        "dl-methylephedrine",
+        "dextromethorphan",
+        "chlorpheniramine",
+    }
+    for i, key, value in [
+        (0, "中文品名", "不同產品"),
+        (1, "劑型", "錠劑"),
+        (2, "box_urls", []),
+        (3, "含量", "160.000000"),
+        (-1, "處方標示", "EACH CAPSULE CONTAINS:"),
+        (-2, "成分名稱", "RED"),
+    ]:
+        changed = deepcopy(original)
+        changed["edges"][i]["attributes"][key] = value
+        blocked = book.resolve(changed)
+        assert "composition_check" not in blocked and not blocked["interaction_queries"]
+    for change in [
+        {"edges": original["edges"][:7]},
+        {"permit": "衛署藥製字第999999號"},
+        {"facts": [{"kind": "other", "origin": "label", "url": "new"}]},
+        {"formula_exports": {}},
+        {"edges_truncated": True},
+    ]:
+        blocked = book.resolve({**original, **change})
+        assert blocked["mapping"] != "mapped" and not blocked["mechanisms"]
+    conflict = record(
+        TMAO,
+        [
+            ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)", "120"),
+            ("8816000102", "ASCORBIC ACID", "63.33"),
+            ("1212002310", "PHENYLEPHRINE HCL", "10"),
+            ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)", "380"),
+            ("2820000450", "CAFFEINE ANHYDROUS", "25"),
+            ("4800002400", "NOSCAPINE", "15"),
+            ("4800003250", "TERPIN HYDRATE", "33.33"),
+        ],
+    )
+    held = book.resolve(conflict)
+    assert (
+        held["formulation_stop"] == "amount_conflict"
+        and not held["interaction_queries"]
+    )
+    assert held["composition_check"]["conflict"]["label_mg"] == "66.33"
+    batch.compositions[TMAO].stop = None
+    with pytest.raises(ValueError, match="composition evidence"):
         before.extend(batch, digest)

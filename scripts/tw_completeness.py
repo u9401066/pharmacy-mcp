@@ -293,6 +293,11 @@ def run(args):
             for p, item in batch.permits.items()
             if item.code and not item.stop
         }
+        shells = {
+            p: review.shell_by_code
+            for p, review in book.compositions.items()
+            if not review.stop
+        }
         unknown_targets = sorted(
             p
             for p in cohort - unresolved
@@ -306,6 +311,7 @@ def run(args):
                 ].target
                 is None
                 for c in row_by_permit[p]
+                if c not in shells.get(p, {})
             )
         )
         raw_ambiguous = sorted(

@@ -128,6 +128,10 @@ async def replay():
         p: d for batch in book.formula_batches() for p, d in batch.permits.items()
     }
     additional = [(p, "mapped", None, None) for p in formulas]
+    additional.extend(
+        (p, "incomplete" if x.stop else "mapped", None, "warfarin")
+        for p, x in book.compositions.items()
+    )
     repeats = book.repeats.permits if book.repeats else {}
     additional.extend((p, "mapped", None, None) for p in repeats)
     shared = book.shared_liquids.permits if book.shared_liquids else {}
@@ -305,6 +309,40 @@ async def replay():
             and not any("逐欄轉錄" in w for w in response.warnings)
         ):
             raise ValueError(f"Missing unreviewed disclosure for {permit}")
+        if roles := book.compositions.get(permit):
+            refs = {(s.uri, s.version) for s in response.sources}
+            active_terms = (
+                set()
+                if roles.stop
+                else {
+                    "acetaminophen",
+                    "caffeine",
+                    "chlorpheniramine",
+                    "dextromethorphan",
+                    "dl-methylephedrine",
+                    "ethenzamide",
+                }
+            )
+            if (
+                product.get("composition_check") != roles.model_dump(mode="json")
+                or product.get("formulation_stop") != roles.stop
+                or any(
+                    (d.url, d.document_sha256) not in refs
+                    for d in [roles.earlier, *roles.documents]
+                )
+                or roles.synonyms
+                and (roles.synonyms.url, roles.synonyms.document_sha256) not in refs
+                or not any(roles.finding in w for w in response.warnings)
+                or set(product["mechanisms"]) != active_terms
+                or sorted(row["query"] for row in data["ddi"]) != sorted(active_terms)
+                or {
+                    c["raw"]["成分代碼"]
+                    for c in product["components"]
+                    if c["mapping_status"] == "shell_excipient"
+                }
+                != roles.shell_by_code.keys()
+            ):
+                raise ValueError("Missing composition or incorrect interaction scope")
         if prep := book.preparations.get(permit):
             refs = {(s.uri, s.version) for s in response.sources}
             expected_actives = (
@@ -726,6 +764,14 @@ async def replay():
                 raise ValueError("Unbounded material inference")
             multi["materials"] = product["materials"]
         summary[permit] = {
+            **(
+                {
+                    "composition_check": product["composition_check"],
+                    "formulation_stop": product.get("formulation_stop"),
+                }
+                if permit in book.compositions
+                else {}
+            ),
             **(
                 {
                     "preparation_check": product["preparation_check"],
