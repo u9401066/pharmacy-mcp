@@ -12,6 +12,8 @@ Pharmacy helps agents trace a Taiwan product to its ingredients, investigate
 interaction mechanisms and check what the underlying studies actually measured.
 The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
+[Where does the insert describe the mechanism?](docs/curation.md#itraconazole-solutions) Two Taiwan itraconazole inserts report no information in section 10.1. Section 10.2 and earlier PDFs describe an in vitro effect. Agents can distinguish oral solution, IV concentrate and mixed solution. Four of five permits now resolve.
+
 [When should an agent stop?](docs/curation.md#label-conflicts) For permit 027096, eight amounts agree but the old capsule insert says “per tablet”. For 046615, two printed labels name a different manufacturer from the register. Both queries return the sources and withhold interaction inferences.
 
 [Look up a recall by its original product or holder](docs/organization-history.md#recall-names). The r12 local index preserves all 1,718 TFDA notice titles. A match identifies a notice and its scope.
@@ -63,7 +65,7 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Historical ingredient names](docs/curation.md#material-names) can help resolve spelling discrepancies. Cancelled permits provide historical names only. A shared code cannot establish a current supplier or an equivalent dose.
 
-[Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v79.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
+[Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v80.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
 
 Interaction lookups expose `open_questions` with reasons and next steps. A linked study may still leave an endpoint unanswered.
 
@@ -77,7 +79,7 @@ The [build hook](docs/curation.md#release-compression) checks every wheel member
 
 [Taiwan pharmacology profiles](docs/agent-plugin.md#tw-profile) link exact permits to ingredient mechanisms, P0 interaction studies, local product events and versioned US references. Use the explicit `tw-profile` source with a local tw-graph/2 snapshot. Uncertain product mappings stop interpretation.
 
-[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. The [1,402-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v79.json) rose from 657 at the [v4 baseline](docs/architecture/audits/tw-profile-gaps-r4-v4.json) to 1,230 (87.73%), leaving 172 open. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
+[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. The [1,402-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v80.json) rose from 657 at the [v4 baseline](docs/architecture/audits/tw-profile-gaps-r4-v4.json) to 1,230 (87.73%), leaving 172 open. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
 
 [Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261214-r5.json) separates links from extracted records.
 

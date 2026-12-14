@@ -15,6 +15,7 @@ from pharmacy_mcp.domain.models.tw_columns import (
     CapsuleVariants,
     CitrateCheck,
     ColumnCheck,
+    ColumnDocument,
     CrossCheckedImprint,
     GramPanel,
     MaleateNames,
@@ -209,7 +210,12 @@ class MechanismSource(Strict):
                 not re.fullmatch(r"(?:衛[部署]|內衛)藥[製輸]字第[0-9]{6}號", self.id)
                 or self.url != "https://mcp.fda.gov.tw/exportpdf/" + self.id
                 or self.version != "sha256:" + self.sha256
-                or self.section != "10.1"
+                or self.section
+                != (
+                    "10.2"
+                    if self.id in {"衛署藥製字第047443號", "衛署藥製字第050129號"}
+                    else "10.1"
+                )
                 or self.effective_on is not None
                 or self.fields_sha256
             ):
@@ -527,8 +533,8 @@ class ProductUnit(Strict):
     rows_sha256: Digest
     unit_mg: Literal["2.5", "10", "15", "20", "100", "50", "200"]
     ingredient: Literal["rivaroxaban", "itraconazole", "voriconazole"]
-    form: Literal["膜衣錠", "膠囊劑", "凍晶注射劑"]
-    basis: Literal["tablet", "capsule", "vial"]
+    form: Literal["膜衣錠", "膠囊劑", "凍晶注射劑", "內服液劑", "注射劑"]
+    basis: Literal["tablet", "capsule", "vial", "oral_ml", "concentrate_ml"]
     section: Literal["1.1"]
 
     def mismatch(self, record: Record) -> str | None:
@@ -536,6 +542,10 @@ class ProductUnit(Strict):
             return [e["attributes"] for e in record["edges"] if e["source"] == source]
 
         titles = rows(37)
+        if isinstance(self, SolutionUnit) and (
+            len(rows(36)) != 1 or len(titles) != 1 or record["edges_truncated"]
+        ):
+            return "product_identity"
         if (
             self.source.id != record["permit"]
             or not titles
@@ -559,6 +569,12 @@ class ProductUnit(Strict):
         ):
             return "label_version"
         return None
+
+
+class SolutionUnit(ProductUnit):
+    history: ColumnDocument
+    rechecks: dict[Digest, AwareDatetime]
+    mixed_mg_per_ml: Literal["3.33"] | None
 
 
 class UnitDocument(Strict):
@@ -647,7 +663,7 @@ class MechanismBatch(Strict):
     preparations: dict[str, Preparation] = Field(default_factory=dict)
     pack_checks: dict[str, PackCheck] = Field(default_factory=dict)
     unit_stops: dict[str, UnitStop] = Field(default_factory=dict)
-    units: dict[str, ProductUnit] = Field(default_factory=dict)
+    units: dict[str, SolutionUnit | ProductUnit] = Field(default_factory=dict)
     strengths: TabletSeries | None = None
     version: Literal[
         "tw-profile/2",
@@ -699,6 +715,7 @@ class MechanismBatch(Strict):
         "tw-profile/77",
         "tw-profile/78",
         "tw-profile/79",
+        "tw-profile/80",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -793,12 +810,13 @@ class Profiles(Strict):
         "tw-profile/77",
         "tw-profile/78",
         "tw-profile/79",
+        "tw-profile/80",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
     reviews: ReviewBatch | None = None
     shared_liquids: SharedLiquidBatch | None = None
-    units: dict[str, ProductUnit] = Field(default_factory=dict)
+    units: dict[str, SolutionUnit | ProductUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
     capsule_variants: dict[str, CapsuleVariants] = Field(default_factory=dict)
     maleate: MaleateNames | None = None
@@ -971,6 +989,7 @@ class Profiles(Strict):
                 ("tw-profile/76", "tw-profile/77"),
                 ("tw-profile/77", "tw-profile/78"),
                 ("tw-profile/78", "tw-profile/79"),
+                ("tw-profile/79", "tw-profile/80"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1389,11 +1408,31 @@ class Profiles(Strict):
             result.pack_checks = deepcopy(batch.pack_checks)
         elif batch.pack_checks:
             raise ValueError("Unexpected package evidence")
-        if (batch.version in {"tw-profile/39", "tw-profile/47"}) != bool(batch.units):
+        if batch.version == "tw-profile/80":
+            if (
+                batch.entries
+                or batch.unit_stops
+                or rows_digest([batch.model_dump(mode="json")["units"]])
+                != "6de059eeb071e53498f635c29c9ab205d1e8143543d731d3ff3fb85f73b99b51"
+            ):
+                raise ValueError("Changed solution evidence")
+            for permit, solution in batch.units.items():
+                prior = result.unit_stops.pop(permit, None)
+                if (
+                    not prior
+                    or prior.reason != "mechanism_unavailable"
+                    or prior.rows_sha256 != solution.rows_sha256
+                    or prior.documents[0].document_sha256 != solution.source.sha256
+                ):
+                    raise ValueError("Unbound solution evidence")
+            result.units.update(deepcopy(batch.units))
+        elif (batch.version in {"tw-profile/39", "tw-profile/47"}) != bool(batch.units):
             raise ValueError("Missing or unexpected unit evidence")
         if batch.unit_stops and not batch.units:
             raise ValueError("Unexpected unit stop")
-        if batch.units:
+        if batch.units and batch.version != "tw-profile/80":
+            if any(isinstance(u, SolutionUnit) for u in batch.units.values()):
+                raise ValueError("Unexpected solution evidence")
             self._check_units(batch)
             result.units.update(deepcopy(batch.units))
             result.unit_stops.update(deepcopy(batch.unit_stops))
@@ -1443,6 +1482,7 @@ class Profiles(Strict):
             raise ValueError("Missing or unrelated alias evidence")
         if (
             not batch.entries
+            and not batch.units
             and not batch.preparations
             and not batch.compositions
             and not batch.botanicals
@@ -2259,9 +2299,13 @@ class Profiles(Strict):
                 result["formulation_stop"] = "source_version"
             return result
         if unit and reason == "mapped":
-            result["vial_unit" if unit.basis == "vial" else "oral_unit"] = (
-                unit.model_dump(mode="json")
-            )
+            result[
+                "solution_unit"
+                if isinstance(unit, SolutionUnit)
+                else "vial_unit"
+                if unit.basis == "vial"
+                else "oral_unit"
+            ] = unit.model_dump(mode="json")
         if strength and reason == "mapped":
             result["tablet_strength"] = {
                 "basis": "per_tablet",
@@ -2658,7 +2702,11 @@ class Profiles(Strict):
             source = self.mechanism_sources.get(item.label)
             result["mechanisms"][name] = {
                 **item.model_dump(exclude={"names"}),
-                "section": source.section if source else "12.1",
+                "section": unit.source.section
+                if unit
+                else source.section
+                if source
+                else "12.1",
             }
             if isinstance(
                 source,

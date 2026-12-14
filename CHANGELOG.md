@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Taiwan v80](docs/curation.md#itraconazole-solutions) resolves two itraconazole solutions from section 10.2 and historical inserts. Concentrate and mixed strengths remain separate.
 - Bind ordered mechanism batches by a single SHA-256 over their names and full digests. Preserve all 34 historical hashes in offline tests.
 - [Taiwan v79](docs/curation.md#label-conflicts) retains the unit discrepancy for 027096 and manufacturer discrepancy for 046615. The source archive restores 22 ledgers.
 - [Taiwan v77](docs/curation.md#payment-comparisons) preserves three discrepancies across five inserts and ten payment periods. No new mappings.

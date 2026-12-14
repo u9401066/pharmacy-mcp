@@ -1790,7 +1790,13 @@ async def replay():
         refs = {(s.uri, s.version) for s in response.sources}
         if unit:
             if (
-                product.get("vial_unit" if unit.basis == "vial" else "oral_unit")
+                product.get(
+                    "solution_unit"
+                    if unit.basis.endswith("_ml")
+                    else "vial_unit"
+                    if unit.basis == "vial"
+                    else "oral_unit"
+                )
                 != unit.model_dump(mode="json")
                 or data["labels"][permit]["id"] != permit
                 or (unit.source.url, unit.source.version) not in refs
@@ -1815,6 +1821,27 @@ async def replay():
                     "doi": signal["doi"],
                 }
                 continue
+            if solution := product.get("solution_unit"):
+                historical = solution["history"]
+                if (
+                    data["ddi"][0]["study_scope"]
+                    != {
+                        "basis": "ingredient_only",
+                        "same_daily_amount": None,
+                        "product_effect": "not_established",
+                    }
+                    or data["labels"][permit]["section"] != "10.2"
+                    or product["mechanisms"]["itraconazole"]["section"] != "10.2"
+                    or product["mechanisms"]["itraconazole"]["target"] is not None
+                    or (historical["url"], historical["document_sha256"]) not in refs
+                    or any(
+                        (unit.source.url, digest) not in refs
+                        for digest in solution["rechecks"]
+                    )
+                    or unit.source.limitation not in response.warnings
+                    or "unit_stop" in product
+                ):
+                    raise ValueError("Missing solution evidence or scope")
             (row,) = data["ddi"][0]["result"]["pk_tables"]["rows"]
             if (row["target"], row["coexposure"], row["pmid"]) != (
                 "rivaroxaban",
@@ -1827,6 +1854,14 @@ async def replay():
                 "basis": unit.basis,
                 "sha256": unit.source.sha256,
                 "pmid": row["pmid"],
+                **(
+                    {
+                        "solution_unit": solution,
+                        "study_scope": data["ddi"][0]["study_scope"],
+                    }
+                    if solution
+                    else {}
+                ),
             }
         else:
             stop = book.unit_stops[permit]

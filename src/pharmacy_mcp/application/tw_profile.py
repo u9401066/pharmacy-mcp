@@ -12,6 +12,12 @@ from pharmacy_mcp.domain.models.tw_profile import (
 
 
 def _study_scope(product: Record, name: str, page: Record) -> Record | None:
+    if product.get("solution_unit"):
+        return {
+            "basis": "ingredient_only",
+            "same_daily_amount": None,
+            "product_effect": "not_established",
+        }
     arms = {
         study["pmid"]: exposure["daily_mg"]
         for claim in page["claims"]
@@ -70,6 +76,7 @@ def build_profile(
             source = profiles.mechanism_sources.get(code)
             if (
                 unit := product.get("tablet_strength")
+                or product.get("solution_unit")
                 or product.get("oral_unit")
                 or product.get("vial_unit")
             ):

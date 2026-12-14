@@ -225,6 +225,94 @@ def verify_shared_liquids(folder, batch):
         print(permit, "shared per mL strengths", len(common.boxes), "panels")
 
 
+def verify_solution(folder, permit, unit, raw):
+    from unicodedata import normalize
+
+    from tw_formulation_html import visible
+    from tw_insert_history import pair
+    from tw_small_products import extract
+
+    iv = unit.basis == "concentrate_ml"
+    marker = "體外試驗證實itraconazole會干擾黴菌細胞麥角醇之合成"
+
+    def fields(body):
+        html = body.decode("utf-8-sig")
+        active = extract(permit, body)
+        text = visible(html)
+        (section,) = re.findall(r"10\.1作用機轉(.*?)10\.3臨床前", text)
+        if (
+            not re.match(r"目前尚無資訊。?10\.2藥效藥理特性", section)
+            or section.count(marker) != 1
+            or text.split("中文品名")[1].split("英文品名")[0]
+            != "".join(unit.source.title.split())
+            or html.count('data-label="成分代碼"') != 1
+            or "主成分0812203500ITRACONAZOLE10.000000MG" not in text
+            or not (
+                active.startswith("有效成分及含量每毫升的濃縮液含itraconazole10毫克。")
+                and "每毫升的混合液含itraconazole3.33毫克。" in active
+                if iv
+                else re.fullmatch(
+                    r"有效成分及含量Eachmlcontains：Itraconazole…+10mg", active
+                )
+            )
+        ):
+            raise ValueError("Changed solution, prescription or pharmacodynamics")
+        return active, section
+
+    expected = fields(raw)
+    history = unit.history
+    pages = []
+    previous = unit.source.observed_at
+    for tag, (digest, observed) in zip(
+        ("first", "again"), unit.rechecks.items(), strict=True
+    ):
+        prefix = f"solution-{tag}-{permit[-7:-1]}-"
+        html = (folder / (prefix + "0.html")).read_bytes()
+        pdf = (folder / (prefix + "h0.pdf")).read_bytes()
+        if (
+            previous >= observed
+            or sha256(html).hexdigest() != digest
+            or fields(html) != expected
+            or not pdf.startswith(b"%PDF-")
+            or sha256(pdf).hexdigest() != history.document_sha256
+            or history.repeat_sha256 != history.document_sha256
+        ):
+            raise ValueError("Changed solution capture")
+        previous = observed
+        pages.append(html)
+    if not previous < history.observed_at < history.rechecked_at or pair(
+        permit, *pages
+    )["links"] != [{"url": history.url, "filename": history.locator.split()[0]}]:
+        raise ValueError("Changed solution history")
+    paper = run(
+        ["pdftotext", "-layout", "-", "-"],
+        input=pdf,
+        capture_output=True,
+        check=True,
+        timeout=20,
+    ).stdout.decode()
+    sheets = ["".join(normalize("NFKC", s).split()) for s in paper.split("\f")]
+    front = sheets[0]
+    if (
+        permit not in front
+        or marker not in sheets[8 if iv else 0]
+        or not (
+            "宜克黴落靜脈注射液" in front
+            and "每毫升的濃縮液含itraconazole10毫克" in front
+            and "每毫升的混合液含itraconazole3.33毫克" in front
+            if iv
+            else "速克黴內服液劑" in front
+            and re.search("Eachmlcontains:Itraconazole-+10mg", front)
+        )
+        or unit.unit_mg != "10"
+        or unit.mixed_mg_per_ml != ("3.33" if iv else None)
+    ):
+        raise ValueError("Changed solution PDF")
+    print(
+        permit, unit.basis, "three HTML captures and historical PDF, section 10.2 only"
+    )
+
+
 def verify_product_units(folder, book):
     from unicodedata import normalize
 
@@ -250,6 +338,9 @@ def verify_product_units(folder, book):
         mechanism = norm(text).split("10.1作用機轉")
         if len(mechanism) != 2:
             raise ValueError("Missing mechanism")
+        if unit.source.section == "10.2":
+            verify_solution(folder, permit, unit, raw)
+            continue
         if unit.ingredient == "voriconazole":
             amount = unit.unit_mg
             if "遠黴" in unit.source.title:

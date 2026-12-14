@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[v80](../docs/curation.md#itraconazole-solutions) 兩張 10.1 沒有資訊的藥證經同證 10.2 與歷史 PDF 解除機制缺證。不得跨劑型套用研究。下批追查 050204 同證完整版本及 023648、026698 的裝量依據，繼續保留 050185 雙版本。
+
 [機制資料完整性](../docs/curation.md#mechanism-integrity)先驗全部受保護檔案，再套用查詢所指定的版本。新增資料要先核實舊根。
 
 [v79](../docs/curation.md#label-conflicts) 待查 027096 單位勘誤及 046615 製造廠核准變更。兩份同內容的歷史 PDF 只算一份。核對檔 v4 由 read_report 無損讀取 22 份。

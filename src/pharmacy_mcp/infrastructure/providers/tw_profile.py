@@ -87,8 +87,9 @@ _MECHANISMS = (
     "20261214at",
     "20261214au",
     "20261214av",
+    "20261214aw",
 )
-_MECHANISM_ROOT = "67d734a470414408ea87e952bc1fe506a148831325052b1bf61dbae130525fab"
+_MECHANISM_ROOT = "d6890ce58b8376a12108ffa4f86e53a85b119469a23094f37f504c511bd0fb6a"
 
 
 def _pinned_mechanisms() -> dict[str, bytes]:
@@ -387,6 +388,16 @@ class TaiwanProfileProvider:
                         ref["url"],
                         ref["document_sha256"],
                     )
+            if solution := p.get("solution_unit"):
+                paper = solution["history"]
+                cite(
+                    p["permit"] + " · " + paper["locator"],
+                    paper["url"],
+                    paper["document_sha256"],
+                )
+                for digest in solution["rechecks"]:
+                    cite(p["permit"] + " · 10.2", solution["source"]["url"], digest)
+                warnings.append(solution["source"]["limitation"])
             if unit := p.get("oral_unit") or p.get("vial_unit"):
                 warnings.append(unit["source"]["limitation"])
             if liquid := p.get("shared_liquid"):

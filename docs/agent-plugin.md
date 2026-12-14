@@ -130,6 +130,14 @@ Graphviz 只用於渲染。圖會合併相同顯示內容並節錄長文字，�
 
 ## tw-profile
 
+[比較 itraconazole 口服液與靜脈注射液](curation.md#itraconazole-solutions)
+
+```json
+{"query":"衛署藥製字第047443號","sources":["tw-profile"],"context":{"compare_permit":"衛署藥製字第050129號","interactor":"rivaroxaban"}}
+```
+
+查 products[].solution_unit.basis 區分 oral_ml 和 concentrate_ml，再讀 mixed_mg_per_ml。仿單 10.2 的體外機制與 ddi[].study_scope 所指的成分研究分開解讀。沒有分子標的證據時保持 unknown，不可推論臨床可替代性。
+
 若有 [panel_comparison](curation.md#panel-comparisons)，分開引用來源及適用基準。仍遵守原始停止原因，禁止產生交互作用配對。
 
 讀到 basis_check 時，先核對[成分計量基準](curation.md#formula-basis)。020125 只提供每公克成分，不能當成每瓶或每包。049524 須指定 day 或 night，夜錠另列的 chlorpheniramine 不得套給日錠。

@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/79"
+    assert data["schema"] == "tw-profile/80"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -8266,4 +8266,102 @@ def test_conflicting_labels_are_additive_and_never_overwrite_earlier_panels():
         )
     batch.comparisons["衛署藥製字第027096號"].basis_by_document[1] = "per_capsule"
     with pytest.raises(ValueError, match="Changed comparison evidence"):
+        old.extend(batch, version)
+
+
+@pytest.mark.parametrize("iv", [False, True])
+def test_azole_solution_requires_exact_strength_and_separate_evidence(iv):
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214av")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214aw.json")
+    )
+    book = old.extend(batch, version)
+    p = "衛署藥製字第050129號" if iv else "衛署藥製字第047443號"
+    title = {
+        "中文品名": "宜克黴落靜脈注射液 10 毫克/毫升"
+        if iv
+        else '"黃氏" 速克黴內服液劑',
+        "劑型": "注射劑" if iv else "內服液劑",
+    }
+    record = {
+        "permit": p,
+        "facts": [],
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "formula_exports": book.strengths.exports[1],
+        "edges": [
+            {"source": 36, "row": 1, "attributes": title.copy()},
+            {"source": 37, "row": 1, "attributes": title},
+            {
+                "source": 39,
+                "row": 2,
+                "attributes": {
+                    "insert_urls": ["https://mcp.fda.gov.tw/exportpdf/" + p]
+                },
+            },
+            {
+                "source": 43,
+                "row": 3,
+                "attributes": {
+                    "成分代碼": "0812203500",
+                    "成分名稱": "ITRACONAZOLE",
+                    "含量": "10.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "處方標示": "Each ml contains：" if iv else "EACH ML CONTAINS:",
+                },
+            },
+        ],
+    }
+    assert old.resolve(record)["unit_stop"]["reason"] == "mechanism_unavailable"
+    result = book.resolve(record)
+    unit = result["solution_unit"]
+    assert unit["basis"] == ("concentrate_ml" if iv else "oral_ml")
+    assert unit["mixed_mg_per_ml"] == ("3.33" if iv else None)
+    assert (
+        unit["unit_mg"] == "10"
+        and result["mechanisms"]["itraconazole"]["section"] == "10.2"
+    )
+    assert not result["us_references"] and "oral_unit" not in result
+    for i, k, v in [
+        (0, "劑型", "膠囊劑"),
+        (1, "中文品名", "別品"),
+        (2, "insert_urls", []),
+        (3, "含量", "3.330000"),
+        (3, "處方標示", "Each Capsule contains："),
+    ]:
+        bad = deepcopy(record)
+        bad["edges"][i]["attributes"][k] = v
+        stopped = book.resolve(bad)
+        assert (
+            "solution_unit" not in stopped
+            and not stopped["mechanisms"]
+            and not stopped["interaction_queries"]
+        )
+    for changed in (
+        {"edges_truncated": True},
+        {"facts_truncated": True},
+        {"formula_exports": {}},
+        {"edges": record["edges"][1:]},
+        {
+            "facts": [
+                {
+                    "origin": "label",
+                    "kind": "route",
+                    "concept": "oral",
+                    "assertion": "affirmed",
+                    "url": unit["source"]["url"],
+                    "document_sha256": "0" * 64,
+                }
+            ]
+        },
+    ):
+        assert not book.resolve(record | changed)["interaction_queries"]
+    batch.units[p].mixed_mg_per_ml = None if iv else "3.33"
+    with pytest.raises(ValueError, match="Changed solution evidence"):
         old.extend(batch, version)
