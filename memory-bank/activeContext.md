@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[第十二版成分對照](docs/curation.md)將固定群組從 982 推進至 997/1,402 張，405 張仍未解。日本原廠的成分用途以 manufacturer_component_role 區分，未確認標的時維持未知。
+
 [FDA 審查報告](docs/architecture/ddi-evidence.md)補入 3 組配對、4 個人體試驗。查詢 digoxin 與 conivaptan 可分開讀取單次與穩態比較。8 組指定終點及 6 組差異仍待追蹤。
 
 [本機 r10](docs/curation.md)逐字核對正規化後的第二章與藥證適應症，新增 84 列待覆核候選。36 份文字不同，13 份整頁指紋異動另列。

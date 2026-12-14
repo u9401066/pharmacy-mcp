@@ -124,9 +124,55 @@ class MechanismContrast(Strict):
     next_step: str = Field(min_length=1)
 
 
+class ComponentRoleSource(Strict):
+    """A manufacturer's ingredient role, with no product or target inference."""
+
+    source_type: Literal["manufacturer_component_role"]
+    id: Literal["evea", "lulu_a_tab_s"]
+    title: str = Field(min_length=1)
+    version: str
+    jurisdiction: Literal["JP"]
+    url: str
+    section: str
+    term: str
+    effective_on: None
+    observed_at: AwareDatetime
+    sha256: Digest
+    limitation: str = Field(min_length=1)
+
+    def supports(self, item: Ingredient) -> bool:
+        terms = {
+            "apronalide": ("evea", "2824800300", "アリルイソプロピルアセチル尿素"),
+            "noscapine": ("lulu_a_tab_s", "4800002400", "ノスカピン"),
+            "potassium guaiacolsulfonate": (
+                "lulu_a_tab_s",
+                "4800002800",
+                "グアヤコールスルホン酸カリウム",
+            ),
+        }
+        url, section = (
+            ("https://www.ssp.co.jp/eve/products/evea/", "成分（2錠中）")
+            if self.id == "evea"
+            else (
+                "https://www.daiichisankyo-hc.co.jp/products/details/lulu_a_tab_s/",
+                "成分・分量",
+            )
+        )
+        return (
+            self.url == url
+            and self.version == "sha256:" + self.sha256
+            and self.section == section + " · " + self.term
+            and len(item.names) == 1
+            and terms.get(item.label) == (self.id, next(iter(item.names)), self.term)
+            and item.active_entity == item.label
+            and item.target is None
+            and item.prodrug is None
+        )
+
+
 class MechanismEntry(Strict):
     ingredient: Ingredient
-    source: MechanismSource
+    source: MechanismSource | ComponentRoleSource
     additional_source: MechanismSource | None = None
     contrast: MechanismContrast | None = None
 
@@ -180,6 +226,7 @@ class MechanismBatch(Strict):
         "tw-profile/8",
         "tw-profile/9",
         "tw-profile/10",
+        "tw-profile/12",
     ]
     base_sha256: Digest
     tfda43_sha256: Digest
@@ -203,6 +250,7 @@ class Profiles(Strict):
         "tw-profile/9",
         "tw-profile/10",
         "tw-profile/11",
+        "tw-profile/12",
     ]
     formulas: FormulationBatch | None = None
     observed: str
@@ -213,7 +261,9 @@ class Profiles(Strict):
         default_factory=dict
     )
     contrasts: dict[str, MechanismContrast] = Field(default_factory=dict)
-    mechanism_sources: dict[str, MechanismSource] = Field(default_factory=dict)
+    mechanism_sources: dict[str, MechanismSource | ComponentRoleSource] = Field(
+        default_factory=dict
+    )
     additional_sources: dict[str, MechanismSource] = Field(default_factory=dict)
 
     def extend(self, batch: MechanismBatch, base_sha256: str) -> Profiles:
@@ -229,6 +279,7 @@ class Profiles(Strict):
                 ("tw-profile/7", "tw-profile/8"),
                 ("tw-profile/8", "tw-profile/9"),
                 ("tw-profile/9", "tw-profile/10"),
+                ("tw-profile/11", "tw-profile/12"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -279,6 +330,12 @@ class Profiles(Strict):
             codes.update(names)
         for name, entry in batch.entries.items():
             item = entry.ingredient
+            if isinstance(entry.source, ComponentRoleSource) and (
+                not entry.source.supports(item)
+                or entry.additional_source
+                or entry.contrast
+            ):
+                raise ValueError("Unsupported manufacturer component role")
             if (
                 name in result.ingredients
                 or name in result.references
@@ -457,6 +514,8 @@ class Profiles(Strict):
                 **item.model_dump(exclude={"names"}),
                 "section": source.section if source else "12.1",
             }
+            if isinstance(source, ComponentRoleSource):
+                result["mechanisms"][name]["evidence_scope"] = source.source_type
             if other := self.additional_sources.get(name):
                 result["mechanisms"][name]["additional_source"] = other.model_dump(
                     mode="json"

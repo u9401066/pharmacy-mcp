@@ -344,7 +344,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/11"
+    assert data["schema"] == "tw-profile/12"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -674,3 +674,47 @@ def test_v10_salt_proof_and_separate_antibiotic_actions():
         book.mechanism_sources["piperacillin"].id
         == book.mechanism_sources["tazobactam"].id
     )
+
+
+@pytest.mark.asyncio
+async def test_manufacturer_role_cannot_imply_target_or_other_salt(
+    tmp_path, monkeypatch
+):
+    import runpy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, digest = load_profiles("20261214-formulas")
+    book, _ = load_profiles()
+    assert "noscapine" not in old.ingredients
+    raw = Path(
+        "src/pharmacy_mcp/data/tw_profile_mechanisms_20261214i.json"
+    ).read_bytes()
+    batch = MechanismBatch.model_validate_json(raw)
+    assert old.extend(batch, digest) == book
+    source = book.mechanism_sources["noscapine"]
+    verify = runpy.run_path("scripts/tw_profile_verify.py")["verify"]
+    with pytest.raises(ValueError, match="manufacturer"):
+        verify(source, b"wrong")
+    for field, value in [("target", "H1"), ("names", {"4800002410": "NOSCAPINE HCL"})]:
+        altered = batch.model_copy(deep=True)
+        setattr(altered.entries["noscapine"].ingredient, field, value)
+        with pytest.raises(ValueError, match="manufacturer"):
+            old.extend(altered, digest)
+    h = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {
+            "K": [("4800002400", "NOSCAPINE")],
+            "L": [("4800002400", "NOSCAPINE HCL")],
+            "M": [("4800002800", "POTASSIUM GUAIACOLSULFONATE")],
+        },
+    )
+    out = await h.query("K", sources=["tw-profile"], context={"compare_permit": "M"})
+    data = out.data["provider_results"]["tw-profile"]
+    m = data["products"][0]["mechanisms"]["noscapine"]
+    assert m["target"] is None and m["evidence_scope"] == "manufacturer_component_role"
+    assert data["comparison"]["components"][0]["target"] == "unknown"
+    assert any("原廠" in w for w in out.warnings)
+    assert not (await read(h, "L", interactor="digoxin"))["ddi"]

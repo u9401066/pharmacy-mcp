@@ -50,13 +50,19 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         if through == date:
             break
     else:
-        if through is not None:
+        if through not in (None, "20261214-formulas", "20261214i"):
             raise ValueError("Unknown profile batch")
         raw = data.joinpath("tw_profile_formulations_20261214.json").read_bytes()
         book = book.with_formulas(
             FormulationBatch.model_validate_json(raw), digest.hexdigest()
         )
         digest.update(raw)
+        if through != "20261214-formulas":
+            raw = data.joinpath("tw_profile_mechanisms_20261214i.json").read_bytes()
+            book = book.extend(
+                MechanismBatch.model_validate_json(raw), digest.hexdigest()
+            )
+            digest.update(raw)
     book.check_sources(load_graph().reports["labels"])
     return book, digest.hexdigest()
 
@@ -157,6 +163,12 @@ class TaiwanProfileProvider:
 
         def labels(values: dict[str, Any]) -> None:
             for label in values.values():
+                if label.get("source_type") == "manufacturer_component_role":
+                    cite("JP · " + label["title"], label["url"], label["version"])
+                    warnings.append(
+                        "日本原廠成分用途限該複方。分子標的未確立，不推論台灣產品用途、療效或可替代性。"
+                    )
+                    continue
                 cite(
                     label["jurisdiction"] + " label · " + label["title"],
                     label["url"],

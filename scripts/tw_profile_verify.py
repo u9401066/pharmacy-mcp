@@ -2,14 +2,43 @@
 
 import argparse
 import json
+import re
 from hashlib import sha256
 from pathlib import Path
 
-from pharmacy_mcp.domain.models.tw_profile import SynonymSource
+from pharmacy_mcp.domain.models.tw_profile import ComponentRoleSource, SynonymSource
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
 
 def verify(source, payload):
+    if isinstance(source, ComponentRoleSource):
+        html = payload.decode("utf-8")
+        rows = re.findall(
+            r"<tr[^>]*>(.*?)</tr>"
+            if source.id == "evea"
+            else r"<table[^>]*>(.*?)</table>",
+            html,
+            re.S,
+        )
+        text = [" ".join(re.sub(r"<[^>]*>", " ", row).split()) for row in rows]
+        expected = {
+            "アリルイソプロピルアセチル尿素": ("60mg", "鎮静成分です。"),
+            "ノスカピン": ("48mg", "せきをしずめます。"),
+            "グアヤコールスルホン酸カリウム": ("240mg", "たんを切れやすくします。"),
+        }
+        dose, role = expected[source.term]
+        if (
+            sha256(payload).hexdigest() != source.sha256
+            or sum(
+                row.startswith(source.term + " ")
+                and dose in row.split()
+                and row.endswith(role)
+                for row in text
+            )
+            != 1
+        ):
+            raise ValueError("Changed manufacturer component row")
+        return "manufacturer_component_role"
     if isinstance(source, SynonymSource):
         records = json.loads(payload)["InformationList"]["Information"]
         if (
@@ -64,6 +93,11 @@ def main():
     args = parser.parse_args()
     book, _ = load_profiles()
     for name, source in {**book.mechanism_sources, **book.alias_sources}.items():
+        if isinstance(source, ComponentRoleSource):
+            print(
+                name, verify(source, (args.folder / f"{source.id}.html").read_bytes())
+            )
+            continue
         if isinstance(source, SynonymSource):
             print(
                 name, verify(source, (args.folder / f"{source.id}.json").read_bytes())

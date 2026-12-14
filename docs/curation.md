@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第十一版](architecture/audits/tw-profile-gaps-r4-v11.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第十二版](architecture/audits/tw-profile-gaps-r4-v12.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v11.json .cache/v11-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v10.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v12.json .cache/v12-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v11.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -123,6 +123,10 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r10.db .cache/repl
 
 ### 第八期單一配方證據
 
+[第十二版](architecture/audits/tw-profile-gaps-r4-v12.json)對照 1,402 張，第十一版 982 張通過，本版 997 張通過，零退步。新增 apronalide 9 張、noscapine 3 張、phenyltoloxamine 3 張。全組仍有 219 張成分不足，186 張含混。78 張由缺碼轉含混。carbinoxamine 與 potassium guaiacolsulfonate 的收錄不單獨解除多成分限制。[114 筆查詢重播](architecture/audits/tw-profile-cases-r10-v12.json)包括全部新增藥證。可查衛署藥製字第015740號，核對 noscapine 與鹽酸鹽界線。
+
+原廠產品頁 [イブA錠](https://www.ssp.co.jp/eve/products/evea/) 及[新ルル-A錠s](https://www.daiichisankyo-hc.co.jp/products/details/lulu_a_tab_s/) 分別以 evea.html 和 lulu_a_tab_s.html 存在本機驗證目錄。美國兩份標示按英文成分名加 .json 存放。逐一比對 tw_profile_mechanisms_20261214i.json 的來源，執行 `uv run python scripts/tw_profile_verify.py 路徑`。保留原廠的日文名稱、版本雜湊、觀測時間，日期未知時留空。產品頁限成分角色，查詢回傳 evidence_scope，不建立分子標的、適應症或台灣產品組合。歷史美國標示不保證核准或現行供應。
+
 [第十一版](architecture/audits/tw-profile-gaps-r4-v11.json)從第十版唯一停止原因為超過四成分的 113 張逐張回查。[觀測清單](architecture/audits/tw-formulations-r9-v11.json)有 46 份 HTML 及 62 份 PDF，含 4 張多文件、9 張無連結。PDF 中 34 份有文字，28 份無可擷取文字。僅收單一文件、單一配方且來源一致的 28 張 HTML 和 10 張文字 PDF，合計 17 張膠囊、16 張內服液、3 張錠劑、1 張糖漿、1 張顆粒。核對 210 個成分列。固定 1,402 張由 944 增至 982，退步 0，312 張不完整及 108 張含混。683 張已映射藥證仍涉及多重或未知標的。這批增加的是產品組成證據，沒有新增臨床研究或獨立覆核。
 
 原四成分一般規則保留。另建逐證列明的證據，限本版所列五或六項不同成分。要求唯一藥證、TFDA 37 劑型、39 唯一連結、43 全部原始欄位指紋、各碼名及含量單位均相符。HTML 需完整 1.1 節及 1.2 節界線，PDF 需完整證號與第一頁連續成分段，僅讀文字層。含量逐項以十進位比對，不取近似值。r4 及 r9 的三檔版本分別綁定，新增匯出需另批取證。截斷、缺列、重複、已知仿單版本相衝或換版時停止。離線吻合不保證現行有效，也不能當作劑量、複方療效或安全結論。
@@ -185,12 +189,12 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r8.db .cache/cases
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第十版、第十一版。第二步固定第十一版，用新版原始 TFDA 43 逐列重播 r10。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r10-v11.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第十一版、第十二版。第二步固定第十二版，用新版原始 TFDA 43 逐列重播 r10。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r10-v12.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r10.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v11.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v12.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

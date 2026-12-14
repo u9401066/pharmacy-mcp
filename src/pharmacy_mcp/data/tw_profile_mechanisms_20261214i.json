@@ -1,0 +1,142 @@
+{
+  "version": "tw-profile/12",
+  "base_sha256": "62d51245a7d619d9c191d0d55a1564069979b6fa0133fceb699ed3973946cbba",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {
+    "carbinoxamine": {
+      "ingredient": {
+        "names": {
+          "0400000610": "CARBINOXAMINE MALEATE"
+        },
+        "target": null,
+        "action": "抗組織胺，可能與組織胺競爭 H1 受體。",
+        "active_entity": "carbinoxamine",
+        "label": "carbinoxamine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "a6ac5a29-dc4e-425f-bcaf-d362b08e887c",
+        "title": "CARBINOXAMINE MALEATE",
+        "version": "3",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:a6ac5a29-dc4e-425f-bcaf-d362b08e887c",
+        "effective_on": "2025-07-18",
+        "section": "Description, Mechanism of Actions",
+        "sha256": "4e482accbd77b70e0a98737679d4f0be863385ff495cca14df7b7e01b29a3aea",
+        "fields_sha256": {
+          "description": "15323216c4a5b67407e3b3b5024d13f8de0042af2ad011f2f686ae698506d15e",
+          "mechanism_of_action": "b8fd9d37e9acd0f492b4f788cb79c4d66527aada1b16d4e4e44dff646fd28127"
+        },
+        "observed_at": "2026-12-14T03:05:50.367540+00:00",
+        "limitation": "美國馬來酸鹽標示保留可能性，不作已確定標的。"
+      }
+    },
+    "phenyltoloxamine": {
+      "ingredient": {
+        "names": {
+          "0400003110": "PHENYLTOLOXAMINE CITRATE"
+        },
+        "target": "histamine H1 receptor",
+        "action": "antagonism",
+        "active_entity": "phenyltoloxamine",
+        "label": "phenyltoloxamine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "eeae604c-98fa-40dc-b205-9aa8184c9b10",
+        "title": "ZFLEX",
+        "version": "1",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:eeae604c-98fa-40dc-b205-9aa8184c9b10",
+        "effective_on": "2010-04-12",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "fd84bf974e5c639c7c842313b022deec75f70bc33bcc7b760427bbb2806162f9",
+        "fields_sha256": {
+          "description": "5865547814a418129d1c6715eed86a64f688570d600ff6a158526247332ea3cd",
+          "clinical_pharmacology": "298503387ece20463f4d5f3529d638b2a57531c99e083875ea96af79afde4712"
+        },
+        "observed_at": "2026-12-14T03:05:50.269543+00:00",
+        "limitation": "僅取美國 2010 年複方標示中枸櫞酸鹽段落。未查證核准或現行供應，不能據此推論台灣產品用途。"
+      }
+    },
+    "apronalide": {
+      "ingredient": {
+        "names": {
+          "2824800300": "APRONALIDE ( EQ TO ALLYLISOPROPYLACETYLUREA)"
+        },
+        "target": null,
+        "action": "原廠列為日本 ibuprofen 複方中的鎮靜輔助成分。",
+        "active_entity": "apronalide",
+        "label": "apronalide",
+        "prodrug": null
+      },
+      "source": {
+        "source_type": "manufacturer_component_role",
+        "id": "evea",
+        "title": "エスエス製薬 · イブA錠",
+        "jurisdiction": "JP",
+        "section": "成分（2錠中） · アリルイソプロピルアセチル尿素",
+        "term": "アリルイソプロピルアセチル尿素",
+        "url": "https://www.ssp.co.jp/eve/products/evea/",
+        "effective_on": null,
+        "observed_at": "2026-12-14T03:04:40.361736+00:00",
+        "version": "sha256:b422ce39531bbe8c2166b76463379596e58837194eacc970adbdac8ac8cb6716",
+        "sha256": "b422ce39531bbe8c2166b76463379596e58837194eacc970adbdac8ac8cb6716",
+        "limitation": "TFDA 同列 allylisopropylacetylurea。不得推論台灣產品含 ibuprofen 或有相同加成。"
+      }
+    },
+    "noscapine": {
+      "ingredient": {
+        "names": {
+          "4800002400": "NOSCAPINE"
+        },
+        "target": null,
+        "action": "原廠列為日本複方中的鎮咳成分。",
+        "active_entity": "noscapine",
+        "label": "noscapine",
+        "prodrug": null
+      },
+      "source": {
+        "source_type": "manufacturer_component_role",
+        "id": "lulu_a_tab_s",
+        "title": "第一三共ヘルスケア · 新ルル-A錠s",
+        "jurisdiction": "JP",
+        "section": "成分・分量 · ノスカピン",
+        "term": "ノスカピン",
+        "url": "https://www.daiichisankyo-hc.co.jp/products/details/lulu_a_tab_s/",
+        "effective_on": null,
+        "observed_at": "2026-12-14T03:06:26.412481+00:00",
+        "version": "sha256:5b9f9602baaffc7710eadf9aaf7cf3aa6ab3d1fd2e56784261769c11b06506a2",
+        "sha256": "5b9f9602baaffc7710eadf9aaf7cf3aa6ab3d1fd2e56784261769c11b06506a2",
+        "limitation": "僅限 noscapine，不含鹽酸鹽，未指派受體。"
+      }
+    },
+    "potassium guaiacolsulfonate": {
+      "ingredient": {
+        "names": {
+          "4800002800": "POTASSIUM GUAIACOLSULFONATE"
+        },
+        "target": null,
+        "action": "原廠列為日本複方中的促進排痰成分。",
+        "active_entity": "potassium guaiacolsulfonate",
+        "label": "potassium guaiacolsulfonate",
+        "prodrug": null
+      },
+      "source": {
+        "source_type": "manufacturer_component_role",
+        "id": "lulu_a_tab_s",
+        "title": "第一三共ヘルスケア · 新ルル-A錠s",
+        "jurisdiction": "JP",
+        "section": "成分・分量 · グアヤコールスルホン酸カリウム",
+        "term": "グアヤコールスルホン酸カリウム",
+        "url": "https://www.daiichisankyo-hc.co.jp/products/details/lulu_a_tab_s/",
+        "effective_on": null,
+        "observed_at": "2026-12-14T03:06:26.412481+00:00",
+        "version": "sha256:5b9f9602baaffc7710eadf9aaf7cf3aa6ab3d1fd2e56784261769c11b06506a2",
+        "sha256": "5b9f9602baaffc7710eadf9aaf7cf3aa6ab3d1fd2e56784261769c11b06506a2",
+        "limitation": "僅限鉀鹽。未確認分子標的或台灣產品療效。"
+      }
+    }
+  },
+  "additional_names": {}
+}

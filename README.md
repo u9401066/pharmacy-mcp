@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Ingredient profiles v12](docs/curation.md) map 997 of 1,402 permits, up from 982. Manufacturer component roles retain unknown molecular targets. 405 permits remain unresolved.
+
 [FDA reviews](docs/architecture/ddi-evidence.md) add four human PK trials for three pairs. The digoxin and conivaptan query separates single-dose and steady-state results. Eight endpoint questions and six discrepancies remain open.
 
 [Local r10](docs/curation.md) adds 84 unreviewed indication candidates after full normalized text checks. It separates 36 text discrepancies and 13 changed page hashes.
