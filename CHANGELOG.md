@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Verify every consecutive cohort change through v43 when building or auditing the source archive. Reject a broken baseline even if individual files match their recorded hashes.
 - [Unit evidence](docs/curation.md#unit-evidence) separates per-gram registration from per-pack content and traces per-mL, tablet and capsule amounts. Eight of 17 reviews resolved ambiguity, bringing fixed coverage to 1,194/1,402 (85.16%).
 - [Package reviews](docs/curation.md#package-reviews) add three liquid formulations, bringing fixed coverage to 1,186/1,402. Five package discrepancies and two unresolved ASTRAZAN annotations remain visible.
 - Source distributions now restore 39 frozen cohort reports through v41, including the latest shell and stereochemistry stops.

@@ -793,14 +793,14 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/case
 
 ### 固定分母驗收
 
-原始碼發行包將第 3 版擴充群組與第 4 至 41 版的 13,356 個缺口列位置指向 2,412 筆不同內容。完整報告與[共用列及版本索引](architecture/audits/tw-gap-history-r4-v3-41.json)均保留在 Git。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 39 份，按原始順序、SHA-256 與暫存原件逐一核對。舊版 v17–31、v17–35、v3–38 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
+原始碼發行包將第 3 版擴充群組與第 4 至 43 版的 13,780 個缺口列位置指向 2,417 筆不同內容。完整報告與[共用列及版本索引](architecture/audits/tw-gap-history-r4-v3-43.json)均保留在 Git。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 41 份，按原始順序、SHA-256 與暫存原件逐一核對。建檔與驗收均重算 40 組相鄰版本的固定分母差異，若來源、前一版指紋、已解或退步名單不符則停止。舊版 v17–31、v17–35、v3–38、v3–41 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
 
 ```bash
 # Git 與 sdist 都可還原
-uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v3-41
+uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v3-43
 # 由 Git 原件重建索引
-uv run --locked python scripts/tw_gap_history.py pack .cache/history-v3-41.json
-cmp .cache/history-v3-41.json docs/architecture/audits/tw-gap-history-r4-v3-41.json
+uv run --locked python scripts/tw_gap_history.py pack .cache/history-v3-43.json
+cmp .cache/history-v3-43.json docs/architecture/audits/tw-gap-history-r4-v3-43.json
 ```
 
 ### Wheel 的台灣藥品批次

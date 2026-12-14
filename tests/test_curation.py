@@ -205,6 +205,15 @@ def test_gap_history_preserves_frozen_rows_and_rejects_changed_indices(
     del changed["reports"][name]
     with pytest.raises(ValueError, match="Missing"):
         history.verify(history.encode(changed), tmp_path)
+    # Both the source and its digest now agree, but the delta names a different baseline.
+    latest = history.REPORTS[-1]
+    original = (tmp_path / latest).read_bytes()
+    broken = json.loads(original)
+    broken["delta"]["baseline_sha256"] = "0" * 64
+    (tmp_path / latest).write_bytes(history.encode(broken))
+    with pytest.raises(ValueError, match="unbound delta"):
+        history.pack(tmp_path)
+    (tmp_path / latest).write_bytes(original)
     (tmp_path / name).write_bytes(b"changed")
     assert history.read_report(tmp_path, name) == b"changed"
     with pytest.raises(ValueError, match="differs"):
@@ -223,11 +232,13 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     path = tmp_path / history.HISTORY
     path.write_bytes((AUDITS / history.HISTORY).read_bytes())
     latest = history.REPORTS[-1]
-    assert latest == "tw-profile-gaps-r4-v41.json"
+    assert latest == "tw-profile-gaps-r4-v43.json"
     restored, _ = OPS["read"](tmp_path / latest)
     by_permit = {row["permit"]: row for row in restored["gaps"]}
     assert "shell_conflict" in by_permit["衛署藥製字第047884號"]["stop_reasons"]
     assert by_permit["衛署藥輸字第024045號"]["missing_codes"] == ["4800003310"]
+    assert "衛署藥製字第049630號" not in by_permit
+    assert "name_conflict" in by_permit["衛署藥製字第027096號"]["stop_reasons"]
     name = "tw-profile-gaps-r4-v35.json"
     report, digest = OPS["read"](tmp_path / name)
     current, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v36.json")

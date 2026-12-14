@@ -6,10 +6,10 @@ from hashlib import sha256
 from pathlib import Path
 
 AUDITS = Path(__file__).resolve().parents[1] / "docs/architecture/audits"
-HISTORY = "tw-gap-history-r4-v3-41.json"
-HISTORY_SHA256 = "ec577b7e46b9edd2a480bfa2f1b78d2fa8ad5ea7a4dd9016d6267df0441e3d08"
+HISTORY = "tw-gap-history-r4-v3-43.json"
+HISTORY_SHA256 = "cca5a286235258ce1730ec28bcf6de7715137696e2d50f098d410071cf13476d"
 REPORTS = ("tw-profile-expanded-r4-v3.json",) + tuple(
-    f"tw-profile-gaps-r4-v{n}.json" for n in range(4, 42)
+    f"tw-profile-gaps-r4-v{n}.json" for n in range(4, 44)
 )
 
 
@@ -48,9 +48,19 @@ def verify(payload, audits):
     data = json.loads(payload)
     if tuple(data["reports"]) != REPORTS:
         raise ValueError("Missing or unexpected historical reports")
+    from curation import gate
+
+    previous = None
+    previous_digest = None
     for name in REPORTS:
-        if restore(data, name) != (audits / name).read_bytes():
+        raw = restore(data, name)
+        if raw != (audits / name).read_bytes():
             raise ValueError("History differs from frozen original: " + name)
+        current = json.loads(raw)
+        if previous is not None:
+            gate(previous, current, previous_digest)
+        previous = current
+        previous_digest = sha256(raw).hexdigest()
 
 
 def read_history(audits):
