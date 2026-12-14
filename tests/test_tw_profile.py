@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/65"
+    assert data["schema"] == "tw-profile/66"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -5112,3 +5112,243 @@ def test_citrate_registration_does_not_resolve_an_alias_or_another_salt():
     modified.citrate.products[liquid["permit"]].stop = None
     with pytest.raises(ValueError, match="citrate evidence"):
         old.extend(modified, version)
+
+
+def test_printed_salt_requires_bound_capsule_and_prior_spelling_stop():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214ah")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214ai.json")
+    )
+    book = old.extend(batch, version)
+    data = {
+        "permit": "衛署藥製字第052586號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 58678,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": "“龍杏”維生素綜合感冒膠囊",
+                    "劑型": "膠囊劑",
+                    "有效日期": "2030/04/02",
+                    "申請商名稱": "龍杏生技製藥股份有限公司",
+                    "申請商統一編號": "51652905",
+                    "異動日期": "2025/02/19",
+                    "發證日期": "2010/04/02",
+                    "舊證字號": "",
+                    "英文品名": "Vitamin Anticold Capsules“L.S.”",
+                    "製程": "",
+                    "製造商名稱": "龍杏生技製藥股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 7720,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": "“龍杏”維生素綜合感冒膠囊",
+                    "劑型": "膠囊劑",
+                    "申請商名稱": "龍杏生技製藥股份有限公司",
+                    "申請商統一編號": "51652905",
+                    "異動日期": "2025/02/19",
+                    "發證日期": "2010/04/02",
+                    "英文品名": "Vitamin Anticold Capsules“L.S.”",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "龍杏生技製藥股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 2424,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/a486f142-4c82-432b-902e-4e7f862be97f_1?c=2"
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第052586號"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 44014,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "60.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "4800002800",
+                    "成分名稱": "POTASSIUM GUAIACOLSULFONATE",
+                    "處方標示": "Each capsule contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 44015,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "300.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "Each capsule contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 44016,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "10.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "1212001813",
+                    "成分名稱": "DL-METHYLEPHEDRINE HCL",
+                    "處方標示": "Each capsule contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 44017,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "30.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "Each capsule contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 44018,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "2.500000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "Each capsule contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 44019,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "15.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "4800001010",
+                    "成分名稱": "DEXTROMETHORPHAN HBR",
+                    "處方標示": "Each capsule contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 44020,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "4.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "8810200400",
+                    "成分名稱": "RIBOFLAVIN (VIT B2)",
+                    "處方標示": "Each capsule contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 44021,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "8.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "8810191010",
+                    "成分名稱": "VITAMIN B1 (THIAMINE HCL)",
+                    "處方標示": "Each capsule contains：",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [],
+        "facts_truncated": False,
+    }
+    permit = data["permit"]
+    before = old.resolve(data)
+    assert before["formulation_stop"] == "spelling"
+    after = book.resolve(data)
+    assert after["prior_page_stop"] == before["page_stop"]
+    assert after["mapping"] == "mapped" and len(after["interaction_queries"]) == 8
+    assert not after["us_references"] and "formulation_stop" not in after
+    evidence = after["spelling_check"]
+    assert (
+        evidence["insert_text"] == "Thiamine HC1"
+        and evidence["packaging_text"] == "Thiamine HCl"
+    )
+    assert evidence["printed_mg"]["8810191010"] == "8"
+    assert (
+        len(evidence["history"]) == 2
+        and "廠商自行上傳" in evidence["history"][1]["filename"]
+    )
+    for key, value in [
+        ("含量", "0.800000"),
+        ("含量單位", "MCG"),
+        ("成分名稱", "THIAMINE HC1"),
+    ]:
+        bad = deepcopy(data)
+        next(
+            e["attributes"]
+            for e in bad["edges"]
+            if e["attributes"].get("成分代碼") == "8810191010"
+        )[key] = value
+        assert not book.resolve(bad)["interaction_queries"]
+    for source in (36, 37, 39, 43):
+        changed = deepcopy(data)
+        changed["edges"] = [e for e in changed["edges"] if e["source"] != source]
+        assert not book.resolve(changed)["interaction_queries"]
+    for bad in (
+        dict(data, facts_truncated=True),
+        dict(data, edges_truncated=True),
+        dict(data, edges=data["edges"] + [data["edges"][-1]]),
+    ):
+        assert not book.resolve(bad)["interaction_queries"]
+    for k in ("017127", "031494", "018361"):
+        panel = book.spellings[f"衛署藥製字第{k}號"]
+        assert panel.stop == "spelling" and panel.insert_text != panel.packaging_text
+    for k in ("005127", "013908", "015469"):
+        panel = book.spellings[f"衛署藥製字第{k}號"]
+        assert panel.stop == "spelling" and panel.insert_text == panel.packaging_text
+    for mutate in ("drop", "rename", "override"):
+        changed_batch = batch.model_copy(deep=True)
+        panel = changed_batch.spellings[permit]
+        if mutate == "drop":
+            panel.history.pop()
+        elif mutate == "rename":
+            panel.history[0].printed = "Thiamine nitrate"
+        else:
+            changed_batch.spellings["衛署藥製字第017127號"].stop = None
+        with pytest.raises(ValueError, match="spelling evidence"):
+            old.extend(changed_batch, version)

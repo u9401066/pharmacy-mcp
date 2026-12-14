@@ -157,6 +157,9 @@ async def replay():
         (p, e.previous_mapping if e.stop else "mapped", None, None)
         for p, e in packages.items()
     )
+    printed = {p for p, panel in book.spellings.items() if not panel.stop}
+    if printed != {"衛署藥製字第052586號"}:
+        raise ValueError("Changed spelling decisions")
     stops = {
         p: v
         for b in book.combinations
@@ -171,7 +174,9 @@ async def replay():
     additional.extend(
         (
             p,
-            "incomplete"
+            "mapped"
+            if p in printed
+            else "incomplete"
             if isinstance(
                 stops[p],
                 (
@@ -265,7 +270,7 @@ async def replay():
         product = data["products"][0]
         if product["mapping"] != expected:
             raise ValueError(f"Review mapping change for {permit}")
-        if permit in stops:
+        if permit in stops and permit not in printed:
             stop = stops[permit]
             if (
                 product.get("page_stop") != stop.model_dump(mode="json")
@@ -848,6 +853,41 @@ async def replay():
                     raise ValueError("Incomplete package group")
                 multi["variant_rows"] = groups
             multi["package_review"] = product["package_review"]
+        if permit in book.spellings:
+            spelling = book.spellings[permit]
+            refs = {(s.uri, s.version) for s in response.sources}
+            if (
+                product.get("spelling_check") != spelling.model_dump(mode="json")
+                or product.get("formulation_stop") != spelling.stop
+                or not any(spelling.next_step in w for w in response.warnings)
+                or any(
+                    (doc.url, h) not in refs
+                    for doc in [*spelling.documents, *spelling.history]
+                    for h in (doc.document_sha256, doc.repeat_sha256)
+                )
+                or (
+                    spelling.stop
+                    and (product["interaction_queries"] or product["mechanisms"])
+                )
+            ):
+                raise ValueError("Missing printed spelling evidence")
+            multi["spelling_check"] = product["spelling_check"]
+            if permit in printed:
+                stop = stops[permit]
+                if (
+                    product.get("prior_page_stop") != stop.model_dump(mode="json")
+                    or (stop.url, stop.document_sha256) not in refs
+                    or "page_stop" in product
+                    or product["us_references"]
+                    or len(product["interaction_queries"]) != 8
+                    or {q["query"] for q in product["interaction_queries"]}
+                    != set(product["mechanisms"])
+                    or {c["raw"]["成分代碼"] for c in product["components"]}
+                    != set(spelling.printed_mg)
+                    or any("暫停映射" in w for w in response.warnings)
+                ):
+                    raise ValueError("Changed capsule identity or scope")
+                multi["prior_page_stop"] = product["prior_page_stop"]
         if permit in citrate_products:
             check_c = citrate_products[permit]
             evidence = product["citrate_check"]
@@ -1252,7 +1292,7 @@ async def replay():
                         else {}
                     ),
                 }
-                if permit in stops
+                if permit in stops and permit not in printed
                 else {}
             ),
             **(

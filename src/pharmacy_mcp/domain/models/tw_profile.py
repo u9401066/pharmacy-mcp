@@ -11,7 +11,11 @@ from typing import Annotated, Any, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
-from pharmacy_mcp.domain.models.tw_columns import CitrateCheck, ColumnCheck
+from pharmacy_mcp.domain.models.tw_columns import (
+    CitrateCheck,
+    ColumnCheck,
+    PrintedSpelling,
+)
 from pharmacy_mcp.domain.models.tw_composition import (
     GRANULES,
     RELECOLD,
@@ -593,6 +597,7 @@ class UnitStop(Strict):
 
 
 class MechanismBatch(Strict):
+    spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
@@ -653,6 +658,7 @@ class MechanismBatch(Strict):
         "tw-profile/63",
         "tw-profile/64",
         "tw-profile/65",
+        "tw-profile/66",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -733,6 +739,7 @@ class Profiles(Strict):
         "tw-profile/63",
         "tw-profile/64",
         "tw-profile/65",
+        "tw-profile/66",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -740,6 +747,7 @@ class Profiles(Strict):
     shared_liquids: SharedLiquidBatch | None = None
     units: dict[str, ProductUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
+    spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
@@ -883,6 +891,7 @@ class Profiles(Strict):
                 ("tw-profile/62", "tw-profile/63"),
                 ("tw-profile/63", "tw-profile/64"),
                 ("tw-profile/64", "tw-profile/65"),
+                ("tw-profile/65", "tw-profile/66"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -976,6 +985,17 @@ class Profiles(Strict):
             "tw-profile/62": set(DECLARATION_PINS),
             "tw-profile/64": {CASPIN},
         }
+        if batch.version == "tw-profile/66":
+            if (
+                batch.entries
+                or self.spellings
+                or rows_digest([batch.model_dump(mode="json")["spellings"]])
+                != "89769f93744f7deeebfb9032f463dcad77559f2b55a57ff837e027a8fbc9861a"
+            ):
+                raise ValueError("Changed printed spelling evidence")
+            result.spellings = deepcopy(batch.spellings)
+        elif batch.spellings:
+            raise ValueError("Unexpected printed spelling evidence")
         if batch.version == "tw-profile/65":
             if (
                 batch.entries
@@ -1205,6 +1225,7 @@ class Profiles(Strict):
             and not batch.preparations
             and not batch.compositions
             and not batch.botanicals
+            and not batch.spellings
             and not batch.citrate
             and not batch.column_checks
             and not batch.mixtures
@@ -2125,6 +2146,12 @@ class Profiles(Strict):
                 )
                 if package.stop:
                     result["formulation_stop"] = package.stop
+                    if (
+                        (note := self.spellings.get(record["permit"]))
+                        and note.stop
+                        and note.matches(record, result)
+                    ):
+                        result["spelling_check"] = note.model_dump(mode="json")
                     return result
                 if "page_stop" in result:
                     result["prior_package_stop"] = result.pop("page_stop")
@@ -2183,6 +2210,15 @@ class Profiles(Strict):
                         component.update(
                             ingredient="tipepidine citrate", mapping_status="matched"
                         )
+                result["mapping"] = reason = "mapped"
+                variant = True
+        if (
+            printed_spelling := self.spellings.get(record["permit"])
+        ) and printed_spelling.matches(record, result):
+            result["spelling_check"] = printed_spelling.model_dump(mode="json")
+            if not printed_spelling.stop:
+                result["prior_page_stop"] = result.pop("page_stop")
+                result.pop("formulation_stop")
                 result["mapping"] = reason = "mapped"
                 variant = True
         tablet = self.repeats and self.repeats.permits.get(record["permit"])

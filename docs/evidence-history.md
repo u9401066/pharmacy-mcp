@@ -2,6 +2,8 @@
 
 下列各項為當批結論，依新到舊排列，保留當時的分母與待辦。最新查詢與驗收方式見[資料維運](curation.md)。
 
+[同一成分，兩種查詢結果](curation.md#citrate)。熱龍可核對每粒七項成分，六項能延伸查詢。天仙另有鉀鹽名稱衝突，整方仍須停止。
+
 [感平膠囊](curation.md#caspin)的仿單與兩張歷史原料藥證支持特定鹽名。每膠囊標示 13.5 mg，不換算游離鹼，不推定供應商。
 
 [日夜複方比較](curation.md#printed-columns)保留三款產品的共通成分與分欄差異。舒冒熱飲夜包是 pheniramine maleate，康利舒冒夜膠囊是 chlorpheniramine maleate。三證仍有登記差異，只顯示標示，不合併計量或推定交互作用。
@@ -178,6 +180,8 @@
 ## English
 
 Each entry records the evidence and limits at the time of that update, newest first. See [curation](curation.md) for the current baseline and replay instructions.
+
+[Two products share a citrate name](curation.md#citrate). All seven capsule ingredients match the printed panel. Six have follow-up queries. A separate potassium salt conflict blocks the liquid formulation.
 
 [Caspin Capsules](curation.md#caspin) link a printed salt name to two historical material registrations. The 13.5 mg per capsule refers to the salt. The records cannot establish a free base dose or supplier.
 

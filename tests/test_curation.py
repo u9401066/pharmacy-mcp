@@ -76,7 +76,7 @@ def test_phase3_before_and_after_are_pinned():
 
 
 def test_current_binding_rejects_stale_profiles_or_hidden_open_questions():
-    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v65.json")
+    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v66.json")
     queue, _ = OPS["read"](AUDITS / "ddi-20261214-xanthine-queue.json")
     bound = OPS["bind_current"](report, queue)
     assert bound["status"] == "bound_unreviewed"
@@ -244,7 +244,7 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     path = tmp_path / history.HISTORY
     path.write_bytes(history.history_bytes(AUDITS))
     latest = history.REPORTS[-1]
-    assert latest == "tw-profile-gaps-r4-v65.json"
+    assert latest == "tw-profile-gaps-r4-v66.json"
     restored, _ = OPS["read"](tmp_path / latest)
     by_permit = {row["permit"]: row for row in restored["gaps"]}
     assert "衛署藥製字第001343號" not in by_permit
@@ -258,7 +258,10 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     assert "excipient_letter" in by_permit["衛署藥製字第055050號"]["stop_reasons"]
     assert "single_flavor_only" in by_permit["衛署藥製字第039977號"]["stop_reasons"]
     assert "unclear_strength" in by_permit["衛署藥製字第052574號"]["stop_reasons"]
-    assert restored["mapping"] == {"mapped": 1219, "ambiguous": 96, "incomplete": 87}
+    assert restored["mapping"] == {"mapped": 1220, "ambiguous": 95, "incomplete": 87}
+    assert "衛署藥製字第052586號" not in by_permit
+    for k in ("005127", "013908", "015469", "017127", "018361", "031494"):
+        assert "spelling" in by_permit[f"衛署藥製字第{k}號"]["stop_reasons"]
     assert "衛署藥製字第051525號" not in by_permit
     for p in ("衛署藥製字第055022號", "衛署藥製字第057301號", "衛署藥輸字第024438號"):
         assert "unresolved_day_night" in by_permit[p]["stop_reasons"]
@@ -620,3 +623,34 @@ def test_digest_index_is_canonical_and_bounds_expansion(tmp_path, monkeypatch):
     monkeypatch.setattr(storage, "MAX_BYTES", len(index))
     with pytest.raises(ValueError, match="expanded length"):
         storage.unpack(packed)
+
+
+def test_history_popup_is_same_permit_and_never_promotes_an_upload(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    from tw_insert_history import pair
+
+    permit = "衛署藥製字第052586號"
+    route = "/insert/pdfcasefile/i_8279e38b-a298-42b2-8cb5-a0867c321f33"
+    body = f'''<input id="txtPdrNo" value="{permit}">
+    <a href="elsewhere"></a><div class="popup" data_popup="popup-history">
+    <a href="/im_detail_1/{permit}?item=1">檢視</a>
+    <a href="{route}">仿單(廠商自行上傳).pdf</a>
+    <a data-popup_close="popup-history">✖</a></div>'''
+    encoded = body.encode()
+    result = pair(permit, encoded, encoded)
+    assert result["links"] == [
+        {
+            "url": f"https://mcp.fda.gov.tw/im_detail_1/{permit}?item=1",
+            "filename": None,
+        },
+        {"url": "https://mcp.fda.gov.tw" + route, "filename": "仿單(廠商自行上傳).pdf"},
+    ]
+    for bad in (
+        body + body,
+        body.replace("052586", "017127"),
+        body.replace("廠商自行上傳", ""),
+        body.replace(route, "https://invalid.example/other"),
+        body.replace(route, route + "?x=2"),
+    ):
+        with pytest.raises(ValueError):
+            pair(permit, encoded, bad.encode())

@@ -124,6 +124,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214af",
         "20261214ag",
         "20261214ah",
+        "20261214ai",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -265,6 +266,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214ai"
+                and hashlib.sha256(raw).hexdigest()
+                != "d7f33d218c707d5ce064cc139bd530c6c6b254ccc0efbd6b1829a9b715fabb3f"
+            ):
+                raise ValueError("Changed printed spelling evidence")
             if (
                 key == "20261214ah"
                 and hashlib.sha256(raw).hexdigest()
@@ -805,7 +812,22 @@ class TaiwanProfileProvider:
                     )
                 else:
                     warnings.append(p["permit"] + " " + unit["stop"])
-            if stop := p.get("page_stop"):
+            if spelling := p.get("spelling_check"):
+                for panel in [*spelling["documents"], *spelling["history"]]:
+                    for key in ("document_sha256", "repeat_sha256"):
+                        cite(
+                            p["permit"] + " · " + panel["locator"],
+                            panel["url"],
+                            panel[key],
+                        )
+                warnings.append(
+                    p["permit"]
+                    + " "
+                    + spelling["finding"]
+                    + spelling["next_step"]
+                    + "包裝由 Agent 轉錄，未獨立覆核。"
+                )
+            if stop := p.get("page_stop") or p.get("prior_page_stop"):
                 if box := stop.get("box"):
                     cite(
                         p["permit"] + " · TFDA 包裝標籤 p.1",
@@ -818,7 +840,9 @@ class TaiwanProfileProvider:
                         stop["url"],
                         stop["latest_sha256"],
                     )
-                if stop.get("method") == "agent_page_transcription":
+                if stop.get("method") == "agent_page_transcription" and not p.get(
+                    "prior_page_stop"
+                ):
                     warnings.append(
                         "PDF 第一頁由 Agent 逐欄轉錄，未獨立覆核。停止處方合併及機制推論。"
                     )
@@ -827,7 +851,8 @@ class TaiwanProfileProvider:
                     stop["url"],
                     stop["document_sha256"],
                 )
-                warnings.append(p["permit"] + " 暫停映射。" + stop["next_step"])
+                if not p.get("prior_page_stop"):
+                    warnings.append(p["permit"] + " 暫停映射。" + stop["next_step"])
             for material in p.get("materials", {}).values():
                 if material["scope"] == "extract_input":
                     continue

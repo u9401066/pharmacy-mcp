@@ -1,5 +1,7 @@
 # Minimal requests
 
+For spelling_check, preserve insert_text, packaging_text and the historical file attribution. Use prior_page_stop for the superseded decision on 衛署藥製字第052586號. Never apply the spelling to another permit. Follow an active formulation_stop even when packaging appears to resolve it.
+
 Read citrate_check as permit-specific name evidence. For 衛署藥輸字第024045號 keep the unresolved global alias separate from the confirmed panel. Six follow-up queries omit tipepidine citrate. For 衛署藥製字第036501號 a separate potassium salt conflict still blocks the whole formulation.
 
 For 衛署藥製字第051525號, read mixture_check.material_records as historical spelling evidence. Keep the cancellation dates with those material permits. Do not infer a supplier, the product’s status, a free base dose or an interaction with another salt.

@@ -1075,6 +1075,70 @@ def pdf_payload(raw):
     return re.sub(rb"(/ID\[<[A-F0-9]{32}>)<[A-F0-9]{32}>\]", rb"\1<>]", raw, count=1)
 
 
+def verify_spelling(folder, book):
+    from tw_insert_history import pair
+    from tw_small_products import extract
+
+    for permit, check in book.spellings.items():
+
+        def read(doc, suffix, permit=permit, check=check):
+            captures = []
+            for tag, digest in (
+                ("first", doc.document_sha256),
+                ("again", doc.repeat_sha256),
+            ):
+                raw = (folder / f"spelling-{tag}-{permit[-7:-1]}-{suffix}").read_bytes()
+                if (
+                    sha256(raw).hexdigest() != digest
+                    or doc.observed_at >= doc.rechecked_at
+                ):
+                    raise ValueError("Changed spelling source " + suffix)
+                captures.append(raw)
+            first, second = captures
+            if suffix.endswith(".html"):
+                for body in captures:
+                    active = extract(permit, body)
+                    if (
+                        sha256(active.encode()).hexdigest() != check.section_sha256
+                        or check.insert_text.replace(" ", "") not in active
+                    ):
+                        raise ValueError("Changed spelling panel")
+            elif not first.startswith(b"%PDF-") or first != second:
+                raise ValueError("Changed printed source")
+            return first, second
+
+        for i, doc in enumerate(check.documents):
+            if i == 0 and check.section_sha256:
+                first, second = read(doc, "0.html")
+                if pair(permit, first, second)["links"] != [
+                    {"url": d.url, "filename": d.filename} for d in check.history
+                ]:
+                    raise ValueError("Changed history list")
+            else:
+                first, _ = read(doc, f"{i}.pdf")
+                if i == 0:
+                    content = run(
+                        ["pdftotext", "-layout", "-f", "1", "-l", "1", "-", "-"],
+                        input=first,
+                        capture_output=True,
+                        check=True,
+                    ).stdout.decode()
+                    if check.insert_text.replace(" ", "") not in re.sub(
+                        r"\s", "", content
+                    ):
+                        raise ValueError("Missing spelling in original insert")
+        j = 0
+        for doc in check.history:
+            if doc.filename:
+                read(doc, f"h{j}.pdf")
+                j += 1
+            else:
+                read(doc, "prev.html")
+        print(
+            permit, check.stop or "printed name", len(check.history), "historical links"
+        )
+
+
 def verify_citrate(folder, book):
     from tw_formulation_html import sections
     from tw_material_names import material_names
@@ -1566,6 +1630,7 @@ def main():
     verify_mixtures(args.folder, book)
     verify_column_checks(args.folder, book)
     verify_citrate(args.folder, book)
+    verify_spelling(args.folder, book)
     if book.caffeine_pet:
         verify_pet(args.folder, book.caffeine_pet)
     if book.units:

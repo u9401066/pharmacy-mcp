@@ -1,5 +1,6 @@
-"""Compare printed day/night columns while registration remains unresolved."""
+"""Compare printed labels against the exact permit and earlier review."""
 
+from decimal import Decimal
 from typing import Any, Literal
 
 from pharmacy_mcp.domain.models.tw_experimental import ExperimentalBinding, Strict
@@ -92,13 +93,10 @@ class ColumnCheck(Strict):
         }
 
 
-class CitrateProduct(Strict):
+class BoundPanel(Strict):
     documents: list[ColumnDocument]
-    basis: Literal["per_capsule", "per_ml"]
-    declared_mg: str
-    prior_stop: Literal["alias", "ingredient_name_conflict"]
-    stop: Literal["ingredient_name_conflict"] | None
     signatures: dict[Digest, Digest]
+    prior_stop: str
     finding: str
     next_step: str
 
@@ -133,6 +131,62 @@ class CitrateProduct(Strict):
             and result.get("formulation_stop") == self.prior_stop
             and self.signatures.get(record["formula_exports"]["37"])
             == self.signature(record, result)
+        )
+
+
+class CitrateProduct(BoundPanel):
+    basis: Literal["per_capsule", "per_ml"]
+    declared_mg: str
+    prior_stop: Literal["alias", "ingredient_name_conflict"]
+    stop: Literal["ingredient_name_conflict"] | None
+
+
+class PreviousInsert(ColumnDocument):
+    filename: str | None
+    printed: str
+
+
+class PrintedSpelling(BoundPanel):
+    history: list[PreviousInsert]
+    jurisdiction: Literal["TW"]
+    effective_on: None
+    review: Literal["unreviewed"]
+    scope: Literal["permit_only"]
+    basis: Literal["per_capsule", "per_tablet", "per_ml"]
+    prior_stop: Literal["spelling"]
+    stop: Literal["spelling"] | None
+    section_sha256: Digest | None
+    printed_mg: dict[Code, str]
+    disputed_code: Code
+    insert_text: str
+    packaging_text: str
+
+    def matches(self, record: dict[str, Any], result: dict[str, Any]) -> bool:
+        if not super().matches(record, result):
+            return False
+        rows = result["components"]
+        return (
+            (
+                self.stop is not None
+                or (
+                    bool(self.history)
+                    and all(h.printed == self.packaging_text for h in self.history)
+                    and self.packaging_text != self.insert_text
+                    and self.disputed_code in self.printed_mg
+                )
+            )
+            and result["mapping"] == "ambiguous"
+            and result.get("page_stop", {}).get("reason") == self.prior_stop
+            and len(rows)
+            == len(self.printed_mg)
+            == len({c["ingredient"] for c in rows})
+            and all(
+                c["mapping_status"] == "matched"
+                and c["raw"]["含量單位"] == "MG"
+                and Decimal(c["raw"]["含量"])
+                == Decimal(self.printed_mg[c["raw"]["成分代碼"]])
+                for c in rows
+            )
         )
 
 
