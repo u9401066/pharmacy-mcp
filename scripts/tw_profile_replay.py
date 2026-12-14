@@ -151,6 +151,34 @@ async def compare_transporter(harness):
     return results
 
 
+async def compare_cough_endpoints(harness):
+    dxm, gua = "衛署藥製字第003241號", "衛署藥製字第003809號"
+    expected = {dxm: {"24995954"}, gua: {"14665498", "19121573"}}
+    results = []
+    for first, second in [(dxm, gua), (gua, dxm)]:
+        response = await harness.query(
+            first, sources=["tw-profile"], context={"compare_permit": second}
+        )
+        data = response.data["provider_results"]["tw-profile"]
+        comparison = data["comparison"]
+        (row,) = [r for r in comparison["components"] if "capsaicin_comparison" in r]
+        item = row["capsaicin_comparison"]
+        if (
+            response.status != "partial"
+            or data["ddi"]
+            or comparison["therapeutic_equivalence"] != "not_assessed"
+            or row["target"] != "unknown"
+            or row["same_target_action"] is not None
+            or {s["pmid"] for s in item["left"]} != expected[first]
+            or {s["pmid"] for s in item["right"]} != expected[second]
+            or item["head_to_head"]
+            or item["relative_efficacy"] is not None
+        ):
+            raise ValueError("Changed capsaicin study scope")
+        results.append({"left": first, "right": second, "observation": item})
+    return results
+
+
 async def replay():
     harness = PharmacyHarness()
     summary = {}
@@ -323,6 +351,7 @@ async def replay():
         b.portions for b in book.combinations if isinstance(b, PortionBatch)
     )
     additional.extend((p, "incomplete", None, None) for p in portions if p not in stops)
+    endpoint_permits = {name: set() for name in book.endpoint_evidence}
     isomer_permits = {"dl-methylephedrine": set(), "pseudoephedrine": set()}
     pet_permits = set()
     glucose_permits = set()
@@ -459,6 +488,31 @@ async def replay():
             ):
                 raise ValueError("Missing AM404 evidence or limits")
         for name, item in product["mechanisms"].items():
+            if name in endpoint_permits:
+                endpoint = item["endpoint_evidence"]
+                refs = {(s.uri, s.version) for s in response.sources}
+                if (
+                    item["target"] is not None
+                    or endpoint != book.endpoint_evidence[name].model_dump(mode="json")
+                    or item["label"] not in data["labels"]
+                    or not any(endpoint["limitation"] in w for w in response.warnings)
+                    or (
+                        name == "ethenzamide"
+                        and item["contrast"]["status"] != "unresolved"
+                    )
+                    or any(
+                        (
+                            f"https://pubmed.ncbi.nlm.nih.gov/{study['pmid']}/",
+                            study["abstract_sha256"],
+                        )
+                        not in refs
+                        for study in endpoint["studies"]
+                    )
+                ):
+                    raise ValueError("Missing endpoint evidence or limits")
+                endpoint_permits[name].add(permit)
+            elif "endpoint_evidence" in item:
+                raise ValueError("Unrelated endpoint evidence")
             if name not in isomer_permits:
                 if "isomer_evidence" in item:
                     raise ValueError("Unrelated isomer evidence")
@@ -2006,6 +2060,14 @@ async def replay():
         "am404": {
             "permits": sorted(metabolite_permits),
             "abstracts": {s.pmid: s.abstract_sha256 for s in book.am404.studies},
+        },
+        "endpoint_evidence": {
+            "permits": {name: sorted(ids) for name, ids in endpoint_permits.items()},
+            "abstracts": {
+                name: {s.pmid: s.abstract_sha256 for s in group.studies}
+                for name, group in book.endpoint_evidence.items()
+            },
+            "comparisons": await compare_cough_endpoints(harness),
         },
         "isomer_evidence": {
             "permits": {name: sorted(ids) for name, ids in isomer_permits.items()},

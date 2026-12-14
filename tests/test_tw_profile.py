@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/82"
+    assert data["schema"] == "tw-profile/83"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -8750,4 +8750,90 @@ def test_changed_placebo_reference_cannot_be_loaded():
     )
     batch.isomer_evidence.studies[-1].regions[0].arms[0].occupancy_percent = 6.1
     with pytest.raises(ValueError, match="Changed isomer evidence"):
+        old.extend(batch, version)
+
+
+@pytest.mark.asyncio
+async def test_cough_challenges_keep_separate_endpoints_controls_and_subgroups(
+    tmp_path, monkeypatch
+):
+    dxm = ("4800001010", "DEXTROMETHORPHAN HBR")
+    gua = ("4800001420", "GUAIACOL GLYCERYL ETHER (EQ TO GUAIFENESIN)")
+    etz = ("2808600900", "ETHENZAMIDE (ETHOXYBENZAMIDE)")
+    harness = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {
+            "K": [dxm],
+            "L": [gua],
+            "M": [dxm, gua],
+            "N": [etz],
+            "O": [gua, ("0000", "unknown")],
+        },
+    )
+    data = await read(harness, "K", compare_permit="L")
+    assert not data["ddi"]
+    (row,) = data["comparison"]["components"]
+    comp = row["capsaicin_comparison"]
+    assert not comp["head_to_head"] and comp["relative_efficacy"] is None
+    assert row["target"] == "unknown" and row["same_target_action"] is None
+    assert [r["pmid"] for r in comp["left"]] == ["24995954"]
+    assert {r["pmid"] for r in comp["right"]} == {"14665498", "19121573"}
+    assert {r["stratum"] for r in comp["right"]} == {"acute_viral_URI", "healthy", None}
+    rev = await read(harness, "L", compare_permit="K")
+    assert rev["comparison"]["components"][0]["capsaicin_comparison"] == {
+        **comp,
+        "left": comp["right"],
+        "right": comp["left"],
+    }
+    combo = await read(harness, "M")
+    assert not combo["comparison"] and not combo["ddi"]
+    studies = {
+        k: {s["pmid"]: s for s in v["endpoint_evidence"]["studies"]}
+        for k, v in combo["products"][0]["mechanisms"].items()
+    }
+    d, g = studies["dextromethorphan"], studies["guaifenesin"]
+    assert len(d) == 4 and len(g) == 5 and not d.keys() & g.keys()
+    assert d["8680708"]["model"] == "cultured_cells"
+    assert d["24995954"]["count_basis"] == "completed"
+    pressure, frequency, severity = d["11045895"]["observations"]
+    assert (
+        pressure["p_value"] == 0.019
+        and pressure["result"] == "difference_direction_unspecified"
+    )
+    assert frequency["result"] == severity["result"] == "no_significant_difference"
+    assert (
+        g["24003241"]["participants"] == 378
+        and g["24003241"]["count_basis"] == "enrolled"
+    )
+    assert g["26462765"]["observations"][-1]["stratum"] == "expectorating_subset"
+    rat = await read(harness, "N", compare_permit="L")
+    item = rat["products"][0]["mechanisms"]["ethenzamide"]
+    assert (
+        item["contrast"]["pmid"] == "32147623"
+        and item["contrast"]["status"] == "unresolved"
+    )
+    assert item["endpoint_evidence"]["studies"][0]["pmid"] == "33342935"
+    assert (
+        item["target"] is None
+        and "capsaicin_comparison" not in rat["comparison"]["components"][0]
+    )
+    incomplete = await read(harness, "O", compare_permit="K")
+    assert not incomplete["products"][0]["mechanisms"] and incomplete["comparison"] == {
+        "status": "insufficient_mapping"
+    }
+
+
+def test_cannot_reassign_cough_sound_result_to_cough_frequency():
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214ay")
+    assert not old.endpoint_evidence
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214az.json")
+    )
+    study = batch.endpoint_evidence["dextromethorphan"].studies[-1]
+    study.observations[1].p_value = study.observations[0].p_value
+    with pytest.raises(ValueError, match="Changed endpoint evidence"):
         old.extend(batch, version)

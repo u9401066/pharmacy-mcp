@@ -2565,6 +2565,15 @@ def main():
     verify_prescription(args.folder, book)
     verify_grouped_prescription(args.folder, book)
     verify_spelling(args.folder, book)
+    if book.endpoint_evidence:
+        for name, indices in {
+            "ethenzamide": (0,),
+            "dextromethorphan": (0, 0, 1, 2),
+            "guaifenesin": (0, 0, 1, 2, 2),
+        }.items():
+            verify_studies(
+                args.folder, book.endpoint_evidence[name], "endpoint-" + name, indices
+            )
     if book.isomer_evidence:
         verify_studies(args.folder, book.isomer_evidence, "isomer", (0, 1, 1, 0, 0))
     if book.am404:

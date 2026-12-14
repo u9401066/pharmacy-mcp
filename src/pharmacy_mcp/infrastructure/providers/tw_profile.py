@@ -92,8 +92,9 @@ _MECHANISMS = (
     "20261214aw",
     "20261214ax",
     "20261214ay",
+    "20261214az",
 )
-_MECHANISM_ROOT = "c9aa7d6b96024b1267306cf8af8d9fa49afec3089f9984977b4897434137b3c1"
+_MECHANISM_ROOT = "832908e82bf24c0559bac5368e6c54d564cab4d0c8b5c638e79e77d419180c68"
 
 
 def _pinned_mechanisms() -> dict[str, bytes]:
@@ -1004,6 +1005,7 @@ class TaiwanProfileProvider:
                     "receptor_studies",
                     "metabolite_evidence",
                     "isomer_evidence",
+                    "endpoint_evidence",
                     "glucose_evidence",
                 ):
                     if not (evidence := mechanism.get(field)):

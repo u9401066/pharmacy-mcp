@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+91e1b3c 後收錄 [v83 十篇摘要](../docs/curation.md#endpoint-evidence)。藥證與成分配對有連結者 1,671 → 2,040/2,472，新增 369 組涉及 314 張藥證。ethenzamide 新增 152 組僅涉及大鼠胃部，32147623 衝突仍在。495 例只有 010588 對 005050 的既有比較新增 C5 欄位。
+
 b85c77c 後新增 [v81 至 v82 研究連結重播](../docs/curation.md#study-link-delta)。固定 2,472 組，連結數 1,389 → 1,671，不重複 PMID 18 → 23。ethenzamide 衝突另計。
 
 93a53c7 後以 PubMed Search MCP 取得 [五篇摘要](../docs/curation.md#isomer-evidence)，區分動物離體異構物與人體 DAT 占有率。重播 495 例與 049170、003241 兩種順序。新增成分研究不計為已解 DDI 或產品缺口。

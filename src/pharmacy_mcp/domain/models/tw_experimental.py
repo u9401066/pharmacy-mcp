@@ -385,3 +385,81 @@ def shared_pet(
         "direct_p_value": None,
         "product_effect": "not_established",
     }
+
+
+class Observation(Strict):
+    """A result has one endpoint and one comparator, including null results."""
+
+    endpoint: str
+    comparison: str
+    stratum: str | None = None
+    result: Literal[
+        "increase",
+        "decrease",
+        "no_significant_difference",
+        "no_effect_observed",
+        "difference_direction_unspecified",
+        "reported_superior",
+    ]
+    p_value: float | None = Field(ge=0, le=1)
+
+
+class EndpointStudy(Abstract):
+    model: Literal["human", "animal", "cultured_cells", "isolated_tissue_and_animal"]
+    population: str
+    participants: int | None = Field(strict=True, gt=0)
+    count_basis: Literal["enrolled", "completed", "studied"] | None
+    trial: str | None = Field(default=None, pattern=r"^NCT[0-9]{8}$")
+    observations: list[Observation] = Field(min_length=1)
+
+
+class EndpointEvidence(Strict):
+    """Keep the indication and trial population distinct from the marketed product."""
+
+    source_type: Literal["gastric_model", "cough_mechanisms", "mucus_and_reflex"]
+    searches: list[str] = Field(min_length=1)
+    studies: list[EndpointStudy] = Field(min_length=1)
+    clinical_target: None
+    product_effect: Literal["not_established"]
+    review: Literal["unreviewed"]
+    limitation: str
+    next_step: str
+
+
+def compare_challenges(
+    left: dict[str, Any], right: dict[str, Any]
+) -> dict[str, Any] | None:
+    """Relate capsaicin challenges without merging unlike populations or time windows."""
+
+    def challenges(item: dict[str, Any]) -> list[dict[str, Any]]:
+        return [
+            {
+                "pmid": study["pmid"],
+                "population": study["population"],
+                "stratum": observation["stratum"],
+                "endpoint": observation["endpoint"],
+            }
+            for study in item.get("studies", [])
+            for observation in study["observations"]
+            if observation["endpoint"]
+            in {"capsaicin_log_C5", "capsaicin_log10_C5_AUC_0_12h"}
+        ]
+
+    a = left.get("endpoint_evidence", {})
+    b = right.get("endpoint_evidence", {})
+    if {a.get("source_type"), b.get("source_type")} != {
+        "cough_mechanisms",
+        "mucus_and_reflex",
+    }:
+        return None
+    first, second = challenges(a), challenges(b)
+    if not first or not second:
+        return None
+    return {
+        "scope": "separate_capsaicin_studies",
+        "left": first,
+        "right": second,
+        "head_to_head": False,
+        "relative_efficacy": None,
+        "limitation": "兩側為不同研究，族群、時間窗或 C5 摘要方式不同。不能比較效力或推定合用效果。",
+    }

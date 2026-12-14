@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[第 83 版](../docs/curation.md#endpoint-evidence) 證據套件 2026.12.14.83，沿用 r12 與健保 r2。1,231/1,402 映射、932 張待查標的，37 群共 432 個藥證成分配對缺研究連結。兩份 C5 結果來自不同研究，不可據此推定比較或合用療效。
+
 [待查成分](../docs/curation.md#study-link-delta)用 tw_target_diff.py 重播。待連結 40 個成分群組共 801 組藥證與成分配對。僅比較成員、藥證映射和衝突相同的相鄰版本。
 
 [v82](../docs/curation.md#isomer-evidence) 及證據套件 2026.12.14.82 沿用 r12、健保 r2，1,231/1,402 完整映射，171 張停止，932 張缺至少一項單一標的。239 張含 dl-methylephedrine，43 張含 pseudoephedrine，只有 PMID 39242643 為共同研究。兩個 p 值均對安慰劑，無直接比較值。

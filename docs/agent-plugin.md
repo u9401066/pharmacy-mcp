@@ -138,6 +138,8 @@ Graphviz 只用於渲染。圖會合併相同顯示內容並節錄長文字，�
 
 查 products[].solution_unit.basis 區分 oral_ml 和 concentrate_ml，再讀 mixed_mg_per_ml。仿單 10.2 的體外機制與 ddi[].study_scope 所指的成分研究分開解讀。沒有分子標的證據時保持 unknown，不可推論臨床可替代性。
 
+讀取 [endpoint_evidence](curation.md#endpoint-evidence) 時保留 model、population、count_basis、每個 observation 的 comparison 和 stratum。比較兩藥時，capsaicin_comparison 列出不同研究的辣椒素誘發終點。不要把 p 值轉給另一個終點，也不能把人源細胞當作受試者或把動物的胃部研究當作人體止痛證據。
+
 讀取 [isomer_evidence](curation.md#isomer-evidence) 時請保留異構物、組織、腦區與實際對照組。`comparison.components[].shared_pet` 的 left 和 right 對應查詢順序，p_vs_placebo 分別對照 reference。direct_p_value 為 null 時，不能把其中一項當作兩藥差異。
 
 當 [grouped_prescription](curation.md#grouped-prescription) 存在，依 `basis` 和 `printed_mg` 查這份仿單的單位與成分碼。保留 `components[].raw` 空欄和 `prior_package_review` 版本限制。不可把這一證的分組沿用到其他藥證，也不能由單一成分研究斷定複方安全。

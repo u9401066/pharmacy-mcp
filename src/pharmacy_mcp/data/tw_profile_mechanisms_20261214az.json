@@ -1,0 +1,420 @@
+{
+  "version": "tw-profile/83",
+  "base_sha256": "64f91a43414a4aaf74769ae990e0c2da061c5b7aef88cdc68f05189d5a7a6194",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "endpoint_evidence": {
+    "ethenzamide": {
+      "source_type": "gastric_model",
+      "searches": [
+        "ethenzamide"
+      ],
+      "studies": [
+        {
+          "pmid": "33342935",
+          "title": "Ethenzamide Exerts Protective Effects against Ibuprofen-Induced Gastric Mucosal Damage in Rats by Suppressing Gastric Contraction.",
+          "doi": "10.1248/bpb.b20-00479",
+          "year": "2021",
+          "abstract_sha256": "8e26576a05abf7d6d57f9ee8b7f83de03c2193d6ed2091e945b59d6a48d36f9e",
+          "observed_at": "2026-12-14T19:57:05.185675Z",
+          "scope": "abstract",
+          "study_context": "觀察不同刺激引起的胃底收縮及 ibuprofen 誘發的胃黏膜損傷。",
+          "finding": "5-HT 和 α-methyl-5-HT 誘發的收縮受抑制，高鉀或乙醯膽鹼刺激未見同一效果。胃損傷減少，作者提出胃收縮可能參與作用。",
+          "model": "isolated_tissue_and_animal",
+          "population": "大鼠離體胃底及活體大鼠",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "gastric_contraction",
+              "comparison": "5-HT or alpha-methyl-5-HT stimulation",
+              "stratum": null,
+              "result": "decrease",
+              "p_value": null
+            },
+            {
+              "endpoint": "gastric_contraction",
+              "comparison": "high KCl or acetylcholine stimulation",
+              "stratum": null,
+              "result": "no_effect_observed",
+              "p_value": null
+            },
+            {
+              "endpoint": "gastric_mucosal_damage",
+              "comparison": "ibuprofen challenge",
+              "stratum": null,
+              "result": "decrease",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "大鼠胃部終點不能證明人體胃保護、合併用藥安全或止痛途徑。保留日本仿單與 PMID 32147623 的 COX 差異。",
+      "next_step": "分開查母藥與代謝物的暴露、COX 測量、5-HT₂B 受體參與及人體止痛終點。"
+    },
+    "dextromethorphan": {
+      "source_type": "cough_mechanisms",
+      "searches": [
+        "dextromethorphan sigma NMDA binding",
+        "dextromethorphan cough sensitivity capsaicin",
+        "dextromethorphan acute cough placebo adults"
+      ],
+      "studies": [
+        {
+          "pmid": "14691051",
+          "title": "Antitussive activity of sigma-1 receptor agonists in the guinea-pig.",
+          "doi": "10.1038/sj.bjp.0705605",
+          "year": "2004",
+          "abstract_sha256": "364e0716e9db3731606a2eb0e00ced9c4fdf9ac6f720bc7422a3d0a38488d307",
+          "observed_at": "2026-12-14T19:57:05.605265Z",
+          "scope": "abstract",
+          "study_context": "檸檬酸誘發咳嗽，另以 sigma-1 拮抗劑 BD 1047 探查作用。",
+          "finding": "右美沙芬抑制誘發咳嗽，霧化 BD 1047 阻斷這個作用。研究支持 sigma 受體可能參與。",
+          "model": "animal",
+          "population": "天竺鼠",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "citric_acid_evoked_cough",
+              "comparison": "citric acid challenge",
+              "stratum": null,
+              "result": "decrease",
+              "p_value": null
+            },
+            {
+              "endpoint": "cough_inhibition",
+              "comparison": "without aerosolized BD 1047",
+              "stratum": null,
+              "result": "decrease",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "8680708",
+          "title": "Blockade by sigma site ligands of N-methyl-D-aspartate-evoked responses in rat and mouse cultured hippocampal pyramidal neurones.",
+          "doi": "10.1111/j.1476-5381.1995.tb15928.x",
+          "year": "1995",
+          "abstract_sha256": "d04a68f7c74ac7b5ecdf49f24dc9b41bde3980baded373337fa8cfa16195d8ed",
+          "observed_at": "2026-12-14T19:57:05.605265Z",
+          "scope": "abstract",
+          "study_context": "全細胞電壓鉗觀察不同刺激誘發的電流。",
+          "finding": "右美沙芬對 NMDA 誘發電流的 IC₅₀ 為 1.8 μM。未見同樣抑制 kainate 或 AMPA 誘發電流，不能解讀為人體止咳濃度。",
+          "model": "cultured_cells",
+          "population": "小鼠海馬神經元培養",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "evoked_current",
+              "comparison": "NMDA stimulation",
+              "stratum": null,
+              "result": "decrease",
+              "p_value": null
+            },
+            {
+              "endpoint": "evoked_current",
+              "comparison": "kainate or AMPA stimulation",
+              "stratum": null,
+              "result": "no_effect_observed",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "24995954",
+          "title": "A randomized placebo controlled trial to evaluate the effects of butamirate and dextromethorphan on capsaicin induced cough in healthy volunteers.",
+          "doi": "10.1111/bcp.12458",
+          "year": "2014",
+          "abstract_sha256": "2438dc6b5fe7f3beaf3380f430c31819069d8b7be930329362545c2fe684b62f",
+          "observed_at": "2026-12-14T19:57:05.605265Z",
+          "scope": "abstract",
+          "study_context": "隨機六期交叉試驗。比較右美沙芬 30 mg、四組 butamirate 與安慰劑。辣椒素誘發咳嗽，以 0 至 12 小時 log10 C5 曲線下面積為主要終點。",
+          "finding": "右美沙芬組的咳嗽敏感度相對安慰劑下降。所有組別與基線相比均下降。",
+          "model": "human",
+          "population": "健康志願者",
+          "participants": 34,
+          "count_basis": "completed",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "capsaicin_log10_C5_AUC_0_12h",
+              "comparison": "placebo",
+              "stratum": null,
+              "result": "reported_superior",
+              "p_value": 0.01
+            }
+          ]
+        },
+        {
+          "pmid": "11045895",
+          "title": "Antitussive efficacy of dextromethorphan in cough associated with acute upper respiratory tract infection.",
+          "doi": "10.1211/0022357001774903",
+          "year": "2000",
+          "abstract_sha256": "03c26417e8b4333e4e618199c5f5f8ff211046b19c338ab3c76acea84748a0b1",
+          "observed_at": "2026-12-14T19:57:05.605265Z",
+          "scope": "abstract",
+          "study_context": "雙盲隨機平行試驗。右美沙芬單次 30 mg 21 人，安慰劑 22 人。於基線及 90、135、180 分鐘記錄。",
+          "finding": "兩組各自較基線改善，組間僅 90 分鐘聲壓變化達顯著差異，摘要未列組間方向。頻率與主觀嚴重度未見顯著組間差異。",
+          "model": "human",
+          "population": "急性上呼吸道感染伴乾咳或少痰者",
+          "participants": 43,
+          "count_basis": "enrolled",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "cough_sound_pressure_change_90min",
+              "comparison": "placebo",
+              "stratum": null,
+              "result": "difference_direction_unspecified",
+              "p_value": 0.019
+            },
+            {
+              "endpoint": "cough_frequency",
+              "comparison": "placebo",
+              "stratum": null,
+              "result": "no_significant_difference",
+              "p_value": null
+            },
+            {
+              "endpoint": "subjective_cough_severity",
+              "comparison": "placebo",
+              "stratum": null,
+              "result": "no_significant_difference",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "離體 NMDA 電流、天竺鼠誘發咳嗽與人體症狀不能互換。健康人 C5 改變不證明感染患者咳嗽改善，不能確定人體單一止咳途徑。",
+      "next_step": "查感染患者的自發咳嗽、暴露與受體參與，確認聲壓變化的方向、幅度及多重比較。"
+    },
+    "guaifenesin": {
+      "source_type": "mucus_and_reflex",
+      "searches": [
+        "guaifenesin cough",
+        "guaifenesin mucus clearance",
+        "guaifenesin sputum rheology"
+      ],
+      "studies": [
+        {
+          "pmid": "14665498",
+          "title": "Effect of guaifenesin on cough reflex sensitivity.",
+          "doi": "10.1378/chest.124.6.2178",
+          "year": "2003",
+          "abstract_sha256": "a810d6af1d908e98b5ecce4c9316a5703a2c159cd765af11eecee249e9efdd74",
+          "observed_at": "2026-12-14T19:57:05.887525Z",
+          "scope": "abstract",
+          "study_context": "隨機雙盲，單次 400 mg 或安慰劑後 1 至 2 小時進行辣椒素試驗。",
+          "finding": "感染組 log C5 平均值 0.92，安慰劑 0.66。健康組未見敏感度變化。",
+          "model": "human",
+          "population": "急性病毒性上呼吸道感染及健康志願者各 14 人",
+          "participants": 28,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "capsaicin_log_C5",
+              "comparison": "placebo",
+              "stratum": "acute_viral_URI",
+              "result": "increase",
+              "p_value": 0.028
+            },
+            {
+              "endpoint": "capsaicin_log_C5",
+              "comparison": "placebo",
+              "stratum": "healthy",
+              "result": "no_effect_observed",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "19121573",
+          "title": "Inhibition of cough-reflex sensitivity by benzonatate and guaifenesin in acute viral cough.",
+          "doi": "10.1016/j.rmed.2008.12.008",
+          "year": "2009",
+          "abstract_sha256": "bb08e1785bbe45aa21263916cf9ee0e8fa0c18b9e9c0b89056ac6a4a695c3a36",
+          "observed_at": "2026-12-14T19:57:05.887525Z",
+          "scope": "abstract",
+          "study_context": "雙盲，每人隨機接受四種處置中的三種。一小時後進行辣椒素試驗。",
+          "finding": "單用 guaifenesin 600 mg 相對安慰劑降低咳嗽反射敏感度。加用 benzonatate 的比較只適用該組合。",
+          "model": "human",
+          "population": "急性上呼吸道感染的非吸菸成人",
+          "participants": 30,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "capsaicin_log_C5",
+              "comparison": "placebo",
+              "stratum": null,
+              "result": "increase",
+              "p_value": 0.01
+            },
+            {
+              "endpoint": "combination_cough_reflex_sensitivity",
+              "comparison": "guaifenesin alone",
+              "stratum": "benzonatate_plus_guaifenesin",
+              "result": "decrease",
+              "p_value": 0.008
+            }
+          ]
+        },
+        {
+          "pmid": "22044398",
+          "title": "Effect of guaifenesin on mucin production, rheology, and mucociliary transport in differentiated human airway epithelial cells.",
+          "doi": "10.3109/01902148.2011.623116",
+          "year": "2011",
+          "abstract_sha256": "e223db0ad5cda7f109f335af7925b0cec6ed653d45f1c410b679e3463d4f1f29",
+          "observed_at": "2026-12-14T19:57:05.887525Z",
+          "scope": "abstract",
+          "study_context": "氣液界面模型，檢測 MUC5AC、黏液黏彈性與運輸。",
+          "finding": "黏蛋白生成下降，伴隨運輸增加與黏彈性下降。這些是細胞培養觀察。",
+          "model": "cultured_cells",
+          "population": "人類分化氣道上皮細胞培養",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "mucin_production",
+              "comparison": "culture assay",
+              "stratum": null,
+              "result": "decrease",
+              "p_value": null
+            },
+            {
+              "endpoint": "mucociliary_transport",
+              "comparison": "culture assay",
+              "stratum": null,
+              "result": "increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "mucus_viscoelasticity",
+              "comparison": "culture assay",
+              "stratum": null,
+              "result": "decrease",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "24003241",
+          "title": "Guaifenesin has no effect on sputum volume or sputum properties in adolescents and adults with acute respiratory tract infections.",
+          "doi": "10.4187/respcare.02640",
+          "year": "2014",
+          "abstract_sha256": "efc1b901c6b918639ef2cfddf61954fe09fbda3a232b26bea087f0832c02f3ce",
+          "observed_at": "2026-12-14T19:57:05.887525Z",
+          "scope": "abstract",
+          "study_context": "多中心八日研究。緩釋組 188 人，安慰劑 190 人，完成全部程序分別 151、144 人。",
+          "finding": "兩組症狀隨時間相似改善。痰液體積、固體比例、界面張力、彈性、黏度及機械阻抗均未達顯著組間差異。",
+          "model": "human",
+          "population": "急性呼吸道感染伴有痰咳嗽的青少年與成人",
+          "participants": 378,
+          "count_basis": "enrolled",
+          "trial": "NCT01046136",
+          "observations": [
+            {
+              "endpoint": "sputum_volume",
+              "comparison": "placebo",
+              "stratum": null,
+              "result": "no_significant_difference",
+              "p_value": 0.41
+            },
+            {
+              "endpoint": "sputum_percent_solids",
+              "comparison": "placebo",
+              "stratum": null,
+              "result": "no_significant_difference",
+              "p_value": 0.69
+            },
+            {
+              "endpoint": "sputum_interfacial_tension",
+              "comparison": "placebo",
+              "stratum": null,
+              "result": "no_significant_difference",
+              "p_value": 0.88
+            },
+            {
+              "endpoint": "sputum_elasticity",
+              "comparison": "placebo",
+              "stratum": null,
+              "result": "no_significant_difference",
+              "p_value": 0.71
+            },
+            {
+              "endpoint": "sputum_viscosity",
+              "comparison": "placebo",
+              "stratum": null,
+              "result": "no_significant_difference",
+              "p_value": 0.45
+            },
+            {
+              "endpoint": "sputum_mechanical_impedance",
+              "comparison": "placebo",
+              "stratum": null,
+              "result": "no_significant_difference",
+              "p_value": 0.75
+            }
+          ]
+        },
+        {
+          "pmid": "26462765",
+          "title": "Effect of a single 1200 Mg dose of Mucinex® on mucociliary and cough clearance during an acute respiratory tract infection.",
+          "doi": "10.1016/j.rmed.2015.09.017",
+          "year": "2015",
+          "abstract_sha256": "4dc187be4651d411768f6b5bf9b3d8e96c0d7c3222defaa6bb578280952faf3f",
+          "observed_at": "2026-12-14T19:57:05.887525Z",
+          "scope": "abstract",
+          "study_context": "隨機雙盲，單次緩釋劑型與安慰劑各 19 人，示蹤粒子清除。痰液分析各組僅 8 至 12 人。",
+          "finding": "未見黏液纖毛清除、咳嗽清除或痰液生物物理性質有顯著組間差異。",
+          "model": "human",
+          "population": "急性上呼吸道感染的非吸菸成人",
+          "participants": 38,
+          "count_basis": "studied",
+          "trial": "NCT01114581",
+          "observations": [
+            {
+              "endpoint": "mucociliary_clearance",
+              "comparison": "placebo",
+              "stratum": null,
+              "result": "no_significant_difference",
+              "p_value": null
+            },
+            {
+              "endpoint": "cough_clearance",
+              "comparison": "placebo",
+              "stratum": null,
+              "result": "no_significant_difference",
+              "p_value": null
+            },
+            {
+              "endpoint": "sputum_properties",
+              "comparison": "placebo",
+              "stratum": "expectorating_subset",
+              "result": "no_significant_difference",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "培養細胞、辣椒素反射閾值、人體痰液性質與清除率為不同終點。未達顯著差異不等於等效，不能推論特定台灣複方效應。",
+      "next_step": "核對疾病、劑型、採痰子群、測量時窗與患者自述症狀。不要合併反射敏感度和實際清除結果。"
+    }
+  }
+}

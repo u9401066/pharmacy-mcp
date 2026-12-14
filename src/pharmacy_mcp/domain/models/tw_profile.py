@@ -43,12 +43,14 @@ from pharmacy_mcp.domain.models.tw_experimental import (
     POWDER,
     AM404Evidence,
     CaffeinePET,
+    EndpointEvidence,
     ExperimentalBinding,
     FormComparison,
     GlucoseEvidence,
     HumanMetabolism,
     IsomerEvidence,
     PackCheck,
+    compare_challenges,
     shared_pet,
 )
 from pharmacy_mcp.domain.models.tw_formulation import (
@@ -647,6 +649,7 @@ class MechanismBatch(Strict):
     glucose: GlucoseEvidence | None = None
     am404: AM404Evidence | None = None
     isomer_evidence: IsomerEvidence | None = None
+    endpoint_evidence: dict[str, EndpointEvidence] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -723,6 +726,7 @@ class MechanismBatch(Strict):
         "tw-profile/80",
         "tw-profile/81",
         "tw-profile/82",
+        "tw-profile/83",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -820,6 +824,7 @@ class Profiles(Strict):
         "tw-profile/80",
         "tw-profile/81",
         "tw-profile/82",
+        "tw-profile/83",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -844,6 +849,7 @@ class Profiles(Strict):
     glucose: GlucoseEvidence | None = None
     am404: AM404Evidence | None = None
     isomer_evidence: IsomerEvidence | None = None
+    endpoint_evidence: dict[str, EndpointEvidence] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -1003,6 +1009,7 @@ class Profiles(Strict):
                 ("tw-profile/79", "tw-profile/80"),
                 ("tw-profile/80", "tw-profile/81"),
                 ("tw-profile/81", "tw-profile/82"),
+                ("tw-profile/82", "tw-profile/83"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1165,6 +1172,22 @@ class Profiles(Strict):
             result.citrate = deepcopy(batch.citrate)
         elif batch.citrate:
             raise ValueError("Unexpected citrate evidence")
+        if batch.version == "tw-profile/83":
+            endpoints = batch.endpoint_evidence
+            if (
+                batch.entries
+                or self.endpoint_evidence
+                or set(endpoints) != {"ethenzamide", "dextromethorphan", "guaifenesin"}
+                or any(self.ingredients[name].target is not None for name in endpoints)
+                or rows_digest(
+                    [{name: e.model_dump(mode="json") for name, e in endpoints.items()}]
+                )
+                != "70aa579af20a298e8b8737954c1b884533906bb3a1acdd4d6d839b604b33d196"
+            ):
+                raise ValueError("Changed endpoint evidence")
+            result.endpoint_evidence = deepcopy(endpoints)
+        elif batch.endpoint_evidence:
+            raise ValueError("Unexpected endpoint evidence")
         if batch.version == "tw-profile/82":
             if (
                 batch.entries
@@ -1535,6 +1558,7 @@ class Profiles(Strict):
             and not batch.basis_checks
             and not batch.registered_salt
             and not batch.glucose
+            and not batch.endpoint_evidence
             and not batch.isomer_evidence
             and not batch.am404
             and not batch.maleate
@@ -2792,6 +2816,10 @@ class Profiles(Strict):
                 result["mechanisms"][name]["isomer_evidence"] = (
                     self.isomer_evidence.for_ingredient(name)
                 )
+            if endpoint := self.endpoint_evidence.get(name):
+                result["mechanisms"][name]["endpoint_evidence"] = endpoint.model_dump(
+                    mode="json"
+                )
             if name == "caffeine" and self.caffeine_pet:
                 result["mechanisms"][name]["receptor_studies"] = (
                     self.caffeine_pet.model_dump(mode="json")
@@ -2845,6 +2873,11 @@ def compare_profiles(left: Record, right: Record) -> Record:
                     "left": a,
                     "right": b,
                     "same_ingredient": a == b,
+                    **(
+                        {"capsaicin_comparison": comparison}
+                        if (comparison := compare_challenges(x, y))
+                        else {}
+                    ),
                     **({"shared_pet": pet} if (pet := shared_pet(x, y, a, b)) else {}),
                     "target": target,
                     "same_target_action": x["action"] == y["action"]

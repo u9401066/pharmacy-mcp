@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 長期目標
 
+[v83](docs/curation.md#endpoint-evidence) 分開查詢誘發咳嗽、自然咳嗽、痰液性質、示蹤清除率與胃部動物模型。固定配對仍有 37 群、432 組缺研究連結。下一步確認每項研究的模型與人體終點，追查 ethenzamide 人體代謝與止痛資料。
+
 [研究連結差異](docs/curation.md#study-link-delta)追查 40 組成分、801 個待連結配對。下一批區分 ethenzamide 衝突研究、dextromethorphan 多重機制及 guaifenesin 的臨床終點。
 
 [v82 異構物與 PET](docs/curation.md#isomer-evidence)已可雙向追查共同試驗及實際對照組。下一步核對人體作用部位、交感神經末梢釋放與呼吸道終點。保持每個研究模型與藥證適用性分開。
