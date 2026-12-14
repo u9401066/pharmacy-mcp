@@ -39,11 +39,11 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 Interaction lookups expose `open_questions` with reasons and next steps. A linked study may still leave an endpoint unanswered.
 
-[繁體中文](README.zh-TW.md) · [Documentation](https://u9401066.github.io/pharmacy-mcp/) · [Architecture](ARCHITECTURE.md) · [Connector guide](docs/connectors.md)
+[Package quickstart](PACKAGE.md) · [繁體中文](README.zh-TW.md) · [Documentation](https://u9401066.github.io/pharmacy-mcp/) · [Architecture](ARCHITECTURE.md) · [Connector guide](docs/connectors.md)
 
 [Agent plugin, local snapshots and lifecycle evidence](docs/agent-plugin.md) · Codex and Claude Code
 
-[Interaction mechanism graph](docs/architecture/ddi-evidence.md) · Use `ddi-evidence` to investigate interactions, conflicting findings and drug comparisons. 105 of 112 pairs link to original studies. Eight original endpoint gaps remain open. Comparisons describe pharmacology and study context. Clinical review is pending. See the [two workstreams](ROADMAP.md).
+[Interaction mechanism graph](docs/architecture/ddi-evidence.md) · Use `ddi-evidence` to investigate interactions, conflicting findings and drug comparisons. Comparisons describe pharmacology and study context. Clinical review is pending. See the [two workstreams](ROADMAP.md).
 
 [Taiwan pharmacology profiles](docs/agent-plugin.md#tw-profile) link exact permits to ingredient mechanisms, P0 interaction studies, local product events and versioned US references. Use the explicit `tw-profile` source with a local tw-graph/2 snapshot. Uncertain product mappings stop interpretation.
 

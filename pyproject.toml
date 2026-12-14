@@ -2,7 +2,7 @@
 name = "pharmacy-mcp"
 version = "1.0.0a2"
 description = "Unified pharmacy knowledge MCP gateway and agent harness with Taiwan NHI, FHIR, local data, and trusted PK/DDI simulation."
-readme = "README.md"
+readme = "PACKAGE.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
 authors = [
@@ -190,6 +190,8 @@ exclude = [
     "/memory-bank",
     "/ROADMAP.md",
     # The documentation site is published separately from the Python source.
+    "/README.md",
+    "/README.zh-TW.md",
     "/docs/**/*.md",
     "/PRESCRIPTION_INTEGRATION.md",
     "/ARCHITECTURE.md",
