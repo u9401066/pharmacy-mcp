@@ -272,11 +272,12 @@ def run(args):
             if book.reviews
             else set()
         )
-        registered = (
-            {p: item.code for p, item in book.packages.permits.items() if not item.stop}
-            if book.packages
-            else {}
-        )
+        registered = {
+            p: item.code
+            for batch in book.package_batches()
+            for p, item in batch.permits.items()
+            if item.code and not item.stop
+        }
         unknown_targets = sorted(
             p
             for p in cohort - unresolved

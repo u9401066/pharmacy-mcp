@@ -362,6 +362,40 @@ def verify_common_actives(item, active, raw):
         raise ValueError("Changed common actives or excipient groups")
 
 
+def verify_name_context(item, read):
+    refs = item.name_context
+    if not refs:
+        return
+    if "Neusilin" in refs:
+        raw = read(refs["Neusilin"], "html")
+        if (
+            b"Its chemical name is magnesium aluminometasilicate or magnesium aluminosilicate."
+            not in raw
+            or sorted(item.box_mg.values()) != ["33.33"] * 2 + ["33.334"] * 5
+        ):
+            raise ValueError("Changed manufacturer's description or package strengths")
+        return
+    versions = (
+        {"4162LZ0N4O": "6"}
+        if item.code == "2824000210"
+        else {"3G6A5W338E": "141", "9T65I06326": "30"}
+    )
+    for unii, version in versions.items():
+        source = refs[unii + "-names"]
+        record = json.loads(read(refs[unii], "json"))
+        names = {e["name"].strip().upper() for e in json.loads(read(source, "json"))}
+        if (
+            record["approvalID"] != unii
+            or record["version"] != version
+            or record["_names"]["url"] != source.url
+            or len(names) == 0
+            or {"CAFFEINE DEHYDRATED", "CAFFEINE DEHYDRATE", "BEZOAR BOVIS"} & names
+            or unii == "4162LZ0N4O"
+            and not {"BEZOAR", "CALCULUS BOVIS"} <= names
+        ):
+            raise ValueError("Recheck GSRS terms and material scope")
+
+
 def verify_packages(folder, batch):
     from tw_small_products import extract
 
@@ -372,12 +406,35 @@ def verify_packages(folder, batch):
         return raw
 
     for permit, item in batch.permits.items():
+        verify_name_context(item, read)
         for doc in item.documents:
             if doc.section_sha256:
                 raw = read(doc, "html")
                 active = extract(permit, raw)
                 if item.shared:
                     verify_common_actives(item, active, raw)
+                if item.basis == "six_tablets_per_day":
+                    terms = {
+                        "2808000100": "Acetaminophen",
+                        "0400000810": "ChlorpheniramineMaleate",
+                        "4800003320": "TipepidineHibenzate",
+                        "1212001813": "dl-MethylephedrineHydrochloride",
+                        "2820000450": "AnhydrousCaffeine",
+                        "8810100800": "ThiamineDisulfide",
+                        "8810200400": "Riboflavin",
+                        "2824000210": "BezoarBovis",
+                    }
+                    expected = (
+                        "有效成分及含量1日量(6錠中)有效成分含量有效成分含量"
+                        + "".join(
+                            f"{term}{item.mg_by_code[code]}mg"
+                            for code, term in terms.items()
+                        )
+                    )
+                    if active != expected:
+                        raise ValueError(
+                            "Changed daily basis or ingredient declarations"
+                        )
                 if cap := item.microcaps:
                     from tw_formulation_html import visible
 
@@ -433,7 +490,7 @@ def verify_packages(folder, batch):
             permit,
             len(item.documents),
             "documents",
-            item.stop or ("registered extract only" if item.code else item.basis),
+            item.stop or item.basis,
         )
     if not hasattr(batch, "alias_check"):
         return

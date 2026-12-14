@@ -588,6 +588,7 @@ class Profiles(Strict):
         "tw-profile/43",
         "tw-profile/44",
         "tw-profile/45",
+        "tw-profile/46",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()

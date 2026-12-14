@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Daily totals](docs/curation.md#daily-total) preserve the six-tablet basis for eight components and keep a separate record of conflicting Neusilin label values. Fixed coverage reached 1,200/1,402 (85.59%).
+
 [Microcapsules](docs/curation.md#microcaps) preserve both registered rows and distinguish preparation mass from active strength. The agent queries acetaminophen once. Fixed coverage reached 1,199/1,402 (85.52%).
 
 [Emblaveo vial evidence](docs/antibiotic-handoff.md#salt-equivalence) distinguishes active avibactam from its sodium salt and reconstituted concentration. The permit-level stop remains in force.

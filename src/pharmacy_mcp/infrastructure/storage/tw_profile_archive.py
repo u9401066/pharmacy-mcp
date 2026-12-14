@@ -11,7 +11,7 @@ from pathlib import Path
 ARCHIVE = "tw_profile_batches.json.xz"
 MAX_BYTES = 8 * 1024 * 1024
 NAME = re.compile(
-    r"tw_profile_(?:formulations|mechanisms|repeats)_[0-9]{8}[a-z]?\.json"
+    r"tw_profile_(?:formulations|mechanisms|repeats)_[0-9]{8}[a-z]{0,2}\.json"
 )
 
 

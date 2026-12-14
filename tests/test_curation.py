@@ -76,7 +76,7 @@ def test_phase3_before_and_after_are_pinned():
 
 
 def test_current_binding_rejects_stale_profiles_or_hidden_open_questions():
-    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v45.json")
+    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v46.json")
     queue, _ = OPS["read"](AUDITS / "ddi-20261214-revisit-queue.json")
     bound = OPS["bind_current"](report, queue)
     assert bound["status"] == "bound_unreviewed"
@@ -232,12 +232,13 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     path = tmp_path / history.HISTORY
     path.write_bytes(history.history_bytes(AUDITS))
     latest = history.REPORTS[-1]
-    assert latest == "tw-profile-gaps-r4-v43.json"
+    assert latest == "tw-profile-gaps-r4-v45.json"
     restored, _ = OPS["read"](tmp_path / latest)
     by_permit = {row["permit"]: row for row in restored["gaps"]}
     assert "shell_conflict" in by_permit["衛署藥製字第047884號"]["stop_reasons"]
     assert by_permit["衛署藥輸字第024045號"]["missing_codes"] == ["4800003310"]
     assert "衛署藥製字第049630號" not in by_permit
+    assert "衛署藥製字第042650號" not in by_permit
     assert "name_conflict" in by_permit["衛署藥製字第027096號"]["stop_reasons"]
     name = "tw-profile-gaps-r4-v35.json"
     report, digest = OPS["read"](tmp_path / name)
@@ -266,6 +267,8 @@ def test_profile_archive_is_byte_exact_and_never_falls_back(tmp_path, monkeypatc
     (tmp_path / name).write_bytes(original)
     packed = storage.pack(tmp_path)
     assert storage.unpack(packed) == {name: original}
+    assert storage.NAME.fullmatch("tw_profile_formulations_20261214aa.json")
+    assert not storage.NAME.fullmatch("tw_profile_formulations_20261214aaa.json")
     for malformed in (
         packed[:-1],
         packed + packed,

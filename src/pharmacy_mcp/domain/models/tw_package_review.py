@@ -119,18 +119,23 @@ class PackageReview(Strict):
     pack_g: Literal["5"] | None = None
     registered_basis: Literal["g"] | None = None
     weight_box: Digest | None = None
-    basis: Literal["mL", "tablet", "capsule", "pack", "g"] | None = None
+    basis: (
+        Literal["mL", "tablet", "capsule", "pack", "g", "six_tablets_per_day"] | None
+    ) = None
     basis_boxes: list[Digest] | None = None
     mark: str | None = None
-    code: Literal["9200004401", "9200004405"] | None = None
+    code: Literal["9200004401", "9200004405", "2824000210"] | None = None
     registered: str | None = None
     label_name: str | None = None
     mg_by_code: dict[Code, Amount] | None = None
     equivalent_names: Synonyms | None = None
+    name_context: dict[str, Reference] | None = None
+    box_mg: dict[Digest, Amount] | None = None
     finding: str
     stop: (
         Literal[
             "package_mass",
+            "layers",
             "preparation",
             "hydration",
             "stereochemistry",
@@ -187,7 +192,17 @@ class PackageReview(Strict):
         ):
             return False
         if self.stop:
+            if self.box_mg is not None:
+                panels = {
+                    d.document_sha256
+                    for d in self.documents
+                    if d.url in links["box_urls"]
+                }
+                if self.stop != "strength_conflict" or self.box_mg.keys() != panels:
+                    return False
             return bool(self.next_step)
+        if self.basis == "six_tablets_per_day" or self.code == "2824000210":
+            return self.matches_daily_tablets(links, rows)
         if self.basis_boxes is not None:
             return self.matches_unit(links, rows)
         if (
@@ -216,6 +231,59 @@ class PackageReview(Strict):
                 ):
                     return False
             elif r["mapping_status"] != "matched":
+                return False
+        return True
+
+    def matches_daily_tablets(self, links: Record, rows: list[Record]) -> bool:
+        """The labelled daily total is a single panel, never a tablet strength."""
+        inserts = [d for d in self.documents if d.url in links["insert_urls"]]
+        panels = [
+            d.document_sha256 for d in self.documents if d.url in links["box_urls"]
+        ]
+        if (
+            self.basis != "six_tablets_per_day"
+            or self.previous_mapping != "incomplete"
+            or self.prior_stop
+            or self.form != "糖衣錠"
+            or self.mark != "CONTAIN DOSAGE A DAY (6 TABLETS)："
+            or self.code != "2824000210"
+            or self.registered != "BEZOAR BOVIS"
+            or self.label_name != "Bezoar Bovis"
+            or self.insert_count != 1
+            or len(inserts) != 2
+            or inserts[0].permit != "衛部藥輸字第027129號"
+            or not inserts[0].section_sha256
+            or inserts[0].section_sha256 != inserts[1].section_sha256
+            or len(panels) != 8
+            or len(set(panels) | {d.document_sha256 for d in inserts}) != 10
+            or self.basis_boxes
+            != panels[:6] + panels[7:]  # seventh file contains QR text only
+            or not self.mg_by_code
+            or len(rows) != 8
+            or len(self.mg_by_code) != 8
+            or self.mg_by_code.get(self.code) != "3"
+            or {r["raw"]["成分代碼"] for r in rows} != self.mg_by_code.keys()
+            or len({r["ingredient"] for r in rows}) != 8
+        ):
+            return False
+        for row in rows:
+            raw = row["raw"]
+            code = raw["成分代碼"]
+            if (
+                raw["處方標示"] != self.mark
+                or raw["含量單位"] != "MG"
+                or raw["含量描述"] != ""
+                or Decimal(raw["含量"]) != Decimal(self.mg_by_code[code])
+                or Decimal(raw["含量"]) <= 0
+            ):
+                return False
+            if code == self.code:
+                if (
+                    raw["成分名稱"] != self.registered
+                    or row["mapping_status"] != "uncurated_code"
+                ):
+                    return False
+            elif row["mapping_status"] != "matched" or not row["ingredient"]:
                 return False
         return True
 
@@ -343,6 +411,20 @@ class PackageReview(Strict):
     def material(self) -> Record:
         if self.stop or not self.code or not self.registered or not self.mg_by_code:
             raise ValueError("Unverified extract")
+        if self.code == "2824000210":
+            return {
+                self.registered.lower(): {
+                    "code": self.code,
+                    "registered": self.registered,
+                    "scope": "registered_material_only",
+                    "basis": self.basis,
+                    "declared_mg": self.mg_by_code[self.code],
+                    "product_unii": None,
+                    "molecular_identity": None,
+                    "target": None,
+                    "ddi_status": "not_assessed",
+                }
+            }
         return {
             self.registered.lower(): {
                 "code": self.code,
@@ -371,7 +453,7 @@ class PackageBatch(Strict):
 
 
 class UnitBatch(Strict):
-    version: Literal["tw-profile/43", "tw-profile/44", "tw-profile/45"]
+    version: Literal["tw-profile/43", "tw-profile/44", "tw-profile/45", "tw-profile/46"]
     base_sha256: Digest
     exports: list[dict[str, Digest]]
     permits: dict[str, PackageReview]

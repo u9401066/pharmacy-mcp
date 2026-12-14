@@ -352,7 +352,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/45"
+    assert data["schema"] == "tw-profile/46"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -1915,3 +1915,120 @@ def test_microcaps_need_both_rows_distinct_panels_and_declared_strength():
     stopped = batch.permits["衛署藥製字第022117號"]
     assert stopped.stop == "preparation" and stopped.microcaps is None
     assert stopped.difference["registered_description"] == "(90% 560MG)"
+
+
+def test_daily_total_needs_eight_rows_and_seven_panels_without_a_material_ddi():
+    from copy import deepcopy
+    from decimal import Decimal
+
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    before, _ = load_profiles("20261214z-formulas")
+    book, _ = load_profiles()
+    batch = book.unit_reviews[3]
+    permit = "衛部藥輸字第027129號"
+    item = batch.permits[permit]
+    first, latest, *boxes = item.documents
+    assert first.section_sha256 == latest.section_sha256
+    edges = [
+        {
+            "source": 37,
+            "row": 1,
+            "attributes": {
+                "中文品名": "日方綜合感冒糖衣錠",
+                "英文品名": "KAZEWAN K TABLET",
+                "劑型": "糖衣錠",
+                "藥品類別": "醫師藥師藥劑生指示藥品",
+                "許可證種類": "製\u3000劑",
+            },
+        },
+        {
+            "source": 39,
+            "row": 2,
+            "attributes": {
+                "insert_urls": [first.url],
+                "box_urls": [d.url for d in boxes],
+            },
+        },
+    ]
+    for code, name, amount in [
+        ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)", "900"),
+        ("0400000810", "CHLORPHENIRAMINE MALEATE", "7.5"),
+        ("4800003320", "TIPEPIDINE HIBENZATE", "50"),
+        ("1212001813", "DL-METHYLEPHEDRINE HCL", "40"),
+        ("2820000450", "CAFFEINE ANHYDROUS", "100"),
+        ("8810100800", "THIAMINE DISULFIDE", "10"),
+        ("8810200400", "RIBOFLAVIN (VIT B2)", "3"),
+        ("2824000210", "BEZOAR BOVIS", "3"),
+    ]:
+        edges.append(
+            {
+                "source": 43,
+                "row": len(edges) + 1,
+                "attributes": {
+                    "成分代碼": code,
+                    "成分名稱": name,
+                    "含量": format(Decimal(amount), ".6f"),
+                    "含量描述": "",
+                    "含量單位": "MG",
+                    "處方標示": "CONTAIN DOSAGE A DAY (6 TABLETS)：",
+                },
+            }
+        )
+    record = {
+        "permit": permit,
+        "edges": edges,
+        "facts": [],
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "formula_exports": batch.exports[0],
+    }
+    old = before.resolve(record)
+    result = book.resolve(record)
+    assert old["mapping"] == "incomplete" and result["mapping"] == "mapped"
+    panel = result["package_review"]
+    assert (
+        panel["basis"] == "six_tablets_per_day"
+        and panel["mg_by_code"]["2808000100"] == "900"
+    )
+    material = result["materials"]["bezoar bovis"]
+    assert material["target"] is None and material["product_unii"] is None
+    assert material["declared_mg"] == "3" and material["ddi_status"] == "not_assessed"
+    queries = {q["query"] for q in result["interaction_queries"]}
+    assert len(queries) == 7 and "bezoar bovis" not in queries
+    assert not result["us_references"]
+    for change in (
+        {"basis": "tablet"},
+        {"basis_boxes": [d.document_sha256 for d in boxes[:7]]},
+        {"mg_by_code": {**item.mg_by_code, "2808000100": "150"}},
+        {"documents": [first, *boxes]},
+    ):
+        assert not item.model_copy(update=change).matches(record, old, batch.exports)
+    for index, attr, value in [
+        (2, "處方標示", "EACH TABLET CONTAINS:"),
+        (2, "含量", "150.000000"),
+        (-1, "成分名稱", "BEZOAR"),
+    ]:
+        changed = deepcopy(record)
+        changed["edges"][index]["attributes"][attr] = value
+        stopped = book.resolve(changed)
+        assert stopped["mapping"] != "mapped" and not stopped["interaction_queries"]
+    for rows in [edges[:-1], edges + edges[-1:]]:
+        assert not book.resolve({**record, "edges": rows})["interaction_queries"]
+
+
+def test_neusilin_panel_precision_is_preserved_without_rounding():
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles()
+    cases = book.unit_reviews[3].permits
+    tablet = cases["衛署藥製字第033442號"]
+    assert tablet.stop == "strength_conflict" and tablet.mg_by_code is None
+    assert sorted(tablet.box_mg.values()) == ["33.33"] * 2 + ["33.334"] * 5
+    assert set(tablet.box_mg) == {d.document_sha256 for d in tablet.documents[2:]}
+    for number, printed in (
+        ("041729", "Caffeine Dehydrated"),
+        ("029941", "Caffeine Dehydrate"),
+    ):
+        case = cases[f"衛署藥製字第{number}號"]
+        assert case.stop == "hydration" and case.difference["printed"] == printed

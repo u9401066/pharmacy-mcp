@@ -350,6 +350,7 @@ async def replay():
             materials = package.material() if package.code and not package.stop else {}
             refs = {(s.uri, s.version) for s in response.sources}
             docs = [*package.documents]
+            docs.extend((package.name_context or {}).values())
             if package.equivalent_names:
                 docs.append(package.equivalent_names)
             if (
@@ -374,6 +375,16 @@ async def replay():
                 )
             ):
                 raise ValueError("Changed package review")
+            if package.basis == "six_tablets_per_day":
+                if (
+                    len(product["components"]) != 8
+                    or len(product["interaction_queries"]) != 7
+                    or product["materials"]["bezoar bovis"]["declared_mg"] != "3"
+                    or product["materials"]["bezoar bovis"]["ddi_status"]
+                    != "not_assessed"
+                ):
+                    raise ValueError("Changed six-tablet basis or material")
+                multi["materials"] = product["materials"]
             if package.microcaps:
                 roles = product["preparation_rows"]
                 rows_by_id = {c["row"]: c["raw"] for c in product["components"]}

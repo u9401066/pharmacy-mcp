@@ -23,6 +23,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
+[一日量與單錠](docs/curation.md#daily-total)由八項登記及七份包裝核對六錠合計。固定群組 1,200/1,402（85.59%）。兩種 Neusilin 標示精度仍待釐清。
+
 [製備量與有效量](docs/curation.md#microcaps)讓 Agent 分辨微膠囊、賦形劑和另外添加的成分。保留兩列原料，只查一次乙醯胺酚。固定群組 1,199/1,402（85.52%）。
 
 [恩必復每瓶規格](docs/antibiotic-handoff.md#salt-equivalence)把 avibactam 活性量、登記鈉鹽重量及配製後濃度分列，保留整證停止。

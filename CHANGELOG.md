@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Daily totals](docs/curation.md#daily-total) preserve the six-tablet basis for eight components and keep a separate record of conflicting Neusilin label values. Fixed coverage reached 1,200/1,402 (85.59%).
 - [Microcapsules](docs/curation.md#microcaps) preserve both registered rows and distinguish preparation mass from active strength. The agent queries acetaminophen once. Fixed coverage reached 1,199/1,402 (85.52%).
 - [Emblaveo vial evidence](docs/antibiotic-handoff.md#salt-equivalence) distinguishes active avibactam from its sodium salt and reconstituted concentration. The permit-level stop remains in force.
 - [Common actives and conflicting strengths](docs/curation.md#common-actives) show how six flavors yield five ingredient queries from 30 rows and why conflicting package and insert strengths stop a lookup. Fixed coverage reached 1,198/1,402 (85.45%).

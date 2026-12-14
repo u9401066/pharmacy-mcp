@@ -101,6 +101,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214x-formulas",
         "20261214y-formulas",
         "20261214z-formulas",
+        "20261214aa-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -162,11 +163,20 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             book = book.model_copy(
                 update={"packages": packages, "version": packages.version}
             )
-        elif key in {"20261214x-formulas", "20261214y-formulas", "20261214z-formulas"}:
+        elif key in {
+            "20261214x-formulas",
+            "20261214y-formulas",
+            "20261214z-formulas",
+            "20261214aa-formulas",
+        }:
             number, fingerprint = {
                 "20261214x": (
                     43,
                     "3614a4039b59336daded38124d283b0f27def72aaa9f24e9c87e53732c0e49e7",
+                ),
+                "20261214aa": (
+                    46,
+                    "ad09f4898936a036e76a7aa18b3b2155fbc9211d642011359c457d0736e4c028",
                 ),
                 "20261214z": (
                     45,
@@ -189,7 +199,15 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                     for batch in book.package_batches()
                 )
                 or any(
-                    item.code or not (item.stop or item.basis_boxes)
+                    (
+                        item.code is not None
+                        and (
+                            number != 46
+                            or item.code != "2824000210"
+                            or item.basis != "six_tablets_per_day"
+                        )
+                    )
+                    or not (item.stop or item.basis_boxes)
                     for item in units.permits.values()
                 )
                 or units.base_sha256 != digest.hexdigest()
@@ -366,6 +384,8 @@ class TaiwanProfileProvider:
                         panel["url"],
                         panel["document_sha256"],
                     )
+                for term, ref in package.get("name_context", {}).items():
+                    cite("原料名稱參考 · " + term, ref["url"], ref["document_sha256"])
                 if synonym := package.get("equivalent_names"):
                     cite(
                         "PubChem CID " + synonym["cid"],
@@ -383,7 +403,10 @@ class TaiwanProfileProvider:
                     warnings.append(
                         "各組僅共用有效成分與每單位含量，不推論口味對應、賦形劑、供應或可替代性。"
                     )
-                if package.get("code") and not package.get("stop"):
+                if package.get("code") in {
+                    "9200004401",
+                    "9200004405",
+                } and not package.get("stop"):
                     warnings.append(
                         "僅核對每毫升登記重量。甘草萃取物未確認物種、萃取比例或甘草酸含量，不推論分子標的或交互作用。"
                     )
