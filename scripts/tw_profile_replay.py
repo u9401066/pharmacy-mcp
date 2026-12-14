@@ -9,6 +9,8 @@ from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
 
 CASES = [
+    ("衛署藥製字第036094號", "mapped", "衛署藥製字第048603號", None),
+    ("衛署藥製字第017112號", "mapped", None, None),
     ("衛署藥製字第012545號", "mapped", None, None),
     ("衛署藥製字第013977號", "mapped", None, None),
     ("衛署藥製字第015564號", "mapped", None, None),

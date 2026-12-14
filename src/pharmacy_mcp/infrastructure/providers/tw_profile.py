@@ -32,7 +32,14 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
     base = data.joinpath("tw_profiles.json").read_bytes()
     book = Profiles.model_validate_json(base)
     digest = hashlib.sha256(base)
-    for date in ("20261213", "20261214", "20261214b", "20261214c", "20261214d"):
+    for date in (
+        "20261213",
+        "20261214",
+        "20261214b",
+        "20261214c",
+        "20261214d",
+        "20261214e",
+    ):
         raw = data.joinpath(f"tw_profile_mechanisms_{date}.json").read_bytes()
         book = book.extend(MechanismBatch.model_validate_json(raw), digest.hexdigest())
         digest.update(raw)

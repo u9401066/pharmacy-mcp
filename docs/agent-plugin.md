@@ -165,6 +165,8 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r4.db .cache/tw/pr
 
 ### 定位不完整的成分
 
+第七版 [r5 重播](architecture/audits/tw-profile-cases-r5-v7.json)用衛署藥製字第036094號比較衛署藥製字第048603號。兩者都含 guaifenesin，糖漿與緩釋錠的規格不同。成分列的 form_evidence 可指向 PubChem 別名，保留原名及碼。勿用別名推算劑量或換藥。
+
 [第六版 40 項重播](architecture/audits/tw-profile-cases-r4-v6.json)加入 JAPIC 日本仿單。版本保存 PDF 修訂月、版次和檔案 SHA-256，未提供完整生效日就留空。第 19 節核對身分，第 18 節取藥理。DL chlorpheniramine 使用 components 的 form_evidence，不能當作單一 d 異構物。
 
 以衛署藥製字第013977號為例，ethenzamide 的 mechanisms 內有 contrast。日本[仿單](https://pins.japic.or.jp/pdf/newPINS/00006569.pdf)描述 COX 抑制，[PMID 32147623](https://pubmed.ncbi.nlm.nih.gov/32147623/) 摘要的體外試驗未見 COX-1、COX-2 抑制，另見 5-HT2B 拮抗。物種、母藥與代謝物不同，單一標的留空，不推論人體止痛效果。這是單成分研究，不計入 DDI 配對文獻數。

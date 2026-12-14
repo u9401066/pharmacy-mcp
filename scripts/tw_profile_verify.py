@@ -1,14 +1,25 @@
-"""Verify local openFDA/EMA/JAPIC material without retaining or emitting label text."""
+"""Verify local openFDA/EMA/JAPIC/PubChem material without retaining or emitting label text."""
 
 import argparse
 import json
 from hashlib import sha256
 from pathlib import Path
 
+from pharmacy_mcp.domain.models.tw_profile import SynonymSource
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
 
 def verify(source, payload):
+    if isinstance(source, SynonymSource):
+        records = json.loads(payload)["InformationList"]["Information"]
+        if (
+            source.version != "sha256:" + sha256(payload).hexdigest()
+            or len(records) != 1
+            or str(records[0]["CID"]) != source.id
+            or not {source.canonical, source.term} <= set(records[0]["Synonym"])
+        ):
+            raise ValueError("Changed or ambiguous PubChem synonym")
+        return "synonym"
     if source.jurisdiction in {"EU", "JP"}:
         if sha256(payload).hexdigest() != source.sha256:
             raise ValueError(f"{source.jurisdiction} document changed")
@@ -37,6 +48,11 @@ def main():
     args = parser.parse_args()
     book, _ = load_profiles()
     for name, source in {**book.mechanism_sources, **book.alias_sources}.items():
+        if isinstance(source, SynonymSource):
+            print(
+                name, verify(source, (args.folder / f"{source.id}.json").read_bytes())
+            )
+            continue
         ext = "json" if source.jurisdiction == "US" else "pdf"
         print(name, verify(source, (args.folder / f"{name}.{ext}").read_bytes()))
 

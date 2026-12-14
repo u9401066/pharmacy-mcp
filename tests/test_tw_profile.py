@@ -344,7 +344,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/6"
+    assert data["schema"] == "tw-profile/7"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -533,3 +533,55 @@ async def test_japanese_labels_retain_form_and_target_uncertainty(
     ]:
         with pytest.raises(ValueError, match="JAPIC"):
             MechanismSource.model_validate({**source, **change})
+
+
+@pytest.mark.asyncio
+async def test_pubchem_synonyms_require_exact_code_and_abstain_on_duplicates(
+    tmp_path, monkeypatch
+):
+    import runpy
+    from hashlib import sha256
+
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles()
+    names = book.ingredients["guaifenesin"].names
+    evidence = book.alias_sources["4800001430"]
+    assert evidence.supports("guaifenesin", names["4800001430"])
+    assert not evidence.supports("guaifenesin", "GUAIACOL GLYCOLATE")
+    assert not evidence.supports("guaiacol", names["4800001430"])
+    verify = runpy.run_path(
+        str(Path(__file__).parents[1] / "scripts/tw_profile_verify.py")
+    )["verify"]
+    record = {"CID": 3516, "Synonym": [evidence.term, evidence.canonical]}
+    for records in [
+        [record],
+        [record, record],
+        [{**record, "CID": 1}],
+        [{**record, "Synonym": [evidence.canonical]}],
+    ]:
+        raw = json.dumps({"InformationList": {"Information": records}}).encode()
+        src = evidence.model_copy(
+            update={"version": "sha256:" + sha256(raw).hexdigest()}
+        )
+        if records == [record]:
+            assert verify(src, raw) == "synonym"
+            with pytest.raises(ValueError, match="PubChem"):
+                verify(src, raw + b" ")
+        else:
+            with pytest.raises(ValueError, match="PubChem"):
+                verify(src, raw)
+    h = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {
+            "K": [("4800001430", names["4800001430"])],
+            "L": [("4800001430", "GUAIACOL GLYCOLATE")],
+            "M": list(names.items()),
+        },
+    )
+    out = await h.query("K", sources=["tw-profile"])
+    assert any(str(s.uri) == evidence.url for s in out.sources)
+    for permit, reason in [("L", "unknown"), ("M", "ambiguous")]:
+        data = await read(h, permit, interactor="warfarin")
+        assert data["products"][0]["mapping"] == reason and not data["ddi"]
