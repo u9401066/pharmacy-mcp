@@ -1,0 +1,149 @@
+{
+  "version": "tw-profile/65",
+  "base_sha256": "01bd2f4a6300e5d3204b2119dcc577304864fb11c69f21b3747cfabdc9c39952",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "citrate": {
+    "jurisdiction": "TW",
+    "effective_on": null,
+    "review": "unreviewed",
+    "scope": "registered_material_only",
+    "global_alias_confirmed": false,
+    "material_code": "4800003310",
+    "name_exports": {
+      "36": {
+        "url": "https://data.gov.tw/dataset/9122",
+        "sha256": "d2c9a9e17e7efc539f8e355a387841ad6e972a19c735438641b47294f6c0c1af",
+        "observed_at": "2026-12-14T14:08:40.074392+00:00",
+        "rows": 72168
+      },
+      "43": {
+        "url": "https://data.gov.tw/dataset/9121",
+        "sha256": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        "observed_at": "2026-12-14T14:08:42.614453+00:00",
+        "rows": 126078
+      }
+    },
+    "material_records": [
+      {
+        "permit": "內衛藥輸字第006358號",
+        "rows36": [
+          40105
+        ],
+        "row43": 102854,
+        "english_title": "ASVERIN (TIPEPIDINE CITRATE)",
+        "registered_name": "TIPEPIDINE CITRATE (ASTRAZAN)",
+        "cancellation": "已註銷",
+        "cancelled_on": "1985/09/10"
+      },
+      {
+        "permit": "衛署藥輸字第018347號",
+        "rows36": [
+          21739
+        ],
+        "row43": 108811,
+        "english_title": "TIPEPIDINE CITRATE",
+        "registered_name": "TIPEPIDINE CITRATE (ASTRAZAN)",
+        "cancellation": "已註銷",
+        "cancelled_on": "2005/03/24"
+      }
+    ],
+    "identity": {
+      "salt_unii": "IPZ5GQ4MX4",
+      "salt": "TIPEPIDINE CITRATE",
+      "moiety_unii": "2260ZP67IT",
+      "moiety": "TIPEPIDINE",
+      "product_unii": null,
+      "equivalent_mg": null,
+      "registry": [
+        {
+          "url": "https://gsrs.ncats.nih.gov/api/v1/substances/IPZ5GQ4MX4",
+          "observed_at": "2026-12-14T14:16:48.673241+00:00",
+          "document_sha256": "ffef936df746a580afe15335fde422477a32d15b7b798cb17f749a8baa4ad48e",
+          "version": "8"
+        },
+        {
+          "url": "https://gsrs.ncats.nih.gov/api/v1/substances(5f199a83-d6cb-48cc-a827-2868a9be7894)/relationships",
+          "observed_at": "2026-12-14T14:16:48.964599+00:00",
+          "document_sha256": "dfc85d2605655472f6d4d19b21bf911409960ccba02610aa4740ec86a7a5464c",
+          "version": null
+        }
+      ]
+    },
+    "products": {
+      "衛署藥輸字第024045號": {
+        "documents": [
+          {
+            "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024045號",
+            "observed_at": "2026-12-14T14:16:32.761921+00:00",
+            "rechecked_at": "2026-12-14T14:16:48.360780+00:00",
+            "document_sha256": "797aa33b76f8fe8f01f08787bcd21e83b88cbca75ad228d2f7239cd33ab3e516",
+            "repeat_sha256": "da87f3e1286289f8348e8922da2c2985d901354aa0f5f79591dfa69e31554fc9",
+            "role": "insert",
+            "locator": "1.1 每粒"
+          },
+          {
+            "url": "https://mcp.fda.gov.tw/insert/lablefiles/5064012a-3c79-4979-94b5-5e5484f804f0?c=2",
+            "observed_at": "2026-12-14T14:16:35.971511+00:00",
+            "rechecked_at": "2026-12-14T14:16:53.949592+00:00",
+            "document_sha256": "e88fd185efa68fd214a245e923f65b0fee5c1b10077e924af99104a012d29189",
+            "repeat_sha256": "3ae74ade85761f3542fe3e0d6dfe103783370ea7d1fc08e73bf00a848c8813f4",
+            "role": "active_list",
+            "locator": "p.1 每粒"
+          },
+          {
+            "url": "https://mcp.fda.gov.tw/insert/lablefiles/ed5d8c0d-3531-42a1-93bd-68a2badfd426?c=2",
+            "observed_at": "2026-12-14T14:16:43.353053+00:00",
+            "rechecked_at": "2026-12-14T14:16:52.826128+00:00",
+            "document_sha256": "8ac4e2ac3f8fcacddd614420174366f29af98e3824e35ac0004201759e78574c",
+            "repeat_sha256": "8ac4e2ac3f8fcacddd614420174366f29af98e3824e35ac0004201759e78574c",
+            "role": "active_list",
+            "locator": "p.1、3 每粒"
+          }
+        ],
+        "basis": "per_capsule",
+        "declared_mg": "6.67",
+        "prior_stop": "alias",
+        "stop": null,
+        "signatures": {
+          "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "2652e4b392b966a213140fef49bffde09ea48bb05e10749702d886ef7ff0d21d",
+          "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "d7802c6653beea7487a4d27c55956d0c63bbc3d72373baff82c1f87226407d7d"
+        },
+        "finding": "同碼原料藥英文品名與主成分欄支持此證的 Tipepidine Citrate 登記名稱。仿單及兩份外盒七項一致，每粒標示該鹽 6.67 mg。",
+        "next_step": "原料藥證已註銷。須另查供應、水合狀態與純量，不推定 ASTRAZAN 通用別名或移用 hibenzate 證據。"
+      },
+      "衛署藥製字第036501號": {
+        "documents": [
+          {
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_711df308-38fa-474b-818e-6c31460e01ab?c=2",
+            "observed_at": "2026-12-14T14:16:31.115206+00:00",
+            "rechecked_at": "2026-12-14T14:16:47.969521+00:00",
+            "document_sha256": "ca1e8135c75306d7d57bbd0f95835204ac53a13f94c51953c747efb24e963736",
+            "repeat_sha256": "ca1e8135c75306d7d57bbd0f95835204ac53a13f94c51953c747efb24e963736",
+            "role": "insert",
+            "locator": "p.1 每 mL"
+          },
+          {
+            "url": "https://mcp.fda.gov.tw/insert/lablefiles/3d0a2d3f-c116-4f8a-82b8-0b70423b5591_1?c=2",
+            "observed_at": "2026-12-14T14:16:30.029052+00:00",
+            "rechecked_at": "2026-12-14T14:16:47.150964+00:00",
+            "document_sha256": "644b7fd0b3523b1b4ce5cb44f0b1226cfb0fe2829bbe53ffaaac73106a4e0723",
+            "repeat_sha256": "644b7fd0b3523b1b4ce5cb44f0b1226cfb0fe2829bbe53ffaaac73106a4e0723",
+            "role": "active_list",
+            "locator": "p.1 每 mL"
+          }
+        ],
+        "basis": "per_ml",
+        "declared_mg": "1",
+        "prior_stop": "ingredient_name_conflict",
+        "stop": "ingredient_name_conflict",
+        "signatures": {
+          "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "c67c3622b9e6330b4c1b9472fb3e46ac3c9dd9350db0a37cfdbc09cb3c64259d",
+          "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "51ad9f8310bee32607c7114daa28edbd42fdb41d3ddc915797b14187c6d00862"
+        },
+        "finding": "同碼原料藥英文品名與主成分欄支持此證的 Tipepidine Citrate 登記名稱。仿單與外盒均列每 mL 1 mg。另有 Guaiacol Sulfate 與登記 Guaiacolsulfonate 名稱衝突，同為 4 mg 不足以合併。",
+        "next_step": "查鉀鹽原料規格及核准更正，維持整方停止。原料藥證已註銷。須另查供應、水合狀態與純量，不推定 ASTRAZAN 通用別名或移用 hibenzate 證據。"
+      }
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 下列各項為當批結論，依新到舊排列，保留當時的分母與待辦。最新查詢與驗收方式見[資料維運](curation.md)。
 
+[感平膠囊](curation.md#caspin)的仿單與兩張歷史原料藥證支持特定鹽名。每膠囊標示 13.5 mg，不換算游離鹼，不推定供應商。
+
 [日夜複方比較](curation.md#printed-columns)保留三款產品的共通成分與分欄差異。舒冒熱飲夜包是 pheniramine maleate，康利舒冒夜膠囊是 chlorpheniramine maleate。三證仍有登記差異，只顯示標示，不合併計量或推定交互作用。
 
 [補給液的 11 項成分](curation.md#declarations)中，7 項可送交互作用查詢，另 4 項僅能確認標示材料。六張藥證保留停止原因，包括官方連結指向別張藥證。固定群組由 1,216 增至 1,217/1,402，185 張待釐清。
@@ -176,6 +178,8 @@
 ## English
 
 Each entry records the evidence and limits at the time of that update, newest first. See [curation](curation.md) for the current baseline and replay instructions.
+
+[Caspin Capsules](curation.md#caspin) link a printed salt name to two historical material registrations. The 13.5 mg per capsule refers to the salt. The records cannot establish a free base dose or supplier.
 
 [Day and night labels](curation.md#printed-columns) distinguish pheniramine maleate in the night sachet from chlorpheniramine maleate in the night capsule. Three permits still have registration discrepancies. Agents can compare printed amounts while interaction queries remain blocked.
 

@@ -1,5 +1,7 @@
 # Minimal requests
 
+Read citrate_check as permit-specific name evidence. For 衛署藥輸字第024045號 keep the unresolved global alias separate from the confirmed panel. Six follow-up queries omit tipepidine citrate. For 衛署藥製字第036501號 a separate potassium salt conflict still blocks the whole formulation.
+
 For 衛署藥製字第051525號, read mixture_check.material_records as historical spelling evidence. Keep the cancellation dates with those material permits. Do not infer a supplier, the product’s status, a free base dose or an interaction with another salt.
 
 When column_evidence.scope is printed_columns_only, compare common_mg, day_only_mg, night_only_mg and different_mg once per permit. Preserve basis, stop and next_step. Do not pool columns or infer a zero from a dash. Pheniramine and chlorpheniramine are different ingredients. A salt relationship does not establish a labeled equivalent dose.

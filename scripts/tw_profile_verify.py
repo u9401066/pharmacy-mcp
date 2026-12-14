@@ -1069,6 +1069,99 @@ def verify_declaration(folder, permit, check):
     print(permit, check.stop or "declared per mL")
 
 
+def pdf_payload(raw):
+    # Compare only after checking BOTH original file hashes.
+    raw = re.sub(rb"/ModDate\(D:\d{14}\+08'00'\)", b"/ModDate()", raw, count=1)
+    return re.sub(rb"(/ID\[<[A-F0-9]{32}>)<[A-F0-9]{32}>\]", rb"\1<>]", raw, count=1)
+
+
+def verify_citrate(folder, book):
+    from tw_formulation_html import sections
+    from tw_material_names import material_names
+
+    check = book.citrate
+    evidence = material_names(
+        folder / "historical-refresh-36.csv",
+        folder / "historical-refresh-43.csv",
+        {int(k): v.model_dump() for k, v in check.name_exports.items()},
+        {check.material_code},
+    )[check.material_code]
+    if (
+        evidence["status"] != "multiple_names"
+        or evidence["withheld"]
+        or evidence["records"] != [r.model_dump() for r in check.material_records]
+        or {r.registered_name for r in check.material_records}
+        != {"TIPEPIDINE CITRATE (ASTRAZAN)"}
+    ):
+        raise ValueError("Changed historical citrate names")
+
+    def pair(name, first, again):
+        captures = []
+        for tag, digest in (("first", first), ("again", again)):
+            body = (folder / f"citrate-{tag}-{name}").read_bytes()
+            if sha256(body).hexdigest() != digest:
+                raise ValueError("Changed citrate source " + name)
+            captures.append(body)
+        return captures
+
+    identity = check.identity
+    entry, ref = identity.registry
+    raw = json.loads(pair("salt.json", entry.document_sha256, entry.document_sha256)[0])
+    links = json.loads(pair("rel.json", ref.document_sha256, ref.document_sha256)[0])
+    if (
+        raw["status"] != "approved"
+        or raw["approvalID"] != identity.salt_unii
+        or raw["version"] != entry.version
+        or raw["_name"] != identity.salt
+        or raw["_relationships"]["url"] != ref.url
+        or [
+            (
+                link["relatedSubstance"]["approvalID"],
+                link["relatedSubstance"]["refPname"],
+            )
+            for link in links
+            if link["type"] == "ACTIVE MOIETY"
+        ]
+        != [(identity.moiety_unii, identity.moiety)]
+    ):
+        raise ValueError("Changed citrate identity")
+    for permit, product in check.products.items():
+        for i, d in enumerate(product.documents):
+            html = "exportpdf" in d.url
+            name = f"{permit[-7:-1]}-{i}." + ("html" if html else "pdf")
+            pair_data = pair(name, d.document_sha256, d.repeat_sha256)
+            if html:
+                prior = book.reviews.permits[permit].documents[0]
+                for body in pair_data:
+                    active = sections(permit, body)[0]
+                    if (
+                        sha256(active.encode()).hexdigest() != prior.section_sha256
+                        or "TipepidineCitrate6.67mg" not in active
+                        or "dl-MethylephedrineHydrochloride6.67mg" not in active
+                    ):
+                        raise ValueError("Changed citrate capsule section")
+            elif pdf_payload(pair_data[0]) != pdf_payload(pair_data[1]):
+                raise ValueError("Changed citrate panel")
+            elif d.role == "insert":
+                text = run(
+                    ["pdftotext", "-layout", "-", "-"],
+                    input=pair_data[0],
+                    capture_output=True,
+                    check=True,
+                ).stdout.decode()
+                text = re.sub(r"[.…\s]", "", text)
+                if not all(
+                    term in text
+                    for term in (
+                        permit,
+                        "TipepidineCitrate1mg",
+                        "PotassiumGuaiacolSulfate4mg",
+                    )
+                ):
+                    raise ValueError("Recheck liquid name conflict")
+        print(permit, product.stop or "registered citrate name only")
+
+
 def verify_column_checks(folder, book):
     from tw_formulation_html import sections
 
@@ -1080,13 +1173,6 @@ def verify_column_checks(folder, book):
         if sha256(body).hexdigest() != digest:
             raise ValueError("Changed timed source " + name)
         return body
-
-    def pdf_payload(raw):
-        # Compare only after checking BOTH original file hashes.
-        raw = re.sub(rb"/ModDate\(D:\d{14}\+08'00'\)", b"/ModDate()", raw, count=1)
-        return re.sub(
-            rb"(/ID\[<[A-F0-9]{32}>)<[A-F0-9]{32}>\]", rb"\1<>]", raw, count=1
-        )
 
     portions = next(
         b.portions for b in book.combinations if isinstance(b, PortionBatch)
@@ -1479,6 +1565,7 @@ def main():
     verify_botanicals(args.folder, book)
     verify_mixtures(args.folder, book)
     verify_column_checks(args.folder, book)
+    verify_citrate(args.folder, book)
     if book.caffeine_pet:
         verify_pet(args.folder, book.caffeine_pet)
     if book.units:

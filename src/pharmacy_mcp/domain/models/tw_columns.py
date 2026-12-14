@@ -10,7 +10,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     TimedLabel,
     rows_digest,
 )
-from pharmacy_mcp.domain.models.tw_mixture import CheckedPanel
+from pharmacy_mcp.domain.models.tw_mixture import CheckedPanel, MaterialName, NameExport
 
 
 class ColumnDocument(CheckedPanel):
@@ -90,3 +90,60 @@ class ColumnCheck(Strict):
                 if k in night and night[k] != v
             },
         }
+
+
+class CitrateProduct(Strict):
+    documents: list[ColumnDocument]
+    basis: Literal["per_capsule", "per_ml"]
+    declared_mg: str
+    prior_stop: Literal["alias", "ingredient_name_conflict"]
+    stop: Literal["ingredient_name_conflict"] | None
+    signatures: dict[Digest, Digest]
+    finding: str
+    next_step: str
+
+    @staticmethod
+    def signature(record: dict[str, Any], result: dict[str, Any]) -> str:
+        return rows_digest(
+            [
+                {
+                    "exports": record["formula_exports"],
+                    "edges": [
+                        e for e in record["edges"] if e["source"] in (36, 37, 39, 43)
+                    ],
+                    "prior": {
+                        k: result.get(k)
+                        for k in (
+                            "alias_check",
+                            "product_review",
+                            "page_stop",
+                            "components",
+                            "formulation_stop",
+                            "mapping",
+                        )
+                    },
+                }
+            ]
+        )
+
+    def matches(self, record: dict[str, Any], result: dict[str, Any]) -> bool:
+        return (
+            not record["edges_truncated"]
+            and not record["facts_truncated"]
+            and result.get("formulation_stop") == self.prior_stop
+            and self.signatures.get(record["formula_exports"]["37"])
+            == self.signature(record, result)
+        )
+
+
+class CitrateCheck(Strict):
+    jurisdiction: Literal["TW"]
+    review: Literal["unreviewed"]
+    effective_on: None
+    material_code: Code
+    scope: Literal["registered_material_only"]
+    global_alias_confirmed: Literal[False]
+    name_exports: dict[str, NameExport]
+    material_records: list[MaterialName]
+    identity: SaltContext
+    products: dict[str, CitrateProduct]

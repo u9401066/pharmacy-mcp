@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/64"
+    assert data["schema"] == "tw-profile/65"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -4735,3 +4735,380 @@ def test_cancelled_material_permits_support_only_the_named_salt():
     changed_batch.mixtures[permit].material_records.pop()
     with pytest.raises(ValueError, match="mixture evidence"):
         old.extend(changed_batch, version)
+
+
+def test_citrate_registration_does_not_resolve_an_alias_or_another_salt():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214ag")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214ah.json")
+    )
+    book = old.extend(batch, version)
+    capsule = {
+        "permit": "衛署藥輸字第024045號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 51031,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": "熱龍綜合感冒膠囊",
+                    "劑型": "膠囊劑",
+                    "有效日期": "2029/08/12",
+                    "申請商名稱": "優德貿易有限公司",
+                    "申請商統一編號": "22164934",
+                    "異動日期": "2025/09/01",
+                    "發證日期": "2004/08/12",
+                    "舊證字號": "",
+                    "英文品名": "NEW KAZEWAN ACE A CAPSULE",
+                    "製程": "",
+                    "製造商名稱": "SHISEIDO PHARMACEUTICAL INC.",
+                    "製造廠國別": "JP",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 18002,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": "熱龍綜合感冒膠囊",
+                    "劑型": "膠囊劑",
+                    "申請商名稱": "優德貿易有限公司",
+                    "申請商統一編號": "22164934",
+                    "異動日期": "2025/09/01",
+                    "發證日期": "2004/08/12",
+                    "英文品名": "NEW KAZEWAN ACE A CAPSULE",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "SHISEIDO PHARMACEUTICAL INC.",
+                    "製造廠國別": "JP",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 5333,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/5064012a-3c79-4979-94b5-5e5484f804f0?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/ed5d8c0d-3531-42a1-93bd-68a2badfd426?c=2",
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024045號"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 117772,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "100.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH CAPSULE CONTAINS：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 117773,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "83.330000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808600900",
+                    "成分名稱": "ETHENZAMIDE (ETHOXYBENZAMIDE)",
+                    "處方標示": "EACH CAPSULE CONTAINS：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 117774,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "1.250000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "EACH CAPSULE CONTAINS：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 117775,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "6.670000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "4800003310",
+                    "成分名稱": "TIPEPIDINE CITRATE (ASTRAZAN)",
+                    "處方標示": "EACH CAPSULE CONTAINS：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 117776,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "6.670000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "1212001810",
+                    "成分名稱": "METHYLEPHEDRINE HCL",
+                    "處方標示": "EACH CAPSULE CONTAINS：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 117777,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "16.670000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "EACH CAPSULE CONTAINS：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 117778,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "1.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "8810200400",
+                    "成分名稱": "RIBOFLAVIN (VIT B2)",
+                    "處方標示": "EACH CAPSULE CONTAINS：",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [],
+        "facts_truncated": False,
+    }
+    liquid = {
+        "permit": "衛署藥製字第036501號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 59460,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": "天仙感冒液",
+                    "劑型": "液劑",
+                    "有效日期": "2028/06/22",
+                    "申請商名稱": "長安化學工業股份有限公司",
+                    "申請商統一編號": "59212326",
+                    "異動日期": "2023/06/21",
+                    "發證日期": "1993/06/22",
+                    "舊證字號": "",
+                    "英文品名": "TIEN HSIEN ANTICOLD SOLUTION",
+                    "製程": "",
+                    "製造商名稱": "長安化學工業股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 11531,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": "天仙感冒液",
+                    "劑型": "液劑",
+                    "申請商名稱": "長安化學工業股份有限公司",
+                    "申請商統一編號": "59212326",
+                    "異動日期": "2023/06/21",
+                    "發證日期": "1993/06/22",
+                    "英文品名": "TIEN HSIEN ANTICOLD SOLUTION",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "長安化學工業股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 15476,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/3d0a2d3f-c116-4f8a-82b8-0b70423b5591_1?c=2"
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_711df308-38fa-474b-818e-6c31460e01ab?c=2"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 97979,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "15.000000",
+                    "含量單位": "MG",
+                    "含量描述": "15",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH ML CONTAINS;",
+                },
+            },
+            {
+                "source": 43,
+                "row": 97980,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.125000",
+                    "含量單位": "MG",
+                    "含量描述": "0.125",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "EACH ML CONTAINS;",
+                },
+            },
+            {
+                "source": 43,
+                "row": 97981,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.500000",
+                    "含量單位": "MG",
+                    "含量描述": "0.5",
+                    "成分代碼": "1212001813",
+                    "成分名稱": "DL-METHYLEPHEDRINE HCL",
+                    "處方標示": "EACH ML CONTAINS;",
+                },
+            },
+            {
+                "source": 43,
+                "row": 97982,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "1.000000",
+                    "含量單位": "MG",
+                    "含量描述": "1",
+                    "成分代碼": "4800003310",
+                    "成分名稱": "TIPEPIDINE CITRATE (ASTRAZAN)",
+                    "處方標示": "EACH ML CONTAINS;",
+                },
+            },
+            {
+                "source": 43,
+                "row": 97983,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "2.500000",
+                    "含量單位": "MG",
+                    "含量描述": "2.5",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "EACH ML CONTAINS;",
+                },
+            },
+            {
+                "source": 43,
+                "row": 97984,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "4.000000",
+                    "含量單位": "MG",
+                    "含量描述": "4",
+                    "成分代碼": "4800002800",
+                    "成分名稱": "POTASSIUM GUAIACOLSULFONATE",
+                    "處方標示": "EACH ML CONTAINS;",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [],
+        "facts_truncated": False,
+    }
+    prior = old.resolve(capsule)
+    current = book.resolve(capsule)
+    assert prior["formulation_stop"] == "alias"
+    assert current["prior_product_review"] == prior["product_review"]
+    assert current["alias_check"] == prior["alias_check"]
+    assert current["mapping"] == "mapped" and "formulation_stop" not in current
+    assert len(current["components"]) == 7 and all(
+        c["mapping_status"] == "matched" for c in current["components"]
+    )
+    assert len(current["interaction_queries"]) == 6
+    assert "tipepidine citrate" not in current["mechanisms"]
+    assert not current["citrate_check"]["global_alias_confirmed"]
+    salt = current["materials"]["tipepidine citrate"]
+    assert salt["declared_mg"] == "6.67" and salt["basis"] == "per_capsule"
+    assert salt["pure_ingredient_mg"] is salt["product_unii"] is salt["target"] is None
+    assert salt["ddi_status"] == "not_assessed"
+    blocked = book.resolve(liquid)
+    assert blocked["formulation_stop"] == "ingredient_name_conflict"
+    assert (
+        blocked["citrate_check"]["declared_mg"] == "1"
+        and blocked["citrate_check"]["basis"] == "per_ml"
+    )
+    assert not blocked["interaction_queries"] and not blocked.get("materials")
+    assert blocked["page_stop"] == old.resolve(liquid)["page_stop"]
+    for field, value in [
+        ("成分名稱", "TIPEPIDINE HIBENZATE"),
+        ("含量", "1.000000"),
+        ("成分代碼", "4800003311"),
+    ]:
+        bad = deepcopy(capsule)
+        row = next(
+            e["attributes"]
+            for e in bad["edges"]
+            if e["attributes"].get("成分代碼") == "4800003310"
+        )
+        row[field] = value
+        rejected = book.resolve(bad)
+        assert (
+            rejected["mapping"] != "mapped"
+            and not rejected.get("citrate_check")
+            and not rejected["interaction_queries"]
+        )
+    for source in (36, 37, 39, 43):
+        changed = deepcopy(capsule)
+        changed["edges"] = [e for e in changed["edges"] if e["source"] != source]
+        assert not book.resolve(changed).get("citrate_check")
+    for bad in (
+        dict(capsule, facts_truncated=True),
+        dict(capsule, edges_truncated=True),
+        dict(capsule, edges=capsule["edges"] + [capsule["edges"][-1]]),
+    ):
+        assert not book.resolve(bad)["interaction_queries"]
+    modified = batch.model_copy(deep=True)
+    modified.citrate.material_records.pop()
+    with pytest.raises(ValueError, match="citrate evidence"):
+        old.extend(modified, version)
+    modified = batch.model_copy(deep=True)
+    modified.citrate.products[liquid["permit"]].stop = None
+    with pytest.raises(ValueError, match="citrate evidence"):
+        old.extend(modified, version)

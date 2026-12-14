@@ -11,7 +11,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
-from pharmacy_mcp.domain.models.tw_columns import ColumnCheck
+from pharmacy_mcp.domain.models.tw_columns import CitrateCheck, ColumnCheck
 from pharmacy_mcp.domain.models.tw_composition import (
     GRANULES,
     RELECOLD,
@@ -593,6 +593,7 @@ class UnitStop(Strict):
 
 
 class MechanismBatch(Strict):
+    citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
@@ -651,6 +652,7 @@ class MechanismBatch(Strict):
         "tw-profile/62",
         "tw-profile/63",
         "tw-profile/64",
+        "tw-profile/65",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -730,6 +732,7 @@ class Profiles(Strict):
         "tw-profile/62",
         "tw-profile/63",
         "tw-profile/64",
+        "tw-profile/65",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -737,6 +740,7 @@ class Profiles(Strict):
     shared_liquids: SharedLiquidBatch | None = None
     units: dict[str, ProductUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
+    citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
@@ -878,6 +882,7 @@ class Profiles(Strict):
                 ("tw-profile/61", "tw-profile/62"),
                 ("tw-profile/62", "tw-profile/63"),
                 ("tw-profile/63", "tw-profile/64"),
+                ("tw-profile/64", "tw-profile/65"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -971,6 +976,20 @@ class Profiles(Strict):
             "tw-profile/62": set(DECLARATION_PINS),
             "tw-profile/64": {CASPIN},
         }
+        if batch.version == "tw-profile/65":
+            if (
+                batch.entries
+                or self.citrate
+                or not batch.citrate
+                or not self.packages
+                or not self.reviews
+                or rows_digest([batch.citrate.model_dump(mode="json")])
+                != "e62855647c07b358c2dfb6bbf94d3673ab8c52f07ee8cfac54497b33ebe6f886"
+            ):
+                raise ValueError("Changed citrate evidence")
+            result.citrate = deepcopy(batch.citrate)
+        elif batch.citrate:
+            raise ValueError("Unexpected citrate evidence")
         if batch.version == "tw-profile/54":
             if (
                 not batch.caffeine_pet
@@ -1186,6 +1205,7 @@ class Profiles(Strict):
             and not batch.preparations
             and not batch.compositions
             and not batch.botanicals
+            and not batch.citrate
             and not batch.column_checks
             and not batch.mixtures
             and (batch.version != "tw-profile/7" or not aliases)
@@ -2131,6 +2151,38 @@ class Profiles(Strict):
                                 ingredient=next(iter(result["materials"])),
                                 mapping_status="matched",
                             )
+                result["mapping"] = reason = "mapped"
+                variant = True
+        if (
+            self.citrate
+            and (panel_c := self.citrate.products.get(record["permit"]))
+            and panel_c.matches(record, result)
+        ):
+            result["citrate_check"] = {
+                **self.citrate.model_dump(mode="json", exclude={"products"}),
+                **panel_c.model_dump(mode="json"),
+            }
+            if not panel_c.stop:
+                # Keep the registered salt out of the mechanism and DDI query set.
+                result["prior_product_review"] = result.pop("product_review")
+                result.pop("formulation_stop")
+                result["materials"] = {
+                    "tipepidine citrate": {
+                        "code": self.citrate.material_code,
+                        "scope": self.citrate.scope,
+                        "basis": panel_c.basis,
+                        "declared_mg": panel_c.declared_mg,
+                        "pure_ingredient_mg": None,
+                        "product_unii": None,
+                        "target": None,
+                        "ddi_status": "not_assessed",
+                    }
+                }
+                for component in components:
+                    if component["raw"]["成分代碼"] == self.citrate.material_code:
+                        component.update(
+                            ingredient="tipepidine citrate", mapping_status="matched"
+                        )
                 result["mapping"] = reason = "mapped"
                 variant = True
         tablet = self.repeats and self.repeats.permits.get(record["permit"])

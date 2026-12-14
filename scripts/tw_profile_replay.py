@@ -199,8 +199,10 @@ async def replay():
     )
     prior = book.product_checks.permits if book.product_checks else {}
     reviews = book.reviews.permits if book.reviews else {}
+    citrate_products = book.citrate.products if book.citrate else {}
+    cleared = {p for p, c in citrate_products.items() if not c.stop}
     additional.extend(
-        (p, "incomplete" if e.stop else "mapped", None, None)
+        (p, "incomplete" if e.stop and p not in cleared else "mapped", None, None)
         for p, e in reviews.items()
     )
     checked = {
@@ -777,7 +779,7 @@ async def replay():
                     not in {(s.uri, s.version) for s in response.sources}
                     for d in (lookup.query, lookup.names)
                 )
-                or product["interaction_queries"]
+                or (permit not in cleared and product["interaction_queries"])
                 or not any(lookup.finding in w for w in response.warnings)
             ):
                 raise ValueError("Missing unresolved registry lookup")
@@ -846,21 +848,68 @@ async def replay():
                     raise ValueError("Incomplete package group")
                 multi["variant_rows"] = groups
             multi["package_review"] = product["package_review"]
+        if permit in citrate_products:
+            check_c = citrate_products[permit]
+            evidence = product["citrate_check"]
+            refs = {(s.uri, s.version) for s in response.sources}
+            queries = sorted(q["query"] for q in product["interaction_queries"])
+            if (
+                evidence["global_alias_confirmed"]
+                or product.get("formulation_stop") != check_c.stop
+                or any(
+                    (doc.url, h) not in refs
+                    for doc in check_c.documents
+                    for h in (doc.document_sha256, doc.repeat_sha256)
+                )
+                or any(
+                    (e["url"], e["sha256"]) not in refs
+                    for e in evidence["name_exports"].values()
+                )
+                or any(
+                    (e["url"], e["document_sha256"]) not in refs
+                    for e in evidence["identity"]["registry"]
+                )
+                or not any(check_c.next_step in w for w in response.warnings)
+                or "tipepidine citrate" in product["mechanisms"]
+                or (
+                    permit in cleared
+                    and (
+                        queries
+                        != [
+                            "acetaminophen",
+                            "caffeine",
+                            "chlorpheniramine",
+                            "dl-methylephedrine",
+                            "ethenzamide",
+                            "riboflavin",
+                        ]
+                        or product["materials"]["tipepidine citrate"]["declared_mg"]
+                        != "6.67"
+                    )
+                )
+                or (check_c.stop and (queries or product.get("materials")))
+            ):
+                raise ValueError("Changed citrate scope")
+            multi["citrate_check"] = evidence
         if permit in reviews:
             review = reviews[permit]
+            review_key = (
+                "prior_product_review" if permit in cleared else "product_review"
+            )
+            stop_review = None if permit in cleared else review.stop
             refs = {(s.uri, s.version) for s in response.sources}
             if (
-                product.get("product_review")
+                product.get(review_key)
                 != review.model_dump(mode="json", exclude_unset=True)
-                or product.get("formulation_stop") != review.stop
+                or product.get("formulation_stop") != stop_review
                 or any(
                     (doc.url, doc.document_sha256) not in refs
                     for doc in review.documents
                 )
                 or not any(review.finding in w for w in response.warnings)
-                or bool(review.stop)
+                or bool(stop_review)
                 and (product["mechanisms"] or product["interaction_queries"])
-                or not review.stop
+                or not stop_review
                 and (
                     len(product["interaction_queries"]) != 6
                     or "dl-methylephedrine" not in product["mechanisms"]
@@ -874,7 +923,7 @@ async def replay():
                 )
             ):
                 raise ValueError("Changed product-specific evidence")
-            multi["product_review"] = product["product_review"]
+            multi[review_key] = product[review_key]
         if permit in shared:
             common = shared[permit]
             refs = {(s.uri, s.version) for s in response.sources}

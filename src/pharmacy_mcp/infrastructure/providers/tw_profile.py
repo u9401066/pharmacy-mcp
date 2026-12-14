@@ -123,6 +123,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214ae",
         "20261214af",
         "20261214ag",
+        "20261214ah",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -264,6 +265,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214ah"
+                and hashlib.sha256(raw).hexdigest()
+                != "91c35f91a1e5fdb6bfc5f69d5b596e2b3c1dc6f472c7fd8ee2c8006d93299a2a"
+            ):
+                raise ValueError("Changed citrate evidence")
             if (
                 key == "20261214ag"
                 and hashlib.sha256(raw).hexdigest()
@@ -539,7 +546,24 @@ class TaiwanProfileProvider:
                     warnings.append(
                         "僅核對每毫升登記重量。甘草萃取物未確認物種、萃取比例或甘草酸含量，不推論分子標的或交互作用。"
                     )
-            if review := p.get("product_review"):
+            if citrate := p.get("citrate_check"):
+                for number, export in citrate["name_exports"].items():
+                    cite("TFDA export " + number, export["url"], export["sha256"])
+                for ref in citrate["identity"]["registry"]:
+                    cite(
+                        "GSRS · Tipepidine Citrate", ref["url"], ref["document_sha256"]
+                    )
+                for doc in citrate["documents"]:
+                    for key in ("document_sha256", "repeat_sha256"):
+                        cite(p["permit"] + " · " + doc["locator"], doc["url"], doc[key])
+                warnings.append(
+                    p["permit"]
+                    + " "
+                    + citrate["finding"]
+                    + citrate["next_step"]
+                    + "轉錄未獨立覆核。"
+                )
+            if review := p.get("product_review") or p.get("prior_product_review"):
                 for panel in review["documents"]:
                     cite(
                         panel["permit"] + " · " + panel["locator"],
@@ -550,7 +574,11 @@ class TaiwanProfileProvider:
                     p["permit"]
                     + " "
                     + review["finding"]
-                    + review.get("next_step", "")
+                    + (
+                        ""
+                        if p.get("prior_product_review")
+                        else review.get("next_step", "")
+                    )
                     + "包裝由 Agent 逐欄轉錄，未獨立覆核。"
                 )
             if mixture := p.get("mixture_check"):
