@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/68"
+    assert data["schema"] == "tw-profile/69"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -5942,4 +5942,208 @@ def test_bilingual_granules_bind_rows_without_assuming_extract_potency():
         assert not book.resolve(bad)["interaction_queries"]
     batch.mixtures[data["permit"]].herbs["1212003611"].ratio = "5:1"
     with pytest.raises(ValueError, match="Unbound mixture"):
+        old.extend(batch, version)
+
+
+def test_printed_permit_binds_maker_both_pdfs_and_every_amount():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214ak")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214al.json")
+    )
+    book = old.extend(batch, version)
+    data = {
+        "permit": "衛署藥製字第037172號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 60233,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": "國安愛爾感冒液",
+                    "劑型": "內服液劑",
+                    "有效日期": "2029/01/17",
+                    "申請商名稱": "三洋藥品工業股份有限公司大發廠",
+                    "申請商統一編號": "75031602",
+                    "異動日期": "2023/08/28",
+                    "發證日期": "1994/01/17",
+                    "舊證字號": "",
+                    "英文品名": "*",
+                    "製程": "",
+                    "製造商名稱": "三洋藥品工業股份有限公司大發廠",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 13848,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": "國安愛爾感冒液",
+                    "劑型": "內服液劑",
+                    "申請商名稱": "三洋藥品工業股份有限公司大發廠",
+                    "申請商統一編號": "75031602",
+                    "異動日期": "2023/08/28",
+                    "發證日期": "1994/01/17",
+                    "英文品名": "*",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "三洋藥品工業股份有限公司大發廠",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 18743,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/165516a4-af53-4ebc-aaa8-33ca7e1b6102_1?c=2"
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_5c252e2e-3fa2-47fe-b9c4-2b25151435d9?c=2"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 114156,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.040000",
+                    "含量單位": "MG",
+                    "含量描述": "0.04",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 114157,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.250000",
+                    "含量單位": "MG",
+                    "含量描述": "0.25",
+                    "成分代碼": "4800001010",
+                    "成分名稱": "DEXTROMETHORPHAN HBR",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 114158,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.340000",
+                    "含量單位": "MG",
+                    "含量描述": "0.34",
+                    "成分代碼": "1212001813",
+                    "成分名稱": "DL-METHYLEPHEDRINE HCL",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 114159,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.420000",
+                    "含量單位": "MG",
+                    "含量描述": "0.42",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 114160,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "5.000000",
+                    "含量單位": "MG",
+                    "含量描述": "5",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [
+            {
+                "assertion": "affirmed",
+                "concept": "common_cold_symptom_relief",
+                "extractor": "exact-field-v2",
+                "field": "適應症",
+                "kind": "indication",
+                "origin": "permit_field",
+                "permit": "衛署藥製字第037172號",
+                "review": "unreviewed",
+                "row": 13848,
+                "source": 37,
+            }
+        ],
+        "facts_truncated": False,
+    }
+    before = old.resolve(data)
+    assert before["formulation_stop"] == "no_permit"
+    after = book.resolve(data)
+    assert (
+        after["mapping"] == "mapped" and after["prior_page_stop"] == before["page_stop"]
+    )
+    assert after["permit_imprint"]["printed_mg"]["1212001813"] == "0.34"
+    assert {q["query"] for q in after["interaction_queries"]} == {
+        "acetaminophen",
+        "caffeine",
+        "chlorpheniramine",
+        "dextromethorphan",
+        "dl-methylephedrine",
+    }
+    for source, key, value in [
+        (43, "含量", "5.000000"),
+        (37, "製造商名稱", "變更"),
+        (39, "box_urls", []),
+        (43, "處方標示", "EACH PACKAGE CONTAINS:"),
+    ]:
+        changed = deepcopy(data)
+        next(e["attributes"] for e in changed["edges"] if e["source"] == source)[
+            key
+        ] = value
+        assert not book.resolve(changed)["interaction_queries"]
+    single = deepcopy(data)
+    single["edges"] = [
+        e
+        for e in single["edges"]
+        if e["source"] != 43 or e["attributes"]["成分代碼"] == "2808000100"
+    ]
+    duplicate = deepcopy(data)
+    duplicate["edges"].append(next(e for e in duplicate["edges"] if e["source"] == 43))
+    for bad in [
+        single,
+        duplicate,
+        dict(data, edges_truncated=True),
+        dict(data, facts_truncated=True),
+    ]:
+        assert not book.resolve(bad)["interaction_queries"]
+    held = batch.imprints["衛署藥製字第031698號"]
+    assert held.documents[0].document_sha256 == held.documents[1].document_sha256
+    assert held.registered_manufacturer != held.printed_manufacturer
+    held.stop = None
+    with pytest.raises(ValueError, match="Changed permit imprint"):
         old.extend(batch, version)

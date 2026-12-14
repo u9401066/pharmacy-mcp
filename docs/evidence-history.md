@@ -2,6 +2,8 @@
 
 下列各項為當批結論，依新到舊排列，保留當時的分母與待辦。最新查詢與驗收方式見[資料維運](curation.md)。
 
+[明通治傷風顆粒](curation.md#granule-materials)逐項核對每公克 12 項含量。四項可查交互作用，其餘八項只記原料與重量，交互作用未評估。
+
 [力克感膠囊](curation.md#capsule-variants)有 12 列登記，每粒含六種有效成分。查詢時保留兩組原始列，每個成分只送出一次交互作用查詢。
 
 [跨版核對成分拼字](curation.md#printed-spelling)。七張藥證中，龍杏有同證紙本仿單、外盒及歷史版本支持鹽型。其餘六張保留差異。
@@ -184,6 +186,8 @@
 ## English
 
 Each entry records the evidence and limits at the time of that update, newest first. See [curation](curation.md) for the current baseline and replay instructions.
+
+[Chisionhon granules](curation.md#granule-materials) have 12 declared ingredients per gram. Four can be queried for interactions. Eight botanical materials retain their labeled masses and remain unassessed.
 
 [Recukan capsules](curation.md#capsule-variants) have 12 registration rows and six active ingredients per capsule. The agent can trace both groups and query each ingredient once.
 

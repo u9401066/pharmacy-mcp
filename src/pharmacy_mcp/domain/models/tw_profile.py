@@ -15,6 +15,7 @@ from pharmacy_mcp.domain.models.tw_columns import (
     CapsuleVariants,
     CitrateCheck,
     ColumnCheck,
+    PermitImprint,
     PrintedSpelling,
 )
 from pharmacy_mcp.domain.models.tw_composition import (
@@ -601,6 +602,7 @@ class UnitStop(Strict):
 
 class MechanismBatch(Strict):
     capsule_variants: dict[str, CapsuleVariants] = Field(default_factory=dict)
+    imprints: dict[str, PermitImprint] = Field(default_factory=dict)
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
@@ -666,6 +668,7 @@ class MechanismBatch(Strict):
         "tw-profile/66",
         "tw-profile/67",
         "tw-profile/68",
+        "tw-profile/69",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -749,6 +752,7 @@ class Profiles(Strict):
         "tw-profile/66",
         "tw-profile/67",
         "tw-profile/68",
+        "tw-profile/69",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -757,6 +761,7 @@ class Profiles(Strict):
     units: dict[str, ProductUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
     capsule_variants: dict[str, CapsuleVariants] = Field(default_factory=dict)
+    imprints: dict[str, PermitImprint] = Field(default_factory=dict)
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
@@ -905,6 +910,7 @@ class Profiles(Strict):
                 ("tw-profile/65", "tw-profile/66"),
                 ("tw-profile/66", "tw-profile/67"),
                 ("tw-profile/67", "tw-profile/68"),
+                ("tw-profile/68", "tw-profile/69"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -999,6 +1005,17 @@ class Profiles(Strict):
             "tw-profile/64": {CASPIN},
             "tw-profile/68": {CHISIONHON},
         }
+        if batch.version == "tw-profile/69":
+            if (
+                batch.entries
+                or self.imprints
+                or rows_digest([batch.model_dump(mode="json")["imprints"]])
+                != "6a5320425a54872cc8f327abe1b3bdab6472889defba8139b4e9b296c2856195"
+            ):
+                raise ValueError("Changed permit imprint evidence")
+            result.imprints = deepcopy(batch.imprints)
+        elif batch.imprints:
+            raise ValueError("Unexpected permit imprint evidence")
         if batch.version == "tw-profile/67":
             if (
                 batch.entries
@@ -1255,6 +1272,7 @@ class Profiles(Strict):
             and not batch.compositions
             and not batch.botanicals
             and not batch.capsule_variants
+            and not batch.imprints
             and not batch.spellings
             and not batch.citrate
             and not batch.column_checks
@@ -2257,6 +2275,18 @@ class Profiles(Strict):
         ) and printed_spelling.matches(record, result):
             result["spelling_check"] = printed_spelling.model_dump(mode="json")
             if not printed_spelling.stop:
+                result["prior_page_stop"] = result.pop("page_stop")
+                result.pop("formulation_stop")
+                result["mapping"] = reason = "mapped"
+                variant = True
+        if imprint := self.imprints.get(record["permit"]):
+            if not imprint.matches(record, result):
+                if result["mapping"] == "mapped":
+                    result["mapping"] = "ambiguous"
+                    result["formulation_stop"] = "imprint_mismatch"
+                return result
+            result["permit_imprint"] = imprint.model_dump(mode="json")
+            if not imprint.stop:
                 result["prior_page_stop"] = result.pop("page_stop")
                 result.pop("formulation_stop")
                 result["mapping"] = reason = "mapped"

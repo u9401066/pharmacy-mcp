@@ -1,0 +1,124 @@
+{
+  "version": "tw-profile/69",
+  "base_sha256": "4b88666a86d9ad1d1af430dd3010613da27824f06c3e4d6d3da5d709d259de31",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "imprints": {
+    "衛署藥製字第037172號": {
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_5c252e2e-3fa2-47fe-b9c4-2b25151435d9?c=2",
+          "document_sha256": "41b6b2f3d015dc664b73e7acbbe8db26758cda9dce52c4217129947d41d72ca3",
+          "observed_at": "2026-12-14T15:24:15.727166Z",
+          "locator": "p.1 逆時針轉 90°，左欄成分及貯存下方證號",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T15:24:26.002260Z",
+          "repeat_sha256": "41b6b2f3d015dc664b73e7acbbe8db26758cda9dce52c4217129947d41d72ca3"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/165516a4-af53-4ebc-aaa8-33ca7e1b6102_1?c=2",
+          "document_sha256": "56f1aef8e7fe283cef9db5d565d5ed5abf565e5933e5b1ddafdf2c3784c1b68e",
+          "observed_at": "2026-12-14T15:24:16.270805Z",
+          "locator": "p.1 內包裝背標，每 ml 成分及製造日期下方證號",
+          "role": "active_list",
+          "rechecked_at": "2026-12-14T15:24:26.851823Z",
+          "repeat_sha256": "56f1aef8e7fe283cef9db5d565d5ed5abf565e5933e5b1ddafdf2c3784c1b68e"
+        }
+      ],
+      "signatures": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "b93f199f928016c67a1a2d8e953325888758cb72697560e48f9ad729aeecee3a",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "77095a0630189259aa9c10577b1a57195748954508c22352d7ace5d55f3512b8"
+      },
+      "prior_stop": "no_permit",
+      "finding": "仿單貯存欄下方與內包裝背標均印 037172。品名、製造商與每毫升五項標示量和登記一致。",
+      "next_step": "如廠名、品名、版本或處方異動，重新核對兩份原件。",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "scope": "permit_only",
+      "basis": "per_ml",
+      "stop": null,
+      "printed_permit": "衛署藥製字第037172號",
+      "title": "國安愛爾感冒液",
+      "form": "內服液劑",
+      "printed_manufacturer": "三洋藥品工業股份有限公司大發廠",
+      "registered_manufacturer": "三洋藥品工業股份有限公司大發廠",
+      "manufacturer_rows": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": 7241,
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": 13849
+      },
+      "printed_names": {
+        "2808000100": "Acetaminophen",
+        "0400000810": "Chlorpheniramine Maleate",
+        "4800001010": "Dextromethorphan hydrobromide",
+        "1212001813": "dl-Methylephedrine HCl",
+        "2820000450": "Caffeine Anhydrous"
+      },
+      "printed_mg": {
+        "2808000100": "5",
+        "0400000810": "0.04",
+        "4800001010": "0.25",
+        "1212001813": "0.34",
+        "2820000450": "0.42"
+      }
+    },
+    "衛署藥製字第031698號": {
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_3bc5fad3-38c3-4ed8-8fc0-d89de2e5fe41?c=2",
+          "document_sha256": "84995d23effa881f985e1db643ccaeaae2e02ad1f79aa2d6c854400c8894baa5",
+          "observed_at": "2026-12-14T15:24:13.633627Z",
+          "locator": "p.1 中段每 ml 成分、右側轉正 120 ml 標籤下方證號",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T15:24:24.345216Z",
+          "repeat_sha256": "84995d23effa881f985e1db643ccaeaae2e02ad1f79aa2d6c854400c8894baa5"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/e29c276a-33a4-4601-b23d-058566d5e343_0?c=2",
+          "document_sha256": "84995d23effa881f985e1db643ccaeaae2e02ad1f79aa2d6c854400c8894baa5",
+          "observed_at": "2026-12-14T15:24:14.617526Z",
+          "locator": "p.1 同一貼表之 120 ml 標籤，與仿單同檔",
+          "role": "duplicate",
+          "rechecked_at": "2026-12-14T15:24:25.546213Z",
+          "repeat_sha256": "84995d23effa881f985e1db643ccaeaae2e02ad1f79aa2d6c854400c8894baa5"
+        }
+      ],
+      "signatures": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "73d50ab96cded862d470bb0552aa3fae9340720cc1a0c43592a5aff17023a0c6",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "fde689b2b43b38b18e4a47c69d393a68fc7ee14e484a03fca4f0646e725084b5"
+      },
+      "prior_stop": "unclear_permit",
+      "finding": "120 ml 標籤印 031698，手寫欄仍不清。兩連結指向相同文件，印刷明仁與登記健康不同。",
+      "next_step": "查同證製造商變更核定資料與相應版本仿單，停止推論廠商沿革與產品機制。",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "scope": "permit_only",
+      "basis": "per_ml",
+      "stop": "manufacturer_conflict",
+      "printed_permit": "衛署藥製字第031698號",
+      "title": "滅那通糖漿",
+      "form": "糖漿劑",
+      "printed_manufacturer": "明仁化學製藥股份有限公司",
+      "registered_manufacturer": "健康化學製藥股份有限公司",
+      "manufacturer_rows": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": 9907,
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": 12652
+      },
+      "printed_names": {
+        "2808000100": "Acetaminophen",
+        "0400000810": "Chlorpheniramine Maleate",
+        "1212001813": "Dl-Methylephedrine Hydrochloride",
+        "4800001010": "Dextromethorphan Hydrobromide",
+        "4800001420": "Guaiacol Glyceryl Ether"
+      },
+      "printed_mg": {
+        "2808000100": "15",
+        "1212001813": "0.45",
+        "4800001010": "0.75",
+        "4800001420": "4",
+        "0400000810": "0.12"
+      }
+    }
+  }
+}

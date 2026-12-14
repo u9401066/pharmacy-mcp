@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[從包裝核對藥證](../docs/curation.md#permit-imprints)。國安愛爾感冒液可查每毫升五項成分。滅那通糖漿的兩個連結是同一份掃描，製造商有差異，暫停推論。
+
 續查交互作用時先讀[追查清單](../docs/architecture/ddi-evidence.md#current-follow-up)的 actions，連同原始 queue 比對。不得用已有間接資料消除原終點缺口。
 
 [明通治傷風顆粒](../docs/curation.md#granule-materials)逐項核對每公克 12 項含量。四項可查交互作用，其餘八項只記原料與重量，交互作用未評估。
@@ -64,7 +66,7 @@ Updated: 2026-12-14
 
 [膠囊殼與有效成分](../docs/curation.md#capsule-shell)把生達的 11 列登記分成 6 種有效成分及 5 種膠殼材料。固定群組達 1,203/1,402。另有一張複方錠的抗壞血酸含量不符，保留停查。
 
-[歷史重建](../docs/curation.md#固定分母驗收)涵蓋第 3 至 68 版共 66 份凍結報告。用 tw_gap_history.py plan 核對既有指紋和逐版退步。
+[歷史重建](../docs/curation.md#固定分母驗收)涵蓋第 3 至 69 版共 67 份凍結報告。用 tw_gap_history.py plan 核對既有指紋和逐版退步。
 
 [製劑重量與成分量](../docs/curation.md#prepared-materials)讓 Agent 分辨衛克感每顆 209.91 mg 原料中的 200 mg 乙醯胺酚。固定群組 1,202/1,402，衛格熱飲的包衣組成仍待核對。
 

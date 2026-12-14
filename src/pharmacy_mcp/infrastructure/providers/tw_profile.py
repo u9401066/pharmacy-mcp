@@ -125,6 +125,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214ai",
         "20261214aj",
         "20261214ak",
+        "20261214al",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -266,6 +267,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214al"
+                and hashlib.sha256(raw).hexdigest()
+                != "d00b97c7c8485c8e483aa05ca17a220936b88343d0c1fa7313640f76eaed6dfa"
+            ):
+                raise ValueError("Changed permit imprint source")
             if (
                 key == "20261214ak"
                 and hashlib.sha256(raw).hexdigest()
@@ -845,8 +852,8 @@ class TaiwanProfileProvider:
                     )
                 else:
                     warnings.append(p["permit"] + " " + unit["stop"])
-            if spelling := p.get("spelling_check"):
-                for panel in [*spelling["documents"], *spelling["history"]]:
+            if spelling := p.get("spelling_check") or p.get("permit_imprint"):
+                for panel in [*spelling["documents"], *spelling.get("history", [])]:
                     for key in ("document_sha256", "repeat_sha256"):
                         cite(
                             p["permit"] + " · " + panel["locator"],

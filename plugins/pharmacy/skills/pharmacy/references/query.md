@@ -1,5 +1,7 @@
 # Minimal requests
 
+Use permit_imprint.printed_names and printed_mg together by code for per-mL amounts. A duplicate PDF adds no independent support. For 衛署藥製字第031698號 retain both the unclear handwriting and the conflicting manufacturer. Do not infer company succession or product interactions.
+
 For 衛署藥製字第038624號 use per-gram label_mg. Keep the eight botanical materials unassessed even when the other four ingredients have interaction results. Do not infer molecular amounts, free-base equivalents or a product-level safety conclusion.
 
 For capsule_variants, use mg_by_code once per capsule. Preserve variant_rows and both prior_package fields. Never add the rows, infer a supplier or transfer the empty shell mass to the product. Stop on a current formulation_stop.

@@ -250,3 +250,82 @@ class CapsuleVariants(BoundPanel):
                 return False
             pending.remove(key)
         return not pending and len({c["ingredient"] for c in result["components"]}) == 6
+
+
+class PermitImprint(BoundPanel):
+    """A printed permit located outside the original heading or handwritten field."""
+
+    jurisdiction: Literal["TW"]
+    effective_on: None
+    review: Literal["unreviewed"]
+    scope: Literal["permit_only"]
+    basis: Literal["per_ml"]
+    prior_stop: Literal["no_permit", "unclear_permit"]
+    stop: Literal["manufacturer_conflict"] | None
+    printed_permit: str
+    title: str
+    form: str
+    printed_manufacturer: str
+    registered_manufacturer: str
+    manufacturer_rows: dict[Digest, int]
+    printed_names: dict[Code, str]
+    printed_mg: dict[Code, str]
+
+    def matches(self, record: dict[str, Any], result: dict[str, Any]) -> bool:
+        if not super().matches(record, result) or len(self.documents) != 2:
+            return False
+        insert, label = self.documents
+        rows = result["components"]
+        page = result.get("page_stop", {})
+        duplicate = insert.document_sha256 == label.document_sha256
+        return (
+            self.printed_permit == record["permit"]
+            and self.signatures.keys() == self.manufacturer_rows.keys()
+            and result["mapping"] == "ambiguous"
+            and page.get("reason") == self.prior_stop
+            and page.get("document_sha256") == insert.document_sha256
+            and page.get("form") == self.form
+            and page.get("url") == insert.url
+            and insert.role == "insert"
+            and label.role == ("duplicate" if duplicate else "active_list")
+            and all(
+                d.observed_at < d.rechecked_at and d.document_sha256 == d.repeat_sha256
+                for d in self.documents
+            )
+            and (
+                self.stop is not None
+                or (
+                    not duplicate
+                    and self.printed_manufacturer == self.registered_manufacturer
+                )
+            )
+            and [
+                e["attributes"]["box_urls"]
+                for e in record["edges"]
+                if e["source"] == 39
+            ]
+            == [[label.url]]
+            and all(
+                (e["attributes"]["中文品名"], e["attributes"]["劑型"])
+                == (self.title, self.form)
+                # r4 omits the maker from edges. The exact 37 export and row are verified separately.
+                and (
+                    "製造商名稱" not in e["attributes"]
+                    or self.registered_manufacturer == e["attributes"]["製造商名稱"]
+                )
+                for e in record["edges"]
+                if e["source"] in (36, 37)
+            )
+            and self.printed_names.keys()
+            == self.printed_mg.keys()
+            == {c["raw"]["成分代碼"] for c in rows}
+            and len(rows) == 5 == len({c["ingredient"] for c in rows})
+            and all(
+                c["mapping_status"] == "matched"
+                and c["raw"]["處方標示"] == "EACH ML CONTAINS:"
+                and c["raw"]["含量單位"] == "MG"
+                and Decimal(c["raw"]["含量"])
+                == Decimal(self.printed_mg[c["raw"]["成分代碼"]])
+                for c in rows
+            )
+        )

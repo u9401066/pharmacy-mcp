@@ -1162,6 +1162,48 @@ def verify_capsules(folder, book):
         print(permit, len(docs), "capsule sources")
 
 
+def verify_imprints(folder, book):
+    import csv
+    import io
+    import zipfile
+
+    for permit, check in book.imprints.items():
+        for i, doc in enumerate(check.documents):
+            for tag, h in (
+                ("first", doc.document_sha256),
+                ("again", doc.repeat_sha256),
+            ):
+                b = (folder / f"imprint-{tag}-{permit[-7:-1]}-{i}.pdf").read_bytes()
+                if not b.startswith(b"%PDF-") or sha256(b).hexdigest() != h:
+                    raise ValueError("Changed permit imprint " + permit)
+    # r4 lacks manufacturer edges, so replay against both pinned raw exports.
+    exports = {h for check in book.imprints.values() for h in check.manufacturer_rows}
+    for h in exports:
+        path = folder / f"imprint-{h}.zip"
+        if sha256(path.read_bytes()).hexdigest() != h:
+            raise ValueError("Changed TFDA 37 source")
+        with zipfile.ZipFile(path) as z:
+            (name,) = z.namelist()
+            seen = set()
+            with io.TextIOWrapper(z.open(name), encoding="utf-8-sig") as src:
+                for index, row in enumerate(csv.DictReader(src), 2):
+                    permit = row["許可證字號"]
+                    if permit not in book.imprints:
+                        continue
+                    check = book.imprints[permit]
+                    if (
+                        permit in seen
+                        or check.manufacturer_rows[h] != index
+                        or row["製造商名稱"] != check.registered_manufacturer
+                        or row["劑型"] != check.form
+                        or row["中文品名"] != check.title
+                    ):
+                        raise ValueError("Changed TFDA 37 imprint " + permit)
+                    seen.add(permit)
+            if seen != book.imprints.keys():
+                raise ValueError("Missing permit imprint")
+
+
 def verify_spelling(folder, book):
     from tw_insert_history import pair
     from tw_small_products import extract
@@ -1770,6 +1812,7 @@ def main():
     verify_column_checks(args.folder, book)
     verify_citrate(args.folder, book)
     verify_capsules(args.folder, book)
+    verify_imprints(args.folder, book)
     verify_spelling(args.folder, book)
     if book.caffeine_pet:
         verify_pet(args.folder, book.caffeine_pet)
