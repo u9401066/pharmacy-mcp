@@ -194,11 +194,85 @@ def verify_repeats(folder, batch):
         print(permit, "shared tablet strength")
 
 
+def verify_oral_units(folder, book):
+    from unicodedata import normalize
+
+    from tw_formulation_html import visible
+    from tw_small_products import extract
+
+    def norm(text):
+        return normalize("NFKC", text).casefold().replace("®", "")
+
+    for permit, unit in book.units.items():
+        raw = (folder / f"{permit}.html").read_bytes()
+        verify(unit.source, raw)
+        active = norm(extract(permit, raw))
+        html = raw.decode("utf-8-sig")
+        text = visible(html)
+        if (
+            text.split("中文品名")[1].split("英文品名")[0]
+            != "".join(unit.source.title.split())
+            or html.count('data-label="成分名稱"') != 1
+            or f'data-label="成分名稱">{unit.ingredient.upper()}</td>' not in html
+        ):
+            raise ValueError("Changed product or ingredient")
+        mechanism = norm(text).split("10.1作用機轉")
+        if len(mechanism) != 2:
+            raise ValueError("Missing mechanism")
+        if unit.ingredient == "rivaroxaban":
+            amounts = re.findall(
+                r"含有?:?rivaroxaban[.]*(\d+(?:\.\d+)?)(?:mg|毫克)", active
+            )
+            ok = (
+                amounts.count(unit.unit_mg) == 1
+                and (unit.unit_mg + "毫克") in norm(unit.source.title)
+                and mechanism[1].startswith(
+                    "rivaroxaban為口服生體可用率之高選擇性直接凝血因子xa抑制劑"
+                )
+            )
+            if "字第" in active:
+                ok = (
+                    ok
+                    and f"({permit}):每一顆膜衣錠含rivaroxaban{unit.unit_mg}毫克"
+                    in active
+                )
+        else:
+            ok = (
+                active.count("itraconazole") == 1
+                and re.search(r"每[一顆]膠囊含有?:?itraconazole[.]*100mg", active)
+                and mechanism[1].startswith(
+                    "體外研究證實itraconazole會阻礙真菌細胞麥角脂醇的合成"
+                )
+            )
+        if not ok:
+            raise ValueError(f"Review active section and target for {permit}")
+    for permit, stop in book.unit_stops.items():
+        for index, doc in enumerate(stop.documents):
+            pdf = stop.reason == "different_permit"
+            raw = (
+                folder / (f"{permit}-{index}.pdf" if pdf else f"{permit}.html")
+            ).read_bytes()
+            if sha256(raw).hexdigest() != doc.document_sha256:
+                raise ValueError("Changed document at stopped permit")
+            if pdf:
+                if not raw.startswith(b"%PDF-") or (index == 0) == (
+                    doc.printed_permit == permit
+                ):
+                    raise ValueError("Review PDF permit")
+            elif "itraconazole" not in norm(
+                extract(permit, raw)
+            ) or "10.1作用機轉目前尚無資訊" not in visible(raw.decode("utf-8-sig")):
+                raise ValueError("Review previously unavailable mechanism")
+    print("Oral units", len(book.units), "stops", len(book.unit_stops))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
     book, _ = load_profiles()
+    if book.units:
+        verify_oral_units(args.folder, book)
     if book.repeats:
         verify_repeats(args.folder, book.repeats)
     if book.strengths:

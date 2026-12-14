@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+320439e 後 tw-profile/39 以 r11 兩種成分全體藥證分列，新增 29 張 rivaroxaban 膜衣錠與 2 張 itraconazole 膠囊。代碼核對 125 → 127。另三張缺機轉或仿單跨證，不計入固定 1,402 張。
+
 4c85af2 後 tw-profile/38 以兩版第 1.1 節與 TFDA 包裝確認三證每錠 acetaminophen 500 mg。三張均不分配外觀或推定重複原因。109 不完整、112 含混，882 張已映射但無單一標的。r11、健保 r2、DDI 原研究連結與未解數不變。
 
 a415b41 後 tw-profile/37 以 TFDA 37、39、43 與逐證仿單接上 edoxaban → factor Xa → itraconazole 研究。藥物代碼 124 → 125，三項另列，固定群組零退步，447 例與 8 項日夜比較保持原結果。研究倍數仍未解。

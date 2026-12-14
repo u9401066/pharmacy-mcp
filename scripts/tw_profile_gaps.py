@@ -53,7 +53,9 @@ def reconcile(db, source_file, book, cohort_codes):
         raw = _edges(db, permit)
         facts = []
         if (
-            (book.strengths and permit in book.strengths.permits)
+            permit in book.unit_stops
+            or permit in book.units
+            or (book.strengths and permit in book.strengths.permits)
             or permit in book.salt_conflicts
             or any(permit in getattr(b, "stops", {}) for b in book.combinations)
             or book.formula_batch(permit)

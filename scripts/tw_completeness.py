@@ -202,6 +202,34 @@ def run(args):
             "before": prior["mapping"],
             "after": current["mapping"],
         }
+        oral = {}
+        previous, _ = load_profiles("20261214-repeats")
+        for drug in ("rivaroxaban", "itraconazole"):
+            drug_codes = set(book.ingredients[drug].names)
+            prior = reconcile(db, args.tfda43, previous, drug_codes)
+            current = reconcile(db, args.tfda43, book, drug_codes)
+            resolved = {p for p, unit in book.units.items() if unit.ingredient == drug}
+            stopped = set(book.unit_stops) if drug == "itraconazole" else set()
+            group = resolved | stopped
+            if (
+                {g["permit"] for g in prior["gaps"]} != group
+                or group & cohort
+                or current["cohort_sha256"] != prior["cohort_sha256"]
+                or current["permits"] != len(group)
+                or {g["permit"] for g in current["gaps"]} != stopped
+                or any(
+                    book.unit_stops[g["permit"]].reason not in g["stop_reasons"]
+                    for g in current["gaps"]
+                )
+            ):
+                raise ValueError("Changed oral evidence cohort or stops")
+            oral[drug] = {
+                "before": prior["mapping"],
+                "after": current["mapping"],
+                "cohort_sha256": current["cohort_sha256"],
+                "resolved": sorted(resolved),
+                "remaining": sorted(stopped),
+            }
         replay["profile_sha256"] = binding["profile_sha256"]
         if (
             replay["cohort_sha256"] != fixed["cohort_sha256"]
@@ -272,6 +300,7 @@ def run(args):
         "codes_verified": len(seen),
         "profile_cohort": len(cohort),
         "separate_tablet_cohort": strengths,
+        "additional_ingredient_groups": oral,
         "pk_sha256": load_graph().pk_sha256,
         "regulatory_sha256": load_graph().regulatory_sha256,
         "all_raw_rows_have_unambiguous_code_name": len(cohort) - len(raw_ambiguous),

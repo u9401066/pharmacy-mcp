@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第三十八版](architecture/audits/tw-profile-gaps-r4-v38.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第三十九版](architecture/audits/tw-profile-gaps-r4-v39.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v38.json .cache/v38-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v37.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v39.json .cache/v39-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v38.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -681,6 +681,25 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases38.json
 ```
 
+### Oral units
+
+在 r11 清單上按 TFDA 43 的完整成分代碼另列兩個群組。v38 → v39 的 9200099500 由 0 到 29/29，0812203500 由 0 到 2/5。兩組均不在原有 1,402 張內，固定映射仍為 1,181/1,402。這批沒有增加臨床試驗數。
+
+依藥證核對 TFDA 37、39、43、原仿單品名、成分、第 1.1 節與第 10.1 節。多規格仿單使用本證的成分量，微粒化描述留在原列。以 `{"query":"衛署藥輸字第025647號","sources":["tw-profile"],"context":{"interactor":"itraconazole"}}` 查 `oral_unit`，得到每錠 20 mg 和直接抑制 factor Xa 的依據。反向查 `衛署藥製字第046283號` 併 rivaroxaban，可得每膠囊 100 mg。仿單描述體外抑制麥角脂醇合成，未指定單一標的。兩者僅連到[原研究條件](ddi-pk-tables.md)，不能推論市售產品劑量下的暴露倍數。
+
+| 衛署藥製字第 | 停止原因與下一步 |
+|---|---|
+| 047443 | 口服液每毫升 10 mg。第 10.1 節未提供機轉，查同證補充資料。 |
+| 050129 | 注射濃縮液與混合液含量不同。第 10.1 節未提供機轉，不套用口服膠囊的研究。 |
+| 050204 | 第 39 項第一個 PDF 第 1 頁列每膠囊 100 mg，末頁卻印 046283。第二份反面印 050204 並列機轉，仍需同證正面及適用版本。 |
+
+`unit_stop` 保留文件觀測時間、指紋和位置。新原件須重查，不能以許可期限當作仿單生效日。依隨包 tw_profile_mechanisms_20261214o.json 取得同指紋原件，HTML 以藥證全名命名，PDF 檔名加 -0 或 -1。暫存驗收透過 PHARMACY_VERIFY_LABEL_DIR 重播，影像 PDF 僅核對已讀頁面檔案指紋。共用介面[回放 34 張](architecture/audits/tw-profile-cases-r11-v39.json)另存 additional_ingredient_groups。
+
+```bash
+uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/gaps39.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v38.json --compact
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases39.json
+```
+
 ### 固定分母驗收
 
 原始碼發行包將 v17 至 v35 的 5,152 個缺口列位置指向 557 筆不同內容。完整報告與[共用列及版本索引](architecture/audits/tw-gap-history-r4-v17-35.json)均保留在 Git。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 19 份，按原始順序、SHA-256 與暫存原件逐一核對。舊版 v17–31 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
@@ -695,12 +714,12 @@ cmp .cache/history-v17-35.json docs/architecture/audits/tw-gap-history-r4-v17-35
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第三十七版、第三十八版。第二步固定第三十八版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v38.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第三十八版、第三十九版。第二步固定第三十九版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v39.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v38.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v39.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

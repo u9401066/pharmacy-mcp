@@ -33,7 +33,7 @@ def build_profile(
         for name, item in product["mechanisms"].items():
             code = item["label"]
             source = profiles.mechanism_sources.get(code)
-            if tablet := product.get("tablet_strength"):
+            if tablet := product.get("tablet_strength") or product.get("oral_unit"):
                 # Each strength has a distinct permit and official insert.
                 data["labels"][product["permit"]] = tablet["source"]
             else:

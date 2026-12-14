@@ -91,6 +91,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214u-formulas",
         "20261214n",
         "20261214-repeats",
+        "20261214o",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -132,6 +133,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = data.joinpath(f"tw_profile_mechanisms_{date}.json").read_bytes()
+            if (
+                key == "20261214o"
+                and hashlib.sha256(raw).hexdigest()
+                != "454f62d76a55fbd36ff08d3b85f3cf8665d6a1b598087d361ce52185044d6bc2"
+            ):
+                raise ValueError("Changed oral unit evidence")
             book = book.extend(
                 MechanismBatch.model_validate_json(raw), digest.hexdigest()
             )
@@ -208,6 +215,16 @@ class TaiwanProfileProvider:
             if s["id"] in {34, 36, 37, 39, 43, 104, 105, 106}:
                 cite(f"TFDA export {s['id']}", s["url"], s["sha256"])
         for p in data["products"]:
+            if blocked := p.get("unit_stop"):
+                warnings.append(blocked["observation"] + blocked["next_step"])
+                for ref in blocked["documents"]:
+                    cite(
+                        ref["printed_permit"] + " · " + ref["locator"],
+                        ref["url"],
+                        ref["document_sha256"],
+                    )
+            if oral := p.get("oral_unit"):
+                warnings.append(oral["source"]["limitation"])
             if common := p.get("shared_tablet"):
                 for key in ("prior_sha256", "document_sha256"):
                     cite(p["permit"] + " · 1.1", common["url"], common[key])

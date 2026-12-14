@@ -661,7 +661,63 @@ async def replay():
             "night": sorted(night["mechanisms"]),
             "documents": [d.latest.document_sha256 for d in evidence.documents],
         }
-    return {**version, "examples": summary, "portion_comparisons": comparisons}
+    groups = {}
+    for permit in sorted(book.units.keys() | book.unit_stops.keys()):
+        unit = book.units.get(permit)
+        partner = (
+            "itraconazole"
+            if unit and unit.ingredient == "rivaroxaban"
+            else "rivaroxaban"
+        )
+        response = await harness.query(
+            permit, sources=["tw-profile"], context={"interactor": partner}
+        )
+        data = response.data["provider_results"]["tw-profile"]
+        product = data["products"][0]
+        refs = {(s.uri, s.version) for s in response.sources}
+        if unit:
+            if (
+                product.get("oral_unit") != unit.model_dump(mode="json")
+                or data["labels"][permit]["id"] != permit
+                or (unit.source.url, unit.source.version) not in refs
+                or len(data["ddi"]) != 1
+                or product["us_references"]
+            ):
+                raise ValueError("Unbound oral unit")
+            (row,) = data["ddi"][0]["result"]["pk_tables"]["rows"]
+            if (row["target"], row["coexposure"], row["pmid"]) != (
+                "rivaroxaban",
+                "itraconazole",
+                "34273071",
+            ):
+                raise ValueError("Wrong PK pair")
+            groups[permit] = {
+                "unit_mg": unit.unit_mg,
+                "basis": unit.basis,
+                "sha256": unit.source.sha256,
+                "pmid": row["pmid"],
+            }
+        else:
+            stop = book.unit_stops[permit]
+            if (
+                product.get("unit_stop") != stop.model_dump(mode="json")
+                or product["mechanisms"]
+                or data["ddi"]
+                or not all(
+                    (doc.url, doc.document_sha256) in refs for doc in stop.documents
+                )
+            ):
+                raise ValueError("Missing product stop")
+            groups[permit] = {
+                "stop": stop.reason,
+                "sources": [d.document_sha256 for d in stop.documents],
+            }
+    return {
+        **version,
+        "examples": summary,
+        "portion_comparisons": comparisons,
+        "additional_ingredient_groups": groups,
+    }
 
 
 def main():

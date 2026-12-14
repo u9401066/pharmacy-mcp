@@ -352,7 +352,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/38"
+    assert data["schema"] == "tw-profile/39"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -1105,3 +1105,86 @@ def test_repeated_strength_keeps_rows_without_inventing_variant_membership():
     altered = deepcopy(record)
     altered["edges"][1]["attributes"]["box_urls"] = []
     assert book.resolve(altered)["formulation_stop"] == "repeat_evidence_mismatch"
+
+
+def test_approved_unit_does_not_spread_to_sibling_strength_or_another_insert():
+    from copy import deepcopy
+
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles("20261214o")
+    p = "衛署藥輸字第025647號"
+    unit = book.units[p]
+    record = {
+        "permit": p,
+        "edges_truncated": False,
+        "facts": [],
+        "facts_truncated": False,
+        "formula_exports": book.strengths.exports[1],
+        "edges": [
+            {
+                "source": 37,
+                "row": 1,
+                "attributes": {"中文品名": "拜瑞妥膜衣錠20毫克", "劑型": "膜衣錠"},
+            },
+            {"source": 39, "row": 2, "attributes": {"insert_urls": [unit.source.url]}},
+            {
+                "source": 43,
+                "row": 3,
+                "attributes": {
+                    "含量": "20.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "9200099500",
+                    "成分名稱": "RIVAROXABAN",
+                    "處方標示": "Each tablet contains :",
+                },
+            },
+        ],
+    }
+    product = book.resolve(record)
+    assert product["oral_unit"]["unit_mg"] == "20"
+    assert product["mechanisms"]["rivaroxaban"]["target"] == "factor Xa"
+    for index, field, value in [
+        (0, "劑型", "膠囊劑"),
+        (0, "中文品名", "拜瑞妥膜衣錠10毫克"),
+        (1, "insert_urls", [book.units["衛署藥輸字第025129號"].source.url]),
+        (2, "含量", "10.000000"),
+    ]:
+        wrong = deepcopy(record)
+        wrong["edges"][index]["attributes"][field] = value
+        stopped = book.resolve(wrong)
+        assert not stopped["interaction_queries"] and "oral_unit" not in stopped
+    for mutation in (
+        {"permit": "衛署藥輸字第025129號"},
+        {"permit": "衛署藥輸字第999999號"},
+        {"formula_exports": {}},
+        {"facts_truncated": True},
+    ):
+        assert not book.resolve({**record, **mutation})["mechanisms"]
+    block = book.unit_stops["衛署藥製字第050204號"]
+    assert [doc.printed_permit for doc in block.documents] == [
+        "衛署藥製字第046283號",
+        "衛署藥製字第050204號",
+    ]
+    record["permit"] = "衛署藥製字第050204號"
+    record["edges"][0]["attributes"] = {
+        "劑型": "膠囊劑",
+        "中文品名": "“惠勝”安去黴膠囊 100 毫克",
+    }
+    record["edges"][1]["attributes"]["insert_urls"] = [d.url for d in block.documents]
+    record["edges"][2]["attributes"] = {
+        "含量": "100.000000",
+        "含量單位": "MG",
+        "含量描述": "",
+        "成分代碼": "0812203500",
+        "成分名稱": "ITRACONAZOLE",
+        "處方標示": "Each Capsule contains：",
+    }
+    unresolved = book.resolve(record)
+    assert (
+        unresolved["unit_stop"]["reason"] == "different_permit"
+        and not unresolved["mechanisms"]
+    )
+    record["edges"][1]["attributes"]["insert_urls"].pop()
+    assert book.resolve(record)["formulation_stop"] == "source_version"
