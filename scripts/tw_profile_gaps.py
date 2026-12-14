@@ -81,6 +81,16 @@ def reconcile(db, source_file, book, cohort_codes):
                 "rows": [c["row"] for c in components],
                 "mapping": product["mapping"],
                 "unresolved": missing,
+                "stop_reasons": sorted(
+                    {r["reason"] for r in missing}
+                    | (
+                        {"duplicate_ingredient"}
+                        if len([c for c in components if c["ingredient"]])
+                        != len({c["ingredient"] for c in components if c["ingredient"]})
+                        else set()
+                    )
+                    | ({"over_component_limit"} if len(components) > 4 else set())
+                ),
             }
         )
     return {
@@ -103,6 +113,11 @@ def main():
     parser.add_argument("tfda43", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--baseline", type=Path)
+    parser.add_argument(
+        "--compact",
+        action="store_true",
+        help="Store a compact permit queue with row numbers and unresolved codes",
+    )
     args = parser.parse_args()
     book, profile_hash = load_profiles()
     old = json.loads(args.baseline.read_bytes()) if args.baseline else None
@@ -127,8 +142,11 @@ def main():
             "resolved": sorted(before - after),
             "regressed": sorted(after - before),
         }
+    if args.compact:
+        for gap in report["gaps"]:
+            gap["missing_codes"] = sorted({x["code"] for x in gap.pop("unresolved")})
     with args.output.open("x", encoding="utf-8") as out:
-        json.dump(report, out, ensure_ascii=False, indent=2)
+        json.dump(report, out, ensure_ascii=False, indent=None if args.compact else 2)
         out.write("\n")
 
 

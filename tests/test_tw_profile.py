@@ -17,6 +17,10 @@ from pharmacy_mcp.infrastructure.storage.tw_graph import SOURCES, build_graph
 
 @pytest.fixture
 def profiles(tmp_path, monkeypatch):
+    return make_profiles(tmp_path, monkeypatch, {})
+
+
+def make_profiles(tmp_path, monkeypatch, extra):
     ingredients = {
         "A": [("9200094000", "Apixaban")],
         "B": [("2406003210", "ROSUVASTATIN CALCIUM")],
@@ -29,6 +33,7 @@ def profiles(tmp_path, monkeypatch):
         "F": [("9200094000", "wrong")],
         "G": [("2404100900", "DIGOXIN")],
     }
+    ingredients.update(extra)
     ingredients["H"] = ingredients["D"] + [("0000", "unmapped")]
     ingredients["I"] = ingredients["E"][1:]
     ingredients["J"] = ingredients["A"] * 101
@@ -316,3 +321,61 @@ def test_label_verification_rejects_changed_content():
     }
     with pytest.raises(ValueError, match="Changed source field"):
         verify(src, json.dumps({"results": [payload]}).encode())
+
+
+@pytest.mark.asyncio
+async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monkeypatch):
+    profiles = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {
+            "K": [("2406003150", "ATORVASTATIN CALCIUM TRIHYDRATE")],
+            "L": [("2406003320", "Pitavastatin Calcium Hydrate")],
+            "M": [("C10AX15000", "Bempedoic Acid")],
+            "N": [
+                ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)"),
+                ("2820000400", "CAFFEINE"),
+            ],
+            "O": [("2406003110", "ATORVASTATIN CALCIUM TRIHYDRATE")],
+            "P": [
+                ("2406003110", "ATORVASTATIN CALCIUM"),
+                ("2406003150", "ATORVASTATIN CALCIUM TRIHYDRATE"),
+            ],
+        },
+    )
+    data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
+    assert data["schema"] == "tw-profile/3"
+    assert data["comparison"]["components"][0]["target"] == "same"
+    assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
+    assert [
+        d["query"] for d in data["ddi"] if "32533893" in d["result"]["research"]
+    ] == ["atorvastatin"]
+    assert not any(p["us_references"] for p in data["products"])
+    activated = await read(profiles, "M", compare_permit="K")
+    acl = activated["products"][0]["mechanisms"]["bempedoic acid"]
+    assert acl["prodrug"] and "ETC-1002-CoA" in acl["active_entity"]
+    assert activated["comparison"]["components"][0]["target"] == "different"
+    unknown = await read(profiles, "N", compare_permit="K")
+    assert all(r["target"] == "unknown" for r in unknown["comparison"]["components"])
+    for permit, status in [("O", "unknown"), ("P", "ambiguous")]:
+        stopped = await read(profiles, permit, interactor="warfarin")
+        assert stopped["products"][0]["mapping"] == status
+        assert not stopped["ddi"]
+
+
+def test_v3_fixed_and_expanded_cohorts_are_separate():
+    import hashlib
+
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    root = Path(__file__).parents[1] / "docs/architecture/audits"
+    before = (root / "tw-profile-expanded-r4-v2.json").read_bytes()
+    fixed = json.loads((root / "tw-profile-gaps-r4-v3.json").read_bytes())
+    expanded = json.loads((root / "tw-profile-expanded-r4-v3.json").read_bytes())
+    assert fixed["delta"]["baseline_sha256"] == hashlib.sha256(before).hexdigest()
+    assert fixed["cohort_sha256"] == json.loads(before)["cohort_sha256"]
+    assert len(fixed["delta"]["resolved"]) == 15 and not fixed["delta"]["regressed"]
+    assert fixed["mapping"] == {"mapped": 372} and not fixed["gaps"]
+    assert expanded["permits"] == 1402 and len(expanded["gaps"]) == 809
+    assert all(g["stop_reasons"] for g in expanded["gaps"])
+    assert fixed["profile_sha256"] == expanded["profile_sha256"] == load_profiles()[1]

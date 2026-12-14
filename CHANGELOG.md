@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Added five ingredient records from four FDA labels in `tw-profile/3`. All 15 prior gaps mapped. The wider cohort retains 809 unresolved permits.
 - Added optional Linux host-wide query slots and synthetic R4 tests for local codes, external references, and pagination.
 - TW Core NHI follow-up uses a local read-only snapshot and stops on ambiguous active items. Synthetic HTTP fixtures exercise both outcomes.
 - Added offline adjudication aggregation, pairing by task and repeat, and a phase 1 readiness report.

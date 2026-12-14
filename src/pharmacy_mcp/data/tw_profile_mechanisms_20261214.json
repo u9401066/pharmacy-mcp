@@ -1,0 +1,150 @@
+{
+  "version": "tw-profile/3",
+  "base_sha256": "92372b724599b7fb481ee0a3ce2e1062a3ba8e01df3979aa49d6520d31d60ea5",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {
+    "atorvastatin": {
+      "ingredient": {
+        "names": {
+          "2406003110": "ATORVASTATIN CALCIUM",
+          "2406003150": "ATORVASTATIN CALCIUM TRIHYDRATE"
+        },
+        "target": "HMG-CoA reductase",
+        "action": "inhibition",
+        "active_entity": "atorvastatin and active ortho- and parahydroxylated metabolites",
+        "label": "atorvastatin",
+        "prodrug": false
+      },
+      "source": {
+        "id": "dd011a82-7356-4b83-86c4-b21cd9138fc6",
+        "version": "8",
+        "title": "Lipitor",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:dd011a82-7356-4b83-86c4-b21cd9138fc6",
+        "effective_on": "2024-04-15",
+        "section": "11, 12.1, 12.3",
+        "sha256": "7bac92c38e25fe9dd5a8e6198559201329b1bd9aa1ff0d64cb1c6bfb3551c2bb",
+        "fields_sha256": {
+          "description": "5f98087b9b3c44fbe6f59ebd4251374621279313d137e2855987b6bf2736d39a",
+          "mechanism_of_action": "dd35216f9ca9bae3517870a238d05561c78381a44a9e24806ac33850d3172af5",
+          "pharmacokinetics": "b29602bbfba367b45419c85fd8dd5379ab440f8adabb2ca3078d39ca2c2f2c72"
+        },
+        "observed_at": "2026-12-14T00:04:18.267388+00:00",
+        "limitation": "美國來源列三水合鈣鹽。台灣只列鈣鹽者保留水合狀態未知，不推定相同規格。羥化代謝物的酵素抑制比較來自體外。"
+      }
+    },
+    "pitavastatin": {
+      "ingredient": {
+        "names": {
+          "2406003310": "PITAVASTATIN CALCIUM",
+          "2406003320": "Pitavastatin Calcium Hydrate"
+        },
+        "target": "HMG-CoA reductase",
+        "action": "inhibition",
+        "active_entity": "pitavastatin",
+        "label": "pitavastatin",
+        "prodrug": null
+      },
+      "source": {
+        "id": "aacce141-185f-4d20-adb1-6cca3a9c87c4",
+        "version": "12",
+        "title": "Livalo",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:aacce141-185f-4d20-adb1-6cca3a9c87c4",
+        "effective_on": "2026-03-31",
+        "section": "11, 12.1",
+        "sha256": "4e98df1f708e6d0191e8dfbceef63f68998d62385bc9da495ff33feaf8f2d985",
+        "fields_sha256": {
+          "description": "4cbc71fc986f1f3350fa7e119ad99d890dbb662ae8098d9d3ac201c7f71b2ae1",
+          "mechanism_of_action": "9647a120b65294b44238d6f1ebeccc132516928c5cb0e2d1c8cdf72e508be2f2"
+        },
+        "observed_at": "2026-12-14T00:04:18.728817+00:00",
+        "limitation": "美國來源列鈣鹽。台灣水合物依原成分列對應 pitavastatin，水合數與鹽重換算未核實，不推定產品等效。"
+      }
+    },
+    "bempedoic acid": {
+      "ingredient": {
+        "names": {
+          "C10AX15000": "Bempedoic Acid"
+        },
+        "target": "ATP-citrate lyase",
+        "action": "inhibition",
+        "active_entity": "ETC-1002-CoA and ESP15228-CoA",
+        "label": "bempedoic acid",
+        "prodrug": true
+      },
+      "source": {
+        "id": "e67aa4eb-b86f-4cc0-8a38-e8405de2a113",
+        "version": "20",
+        "title": "Nexletol",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:e67aa4eb-b86f-4cc0-8a38-e8405de2a113",
+        "effective_on": "2026-06-25",
+        "section": "11, 12.1",
+        "sha256": "3508484243d1e5fb2332a2b25bd6e7ed8fb45d05b072575df7507e31eb70821b",
+        "fields_sha256": {
+          "description": "c19ede5b9e0fa5f2daa09c60f59af864768990c8ee3876ce5715ddae33314601",
+          "mechanism_of_action": "aa8f7e1f6321f6e023f7985c39d171cf0101214a2c96577eecb402dc3e725046"
+        },
+        "observed_at": "2026-12-14T00:04:19.164452+00:00",
+        "limitation": "母藥與代謝物 ESP15228 需 ACSVL1 活化為 CoA 衍生物。不能因此把上游 ACL 與 HMG-CoA 還原酶當成相同標的。"
+      }
+    },
+    "acetaminophen": {
+      "ingredient": {
+        "names": {
+          "2808000100": "ACETAMINOPHEN (EQ TO PARACETAMOL)"
+        },
+        "target": null,
+        "action": "止痛機制尚未確立，可能涉及中樞作用",
+        "active_entity": "acetaminophen",
+        "label": "acetaminophen",
+        "prodrug": null
+      },
+      "source": {
+        "id": "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "version": "10",
+        "title": "Butalbital, Acetaminophen, Caffeine and Codeine Phosphate",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "effective_on": "2026-01-08",
+        "section": "11, 12.1",
+        "sha256": "99b78f98a47278806fb54ba2b0bb88f82cddf616884a3c556c8d758e67b62ba9",
+        "fields_sha256": {
+          "description": "8741c62fa94b49b79a9fdde7b6a47c8bc7d462e17e3fc2386912e928c5b4ece7",
+          "mechanism_of_action": "cf20f35064505a8bc3173696434d9df0945ec712392c4a6c2a4afaa1fa76296e"
+        },
+        "observed_at": "2026-12-14T00:04:19.736812+00:00",
+        "limitation": "僅採美國複方的 acetaminophen 段落。精確標的不明，不推定台灣產品含有此美國配方的其他成分。"
+      }
+    },
+    "caffeine": {
+      "ingredient": {
+        "names": {
+          "2820000400": "CAFFEINE"
+        },
+        "target": null,
+        "action": "中樞刺激，腺苷受體拮抗為可能機制",
+        "active_entity": "caffeine",
+        "label": "caffeine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "version": "10",
+        "title": "Butalbital, Acetaminophen, Caffeine and Codeine Phosphate",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "effective_on": "2026-01-08",
+        "section": "11, 12.1",
+        "sha256": "99b78f98a47278806fb54ba2b0bb88f82cddf616884a3c556c8d758e67b62ba9",
+        "fields_sha256": {
+          "description": "8741c62fa94b49b79a9fdde7b6a47c8bc7d462e17e3fc2386912e928c5b4ece7",
+          "mechanism_of_action": "cf20f35064505a8bc3173696434d9df0945ec712392c4a6c2a4afaa1fa76296e"
+        },
+        "observed_at": "2026-12-14T00:04:19.736812+00:00",
+        "limitation": "僅採美國複方的 caffeine 段落，該適應症的精確機制未明。不能依假說判定共同標的或推定相同適應症。"
+      }
+    }
+  }
+}

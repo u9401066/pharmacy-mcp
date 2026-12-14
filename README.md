@@ -37,7 +37,7 @@ Linux workers can share a fixed number of query slots on one host. See [deployme
 
 [Taiwan pharmacology profiles](docs/agent-plugin.md#tw-profile) link exact permits to ingredient mechanisms, P0 interaction studies, local product events and versioned US references. Use the explicit `tw-profile` source with a local tw-graph/2 snapshot. Uncertain product mappings stop interpretation.
 
-[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [expanded cohort](docs/architecture/audits/tw-profile-expanded-r4-v2.json) has 357 complete mappings and 15 unresolved permits. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
+[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. A [broader cohort](docs/architecture/audits/tw-profile-expanded-r4-v3.json) contains 593 complete and 809 unresolved permits. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
 
 [Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261213-r4.json) separates links from extracted records.
 

@@ -87,14 +87,14 @@ class MechanismEntry(Strict):
 
 
 class MechanismBatch(Strict):
-    version: Literal["tw-profile/2"]
+    version: Literal["tw-profile/2", "tw-profile/3"]
     base_sha256: Digest
     tfda43_sha256: Digest
     entries: dict[str, MechanismEntry] = Field(min_length=1)
 
 
 class Profiles(Strict):
-    version: Literal["tw-profile/1", "tw-profile/2"]
+    version: Literal["tw-profile/1", "tw-profile/2", "tw-profile/3"]
     observed: str
     mapping_source: Record
     ingredients: dict[str, Ingredient]
@@ -103,7 +103,9 @@ class Profiles(Strict):
 
     def extend(self, batch: MechanismBatch, base_sha256: str) -> Profiles:
         if (
-            batch.base_sha256 != base_sha256
+            (self.version, batch.version)
+            not in {("tw-profile/1", "tw-profile/2"), ("tw-profile/2", "tw-profile/3")}
+            or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
         ):
             raise ValueError("Mismatched profile or TFDA source")

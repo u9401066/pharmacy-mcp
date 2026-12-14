@@ -30,13 +30,14 @@ def load_profiles() -> tuple[Profiles, str]:
     """Pin the immutable baseline and the separately versioned mechanism addendum."""
     data = files("pharmacy_mcp").joinpath("data")
     base = data.joinpath("tw_profiles.json").read_bytes()
-    raw = data.joinpath("tw_profile_mechanisms_20261213.json").read_bytes()
-    batch = MechanismBatch.model_validate_json(raw)
-    book = Profiles.model_validate_json(base).extend(
-        batch, hashlib.sha256(base).hexdigest()
-    )
+    book = Profiles.model_validate_json(base)
+    digest = hashlib.sha256(base)
+    for date in ("20261213", "20261214"):
+        raw = data.joinpath(f"tw_profile_mechanisms_{date}.json").read_bytes()
+        book = book.extend(MechanismBatch.model_validate_json(raw), digest.hexdigest())
+        digest.update(raw)
     book.check_sources(load_graph().reports["labels"])
-    return book, hashlib.sha256(base + raw).hexdigest()
+    return book, digest.hexdigest()
 
 
 class TaiwanProfileProvider:

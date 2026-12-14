@@ -20,7 +20,7 @@ while IFS= read -r -d '' path; do
             match="tests/test_${path##*/}"
             if [[ -f "$match" ]]; then tests+=("$match"); fi ;;
     esac
-    if [[ "$path" == src/pharmacy_mcp/data/tw_profile_mechanisms_20261213.json || "$path" == scripts/tw_profile_verify.py ]]; then
+    if [[ "$path" == src/pharmacy_mcp/data/tw_profile_mechanisms_*.json || "$path" == scripts/tw_profile_verify.py ]]; then
         verify_mechanisms=true
     fi
     case "$path" in

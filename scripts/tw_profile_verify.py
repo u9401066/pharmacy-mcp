@@ -3,10 +3,9 @@
 import argparse
 import json
 from hashlib import sha256
-from importlib.resources import files
 from pathlib import Path
 
-from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
 
 def verify(source, payload):
@@ -36,14 +35,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
-    batch = MechanismBatch.model_validate_json(
-        files("pharmacy_mcp")
-        .joinpath("data/tw_profile_mechanisms_20261213.json")
-        .read_bytes()
-    )
-    for name, entry in batch.entries.items():
-        ext = "json" if entry.source.jurisdiction == "US" else "pdf"
-        print(name, verify(entry.source, (args.folder / f"{name}.{ext}").read_bytes()))
+    book, _ = load_profiles()
+    for name, source in book.mechanism_sources.items():
+        ext = "json" if source.jurisdiction == "US" else "pdf"
+        print(name, verify(source, (args.folder / f"{name}.{ext}").read_bytes()))
 
 
 if __name__ == "__main__":

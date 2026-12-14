@@ -136,7 +136,7 @@ Graphviz 只用於渲染。圖會合併相同顯示內容並節錄長文字，�
 
 `products` 保留 TFDA 43 成分碼、原名稱、鹽型與處方標示。代碼須完全一致，名稱僅正規化 Unicode、大小寫、空白。組合缺項、重複成分、超過四個成分或證據列截斷即停止該產品的機制對照。若原來源未列出全部成分，本庫無法獨立發現。不同商品的一致標的只提供研究方向。`tw_route_candidate` 只讀本機明載的單筆肯定候選。缺漏、多筆或不確定時為空。來源章節可在 `taiwan_candidates` 核對。台灣仿單未明示版本生效日時保留 null。
 
-`tw-profile/2` 的 `mechanisms[成分名稱].label`對應 `labels` 中的仿單識別碼、管轄區、版本和網址。以各成分的 `section` 定位原始章節。未核實前驅藥狀態時，`prodrug` 及依此比較的 `prodrug_difference` 為 null。僅當組成符合、單一相容劑型且無已知途徑衝突時，另提供 `us_references` 的適應症節錄、腎肝功能及兒童族群摘要。未知台灣途徑時仍可讀取美國資料，但不得推論台灣核准途徑。新增的機制欄位指紋取 openFDA 原陣列以 Python `json.dumps(values, ensure_ascii=False, separators=(",", ":"))` 序列化後的 UTF-8 SHA-256。舊基線使用預設分隔符。台美標示不可互換。獨立研究關聯由 `ddi` 逐成分傳回，若截斷，用該筆 query、context 和 next_cursor 改查 `ddi-evidence`。
+`tw-profile/3` 的 `mechanisms[成分名稱].label`對應 `labels` 中的仿單識別碼、管轄區、版本和網址。以各成分的 `section` 定位原始章節。未核實前驅藥狀態時，`prodrug` 及依此比較的 `prodrug_difference` 為 null。僅當組成符合、單一相容劑型且無已知途徑衝突時，另提供 `us_references` 的適應症節錄、腎肝功能及兒童族群摘要。未知台灣途徑時仍可讀取美國資料，但不得推論台灣核准途徑。新增的機制欄位指紋取 openFDA 原陣列以 Python `json.dumps(values, ensure_ascii=False, separators=(",", ":"))` 序列化後的 UTF-8 SHA-256。舊基線使用預設分隔符。台美標示不可互換。獨立研究關聯由 `ddi` 逐成分傳回，若截斷，用該筆 query、context 和 next_cursor 改查 `ddi-evidence`。
 
 | 重播字號 | 觀察與停止條件 |
 |---|---|
@@ -146,11 +146,13 @@ Graphviz 只用於渲染。圖會合併相同顯示內容並節錄長文字，�
 | 衛署藥製字第049792號、衛署藥製字第057940號 | 兩者抑制 HMG-CoA reductase，但活化方式有別。合併 fostamatinib 的研究分別測 simvastatin acid 與 rosuvastatin。兒童 HeFH 年齡條件按仿單分列，不推定替代 |
 | 衛部藥製字第062378號、衛署藥製字第049719號 | 抗凝與抗血小板作用標的相異。此比較不回答兩藥可否併用 |
 | 衛署藥輸字第025326號 | 基線因 aspirin 缺項停止。新版可辨認 aspirin 與 clopidogrel，仍不能將其他複方的臨床結果套用到這張藥證 |
-| 衛署藥輸字第025284號 | 三成分中缺 acetaminophen 與 caffeine 的藥理對照，停止整體機制和 DDI 查詢 |
+| 衛署藥輸字第025284號 | 第三版已辨識 acetaminophen、aspirin、caffeine。前後兩項精確標的仍未知。不可將美國仿單中的其他成分帶入 |
 | 衛署藥製字第057860號 | 併用 clopidogrel 時，PMID 24971633 對應 repaglinide，不可套給 metformin |
 | 衛署藥輸字第025480號與第025792號 | 依 EMA 第 5.1 節及美國第 12.1 節比較 vildagliptin 與 linagliptin 的 DPP-4 作用，不推定可互換 |
 | 衛署藥輸字第009714號 | Digoxin 注射劑不套用美國口服錠劑之產品條件 |
 | 衛署藥製字第043330號 | 有本機仿單候選，成分對照仍未知 |
+| 衛部藥製字第062052號與第062066號 | 共含 ezetimibe。atorvastatin 與 pitavastatin 皆抑制 HMG-CoA reductase，但 PMID 32533893 的 atorvastatin 與 warfarin 觀測不可轉給 pitavastatin |
+| 衛部藥輸字第029062號 | bempedoic acid 和其代謝物須活化。ATP-citrate lyase 與 HMG-CoA reductase 位於不同步驟 |
 
 以 repo 工具重播，指定輸出須為新檔。兩份快照須為同版 schema。若來源更新，先查差異再重建案例基線。
 
@@ -162,6 +164,17 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r4.db .cache/tw/pr
 見[固定分母差異](architecture/audits/tw-profile-20261213.json)、[來源案例](architecture/audits/tw-profile-cases-20261213.json)及 [r4 清冊](architecture/audits/tw-20261213-r4.json)。同批 22,281 張未註銷藥證中，18,981 張有仿單連結，仿單候選由 1 張 6 筆增加至 11 張 23 筆。候選含 15 筆適應症、4 筆交互作用與 4 筆給藥途徑。獨立覆核為零。私有 HTML、候選與快照不隨套件發行，重播缺文件時無法重現其候選。第一版 15 組成分碼與名稱對應 7 個成分。含這些碼的 276 張藥證中，237 張能對上來源所列全部成分，39 張只對上部分成分。分母限此快照與詞表。
 
 ### 定位不完整的成分
+
+第三版[增量](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_profile_mechanisms_20261214.json)以舊版原始位元組按載入順序串接的 SHA-256 為前提。四份美國仿單僅取成分段落，保留台灣標示的鹽型和水合物原名。未列水合數不可推定。profile_observed 為基線日期，後續來源另查 labels 中各項 observed_at。以來源中成分名稱作檔名，含空白的 `bempedoic acid.json` 需保留空白，acetaminophen 和 caffeine 核對同一份複方文件。
+
+[第三版 15 組案例](architecture/audits/tw-profile-cases-r4-v3.json)與[固定分母](architecture/audits/tw-profile-gaps-r4-v3.json)可用下列指令另建報告。固定 372 張的 15 張缺口均補齊，沒有退步。[擴大群組](architecture/audits/tw-profile-expanded-r4-v3.json)含 1,402 張，其中 593 張完整、799 張成分碼未齊、10 張含混。stop_reasons 可能重疊，不能相加作分母。精簡版仍保留每張藥證與原始列號。
+
+```bash
+uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/tw/v3-fixed.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v2.json
+uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/tw/v3-expanded.json --compact
+```
+
+以下為前兩版歷史資料。
 
 依[逐張缺口清單](architecture/audits/tw-profile-gaps-r4.json)核對 r4 快照。先比對 TFDA 43 原檔 SHA-256，再逐列核對固定群組 276 張的成分欄、來源列號和藥證。237 張完整，39 張各有一個未收錄的成分碼，共 10 種。基線完整率為 237/276（85.87%）。不能把找到原始成分列當成已查證作用標的。
 
