@@ -6,6 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 
 from tw_formulation_variants import observation
+from tw_gap_history import read_report
 
 from pharmacy_mcp.domain.models.tw_formulation import (
     PageBatch,
@@ -24,7 +25,7 @@ PAGES = "d0643f34cb87512751137372f013a1ac835767c44b63666bedbfc12338c8fc08"
 
 
 def pinned(name, digest):
-    raw = (AUDITS / name).read_bytes()
+    raw = read_report(AUDITS, name)
     if sha256(raw).hexdigest() != digest:
         raise ValueError("Changed evidence ledger")
     return json.loads(raw)

@@ -170,3 +170,37 @@ def test_duplicate_triage_distinguishes_form_variants_from_equal_rows(monkeypatc
     assert classify([row, {**row, "含量": "250"}]) == "different_quantity_fields"
     with pytest.raises(ValueError):
         classify([row])
+
+
+def test_gap_history_preserves_frozen_rows_and_rejects_changed_indices(
+    tmp_path, monkeypatch
+):
+    import json
+
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    import tw_gap_history as history
+
+    raw = (AUDITS / history.HISTORY).read_bytes()
+    (tmp_path / history.HISTORY).write_bytes(raw)
+    for name in history.REPORTS:
+        restored = history.read_report(tmp_path, name)
+        if (AUDITS / name).exists():
+            assert restored == (AUDITS / name).read_bytes()
+        (tmp_path / name).write_bytes(restored)
+    assert history.pack(tmp_path) == raw
+    name = history.REPORTS[0]
+    changed = json.loads(raw)
+    indices = changed["reports"][name]["report"]["gaps"]
+    indices.reverse()
+    with pytest.raises(ValueError, match="Changed historical"):
+        history.restore(changed, name)
+    indices[0] = -1
+    with pytest.raises(ValueError, match="Bad historical"):
+        history.restore(changed, name)
+    del changed["reports"][name]
+    with pytest.raises(ValueError, match="Missing"):
+        history.verify(history.encode(changed), tmp_path)
+    (tmp_path / name).write_bytes(b"changed")
+    assert history.read_report(tmp_path, name) == b"changed"
+    with pytest.raises(ValueError, match="differs"):
+        history.verify(raw, tmp_path)

@@ -1,0 +1,74 @@
+"""Lossless source distribution history. Never rewrite an original gap report."""
+
+import argparse
+import json
+from hashlib import sha256
+from pathlib import Path
+
+AUDITS = Path(__file__).resolve().parents[1] / "docs/architecture/audits"
+HISTORY = "tw-gap-history-r4-v17-31.json"
+REPORTS = tuple(f"tw-profile-gaps-r4-v{n}.json" for n in range(17, 32))
+
+
+def encode(value):
+    return (json.dumps(value, ensure_ascii=False) + "\n").encode()
+
+
+def pack(audits):
+    rows = {}
+    reports = {}
+    for name in REPORTS:
+        raw = (audits / name).read_bytes()
+        report = json.loads(raw)
+        report["gaps"] = [rows.setdefault(encode(g), len(rows)) for g in report["gaps"]]
+        reports[name] = {"sha256": sha256(raw).hexdigest(), "report": report}
+    payload = encode({"rows": [json.loads(r) for r in rows], "reports": reports})
+    verify(payload, audits)
+    return payload
+
+
+def restore(data, name):
+    item = data["reports"][name]
+    report = item["report"].copy()
+    rows = data["rows"]
+    indices = report["gaps"]
+    if any(type(i) is not int or not 0 <= i < len(rows) for i in indices):
+        raise ValueError("Bad historical gap index")
+    report["gaps"] = [rows[i] for i in indices]
+    raw = encode(report)
+    if sha256(raw).hexdigest() != item["sha256"]:
+        raise ValueError("Changed historical gaps: " + name)
+    return raw
+
+
+def verify(payload, audits):
+    data = json.loads(payload)
+    if tuple(data["reports"]) != REPORTS:
+        raise ValueError("Missing or unexpected historical reports")
+    for name in REPORTS:
+        if restore(data, name) != (audits / name).read_bytes():
+            raise ValueError("History differs from frozen original: " + name)
+
+
+def read_report(audits, name):
+    path = audits / name
+    if path.exists() or name not in REPORTS:
+        return path.read_bytes()
+    return restore(json.loads((audits / HISTORY).read_bytes()), name)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=["pack", "restore"])
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    if args.action == "pack":
+        payload = pack(AUDITS)
+        with args.output.open("xb") as f:
+            f.write(payload)
+    else:
+        data = json.loads((AUDITS / HISTORY).read_bytes())
+        restored = {name: restore(data, name) for name in REPORTS}
+        args.output.mkdir()
+        for name, raw in restored.items():
+            (args.output / name).write_bytes(raw)

@@ -559,6 +559,16 @@ cmp .cache/cases32.json docs/architecture/audits/tw-profile-cases-r11-v32.json
 
 ### 固定分母驗收
 
+原始碼發行包將 v17 至 v31 的 4,230 個缺口列位置指向 545 筆不同內容。完整報告與[共用列及版本索引](architecture/audits/tw-gap-history-r4-v17-31.json)均保留在 Git。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 還原全部 15 份，按原始順序、SHA-256 與暫存原件逐一核對。使用新輸出路徑。
+
+```bash
+# Git 與 sdist 都可還原
+uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v17-31
+# 由 Git 原件重建索引
+uv run --locked python scripts/tw_gap_history.py pack .cache/history-v17-31.json
+cmp .cache/history-v17-31.json docs/architecture/audits/tw-gap-history-r4-v17-31.json
+```
+
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
 分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第三十一版、第三十二版。第二步固定第三十二版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v32.json)是兩次核對後的第二步。

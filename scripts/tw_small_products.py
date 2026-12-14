@@ -10,6 +10,7 @@ from pathlib import Path
 from subprocess import run
 
 from tw_formulation_variants import observation
+from tw_gap_history import read_report
 
 from pharmacy_mcp.domain.models.tw_formulation import rows_digest
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
@@ -129,7 +130,7 @@ def check_file(path, meta):
 
 def verify(args):
     raw = (AUDITS / "tw-small-products-r11-v19.json").read_bytes()
-    baseline = (AUDITS / "tw-profile-gaps-r4-v18.json").read_bytes()
+    baseline = read_report(AUDITS, "tw-profile-gaps-r4-v18.json")
     report = json.loads(raw)
     if (
         sha256(raw).hexdigest() != LEDGER

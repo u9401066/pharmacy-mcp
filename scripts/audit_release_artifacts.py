@@ -118,6 +118,8 @@ def main() -> int:
     parser.add_argument("--max-wheel-bytes", type=int, default=500_000)
     args = parser.parse_args()
 
+    from tw_gap_history import HISTORY, REPORTS, verify
+
     expected_version = _expected_project_version()
     dist_dir = args.dist_dir
     sdists = sorted(dist_dir.glob("*.tar.gz"))
@@ -140,6 +142,19 @@ def main() -> int:
         with tarfile.open(sdist) as archive:
             names = archive.getnames()
             metadata = _read_sdist_metadata(archive, names)
+            audits = f"{ARTIFACT_STEM}-{expected_version}/docs/architecture/audits/"
+            if names.count(audits + HISTORY) != 1 or any(
+                audits + n in names for n in REPORTS
+            ):
+                errors.append("Missing or redundant gap history")
+            else:
+                archived = archive.getmember(audits + HISTORY)
+                if not archived.isfile() or not (
+                    stream := archive.extractfile(archived)
+                ):
+                    errors.append("Invalid history member")
+                else:
+                    verify(stream.read(), PROJECT_ROOT / "docs/architecture/audits")
             prefix = f"{ARTIFACT_STEM}-{expected_version}/src/"
             contents = {}
             for member in archive.getmembers():
