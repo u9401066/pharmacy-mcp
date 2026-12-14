@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[機制資料完整性](../docs/curation.md#mechanism-integrity)先驗全部受保護檔案，再套用查詢所指定的版本。新增資料要先核實舊根。
+
 [v79](../docs/curation.md#label-conflicts) 待查 027096 單位勘誤及 046615 製造廠核准變更。兩份同內容的歷史 PDF 只算一份。核對檔 v4 由 read_report 無損讀取 22 份。
 
 [r12](../docs/organization-history.md#recall-names) 只改本機回收公告欄位及索引，保留 r11、r4 及健保 r2。027096 在兩期公告有不同品名及持有者。查主管機關核定版本，不推定移轉日期。

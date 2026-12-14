@@ -7521,7 +7521,57 @@ def test_unit_basis_is_not_a_package_and_night_rows_cannot_leak_to_day():
         old.extend(batch, version)
 
 
-@pytest.mark.parametrize("key", ["20261214o", "20261214p", "20261214ar"])
+def test_aggregate_pin_preserves_each_original_sha256_and_order(monkeypatch):
+    from hashlib import sha256
+
+    from pharmacy_mcp.infrastructure.providers import tw_profile as provider
+
+    original = {
+        "20261214o": "454f62d76a55fbd36ff08d3b85f3cf8665d6a1b598087d361ce52185044d6bc2",
+        "20261214p": "b19bb2c37b478e41801613aad327d84c460016ab629c55a73b14fc36944aff2d",
+        "20261214q": "2a92aab4f69b40634c8ae964725fb3ae6996bf9eb96e4c192d6679c119874776",
+        "20261214r": "dfe1a7a146ab494766291187cdb580eabb50f78fd163107253608e7b3ebdf408",
+        "20261214s": "6f8be3378159304d94aaa91898ff20a917df04fb0ebf3f3f2d98aeed4f6e179b",
+        "20261214t": "73cb9ce4515235a5e57e26b5b9b2af24682592c58ac67e1aacee853cb6fa5778",
+        "20261214u": "be0e1533ce23e82df848350bcaeff08450f258c87322c8e72a94f84d969286ee",
+        "20261214v": "b4b3ab06691d7f2f5da1f5297ab1ecce2fbade9390a05d2337eaf1d534478191",
+        "20261214w": "f706c0413d7f03a6c9256942700c05495a0bc89ae745373202dcae12a092d97a",
+        "20261214x": "2538c55030e9dd7307e5f72561def23f37bce4daee3c3e4d9ece5408d643a3dd",
+        "20261214y": "568708b0d0643c6c211d922e47e9b208143b1488195d3efaded70979cb9229b7",
+        "20261214z": "98197389037fa4a8420a9d1c85d28895ebcb0f09c1f6a5cdc0c648ccaab66cbf",
+        "20261214aa": "12dcaf3d980faeb753c220eab5259202dce14775ee5307aadb211b798a4961ef",
+        "20261214ab": "9ed5fc1d9c9dc64e96cb56e3cb345838a41e52062b6ab6e67833239b029c2a82",
+        "20261214ac": "2b6799147cfcd02b7a8550090380a15e5116f761c3528c668b1e0431ed633033",
+        "20261214ad": "d98dd116b3bdd9eb8864b794a9d8f27eae574134af1666fb771ad77e32f9d8e1",
+        "20261214ae": "1d1216d7c5fe20a702f527e91719a35c2435d83c81dac7934822f66fedda49cb",
+        "20261214af": "bb9f035326718f9077250372d3d359b3f7cdf11fc9051da770a9582f6b18e0fd",
+        "20261214ag": "e5e5571c87bedb084a1d3c3f9a77239f76ad1c7e1f6c8964cf88f44499560b2c",
+        "20261214ah": "91c35f91a1e5fdb6bfc5f69d5b596e2b3c1dc6f472c7fd8ee2c8006d93299a2a",
+        "20261214ai": "d7f33d218c707d5ce064cc139bd530c6c6b254ccc0efbd6b1829a9b715fabb3f",
+        "20261214aj": "cb29dffa95e9eb968c238d1571ac84d8b1239077f1e16106d9117ec60a85b6f2",
+        "20261214ak": "3c6b340c83e31bdcbf3379f32f7a0d2bf2be950d5e7eeffad8b17c093807c842",
+        "20261214al": "d00b97c7c8485c8e483aa05ca17a220936b88343d0c1fa7313640f76eaed6dfa",
+        "20261214am": "db8915459dd4896652c55989ddf131108a909800c5844b2bb0ed41fd906a11c0",
+        "20261214an": "4dddf6bbcdd8df79ac6760f1f85073b16042f12a65c44014062c5d21850f8fe6",
+        "20261214ao": "edfb054ae7979681f67ded3de0808609630c5331842f1a3ad95759c492c7766a",
+        "20261214ap": "6de721ee6a465c3e0cbb832375219ff3b424e7a2202be3731ed65bdd1732acad",
+        "20261214aq": "ae83a6825cba379f661d8d8fcad635f2c78cd5353e111fa923b9991657504199",
+        "20261214ar": "f0cc000d4618952ea9f1f2e9924ae5770f14912a33d4ced22f0fa19389c98ec5",
+        "20261214as": "6ee58dc29910710f316f9925641d5dc2ebb033bd24562bb0c0c74489ed96756b",
+        "20261214at": "51fb8ca65aed9c3e2717bd3ac2b844b65bcf262ff8555a93ae0e8946868234b1",
+        "20261214au": "111a83f30f1216966a11d01307f2fc418c7776a6f4384e85bfc95c228abbe6ff",
+        "20261214av": "5e453eef2d995260e652df11299f3b308d04f98f5b87abf2a1203ec5f5bcbcfd",
+    }
+    batches = provider._pinned_mechanisms()
+    assert tuple(batches)[: len(original)] == tuple(original)
+    for key, expected in original.items():
+        assert sha256(batches[key]).hexdigest() == expected, key
+    monkeypatch.setattr(provider, "_MECHANISMS", tuple(reversed(provider._MECHANISMS)))
+    with pytest.raises(ValueError, match="Changed mechanism source set"):
+        provider.load_profiles.__wrapped__("20261214o")
+
+
+@pytest.mark.parametrize("key", ["20261214o", "20261214p", "20261214ar", "20261214av"])
 def test_pinned_mechanisms_detect_byte_drift_even_for_old_queries(monkeypatch, key):
     from pharmacy_mcp.infrastructure.providers import tw_profile as provider
 
@@ -7530,8 +7580,10 @@ def test_pinned_mechanisms_detect_byte_drift_even_for_old_queries(monkeypatch, k
         return raw + b" " if name == f"tw_profile_mechanisms_{key}.json" else raw
 
     monkeypatch.setattr(provider, "read_batch", changed)
-    with pytest.raises(ValueError, match="Changed mechanism source " + key):
+    with pytest.raises(ValueError, match="Changed mechanism source set"):
         provider.load_profiles.__wrapped__(key)
+    with pytest.raises(ValueError, match="Changed mechanism source set"):
+        provider.load_profiles.__wrapped__("20261214o")
 
 
 def test_payment_salt_mismatch_does_not_resolve_a_stopped_permit():
