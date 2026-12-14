@@ -1380,3 +1380,92 @@ def test_salt_resolution_requires_unchanged_previous_stop_and_both_records():
     with pytest.raises(ValueError):
         AluminumBatch.model_validate(raw)
     assert not item.valid_link("衛署藥製字第020553號")
+
+
+def test_registered_coating_cannot_be_replaced_with_pure_ascorbic_acid():
+    from pharmacy_mcp.domain.models.tw_formulation import DECLARATIONS, PreparationBatch
+
+    book = load_profiles("20261214r-formulas")[0]
+    batch = book.combinations[-1]
+    assert isinstance(batch, PreparationBatch)
+    p = "衛部藥製字第061804號"
+    item = batch.permits[p]
+    terms = {
+        code: label
+        for i in book.ingredients.values()
+        for code, label in i.names.items()
+    }
+    assert item.code not in terms
+    terms[item.code] = DECLARATIONS[item.code][0]
+    rows = [
+        {
+            "處方標示": "Each tablet contains:",
+            "含量單位": "MG",
+            "含量": item.mg_by_code[code] + ".000000",
+            "含量描述": "",
+            "成分代碼": code,
+            "成分名稱": terms[code],
+        }
+        for code in [
+            "8816000152",
+            "2808000100",
+            "4800001010",
+            "4800002800",
+            "0400000610",
+            "8810200400",
+            "2820000450",
+        ]
+    ]
+    assert rows_digest(rows) == item.rows_sha256
+    record = {
+        "permit": p,
+        "formula_exports": batch.exports[1],
+        "facts": [],
+        "facts_truncated": False,
+        "edges_truncated": False,
+        "edges": [
+            {"source": 37, "attributes": {"劑型": item.form}},
+            {"source": 39, "attributes": {"insert_urls": [item.url]}},
+            *[
+                {"source": 43, "row": i, "attributes": row}
+                for i, row in enumerate(rows)
+            ],
+        ],
+    }
+    result = book.resolve(record)
+    assert result["mapping"] == "mapped"
+    material = result["materials"]["coated ascorbic acid"]
+    assert material["declared_mg"] == "60" and material["pure_ingredient_mg"] is None
+    assert not {"ascorbic acid", "coated ascorbic acid"} & {
+        q["query"] for q in result["interaction_queries"]
+    }
+    rows[0]["成分名稱"] = "ASCORBIC ACID (VIT C)"
+    stopped = book.resolve(record)
+    assert not stopped["mechanisms"] and "materials" not in stopped
+
+
+def test_preparation_stops_preserve_name_conflicts_and_original_units(monkeypatch):
+    monkeypatch.syspath_prepend("scripts")
+    from tw_formulation_preparations import parse_ingredients
+
+    from pharmacy_mcp.domain.models.tw_formulation import PreparationBatch
+
+    batch = load_profiles("20261214r-formulas")[0].combinations[-1]
+    assert (len(batch.permits), len(batch.stops)) == (3, 6)
+    stop = batch.stops["衛署藥製字第013134號"]
+    assert stop.reason == "unit_conflict" and stop.label_unit == "mg"
+    assert stop.check_rows([{"成分代碼": stop.code, "含量單位": "MG"}]) == "changed_row"
+    zero = batch.stops["衛署藥製字第013445號"]
+    assert (
+        zero.check_rows([{"成分代碼": zero.code, "含量": "0.068000"}]) == "changed_row"
+    )
+    raw = batch.model_dump()
+    keys = raw["stops"]["內衛藥製字第000977號"]["structure_keys"]
+    assert keys["10621"] != keys["53477767"]
+    keys["10621"] = keys["53477767"]
+    with pytest.raises(ValueError, match="Unverified preparation"):
+        PreparationBatch.model_validate(raw)
+    with pytest.raises(ValueError):
+        parse_ingredients(
+            "內衛藥製字第001097號", "有效成分及含量每一膠囊中含有：Hesperidine5mg"
+        )

@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Profile v33](docs/curation.md) verifies three more products for 1,171/1,402 permits (83.52%). Queries retain conflicting senega units, different structure keys for two similar names, and the stated weight of coated vitamin C.
 - [Source distributions](docs/curation.md) can reconstruct the 15 historical gap reports from v17 through v31. Release checks compare each restored file byte for byte with its frozen original.
 - [Profile v32](docs/curation.md) verifies seven aspirin aluminum products for 1,168/1,402 permits (83.31%). Salt mass stays separate from aspirin. Two distinct GSRS records explain a PubChem synonym conflict.
 - [Profile v31](docs/curation.md) resolves 3 of 25 previously ambiguous products and documents 22 stops. Coverage reaches 1,161/1,402 (82.81%). Permit 048683 keeps day and night tablets separate.

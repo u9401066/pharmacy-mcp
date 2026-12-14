@@ -9,10 +9,12 @@ from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.tw_formulation import (
     ALUMINUM_NAME,
+    DECLARATIONS,
     EXTRACT_NAME,
     AluminumFormula,
     BatchWithStops,
     CoughFormula,
+    DeclaredFormula,
     EmbeddedFormula,
     ExtractFormula,
     ExtractMulti,
@@ -23,6 +25,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     MultiSource,
     ObservedStop,
     PageFormula,
+    PreparationStop,
     PrintedFormula,
     ProductNameFormula,
     ProductNameStop,
@@ -131,7 +134,7 @@ async def replay():
         (
             p,
             "incomplete"
-            if isinstance(stops[p], (ExtractStop, ProductNameStop))
+            if isinstance(stops[p], (ExtractStop, ProductNameStop, PreparationStop))
             else "ambiguous",
             None,
             None,
@@ -166,7 +169,7 @@ async def replay():
     additional.extend(
         [
             ("衛署藥製字第034273號", "incomplete", None, None),
-            ("衛署藥製字第041687號", "incomplete", None, None),
+            ("衛署藥製字第046051號", "incomplete", None, None),
             ("衛署藥製字第003809號", "incomplete", None, None),
         ]
     )
@@ -291,6 +294,31 @@ async def replay():
                 raise ValueError(f"Missing salt conflict for {permit}")
         entry = formulas.get(permit) or stops.get(permit)
         multi = {}
+        if isinstance(entry, (DeclaredFormula, PreparationStop)):
+            refs = {(s.uri, s.version) for s in response.sources}
+            if not all(
+                (v.url, v.document_sha256) in refs for v in entry.references.values()
+            ):
+                raise ValueError("Missing preparation references")
+            if isinstance(entry, DeclaredFormula):
+                name = DECLARATIONS[entry.code][1]
+                material = product["materials"][name]
+                excluded = {name}
+                if entry.code == "8816000152":
+                    excluded.add("ascorbic acid")
+                if (
+                    material["pure_ingredient_mg"] is not None
+                    or excluded.intersection(product["mechanisms"])
+                    or any(
+                        q["query"] in excluded for q in product["interaction_queries"]
+                    )
+                ):
+                    raise ValueError("Unsupported preparation inference")
+                multi["materials"] = product["materials"]
+            else:
+                multi["reported_difference"] = entry.model_dump(
+                    mode="json", exclude={"references", "url", "next_step"}
+                )
         if isinstance(entry, AluminumFormula):
             material = product["materials"][ALUMINUM_NAME]
             refs = {(s.uri, s.version) for s in response.sources}
@@ -313,7 +341,16 @@ async def replay():
                     raise ValueError("Missing historical stop")
                 multi["prior_stop"] = prior[permit]["stop"]
             multi["materials"] = product["materials"]
-        if isinstance(entry, (ServingFormula, ObservedStop, AluminumFormula)):
+        if isinstance(
+            entry,
+            (
+                ServingFormula,
+                ObservedStop,
+                AluminumFormula,
+                DeclaredFormula,
+                PreparationStop,
+            ),
+        ):
             if not any(
                 s.uri == entry.url and s.version == entry.latest_sha256
                 for s in response.sources
@@ -393,6 +430,7 @@ async def replay():
                         ProductNameFormula,
                         ServingFormula,
                         AluminumFormula,
+                        DeclaredFormula,
                         ExtractFormula,
                         PageFormula,
                         EmbeddedFormula,

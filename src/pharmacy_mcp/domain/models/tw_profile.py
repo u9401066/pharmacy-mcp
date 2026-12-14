@@ -12,12 +12,14 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validato
 from pharmacy_mcp.domain.models.tw_formulation import (
     ALUMINUM_CODES,
     ALUMINUM_NAME,
+    DECLARATIONS,
     EXTRACT_CODE,
     EXTRACT_NAME,
     AluminumBatch,
     AluminumFormula,
     BatchWithStops,
     CoughBatch,
+    DeclaredFormula,
     EmbeddedFormula,
     ExtractBatch,
     ExtractFormula,
@@ -29,6 +31,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     ObservedBatch,
     PageBatch,
     PdfBatch,
+    PreparationBatch,
     PrintedFormula,
     ProductNameBatch,
     ProductNameFormula,
@@ -419,6 +422,7 @@ class Profiles(Strict):
         "tw-profile/30",
         "tw-profile/31",
         "tw-profile/32",
+        "tw-profile/33",
     ]
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
@@ -687,6 +691,7 @@ class Profiles(Strict):
                 ("tw-profile/29", "tw-profile/30"),
                 ("tw-profile/30", "tw-profile/31"),
                 ("tw-profile/31", "tw-profile/32"),
+                ("tw-profile/32", "tw-profile/33"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
             or bool(self.variants)
@@ -707,6 +712,7 @@ class Profiles(Strict):
                     "tw-profile/30",
                     "tw-profile/31",
                     "tw-profile/32",
+                    "tw-profile/33",
                 }
             )
             or len(self.combinations)
@@ -724,6 +730,7 @@ class Profiles(Strict):
                 "tw-profile/30": 11,
                 "tw-profile/31": 12,
                 "tw-profile/32": 13,
+                "tw-profile/33": 14,
             }.get(batch.version, 0)
             or (
                 self.product_checks is not None
@@ -737,6 +744,7 @@ class Profiles(Strict):
             or (batch.version == "tw-profile/26") != isinstance(batch, MultiBatch)
             or (batch.version == "tw-profile/27") != isinstance(batch, ExtractBatch)
             or (batch.version == "tw-profile/29") != isinstance(batch, CoughBatch)
+            or (batch.version == "tw-profile/33") != isinstance(batch, PreparationBatch)
             or (batch.version == "tw-profile/32") != isinstance(batch, AluminumBatch)
             or (batch.version == "tw-profile/31") != isinstance(batch, ObservedBatch)
             or (batch.version == "tw-profile/30") != isinstance(batch, ProductNameBatch)
@@ -790,6 +798,11 @@ class Profiles(Strict):
             ):
                 raise ValueError("Unverified prior salt stop or conflicting name")
             code_index.update(dict.fromkeys(ALUMINUM_CODES, ALUMINUM_NAME))
+        if isinstance(batch, PreparationBatch):
+            for code, (_, material) in DECLARATIONS.items():
+                if code in code_index or material in self.ingredients:
+                    raise ValueError("Conflicting preparation code")
+                code_index[code] = material
         for item in batch.permits.values():
             index = code_index
             if isinstance(item, ProductNameFormula):
@@ -829,6 +842,7 @@ class Profiles(Strict):
                 "tw-profile/30",
                 "tw-profile/31",
                 "tw-profile/32",
+                "tw-profile/33",
                 "tw-profile/16",
                 "tw-profile/17",
                 "tw-profile/18",
@@ -922,6 +936,9 @@ class Profiles(Strict):
                 normalize(ALUMINUM_CODES[formula.code]),
                 ALUMINUM_NAME,
             )
+        if isinstance(formula, DeclaredFormula) and not conflict:
+            spelling, material = DECLARATIONS[formula.code]
+            crosswalk[formula.code] = (normalize(spelling), material)
         if isinstance(formula, ProductNameFormula) and not conflict:
             crosswalk[formula.code] = (
                 normalize(formula.registered),
@@ -1049,7 +1066,7 @@ class Profiles(Strict):
         if not formula and reason in ("ambiguous", "incomplete"):
             for prior in self.combinations:
                 if reason == "incomplete" and not isinstance(
-                    prior, (ExtractBatch, ProductNameBatch)
+                    prior, (ExtractBatch, ProductNameBatch, PreparationBatch)
                 ):
                     continue
                 if isinstance(prior, BatchWithStops) and (
@@ -1069,6 +1086,24 @@ class Profiles(Strict):
         if reason != "mapped":
             return result
         for name in known:
+            if (
+                isinstance(formula, DeclaredFormula)
+                and name == DECLARATIONS[formula.code][1]
+            ):
+                result["materials"] = {
+                    name: {
+                        "code": formula.code,
+                        "basis": formula.basis,
+                        "scope": "registered_material_only",
+                        "declared_mg": formula.mg_by_code[formula.code],
+                        "pure_ingredient_mg": None,
+                        "product_unii": None,
+                        "reference_unii": formula.reference_unii,
+                        "target": None,
+                        "ddi_status": "not_assessed",
+                    }
+                }
+                continue
             if (
                 name == ALUMINUM_NAME
                 and isinstance(batch, AluminumBatch)

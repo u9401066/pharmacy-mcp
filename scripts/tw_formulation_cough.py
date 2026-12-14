@@ -14,12 +14,14 @@ from tw_small_products import check_file
 from pharmacy_mcp.domain.models.tw_facts import indication_text
 from pharmacy_mcp.domain.models.tw_formulation import (
     ALUMINUM_NAME,
+    DECLARATIONS,
     AluminumBatch,
     CoughBatch,
     CoughFormula,
     CoughStop,
     MultiStop,
     PdfReference,
+    PreparationBatch,
     rows_digest,
 )
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
@@ -255,7 +257,11 @@ def check_products(batch, base, r4, r11, previous, mapping):
             result = after.resolve(r)
             if p in batch.permits:
                 if set(result.get("materials", {})) != (
-                    {ALUMINUM_NAME} if isinstance(batch, AluminumBatch) else set()
+                    {ALUMINUM_NAME}
+                    if isinstance(batch, AluminumBatch)
+                    else {DECLARATIONS[batch.permits[p].code][1]}
+                    if isinstance(batch, PreparationBatch)
+                    else set()
                 ):
                     raise ValueError("Unexpected material identity")
                 if result["mapping"] != "mapped" or len(result["mechanisms"]) + len(

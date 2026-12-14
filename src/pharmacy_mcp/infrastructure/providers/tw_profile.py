@@ -25,6 +25,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     ObservedBatch,
     PageBatch,
     PdfBatch,
+    PreparationBatch,
     ProductNameBatch,
 )
 from pharmacy_mcp.domain.models.tw_profile import (
@@ -80,6 +81,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214o-formulas",
         "20261214p-formulas",
         "20261214q-formulas",
+        "20261214r-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -97,6 +99,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 "20261214o-formulas": ProductNameBatch,
                 "20261214p-formulas": ObservedBatch,
                 "20261214q-formulas": AluminumBatch,
+                "20261214r-formulas": PreparationBatch,
             }
             model = models.get(key, FormulationBatch)
             book = book.with_formulas(
@@ -195,6 +198,12 @@ class TaiwanProfileProvider:
                         "每錠成分已與資料列比對，未獨立覆核。六錠欄如有列出僅供核對，不推論建議劑量。"
                     )
             evidence_set = p.get("formulation") or p.get("page_stop") or {}
+            for key, ref in evidence_set.get("references", {}).items():
+                cite(
+                    ("GSRS · " if ref["version"] else "PubChem · ") + key,
+                    ref["url"],
+                    ref["document_sha256"],
+                )
             if documents := evidence_set.get("documents"):
                 for document in documents:
                     cite(
@@ -227,6 +236,15 @@ class TaiwanProfileProvider:
                 )
                 warnings.append(p["permit"] + " 暫停映射。" + stop["next_step"])
             for material in p.get("materials", {}).values():
+                if material["scope"] == "registered_material_only":
+                    warnings.append(
+                        "此項僅核對登記用字與標示量，不指派產品 UNII、推定純成分重量或查詢此項交互作用。"
+                    )
+                    if material["code"] == "8816000152":
+                        warnings.append(
+                            "包衣維生素 C 的原料比例未確認，不能套用其他產品的當量。"
+                        )
+                    continue
                 if material["scope"] == "registered_salt_only":
                     for key, ref in material["references"].items():
                         cite(

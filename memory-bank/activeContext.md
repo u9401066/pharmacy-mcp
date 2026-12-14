@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[第三十三版](../docs/curation.md)新增 3 張製劑的完整成分映射，達 1,171/1,402（83.52%）。保留 Hesperidin 與 Hesperidine 的結構鍵差異、Senega 糖漿的 mg 與 mL 衝突，不換算包衣維生素 C 純重。
+
 [來源包重建](../docs/curation.md)可還原第 17 至 31 版缺口報告。15 份原件在 Git 各自保存，發布驗收逐位元核對。
 
 [第三十二版](../docs/curation.md)核對 7 張 aspirin aluminum 藥證，達 1,168/1,402（83.31%）。分開鋁鹽標示量與 aspirin 母體，保留 PubChem 異名與 GSRS 組成差異。

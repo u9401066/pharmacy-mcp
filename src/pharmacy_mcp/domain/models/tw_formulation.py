@@ -1550,6 +1550,91 @@ class RegistryObservation(BaseModel):
     document_sha256: Digest
 
 
+# Exact, versioned product declarations. An ingredient lookup is not a
+# quantitative assay of the formulation or a source of molecular effects.
+DECLARATIONS = {
+    "8832000200": ("HESPERIDIN (VIT P)", "hesperidin"),
+    "8816000152": ("COATED ASCORBIC ACID (VIT.C)", "coated ascorbic acid"),
+}
+
+
+class DeclaredFormula(Formula, ObservedSource):
+    section: Literal["1.1"]
+    method: Literal["html_active_section"]
+    mg_by_code: dict[Code, Amount] = Field(min_length=7, max_length=11)
+    code: Literal["8832000200", "8816000152"]
+    reference_unii: Literal["E750O06Y6O", "PQ6CK8PD0R"]
+    references: dict[str, RegistryObservation]
+
+    def compatible_form(self) -> bool:
+        return (
+            super().compatible_form()
+            and self.mg_by_code.keys() & DECLARATIONS.keys() == {self.code}
+            and (self.code, self.reference_unii, self.basis, len(self.mg_by_code))
+            in {
+                ("8832000200", "E750O06Y6O", "tablet", 11),
+                ("8832000200", "E750O06Y6O", "capsule", 7),
+                ("8816000152", "PQ6CK8PD0R", "tablet", 7),
+            }
+        )
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if [r["成分名稱"] for r in rows if r["成分代碼"] == self.code] != [
+            DECLARATIONS[self.code][0]
+        ]:
+            return "name_mismatch"
+        return super().check_rows(rows)
+
+
+class PreparationStop(ObservedSource):
+    section: Literal["PDF p.1"]
+    method: Literal["agent_page_transcription"]
+    reason: Literal[
+        "identity_conflict",
+        "unit_conflict",
+        "amount_conflict",
+        "missing_amount",
+        "flavor_scope",
+    ]
+    next_step: str = Field(min_length=1)
+    printed_permit: str
+    permit_page: Literal[1, 2]
+    code: Code
+    label_name: str
+    label_basis: Literal["1.5 g", "capsule", "mL", "g"]
+    label_amount: Amount
+    label_unit: Literal["mg", "mL"]
+    structure_keys: dict[str, str]
+    references: dict[str, RegistryObservation]
+
+    def valid_link(self, permit: str) -> bool:
+        return super().valid_link(permit) and self.printed_permit == permit.replace(
+            "009282", "9282"
+        ).replace("013134", "13134")
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if self.reason == "flavor_scope":
+            return (
+                None
+                if len(rows) == 6 and len({r["處方標示"] for r in rows}) == 2
+                else "variant_set"
+            )
+        matches = [r for r in rows if r["成分代碼"] == self.code]
+        if len(matches) != 1:
+            return "component_set"
+        row = matches[0]
+        if (
+            self.reason == "unit_conflict"
+            and row["含量單位"] == self.label_unit.upper()
+        ):
+            return "changed_row"
+        if self.reason == "amount_conflict" and row["含量"] != "0.000000":
+            return "changed_row"
+        if self.reason == "missing_amount" and row["含量"]:
+            return "changed_row"
+        return None
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[
@@ -1570,12 +1655,14 @@ class FormulationBatch(BaseModel):
         "tw-profile/30",
         "tw-profile/31",
         "tw-profile/32",
+        "tw-profile/33",
     ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
     permits: dict[
         str,
-        AluminumFormula
+        DeclaredFormula
+        | AluminumFormula
         | ServingFormula
         | ProductNameFormula
         | CoughFormula
@@ -1615,7 +1702,10 @@ class FormulationBatch(BaseModel):
             raise ValueError("Missing observed products")
         if self.version == "tw-profile/32" and not isinstance(self, AluminumBatch):
             raise ValueError("Missing substance references")
+        if self.version == "tw-profile/33" and not isinstance(self, PreparationBatch):
+            raise ValueError("Missing preparation evidence")
         allowed = {
+            "tw-profile/33": (DeclaredFormula,),
             "tw-profile/32": (AluminumFormula,),
             "tw-profile/31": (ServingFormula,),
             "tw-profile/30": (ProductNameFormula,),
@@ -1782,8 +1872,27 @@ class AluminumBatch(FormulationBatch):
         return self
 
 
+class PreparationBatch(FormulationBatch):
+    version: Literal["tw-profile/33"]
+    stops: dict[str, PreparationStop] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def verify_preparations(self) -> PreparationBatch:
+        if self.permits.keys() & self.stops.keys() or any(
+            not s.valid_link(p) for p, s in self.stops.items()
+        ):
+            raise ValueError("Invalid or overlapping preparation stop")
+        if (
+            rows_digest([self.model_dump(mode="json")])
+            != "b47f6a09430fab913d5c5fdc711e10b34191832a995e6d9491f81bc42a431f62"
+        ):
+            raise ValueError("Unverified preparation evidence")
+        return self
+
+
 BatchWithStops = (
-    ObservedBatch
+    PreparationBatch
+    | ObservedBatch
     | ProductNameBatch
     | (CoughBatch | ExtractBatch | PageBatch | HtmlBatch | PdfBatch | MultiBatch)
 )

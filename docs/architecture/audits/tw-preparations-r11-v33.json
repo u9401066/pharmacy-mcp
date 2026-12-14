@@ -1,0 +1,262 @@
+{
+  "baseline_sha256": "16b599fa4a77f28962f47fc2ed77f5121efd5844334ffd8a1a52384c83948e93",
+  "base_sha256": "e97348f2064f1171f95de7d2137224dc32e5b79acc6f847ad39b1c0b1c4e18ab",
+  "jurisdiction": "TW",
+  "effective_on": null,
+  "review": "unreviewed",
+  "references": {
+    "E750O06Y6O": {
+      "url": "https://gsrs.ncats.nih.gov/api/v1/substances/E750O06Y6O",
+      "version": "27",
+      "document_sha256": "a2253842b6f81be246baedd0d647b9a5e768c4d8e77ea3b13e98da71402b4f47",
+      "observed_at": "2026-12-14T06:53:38.446856+00:00"
+    },
+    "E750O06Y6O-names": {
+      "url": "https://gsrs.ncats.nih.gov/api/v1/substances(507c5427-c8fd-4863-a97c-f681a3a5614c)/names",
+      "version": "27",
+      "document_sha256": "0312c10fec944d5a82a734bd77cbcc9f959e09dd46303d04653b571c1af9711b",
+      "observed_at": "2026-12-14T06:53:39.403615+00:00"
+    },
+    "PQ6CK8PD0R": {
+      "url": "https://gsrs.ncats.nih.gov/api/v1/substances/PQ6CK8PD0R",
+      "version": "109",
+      "document_sha256": "8e86ef36e1d5b6e3f24f7d72a3fb21ab7b6cae8c2f4073b520afc6d0b8c0b43f",
+      "observed_at": "2026-12-14T06:53:40.386209+00:00"
+    },
+    "PQ6CK8PD0R-names": {
+      "url": "https://gsrs.ncats.nih.gov/api/v1/substances(57ca4d1b-fb8c-4302-8789-70655308ebc1)/names",
+      "version": "109",
+      "document_sha256": "ddd9fcea82e72760acacb438b3b1bca0d23f117eaecf5d1e2717767efbf67b40",
+      "observed_at": "2026-12-14T06:53:41.712296+00:00"
+    },
+    "hesperidin": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/hesperidin/cids/JSON",
+      "version": null,
+      "document_sha256": "aba05c354a89b76d435477e4dbf490e6ece4eac394de8f884ce47d46ed0fbeb1",
+      "observed_at": "2026-12-14T06:56:27.574243+00:00"
+    },
+    "hesperidine": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/hesperidine/cids/JSON",
+      "version": null,
+      "document_sha256": "716a3236ee3992fff94bb8744a299e742083d8a60ab203550cc029ed2f2877ff",
+      "observed_at": "2026-12-14T06:56:27.253888+00:00"
+    },
+    "structures": {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/10621,53477767/property/InChIKey,MolecularFormula,Title/JSON",
+      "version": null,
+      "document_sha256": "d540975be3e191c90fb269eb94765797960da4dee686f10c3c933ee46a6f6859",
+      "observed_at": "2026-12-14T06:56:51.586841+00:00"
+    }
+  },
+  "permits": {
+    "內衛藥製字第000977號": {
+      "rows_sha256": "c1065b983f976449e749cc53f08ebf679ec5607c24fcb7abd4221ec6edbcd998",
+      "form": "內服顆粒劑",
+      "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_4c959195-ee9b-494f-9db7-c6c017110946?c=2",
+      "section": "PDF p.1",
+      "first": {
+        "document_sha256": "2df14d00feb4194998bcefa1986e5143207313e4322570b8b7a4f8fa1b64aadd",
+        "observed_at": "2026-12-14T06:55:47.293996+00:00"
+      },
+      "latest": {
+        "document_sha256": "2df14d00feb4194998bcefa1986e5143207313e4322570b8b7a4f8fa1b64aadd",
+        "observed_at": "2026-12-14T06:57:40.691803+00:00"
+      },
+      "reason": "identity_conflict",
+      "next_step": "登記 Hesperidin，仿單 Hesperidine。PubChem 名稱對應的結構鍵不同。查原料規格與核准拼寫，未確認實際異構物。",
+      "code": "8832000200",
+      "label_name": "Hesperidine",
+      "label_basis": "1.5 g",
+      "label_amount": "3",
+      "label_unit": "mg",
+      "printed_permit": "內衛藥製字第000977號",
+      "permit_page": 2
+    },
+    "內衛藥製字第001097號": {
+      "rows_sha256": "77742797b17979295e578492f1e4897131e6465290617bf46ba009e65e5787d9",
+      "form": "膠囊劑",
+      "url": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第001097號",
+      "section": "1.1",
+      "first": {
+        "document_sha256": "924e09780ee6c8e76d705df35b7042860e3b5c4e669a84c4257198e4403a266f",
+        "observed_at": "2026-12-14T02:56:25.359832+00:00"
+      },
+      "latest": {
+        "document_sha256": "d81c158e358098b8310b062dc17f5dcc7a1e09f31977124d6bbb2bbf812972d9",
+        "observed_at": "2026-12-14T06:51:41.402870+00:00"
+      },
+      "active_sha256": "a3c084929f383d528628fa19b5db026ceef46647efa7beefd5b1280d9bfe03f5",
+      "indication_sha256": "c5b4628227ec373cf1c3f2253109dd6be53279929815f0de3fd3a79a2f3ba4e6"
+    },
+    "衛署藥製字第009282號": {
+      "rows_sha256": "c2b4385b69aeba7a8e6b75e8666caeb7576be117a0442b2313ef4e36c2f05972",
+      "form": "內服液劑",
+      "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_c2296b26-d0c8-4057-b206-aad33f5a2907?c=2",
+      "section": "PDF p.1",
+      "first": {
+        "document_sha256": "bbb70db5451cbd27834dfde92e8a052a2769f66760b72d9ee68f8a9a35e4c4e1",
+        "observed_at": "2026-12-14T06:54:14.011874+00:00"
+      },
+      "latest": {
+        "document_sha256": "bbb70db5451cbd27834dfde92e8a052a2769f66760b72d9ee68f8a9a35e4c4e1",
+        "observed_at": "2026-12-14T06:57:36.142092+00:00"
+      },
+      "reason": "missing_amount",
+      "next_step": "登記數值欄空白，僅描述欄列萃取物 0.03。需查核原始數值及萃取規格。",
+      "code": "5620000500",
+      "label_name": "Senega Extract",
+      "label_basis": "mL",
+      "label_amount": "0.03",
+      "label_unit": "mg",
+      "printed_permit": "衛署藥製字第9282號",
+      "permit_page": 1
+    },
+    "衛署藥製字第013134號": {
+      "rows_sha256": "3ca28a1562595979e0d386783cc8ac400da4048c2499c4ad6bf5d0ba04eb6114",
+      "form": "內服液劑",
+      "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_01c19429-51a9-4839-8dcd-67231bf99fd7?c=2",
+      "section": "PDF p.1",
+      "first": {
+        "document_sha256": "eaac33a9cb383169bb1d20c1808bd937deb0b78a10a5476484d2189b3890c9e1",
+        "observed_at": "2026-12-14T06:55:16.335614+00:00"
+      },
+      "latest": {
+        "document_sha256": "eaac33a9cb383169bb1d20c1808bd937deb0b78a10a5476484d2189b3890c9e1",
+        "observed_at": "2026-12-14T06:58:31.244631+00:00"
+      },
+      "reason": "unit_conflict",
+      "next_step": "糖漿登記每毫升含 0.068 mL，第一頁為 0.068 mg。未取得核准單位及密度，不換算。另需核對 dl-Chlorpheniramine 的形式。",
+      "code": "5620000500",
+      "label_name": "Senega Syrup",
+      "label_basis": "mL",
+      "label_amount": "0.068",
+      "label_unit": "mg",
+      "printed_permit": "衛署藥製字第13134號",
+      "permit_page": 1
+    },
+    "衛署藥製字第013445號": {
+      "rows_sha256": "9f21b3f4893df7f068d46978243f0b908e17c41f44bfa6357aedbbf49443483d",
+      "form": "內服液劑",
+      "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e1eef516-214f-4c4a-938c-3cf5d0e767ab?c=2",
+      "section": "PDF p.1",
+      "first": {
+        "document_sha256": "a7df4e20a9bc7c9afb0b21349712ff96aa4ff7f576c66d064f52e044ed3d723f",
+        "observed_at": "2026-12-14T06:55:12.525809+00:00"
+      },
+      "latest": {
+        "document_sha256": "a7df4e20a9bc7c9afb0b21349712ff96aa4ff7f576c66d064f52e044ed3d723f",
+        "observed_at": "2026-12-14T06:58:43.123049+00:00"
+      },
+      "reason": "amount_conflict",
+      "next_step": "糖漿登記含量為零，描述欄與第一頁為每毫升 0.068 mL。需查核原始數值欄，不能以描述覆蓋零值。",
+      "code": "5620000500",
+      "label_name": "Senega Syrup",
+      "label_basis": "mL",
+      "label_amount": "0.068",
+      "label_unit": "mL",
+      "printed_permit": "衛署藥製字第013445號",
+      "permit_page": 1
+    },
+    "衛署藥製字第041687號": {
+      "rows_sha256": "cdf1717837077d9f6e802edc6f65b2e25adf21fb594548ba0f546eb091031c07",
+      "form": "錠劑",
+      "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第041687號",
+      "section": "1.1",
+      "first": {
+        "document_sha256": "66806163382de714f4c1b68b131fb9de227329fa995cbaffcf224314c6abbac3",
+        "observed_at": "2026-12-14T02:58:07.126952+00:00"
+      },
+      "latest": {
+        "document_sha256": "b70881cbdb3e5abb7e0e455b7d41629aeacc669007e98e37194406bdad8f252b",
+        "observed_at": "2026-12-14T06:52:19.909395+00:00"
+      },
+      "active_sha256": "f5735c654cc46fc40827d35a0b47d8b8f22098f3ee84651c93273d2602c87864",
+      "indication_sha256": "3d728bca22af469d9c65ce16295d42deac73d4153aab8499345f805086351762"
+    },
+    "衛署藥製字第046051號": {
+      "rows_sha256": "e122fe534a20fd4996af6adadb6e43cc54edafcfc7031116502313ad1c938728",
+      "form": "膠囊劑",
+      "reason": "missing_link_and_units",
+      "next_step": "TFDA 39 未列仿單連結，八列成分均缺單位。向主管機關或持證商查核仿單和各項計量單位。"
+    },
+    "衛署藥製字第050050號": {
+      "rows_sha256": "a1fd832c5fe6d9478d9149c2dd36f521091814c4004d91538fdc042d471a365c",
+      "form": "散劑",
+      "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_fadc6ebd-2f13-4196-ade9-6cbb6ce7551c?c=2",
+      "section": "PDF p.1",
+      "first": {
+        "document_sha256": "4e0296a88f2481122a78ca0154fd7d26656d494a41002d9684102e609f39e4e8",
+        "observed_at": "2026-12-14T06:55:29.519901+00:00"
+      },
+      "latest": {
+        "document_sha256": "4e0296a88f2481122a78ca0154fd7d26656d494a41002d9684102e609f39e4e8",
+        "observed_at": "2026-12-14T06:58:52.689373+00:00"
+      },
+      "prior_check_sha256": "3d5c6cf648df1c5558a7e85aefb217211c86604e3e19092cbeeffc2867839e22",
+      "reason": "equivalent_mass",
+      "next_step": "每克標示 10 mg，另列相當於抗壞血酸 9.75 mg。保留原有停止，不移植換算比例至其他產品。"
+    },
+    "衛署藥製字第051595號": {
+      "rows_sha256": "a2e9dbafe5ac5878f145a9b943bd054fa1aebec19de0ebfe96ca66ad630049b9",
+      "form": "散劑",
+      "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_7be073b1-0add-4d7e-b9b4-7c55cd66edbe?c=2",
+      "section": "PDF p.1",
+      "first": {
+        "document_sha256": "cd21d91aab0149f70babdbf58e7b2dca8f9edb4cd7bb5d0994d0127daac17ec3",
+        "observed_at": "2026-12-14T06:56:16.269755+00:00"
+      },
+      "latest": {
+        "document_sha256": "cd21d91aab0149f70babdbf58e7b2dca8f9edb4cd7bb5d0994d0127daac17ec3",
+        "observed_at": "2026-12-14T06:59:48.338469+00:00"
+      },
+      "reason": "flavor_scope",
+      "next_step": "登記分藍莓及藍莓薄荷兩組。檔案標示 1st Draft，僅見單一成分欄，需取得兩組已核准的適用版本。",
+      "code": "8816000152",
+      "label_name": "Ascorbic Acid (Coated)",
+      "label_basis": "g",
+      "label_amount": "6.67",
+      "label_unit": "mg",
+      "printed_permit": "衛署藥製字第051595號",
+      "permit_page": 1
+    },
+    "衛部藥製字第059659號": {
+      "rows_sha256": "30e3594ae490ac597dc35f68f087c2a004aced1d38a1c5e27f930e5342ace6aa",
+      "form": "膠囊劑",
+      "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f78e11cd-796b-4721-ae97-a8fca43706c5?c=2",
+      "section": "PDF p.1",
+      "first": {
+        "document_sha256": "78a733d3f0bedce9c354b8358f3fe554083906fdd7b9439b65869fe59f81bc50",
+        "observed_at": "2026-12-14T06:52:58.325928+00:00"
+      },
+      "latest": {
+        "document_sha256": "78a733d3f0bedce9c354b8358f3fe554083906fdd7b9439b65869fe59f81bc50",
+        "observed_at": "2026-12-14T06:56:35.492141+00:00"
+      },
+      "reason": "identity_conflict",
+      "next_step": "登記 Hesperidin，仿單 Hesperidine。需查原料規格與核准拼寫。另有 Noscapine (10%) 100 mg，不當成 100 mg 純成分。",
+      "code": "8832000200",
+      "label_name": "Hesperidine",
+      "label_basis": "capsule",
+      "label_amount": "30",
+      "label_unit": "mg",
+      "printed_permit": "衛部藥製字第059659號",
+      "permit_page": 1
+    },
+    "衛部藥製字第061804號": {
+      "rows_sha256": "6ffc8a587d9e434ae1d33b2d2d4e6a6268e53db1336bd78cc7cfb8a9473209f4",
+      "form": "錠劑",
+      "url": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第061804號",
+      "section": "1.1",
+      "first": {
+        "document_sha256": "e7e4a860ff097af4f703528e682d8e8eac2064a77c6e2a6f8977af14d907cfd5",
+        "observed_at": "2026-12-14T02:58:54.084602+00:00"
+      },
+      "latest": {
+        "document_sha256": "678be0155a7f2051ce19373b9b56a4c71740498acab5600bf71997ba567d5cdd",
+        "observed_at": "2026-12-14T06:55:22.962439+00:00"
+      },
+      "active_sha256": "426468984e16db8fb1450a3f501cb8b47ce22b39d62f1f1abe91af8907b3c2bf",
+      "indication_sha256": "84b6fb0bb2322a1917fe46030c6635cdd8e78fdf7dd3926b1615d61ff17df40c"
+    }
+  }
+}

@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Profile v33](docs/curation.md) verifies three more products for 1,171/1,402 permits (83.52%). Queries retain conflicting senega units, different structure keys for two similar names, and the stated weight of coated vitamin C.
+
 [Source distributions](docs/curation.md) can reconstruct the 15 historical gap reports from v17 through v31. Release checks compare each restored file byte for byte with its frozen original.
 
 [Profile v32](docs/curation.md) verifies seven aspirin aluminum products for 1,168/1,402 permits (83.31%). Salt mass stays separate from aspirin. Two distinct GSRS records explain a PubChem synonym conflict.

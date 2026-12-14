@@ -12,10 +12,12 @@ from tw_profile_gaps import digest, reconcile
 from pharmacy_mcp.domain.models.tw_formulation import (
     ALUMINUM_CODES,
     ALUMINUM_NAME,
+    DECLARATIONS,
     EXTRACT_CODE,
     EXTRACT_NAME,
     AluminumBatch,
     ExtractBatch,
+    PreparationBatch,
     ProductNameFormula,
 )
 from pharmacy_mcp.domain.models.tw_graph import normalize
@@ -137,6 +139,13 @@ def run(args):
                     for c, term in ALUMINUM_CODES.items()
                 }
             )
+        if any(isinstance(b, PreparationBatch) for b in book.combinations):
+            crosswalk.update(
+                {
+                    c: (normalize(term), material)
+                    for c, (term, material) in DECLARATIONS.items()
+                }
+            )
         for batch in book.combinations:
             for formula in batch.permits.values():
                 if isinstance(formula, ProductNameFormula):
@@ -183,6 +192,7 @@ def run(args):
             if any(
                 c == EXTRACT_CODE
                 or c in ALUMINUM_CODES
+                or c in DECLARATIONS
                 or book.ingredients[crosswalk[c][1]].target is None
                 for c in row_by_permit[p]
             )
