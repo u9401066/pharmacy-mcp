@@ -32,6 +32,17 @@ pharmacy-query 衛署藥製字第049719號 --source tw-profile --context-json '{
 
 依 AGENTS.md 使用暫存變更的本機 hook。版本或包裝腳本已暫存、工作區沒有未暫存變更時可執行下列命令。它會針對本輪變更選測，從 Git 暫存區在新的 .cache 目錄產出 wheel、sdist 和文件網站，核對套件版本、必要資料及禁止路徑。一般提交不建立發行檔。
 
+### Evidence
+
+本機交付包含程式與 `pharmacy-mcp-evidence` 各一組 sdist 和 wheel。Git 根目錄用 `uv sync --locked` 從 evidence 子目錄建置。尚未上傳平台，不從公共索引解析同名套件。離線安裝時，先在可信環境備好鎖檔的其餘相依套件。進入同一批受信任的本機輸出目錄後執行下列步驟。SHA256SUMS 可偵測複製損壞，無法證明來源身分。
+
+```bash
+sha256sum -c SHA256SUMS
+uv pip install --no-index --no-deps --python "$VIRTUAL_ENV/bin/python" ./*.whl
+```
+
+換版或回退時一起更換這兩個套件並重啟。若部署在多個 agent，保留程式、資料與另建的台灣快照版本，避免把不同資料時間的回答當成同一結果。
+
 ```bash
 git config --local core.hooksPath .githooks
 git hook run pre-commit -- --release

@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 長期目標
 
+新增證據須可由對應的[離線資料套件](docs/release-alpha2.md#evidence)重播。分開追蹤程式、證據與台灣快照版本，維持原始分母和未解清單。
+
 [液劑藥理核對](docs/curation.md#itraconazole-solutions)先看 10.1，缺證時再查同證 10.2 和歷史文件。分開處理藥理證據、劑型及研究適用性。待查 050204 同證完整仿單。
 
 [跨版仿單差異](docs/curation.md#label-conflicts)已可分開查品名、單位與製造廠。下一步依核准文件核對適用版本及日期，保留無法確認的區間。

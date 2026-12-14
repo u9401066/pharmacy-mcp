@@ -4,6 +4,10 @@ Trace a drug interaction to its sources, inspect study conditions and keep
 conflicting findings visible. The CLI, Python harness and MCP server use the
 same query rules. Requires Python 3.11 or later.
 
+Use `uv sync --locked` in the Git checkout. Offline installs require the
+matching local pharmacy-mcp-evidence wheel. Keep the two audited wheels
+together. Do not resolve the unpublished data package from a public index.
+
 After installation, try a local lookup without patient data or API keys.
 
 ```sh

@@ -1019,6 +1019,7 @@ dependencies = [
     { name = "httpx" },
     { name = "mcp" },
     { name = "openpyxl" },
+    { name = "pharmacy-mcp-evidence" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "pypdf" },
@@ -1059,6 +1060,7 @@ requires-dist = [
     { name = "mkdocs-material", marker = "extra == 'docs'", specifier = ">=9.7.0" },
     { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.8.0" },
     { name = "openpyxl", specifier = ">=3.1.0,<4" },
+    { name = "pharmacy-mcp-evidence", directory = "evidence" },
     { name = "pydantic", specifier = ">=2.5.0,<3" },
     { name = "pydantic-settings", specifier = ">=2.1.0,<3" },
     { name = "pypdf", specifier = ">=5.0.0,<7" },
@@ -1079,6 +1081,11 @@ requires-dist = [
     { name = "zopfli", marker = "extra == 'dev'", specifier = "==0.4.3" },
 ]
 provides-extras = ["dev", "docs"]
+
+[[package]]
+name = "pharmacy-mcp-evidence"
+version = "2026.12.14.80"
+source = { directory = "evidence" }
 
 [[package]]
 name = "platformdirs"

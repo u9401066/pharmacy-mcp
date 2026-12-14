@@ -1,0 +1,19 @@
+[project]
+name = "pharmacy-mcp-evidence"
+version = "2026.12.14.80"
+description = "Versioned research evidence for Pharmacy MCP. Offline data only."
+readme = "README.md"
+requires-python = ">=3.11"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.hooks.custom]
+path = "hatch_build.py"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
+[tool.hatch.build.targets.sdist]
+include = ["/README.md", "/hatch_build.py", "/pyproject.toml"]

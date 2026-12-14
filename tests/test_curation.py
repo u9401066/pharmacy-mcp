@@ -993,3 +993,64 @@ def test_index_preserves_whitespace_and_rejects_noncanonical_indent():
         storage.unpack(lzma.compress(index.replace(b"\x1b", b'": ')))
     with pytest.raises(ValueError, match="version"):
         storage.unpack(lzma.compress(b"PE4" + index[3:]))
+
+
+def test_installed_evidence_requires_exact_version_contents_and_one_archive(
+    tmp_path, monkeypatch
+):
+    from types import SimpleNamespace
+
+    from pharmacy_mcp.infrastructure.storage import tw_profile_archive as storage
+
+    folder = tmp_path / "pharmacy_mcp_evidence"
+    folder.mkdir()
+    package = SimpleNamespace(
+        version=storage.EVIDENCE_VERSION, locate_file=lambda name: tmp_path / name
+    )
+    monkeypatch.setattr(storage, "files", lambda _package: tmp_path)
+    monkeypatch.setattr(storage, "distribution", lambda _name: package)
+    raw = tmp_path / "originals"
+    raw.mkdir()
+    payload = {"tw_profiles.json": b"{}"}
+    monkeypatch.setattr(storage, "EVIDENCE_SHA256", storage.evidence_digest(payload))
+    profile = raw / "tw_profiles.json"
+    profile.write_bytes(b"{}")
+    path = folder / storage.ARCHIVE
+    path.write_bytes(storage.pack(raw))
+    read = storage._archive.__wrapped__
+    assert read() == payload
+    package.version = "0.1"
+    with pytest.raises(ValueError, match="Incompatible"):
+        read()
+    package.version = storage.EVIDENCE_VERSION
+    profile.write_bytes(b"[]")
+    path.write_bytes(storage.pack(raw))
+    with pytest.raises(ValueError, match="Changed"):
+        read()
+    (folder / "old.xz").write_bytes(b"")
+    with pytest.raises(ValueError, match="ambiguous"):
+        read()
+
+    def missing(_name):
+        raise storage.PackageNotFoundError
+
+    monkeypatch.setattr(storage, "distribution", missing)
+    with pytest.raises(ValueError, match="Missing pharmacy-mcp-evidence"):
+        read()
+
+
+def test_release_rejects_multiple_pins_and_legacy_evidence():
+    from email.parser import Parser
+
+    audit = runpy.run_path(str(ROOT / "scripts/audit_release_artifacts.py"))
+    message = Parser().parsestr(
+        "Requires-Dist: pharmacy-mcp-evidence==1\nRequires-Dist: pharmacy-mcp-evidence==2\n"
+    )
+    errors = []
+    audit["_check_pair"](
+        {"evidence_pins": audit["_dependency"](message)},
+        ["pharmacy_mcp/data/tw_profiles.json"],
+        "2",
+        errors,
+    )
+    assert len(errors) == 2

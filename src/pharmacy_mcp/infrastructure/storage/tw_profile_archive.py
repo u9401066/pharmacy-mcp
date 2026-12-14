@@ -2,12 +2,16 @@
 
 from __future__ import annotations
 
+import hashlib
 import re
 from functools import lru_cache
+from importlib.metadata import PackageNotFoundError, distribution
 from importlib.resources import files
 from pathlib import Path
 
 ARCHIVE = "pharmacy_evidence.v5.xz"
+EVIDENCE_VERSION = "2026.12.14.80"
+EVIDENCE_SHA256 = "8286418c3daa216b0152c416134a6078fbe29d0ffd59ce014b4d8d1b24aca2ab"
 MAX_BYTES = 8 * 1024 * 1024
 DDI_DIR = "ddi_batches"
 DDI_PATTERN = r"ddi_batches/[0-9]{8}-[a-z0-9]+(?:-[a-z0-9]+)*\.json"
@@ -200,33 +204,53 @@ def unpack(payload: bytes) -> dict[str, bytes]:
     return result
 
 
+def evidence_digest(items: dict[str, bytes]) -> str:
+    """Bind sorted logical paths and exact bytes, independent of XZ encoder."""
+    digest = hashlib.sha256()
+    for name, body in sorted(items.items()):
+        digest.update(name.encode("ascii") + b"\0" + hashlib.sha256(body).digest())
+    return digest.hexdigest()
+
+
+def verify_payload(version: str, payload: bytes) -> dict[str, bytes]:
+    if version != EVIDENCE_VERSION or len(payload) > MAX_BYTES:
+        raise ValueError("Incompatible evidence distribution")
+    data = unpack(payload)
+    if evidence_digest(data) != EVIDENCE_SHA256:
+        raise ValueError("Changed evidence contents")
+    return data
+
+
 @lru_cache(maxsize=1)
 def _archive() -> dict[str, bytes] | None:
     root = files("pharmacy_mcp").joinpath("data")
-    if any(
-        p.name.startswith("pharmacy_evidence.")
-        and p.name.endswith(".xz")
-        and p.name != ARCHIVE
-        for p in root.iterdir()
-    ):
-        raise ValueError("Incompatible evidence archive")
-    path = root.joinpath(ARCHIVE)
-    if not path.is_file():
+    if root.is_dir():
+        names = {p.name for p in root.iterdir()}
+        if any(
+            n.startswith("pharmacy_evidence.") and n.endswith(".xz") and n != ARCHIVE
+            for n in names
+        ):
+            raise ValueError("Incompatible evidence archive")
+        if ARCHIVE in names or "SOURCES.md" not in names:
+            raise ValueError("Ambiguous local evidence")
         return None
-    batches = root.joinpath(DDI_DIR)
+    # Resolve as data through installed metadata without importing third-party code.
+    try:
+        package = distribution("pharmacy-mcp-evidence")
+    except PackageNotFoundError as exc:
+        raise ValueError("Missing pharmacy-mcp-evidence " + EVIDENCE_VERSION) from exc
+    folder = Path(str(package.locate_file("pharmacy_mcp_evidence")))
+    path = folder / ARCHIVE
     if (
-        any(root.joinpath(*name.split("/")).is_file() for name in CATALOGS)
-        or any(
-            p.name.startswith(("tw_profile_", "ddi_")) and p.name.endswith(".json")
-            for p in root.iterdir()
-        )
-        or (
-            batches.is_dir()
-            and any(p.name.endswith(".json") for p in batches.iterdir())
-        )
+        not folder.is_dir()
+        or folder.is_symlink()
+        or path.is_symlink()
+        or not path.is_file()
+        or path.stat().st_size > MAX_BYTES
+        or {p.name for p in folder.iterdir()} != {ARCHIVE}
     ):
-        raise ValueError("Ambiguous profile archive")
-    return unpack(path.read_bytes())
+        raise ValueError("Missing or ambiguous evidence archive")
+    return verify_payload(package.version, path.read_bytes())
 
 
 def ddi_batch_names() -> list[str]:

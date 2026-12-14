@@ -1,4 +1,4 @@
-"""Pack the frozen gap history in the sdist and runtime profiles in both distributions."""
+"""Pack frozen gap history and ledgers. Runtime evidence has a separate distribution."""
 
 import runpy
 from pathlib import Path
@@ -27,16 +27,6 @@ class ProfileBuildHook(BuildHookInterface):
             ledgers = Path(self._tmp.name) / codec["LEDGER_ARCHIVE"]
             ledgers.write_bytes(codec["pack_ledgers"](Path(self.root) / audits))
             build_data["force_include"][str(ledgers)] = audits + "/" + ledgers.name
-        root = Path(self.root) / "src/pharmacy_mcp"
-        codec = runpy.run_path(
-            str(root / "infrastructure/storage/tw_profile_archive.py")
-        )
-        output = Path(self._tmp.name) / codec["ARCHIVE"]
-        output.write_bytes(codec["pack"](root / "data"))
-        prefix = "src/" if self.target_name == "sdist" else ""
-        build_data["force_include"][str(output)] = (
-            prefix + "pharmacy_mcp/data/" + output.name
-        )
 
     def finalize(self, version, _build_data, _artifact_path):
         if version != "editable":

@@ -28,7 +28,9 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 [Mechanism integrity](docs/curation.md#mechanism-integrity) covers the ordered file names and every byte of the pinned batches, including when replaying earlier results.
 
-Both distributions use the [same version 5 archive](docs/curation.md#固定分母驗收) for evidence batches. Use the batch reader to recover the original bytes. The source distribution also uses this index for 22 reconciliation files. The bundled mock formulary, renal examples and trusted formulas use this reader too. Explicit local file paths still take precedence. The same archive includes the baseline profiles, vial data, antibiotic names and ATC references. The source distribution also retains a lossless history of gaps and formula reviews.
+Use `uv sync --locked` from Git. For offline deployment keep the [two verified wheels](docs/release-alpha2.md#evidence) together. The application pins the local `pharmacy-mcp-evidence` package by version and by the contents of every record file. Neither package includes the Taiwan database.
+
+The evidence wheel and its source distribution share the [version 5 archive](docs/curation.md#profile-archive). Use the batch reader to recover the original bytes. The application source distribution also uses this index for 22 reconciliation files. The bundled mock formulary, renal examples and trusted formulas use this reader too. Explicit local file paths still take precedence. The same archive includes the baseline profiles, vial data, antibiotic names and ATC references. The source distribution also retains a lossless history of gaps and formula reviews.
 
 **When to use it.** A general pharmacology explanation can stand on its own.
 Use Pharmacy when the answer depends on an exact permit, a dated product event,

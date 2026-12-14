@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import stat
 import sys
 import tarfile
 import tomllib
@@ -168,6 +169,73 @@ def _verify_data(files: dict[str, bytes], root: Path) -> list[str]:
     return errors
 
 
+def _dependency(message):
+    return [
+        line
+        for line in message.get_all("Requires-Dist", [])
+        if line.lower().replace("_", "-").startswith("pharmacy-mcp-evidence")
+    ]
+
+
+def _check_pair(metadata, names, version, errors):
+    if metadata.get("evidence_pins") != [f"pharmacy-mcp-evidence=={version}"]:
+        errors.append("Missing or ambiguous evidence dependency")
+    if any("pharmacy_mcp/data/" in n or "pharmacy_mcp_evidence/" in n for n in names):
+        errors.append("Mixed evidence and application artifacts")
+
+
+def _check_evidence(source, wheel, codec, errors):
+    version = codec["EVIDENCE_VERSION"]
+    stem = "pharmacy_mcp_evidence-" + version
+    bundle = "pharmacy_mcp_evidence/" + codec["ARCHIVE"]
+    info = stem + ".dist-info/"
+    allowed = {bundle, info + "METADATA", info + "WHEEL", info + "RECORD"}
+    with zipfile.ZipFile(wheel) as archive:
+        names = archive.namelist()
+        if sorted(names) != sorted(allowed) or any(
+            stat.S_ISLNK(entry.external_attr >> 16)
+            or entry.file_size > codec["MAX_BYTES"]
+            for entry in archive.infolist()
+        ):
+            raise ValueError("Invalid data wheel members")
+        packed = archive.read(bundle)
+        metadata = _read_wheel_metadata(archive, names)
+    prefix = stem + "/"
+    allowed = {
+        prefix + n
+        for n in (bundle, "PKG-INFO", "README.md", "hatch_build.py", "pyproject.toml")
+    }
+    with tarfile.open(source) as tar:
+        names = tar.getnames()
+        if sorted(names) != sorted(allowed) or any(
+            not entry.isfile() or entry.size > codec["MAX_BYTES"]
+            for entry in tar.getmembers()
+        ):
+            raise ValueError("Invalid data sdist members")
+        for filename in ("README.md", "hatch_build.py", "pyproject.toml"):
+            if (
+                tar.extractfile(prefix + filename).read()
+                != (PROJECT_ROOT / "evidence" / filename).read_bytes()
+            ):
+                errors.append("Changed data source: " + filename)
+        if packed != tar.extractfile(prefix + bundle).read():
+            errors.append("Wheel and sdist evidence archives differ")
+        source_metadata = _read_sdist_metadata(tar, names)
+    for record in (metadata, source_metadata):
+        if (
+            record.get("Name") != "pharmacy-mcp-evidence"
+            or record.get("Version") != version
+            or "Requires-Dist" in record
+        ):
+            errors.append("Invalid evidence package metadata")
+    logical = {
+        "pharmacy_mcp/data/" + name: body
+        for name, body in codec["verify_payload"](version, packed).items()
+    }
+    errors.extend(_verify_data(logical, PROJECT_ROOT / "src"))
+    return logical
+
+
 def main() -> int:
     """Run the artifact audit."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -189,14 +257,7 @@ def main() -> int:
 
     expected_version = _expected_project_version()
     dist_dir = args.dist_dir
-    sdists = sorted(dist_dir.glob("*.tar.gz"))
-    wheels = sorted(dist_dir.glob("*.whl"))
     errors: list[str] = []
-
-    if len(sdists) != 1:
-        errors.append(f"expected exactly one sdist, found {len(sdists)}")
-    if len(wheels) != 1:
-        errors.append(f"expected exactly one wheel, found {len(wheels)}")
 
     import runpy
 
@@ -206,153 +267,95 @@ def main() -> int:
             / "src/pharmacy_mcp/infrastructure/storage/tw_profile_archive.py"
         )
     )
-    bundle = "pharmacy_mcp/data/" + codec["ARCHIVE"]
-    catalogs = {"pharmacy_mcp/data/" + n for n in codec["CATALOGS"]}
-
-    def packed_name(name):
-        return name in catalogs or name.startswith(
-            ("pharmacy_mcp/data/tw_profile_", "pharmacy_mcp/data/ddi_")
+    version = codec["EVIDENCE_VERSION"]
+    stems = (f"{ARTIFACT_STEM}-{expected_version}", f"pharmacy_mcp_evidence-{version}")
+    sdists = [dist_dir / (stem + ".tar.gz") for stem in stems]
+    wheels = [dist_dir / (stem + "-py3-none-any.whl") for stem in stems]
+    if set(dist_dir.glob("*.tar.gz")) != set(sdists) or set(
+        dist_dir.glob("*.whl")
+    ) != set(wheels):
+        print(
+            "Expected exactly the pinned application and evidence pairs",
+            file=sys.stderr,
         )
-
-    expected_bundle = None
-    for sdist in sdists:
-        expected_name = f"{ARTIFACT_STEM}-{expected_version}.tar.gz"
-        if sdist.name != expected_name:
-            errors.append(
-                f"unexpected sdist name: {sdist.name}; expected {expected_name}"
-            )
-        if sdist.stat().st_size > args.max_sdist_bytes:
-            errors.append(f"sdist too large: {sdist} ({sdist.stat().st_size} bytes)")
-        with tarfile.open(sdist) as archive:
-            names = archive.getnames()
-            metadata = _read_sdist_metadata(archive, names)
-            audits = f"{ARTIFACT_STEM}-{expected_version}/docs/architecture/audits/"
-            # The private worklist must be reproducible without shipping it.
-            for file in (
-                "curation.py",
-                "ddi_ablation_replay.py",
-                "ddi_label_history.py",
-                "tw_gap_history.py",
-                "tw_completeness.py",
-                "tw_profile_gaps.py",
-                "tw_profile_replay.py",
-                "tw_profile_verify.py",
+        return 1
+    if any(p.stat().st_size > args.max_sdist_bytes for p in sdists) or any(
+        p.stat().st_size > args.max_wheel_bytes for p in wheels
+    ):
+        print("Oversized release artifact", file=sys.stderr)
+        return 1
+    logical = _check_evidence(sdists[1], wheels[1], codec, errors)
+    sdist, wheel = sdists[0], wheels[0]
+    with tarfile.open(sdist) as archive:
+        names = archive.getnames()
+        metadata = _read_sdist_metadata(archive, names)
+        audits = f"{ARTIFACT_STEM}-{expected_version}/docs/architecture/audits/"
+        # The private worklist must be reproducible without shipping it.
+        for file in (
+            "curation.py",
+            "ddi_ablation_replay.py",
+            "ddi_label_history.py",
+            "tw_gap_history.py",
+            "tw_completeness.py",
+            "tw_profile_gaps.py",
+            "tw_profile_replay.py",
+            "tw_profile_verify.py",
+        ):
+            path = f"{ARTIFACT_STEM}-{expected_version}/scripts/{file}"
+            expected = (PROJECT_ROOT / "scripts" / file).read_bytes()
+            if (
+                names.count(path) != 1
+                or not (script := archive.getmember(path)).isfile()
+                or script.size != len(expected)
+                or not (source := archive.extractfile(script))
+                or source.read() != expected
             ):
-                path = f"{ARTIFACT_STEM}-{expected_version}/scripts/{file}"
-                expected = (PROJECT_ROOT / "scripts" / file).read_bytes()
-                if (
-                    names.count(path) != 1
-                    or not (script := archive.getmember(path)).isfile()
-                    or script.size != len(expected)
-                    or not (source := archive.extractfile(script))
-                    or source.read() != expected
-                ):
-                    errors.append(f"Missing or changed reconciliation script: {file}")
-            ledgers = audits + LEDGER_ARCHIVE
-            if names.count(ledgers) != 1 or any(audits + n in names for n in LEDGERS):
-                errors.append("Missing or redundant formulation ledgers")
-            else:
-                member = archive.getmember(ledgers)
-                if (
-                    not member.isfile()
-                    or not (stream := archive.extractfile(member))
-                    or unpack_ledgers(stream.read())
-                    != ledger_bytes(PROJECT_ROOT / "docs/architecture/audits")
-                ):
-                    errors.append("Invalid formulation ledgers")
-            histories = [n for n in names if n.startswith(audits + "tw-gap-history-")]
-            if histories != [audits + COMPRESSED] or any(
-                audits + n in names for n in REPORTS
+                errors.append(f"Missing or changed reconciliation script: {file}")
+        ledgers = audits + LEDGER_ARCHIVE
+        if names.count(ledgers) != 1 or any(audits + n in names for n in LEDGERS):
+            errors.append("Missing or redundant formulation ledgers")
+        else:
+            member = archive.getmember(ledgers)
+            if (
+                not member.isfile()
+                or not (stream := archive.extractfile(member))
+                or unpack_ledgers(stream.read())
+                != ledger_bytes(PROJECT_ROOT / "docs/architecture/audits")
             ):
-                errors.append("Missing or redundant gap history")
+                errors.append("Invalid formulation ledgers")
+        histories = [n for n in names if n.startswith(audits + "tw-gap-history-")]
+        if histories != [audits + COMPRESSED] or any(
+            audits + n in names for n in REPORTS
+        ):
+            errors.append("Missing or redundant gap history")
+        else:
+            archived = archive.getmember(audits + COMPRESSED)
+            if not archived.isfile() or not (stream := archive.extractfile(archived)):
+                errors.append("Invalid history member")
             else:
-                archived = archive.getmember(audits + COMPRESSED)
-                if not archived.isfile() or not (
-                    stream := archive.extractfile(archived)
-                ):
-                    errors.append("Invalid history member")
-                else:
-                    verify(
-                        unpack_history(stream.read()),
-                        PROJECT_ROOT / "docs/architecture/audits",
-                    )
-            prefix = f"{ARTIFACT_STEM}-{expected_version}/src/"
-            contents = {}
-            for member in archive.getmembers():
-                if member.name.startswith(
-                    prefix + "pharmacy_mcp/data/"
-                ) and member.name.endswith(".json"):
-                    file = archive.extractfile(member) if member.isfile() else None
-                    key = member.name.removeprefix(prefix)
-                    if file is None or key in contents:
-                        errors.append(f"Invalid sdist member: {key}")
-                    else:
-                        contents[key] = file.read()
-            if names.count(prefix + bundle) != 1 or any(
-                packed_name(n) for n in contents
-            ):
-                errors.append("Missing or duplicate sdist profile archive")
-            else:
-                profile = archive.getmember(prefix + bundle)
-                stream = archive.extractfile(profile) if profile.isfile() else None
-                if stream is None:
-                    errors.append("Invalid profile archive member")
-                else:
-                    expected_bundle = stream.read()
-                    contents.update(
-                        {
-                            "pharmacy_mcp/data/" + key: body
-                            for key, body in codec["unpack"](expected_bundle).items()
-                        }
-                    )
-            errors.extend(_verify_data(contents, PROJECT_ROOT / "src"))
-        errors.extend(_forbidden_name_errors(sdist.name, names, strip_root=True))
-        errors.extend(_metadata_errors(sdist.name, metadata, expected_version))
-
-    for wheel in wheels:
-        expected_prefix = f"{ARTIFACT_STEM}-{expected_version}-"
-        if not wheel.name.startswith(expected_prefix):
-            errors.append(
-                f"unexpected wheel name: {wheel.name}; expected prefix {expected_prefix}"
-            )
-        if wheel.stat().st_size > args.max_wheel_bytes:
-            errors.append(f"wheel too large: {wheel} ({wheel.stat().st_size} bytes)")
-        with zipfile.ZipFile(wheel) as archive:
-            names = archive.namelist()
-            metadata = _read_wheel_metadata(archive, names)
-            data_names = [
-                n
-                for n in names
-                if n.startswith("pharmacy_mcp/data/") and n.endswith(".json")
-            ]
-            if len(set(data_names)) != len(data_names):
-                errors.append("Duplicate wheel data")
-            logical = {name: archive.read(name) for name in data_names}
-            if names.count(bundle) != 1 or any(packed_name(n) for n in data_names):
-                errors.append("Missing or duplicate profile archive")
-            else:
-                packed = archive.read(bundle)
-                if packed != expected_bundle:
-                    errors.append("Wheel and sdist evidence archives differ")
-                logical.update(
-                    {
-                        "pharmacy_mcp/data/" + name: body
-                        for name, body in codec["unpack"](packed).items()
-                    }
+                verify(
+                    unpack_history(stream.read()),
+                    PROJECT_ROOT / "docs/architecture/audits",
                 )
-            errors.extend(_verify_data(logical, PROJECT_ROOT / "src"))
-        errors.extend(_forbidden_name_errors(wheel.name, names, strip_root=False))
-        errors.extend(_metadata_errors(wheel.name, metadata, expected_version))
-        batch_dir = PROJECT_ROOT / "src/pharmacy_mcp/data/ddi_batches"
-        batches = [
-            p.relative_to(PROJECT_ROOT / "src").as_posix()
-            for p in batch_dir.glob("*.json")
-        ]
-        if not batches:
-            errors.append("Missing DDI evidence batches")
-        for suffix in (*REQUIRED_WHEEL_SUFFIXES, *batches):
-            if suffix not in logical and suffix not in names:
-                errors.append(f"wheel missing required package data: {suffix}")
+        _check_pair(metadata, names, version, errors)
+    errors.extend(_forbidden_name_errors(sdist.name, names, strip_root=True))
+    errors.extend(_metadata_errors(sdist.name, metadata, expected_version))
+
+    with zipfile.ZipFile(wheel) as archive:
+        names = archive.namelist()
+        metadata = _read_wheel_metadata(archive, names)
+        _check_pair(metadata, names, version, errors)
+    errors.extend(_forbidden_name_errors(wheel.name, names, strip_root=False))
+    errors.extend(_metadata_errors(wheel.name, metadata, expected_version))
+    batch_dir = PROJECT_ROOT / "src/pharmacy_mcp/data/ddi_batches"
+    batches = [
+        p.relative_to(PROJECT_ROOT / "src").as_posix() for p in batch_dir.glob("*.json")
+    ]
+    if not batches:
+        errors.append("Missing DDI evidence batches")
+    for suffix in (*REQUIRED_WHEEL_SUFFIXES, *batches):
+        if suffix not in logical and suffix not in names:
+            errors.append(f"wheel missing required package data: {suffix}")
 
     if errors:
         for error in errors:
@@ -363,9 +366,16 @@ def main() -> int:
     for artifact, limit in [
         (sdists[0], args.max_sdist_bytes),
         (wheels[0], args.max_wheel_bytes),
+        (sdists[1], args.max_sdist_bytes),
+        (wheels[1], args.max_wheel_bytes),
     ]:
         size = artifact.stat().st_size
         print(f"{artifact.name} {size}/{limit} bytes ({limit - size} available)")
+    print(
+        "Combined bytes (wheels, sdists)",
+        sum(w.stat().st_size for w in wheels),
+        sum(p.stat().st_size for p in sdists),
+    )
     return 0
 
 
@@ -379,7 +389,7 @@ def _expected_project_version() -> str:
 def _read_sdist_metadata(
     archive: tarfile.TarFile,
     names: list[str],
-) -> dict[str, str]:
+) -> dict[str, str | list[str]]:
     """Read package metadata from an sdist PKG-INFO file."""
     candidates = [name for name in names if name.endswith("/PKG-INFO")]
     if len(candidates) != 1:
@@ -388,24 +398,24 @@ def _read_sdist_metadata(
     if member is None:
         return {}
     message = Parser().parsestr(member.read().decode("utf-8"))
-    return dict(message.items())
+    return {**dict(message.items()), "evidence_pins": _dependency(message)}
 
 
 def _read_wheel_metadata(
     archive: zipfile.ZipFile,
     names: list[str],
-) -> dict[str, str]:
+) -> dict[str, str | list[str]]:
     """Read package metadata from a wheel METADATA file."""
     candidates = [name for name in names if name.endswith(".dist-info/METADATA")]
     if len(candidates) != 1:
         return {}
     message = Parser().parsestr(archive.read(candidates[0]).decode("utf-8"))
-    return dict(message.items())
+    return {**dict(message.items()), "evidence_pins": _dependency(message)}
 
 
 def _metadata_errors(
     artifact_name: str,
-    metadata: dict[str, str],
+    metadata: dict[str, str | list[str]],
     expected_version: str,
 ) -> list[str]:
     """Return package name/version metadata findings."""

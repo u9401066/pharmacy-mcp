@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[發布準備](../docs/release-alpha2.md#evidence)分離程式和證據。後續擴充 JSON 時同步更新相依版本、完整原件指紋和鎖檔。台灣快照另建，禁止以封裝變更計入涵蓋率。
+
 [v80](../docs/curation.md#itraconazole-solutions) 兩張 10.1 沒有資訊的藥證經同證 10.2 與歷史 PDF 解除機制缺證。不得跨劑型套用研究。下批追查 050204 同證完整版本及 023648、026698 的裝量依據，繼續保留 050185 雙版本。
 
 [機制資料完整性](../docs/curation.md#mechanism-integrity)先驗全部受保護檔案，再套用查詢所指定的版本。新增資料要先核實舊根。

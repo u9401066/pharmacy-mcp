@@ -39,7 +39,7 @@ while IFS= read -r -d '' path; do
             verify_tw_tasks=true ;;
         scripts/tw_antibiotic_handoff.py|*/tw_antibiotic_names.json|*/tw_graph.py) tests+=(tests/test_tw_antibiotic.py tests/test_tw_graph.py) ;;
         scripts/tw_leads.py) tests+=(tests/test_tw_leads.py) ;;
-        hatch_build.py|scripts/tw_gap_history.py|*/tw_profile_archive.py|scripts/curation.py|scripts/tw_duplicate_review.py|scripts/tw_completeness.py|docs/architecture/audits/tw-*-completeness.json|scripts/audit_release_artifacts.py|docs/architecture/audits/tw-profile-*-r4-v4.json) tests+=(tests/test_curation.py) ;;
+        .githooks/pre-commit|evidence/*|hatch_build.py|scripts/tw_gap_history.py|*/tw_profile_archive.py|scripts/curation.py|scripts/tw_duplicate_review.py|scripts/tw_completeness.py|docs/architecture/audits/tw-*-completeness.json|scripts/audit_release_artifacts.py|docs/architecture/audits/tw-profile-*-r4-v4.json) tests+=(tests/test_curation.py) ;;
         scripts/evaluation_score.py|evals/phase1/manifest.json) tests+=(tests/test_evaluation_score.py tests/test_evaluation_docs.py) ;;
         evals/*.json) tests+=(tests/test_evaluation_docs.py) ;;
         */tw_core.py|*/api/fhir.py|*/providers/builtin.py) tests+=(tests/test_tw_core.py tests/test_fhir.py) ;;
@@ -88,7 +88,7 @@ fi
 
 # Optional local package preparation after the selected staged tests.
 if [[ "${1:-}" == "--release" ]]; then
-    if ! git diff --cached --name-only --diff-filter=ACMR | grep -E '^(pyproject.toml|scripts/audit_release_artifacts.py|src/pharmacy_mcp/__init__.py)$' >/dev/null; then
+    if ! git diff --cached --name-only --diff-filter=ACMR | grep -E '^(evidence/pyproject.toml|evidence/hatch_build.py|pyproject.toml|scripts/audit_release_artifacts.py|src/pharmacy_mcp/__init__.py)$' >/dev/null; then
         echo "Stage release metadata first"
         exit 1
     fi
@@ -99,7 +99,17 @@ if [[ "${1:-}" == "--release" ]]; then
     # Only tracked, staged inputs can enter the archives.
     mkdir "$out/source"
     git checkout-index --all --prefix="$out/source/"
+    (cd "$out/source/evidence" && uv build --out-dir "$out")
     (cd "$out/source" && uv build --out-dir "$out")
     "${run[@]}" python "$out/source/scripts/audit_release_artifacts.py" "$out"
+    (cd "$out" && sha256sum ./*.whl ./*.tar.gz > SHA256SUMS)
+    uv pip install --no-index --no-deps --target "$out/installed" "$out"/*.whl
+    PYTHONPATH="$out/installed" .venv/bin/python -S -P -c '
+import runpy, sys
+from pathlib import Path
+module = Path(sys.path[0]) / "pharmacy_mcp/infrastructure/storage/tw_profile_archive.py"
+reader = runpy.run_path(str(module))
+print("Installed evidence members", len(reader["_archive"]()))
+'
     uv run --locked --extra docs mkdocs build -f "$out/source/mkdocs.yml" -d "$out/site"
 fi

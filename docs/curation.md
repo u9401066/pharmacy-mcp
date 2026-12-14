@@ -65,7 +65,7 @@ uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-g
 
 `bound_unreviewed` 只表示報告與載入版本及待辦一致。要查出原始列是否抄錯，仍需用相同來源重新建表。當來源內容變動、臨床意義不明或資料權利不清時，保留候選並停止升級。
 
-本機發布準備沿用 `git hook run pre-commit -- --release`，僅在暫存發布相關檔案且無其他未暫存改動時執行。從暫存區建立 wheel 和 sdist，逐檔比對兩者與暫存版 `src/pharmacy_mcp/data` 下的所有 JSON。漏檔、重複、多出或雜湊不同都會阻擋交付。此步驟不會上傳套件。
+本機發布準備沿用 `git hook run pre-commit -- --release`，僅在暫存發布相關檔案且無其他未暫存改動時執行。從暫存區分別建立程式及資料的 wheel 和 sdist，逐檔比對資料套件兩者與暫存版 `src/pharmacy_mcp/data` 下的所有 JSON。漏檔、重複、多出或雜湊不同都會阻擋交付。此步驟不會上傳套件。
 
 ## 第四期實際更新
 
@@ -1518,6 +1518,10 @@ v79 以 20261214o 起的 34 個機制檔為一組，依 _MECHANISMS 的明列順
 
 ### Profile archive
 
+程式與資料分開發行。程式的兩種發行檔都必須精確指定相同的 `pharmacy-mcp-evidence` 版本。發布檢查限定兩組檔案，每個 wheel 上限 500,000 bytes，每個 sdist 上限 1,000,000 bytes，另報合計。資料 wheel 只允許一個封裝檔和三個標準中繼資料檔。安裝後首次讀取先核對版本，再按檔名排序，串接每個相對路徑的 ASCII、NUL 及其內容的 SHA-256 原始 32 bytes，對整串計算 SHA-256。缺件、混裝或內容不符即停止。Git 開發環境以 SOURCES.md 標記原件目錄。
+
+新增資料時，先核實舊版原件，再同步調整 evidence/pyproject.toml、根目錄精確相依版本、讀取器 EVIDENCE_VERSION 與 EVIDENCE_SHA256，執行 `uv lock --offline`。本機 hook 從各自的 sdist 建立 wheel，核對原件並在隔離目錄離線安裝。[部署方式](release-alpha2.md#evidence)。
+
 藥證基線 tw_profiles、tw_vials、tw_vial_equivalents、tw_antibiotic_names 與其 20261214 增量、antibiotic_atc 六份 JSON 亦由 tw_profile_archive.read_batch 以原檔名讀取。發行檔同時出現散檔和索引即拒收。Git 仍逐檔維護，兩種發行檔都逐一比對 Git 的原始位元組。
 
 Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB 解碼記憶體與 8 MiB 還原上限。Hatchling 建置 sdist 和 wheel 時，將 tw_profile_ 開頭的機制、配方與重複列批次、交互作用主表、角色、比較、個案、審查、藥動學及 ddi_batches 內的增量封裝為一個 pharmacy_evidence.v5.xz。載入器以 Python 標準函式庫 lzma 在記憶體還原，沿用原始位元組計算各版本指紋。若壓縮資料截斷、重複、超出還原上限或少了所需版本，停止讀取。安裝 wheel 的 Python 須具備 lzma 模組。
@@ -1526,7 +1530,7 @@ Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB �
 
 第 75 版相同原件的 PE4 封裝由 219,548 縮至 217,428 bytes。機制增量以有序檔名及完整雜湊核驗，仍先查第 39 版再載入後續處方核對。前版 PE3 以第 70 版 92 份原件重建，證據封裝由 222,760 縮至 213,144 bytes。舊套件可由原版本讀取。新版遇舊封裝或混裝即停止，請在乾淨目錄安裝同一版本的程式和資料。
 
-從 sdist 建立 wheel 時，先解碼檢查完整性，再沿用同一個壓縮檔。同時存在獨立批次和封裝檔時停止。兩種發布包皆以 read_batch 讀取各批。直接依賴安裝路徑內獨立 DDI JSON 的程式需改用[共用介面](architecture/ddi-evidence.md#packaged-evidence)。本機暫存發布檢查分別還原兩包內的各批位元組與 Git 原件比對，並還原 sdist 的缺口歷史報告。歷史報告與執行時資料分開，台灣資料庫仍須另建。
+由資料 sdist 建立 wheel 時沿用同一個壓縮檔，發布檢查再核對兩者並解碼。同時存在獨立批次和封裝檔時停止。兩種發布包皆以 read_batch 讀取各批。直接依賴安裝路徑內獨立 DDI JSON 的程式需改用[共用介面](architecture/ddi-evidence.md#packaged-evidence)。本機暫存發布檢查分別還原兩包內的各批位元組與 Git 原件比對，並還原 sdist 的缺口歷史報告。歷史報告與執行時資料分開，台灣資料庫仍須另建。
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
