@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Preserve three more catalogs in the evidence archive and four Taiwan records in the lossless source history.
 - Verify AXAFA Table 3 and all six linked counts against the original XML with `scripts/ddi_ablation_replay.py`.
 - [Three ablation studies](docs/architecture/ddi-evidence.md#ablation) with separate clinical definitions and coagulation measurements. The apixaban and heparin question stays open.
 

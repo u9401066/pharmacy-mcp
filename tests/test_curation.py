@@ -728,6 +728,7 @@ def test_catalogs_are_exact_and_never_shadow_a_packaged_copy(tmp_path, monkeypat
         name: (f'{{"藥證":"{name}"}}\r\n').encode() for name in storage.CATALOGS
     }
     for name, body in originals.items():
+        (root / name).parent.mkdir(exist_ok=True)
         (root / name).write_bytes(body)
     payload = storage.pack(root)
     assert storage.unpack(payload) == originals
@@ -959,3 +960,16 @@ def test_evidence_framing_rejects_ambiguous_members(tmp_path):
         (tmp_path / name).write_bytes(raw + bytes([marker]))
         with pytest.raises(ValueError, match="reserved"):
             storage.pack(tmp_path)
+
+
+def test_packaged_formula_cannot_be_shadowed_by_a_nested_file(tmp_path, monkeypatch):
+    from pharmacy_mcp.infrastructure.storage import tw_profile_archive as storage
+
+    root = tmp_path / "data"
+    path = root / "formulas/trusted_pk_ddi.json"
+    path.parent.mkdir(parents=True)
+    path.write_bytes(b"{}")
+    (root / storage.ARCHIVE).write_bytes(storage.pack(root))
+    monkeypatch.setattr(storage, "files", lambda _package: tmp_path)
+    with pytest.raises(ValueError, match="Ambiguous"):
+        storage._archive.__wrapped__()

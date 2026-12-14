@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from pharmacy_mcp.domain.value_objects.formula import FormulaDefinition
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
 SUPPORTED_IMPLEMENTATION_KEYS = {
     "one_compartment_concentration",
@@ -23,29 +24,15 @@ class FormulaCatalog:
     """Load and query trusted PK/DDI formulas."""
 
     def __init__(self, data_path: Path | None = None) -> None:
-        if data_path is None:
-            data_path = (
-                Path(__file__).parent.parent.parent
-                / "data"
-                / "formulas"
-                / "trusted_pk_ddi.json"
-            )
-
         self.version = ""
         self.updated = ""
         self._formulas: dict[str, FormulaDefinition] = {}
-        self._load_data(data_path)
-
-    def _load_data(self, data_path: Path) -> None:
-        """Load trusted formula catalog data."""
-        if not data_path.exists():
-            raise FileNotFoundError(f"Formula catalog file not found: {data_path}")
-
-        with data_path.open(encoding="utf-8") as file:
-            data: dict[str, Any] = json.load(
-                file,
-                parse_constant=_reject_json_constant,
-            )
+        raw = (
+            read_batch("formulas/trusted_pk_ddi.json")
+            if data_path is None
+            else data_path.read_bytes()
+        )
+        data = json.loads(raw.decode("utf-8"), parse_constant=_reject_json_constant)
 
         self.version = str(data.get("version", ""))
         self.updated = str(data.get("updated", ""))

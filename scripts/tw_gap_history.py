@@ -163,9 +163,13 @@ LEDGERS = (
     "tw-product-names-r11-v30.json",
     "tw-replayed-labels-r11-v31.json",
     "tw-scan-pages-r11-v18.json",
+    "tw-material-names-r11-v63.json",
+    "tw-20261214-labels-r11.json",
+    "tw-20261214-recheck-r11.json",
+    "tw-20261214-page-observations.json",
 )
-LEDGER_ARCHIVE = "tw-formulation-ledgers-v1.json.xz"
-LEDGER_SHA256 = "3249a1da6cb4b89b29861ad0e41b29641d8b7eb8609be4feae792997485b902c"
+LEDGER_ARCHIVE = "tw-formulation-ledgers-v2.json.xz"
+LEDGER_SHA256 = "ab7c5dbc871362782cc0c8b3e847f7a948acffa9825bcb48987babab227c6dd5"
 
 
 def check_ledgers(raw):
@@ -175,6 +179,11 @@ def check_ledgers(raw):
 
 
 def ledger_bytes(audits):
+    if any(
+        p.name != LEDGER_ARCHIVE
+        for p in audits.glob("tw-formulation-ledgers-*.json.xz")
+    ):
+        raise ValueError("Incompatible formulation ledgers")
     bundle = audits / LEDGER_ARCHIVE
     if bundle.is_file():
         if any((audits / name).exists() for name in LEDGERS):

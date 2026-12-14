@@ -12,6 +12,9 @@ MAX_BYTES = 8 * 1024 * 1024
 DDI_DIR = "ddi_batches"
 DDI_PATTERN = r"ddi_batches/[0-9]{8}-[a-z0-9]+(?:-[a-z0-9]+)*\.json"
 CATALOGS = (
+    "formulary.json",
+    "renal_adjustments.json",
+    "formulas/trusted_pk_ddi.json",
     "antibiotic_atc.json",
     "tw_antibiotic_names.json",
     "tw_antibiotic_names_20261214.json",
@@ -203,12 +206,16 @@ def _archive() -> dict[str, bytes] | None:
     if not path.is_file():
         return None
     batches = root.joinpath(DDI_DIR)
-    if any(
-        p.name in CATALOGS
-        or (p.name.startswith(("tw_profile_", "ddi_")) and p.name.endswith(".json"))
-        for p in root.iterdir()
-    ) or (
-        batches.is_dir() and any(p.name.endswith(".json") for p in batches.iterdir())
+    if (
+        any(root.joinpath(*name.split("/")).is_file() for name in CATALOGS)
+        or any(
+            p.name.startswith(("tw_profile_", "ddi_")) and p.name.endswith(".json")
+            for p in root.iterdir()
+        )
+        or (
+            batches.is_dir()
+            and any(p.name.endswith(".json") for p in batches.iterdir())
+        )
     ):
         raise ValueError("Ambiguous profile archive")
     return unpack(path.read_bytes())

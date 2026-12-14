@@ -7,6 +7,7 @@ import pytest
 
 from pharmacy_mcp.application.services.simulation import SimulationService
 from pharmacy_mcp.infrastructure.knowledge.formula_catalog import FormulaCatalog
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
 EXPECTED_FORMULA_IDS = {
     "one_compartment_concentration",
@@ -16,14 +17,6 @@ EXPECTED_FORMULA_IDS = {
     "auc_ratio_from_clearance",
     "temperature_corrected_elimination",
 }
-CATALOG_PATH = (
-    Path(__file__).parent.parent
-    / "src"
-    / "pharmacy_mcp"
-    / "data"
-    / "formulas"
-    / "trusted_pk_ddi.json"
-)
 
 
 class TestFormulaCatalog:
@@ -167,4 +160,17 @@ class TestFormulaCatalog:
 
 def _catalog_data() -> dict:
     """Load the bundled catalog as mutable test data."""
-    return json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
+    return json.loads(read_batch("formulas/trusted_pk_ddi.json"))
+
+
+def test_packaged_catalogs_preserve_explicit_overrides_and_missing_files(tmp_path):
+    from pharmacy_mcp.infrastructure.knowledge.formulary import FormularyKnowledge
+    from pharmacy_mcp.infrastructure.knowledge.renal_dosing import RenalDosingKnowledge
+
+    local = tmp_path / "custom.json"
+    local.write_text('{"items":[],"adjustments":{}}')
+    for factory in (FormularyKnowledge, RenalDosingKnowledge):
+        assert factory().count > 0
+        assert factory(local).count == 0
+        with pytest.raises(FileNotFoundError):
+            factory(tmp_path / "missing.json")

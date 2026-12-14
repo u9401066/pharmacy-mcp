@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from pharmacy_mcp.domain.value_objects.order_result import RenalAdjustment
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
 
 class RenalDosingKnowledge:
@@ -19,23 +20,13 @@ class RenalDosingKnowledge:
         Args:
             data_path: JSON 資料檔路徑，預設為 data/renal_adjustments.json
         """
-        if data_path is None:
-            data_path = (
-                Path(__file__).parent.parent.parent / "data" / "renal_adjustments.json"
-            )
-
         self._adjustments: dict[str, dict[str, Any]] = {}
-        self._load_data(data_path)
-
-    def _load_data(self, data_path: Path) -> None:
-        """載入 JSON 資料"""
-        if not data_path.exists():
-            raise FileNotFoundError(
-                f"Renal adjustments data file not found: {data_path}"
-            )
-
-        with open(data_path, encoding="utf-8") as f:
-            data = json.load(f)
+        raw = (
+            read_batch("renal_adjustments.json")
+            if data_path is None
+            else data_path.read_bytes()
+        )
+        data = json.loads(raw.decode("utf-8"))
 
         self._adjustments = data.get("adjustments", {})
 
