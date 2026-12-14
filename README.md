@@ -28,6 +28,8 @@ Linux workers can share a fixed number of query slots on one host. See [deployme
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+The [study review queue](docs/architecture/audits/ddi-20261214-queue.json) separates linked papers from unverified leads. One new case report leaves all 14 open questions unresolved.
+
 [Internal curation](docs/curation.md) ranks ingredient gaps by distinct permits and checks source drift and regressions.
 
 [Nine public calibration examples](evals/README.md) illustrate failure modes such as missing ingredients, batch recalls and mismatched endpoints. They are excluded from the planned evaluation.

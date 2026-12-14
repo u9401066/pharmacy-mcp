@@ -165,6 +165,8 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r4.db .cache/tw/pr
 
 ### 定位不完整的成分
 
+第四版藥證案例的交互作用快照取自提交 `e557e42`。重播該批舊雜湊時使用同一提交。後續研究增量會改變 ddi_snapshot。
+
 第四版[成分來源](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_profile_mechanisms_20261214b.json)新增 chlorpheniramine、codeine 及 chlorzoxazone，另依 TFDA 43 的 `2820000450` 與 `CAFFEINE ANHYDROUS` 一起匹配既有 caffeine 機制。保留無水型原名，不作重量或劑型換算。名稱不合、相同成分重複出現仍停止。美國 Tuxarin 的兩個成分共用一份仿單，核對檔分別存為 codeine.json、chlorpheniramine.json。chlorzoxazone.json 僅支持作用部位與作用，分子標的未知。
 
 [第四版重播](architecture/audits/tw-profile-cases-r4-v4.json)含 21 個正反例。衛署藥製字第032986號檢查 chlorpheniramine 與無水咖啡因，不能因美國仿單含 codeine 就推定台灣產品也含有。衛署藥製字第011929號補齊成分碼後仍有重複列，維持停止。參閱[內部維運流程](curation.md)。

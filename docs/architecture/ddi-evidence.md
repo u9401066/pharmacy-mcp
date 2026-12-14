@@ -16,6 +16,15 @@
 
 ## Agent 直接查詢
 
+2026-12-14 的[增量](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/ddi_batches/20261214-recheck.json)保留兩個新檢索式、觀測日與候選 PMID。PubMed Search MCP 查 apixaban 與 UFH 同時暴露及出血取得 5 筆，查 digoxin 與兩種巨環類抗生素的途徑及清除取得 13 筆。無截斷，檢索詞仍會限制結果。PMID 41232561 討論轉藥檢驗干擾，42261490 是序貫治療病例，均未作為出血率證據。PMID 9296239 僅查摘要，作為有腎功能不全背景的 clarithromycin 與 digoxin 個案訊號。不能由病例估計發生率或判定腎清除機轉。PMID 12362931 的靜脈總腎清除和 12848773 的口服暴露、非腎絲球腎清除分別保留。未重查的另外 11 對維持原觀測日期。
+
+[差異](audits/ddi-20261214-recheck.json)顯示 112 對中 105 對已連研究，91 → 92 篇。[待辦](audits/ddi-20261214-queue.json)依終點或訊號分類，類內依最後查詢日期升冪排序。linked_pmids 是配對層面的關聯，未必支持待查終點。excluded_or_uncertain_leads 只供查核。原始批次不變。現行批次模型要求後續再查保留同一未解類別，若要正式結案或改類，需另建可追溯的裁決紀錄及相應版本。
+
+```bash
+uv run --locked python scripts/ddi_update.py review-queue .cache/review-queue.json --through 20261214-recheck
+```
+
+
 查詢 `{"query":"apixaban","sources":["ddi-evidence"],"context":{"partner":"heparin"}}` 時，PMID 38803134 描述轉換治療時的檢測干擾。它無法提供刻意併用未分段肝素的出血率。即使有研究連結，仍回傳 `partial`。低分子量肝素 enoxaparin 的證據不能補這個缺口。
 
 `open_questions` 列出配對最近一次再查紀錄中的 scope、reason、next_step、批次與觀測日。endpoint 指缺指定終點，signal 指待解研究差異。兩者分開計數。指定配對時每頁保留停止原因，其他查詢只彙整當頁 claims，去除重複配對。清單空白只表示未列待查事項。研究歧異仍以 uncertainty 及各主張的 signals 判讀。台灣藥證查詢保留 `ddi[].result.open_questions`。

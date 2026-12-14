@@ -48,6 +48,8 @@ B 的分母按藥證、成分、藥物配對、終點及文獻分列。連結、
 
 ## 每輪維護與交接
 
+研究再查使用 [14 組待辦](docs/architecture/audits/ddi-20261214-queue.json)。本期重查 3 組，仍有 8 個終點及 6 組差異，下一批優先看尚未重查者。
+
 [第四版固定群組](docs/architecture/audits/tw-profile-gaps-r4-v4.json)新增 64 張完整對照。下批優先核對 dl-methylephedrine HCl、phenylephrine HCl 和 chlormezanone，不從同類藥補值。
 
 1. 讀取 AGENTS.md、此頁與 Memory Bank。從未解清單挑選可能誤認產品、漏掉配對或過度推論的案例，寫下要避免的錯誤和判定依據。

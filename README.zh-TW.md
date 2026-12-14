@@ -20,6 +20,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
+[研究待辦](docs/architecture/audits/ddi-20261214-queue.json)將已連結的 PMID 與排除或待查線索分開。112 組配對共 92 篇研究，仍有 8 個終點與 6 組差異待查。
+
 [第三期內部維運](docs/curation.md)可依完整藥證排定收錄順序，並攔下來源變更與映射退步。
 
 [九題公開校準案例](evals/README.md)涵蓋複方漏項、批號回收與研究終點等問題，供開發者核對評分規則。

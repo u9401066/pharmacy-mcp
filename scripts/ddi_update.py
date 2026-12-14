@@ -89,6 +89,10 @@ def diff(before: dict, after: dict) -> dict:
     if not left.keys() <= right.keys():
         raise ValueError("Missing baseline pairs")
     for pair, r in left.items():
+        previous = r.get("latest_search", {}).get("follow_up")
+        current = right[pair].get("latest_search", {}).get("follow_up")
+        if previous and (not current or previous["scope"] != current["scope"]):
+            raise ValueError("Open question lost or reclassified without adjudication")
         if any(
             set(r[field]) - set(right[pair][field])
             for field in ("signals", "pmids", "relations")
@@ -112,6 +116,36 @@ def diff(before: dict, after: dict) -> dict:
             if r.get("latest_search", {}).get("follow_up")
         ],
         "signals": [k for k, r in right.items() if r["signals"]],
+    }
+
+
+def review_queue(through: str | None = None) -> dict:
+    """Oldest search first within each scope. Hits are never scored as findings."""
+    state = audit(through)
+    pending = []
+    for item in state["records"]:
+        last = item.get("latest_search", {})
+        if not (follow := last.get("follow_up")):
+            continue
+        pending.append(
+            {
+                "pair": item["pair"],
+                **follow,
+                "observed": last["observed"],
+                "batch": last["batch"],
+                "search_ids": last["searches"],
+                "linked_pmids": item["pmids"],
+                "excluded_or_uncertain_leads": last["lead_pmids"],
+                "relations": item["relations"],
+                "signals": item["signals"],
+            }
+        )
+    pending.sort(key=lambda row: (row["scope"], row["observed"], row["pair"]))
+    return {
+        "snapshot": state["snapshot"],
+        "pairs": state["pairs"],
+        "counts": Counter(row["scope"] for row in pending),
+        "pending": pending,
     }
 
 
@@ -303,6 +337,9 @@ def pack(cache: Path, review: Path, output: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    queue = sub.add_parser("review-queue")
+    queue.add_argument("output", type=Path)
+    queue.add_argument("--through")
     report = sub.add_parser("audit")
     report.add_argument("output", type=Path)
     report.add_argument("--through")
@@ -325,7 +362,9 @@ def main() -> None:
     b.add_argument("review", type=Path)
     b.add_argument("output", type=Path)
     args = parser.parse_args()
-    if args.command == "audit":
+    if args.command == "review-queue":
+        write(args.output, review_queue(args.through))
+    elif args.command == "audit":
         write(args.output, audit(args.through))
     elif args.command == "diff":
         write(

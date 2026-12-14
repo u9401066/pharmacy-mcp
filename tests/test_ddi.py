@@ -303,9 +303,13 @@ def test_incremental_recheck_does_not_erase_original_uncertainties():
 
 @pytest.mark.asyncio
 async def test_follow_up_scope_is_explicit_in_either_direction():
+    batch = EvidenceBatch.model_validate_json(
+        (DATA / "ddi_batches/20261214-recheck.json").read_bytes()
+    )
+    rechecked = {tuple(sorted(d.pair)) for d in batch.decisions}
     snapshot = json.loads(
         (
-            SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261213-update.json"
+            SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-recheck.json"
         ).read_text()
     )
     assert sum(d["scope"] == "endpoint" for d in snapshot["open"]) == 8
@@ -316,7 +320,9 @@ async def test_follow_up_scope_is_explicit_in_either_direction():
             assert len(page["open_questions"]) == 1
             question = page["open_questions"][0]
             assert {k: question[k] for k in item} == item
-            assert question["batch"] == "20261213-update"
+            assert question["batch"] == (
+                batch.batch_id if (first, second) in rechecked else "20261213-update"
+            )
             if page["truncated"]:
                 assert lookup(left, partner=right, limit=1, cursor=page["next_cursor"])[
                     "open_questions"
@@ -330,3 +336,48 @@ async def test_follow_up_scope_is_explicit_in_either_direction():
     assert data["open_questions"][0]["scope"] == "endpoint"
     assert "38803134" in data["research"]
     assert not lookup("apixaban", partner="enoxaparin")["open_questions"]
+
+
+def test_recheck_preserves_study_scope_and_separates_leads():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.ddi_batch import apply_batch
+
+    cli = runpy.run_path(str(SCRIPT))
+    before = cli["audit"]("20261213-update")
+    after = cli["audit"]("20261214-recheck")
+    delta = cli["diff"](before, after)
+    saved = json.loads(
+        (
+            SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-recheck.json"
+        ).read_text()
+    )
+    assert json.loads(json.dumps(delta)) == saved
+    assert delta["added_pmids"] == ["9296239"]
+    q = cli["review_queue"]("20261214-recheck")
+    assert q["counts"] == {"endpoint": 8, "signal": 6}
+    item = next(x for x in q["pending"] if x["pair"] == ("apixaban", "heparin"))
+    assert (
+        "42261490" in item["excluded_or_uncertain_leads"]
+        and "42261490" not in item["linked_pmids"]
+    )
+    result = lookup("clarithromycin", partner="digoxin")
+    assert result["uncertainty"] == "unresolved"
+    assert {
+        s["relation"]
+        for c in result["claims"]
+        for s in c["studies"]
+        if s["pmid"] == "9296239"
+    } == {"case_signal"}
+    # A follow-up can neither silently disappear nor be replaced by another scope.
+    next(x for x in after["records"] if x["pair"] == item["pair"])["latest_search"].pop(
+        "follow_up"
+    )
+    with pytest.raises(ValueError, match="Open question"):
+        cli["diff"](before, after)
+    batch = EvidenceBatch.model_validate_json(
+        (DATA / "ddi_batches/20261214-recheck.json").read_bytes()
+    )
+    batch.decisions[0].follow_up = None
+    with pytest.raises(ValueError, match="Open question"):
+        apply_batch(deepcopy(load_graph("20261213-update").reports), batch)

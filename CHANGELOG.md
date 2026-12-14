@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- The [study review queue](docs/architecture/audits/ddi-20261214-queue.json) separates linked papers from unverified leads. One new case report leaves all 14 open questions unresolved.
 - Added three mechanisms and one form-specific caffeine mapping in tw-profile/4. Preserved duplicate ingredients and 745 unresolved permits.
 - [Internal curation](docs/curation.md) ranks ingredient gaps by distinct permits and checks source drift and regressions.
 - Added answer-free review packets and per-task adjudication checks. Use `evaluation_score.py aggregate` with a review file.

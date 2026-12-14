@@ -232,6 +232,12 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
         trace = status.setdefault(pair, {"history": [], "findings": [], "signals": []})
         if d.follow_up and d.follow_up.scope == "signal" and not trace["signals"]:
             raise ValueError("No prior signal to follow up")
+        if (
+            trace["history"]
+            and (prior := trace["history"][-1].get("follow_up"))
+            and (not d.follow_up or prior["scope"] != d.follow_up.scope)
+        ):
+            raise ValueError("Open question lost or reclassified without adjudication")
         trace["history"].append(
             {
                 "batch": batch.batch_id,
