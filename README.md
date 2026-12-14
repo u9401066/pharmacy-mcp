@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Interaction evidence](docs/architecture/ddi-evidence.md) adds trials E3810-A001-102 and CVT 3011. A digoxin dose discrepancy between the trial and the Aciphex label triggers `do_not_infer_dose` in both pair and Taiwan permit queries.
+
 [Profile v30](docs/curation.md) verifies five product-specific name mappings for 1,158/1,402 permits (82.60%). Permit 039056 keeps 0.84 and 0.83 mg per tablet separate and stops before mechanism or interaction lookup.
 
 [Profile v29](docs/curation.md) adds seven combinations for 1,153/1,402 permits (82.24%). Compare the labeled unit amounts in 023984 and 055944. The salt in 041790 remains unresolved.
@@ -77,7 +79,7 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Ingredient profiles v12](docs/curation.md) map 997 of 1,402 permits, up from 982. Manufacturer component roles retain unknown molecular targets. 405 permits remain unresolved.
 
-[FDA reviews](docs/architecture/ddi-evidence.md) add four human PK trials for three pairs. The digoxin and conivaptan query separates single-dose and steady-state results. Eight endpoint questions and six discrepancies remain open.
+[FDA reviews](docs/architecture/ddi-evidence.md) cover six human PK trials for four pairs. The digoxin and conivaptan query separates single-dose and steady-state results. Eight endpoint questions and six discrepancies remain open.
 
 [Local r10](docs/curation.md) adds 84 unreviewed indication candidates after full normalized text checks. It separates 36 text discrepancies and 13 changed page hashes.
 

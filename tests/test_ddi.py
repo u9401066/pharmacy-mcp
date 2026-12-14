@@ -438,3 +438,83 @@ async def test_review_does_not_replace_the_label_or_pmids():
     raw["reviews"][1]["trials"][0]["contrasts"][0]["measurements"][0]["ci90"] = [2, 1]
     with pytest.raises(ValueError, match="interval"):
         RegulatoryEvidence.model_validate(raw)
+
+
+def test_regulatory_increment_preserves_estimands_and_conflicts():
+    from hashlib import sha256
+
+    from pharmacy_mcp.domain.models.ddi_regulatory import (
+        RegulatoryAddition,
+        RegulatoryEvidence,
+    )
+
+    g = load_graph()
+    raw = (DATA / "ddi_regulatory.json").read_bytes()
+    digest = sha256(raw).hexdigest()
+    before = RegulatoryEvidence.model_validate_json(raw).bind(
+        g.snapshot, g.reports["claims"]
+    )
+    addition = RegulatoryAddition.model_validate_json(
+        (DATA / "ddi_regulatory_20261214.json").read_bytes()
+    )
+    assert len(before) == 3 and len(g.regulatory) == 4
+    assert sum(len(r["trials"]) for r in g.regulatory.values()) == 6
+    assert ("digoxin", "rabeprazole") not in before
+    ran = lookup("digoxin", partner="ranolazine")["regulatory_reviews"][0]
+    old, new = ran["trials"]
+    assert old == before[("digoxin", "ranolazine")]["trials"][0]
+    assert new["trial_id"] == "CVT 3011"
+    first, last = new["contrasts"]
+    assert first["scale"] == last["scale"] == "percent_of_reference"
+    assert [m["estimate"] for m in last["measurements"]] == [145.5, 159.5]
+    page = lookup("digoxin", partner="rabeprazole", limit=1)
+    report = page["regulatory_reviews"][0]
+    assert page["uncertainty"] == "unresolved" and not page["research"]
+    assert report["dose_conflict"]["status"] == "unresolved"
+    assert page["open_questions"][0]["regulatory_update"]["stop"] == "do_not_infer_dose"
+    trial = report["trials"][0]
+    arm = trial["contrasts"][0]
+    assert arm["scale"] == "increase_percent" and arm["n"] == 9
+    assert trial["period_results"]["placebo_n"] == 7
+    assert trial["period_results"]["rows"][0]["placebo"]["change"] == [-1.3, 2.1]
+    assert arm["measurements"][0]["concordant_auc_claim"] == "9d7a607d5654cdf9"
+    assert arm["measurements"][1]["concordant_auc_claim"] is None
+    assert lookup("rabeprazole", partner="digoxin", limit=1)["regulatory_reviews"] == [
+        report
+    ]
+    with pytest.raises(ValueError, match="baseline"):
+        addition.extend(before, "0" * 64, g.snapshot, g.reports["claims"])
+    with pytest.raises(ValueError, match="coverage"):
+        addition.extend(g.regulatory, digest, g.snapshot, g.reports["claims"])
+    for path, key, value in [
+        (["dose_conflict"], "label_value", "0.25"),
+        (["dose_conflict", "dailymed"], "url", "https://example.org"),
+        (["period_results", "rows", 0], "unit", "ng/mL"),
+        (["evidence", "reviews", 1], "url", ran["url"]),
+        (
+            ["evidence", "reviews", 1, "trials", 0, "contrasts", 0],
+            "scale",
+            "percent_of_reference",
+        ),
+        (
+            ["evidence", "reviews", 1, "trials", 0, "contrasts", 0, "measurements", 1],
+            "concordant_auc_claim",
+            "01273c3c513259ca",
+        ),
+    ]:
+        data = addition.model_dump(mode="json")
+        node = data
+        for part in path:
+            node = node[part]
+        node[key] = value
+        with pytest.raises(ValueError):
+            RegulatoryAddition.model_validate(data).extend(
+                before, digest, g.snapshot, g.reports["claims"]
+            )
+    report_file = (
+        SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-human-pk.json"
+    )
+    ops = runpy.run_path(str(SCRIPT.with_name("ddi_regulatory_replay.py")))
+    assert json.loads(json.dumps(ops["coverage"](g))) == json.loads(
+        report_file.read_bytes()
+    )

@@ -2,17 +2,41 @@
 
 ## FDA 審查報告與未解終點
 
-2026-12-14 在 112 組固定配對中，105 組有 PMID，7 組沒有。8 組指定終點仍未全解，其中 3 組新增審查報告表格，另 6 組差異保留。[14 組重查式與候選 PMID](audits/ddi-20261214-regulatory-search.json)只供查找。其餘未解原因沿用前次判讀，搜尋命中不構成新的判讀。FDA 摘錄按人工核對的表格建檔，尚未獨立複核，未收錄個人資料或原檔。
+2026-12-14 在 112 組固定配對中，105 組有 PMID，7 組沒有。8 組指定終點仍未全解，其中 4 組有審查報告表格，另 6 組差異保留。[14 組重查式與候選 PMID](audits/ddi-20261214-regulatory-search.json)只供查找。其餘未解原因沿用前次判讀，搜尋命中不構成新的判讀。FDA 摘錄按人工核對的表格建檔，尚未獨立複核，未收錄個人資料或原檔。
 
 | 查詢與試驗 | 可核對的資料 | 停止條件 |
 |---|---|---|
 | conivaptan + digoxin，011、048 | 表 20 單次試驗用比值，表 21 穩態用對照百分比。048 的 AUC0–24 為 143%（90% CI 135–151%），與仿單增加 43% 相符 | Cmin 和未指明時點的血清濃度分列。未確認同一原試驗，不外推靜脈 conivaptan |
+| rabeprazole + digoxin，E3810-A001-102 | 第十冊表 1、2 的原始均值、標準差及變化量，結論列 AUC0–24 增加 19%、Cmax 增加 29% | 仿單與試驗維持量不同，檢體名稱亦有差異，禁止推定劑量 |
+| ranolazine + digoxin，CVT 3011 | 健康男性，第 7、14 日原尺度的兩組比值及 90% CI | 僅限血漿終點，不取最接近 150% 的比值回填血清濃度 |
 | ranolazine + digoxin，CVT 3021 | 第 14 日對第 8 日，D、E 組內分別比較，未列區間時為 null | 血漿 AUC 與峰值均無法確認仿單血清濃度的來源。不能從組內比值推斷應錯開給藥 |
 | dronedarone + simvastatin，INT 4880 | 表 144 分開母藥及酸型的暴露 | 不能推定肌病發生率 |
 
-以 `{"query":"digoxin","sources":["ddi-evidence"],"context":{"partner":"conivaptan"}}` 查詢。先讀 `open_questions[].regulatory_update` 的剩餘問題，再查 `regulatory_reviews[].trials[].contrasts` 和原表。歷史查核保留在 reason 和 trace。百分比以對照值為 100。各比較的 n 為組別人數，實際參數人數依表註。approval_date 是 NDA 核准日，非試驗日期或台灣生效日。保存結果時一起記錄 snapshot 和 regulatory_sha256。
+以 `{"query":"digoxin","sources":["ddi-evidence"],"context":{"partner":"conivaptan"}}` 查詢。先讀 `open_questions[].regulatory_update` 的剩餘問題，再查 `regulatory_reviews[].trials[].contrasts` 和原表。歷史查核保留在 reason 和 trace。`percent_of_reference` 以對照為 100，`increase_percent` 直接記錄增幅，`ratio` 以對照為 1。各比較的 n 為組別人數，實際參數人數依表註。approval_date 是 NDA 核准日，非試驗日期或台灣生效日。保存結果時一起記錄 snapshot 和 regulatory_sha256。
 
-執行 `uv run python scripts/ddi_regulatory_replay.py` 離線重播雙向查詢。另可指定私有目錄，從 openFDA `https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:Multaq&limit=5` 依序代入 Multaq、Ranexa、Vaprisol，保存為各品牌名加 `-nda`。按套件 ddi_regulatory.json 的 index_url 與 url 保留 HTML 及 PDF 原檔名。將目錄傳入腳本或設定 PHARMACY_VERIFY_REVIEW_DIR 供 DDI 暫存測例核對核准記錄、目錄及 PDF 雜湊。檔案核對無法替代人工逐表判讀。
+### 查證一個看似吻合的數值
+
+[固定八組指定終點](audits/ddi-20261214-human-pk.json)中，能讀到 FDA 人體藥動學表格的配對由 3/8 增為 4/8，試驗由 4 增為 6。仍有 8 組終點未全解、6 組原研究差異及 7 組未連結 PMID 配對。這次的劑量衝突是另行追蹤的來源差異。未將 FDA 試驗算為新 PMID。保留原始 `reason` 與檢索紀錄，請以 `regulatory_update.remaining` 讀取後續查核。
+
+```jsonl
+{"query":"digoxin","sources":["ddi-evidence"],"context":{"partner":"rabeprazole"}}
+{"query":"衛署藥輸字第009714號","sources":["tw-profile"],"context":{"interactor":"rabeprazole"}}
+{"query":"ranolazine","sources":["ddi-evidence"],"context":{"partner":"digoxin"}}
+```
+
+- [Aciphex 審查報告第十冊](https://www.accessdata.fda.gov/drugsatfda_docs/nda/99/20973_Aciphex_clinphrmr_P10.pdf)第 132–136 頁（PDF 8–12），16 名健康男性。第 135 頁表 1、2 依原表收錄為 `trials[].period_results`，每個陣列依序是平均值、標準差。藥物組 9 人、安慰劑組 7 人。兩組變化量的檢定和研究藥組自身的百分比不同。保留原表的變化量，不以已四捨五入的均值相減。
+- [Digoxin 仿單第 7.2 節](https://api.fda.gov/drug/label.json?search=id:20347bf0-6858-4d38-b1f6-8ec210d2bb1a)記錄 AUC 增幅 19%，數值可與第 136 頁結論比對。另一欄為血清濃度，未說明採樣點。不能只因 29% 相同便認定為 Cmax。第 133 頁檢測方法寫血清，第 134 頁描述圖表時寫血漿。PMID 12901036 是處方轉換研究，不以此試驗替它補值。
+- 第 132 頁試驗條件與 [Aciphex 第 3 版第 12.3 節](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1eb38279-0237-4967-be7a-c53a826c1138)的 digoxin 維持量記載相差十倍。`regulatory_reviews[].dose_conflict` 保留原始記載和定位，`open_questions[].regulatory_update.stop` 為 `do_not_infer_dose`。兩個網站呈現同一份 SPL，不能當作獨立佐證。不得用研究數字或台灣產品規格推定用量、療效或給藥安排。
+- [Ranexa 審查報告](https://www.accessdata.fda.gov/drugsatfda_docs/nda/2006/021526_s000_Ranexa_BioPharmr.pdf)第 206–210 頁（PDF 257–261）為 CVT 3011。健康男性每組 8 人。第 14 日 Cmax 為對照的 145.5%，AUC0–24 為 159.5%。取原尺度，不混入對數轉換列。CVT 3021 的心衰竭患者按各組前後比較。兩試驗不能合併推算個人暴露或血清濃度。
+
+### 重播原件與增量
+
+執行 `uv run python scripts/ddi_regulatory_replay.py` 離線重播雙向查詢。另可指定私有目錄，從 openFDA `https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:Multaq&limit=5` 依序代入 Multaq、Ranexa、Vaprisol、Aciphex，保存為各品牌名加 `-nda`。按套件 `ddi_regulatory.json` 和 `ddi_regulatory_20261214.json` 的 index_url 與 url 保留 HTML 及 PDF 原檔名。按增量的 `dose_conflict` 取得 openfda 與 dailymed 原件，存為 `Aciphex.json` 和 `Aciphex.xml`，另備上述 digoxin 仿單為 `digoxin.json`。將目錄傳入腳本或設定 PHARMACY_VERIFY_REVIEW_DIR 供 DDI 暫存測例核對核准記錄、目錄及 PDF 雜湊。檔案核對無法替代逐表判讀。結構化資料由 Agent 核對，未獨立覆核。增量綁定原監管檔 SHA-256 及 DDI 快照。新 `regulatory_sha256` 依序雜湊原檔與增量位元組，舊游標須重新查詢。
+
+```bash
+uv run --locked python scripts/ddi_regulatory_replay.py .cache/reviews --report .cache/human-pk.json
+cmp .cache/human-pk.json docs/architecture/audits/ddi-20261214-human-pk.json
+```
 
 藥品查詢層對每個配對回答三件事。哪個成分或代謝物影響哪個路徑、哪個終點在什麼條件下改變，以及資料能支持到哪裡。文獻探索交給 PubMed Search MCP。圖譜保存能檢驗特定主張的來源關係，使用者不必為每次查詢重新搜尋文獻。
 

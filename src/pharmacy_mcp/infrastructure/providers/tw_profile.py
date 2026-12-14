@@ -31,7 +31,11 @@ from pharmacy_mcp.domain.models.tw_profile import (
     Profiles,
 )
 from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descriptor
-from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+from pharmacy_mcp.infrastructure.providers.ddi import (
+    CONFLICT_WARNING,
+    conflict_sources,
+    load_graph,
+)
 from pharmacy_mcp.infrastructure.storage.tw_graph import profile_inputs
 
 
@@ -345,6 +349,10 @@ class TaiwanProfileProvider:
             labels(result["labels"])
             for review in result["regulatory_reviews"]:
                 cite("FDA · " + review["nda"], review["url"], review["document_sha256"])
+                if "dose_conflict" in review:
+                    warnings.append(CONFLICT_WARNING)
+                    for title, url, version in conflict_sources(review):
+                        cite(title, url, version)
                 warnings.append(
                     "依 regulatory_update 核對人體試驗及剩餘缺口，限於 FDA 報告所列條件與終點。"
                 )

@@ -23,6 +23,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
+[交互作用查證](docs/architecture/ddi-evidence.md)新增 E3810-A001-102 與 CVT 3011。查台灣 digoxin 藥證與 rabeprazole 時，仿單和試驗的維持量差異會觸發 `do_not_infer_dose`。
+
 [第三十版](docs/curation.md)為 5 張複方加入逐證名稱核對，達 1,158/1,402（82.60%）。039056 的每錠 0.84 與 0.83 mg 分欄回傳，停止機轉及交互作用推論。
 
 [第二十九版](docs/curation.md)新增 7 張複方，達 1,153/1,402（82.24%）。可比較 023984 與 055944 各自明列的單位含量，041790 的鹽型待核。
@@ -69,7 +71,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [第十二版成分對照](docs/curation.md)將固定群組從 982 推進至 997/1,402 張，405 張仍未解。日本原廠的成分用途以 manufacturer_component_role 區分，未確認標的時維持未知。
 
-[FDA 審查報告](docs/architecture/ddi-evidence.md)補入 3 組配對、4 個人體試驗。查詢 digoxin 與 conivaptan 可分開讀取單次與穩態比較。8 組指定終點及 6 組差異仍待追蹤。
+[FDA 審查報告](docs/architecture/ddi-evidence.md)涵蓋 4 組配對、6 個人體試驗。查詢 digoxin 與 conivaptan 可分開讀取單次與穩態比較。8 組指定終點及 6 組差異仍待追蹤。
 
 [本機 r10](docs/curation.md)逐字核對正規化後的第二章與藥證適應症，新增 84 列待覆核候選。36 份文字不同，13 份整頁指紋異動另列。
 

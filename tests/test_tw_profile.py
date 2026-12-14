@@ -898,3 +898,17 @@ def test_cough_labels_do_not_establish_a_single_target_or_other_salt():
     batch.entries["pentoxyverine"].additional_source = None
     with pytest.raises(ValueError, match="Unverified cough"):
         prior.extend(batch, digest)
+
+
+@pytest.mark.asyncio
+async def test_digoxin_source_conflict_reaches_the_permit_query(profiles):
+    answer = await profiles.query(
+        "G", sources=["tw-profile"], context={"interactor": "rabeprazole"}
+    )
+    assert answer.status == "partial"
+    result = answer.data["provider_results"]["tw-profile"]["ddi"][0]["result"]
+    assert (
+        result["open_questions"][0]["regulatory_update"]["stop"] == "do_not_infer_dose"
+    )
+    assert len([s for s in answer.sources if "Aciphex" in s.title]) == 2
+    assert any("維持量不一致" in w for w in answer.warnings)

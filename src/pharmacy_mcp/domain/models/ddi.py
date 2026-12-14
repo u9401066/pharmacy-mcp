@@ -318,6 +318,8 @@ class DDIGraph:
                         k: review[k]
                         for k in ("nda", "status", "remaining", "next_step")
                     }
+                    if conflict := review.get("dose_conflict"):
+                        question["regulatory_update"]["stop"] = conflict["stop"]
         more = start + limit < len(items)
         return deepcopy(
             {
@@ -346,7 +348,8 @@ class DDIGraph:
                 "role_source": table,
                 "open_questions": list(open_questions.values()),
                 "uncertainty": "unresolved"
-                if any(c.get("signals") for c in claims)
+                if any("dose_conflict" in r for r in reviews)
+                or any(c.get("signals") for c in claims)
                 or any(
                     r[side].get("signals")
                     for r in comparisons

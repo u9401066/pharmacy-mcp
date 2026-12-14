@@ -2,12 +2,17 @@
 
 import hashlib
 import json
+from collections.abc import Iterator
 from functools import lru_cache
 from importlib.resources import files
+from typing import Any
 
 from pharmacy_mcp.domain.models.ddi import DDIFilters, DDIGraph, StudyGroup
 from pharmacy_mcp.domain.models.ddi_batch import EvidenceBatch, apply_batch
-from pharmacy_mcp.domain.models.ddi_regulatory import RegulatoryEvidence
+from pharmacy_mcp.domain.models.ddi_regulatory import (
+    RegulatoryAddition,
+    RegulatoryEvidence,
+)
 from pharmacy_mcp.domain.models.provider import ProviderQuery, ProviderResult
 from pharmacy_mcp.domain.models.response import (
     ErrorDetail,
@@ -46,7 +51,14 @@ def load_graph(through: str | None = None) -> DDIGraph:
         reviews = RegulatoryEvidence.model_validate_json(raw).bind(
             digest.hexdigest(), merged["claims"]
         )
-        version = hashlib.sha256(raw).hexdigest()
+        addition = data.joinpath("ddi_regulatory_20261214.json").read_bytes()
+        reviews = RegulatoryAddition.model_validate_json(addition).extend(
+            reviews,
+            hashlib.sha256(raw).hexdigest(),
+            digest.hexdigest(),
+            merged["claims"],
+        )
+        version = hashlib.sha256(raw + addition).hexdigest()
     return DDIGraph(
         merged,
         json.loads(table),
@@ -55,6 +67,20 @@ def load_graph(through: str | None = None) -> DDIGraph:
         reviews,
         version,
     )
+
+
+CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一致。兩個網站呈現同一份仿單。禁止用這些研究數值推定用藥劑量或採樣時點。"
+
+
+def conflict_sources(review: dict[str, Any]) -> Iterator[tuple[str, str, str]]:
+    if conflict := review.get("dose_conflict"):
+        for name in ("openfda", "dailymed"):
+            source = conflict[name]
+            yield (
+                "Aciphex · " + conflict["label_locator"] + " · " + name,
+                source["url"],
+                source["document_sha256"],
+            )
 
 
 class DDIEvidenceProvider:
@@ -89,6 +115,15 @@ class DDIEvidenceProvider:
                     version=review["document_sha256"],
                 )
             )
+            for title, url, version in conflict_sources(review):
+                sources.append(
+                    SourceReference(
+                        provider=self.descriptor.id,
+                        title=title,
+                        uri=url,
+                        version=version,
+                    )
+                )
         for label in data["labels"].values():
             sources.append(
                 SourceReference(
@@ -119,6 +154,8 @@ class DDIEvidenceProvider:
         warnings = [
             "未經專業覆核。美國仿單有版本及地區限制。查核範圍以各筆摘要或全文定位為準，無資料不能推論安全。"
         ]
+        if any("dose_conflict" in r for r in data["regulatory_reviews"]):
+            warnings.append(CONFLICT_WARNING)
         if data["regulatory_reviews"]:
             warnings.append(
                 "原查核紀錄另有 regulatory_update。FDA 審查報告只支持各表所列的人體藥動學終點，勿合併不同試驗、濃度與暴露量。"

@@ -1,0 +1,234 @@
+{
+  "schema_version": "ddi-regulatory-addition/1",
+  "base_sha256": "585f2468967fe8b38e59347ab0374ad56e55204a7ec31108315d958f837a2603",
+  "evidence": {
+    "schema_version": "ddi-regulatory/1",
+    "snapshot": "8c02953ae97b89237b7866ece6df8c168188c5dbc5a9b125dc1924bb7ca50c37",
+    "reviews": [
+      {
+        "jurisdiction": "US",
+        "nda": "NDA021526",
+        "approval_date": "2006-01-27",
+        "effective_on": null,
+        "observed_at": "2026-12-14T03:07:10+00:00",
+        "brand": "Ranexa",
+        "index_url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2006/021526_s000_Ranexa.html",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2006/021526_s000_Ranexa_BioPharmr.pdf",
+        "document_sha256": "9f30c605b6294ac24619a510626e2e3ad1a3b0e65b98c3574f0f65afc3b68580",
+        "coadministered": "ranolazine",
+        "affected": "digoxin",
+        "status": "partial_human_pk",
+        "remaining": "兩項試驗評估血漿藥動學。健康男性與心衰竭患者、組間與組內比較不同，無法確認 digoxin 仿單所列血清濃度增加 50% 的原試驗或採樣點。",
+        "next_step": "追查 digoxin 仿單第 7.2 節血清濃度的原始引用與採樣時間。不得以最接近 150% 的數字配對。",
+        "trials": [
+          {
+            "trial_id": "CVT 3011",
+            "locator": "pp.206–210, PK table p.208 (PDF 257–261)",
+            "design": "16 名健康男性，雙盲平行組，每組 8 人。第 1–14 日口服 digoxin 0.125 mg 每日一次。第 7–14 日另給 ranolazine SR 1000 mg 每日兩次或安慰劑。第 7、14 日採血至 24 小時。",
+            "limitations": "表格區分原尺度與對數轉換後的最小平方法平均值。只取原尺度的血漿結果。審查者指出檢測靈敏度不足，不能外推患者、女性、血清採樣點或給藥建議。",
+            "contrasts": [
+              {
+                "comparison": "第 7 日，ranolazine 加 digoxin 相對安慰劑加 digoxin，原尺度組間比，對照為 100%",
+                "n": 8,
+                "scale": "percent_of_reference",
+                "measurements": [
+                  {
+                    "analyte": "digoxin",
+                    "endpoint": "Cmax",
+                    "estimate": 112.7,
+                    "ci90": [
+                      95.8,
+                      129.7
+                    ]
+                  },
+                  {
+                    "analyte": "digoxin",
+                    "endpoint": "AUC0-24h",
+                    "estimate": 138.4,
+                    "ci90": [
+                      106.3,
+                      170.4
+                    ]
+                  }
+                ]
+              },
+              {
+                "comparison": "第 14 日，ranolazine 加 digoxin 相對安慰劑加 digoxin，原尺度組間比，對照為 100%",
+                "n": 8,
+                "scale": "percent_of_reference",
+                "measurements": [
+                  {
+                    "analyte": "digoxin",
+                    "endpoint": "Cmax",
+                    "estimate": 145.5,
+                    "ci90": [
+                      129.2,
+                      161.9
+                    ]
+                  },
+                  {
+                    "analyte": "digoxin",
+                    "endpoint": "AUC0-24h",
+                    "estimate": 159.5,
+                    "ci90": [
+                      139.9,
+                      179.1
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "jurisdiction": "US",
+        "nda": "NDA020973",
+        "approval_date": "1999-08-19",
+        "effective_on": null,
+        "observed_at": "2026-12-14T06:17:56+00:00",
+        "brand": "Aciphex",
+        "index_url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/99/20973_Aciphex.html",
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/99/20973_Aciphex_clinphrmr_P10.pdf",
+        "document_sha256": "dd971a38dbc3afc591202a94de1cdd60db67263637b363d0399463ba1680e2a4",
+        "coadministered": "rabeprazole",
+        "affected": "digoxin",
+        "status": "partial_human_pk",
+        "remaining": "已查得穩態 AUC0–24 與峰值。AUC 增幅與 digoxin 仿單相符。峰值不能代入未指明採樣點的血清濃度。試驗與 Aciphex 仿單的 digoxin 維持量相差十倍，是否同一試驗尚待確認。",
+        "next_step": "追查申辦者原報告與標示修訂紀錄，核對維持量、檢體及 digoxin 仿單血清採樣點。不得推算或選用任一劑量。",
+        "trials": [
+          {
+            "trial_id": "E3810-A001-102",
+            "locator": "Part 10 pp.132–136, Tables 1–3 p.135, Conclusions p.136 (PDF 8–12)",
+            "design": "1995 年單中心隨機雙盲平行試驗，16 名健康男性。第 11–24 日加用口服 rabeprazole 20 mg 或安慰劑，比較第 10、24 日的 digoxin 藥動學。第 24 日 digoxin 早於研究藥至少兩小時。",
+            "limitations": "第 133 頁分析方法寫血清，第 134 頁圖說摘要寫血漿，保留用詞差異。兩期末端採樣長度不同，不能判定消除機轉。百分比取自結論，不用四捨五入後均值重算。非 PMID 12901036 的換藥研究。",
+            "contrasts": [
+              {
+                "comparison": "rabeprazole 組第 2 期對第 1 期的增幅，非與安慰劑的比值。另見表 2 兩組變化量檢定。",
+                "n": 9,
+                "scale": "increase_percent",
+                "measurements": [
+                  {
+                    "analyte": "digoxin",
+                    "endpoint": "AUC0-24h",
+                    "estimate": 19,
+                    "ci90": null,
+                    "concordant_auc_claim": "9d7a607d5654cdf9"
+                  },
+                  {
+                    "analyte": "digoxin",
+                    "endpoint": "Cmax",
+                    "estimate": 29,
+                    "ci90": null
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "dose_conflict": {
+    "trial_id": "E3810-A001-102",
+    "status": "unresolved",
+    "scope": "study_conditions_only",
+    "drug": "digoxin",
+    "field": "maintenance_mg_per_day",
+    "protocol_value": "0.25",
+    "protocol_locator": "Part 10 p.132, days 2–24",
+    "label_value": "2.5",
+    "label_locator": "12.3",
+    "jurisdiction": "US",
+    "set_id": "1eb38279-0237-4967-be7a-c53a826c1138",
+    "id": "cc6cb214-ac28-4c8b-9b57-7635ef896038",
+    "version": "3",
+    "effective_on": "2026-01-27",
+    "openfda": {
+      "url": "https://api.fda.gov/drug/label.json?search=id:cc6cb214-ac28-4c8b-9b57-7635ef896038",
+      "observed_at": "2026-12-14T06:19:12+00:00",
+      "document_sha256": "62c3c18b2901fb4e178a21b8c3e3af84a37a491dd30176639a6d25cbb04a4dee"
+    },
+    "dailymed": {
+      "url": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1eb38279-0237-4967-be7a-c53a826c1138.xml",
+      "observed_at": "2026-12-14T06:19:13+00:00",
+      "document_sha256": "b48920ae46fe4041af95e88a6cca40984a499a6aca5b8615d1aaf0672bc0f5d6"
+    },
+    "stop": "do_not_infer_dose"
+  },
+  "period_results": {
+    "trial_id": "E3810-A001-102",
+    "locator": "Part 10 p.135, Tables 1–2",
+    "statistic": "mean_sd",
+    "rabeprazole_n": 9,
+    "placebo_n": 7,
+    "rows": [
+      {
+        "endpoint": "AUC0-24h",
+        "unit": "ng*h/mL",
+        "rabeprazole": {
+          "period1": [
+            15.6,
+            4.8
+          ],
+          "period2": [
+            18.6,
+            4.5
+          ],
+          "change": [
+            3,
+            3.5
+          ]
+        },
+        "placebo": {
+          "period1": [
+            15.8,
+            4.6
+          ],
+          "period2": [
+            14.6,
+            4.3
+          ],
+          "change": [
+            -1.3,
+            2.1
+          ]
+        },
+        "p_between_changes": 0.012
+      },
+      {
+        "endpoint": "Cmax",
+        "unit": "ng/mL",
+        "rabeprazole": {
+          "period1": [
+            1.5,
+            0.3
+          ],
+          "period2": [
+            1.9,
+            0.5
+          ],
+          "change": [
+            0.4,
+            0.4
+          ]
+        },
+        "placebo": {
+          "period1": [
+            1.6,
+            0.5
+          ],
+          "period2": [
+            1.5,
+            0.4
+          ],
+          "change": [
+            -0.1,
+            0.3
+          ]
+        },
+        "p_between_changes": 0.012
+      }
+    ]
+  }
+}

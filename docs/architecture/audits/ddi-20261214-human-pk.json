@@ -1,0 +1,118 @@
+{
+  "snapshot": "8c02953ae97b89237b7866ece6df8c168188c5dbc5a9b125dc1924bb7ca50c37",
+  "base_sha256": "585f2468967fe8b38e59347ab0374ad56e55204a7ec31108315d958f837a2603",
+  "queue_sha256": "ca3ed6414a6c0a16de7db0fb62c724b5148d714b5e9dba3475584c47cc11d1ce",
+  "regulatory_sha256": "17e65c0f732cffbe4c4da754cfa1198e1575b0d27e6d717243729c963076148a",
+  "scope": "FDA review with human PK table, partial evidence only",
+  "denominator": 8,
+  "before": 3,
+  "after": 4,
+  "resolved": [],
+  "remaining": [
+    {
+      "pair": [
+        "apixaban",
+        "heparin"
+      ],
+      "prior_trials": [],
+      "current_trials": [],
+      "remaining": "再查的 5 筆命中中，PMID 41232561 討論轉藥檢驗干擾，42261490 為先使用 UFH 再使用 apixaban 的病例。均不能提供兩藥刻意同時暴露的出血率。",
+      "next_step": "查核原始研究是否同時記錄兩藥實際施用時間、出血事件與分母，排除序貫治療、殘留抗 Xa 訊號和低分子量肝素。",
+      "stop": null
+    },
+    {
+      "pair": [
+        "apixaban",
+        "st. john's wort"
+      ],
+      "prior_trials": [],
+      "current_trials": [],
+      "remaining": "僅命中飲食交互作用綜述，未取得可核對製劑與暴露量的 apixaban 人體 PK。",
+      "next_step": "追溯 Hypericum 製劑、hyperforin 含量和 apixaban 專屬 PK 試驗。",
+      "stop": null
+    },
+    {
+      "pair": [
+        "boceprevir",
+        "simvastatin"
+      ],
+      "prior_trials": [],
+      "current_trials": [],
+      "remaining": "唯一命中為 statin 類別綜述，無法用其他 statin 結果推定 simvastatin 暴露。",
+      "next_step": "比對 Victrelis 藥審報告，區分機制禁忌與實測。",
+      "stop": null
+    },
+    {
+      "pair": [
+        "conivaptan",
+        "digoxin"
+      ],
+      "prior_trials": [
+        "011",
+        "048"
+      ],
+      "current_trials": [
+        "011",
+        "048"
+      ],
+      "remaining": "048 的 AUC0–24 與仿單 AUC 增幅 43% 相符。Cmin 133% 的數字雖相近，仿單未指明血清濃度的採樣點。兩試驗設計不同，不能外推至靜脈 conivaptan。",
+      "next_step": "追查 048 完整試驗報告的檢體、digoxin 途徑與仿單 7.2 的濃度定義。",
+      "stop": null
+    },
+    {
+      "pair": [
+        "digoxin",
+        "rabeprazole"
+      ],
+      "prior_trials": [],
+      "current_trials": [
+        "E3810-A001-102"
+      ],
+      "remaining": "已查得穩態 AUC0–24 與峰值。AUC 增幅與 digoxin 仿單相符。峰值不能代入未指明採樣點的血清濃度。試驗與 Aciphex 仿單的 digoxin 維持量相差十倍，是否同一試驗尚待確認。",
+      "next_step": "追查申辦者原報告與標示修訂紀錄，核對維持量、檢體及 digoxin 仿單血清採樣點。不得推算或選用任一劑量。",
+      "stop": "do_not_infer_dose"
+    },
+    {
+      "pair": [
+        "digoxin",
+        "ranolazine"
+      ],
+      "prior_trials": [
+        "CVT 3021"
+      ],
+      "current_trials": [
+        "CVT 3021",
+        "CVT 3011"
+      ],
+      "remaining": "兩項試驗評估血漿藥動學。健康男性與心衰竭患者、組間與組內比較不同，無法確認 digoxin 仿單所列血清濃度增加 50% 的原試驗或採樣點。",
+      "next_step": "追查 digoxin 仿單第 7.2 節血清濃度的原始引用與採樣時間。不得以最接近 150% 的數字配對。",
+      "stop": null
+    },
+    {
+      "pair": [
+        "dronedarone",
+        "simvastatin"
+      ],
+      "prior_trials": [
+        "INT 4880"
+      ],
+      "current_trials": [
+        "INT 4880"
+      ],
+      "remaining": "已取得人體暴露資料。暴露比不能量化肌病或橫紋肌溶解風險。",
+      "next_step": "查明併用個別 statin 的肌病與橫紋肌溶解病例數、分母及比較組。",
+      "stop": null
+    },
+    {
+      "pair": [
+        "simvastatin",
+        "voriconazole"
+      ],
+      "prior_trials": [],
+      "current_trials": [],
+      "remaining": "PMID 26502771 涉及 voriconazole 濃度與肝炎，方向及終點均與 simvastatin 暴露或肌病不同。",
+      "next_step": "分開查 simvastatin acid 暴露及肌病病例，排除其他 azole。",
+      "stop": null
+    }
+  ]
+}
