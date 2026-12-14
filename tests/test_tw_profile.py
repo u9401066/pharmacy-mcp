@@ -352,7 +352,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/40"
+    assert data["schema"] == "tw-profile/41"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -1300,3 +1300,265 @@ def test_shared_per_ml_strength_does_not_pool_flavors_or_infer_a_molecule():
         stopped = book.resolve({**record, **change})
         assert stopped["mapping"] != "mapped" and "shared_liquid" not in stopped
         assert not stopped["interaction_queries"] and not stopped["mechanisms"]
+
+
+def test_permit_refinements_isolate_stereochemistry_and_shell_conflicts():
+    from copy import deepcopy
+
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles()
+    prior, _ = load_profiles("20261214b-repeats")
+    cases = {
+        "衛署藥製字第047884號": (
+            {
+                "中文品名": "妥痛膠囊",
+                "劑型": "膠囊劑",
+                "英文品名": "Tolton Capsules",
+                "藥品類別": "須由醫師處方使用",
+                "許可證種類": "製\u3000劑",
+            },
+            [
+                (
+                    "1220000300",
+                    "CARISOPRODOL",
+                    "175.000000",
+                    "",
+                    "Each cpasule contains:",
+                ),
+                (
+                    "2808000100",
+                    "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "350.000000",
+                    "",
+                    "Each cpasule contains:",
+                ),
+                (
+                    "9600012700",
+                    "GELATIN",
+                    "85.510000",
+                    "",
+                    "廣得利膠囊(衛署藥製字第033670號)",
+                ),
+                (
+                    "9600012700",
+                    "GELATIN",
+                    "101.980000",
+                    "",
+                    "大豐膠囊(衛署藥製字第026824號)",
+                ),
+            ],
+        ),
+        "衛署藥製字第035949號": (
+            {
+                "中文品名": "治感冒液",
+                "劑型": "內服液劑",
+                "英文品名": "CHIN COMMON COLD SOLUTION",
+                "藥品類別": "醫師藥師藥劑生指示藥品",
+                "許可證種類": "製\u3000劑",
+            },
+            [
+                (
+                    "2808000100",
+                    "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "15.000000",
+                    "15",
+                    "EACH ML CONTAINS:",
+                ),
+                (
+                    "0400000810",
+                    "CHLORPHENIRAMINE MALEATE",
+                    "0.210000",
+                    "0.21",
+                    "EACH ML CONTAINS:",
+                ),
+                (
+                    "4800000510",
+                    "CARBETAPENTANE CITRATE (eq to Pentoxyverine Citrate)",
+                    "0.480000",
+                    "0.48",
+                    "EACH ML CONTAINS:",
+                ),
+                (
+                    "1212001810",
+                    "METHYLEPHEDRINE HCL",
+                    "0.480000",
+                    "0.48",
+                    "EACH ML CONTAINS:",
+                ),
+                (
+                    "4800002800",
+                    "POTASSIUM GUAIACOLSULFONATE",
+                    "3.000000",
+                    "3",
+                    "EACH ML CONTAINS:",
+                ),
+                (
+                    "2820009450",
+                    "CAFFEINE (ANHYDROUS)",
+                    "1.800000",
+                    "1.8",
+                    "EACH ML CONTAINS:",
+                ),
+            ],
+        ),
+        "衛署藥輸字第024045號": (
+            {
+                "中文品名": "熱龍綜合感冒膠囊",
+                "劑型": "膠囊劑",
+                "英文品名": "NEW KAZEWAN ACE A CAPSULE",
+                "藥品類別": "醫師藥師藥劑生指示藥品",
+                "許可證種類": "製\u3000劑",
+            },
+            [
+                (
+                    "2808000100",
+                    "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "100.000000",
+                    "",
+                    "EACH CAPSULE CONTAINS：",
+                ),
+                (
+                    "2808600900",
+                    "ETHENZAMIDE (ETHOXYBENZAMIDE)",
+                    "83.330000",
+                    "",
+                    "EACH CAPSULE CONTAINS：",
+                ),
+                (
+                    "0400000810",
+                    "CHLORPHENIRAMINE MALEATE",
+                    "1.250000",
+                    "",
+                    "EACH CAPSULE CONTAINS：",
+                ),
+                (
+                    "4800003310",
+                    "TIPEPIDINE CITRATE (ASTRAZAN)",
+                    "6.670000",
+                    "",
+                    "EACH CAPSULE CONTAINS：",
+                ),
+                (
+                    "1212001810",
+                    "METHYLEPHEDRINE HCL",
+                    "6.670000",
+                    "",
+                    "EACH CAPSULE CONTAINS：",
+                ),
+                (
+                    "2820000450",
+                    "CAFFEINE ANHYDROUS",
+                    "16.670000",
+                    "",
+                    "EACH CAPSULE CONTAINS：",
+                ),
+                (
+                    "8810200400",
+                    "RIBOFLAVIN (VIT B2)",
+                    "1.000000",
+                    "",
+                    "EACH CAPSULE CONTAINS：",
+                ),
+            ],
+        ),
+    }
+    for p, (product, items) in cases.items():
+        review = book.reviews.permits[p]
+        urls = list(dict.fromkeys(d.url for d in review.documents if d.permit == p))
+        edges = [
+            {"source": 37, "row": 1, "attributes": product},
+            {
+                "source": 39,
+                "row": 2,
+                "attributes": {"insert_urls": urls[:1], "box_urls": urls[1:]},
+            },
+        ]
+        for code, name, mg, detail, mark in items:
+            edges.append(
+                {
+                    "source": 43,
+                    "row": len(edges) + 1,
+                    "attributes": {
+                        "成分代碼": code,
+                        "成分名稱": name,
+                        "含量": mg,
+                        "含量單位": "MG",
+                        "含量描述": detail,
+                        "處方標示": mark,
+                    },
+                }
+            )
+        record = {
+            "permit": p,
+            "edges": edges,
+            "edges_truncated": False,
+            "facts": [],
+            "facts_truncated": False,
+            "formula_exports": book.strengths.exports[0],
+        }
+        old = prior.resolve(record)
+        result = book.resolve(record)
+        assert old["mapping"] == "incomplete"
+        assert result["product_review"]["review"] == "unreviewed"
+        if review.shells:
+            assert result["prior_product_check"] == old["product_check"]
+            shell = result["product_review"]["shells"]["衛署藥製字第033670號"]
+            assert (shell["product_row_mg"], shell["empty_shell_mg"]) == (
+                "85.51",
+                "101.98",
+            )
+            assert result["formulation_stop"] == "shell_conflict"
+        elif review.stop:
+            assert result["formulation_stop"] == "alias"
+            assert [
+                r["raw"]["成分代碼"]
+                for r in result["components"]
+                if not r["ingredient"]
+            ] == ["4800003310"]
+        else:
+            assert result["mapping"] == "mapped"
+            assert result["product_review"]["mg_by_code"]["1212001810"] == "0.48"
+            assert (
+                "dl-methylephedrine" in result["mechanisms"]
+                and len(result["interaction_queries"]) == 6
+            )
+        if review.stop:
+            assert (
+                result["mapping"] == "incomplete"
+                and not result["interaction_queries"]
+                and not result["mechanisms"]
+            )
+        for change in (
+            {"edges": edges[:3]},
+            {"edges": edges + edges[-1:]},
+            {"facts_truncated": True},
+            {"formula_exports": {}},
+            {
+                "facts": [
+                    {
+                        "kind": "indication",
+                        "origin": "label",
+                        "document_sha256": "stale",
+                        "url": urls[0],
+                    }
+                ]
+            },
+        ):
+            changed = book.resolve({**record, **change})
+            assert (
+                "product_review" not in changed and not changed["interaction_queries"]
+            )
+        for i, k, value in (
+            (0, "中文品名", "異動"),
+            (1, "box_urls", []),
+            (-1, "含量", "0.123000"),
+        ):
+            altered = deepcopy(record)
+            altered["edges"][i]["attributes"][k] = value
+            changed = book.resolve(altered)
+            assert "product_review" not in changed and not changed["mechanisms"]
+        unrelated = book.resolve({**record, "permit": "衛署藥製字第999999號"})
+        assert not unrelated["mechanisms"] and all(
+            c["ingredient"] != "dl-methylephedrine" for c in unrelated["components"]
+        )

@@ -45,6 +45,12 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     rows_digest,
 )
 from pharmacy_mcp.domain.models.tw_graph import normalize
+from pharmacy_mcp.domain.models.tw_product_review import (
+    DL_CODE,
+    DL_NAME,
+    DL_TERM,
+    ReviewBatch,
+)
 from pharmacy_mcp.domain.models.tw_profile_repeats import RepeatBatch, SharedLiquidBatch
 from pharmacy_mcp.domain.models.tw_small_products import ProductChecks
 
@@ -576,7 +582,9 @@ class Profiles(Strict):
         "tw-profile/38",
         "tw-profile/39",
         "tw-profile/40",
+        "tw-profile/41",
     ]
+    reviews: ReviewBatch | None = None
     shared_liquids: SharedLiquidBatch | None = None
     units: dict[str, OralUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
@@ -1235,6 +1243,22 @@ class Profiles(Strict):
                 normalize(formula.registered),
                 formula.ingredient,
             )
+        review = self.reviews.permits.get(record["permit"]) if self.reviews else None
+        if review and self.reviews:
+            if not review.matches(record, self.reviews.exports):
+                conflict = "review_version"
+                review = None
+            elif review.shells:
+                if not check or check.get("stop") != "role":
+                    conflict = "prior_check"
+                    review = None
+                else:
+                    conflict = review.stop
+            elif review.dl_hcl and not conflict:
+                crosswalk[DL_CODE] = (normalize(DL_TERM), DL_NAME)
+                conflict = review.stop
+            else:
+                conflict = conflict or review.stop
         for edge in edges:
             if edge["source"] != 43:
                 continue
@@ -1285,7 +1309,11 @@ class Profiles(Strict):
             conflict
             or (len(components) != len(known) and not variant)
             or (formula and len(known) != len(formula.mg_by_code))
-            or (len(known) > 4 and not formula)
+            or (
+                len(known) > 4
+                and not formula
+                and not (review and review.dl_hcl and not review.stop)
+            )
         ):
             reason = "ambiguous"
         else:
@@ -1325,6 +1353,10 @@ class Profiles(Strict):
             "us_references": {},
             "interaction_queries": [],
         }
+        if review:
+            result["product_review"] = review.model_dump(
+                mode="json", exclude_unset=True
+            )
         if block := self.unit_stops.get(record["permit"]):
             result["mapping"] = "unknown"
             if (
@@ -1351,7 +1383,7 @@ class Profiles(Strict):
         if check:
             result[
                 "prior_product_check"
-                if isinstance(formula, AluminumFormula)
+                if isinstance(formula, AluminumFormula) or (review and review.shells)
                 else "product_check"
             ] = {
                 "review": "unreviewed",

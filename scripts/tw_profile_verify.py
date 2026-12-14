@@ -292,6 +292,43 @@ def verify_oral_units(folder, book):
     print("Oral units", len(book.units), "stops", len(book.unit_stops))
 
 
+def verify_reviews(folder, batch):
+    from tw_formulation_html import visible
+    from tw_small_products import extract
+
+    for permit, item in batch.permits.items():
+        for doc in item.documents:
+            html = doc.section_sha256 is not None
+            raw = (
+                folder
+                / ("product-" + doc.document_sha256 + (".html" if html else ".pdf"))
+            ).read_bytes()
+            if sha256(raw).hexdigest() != doc.document_sha256 or (
+                not html and not raw.startswith(b"%PDF-")
+            ):
+                raise ValueError("Changed product source")
+            if not html:
+                continue
+            active = extract(doc.permit, raw)
+            if sha256(active.encode()).hexdigest() != doc.section_sha256:
+                raise ValueError("Changed section 1.1")
+            if item.dl_hcl:
+                amount = item.mg_by_code["1212001810"]
+                if not re.search(
+                    r"dl-MethylephedrineHydrochloride-*" + re.escape(amount) + "mg",
+                    active,
+                ):
+                    raise ValueError("Missing explicit dl strength")
+            if doc.shell_sha256:
+                text = visible(raw.decode())
+                shell = text.split("1.2賦形劑")[1].split("1.3劑型")[0]
+                if sha256(shell.encode()).hexdigest() != doc.shell_sha256 or any(
+                    k not in shell for k in item.shells
+                ):
+                    raise ValueError("Changed section 1.2")
+        print(permit, len(item.documents), "observations", item.stop or "scoped dl")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
@@ -303,6 +340,8 @@ def main():
         verify_repeats(args.folder, book.repeats)
     if book.shared_liquids:
         verify_shared_liquids(args.folder, book.shared_liquids)
+    if book.reviews:
+        verify_reviews(args.folder, book.reviews)
     if book.strengths:
         from tw_formulation_html import visible
 

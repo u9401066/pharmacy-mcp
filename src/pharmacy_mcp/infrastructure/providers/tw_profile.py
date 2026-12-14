@@ -30,6 +30,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     PreparationBatch,
     ProductNameBatch,
 )
+from pharmacy_mcp.domain.models.tw_product_review import ReviewBatch
 from pharmacy_mcp.domain.models.tw_profile import (
     MechanismBatch,
     ProfileFilters,
@@ -94,6 +95,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214-repeats",
         "20261214o",
         "20261214b-repeats",
+        "20261214v-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -124,6 +126,21 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 raise ValueError("Changed shared liquid evidence or baseline")
             book = book.model_copy(
                 update={"shared_liquids": liquids, "version": liquids.version}
+            )
+        elif key == "20261214v-formulas":
+            raw = read_batch("tw_profile_formulations_20261214v.json")
+            reviews = ReviewBatch.model_validate_json(raw)
+            if (
+                book.version != "tw-profile/40"
+                or not book.strengths
+                or reviews.exports != book.strengths.exports
+                or reviews.base_sha256 != digest.hexdigest()
+                or hashlib.sha256(raw).hexdigest()
+                != "70d8ad358920c5d04d2add951aa8e0f52b5666dbc90a8b4a495ae3d7e1f14f9c"
+            ):
+                raise ValueError("Changed product reviews or baseline")
+            book = book.model_copy(
+                update={"reviews": reviews, "version": reviews.version}
             )
         elif date != key:
             raw = read_batch(f"tw_profile_formulations_{date}.json")
@@ -273,6 +290,20 @@ class TaiwanProfileProvider:
                     discrepancy["document_sha256"],
                 )
                 warnings.append(p["permit"] + " 鹽型衝突。" + discrepancy["next_step"])
+            if review := p.get("product_review"):
+                for panel in review["documents"]:
+                    cite(
+                        panel["permit"] + " · " + panel["locator"],
+                        panel["url"],
+                        panel["document_sha256"],
+                    )
+                warnings.append(
+                    p["permit"]
+                    + " "
+                    + review["finding"]
+                    + review.get("next_step", "")
+                    + "包裝由 Agent 逐欄轉錄，未獨立覆核。"
+                )
             if check := p.get("product_check"):
                 for key in ("latest", "indexed"):
                     if key in check:

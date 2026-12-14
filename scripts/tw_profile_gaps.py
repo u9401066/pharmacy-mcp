@@ -55,6 +55,7 @@ def reconcile(db, source_file, book, cohort_codes):
         if (
             permit in book.unit_stops
             or permit in book.units
+            or (book.reviews and permit in book.reviews.permits)
             or (book.strengths and permit in book.strengths.permits)
             or permit in book.salt_conflicts
             or any(permit in getattr(b, "stops", {}) for b in book.combinations)

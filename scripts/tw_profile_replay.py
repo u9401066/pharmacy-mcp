@@ -172,7 +172,12 @@ async def replay():
         ]
     )
     prior = book.product_checks.permits if book.product_checks else {}
-    checked = {p: e for p, e in prior.items() if p not in formulas}
+    reviews = book.reviews.permits if book.reviews else {}
+    additional.extend(
+        (p, "incomplete" if e.stop else "mapped", None, None)
+        for p, e in reviews.items()
+    )
+    checked = {p: e for p, e in prior.items() if p not in formulas and p not in reviews}
     additional.extend(
         (
             p,
@@ -320,6 +325,35 @@ async def replay():
                 raise ValueError(f"Missing salt conflict for {permit}")
         entry = formulas.get(permit) or stops.get(permit)
         multi = {}
+        if permit in reviews:
+            review = reviews[permit]
+            refs = {(s.uri, s.version) for s in response.sources}
+            if (
+                product.get("product_review")
+                != review.model_dump(mode="json", exclude_unset=True)
+                or product.get("formulation_stop") != review.stop
+                or any(
+                    (doc.url, doc.document_sha256) not in refs
+                    for doc in review.documents
+                )
+                or not any(review.finding in w for w in response.warnings)
+                or bool(review.stop)
+                and (product["mechanisms"] or product["interaction_queries"])
+                or not review.stop
+                and (
+                    len(product["interaction_queries"]) != 6
+                    or "dl-methylephedrine" not in product["mechanisms"]
+                )
+                or review.shells
+                and product["prior_product_check"]["stop"] != "role"
+                or review.dl_hcl
+                != any(
+                    c["ingredient"] == "dl-methylephedrine"
+                    for c in product["components"]
+                )
+            ):
+                raise ValueError("Changed product-specific evidence")
+            multi["product_review"] = product["product_review"]
         if permit in shared:
             common = shared[permit]
             refs = {(s.uri, s.version) for s in response.sources}

@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第四十版](architecture/audits/tw-profile-gaps-r4-v40.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第四十一版](architecture/audits/tw-profile-gaps-r4-v41.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v40.json .cache/v40-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v39.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v41.json .cache/v41-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v40.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -715,6 +715,28 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases40.json
 ```
 
+### Product reviews
+
+用 `{"query":"衛署藥製字第035949號","sources":["tw-profile"]}` 查治感冒液，讀取 `product_review`。固定群組共有四證使用 1212001810（METHYLEPHEDRINE HCL）。保留原碼與拼法，僅在本證仿單及包裝明列 dl 時指定該成分。包裝圖由 Agent 逐欄核對，尚未獨立覆核。相同指紋不算獨立證據，觀測順序不代表生效順序。
+
+| 藥證 | 核對結果 | 尚待釐清 |
+|---|---|---|
+| [製 035949](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第035949號) | 仿單第 1.1 節與四個包裝連結均為每毫升 dl 鹽酸鹽 0.48 mg，兩份包裝同檔。六項含量與登記一致 | 不擴及同碼其他產品，不推論替代性 |
+| [輸 024045](https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024045號) | 每粒 dl 鹽酸鹽 6.67 mg，另列 Tipepidine Citrate 6.67 mg | 查登記括註 ASTRAZAN 與原料規格，不借用 hibenzate 機轉 |
+| 製 026595 | 仿單僅見注意事項及包裝，標籤未列立體化學 | 找同證成分正面與原料規格 |
+| 製 037926 | 兩份仿單與標示成分的包裝未指明立體化學 | 查該證核准規格 |
+
+另查[妥痛膠囊 047884](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047884號)。第 1.1 節每粒 acetaminophen 350 mg、carisoprodol 175 mg。第 1.2 節將明膠列為膠囊殼賦形劑。保留原 `prior_product_check`。比對三張空膠囊藥證的 TFDA 37、39、43 與文件後，`shells` 分列 026824 兩端均 101.98 mg，033670 成品列 85.51 mg、空膠囊登記與兩份標示均 101.98 mg，060449 有 105.193 mg 的空膠囊標籤但無成品對應列。三證均無法據以推定目前供應商。待取得規格及核准異動紀錄，停止映射與交互作用推論。
+
+隨包 `tw_profile_formulations_20261214v.json` 保存來源連結、觀測時間、指紋及定位。依 documents 取得相同指紋原件，以 product- 加 SHA-256 命名，HTML、PDF 分別用 .html、.pdf 副檔名，放入 PHARMACY_VERIFY_LABEL_DIR。暫存驗收核對原件、章節、dl 標示及空膠囊藥證號。批次完整度另驗三張空膠囊原始列，換檔需重讀。
+
+[第四十一版](architecture/audits/tw-profile-gaps-r4-v41.json)由 1,182 增為 1,183/1,402（84.31% → 84.38%），零退步。餘 107 張不完整、112 張含混。已映射但無法指定單一標的由 883 增至 884。原始研究缺口、未解差異、未連結配對仍為 8、6、7 組。TFDA r11、健保 r2 不變。[重播 451 項](architecture/audits/tw-profile-cases-r11-v41.json)新增四證，原有 447 項僅妥痛膠囊變更。另 8 項分時比較及 34 張其他藥證均不變。
+
+```bash
+uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/gaps41.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v40.json --compact
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases41.json
+```
+
 ### 固定分母驗收
 
 原始碼發行包將 第 3 版擴充群組與第 4 至 38 版的 12,696 個缺口列位置指向 2,408 筆不同內容。完整報告與[共用列及版本索引](architecture/audits/tw-gap-history-r4-v3-38.json)均保留在 Git。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 36 份，按原始順序、SHA-256 與暫存原件逐一核對。舊版 v17–31、v17–35 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
@@ -735,12 +757,12 @@ Git 與 sdist 保存獨立 JSON。Hatchling 從這些檔案建置 wheel，將 tw
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第三十九版、第四十版。第二步固定第四十版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v40.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第四十版、第四十一版。第二步固定第四十一版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v41.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v40.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v41.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

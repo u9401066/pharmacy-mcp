@@ -23,9 +23,14 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     ProductNameFormula,
 )
 from pharmacy_mcp.domain.models.tw_graph import normalize
+from pharmacy_mcp.domain.models.tw_product_review import DL_CODE, DL_NAME, signature
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 from pharmacy_mcp.infrastructure.storage.tw_facts import coverage_rows
-from pharmacy_mcp.infrastructure.storage.tw_graph import connect, metadata
+from pharmacy_mcp.infrastructure.storage.tw_graph import (
+    connect,
+    metadata,
+    profile_inputs,
+)
 
 
 def fields(db):
@@ -108,6 +113,21 @@ def run(args):
     pending, queue_hash = read(args.queue)
     binding = bind_current(fixed, pending)
     book, _ = load_profiles()
+    if book.reviews:
+        for file in (args.before, args.after):
+            for permit, review in book.reviews.permits.items():
+                shells = review.shells or {}
+                _, (product, *suppliers) = profile_inputs(file, [permit, *shells])
+                if not review.matches(product, book.reviews.exports):
+                    raise ValueError(f"Changed product review inputs: {permit}")
+                for supplier in suppliers:
+                    entry = shells[supplier["permit"]]
+                    i = book.reviews.exports.index(supplier["formula_exports"])
+                    if (
+                        supplier["edges_truncated"]
+                        or signature(supplier) != entry.record_sha256[i]
+                    ):
+                        raise ValueError("Changed empty shell record")
     with closing(connect(args.before)) as old, closing(connect(args.after)) as db:
         base = metadata(old)
         info = metadata(db)
@@ -242,6 +262,16 @@ def run(args):
                 "Changed mapping on source refresh, establish new baseline"
             )
         unresolved = validate(replay)
+        # A product label can refine a nonspecific code for this permit only.
+        scoped = (
+            {
+                p
+                for p, item in book.reviews.permits.items()
+                if item.dl_hcl and not item.stop
+            }
+            if book.reviews
+            else set()
+        )
         unknown_targets = sorted(
             p
             for p in cohort - unresolved
@@ -249,7 +279,10 @@ def run(args):
                 c == EXTRACT_CODE
                 or c in ALUMINUM_CODES
                 or c in declarations
-                or book.ingredients[crosswalk[c][1]].target is None
+                or book.ingredients[
+                    DL_NAME if p in scoped and c == DL_CODE else crosswalk[c][1]
+                ].target
+                is None
                 for c in row_by_permit[p]
             )
         )
