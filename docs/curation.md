@@ -42,7 +42,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第四十六版](architecture/audits/tw-profile-gaps-r4-v46.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第四十七版](architecture/audits/tw-profile-gaps-r4-v47.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -58,10 +58,10 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v46.json .cache/v46-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v45.json --bind-current docs/architecture/audits/ddi-20261214-inr-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v47.json .cache/v47-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v46.json --bind-current docs/architecture/audits/ddi-20261214-inr-queue.json
 ```
 
-輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/46`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
+輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/47`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
 
 `bound_unreviewed` 只表示報告與載入版本及待辦一致。要查出原始列是否抄錯，仍需用相同來源重新建表。當來源內容變動、臨床意義不明或資料權利不清時，保留候選並停止升級。
 
@@ -853,18 +853,32 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases46.json
 ```
 
+### Voriconazole
+
+`{"query":"衛署藥輸字第023646號","sources":["tw-profile"],"context":{"interactor":"simvastatin"}}` 從[黴飛膜衣錠](https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023646號)反查[同一篇交互作用文獻](architecture/ddi-evidence.md#doi)。七張膜衣錠回傳 `oral_unit`，兩張注射劑回傳 `vial_unit`，均保留個別許可證的仿單指紋。讀取第 1.1 節時依品名、劑型、證號和處方表選定規格。第 10.1 節描述抑制真菌 P450 媒介的 14α 去甲基化作用，保留過程層級，單一分子標的留空。人體 CYP3A4 交互作用假說另列，不能把口服併用報告套用至注射劑。
+
+| 藥證末六碼 | 以各自原件支持的範圍 |
+|---|---|
+| 023647、059743、027758 | 每錠 50 mg |
+| 023646、059232、026337、027755 | 每錠 200 mg |
+| 060356、027416 | 每瓶 200 mg，不換算配製後濃度 |
+| [023648](https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023648號)、[026698](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026698號) | `unit_stop` 保留登記每瓶 211.3 mg 和仿單 1.1 每瓶 200 mg。查核准處方及裝量基準，不能由差值判定原因 |
+| 050185 | 兩份 PDF 首頁均列同證號與 200 毫克，未核實生效版本，暫停自動連結 |
+
+[驗收](architecture/audits/tw-20261214-completeness-r11-v47.json)以 TFDA 43 代碼 0812204300 在 r11 列出的 12 張為分母。v46 → v47 從 0 增至 9 張。另列群組的未解項亦阻止整體通過。[原群組](architecture/audits/tw-profile-gaps-r4-v47.json)維持 1,200/1,402。[實際查詢](architecture/audits/tw-profile-cases-r11-v47.json)包含原 460 例、八組日夜比較及另列 46 張。依 tw_profile_mechanisms_20261214p.json 取得原件，HTML 以完整藥證加 .html 命名。050185 依 documents 順序在完整藥證後加 -0.pdf 及 -1.pdf。以 PHARMACY_VERIFY_LABEL_DIR 指向包含既有原件的目錄，由暫存 pre-commit 核對。生效日期未確認，全批未獨立覆核。
+
 ### 固定分母驗收
 
 sdist 只將歷史索引以 XZ 無損壓縮。讀取時限制解壓大小，核對原始 JSON 的 SHA-256，拒收截斷、附加內容與雙份索引。Git 的凍結報告及原索引均維持原樣。
 
-原始碼發行包將第 3 版擴充群組與第 4 至 45 版的 14,187 個缺口列位置指向 2,422 筆不同內容。完整報告與[共用列及版本索引](architecture/audits/tw-gap-history-r4-v3-45.json)均保留在 Git。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 43 份，按原始順序、SHA-256 與暫存原件逐一核對。建檔與驗收均重算 42 組相鄰版本的固定分母差異，若來源、前一版指紋、已解或退步名單不符則停止。舊版 v17–31、v17–35、v3–38、v3–41、v3–43 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
+原始碼發行包將第 3 版擴充群組與第 4 至 47 版的 14,591 個缺口列位置指向 2,427 筆不同內容。完整報告與[共用列及版本索引](architecture/audits/tw-gap-history-r4-v3-47.json)均保留在 Git。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 45 份，按原始順序、SHA-256 與暫存原件逐一核對。建檔與驗收均重算 44 組相鄰版本的固定分母差異，若來源、前一版指紋、已解或退步名單不符則停止。舊版 v17–31、v17–35、v3–38、v3–41、v3–43、v3–45 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
 
 ```bash
 # Git 與 sdist 都可還原
-uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v3-45
+uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v3-47
 # 由 Git 原件重建索引
-uv run --locked python scripts/tw_gap_history.py pack .cache/history-v3-45.json
-cmp .cache/history-v3-45.json docs/architecture/audits/tw-gap-history-r4-v3-45.json
+uv run --locked python scripts/tw_gap_history.py pack .cache/history-v3-47.json
+cmp .cache/history-v3-47.json docs/architecture/audits/tw-gap-history-r4-v3-47.json
 ```
 
 ### Wheel 的台灣藥品批次
@@ -875,12 +889,12 @@ Git 與 sdist 保存獨立 JSON。Hatchling 從這些檔案建置 wheel，將 tw
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第四十五版、第四十六版。第二步固定第四十六版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[v46 原驗收](architecture/audits/tw-20261214-completeness-r11-v46.json)與[加入 INR 研究後的完整度](architecture/audits/tw-20261214-completeness-r11-v46-inr.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第四十六版、第四十七版。第二步固定第四十七版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[v46 原驗收](architecture/audits/tw-20261214-completeness-r11-v46.json)與[加入 INR 研究後的完整度](architecture/audits/tw-20261214-completeness-r11-v46-inr.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v46.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v47.json \
   docs/architecture/audits/ddi-20261214-inr-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

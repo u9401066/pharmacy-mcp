@@ -430,13 +430,13 @@ class TabletSeries(Strict):
         return self
 
 
-class OralUnit(Strict):
+class ProductUnit(Strict):
     source: MechanismSource
     rows_sha256: Digest
-    unit_mg: Literal["2.5", "10", "15", "20", "100"]
-    ingredient: Literal["rivaroxaban", "itraconazole"]
-    form: Literal["膜衣錠", "膠囊劑"]
-    basis: Literal["tablet", "capsule"]
+    unit_mg: Literal["2.5", "10", "15", "20", "100", "50", "200"]
+    ingredient: Literal["rivaroxaban", "itraconazole", "voriconazole"]
+    form: Literal["膜衣錠", "膠囊劑", "凍晶注射劑"]
+    basis: Literal["tablet", "capsule", "vial"]
     section: Literal["1.1"]
 
     def mismatch(self, record: Record) -> str | None:
@@ -482,9 +482,20 @@ class UnitStop(Strict):
     effective_on: None
     rows_sha256: Digest
     documents: list[UnitDocument]
-    reason: Literal["different_permit", "mechanism_unavailable"]
+    reason: Literal[
+        "different_permit",
+        "mechanism_unavailable",
+        "vial_amount_difference",
+        "unresolved_version",
+    ]
+    registered_mg: Literal["211.3"] | None = None
+    label_mg: Literal["200"] | None = None
     observation: str
     next_step: str
+
+    def public_record(self) -> Record:
+        exclude = set() if self.registered_mg else {"registered_mg", "label_mg"}
+        return self.model_dump(mode="json", exclude=exclude)
 
     def matches(self, record: Record) -> bool:
         links = [
@@ -509,7 +520,7 @@ class UnitStop(Strict):
 
 class MechanismBatch(Strict):
     unit_stops: dict[str, UnitStop] = Field(default_factory=dict)
-    units: dict[str, OralUnit] = Field(default_factory=dict)
+    units: dict[str, ProductUnit] = Field(default_factory=dict)
     strengths: TabletSeries | None = None
     version: Literal[
         "tw-profile/2",
@@ -528,6 +539,7 @@ class MechanismBatch(Strict):
         "tw-profile/28",
         "tw-profile/37",
         "tw-profile/39",
+        "tw-profile/47",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -589,12 +601,13 @@ class Profiles(Strict):
         "tw-profile/44",
         "tw-profile/45",
         "tw-profile/46",
+        "tw-profile/47",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
     reviews: ReviewBatch | None = None
     shared_liquids: SharedLiquidBatch | None = None
-    units: dict[str, OralUnit] = Field(default_factory=dict)
+    units: dict[str, ProductUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
     unit_stops: dict[str, UnitStop] = Field(default_factory=dict)
     strengths: TabletSeries | None = None
@@ -616,6 +629,63 @@ class Profiles(Strict):
     ] = Field(default_factory=dict)
     additional_sources: dict[str, MechanismSource] = Field(default_factory=dict)
 
+    def _check_units(self, batch: MechanismBatch) -> None:
+        prior = self.units.keys() | self.unit_stops.keys()
+        current = batch.units.keys() | batch.unit_stops.keys()
+        specs = {
+            ("rivaroxaban", "tablet"): (
+                "膜衣錠",
+                "9200099500",
+                "factor Xa",
+                {"2.5", "10", "15", "20"},
+            ),
+            ("itraconazole", "capsule"): ("膠囊劑", "0812203500", None, {"100"}),
+            ("voriconazole", "tablet"): ("膜衣錠", "0812204300", None, {"50", "200"}),
+            ("voriconazole", "vial"): ("凍晶注射劑", "0812204300", None, {"200"}),
+        }
+        vori = batch.version == "tw-profile/47"
+        expected = {"voriconazole"} if vori else {"rivaroxaban", "itraconazole"}
+        if (
+            not self.strengths
+            or not batch.unit_stops
+            or prior & current
+            or batch.units.keys() & batch.unit_stops.keys()
+            or set(batch.entries) != expected
+            or {u.ingredient for u in batch.units.values()} != expected
+        ):
+            raise ValueError("Inconsistent product unit evidence")
+        for permit, unit in batch.units.items():
+            item = batch.entries[unit.ingredient].ingredient
+            spec = specs.get((unit.ingredient, unit.basis))
+            if (
+                not spec
+                or unit.form != spec[0]
+                or unit.source.id != permit
+                or unit.source.jurisdiction != "TW"
+                or item.names != {spec[1]: unit.ingredient.upper()}
+                or item.target != spec[2]
+                or item.active_entity != unit.ingredient
+                or unit.unit_mg not in spec[3]
+                or (vori and unit.source.title.count(unit.unit_mg + "毫克") != 1)
+            ):
+                raise ValueError("Mismatched product unit evidence")
+        for permit, stop in batch.unit_stops.items():
+            difference = stop.reason == "vial_amount_difference"
+            versions = stop.reason == "unresolved_version"
+            if (
+                (difference or versions) != vori
+                or (stop.registered_mg, stop.label_mg)
+                != (("211.3", "200") if difference else (None, None))
+                or (
+                    vori
+                    and (
+                        len(stop.documents) != (2 if versions else 1)
+                        or any(doc.printed_permit != permit for doc in stop.documents)
+                    )
+                )
+            ):
+                raise ValueError("Mismatched product stop")
+
     def extend(self, batch: MechanismBatch, base_sha256: str) -> Profiles:
         if (
             (self.version, batch.version)
@@ -636,6 +706,7 @@ class Profiles(Strict):
                 ("tw-profile/27", "tw-profile/28"),
                 ("tw-profile/36", "tw-profile/37"),
                 ("tw-profile/38", "tw-profile/39"),
+                ("tw-profile/46", "tw-profile/47"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -695,40 +766,14 @@ class Profiles(Strict):
         elif batch.salt_forms or batch.salt_conflicts:
             raise ValueError("Unexpected salt identity batch")
         result = self.model_copy(deep=True)
-        if (batch.version == "tw-profile/39") != bool(batch.units):
-            raise ValueError("Missing or unexpected oral unit evidence")
-        if (
-            bool(batch.unit_stops) != bool(batch.units)
-            or batch.units.keys() & batch.unit_stops.keys()
-        ):
-            raise ValueError("Inconsistent oral stop evidence")
+        if (batch.version in {"tw-profile/39", "tw-profile/47"}) != bool(batch.units):
+            raise ValueError("Missing or unexpected unit evidence")
+        if batch.unit_stops and not batch.units:
+            raise ValueError("Unexpected unit stop")
         if batch.units:
-            result.unit_stops = deepcopy(batch.unit_stops)
-            if (
-                set(batch.entries) != {"rivaroxaban", "itraconazole"}
-                or not self.strengths
-            ):
-                raise ValueError("Unexpected oral ingredient")
-            for permit, unit in batch.units.items():
-                unit_entry = batch.entries[unit.ingredient]
-                tablet = unit.ingredient == "rivaroxaban"
-                expected_unit = (
-                    ("膜衣錠", "tablet", "9200099500", "factor Xa")
-                    if tablet
-                    else ("膠囊劑", "capsule", "0812203500", None)
-                )
-                if (
-                    (unit.form, unit.basis) != (expected_unit[0], expected_unit[1])
-                    or unit.source.id != permit
-                    or unit.source.jurisdiction != "TW"
-                    or unit_entry.ingredient.names
-                    != {expected_unit[2]: unit.ingredient.upper()}
-                    or unit_entry.ingredient.target != expected_unit[3]
-                    or unit_entry.ingredient.active_entity != unit.ingredient
-                    or (unit.unit_mg == "100") == tablet
-                ):
-                    raise ValueError("Mismatched oral unit evidence")
-            result.units = deepcopy(batch.units)
+            self._check_units(batch)
+            result.units.update(deepcopy(batch.units))
+            result.unit_stops.update(deepcopy(batch.unit_stops))
         if (batch.version == "tw-profile/37") != (batch.strengths is not None):
             raise ValueError("Missing or unexpected strength evidence")
         if batch.strengths:
@@ -1214,6 +1259,7 @@ class Profiles(Strict):
             for drug, code in (
                 ("rivaroxaban", "9200099500"),
                 ("itraconazole", "0812203500"),
+                ("voriconazole", "0812204300"),
             ):
                 if not unit or drug != unit.ingredient:
                     crosswalk.pop(code, None)
@@ -1375,13 +1421,15 @@ class Profiles(Strict):
                 and record.get("formula_exports") in self.strengths.exports
                 and block.matches(record)
             ):
-                result["unit_stop"] = block.model_dump(mode="json")
+                result["unit_stop"] = block.public_record()
                 result["formulation_stop"] = block.reason
             else:
                 result["formulation_stop"] = "source_version"
             return result
         if unit and reason == "mapped":
-            result["oral_unit"] = unit.model_dump(mode="json")
+            result["vial_unit" if unit.basis == "vial" else "oral_unit"] = (
+                unit.model_dump(mode="json")
+            )
         if strength and reason == "mapped":
             result["tablet_strength"] = {
                 "basis": "per_tablet",

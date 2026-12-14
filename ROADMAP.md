@@ -10,6 +10,8 @@ Updated: 2026-12-14
 
 ## 哪些藥品知識值得長期維護
 
+[Voriconazole](docs/curation.md#voriconazole)已能從配對另一端查詢。優先追索兩張每瓶含量差異與兩版仿單的生效資訊。下游可驗收劑型錯置、未解數值及研究途徑外推。
+
 維護跨專科共用的藥品身分、來源及特定終點。[DOI 回查](docs/architecture/ddi-evidence.md#doi)可區分單篇文獻與多個來源頁。下一步由配對另一端的台灣藥證反查，檢查不同劑型的適用範圍，持續追索人體藥動學與有比較組的研究。
 
 從台灣產品實查的 unknown 配對回查原始研究。[乙醯胺酚與 warfarin](docs/architecture/ddi-evidence.md#warfarin-inr)同時保留標示量與試驗組別。後續分開追查間歇暴露、較低每日量、出血事件與試驗樣本重疊。

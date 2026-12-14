@@ -103,6 +103,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214y-formulas",
         "20261214z-formulas",
         "20261214aa-formulas",
+        "20261214p",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -245,6 +246,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
             if (
+                key == "20261214p"
+                and hashlib.sha256(raw).hexdigest()
+                != "b19bb2c37b478e41801613aad327d84c460016ab629c55a73b14fc36944aff2d"
+            ):
+                raise ValueError("Changed voriconazole evidence")
+            if (
                 key == "20261214o"
                 and hashlib.sha256(raw).hexdigest()
                 != "454f62d76a55fbd36ff08d3b85f3cf8665d6a1b598087d361ce52185044d6bc2"
@@ -334,8 +341,8 @@ class TaiwanProfileProvider:
                         ref["url"],
                         ref["document_sha256"],
                     )
-            if oral := p.get("oral_unit"):
-                warnings.append(oral["source"]["limitation"])
+            if unit := p.get("oral_unit") or p.get("vial_unit"):
+                warnings.append(unit["source"]["limitation"])
             if liquid := p.get("shared_liquid"):
                 for key in ("prior_sha256", "document_sha256"):
                     cite(p["permit"] + " · 1.1", liquid["url"], liquid[key])

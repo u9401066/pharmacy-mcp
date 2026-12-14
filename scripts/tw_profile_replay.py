@@ -819,7 +819,9 @@ async def replay():
     for permit in sorted(book.units.keys() | book.unit_stops.keys()):
         unit = book.units.get(permit)
         partner = (
-            "itraconazole"
+            "simvastatin"
+            if unit and unit.ingredient == "voriconazole"
+            else "itraconazole"
             if unit and unit.ingredient == "rivaroxaban"
             else "rivaroxaban"
         )
@@ -831,13 +833,31 @@ async def replay():
         refs = {(s.uri, s.version) for s in response.sources}
         if unit:
             if (
-                product.get("oral_unit") != unit.model_dump(mode="json")
+                product.get("vial_unit" if unit.basis == "vial" else "oral_unit")
+                != unit.model_dump(mode="json")
                 or data["labels"][permit]["id"] != permit
                 or (unit.source.url, unit.source.version) not in refs
                 or len(data["ddi"]) != 1
                 or product["us_references"]
             ):
                 raise ValueError("Unbound oral unit")
+            if unit.ingredient == "voriconazole":
+                page = data["ddi"][0]["result"]
+                (signal,) = page["case_reports"]
+                if (
+                    signal["doi"] != "10.18773/austprescr.2012.040"
+                    or page["research"]
+                    or (signal["html"]["url"], signal["html"]["sha256"]) not in refs
+                    or signal["stop"] not in response.warnings
+                ):
+                    raise ValueError("Unexpected voriconazole signal")
+                groups[permit] = {
+                    "unit_mg": unit.unit_mg,
+                    "basis": unit.basis,
+                    "sha256": unit.source.sha256,
+                    "doi": signal["doi"],
+                }
+                continue
             (row,) = data["ddi"][0]["result"]["pk_tables"]["rows"]
             if (row["target"], row["coexposure"], row["pmid"]) != (
                 "rivaroxaban",
@@ -854,7 +874,7 @@ async def replay():
         else:
             stop = book.unit_stops[permit]
             if (
-                product.get("unit_stop") != stop.model_dump(mode="json")
+                product.get("unit_stop") != stop.public_record()
                 or product["mechanisms"]
                 or data["ddi"]
                 or not all(

@@ -100,6 +100,9 @@ def blockers(report):
         gaps["unmapped_targets_in_mapped_permits"] = report[
             "unmapped_targets_in_mapped_permits"
         ]
+    for drug, group in report.get("additional_ingredient_groups", {}).items():
+        if group["remaining"]:
+            gaps[drug + "_unresolved"] = len(group["remaining"])
     for scope, n in report["binding"]["open"].items():
         if n:
             gaps[scope] = n
@@ -223,13 +226,17 @@ def run(args):
             "after": current["mapping"],
         }
         oral = {}
-        previous, _ = load_profiles("20261214-repeats")
-        for drug in ("rivaroxaban", "itraconazole"):
+        for drug in ("rivaroxaban", "itraconazole", "voriconazole"):
+            previous, _ = load_profiles(
+                "20261214aa-formulas" if drug == "voriconazole" else "20261214-repeats"
+            )
             drug_codes = set(book.ingredients[drug].names)
             prior = reconcile(db, args.tfda43, previous, drug_codes)
             current = reconcile(db, args.tfda43, book, drug_codes)
             resolved = {p for p, unit in book.units.items() if unit.ingredient == drug}
-            stopped = set(book.unit_stops) if drug == "itraconazole" else set()
+            stopped = {
+                p for p in book.unit_stops if drug_codes.intersection(row_by_permit[p])
+            }
             group = resolved | stopped
             if (
                 {g["permit"] for g in prior["gaps"]} != group

@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+9148ecc → tw-profile/47。十份 TFDA 及健保重取同版，額外核對 11 份同證 HTML 與兩份 PDF。Voriconazole 新增 9 張逐證映射，固定群組、原 460 例、8 組日夜比較與 34 張額外案例無退步。另列群組的未解數納入門檻，itraconazole 3 張及 voriconazole 3 張。下一步查 023648、026698 裝量原始基準及 050185 仿單修訂日期。
+
 2026-12-14 以 4d7a614 為起點。TFDA 十檔和健保原檔重新取得後均相同。7 組缺 PMID 配對中，新增一組可查 DOI 的原始個案文獻。HTML、PDF、Crossref 核對為一篇，未提交原文或病歷。藥證 043151、兩種配對順序與 DOI 均 partial。仍追蹤 8 個終點與 6 組差異。
 
 9d024da 後由 027129 實查發現 acetaminophen 與 warfarin 無配對。PubMed Search MCP unified_search 取得 12 筆，fetch_article_details 核對四篇完整摘要。建立 INR 配對及三篇補充試驗，98 → 102 篇，固定 105/112，擴充 106/113。完整度依 inr-queue 重算，仍缺 8 個指定終點、6 組差異、7 組未連結，202 張藥證未解。下輪重查低量或間歇暴露及樣本重疊，不合計人數。

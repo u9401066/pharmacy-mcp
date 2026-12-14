@@ -12,7 +12,7 @@
 
 ```bash
 uv run --locked python scripts/ddi_case_replay.py .cache/tw/r11.db .cache/case-replay.json
-cmp .cache/case-replay.json docs/architecture/audits/ddi-20261214-case-replay.json
+cmp .cache/case-replay.json docs/architecture/audits/ddi-20261214-case-replay-v47.json
 ```
 
 若有同一版原件，可在第一行末加 `--captures 目錄`。從 ddi_case_reports.json 的 html、pdf、metadata 取得原件，依序命名 aust.html、aust.pdf、crossref.json。使用 pdftotext 核對頁面。檔案指紋變更時停止並重新核實，勿覆寫舊收據。

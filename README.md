@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Voriconazole lookup](docs/curation.md#voriconazole) links seven tablet and two vial permits to the interaction graph. Two amount discrepancies and one unresolved version stop the lookup. This separate cohort moved from 0 to 9 of 12.
+
 [Permit, ingredient and DOI lookup](docs/architecture/ddi-evidence.md#doi) returns the same published interaction signal with the limits on causality, incidence and exposure.
 
 [Acetaminophen and warfarin](docs/architecture/ddi-evidence.md#warfarin-inr) now link to four randomized trial abstracts. The tool separates study exposures from product labeling and does not estimate individual bleeding risk. Linked pairs remain 105/112 on the frozen cohort and reach 106/113 overall.

@@ -352,7 +352,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/46"
+    assert data["schema"] == "tw-profile/47"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -2032,3 +2032,78 @@ def test_neusilin_panel_precision_is_preserved_without_rounding():
     ):
         case = cases[f"衛署藥製字第{number}號"]
         assert case.stop == "hydration" and case.difference["printed"] == printed
+
+
+def test_voriconazole_requires_exact_product_strength_and_form():
+    from copy import deepcopy
+
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    prior, _ = load_profiles("20261214aa-formulas")
+    book, _ = load_profiles()
+    permit = "衛署藥輸字第023646號"
+    unit = book.units[permit]
+    record = {
+        "permit": permit,
+        "facts": [],
+        "facts_truncated": False,
+        "edges_truncated": False,
+        "formula_exports": book.strengths.exports[1],
+        "edges": [
+            {
+                "source": 37,
+                "row": 1,
+                "attributes": {"中文品名": "黴飛膜衣錠200毫克", "劑型": "膜衣錠"},
+            },
+            {"source": 39, "row": 2, "attributes": {"insert_urls": [unit.source.url]}},
+            {
+                "source": 43,
+                "row": 3,
+                "attributes": {
+                    "含量": "200.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "0812204300",
+                    "成分名稱": "VORICONAZOLE",
+                    "處方標示": "EACH FILM-COATED TABLET CONTAINS:",
+                },
+            },
+        ],
+    }
+    assert not prior.resolve(record)["mechanisms"]
+    product = book.resolve(record)
+    assert product["oral_unit"]["unit_mg"] == "200" and "vial_unit" not in product
+    assert product["mechanisms"]["voriconazole"]["target"] is None
+    assert [q["query"] for q in product["interaction_queries"]] == ["voriconazole"]
+    for index, key, value in (
+        (0, "劑型", "凍晶注射劑"),
+        (0, "中文品名", "黴飛膜衣錠50毫克"),
+        (1, "insert_urls", [book.units["衛署藥輸字第023647號"].source.url]),
+        (2, "含量", "50.000000"),
+    ):
+        other = deepcopy(record)
+        other["edges"][index]["attributes"][key] = value
+        result = book.resolve(other)
+        assert not result["mechanisms"] and not result["interaction_queries"]
+    vial = "衛署藥輸字第023648號"
+    record["permit"] = vial
+    record["edges"][0]["attributes"] = {
+        "中文品名": "黴飛凍晶注射液200毫克",
+        "劑型": "凍晶注射劑",
+    }
+    record["edges"][1]["attributes"] = {
+        "insert_urls": [book.unit_stops[vial].documents[0].url]
+    }
+    record["edges"][2]["attributes"].update(
+        {"含量": "211.300000", "處方標示": "EACH VIAL CONTAINS:"}
+    )
+    result = book.resolve(record)
+    assert not result["mechanisms"] and not result["interaction_queries"]
+    assert (
+        result["unit_stop"]["registered_mg"] == "211.3"
+        and result["unit_stop"]["label_mg"] == "200"
+    )
+    record["edges"][2]["attributes"]["含量"] = "200.000000"
+    assert book.resolve(record)["formulation_stop"] == "source_version"
+    assert "vial_unit" not in book.resolve(record)
+    assert book.unit_stops["衛署藥製字第050185號"].reason == "unresolved_version"

@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[Voriconazole 藥證反查](docs/curation.md#voriconazole)由 0 增至 9/12 張。七種膜衣錠及兩種注射劑各自核對，兩張含量差異及一張版本未解時停止。固定 1,402 張群組仍為 1,200 張已映射。
+
 用[藥證、成分或 DOI](docs/architecture/ddi-evidence.md#doi)回查同一篇交互作用文獻。下游 Agent 可引用已觀察到的事件，並取得未量測的終點及下一步。
 
 [乙醯胺酚與 warfarin](docs/architecture/ddi-evidence.md#warfarin-inr)接入四篇隨機試驗摘要。Agent 可比較研究組別與藥證標示量，不能由 INR 變化推算個人出血機率。原有 105/112 組連結不變，擴充後 106/113 組。

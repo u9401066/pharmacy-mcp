@@ -68,9 +68,13 @@ def build_profile(
         for name, item in product["mechanisms"].items():
             code = item["label"]
             source = profiles.mechanism_sources.get(code)
-            if tablet := product.get("tablet_strength") or product.get("oral_unit"):
+            if (
+                unit := product.get("tablet_strength")
+                or product.get("oral_unit")
+                or product.get("vial_unit")
+            ):
                 # Each strength has a distinct permit and official insert.
-                data["labels"][product["permit"]] = tablet["source"]
+                data["labels"][product["permit"]] = unit["source"]
             else:
                 data["labels"][code] = (
                     source.model_dump(mode="json")

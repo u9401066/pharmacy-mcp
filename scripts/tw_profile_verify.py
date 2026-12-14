@@ -220,7 +220,7 @@ def verify_shared_liquids(folder, batch):
         print(permit, "shared per mL strengths", len(common.boxes), "panels")
 
 
-def verify_oral_units(folder, book):
+def verify_product_units(folder, book):
     from unicodedata import normalize
 
     from tw_formulation_html import visible
@@ -245,7 +245,36 @@ def verify_oral_units(folder, book):
         mechanism = norm(text).split("10.1作用機轉")
         if len(mechanism) != 2:
             raise ValueError("Missing mechanism")
-        if unit.ingredient == "rivaroxaban":
+        if unit.ingredient == "voriconazole":
+            amount = unit.unit_mg
+            if "遠黴" in unit.source.title:
+                noun = "每錠" if unit.basis == "tablet" else "每小瓶"
+                statement = re.escape(norm(unit.source.title) + ":" + permit)
+                ok = (
+                    len(
+                        re.findall(
+                            statement + rf":?{noun}中含:voriconazole[.]+{amount}mg",
+                            active,
+                        )
+                    )
+                    == 1
+                )
+            elif unit.basis == "vial":
+                ok = "每一小瓶輸注溶液用凍晶粉末中含有200毫克的voriconazole" in active
+            else:
+                section = active.split("輸注溶液用凍晶粉末")[0]
+                doses = re.findall(r"([0-9]+)毫克", section)
+                ok = (
+                    "膜衣錠含有" in section
+                    and "的voriconazole" in section
+                    and doses in (["50", "200"], ["200"])
+                    and amount in doses
+                )
+            ok = ok and re.search(
+                r"抑制黴菌中由細胞色素p-?450所媒介的14α-l[ae]nosterol去甲基化作用,這是黴菌麥角脂醇之生物合成的必要步驟",
+                mechanism[1].split("10.2")[0],
+            )
+        elif unit.ingredient == "rivaroxaban":
             amounts = re.findall(
                 r"含有?:?rivaroxaban[.]*(\d+(?:\.\d+)?)(?:mg|毫克)", active
             )
@@ -274,13 +303,35 @@ def verify_oral_units(folder, book):
             raise ValueError(f"Review active section and target for {permit}")
     for permit, stop in book.unit_stops.items():
         for index, doc in enumerate(stop.documents):
-            pdf = stop.reason == "different_permit"
+            pdf = stop.reason in {"different_permit", "unresolved_version"}
             raw = (
                 folder / (f"{permit}-{index}.pdf" if pdf else f"{permit}.html")
             ).read_bytes()
             if sha256(raw).hexdigest() != doc.document_sha256:
                 raise ValueError("Changed document at stopped permit")
-            if pdf:
+            if stop.reason == "unresolved_version":
+                page = run(
+                    ["pdftotext", "-f", "1", "-l", "1", "-layout", "-", "-"],
+                    input=raw,
+                    capture_output=True,
+                    check=True,
+                ).stdout.decode()
+                compact = "".join(norm(page).split())
+                if (
+                    permit not in compact
+                    or "提克黴凍晶靜脈注射劑200毫克" not in compact
+                ):
+                    raise ValueError("Changed PDF permit or product")
+            elif stop.reason == "vial_amount_difference":
+                active = norm(extract(permit, raw))
+                text = norm(visible(raw.decode("utf-8-sig")))
+                if (
+                    "voriconazole211.300000mg" not in text
+                    or "每一小瓶輸注溶液用凍晶粉末中含有200毫克的voriconazole"
+                    not in active
+                ):
+                    raise ValueError("Changed vial amounts")
+            elif pdf:
                 if not raw.startswith(b"%PDF-") or (index == 0) == (
                     doc.printed_permit == permit
                 ):
@@ -289,7 +340,7 @@ def verify_oral_units(folder, book):
                 extract(permit, raw)
             ) or "10.1作用機轉目前尚無資訊" not in visible(raw.decode("utf-8-sig")):
                 raise ValueError("Review previously unavailable mechanism")
-    print("Oral units", len(book.units), "stops", len(book.unit_stops))
+    print("Product units", len(book.units), "stops", len(book.unit_stops))
 
 
 def verify_reviews(folder, batch):
@@ -514,7 +565,7 @@ def main():
     args = parser.parse_args()
     book, _ = load_profiles()
     if book.units:
-        verify_oral_units(args.folder, book)
+        verify_product_units(args.folder, book)
     if book.repeats:
         verify_repeats(args.folder, book.repeats)
     if book.shared_liquids:
