@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/72"
+    assert data["schema"] == "tw-profile/73"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -6830,3 +6830,80 @@ async def test_am404_keeps_ingredient_label_and_separates_human_animal_and_cell_
     for permit in ("M", "N"):
         stopped = (await read(harness, permit))["products"][0]
         assert not stopped["mechanisms"] and not stopped["interaction_queries"]
+
+
+@pytest.mark.asyncio
+async def test_metformin_keeps_competing_egp_results_separate_from_gut_and_shared_label(
+    tmp_path, monkeypatch
+):
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, digest = load_profiles("20261214ao")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214ap.json")
+    )
+    new = old.extend(batch, digest)
+    assert (
+        old.glucose is None
+        and old.ingredients["metformin"] == new.ingredients["metformin"]
+    )
+    for i, field, value in (
+        (0, "egp_change_percent", 24),
+        (1, "approximate", False),
+        (2, "egp_change_percent", 0),
+        (3, "glucagon_subgroup_above_pg_per_ml", 140),
+        (4, "participants", 12),
+        (5, "participants", 244),
+        (6, "participants", 48),
+    ):
+        altered = batch.model_copy(deep=True)
+        setattr(altered.glucose.studies[i], field, value)
+        with pytest.raises(ValueError, match="Changed glucose evidence"):
+            old.extend(altered, digest)
+    ingredient = ("6820400710", "METFORMIN HCL (EQ TO METFORMIN HYDROCHLORIDE)")
+    harness = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {
+            "K": [
+                ("9200088530", "SITAGLIPTIN PHOSPHATE(AS MONOHYDRATE PHOSPHATE SALT)")
+            ],
+            "L": [ingredient, ("0000", "unknown")],
+        },
+    )
+    response = await harness.query(
+        "I",
+        sources=["tw-profile"],
+        context={"compare_permit": "E", "interactor": "warfarin"},
+    )
+    data = response.data["provider_results"]["tw-profile"]
+    assert data["labels"]["metformin"]["id"] == old.references["metformin"].label_id
+    single, combination = data["products"]
+    assert "glucose_evidence" not in combination["mechanisms"]["sitagliptin"]
+    evidence = single["mechanisms"]["metformin"]["glucose_evidence"]
+    assert evidence == combination["mechanisms"]["metformin"]["glucose_evidence"]
+    assert (
+        evidence["egp_status"] == "unresolved" and evidence["clinical_target"] is None
+    )
+    assert not single["us_references"] and combination["us_references"]["metformin"]
+    studies = evidence["studies"]
+    assert [s["egp_change_percent"] for s in studies[:4]] == [-24, 30, None, None]
+    assert (
+        studies[1]["approximate"]
+        and studies[2]["glucose_clearance_change_percent"] == 24
+    )
+    assert all("egp_direction" not in s for s in studies[4:])
+    assert all(
+        any(
+            s.uri.endswith("/" + r["pmid"] + "/") and s.version == r["abstract_sha256"]
+            for s in response.sources
+        )
+        for r in studies
+    )
+    assert not {s["pmid"] for s in studies}.intersection(
+        pmid for d in data["ddi"] for pmid in d["result"]["research"]
+    )
+    other = (await read(harness, "K"))["products"][0]["mechanisms"]["sitagliptin"]
+    assert other["label"] == "metformin" and "glucose_evidence" not in other
+    assert not (await read(harness, "L"))["products"][0]["mechanisms"]

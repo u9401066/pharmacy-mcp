@@ -243,3 +243,53 @@ class AM404Evidence(Strict):
     review: Literal["unreviewed"]
     limitation: str
     next_step: str
+
+
+class GlucoseStudy(Abstract):
+    population: str
+    design: str
+    participants: int | None = Field(gt=0, strict=True)
+    comparison: str
+    duration: str | None
+    trial: str | None = Field(pattern=r"^NCT[0-9]{8}$")
+
+
+class ProductionStudy(GlucoseStudy):
+    egp_direction: Literal["decreased", "increased", "no_change_reported"]
+    egp_change_percent: int | None
+    approximate: bool
+    glucose_clearance_change_percent: int | None
+    glucagon_subgroup_above_pg_per_ml: int | None
+
+
+class IntestinalStudy(GlucoseStudy):
+    endpoint: Literal[
+        "intestinal_FDG_uptake", "luminal_FDG_SUVmax", "estimated_luminal_glucose_flux"
+    ]
+    small_intestine_fold: int | None = None
+    colon_fold: int | None = None
+    treated_g_per_hour: float | None = None
+    untreated_g_per_hour: float | None = None
+
+
+class GlucoseEvidence(Strict):
+    """Whole-body production and intestinal tracer endpoints cannot be pooled."""
+
+    source_type: Literal["human_glucose_kinetics"]
+    searches: tuple[str, str, str]
+    studies: tuple[
+        ProductionStudy,
+        ProductionStudy,
+        ProductionStudy,
+        ProductionStudy,
+        IntestinalStudy,
+        IntestinalStudy,
+        IntestinalStudy,
+    ]
+    egp_status: Literal["unresolved"]
+    possible_modifiers: list[str] = Field(min_length=1)
+    clinical_target: None
+    product_effect: Literal["not_established"]
+    review: Literal["unreviewed"]
+    limitation: str
+    next_step: str

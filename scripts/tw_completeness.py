@@ -181,8 +181,10 @@ def target_evidence(product):
     for name, item in product["mechanisms"].items():
         if item["target"] is not None:
             continue
-        experimental = item.get("metabolite_evidence") or item.get(
-            "experimental_evidence", {}
+        experimental = (
+            item.get("glucose_evidence")
+            or item.get("metabolite_evidence")
+            or item.get("experimental_evidence", {})
         )
         studies = item.get("receptor_studies", {})
         scope = (
@@ -194,6 +196,18 @@ def target_evidence(product):
         )
         yield {
             "kind": "ingredient",
+            **(
+                {
+                    "egp_status": experimental["egp_status"],
+                    "directions": {
+                        s["pmid"]: s["egp_direction"]
+                        for s in experimental["studies"]
+                        if "egp_direction" in s
+                    },
+                }
+                if "egp_status" in experimental
+                else {}
+            ),
             "name": name,
             "scope": scope,
             "label": item["label"],

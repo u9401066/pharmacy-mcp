@@ -129,6 +129,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214am",
         "20261214an",
         "20261214ao",
+        "20261214ap",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -270,6 +271,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214ap"
+                and hashlib.sha256(raw).hexdigest()
+                != "6de721ee6a465c3e0cbb832375219ff3b424e7a2202be3731ed65bdd1732acad"
+            ):
+                raise ValueError("Changed glucose source")
             if (
                 key == "20261214ao"
                 and hashlib.sha256(raw).hexdigest()
@@ -1051,6 +1058,7 @@ class TaiwanProfileProvider:
                     "experimental_evidence",
                     "receptor_studies",
                     "metabolite_evidence",
+                    "glucose_evidence",
                 ):
                     if not (evidence := mechanism.get(field)):
                         continue

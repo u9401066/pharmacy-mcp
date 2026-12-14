@@ -2,6 +2,8 @@
 
 下列各項為當批結論，依新到舊排列，保留當時的分母與待辦。最新查詢與驗收方式見[資料維運](curation.md)。
 
+[追查 acetaminophen 的代謝物 AM404](curation.md#am404)。人體腦脊髓液、動物行為與細胞通道研究各自記錄。774 張已映射藥證可沿用研究，人體止痛標的仍未確立。
+
 [從仿單與外盒核對藥證](curation.md#cross-checked-imprints)。上讚感冒液可查六項成分。免風寧液有兩版製造廠記載，保留兩份原文差異，暫停整證推論。
 
 [核對氯苯那敏的立體化學](curation.md#maleate-names)。永信風咳液、派感膠囊與咳精散可查標示成分。陽生感冒液仍缺甘草萃取物規格。
@@ -192,6 +194,8 @@
 ## English
 
 Each entry records the evidence and limits at the time of that update, newest first. See [curation](curation.md) for the current baseline and replay instructions.
+
+[Trace acetaminophen and AM404](curation.md#am404). Agents can check four primary studies across 774 mapped permits. Human metabolite detection, animal responses and cell experiments have separate endpoints.
 
 [Match the insert to the package](curation.md#cross-checked-imprints). An agent can trace six ingredients for permit 017425. Two inserts for 009495 name different manufacturers, so product inference stops.
 

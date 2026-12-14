@@ -1,5 +1,7 @@
 # Minimal requests
 
+Read glucose_evidence only for metformin. A shared reference label does not transfer this evidence to sitagliptin. Report endogenous glucose production by cohort, with uncertainty. Keep clearance, tracer uptake and subgroup effects separate.
+
 For acetaminophen, keep metabolite_evidence separate from the label and interaction studies. Cite the human CSF finding, animal endpoints and recombinant channel experiment separately. Do not infer a human pain target, product dose, efficacy or interaction from those studies.
 
 For cross-checked permit_imprint records, cite insert_permits and label_permit separately. Keep manufacturer_conflict alongside active_boundary. Do not infer version order or corporate continuity from a matching formula.

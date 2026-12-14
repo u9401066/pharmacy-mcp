@@ -42,6 +42,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
 CASES = [
+    ("衛署藥製字第034096號", "mapped", None, None),
     ("內衛藥製字第005246號", "mapped", None, None),
     ("衛署藥製字第037317號", "mapped", None, None),
     ("衛部藥製字第058355號", "mapped", None, None),
@@ -274,6 +275,7 @@ async def replay():
     )
     additional.extend((p, "incomplete", None, None) for p in portions if p not in stops)
     pet_permits = set()
+    glucose_permits = set()
     metabolite_permits = set()
     for permit, expected, other, drug in [*CASES, *additional]:
         if permit == "衛署藥製字第010588號":
@@ -357,6 +359,30 @@ async def replay():
             and not any("逐欄轉錄" in w for w in response.warnings)
         ):
             raise ValueError(f"Missing unreviewed disclosure for {permit}")
+        if any(
+            "glucose_evidence" in item
+            for name, item in product["mechanisms"].items()
+            if name != "metformin"
+        ):
+            raise ValueError("Metformin evidence on unrelated ingredient")
+        if metformin := product["mechanisms"].get("metformin"):
+            glucose_permits.add(permit)
+            evidence = metformin["glucose_evidence"]
+            refs = {(s.uri, s.version) for s in response.sources}
+            if (
+                metformin["target"] is not None
+                or evidence != book.glucose.model_dump(mode="json")
+                or not any(evidence["limitation"] in w for w in response.warnings)
+                or any(
+                    (
+                        f"https://pubmed.ncbi.nlm.nih.gov/{s['pmid']}/",
+                        s["abstract_sha256"],
+                    )
+                    not in refs
+                    for s in evidence["studies"]
+                )
+            ):
+                raise ValueError("Missing glucose kinetics evidence or limits")
         if analgesic := product["mechanisms"].get("acetaminophen"):
             metabolite_permits.add(permit)
             evidence = analgesic["metabolite_evidence"]
@@ -1679,6 +1705,10 @@ async def replay():
     return {
         **version,
         "examples": summary,
+        "glucose": {
+            "permits": sorted(glucose_permits),
+            "abstracts": {s.pmid: s.abstract_sha256 for s in book.glucose.studies},
+        },
         "am404": {
             "permits": sorted(metabolite_permits),
             "abstracts": {s.pmid: s.abstract_sha256 for s in book.am404.studies},

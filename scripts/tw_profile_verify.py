@@ -624,15 +624,15 @@ def verify_nested_insert(folder, permit, mixture):
             raise ValueError("Changed nested extract basis or label amounts")
 
 
-def verify_am404(folder, evidence):
-    raw = json.loads((folder / "am404-details.json").read_bytes())
+def verify_studies(folder, evidence, group, indices):
+    raw = json.loads((folder / f"{group}-details.json").read_bytes())
     if raw["tool"] != "fetch_article_details" or raw["pmids_requested"] != [
         s.pmid for s in evidence.studies
     ]:
-        raise ValueError("Missing AM404 details")
+        raise ValueError(f"Missing {group} details")
     searches = []
     for i, query in enumerate(evidence.searches):
-        result = json.loads((folder / f"am404-search-{i}.json").read_bytes())
+        result = json.loads((folder / f"{group}-search-{i}.json").read_bytes())
         status = result["search_status"]
         if (
             result["tool"] != "unified_search"
@@ -641,12 +641,13 @@ def verify_am404(folder, evidence):
             or status["failed_sources"]
             or "pubmed" not in status["successful_sources"]
         ):
-            raise ValueError("Missing AM404 search")
+            raise ValueError(f"Missing {group} search")
         searches.append(result["articles"])
-    for i, (s, a) in enumerate(zip(evidence.studies, raw["articles"], strict=True)):
-        (hit,) = [item for item in searches[int(i > 0)] if item["pmid"] == s.pmid]
+    for i, s, a in zip(indices, evidence.studies, raw["articles"], strict=True):
+        (hit,) = [item for item in searches[i] if item["pmid"] == s.pmid]
         if (
             hit.get("retrieval", {}).get("broadened")
+            or (group == "glucose" and hit["retrieval"]["tier"] != "exact")
             or "Journal Article" not in a["publication_types"]
             or any(
                 getattr(s, k) != a[k] or str(hit[k]) != a[k]
@@ -654,8 +655,8 @@ def verify_am404(folder, evidence):
             )
             or sha256(a["abstract"].encode()).hexdigest() != s.abstract_sha256
         ):
-            raise ValueError("Review AM404 study " + s.pmid)
-        print(s.pmid, "AM404", s.scope)
+            raise ValueError(f"Review {group} study " + s.pmid)
+        print(s.pmid, group, s.scope)
 
 
 def verify_pet(folder, pet):
@@ -1944,7 +1945,9 @@ def main():
     verify_imprints(args.folder, book)
     verify_spelling(args.folder, book)
     if book.am404:
-        verify_am404(args.folder, book.am404)
+        verify_studies(args.folder, book.am404, "am404", (0, 1, 1, 1))
+    if book.glucose:
+        verify_studies(args.folder, book.glucose, "glucose", (1, 0, 0, 0, 2, 2, 2))
     if book.caffeine_pet:
         verify_pet(args.folder, book.caffeine_pet)
     if book.units:

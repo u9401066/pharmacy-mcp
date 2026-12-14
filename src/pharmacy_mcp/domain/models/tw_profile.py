@@ -37,6 +37,7 @@ from pharmacy_mcp.domain.models.tw_experimental import (
     CaffeinePET,
     ExperimentalBinding,
     FormComparison,
+    GlucoseEvidence,
     HumanMetabolism,
     PackCheck,
 )
@@ -612,6 +613,7 @@ class MechanismBatch(Strict):
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
+    glucose: GlucoseEvidence | None = None
     am404: AM404Evidence | None = None
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
@@ -679,6 +681,7 @@ class MechanismBatch(Strict):
         "tw-profile/70",
         "tw-profile/71",
         "tw-profile/72",
+        "tw-profile/73",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -766,6 +769,7 @@ class Profiles(Strict):
         "tw-profile/70",
         "tw-profile/71",
         "tw-profile/72",
+        "tw-profile/73",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -781,6 +785,7 @@ class Profiles(Strict):
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
+    glucose: GlucoseEvidence | None = None
     am404: AM404Evidence | None = None
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
@@ -931,6 +936,7 @@ class Profiles(Strict):
                 ("tw-profile/69", "tw-profile/70"),
                 ("tw-profile/70", "tw-profile/71"),
                 ("tw-profile/71", "tw-profile/72"),
+                ("tw-profile/72", "tw-profile/73"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1093,6 +1099,19 @@ class Profiles(Strict):
             result.citrate = deepcopy(batch.citrate)
         elif batch.citrate:
             raise ValueError("Unexpected citrate evidence")
+        if batch.version == "tw-profile/73":
+            if (
+                batch.entries
+                or self.glucose
+                or not batch.glucose
+                or self.ingredients["metformin"].target is not None
+                or rows_digest([batch.glucose.model_dump(mode="json")])
+                != "9d420a896ebb52fbae8b9642c36b777fa87a5fd2c7b591c99043cf32f961ef42"
+            ):
+                raise ValueError("Changed glucose evidence")
+            result.glucose = deepcopy(batch.glucose)
+        elif batch.glucose:
+            raise ValueError("Unexpected glucose evidence")
         if batch.version == "tw-profile/72":
             if (
                 batch.entries
@@ -1326,6 +1345,7 @@ class Profiles(Strict):
             and not batch.compositions
             and not batch.botanicals
             and not batch.capsule_variants
+            and not batch.glucose
             and not batch.am404
             and not batch.maleate
             and not batch.imprints
@@ -2481,6 +2501,11 @@ class Profiles(Strict):
             ):
                 result["mechanisms"][name]["experimental_evidence"] = source.model_dump(
                     mode="json"
+                )
+            # Sitagliptin shares a reference label with metformin. Scope by resolved ingredient.
+            if name == "metformin" and self.glucose:
+                result["mechanisms"][name]["glucose_evidence"] = (
+                    self.glucose.model_dump(mode="json")
                 )
             if name == "acetaminophen" and self.am404:
                 result["mechanisms"][name]["metabolite_evidence"] = (
