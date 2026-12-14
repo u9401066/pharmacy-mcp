@@ -352,7 +352,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/36"
+    assert data["schema"] == "tw-profile/37"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -939,3 +939,89 @@ async def test_macrolide_pk_stays_with_route_and_denominator(tmp_path, monkeypat
     assert non_glomerular["difference_ci95"] == [-45, -7.2]
     assert any("提前停止" in w for w in answer.warnings)
     assert any("PMC1884337" in s.uri for s in answer.sources)
+
+
+def test_edoxaban_tablet_uses_permit_strength_and_stops_on_changed_evidence():
+    from copy import deepcopy
+
+    from pharmacy_mcp.application.tw_profile import build_profile
+    from pharmacy_mcp.domain.models.tw_profile import ProfileFilters
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles("20261214n")
+    previous, _ = load_profiles("20261214u-formulas")
+    series = book.strengths
+    records = []
+    for permit, tablet in series.permits.items():
+        record = {
+            "permit": permit,
+            "edges_truncated": False,
+            "facts": [],
+            "facts_truncated": False,
+            "formula_exports": series.exports[1],
+            "edges": [
+                {
+                    "source": 37,
+                    "row": 1,
+                    "attributes": {"中文品名": tablet.source.title, "劑型": "膜衣錠"},
+                },
+                {
+                    "source": 39,
+                    "row": 2,
+                    "attributes": {"insert_urls": [tablet.source.url]},
+                },
+                {
+                    "source": 43,
+                    "row": 3,
+                    "attributes": {
+                        "含量": tablet.salt_mg,
+                        "含量單位": "MG",
+                        "含量描述": f"(as edoxaban free base.........{tablet.free_base_mg} MG)",
+                        "成分代碼": "9200081910",
+                        "成分名稱": "Edoxaban Tosilate",
+                        "處方標示": "Each tablets contains:",
+                    },
+                },
+            ],
+        }
+        records.append(record)
+        assert previous.resolve(record)["mapping"] == "unknown"
+        product = book.resolve(record)
+        assert product["mechanisms"]["edoxaban"]["target"] == "factor Xa"
+        assert product["tablet_strength"]["free_base_mg"] == tablet.free_base_mg
+        assert not product["us_references"]
+    a, b, c = records
+    data = build_profile(
+        [a, b],
+        book,
+        load_graph(),
+        ProfileFilters(interactor="itraconazole", compare_permit=b["permit"]),
+        5,
+    )
+    assert sorted(data["labels"]) == [a["permit"], b["permit"]]
+    assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
+    assert all(q["result"]["pk_tables"]["rows"][0]["discrepancy"] for q in data["ddi"])
+    for mutation in [
+        {"permit": "衛部藥輸字第999999號"},
+        {"permit": b["permit"]},
+        {"formula_exports": {}},
+        {
+            "facts": [
+                {"kind": "indication", "origin": "label", "document_sha256": "0" * 64}
+            ]
+        },
+        {"edges": [*a["edges"], a["edges"][-1]]},
+        {"edges": [a["edges"][0], c["edges"][1], a["edges"][2]]},
+        {"edges": [*a["edges"][:2], b["edges"][2]]},
+    ]:
+        stopped = book.resolve({**a, **mutation})
+        assert (
+            stopped["mapping"] != "mapped"
+            and not stopped["mechanisms"]
+            and "tablet_strength" not in stopped
+        )
+    changed = deepcopy(a)
+    changed["edges"][2]["attributes"]["含量描述"] = (
+        "(as edoxaban free base.........30 MG)"
+    )
+    assert book.resolve(changed)["formulation_stop"] == "tablet_strength"

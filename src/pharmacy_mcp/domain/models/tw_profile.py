@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 from copy import deepcopy
 from datetime import date
@@ -365,7 +367,62 @@ class SaltConflict(FormulaSource):
         return None
 
 
+class TabletStrength(Strict):
+    source: MechanismSource
+    salt_mg: str
+    free_base_mg: int
+
+    def mismatch(self, record: Record) -> str | None:
+        def rows(source: int) -> list[Record]:
+            return [e["attributes"] for e in record["edges"] if e["source"] == source]
+
+        titles = rows(37)
+        if not titles or any(
+            r.get("中文品名") != self.source.title or r.get("劑型") != "膜衣錠"
+            for r in titles + rows(36)
+        ):
+            return "product_identity"
+        if [r.get("insert_urls") for r in rows(39)] != [[self.source.url]]:
+            return "insert_link"
+        if rows(43) != [
+            {
+                "成分代碼": "9200081910",
+                "成分名稱": "Edoxaban Tosilate",
+                "處方標示": "Each tablets contains:",
+                "含量": self.salt_mg,
+                "含量單位": "MG",
+                "含量描述": f"(as edoxaban free base.........{self.free_base_mg} MG)",
+            }
+        ]:
+            return "tablet_strength"
+        if record.get("facts_truncated") or any(
+            f.get("origin") == "label"
+            and f.get("document_sha256") != self.source.sha256
+            for f in record["facts"]
+        ):
+            return "label_version"
+        return None
+
+
+class TabletSeries(Strict):
+    exports: list[dict[str, Digest]]
+    permits: dict[str, TabletStrength]
+
+    @model_validator(mode="after")
+    def verify_series(self) -> TabletSeries:
+        raw = json.dumps(
+            self.model_dump(mode="json"), ensure_ascii=False, sort_keys=True
+        ).encode()
+        if (
+            hashlib.sha256(raw).hexdigest()
+            != "a38cf02ba776732939b85774b1e1759841ebf10a320a9ad38f22ee8878c4067d"
+        ):
+            raise ValueError("Changed tablet evidence")
+        return self
+
+
 class MechanismBatch(Strict):
+    strengths: TabletSeries | None = None
     version: Literal[
         "tw-profile/2",
         "tw-profile/3",
@@ -381,6 +438,7 @@ class MechanismBatch(Strict):
         "tw-profile/19",
         "tw-profile/21",
         "tw-profile/28",
+        "tw-profile/37",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -432,7 +490,9 @@ class Profiles(Strict):
         "tw-profile/34",
         "tw-profile/35",
         "tw-profile/36",
+        "tw-profile/37",
     ]
+    strengths: TabletSeries | None = None
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
     formulas: FormulationBatch | None = None
@@ -469,6 +529,7 @@ class Profiles(Strict):
                 ("tw-profile/18", "tw-profile/19"),
                 ("tw-profile/20", "tw-profile/21"),
                 ("tw-profile/27", "tw-profile/28"),
+                ("tw-profile/36", "tw-profile/37"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -528,6 +589,29 @@ class Profiles(Strict):
         elif batch.salt_forms or batch.salt_conflicts:
             raise ValueError("Unexpected salt identity batch")
         result = self.model_copy(deep=True)
+        if (batch.version == "tw-profile/37") != (batch.strengths is not None):
+            raise ValueError("Missing or unexpected strength evidence")
+        if batch.strengths:
+            entry = batch.entries.get("edoxaban")
+            if (
+                set(batch.entries) != {"edoxaban"}
+                or not entry
+                or entry.source
+                != batch.strengths.permits["衛部藥輸字第026599號"].source
+                or entry.ingredient
+                != Ingredient(
+                    names={"9200081910": "Edoxaban Tosilate"},
+                    target="factor Xa",
+                    action="inhibition",
+                    active_entity="edoxaban",
+                    prodrug=None,
+                    label="edoxaban",
+                )
+                or entry.additional_source
+                or entry.contrast
+            ):
+                raise ValueError("Unverified edoxaban mechanism")
+            result.strengths = batch.strengths.model_copy(deep=True)
         if batch.product_checks:
             if (
                 not self.formulas
@@ -965,11 +1049,23 @@ class Profiles(Strict):
         formula = batch.permits[record["permit"]] if batch else None
         conflict = None
         if batch and formula:
+            # The formulation evidence remains independent from single-tablet amounts.
             conflict = (
                 formula.conflict(record)
                 if record.get("formula_exports") in batch.exports
                 else "source_version"
             )
+        strength = None
+        if self.strengths:
+            strength = self.strengths.permits.get(record["permit"])
+            if strength:
+                conflict = conflict or (
+                    strength.mismatch(record)
+                    if record.get("formula_exports") in self.strengths.exports
+                    else "source_version"
+                )
+            else:
+                crosswalk.pop("9200081910", None)
         check = None
         if self.product_checks and record["permit"] in self.product_checks.permits:
             conflict = conflict or self.product_checks.conflict(record)
@@ -1090,6 +1186,13 @@ class Profiles(Strict):
             "us_references": {},
             "interaction_queries": [],
         }
+        if strength and reason == "mapped":
+            result["tablet_strength"] = {
+                "basis": "per_tablet",
+                "salt": "Edoxaban Tosilate",
+                "active_entity": "edoxaban",
+                **strength.model_dump(mode="json"),
+            }
         if discrepancy and not mismatch:
             result["salt_conflict"] = discrepancy.model_dump(mode="json")
         if check:

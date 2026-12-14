@@ -8,7 +8,12 @@ from contextlib import closing
 from pathlib import Path
 
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
-from pharmacy_mcp.infrastructure.storage.tw_graph import _edges, connect, metadata
+from pharmacy_mcp.infrastructure.storage.tw_graph import (
+    _edges,
+    connect,
+    metadata,
+    profile_exports,
+)
 
 
 def state(db):
@@ -65,10 +70,24 @@ def mapping_summary(db, book):
         (json.dumps(codes),),
     )
     counts = Counter()
+    exports = profile_exports(metadata(db))
     for (permit,) in rows:
         record = _edges(db, permit)
+        facts = [
+            json.loads(r[0])
+            for r in db.execute(
+                "SELECT body FROM facts WHERE permit=? ORDER BY id LIMIT 51", (permit,)
+            )
+        ]
         counts[
-            book.resolve({**record, "facts": [], "facts_truncated": False})["mapping"]
+            book.resolve(
+                {
+                    **record,
+                    "formula_exports": exports,
+                    "facts": facts[:50],
+                    "facts_truncated": len(facts) > 50,
+                }
+            )["mapping"]
         ] += 1
     return counts
 

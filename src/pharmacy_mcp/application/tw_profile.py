@@ -33,11 +33,15 @@ def build_profile(
         for name, item in product["mechanisms"].items():
             code = item["label"]
             source = profiles.mechanism_sources.get(code)
-            data["labels"][code] = (
-                source.model_dump(mode="json")
-                if source
-                else graph.reports["labels"][code]
-            )
+            if tablet := product.get("tablet_strength"):
+                # Each strength has a distinct permit and official insert.
+                data["labels"][product["permit"]] = tablet["source"]
+            else:
+                data["labels"][code] = (
+                    source.model_dump(mode="json")
+                    if source
+                    else graph.reports["labels"][code]
+                )
             if filters.interactor:
                 if key(filters.interactor) == name:
                     raise ValueError("Interactor must be distinct from each ingredient")

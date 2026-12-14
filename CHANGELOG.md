@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Three edoxaban permits](docs/curation.md#edoxaban) now distinguish registered salt mass from free base and link to factor Xa inhibition. The separate series moves from 0 to 3/3. The fixed cohort remains at 1,178/1,402.
 - [Study tables](docs/ddi-pk-tables.md) add 76 endpoint rows across 19 pairs to ingredient and Taiwan permit queries. Route-specific denominators and disputed estimates stay separate. All six signals remain unresolved.
 - Source distributions restore v17–35 gap reports from 557 distinct rows. Verification checks the archive digest and all 19 original reports.
 - [Profile v36](docs/curation.md) maps four more oral liquids for 1,178/1,402 permits (84.02%). Queries preserve the labeled volume, keep flavors separate and leave glycyrrhizin content unknown.

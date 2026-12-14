@@ -179,6 +179,29 @@ def run(args):
             if set(row_by_permit[p]).intersection(fixed["cohort_codes"])
         }
         replay = reconcile(db, args.tfda43, book, set(fixed["cohort_codes"]))
+        # The three strengths are outside r4's original 1,402, so measure
+        # them separately against the same source rows in both profile versions.
+        old_book, old_sha = load_profiles("20261214u-formulas")
+        codes = set(book.ingredients["edoxaban"].names)
+        prior = reconcile(db, args.tfda43, old_book, codes)
+        current = reconcile(db, args.tfda43, book, codes)
+        permits = {g["permit"] for g in prior["gaps"]}
+        if (
+            not book.strengths
+            or permits != book.strengths.permits.keys()
+            or permits & cohort
+            or prior["mapping"] != {"unknown": 3}
+            or current["mapping"] != {"mapped": 3}
+            or current["cohort_sha256"] != prior["cohort_sha256"]
+        ):
+            raise ValueError("Changed tablet cohort or unresolved strength")
+        strengths = {
+            "prior_profile_sha256": old_sha,
+            "cohort_sha256": current["cohort_sha256"],
+            "permits": sorted(permits),
+            "before": prior["mapping"],
+            "after": current["mapping"],
+        }
         replay["profile_sha256"] = binding["profile_sha256"]
         if (
             replay["cohort_sha256"] != fixed["cohort_sha256"]
@@ -248,6 +271,9 @@ def run(args):
         "tfda43": replay["source"],
         "codes_verified": len(seen),
         "profile_cohort": len(cohort),
+        "separate_tablet_cohort": strengths,
+        "pk_sha256": load_graph().pk_sha256,
+        "regulatory_sha256": load_graph().regulatory_sha256,
         "all_raw_rows_have_unambiguous_code_name": len(cohort) - len(raw_ambiguous),
         "profile_mapping": dict(replay["mapping"]),
         "unresolved_profiles": len(unresolved),

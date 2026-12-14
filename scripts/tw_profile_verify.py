@@ -169,6 +169,25 @@ def main():
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
     book, _ = load_profiles()
+    if book.strengths:
+        from tw_formulation_html import visible
+
+        for tablet in book.strengths.permits.values():
+            source = tablet.source
+            raw = (args.folder / f"{source.id}.html").read_bytes()
+            verify(source, raw)
+            text = visible(raw.decode("utf-8-sig"))
+            if raw.count('data-label="成分名稱"'.encode()) != 1 or any(
+                text.count(marker) != 1
+                for marker in [
+                    "中文品名" + source.title + "英文品名",
+                    f"9200081910EdoxabanTosilate{tablet.salt_mg}(asedoxabanfreebase.........{tablet.free_base_mg}MG)MG",
+                    "1.1有效成分及含量每顆膜衣錠含有15毫克，30毫克，60毫克edoxaban",
+                    "10.1作用機轉Lixiana®是一種具有高度選擇性、直接且可逆之第Xa凝血因子(FXa)抑制劑",
+                ]
+            ):
+                raise ValueError("Changed tablet strength or mechanism")
+            print(source.id, "tablet strength")
     for name, source in {**book.mechanism_sources, **book.alias_sources}.items():
         if isinstance(source, SaltIdentity):
             verify_salt(

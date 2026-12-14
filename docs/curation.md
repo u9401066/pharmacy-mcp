@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第三十六版](architecture/audits/tw-profile-gaps-r4-v36.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第三十七版](architecture/audits/tw-profile-gaps-r4-v37.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v36.json .cache/v36-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v35.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v37.json .cache/v37-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v36.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -639,6 +639,27 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/case
 cmp .cache/cases36.json docs/architecture/audits/tw-profile-cases-r11-v36.json
 ```
 
+### Edoxaban
+
+由 TFDA 第 43 項的 9200081910 選取全部三張清單內藥證。逐證核對 37 品名及劑型、39 仿單連結、43 每錠組成和官方頁面第 1.1、10.1 節。成分名稱與登記的兩個量分別保留，不自行換算。三份仿單都列三個規格，須依各藥證成分列區分。有效期限不代表仿單生效日。
+
+| 台灣藥證與官方仿單 | Edoxaban Tosilate 每錠 mg | 所列 edoxaban 游離鹼每錠 mg |
+|---|---:|---:|
+| [衛部藥輸字第026599號](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026599號) | 80.820 | 60 |
+| [衛部藥輸字第026600號](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026600號) | 40.410 | 30 |
+| [衛部藥輸字第026601號](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026601號) | 20.205 | 15 |
+
+在 r11 查詢 `{"query":"衛部藥輸字第026599號","sources":["tw-profile"],"context":{"interactor":"itraconazole","compare_permit":"衛部藥輸字第026600號"}}`。兩證各有 `tablet_strength.source`，`labels` 依藥證鍵分列。作用為直接可逆抑制 factor Xa，前驅藥欄未另判定。[微劑量研究](ddi-pk-tables.md)不回答市售劑量的影響幅度。未核對藥證、含量不一致、來源改版或重複列均停止。
+
+固定群組 1,178/1,402 不變，224 張待解。另列 `separate_tablet_cohort`，相同 r11 由 v36 的 0/3 到 v37 的 3/3。代碼核對由 124 增為 125。沒有增加原始研究連結、核准註記或已覆核仿單數。沿用健保 r2。新舊[固定案例](architecture/audits/tw-profile-cases-r11-v37.json)僅 profile_sha256 變更。
+
+原件依法取得後以藥證全名加 .html 放入機制來源目錄。沿用 PHARMACY_VERIFY_LABEL_DIR 暫存驗收。建表時先用下列指令更新固定報告，再跑完整度門檻。若要重播既有報告，另選新輸出路徑。
+
+```bash
+uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/gaps37.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v36.json --compact
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases37.json
+```
+
 ### 固定分母驗收
 
 原始碼發行包將 v17 至 v35 的 5,152 個缺口列位置指向 557 筆不同內容。完整報告與[共用列及版本索引](architecture/audits/tw-gap-history-r4-v17-35.json)均保留在 Git。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 19 份，按原始順序、SHA-256 與暫存原件逐一核對。舊版 v17–31 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
@@ -653,12 +674,12 @@ cmp .cache/history-v17-35.json docs/architecture/audits/tw-gap-history-r4-v17-35
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第三十五版、第三十六版。第二步固定第三十六版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v36.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第三十六版、第三十七版。第二步固定第三十七版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v37.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v36.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v37.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

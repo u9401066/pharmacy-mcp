@@ -88,6 +88,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214s-formulas",
         "20261214t-formulas",
         "20261214u-formulas",
+        "20261214n",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -192,6 +193,12 @@ class TaiwanProfileProvider:
             if s["id"] in {34, 36, 37, 39, 43, 104, 105, 106}:
                 cite(f"TFDA export {s['id']}", s["url"], s["sha256"])
         for p in data["products"]:
+            if strength := p.get("tablet_strength"):
+                warnings.append(
+                    "每錠鹽重與游離鹼量是同一成分的兩種標示，勿相加或套用微劑量研究換算。"
+                )
+                tablet = strength["source"]
+                cite(tablet["title"], tablet["url"], tablet["version"])
             if discrepancy := p.get("salt_conflict"):
                 cite(
                     p["permit"] + " · " + discrepancy["section"],
