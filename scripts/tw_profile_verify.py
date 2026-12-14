@@ -329,6 +329,39 @@ def verify_reviews(folder, batch):
         print(permit, len(item.documents), "observations", item.stop or "scoped dl")
 
 
+def verify_common_actives(item, active, raw):
+    """Check the shared panel and the independent flavor list without assigning numbers."""
+    from tw_formulation_html import visible
+
+    if item.shared.flavor_boxes:
+        header = "有效成分及含量EachCapsuleContains：有效成分及含量："
+        terms = {
+            "2808800110": "CodeinePhosphate",
+            "1212001813": "DL-MethylephedrineHydrochloride",
+            "2808000100": "Acetaminophen",
+            "0400000810": "ChlorpheniramineMaleate",
+            "4800001420": "Guaifenesin",
+        }
+        flavors = item.shared.marks
+    else:
+        header = "有效成分及含量每錠含(EachTabletcontains):"
+        terms = {"2808000100": "Acetaminophen", "2820009450": "CaffeineAnhydrous"}
+        flavors = sorted(["原味", "蘋果", "鳳梨"])
+    expected = header + "".join(
+        f"{name}|{item.mg_by_code[code]}mg" for code, name in terms.items()
+    )
+    html = visible(raw.decode("utf-8-sig"))
+    section = html.split("1.2其他成分(賦形劑)")
+    if (
+        set(terms) != item.mg_by_code.keys()
+        or re.sub(r"[.]{2,}|…+", "|", active) != expected
+        or len(section) != 2
+        or "2用途" not in section[1]
+        or sorted(re.findall(r"([一-龥]+)：", section[1].split("2用途")[0])) != flavors
+    ):
+        raise ValueError("Changed common actives or excipient groups")
+
+
 def verify_packages(folder, batch):
     from tw_small_products import extract
 
@@ -343,6 +376,12 @@ def verify_packages(folder, batch):
             if doc.section_sha256:
                 raw = read(doc, "html")
                 active = extract(permit, raw)
+                if item.shared:
+                    verify_common_actives(item, active, raw)
+                if eq := item.declared_equivalent:
+                    term = f"Caffeineanhydrous{eq.registered_mg}mg(eq.toCaffeine{eq.equivalent_mg}mg)"
+                    if active.count(term) != 1:
+                        raise ValueError("Changed registered or equivalent mass")
                 if item.basis == "pack":
                     from tw_formulation_followup import NAMES
                     from tw_formulation_html import parse_line, visible
@@ -408,10 +447,8 @@ def main():
         verify_shared_liquids(args.folder, book.shared_liquids)
     if book.reviews:
         verify_reviews(args.folder, book.reviews)
-    if book.packages:
-        verify_packages(args.folder, book.packages)
-    if book.unit_reviews:
-        verify_packages(args.folder, book.unit_reviews)
+    for package_batch in book.package_batches():
+        verify_packages(args.folder, package_batch)
     if book.strengths:
         from tw_formulation_html import visible
 

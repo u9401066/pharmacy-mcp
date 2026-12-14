@@ -133,10 +133,7 @@ async def replay():
     shared = book.shared_liquids.permits if book.shared_liquids else {}
     additional.extend((p, "mapped", None, None) for p in shared)
     packages = {
-        p: item
-        for batch in (book.packages, book.unit_reviews)
-        if batch
-        for p, item in batch.permits.items()
+        p: item for batch in book.package_batches() for p, item in batch.permits.items()
     }
     additional.extend(
         (p, e.previous_mapping if e.stop else "mapped", None, None)
@@ -377,6 +374,18 @@ async def replay():
                 )
             ):
                 raise ValueError("Changed package review")
+            if package.shared:
+                groups = product["variant_rows"]
+                if (
+                    list(groups) != package.shared.marks
+                    or any(
+                        len(rows) != len(package.mg_by_code) for rows in groups.values()
+                    )
+                    or sorted(n for rows in groups.values() for n in rows)
+                    != sorted(c["row"] for c in product["components"])
+                ):
+                    raise ValueError("Incomplete package group")
+                multi["variant_rows"] = groups
             multi["package_review"] = product["package_review"]
         if permit in reviews:
             review = reviews[permit]

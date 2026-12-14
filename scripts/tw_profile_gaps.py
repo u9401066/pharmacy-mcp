@@ -56,8 +56,7 @@ def reconcile(db, source_file, book, cohort_codes):
             permit in book.unit_stops
             or permit in book.units
             or (book.reviews and permit in book.reviews.permits)
-            or (book.packages and permit in book.packages.permits)
-            or (book.unit_reviews and permit in book.unit_reviews.permits)
+            or any(permit in batch.permits for batch in book.package_batches())
             or (book.strengths and permit in book.strengths.permits)
             or permit in book.salt_conflicts
             or any(permit in getattr(b, "stops", {}) for b in book.combinations)

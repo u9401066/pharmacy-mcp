@@ -39,7 +39,41 @@ class AliasCheck(Strict):
     finding: str
 
 
+class DeclaredEquivalent(Strict):
+    scope: Literal["label_statement_only"]
+    code: Literal["2820000450"]
+    registered_mg: Literal["1.37"]
+    description: Literal["(eq to CAFFEINE 1.5MG)"]
+    equivalent_mg: Literal["1.5"]
+
+
+class SharedActives(Strict):
+    scope: Literal["common_actives_only"]
+    additive: Literal[False]
+    marks: list[str]
+    flavor_boxes: dict[str, Digest] | None
+
+    def supported(self, basis: str, prior: str | None, panels: list[Digest]) -> bool:
+        if self.flavor_boxes is None:
+            return (
+                prior == "numbered_groups"
+                and basis == "tablet"
+                and self.marks
+                == ["EACH TABLET CONTAINS" + n for n in ("", "(2)", "(3)")]
+                and len(set(panels)) >= 3
+            )
+        return (
+            prior == "missing_basis"
+            and basis == "capsule"
+            and self.marks == sorted(self.flavor_boxes)
+            and len(set(self.flavor_boxes.values())) == len(self.marks) == 6
+            and set(self.flavor_boxes.values()) <= set(panels)
+        )
+
+
 class PackageReview(Strict):
+    declared_equivalent: DeclaredEquivalent | None = None
+    shared: SharedActives | None = None
     jurisdiction: Literal["TW"]
     effective_on: None
     review: Literal["unreviewed"]
@@ -66,6 +100,8 @@ class PackageReview(Strict):
     stop: (
         Literal[
             "package_mass",
+            "strength_conflict",
+            "flavor_scope",
             "extra_rows",
             "unclear_panel",
             "salt_conflict",
@@ -173,12 +209,7 @@ class PackageReview(Strict):
             ):
                 return False
             multiplier = Decimal(self.pack_g)
-        elif (
-            self.prior_stop not in {"basis_typo", "missing_basis"}
-            or self.pack_g
-            or self.registered_basis
-            or self.weight_box
-        ):
+        elif self.pack_g or self.registered_basis or self.weight_box:
             return False
         if (
             self.previous_mapping != "ambiguous"
@@ -192,27 +223,66 @@ class PackageReview(Strict):
             or not self.basis
             or self.form not in forms[self.basis]
             or self.code
-            or not self.mark
             or not self.mg_by_code
-            or len(rows) != len(self.mg_by_code)
+            or self.difference
             or {r["raw"]["成分代碼"] for r in rows} != self.mg_by_code.keys()
-            or len({r["ingredient"] for r in rows}) != len(rows)
+            or len({r["ingredient"] for r in rows}) != len(self.mg_by_code)
         ):
             return False
+        eq = self.declared_equivalent
+        if self.shared:
+            if (
+                self.mark
+                or eq
+                or not all(d.section_sha256 for d in inserts)
+                or not self.shared.supported(
+                    self.basis, self.prior_stop, self.basis_boxes
+                )
+            ):
+                return False
+            marks = self.shared.marks
+        else:
+            if not self.mark:
+                return False
+            if eq:
+                if (
+                    self.prior_stop != "equivalent_mass"
+                    or self.basis != "mL"
+                    or self.mark != "EACH ML CONTAINS:"
+                    or self.mg_by_code.get(eq.code) != eq.registered_mg
+                ):
+                    return False
+            elif self.prior_stop == "heading":
+                if self.basis != "capsule" or self.mark != "EACH CAPSULE CONTAINS:":
+                    return False
+            elif self.basis != "pack" and self.prior_stop not in {
+                "basis_typo",
+                "missing_basis",
+            }:
+                return False
+            marks = [self.mark]
+        # Require the full Cartesian product, not just equal total row counts.
+        pending = {(mark, code) for mark in marks for code in self.mg_by_code}
         for row in rows:
             raw = row["raw"]
-            amount = self.mg_by_code[raw["成分代碼"]]
+            code = raw["成分代碼"]
+            key = (raw["處方標示"], code)
+            amount = self.mg_by_code[code]
+            descriptions = ("", amount) if multiplier == 1 else ("",)
+            if eq and code == eq.code:
+                descriptions = (eq.description,)
             if (
                 row["mapping_status"] != "matched"
                 or not row["ingredient"]
-                or raw["處方標示"] != self.mark
+                or key not in pending
                 or raw["含量單位"] != "MG"
-                or raw["含量描述"] not in (("", amount) if multiplier == 1 else ("",))
+                or raw["含量描述"] not in descriptions
                 or Decimal(raw["含量"]) * multiplier != Decimal(amount)
                 or Decimal(amount) <= 0
             ):
                 return False
-        return True
+            pending.remove(key)
+        return not pending
 
     def material(self) -> Record:
         if self.stop or not self.code or not self.registered or not self.mg_by_code:
@@ -245,7 +315,7 @@ class PackageBatch(Strict):
 
 
 class UnitBatch(Strict):
-    version: Literal["tw-profile/43"]
+    version: Literal["tw-profile/43", "tw-profile/44"]
     base_sha256: Digest
     exports: list[dict[str, Digest]]
     permits: dict[str, PackageReview]

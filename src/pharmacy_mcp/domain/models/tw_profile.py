@@ -586,9 +586,10 @@ class Profiles(Strict):
         "tw-profile/41",
         "tw-profile/42",
         "tw-profile/43",
+        "tw-profile/44",
     ]
     packages: PackageBatch | None = None
-    unit_reviews: UnitBatch | None = None
+    unit_reviews: tuple[UnitBatch, ...] = ()
     reviews: ReviewBatch | None = None
     shared_liquids: SharedLiquidBatch | None = None
     units: dict[str, OralUnit] = Field(default_factory=dict)
@@ -1156,6 +1157,9 @@ class Profiles(Strict):
             ):
                 raise ValueError("Unverified label version")
 
+    def package_batches(self) -> tuple[PackageBatch | UnitBatch, ...]:
+        return (self.packages, *self.unit_reviews) if self.packages else ()
+
     def formula_batches(self) -> tuple[FormulationBatch, ...]:
         return tuple(
             b
@@ -1481,9 +1485,14 @@ class Profiles(Strict):
                 "ingredient_name_conflict",
             ):
                 result["alias_check"] = alias.model_dump(mode="json")
-            package = self.packages.permits.get(record["permit"])
-            if self.unit_reviews and not package:
-                package = self.unit_reviews.permits.get(record["permit"])
+            package = next(
+                (
+                    b.permits[record["permit"]]
+                    for b in self.package_batches()
+                    if record["permit"] in b.permits
+                ),
+                None,
+            )
             if package:
                 if not package.matches(record, result, self.packages.exports):
                     if result["mapping"] == "mapped":
@@ -1499,6 +1508,13 @@ class Profiles(Strict):
                 if "page_stop" in result:
                     result["prior_package_stop"] = result.pop("page_stop")
                     result.pop("formulation_stop")
+                if package.shared:
+                    result["variant_rows"] = {
+                        mark: [
+                            c["row"] for c in components if c["raw"]["處方標示"] == mark
+                        ]
+                        for mark in package.shared.marks
+                    }
                 if package.code:
                     result["materials"] = package.material()
                     for row in components:

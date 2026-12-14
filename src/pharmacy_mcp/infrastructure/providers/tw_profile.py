@@ -99,6 +99,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214v-formulas",
         "20261214w-formulas",
         "20261214x-formulas",
+        "20261214y-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -160,25 +161,41 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             book = book.model_copy(
                 update={"packages": packages, "version": packages.version}
             )
-        elif key == "20261214x-formulas":
-            raw = read_batch("tw_profile_formulations_20261214x.json")
+        elif key in {"20261214x-formulas", "20261214y-formulas"}:
+            number, fingerprint = {
+                "20261214x": (
+                    43,
+                    "3614a4039b59336daded38124d283b0f27def72aaa9f24e9c87e53732c0e49e7",
+                ),
+                "20261214y": (
+                    44,
+                    "3a2caddf90b9aea782fe33e2f0cb608810c47b6c187116834225d7956d4f6a91",
+                ),
+            }[date]
+            raw = read_batch(f"tw_profile_formulations_{date}.json")
             units = UnitBatch.model_validate_json(raw)
             if (
-                book.version != "tw-profile/42"
+                book.version != f"tw-profile/{number - 1}"
+                or units.version != f"tw-profile/{number}"
                 or not book.packages
                 or units.exports != book.packages.exports
-                or not units.permits.keys().isdisjoint(book.packages.permits)
+                or any(
+                    not units.permits.keys().isdisjoint(batch.permits)
+                    for batch in book.package_batches()
+                )
                 or any(
                     item.code or not (item.stop or item.basis_boxes)
                     for item in units.permits.values()
                 )
                 or units.base_sha256 != digest.hexdigest()
-                or hashlib.sha256(raw).hexdigest()
-                != "3614a4039b59336daded38124d283b0f27def72aaa9f24e9c87e53732c0e49e7"
+                or hashlib.sha256(raw).hexdigest() != fingerprint
             ):
                 raise ValueError("Changed unit observations or baseline")
             book = book.model_copy(
-                update={"unit_reviews": units, "version": units.version}
+                update={
+                    "unit_reviews": (*book.unit_reviews, units),
+                    "version": units.version,
+                }
             )
         elif date != key:
             raw = read_batch(f"tw_profile_formulations_{date}.json")
@@ -357,6 +374,10 @@ class TaiwanProfileProvider:
                     + package.get("next_step", "")
                     + "包裝由 Agent 逐欄轉錄，未獨立覆核。"
                 )
+                if package.get("shared"):
+                    warnings.append(
+                        "各組僅共用有效成分與每單位含量，不推論口味對應、賦形劑、供應或可替代性。"
+                    )
                 if package.get("code") and not package.get("stop"):
                     warnings.append(
                         "僅核對每毫升登記重量。甘草萃取物未確認物種、萃取比例或甘草酸含量，不推論分子標的或交互作用。"

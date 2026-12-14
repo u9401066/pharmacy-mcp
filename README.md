@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Common actives and conflicting strengths](docs/curation.md#common-actives) show how six flavors yield five ingredient queries from 30 rows and why conflicting package and insert strengths stop a lookup. Fixed coverage reached 1,198/1,402 (85.45%).
+
 [Unit evidence](docs/curation.md#unit-evidence) separates per-gram registration from per-pack content and traces per-mL, tablet and capsule amounts. Eight of 17 reviews resolved ambiguity, bringing fixed coverage to 1,194/1,402 (85.16%).
 
 [Package reviews](docs/curation.md#package-reviews) add three liquid formulations, bringing fixed coverage to 1,186/1,402. Five package discrepancies and two unresolved ASTRAZAN annotations remain visible.

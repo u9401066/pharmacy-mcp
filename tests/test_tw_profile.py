@@ -352,7 +352,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/43"
+    assert data["schema"] == "tw-profile/44"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -1679,7 +1679,7 @@ def test_pack_requires_the_documented_mass_and_all_six_per_gram_rows():
     before, _ = load_profiles("20261214w-formulas")
     book, _ = load_profiles()
     p = "衛署藥製字第049630號"
-    item = book.unit_reviews.permits[p]
+    item = book.unit_reviews[0].permits[p]
     first, latest, *boxes = item.documents
     assert first.section_sha256 == latest.section_sha256
     edges = [
@@ -1731,7 +1731,7 @@ def test_pack_requires_the_documented_mass_and_all_six_per_gram_rows():
         "edges_truncated": False,
         "facts": [],
         "facts_truncated": False,
-        "formula_exports": book.unit_reviews.exports[0],
+        "formula_exports": book.unit_reviews[0].exports[0],
     }
     old = before.resolve(record)
     product = book.resolve(record)
@@ -1748,7 +1748,7 @@ def test_pack_requires_the_documented_mass_and_all_six_per_gram_rows():
         {"mg_by_code": {**item.mg_by_code, "1212002310": "1"}},
     ):
         assert not item.model_copy(update=change).matches(
-            record, old, book.unit_reviews.exports
+            record, old, book.unit_reviews[0].exports
         )
     for index, key, value in [
         (1, "box_urls", [boxes[0].url]),
@@ -1760,3 +1760,65 @@ def test_pack_requires_the_documented_mass_and_all_six_per_gram_rows():
         altered["edges"][index]["attributes"][key] = value
         blocked = book.resolve(altered)
         assert blocked["mapping"] != "mapped" and not blocked["interaction_queries"]
+
+
+def test_flavor_groups_require_each_panel_and_each_ingredient_once():
+    from copy import deepcopy
+
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles()
+    batch = book.unit_reviews[-1]
+    permit = "衛署藥製字第050211號"
+    item = batch.permits[permit]
+    first, latest, *boxes = item.documents
+    assert first.section_sha256 == latest.section_sha256
+    links = {"insert_urls": [first.url], "box_urls": [d.url for d in boxes]}
+    rows = [
+        {
+            "mapping_status": "matched",
+            "ingredient": code,
+            "raw": {
+                "成分代碼": code,
+                "含量": amount,
+                "含量單位": "MG",
+                "含量描述": "",
+                "處方標示": mark,
+            },
+        }
+        for mark in item.shared.marks
+        for code, amount in item.mg_by_code.items()
+    ]
+    assert len(rows) == 30 and item.matches_unit(links, rows)
+    assert not item.matches_unit(links, rows[:-1])
+    changed = deepcopy(rows)
+    changed[0]["raw"]["處方標示"] = item.shared.marks[-1]
+    assert not item.matches_unit(links, changed)
+    changed = deepcopy(rows)
+    changed[-1]["raw"]["含量"] = "99"
+    assert not item.matches_unit(links, changed)
+    unbound = item.model_copy(deep=True)
+    del unbound.shared.flavor_boxes["香檳口味"]
+    assert not unbound.matches_unit(links, rows)
+    assert not item.matches_unit(
+        {"insert_urls": [first.url], "box_urls": [boxes[0].url]}, rows
+    )
+
+
+def test_equivalence_is_a_declaration_and_strength_conflicts_remain_open():
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles()
+    cases = book.unit_reviews[-1].permits
+    liquid = cases["衛署藥製字第031492號"]
+    eq = liquid.declared_equivalent
+    assert liquid.mg_by_code[eq.code] == eq.registered_mg == "1.37"
+    assert eq.equivalent_mg == "1.5"
+    powder = cases["衛署藥製字第050169號"]
+    assert powder.stop == "strength_conflict" and powder.mg_by_code is None
+    assert powder.difference["insert_mg_per_g"] == "20"
+    assert powder.difference["box_mg_per_g"] == "30"
+    pack = cases["衛署藥製字第024082號"]
+    assert pack.stop == "package_mass" and pack.mg_by_code is None
+    assert pack.difference["registered_pack_g"] == "1.2"
+    assert pack.difference["box_pack_g"] == "1.4"
