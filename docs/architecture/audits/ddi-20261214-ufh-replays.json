@@ -1,0 +1,36 @@
+{
+  "from": "87d8993aced1168793192ed87318a2400153aa45c46fffee1b62a0c332e88ef7",
+  "to": "affe3bf6217339f0f3dbe6c2e6486d70246dfaf66d60df2c1d4a98d40af56a1f",
+  "reports": [
+    {
+      "baseline": "tw-profile-cases-r12-v83.json",
+      "field": "ddi_snapshot",
+      "baseline_sha256": "afe154044f6f028e7bb84173915e6795525d3ab8c8383cdfbcd9e5ffe1eb35f9",
+      "replay_sha256": "9517667e2cad3d8ea155f6b3cc769308253b844cae71fbcf00cbf508f1413ad0"
+    },
+    {
+      "baseline": "ddi-20261214-case-replay-v83.json",
+      "field": "graph",
+      "baseline_sha256": "c275605c6f7f6136a254c8b9d83f1d60ee369142755b36a2fc15e6e9fb815807",
+      "replay_sha256": "f412f772b1856467b5764f71baf8e35f011e74d5b867a5fa9953031d76030bde"
+    },
+    {
+      "baseline": "ddi-20261214-scope-v83.json",
+      "field": "graph",
+      "baseline_sha256": "040982171eadf43377328863e5f6f0c3f27fea2c83d98dd77e128f49c1886863",
+      "replay_sha256": "929c8f2a31f5a13f7e5758e66f66533c2a3a6146f2d31718d1fa585f7652bed1"
+    },
+    {
+      "baseline": "ddi-20261214-caffeine-v83.json",
+      "field": "current_ddi",
+      "baseline_sha256": "e36514607bd7e6092d9fbb08d39952bdba9bdde689e91e91a69b452a493000b0",
+      "replay_sha256": "64665831fdc39d53aae2020f8e3c1e545be50333277f7137319e67c61a4abda5"
+    },
+    {
+      "baseline": "ddi-20261214-inr-product-v83.json",
+      "field": "current_ddi",
+      "baseline_sha256": "de03e3f47469706826aac29d8e8c68da93ace644968129ff636fff2fbce4f44f",
+      "replay_sha256": "2e8183dbd74a0acc10f2be4e219127b4741d5b7b790cbb55947916a366e134c7"
+    }
+  ]
+}

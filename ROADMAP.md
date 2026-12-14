@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 長期目標
 
+[未分段肝素](docs/architecture/ddi-evidence.md#ufh)已核對兩項研究的給藥方案與事件歸屬。下一步追查事件時點、兩藥仍有作用的分母和可比較的未加肝素組。
+
 [逐證驗收](docs/curation.md#endpoint-replay)已重播 314 張有新研究連結及 171 張停止案例。後續須保留處方限定的成分對照，研究的模型與人數均以原始研究為準。
 
 [v83](docs/curation.md#endpoint-evidence) 分開查詢誘發咳嗽、自然咳嗽、痰液性質、示蹤清除率與胃部動物模型。固定配對仍有 37 群、432 組缺研究連結。下一步確認每項研究的模型與人體終點，追查 ethenzamide 人體代謝與止痛資料。

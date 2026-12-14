@@ -1,8 +1,34 @@
 # 交互作用機制圖譜與文獻回查
 
+## UFH
+
+從[消融案例](#ablation)查到 apixaban 與 heparin 後，按 PMID 比對同一研究的給藥、分母與事件。兩篇都明示術中使用未分段肝素（UFH）。沒有可比較的未加 UFH 組，也沒有足以確認出血當時兩藥仍有作用的資料。
+
+| 原文位置 | 能回答的問題 | 禁止的推論 |
+|---|---|---|
+| [36983237](https://pmc.ncbi.nlm.nih.gov/articles/PMC10054854/)，表 1、2.1、3.6 | 單中心回溯研究共 40 人，當晨服 apixaban 的 20 人中，1 人術後發生軟顎出血。 | 全麻探查不能直接視為已依 ISTH 分級。 |
+| [32528566](https://pmc.ncbi.nlm.nih.gov/articles/PMC7280006/)，表 1、2.4、2.6、3.1、3.4 | 配對後持續用藥組 136 人中 41 人使用 apixaban，30 日追蹤有 1 例穿刺處假性動脈瘤列為重大出血。 | 同組另一例重大出血為 rivaroxaban。六例輕微出血未按藥物列出。手術日換用 dabigatran 的人不計入 41 人。 |
+
+查詢時保留兩種終點，不能合算成 2/61。2026-12-14 用 PubMed Search MCP 擴大檢索，消融式命中 39 筆，重疊式命中 10 筆，可能重複。[批次原件](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/ddi_batches/20261214-z02-ufh.json)保存搜尋式和兩篇原文的指紋。另查到的 [29021846](https://pmc.ncbi.nlm.nih.gov/articles/PMC5634723/) 停當晨劑量，[31624510](https://pmc.ncbi.nlm.nih.gov/articles/PMC6786984/) 間隔至少 24 小時，[34196416](https://pmc.ncbi.nlm.nih.gov/articles/PMC8364723/) 表 3 為凝血時間，均未當成持續用藥的出血資料。
+
+[本批差異](audits/ddi-20261214-ufh.json)為 109 → 111 篇，固定 110/117 組連結。[待追查](audits/ddi-20261214-actions-ufh.json)保留八個終點和六組差異。[完整度](audits/tw-20261214-completeness-r12-v83-ufh.json)仍未達標。台灣藥證成分對照維持 1,231/1,402。[重播指紋](audits/ddi-20261214-ufh-replays.json)記錄 495 個藥證案例及四份交互作用報告的前後 SHA-256。重播與舊版僅差指定欄位中的圖譜指紋，沿用原報告。下列指令可核對藥證輸出，應符合第一筆 replay_sha256。
+
+```sh
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r12.db .cache/ufh-cases.json
+sha256sum .cache/ufh-cases.json
+```
+
+
+```sh
+uv run --locked python scripts/ddi_update.py audit .cache/ufh-before.json --through 20261214-z01-ablation
+uv run --locked python scripts/ddi_update.py audit .cache/ufh-after.json --through 20261214-z02-ufh
+uv run --locked python scripts/ddi_update.py diff .cache/ufh-before.json .cache/ufh-after.json .cache/ufh.json
+cmp .cache/ufh.json docs/architecture/audits/ddi-20261214-ufh.json
+```
+
 ## Ablation
 
-用 `{"query":"衛部藥輸字第026124號","sources":["tw-profile"],"context":{"interactor":"heparin"}}` 查 r11。沒有台灣索引時，用 `{"query":"apixaban","sources":["ddi-evidence"],"context":{"partner":"heparin"}}`。兩路都會找到四篇文獻並保留 `partial`。DOI 指向單篇論文，配對仍會帶回其他研究，請依 PMID 讀取對應的 `studies`。
+用 `{"query":"衛部藥輸字第026124號","sources":["tw-profile"],"context":{"interactor":"heparin"}}` 查 r12。沒有台灣索引時，用 `{"query":"apixaban","sources":["ddi-evidence"],"context":{"partner":"heparin"}}`。兩路都會找到六篇文獻並保留 `partial`。DOI 指向單篇論文，配對仍會帶回其他研究，請依 PMID 讀取對應的 `studies`。
 
 | 原始研究 | 可引用的結果 | 停止條件 |
 |---|---|---|
@@ -17,7 +43,7 @@ PubMed Search MCP 0.12.0 於 2026-12-14 執行 `unified_search`，來源 pubmed�
 (AXAFA-AFNET[tiab] AND apixaban[tiab] AND ablation[tiab])
 ```
 
-[收錄批次](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/ddi_batches/20261214-z01-ablation.json)保留後續檢索、題名未命中警告、摘要與全文指紋。改以 PMID、DOI 及作者查得結果論文，經 Europe PMC XML 核對 Methods 和 Table 3。28130378 僅為設計，29021846 研究停晨劑後殘餘濃度，28846806 術日中斷，均不併入持續治療組。後兩篇未取得可複核的 XML。
+[收錄批次](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/ddi_batches/20261214-z01-ablation.json)保留後續檢索、題名未命中警告、摘要與全文指紋。改以 PMID、DOI 及作者查得結果論文，經 Europe PMC XML 核對 Methods 和 Table 3。28130378 僅為設計，29021846 研究停晨劑後殘餘濃度，28846806 術日中斷，均不併入持續治療組。初次查詢未取得後兩篇可複核的 XML，後續已查到 29021846 原文。
 
 [固定分母差異](audits/ddi-20261214-ablation.json)為 106 → 109 篇，110/117 組有連結，七組仍缺。另有八個終點及六組差異，清單有重疊。下一步查明實際 UFH 重疊時段、期內出血人數及同時暴露分母。估算肝素增加的風險還需要適當對照。
 
@@ -66,7 +92,7 @@ uv run --locked python scripts/ddi_label_history.py .cache/aciphex --observed 20
 - P08124 須找到 simvastatin 或其酸型實測組，其他 statin 的暴露量不能移用。
 - E3810-A001-102 須核對申辦者原報告與標示沿革。維持量相差十倍，採樣點仍不明，保留差異並停止劑量推論。
 
-[本次追查清單](audits/ddi-20261214-actions-aciphex.json)以[原始搜尋待辦](audits/ddi-20261214-ablation-queue.json)為基線，逐一重播 14 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，五組沿用原先的追查方向。消融研究已計入搜尋紀錄，8 項終點與 6 項差異仍未解。
+[本次追查清單](audits/ddi-20261214-actions-ufh.json)以[原始搜尋待辦](audits/ddi-20261214-ufh-queue.json)為基線，逐一重播 14 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，五組沿用原先的追查方向。消融研究已計入搜尋紀錄，8 項終點與 6 項差異仍未解。
 
 | 後續證據 | 組數 | 判讀例 |
 |---|---:|---|
@@ -77,8 +103,8 @@ uv run --locked python scripts/ddi_label_history.py .cache/aciphex --observed 20
 | 原始查證紀錄 | 5 | apixaban 與 heparin 仍須確認實際同時暴露與出血事件分母 |
 
 ```sh
-uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-ablation-queue.json .cache/actions.json
-cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-aciphex.json
+uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-ufh-queue.json .cache/actions.json
+cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-ufh.json
 ```
 
 輸出使用新檔名。來源清單和本機圖譜不一致、結果截斷、雙向資料不同或衝突消失時停止。新搜尋批次需另行建立 review-queue 並比較差異，保留歷史清單。藥審、表格、病例及範圍資料各自固定來源指紋。這份衍生清單保留在 Git，可由原始碼發行包重建。

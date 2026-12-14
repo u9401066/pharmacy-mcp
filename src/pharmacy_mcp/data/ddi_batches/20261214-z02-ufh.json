@@ -1,0 +1,183 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261214-z02-ufh",
+  "observed": "2026-12-14",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "af": {
+      "query": "(apixaban[tiab] AND (heparin[tiab] OR UFH[tiab]) AND ablation[tiab])",
+      "observed": "2026-12-14",
+      "limit": 50,
+      "pmids": [
+        "30949848",
+        "31104262",
+        "32782635",
+        "27917710",
+        "37809237",
+        "30460702",
+        "26836793",
+        "28735423",
+        "25515868",
+        "29766866",
+        "26733617",
+        "32706992",
+        "32012701",
+        "25881495",
+        "29021846",
+        "32681991",
+        "28846806",
+        "32528566",
+        "32459011",
+        "34921561",
+        "31624510",
+        "31701593",
+        "37073479",
+        "32808083",
+        "26292959",
+        "30590600",
+        "34575348",
+        "26766541",
+        "26994940",
+        "36983237",
+        "27435077",
+        "26888266",
+        "28466408",
+        "27389243",
+        "41135789",
+        "28972957",
+        "26761969",
+        "28294916",
+        "23997448"
+      ],
+      "total": 39,
+      "warnings": []
+    },
+    "overlap": {
+      "query": "(apixaban[tiab] AND (unfractionated heparin[tiab] OR UFH[tiab]) AND (overlap[tiab] OR concurrent[tiab] OR concomitant[tiab] OR uninterrupted[tiab]))",
+      "observed": "2026-12-14",
+      "limit": 50,
+      "pmids": [
+        "39089758",
+        "23292752",
+        "37614288",
+        "31624510",
+        "32012701",
+        "36983237",
+        "34196416",
+        "32528566",
+        "43081170",
+        "42261490"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "ablationUFH": {
+      "query": "(34196416[pmid] OR 36983237[pmid] OR 32528566[pmid] OR 34575348[pmid] OR 27389243[pmid] OR 32782635[pmid] OR 32012701[pmid] OR 31624510[pmid] OR 29021846[pmid])",
+      "observed": "2026-12-14",
+      "limit": 12,
+      "pmids": [
+        "32782635",
+        "31624510",
+        "32012701",
+        "29021846",
+        "27389243",
+        "36983237",
+        "34575348",
+        "34196416",
+        "32528566"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "priorLead": {
+      "query": "28130378[pmid]",
+      "observed": "2026-12-14",
+      "limit": 1,
+      "pmids": [
+        "28130378"
+      ],
+      "total": 1,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "36983237": {
+      "pmid": "36983237",
+      "title": "Study of Modifications Induced by Continued Direct Oral Anticoagulant Therapy during Atrial Fibrillation Ablation Procedures on Standard Hemostasis Parameters.",
+      "year": "2023",
+      "doi": "10.3390/jcm12062236",
+      "abstract_sha256": "9dcd9734f39b29c1432f353b94a6277e85a11b7b27ebe4e68312f62c88ada2b1",
+      "pmcid": "PMC10054854",
+      "xml_sha256": "04f497c72d478656310786cc60da41051d04ac0c4de4546080f0f00377a8af26"
+    },
+    "32528566": {
+      "pmid": "32528566",
+      "title": "Comparison of effectiveness and safety between uninterrupted direct oral anticoagulants with and without switching to dabigatran in atrial fibrillation ablation.",
+      "year": "2020",
+      "doi": "10.1002/joa3.12333",
+      "abstract_sha256": "095bb55af1710685f7ed86967092956feb921259a8104fab411d6fd2517b2340",
+      "pmcid": "PMC7280006",
+      "xml_sha256": "7ddd757854d37b24c50d530903f9b9f1d45285f4b6433116a5ad0bbcbeae5a6d"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "已查得當晨或持續 apixaban 加術中 UFH 的術後出血及 30 日重大出血，兩研究均無未加 UFH 對照，無法判定重疊期事件數或額外風險。",
+        "next_step": "查事件時間、UFH 停用或逆轉時間、重疊期暴露分母與可比的未加 UFH 組。分開術前停藥、序貫換藥、檢驗指標及未明示肝素類型的研究。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "apixaban",
+        "heparin"
+      ],
+      "searches": [
+        "af",
+        "overlap",
+        "ablationUFH",
+        "priorLead"
+      ],
+      "findings": [
+        {
+          "pmid": "36983237",
+          "design": "observational",
+          "relation": "supporting_endpoint",
+          "endpoint": "AF ablation, postprocedural soft palate bleeding",
+          "direction": "reported",
+          "observation": "單中心回溯研究。apixaban 當晨未停，房間隔穿刺後立即給未分段肝素（UFH）。術後軟顎出血個案需全麻內視鏡探查，未依 ISTH 分級，未明示事件時仍有兩藥作用。不可用整體 40 人作分母。",
+          "pathways": [],
+          "measurements": {
+            "cohort_n": 40.0,
+            "apixaban_n": 20.0,
+            "apixaban_postprocedure_soft_palate_bleeds": 1.0
+          },
+          "locator": "Table 1 and sections 2.1, 3.6"
+        },
+        {
+          "pmid": "32528566",
+          "design": "observational",
+          "relation": "supporting_endpoint",
+          "endpoint": "AF ablation, ISTH major bleeding within 30 days",
+          "direction": "reported",
+          "observation": "傾向分數配對後，術中給 UFH，持續用藥組的兩例重大出血僅穿刺處假性動脈瘤明示 apixaban，另例為 rivaroxaban。六例輕微出血未依藥物拆分。手術日換用 dabigatran 者排除。未明示事件發生於兩藥重疊期間。",
+          "pathways": [],
+          "measurements": {
+            "matched_uninterrupted_n": 136.0,
+            "matched_uninterrupted_major_bleeds": 2.0,
+            "matched_uninterrupted_apixaban_n": 41.0,
+            "matched_uninterrupted_apixaban_major_bleeds": 1.0,
+            "follow_up_days": 30.0
+          },
+          "locator": "TABLE 1 and Methods, Patient characteristics, Follow-up complications"
+        }
+      ],
+      "lead_pmids": [
+        "29021846",
+        "28846806",
+        "28130378",
+        "31624510",
+        "34196416"
+      ]
+    }
+  ]
+}

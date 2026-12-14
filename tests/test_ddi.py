@@ -317,7 +317,7 @@ async def test_follow_up_scope_is_explicit_in_either_direction():
     )
     assert sum(d["scope"] == "endpoint" for d in snapshot["open"]) == 8
     updated = EvidenceBatch.model_validate_json(
-        read_batch("ddi_batches/20261214-z01-ablation.json")
+        read_batch("ddi_batches/20261214-z02-ufh.json")
     )
     (change,) = updated.decisions
     for item in snapshot["open"]:
@@ -904,9 +904,7 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = (
-        SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-ablation-queue.json"
-    )
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-ufh-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
     assert result["pairs"] == 117 and result["counts"] == {"endpoint": 8, "signal": 6}
@@ -965,7 +963,9 @@ def test_ablation_bleeding_definitions_and_ufh_assays_stay_separate():
     assert delta["fixed_pairs"] == 117 and delta["added_pairs"] == []
     assert delta["linked_before"] == delta["linked_after_on_baseline"] == 110
     assert len(delta["unlinked"]) == 7 and len(delta["open"]) == 14
-    pair = lookup("heparin", partner="apixaban")
+    pair = load_graph("20261214-z01-ablation").lookup(
+        "heparin", DDIFilters(partner="apixaban"), 10
+    )
     assert set(pair["research"]) == {"38803134", "29579168", "31104262", "28735423"}
     assert pair["research"]["29579168"]["checked"] == "fulltext_section"
     assert lookup("10.1093/eurheartj/ehy176", system="doi")["doi_match"]["pmids"] == [
@@ -1097,3 +1097,38 @@ def test_label_replay_rejects_reversed_endpoints_changed_sources_and_repeated_te
         (tmp_path / tag / "index.json").write_text(tag)
     with pytest.raises(ValueError, match="Changed source"):
         ops["paired"](tmp_path, "index.json")
+
+
+def test_ufh_events_stay_with_their_exposure_window_and_denominator():
+    cli = runpy.run_path(str(SCRIPT))
+    before = cli["audit"]("20261214-z01-ablation")
+    after = cli["audit"]("20261214-z02-ufh")
+    delta = cli["diff"](before, after)
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-ufh.json"
+    assert json.loads(json.dumps(delta)) == json.loads(path.read_bytes())
+    assert (before["papers"], after["papers"]) == (109, 111)
+    assert delta["fixed_pairs"] == 117
+    assert delta["linked_before"] == delta["linked_after_on_baseline"] == 110
+    assert len(delta["open"]) == 14 and len(delta["unlinked"]) == 7
+    for a, b in (("apixaban", "heparin"), ("heparin", "apixaban")):
+        page = lookup(a, partner=b)
+        assert page["open_questions"][0]["scope"] == "endpoint"
+        assert not set(page["research"]) & {"29021846", "31624510", "34196416"}
+        (claim,) = page["claims"]
+        studies = {s["pmid"]: s for s in claim["studies"]}
+        for pmid in delta["added_pmids"]:
+            assert page["research"][pmid]["checked"] == "fulltext_section"
+            assert studies[pmid]["direction"] == "reported"
+            assert studies[pmid]["relation"] == "supporting_endpoint"
+        assert studies["36983237"]["measurements"] == {
+            "cohort_n": 40,
+            "apixaban_n": 20,
+            "apixaban_postprocedure_soft_palate_bleeds": 1,
+        }
+        assert studies["32528566"]["measurements"] == {
+            "matched_uninterrupted_n": 136,
+            "matched_uninterrupted_major_bleeds": 2,
+            "matched_uninterrupted_apixaban_n": 41,
+            "matched_uninterrupted_apixaban_major_bleeds": 1,
+            "follow_up_days": 30,
+        }
