@@ -73,12 +73,14 @@ from pharmacy_mcp.domain.models.tw_mixture import (
     CHISO,
     EDITION_SCOPE,
     ETHYLCARBONATE,
+    FONANLIN,
     KAZERYU,
     LONGCOSO,
     NETSURYU,
     PANEL_SCOPE,
     PRINTING_SCOPE,
     SUPERMON,
+    TSZ_TUNG,
     YCOLE,
     YULUAN,
     BorneolCheck,
@@ -88,6 +90,7 @@ from pharmacy_mcp.domain.models.tw_mixture import (
     NestedExtract,
     PanelReview,
     PrintingSet,
+    SharedPanels,
 )
 from pharmacy_mcp.domain.models.tw_package_review import PackageBatch, UnitBatch
 from pharmacy_mcp.domain.models.tw_preparation import CAPSULE, DRINK, Preparation
@@ -580,7 +583,8 @@ class MechanismBatch(Strict):
         | CapsulePanel
         | PanelReview
         | EditionCheck
-        | PrintingSet,
+        | PrintingSet
+        | SharedPanels,
     ] = Field(default_factory=dict)
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
@@ -618,6 +622,7 @@ class MechanismBatch(Strict):
         "tw-profile/56",
         "tw-profile/57",
         "tw-profile/58",
+        "tw-profile/59",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -691,6 +696,7 @@ class Profiles(Strict):
         "tw-profile/56",
         "tw-profile/57",
         "tw-profile/58",
+        "tw-profile/59",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -707,7 +713,8 @@ class Profiles(Strict):
         | CapsulePanel
         | PanelReview
         | EditionCheck
-        | PrintingSet,
+        | PrintingSet
+        | SharedPanels,
     ] = Field(default_factory=dict)
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
@@ -828,6 +835,7 @@ class Profiles(Strict):
                 ("tw-profile/55", "tw-profile/56"),
                 ("tw-profile/56", "tw-profile/57"),
                 ("tw-profile/57", "tw-profile/58"),
+                ("tw-profile/58", "tw-profile/59"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -896,6 +904,7 @@ class Profiles(Strict):
             "tw-profile/56": set(PANEL_SCOPE),
             "tw-profile/57": set(EDITION_SCOPE),
             "tw-profile/58": set(PRINTING_SCOPE),
+            "tw-profile/59": {TSZ_TUNG, FONANLIN},
         }
         if batch.version == "tw-profile/54":
             if (
@@ -969,6 +978,10 @@ class Profiles(Strict):
                     or (
                         isinstance(mixture, PrintingSet)
                         != (batch.version == "tw-profile/58")
+                    )
+                    or (
+                        isinstance(mixture, SharedPanels)
+                        != (batch.version == "tw-profile/59")
                     )
                     or not mixture.bound(p)
                     or self.formula_batch(p)
@@ -1748,7 +1761,7 @@ class Profiles(Strict):
                     result["mapping"] = "ambiguous"
                 result["formulation_stop"] = conflict or "mixture_version"
                 return result
-            if isinstance(mix, PrintingSet):
+            if isinstance(mix, (PrintingSet, SharedPanels)):
                 if mix.prior_stop:
                     previous = next(
                         (
@@ -1775,7 +1788,7 @@ class Profiles(Strict):
                         result["formulation_stop"] = "prior_printing_mismatch"
                         return result
                     result["prior_printing_stop"] = previous.model_dump(mode="json")
-                if mix.flavors:
+                if isinstance(mix, PrintingSet) and mix.flavors:
                     result["variant_rows"] = {
                         mark: [
                             c["row"] for c in components if c["raw"]["處方標示"] == mark
@@ -1790,7 +1803,7 @@ class Profiles(Strict):
             if mix.stop:
                 result["mapping"] = (
                     "ambiguous"
-                    if isinstance(mix, PrintingSet) and mix.prior_stop
+                    if isinstance(mix, (PrintingSet, SharedPanels)) and mix.prior_stop
                     else "incomplete"
                 )
                 result["formulation_stop"] = mix.stop

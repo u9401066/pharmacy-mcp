@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/58"
+    assert data["schema"] == "tw-profile/59"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -3802,3 +3802,151 @@ def test_shared_flavor_evidence_does_not_authorize_pooled_or_mislabeled_rows():
         (SOURIREE, "glucuronic_acid", ["excipient"] * 3),
     ]:
         assert not book.mixtures[permit].model_copy(update={field: value}).bound(permit)
+
+
+def test_common_strength_requires_every_panel_without_assigning_rows():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_mixture import FONANLIN, TSZ_TUNG
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    before, _ = load_profiles("20261214aa")
+    book, _ = load_profiles()
+    mix = book.mixtures[TSZ_TUNG]
+    data = {
+        "permit": "衛署藥製字第033026號",
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "facts": [],
+        "edges": [
+            {
+                "source": 36,
+                "row": 53301,
+                "attributes": {
+                    "中文品名": "賜通感冒液",
+                    "劑型": "內服液劑",
+                    "有效日期": "2030/09/15",
+                    "申請商名稱": "台灣陽生製藥工業股份有限公司",
+                    "申請商統一編號": "90250035",
+                    "異動日期": "2025/10/27",
+                    "發證日期": "1990/09/15",
+                    "舊證字號": "",
+                    "英文品名": "Tsz Tung Cold Solution",
+                    "製程": "",
+                    "製造商名稱": "台灣陽生製藥工業股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 16345,
+                "attributes": {
+                    "中文品名": "賜通感冒液",
+                    "劑型": "內服液劑",
+                    "申請商名稱": "台灣陽生製藥工業股份有限公司",
+                    "申請商統一編號": "90250035",
+                    "異動日期": "2025/10/27",
+                    "發證日期": "1990/09/15",
+                    "英文品名": "Tsz Tung Cold Solution",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "台灣陽生製藥工業股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+        ],
+    }
+    data["edges"].append(
+        {
+            "source": 39,
+            "row": 24116,
+            "attributes": {
+                "insert_urls": [d.url for d in mix.documents[:3]],
+                "box_urls": [d.url for d in mix.documents[3:]],
+            },
+        }
+    )
+    recipe = [
+        {
+            "含量": "10.000000",
+            "含量單位": "MG",
+            "含量描述": "10",
+            "成分代碼": "2808000100",
+            "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+            "處方標示": "EACH ML CONTAINS:",
+        },
+        {
+            "含量": "0.333000",
+            "含量單位": "MG",
+            "含量描述": "0.333",
+            "成分代碼": "1212001813",
+            "成分名稱": "DL-METHYLEPHEDRINE HCL",
+            "處方標示": "EACH ML CONTAINS:",
+        },
+        {
+            "含量": "0.333000",
+            "含量單位": "MG",
+            "含量描述": "0.333",
+            "成分代碼": "4800000510",
+            "成分名稱": "CARBETAPENTANE CITRATE (eq to Pentoxyverine Citrate)",
+            "處方標示": "EACH ML CONTAINS:",
+        },
+        {
+            "含量": "0.083000",
+            "含量單位": "MG",
+            "含量描述": "0.083",
+            "成分代碼": "0400000810",
+            "成分名稱": "CHLORPHENIRAMINE MALEATE",
+            "處方標示": "EACH ML CONTAINS:",
+        },
+        {
+            "含量": "0.833000",
+            "含量單位": "MG",
+            "含量描述": "0.833",
+            "成分代碼": "2820000450",
+            "成分名稱": "CAFFEINE ANHYDROUS",
+            "處方標示": "EACH ML CONTAINS:",
+        },
+    ]
+    for i, row in enumerate(recipe * 2):
+        data["edges"].append({"source": 43, "row": 66981 + i, "attributes": row.copy()})
+    assert before.resolve(data)["formulation_stop"] == "repeated_rows"
+    out = book.resolve(data)
+    assert out["mapping"] == "mapped"
+    assert out["prior_printing_stop"]["reason"] == "repeated_rows"
+    assert len(out["components"]) == 10 and len(out["interaction_queries"]) == 5
+    assert (
+        out["mixture_check"]["row_assignment"] == "unknown"
+        and "variant_rows" not in out
+    )
+    for field, value in [
+        ("含量", "1.666000"),
+        ("含量單位", "ML"),
+        ("處方標示", "草莓味"),
+    ]:
+        changed = deepcopy(data)
+        changed["edges"][-1]["attributes"][field] = value
+        assert book.resolve(changed)["formulation_stop"] == "mixture_version"
+        assert not book.resolve(changed)["interaction_queries"]
+    changed = deepcopy(data)
+    changed["edges"][-1]["row"] = changed["edges"][-6]["row"]
+    assert book.resolve(changed)["formulation_stop"] == "mixture_version"
+    data["edges"][2]["attributes"]["box_urls"].pop()
+    assert book.resolve(data)["formulation_stop"] == "mixture_version"
+    assert not mix.model_copy(update={"box_flavors": ["草莓"] * 8}).bound(TSZ_TUNG)
+    unclear = book.mixtures[FONANLIN]
+    for updates in (
+        {"stop": None},
+        {"unclear_indices": [0]},
+        {"scope": "shared_active_composition"},
+    ):
+        assert not unclear.model_copy(update=updates).bound(FONANLIN)

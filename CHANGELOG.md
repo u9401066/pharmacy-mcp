@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Tsz Tung Cold Solution](docs/curation.md#shared-panels) retains ten rows and queries five shared ingredients. Flavor assignment remains unknown. An unclear caffeine strength keeps Fonanlin unresolved. Coverage rose from 1,212 to 1,213 of 1,402 permits, leaving 189 unresolved.
 - Added a standalone [package quickstart](PACKAGE.md) with a local interaction query. Both full guides remain in Git. The source distribution keeps the lockfile, tests and evidence.
 - [Multiple inserts](docs/curation.md#multiple-inserts) distinguish duplicate files, flavors and version conflicts. Sufeng has four ingredients per flavor across six flavors. Chen Ta retains the earlier reading and the evidence for its correction. Coverage rose from 1,210 to 1,212 of 1,402 permits, leaving 190 unresolved.
 - [Teiria granules](docs/curation.md#printings) have five verified label quantities. Three ingredients enter interaction lookup. Six other permits stop on conflicting labels, spelling or potency. Coverage rose from 1,209 to 1,210 of 1,402 permits, leaving 192 unresolved.

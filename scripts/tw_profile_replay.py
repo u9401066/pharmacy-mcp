@@ -132,7 +132,7 @@ async def replay():
         (
             p,
             "ambiguous"
-            if x.stop == "partial_page"
+            if x.stop in ("partial_page", "unclear_strength")
             else "incomplete"
             if x.stop
             else "mapped",
@@ -369,6 +369,28 @@ async def replay():
                     "ethenzamide",
                 }
             )
+            if "box_flavors" in expected_check:
+                if (
+                    product["prior_printing_stop"]["reason"] != "repeated_rows"
+                    or expected_check["row_assignment"] != "unknown"
+                    or "variant_rows" in product
+                    or len(product["components"])
+                    != 2 * len(expected_check["registered_mg"])
+                    or (mixture.stop and product["interaction_queries"])
+                ):
+                    raise ValueError(
+                        "Inferred a flavor assignment or ignored a printing conflict"
+                    )
+                if not mixture.stop:
+                    terms = {
+                        "acetaminophen",
+                        "caffeine",
+                        "chlorpheniramine",
+                        "dl-methylephedrine",
+                        "pentoxyverine",
+                    }
+                    if len(product["interaction_queries"]) != len(terms):
+                        raise ValueError("Repeated a shared active query")
             if "flavors" in expected_check:
                 if (
                     product.get("prior_printing_stop", {}).get("reason")

@@ -1026,3 +1026,106 @@ class PrintingSet(MixtureSource):
                 "ddi_status": "not_assessed",
             }
         }
+
+
+TSZ_TUNG = "衛署藥製字第033026號"
+FONANLIN = "衛署藥製字第052574號"
+
+
+class SharedPanels(MixtureSource):
+    """Common actives can be checked without assigning a flavor to a TFDA row."""
+
+    basis: Literal["per_ml"]
+    registered_mg: dict[Code, Amount]
+    prior_stop: Literal["repeated_rows"]
+    row_assignment: Literal["unknown"]
+    scope: Literal["shared_active_composition", "registration_only"]
+    box_flavors: list[str]
+    unclear_indices: list[int]
+    unclear_code: Code | None
+    stop: Literal["unclear_strength"] | None
+    finding: str
+    next_step: str
+
+    def bound(self, permit: str) -> bool:
+        docs = self.documents
+        clear = permit == TSZ_TUNG
+        if (
+            permit not in (TSZ_TUNG, FONANLIN)
+            or self.form != "內服液劑"
+            or len(docs) != (11 if clear else 14)
+            or len({d.url for d in docs}) != len(docs)
+            or len(self.box_flavors) != len(docs) - 3
+            or any(
+                d.rechecked_at <= d.observed_at
+                or d.role != ("insert" if i < 3 else "active_list")
+                for i, d in enumerate(docs)
+            )
+            or any(
+                not d.locator.startswith(f + "味")
+                for d, f in zip(docs[3:], self.box_flavors, strict=True)
+            )
+        ):
+            return False
+        hashes = [d.document_sha256 for d in docs]
+        if clear:
+            return (
+                self.scope == "shared_active_composition"
+                and not self.stop
+                and not self.unclear_indices
+                and self.unclear_code is None
+                and set(self.box_flavors) == {"草莓", "草莓橘子"}
+                and len(set(hashes)) == 10
+                and hashes[0] == hashes[2]
+                and self.registered_mg
+                == {
+                    "2808000100": "10",
+                    "0400000810": "0.083",
+                    "4800000510": "0.333",
+                    "2820000450": "0.833",
+                    "1212001813": "0.333",
+                }
+            )
+        return (
+            self.scope == "registration_only"
+            and self.stop == "unclear_strength"
+            and self.unclear_indices == [0, 1]
+            and self.unclear_code == "2820000450"
+            and set(self.box_flavors) == {"人蔘", "香檳"}
+            and len(set(hashes)) == 11
+            and hashes[0] == hashes[1]
+            and hashes[8] == hashes[10]
+            and hashes[3] == hashes[11]
+            and self.registered_mg
+            == {
+                "2808000100": "10",
+                "0400000810": "0.083",
+                "4800002800": "3",
+                "2820000450": "1.2",
+            }
+        )
+
+    def matches(self, record: dict[str, Any], components: list[dict[str, Any]]) -> bool:
+        if not self.matches_source(
+            record,
+            components,
+            set(self.registered_mg),
+            {(d.url, d.document_sha256) for d in self.documents},
+            groups=2,
+        ):
+            return False
+        counts = dict.fromkeys(self.registered_mg, 0)
+        for c in components:
+            r = c["raw"]
+            code = r["成分代碼"]
+            counts[code] += 1
+            if (
+                c["mapping_status"] != "matched"
+                or r["含量單位"] != "MG"
+                or Decimal(r["含量"]) != Decimal(self.registered_mg[code])
+            ):
+                return False
+        return all(n == 2 for n in counts.values())
+
+    def materials(self) -> dict[str, Any]:
+        return {}

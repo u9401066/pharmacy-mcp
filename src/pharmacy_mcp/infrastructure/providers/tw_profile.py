@@ -117,6 +117,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214y",
         "20261214z",
         "20261214aa",
+        "20261214ab",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -258,6 +259,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214ab"
+                and hashlib.sha256(raw).hexdigest()
+                != "9ed5fc1d9c9dc64e96cb56e3cb345838a41e52062b6ab6e67833239b029c2a82"
+            ):
+                raise ValueError("Changed shared panel evidence")
             if (
                 key == "20261214aa"
                 and hashlib.sha256(raw).hexdigest()
@@ -542,6 +549,7 @@ class TaiwanProfileProvider:
                         or "panels" in mixture
                         or "printings" in mixture
                         or "flavors" in mixture
+                        or "box_flavors" in mixture
                         else " 仿單及包裝轉錄未獨立覆核，藥材交互作用未評估。"
                     )
                     + mixture["finding"]

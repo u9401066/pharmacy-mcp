@@ -836,22 +836,50 @@ def verify_editions(folder, permit, check):
 
 
 def verify_printing_set(folder, permit, check):
+    from pharmacy_mcp.domain.models.tw_mixture import SharedPanels
+
+    shared = isinstance(check, SharedPanels)
+    prefix = "shared-panel" if shared else "multi"
     for i, doc in enumerate(check.documents):
         name = f"{permit[-7:-1]}-{i}"
         for tag in ("first", "again"):
-            body = (folder / f"multi-{tag}-{name}.pdf").read_bytes()
+            body = (folder / f"{prefix}-{tag}-{name}.pdf").read_bytes()
             if (
                 not body.startswith(b"%PDF-")
                 or sha256(body).hexdigest() != doc.document_sha256
             ):
                 raise ValueError("Changed printing " + name)
-        if not (check.flavors or check.glucuronic_acid):
+        if shared:
+            if i >= 3 or i == (1 if not check.stop else 2):
+                continue  # image-only panels, including one insert
+        elif not (check.flavors or check.glucuronic_acid):
             continue  # scans are bound by hash and page locator
         text = run(
             ["pdftotext", "-raw", "-", "-"], input=body, capture_output=True, check=True
         ).stdout.decode()
         text = re.sub(r"[\s…]+|\.{2,}", "", text).lower()
-        if check.flavors:
+        if shared:
+            patterns = ["每ml", "acetaminophen10mg", r"chlorpheniraminemaleate0\.083mg"]
+            if i in check.unclear_indices:
+                patterns.extend(
+                    [
+                        "potassiumguaiacolsulfonate3mg",
+                        r"caffeineanhydrous\.2mg",
+                        "人蔘味",
+                        "香檳味",
+                    ]
+                )
+            else:
+                patterns.extend(
+                    [
+                        r"carbetapentanecitrate0\.333mg",
+                        r"dl-methylephedrinehcl0\.333mg",
+                        r"caffeineanhydrous0\.833mg",
+                        "草莓味",
+                        "草莓橘子味",
+                    ]
+                )
+        elif check.flavors:
             # Some inserts repeat each text fragment four times.
             patterns = [
                 check.flavors[i] + "口味",
@@ -887,10 +915,11 @@ def verify_mixtures(folder, book):
         NestedExtract,
         PanelReview,
         PrintingSet,
+        SharedPanels,
     )
 
     for permit, mixture in book.mixtures.items():
-        if isinstance(mixture, PrintingSet):
+        if isinstance(mixture, (PrintingSet, SharedPanels)):
             verify_printing_set(folder, permit, mixture)
             continue
         if isinstance(mixture, EditionCheck):

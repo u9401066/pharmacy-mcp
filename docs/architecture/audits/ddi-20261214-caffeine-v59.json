@@ -1,0 +1,104 @@
+{
+  "comparison": {
+    "anchor": {
+      "drug": "ciprofloxacin",
+      "finding": {
+        "design": "human_pk",
+        "direction": "decreased",
+        "endpoint": "caffeine total body clearance",
+        "kinetic_arm": {
+          "applicability": "study_only",
+          "coadministered": "ciprofloxacin",
+          "coadministered_regimen": "250 mg 每日兩次",
+          "cohort": "健康男性",
+          "common_endpoint": "caffeine total body clearance",
+          "comparator": "各藥治療前",
+          "compare_with": [
+            "ofloxacin",
+            "enoxacin"
+          ],
+          "design": "crossover",
+          "observation": "change",
+          "participants": 12,
+          "probe": "caffeine",
+          "probe_regimen": "單次 220–230 mg"
+        },
+        "locator": "abstract",
+        "measurements": {
+          "clearance_decrease_percent": 33.0,
+          "half_life_increase_percent": 15.0
+        },
+        "observation": "清除率降低 33%，消除半衰期延長 15%。數值限此試驗，不由其他喹諾酮推算。",
+        "pathways": [
+          "CYP1A2"
+        ],
+        "pmid": "3480885",
+        "relation": "primary_source"
+      },
+      "signals": []
+    },
+    "basis": "same_study",
+    "candidate": {
+      "drug": "ofloxacin",
+      "finding": {
+        "design": "human_pk",
+        "direction": "undetermined",
+        "endpoint": "caffeine total body clearance",
+        "kinetic_arm": {
+          "applicability": "study_only",
+          "coadministered": "ofloxacin",
+          "coadministered_regimen": "200 mg 每日兩次",
+          "cohort": "健康男性",
+          "common_endpoint": "caffeine total body clearance",
+          "comparator": "各藥治療前",
+          "compare_with": [
+            "ciprofloxacin",
+            "enoxacin"
+          ],
+          "design": "crossover",
+          "observation": "no_apparent_change",
+          "participants": 12,
+          "probe": "caffeine",
+          "probe_regimen": "單次 220–230 mg"
+        },
+        "locator": "abstract",
+        "measurements": {},
+        "observation": "摘要稱清除率、消除半衰期、峰濃度與表觀分布體積均未見明顯改變。未提供等效界限或各項估計值，不能補零。",
+        "pathways": [],
+        "pmid": "3480885",
+        "relation": "primary_source"
+      },
+      "signals": []
+    },
+    "coexposure": "caffeine",
+    "context": "同一交叉試驗以相同探針測量。各組對照結果無法確立組間差異、臨床等效或可替代性。",
+    "endpoint": "caffeine total body clearance",
+    "measured_substance": "caffeine",
+    "pmid": "3480885",
+    "therapeutic_equivalence": "not_assessed"
+  },
+  "current_ddi": "5fccc63c677d6335a88fac6999ae5c49d4238f7648381147d9e61e236292fcd1",
+  "interactor": "ciprofloxacin",
+  "papers": {
+    "12908854": "2f2ad4247580f57fe75eb8b23cfb2f606e8e050e30a40ef481128c9e28cdb022",
+    "1319876": "588ceba8c3e4acd25cc0b1e330a1c7204129f9c98fc9c8d319b819a5ca5b339e",
+    "2729942": "050f7979341f66c9b3e9719eef629c9ac9e345643f1b59e5c6ff2270e6771145",
+    "3480885": "45847f47274619163f34509d80aac271192efb54f22ec81dc5c6499dfaed23d8"
+  },
+  "permit": "衛署藥輸字第025057號",
+  "previous": "mechanism_only",
+  "previous_ddi": "6a8eed4dff54aec28dc86e8fcfb85a5b8109e8ac19d7af4782be62ae8656bc40",
+  "product_effect": "not_established",
+  "profile_sha256": "4b33af3661b3b11529e0892497cdb59efc952bacba28015f8b2f45daa25b70c9",
+  "resolutions": {
+    "acetaminophen": "unknown",
+    "caffeine": "reported",
+    "chlorpheniramine": "unknown",
+    "ethenzamide": "unknown",
+    "noscapine": "unknown"
+  },
+  "snapshot": "45c79da365917a5d87ca69250da38efb1efacb420e3f1ca4f0dfc83ba6d22de2",
+  "stopped": {
+    "衛署藥輸字第025415號": "missing_sachet_panel"
+  }
+}

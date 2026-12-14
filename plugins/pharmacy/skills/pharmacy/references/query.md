@@ -1,5 +1,7 @@
 # Minimal requests
 
+When row_assignment is unknown, keep each registered row. Use box_flavors only for packaging. For shared_active_composition, query each common active once. For registration_only, report the stop and do not infer an unreadable digit from another printing.
+
 Keep each variant_rows group separate. Match flavors to documents by index. Identical hashes do not count as independent confirmation. Preserve prior_printing_stop when explaining a corrected reading. Never infer extract mass from a volume.
 
 Pair printings with documents by index. Keep potency separate from mass. Conflicting inserts or missing label ingredients stop formulation inference even when the ingredient counts match. Report which materials have no interaction assessment.

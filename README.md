@@ -31,11 +31,11 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
-[Multiple inserts](docs/curation.md#multiple-inserts) distinguish duplicate files, flavors and version conflicts. Sufeng has four ingredients per flavor across six flavors. Chen Ta retains the earlier reading and the evidence for its correction. Coverage rose from 1,210 to 1,212 of 1,402 permits, leaving 190 unresolved.
+[Tsz Tung Cold Solution](docs/curation.md#shared-panels) retains ten rows and queries five shared ingredients. Flavor assignment remains unknown. An unclear caffeine strength keeps Fonanlin unresolved. Coverage rose from 1,212 to 1,213 of 1,402 permits, leaving 189 unresolved.
 
 **What can a downstream agent reuse?** The [antibiotic handoff](docs/antibiotic-handoff.md) preserves ingredients, forms, units and missing fields. [Study links](docs/architecture/ddi-evidence.md) cover 110 of 117 interaction pairs. Eight endpoints lack evidence and six discrepancies remain open. Count pairs, endpoints and discrepancies separately.
 
-[Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v58.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
+[Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v59.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
 
 Interaction lookups expose `open_questions` with reasons and next steps. A linked study may still leave an endpoint unanswered.
 

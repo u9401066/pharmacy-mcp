@@ -2,6 +2,8 @@
 
 下列各項為當批結論，依新到舊排列，保留當時的分母與待辦。最新查詢與驗收方式見[資料維運](curation.md)。
 
+[同證多份仿單](curation.md#multiple-inserts)可區分重複檔案、口味與版本疑義。速風中樂液 24 列分為六種口味，每種四項。成大感冒錠保留舊判讀與更正依據。固定群組由 1,210 增至 1,212/1,402，190 張待釐清。
+
 [替你痛顆粒](curation.md#printings)的五項標示量可核對，三項可接到交互作用查詢。另六張藥證因仿單差異、拼字或效價疑義停查。固定群組由 1,209 增至 1,210/1,402，192 張仍待釐清。
 
 [益風顆粒與糖衣錠](curation.md#ycole)示範同名產品如何分開查。顆粒可核對七項成分，錠劑因仿單多列一項而停查。固定群組由 1,208 增至 1,209/1,402，193 張仍待釐清。
@@ -164,6 +166,8 @@
 ## English
 
 Each entry records the evidence and limits at the time of that update, newest first. See [curation](curation.md) for the current baseline and replay instructions.
+
+[Multiple inserts](curation.md#multiple-inserts) distinguish duplicate files, flavors and version conflicts. Sufeng has four ingredients per flavor across six flavors. Chen Ta retains the earlier reading and the evidence for its correction. Coverage rose from 1,210 to 1,212 of 1,402 permits, leaving 190 unresolved.
 
 [Teiria granules](curation.md#printings) have five verified label quantities. Three ingredients enter interaction lookup. Six other permits stop on conflicting labels, spelling or potency. Coverage rose from 1,209 to 1,210 of 1,402 permits, leaving 192 unresolved.
 
