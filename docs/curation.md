@@ -212,7 +212,7 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r8.db .cache/cases
 
 ### 同一藥證的多組處方
 
-第三版起的逐次查詢重播報告及已被後續版本取代的第六、八至十六及二十三版缺口報告、第八至二十六版逐次完整度報告、r6 至 r10 快照報告、第十四版分組及第十六、十七版複方觀測表、r8 至 r10 仿單收錄報告、第十一與十三版配方觀測表及第九版重複列報告保留在 Git 和文件站，從 sdist 排除。Memory Bank、ROADMAP、文件網站的 Markdown、assets 與 mkdocs.yml 保留在 Git，不放入 sdist。程式、隨包知識與測試所需的基線仍收錄，套件大小門檻不變。
+第三版起的逐次查詢重播報告及已被後續版本取代的第六、八至十六及二十三版缺口報告、第八至四十三版逐次完整度報告、r6 至 r10 快照報告、第十四版分組及第十六、十七版複方觀測表、r8 至 r10 仿單收錄報告、第十一與十三版配方觀測表及第九版重複列報告保留在 Git 和文件站，從 sdist 排除。Memory Bank、ROADMAP、文件網站的 Markdown、assets 與 mkdocs.yml 保留在 Git，不放入 sdist。程式、隨包知識與測試所需的基線仍收錄，套件大小門檻不變。
 
 [重抓紀錄](architecture/audits/tw-20261214-recheck-r11.json)顯示 TFDA 十份檔案及健保 225,124 列均與 r11、r2 的輸入一致。沿用本機庫，抓取時間不代表資料生效日。[第十四版](architecture/audits/tw-profile-gaps-r4-v14.json)隨包增加 14 張逐證配方，1,019 → 1,033/1,402（73.68%），無退步。219 張缺成分，150 張含混。這是成分映射，734 張已映射藥證仍有標的未定。
 

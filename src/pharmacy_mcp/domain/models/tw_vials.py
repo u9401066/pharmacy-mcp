@@ -19,13 +19,28 @@ class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-class VialDocument(Strict):
+class Document(Strict):
     jurisdiction: Literal["TW"]
     effective_on: None
     observed_at: AwareDatetime
     url: str
-    section: Literal["1.1"]
     sha256: Digest
+
+
+class VialDocument(Document):
+    section: Literal["1.1"]
+
+
+class Package(Document):
+    section: Literal["p.1、2"]
+
+
+class SaltDeclaration(Strict):
+    ingredient: Literal["avibactam"]
+    registered: Literal["Avibactam sodium"]
+    registered_mg: Literal[542]
+    equivalent_mg: Literal[500]
+    description: Literal["( Equivalent to Avibactam) (500mg)"]
 
 
 class Presentation(Strict):
@@ -58,13 +73,51 @@ class VialEvidence(Strict):
         return self
 
 
+class EquivalentVial(VialEvidence):
+    """A single declared presentation with two independent TFDA mass bases."""
+
+    groups: list[Presentation] = Field(min_length=1, max_length=1)
+    prior: VialDocument
+    package: Package
+    section_sha256: Digest
+    review: Literal["unreviewed"]
+    salt: SaltDeclaration
+    reconstituted_mg_per_ml: dict[str, str]
+
+    @model_validator(mode="after")
+    def check_declaration(self) -> EquivalentVial:
+        if (
+            self.atc != "J01DF51"
+            or self.groups[0].mg
+            != {"aztreonam": 1500, "avibactam": self.salt.equivalent_mg}
+            or self.reconstituted_mg_per_ml
+            != {"aztreonam": "131.2", "avibactam": "43.7"}
+            or self.prior.url != self.document.url
+            or self.prior.observed_at >= self.document.observed_at
+            or self.package.sha256 in {self.document.sha256, self.prior.sha256}
+        ):
+            raise ValueError("Inconsistent salt or vial declaration")
+        return self
+
+
+class VialSupplement(Strict):
+    schema_id: Literal["tw-vials/2"]
+    base_sha256: Digest
+    permits: dict[str, EquivalentVial] = Field(min_length=1)
+
+
 class VialCatalog(Strict):
-    schema_id: Literal["tw-vials/1"]
+    schema_id: Literal["tw-vials/1", "tw-vials/2"]
     exports: dict[str, Digest]
-    permits: dict[str, VialEvidence] = Field(min_length=1)
+    permits: dict[str, VialEvidence | EquivalentVial] = Field(min_length=1)
 
     @model_validator(mode="after")
     def locators(self) -> VialCatalog:
+        extra = {p for p, v in self.permits.items() if isinstance(v, EquivalentVial)}
+        if extra != (
+            {"衛部藥輸字第029036號"} if self.schema_id == "tw-vials/2" else set()
+        ):
+            raise ValueError("Unexpected vial supplement")
         if self.exports.keys() != {"39", "41", "43"} or any(
             not re.fullmatch(r"(?:衛[部署]|內衛)藥[製輸]字第[0-9]{6}號", permit)
             or entry.document.url != "https://mcp.fda.gov.tw/exportpdf/" + permit
@@ -107,23 +160,47 @@ class VialCatalog(Strict):
             != {n for group in evidence.groups for n in group.rows.values()}
         ):
             return {"status": "stop", "reason": "vial_source_conflict"}
+        if isinstance(evidence, EquivalentVial) and [
+            e["attributes"].get("box_urls") for e in edges if e["source"] == 39
+        ] != [[evidence.package.url]]:
+            return {"status": "stop", "reason": "vial_source_conflict"}
         match = None
         for group in evidence.groups:
             for key, n in group.rows.items():
                 row = by_id[n]
+                registered = group.mg[key]
+                if isinstance(evidence, EquivalentVial):
+                    salt = evidence.salt
+                    is_salt = key == salt.ingredient
+                    if (
+                        row.get("處方標示") != ""
+                        or row.get("含量描述") != (salt.description if is_salt else "")
+                        or row["含量單位"] != "MG"
+                        or row["成分名稱"]
+                        != (salt.registered if is_salt else "AZTREONAM")
+                    ):
+                        return {"status": "stop", "reason": "vial_component_conflict"}
+                    if is_salt:
+                        registered = salt.registered_mg
                 factor = {"GM": 1000, "MG": 1}.get(row["含量單位"])
                 if (
                     terms.get(row["成分代碼"]) != [row["成分名稱"], key]
                     or not factor
                     or not re.fullmatch(r"[0-9]{1,9}(?:\.[0-9]{1,9})?", row["含量"])
-                    or Decimal(row["含量"]) * factor != group.mg[key]
+                    or Decimal(row["含量"]) * factor != registered
                 ):
                     return {"status": "stop", "reason": "vial_component_conflict"}
             if group.mg == wanted:
                 match = group
         if not match:
             return {"status": "stop", "reason": "no_exact_strength"}
+        extra = {}
+        if isinstance(evidence, EquivalentVial):
+            extra = evidence.model_dump(
+                mode="json", exclude={"document", "atc", "groups", "rows_sha256"}
+            )
         return {
+            **extra,
             "status": "label_strength_match",
             "rows": match.rows,
             "active_mg_per_vial": match.mg,

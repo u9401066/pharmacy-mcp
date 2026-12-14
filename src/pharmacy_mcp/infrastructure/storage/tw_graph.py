@@ -26,7 +26,7 @@ from pharmacy_mcp.domain.models.tw_graph import (
     normalize,
     supply_signal,
 )
-from pharmacy_mcp.domain.models.tw_vials import VialCatalog
+from pharmacy_mcp.domain.models.tw_vials import VialCatalog, VialSupplement
 from pharmacy_mcp.infrastructure.storage.tw_antibiotic import (
     COMBINATIONS,
     reference,
@@ -70,6 +70,26 @@ SOURCES = {
 SCHEMA = "tw-graph/2"
 PERMIT = "許可證字號"
 MAX_BYTES = 256 * 1024 * 1024
+
+
+def load_vials() -> tuple[VialCatalog, str]:
+    root = files("pharmacy_mcp").joinpath("data")
+    base = root.joinpath("tw_vials.json").read_bytes()
+    raw = root.joinpath("tw_vial_equivalents.json").read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    catalog = VialCatalog.model_validate_json(base)
+    supplement = VialSupplement.model_validate_json(raw)
+    if (
+        digest != "a82b19f19b0a8e79565ba623829b1f75f4e7404095191e1ff7b925a429c8ce9f"
+        or supplement.base_sha256 != hashlib.sha256(base).hexdigest()
+        or not catalog.permits.keys().isdisjoint(supplement.permits)
+    ):
+        raise ValueError("Changed vial evidence or baseline")
+    return VialCatalog(
+        schema_id=supplement.schema_id,
+        exports=catalog.exports,
+        permits={**catalog.permits, **supplement.permits},
+    ), digest
 
 
 def fetch_sources(folder: Path, *, quarantine: bool = False) -> None:
@@ -404,10 +424,7 @@ def query_graph(
             }
         vials = None
         if filters.vial_mg:
-            raw_vials = (
-                files("pharmacy_mcp").joinpath("data/tw_vials.json").read_bytes()
-            )
-            vials = VialCatalog.model_validate_json(raw_vials)
+            vials, vial_digest = load_vials()
             if {
                 str(s["id"]): s["sha256"]
                 for s in info["sources"]
@@ -417,7 +434,7 @@ def query_graph(
             evidence.update(
                 vial_mg=filters.vial_mg,
                 vial_schema=vials.schema_id,
-                vial_sha256=hashlib.sha256(raw_vials).hexdigest(),
+                vial_sha256=vial_digest,
             )
         token = _digest(
             json.dumps(

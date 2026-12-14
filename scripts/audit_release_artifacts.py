@@ -55,6 +55,7 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/tw_antibiotic_names_20261214.json",
     "pharmacy_mcp/data/antibiotic_atc.json",
     "pharmacy_mcp/data/tw_vials.json",
+    "pharmacy_mcp/data/tw_vial_equivalents.json",
     "pharmacy_mcp/data/tw_profile_mechanisms_20261214g.json",
     "pharmacy_mcp/data/tw_profile_mechanisms_20261214h.json",
     "pharmacy_mcp/data/tw_profile_mechanisms_20261214i.json",

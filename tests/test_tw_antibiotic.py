@@ -327,3 +327,73 @@ def test_fixed_audit_rejects_permit_replacement_and_denominator_drift():
     new["local_only"][0]["catalog_row_sha256"] = "d"
     with pytest.raises(ValueError, match="Different"):
         compare(old, new)
+
+
+def test_single_vial_salt_requires_a_declared_equivalent_and_all_documents():
+    from copy import deepcopy
+
+    from pharmacy_mcp.infrastructure.storage.tw_graph import load_vials
+
+    catalog, _ = load_vials()
+    permit = "衛部藥輸字第029036號"
+    item = catalog.permits[permit]
+    terms = {
+        "0812002400": ["AZTREONAM", "aztreonam"],
+        "0805000000": ["Avibactam sodium", "avibactam"],
+    }
+    record = {
+        "permit": permit,
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 39,
+                "attributes": {
+                    "insert_urls": [item.document.url],
+                    "box_urls": [item.package.url],
+                },
+            },
+            {"source": 41, "attributes": {"主或次項": "主", "代碼": "J01DF51"}},
+            {"source": 41, "attributes": {"主或次項": "次", "代碼": "J01DF01"}},
+            *[
+                {
+                    "source": 43,
+                    "row": row,
+                    "attributes": {
+                        "含量": amount,
+                        "含量單位": "MG",
+                        "成分代碼": code,
+                        "成分名稱": terms[code][0],
+                        "處方標示": "",
+                        "含量描述": description,
+                    },
+                }
+                for row, amount, code, description in [
+                    (56563, "1500.000000", "0812002400", ""),
+                    (
+                        56564,
+                        "542.000000",
+                        "0805000000",
+                        "( Equivalent to Avibactam) (500mg)",
+                    ),
+                ]
+            ],
+        ],
+    }
+    active = {"aztreonam": 1500, "avibactam": 500}
+    match = catalog.check(record, "J01DF51", active, terms)
+    assert match["active_mg_per_vial"] == active
+    assert match["salt"]["registered_mg"] == 542
+    assert match["reconstituted_mg_per_ml"]["avibactam"] == "43.7"
+    assert (
+        catalog.check(record, "J01DF51", {**active, "avibactam": 542}, terms)["reason"]
+        == "no_exact_strength"
+    )
+    assert catalog.check(record, "J01DF01", active, terms)["status"] == "stop"
+    for index, field, value in [
+        (0, "box_urls", []),
+        (-1, "含量描述", ""),
+        (-1, "含量", "500.000000"),
+    ]:
+        drift = deepcopy(record)
+        drift["edges"][index]["attributes"][field] = value
+        assert catalog.check(drift, "J01DF51", active, terms)["status"] == "stop"

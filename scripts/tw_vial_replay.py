@@ -5,18 +5,35 @@ import asyncio
 import hashlib
 import json
 from collections import Counter
-from importlib.resources import files
 from pathlib import Path
 
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
-from pharmacy_mcp.domain.models.tw_vials import VialCatalog
+from pharmacy_mcp.domain.models.tw_vials import EquivalentVial
+from pharmacy_mcp.infrastructure.storage.tw_graph import load_vials
 from pharmacy_mcp.infrastructure.storage.tw_label_html import _Anchors
 
 
 def verify_pages(catalog, folder):
     for permit, entry in catalog.permits.items():
         payload = (folder / (permit + ".html")).read_bytes()
+        if isinstance(entry, EquivalentVial):
+            from tw_small_products import extract
+
+            prior = (folder / f"vial-prior-{permit}.html").read_bytes()
+            package = (folder / f"vial-panel-{permit}.pdf").read_bytes()
+            section = extract(permit, payload)
+            if (
+                hashlib.sha256(prior).hexdigest() != entry.prior.sha256
+                or not package.startswith(b"%PDF-")
+                or hashlib.sha256(package).hexdigest() != entry.package.sha256
+                or section != extract(permit, prior)
+                or entry.section_sha256 != hashlib.sha256(section.encode()).hexdigest()
+                or "每支小瓶含有1.5g的aztreonam" not in section
+                or "相當於avibactam0.5g的avibactamsodium" not in section
+                or "1mL溶液含有aztreonam131.2mg及avibactam43.7mg" not in section
+            ):
+                raise ValueError("Changed salt or vial label")
         html = payload.decode("utf-8-sig")
         anchors = _Anchors()
         anchors.feed(html)
@@ -38,6 +55,7 @@ async def replay(catalog):
             key = (entry.atc, tuple(sorted(group.mg.items())))
             requests.setdefault(key, {})[permit] = group.rows
     requests["J01CR05", (("piperacillin", 2000), ("tazobactam", 500))] = {}
+    requests["J01DF51", (("avibactam", 542), ("aztreonam", 1500))] = {}
     summary = []
     fingerprints = set()
     for (code, items), expected in requests.items():
@@ -73,6 +91,19 @@ async def replay(catalog):
                         != catalog.permits[permit].document.sha256
                     ):
                         raise ValueError("Unexpected observation")
+                    entry = catalog.permits[permit]
+                    if isinstance(entry, EquivalentVial) and (
+                        p["composition_check"]["reasons"] != ["uncertain_basis"]
+                        or result["salt"] != entry.salt.model_dump()
+                        or result["reconstituted_mg_per_ml"]
+                        != entry.reconstituted_mg_per_ml
+                        or not {
+                            d.sha256
+                            for d in (entry.prior, entry.package, entry.document)
+                        }
+                        <= {s.version for s in response.sources}
+                    ):
+                        raise ValueError("Changed salt declaration, sources or stop")
                     matches[permit] = result["rows"]
                 else:
                     stops[result["reason"]] += 1
@@ -102,8 +133,7 @@ def main():
     args = parser.parse_args()
     if bool(args.snapshot) != bool(args.output):
         parser.error("Supply both snapshot and output to run harness replay")
-    raw = files("pharmacy_mcp").joinpath("data/tw_vials.json").read_bytes()
-    catalog = VialCatalog.model_validate_json(raw)
+    catalog, _ = load_vials()
     verify_pages(catalog, args.pages)
     print(len(catalog.permits), "TFDA vial documents")
     if args.snapshot:

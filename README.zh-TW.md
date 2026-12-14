@@ -23,6 +23,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
+[恩必復每瓶規格](docs/antibiotic-handoff.md#salt-equivalence)把 avibactam 活性量、登記鈉鹽重量及配製後濃度分列，保留整證停止。
+
 [共通成分與來源衝突](docs/curation.md#common-actives)讓 Agent 把六種口味的 30 列登記解析為五個成分，遇到同證仿單與包裝含量衝突則停止。固定群組 1,198/1,402（85.45%）。
 
 [含量基準核對](docs/curation.md#unit-evidence)讓 Agent 區分每克與每包，並追溯每毫升、每錠、每粒的依據。17 張中 8 張解除含混，固定群組達 1,194/1,402（85.16%）。

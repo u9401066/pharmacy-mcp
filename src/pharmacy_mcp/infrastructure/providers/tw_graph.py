@@ -98,6 +98,21 @@ class TaiwanGraphProvider:
                             version=doc["sha256"],
                         )
                     )
+                if "salt" in product["vial_check"]:
+                    warnings.append(
+                        "仿單與包裝由 Agent 核對，未獨立覆核。登記鹽重、每瓶活性量及配製後每毫升濃度分列。"
+                    )
+                    for field in ("prior", "package"):
+                        proof = product["vial_check"][field]
+                        sources.append(
+                            SourceReference(
+                                provider=self.descriptor.id,
+                                title=product["permit"] + " · " + proof["section"],
+                                uri=proof["url"],
+                                version=proof["sha256"],
+                                retrieved_at=proof["observed_at"],
+                            )
+                        )
         if data["organizations"]:
             warnings.append(
                 "申請商統編不識別製造廠。名稱、廠別及製程只反映各來源列，異動日不證明更名、移轉或其生效日。"

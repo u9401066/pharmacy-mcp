@@ -1,0 +1,59 @@
+{
+  "schema_id": "tw-vials/2",
+  "base_sha256": "cc0c3f74b6ac0c01a91506dcf8ae1e0889af88b1c38684b0c58431c67cf0d297",
+  "permits": {
+    "衛部藥輸字第029036號": {
+      "atc": "J01DF51",
+      "rows_sha256": "2aefcf4701bdefdcf2e747de293534e9d8c2c053aac819d97d717cacacb20e81",
+      "document": {
+        "jurisdiction": "TW",
+        "effective_on": null,
+        "url": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第029036號",
+        "observed_at": "2026-12-14T09:30:13.359849+00:00",
+        "section": "1.1",
+        "sha256": "39c7e2cad1f83f26c9ac6a1727039838dca54b585f5787a9f98a11b599fe5c06"
+      },
+      "prior": {
+        "jurisdiction": "TW",
+        "effective_on": null,
+        "url": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第029036號",
+        "observed_at": "2026-12-14T03:28:18.903163+00:00",
+        "section": "1.1",
+        "sha256": "34bb1eeb8d5c3ede71e554c9f42e058e2e428052ac77eda2d34cff15a03236be"
+      },
+      "package": {
+        "jurisdiction": "TW",
+        "effective_on": null,
+        "url": "https://mcp.fda.gov.tw/insert/lablefiles/1988d3cc-4f77-4357-a9b7-3242e5f4efdd?c=2",
+        "observed_at": "2026-12-14T09:30:20.123309+00:00",
+        "section": "p.1、2",
+        "sha256": "b3d4148f68e777dda0c9b4d8a0885fe9b76c94aa427642fbe0b6c35cf37b37c1"
+      },
+      "section_sha256": "c8ffad84412d0a137d70f12d5bd7a0c7a02165b29dc7cff5352ec77bd77cb4d9",
+      "review": "unreviewed",
+      "groups": [
+        {
+          "rows": {
+            "aztreonam": 56563,
+            "avibactam": 56564
+          },
+          "mg": {
+            "aztreonam": 1500,
+            "avibactam": 500
+          }
+        }
+      ],
+      "salt": {
+        "ingredient": "avibactam",
+        "registered": "Avibactam sodium",
+        "registered_mg": 542,
+        "description": "( Equivalent to Avibactam) (500mg)",
+        "equivalent_mg": 500
+      },
+      "reconstituted_mg_per_ml": {
+        "aztreonam": "131.2",
+        "avibactam": "43.7"
+      }
+    }
+  }
+}

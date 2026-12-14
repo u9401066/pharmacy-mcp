@@ -26,7 +26,7 @@ while IFS= read -r -d '' path; do
         verify_formulas=true
         tests+=(tests/test_tw_formulation.py tests/test_tw_profile.py)
     fi
-    if [[ "$path" == */tw_vials.json || "$path" == */tw_vials.py || "$path" == scripts/tw_vial_replay.py ]]; then
+    if [[ "$path" == */tw_vials.json || "$path" == */tw_vial_equivalents.json || "$path" == */tw_vials.py || "$path" == scripts/tw_vial_replay.py ]]; then
         verify_vials=true
         tests+=(tests/test_tw_antibiotic.py tests/test_tw_graph.py)
     fi
