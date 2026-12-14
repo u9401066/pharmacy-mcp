@@ -72,8 +72,10 @@ def main():
             for doc in (source, book.additional_sources.get(name)):
                 if doc:
                     raw = (args.folder / f"{doc.id}.html").read_bytes()
+                    names = book.ingredients[name].names
                     if (
-                        f'data-label="成分名稱">{name.upper()}</td>'
+                        len(names) != 1
+                        or f'data-label="成分名稱">{next(iter(names.values()))}</td>'
                         not in raw.decode("utf-8-sig")
                         or raw.count('data-label="成分名稱"'.encode()) != 1
                     ):

@@ -1,0 +1,1817 @@
+{
+  "snapshot": "ed8d2265f7ff8dfa1ce4ada98a13c20cc3dc0dd9e21938213a682ec91445796b",
+  "profile_sha256": "a87f1d64d0c526aa76b7eb8bd72e02e5fbd8bf73f57f7773f10788a9805445e3",
+  "ddi_snapshot": "8c02953ae97b89237b7866ece6df8c168188c5dbc5a9b125dc1924bb7ca50c37",
+  "examples": {
+    "衛署藥製字第044479號": {
+      "request": {
+        "query": "衛署藥製字第044479號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "compare_permit": "衛署藥輸字第023181號",
+          "interactor": "digoxin"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "clarithromycin"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        12580
+      ],
+      "label_ids": [
+        "衛署藥製字第044479號",
+        "衛署藥輸字第023181號"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [
+        "12362931",
+        "12848773",
+        "20724802",
+        "9296239"
+      ],
+      "comparison": {
+        "status": "research_only",
+        "components": [
+          {
+            "left": "clarithromycin",
+            "right": "linezolid",
+            "same_ingredient": false,
+            "target": "same",
+            "same_target_action": false,
+            "prodrug_difference": null
+          }
+        ],
+        "therapeutic_equivalence": "not_assessed"
+      },
+      "us_context_available": false
+    },
+    "衛署藥製字第030058號": {
+      "request": {
+        "query": "衛署藥製字第030058號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "compare_permit": "衛署藥製字第057842號",
+          "interactor": "digoxin"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "erythromycin"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        74923
+      ],
+      "label_ids": [
+        "衛署藥製字第030058號",
+        "衛署藥製字第057842號"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [
+        "12362931",
+        "20724802",
+        "2800579",
+        "7266632"
+      ],
+      "comparison": {
+        "status": "research_only",
+        "components": [
+          {
+            "left": "erythromycin",
+            "right": "azithromycin",
+            "same_ingredient": false,
+            "target": "same",
+            "same_target_action": true,
+            "prodrug_difference": null
+          }
+        ],
+        "therapeutic_equivalence": "not_assessed"
+      },
+      "us_context_available": false
+    },
+    "衛署藥製字第037004號": {
+      "request": {
+        "query": "衛署藥製字第037004號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "compare_permit": "衛署藥製字第046634號"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "ciprofloxacin"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        113953
+      ],
+      "label_ids": [
+        "衛署藥製字第037004號",
+        "衛署藥製字第046634號"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": {
+        "status": "research_only",
+        "components": [
+          {
+            "left": "ciprofloxacin",
+            "right": "levofloxacin",
+            "same_ingredient": false,
+            "target": "unknown",
+            "same_target_action": null,
+            "prodrug_difference": null
+          }
+        ],
+        "therapeutic_equivalence": "not_assessed"
+      },
+      "us_context_available": false
+    },
+    "衛署藥製字第012551號": {
+      "request": {
+        "query": "衛署藥製字第012551號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "chlormezanone"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        73521,
+        73522
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "衛署藥製字第013118號"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第020611號": {
+      "request": {
+        "query": "衛署藥製字第020611號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "caffeine",
+        "diphenhydramine",
+        "ephedrine"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        96446,
+        96447,
+        96448,
+        96449
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "df06e0f3-c7fb-467f-9762-d8b6db87ab54",
+        "內衛藥製字第003449號"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第027940號": {
+      "request": {
+        "query": "衛署藥製字第027940號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "pyridoxine"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        11020
+      ],
+      "label_ids": [
+        "衛署藥製字第027940號"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第042919號": {
+      "request": {
+        "query": "衛署藥製字第042919號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "compare_permit": "衛署藥製字第047374號"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "mephenoxalone"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        91229
+      ],
+      "label_ids": [
+        "衛署藥製字第044086號"
+      ],
+      "document_hashes": [
+        "0b83bc75961378f2636f394c8795e0f578ad1ad0543a13b47631359b6746f159"
+      ],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": {
+        "status": "research_only",
+        "components": [
+          {
+            "left": "mephenoxalone",
+            "right": "mephenoxalone",
+            "same_ingredient": true,
+            "target": "unknown",
+            "same_target_action": null,
+            "prodrug_difference": null
+          }
+        ],
+        "therapeutic_equivalence": "not_assessed"
+      },
+      "us_context_available": false
+    },
+    "衛署藥製字第044086號": {
+      "request": {
+        "query": "衛署藥製字第044086號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "compare_permit": "衛署藥製字第043038號"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "mephenoxalone"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        114541
+      ],
+      "label_ids": [
+        "衛署藥製字第044086號"
+      ],
+      "document_hashes": [
+        "1195efe0bfa3344fd9858976531fa9e5afea6c63f3cd0ba26b792a1f7fd8a0d5"
+      ],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": {
+        "status": "research_only",
+        "components": [
+          {
+            "left": "mephenoxalone",
+            "right": "mephenoxalone",
+            "same_ingredient": true,
+            "target": "unknown",
+            "same_target_action": null,
+            "prodrug_difference": null
+          }
+        ],
+        "therapeutic_equivalence": "not_assessed"
+      },
+      "us_context_available": false
+    },
+    "衛署藥製字第036094號": {
+      "request": {
+        "query": "衛署藥製字第036094號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "compare_permit": "衛署藥製字第048603號"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "guaifenesin"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [
+        "3516"
+      ],
+      "source_rows": [
+        82577
+      ],
+      "label_ids": [
+        "5b21dbc4-23fe-1d3b-e053-2a91aa0adfef"
+      ],
+      "document_hashes": [
+        "c7a487a201b7189d0440df3aea7961fe78f629970516934d065a9ffb35a985ba"
+      ],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": {
+        "status": "research_only",
+        "components": [
+          {
+            "left": "guaifenesin",
+            "right": "guaifenesin",
+            "same_ingredient": true,
+            "target": "unknown",
+            "same_target_action": null,
+            "prodrug_difference": null
+          }
+        ],
+        "therapeutic_equivalence": "not_assessed"
+      },
+      "us_context_available": false
+    },
+    "衛署藥製字第017112號": {
+      "request": {
+        "query": "衛署藥製字第017112號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "caffeine",
+        "chlorpheniramine",
+        "guaifenesin"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [
+        "3516"
+      ],
+      "source_rows": [
+        104611,
+        104612,
+        104613,
+        104614
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "c64324ef-f77f-4467-844a-711a6b305582",
+        "5b21dbc4-23fe-1d3b-e053-2a91aa0adfef"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第012545號": {
+      "request": {
+        "query": "衛署藥製字第012545號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "caffeine",
+        "chlorpheniramine",
+        "dl-methylephedrine"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        73513,
+        73514,
+        73515,
+        73516
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "c64324ef-f77f-4467-844a-711a6b305582",
+        "00069067"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第013977號": {
+      "request": {
+        "query": "衛署藥製字第013977號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "bromovalerylurea",
+        "caffeine",
+        "ethenzamide"
+      ],
+      "mechanism_contrasts": [
+        "32147623"
+      ],
+      "form_evidence": [],
+      "source_rows": [
+        2574,
+        2575,
+        2576,
+        2577
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "00057165",
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "00006569"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第015564號": {
+      "request": {
+        "query": "衛署藥製字第015564號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "caffeine",
+        "promethazine",
+        "salicylamide"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        41135,
+        41136,
+        41137,
+        41138
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "ad6f539c-d968-4a3b-9550-ab7e78bee74c",
+        "00057615"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第016348號": {
+      "request": {
+        "query": "衛署藥製字第016348號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "caffeine",
+        "chlorpheniramine",
+        "phenylephrine"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [
+        "00054833"
+      ],
+      "source_rows": [
+        80699,
+        80700,
+        80701,
+        80702
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "c64324ef-f77f-4467-844a-711a6b305582",
+        "0930ec92-5653-078f-e063-6294a90aad02"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第017979號": {
+      "request": {
+        "query": "衛署藥製字第017979號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "caffeine",
+        "chlorpheniramine",
+        "guaifenesin"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        120723,
+        120724,
+        120725,
+        120726
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "c64324ef-f77f-4467-844a-711a6b305582",
+        "5b21dbc4-23fe-1d3b-e053-2a91aa0adfef"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第029253號": {
+      "request": {
+        "query": "衛署藥製字第029253號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "caffeine",
+        "d-chlorpheniramine",
+        "ethenzamide"
+      ],
+      "mechanism_contrasts": [
+        "32147623"
+      ],
+      "form_evidence": [],
+      "source_rows": [
+        42169,
+        42170,
+        42171,
+        42172
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "00003358",
+        "00006569"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第039851號": {
+      "request": {
+        "query": "衛署藥製字第039851號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "caffeine",
+        "chlorzoxazone",
+        "thiamine disulfide"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        105871,
+        105872,
+        105873,
+        105874
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "8b8a3310-04e1-4930-8c69-9f8d470b8925",
+        "00068438"
+      ],
+      "document_hashes": [],
+      "notice_rows": [
+        [
+          104,
+          119
+        ]
+      ],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第003241號": {
+      "request": {
+        "query": "衛署藥製字第003241號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "chlorpheniramine",
+        "dextromethorphan",
+        "pseudoephedrine"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        2093,
+        2094,
+        2095,
+        2096
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "c64324ef-f77f-4467-844a-711a6b305582",
+        "545d121c-01b2-4375-9067-52fc8ad23d74",
+        "64c0d4d8-2434-45c4-801e-710026c5b07f"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第014437號": {
+      "request": {
+        "query": "衛署藥製字第014437號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "chlorpheniramine",
+        "phenylephrine"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        10141,
+        10142,
+        10143
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "c64324ef-f77f-4467-844a-711a6b305582",
+        "0930ec92-5653-078f-e063-6294a90aad02"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第014755號": {
+      "request": {
+        "query": "衛署藥製字第014755號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "orphenadrine"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        120474,
+        120475
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "47f8f308-ca39-d280-e063-6394a90a49e9"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第019167號": {
+      "request": {
+        "query": "衛署藥製字第019167號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "codeine",
+        "promethazine"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        49349,
+        49350,
+        49351
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "c64324ef-f77f-4467-844a-711a6b305582",
+        "ad6f539c-d968-4a3b-9550-ab7e78bee74c"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第021117號": {
+      "request": {
+        "query": "衛署藥製字第021117號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "caffeine",
+        "diphenhydramine",
+        "ergotamine"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        3222,
+        3223,
+        3224
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "df06e0f3-c7fb-467f-9762-d8b6db87ab54",
+        "ee9c58f6-c353-2cf3-e053-2a95a90a3f5e"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第026164號": {
+      "request": {
+        "query": "衛署藥製字第026164號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "aspirin",
+        "caffeine"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        42072,
+        42073
+      ],
+      "label_ids": [
+        "336d06cd-6aab-a167-e063-6294a90ad16d",
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第029037號": {
+      "request": {
+        "query": "衛署藥製字第029037號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "carisoprodol"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        33360,
+        33361
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "c2798091-3c51-4962-b72d-f11592ec00f5"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第039320號": {
+      "request": {
+        "query": "衛署藥製字第039320號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "caffeine"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        90907,
+        90908
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29"
+      ],
+      "document_hashes": [
+        "bbd8f0681e8ff5daa44655109f11225a8f57ea490f145d7fb126584ec58d2fdd"
+      ],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第040908號": {
+      "request": {
+        "query": "衛署藥製字第040908號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "caffeine"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        122975,
+        122976
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第056706號": {
+      "request": {
+        "query": "衛署藥製字第056706號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "tramadol"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        60288,
+        60289
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "a994e116-d201-47f9-baaf-dd76a84eba7e"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥輸字第024390號": {
+      "request": {
+        "query": "衛署藥輸字第024390號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "amlodipine",
+        "atorvastatin"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        125968,
+        125969
+      ],
+      "label_ids": [
+        "cc27c9a5-dd2e-4a79-af00-28f51408362a",
+        "dd011a82-7356-4b83-86c4-b21cd9138fc6"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛部藥輸字第029000號": {
+      "request": {
+        "query": "衛部藥輸字第029000號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "ibuprofen"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        56504,
+        56505
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "1d625438-34dd-fbba-e063-6294a90afd2f"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第015199號": {
+      "request": {
+        "query": "衛署藥製字第015199號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "caffeine"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        32169,
+        32170
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第002573號": {
+      "request": {
+        "query": "衛署藥製字第002573號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "chlorzoxazone"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        103657,
+        103658
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "8b8a3310-04e1-4930-8c69-9f8d470b8925"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第017877號": {
+      "request": {
+        "query": "衛署藥製字第017877號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "codeine"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        10543,
+        10544
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "c64324ef-f77f-4467-844a-711a6b305582"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第032986號": {
+      "request": {
+        "query": "衛署藥製字第032986號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "caffeine",
+        "chlorpheniramine"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        66958,
+        66959,
+        66960
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "c64324ef-f77f-4467-844a-711a6b305582"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第011929號": {
+      "request": {
+        "query": "衛署藥製字第011929號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "ambiguous",
+      "ingredients": [],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        57384,
+        57385,
+        57386,
+        57387
+      ],
+      "label_ids": [],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第013666號": {
+      "request": {
+        "query": "衛署藥製字第013666號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "ambiguous",
+      "ingredients": [],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        104229,
+        104230
+      ],
+      "label_ids": [],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛部藥製字第062376號": {
+      "request": {
+        "query": "衛部藥製字第062376號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "interactor": "rifampin"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "apixaban"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        95346
+      ],
+      "label_ids": [
+        "6a6e421b-6ed3-403c-b07d-09dbbd6a487c"
+      ],
+      "document_hashes": [
+        "5e839c92e9d63209ed55e1b7e8fa0c1fe864418258693222c1e746d6adcba398"
+      ],
+      "notice_rows": [],
+      "pmids": [
+        "26749408"
+      ],
+      "comparison": null,
+      "us_context_available": true
+    },
+    "衛署藥輸字第025041號": {
+      "request": {
+        "query": "衛署藥輸字第025041號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "metformin",
+        "sitagliptin"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        46313,
+        46314
+      ],
+      "label_ids": [
+        "8c26dc1a-fba3-4266-bfaf-624b0941ef8b"
+      ],
+      "document_hashes": [
+        "586b57ca8c3094ea58e900182b3c5bd162261f56ccb56715a85cb99290eebfe7"
+      ],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": true
+    },
+    "衛署藥製字第049719號": {
+      "request": {
+        "query": "衛署藥製字第049719號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "interactor": "esomeprazole"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "clopidogrel"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        114937
+      ],
+      "label_ids": [
+        "ff58c1f3-4875-4d10-aca7-c622af163cef"
+      ],
+      "document_hashes": [
+        "ca898229747f17ce8023349b7a22cfd7394a4b644cffdffb9b71d3bd30cf8ace"
+      ],
+      "notice_rows": [
+        [
+          34,
+          86
+        ]
+      ],
+      "pmids": [
+        "21696537",
+        "22093203",
+        "23474843",
+        "25891840",
+        "26549402",
+        "31660706"
+      ],
+      "comparison": null,
+      "us_context_available": true
+    },
+    "衛署藥製字第049792號": {
+      "request": {
+        "query": "衛署藥製字第049792號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "compare_permit": "衛署藥製字第057940號",
+          "interactor": "fostamatinib"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "simvastatin"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        115015
+      ],
+      "label_ids": [
+        "4bbbb5c9-6c29-bc3b-e063-6294a90a6cce",
+        "6075a1b9-2f16-dfe3-e063-6294a90a62cf"
+      ],
+      "document_hashes": [
+        "4fa62ff9c9ebd843b45fcec2b6d867d74fa3f7ae006b7e0b73fba929ec419cc2"
+      ],
+      "notice_rows": [
+        [
+          34,
+          38
+        ]
+      ],
+      "pmids": [
+        "26748647"
+      ],
+      "comparison": {
+        "status": "research_only",
+        "components": [
+          {
+            "left": "simvastatin",
+            "right": "rosuvastatin",
+            "same_ingredient": false,
+            "target": "same",
+            "same_target_action": true,
+            "prodrug_difference": true
+          }
+        ],
+        "therapeutic_equivalence": "not_assessed"
+      },
+      "us_context_available": true
+    },
+    "衛部藥製字第062378號": {
+      "request": {
+        "query": "衛部藥製字第062378號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "compare_permit": "衛署藥製字第049719號"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "apixaban"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        95348
+      ],
+      "label_ids": [
+        "6a6e421b-6ed3-403c-b07d-09dbbd6a487c",
+        "ff58c1f3-4875-4d10-aca7-c622af163cef"
+      ],
+      "document_hashes": [
+        "30f54ef5d9d4db99d00161d0d2d7c794acf13cfa0863ddebae3fff949c08a0be"
+      ],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": {
+        "status": "research_only",
+        "components": [
+          {
+            "left": "apixaban",
+            "right": "clopidogrel",
+            "same_ingredient": false,
+            "target": "different",
+            "same_target_action": null,
+            "prodrug_difference": true
+          }
+        ],
+        "therapeutic_equivalence": "not_assessed"
+      },
+      "us_context_available": true
+    },
+    "衛署藥輸字第025326號": {
+      "request": {
+        "query": "衛署藥輸字第025326號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "aspirin",
+        "clopidogrel"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        62805,
+        62806
+      ],
+      "label_ids": [
+        "336d06cd-6aab-a167-e063-6294a90ad16d",
+        "ff58c1f3-4875-4d10-aca7-c622af163cef"
+      ],
+      "document_hashes": [
+        "01f4453f7d8241b18acaae4a6126fe670944eca97a5ff7fe80d2fa20ce4a7405"
+      ],
+      "notice_rows": [
+        [
+          106,
+          253
+        ]
+      ],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥輸字第025284號": {
+      "request": {
+        "query": "衛署藥輸字第025284號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "interactor": "clopidogrel"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "acetaminophen",
+        "aspirin",
+        "caffeine"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        54804,
+        54805,
+        54806
+      ],
+      "label_ids": [
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29",
+        "336d06cd-6aab-a167-e063-6294a90ad16d",
+        "ab86ae24-3103-4976-bd9d-8c90b76c5f29"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛部藥製字第062052號": {
+      "request": {
+        "query": "衛部藥製字第062052號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "compare_permit": "衛部藥製字第062066號",
+          "interactor": "warfarin"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "atorvastatin",
+        "ezetimibe"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        95260,
+        95261
+      ],
+      "label_ids": [
+        "dd011a82-7356-4b83-86c4-b21cd9138fc6",
+        "697ae8a7-2359-455f-9c21-e266f1c31288",
+        "aacce141-185f-4d20-adb1-6cca3a9c87c4"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [
+        "32533893"
+      ],
+      "comparison": {
+        "status": "research_only",
+        "components": [
+          {
+            "left": "atorvastatin",
+            "right": "ezetimibe",
+            "same_ingredient": false,
+            "target": "different",
+            "same_target_action": null,
+            "prodrug_difference": null
+          },
+          {
+            "left": "atorvastatin",
+            "right": "pitavastatin",
+            "same_ingredient": false,
+            "target": "same",
+            "same_target_action": true,
+            "prodrug_difference": null
+          },
+          {
+            "left": "ezetimibe",
+            "right": "ezetimibe",
+            "same_ingredient": true,
+            "target": "same",
+            "same_target_action": true,
+            "prodrug_difference": null
+          },
+          {
+            "left": "ezetimibe",
+            "right": "pitavastatin",
+            "same_ingredient": false,
+            "target": "different",
+            "same_target_action": null,
+            "prodrug_difference": null
+          }
+        ],
+        "therapeutic_equivalence": "not_assessed"
+      },
+      "us_context_available": false
+    },
+    "衛部藥輸字第029062號": {
+      "request": {
+        "query": "衛部藥輸字第029062號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "compare_permit": "衛部藥輸字第026643號"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "bempedoic acid",
+        "ezetimibe"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        56576,
+        56577
+      ],
+      "label_ids": [
+        "e67aa4eb-b86f-4cc0-8a38-e8405de2a113",
+        "697ae8a7-2359-455f-9c21-e266f1c31288",
+        "dd011a82-7356-4b83-86c4-b21cd9138fc6"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": {
+        "status": "research_only",
+        "components": [
+          {
+            "left": "bempedoic acid",
+            "right": "atorvastatin",
+            "same_ingredient": false,
+            "target": "different",
+            "same_target_action": null,
+            "prodrug_difference": true
+          },
+          {
+            "left": "bempedoic acid",
+            "right": "ezetimibe",
+            "same_ingredient": false,
+            "target": "different",
+            "same_target_action": null,
+            "prodrug_difference": null
+          },
+          {
+            "left": "ezetimibe",
+            "right": "atorvastatin",
+            "same_ingredient": false,
+            "target": "different",
+            "same_target_action": null,
+            "prodrug_difference": null
+          },
+          {
+            "left": "ezetimibe",
+            "right": "ezetimibe",
+            "same_ingredient": true,
+            "target": "same",
+            "same_target_action": true,
+            "prodrug_difference": null
+          }
+        ],
+        "therapeutic_equivalence": "not_assessed"
+      },
+      "us_context_available": false
+    },
+    "衛署藥製字第057860號": {
+      "request": {
+        "query": "衛署藥製字第057860號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "interactor": "clopidogrel"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "metformin",
+        "repaglinide"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        83318,
+        83319
+      ],
+      "label_ids": [
+        "8c26dc1a-fba3-4266-bfaf-624b0941ef8b",
+        "3511b6fb-ead0-43db-ba3e-15dff208f04b"
+      ],
+      "document_hashes": [],
+      "notice_rows": [
+        [
+          34,
+          995
+        ]
+      ],
+      "pmids": [
+        "24971633"
+      ],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥輸字第025480號": {
+      "request": {
+        "query": "衛署藥輸字第025480號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {
+          "compare_permit": "衛署藥輸字第025792號"
+        }
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "metformin",
+        "vildagliptin"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        62996,
+        62997
+      ],
+      "label_ids": [
+        "8c26dc1a-fba3-4266-bfaf-624b0941ef8b",
+        "EU/1/07/414",
+        "531ccbe1-c1f4-46c9-bf98-9df46dafb23c"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": {
+        "status": "research_only",
+        "components": [
+          {
+            "left": "metformin",
+            "right": "linagliptin",
+            "same_ingredient": false,
+            "target": "unknown",
+            "same_target_action": null,
+            "prodrug_difference": null
+          },
+          {
+            "left": "metformin",
+            "right": "metformin",
+            "same_ingredient": true,
+            "target": "unknown",
+            "same_target_action": null,
+            "prodrug_difference": false
+          },
+          {
+            "left": "vildagliptin",
+            "right": "linagliptin",
+            "same_ingredient": false,
+            "target": "same",
+            "same_target_action": true,
+            "prodrug_difference": null
+          },
+          {
+            "left": "vildagliptin",
+            "right": "metformin",
+            "same_ingredient": false,
+            "target": "unknown",
+            "same_target_action": null,
+            "prodrug_difference": null
+          }
+        ],
+        "therapeutic_equivalence": "not_assessed"
+      },
+      "us_context_available": false
+    },
+    "衛署藥輸字第024876號": {
+      "request": {
+        "query": "衛署藥輸字第024876號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "glimepiride",
+        "metformin"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        29546,
+        29547
+      ],
+      "label_ids": [
+        "26cca05b-82f8-e191-e063-6394a90a56bd",
+        "8c26dc1a-fba3-4266-bfaf-624b0941ef8b"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛部藥輸字第028181號": {
+      "request": {
+        "query": "衛部藥輸字第028181號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "ezetimibe",
+        "rosuvastatin"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        39997,
+        39998
+      ],
+      "label_ids": [
+        "697ae8a7-2359-455f-9c21-e266f1c31288",
+        "6075a1b9-2f16-dfe3-e063-6294a90a62cf"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥輸字第009714號": {
+      "request": {
+        "query": "衛署藥輸字第009714號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "mapped",
+      "ingredients": [
+        "digoxin"
+      ],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        61209
+      ],
+      "label_ids": [
+        "20347bf0-6858-4d38-b1f6-8ec210d2bb1a"
+      ],
+      "document_hashes": [],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    },
+    "衛署藥製字第043330號": {
+      "request": {
+        "query": "衛署藥製字第043330號",
+        "sources": [
+          "tw-profile"
+        ],
+        "context": {}
+      },
+      "mapping": "unknown",
+      "ingredients": [],
+      "mechanism_contrasts": [],
+      "form_evidence": [],
+      "source_rows": [
+        98486
+      ],
+      "label_ids": [],
+      "document_hashes": [
+        "034a4677ddde385ef698fc42b96caddce2a96ccbf66b655341af18dece0be4a2"
+      ],
+      "notice_rows": [],
+      "pmids": [],
+      "comparison": null,
+      "us_context_available": false
+    }
+  }
+}

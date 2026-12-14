@@ -40,6 +40,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214d",
         "20261214e",
         "20261214f",
+        "20261214g",
     ):
         raw = data.joinpath(f"tw_profile_mechanisms_{date}.json").read_bytes()
         book = book.extend(MechanismBatch.model_validate_json(raw), digest.hexdigest())

@@ -12,6 +12,15 @@
 
 ## 重播
 
+[50 例重播](architecture/audits/tw-profile-cases-r8-v9.json)包含已核實的台灣單方機制。以藥證查詢 clarithromycin 的仿單第 10.1 節，並查既有 digoxin 研究。
+
+```json
+{"query":"衛署藥製字第044479號","sources":["tw-profile"],"context":{"compare_permit":"衛署藥輸字第023181號","interactor":"digoxin"}}
+```
+
+兩份單方標示均涉及 50S 核糖體次單元。Linezolid 標示另述 70S 起始複合體形成受阻。僅在此層級比較，不能推定結合位點、抗菌範圍或治療效果一致。digoxin 的研究條件及未解差異見 ddi 各筆 result.open_questions。另以 030058、057842、037004、046634 核對 erythromycin、azithromycin、ciprofloxacin 及 levofloxacin。這些機轉觀測沒有補出新的交互作用終點。
+
+
 每行為一次獨立請求。最後一筆為合成碼。
 
 ```jsonl

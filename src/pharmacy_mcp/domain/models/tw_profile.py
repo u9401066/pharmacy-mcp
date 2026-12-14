@@ -74,7 +74,7 @@ class MechanismSource(Strict):
                 raise ValueError("Missing FDA mechanism locator")
         elif self.jurisdiction == "TW":
             if (
-                not re.fullmatch(r"衛[部署]藥[製輸]字第[0-9]{6}號", self.id)
+                not re.fullmatch(r"(?:衛[部署]|內衛)藥[製輸]字第[0-9]{6}號", self.id)
                 or self.url != "https://mcp.fda.gov.tw/exportpdf/" + self.id
                 or self.version != "sha256:" + self.sha256
                 or self.section != "10.1"
@@ -167,6 +167,7 @@ class MechanismBatch(Strict):
         "tw-profile/6",
         "tw-profile/7",
         "tw-profile/8",
+        "tw-profile/9",
     ]
     base_sha256: Digest
     tfda43_sha256: Digest
@@ -187,6 +188,7 @@ class Profiles(Strict):
         "tw-profile/6",
         "tw-profile/7",
         "tw-profile/8",
+        "tw-profile/9",
     ]
     observed: str
     mapping_source: Record
@@ -210,6 +212,7 @@ class Profiles(Strict):
                 ("tw-profile/5", "tw-profile/6"),
                 ("tw-profile/6", "tw-profile/7"),
                 ("tw-profile/7", "tw-profile/8"),
+                ("tw-profile/8", "tw-profile/9"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]

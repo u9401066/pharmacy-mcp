@@ -344,7 +344,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/8"
+    assert data["schema"] == "tw-profile/9"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -457,7 +457,7 @@ async def test_phase4_does_not_transfer_foreign_form_or_guess_missing_targets(
             "N": [("1212002310", "PSEUDOEPHEDRINE HCL")],
             "O": [
                 ("2412402210", "AMLODIPINE BESYLATE"),
-                ("1220000400", "CHLORMEZANONE"),
+                ("1220000400", "UNVERIFIED SALT"),
             ],
         },
     )
@@ -617,3 +617,37 @@ async def test_parallel_tw_observations_cannot_identify_a_single_target(
         with pytest.raises(ValueError, match="TFDA"):
             MechanismSource.model_validate({**first, **change})
     assert (await read(h, "L"))["products"][0]["mapping"] == "unknown"
+
+
+@pytest.mark.asyncio
+async def test_antibiotic_handoff_preserves_digoxin_signals_and_label_scope(
+    tmp_path, monkeypatch
+):
+    h = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {
+            "K": [("0812509600", "CLARITHROMYCIN")],
+            "L": [("9200042000", "LINEZOLID")],
+            "M": [("0812509600", "AZITHROMYCIN")],
+            "N": [("0812500200", "ERYTHROMYCIN")],
+            "O": [("0812509600", "CLARITHROMYCIN")] * 2,
+            "P": [("0812500420", "AZITHROMYCIN")],
+            "Q": [("0812500420", "AZITHROMYCIN DIHYDRATE")],
+        },
+    )
+    data = await read(h, "K", compare_permit="L", interactor="digoxin")
+    row = data["comparison"]["components"][0]
+    assert row["target"] == "same" and row["same_target_action"] is False
+    assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
+    for item in (data, await read(h, "N", interactor="digoxin")):
+        result = item["ddi"][0]["result"]
+        assert result["research"] and result["uncertainty"] == "unresolved"
+        assert any(q["scope"] == "signal" for q in result["open_questions"])
+        assert not item["products"][0]["us_references"]
+    for bad in ["M", "O", "P"]:
+        stopped = await read(h, bad, interactor="digoxin")
+        assert not stopped["ddi"] and not stopped["products"][0]["mechanisms"]
+    assert (await read(h, "Q"))["labels"]["azithromycin"][
+        "id"
+    ] == "衛署藥製字第057842號"

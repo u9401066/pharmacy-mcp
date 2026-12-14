@@ -71,7 +71,7 @@ def test_phase3_before_and_after_are_pinned():
 
 
 def test_current_binding_rejects_stale_profiles_or_hidden_open_questions():
-    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v8.json")
+    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v9.json")
     queue, _ = OPS["read"](AUDITS / "ddi-20261214-revisit-queue.json")
     bound = OPS["bind_current"](report, queue)
     assert bound["status"] == "bound_unreviewed"
@@ -159,3 +159,14 @@ def test_release_excludes_local_reconciliation_files():
         ["pkg/docs/architecture/audits/tw-20261214-completeness.json"],
         strip_root=True,
     )
+
+
+def test_duplicate_triage_distinguishes_form_variants_from_equal_rows(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    classify = runpy.run_path(str(ROOT / "scripts/tw_duplicate_review.py"))["classify"]
+    row = {"含量": "500", "含量單位": "MG", "含量描述": "", "處方標示": "白色錠"}
+    assert classify([row, row]) == "identical_fields"
+    assert classify([row, {**row, "處方標示": "黃色錠"}]) == "different_bases"
+    assert classify([row, {**row, "含量": "250"}]) == "different_quantity_fields"
+    with pytest.raises(ValueError):
+        classify([row])
