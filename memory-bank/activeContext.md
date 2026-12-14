@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[日夜複方比較](../docs/curation.md#printed-columns)保留三款產品的共通成分與分欄差異。舒冒熱飲夜包是 pheniramine maleate，康利舒冒夜膠囊是 chlorpheniramine maleate。三證仍有登記差異，只顯示標示，不合併計量或推定交互作用。
+
 [補給液的 11 項成分](../docs/curation.md#declarations)中，7 項可送交互作用查詢，另 4 項僅能確認標示材料。六張藥證保留停止原因，包括官方連結指向別張藥證。固定群組由 1,216 增至 1,217/1,402，185 張待釐清。
 
 第 61 版 wheel 已接近上限。Zopfli 僅供建置，維持套件大小門檻、原始證據及 1,402 張固定分母。升級 CPython 須重驗 ZIP 寫入器。
@@ -44,7 +46,7 @@ Updated: 2026-12-14
 
 [膠囊殼與有效成分](../docs/curation.md#capsule-shell)把生達的 11 列登記分成 6 種有效成分及 5 種膠殼材料。固定群組達 1,203/1,402。另有一張複方錠的抗壞血酸含量不符，保留停查。
 
-[歷史重建](../docs/curation.md#固定分母驗收)涵蓋第 3 至 62 版共 60 份凍結報告。用 tw_gap_history.py plan 核對既有指紋和逐版退步。
+[歷史重建](../docs/curation.md#固定分母驗收)涵蓋第 3 至 63 版共 61 份凍結報告。用 tw_gap_history.py plan 核對既有指紋和逐版退步。
 
 [製劑重量與成分量](../docs/curation.md#prepared-materials)讓 Agent 分辨衛克感每顆 209.91 mg 原料中的 200 mg 乙醯胺酚。固定群組 1,202/1,402，衛格熱飲的包衣組成仍待核對。
 

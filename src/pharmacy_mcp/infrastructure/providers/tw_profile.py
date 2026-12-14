@@ -121,6 +121,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214ac",
         "20261214ad",
         "20261214ae",
+        "20261214af",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -262,6 +263,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214af"
+                and hashlib.sha256(raw).hexdigest()
+                != "bb9f035326718f9077250372d3d359b3f7cdf11fc9051da770a9582f6b18e0fd"
+            ):
+                raise ValueError("Changed printed columns")
             if (
                 key == "20261214ae"
                 and hashlib.sha256(raw).hexdigest()
@@ -711,6 +718,34 @@ class TaiwanProfileProvider:
                     warnings.append(
                         "仿單品名「銳立」與登記「銳利」用字不同，黃錠與白錠的賦形劑不同。僅依證號核對共通有效成分，不建立品名別名。"
                     )
+            if columns := p.get("column_evidence"):
+                for doc in columns["documents"]:
+                    for hash_field in ("document_sha256", "repeat_sha256"):
+                        cite(
+                            p["permit"] + " · " + doc["locator"],
+                            doc["url"],
+                            doc[hash_field],
+                        )
+                if identity := columns["identity"]:
+                    for ref in identity["registry"]:
+                        cite(
+                            "GSRS · " + identity["salt_unii"],
+                            ref["url"],
+                            ref["document_sha256"],
+                        )
+                if experiment := columns["experimental"]:
+                    for study in experiment["studies"]:
+                        cite(
+                            study["title"],
+                            f"https://pubmed.ncbi.nlm.nih.gov/{study['pmid']}/",
+                            study["abstract_sha256"],
+                        )
+                warnings.append(
+                    p["permit"]
+                    + " 僅比較標示欄位。"
+                    + columns["finding"]
+                    + columns["next_step"]
+                )
             if unit := p.get("timed_label"):
                 for d in unit["documents"]:
                     for version in ("first", "latest"):

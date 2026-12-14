@@ -31,11 +31,11 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
-[Bugei Solution](docs/curation.md#declarations) has 11 labeled ingredients. Agents can query interactions for seven and identify four only as declared materials. Six other permits remain open, including one linked to a different permit’s insert. Coverage rose from 1,216 to 1,217 of 1,402 permits, leaving 185 unresolved.
+[Day and night labels](docs/curation.md#printed-columns) distinguish pheniramine maleate in the night sachet from chlorpheniramine maleate in the night capsule. Three permits still have registration discrepancies. Agents can compare printed amounts while interaction queries remain blocked.
 
 **What can a downstream agent reuse?** The [antibiotic handoff](docs/antibiotic-handoff.md) preserves ingredients, forms, units and missing fields. [Study links](docs/architecture/ddi-evidence.md) cover 110 of 117 interaction pairs. Eight endpoints lack evidence and six discrepancies remain open. Count pairs, endpoints and discrepancies separately.
 
-[Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v62.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
+[Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v63.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
 
 Interaction lookups expose `open_questions` with reasons and next steps. A linked study may still leave an endpoint unanswered.
 
@@ -49,7 +49,7 @@ The [build hook](docs/curation.md#release-compression) checks every wheel member
 
 [Taiwan pharmacology profiles](docs/agent-plugin.md#tw-profile) link exact permits to ingredient mechanisms, P0 interaction studies, local product events and versioned US references. Use the explicit `tw-profile` source with a local tw-graph/2 snapshot. Uncertain product mappings stop interpretation.
 
-[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. A [fixed cohort of 1,402](docs/architecture/audits/tw-profile-gaps-r4-v6.json) improved from 753 to 910 complete mappings with 492 unresolved permits. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
+[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. The [1,402-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v63.json) rose from 657 at the [v4 baseline](docs/architecture/audits/tw-profile-gaps-r4-v4.json) to 1,217 (86.80%), leaving 185 open. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
 
 [Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261214-r5.json) separates links from extracted records.
 

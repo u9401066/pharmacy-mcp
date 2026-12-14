@@ -76,7 +76,7 @@ def test_phase3_before_and_after_are_pinned():
 
 
 def test_current_binding_rejects_stale_profiles_or_hidden_open_questions():
-    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v62.json")
+    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v63.json")
     queue, _ = OPS["read"](AUDITS / "ddi-20261214-xanthine-queue.json")
     bound = OPS["bind_current"](report, queue)
     assert bound["status"] == "bound_unreviewed"
@@ -244,7 +244,7 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     path = tmp_path / history.HISTORY
     path.write_bytes(history.history_bytes(AUDITS))
     latest = history.REPORTS[-1]
-    assert latest == "tw-profile-gaps-r4-v62.json"
+    assert latest == "tw-profile-gaps-r4-v63.json"
     restored, _ = OPS["read"](tmp_path / latest)
     by_permit = {row["permit"]: row for row in restored["gaps"]}
     assert "衛署藥製字第001343號" not in by_permit
@@ -259,6 +259,8 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     assert "single_flavor_only" in by_permit["衛署藥製字第039977號"]["stop_reasons"]
     assert "unclear_strength" in by_permit["衛署藥製字第052574號"]["stop_reasons"]
     assert restored["mapping"] == {"mapped": 1217, "ambiguous": 96, "incomplete": 89}
+    for p in ("衛署藥製字第055022號", "衛署藥製字第057301號", "衛署藥輸字第024438號"):
+        assert "unresolved_day_night" in by_permit[p]["stop_reasons"]
     assert "衛署藥製字第041470號" not in by_permit
     for permit, stop in {
         "內衛藥製字第013446號": "foreign_permit",

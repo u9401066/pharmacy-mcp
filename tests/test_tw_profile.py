@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/62"
+    assert data["schema"] == "tw-profile/63"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -4381,3 +4381,187 @@ def test_per_ml_names_do_not_merge_extract_codes_or_free_lysine():
     bad.mixtures["內衛藥製字第013446號"].stop = None
     with pytest.raises(ValueError, match="mixture evidence"):
         old.extend(bad, version)
+
+
+def test_printed_columns_never_assign_unmarked_rows_or_clinical_effects():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214ae")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214af.json")
+    )
+    book = old.extend(batch, version)
+    data = {
+        "permit": "衛署藥製字第055022號",
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "facts": [],
+        "edges": [
+            {
+                "source": 36,
+                "row": 58680,
+                "attributes": {
+                    "中文品名": "舒冒日夜熱飲",
+                    "劑型": "內服顆粒劑",
+                    "有效日期": "2030/06/09",
+                    "申請商名稱": "榮民製藥股份有限公司",
+                    "申請商統一編號": "28059706",
+                    "異動日期": "2025/04/18",
+                    "發證日期": "2010/06/09",
+                    "舊證字號": "",
+                    "英文品名": "Cold-Out Day ＆ Night Granules",
+                    "製程": "",
+                    "製造商名稱": "榮民製藥股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 7783,
+                "attributes": {
+                    "中文品名": "舒冒日夜熱飲",
+                    "劑型": "內服顆粒劑",
+                    "申請商名稱": "榮民製藥股份有限公司",
+                    "申請商統一編號": "28059706",
+                    "異動日期": "2025/04/18",
+                    "發證日期": "2010/06/09",
+                    "英文品名": "Cold-Out Day ＆ Night Granules",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "榮民製藥股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 27688,
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/38b21346-3cf7-432b-b2fc-de416e4f3201_3?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/38b21346-3cf7-432b-b2fc-de416e4f3201_5?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/38b21346-3cf7-432b-b2fc-de416e4f3201_6?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/38b21346-3cf7-432b-b2fc-de416e4f3201_9?c=2",
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_654da9b4-14ea-4071-9c5e-f12ea3ff22a9?c=2",
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_fbdbb3e2-8f70-42a7-a895-090dbe7fc171?c=2",
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 44117,
+                "attributes": {
+                    "含量": "40.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "Each g contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 44118,
+                "attributes": {
+                    "含量": "0.615000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "1212002310",
+                    "成分名稱": "PHENYLEPHRINE HCL",
+                    "處方標示": "Each g contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 44119,
+                "attributes": {
+                    "含量": "40.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "Each g contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 44120,
+                "attributes": {
+                    "含量": "1.231000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "0400003010",
+                    "成分名稱": "PHENIRAMINE MALEATE",
+                    "處方標示": "Each g contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 44121,
+                "attributes": {
+                    "含量": "0.615000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "1212002310",
+                    "成分名稱": "PHENYLEPHRINE HCL",
+                    "處方標示": "Each g contains：",
+                },
+            },
+        ],
+    }
+    permit = data["permit"]
+    assert "column_evidence" not in old.resolve(data)
+    for part in (None, "day", "night"):
+        v = book.resolve(data, portion=part)
+        assert (
+            v["mapping"] == "incomplete"
+            and v["formulation_stop"] == "unresolved_day_night"
+        )
+        assert (
+            not v["interaction_queries"] and not v["mechanisms"] and "portion" not in v
+        )
+        check = v["column_evidence"]
+        assert check["common_mg"] == {
+            "acetaminophen": "500",
+            "phenylephrine HCl": "7.7",
+        }
+        assert check["night_only_mg"] == {"pheniramine maleate": "15.4"}
+        assert not check["day_only_mg"] and not check["different_mg"]
+        assert (
+            check["identity"]["equivalent_mg"] is None
+            and check["identity"]["moiety"] == "Pheniramine"
+        )
+        assert check["experimental"]["clinical_target"] is None
+        assert check["experimental"]["studies"][0]["pmid"] == "10326962"
+    for source, key in [
+        (39, "box_urls"),
+        (39, "insert_urls"),
+        (37, "中文品名"),
+        (43, "含量"),
+    ]:
+        changed = deepcopy(data)
+        row = next(e["attributes"] for e in changed["edges"] if e["source"] == source)
+        row[key] = [] if source == 39 else "changed"
+        result = book.resolve(changed)
+        assert "column_evidence" not in result and not result["interaction_queries"]
+    bad = batch.model_copy(deep=True)
+    bad.column_checks[permit].identity.moiety = "Chlorpheniramine"
+    with pytest.raises(ValueError, match="printed columns"):
+        old.extend(bad, version)
+    raw = batch.model_dump(mode="json")
+    raw["column_checks"]["衛署藥製字第057301號"]["identity"]["equivalent_mg"] = "120"
+    with pytest.raises(ValueError, match="equivalent_mg"):
+        MechanismBatch.model_validate(raw)

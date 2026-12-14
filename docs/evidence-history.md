@@ -2,6 +2,8 @@
 
 下列各項為當批結論，依新到舊排列，保留當時的分母與待辦。最新查詢與驗收方式見[資料維運](curation.md)。
 
+[補給液的 11 項成分](curation.md#declarations)中，7 項可送交互作用查詢，另 4 項僅能確認標示材料。六張藥證保留停止原因，包括官方連結指向別張藥證。固定群組由 1,216 增至 1,217/1,402，185 張待釐清。
+
 [咳熱愛兒康與頓風寧](curation.md#tannate)可核對四項成分，並查 GSRS 的單寧酸鹽關係與 Hesperidin 人體研究。鹽重不換算游離鹼，成人研究不外推兒童療效。固定群組由 1,214 增至 1,216/1,402，186 張待釐清。
 
 [穩治感與賜痛安好液](curation.md#flavor-coverage)示範重複列的證據門檻。穩治感兩種口味可查三項共通成分。賜痛安好液只見一種口味，仍停查。固定群組由 1,213 增至 1,214/1,402，188 張待釐清。
@@ -172,6 +174,8 @@
 ## English
 
 Each entry records the evidence and limits at the time of that update, newest first. See [curation](curation.md) for the current baseline and replay instructions.
+
+[Bugei Solution](curation.md#declarations) has 11 labeled ingredients. Agents can query interactions for seven and identify four only as declared materials. Six other permits remain open, including one linked to a different permit’s insert. Coverage rose from 1,216 to 1,217 of 1,402 permits, leaving 185 unresolved.
 
 [Two granule products](curation.md#tannate) link to GSRS salt records and a hesperidin trial. The salt mass does not establish a free base dose. The adult beverage trial cannot establish pediatric efficacy. Coverage rose from 1,214 to 1,216 of 1,402 permits, leaving 186 unresolved.
 

@@ -1069,6 +1069,86 @@ def verify_declaration(folder, permit, check):
     print(permit, check.stop or "declared per mL")
 
 
+def verify_column_checks(folder, book):
+    from tw_formulation_html import sections
+
+    from pharmacy_mcp.domain.models.tw_facts import indication_text
+    from pharmacy_mcp.domain.models.tw_formulation import PortionBatch
+
+    def capture(tag, name, digest):
+        body = (folder / f"columns-{tag}-{name}").read_bytes()
+        if sha256(body).hexdigest() != digest:
+            raise ValueError("Changed timed source " + name)
+        return body
+
+    def pdf_payload(raw):
+        # Compare only after checking BOTH original file hashes.
+        raw = re.sub(rb"/ModDate\(D:\d{14}\+08'00'\)", b"/ModDate()", raw, count=1)
+        return re.sub(
+            rb"(/ID\[<[A-F0-9]{32}>)<[A-F0-9]{32}>\]", rb"\1<>]", raw, count=1
+        )
+
+    portions = next(
+        b.portions for b in book.combinations if isinstance(b, PortionBatch)
+    )
+    for p, review in book.column_checks.items():
+        for i, doc in enumerate(review.documents):
+            html = doc.locator == "1.1"
+            name = f"{p[-7:-1]}-{i}." + ("html" if html else "pdf")
+            left = capture("first", name, doc.document_sha256)
+            right = capture("again", name, doc.repeat_sha256)
+            if html:
+                prior = portions[p].documents[i]
+                for body in (left, right):
+                    active, ind, _ = sections(p, body)
+                    if (
+                        sha256(active.encode()).hexdigest() != prior.active_sha256
+                        or sha256(indication_text(ind).encode()).hexdigest()
+                        != prior.indication_sha256
+                    ):
+                        raise ValueError("Changed timed insert")
+            elif not left.startswith(b"%PDF-") or (
+                left != right
+                and (
+                    review.stop != "blank_and_dash"
+                    or pdf_payload(left) != pdf_payload(right)
+                )
+            ):
+                raise ValueError("Changed printed packaging")
+        if identity := review.identity:
+            entry, links = identity.registry
+
+            def pair(suffix, ref):
+                name = identity.salt_unii + suffix + ".json"
+                capture("again", name, ref.document_sha256)
+                return json.loads(capture("first", name, ref.document_sha256))
+
+            salt = pair("", entry)
+            rel = pair("-rel", links)
+            if (
+                salt["status"] != "approved"
+                or salt["approvalID"] != identity.salt_unii
+                or salt["_name"] != identity.salt
+                or salt["version"] != entry.version
+                or salt["_relationships"]["url"] != links.url
+                or [
+                    (
+                        v["relatedSubstance"]["approvalID"],
+                        v["relatedSubstance"]["refPname"],
+                    )
+                    for v in rel
+                    if v["type"] == "ACTIVE MOIETY"
+                ]
+                != [(identity.moiety_unii, identity.moiety)]
+            ):
+                raise ValueError("Changed timed salt evidence")
+        if study_set := review.experimental:
+            verify_binding_fields(
+                study_set, (folder / "columns-details-0.json").read_bytes()
+            )
+        print(p, review.stop, len(review.documents), "printed only")
+
+
 def verify_mixtures(folder, book):
     from pharmacy_mcp.domain.models.tw_mixture import (
         BorneolCheck,
@@ -1293,19 +1373,27 @@ def verify_packs(folder, book):
         print(permit, "label and terms", panel.stop or "per pack")
 
 
-def verify_binding(source, raw):
+def verify_binding_fields(source, raw):
     data = json.loads(raw)
-    if data.get("tool") != "fetch_article_details" or len(data["articles"]) != len(
-        source.studies
-    ):
+    if data.get("tool") != "fetch_article_details":
         raise ValueError("Unexpected study capture")
-    for ref, article in zip(source.studies, data["articles"], strict=True):
+    for ref in source.studies:
+        (article,) = [a for a in data["articles"] if a["pmid"] == ref.pmid]
+
         if (
             any(getattr(ref, k) != article[k] for k in ("pmid", "doi", "year", "title"))
             or sha256(article["abstract"].encode()).hexdigest() != ref.abstract_sha256
-            or "HMGB1" not in article["abstract"]
         ):
             raise ValueError("Changed experimental evidence")
+
+
+def verify_binding(source, raw):
+    verify_binding_fields(source, raw)
+    articles = json.loads(raw)["articles"]
+    if [a["pmid"] for a in articles] != [s.pmid for s in source.studies] or any(
+        "HMGB1" not in article["abstract"] for article in articles
+    ):
+        raise ValueError("Unexpected study capture")
 
 
 def main():
@@ -1318,6 +1406,7 @@ def main():
     verify_compositions(args.folder, book)
     verify_botanicals(args.folder, book)
     verify_mixtures(args.folder, book)
+    verify_column_checks(args.folder, book)
     if book.caffeine_pet:
         verify_pet(args.folder, book.caffeine_pet)
     if book.units:

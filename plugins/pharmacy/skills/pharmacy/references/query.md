@@ -1,5 +1,7 @@
 # Minimal requests
 
+When column_evidence.scope is printed_columns_only, compare common_mg, day_only_mg, night_only_mg and different_mg once per permit. Preserve basis, stop and next_step. Do not pool columns or infer a zero from a dash. Pheniramine and chlorpheniramine are different ingredients. A salt relationship does not establish a labeled equivalent dose.
+
 For permit 衛署藥製字第041470號, read printed_mg_per_ml separately from interaction_queries. Keep each registered extract code and salt form. A foreign_permit stop means the linked document identifies another permit. Request the matching insert before proceeding.
 
 Keep the tannate mass separate from the free base. A GSRS active moiety link does not establish a dose or interaction. The hesperidin beverage trial is context only. An excipient_letter stop requires the approved active ingredient panel.

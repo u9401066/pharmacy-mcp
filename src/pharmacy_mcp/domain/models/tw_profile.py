@@ -11,6 +11,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
+from pharmacy_mcp.domain.models.tw_columns import ColumnCheck
 from pharmacy_mcp.domain.models.tw_composition import (
     GRANULES,
     RELECOLD,
@@ -590,6 +591,7 @@ class UnitStop(Strict):
 
 
 class MechanismBatch(Strict):
+    column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -644,6 +646,7 @@ class MechanismBatch(Strict):
         "tw-profile/60",
         "tw-profile/61",
         "tw-profile/62",
+        "tw-profile/63",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -721,6 +724,7 @@ class Profiles(Strict):
         "tw-profile/60",
         "tw-profile/61",
         "tw-profile/62",
+        "tw-profile/63",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -728,6 +732,7 @@ class Profiles(Strict):
     shared_liquids: SharedLiquidBatch | None = None
     units: dict[str, ProductUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
+    column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -865,6 +870,7 @@ class Profiles(Strict):
                 ("tw-profile/59", "tw-profile/60"),
                 ("tw-profile/60", "tw-profile/61"),
                 ("tw-profile/61", "tw-profile/62"),
+                ("tw-profile/62", "tw-profile/63"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -925,6 +931,25 @@ class Profiles(Strict):
         elif batch.salt_forms or batch.salt_conflicts:
             raise ValueError("Unexpected salt identity batch")
         result = self.model_copy(deep=True)
+        if batch.version == "tw-profile/63":
+            columns = next(
+                (b.portions for b in self.combinations if isinstance(b, PortionBatch)),
+                {},
+            )
+            if (
+                batch.entries
+                or self.column_checks
+                or rows_digest([batch.model_dump(mode="json")["column_checks"]])
+                != "edfd08423141a05c7eb05d7b770e7dccc892cfcdf49f8d0dd00b1d9abf3c3ba9"
+                or any(
+                    p not in columns or not check.bound(columns[p])
+                    for p, check in batch.column_checks.items()
+                )
+            ):
+                raise ValueError("Changed printed columns")
+            result.column_checks = deepcopy(batch.column_checks)
+        elif batch.column_checks:
+            raise ValueError("Unexpected printed columns")
         mixture_permits = {
             "tw-profile/52": {ANTICOL, CHINTENG, YULUAN},
             "tw-profile/53": {NETSURYU, KAZERYU},
@@ -1149,6 +1174,7 @@ class Profiles(Strict):
             and not batch.preparations
             and not batch.compositions
             and not batch.botanicals
+            and not batch.column_checks
             and not batch.mixtures
             and (batch.version != "tw-profile/7" or not aliases)
         ):
@@ -2017,6 +2043,11 @@ class Profiles(Strict):
                 return result
             if result["mapping"] == "mapped":
                 raise ValueError("A timed label must not be pooled")
+            if columns_check := self.column_checks.get(record["permit"]):
+                if not columns_check.matches(record):
+                    result["formulation_stop"] = "column_version"
+                    return result
+                result["column_evidence"] = columns_check.describe(timed)
             result["timed_label"] = {
                 **timed.model_dump(mode="json"),
                 "key_type": "ingredient_code" if timed.prior_sha256 else "label_name",

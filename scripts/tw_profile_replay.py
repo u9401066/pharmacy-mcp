@@ -957,6 +957,40 @@ async def replay():
                 <= {(s.uri, s.version) for s in response.sources}
             ):
                 raise ValueError("Changed whole-permit stop or citation")
+            if columns := book.column_checks.get(permit):
+                detail = product.get("column_evidence")
+                refs = {(s.uri, s.version) for s in response.sources}
+                if (
+                    not detail
+                    or detail != columns.describe(evidence)
+                    or product["formulation_stop"] != "unresolved_day_night"
+                    or not any(columns.next_step in w for w in response.warnings)
+                    or any(
+                        (d.url, digest) not in refs
+                        for d in columns.documents
+                        for digest in (d.document_sha256, d.repeat_sha256)
+                    )
+                    or (
+                        columns.identity
+                        and any(
+                            (ref.url, ref.document_sha256) not in refs
+                            for ref in columns.identity.registry
+                        )
+                    )
+                    or (
+                        columns.experimental
+                        and any(
+                            (
+                                f"https://pubmed.ncbi.nlm.nih.gov/{study.pmid}/",
+                                study.abstract_sha256,
+                            )
+                            not in refs
+                            for study in columns.experimental.studies
+                        )
+                    )
+                ):
+                    raise ValueError("Missing column evidence or stop")
+                multi["column_evidence"] = detail
             if permit not in stops:
                 multi["timed_label"] = product["timed_label"]
         if isinstance(entry, (DeclaredFormula, PreparationStop, DeclarationStop)):
@@ -1277,6 +1311,13 @@ async def replay():
             or data["comparison"]["status"] != "insufficient_mapping"
         ):
             raise ValueError("Unverified column inference")
+        if (check := book.column_checks.get(p)) and any(
+            x.get("column_evidence") != check.describe(evidence)
+            or x["interaction_queries"]
+            or x.get("portion")
+            for x in (day, night)
+        ):
+            raise ValueError("Merged unverified columns")
         comparisons[p] = {
             "context": context,
             "status": data["comparison"]["status"],
