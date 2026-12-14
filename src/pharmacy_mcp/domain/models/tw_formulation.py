@@ -13,9 +13,10 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validato
 Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 Amount = Annotated[str, Field(pattern=r"^[0-9]{1,6}(?:\.[0-9]{1,6})?$")]
 Code = Annotated[str, Field(pattern=r"^[0-9]{10}$")]
-Basis = Literal["capsule", "tablet", "mL", "g", "pack_1g", "pack_1.2g"]
+Basis = Literal["capsule", "tablet", "mL", "g", "pack_1g", "pack_1.2g", "pack_2.5g"]
 FORMS = {
     "pack_1g": {"散劑"},
+    "pack_2.5g": {"顆粒劑"},
     "pack_1.2g": {"內服顆粒劑"},
     "capsule": {"膠囊劑", "微粒膠囊"},
     "tablet": {"錠劑", "糖衣錠"},
@@ -24,6 +25,7 @@ FORMS = {
 }
 MARKS = {
     "pack_1g": {"eachpackage(gm)contains:"},
+    "pack_2.5g": {"eachpackage(2.5g)contains:"},
     "pack_1.2g": {"eachpack(1.2g)contains:"},
     "capsule": {
         "eachcapsulecontains:",
@@ -60,9 +62,12 @@ class Formula(BaseModel):
     basis: Basis
     mg_by_code: dict[Code, Amount] = Field(min_length=5, max_length=6)
 
+    def compatible_form(self) -> bool:
+        return self.basis != "pack_2.5g" and self.form in FORMS[self.basis]
+
     @model_validator(mode="after")
     def check_positive(self) -> Formula:
-        if self.form not in FORMS[self.basis]:
+        if not self.compatible_form():
             raise ValueError("Incompatible form and basis")
         if any(Decimal(n) <= 0 for n in self.mg_by_code.values()):
             raise ValueError("Nonpositive label amount")
@@ -197,6 +202,63 @@ class CapsuleVariants(VariantFormula):
         )
 
 
+PAGE_HEADINGS: dict[Basis, set[str]] = {
+    "capsule": {"每膠囊中含", "每一粒膠囊含"},
+    "tablet": {"Each Tablet Contains", "每錠含有", "每錠中含有"},
+    "mL": {
+        "每ml中含",
+        "Each ml contains",
+        "每ml含",
+        "每ml含有",
+        "每mL中含",
+        "每ml中含有下列成分",
+        "每1ml中含",
+    },
+    "g": {"Each gram contains", "每g中含(每包1.2g)"},
+    "pack_2.5g": {"每包(2.5Gm)中含有"},
+}
+
+
+def page_basis(heading: str, title_form: str | None) -> Basis:
+    if (heading, title_form) == ("每粒含", "錠"):
+        return "tablet"
+    elif (heading, title_form) == ("一粒中含", "膠囊"):
+        return "capsule"
+    else:
+        matches = [b for b, allowed in PAGE_HEADINGS.items() if heading in allowed]
+        if len(matches) != 1:
+            raise ValueError("Unverified heading")
+        return matches[0]
+
+
+class PageFormula(Formula):
+    """Agent transcription from one identified image page, never a clinical review."""
+
+    section: Literal["PDF p.1 成分"]
+    printed_permit: str
+    heading: str = Field(min_length=1)
+    method: Literal["agent_page_transcription"]
+    review: Literal["unreviewed"]
+    observation_sha256: Digest
+
+    def compatible_form(self) -> bool:
+        if page_basis(self.heading, self.form.removesuffix("劑")) != self.basis:
+            return False
+        if self.basis == "pack_2.5g":
+            return self.form == "顆粒劑" and self.heading == "每包(2.5Gm)中含有"
+        if self.form == "膜衣錠":
+            return self.basis == "tablet" and self.heading == "每錠中含有"
+        return super().compatible_form()
+
+    def valid_link(self, permit: str) -> bool:
+        printed = re.fullmatch(r"(衛[部署]藥製字第)([0-9]{5,6})號", self.printed_permit)
+        return bool(
+            printed
+            and printed[1] + printed[2].zfill(6) + "號" == permit
+            and super().valid_link(permit)
+        )
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[
@@ -205,12 +267,13 @@ class FormulationBatch(BaseModel):
         "tw-profile/14",
         "tw-profile/16",
         "tw-profile/17",
+        "tw-profile/18",
     ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
-    permits: dict[str, CapsuleVariants | VariantFormula | ExtendedFormula | Formula] = (
-        Field(min_length=1)
-    )
+    permits: dict[
+        str, PageFormula | CapsuleVariants | VariantFormula | ExtendedFormula | Formula
+    ] = Field(min_length=1)
 
     @model_validator(mode="after")
     def check_sources(self) -> FormulationBatch:
@@ -220,6 +283,7 @@ class FormulationBatch(BaseModel):
             "tw-profile/14": (VariantFormula,),
             "tw-profile/16": (Formula, ExtendedFormula, CapsuleVariants),
             "tw-profile/17": (Formula,),
+            "tw-profile/18": (PageFormula,),
         }
         if any(type(f) not in allowed[self.version] for f in self.permits.values()):
             raise ValueError("Unexpected formulation evidence type")

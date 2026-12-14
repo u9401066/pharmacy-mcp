@@ -267,6 +267,19 @@ uv run --locked python scripts/tw_formulation_combinations.py --recheck docs/arc
 uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases17.json
 ```
 
+### 影像仿單如何核對
+
+[38 張原頁紀錄](architecture/audits/tw-scan-pages-r11-v18.json)取自第十七版仍因成分數停止、列數五到六、當地已取得單一 PDF 且無可用文字層的藥證。重抓 38 份，兩次檔案逐一相同。012230 的連結只顯示尚無資料。031762 作用說明提及 Thiamine HCl，成分表未列，即使數值吻合也停止。027207 的咖啡因型態不一致。其他停止原因及下一步見各證號欄位。
+
+原件不入庫。開發 Agent 以文字辨識輔助定位，直接查看第一頁、按成分欄轉錄英文名稱和 mg 數值，統一大小寫與空格。重播驗證檔案指紋、已記錄的結構化轉錄與兩份匯出，無法獨立重讀像素。兩次取得同檔也不能證明生效日期或是最新核准版本。重核時依完整證號保存兩次下載為 prior18 和 current18 下的 `<完整證號>.pdf`，依紀錄另存 PubChem CID 3516 同義詞原始回應到 current18/3516.json。指紋不符另開新版。下列指令從 repo 根目錄執行。
+
+```bash
+pdftoppm -f 1 -l 1 -singlefile -scale-to-x 3360 -scale-to-y -1 -png .cache/current18/衛部藥製字第059712號.pdf .cache/page
+uv run --locked python scripts/tw_formulation_scans.py .cache/prior18 .cache/current18 .cache/tw/r4.db .cache/tw/r11.db .cache/formulas18.json
+```
+
+證號前綴必須一致，只允許明確的五位數補一個前導零。例如第 12816 號對應 012816。Glyceryl guaiacolate 和 Guaiacol glyceryl ether 在 CID 3516 同列，保留證上成分代碼。無水咖啡因限定原件及該證原列均支持的型態。每包 2.5 g、每克、每錠與每膠囊分開，不能推算臨床劑量。
+
 ### 固定分母驗收
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。

@@ -368,3 +368,43 @@ def test_parenthesized_anhydrous_code_requires_exact_evidence():
             extract_formula(
                 permit, raw.replace(b"(Anhydrous)", value), combination=True
             )
+
+
+def test_image_page_requires_pinned_transcription_and_explicit_units(monkeypatch):
+    import runpy
+    from pathlib import Path
+
+    from pharmacy_mcp.domain.models.tw_formulation import PageFormula
+
+    scripts = Path(__file__).resolve().parents[1] / "scripts"
+    monkeypatch.syspath_prepend(str(scripts))
+    ops = runpy.run_path(str(scripts / "tw_formulation_scans.py"))
+    pages = ops["pinned"]("tw-scan-pages-r11-v18.json", ops["PAGES"])["permits"]
+    assert len(pages) == 38 and sum("stop" in p for p in pages.values()) == 11
+    transcribe = ops["transcribe"]
+    for permit, page in pages.items():
+        if "stop" in page:
+            with pytest.raises(ValueError, match=page["stop"]):
+                transcribe(permit, page)
+    permit = "衛署藥製字第012816號"
+    data = transcribe(permit, pages[permit])
+    item = PageFormula(**data, form="內服液劑", rows_sha256="a" * 64)
+    assert item.printed_permit == "衛署藥製字第12816號" and item.valid_link(permit)
+    assert item.mg_by_code["4800001430"] == "4"
+    assert not item.valid_link(permit.replace("署", "部"))
+    assert not item.valid_link(permit.replace("16", "17"))
+    for change in (
+        {"review": "reviewed"},
+        {"method": "ocr"},
+        {"basis": "g"},
+        {"section": "1.1"},
+    ):
+        with pytest.raises(ValueError):
+            PageFormula.model_validate({**item.model_dump(), **change})
+    for part in ({"name": "Methylephedrine"}, {"unit": "g"}, {"name": "Acetaminophen"}):
+        bad = deepcopy(pages[permit])
+        bad["components"][2].update(part)
+        with pytest.raises(ValueError):
+            transcribe(permit, bad)
+    with pytest.raises(ValueError, match="Changed evidence"):
+        ops["pinned"]("tw-scan-pages-r11-v18.json", "0" * 64)
