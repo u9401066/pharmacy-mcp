@@ -88,6 +88,8 @@ Read roles with their entity and footnotes. Paths describe hypotheses only.
 Never convert mechanism_only to an observed effect or unknown to safety.
 Use next_cursor until null with the same query and context.
 
+Keep experimental_evidence separate from clinical targets. Read pack_check for per-pack amounts and stop on extra_label_ingredient. Never map an extract using the isolated compound.
+
 Read oral_unit per tablet or capsule and vial_unit per vial. Keep conflicting amounts in unit_stop separate. Do not apply an oral interaction signal to an injectable product.
 
 Use bare DOI with system doi. Cite exact hits from doi_match. Other papers on the pair provide context. Read case_reports and open_questions[].case_updates together. Count HTML, PDF and Crossref for one DOI once. A case signal cannot establish causality, incidence or exposure ratios.

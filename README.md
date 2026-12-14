@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Glycyrrhizic acid](docs/curation.md#experimental-binding) adds one verified ingredient mapping to the fixed cohort (1,201/1,402). Two experimental studies retain their scope. A different product stops at an additional ingredient on the insert.
+
 The source distribution and wheel now share a [lossless profile archive](docs/curation.md#profile-archive). Each release checks every reconstructed batch against the staged originals.
 
 [Voriconazole lookup](docs/curation.md#voriconazole) links seven tablet and two vial permits to the interaction graph. Two amount discrepancies and one unresolved version stop the lookup. This separate cohort moved from 0 to 9 of 12.

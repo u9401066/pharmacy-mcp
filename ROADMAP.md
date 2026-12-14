@@ -10,6 +10,8 @@ Updated: 2026-12-14
 
 ## 哪些藥品知識值得長期維護
 
+[每包處方與實驗標的](docs/curation.md#experimental-binding)讓下游辨識單一物質、萃取物和實驗條件。追查 019870 的核准處方及修訂日期，另核實 033395 登記的包重文字。
+
 持續收錄前，先確保[資料封裝](docs/curation.md#profile-archive)能從原始碼發行版重建，並保留每個歷史版本的原始指紋。
 
 [Voriconazole](docs/curation.md#voriconazole)已能從配對另一端查詢。優先追索兩張每瓶含量差異與兩版仿單的生效資訊。下游可驗收劑型錯置、未解數值及研究途徑外推。

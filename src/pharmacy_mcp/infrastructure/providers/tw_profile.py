@@ -104,6 +104,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214z-formulas",
         "20261214aa-formulas",
         "20261214p",
+        "20261214q",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -245,6 +246,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214q"
+                and hashlib.sha256(raw).hexdigest()
+                != "2a92aab4f69b40634c8ae964725fb3ae6996bf9eb96e4c192d6679c119874776"
+            ):
+                raise ValueError("Changed experimental evidence")
             if (
                 key == "20261214p"
                 and hashlib.sha256(raw).hexdigest()
@@ -431,6 +438,23 @@ class TaiwanProfileProvider:
                     + review["finding"]
                     + review.get("next_step", "")
                     + "包裝由 Agent 逐欄轉錄，未獨立覆核。"
+                )
+            if pack := p.get("pack_check"):
+                cite(
+                    p["permit"] + " · " + pack["locator"],
+                    pack["url"],
+                    pack["document_sha256"],
+                )
+                names = pack["synonyms"]
+                cite(
+                    f"PubChem CID {names['cid']}",
+                    names["url"],
+                    names["document_sha256"],
+                )
+                warnings.append(
+                    "仿單逐欄轉錄未獨立覆核。PubChem 僅供名稱比對。"
+                    + pack["limitation"]
+                    + pack["next_step"]
                 )
             if check := p.get("product_check"):
                 for key in ("latest", "indexed"):
@@ -652,6 +676,14 @@ class TaiwanProfileProvider:
                             doc = evidence[key]
                             cite("PubChem · " + key, doc["url"], doc["version"])
             for mechanism in p["mechanisms"].values():
+                if evidence := mechanism.get("experimental_evidence"):
+                    warnings.append(evidence["limitation"])
+                    for study in evidence["studies"]:
+                        cite(
+                            study["title"],
+                            f"https://pubmed.ncbi.nlm.nih.gov/{study['pmid']}/",
+                            study["abstract_sha256"],
+                        )
                 if other := mechanism.get("additional_source"):
                     cite(other["title"], other["url"], other["version"])
                     warnings.append(

@@ -11,6 +11,14 @@ from typing import Annotated, Any, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
+from pharmacy_mcp.domain.models.tw_experimental import (
+    ACID,
+    ACID_CODE,
+    GRANULE,
+    POWDER,
+    ExperimentalBinding,
+    PackCheck,
+)
 from pharmacy_mcp.domain.models.tw_formulation import (
     ALUMINUM_CODES,
     ALUMINUM_NAME,
@@ -250,7 +258,12 @@ class ThiamineNitrateIdentity(PubChemObservation):
 class MechanismEntry(Strict):
     salt_identity: ThiamineNitrateIdentity | None = None
     ingredient: Ingredient
-    source: BiochemicalRoleSource | MechanismSource | ComponentRoleSource
+    source: (
+        BiochemicalRoleSource
+        | MechanismSource
+        | ComponentRoleSource
+        | ExperimentalBinding
+    )
     additional_source: MechanismSource | None = None
     contrast: MechanismContrast | None = None
 
@@ -519,6 +532,7 @@ class UnitStop(Strict):
 
 
 class MechanismBatch(Strict):
+    pack_checks: dict[str, PackCheck] = Field(default_factory=dict)
     unit_stops: dict[str, UnitStop] = Field(default_factory=dict)
     units: dict[str, ProductUnit] = Field(default_factory=dict)
     strengths: TabletSeries | None = None
@@ -540,6 +554,7 @@ class MechanismBatch(Strict):
         "tw-profile/37",
         "tw-profile/39",
         "tw-profile/47",
+        "tw-profile/48",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -602,6 +617,7 @@ class Profiles(Strict):
         "tw-profile/45",
         "tw-profile/46",
         "tw-profile/47",
+        "tw-profile/48",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -609,6 +625,7 @@ class Profiles(Strict):
     shared_liquids: SharedLiquidBatch | None = None
     units: dict[str, ProductUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
+    pack_checks: dict[str, PackCheck] = Field(default_factory=dict)
     unit_stops: dict[str, UnitStop] = Field(default_factory=dict)
     strengths: TabletSeries | None = None
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -625,7 +642,11 @@ class Profiles(Strict):
     ] = Field(default_factory=dict)
     contrasts: dict[str, MechanismContrast] = Field(default_factory=dict)
     mechanism_sources: dict[
-        str, BiochemicalRoleSource | MechanismSource | ComponentRoleSource
+        str,
+        BiochemicalRoleSource
+        | MechanismSource
+        | ComponentRoleSource
+        | ExperimentalBinding,
     ] = Field(default_factory=dict)
     additional_sources: dict[str, MechanismSource] = Field(default_factory=dict)
 
@@ -707,6 +728,7 @@ class Profiles(Strict):
                 ("tw-profile/36", "tw-profile/37"),
                 ("tw-profile/38", "tw-profile/39"),
                 ("tw-profile/46", "tw-profile/47"),
+                ("tw-profile/47", "tw-profile/48"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -733,7 +755,8 @@ class Profiles(Strict):
                 observation = batch.entries[key]
                 extra = observation.additional_source
                 if (
-                    observation.source.jurisdiction != "JP"
+                    not isinstance(observation.source, MechanismSource)
+                    or observation.source.jurisdiction != "JP"
                     or observation.source.id != doc
                     or observation.source.section != "18.1, 19"
                     or observation.ingredient.names != names
@@ -766,6 +789,20 @@ class Profiles(Strict):
         elif batch.salt_forms or batch.salt_conflicts:
             raise ValueError("Unexpected salt identity batch")
         result = self.model_copy(deep=True)
+        if batch.version == "tw-profile/48":
+            if (
+                not self.product_checks
+                or set(batch.pack_checks) != {GRANULE, POWDER}
+                or set(batch.entries) != {ACID}
+                or any(
+                    not panel.matches_prior(p, self.product_checks.permits[p])
+                    for p, panel in batch.pack_checks.items()
+                )
+            ):
+                raise ValueError("Unbound package evidence")
+            result.pack_checks = deepcopy(batch.pack_checks)
+        elif batch.pack_checks:
+            raise ValueError("Unexpected package evidence")
         if (batch.version in {"tw-profile/39", "tw-profile/47"}) != bool(batch.units):
             raise ValueError("Missing or unexpected unit evidence")
         if batch.unit_stops and not batch.units:
@@ -867,6 +904,23 @@ class Profiles(Strict):
             codes.update(names)
         for name, entry in batch.entries.items():
             item = entry.ingredient.model_copy(deep=True)
+            if isinstance(entry.source, ExperimentalBinding):
+                if (
+                    batch.version != "tw-profile/48"
+                    or name != ACID
+                    or set(item.names) != {ACID_CODE}
+                    or item.target is not None
+                    or item.prodrug is not None
+                    or item.active_entity != ACID
+                    or entry.additional_source
+                    or entry.contrast
+                    or entry.source.experimental_target != "HMGB1"
+                    or [s.pmid for s in entry.source.studies]
+                    != ["17462578", "22266336"]
+                ):
+                    raise ValueError("Unsupported experimental binding")
+            elif batch.version == "tw-profile/48":
+                raise ValueError("Missing experimental binding")
             if name in {"taurine", "pantothenic acid"} and not isinstance(
                 entry.source, BiochemicalRoleSource
             ):
@@ -918,7 +972,8 @@ class Profiles(Strict):
                 raise ValueError("Conflicting mechanism crosswalk")
             if other := entry.additional_source:
                 if (
-                    other.jurisdiction != "TW"
+                    not isinstance(entry.source, MechanismSource)
+                    or other.jurisdiction != "TW"
                     or (not cough and entry.source.jurisdiction != "TW")
                     or entry.source.id == other.id
                     or item.target is not None
@@ -1280,6 +1335,15 @@ class Profiles(Strict):
                         conflict = "prior_check"
                 else:
                     conflict = check.get("stop")
+        pack = self.pack_checks.get(record["permit"])
+        if pack:
+            if check and conflict == "mechanism" and pack.matches(record):
+                conflict = pack.stop
+            else:
+                conflict = conflict if not check else "pack_version"
+                pack = None
+        if not pack or record["permit"] != GRANULE:
+            crosswalk.pop(ACID_CODE, None)
         if isinstance(formula, AluminumFormula) and not conflict:
             crosswalk[formula.code] = (
                 normalize(ALUMINUM_CODES[formula.code]),
@@ -1439,10 +1503,14 @@ class Profiles(Strict):
             }
         if discrepancy and not mismatch:
             result["salt_conflict"] = discrepancy.model_dump(mode="json")
+        if pack:
+            result["pack_check"] = pack.model_dump(mode="json")
         if check:
             result[
                 "prior_product_check"
-                if isinstance(formula, AluminumFormula) or (review and review.shells)
+                if pack
+                or isinstance(formula, AluminumFormula)
+                or (review and review.shells)
                 else "product_check"
             ] = {
                 "review": "unreviewed",
@@ -1685,6 +1753,10 @@ class Profiles(Strict):
             }
             if isinstance(source, ComponentRoleSource | BiochemicalRoleSource):
                 result["mechanisms"][name]["evidence_scope"] = source.source_type
+            if isinstance(source, ExperimentalBinding):
+                result["mechanisms"][name]["experimental_evidence"] = source.model_dump(
+                    mode="json"
+                )
             if other := self.additional_sources.get(name):
                 result["mechanisms"][name]["additional_source"] = other.model_dump(
                     mode="json"

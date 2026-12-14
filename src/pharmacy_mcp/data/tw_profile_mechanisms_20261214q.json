@@ -1,0 +1,134 @@
+{
+  "version": "tw-profile/48",
+  "base_sha256": "d71bade8461a416ad23ecdd75fe10471431ebb9debcb4fec59cef52f3c7de3b4",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {
+    "glycyrrhizic acid": {
+      "ingredient": {
+        "names": {
+          "9200004600": "GLYCYRRHIZINIC ACID (EQ TO GLYCYRRHETINIC ACID GLYCOSIDE)(EQ TO GLYCYRRHIZIC ACID )"
+        },
+        "target": null,
+        "action": "體外實驗觀察到與 HMGB1 直接結合，並抑制其趨化及促有絲分裂活性。",
+        "active_entity": "glycyrrhizic acid",
+        "prodrug": null,
+        "label": "glycyrrhizic acid"
+      },
+      "source": {
+        "source_type": "experimental_binding",
+        "section": "PubMed abstracts",
+        "experimental_target": "HMGB1",
+        "clinical_target": null,
+        "product_effect": "not_established",
+        "studies": [
+          {
+            "pmid": "17462578",
+            "title": "Glycyrrhizin binds to high-mobility group box 1 protein and inhibits its cytokine activities.",
+            "doi": "10.1016/j.chembiol.2007.03.007",
+            "year": "2007",
+            "abstract_sha256": "43dd58b64dd3cdc5bd2df836ff01d3f1d99526542404550ca3182e5c25f3ca16",
+            "observed_at": "2026-12-14T10:26:34.574798+00:00",
+            "scope": "abstract",
+            "study_context": "核磁共振及螢光研究",
+            "finding": "Glycyrrhizin 與 HMGB1 直接結合，解離常數約 150 µM。對核內 DNA 結合功能僅有微弱抑制。"
+          },
+          {
+            "pmid": "22266336",
+            "title": "Glycyrrhizic acid affords robust neuroprotection in the postischemic brain via anti-inflammatory effect by inhibiting HMGB1 phosphorylation and secretion.",
+            "doi": "10.1016/j.nbd.2011.12.056",
+            "year": "2012",
+            "abstract_sha256": "855a83e17e3c6679fb9bd2177f4d857b67cec056c72940580745bf621189c6ee",
+            "observed_at": "2026-12-14T10:26:34.574798+00:00",
+            "scope": "abstract",
+            "study_context": "缺血後大鼠腦及細胞實驗",
+            "finding": "作者報告 HMGB1 分泌受到抑制。非獨立的直接結合測量。"
+          }
+        ],
+        "limitation": "研究限實驗系統，無法據此認定台灣產品的臨床作用、有效濃度或安全性。勿套用至甘草萃取物或甘草次酸。"
+      }
+    }
+  },
+  "pack_checks": {
+    "衛署藥製字第033395號": {
+      "title": "\"溫士頓\" 大安顆粒劑",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "method": "agent_page_transcription",
+      "locator": "PDF p.1 成份",
+      "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_76e4586c-2278-498f-950e-1e78ccc45733?c=2",
+      "document_sha256": "f8ad7057da1b23cfd0a2ac2f69dc5550c06f192b8ff583ee3747771e64d3f572",
+      "observed_at": "2026-12-14T10:25:45.617835+00:00",
+      "synonyms": {
+        "cid": 14982,
+        "terms": [
+          "Glycyrrhizic acid",
+          "Glycyrrhizinic acid",
+          "glycyrrhizin",
+          "Glycyrrhetinic acid glycoside"
+        ],
+        "scope": "name_only",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/glycyrrhizic%20acid/synonyms/JSON",
+        "document_sha256": "e67c1b9cce5374681af18e02b901ae291bbc4435ed0e801c83f98d914e59d757",
+        "observed_at": "2026-12-14T10:25:44.507653+00:00"
+      },
+      "registered_basis": "EACH 2.QGRAM/BAG CONTAINS:",
+      "label_pack_g": "2.0",
+      "registered_codes": [
+        "2808000100",
+        "2808600900",
+        "2820000450",
+        "9200004600"
+      ],
+      "label_mg_per_pack": {
+        "Acetaminophen": "300",
+        "Ethoxybenzamide": "500",
+        "Caffeine Anhydrous": "100",
+        "Glycyrrhizic Acid": "50"
+      },
+      "stop": null,
+      "limitation": "登記原文為 2.QGRAM/BAG，保留原值。四項均依每包比對，2.0 g 僅見於此版仿單，不解讀登記字元或換算每克。",
+      "next_step": "核對登記文字修訂與適用日期。"
+    },
+    "衛署藥製字第019870號": {
+      "title": "\"明通\"治痛單散",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "method": "agent_page_transcription",
+      "locator": "PDF p.1 主要成分",
+      "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_592ffc7d-968a-4070-904f-d5fad53103fe?c=2",
+      "document_sha256": "8bec22f5c5e4e3dc0cfb7abeb7de77cb63b488ed4b10b01dd6583f9056c23bf7",
+      "observed_at": "2026-12-14T10:25:46.274807+00:00",
+      "synonyms": {
+        "cid": 14130,
+        "terms": [
+          "Bucetin",
+          "beta-Hydroxybutyric acid-p-phenetidide"
+        ],
+        "scope": "name_only",
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/bucetin/synonyms/JSON",
+        "document_sha256": "0303c48940690abfb0e018c497941d27f871947294f5ab6cd743bd063aa13ee3",
+        "observed_at": "2026-12-14T10:25:45.634379+00:00"
+      },
+      "registered_basis": "EACH PACKAGE (GM) CONTAINS:",
+      "label_pack_g": "1",
+      "registered_codes": [
+        "2808000100",
+        "4040000412",
+        "2808600900",
+        "2824800300"
+      ],
+      "label_mg_per_pack": {
+        "Acetaminophen": "160",
+        "Bucetin": "140",
+        "Ethoxybenzamide": "200",
+        "Allylisopropylacetylurea": "40",
+        "Caffeine Anhydrous": "50"
+      },
+      "stop": "extra_label_ingredient",
+      "limitation": "TFDA 36、37、43 列四項，仿單另列無水咖啡因每包 50 mg，暫停產品映射。Bucetin 的獨立止痛機制尚待核實。",
+      "next_step": "追查同證核准處方、生效版本及原始藥理研究。不得自行加入第五成分或忽略仿單。"
+    }
+  }
+}

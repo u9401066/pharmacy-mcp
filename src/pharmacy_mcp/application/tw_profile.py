@@ -75,7 +75,7 @@ def build_profile(
             ):
                 # Each strength has a distinct permit and official insert.
                 data["labels"][product["permit"]] = unit["source"]
-            else:
+            elif "experimental_evidence" not in item:
                 data["labels"][code] = (
                     source.model_dump(mode="json")
                     if source

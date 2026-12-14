@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/47"
+    assert data["schema"] == "tw-profile/48"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -2102,3 +2102,96 @@ def test_voriconazole_requires_exact_product_strength_and_form():
     assert book.resolve(record)["formulation_stop"] == "source_version"
     assert "vial_unit" not in book.resolve(record)
     assert book.unit_stops["衛署藥製字第050185號"].reason == "unresolved_version"
+
+
+def test_pack_composition_cannot_promote_experimental_binding_to_product_evidence():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_experimental import ACID, GRANULE, POWDER
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    before, digest = load_profiles("20261214p")
+    book, _ = load_profiles()
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214q.json")
+    )
+    assert before.extend(batch, digest) == book
+    panel = book.pack_checks[GRANULE]
+    rows = [
+        {"source": 37, "attributes": {"中文品名": panel.title, "劑型": "內服顆粒劑"}},
+        {"source": 39, "attributes": {"insert_urls": [panel.url]}},
+    ]
+    for i, (code, term, mg) in enumerate(
+        [
+            ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)", "300"),
+            ("2808600900", "ETHENZAMIDE (ETHOXYBENZAMIDE)", "500"),
+            ("2820000450", "CAFFEINE ANHYDROUS", "100"),
+            ("9200004600", book.ingredients[ACID].names["9200004600"], "50"),
+        ],
+        1,
+    ):
+        rows.append(
+            {
+                "source": 43,
+                "row": i,
+                "attributes": {
+                    "成分代碼": code,
+                    "成分名稱": term,
+                    "含量": mg + ".000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "處方標示": "EACH 2.QGRAM/BAG CONTAINS:",
+                },
+            }
+        )
+    record = {
+        "permit": GRANULE,
+        "edges": rows,
+        "formula_exports": book.product_checks.exports[0],
+        "facts": [],
+        "facts_truncated": False,
+        "edges_truncated": False,
+    }
+    assert before.resolve(record)["formulation_stop"] == "mechanism"
+    result = book.resolve(record)
+    assert (
+        result["mapping"] == "mapped"
+        and result["prior_product_check"]["stop"] == "mechanism"
+    )
+    assert result["pack_check"]["label_pack_g"] == "2.0"
+    item = result["mechanisms"][ACID]
+    assert (
+        item["target"] is None
+        and item["experimental_evidence"]["clinical_target"] is None
+    )
+    assert item["experimental_evidence"]["experimental_target"] == "HMGB1"
+    for index, field, value in [
+        (0, "中文品名", "其他"),
+        (1, "insert_urls", []),
+        (-1, "成分名稱", "GLYCYRRHIZA EXTRACT"),
+        (-1, "處方標示", "EACH 2.0GRAM/BAG CONTAINS:"),
+        (-1, "含量", "5.000000"),
+    ]:
+        changed = deepcopy(record)
+        changed["edges"][index]["attributes"][field] = value
+        stopped = book.resolve(changed)
+        assert (
+            not stopped["mechanisms"]
+            and not stopped["interaction_queries"]
+            and "pack_check" not in stopped
+        )
+    assert not book.resolve({**record, "permit": "衛署藥製字第999999號"})["mechanisms"]
+    conflict = book.pack_checks[POWDER]
+    assert conflict.label_mg_per_pack["Caffeine Anhydrous"] == "50"
+    assert (
+        len(conflict.registered_codes) == 4
+        and conflict.stop == "extra_label_ingredient"
+    )
+    changed = deepcopy(batch)
+    changed.pack_checks[POWDER].stop = None
+    with pytest.raises(ValueError, match="package evidence"):
+        before.extend(changed, digest)
+    batch.entries[ACID].ingredient.target = "HMGB1"
+    with pytest.raises(ValueError, match="experimental binding"):
+        before.extend(batch, digest)

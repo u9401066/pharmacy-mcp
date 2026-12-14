@@ -7,6 +7,7 @@ from hashlib import sha256
 from pathlib import Path
 from subprocess import run
 
+from pharmacy_mcp.domain.models.tw_experimental import ExperimentalBinding
 from pharmacy_mcp.domain.models.tw_profile import (
     ComponentRoleSource,
     SaltIdentity,
@@ -559,11 +560,45 @@ def verify_packages(folder, batch):
         raise ValueError("Review registry result")
 
 
+def verify_packs(folder, book):
+    for permit, panel in book.pack_checks.items():
+        pdf = (folder / (permit + ".pdf")).read_bytes()
+        if (
+            not pdf.startswith(b"%PDF-")
+            or sha256(pdf).hexdigest() != panel.document_sha256
+        ):
+            raise ValueError("Changed pack insert")
+        doc = panel.synonyms
+        raw = (folder / (doc.url.split("/")[-3] + ".json")).read_bytes()
+        if sha256(raw).hexdigest() != doc.document_sha256:
+            raise ValueError("Changed name evidence")
+        (item,) = json.loads(raw)["InformationList"]["Information"]
+        if item["CID"] != doc.cid or not set(doc.terms) <= set(item["Synonym"]):
+            raise ValueError("Missing ingredient terms")
+        print(permit, "label and terms", panel.stop or "per pack")
+
+
+def verify_binding(source, raw):
+    data = json.loads(raw)
+    if data.get("tool") != "fetch_article_details" or len(data["articles"]) != len(
+        source.studies
+    ):
+        raise ValueError("Unexpected study capture")
+    for ref, article in zip(source.studies, data["articles"], strict=True):
+        if (
+            any(getattr(ref, k) != article[k] for k in ("pmid", "doi", "year", "title"))
+            or sha256(article["abstract"].encode()).hexdigest() != ref.abstract_sha256
+            or "HMGB1" not in article["abstract"]
+        ):
+            raise ValueError("Changed experimental evidence")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
     book, _ = load_profiles()
+    verify_packs(args.folder, book)
     if book.units:
         verify_product_units(args.folder, book)
     if book.repeats:
@@ -594,6 +629,12 @@ def main():
                 raise ValueError("Changed tablet strength or mechanism")
             print(source.id, "tablet strength")
     for name, source in {**book.mechanism_sources, **book.alias_sources}.items():
+        if isinstance(source, ExperimentalBinding):
+            verify_binding(
+                source, (args.folder / "glycyrrhizic-acid-abstracts.json").read_bytes()
+            )
+            print(name, len(source.studies), "experimental abstracts")
+            continue
         if isinstance(source, SaltIdentity):
             verify_salt(
                 source,

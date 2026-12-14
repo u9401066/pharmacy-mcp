@@ -4,7 +4,9 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
-台灣機制與配方批次在[原始碼和 wheel](docs/curation.md#profile-archive)共用無損封裝。每批還原後仍能與 Git 原件逐一比對。
+[甘草酸機制與每包成分](../docs/curation.md#experimental-binding)新增一張固定群組映射，達 1,201/1,402。保留兩篇實驗研究的適用條件，另對仿單多列咖啡因的藥證停查。
+
+台灣機制與配方批次在[原始碼和 wheel](../docs/curation.md#profile-archive)共用無損封裝。每批還原後仍能與 Git 原件逐一比對。
 
 [Voriconazole 藥證反查](docs/curation.md#voriconazole)由 0 增至 9/12 張。七種膜衣錠及兩種注射劑各自核對，兩張含量差異及一張版本未解時停止。固定 1,402 張群組仍為 1,200 張已映射。
 

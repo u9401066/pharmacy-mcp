@@ -23,6 +23,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
+[甘草酸機制與每包成分](docs/curation.md#experimental-binding)新增一張固定群組映射，達 1,201/1,402。保留兩篇實驗研究的適用條件，另對仿單多列咖啡因的藥證停查。
+
 台灣機制與配方批次在[原始碼和 wheel](docs/curation.md#profile-archive)共用無損封裝。每批還原後仍能與 Git 原件逐一比對。
 
 [Voriconazole 藥證反查](docs/curation.md#voriconazole)由 0 增至 9/12 張。七種膜衣錠及兩種注射劑各自核對，兩張含量差異及一張版本未解時停止。固定 1,402 張群組仍為 1,200 張已映射。

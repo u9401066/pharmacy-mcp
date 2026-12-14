@@ -184,7 +184,15 @@ async def replay():
         (p, "incomplete" if e.stop else "mapped", None, None)
         for p, e in reviews.items()
     )
-    checked = {p: e for p, e in prior.items() if p not in formulas and p not in reviews}
+    checked = {
+        p: e
+        for p, e in prior.items()
+        if p not in formulas and p not in reviews and p not in book.pack_checks
+    }
+    additional.extend(
+        (p, "incomplete" if panel.stop else "mapped", None, "warfarin")
+        for p, panel in book.pack_checks.items()
+    )
     additional.extend(
         (
             p,
@@ -290,6 +298,42 @@ async def replay():
             and not any("逐欄轉錄" in w for w in response.warnings)
         ):
             raise ValueError(f"Missing unreviewed disclosure for {permit}")
+        if panel := book.pack_checks.get(permit):
+            refs = {(s.uri, s.version) for s in response.sources}
+            if (
+                product["prior_product_check"]["stop"] != "mechanism"
+                or product.get("pack_check") != panel.model_dump(mode="json")
+                or (panel.url, panel.document_sha256) not in refs
+                or (panel.synonyms.url, panel.synonyms.document_sha256) not in refs
+                or not any(panel.limitation in w for w in response.warnings)
+            ):
+                raise ValueError("Missing registered or labeled package evidence")
+            if panel.stop:
+                if (
+                    data["ddi"]
+                    or product["mechanisms"]
+                    or product.get("formulation_stop") != panel.stop
+                ):
+                    raise ValueError("Incomplete active list inferred")
+            else:
+                acid = product["mechanisms"]["glycyrrhizic acid"]
+                study_data = acid["experimental_evidence"]
+                pages = {row["query"]: row["result"] for row in data["ddi"]}
+                if (
+                    len(pages) != 4
+                    or pages["glycyrrhizic acid"]["resolution"] != "unknown"
+                    or acid["target"] is not None
+                    or study_data["limitation"] not in response.warnings
+                    or any(
+                        (
+                            f"https://pubmed.ncbi.nlm.nih.gov/{a['pmid']}/",
+                            a["abstract_sha256"],
+                        )
+                        not in refs
+                        for a in study_data["studies"]
+                    )
+                ):
+                    raise ValueError("Experimental scope or citations changed")
         if permit in checked:
             item = checked[permit]
             check = product.get("product_check", {})
@@ -654,6 +698,21 @@ async def replay():
                 raise ValueError("Unbounded material inference")
             multi["materials"] = product["materials"]
         summary[permit] = {
+            **(
+                {
+                    "pack_check": product["pack_check"],
+                    "prior_stop": product["prior_product_check"]["stop"],
+                    "experimental_references": {
+                        ref["pmid"]: ref["abstract_sha256"]
+                        for mechanism in product["mechanisms"].values()
+                        for ref in mechanism.get("experimental_evidence", {}).get(
+                            "studies", []
+                        )
+                    },
+                }
+                if permit in book.pack_checks
+                else {}
+            ),
             **multi,
             **(
                 {"salt_conflict": product["salt_conflict"]}
