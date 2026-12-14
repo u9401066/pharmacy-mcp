@@ -327,6 +327,46 @@ class ReconciledFormula(Formula):
         return super().check_rows(rows)
 
 
+class SaltFormula(Formula):
+    """Single-serving salt products confirmed against the full label and registry."""
+
+    method: Literal["agent_page_transcription", "html_section"]
+    review: Literal["unreviewed"]
+    observation_sha256: Digest
+    salt_code: Literal["4800002410", "4800001020"]
+
+    def compatible_form(self) -> bool:
+        return super().compatible_form() and (
+            set(self.mg_by_code) & {"4800002410", "4800001020"} == {self.salt_code}
+            and (
+                self.section,
+                self.method,
+                self.basis,
+                len(self.mg_by_code),
+                self.salt_code,
+            )
+            in {
+                ("1.1", "html_section", "mL", 5, "4800002410"),
+                ("1.1", "html_section", "capsule", 6, "4800002410"),
+                (
+                    "PDF p.1 成分",
+                    "agent_page_transcription",
+                    "capsule",
+                    6,
+                    "4800002410",
+                ),
+                ("PDF p.1 成分", "agent_page_transcription", "tablet", 6, "4800001020"),
+            }
+        )
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if self.section == "1.1" and self.basis == "capsule":
+            if {r["處方標示"] for r in rows} != {"EACH CAPSULE(400MG) CONTAINS:"}:
+                return "basis"
+            return self.check_amounts(rows)
+        return super().check_rows(rows)
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[
@@ -337,12 +377,14 @@ class FormulationBatch(BaseModel):
         "tw-profile/17",
         "tw-profile/18",
         "tw-profile/20",
+        "tw-profile/22",
     ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
     permits: dict[
         str,
-        ReconciledFormula
+        SaltFormula
+        | ReconciledFormula
         | PageFormula
         | CapsuleVariants
         | VariantFormula
@@ -362,6 +404,7 @@ class FormulationBatch(BaseModel):
             "tw-profile/17": (Formula,),
             "tw-profile/18": (PageFormula,),
             "tw-profile/20": (ReconciledFormula,),
+            "tw-profile/22": (SaltFormula,),
         }
         if any(type(f) not in allowed[self.version] for f in self.permits.values()):
             raise ValueError("Unexpected formulation evidence type")

@@ -54,6 +54,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214k",
         "20261214g-formulas",
         "20261214l",
+        "20261214h-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")

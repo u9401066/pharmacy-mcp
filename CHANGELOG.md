@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Profile v22](docs/curation.md) verifies 5 of 12 combinations, reaching 1,105/1,402 (78.82%). Permit 011850 has five ingredients per mL. Permit 039645 still stops on a salt discrepancy.
 - [Profile v21](docs/curation.md) identifies three salts and flags registry and label discrepancies for 034273 and 039645. Coverage remains 1,100 of 1,402.
 - [Profile v20](docs/curation.md) verifies four more combinations, reaching 1,100 of 1,402 permits (78.46%). Permit 030564 preserves the two-capsule basis. 302 remain unresolved.
 - [Profile v19](docs/curation.md) adds seven ingredient records and two synonym codes. Coverage reached 1,096 of 1,402 permits (78.17%). 306 remain unresolved, including a salt conflict for 039645.

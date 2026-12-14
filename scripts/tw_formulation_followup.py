@@ -1,4 +1,4 @@
-"""Replay the nine combinations that gained all remaining ingredient codes in v19."""
+"""Replay combinations that gained all remaining ingredient codes in v19 or v21."""
 
 import argparse
 import json
@@ -11,6 +11,7 @@ from tw_small_products import check_file, extract
 from pharmacy_mcp.domain.models.tw_formulation import (
     FormulationBatch,
     ReconciledFormula,
+    SaltFormula,
     rows_digest,
 )
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
@@ -22,6 +23,9 @@ BASE = "c72a368f63657599c63d7b4f92fdeb9ce0cafdb5c1b484fb123f7f7b376403c6"
 PRIOR = "f301d7fc839c592541cb3c34eebce129c45eefa0e71b323eb34a929f34683bda"
 PROOF = "fe54957866cf51990bcf0283c6419a104a38c0cf2593f2311de260d9802aea4a"
 NAMES = {
+    "noscapinehydrochloride": "4800002410",
+    "noscapinehcl": "4800002410",
+    "dextromethorphanhcl": "4800001020",
     **COMBINATION_NAMES,
     "taurine": "9200000900",
     "ammoniumchloride": "4004000200",
@@ -33,6 +37,8 @@ NAMES = {
     "vitaminb2": "8810200400",
 }
 HEADS = {
+    "衛署藥製字第011850號": ("有效成分及含量每毫升(mL)含有：", "mL"),
+    "衛署藥製字第041495號": ("有效成分及含量每粒含有效成分及含量：", "capsule"),
     "內衛藥製字第015313號": ("有效成分及含量Eachcapcontains：", "capsule"),
     "衛署藥製字第029847號": ("有效成分及含量Eachmlcontains：", "mL"),
 }
@@ -42,8 +48,17 @@ def section_items(permit, text):
     header, basis = HEADS[permit]
     if not text.startswith(header):
         raise ValueError("Missing serving")
-    body = text[len(header) :]
     items = []
+    body = text[len(header) :]
+    if permit == "衛署藥製字第011850號":
+        if not body.endswith("。"):
+            raise ValueError("Unverified active section")
+        for part in body[:-1].split("、"):
+            match = re.fullmatch(r"([A-Za-z-]+)([0-9]+(?:\.[0-9]+)?)毫克\(mg\)", part)
+            if not match:
+                raise ValueError("Unverified active section")
+            items.append(match.groups())
+        return basis, items
     while body:
         m = re.match(r"([A-Za-z0-9-]+)(?:…{2,}|\.{2,})([0-9]+(?:\.[0-9]+)?)mg", body)
         if not m:
@@ -63,7 +78,43 @@ def amounts(items):
     return result
 
 
-def ledger(folder):
+SALT_PROOF = "ad9b673bf5d611f80fece8d97a88e60711a6f4907bfba9814bd1acd22e997b9b"
+SALT_PRIOR = "a7cfa8b9237c8248c037230ef2324de2e9293f7346c8cc230c3b93f163c7ab77"
+SALT_BASE = "0896077fb6d8a5039cd7923e4b6cdfbe6a98141b67cecf3e353f39c8166788c4"
+PAGES = {
+    "衛署藥製字第001535號": (
+        1,
+        "Each capsule contains:",
+        "衛署藥製字第01535號",
+        "capsule",
+    ),
+    "衛署藥製字第004561號": (
+        1,
+        "每錠中含有效成份如下",
+        "衛署藥製字第004561號",
+        "tablet",
+    ),
+    "衛署藥製字第039814號": (
+        1,
+        "有效成分及含量：每粒含",
+        "衛署藥製字第 GMP G-5257 039814 號",
+        "capsule",
+    ),
+    "衛署藥製字第015112號": (1, "每1ml中含有", "衛署藥製字第15112號", "mL"),
+    "衛署藥製字第030564號": (
+        2,
+        "每2膠囊中含有",
+        "衛署藥製字第030564號",
+        "two_capsules",
+    ),
+}
+
+
+def ledger(folder, version):
+    if version == "tw-profile/22":
+        return pinned("tw-combinations-r11-v22.json", SALT_PROOF)["permits"]
+    if version != "tw-profile/20":
+        raise ValueError("Unknown follow-up")
     report = pinned("tw-combinations-r11-v20.json", PROOF)
     for proof in report["synonyms"]:
         payload = check_file(folder / (str(proof["cid"]) + ".json"), proof)
@@ -111,20 +162,13 @@ def reconcile(folder, permit, note):
         if note.get("stop"):
             return None
         page = note["transcription"]
-        if permit == "衛署藥製字第015112號" and (
-            page["page"],
-            page["heading"],
-            page["printed_permit"],
-        ) == (1, "每1ml中含有", "衛署藥製字第15112號"):
-            basis = "mL"
-        elif permit == "衛署藥製字第030564號" and (
-            page["page"],
-            page["heading"],
-            page["printed_permit"],
-        ) == (2, "每2膠囊中含有", permit):
-            basis = "two_capsules"
-        else:
+        if (
+            permit not in PAGES
+            or (page["page"], page["heading"], page["printed_permit"])
+            != PAGES[permit][:3]
+        ):
             raise ValueError("Unverified page or basis")
+        basis = PAGES[permit][3]
         items = page["ingredients_mg"]
         section = f"PDF p.{page['page']} 成分"
     return dict(
@@ -141,34 +185,41 @@ def reconcile(folder, permit, note):
     )
 
 
+def product(version, values, form, digest):
+    if version == "tw-profile/22":
+        (salt,) = values["mg_by_code"].keys() & {"4800002410", "4800001020"}
+        return SaltFormula(**values, form=form, rows_sha256=digest, salt_code=salt)
+    return ReconciledFormula(**values, form=form, rows_sha256=digest)
+
+
 def verify_followup(folder, batch):
-    pages = ledger(folder)
+    pages = ledger(folder, batch.version)
     if batch.permits.keys() != {p for p, n in pages.items() if "stop" not in n}:
         raise ValueError("Changed permit set")
     for p, note in pages.items():
         if values := reconcile(folder, p, note):
             item = batch.permits[p]
-            if (
-                ReconciledFormula(
-                    **values, rows_sha256=item.rows_sha256, form=item.form
-                )
-                != item
-            ):
+            if product(batch.version, values, item.form, item.rows_sha256) != item:
                 raise ValueError("Different composition")
     print(len(pages), "combinations,", len(batch.permits), "complete matching formulas")
 
 
-def collect(r4, r11, folder):
-    old, digest = load_profiles("20261214k")
-    prior = pinned("tw-profile-gaps-r4-v18.json", PRIOR)
-    baseline = pinned("tw-profile-gaps-r4-v19.json", BASE)
+def collect(r4, r11, folder, version):
+    if version == "tw-profile/22":
+        old, digest = load_profiles("20261214l")
+        prior = pinned("tw-profile-gaps-r4-v20.json", SALT_PRIOR)
+        baseline = pinned("tw-profile-gaps-r4-v21.json", SALT_BASE)
+    else:
+        old, digest = load_profiles("20261214k")
+        prior = pinned("tw-profile-gaps-r4-v18.json", PRIOR)
+        baseline = pinned("tw-profile-gaps-r4-v19.json", BASE)
     incomplete = {g["permit"] for g in prior["gaps"] if g["mapping"] == "incomplete"}
     cases = {
         g["permit"]: g
         for g in baseline["gaps"]
         if g["mapping"] == "ambiguous" and g["permit"] in incomplete
     }
-    pages = ledger(folder)
+    pages = ledger(folder, version)
     snapshots = [profile_inputs(path, list(cases)) for path in (r4, r11)]
     exports = [data[0]["formula_exports"] for _, data in snapshots]
     if (
@@ -202,13 +253,13 @@ def collect(r4, r11, folder):
         if values := reconcile(folder, p, note):
             (form,) = [e["attributes"]["劑型"] for e in edges if e["source"] == 37]
             rows = [e["attributes"] for e in edges if e["source"] == 43]
-            item = ReconciledFormula(**values, form=form, rows_sha256=rows_digest(rows))
+            item = product(version, values, form, rows_digest(rows))
             for record in records:
                 if reason := item.conflict(record):
                     raise ValueError(f"{p} {reason}")
             out[p] = item
     batch = FormulationBatch(
-        version="tw-profile/20", base_sha256=digest, exports=exports, permits=out
+        version=version, base_sha256=digest, exports=exports, permits=out
     )
     updated = old.with_formulas(batch, digest)
     if any(
@@ -222,10 +273,11 @@ def collect(r4, r11, folder):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", choices=["20", "22"], default="20")
     for name in ("r4", "r11", "folder", "out"):
         parser.add_argument(name, type=Path)
     args = parser.parse_args()
-    batch = collect(args.r4, args.r11, args.folder)
+    batch = collect(args.r4, args.r11, args.folder, "tw-profile/" + args.version)
     verify_followup(args.folder, batch)
     with args.out.open("x") as f:
         f.write(batch.model_dump_json(indent=2) + "\n")

@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第二十一版](architecture/audits/tw-profile-gaps-r4-v21.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第二十二版](architecture/audits/tw-profile-gaps-r4-v22.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v21.json .cache/v21-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v20.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v22.json .cache/v22-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v21.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -212,7 +212,7 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r8.db .cache/cases
 
 ### 同一藥證的多組處方
 
-第三版起的逐次查詢重播報告及已被後續版本取代的第六、八、九、十一版缺口報告、r8 至 r10 仿單收錄報告、第十一與十三版配方觀測表及第九版重複列報告保留在 Git 和文件站，從 sdist 排除。程式、隨包知識與測試所需的基線仍收錄，套件大小門檻不變。
+第三版起的逐次查詢重播報告及已被後續版本取代的第六、八、九、十一、十四至十六版缺口報告、r8 至 r10 仿單收錄報告、第十一與十三版配方觀測表及第九版重複列報告保留在 Git 和文件站，從 sdist 排除。程式、隨包知識與測試所需的基線仍收錄，套件大小門檻不變。
 
 [重抓紀錄](architecture/audits/tw-20261214-recheck-r11.json)顯示 TFDA 十份檔案及健保 225,124 列均與 r11、r2 的輸入一致。沿用本機庫，抓取時間不代表資料生效日。[第十四版](architecture/audits/tw-profile-gaps-r4-v14.json)隨包增加 14 張逐證配方，1,019 → 1,033/1,402（73.68%），無退步。219 張缺成分，150 張含混。這是成分映射，734 張已映射藥證仍有標的未定。
 
@@ -347,16 +347,33 @@ cmp .cache/cases20.json docs/architecture/audits/tw-profile-cases-r11-v20.json
 
 依隨包 tw_profile_mechanisms_20261214l.json 所列 URL 與指紋，在前版驗證目錄加入每個鹽型 CID 的 `<CID>-synonyms.json`、`<CID>-components.json`、`<CID>-parent.json`、`pantothenic acid.json` 及完整證號為檔名的 034273 HTML 和 039645 PDF。以 `uv run --locked python scripts/tw_profile_verify.py .cache/verify` 核對。
 
+### 十二張補碼後的鹽類複方
+
+[第二十二版](architecture/audits/tw-profile-gaps-r4-v22.json)由 1,100 增至 1,105/1,402（78.82%），零退步。缺碼 158 張、含混 139 張。新增五張都有至少一個未知或多重標的，該數量從 801 增至 806。不能將配方涵蓋率當作機轉涵蓋率。TFDA r11、健保 r2 及交互作用證據未變更。
+
+[逐證處理](architecture/audits/tw-combinations-r11-v22.json)保留來源、觀測時間、指紋與七張未解原因。006428 有兩版，016501 有原料名稱差異，028994 數值欄空白，031056 未確認立體標記，039645 鹽型衝突，041479 單位分母不符，047047 需確認顆粒原料含量基準。均不得從相近拼法、數值或藥理類別推定同一配方。
+
+[280 項重播](architecture/audits/tw-profile-cases-r11-v22.json)保留前版全部 270 項結果。查 `{"query":"衛署藥製字第011850號","sources":["tw-profile"]}` 可追溯 TFDA 43 第 57271 至 57275 列、仿單 1.1 節每毫升五項及 PubChem CID 9933439。041495 只接受每粒 400 mg 的登記基準。001535、004561、039814 由 Agent 逐欄轉錄 PDF 第一頁，保留前導零差異和證號旁的 GMP 字樣。004561 兩份來源均列 chlorpheniramine maleate 每錠 12.5 mg，僅重現原載數字。所有資料均未經獨立覆核，不提供用量或替代建議。
+
+依第二十版命名保存原件於 follow22 目錄。006428 的兩份 PDF 依連結順序以完整證號加 `-0.pdf`、`-1.pdf` 保存。重播比對單一 PDF 兩次原檔或 HTML 三次觀測的第 1.1 及 2 節，並核對完整配方和兩版登記列。PDF 只驗證固定原件與轉錄資料，無法獨立辨識影像。
+
+```bash
+uv run --locked python scripts/tw_formulation_followup.py .cache/tw/r4.db .cache/tw/r11.db .cache/follow22 .cache/formulas22.json --version 22
+cmp .cache/formulas22.json src/pharmacy_mcp/data/tw_profile_formulations_20261214h.json
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases22.json
+cmp .cache/cases22.json docs/architecture/audits/tw-profile-cases-r11-v22.json
+```
+
 ### 固定分母驗收
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第二十版、第二十一版。第二步固定第二十一版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v21.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第二十一版、第二十二版。第二步固定第二十二版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v22.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v21.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v22.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

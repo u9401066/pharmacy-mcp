@@ -184,13 +184,13 @@ def main():
 
         from pharmacy_mcp.domain.models.tw_formulation import PageBatch
 
-        for suffix in ("", "b", "c", "d", "e", "f", "g"):
+        for suffix in ("", "b", "c", "d", "e", "f", "g", "h"):
             raw = (
                 files("pharmacy_mcp")
                 .joinpath(f"data/tw_profile_formulations_20261214{suffix}.json")
                 .read_bytes()
             )
-            if suffix == "g":
+            if suffix in ("g", "h"):
                 verify_followup(args.folder, FormulationBatch.model_validate_json(raw))
             elif suffix == "f":
                 verify_pages(args.folder, PageBatch.model_validate_json(raw))

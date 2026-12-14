@@ -11,6 +11,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     PageBatch,
     PageFormula,
     ReconciledFormula,
+    SaltFormula,
     VariantFormula,
 )
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
@@ -136,6 +137,11 @@ async def replay():
             "衛署藥製字第013965號",
             "衛署藥製字第019847號",
             "衛署藥製字第033222號",
+            "衛署藥製字第006428號",
+            "衛署藥製字第016501號",
+            "衛署藥製字第028994號",
+            "衛署藥製字第031056號",
+            "衛署藥製字第047047號",
         ]
     )
     checked = book.product_checks.permits if book.product_checks else {}
@@ -210,7 +216,9 @@ async def replay():
             ):
                 raise ValueError(f"Missing variant rows for {permit}")
         if (
-            isinstance(formulas.get(permit), (PageFormula, ReconciledFormula))
+            isinstance(
+                formulas.get(permit), (PageFormula, ReconciledFormula, SaltFormula)
+            )
             and doc.method == "agent_page_transcription"
             and not any("逐欄轉錄" in w for w in response.warnings)
         ):
@@ -273,7 +281,9 @@ async def replay():
             ),
             **(
                 {"formula_method": doc.method, "review": doc.review}
-                if isinstance(formulas.get(permit), (PageFormula, ReconciledFormula))
+                if isinstance(
+                    formulas.get(permit), (PageFormula, ReconciledFormula, SaltFormula)
+                )
                 else {}
             ),
             **(

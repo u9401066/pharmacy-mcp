@@ -388,6 +388,7 @@ class Profiles(Strict):
         "tw-profile/19",
         "tw-profile/20",
         "tw-profile/21",
+        "tw-profile/22",
     ]
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
@@ -615,21 +616,32 @@ class Profiles(Strict):
                 ("tw-profile/16", "tw-profile/17"),
                 ("tw-profile/17", "tw-profile/18"),
                 ("tw-profile/19", "tw-profile/20"),
+                ("tw-profile/21", "tw-profile/22"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
             or bool(self.variants)
             != (
                 batch.version
-                in {"tw-profile/16", "tw-profile/17", "tw-profile/18", "tw-profile/20"}
+                in {
+                    "tw-profile/16",
+                    "tw-profile/17",
+                    "tw-profile/18",
+                    "tw-profile/20",
+                    "tw-profile/22",
+                }
             )
             or len(self.combinations)
-            != {"tw-profile/17": 1, "tw-profile/18": 2, "tw-profile/20": 3}.get(
-                batch.version, 0
-            )
+            != {
+                "tw-profile/17": 1,
+                "tw-profile/18": 2,
+                "tw-profile/20": 3,
+                "tw-profile/22": 4,
+            }.get(batch.version, 0)
             or (
                 self.product_checks is not None
                 and bool(self.product_checks.permits.keys() & batch.permits.keys())
             )
+            or bool(self.salt_conflicts.keys() & batch.permits.keys())
             or (batch.version == "tw-profile/18") != isinstance(batch, PageBatch)
             or batch.base_sha256 != base_sha256
         ):
@@ -665,6 +677,7 @@ class Profiles(Strict):
                 "tw-profile/17",
                 "tw-profile/18",
                 "tw-profile/20",
+                "tw-profile/22",
             }:
                 return self.model_copy(
                     update={

@@ -520,3 +520,61 @@ def test_followup_requires_exact_serving_and_complete_source(monkeypatch):
         ops["section_items"](
             "衛署藥製字第029847號", "有效成分及含量Each20mlcontains：Taurine…10mg"
         )
+
+
+def test_salt_products_require_whole_section_and_exact_basis(monkeypatch):
+    import runpy
+    from pathlib import Path
+
+    from pharmacy_mcp.domain.models.tw_formulation import SaltFormula
+
+    old, digest = load_profiles("20261214l")
+    book, _ = load_profiles("20261214h-formulas")
+    batch = book.combinations[-1]
+    assert old.with_formulas(batch, digest) == book
+    assert len(batch.permits) == 5
+    item = batch.permits["衛署藥製字第041495號"]
+    assert item.basis == "capsule" and item.mg_by_code["4800002410"] == "10"
+    assert item.check_rows([{"處方標示": "EACH CAPSULE(410MG) CONTAINS:"}]) == "basis"
+    for field, value in (
+        ("salt_code", "4800001020"),
+        ("review", "reviewed"),
+        ("method", "agent_page_transcription"),
+    ):
+        with pytest.raises(ValueError):
+            SaltFormula.model_validate({**item.model_dump(), field: value})
+    rows = [
+        {
+            "處方標示": "EACH CAPSULE(400MG) CONTAINS:",
+            "含量單位": "MG",
+            "成分代碼": code,
+            "含量": n,
+            "含量描述": "",
+        }
+        for code, n in item.mg_by_code.items()
+    ]
+    assert item.check_rows(rows) is None
+    rows[0]["含量"] = ""
+    assert item.check_rows(rows) == "amount"
+    rows[0]["成分代碼"] = "4800001020"
+    assert item.check_rows(rows) == "component_set"
+    scripts = Path(__file__).resolve().parents[1] / "scripts"
+    monkeypatch.syspath_prepend(str(scripts))
+    ops = runpy.run_path(str(scripts / "tw_formulation_followup.py"))
+    p = "衛署藥製字第011850號"
+    text = "有效成分及含量每毫升(mL)含有：NoscapineHCl0.3毫克(mg)。"
+    basis, items = ops["section_items"](p, text)
+    assert basis == "mL" and ops["amounts"](items) == {"4800002410": "0.3"}
+    for changed in (
+        text.replace("毫克", "微克"),
+        text + "Caffeine",
+        text.replace("每毫升", "每五毫升"),
+    ):
+        with pytest.raises(ValueError):
+            ops["section_items"](p, changed)
+    with pytest.raises(ValueError, match="duplicate"):
+        ops["amounts"]([("Noscapine Hydrochloride", "10"), ("Noscapine HCl", "10")])
+    batch = batch.model_copy(deep=True)
+    batch.permits["衛署藥製字第039645號"] = item
+    with pytest.raises(ValueError, match="baseline"):
+        old.with_formulas(batch, digest)

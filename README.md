@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Profile v22](docs/curation.md) verifies 5 of 12 combinations, reaching 1,105/1,402 (78.82%). Permit 011850 has five ingredients per mL. Permit 039645 still stops on a salt discrepancy.
+
 [Profile v21](docs/curation.md) identifies three salts and flags registry and label discrepancies for 034273 and 039645. Coverage remains 1,100 of 1,402.
 
 [Profile v20](docs/curation.md) verifies four more combinations, reaching 1,100 of 1,402 permits (78.46%). Permit 030564 preserves the two-capsule basis. 302 remain unresolved.
