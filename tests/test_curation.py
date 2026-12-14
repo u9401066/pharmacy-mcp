@@ -76,7 +76,7 @@ def test_phase3_before_and_after_are_pinned():
 
 
 def test_current_binding_rejects_stale_profiles_or_hidden_open_questions():
-    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v88.json")
+    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v89.json")
     queue, _ = OPS["read"](AUDITS / "ddi-20261214-formulation-queue.json")
     bound = OPS["bind_current"](report, queue)
     assert bound["status"] == "bound_unreviewed"
@@ -249,7 +249,7 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     path = tmp_path / history.HISTORY
     path.write_bytes(history.history_bytes(AUDITS))
     latest = history.REPORTS[-1]
-    assert latest == "tw-profile-gaps-r4-v88.json"
+    assert latest == "tw-profile-gaps-r4-v89.json"
     restored, _ = OPS["read"](tmp_path / latest)
     by_permit = {row["permit"]: row for row in restored["gaps"]}
     assert "衛署藥製字第001343號" not in by_permit
@@ -1099,6 +1099,10 @@ def test_fixed_study_links_count_ingredients_without_double_counting_papers():
     for invalid, reason in [
         ([a, dict(linked, regimen_only_pmids=["111"]), material], "Non-attributable"),
         ([a, dict(linked, identity_only_pmids=["111"]), material], "Non-attributable"),
+        (
+            [a, dict(linked, signal_only_pmids=["111"]), material],
+            "reclassified reporting",
+        ),
         ([a, dict(linked, animal_only_pmids=["222"]), material], "Mismatched animal"),
         ([a, linked], "target groups"),
         ([a, linked, material, material], "Duplicate"),
@@ -1286,3 +1290,29 @@ def test_scanned_article_verifier_rejects_wrong_index_page_and_png(tmp_path):
     (tmp_path / "PMC537807-220.png").write_bytes(b"<html>not a scan</html>")
     with pytest.raises(ValueError, match="fingerprint"):
         verify(tmp_path, study, hit, article)
+
+
+def test_reporting_replay_rejects_missing_source_and_wrong_ingredient():
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles()
+    signal = book.reporting_evidence["apronalide"].model_dump(mode="json")
+    item = {"reporting_evidence": signal}
+    prod = {"mechanisms": {"apronalide": item}}
+    refs = {
+        (signal["url"], signal["document_sha256"]),
+        ("https://pubmed.ncbi.nlm.nih.gov/28966270/", signal["abstract_sha256"]),
+    }
+    check = runpy.run_path(str(ROOT / "scripts/tw_endpoint_replay.py"))["check_signals"]
+    groups = {"apronalide": signal}
+    check(prod, set(groups), groups, refs, [signal["limitation"]])
+    for stale in refs:
+        with pytest.raises(ValueError, match="source"):
+            check(prod, set(groups), groups, refs - {stale}, [signal["limitation"]])
+    with pytest.raises(ValueError, match="attribution"):
+        check(prod, {"acetaminophen"}, groups, refs, [signal["limitation"]])
+    verify = runpy.run_path(str(ROOT / "scripts/tw_profile_verify.py"))[
+        "check_reporting_tables"
+    ]
+    with pytest.raises(ValueError, match="Missing JADER"):
+        verify(book.reporting_evidence["apronalide"], "abstract only")

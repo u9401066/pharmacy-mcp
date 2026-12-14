@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/88"
+    assert data["schema"] == "tw-profile/89"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -9097,4 +9097,63 @@ def test_scanned_potassium_paragraph_rejects_other_arms_and_missing_pages():
             RatWaterStudy.model_validate({**study.model_dump(), **override})
     study.pages[-1].sha256 = "0" * 64
     with pytest.raises(ValueError, match="potassium salt"):
+        before.extend(batch, digest)
+
+
+@pytest.mark.asyncio
+async def test_apronalide_keeps_signal_separate_from_clinical_evidence(
+    tmp_path, monkeypatch
+):
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles()
+    ingredient = next(iter(book.ingredients["apronalide"].names.items()))
+    h = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {"A": [ingredient], "U": [ingredient, ("000", "unknown")]},
+    )
+    product = (await read(h, "A"))["products"][0]
+    item = product["mechanisms"]["apronalide"]
+    signal = item["reporting_evidence"]
+    assert signal["pmid"] == "28966270" and len(signal["strata"]) == 10
+    assert (
+        signal["ingredient_ror"]
+        is signal["patient_incidence"]
+        is signal["causality"]
+        is None
+    )
+    skin = signal["strata"][1]
+    assert skin["with_aiau"]["event"] == 132 and skin["without_aiau"]["event"] == 137
+    assert skin["reported_relative_risk"] == 1.9 and skin["pearson_p"] == "<0.001"
+    assert [s["pmid"] for s in item["endpoint_evidence"]["studies"]] == ["1213998"]
+    assert not (await read(h, "U"))["products"][0]["mechanisms"]
+
+
+def test_jader_rejects_borrowed_denominators_and_effects():
+    from pharmacy_mcp.domain.models.tw_experimental import ReportingEvidence
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    before, digest = load_profiles("20261214be")
+    assert not before.reporting_evidence
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214bf.json")
+    )
+    signal = batch.reporting_evidence["apronalide"]
+    for key, value in [
+        ("causality", True),
+        ("patient_incidence", 0.537),
+        ("ingredient_ror", 7.58),
+        ("reports_with_ingredient_data", 724),
+    ]:
+        with pytest.raises(ValueError):
+            ReportingEvidence.model_validate({**signal.model_dump(), key: value})
+    for key, value in [("other", 113), ("total", 609), ("percent", 37.1)]:
+        data = signal.model_dump()
+        data["strata"][1]["with_aiau"][key] = value
+        with pytest.raises(ValueError):
+            ReportingEvidence.model_validate(data)
+    signal.strata[1].reported_relative_risk = 7.58
+    with pytest.raises(ValueError, match="JADER"):
         before.extend(batch, digest)

@@ -2,6 +2,8 @@
 
 ## Formulation arms
 
+[第 89 版驗收](../curation.md#reporting-signals)保留原配對並另查日本通報。自發通報不能當作新的直接交互作用證據。
+
 本節第 87 版重播請用 `598606a`。目前版本請依[第 88 版指令](../curation.md#scanned-endpoints)核對相同的交互作用配對及新增的動物研究。
 
 ```jsonl

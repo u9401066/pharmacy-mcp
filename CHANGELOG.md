@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- [Evidence 2026.12.14.89](docs/curation.md#reporting-signals) links ten Taiwan permits to the Japanese JADER study and checks ten AIAU strata against Table 4. Class reporting odds and patient incidence remain separate.
+
 - [Follow-up search records](docs/architecture/audits/tw-20261214-animal-followup-r12-v88.json) distinguish two unlocated historical citations, broadened searches and laboratory standards from new human evidence.
 
 - [Evidence 2026.12.14.88](docs/curation.md#scanned-endpoints) binds four scanned pages to PMID 20321635. A rat experiment supplies 67 links across the fixed cohort. Human expectorant efficacy remains unknown.

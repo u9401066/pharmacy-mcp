@@ -52,6 +52,7 @@ from pharmacy_mcp.domain.models.tw_experimental import (
     IsomerEvidence,
     PackCheck,
     RegimenEvidence,
+    ReportingEvidence,
     compare_challenges,
     shared_pet,
 )
@@ -654,6 +655,7 @@ class MechanismBatch(Strict):
     endpoint_evidence: dict[str, EndpointEvidence] = Field(default_factory=dict)
     identity_evidence: dict[str, IdentityEvidence] = Field(default_factory=dict)
     regimen_evidence: dict[str, RegimenEvidence] = Field(default_factory=dict)
+    reporting_evidence: dict[str, ReportingEvidence] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -736,6 +738,7 @@ class MechanismBatch(Strict):
         "tw-profile/86",
         "tw-profile/87",
         "tw-profile/88",
+        "tw-profile/89",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -839,6 +842,7 @@ class Profiles(Strict):
         "tw-profile/86",
         "tw-profile/87",
         "tw-profile/88",
+        "tw-profile/89",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -866,6 +870,7 @@ class Profiles(Strict):
     endpoint_evidence: dict[str, EndpointEvidence] = Field(default_factory=dict)
     identity_evidence: dict[str, IdentityEvidence] = Field(default_factory=dict)
     regimen_evidence: dict[str, RegimenEvidence] = Field(default_factory=dict)
+    reporting_evidence: dict[str, ReportingEvidence] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -1031,6 +1036,7 @@ class Profiles(Strict):
                 ("tw-profile/85", "tw-profile/86"),
                 ("tw-profile/86", "tw-profile/87"),
                 ("tw-profile/87", "tw-profile/88"),
+                ("tw-profile/88", "tw-profile/89"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1208,6 +1214,20 @@ class Profiles(Strict):
             result.regimen_evidence = deepcopy(regimens)
         elif batch.regimen_evidence:
             raise ValueError("Unexpected regimen evidence")
+        if batch.version == "tw-profile/89":
+            signals = batch.reporting_evidence
+            if (
+                batch.entries
+                or self.reporting_evidence
+                or set(signals) != {"apronalide"}
+                or "apronalide" not in self.endpoint_evidence
+                or rows_digest([signals["apronalide"].model_dump(mode="json")])
+                != "c6e1e58156c19ed9b808b893c1d2e7918fa401c21fe007a118970b668fc841ec"
+            ):
+                raise ValueError("Changed JADER strata or ingredient scope")
+            result.reporting_evidence = deepcopy(signals)
+        elif batch.reporting_evidence:
+            raise ValueError("Unexpected reporting evidence")
         if batch.version == "tw-profile/88":
             salt = "potassium guaiacolsulfonate"
             groups = batch.endpoint_evidence
@@ -1663,6 +1683,7 @@ class Profiles(Strict):
             and not batch.registered_salt
             and not batch.glucose
             and not batch.endpoint_evidence
+            and not batch.reporting_evidence
             and not batch.isomer_evidence
             and not batch.am404
             and not batch.maleate
@@ -2922,6 +2943,10 @@ class Profiles(Strict):
                 )
             if identity := self.identity_evidence.get(name):
                 result["mechanisms"][name]["identity_evidence"] = identity.model_dump(
+                    mode="json"
+                )
+            if signal := self.reporting_evidence.get(name):
+                result["mechanisms"][name]["reporting_evidence"] = signal.model_dump(
                     mode="json"
                 )
             if regimen := self.regimen_evidence.get(name):

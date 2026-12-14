@@ -1,0 +1,71 @@
+{
+  "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3",
+  "tfda43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+  "cohort_sha256": "f5c7998bb903eedfd94ec9b1ba5f38db78d385947852f7efcb43cd8c218ea4da",
+  "permits": 1402,
+  "reports": [
+    "ab0871ed71c6387bb651ab9f40762ad172705119ac21b9fdbcc9e672cc14ae78",
+    "5065f49d7db7332ce2c85163ae3e7125a31b7f228aee6de98598514eb991865a"
+  ],
+  "profiles": [
+    "683d7650588e2edf1f490c14d4ee522e7f7daa0648df98967de1e994346ea923",
+    "d74c892013e4d24b7059ed3223908b985f6a4923dd665544a9cd7531d4d00188"
+  ],
+  "scope": "ingredient_study_links_only",
+  "members_sha256": "a536b2303f3d2a03e25ff16cd6768e2b1d325ab389074ba4368bfe29e21ef947",
+  "before": {
+    "ingredient_groups": 48,
+    "groups_with_studies": 48,
+    "distinct_pmids": 109,
+    "permits_with_any_study": 932,
+    "ingredient_permit_pairs": 2472,
+    "pairs_with_studies": 2472,
+    "material_groups_excluded": 45
+  },
+  "after": {
+    "ingredient_groups": 48,
+    "groups_with_studies": 48,
+    "distinct_pmids": 109,
+    "permits_with_any_study": 932,
+    "ingredient_permit_pairs": 2472,
+    "pairs_with_studies": 2472,
+    "material_groups_excluded": 45
+  },
+  "changes": [],
+  "separate_contrasts": {
+    "ethenzamide": {
+      "status": "unresolved",
+      "pmid": "32147623"
+    }
+  },
+  "animal_only_followup": [
+    {
+      "ingredient": "apronalide",
+      "permits": 10,
+      "pmids": [
+        "1213998"
+      ],
+      "next_step": "另查明列 apronalide 或同義名的人體處置研究及神經系統終點。"
+    },
+    {
+      "ingredient": "potassium guaiacolsulfonate",
+      "permits": 67,
+      "pmids": [
+        "20321635"
+      ],
+      "next_step": "追查同一鉀鹽口服人體單方或其他治療相同的對照，分別核對痰量、黏液清除、症狀及樣本數。"
+    }
+  ],
+  "separate_reporting_signals": [
+    {
+      "ingredient": "apronalide",
+      "permits": 10,
+      "before": [],
+      "after": [
+        "28966270"
+      ],
+      "next_step": "查獨立資料的使用人數、共同成分、劑量及時間，區分通報偏差和混雜。另查可歸因的人體藥理研究。"
+    }
+  ],
+  "without_study_links": []
+}

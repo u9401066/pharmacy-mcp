@@ -475,6 +475,76 @@ class RegimenEvidence(Strict):
     next_step: str
 
 
+class ReportCells(Strict):
+    event: int = Field(strict=True, ge=0)
+    other: int = Field(strict=True, ge=0)
+    total: int = Field(strict=True, gt=0)
+    percent: float = Field(strict=True, ge=0, le=100)
+
+    @model_validator(mode="after")
+    def check_cells(self) -> Self:
+        if (
+            self.event + self.other != self.total
+            or round(100 * self.event / self.total, 1) != self.percent
+        ):
+            raise ValueError("Inconsistent reporting table cells")
+        return self
+
+
+class ReportingContrast(Strict):
+    soc: str
+    with_aiau: ReportCells
+    without_aiau: ReportCells
+    reported_relative_risk: float = Field(strict=True, gt=0)
+    pearson_p: str = Field(pattern=r"^(?:0[.][0-9]{4}|<0[.]001)$")
+
+    @model_validator(mode="after")
+    def check_comparison(self) -> Self:
+        if self.with_aiau.total != 246 or self.without_aiau.total != 478:
+            raise ValueError("Wrong JADER comparison denominators")
+        return self
+
+
+class ReportingEvidence(Strict):
+    """Distinct denominators for drug-class reporting odds and ingredient strata."""
+
+    pmid: Literal["28966270"]
+    doi: Literal["10.1248/yakushi.17-00120"]
+    jurisdiction: Literal["JP"]
+    source_type: Literal["spontaneous_reports"]
+    database: Literal["JADER"]
+    period: Literal["2004-04/2016-11"]
+    url: Literal[
+        "https://www.jstage.jst.go.jp/article/yakushi/137/10/137_17-00120/_pdf"
+    ]
+    document_sha256: Digest
+    abstract_sha256: Digest
+    observed_at: AwareDatetime
+    locator: Literal["pp. 1303-1306, Tables 2 and 4"]
+    database_reports: Literal[430587]
+    otc_analgesic_antipyretic_reports: Literal[750]
+    reports_with_ingredient_data: Literal[609]
+    classification: Literal["MedDRA 19.0 primary SOC"]
+    class_skin_ror_all_reports: Literal["7.58 (6.56-8.76)"]
+    class_skin_ror_otc_reports: Literal["1.66 (1.41-1.96)"]
+    ingredient: Literal["allylisopropylacetylurea"]
+    unit: Literal["reported_event_entries"]
+    strata: list[ReportingContrast] = Field(min_length=10, max_length=10)
+    ingredient_ror: None
+    patient_incidence: None
+    causality: None
+    product_effect: Literal["not_established"]
+    review: Literal["unreviewed"]
+    limitation: str
+    next_step: str
+
+    @model_validator(mode="after")
+    def check_strata(self) -> Self:
+        if len({r.soc for r in self.strata}) != len(self.strata):
+            raise ValueError("Repeated reporting category")
+        return self
+
+
 class ScanPage(Strict):
     page: int = Field(gt=0, strict=True)
     url: str = Field(

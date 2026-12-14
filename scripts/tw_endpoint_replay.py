@@ -117,6 +117,29 @@ def summarize(expected, evidence):
     }
 
 
+def check_signals(product, expected, signals, refs, warnings):
+    actual = {
+        name: item["reporting_evidence"]
+        for name, item in product["mechanisms"].items()
+        if "reporting_evidence" in item
+    }
+    if actual != {name: signals[name] for name in expected & signals.keys()}:
+        raise ValueError("Wrong reporting signal attribution")
+    for signal in actual.values():
+        if (
+            (signal["url"], signal["document_sha256"]) not in refs
+            or (
+                f"https://pubmed.ncbi.nlm.nih.gov/{signal['pmid']}/",
+                signal["abstract_sha256"],
+            )
+            not in refs
+            or not any(signal["limitation"] in w for w in warnings)
+            or signal["patient_incidence"] is not None
+            or signal["causality"] is not None
+        ):
+            raise ValueError("Invalid reporting source or inference")
+
+
 async def replay(args):
     report, report_hash = read(args.fixed)
     stopped = validate(report)
@@ -124,6 +147,9 @@ async def replay(args):
     if report["profile_sha256"] != digest or not book.endpoint_evidence:
         raise ValueError("Wrong endpoint evidence version")
     evidence = {k: v.model_dump(mode="json") for k, v in book.endpoint_evidence.items()}
+    signals = {k: v.model_dump(mode="json") for k, v in book.reporting_evidence.items()}
+    if not signals.keys() <= evidence.keys():
+        raise ValueError("Reporting signal outside replay")
     ordinary = {name: set(book.ingredients[name].names) for name in evidence}
     scoped = scoped_names(book, evidence)
     expected = {}
@@ -163,6 +189,13 @@ async def replay(args):
             or product["permit"] != permit
         ):
             raise ValueError(f"Wrong query scope for {permit}")
+        check_signals(
+            product,
+            expected.get(permit, set()),
+            signals,
+            {(s.uri, s.version) for s in response.sources},
+            response.warnings,
+        )
         check_product(
             product,
             mappings.get(permit, "mapped"),
@@ -185,6 +218,15 @@ async def replay(args):
         "queries": len(permits),
         "stopped": len(stopped),
         **summarize(expected, evidence),
+        "separate_reporting_signals": {
+            name: {
+                "pmid": v["pmid"],
+                "document_sha256": v["document_sha256"],
+                "permits": sorted(p for p, names in expected.items() if name in names),
+                "strata": len(v["strata"]),
+            }
+            for name, v in signals.items()
+        },
     }
 
 

@@ -1,0 +1,208 @@
+{
+  "version": "tw-profile/89",
+  "base_sha256": "683d7650588e2edf1f490c14d4ee522e7f7daa0648df98967de1e994346ea923",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "reporting_evidence": {
+    "apronalide": {
+      "pmid": "28966270",
+      "doi": "10.1248/yakushi.17-00120",
+      "jurisdiction": "JP",
+      "source_type": "spontaneous_reports",
+      "database": "JADER",
+      "period": "2004-04/2016-11",
+      "url": "https://www.jstage.jst.go.jp/article/yakushi/137/10/137_17-00120/_pdf",
+      "document_sha256": "c5198d6527757cff1d5fa9f822c04baa3c8a15b230b2919241eba5853608fa22",
+      "abstract_sha256": "c1b41a4489b8c8c338b93bc1d7c9d48f298d3c3314d7e4fa5378ad9ee3561e40",
+      "observed_at": "2026-12-14T22:16:28.566864Z",
+      "locator": "pp. 1303-1306, Tables 2 and 4",
+      "database_reports": 430587,
+      "otc_analgesic_antipyretic_reports": 750,
+      "reports_with_ingredient_data": 609,
+      "classification": "MedDRA 19.0 primary SOC",
+      "class_skin_ror_all_reports": "7.58 (6.56-8.76)",
+      "class_skin_ror_otc_reports": "1.66 (1.41-1.96)",
+      "ingredient": "allylisopropylacetylurea",
+      "unit": "reported_event_entries",
+      "strata": [
+        {
+          "soc": "Hepatobiliary disorders",
+          "with_aiau": {
+            "event": 22,
+            "other": 224,
+            "total": 246,
+            "percent": 8.9
+          },
+          "without_aiau": {
+            "event": 68,
+            "other": 410,
+            "total": 478,
+            "percent": 14.2
+          },
+          "reported_relative_risk": 0.6,
+          "pearson_p": "0.0413"
+        },
+        {
+          "soc": "Skin & subcutaneous tissue disorders",
+          "with_aiau": {
+            "event": 132,
+            "other": 114,
+            "total": 246,
+            "percent": 53.7
+          },
+          "without_aiau": {
+            "event": 137,
+            "other": 341,
+            "total": 478,
+            "percent": 28.7
+          },
+          "reported_relative_risk": 1.9,
+          "pearson_p": "<0.001"
+        },
+        {
+          "soc": "Immune system disorders",
+          "with_aiau": {
+            "event": 32,
+            "other": 214,
+            "total": 246,
+            "percent": 13.0
+          },
+          "without_aiau": {
+            "event": 90,
+            "other": 388,
+            "total": 478,
+            "percent": 18.8
+          },
+          "reported_relative_risk": 0.7,
+          "pearson_p": "0.0475"
+        },
+        {
+          "soc": "Gastrointestinal disorders",
+          "with_aiau": {
+            "event": 13,
+            "other": 233,
+            "total": 246,
+            "percent": 5.3
+          },
+          "without_aiau": {
+            "event": 37,
+            "other": 441,
+            "total": 478,
+            "percent": 7.7
+          },
+          "reported_relative_risk": 0.7,
+          "pearson_p": "0.2170"
+        },
+        {
+          "soc": "Renal and urinary disorders",
+          "with_aiau": {
+            "event": 12,
+            "other": 234,
+            "total": 246,
+            "percent": 4.9
+          },
+          "without_aiau": {
+            "event": 22,
+            "other": 456,
+            "total": 478,
+            "percent": 4.6
+          },
+          "reported_relative_risk": 1.1,
+          "pearson_p": "0.8682"
+        },
+        {
+          "soc": "Nervous system disorders",
+          "with_aiau": {
+            "event": 6,
+            "other": 240,
+            "total": 246,
+            "percent": 2.4
+          },
+          "without_aiau": {
+            "event": 20,
+            "other": 458,
+            "total": 478,
+            "percent": 4.2
+          },
+          "reported_relative_risk": 0.6,
+          "pearson_p": "0.2320"
+        },
+        {
+          "soc": "Injury, poisoning and procedural complications",
+          "with_aiau": {
+            "event": 2,
+            "other": 244,
+            "total": 246,
+            "percent": 0.8
+          },
+          "without_aiau": {
+            "event": 20,
+            "other": 458,
+            "total": 478,
+            "percent": 4.2
+          },
+          "reported_relative_risk": 0.2,
+          "pearson_p": "0.0123"
+        },
+        {
+          "soc": "Respiratory, thoracic and mediastinal disorders",
+          "with_aiau": {
+            "event": 4,
+            "other": 242,
+            "total": 246,
+            "percent": 1.6
+          },
+          "without_aiau": {
+            "event": 18,
+            "other": 460,
+            "total": 478,
+            "percent": 3.8
+          },
+          "reported_relative_risk": 0.4,
+          "pearson_p": "0.1121"
+        },
+        {
+          "soc": "Investivgations",
+          "with_aiau": {
+            "event": 1,
+            "other": 245,
+            "total": 246,
+            "percent": 0.4
+          },
+          "without_aiau": {
+            "event": 11,
+            "other": 467,
+            "total": 478,
+            "percent": 2.3
+          },
+          "reported_relative_risk": 0.2,
+          "pearson_p": "0.0586"
+        },
+        {
+          "soc": "Vascular disorders",
+          "with_aiau": {
+            "event": 3,
+            "other": 243,
+            "total": 246,
+            "percent": 1.2
+          },
+          "without_aiau": {
+            "event": 9,
+            "other": 469,
+            "total": 478,
+            "percent": 1.9
+          },
+          "reported_relative_risk": 0.6,
+          "pearson_p": "0.5079"
+        }
+      ],
+      "ingredient_ror": null,
+      "patient_incidence": null,
+      "causality": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "日本 JADER 自發通報。表 4 比較含與不含 AIAU 的 OTC 解熱鎮痛品項，246 與 478 是表列事件分母，同一病例可有多個事件。不能推論服藥者發生率、因果、保護效果或台灣產品風險。表 2 的 7.58、1.66 是整類藥品的通報勝算比。",
+      "next_step": "查獨立資料的使用人數、共同成分、劑量及時間，區分通報偏差和混雜。另查可歸因的人體藥理研究。"
+    }
+  }
+}

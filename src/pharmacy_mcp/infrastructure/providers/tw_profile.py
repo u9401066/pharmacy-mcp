@@ -99,8 +99,9 @@ _MECHANISMS = (
     "20261214bc",
     "20261214bd",
     "20261214be",
+    "20261214bf",
 )
-_MECHANISM_ROOT = "4ddeab899f0036c8562f52d38e384688754d37e77138ca05da02514b3419dc4f"
+_MECHANISM_ROOT = "0eadc4b184279867132ace17d5c8c394b13e766f92098bbbec201b7d75690d19"
 
 
 def _pinned_mechanisms() -> dict[str, bytes]:
@@ -1033,6 +1034,18 @@ class TaiwanProfileProvider:
                             f"https://pubmed.ncbi.nlm.nih.gov/{study['pmid']}/",
                             study["abstract_sha256"],
                         )
+                if signal := mechanism.get("reporting_evidence"):
+                    warnings.append(signal["limitation"])
+                    cite(
+                        "JADER · " + signal["locator"],
+                        signal["url"],
+                        signal["document_sha256"],
+                    )
+                    cite(
+                        "JADER · PubMed",
+                        f"https://pubmed.ncbi.nlm.nih.gov/{signal['pmid']}/",
+                        signal["abstract_sha256"],
+                    )
                 if other := mechanism.get("additional_source"):
                     cite(other["title"], other["url"], other["version"])
                     warnings.append(

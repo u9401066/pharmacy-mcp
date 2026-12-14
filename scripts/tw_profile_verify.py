@@ -2581,11 +2581,87 @@ def verify_binding(source, raw):
         raise ValueError("Unexpected study capture")
 
 
+def check_reporting_tables(signal, text):
+    pages = text.split("\f")
+    if len(pages) < 6 or "Table 2." not in pages[3] or "Table 4." not in pages[5]:
+        raise ValueError("Missing JADER tables")
+    summary = " ".join(pages[3].replace("\ue30f", "-").split())
+    if (
+        "Skin & subcutaneous tissue disorders 329 40518 7.58(6.56-8.76) 1212 1.66(1.41-1.96)"
+        not in summary
+    ):
+        raise ValueError("Changed class ROR")
+    # Table 4 has two independent comparisons. Read only the AIAU columns.
+    table = pages[5]
+    if not re.search(r"AIAU\s+a\s+Total Event Relative .*Acetaminophen", table):
+        raise ValueError("Changed JADER column order")
+    lines = [
+        line.split() for line in table.splitlines() if "＋" in line or "－" in line
+    ]
+    lines = [row for row in lines if row and row[0] != "＋"]
+    if len(lines) != 2 * len(signal.strata):
+        raise ValueError("Changed JADER table layout")
+    for row, positive, negative in zip(
+        signal.strata, lines[::2], lines[1::2], strict=True
+    ):
+
+        def cells(c):
+            return [str(c.event), str(c.other), str(c.total), f"{c.percent:.1f}"]
+
+        prefix = [
+            *row.soc.split(),
+            "＋",
+            *cells(row.with_aiau),
+            f"{row.reported_relative_risk:.1f}",
+        ]
+        if (
+            positive[: len(prefix)] != prefix
+            or len(positive) <= len(prefix)
+            or positive[len(prefix)].replace("＜", "<").rstrip("\ue159")
+            != row.pearson_p
+            or negative[:5] != ["－", *cells(row.without_aiau)]
+        ):
+            raise ValueError("Changed AIAU row: " + row.soc)
+
+
+def verify_reporting(folder, signal):
+    base = folder / f"jader-{signal.pmid}"
+    search = json.loads((folder / (base.name + "-search.json")).read_bytes())
+    details = json.loads((folder / (base.name + "-details.json")).read_bytes())
+    (hit,) = [a for a in search["articles"] if a["pmid"] == signal.pmid]
+    (record,) = [a for a in details["articles"] if a["pmid"] == signal.pmid]
+    html = base.with_suffix(".html").read_text(encoding="utf-8")
+    pdf = base.with_suffix(".pdf").read_bytes()
+    if (
+        search["tool"] != "unified_search"
+        or search["search_status"]["state"] != "completed"
+        or search["search_status"]["failed_sources"]
+        or hit["retrieval"]["tier"] != "exact"
+        or hit["retrieval"]["broadened"]
+        or details["tool"] != "fetch_article_details"
+        or signal.pmid not in details["pmids_requested"]
+        or record["doi"] != signal.doi
+        or hit["doi"] != signal.doi
+        or sha256(record["abstract"].encode()).hexdigest() != signal.abstract_sha256
+        or f'name="citation_doi" content="{signal.doi}"' not in html
+        or f'name="citation_pdf_url" content="{signal.url}"' not in html
+        or sha256(pdf).hexdigest() != signal.document_sha256
+    ):
+        raise ValueError("Mismatched JADER source")
+    text = run(
+        ["pdftotext", "-layout", "-", "-"], input=pdf, capture_output=True, check=True
+    ).stdout.decode()
+    check_reporting_tables(signal, text)
+    print(signal.pmid, signal.database, len(signal.strata), "reporting strata")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
     book, _ = load_profiles()
+    for signal in book.reporting_evidence.values():
+        verify_reporting(args.folder, signal)
     verify_packs(args.folder, book)
     verify_preparations(args.folder, book)
     verify_compositions(args.folder, book)

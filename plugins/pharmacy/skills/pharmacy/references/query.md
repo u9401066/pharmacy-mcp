@@ -112,6 +112,8 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 
 ## Interaction graph
 
+Query 衛署藥製字第016432號 with tw-profile and read apronalide.reporting_evidence. Table 4 compares event proportions for products with and without AIAU. For skin events cite 132/246 versus 137/478, reported relative risk 1.9, Pearson p < 0.001. Table 2 gives class reporting odds under different reference populations. Do not infer patient incidence, clinical causation, protection or a Taiwan product effect.
+
 For 衛署藥製字第011061號, read each ingredient separately. A study with scope `scanned_pages` cites individual page URLs and hashes in pages, without an abstract. For potassium guaiacolsulfonate cite PMID 20321635 p. 223 for rat respiratory tissue water after injection. The sample sizes on p. 221 belong to other compounds. Keep the human oral effect unknown.
 
 Match each formulation_arms entry to the registered form and its own comparator. For 046732 the threefold total AUC comes from the separate non-micronized experiment. Leave the micronized ratio unknown. For 011061 keep regimen_evidence separate from endpoint_evidence. Several treatments changed together, so the isolated effect remains unknown.

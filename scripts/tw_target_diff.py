@@ -79,6 +79,7 @@ def compare(before, after):
     missing = []
     contrasts = {}
     animal_only = []
+    signals = []
     members = sha256()
     for key, row in sorted(right.items()):
         old = left[key]
@@ -96,6 +97,20 @@ def compare(before, after):
             row.get("identity_only_pmids", [])
         ):
             raise ValueError("Non-attributable evidence counted as ingredient study")
+        old_signal = set(old.get("signal_only_pmids", []))
+        signal = set(row.get("signal_only_pmids", []))
+        if (old_signal | signal) & (prior | now) or old_signal - signal:
+            raise ValueError("Lost or reclassified reporting signal")
+        if signal:
+            signals.append(
+                {
+                    "ingredient": row["name"],
+                    "permits": len(row["permits"]),
+                    "before": sorted(old_signal),
+                    "after": sorted(signal),
+                    "next_step": row["signal_next_step"],
+                }
+            )
         if animal := row.get("animal_only_pmids"):
             if set(animal) != now:
                 raise ValueError("Mismatched animal study scope")
@@ -140,6 +155,7 @@ def compare(before, after):
         "changes": changes,
         "separate_contrasts": contrasts,
         "animal_only_followup": animal_only,
+        "separate_reporting_signals": signals,
         "without_study_links": sorted(
             missing, key=lambda r: (-r["permits"], r["ingredient"])
         ),

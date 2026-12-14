@@ -306,6 +306,14 @@ def target_evidence(product):
                 and not studies
                 else {}
             ),
+            **(
+                {
+                    "signal_only_pmids": [item["reporting_evidence"]["pmid"]],
+                    "signal_next_step": item["reporting_evidence"]["next_step"],
+                }
+                if "reporting_evidence" in item
+                else {}
+            ),
             "next_step": experimental.get("next_step")
             or item.get("regimen_evidence", {}).get("next_step")
             or item.get("identity_evidence", {}).get("next_step")
