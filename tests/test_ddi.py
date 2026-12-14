@@ -1132,3 +1132,37 @@ def test_ufh_events_stay_with_their_exposure_window_and_denominator():
             "matched_uninterrupted_apixaban_major_bleeds": 1,
             "follow_up_days": 30,
         }
+
+
+def test_ufh_raw_replay_rejects_source_drift_and_mixed_arms(tmp_path):
+    replay = runpy.run_path(str(SCRIPT.with_name("ddi_ufh_replay.py")))
+    (tmp_path / "PMC10054854.xml").write_bytes(b"<changed/>")
+    with pytest.raises(ValueError, match="Changed source"):
+        replay["verify"](tmp_path)
+    rows = [
+        ["Cohort (n = 8)"],
+        ["Apixaban", "3 (37.5)"],
+        ["Rivaroxaban", "4 (50)"],
+        ["Dabigatran", "1 (12.5)"],
+    ]
+    assert replay["cohort_counts"](rows) == {"cohort_n": 8, "apixaban_n": 3}
+    rows[1][1] = "8 (100)"
+    with pytest.raises(ValueError, match="DOAC arms"):
+        replay["cohort_counts"](rows)
+    header = ["", "Before propensity score matching", "After propensity score matching"]
+    arms = [
+        "Group 1 (n = 10)",
+        "Group 2 (n = 12)",
+        "P value",
+        "Group 1 (n = 8)",
+        "Group 2 (n = 8)",
+        "P value",
+    ]
+    patients = "After propensity score matching, 16 patients were selected for comparison (Group 1: n = 8 [rivaroxaban: n = 3, apixaban: n = 4, edoxaban: n = 1]"
+    assert replay["matched_counts"]([header, arms], patients) == {
+        "matched_uninterrupted_n": 8,
+        "matched_uninterrupted_apixaban_n": 4,
+    }
+    arms[3] = arms[0]
+    with pytest.raises(ValueError, match="matched arms"):
+        replay["matched_counts"]([header, arms], patients)

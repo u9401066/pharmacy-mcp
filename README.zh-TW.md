@@ -36,7 +36,7 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [追溯 Aciphex 歷版仿單](docs/architecture/ddi-evidence.md#aciphex)可查到 20 份美國文件的原頁及日期。七版沿用同一段研究條件，與原試驗紀錄仍有十倍差異。
 
-[心房顫動消融案例](docs/architecture/ddi-evidence.md#ablation)展示怎樣用藥證追到原文表格。交互作用圖譜可查 111 篇原始研究。[兩篇明示術中使用未分段肝素的研究](docs/architecture/ddi-evidence.md#ufh)分別記錄術後軟顎出血及 30 日重大出血。無法估計加用肝素的額外風險，查詢仍回傳 `partial`。原始碼套件附[原文表 3 核對工具](docs/architecture/ddi-evidence.md#verify-table-3)。
+[心房顫動消融案例](docs/architecture/ddi-evidence.md#ablation)展示怎樣用藥證追到原文表格。交互作用圖譜可查 111 篇原始研究。[兩篇明示術中使用未分段肝素的研究](docs/architecture/ddi-evidence.md#ufh)分別記錄術後軟顎出血及 30 日重大出血。無法估計加用肝素的額外風險，查詢仍回傳 `partial`。原始碼套件附[原文表 3 核對工具](docs/architecture/ddi-evidence.md#verify-table-3)與[兩篇 UFH 研究分組核對工具](docs/architecture/ddi-evidence.md#verify-ufh-cohorts)。
 
 [機制資料完整性](docs/curation.md#mechanism-integrity)核對整組受保護的批次名稱、順序與完整內容。重播早期版本也使用同一套驗證。
 

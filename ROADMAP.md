@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 長期目標
 
+[兩項研究原文重播](docs/architecture/ddi-evidence.md#verify-ufh-cohorts)已分開驗證配對前後人數。後續收錄有分組的研究也要核對事件歸屬，保留無法按藥物拆分的數字。
+
 [未分段肝素](docs/architecture/ddi-evidence.md#ufh)已核對兩項研究的給藥方案與事件歸屬。下一步追查事件時點、兩藥仍有作用的分母和可比較的未加肝素組。
 
 [逐證驗收](docs/curation.md#endpoint-replay)已重播 314 張有新研究連結及 171 張停止案例。後續須保留處方限定的成分對照，研究的模型與人數均以原始研究為準。

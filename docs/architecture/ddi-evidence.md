@@ -2,6 +2,16 @@
 
 ## UFH
 
+### Verify UFH cohorts
+
+用 PubMed Search MCP 0.12.0 的 EuropePMCClient.get_fulltext_xml 取得 PMC10054854 和 PMC7280006，將字串原樣寫入本機 .cache/ufh/ 下同名 UTF-8 XML 檔（如 PMC7280006.xml）。原件不入庫。在 Git 或解開的原始碼套件中執行以下指令。
+
+```sh
+uv run --locked python scripts/ddi_ufh_replay.py .cache/ufh
+```
+
+只核對這兩份已閱原文。工具依 PMID 與 SHA-256 驗證原件，核實兩份表 1、方法與結果段落，再與配對查詢傳回的結構化數值比對。以第一篇三個藥物組加總核對樣本總數，以第二篇配對後的持續用藥組核對原文各藥人數。輸出按 PMID 分列，不能用來自動判定因果或套用至其他論文。原文異動或分母不合時停止，先比對版本再重審。
+
 從[消融案例](#ablation)查到 apixaban 與 heparin 後，按 PMID 比對同一研究的給藥、分母與事件。兩篇都明示術中使用未分段肝素（UFH）。沒有可比較的未加 UFH 組，也沒有足以確認出血當時兩藥仍有作用的資料。
 
 | 原文位置 | 能回答的問題 | 禁止的推論 |

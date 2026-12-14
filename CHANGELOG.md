@@ -8,6 +8,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Replay UFH cohort membership](docs/architecture/ddi-evidence.md#verify-ufh-cohorts) from pinned XML and reject source changes or mismatched treatment arms.
+
 - [Two ablation studies](docs/architecture/ddi-evidence.md#ufh) link uninterrupted apixaban and procedural UFH to separate bleeding observations. Evidence 2026.12.14.83.1 preserves all 14 open questions.
 
 - [Replay endpoint queries](docs/curation.md#endpoint-replay) with four concurrent local requests, permit-specific aliases, study fingerprints and explicit stops. Count permits with human ingredient studies separately.

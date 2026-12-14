@@ -299,6 +299,7 @@ def main() -> int:
         for file in (
             "curation.py",
             "ddi_ablation_replay.py",
+            "ddi_ufh_replay.py",
             "ddi_label_history.py",
             "tw_azole_history.py",
             "tw_gap_history.py",
