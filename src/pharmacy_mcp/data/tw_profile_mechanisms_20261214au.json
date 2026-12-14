@@ -1,0 +1,121 @@
+{
+  "version": "tw-profile/78",
+  "base_sha256": "80275282dfee5f6977fc83e94ae27632a503dd1a652d2d549960a4047e551880",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "prescription": {
+    "documents": [
+      {
+        "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第017299號",
+        "document_sha256": "18872942d465ea7d0be18c5745bc71dd97256a0f23b05775d429226f1d6268f1",
+        "observed_at": "2026-12-14T18:14:36.679119Z",
+        "locator": "有效成分及含量、詳細處方成分",
+        "role": "insert",
+        "rechecked_at": "2026-12-14T18:16:15.175345Z",
+        "repeat_sha256": "674be6db757e2f6e841bfc06773826499cd9c6f34b09562e44824262c0a07548"
+      },
+      {
+        "url": "https://mcp.fda.gov.tw/insert/lablefiles/0d004887-0d9f-4f5e-8656-5254079cfde6?c=2",
+        "document_sha256": "fc509683eaeb14c6eb50b72c869578a10479fea8c56fcbd409cd09fe8f606de8",
+        "observed_at": "2026-12-14T18:14:41.090027Z",
+        "locator": "第 1 至 3 頁瓶標、鋁箔及外盒",
+        "role": "active_list",
+        "rechecked_at": "2026-12-14T18:16:17.467148Z",
+        "repeat_sha256": "1d450dc91c32e040977597b703fa4cc7dbc73f9fe712ad5ac1600eeef0e1db48"
+      }
+    ],
+    "signatures": {
+      "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "473914659d2a9f1e6dd5548dbac83f923b2cb878b425adbb5a9e2a9fc0c29881",
+      "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "8e61d4e844560341a1ccad9b9ca1daa3b5c643208c767f57f1ecb1dd71cbdeb8"
+    },
+    "prior_stop": "spelling",
+    "finding": "兩版電子成分段均作 dI-Methylephedrine HCI。兩頁詳細處方列 DL-METHYLEPHEDRINE HCL，KMC 1.2 仿單列 dl-Methylephedrine HCl，每粒 10 mg。五項與登記及包裝對應。",
+    "next_step": "僅查登記處方。電子版用字與生效日待核，不推定勘誤、跨證別名、產品等效或用藥安全。",
+    "permit": "衛署藥製字第017299號",
+    "jurisdiction": "TW",
+    "effective_on": null,
+    "review": "unreviewed",
+    "scope": "registered_formula_only",
+    "basis": "per_capsule",
+    "stop": null,
+    "code": "1212001813",
+    "names": {
+      "2808000100": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+      "2808600900": "ETHENZAMIDE (ETHOXYBENZAMIDE)",
+      "0400000810": "CHLORPHENIRAMINE MALEATE",
+      "1212001813": "DL-METHYLEPHEDRINE HCL",
+      "2820000450": "CAFFEINE ANHYDROUS"
+    },
+    "printed_mg": {
+      "2808000100": "210",
+      "2808600900": "150",
+      "0400000810": "2.5",
+      "1212001813": "10",
+      "2820000450": "25"
+    },
+    "insert_text": "dI-Methylephedrine HCI",
+    "pdf_text": "dl-Methylephedrine HCl",
+    "history": [
+      {
+        "url": "https://mcp.fda.gov.tw/im_detail_1/衛署藥製字第017299號?item=2111",
+        "document_sha256": "74b56ded5556d2e6de2e9bfcb2e9414c98c2f420db68e7f40919bea95c8f0abd",
+        "observed_at": "2026-12-14T18:16:18.946425Z",
+        "locator": "歷史電子版有效成分及含量、詳細處方成分",
+        "role": "insert",
+        "rechecked_at": "2026-12-14T18:16:20.551051Z",
+        "repeat_sha256": "77a6694b2107478fbfc487829d392d62e3b21886e999f8a56ca8a75433803669",
+        "filename": null,
+        "printed": "dI-Methylephedrine HCI"
+      },
+      {
+        "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_962197a9-2b90-4580-913b-d16a7dde061f",
+        "document_sha256": "12d7eb93f45a2fc608efdbd36b12d8d93d29a3f2d4e22314b9c3a491dc329552",
+        "observed_at": "2026-12-14T18:16:22.072022Z",
+        "locator": "KMC 1.2 第 1 頁有效成分及含量",
+        "role": "insert",
+        "rechecked_at": "2026-12-14T18:16:23.877483Z",
+        "repeat_sha256": "12d7eb93f45a2fc608efdbd36b12d8d93d29a3f2d4e22314b9c3a491dc329552",
+        "filename": "仿單-PC-61 嘉林-感冒效膠囊-1.2版-108-05-27.pdf",
+        "printed": "dl-Methylephedrine HCl"
+      }
+    ],
+    "payment": {
+      "url": "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001",
+      "document_sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+      "observed_at": "2026-12-14T16:57:58.888188Z",
+      "code": "A017299100",
+      "link_id": "01017299",
+      "periods": [
+        [
+          146296,
+          "840301",
+          "890331"
+        ],
+        [
+          146297,
+          "890401",
+          "900331"
+        ],
+        [
+          146298,
+          "900401",
+          "1030331"
+        ],
+        [
+          146299,
+          "1030401",
+          "9991231"
+        ]
+      ],
+      "title": "\"嘉林\"感冒效膠囊",
+      "english": "Comakin Capsules \"C.L.\"",
+      "components": [
+        "ACETAMINOPHEN (=PARACETAMOL) 210 MG",
+        "CHLORPHENIRAMINE MALEATE 2.5 MG",
+        "METHYLEPHEDRINE DL- HCL 10 MG",
+        "ETHENZAMIDE (=ETHOXYBENZAMIDE) 150 MG",
+        "CAFFEINE ANHYDROUS 25 MG"
+      ]
+    }
+  }
+}

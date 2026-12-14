@@ -21,6 +21,7 @@ from pharmacy_mcp.domain.models.tw_columns import (
     PanelComparison,
     PaymentComparison,
     PermitImprint,
+    PrescriptionPanel,
     PrintedSpelling,
     RegisteredSalt,
     TabletPanel,
@@ -619,6 +620,7 @@ class MechanismBatch(Strict):
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
     comparisons: dict[str, PanelComparison] = Field(default_factory=dict)
+    prescription: PrescriptionPanel | None = None
     payment_checks: dict[str, PaymentComparison] = Field(default_factory=dict)
     basis_checks: dict[str, GramPanel | TabletPanel] = Field(default_factory=dict)
     registered_salt: RegisteredSalt | None = None
@@ -695,6 +697,7 @@ class MechanismBatch(Strict):
         "tw-profile/75",
         "tw-profile/76",
         "tw-profile/77",
+        "tw-profile/78",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -787,6 +790,7 @@ class Profiles(Strict):
         "tw-profile/75",
         "tw-profile/76",
         "tw-profile/77",
+        "tw-profile/78",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -803,6 +807,7 @@ class Profiles(Strict):
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
     comparisons: dict[str, PanelComparison] = Field(default_factory=dict)
+    prescription: PrescriptionPanel | None = None
     payment_checks: dict[str, PaymentComparison] = Field(default_factory=dict)
     basis_checks: dict[str, GramPanel | TabletPanel] = Field(default_factory=dict)
     registered_salt: RegisteredSalt | None = None
@@ -962,6 +967,7 @@ class Profiles(Strict):
                 ("tw-profile/74", "tw-profile/75"),
                 ("tw-profile/75", "tw-profile/76"),
                 ("tw-profile/76", "tw-profile/77"),
+                ("tw-profile/77", "tw-profile/78"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1124,6 +1130,18 @@ class Profiles(Strict):
             result.citrate = deepcopy(batch.citrate)
         elif batch.citrate:
             raise ValueError("Unexpected citrate evidence")
+        if batch.version == "tw-profile/78":
+            if (
+                batch.entries
+                or self.prescription
+                or not batch.prescription
+                or rows_digest([batch.prescription.model_dump(mode="json")])
+                != "1217dc392a23545757fb76073dfb7c9d7b0e56df7eb675aa6fe9c1b48cf36339"
+            ):
+                raise ValueError("Changed detailed prescription")
+            result.prescription = deepcopy(batch.prescription)
+        elif batch.prescription:
+            raise ValueError("Unexpected detailed prescription")
         if batch.version == "tw-profile/77":
             if (
                 batch.entries
@@ -1419,6 +1437,7 @@ class Profiles(Strict):
             and not batch.capsule_variants
             and not batch.comparisons
             and not batch.payment_checks
+            and not batch.prescription
             and not batch.basis_checks
             and not batch.registered_salt
             and not batch.glucose
@@ -2506,6 +2525,17 @@ class Profiles(Strict):
                 result.pop("formulation_stop")
                 result["mapping"] = reason = "mapped"
                 variant = True
+        if (rx := self.prescription) and rx.permit == record["permit"]:
+            if not rx.matches(record, result):
+                if result["mapping"] == "mapped":
+                    result["mapping"] = "ambiguous"
+                    result["formulation_stop"] = "prescription_mismatch"
+                return result
+            result["prescription_check"] = rx.model_dump(mode="json")
+            result["prior_page_stop"] = result.pop("page_stop")
+            result.pop("formulation_stop")
+            result["mapping"] = reason = "mapped"
+            variant = True
         if (b6_panel := self.registered_salt) and record["permit"] == b6_panel.permit:
             if not b6_panel.matches(record, result):
                 if result["mapping"] == "mapped":

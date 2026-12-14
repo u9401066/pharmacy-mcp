@@ -186,6 +186,10 @@ async def replay():
     printed.add("衛署藥製字第031056號")
     b6 = "內衛藥製字第003159號"
     printed.add(b6)
+    rx = book.prescription
+    if not rx or rx.permit != "衛署藥製字第017299號":
+        raise ValueError("Missing registered prescription")
+    printed.add(rx.permit)
     gram = "衛署藥製字第020125號"
     night_tablet = "衛署藥製字第049524號"
     printed.add(gram)
@@ -1140,6 +1144,31 @@ async def replay():
                 raise ValueError("Changed registered salt or missing sources")
             multi.update(
                 registered_salt=product["registered_salt"],
+                prior_page_stop=product["prior_page_stop"],
+            )
+        if permit == rx.permit:
+            refs = {(s.uri, s.version) for s in response.sources}
+            if (
+                product.get("prescription_check") != rx.model_dump(mode="json")
+                or product.get("prior_page_stop")
+                != stops[permit].model_dump(mode="json")
+                or (stops[permit].url, stops[permit].document_sha256) not in refs
+                or not any(rx.next_step in w for w in response.warnings)
+                or any(
+                    (d.url, h) not in refs
+                    for d in [*rx.documents, *rx.history]
+                    for h in (d.document_sha256, d.repeat_sha256)
+                )
+                or (rx.payment.url, rx.payment.document_sha256) not in refs
+                or product["us_references"]
+                or len(product["interaction_queries"]) != 5
+                or {q["query"] for q in product["interaction_queries"]}
+                != set(product["mechanisms"])
+                or "dl-methylephedrine" not in product["mechanisms"]
+            ):
+                raise ValueError("Incomplete registered formula")
+            multi.update(
+                prescription_check=product["prescription_check"],
                 prior_page_stop=product["prior_page_stop"],
             )
         if permit in book.spellings or permit in book.imprints:

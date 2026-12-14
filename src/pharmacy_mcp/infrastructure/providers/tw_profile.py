@@ -84,6 +84,7 @@ _MECHANISMS = {
     "20261214ar": "f0cc000d4618952ea9f1f2e9924ae5770f14912a33d4ced22f0fa19389c98ec5",
     "20261214as": "6ee58dc29910710f316f9925641d5dc2ebb033bd24562bb0c0c74489ed96756b",
     "20261214at": "51fb8ca65aed9c3e2717bd3ac2b844b65bcf262ff8555a93ae0e8946868234b1",
+    "20261214au": "111a83f30f1216966a11d01307f2fc418c7776a6f4384e85bfc95c228abbe6ff",
 }
 
 
@@ -449,7 +450,9 @@ class TaiwanProfileProvider:
                         panel["url"],
                         panel["document_sha256"],
                     )
-            if payment := p.get("panel_comparison", {}).get("payment"):
+            if payment := (
+                p.get("panel_comparison") or p.get("prescription_check") or {}
+            ).get("payment"):
                 cite(
                     "NHI · " + payment["code"],
                     payment["url"],
@@ -751,6 +754,7 @@ class TaiwanProfileProvider:
                 spelling := p.get("spelling_check")
                 or p.get("permit_imprint")
                 or p.get("registered_salt")
+                or p.get("prescription_check")
                 or p.get("basis_check")
                 or p.get("panel_comparison")
             ):

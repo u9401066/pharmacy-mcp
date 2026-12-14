@@ -16,6 +16,8 @@ Updated: 2026-12-14
 
 下一期以[抗生素交接](docs/antibiotic-handoff.md)檢驗效益。同一批單方、複方、前驅藥及未知名稱，分別記錄下游單獨搜尋和加上藥品查詢時的錯誤合併、缺證卻下結論、來源可追溯率與呼叫次數。先測 029036 的單複方誤配與 tedizolid 的前驅藥邊界，再擴大到來源改版後哪些答案必須重查。臨床指引與疾病決策由下游維護，不收院內品項史。
 
+[詳細處方與原件](docs/curation.md#registered-formula)可補足 017299 的登記身分。下一步找有文字層的核准原件或更正資料，逐張釐清其餘拼字疑義，不憑印刷字形代換 I、l、1。
+
 [Aciphex 歷版仿單](docs/architecture/ddi-evidence.md#aciphex)已比對 20 份。兩函未解釋維持量。待查 SUPPL-33 送審修訂對照、申辦者原試驗及濃度採樣時間。
 
 [心房顫動消融](docs/architecture/ddi-evidence.md#ablation)優先查證未分段肝素實際重疊與期內出血分母。持續用藥、停藥殘留和序貫治療分層保存。

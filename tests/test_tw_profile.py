@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/77"
+    assert data["schema"] == "tw-profile/78"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -7939,4 +7939,242 @@ def test_payment_discrepancy_preserves_blank_amount_and_stops_on_drift():
         )
     batch.payment_checks[data["permit"]].payment.periods.pop()
     with pytest.raises(ValueError, match="Changed payment evidence"):
+        old.extend(batch, version)
+
+
+def test_registered_prescription_requires_both_versions_and_all_five_rows():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214at")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214au.json")
+    )
+    book = old.extend(batch, version)
+    data = {
+        "permit": "衛署藥製字第017299號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 34,
+                "row": 129,
+                "relation": "recall_notice",
+                "attributes": {
+                    "原因": "外盒之用法用量與查驗登記記載不符",
+                    "回收分級": "第二級",
+                    "批號": "00501",
+                    "文號": "FDA風字第1010068552號函",
+                    "日期": "2012/10/18",
+                    "許可證持有者": "富生化學製藥股份有限公司",
+                },
+            },
+            {
+                "source": 34,
+                "row": 1255,
+                "relation": "recall_notice",
+                "attributes": {
+                    "原因": "食品廠接受委託進行鋁箔壓包（PTP）分裝",
+                    "回收分級": "第二級",
+                    "批號": "",
+                    "文號": "",
+                    "日期": "2012/11/16",
+                    "許可證持有者": "富生化學製藥股份有限公司",
+                },
+            },
+            {
+                "source": 36,
+                "row": 63612,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": '"嘉林"感冒效膠囊',
+                    "劑型": "膠囊劑",
+                    "有效日期": "2029/12/25",
+                    "申請商名稱": "嘉林藥品有限公司",
+                    "申請商統一編號": "13120345",
+                    "異動日期": "2025/01/14",
+                    "發證日期": "1990/07/11",
+                    "舊證字號": "01017299",
+                    "英文品名": 'Comakin Capsules "C.L."',
+                    "製程": "",
+                    "製造商名稱": "國嘉製藥工業股份有限公司幼獅三廠",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 23615,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": '"嘉林"感冒效膠囊',
+                    "劑型": "膠囊劑",
+                    "申請商名稱": "嘉林藥品有限公司",
+                    "申請商統一編號": "13120345",
+                    "異動日期": "2025/01/14",
+                    "發證日期": "1990/07/11",
+                    "英文品名": 'Comakin Capsules "C.L."',
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "國嘉製藥工業股份有限公司幼獅三廠",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 6208,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/0d004887-0d9f-4f5e-8656-5254079cfde6?c=2"
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第017299號"
+                    ],
+                },
+            },
+            {
+                "source": 42,
+                "row": 126,
+                "relation": "appearance",
+                "attributes": {
+                    "刻痕": "無",
+                    "外觀圖檔連結": "https://mcp.fda.gov.tw/insert/shapeImg/5a2e6798-cb67-40b7-8050-02e33dbb10c2?c=o",
+                    "外觀尺寸": "21",
+                    "形狀": "膠囊",
+                    "標註一": "FS C09",
+                    "標註二": "",
+                    "顏色": "紅;;;透明",
+                },
+            },
+            {
+                "source": 43,
+                "row": 2861,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "210.000000",
+                    "含量單位": "MG",
+                    "含量描述": "210",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 2862,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "150.000000",
+                    "含量單位": "MG",
+                    "含量描述": "150",
+                    "成分代碼": "2808600900",
+                    "成分名稱": "ETHENZAMIDE (ETHOXYBENZAMIDE)",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 2863,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "2.500000",
+                    "含量單位": "MG",
+                    "含量描述": "2.5",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 2864,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "10.000000",
+                    "含量單位": "MG",
+                    "含量描述": "10",
+                    "成分代碼": "1212001813",
+                    "成分名稱": "DL-METHYLEPHEDRINE HCL",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 2865,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "25.000000",
+                    "含量單位": "MG",
+                    "含量描述": "25",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [
+            {
+                "assertion": "affirmed",
+                "concept": "common_cold_symptom_relief",
+                "extractor": "exact-field-v2",
+                "field": "適應症",
+                "kind": "indication",
+                "origin": "permit_field",
+                "permit": "衛署藥製字第017299號",
+                "review": "unreviewed",
+                "row": 23615,
+                "source": 37,
+            }
+        ],
+        "facts_truncated": False,
+    }
+    before, after = old.resolve(data), book.resolve(data)
+    assert after["mapping"] == "mapped" and before["mapping"] == "ambiguous"
+    assert after["prior_page_stop"] == before["page_stop"]
+    assert after["components"] == before["components"]
+    assert set(after["mechanisms"]) == {c["ingredient"] for c in before["components"]}
+    rx = after["prescription_check"]
+    assert rx["insert_text"] == rx["history"][0]["printed"] == "dI-Methylephedrine HCI"
+    assert rx["history"][1]["printed"] == "dl-Methylephedrine HCl"
+    assert rx["names"][rx["code"]] == "DL-METHYLEPHEDRINE HCL"
+    assert rx["scope"] == "registered_formula_only"
+    assert len(rx["payment"]["periods"]) == 4
+    for bad in (
+        dict(data, permit="衛署藥製字第032043號"),
+        dict(data, edges_truncated=True),
+        dict(data, facts_truncated=True),
+    ):
+        assert "prescription_check" not in book.resolve(bad)
+    for key, value in [
+        ("成分名稱", "dI-Methylephedrine HCI"),
+        ("含量", "1"),
+        ("含量單位", "G"),
+        ("處方標示", ""),
+        (None, None),
+    ]:
+        changed = deepcopy(data)
+        row = next(
+            e
+            for e in changed["edges"]
+            if e["source"] == 43 and e["attributes"]["成分代碼"] == rx["code"]
+        )
+        if key:
+            row["attributes"][key] = value
+        else:
+            changed["edges"].remove(row)
+        rejected = book.resolve(changed)
+        assert rejected["mapping"] != "mapped" and "prescription_check" not in rejected
+        assert not rejected["interaction_queries"] and not rejected["mechanisms"]
+    batch.prescription.history[0].printed = rx["pdf_text"]
+    with pytest.raises(ValueError, match="Changed detailed prescription"):
         old.extend(batch, version)

@@ -557,6 +557,48 @@ class PaymentPanel(PaymentFile):
     components: list[str]
 
 
+class PrescriptionPanel(BoundPanel):
+    """Only identical detailed prescriptions, never a spelling alias."""
+
+    permit: str
+    jurisdiction: Literal["TW"]
+    effective_on: None
+    review: Literal["unreviewed"]
+    scope: Literal["registered_formula_only"]
+    basis: Literal["per_capsule"]
+    prior_stop: Literal["spelling"]
+    stop: None
+    code: Code
+    names: dict[Code, str]
+    printed_mg: dict[Code, str]
+    insert_text: str
+    pdf_text: str
+    history: tuple[PreviousInsert, PreviousInsert]
+    payment: PaymentPanel
+
+    def matches(self, record: dict[str, Any], result: dict[str, Any]) -> bool:
+        if self.permit != record["permit"] or not super().matches(record, result):
+            return False
+        rows = result["components"]
+        return (
+            result["mapping"] == "ambiguous"
+            and result.get("page_stop", {}).get("reason") == self.prior_stop
+            and len(rows) == len({c["ingredient"] for c in rows}) == 5
+            and {c["raw"]["成分代碼"] for c in rows}
+            == self.printed_mg.keys()
+            == self.names.keys()
+            and all(
+                c["mapping_status"] == "matched"
+                and c["raw"]["處方標示"] == "EACH CAPSULE CONTAINS:"
+                and c["raw"]["含量單位"] == "MG"
+                and c["raw"]["成分名稱"] == self.names[c["raw"]["成分代碼"]]
+                and Decimal(c["raw"]["含量"])
+                == Decimal(self.printed_mg[c["raw"]["成分代碼"]])
+                for c in rows
+            )
+        )
+
+
 class PaymentComparison(BoundPanel):
     """Document-specific observations without merging editions or payment periods."""
 

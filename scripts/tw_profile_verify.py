@@ -1384,8 +1384,6 @@ def verify_maleate(folder, book):
 
 
 def verify_comparisons(folder, book):
-    import csv
-
     from tw_small_products import extract
 
     for permit, panel in (book.comparisons | book.payment_checks).items():
@@ -1417,33 +1415,167 @@ def verify_comparisons(folder, book):
                     or doc.document_sha256 != doc.repeat_sha256
                 ):
                     raise ValueError("Changed comparison PDF")
-        if not payment:
-            continue
-        path = folder / "payment.csv"
-        if sha256(path.read_bytes()).hexdigest() != payment.document_sha256:
-            raise ValueError("Changed NHI payment file")
-        periods = []
-        with path.open(encoding="utf-8-sig", newline="") as src:
-            for i, row in enumerate(csv.DictReader(src), 2):
-                if row["藥品代號"] != payment.code:
-                    continue
-                if (
-                    row["藥品中文名稱"] != ("為您好感冒膠囊" if salt else payment.title)
-                    or row["藥品英文名稱"]
-                    != ("GOOD FOR YOU ANTI-COLD CAPSULES" if salt else payment.english)
-                    or row["藥品代碼超連結"]
-                    != "https://lmspiq.fda.gov.tw/web/DRPIQ/DRPIQ1000Result?licId="
-                    + payment.link_id
-                    or (
-                        row["成分"].split("+").count(payment.payment_component) != 1
-                        if salt
-                        else row["成分"].split("+") != payment.components
-                    )
-                ):
-                    raise ValueError("Changed payment identity or component")
-                periods.append((i, row["有效起日"].strip(), row["有效迄日"].strip()))
-        if periods != payment.periods:
-            raise ValueError("Changed payment periods")
+        if payment:
+            verify_payment(folder, payment, salt)
+
+
+def verify_payment(folder, payment, salt=False):
+    import csv
+
+    path = folder / "payment.csv"
+    if sha256(path.read_bytes()).hexdigest() != payment.document_sha256:
+        raise ValueError("Changed NHI payment file")
+    periods = []
+    with path.open(encoding="utf-8-sig", newline="") as src:
+        for i, row in enumerate(csv.DictReader(src), 2):
+            if row["藥品代號"] != payment.code:
+                continue
+            if (
+                row["藥品中文名稱"] != ("為您好感冒膠囊" if salt else payment.title)
+                or row["藥品英文名稱"]
+                != ("GOOD FOR YOU ANTI-COLD CAPSULES" if salt else payment.english)
+                or row["藥品代碼超連結"]
+                != "https://lmspiq.fda.gov.tw/web/DRPIQ/DRPIQ1000Result?licId="
+                + payment.link_id
+                or (
+                    row["成分"].split("+").count(payment.payment_component) != 1
+                    if salt
+                    else row["成分"].split("+") != payment.components
+                )
+            ):
+                raise ValueError("Changed payment identity or component")
+            periods.append((i, row["有效起日"].strip(), row["有效迄日"].strip()))
+    if periods != payment.periods:
+        raise ValueError("Changed payment periods")
+
+
+def verify_prescription(folder, book):
+    from decimal import Decimal
+
+    from tw_formulation_html import parse_line, sections
+    from tw_insert_history import pair
+
+    rx = book.prescription
+    if not rx:
+        return
+    verify_payment(folder, rx.payment)
+    permit = rx.permit
+    page, box = rx.documents
+    previous, paper = rx.history
+    (stop,) = [
+        b.stops[permit] for b in book.combinations if permit in getattr(b, "stops", {})
+    ]
+    old = (folder / "rx-prev-017299.html").read_bytes()
+    if sha256(old).hexdigest() != stop.document_sha256:
+        raise ValueError("Changed prescription baseline")
+
+    def read(doc, name):
+        raws = []
+        for tag, expected in (
+            ("first", doc.document_sha256),
+            ("again", doc.repeat_sha256),
+        ):
+            raw = (folder / f"rx-{tag}-017299-{name}").read_bytes()
+            if (
+                doc.observed_at >= doc.rechecked_at
+                or sha256(raw).hexdigest() != expected
+            ):
+                raise ValueError("Changed prescription source " + name)
+            raws.append(raw)
+        if name.endswith(".pdf") and not all(b.startswith(b"%PDF-") for b in raws):
+            raise ValueError("Expected prescription PDF")
+        if name == "h1.pdf" and raws[0] != raws[1]:
+            raise ValueError("Inconsistent prescription PDF")
+        return raws
+
+    pages = read(page, "0.html")
+    if pair(permit, *pages)["links"] != [
+        {"url": x.url, "filename": x.filename} for x in rx.history
+    ]:
+        raise ValueError("Changed prescription history")
+
+    def package_payload(raw):
+        # The stamped package repeats its second PDF identifier in both
+        # literal and hexadecimal form. Preserve the permanent ID and body.
+        (token,) = re.findall(rb"\)\(((?:[A-F0-9]{2}-){5}[A-F0-9])\)\]/W\[1 3 2\]", raw)
+        ident = token.hex().upper().encode()
+        if raw.count(ident) != 2 or raw.count(token) != 1:
+            raise ValueError("Unexpected stamp identifiers")
+        data = raw.replace(ident, b"").replace(token, b"")
+        return re.sub(rb"/ModDate\(D:\d{14}\+08'00'\)", b"/ModDate()", data, count=1)
+
+    def render(raw):
+        return run(
+            ["pdftoppm", "-scale-to", "1800", "-"],
+            input=raw,
+            capture_output=True,
+            check=True,
+        ).stdout
+
+    first, second = read(box, "1.pdf")
+    if (
+        package_payload(first) != package_payload(second)
+        or not (pixels := render(first))
+        or pixels != render(second)
+    ):
+        raise ValueError("Changed package content")
+    pdf, _ = read(paper, "h1.pdf")
+    text = run(
+        ["pdftotext", "-layout", "-f", "1", "-l", "1", "-", "-"],
+        input=pdf,
+        capture_output=True,
+        check=True,
+    ).stdout.decode()
+    text = "".join(text.split())
+    names = [
+        "Acetaminophen",
+        "CaffeineAnhydrous",
+        "Ethoxybenzamide",
+        rx.pdf_text.replace(" ", ""),
+        "ChlorpheniramineMaleate",
+    ]
+    amounts = [
+        rx.printed_mg[k]
+        for k in ("2808000100", "2820000450", "2808600900", rx.code, "0400000810")
+    ]
+    if (
+        permit not in text
+        or "KMC1.2" not in text
+        or parse_line(text.split("EachCapsuleContains：")[1].split("其他成分")[0])
+        != list(zip(names, amounts, strict=True))
+    ):
+        raise ValueError("Changed historical composition")
+    names[3] = rx.insert_text.replace(" ", "")
+    for raw in [old, *pages, *read(previous, "h0.html")]:
+        html = raw.decode("utf-8-sig")
+        active = (
+            sections(permit, raw)[0]
+            .split("EachCapsuleContains:")[1]
+            .split("其他成分")[0]
+        )
+        if (
+            parse_line(active) != list(zip(names, amounts, strict=True))
+            or html.count("<td>EACH CAPSULE CONTAINS:</td>") != 1
+        ):
+            raise ValueError("Changed electronic composition")
+        rows = [
+            re.findall(r'<td data-label="[^"]+">([^<]*)</td>', r)
+            for r in re.findall(r"<tr>(.*?)</tr>", html, re.S)
+            if 'data-label="成分代碼"' in r
+        ]
+        if rows != [
+            [
+                "主成分",
+                code,
+                term,
+                f"{Decimal(rx.printed_mg[code]):.6f}",
+                rx.printed_mg[code],
+                "MG",
+            ]
+            for code, term in rx.names.items()
+        ]:
+            raise ValueError("Changed prescription rows")
+    print(permit, "verified five registered ingredients, printed discrepancy retained")
 
 
 def verify_imprints(folder, book):
@@ -2115,6 +2247,7 @@ def main():
     verify_registered_salt(args.folder, book)
     verify_imprints(args.folder, book)
     verify_comparisons(args.folder, book)
+    verify_prescription(args.folder, book)
     verify_spelling(args.folder, book)
     if book.am404:
         verify_studies(args.folder, book.am404, "am404", (0, 1, 1, 1))
