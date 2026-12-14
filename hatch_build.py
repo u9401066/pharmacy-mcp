@@ -15,15 +15,18 @@ class ProfileBuildHook(BuildHookInterface):
         if self.target_name == "sdist":
             import lzma
 
+            filters = [
+                {"id": lzma.FILTER_LZMA2, "preset": 6 | lzma.PRESET_EXTREME, "pb": 0}
+            ]
             codec = runpy.run_path(str(Path(self.root) / "scripts/tw_gap_history.py"))
             audits = "docs/architecture/audits"
             output = Path(self._tmp.name) / codec["COMPRESSED"]
             raw = codec["history_bytes"](Path(self.root) / audits)
-            output.write_bytes(lzma.compress(raw, preset=4))
+            output.write_bytes(lzma.compress(raw, filters=filters))
             build_data["force_include"][str(output)] = audits + "/" + output.name
             ledgers = Path(self._tmp.name) / codec["LEDGER_ARCHIVE"]
             raw = codec["ledger_bytes"](Path(self.root) / audits)
-            ledgers.write_bytes(lzma.compress(raw, preset=6))
+            ledgers.write_bytes(lzma.compress(raw, filters=filters))
             build_data["force_include"][str(ledgers)] = audits + "/" + ledgers.name
         root = Path(self.root) / "src/pharmacy_mcp"
         codec = runpy.run_path(
