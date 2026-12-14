@@ -26,6 +26,7 @@ stopping and cost. See the [maintenance roadmap](ROADMAP.md).
 Linux workers can share a fixed number of query slots on one host. See [deployment and limits](docs/fhir.md#同主機多程序共用名額).
 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
+See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
 [Nine public calibration examples](evals/README.md) illustrate failure modes such as missing ingredients, batch recalls and mismatched endpoints. They are excluded from the planned evaluation.
 

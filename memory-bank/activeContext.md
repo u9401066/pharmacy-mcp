@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+第二期交接見 evals/phase2/readiness.md。先用 prepare-review 分批取得來源定位，aggregate 需要審閱檔。無審閱或無授權時不得執行對照。下一期從 809 張未解藥證及指定研究終點著手。
+
 交互作用查詢需讀取 open_questions。以 apixaban 併未分段 heparin 為例，研究連結只支持檢驗干擾，出血終點仍缺證。
 
 先讀 AGENTS.md、ROADMAP.md 與 docs/agent-evaluation.md。工程基線 92f9afc。九類 100 題為目標，尚無可比的 Agent 效益結果。公開校準與正式題庫分開，不能以系統回應自訂標準答案。交接需列出 A 的案例與反例、B 的固定分母差異、評測就緒程度、未解項和下一步。日常驗收限本機 staged pre-commit，不跑基準。

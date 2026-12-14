@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 from collections import Counter, defaultdict
+from datetime import date
 from hashlib import sha256
 from pathlib import Path
 from statistics import mean, median
@@ -60,11 +61,37 @@ class Entry(Record):
     usd: float | None = Field(default=None, ge=0)
 
 
-def load_keys(folder, approval):
+class Review(Record):
+    task: Name
+    reviewer: Name
+    reviewed_on: date
+    decision: Literal["approved", "disputed", "unavailable"]
+    evidence_note_sha256: Digest
+    checked_sources: list[Digest]
+    facts_verified: list[bool]
+    rejection_verified: bool
+    stop_verified: bool
+
+
+class ReviewLog(Record):
+    manifest_sha256: Digest
+    items: list[Review]
+
+
+def fingerprint(value):
+    return sha256(
+        json.dumps(
+            value, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+        ).encode()
+    ).hexdigest()
+
+
+def load_material(folder, expected):
     raw = (folder / "manifest.json").read_bytes()
-    if sha256(raw).hexdigest() != approval.manifest_sha256:
+    if sha256(raw).hexdigest() != expected:
         raise ValueError("Wrong manifest")
-    hashes = json.loads(raw)["sha256"]
+    manifest = json.loads(raw)
+    hashes = manifest["sha256"]
 
     def read(name):
         data = (folder / name).read_bytes()
@@ -73,12 +100,67 @@ def load_keys(folder, approval):
         return json.loads(data)
 
     keys = {}
+    packets = {}
     for prefix in ("tw", "evidence"):
-        items = read(f"{prefix}-review.json")["items"]
-        for task in read(f"{prefix}-questions.json")["tasks"]:
+        review = read(f"{prefix}-review.json")
+        batch = read(f"{prefix}-questions.json")
+        for task in batch["tasks"]:
             identifier = task["id"]
-            keys[identifier] = dict(items[identifier], category=task["category"])
-    return keys
+            if identifier in keys or review["version"] != batch["version"]:
+                raise ValueError("Task identity mismatch")
+            item = review["items"][identifier]
+            refs = []
+            for loc in item["locators"]:
+                source = str(loc["dataset"]) if isinstance(loc, dict) else loc
+                entry = {"locator": loc, "source": review["sources"][source]}
+                refs.append({"sha256": fingerprint(entry), **entry})
+            keys[identifier] = dict(
+                item,
+                category=task["category"],
+                source_hashes=[r["sha256"] for r in refs],
+            )
+            # Never include the expected answers, forbidden claims or stop flags.
+            packets[identifier] = {
+                **task,
+                "version": batch["version"],
+                "instruction": batch["instruction"],
+                "sources": refs,
+            }
+    return keys, {
+        "manifest_sha256": expected,
+        "cutoff": manifest["cutoff"],
+        "tasks": packets,
+    }
+
+
+def load_keys(folder, approval):
+    return load_material(folder, approval.manifest_sha256)[0]
+
+
+def validate_reviews(raw, approval, keys):
+    if sha256(raw).hexdigest() != approval.review_sha256:
+        raise ValueError("Review file drift")
+    log = ReviewLog.model_validate_json(raw)
+    if log.manifest_sha256 != approval.manifest_sha256:
+        raise ValueError("Review manifest drift")
+    reviewed = set()
+    for review in log.items:
+        if review.task not in keys or review.task in reviewed:
+            raise ValueError("Duplicate or unknown review")
+        reviewed.add(review.task)
+        if review.task not in approval.tasks:
+            continue
+        key = keys[review.task]
+        if (
+            review.decision != "approved"
+            or not review.stop_verified
+            or not review.rejection_verified
+            or review.facts_verified != [True] * len(key["required"])
+            or sorted(review.checked_sources) != sorted(key["source_hashes"])
+        ):
+            raise ValueError("Unresolved or incomplete review")
+    if not set(approval.tasks) <= reviewed:
+        raise ValueError("Missing independent review")
 
 
 def ratio(n, d):
@@ -260,11 +342,29 @@ def score(approval, entries, keys):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("approval", type=Path)
-    parser.add_argument("grades", type=Path)
+    commands = parser.add_subparsers(dest="command", required=True)
+    packet = commands.add_parser("prepare-review")
+    packet.add_argument("--tasks", nargs="+")
+    aggregate = commands.add_parser("aggregate")
+    aggregate.add_argument("approval", type=Path)
+    aggregate.add_argument("reviews", type=Path)
+    aggregate.add_argument("grades", type=Path)
     args = parser.parse_args()
+    if args.command == "prepare-review":
+        digest = sha256((PHASE / "manifest.json").read_bytes()).hexdigest()
+        _, data = load_material(PHASE, digest)
+        if args.tasks:
+            if (
+                len(set(args.tasks)) != len(args.tasks)
+                or not set(args.tasks) <= data["tasks"].keys()
+            ):
+                parser.error("Unknown or repeated task")
+            data["tasks"] = {i: data["tasks"][i] for i in args.tasks}
+        print(json.dumps(data, ensure_ascii=False, indent=2))
+        return
     approval = Approval.model_validate_json(args.approval.read_bytes())
     keys = load_keys(PHASE, approval)
+    validate_reviews(args.reviews.read_bytes(), approval, keys)
     with args.grades.open(encoding="utf-8") as lines:
         entries = (Entry.model_validate_json(line) for line in lines if line.strip())
         print(

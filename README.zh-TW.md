@@ -18,6 +18,7 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序共用名額)。跨主機總量與個別 Agent 配額需由院區閘道控制。
 
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
+[第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
 [九題公開校準案例](evals/README.md)涵蓋複方漏項、批號回收與研究終點等問題，供開發者核對評分規則。
 

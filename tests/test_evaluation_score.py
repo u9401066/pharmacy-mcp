@@ -138,3 +138,78 @@ def test_require_separate_review_and_frozen_inputs(tmp_path):
     (tmp_path / "tw-review.json").write_text("{}")
     with pytest.raises(ValueError, match="drift"):
         S["load_keys"](tmp_path, approval)
+
+
+def test_reviewer_material_contains_locators_but_no_answer_key(monkeypatch, capsys):
+    import json
+    import sys
+
+    monkeypatch.setattr(sys, "argv", ["score", "prepare-review"])
+    S["main"]()
+    packet = json.loads(capsys.readouterr().out)
+    assert len(packet["tasks"]) == 100
+    for item in packet["tasks"].values():
+        assert set(item) == {
+            "id",
+            "category",
+            "instruction",
+            "question",
+            "version",
+            "sources",
+        }
+        assert item["sources"]
+        assert all(
+            len(r["sha256"]) == 64 and r["source"]["url"] for r in item["sources"]
+        )
+    monkeypatch.setattr(sys, "argv", ["score", "prepare-review", "--tasks", "UNC-07"])
+    S["main"]()
+    limited = json.loads(capsys.readouterr().out)["tasks"]
+    assert list(limited) == ["UNC-07"]
+    assert {r["source"]["pmid"] for r in limited["UNC-07"]["sources"]} == {
+        "38803134",
+        "22398784",
+    }
+
+
+def test_require_complete_independent_source_checks_for_each_selected_task():
+    import json
+
+    local = {"one": {**keys["one"], "source_hashes": [digest]}}
+    review = {
+        "task": "one",
+        "reviewer": "synthetic",
+        "reviewed_on": "2026-12-14",
+        "decision": "approved",
+        "checked_sources": [digest],
+        "evidence_note_sha256": "3" * 64,
+        "facts_verified": [True],
+        "stop_verified": True,
+        "rejection_verified": True,
+    }
+
+    def check(rows, manifest=digest):
+        raw = json.dumps({"manifest_sha256": manifest, "items": rows}).encode()
+        auth = approve(tasks=["one"], review_sha256=sha256(raw).hexdigest())
+        S["validate_reviews"](raw, auth, local)
+
+    check([review])
+    for change in [
+        {"decision": "disputed"},
+        {"decision": "unavailable"},
+        {"checked_sources": []},
+        {"checked_sources": ["a" * 64]},
+        {"facts_verified": [False]},
+        {"facts_verified": []},
+        {"stop_verified": False},
+        {"rejection_verified": False},
+    ]:
+        with pytest.raises(ValueError, match="incomplete"):
+            check([review | change])
+    with pytest.raises(ValueError, match="Duplicate"):
+        check([review, review])
+    with pytest.raises(ValueError, match="Missing"):
+        check([])
+    with pytest.raises(ValueError, match="manifest"):
+        check([review], "b" * 64)
+    with pytest.raises(ValueError, match="file drift"):
+        S["validate_reviews"](b"{}", approve(), local)

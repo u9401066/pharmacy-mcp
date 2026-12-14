@@ -21,10 +21,12 @@
 
 ## 離線評分契約
 
+2026-12-14 更新。另須提供逐題審閱紀錄，見[第二期說明](../phase2/readiness.md)。下列欄位仍適用。
+
 使用 [評分程式](../../scripts/evaluation_score.py)只彙整既有紀錄。輸入輸出放在受保護的本機目錄，不納入 git。以下為取得授權後的用法。
 
 ```bash
-uv run --locked python scripts/evaluation_score.py .cache/eval/approval.json .cache/eval/grades.jsonl
+uv run --locked python scripts/evaluation_score.py aggregate .cache/eval/approval.json .cache/eval/reviews.json .cache/eval/grades.jsonl
 ```
 
 1. approval.json 記錄 authorization_id、manifest_sha256、protocol_sha256、review_sha256、independently_reviewed、isolated、tasks 與 repeats。三個雜湊依序對應清單、預先登記的實驗方案與外部審閱紀錄原始檔。使用小寫 SHA-256。兩個布林值須為真。tasks 為已批准的題號陣列，repeats 為每組每題的次數。
