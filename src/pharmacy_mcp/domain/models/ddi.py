@@ -44,8 +44,12 @@ class DDIGraph:
         table: Record,
         snapshot: str,
         groups: list[StudyGroup] | None = None,
+        regulatory: dict[tuple[str, ...], Record] | None = None,
+        regulatory_sha256: str | None = None,
     ):
         self.snapshot = snapshot
+        self.regulatory = regulatory or {}
+        self.regulatory_sha256 = regulatory_sha256
         self.reports = reports
         self.table = table
         self.claims: dict[tuple[str, str], list[Record]] = defaultdict(list)
@@ -192,7 +196,12 @@ class DDIGraph:
             raise ValueError("Invalid PMID")
         token = hashlib.sha256(
             json.dumps(
-                [self.snapshot, q, filters.model_dump(exclude={"cursor"})]
+                [
+                    self.snapshot,
+                    self.regulatory_sha256,
+                    q,
+                    filters.model_dump(exclude={"cursor"}),
+                ]
             ).encode()
         ).hexdigest()
         start = 0
@@ -300,11 +309,22 @@ class DDIGraph:
                     "observed": history[-1]["observed"],
                     **follow_up,
                 }
+        reviews = []
+        if filters.system == "drug":
+            for pair, question in open_questions.items():
+                if review := self.regulatory.get(pair):
+                    reviews.append(review)
+                    question["regulatory_update"] = {
+                        k: review[k]
+                        for k in ("nda", "status", "remaining", "next_step")
+                    }
         more = start + limit < len(items)
         return deepcopy(
             {
                 "schema": "ddi-evidence/3",
                 "snapshot": self.snapshot,
+                "regulatory_sha256": self.regulatory_sha256,
+                "regulatory_reviews": reviews,
                 "review": self.reports["review"],
                 "retrieved_on": self.reports["retrieved_on"],
                 "resolution": "comparison_only"

@@ -1,5 +1,19 @@
 # 交互作用機制圖譜與文獻回查
 
+## FDA 審查報告與未解終點
+
+2026-12-14 在 112 組固定配對中，105 組有 PMID，7 組沒有。8 組指定終點仍未全解，其中 3 組新增審查報告表格，另 6 組差異保留。[14 組重查式與候選 PMID](audits/ddi-20261214-regulatory-search.json)只供查找。其餘未解原因沿用前次判讀，搜尋命中不構成新的判讀。FDA 摘錄按人工核對的表格建檔，尚未獨立複核，未收錄個人資料或原檔。
+
+| 查詢與試驗 | 可核對的資料 | 停止條件 |
+|---|---|---|
+| conivaptan + digoxin，011、048 | 表 20 單次試驗用比值，表 21 穩態用對照百分比。048 的 AUC0–24 為 143%（90% CI 135–151%），與仿單增加 43% 相符 | Cmin 和未指明時點的血清濃度分列。未確認同一原試驗，不外推靜脈 conivaptan |
+| ranolazine + digoxin，CVT 3021 | 第 14 日對第 8 日，D、E 組內分別比較，未列區間時為 null | 血漿 AUC 與峰值均無法確認仿單血清濃度的來源。不能從組內比值推斷應錯開給藥 |
+| dronedarone + simvastatin，INT 4880 | 表 144 分開母藥及酸型的暴露 | 不能推定肌病發生率 |
+
+以 `{"query":"digoxin","sources":["ddi-evidence"],"context":{"partner":"conivaptan"}}` 查詢。先讀 `open_questions[].regulatory_update` 的剩餘問題，再查 `regulatory_reviews[].trials[].contrasts` 和原表。歷史查核保留在 reason 和 trace。百分比以對照值為 100。各比較的 n 為組別人數，實際參數人數依表註。approval_date 是 NDA 核准日，非試驗日期或台灣生效日。保存結果時一起記錄 snapshot 和 regulatory_sha256。
+
+執行 `uv run python scripts/ddi_regulatory_replay.py` 離線重播雙向查詢。另可指定私有目錄，從 openFDA `https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:Multaq&limit=5` 依序代入 Multaq、Ranexa、Vaprisol，保存為各品牌名加 `-nda`。按套件 ddi_regulatory.json 的 index_url 與 url 保留 HTML 及 PDF 原檔名。將目錄傳入腳本或設定 PHARMACY_VERIFY_REVIEW_DIR 供 DDI 暫存測例核對核准記錄、目錄及 PDF 雜湊。檔案核對無法替代人工逐表判讀。
+
 藥品查詢層對每個配對回答三件事。哪個成分或代謝物影響哪個路徑、哪個終點在什麼條件下改變，以及資料能支持到哪裡。文獻探索交給 PubMed Search MCP。圖譜保存能檢驗特定主張的來源關係，使用者不必為每次查詢重新搜尋文獻。
 
 ## 何時追到原研究

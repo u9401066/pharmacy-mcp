@@ -167,6 +167,11 @@ class TaiwanProfileProvider:
         for lookup in data["ddi"]:
             result = lookup["result"]
             labels(result["labels"])
+            for review in result["regulatory_reviews"]:
+                cite("FDA · " + review["nda"], review["url"], review["document_sha256"])
+                warnings.append(
+                    "依 regulatory_update 核對人體試驗及剩餘缺口，限於 FDA 報告所列條件與終點。"
+                )
             for study in result["research"].values():
                 cite(
                     study["title"],

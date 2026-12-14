@@ -398,3 +398,43 @@ def test_phase4_evidence_adds_context_not_endpoint_closure():
     other = lookup("simvastatin", partner="voriconazole")
     assert "26502771" not in other["research"]
     assert other["open_questions"][0]["scope"] == "endpoint"
+
+
+@pytest.mark.asyncio
+async def test_review_does_not_replace_the_label_or_pmids():
+    import os
+
+    from pharmacy_mcp.domain.models.ddi_regulatory import RegulatoryEvidence
+
+    replay = runpy.run_path(str(SCRIPT.with_name("ddi_regulatory_replay.py")))["replay"]
+    directory = os.environ.get("PHARMACY_VERIFY_REVIEW_DIR")
+    await replay(Path(directory) if directory else None)
+    page = lookup("digoxin", partner="conivaptan", limit=1)
+    second = lookup(
+        "digoxin", partner="conivaptan", limit=1, cursor=page["next_cursor"]
+    )
+    assert second["regulatory_reviews"] == page["regulatory_reviews"]
+    first, steady = page["regulatory_reviews"][0]["trials"]
+    assert first["contrasts"][0]["scale"] == "ratio"
+    peak, auc, trough = steady["contrasts"][0]["measurements"]
+    assert auc["concordant_auc_claim"] == "649f9be5e18c0e16" and auc["estimate"] == 143
+    assert not peak["concordant_auc_claim"] and not trough["concordant_auc_claim"]
+    assert not page["research"] and page["claims"][0]["research_status"] == "not_linked"
+    assert not lookup("ranolazine", partner="simvastatin")["regulatory_reviews"]
+    assert not lookup("simvastatin", partner="voriconazole")["regulatory_reviews"]
+    assert not load_graph("20261214-revisit").regulatory
+    graph = load_graph()
+    obj = RegulatoryEvidence.model_validate_json(
+        (DATA / "ddi_regulatory.json").read_bytes()
+    )
+    with pytest.raises(ValueError, match="snapshot"):
+        obj.bind("0" * 64, graph.reports["claims"])
+    obj.reviews[0].trials[1].contrasts[0].measurements[
+        1
+    ].concordant_auc_claim = "03fd4cb3ad6e5b69"
+    with pytest.raises(ValueError, match="AUC"):
+        obj.bind(graph.snapshot, graph.reports["claims"])
+    raw = json.loads((DATA / "ddi_regulatory.json").read_bytes())
+    raw["reviews"][1]["trials"][0]["contrasts"][0]["measurements"][0]["ci90"] = [2, 1]
+    with pytest.raises(ValueError, match="interval"):
+        RegulatoryEvidence.model_validate(raw)

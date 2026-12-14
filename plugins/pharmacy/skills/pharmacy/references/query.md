@@ -56,6 +56,7 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 
 ```jsonl
 {"query":"clopidogrel","sources":["ddi-evidence"],"context":{"partner":"repaglinide"}}
+{"query":"digoxin","sources":["ddi-evidence"],"context":{"partner":"conivaptan"}}
 {"query":"CYP2C8","sources":["ddi-evidence"],"context":{"system":"pathway","role":"inhibitor"}}
 {"query":"discordant_results","sources":["ddi-evidence"],"context":{"system":"signal"}}
 {"query":"midazolam","sources":["ddi-evidence"],"context":{"system":"compare","axis":"role","partner":"triazolam"}}
@@ -77,3 +78,5 @@ Search with public substances and endpoint terms when authorized.
 Read roles with their entity and footnotes. Paths describe hypotheses only.
 Never convert mechanism_only to an observed effect or unknown to safety.
 Use next_cursor until null with the same query and context.
+
+For drug pairs, read open_questions[].regulatory_update alongside the historical trace. Cite regulatory_reviews separately from PMID research. Preserve analyte, comparison, scale, uncertainty and both snapshot hashes. Never infer clinical event rates from exposure.

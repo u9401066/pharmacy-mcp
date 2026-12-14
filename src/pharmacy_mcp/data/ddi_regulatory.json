@@ -1,0 +1,233 @@
+{
+  "schema_version": "ddi-regulatory/1",
+  "snapshot": "8c02953ae97b89237b7866ece6df8c168188c5dbc5a9b125dc1924bb7ca50c37",
+  "reviews": [
+    {
+      "jurisdiction": "US",
+      "nda": "NDA021697",
+      "approval_date": "2005-12-29",
+      "effective_on": null,
+      "observed_at": "2026-12-14T03:07:05+00:00",
+      "brand": "Vaprisol",
+      "index_url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2005/021697s000_VaprisolTOC.html",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2005/021697s000_Vaprisol_BIOPHARMR.pdf",
+      "document_sha256": "7e4aa4959c24787658bd08a5b335a8e8947d73a478494856ad4b3e33c079e1df",
+      "coadministered": "conivaptan",
+      "affected": "digoxin",
+      "status": "partial_human_pk",
+      "remaining": "048 的 AUC0–24 與仿單 AUC 增幅 43% 相符。Cmin 133% 的數字雖相近，仿單未指明血清濃度的採樣點。兩試驗設計不同，不能外推至靜脈 conivaptan。",
+      "next_step": "追查 048 完整試驗報告的檢體、digoxin 途徑與仿單 7.2 的濃度定義。",
+      "trials": [
+        {
+          "trial_id": "011",
+          "locator": "§2.4.4 pp.31–32, Table 20 (PDF 43–44)",
+          "design": "健康男性，空腹、雙盲、安慰劑對照、兩期交叉，單次口服 conivaptan 20 mg，digoxin 0.5 mg 靜脈輸注一小時。",
+          "limitations": "申辦者未見顯著影響。個體內變異高，檢定力有限，不排除交互作用。",
+          "contrasts": [
+            {
+              "comparison": "併用相對於安慰劑組，幾何平均比",
+              "n": 7,
+              "scale": "ratio",
+              "measurements": [
+                {
+                  "analyte": "digoxin",
+                  "endpoint": "Cmax",
+                  "estimate": 1.18,
+                  "ci90": [
+                    0.96,
+                    1.45
+                  ]
+                },
+                {
+                  "analyte": "digoxin",
+                  "endpoint": "AUC0-48h",
+                  "estimate": 1.07,
+                  "ci90": [
+                    0.96,
+                    1.2
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "trial_id": "048",
+          "locator": "§2.4.4 p.32, Table 21 (PDF 44)",
+          "design": "健康男性，空腹 digoxin 0.25 mg QD 第 1–20 日，conivaptan 錠 40 mg BID 第 11–20 日。",
+          "limitations": "該段未載 digoxin 給藥途徑。不可把單次試驗的途徑套入穩態試驗。",
+          "contrasts": [
+            {
+              "comparison": "第 20 日併用相對第 10 日單用，最小平方法平均值比，以單用為 100%",
+              "n": 12,
+              "scale": "percent_of_reference",
+              "measurements": [
+                {
+                  "analyte": "digoxin",
+                  "endpoint": "Cmax",
+                  "estimate": 179,
+                  "ci90": [
+                    167,
+                    192
+                  ]
+                },
+                {
+                  "analyte": "digoxin",
+                  "endpoint": "AUC0-24h",
+                  "estimate": 143,
+                  "ci90": [
+                    135,
+                    151
+                  ],
+                  "concordant_auc_claim": "649f9be5e18c0e16"
+                },
+                {
+                  "analyte": "digoxin",
+                  "endpoint": "Cmin",
+                  "estimate": 133,
+                  "ci90": [
+                    125,
+                    142
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "jurisdiction": "US",
+      "nda": "NDA022425",
+      "approval_date": "2009-07-01",
+      "effective_on": null,
+      "observed_at": "2026-12-14T03:07:07+00:00",
+      "brand": "Multaq",
+      "index_url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2009/022425s000TOC.html",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2009/022425s000_ClinPharm_P2.pdf",
+      "document_sha256": "d6c9cf8ab8012919c25a6079c5377f2657db45270b1f7dab498f737059a67702",
+      "coadministered": "dronedarone",
+      "affected": "simvastatin",
+      "status": "partial_human_pk",
+      "remaining": "已取得人體暴露資料。暴露比不能量化肌病或橫紋肌溶解風險。",
+      "next_step": "查明併用個別 statin 的肌病與橫紋肌溶解病例數、分母及比較組。",
+      "trials": [
+        {
+          "trial_id": "INT 4880",
+          "locator": "§4.2.22 pp.194–200, Table 144 p.199 (PDF 37)",
+          "design": "健康男性，隨機開放三期交叉，洗脫 7–13 日，餐後口服 dronedarone 400 mg BID 與 simvastatin 40 mg QD 共 14 日。",
+          "limitations": "各參數可評估人數見表註 c、d。部分個體暴露下降，平均值不能代表個人。",
+          "contrasts": [
+            {
+              "comparison": "第 14 日併用相對 simvastatin 單用",
+              "n": 24,
+              "scale": "ratio",
+              "measurements": [
+                {
+                  "analyte": "simvastatin",
+                  "endpoint": "Cmax",
+                  "estimate": 3.75,
+                  "ci90": [
+                    3.16,
+                    4.44
+                  ]
+                },
+                {
+                  "analyte": "simvastatin",
+                  "endpoint": "AUC0-24h",
+                  "estimate": 3.9,
+                  "ci90": [
+                    3.18,
+                    4.76
+                  ]
+                },
+                {
+                  "analyte": "simvastatin acid",
+                  "endpoint": "Cmax",
+                  "estimate": 2.14,
+                  "ci90": [
+                    1.76,
+                    2.6
+                  ]
+                },
+                {
+                  "analyte": "simvastatin acid",
+                  "endpoint": "AUC0-24h",
+                  "estimate": 1.96,
+                  "ci90": [
+                    1.63,
+                    2.35
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "jurisdiction": "US",
+      "nda": "NDA021526",
+      "approval_date": "2006-01-27",
+      "effective_on": null,
+      "observed_at": "2026-12-14T03:07:10+00:00",
+      "brand": "Ranexa",
+      "index_url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2006/021526_s000_Ranexa.html",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2006/021526_s000_Ranexa_BioPharmr.pdf",
+      "document_sha256": "9f30c605b6294ac24619a510626e2e3ad1a3b0e65b98c3574f0f65afc3b68580",
+      "coadministered": "ranolazine",
+      "affected": "digoxin",
+      "status": "partial_human_pk",
+      "remaining": "已定位穩態血漿藥動學比較，未確認血清濃度增加 50% 的採樣時點及原試驗。",
+      "next_step": "追查仿單 7.2 引用的劑量、檢體及採樣時點，區分組內與組間比較。",
+      "trials": [
+        {
+          "trial_id": "CVT 3021",
+          "locator": "pp.197–203, Table 1 p.202 + Interaction Analysis p.203 (PDF 249–254)",
+          "design": "心衰竭患者，隨機雙盲平行組。digoxin 0.125 mg QD，ranolazine SR 750 mg BID，第 14 日僅早劑。digoxin PK 共 50 人。",
+          "limitations": "C 組 18 人中有兩人測得 ranolazine。此處僅取 D、E 各組前後比，表未列 90% CI，不能視為兩組間的差異或給藥時間建議。",
+          "contrasts": [
+            {
+              "comparison": "D 組同時給藥，第 14 日相對第 8 日單用",
+              "n": 16,
+              "scale": "percent_of_reference",
+              "measurements": [
+                {
+                  "analyte": "digoxin",
+                  "endpoint": "AUC0-24h",
+                  "estimate": 152.32,
+                  "ci90": null
+                },
+                {
+                  "analyte": "digoxin",
+                  "endpoint": "Cmax",
+                  "estimate": 160.31,
+                  "ci90": null
+                }
+              ]
+            },
+            {
+              "comparison": "E 組早劑在 digoxin 後 2 小時，第 14 日相對第 8 日單用",
+              "n": 16,
+              "scale": "percent_of_reference",
+              "measurements": [
+                {
+                  "analyte": "digoxin",
+                  "endpoint": "AUC0-24h",
+                  "estimate": 145.02,
+                  "ci90": null
+                },
+                {
+                  "analyte": "digoxin",
+                  "endpoint": "Cmax",
+                  "estimate": 141.81,
+                  "ci90": null
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

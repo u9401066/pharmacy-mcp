@@ -7,6 +7,7 @@ from importlib.resources import files
 
 from pharmacy_mcp.domain.models.ddi import DDIFilters, DDIGraph, StudyGroup
 from pharmacy_mcp.domain.models.ddi_batch import EvidenceBatch, apply_batch
+from pharmacy_mcp.domain.models.ddi_regulatory import RegulatoryEvidence
 from pharmacy_mcp.domain.models.provider import ProviderQuery, ProviderResult
 from pharmacy_mcp.domain.models.response import (
     ErrorDetail,
@@ -38,11 +39,21 @@ def load_graph(through: str | None = None) -> DDIGraph:
             raise ValueError("Unknown batch")
     comparisons = data.joinpath("ddi_comparisons.json").read_bytes()
     digest.update(comparisons)
+    reviews = None
+    version = None
+    if through is None:
+        raw = data.joinpath("ddi_regulatory.json").read_bytes()
+        reviews = RegulatoryEvidence.model_validate_json(raw).bind(
+            digest.hexdigest(), merged["claims"]
+        )
+        version = hashlib.sha256(raw).hexdigest()
     return DDIGraph(
         merged,
         json.loads(table),
         digest.hexdigest(),
         [StudyGroup.model_validate(g) for g in json.loads(comparisons)],
+        reviews,
+        version,
     )
 
 
@@ -69,6 +80,15 @@ class DDIEvidenceProvider:
                 ],
             )
         sources = []
+        for review in data["regulatory_reviews"]:
+            sources.append(
+                SourceReference(
+                    provider=self.descriptor.id,
+                    title="FDA · " + review["nda"],
+                    uri=review["url"],
+                    version=review["document_sha256"],
+                )
+            )
         for label in data["labels"].values():
             sources.append(
                 SourceReference(
@@ -99,6 +119,10 @@ class DDIEvidenceProvider:
         warnings = [
             "未經專業覆核。美國仿單有版本及地區限制。查核範圍以各筆摘要或全文定位為準，無資料不能推論安全。"
         ]
+        if data["regulatory_reviews"]:
+            warnings.append(
+                "原查核紀錄另有 regulatory_update。FDA 審查報告只支持各表所列的人體藥動學終點，勿合併不同試驗、濃度與暴露量。"
+            )
         if any(q["scope"] == "endpoint" for q in data["open_questions"]):
             warnings.append(
                 "配對仍缺指定終點。依 open_questions 核對原因與下一步，不得用其他終點補值。"
