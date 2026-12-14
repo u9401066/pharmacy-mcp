@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/67"
+    assert data["schema"] == "tw-profile/68"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -5616,4 +5616,330 @@ def test_two_capsule_shells_keep_six_shared_actives_and_do_not_pool_rows():
     assert not book.resolve(dict(data, facts_truncated=True))["interaction_queries"]
     batch.capsule_variants[data["permit"]].mg_by_code["2808800110"] = "6"
     with pytest.raises(ValueError, match="capsule evidence"):
+        old.extend(batch, version)
+
+
+def test_bilingual_granules_bind_rows_without_assuming_extract_potency():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214aj")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214ak.json")
+    )
+    book = old.extend(batch, version)
+    data = {
+        "permit": "衛署藥製字第038624號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 49949,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": '"明通"治傷風顆粒',
+                    "劑型": "內服顆粒劑",
+                    "有效日期": "2029/05/25",
+                    "申請商名稱": "明通化學製藥股份有限公司第二廠",
+                    "申請商統一編號": "51390804",
+                    "異動日期": "2024/12/25",
+                    "發證日期": "1995/03/02",
+                    "舊證字號": "12013812",
+                    "英文品名": 'CHISIONHON GRANULES "M.T"',
+                    "製程": "",
+                    "製造商名稱": "明通化學製藥股份有限公司第二廠",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 25400,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": '"明通"治傷風顆粒',
+                    "劑型": "內服顆粒劑",
+                    "申請商名稱": "明通化學製藥股份有限公司第二廠",
+                    "申請商統一編號": "51390804",
+                    "異動日期": "2024/12/25",
+                    "發證日期": "1995/03/02",
+                    "英文品名": 'CHISIONHON GRANULES "M.T"',
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "明通化學製藥股份有限公司第二廠",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 29793,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/477a2df9-7af9-4512-a5d3-8aad3b601eba?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/d920e9d2-7121-4ddd-99c8-d034f33dfc1b_0?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/d920e9d2-7121-4ddd-99c8-d034f33dfc1b_1?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/d920e9d2-7121-4ddd-99c8-d034f33dfc1b_2?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/d920e9d2-7121-4ddd-99c8-d034f33dfc1b_3?c=2",
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第038624號"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 51204,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "25.000000",
+                    "含量單位": "MG",
+                    "含量描述": "25",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 51205,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "12.000000",
+                    "含量單位": "MG",
+                    "含量描述": "12",
+                    "成分代碼": "9200004405",
+                    "成分名稱": "GLYCYRRHIZAE EXTRACT",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 51206,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "1.250000",
+                    "含量單位": "MG",
+                    "含量描述": "1.25",
+                    "成分代碼": "9200015013",
+                    "成分名稱": "ZINGIBERIS RHIZOMA EXTRACT",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 51207,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "22.250000",
+                    "含量單位": "MG",
+                    "含量描述": "22.25",
+                    "成分代碼": "9200036101",
+                    "成分名稱": "ZIZYPHI FRUCTUS EXTRACT",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 51208,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "1.000000",
+                    "含量單位": "MG",
+                    "含量描述": "1",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 51209,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "120.000000",
+                    "含量單位": "MG",
+                    "含量描述": "120",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 51210,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "5.000000",
+                    "含量單位": "MG",
+                    "含量描述": "5",
+                    "成分代碼": "4800002410",
+                    "成分名稱": "NOSCAPINE HCL",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 51211,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "10.000000",
+                    "含量單位": "MG",
+                    "含量描述": "10",
+                    "成分代碼": "9200004004",
+                    "成分名稱": "GINSENG POWDER",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 51212,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "19.000000",
+                    "含量單位": "MG",
+                    "含量描述": "19",
+                    "成分代碼": "9200032102",
+                    "成分名稱": "PUERARIAE RADIX EXTRACT",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 51213,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "12.500000",
+                    "含量單位": "MG",
+                    "含量描述": "eq to EPHEDRAE HERBA EXTRACT 12.5mg",
+                    "成分代碼": "1212003611",
+                    "成分名稱": "EPHEDRA HERBA EXTRACT",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 51214,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "1.500000",
+                    "含量單位": "MG",
+                    "含量描述": "eq to CINNAMONI RAMULUS EXTRACT 1.5mg",
+                    "成分代碼": "5610000106",
+                    "成分名稱": "CINNAMOMI RAMULUS EXTARCT",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 51215,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "6.500000",
+                    "含量單位": "MG",
+                    "含量描述": "6.5",
+                    "成分代碼": "9200028111",
+                    "成分名稱": "PAEONIAE RADIX EXTRACT",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [
+            {
+                "assertion": "affirmed",
+                "comparator": None,
+                "concept": "common_cold_symptom_relief",
+                "direction": None,
+                "document_sha256": "001227c815d5e3bcabd54772531da170826f3d371e85377edefae73f290b0f64",
+                "effective_on": None,
+                "exposure": None,
+                "extractor": "tw-section2-v2",
+                "kind": "indication",
+                "observed_at": "2026-12-14T02:57:56.762908Z",
+                "origin": "label",
+                "paragraph": 1,
+                "permit": "衛署藥製字第038624號",
+                "population": "unspecified",
+                "review": "unreviewed",
+                "row": 29793,
+                "section": "2",
+                "source": 39,
+                "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第038624號",
+            },
+            {
+                "assertion": "affirmed",
+                "concept": "common_cold_symptom_relief",
+                "extractor": "exact-field-v2",
+                "field": "適應症",
+                "kind": "indication",
+                "origin": "permit_field",
+                "permit": "衛署藥製字第038624號",
+                "review": "unreviewed",
+                "row": 25400,
+                "source": 37,
+            },
+        ],
+        "facts_truncated": False,
+    }
+    assert old.resolve(data)["mapping"] == "incomplete"
+    after = book.resolve(data)
+    assert after["mapping"] == "mapped" and len(after["components"]) == 12
+    assert len(after["materials"]) == 8
+    assert {q["query"] for q in after["interaction_queries"]} == {
+        "acetaminophen",
+        "caffeine",
+        "chlorpheniramine",
+        "noscapine",
+    }
+    herb = after["materials"]["cinnamomi ramulus extract"]
+    assert (
+        herb["local_name"] == "桂枝浸膏"
+        and herb["declared_mg"] == "1.5"
+        and herb["basis"] == "per_gram"
+    )
+    assert all(
+        m["ddi_status"] == "not_assessed"
+        and m["target"] is None
+        and m["pure_ingredient_mg"] is None
+        and m["extract_ratio"] is None
+        for m in after["materials"].values()
+    )
+    assert after["mixture_check"]["global_alias_confirmed"] is False
+    assert "5610000106" not in {c for x in book.ingredients.values() for c in x.names}
+    for key, value in [
+        ("含量", "15.000000"),
+        ("成分名稱", "CINNAMOMI RAMULUS EXTRACT"),
+        ("含量描述", ""),
+        ("處方標示", "EACH PACK CONTAINS:"),
+    ]:
+        changed = deepcopy(data)
+        next(
+            e["attributes"]
+            for e in changed["edges"]
+            if e["source"] == 43 and e["attributes"]["成分代碼"] == "5610000106"
+        )[key] = value
+        assert not book.resolve(changed)["interaction_queries"]
+    changed = deepcopy(data)
+    changed["facts"][0]["document_sha256"] = "0" * 64
+    assert book.resolve(changed)["formulation_stop"] == "mixture_version"
+    duplicate = deepcopy(data)
+    duplicate["edges"].append(next(e for e in duplicate["edges"] if e["source"] == 43))
+    for bad in [
+        duplicate,
+        dict(data, edges_truncated=True),
+        dict(data, facts_truncated=True),
+    ]:
+        assert not book.resolve(bad)["interaction_queries"]
+    batch.mixtures[data["permit"]].herbs["1212003611"].ratio = "5:1"
+    with pytest.raises(ValueError, match="Unbound mixture"):
         old.extend(batch, version)

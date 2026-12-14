@@ -78,6 +78,7 @@ from pharmacy_mcp.domain.models.tw_mixture import (
     CAPSULE_NAMES,
     CASPIN,
     CHINTENG,
+    CHISIONHON,
     CHISO,
     DECLARATION_PINS,
     EDITION_SCOPE,
@@ -99,6 +100,7 @@ from pharmacy_mcp.domain.models.tw_mixture import (
     CapsulePanel,
     DeclarationPanel,
     EditionCheck,
+    GranulePanel,
     HistoricalSalt,
     Mixture,
     NestedExtract,
@@ -606,6 +608,7 @@ class MechanismBatch(Strict):
     mixtures: dict[
         str,
         Mixture
+        | GranulePanel
         | NestedExtract
         | BorneolCheck
         | CapsulePanel
@@ -662,6 +665,7 @@ class MechanismBatch(Strict):
         "tw-profile/65",
         "tw-profile/66",
         "tw-profile/67",
+        "tw-profile/68",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -744,6 +748,7 @@ class Profiles(Strict):
         "tw-profile/65",
         "tw-profile/66",
         "tw-profile/67",
+        "tw-profile/68",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -759,6 +764,7 @@ class Profiles(Strict):
     mixtures: dict[
         str,
         Mixture
+        | GranulePanel
         | NestedExtract
         | BorneolCheck
         | CapsulePanel
@@ -898,6 +904,7 @@ class Profiles(Strict):
                 ("tw-profile/64", "tw-profile/65"),
                 ("tw-profile/65", "tw-profile/66"),
                 ("tw-profile/66", "tw-profile/67"),
+                ("tw-profile/67", "tw-profile/68"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -990,6 +997,7 @@ class Profiles(Strict):
             "tw-profile/61": set(TANNATE_PRODUCTS),
             "tw-profile/62": set(DECLARATION_PINS),
             "tw-profile/64": {CASPIN},
+            "tw-profile/68": {CHISIONHON},
         }
         if batch.version == "tw-profile/67":
             if (
@@ -1115,6 +1123,10 @@ class Profiles(Strict):
                     or (
                         isinstance(mixture, HistoricalSalt)
                         != (batch.version == "tw-profile/64")
+                    )
+                    or (
+                        isinstance(mixture, GranulePanel)
+                        != (batch.version == "tw-profile/68")
                     )
                     or not mixture.bound(p)
                     or self.formula_batch(p)

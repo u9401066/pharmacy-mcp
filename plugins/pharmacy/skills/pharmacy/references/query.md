@@ -1,5 +1,7 @@
 # Minimal requests
 
+For 衛署藥製字第038624號 use per-gram label_mg. Keep the eight botanical materials unassessed even when the other four ingredients have interaction results. Do not infer molecular amounts, free-base equivalents or a product-level safety conclusion.
+
 For capsule_variants, use mg_by_code once per capsule. Preserve variant_rows and both prior_package fields. Never add the rows, infer a supplier or transfer the empty shell mass to the product. Stop on a current formulation_stop.
 
 For spelling_check, preserve insert_text, packaging_text and the historical file attribution. Use prior_page_stop for the superseded decision on 衛署藥製字第052586號. Never apply the spelling to another permit. Follow an active formulation_stop even when packaging appears to resolve it.

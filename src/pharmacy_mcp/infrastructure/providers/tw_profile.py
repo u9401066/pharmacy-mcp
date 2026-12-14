@@ -124,6 +124,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214ah",
         "20261214ai",
         "20261214aj",
+        "20261214ak",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -265,6 +266,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214ak"
+                and hashlib.sha256(raw).hexdigest()
+                != "3c6b340c83e31bdcbf3379f32f7a0d2bf2be950d5e7eeffad8b17c093807c842"
+            ):
+                raise ValueError("Changed granule evidence")
             if (
                 key == "20261214aj"
                 and hashlib.sha256(raw).hexdigest()

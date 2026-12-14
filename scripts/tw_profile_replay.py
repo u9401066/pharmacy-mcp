@@ -384,6 +384,34 @@ async def replay():
                     "ethenzamide",
                 }
             )
+            if (
+                "printed_order" in expected_check
+                and "history_filename" in expected_check
+            ):
+                terms = {"acetaminophen", "caffeine", "chlorpheniramine", "noscapine"}
+                materials = product["materials"]
+                url = mixture.documents[0].url
+                if (
+                    len(materials) != 8
+                    or any(
+                        m["ddi_status"] != "not_assessed"
+                        or m["target"]
+                        or m["pure_ingredient_mg"]
+                        or m["extract_ratio"]
+                        for m in materials.values()
+                    )
+                    or any(
+                        (url, expected_check[k]) not in refs
+                        for k in ("prior_sha256", "recheck_sha256")
+                    )
+                    or any(
+                        (d["url"], d["document_sha256"]) not in refs
+                        for d in expected_check["attachments"]
+                    )
+                    or sorted(q["query"] for q in product["interaction_queries"])
+                    != sorted(terms)
+                ):
+                    raise ValueError("Missing granule source or expanded DDI scope")
             if "printed_mg_per_ml" in expected_check:
                 if mixture.stop:
                     if product.get("materials") or product["interaction_queries"]:

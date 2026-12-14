@@ -1409,3 +1409,67 @@ class HistoricalSalt(MixtureSource):
                 "ddi_status": "not_assessed",
             }
         }
+
+
+CHISIONHON = "衛署藥製字第038624號"
+
+
+class GranulePanel(Mixture):
+    """Bind a printed bilingual ingredient list to this one TFDA product table."""
+
+    prior_sha256: Digest
+    prior_at: AwareDatetime
+    recheck_sha256: Digest
+    section_sha256: Digest
+    visible_sha256: Digest
+    attachments: list[CheckedPanel]
+    history_filename: str
+    printed_order: list[Code]
+    global_alias_confirmed: Literal[False]
+
+    def bound(self, permit: str) -> bool:
+        return (
+            permit == CHISIONHON
+            and self.stop is None
+            and self.basis == "per_gram"
+            and self.form == "內服顆粒劑"
+            and self.declared_noscapine_mg is None
+            and len(self.label_mg) == len(self.printed_order) == 12
+            and set(self.printed_order) == self.label_mg.keys()
+            and set(self.printed_order[4:]) == self.herbs.keys()
+            and not any(h.ratio for h in self.herbs.values())
+            and len(self.materials()) == 8
+            and len(self.documents) == 6
+            and len(self.attachments) == 1
+            and self.prior_at < self.documents[0].observed_at
+            and all(
+                d.observed_at < d.rechecked_at
+                for d in [*self.documents, *self.attachments]
+            )
+            and rows_digest([self.model_dump(mode="json")])
+            == "88d257d8c1a17ade58744f47614afb876eefded973f850bf4e13bc9557652b54"
+        )
+
+    def matches(self, record: dict[str, Any], components: list[dict[str, Any]]) -> bool:
+        versions = {
+            (self.documents[0].url, h)
+            for h in (
+                self.prior_sha256,
+                self.documents[0].document_sha256,
+                self.recheck_sha256,
+            )
+        }
+        if not self.matches_source(record, components, set(self.label_mg), versions):
+            return False
+        for item in components:
+            row = item["raw"]
+            code = row["成分代碼"]
+            if (
+                row["處方標示"] != "EACH GM CONTAINS:"
+                or row["含量單位"] != "MG"
+                or Decimal(row["含量"]) != Decimal(self.label_mg[code])
+                or item["mapping_status"]
+                != ("uncurated_code" if code in self.herbs else "matched")
+            ):
+                return False
+        return len({c["ingredient"] for c in components if c["ingredient"]}) == 4

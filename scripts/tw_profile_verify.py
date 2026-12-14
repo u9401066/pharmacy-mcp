@@ -1454,11 +1454,60 @@ def verify_historical_salt(folder, permit, check):
     print(permit, "historical name and per-capsule salt")
 
 
+def verify_granules(folder, permit, item):
+    from decimal import Decimal
+
+    from tw_formulation_html import visible
+    from tw_insert_history import pair
+    from tw_small_products import extract
+
+    def read(digest, ext):
+        body = (folder / f"granule-{digest}.{ext}").read_bytes()
+        if sha256(body).hexdigest() != digest:
+            raise ValueError("Changed granule capture")
+        return body
+
+    pages = [
+        read(h, "html")
+        for h in (
+            item.prior_sha256,
+            item.documents[0].document_sha256,
+            item.recheck_sha256,
+        )
+    ]
+    (history,) = item.attachments
+    if pair(permit, *pages[1:])["links"] != [
+        {"url": history.url, "filename": item.history_filename}
+    ]:
+        raise ValueError("Changed granule history")
+    for body in pages:
+        section = extract(permit, body)
+        page = visible(body.decode("utf-8-sig"))
+        if (
+            sha256(section.encode()).hexdigest() != item.section_sha256
+            or sha256(page.encode()).hexdigest() != item.visible_sha256
+            or re.findall(r"主成分([0-9]{10})", page) != item.printed_order
+            or "CINNAMOMIRAMULUSEXTARCT1.500000eqtoCINNAMONIRAMULUSEXTRACT1.5mgMG"
+            not in page
+            or "桂枝浸膏CinnamomiRamulusExtract" not in section
+            or "EachGmcontains:" not in section
+        ):
+            raise ValueError("Changed bilingual composition or registry")
+        amounts = [Decimal(v) for v in re.findall(r"([0-9]+(?:\.[0-9]+)?)mg", section)]
+        if amounts != [Decimal(item.label_mg[c]) for c in item.printed_order]:
+            raise ValueError("Changed printed milligrams")
+    for doc in [*item.documents[1:], history]:
+        if not read(doc.document_sha256, "pdf").startswith(b"%PDF-"):
+            raise ValueError("Invalid granule PDF")
+    print(permit, len(item.printed_order), "printed components")
+
+
 def verify_mixtures(folder, book):
     from pharmacy_mcp.domain.models.tw_mixture import (
         BorneolCheck,
         DeclarationPanel,
         EditionCheck,
+        GranulePanel,
         HistoricalSalt,
         NestedExtract,
         PanelReview,
@@ -1468,6 +1517,9 @@ def verify_mixtures(folder, book):
     )
 
     for permit, mixture in book.mixtures.items():
+        if isinstance(mixture, GranulePanel):
+            verify_granules(folder, permit, mixture)
+            continue
         if isinstance(mixture, HistoricalSalt):
             verify_historical_salt(folder, permit, mixture)
             continue
