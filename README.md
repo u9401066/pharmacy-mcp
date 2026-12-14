@@ -12,6 +12,8 @@ Pharmacy helps agents trace a Taiwan product to its ingredients, investigate
 interaction mechanisms and check what the underlying studies actually measured.
 The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
+[Look up a recall by its original product or holder](docs/organization-history.md#recall-names). The r12 local index preserves all 1,718 TFDA notice titles. A match identifies a notice and its scope.
+
 [Resolve a five-ingredient capsule](docs/curation.md#registered-formula). For permit 017299, compare the two detailed prescriptions with the original PDF and keep the electronic spelling discrepancy visible.
 
 [Does a missing payment entry rule out an ingredient?](docs/curation.md#payment-comparisons) Taiwan permit 022197 lists acetaminophen in its insert. Five reimbursement periods omit it. Agents can cite both sources and keep the question open.

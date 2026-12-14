@@ -48,7 +48,7 @@ class TaiwanGraphProvider:
                 errors=[
                     ErrorDetail(
                         code="invalid_graph_request",
-                        message="Check graph system, scope, snapshot and cursor. For expected_ingredients use supported names, listed scope, full ATC and matching TFDA 43. Organization queries require a rebuilt index and applicant_ubn requires eight digits.",
+                        message="Check graph system, scope, snapshot and cursor. For expected_ingredients use supported names, listed scope, full ATC and matching TFDA 43. Recall and organization queries require a rebuilt index and applicant_ubn requires eight digits.",
                         provider=self.descriptor.id,
                     )
                 ],
@@ -67,6 +67,10 @@ class TaiwanGraphProvider:
         warnings = [
             "Listings, cancellation, production, reimbursement, batch recalls and supply are independent. Verify notice text, dates and batches. Missing rows do not establish absence."
         ]
+        if filters.system in ("recall_product", "recall_holder"):
+            warnings.append(
+                "回收公告的名稱或持有者只供查證當時紀錄。依許可證及批號核實，不推定現名、更名、移轉或全部批次回收。"
+            )
         if classification := data.get("classification"):
             sources.append(
                 SourceReference(

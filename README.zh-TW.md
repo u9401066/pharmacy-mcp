@@ -10,6 +10,8 @@
 
 Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用機制追到原始研究，判斷哪些問題有證據、哪些仍有爭議。Plugin 使用 MCP SDK，與 CLI、Python 共用查詢及證據規則。
 
+[依回收公告當時的品名或持有者查詢](docs/organization-history.md#recall-names)。本機 r12 索引保留 1,718 筆公告品名，回傳命中列與批號，未連到藥證的 62 列另存。
+
 [仿單拼字不一致，能查到登記處方嗎？](docs/curation.md#registered-formula) 017299 的兩版詳細處方與歷史 PDF 可核對五項成分。查詢保留兩版原文差異。
 
 [健保沒列，就能排除這個成分嗎？](docs/curation.md#payment-comparisons) 022197 的仿單列出 acetaminophen，健保五期都沒列。共用查詢保留兩邊的原文與停止原因，讓下游檢索有據可查。

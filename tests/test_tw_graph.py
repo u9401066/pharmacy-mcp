@@ -53,13 +53,15 @@ def graph(tmp_path):
                 43: {"成分代碼": "0100", "成分名稱": "Example"},
                 41: {"代碼": "N02BE01"},
                 104: {"供應狀態": "未停產"},
-                34: {"批號": "L-1"},
+                34: {"批號": "L-1", "產品": "舊名Ａ Cold", "許可證持有者": "舊持有者"},
             }
             writer.writerow({"許可證字號": "P1", **values.get(source, {})})
             if source in (36, 43):
                 writer.writerow({"許可證字號": "P2", **values[source]})
             if source == 34:
-                writer.writerow({"許可證字號": "unlinked", "批號": "L-2"})
+                writer.writerow(
+                    {"許可證字號": "unlinked", "批號": "L-2", "產品": "錯證舊名"}
+                )
         if source == 43:
             body = path.read_bytes()
             with zipfile.ZipFile(path, "w") as archive:
@@ -608,3 +610,58 @@ def test_antibiotic_indication_keeps_all_restrictions(graph, tmp_path):
         assert row["origin"] == "permit_field" and row["review"] == "unreviewed"
     finally:
         db.close()
+
+
+def test_recall_names_are_notice_scoped_and_fail_on_an_old_graph(graph, tmp_path):
+    import sqlite3
+
+    def find(system, text):
+        return query_graph(graph, text, GraphFilters(system=system), 10)["results"]
+
+    (title,) = find("recall_product", "舊名a")
+    (holder,) = find("recall_holder", "舊持有者")
+    assert title == holder
+    assert title["permit"] == "P1" and title["recall_match_rows"] == [1]
+    assert not find("recall_product", "錯證舊名")
+    assert not find("name", "舊名")
+    assert not find("recall_holder", "持有者")
+    assert not find("applicant", "舊持有者")
+    assert not find("recall_product", "測試Ａ")
+    with sqlite3.connect(graph) as db:
+        db.execute("UPDATE manifest SET body=json_remove(body,'$.recall_names')")
+    with pytest.raises(ValueError, match="Rebuild"):
+        find("recall_product", "舊名")
+    assert find("permit", "P1")
+    new = tmp_path / "new.db"
+    build_graph(tmp_path, new)
+    with pytest.raises(ValueError, match="Rebuild"):
+        diff_graph(graph, new, io.StringIO())
+
+
+def test_recall_rows_keep_distinct_batches_and_notice_names(graph, tmp_path):
+    path = tmp_path / "tfda-34.csv"
+    with path.open("a", encoding="utf8", newline="") as stream:
+        fields = ["許可證字號", *SOURCES[34][2].split()]
+        csv.DictWriter(stream, fieldnames=fields).writerow(
+            {
+                "許可證字號": "P1",
+                "批號": "L-3",
+                "產品": "近名",
+                "許可證持有者": "新持有者",
+            }
+        )
+    new = tmp_path / "new.db"
+    build_graph(tmp_path, new)
+    (item,) = query_graph(
+        new, "近名", GraphFilters(system="recall_product", scope="listed"), 10
+    )["results"]
+    assert item["recall_match_rows"] == [3]
+    assert [
+        edge["attributes"]["批號"] for edge in item["edges"] if edge["source"] == 34
+    ] == ["L-1", "L-3"]
+    out = io.StringIO()
+    diff_graph(graph, new, out)
+    change = json.loads(out.getvalue())
+    assert (
+        change["observed_count_delta"] == 1 and change["attributes"]["產品"] == "近名"
+    )

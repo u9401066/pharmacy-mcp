@@ -1,5 +1,28 @@
 # 台灣藥廠名稱與藥證沿革
 
+## Recall names
+
+[r12 同源重建](architecture/audits/tw-recall-names-r12.json)取自 [TFDA 34](https://data.gov.tw/dataset/6947)，[原檔觀測](architecture/audits/tw-20261214-selection-v75.json)為 2026-12-14 16:57 UTC。r11 只保留公告持有者及事件資料，r12 同步保存「產品」欄。兩個系統限查同一公告，不能用持有者指派製造廠或補現行品名。
+
+```jsonl
+{"query":"諾得感冒維他命膠囊","sources":["tw-graph"],"context":{"system":"recall_product"}}
+{"query":"衛肯生技製藥股份有限公司","sources":["tw-graph"],"context":{"system":"recall_holder"}}
+```
+
+品名用片段，持有者用全名，均先正規化。讀取各筆 results 的 recall_match_rows，在 edges 對照 source 34 的 row。回收公告以證號連到產品，其他公告也會列在同證結果。scope=listed 僅篩選未註銷檔內的證號。tw-profile 的 lifecycle 也會顯示公告原名。舊索引缺少 recall_names 時不能使用新查詢，也不能跨索引版本直接 diff。
+
+- 第 545 列諾得、天良生物科技企業股份有限公司（2018/01/12）與第 31 列好安、衛肯生技製藥股份有限公司（2025/10/03）同為衛署藥製字第027096號，須分別核對文號與批號。公告日不能決定更名、移轉或處方生效日。
+- 公告品名保留數從 0 增為 1,718。按證號可連 1,656 列至 1,411 證，其中 116 證有多個品名原文，23 證有多個持有者原文。差異可能只是空格、語言或標點。其餘 62 列留在 events 匯出，不以近似名稱連結。
+- 沿用 r11 十份匯出、同一候選檔及健保 r2。495 例與[完整度](architecture/audits/tw-20261214-completeness-r12-v78.json)只有快照變化，1,230/1,402 不變。這個數字不衡量召回資訊是否齊全。
+
+```bash
+uv run --locked python -m pharmacy_mcp.presentation.tw_snapshot build .cache/p68/verified .cache/tw/r12.db --facts .cache/p10/final11/candidates.jsonl
+uv run --locked python scripts/tw_recall_replay.py .cache/tw/r11.db .cache/tw/r12.db .cache/p68/verified/tfda-34.csv .cache/recalls.json
+cmp .cache/recalls.json docs/architecture/audits/tw-recall-names-r12.json
+```
+
+使用新輸出路徑。重播逐列核對兩版資料庫及原始 CSV，驗證兩個索引、來源雜湊及同證查詢結果。來源不同時須分開重建，不能把上游異動當成索引增量。
+
 ## 什麼可以查到
 
 [本機 r7 稽核](architecture/audits/tw-20261214-r7.json)反映各項申報角色。TFDA 36 為藥品許可證資料，37 為未註銷清單。兩者有重疊，不相加。TFDA 34 保留公告中的許可證持有者，需另核對批號與日期。公司名稱、分廠、製程、產品及代理關係分開處理。

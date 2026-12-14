@@ -9,6 +9,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 - [Taiwan v77](docs/curation.md#payment-comparisons) preserves three discrepancies across five inserts and ten payment periods. No new mappings.
+- [Recall names](docs/organization-history.md#recall-names) adds separate product and holder searches to rebuilt Taiwan graphs and exposes matched notice rows.
 - [Taiwan v78](docs/curation.md#registered-formula) links 017299 to five registered ingredients with separate electronic and PDF spellings.
 - Reuse the v5 index for the 20 source reconciliation files in the sdist.
 - Archive v5 preserves exact JSON spacing and reduces the size of packaged evidence.

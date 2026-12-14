@@ -179,7 +179,7 @@ PROVIDER_CATALOG: tuple[ProviderDescriptor, ...] = (
             C.SHORTAGE,
         ),
         enabled_by_default=True,
-        notes="Use explicit source tw-graph. context.system defaults to permit. Other systems are name, ingredient, ingredient_code, atc, applicant_ubn (eight digits), applicant and manufacturer (exact names, rebuilt index). For exact curated antibiotic names use system=antibiotic and scope=listed. Read classification.scope and stop before interpreting results. For antibiotic screening add expected_ingredients to a listed ATC query. Read composition_check before using a result. Optional vial_mg requires an exact map of active ingredient names to positive integer mg per vial. Read vial_check separately.",
+        notes="Use explicit source tw-graph. context.system defaults to permit. Other systems are name, ingredient, ingredient_code, atc, applicant_ubn (eight digits), applicant and manufacturer (exact names, rebuilt index). Search notice titles with recall_product or exact notice holders with recall_holder on rebuilt graphs. For exact curated antibiotic names use system=antibiotic and scope=listed. Read classification.scope and stop before interpreting results. For antibiotic screening add expected_ingredients to a listed ATC query. Read composition_check before using a result. Optional vial_mg requires an exact map of active ingredient names to positive integer mg per vial. Read vial_check separately.",
     ),
     ProviderDescriptor(
         id="tw-facts",

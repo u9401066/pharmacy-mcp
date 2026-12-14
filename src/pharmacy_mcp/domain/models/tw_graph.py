@@ -21,6 +21,8 @@ class GraphFilters(BaseModel):
         "antibiotic",
         "name",
         "ingredient",
+        "recall_product",
+        "recall_holder",
         "applicant_ubn",
         "applicant",
         "manufacturer",

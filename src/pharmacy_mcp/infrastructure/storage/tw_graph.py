@@ -39,6 +39,8 @@ from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
 # Export ID, data.gov.tw ID, relation, fields retained verbatim per source row.
 NOTICE = "公告更新時間 中文品名 供應狀態"
+RECALL_SCHEMA = "tw-recall-names/1"
+RECALL_SYSTEMS = {"recall_product": "產品", "recall_holder": "許可證持有者"}
 ORG_SCHEMA = "tw-organizations/1"
 ORG_FIELDS = "發證日期 申請商統一編號 申請商名稱 製造商名稱 製造廠國別 製程"
 ORG_SYSTEMS = {
@@ -62,7 +64,7 @@ SOURCES = {
     43: (9121, "lists_ingredient", "成分名稱 成分代碼 處方標示 含量描述 含量 含量單位"),
     41: (9119, "classified_as", "代碼 主或次項"),
     42: (9120, "appearance", "形狀 顏色 刻痕 外觀尺寸 標註一 標註二 外觀圖檔連結"),
-    34: (6947, "recall_notice", "日期 文號 回收分級 批號 原因 許可證持有者"),
+    34: (6947, "recall_notice", "產品 日期 文號 回收分級 批號 原因 許可證持有者"),
     104: (54504, "supply_with_alternatives", NOTICE),
     105: (54505, "supply_without_alternatives", NOTICE),
     106: (54506, "shortage_resolved_notice", NOTICE),
@@ -217,6 +219,13 @@ def _import(db: sqlite3.Connection, folder: Path, source: int) -> dict[str, Any]
                     _digest(json.dumps([permit, source, body])),
                 ),
             )
+            if source == 34 and permit:
+                for role, column in RECALL_SYSTEMS.items():
+                    if value := normalize(attrs[column]):
+                        db.execute(
+                            "INSERT OR IGNORE INTO lookup VALUES (?,?,?)",
+                            (role, value, permit),
+                        )
             if source in (36, 37):
                 db.execute("INSERT OR IGNORE INTO permits VALUES (?)", (permit,))
                 for role, column in ORG_SYSTEMS.items():
@@ -311,10 +320,13 @@ def build_graph(
                 "facts": fact_info,
                 "schema": SCHEMA,
                 "organizations": ORG_SCHEMA,
+                "recall_names": RECALL_SCHEMA,
                 "indexed_at": datetime.now(UTC).isoformat(),
                 "snapshot": _digest(
                     SCHEMA
-                    + json.dumps([ORG_SCHEMA, sources, fact_info], sort_keys=True)
+                    + json.dumps(
+                        [ORG_SCHEMA, RECALL_SCHEMA, sources, fact_info], sort_keys=True
+                    )
                 ),
                 "sources": sources,
                 "permits": db.execute("SELECT count(*) FROM permits").fetchone()[0],
@@ -361,6 +373,11 @@ def query_graph(
         raise ValueError("Empty identifier")
     with closing(connect(path)) as db:
         info = metadata(db)
+        if (
+            filters.system in RECALL_SYSTEMS
+            and info.get("recall_names") != RECALL_SCHEMA
+        ):
+            raise ValueError("Rebuild the graph with recall names")
         if filters.system in ORG_SYSTEMS:
             if info.get("organizations") != ORG_SCHEMA:
                 raise ValueError("Rebuild the graph with organization fields")
@@ -393,6 +410,7 @@ def query_graph(
                     "results": [],
                     "next_cursor": None,
                     "organizations": info.get("organizations"),
+                    "recall_names": info.get("recall_names"),
                     "sources": info["sources"],
                 }
             expected = sorted(parts)
@@ -458,7 +476,7 @@ def query_graph(
             ):
                 raise ValueError("Cursor does not match query and snapshot")
             offset = int(pos)
-        # Permit numbers are exact. Only name and ingredient allow substring matching.
+        # Notice titles are separate from registered names and never become aliases.
         rows = db.execute(
             """
             SELECT id FROM permits
@@ -466,7 +484,7 @@ def query_graph(
                 SELECT :permit WHERE :system = 'permit'
                 UNION ALL
                 SELECT permit FROM lookup
-                WHERE :system IN ('atc', 'ingredient_code') AND system = :system AND value = :key
+                WHERE :system IN ('atc', 'ingredient_code', 'recall_holder') AND system = :system AND value = :key
                 UNION ALL
                 SELECT permit FROM lookup
                 WHERE :system IN ('applicant_ubn','applicant','manufacturer')
@@ -474,7 +492,7 @@ def query_graph(
                   AND value=:key
                 UNION ALL
                 SELECT permit FROM lookup
-                WHERE :system IN ('name', 'ingredient') AND system = :system AND instr(value, :key) > 0
+                WHERE :system IN ('name', 'ingredient', 'recall_product') AND system = :system AND instr(value, :key) > 0
             )
             AND (:scope = 'all' OR id IN (SELECT id FROM listed))
             ORDER BY id LIMIT :size OFFSET :offset
@@ -489,6 +507,17 @@ def query_graph(
             },
         ).fetchall()
         products = [_edges(db, row[0]) for row in rows[:limit]]
+        if field := RECALL_SYSTEMS.get(system):
+            for product in products:
+                matches = []
+                for edge in product["edges"]:
+                    if edge["source"] == 34:
+                        value = normalize(edge["attributes"].get(field, ""))
+                        if key in value if system == "recall_product" else key == value:
+                            matches.append(edge["row"])
+                if not matches:
+                    raise ValueError("Notice name match not visible")
+                product["recall_match_rows"] = matches
         if expected:
             for product in products:
                 product["composition_check"] = check_composition(
@@ -506,6 +535,7 @@ def query_graph(
             **({"classification": classification} if classification else {}),
             "system": filters.system,
             "organizations": info.get("organizations"),
+            "recall_names": info.get("recall_names"),
             "next_cursor": f"{token}.{offset + limit}" if len(rows) > limit else None,
             "unlinked_source_rows": {
                 str(s["id"]): s["unmatched_at_import"]
@@ -580,8 +610,9 @@ def diff_graph(before: Path, after: Path, out: TextIO) -> None:
     """Report observed changes. A disappeared row cannot establish cessation."""
     with closing(connect(before)) as db, closing(connect(after)) as other:
         left, right = metadata(db), metadata(other)
-        if left["schema"] != right["schema"] or left.get("organizations") != right.get(
-            "organizations"
+        if any(
+            left.get(k) != right.get(k)
+            for k in ("schema", "organizations", "recall_names")
         ):
             raise ValueError(
                 "Rebuild both source sets with the same graph schema before diff"

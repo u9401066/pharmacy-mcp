@@ -43,7 +43,7 @@ def render_dot(path: Path, permit: str) -> str:
         43: ("處方成分", ["成分名稱", "成分代碼"]),
         41: ("ATC", ["代碼", "主或次項"]),
         42: ("外觀紀錄", ["形狀", "顏色", "刻痕", "標註一", "標註二"]),
-        34: ("回收公告", ["日期", "回收分級", "批號"]),
+        34: ("回收公告", ["日期", "產品", "回收分級", "批號"]),
         104: ("供應公告 · 有替代品", ["公告更新時間", "供應狀態"]),
         105: ("供應公告 · 無替代品", ["公告更新時間", "供應狀態"]),
         106: ("解除短缺公告", ["公告更新時間", "供應狀態"]),
@@ -78,7 +78,7 @@ def render_dot(path: Path, permit: str) -> str:
                 category = "仿單" if key == "insert_urls" else "外盒"
                 parts.append(f"{category}連結 {len(values[key])} 筆")
                 continue
-            val = " ".join(values[key].split())
+            val = " ".join(values.get(key, "").split())
             if val:
                 if key == "供應狀態":
                     val = val.split("。")[0].removeprefix("1.")
