@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- [December 14 source receipt](docs/architecture/audits/tw-20261214-selection-v86.json) records ten unchanged TFDA exports and the unchanged NHI file. The new downloads reproduce the v86 report and worklist.
+
 - [Evidence 2026.12.14.86](docs/curation.md#clinical-endpoints) adds 20 primary studies across nine ingredients, including two [tramadol combinations](docs/architecture/ddi-evidence.md#tramadol). Indexed abstracts without a DOI retain their PMID and hash.
 
 - [Offline TFDA page replay](docs/source-discovery.md#missing-insert-links) distinguishes 30 search forms from a known product page and tracks four box-only records.

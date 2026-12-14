@@ -1728,16 +1728,18 @@ cmp .cache/azole-replay.json src/pharmacy_mcp/data/tw_azole_history_20261214.jso
 
 ### Unchanged exports
 
-每次下載都保留本次取得的原件與觀測紀錄。以下重播 [v81 的取件結果](architecture/audits/tw-20261214-selection-v81.json)。準備 r12、健保 r2，以及同一批原始目錄的十件 tfda-編號.csv、retrieval.json、nhi.csv、nhi-retrieval.json。前者的 TFDA 觀測清單依匯出順序記錄 source、url、retrieved_at、last_modified。後者記錄健保原件的來源與下載完成時間，本次取件時以本機寫檔完成時間記錄。重播沿用該次觀測，不能改填重播時間。
+2026-12-14 21:34–21:35 UTC 重取十份 TFDA 及健保 CSV，與[上次](architecture/audits/tw-20261214-selection-tablets.json)相比只有觀測時間變動。健保原件 96,615,781 位元組，r2 共 225,124 列。以新取 TFDA 43 和健保 CSV 重跑[完整度](#worklist-replay)，報告和本機工作清單均與第 86 版使用前次原件的結果相同，嚴格模式仍以 2 結束。
+
+每次下載都保留本次取得的原件與觀測紀錄。以下重播 [v86 的取件結果](architecture/audits/tw-20261214-selection-v86.json)。準備 r12、健保 r2，以及同一批原始目錄的十件 tfda-編號.csv、retrieval.json、nhi.csv、nhi-retrieval.json。前者的 TFDA 觀測清單依匯出順序記錄 source、url、retrieved_at、last_modified。後者記錄健保原件的來源與下載完成時間，本次取件時以本機寫檔完成時間記錄。重播沿用該次觀測，不能改填重播時間。
 
 ```json
-{"url":"https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001","retrieved_at":"2026-12-14T19:31:22.722748+00:00"}
+{"url":"https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001","retrieved_at":"2026-12-14T21:35:40.197543+00:00"}
 ```
 
 ```bash
-uv run --locked python scripts/tw_refresh.py select .cache/tw/r12.db .cache/p68/verified .cache/p78/raw .cache/v81-selected
-uv run --locked python scripts/tw_refresh.py unchanged .cache/tw/r12.db .cache/p78/raw .cache/v81-selected .cache/nhi/r2.db .cache/v81-receipt.json
-cmp .cache/v81-receipt.json docs/architecture/audits/tw-20261214-selection-v81.json
+uv run --locked python scripts/tw_refresh.py select .cache/tw/r12.db .cache/p82/verified .cache/p86/raw .cache/v86-selected
+uv run --locked python scripts/tw_refresh.py unchanged .cache/tw/r12.db .cache/p86/raw .cache/v86-selected .cache/nhi/r2.db .cache/v86-receipt.json
+cmp .cache/v86-receipt.json docs/architecture/audits/tw-20261214-selection-v86.json
 ```
 
 - 第二步重新讀取兩庫與原件。TFDA 的十份原件、選用檔與圖譜指紋必須逐一相同，並核對上期快照、固定網址及本次選用紀錄。健保核對官方資料集、索引格式、實際筆數和原始 CSV 指紋。觀測時間必須附時區，輸出檔不得存在。

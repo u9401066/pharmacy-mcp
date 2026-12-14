@@ -91,6 +91,8 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Historical ingredient names](docs/curation.md#material-names) can help resolve spelling discrepancies. Cancelled permits provide historical names only. A shared code cannot establish a current supplier or an equivalent dose.
 
+[December 14 export check](docs/curation.md#unchanged-exports) matched all ten TFDA files to r12 and the 225,124-row NHI index to r2. Evidence package 2026.12.14.86 adds research independently of those snapshots.
+
 [Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v86.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
 
 Interaction lookups expose `open_questions` with reasons and next steps. A linked study may still leave an endpoint unanswered.

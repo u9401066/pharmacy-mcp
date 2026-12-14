@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+最新[重取原件](../docs/architecture/audits/tw-20261214-selection-v86.json)於 2026-12-14 21:34–21:35 UTC 寫入。十份 TFDA 與健保檔皆無異動。保留現有 r12、健保 r2 索引與原始建庫日期。
+
 [第 86 版](../docs/curation.md#clinical-endpoints)使用 r12、健保 r2、證據包 2026.12.14.86 和 tramadol 待辦。19 群、109 組成分研究待補。171 張仍須停止。7 組缺原始研究，8 個終點及 7 組差異仍待追查。舊文獻的 DOI 缺值只接受有雙份 PubMed 紀錄及摘要指紋的明示 null。
 
 [缺連結的 30 張](../docs/source-discovery.md#missing-insert-links)直接取件均回查詢表單。下次比對 r12 以後的 TFDA 39 及同證申請商核定版本。只見外盒的 4 張勿由外盒推算完整處方。
