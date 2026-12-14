@@ -274,6 +274,7 @@ async def replay():
     )
     additional.extend((p, "incomplete", None, None) for p in portions if p not in stops)
     pet_permits = set()
+    metabolite_permits = set()
     for permit, expected, other, drug in [*CASES, *additional]:
         if permit == "衛署藥製字第010588號":
             other = "衛署藥製字第005050號"
@@ -356,6 +357,26 @@ async def replay():
             and not any("逐欄轉錄" in w for w in response.warnings)
         ):
             raise ValueError(f"Missing unreviewed disclosure for {permit}")
+        if analgesic := product["mechanisms"].get("acetaminophen"):
+            metabolite_permits.add(permit)
+            evidence = analgesic["metabolite_evidence"]
+            refs = {(s.uri, s.version) for s in response.sources}
+            if (
+                data["labels"].get(analgesic["label"])
+                != book.mechanism_sources[analgesic["label"]].model_dump(mode="json")
+                or analgesic["target"] is not None
+                or evidence != book.am404.model_dump(mode="json")
+                or not any(evidence["limitation"] in w for w in response.warnings)
+                or any(
+                    (
+                        f"https://pubmed.ncbi.nlm.nih.gov/{s['pmid']}/",
+                        s["abstract_sha256"],
+                    )
+                    not in refs
+                    for s in evidence["studies"]
+                )
+            ):
+                raise ValueError("Missing AM404 evidence or limits")
         if mechanism := product["mechanisms"].get("caffeine"):
             pet_permits.add(permit)
             evidence = mechanism["receptor_studies"]
@@ -1658,6 +1679,10 @@ async def replay():
     return {
         **version,
         "examples": summary,
+        "am404": {
+            "permits": sorted(metabolite_permits),
+            "abstracts": {s.pmid: s.abstract_sha256 for s in book.am404.studies},
+        },
         "caffeine_pet": {
             "permits": sorted(pet_permits),
             "abstracts": {s.pmid: s.abstract_sha256 for s in book.caffeine_pet.studies},

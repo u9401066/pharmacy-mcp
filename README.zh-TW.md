@@ -25,7 +25,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
-[從仿單與外盒核對藥證](docs/curation.md#cross-checked-imprints)。上讚感冒液可查六項成分。免風寧液有兩版製造廠記載，保留兩份原文差異，暫停整證推論。
+[追查 acetaminophen 的代謝物 AM404](docs/curation.md#am404)。人體腦脊髓液、動物行為與細胞通道研究各自記錄。774 張已映射藥證可沿用研究，人體止痛標的仍未確立。
 
 [依成分安排藥理研究](docs/curation.md#target-followup)。928 張未指定單一標的的藥證中，320 張僅一項待查，608 張有多項。可追查既有受體研究、仿單章節與未解差異。
 
@@ -37,7 +37,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [原料藥名稱對照](docs/curation.md#material-names)可追查拼法差異。已註銷藥證只供核對歷史名稱，同碼不能證明供應商或劑量當量。
 
-[版本紀錄](docs/evidence-history.md) · [固定群組未解清單](docs/architecture/audits/tw-profile-gaps-r4-v71.json) · [重建與來源核對](docs/curation.md#固定分母驗收) · [組織異動](docs/organization-history.md) · [公開線索](docs/source-discovery.md)
+[版本紀錄](docs/evidence-history.md) · [固定群組未解清單](docs/architecture/audits/tw-profile-gaps-r4-v72.json) · [重建與來源核對](docs/curation.md#固定分母驗收) · [組織異動](docs/organization-history.md) · [公開線索](docs/source-discovery.md)
 
 [建置流程](docs/curation.md#release-compression)逐檔核對 wheel，並比對整份原始碼 tar。安裝端沿用標準 ZIP 與 gzip。
 
@@ -52,7 +52,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [交互作用機制圖譜](docs/architecture/ddi-evidence.md)支援配對、機制、PMID、未解差異與藥物比較。原先 8 個待補終點與 6 組未解差異均已再查，仍需追蹤。藥理比較限研究用途，尚未獨立覆核。見[兩條長期主線](ROADMAP.md)。
 查交互作用時讀取 `open_questions`。即使已有 PMID，仍可能缺少指定終點，回應會標為 `partial`。
 
-[固定 276 張藥證](docs/architecture/audits/tw-profile-gaps-r4-v2.json)的完整成分映射由 237 張增至 276 張。[固定 372 張](docs/architecture/audits/tw-profile-gaps-r4-v3.json)由 357 張增至 372 張完整。[固定 1,402 張](docs/architecture/audits/tw-profile-gaps-r4-v71.json)完整映射由[第 4 版基線](docs/architecture/audits/tw-profile-gaps-r4-v4.json)的 657 張增至 1,227 張（87.52%），175 張須停止。這只計算 TFDA 所列成分的映射，不代表全台覆蓋、臨床覆核或交互作用證據充分。
+[固定 276 張藥證](docs/architecture/audits/tw-profile-gaps-r4-v2.json)的完整成分映射由 237 張增至 276 張。[固定 372 張](docs/architecture/audits/tw-profile-gaps-r4-v3.json)由 357 張增至 372 張完整。[固定 1,402 張](docs/architecture/audits/tw-profile-gaps-r4-v72.json)完整映射由[第 4 版基線](docs/architecture/audits/tw-profile-gaps-r4-v4.json)的 657 張增至 1,227 張（87.52%），175 張須停止。這只計算 TFDA 所列成分的映射，不代表全台覆蓋、臨床覆核或交互作用證據充分。
 
 [台灣結構化查詢](docs/agent-plugin.md)可用 `tw-facts` 依藥證、成分碼、ATC 或概念查未覆核候選。[資料完整性報告](docs/architecture/audits/tw-20261214-r5.json)分開統計仿單連結、藥證欄位對照及實際抽取。
 

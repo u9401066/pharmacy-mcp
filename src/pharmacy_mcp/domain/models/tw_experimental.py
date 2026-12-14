@@ -198,3 +198,48 @@ class FormComparison(Strict):
     clinical_target: None
     product_effect: Literal["not_established"]
     limitation: str
+
+
+class MetaboliteObservation(Abstract):
+    population: Literal["adult_male_patients"]
+    exposure: Literal["intravenous_acetaminophen"]
+    dose_mg: int = Field(strict=True, gt=0)
+    sampling_minutes: tuple[int, int]
+    specimen: Literal["CSF"]
+    assay: Literal["LC-MS/MS"]
+    evaluable: int = Field(strict=True, gt=0)
+    detected: int = Field(strict=True, gt=0)
+    concentration_nmol_per_l: tuple[int, int]
+    analgesic_endpoint: None
+    receptor_occupancy: None
+
+
+class AnimalObservation(Abstract):
+    species: Literal["mouse", "rat"]
+    intervention: str
+    endpoints: list[str] = Field(min_length=1)
+    implicated_pathway: list[str] = Field(min_length=1)
+
+
+class ChannelObservation(Abstract):
+    model: Literal["recombinant_human_TRPV1_HEK293"]
+    ligand: Literal["AM404"]
+    endpoint: Literal["channel_activation"]
+    concentration_operator: Literal[">"]
+    concentration_umol_per_l: int = Field(strict=True, gt=0)
+
+
+class AM404Evidence(Strict):
+    """Human detection, animal responses and recombinant channels have distinct endpoints."""
+
+    source_type: Literal["metabolite_pathway"]
+    metabolite: Literal["AM404"]
+    searches: tuple[str, str]
+    studies: tuple[
+        MetaboliteObservation, AnimalObservation, AnimalObservation, ChannelObservation
+    ]
+    clinical_target: None
+    product_effect: Literal["not_established"]
+    review: Literal["unreviewed"]
+    limitation: str
+    next_step: str

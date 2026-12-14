@@ -2,6 +2,8 @@
 
 下列各項為當批結論，依新到舊排列，保留當時的分母與待辦。最新查詢與驗收方式見[資料維運](curation.md)。
 
+[從仿單與外盒核對藥證](curation.md#cross-checked-imprints)。上讚感冒液可查六項成分。免風寧液有兩版製造廠記載，保留兩份原文差異，暫停整證推論。
+
 [核對氯苯那敏的立體化學](curation.md#maleate-names)。永信風咳液、派感膠囊與咳精散可查標示成分。陽生感冒液仍缺甘草萃取物規格。
 
 [從包裝核對藥證](curation.md#permit-imprints)。國安愛爾感冒液可查每毫升五項成分。滅那通糖漿的兩個連結是同一份掃描，製造商有差異，暫停推論。
@@ -190,6 +192,8 @@
 ## English
 
 Each entry records the evidence and limits at the time of that update, newest first. See [curation](curation.md) for the current baseline and replay instructions.
+
+[Match the insert to the package](curation.md#cross-checked-imprints). An agent can trace six ingredients for permit 017425. Two inserts for 009495 name different manufacturers, so product inference stops.
 
 [Check chlorpheniramine stereochemistry](curation.md#maleate-names) across three Taiwanese products. A fourth still lacks a specification for its licorice extract.
 

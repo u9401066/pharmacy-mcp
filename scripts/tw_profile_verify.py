@@ -624,6 +624,40 @@ def verify_nested_insert(folder, permit, mixture):
             raise ValueError("Changed nested extract basis or label amounts")
 
 
+def verify_am404(folder, evidence):
+    raw = json.loads((folder / "am404-details.json").read_bytes())
+    if raw["tool"] != "fetch_article_details" or raw["pmids_requested"] != [
+        s.pmid for s in evidence.studies
+    ]:
+        raise ValueError("Missing AM404 details")
+    searches = []
+    for i, query in enumerate(evidence.searches):
+        result = json.loads((folder / f"am404-search-{i}.json").read_bytes())
+        status = result["search_status"]
+        if (
+            result["tool"] != "unified_search"
+            or result["analysis"]["original_query"] != query
+            or status["state"] != "completed"
+            or status["failed_sources"]
+            or "pubmed" not in status["successful_sources"]
+        ):
+            raise ValueError("Missing AM404 search")
+        searches.append(result["articles"])
+    for i, (s, a) in enumerate(zip(evidence.studies, raw["articles"], strict=True)):
+        (hit,) = [item for item in searches[int(i > 0)] if item["pmid"] == s.pmid]
+        if (
+            hit.get("retrieval", {}).get("broadened")
+            or "Journal Article" not in a["publication_types"]
+            or any(
+                getattr(s, k) != a[k] or str(hit[k]) != a[k]
+                for k in ("pmid", "title", "year", "doi")
+            )
+            or sha256(a["abstract"].encode()).hexdigest() != s.abstract_sha256
+        ):
+            raise ValueError("Review AM404 study " + s.pmid)
+        print(s.pmid, "AM404", s.scope)
+
+
 def verify_pet(folder, pet):
     raw = json.loads((folder / "caffeine-pet.json").read_bytes())
     if raw["tool"] != "fetch_article_details" or not pet.bound():
@@ -1909,6 +1943,8 @@ def main():
     verify_maleate(args.folder, book)
     verify_imprints(args.folder, book)
     verify_spelling(args.folder, book)
+    if book.am404:
+        verify_am404(args.folder, book.am404)
     if book.caffeine_pet:
         verify_pet(args.folder, book.caffeine_pet)
     if book.units:

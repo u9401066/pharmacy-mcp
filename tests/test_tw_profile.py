@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/71"
+    assert data["schema"] == "tw-profile/72"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -6741,3 +6741,92 @@ def test_printed_permit_needs_independent_box_and_agreeing_manufacturer():
         setattr(changed_batch.imprints[permit], field, value)
         with pytest.raises(ValueError, match="Changed cross-checked"):
             old.extend(changed_batch, version)
+
+
+@pytest.mark.asyncio
+async def test_am404_keeps_ingredient_label_and_separates_human_animal_and_cell_observations(
+    tmp_path, monkeypatch
+):
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    before, digest = load_profiles("20261214an")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214ao.json")
+    )
+    after = before.extend(batch, digest)
+    assert before.am404 is None
+    assert before.ingredients["acetaminophen"] == after.ingredients["acetaminophen"]
+    for field, value in (
+        ("detected", 26),
+        ("dose_mg", 1),
+    ):
+        changed = batch.model_copy(deep=True)
+        setattr(changed.am404.studies[0], field, value)
+        with pytest.raises(ValueError, match="Changed AM404"):
+            before.extend(changed, digest)
+    for idx, field, value in (
+        (0, "analgesic_endpoint", "established"),
+        (3, "concentration_operator", "="),
+    ):
+        altered = json.loads(read_batch("tw_profile_mechanisms_20261214ao.json"))
+        altered["am404"]["studies"][idx][field] = value
+        with pytest.raises(ValidationError):
+            MechanismBatch.model_validate(altered)
+    a = ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)")
+    harness = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {
+            "K": [a],
+            "L": [a, ("2820000450", "CAFFEINE ANHYDROUS")],
+            "M": [a, ("0000", "unknown")],
+            "N": [a, a],
+        },
+    )
+    response = await harness.query(
+        "K",
+        sources=["tw-profile"],
+        context={"compare_permit": "L", "interactor": "ciprofloxacin"},
+    )
+    data = response.data["provider_results"]["tw-profile"]
+    assert data["labels"]["acetaminophen"] == before.mechanism_sources[
+        "acetaminophen"
+    ].model_dump(mode="json")
+    for product in data["products"]:
+        ingredient = product["mechanisms"]["acetaminophen"]
+        assert ingredient["target"] is None
+        evidence = ingredient["metabolite_evidence"]
+        assert (
+            evidence["clinical_target"] is None
+            and evidence["product_effect"] == "not_established"
+        )
+        human, mouse, rat, cell = evidence["studies"]
+        assert (
+            human["detected"],
+            human["evaluable"],
+            human["concentration_nmol_per_l"],
+        ) == (17, 26, [5, 40])
+        assert (
+            human["analgesic_endpoint"] is None and human["receptor_occupancy"] is None
+        )
+        assert (mouse["species"], rat["species"]) == ("mouse", "rat")
+        assert (
+            cell["concentration_operator"] == ">"
+            and cell["concentration_umol_per_l"] == 1
+        )
+        assert any(evidence["limitation"] in w for w in response.warnings)
+        assert all(
+            any(
+                s.uri.endswith("/" + r["pmid"] + "/")
+                and s.version == r["abstract_sha256"]
+                for s in response.sources
+            )
+            for r in evidence["studies"]
+        )
+    assert all(x["target"] == "unknown" for x in data["comparison"]["components"])
+    assert "metabolite_evidence" not in data["products"][1]["mechanisms"]["caffeine"]
+    assert {x["query"] for x in data["ddi"]} == {"acetaminophen", "caffeine"}
+    for permit in ("M", "N"):
+        stopped = (await read(harness, permit))["products"][0]
+        assert not stopped["mechanisms"] and not stopped["interaction_queries"]

@@ -33,6 +33,7 @@ from pharmacy_mcp.domain.models.tw_experimental import (
     ACID_CODE,
     GRANULE,
     POWDER,
+    AM404Evidence,
     CaffeinePET,
     ExperimentalBinding,
     FormComparison,
@@ -611,6 +612,7 @@ class MechanismBatch(Strict):
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
+    am404: AM404Evidence | None = None
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -676,6 +678,7 @@ class MechanismBatch(Strict):
         "tw-profile/69",
         "tw-profile/70",
         "tw-profile/71",
+        "tw-profile/72",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -762,6 +765,7 @@ class Profiles(Strict):
         "tw-profile/69",
         "tw-profile/70",
         "tw-profile/71",
+        "tw-profile/72",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -777,6 +781,7 @@ class Profiles(Strict):
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
+    am404: AM404Evidence | None = None
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -925,6 +930,7 @@ class Profiles(Strict):
                 ("tw-profile/68", "tw-profile/69"),
                 ("tw-profile/69", "tw-profile/70"),
                 ("tw-profile/70", "tw-profile/71"),
+                ("tw-profile/71", "tw-profile/72"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1087,6 +1093,19 @@ class Profiles(Strict):
             result.citrate = deepcopy(batch.citrate)
         elif batch.citrate:
             raise ValueError("Unexpected citrate evidence")
+        if batch.version == "tw-profile/72":
+            if (
+                batch.entries
+                or self.am404
+                or not batch.am404
+                or self.ingredients["acetaminophen"].target is not None
+                or rows_digest([batch.am404.model_dump(mode="json")])
+                != "0e469616e17495181576792c9cf47ef5fb11c109d1787cf6165069dd32b20c97"
+            ):
+                raise ValueError("Changed AM404 evidence")
+            result.am404 = deepcopy(batch.am404)
+        elif batch.am404:
+            raise ValueError("Unexpected AM404 evidence")
         if batch.version == "tw-profile/54":
             if (
                 not batch.caffeine_pet
@@ -1307,6 +1326,7 @@ class Profiles(Strict):
             and not batch.compositions
             and not batch.botanicals
             and not batch.capsule_variants
+            and not batch.am404
             and not batch.maleate
             and not batch.imprints
             and not batch.spellings
@@ -2461,6 +2481,10 @@ class Profiles(Strict):
             ):
                 result["mechanisms"][name]["experimental_evidence"] = source.model_dump(
                     mode="json"
+                )
+            if name == "acetaminophen" and self.am404:
+                result["mechanisms"][name]["metabolite_evidence"] = (
+                    self.am404.model_dump(mode="json")
                 )
             if name == "caffeine" and self.caffeine_pet:
                 result["mechanisms"][name]["receptor_studies"] = (

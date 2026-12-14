@@ -1,5 +1,7 @@
 # Minimal requests
 
+For acetaminophen, keep metabolite_evidence separate from the label and interaction studies. Cite the human CSF finding, animal endpoints and recombinant channel experiment separately. Do not infer a human pain target, product dose, efficacy or interaction from those studies.
+
 For cross-checked permit_imprint records, cite insert_permits and label_permit separately. Keep manufacturer_conflict alongside active_boundary. Do not infer version order or corporate continuity from a matching formula.
 
 Use maleate_check only for the named salt on that permit. Keep dexchlorpheniramine separate. Do not infer product purity or interchangeability. Respect extract_specification even after salt identity is resolved.

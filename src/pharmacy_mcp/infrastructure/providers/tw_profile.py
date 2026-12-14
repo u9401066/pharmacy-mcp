@@ -128,6 +128,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214al",
         "20261214am",
         "20261214an",
+        "20261214ao",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -269,6 +270,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214ao"
+                and hashlib.sha256(raw).hexdigest()
+                != "edfb054ae7979681f67ded3de0808609630c5331842f1a3ad95759c492c7766a"
+            ):
+                raise ValueError("Changed AM404 source")
             if (
                 key == "20261214an"
                 and hashlib.sha256(raw).hexdigest()
@@ -1040,9 +1047,13 @@ class TaiwanProfileProvider:
                             doc = evidence[key]
                             cite("PubChem · " + key, doc["url"], doc["version"])
             for mechanism in p["mechanisms"].values():
-                if evidence := mechanism.get("experimental_evidence") or mechanism.get(
-                    "receptor_studies"
+                for field in (
+                    "experimental_evidence",
+                    "receptor_studies",
+                    "metabolite_evidence",
                 ):
+                    if not (evidence := mechanism.get(field)):
+                        continue
                     warnings.append(evidence["limitation"])
                     for study in evidence["studies"]:
                         cite(

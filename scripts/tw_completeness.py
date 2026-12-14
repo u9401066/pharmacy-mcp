@@ -181,7 +181,9 @@ def target_evidence(product):
     for name, item in product["mechanisms"].items():
         if item["target"] is not None:
             continue
-        experimental = item.get("experimental_evidence", {})
+        experimental = item.get("metabolite_evidence") or item.get(
+            "experimental_evidence", {}
+        )
         studies = item.get("receptor_studies", {})
         scope = (
             "receptor_studies"
@@ -207,7 +209,8 @@ def target_evidence(product):
                     for s in group.get("studies", [])
                 }
             ),
-            "next_step": (
+            "next_step": experimental.get("next_step")
+            or (
                 "查原研究的物質、受體或終點、暴露及適用族群，保留多標的和實驗限制。"
                 if studies or experimental
                 else "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"

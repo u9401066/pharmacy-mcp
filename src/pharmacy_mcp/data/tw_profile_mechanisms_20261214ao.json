@@ -1,0 +1,112 @@
+{
+  "version": "tw-profile/72",
+  "base_sha256": "0923028cdec6d5923cf163f81f7f062d2f442c33ab49680103f912a9020e7546",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "am404": {
+    "source_type": "metabolite_pathway",
+    "metabolite": "AM404",
+    "searches": [
+      "AM404 AND (acetaminophen OR paracetamol) AND (human OR patients OR volunteers)",
+      "AM404 AND (paracetamol OR acetaminophen) AND (analgesia OR antinociception) AND TRPV1"
+    ],
+    "studies": [
+      {
+        "pmid": "29238213",
+        "title": "First evidence of the conversion of paracetamol to AM404 in human cerebrospinal fluid.",
+        "doi": "10.2147/JPR.S143500",
+        "year": "2017",
+        "abstract_sha256": "6891a3acabd58b4873f6b0f341af23d50e6fb3e09c109557a6d19724e58cff6c",
+        "observed_at": "2026-12-14T16:11:45.872715Z",
+        "scope": "abstract",
+        "study_context": "成年男性靜脈給藥後採集腦脊髓液及血液。此處記錄腦脊髓液的 AM404。",
+        "finding": "在人類腦脊髓液檢出代謝物。作者指出濃度遠低於既往報告的 IC50，摘要未報告人體止痛或受體占有率。",
+        "population": "adult_male_patients",
+        "exposure": "intravenous_acetaminophen",
+        "dose_mg": 1000,
+        "sampling_minutes": [
+          10,
+          211
+        ],
+        "specimen": "CSF",
+        "assay": "LC-MS/MS",
+        "evaluable": 26,
+        "detected": 17,
+        "concentration_nmol_per_l": [
+          5,
+          40
+        ],
+        "analgesic_endpoint": null,
+        "receptor_occupancy": null
+      },
+      {
+        "pmid": "20862299",
+        "title": "TRPV1 in brain is involved in acetaminophen-induced antinociception.",
+        "doi": "10.1371/journal.pone.0012748",
+        "year": "2010",
+        "abstract_sha256": "ef1c4f91c5b7fcc7466c87eb6c3e68e9d00a1d39a3eedc696785a17452f98e87",
+        "observed_at": "2026-12-14T16:11:45.872715Z",
+        "scope": "abstract",
+        "study_context": "小鼠行為測試，分別比較缺失 FAAH 或 TRPV1 的情形。",
+        "finding": "兩種缺失模型均未見該口服暴露下的抗傷害感受作用。",
+        "species": "mouse",
+        "intervention": "oral acetaminophen",
+        "endpoints": [
+          "formalin",
+          "tail immersion",
+          "von Frey"
+        ],
+        "implicated_pathway": [
+          "FAAH",
+          "TRPV1"
+        ]
+      },
+      {
+        "pmid": "31734950",
+        "title": "Paracetamol is a centrally acting analgesic using mechanisms located in the periaqueductal grey.",
+        "doi": "10.1111/bph.14934",
+        "year": "2020",
+        "abstract_sha256": "c08393b0d76d8add913e2d23b807791a492ebdc5d7783f2d3c72ab52c3b98dd5",
+        "observed_at": "2026-12-14T16:11:45.872715Z",
+        "scope": "abstract",
+        "study_context": "大鼠中腦導水管周圍灰質，功能影像、神經傳導物質與行為研究。",
+        "finding": "研究支持 AM404 相關訊號途徑及 GABA、麩胺酸釋放，不能將每一節點視為直接結合標的。",
+        "species": "rat",
+        "intervention": "paracetamol with pathway inhibitors",
+        "endpoints": [
+          "functional connectivity",
+          "neurotransmitter release",
+          "behavioural analgesia"
+        ],
+        "implicated_pathway": [
+          "TRPV1",
+          "mGlu5",
+          "PLC",
+          "DAGL",
+          "CB1"
+        ]
+      },
+      {
+        "pmid": "29273526",
+        "title": "Activation of the capsaicin-receptor TRPV1 by the acetaminophen metabolite N-arachidonoylaminophenol results in cytotoxicity.",
+        "doi": "10.1016/j.lfs.2017.12.024",
+        "year": "2018",
+        "abstract_sha256": "352bf4e1a6741ff340a099e65b56a2aafaff28e1d81a5c621957ffaa8e636d25",
+        "observed_at": "2026-12-14T16:11:45.872715Z",
+        "scope": "abstract",
+        "study_context": "重組人類 TRPV1 細胞實驗，另有齧齒類背根神經節神經元觀察。",
+        "finding": "AM404 在細胞模型可活化人類 TRPV1。這是體外反應條件，並非人體止痛閾值。",
+        "model": "recombinant_human_TRPV1_HEK293",
+        "ligand": "AM404",
+        "endpoint": "channel_activation",
+        "concentration_operator": ">",
+        "concentration_umol_per_l": 1
+      }
+    ],
+    "clinical_target": null,
+    "product_effect": "not_established",
+    "review": "unreviewed",
+    "limitation": "人體腦脊髓液檢出 AM404，不能由動物行為或重組通道反應認定人體止痛標的。檢體濃度和細胞暴露不可直接換算成產品療效、劑量或交互作用。僅核對摘要，未獨立覆核。",
+    "next_step": "查同一人體研究的給藥途徑、作用部位游離暴露、受體參與及止痛終點。確認前保留多重機制。"
+  }
+}

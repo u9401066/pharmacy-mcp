@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Trace acetaminophen and AM404](docs/curation.md#am404). Agents can check four primary studies across 774 mapped permits. Human metabolite detection, animal responses and cell experiments have separate endpoints.
 - [Prioritize mechanism research](docs/curation.md#target-followup) by counting overlapping permits and checking which receptor studies, label sections and conflicting findings are already available.
 - [Match the insert to the package](docs/curation.md#cross-checked-imprints). An agent can trace six ingredients for permit 017425. Two inserts for 009495 name different manufacturers, so product inference stops.
 - [Check chlorpheniramine stereochemistry](docs/curation.md#maleate-names) across three Taiwanese products. A fourth still lacks a specification for its licorice extract.
