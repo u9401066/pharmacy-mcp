@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+047884 的[六份仿單](../docs/architecture/ddi-evidence.md#tolton-history)均已對讀。改查原申請案引文、核准勘誤與膠囊殼規格。未取得前維持成分未解與積蓄差異。
+
 [047884 試驗追溯](../docs/architecture/ddi-evidence.md#unnamed-trial)已排除 48 人試驗，餘九篇須找可讀版本，另有 90 筆本輪未逐篇判定。先查原刊及引用關係，保留兩篇 Turek 書目可能重疊的不確定性。不得用可取得旗標替代正文核對。
 
 [第 91 版](../docs/curation.md#selected-sections)沿用 r12、健保 r2。六份其他格式完成選段查詢。以 psychomotor 待辦重播 128 組，121 組連到 122 篇，仍有 7 組未連結。047884 不要用 15 人的交互作用研究或 13 人的成分研究對應 120 人未具名試驗。

@@ -36,6 +36,21 @@
 
 重查時將每筆 `searches` 的 query、sources、limit、output_format 交給 PubMed Search MCP 的 `unified_search`，與當日 PMID 清單比對。對選定的 PMID 用 `fetch_article_details` 核對書目及摘要，缺摘要者用 `get_fulltext` 檢視實際內容。新結果另存觀測時間與指紋。兩篇 Turek 署名的文章標題近似，僅憑書目無法判定是否共用受試者。取得可核對的正文後，須比對病況分布、受試人數、分組及終點，並追查仿單的引用關係。未確認前 `label.pmid` 維持空值。
 
+## Tolton history
+
+**六份仿單重述一組數字，能算幾篇原始研究？** 目前可確認的原始研究仍為零。衛署藥製字第047884號[六份文件的逐件紀錄](audits/tw-20261214-tolton-history-r12-v91.json)涵蓋當期頁、兩個歷史電子頁及三份 PDF。六份都有上節所列的六類人數、兩個分數及互相抵觸的積蓄敘述。未辨識出可連結原文的引文。資料庫保留原始研究數未知、未解差異與成分映射停止狀態。
+
+| 文件 | 如何重查 | 劑型、單位與膠囊殼 |
+|---|---|---|
+| [當期](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047884號)、[37198](https://mcp.fda.gov.tw/im_detail_1/衛署藥製字第047884號?item=37198)、[8706](https://mcp.fda.gov.tw/im_detail_1/衛署藥製字第047884號?item=8706) | 第 5.1.1(3)、10.1(2–3) 節。歷史連結同列更新時間依序為民國 115/11/02、113/08/19 | 第 1.1 節每粒 acetaminophen 350 mg 和 carisoprodol 175 mg。第 1.2 節將 026824、033670 放在一組，另列 060449。兩組均有明膠 |
+| [檔名含 105-08-31](https://mcp.fda.gov.tw/insert/pdfcasefile/i_fe5c3dbc-c975-4517-97f5-83fda26cdd43) | 頁 1、3 可核證號 | 品名是膠囊，成分欄疑似「每碇含有」。保留 350 與 175 mg 的列示值，停止換算。可見硬空膠囊殼及明膠 |
+| [檔名含 109-10-12](https://mcp.fda.gov.tw/insert/pdfcasefile/i_719d3b7e-2e29-41fa-9790-b0634d8c2369) | 頁 1、2 可核證號 | 每粒 350 與 175 mg。與前份都列出微晶纖維素 #101 和 #102 |
+| [檔名含 110-09-01](https://mcp.fda.gov.tw/insert/pdfcasefile/i_e00d43e3-1121-40bc-8da4-1831b814d3ba) | 頁 2 可核證號 | 每粒 350 與 175 mg。頁 1 可見 Silcron G-100 與 Primojel，未見膠囊殼證號 |
+
+三份 PDF 都按實際頁序查頁 1「作用」第 2、3 點及頁 2「注意事項」第 3 點。檔名和網頁更新時間無法確定核准生效日。僅能確認標示差異，不能指定供應商或認定實際換料。須再查原申請案引文、核准勘誤和空膠囊規格。
+
+**重播方式**　按 [v66 清單](audits/tw-history-inventory-r11-v66.json)比對六份文件的 12 筆觀測，另核[後兩次當期頁](audits/tw-20261214-carisoprodol-trial-r12-v91.json)。逐一比對原件 SHA-256，變動另存。電子頁以 UTF-8 解碼、去掉 HTML 註解與標籤、還原字元實體並移除空白。由「1.1有效成分及含量」起，取至「1.3劑型膠囊劑」之前，再以 UTF-8 計算 SHA-256。八次電子頁觀測的這個區段相同。三份 PDF 各兩次原件指紋相同，共讀七頁影像，未獨立覆核。本表供來源追查，未改寫隨包資料。
+
 ## Formulation arms
 
 [第 90 版](../curation.md#label-precautions)按每張藥證分開標示併用警語和原章節。產品仿單提及抗凝血劑，仍須另查特定成分、交互作用配對與原始研究。
