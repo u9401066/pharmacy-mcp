@@ -8,8 +8,9 @@ from pathlib import Path
 from tw_formulation_variants import observation
 
 from pharmacy_mcp.domain.models.tw_formulation import (
-    FormulationBatch,
+    PageBatch,
     PageFormula,
+    PageStop,
     page_basis,
     rows_digest,
 )
@@ -83,11 +84,32 @@ def transcribe(permit, page):
     )
 
 
+def page_stop(page, form, rows_sha256):
+    return PageStop(
+        url=page["url"],
+        section="PDF p.1",
+        jurisdiction="TW",
+        effective_on=None,
+        review="unreviewed",
+        reason=page["stop"],
+        next_step=page["next_step"],
+        form=form,
+        rows_sha256=rows_sha256,
+        **page["latest"],
+    )
+
+
 def verify_pages(folder, batch):
     pages = ledger(folder)
     if batch.permits.keys() != {p for p, page in pages.items() if "stop" not in page}:
         raise ValueError("Changed transcription set")
+    if batch.stops.keys() != {p for p, page in pages.items() if "stop" in page}:
+        raise ValueError("Changed page stops")
     for permit, page in pages.items():
+        if (stop := batch.stops.get(permit)) and stop != page_stop(
+            page, stop.form, stop.rows_sha256
+        ):
+            raise ValueError("Changed stop evidence")
         raw, meta = observation(folder / (permit + ".pdf"))
         if (
             not raw.startswith(b"%PDF-")
@@ -130,6 +152,7 @@ def collect(prior, current, r4, r11):
     ):
         raise ValueError("Changed baseline or exports")
     permits = {}
+    stops = {}
     for (permit, page), *records in zip(
         pages.items(), *(data for _, data in snapshots), strict=True
     ):
@@ -151,10 +174,14 @@ def collect(prior, current, r4, r11):
         edges = records[0]["edges"]
         if [e["row"] for e in edges if e["source"] == 43] != gaps[permit]["rows"]:
             raise ValueError(f"Changed rows for {permit}")
-        if "stop" in page:
-            continue
         (form,) = [e["attributes"]["劑型"] for e in edges if e["source"] == 37]
         rows = [e["attributes"] for e in edges if e["source"] == 43]
+        if "stop" in page:
+            stop = page_stop(page, form, rows_digest(rows))
+            if any(stop.conflict(record) for record in records):
+                raise ValueError(f"Changed evidence for {permit}")
+            stops[permit] = stop
+            continue
         item = PageFormula(
             **transcribe(permit, page), form=form, rows_sha256=rows_digest(rows)
         )
@@ -162,8 +189,12 @@ def collect(prior, current, r4, r11):
             if reason := item.conflict(record):
                 raise ValueError(f"{permit} {reason}")
         permits[permit] = item
-    batch = FormulationBatch(
-        version="tw-profile/18", base_sha256=digest, exports=exports, permits=permits
+    batch = PageBatch(
+        stops=stops,
+        version="tw-profile/18",
+        base_sha256=digest,
+        exports=exports,
+        permits=permits,
     )
     verify_pages(current, batch)
     return batch

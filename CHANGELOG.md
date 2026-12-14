@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Profile v18](docs/curation.md) adds 27 unreviewed image-based formulas, bringing coverage to 1,092 of 1,402 permits (77.89%). Agents can retrieve the reasons for 11 stops. 310 permits remain unresolved.
 - [Page transcriptions](docs/curation.md) track 38 image-only TFDA files. The narrative and ingredient list disagree for permit 031762, so mapping stops.
 - [Profile v17](docs/curation.md) verified ten more combinations, reaching 1,065 of 1,402 permits (75.96%). Permit 041827 passes. A strength discrepancy blocks 041828. 337 permits remain unresolved.
 - [Profile v16](docs/curation.md) resolved 18 of 32 combinations after ingredient identification. Coverage reached 1,055 of 1,402 permits (75.25%). Permit 026510 preserves 48 rows across six groups with eight shared ingredients per capsule.

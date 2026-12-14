@@ -7,7 +7,11 @@ from pathlib import Path
 
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
-from pharmacy_mcp.domain.models.tw_formulation import VariantFormula
+from pharmacy_mcp.domain.models.tw_formulation import (
+    PageBatch,
+    PageFormula,
+    VariantFormula,
+)
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
 CASES = [
@@ -101,6 +105,13 @@ async def replay():
         p: d for batch in book.formula_batches() for p, d in batch.permits.items()
     }
     additional = [(p, "mapped", None, None) for p in formulas]
+    stops = {
+        p: v
+        for b in book.combinations
+        if isinstance(b, PageBatch)
+        for p, v in b.stops.items()
+    }
+    additional.extend((p, "ambiguous", None, None) for p in stops)
     additional.extend(
         (p, "ambiguous", None, None)
         for p in [
@@ -140,6 +151,17 @@ async def replay():
         product = data["products"][0]
         if product["mapping"] != expected:
             raise ValueError(f"Review mapping change for {permit}")
+        if permit in stops:
+            stop = stops[permit]
+            if (
+                product.get("page_stop") != stop.model_dump(mode="json")
+                or product.get("formulation_stop") != stop.reason
+                or product["mechanisms"]
+                or product["interaction_queries"]
+                or not any(s.version == stop.document_sha256 for s in response.sources)
+                or not any(stop.next_step in w for w in response.warnings)
+            ):
+                raise ValueError(f"Missing stop evidence for {permit}")
         if permit in formulas:
             doc = formulas[permit]
             if (
@@ -159,7 +181,24 @@ async def replay():
                 != sorted(c["row"] for c in product["components"])
             ):
                 raise ValueError(f"Missing variant rows for {permit}")
+        if isinstance(formulas.get(permit), PageFormula) and not any(
+            "逐欄轉錄" in w for w in response.warnings
+        ):
+            raise ValueError(f"Missing unreviewed disclosure for {permit}")
         summary[permit] = {
+            **(
+                {
+                    "formulation_stop": stops[permit].reason,
+                    "page_sha256": stops[permit].document_sha256,
+                }
+                if permit in stops
+                else {}
+            ),
+            **(
+                {"formula_method": doc.method, "review": doc.review}
+                if isinstance(formulas.get(permit), PageFormula)
+                else {}
+            ),
             **(
                 {
                     "formula_basis": formulas[permit].basis,

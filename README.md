@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Profile v18](docs/curation.md) adds 27 unreviewed image-based formulas, bringing coverage to 1,092 of 1,402 permits (77.89%). Agents can retrieve the reasons for 11 stops. 310 permits remain unresolved.
+
 [Page transcriptions](docs/curation.md) track 38 image-only TFDA files. The narrative and ingredient list disagree for permit 031762, so mapping stops.
 
 [Profile v17](docs/curation.md) verified ten more combinations, reaching 1,065 of 1,402 permits (75.96%). Permit 041827 passes. A strength discrepancy blocks 041828. 337 permits remain unresolved.

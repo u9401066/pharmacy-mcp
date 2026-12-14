@@ -15,7 +15,7 @@ from pharmacy_mcp.domain.models.response import (
     ResponseStatus,
     SourceReference,
 )
-from pharmacy_mcp.domain.models.tw_formulation import FormulationBatch
+from pharmacy_mcp.domain.models.tw_formulation import FormulationBatch, PageBatch
 from pharmacy_mcp.domain.models.tw_profile import (
     MechanismBatch,
     ProfileFilters,
@@ -50,6 +50,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214j",
         "20261214d-formulas",
         "20261214e-formulas",
+        "20261214f-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -57,8 +58,9 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         date = key.removesuffix("-formulas")
         if date != key:
             raw = data.joinpath(f"tw_profile_formulations_{date}.json").read_bytes()
+            model = PageBatch if key == "20261214f-formulas" else FormulationBatch
             book = book.with_formulas(
-                FormulationBatch.model_validate_json(raw), digest.hexdigest()
+                model.model_validate_json(raw), digest.hexdigest()
             )
         else:
             raw = data.joinpath(f"tw_profile_mechanisms_{date}.json").read_bytes()
@@ -131,7 +133,18 @@ class TaiwanProfileProvider:
             if s["id"] in {34, 36, 37, 39, 43, 104, 105, 106}:
                 cite(f"TFDA export {s['id']}", s["url"], s["sha256"])
         for p in data["products"]:
+            if stop := p.get("page_stop"):
+                cite(
+                    p["permit"] + " · " + stop["section"],
+                    stop["url"],
+                    stop["document_sha256"],
+                )
+                warnings.append(p["permit"] + " 暫停映射。" + stop["next_step"])
             if formula := p.get("formulation"):
+                if formula.get("method") == "agent_page_transcription":
+                    warnings.append(
+                        "仿單影像由 Agent 逐欄轉錄，尚未獨立覆核。僅支持列示成分，請核對原頁。"
+                    )
                 if "variant_rows" in p:
                     warnings.append(
                         "各處方標示分組核對後只列共通有效成分。禁止將不同組別的含量相加，不推論賦形劑、供應或可替代性。"

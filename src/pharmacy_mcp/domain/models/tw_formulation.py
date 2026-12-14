@@ -49,16 +49,84 @@ def rows_digest(rows: list[dict[str, str]]) -> str:
     ).hexdigest()
 
 
-class Formula(BaseModel):
+class FormulaSource(BaseModel):
     model_config = ConfigDict(extra="forbid")
     url: str
-    section: Literal["1.1", "PDF p.1 成分"]
+    section: Literal["1.1", "PDF p.1 成分", "PDF p.1"]
     jurisdiction: Literal["TW"]
     observed_at: AwareDatetime
     effective_on: None
     document_sha256: Digest
     rows_sha256: Digest
     form: str
+
+    def valid_link(self, permit: str) -> bool:
+        if self.section == "1.1":
+            return self.url == "https://mcp.fda.gov.tw/exportpdf/" + permit
+        return bool(
+            re.fullmatch(
+                r"https://mcp\.fda\.gov\.tw/insert/pdfcasefile/i_[a-f0-9-]{36}\?c=2",
+                self.url,
+            )
+        )
+
+    def source_conflict(self, record: dict[str, Any]) -> str | None:
+        if record.get("facts_truncated") or any(
+            f.get("origin") == "label"
+            and (
+                f.get("document_sha256") != self.document_sha256
+                or f.get("url") != self.url
+            )
+            for f in record.get("facts", [])
+        ):
+            return "label_version"
+        links = [
+            e["attributes"]["insert_urls"] for e in record["edges"] if e["source"] == 39
+        ]
+        forms = [e["attributes"]["劑型"] for e in record["edges"] if e["source"] == 37]
+        if (
+            record["edges_truncated"]
+            or links != [[self.url]]
+            or not self.valid_link(record["permit"])
+            or forms != [self.form]
+        ):
+            return "source_or_form"
+        return None
+
+    def conflict(self, record: dict[str, Any]) -> str | None:
+        if reason := self.source_conflict(record):
+            return reason
+        rows = [e["attributes"] for e in record["edges"] if e["source"] == 43]
+        if reason := self.check_rows(rows):
+            return reason
+        if self.rows_sha256 != rows_digest(rows):
+            return "changed_row"
+        return None
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        return None if len(rows) in (5, 6) else "component_set"
+
+
+class PageStop(FormulaSource):
+    section: Literal["PDF p.1"]
+    review: Literal["unreviewed"]
+    reason: Literal[
+        "basis_typo",
+        "no_insert",
+        "unclear_permit",
+        "coating",
+        "no_permit",
+        "effervescent",
+        "extra_identifier",
+        "heading",
+        "component_form",
+        "narrative",
+    ]
+    next_step: str = Field(min_length=1)
+
+
+class Formula(FormulaSource):
+    section: Literal["1.1", "PDF p.1 成分"]
     basis: Basis
     mg_by_code: dict[Code, Amount] = Field(min_length=5, max_length=6)
 
@@ -72,43 +140,6 @@ class Formula(BaseModel):
         if any(Decimal(n) <= 0 for n in self.mg_by_code.values()):
             raise ValueError("Nonpositive label amount")
         return self
-
-    def valid_link(self, permit: str) -> bool:
-        if self.section == "1.1":
-            return self.url == "https://mcp.fda.gov.tw/exportpdf/" + permit
-        return bool(
-            re.fullmatch(
-                r"https://mcp\.fda\.gov\.tw/insert/pdfcasefile/i_[a-f0-9-]{36}\?c=2",
-                self.url,
-            )
-        )
-
-    def conflict(self, record: dict[str, Any]) -> str | None:
-        if record.get("facts_truncated") or any(
-            f.get("origin") == "label"
-            and (
-                f.get("document_sha256") != self.document_sha256
-                or f.get("url") != self.url
-            )
-            for f in record.get("facts", [])
-        ):
-            return "label_version"
-        edges = record["edges"]
-        links = [e["attributes"]["insert_urls"] for e in edges if e["source"] == 39]
-        forms = [e["attributes"]["劑型"] for e in edges if e["source"] == 37]
-        if (
-            record["edges_truncated"]
-            or links != [[self.url]]
-            or not self.valid_link(record["permit"])
-            or forms != [self.form]
-        ):
-            return "source_or_form"
-        rows = [e["attributes"] for e in edges if e["source"] == 43]
-        if reason := self.check_rows(rows):
-            return reason
-        if self.rows_sha256 != rows_digest(rows):
-            return "changed_row"
-        return None
 
     def check_rows(self, rows: list[dict[str, str]]) -> str | None:
         bases = {r["處方標示"] for r in rows}
@@ -277,6 +308,8 @@ class FormulationBatch(BaseModel):
 
     @model_validator(mode="after")
     def check_sources(self) -> FormulationBatch:
+        if self.version == "tw-profile/18" and not isinstance(self, PageBatch):
+            raise ValueError("Missing page stops")
         allowed = {
             "tw-profile/11": (Formula,),
             "tw-profile/13": (Formula,),
@@ -293,4 +326,18 @@ class FormulationBatch(BaseModel):
             for p, f in self.permits.items()
         ):
             raise ValueError("Invalid formulation evidence")
+        return self
+
+
+class PageBatch(FormulationBatch):
+    version: Literal["tw-profile/18"]
+    stops: dict[str, PageStop] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def separate_outcomes(self) -> PageBatch:
+        if self.permits.keys() & self.stops.keys() or any(
+            not re.fullmatch(r"衛[部署]藥製字第[0-9]{6}號", p) or not stop.valid_link(p)
+            for p, stop in self.stops.items()
+        ):
+            raise ValueError("Invalid or overlapping page stops")
         return self

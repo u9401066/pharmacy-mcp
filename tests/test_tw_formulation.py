@@ -408,3 +408,76 @@ def test_image_page_requires_pinned_transcription_and_explicit_units(monkeypatch
             transcribe(permit, bad)
     with pytest.raises(ValueError, match="Changed evidence"):
         ops["pinned"]("tw-scan-pages-r11-v18.json", "0" * 64)
+
+
+def test_page_batch_preserves_basis_and_explains_stops_only_on_matching_sources():
+    from pharmacy_mcp.domain.models.tw_formulation import PageBatch
+
+    old, digest = load_profiles("20261214e-formulas")
+    book, _ = load_profiles("20261214f-formulas")
+    batch = book.combinations[-1]
+    assert isinstance(batch, PageBatch)
+    assert type(book).model_validate_json(book.model_dump_json()) == book
+    partial = book.model_dump()
+    del partial["combinations"][-1]["stops"]
+    with pytest.raises(ValueError, match="Missing page stops"):
+        type(book).model_validate(partial)
+    assert old.with_formulas(batch, digest) == book
+    assert len(batch.permits) == 27 and len(batch.stops) == 11
+    per_gram = batch.permits["衛部藥製字第059712號"]
+    assert per_gram.basis == "g" and per_gram.mg_by_code["4800001010"] == "12.5"
+    pack = batch.permits["衛署藥製字第029914號"]
+    assert pack.basis == "pack_2.5g"
+    assert pack.check_rows([{"處方標示": "Each gram contains:"}]) == "basis"
+    assert (
+        batch.permits["衛署藥製字第049576號"].check_rows(
+            [{"處方標示": "Each S.C. tablet contains:"}]
+        )
+        == "basis"
+    )
+    with pytest.raises(ValueError):
+        PageBatch.model_validate(
+            {
+                **batch.model_dump(),
+                "stops": {next(iter(batch.permits)): next(iter(batch.stops.values()))},
+            }
+        )
+    permit = "衛署藥製字第031762號"
+    stop = batch.stops[permit]
+    codes = {
+        code: spelling
+        for item in book.ingredients.values()
+        for code, spelling in item.names.items()
+    }
+    rows = [{"成分代碼": c, "成分名稱": codes[c]} for c in per_gram.mg_by_code]
+    clone = book.model_copy(deep=True)
+    clone.combinations[-1].stops[permit].rows_sha256 = rows_digest(rows)
+    record = {
+        "permit": permit,
+        "formula_exports": batch.exports[0],
+        "facts": [],
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "edges": [
+            {"source": 39, "attributes": {"insert_urls": [stop.url]}},
+            {"source": 37, "attributes": {"劑型": stop.form}},
+        ]
+        + [{"source": 43, "attributes": r, "row": i} for i, r in enumerate(rows, 1)],
+    }
+    result = clone.resolve(record)
+    assert (
+        result["formulation_stop"] == "narrative"
+        and result["page_stop"]["review"] == "unreviewed"
+    )
+    for change in [
+        {"formula_exports": {}},
+        {
+            "facts": [
+                {"origin": "label", "kind": "indication", "document_sha256": "0" * 64}
+            ]
+        },
+        {"edges": record["edges"][1:]},
+    ]:
+        stopped = clone.resolve({**record, **change})
+        assert stopped["mapping"] == "ambiguous" and "page_stop" not in stopped
+        assert not stopped["mechanisms"] and not stopped["interaction_queries"]

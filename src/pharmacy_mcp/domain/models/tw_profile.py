@@ -8,7 +8,11 @@ from typing import Annotated, Any, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
-from pharmacy_mcp.domain.models.tw_formulation import FormulationBatch, VariantFormula
+from pharmacy_mcp.domain.models.tw_formulation import (
+    FormulationBatch,
+    PageBatch,
+    VariantFormula,
+)
 from pharmacy_mcp.domain.models.tw_graph import normalize
 
 Record = dict[str, Any]
@@ -289,10 +293,11 @@ class Profiles(Strict):
         "tw-profile/15",
         "tw-profile/16",
         "tw-profile/17",
+        "tw-profile/18",
     ]
     formulas: FormulationBatch | None = None
     variants: FormulationBatch | None = None
-    combinations: tuple[FormulationBatch, ...] = ()
+    combinations: tuple[PageBatch | FormulationBatch, ...] = ()
     observed: str
     mapping_source: Record
     ingredients: dict[str, Ingredient]
@@ -444,11 +449,14 @@ class Profiles(Strict):
                 ("tw-profile/13", "tw-profile/14"),
                 ("tw-profile/15", "tw-profile/16"),
                 ("tw-profile/16", "tw-profile/17"),
+                ("tw-profile/17", "tw-profile/18"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
             or bool(self.variants)
-            != (batch.version in {"tw-profile/16", "tw-profile/17"})
-            or len(self.combinations) != (1 if batch.version == "tw-profile/17" else 0)
+            != (batch.version in {"tw-profile/16", "tw-profile/17", "tw-profile/18"})
+            or len(self.combinations)
+            != {"tw-profile/17": 1, "tw-profile/18": 2}.get(batch.version, 0)
+            or (batch.version == "tw-profile/18") != isinstance(batch, PageBatch)
             or batch.base_sha256 != base_sha256
         ):
             raise ValueError("Mismatched formulation baseline")
@@ -463,6 +471,10 @@ class Profiles(Strict):
             if any(
                 prior.exports != batch.exports
                 or prior.permits.keys() & batch.permits.keys()
+                or (
+                    isinstance(batch, PageBatch)
+                    and prior.permits.keys() & batch.stops.keys()
+                )
                 for prior in self.formula_batches()
             ):
                 raise ValueError("Conflicting formulation extension")
@@ -470,7 +482,7 @@ class Profiles(Strict):
                 return self.model_copy(
                     update={"variants": batch, "version": batch.version}, deep=True
                 )
-            if batch.version in {"tw-profile/16", "tw-profile/17"}:
+            if batch.version in {"tw-profile/16", "tw-profile/17", "tw-profile/18"}:
                 return self.model_copy(
                     update={
                         "combinations": (*self.combinations, batch),
@@ -627,6 +639,18 @@ class Profiles(Strict):
                     }
             else:
                 result["formulation_stop"] = conflict or reason
+        if not formula and reason == "ambiguous":
+            for prior in self.combinations:
+                if isinstance(prior, PageBatch) and (
+                    stop := prior.stops.get(record["permit"])
+                ):
+                    if record.get("formula_exports") not in prior.exports:
+                        result["formulation_stop"] = "source_version"
+                    elif mismatch := stop.conflict(record):
+                        result["formulation_stop"] = mismatch
+                    else:
+                        result["formulation_stop"] = stop.reason
+                        result["page_stop"] = stop.model_dump(mode="json")
         for component in components:
             evidence = self.alias_sources.get(component["raw"]["成分代碼"])
             if component["ingredient"] and evidence:
