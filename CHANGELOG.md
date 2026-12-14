@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Add an offline follow-up report linking open DDI questions to regulatory reviews, evidence limitations, case reports and human PK tables.
 - [Chisionhon granules](docs/curation.md#granule-materials) have 12 declared ingredients per gram. Four can be queried for interactions. Eight botanical materials retain their labeled masses and remain unassessed.
 - Package six Taiwan reference files in the evidence archive and reject conflicting loose copies.
 - [Recukan capsules](docs/curation.md#capsule-variants) have 12 registration rows and six active ingredients per capsule. The agent can trace both groups and query each ingredient once.

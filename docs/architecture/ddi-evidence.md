@@ -1,5 +1,25 @@
 # 交互作用機制圖譜與文獻回查
 
+## Current follow-up
+
+[本次追查清單](audits/ddi-20261214-actions-v68.json)以[原始搜尋待辦](audits/ddi-20261214-xanthine-queue.json)為基線，逐一重播 14 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，五組沿用原先的追查方向。這次整理沒有新增原始研究，8 項終點與 6 項差異仍未解。
+
+| 後續證據 | 組數 | 判讀例 |
+|---|---:|---|
+| 藥審報告 | 4 | conivaptan 與 digoxin 已取得試驗表，仍須確認 048 的採樣與濃度定義 |
+| 來源適用範圍 | 2 | boceprevir 與其他 statin 的測量不能替代 simvastatin |
+| 病例 | 1 | simvastatin 與 voriconazole 的病例沒有發生率分母 |
+| 藥動學表格 | 2 | edoxaban 與 itraconazole 的數值衝突仍在，禁止回填比值 |
+| 原始查證紀錄 | 5 | apixaban 與 heparin 仍須確認實際同時暴露與出血事件分母 |
+
+```sh
+uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-xanthine-queue.json .cache/actions.json
+cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-v68.json
+```
+
+輸出使用新檔名。來源清單和本機圖譜不一致、結果截斷、雙向資料不同或衝突消失時停止。新搜尋批次需另行建立 review-queue 並比較差異，保留歷史清單。藥審、表格、病例及範圍資料各自固定來源指紋。這份衍生清單保留在 Git，可由原始碼發行包重建。
+
+
 ## Endpoint scope
 
 以 `{"query":"衛署藥製字第043151號","sources":["tw-profile"],"context":{"interactor":"boceprevir"}}` 或 `{"query":"simvastatin","sources":["ddi-evidence"],"context":{"partner":"boceprevir"}}` 查詢。看 `endpoint_scope.rows` 的 claim、basis、sources 及 stop。來源版本以原件 SHA-256 識別，觀測日 2026-12-14，未確認生效日留空。歷史歐盟文件不代表台灣現行許可或供應。

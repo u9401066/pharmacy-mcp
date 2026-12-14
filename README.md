@@ -35,6 +35,8 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Chisionhon granules](docs/curation.md#granule-materials) have 12 declared ingredients per gram. Four can be queried for interactions. Eight botanical materials retain their labeled masses and remain unassessed.
 
+[Interaction follow-up](docs/architecture/ddi-evidence.md#current-follow-up) links 14 open questions to the next evidence needed. Nine have supplementary sources.
+
 [Historical insert inventory](docs/curation.md#history-inventory) covers all 182 unresolved permits in v66. Three of 89 PDF links repeat a file for the same permit.
 
 **What can a downstream agent reuse?** The [antibiotic handoff](docs/antibiotic-handoff.md) preserves ingredients, forms, units and missing fields. [Study links](docs/architecture/ddi-evidence.md) cover 110 of 117 interaction pairs. Eight endpoints lack evidence and six discrepancies remain open. Count pairs, endpoints and discrepancies separately.

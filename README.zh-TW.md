@@ -27,6 +27,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [明通治傷風顆粒](docs/curation.md#granule-materials)逐項核對每公克 12 項含量。四項可查交互作用，其餘八項只記原料與重量，交互作用未評估。
 
+[交互作用追查](docs/architecture/ddi-evidence.md#current-follow-up)整合 14 組待辦及下一步。九組已有補充來源，仍保留原始問題。
+
 [歷史仿單清單](docs/curation.md#history-inventory)保留第 66 版全部 182 張未解藥證。89 個歷史 PDF 連結中有 3 個指向同證相同檔案。
 
 **如何交給下游 Agent？** [抗生素辨識](docs/antibiotic-handoff.md)保留成分、劑型、單位與未解欄位。[原始研究](docs/architecture/ddi-evidence.md)目前連結 110/117 組，仍有 8 個研究終點缺證和 6 組未解差異。配對、終點與差異分開計數。

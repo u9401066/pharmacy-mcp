@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+續查交互作用時先讀[追查清單](../docs/architecture/ddi-evidence.md#current-follow-up)的 actions，連同原始 queue 比對。不得用已有間接資料消除原終點缺口。
+
 [明通治傷風顆粒](../docs/curation.md#granule-materials)逐項核對每公克 12 項含量。四項可查交互作用，其餘八項只記原料與重量，交互作用未評估。
 
 六份台灣對照檔與機制批次共用 read_batch，維持原始位元組及發行容量門檻。

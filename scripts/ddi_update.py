@@ -149,6 +149,148 @@ def review_queue(through: str | None = None) -> dict:
     }
 
 
+def _follow_up_row(graph, item):
+    """Pair queries supply later evidence outside the append-only PMID history."""
+    from pharmacy_mcp.domain.models.ddi import DDIFilters
+
+    a, b = item["pair"]
+    page = graph.lookup(a, DDIFilters(partner=b), 50)
+    other = graph.lookup(b, DDIFilters(partner=a), 50)
+    if (
+        any(
+            p["snapshot"] != graph.snapshot
+            or any(sorted(c["pair"]) != item["pair"] for c in p["claims"])
+            for p in (page, other)
+        )
+        or page["truncated"]
+        or other["truncated"]
+        or len(page["open_questions"]) != 1
+        or any(
+            page[k] != other[k]
+            for k in (
+                "open_questions",
+                "uncertainty",
+                "regulatory_reviews",
+                "case_reports",
+                "pk_tables",
+                "endpoint_scope",
+            )
+        )
+        or any(
+            sorted({s["pmid"] for c in p["claims"] for s in c.get("studies", [])})
+            != item["linked_pmids"]
+            for p in (page, other)
+        )
+    ):
+        raise ValueError("Incomplete or asymmetric DDI follow-up")
+    question = page["open_questions"][0]
+    if (
+        any(
+            question[k] != item[k]
+            for k in ("pair", "batch", "observed", "scope", "reason", "next_step")
+        )
+        or item["scope"] == "signal"
+        and page["uncertainty"] != "unresolved"
+    ):
+        raise ValueError("Changed question or lost conflict")
+    actions = []
+    if bool(question.get("regulatory_update")) != bool(page["regulatory_reviews"]):
+        raise ValueError("Missing regulatory follow-up")
+    if update := question.get("regulatory_update"):
+        (review,) = page["regulatory_reviews"]
+        actions.append(
+            {
+                "source": "regulatory_review",
+                **update,
+                "url": review["url"],
+                "sha256": review["document_sha256"],
+                "trials": [
+                    {"trial": t["trial_id"], "locator": t["locator"]}
+                    for t in review["trials"]
+                ],
+            }
+        )
+    if update := question.get("scope_update"):
+        evidence = page["endpoint_scope"]
+        actions.append(
+            {
+                "source": "endpoint_scope",
+                **update,
+                "references": list(evidence["sources"].values()),
+            }
+        )
+    for update, case in zip(
+        question.get("case_updates", []), page["case_reports"], strict=True
+    ):
+        if update["doi"] != case["doi"]:
+            raise ValueError("Unrelated case")
+        actions.append({"source": "case_report", **update, "reference": case["pdf"]})
+    if tables := page["pk_tables"]:
+        for row in tables["rows"]:
+            if (
+                row["pmid"] not in item["linked_pmids"]
+                or sorted([row["target"], row["coexposure"]]) != item["pair"]
+            ):
+                raise ValueError("Unrelated PK table")
+            actions.append(
+                {
+                    "source": "pk_table",
+                    "reference": tables["studies"][row["pmid"]]["source"],
+                    **{
+                        k: row[k]
+                        for k in ("pmid", "locator", "remaining", "stop", "next_step")
+                    },
+                }
+            )
+    if not actions:
+        actions.append(
+            {
+                "source": "search_history",
+                "remaining": item["reason"],
+                "next_step": item["next_step"],
+            }
+        )
+    if any(
+        not a["next_step"] or not (a.get("remaining") or a.get("stop")) for a in actions
+    ):
+        raise ValueError("Missing follow-up limits")
+    return {
+        "pair": item["pair"],
+        "scope": item["scope"],
+        "uncertainty": page["uncertainty"],
+        "linked_pmids": item["linked_pmids"],
+        "signals": item["signals"],
+        "actions": actions,
+    }
+
+
+def follow_up(path: Path) -> dict:
+    """Reject a stale queue, then annotate every pending pair without closing any."""
+    from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+
+    raw = path.read_bytes()
+    queue = json.loads(raw)
+    if queue != json.loads(json.dumps(review_queue())):
+        raise ValueError("Regenerate the DDI review queue")
+    graph = load_graph()
+    rows = [_follow_up_row(graph, item) for item in queue["pending"]]
+    return {
+        "queue_sha256": hashlib.sha256(raw).hexdigest(),
+        "snapshot": graph.snapshot,
+        "regulatory_sha256": graph.regulatory_sha256,
+        "scope_sha256": graph.scope.sha256,
+        "case_sha256": graph.case_sha256,
+        "pk_sha256": graph.pk_sha256,
+        "pairs": queue["pairs"],
+        "counts": queue["counts"],
+        "review": "pending_expert_review",
+        "actions_by_source": Counter(
+            action["source"] for row in rows for action in row["actions"]
+        ),
+        "pending": rows,
+    }
+
+
 def plan(
     scope: str, since: date | None, limit: int, extra: Path | None = None
 ) -> list[dict]:
@@ -348,6 +490,11 @@ def pack(cache: Path, review: Path, output: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
+    actions = sub.add_parser(
+        "follow-up", help="Bind the current review queue to later sources"
+    )
+    actions.add_argument("queue", type=Path)
+    actions.add_argument("output", type=Path)
     queue = sub.add_parser("review-queue")
     queue.add_argument("output", type=Path)
     queue.add_argument("--through")
@@ -375,6 +522,8 @@ def main() -> None:
     args = parser.parse_args()
     if args.command == "review-queue":
         write(args.output, review_queue(args.through))
+    elif args.command == "follow-up":
+        write(args.output, follow_up(args.queue))
     elif args.command == "audit":
         write(args.output, audit(args.through))
     elif args.command == "diff":
