@@ -1,0 +1,61 @@
+"""Recomputed curation priorities and failure cases, no network or model."""
+
+import runpy
+from copy import deepcopy
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+OPS = runpy.run_path(str(ROOT / "scripts/curation.py"))
+AUDITS = ROOT / "docs/architecture/audits"
+BASE = AUDITS / "tw-profile-expanded-r4-v3.json"
+
+
+def test_coverage_is_per_permit_and_multi_code_bundles_are_not_double_counted():
+    report, _ = OPS["read"](BASE)
+    result = OPS["queue"](report)
+    assert result["codes"][0] == {
+        "code": "2820000450",
+        "rows": 538,
+        "affected": 455,
+        "single_gap": 39,
+    }
+    assert (
+        len(result["manual_review"])
+        + sum(r["possible_permits"] for r in result["bundles"])
+        == 809
+    )
+    assert result["bundles"][0]["possible_permits"] == 52
+    assert "衛署藥製字第013666號" in result["manual_review"]
+
+
+def test_gate_rejects_unbound_counts_source_drift_and_permit_swaps():
+    report, digest = OPS["read"](BASE)
+    after = deepcopy(report)
+    after["delta"] = {
+        "baseline_sha256": digest,
+        "before": report["mapping"],
+        "resolved": [],
+        "regressed": [],
+    }
+    valid = OPS["gate"]
+    valid(report, after, digest)
+    with pytest.raises(ValueError, match="unbound"):
+        valid(report, after, "0" * 64)
+    for field in ("snapshot", "cohort_sha256"):
+        with pytest.raises(ValueError, match="Incomparable"):
+            valid(report, {**after, field: "0" * 64}, digest)
+    with pytest.raises(ValueError, match="source"):
+        valid(
+            report,
+            {**after, "source": {**report["source"], "sha256": "a" * 64}},
+            digest,
+        )
+    with pytest.raises(ValueError, match="totals"):
+        valid(report, {**after, "mapping": {"mapped": 1402}}, digest)
+    after["delta"]["resolved"] = [after["gaps"][0]["permit"]]
+    after["gaps"][0]["permit"] = "another"
+    after["delta"]["regressed"] = ["another"]
+    with pytest.raises(ValueError, match="regressed"):
+        valid(report, after, digest)

@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[第三期內部維運](docs/curation.md)可依完整藥證排定收錄順序，並攔下來源變更與映射退步。
+
 第二期交接見 evals/phase2/readiness.md。先用 prepare-review 分批取得來源定位，aggregate 需要審閱檔。無審閱或無授權時不得執行對照。下一期從 809 張未解藥證及指定研究終點著手。
 
 交互作用查詢需讀取 open_questions。以 apixaban 併未分段 heparin 為例，研究連結只支持檢驗干擾，出血終點仍缺證。

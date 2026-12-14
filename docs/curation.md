@@ -1,0 +1,35 @@
+# 藥品資料的內部維運
+
+院內查詢只讀已建好的索引。資料團隊與開發 Agent 使用獨立的本機工作流程，透過來源指紋和批次紀錄交接。這些指令不註冊為 MCP 工具，也不把病人查詢記錄轉成收錄待辦。
+
+## 如何決定下一批
+
+```bash
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-expanded-r4-v3.json .cache/priorities.json
+```
+
+先讀 manual_review，再讀 codes 與 bundles。無水咖啡因在 TFDA 43 的 538 個未映射列只代表 455 張不同藥證。其中 39 張只缺這一碼且未見其他停止原因。Chlorpheniramine maleate 的 487 列對應 416 張，但沒有只缺該碼的產品。可按共同缺碼組合分批核實，避免把每個成分的命中數加總為已完成產品數。
+
+| 工作清單 | 如何使用 |
+|---|---|
+| manual_review | 先處理重複成分、名稱衝突、缺碼或超過四項的藥證。以原報告的 permit 和 rows 回原檔。各停止原因可重疊 |
+| codes | rows 為原始缺碼列數，affected 為涉及的不同藥證，single_gap 為可能只需補一碼的藥證 |
+| bundles | 每張僅歸到一個完整缺碼組合。possible_permits 是候選上限，仍須查成分名稱、同義詞衝突、劑型與重複列 |
+
+以衛署藥製字第013666號為例，TFDA 43 第 40599、40600 列分別標註黃色錠與白色錠，同為 acetaminophen。查核時要保留每錠的標示，禁止直接相加，也不能只因名稱相同就去重。映射維持 ambiguous。
+
+## 更新前後怎麼比
+
+固定來源版本，使用 [成分對照重播](agent-plugin.md#定位不完整的成分)的 tw_profile_gaps.py 指定 --baseline 及 --compact，另存報告。只有在來源、快照、藥證集合及代碼群組都相同時才可比較映射增量。將新版報告和原報告交給維運工具。
+
+```bash
+uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json
+```
+
+程式重算每張已補與退步的藥證，核對原報告 SHA-256 和數量。先前完整者退步、列號重複、來源改版或差異失配會停止，不建立輸出。這只核對結構與來源關聯。仍須用原始 TFDA 匯出與本機資料庫重新產生候選，核對仿單欄位並保留獨立審閱狀態。來源有更新時另建快照及新群組，不能把版本差異算成補件效果。保留上一版檔案與提交，若有異常可重新選用前一組程式、資料及快照。
+
+## 其他內部能力
+
+- 來源建檔以原始版本、雜湊、章節、司法管轄區及觀測日期為單位。藥證、成分、原始研究、交互作用終點及產品異動各自有分母。維持來源變更、編碼衝突與缺證三種待辦。
+- 查核交互作用先看 [研究取證流程](architecture/ddi-evidence.md)。資料收錄與查詢輸出分開。研究命中須確認對象、途徑、對照、時間與終點後才可建立關聯。
+- 正式評測沿用[獨立審閱流程](../evals/phase2/readiness.md)。公開回歸題不得用於宣稱盲測效果。外部發布前另核對可再散布權利。
