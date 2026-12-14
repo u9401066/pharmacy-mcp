@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/53"
+    assert data["schema"] == "tw-profile/54"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -431,6 +431,15 @@ async def test_phase3_matching_retains_raw_form_and_fails_on_duplicate(
     assert item["components"][0]["raw"]["成分名稱"] == "CAFFEINE ANHYDROUS"
     assert set(item["mechanisms"]) == {"chlorpheniramine", "caffeine"}
     assert item["mechanisms"]["caffeine"]["target"] is None
+    pet = item["mechanisms"]["caffeine"]["receptor_studies"]
+    assert pet["clinical_target"] is None and pet["product_effect"] == "not_established"
+    a, b = pet["studies"]
+    assert a["displacement_percent_range"] == [5, 44] and not a["coffee_groups"]
+    assert (
+        b["displacement_percent_range"] is None
+        and b["coffee_groups"][1]["mean_occupancy_percent"] == 65.1
+    )
+    assert "receptor_studies" not in item["mechanisms"]["chlorpheniramine"]
     assert not item["us_references"]
     assert (await read(harness, "L"))["products"][0]["mapping"] == "ambiguous"
     assert (await read(harness, "M"))["products"][0]["mapping"] == "unknown"
@@ -2777,7 +2786,7 @@ def test_extract_inputs_do_not_add_to_sachet_or_authorize_a_daily_conversion():
     from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
     before, digest = load_profiles("20261214u")
-    book, _ = load_profiles()
+    book, _ = load_profiles("20261214v")
     batch = MechanismBatch.model_validate_json(
         read_batch("tw_profile_mechanisms_20261214v.json")
     )
@@ -2958,3 +2967,38 @@ def test_extract_inputs_do_not_add_to_sachet_or_authorize_a_daily_conversion():
         setattr(altered.mixtures[permit], key, value)
         with pytest.raises(ValueError, match="mixture evidence"):
             before.extend(altered, digest)
+
+
+def test_receptor_and_borneol_evidence_do_not_override_missing_identity():
+    from pharmacy_mcp.domain.models.tw_mixture import CHISO, LONGCOSO
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, digest = load_profiles("20261214v")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214w.json")
+    )
+    new = old.extend(batch, digest)
+    assert new == load_profiles("20261214w")[0]
+    assert (
+        old.caffeine_pet is None
+        and new.ingredients["caffeine"] == old.ingredients["caffeine"]
+    )
+    assert new.mixtures[LONGCOSO].product_isomer is None
+    assert new.mixtures[CHISO].label_mg["Moschus"] == "0.1"
+    assert new.mixtures[LONGCOSO].stop == "stereochemistry"
+    assert new.mixtures[CHISO].stop == "extra_label_ingredient"
+    for p in (LONGCOSO, CHISO):
+        assert not new.mixtures[p].materials()
+        edited = batch.model_copy(deep=True)
+        edited.mixtures[p].stop = None
+        with pytest.raises(ValueError, match="mixture evidence"):
+            old.extend(edited, digest)
+    altered = batch.model_copy(deep=True)
+    altered.caffeine_pet.studies[1].displacement_percent_range = (5, 44)
+    with pytest.raises(ValueError, match="PET evidence"):
+        old.extend(altered, digest)
+    altered = batch.model_copy(deep=True)
+    altered.caffeine_pet.studies[1].coffee_groups[0].n = 5
+    with pytest.raises(ValueError, match="PET evidence"):
+        old.extend(altered, digest)

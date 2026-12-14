@@ -110,3 +110,62 @@ class PackCheck(Strict):
                 for r in rows
             )
         )
+
+
+class CoffeeGroup(Strict):
+    n: int = Field(strict=True, gt=0)
+    caffeine_mg: float = Field(gt=0, allow_inf_nan=False)
+    mean_occupancy_percent: float = Field(ge=0, le=100)
+
+
+class ReceptorStudy(Abstract):
+    search: str
+    receptor: Literal["A1", "A2A"]
+    tracer: Literal["18F-CPFPX", "11C-preladenant"]
+    region: Literal["cerebral", "striatal"]
+    participants: int = Field(strict=True, gt=0)
+    exposure: Literal["infusion", "coffee"]
+    displacement_percent_range: tuple[int, int] | None
+    half_displacement_uM: float | None
+    coffee_groups: list[CoffeeGroup]
+
+
+class CaffeinePET(Strict):
+    studies: tuple[ReceptorStudy, ReceptorStudy]
+    clinical_target: None
+    product_effect: Literal["not_established"]
+    review: Literal["unreviewed"]
+    limitation: str
+
+    def bound(self) -> bool:
+        first, second = self.studies
+        return (
+            (
+                first.pmid,
+                first.receptor,
+                first.region,
+                first.tracer,
+                first.exposure,
+                first.participants,
+            )
+            == ("22966134", "A1", "cerebral", "18F-CPFPX", "infusion", 15)
+            and first.displacement_percent_range == (5, 44)
+            and first.half_displacement_uM == 67
+            and not first.coffee_groups
+            and (
+                second.pmid,
+                second.receptor,
+                second.region,
+                second.tracer,
+                second.exposure,
+                second.participants,
+            )
+            == ("35001424", "A2A", "striatal", "11C-preladenant", "coffee", 5)
+            and second.displacement_percent_range is None
+            and second.half_displacement_uM is None
+            and [
+                (g.n, g.caffeine_mg, g.mean_occupancy_percent)
+                for g in second.coffee_groups
+            ]
+            == [(3, 129.5, 54.2), (2, 259, 65.1)]
+        )

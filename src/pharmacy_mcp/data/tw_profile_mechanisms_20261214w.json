@@ -1,0 +1,231 @@
+{
+  "version": "tw-profile/54",
+  "base_sha256": "d3b3e0e424fbc966ad0b630721080563db9e90d1e9d0a1349ad3f0f3be9bb4a6",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "mixtures": {
+    "衛署藥製字第000977號": {
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "title": "\"龍杏\" 龍喀散",
+      "form": "散劑",
+      "rows_sha256": "b7e82259d3851b0188539e933f96d45cd8ad26bf25f29365a192e3c0d07640ac",
+      "lifecycle_by_export": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "edc1d2f4880fa31a20b0df6bcc395a55eec23a94d545e29cda255befec4fb62c",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "2b9c60b10fdee801ab856b6e7355a4e9f494d30280093b2959fb43e696468c6a"
+      },
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第000977號",
+          "observed_at": "2026-12-14T11:14:03.177082+00:00",
+          "rechecked_at": "2026-12-14T11:45:39.189872+00:00",
+          "document_sha256": "cfd03e30b16f05fcf6cfb413eef2795a5c093aabca58352f0338b4ef71b7b8d6",
+          "role": "insert",
+          "locator": "1.1 每公克含量"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/a17377d8-755e-443e-bf42-5637a920bdc8_1?c=2",
+          "observed_at": "2026-12-14T11:14:05.865914+00:00",
+          "rechecked_at": "2026-12-14T11:45:41.927857+00:00",
+          "document_sha256": "63e494e607f1a1758b60969f9dcac8e59009ceb0e2dc3bf03d3108f131dfa984",
+          "role": "active_list",
+          "locator": "第 1 頁藥物資訊"
+        }
+      ],
+      "registry": [
+        {
+          "query": "borneol",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/borneol/property/InChIKey,MolecularFormula,Title/JSON",
+          "document_sha256": "510f7ea131f44fb279e4defca77e9952e504aef20111f3ff4475ba368c1e630e",
+          "observed_at": "2026-12-14T11:52:06.842534+00:00",
+          "cid": 64685,
+          "inchikey": "DTGKSKDOIYIVQL-UHFFFAOYSA-N",
+          "scope": "name_only"
+        },
+        {
+          "query": "(+)-borneol",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/%28%2B%29-borneol/property/InChIKey,MolecularFormula,Title/JSON",
+          "document_sha256": "dec4afd89bd6b7aa92808b8632d8af1dd0f0cc0f9474c6e339ea0bf4e7b4a864",
+          "observed_at": "2026-12-14T11:52:07.959688+00:00",
+          "cid": 6552009,
+          "inchikey": "DTGKSKDOIYIVQL-WEDXCCLWSA-N",
+          "scope": "name_only"
+        },
+        {
+          "query": "(-)-borneol",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/%28-%29-borneol/property/InChIKey,MolecularFormula,Title/JSON",
+          "document_sha256": "3f983cdd08fc204d827a71550918ab4586457ca9d8c7e97c0947c2a07a07b35a",
+          "observed_at": "2026-12-14T11:52:09.037433+00:00",
+          "cid": 1201518,
+          "inchikey": "DTGKSKDOIYIVQL-QXFUBDJGSA-N",
+          "scope": "name_only"
+        }
+      ],
+      "registered_codes": [
+        "5620000510",
+        "4800003610",
+        "5616000400",
+        "9200004410",
+        "2820000400"
+      ],
+      "product_isomer": null,
+      "prior_sha256": "07dca4bb91cc554930d123173cc9467ef1aa759920eba0aac0bf95ff19b197b3",
+      "prior_at": "2026-12-14T02:56:27.555654+00:00",
+      "recheck_sha256": "699be7c0b2bc7449a245084c5172e5a7c9ae3abde9806ce3c2ce9cda283f75e9",
+      "section_sha256": "d2a16d6b10ae73a05839cc1ad2124e3eeb8fdb8e69e6cabcca9280d066ac9b91",
+      "basis": "per_gram",
+      "label_mg": {
+        "Caffeine": "46.67",
+        "Glycyrrhiza Radix": "53.33",
+        "Borneol": "33.33",
+        "Platycodi Radix": "76.67",
+        "Senega Radix": "3.33"
+      },
+      "stop": "stereochemistry",
+      "finding": "每公克五項均與登記相符，仿單和包裝僅列 Borneol，無法確認對映異構物。",
+      "next_step": "查核定原料規格或旋光性。不得由 PubChem 名稱查詢指定產品異構物。"
+    },
+    "衛署藥製字第027415號": {
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "title": "止嗽散",
+      "form": "散劑",
+      "rows_sha256": "e5cea432f78712c3b4d78a3ea26da725349eab9655ae6accf77f3cba57877988",
+      "lifecycle_by_export": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "67964e7385480e1e42f0137cd0090fd6e3812c059ab01c94f2abb102cef5b119",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "3095d9d9f7f44b17300eb24d18c8c1263782c8567711f5018f22de1463d21013"
+      },
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_83e9d28c-df78-4781-b78e-fc30daa7de3f?c=2",
+          "observed_at": "2026-12-14T11:14:04.248186+00:00",
+          "rechecked_at": "2026-12-14T11:45:45.105766+00:00",
+          "document_sha256": "6c3b3882a50163e2dbbf7e1cee62daa88893eef5ff83457c79c4e97b02451494",
+          "role": "insert",
+          "locator": "第 1 頁主成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/8ef06957-7f7b-4b57-afb0-45dc2fd2d710_0?c=2",
+          "observed_at": "2026-12-14T11:14:06.842590+00:00",
+          "rechecked_at": "2026-12-14T11:45:48.675958+00:00",
+          "document_sha256": "0c60165953c5078c5dcd86ac90710d7ce3669b4eb58980270f470db3635d2c7b",
+          "role": "active_list",
+          "locator": "第 1 頁右側六項含量"
+        }
+      ],
+      "registry": [
+        {
+          "query": "borneol",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/borneol/property/InChIKey,MolecularFormula,Title/JSON",
+          "document_sha256": "510f7ea131f44fb279e4defca77e9952e504aef20111f3ff4475ba368c1e630e",
+          "observed_at": "2026-12-14T11:52:06.842534+00:00",
+          "cid": 64685,
+          "inchikey": "DTGKSKDOIYIVQL-UHFFFAOYSA-N",
+          "scope": "name_only"
+        },
+        {
+          "query": "(+)-borneol",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/%28%2B%29-borneol/property/InChIKey,MolecularFormula,Title/JSON",
+          "document_sha256": "dec4afd89bd6b7aa92808b8632d8af1dd0f0cc0f9474c6e339ea0bf4e7b4a864",
+          "observed_at": "2026-12-14T11:52:07.959688+00:00",
+          "cid": 6552009,
+          "inchikey": "DTGKSKDOIYIVQL-WEDXCCLWSA-N",
+          "scope": "name_only"
+        },
+        {
+          "query": "(-)-borneol",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/%28-%29-borneol/property/InChIKey,MolecularFormula,Title/JSON",
+          "document_sha256": "3f983cdd08fc204d827a71550918ab4586457ca9d8c7e97c0947c2a07a07b35a",
+          "observed_at": "2026-12-14T11:52:09.037433+00:00",
+          "cid": 1201518,
+          "inchikey": "DTGKSKDOIYIVQL-QXFUBDJGSA-N",
+          "scope": "name_only"
+        }
+      ],
+      "registered_codes": [
+        "4800003800",
+        "4800003600",
+        "5616000400",
+        "9200004600",
+        "2820000400"
+      ],
+      "product_isomer": null,
+      "basis": "per_0.3_gram",
+      "label_mg": {
+        "Caffeine": "14.0",
+        "Moschus": "0.1",
+        "Polygala": "1.0",
+        "Platycodon": "23.0",
+        "Borneol": "10.0",
+        "Liquorice": "16.0"
+      },
+      "stop": "extra_label_ingredient",
+      "finding": "仿單與包裝每 0.3 g 均列麝香 0.1 mg，TFDA 36、37、43 五項均無麝香。包裝列 Liquorice，登記為甘草酸並括註 LIQUORICE。Borneol 未指明異構物。",
+      "next_step": "查同證核准處方及適用日期、麝香增刪、甘草原料與龍腦規格。不可把甘草視同甘草酸。"
+    }
+  },
+  "caffeine_pet": {
+    "studies": [
+      {
+        "pmid": "22966134",
+        "title": "Caffeine occupancy of human cerebral A1 adenosine receptors: in vivo quantification with 18F-CPFPX and PET.",
+        "doi": "10.2967/jnumed.112.105114",
+        "year": "2012",
+        "abstract_sha256": "0ec3d561f856123128f59f3ce1a117b29d61f6493d26379d8f9bd8090025fefa",
+        "observed_at": "2026-12-14T11:45:29.314394+00:00",
+        "scope": "abstract",
+        "search": "caffeine adenosine receptor occupancy human PET",
+        "receptor": "A1",
+        "tracer": "18F-CPFPX",
+        "region": "cerebral",
+        "participants": 15,
+        "exposure": "infusion",
+        "study_context": "24–68 歲，至少 36 小時未攝取咖啡因。含一名安慰劑受試者，咖啡因輸注範圍 0.5–4.3 mg/kg。",
+        "finding": "放射配體結合置換率為 5% 至 44%。血漿濃度達 67 µM 時估計半最大置換。",
+        "displacement_percent_range": [
+          5,
+          44
+        ],
+        "half_displacement_uM": 67,
+        "coffee_groups": []
+      },
+      {
+        "pmid": "35001424",
+        "title": "Adenosine A<sub>2A</sub> Receptor Occupancy by Caffeine After Coffee Intake in Parkinson's Disease.",
+        "doi": "10.1002/mds.28897",
+        "year": "2022",
+        "abstract_sha256": "8f7f55ea03226c94c096a36830e1839091b3c801659ca5bf20592735b93dcc11",
+        "observed_at": "2026-12-14T11:45:29.314394+00:00",
+        "scope": "abstract",
+        "search": "caffeine striatal adenosine A2A receptor PET occupancy",
+        "receptor": "A2A",
+        "tracer": "11C-preladenant",
+        "region": "striatal",
+        "participants": 5,
+        "exposure": "coffee",
+        "study_context": "五名巴金森病患者飲用咖啡前後進行 PET，兩種攝取量的分組各三人及兩人。",
+        "finding": "兩組紋狀體 A2A 受體平均占有率分別為 54.2% 及 65.1%。未測量感冒複方的效果。",
+        "displacement_percent_range": null,
+        "half_displacement_uM": null,
+        "coffee_groups": [
+          {
+            "n": 3,
+            "caffeine_mg": 129.5,
+            "mean_occupancy_percent": 54.2
+          },
+          {
+            "n": 2,
+            "caffeine_mg": 259,
+            "mean_occupancy_percent": 65.1
+          }
+        ]
+      }
+    ],
+    "clinical_target": null,
+    "product_effect": "not_established",
+    "review": "unreviewed",
+    "limitation": "人體影像研究使用不同配體、族群、暴露與終點。不得互換置換率及占有率，或推算個別產品效應、建議用量及單一治療標的。"
+  }
+}

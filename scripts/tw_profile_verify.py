@@ -620,10 +620,75 @@ def verify_nested_insert(folder, permit, mixture):
             raise ValueError("Changed nested extract basis or label amounts")
 
 
+def verify_pet(folder, pet):
+    raw = json.loads((folder / "caffeine-pet.json").read_bytes())
+    if raw["tool"] != "fetch_article_details" or not pet.bound():
+        raise ValueError("Missing PET details")
+    for i, (s, a) in enumerate(zip(pet.studies, raw["articles"], strict=True)):
+        search = json.loads((folder / f"caffeine-search-{i}.json").read_bytes())
+        if (
+            search["tool"] != "unified_search"
+            or search["analysis"]["original_query"] != s.search
+            or search["search_status"]["state"] != "completed"
+            or search["search_status"]["failed_sources"]
+            or not any(
+                h["pmid"] == s.pmid
+                and h["retrieval"]["tier"] == "exact"
+                and h["title"] == s.title
+                for h in search["articles"]
+            )
+            or any(getattr(s, k) != a[k] for k in ("pmid", "doi", "title", "year"))
+            or sha256(a["abstract"].encode()).hexdigest() != s.abstract_sha256
+        ):
+            raise ValueError("Review PET study")
+        print(s.pmid, s.receptor, s.tracer, s.exposure)
+
+
+def verify_borneol(folder, permit, check):
+    from tw_small_products import extract
+
+    for i, ref in enumerate(check.registry):
+        raw = (folder / f"borneol-{i}.json").read_bytes()
+        (item,) = json.loads(raw)["PropertyTable"]["Properties"]
+        if (
+            sha256(raw).hexdigest() != ref.document_sha256
+            or item["CID"] != ref.cid
+            or item["InChIKey"] != ref.inchikey
+        ):
+            raise ValueError("Review borneol name lookup")
+    for i, d in enumerate(check.documents):
+        html = not i and check.section_sha256
+        versions = {
+            "first": d.document_sha256,
+            "again": check.recheck_sha256 if html else d.document_sha256,
+        }
+        if html:
+            versions["prior"] = check.prior_sha256
+        for tag, digest in versions.items():
+            suffix = "html" if html else "pdf"
+            body = (folder / f"borneol-{tag}-{permit[-7:-1]}-{i}.{suffix}").read_bytes()
+            if sha256(body).hexdigest() != digest or (
+                not html and not body.startswith(b"%PDF-")
+            ):
+                raise ValueError("Changed powder evidence")
+            if html:
+                active = extract(permit, body)
+                if sha256(active.encode()).hexdigest() != check.section_sha256 or any(
+                    name.replace(" ", "") + mg + "mg"
+                    not in re.sub(r"\.{2,}", "", active)
+                    for name, mg in check.label_mg.items()
+                ):
+                    raise ValueError("Changed powder section")
+    print(permit, check.stop)
+
+
 def verify_mixtures(folder, book):
-    from pharmacy_mcp.domain.models.tw_mixture import NestedExtract
+    from pharmacy_mcp.domain.models.tw_mixture import BorneolCheck, NestedExtract
 
     for permit, mixture in book.mixtures.items():
+        if isinstance(mixture, BorneolCheck):
+            verify_borneol(folder, permit, mixture)
+            continue
         nested = isinstance(mixture, NestedExtract)
         prefix = "nested" if nested else "mixed"
         for i, doc in enumerate(mixture.documents):
@@ -839,6 +904,8 @@ def main():
     verify_compositions(args.folder, book)
     verify_botanicals(args.folder, book)
     verify_mixtures(args.folder, book)
+    if book.caffeine_pet:
+        verify_pet(args.folder, book.caffeine_pet)
     if book.units:
         verify_product_units(args.folder, book)
     if book.repeats:

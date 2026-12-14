@@ -24,6 +24,7 @@ from pharmacy_mcp.domain.models.tw_experimental import (
     ACID_CODE,
     GRANULE,
     POWDER,
+    CaffeinePET,
     ExperimentalBinding,
     PackCheck,
 )
@@ -64,9 +65,12 @@ from pharmacy_mcp.domain.models.tw_graph import normalize
 from pharmacy_mcp.domain.models.tw_mixture import (
     ANTICOL,
     CHINTENG,
+    CHISO,
     KAZERYU,
+    LONGCOSO,
     NETSURYU,
     YULUAN,
+    BorneolCheck,
     Mixture,
     NestedExtract,
 )
@@ -550,7 +554,10 @@ class UnitStop(Strict):
 
 
 class MechanismBatch(Strict):
-    mixtures: dict[str, Mixture | NestedExtract] = Field(default_factory=dict)
+    caffeine_pet: CaffeinePET | None = None
+    mixtures: dict[str, Mixture | NestedExtract | BorneolCheck] = Field(
+        default_factory=dict
+    )
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
     preparations: dict[str, Preparation] = Field(default_factory=dict)
@@ -582,6 +589,7 @@ class MechanismBatch(Strict):
         "tw-profile/51",
         "tw-profile/52",
         "tw-profile/53",
+        "tw-profile/54",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -650,6 +658,7 @@ class Profiles(Strict):
         "tw-profile/51",
         "tw-profile/52",
         "tw-profile/53",
+        "tw-profile/54",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -657,7 +666,10 @@ class Profiles(Strict):
     shared_liquids: SharedLiquidBatch | None = None
     units: dict[str, ProductUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
-    mixtures: dict[str, Mixture | NestedExtract] = Field(default_factory=dict)
+    caffeine_pet: CaffeinePET | None = None
+    mixtures: dict[str, Mixture | NestedExtract | BorneolCheck] = Field(
+        default_factory=dict
+    )
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
     preparations: dict[str, Preparation] = Field(default_factory=dict)
@@ -770,6 +782,7 @@ class Profiles(Strict):
                 ("tw-profile/50", "tw-profile/51"),
                 ("tw-profile/51", "tw-profile/52"),
                 ("tw-profile/52", "tw-profile/53"),
+                ("tw-profile/53", "tw-profile/54"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -833,7 +846,19 @@ class Profiles(Strict):
         mixture_permits = {
             "tw-profile/52": {ANTICOL, CHINTENG, YULUAN},
             "tw-profile/53": {NETSURYU, KAZERYU},
+            "tw-profile/54": {LONGCOSO, CHISO},
         }
+        if batch.version == "tw-profile/54":
+            if (
+                not batch.caffeine_pet
+                or not batch.caffeine_pet.bound()
+                or self.caffeine_pet
+                or self.ingredients["caffeine"].target is not None
+            ):
+                raise ValueError("Changed caffeine PET evidence")
+            result.caffeine_pet = deepcopy(batch.caffeine_pet)
+        elif batch.caffeine_pet:
+            raise ValueError("Unexpected caffeine PET evidence")
         if batch.version in mixture_permits:
             if (
                 not self.product_checks
@@ -1959,6 +1984,10 @@ class Profiles(Strict):
             if isinstance(source, ExperimentalBinding):
                 result["mechanisms"][name]["experimental_evidence"] = source.model_dump(
                     mode="json"
+                )
+            if name == "caffeine" and self.caffeine_pet:
+                result["mechanisms"][name]["receptor_studies"] = (
+                    self.caffeine_pet.model_dump(mode="json")
                 )
             if other := self.additional_sources.get(name):
                 result["mechanisms"][name]["additional_source"] = other.model_dump(

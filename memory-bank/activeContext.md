@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[咖啡因受體研究與龍腦](../docs/curation.md#receptor-studies)分開標示 A1 配體置換與 A2A 受體占有率。兩張龍腦複方保留異構物和成分疑義。
+
 [咖啡因與喹諾酮](../docs/architecture/ddi-evidence.md#caffeine)可由熱龍藥證追溯四篇人體研究，也可在同一交叉試驗內比較不同抗生素對同一探針的影響。原群組 106/113，擴充後 110/117。
 
 [葛根湯複方](../docs/curation.md#nested-extract)區分每包浸膏、七項原藥材及三包標示量。熱龍可查五個成分，風龍缺每包表而停查。固定群組達 1,207/1,402。
@@ -18,7 +20,7 @@ Updated: 2026-12-14
 
 [膠囊殼與有效成分](../docs/curation.md#capsule-shell)把生達的 11 列登記分成 6 種有效成分及 5 種膠殼材料。固定群組達 1,203/1,402。另有一張複方錠的抗壞血酸含量不符，保留停查。
 
-[歷史重建](../docs/curation.md#固定分母驗收)涵蓋第 3 至 53 版共 51 份凍結報告。用 tw_gap_history.py plan 核對既有指紋和逐版退步。
+[歷史重建](../docs/curation.md#固定分母驗收)涵蓋第 3 至 54 版共 52 份凍結報告。用 tw_gap_history.py plan 核對既有指紋和逐版退步。
 
 [製劑重量與成分量](../docs/curation.md#prepared-materials)讓 Agent 分辨衛克感每顆 209.91 mg 原料中的 200 mg 乙醯胺酚。固定群組 1,202/1,402，衛格熱飲的包衣組成仍待核對。
 

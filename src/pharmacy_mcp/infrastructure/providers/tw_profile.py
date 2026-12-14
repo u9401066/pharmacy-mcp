@@ -111,6 +111,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214t",
         "20261214u",
         "20261214v",
+        "20261214w",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -252,6 +253,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214w"
+                and hashlib.sha256(raw).hexdigest()
+                != "f706c0413d7f03a6c9256942700c05495a0bc89ae745373202dcae12a092d97a"
+            ):
+                raise ValueError("Changed caffeine and borneol evidence")
             if (
                 key == "20261214v"
                 and hashlib.sha256(raw).hexdigest()
@@ -476,13 +483,18 @@ class TaiwanProfileProvider:
                     + "包裝由 Agent 逐欄轉錄，未獨立覆核。"
                 )
             if mixture := p.get("mixture_check"):
-                if "inputs" in mixture:
+                for ref in mixture.get("registry", []):
+                    cite(
+                        "PubChem · " + ref["query"], ref["url"], ref["document_sha256"]
+                    )
+                if mixture.get("prior_sha256"):
                     for k in ("prior_sha256", "recheck_sha256"):
                         cite(
                             p["permit"] + " · 1.1",
                             mixture["documents"][0]["url"],
                             mixture[k],
                         )
+                if "inputs" in mixture:
                     warnings.append(
                         p["permit"]
                         + " 每包與三包量不可互推。原藥材投料不計入成品重量。"
@@ -794,7 +806,9 @@ class TaiwanProfileProvider:
                             doc = evidence[key]
                             cite("PubChem · " + key, doc["url"], doc["version"])
             for mechanism in p["mechanisms"].values():
-                if evidence := mechanism.get("experimental_evidence"):
+                if evidence := mechanism.get("experimental_evidence") or mechanism.get(
+                    "receptor_studies"
+                ):
                     warnings.append(evidence["limitation"])
                     for study in evidence["studies"]:
                         cite(

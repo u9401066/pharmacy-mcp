@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Caffeine receptor studies and borneol](docs/curation.md#receptor-studies) distinguish A1 tracer displacement from A2A occupancy. Two powders stop on unresolved stereochemistry or a conflicting ingredient list.
+
 [Caffeine and quinolones](docs/architecture/ddi-evidence.md#caffeine) link four human studies to a Taiwan combination. Compare antibiotics only within a shared crossover protocol. The original cohort stays at 106/113 linked pairs, with 110/117 after expansion.
 
 [Nested extracts](docs/curation.md#nested-extract) keep seven raw inputs separate from the extract and five molecular queries. A second permit stops at a three-sachet label. Coverage reaches 1,207/1,402.
@@ -45,7 +47,7 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Capsule shell evidence](docs/curation.md#capsule-shell) separates six active ingredients from five shell materials. Coverage reaches 1,203/1,402. A separate caplet stops on conflicting ascorbic acid amounts.
 
-[History restoration](docs/curation.md#固定分母驗收) covers 51 frozen reports from versions 3 through 53. Run `tw_gap_history.py plan` to check the pinned history and individual permit changes before appending batches.
+[History restoration](docs/curation.md#固定分母驗收) covers 52 frozen reports from versions 3 through 54. Run `tw_gap_history.py plan` to check the pinned history and individual permit changes before appending batches.
 
 [Prepared materials](docs/curation.md#prepared-materials) separate 209.91 mg of a registered preparation from 200 mg of acetaminophen per capsule. Coverage reaches 1,202/1,402. A powder with an unresolved coating stays on hold.
 

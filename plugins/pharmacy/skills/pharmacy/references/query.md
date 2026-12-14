@@ -1,5 +1,7 @@
 # Minimal requests
 
+Keep receptor_studies separate from clinical targets. Preserve PET ligand, region, exposure and population. Never equate tracer displacement with occupancy from a different study or infer product stereochemistry from a registry name.
+
 For caffeine and quinolones, inspect kinetic_arm.observation and each endpoint. Reported includes studies with no apparent change. Preserve the probe and comparator. Never use a crossover arm to infer class effects, safety, dose adjustments or therapeutic equivalence.
 
 Use only the source needed. Each line is a separate query_pharmacy request.

@@ -232,6 +232,7 @@ async def replay():
         b.portions for b in book.combinations if isinstance(b, PortionBatch)
     )
     additional.extend((p, "incomplete", None, None) for p in portions if p not in stops)
+    pet_permits = set()
     for permit, expected, other, drug in [*CASES, *additional]:
         if permit == "衛署藥製字第010588號":
             other = "衛署藥製字第005050號"
@@ -314,6 +315,23 @@ async def replay():
             and not any("逐欄轉錄" in w for w in response.warnings)
         ):
             raise ValueError(f"Missing unreviewed disclosure for {permit}")
+        if mechanism := product["mechanisms"].get("caffeine"):
+            pet_permits.add(permit)
+            evidence = mechanism["receptor_studies"]
+            if (
+                mechanism["target"] is not None
+                or evidence != book.caffeine_pet.model_dump(mode="json")
+                or not any(evidence["limitation"] in w for w in response.warnings)
+                or any(
+                    not any(
+                        s.uri.endswith("/" + r["pmid"] + "/")
+                        and s.version == r["abstract_sha256"]
+                        for s in response.sources
+                    )
+                    for r in evidence["studies"]
+                )
+            ):
+                raise ValueError("Missing caffeine receptor context")
         if mixture := book.mixtures.get(permit):
             expected_check = mixture.model_dump(mode="json")
             if "inputs" in expected_check:
@@ -342,7 +360,11 @@ async def replay():
                 }
             )
             if (
-                product.get("mixture_check") != expected_check
+                any(
+                    (r["url"], r["document_sha256"]) not in refs
+                    for r in expected_check.get("registry", [])
+                )
+                or product.get("mixture_check") != expected_check
                 or product.get("formulation_stop") != mixture.stop
                 or any(
                     (d.url, d.document_sha256) not in refs for d in mixture.documents
@@ -1120,6 +1142,10 @@ async def replay():
     return {
         **version,
         "examples": summary,
+        "caffeine_pet": {
+            "permits": sorted(pet_permits),
+            "abstracts": {s.pmid: s.abstract_sha256 for s in book.caffeine_pet.studies},
+        },
         "portion_comparisons": comparisons,
         "additional_ingredient_groups": groups,
     }

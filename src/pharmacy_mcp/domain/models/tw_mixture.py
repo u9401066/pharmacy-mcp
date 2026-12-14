@@ -354,3 +354,88 @@ class NestedExtract(MixtureSource):
                 for code, x in self.inputs.items()
             },
         }
+
+
+LONGCOSO = "衛署藥製字第000977號"
+CHISO = "衛署藥製字第027415號"
+
+
+class StructureLookup(Strict):
+    query: str
+    url: str
+    observed_at: AwareDatetime
+    document_sha256: Digest
+    cid: int
+    inchikey: str
+    scope: Literal["name_only"]
+
+
+class BorneolCheck(MixtureSource):
+    """Scope to the printed material. No product stereochemistry assignment."""
+
+    registry: list[StructureLookup]
+    registered_codes: list[Code]
+    product_isomer: None
+    prior_sha256: Digest | None = None
+    prior_at: AwareDatetime | None = None
+    recheck_sha256: Digest | None = None
+    section_sha256: Digest | None = None
+    basis: Literal["per_gram", "per_0.3_gram"]
+    label_mg: dict[str, Amount]
+    stop: Literal["stereochemistry", "extra_label_ingredient"]
+    finding: str
+    next_step: str
+
+    def bound(self, permit: str) -> bool:
+        if (
+            [d.role for d in self.documents] != ["insert", "active_list"]
+            or any(d.rechecked_at <= d.observed_at for d in self.documents)
+            or self.form != "散劑"
+            or len(set(self.registered_codes)) != 5
+            or "5616000400" not in self.registered_codes
+            or [r.cid for r in self.registry] != [64685, 6552009, 1201518]
+            or len({r.inchikey for r in self.registry}) != 3
+        ):
+            return False
+        if permit == LONGCOSO:
+            return bool(
+                self.stop == "stereochemistry"
+                and self.basis == "per_gram"
+                and self.label_mg.get("Borneol") == "33.33"
+                and len(self.label_mg) == 5
+                and self.prior_sha256
+                and self.prior_at
+                and self.prior_at < self.documents[0].observed_at
+                and self.recheck_sha256
+                and self.section_sha256
+            )
+        return (
+            permit == CHISO
+            and self.stop == "extra_label_ingredient"
+            and self.basis == "per_0.3_gram"
+            and self.label_mg.get("Moschus") == "0.1"
+            and self.label_mg.get("Liquorice") == "16.0"
+            and len(self.label_mg) == 6
+            and not any(
+                (
+                    self.prior_sha256,
+                    self.prior_at,
+                    self.recheck_sha256,
+                    self.section_sha256,
+                )
+            )
+        )
+
+    def matches(self, record: dict[str, Any], components: list[dict[str, Any]]) -> bool:
+        insert = self.documents[0]
+        versions = {
+            (insert.url, h)
+            for h in (self.prior_sha256, insert.document_sha256, self.recheck_sha256)
+            if h
+        }
+        return self.matches_source(
+            record, components, set(self.registered_codes), versions
+        )
+
+    def materials(self) -> dict[str, dict[str, Any]]:
+        return {}
