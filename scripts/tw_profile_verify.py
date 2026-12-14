@@ -776,14 +776,77 @@ def verify_panel(folder, permit, check):
     print(permit, len(check.panels), "panel rows")
 
 
+def verify_editions(folder, permit, check):
+    from tw_formulation_html import visible
+
+    for i, doc in enumerate(check.documents):
+        name = f"{permit[-7:-1]}-{i}"
+        if i == 0 and check.prior_sha256:
+            for filename, expected in [
+                (permit, check.prior_sha256),
+                (f"first-{name}.html", doc.document_sha256),
+                (f"again-{name}.html", check.recheck_sha256),
+            ]:
+                raw = (folder / ("edition-" + filename)).read_bytes()
+                text = visible(raw.decode())
+                label = text.split("有效成分及含量", 1)[1].split("1.2其他成分", 1)[0]
+                if (
+                    sha256(raw).hexdigest() != expected
+                    or sha256(text.encode()).hexdigest() != check.visible_sha256
+                    or "4400001311LYSOZYMEHYDROCHLORIDE15.000000(Potency)MG" not in text
+                    or "lysozyme" in label.casefold()
+                    or label.count("mg") != 5
+                    or any(
+                        k.replace(" ", "") + v + "mg"
+                        not in re.sub(r"\.{2,}", "", label)
+                        for k, v in check.printings[0].amounts.items()
+                    )
+                ):
+                    raise ValueError(
+                        "Changed Viken active list or detailed prescription"
+                    )
+            continue
+        for tag in ("first", "again"):
+            body = (folder / f"edition-{tag}-{name}.pdf").read_bytes()
+            if (
+                not body.startswith(b"%PDF-")
+                or sha256(body).hexdigest() != doc.document_sha256
+            ):
+                raise ValueError(f"Changed printing {name}")
+        if name in {"003971-0", "003971-2", "003343-0", "028346-0"}:
+            text = "".join(
+                run(
+                    ["pdftotext", "-layout", "-", "-"],
+                    input=body,
+                    capture_output=True,
+                    check=True,
+                )
+                .stdout.decode()
+                .split()
+            )
+            words = {
+                "003971-0": ["Bucetin30mg", "Caffeine5mg"],
+                "003971-2": ["MagnesiumTrisilicate100mg", "CaffeineAnhydrous5mg"],
+                "003343-0": ["PulvisRadixPolygalae", "3.125mg"],
+                "028346-0": ["MethylHesperidine", "10mg"],
+            }[name]
+            if not all(word in text for word in words):
+                raise ValueError("Recheck printed ingredients " + name)
+    print(permit, len(check.documents), "printings")
+
+
 def verify_mixtures(folder, book):
     from pharmacy_mcp.domain.models.tw_mixture import (
         BorneolCheck,
+        EditionCheck,
         NestedExtract,
         PanelReview,
     )
 
     for permit, mixture in book.mixtures.items():
+        if isinstance(mixture, EditionCheck):
+            verify_editions(folder, permit, mixture)
+            continue
         if isinstance(mixture, PanelReview):
             verify_panel(folder, permit, mixture)
             continue

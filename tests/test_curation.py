@@ -76,7 +76,7 @@ def test_phase3_before_and_after_are_pinned():
 
 
 def test_current_binding_rejects_stale_profiles_or_hidden_open_questions():
-    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v56.json")
+    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v57.json")
     queue, _ = OPS["read"](AUDITS / "ddi-20261214-xanthine-queue.json")
     bound = OPS["bind_current"](report, queue)
     assert bound["status"] == "bound_unreviewed"
@@ -244,10 +244,20 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     path = tmp_path / history.HISTORY
     path.write_bytes(history.history_bytes(AUDITS))
     latest = history.REPORTS[-1]
-    assert latest == "tw-profile-gaps-r4-v56.json"
+    assert latest == "tw-profile-gaps-r4-v57.json"
     restored, _ = OPS["read"](tmp_path / latest)
     by_permit = {row["permit"]: row for row in restored["gaps"]}
     assert "衛署藥製字第001343號" not in by_permit
+    assert "衛署藥製字第032024號" not in by_permit
+    for permit, stop in {
+        "衛署藥製字第003971號": "insert_conflict",
+        "衛署藥輸字第025742號": "missing_label_ingredient",
+        "衛署藥製字第035004號": "potency_basis",
+        "衛署藥製字第028346號": "spelling",
+        "內衛成製字第003343號": "spelling",
+        "內衛成製字第003774號": "extra_label_ingredient",
+    }.items():
+        assert stop in by_permit[permit]["stop_reasons"]
     assert "內衛藥製字第000050號" not in by_permit
     assert "extra_label_ingredient" in by_permit["內衛成製字第000141號"]["stop_reasons"]
     assert "missing_sachet_panel" in by_permit["衛部藥輸字第028248號"]["stop_reasons"]

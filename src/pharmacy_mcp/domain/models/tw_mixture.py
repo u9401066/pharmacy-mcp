@@ -6,7 +6,17 @@ from typing import Any, Literal
 from pydantic import AwareDatetime, Field
 
 from pharmacy_mcp.domain.models.tw_experimental import Strict
-from pharmacy_mcp.domain.models.tw_formulation import Amount, Code, Digest, rows_digest
+from pharmacy_mcp.domain.models.tw_formulation import (
+    ALUMINUM_CODES,
+    ALUMINUM_NAME,
+    Amount,
+    Code,
+    Digest,
+    RegistryObservation,
+    aluminum_material,
+    rows_digest,
+    valid_aluminum_sources,
+)
 from pharmacy_mcp.domain.models.tw_preparation import Panel
 
 ANTICOL = "衛署藥製字第032102號"
@@ -690,3 +700,191 @@ class PanelReview(MixtureSource):
 
     def materials(self) -> dict[str, dict[str, Any]]:
         return {}
+
+
+TEIRIA = "衛署藥製字第032024號"
+GRIPPETIN = "衛署藥製字第003971號"
+VIKEN = "衛署藥輸字第025742號"
+EDITION_SCOPE = {
+    TEIRIA: (None, 5, "insert active_list"),
+    GRIPPETIN: ("insert_conflict", 8, "insert insert active_list"),
+    VIKEN: ("missing_label_ingredient", 6, "insert active_list active_list"),
+    "衛署藥製字第035004號": ("potency_basis", 7, "insert"),
+    "衛署藥製字第028346號": ("spelling", 8, "insert"),
+    "內衛成製字第003343號": ("spelling", 5, "insert"),
+    "內衛成製字第003774號": ("extra_label_ingredient", 6, "insert appearance"),
+}
+PACK_NAMES = {
+    "2808600200": "Aspirin Aluminum",
+    "2808000100": "Acetaminophen",
+    "2824000300": "Bromovalerylurea",
+    "2820000450": "Caffeine Anhydrous",
+    "5604000202": "Dried Aluminum Hydroxide Gel",
+}
+
+
+class Printing(Strict):
+    basis: Literal["pack", "gram", "pack_1g", "capsule", "tablet", "9g"]
+    unit: Literal["mg", "g"]
+    amounts: dict[str, Amount] = Field(min_length=1)
+    potency: str | None
+
+
+class EditionCheck(MixtureSource):
+    """One quantitative panel per document, in source order. Never merge editions."""
+
+    registered_codes: list[str]
+    printings: list[Printing | None]
+    salt_sources: dict[str, RegistryObservation] = Field(default_factory=dict)
+    prior_sha256: Digest | None = None
+    prior_at: AwareDatetime | None = None
+    visible_sha256: Digest | None = None
+    recheck_sha256: Digest | None = None
+    stop: (
+        Literal[
+            "insert_conflict",
+            "missing_label_ingredient",
+            "potency_basis",
+            "spelling",
+            "extra_label_ingredient",
+        ]
+        | None
+    )
+    finding: str
+    next_step: str
+
+    def bound(self, permit: str) -> bool:
+        versions = (
+            self.prior_sha256,
+            self.prior_at,
+            self.visible_sha256,
+            self.recheck_sha256,
+        )
+        if (
+            EDITION_SCOPE.get(permit)
+            != (
+                self.stop,
+                len(self.registered_codes),
+                " ".join(d.role for d in self.documents),
+            )
+            or len(set(self.registered_codes)) != len(self.registered_codes)
+            or len(self.documents) != len(self.printings)
+            or len({d.url for d in self.documents}) != len(self.documents)
+            or any(
+                d.observed_at >= d.rechecked_at
+                or (d.role == "appearance") != (panel is None)
+                for d, panel in zip(self.documents, self.printings, strict=True)
+            )
+            or any(bool(v) != (permit == VIKEN) for v in versions)
+            or bool(self.salt_sources) != (permit == TEIRIA)
+        ):
+            return False
+        panels = [v for v in self.printings if v]
+        first = panels[0]
+        if any(
+            (v.unit == "g") != (v.basis == "9g")
+            or any(Decimal(x) <= 0 for x in v.amounts.values())
+            or bool(v.potency) != (self.stop == "potency_basis")
+            for v in panels
+        ):
+            return False
+        if permit == VIKEN:
+            return (
+                self.documents[0].url == "https://mcp.fda.gov.tw/exportpdf/" + permit
+                and self.prior_at is not None
+                and self.prior_at < self.documents[0].observed_at
+                and first.basis == "capsule"
+                and len(first.amounts) == 5
+                and panels == [first] * 3
+                and "4400001311" in self.registered_codes
+            )
+        if permit == GRIPPETIN:
+            return (
+                [v.basis for v in panels] == ["pack_1g", "pack_1g", "gram"]
+                and [v.amounts.get("Bucetin") for v in panels] == ["30", None, None]
+                and [v.amounts.get("Magnesium Trisilicate") for v in panels]
+                == [None, "100", "100"]
+                and all(len(v.amounts) == 8 for v in panels)
+            )
+        if permit == TEIRIA:
+            return (
+                self.form == "內服顆粒劑"
+                and first.basis == "pack"
+                and panels == [first, first]
+                and set(self.registered_codes) == PACK_NAMES.keys()
+                and first.amounts.keys() == set(PACK_NAMES.values())
+                and valid_aluminum_sources(self.salt_sources)
+            )
+        if self.stop == "potency_basis":
+            return (
+                first.potency == "Lysozyme (as chloride)"
+                and first.amounts.get(first.potency) == "6.67"
+            )
+        if self.stop == "extra_label_ingredient":
+            return first.basis == "9g" and first.amounts.get("Benzoic Acid") == "0.5"
+        return len(first.amounts) == len(self.registered_codes)
+
+    def matches(self, record: dict[str, Any], components: list[dict[str, Any]]) -> bool:
+        versions = {
+            (d.url, d.document_sha256) for d in self.documents if d.role == "insert"
+        }
+        versions.update(
+            (self.documents[0].url, h)
+            for h in (self.prior_sha256, self.recheck_sha256)
+            if h
+        )
+        if not self.bound(record["permit"]) or not self.matches_source(
+            record, components, set(self.registered_codes), versions
+        ):
+            return False
+        if self.stop:
+            return True
+        first = self.printings[0]
+        if not first:
+            return False
+        local = {
+            "2808600200": ALUMINUM_CODES["2808600200"],
+            "5604000202": "ALUMINUM HYDROXIDE DRIED GEL",
+        }
+        for c in components:
+            row = c["raw"]
+            code = row["成分代碼"]
+            if (
+                row["處方標示"] != "EACH PACKAGE (1.4GM) CONTAINS:"
+                or row["含量單位"] != "MG"
+                or Decimal(row["含量"]) != Decimal(first.amounts[PACK_NAMES[code]])
+                or (
+                    code in local
+                    and (row["成分名稱"] != local[code] or c["ingredient"])
+                )
+                or (code not in local and c["mapping_status"] != "matched")
+            ):
+                return False
+        return {c["ingredient"] for c in components if c["ingredient"]} == {
+            "acetaminophen",
+            "bromovalerylurea",
+            "caffeine",
+        }
+
+    def materials(self) -> dict[str, dict[str, Any]]:
+        panel = self.printings[0]
+        if self.stop or not panel:
+            return {}
+        return {
+            ALUMINUM_NAME: aluminum_material(
+                "2808600200",
+                "pack",
+                panel.amounts["Aspirin Aluminum"],
+                self.salt_sources,
+            ),
+            "dried aluminum hydroxide gel": {
+                "code": "5604000202",
+                "basis": "pack",
+                "scope": "registered_material_only",
+                "declared_mg": panel.amounts["Dried Aluminum Hydroxide Gel"],
+                "pure_ingredient_mg": None,
+                "target": None,
+                "product_unii": None,
+                "ddi_status": "not_assessed",
+            },
+        }

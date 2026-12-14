@@ -23,11 +23,11 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
-[益風顆粒與糖衣錠](docs/curation.md#ycole)示範同名產品如何分開查。顆粒可核對七項成分，錠劑因仿單多列一項而停查。固定群組由 1,208 增至 1,209/1,402，193 張仍待釐清。
+[替你痛顆粒](docs/curation.md#printings)的五項標示量可核對，三項可接到交互作用查詢。另六張藥證因仿單差異、拼字或效價疑義停查。固定群組由 1,209 增至 1,210/1,402，192 張仍待釐清。
 
 **如何交給下游 Agent？** [抗生素辨識](docs/antibiotic-handoff.md)保留成分、劑型、單位與未解欄位。[原始研究](docs/architecture/ddi-evidence.md)目前連結 110/117 組，仍有 8 個研究終點缺證和 6 組未解差異。配對、終點與差異分開計數。
 
-[版本紀錄](docs/evidence-history.md) · [固定群組未解清單](docs/architecture/audits/tw-profile-gaps-r4-v56.json) · [重建與來源核對](docs/curation.md#固定分母驗收) · [組織異動](docs/organization-history.md) · [公開線索](docs/source-discovery.md)
+[版本紀錄](docs/evidence-history.md) · [固定群組未解清單](docs/architecture/audits/tw-profile-gaps-r4-v57.json) · [重建與來源核對](docs/curation.md#固定分母驗收) · [組織異動](docs/organization-history.md) · [公開線索](docs/source-discovery.md)
 
 [English](README.md) · [說明網站](https://u9401066.github.io/pharmacy-mcp/) · [架構](ARCHITECTURE.md) · [連接器指南](docs/connectors.md)
 

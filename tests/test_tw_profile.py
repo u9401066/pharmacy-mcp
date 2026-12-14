@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/56"
+    assert data["schema"] == "tw-profile/57"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -3447,3 +3447,207 @@ def test_granule_panel_and_form_comparison_are_permit_specific():
         result = new.resolve(changed)
         assert result["formulation_stop"] == "mixture_version"
         assert not result["mechanisms"] and not result["interaction_queries"]
+
+
+def test_edition_checks_keep_salt_mass_and_unresolved_product_differences():
+    from pharmacy_mcp.domain.models.tw_mixture import GRIPPETIN, TEIRIA, VIKEN
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+    from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
+
+    old, version = load_profiles("20261214y")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214z.json")
+    )
+    new = old.extend(batch, version)
+    assert new == load_profiles("20261214z")[0]
+    for p in (GRIPPETIN, VIKEN, "衛署藥製字第035004號"):
+        bad = batch.model_copy(deep=True)
+        bad.mixtures[p].stop = None
+        with pytest.raises(ValueError, match="mixture evidence"):
+            old.extend(bad, version)
+    bad = batch.model_copy(deep=True)
+    bad.mixtures[VIKEN].prior_at = bad.mixtures[VIKEN].documents[0].rechecked_at
+    with pytest.raises(ValueError, match="mixture evidence"):
+        old.extend(bad, version)
+    bad = batch.model_copy(deep=True)
+    bad.mixtures[GRIPPETIN].printings.reverse()
+    with pytest.raises(ValueError, match="mixture evidence"):
+        old.extend(bad, version)
+    bad = batch.model_copy(deep=True)
+    bad.mixtures["衛署藥製字第035004號"].printings[0].potency = None
+    with pytest.raises(ValueError, match="mixture evidence"):
+        old.extend(bad, version)
+    bad = batch.model_copy(deep=True)
+    bad.mixtures[TEIRIA].printings[1].amounts["Aspirin Aluminum"] = "60"
+    with pytest.raises(ValueError, match="mixture evidence"):
+        old.extend(bad, version)
+    bad = batch.model_copy(deep=True)
+    bad.mixtures[TEIRIA].salt_sources.clear()
+    with pytest.raises(ValueError, match="mixture evidence"):
+        old.extend(bad, version)
+    record = {
+        "permit": "衛署藥製字第032024號",
+        "edges": [
+            {
+                "source": 36,
+                "row": 62473,
+                "attributes": {
+                    "中文品名": "替你痛顆粒",
+                    "劑型": "內服顆粒劑",
+                    "有效日期": "2029/12/23",
+                    "申請商名稱": "五洲製藥股份有限公司",
+                    "申請商統一編號": "18560031",
+                    "異動日期": "2024/10/08",
+                    "發證日期": "1989/12/23",
+                    "舊證字號": "",
+                    "英文品名": "TEIRIA GRANULE",
+                    "製程": "",
+                    "製造商名稱": "五洲製藥股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 13722,
+                "attributes": {
+                    "中文品名": "替你痛顆粒",
+                    "劑型": "內服顆粒劑",
+                    "申請商名稱": "五洲製藥股份有限公司",
+                    "申請商統一編號": "18560031",
+                    "異動日期": "2024/10/08",
+                    "發證日期": "1989/12/23",
+                    "英文品名": "TEIRIA GRANULE",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "五洲製藥股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 18566,
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/9723c65b-b9ef-409a-842f-26c8efcebbb3_2?c=2"
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_94009a2c-77f2-47d4-8928-e751924c8b60?c=2"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 26237,
+                "attributes": {
+                    "含量": "600.000000",
+                    "含量單位": "MG",
+                    "含量描述": "600",
+                    "成分代碼": "2808600200",
+                    "成分名稱": "ALUMINUM BIS(ACETYLSALICYLATE)(ALUMINUM ACETYLSALICYLA",
+                    "處方標示": "EACH PACKAGE (1.4GM) CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 26238,
+                "attributes": {
+                    "含量": "200.000000",
+                    "含量單位": "MG",
+                    "含量描述": "200",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH PACKAGE (1.4GM) CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 26239,
+                "attributes": {
+                    "含量": "100.000000",
+                    "含量單位": "MG",
+                    "含量描述": "100",
+                    "成分代碼": "2824000300",
+                    "成分名稱": "BROMISOVALUM ( EQ TO BROMOVALERYLUREA) ( EQ TO BROMVALETONE)",
+                    "處方標示": "EACH PACKAGE (1.4GM) CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 26240,
+                "attributes": {
+                    "含量": "30.000000",
+                    "含量單位": "MG",
+                    "含量描述": "30",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "EACH PACKAGE (1.4GM) CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 26241,
+                "attributes": {
+                    "含量": "250.000000",
+                    "含量單位": "MG",
+                    "含量描述": "250",
+                    "成分代碼": "5604000202",
+                    "成分名稱": "ALUMINUM HYDROXIDE DRIED GEL",
+                    "處方標示": "EACH PACKAGE (1.4GM) CONTAINS:",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "facts": [],
+    }
+    assert old.resolve(record)["mapping"] == "incomplete"
+    result = new.resolve(record)
+    assert result["mapping"] == "mapped"
+    assert {x["query"] for x in result["interaction_queries"]} == {
+        "acetaminophen",
+        "caffeine",
+        "bromovalerylurea",
+    }
+    salt = result["materials"]["aspirin aluminum"]
+    gel = result["materials"]["dried aluminum hydroxide gel"]
+    assert salt["salt_mg"] == "600" and salt["aspirin_equivalent_mg"] is None
+    assert gel["declared_mg"] == "250" and gel["pure_ingredient_mg"] is None
+    assert (
+        new.resolve({**record, "permit": "衛署藥製字第999999號"})["mapping"]
+        == "incomplete"
+    )
+    for key, value in [
+        ("含量", "25"),
+        ("含量單位", "GM"),
+        ("成分名稱", "ALUMINUM HYDROXIDE"),
+        ("處方標示", "EACH GM CONTAINS:"),
+        ("box_urls", []),
+    ]:
+        changed = json.loads(json.dumps(record))
+        (target,) = [
+            e["attributes"]
+            for e in changed["edges"]
+            if (
+                e["source"] == 39
+                if key == "box_urls"
+                else e["attributes"].get("成分代碼") == "5604000202"
+            )
+        ]
+        target[key] = value
+        rejected = new.resolve(changed)
+        assert rejected["formulation_stop"] == "mixture_version"
+        assert (
+            not rejected["mechanisms"]
+            and not rejected["interaction_queries"]
+            and not rejected.get("materials")
+        )

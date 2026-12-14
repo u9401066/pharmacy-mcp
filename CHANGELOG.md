@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Teiria granules](docs/curation.md#printings) have five verified label quantities. Three ingredients enter interaction lookup. Six other permits stop on conflicting labels, spelling or potency. Coverage rose from 1,209 to 1,210 of 1,402 permits, leaving 192 unresolved.
 - [Evidence history](docs/evidence-history.md) separates historical coverage from the current README. The local release audit reports the bytes remaining in each artifact.
 - [Ycole](docs/curation.md#ycole) resolves seven ingredients for the granules and flags an extra ingredient on the tablet label. Coverage rose from 1,208 to 1,209 of 1,402 permits, leaving 193 unresolved.
 - [Supermon](docs/curation.md#supermon) links nine ingredients to one permit and keeps micrograms separate from milligrams. Coverage rose from 1,207 to 1,208 of 1,402 permits, leaving 194 unresolved.

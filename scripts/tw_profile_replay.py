@@ -359,6 +359,33 @@ async def replay():
                     "ethenzamide",
                 }
             )
+            if "printings" in expected_check:
+                if mixture.stop:
+                    if (
+                        product["interaction_queries"]
+                        or product["mapping"] != "incomplete"
+                        or any(
+                            (mixture.documents[0].url, expected_check[k]) not in refs
+                            for k in ("prior_sha256", "recheck_sha256")
+                            if expected_check[k]
+                        )
+                    ):
+                        raise ValueError("Unverified edition or inferred interaction")
+                else:
+                    terms = {"acetaminophen", "bromovalerylurea", "caffeine"}
+                    salt = product["materials"][ALUMINUM_NAME]
+                    gel = product["materials"]["dried aluminum hydroxide gel"]
+                    if (
+                        salt["aspirin_equivalent_mg"] is not None
+                        or gel["pure_ingredient_mg"] is not None
+                        or any(
+                            (v["url"], v["document_sha256"]) not in refs
+                            for v in salt["references"].values()
+                        )
+                        or any(m["ddi_status"] != "not_assessed" for m in (salt, gel))
+                        or not any("不換算 aspirin" in w for w in response.warnings)
+                    ):
+                        raise ValueError("Unsupported salt or gel conversion")
             if "panels" in expected_check:
                 if any(
                     (d["url"], d["document_sha256"]) not in refs

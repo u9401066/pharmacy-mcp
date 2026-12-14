@@ -61,6 +61,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     ProductNameBatch,
     ProductNameFormula,
     VariantFormula,
+    aluminum_material,
     rows_digest,
 )
 from pharmacy_mcp.domain.models.tw_graph import normalize
@@ -69,6 +70,7 @@ from pharmacy_mcp.domain.models.tw_mixture import (
     CAPSULE_NAMES,
     CHINTENG,
     CHISO,
+    EDITION_SCOPE,
     ETHYLCARBONATE,
     KAZERYU,
     LONGCOSO,
@@ -79,6 +81,7 @@ from pharmacy_mcp.domain.models.tw_mixture import (
     YULUAN,
     BorneolCheck,
     CapsulePanel,
+    EditionCheck,
     Mixture,
     NestedExtract,
     PanelReview,
@@ -567,7 +570,13 @@ class UnitStop(Strict):
 class MechanismBatch(Strict):
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
-        str, Mixture | NestedExtract | BorneolCheck | CapsulePanel | PanelReview
+        str,
+        Mixture
+        | NestedExtract
+        | BorneolCheck
+        | CapsulePanel
+        | PanelReview
+        | EditionCheck,
     ] = Field(default_factory=dict)
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
@@ -603,6 +612,7 @@ class MechanismBatch(Strict):
         "tw-profile/54",
         "tw-profile/55",
         "tw-profile/56",
+        "tw-profile/57",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -674,6 +684,7 @@ class Profiles(Strict):
         "tw-profile/54",
         "tw-profile/55",
         "tw-profile/56",
+        "tw-profile/57",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -683,7 +694,13 @@ class Profiles(Strict):
     repeats: RepeatBatch | None = None
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
-        str, Mixture | NestedExtract | BorneolCheck | CapsulePanel | PanelReview
+        str,
+        Mixture
+        | NestedExtract
+        | BorneolCheck
+        | CapsulePanel
+        | PanelReview
+        | EditionCheck,
     ] = Field(default_factory=dict)
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
@@ -802,6 +819,7 @@ class Profiles(Strict):
                 ("tw-profile/53", "tw-profile/54"),
                 ("tw-profile/54", "tw-profile/55"),
                 ("tw-profile/55", "tw-profile/56"),
+                ("tw-profile/56", "tw-profile/57"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -868,6 +886,7 @@ class Profiles(Strict):
             "tw-profile/54": {LONGCOSO, CHISO},
             "tw-profile/55": {SUPERMON},
             "tw-profile/56": set(PANEL_SCOPE),
+            "tw-profile/57": set(EDITION_SCOPE),
         }
         if batch.version == "tw-profile/54":
             if (
@@ -934,7 +953,11 @@ class Profiles(Strict):
                 or set(batch.mixtures) != mixture_permits[batch.version]
                 or batch.mixtures.keys() & self.mixtures.keys()
                 or any(
-                    not mixture.bound(p)
+                    (
+                        isinstance(mixture, EditionCheck)
+                        != (batch.version == "tw-profile/57")
+                    )
+                    or not mixture.bound(p)
                     or self.formula_batch(p)
                     or p in self.compositions
                     or p in self.botanicals
@@ -2007,28 +2030,12 @@ class Profiles(Strict):
                 and isinstance(formula, AluminumFormula)
             ):
                 result["materials"] = {
-                    name: {
-                        "code": formula.code,
-                        "scope": "registered_salt_only",
-                        "basis": formula.basis,
-                        "salt_mg": formula.mg_by_code[formula.code],
-                        "aspirin_equivalent_mg": None,
-                        "ddi_status": "not_assessed",
-                        "target": None,
-                        "product_unii": None,
-                        "registry_alias_truncated": formula.code == "2808600200",
-                        "reference_unii": "E33TS05V6B",
-                        "active_moiety": {"name": "aspirin", "unii": "R16CO5Y76E"},
-                        "synonym_conflict": {
-                            "cid": 3032790,
-                            "excluded_unii": "ED7L5F608H",
-                            "reason": "different_stoichiometry",
-                        },
-                        "references": {
-                            k: v.model_dump(mode="json")
-                            for k, v in batch.references.items()
-                        },
-                    }
+                    name: aluminum_material(
+                        formula.code,
+                        formula.basis,
+                        formula.mg_by_code[formula.code],
+                        batch.references,
+                    )
                 }
                 continue
             if name == EXTRACT_NAME and isinstance(batch, ExtractBatch) and formula:

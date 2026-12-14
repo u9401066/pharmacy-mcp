@@ -1552,6 +1552,39 @@ class RegistryObservation(BaseModel):
     document_sha256: Digest
 
 
+def valid_aluminum_sources(references: dict[str, RegistryObservation]) -> bool:
+    docs = {k: v.model_dump(mode="json") for k, v in references.items()}
+    return (
+        rows_digest([docs])
+        == "f1451bb8a4d645d68e11749071e2eb634da9a06b0a0ca82b30813ab37b4fa20b"
+    )
+
+
+def aluminum_material(
+    code: str, basis: str, mg: str, references: dict[str, RegistryObservation]
+) -> dict[str, Any]:
+    """Preserve the declared salt mass and exclude uncertain stoichiometry."""
+    return {
+        "code": code,
+        "scope": "registered_salt_only",
+        "basis": basis,
+        "salt_mg": mg,
+        "aspirin_equivalent_mg": None,
+        "ddi_status": "not_assessed",
+        "target": None,
+        "product_unii": None,
+        "registry_alias_truncated": code == "2808600200",
+        "reference_unii": "E33TS05V6B",
+        "active_moiety": {"name": "aspirin", "unii": "R16CO5Y76E"},
+        "synonym_conflict": {
+            "cid": 3032790,
+            "excluded_unii": "ED7L5F608H",
+            "reason": "different_stoichiometry",
+        },
+        "references": {k: v.model_dump(mode="json") for k, v in references.items()},
+    }
+
+
 # Exact, versioned product declarations. An ingredient lookup is not a
 # quantitative assay of the formulation or a source of molecular effects.
 DECLARATIONS = {
@@ -2285,12 +2318,9 @@ class AluminumBatch(FormulationBatch):
 
     @model_validator(mode="after")
     def verify_references(self) -> AluminumBatch:
-        docs = {k: v.model_dump(mode="json") for k, v in self.references.items()}
-        if (
-            set(self.permits) != {"衛署藥製字第" + k + "號" for k in ALUMINUM_LABELS}
-            or rows_digest([docs])
-            != "f1451bb8a4d645d68e11749071e2eb634da9a06b0a0ca82b30813ab37b4fa20b"
-        ):
+        if set(self.permits) != {
+            "衛署藥製字第" + k + "號" for k in ALUMINUM_LABELS
+        } or not valid_aluminum_sources(self.references):
             raise ValueError("Unverified substance references or permits")
         return self
 

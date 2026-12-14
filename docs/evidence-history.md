@@ -2,6 +2,8 @@
 
 下列各項為當批結論，依新到舊排列，保留當時的分母與待辦。最新查詢與驗收方式見[資料維運](curation.md)。
 
+[益風顆粒與糖衣錠](curation.md#ycole)示範同名產品如何分開查。顆粒可核對七項成分，錠劑因仿單多列一項而停查。固定群組由 1,208 增至 1,209/1,402，193 張仍待釐清。
+
 [補力蒙膠囊](curation.md#supermon)可由藥證逐項查九種成分，分辨微克與毫克。固定群組由 1,207 增至 1,208/1,402，194 張仍停查。
 
 [歐盟仿單與原始研究](architecture/ddi-evidence.md#endpoint-scope)分開查詢類別警語、禁忌和實測終點。五組配對附來源，七組仍缺對應 PMID。
@@ -160,6 +162,8 @@
 ## English
 
 Each entry records the evidence and limits at the time of that update, newest first. See [curation](curation.md) for the current baseline and replay instructions.
+
+[Ycole](curation.md#ycole) resolves seven ingredients for the granules and flags an extra ingredient on the tablet label. Coverage rose from 1,208 to 1,209 of 1,402 permits, leaving 193 unresolved.
 
 [Supermon](curation.md#supermon) links nine ingredients to one permit and keeps micrograms separate from milligrams. Coverage rose from 1,207 to 1,208 of 1,402 permits, leaving 194 unresolved.
 
