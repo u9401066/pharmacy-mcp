@@ -9,6 +9,7 @@ from subprocess import run
 
 from pharmacy_mcp.domain.models.tw_experimental import (
     ExperimentalBinding,
+    FormComparison,
     HumanMetabolism,
 )
 from pharmacy_mcp.domain.models.tw_profile import (
@@ -720,10 +721,72 @@ def verify_capsule(folder, check):
     print("Supermon", len(rows), "components")
 
 
+def verify_panel(folder, permit, check):
+    from tw_formulation_html import visible
+
+    for key, docs in [("", check.documents), ("att-", check.attachments)]:
+        for i, doc in enumerate(docs):
+            html = not key and i == 0 and check.prior_sha256
+            suffix = "html" if html else "pdf"
+            versions = {
+                "first": doc.document_sha256,
+                "again": check.recheck_sha256 if html else doc.document_sha256,
+            }
+            if html:
+                versions["prior"] = check.prior_sha256
+            for tag, digest in versions.items():
+                body = (
+                    folder / f"panel-{tag}-{permit[-7:-1]}-{key}{i}.{suffix}"
+                ).read_bytes()
+                if sha256(body).hexdigest() != digest or (
+                    not html and not body.startswith(b"%PDF-")
+                ):
+                    raise ValueError(f"Changed panel for {permit}")
+                if html:
+                    raw = body.decode()
+                    text = visible(raw)
+                    if (
+                        sha256(text.encode()).hexdigest() != check.visible_sha256
+                        or "Eachpack(1.5g)contains:" not in text
+                        or any(
+                            d.url.removeprefix("https://mcp.fda.gov.tw") not in raw
+                            for d in check.attachments
+                        )
+                        or any(
+                            f"{r.printed_name.replace(' ', '')}{float(r.printed_mg):.1f}mg"
+                            not in text
+                            for r in check.panels
+                        )
+                    ):
+                        raise ValueError("Changed pack panel or linked attachments")
+    for ref in check.registry:
+        payload = (
+            folder / ("panel-" + ref.query.replace(" ", "-") + ".json")
+        ).read_bytes()
+        if sha256(payload).hexdigest() != ref.document_sha256:
+            raise ValueError("Changed compound record")
+        obj = json.loads(payload)
+        if ref.cid is None:
+            if obj["Fault"]["Code"] != "PUGREST.NotFound":
+                raise ValueError("Changed spelling lookup")
+        else:
+            (record,) = obj["InformationList"]["Information"]
+            if record["CID"] != ref.cid or not set(ref.terms) <= set(record["Synonym"]):
+                raise ValueError("Changed registry terms")
+    print(permit, len(check.panels), "panel rows")
+
+
 def verify_mixtures(folder, book):
-    from pharmacy_mcp.domain.models.tw_mixture import BorneolCheck, NestedExtract
+    from pharmacy_mcp.domain.models.tw_mixture import (
+        BorneolCheck,
+        NestedExtract,
+        PanelReview,
+    )
 
     for permit, mixture in book.mixtures.items():
+        if isinstance(mixture, PanelReview):
+            verify_panel(folder, permit, mixture)
+            continue
         if permit == "衛署藥製字第001343號":
             verify_capsule(folder, mixture)
             continue
@@ -977,9 +1040,10 @@ def main():
                 raise ValueError("Changed tablet strength or mechanism")
             print(source.id, "tablet strength")
     for name, source in {**book.mechanism_sources, **book.alias_sources}.items():
-        if isinstance(source, HumanMetabolism):
-            search = json.loads((args.folder / "dl-search.json").read_bytes())
-            details = json.loads((args.folder / "dl-details.json").read_bytes())
+        if isinstance(source, HumanMetabolism | FormComparison):
+            prefix = "panel" if isinstance(source, FormComparison) else "dl"
+            search = json.loads((args.folder / f"{prefix}-search.json").read_bytes())
+            details = json.loads((args.folder / f"{prefix}-details.json").read_bytes())
             if (
                 search["tool"] != "unified_search"
                 or search["analysis"]["original_query"] != source.search
@@ -987,7 +1051,7 @@ def main():
                 or search["search_status"]["failed_sources"]
                 or details["tool"] != "fetch_article_details"
             ):
-                raise ValueError("Missing methionine study search")
+                raise ValueError("Missing human study search")
             for study in source.studies:
                 (article,) = [a for a in details["articles"] if a["pmid"] == study.pmid]
                 if (
@@ -1004,7 +1068,7 @@ def main():
                     or sha256(article["abstract"].encode()).hexdigest()
                     != study.abstract_sha256
                 ):
-                    raise ValueError("Changed methionine study")
+                    raise ValueError("Changed human study")
                 print(name, study.pmid)
             continue
         if isinstance(source, ExperimentalBinding):

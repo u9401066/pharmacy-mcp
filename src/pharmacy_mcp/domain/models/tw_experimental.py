@@ -179,3 +179,22 @@ class HumanMetabolism(Strict):
     product_effect: Literal["not_established"]
     studies: list[Abstract] = Field(min_length=2, max_length=2)
     limitation: str
+
+
+class FormComparison(Strict):
+    """Study-only context. The reported base equivalent is not a conversion rule."""
+
+    source_type: Literal["form_comparison"]
+    section: Literal["PubMed abstract"]
+    search: str
+    studies: list[Abstract] = Field(min_length=1, max_length=1)
+    design: Literal["crossover"]
+    participants: Literal[9]
+    route: Literal["oral"]
+    forms: tuple[
+        Literal["hydrochloride"], Literal["sulphate"], Literal["ethyl carbonate"]
+    ]
+    base_equivalent_mg: Literal[600]
+    clinical_target: None
+    product_effect: Literal["not_established"]
+    limitation: str

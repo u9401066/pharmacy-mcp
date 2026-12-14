@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[益風顆粒與糖衣錠](../docs/curation.md#ycole)示範同名產品如何分開查。顆粒可核對七項成分，錠劑因仿單多列一項而停查。固定群組由 1,208 增至 1,209/1,402，193 張仍待釐清。
+
 [補力蒙膠囊](../docs/curation.md#supermon)可由藥證逐項查九種成分，分辨微克與毫克。固定群組由 1,207 增至 1,208/1,402，194 張仍停查。
 
 [歐盟仿單與原始研究](../docs/architecture/ddi-evidence.md#endpoint-scope)分開查詢類別警語、禁忌和實測終點。五組配對附來源，七組仍缺對應 PMID。
@@ -24,7 +26,7 @@ Updated: 2026-12-14
 
 [膠囊殼與有效成分](../docs/curation.md#capsule-shell)把生達的 11 列登記分成 6 種有效成分及 5 種膠殼材料。固定群組達 1,203/1,402。另有一張複方錠的抗壞血酸含量不符，保留停查。
 
-[歷史重建](../docs/curation.md#固定分母驗收)涵蓋第 3 至 55 版共 53 份凍結報告。用 tw_gap_history.py plan 核對既有指紋和逐版退步。
+[歷史重建](../docs/curation.md#固定分母驗收)涵蓋第 3 至 56 版共 54 份凍結報告。用 tw_gap_history.py plan 核對既有指紋和逐版退步。
 
 [製劑重量與成分量](../docs/curation.md#prepared-materials)讓 Agent 分辨衛克感每顆 209.91 mg 原料中的 200 mg 乙醯胺酚。固定群組 1,202/1,402，衛格熱飲的包衣組成仍待核對。
 

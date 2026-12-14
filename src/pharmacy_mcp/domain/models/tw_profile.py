@@ -26,6 +26,7 @@ from pharmacy_mcp.domain.models.tw_experimental import (
     POWDER,
     CaffeinePET,
     ExperimentalBinding,
+    FormComparison,
     HumanMetabolism,
     PackCheck,
 )
@@ -68,15 +69,19 @@ from pharmacy_mcp.domain.models.tw_mixture import (
     CAPSULE_NAMES,
     CHINTENG,
     CHISO,
+    ETHYLCARBONATE,
     KAZERYU,
     LONGCOSO,
     NETSURYU,
+    PANEL_SCOPE,
     SUPERMON,
+    YCOLE,
     YULUAN,
     BorneolCheck,
     CapsulePanel,
     Mixture,
     NestedExtract,
+    PanelReview,
 )
 from pharmacy_mcp.domain.models.tw_package_review import PackageBatch, UnitBatch
 from pharmacy_mcp.domain.models.tw_preparation import CAPSULE, DRINK, Preparation
@@ -288,6 +293,7 @@ class MechanismEntry(Strict):
         BiochemicalRoleSource
         | MechanismSource
         | ComponentRoleSource
+        | FormComparison
         | HumanMetabolism
         | ExperimentalBinding
     )
@@ -560,9 +566,9 @@ class UnitStop(Strict):
 
 class MechanismBatch(Strict):
     caffeine_pet: CaffeinePET | None = None
-    mixtures: dict[str, Mixture | NestedExtract | BorneolCheck | CapsulePanel] = Field(
-        default_factory=dict
-    )
+    mixtures: dict[
+        str, Mixture | NestedExtract | BorneolCheck | CapsulePanel | PanelReview
+    ] = Field(default_factory=dict)
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
     preparations: dict[str, Preparation] = Field(default_factory=dict)
@@ -596,6 +602,7 @@ class MechanismBatch(Strict):
         "tw-profile/53",
         "tw-profile/54",
         "tw-profile/55",
+        "tw-profile/56",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -666,6 +673,7 @@ class Profiles(Strict):
         "tw-profile/53",
         "tw-profile/54",
         "tw-profile/55",
+        "tw-profile/56",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -674,9 +682,9 @@ class Profiles(Strict):
     units: dict[str, ProductUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
     caffeine_pet: CaffeinePET | None = None
-    mixtures: dict[str, Mixture | NestedExtract | BorneolCheck | CapsulePanel] = Field(
-        default_factory=dict
-    )
+    mixtures: dict[
+        str, Mixture | NestedExtract | BorneolCheck | CapsulePanel | PanelReview
+    ] = Field(default_factory=dict)
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
     preparations: dict[str, Preparation] = Field(default_factory=dict)
@@ -701,6 +709,7 @@ class Profiles(Strict):
         BiochemicalRoleSource
         | MechanismSource
         | ComponentRoleSource
+        | FormComparison
         | HumanMetabolism
         | ExperimentalBinding,
     ] = Field(default_factory=dict)
@@ -792,6 +801,7 @@ class Profiles(Strict):
                 ("tw-profile/52", "tw-profile/53"),
                 ("tw-profile/53", "tw-profile/54"),
                 ("tw-profile/54", "tw-profile/55"),
+                ("tw-profile/55", "tw-profile/56"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -857,6 +867,7 @@ class Profiles(Strict):
             "tw-profile/53": {NETSURYU, KAZERYU},
             "tw-profile/54": {LONGCOSO, CHISO},
             "tw-profile/55": {SUPERMON},
+            "tw-profile/56": set(PANEL_SCOPE),
         }
         if batch.version == "tw-profile/54":
             if (
@@ -895,10 +906,31 @@ class Profiles(Strict):
                 raise ValueError("Changed capsule scope")
         elif any(isinstance(e.source, HumanMetabolism) for e in batch.entries.values()):
             raise ValueError("Unexpected metabolism study")
+        panel_batch = batch.version == "tw-profile/56"
+        if panel_batch:
+            form = batch.entries.get(ETHYLCARBONATE)
+            if (
+                set(batch.entries) != {ETHYLCARBONATE}
+                or not form
+                or not isinstance(form.source, FormComparison)
+                or form.source.studies[0].pmid != "3358888"
+                or form.ingredient.names != {"0820000620": "QUININE ETHYLCARBONATE"}
+                or form.ingredient.target is not None
+                or form.ingredient.active_entity != ETHYLCARBONATE
+                or form.ingredient.prodrug is not None
+                or form.contrast
+                or form.additional_source
+                or not all(
+                    isinstance(panel, PanelReview) for panel in batch.mixtures.values()
+                )
+            ):
+                raise ValueError("Changed form comparison")
+        elif any(isinstance(e.source, FormComparison) for e in batch.entries.values()):
+            raise ValueError("Unexpected form comparison")
         if batch.version in mixture_permits:
             if (
                 not self.product_checks
-                or (batch.entries and not capsule_batch)
+                or (batch.entries and not (capsule_batch or panel_batch))
                 or set(batch.mixtures) != mixture_permits[batch.version]
                 or batch.mixtures.keys() & self.mixtures.keys()
                 or any(
@@ -1460,6 +1492,8 @@ class Profiles(Strict):
             for ingredient, item in self.ingredients.items()
             for code, spelling in item.names.items()
         }
+        if record["permit"] != YCOLE:
+            crosswalk.pop("0820000620", None)
         if record["permit"] != SUPERMON:
             for scoped_names in CAPSULE_NAMES.values():
                 for scoped_code in scoped_names:
@@ -2020,10 +2054,16 @@ class Profiles(Strict):
                 "section": source.section if source else "12.1",
             }
             if isinstance(
-                source, ComponentRoleSource | BiochemicalRoleSource | HumanMetabolism
+                source,
+                ComponentRoleSource
+                | BiochemicalRoleSource
+                | HumanMetabolism
+                | FormComparison,
             ):
                 result["mechanisms"][name]["evidence_scope"] = source.source_type
-            if isinstance(source, ExperimentalBinding | HumanMetabolism):
+            if isinstance(
+                source, ExperimentalBinding | HumanMetabolism | FormComparison
+            ):
                 result["mechanisms"][name]["experimental_evidence"] = source.model_dump(
                     mode="json"
                 )

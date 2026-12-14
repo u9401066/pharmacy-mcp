@@ -1,0 +1,704 @@
+{
+  "version": "tw-profile/56",
+  "base_sha256": "98c6842c62cab51592a01c9e56d0733463aead0740c398083caafa1548113582",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {
+    "quinine ethylcarbonate": {
+      "ingredient": {
+        "names": {
+          "0820000620": "QUININE ETHYLCARBONATE"
+        },
+        "action": "益風顆粒仿單描述為輔助退熱成分。人體研究量測藥動學，未驗證本品退熱作用。",
+        "target": null,
+        "active_entity": "quinine ethylcarbonate",
+        "prodrug": null,
+        "label": "quinine ethylcarbonate"
+      },
+      "source": {
+        "source_type": "form_comparison",
+        "section": "PubMed abstract",
+        "search": "(\"quinine ethylcarbonate\" OR \"quinine ethyl carbonate\" OR euquinine OR euquinin OR \"quinine etabonate\")",
+        "studies": [
+          {
+            "pmid": "3358888",
+            "title": "Relative bioavailability of the hydrochloride, sulphate and ethyl carbonate salts of quinine.",
+            "doi": "10.1111/j.1365-2125.1988.tb03299.x",
+            "year": "1988",
+            "abstract_sha256": "2eee70622724e24e02a673d95b285c2c56d70510ad3ef67104fa5f81cf5491d1",
+            "observed_at": "2026-12-14T12:27:45.288731+00:00",
+            "scope": "abstract",
+            "study_context": "九名健康男性，三種形式單次口服交叉試驗，試驗標示奎寧鹼當量 600 mg。",
+            "finding": "作者報告血漿濃度時間曲線未達顯著差異，AUC、Cmax 及 tmax 有個體內與個體間變異。"
+          }
+        ],
+        "design": "crossover",
+        "participants": 9,
+        "route": "oral",
+        "forms": [
+          "hydrochloride",
+          "sulphate",
+          "ethyl carbonate"
+        ],
+        "base_equivalent_mg": 600,
+        "clinical_target": null,
+        "product_effect": "not_established",
+        "limitation": "研究當量僅描述試驗。未達顯著差異不能證明生體相等或臨床可替代，也不能換算本品用量或外推兒童。"
+      }
+    }
+  },
+  "mixtures": {
+    "內衛成製字第000141號": {
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "title": "益風糖衣錠",
+      "form": "糖衣錠",
+      "rows_sha256": "d59cdd9d0597d5d7cf4afa2fedd0590c4d89e99058a0cb7ea95738985466a351",
+      "lifecycle_by_export": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "9d653386333165aee9ce802a3063e4d50d921809ec6a0cd3ba537faf5e0eacda",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "546712fad13cf7cebad445e4b93b4613bf03a813572735ba19bfcfcf6cd0e049"
+      },
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_1ab12548-82ff-4122-b5e5-858d3ea668d1?c=2",
+          "observed_at": "2026-12-14T12:26:10.460804+00:00",
+          "rechecked_at": "2026-12-14T12:27:21.818579+00:00",
+          "document_sha256": "7e46f8e883eeb139dd7821a64de53f7d6d0afd9e9e972dc5bf28630f2ef92e4a",
+          "role": "insert",
+          "locator": "第 1 頁成分"
+        }
+      ],
+      "registry": [
+        {
+          "query": "acetaminophen",
+          "cid": 1983,
+          "terms": [
+            "acetaminophen",
+            "N-Acetyl-p-aminophenol"
+          ],
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/acetaminophen/synonyms/JSON",
+          "observed_at": "2026-12-14T12:26:18.725007+00:00",
+          "document_sha256": "92a4d0e57c5ff3816ea3b7da521e750a7cc44827b56b2ad3922fe8536a23ca19",
+          "scope": "synonyms_only"
+        }
+      ],
+      "registered_basis": "per_tablet",
+      "printed_basis": "per_tablet",
+      "stop": "extra_label_ingredient",
+      "finding": "TFDA 36、37 及 43 列十項，仿單每錠列十一項，另見 Chlorpheniramine Maleate 0.8 mg。不得加入登記或以益風顆粒補值。",
+      "next_step": "核對同證修訂日期與核准處方，釐清額外成分及其版本。",
+      "panels": [
+        {
+          "code": "2808600900",
+          "registered_mg": "40",
+          "printed_name": "Ethoxybenzamide",
+          "printed_mg": "40",
+          "status": "comparison_only"
+        },
+        {
+          "code": "8812300200",
+          "registered_mg": "4",
+          "printed_name": "Cal. Pantothenate",
+          "printed_mg": "4",
+          "status": "comparison_only"
+        },
+        {
+          "code": "2808000100",
+          "registered_mg": "60",
+          "printed_name": "N-Acetyl P-Aminophenol",
+          "printed_mg": "60",
+          "status": "comparison_only"
+        },
+        {
+          "code": "4800002410",
+          "registered_mg": "3",
+          "printed_name": "Narcotine Hydrochloride",
+          "printed_mg": "3",
+          "status": "comparison_only"
+        },
+        {
+          "code": "1212001813",
+          "registered_mg": "3",
+          "printed_name": "dl-Methylephedrine Hydrochloride",
+          "printed_mg": "3",
+          "status": "comparison_only"
+        },
+        {
+          "code": "4800001420",
+          "registered_mg": "15",
+          "printed_name": "Guaiacol Glyceryl Ether",
+          "printed_mg": "15",
+          "status": "comparison_only"
+        },
+        {
+          "code": "8810200400",
+          "registered_mg": "1",
+          "printed_name": "Riboflavine",
+          "printed_mg": "1",
+          "status": "comparison_only"
+        },
+        {
+          "code": "8810101001",
+          "registered_mg": "2",
+          "printed_name": "Thiamine Mononitrate",
+          "printed_mg": "2",
+          "status": "comparison_only"
+        },
+        {
+          "code": "8816000400",
+          "registered_mg": "25",
+          "printed_name": "Sod. Ascorbate",
+          "printed_mg": "25",
+          "status": "comparison_only"
+        },
+        {
+          "code": "8832000200",
+          "registered_mg": "7",
+          "printed_name": "Hesperidin",
+          "printed_mg": "7",
+          "status": "comparison_only"
+        },
+        {
+          "code": null,
+          "registered_mg": null,
+          "printed_name": "Chlorpheniramine Maleate",
+          "printed_mg": "0.8",
+          "status": "label_only"
+        }
+      ],
+      "attachments": []
+    },
+    "內衛藥製字第000050號": {
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "title": "益風顆粒",
+      "form": "內服顆粒劑",
+      "rows_sha256": "a8c1c837252a9aa1f20dd2d05161e98eb7fb61c4dc94e8e176ff443e98ab781d",
+      "lifecycle_by_export": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "7207bfb464de68585928f63b8ec344eb841fcef68c2ccafd0a7dc319b7a97f41",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "55bedf54d41d921fac58f564774846912fd4554ca57a867035495f3e4e8b74b4"
+      },
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_13a0cf7b-b255-4e50-a822-f41069ef1508?c=2",
+          "observed_at": "2026-12-14T12:26:15.088916+00:00",
+          "rechecked_at": "2026-12-14T12:27:18.082485+00:00",
+          "document_sha256": "6afc01c86f86d810393ff44a2b07c5dd404d778fdc86eda5084b3bcdf734df23",
+          "role": "insert",
+          "locator": "第 1 頁成分、作用第 2 項"
+        }
+      ],
+      "registry": [
+        {
+          "query": "acetaminophen",
+          "cid": 1983,
+          "terms": [
+            "acetaminophen",
+            "N-Acetyl-p-aminophenol"
+          ],
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/acetaminophen/synonyms/JSON",
+          "observed_at": "2026-12-14T12:26:18.725007+00:00",
+          "document_sha256": "92a4d0e57c5ff3816ea3b7da521e750a7cc44827b56b2ad3922fe8536a23ca19",
+          "scope": "synonyms_only"
+        },
+        {
+          "query": "quinine ethylcarbonate",
+          "cid": 6975516,
+          "terms": [
+            "quinine ethylcarbonate",
+            "QUININE ETHYL CARBONATE"
+          ],
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/quinine%20ethylcarbonate/synonyms/JSON",
+          "observed_at": "2026-12-14T12:26:19.585029+00:00",
+          "document_sha256": "409a9334b8091c8ff5a323916afcf3806d2afef3eea4b47c67d819cedae75aba",
+          "scope": "synonyms_only"
+        },
+        {
+          "query": "quinine",
+          "cid": 3034034,
+          "terms": [
+            "Quinine"
+          ],
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/quinine/synonyms/JSON",
+          "observed_at": "2026-12-14T12:27:33.806881+00:00",
+          "document_sha256": "c08c634c1963ed2eabff02ef7466edec1716abff82046cfd21d2ccd9e4270125",
+          "scope": "synonyms_only"
+        }
+      ],
+      "registered_basis": "per_gram",
+      "printed_basis": "per_gram",
+      "stop": null,
+      "finding": "每公克七項逐列相符，仿單第 1 頁作用第 2 項將 Quinine Ethyl Carbonate 列為輔助退熱成分。與 quinine 分列，不推定分子標的、體內轉化、劑量換算或本品療效。",
+      "next_step": "如處方或單位異動，重查同證每公克原件。",
+      "panels": [
+        {
+          "code": "2808000100",
+          "registered_mg": "150",
+          "printed_name": "N-Acetyl P-Aminophenol",
+          "printed_mg": "150",
+          "status": "matched"
+        },
+        {
+          "code": "0820000620",
+          "registered_mg": "40",
+          "printed_name": "Quinine Ethyl Carbonate",
+          "printed_mg": "40",
+          "status": "matched"
+        },
+        {
+          "code": "0400000810",
+          "registered_mg": "3",
+          "printed_name": "Chlorpheniramine Maleate",
+          "printed_mg": "3",
+          "status": "matched"
+        },
+        {
+          "code": "2820000400",
+          "registered_mg": "2",
+          "printed_name": "Caffeine",
+          "printed_mg": "2",
+          "status": "matched"
+        },
+        {
+          "code": "1212001813",
+          "registered_mg": "8",
+          "printed_name": "dl-Methylephedrine Hydrochloride",
+          "printed_mg": "8",
+          "status": "matched"
+        },
+        {
+          "code": "8810200400",
+          "registered_mg": "1",
+          "printed_name": "Riboflavin",
+          "printed_mg": "1",
+          "status": "matched"
+        },
+        {
+          "code": "8810101001",
+          "registered_mg": "2",
+          "printed_name": "Thiamine Mononitrate",
+          "printed_mg": "2",
+          "status": "matched"
+        }
+      ],
+      "attachments": []
+    },
+    "內衛藥製字第010317號": {
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "title": "小兒安熱能顆粒",
+      "form": "內服顆粒劑",
+      "rows_sha256": "858837e1e41e2c04280d1198a0b83d7f5460da272d4a963d1cb281dd65652673",
+      "lifecycle_by_export": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "f7a297d5c48e27f9a9194693d6c8def532d45c9edf5ea0f750c8db6693577a29",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "971aba71af65c3c7752bec686f187560629a944257c499837ef16908aba44a25"
+      },
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_1211aa73-442c-4581-9298-1bb428980b0b?c=2",
+          "observed_at": "2026-12-14T10:50:41.230457+00:00",
+          "rechecked_at": "2026-12-14T12:13:30.081708+00:00",
+          "document_sha256": "df06a98acfcbcf515a214611747f7874c1be37e9ab7e351516fc4f8dc66f3579",
+          "role": "insert",
+          "locator": "第 1 頁成分"
+        }
+      ],
+      "registry": [
+        {
+          "query": "acetaminophen",
+          "cid": 1983,
+          "terms": [
+            "acetaminophen",
+            "N-Acetyl-p-aminophenol"
+          ],
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/acetaminophen/synonyms/JSON",
+          "observed_at": "2026-12-14T12:26:18.725007+00:00",
+          "document_sha256": "92a4d0e57c5ff3816ea3b7da521e750a7cc44827b56b2ad3922fe8536a23ca19",
+          "scope": "synonyms_only"
+        },
+        {
+          "query": "D-Acetyl-p-Aminophenol",
+          "cid": null,
+          "terms": [],
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/D-Acetyl-p-Aminophenol/synonyms/JSON",
+          "observed_at": "2026-12-14T12:24:35.314268+00:00",
+          "document_sha256": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+          "scope": "no_cid_returned"
+        },
+        {
+          "query": "caffeine and sodium benzoate",
+          "cid": 23669229,
+          "terms": [
+            "Caffeine sodium benzoate",
+            "CAFFEINE and SODIUM BENZOATE"
+          ],
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/caffeine%20and%20sodium%20benzoate/synonyms/JSON",
+          "observed_at": "2026-12-14T12:24:38.578286+00:00",
+          "document_sha256": "f2d5db7a34ca5d5394ae96e8b696aaa2b926f934e8b2fe6bd2668f41cc0fd197",
+          "scope": "synonyms_only"
+        }
+      ],
+      "registered_basis": "per_bag",
+      "printed_basis": "per_bag",
+      "stop": "spelling",
+      "finding": "登記 acetaminophen，仿單寫 D-Acetyl-p-Aminophenol，未核到該寫法。20 mg 為 Caffeine and Sodium Benzoate 標示量，不能當作咖啡因重量。",
+      "next_step": "查同證 acetaminophen 原文更正與咖啡因製備物組成。",
+      "panels": [
+        {
+          "code": "2808600900",
+          "registered_mg": "30",
+          "printed_name": "Ethoxybenzamide",
+          "printed_mg": "30",
+          "status": "comparison_only"
+        },
+        {
+          "code": "2808000100",
+          "registered_mg": "30",
+          "printed_name": "D-Acetyl-p-Aminophenol",
+          "printed_mg": "30",
+          "status": "unresolved_spelling"
+        },
+        {
+          "code": "1212001813",
+          "registered_mg": "3",
+          "printed_name": "Dl-Methylephedrine HCl",
+          "printed_mg": "3",
+          "status": "comparison_only"
+        },
+        {
+          "code": "0400000810",
+          "registered_mg": "0.5",
+          "printed_name": "Chlorpheniramine Maleate",
+          "printed_mg": "0.5",
+          "status": "comparison_only"
+        },
+        {
+          "code": "2820000420",
+          "registered_mg": "20",
+          "printed_name": "Caffeine and Sodium Benzoate",
+          "printed_mg": "20",
+          "status": "comparison_only"
+        },
+        {
+          "code": "8810200400",
+          "registered_mg": "0.5",
+          "printed_name": "Riboflavin",
+          "printed_mg": "0.5",
+          "status": "comparison_only"
+        },
+        {
+          "code": "8810101000",
+          "registered_mg": "2",
+          "printed_name": "Thiamine Nitrate",
+          "printed_mg": "2",
+          "status": "comparison_only"
+        },
+        {
+          "code": "9200000900",
+          "registered_mg": "100",
+          "printed_name": "Taurine",
+          "printed_mg": "100",
+          "status": "comparison_only"
+        }
+      ],
+      "attachments": []
+    },
+    "衛署藥製字第010648號": {
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "title": "汎熱達膠囊",
+      "form": "膠囊劑",
+      "rows_sha256": "2565abc380d5340284d14fdb03c79d5af3e39f22ce0e5b7da9fd7a096abb3af7",
+      "lifecycle_by_export": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "2d9302c75ca2ab512b2e3903420cac75e2936f18dc4fe6f98152f8e1cb9d8627",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "be620e766cc835e96fd5452d906e7d63ee149cd9e062692f638eb18f1555f638"
+      },
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_15721f93-979d-4b69-8263-2b836d71ed6f?c=2",
+          "observed_at": "2026-12-14T10:50:41.597516+00:00",
+          "rechecked_at": "2026-12-14T12:13:35.417826+00:00",
+          "document_sha256": "3a9438e6e19d43f5ae402d8fb34b5ba97b3ff64704832fd391710e2433ec47da",
+          "role": "insert",
+          "locator": "第 1 頁成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/6b93d9d9-24f8-4add-8818-32c8565a43cd_1?c=2",
+          "observed_at": "2026-12-14T10:50:42.447776+00:00",
+          "rechecked_at": "2026-12-14T12:13:38.017891+00:00",
+          "document_sha256": "e28e2d9f9ad6a7f8fcd6eb4df358b511e7318e9e9aefee63bdb0871c111d6d82",
+          "role": "active_list",
+          "locator": "第 1 頁瓶身成分"
+        }
+      ],
+      "registry": [
+        {
+          "query": "chlophedianol hydrochloride",
+          "cid": 83813,
+          "terms": [
+            "Chlophedianol hydrochloride",
+            "Chlophedianol HCl"
+          ],
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/chlophedianol%20hydrochloride/synonyms/JSON",
+          "observed_at": "2026-12-14T12:24:33.702140+00:00",
+          "document_sha256": "615bbf46501690c6a9e00159a5f0e080bc8421515b272aec9c2a9746c87a3636",
+          "scope": "synonyms_only"
+        },
+        {
+          "query": "chlorphedianol HCl",
+          "cid": null,
+          "terms": [],
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/chlorphedianol%20HCl/synonyms/JSON",
+          "observed_at": "2026-12-14T12:26:17.080760+00:00",
+          "document_sha256": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+          "scope": "no_cid_returned"
+        },
+        {
+          "query": "diphenylpyraline hydrochloride",
+          "cid": 66063,
+          "terms": [
+            "Diphenylpyraline HCl",
+            "Diphenylpyraline hydrochloride"
+          ],
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/diphenylpyraline%20hydrochloride/synonyms/JSON",
+          "observed_at": "2026-12-14T12:24:34.570174+00:00",
+          "document_sha256": "25eedaced8cd9c5bef0751f314fc23ca0628eee5ab9c01727d4fc31d5e15d6a7",
+          "scope": "synonyms_only"
+        },
+        {
+          "query": "glyceryl guaiacolate",
+          "cid": 3516,
+          "terms": [
+            "guaifenesin",
+            "GLYCERYL GUAIACOLATE"
+          ],
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/glyceryl%20guaiacolate/synonyms/JSON",
+          "observed_at": "2026-12-14T12:24:37.754267+00:00",
+          "document_sha256": "1529f2fad58e102b4b95594b9ad47f8b2eb4fd6e9b99fdd5f0b01a17babd799d",
+          "scope": "synonyms_only"
+        }
+      ],
+      "registered_basis": "per_capsule",
+      "printed_basis": "per_capsule",
+      "stop": "spelling",
+      "finding": "登記 CHLOPHEDIANOL HCL，仿單及瓶身均為 Chlorphedianol HCl。PubChem 未回傳後者的 CID，不證明相同或不同。",
+      "next_step": "待查同證核准原料識別或正式更正。不可自動刪字。",
+      "panels": [
+        {
+          "code": "2808000100",
+          "registered_mg": "300",
+          "printed_name": "Acetaminophen",
+          "printed_mg": "300",
+          "status": "comparison_only"
+        },
+        {
+          "code": "4800000710",
+          "registered_mg": "15",
+          "printed_name": "Chlorphedianol HCl",
+          "printed_mg": "15",
+          "status": "unresolved_spelling"
+        },
+        {
+          "code": "0400001710",
+          "registered_mg": "1",
+          "printed_name": "Diphenylpyraline HCl",
+          "printed_mg": "1",
+          "status": "comparison_only"
+        },
+        {
+          "code": "1212002310",
+          "registered_mg": "5",
+          "printed_name": "Phenylephrine HCl",
+          "printed_mg": "5",
+          "status": "comparison_only"
+        },
+        {
+          "code": "4800001430",
+          "registered_mg": "50",
+          "printed_name": "Glyceryl Guaiacolate",
+          "printed_mg": "50",
+          "status": "comparison_only"
+        }
+      ],
+      "attachments": []
+    },
+    "衛部藥輸字第028248號": {
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "title": "新生安康綜合感冒顆粒",
+      "form": "顆粒劑",
+      "rows_sha256": "1600bc27f7f40caee28102cd6a15b21d0c7eca93b821bbe6c7e5897ff523a846",
+      "lifecycle_by_export": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "a7e413f5c41aeaed91779fef7e6137c26a2f8252ee195b9d8e76f6687a946ee2",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "8e518745b1e1a3bae8901675c27c0845d9a9bc3ab9c53dc6942c3790379ee23a"
+      },
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第028248號",
+          "observed_at": "2026-12-14T10:50:56.018975+00:00",
+          "rechecked_at": "2026-12-14T12:13:41.145963+00:00",
+          "document_sha256": "881620063468f44a4b4b186b68132595d6bdc34c51b1511110621e7b381203ee",
+          "role": "insert",
+          "locator": "1.1 及詳細處方"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/485903ef-506c-4e6e-b45b-8077227b973b_0?c=2",
+          "observed_at": "2026-12-14T10:50:56.556774+00:00",
+          "rechecked_at": "2026-12-14T12:13:45.002048+00:00",
+          "document_sha256": "0d56c3bf0f26367d360121858bd3ad186cffed56d7c6043dc73ab6b0a88a90be",
+          "role": "active_list",
+          "locator": "6 包外盒，第 1 頁成分分量"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/485903ef-506c-4e6e-b45b-8077227b973b_1?c=2",
+          "observed_at": "2026-12-14T10:51:02.450841+00:00",
+          "rechecked_at": "2026-12-14T12:13:48.654128+00:00",
+          "document_sha256": "4b5e5b6dbc65d958104e2ac66daf43de29aa898abb3bfb068498f2910d2fd72a",
+          "role": "active_list",
+          "locator": "12 包外盒，第 1 頁成分分量"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/485903ef-506c-4e6e-b45b-8077227b973b_2?c=2",
+          "observed_at": "2026-12-14T10:50:58.110973+00:00",
+          "rechecked_at": "2026-12-14T12:13:50.686173+00:00",
+          "document_sha256": "fb77569f13f62c430e50f02172c4333965b558597ae783226be55e8cde99e653",
+          "role": "appearance",
+          "locator": "鋁袋，第 1 頁"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/485903ef-506c-4e6e-b45b-8077227b973b_3?c=2",
+          "observed_at": "2026-12-14T10:51:00.238549+00:00",
+          "rechecked_at": "2026-12-14T12:13:53.742296+00:00",
+          "document_sha256": "b1131cd96c5a0386aa07fa503e52246ddbd2de32bed1ab9fdbc1016b489c17ae",
+          "role": "active_list",
+          "locator": "10 包外盒，第 1 頁成分分量"
+        }
+      ],
+      "registry": [
+        {
+          "query": "bisbentiamine",
+          "cid": 3034022,
+          "terms": [
+            "Bisbentiamine"
+          ],
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/bisbentiamine/synonyms/JSON",
+          "observed_at": "2026-12-14T12:24:36.102228+00:00",
+          "document_sha256": "513c319962374bfb0b3b20c585a5e00679c7329aacd5c063bf30a3aca4b2fa8a",
+          "scope": "synonyms_only"
+        },
+        {
+          "query": "riboflavin butyrate",
+          "cid": 92140,
+          "terms": [
+            "riboflavin butyrate"
+          ],
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/riboflavin%20butyrate/synonyms/JSON",
+          "observed_at": "2026-12-14T12:24:36.950248+00:00",
+          "document_sha256": "ecb0f08e234592bf59fbf4944c625969a1353ef14069e41188425222d562d51f",
+          "scope": "synonyms_only"
+        }
+      ],
+      "registered_basis": "per_pack",
+      "printed_basis": "three_packs",
+      "stop": "missing_sachet_panel",
+      "finding": "每包 1.5 g 登記處方與同頁詳細處方一致。附件及外盒列 3 包量，guaifenesin 與 bisbentiamine 兩列不能精確互推。QR 文字僅述包裝和用法等，鋁袋未列定量表。",
+      "next_step": "需獨立的同證每包定量表。不得將三包值除以三或自行判定為四捨五入。",
+      "panels": [
+        {
+          "code": "2808000100",
+          "registered_mg": "300",
+          "printed_name": "Acetaminophen",
+          "printed_mg": "900",
+          "status": "different_basis"
+        },
+        {
+          "code": "0400000810",
+          "registered_mg": "2.5",
+          "printed_name": "Chlorpheniramine Maleate",
+          "printed_mg": "7.5",
+          "status": "different_basis"
+        },
+        {
+          "code": "4800002400",
+          "registered_mg": "16",
+          "printed_name": "Noscapine",
+          "printed_mg": "48",
+          "status": "different_basis"
+        },
+        {
+          "code": "1212001813",
+          "registered_mg": "20",
+          "printed_name": "dl-Methylephedrine Hydrochloride",
+          "printed_mg": "60",
+          "status": "different_basis"
+        },
+        {
+          "code": "4800001420",
+          "registered_mg": "83.3",
+          "printed_name": "Guaifenesin",
+          "printed_mg": "250",
+          "status": "different_basis"
+        },
+        {
+          "code": "2820000450",
+          "registered_mg": "25",
+          "printed_name": "Anhydrous caffeine",
+          "printed_mg": "75",
+          "status": "different_basis"
+        },
+        {
+          "code": "8810101100",
+          "registered_mg": "8.3",
+          "printed_name": "Bisbentiamine",
+          "printed_mg": "25",
+          "status": "different_basis"
+        },
+        {
+          "code": "8810200510",
+          "registered_mg": "4",
+          "printed_name": "Riboflavin Butyrate",
+          "printed_mg": "12",
+          "status": "different_basis"
+        }
+      ],
+      "attachments": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_533c03c7-ee9d-4faf-9802-b3ed7afef68e",
+          "observed_at": "2026-12-14T12:25:28.427704+00:00",
+          "rechecked_at": "2026-12-14T12:27:26.646701+00:00",
+          "document_sha256": "18695c7e539189f7779c84e84261b40a582b45d04dcd757c63a8620c6779ee58",
+          "role": "active_list",
+          "locator": "03 仿單第 1 頁成分分量"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_34133b07-c356-43da-9d58-54bc01341726",
+          "observed_at": "2026-12-14T12:25:30.663748+00:00",
+          "rechecked_at": "2026-12-14T12:27:28.762753+00:00",
+          "document_sha256": "15ad1282874aa0ef0389febdf007807bee3c10deba8bf2a835b62b65ba16c64b",
+          "role": "nominal_only",
+          "locator": "08 QR 文字仿單第 1 頁包裝"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_b3c7e50e-1eb2-4b5f-a963-82f87b67fa3e",
+          "observed_at": "2026-12-14T12:25:32.527784+00:00",
+          "rechecked_at": "2026-12-14T12:27:30.738803+00:00",
+          "document_sha256": "acee17d3e5be97050072eb03d0a6e4cfb87797b6365ccb6106fddf3782c4f8d7",
+          "role": "active_list",
+          "locator": "02 仿單標籤黏貼表第 1 頁成分分量"
+        }
+      ],
+      "nonadditive_codes": [
+        "4800001420",
+        "8810101100"
+      ],
+      "prior_sha256": "1a37fcb53be6fa54bb7f886e4e134dd38c7f1e1c82a4cf8bb704699830a60e51",
+      "prior_at": "2026-12-14T02:58:56.583874+00:00",
+      "recheck_sha256": "5f0b26c04f2dbe731802516f806686790df9ffd61b3eea4c4939004e80e25bf4",
+      "visible_sha256": "165b3ed90d30116a7049b91a1f34188588a8815bc699d4ac37d5041ed470450c"
+    }
+  }
+}

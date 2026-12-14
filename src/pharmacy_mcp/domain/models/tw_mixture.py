@@ -499,3 +499,194 @@ class CapsulePanel(MixtureSource):
 
     def materials(self) -> dict[str, dict[str, Any]]:
         return {}
+
+
+YCOLE = "內衛藥製字第000050號"
+ETHYLCARBONATE = "quinine ethylcarbonate"
+# Registered basis, printed basis, stop, number of registered ingredients.
+PANEL_SCOPE = {
+    YCOLE: ("per_gram", "per_gram", None, 7),
+    "內衛成製字第000141號": ("per_tablet", "per_tablet", "extra_label_ingredient", 10),
+    "內衛藥製字第010317號": ("per_bag", "per_bag", "spelling", 8),
+    "衛署藥製字第010648號": ("per_capsule", "per_capsule", "spelling", 5),
+    "衛部藥輸字第028248號": ("per_pack", "three_packs", "missing_sachet_panel", 8),
+}
+
+
+class NameCheck(Strict):
+    query: str
+    cid: int | None
+    terms: list[str]
+    scope: Literal["synonyms_only", "no_cid_returned"]
+    url: str
+    document_sha256: Digest
+    observed_at: AwareDatetime
+
+
+class PanelRow(Strict):
+    """Side-by-side transcription. Only a matched panel licenses a crosswalk."""
+
+    code: Code | None
+    registered_mg: Amount | None
+    printed_name: str
+    printed_mg: Amount
+    status: Literal[
+        "matched",
+        "comparison_only",
+        "label_only",
+        "unresolved_spelling",
+        "different_basis",
+    ]
+
+
+class PanelReview(MixtureSource):
+    registered_basis: str
+    printed_basis: str
+    panels: list[PanelRow]
+    registry: list[NameCheck]
+    attachments: list[CheckedPanel]
+    nonadditive_codes: list[Code] = Field(default_factory=list)
+    prior_sha256: Digest | None = None
+    prior_at: AwareDatetime | None = None
+    visible_sha256: Digest | None = None
+    recheck_sha256: Digest | None = None
+    stop: Literal["extra_label_ingredient", "spelling", "missing_sachet_panel"] | None
+    finding: str
+    next_step: str
+
+    def bound(self, permit: str) -> bool:
+        registered = {r.code: r for r in self.panels if r.code}
+        extra = [r for r in self.panels if not r.code]
+        versions = [
+            self.visible_sha256,
+            self.prior_sha256,
+            self.recheck_sha256,
+            self.prior_at,
+        ]
+        docs = [*self.documents, *self.attachments]
+        if (
+            PANEL_SCOPE.get(permit)
+            != (self.registered_basis, self.printed_basis, self.stop, len(registered))
+            or not self.documents
+            or self.documents[0].role != "insert"
+            or len({d.url for d in docs}) != len(docs)
+            or any(d.observed_at >= d.rechecked_at for d in docs)
+            or len(self.panels) != len(registered) + len(extra)
+            or not self.registry
+            or any(
+                (ref.cid is None) != (ref.scope == "no_cid_returned")
+                or bool(ref.terms) != bool(ref.cid)
+                for ref in self.registry
+            )
+            or any(
+                not row.registered_mg or Decimal(row.registered_mg) <= 0
+                for row in registered.values()
+            )
+            or any(Decimal(row.printed_mg) <= 0 for row in self.panels)
+        ):
+            return False
+        if self.printed_basis == "three_packs":
+            return (
+                all(versions)
+                and not extra
+                and self.documents[0].url
+                == "https://mcp.fda.gov.tw/exportpdf/" + permit
+                and [d.role for d in docs]
+                == [
+                    "insert",
+                    "active_list",
+                    "active_list",
+                    "appearance",
+                    "active_list",
+                    "active_list",
+                    "nominal_only",
+                    "active_list",
+                ]
+                and len(self.attachments) == 3
+                and all(r.status == "different_basis" for r in self.panels)
+                and sorted(
+                    k
+                    for k, v in registered.items()
+                    if v.registered_mg
+                    and Decimal(v.registered_mg) * 3 != Decimal(v.printed_mg)
+                )
+                == self.nonadditive_codes
+                == ["4800001420", "8810101100"]
+            )
+        if (
+            any(versions)
+            or self.attachments
+            or self.nonadditive_codes
+            or len(docs) != (2 if permit == "衛署藥製字第010648號" else 1)
+            or any(v.registered_mg != v.printed_mg for v in registered.values())
+        ):
+            return False
+        if self.stop == "extra_label_ingredient":
+            return (
+                len(extra) == 1
+                and extra[0].status == "label_only"
+                and extra[0].registered_mg is None
+                and extra[0].printed_name == "Chlorpheniramine Maleate"
+                and extra[0].printed_mg == "0.8"
+                and all(r.status == "comparison_only" for r in registered.values())
+            )
+        if extra:
+            return False
+        if self.stop == "spelling":
+            conflict = "4800000710" if len(docs) == 2 else "2808000100"
+            return (
+                conflict in registered
+                and all(
+                    row.status
+                    == (
+                        "unresolved_spelling" if code == conflict else "comparison_only"
+                    )
+                    for code, row in registered.items()
+                )
+                and any(
+                    x.scope == "no_cid_returned"
+                    and x.query.casefold()
+                    == registered[conflict].printed_name.casefold()
+                    for x in self.registry
+                )
+            )
+        return (
+            all(r.status == "matched" for r in self.panels)
+            and [x.cid for x in self.registry] == [1983, 6975516, 3034034]
+            and "0820000620" in registered
+            and registered["0820000620"].printed_name == "Quinine Ethyl Carbonate"
+            and registered["0820000620"].printed_mg == "40"
+            and self.form == "內服顆粒劑"
+        )
+
+    def matches(self, record: dict[str, Any], components: list[dict[str, Any]]) -> bool:
+        doc = self.documents[0]
+        versions = {
+            (doc.url, h)
+            for h in (doc.document_sha256, self.prior_sha256, self.recheck_sha256)
+            if h
+        }
+        amounts = {
+            r.code: r.registered_mg for r in self.panels if r.code and r.registered_mg
+        }
+        if not self.bound(record["permit"]) or not self.matches_source(
+            record, components, set(amounts), versions
+        ):
+            return False
+        if not self.stop and (
+            any(
+                c["mapping_status"] != "matched"
+                or c["raw"]["處方標示"] != "EACH GM CONTAINS:"
+                for c in components
+            )
+            or len({c["ingredient"] for c in components}) != len(components)
+        ):
+            return False
+        return all(
+            r["含量單位"] == "MG"
+            and Decimal(r["含量"]) == Decimal(amounts[r["成分代碼"]])
+            for r in (c["raw"] for c in components)
+        )
+
+    def materials(self) -> dict[str, dict[str, Any]]:
+        return {}

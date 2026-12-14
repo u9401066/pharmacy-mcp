@@ -359,6 +359,37 @@ async def replay():
                     "ethenzamide",
                 }
             )
+            if "panels" in expected_check:
+                if any(
+                    (d["url"], d["document_sha256"]) not in refs
+                    for d in expected_check["attachments"]
+                ):
+                    raise ValueError("Missing panel attachment")
+                if not mixture.stop:
+                    terms = {
+                        "acetaminophen",
+                        "caffeine",
+                        "chlorpheniramine",
+                        "dl-methylephedrine",
+                        "quinine ethylcarbonate",
+                        "riboflavin",
+                        "thiamine",
+                    }
+                    mechanism = product["mechanisms"]["quinine ethylcarbonate"]
+                    evidence = mechanism["experimental_evidence"]
+                    (study,) = evidence["studies"]
+                    if (
+                        study["pmid"] != "3358888"
+                        or (
+                            "https://pubmed.ncbi.nlm.nih.gov/3358888/",
+                            study["abstract_sha256"],
+                        )
+                        not in refs
+                        or mechanism["target"] is not None
+                        or mechanism["prodrug"] is not None
+                        or evidence["limitation"] not in response.warnings
+                    ):
+                        raise ValueError("Changed form comparison scope")
             if "label_mcg" in expected_check:
                 terms = {
                     "methyltestosterone",

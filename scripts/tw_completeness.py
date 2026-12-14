@@ -372,6 +372,7 @@ def run(args):
         "separate_tablet_cohort": strengths,
         "additional_ingredient_groups": oral,
         "pk_sha256": load_graph().pk_sha256,
+        "endpoint_scope_sha256": load_graph().scope.sha256,
         "case_sha256": load_graph().case_sha256,
         "doi_case_pairs_without_pmid": sorted(
             {

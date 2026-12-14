@@ -1,5 +1,7 @@
 # Minimal requests
 
+Check panel status and both quantity bases before comparing formulations. Stop on extra ingredients, unresolved spelling or missing unit evidence. Keep form_comparison findings scoped to the study. Never convert a study dose into a product dose or infer interchangeability.
+
 Preserve label_mcg separately from label_mg. In human_metabolism studies report the analyte and route. Do not infer a parent half-life from a breath metabolite or apply injection data to a capsule.
 
 Read endpoint_scope by exact claim and open_questions[].scope_update for later evidence. Keep EU historical warnings distinct from measured effects. Preserve endpoint-specific sample sizes, route, source precision and any regimen discrepancy.

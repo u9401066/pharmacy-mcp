@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/55"
+    assert data["schema"] == "tw-profile/56"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -3221,3 +3221,229 @@ def test_capsule_mixed_units_and_scoped_studies():
         product = new.resolve(changed)
         assert product["formulation_stop"] == "mixture_version"
         assert not product["mechanisms"] and not product["interaction_queries"]
+
+
+def test_granule_panel_and_form_comparison_are_permit_specific():
+    from pharmacy_mcp.domain.models.tw_mixture import ETHYLCARBONATE, YCOLE
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+    from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
+
+    old, version = load_profiles("20261214x")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214y.json")
+    )
+    new = old.extend(batch, version)
+    assert ETHYLCARBONATE not in old.ingredients
+    assert new == load_profiles("20261214y")[0]
+    for key, value in [
+        ("prodrug", True),
+        ("active_entity", "quinine"),
+        ("target", "A1"),
+    ]:
+        bad = batch.model_copy(deep=True)
+        setattr(bad.entries[ETHYLCARBONATE].ingredient, key, value)
+        with pytest.raises(ValueError, match="form comparison"):
+            old.extend(bad, version)
+    for permit, field, value in [
+        ("內衛成製字第000141號", "stop", None),
+        ("衛署藥製字第010648號", "registry", []),
+        ("內衛藥製字第010317號", "stop", None),
+        ("衛部藥輸字第028248號", "printed_basis", "per_pack"),
+        ("衛部藥輸字第028248號", "nonadditive_codes", []),
+        ("衛部藥輸字第028248號", "attachments", []),
+    ]:
+        bad = batch.model_copy(deep=True)
+        setattr(bad.mixtures[permit], field, value)
+        with pytest.raises(ValueError, match="mixture evidence"):
+            old.extend(bad, version)
+    bad = batch.model_copy(deep=True)
+    bad.mixtures[YCOLE].panels[0].printed_mg = "0.15"
+    with pytest.raises(ValueError, match="mixture evidence"):
+        old.extend(bad, version)
+    record = {
+        "permit": "內衛藥製字第000050號",
+        "edges": [
+            {
+                "source": 36,
+                "row": 63435,
+                "attributes": {
+                    "中文品名": "益風顆粒",
+                    "劑型": "內服顆粒劑",
+                    "有效日期": "2029/06/30",
+                    "申請商名稱": "永信藥品工業股份有限公司",
+                    "申請商統一編號": "56065601",
+                    "異動日期": "2024/01/02",
+                    "發證日期": "1969/05/30",
+                    "舊證字號": "",
+                    "英文品名": "YCOLE GRANULES",
+                    "製程": "",
+                    "製造商名稱": "永信藥品工業股份有限公司台中幼獅廠",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 22771,
+                "attributes": {
+                    "中文品名": "益風顆粒",
+                    "劑型": "內服顆粒劑",
+                    "申請商名稱": "永信藥品工業股份有限公司",
+                    "申請商統一編號": "56065601",
+                    "異動日期": "2024/01/02",
+                    "發證日期": "1969/05/30",
+                    "英文品名": "YCOLE GRANULES",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "永信藥品工業股份有限公司台中幼獅廠",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 990,
+                "attributes": {
+                    "box_urls": [],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_13a0cf7b-b255-4e50-a822-f41069ef1508?c=2"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 29708,
+                "attributes": {
+                    "含量": "150.000000",
+                    "含量單位": "MG",
+                    "含量描述": "150",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 29709,
+                "attributes": {
+                    "含量": "40.000000",
+                    "含量單位": "MG",
+                    "含量描述": "40",
+                    "成分代碼": "0820000620",
+                    "成分名稱": "QUININE ETHYLCARBONATE",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 29710,
+                "attributes": {
+                    "含量": "3.000000",
+                    "含量單位": "MG",
+                    "含量描述": "3",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 29711,
+                "attributes": {
+                    "含量": "2.000000",
+                    "含量單位": "MG",
+                    "含量描述": "2",
+                    "成分代碼": "2820000400",
+                    "成分名稱": "CAFFEINE",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 29712,
+                "attributes": {
+                    "含量": "8.000000",
+                    "含量單位": "MG",
+                    "含量描述": "8",
+                    "成分代碼": "1212001813",
+                    "成分名稱": "DL-METHYLEPHEDRINE HCL",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 29713,
+                "attributes": {
+                    "含量": "1.000000",
+                    "含量單位": "MG",
+                    "含量描述": "1",
+                    "成分代碼": "8810200400",
+                    "成分名稱": "RIBOFLAVIN (VIT B2)",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 29714,
+                "attributes": {
+                    "含量": "2.000000",
+                    "含量單位": "MG",
+                    "含量描述": "2",
+                    "成分代碼": "8810101001",
+                    "成分名稱": "THIAMINE MONONITRATE",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "facts": [],
+    }
+    assert old.resolve(record)["mapping"] == "incomplete"
+    good = new.resolve(record)
+    assert good["mapping"] == "mapped" and len(good["mechanisms"]) == 7
+    form = good["mechanisms"][ETHYLCARBONATE]
+    assert (
+        form["active_entity"] == ETHYLCARBONATE
+        and form["target"] is form["prodrug"] is None
+    )
+    assert form["experimental_evidence"]["studies"][0]["pmid"] == "3358888"
+    assert (
+        new.resolve({**record, "permit": "內衛藥製字第999999號"})["mapping"]
+        == "incomplete"
+    )
+    for key, value in [
+        ("含量單位", "MCG"),
+        ("含量", "39"),
+        ("成分名稱", "QUININE"),
+        ("處方標示", "EACH TABLET CONTAINS:"),
+        ("document_sha256", "0" * 64),
+    ]:
+        changed = json.loads(json.dumps(record))
+        if key == "document_sha256":
+            changed["facts"] = [
+                {
+                    "origin": "label",
+                    "kind": "indication",
+                    "url": batch.mixtures[YCOLE].documents[0].url,
+                    key: value,
+                }
+            ]
+        else:
+            (target,) = [
+                e["attributes"]
+                for e in changed["edges"]
+                if e["attributes"].get("成分代碼") == "0820000620"
+            ]
+            target[key] = value
+        result = new.resolve(changed)
+        assert result["formulation_stop"] == "mixture_version"
+        assert not result["mechanisms"] and not result["interaction_queries"]

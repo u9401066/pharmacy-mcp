@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Ycole](docs/curation.md#ycole) resolves seven ingredients for the granules and flags an extra ingredient on the tablet label. Coverage rose from 1,208 to 1,209 of 1,402 permits, leaving 193 unresolved.
+
 [Supermon](docs/curation.md#supermon) links nine ingredients to one permit and keeps micrograms separate from milligrams. Coverage rose from 1,207 to 1,208 of 1,402 permits, leaving 194 unresolved.
 
 [EU labels and study endpoints](docs/architecture/ddi-evidence.md#endpoint-scope) distinguish class warnings, historical contraindications and measured results for five pairs. Seven pairs still lack a matching PMID.
@@ -51,7 +53,7 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Capsule shell evidence](docs/curation.md#capsule-shell) separates six active ingredients from five shell materials. Coverage reaches 1,203/1,402. A separate caplet stops on conflicting ascorbic acid amounts.
 
-[History restoration](docs/curation.md#固定分母驗收) covers 53 frozen reports from versions 3 through 55. Run `tw_gap_history.py plan` to check the pinned history and individual permit changes before appending batches.
+[History restoration](docs/curation.md#固定分母驗收) covers 54 frozen reports from versions 3 through 56. Run `tw_gap_history.py plan` to check the pinned history and individual permit changes before appending batches.
 
 [Prepared materials](docs/curation.md#prepared-materials) separate 209.91 mg of a registered preparation from 200 mg of acetaminophen per capsule. Coverage reaches 1,202/1,402. A powder with an unresolved coating stays on hold.
 

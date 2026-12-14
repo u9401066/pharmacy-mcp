@@ -42,7 +42,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第五十五版](architecture/audits/tw-profile-gaps-r4-v55.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第五十六版](architecture/audits/tw-profile-gaps-r4-v56.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -58,10 +58,10 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v55.json .cache/v55-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v54.json --bind-current docs/architecture/audits/ddi-20261214-xanthine-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v56.json .cache/v56-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v55.json --bind-current docs/architecture/audits/ddi-20261214-xanthine-queue.json
 ```
 
-輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/55`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
+輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/56`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
 
 `bound_unreviewed` 只表示報告與載入版本及待辦一致。要查出原始列是否抄錯，仍需用相同來源重新建表。當來源內容變動、臨床意義不明或資料權利不清時，保留候選並停止升級。
 
@@ -1003,22 +1003,41 @@ TFDA 43 另五列均明載 capsule shell，與第 1.2 節及包裝的 gelatin、
 
 [固定群組](architecture/audits/tw-profile-gaps-r4-v55.json)由 1,207 增至 1,208/1,402（86.09% → 86.16%），95 張缺漏、99 張含混，零退步。[472 例](architecture/audits/tw-profile-cases-r11-v55.json)增加一例，先前 471 例逐例相同。[完整度](architecture/audits/tw-20261214-completeness-r11-v55.json)仍未過關。已映射中至少一項標的不明者由 908 增至 909，既有 299 張均未失去標的。
 
+### Ycole
+
+以 `{"query":"內衛藥製字第000050號","sources":["tw-profile"],"context":{"interactor":"warfarin"}}` 試查，換下列完整證號可重播四個停止案例。先核對 TFDA 36、37、39、43 和文件指紋，再讀 `mixture_check.panels` 的登記量、實印量和比對狀態。全部為待覆核觀察。核對掃描件時另看頁首證號與劑型。只保存結構化觀察。
+
+[益風顆粒](https://mcp.fda.gov.tw/insert/pdfcasefile/i_13a0cf7b-b255-4e50-a822-f41069ef1508?c=2)第 1 頁每公克七項可逐列核對。N-Acetyl P-Aminophenol 對應 [CID 1983](https://pubchem.ncbi.nlm.nih.gov/compound/1983)。每克 40 mg 的 [quinine ethylcarbonate](https://pubchem.ncbi.nlm.nih.gov/compound/6975516) 保留原形式，不展開為 [quinine](https://pubchem.ncbi.nlm.nih.gov/compound/3034034)。仿單記載輔助退熱作用。標的與前驅藥狀態未定。
+
+PubMed Search MCP 精確命中四筆，查兩筆詳情。[PMID 3358888](https://pubmed.ncbi.nlm.nih.gov/3358888/) 摘要為九名健康男性單次口服交叉研究。三種形式按研究所用 600 mg 奎寧鹼當量比較，血漿濃度曲線差異未達顯著，AUC、Cmax、tmax 均有個體內與個體間變異。未取得可核對的全文。18868213 僅有書目，未採作結果。不得由此換算本品劑量、推定等效或外推交互作用。
+
+| 另查的藥證 | 實際差異 | 還需取得 |
+| --- | --- | --- |
+| [內衛成製字第000141號](https://mcp.fda.gov.tw/insert/pdfcasefile/i_1ab12548-82ff-4122-b5e5-858d3ea668d1?c=2) | 益風糖衣錠仿單較登記十項多列 chlorpheniramine maleate 0.8 mg | 同證更正處方或適用版本 |
+| [內衛藥製字第010317號](https://mcp.fda.gov.tw/insert/pdfcasefile/i_1211aa73-442c-4581-9298-1bb428980b0b?c=2) | D-Acetyl-p-Aminophenol 拼字存疑。咖啡因與苯甲酸鈉合計 20 mg 不能全計為咖啡因 | 確認名稱及分量的原始文件 |
+| [衛署藥製字第010648號](https://mcp.fda.gov.tw/insert/pdfcasefile/i_15721f93-979d-4b69-8263-2b836d71ed6f?c=2) | 仿單及瓶標 Chlorphedianol HCl 與登記 CHLOPHEDIANOL HCL 不同。PubChem 未命中前者不足以判定誤植 | 同證更正本或確認同義的官方依據 |
+| [衛部藥輸字第028248號](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第028248號) | 處方表每包 1.5 g，第 1.1 節未明示基準，數值同部分外盒與附件所列三包量。83.3 和 8.3 mg 各乘三不等於 250 和 25 mg | 可獨立核對的每包定量標示 |
+
+本機驗證目錄依批次 JSON 內順序，自零編號。`panel-{first,again}-六位證號-序號.pdf` 為兩次取得的文件，網頁用 html，另保留 panel-prior-028248-0.html。附件在序號前加 att-。PubChem 存為 panel-查詢詞.json，空白改成連字號。兩項 MCP 工具輸出為 panel-search.json 與 panel-details.json。驗證檔案雜湊與可見文字，不將圖像轉錄當成自動覆核。
+
+[固定群組](architecture/audits/tw-profile-gaps-r4-v56.json)由 1,208 增至 1,209/1,402（86.16% → 86.23%），94 張缺漏、99 張含混，零退步。[477 例](architecture/audits/tw-profile-cases-r11-v56.json)中前 472 例逐例相同。[完整度](architecture/audits/tw-20261214-completeness-r11-v56.json)仍為 incomplete。新增一張有未定標的的藥證，909 → 910 張，所有成分均有單一標的者維持 299 張。DDI 仍有 7 組未連 PMID、8 個終點與 6 組差異，分母不同不得相加。此版起另存終點範圍證據指紋。
+
 ### 固定分母驗收
 
-sdist 以 XZ 無損壓縮歷史索引與 16 份處方核對紀錄。後者存放在 tw-formulation-ledgers-v1.json.xz，經 tw_gap_history.read_report 以原檔名讀取。讀取時限制解壓大小，核對原始 JSON 的 SHA-256，拒收截斷、附加內容與雙份索引。Git 的凍結報告及原索引均維持原樣。
+sdist 以 XZ 無損壓縮歷史索引與 16 份處方核對紀錄。後者存放在 tw-formulation-ledgers-v1.json.xz，經 tw_gap_history.read_report 以原檔名讀取。讀取時限制解壓大小，核對原始 JSON 的 SHA-256，拒收截斷、附加內容與雙份索引。Git 的凍結報告及原索引均維持原樣。 舊版針劑重播與第 46 版個案選取收據保留在 Git 和文件網站。sdist 保留 r11-v2 針劑重播。
 
-原始碼發行包將第 3 版擴充群組與第 4 至 55 版的 16,168 個缺口列位置指向 2,434 筆不同內容。從 Git 中的凍結原件直接組成索引，整份原始 JSON 的 SHA-256 固定於 scripts/tw_gap_history.py，不再為每一批提交重複的共用列。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 52 份，按原始順序、SHA-256 與暫存原件逐一核對。建檔與驗收均重算 51 組相鄰版本的固定分母差異，若來源、前一版指紋、已解或退步名單不符則停止。舊版 v17–31、v17–35、v3–38、v3–41、v3–43、v3–45、v3–47、[v3–49](architecture/audits/tw-gap-history-r4-v3-49.json) 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
+原始碼發行包將第 3 版擴充群組與第 4 至 56 版的 16,361 個缺口列位置指向 2,438 筆不同內容。從 Git 中的凍結原件直接組成索引，整份原始 JSON 的 SHA-256 固定於 scripts/tw_gap_history.py，不再為每一批提交重複的共用列。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 54 份，按原始順序、SHA-256 與暫存原件逐一核對。建檔與驗收均重算 53 組相鄰版本的固定分母差異，若來源、前一版指紋、已解或退步名單不符則停止。舊版 v17–31、v17–35、v3–38、v3–41、v3–43、v3–45、v3–47、[v3–49](architecture/audits/tw-gap-history-r4-v3-49.json) 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
 
 ```bash
 # Git 與 sdist 都可還原
-uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v3-55
+uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v3-56
 # 由 Git 原件重建索引
-uv run --locked python scripts/tw_gap_history.py pack .cache/history-v3-55.json
-sha256sum .cache/history-v3-55.json
-cmp .cache/restored-v3-55/tw-profile-gaps-r4-v55.json docs/architecture/audits/tw-profile-gaps-r4-v55.json
+uv run --locked python scripts/tw_gap_history.py pack .cache/history-v3-56.json
+sha256sum .cache/history-v3-56.json
+cmp .cache/restored-v3-56/tw-profile-gaps-r4-v56.json docs/architecture/audits/tw-profile-gaps-r4-v56.json
 ```
 
-第 55 版索引指紋為 `c3b8920a51ff62f836d957123aea5ad3f63d586fa392379d00f8918b88f1b830`。在 Git 原件目錄執行 `uv run --locked python scripts/tw_gap_history.py plan 55` 可重算本版索引摘要。追加版本時先凍結新報告，再以相同指令指定新末版號。此步驟唯讀，先核對既有整份索引指紋，再重算逐版分母、已解與退步名單，並檢查 2 MiB 解壓上限。缺版、舊檔竄改、基線錯誤或映射退步時停止。核對每筆差異與來源後才更新 LAST_VERSION、HISTORY_SHA256、sdist 個別報告排除範圍和最新案例測試。以本機暫存 pre-commit 發行驗收從 sdist 逐份還原比對。缺檔、內容異動或基線不符時不得重新指定雜湊來跳過問題。
+第 56 版索引指紋為 `1ebb3a17031acaf5cf113afbf0995077f4abbdb3960a2d614561f457f83fc818`。在 Git 原件目錄執行 `uv run --locked python scripts/tw_gap_history.py plan 56` 可重算本版索引摘要。追加版本時先凍結新報告，再以相同指令指定新末版號。此步驟唯讀，先核對既有整份索引指紋，再重算逐版分母、已解與退步名單，並檢查 2 MiB 解壓上限。缺版、舊檔竄改、基線錯誤或映射退步時停止。核對每筆差異與來源後才更新 LAST_VERSION、HISTORY_SHA256、sdist 個別報告排除範圍和最新案例測試。以本機暫存 pre-commit 發行驗收從 sdist 逐份還原比對。缺檔、內容異動或基線不符時不得重新指定雜湊來跳過問題。
 
 ### Profile archive
 
@@ -1028,12 +1047,12 @@ Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB �
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第五十四版、第五十五版。第二步固定第五十五版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[v46 原驗收](architecture/audits/tw-20261214-completeness-r11-v46.json)與[加入 INR 研究後的完整度](architecture/audits/tw-20261214-completeness-r11-v46-inr.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第五十五版、第五十六版。第二步固定第五十六版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[v46 原驗收](architecture/audits/tw-20261214-completeness-r11-v46.json)與[加入 INR 研究後的完整度](architecture/audits/tw-20261214-completeness-r11-v46-inr.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v55.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v56.json \
   docs/architecture/audits/ddi-20261214-xanthine-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

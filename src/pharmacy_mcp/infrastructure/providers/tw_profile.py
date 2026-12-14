@@ -114,6 +114,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214v",
         "20261214w",
         "20261214x",
+        "20261214y",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -255,6 +256,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214y"
+                and hashlib.sha256(raw).hexdigest()
+                != "568708b0d0643c6c211d922e47e9b208143b1488195d3efaded70979cb9229b7"
+            ):
+                raise ValueError("Changed panel evidence")
             if (
                 key == "20261214x"
                 and hashlib.sha256(raw).hexdigest()
@@ -507,7 +514,7 @@ class TaiwanProfileProvider:
                         p["permit"]
                         + " 每包與三包量不可互推。原藥材投料不計入成品重量。"
                     )
-                for doc in mixture["documents"]:
+                for doc in [*mixture["documents"], *mixture.get("attachments", [])]:
                     cite(
                         p["permit"] + " · " + doc["locator"],
                         doc["url"],
@@ -517,7 +524,7 @@ class TaiwanProfileProvider:
                     p["permit"]
                     + (
                         " 仿單及包裝轉錄未獨立覆核。"
-                        if "label_mcg" in mixture
+                        if "label_mcg" in mixture or "panels" in mixture
                         else " 仿單及包裝轉錄未獨立覆核，藥材交互作用未評估。"
                     )
                     + mixture["finding"]
