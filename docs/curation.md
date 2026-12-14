@@ -1305,9 +1305,11 @@ Hatch 建置結束後由 `scripts/repack_release.py` 以 Zopfli 0.4.3 產生標�
 
 藥證基線 tw_profiles、tw_vials、tw_vial_equivalents、tw_antibiotic_names 與其 20261214 增量、antibiotic_atc 六份 JSON 亦由 tw_profile_archive.read_batch 以原檔名讀取。發行檔同時出現散檔和索引即拒收。Git 仍逐檔維護，兩種發行檔都逐一比對 Git 的原始位元組。
 
-Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB 解碼記憶體與 8 MiB 還原上限。Hatchling 建置 sdist 和 wheel 時，將 tw_profile_ 開頭的機制、配方與重複列批次、交互作用主表、角色、比較、個案、審查、藥動學及 ddi_batches 內的增量封裝為一個 pharmacy_evidence.v2.xz。載入器以 Python 標準函式庫 lzma 在記憶體還原，沿用原始位元組計算各版本指紋。若壓縮資料截斷、重複、超出還原上限或少了所需版本，停止讀取。安裝 wheel 的 Python 須具備 lzma 模組。
+Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB 解碼記憶體與 8 MiB 還原上限。Hatchling 建置 sdist 和 wheel 時，將 tw_profile_ 開頭的機制、配方與重複列批次、交互作用主表、角色、比較、個案、審查、藥動學及 ddi_batches 內的增量封裝為一個 pharmacy_evidence.v3.xz。載入器以 Python 標準函式庫 lzma 在記憶體還原，沿用原始位元組計算各版本指紋。若壓縮資料截斷、重複、超出還原上限或少了所需版本，停止讀取。安裝 wheel 的 Python 須具備 lzma 模組。
 
-第 2 版將小寫十六進位的 64 字元序列按首次出現順序建表。XZ 解碼後依序為 PE2、兩位元組大端序表長、每筆 32 位元組的表及 UTF-8 JSON 內容。內容以 NUL 和兩位元組索引引用表格，合法 JSON 不會含未跳脫的 NUL。XZ 使用 pb=0。讀取時先限制解壓，再對每次展開限制總長 8 MiB。索引截斷、越界、非標準次序或重複皆停止。兩種套件須保存相同封裝，每批還原後與 Git 的 SHA-256 逐一比對。此變更不重算證據版本。
+第 3 版索引在 XZ 解碼後以 PE3 開頭。接下來三個四位元組大端整數記錄三個資料區的位元組數。依序存放小寫 64 位十六進位指紋（32 bytes）、小寫 UUID（16 bytes）與六位小數的時分秒數字（5 bytes，保留前置零）。日期與時區保留在原文。JSON 中控制位元組 1、2、3 分別按順序取出各區下一項，0 加兩位元組大端索引重用曾出現的項目。合法 JSON 不含未跳脫的控制字元。讀取時限制每步展開長度、拒絕跳號或未耗盡的資料區，再由還原內容重建索引核對。兩種套件須保存相同封裝，每批還原後與 Git 原件逐一比對。
+
+以第 70 版 92 份原件重建，證據封裝由 222,760 縮至 213,144 bytes。舊套件可由原版本讀取。新版遇舊封裝或混裝即停止，請在乾淨目錄安裝同一版本的程式和資料。
 
 從 sdist 建立 wheel 時，先解碼檢查完整性，再沿用同一個壓縮檔。同時存在獨立批次和封裝檔時停止。兩種發布包皆以 read_batch 讀取各批。直接依賴安裝路徑內獨立 DDI JSON 的程式需改用[共用介面](architecture/ddi-evidence.md#packaged-evidence)。本機暫存發布檢查分別還原兩包內的各批位元組與 Git 原件比對，並還原 sdist 的缺口歷史報告。歷史報告與執行時資料分開，台灣資料庫仍須另建。
 

@@ -8,7 +8,7 @@ from functools import lru_cache
 from importlib.resources import files
 from pathlib import Path
 
-ARCHIVE = "pharmacy_evidence.v2.xz"
+ARCHIVE = "pharmacy_evidence.v3.xz"
 MAX_BYTES = 8 * 1024 * 1024
 DDI_DIR = "ddi_batches"
 DDI_PATTERN = r"ddi_batches/[0-9]{8}-[a-z0-9]+(?:-[a-z0-9]+)*\.json"
@@ -29,53 +29,87 @@ NAME = re.compile(
 )
 
 
-# Lowercase hex identifiers dominate the evidence files. Store each once.
-# A JSON byte stream cannot contain a literal NUL, so references are unambiguous.
-_MAGIC = b"PE2"
-_DIGEST = re.compile(rb"[0-9a-f]{64}")
+# The outer JSON escapes control bytes. Mark each new digest, UUID or
+# microsecond clock reading once, and refer to repeats by encounter order.
+_MAGIC = b"PE3"
+_TOKEN = re.compile(
+    rb"[0-9a-f]{64}|[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}|\d\d:\d\d:\d\d\.\d{6}(?!\d)"
+)
+_MARK = re.compile(rb"[\x00-\x03]")
+_WIDTH = (0, 32, 16, 5)
 
 
 def _index(raw: bytes) -> bytes:
     table: dict[bytes, int] = {}
+    pools = [bytearray() for _ in _WIDTH]
 
     def ref(match: re.Match[bytes]) -> bytes:
-        index = table.setdefault(match[0], len(table))
-        if index >= 65535:
-            raise ValueError("Too many distinct evidence digests")
-        return b"\0" + index.to_bytes(2, "big")
+        token = match[0]
+        if token in table:
+            return b"\0" + table[token].to_bytes(2, "big")
+        if len(table) >= 65535:
+            raise ValueError("Too many distinct evidence tokens")
+        table[token] = len(table)
+        if len(token) == 15:
+            kind = 3
+            value = int(token.translate(None, b":.")).to_bytes(5, "big")
+        else:
+            kind = 1 if len(token) == 64 else 2
+            value = bytes.fromhex(token.replace(b"-", b"").decode("ascii"))
+        pools[kind].extend(value)
+        return bytes([kind])
 
-    body = _DIGEST.sub(ref, raw)
-    return (
-        _MAGIC
-        + len(table).to_bytes(2, "big")
-        + b"".join(bytes.fromhex(key.decode("ascii")) for key in table)
-        + body
-    )
+    body = _TOKEN.sub(ref, raw)
+    lengths = b"".join(len(pool).to_bytes(4, "big") for pool in pools[1:])
+    return _MAGIC + lengths + b"".join(pools) + body
 
 
 def _expand(raw: bytes) -> bytes:
-    if len(raw) < 5 or not raw.startswith(_MAGIC):
+    if len(raw) < 15 or not raw.startswith(_MAGIC):
         raise ValueError("Invalid evidence archive version")
-    count = int.from_bytes(raw[3:5], "big")
-    start = 5 + 32 * count
-    if start >= len(raw):
-        raise ValueError("Truncated evidence table")
+    start = 15
+    pools = [memoryview(b"")]
+    for offset in (3, 7, 11):
+        end = start + int.from_bytes(raw[offset : offset + 4], "big")
+        if end >= len(raw) or (end - start) % _WIDTH[len(pools)]:
+            raise ValueError("Truncated evidence table")
+        pools.append(memoryview(raw)[start:end])
+        start = end
+    table: list[bytes] = []
     data = bytearray()
     pos = start
-    used = 0
-    while (marker := raw.find(b"\0", pos)) != -1:
-        idx = int.from_bytes(raw[marker + 1 : marker + 3], "big")
-        if marker + 3 > len(raw) or idx >= count or idx > used:
-            raise ValueError("Invalid evidence reference")
-        if len(data) + marker - pos + 64 > MAX_BYTES:
+    while match := _MARK.search(raw, pos):
+        i = match.start()
+        kind = raw[i]
+        pos = i + 1
+        if not kind:
+            idx = int.from_bytes(raw[pos : pos + 2], "big")
+            pos += 2
+            if pos > len(raw) or idx >= len(table):
+                raise ValueError("Invalid evidence reference")
+            token = table[idx]
+        else:
+            width = _WIDTH[kind]
+            if len(table) >= 65535 or len(pools[kind]) < width:
+                raise ValueError("Invalid evidence token")
+            block = pools[kind][:width]
+            pools[kind] = pools[kind][width:]
+            if kind == 3:
+                clock = f"{int.from_bytes(block, 'big'):012d}"
+                text = f"{clock[:2]}:{clock[2:4]}:{clock[4:6]}.{clock[6:]}"
+            else:
+                text = block.hex()
+                if kind == 2:
+                    text = f"{text[:8]}-{text[8:12]}-{text[12:16]}-{text[16:20]}-{text[20:]}"
+            token = text.encode("ascii")
+            table.append(token)
+        if len(data) + i - start + len(token) > MAX_BYTES:
             raise ValueError("Invalid expanded length")
-        data.extend(raw[pos:marker])
-        offset = 5 + 32 * idx
-        data.extend(raw[offset : offset + 32].hex().encode("ascii"))
-        used = max(used, idx + 1)
-        pos = marker + 3
-    if used != count or len(data) + len(raw) - pos > MAX_BYTES:
-        raise ValueError("Invalid expanded length or unused digest")
+        data.extend(raw[start:i])
+        data.extend(token)
+        start = pos
+    if any(pools) or len(data) + len(raw) - pos > MAX_BYTES:
+        raise ValueError("Invalid expanded length or unused token")
     data.extend(raw[pos:])
     return bytes(data)
 
@@ -91,6 +125,8 @@ def pack(root: Path) -> bytes:
             *(root / DDI_DIR).glob("*.json"),
         ]
     )
+    if any(f.name != ARCHIVE for f in root.glob("pharmacy_evidence.*.xz")):
+        raise ValueError("Incompatible evidence archive")
     bundle = root / ARCHIVE
     if bundle.exists():
         if paths:
@@ -143,10 +179,17 @@ def unpack(payload: bytes) -> dict[str, bytes]:
 
 @lru_cache(maxsize=1)
 def _archive() -> dict[str, bytes] | None:
-    path = files("pharmacy_mcp").joinpath("data", ARCHIVE)
+    root = files("pharmacy_mcp").joinpath("data")
+    if any(
+        p.name.startswith("pharmacy_evidence.")
+        and p.name.endswith(".xz")
+        and p.name != ARCHIVE
+        for p in root.iterdir()
+    ):
+        raise ValueError("Incompatible evidence archive")
+    path = root.joinpath(ARCHIVE)
     if not path.is_file():
         return None
-    root = files("pharmacy_mcp").joinpath("data")
     batches = root.joinpath(DDI_DIR)
     if any(
         p.name in CATALOGS

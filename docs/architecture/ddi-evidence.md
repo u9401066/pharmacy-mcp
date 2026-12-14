@@ -69,7 +69,7 @@ cmp .cache/caf-diff.json docs/architecture/audits/ddi-20261214-xanthine.json
 
 ## Packaged evidence
 
-Git 工作區保留獨立 JSON。sdist 與 wheel 內的 DDI 檔案改存於 pharmacy_evidence.v2.xz。Agent 使用的查詢格式不變。開發工具若原先直接開啟安裝目錄中的資料檔，改用以下介面讀取。原始位元組含換行，計算指紋前不得重排 JSON。
+Git 工作區保留獨立 JSON。sdist 與 wheel 內的 DDI 檔案改存於 pharmacy_evidence.v3.xz。Agent 使用的查詢格式不變。開發工具若原先直接開啟安裝目錄中的資料檔，改用以下介面讀取。原始位元組含換行，計算指紋前不得重排 JSON。
 
 ```python
 from pharmacy_mcp.infrastructure.storage.tw_profile_archive import (

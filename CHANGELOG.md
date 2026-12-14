@@ -163,6 +163,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
   private endpoint and contract values remain deployment-only.
 
 ### Changed
+- Store repeated digests, UUIDs and microsecond time strings in the version 3 archive. Both distributions restore the original evidence bytes.
 - Bounded unified-query provider fan-out and parallel execution through
   operator-controlled budgets exposed in response execution metadata.
 - Hardened FHIR search contract validation while preserving raw standard fields,
@@ -204,6 +205,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Added MkDocs/GitHub Pages deployment and a weekly 18-surface source probe.
 
 ### Changed
+- Store repeated digests, UUIDs and microsecond time strings in the version 3 archive. Both distributions restore the original evidence bytes.
 - Integrated the 0.9.1 FastMCP transports and trusted PK/DDI simulation catalog
   into the unified gateway without weakening its output contract.
 - Set the package prerelease version to `1.0.0a1`.
@@ -224,6 +226,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Added packaged-wheel smoke testing in CI.
 
 ### Changed
+- Store repeated digests, UUIDs and microsecond time strings in the version 3 archive. Both distributions restore the original evidence bytes.
 - Hardened interaction outputs with non-prescriptive safety language and explicit clinical-decision disclaimers.
 - Made MCP server services and the Streamable HTTP ASGI export lazy to avoid import-time runtime cache creation.
 - Tightened trusted formula catalog validation for duplicate IDs, provenance, validation cases, and supported implementation keys.
@@ -268,6 +271,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Added deterministic service path tests for drug search, drug info, interaction lookup, server routing, formula catalog, and simulation.
 
 ### Changed
+- Store repeated digests, UUIDs and microsecond time strings in the version 3 archive. Both distributions restore the original evidence bytes.
 - Upgraded package metadata to 0.9.0 and raised the MCP SDK lower bound to `mcp>=1.27.0`.
 - Replaced MD5-derived cache keys with SHA-256.
 - Reformatted source and tests with ruff.
@@ -291,6 +295,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Added `TaiwanDrugService`.
 
 ### Changed
+- Store repeated digests, UUIDs and microsecond time strings in the version 3 archive. Both distributions restore the original evidence bytes.
 - Extended `DrugInfoService.get_full_info()` with Taiwan-specific information.
 
 ---
@@ -301,6 +306,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - Replaced the discontinued RxNorm Drug Interaction API path with a local interaction database and FDA label context.
 
 ### Changed
+- Store repeated digests, UUIDs and microsecond time strings in the version 3 archive. Both distributions restore the original evidence bytes.
 - Updated interaction outputs with source and note fields to clarify data provenance.
 
 ---

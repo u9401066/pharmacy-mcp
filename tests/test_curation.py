@@ -614,16 +614,21 @@ def test_digest_index_is_canonical_and_bounds_expansion(tmp_path, monkeypatch):
     packed = storage.pack(tmp_path)
     assert storage.unpack(packed) == {name: raw}
     index = lzma.decompress(packed)
-    assert index[:5] == b"PE2\x00\x01"
-    assert index[37:].count(b"\x00\x00\x00") == 2
+    assert index[:7] == b"PE3" + (32).to_bytes(4, "big")
+    assert index[47:].count(b"\x01") == 1
+    assert index[47:].count(b"\x00\x00\x00") == 1
     for corrupt in (
         index[:34],
-        index[:37] + b"\x00\x00",
-        index[:37] + b"\x00\x00\x01",
-        index[:37] + b"[]",
-        b"PE2\x00\x02"
-        + index[5:37] * 2
-        + index[37:].replace(b"\x00\x00\x00", b"\x00\x00\x01", 1),
+        index[:47] + b"\x00\x00",
+        index[:47] + b"\x00\x00\x00",
+        index[:47] + b"[]",
+        index[:47] + b"\x02",
+        index[:47] + b"\x03",
+        index[:3]
+        + (64).to_bytes(4, "big")
+        + index[7:47]
+        + index[15:47]
+        + index[47:].replace(b"\0\0\0", b"\x01", 1),
     ):
         with pytest.raises(ValueError):
             storage.unpack(lzma.compress(corrupt))
@@ -779,3 +784,29 @@ def test_gap_followup_preserves_distinct_actions_and_stops_on_missing_evidence()
             followup(raw, invalid, gap)
     with pytest.raises(ValueError, match="component rows"):
         followup(raw, product, dict(gap, rows=[3]))
+
+
+def test_time_uuid_roundtrip_and_incompatible_archives(tmp_path, monkeypatch):
+    from pharmacy_mcp.infrastructure.storage import tw_profile_archive as storage
+
+    root = tmp_path / "data"
+    root.mkdir()
+    monkeypatch.setattr(storage, "files", lambda _package: tmp_path)
+    uid = b"00112233-4455-6677-8899-aabbccddeeff"
+    parts = [
+        uid,
+        b"00:00:00.000000",
+        uid.upper(),
+        b"23:59:59.999999",
+        b"03:12:22.1234567",
+        b"ab" * 32,
+    ]
+    raw = b'["' + b'","'.join(parts + parts[::-1]) + b'"]\r\n'
+    name = "tw_profiles.json"
+    (root / name).write_bytes(raw)
+    assert storage.unpack(storage.pack(root)) == {name: raw}
+    (root / "pharmacy_evidence.v2.xz").write_bytes(b"")
+    with pytest.raises(ValueError, match="Incompatible"):
+        storage.pack(root)
+    with pytest.raises(ValueError, match="Incompatible"):
+        storage._archive.__wrapped__()
