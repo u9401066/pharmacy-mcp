@@ -731,6 +731,7 @@ class MechanismBatch(Strict):
         "tw-profile/83",
         "tw-profile/84",
         "tw-profile/85",
+        "tw-profile/86",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -831,6 +832,7 @@ class Profiles(Strict):
         "tw-profile/83",
         "tw-profile/84",
         "tw-profile/85",
+        "tw-profile/86",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -1019,6 +1021,7 @@ class Profiles(Strict):
                 ("tw-profile/82", "tw-profile/83"),
                 ("tw-profile/83", "tw-profile/84"),
                 ("tw-profile/84", "tw-profile/85"),
+                ("tw-profile/85", "tw-profile/86"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1183,7 +1186,11 @@ class Profiles(Strict):
             raise ValueError("Unexpected citrate evidence")
         if batch.identity_evidence and batch.version != "tw-profile/84":
             raise ValueError("Unexpected analytical evidence")
-        if batch.version == "tw-profile/85":
+        if batch.version in {"tw-profile/85", "tw-profile/86"}:
+            expected_studies = {
+                "tw-profile/85": "c8735ff0426750b322105578b345e938a2f63419c1df542422e44fcb19fc4c28",
+                "tw-profile/86": "5faae24ffffab5655dffbff9c03e420b639b77d48a8502a0e45d32170cf5efe1",
+            }
             groups = batch.endpoint_evidence
             if (
                 batch.entries
@@ -1202,7 +1209,7 @@ class Profiles(Strict):
                         }
                     ]
                 )
-                != "c8735ff0426750b322105578b345e938a2f63419c1df542422e44fcb19fc4c28"
+                != expected_studies[batch.version]
             ):
                 raise ValueError("Changed disposition studies or scope")
             result.endpoint_evidence = {**self.endpoint_evidence, **deepcopy(groups)}

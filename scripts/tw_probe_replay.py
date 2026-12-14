@@ -149,6 +149,8 @@ def check_series(page, refs, capture=None):
 
 
 KINETICS = {
+    ("tramadol", "paroxetine"): {"15903129"},
+    ("tramadol", "escitalopram"): {"19710642"},
     ("chlorzoxazone", "midazolam"): {"31222796", "11736864"},
     ("chlorzoxazone", "aspirin"): {"16397290"},
     ("chlorzoxazone", "disulfiram"): {"8513656"},

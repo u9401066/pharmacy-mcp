@@ -905,11 +905,11 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
 
     cli = runpy.run_path(str(SCRIPT))
     path = (
-        SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-kinetics-queue.json"
+        SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-tramadol-queue.json"
     )
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 123 and result["counts"] == {"endpoint": 8, "signal": 7}
+    assert result["pairs"] == 125 and result["counts"] == {"endpoint": 8, "signal": 7}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -1325,3 +1325,36 @@ async def test_oral_probe_keeps_table_separate_from_abstract_and_single_timepoin
     assert claim["studies"][0]["measurements"]["clearance_percent_of_control"] == 15
     (claim,) = lookup("thiamine", partner="trimethoprim")["claims"]
     assert claim["studies"][0]["measurements"] == {"auc_p": 0.031}
+
+
+@pytest.mark.asyncio
+async def test_tramadol_metabolite_does_not_determine_pain_response():
+    cli = runpy.run_path(str(SCRIPT))
+    old = cli["audit"]("20261214-z05-cocktail")
+    new = cli["audit"]("20261214-z06-tramadol")
+    delta = cli["diff"](old, new)
+    audit = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-tramadol.json"
+    assert json.loads(json.dumps(delta)) == json.loads(audit.read_bytes())
+    assert delta["fixed_pairs"] == 123
+    assert delta["linked_before"] == delta["linked_after_on_baseline"] == 116
+    assert (new["pairs"], new["linked_pairs"], new["papers"]) == (125, 118, 119)
+    assert len(delta["unlinked"]) == 7 and len(delta["open"]) == 15
+    harness = PharmacyHarness()
+    for partner, pmid in (("paroxetine", "15903129"), ("escitalopram", "19710642")):
+        reply = await harness.query(
+            "tramadol", sources=["ddi-evidence"], context={"partner": partner}
+        )
+        result = reply.data["provider_results"]["ddi-evidence"]
+        assert set(result["research"]) == {pmid}
+        (claim,) = result["claims"]
+        assert claim["affected"] == "tramadol" and claim["coadministered"] == partner
+        (study,) = claim["studies"]
+        assert study["design"] == "human_pk_pd" and study["direction"] == "mixed"
+        values = study["measurements"]
+        if pmid == "15903129":
+            assert values["plus_tramadol_auc_change_percent"] == 37
+            assert values["plus_M1_auc_change_percent"] == -67
+            assert values["cold_pressor_pain_p"] == 0.036
+        else:
+            assert values["plus_M1_auc_inf_p"] == 0.0027
+            assert values["cold_pressor_auec_1_12h_p"] == 0.71

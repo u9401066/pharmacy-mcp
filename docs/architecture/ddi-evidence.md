@@ -1,6 +1,33 @@
 # 交互作用機制圖譜與文獻回查
 
+## Tramadol
+
+```jsonl
+{"query":"衛署藥製字第056706號","sources":["tw-profile"],"context":{"interactor":"paroxetine"}}
+{"query":"tramadol","sources":["ddi-evidence"],"context":{"partner":"escitalopram"}}
+{"query":"衛署藥製字第027902號","sources":["tw-profile"]}
+```
+
+兩篇隨機雙盲交叉研究以 tramadol 加安慰劑為對照。讀取 claims[].studies[] 的 measurements，並以成分 endpoint_evidence.studies[] 內同一 PMID 的 observations 核對反應、族群及比較組。
+
+| 併用研究 | 代謝物 (+)-M1 | 實驗性疼痛反應 |
+|---|---|---|
+| [paroxetine](https://pubmed.ncbi.nlm.nih.gov/15903129/)，研究 16 名健康 sparteine 廣泛代謝者 | AUC 降低 67%，相對地原藥 (+) AUC 上升 37% | 冷壓止痛反應減弱（p = 0.036），壓痛耐受閾值差異未達顯著（p = 0.278） |
+| [escitalopram](https://pubmed.ncbi.nlm.nih.gov/19710642/)，15 名健康者完成 | AUC0–∞ 中位數由 2.75 降至 1.95 μmol·h/L（p = 0.0027） | 冷壓效應曲線下面積在 1 至 12 小時的平均數為 4,140 與 4,388 cm·s（p = 0.71） |
+
+兩篇研究的統計量與時間窗不同。不能以 p 值推定哪種併用藥影響更大，亦不能宣稱未見顯著差異就代表安全。臺灣藥證只確認成分，不能推定產品曾受試。027902 另示範舊研究只列 PMID 的情形。
+
+[固定差異](audits/ddi-20261214-tramadol.json)保留 116/123 組原有連結，擴充後 118/125 組，117 → 119 篇。7 組缺研究連結，8 項終點與 7 項差異仍待追查。[重播](audits/tw-20261214-probes-r12-v86.json)核對 20 次雙向配對查詢及 340 次藥證查詢，含 8 張藥證各 2 個新增配對。沿用表 4 與通報原件時可另加下節的 --table 及 --capture。
+
+```bash
+d=docs/architecture/audits
+uv run --locked python scripts/tw_probe_replay.py .cache/tw/r12.db .cache/p82/verified/tfda-43.csv "$d/tw-profile-gaps-r4-v86.json" .cache/probes86.json
+cmp .cache/probes86.json "$d/tw-20261214-probes-r12-v86.json"
+```
+
 ## Dose strata
+
+本節的第 85 版重播使用 d1a147f。
 
 ```jsonl
 {"query":"chlorzoxazone","sources":["ddi-evidence"],"context":{"partner":"midazolam"}}
@@ -189,7 +216,7 @@ uv run --locked python scripts/ddi_label_history.py .cache/aciphex --observed 20
 - P08124 須找到 simvastatin 或其酸型實測組，其他 statin 的暴露量不能移用。
 - E3810-A001-102 須核對申辦者原報告與標示沿革。維持量相差十倍，採樣點仍不明，保留差異並停止劑量推論。
 
-[本次追查清單](audits/ddi-20261214-actions-kinetics.json)以[原始搜尋待辦](audits/ddi-20261214-kinetics-queue.json)為基線，逐一重播 15 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，六組依搜尋紀錄追查。消融研究已計入搜尋紀錄，8 項終點與 7 項差異仍未解。
+[本次追查清單](audits/ddi-20261214-actions-tramadol.json)以[原始搜尋待辦](audits/ddi-20261214-tramadol-queue.json)為基線，逐一重播 15 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，六組依搜尋紀錄追查。消融研究已計入搜尋紀錄，8 項終點與 7 項差異仍未解。
 
 | 後續證據 | 組數 | 判讀例 |
 |---|---:|---|
@@ -200,8 +227,8 @@ uv run --locked python scripts/ddi_label_history.py .cache/aciphex --observed 20
 | 原始查證紀錄 | 6 | apixaban 與 heparin 仍須確認實際同時暴露與出血事件分母 |
 
 ```sh
-uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-kinetics-queue.json .cache/actions.json
-cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-kinetics.json
+uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-tramadol-queue.json .cache/actions.json
+cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-tramadol.json
 ```
 
 輸出使用新檔名。來源清單和本機圖譜不一致、結果截斷、雙向資料不同或衝突消失時停止。新搜尋批次需另行建立 review-queue 並比較差異，保留歷史清單。藥審、表格、病例及範圍資料各自固定來源指紋。這份衍生清單保留在 Git，可由原始碼發行包重建。

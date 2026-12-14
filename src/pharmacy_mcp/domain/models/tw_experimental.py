@@ -1,7 +1,7 @@
 """Distinguish the package declaration from an experimental ingredient target."""
 
 from decimal import Decimal
-from typing import Any, Literal
+from typing import Any, Generic, Literal, TypeVar
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
@@ -17,16 +17,23 @@ class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", str_min_length=1)
 
 
-class Abstract(Strict):
+Doi = TypeVar("Doi", str, str | None)
+
+
+class AbstractRecord(Strict, Generic[Doi]):
     pmid: str = Field(pattern=r"^[1-9][0-9]+$")
     title: str
-    doi: str
+    doi: Doi
     year: str
     abstract_sha256: Digest
     observed_at: AwareDatetime
     scope: Literal["abstract"]
     study_context: str
     finding: str
+
+
+class Abstract(AbstractRecord[str]):
+    """Records that require an indexed DOI."""
 
 
 class ExperimentalBinding(Strict):
@@ -407,7 +414,9 @@ class Observation(Strict):
     p_value: float | None = Field(ge=0, le=1)
 
 
-class EndpointStudy(Abstract):
+class EndpointStudy(AbstractRecord[str | None]):
+    """An absent DOI must be explicit and agree with both PubMed captures."""
+
     model: Literal[
         "human",
         "animal",
@@ -451,6 +460,11 @@ class EndpointEvidence(Strict):
         "age_and_accumulation",
         "route_and_absorption",
         "disulfide_metabolism",
+        "parent_and_metabolite",
+        "occupancy_and_sleepiness",
+        "experimental_pain",
+        "hepatic_enzyme_activity",
+        "oral_disposition_and_nutrition",
     ]
     searches: list[str] = Field(min_length=1)
     studies: list[EndpointStudy] = Field(min_length=1)

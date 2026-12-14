@@ -1,0 +1,716 @@
+{
+  "version": "tw-profile/86",
+  "base_sha256": "62ab8f17eb2318813cb3735b982ebd37cbf9c6991ebf1f5174efbf2beb0f9569",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "endpoint_evidence": {
+    "ergotamine": {
+      "source_type": "route_and_absorption",
+      "searches": [
+        "ergotamine[ti] AND (bioavailability[tiab] OR absorption[ti] OR pharmacokinetics[ti]) AND humans[mh]"
+      ],
+      "studies": [
+        {
+          "pmid": "6419759",
+          "title": "Low bioavailability of ergotamine tartrate after oral and rectal administration in migraine sufferers.",
+          "doi": "10.1111/j.1365-2125.1983.tb02243.x",
+          "year": "1983",
+          "abstract_sha256": "a49265c91685205ddc4e9574e9daf3c565a7ea5249e65101c24fe76c86668b20",
+          "observed_at": "2026-12-14T21:27:29.162684Z",
+          "scope": "abstract",
+          "study_context": "部分交叉，酒石酸鹽 2 mg 口服錠、直腸栓劑或溶液。檢測靈敏度為 0.1 ng/mL。",
+          "finding": "口服後未檢出，無法常規計算生體可用率。錠劑 2%、栓劑 5%、直腸溶液 6% 為作者估算的最大可能值之平均。",
+          "model": "human",
+          "population": "15 名偏頭痛患者，8 名有先前靜注研究資料",
+          "participants": 15,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "plasma_ergotamine",
+              "comparison": "assay sensitivity 0.1 ng/mL",
+              "stratum": "oral, not detected",
+              "result": "reported",
+              "p_value": null
+            },
+            {
+              "endpoint": "extent_of_absorption",
+              "comparison": "suppository",
+              "stratum": "rectal solution",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "3732370",
+          "title": "Pharmacokinetics of ergotamine in healthy volunteers following oral and rectal dosing.",
+          "doi": "10.1007/BF00541538",
+          "year": "1986",
+          "abstract_sha256": "baf88d5c2fc83c8be98c9679707fba81205a14d07b0db3a756d885c207cfe2b5",
+          "observed_at": "2026-12-14T21:27:29.162684Z",
+          "scope": "abstract",
+          "study_context": "以質譜分析口服及直腸各 2 mg 後的血漿濃度。",
+          "finding": "平均峰值口服為 21 pg/mL、直腸為 454 pg/mL。以直腸劑型為參照，口服相對生體可用率為 5%。",
+          "model": "human",
+          "population": "24 名健康志願者",
+          "participants": 24,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "oral_relative_bioavailability",
+              "comparison": "rectal",
+              "stratum": "oral, 5%",
+              "result": "reported",
+              "p_value": null
+            },
+            {
+              "endpoint": "mean_Cmax",
+              "comparison": "rectal",
+              "stratum": "oral",
+              "result": "decrease",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "口服未檢出不等於零吸收。質譜研究的平均口服峰值低於另一研究檢測靈敏度。分母、族群及估算方式不同，不能合併兩篇的百分比。",
+      "next_step": "回查分析方法、劑型與共同成分，另查同一條件下的絕對生體可用率。"
+    },
+    "carbinoxamine": {
+      "source_type": "route_and_absorption",
+      "searches": [
+        "carbinoxamine[ti] AND (pharmacokinetics[tiab] OR volunteers[tiab] OR sedation[tiab] OR receptor[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "30032018",
+          "title": "Development and full validation of a liquid chromatography-tandem mass spectrometry method for determination of carbinoxamine in beagle plasma and its application to a pharmacokinetic study.",
+          "doi": "10.1016/j.jchromb.2018.05.002",
+          "year": "2018",
+          "abstract_sha256": "aa5bbb3b446b657397327f9ddb49fc185d79d14f5a6766c52a7cf5ada328d926",
+          "observed_at": "2026-12-14T21:27:29.616952Z",
+          "scope": "abstract",
+          "study_context": "使用液相層析串聯質譜測量胃內給藥後血漿濃度。",
+          "finding": "作者報告達峰時間 2.38 ± 1.00 小時。僅採動物藥動學結果。",
+          "model": "animal",
+          "population": "米格魯犬",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "Tmax",
+              "comparison": "within study",
+              "stratum": "beagle",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "7488301",
+          "title": "Relative bioavailability of carbinoxamine and phenylephrine from a retard capsule after single and repeated dose administration in healthy subjects.",
+          "doi": null,
+          "year": "1995",
+          "abstract_sha256": "3cecdc5071be38ae48ee56dbbca2a68796addfe94032c30116cf87fb84bef6a5",
+          "observed_at": "2026-12-14T21:27:29.616952Z",
+          "scope": "abstract",
+          "study_context": "交叉比較含 carbinoxamine maleate 4 mg 與 phenylephrine HCl 20 mg 的緩釋膠囊及水溶液。",
+          "finding": "緩釋膠囊的兩種成分峰值較低、達峰較晚。carbinoxamine AUC 比值的 90% 信賴區間為 61% 至 111%，phenylephrine 為 56% 至 69%。",
+          "model": "human",
+          "population": "20 名健康受試者",
+          "participants": 20,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "carbinoxamine_Cmax",
+              "comparison": "solution",
+              "stratum": "retard capsule",
+              "result": "decrease",
+              "p_value": null
+            },
+            {
+              "endpoint": "carbinoxamine_Tmax",
+              "comparison": "solution",
+              "stratum": "retard capsule",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "不得互換兩種成分的吸收估值。不能以此研究證明臺灣產品生體相等，犬隻結果不可移作人體數據。",
+      "next_step": "核對釋放方式及複方組成。PMID 7488301 的兩份 PubMed 回應均未列 DOI，另查原刊。"
+    },
+    "carisoprodol": {
+      "source_type": "parent_and_metabolite",
+      "searches": [
+        "carisoprodol[ti] AND (CYP2C19[tiab] OR meprobamate[tiab]) AND (pharmacokinetics[tiab] OR volunteers[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "8946470",
+          "title": "Formation of meprobamate from carisoprodol is catalysed by CYP2C19.",
+          "doi": "10.1097/00008571-199610000-00002",
+          "year": "1996",
+          "abstract_sha256": "62e29775b10777d19c56759a3d5c27c33b7590d08d780b84ee0eeda3dc58cd3d",
+          "observed_at": "2026-12-14T21:26:19.451714Z",
+          "scope": "abstract",
+          "study_context": "分次口服原藥與 meprobamate，比較代謝表型。",
+          "finding": "mephenytoin 慢代謝者的原藥平均血清清除率約為廣泛代謝者四分之一，meprobamate 清除率未見差異。",
+          "model": "human",
+          "population": "15 名健康志願者，三組各 5 名",
+          "participants": 15,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "carisoprodol_clearance",
+              "comparison": "extensive metabolizers",
+              "stratum": "mephenytoin poor metabolizers",
+              "result": "decrease",
+              "p_value": null
+            },
+            {
+              "endpoint": "meprobamate_clearance",
+              "comparison": "extensive metabolizers",
+              "stratum": "mephenytoin poor metabolizers",
+              "result": "no_effect_observed",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "16021435",
+          "title": "The CYP2C19 genotype and the use of oral contraceptives influence the pharmacokinetics of carisoprodol in healthy human subjects.",
+          "doi": "10.1007/s00228-005-0970-1",
+          "year": "2005",
+          "abstract_sha256": "ebcc8e2962df9dfb019c3915c1f3e93465d6e4c125ac36a11a33ce34efa354d8",
+          "observed_at": "2026-12-14T21:26:19.451714Z",
+          "scope": "abstract",
+          "study_context": "單次口服後分別考察 CYP2C19 基因型及避孕藥使用。",
+          "finding": "中間代謝者原藥 AUC 比廣泛代謝者大約 45%。兩型使用口服避孕藥者的 AUC 均較高。急性藥效測量組間無顯著差異。",
+          "model": "human",
+          "population": "37 名健康受試者，其中 12 名使用口服避孕藥",
+          "participants": 37,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "carisoprodol_AUC_inf",
+              "comparison": "CYP2C19 EM",
+              "stratum": "CYP2C19 IM",
+              "result": "increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "acute_impairment",
+              "comparison": "CYP2C19 EM",
+              "stratum": "CYP2C19 IM",
+              "result": "no_significant_difference",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "35160309",
+          "title": "Single and Multiple Dose PK-PD Characterization for Carisoprodol. Part I: Pharmacokinetics, Metabolites, and 2C19 Phenotype Influence. Double-Blind, Placebo-Controlled Clinical Trial in Healthy Volunteers.",
+          "doi": "10.3390/jcm11030858",
+          "year": "2022",
+          "abstract_sha256": "8a3e057b4675c251391163c468c1397be232c2ab68014f9c9c7f91666aca0e4b",
+          "observed_at": "2026-12-14T21:26:19.451714Z",
+          "scope": "abstract",
+          "study_context": "隨機雙盲交叉，分開比較單次與 14 天重複暴露。",
+          "finding": "重複給藥後出現活性代謝物 meprobamate 蓄積，未見原藥蓄積。",
+          "model": "human",
+          "population": "13 名健康受試者入組",
+          "participants": 13,
+          "count_basis": "enrolled",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "meprobamate_accumulation",
+              "comparison": "single dose",
+              "stratum": "14 days",
+              "result": "increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "carisoprodol_accumulation",
+              "comparison": "single dose",
+              "stratum": "14 days",
+              "result": "no_effect_observed",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "代謝表型與基因型不能互換。單次測驗不能排除重複給藥造成的影響，也不推論所有避孕藥具有相同作用。",
+      "next_step": "查個別避孕藥組成、各表型完成人數及重複暴露下的功能性終點。"
+    },
+    "orphenadrine": {
+      "source_type": "experimental_pain",
+      "searches": [
+        "orphenadrine[ti] AND (pharmacokinetics[tiab] OR volunteers[tiab] OR receptor[ti])"
+      ],
+      "studies": [
+        {
+          "pmid": "7056281",
+          "title": "Difference between single and multiple dose pharmacokinetics of orphenadrine hydrochloride in man.",
+          "doi": "10.1007/BF00637624",
+          "year": "1982",
+          "abstract_sha256": "68d3edbefca77a2f50158fe4638b64896eea4d338d1f13c09dc8490fe7a00971",
+          "observed_at": "2026-12-14T21:26:19.904446Z",
+          "scope": "abstract",
+          "study_context": "以口服鹽酸鹽單次給藥的藥動學預測多次給藥濃度。",
+          "finding": "觀察濃度為預測的 2 至 3 倍。代謝物競爭假說來自犬隻試驗。",
+          "model": "human",
+          "population": "單次組 5 名健康男性，重複給藥另含患者",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "plasma_concentration",
+              "comparison": "prediction from single dose",
+              "stratum": "repeated oral hydrochloride",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "15553107",
+          "title": "Analgesic effects of low-dose intravenous orphenadrine in the state of capsaicin hyperalgesia. A randomised, placebo-controlled, double-blind cross-over study using laser somatosensory evoked potentials obtained from capsaicin-irritated skin in healthy volunteers.",
+          "doi": "10.1055/s-0031-1297020",
+          "year": "2004",
+          "abstract_sha256": "db71abe104131acf5678c12cd5bb78a351174dddbc9fd167a2ffa570e16bb283",
+          "observed_at": "2026-12-14T21:26:19.904446Z",
+          "scope": "abstract",
+          "study_context": "雙盲交叉比較靜脈檸檬酸鹽與安慰劑，測量辣椒素處理皮膚的雷射刺激誘發電位。",
+          "finding": "相對於安慰劑，中樞與周邊痛反應成分均顯著減少。",
+          "model": "human",
+          "population": "18 名健康受試者入組",
+          "participants": 18,
+          "count_basis": "enrolled",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "laser_evoked_pain_response",
+              "comparison": "placebo",
+              "stratum": "intravenous citrate",
+              "result": "decrease",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "8788072",
+          "title": "Orphenadrine is an uncompetitive N-methyl-D-aspartate (NMDA) receptor antagonist: binding and patch clamp studies.",
+          "doi": "10.1007/BF01281158",
+          "year": "1995",
+          "abstract_sha256": "1b48e28c9f872be6fc69f133094bc916ac110a200b7fc1f9c6b13eb9cad59d07",
+          "observed_at": "2026-12-14T21:26:19.904446Z",
+          "scope": "abstract",
+          "study_context": "分別評估配體結合及 NMDA 受體通道電流。",
+          "finding": "抑制額葉組織的 MK-801 結合，在培養神經元觀察到電壓依賴性通道阻斷。",
+          "model": "in_vitro",
+          "population": "人類死後額葉組織及培養神經元",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "NMDA_channel_current",
+              "comparison": "control",
+              "stratum": "cultured neurons",
+              "result": "decrease",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "電生理實驗不能證明臨床唯一作用標的，靜脈檸檬酸鹽的疼痛模型不可套用口服鹽酸鹽。",
+      "next_step": "分開核對鹽類、途徑、重複暴露與臨床疼痛終點。"
+    },
+    "tramadol": {
+      "source_type": "parent_and_metabolite",
+      "searches": [
+        "tramadol[ti] AND (CYP2D6[ti] OR paroxetine[ti]) AND (healthy[tiab] OR volunteers[tiab]) AND (analgesia[tiab] OR hypoalgesic[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "15903129",
+          "title": "Paroxetine, a cytochrome P450 2D6 inhibitor, diminishes the stereoselective O-demethylation and reduces the hypoalgesic effect of tramadol.",
+          "doi": "10.1016/j.clpt.2004.11.002",
+          "year": "2005",
+          "abstract_sha256": "206add2fc1ad637be02ee450f4eaa41652dad798bf25d4bbf462e9c6ba168e7c",
+          "observed_at": "2026-12-14T21:26:20.297826Z",
+          "scope": "abstract",
+          "study_context": "隨機雙盲四期交叉，對照為安慰劑預處理加 tramadol。",
+          "finding": "paroxetine 預處理後，原藥 (+) 與 (−) AUC 分別增加 37% 與 32%，M1 (+) 與 (−) AUC 分別減少 67% 與 40%。冷壓痛反應改變，壓痛耐受閾值差異未達顯著。",
+          "model": "human",
+          "population": "16 名健康 sparteine 廣泛代謝者",
+          "participants": 16,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "plus_tramadol_AUC",
+              "comparison": "placebo + tramadol",
+              "stratum": "paroxetine",
+              "result": "increase",
+              "p_value": 0.001
+            },
+            {
+              "endpoint": "plus_M1_AUC",
+              "comparison": "placebo + tramadol",
+              "stratum": "paroxetine",
+              "result": "decrease",
+              "p_value": 0.0004
+            },
+            {
+              "endpoint": "cold_pressor_hypoalgesia",
+              "comparison": "placebo + tramadol",
+              "stratum": "paroxetine",
+              "result": "decrease",
+              "p_value": 0.036
+            },
+            {
+              "endpoint": "pressure_pain_tolerance",
+              "comparison": "placebo + tramadol",
+              "stratum": "paroxetine",
+              "result": "no_significant_difference",
+              "p_value": 0.278
+            }
+          ]
+        },
+        {
+          "pmid": "19710642",
+          "title": "Escitalopram is a weak inhibitor of the CYP2D6-catalyzed O-demethylation of (+)-tramadol but does not reduce the hypoalgesic effect in experimental pain.",
+          "doi": "10.1038/clpt.2009.154",
+          "year": "2009",
+          "abstract_sha256": "db29d23623ddf5b1f28168806d7db9dd2235b858be532d0544ed8c0c4c5b6d77",
+          "observed_at": "2026-12-14T21:26:20.297826Z",
+          "scope": "abstract",
+          "study_context": "隨機雙盲三期交叉。分別測量 (+)-M1 暴露及 1 至 12 小時冷壓效應。",
+          "finding": "escitalopram 組 (+)-M1 AUC0–∞ 中位數由對照的 2.75 降至 1.95 μmol·h/L，冷壓效應曲線下面積差異未達顯著。",
+          "model": "human",
+          "population": "15 名健康受試者完成",
+          "participants": 15,
+          "count_basis": "completed",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "plus_M1_AUC_inf",
+              "comparison": "placebo + tramadol",
+              "stratum": "escitalopram",
+              "result": "decrease",
+              "p_value": 0.0027
+            },
+            {
+              "endpoint": "cold_pressor_AUEC_1_12h",
+              "comparison": "placebo + tramadol",
+              "stratum": "escitalopram",
+              "result": "no_significant_difference",
+              "p_value": 0.71
+            }
+          ]
+        },
+        {
+          "pmid": "16368820",
+          "title": "The analgesic effect of tramadol after intravenous injection in healthy volunteers in relation to CYP2D6.",
+          "doi": "10.1213/01.ane.0000189613.61910.32",
+          "year": "2006",
+          "abstract_sha256": "e5279622227028617643ee7ed3f020a15915158353a37a9fe741a6feb61f5bac",
+          "observed_at": "2026-12-14T21:26:20.297826Z",
+          "scope": "abstract",
+          "study_context": "兩個安慰劑對照試驗，觀察靜注後 15 至 90 分鐘的實驗性疼痛。",
+          "finding": "慢代謝者 (+)-M1 均低於測定限，但腓腸神經刺激痛耐受閾值增加。廣泛代謝者的冷壓不適減輕。",
+          "model": "human",
+          "population": "CYP2D6 廣泛及慢代謝者各 10 人",
+          "participants": 20,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "sural_pain_tolerance",
+              "comparison": "placebo",
+              "stratum": "poor metabolizers",
+              "result": "increase",
+              "p_value": 0.04
+            },
+            {
+              "endpoint": "cold_pressor_discomfort",
+              "comparison": "placebo",
+              "stratum": "extensive metabolizers",
+              "result": "decrease",
+              "p_value": 0.002
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "原藥與 (+)-M1 暴露可反向改變。代謝物下降不等於止痛失效。兩種併用藥來自不同試驗，不能依 p 值排名或判定替代、安全性。",
+      "next_step": "核對實驗性疼痛測量、採樣窗、代謝表型與臨床終點。需要直接比較研究才能比較兩併用藥。"
+    },
+    "diphenhydramine": {
+      "source_type": "occupancy_and_sleepiness",
+      "searches": [
+        "diphenhydramine[ti] AND (H1[tiab] OR positron emission tomography[tiab]) AND (occupancy[tiab] OR volunteers[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "18410464",
+          "title": "Brain histamine H1 receptor occupancy of orally administered antihistamines, bepotastine and diphenhydramine, measured by PET with 11C-doxepin.",
+          "doi": "10.1111/j.1365-2125.2008.03143.x",
+          "year": "2008",
+          "abstract_sha256": "e6222eee7c3ff171edf7a98797143f5f6e9b9ad2c3eb2154d62b0b5cbec95d0a",
+          "observed_at": "2026-12-14T21:26:20.795183Z",
+          "scope": "abstract",
+          "study_context": "交叉 PET，以安慰劑為基準，另比較口服 diphenhydramine 30 mg 與 bepotastine 10 mg。",
+          "finding": "平均腦 H1 受體占有率分別為 56.4% 與 14.7%，各皮質區域的差異 p < 0.001。",
+          "model": "human",
+          "population": "8 名健康男性",
+          "participants": 8,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "brain_H1_occupancy",
+              "comparison": "bepotastine 10 mg",
+              "stratum": "diphenhydramine 30 mg",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "21105284",
+          "title": "Next-day residual sedative effect after nighttime administration of an over-the-counter antihistamine sleep aid, diphenhydramine, measured by positron emission tomography.",
+          "doi": "10.1097/jcp.0b013e3181fa8526",
+          "year": "2010",
+          "abstract_sha256": "968c7feef72220d320dfe6da3b3e3742f089ea6614aad27047b83daba0760864",
+          "observed_at": "2026-12-14T21:26:20.795183Z",
+          "scope": "abstract",
+          "study_context": "雙盲交叉，23 時口服 diphenhydramine 50 mg、bepotastine 10 mg 或安慰劑，次日上午 11 時測 PET。",
+          "finding": "皮質平均 H1 占有率為 44.7% 與 16.6%，兩藥差異 p < 0.01。三組主觀嗜睡差異未達顯著。",
+          "model": "human",
+          "population": "8 名健康成年男性",
+          "participants": 8,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "cortical_H1_occupancy",
+              "comparison": "bepotastine 10 mg",
+              "stratum": "12 h after diphenhydramine 50 mg",
+              "result": "increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "subjective_sleepiness",
+              "comparison": "three groups including placebo",
+              "stratum": "next day",
+              "result": "no_significant_difference",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "不同劑量及時間點不能拼成劑量反應曲線。主觀嗜睡與受體占有率是不同終點，未顯著不能證明駕駛安全。",
+      "next_step": "追查相同時間窗的客觀精神運動測量及不同年齡族群。"
+    },
+    "mephenoxalone": {
+      "source_type": "experimental_pain",
+      "searches": [
+        "mephenoxalone[ti] OR mephenoxalon[ti]"
+      ],
+      "studies": [
+        {
+          "pmid": "786667",
+          "title": "Effect of paracetamol, mephenoxalone and their combination on pain following bone surgery.",
+          "doi": "10.1007/BF00606557",
+          "year": "1976",
+          "abstract_sha256": "b65a07af5ae982837dbd3cf3525e2bf255999c9d37a02fc6d1f5d3e3212b83dd",
+          "observed_at": "2026-12-14T21:27:29.947446Z",
+          "scope": "abstract",
+          "study_context": "隨機雙盲分三組，單用 mephenoxalone、單用 paracetamol 或兩者併用。",
+          "finding": "首劑後 1 至 6 小時，併用與 paracetamol 的止痛效果相近，均優於單用 mephenoxalone。三日平均併用略佳，摘要未列該差異的檢定結果。",
+          "model": "human",
+          "population": "60 名骨科術後中度疼痛患者",
+          "participants": 60,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "postoperative_analgesia",
+              "comparison": "mephenoxalone alone",
+              "stratum": "combination, first dose",
+              "result": "reported_superior",
+              "p_value": null
+            },
+            {
+              "endpoint": "mean_analgesia",
+              "comparison": "individual monotherapies",
+              "stratum": "combination, three days",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "576873",
+          "title": "[Isolation and identification of some metabolites of mephenoxalone (Control-OM) from human urine (author's transl)].",
+          "doi": null,
+          "year": "1977",
+          "abstract_sha256": "2a0104ba5063b71dda49f3cc666f2c938e0377905464639b7b5996ca6458064b",
+          "observed_at": "2026-12-14T21:27:29.947446Z",
+          "scope": "abstract",
+          "study_context": "分開比對未變化藥物與不同水解條件下的產物。",
+          "finding": "部分原藥未變化排出。作者指出代謝物 VI 可能是分析假象。",
+          "model": "human",
+          "population": "人類尿液，摘要未列人數",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "urinary_parent",
+              "comparison": "within study",
+              "stratum": "human urine",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "術後試驗沒有證明協同作用或產品等效。分析中可能產生的物質不視為已確認體內代謝物。",
+      "next_step": "查三組分母與三日效果估值。PMID 576873 未列 DOI，追查原刊與未水解樣本。"
+    },
+    "apronalide": {
+      "source_type": "hepatic_enzyme_activity",
+      "searches": [
+        "(apronalide[ti] OR allylisopropylacetylurea[ti] OR allylisopropylacetylcarbamide[ti] OR allylisopropylacetyl urea[ti])"
+      ],
+      "studies": [
+        {
+          "pmid": "1213998",
+          "title": "Biosynthesis of liver catalase in rats treated with allylisopropylacetylcarbamide. I. Immunochemical assay of catalase in liver cell fractions.",
+          "doi": "10.1093/oxfordjournals.jbchem.a131003",
+          "year": "1975",
+          "abstract_sha256": "570e6e1d329377efd764bb5e98e6ce0afd35d1dd7277a1dd5a991f9957994b06",
+          "observed_at": "2026-12-14T21:27:30.386635Z",
+          "scope": "abstract",
+          "study_context": "研究使用 allylisopropylacetylcarbamide（Sedormid），比較酵素活性與免疫化學測量。",
+          "finding": "肝臟 catalase 蛋白減少，部分可檢出蛋白沒有酵素活性。",
+          "model": "animal",
+          "population": "大鼠肝組織",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "hepatic_catalase_protein",
+              "comparison": "control",
+              "stratum": "rat liver",
+              "result": "decrease",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "TFDA 43 的 allylisopropylacetylurea 與論文 carbamide 使用尿素的不同名稱。只有大鼠肝臟證據，不代表人體鎮靜標的或肝損害發生率。",
+      "next_step": "另查明列 apronalide 或同義名的人體處置研究及神經系統終點。"
+    },
+    "taurine": {
+      "source_type": "oral_disposition_and_nutrition",
+      "searches": [
+        "taurine[ti] AND (pharmacokinetics[ti] OR absorption[ti]) AND (healthy[tiab] OR volunteers[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "22331997",
+          "title": "Pharmacokinetics of oral taurine in healthy volunteers.",
+          "doi": "10.4061/2010/346237",
+          "year": "2010",
+          "abstract_sha256": "c4e0d0de223b3b99c705bdbe458dfa7ac83688aba8d80917268c410a2e566707",
+          "observed_at": "2026-12-14T21:26:22.119594Z",
+          "scope": "abstract",
+          "study_context": "空腹單次口服 4 g 後測量血漿 taurine。",
+          "finding": "平均達峰時間 1.5 ± 0.6 小時，排除半衰期 1.0 ± 0.3 小時。",
+          "model": "human",
+          "population": "8 名健康男性",
+          "participants": 8,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "Tmax",
+              "comparison": "within study",
+              "stratum": "fasted adults",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "1417050",
+          "title": "Effect of taurine supplementation on fat and energy absorption in cystic fibrosis.",
+          "doi": "10.1136/adc.67.9.1082",
+          "year": "1992",
+          "abstract_sha256": "1fea854796f598e82b8ca6dd1658ba48f5366852f7f4ac7fac354605a8debc7f",
+          "observed_at": "2026-12-14T21:26:22.119594Z",
+          "scope": "abstract",
+          "study_context": "持續胰酵素治療，補充兩月前後比較糞便脂肪及能量流失。",
+          "finding": "患者前後差異未顯示脂肪與能量流失顯著減少。健康對照未接受補充。",
+          "model": "human",
+          "population": "10 名持續脂肪便的囊性纖維化兒童，另有 7 名未補充的健康對照",
+          "participants": 10,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "faecal_fat_and_energy_loss",
+              "comparison": "before supplementation",
+              "stratum": "cystic fibrosis, n=10",
+              "result": "no_significant_difference",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "健康成人單次藥動學與兒童營養終點分開。不能將 7 名健康對照計入暴露分母或外推至一般兒童。",
+      "next_step": "另查分層研究、胰酵素治療條件及飲食控制。"
+    }
+  }
+}

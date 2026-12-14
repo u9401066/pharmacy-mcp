@@ -42,11 +42,11 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第八十五版](architecture/audits/tw-profile-gaps-r4-v85.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第八十六版](architecture/audits/tw-profile-gaps-r4-v86.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
-[15 組研究待辦](architecture/audits/ddi-20261214-kinetics-queue.json)可藉由 ddi_update.py review-queue 重建。若下一批僅新增研究而沒有處理既有缺口，載入與差異稽核均拒絕悄悄移除或重新分類待辦。
+[15 組研究待辦](architecture/audits/ddi-20261214-tramadol-queue.json)可藉由 ddi_update.py review-queue 重建。若下一批僅新增研究而沒有處理既有缺口，載入與差異稽核均拒絕悄悄移除或重新分類待辦。
 
 - 來源建檔以原始版本、雜湊、章節、司法管轄區及觀測日期為單位。藥證、成分、原始研究、交互作用終點及產品異動各自有分母。維持來源變更、編碼衝突與缺證三種待辦。
 - 查核交互作用先看 [研究取證流程](architecture/ddi-evidence.md)。資料收錄與查詢輸出分開。研究命中須確認對象、途徑、對照、時間與終點後才可建立關聯。
@@ -58,10 +58,10 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v85.json .cache/v85-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v84.json --bind-current docs/architecture/audits/ddi-20261214-kinetics-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v86.json .cache/v86-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v85.json --bind-current docs/architecture/audits/ddi-20261214-tramadol-queue.json
 ```
 
-輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/84`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
+輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/86`、8 個終點與 7 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
 
 `bound_unreviewed` 只表示報告與載入版本及待辦一致。要查出原始列是否抄錯，仍需用相同來源重新建表。當來源內容變動、臨床意義不明或資料權利不清時，保留候選並停止升級。
 
@@ -1276,7 +1276,39 @@ uv run python scripts/tw_history_inventory.py .cache/tw/r4.db .cache/tw/r11.db .
 
 [固定群組](architecture/audits/tw-profile-gaps-r4-v71.json)由 1,226 增至 1,227/1,402（87.45% → 87.52%），缺漏 86、含混 89，零退步。[494 例](architecture/audits/tw-profile-cases-r11-v71.json)僅上述兩例變更。沿用[上游重取紀錄](architecture/audits/tw-20261214-selection-v70.json)及 r11、健保 r2。[完整度](architecture/audits/tw-20261214-completeness-r11-v71.json)仍未達標。新映射的 017425 也缺至少一項單一標的，合計 928 張。研究終點缺口 8、未解差異 6、未連 PMID 的配對 7。
 
+### Clinical endpoints
+
+第 86 版沿用 TFDA r12 與健保 r2。[固定分母差異](architecture/audits/tw-20261214-target-diff-r12-v86.json)逐組列出 PMID。2,472 組藥證與成分配對中，具原始研究連結的由 2,291 組增至 2,363 組（92.68% → 95.59%），涵蓋 29/48 群，去重後 61 → 81 篇。新增 20 篇含兩篇也用於交互作用。尚缺 19 群、109 組，其中 67 組是 potassium guaiacolsulfonate，原料分析未計入。45 組原料另列。研究連結可包含動物、體外研究。
+
+| 成分與新增配對 | 有哪些研究條件會改變判讀？ |
+|---|---|
+| ergotamine 10 | [偏頭痛患者](https://pubmed.ncbi.nlm.nih.gov/6419759/)的口服未檢出，檢測靈敏度 0.1 ng/mL。[健康者](https://pubmed.ncbi.nlm.nih.gov/3732370/)用質譜測得平均峰值 21 pg/mL，低於前者的 100 pg/mL。兩研究的生體可用率分母不同。 |
+| apronalide 10 | [大鼠肝臟研究](https://pubmed.ncbi.nlm.nih.gov/1213998/)使用 allylisopropylacetylcarbamide，TFDA 43 的 2824800300 列 allylisopropylacetylurea。只收錄催化酶結果，不能判定人體鎮靜機制。 |
+| carbinoxamine 9 | [緩釋複方](https://pubmed.ncbi.nlm.nih.gov/7488301/)分開記錄兩成分的吸收。[犬隻藥動學](https://pubmed.ncbi.nlm.nih.gov/30032018/)不併入。 |
+| carisoprodol 8 | [清除率與表型](https://pubmed.ncbi.nlm.nih.gov/8946470/)、[基因型及避孕藥](https://pubmed.ncbi.nlm.nih.gov/16021435/)分列。[14 日蓄積](https://pubmed.ncbi.nlm.nih.gov/35160309/)見於活性代謝物 meprobamate，原藥未見蓄積。 |
+| orphenadrine 8 | [口服鹽酸鹽](https://pubmed.ncbi.nlm.nih.gov/7056281/)、[靜脈檸檬酸鹽](https://pubmed.ncbi.nlm.nih.gov/15553107/)和[體外 NMDA 電流](https://pubmed.ncbi.nlm.nih.gov/8788072/)不能互推。 |
+| tramadol 8 | [兩種併用研究](architecture/ddi-evidence.md#tramadol)與[靜注表型研究](https://pubmed.ncbi.nlm.nih.gov/16368820/)分開。後者慢代謝組的 (+)-M1 低於測定限，仍有部分疼痛反應改變。 |
+| diphenhydramine 7 | [口服 30 mg](https://pubmed.ncbi.nlm.nih.gov/18410464/)和[睡前 50 mg](https://pubmed.ncbi.nlm.nih.gov/21105284/)的 PET 時點不同。後者隔日受體占有率有差異，主觀嗜睡未見顯著差異。 |
+| mephenoxalone 6 | [骨科術後](https://pubmed.ncbi.nlm.nih.gov/786667/)分開首劑與三日平均效果。另有[尿液研究](https://pubmed.ncbi.nlm.nih.gov/576873/)指出代謝物 VI 可能是分析假象。 |
+| taurine 6 | [空腹成人](https://pubmed.ncbi.nlm.nih.gov/22331997/)測量藥動學。[囊性纖維化兒童](https://pubmed.ncbi.nlm.nih.gov/1417050/)補充者 10 人，另 7 人為未補充的健康對照。 |
+
+[取證批次](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_profile_mechanisms_20261214bc.json)按 searches 使用 PubMed Search MCP 0.12.0 的 unified_search，sources 設 pubmed，JSON 輸出，上限 40 筆。排除擴大檢索的命中。按 studies 順序以 fetch_article_details 取摘要，核對標題、年份、PMID、DOI 及摘要 SHA-256。PMID 7488301、576873 兩份回應的 DOI 都是空字串，建檔為 null。禁止自行填入。PMID 4851611、38924567 沒有可核對的摘要，未列入。原件核對將每組兩份 JSON 分別存為 endpoint-成分名-search-0.json 及 endpoint-成分名-details.json，保留空格，交由 tw_profile_verify.py 比對。
+
+[618 次查詢](architecture/audits/tw-20261214-endpoints-r12-v86.json)含 447 張具這 21 組終點資料的已映射藥證及 171 張停止案例。前者 399 張至少一項成分連到人體研究。另有[495 例重播](architecture/audits/tw-20261214-cases-delta-r12-v86.json)，以 v83 案例覆蓋 replace 欄位後核對 replay_sha256。[完整度](architecture/audits/tw-20261214-completeness-r12-v86.json)仍為 incomplete。完整成分映射維持 1,231/1,402，含 932 張至少一項未指定單一標的。
+
+```bash
+d=docs/architecture/audits
+uv run --locked python scripts/tw_target_diff.py .cache/tw/r12.db .cache/p82/verified/tfda-43.csv "$d/tw-profile-gaps-r4-v85.json" "$d/tw-profile-gaps-r4-v86.json" .cache/diff86.json --through 20261214bb 20261214bc
+cmp .cache/diff86.json "$d/tw-20261214-target-diff-r12-v86.json"
+uv run --locked python scripts/tw_endpoint_replay.py .cache/tw/r12.db .cache/p82/verified/tfda-43.csv "$d/tw-profile-gaps-r4-v86.json" .cache/endpoints86.json
+cmp .cache/endpoints86.json "$d/tw-20261214-endpoints-r12-v86.json"
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r12.db .cache/cases86.json
+sha256sum .cache/cases86.json
+```
+
 ### Disposition studies
+
+以下重播使用 d1a147f。
 
 第 85 版沿用 r12 和健保 r2。[固定 2,472 組成分與藥證](architecture/audits/tw-20261214-target-diff-r12-v85.json)中，有研究的配對從 2,140 增至 2,291（86.57% → 92.68%），13 → 20/48 群、43 → 61 篇不重複 PMID。其餘 28 群、181 組列在 without_study_links。收錄條件是有對應成分的原始藥理研究，包含體外與動物研究。[完整度](architecture/audits/tw-20261214-completeness-r12-v85.json)仍未達標，1,231/1,402 張已映射，171 張停止，已映射中 932 張至少一項缺單一標的。
 
@@ -1729,18 +1761,18 @@ jq '.profile_followup.pending[] | select(.actions | length > 1) | {permit, actio
 
 sdist 以 XZ 無損壓縮歷史索引與 22 份核對紀錄（含小型處方、萃取物複查、16 份處方、原料名稱、仿單、來源重查及頁面觀測）。兩個檔案採 LZMA2 preset 6 extreme、pb=0，歷史索引解壓後即為原始 JSON，核對紀錄另用 PE5 索引與 lc=4，展開後比對原始指紋，沿用 32 MiB 解碼記憶體限制。後者存放在 tw-formulation-ledgers-v4.json.xz，經 tw_gap_history.read_report 以原檔名讀取。讀取時限制解壓大小，核對原始 JSON 的 SHA-256，拒收截斷、附加內容與雙份索引。Git 的凍結報告及原索引均維持原樣。 舊版針劑重播與第 46 版個案選取收據保留在 Git 和文件網站。sdist 保留 r11-v2 針劑重播。
 
-原始碼發行包將第 3 版擴充群組與第 4 至 84 版的 21,359 個缺口列位置指向 2,455 筆不同內容。從 Git 中的凍結原件直接組成索引，整份原始 JSON 的 SHA-256 固定於 scripts/tw_gap_history.py，不再為每一批提交重複的共用列。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 82 份，按原始順序、SHA-256 與暫存原件逐一核對。建檔與驗收均重算 81 組相鄰版本的固定分母差異，若來源、前一版指紋、已解或退步名單不符則停止。舊版 v17–31、v17–35、v3–38、v3–41、v3–43、v3–45、v3–47、[v3–49](architecture/audits/tw-gap-history-r4-v3-49.json) 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
+原始碼發行包將第 3 版擴充群組與第 4 至 86 版的 21,701 個缺口列位置指向 2,455 筆不同內容。從 Git 中的凍結原件直接組成索引，整份原始 JSON 的 SHA-256 固定於 scripts/tw_gap_history.py，不再為每一批提交重複的共用列。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 84 份，按原始順序、SHA-256 與暫存原件逐一核對。建檔與驗收均重算 83 組相鄰版本的固定分母差異，若來源、前一版指紋、已解或退步名單不符則停止。舊版 v17–31、v17–35、v3–38、v3–41、v3–43、v3–45、v3–47、[v3–49](architecture/audits/tw-gap-history-r4-v3-49.json) 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
 
 ```bash
 # Git 與 sdist 都可還原
-uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v3-84
+uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v3-86
 # 由 Git 原件重建索引
-uv run --locked python scripts/tw_gap_history.py pack .cache/history-v3-84.json
-sha256sum .cache/history-v3-84.json
-cmp .cache/restored-v3-84/tw-profile-gaps-r4-v84.json docs/architecture/audits/tw-profile-gaps-r4-v84.json
+uv run --locked python scripts/tw_gap_history.py pack .cache/history-v3-86.json
+sha256sum .cache/history-v3-86.json
+cmp .cache/restored-v3-86/tw-profile-gaps-r4-v86.json docs/architecture/audits/tw-profile-gaps-r4-v86.json
 ```
 
-第 83 版索引指紋為 `5a72db44f8f1200abb7ed2b58f4cafe9c1d31557c911e7e275a991813bacc161`。在 Git 原件目錄執行 `uv run --locked python scripts/tw_gap_history.py plan 83` 可重算本版索引摘要。追加版本時先凍結新報告，再以相同指令指定新末版號。此步驟唯讀，先核對既有整份索引指紋，再重算逐版分母、已解與退步名單，並檢查 2 MiB 解壓上限。缺版、舊檔竄改、基線錯誤或映射退步時停止。核對每筆差異與來源後才更新 LAST_VERSION、HISTORY_SHA256、sdist 個別報告排除範圍和最新案例測試。以本機暫存 pre-commit 發行驗收從 sdist 逐份還原比對。缺檔、內容異動或基線不符時不得重新指定雜湊來跳過問題。
+第 86 版索引指紋為 `a911e227b8d678ba329bf696c8a93b19ba8da8022e5f64f5980beeeb9f6f9131`。在 Git 原件目錄執行 `uv run --locked python scripts/tw_gap_history.py plan 86` 可重算本版索引摘要。追加版本時先凍結新報告，再以相同指令指定新末版號。此步驟唯讀，先核對既有整份索引指紋，再重算逐版分母、已解與退步名單，並檢查 2 MiB 解壓上限。缺版、舊檔竄改、基線錯誤或映射退步時停止。核對每筆差異與來源後才更新 LAST_VERSION、HISTORY_SHA256、sdist 個別報告排除範圍和最新案例測試。以本機暫存 pre-commit 發行驗收從 sdist 逐份還原比對。缺檔、內容異動或基線不符時不得重新指定雜湊來跳過問題。
 
 ### Release compression
 
@@ -1774,14 +1806,14 @@ Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB �
 
 #### Worklist replay
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第八十三版、第八十四版。第二步固定第八十四版，用新版原始 TFDA 43 逐列重播 r12。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[v46 原驗收](architecture/audits/tw-20261214-completeness-r11-v46.json)與[加入 INR 研究後的完整度](architecture/audits/tw-20261214-completeness-r11-v46-inr.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第八十五版、第八十六版。第二步固定第八十六版，用新版原始 TFDA 43 逐列重播 r12。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[v46 原驗收](architecture/audits/tw-20261214-completeness-r11-v46.json)與[加入 INR 研究後的完整度](architecture/audits/tw-20261214-completeness-r11-v46-inr.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
-  .cache/tw/r4.db .cache/tw/r12.db .cache/p78/verified/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v84.json \
-  docs/architecture/audits/ddi-20261214-probes-queue.json \
-  .cache/nhi/r1.db .cache/nhi/r2.db .cache/p78/raw/nhi.csv \
+  .cache/tw/r4.db .cache/tw/r12.db .cache/p82/verified/tfda-43.csv \
+  docs/architecture/audits/tw-profile-gaps-r4-v86.json \
+  docs/architecture/audits/ddi-20261214-tramadol-queue.json \
+  .cache/nhi/r1.db .cache/nhi/r2.db .cache/p82/raw/nhi.csv \
   .cache/readiness --require-complete
 ```
 

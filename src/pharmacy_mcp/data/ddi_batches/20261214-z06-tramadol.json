@@ -1,0 +1,127 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261214-z06-tramadol",
+  "observed": "2026-12-14",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "tramadol": {
+      "query": "tramadol[tiab] AND (paroxetine[tiab] OR escitalopram[tiab]) AND (hypoalgesic[tiab] OR analgesic[tiab])",
+      "observed": "2026-12-14",
+      "limit": 50,
+      "pmids": [
+        "18485043",
+        "25636495",
+        "21672442",
+        "27890601",
+        "15530129",
+        "15903129",
+        "19710642",
+        "31005596",
+        "23899454",
+        "18164916",
+        "25719307",
+        "26260446",
+        "33994525",
+        "29505650"
+      ],
+      "total": 14,
+      "warnings": []
+    },
+    "papers": {
+      "query": "15903129[pmid] OR 19710642[pmid]",
+      "observed": "2026-12-14",
+      "limit": 2,
+      "pmids": [
+        "19710642",
+        "15903129"
+      ],
+      "total": 2,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "15903129": {
+      "pmid": "15903129",
+      "title": "Paroxetine, a cytochrome P450 2D6 inhibitor, diminishes the stereoselective O-demethylation and reduces the hypoalgesic effect of tramadol.",
+      "year": "2005",
+      "doi": "10.1016/j.clpt.2004.11.002",
+      "abstract_sha256": "206add2fc1ad637be02ee450f4eaa41652dad798bf25d4bbf462e9c6ba168e7c"
+    },
+    "19710642": {
+      "pmid": "19710642",
+      "title": "Escitalopram is a weak inhibitor of the CYP2D6-catalyzed O-demethylation of (+)-tramadol but does not reduce the hypoalgesic effect in experimental pain.",
+      "year": "2009",
+      "doi": "10.1038/clpt.2009.154",
+      "abstract_sha256": "db29d23623ddf5b1f28168806d7db9dd2235b858be532d0544ed8c0c4c5b6d77"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "paroxetine",
+        "tramadol"
+      ],
+      "searches": [
+        "tramadol",
+        "papers"
+      ],
+      "findings": [
+        {
+          "pmid": "15903129",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "tramadol enantiomers, active (+)-M1 exposure and experimental pain",
+          "direction": "mixed",
+          "observation": "16 名健康 sparteine 廣泛代謝者，隨機雙盲四期交叉。與安慰劑預處理加 tramadol 150 mg 比較，paroxetine 每日 20 mg 三日後原藥兩對映體 AUC 上升，M1 兩對映體 AUC 下降。冷壓痛反應減弱，壓痛耐受閾值差異未達顯著。仍有部分止痛反應，不能據此推定臨床失效。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "n_studied": 16.0,
+            "plus_tramadol_auc_change_percent": 37.0,
+            "minus_tramadol_auc_change_percent": 32.0,
+            "plus_M1_auc_change_percent": -67.0,
+            "minus_M1_auc_change_percent": -40.0,
+            "plus_M1_auc_p": 0.0004,
+            "cold_pressor_pain_p": 0.036,
+            "pressure_pain_tolerance_p": 0.278
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "escitalopram",
+        "tramadol"
+      ],
+      "searches": [
+        "tramadol",
+        "papers"
+      ],
+      "findings": [
+        {
+          "pmid": "19710642",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "active (+)-M1 exposure and cold pressor response",
+          "direction": "mixed",
+          "observation": "15 名健康受試者完成隨機雙盲三期交叉。與安慰劑預處理加 tramadol 150 mg 比較，escitalopram 每日 20 mg 時 (+)-M1 的 AUC0–∞ 中位數下降，1 至 12 小時冷壓試驗效應曲線下面積平均數差異未達顯著。不能推論等效、安全或與其他抑制劑的相對效應。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "n_completed": 15.0,
+            "plus_M1_auc_inf_control_median_umol_h_L": 2.75,
+            "plus_M1_auc_inf_exposed_median_umol_h_L": 1.95,
+            "plus_M1_auc_inf_p": 0.0027,
+            "cold_pressor_auec_1_12h_control_mean_cm_s": 4140.0,
+            "cold_pressor_auec_1_12h_exposed_mean_cm_s": 4388.0,
+            "cold_pressor_auec_1_12h_p": 0.71
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

@@ -96,8 +96,9 @@ _MECHANISMS = (
     "20261214az",
     "20261214ba",
     "20261214bb",
+    "20261214bc",
 )
-_MECHANISM_ROOT = "ba31aeb18cb6a3b6ad8ec50e4ca9ed74f5c19dce57ca13e6a48b2715b3ece5d6"
+_MECHANISM_ROOT = "49e304b64f8c1e6fb0f6ad70f88e6d06d51878cb985e2bdce76a9de1f0298b26"
 
 
 def _pinned_mechanisms() -> dict[str, bytes]:

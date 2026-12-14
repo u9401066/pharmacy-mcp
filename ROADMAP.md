@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 長期目標
 
+[第 86 版](docs/curation.md#clinical-endpoints)剩 19 群、109 組。67 組仍需查明確鹽類的排痰原始研究，另 42 組按成分查人體研究，優先 niacinamide、pentoxyverine、prosultiamine。各組保留鹽類、途徑和直接終點。
+
 [第 85 版](docs/curation.md#disposition-studies)餘 28 群、181 組缺成分研究。優先查 potassium guaiacolsulfonate 原始配方及排痰終點，另核對 PMID 31222796 的 AUC 時窗及 PMID 7104464 的比值。保留 171 張停止藥證，不能以研究連結改寫映射。
 
 [第 84 版](docs/curation.md#ingredient-endpoints)保留 35 群、332 組缺藥理研究的配對。已核對[瑞典](docs/architecture/ddi-evidence.md#swedis)及[挪威](docs/architecture/ddi-evidence.md#relis)原文。優先追查原始通報的天數差異、PMID 18303135 原文是否與前述通報重疊，以及 potassium guaiacolsulfonate 排痰研究。不能以代謝探針倍數替代人體 INR。

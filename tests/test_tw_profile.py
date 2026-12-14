@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/85"
+    assert data["schema"] == "tw-profile/86"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -8937,3 +8937,72 @@ async def test_disposition_cannot_merge_vitamin_derivatives_or_age_groups(
     assert age["participants"] == 13 and repeat["participants"] is None
     assert "7 of 10" in repeat["observations"][0]["stratum"]
     assert not d["products"][0]["mechanisms"] and not d["ddi"]
+
+
+def test_endpoint_absent_doi_still_requires_pinned_pubmed_abstract():
+    from pharmacy_mcp.domain.models.tw_experimental import Abstract, EndpointStudy
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    prior, digest = load_profiles("20261214bb")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214bc.json")
+    )
+    group = batch.endpoint_evidence["carbinoxamine"]
+    dog, human = group.studies
+    assert dog.model == "animal" and human.model == "human"
+    assert human.pmid == "7488301" and human.doi is None
+    fields = human.model_dump()
+    for key in ("doi", "abstract_sha256", "pmid"):
+        with pytest.raises(ValueError):
+            EndpointStudy.model_validate({k: v for k, v in fields.items() if k != key})
+    with pytest.raises(ValueError):
+        Abstract.model_validate({key: fields[key] for key in Abstract.model_fields})
+    human.doi = "10.0000/unverified"
+    with pytest.raises(ValueError, match="Changed disposition"):
+        prior.extend(batch, digest)
+
+
+@pytest.mark.asyncio
+async def test_parent_metabolite_and_subjective_endpoints_remain_distinct(
+    tmp_path, monkeypatch
+):
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles()
+
+    def first(name):
+        return next(iter(book.ingredients[name].names.items()))
+
+    h = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {
+            "A": [first("tramadol")],
+            "B": [first("diphenhydramine")],
+            "C": [first("tramadol"), ("0000", "unknown")],
+        },
+    )
+    a = await read(h, "A", interactor="paroxetine")
+    group = a["products"][0]["mechanisms"]["tramadol"]["endpoint_evidence"]
+    par, esc, phenotype = group["studies"]
+    assert [v["result"] for v in par["observations"]] == [
+        "increase",
+        "decrease",
+        "decrease",
+        "no_significant_difference",
+    ]
+    assert [v["result"] for v in esc["observations"]] == [
+        "decrease",
+        "no_significant_difference",
+    ]
+    assert esc["participants"] == 15 and esc["count_basis"] == "completed"
+    assert phenotype["participants"] == 20 and group["clinical_target"] is None
+    assert set(a["ddi"][0]["result"]["research"]) == {"15903129"}
+    b = await read(h, "B")
+    studies = b["products"][0]["mechanisms"]["diphenhydramine"]["endpoint_evidence"][
+        "studies"
+    ]
+    assert studies[-1]["observations"][-1]["result"] == "no_significant_difference"
+    c = await read(h, "C", interactor="paroxetine")
+    assert not c["products"][0]["mechanisms"] and not c["ddi"]

@@ -112,6 +112,13 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 
 ## Interaction graph
 
+For tramadol, query paroxetine and escitalopram separately. Match each PMID to its parent or metabolite, comparator and pain measure. Avoid ranking the drugs by p-value. A missing DOI can accompany a verified PMID and abstract fingerprint.
+
+```jsonl
+{"query":"衛署藥製字第056706號","sources":["tw-profile"],"context":{"interactor":"paroxetine"}}
+{"query":"tramadol","sources":["ddi-evidence"],"context":{"partner":"escitalopram"}}
+```
+
 For chlorzoxazone with midazolam, read oral_auc_strata by dose and cite table 4 separately from the abstract. Keep the same 12 participants across both comparisons. Preserve the exposure window, confidence interval and unresolved discrepancy. Never infer a safe dose threshold.
 
 Read registry_signals even if claims is empty. For noscapine with warfarin, case_signal_only identifies spontaneous reports. Keep jurisdictions and the narrative and table dates separate. Verify the actual body before citing a paper. An API may flag an access notice as full text. A reporting ratio cannot estimate incidence or individual risk. For unknown, stop and verify the search terms. Both return partial.

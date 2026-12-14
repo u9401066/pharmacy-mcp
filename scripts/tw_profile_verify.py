@@ -742,8 +742,11 @@ def verify_studies(folder, evidence, group, indices):
             or "Journal Article" not in a["publication_types"]
             or any(
                 getattr(s, k) != a[k] or str(hit[k]) != a[k]
-                for k in ("pmid", "title", "year", "doi")
+                for k in ("pmid", "title", "year")
             )
+            or hit["doi"] != a["doi"]
+            or s.doi != (a["doi"] or None)
+            or not a["abstract"].strip()
             or sha256(a["abstract"].encode()).hexdigest() != s.abstract_sha256
         ):
             raise ValueError(f"Review {group} study " + s.pmid)
@@ -2566,6 +2569,15 @@ def main():
     verify_grouped_prescription(args.folder, book)
     verify_spelling(args.folder, book)
     for name in (
+        "ergotamine",
+        "carbinoxamine",
+        "carisoprodol",
+        "orphenadrine",
+        "tramadol",
+        "diphenhydramine",
+        "mephenoxalone",
+        "apronalide",
+        "taurine",
         "thiamine",
         "riboflavin",
         "thiamine disulfide",
