@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/89"
+    assert data["schema"] == "tw-profile/90"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -9157,3 +9157,72 @@ def test_jader_rejects_borrowed_denominators_and_effects():
     signal.strata[1].reported_relative_risk = 7.58
     with pytest.raises(ValueError, match="JADER"):
         before.extend(batch, digest)
+
+
+def test_precaution_panel_preserves_heading_and_whole_permit_boundary():
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch, PrecautionPanel
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    before, digest = load_profiles("20261214bf")
+    assert not before.precautions
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214bg.json")
+    )
+    panels = batch.precautions
+    assert len(panels) == 43 and sum(len(p.items) for p in panels.values()) == 518
+    permit = "衛署藥製字第048766號"
+    panel = panels[permit]
+    sections = panel.public()["sections"]
+    assert "抗凝血劑" in sections["3.1"]["items"][2]["topic"]
+    assert (
+        "抗凝血劑"
+        in panels["衛署藥製字第015461號"].public()["sections"]["3.2"]["items"][0][
+            "topic"
+        ]
+    )
+    assert "衛署藥製字第033580號" not in panels
+    assert "MA0I" in panels["衛署藥製字第015280號"].items[1].topic
+    record = {
+        "permit": permit,
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "formula_exports": {"43": "v"},
+        "edges": [{"source": 43, "row": 1}],
+    }
+    key, rows = panel.fingerprints(record)
+    synthetic = panel.model_copy(update={"snapshot_rows": {key: rows}})
+    assert synthetic.matches(record)
+    for change in (
+        {"permit": "衛署藥製字第015461號"},
+        {"edges": []},
+        {"edges_truncated": True},
+        {"facts_truncated": True},
+        {"formula_exports": {"43": "changed"}},
+    ):
+        assert not synthetic.matches({**record, **change})
+    for change in (
+        {"url": panels["衛署藥製字第015461號"].url},
+        {"items": panel.items[1:]},
+        {"captures": panel.captures[::-1]},
+    ):
+        with pytest.raises(ValueError):
+            PrecautionPanel.model_validate({**panel.model_dump(), **change})
+    panel.items[2].topic = "安全"
+    with pytest.raises(ValueError, match="precaution"):
+        before.extend(batch, digest)
+
+
+def test_precaution_parser_stops_on_unknown_headings_and_mixed_rows(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from tw_profile_precautions import HEADINGS, extract
+
+    body = '<input id="txtPdrNo" value="A">' + "".join(
+        f'<td class="title-name">3.{i}</td><td class="title-name">{title}</td><ol><li>example</li></ol>'
+        for i, title in enumerate((*HEADINGS, "其他"), 1)
+    )
+    assert len(extract("A", body.encode())) == 3
+    assert not extract("A", body.replace(HEADINGS[0], "用法用量").encode())
+    with pytest.raises(ValueError):
+        extract("A", body.replace("<ol>", "extra<ol>").encode())
+    with pytest.raises(ValueError):
+        extract("B", body.encode())

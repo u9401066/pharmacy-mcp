@@ -100,8 +100,9 @@ _MECHANISMS = (
     "20261214bd",
     "20261214be",
     "20261214bf",
+    "20261214bg",
 )
-_MECHANISM_ROOT = "0eadc4b184279867132ace17d5c8c394b13e766f92098bbbec201b7d75690d19"
+_MECHANISM_ROOT = "989aa6c1c788c2ec1ca83a9149b59adcf41f8d95c64ff24bce01e66bd3417e1e"
 
 
 def _pinned_mechanisms() -> dict[str, bytes]:
@@ -855,6 +856,12 @@ class TaiwanProfileProvider:
                     + spelling["next_step"]
                     + "包裝由 Agent 轉錄，未獨立覆核。"
                 )
+            if panel := p.get("label_precautions"):
+                for capture in panel["captures"]:
+                    cite(
+                        p["permit"] + " · TFDA 3.1–3.3", panel["url"], capture["sha256"]
+                    )
+                warnings.append(p["permit"] + " " + panel["limitation"])
             if stop := p.get("page_stop") or p.get("prior_page_stop"):
                 if box := stop.get("box"):
                     cite(

@@ -177,6 +177,9 @@ async def replay(args):
     settings.tw_graph_path = str(args.database.resolve())
     harness = PharmacyHarness()
 
+    if not book.precautions.keys() <= stopped:
+        raise ValueError("Precautions escaped stopped cohort")
+
     async def query(permit):
         response = await harness.query(permit, sources=["tw-profile"])
         data = response.data["provider_results"]["tw-profile"]
@@ -189,6 +192,18 @@ async def replay(args):
             or product["permit"] != permit
         ):
             raise ValueError(f"Wrong query scope for {permit}")
+        panel = book.precautions.get(permit)
+        if product.get("label_precautions") != (panel.public() if panel else None):
+            raise ValueError(f"Changed precaution attribution for {permit}")
+        if panel and (
+            any(
+                (panel.url, c.sha256)
+                not in {(s.uri, s.version) for s in response.sources}
+                for c in panel.captures
+            )
+            or not any(panel.public()["limitation"] in w for w in response.warnings)
+        ):
+            raise ValueError(f"Missing precaution sources or scope for {permit}")
         check_signals(
             product,
             expected.get(permit, set()),
@@ -217,6 +232,9 @@ async def replay(args):
         "cohort_sha256": current["cohort_sha256"],
         "queries": len(permits),
         "stopped": len(stopped),
+        "label_precautions_only": {
+            p: len(panel.items) for p, panel in book.precautions.items()
+        },
         **summarize(expected, evidence),
         "separate_reporting_signals": {
             name: {

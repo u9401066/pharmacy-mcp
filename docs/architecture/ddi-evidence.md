@@ -2,9 +2,11 @@
 
 ## Formulation arms
 
+[第 90 版](../curation.md#label-precautions)按每張藥證分開標示併用警語和原章節。產品仿單提及抗凝血劑，仍須另查特定成分、交互作用配對與原始研究。
+
 [第 89 版驗收](../curation.md#reporting-signals)保留原配對並另查日本通報。自發通報不能當作新的直接交互作用證據。
 
-本節第 87 版重播請用 `598606a`。目前版本請依[第 88 版指令](../curation.md#scanned-endpoints)核對相同的交互作用配對及新增的動物研究。
+本節第 87 版重播請用 `598606a`。第 88 版請依[當期指令](../curation.md#scanned-endpoints)核對相同的交互作用配對及新增的動物研究。
 
 ```jsonl
 {"query":"衛署藥製字第046732號","sources":["tw-profile"],"context":{"interactor":"magnesium hydroxide"}}

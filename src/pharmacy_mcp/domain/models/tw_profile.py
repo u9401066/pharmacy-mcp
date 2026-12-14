@@ -634,6 +634,89 @@ class UnitStop(Strict):
         )
 
 
+class PrecautionItem(Strict):
+    section: Literal["3.1", "3.2", "3.3"]
+    layout: Literal["subheading", "list", "inline", "paragraph"]
+    ordinal: int = Field(gt=0, strict=True)
+    topic: str = Field(min_length=1)
+    item_sha256: Digest
+
+
+class LabelCapture(Strict):
+    observed_at: AwareDatetime
+    sha256: Digest
+
+
+class PrecautionPanel(Strict):
+    """Permit-only index of label headings, independent of mechanism resolution."""
+
+    permit: str
+    url: str
+    jurisdiction: Literal["TW"]
+    effective_date: None
+    review: Literal["unreviewed"]
+    captures: tuple[LabelCapture, LabelCapture]
+    snapshot_rows: dict[Digest, Digest]
+    items: tuple[PrecautionItem, ...] = Field(min_length=3)
+
+    @model_validator(mode="after")
+    def check_panel(self) -> PrecautionPanel:
+        if (
+            self.url != "https://mcp.fda.gov.tw/exportpdf/" + self.permit
+            or self.captures[0].observed_at >= self.captures[1].observed_at
+            or not self.snapshot_rows
+        ):
+            raise ValueError("Changed label identity or capture order")
+        for section in ("3.1", "3.2", "3.3"):
+            group = [i for i in self.items if i.section == section]
+            if (
+                not group
+                or [i.ordinal for i in group] != list(range(1, len(group) + 1))
+                or len({i.layout for i in group}) != 1
+            ):
+                raise ValueError("Missing or mixed precaution items")
+        return self
+
+    @staticmethod
+    def fingerprints(record: Record) -> tuple[str, str]:
+        return rows_digest([record["formula_exports"]]), rows_digest(
+            [e for e in record["edges"] if e["source"] in (36, 37, 39, 43)]
+        )
+
+    def matches(self, record: Record) -> bool:
+        if (
+            record["permit"] != self.permit
+            or record.get("edges_truncated", True)
+            or record.get("facts_truncated", True)
+            or not record.get("formula_exports")
+        ):
+            return False
+        version, rows = self.fingerprints(record)
+        return self.snapshot_rows.get(version) == rows
+
+    def public(self) -> Record:
+        return {
+            **self.model_dump(mode="json", exclude={"snapshot_rows", "items"}),
+            "scope": "whole_label_index_only",
+            "sections": {
+                section: {
+                    "heading": heading,
+                    "items": [
+                        i.model_dump(exclude={"section", "item_sha256"})
+                        for i in self.items
+                        if i.section == section
+                    ],
+                }
+                for section, heading in (
+                    ("3.1", "請勿使用"),
+                    ("3.2", "使用前請洽醫師診治"),
+                    ("3.3", "使用前請先諮詢醫師藥師藥劑生"),
+                )
+            },
+            "limitation": "僅索引同證仿單 3.1 至 3.3 節。標題與個別條件須併讀，保留重疊警語。未獨立覆核或確認生效日。缺項不表示安全，不據此推論成分、特定錠別、交互作用或用藥建議。",
+        }
+
+
 class MechanismBatch(Strict):
     capsule_variants: dict[str, CapsuleVariants] = Field(default_factory=dict)
     maleate: MaleateNames | None = None
@@ -656,6 +739,7 @@ class MechanismBatch(Strict):
     identity_evidence: dict[str, IdentityEvidence] = Field(default_factory=dict)
     regimen_evidence: dict[str, RegimenEvidence] = Field(default_factory=dict)
     reporting_evidence: dict[str, ReportingEvidence] = Field(default_factory=dict)
+    precautions: dict[str, PrecautionPanel] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -739,6 +823,7 @@ class MechanismBatch(Strict):
         "tw-profile/87",
         "tw-profile/88",
         "tw-profile/89",
+        "tw-profile/90",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -843,6 +928,7 @@ class Profiles(Strict):
         "tw-profile/87",
         "tw-profile/88",
         "tw-profile/89",
+        "tw-profile/90",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -871,6 +957,7 @@ class Profiles(Strict):
     identity_evidence: dict[str, IdentityEvidence] = Field(default_factory=dict)
     regimen_evidence: dict[str, RegimenEvidence] = Field(default_factory=dict)
     reporting_evidence: dict[str, ReportingEvidence] = Field(default_factory=dict)
+    precautions: dict[str, PrecautionPanel] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -1037,6 +1124,7 @@ class Profiles(Strict):
                 ("tw-profile/86", "tw-profile/87"),
                 ("tw-profile/87", "tw-profile/88"),
                 ("tw-profile/88", "tw-profile/89"),
+                ("tw-profile/89", "tw-profile/90"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1214,6 +1302,19 @@ class Profiles(Strict):
             result.regimen_evidence = deepcopy(regimens)
         elif batch.regimen_evidence:
             raise ValueError("Unexpected regimen evidence")
+        if batch.version == "tw-profile/90":
+            panels = batch.precautions
+            if (
+                batch.entries
+                or self.precautions
+                or any(p != panel.permit for p, panel in panels.items())
+                or rows_digest([batch.model_dump(mode="json", include={"precautions"})])
+                != "9480868afc0aa4dae7a3bff34b8f9c246725faad8305cf8619a63bd01d40a3ac"
+            ):
+                raise ValueError("Changed precaution panel or permit")
+            result.precautions = deepcopy(panels)
+        elif batch.precautions:
+            raise ValueError("Unexpected precaution panel")
         if batch.version == "tw-profile/89":
             signals = batch.reporting_evidence
             if (
@@ -1684,6 +1785,7 @@ class Profiles(Strict):
             and not batch.glucose
             and not batch.endpoint_evidence
             and not batch.reporting_evidence
+            and not batch.precautions
             and not batch.isomer_evidence
             and not batch.am404
             and not batch.maleate
@@ -2117,6 +2219,13 @@ class Profiles(Strict):
         self, record: Record, portion: Literal["day", "night"] | None = None
     ) -> Record:
         result = self._resolve(record, portion)
+        if (
+            portion is None
+            and result["mapping"] in ("ambiguous", "incomplete")
+            and (precautions := self.precautions.get(record["permit"]))
+            and precautions.matches(record)
+        ):
+            result["label_precautions"] = precautions.public()
         if (
             (panel := self.payment_checks.get(record["permit"]))
             and result["mapping"] in ("incomplete", "ambiguous")

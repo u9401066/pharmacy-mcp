@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- [Evidence 2026.12.14.90](docs/curation.md#label-precautions) indexes 518 precaution entries from 43 Taiwan permits with unresolved ingredients. The shared query returns their original section headings and source fingerprints. Six other electronic labels remain outside this layout.
+
 - [Source follow-up](docs/curation.md#historical-case-series) records aggregate findings from a 1953 paper separately from JADER. The [latest export receipt](docs/curation.md#unchanged-exports) preserves unchanged TFDA and NHI snapshots.
 
 - [Evidence 2026.12.14.89](docs/curation.md#reporting-signals) links ten Taiwan permits to the Japanese JADER study and checks ten AIAU strata against Table 4. Class reporting odds and patient incidence remain separate.

@@ -2660,6 +2660,9 @@ def main():
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
     book, _ = load_profiles()
+    from tw_profile_precautions import verify_precautions
+
+    verify_precautions(args.folder, book)
     for signal in book.reporting_evidence.values():
         verify_reporting(args.folder, signal)
     verify_packs(args.folder, book)

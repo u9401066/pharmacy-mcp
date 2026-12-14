@@ -112,6 +112,8 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 
 ## Interaction graph
 
+For tw-profile, compare 衛署藥製字第048766號 with context.compare_permit 衛署藥製字第015461號. Read each product’s label_precautions.sections with heading, item ordinal, conditions and captures. Both mention anticoagulants. Preserve the different headings and the unresolved mapping. These entries index the whole Taiwan label. Never transfer them to a selected day/night tablet, infer an interaction magnitude or treat an absent entry as clearance.
+
 Query 衛署藥製字第016432號 with tw-profile and read apronalide.reporting_evidence. Table 4 compares event proportions for products with and without AIAU. For skin events cite 132/246 versus 137/478, reported relative risk 1.9, Pearson p < 0.001. Table 2 gives class reporting odds under different reference populations. Do not infer patient incidence, clinical causation, protection or a Taiwan product effect.
 
 For 衛署藥製字第011061號, read each ingredient separately. A study with scope `scanned_pages` cites individual page URLs and hashes in pages, without an abstract. For potassium guaiacolsulfonate cite PMID 20321635 p. 223 for rat respiratory tissue water after injection. The sample sizes on p. 221 belong to other compounds. Keep the human oral effect unknown.
