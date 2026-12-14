@@ -1,0 +1,166 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261214-xanthine-arms",
+  "observed": "2026-12-14",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "cip-clearance": {
+      "query": "ciprofloxacin caffeine interactions clearance pharmacokinetics human",
+      "observed": "2026-12-14",
+      "limit": 12,
+      "pmids": [
+        "28066147",
+        "1319876",
+        "12908854",
+        "1580270",
+        "8383921",
+        "2729942",
+        "2177401",
+        "3052987",
+        "1674242",
+        "3053579",
+        "2286594",
+        "3480885"
+      ],
+      "total": null,
+      "warnings": [
+        "Bounded PubMed unified_search. Five exact matches checked via fetch_article_details. PMID 2177401 models published and experimental data, excluded from direct arm comparisons."
+      ]
+    }
+  },
+  "papers": {
+    "3480885": {
+      "pmid": "3480885",
+      "title": "Decrease of caffeine elimination in man during co-administration of 4-quinolones.",
+      "year": "1987",
+      "doi": "10.1093/jac/20.5.729",
+      "abstract_sha256": "45847f47274619163f34509d80aac271192efb54f22ec81dc5c6499dfaed23d8"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "ciprofloxacin",
+        "caffeine"
+      ],
+      "searches": [
+        "cip-clearance"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "caffeine",
+            "coadministered": "ciprofloxacin",
+            "cohort": "健康男性",
+            "participants": 12,
+            "probe_regimen": "單次 220–230 mg",
+            "coadministered_regimen": "250 mg 每日兩次",
+            "comparator": "各藥治療前",
+            "design": "crossover",
+            "observation": "change",
+            "compare_with": [
+              "ofloxacin",
+              "enoxacin"
+            ],
+            "common_endpoint": "caffeine total body clearance",
+            "applicability": "study_only"
+          },
+          "pmid": "3480885",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "caffeine total body clearance",
+          "direction": "decreased",
+          "observation": "清除率降低 33%，消除半衰期延長 15%。數值限此試驗，不由其他喹諾酮推算。",
+          "pathways": [
+            "CYP1A2"
+          ],
+          "measurements": {
+            "clearance_decrease_percent": 33.0,
+            "half_life_increase_percent": 15.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "enoxacin",
+        "caffeine"
+      ],
+      "searches": [
+        "cip-clearance"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "caffeine",
+            "coadministered": "enoxacin",
+            "cohort": "健康男性",
+            "participants": 12,
+            "probe_regimen": "單次 220–230 mg",
+            "coadministered_regimen": "400 mg 每日兩次",
+            "comparator": "各藥治療前",
+            "design": "crossover",
+            "observation": "change",
+            "compare_with": [
+              "ciprofloxacin",
+              "ofloxacin"
+            ],
+            "common_endpoint": "caffeine total body clearance",
+            "applicability": "study_only"
+          },
+          "pmid": "3480885",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "caffeine total body clearance",
+          "direction": "decreased",
+          "observation": "清除率降低 78%，峰濃度上升 41%。與其他組的差異未在摘要中作直接顯著性檢定。",
+          "pathways": [],
+          "measurements": {
+            "clearance_decrease_percent": 78.0,
+            "cmax_increase_percent": 41.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ofloxacin",
+        "caffeine"
+      ],
+      "searches": [
+        "cip-clearance"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "caffeine",
+            "coadministered": "ofloxacin",
+            "cohort": "健康男性",
+            "participants": 12,
+            "probe_regimen": "單次 220–230 mg",
+            "coadministered_regimen": "200 mg 每日兩次",
+            "comparator": "各藥治療前",
+            "design": "crossover",
+            "observation": "no_apparent_change",
+            "compare_with": [
+              "ciprofloxacin",
+              "enoxacin"
+            ],
+            "common_endpoint": "caffeine total body clearance",
+            "applicability": "study_only"
+          },
+          "pmid": "3480885",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "caffeine total body clearance",
+          "direction": "undetermined",
+          "observation": "摘要稱清除率、消除半衰期、峰濃度與表觀分布體積均未見明顯改變。未提供等效界限或各項估計值，不能補零。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    }
+  ]
+}

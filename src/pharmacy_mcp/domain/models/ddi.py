@@ -134,6 +134,69 @@ class DDIGraph:
                                 }
                             )
 
+        for drug, row in self.index_crossovers(reports):
+            self.comparisons[drug].append(row)
+
+    @staticmethod
+    def index_crossovers(reports: Record) -> list[tuple[str, Record]]:
+        """Use reciprocal, curated arms only. Shared citations do not define groups."""
+        result = []
+        groups: dict[tuple[str, str, str], dict[str, Record]] = defaultdict(dict)
+        for pair, trace in reports.get("traces", {}).items():
+            for finding in trace["findings"]:
+                arm = finding.get("kinetic_arm")
+                if not arm or not arm["compare_with"]:
+                    continue
+                drug = arm["coadministered"]
+                group = groups[finding["pmid"], arm["probe"], arm["common_endpoint"]]
+                if drug in group or tuple(sorted([drug, arm["probe"]])) != pair:
+                    raise ValueError("Duplicate or misplaced crossover arm")
+                group[drug] = {
+                    "drug": drug,
+                    "finding": finding,
+                    "signals": trace["signals"],
+                }
+        for (pmid, probe, endpoint), group in groups.items():
+            contexts = set()
+            for drug, member in group.items():
+                arm = member["finding"]["kinetic_arm"]
+                if set(arm["compare_with"]) != group.keys() - {drug}:
+                    raise ValueError("Missing reciprocal crossover arm")
+                contexts.add(
+                    tuple(
+                        arm[k]
+                        for k in (
+                            "participants",
+                            "cohort",
+                            "design",
+                            "probe_regimen",
+                            "comparator",
+                        )
+                    )
+                )
+            if len(contexts) != 1:
+                raise ValueError("Inconsistent crossover context")
+            for drug, anchor in group.items():
+                for other, candidate in group.items():
+                    if other != drug:
+                        result.append(
+                            (
+                                drug,
+                                {
+                                    "basis": "same_study",
+                                    "coexposure": probe,
+                                    "pmid": pmid,
+                                    "endpoint": endpoint,
+                                    "context": "同一交叉試驗以相同探針測量。各組對照結果無法確立組間差異、臨床等效或可替代性。",
+                                    "anchor": anchor,
+                                    "candidate": candidate,
+                                    "measured_substance": probe,
+                                    "therapeutic_equivalence": "not_assessed",
+                                },
+                            )
+                        )
+        return result
+
     def _compare(self, drug: str, partner: str, axis: str | None) -> list[Record]:
         rows = (
             []

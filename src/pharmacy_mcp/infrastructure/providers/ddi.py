@@ -110,6 +110,27 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
 CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一致。兩個網站呈現同一份仿單。禁止用這些研究數值推定用藥劑量或採樣時點。"
 
 
+def kinetic_warnings(page: dict[str, Any]) -> list[str]:
+    findings = [s for c in page["claims"] for s in c.get("studies", [])]
+    findings.extend(
+        c[k]["finding"]
+        for c in page["comparisons"]
+        if c["basis"] == "same_study"
+        for k in ("anchor", "candidate")
+    )
+    arms = [s["kinetic_arm"] for s in findings if s.get("kinetic_arm")]
+    if not arms:
+        return []
+    warnings = [
+        "人體藥動學限於列出的試驗條件，不能推定個別產品的效應、調整劑量或外推整類藥物。"
+    ]
+    if any(arm["observation"] == "no_apparent_change" for arm in arms):
+        warnings.append(
+            "有研究未觀察到明顯改變。reported 表示有資料，不能推論已排除交互作用或證實等效。"
+        )
+    return warnings
+
+
 def conflict_sources(review: dict[str, Any]) -> Iterator[tuple[str, str, str]]:
     if conflict := review.get("dose_conflict"):
         for name in ("openfda", "dailymed"):
@@ -239,6 +260,7 @@ class DDIEvidenceProvider:
                     provider=self.descriptor.id, title=title, uri=url, version=version
                 )
             )
+        warnings.extend(kinetic_warnings(data))
         if any("dose_conflict" in r for r in data["regulatory_reviews"]):
             warnings.append(CONFLICT_WARNING)
         if data["regulatory_reviews"]:

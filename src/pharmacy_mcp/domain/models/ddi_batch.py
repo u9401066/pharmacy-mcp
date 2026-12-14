@@ -34,7 +34,43 @@ class Exposure(StrictRecord):
     applicability: Literal["study_only"]
 
 
+class KineticArm(StrictRecord):
+    """Observed study conditions. No extrapolation to named products."""
+
+    probe: Text
+    coadministered: Text
+    cohort: Text
+    participants: int = Field(strict=True, gt=0)
+    probe_regimen: Text
+    coadministered_regimen: Text
+    comparator: Text
+    design: Literal["within_subject", "crossover", "randomized_crossover"]
+    observation: Literal["change", "no_apparent_change", "stratified"]
+    compare_with: list[Text] = Field(default_factory=list)
+    common_endpoint: Text | None = None
+    applicability: Literal["study_only"]
+
+    @model_validator(mode="after")
+    def check(self) -> Self:
+        if (
+            self.probe == self.coadministered
+            or self.probe in self.compare_with
+            or self.coadministered in self.compare_with
+            or len(self.compare_with) != len(set(self.compare_with))
+            or bool(self.common_endpoint) != bool(self.compare_with)
+            or (
+                self.compare_with
+                and (
+                    self.design == "within_subject" or self.observation == "stratified"
+                )
+            )
+        ):
+            raise ValueError("Invalid crossover comparison")
+        return self
+
+
 class Finding(StrictRecord):
+    kinetic_arm: KineticArm | None = None
     exposure: Exposure | None = None
     pmid: PMID
     design: Literal[
@@ -185,6 +221,17 @@ class EvidenceBatch(StrictRecord):
                         "Between-study differences require multiple studies"
                     )
             for f in decision.findings:
+                if (arm := f.kinetic_arm) and (
+                    (arm.coadministered, arm.probe) != decision.pair
+                    or f.design != "human_pk"
+                    or f.exposure
+                    or (arm.common_endpoint and arm.common_endpoint != f.endpoint)
+                    or (
+                        arm.observation == "no_apparent_change"
+                        and f.direction != "undetermined"
+                    )
+                ):
+                    raise ValueError("Wrong kinetic arm pair or endpoint")
                 if f.exposure and (
                     f.exposure.substance not in decision.pair
                     or f.design not in {"human_pk", "human_pd", "human_pk_pd"}

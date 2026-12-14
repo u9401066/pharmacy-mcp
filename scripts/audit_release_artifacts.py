@@ -106,6 +106,8 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/ddi_case_reports.json",
     "pharmacy_mcp/data/ddi_batches/20261214-warfarin-inr.json",
     "pharmacy_mcp/data/ddi_batches/20261214-warfarin-trials.json",
+    "pharmacy_mcp/data/ddi_batches/20261214-xanthine-arms.json",
+    "pharmacy_mcp/data/ddi_batches/20261214-xanthine-trials.json",
     "pharmacy_mcp/data/ddi_roles.json",
     "pharmacy_mcp/data/ddi_comparisons.json",
     "pharmacy_mcp/data/ddi_regulatory.json",

@@ -247,7 +247,7 @@ def test_local_pack_and_reject_unlinked_evidence(tmp_path):
     first["findings"][0]["pmid"] = "999999999"
     review = tmp_path / "review.jsonl"
     review.write_text(json.dumps(first))
-    out = tmp_path / "20261214-test.json"
+    out = tmp_path / "20991231-test.json"
     search = {
         "q": "example",
         "limit": 10,
@@ -269,6 +269,9 @@ def test_local_pack_and_reject_unlinked_evidence(tmp_path):
         script["pack"](tmp_path, review, out)
     search["items"][0]["publication_types"] = ["Clinical Trial"]
     (tmp_path / "1.json").write_text(json.dumps(search))
+    with pytest.raises(ValueError, match="sort after"):
+        script["pack"](tmp_path, review, tmp_path / "20261214-test.json")
+    assert not (tmp_path / "20261214-test.json").exists()
     script["pack"](tmp_path, review, out)
     assert "private synthetic text" not in out.read_text()
     with pytest.raises(FileExistsError):
@@ -759,3 +762,76 @@ def test_published_signal_rejects_duplicate_or_unsupported_evidence():
     batch.reports.append(batch.reports[0])
     with pytest.raises(ValueError):
         batch.bind(graph.snapshot, graph.reports)
+
+
+def test_caffeine_probe_arms_compare_within_protocol_only():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.ddi import DDIGraph
+    from pharmacy_mcp.infrastructure.providers.ddi import kinetic_warnings
+
+    old = load_graph("20261214-warfarin-trials")
+    assert (
+        old.lookup("caffeine", DDIFilters(partner="ciprofloxacin"), 10)["resolution"]
+        == "mechanism_only"
+    )
+    data = lookup("caffeine", partner="ciprofloxacin")
+    assert data["resolution"] == "reported"
+    assert data["research"].keys() == {"2729942", "1319876", "12908854", "3480885"}
+    assert data["claims"] == lookup("ciprofloxacin", partner="caffeine")["claims"]
+    assert data["paths"][0]["modulator"]["pathway"] == "CYP1A2"
+    studies = {s["pmid"]: s for s in data["claims"][0]["studies"]}
+    assert studies["2729942"]["measurements"]["auc_with_ug_h_mL"] == 25.9
+    assert studies["12908854"]["kinetic_arm"]["observation"] == "stratified"
+    assert lookup("10.1093/jac/20.5.729", system="doi")["counts"]["claims"] == 3
+    context = {"system": "compare", "axis": "study"}
+    for partner, pid, endpoint in [
+        ("ofloxacin", "3480885", "caffeine total body clearance"),
+        ("enoxacin", "3480885", "caffeine total body clearance"),
+        ("temafloxacin", "1319876", "caffeine AUC"),
+    ]:
+        comparison = lookup("ciprofloxacin", partner=partner, **context)
+        assert comparison["resolution"] == "comparison_only"
+        (row,) = comparison["comparisons"]
+        assert row["pmid"] == pid and row["endpoint"] == endpoint
+        assert row["coexposure"] == row["measured_substance"] == "caffeine"
+        assert row["therapeutic_equivalence"] == "not_assessed"
+        assert set(comparison["research"]) == {pid}
+        observed = row["candidate"]["finding"]
+        if partner == "enoxacin":
+            assert observed["measurements"]["clearance_decrease_percent"] == 78
+        else:
+            assert (
+                observed["direction"] == "undetermined" and not observed["measurements"]
+            )
+            assert any("未觀察到明顯改變" in w for w in kinetic_warnings(comparison))
+    assert not lookup("ofloxacin", partner="temafloxacin", **context)["comparisons"]
+    assert not lookup("caffeine", partner="ciprofloxacin", **context)["comparisons"]
+    payload = json.loads(read_batch("ddi_batches/20261214-xanthine-arms.json"))
+    payload["decisions"][0]["pair"].reverse()
+    with pytest.raises(ValueError, match="kinetic arm"):
+        EvidenceBatch.model_validate(payload)
+    traces = deepcopy(load_graph().reports["traces"])
+    arm = traces["caffeine", "ofloxacin"]["findings"][0]["kinetic_arm"]
+    arm["participants"] = 11
+    with pytest.raises(ValueError, match="Inconsistent crossover"):
+        DDIGraph.index_crossovers({"traces": traces})
+    del traces["caffeine", "ofloxacin"]
+    with pytest.raises(ValueError, match="Missing reciprocal"):
+        DDIGraph.index_crossovers({"traces": traces})
+
+
+def test_caffeine_append_preserves_prior_questions_and_fixed_denominator():
+    cli = runpy.run_path(str(SCRIPT))
+    before = cli["audit"]("20261214-warfarin-trials")
+    after = cli["audit"]("20261214-xanthine-trials")
+    delta = cli["diff"](before, after)
+    assert delta["fixed_pairs"] == 113
+    assert delta["linked_before"] == delta["linked_after_on_baseline"] == 106
+    assert (after["pairs"], after["linked_pairs"], after["papers"]) == (117, 110, 106)
+    assert len(delta["added_pairs"]) == 4 and len(delta["added_pmids"]) == 4
+    assert len(delta["open"]) == 14 and len(delta["unlinked"]) == 7
+    assert (
+        cli["review_queue"]("20261214-warfarin-trials")["pending"]
+        == cli["review_queue"]("20261214-xanthine-trials")["pending"]
+    )

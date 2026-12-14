@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Caffeine and quinolones](docs/architecture/ddi-evidence.md#caffeine) link four human studies to a Taiwan combination. Compare antibiotics only within a shared crossover protocol. The original cohort stays at 106/113 linked pairs, with 110/117 after expansion.
 - [Gap history](docs/curation.md#固定分母驗收) now restores versions 3–53. Read-only planning checks the pinned prefix and replays every proposed delta before accepting a new digest.
 - [Nested extracts](docs/curation.md#nested-extract) keep seven raw inputs separate from the extract and five molecular queries. A second permit stops at a three-sachet label. Coverage reaches 1,207/1,402.
 - [Packaged evidence](docs/curation.md#profile-archive) keeps interaction files and Taiwan profiles in one lossless archive. Use read_batch for installed data and ddi_batch_names for the ordered interaction batches.

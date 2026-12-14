@@ -329,7 +329,18 @@ def pack(cache: Path, review: Path, output: Path) -> None:
             "decisions": decisions,
         }
     )
-    apply_batch(deepcopy(load_graph().reports), batch)
+    from pharmacy_mcp.domain.models.ddi import DDIGraph
+    from pharmacy_mcp.infrastructure.storage.tw_profile_archive import ddi_batch_names
+
+    if (
+        output.suffix != ".json"
+        or "ddi_batches/" + output.name <= ddi_batch_names()[-1]
+    ):
+        raise ValueError("Batch filename must sort after existing batches")
+    graph = load_graph()
+    candidate = deepcopy(graph.reports)
+    apply_batch(candidate, batch)
+    DDIGraph.index_crossovers(candidate)
     write(output, batch.model_dump(mode="json", exclude_defaults=True))
     print(len(searches), "searches,", len(papers), "papers,", len(decisions), "pairs")
 

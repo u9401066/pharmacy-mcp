@@ -43,6 +43,7 @@ from pharmacy_mcp.infrastructure.providers.ddi import (
     CONFLICT_WARNING,
     case_sources,
     conflict_sources,
+    kinetic_warnings,
     load_graph,
     pk_sources,
 )
@@ -846,6 +847,7 @@ class TaiwanProfileProvider:
         labels(data["labels"])
         for lookup in data["ddi"]:
             result = lookup["result"]
+            warnings.extend(kinetic_warnings(result))
             if scope := lookup.get("study_scope"):
                 warnings.append(
                     lookup["permit"]

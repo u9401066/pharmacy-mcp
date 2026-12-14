@@ -1,0 +1,192 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261214-xanthine-trials",
+  "observed": "2026-12-14",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "cip-clearance": {
+      "query": "ciprofloxacin caffeine interactions clearance pharmacokinetics human",
+      "observed": "2026-12-14",
+      "limit": 12,
+      "pmids": [
+        "28066147",
+        "1319876",
+        "12908854",
+        "1580270",
+        "8383921",
+        "2729942",
+        "2177401",
+        "3052987",
+        "1674242",
+        "3053579",
+        "2286594",
+        "3480885"
+      ],
+      "total": null,
+      "warnings": [
+        "Bounded PubMed unified_search. Five exact matches checked via fetch_article_details. PMID 2177401 models published and experimental data, excluded from direct arm comparisons."
+      ]
+    }
+  },
+  "papers": {
+    "1319876": {
+      "pmid": "1319876",
+      "title": "Effects of temafloxacin and ciprofloxacin on the pharmacokinetics of caffeine.",
+      "year": "1992",
+      "doi": "10.2165/00003088-199200221-00015",
+      "abstract_sha256": "588ceba8c3e4acd25cc0b1e330a1c7204129f9c98fc9c8d319b819a5ca5b339e"
+    },
+    "2729942": {
+      "pmid": "2729942",
+      "title": "Interaction between oral ciprofloxacin and caffeine in normal volunteers.",
+      "year": "1989",
+      "doi": "10.1128/AAC.33.4.474",
+      "abstract_sha256": "050f7979341f66c9b3e9719eef629c9ac9e345643f1b59e5c6ff2270e6771145",
+      "pmcid": "PMC172463"
+    },
+    "12908854": {
+      "pmid": "12908854",
+      "title": "Influence of sex on the pharmacokinetic interaction of fleroxacin and ciprofloxacin with caffeine.",
+      "year": "2003",
+      "doi": "10.2165/00003088-200342110-00004",
+      "abstract_sha256": "2f2ad4247580f57fe75eb8b23cfb2f606e8e050e30a40ef481128c9e28cdb022"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "ciprofloxacin",
+        "caffeine"
+      ],
+      "searches": [
+        "cip-clearance"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "caffeine",
+            "coadministered": "ciprofloxacin",
+            "cohort": "健康年輕志願者",
+            "participants": 12,
+            "probe_regimen": "183 mg 每日一次",
+            "coadministered_regimen": "750 mg 每日兩次",
+            "comparator": "安慰劑期",
+            "design": "randomized_crossover",
+            "observation": "change",
+            "compare_with": [
+              "temafloxacin"
+            ],
+            "common_endpoint": "caffeine AUC",
+            "applicability": "study_only"
+          },
+          "pmid": "1319876",
+          "design": "human_pk",
+          "relation": "supporting_endpoint",
+          "endpoint": "caffeine AUC",
+          "direction": "increased",
+          "observation": "安慰劑期與 ciprofloxacin 期 AUC 為 31.8 與 77.8 mg·h/L，終末半衰期 4.5 與 9.7 小時。保留摘要原值，不據此估算用藥量。",
+          "pathways": [
+            "CYP1A2"
+          ],
+          "measurements": {
+            "auc_control_mg_h_L": 31.8,
+            "auc_with_mg_h_L": 77.8,
+            "terminal_half_life_control_h": 4.5,
+            "terminal_half_life_with_h": 9.7
+          }
+        },
+        {
+          "kinetic_arm": {
+            "probe": "caffeine",
+            "coadministered": "ciprofloxacin",
+            "cohort": "空腹且未攝取黃嘌呤的健康男性",
+            "participants": 10,
+            "probe_regimen": "各階段口服 100 mg",
+            "coadministered_regimen": "750 mg 每 12 小時，與第三次同時攝取咖啡因",
+            "comparator": "首次 ciprofloxacin 前 24 小時",
+            "design": "within_subject",
+            "observation": "change",
+            "applicability": "study_only"
+          },
+          "pmid": "2729942",
+          "design": "human_pk",
+          "relation": "supporting_endpoint",
+          "endpoint": "caffeine AUC",
+          "direction": "increased",
+          "observation": "AUC 與半衰期增加，清除率降低，轉換成 paraxanthine 延遲。摘要另述 ciprofloxacin 的 AUC 略升，反向影響仍待研究。臨床意義未定。",
+          "pathways": [
+            "CYP1A2"
+          ],
+          "measurements": {
+            "auc_control_ug_h_mL": 16.3,
+            "auc_with_ug_h_mL": 25.9,
+            "half_life_control_h": 5.2,
+            "half_life_with_h": 8.2,
+            "clearance_control_mL_min_per_1_73m2": 106.0,
+            "clearance_with_mL_min_per_1_73m2": 58.2
+          }
+        },
+        {
+          "kinetic_arm": {
+            "probe": "caffeine",
+            "coadministered": "ciprofloxacin",
+            "cohort": "健康男性及女性各 12 人",
+            "participants": 24,
+            "probe_regimen": "100 mg 每日三次，3 天",
+            "coadministered_regimen": "500 mg 每日兩次，3 天",
+            "comparator": "咖啡因單用期，另作性別與體重分層",
+            "design": "randomized_crossover",
+            "observation": "stratified",
+            "applicability": "study_only"
+          },
+          "pmid": "12908854",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "caffeine PK by sex and body weight",
+          "direction": "mixed",
+          "observation": "雙盲交叉試驗。摘要報告性別差異，在 AUC、峰濃度校正至 70 kg、CL/F 按體重表示後未見顯著差異。不得推定體重為唯一原因或群組等效。",
+          "pathways": [
+            "CYP1A2"
+          ]
+        }
+      ]
+    },
+    {
+      "pair": [
+        "temafloxacin",
+        "caffeine"
+      ],
+      "searches": [
+        "cip-clearance"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "caffeine",
+            "coadministered": "temafloxacin",
+            "cohort": "健康年輕志願者",
+            "participants": 12,
+            "probe_regimen": "183 mg 每日一次",
+            "coadministered_regimen": "600 mg 每日兩次",
+            "comparator": "安慰劑期",
+            "design": "randomized_crossover",
+            "observation": "no_apparent_change",
+            "compare_with": [
+              "ciprofloxacin"
+            ],
+            "common_endpoint": "caffeine AUC",
+            "applicability": "study_only"
+          },
+          "pmid": "1319876",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "caffeine AUC",
+          "direction": "undetermined",
+          "observation": "作者報告此階段未見咖啡因藥動學改變。摘要未列該組 AUC 估計值或等效界限，不提供治療建議。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    }
+  ]
+}

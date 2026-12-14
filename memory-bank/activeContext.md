@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[咖啡因與喹諾酮](../docs/architecture/ddi-evidence.md#caffeine)可由熱龍藥證追溯四篇人體研究，也可在同一交叉試驗內比較不同抗生素對同一探針的影響。原群組 106/113，擴充後 110/117。
+
 [葛根湯複方](../docs/curation.md#nested-extract)區分每包浸膏、七項原藥材及三包標示量。熱龍可查五個成分，風龍缺每包表而停查。固定群組達 1,207/1,402。
 
 [隨包證據](../docs/curation.md#profile-archive)合併封裝台灣配方及交互作用資料，保留每份原始位元組和批次順序。

@@ -10,6 +10,8 @@ Updated: 2026-12-14
 
 ## 哪些藥品知識值得長期維護
 
+[咖啡因與喹諾酮](docs/architecture/ddi-evidence.md#caffeine)核對同一研究內的不同合併用藥。續查直接組間比較、研究條件及個別產品適用性。
+
 [葛根湯複方](docs/curation.md#nested-extract)分離浸膏與投料。續查風龍同證每包含量表及原料規格。
 
 [共用證據封裝](docs/curation.md#profile-archive)保留台灣配方與交互作用的原始批次，新增來源要核對各自雜湊、歷史順序與實際查詢結果。
