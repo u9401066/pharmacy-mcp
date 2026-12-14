@@ -8,6 +8,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+
+- Store repeated evidence digests once in the package and validate the restored bytes, size and index before use.
 - [Two products share a citrate name](docs/curation.md#citrate). All seven capsule ingredients match the printed panel. Six have follow-up queries. A separate potassium salt conflict blocks the liquid formulation.
 - [Caspin Capsules](docs/curation.md#caspin) link a printed salt name to two historical material registrations. The 13.5 mg per capsule refers to the salt. The records cannot establish a free base dose or supplier.
 

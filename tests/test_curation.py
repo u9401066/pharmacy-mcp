@@ -590,3 +590,33 @@ def test_material_names_preserve_cancelled_records_and_stop_on_ambiguous_rows(tm
     titles.write_text("changed", encoding="utf-8")
     with pytest.raises(ValueError, match="source mismatch"):
         material_names(titles, codes, sources, {"01"})
+
+
+def test_digest_index_is_canonical_and_bounds_expansion(tmp_path, monkeypatch):
+    import lzma
+
+    from pharmacy_mcp.infrastructure.storage import tw_profile_archive as storage
+
+    name = "tw_profile_mechanisms_20261214ah.json"
+    digest = b"0a" * 32
+    raw = b'["' + digest + b'","' + digest + b'","' + digest.upper() + b'"]\r\n'
+    (tmp_path / name).write_bytes(raw)
+    packed = storage.pack(tmp_path)
+    assert storage.unpack(packed) == {name: raw}
+    index = lzma.decompress(packed)
+    assert index[:5] == b"PE2\x00\x01"
+    assert index[37:].count(b"\x00\x00\x00") == 2
+    for corrupt in (
+        index[:34],
+        index[:37] + b"\x00\x00",
+        index[:37] + b"\x00\x00\x01",
+        index[:37] + b"[]",
+        b"PE2\x00\x02"
+        + index[5:37] * 2
+        + index[37:].replace(b"\x00\x00\x00", b"\x00\x00\x01", 1),
+    ):
+        with pytest.raises(ValueError):
+            storage.unpack(lzma.compress(corrupt))
+    monkeypatch.setattr(storage, "MAX_BYTES", len(index))
+    with pytest.raises(ValueError, match="expanded length"):
+        storage.unpack(packed)

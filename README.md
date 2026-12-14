@@ -12,6 +12,8 @@ Pharmacy helps agents trace a Taiwan product to its ingredients, investigate
 interaction mechanisms and check what the underlying studies actually measured.
 The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
+Both distributions use the [same indexed archive](docs/curation.md#固定分母驗收) for evidence batches. Use the batch reader to recover the original bytes.
+
 **When to use it.** A general pharmacology explanation can stand on its own.
 Use Pharmacy when the answer depends on an exact permit, a dated product event,
 a comparison across drugs or conflicting studies. Preserve uncertainty when

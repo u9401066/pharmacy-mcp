@@ -192,6 +192,7 @@ def main() -> int:
     )
     bundle = "pharmacy_mcp/data/" + codec["ARCHIVE"]
     packed_prefixes = ("pharmacy_mcp/data/tw_profile_", "pharmacy_mcp/data/ddi_")
+    expected_bundle = None
     for sdist in sdists:
         expected_name = f"{ARTIFACT_STEM}-{expected_version}.tar.gz"
         if sdist.name != expected_name:
@@ -254,10 +255,11 @@ def main() -> int:
                 if stream is None:
                     errors.append("Invalid profile archive member")
                 else:
+                    expected_bundle = stream.read()
                     contents.update(
                         {
                             "pharmacy_mcp/data/" + key: body
-                            for key, body in codec["unpack"](stream.read()).items()
+                            for key, body in codec["unpack"](expected_bundle).items()
                         }
                     )
             errors.extend(_verify_data(contents, PROJECT_ROOT / "src"))
@@ -288,10 +290,13 @@ def main() -> int:
             ):
                 errors.append("Missing or duplicate profile archive")
             else:
+                packed = archive.read(bundle)
+                if packed != expected_bundle:
+                    errors.append("Wheel and sdist evidence archives differ")
                 logical.update(
                     {
                         "pharmacy_mcp/data/" + name: body
-                        for name, body in codec["unpack"](archive.read(bundle)).items()
+                        for name, body in codec["unpack"](packed).items()
                     }
                 )
             errors.extend(_verify_data(logical, PROJECT_ROOT / "src"))

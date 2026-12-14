@@ -8,7 +8,7 @@ from functools import lru_cache
 from importlib.resources import files
 from pathlib import Path
 
-ARCHIVE = "pharmacy_evidence.json.xz"
+ARCHIVE = "pharmacy_evidence.v2.xz"
 MAX_BYTES = 8 * 1024 * 1024
 DDI_DIR = "ddi_batches"
 DDI_PATTERN = r"ddi_batches/[0-9]{8}-[a-z0-9]+(?:-[a-z0-9]+)*\.json"
@@ -17,6 +17,57 @@ NAME = re.compile(
     + r"|ddi_(?:scope|case_reports|comparisons|evidence|pk_tables|regulatory(?:_[0-9]{8})?|roles)\.json|"
     + r"tw_profile_(?:formulations|mechanisms|repeats)_[0-9]{8}[a-z]{0,2}\.json"
 )
+
+
+# Lowercase hex identifiers dominate the evidence files. Store each once.
+# A JSON byte stream cannot contain a literal NUL, so references are unambiguous.
+_MAGIC = b"PE2"
+_DIGEST = re.compile(rb"[0-9a-f]{64}")
+
+
+def _index(raw: bytes) -> bytes:
+    table: dict[bytes, int] = {}
+
+    def ref(match: re.Match[bytes]) -> bytes:
+        index = table.setdefault(match[0], len(table))
+        if index >= 65535:
+            raise ValueError("Too many distinct evidence digests")
+        return b"\0" + index.to_bytes(2, "big")
+
+    body = _DIGEST.sub(ref, raw)
+    return (
+        _MAGIC
+        + len(table).to_bytes(2, "big")
+        + b"".join(bytes.fromhex(key.decode("ascii")) for key in table)
+        + body
+    )
+
+
+def _expand(raw: bytes) -> bytes:
+    if len(raw) < 5 or not raw.startswith(_MAGIC):
+        raise ValueError("Invalid evidence archive version")
+    count = int.from_bytes(raw[3:5], "big")
+    start = 5 + 32 * count
+    if start >= len(raw):
+        raise ValueError("Truncated evidence table")
+    data = bytearray()
+    pos = start
+    used = 0
+    while (marker := raw.find(b"\0", pos)) != -1:
+        idx = int.from_bytes(raw[marker + 1 : marker + 3], "big")
+        if marker + 3 > len(raw) or idx >= count or idx > used:
+            raise ValueError("Invalid evidence reference")
+        if len(data) + marker - pos + 64 > MAX_BYTES:
+            raise ValueError("Invalid expanded length")
+        data.extend(raw[pos:marker])
+        offset = 5 + 32 * idx
+        data.extend(raw[offset : offset + 32].hex().encode("ascii"))
+        used = max(used, idx + 1)
+        pos = marker + 3
+    if used != count or len(data) + len(raw) - pos > MAX_BYTES:
+        raise ValueError("Invalid expanded length or unused digest")
+    data.extend(raw[pos:])
+    return bytes(data)
 
 
 def pack(root: Path) -> bytes:
@@ -43,7 +94,13 @@ def pack(root: Path) -> bytes:
     raw = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode()
     if len(raw) > MAX_BYTES or not rows or not all(NAME.fullmatch(r[0]) for r in rows):
         raise ValueError("Check profile archive inputs")
-    return lzma.compress(raw, preset=6 | lzma.PRESET_EXTREME)
+    indexed = _index(raw)
+    if len(indexed) > MAX_BYTES or _expand(indexed) != raw:
+        raise ValueError("Evidence index mismatch")
+    return lzma.compress(
+        indexed,
+        filters=[{"id": lzma.FILTER_LZMA2, "preset": 6 | lzma.PRESET_EXTREME, "pb": 0}],
+    )
 
 
 def unpack(payload: bytes) -> dict[str, bytes]:
@@ -53,7 +110,10 @@ def unpack(payload: bytes) -> dict[str, bytes]:
     raw = decoder.decompress(payload, max_length=MAX_BYTES + 1)
     if len(raw) > MAX_BYTES or not decoder.eof or decoder.unused_data:
         raise ValueError("Invalid profile archive length")
-    entries = json.loads(raw)
+    restored = _expand(raw)
+    if _index(restored) != raw:
+        raise ValueError("Noncanonical evidence index")
+    entries = json.loads(restored)
     if not isinstance(entries, list) or not entries:
         raise ValueError("Empty profile archive")
     result = {}

@@ -1208,7 +1208,9 @@ Hatch 建置結束後由 `scripts/repack_release.py` 以 Zopfli 0.4.3 產生標�
 
 ### Profile archive
 
-Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB 解碼記憶體與 8 MiB 還原上限。Hatchling 建置 sdist 和 wheel 時，將 tw_profile_ 開頭的機制、配方與重複列批次、交互作用主表、角色、比較、個案、審查、藥動學及 ddi_batches 內的增量封裝為一個 pharmacy_evidence.json.xz。載入器以 Python 標準函式庫 lzma 在記憶體還原，沿用原始位元組計算各版本指紋。若壓縮資料截斷、重複、超出還原上限或少了所需版本，停止讀取。安裝 wheel 的 Python 須具備 lzma 模組。
+Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB 解碼記憶體與 8 MiB 還原上限。Hatchling 建置 sdist 和 wheel 時，將 tw_profile_ 開頭的機制、配方與重複列批次、交互作用主表、角色、比較、個案、審查、藥動學及 ddi_batches 內的增量封裝為一個 pharmacy_evidence.v2.xz。載入器以 Python 標準函式庫 lzma 在記憶體還原，沿用原始位元組計算各版本指紋。若壓縮資料截斷、重複、超出還原上限或少了所需版本，停止讀取。安裝 wheel 的 Python 須具備 lzma 模組。
+
+第 2 版將小寫十六進位的 64 字元序列按首次出現順序建表。XZ 解碼後依序為 PE2、兩位元組大端序表長、每筆 32 位元組的表及 UTF-8 JSON 內容。內容以 NUL 和兩位元組索引引用表格，合法 JSON 不會含未跳脫的 NUL。XZ 使用 pb=0。讀取時先限制解壓，再對每次展開限制總長 8 MiB。索引截斷、越界、非標準次序或重複皆停止。兩種套件須保存相同封裝，每批還原後與 Git 的 SHA-256 逐一比對。此變更不重算證據版本。
 
 從 sdist 建立 wheel 時，先解碼檢查完整性，再沿用同一個壓縮檔。同時存在獨立批次和封裝檔時停止。兩種發布包皆以 read_batch 讀取各批。直接依賴安裝路徑內獨立 DDI JSON 的程式需改用[共用介面](architecture/ddi-evidence.md#packaged-evidence)。本機暫存發布檢查分別還原兩包內的各批位元組與 Git 原件比對，並還原 sdist 的缺口歷史報告。歷史報告與執行時資料分開，台灣資料庫仍須另建。
 

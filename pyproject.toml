@@ -83,7 +83,7 @@ build-backend = "hatchling.build"
 packages = ["src/pharmacy_mcp"]
 exclude = [
     "/src/pharmacy_mcp/data/tw_profile_*.json",
-    "/src/pharmacy_mcp/data/pharmacy_evidence.json.xz",
+    "/src/pharmacy_mcp/data/pharmacy_evidence.v2.xz",
     "/src/pharmacy_mcp/data/ddi_*.json",
     "/src/pharmacy_mcp/data/ddi_batches/*.json",
 ]
@@ -97,7 +97,7 @@ path = "hatch_build.py"
 [tool.hatch.build.targets.sdist]
 exclude = [
     "/src/pharmacy_mcp/data/tw_profile_*.json",
-    "/src/pharmacy_mcp/data/pharmacy_evidence.json.xz",
+    "/src/pharmacy_mcp/data/pharmacy_evidence.v2.xz",
     "/src/pharmacy_mcp/data/ddi_*.json",
     "/src/pharmacy_mcp/data/ddi_batches/*.json",
     "/.asset-aware-mcp",
