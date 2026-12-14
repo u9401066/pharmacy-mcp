@@ -12,6 +12,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [同一篇研究的兩個 p 值，可以直接比較兩藥嗎？](docs/curation.md#isomer-evidence) 用 049170 和 003241 查 dl-methylephedrine、pseudoephedrine。兩個 p 值各自對照安慰劑，Agent 會保留比較對象、研究用量和未知的兩藥直接檢定。
 
+[如何衡量複方研究覆蓋？](docs/curation.md#study-link-delta) 固定待查的 2,472 組藥證與成分配對，有研究連結的由 1,389 增至 1,671。另列未連結項目及研究衝突。
+
 [七列處方標示空白，能確認每粒成分嗎？](docs/curation.md#grouped-prescription) 049170 的詳細處方只有一個每膠囊表頭。兩版同證仿單都明列八項含量，查詢保留原始空欄與包裝限制。
 
 以 049170 和 warfarin 實查，八項中只有 acetaminophen 命中四篇研究。每粒 300 mg 無法推得每日用量，其他七項未命中仍屬未知。[重播取件紀錄](docs/curation.md#unchanged-exports)可核對十份 TFDA 與健保原件是否變動。

@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+b85c77c 後新增 [v81 至 v82 研究連結重播](../docs/curation.md#study-link-delta)。固定 2,472 組，連結數 1,389 → 1,671，不重複 PMID 18 → 23。ethenzamide 衝突另計。
+
 93a53c7 後以 PubMed Search MCP 取得 [五篇摘要](../docs/curation.md#isomer-evidence)，區分動物離體異構物與人體 DAT 占有率。重播 495 例與 049170、003241 兩種順序。新增成分研究不計為已解 DDI 或產品缺口。
 
 7889f86 後以 [unchanged](../docs/curation.md#unchanged-exports) 重建 v81 取件紀錄。離線套件同查 049170、029862、048659，只有第一張啟動八次查詢，warfarin 命中一組四篇研究。每日用量不明。495 例、完整度與待辦重建相符。

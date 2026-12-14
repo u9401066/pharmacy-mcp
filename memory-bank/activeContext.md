@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[待查成分](../docs/curation.md#study-link-delta)用 tw_target_diff.py 重播。待連結 40 個成分群組共 801 組藥證與成分配對。僅比較成員、藥證映射和衝突相同的相鄰版本。
+
 [v82](../docs/curation.md#isomer-evidence) 及證據套件 2026.12.14.82 沿用 r12、健保 r2，1,231/1,402 完整映射，171 張停止，932 張缺至少一項單一標的。239 張含 dl-methylephedrine，43 張含 pseudoephedrine，只有 PMID 39242643 為共同研究。兩個 p 值均對安慰劑，無直接比較值。
 
 [每批更新](../docs/curation.md#unchanged-exports)保留 TFDA 與健保取件紀錄。來源內容相同才能重建未變動紀錄。049170 對 warfarin 只有 acetaminophen 命中，不能用每粒含量推算研究日量。

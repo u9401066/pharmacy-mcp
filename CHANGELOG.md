@@ -8,6 +8,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Compare ingredient study links](docs/curation.md#study-link-delta) on fixed permit membership. Reject dropped citations, changed contrasts and member swaps even when totals stay constant.
+
 - [Taiwan v82](docs/curation.md#isomer-evidence) links five studies to dl-methylephedrine and the one matching comparator study to pseudoephedrine. Preserve each PET arm's reference in both query directions. Product mappings and clinical conclusions are unchanged.
 
 - [Replay unchanged downloads](docs/curation.md#unchanged-exports) against both local indexes and reject retained or mismatched files. Check that the four acetaminophen studies keep daily exposure unknown for 049170.

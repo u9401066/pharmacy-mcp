@@ -14,6 +14,8 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 [Do these two p-values compare the drugs?](docs/curation.md#isomer-evidence) Compare 049170 and 003241. Both reported PET comparisons use placebo. Keep the direct comparison unknown and isolate stereoisomer experiments from human evidence.
 
+[How many ingredients link to research?](docs/curation.md#study-link-delta) Among 2,472 fixed permit–ingredient pairs awaiting target review, study links increased from 1,389 to 1,671. Conflicting findings remain separate.
+
 [What does a blank prescription field mean?](docs/curation.md#grouped-prescription) Permit 049170 has seven blank row markers. A single TFDA table heading and two insert versions explicitly give the per-capsule basis for all eight ingredients. The original fields remain blank.
 
 Querying 049170 with warfarin links acetaminophen to four studies. The 300 mg strength is per capsule. Daily exposure and the other seven interactions remain unknown. [Replay the download record](docs/curation.md#unchanged-exports) against the ten TFDA exports and NHI CSV.

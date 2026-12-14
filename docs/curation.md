@@ -1298,6 +1298,29 @@ uv run python scripts/tw_history_inventory.py .cache/tw/r4.db .cache/tw/r11.db .
 
 [第 82 版](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_profile_mechanisms_20261214ay.json)維持 [1,231/1,402 完整映射](architecture/audits/tw-profile-gaps-r4-v82.json)，[完整度](architecture/audits/tw-20261214-completeness-r12-v82.json)仍有 932 張至少一項缺單一標的。兩組在 target_followup 中的 study_pmids 由 0、0 增至 5、1。分別涉及 239、43 張，兩群無交集，合計 282 張。這些是成分研究，未將 282 張產品算作有臨床研究。[495 例重播](architecture/audits/tw-profile-cases-r12-v82.json)的子集合各有 205、8 張，另重播上述雙向比較。
 
+### Study link delta
+
+[相鄰版本差異及待查清單](architecture/audits/tw-20261214-target-diff-r12-v82.json)限定 r4 的 1,402 張藥證，在同一個 r12 圖譜及 TFDA 43 原件上分別套用 v81、v82。從已完整映射但未指向單一標的的成分，逐張藥證計算一次成分連結。每張複方可有多個待查成分，同一篇研究可支援多個查詢。以下兩欄使用同一組成員。
+
+| 研究連結 | v81 | v82 |
+|---|---:|---:|
+| 至少有一項連結的藥證 | 932 / 932 | 932 / 932 |
+| 有連結的成分群組 | 6 / 48 | 8 / 48 |
+| 有連結的藥證與成分配對 | 1,389 / 2,472（56.19%） | 1,671 / 2,472（67.60%） |
+| 不重複 PMID | 18 | 23 |
+
+這裡只計 `target_followup` 內的 `study_pmids`。45 組原料另計，不把原料當成已確認的單一成分。40 個待查成分群組仍有 801 個配對未連結。ethenzamide 在該欄為空，另有 [32147623](https://pubmed.ncbi.nlm.nih.gov/32147623/) 的動物研究與標示差異，保留於 `separate_contrasts`。缺連結不能解讀為沒有研究。有連結也不能當作已確認臨床標的、產品效應或交互作用。
+
+```bash
+d=docs/architecture/audits
+uv run --locked python scripts/tw_target_diff.py .cache/tw/r12.db .cache/p78/verified/tfda-43.csv \
+  "$d/tw-profile-gaps-r4-v81.json" "$d/tw-profile-gaps-r4-v82.json" \
+  .cache/target-diff-v82.json --through 20261214ax 20261214ay
+cmp .cache/target-diff-v82.json "$d/tw-20261214-target-diff-r12-v82.json"
+```
+
+輸出需用新檔名。僅適用於藥證映射與待查成員完全相同的相鄰版本。逐版核對來源、分母、對照版本、未解列及每個群組的藥證集合。即使總數不變，換掉成員、遺失舊 PMID 或變更衝突也會停止。若來源、成分映射或衝突本身改變，須另外做差異分析。
+
 ### Target followup
 
 執行下方 tw_completeness.py 後，在本機 worklist.json 讀取 `target_followup`。從所有已映射產品的 mechanisms 和 materials 建立清單，再逐證比對既有按 TFDA 原始碼計算的 unknown_targets。集合不同、重複或證據不一致即停止。v78 固定群組 1,402 張中，172 張產品尚待解析，299 張已映射且各項有單一標的，931 張已映射但至少一項沒有單一標的。三組分開計算。

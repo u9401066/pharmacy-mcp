@@ -1054,3 +1054,49 @@ def test_release_rejects_multiple_pins_and_legacy_evidence():
         errors,
     )
     assert len(errors) == 2
+
+
+def test_fixed_study_links_count_ingredients_without_double_counting_papers():
+    compare = runpy.run_path(str(ROOT / "scripts/tw_target_diff.py"))["compare"]
+    a = {
+        "kind": "ingredient",
+        "name": "A",
+        "scope": "mechanism",
+        "permits": ["1", "2"],
+        "study_pmids": ["111"],
+        "contrast": None,
+    }
+    b = dict(
+        a,
+        name="B",
+        permits=["1"],
+        study_pmids=[],
+        next_step="check",
+        contrast={"status": "unresolved", "pmid": "222"},
+    )
+    material = {"kind": "material", "name": "A", "code": "123", "permits": ["1"]}
+    before = [a, b, material]
+    linked = dict(b, study_pmids=["111"])
+    result = compare(before, [linked, material, a])
+    assert result["before"]["pairs_with_studies"] == 2
+    assert result["after"]["pairs_with_studies"] == 3
+    for key in ("before", "after"):
+        counts = result[key]
+        assert counts["ingredient_permit_pairs"] == 3 and counts["distinct_pmids"] == 1
+        assert (
+            counts["permits_with_any_study"] == 2
+            and counts["material_groups_excluded"] == 1
+        )
+    assert result["separate_contrasts"] == {"B": b["contrast"]}
+    assert not result["without_study_links"]
+    (missing,) = compare(before, before)["without_study_links"]
+    assert missing["ingredient"] == "B"
+    for invalid, reason in [
+        ([a, linked], "target groups"),
+        ([a, linked, material, material], "Duplicate"),
+        ([a, dict(b, permits=["2"]), material], "target permits"),
+        ([dict(a, study_pmids=["333"]), linked, material], "Lost study"),
+        ([a, dict(linked, contrast=None), material], "Changed contrast"),
+    ]:
+        with pytest.raises(ValueError, match=reason):
+            compare(before, invalid)

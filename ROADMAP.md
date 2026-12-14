@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 長期目標
 
+[研究連結差異](docs/curation.md#study-link-delta)追查 40 組成分、801 個待連結配對。下一批區分 ethenzamide 衝突研究、dextromethorphan 多重機制及 guaifenesin 的臨床終點。
+
 [v82 異構物與 PET](docs/curation.md#isomer-evidence)已可雙向追查共同試驗及實際對照組。下一步核對人體作用部位、交感神經末梢釋放與呼吸道終點。保持每個研究模型與藥證適用性分開。
 
 [未變動的來源](docs/curation.md#unchanged-exports)可跨兩庫離線重建取件紀錄。新批次若內容改變，另建快照並在相同分母上重算。
