@@ -76,6 +76,7 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/tw_profile_mechanisms_20261214x.json",
     "pharmacy_mcp/data/tw_profile_mechanisms_20261214y.json",
     "pharmacy_mcp/data/tw_profile_mechanisms_20261214z.json",
+    "pharmacy_mcp/data/tw_profile_mechanisms_20261214aa.json",
     "pharmacy_mcp/data/tw_profile_repeats_20261214.json",
     "pharmacy_mcp/data/tw_profile_repeats_20261214b.json",
     "pharmacy_mcp/data/tw_profile_formulations_20261214v.json",

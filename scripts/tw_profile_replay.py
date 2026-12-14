@@ -129,7 +129,16 @@ async def replay():
     }
     additional = [(p, "mapped", None, None) for p in formulas]
     additional.extend(
-        (p, "incomplete" if x.stop else "mapped", None, "warfarin")
+        (
+            p,
+            "ambiguous"
+            if x.stop == "partial_page"
+            else "incomplete"
+            if x.stop
+            else "mapped",
+            None,
+            "warfarin",
+        )
         for p, x in book.mixtures.items()
     )
     additional.extend((p, "mapped", None, "warfarin") for p in book.botanicals)
@@ -157,6 +166,7 @@ async def replay():
         and p not in repeats
         and p not in shared
         and p not in packages
+        and p not in book.mixtures
     }
     additional.extend(
         (
@@ -359,6 +369,33 @@ async def replay():
                     "ethenzamide",
                 }
             )
+            if "flavors" in expected_check:
+                if (
+                    product.get("prior_printing_stop", {}).get("reason")
+                    != expected_check["prior_stop"]
+                ):
+                    raise ValueError("Lost prior printing evidence")
+                if expected_check["flavors"]:
+                    terms = {"acetaminophen", "caffeine", "chlorpheniramine"}
+                    rows = product["variant_rows"]
+                    material = product["materials"]["cassia liquid extract"]
+                    if (
+                        len(rows) != 6
+                        or any(len(group) != 4 for group in rows.values())
+                        or len({r for group in rows.values() for r in group}) != 24
+                        or material["mass_mg"] is not None
+                        or material["ddi_status"] != "not_assessed"
+                    ):
+                        raise ValueError("Pooled flavors or inferred extract mass")
+                elif not mixture.stop:
+                    terms = {
+                        "acetaminophen",
+                        "caffeine",
+                        "chlorpheniramine",
+                        "ethenzamide",
+                        "dextromethorphan",
+                        "dl-methylephedrine",
+                    }
             if "printings" in expected_check:
                 if mixture.stop:
                     if (
@@ -948,6 +985,7 @@ async def replay():
             **(
                 {
                     "mixture_check": product["mixture_check"],
+                    **{k: product[k] for k in ("prior_printing_stop",) if k in product},
                     "materials": product.get("materials", {}),
                     "formulation_stop": product.get("formulation_stop"),
                 }

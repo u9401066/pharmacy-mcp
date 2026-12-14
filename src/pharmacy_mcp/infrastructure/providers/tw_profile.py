@@ -116,6 +116,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214x",
         "20261214y",
         "20261214z",
+        "20261214aa",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -257,6 +258,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214aa"
+                and hashlib.sha256(raw).hexdigest()
+                != "12dcaf3d980faeb753c220eab5259202dce14775ee5307aadb211b798a4961ef"
+            ):
+                raise ValueError("Changed multi-insert evidence")
             if (
                 key == "20261214z"
                 and hashlib.sha256(raw).hexdigest()
@@ -534,6 +541,7 @@ class TaiwanProfileProvider:
                         if "label_mcg" in mixture
                         or "panels" in mixture
                         or "printings" in mixture
+                        or "flavors" in mixture
                         else " 仿單及包裝轉錄未獨立覆核，藥材交互作用未評估。"
                     )
                     + mixture["finding"]

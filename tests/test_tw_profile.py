@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/57"
+    assert data["schema"] == "tw-profile/58"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -3651,3 +3651,154 @@ def test_edition_checks_keep_salt_mass_and_unresolved_product_differences():
             and not rejected["interaction_queries"]
             and not rejected.get("materials")
         )
+
+
+def test_shared_flavor_evidence_does_not_authorize_pooled_or_mislabeled_rows():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_mixture import (
+        CHEN_TA,
+        SAUHONRO,
+        SOURIREE,
+        SUFENG,
+    )
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    before, _ = load_profiles("20261214z")
+    book, _ = load_profiles()
+    mix = book.mixtures[SUFENG]
+    data = {
+        "permit": "衛部藥製字第060432號",
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "facts": [],
+        "edges": [
+            {
+                "source": 36,
+                "row": 52126,
+                "attributes": {
+                    "中文品名": '"長安"速風中樂液',
+                    "劑型": "內服液劑",
+                    "有效日期": "2030/11/16",
+                    "申請商名稱": "長安化學工業股份有限公司",
+                    "申請商統一編號": "59212326",
+                    "異動日期": "2025/08/05",
+                    "發證日期": "2020/02/07",
+                    "舊證字號": "01041483",
+                    "英文品名": 'Sufeng Solution "C.A."',
+                    "製程": "",
+                    "製造商名稱": "長安化學工業股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 22494,
+                "attributes": {
+                    "中文品名": '"長安"速風中樂液',
+                    "劑型": "內服液劑",
+                    "申請商名稱": "長安化學工業股份有限公司",
+                    "申請商統一編號": "59212326",
+                    "異動日期": "2025/08/05",
+                    "發證日期": "2020/02/07",
+                    "英文品名": 'Sufeng Solution "C.A."',
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "長安化學工業股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+        ],
+    }
+    data["edges"].append(
+        {
+            "source": 39,
+            "row": 29142,
+            "attributes": {
+                "insert_urls": [d.url for d in mix.documents[:6]],
+                "box_urls": [d.url for d in mix.documents[6:]],
+            },
+        }
+    )
+    recipe = [
+        {
+            "含量": "15.000000",
+            "含量單位": "MG",
+            "含量描述": "",
+            "成分代碼": "2808000100",
+            "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+            "處方標示": "Each ml contains: (桂皮口味)",
+        },
+        {
+            "含量": "0.100000",
+            "含量單位": "MG",
+            "含量描述": "",
+            "成分代碼": "0400000810",
+            "成分名稱": "CHLORPHENIRAMINE MALEATE",
+            "處方標示": "Each ml contains: (桂皮口味)",
+        },
+        {
+            "含量": "1.670000",
+            "含量單位": "MG",
+            "含量描述": "",
+            "成分代碼": "2820000450",
+            "成分名稱": "CAFFEINE ANHYDROUS",
+            "處方標示": "Each ml contains: (桂皮口味)",
+        },
+        {
+            "含量": "0.010000",
+            "含量單位": "ML",
+            "含量描述": "",
+            "成分代碼": "5610000171",
+            "成分名稱": "CASSIA LIQUID EXTRACT",
+            "處方標示": "Each ml contains: (桂皮口味)",
+        },
+    ]
+    for i, flavor in enumerate(("桂皮", "梅子", "草莓", "香蕉", "菠蘿", "葡萄")):
+        for j, row in enumerate(recipe):
+            data["edges"].append(
+                {
+                    "source": 43,
+                    "row": 64501 + i * 4 + j,
+                    "attributes": {
+                        **row,
+                        "處方標示": f"Each ml contains: ({flavor}口味)",
+                    },
+                }
+            )
+    assert before.resolve(data)["mapping"] == "incomplete"
+    out = book.resolve(data)
+    assert out["mapping"] == "mapped"
+    assert [len(group) for group in out["variant_rows"].values()] == [4] * 6
+    assert len(out["interaction_queries"]) == 3
+    extract = out["materials"]["cassia liquid extract"]
+    assert extract["mass_mg"] is None and extract["declared_ml"] == "0.01"
+    assert extract["ddi_status"] == "not_assessed"
+    for field, value in [
+        ("含量單位", "MG"),
+        ("處方標示", recipe[0]["處方標示"]),
+        ("含量", "0.100000"),
+    ]:
+        changed = deepcopy(data)
+        changed["edges"][-1]["attributes"][field] = value
+        assert book.resolve(changed)["formulation_stop"] == "mixture_version"
+        assert not book.resolve(changed)["interaction_queries"]
+    data["edges"][2]["attributes"]["box_urls"].pop()
+    assert book.resolve(data)["formulation_stop"] == "mixture_version"
+    for permit, field, value in [
+        (SUFENG, "flavors", mix.flavors[::-1]),
+        (CHEN_TA, "printed_permit", CHEN_TA),
+        (CHEN_TA, "prior_stop", None),
+        (SAUHONRO, "stop", None),
+        (SOURIREE, "glucuronic_acid", ["excipient"] * 3),
+    ]:
+        assert not book.mixtures[permit].model_copy(update={field: value}).bound(permit)

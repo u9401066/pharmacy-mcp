@@ -50,6 +50,8 @@ class MixtureSource(Strict):
         components: list[dict[str, Any]],
         codes: set[str],
         versions: set[tuple[str, str]],
+        *,
+        groups: int = 1,
     ) -> bool:
         edges = record["edges"]
         rows = [c["raw"] for c in components]
@@ -63,7 +65,7 @@ class MixtureSource(Strict):
         return not (
             record["edges_truncated"]
             or record["facts_truncated"]
-            or len(rows) != len(codes)
+            or len(rows) != len(codes) * groups
             or {r["成分代碼"] for r in rows} != codes
             or len({c["row"] for c in components}) != len(rows)
             or rows_digest(rows) != self.rows_sha256
@@ -887,4 +889,140 @@ class EditionCheck(MixtureSource):
                 "product_unii": None,
                 "ddi_status": "not_assessed",
             },
+        }
+
+
+CHEN_TA = "衛署藥製字第006130號"
+SUFENG = "衛部藥製字第060432號"
+SAUHONRO = "衛署藥製字第022197號"
+SOURIREE = "衛署藥製字第040707號"
+PRINTING_SCOPE = {
+    CHEN_TA: ("tablet", 2, 6, 6, "no_permit", None),
+    SUFENG: ("ml", 6, 18, 3, None, None),
+    SAUHONRO: ("gram", 2, 3, 7, "partial_page", "partial_page"),
+    SOURIREE: ("capsule", 3, 0, 6, None, "role_conflict"),
+}
+FLAVORS = {"葡萄", "菠蘿", "香蕉", "梅子", "桂皮", "草莓"}
+
+
+class PrintingSet(MixtureSource):
+    """One declared formula shared only within the checked printing set."""
+
+    basis: Literal["tablet", "ml", "gram", "capsule"]
+    printed_permit: str
+    mg_by_code: dict[Code, Amount]
+    ml_by_code: dict[Code, Amount]
+    flavors: list[str]
+    glucuronic_acid: list[Literal["excipient", "unspecified_100mg"]]
+    prior_stop: Literal["no_permit", "partial_page"] | None
+    stop: Literal["partial_page", "role_conflict"] | None
+    finding: str
+    next_step: str
+
+    def bound(self, permit: str) -> bool:
+        basis, inserts, boxes, masses, prior, stop = PRINTING_SCOPE[permit]
+        docs = self.documents
+        if (
+            (self.basis, self.prior_stop, self.stop) != (basis, prior, stop)
+            or self.printed_permit
+            != ("衛署藥製字第06130號" if permit == CHEN_TA else permit)
+            or len(self.mg_by_code) != masses
+            or self.ml_by_code != ({"5610000171": "0.01"} if permit == SUFENG else {})
+            or self.glucuronic_acid
+            != (
+                ["excipient", "unspecified_100mg", "excipient"]
+                if permit == SOURIREE
+                else []
+            )
+            or len(docs) != inserts + boxes
+            or len({d.url for d in docs}) != len(docs)
+            or any(
+                (i < inserts) != (d.role == "insert") or d.observed_at >= d.rechecked_at
+                for i, d in enumerate(docs)
+            )
+        ):
+            return False
+        hashes = [d.document_sha256 for d in docs]
+        if permit == SUFENG:
+            return (
+                set(self.flavors[:inserts]) == FLAVORS
+                and len(self.flavors) == len(docs)
+                and all(self.flavors[inserts:].count(flavor) == 3 for flavor in FLAVORS)
+                and all(
+                    d.locator.startswith(f + "口味")
+                    for d, f in zip(docs, self.flavors, strict=True)
+                )
+                and len(set(hashes)) == 23
+                and hashes[10] == hashes[19]
+                and self.flavors[10] == self.flavors[19] == "菠蘿"
+            )
+        if self.flavors:
+            return False
+        if permit == CHEN_TA:
+            return (
+                len(set(hashes)) == 4
+                and hashes[0] == hashes[1]
+                and hashes[5:] == [hashes[3], hashes[4], hashes[2]]
+            )
+        return len(set(hashes)) == len(docs)
+
+    def matches(self, record: dict[str, Any], components: list[dict[str, Any]]) -> bool:
+        marks = (
+            {f"Each ml contains: ({f}口味)" for f in FLAVORS}
+            if self.flavors
+            else {
+                {
+                    "tablet": "EACH TABLET CONTAINS:",
+                    "gram": "EACH GM CONTAINS:",
+                    "capsule": "EACH CAPSULE (800MG) CONTAINS:",
+                }[self.basis]
+            }
+        )
+        codes = self.mg_by_code.keys() | self.ml_by_code.keys()
+        if not self.matches_source(
+            record,
+            components,
+            codes,
+            {(d.url, d.document_sha256) for d in self.documents},
+            groups=len(marks),
+        ):
+            return False
+        remaining = {(mark, code) for mark in marks for code in codes}
+        for c in components:
+            r = c["raw"]
+            code = r["成分代碼"]
+            key = (r["處方標示"], code)
+            if key not in remaining:
+                return False
+            remaining.remove(key)
+            if code in self.ml_by_code:
+                if (
+                    r["成分名稱"] != "CASSIA LIQUID EXTRACT"
+                    or r["含量單位"] != "ML"
+                    or Decimal(r["含量"]) != Decimal(self.ml_by_code[code])
+                ):
+                    return False
+            elif (
+                r["含量單位"] != "MG"
+                or Decimal(r["含量"]) != Decimal(self.mg_by_code[code])
+                or (not self.stop and not c["ingredient"])
+            ):
+                return False
+        return not remaining
+
+    def materials(self) -> dict[str, Any]:
+        if not self.ml_by_code:
+            return {}
+        return {
+            "cassia liquid extract": {
+                "code": "5610000171",
+                "label_name": "Cassia Liquid Extract",
+                "scope": "registered_extract_volume_only",
+                "basis": "per_ml",
+                "declared_ml": self.ml_by_code["5610000171"],
+                "mass_mg": None,
+                "species": None,
+                "target": None,
+                "ddi_status": "not_assessed",
+            }
         }

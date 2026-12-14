@@ -10,18 +10,18 @@
 
 [登錄查核](audits/ddi-20261214-registry.json)保存七條完整查詢、指紋與命中組別。NCT07838987、NCT06899061 的 rabeprazole 與 digoxin 分屬不同組，NCT02297126 評估基因檢測方案。三筆均無登錄結果。另查 P08124 零筆。PubMed Search MCP 對 PMID 12901036 回報完成，但正文僅為公開 API 存取提示，未採用。零命中不能否定試驗存在。原待辦保留，優先讀取 `open_questions[].scope_update` 的後續行動。
 
-[11 次重播](audits/ddi-20261214-scope-v57.json)涵蓋五組雙向與台灣藥證。範圍資料從 0 增至 5 組，原圖譜仍有 110/117 組連到 PMID，八項終點與六組差異未解。歷史批次不套用此層。
+[11 次重播](audits/ddi-20261214-scope-v58.json)涵蓋五組雙向與台灣藥證。範圍資料從 0 增至 5 組，原圖譜仍有 110/117 組連到 PMID，八項終點與六組差異未解。歷史批次不套用此層。
 
 ```bash
 uv run --locked python scripts/ddi_scope_replay.py .cache/tw/r11.db .cache/scope.json
-cmp .cache/scope.json docs/architecture/audits/ddi-20261214-scope-v57.json
+cmp .cache/scope.json docs/architecture/audits/ddi-20261214-scope-v58.json
 ```
 
 加上 `--captures DIR` 時依 `ddi_scope.json` 的 sources.file 存放四份 PDF 與一份 HTML。用 pdftotext 及原表核對，原件變更須重新審閱。
 
 ## Caffeine
 
-以 `{"query":"衛署藥輸字第025057號","sources":["tw-profile"],"context":{"interactor":"ciprofloxacin"}}` 重播[熱龍案例](audits/ddi-20261214-caffeine-v57.json)。原先只找到 FDA 的 CYP1A2 抑制劑與受質角色，現在可追溯咖啡因人體研究。既有路徑保留，無法僅由路徑認定個人因果。其餘四項化學成分結果皆為 unknown，七項藥材及浸膏未評估。改用衛署藥輸字第025415號風龍時整證停止。
+以 `{"query":"衛署藥輸字第025057號","sources":["tw-profile"],"context":{"interactor":"ciprofloxacin"}}` 重播[熱龍案例](audits/ddi-20261214-caffeine-v58.json)。原先只找到 FDA 的 CYP1A2 抑制劑與受質角色，現在可追溯咖啡因人體研究。既有路徑保留，無法僅由路徑認定個人因果。其餘四項化學成分結果皆為 unknown，七項藥材及浸膏未評估。改用衛署藥輸字第025415號風龍時整證停止。
 
 | 研究 | 觀察 | 解讀限制 |
 |---|---|---|
@@ -34,11 +34,11 @@ cmp .cache/scope.json docs/architecture/audits/ddi-20261214-scope-v57.json
 
 `{"query":"ciprofloxacin","sources":["ddi-evidence"],"context":{"system":"compare","partner":"ofloxacin","axis":"study"}}` 僅列同研究、同探針、同終點、同對照且雙向指定的組別。換成 ofloxacin 對 temafloxacin 無共同試驗可比。先看 `kinetic_arm.observation`，no_apparent_change 表示摘要未見明顯變化，reported 只表示有研究。不得外推全類藥物、判斷安全或推薦替換。
 
-[差異](audits/ddi-20261214-xanthine.json)維持 106/113，新增四組後 110/117，研究 102 → 106 篇。[14 個待辦](audits/ddi-20261214-xanthine-queue.json)逐項未變，七組未連結見差異檔。[完整度](audits/tw-20261214-completeness-r11-v57.json)仍未通過。批次按完整檔名字典序套用。pack 拒絕排入已發布批次之前的檔名及缺少對應組別的比較。
+[差異](audits/ddi-20261214-xanthine.json)維持 106/113，新增四組後 110/117，研究 102 → 106 篇。[14 個待辦](audits/ddi-20261214-xanthine-queue.json)逐項未變，七組未連結見差異檔。[完整度](audits/tw-20261214-completeness-r11-v58.json)仍未通過。批次按完整檔名字典序套用。pack 拒絕排入已發布批次之前的檔名及缺少對應組別的比較。
 
 ```bash
 uv run --locked python scripts/ddi_caffeine_replay.py .cache/tw/r11.db .cache/caffeine.json
-cmp .cache/caffeine.json docs/architecture/audits/ddi-20261214-caffeine-v57.json
+cmp .cache/caffeine.json docs/architecture/audits/ddi-20261214-caffeine-v58.json
 uv run --locked python scripts/ddi_update.py audit .cache/caf-old.json --through 20261214-warfarin-trials
 uv run --locked python scripts/ddi_update.py audit .cache/caf-new.json --through 20261214-xanthine-trials
 uv run --locked python scripts/ddi_update.py diff .cache/caf-old.json .cache/caf-new.json .cache/caf-diff.json
@@ -75,7 +75,7 @@ ddi_batch_names 按檔名字典序回傳含 ddi_batches/ 的相對路徑，沿�
 
 ```bash
 uv run --locked python scripts/ddi_case_replay.py .cache/tw/r11.db .cache/case-replay.json
-cmp .cache/case-replay.json docs/architecture/audits/ddi-20261214-case-replay-v57.json
+cmp .cache/case-replay.json docs/architecture/audits/ddi-20261214-case-replay-v58.json
 ```
 
 若有同一版原件，可在第一行末加 `--captures 目錄`。從 ddi_case_reports.json 的 html、pdf、metadata 取得原件，依序命名 aust.html、aust.pdf、crossref.json。使用 pdftotext 核對頁面。檔案指紋變更時停止並重新核實，勿覆寫舊收據。
@@ -100,7 +100,7 @@ cmp .cache/case-replay.json docs/architecture/audits/ddi-20261214-case-replay-v5
 
 ```bash
 uv run --locked python scripts/ddi_inr_replay.py .cache/tw/r11.db .cache/inr-product.json
-cmp .cache/inr-product.json docs/architecture/audits/ddi-20261214-inr-product-v57.json
+cmp .cache/inr-product.json docs/architecture/audits/ddi-20261214-inr-product-v58.json
 uv run --locked python scripts/ddi_update.py audit .cache/inr-before.json --through 20261214-revisit
 uv run --locked python scripts/ddi_update.py audit .cache/inr-after.json --through 20261214-warfarin-trials
 uv run --locked python scripts/ddi_update.py diff .cache/inr-before.json .cache/inr-after.json .cache/inr-diff.json

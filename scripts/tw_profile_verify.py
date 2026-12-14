@@ -835,15 +835,64 @@ def verify_editions(folder, permit, check):
     print(permit, len(check.documents), "printings")
 
 
+def verify_printing_set(folder, permit, check):
+    for i, doc in enumerate(check.documents):
+        name = f"{permit[-7:-1]}-{i}"
+        for tag in ("first", "again"):
+            body = (folder / f"multi-{tag}-{name}.pdf").read_bytes()
+            if (
+                not body.startswith(b"%PDF-")
+                or sha256(body).hexdigest() != doc.document_sha256
+            ):
+                raise ValueError("Changed printing " + name)
+        if not (check.flavors or check.glucuronic_acid):
+            continue  # scans are bound by hash and page locator
+        text = run(
+            ["pdftotext", "-raw", "-", "-"], input=body, capture_output=True, check=True
+        ).stdout.decode()
+        text = re.sub(r"[\s…]+|\.{2,}", "", text).lower()
+        if check.flavors:
+            # Some inserts repeat each text fragment four times.
+            patterns = [
+                check.flavors[i] + "口味",
+                "每ml",
+                r"acetaminophen(?:15)+mg",
+                r"chlorpheniraminemale(?:ate)+(?:0\.1)+mg",
+                r"caffeineanhydrous(?:1\.67)+mg",
+                r"cassialiquidextract(?:0\.01)+ml",
+            ]
+        else:
+            patterns = [
+                "每膠囊",
+                "ginsengpowder350mg",
+                "methyltestosterone10mg",
+                "vitaminb120mg",
+                "vitaminb25mg",
+                "vitaminb63mg",
+                "caffeine30mg",
+            ]
+            if check.glucuronic_acid[i] == "excipient":
+                patterns.extend(["賦形劑】glucuronicacid、", "實驗室檢驗確認"])
+            else:
+                patterns.extend(["glucuronicacid100mg", "男性更年期障礙"])
+        if permit not in text or not all(re.search(p, text) for p in patterns):
+            raise ValueError("Changed ingredient role or strength " + name)
+    print(permit, len(check.documents), "multi-insert")
+
+
 def verify_mixtures(folder, book):
     from pharmacy_mcp.domain.models.tw_mixture import (
         BorneolCheck,
         EditionCheck,
         NestedExtract,
         PanelReview,
+        PrintingSet,
     )
 
     for permit, mixture in book.mixtures.items():
+        if isinstance(mixture, PrintingSet):
+            verify_printing_set(folder, permit, mixture)
+            continue
         if isinstance(mixture, EditionCheck):
             verify_editions(folder, permit, mixture)
             continue

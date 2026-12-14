@@ -1,5 +1,7 @@
 # Minimal requests
 
+Keep each variant_rows group separate. Match flavors to documents by index. Identical hashes do not count as independent confirmation. Preserve prior_printing_stop when explaining a corrected reading. Never infer extract mass from a volume.
+
 Pair printings with documents by index. Keep potency separate from mass. Conflicting inserts or missing label ingredients stop formulation inference even when the ingredient counts match. Report which materials have no interaction assessment.
 
 Check panel status and both quantity bases before comparing formulations. Stop on extra ingredients, unresolved spelling or missing unit evidence. Keep form_comparison findings scoped to the study. Never convert a study dose into a product dose or infer interchangeability.

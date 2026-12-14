@@ -51,6 +51,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     LiquidFormula,
     MultiBatch,
     MultiFormula,
+    MultiStop,
     ObservedBatch,
     PackFormula,
     PageBatch,
@@ -76,6 +77,7 @@ from pharmacy_mcp.domain.models.tw_mixture import (
     LONGCOSO,
     NETSURYU,
     PANEL_SCOPE,
+    PRINTING_SCOPE,
     SUPERMON,
     YCOLE,
     YULUAN,
@@ -85,6 +87,7 @@ from pharmacy_mcp.domain.models.tw_mixture import (
     Mixture,
     NestedExtract,
     PanelReview,
+    PrintingSet,
 )
 from pharmacy_mcp.domain.models.tw_package_review import PackageBatch, UnitBatch
 from pharmacy_mcp.domain.models.tw_preparation import CAPSULE, DRINK, Preparation
@@ -576,7 +579,8 @@ class MechanismBatch(Strict):
         | BorneolCheck
         | CapsulePanel
         | PanelReview
-        | EditionCheck,
+        | EditionCheck
+        | PrintingSet,
     ] = Field(default_factory=dict)
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
@@ -613,6 +617,7 @@ class MechanismBatch(Strict):
         "tw-profile/55",
         "tw-profile/56",
         "tw-profile/57",
+        "tw-profile/58",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -685,6 +690,7 @@ class Profiles(Strict):
         "tw-profile/55",
         "tw-profile/56",
         "tw-profile/57",
+        "tw-profile/58",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -700,7 +706,8 @@ class Profiles(Strict):
         | BorneolCheck
         | CapsulePanel
         | PanelReview
-        | EditionCheck,
+        | EditionCheck
+        | PrintingSet,
     ] = Field(default_factory=dict)
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
@@ -820,6 +827,7 @@ class Profiles(Strict):
                 ("tw-profile/54", "tw-profile/55"),
                 ("tw-profile/55", "tw-profile/56"),
                 ("tw-profile/56", "tw-profile/57"),
+                ("tw-profile/57", "tw-profile/58"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -887,6 +895,7 @@ class Profiles(Strict):
             "tw-profile/55": {SUPERMON},
             "tw-profile/56": set(PANEL_SCOPE),
             "tw-profile/57": set(EDITION_SCOPE),
+            "tw-profile/58": set(PRINTING_SCOPE),
         }
         if batch.version == "tw-profile/54":
             if (
@@ -956,6 +965,10 @@ class Profiles(Strict):
                     (
                         isinstance(mixture, EditionCheck)
                         != (batch.version == "tw-profile/57")
+                    )
+                    or (
+                        isinstance(mixture, PrintingSet)
+                        != (batch.version == "tw-profile/58")
                     )
                     or not mixture.bound(p)
                     or self.formula_batch(p)
@@ -1735,13 +1748,51 @@ class Profiles(Strict):
                     result["mapping"] = "ambiguous"
                 result["formulation_stop"] = conflict or "mixture_version"
                 return result
+            if isinstance(mix, PrintingSet):
+                if mix.prior_stop:
+                    previous = next(
+                        (
+                            b.stops[record["permit"]]
+                            for b in self.combinations
+                            if isinstance(b, BatchWithStops)
+                            and record["permit"] in b.stops
+                            and record["formula_exports"] in b.exports
+                        ),
+                        None,
+                    )
+                    if (
+                        not isinstance(previous, MultiStop)
+                        or previous.reason != mix.prior_stop
+                        or previous.conflict(record)
+                        or [(d.url, d.document_sha256) for d in previous.documents]
+                        != [
+                            (d.url, d.document_sha256)
+                            for d in mix.documents
+                            if d.role == "insert"
+                        ]
+                    ):
+                        result["mapping"] = "ambiguous"
+                        result["formulation_stop"] = "prior_printing_mismatch"
+                        return result
+                    result["prior_printing_stop"] = previous.model_dump(mode="json")
+                if mix.flavors:
+                    result["variant_rows"] = {
+                        mark: [
+                            c["row"] for c in components if c["raw"]["處方標示"] == mark
+                        ]
+                        for mark in sorted({c["raw"]["處方標示"] for c in components})
+                    }
             result["mixture_check"] = mix.model_dump(mode="json")
             if isinstance(mix, NestedExtract):
                 result["mixture_check"]["conversion_stop"] = (
                     mix.stop or "nonadditive_columns"
                 )
             if mix.stop:
-                result["mapping"] = "incomplete"
+                result["mapping"] = (
+                    "ambiguous"
+                    if isinstance(mix, PrintingSet) and mix.prior_stop
+                    else "incomplete"
+                )
                 result["formulation_stop"] = mix.stop
                 return result
             result["materials"] = mix.materials()
