@@ -11,6 +11,9 @@ from pharmacy_mcp.domain.models.tw_graph import normalize
 
 # Entire TFDA 37 field only. Versioned local terms, never clinical codes.
 INDICATIONS = {
+    "緩解由脊髓或肌肉痙攣引起之疼痛": "spinal_or_muscle_spasm_pain_relief",
+    "緩解由脊髓或肌肉痙攣引起的疼痛": "spinal_or_muscle_spasm_pain_relief",
+    "緩解由脊髓或肌肉痙攣引起的疼痛、神經緊張、精神性焦慮": "spinal_or_muscle_spasm_pain_relief_nervous_tension_and_anxiety",
     "緩解發炎及因發炎反應引起之疼痛": "inflammation_and_inflammatory_pain_relief",
     "鎮咳、袪痰": "cough_suppression_and_expectoration",
     "鎮咳、祛痰": "cough_suppression_and_expectoration",

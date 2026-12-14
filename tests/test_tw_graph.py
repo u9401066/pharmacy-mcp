@@ -453,3 +453,16 @@ async def test_explicit_retain_requires_matching_previous_and_warns(graph, tmp_p
         file.write("\n")
     with pytest.raises(ValueError, match="Selection hash"):
         build_graph(out, tmp_path / "mismatch.db")
+
+
+def test_spasm_full_indication_does_not_substitute_anatomy_or_drop_conditions():
+    from pharmacy_mcp.domain.models.tw_facts import indication_code
+
+    text = "緩解由脊髓或肌肉痙攣引起的疼痛"
+    assert indication_code(text) == "spinal_or_muscle_spasm_pain_relief"
+    assert (
+        indication_code(text + "、神經緊張、精神性焦慮")
+        == "spinal_or_muscle_spasm_pain_relief_nervous_tension_and_anxiety"
+    )
+    assert indication_code("緩解脊椎或肌肉痙攣引起的疼痛。") is None
+    assert indication_code(text + "、神經緊張") is None

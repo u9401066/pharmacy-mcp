@@ -344,7 +344,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/7"
+    assert data["schema"] == "tw-profile/8"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -585,3 +585,35 @@ async def test_pubchem_synonyms_require_exact_code_and_abstain_on_duplicates(
     for permit, reason in [("L", "unknown"), ("M", "ambiguous")]:
         data = await read(h, permit, interactor="warfarin")
         assert data["products"][0]["mapping"] == reason and not data["ddi"]
+
+
+@pytest.mark.asyncio
+async def test_parallel_tw_observations_cannot_identify_a_single_target(
+    tmp_path, monkeypatch
+):
+    from pharmacy_mcp.domain.models.tw_profile import MechanismSource
+
+    h = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {
+            "K": [("2816801000", "MEPHENOXALONE")],
+            "L": [("2816801000", "MEPHENOXALONE 200 MG")],
+        },
+    )
+    output = await h.query("K", sources=["tw-profile"])
+    data = output.data["provider_results"]["tw-profile"]
+    mechanism = data["products"][0]["mechanisms"]["mephenoxalone"]
+    assert mechanism["target"] is None
+    first = data["labels"]["mephenoxalone"]
+    second = mechanism["additional_source"]
+    assert first["id"] != second["id"]
+    assert {first["url"], second["url"]} <= {str(s.uri) for s in output.sources}
+    for change in [
+        {"id": second["id"]},
+        {"section": "2"},
+        {"effective_on": "2026-01-01"},
+    ]:
+        with pytest.raises(ValueError, match="TFDA"):
+            MechanismSource.model_validate({**first, **change})
+    assert (await read(h, "L"))["products"][0]["mapping"] == "unknown"

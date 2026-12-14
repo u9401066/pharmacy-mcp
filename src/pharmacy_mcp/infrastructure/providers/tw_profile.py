@@ -39,6 +39,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214c",
         "20261214d",
         "20261214e",
+        "20261214f",
     ):
         raw = data.joinpath(f"tw_profile_mechanisms_{date}.json").read_bytes()
         book = book.extend(MechanismBatch.model_validate_json(raw), digest.hexdigest())
@@ -115,6 +116,11 @@ class TaiwanProfileProvider:
                 if evidence := component.get("form_evidence"):
                     cite(evidence["title"], evidence["url"], evidence["version"])
             for mechanism in p["mechanisms"].values():
+                if other := mechanism.get("additional_source"):
+                    cite(other["title"], other["url"], other["version"])
+                    warnings.append(
+                        "機轉來源為不同單方的台灣仿單，保留各自描述。不得推定待查藥證也載有該機轉。"
+                    )
                 if study := mechanism.get("contrast"):
                     warnings.append(
                         "仿單機制與特定研究的觀察不同。請保留試驗條件，停止單一標的推論。"

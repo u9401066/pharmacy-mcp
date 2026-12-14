@@ -10,6 +10,8 @@ Updated: 2026-12-14
 
 ## 兩條長期主線
 
+[第八版與 r6](docs/architecture/audits/tw-20261214-completeness-v8.json)固定群組 920/1,402，340 張不完整、142 張含混。保留 621 張缺單一標的。仿單候選 56/22,281，先追溯欄位衝突與未解版本。
+
 [院網實測](docs/source-discovery.md)納入日期與院區的反例。下一步用有授權版本的院內碼表核實多商品沿革，維持候選與臨床查詢隔離。
 
 [第七版](docs/architecture/audits/tw-profile-gaps-r4-v7.json)固定群組 914/1,402。下一批從 185 個未解代碼分流，另查 142 張含混產品的各劑型與重複列。

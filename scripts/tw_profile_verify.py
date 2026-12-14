@@ -1,4 +1,4 @@
-"""Verify local openFDA/EMA/JAPIC/PubChem material without retaining or emitting label text."""
+"""Verify local openFDA/EMA/JAPIC/PubChem/TFDA material without retaining or emitting label text."""
 
 import argparse
 import json
@@ -20,6 +20,21 @@ def verify(source, payload):
         ):
             raise ValueError("Changed or ambiguous PubChem synonym")
         return "synonym"
+    if source.jurisdiction == "TW":
+        from pharmacy_mcp.infrastructure.storage.tw_label_html import _Anchors
+
+        page = _Anchors()
+        html = payload.decode("utf-8-sig")
+        page.feed(html)
+        page.close()
+        if (
+            page.permits != [source.id]
+            or sha256(payload).hexdigest() != source.sha256
+            or ">10.1</td>" not in html
+            or ">作用機轉</td>" not in html
+        ):
+            raise ValueError("Changed TFDA mechanism document")
+        return "document"
     if source.jurisdiction in {"EU", "JP"}:
         if sha256(payload).hexdigest() != source.sha256:
             raise ValueError(f"{source.jurisdiction} document changed")
@@ -52,6 +67,18 @@ def main():
             print(
                 name, verify(source, (args.folder / f"{source.id}.json").read_bytes())
             )
+            continue
+        if source.jurisdiction == "TW":
+            for doc in (source, book.additional_sources.get(name)):
+                if doc:
+                    raw = (args.folder / f"{doc.id}.html").read_bytes()
+                    if (
+                        f'data-label="成分名稱">{name.upper()}</td>'
+                        not in raw.decode("utf-8-sig")
+                        or raw.count('data-label="成分名稱"'.encode()) != 1
+                    ):
+                        raise ValueError("Check TFDA single ingredient")
+                    print(doc.id, verify(doc, raw))
             continue
         ext = "json" if source.jurisdiction == "US" else "pdf"
         print(name, verify(source, (args.folder / f"{name}.{ext}").read_bytes()))

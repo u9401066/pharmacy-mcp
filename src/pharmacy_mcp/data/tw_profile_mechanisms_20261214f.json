@@ -1,0 +1,45 @@
+{
+  "version": "tw-profile/8",
+  "base_sha256": "29e26ee4abd2b95f9ace0b48650fef76ef23ae6ff16865d5272f0fd0df4d284f",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {
+    "mephenoxalone": {
+      "ingredient": {
+        "names": {
+          "2816801000": "MEPHENOXALONE"
+        },
+        "target": null,
+        "action": "兩份單方標示均描述骨骼肌鬆弛。舒得善提及抑制反射弧的神經傳導，愛絡舒描述次皮質作用，未確認單一分子標的。",
+        "active_entity": "mephenoxalone",
+        "prodrug": null,
+        "label": "mephenoxalone"
+      },
+      "source": {
+        "id": "衛署藥製字第044086號",
+        "title": "舒得善錠 200 mg",
+        "version": "sha256:1195efe0bfa3344fd9858976531fa9e5afea6c63f3cd0ba26b792a1f7fd8a0d5",
+        "jurisdiction": "TW",
+        "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044086號",
+        "section": "10.1",
+        "effective_on": null,
+        "observed_at": "2026-12-14T02:06:36.498620+00:00",
+        "sha256": "1195efe0bfa3344fd9858976531fa9e5afea6c63f3cd0ba26b792a1f7fd8a0d5",
+        "fields_sha256": {},
+        "limitation": "單方藥理描述。不能推定其他藥證的第 10.1 節也有資料，或認定單一受體。"
+      },
+      "additional_source": {
+        "id": "衛署藥製字第043038號",
+        "title": "愛絡舒錠 200 mg",
+        "version": "sha256:929bd707e02ff93f5ed25d5effaf661697efe2054967d2360a6363e13449e002",
+        "jurisdiction": "TW",
+        "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043038號",
+        "section": "10.1",
+        "effective_on": null,
+        "observed_at": "2026-12-14T02:06:31.950506+00:00",
+        "sha256": "929bd707e02ff93f5ed25d5effaf661697efe2054967d2360a6363e13449e002",
+        "fields_sha256": {},
+        "limitation": "不同單方的機轉描述層次不同，缺乏可確認共同分子標的的資料。"
+      }
+    }
+  }
+}

@@ -4,6 +4,8 @@
 
 ## 真實案例
 
+第七版搜尋清單由提交 d3f8f5d 重播。第八版再沿同一成分找到 [TFDA 舒得善](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044086號)和[愛絡舒](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043038號)兩份單方機轉描述。分別保存反射弧傳導和次皮質作用的描述，不移植為 Melux 或 Doflex 的仿單內容。
+
 [觀測紀錄](architecture/audits/tw-20261214-hospital.json)保存 2026-12-14 七張查詢頁及來源指紋。用完整藥證查 TFDA 37、39、43，另依健保代碼查歷史。36、37 沿用舊檔。觀測日期、頁面異動日、藥證有效期及院內供應期間應各自保存。
 
 | 起點 | 交叉核對 | 停止條件 |
@@ -16,10 +18,10 @@
 
 ## 重播與擴充
 
-從[維運指引](curation.md)取得對應的本機資料庫。每次用新檔名。第一個命令依固定 r4 與第七版缺口產生 488 張的 4,623 條查詢式，含政府、院校、醫院、藥廠、PDF、XLSX 和 Google Sheets。這是搜尋建議數。第二個命令需先在允許範圍內保存公開查詢結果的 HTML，日期填實際取得日。
+從[維運指引](curation.md)取得對應的本機資料庫。每次用新檔名。第一個命令依固定 r4 與第八版缺口產生 482 張的 4,569 條查詢式，含政府、院校、醫院、藥廠、PDF、XLSX 和 Google Sheets。這是搜尋建議數。第二個命令需先在允許範圍內保存公開查詢結果的 HTML，日期填實際取得日。
 
 ```bash
-uv run --locked python scripts/tw_leads.py plan .cache/tw/r4.db docs/architecture/audits/tw-profile-gaps-r4-v7.json .cache/search-plan.json
+uv run --locked python scripts/tw_leads.py plan .cache/tw/r4.db docs/architecture/audits/tw-profile-gaps-r4-v8.json .cache/search-plan.json
 uv run --locked python scripts/tw_leads.py hospital .cache/mephenoxalone.html mephenoxalone .cache/page.json --observed 2026-12-14
 ```
 
@@ -32,7 +34,7 @@ uv run --locked python scripts/tw_leads.py hospital .cache/mephenoxalone.html me
 本機 `.cache/locator.txt` 放一行 `https://docs.google.com/spreadsheets/d/ID/edit#gid=0`，或已發布 CSV 的 `https://docs.google.com/spreadsheets/d/e/ID/pub?gid=0&single=true&output=csv`。保留原始版本及列號對照。僅擷取純值 UTF-8 CSV，標頭嚴格限定為 `permit,form,code,name`，依序是完整藥證、劑型、十碼 TFDA 43 成分碼和原名。代碼按字串保留前導零。不得提供私密欄位或存取權杖。工具無法驗證檔案確實來自所填網址，來源歸屬與授權須另核對。
 
 ```bash
-uv run --locked python scripts/tw_leads.py sheet .cache/tw/r5.db .cache/values.csv .cache/review-sheet.json --locator-file .cache/locator.txt --observed 2026-12-14
+uv run --locked python scripts/tw_leads.py sheet .cache/tw/r6.db .cache/values.csv .cache/review-sheet.json --locator-file .cache/locator.txt --observed 2026-12-14
 ```
 
 結果只含資料庫、定位及內容指紋、日期、匯出列次與狀態。欄位、格式或公式不合就拒收。重複、截斷、缺項或衝突停止。即使碼名劑型吻合，也只產生單一成分候選。仍須核實所有成分、劑量基準、途徑、版本與來源，再依原流程另建資料批次。表格缺碼的線索由人工回查，不自動補值。

@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第七版](architecture/audits/tw-profile-gaps-r4-v7.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第八版](architecture/audits/tw-profile-gaps-r4-v8.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,10 +56,10 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v7.json .cache/v7-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v6.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v8.json .cache/v8-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v7.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
-輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/7`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
+輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/8`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
 
 `bound_unreviewed` 只表示報告與載入版本及待辦一致。要查出原始列是否抄錯，仍需用相同來源重新建表。當來源內容變動、臨床意義不明或資料權利不清時，保留候選並停止升級。
 
@@ -87,7 +87,7 @@ uv run --locked python -m pharmacy_mcp.presentation.tw_snapshot diff .cache/tw/r
 此批對 61 份本機 HTML 比對字號、唯一仿單 URL、第二章標題、完整單段詞表及 TFDA 37 同一概念。新增 33 張未覆核候選，21 份無法匹配單段詞表，另 7 份無法從藥證欄位得到同一概念。相同概念不代表兩份標示版本、所有症狀或條件完全相同。沒有標示生效日就留空。頁面有多個連結、內嵌圖片、否定、用量或多段文字時停止自動收錄。已有候選的字號另行比較文件，不能自動覆蓋。
 
 ```bash
-export PHARMACY_MCP_TW_GRAPH_PATH="$PWD/.cache/tw/r5.db"
+export PHARMACY_MCP_TW_GRAPH_PATH="$PWD/.cache/tw/r6.db"
 export PHARMACY_MCP_NHI_INDEX_PATH="$PWD/.cache/nhi/r2.db"
 uv run --locked pharmacy-query 衛部藥輸字第029249號 --source tw-graph
 uv run --locked pharmacy-query 衛署藥製字第015346號 --source tw-facts --context-json '{"origin":"label"}'
@@ -99,12 +99,12 @@ uv run --locked pharmacy-query A000015421 --source tw-nhi --context-json '{"nhi_
 
 ## 完整度如何驗收
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第六版、第七版。第二步固定第七版，用新版原始 TFDA 43 逐列重播 r5。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-v7.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第七版、第八版。第二步固定第八版，用新版原始 TFDA 43 逐列重播 r6。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-v8.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
-  .cache/tw/r4.db .cache/tw/r5.db .cache/p4/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v7.json \
+  .cache/tw/r4.db .cache/tw/r6.db .cache/p4/selected/tfda-43.csv \
+  docs/architecture/audits/tw-profile-gaps-r4-v8.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete
@@ -116,6 +116,11 @@ uv run --locked python scripts/tw_completeness.py \
 - 這是保守的全涵蓋檢查。完整覆核目前未接入，計數為零。單一標的空白包括多重作用及機制尚未知，不能為消除警示擅選一個標的。部分藥證可能不適用 ATC 或沒有公開仿單，未具備逐項依據與獨立裁決前仍保留原分母。
 
 ### 第五期相同分母重播
+
+[r6](architecture/audits/tw-20261214-r6.json)沿用 r5 的原始匯出。以 [18 份來源定位](architecture/audits/tw-20261214-labels-r6.json)的 HTML 和 r5 已保存的 56 列 candidates.jsonl 重新執行 extract 和 build，取代範例中的舊輸入與輸出路徑。保留取得時間。12 張新候選使總數成為 68 列、56 張藥證。TFDA 37 整欄概念由 3,194 增至 3,216 張。四份多段或長列舉尚無規則。017112 有重複的緩解語句，047374 的欄位涉及脊椎而仿單寫脊髓，均不合併。逐筆核對後才能修訂。
+
+[第八版](architecture/audits/tw-profile-gaps-r4-v8.json)新增 6 張完整成分對照，零退步。[44 項重播](architecture/audits/tw-profile-cases-r6-v8.json)保留兩筆比較。使用 tw_profile_verify.py 時，台灣機制仿單以完整藥證字號加 .html 命名。欄位 SHA-256、版本和文件核對不取代獨立審閱。
+
 
 第七版 914 張通過，346 張不完整，142 張含混，615 張映射仍缺單一標的。PubChem 同義詞 JSON 以 CID 命名為 3516.json，與下述來源一起由 tw_profile_verify.py 比對。另見 [r5 查詢重播](architecture/audits/tw-profile-cases-r5-v7.json)。
 

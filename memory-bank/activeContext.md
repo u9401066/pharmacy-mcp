@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+院網追查延伸至 [18 份 TFDA 仿單](docs/architecture/audits/tw-20261214-labels-r6.json)。r6 的仿單候選從 44 增至 56 張。第八版成分映射達 920/1,402，482 張停止。
+
 [多來源檢索](docs/source-discovery.md)由未解藥證產生搜尋式，離線比對長庚藥品頁及授權表格。同一院內碼有多筆商品時保留所有候選。
 
 第七版在固定 1,402 張中由 910 增至 [914 張](docs/architecture/audits/tw-profile-gaps-r4-v7.json)。Guaifenesin 兩種別名以 TFDA 43 碼名及 PubChem CID 3516 核對，未推定劑型等效。

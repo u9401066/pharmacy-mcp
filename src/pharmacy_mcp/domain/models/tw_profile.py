@@ -53,7 +53,7 @@ class MechanismSource(Strict):
     id: str = Field(min_length=1)
     title: str = Field(min_length=1)
     version: str = Field(min_length=1)
-    jurisdiction: Literal["US", "EU", "JP"]
+    jurisdiction: Literal["US", "EU", "JP", "TW"]
     url: str
     section: str = Field(min_length=1)
     effective_on: date | None
@@ -72,6 +72,16 @@ class MechanismSource(Strict):
                 )
             ):
                 raise ValueError("Missing FDA mechanism locator")
+        elif self.jurisdiction == "TW":
+            if (
+                not re.fullmatch(r"衛[部署]藥[製輸]字第[0-9]{6}號", self.id)
+                or self.url != "https://mcp.fda.gov.tw/exportpdf/" + self.id
+                or self.version != "sha256:" + self.sha256
+                or self.section != "10.1"
+                or self.effective_on is not None
+                or self.fields_sha256
+            ):
+                raise ValueError("Invalid TFDA mechanism locator")
         elif self.jurisdiction == "JP":
             # The cover gives the revision month, not a day of legal effect.
             if (
@@ -116,6 +126,7 @@ class MechanismContrast(Strict):
 class MechanismEntry(Strict):
     ingredient: Ingredient
     source: MechanismSource
+    additional_source: MechanismSource | None = None
     contrast: MechanismContrast | None = None
 
 
@@ -155,6 +166,7 @@ class MechanismBatch(Strict):
         "tw-profile/5",
         "tw-profile/6",
         "tw-profile/7",
+        "tw-profile/8",
     ]
     base_sha256: Digest
     tfda43_sha256: Digest
@@ -174,6 +186,7 @@ class Profiles(Strict):
         "tw-profile/5",
         "tw-profile/6",
         "tw-profile/7",
+        "tw-profile/8",
     ]
     observed: str
     mapping_source: Record
@@ -184,6 +197,7 @@ class Profiles(Strict):
     )
     contrasts: dict[str, MechanismContrast] = Field(default_factory=dict)
     mechanism_sources: dict[str, MechanismSource] = Field(default_factory=dict)
+    additional_sources: dict[str, MechanismSource] = Field(default_factory=dict)
 
     def extend(self, batch: MechanismBatch, base_sha256: str) -> Profiles:
         if (
@@ -195,6 +209,7 @@ class Profiles(Strict):
                 ("tw-profile/4", "tw-profile/5"),
                 ("tw-profile/5", "tw-profile/6"),
                 ("tw-profile/6", "tw-profile/7"),
+                ("tw-profile/7", "tw-profile/8"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -244,6 +259,15 @@ class Profiles(Strict):
                 or not all(item.names.values())
             ):
                 raise ValueError("Conflicting mechanism crosswalk")
+            if other := entry.additional_source:
+                if (
+                    other.jurisdiction != "TW"
+                    or entry.source.jurisdiction != "TW"
+                    or entry.source.id == other.id
+                    or item.target is not None
+                ):
+                    raise ValueError("Invalid parallel TFDA observation")
+                result.additional_sources[name] = other
             if entry.contrast:
                 if item.target is not None:
                     raise ValueError("Cannot compare unresolved target as settled")
@@ -369,6 +393,10 @@ class Profiles(Strict):
                 **item.model_dump(exclude={"names"}),
                 "section": source.section if source else "12.1",
             }
+            if other := self.additional_sources.get(name):
+                result["mechanisms"][name]["additional_source"] = other.model_dump(
+                    mode="json"
+                )
             if contrast := self.contrasts.get(name):
                 result["mechanisms"][name]["contrast"] = contrast.model_dump(
                     mode="json"
