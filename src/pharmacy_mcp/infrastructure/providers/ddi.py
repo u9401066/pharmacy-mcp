@@ -152,6 +152,10 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
     )
     arms = [s["kinetic_arm"] for s in findings if s.get("kinetic_arm")]
     warnings = []
+    if any(s.get("pmid") in {"36328482", "20393696", "20350051"} for s in findings):
+        warnings.append(
+            "低甘草酸萃取物與 glycyrrhizin 分開查核。四種探針出自同一組 14 人。不可將研究用製劑套用於只登記甘草萃取物的產品，亦不能從萃取物重量換算甘草酸暴露。"
+        )
     if any(s.get("psychomotor_context") for s in findings):
         warnings.append(
             "限 15 名健康受試者的特定交叉試驗。相對安慰劑，部分主觀反應增加、精神動作表現下降。分析排除較早時點，不能據此量化協同作用、推定血中濃度或套用於個別產品。"

@@ -1,0 +1,65 @@
+{
+  "baseline_delta": "tw-20261214-cases-delta-r12-v94.json",
+  "baseline_delta_sha256": "526f94788811d29467838451ebb8735482c8ce8cd6394515195d56ba51466289",
+  "replay_sha256": "ccb0d2311ccc991b34b669a0da2cae0b9339ff77603364a307f830809d61905f",
+  "replace": {
+    "ddi_snapshot": "8385b70b5a5e104036b51b0f8f0d8d013e6cfc3bf6e77abf914512d51da11324"
+  },
+  "unchanged_examples": 495,
+  "search": {
+    "file": "lit-0.json",
+    "sha256": "6d4ecc5b2049d254e177283524ad308e249b5260086ecb8776be33693ccdcee1",
+    "at": "2026-12-14T23:48:20.733723+00:00"
+  },
+  "details": {
+    "file": "more-0.json",
+    "sha256": "8bae72ed5ffeedd2b6cc8e244de9e42b6c5246aaed0de2c3f67c7f10c00db517",
+    "at": "2026-12-14T23:48:37.384837+00:00"
+  },
+  "reviewed": [
+    "36328482",
+    "20350051",
+    "20393696",
+    "18462715"
+  ],
+  "excluded": {
+    "18462715": "糖尿病大鼠試驗，未作人體配對。"
+  },
+  "scope": "abstract_only",
+  "fulltext_attempts": [
+    {
+      "file": "earlyfull-0.json",
+      "sha256": "034854a91edf4c843a2525ce9daa3141a67e0a8c2fb3494d1c7d19ea2ce772ad",
+      "at": "2026-12-14T23:51:07.332540+00:00",
+      "pmid": "36328482",
+      "status": "partial",
+      "used": false,
+      "reason": "empty_content",
+      "errors": [
+        "timeout",
+        "upstream_connection_error",
+        "deadline_exceeded"
+      ]
+    },
+    {
+      "file": "earlyfull-1.json",
+      "sha256": "515661dc20b6834514b266dd3a0463d0a38e59e3c365d00b84107b69ccc97171",
+      "at": "2026-12-14T23:51:38.621057+00:00",
+      "pmid": "20350051",
+      "status": "complete",
+      "used": false,
+      "reason": "access_notice_only",
+      "errors": []
+    },
+    {
+      "file": "earlyfull-2.json",
+      "sha256": "a4573e5c0fe3630f5c88469460f4632bb89316412dcca6e2d68e0c1a6fdf2e74",
+      "at": "2026-12-14T23:52:13.243541+00:00",
+      "pmid": "20393696",
+      "status": "complete",
+      "used": false,
+      "reason": "access_notice_only",
+      "errors": []
+    }
+  ]
+}

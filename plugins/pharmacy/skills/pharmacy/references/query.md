@@ -112,6 +112,8 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 
 ## Interaction graph
 
+For licorice, distinguish glycyrrhizin from the studied low glycyrrhizic acid extract. Never use extract mass as constituent dose. A nonsignificant probe result does not establish equivalence.
+
 For prescription_table, use registry_candidates_by_display_row to find every matching TFDA 43 row in components. Preserve nonunique matches, missing units and separate day/night or flavor marks. Never assign the displayed heading to the whole table. Request a specific portion only when supported.
 
 When flavor_evidence is present, cite the exact document and locator. Compare only the listed markers. Report conflicts and missing panels separately. Preserve formulation_stop. Never infer a lot, sum repeated registry rows, assign a draft to a flavor or apply a carton to other versions.

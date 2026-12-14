@@ -58,7 +58,7 @@ Querying 049170 with warfarin links acetaminophen to four studies. The 300 mg st
 
 [Compare 20 US Aciphex documents](docs/architecture/ddi-evidence.md#aciphex) and see why a tenfold discrepancy in the study description remains unresolved.
 
-[Trace a Taiwan permit to an ablation trial](docs/architecture/ddi-evidence.md#ablation). The interaction graph links 122 papers. [Two studies with explicit UFH exposure](docs/architecture/ddi-evidence.md#ufh) separate postoperative bleeding from a 30-day major bleeding endpoint. Neither isolates the additional risk attributable to UFH. The source package includes a [Table 3 check](docs/architecture/ddi-evidence.md#verify-table-3) and an [offline check of the two UFH cohorts](docs/architecture/ddi-evidence.md#verify-ufh-cohorts).
+[Trace a Taiwan permit to an ablation trial](docs/architecture/ddi-evidence.md#ablation). The interaction graph links 125 papers. [Two studies with explicit UFH exposure](docs/architecture/ddi-evidence.md#ufh) separate postoperative bleeding from a 30-day major bleeding endpoint. Neither isolates the additional risk attributable to UFH. The source package includes a [Table 3 check](docs/architecture/ddi-evidence.md#verify-table-3) and an [offline check of the two UFH cohorts](docs/architecture/ddi-evidence.md#verify-ufh-cohorts).
 
 [Mechanism integrity](docs/curation.md#mechanism-integrity) covers the ordered file names and every byte of the pinned batches, including when replaying earlier results.
 
@@ -102,6 +102,8 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 **What can a downstream agent reuse?** [Three tablet labels](docs/antibiotic-handoff.md#tablet-evidence) separate per-tablet active amounts from registered salt mass and other strengths on the same label. [Replay the permit and mismatch cases](docs/antibiotic-handoff.md#tablet-replay) offline. [A paired comparison](docs/antibiotic-handoff.md#compare-modes) found Taiwan ingredient candidates for 44 of 82 active antibiotic entries using catalog ATC codes and 52 with independently sourced classifications. The [antibiotic handoff](docs/antibiotic-handoff.md) preserves ingredients, forms, units and missing fields. [Study links](docs/architecture/ddi-evidence.md) cover 112 of 119 interaction pairs. Eight endpoints lack evidence and six discrepancies remain open. Count pairs, endpoints and discrepancies separately.
 
 [Historical ingredient names](docs/curation.md#material-names) can help resolve spelling discrepancies. Cancelled permits provide historical names only. A shared code cannot establish a current supplier or an equivalent dose.
+
+[Does the licorice preparation matter?](docs/architecture/ddi-evidence.md#licorice) Evidence package 2026.12.14.95 adds six pairs from three human studies. It keeps the low glycyrrhizic acid extract separate from glycyrrhizin and products of unknown composition.
 
 [Can two factor Xa inhibitors share a study estimate?](docs/architecture/ddi-evidence.md#hypericum) Compare the human study of rivaroxaban with St John’s wort and the class warning for apixaban. Keep the measured exposure with its original drug and extract.
 

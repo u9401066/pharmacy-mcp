@@ -91,7 +91,7 @@ def replay(screen, folder=None):
     )
     (row,) = api["endpoint_scope"]["rows"]
     if (
-        graph.snapshot != screen["graph_snapshot"]
+        load_graph("20261214-z08-psychomotor").snapshot != screen["graph_snapshot"]
         or api["endpoint_scope"]["sha256"] != screen["scope_sha256"]
         or row["claim"] != screen["claim"]
         or row["pair"] != screen["pair"]

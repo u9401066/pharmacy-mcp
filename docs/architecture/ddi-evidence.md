@@ -1,5 +1,39 @@
 # 交互作用機制圖譜與文獻回查
 
+## Licorice
+
+**「藥證寫甘草萃取物，能直接引用 glycyrrhizin 與 midazolam 的研究結果嗎？」** 先看製劑、探針和終點。證據包 2026.12.14.95 將特定低甘草酸萃取物與 glycyrrhizin 分成兩個查詢名稱。查台灣產品時，先看 materials 中的物種、萃取比例及甘草酸含量。沒有成分規格就停止跨製劑推論。
+
+```jsonl
+{"query":"glycyrrhizin","sources":["ddi-evidence"],"context":{"partner":"midazolam"}}
+{"query":"omeprazole","sources":["ddi-evidence"],"context":{"partner":"glycyrrhizin"}}
+{"query":"glycyrrhiza glabra extract (low glycyrrhizic acid)","sources":["ddi-evidence"],"context":{"partner":"caffeine"}}
+{"query":"衛署藥製字第011195號","sources":["tw-profile"],"context":{"compare_permit":"衛署藥製字第012684號","interactor":"midazolam"}}
+```
+
+| 原始研究 | 研究條件 | 可回答的問題 |
+|---|---|---|
+| [PMID 36328482](https://pubmed.ncbi.nlm.nih.gov/36328482/) | 14 名健康更年期及停經後女性，標準化 G. glabra 根萃取物，甘草酸低於 1%，每日兩次共兩週 | 同一批受試者補充前後，caffeine、tolbutamide、alprazolam、dextromethorphan 平均血清 AUC 均未見顯著變化。咖啡因達峰時間、tolbutamide 半衰期有小幅變化。不能據此宣稱等效或無風險 |
+| [PMID 20393696](https://pubmed.ncbi.nlm.nih.gov/20393696/) | 16 名健康男性，glycyrrhizin 與安慰劑交叉比較，14 日後口服 midazolam | AUC 幾何平均比 0.77，90% CI 0.70–0.89。Cmax 比 0.83，90% CI 0.74–1.01，區間跨 1。摘要未列 glycyrrhizin 劑量 |
+| [PMID 20350051](https://pubmed.ncbi.nlm.nih.gov/20350051/) | 18 名健康男性，依 CYP2C19 基因型分組。Glycyrrhizin 鹽錠與安慰劑交叉比較，第 15 日口服 omeprazole | 母藥濃度下降，sulfone 上升，5-hydroxyomeprazole 未見顯著改變。不可把母藥與代謝物的 AUC 比值當成母藥暴露比 |
+
+三篇限摘要，未獨立覆核。製劑、受試者和探針皆不同，無法據此估算成分含量與誘導幅度的關係。台灣 011195 和 012684 分別登記每 mL 6 和 0.21 mg 甘草萃取物，兩者 glycyrrhizin_mg 皆空白。另有 19 張未解藥證共 25 列同碼，全部保留停止。
+
+[隨包紀錄](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/ddi_batches/20261214-z09-licorice.json)保存查詢、PMID、摘要指紋及條件。[取證紀錄](audits/ddi-20261214-licorice-sources.json)記錄 PubMed Search MCP 0.12.0 的 unified_search 查詢，來源 pubmed，29 筆取前 18 筆，無擴展。fetch_article_details 核對 4 篇，排除 1 篇大鼠試驗。get_fulltext 對 36328482 未取得正文，另外兩篇只回傳 API 限制訊息。後續查正文與補充資料，核對製劑分析、劑量及各探針區間。研究條件不提供臨床劑量建議。
+
+[固定分母差異](audits/ddi-20261214-licorice.json)為 121/128 → 121/128，原七組仍未連結。另增六組共三篇，合計 127/134 組，125 篇。[產品重播](audits/ddi-20261214-licorice-replay.json)驗證兩個查詢方向及跨製劑反例。[完整度門檻](audits/tw-20261214-completeness-r12-licorice.json)仍未通過。第 94 版台灣案例只更新頂層 ddi_snapshot，495 個案例均相同。以新指紋重播，[待辦](audits/ddi-20261214-licorice-queue.json)仍有 8 個終點及 7 組差異。
+
+```sh
+d=docs/architecture/audits
+uv run --locked python scripts/ddi_licorice_replay.py .cache/tw/r12.db "$d/tw-profile-gaps-r4-v94.json"
+uv run --locked python scripts/ddi_update.py audit .cache/before-licorice.json --through 20261214-z08-psychomotor
+uv run --locked python scripts/ddi_update.py audit .cache/after-licorice.json --through 20261214-z09-licorice
+uv run --locked python scripts/ddi_update.py diff .cache/before-licorice.json .cache/after-licorice.json .cache/compare-licorice.json
+cmp .cache/compare-licorice.json "$d/ddi-20261214-licorice.json"
+```
+
+加上 `--captures .cache/p94` 可用原始 lit-0.json 與 more-0.json 核對第一行的搜尋與摘要。重新取得的結果另存比對。
+
 ## Hypericum
 
 同為 Xa 抑制劑，能把 rivaroxaban 的研究數字拿來回答 apixaban 嗎？查詢兩組的 research、endpoint_scope 與 open_questions。兩筆都會列為 reported，只有前者連到特定萃取物的人體試驗。
@@ -329,7 +363,7 @@ uv run --locked python scripts/ddi_label_history.py .cache/aciphex --observed 20
 - P08124 須找到 simvastatin 或其酸型實測組，其他 statin 的暴露量不能移用。
 - E3810-A001-102 須核對申辦者原報告與標示沿革。維持量相差十倍，採樣點仍不明，保留差異並停止劑量推論。
 
-[本次追查清單](audits/ddi-20261214-actions-psychomotor.json)以[原始搜尋待辦](audits/ddi-20261214-psychomotor-queue.json)為基線，逐一重播 15 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，六組依搜尋紀錄追查。消融研究已計入搜尋紀錄，8 項終點與 7 項差異仍未解。
+[本次追查清單](audits/ddi-20261214-actions-licorice.json)以[原始搜尋待辦](audits/ddi-20261214-licorice-queue.json)為基線，逐一重播 15 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，六組依搜尋紀錄追查。消融研究已計入搜尋紀錄，8 項終點與 7 項差異仍未解。
 
 | 後續證據 | 組數 | 判讀例 |
 |---|---:|---|
@@ -340,8 +374,8 @@ uv run --locked python scripts/ddi_label_history.py .cache/aciphex --observed 20
 | 原始查證紀錄 | 6 | apixaban 與 heparin 仍須確認實際同時暴露與出血事件分母 |
 
 ```sh
-uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-psychomotor-queue.json .cache/actions.json
-cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-psychomotor.json
+uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-licorice-queue.json .cache/actions.json
+cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-licorice.json
 ```
 
 輸出使用新檔名。來源清單和本機圖譜不一致、結果截斷、雙向資料不同或衝突消失時停止。新搜尋批次需另行建立 review-queue 並比較差異，保留歷史清單。藥審、表格、病例及範圍資料各自固定來源指紋。這份衍生清單保留在 Git，可由原始碼發行包重建。

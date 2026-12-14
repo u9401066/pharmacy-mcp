@@ -1,0 +1,281 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261214-z09-licorice",
+  "observed": "2026-12-14",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "licorice": {
+      "query": "(licorice OR liquorice OR Glycyrrhiza OR glycyrrhizin) AND (midazolam OR omeprazole OR drug cocktail OR CYP3A4) AND (volunteers OR clinical trial OR pharmacokinetics) NOT review[pt]",
+      "observed": "2026-12-14",
+      "limit": 18,
+      "pmids": [
+        "36328482",
+        "20350051",
+        "20393696",
+        "38075389",
+        "31429612",
+        "24486211",
+        "29997360",
+        "32298152",
+        "37794747",
+        "36807597",
+        "24824478",
+        "35667582",
+        "34183756",
+        "38448046",
+        "18462715",
+        "34601070",
+        "21462897",
+        "10456689"
+      ],
+      "total": 29,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "36328482": {
+      "pmid": "36328482",
+      "title": "Pharmacokinetic Interactions of a Licorice Dietary Supplement with Cytochrome P450 Enzymes in Female Participants.",
+      "year": "2023",
+      "doi": "10.1124/dmd.122.001050",
+      "abstract_sha256": "c74eae627b2de893b80b548fb5082e7ae6529c85190350dd20debfdd6b97fcd6",
+      "pmcid": "PMC9900865"
+    },
+    "20393696": {
+      "pmid": "20393696",
+      "title": "Effect of glycyrrhizin on the activity of CYP3A enzyme in humans.",
+      "year": "2010",
+      "doi": "10.1007/s00228-010-0814-5",
+      "abstract_sha256": "70963dac8586a48ff4301cde4f1497ecb2b0c3a9975b728cc5c491513d1c79e9"
+    },
+    "20350051": {
+      "pmid": "20350051",
+      "title": "Effect of glycyrrhizin on CYP2C19 and CYP3A4 activity in healthy volunteers with different CYP2C19 genotypes.",
+      "year": "2010",
+      "doi": "10.3109/00498251003748095",
+      "abstract_sha256": "09a116698aec1580049c2963deda6d7a1d4fab78a5a21c7081ceb0bb167648d4"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "glycyrrhiza glabra extract (low glycyrrhizic acid)",
+        "caffeine"
+      ],
+      "searches": [
+        "licorice"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "caffeine",
+            "coadministered": "glycyrrhiza glabra extract (low glycyrrhizic acid)",
+            "cohort": "健康更年期及停經後女性",
+            "participants": 14,
+            "probe_regimen": "補充前後使用四種探針藥的組合。",
+            "coadministered_regimen": "鑑定並標準化的 G. glabra 根萃取物，甘草酸含量低於 1%，每日兩次共兩週。",
+            "comparator": "同一批受試者補充前",
+            "design": "within_subject",
+            "observation": "no_apparent_change",
+            "applicability": "study_only"
+          },
+          "pmid": "36328482",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "caffeine serum AUC",
+          "direction": "undetermined",
+          "observation": "此特定低甘草酸萃取物使用前後的平均血清 AUC 未見顯著變化。達峰時間有小幅改變。四種探針來自同一組 14 人，不代表等效或已排除其他製劑的交互作用。",
+          "pathways": [
+            "CYP1A2"
+          ]
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "glycyrrhiza glabra extract (low glycyrrhizic acid)",
+        "tolbutamide"
+      ],
+      "searches": [
+        "licorice"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "tolbutamide",
+            "coadministered": "glycyrrhiza glabra extract (low glycyrrhizic acid)",
+            "cohort": "健康更年期及停經後女性",
+            "participants": 14,
+            "probe_regimen": "補充前後使用四種探針藥的組合。",
+            "coadministered_regimen": "鑑定並標準化的 G. glabra 根萃取物，甘草酸含量低於 1%，每日兩次共兩週。",
+            "comparator": "同一批受試者補充前",
+            "design": "within_subject",
+            "observation": "no_apparent_change",
+            "applicability": "study_only"
+          },
+          "pmid": "36328482",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "tolbutamide serum AUC",
+          "direction": "undetermined",
+          "observation": "此特定低甘草酸萃取物使用前後的平均血清 AUC 未見顯著變化。消除半衰期有小幅改變。四種探針來自同一組 14 人，不代表等效或已排除其他製劑的交互作用。",
+          "pathways": [
+            "CYP2C9"
+          ]
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "glycyrrhiza glabra extract (low glycyrrhizic acid)",
+        "alprazolam"
+      ],
+      "searches": [
+        "licorice"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "alprazolam",
+            "coadministered": "glycyrrhiza glabra extract (low glycyrrhizic acid)",
+            "cohort": "健康更年期及停經後女性",
+            "participants": 14,
+            "probe_regimen": "補充前後使用四種探針藥的組合。",
+            "coadministered_regimen": "鑑定並標準化的 G. glabra 根萃取物，甘草酸含量低於 1%，每日兩次共兩週。",
+            "comparator": "同一批受試者補充前",
+            "design": "within_subject",
+            "observation": "no_apparent_change",
+            "applicability": "study_only"
+          },
+          "pmid": "36328482",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "alprazolam serum AUC",
+          "direction": "undetermined",
+          "observation": "此特定低甘草酸萃取物使用前後的平均血清 AUC 未見顯著變化。四種探針來自同一組 14 人，不代表等效或已排除其他製劑的交互作用。",
+          "pathways": [
+            "CYP3A4",
+            "CYP3A5"
+          ]
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "glycyrrhiza glabra extract (low glycyrrhizic acid)",
+        "dextromethorphan"
+      ],
+      "searches": [
+        "licorice"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "dextromethorphan",
+            "coadministered": "glycyrrhiza glabra extract (low glycyrrhizic acid)",
+            "cohort": "健康更年期及停經後女性",
+            "participants": 14,
+            "probe_regimen": "補充前後使用四種探針藥的組合。",
+            "coadministered_regimen": "鑑定並標準化的 G. glabra 根萃取物，甘草酸含量低於 1%，每日兩次共兩週。",
+            "comparator": "同一批受試者補充前",
+            "design": "within_subject",
+            "observation": "no_apparent_change",
+            "applicability": "study_only"
+          },
+          "pmid": "36328482",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "dextromethorphan serum AUC",
+          "direction": "undetermined",
+          "observation": "此特定低甘草酸萃取物使用前後的平均血清 AUC 未見顯著變化。四種探針來自同一組 14 人，不代表等效或已排除其他製劑的交互作用。",
+          "pathways": [
+            "CYP2D6"
+          ]
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "glycyrrhizin",
+        "midazolam"
+      ],
+      "searches": [
+        "licorice"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "midazolam",
+            "coadministered": "glycyrrhizin",
+            "cohort": "健康男性",
+            "participants": 16,
+            "probe_regimen": "第 15 日口服 midazolam。",
+            "coadministered_regimen": "連續 14 日，摘要未列劑量。",
+            "comparator": "安慰劑",
+            "design": "randomized_crossover",
+            "observation": "change",
+            "applicability": "study_only"
+          },
+          "pmid": "20393696",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "midazolam plasma AUC (0–infinity)",
+          "direction": "decreased",
+          "observation": "與安慰劑相比，口服 midazolam 的 AUC 降低。Cmax 的 90% 信賴區間跨 1。研究以 CYP3A 活性解釋，不可據此推論特定甘草萃取物。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "auc_ratio": 0.77,
+            "auc_ci90_low": 0.7,
+            "auc_ci90_high": 0.89,
+            "cmax_ratio": 0.83,
+            "cmax_ci90_low": 0.74,
+            "cmax_ci90_high": 1.01
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "glycyrrhizin",
+        "omeprazole"
+      ],
+      "searches": [
+        "licorice"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "omeprazole",
+            "coadministered": "glycyrrhizin",
+            "cohort": "依 CYP2C19 基因型分組的健康中國男性",
+            "participants": 18,
+            "probe_regimen": "第 15 日口服 omeprazole 20 mg，採樣至 12 小時。",
+            "coadministered_regimen": "Glycyrrhizin 鹽錠 150 mg，每日兩次共 14 日。",
+            "comparator": "安慰劑",
+            "design": "randomized_crossover",
+            "observation": "change",
+            "applicability": "study_only"
+          },
+          "pmid": "20350051",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "omeprazole plasma concentration",
+          "direction": "decreased",
+          "observation": "Omeprazole 血漿濃度下降，sulfone 上升，5-hydroxyomeprazole 未見顯著改變。作者歸因於 CYP3A4 催化的硫氧化，未見 CYP2C19 依賴的羥化顯著改變。母藥與代謝物的 AUC 比值不能當作母藥暴露比。",
+          "pathways": [
+            "CYP3A4",
+            "CYP2C19"
+          ]
+        }
+      ],
+      "new": true
+    }
+  ]
+}

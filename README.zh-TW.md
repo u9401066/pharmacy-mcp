@@ -54,7 +54,7 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [追溯 Aciphex 歷版仿單](docs/architecture/ddi-evidence.md#aciphex)可查到 20 份美國文件的原頁及日期。七版沿用同一段研究條件，與原試驗紀錄仍有十倍差異。
 
-[心房顫動消融案例](docs/architecture/ddi-evidence.md#ablation)展示怎樣用藥證追到原文表格。交互作用圖譜可查 122 篇原始研究。[兩篇明示術中使用未分段肝素的研究](docs/architecture/ddi-evidence.md#ufh)分別記錄術後軟顎出血及 30 日重大出血。無法估計加用肝素的額外風險，查詢仍回傳 `partial`。原始碼套件附[原文表 3 核對工具](docs/architecture/ddi-evidence.md#verify-table-3)與[兩篇 UFH 研究分組核對工具](docs/architecture/ddi-evidence.md#verify-ufh-cohorts)。
+[心房顫動消融案例](docs/architecture/ddi-evidence.md#ablation)展示怎樣用藥證追到原文表格。交互作用圖譜可查 125 篇原始研究。[兩篇明示術中使用未分段肝素的研究](docs/architecture/ddi-evidence.md#ufh)分別記錄術後軟顎出血及 30 日重大出血。無法估計加用肝素的額外風險，查詢仍回傳 `partial`。原始碼套件附[原文表 3 核對工具](docs/architecture/ddi-evidence.md#verify-table-3)與[兩篇 UFH 研究分組核對工具](docs/architecture/ddi-evidence.md#verify-ufh-cohorts)。
 
 [機制資料完整性](docs/curation.md#mechanism-integrity)核對整組受保護的批次名稱、順序與完整內容。重播早期版本也使用同一套驗證。
 
@@ -92,6 +92,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 **如何交給下游 Agent？** [每錠含量案例](docs/antibiotic-handoff.md#tablet-evidence)區分 bedaquiline 的兩種規格、鹽重及活性量。可[重播藥證、學名及錯配案例](docs/antibiotic-handoff.md#tablet-replay)。[同版目錄實測](docs/antibiotic-handoff.md#compare-modes)顯示，啟用中的 82 筆抗生素有 44 筆可用目錄 ATC 找到成分候選，加入獨立分類後有 52 筆。仍有 30 筆無候選。[抗生素辨識](docs/antibiotic-handoff.md)保留成分、劑型、單位與未解欄位。[原始研究](docs/architecture/ddi-evidence.md)目前連結 112/119 組，仍有 8 個研究終點缺證和 6 組未解差異。配對、終點與差異分開計數。
 
 [原料藥名稱對照](docs/curation.md#material-names)可追查拼法差異。已註銷藥證只供核對歷史名稱，同碼不能證明供應商或劑量當量。
+
+[甘草萃取物能套用甘草酸研究嗎？](docs/architecture/ddi-evidence.md#licorice) 證據包 2026.12.14.95 新增三篇人體研究、六組配對。製劑與終點分開列出，保留台灣產品未標示的含量。
 
 [同類抗凝劑能共用研究數值嗎？](docs/architecture/ddi-evidence.md#hypericum) 聖約翰草與 rivaroxaban 有特定製劑的人體試驗，apixaban 仍缺配對測量。可用兩筆查詢檢查 agent 是否保留這個差別。
 

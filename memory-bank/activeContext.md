@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[證據包 2026.12.14.95](../docs/architecture/ddi-evidence.md#licorice)沿用 tw-profile/94。甘草三篇僅有摘要，查全文及各產品萃取規格。維持 171 張未解、7 組未連研究、8 個終點與 7 組差異。
+
 [第 94 版](../docs/curation.md#prescription-tables)維持 171 張未解。追查 034273、024438 登記含量與 029862、048659 登記單位，詳細處方同樣缺值。保留 14 張多標示藥證的分組限制。
 
 [聖約翰草補查](../docs/architecture/ddi-evidence.md#hypericum)仍缺同組 apixaban 暴露。查不同製劑、hyperforin 劑量、共用藥與採樣期間，勿跨 Xa 抑制劑移用數值。

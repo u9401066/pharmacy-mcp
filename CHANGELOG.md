@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- [Evidence 2026.12.14.95](docs/architecture/ddi-evidence.md#licorice) adds six study-specific interactions across three papers. The original 128 pairs retain 121 links. The expanded graph links 127 of 134 pairs.
+
 - [Evidence 2026.12.14.94](docs/curation.md#prescription-tables) compares 343 TFDA table rows across 49 permits. It retains ambiguous row links and separates day and night components despite a shared heading.
 
 - [Hypericum evidence review](docs/architecture/ddi-evidence.md#hypericum) records the scope of 18 abstracts and replays three PubMed search windows. The apixaban endpoint remains open.

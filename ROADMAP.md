@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 長期目標
 
+[甘草製劑研究](docs/architecture/ddi-evidence.md#licorice)後續查相同萃取物規格、正文與各探針的區間。追查 19 張未解藥證的 25 列來源。
+
 [第 94 版](docs/curation.md#prescription-tables)已核對 49 張電子頁表格。後續按不同原始標示追查 14 張多組處方的分組鍵。對缺量及缺單位的四張藥證，追查有該欄的同證登記版本。
 
 [第 93 版](docs/curation.md#flavor-evidence)可查六張藥證的文件適用範圍。下一步查核准樣稿、版本期間及處方分組鍵。以能否排除跨口味誤用衡量價值，不接管院內藥品沿革。

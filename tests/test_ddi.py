@@ -905,12 +905,11 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
 
     cli = runpy.run_path(str(SCRIPT))
     path = (
-        SCRIPT.parents[1]
-        / "docs/architecture/audits/ddi-20261214-psychomotor-queue.json"
+        SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-licorice-queue.json"
     )
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 128 and result["counts"] == {"endpoint": 8, "signal": 7}
+    assert result["pairs"] == 134 and result["counts"] == {"endpoint": 8, "signal": 7}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -1490,3 +1489,45 @@ def test_hypericum_screen_separates_label_and_measured_victim():
     sample["search_status"]["failed_sources"] = ["pubmed"]
     with pytest.raises(ValueError, match="Incomparable"):
         op["search_delta"](baseline, sample)
+
+
+def test_licorice_extract_is_not_the_isolated_constituent():
+    from pharmacy_mcp.domain.models.ddi_batch import LOW_GA_EXTRACT
+
+    cli = runpy.run_path(str(SCRIPT))
+    before = cli["audit"]("20261214-z08-psychomotor")
+    after = cli["audit"]("20261214-z09-licorice")
+    assert (after["pairs"], after["linked_pairs"], after["papers"]) == (134, 127, 125)
+    assert json.loads(json.dumps(cli["diff"](before, after))) == json.loads(
+        (
+            SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-licorice.json"
+        ).read_bytes()
+    )
+    for probe in ("caffeine", "alprazolam", "dextromethorphan", "tolbutamide"):
+        page = lookup(probe, partner=LOW_GA_EXTRACT)
+        assert list(page["research"]) == ["36328482"]
+        (study,) = page["claims"][0]["studies"]
+        assert study["kinetic_arm"]["participants"] == 14
+        assert study["kinetic_arm"]["observation"] == "no_apparent_change"
+        assert not study.get("measurements")
+    for name in ("glycyrrhiza extract", "glycyrrhizic acid", LOW_GA_EXTRACT):
+        assert not lookup("midazolam", partner=name)["claims"]
+    m = lookup("glycyrrhizin", partner="midazolam")["claims"][0]["studies"][0]
+    assert m["measurements"]["cmax_ci90_high"] == 1.01
+    assert m["kinetic_arm"]["participants"] == 16
+    o = lookup("omeprazole", partner="glycyrrhizin")["claims"][0]["studies"][0]
+    assert o["kinetic_arm"]["participants"] == 18 and not o.get("measurements")
+    raw = read_batch("ddi_batches/20261214-z09-licorice.json")
+    for idx in (0, 4, 5):
+        obj = json.loads(raw)
+        f = obj["decisions"][idx]["findings"][0]
+        f["measurements"] = {"auc_ratio": 1.0}
+        with pytest.raises(ValueError, match="glycyrrhiz"):
+            EvidenceBatch.model_validate(obj)
+    obj = json.loads(raw)
+    row = obj["decisions"][0]
+    row["pair"][0] = row["findings"][0]["kinetic_arm"]["coadministered"] = (
+        "glycyrrhiza extract"
+    )
+    with pytest.raises(ValueError, match="extract"):
+        EvidenceBatch.model_validate(obj)

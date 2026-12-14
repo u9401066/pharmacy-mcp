@@ -132,6 +132,9 @@ class PsychomotorContext(StrictRecord):
     product_effect: Literal["not_established"]
 
 
+LOW_GA_EXTRACT = "glycyrrhiza glabra extract (low glycyrrhizic acid)"
+
+
 class Finding(StrictRecord):
     psychomotor_context: PsychomotorContext | None = None
     formulation_arms: list[FormulationArm] | None = Field(
@@ -177,6 +180,59 @@ class Finding(StrictRecord):
     pathways: list[Text]
     measurements: dict[str, float] = Field(default_factory=dict)
     locator: Text = "abstract"
+
+    def check_licorice_arm(self, pair: tuple[str, str]) -> None:
+        # A study of an authenticated extract cannot identify a registry-only material.
+        arm = self.kinetic_arm
+        if (
+            not arm
+            or self.relation != "primary_source"
+            or self.design != "human_pk"
+            or arm.compare_with
+            or self.locator != "abstract"
+        ):
+            raise ValueError("Missing licorice study context")
+        if self.pmid == "36328482":
+            if (
+                pair[0] != LOW_GA_EXTRACT
+                or pair[1]
+                not in {"alprazolam", "dextromethorphan", "tolbutamide", "caffeine"}
+                or arm.participants != 14
+                or arm.design != "within_subject"
+                or self.endpoint != pair[1] + " serum AUC"
+                or arm.observation != "no_apparent_change"
+                or self.measurements
+            ):
+                raise ValueError("Changed low glycyrrhizic acid extract or AUC")
+            return
+        midazolam = self.pmid == "20393696"
+        if (
+            pair != ("glycyrrhizin", "midazolam" if midazolam else "omeprazole")
+            or arm.participants != (16 if midazolam else 18)
+            or arm.design != "randomized_crossover"
+            or arm.observation != "change"
+            or self.direction != "decreased"
+            or self.endpoint
+            != (
+                "midazolam plasma AUC (0–infinity)"
+                if midazolam
+                else "omeprazole plasma concentration"
+            )
+            or self.measurements
+            != (
+                {
+                    "auc_ratio": 0.77,
+                    "auc_ci90_low": 0.70,
+                    "auc_ci90_high": 0.89,
+                    "cmax_ratio": 0.83,
+                    "cmax_ci90_low": 0.74,
+                    "cmax_ci90_high": 1.01,
+                }
+                if midazolam
+                else {}
+            )
+        ):
+            raise ValueError("Changed glycyrrhizin study or endpoint")
 
     @model_validator(mode="after")
     def check(self) -> Self:
@@ -382,6 +438,8 @@ class EvidenceBatch(StrictRecord):
                 paper = self.papers.get(f.pmid)
                 if f.pmid not in hits or not paper or paper.pmid != f.pmid:
                     raise ValueError("Finding has no retrieved article")
+                if f.pmid in {"36328482", "20393696", "20350051"}:
+                    f.check_licorice_arm(decision.pair)
                 if f.psychomotor_context and (
                     decision.pair != ("carisoprodol", "oxycodone")
                     or paper.pmcid != f.psychomotor_context.pmcid
