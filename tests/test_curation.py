@@ -267,6 +267,16 @@ def test_profile_archive_is_byte_exact_and_never_falls_back(tmp_path, monkeypatc
     (tmp_path / name).write_bytes(original)
     packed = storage.pack(tmp_path)
     assert storage.unpack(packed) == {name: original}
+    (tmp_path / storage.ARCHIVE).write_bytes(packed)
+    with pytest.raises(ValueError, match="Ambiguous"):
+        storage.pack(tmp_path)
+    released = tmp_path / "released"
+    released.mkdir()
+    (released / storage.ARCHIVE).write_bytes(packed)
+    assert storage.pack(released) == packed
+    (released / storage.ARCHIVE).write_bytes(packed[:-1])
+    with pytest.raises(ValueError):
+        storage.pack(released)
     assert storage.NAME.fullmatch("tw_profile_formulations_20261214aa.json")
     assert not storage.NAME.fullmatch("tw_profile_formulations_20261214aaa.json")
     for malformed in (

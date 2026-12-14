@@ -13,6 +13,7 @@ from pharmacy_mcp.domain.models.tw_facts import LabelCandidate
 from pharmacy_mcp.domain.models.tw_profile import Profiles
 from pharmacy_mcp.infrastructure.providers.ddi import load_graph
 from pharmacy_mcp.infrastructure.storage.tw_graph import SOURCES, build_graph
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
 
 @pytest.fixture
@@ -243,7 +244,7 @@ def test_mechanism_batch_preserves_baseline_and_rejects_drift():
     root = Path(__file__).parents[1] / "src/pharmacy_mcp/data"
     base = (root / "tw_profiles.json").read_bytes()
     batch = MechanismBatch.model_validate_json(
-        (root / "tw_profile_mechanisms_20261213.json").read_bytes()
+        read_batch("tw_profile_mechanisms_20261213.json")
     )
     original = Profiles.model_validate_json(base)
     digest = hashlib.sha256(base).hexdigest()
@@ -438,9 +439,7 @@ async def test_phase3_matching_retains_raw_form_and_fails_on_duplicate(
     assert "2820000450" not in old.ingredients["caffeine"].names
     root = Path(__file__).parents[1]
     batch = MechanismBatch.model_validate_json(
-        (
-            root / "src/pharmacy_mcp/data/tw_profile_mechanisms_20261214b.json"
-        ).read_bytes()
+        read_batch("tw_profile_mechanisms_20261214b.json")
     )
     batch.additional_names["caffeine"] = {"2808000100": "CAFFEINE"}
     with pytest.raises(ValueError, match="alias"):
@@ -702,9 +701,7 @@ async def test_manufacturer_role_cannot_imply_target_or_other_salt(
     old, digest = load_profiles("20261214-formulas")
     book, _ = load_profiles()
     assert "noscapine" not in old.ingredients
-    raw = Path(
-        "src/pharmacy_mcp/data/tw_profile_mechanisms_20261214i.json"
-    ).read_bytes()
+    raw = read_batch("tw_profile_mechanisms_20261214i.json")
     batch = MechanismBatch.model_validate_json(raw)
     assert old.extend(batch, digest) == load_profiles("20261214i")[0]
     source = book.mechanism_sources["noscapine"]
@@ -784,7 +781,7 @@ def test_nitrate_proof_and_biochemical_scope_are_mandatory():
 
     old, digest = load_profiles("20261214c-formulas")
     batch = MechanismBatch.model_validate_json(
-        Path("src/pharmacy_mcp/data/tw_profile_mechanisms_20261214j.json").read_bytes()
+        read_batch("tw_profile_mechanisms_20261214j.json")
     )
     assert old.extend(batch, digest) == load_profiles("20261214j")[0]
     entry = batch.entries["thiamine"]
@@ -813,7 +810,7 @@ def test_salt_requires_component_and_parent_and_retains_conflict():
 
     old, digest = load_profiles("20261214g-formulas")
     batch = MechanismBatch.model_validate_json(
-        Path("src/pharmacy_mcp/data/tw_profile_mechanisms_20261214l.json").read_bytes()
+        read_batch("tw_profile_mechanisms_20261214l.json")
     )
     book = old.extend(batch, digest)
     assert book == load_profiles("20261214l")[0]
@@ -893,9 +890,7 @@ def test_cough_labels_do_not_establish_a_single_target_or_other_salt():
 
     prior, digest = load_profiles("20261214m-formulas")
     batch = MechanismBatch.model_validate_json(
-        (
-            Path("src/pharmacy_mcp/data") / "tw_profile_mechanisms_20261214m.json"
-        ).read_bytes()
+        read_batch("tw_profile_mechanisms_20261214m.json")
     )
     current = prior.extend(batch, digest)
     assert current.additional_sources["pentoxyverine"].jurisdiction == "TW"

@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
+
 ROOT = Path(__file__).resolve().parents[1]
 AUDITS = ROOT / "docs/architecture/audits"
 DATA = ROOT / "src/pharmacy_mcp/data"
@@ -177,7 +179,7 @@ def test_phase1_has_versioned_primary_references():
     for batch in (DATA / "ddi_batches").glob("*.json"):
         for paper in load(batch)["papers"].values():
             papers[str(paper["pmid"])] = paper
-    labels = load(DATA / "tw_profile_mechanisms_20261213.json")["entries"]
+    labels = json.loads(read_batch("tw_profile_mechanisms_20261213.json"))["entries"]
     assert sum(k.startswith("pmid:") for k in sources) == 45
     assert len(sources) == 55
     for key, ref in sources.items():

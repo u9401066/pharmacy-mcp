@@ -1,4 +1,4 @@
-"""Pack the frozen gap history in the sdist and runtime profiles in the wheel."""
+"""Pack the frozen gap history in the sdist and runtime profiles in both distributions."""
 
 import runpy
 from pathlib import Path
@@ -21,14 +21,16 @@ class ProfileBuildHook(BuildHookInterface):
             raw = codec["history_bytes"](Path(self.root) / audits)
             output.write_bytes(lzma.compress(raw, preset=4))
             build_data["force_include"][str(output)] = audits + "/" + output.name
-            return
         root = Path(self.root) / "src/pharmacy_mcp"
         codec = runpy.run_path(
             str(root / "infrastructure/storage/tw_profile_archive.py")
         )
         output = Path(self._tmp.name) / codec["ARCHIVE"]
         output.write_bytes(codec["pack"](root / "data"))
-        build_data["force_include"][str(output)] = "pharmacy_mcp/data/" + output.name
+        prefix = "src/" if self.target_name == "sdist" else ""
+        build_data["force_include"][str(output)] = (
+            prefix + "pharmacy_mcp/data/" + output.name
+        )
 
     def finalize(self, version, _build_data, _artifact_path):
         if version != "editable":

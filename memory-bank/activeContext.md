@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+台灣機制與配方批次在[原始碼和 wheel](docs/curation.md#profile-archive)共用無損封裝。每批還原後仍能與 Git 原件逐一比對。
+
 [Voriconazole 藥證反查](docs/curation.md#voriconazole)由 0 增至 9/12 張。七種膜衣錠及兩種注射劑各自核對，兩張含量差異及一張版本未解時停止。固定 1,402 張群組仍為 1,200 張已映射。
 
 用[藥證、成分或 DOI](docs/architecture/ddi-evidence.md#doi)回查同一篇交互作用文獻。下游 Agent 可引用已觀察到的事件，並取得未量測的終點及下一步。

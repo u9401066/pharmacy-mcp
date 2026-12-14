@@ -1,4 +1,4 @@
-"""Lossless wheel storage for independent, hash-bound profile batches."""
+"""Lossless distribution storage for independent, hash-bound profile batches."""
 
 from __future__ import annotations
 
@@ -18,6 +18,13 @@ NAME = re.compile(
 def pack(root: Path) -> bytes:
     import lzma
 
+    bundle = root / ARCHIVE
+    if bundle.exists():
+        if any(root.glob("tw_profile_*.json")):
+            raise ValueError("Ambiguous profile archive")
+        payload = bundle.read_bytes()
+        unpack(payload)
+        return payload
     rows = [
         [path.name, path.read_bytes().decode("utf-8")]
         for path in sorted(root.glob("tw_profile_*.json"))
@@ -55,7 +62,13 @@ def unpack(payload: bytes) -> dict[str, bytes]:
 @lru_cache(maxsize=1)
 def _archive() -> dict[str, bytes] | None:
     path = files("pharmacy_mcp").joinpath("data", ARCHIVE)
-    return unpack(path.read_bytes()) if path.is_file() else None
+    if not path.is_file():
+        return None
+    if any(
+        NAME.fullmatch(p.name) for p in files("pharmacy_mcp").joinpath("data").iterdir()
+    ):
+        raise ValueError("Ambiguous profile archive")
+    return unpack(path.read_bytes())
 
 
 def read_batch(name: str) -> bytes:

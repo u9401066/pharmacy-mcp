@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pytest
 
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
+
 
 def test_two_tablet_columns_are_independent(monkeypatch, tmp_path):
     scripts = Path(__file__).resolve().parents[1] / "scripts"
@@ -109,7 +111,7 @@ def test_product_proof_and_biochemical_limits_survive_import():
     from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
     prior, digest = load_profiles("20261214f-formulas")
-    raw = Path("src/pharmacy_mcp/data/tw_profile_mechanisms_20261214k.json").read_text()
+    raw = read_batch("tw_profile_mechanisms_20261214k.json").decode()
     batch = MechanismBatch.model_validate_json(raw)
     assert prior.extend(batch, digest) == load_profiles("20261214k")[0]
     with pytest.raises(ValueError, match="Unverified product"):

@@ -140,15 +140,12 @@ def test_retained_sources_do_not_unlock_formulas():
 
 
 def test_extension_keeps_prior_formulas_and_rejects_reuse():
-    from pathlib import Path
-
     from pharmacy_mcp.domain.models.tw_formulation import FormulationBatch
+    from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
     book, digest = load_profiles("20261214i")
     current, _ = load_profiles("20261214b-formulas")
-    raw = Path(
-        "src/pharmacy_mcp/data/tw_profile_formulations_20261214b.json"
-    ).read_bytes()
+    raw = read_batch("tw_profile_formulations_20261214b.json")
     batch = FormulationBatch.model_validate_json(raw)
     before = book.formulas.permits
     assert len(before) == 38 and len(batch.permits) == 22

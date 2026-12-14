@@ -151,6 +151,15 @@ def main() -> int:
     if len(wheels) != 1:
         errors.append(f"expected exactly one wheel, found {len(wheels)}")
 
+    import runpy
+
+    codec = runpy.run_path(
+        str(
+            PROJECT_ROOT
+            / "src/pharmacy_mcp/infrastructure/storage/tw_profile_archive.py"
+        )
+    )
+    bundle = "pharmacy_mcp/data/" + codec["ARCHIVE"]
     for sdist in sdists:
         expected_name = f"{ARTIFACT_STEM}-{expected_version}.tar.gz"
         if sdist.name != expected_name:
@@ -191,6 +200,22 @@ def main() -> int:
                         errors.append(f"Invalid sdist member: {key}")
                     else:
                         contents[key] = file.read()
+            if names.count(prefix + bundle) != 1 or any(
+                n.startswith("pharmacy_mcp/data/tw_profile_") for n in contents
+            ):
+                errors.append("Missing or duplicate sdist profile archive")
+            else:
+                profile = archive.getmember(prefix + bundle)
+                stream = archive.extractfile(profile) if profile.isfile() else None
+                if stream is None:
+                    errors.append("Invalid profile archive member")
+                else:
+                    contents.update(
+                        {
+                            "pharmacy_mcp/data/" + key: body
+                            for key, body in codec["unpack"](stream.read()).items()
+                        }
+                    )
             errors.extend(_verify_data(contents, PROJECT_ROOT / "src"))
         errors.extend(_forbidden_name_errors(sdist.name, names, strip_root=True))
         errors.extend(_metadata_errors(sdist.name, metadata, expected_version))
@@ -203,15 +228,6 @@ def main() -> int:
             )
         if wheel.stat().st_size > args.max_wheel_bytes:
             errors.append(f"wheel too large: {wheel} ({wheel.stat().st_size} bytes)")
-        import runpy
-
-        codec = runpy.run_path(
-            str(
-                PROJECT_ROOT
-                / "src/pharmacy_mcp/infrastructure/storage/tw_profile_archive.py"
-            )
-        )
-        bundle = "pharmacy_mcp/data/" + codec["ARCHIVE"]
         with zipfile.ZipFile(wheel) as archive:
             names = archive.namelist()
             metadata = _read_wheel_metadata(archive, names)
