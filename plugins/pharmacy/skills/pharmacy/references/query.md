@@ -19,6 +19,7 @@ For DDI, report the measured endpoint, direction, evidence type and study contex
 For organization lookups require tw-organizations/1. Keep leading zeros. Use applicant or manufacturer for exact names. Keep each role, source row and date. Multiple names or changes in a record cannot establish a legal rename, transfer, site closure or effective date.
 
 Taiwan candidate queries require a tw-graph/2 snapshot. Preserve partial status.
+Preserve all qualifiers in label_scope. Lists of organisms and infections do not establish individual pairings, susceptibility or treatment suitability.
 
 ```jsonl
 {"query":"高血壓","sources":["tw-facts"],"context":{"system":"concept","origin":"permit_field","scope":"listed"},"limit":5}

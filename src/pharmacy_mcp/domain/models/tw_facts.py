@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from datetime import date
 from typing import Annotated, Literal, Self
 
@@ -104,8 +105,72 @@ def indication_text(value: str) -> str:
     return "".join(normalize(value).split()).removesuffix("。")
 
 
+# Whole normalized TFDA fields. Lists are kept together, never expanded into
+# organism-by-disease assertions or patient susceptibility predictions.
+ANTIBIOTIC_FIELDS = {
+    "bf805a359af9cecd43119cf345fc55267a49c31faaa31cd81878701f344bdffa": "staphylococcal_streptococcal_pneumococcal_meningococcal_or_other_susceptible",
+    "bba3aba3a10b1846f4c1022d9eda0d6eb0fa067261e54f677839d70f907e2c02": "severe_mdr_gram_negative_infection_after_standard_antibiotic_failure",
+    "a17c6bcb761ee2a9799aac3b601ead79e95a6d10b94dbf52ed93ba84b81ec284": "infections_due_to_e_coli_p_mirabilis_or_k_pneumoniae",
+    "f3f969dac08fa4f92ebac8969eaf0bb6e53b8b6501a7c1dceaab6e3aa1a52818": "cefixime_susceptible_listed_organisms_and_infections",
+}
+ANTIBIOTIC_SCOPE = {
+    "staphylococcal_streptococcal_pneumococcal_meningococcal_or_other_susceptible": {
+        "organisms": [
+            "Staphylococcus",
+            "Streptococcus",
+            "pneumococcus",
+            "meningococcus",
+        ],
+        "qualifiers": ["other_susceptible_bacteria_also_listed"],
+    },
+    "severe_mdr_gram_negative_infection_after_standard_antibiotic_failure": {
+        "organisms": ["Gram-negative bacteria"],
+        "qualifiers": [
+            "severe_infection",
+            "multidrug_resistance",
+            "standard_antibiotics_ineffective",
+        ],
+    },
+    "infections_due_to_e_coli_p_mirabilis_or_k_pneumoniae": {
+        "organisms": ["Escherichia coli", "Proteus mirabilis", "Klebsiella pneumoniae"],
+        "qualifiers": ["named_organisms_only"],
+    },
+    "cefixime_susceptible_listed_organisms_and_infections": {
+        "organisms": [
+            "Streptococcus spp.",
+            "S. pneumoniae",
+            "N. gonorrhoeae",
+            "Branhamella catarrhalis",
+            "E. coli",
+            "Klebsiella spp.",
+            "Serratia spp.",
+            "Proteus spp.",
+            "H. influenzae",
+        ],
+        "qualifiers": [
+            "cefixime_susceptibility_required",
+            "listed_infections_only",
+            "no_organism_site_pairing_inferred",
+        ],
+        "infections": [
+            "支氣管炎",
+            "支氣管擴張症合併感染",
+            "慢性呼吸系疾病繼發感染",
+            "肺炎",
+            "腎盂腎炎",
+            "膀胱炎",
+            "細菌性尿道炎",
+            "中耳炎",
+            "副鼻竇炎",
+        ],
+    },
+}
+
+
 def indication_code(value: str) -> str | None:
     text = indication_text(value)
+    if abx := ANTIBIOTIC_FIELDS.get(hashlib.sha256(text.encode()).hexdigest()):
+        return abx
     if exact := INDICATIONS.get(text):
         return exact
     for concept, (templates, allowed) in SYMPTOM_FIELDS.items():

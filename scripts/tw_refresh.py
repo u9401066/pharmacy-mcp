@@ -12,7 +12,7 @@ from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
 
-from pharmacy_mcp.domain.models.tw_facts import indication_text
+from pharmacy_mcp.domain.models.tw_facts import ANTIBIOTIC_SCOPE, indication_text
 from pharmacy_mcp.infrastructure.storage.tw_facts import vocabulary_bytes
 from pharmacy_mcp.infrastructure.storage.tw_graph import (
     PERMIT,
@@ -165,7 +165,17 @@ def extract(folder, pages, previous, out, previous_pages=None):
                 status["state"] = "invalid_page"
                 continue
             if not concept:
-                status["state"] = "unmapped_section"
+                value = section_two(body, permit)
+                status["state"] = (
+                    "section_unavailable"
+                    if not value
+                    else (
+                        "permit_text_differs"
+                        if {indication_text(x) for x in fields[permit]}
+                        != {indication_text(value)}
+                        else "unmapped_section"
+                    )
+                )
                 continue
             candidate = {
                 "permit": permit,
@@ -228,6 +238,11 @@ async def replay(snapshot, batch, output):
             raise ValueError("Expected partial Taiwan evidence")
         data = response.data["provider_results"]["tw-facts"]
         (result,) = data["results"]
+        if (scope := ANTIBIOTIC_SCOPE.get(candidate["concept"])) and (
+            result.get("label_scope") != scope
+            or result.get("susceptibility") != "not_assessed"
+        ):
+            raise ValueError("Lost antibiotic scope")
         if (
             data["snapshot"] != info["snapshot"]
             or result["review"] != "unreviewed"

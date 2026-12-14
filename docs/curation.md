@@ -99,6 +99,21 @@ uv run --locked pharmacy-query A000015421 --source tw-nhi --context-json '{"nhi_
 
 ## 完整度如何驗收
 
+### r11 抗生素標示範圍
+
+[本機 r11](architecture/audits/tw-20261214-r11.json)與 r10 共用十份匯出。固定 22,281 張清單上，藥證適應症從 3,226 增為 3,474 張，仿單候選從 199 增為 207 張（211 → 219 列）。舊 fact ID 全數保留。詳見[固定分母門檻](architecture/audits/tw-20261214-completeness-r11-v13.json)及[136 筆重播](architecture/audits/tw-profile-cases-r11-v13.json)。成分映射與適應症分開計數。
+
+本批按台灣主 ATC 選定抗生素，依 39 的唯一 exportpdf 連結取得 [42 份原件](architecture/audits/tw-20261214-labels-r11.json)。第 2 節只接受單一完整段落，正規化後必須與 37 全欄相符。17 份異文須核對版本，17 份無法定位須回查完整段落，[8 份可重播](architecture/audits/tw-label-cases-r11.json)。以整段雜湊定位四個本地概念，保存結構化條件及來源，不收錄原文。例查 `{"query":"衛署藥製字第024961號","sources":["tw-facts"],"context":{"origin":"label","section":"2"}}`，同時保留病情嚴重、多重抗藥與一般抗生素無效三項條件。禁止由列舉推論任意菌種與感染部位的配對或病人治療選擇。
+
+用上一版提交 21b35bf 重建 r10 及其候選檔。依觀測表將原件命名為完整藥證號，保留取得時間、逐頁核對指紋，置於新目錄。檔案不同應開新版本。
+
+```bash
+uv run --locked python scripts/tw_refresh.py extract .cache/p6/selected .cache/p10/pages .cache/p8/check10/candidates.jsonl .cache/p10/final11
+uv run --locked python -m pharmacy_mcp.presentation.tw_snapshot build .cache/p6/selected .cache/tw/r11.db --facts .cache/p10/final11/candidates.jsonl
+uv run --locked python scripts/tw_refresh.py replay .cache/tw/r11.db .cache/p10/final11 .cache/replay11.json
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/profiles11.json
+```
+
 ### r10 適應症與逐筆重播
 
 [本機 r10](architecture/audits/tw-20261214-r10.json)使用 r8 已取回的十份 TFDA 來源及 r9 的 127 列候選。新增 6 條完整欄位用語，區分有病因限制的咳嗽與喀痰、動暈病及感冒症狀群等。藥證適應症 3,332 → 3,343 列，涉及 3,216 → 3,226 張。仿單候選 127 → 211 列，涉及 115 → 199 張。兩類逐列比對舊資料均無遺失。22,281 張固定清單尚無獨立覆核紀錄。
@@ -199,11 +214,11 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r8.db .cache/cases
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第十二版、第十三版。第二步固定第十三版，用新版原始 TFDA 43 逐列重播 r10。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r10-v13.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第十二版、第十三版。第二步固定第十三版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v13.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
-  .cache/tw/r4.db .cache/tw/r10.db .cache/p6/selected/tfda-43.csv \
+  .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
   docs/architecture/audits/tw-profile-gaps-r4-v13.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \

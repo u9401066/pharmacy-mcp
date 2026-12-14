@@ -574,3 +574,37 @@ def test_full_section_disagreement_cannot_pass_through_shared_concept(tmp_path):
     )
     assert not indication_code(specific.replace("咽頭炎", "肺炎"))
     assert not indication_code("不適用於咳嗽、喀痰")
+
+
+def test_antibiotic_indication_keeps_all_restrictions(graph, tmp_path):
+    from pharmacy_mcp.domain.models.tw_facts import FactFilters, indication_code
+    from pharmacy_mcp.infrastructure.storage.tw_facts import query_facts
+    from pharmacy_mcp.infrastructure.storage.tw_graph import connect, metadata
+
+    text = "限用於一般抗生素無效，且具多重抗藥性之革蘭氏陰性菌之嚴重感染。"
+    for bad in [
+        "不" + text,
+        text.split("，且")[1],
+        text.replace("嚴重", ""),
+        text.replace("陰性", "陽性"),
+    ]:
+        assert indication_code(bad) is None
+    source = graph.parent / "tfda-37.csv"
+    source.write_text(
+        source.read_text(encoding="utf-8-sig").replace("高血壓。", text),
+        encoding="utf-8-sig",
+    )
+    target = tmp_path / "restriction.db"
+    build_graph(tmp_path, target)
+    db = connect(target)
+    try:
+        (row,) = query_facts(db, metadata(db), "P1", FactFilters(), 5)["results"]
+        assert row["label_scope"]["qualifiers"] == [
+            "severe_infection",
+            "multidrug_resistance",
+            "standard_antibiotics_ineffective",
+        ]
+        assert row["susceptibility"] == "not_assessed"
+        assert row["origin"] == "permit_field" and row["review"] == "unreviewed"
+    finally:
+        db.close()

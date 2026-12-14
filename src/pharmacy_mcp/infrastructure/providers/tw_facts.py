@@ -69,6 +69,11 @@ class TaiwanFactsProvider:
                         retrieved_at=row["observed_at"],
                     )
                 )
+        restrictions = []
+        if any(r.get("label_scope") for r in data["results"]):
+            restrictions.append(
+                "抗生素標示須連同所有適應症限制判讀。不可排列組合菌種與感染部位，亦未判斷個別菌株感受性或適用治療。"
+            )
         return ProviderResult(
             provider_id=self.descriptor.id,
             status=ResponseStatus.PARTIAL,
@@ -79,6 +84,7 @@ class TaiwanFactsProvider:
                 if retained
                 else []
             )
+            + restrictions
             + [
                 "僅供搜尋的未覆核候選。藥證欄位對照與仿單抽取分列。檢查否定、族群、比較條件及版本。未命中代表未知，不能據此判定安全或提供處方。"
             ],

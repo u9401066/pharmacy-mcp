@@ -12,6 +12,8 @@ from typing import Any, TextIO
 from pydantic import ValidationError
 
 from pharmacy_mcp.domain.models.tw_facts import (
+    ANTIBIOTIC_FIELDS,
+    ANTIBIOTIC_SCOPE,
     INDICATIONS,
     SYMPTOM_FIELDS,
     FactFilters,
@@ -22,6 +24,19 @@ from pharmacy_mcp.domain.models.tw_graph import normalize
 
 
 def _insert(db: sqlite3.Connection, fact: dict[str, Any]) -> None:
+    if fact["kind"] == "indication" and fact["concept"] in ANTIBIOTIC_SCOPE:
+        if fact["assertion"] != "affirmed":
+            raise ValueError("Unsupported antibiotic indication polarity")
+        if fact["origin"] == "label" and (
+            fact["section"] != "2"
+            or not db.execute(
+                "SELECT 1 FROM facts WHERE permit=? AND origin='permit_field' AND concept=?",
+                (fact["permit"], fact["concept"]),
+            ).fetchone()
+        ):
+            raise ValueError("No matching antibiotic indication field")
+        fact["label_scope"] = ANTIBIOTIC_SCOPE[fact["concept"]]
+        fact["susceptibility"] = "not_assessed"
     body = json.dumps(fact, sort_keys=True, ensure_ascii=False)
     key = hashlib.sha256(body.encode()).hexdigest()
     db.execute(
@@ -52,7 +67,9 @@ def add_indication(db: sqlite3.Connection, permit: str, row: int, text: str) -> 
                 "kind": "indication",
                 "assertion": "affirmed",
                 "concept": concept,
-                "extractor": "exact-field-v2",
+                "extractor": "exact-antibiotic-v1"
+                if concept in ANTIBIOTIC_SCOPE
+                else "exact-field-v2",
                 "review": "unreviewed",
             },
         )
@@ -61,7 +78,15 @@ def add_indication(db: sqlite3.Connection, permit: str, row: int, text: str) -> 
 def vocabulary_bytes() -> bytes:
     """The candidate fingerprint includes the exact indication vocabulary."""
     return json.dumps(
-        ["exact-field-v2", INDICATIONS, SYMPTOM_FIELDS], sort_keys=True
+        [
+            "exact-field-v2",
+            INDICATIONS,
+            SYMPTOM_FIELDS,
+            "exact-antibiotic-v1",
+            ANTIBIOTIC_FIELDS,
+            ANTIBIOTIC_SCOPE,
+        ],
+        sort_keys=True,
     ).encode()
 
 
