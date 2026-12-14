@@ -1,0 +1,113 @@
+{
+  "version": "tw-profile/81",
+  "base_sha256": "1880f70950905e38f06cda9db9e959aff0f47ac97d2f4b8bf68954b7c1eae2c7",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "grouped_prescription": {
+    "documents": [
+      {
+        "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第049170號",
+        "document_sha256": "0b41ca3c4a364da83525aebb58e6489da81518031bd4a559f240dfb1fe43f08c",
+        "observed_at": "2026-12-14T19:26:10.368705Z",
+        "locator": "詳細處方成分的處方標示及單一主成分表、1.1",
+        "role": "insert",
+        "rechecked_at": "2026-12-14T19:26:21.115427Z",
+        "repeat_sha256": "57098b31aa3c582eee7d5bbdbd906a014e5de66c2a31b663d2cc13ac9751bc10"
+      },
+      {
+        "url": "https://mcp.fda.gov.tw/insert/lablefiles/198f4fe9-2aa9-4ed6-9f80-817cc35633d4?c=2",
+        "document_sha256": "3a569df8eb938c89596987f7a6421acde30e1ff017cfb26325c1218f0fd6469e",
+        "observed_at": "2026-12-14T19:26:12.818466Z",
+        "locator": "p.1 外盒成分",
+        "role": "active_list",
+        "rechecked_at": "2026-12-14T19:26:24.471256Z",
+        "repeat_sha256": "3a569df8eb938c89596987f7a6421acde30e1ff017cfb26325c1218f0fd6469e"
+      },
+      {
+        "url": "https://mcp.fda.gov.tw/insert/lablefiles/53534911-8255-413c-9c53-98a51356735a_11?c=2",
+        "document_sha256": "8b8f89a5f1c41ef1890bc4d867007fd2b9d4729439b8540981e95bd960ce54d3",
+        "observed_at": "2026-12-14T19:26:10.095723Z",
+        "locator": "p.1 鋁箔",
+        "role": "appearance",
+        "rechecked_at": "2026-12-14T19:26:30.416599Z",
+        "repeat_sha256": "8b8f89a5f1c41ef1890bc4d867007fd2b9d4729439b8540981e95bd960ce54d3"
+      },
+      {
+        "url": "https://mcp.fda.gov.tw/insert/lablefiles/53534911-8255-413c-9c53-98a51356735a_1?c=2",
+        "document_sha256": "590cd72212e2ed804b27e6d8cd6e6d2cf5b8818c179be9a9a6d03855e4dae9de",
+        "observed_at": "2026-12-14T19:26:13.046139Z",
+        "locator": "p.1 瓶裝標籤",
+        "role": "nominal_only",
+        "rechecked_at": "2026-12-14T19:26:35.260110Z",
+        "repeat_sha256": "590cd72212e2ed804b27e6d8cd6e6d2cf5b8818c179be9a9a6d03855e4dae9de"
+      },
+      {
+        "url": "https://mcp.fda.gov.tw/insert/lablefiles/53534911-8255-413c-9c53-98a51356735a_4?c=2",
+        "document_sha256": "018c11cc74fe2da13be930576468077d6410c15737260024c7ddf076ca583697",
+        "observed_at": "2026-12-14T19:26:13.837837Z",
+        "locator": "p.1 外盒成分",
+        "role": "active_list",
+        "rechecked_at": "2026-12-14T19:26:41.364719Z",
+        "repeat_sha256": "018c11cc74fe2da13be930576468077d6410c15737260024c7ddf076ca583697"
+      },
+      {
+        "url": "https://mcp.fda.gov.tw/insert/lablefiles/53534911-8255-413c-9c53-98a51356735a_7?c=2",
+        "document_sha256": "32b575ab5186d920e8260c6e72b9d6c605ab01325e714c4d5f3d136b63c8c361",
+        "observed_at": "2026-12-14T19:26:15.939359Z",
+        "locator": "p.1 外盒成分",
+        "role": "active_list",
+        "rechecked_at": "2026-12-14T19:26:46.145317Z",
+        "repeat_sha256": "32b575ab5186d920e8260c6e72b9d6c605ab01325e714c4d5f3d136b63c8c361"
+      }
+    ],
+    "signatures": {
+      "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "22163611275805eb2a48e9db59e4cb2edfdefac741f3daef70715ce979426c2c",
+      "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "c86dce68b8fb3b22e17790d78e0a8cbf15c1ed2a62929bf362b80786ac9f4f6e"
+    },
+    "prior_stop": "missing_basis",
+    "finding": "詳細處方只列一組 Each capsule contains，八項主成分與 1.1、歷史仿單及三份 10 粒裝外盒逐項一致。TFDA 43 的七個空欄保留。",
+    "next_step": "每粒資料只適用於該證仿單。500 粒裝標籤未載基準，仍須查其適用版本及生效日。不可據此推定整方安全。",
+    "permit": "衛署藥製字第049170號",
+    "jurisdiction": "TW",
+    "effective_on": null,
+    "review": "unreviewed",
+    "scope": "label_formula_only",
+    "basis": "per_capsule",
+    "package_sha256": "2140a9c7988b076bc9fbca92c6e9305c080eb217853ae0b9f00c46040635a8f8",
+    "section_sha256": "cd9011edecffdea931c356bd1e4f9ff647b2fd4363d2b66284f0d308aa0fe6d9",
+    "detail_sha256": "9366bbb0e5187c4c24d6f73f58959bb19772b98815ddbf1e8d06c4c5e494cca3",
+    "names": {
+      "8810101000": "THIAMINE NITRATE",
+      "0400000810": "CHLORPHENIRAMINE MALEATE",
+      "4800001010": "DEXTROMETHORPHAN HBR",
+      "2820000450": "CAFFEINE ANHYDROUS",
+      "1212001813": "DL-METHYLEPHEDRINE HCL",
+      "8810200400": "RIBOFLAVIN (VIT B2)",
+      "2808000100": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+      "4800002800": "POTASSIUM GUAIACOLSULFONATE"
+    },
+    "printed_mg": {
+      "2808000100": "300",
+      "0400000810": "2.5",
+      "4800001010": "15",
+      "1212001813": "10",
+      "4800002800": "60",
+      "2820000450": "30",
+      "8810101000": "8",
+      "8810200400": "3"
+    },
+    "history": [
+      {
+        "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_7a8c0888-ec8f-4b5f-86c1-45508975a6ae",
+        "document_sha256": "a6b07c75789f29cb60dc2faaafc2a2104dcbb3bde93f51b3f0ae3b29baa6bf83",
+        "observed_at": "2026-12-14T19:26:58.684586Z",
+        "locator": "第 1 頁證號及左欄成分",
+        "role": "insert",
+        "rechecked_at": "2026-12-14T19:27:20.031429Z",
+        "repeat_sha256": "a6b07c75789f29cb60dc2faaafc2a2104dcbb3bde93f51b3f0ae3b29baa6bf83",
+        "filename": "服舒感朗膠囊仿單-108-09-03.pdf",
+        "printed": "每膠囊含"
+      }
+    ]
+  }
+}

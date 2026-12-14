@@ -161,11 +161,21 @@ async def replay():
     packages = {
         p: item for batch in book.package_batches() for p, item in batch.permits.items()
     }
+    group = book.grouped_prescription
+    if (
+        not group
+        or group.permit != "衛署藥製字第049170號"
+        or group.permit not in packages
+    ):
+        raise ValueError("Missing grouped prescription")
     additional.extend(
         (
             p,
             e.previous_mapping
-            if e.stop and p not in book.capsule_variants and p not in maleates
+            if e.stop
+            and p not in book.capsule_variants
+            and p not in maleates
+            and p != group.permit
             else "mapped",
             None,
             None,
@@ -954,6 +964,37 @@ async def replay():
             multi.update(maleate_check=evidence, prior_page_stop=prior_stop)
             if panel.stop:
                 multi["formulation_stop"] = panel.stop
+        elif permit == group.permit:
+            refs = {(s.uri, s.version) for s in response.sources}
+            prior = packages[permit]
+            if (
+                product["grouped_prescription"] != group.model_dump(mode="json")
+                or product["prior_package_review"]
+                != prior.model_dump(mode="json", exclude_unset=True)
+                or product["prior_package_stop"]["reason"] != "missing_basis"
+                or product.get("formulation_stop")
+                or product["us_references"]
+                or len(product["components"]) != 8
+                or sum(not c["raw"]["處方標示"] for c in product["components"]) != 7
+                or len(product["interaction_queries"]) != len(product["mechanisms"])
+                or len(product["mechanisms"]) != 8
+                or {q["query"] for q in product["interaction_queries"]}
+                != set(product["mechanisms"])
+                or not any(group.next_step in w for w in response.warnings)
+                or any((d.url, d.document_sha256) not in refs for d in prior.documents)
+                or any(
+                    (d.url, h) not in refs
+                    for d in [*group.documents, *group.history]
+                    for h in (d.document_sha256, d.repeat_sha256)
+                )
+            ):
+                raise ValueError("Changed capsule grouping or raw fields")
+            for field in (
+                "prior_package_stop",
+                "prior_package_review",
+                "grouped_prescription",
+            ):
+                multi[field] = product[field]
         elif permit in book.capsule_variants:
             shell = book.capsule_variants[permit]
             package = packages[permit]

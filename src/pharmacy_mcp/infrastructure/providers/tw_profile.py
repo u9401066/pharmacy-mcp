@@ -90,8 +90,9 @@ _MECHANISMS = (
     "20261214au",
     "20261214av",
     "20261214aw",
+    "20261214ax",
 )
-_MECHANISM_ROOT = "d6890ce58b8376a12108ffa4f86e53a85b119469a23094f37f504c511bd0fb6a"
+_MECHANISM_ROOT = "abfcde07026033bacfe121fc5dcbee5bf3f858424f1656610b15d5158447cc53"
 
 
 def _pinned_mechanisms() -> dict[str, bytes]:
@@ -498,8 +499,12 @@ class TaiwanProfileProvider:
                         ref["url"],
                         ref["document_sha256"],
                     )
-            if capsule := p.get("capsule_variants") or p.get("maleate_check"):
-                for panel in capsule["documents"]:
+            if (
+                capsule := p.get("capsule_variants")
+                or p.get("maleate_check")
+                or p.get("grouped_prescription")
+            ):
+                for panel in [*capsule["documents"], *capsule.get("history", [])]:
                     for key in ("document_sha256", "repeat_sha256"):
                         cite(
                             p["permit"] + " · " + panel["locator"],

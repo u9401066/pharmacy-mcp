@@ -557,6 +557,51 @@ class PaymentPanel(PaymentFile):
     components: list[str]
 
 
+class GroupedPrescription(BoundPanel):
+    """Keep the eight-row label basis separate from the sparse export column."""
+
+    permit: Literal["衛署藥製字第049170號"]
+    jurisdiction: Literal["TW"]
+    effective_on: None
+    review: Literal["unreviewed"]
+    scope: Literal["label_formula_only"]
+    basis: Literal["per_capsule"]
+    prior_stop: Literal["missing_basis"]
+    package_sha256: Digest
+    section_sha256: Digest
+    detail_sha256: Digest
+    names: dict[Code, str]
+    printed_mg: dict[Code, str]
+    history: tuple[PreviousInsert]
+
+    def matches(self, record: dict[str, Any], result: dict[str, Any]) -> bool:
+        if record["permit"] != self.permit or not super().matches(record, result):
+            return False
+        items = result["components"]
+        page = result.get("page_stop", {})
+        return (
+            result["mapping"] == "ambiguous"
+            and page.get("reason") == self.prior_stop
+            and rows_digest([result.get("package_review", {})]) == self.package_sha256
+            and len(items) == len({c["ingredient"] for c in items}) == 8
+            and len(self.names) == 8
+            and {c["raw"]["成分代碼"] for c in items}
+            == self.printed_mg.keys()
+            == self.names.keys()
+            and all(
+                c["mapping_status"] == "matched"
+                and raw["成分名稱"] == self.names[code]
+                and raw["含量單位"] == "MG"
+                and Decimal(raw["含量"]) == Decimal(self.printed_mg[code])
+                and raw["處方標示"]
+                == ("Each capsule contains：" if code == "8810101000" else "")
+                for c in items
+                for raw in [c["raw"]]
+                for code in [raw["成分代碼"]]
+            )
+        )
+
+
 class PrescriptionPanel(BoundPanel):
     """Only identical detailed prescriptions, never a spelling alias."""
 

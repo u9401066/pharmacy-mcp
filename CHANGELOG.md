@@ -8,6 +8,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Taiwan v81](docs/curation.md#grouped-prescription) binds eight active ingredients on 049170 to one per-capsule table with matching insert evidence. Preserve seven blank source markers. The frozen cohort reaches 1,231 of 1,402 with no regressions.
+
 - [Azole source history](docs/curation.md#azole-history) links 18 insert documents and four package images to four unresolved permits. Preserve the historical PDF bearing a different permit and dosage form. Evidence package 2026.12.14.80.2.
 
 - Split the offline evidence into a version-pinned local distribution. Verify each JSON against Git, check the installed digest and report combined artifact sizes. Both wheels are required.

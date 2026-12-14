@@ -18,6 +18,7 @@ from pharmacy_mcp.domain.models.tw_columns import (
     ColumnDocument,
     CrossCheckedImprint,
     GramPanel,
+    GroupedPrescription,
     MaleateNames,
     PanelComparison,
     PaymentComparison,
@@ -636,6 +637,7 @@ class MechanismBatch(Strict):
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
     comparisons: dict[str, PanelComparison] = Field(default_factory=dict)
+    grouped_prescription: GroupedPrescription | None = None
     prescription: PrescriptionPanel | None = None
     payment_checks: dict[str, PaymentComparison] = Field(default_factory=dict)
     basis_checks: dict[str, GramPanel | TabletPanel] = Field(default_factory=dict)
@@ -716,6 +718,7 @@ class MechanismBatch(Strict):
         "tw-profile/78",
         "tw-profile/79",
         "tw-profile/80",
+        "tw-profile/81",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -811,6 +814,7 @@ class Profiles(Strict):
         "tw-profile/78",
         "tw-profile/79",
         "tw-profile/80",
+        "tw-profile/81",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -827,6 +831,7 @@ class Profiles(Strict):
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
     comparisons: dict[str, PanelComparison] = Field(default_factory=dict)
+    grouped_prescription: GroupedPrescription | None = None
     prescription: PrescriptionPanel | None = None
     payment_checks: dict[str, PaymentComparison] = Field(default_factory=dict)
     basis_checks: dict[str, GramPanel | TabletPanel] = Field(default_factory=dict)
@@ -990,6 +995,7 @@ class Profiles(Strict):
                 ("tw-profile/77", "tw-profile/78"),
                 ("tw-profile/78", "tw-profile/79"),
                 ("tw-profile/79", "tw-profile/80"),
+                ("tw-profile/80", "tw-profile/81"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1152,6 +1158,18 @@ class Profiles(Strict):
             result.citrate = deepcopy(batch.citrate)
         elif batch.citrate:
             raise ValueError("Unexpected citrate evidence")
+        if batch.version == "tw-profile/81":
+            if (
+                batch.entries
+                or self.grouped_prescription
+                or not batch.grouped_prescription
+                or rows_digest([batch.grouped_prescription.model_dump(mode="json")])
+                != "d16609de1465072012c8386cc63c8aefaf595a903b0d74e30b0e40abfe8b06c7"
+            ):
+                raise ValueError("Changed grouped prescription")
+            result.grouped_prescription = deepcopy(batch.grouped_prescription)
+        elif batch.grouped_prescription:
+            raise ValueError("Unexpected grouped prescription")
         if batch.version == "tw-profile/78":
             if (
                 batch.entries
@@ -1489,6 +1507,7 @@ class Profiles(Strict):
             and not batch.capsule_variants
             and not batch.comparisons
             and not batch.payment_checks
+            and not batch.grouped_prescription
             and not batch.prescription
             and not batch.basis_checks
             and not batch.registered_salt
@@ -2502,17 +2521,28 @@ class Profiles(Strict):
                         and note.matches(record, result)
                     ):
                         result["spelling_check"] = note.model_dump(mode="json")
-                    capsule = self.capsule_variants.get(record["permit"])
-                    if not capsule or not capsule.matches(record, result):
-                        return result
-                    result["prior_package_review"] = result.pop("package_review")
-                    result["capsule_variants"] = capsule.model_dump(mode="json")
-                    result["variant_rows"] = {
-                        mark: [
-                            c["row"] for c in components if c["raw"]["處方標示"] == mark
-                        ]
-                        for mark in sorted({c["raw"]["處方標示"] for c in components})
-                    }
+                    grouped = self.grouped_prescription
+                    if grouped and grouped.permit == record["permit"]:
+                        if not grouped.matches(record, result):
+                            return result
+                        result["grouped_prescription"] = grouped.model_dump(mode="json")
+                        result["prior_package_review"] = result.pop("package_review")
+                    else:
+                        capsule = self.capsule_variants.get(record["permit"])
+                        if not capsule or not capsule.matches(record, result):
+                            return result
+                        result["prior_package_review"] = result.pop("package_review")
+                        result["capsule_variants"] = capsule.model_dump(mode="json")
+                        result["variant_rows"] = {
+                            mark: [
+                                c["row"]
+                                for c in components
+                                if c["raw"]["處方標示"] == mark
+                            ]
+                            for mark in sorted(
+                                {c["raw"]["處方標示"] for c in components}
+                            )
+                        }
                 if "page_stop" in result:
                     result["prior_package_stop"] = result.pop("page_stop")
                     result.pop("formulation_stop")

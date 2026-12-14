@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/80"
+    assert data["schema"] == "tw-profile/81"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -8430,3 +8430,252 @@ def test_changed_package_image_requires_new_review(monkeypatch, tmp_path):
     monkeypatch.setattr(history, "paired", lambda *_: ([], [b"changed", b"changed"]))
     with pytest.raises(ValueError, match="Review changed"):
         history.panel(tmp_path, history.TYFEND, record)
+
+
+def test_group_basis_does_not_fill_export_rows_or_survive_drift():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    # r12 TFDA 36/37/39/43 projection, retaining original row ids and blank markers.
+    record = {
+        "permit": "衛署藥製字第049170號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 66302,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": "服舒感朗膠囊",
+                    "劑型": "膠囊劑",
+                    "有效日期": "2027/11/23",
+                    "申請商名稱": "美西製藥有限公司",
+                    "申請商統一編號": "85610030",
+                    "異動日期": "2023/03/16",
+                    "發證日期": "2007/11/23",
+                    "舊證字號": "",
+                    "英文品名": "Fusukenron Capsules",
+                    "製程": "",
+                    "製造商名稱": "美西製藥有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 21841,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": "服舒感朗膠囊",
+                    "劑型": "膠囊劑",
+                    "申請商名稱": "美西製藥有限公司",
+                    "申請商統一編號": "85610030",
+                    "異動日期": "2023/03/16",
+                    "發證日期": "2007/11/23",
+                    "英文品名": "Fusukenron Capsules",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "美西製藥有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 23283,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/198f4fe9-2aa9-4ed6-9f80-817cc35633d4?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/53534911-8255-413c-9c53-98a51356735a_11?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/53534911-8255-413c-9c53-98a51356735a_1?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/53534911-8255-413c-9c53-98a51356735a_4?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/53534911-8255-413c-9c53-98a51356735a_7?c=2",
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第049170號"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 106569,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "8.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "8810101000",
+                    "成分名稱": "THIAMINE NITRATE",
+                    "處方標示": "Each capsule contains：",
+                },
+            },
+            {
+                "source": 43,
+                "row": 106570,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "2.500000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "",
+                },
+            },
+            {
+                "source": 43,
+                "row": 106571,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "15.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "4800001010",
+                    "成分名稱": "DEXTROMETHORPHAN HBR",
+                    "處方標示": "",
+                },
+            },
+            {
+                "source": 43,
+                "row": 106572,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "30.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "",
+                },
+            },
+            {
+                "source": 43,
+                "row": 106573,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "10.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "1212001813",
+                    "成分名稱": "DL-METHYLEPHEDRINE HCL",
+                    "處方標示": "",
+                },
+            },
+            {
+                "source": 43,
+                "row": 106574,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "3.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "8810200400",
+                    "成分名稱": "RIBOFLAVIN (VIT B2)",
+                    "處方標示": "",
+                },
+            },
+            {
+                "source": 43,
+                "row": 106575,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "300.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "",
+                },
+            },
+            {
+                "source": 43,
+                "row": 106576,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "60.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "4800002800",
+                    "成分名稱": "POTASSIUM GUAIACOLSULFONATE",
+                    "處方標示": "",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [],
+        "facts_truncated": False,
+    }
+    old, version = load_profiles("20261214aw")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214ax.json")
+    )
+    book = old.extend(batch, version)
+    before = old.resolve(record)
+    assert before["formulation_stop"] == "missing_basis" and not before["mechanisms"]
+    product = book.resolve(record)
+    assert product["mapping"] == "mapped" and len(product["interaction_queries"]) == 8
+    assert product["prior_package_review"] == before["package_review"]
+    assert product["prior_package_stop"] == before["page_stop"]
+    group = product["grouped_prescription"]
+    assert group["scope"] == "label_formula_only" and group["basis"] == "per_capsule"
+    assert group["printed_mg"]["2808000100"] == "300"
+    assert sum(not c["raw"]["處方標示"] for c in product["components"]) == 7
+    assert product["components"] == before["components"]
+    for key, value in [
+        ("處方標示", "Each capsule contains："),
+        ("含量", "60.1"),
+        ("含量單位", "G"),
+        ("成分代碼", "2808000100"),
+    ]:
+        changed = deepcopy(record)
+        changed["edges"][-1]["attributes"][key] = value
+        result = book.resolve(changed)
+        assert "grouped_prescription" not in result and not result["mechanisms"]
+    for flag in ("edges_truncated", "facts_truncated"):
+        result = book.resolve({**record, flag: True})
+        assert (
+            not result["interaction_queries"] and "grouped_prescription" not in result
+        )
+    batch.grouped_prescription.printed_mg["4800002800"] = "61"
+    with pytest.raises(ValueError, match="Changed grouped"):
+        old.extend(batch, version)
+
+
+def test_grouped_table_rejects_duplicate_or_partially_specified_groups(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from tw_profile_verify import grouped_rows
+
+    cols = ["成分類別", "成分代碼", "成分名稱", "含量描述", "含量", "單位"]
+    header = "".join(f'<th scope="col">{k}</th>' for k in cols)
+    body = ""
+    for n in range(8):
+        cells = ["主成分", str(1000000000 + n), "example", "1.000000", "", "MG"]
+        body += (
+            "<tr>"
+            + "".join(
+                f'<td data-label="{k}">{v}</td>'
+                for k, v in zip(cols, cells, strict=True)
+            )
+            + "</tr>"
+        )
+    heading = '<table class="table"><thead><tr><th scope="col">處方標示</th><td>Each capsule contains：</td></tr></thead></table>'
+    block = f'<div data_popup="popup-element">{heading}<table class="table"><thead><tr>{header}</tr></thead><tbody>{body}</tbody></table><a data-popup_close="popup-element"></a></div>'
+    assert len(grouped_rows(block)[0]) == 8
+    for bad in (
+        block.replace(heading, heading * 2),
+        block.replace("capsule", "tablet"),
+        block.replace("1000000001", "1000000000"),
+        block.replace(">MG<", "><", 1),
+        block.replace(">主成分<", ">賦形劑<", 1),
+    ):
+        with pytest.raises(ValueError):
+            grouped_rows(bad)

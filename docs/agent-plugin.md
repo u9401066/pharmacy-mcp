@@ -138,6 +138,8 @@ Graphviz 只用於渲染。圖會合併相同顯示內容並節錄長文字，�
 
 查 products[].solution_unit.basis 區分 oral_ml 和 concentrate_ml，再讀 mixed_mg_per_ml。仿單 10.2 的體外機制與 ddi[].study_scope 所指的成分研究分開解讀。沒有分子標的證據時保持 unknown，不可推論臨床可替代性。
 
+當 [grouped_prescription](curation.md#grouped-prescription) 存在，依 `basis` 和 `printed_mg` 查這份仿單的單位與成分碼。保留 `components[].raw` 空欄和 `prior_package_review` 版本限制。不可把這一證的分組沿用到其他藥證，也不能由單一成分研究斷定複方安全。
+
 若有 [panel_comparison](curation.md#panel-comparisons)，分開引用來源及適用基準。仍遵守原始停止原因，禁止產生交互作用配對。
 
 讀到 basis_check 時，先核對[成分計量基準](curation.md#formula-basis)。020125 只提供每公克成分，不能當成每瓶或每包。049524 須指定 day 或 night，夜錠另列的 chlorpheniramine 不得套給日錠。

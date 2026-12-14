@@ -1643,6 +1643,127 @@ def verify_payment(folder, payment, salt=False):
         raise ValueError("Changed payment periods")
 
 
+def grouped_rows(html):
+    """Only an isolated prescription heading followed by one complete active table."""
+    from html import unescape
+
+    start = 'data_popup="popup-element">'
+    end = 'data-popup_close="popup-element"'
+    if html.count(start) != 1 or html.count(end) != 1:
+        raise ValueError("Ambiguous prescription section")
+    block, sep, _ = html.split(start)[1].partition(end)
+    tables = re.findall(r'<table class="table">(.*?)</table>', block, re.S)
+    if (
+        not sep
+        or len(tables) != 2
+        or block.count("<table") != 2
+        or re.search(r"<(?:script|style|img|svg|iframe)\b|rowspan|colspan", block, re.I)
+        or "".join(tables[0].split())
+        != '<thead><tr><thscope="col">處方標示</th><td>Eachcapsulecontains：</td></tr></thead>'
+    ):
+        raise ValueError("Ambiguous prescription heading")
+    cols = ["成分類別", "成分代碼", "成分名稱", "含量描述", "含量", "單位"]
+    header, sep, body = tables[1].partition("<tbody>")
+    if not sep or re.findall(r'<th scope="col">([^<]+)</th>', header) != cols:
+        raise ValueError("Changed prescription columns")
+    rows = {}
+    for tr in re.findall(r"<tr>(.*?)</tr>", body, re.S):
+        cells = re.findall(r'<td data-label="([^"]+)">([^<]*)</td>', tr)
+        if [k for k, _ in cells] != cols or tr.count("<td") != 6:
+            raise ValueError("Missing prescription cells")
+        kind, code, name, value, description, unit = [unescape(v) for _, v in cells]
+        if (
+            kind != "主成分"
+            or code in rows
+            or description
+            or unit != "MG"
+            or not re.fullmatch(r"[0-9]+\.[0-9]{6}", value)
+        ):
+            raise ValueError("Ambiguous prescription row")
+        rows[code] = (name, value)
+    if len(rows) != 8 or body.count("<tr") != 8 or body.count("<td") != 48:
+        raise ValueError("Incomplete prescription group")
+    return rows, sha256(block.encode()).hexdigest()
+
+
+def verify_grouped_prescription(folder, book):
+    from decimal import Decimal
+
+    from tw_insert_history import pair
+    from tw_small_products import extract
+
+    group = book.grouped_prescription
+    if not group:
+        return
+    permit = group.permit
+    (package,) = [
+        b.permits[permit] for b in book.package_batches() if permit in b.permits
+    ]
+    page, *boxes = group.documents
+    (paper,) = group.history
+
+    def read(doc, name):
+        raw = []
+        for tag, digest in (
+            ("first", doc.document_sha256),
+            ("again", doc.repeat_sha256),
+        ):
+            data = (folder / f"group-{tag}-049170-{name}").read_bytes()
+            if (
+                sha256(data).hexdigest() != digest
+                or doc.observed_at >= doc.rechecked_at
+            ):
+                raise ValueError("Changed capsule group source")
+            raw.append(data)
+        if name.endswith(".pdf") and (
+            raw[0] != raw[1] or not raw[0].startswith(b"%PDF-")
+        ):
+            raise ValueError("Recheck packaging or historical insert")
+        return raw
+
+    pages = read(page, "0.html")
+    if pair(permit, *pages)["links"] != [
+        {"url": paper.url, "filename": paper.filename}
+    ]:
+        raise ValueError("Changed capsule history")
+    read(paper, "h0.pdf")
+    for i, (doc, old) in enumerate(zip(boxes, package.documents[2:], strict=True), 1):
+        if (doc.url, doc.document_sha256) != (old.url, old.document_sha256):
+            raise ValueError("Unbound packaging observation")
+        read(doc, f"{i}.pdf")
+    for old in package.documents[:2]:
+        raw = (folder / f"panel-{old.document_sha256}.html").read_bytes()
+        if sha256(raw).hexdigest() != old.document_sha256 or old.url != page.url:
+            raise ValueError("Changed capsule baseline")
+        pages.append(raw)
+    expected = {
+        code: (name, format(Decimal(group.printed_mg[code]), ".6f"))
+        for code, name in group.names.items()
+    }
+    printed = {
+        "2808000100": "Acetaminophen",
+        "0400000810": "ChlorpheniramineMaleate",
+        "4800001010": "Dextromethorphanhydrobromide",
+        "1212001813": "dl-Methylephedrinehydrochloride",
+        "4800002800": "PotassiumGuaiacolSulfonate",
+        "2820000450": "CaffeineAnhydrous",
+        "8810101000": "ThiamineNitrate",
+        "8810200400": "Riboflavin",
+    }
+    for raw in pages:
+        active = extract(permit, raw)
+        line = "有效成分及含量每膠囊含：" + "".join(
+            name + group.printed_mg[code] + "mg" for code, name in printed.items()
+        )
+        if (
+            sha256(active.encode()).hexdigest() != group.section_sha256
+            or re.sub(r"\.{2,}", "", active) != line
+            or grouped_rows(raw.decode("utf-8-sig")) != (expected, group.detail_sha256)
+        ):
+            raise ValueError("Changed capsule table, basis or amounts")
+    print("049170: 4 pages, 8 active rows, 5 packaging files and one historical insert")
+
+
 def verify_prescription(folder, book):
     from decimal import Decimal
 
@@ -2442,6 +2563,7 @@ def main():
     verify_imprints(args.folder, book)
     verify_comparisons(args.folder, book)
     verify_prescription(args.folder, book)
+    verify_grouped_prescription(args.folder, book)
     verify_spelling(args.folder, book)
     if book.am404:
         verify_studies(args.folder, book.am404, "am404", (0, 1, 1, 1))
