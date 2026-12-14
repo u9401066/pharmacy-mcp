@@ -14,6 +14,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     AluminumFormula,
     BatchWithStops,
     CoughFormula,
+    DeclarationStop,
     DeclaredFormula,
     EmbeddedFormula,
     ExtractFormula,
@@ -134,7 +135,10 @@ async def replay():
         (
             p,
             "incomplete"
-            if isinstance(stops[p], (ExtractStop, ProductNameStop, PreparationStop))
+            if isinstance(
+                stops[p],
+                (ExtractStop, ProductNameStop, PreparationStop, DeclarationStop),
+            )
             else "ambiguous",
             None,
             None,
@@ -294,18 +298,26 @@ async def replay():
                 raise ValueError(f"Missing salt conflict for {permit}")
         entry = formulas.get(permit) or stops.get(permit)
         multi = {}
-        if isinstance(entry, (DeclaredFormula, PreparationStop)):
+        if isinstance(entry, (DeclaredFormula, PreparationStop, DeclarationStop)):
             refs = {(s.uri, s.version) for s in response.sources}
             if not all(
                 (v.url, v.document_sha256) in refs for v in entry.references.values()
             ):
                 raise ValueError("Missing preparation references")
+            if (
+                isinstance(entry, DeclarationStop)
+                and entry.box
+                and (entry.box.url, entry.box.document_sha256) not in refs
+            ):
+                raise ValueError("Missing packaging evidence")
             if isinstance(entry, DeclaredFormula):
                 name = DECLARATIONS[entry.code][1]
                 material = product["materials"][name]
                 excluded = {name}
                 if entry.code == "8816000152":
                     excluded.add("ascorbic acid")
+                if entry.code == "8810102510":
+                    excluded.update({"fursultiamine", "thiamine"})
                 if (
                     material["pure_ingredient_mg"] is not None
                     or excluded.intersection(product["mechanisms"])
@@ -349,6 +361,7 @@ async def replay():
                 AluminumFormula,
                 DeclaredFormula,
                 PreparationStop,
+                DeclarationStop,
             ),
         ):
             if not any(

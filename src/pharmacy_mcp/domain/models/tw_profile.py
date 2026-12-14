@@ -423,6 +423,7 @@ class Profiles(Strict):
         "tw-profile/31",
         "tw-profile/32",
         "tw-profile/33",
+        "tw-profile/34",
     ]
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
@@ -692,6 +693,7 @@ class Profiles(Strict):
                 ("tw-profile/30", "tw-profile/31"),
                 ("tw-profile/31", "tw-profile/32"),
                 ("tw-profile/32", "tw-profile/33"),
+                ("tw-profile/33", "tw-profile/34"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
             or bool(self.variants)
@@ -713,6 +715,7 @@ class Profiles(Strict):
                     "tw-profile/31",
                     "tw-profile/32",
                     "tw-profile/33",
+                    "tw-profile/34",
                 }
             )
             or len(self.combinations)
@@ -731,6 +734,7 @@ class Profiles(Strict):
                 "tw-profile/31": 12,
                 "tw-profile/32": 13,
                 "tw-profile/33": 14,
+                "tw-profile/34": 15,
             }.get(batch.version, 0)
             or (
                 self.product_checks is not None
@@ -744,7 +748,8 @@ class Profiles(Strict):
             or (batch.version == "tw-profile/26") != isinstance(batch, MultiBatch)
             or (batch.version == "tw-profile/27") != isinstance(batch, ExtractBatch)
             or (batch.version == "tw-profile/29") != isinstance(batch, CoughBatch)
-            or (batch.version == "tw-profile/33") != isinstance(batch, PreparationBatch)
+            or (batch.version in ("tw-profile/33", "tw-profile/34"))
+            != isinstance(batch, PreparationBatch)
             or (batch.version == "tw-profile/32") != isinstance(batch, AluminumBatch)
             or (batch.version == "tw-profile/31") != isinstance(batch, ObservedBatch)
             or (batch.version == "tw-profile/30") != isinstance(batch, ProductNameBatch)
@@ -799,7 +804,10 @@ class Profiles(Strict):
                 raise ValueError("Unverified prior salt stop or conflicting name")
             code_index.update(dict.fromkeys(ALUMINUM_CODES, ALUMINUM_NAME))
         if isinstance(batch, PreparationBatch):
-            for code, (_, material) in DECLARATIONS.items():
+            for code in {
+                f.code for f in batch.permits.values() if isinstance(f, DeclaredFormula)
+            }:
+                material = DECLARATIONS[code][1]
                 if code in code_index or material in self.ingredients:
                     raise ValueError("Conflicting preparation code")
                 code_index[code] = material
@@ -843,6 +851,7 @@ class Profiles(Strict):
                 "tw-profile/31",
                 "tw-profile/32",
                 "tw-profile/33",
+                "tw-profile/34",
                 "tw-profile/16",
                 "tw-profile/17",
                 "tw-profile/18",

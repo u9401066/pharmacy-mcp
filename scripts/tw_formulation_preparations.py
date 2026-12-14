@@ -112,11 +112,11 @@ def parse_ingredients(p, active):
     return basis, code, unii, amounts
 
 
-def evidence(folder, p, note, refs, keys):
+def label_pair(folder, p, note, prefix):
     html = note["section"] == "1.1"
     suffix = ".html" if html else ".pdf"
     first, last = [
-        check_file(folder / f"prep-{t}-{p}{suffix}", note[t])
+        check_file(folder / f"{prefix}-{t}-{p}{suffix}", note[t])
         for t in ("first", "latest")
     ]
     common = dict(
@@ -143,6 +143,15 @@ def evidence(folder, p, note, refs, keys):
                 != note["indication_sha256"]
             ):
                 raise ValueError("Changed label sections")
+        return common, active
+    if first != last or not first.startswith(b"%PDF-"):
+        raise ValueError("Changed PDF")
+    return common, None
+
+
+def evidence(folder, p, note, refs, keys):
+    common, active = label_pair(folder, p, note, "prep")
+    if active is not None:
         basis, code, unii, amounts = parse_ingredients(p, active)
         return DeclaredFormula(
             **common,
@@ -152,8 +161,6 @@ def evidence(folder, p, note, refs, keys):
             reference_unii=unii,
             references={k: v for k, v in refs.items() if k.startswith(unii)},
         )
-    if first != last or not first.startswith(b"%PDF-"):
-        raise ValueError("Changed PDF")
     if note["reason"] == "equivalent_mass":
         return None
     conflict = note["reason"] == "identity_conflict"

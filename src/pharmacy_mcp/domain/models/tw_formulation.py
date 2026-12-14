@@ -1553,6 +1553,8 @@ class RegistryObservation(BaseModel):
 # Exact, versioned product declarations. An ingredient lookup is not a
 # quantitative assay of the formulation or a source of molecular effects.
 DECLARATIONS = {
+    "4800003250": ("TERPIN HYDRATE", "terpin hydrate"),
+    "8810102510": ("FURSULTIAMINE HYDROCHLORIDE", "fursultiamine hydrochloride"),
     "8832000200": ("HESPERIDIN (VIT P)", "hesperidin"),
     "8816000152": ("COATED ASCORBIC ACID (VIT.C)", "coated ascorbic acid"),
 }
@@ -1561,17 +1563,23 @@ DECLARATIONS = {
 class DeclaredFormula(Formula, ObservedSource):
     section: Literal["1.1"]
     method: Literal["html_active_section"]
-    mg_by_code: dict[Code, Amount] = Field(min_length=7, max_length=11)
-    code: Literal["8832000200", "8816000152"]
-    reference_unii: Literal["E750O06Y6O", "PQ6CK8PD0R"]
+    mg_by_code: dict[Code, Amount] = Field(min_length=5, max_length=11)
+    code: Literal["8832000200", "8816000152", "4800003250", "8810102510"]
+    reference_unii: Literal["E750O06Y6O", "PQ6CK8PD0R", "S3V868548T", "T3557LWB27"]
     references: dict[str, RegistryObservation]
 
     def compatible_form(self) -> bool:
         return (
-            super().compatible_form()
+            (
+                self.form == "軟膠囊劑"
+                if self.code == "8810102510"
+                else super().compatible_form()
+            )
             and self.mg_by_code.keys() & DECLARATIONS.keys() == {self.code}
             and (self.code, self.reference_unii, self.basis, len(self.mg_by_code))
             in {
+                ("4800003250", "S3V868548T", "tablet", 6),
+                ("8810102510", "T3557LWB27", "capsule", 5),
                 ("8832000200", "E750O06Y6O", "tablet", 11),
                 ("8832000200", "E750O06Y6O", "capsule", 7),
                 ("8816000152", "PQ6CK8PD0R", "tablet", 7),
@@ -1635,6 +1643,69 @@ class PreparationStop(ObservedSource):
         return None
 
 
+class DeclarationStop(ObservedSource):
+    section: Literal["PDF p.1", "1.1"]
+    reason: Literal[
+        "product_name_conflict", "unverified_alias", "ingredient_name_conflict"
+    ]
+    code: Code
+    registered: str
+    label_name: str
+    label_basis: Literal["capsule", "tablet", "mL"]
+    label_amount: Amount
+    label_unit: Literal["mg"]
+    next_step: str = Field(min_length=1)
+    printed_permit: str
+    differences: dict[str, tuple[str, str]] = Field(min_length=1)
+    references: dict[str, RegistryObservation]
+    box: RegistryObservation | None
+    product_hashes: dict[Digest, Digest]
+
+    def valid_link(self, permit: str) -> bool:
+        return self.printed_permit == permit and super().valid_link(permit)
+
+    def source_conflict(self, record: dict[str, Any]) -> str | None:
+        if reason := super().source_conflict(record):
+            return reason
+        product = [e["attributes"] for e in record["edges"] if e["source"] == 37]
+        if rows_digest(product) != self.product_hashes.get(
+            record["formula_exports"]["37"]
+        ):
+            return "product_version"
+        if self.box:
+            for edge in record["edges"]:
+                source = edge["source"]
+                attrs = edge["attributes"]
+                if source == 39 and attrs.get("box_urls") != [self.box.url]:
+                    return "box_version"
+                if (
+                    source == 37
+                    and self.reason == "product_name_conflict"
+                    and any(
+                        attrs[field] != pair[0]
+                        for field, pair in self.differences.items()
+                        if field in attrs
+                    )
+                ):
+                    return "product_version"
+        return None
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        matches = [r for r in rows if r["成分代碼"] == self.code]
+        if len(matches) != 1:
+            return "component_set"
+        row = matches[0]
+        if row["成分名稱"] != self.registered:
+            return "name_mismatch"
+        if (
+            row["含量單位"] != "MG"
+            or not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", row["含量"])
+            or Decimal(row["含量"]) != Decimal(self.label_amount)
+        ):
+            return "amount"
+        return None
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[
@@ -1656,6 +1727,7 @@ class FormulationBatch(BaseModel):
         "tw-profile/31",
         "tw-profile/32",
         "tw-profile/33",
+        "tw-profile/34",
     ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
@@ -1702,10 +1774,13 @@ class FormulationBatch(BaseModel):
             raise ValueError("Missing observed products")
         if self.version == "tw-profile/32" and not isinstance(self, AluminumBatch):
             raise ValueError("Missing substance references")
-        if self.version == "tw-profile/33" and not isinstance(self, PreparationBatch):
+        if self.version in ("tw-profile/33", "tw-profile/34") and not isinstance(
+            self, PreparationBatch
+        ):
             raise ValueError("Missing preparation evidence")
         allowed = {
             "tw-profile/33": (DeclaredFormula,),
+            "tw-profile/34": (DeclaredFormula,),
             "tw-profile/32": (AluminumFormula,),
             "tw-profile/31": (ServingFormula,),
             "tw-profile/30": (ProductNameFormula,),
@@ -1873,8 +1948,8 @@ class AluminumBatch(FormulationBatch):
 
 
 class PreparationBatch(FormulationBatch):
-    version: Literal["tw-profile/33"]
-    stops: dict[str, PreparationStop] = Field(min_length=1)
+    version: Literal["tw-profile/33", "tw-profile/34"]
+    stops: dict[str, PreparationStop | DeclarationStop] = Field(min_length=1)
 
     @model_validator(mode="after")
     def verify_preparations(self) -> PreparationBatch:
@@ -1884,7 +1959,10 @@ class PreparationBatch(FormulationBatch):
             raise ValueError("Invalid or overlapping preparation stop")
         if (
             rows_digest([self.model_dump(mode="json")])
-            != "b47f6a09430fab913d5c5fdc711e10b34191832a995e6d9491f81bc42a431f62"
+            != {
+                "tw-profile/33": "b47f6a09430fab913d5c5fdc711e10b34191832a995e6d9491f81bc42a431f62",
+                "tw-profile/34": "534d81a03378ff60d76b51f4a0e83e56ed16798d104b91189d092c23ffe3271e",
+            }[self.version]
         ):
             raise ValueError("Unverified preparation evidence")
         return self

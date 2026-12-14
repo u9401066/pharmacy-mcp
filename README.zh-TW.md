@@ -23,6 +23,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
+[第三十四版](docs/curation.md)從 1,402 張中核對 1,173 張完整成分（83.67%）。同一證號的仿單、包裝與登記若有品名或成分用字差異，Agent 可讀取兩側原文、來源與停止原因。
+
 [第三十三版](docs/curation.md)新增 3 張製劑的完整成分映射，達 1,171/1,402（83.52%）。保留 Hesperidin 與 Hesperidine 的結構鍵差異、Senega 糖漿的 mg 與 mL 衝突，不換算包衣維生素 C 純重。
 
 [來源包重建](docs/curation.md)可還原第 17 至 31 版缺口報告。15 份原件在 Git 各自保存，發布驗收逐位元核對。

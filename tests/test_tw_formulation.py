@@ -1469,3 +1469,60 @@ def test_preparation_stops_preserve_name_conflicts_and_original_units(monkeypatc
         parse_ingredients(
             "內衛藥製字第001097號", "有效成分及含量每一膠囊中含有：Hesperidine5mg"
         )
+
+
+def test_declarations_require_exact_salt_form_and_source(monkeypatch):
+    monkeypatch.syspath_prepend("scripts")
+    from tw_formulation_declarations import parse_declaration
+
+    from pharmacy_mcp.domain.models.tw_formulation import PreparationBatch
+
+    before = load_profiles("20261214r-formulas")[0]
+    book = load_profiles("20261214s-formulas")[0]
+    batch = book.combinations[-1]
+    p = "衛署藥輸字第025270號"
+    assert not any(p in b.permits for b in before.formula_batches())
+    item = batch.permits[p]
+    assert item.form == "軟膠囊劑" and item.reference_unii == "T3557LWB27"
+    assert item.mg_by_code[item.code] == "1"
+    assert not item.model_copy(update={"form": "膠囊劑"}).compatible_form()
+    with pytest.raises(ValueError):
+        parse_declaration(p, "有效成分及含量每顆膠囊中含有下列成分：Fursultiamine1mg")
+    raw = batch.model_dump()
+    raw["permits"][p]["reference_unii"] = "S3V868548T"
+    with pytest.raises(ValueError):
+        PreparationBatch.model_validate(raw)
+
+
+def test_box_and_product_conflicts_do_not_follow_a_changed_link_or_name():
+    batch = load_profiles("20261214s-formulas")[0].combinations[-1]
+    p = "衛署藥製字第043831號"
+    stop = batch.stops[p]
+    assert stop.reason == "product_name_conflict"
+    attrs = {k: pair[0] for k, pair in stop.differences.items() if k != "申請商名稱"}
+    attrs.update(
+        {"劑型": "錠劑", "許可證種類": "製　劑", "藥品類別": "醫師藥師藥劑生指示藥品"}
+    )
+    link = {"insert_urls": [stop.url], "box_urls": [stop.box.url]}
+    record = {
+        "permit": p,
+        "formula_exports": batch.exports[0],
+        "facts": [],
+        "edges_truncated": False,
+        "edges": [
+            {"source": 37, "attributes": attrs},
+            {"source": 39, "attributes": link},
+        ],
+    }
+    assert stop.source_conflict(record) is None
+    link["box_urls"] = []
+    assert stop.source_conflict(record) == "box_version"
+    link["box_urls"] = [stop.box.url]
+    attrs["中文品名"] = stop.differences["中文品名"][1]
+    assert stop.source_conflict(record) == "product_version"
+    other = batch.stops["衛署藥製字第036501號"]
+    assert other.differences["4800002800"] == (
+        "POTASSIUM GUAIACOLSULFONATE",
+        "Potassium Guaiacol Sulfate",
+    )
+    assert other.box.url != stop.box.url

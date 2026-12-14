@@ -16,8 +16,8 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     EXTRACT_CODE,
     EXTRACT_NAME,
     AluminumBatch,
+    DeclaredFormula,
     ExtractBatch,
-    PreparationBatch,
     ProductNameFormula,
 )
 from pharmacy_mcp.domain.models.tw_graph import normalize
@@ -139,15 +139,13 @@ def run(args):
                     for c, term in ALUMINUM_CODES.items()
                 }
             )
-        if any(isinstance(b, PreparationBatch) for b in book.combinations):
-            crosswalk.update(
-                {
-                    c: (normalize(term), material)
-                    for c, (term, material) in DECLARATIONS.items()
-                }
-            )
+        declarations = set()
         for batch in book.combinations:
             for formula in batch.permits.values():
+                if isinstance(formula, DeclaredFormula):
+                    declarations.add(formula.code)
+                    term, material = DECLARATIONS[formula.code]
+                    crosswalk[formula.code] = (normalize(term), material)
                 if isinstance(formula, ProductNameFormula):
                     crosswalk[formula.code] = (
                         normalize(formula.registered),
@@ -192,7 +190,7 @@ def run(args):
             if any(
                 c == EXTRACT_CODE
                 or c in ALUMINUM_CODES
-                or c in DECLARATIONS
+                or c in declarations
                 or book.ingredients[crosswalk[c][1]].target is None
                 for c in row_by_permit[p]
             )

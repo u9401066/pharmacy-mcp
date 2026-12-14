@@ -203,13 +203,22 @@ def main():
             "p",
             "q",
             "r",
+            "s",
         ):
             raw = (
                 files("pharmacy_mcp")
                 .joinpath(f"data/tw_profile_formulations_20261214{suffix}.json")
                 .read_bytes()
             )
-            if suffix == "r":
+            if suffix == "s":
+                from tw_formulation_declarations import verify_declarations
+
+                from pharmacy_mcp.domain.models.tw_formulation import PreparationBatch
+
+                verify_declarations(
+                    args.folder, PreparationBatch.model_validate_json(raw)
+                )
+            elif suffix == "r":
                 from tw_formulation_preparations import verify_preparations
 
                 from pharmacy_mcp.domain.models.tw_formulation import PreparationBatch
