@@ -240,6 +240,7 @@ def target_evidence(product):
         experimental = (
             item.get("glucose_evidence")
             or item.get("metabolite_evidence")
+            or item.get("isomer_evidence")
             or item.get("experimental_evidence", {})
         )
         studies = item.get("receptor_studies", {})

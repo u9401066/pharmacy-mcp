@@ -2565,6 +2565,8 @@ def main():
     verify_prescription(args.folder, book)
     verify_grouped_prescription(args.folder, book)
     verify_spelling(args.folder, book)
+    if book.isomer_evidence:
+        verify_studies(args.folder, book.isomer_evidence, "isomer", (0, 1, 1, 0, 0))
     if book.am404:
         verify_studies(args.folder, book.am404, "am404", (0, 1, 1, 1))
     if book.glucose:

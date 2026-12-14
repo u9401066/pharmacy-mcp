@@ -8,6 +8,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Taiwan v82](docs/curation.md#isomer-evidence) links five studies to dl-methylephedrine and the one matching comparator study to pseudoephedrine. Preserve each PET arm's reference in both query directions. Product mappings and clinical conclusions are unchanged.
+
 - [Replay unchanged downloads](docs/curation.md#unchanged-exports) against both local indexes and reject retained or mismatched files. Check that the four acetaminophen studies keep daily exposure unknown for 049170.
 
 - [Taiwan v81](docs/curation.md#grouped-prescription) binds eight active ingredients on 049170 to one per-capsule table with matching insert evidence. Preserve seven blank source markers. The frozen cohort reaches 1,231 of 1,402 with no regressions.

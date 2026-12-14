@@ -121,6 +121,36 @@ CASES = [
 ]
 
 
+async def compare_transporter(harness):
+    lhs, rhs = "衛署藥製字第049170號", "衛署藥製字第003241號"
+    names = ("dl-methylephedrine", "pseudoephedrine")
+    results = []
+    for first, second in [(lhs, rhs), (rhs, lhs)]:
+        response = await harness.query(
+            first, sources=["tw-profile"], context={"compare_permit": second}
+        )
+        data = response.data["provider_results"]["tw-profile"]
+        comparison = data["comparison"]
+        (row,) = [r for r in comparison["components"] if "shared_pet" in r]
+        pet = row["shared_pet"]
+        expected = names if first == lhs else names[::-1]
+        if (
+            response.status != "partial"
+            or data["ddi"]
+            or comparison["therapeutic_equivalence"] != "not_assessed"
+            or (row["left"], row["right"]) != expected
+            or (pet["left"]["substance"], pet["right"]["substance"]) != expected
+            or row["target"] != "unknown"
+            or row["same_target_action"] is not None
+            or pet["direct_p_value"] is not None
+            or pet["reference"]["substance"] != "placebo"
+            or pet["product_effect"] != "not_established"
+        ):
+            raise ValueError("Changed DAT comparison scope")
+        results.append({"left": first, "right": second, "observation": pet})
+    return results
+
+
 async def replay():
     harness = PharmacyHarness()
     summary = {}
@@ -293,6 +323,7 @@ async def replay():
         b.portions for b in book.combinations if isinstance(b, PortionBatch)
     )
     additional.extend((p, "incomplete", None, None) for p in portions if p not in stops)
+    isomer_permits = {"dl-methylephedrine": set(), "pseudoephedrine": set()}
     pet_permits = set()
     glucose_permits = set()
     metabolite_permits = set()
@@ -427,6 +458,29 @@ async def replay():
                 )
             ):
                 raise ValueError("Missing AM404 evidence or limits")
+        for name, item in product["mechanisms"].items():
+            if name not in isomer_permits:
+                if "isomer_evidence" in item:
+                    raise ValueError("Unrelated isomer evidence")
+                continue
+            evidence = item["isomer_evidence"]
+            refs = {(s.uri, s.version) for s in response.sources}
+            if (
+                item["target"] is not None
+                or evidence != book.isomer_evidence.for_ingredient(name)
+                or item["label"] not in data["labels"]
+                or not any(evidence["limitation"] in w for w in response.warnings)
+                or any(
+                    (
+                        f"https://pubmed.ncbi.nlm.nih.gov/{study['pmid']}/",
+                        study["abstract_sha256"],
+                    )
+                    not in refs
+                    for study in evidence["studies"]
+                )
+            ):
+                raise ValueError("Missing isomer evidence or limits")
+            isomer_permits[name].add(permit)
         if mechanism := product["mechanisms"].get("caffeine"):
             pet_permits.add(permit)
             evidence = mechanism["receptor_studies"]
@@ -1952,6 +2006,13 @@ async def replay():
         "am404": {
             "permits": sorted(metabolite_permits),
             "abstracts": {s.pmid: s.abstract_sha256 for s in book.am404.studies},
+        },
+        "isomer_evidence": {
+            "permits": {name: sorted(ids) for name, ids in isomer_permits.items()},
+            "abstracts": {
+                s.pmid: s.abstract_sha256 for s in book.isomer_evidence.studies
+            },
+            "comparisons": await compare_transporter(harness),
         },
         "caffeine_pet": {
             "permits": sorted(pet_permits),

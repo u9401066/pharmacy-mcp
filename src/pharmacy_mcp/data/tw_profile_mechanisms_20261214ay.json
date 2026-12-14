@@ -1,0 +1,194 @@
+{
+  "version": "tw-profile/82",
+  "base_sha256": "420525880b19f4bcec43a0c0f710db061b54fb1618c9542fdcab2bcd046bad47",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "isomer_evidence": {
+    "source_type": "isomer_and_transporter",
+    "searches": [
+      "methylephedrine",
+      "methylephedrine norepinephrine"
+    ],
+    "studies": [
+      {
+        "pmid": "8990487",
+        "title": "Relaxant responses by optical isomers of ephedrine and methylephedrine in guinea pig tracheal smooth muscle.",
+        "doi": "10.1159/000139441",
+        "year": "1996",
+        "abstract_sha256": "3cbc074d9df6ea1414021dbefc7b1058cc03bb2affad1b38a516da4b050923a7",
+        "observed_at": "2026-12-14T19:45:42.733944Z",
+        "scope": "abstract",
+        "study_context": "天竺鼠離體氣管，觀察組織胺誘發的收縮。",
+        "finding": "d 型使氣管鬆弛。摘要所述 β₂ 途徑屬 l-ephedrine，不能移給 methylephedrine。",
+        "model": "guinea_pig_trachea",
+        "endpoint": "histamine_contraction",
+        "responses": [
+          {
+            "isomer": "d-methylephedrine",
+            "direction": "decrease",
+            "observation": "競爭性拮抗組織胺所致收縮，pA₂ 為 5.12。propranolol 與 bupranolol 未影響鬆弛反應。",
+            "interpretation": "作者提出組織胺受體阻斷，未指定亞型。"
+          }
+        ],
+        "direct_binding_measured": null
+      },
+      {
+        "pmid": "8910253",
+        "title": "Effects of optical isomers of ephedrine and methylephedrine on the twitch response in the isolated rat vas deferens and the involvement of alpha 2-adrenoceptors.",
+        "doi": "10.1540/jsmr.32.155",
+        "year": "1996",
+        "abstract_sha256": "7e932e17d2f5c47c29c7572df1240f5f0e3d854b813e8c16f0bdd92a2abc1f0e",
+        "observed_at": "2026-12-14T19:45:42.733944Z",
+        "scope": "abstract",
+        "study_context": "大鼠離體輸精管，電刺激誘發抽搐。",
+        "finding": "同一實驗的 l 與 d 型方向不同。",
+        "model": "rat_vas_deferens",
+        "endpoint": "evoked_twitch",
+        "responses": [
+          {
+            "isomer": "l-methylephedrine",
+            "direction": "decrease",
+            "observation": "較高濃度下抑制收縮，yohimbine 或 reserpine 處理使抑制減弱。",
+            "interpretation": "可能刺激突觸前 α₂ 受體，部分作用可能來自正腎上腺素釋放。"
+          },
+          {
+            "isomer": "d-methylephedrine",
+            "direction": "increase",
+            "observation": "增強收縮，在 prazosin 存在時競爭性拮抗 clonidine 的抑制，pA₂ 為 4.3。",
+            "interpretation": "支持 α₂ 拮抗作用。"
+          }
+        ],
+        "direct_binding_measured": null
+      },
+      {
+        "pmid": "8951157",
+        "title": "Chronotropic effects of optical isomers of ephedrine and methylephedrine in the isolated rat right atria and in vitro assessment of direct and indirect actions on beta 1-adrenoceptors.",
+        "doi": "10.1248/bpb.19.1423",
+        "year": "1996",
+        "abstract_sha256": "5027c8c6def45095db5db64c4bfc6459811e8487b756e34c54cd102e82ddbfee",
+        "observed_at": "2026-12-14T19:45:42.733944Z",
+        "scope": "abstract",
+        "study_context": "正常及 reserpine 處理大鼠的離體右心房，自發搏動頻率。",
+        "finding": "l 型的微弱正變時作用受處理條件影響。",
+        "model": "rat_right_atrium",
+        "endpoint": "beating_rate",
+        "responses": [
+          {
+            "isomer": "l-methylephedrine",
+            "direction": "slight_increase",
+            "observation": "正常心房略加快，atenolol 可減弱正變時作用，經 reserpine 處理後反見減慢。",
+            "interpretation": "作者認為主要由正腎上腺素釋放間接影響 β₁ 途徑。"
+          },
+          {
+            "isomer": "d-methylephedrine",
+            "direction": "decrease",
+            "observation": "搏動減慢，在研究濃度未見對 isoprenaline 正變時作用的拮抗。",
+            "interpretation": "減慢本身不足以支持 β₁ 拮抗。"
+          }
+        ],
+        "direct_binding_measured": null
+      },
+      {
+        "pmid": "35711596",
+        "title": "Effect of DL-Methylephedrine on Dopamine Transporter Using Positron Emission Tomography With [<sup>18</sup>F]FE-PE2I.",
+        "doi": "10.3389/fpsyt.2022.799319",
+        "year": "2022",
+        "abstract_sha256": "57edbbffee44fbfa762e0865fc9d7983d17cd076c847c1e546df6d4ef2f53541",
+        "observed_at": "2026-12-14T19:45:42.733944Z",
+        "scope": "abstract",
+        "study_context": "九位健康男性，隨機、雙盲、安慰劑對照交叉試驗，單次口服後以 PET 分區評估。",
+        "finding": "尾狀核及殼核 DAT 占有率與安慰劑差異未達顯著，摘要未列各區 p 值。",
+        "endpoint": "brain_DAT_occupancy",
+        "method": "PET",
+        "participants": 9,
+        "regions": [
+          {
+            "region": "caudate",
+            "arms": [
+              {
+                "substance": "placebo",
+                "study_mg": null,
+                "occupancy_percent": 1.2,
+                "p_vs_placebo": null,
+                "comparison_vs_placebo": "reference"
+              },
+              {
+                "substance": "dl-methylephedrine",
+                "study_mg": 60,
+                "occupancy_percent": 4.4,
+                "p_vs_placebo": null,
+                "comparison_vs_placebo": "no_significant_difference"
+              }
+            ]
+          },
+          {
+            "region": "putamen",
+            "arms": [
+              {
+                "substance": "placebo",
+                "study_mg": null,
+                "occupancy_percent": 0.5,
+                "p_vs_placebo": null,
+                "comparison_vs_placebo": "reference"
+              },
+              {
+                "substance": "dl-methylephedrine",
+                "study_mg": 60,
+                "occupancy_percent": 3.6,
+                "p_vs_placebo": null,
+                "comparison_vs_placebo": "no_significant_difference"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "pmid": "39242643",
+        "title": "A randomized placebo controlled trial demonstrates the effect of dl-methylephedrine on brain functions is weaker than that of pseudoephedrine.",
+        "doi": "10.1038/s41598-024-71851-z",
+        "year": "2024",
+        "abstract_sha256": "282ac3789a483aec2784c46d5cf6ea89d35f11ae0db3f572b53fe928114a1c71",
+        "observed_at": "2026-12-14T19:45:42.733944Z",
+        "scope": "abstract",
+        "study_context": "隨機安慰劑對照，四次 PET 掃描，摘要未列人數。",
+        "finding": "紋狀體 DAT 占有率相對安慰劑，dl-methylephedrine 差異未達顯著，pseudoephedrine 較高。兩個 p 值均以安慰劑為對照。",
+        "endpoint": "brain_DAT_occupancy",
+        "method": "PET",
+        "participants": null,
+        "regions": [
+          {
+            "region": "striatum",
+            "arms": [
+              {
+                "substance": "placebo",
+                "study_mg": null,
+                "occupancy_percent": 6.2,
+                "p_vs_placebo": null,
+                "comparison_vs_placebo": "reference"
+              },
+              {
+                "substance": "dl-methylephedrine",
+                "study_mg": 150,
+                "occupancy_percent": 6.1,
+                "p_vs_placebo": 0.92,
+                "comparison_vs_placebo": "no_significant_difference"
+              },
+              {
+                "substance": "pseudoephedrine",
+                "study_mg": 240,
+                "occupancy_percent": 18.4,
+                "p_vs_placebo": 0.009,
+                "comparison_vs_placebo": "higher"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "clinical_target": null,
+    "product_effect": "not_established",
+    "review": "unreviewed",
+    "limitation": "離體 d、l 異構物反應不代表人體 dl 混合物。腦內 DAT 占有率未達顯著差異不表示等效，無法確認周邊受體機制、複方效應或安全劑量。",
+    "next_step": "查人體 dl 混合物在作用部位的暴露、直接受體參與、正腎上腺素釋放與呼吸道終點。"
+  }
+}

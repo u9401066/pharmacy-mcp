@@ -47,7 +47,9 @@ from pharmacy_mcp.domain.models.tw_experimental import (
     FormComparison,
     GlucoseEvidence,
     HumanMetabolism,
+    IsomerEvidence,
     PackCheck,
+    shared_pet,
 )
 from pharmacy_mcp.domain.models.tw_formulation import (
     ALUMINUM_CODES,
@@ -644,6 +646,7 @@ class MechanismBatch(Strict):
     registered_salt: RegisteredSalt | None = None
     glucose: GlucoseEvidence | None = None
     am404: AM404Evidence | None = None
+    isomer_evidence: IsomerEvidence | None = None
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -719,6 +722,7 @@ class MechanismBatch(Strict):
         "tw-profile/79",
         "tw-profile/80",
         "tw-profile/81",
+        "tw-profile/82",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -815,6 +819,7 @@ class Profiles(Strict):
         "tw-profile/79",
         "tw-profile/80",
         "tw-profile/81",
+        "tw-profile/82",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -838,6 +843,7 @@ class Profiles(Strict):
     registered_salt: RegisteredSalt | None = None
     glucose: GlucoseEvidence | None = None
     am404: AM404Evidence | None = None
+    isomer_evidence: IsomerEvidence | None = None
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -996,6 +1002,7 @@ class Profiles(Strict):
                 ("tw-profile/78", "tw-profile/79"),
                 ("tw-profile/79", "tw-profile/80"),
                 ("tw-profile/80", "tw-profile/81"),
+                ("tw-profile/81", "tw-profile/82"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1158,6 +1165,22 @@ class Profiles(Strict):
             result.citrate = deepcopy(batch.citrate)
         elif batch.citrate:
             raise ValueError("Unexpected citrate evidence")
+        if batch.version == "tw-profile/82":
+            if (
+                batch.entries
+                or self.isomer_evidence
+                or not batch.isomer_evidence
+                or any(
+                    self.ingredients[name].target is not None
+                    for name in ("dl-methylephedrine", "pseudoephedrine")
+                )
+                or rows_digest([batch.isomer_evidence.model_dump(mode="json")])
+                != "8040fb765371d83259b807884435c716a74f4f7c2245eff988632b9d1964921e"
+            ):
+                raise ValueError("Changed isomer evidence")
+            result.isomer_evidence = deepcopy(batch.isomer_evidence)
+        elif batch.isomer_evidence:
+            raise ValueError("Unexpected isomer evidence")
         if batch.version == "tw-profile/81":
             if (
                 batch.entries
@@ -1512,6 +1535,7 @@ class Profiles(Strict):
             and not batch.basis_checks
             and not batch.registered_salt
             and not batch.glucose
+            and not batch.isomer_evidence
             and not batch.am404
             and not batch.maleate
             and not batch.imprints
@@ -2761,6 +2785,13 @@ class Profiles(Strict):
                 result["mechanisms"][name]["metabolite_evidence"] = (
                     self.am404.model_dump(mode="json")
                 )
+            if (
+                name in {"dl-methylephedrine", "pseudoephedrine"}
+                and self.isomer_evidence
+            ):
+                result["mechanisms"][name]["isomer_evidence"] = (
+                    self.isomer_evidence.for_ingredient(name)
+                )
             if name == "caffeine" and self.caffeine_pet:
                 result["mechanisms"][name]["receptor_studies"] = (
                     self.caffeine_pet.model_dump(mode="json")
@@ -2814,6 +2845,7 @@ def compare_profiles(left: Record, right: Record) -> Record:
                     "left": a,
                     "right": b,
                     "same_ingredient": a == b,
+                    **({"shared_pet": pet} if (pet := shared_pet(x, y, a, b)) else {}),
                     "target": target,
                     "same_target_action": x["action"] == y["action"]
                     if target == "same"

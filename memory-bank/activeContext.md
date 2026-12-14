@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[v82](../docs/curation.md#isomer-evidence) 及證據套件 2026.12.14.82 沿用 r12、健保 r2，1,231/1,402 完整映射，171 張停止，932 張缺至少一項單一標的。239 張含 dl-methylephedrine，43 張含 pseudoephedrine，只有 PMID 39242643 為共同研究。兩個 p 值均對安慰劑，無直接比較值。
+
 [每批更新](../docs/curation.md#unchanged-exports)保留 TFDA 與健保取件紀錄。來源內容相同才能重建未變動紀錄。049170 對 warfarin 只有 acetaminophen 命中，不能用每粒含量推算研究日量。
 
 [v81](../docs/curation.md#grouped-prescription) 只映射 049170 仿單每粒組成。未解 171 證、222 項來源追查，另有 932 張已映射藥證須查標的。029862、048659 的詳細處方也缺登記單位，不得照仿單補填。500 粒裝仍待查適用版本。資料套件 2026.12.14.81，台灣圖譜 r12、健保 r2。

@@ -293,3 +293,95 @@ class GlucoseEvidence(Strict):
     review: Literal["unreviewed"]
     limitation: str
     next_step: str
+
+
+class IsomerResponse(Strict):
+    isomer: Literal["d-methylephedrine", "l-methylephedrine"]
+    direction: Literal["increase", "decrease", "slight_increase"]
+    observation: str
+    interpretation: str
+
+
+class IsolatedTissue(Abstract):
+    model: Literal["guinea_pig_trachea", "rat_vas_deferens", "rat_right_atrium"]
+    endpoint: Literal["histamine_contraction", "evoked_twitch", "beating_rate"]
+    responses: list[IsomerResponse] = Field(min_length=1, max_length=2)
+    direct_binding_measured: None
+
+
+class OccupancyArm(Strict):
+    substance: Literal["dl-methylephedrine", "pseudoephedrine", "placebo"]
+    study_mg: int | None = Field(strict=True, gt=0)
+    occupancy_percent: float = Field(ge=0, le=100)
+    p_vs_placebo: float | None = Field(ge=0, le=1)
+    comparison_vs_placebo: Literal["reference", "no_significant_difference", "higher"]
+
+
+class BrainRegion(Strict):
+    region: Literal["caudate", "putamen", "striatum"]
+    arms: list[OccupancyArm] = Field(min_length=2, max_length=3)
+
+
+class TransporterPET(Abstract):
+    endpoint: Literal["brain_DAT_occupancy"]
+    method: Literal["PET"]
+    participants: int | None = Field(strict=True, gt=0)
+    regions: list[BrainRegion] = Field(min_length=1, max_length=2)
+
+
+class IsomerEvidence(Strict):
+    """Separate isolated stereoisomers from human racemate and comparator arms."""
+
+    source_type: Literal["isomer_and_transporter"]
+    searches: tuple[str, str]
+    studies: tuple[
+        IsolatedTissue, IsolatedTissue, IsolatedTissue, TransporterPET, TransporterPET
+    ]
+    clinical_target: None
+    product_effect: Literal["not_established"]
+    review: Literal["unreviewed"]
+    limitation: str
+    next_step: str
+
+    def for_ingredient(self, name: str) -> dict[str, Any]:
+        if name == "dl-methylephedrine":
+            return self.model_dump(mode="json")
+        if name != "pseudoephedrine":
+            raise ValueError("No matching study arm")
+        # Only the last study includes the comparator. Do not transfer animal evidence.
+        return {
+            **self.model_dump(mode="json", exclude={"studies", "searches"}),
+            "source_type": "transporter_comparator",
+            "studies": [self.studies[-1].model_dump(mode="json")],
+            "limitation": "僅列與安慰劑比較的紋狀體 DAT 占有率。非產品、周邊作用或臨床效應證據，未提供兩藥間的直接檢定。",
+            "next_step": "查原文的受試者數、影像時間窗與兩成分直接比較，不能推論鼻部作用或劑量等效。",
+        }
+
+
+def shared_pet(
+    left: dict[str, Any], right: dict[str, Any], a: str, b: str
+) -> dict[str, Any] | None:
+    """Report two arms and their actual reference, never a derived head-to-head test."""
+    if {a, b} != {"dl-methylephedrine", "pseudoephedrine"}:
+        return None
+
+    def common(item: dict[str, Any]) -> dict[str, Any] | None:
+        studies = item.get("isomer_evidence", {}).get("studies", [])
+        return next((s for s in studies if s["pmid"] == "39242643"), None)
+
+    study = common(left)
+    if not study or study != common(right):
+        return None
+    (region,) = study["regions"]
+    arms = {r["substance"]: r for r in region["arms"]}
+    return {
+        "pmid": study["pmid"],
+        "abstract_sha256": study["abstract_sha256"],
+        "endpoint": study["endpoint"],
+        "region": region["region"],
+        "left": arms[a],
+        "right": arms[b],
+        "reference": arms["placebo"],
+        "direct_p_value": None,
+        "product_effect": "not_established",
+    }

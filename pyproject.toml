@@ -36,7 +36,7 @@ classifiers = [
 ]
 
 dependencies = [
-    "pharmacy-mcp-evidence==2026.12.14.81",
+    "pharmacy-mcp-evidence==2026.12.14.82",
     "mcp>=1.27.0,<2",
     "httpx>=0.27.0,<1",
     "pydantic>=2.5.0,<3",
@@ -192,10 +192,11 @@ exclude = [
     "/docs/architecture/audits/tw-profile-gaps-r4-v5[0-9].json",
     "/docs/architecture/audits/tw-profile-gaps-r4-v6[0-9].json",
     "/docs/architecture/audits/tw-profile-gaps-r4-v7[0-9].json",
-    "/docs/architecture/audits/tw-profile-gaps-r4-v8[01].json",
-    "/docs/architecture/audits/ddi-20261214-*-v8[01].json",
+    "/docs/architecture/audits/tw-profile-gaps-r4-v8[012].json",
+    "/docs/architecture/audits/ddi-20261214-*-v8[012].json",
     "/docs/architecture/audits/tw-20261214-completeness-r12-v79.json",
     "/docs/architecture/audits/tw-20261214-completeness-r12-v80.json",
+    "/docs/architecture/audits/tw-20261214-completeness-r12-v81.json",
     "/docs/architecture/audits/ddi-20261214-*-v7[0-9].json",
     "/docs/architecture/audits/tw-20261214-completeness-r11-v7[0-7].json",
     "/docs/architecture/audits/tw-20261214-selection-v70.json",

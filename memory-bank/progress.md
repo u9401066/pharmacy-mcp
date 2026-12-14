@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+93a53c7 後以 PubMed Search MCP 取得 [五篇摘要](../docs/curation.md#isomer-evidence)，區分動物離體異構物與人體 DAT 占有率。重播 495 例與 049170、003241 兩種順序。新增成分研究不計為已解 DDI 或產品缺口。
+
 7889f86 後以 [unchanged](../docs/curation.md#unchanged-exports) 重建 v81 取件紀錄。離線套件同查 049170、029862、048659，只有第一張啟動八次查詢，warfarin 命中一組四篇研究。每日用量不明。495 例、完整度與待辦重建相符。
 
 b488ea1 後新增 [v81](../docs/curation.md#grouped-prescription)。四次電子頁觀測、同證歷史仿單和三份外盒支持 049170 每粒八項。保留七個空欄與 500 粒裝限制。495 例只改此證。r4 固定群組 1,230 → 1,231/1,402，退步 0。十份 TFDA 和健保重取未變，維持 r12 與 r2。

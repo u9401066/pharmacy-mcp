@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/81"
+    assert data["schema"] == "tw-profile/82"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -8694,3 +8694,60 @@ def test_grouped_table_rejects_duplicate_or_partially_specified_groups(monkeypat
     ):
         with pytest.raises(ValueError):
             grouped_rows(bad)
+
+
+@pytest.mark.asyncio
+async def test_isomer_evidence_compares_pet_arms_without_transfer(
+    tmp_path, monkeypatch
+):
+    lhs, rhs = "dl-methylephedrine", "pseudoephedrine"
+    harness = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {
+            "K": [("1212001813", "DL-METHYLEPHEDRINE HCL")],
+            "L": [("1212002610", "PSEUDOEPHEDRINE HCL")],
+            "M": [("1212001813", "D-METHYLEPHEDRINE HCL")],
+        },
+    )
+    data = await read(harness, "K", compare_permit="L")
+    assert not data["ddi"]
+    a, b = data["products"]
+    studies = a["mechanisms"][lhs]["isomer_evidence"]["studies"]
+    assert len(studies) == 5
+    assert [s["direction"] for s in studies[1]["responses"]] == ["decrease", "increase"]
+    assert studies[3]["participants"] == 9 and studies[4]["participants"] is None
+    assert b["mechanisms"][rhs]["isomer_evidence"]["studies"] == studies[-1:]
+    assert set(data["labels"]) == {lhs, rhs}
+    (row,) = data["comparison"]["components"]
+    assert row["target"] == "unknown" and row["same_target_action"] is None
+    pet = row["shared_pet"]
+    assert pet["region"] == "striatum" and pet["pmid"] == "39242643"
+    assert pet["direct_p_value"] is None and pet["product_effect"] == "not_established"
+    assert pet["reference"]["occupancy_percent"] == 6.2
+    assert pet["left"]["p_vs_placebo"] == 0.92 and pet["right"]["p_vs_placebo"] == 0.009
+    reverse = await read(harness, "L", compare_permit="K")
+    assert reverse["comparison"]["components"][0]["shared_pet"] == {
+        **pet,
+        "left": pet["right"],
+        "right": pet["left"],
+    }
+    mismatch = await read(harness, "M", compare_permit="L")
+    assert not mismatch["products"][0]["mechanisms"]
+    assert mismatch["comparison"] == {"status": "insufficient_mapping"}
+    other = await read(harness, "L", compare_permit="A")
+    assert "shared_pet" not in other["comparison"]["components"][0]
+
+
+def test_changed_placebo_reference_cannot_be_loaded():
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214ax")
+    assert old.isomer_evidence is None
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214ay.json")
+    )
+    batch.isomer_evidence.studies[-1].regions[0].arms[0].occupancy_percent = 6.1
+    with pytest.raises(ValueError, match="Changed isomer evidence"):
+        old.extend(batch, version)
