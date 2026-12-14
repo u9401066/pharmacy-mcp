@@ -928,6 +928,96 @@ def verify_printing_set(folder, permit, check):
     print(permit, len(check.documents), "multi-insert")
 
 
+def verify_tannate(folder, permit, check):
+    from defusedxml import ElementTree
+
+    def paired(first, again):
+        body = (folder / ("tannate-" + first)).read_bytes()
+        if body != (folder / ("tannate-" + again)).read_bytes():
+            raise ValueError("Changed repeat capture " + first)
+        return body
+
+    for i, d in enumerate(check.documents):
+        suffix = f"-{permit[-7:-1]}-{i}.pdf"
+        body = paired("first" + suffix, "again" + suffix)
+        if (
+            not body.startswith(b"%PDF-")
+            or sha256(body).hexdigest() != d.document_sha256
+        ):
+            raise ValueError("Changed granule document " + permit)
+        if not i and check.box_number == "19401":
+            text = run(
+                ["pdftotext", "-raw", "-", "-"],
+                input=body,
+                capture_output=True,
+                check=True,
+            ).stdout.decode()
+            text = re.sub(r"[\s….]", "", text).lower()
+            if not all(
+                word in text
+                for word in (
+                    permit,
+                    "eachgmcontains",
+                    "acetaminophen100mg",
+                    "diphenhydraminetannate8mg",
+                    "hesperidin4mg",
+                    "caffeineanhydrous10mg",
+                )
+            ):
+                raise ValueError("Recheck granule ingredient list")
+    if check.stop:
+        print(permit, check.stop)
+        return
+    for key, name in [
+        ("OPI52249ZG", "tannate"),
+        ("E750O06Y6O", "hesperidin"),
+        ("relationships", "relationships"),
+    ]:
+        ref = check.gsrs[key]
+        raw = paired(
+            name + ("1" if key == "relationships" else "") + ".json", name + "2.json"
+        )
+        if sha256(raw).hexdigest() != ref.document_sha256:
+            raise ValueError("Changed GSRS record " + key)
+        row = json.loads(raw)
+        if key == "relationships":
+            if not any(
+                r["type"] == "ACTIVE MOIETY"
+                and r["relatedSubstance"]["approvalID"] == "8GTS82S83M"
+                and r["relatedSubstance"]["refPname"] == "Diphenhydramine"
+                for r in row
+            ):
+                raise ValueError("Missing salt relationship")
+        elif (
+            row["approvalID"] != key
+            or row["version"] != ref.version
+            or row["status"] != "approved"
+            or row["_name"].lower()
+            != ("hesperidin" if key == "E750O06Y6O" else "diphenhydramine tannate")
+            or (
+                key == "OPI52249ZG"
+                and row["_relationships"]["url"] != check.gsrs["relationships"].url
+            )
+        ):
+            raise ValueError("Changed GSRS identity " + key)
+    (article,) = ElementTree.fromstring(paired("study.xml", "study2.xml")).findall(
+        "PubmedArticle"
+    )
+    study = check.hesperidin_study
+    abstract = "\n".join(
+        "".join(node.itertext()) for node in article.findall(".//AbstractText")
+    )
+    if (
+        study.pmid != article.findtext(".//PMID")
+        or study.doi != article.findtext('.//ArticleId[@IdType="doi"]')
+        or study.year != article.findtext(".//PubDate/Year")
+        or study.title != article.findtext(".//ArticleTitle")
+        or study.abstract_sha256 != sha256(abstract.encode()).hexdigest()
+    ):
+        raise ValueError("Changed hesperidin study")
+    print(permit, "GSRS and PMID", study.pmid)
+
+
 def verify_mixtures(folder, book):
     from pharmacy_mcp.domain.models.tw_mixture import (
         BorneolCheck,
@@ -936,9 +1026,13 @@ def verify_mixtures(folder, book):
         PanelReview,
         PrintingSet,
         SharedPanels,
+        TannatePanels,
     )
 
     for permit, mixture in book.mixtures.items():
+        if isinstance(mixture, TannatePanels):
+            verify_tannate(folder, permit, mixture)
+            continue
         if isinstance(mixture, (PrintingSet, SharedPanels)):
             verify_printing_set(folder, permit, mixture)
             continue

@@ -210,6 +210,7 @@ async def replay():
         and p not in reviews
         and p not in book.pack_checks
         and p not in book.preparations
+        and p not in book.mixtures
     }
     additional.extend(
         (p, "incomplete" if panel.stop else "mapped", None, "warfarin")
@@ -369,6 +370,36 @@ async def replay():
                     "ethenzamide",
                 }
             )
+            if "gsrs" in expected_check:
+                if product["prior_product_check"]["stop"] != prior[permit]["stop"]:
+                    raise ValueError("Lost earlier salt or letter stop")
+                if not mixture.stop:
+                    terms = {"acetaminophen", "caffeine"}
+                    study = expected_check["hesperidin_study"]
+                    salt = product["materials"]["diphenhydramine tannate"]
+                    if (
+                        any(
+                            (ref["url"], ref["document_sha256"]) not in refs
+                            for ref in expected_check["gsrs"].values()
+                        )
+                        or (
+                            "https://pubmed.ncbi.nlm.nih.gov/21068346/",
+                            study["abstract_sha256"],
+                        )
+                        not in refs
+                        or salt["free_base_mg"] is not None
+                        or salt["declared_mg"] != "8"
+                        or any(
+                            m["ddi_status"] != "not_assessed" or m["product_unii"]
+                            for m in product["materials"].values()
+                        )
+                        or not any(
+                            expected_check["next_step"] in w for w in response.warnings
+                        )
+                    ):
+                        raise ValueError(
+                            "Missing salt evidence or inferred clinical effect"
+                        )
             if "box_flavors" in expected_check:
                 if (
                     product["prior_printing_stop"]["reason"] != "repeated_rows"
@@ -1014,6 +1045,11 @@ async def replay():
             **(
                 {
                     "mixture_check": product["mixture_check"],
+                    **(
+                        {"prior_product_check": product["prior_product_check"]}
+                        if "gsrs" in product["mixture_check"]
+                        else {}
+                    ),
                     **{k: product[k] for k in ("prior_printing_stop",) if k in product},
                     "materials": product.get("materials", {}),
                     "formulation_stop": product.get("formulation_stop"),

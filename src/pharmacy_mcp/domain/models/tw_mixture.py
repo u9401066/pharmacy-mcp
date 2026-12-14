@@ -5,7 +5,7 @@ from typing import Any, Literal
 
 from pydantic import AwareDatetime, Field
 
-from pharmacy_mcp.domain.models.tw_experimental import Strict
+from pharmacy_mcp.domain.models.tw_experimental import Abstract, Strict
 from pharmacy_mcp.domain.models.tw_formulation import (
     ALUMINUM_CODES,
     ALUMINUM_NAME,
@@ -1143,3 +1143,96 @@ class SharedPanels(MixtureSource):
 
     def materials(self) -> dict[str, Any]:
         return {}
+
+
+TANNATE_PRODUCTS = {
+    "衛署藥製字第019401號": "19401",
+    "衛署藥製字第031051號": "031051",
+    "衛署藥製字第055050號": "0055050",
+}
+
+
+class TannatePanels(MixtureSource):
+    basis: Literal["per_gram"]
+    registered_mg: dict[Code, Amount]
+    box_number: str
+    prior_reason: Literal["tannate", "multiple_pages"]
+    stop: Literal["excipient_letter"] | None
+    gsrs: dict[str, RegistryObservation]
+    hesperidin_study: Abstract | None
+    finding: str
+    next_step: str
+
+    def bound(self, permit: str) -> bool:
+        if (
+            self.box_number != TANNATE_PRODUCTS.get(permit)
+            or self.form != "內服顆粒劑"
+            or [d.role for d in self.documents] != ["insert", "active_list"]
+            or any(d.observed_at >= d.rechecked_at for d in self.documents)
+            or self.documents[0].document_sha256 == self.documents[1].document_sha256
+        ):
+            return False
+        amounts = {"2808000100": "100", "0400001650": "8", "8832000200": "4"}
+        if self.box_number == "0055050":
+            return (
+                self.prior_reason == "multiple_pages"
+                and self.stop == "excipient_letter"
+                and not self.gsrs
+                and not self.hesperidin_study
+                and self.registered_mg == amounts
+            )
+        return (
+            self.prior_reason == "tannate"
+            and self.stop is None
+            and self.registered_mg == {**amounts, "2820000450": "10"}
+            and rows_digest(
+                [self.model_dump(mode="json", include={"gsrs", "hesperidin_study"})]
+            )
+            == "730f930f9b5cee76c417eb0d209b900d576cc2713b3c38268518fb62fb4510bb"
+        )
+
+    def matches(self, record: dict[str, Any], components: list[dict[str, Any]]) -> bool:
+        if not self.matches_source(record, components, set(self.registered_mg), set()):
+            return False
+        for c in components:
+            r = c["raw"]
+            code = r["成分代碼"]
+            if (
+                r["含量單位"] != "MG"
+                or Decimal(r["含量"]) != Decimal(self.registered_mg[code])
+                or (
+                    c["mapping_status"] != "matched"
+                    and code not in {"0400001650", "8832000200"}
+                )
+            ):
+                return False
+        return True
+
+    def materials(self) -> dict[str, Any]:
+        if self.stop:
+            return {}
+        return {
+            name: {
+                "code": code,
+                "scope": "registered_material_only",
+                "basis": self.basis,
+                "declared_mg": self.registered_mg[code],
+                "pure_ingredient_mg": None,
+                "product_unii": None,
+                "target": None,
+                "ddi_status": "not_assessed",
+                **(
+                    {
+                        "registry_active_moiety": "Diphenhydramine",
+                        "moiety_unii": "8GTS82S83M",
+                        "free_base_mg": None,
+                    }
+                    if code == "0400001650"
+                    else {}
+                ),
+            }
+            for name, code in (
+                ("diphenhydramine tannate", "0400001650"),
+                ("hesperidin", "8832000200"),
+            )
+        }

@@ -1,5 +1,7 @@
 # Minimal requests
 
+Keep the tannate mass separate from the free base. A GSRS active moiety link does not establish a dose or interaction. The hesperidin beverage trial is context only. An excipient_letter stop requires the approved active ingredient panel.
+
 A single_flavor_only stop means evidence covers one flavor. Repeated rows alone cannot establish how many flavors exist or whether they share a composition.
 
 When row_assignment is unknown, keep each registered row. Use box_flavors only for packaging. For shared_active_composition, query each common active once. For registration_only, report the stop and do not infer an unreadable digit from another printing.

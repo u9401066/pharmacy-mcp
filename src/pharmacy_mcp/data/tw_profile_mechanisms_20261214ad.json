@@ -1,0 +1,197 @@
+{
+  "version": "tw-profile/61",
+  "base_sha256": "ce4c55e8c351629ce387470218a5089779210edcfb951912772424f594e95159",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "mixtures": {
+    "衛署藥製字第019401號": {
+      "title": "咳熱愛兒康顆粒",
+      "form": "內服顆粒劑",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "rows_sha256": "5efbe3baa44b7790f7849f0123737ec2610c69a0a44730a4d6f1f3df410965e5",
+      "lifecycle_by_export": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "c98da598d9c80a670533517255d698b4bc39ec42d0933123adf570294a5892e6",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "5d47a799bca39390b540e445cfc7e7b30adbfb76114dbae42340ebbf0e17a7a9"
+      },
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_1db94b63-fbe8-4fd6-bba4-3343817a279e?c=2",
+          "observed_at": "2026-12-14T13:25:17.579907+00:00",
+          "rechecked_at": "2026-12-14T13:25:25.312932+00:00",
+          "document_sha256": "b95703e62d2bc29c6c16cae99c17989e38d3124b85b7aa203161d3b28325d83c",
+          "role": "insert",
+          "locator": "第 1 頁每公克成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/50fec160-0fb5-476a-8eb2-c17419edcc26_0?c=2",
+          "observed_at": "2026-12-14T13:25:18.030761+00:00",
+          "rechecked_at": "2026-12-14T13:25:28.164000+00:00",
+          "document_sha256": "43d960c7fb9ceafc3ed33d59c33d040b6cba3f417fcd146c34de6287a79da5fc",
+          "role": "active_list",
+          "locator": "1 g 包裝成分與證號"
+        }
+      ],
+      "basis": "per_gram",
+      "prior_reason": "tannate",
+      "registered_mg": {
+        "2808000100": "100",
+        "0400001650": "8",
+        "8832000200": "4",
+        "2820000450": "10"
+      },
+      "box_number": "19401",
+      "stop": null,
+      "gsrs": {
+        "OPI52249ZG": {
+          "url": "https://gsrs.ncats.nih.gov/api/v1/substances/OPI52249ZG",
+          "observed_at": "2026-12-14T13:25:54.665668+00:00",
+          "document_sha256": "21c561a9f19f2294d26287e926ac297729382a006283e8b40eb9e205c7ffaef0",
+          "version": "14"
+        },
+        "E750O06Y6O": {
+          "url": "https://gsrs.ncats.nih.gov/api/v1/substances/E750O06Y6O",
+          "observed_at": "2026-12-14T13:25:23.694113+00:00",
+          "document_sha256": "a2253842b6f81be246baedd0d647b9a5e768c4d8e77ea3b13e98da71402b4f47",
+          "version": "27"
+        },
+        "relationships": {
+          "url": "https://gsrs.ncats.nih.gov/api/v1/substances(75616266-739f-4690-a618-39fde2bc6f99)/relationships",
+          "observed_at": "2026-12-14T13:26:49.743778+00:00",
+          "document_sha256": "8976c46fa09229e53190c44b292e77c5120941fd0e06ef5f6b15aacff11ab1e9",
+          "version": null
+        }
+      },
+      "hesperidin_study": {
+        "pmid": "21068346",
+        "title": "Hesperidin contributes to the vascular protective effects of orange juice: a randomized crossover study in healthy volunteers.",
+        "doi": "10.3945/ajcn.110.004945",
+        "year": "2011",
+        "abstract_sha256": "de38db8fb0d68916e1ec17e35e8770d0e06a14def114a5339016091707ed97af",
+        "observed_at": "2026-12-14T13:25:24.177722+00:00",
+        "scope": "abstract",
+        "study_context": "NCT00983086，24 名 50 至 65 歲健康過重男性。隨機交叉三期各四週，每日 500 mL 柳橙汁、加 hesperidin 的對照飲料或安慰劑飲料。",
+        "finding": "前兩組相較安慰劑，四週舒張壓較低（P = 0.02），餐後血中 hesperetin 峰值時微血管反應改善（P < 0.05），隔夜空腹反應差異未顯著。"
+      },
+      "finding": "仿單每公克四項與 1 g 包裝相符。外袋印 19401，依同證連結、品名與四項定量限定此證。",
+      "next_step": "鹽重不換算游離鹼。單寧酸鹽與 hesperidin 的交互作用未評估。成人飲料試驗不證明此產品、兒童療效或劑量。"
+    },
+    "衛署藥製字第031051號": {
+      "title": "頓風寧顆粒",
+      "form": "內服顆粒劑",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "rows_sha256": "d28cd30668deaeffd97825670bed5c2d601f6954fc9f41b48013321b633477bc",
+      "lifecycle_by_export": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "14a5a9f3b09b278d8377a5aae2086b31774478467e991e04ddbc58c692449f4a",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "d4407561fce85f535ab1dcf9630f2c0337c27d102edaf5cd6a80a3fc10e0aad0"
+      },
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_fc9e7031-a9db-4ea7-ae78-731f27e6bd29?c=2",
+          "observed_at": "2026-12-14T13:25:19.002280+00:00",
+          "rechecked_at": "2026-12-14T13:25:44.003513+00:00",
+          "document_sha256": "cc438961576b67519c6582569486d0a59d6c3169a143f7b5895c0565241d2198",
+          "role": "insert",
+          "locator": "第 1 頁每公克成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/6111c06a-2f30-4960-a4ce-9e80d12fc4cb_1?c=2",
+          "observed_at": "2026-12-14T13:25:20.795110+00:00",
+          "rechecked_at": "2026-12-14T13:25:28.617391+00:00",
+          "document_sha256": "fc970d0dc99cbc8566805c77f5e86f081b3b8209c6842b5817d528bf59e5d4d0",
+          "role": "active_list",
+          "locator": "1 g 包裝成分與證號"
+        }
+      ],
+      "basis": "per_gram",
+      "prior_reason": "tannate",
+      "registered_mg": {
+        "2808000100": "100",
+        "0400001650": "8",
+        "8832000200": "4",
+        "2820000450": "10"
+      },
+      "box_number": "031051",
+      "stop": null,
+      "gsrs": {
+        "OPI52249ZG": {
+          "url": "https://gsrs.ncats.nih.gov/api/v1/substances/OPI52249ZG",
+          "observed_at": "2026-12-14T13:25:54.665668+00:00",
+          "document_sha256": "21c561a9f19f2294d26287e926ac297729382a006283e8b40eb9e205c7ffaef0",
+          "version": "14"
+        },
+        "E750O06Y6O": {
+          "url": "https://gsrs.ncats.nih.gov/api/v1/substances/E750O06Y6O",
+          "observed_at": "2026-12-14T13:25:23.694113+00:00",
+          "document_sha256": "a2253842b6f81be246baedd0d647b9a5e768c4d8e77ea3b13e98da71402b4f47",
+          "version": "27"
+        },
+        "relationships": {
+          "url": "https://gsrs.ncats.nih.gov/api/v1/substances(75616266-739f-4690-a618-39fde2bc6f99)/relationships",
+          "observed_at": "2026-12-14T13:26:49.743778+00:00",
+          "document_sha256": "8976c46fa09229e53190c44b292e77c5120941fd0e06ef5f6b15aacff11ab1e9",
+          "version": null
+        }
+      },
+      "hesperidin_study": {
+        "pmid": "21068346",
+        "title": "Hesperidin contributes to the vascular protective effects of orange juice: a randomized crossover study in healthy volunteers.",
+        "doi": "10.3945/ajcn.110.004945",
+        "year": "2011",
+        "abstract_sha256": "de38db8fb0d68916e1ec17e35e8770d0e06a14def114a5339016091707ed97af",
+        "observed_at": "2026-12-14T13:25:24.177722+00:00",
+        "scope": "abstract",
+        "study_context": "NCT00983086，24 名 50 至 65 歲健康過重男性。隨機交叉三期各四週，每日 500 mL 柳橙汁、加 hesperidin 的對照飲料或安慰劑飲料。",
+        "finding": "前兩組相較安慰劑，四週舒張壓較低（P = 0.02），餐後血中 hesperetin 峰值時微血管反應改善（P < 0.05），隔夜空腹反應差異未顯著。"
+      },
+      "finding": "仿單每公克四項與 1 g 包裝相符。登記基準為每包 1 g。",
+      "next_step": "鹽重不換算游離鹼。單寧酸鹽與 hesperidin 的交互作用未評估。成人飲料試驗不證明此產品、兒童療效或劑量。"
+    },
+    "衛署藥製字第055050號": {
+      "title": "小兒用利撒爾感冒顆粒",
+      "form": "內服顆粒劑",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "rows_sha256": "1357429dfb32f889db014fa88b20249120253441e7940587918218bea16b5ede",
+      "lifecycle_by_export": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "770767b155de031c48254cb3b6e2c59b2788da0db070541d726b4c284a7bf077",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "201959cc2974b626f3da77b3c946e2dcfe2ad7f156ef01c80541ae6356341b78"
+      },
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9def98ac-28e6-4b44-969e-5eb81ee1a469?c=2",
+          "observed_at": "2026-12-14T13:25:19.490534+00:00",
+          "rechecked_at": "2026-12-14T13:25:29.622297+00:00",
+          "document_sha256": "e04902d589acf46bb566c5eb857e784b31854d36699838476990d31f36f7f9ba",
+          "role": "insert",
+          "locator": "公文第 1 至 2 頁賦形劑"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/a38534d4-76ad-44f9-a29a-06742454084c_1?c=2",
+          "observed_at": "2026-12-14T13:25:21.690975+00:00",
+          "rechecked_at": "2026-12-14T13:25:31.423005+00:00",
+          "document_sha256": "321825c3720cf63b19f25166716344aac1f6d3e65e8826336accc337bf32460e",
+          "role": "active_list",
+          "locator": "外盒樣稿表頭及背面"
+        }
+      ],
+      "basis": "per_gram",
+      "prior_reason": "multiple_pages",
+      "registered_mg": {
+        "2808000100": "100",
+        "0400001650": "8",
+        "8832000200": "4"
+      },
+      "box_number": "0055050",
+      "stop": "excipient_letter",
+      "gsrs": {},
+      "hesperidin_study": null,
+      "finding": "第 1、2 頁為賦形劑變更公文，並非有效成分表。外盒樣稿印 0055050 與 Hesperidine，登記為 055050 與 Hesperidin。",
+      "next_step": "查核定仿單、證號及原料規格，不以外盒或賦形劑公文補足處方。"
+    }
+  }
+}

@@ -119,6 +119,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214aa",
         "20261214ab",
         "20261214ac",
+        "20261214ad",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -260,6 +261,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214ad"
+                and hashlib.sha256(raw).hexdigest()
+                != "d98dd116b3bdd9eb8864b794a9d8f27eae574134af1666fb771ad77e32f9d8e1"
+            ):
+                raise ValueError("Changed tannate evidence")
             if (
                 key == "20261214ac"
                 and hashlib.sha256(raw).hexdigest()
@@ -530,6 +537,14 @@ class TaiwanProfileProvider:
                     cite(
                         "PubChem · " + ref["query"], ref["url"], ref["document_sha256"]
                     )
+                for key, ref in mixture.get("gsrs", {}).items():
+                    cite("GSRS · " + key, ref["url"], ref["document_sha256"])
+                if study := mixture.get("hesperidin_study"):
+                    cite(
+                        study["title"],
+                        f"https://pubmed.ncbi.nlm.nih.gov/{study['pmid']}/",
+                        study["abstract_sha256"],
+                    )
                 if mixture.get("prior_sha256"):
                     for k in ("prior_sha256", "recheck_sha256"):
                         cite(
@@ -557,6 +572,7 @@ class TaiwanProfileProvider:
                         or "printings" in mixture
                         or "flavors" in mixture
                         or "box_flavors" in mixture
+                        or "gsrs" in mixture
                         else " 仿單及包裝轉錄未獨立覆核，藥材交互作用未評估。"
                     )
                     + mixture["finding"]

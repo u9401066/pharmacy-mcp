@@ -82,6 +82,7 @@ from pharmacy_mcp.domain.models.tw_mixture import (
     PRINTING_SCOPE,
     SUPERMON,
     SUTUNANHOW,
+    TANNATE_PRODUCTS,
     TSZ_TUNG,
     WUNZUCUN,
     YCOLE,
@@ -94,6 +95,7 @@ from pharmacy_mcp.domain.models.tw_mixture import (
     PanelReview,
     PrintingSet,
     SharedPanels,
+    TannatePanels,
 )
 from pharmacy_mcp.domain.models.tw_package_review import PackageBatch, UnitBatch
 from pharmacy_mcp.domain.models.tw_preparation import CAPSULE, DRINK, Preparation
@@ -107,6 +109,15 @@ from pharmacy_mcp.domain.models.tw_profile_repeats import RepeatBatch, SharedLiq
 from pharmacy_mcp.domain.models.tw_small_products import ProductChecks
 
 Record = dict[str, Any]
+
+
+def _public_check(check: Record) -> Record:
+    return {
+        "review": "unreviewed",
+        "jurisdiction": "TW",
+        "effective_on": None,
+        **{k: v for k, v in check.items() if k not in {"rows_sha256", "missing_codes"}},
+    }
 
 
 class Strict(BaseModel):
@@ -587,7 +598,8 @@ class MechanismBatch(Strict):
         | PanelReview
         | EditionCheck
         | PrintingSet
-        | SharedPanels,
+        | SharedPanels
+        | TannatePanels,
     ] = Field(default_factory=dict)
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
@@ -627,6 +639,7 @@ class MechanismBatch(Strict):
         "tw-profile/58",
         "tw-profile/59",
         "tw-profile/60",
+        "tw-profile/61",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -702,6 +715,7 @@ class Profiles(Strict):
         "tw-profile/58",
         "tw-profile/59",
         "tw-profile/60",
+        "tw-profile/61",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -719,7 +733,8 @@ class Profiles(Strict):
         | PanelReview
         | EditionCheck
         | PrintingSet
-        | SharedPanels,
+        | SharedPanels
+        | TannatePanels,
     ] = Field(default_factory=dict)
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
@@ -842,6 +857,7 @@ class Profiles(Strict):
                 ("tw-profile/57", "tw-profile/58"),
                 ("tw-profile/58", "tw-profile/59"),
                 ("tw-profile/59", "tw-profile/60"),
+                ("tw-profile/60", "tw-profile/61"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -912,6 +928,7 @@ class Profiles(Strict):
             "tw-profile/58": set(PRINTING_SCOPE),
             "tw-profile/59": {TSZ_TUNG, FONANLIN},
             "tw-profile/60": {WUNZUCUN, SUTUNANHOW},
+            "tw-profile/61": set(TANNATE_PRODUCTS),
         }
         if batch.version == "tw-profile/54":
             if (
@@ -989,6 +1006,10 @@ class Profiles(Strict):
                     or (
                         isinstance(mixture, SharedPanels)
                         != (batch.version in ("tw-profile/59", "tw-profile/60"))
+                    )
+                    or (
+                        isinstance(mixture, TannatePanels)
+                        != (batch.version == "tw-profile/61")
                     )
                     or not mixture.bound(p)
                     or self.formula_batch(p)
@@ -1758,6 +1779,19 @@ class Profiles(Strict):
             "interaction_queries": [],
         }
         if mix := self.mixtures.get(record["permit"]):
+            if isinstance(mix, TannatePanels):
+                if (
+                    not check
+                    or conflict != mix.prior_reason
+                    or check["stop"] != mix.prior_reason
+                    or check["latest"]["document_sha256"]
+                    != mix.documents[0].document_sha256
+                ):
+                    result["formulation_stop"] = conflict or "prior_product_mismatch"
+                    return result
+                result["prior_product_check"] = _public_check(check)
+                check = None
+                conflict = None
             if (
                 conflict
                 or not self.product_checks
@@ -1915,16 +1949,7 @@ class Profiles(Strict):
                 or isinstance(formula, AluminumFormula)
                 or (review and review.shells)
                 else "product_check"
-            ] = {
-                "review": "unreviewed",
-                "jurisdiction": "TW",
-                "effective_on": None,
-                **{
-                    k: v
-                    for k, v in check.items()
-                    if k not in {"rows_sha256", "missing_codes"}
-                },
-            }
+            ] = _public_check(check)
         if not formula and conflict:
             result["formulation_stop"] = conflict
         if formula:

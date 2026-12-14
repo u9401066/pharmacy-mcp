@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/60"
+    assert data["schema"] == "tw-profile/61"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -3962,7 +3962,7 @@ def test_single_flavor_and_incomplete_panel_sets_cannot_unlock_shared_actives():
         read_batch("tw_profile_mechanisms_20261214ac.json")
     )
     new = old.extend(batch, version)
-    assert new == load_profiles()[0]
+    assert new == load_profiles("20261214ac")[0]
     assert new.mixtures[WUNZUCUN].row_assignment == "unknown"
     assert new.mixtures[SUTUNANHOW].stop == "single_flavor_only"
     for permit, field, change in [
@@ -3980,3 +3980,158 @@ def test_single_flavor_and_incomplete_panel_sets_cannot_unlock_shared_actives():
         setattr(bad.mixtures[permit], field, change)
         with pytest.raises(ValueError, match="mixture evidence"):
             old.extend(bad, version)
+
+
+def test_tannate_registry_link_does_not_transfer_dose_or_interactions():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214ac")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214ad.json")
+    )
+    book = old.extend(batch, version)
+    assert book == load_profiles("20261214ad")[0]
+    data = {
+        "permit": "衛署藥製字第019401號",
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "facts": [],
+        "edges": [
+            {
+                "source": 36,
+                "row": 58433,
+                "attributes": {
+                    "中文品名": "咳熱愛兒康顆粒",
+                    "劑型": "內服顆粒劑",
+                    "有效日期": "2029/05/25",
+                    "申請商名稱": "明通化學製藥股份有限公司第二廠",
+                    "申請商統一編號": "51390804",
+                    "異動日期": "2024/01/22",
+                    "發證日期": "1979/11/15",
+                    "舊證字號": "12014444",
+                    "英文品名": "ANTICOLD AIZICON GRANULES",
+                    "製程": "",
+                    "製造商名稱": "明通化學製藥股份有限公司第二廠",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 18538,
+                "attributes": {
+                    "中文品名": "咳熱愛兒康顆粒",
+                    "劑型": "內服顆粒劑",
+                    "申請商名稱": "明通化學製藥股份有限公司第二廠",
+                    "申請商統一編號": "51390804",
+                    "異動日期": "2024/01/22",
+                    "發證日期": "1979/11/15",
+                    "英文品名": "ANTICOLD AIZICON GRANULES",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "明通化學製藥股份有限公司第二廠",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 10504,
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/50fec160-0fb5-476a-8eb2-c17419edcc26_0?c=2"
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_1db94b63-fbe8-4fd6-bba4-3343817a279e?c=2"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 57585,
+                "attributes": {
+                    "含量": "100.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 57586,
+                "attributes": {
+                    "含量": "8.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "0400001650",
+                    "成分名稱": "DIPHENHYDRAMINE TANNATE",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 57587,
+                "attributes": {
+                    "含量": "4.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "8832000200",
+                    "成分名稱": "HESPERIDIN (VIT P)",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 57588,
+                "attributes": {
+                    "含量": "10.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            },
+        ],
+    }
+    previous = old.resolve(data)
+    assert previous["formulation_stop"] == "tannate"
+    out = book.resolve(data)
+    assert out["prior_product_check"] == previous["product_check"]
+    assert out["mapping"] == "mapped"
+    assert set(out["mechanisms"]) == {"acetaminophen", "caffeine"}
+    assert {q["query"] for q in out["interaction_queries"]} == set(out["mechanisms"])
+    salt = out["materials"]["diphenhydramine tannate"]
+    assert salt["declared_mg"] == "8" and salt["free_base_mg"] is None
+    assert salt["moiety_unii"] == "8GTS82S83M" and salt["product_unii"] is None
+    assert out["materials"]["hesperidin"]["ddi_status"] == "not_assessed"
+    assert out["mixture_check"]["hesperidin_study"]["pmid"] == "21068346"
+    for idx, k, v in [
+        (4, "成分名稱", "DIPHENHYDRAMINE HCL"),
+        (5, "成分名稱", "HESPERIDINE"),
+        (2, "box_urls", []),
+    ]:
+        changed = deepcopy(data)
+        changed["edges"][idx]["attributes"][k] = v
+        result = book.resolve(changed)
+        assert result["mapping"] != "mapped" and not result["interaction_queries"]
+    bad = batch.model_copy(deep=True)
+    bad.mixtures[data["permit"]].hesperidin_study.finding = "product effect"
+    with pytest.raises(ValueError, match="mixture evidence"):
+        old.extend(bad, version)
+    bad = batch.model_copy(deep=True)
+    bad.mixtures["衛署藥製字第055050號"].stop = None
+    with pytest.raises(ValueError, match="mixture evidence"):
+        old.extend(bad, version)
