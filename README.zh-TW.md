@@ -23,6 +23,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
+[仿單與包裝交叉核對](docs/curation.md#package-reviews)補入三張液劑，固定群組 1,186/1,402。另五張保留包裝疑義，兩張的 ASTRAZAN 括註仍未解。
+
 [逐證核對立體化學及膠囊殼](docs/curation.md#product-reviews)為四張同碼產品分別判定，只有一張達到完整映射。另保留妥痛膠囊的明膠重量衝突。固定群組 1,183/1,402。
 
 [感熱痛液](docs/curation.md#shared-liquid)逐一核對三種口味的六份包裝與仿單。可查每毫升共通成分，保留 18 列且不加總。固定群組 1,182/1,402。

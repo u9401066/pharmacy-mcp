@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第四十一版](architecture/audits/tw-profile-gaps-r4-v41.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第四十二版](architecture/audits/tw-profile-gaps-r4-v42.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v41.json .cache/v41-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v40.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v42.json .cache/v42-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v41.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -737,6 +737,37 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases41.json
 ```
 
+### Package reviews
+
+以 `{"query":"衛署藥製字第018526號","sources":["tw-profile"]}` 查 `package_review`。原始列保留在 components，已解除的停止原因保留在 prior_package_stop。TFDA 第 39 項的仿單與包裝連結分別核對。包裝由 Agent 逐欄轉錄，未獨立覆核，不能從連結順序推定生效日期或現售版本。
+
+| 藥證 | 經核對的事實 | 查詢界線 |
+|---|---|---|
+| 製 018526 | 原列 EAHC，仿單、外盒均為 Each ml contains。甘草萃取物每毫升 0.7 mg。Guaiacol glycerine ether 保留仿單原文，登記與外盒的 glyceryl、glycerin 用字見 [PubChem CID 3516](https://pubchem.ncbi.nlm.nih.gov/compound/3516) | 僅按該證登記與包裝確認每毫升成分，不做全域拼字替換 |
+| 製 032987 | 三個仿單連結與六個包裝連結列 Glycyrrhizae Extract 每毫升 6 mg，重複檔案不作獨立證據 | 保留 9200004405，與 9200004401 分列 |
+| [製 033254](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第033254號) | 仿單、外盒的 Glycyrrhiza Ext. 與標籤全名 Glycyrrhiza extract 均為每毫升 3.333 mg | 不據此認定物種、萃取比例、甘草酸含量或交互作用 |
+| 製 012743 | 標籤與仿單拼法不同，均列 6 mg | 需正式更正本，原 spelling 停止保留 |
+
+v41 固定群組未解清單中，30 張沒有仿單連結。四張有 TFDA 包裝連結，逐一查後仍未通過，其餘 26 張兩類連結皆缺。
+
+| 藥證 | 停止原因與下一步 |
+|---|---|
+| 內衛藥製 005542 | 每包 0.8 mg 與兩項各 80 mg 不相容。取更正本，不自行改成公克 |
+| 衛署藥製 022677 | 成分欄另列兩項未區分角色，需取得分欄原件 |
+| 衛署藥製 022716 | 萃取物數值受印章遮擋，咖啡因水合狀態也待確認 |
+| 衛署藥製 046051 | 登記 dextromethorphan HCl 與包裝 HBr 均列 8 mg，需查鹽型及核准異動 |
+
+另查製 036501、輸 024045 的 `alias_check`。[GSRS 查詢 ASTRAZAN](https://gsrs.ncats.nih.gov/api/v1/substances/search?q=ASTRAZAN)未命中，[Tipepidine Citrate](https://gsrs.ncats.nih.gov/api/v1/substances/IPZ5GQ4MX4)第 8 版名稱表也未收錄這個詞。PubChem 名稱查詢未取得可用回應。仍需 TFDA 或原廠對應原料資料。未命中不表示不同物質。
+
+隨包 `tw_profile_formulations_20261214w.json` 記錄來源、指紋、位置與觀測時間。重播時依 documents、equivalent_names、alias_check.query 和 alias_check.names 的 URL 尋找同指紋原件。將檔案以 panel- 加 SHA-256、.html、.pdf 或 .json 副檔名存入 PHARMACY_VERIFY_LABEL_DIR。暫存驗收重查指紋、仿單章節與名稱，影像變動須重讀。缺文件不得沿用原轉錄。
+
+[第四十二版](architecture/audits/tw-profile-gaps-r4-v42.json)由 1,183 增至 1,186/1,402（84.38% → 84.59%），零退步。餘 104 張不完整、112 張含混。已映射仍缺單一標的由 884 增至 887，原始研究缺口、未解差異、未連結配對仍有 8、6、7 組。沿用 TFDA r11 與健保 r2。[重播 454 項](architecture/audits/tw-profile-cases-r11-v42.json)新增三項，七項有更新，八項分時比較與 34 張其他產品不變。
+
+```bash
+uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/gaps42.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v41.json --compact
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases42.json
+```
+
 ### 固定分母驗收
 
 原始碼發行包將第 3 版擴充群組與第 4 至 41 版的 13,356 個缺口列位置指向 2,412 筆不同內容。完整報告與[共用列及版本索引](architecture/audits/tw-gap-history-r4-v3-41.json)均保留在 Git。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 39 份，按原始順序、SHA-256 與暫存原件逐一核對。舊版 v17–31、v17–35、v3–38 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
@@ -757,12 +788,12 @@ Git 與 sdist 保存獨立 JSON。Hatchling 從這些檔案建置 wheel，將 tw
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第四十版、第四十一版。第二步固定第四十一版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v41.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第四十一版、第四十二版。第二步固定第四十二版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v42.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v41.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v42.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

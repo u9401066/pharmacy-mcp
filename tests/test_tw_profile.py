@@ -352,7 +352,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/41"
+    assert data["schema"] == "tw-profile/42"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -1562,3 +1562,109 @@ def test_permit_refinements_isolate_stereochemistry_and_shell_conflicts():
         assert not unrelated["mechanisms"] and all(
             c["ingredient"] != "dl-methylephedrine" for c in unrelated["components"]
         )
+
+
+def test_package_basis_refinement_retains_the_original_typo_and_excludes_extract():
+    from copy import deepcopy
+    from decimal import Decimal
+
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    before, _ = load_profiles("20261214v-formulas")
+    book, _ = load_profiles()
+    p = "衛署藥製字第018526號"
+    entry = book.packages.permits[p]
+    insert, box = entry.documents
+    edges = [
+        {
+            "source": 37,
+            "row": 1,
+            "attributes": {
+                "中文品名": "感冒液",
+                "劑型": "內服液劑",
+                "英文品名": 'ANTICOLD SOLUTION "M.T."',
+                "藥品類別": "醫師藥師藥劑生指示藥品",
+                "許可證種類": "製\u3000劑",
+            },
+        },
+        {
+            "source": 39,
+            "row": 2,
+            "attributes": {"insert_urls": [insert.url], "box_urls": [box.url]},
+        },
+    ]
+    for code, name, mg in [
+        ("0400000810", "CHLORPHENIRAMINE MALEATE", "0.12"),
+        ("1212001813", "DL-METHYLEPHEDRINE HCL", "0.495"),
+        ("2820000450", "CAFFEINE ANHYDROUS", "1.5"),
+        ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)", "15"),
+        ("4800001420", "GUAIACOL GLYCERYL ETHER (EQ TO GUAIFENESIN)", "2.49"),
+        ("9200004401", "GLYCYRRHIZA EXTRACT", "0.7"),
+    ]:
+        edges.append(
+            {
+                "source": 43,
+                "row": len(edges) + 1,
+                "attributes": {
+                    "成分代碼": code,
+                    "成分名稱": name,
+                    "含量": format(Decimal(mg), ".6f"),
+                    "含量單位": "MG",
+                    "含量描述": mg,
+                    "處方標示": "EAHC ML CONTAINS:",
+                },
+            }
+        )
+    record = {
+        "permit": p,
+        "edges": edges,
+        "edges_truncated": False,
+        "facts": [],
+        "facts_truncated": False,
+        "formula_exports": book.packages.exports[0],
+    }
+    product = book.resolve(record)
+    assert (
+        product["mapping"] == "mapped"
+        and product["prior_package_stop"] == before.resolve(record)["page_stop"]
+    )
+    assert product["package_review"]["basis"] == "mL"
+    assert product["components"][-1]["raw"]["處方標示"] == "EAHC ML CONTAINS:"
+    material = product["materials"]["glycyrrhiza extract"]
+    assert material["extract_mg"] == "0.7" and material["glycyrrhizin_mg"] is None
+    assert (
+        product["materials"]
+        .keys()
+        .isdisjoint(book.packages.permits["衛署藥製字第032987號"].material())
+    )
+    assert {q["query"] for q in product["interaction_queries"]} == {
+        "acetaminophen",
+        "guaifenesin",
+        "chlorpheniramine",
+        "caffeine",
+        "dl-methylephedrine",
+    }
+    for i, field, value in [
+        (0, "中文品名", "異動"),
+        (1, "box_urls", []),
+        (1, "insert_urls", []),
+        (-1, "含量", "7.000000"),
+        (-1, "處方標示", "EACH ML CONTAINS:"),
+        (-1, "成分代碼", "9200004405"),
+    ]:
+        altered = deepcopy(record)
+        altered["edges"][i]["attributes"][field] = value
+        result = book.resolve(altered)
+        assert (
+            result["mapping"] != "mapped"
+            and not result["mechanisms"]
+            and "package_review" not in result
+        )
+    for change in (
+        {"edges": edges[:3]},
+        {"edges": edges + edges[-1:]},
+        {"facts_truncated": True},
+        {"formula_exports": {}},
+    ):
+        result = book.resolve({**record, **change})
+        assert result["mapping"] != "mapped" and not result["interaction_queries"]

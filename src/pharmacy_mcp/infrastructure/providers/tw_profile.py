@@ -30,6 +30,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     PreparationBatch,
     ProductNameBatch,
 )
+from pharmacy_mcp.domain.models.tw_package_review import PackageBatch
 from pharmacy_mcp.domain.models.tw_product_review import ReviewBatch
 from pharmacy_mcp.domain.models.tw_profile import (
     MechanismBatch,
@@ -96,6 +97,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214o",
         "20261214b-repeats",
         "20261214v-formulas",
+        "20261214w-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -141,6 +143,21 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 raise ValueError("Changed product reviews or baseline")
             book = book.model_copy(
                 update={"reviews": reviews, "version": reviews.version}
+            )
+        elif key == "20261214w-formulas":
+            raw = read_batch("tw_profile_formulations_20261214w.json")
+            packages = PackageBatch.model_validate_json(raw)
+            if (
+                book.version != "tw-profile/41"
+                or not book.strengths
+                or packages.exports != book.strengths.exports
+                or packages.base_sha256 != digest.hexdigest()
+                or hashlib.sha256(raw).hexdigest()
+                != "23bba6c2c950200dc087a3e9869aacc2f680c8abfa39cecbdb8888b15dd7eea8"
+            ):
+                raise ValueError("Changed package observations or baseline")
+            book = book.model_copy(
+                update={"packages": packages, "version": packages.version}
             )
         elif date != key:
             raw = read_batch(f"tw_profile_formulations_{date}.json")
@@ -290,6 +307,39 @@ class TaiwanProfileProvider:
                     discrepancy["document_sha256"],
                 )
                 warnings.append(p["permit"] + " 鹽型衝突。" + discrepancy["next_step"])
+            if lookup := p.get("alias_check"):
+                for key in ("query", "names"):
+                    ref = lookup[key]
+                    cite(
+                        "GSRS · " + lookup["term"] + " · " + key,
+                        ref["url"],
+                        ref["document_sha256"],
+                    )
+                warnings.append(lookup["finding"])
+            if package := p.get("package_review"):
+                for panel in package["documents"]:
+                    cite(
+                        panel["permit"] + " · " + panel["locator"],
+                        panel["url"],
+                        panel["document_sha256"],
+                    )
+                if synonym := package.get("equivalent_names"):
+                    cite(
+                        "PubChem CID " + synonym["cid"],
+                        synonym["url"],
+                        synonym["document_sha256"],
+                    )
+                warnings.append(
+                    p["permit"]
+                    + " "
+                    + package["finding"]
+                    + package.get("next_step", "")
+                    + "包裝由 Agent 逐欄轉錄，未獨立覆核。"
+                )
+                if not package.get("stop"):
+                    warnings.append(
+                        "僅核對每毫升登記重量。甘草萃取物未確認物種、萃取比例或甘草酸含量，不推論分子標的或交互作用。"
+                    )
             if review := p.get("product_review"):
                 for panel in review["documents"]:
                     cite(

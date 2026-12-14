@@ -329,6 +329,49 @@ def verify_reviews(folder, batch):
         print(permit, len(item.documents), "observations", item.stop or "scoped dl")
 
 
+def verify_packages(folder, batch):
+    from tw_small_products import extract
+
+    def read(source, suffix):
+        raw = (folder / f"panel-{source.document_sha256}.{suffix}").read_bytes()
+        if sha256(raw).hexdigest() != source.document_sha256:
+            raise ValueError("Changed package evidence")
+        return raw
+
+    for permit, item in batch.permits.items():
+        for doc in item.documents:
+            if doc.section_sha256:
+                active = extract(permit, read(doc, "html"))
+                if sha256(active.encode()).hexdigest() != doc.section_sha256:
+                    raise ValueError("Changed extract section")
+            elif not read(doc, "pdf").startswith(b"%PDF-"):
+                raise ValueError("Invalid TFDA panel")
+        if ref := item.equivalent_names:
+            (entry,) = json.loads(read(ref, "json"))["InformationList"]["Information"]
+            if str(entry["CID"]) != ref.cid or not set(ref.terms) <= set(
+                entry["Synonym"]
+            ):
+                raise ValueError("Changed ether terms")
+        print(
+            permit,
+            len(item.documents),
+            "documents",
+            item.stop or "registered extract only",
+        )
+    check = batch.alias_check
+    query = json.loads(read(check.query, "json"))
+    names = json.loads(read(check.names, "json"))
+    terms = {n["name"].upper() for n in names}
+    if (
+        query.get("total") != check.total
+        or query.get("content") != []
+        or query.get("query") != "q=" + check.term
+        or check.term in terms
+        or "TIPEPIDINE CITRATE" not in terms
+    ):
+        raise ValueError("Review registry result")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
@@ -342,6 +385,8 @@ def main():
         verify_shared_liquids(args.folder, book.shared_liquids)
     if book.reviews:
         verify_reviews(args.folder, book.reviews)
+    if book.packages:
+        verify_packages(args.folder, book.packages)
     if book.strengths:
         from tw_formulation_html import visible
 

@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[仿單與包裝交叉核對](docs/curation.md#package-reviews)補入三張液劑，固定群組 1,186/1,402。另五張保留包裝疑義，兩張的 ASTRAZAN 括註仍未解。
+
 [逐證核對立體化學及膠囊殼](docs/curation.md#product-reviews)為四張同碼產品分別判定，只有一張達到完整映射。另保留妥痛膠囊的明膠重量衝突。固定群組 1,183/1,402。
 
 [感熱痛液](docs/curation.md#shared-liquid)逐一核對三種口味的六份包裝與仿單。可查每毫升共通成分，保留 18 列且不加總。固定群組 1,182/1,402。

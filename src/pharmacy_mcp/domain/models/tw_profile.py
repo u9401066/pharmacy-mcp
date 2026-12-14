@@ -45,6 +45,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     rows_digest,
 )
 from pharmacy_mcp.domain.models.tw_graph import normalize
+from pharmacy_mcp.domain.models.tw_package_review import PackageBatch
 from pharmacy_mcp.domain.models.tw_product_review import (
     DL_CODE,
     DL_NAME,
@@ -583,7 +584,9 @@ class Profiles(Strict):
         "tw-profile/39",
         "tw-profile/40",
         "tw-profile/41",
+        "tw-profile/42",
     ]
+    packages: PackageBatch | None = None
     reviews: ReviewBatch | None = None
     shared_liquids: SharedLiquidBatch | None = None
     units: dict[str, OralUnit] = Field(default_factory=dict)
@@ -1469,6 +1472,38 @@ class Profiles(Strict):
                 variant = True
             elif not result.get("formulation_stop"):
                 result["formulation_stop"] = "unresolved_day_night"
+        if self.packages:
+            alias = self.packages.alias_check
+            if record["permit"] in alias.permits and result.get("formulation_stop") in (
+                "alias",
+                "ingredient_name_conflict",
+            ):
+                result["alias_check"] = alias.model_dump(mode="json")
+            package = self.packages.permits.get(record["permit"])
+            if package:
+                if not package.matches(record, result, self.packages.exports):
+                    if result["mapping"] == "mapped":
+                        result["mapping"] = "ambiguous"
+                    result["formulation_stop"] = "package_evidence_mismatch"
+                    return result
+                result["package_review"] = package.model_dump(
+                    mode="json", exclude_unset=True
+                )
+                if package.stop:
+                    result["formulation_stop"] = package.stop
+                    return result
+                if "page_stop" in result:
+                    result["prior_package_stop"] = result.pop("page_stop")
+                    result.pop("formulation_stop")
+                result["materials"] = package.material()
+                for row in components:
+                    if row["raw"]["成分代碼"] == package.code:
+                        row.update(
+                            ingredient=next(iter(result["materials"])),
+                            mapping_status="matched",
+                        )
+                result["mapping"] = reason = "mapped"
+                variant = True
         tablet = self.repeats and self.repeats.permits.get(record["permit"])
         liquid = self.shared_liquids and self.shared_liquids.permits.get(
             record["permit"]

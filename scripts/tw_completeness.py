@@ -272,11 +272,17 @@ def run(args):
             if book.reviews
             else set()
         )
+        registered = (
+            {p: item.code for p, item in book.packages.permits.items() if not item.stop}
+            if book.packages
+            else {}
+        )
         unknown_targets = sorted(
             p
             for p in cohort - unresolved
             if any(
                 c == EXTRACT_CODE
+                or c == registered.get(p)
                 or c in ALUMINUM_CODES
                 or c in declarations
                 or book.ingredients[

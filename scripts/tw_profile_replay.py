@@ -132,6 +132,11 @@ async def replay():
     additional.extend((p, "mapped", None, None) for p in repeats)
     shared = book.shared_liquids.permits if book.shared_liquids else {}
     additional.extend((p, "mapped", None, None) for p in shared)
+    packages = book.packages.permits if book.packages else {}
+    additional.extend(
+        (p, e.previous_mapping if e.stop else "mapped", None, None)
+        for p, e in packages.items()
+    )
     stops = {
         p: v
         for b in book.combinations
@@ -140,6 +145,7 @@ async def replay():
         if not isinstance(formulas.get(p), (EmbeddedFormula, PackFormula))
         and p not in repeats
         and p not in shared
+        and p not in packages
     }
     additional.extend(
         (
@@ -162,8 +168,7 @@ async def replay():
         for p in stops
     )
     additional.extend(
-        (f"衛署藥製字第{k}號", "incomplete", None, None)
-        for k in ("011298", "022716", "031083")
+        (f"衛署藥製字第{k}號", "incomplete", None, None) for k in ("011298", "031083")
     )
     additional.extend(
         (p, "ambiguous", None, None)
@@ -194,7 +199,6 @@ async def replay():
     additional.extend(
         [
             ("衛署藥製字第034273號", "incomplete", None, None),
-            ("衛署藥製字第046051號", "incomplete", None, None),
             ("衛署藥製字第043803號", "incomplete", None, None),
         ]
     )
@@ -325,6 +329,48 @@ async def replay():
                 raise ValueError(f"Missing salt conflict for {permit}")
         entry = formulas.get(permit) or stops.get(permit)
         multi = {}
+        if book.packages and permit in book.packages.alias_check.permits:
+            lookup = book.packages.alias_check
+            if (
+                product.get("alias_check") != lookup.model_dump(mode="json")
+                or any(
+                    (d.url, d.document_sha256)
+                    not in {(s.uri, s.version) for s in response.sources}
+                    for d in (lookup.query, lookup.names)
+                )
+                or product["interaction_queries"]
+                or not any(lookup.finding in w for w in response.warnings)
+            ):
+                raise ValueError("Missing unresolved registry lookup")
+            multi["alias_check"] = product["alias_check"]
+        if permit in packages:
+            package = packages[permit]
+            refs = {(s.uri, s.version) for s in response.sources}
+            docs = [*package.documents]
+            if package.equivalent_names:
+                docs.append(package.equivalent_names)
+            if (
+                product.get("package_review")
+                != package.model_dump(mode="json", exclude_unset=True)
+                or product.get("formulation_stop") != package.stop
+                or any((d.url, d.document_sha256) not in refs for d in docs)
+                or not any(package.finding in w for w in response.warnings)
+                or package.stop
+                and (product["mechanisms"] or product["interaction_queries"])
+                or not package.stop
+                and (
+                    product.get("materials") != package.material()
+                    or product.get("prior_package_stop", {}).get("reason")
+                    != package.prior_stop
+                    or len(product["mechanisms"]) + 1 != len(package.mg_by_code)
+                    or set(product["mechanisms"]) & package.material().keys()
+                    or sorted(q["query"] for q in product["interaction_queries"])
+                    != sorted(product["mechanisms"])
+                    or product["us_references"]
+                )
+            ):
+                raise ValueError("Changed package review")
+            multi["package_review"] = product["package_review"]
         if permit in reviews:
             review = reviews[permit]
             refs = {(s.uri, s.version) for s in response.sources}

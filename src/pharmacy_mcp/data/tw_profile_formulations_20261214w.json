@@ -1,0 +1,400 @@
+{
+  "version": "tw-profile/42",
+  "base_sha256": "9bc9b95714ac14ecf086bbbd84a7dd20d3486474fcf8d3ea4d529aae557b3543",
+  "exports": [
+    {
+      "37": "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654",
+      "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+      "43": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750"
+    },
+    {
+      "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+      "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+      "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3"
+    }
+  ],
+  "permits": {
+    "內衛藥製字第005542號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "內服顆粒劑",
+      "record_sha256": [
+        "ea1758daee997049b22d43a4ff3c5b599c3a2a48bdcd02f7713c2701184870db",
+        "aa21dadcea061b89010b115f799707273090fd09e1af46b466eeb21c0b105e2e"
+      ],
+      "previous_mapping": "ambiguous",
+      "insert_count": 0,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/786bc956-cb07-4e84-a0c2-19d964b80a3c_1?c=2",
+          "observed_at": "2026-12-14T08:45:06.029031+00:00",
+          "document_sha256": "5f0bfd59c3233576c90419f8634b31f6af67afa515cfd77557dd282bdd71a1a5",
+          "permit": "內衛藥製字第005542號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "stop": "package_mass",
+      "finding": "包裝印每包 0.8 mg，另列兩種有效成分各 80 mg，總重與各項不相容。",
+      "next_step": "查同證完整仿單或更正標籤，不把 mg 自動改寫為 g。"
+    },
+    "衛署藥製字第012743號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "內服液劑",
+      "record_sha256": [
+        "1dfd97eebf170f9435990f46cffbca692cd31c579092afe4161d71058d137547",
+        "46035650f88218c9fec8cab8a0a5da092f597b9da3c24e9c8a376383d530bb13"
+      ],
+      "previous_mapping": "incomplete",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_062fe52a-4c56-4f00-b143-c618e28a2fa1?c=2",
+          "observed_at": "2026-12-14T08:46:10.163429+00:00",
+          "document_sha256": "28884b20e6f57d1f28cc5c25a0a6a825842bb3e2ed3a77c556fd55d59c94a9cb",
+          "permit": "衛署藥製字第012743號",
+          "locator": "p.1 仿單成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/a07c32e6-72d9-4b17-bd39-cb2e112cf8df_1?c=2",
+          "observed_at": "2026-12-14T08:46:20.004101+00:00",
+          "document_sha256": "16f4c3b1ae010166ee68246754d1078e1f411c94a7480629ad746834e348cacf",
+          "permit": "衛署藥製字第012743號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "prior_stop": "spelling",
+      "prior_sha256": "28884b20e6f57d1f28cc5c25a0a6a825842bb3e2ed3a77c556fd55d59c94a9cb",
+      "stop": "spelling",
+      "finding": "包裝標籤寫 Glycyrrhiza Extract，原仿單拼為 Glycyrriza Extrdct。兩處每毫升均列 6 mg，未確認更正。",
+      "next_step": "核對同證勘誤、適用日期及原料規格。"
+    },
+    "衛署藥製字第018526號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "內服液劑",
+      "record_sha256": [
+        "6380763c8560b14f607a01cd159f0d769b3fe84a8824f3a4ac2131f36be1571c",
+        "9831e17752950fcb9b2c70baa9fe605a1e2319dbe51dc6f71315982098610b40"
+      ],
+      "previous_mapping": "incomplete",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_dc6e2c4a-129d-4b78-b288-ed7f2221a942?c=2",
+          "observed_at": "2026-12-14T08:46:13.395662+00:00",
+          "document_sha256": "947e4d8b7848233affafa0c2527b828e0b43652fcb9e97d6b65d29faad5cd68c",
+          "permit": "衛署藥製字第018526號",
+          "locator": "p.1 仿單成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/2f4c61a3-adf6-4445-a98a-1283b5884c28_0?c=2",
+          "observed_at": "2026-12-14T08:46:45.511950+00:00",
+          "document_sha256": "90a1ab53170303a77f99e9d6d6202f1b184c6b90773ea8e1571e0a419c5dc594",
+          "permit": "衛署藥製字第018526號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "prior_stop": "basis_typo",
+      "prior_sha256": "947e4d8b7848233affafa0c2527b828e0b43652fcb9e97d6b65d29faad5cd68c",
+      "basis": "mL",
+      "code": "9200004401",
+      "registered": "GLYCYRRHIZA EXTRACT",
+      "label_name": "Glycyrrhiza extract",
+      "mark": "EAHC ML CONTAINS:",
+      "mg_by_code": {
+        "0400000810": "0.12",
+        "1212001813": "0.495",
+        "2820000450": "1.5",
+        "2808000100": "15",
+        "4800001420": "2.49",
+        "9200004401": "0.7"
+      },
+      "finding": "登記的 EAHC 拼法原樣保留。仿單及外盒均印 Each ml contains。Guaiacol glycerine ether 及外盒 glycerin 拼法分列，僅依登記與外盒核對異名。",
+      "equivalent_names": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/guaifenesin/synonyms/JSON",
+        "observed_at": "2026-12-14T08:49:29.634441+00:00",
+        "document_sha256": "1529f2fad58e102b4b95594b9ad47f8b2eb4fd6e9b99fdd5f0b01a17babd799d",
+        "cid": "3516",
+        "terms": [
+          "Guaiacol glyceryl ether",
+          "Guaiacol glycerin ether"
+        ],
+        "scope": "name_only"
+      }
+    },
+    "衛署藥製字第022677號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "錠劑",
+      "record_sha256": [
+        "31f285dbdedb074b0e717e7d29807c8e81dd4a35440a7262ff0119147f8a1616",
+        "1134bfc4fd006b78a0e39dddb0c9d441d1f3885d2780976790bf1b9bfb9e46df"
+      ],
+      "previous_mapping": "ambiguous",
+      "insert_count": 0,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/d10491b9-6769-45ea-a0f4-b4148840929b_0?c=2",
+          "observed_at": "2026-12-14T08:45:07.408598+00:00",
+          "document_sha256": "011bba3ed0a73c83b3c2bdf2a9bf6a5b0929de67ff97c4b0b0d2c0b239d07e33",
+          "permit": "衛署藥製字第022677號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "stop": "extra_rows",
+      "finding": "第 39 項僅有包裝連結，內含每錠成分欄。除六項登記成分，還列 Magnesium Stearate 3 mg 及 Sodium Carboxymethyl Cellulose 6 mg，未分列角色。",
+      "next_step": "取得有效成分與賦形劑分欄的同證文件。"
+    },
+    "衛署藥製字第022716號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "內服液劑",
+      "record_sha256": [
+        "063d26a79a594ab7fc29e25fb24a84e282000158506f59fbc21c0f13cc5addb9",
+        "30cb1d82819adeaa31122a50cce62243c9eed4e93c301694d9111c68c286a261"
+      ],
+      "previous_mapping": "incomplete",
+      "insert_count": 0,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/d1363654-9292-445f-99a2-e67b179e36c9_0?c=2",
+          "observed_at": "2026-12-14T08:45:06.987135+00:00",
+          "document_sha256": "01f281ba308950b583062360260fc65e959ab6523532d27083bbc176197debd7",
+          "permit": "衛署藥製字第022716號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "stop": "unclear_panel",
+      "finding": "第 39 項只有標籤。甘草萃取物的含量受印章遮擋，咖啡因標為無水，登記未註明水合狀態。",
+      "next_step": "取得清晰的同證成分欄和原料規格。"
+    },
+    "衛署藥製字第032987號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "內服液劑",
+      "record_sha256": [
+        "4a7fb7195c7237f1145091751a3bdd946b57118641578f9453a7554f4ba147c8",
+        "7b1b9a7b755ce38e94b397cbf766b01163e3b9435d1b479692df00bcdf3bd394"
+      ],
+      "previous_mapping": "incomplete",
+      "insert_count": 3,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_c1c7db5a-cf12-4e56-9494-84ecb07f5868?c=2",
+          "observed_at": "2026-12-14T08:45:14.213732+00:00",
+          "document_sha256": "4c83248ad21a6662c897096b4a5b86355a1853aaba0d8f0e88cd859868e0e2b4",
+          "permit": "衛署藥製字第032987號",
+          "locator": "p.1 仿單成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e188d99d-20bc-4b7a-961e-7200c0beaa40?c=2",
+          "observed_at": "2026-12-14T08:45:55.356657+00:00",
+          "document_sha256": "4a0b394d4833e0e49bf239c23008a9376e144b9c3f7bb8a8885c525c7a1d21ec",
+          "permit": "衛署藥製字第032987號",
+          "locator": "p.1 仿單成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e58c90d3-2c42-4492-a026-b763c2c6ec9e?c=2",
+          "observed_at": "2026-12-14T08:45:13.999439+00:00",
+          "document_sha256": "4c83248ad21a6662c897096b4a5b86355a1853aaba0d8f0e88cd859868e0e2b4",
+          "permit": "衛署藥製字第032987號",
+          "locator": "p.1 仿單成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/9166dc12-3c86-4e48-a387-0e1572e79066_0?c=2",
+          "observed_at": "2026-12-14T08:45:16.970383+00:00",
+          "document_sha256": "d4e0e46496b85ac7406ee30698a4c02c446575d6e5b5d70894bb57d43f25db22",
+          "permit": "衛署藥製字第032987號",
+          "locator": "p.1 包裝成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/9166dc12-3c86-4e48-a387-0e1572e79066_2?c=2",
+          "observed_at": "2026-12-14T08:45:16.987176+00:00",
+          "document_sha256": "d4e0e46496b85ac7406ee30698a4c02c446575d6e5b5d70894bb57d43f25db22",
+          "permit": "衛署藥製字第032987號",
+          "locator": "p.1 包裝成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/9166dc12-3c86-4e48-a387-0e1572e79066_3?c=2",
+          "observed_at": "2026-12-14T08:45:31.216296+00:00",
+          "document_sha256": "16691cfbaa4bfadb2283d00310887d6427abea30137e2653deb58212b5f95a1f",
+          "permit": "衛署藥製字第032987號",
+          "locator": "p.1 包裝成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/9166dc12-3c86-4e48-a387-0e1572e79066_4?c=2",
+          "observed_at": "2026-12-14T08:45:30.438444+00:00",
+          "document_sha256": "16691cfbaa4bfadb2283d00310887d6427abea30137e2653deb58212b5f95a1f",
+          "permit": "衛署藥製字第032987號",
+          "locator": "p.1 包裝成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/9166dc12-3c86-4e48-a387-0e1572e79066_5?c=2",
+          "observed_at": "2026-12-14T08:45:42.118250+00:00",
+          "document_sha256": "f67ae67b7a75a6be51752019c8fc63e661fcc611bb98591b9ff95421af674844",
+          "permit": "衛署藥製字第032987號",
+          "locator": "p.1 包裝成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/9166dc12-3c86-4e48-a387-0e1572e79066_6?c=2",
+          "observed_at": "2026-12-14T08:45:38.779095+00:00",
+          "document_sha256": "fe55b8c0e4519607dd1e9b6fe8fbe657a9f5a9ce5aefc474a20fb314837d2288",
+          "permit": "衛署藥製字第032987號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "basis": "mL",
+      "code": "9200004405",
+      "registered": "GLYCYRRHIZAE EXTRACT",
+      "label_name": "Glycyrrhizae Extract",
+      "mark": "EACH ML CONTAINS:",
+      "mg_by_code": {
+        "2808000100": "15",
+        "0400000810": "0.12",
+        "1212001813": "0.495",
+        "4800001420": "2.49",
+        "2820000450": "1.5",
+        "9200004405": "6"
+      },
+      "finding": "三份仿單與六份包裝均列每毫升成分。重複檔案僅計一次。保留 GLYCYRRHIZAE EXTRACT 登記名稱及代碼，不與其他甘草製劑合併。",
+      "equivalent_names": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/guaifenesin/synonyms/JSON",
+        "observed_at": "2026-12-14T08:49:29.634441+00:00",
+        "document_sha256": "1529f2fad58e102b4b95594b9ad47f8b2eb4fd6e9b99fdd5f0b01a17babd799d",
+        "cid": "3516",
+        "terms": [
+          "Guaiacol glyceryl ether",
+          "Glyceryl guaiacyl ether"
+        ],
+        "scope": "name_only"
+      }
+    },
+    "衛署藥製字第033254號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "內服液劑",
+      "record_sha256": [
+        "928ebd361ddae27dc8243d2d119b93243f282ddb31f44befbc9b90151df4d089",
+        "010fb5aee7b2a6f1a17ce2b936bc59b734e1df26404b2609c53d3e95d012b1b3"
+      ],
+      "previous_mapping": "incomplete",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第033254號",
+          "observed_at": "2026-12-14T02:57:28.188692Z",
+          "document_sha256": "1f4949eade41b01d6e95a35e4e3bc4ae3f29070483b976059c3427159f57a1ed",
+          "permit": "衛署藥製字第033254號",
+          "locator": "1.1",
+          "section_sha256": "ebd7e7764019516870f15ed334f73d909d9b88075ac76123311c2670f43993ea"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第033254號",
+          "observed_at": "2026-12-14T08:45:55.552979+00:00",
+          "document_sha256": "5e9fd423417318279def0e35bd9ed79ecc6d54d275874dd1fb71f95f326dab9e",
+          "section_sha256": "ebd7e7764019516870f15ed334f73d909d9b88075ac76123311c2670f43993ea",
+          "permit": "衛署藥製字第033254號",
+          "locator": "1.1"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/3d03a84f-465b-484a-85a6-c71c13a92d0f_0?c=2",
+          "observed_at": "2026-12-14T08:45:56.610126+00:00",
+          "document_sha256": "9865f6bd48d7ef3b690b6175d2ca4de7110d27cc51e597978eeb02af0a931445",
+          "permit": "衛署藥製字第033254號",
+          "locator": "p.1 包裝成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/3d03a84f-465b-484a-85a6-c71c13a92d0f_1?c=2",
+          "observed_at": "2026-12-14T08:45:59.478219+00:00",
+          "document_sha256": "69f68bbaee2d0d3818feba9934b12899614a7d799813810f4b68d5dc6d7ce4fe",
+          "permit": "衛署藥製字第033254號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "prior_stop": "abbreviation",
+      "prior_sha256": "1f4949eade41b01d6e95a35e4e3bc4ae3f29070483b976059c3427159f57a1ed",
+      "basis": "mL",
+      "code": "9200004401",
+      "registered": "GLYCYRRHIZA EXTRACT",
+      "label_name": "Glycyrrhiza Ext.",
+      "mark": "EACH ML CONTAINS:",
+      "mg_by_code": {
+        "2808000100": "10",
+        "4800001010": "0.5",
+        "0400000810": "0.125",
+        "1212001813": "0.5",
+        "4800002800": "2.83",
+        "2820000400": "1.5",
+        "9200004401": "3.333"
+      },
+      "finding": "仿單與外盒縮寫 Glycyrrhiza Ext.，同證標籤印 Glycyrrhiza extract，三者均為每毫升 3.333 mg。"
+    },
+    "衛署藥製字第046051號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "膠囊劑",
+      "record_sha256": [
+        "bf07ea18149122d80f18dbcecf2dcbf01d9014bf5fe04e22d7b142dd883e9539",
+        "6684b7a941a829caeaa2b0362ec740315d560ecf63a1223f5a87e4cd55e86cc7"
+      ],
+      "previous_mapping": "incomplete",
+      "insert_count": 0,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/58cd981b-617e-4def-80e9-c69c4052bad6?c=2",
+          "observed_at": "2026-12-14T08:46:26.602890+00:00",
+          "document_sha256": "d7dfefc27bac50f33539230d068178ae1158c42b44cc78ee68ca8c0733512b04",
+          "permit": "衛署藥製字第046051號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "stop": "salt_conflict",
+      "finding": "第 39 項只有包裝。每粒登記 Dextromethorphan HCl 8 mg，包裝第 1 頁列 Dextromethorphan HBr 8 mg。",
+      "next_step": "查同證仿單及鹽型變更核准文件，不依數值相同推論等量。",
+      "difference": {
+        "registered": "DEXTROMETHORPHAN HCL",
+        "label": "Dextromethorphan HBr",
+        "mg": "8"
+      }
+    }
+  },
+  "alias_check": {
+    "permits": [
+      "衛署藥製字第036501號",
+      "衛署藥輸字第024045號"
+    ],
+    "term": "ASTRAZAN",
+    "status": "unresolved",
+    "query": {
+      "url": "https://gsrs.ncats.nih.gov/api/v1/substances/search?q=ASTRAZAN",
+      "observed_at": "2026-12-14T08:45:04.454954+00:00",
+      "document_sha256": "2564f686e44c2d9a432ed8b524a072ba5536cc0b0ad42d44131ad478838d7aec"
+    },
+    "total": 0,
+    "names": {
+      "url": "https://gsrs.ncats.nih.gov/api/v1/substances(5f199a83-d6cb-48cc-a827-2868a9be7894)/names",
+      "observed_at": "2026-12-14T08:45:04.229096+00:00",
+      "document_sha256": "050d1aa995f66458b86b0b9290de23c7f8e20f566ba2cffeb8bac2cb21b494fe"
+    },
+    "reference_unii": "IPZ5GQ4MX4",
+    "version": "8",
+    "finding": "GSRS 搜尋未命中，Tipepidine Citrate 異名表也未見 ASTRAZAN。不能據此確認或否定同一性。"
+  }
+}
