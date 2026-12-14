@@ -1,0 +1,490 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261214-revisit",
+  "observed": "2026-12-14",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "hyper": {
+      "query": "(apixaban OR Eliquis) AND (Hypericum OR hyperforin OR \"John’s wort\") AND (concentration OR pharmacokinetics OR exposure)",
+      "observed": "2026-12-14",
+      "limit": 35,
+      "pmids": [
+        "34445237"
+      ],
+      "total": 1,
+      "warnings": []
+    },
+    "boce": {
+      "query": "(boceprevir OR Victrelis) AND (simvastatin OR Zocor) AND (pharmacokinetics OR rhabdomyolysis OR AUC)",
+      "observed": "2026-12-14",
+      "limit": 35,
+      "pmids": [
+        "23703578"
+      ],
+      "total": 1,
+      "warnings": []
+    },
+    "coni": {
+      "query": "(conivaptan OR Vaprisol OR YM087) AND (digoxin OR Lanoxin OR \"P-glycoprotein\")",
+      "observed": "2026-12-14",
+      "limit": 35,
+      "pmids": [
+        "24223323",
+        "39585882"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "rabe": {
+      "query": "(rabeprazole OR Aciphex) AND (digoxin OR Lanoxin OR \"cardiac glycoside\")",
+      "observed": "2026-12-14",
+      "limit": 35,
+      "pmids": [
+        "12428432",
+        "12369444",
+        "16944963",
+        "14664653",
+        "10491725",
+        "10555604",
+        "11980386",
+        "40589842",
+        "12901036"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "rano": {
+      "query": "(ranolazine OR Ranexa) AND digoxin AND (steady-state OR plasma OR concentration OR toxicity)",
+      "observed": "2026-12-14",
+      "limit": 35,
+      "pmids": [
+        "16640453"
+      ],
+      "total": 1,
+      "warnings": []
+    },
+    "dron": {
+      "query": "(dronedarone OR Multaq) AND (simvastatin OR Zocor) AND (AUC OR myopathy OR pharmacokinetics OR rhabdomyolysis)",
+      "observed": "2026-12-14",
+      "limit": 35,
+      "pmids": [
+        "36683488"
+      ],
+      "total": 1,
+      "warnings": []
+    },
+    "vori": {
+      "query": "voriconazole AND (simvastatin OR Zocor) AND (exposure OR myopathy OR rhabdomyolysis OR pharmacokinetics)",
+      "observed": "2026-12-14",
+      "limit": 35,
+      "pmids": [
+        "19734738",
+        "26502771",
+        "39585167",
+        "25733513",
+        "29793534",
+        "32662547",
+        "17655375",
+        "30632048"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "capt": {
+      "query": "captopril AND digoxin AND (renal clearance OR serum digoxin OR digoxin kinetics) AND (renal OR heart failure)",
+      "observed": "2026-12-14",
+      "limit": 35,
+      "pmids": [
+        "2674438",
+        "3325393",
+        "3064953",
+        "41304732",
+        "3018566",
+        "3524169",
+        "7971502",
+        "2562844",
+        "11126988",
+        "2539403",
+        "2645147",
+        "1532321",
+        "8068472",
+        "3037896",
+        "10099034",
+        "35311053",
+        "2701893",
+        "31770195",
+        "1329480",
+        "10224210",
+        "7014601",
+        "3292102",
+        "6372563",
+        "2550647",
+        "11471775",
+        "2412751",
+        "1711623",
+        "7837109",
+        "2186579"
+      ],
+      "total": 29,
+      "warnings": []
+    },
+    "esom": {
+      "query": "clopidogrel[tiab] AND esomeprazole[tiab] AND CYP2C19[tiab] AND (PRU OR platelet reactivity OR VASP)",
+      "observed": "2026-12-14",
+      "limit": 35,
+      "pmids": [
+        "21771377",
+        "42949291",
+        "24918808",
+        "19081411",
+        "25891840",
+        "23333143",
+        "23474843",
+        "26815196",
+        "31660706",
+        "22464259"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "edox": {
+      "query": "(34273071[PMID] OR (edoxaban AND itraconazole)) AND (correction OR erratum OR microdose OR corrigendum)",
+      "observed": "2026-12-14",
+      "limit": 35,
+      "pmids": [],
+      "total": 0,
+      "warnings": []
+    },
+    "rosu": {
+      "query": "warfarin[tiab] AND rosuvastatin[tiab] AND (INR OR international normalized ratio) AND (dose OR stable)",
+      "observed": "2026-12-14",
+      "limit": 35,
+      "pmids": [
+        "32533893",
+        "16133549",
+        "22149769",
+        "16027403",
+        "28808886",
+        "40448807"
+      ],
+      "total": 6,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3524169": {
+      "pmid": "3524169",
+      "title": "The effects of captopril on serum digoxin and urinary urea and digoxin clearances in patients with congestive heart failure.",
+      "year": "1986",
+      "doi": "10.1016/0002-8703(86)90690-3",
+      "abstract_sha256": "d34d005db9d17437491704434e4d08ba528469f8d5c72d8e20445dc53472aecf"
+    },
+    "7971502": {
+      "pmid": "7971502",
+      "title": "[Interaction of captopril and digoxin].",
+      "year": "1993",
+      "doi": null,
+      "abstract_sha256": "8d8f137dcdc1469c82b2a569879f6ae87fbebc4f2885d0cb47aad4f8972e0a28"
+    },
+    "25891840": {
+      "pmid": "25891840",
+      "title": "Impact of esomeprazole on platelet reactivity and clinical outcome according to CYP2C19 genotype in coronary heart disease patients during dual antiplatelet therapy.",
+      "year": "2015",
+      "doi": "10.1016/j.thromres.2015.03.033",
+      "abstract_sha256": "05ff288af28a62f606da1eae48f381a21d42f41f610066fd6329724d64403a24"
+    },
+    "23474843": {
+      "pmid": "23474843",
+      "title": "CYP2C19 genetic polymorphism, rabeprazole and esomeprazole have no effect on the antiplatelet action of clopidogrel.",
+      "year": "2013",
+      "doi": "10.1097/FJC.0b013e31828ecf44",
+      "abstract_sha256": "fc194265dae0d06a385ec5f02dbb704594701a01f57eb64eddfdecee1ef24550"
+    },
+    "31660706": {
+      "pmid": "31660706",
+      "title": "The effect of esomeprazole vs famotidine on aspirin/clopidogrel dual therapy after percutaneous coronary intervention.",
+      "year": "2019",
+      "doi": "10.17219/acem/104555",
+      "abstract_sha256": "4636015ebe6991a736674be0bd069f02e2dde99d3aea9f1ce504c2e6ef1f123a"
+    },
+    "22149769": {
+      "pmid": "22149769",
+      "title": "Effect of pitavastatin vs. rosuvastatin on international normalized ratio in healthy volunteers on steady-state warfarin.",
+      "year": "2012",
+      "doi": "10.1185/03007995.2011.648264",
+      "abstract_sha256": "2efd16afe80810ede2145aab9a60d2ba6c3ba0fe5044ef4e1e2f73768fbc071e"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "僅命中飲食交互作用綜述，未取得可核對製劑與暴露量的 apixaban 人體 PK。",
+        "next_step": "追溯 Hypericum 製劑、hyperforin 含量和 apixaban 專屬 PK 試驗。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "apixaban",
+        "st. john's wort"
+      ],
+      "searches": [
+        "hyper"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "34445237"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "唯一命中為 statin 類別綜述，無法用其他 statin 結果推定 simvastatin 暴露。",
+        "next_step": "比對 Victrelis 藥審報告，區分機制禁忌與實測。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "boceprevir",
+        "simvastatin"
+      ],
+      "searches": [
+        "boce"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "23703578"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "兩筆命中分別為急性心衰治療與乳癌相關研究，未辨識出同時測量 conivaptan 與 digoxin 的人體 PK 表。",
+        "next_step": "追查 Vaprisol 臨床藥理審查與受試者給藥途徑。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "conivaptan",
+        "digoxin"
+      ],
+      "searches": [
+        "coni"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "24223323",
+        "39585882"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "再查 9 筆，PMID 12901036 仍缺可核實摘要。處方轉換與健康成人穩態合併用藥的研究設計不可混用。",
+        "next_step": "取得合法全文並核對處方轉換的對照、採血時間與濃度。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "digoxin",
+        "rabeprazole"
+      ],
+      "searches": [
+        "rabe"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "12901036",
+        "12369444"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "僅命中 ranolazine 臨床藥動學概述，仍欠可定位至同一原試驗的 digoxin 穩態比較。",
+        "next_step": "查 Ranexa 審查資料中的穩態 digoxin 濃度與試驗編號。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "digoxin",
+        "ranolazine"
+      ],
+      "searches": [
+        "rano"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "16640453"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "命中 PBPK 模型驗證，需追到模型引用的實測試驗，模擬不能取代人體 simvastatin 暴露測量。",
+        "next_step": "查 Multaq 審查資料與個別 statin 肌病分層。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "dronedarone",
+        "simvastatin"
+      ],
+      "searches": [
+        "dron"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "36683488"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "PMID 26502771 涉及 voriconazole 濃度與肝炎，方向及終點均與 simvastatin 暴露或肌病不同。",
+        "next_step": "分開查 simvastatin acid 暴露及肌病病例，排除其他 azole。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "simvastatin",
+        "voriconazole"
+      ],
+      "searches": [
+        "vori"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "26502771"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "新增雙盲試驗和開放研究及 NYHA II 男性資料。血清濃度上升仍與其他研究不一致，腎功能與病情分層不足以合併。",
+        "next_step": "查病情分層及腎功能配對的 PK 資料。",
+        "scope": "signal"
+      },
+      "pair": [
+        "captopril",
+        "digoxin"
+      ],
+      "searches": [
+        "capt"
+      ],
+      "findings": [
+        {
+          "pmid": "3524169",
+          "design": "human_pk",
+          "relation": "supporting_endpoint",
+          "endpoint": "Serum digoxin in the double-blind heart failure study",
+          "direction": "increased",
+          "observation": "20 人雙盲研究的血清 digoxin 上升。另 12 人開放研究見腎清除下降。兩群分開解讀，不由清除變化推論中毒。",
+          "pathways": [],
+          "measurements": {
+            "double_blind_n": 20.0,
+            "open_n": 12.0
+          }
+        },
+        {
+          "pmid": "7971502",
+          "design": "human_pk",
+          "relation": "supporting_endpoint",
+          "endpoint": "Serum digoxin in men with NYHA class II heart failure",
+          "direction": "increased",
+          "observation": "摘要報告 NYHA II 級男性在使用 captopril 後血清濃度約高 30%。缺少可比的腎功能分層。",
+          "pathways": [],
+          "measurements": {
+            "n": 28.0
+          }
+        }
+      ],
+      "lead_pmids": [
+        "2645147"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "新增 CYP2C19 分層、VASP-PRI 與 LTA 研究，未見顯著組間差異不代表等效。既有相異結果保留，對照與抗血小板方案不一。",
+        "next_step": "按 CYP2C19、對照及血小板檢測方法分層。",
+        "scope": "signal"
+      },
+      "pair": [
+        "clopidogrel",
+        "esomeprazole"
+      ],
+      "searches": [
+        "esom"
+      ],
+      "findings": [
+        {
+          "pmid": "25891840",
+          "design": "subgroup",
+          "relation": "supporting_endpoint",
+          "endpoint": "Residual platelet reactivity by CYP2C19 phenotype",
+          "direction": "no_significant_change",
+          "observation": "冠心病雙抗治療，按代謝表型分層後，使用與未使用 esomeprazole 組的殘餘反應性未見顯著差異。不能排除事件風險。",
+          "pathways": [],
+          "measurements": {
+            "n": 361.0
+          }
+        },
+        {
+          "pmid": "23474843",
+          "design": "observational",
+          "relation": "supporting_endpoint",
+          "endpoint": "VASP platelet reactivity index by PPI co-therapy",
+          "direction": "no_significant_change",
+          "observation": "連續納入三組共 239 人，esomeprazole 組 53 人。PRI 整體差異未顯著，與未使用 PPI 的 92 人分列，不推定等效。",
+          "pathways": [],
+          "measurements": {
+            "n": 239.0,
+            "esomeprazole_n": 53.0
+          }
+        },
+        {
+          "pmid": "31660706",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "LTA and VASP-PRI during dual antiplatelet therapy",
+          "direction": "no_significant_change",
+          "observation": "擇期 PCI 雙抗治療下比較 esomeprazole 與 famotidine。各時間點未見顯著組間差異，對照為另一種抑酸劑。",
+          "pathways": [],
+          "measurements": {
+            "n": 160.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "以 PMID、成分與更正或微劑量限定詞再查無命中。不能由零命中排除勘誤，原始估計量差異未解。",
+        "next_step": "查勘誤、估計量及分析集，未釐清前不補比值。",
+        "scope": "signal"
+      },
+      "pair": [
+        "edoxaban",
+        "itraconazole"
+      ],
+      "searches": [
+        "edox"
+      ],
+      "findings": []
+    },
+    {
+      "follow_up": {
+        "reason": "新增健康人調整至穩態後的交叉試驗。起始 INR、族群與觀察時窗仍異，不能直接換算臨床出血風險。",
+        "next_step": "追查基線 INR、劑量調整與抗凝穩定度。",
+        "scope": "signal"
+      },
+      "pair": [
+        "rosuvastatin",
+        "warfarin"
+      ],
+      "searches": [
+        "rosu"
+      ],
+      "findings": [
+        {
+          "pmid": "22149769",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "Steady-state warfarin INR in healthy volunteers",
+          "direction": "increased",
+          "observation": "NK-104-4.03US 中 rosuvastatin 期平均 INR 由第 14 天 1.74 至第 22 天 1.90。健康人已先調整 warfarin，未評估一般病人出血。",
+          "pathways": [],
+          "measurements": {
+            "n": 43.0,
+            "inr_day14": 1.74,
+            "inr_day22": 1.9
+          }
+        }
+      ]
+    }
+  ]
+}

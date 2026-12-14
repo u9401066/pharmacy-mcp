@@ -10,6 +10,8 @@ Updated: 2026-12-14
 
 ## 兩條長期主線
 
+[研究再查](docs/architecture/audits/ddi-20261214-revisit-queue.json)新增 6 篇原始研究，98 篇研究連結到 105/112 組。8 個終點與 6 組差異仍未解。
+
 [第五版成分對照](docs/architecture/audits/tw-profile-gaps-r4-v5.json)在相同 1,402 張中由 657 增至 753 張，仍有 649 張須停止。這個分母不代表全部台灣藥證。
 
 第三期將[內部維運](docs/curation.md)納入兩線共用工作，從資料缺口、來源版本、退步與審閱待辦決定收錄順序。

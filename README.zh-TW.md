@@ -26,6 +26,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第三期內部維運](docs/curation.md)可依完整藥證排定收錄順序，並攔下來源變更與映射退步。
 [第三期交接](evals/phase3/readiness.md)列出未解清單，以及如何核對載入版本、研究待辦與套件內容。
 
+[研究再查](docs/architecture/audits/ddi-20261214-revisit-queue.json)新增 6 篇原始研究，98 篇研究連結到 105/112 組。8 個終點與 6 組差異仍未解。
+
 [第五版成分對照](docs/architecture/audits/tw-profile-gaps-r4-v5.json)在相同 1,402 張中由 657 增至 753 張，仍有 649 張須停止。這個分母不代表全部台灣藥證。
 
 [九題公開校準案例](evals/README.md)涵蓋複方漏項、批號回收與研究終點等問題，供開發者核對評分規則。

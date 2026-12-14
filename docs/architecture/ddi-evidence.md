@@ -146,3 +146,20 @@ uv run --locked python scripts/ddi_update.py audit .cache/current.json --through
 uv run --locked python scripts/ddi_update.py diff .cache/old.json .cache/current.json .cache/delta.json
 uv run --locked python scripts/ddi_update.py plan .cache/follow.json --scope follow-up
 ```
+
+## 第四期補查
+
+[逐組差異](audits/ddi-20261214-revisit.json)及[待辦](audits/ddi-20261214-revisit-queue.json)接續 20261214-recheck。PubMed Search MCP 檢索另 11 組，命中 68 筆，未截斷。限定詞仍可能漏掉未索引資料。新增六篇僅核對摘要，研究總數 92 → 98，原 112 組仍有 105 組有研究。新增資料不能用於解除其他終點的停止條件。
+
+| 可重播查詢 | 新增 PMID | 保留的限制 |
+|---|---|---|
+| captopril + digoxin | 3524169、7971502 | 雙盲濃度、另組開放試驗清除率與 NYHA II 男性資料不合併 |
+| clopidogrel + esomeprazole | 25891840、23474843、31660706 | CYP2C19 分層、VASP-PRI、LTA、無 PPI 或 famotidine 對照分列。未顯著不代表等效 |
+| rosuvastatin + warfarin | 22149769 | 健康人穩態 INR，不換算一般病人出血率 |
+
+```bash
+uv run --locked pharmacy-query warfarin --source ddi-evidence --context-json '{"partner":"rosuvastatin"}'
+uv run --locked python scripts/ddi_update.py review-queue .cache/revisit.json --through 20261214-revisit
+```
+
+遇到 PubMed 無摘要、僅見綜述或僅有模型，改追仿單的試驗編號、監管審查表與合法原文。來源類型不可互換。例如 PMID 12901036 的處方轉換研究缺可核實摘要，ACIPHEX 的健康人穩態資料不能代替它。

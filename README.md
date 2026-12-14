@@ -34,6 +34,8 @@ The [study review queue](docs/architecture/audits/ddi-20261214-queue.json) separ
 [Internal curation](docs/curation.md) ranks ingredient gaps by distinct permits and checks source drift and regressions.
 The [phase 3 handoff](evals/phase3/readiness.md) lists remaining gaps and explains how to verify the loaded data, review queue and packaged files.
 
+[Study follow-up](docs/architecture/audits/ddi-20261214-revisit-queue.json) adds six original studies for three pairs. All 14 open questions remain visible.
+
 [Ingredient crosswalk v5](docs/architecture/audits/tw-profile-gaps-r4-v5.json) maps 753 of 1,402 permits, up from 657. The fixed cohort excludes other listed products.
 
 [Nine public calibration examples](evals/README.md) illustrate failure modes such as missing ingredients, batch recalls and mismatched endpoints. They are excluded from the planned evaluation.

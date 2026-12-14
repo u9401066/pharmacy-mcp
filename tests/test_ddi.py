@@ -309,7 +309,7 @@ async def test_follow_up_scope_is_explicit_in_either_direction():
     rechecked = {tuple(sorted(d.pair)) for d in batch.decisions}
     snapshot = json.loads(
         (
-            SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-recheck.json"
+            SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-revisit.json"
         ).read_text()
     )
     assert sum(d["scope"] == "endpoint" for d in snapshot["open"]) == 8
@@ -321,7 +321,7 @@ async def test_follow_up_scope_is_explicit_in_either_direction():
             question = page["open_questions"][0]
             assert {k: question[k] for k in item} == item
             assert question["batch"] == (
-                batch.batch_id if (first, second) in rechecked else "20261213-update"
+                batch.batch_id if (first, second) in rechecked else "20261214-revisit"
             )
             if page["truncated"]:
                 assert lookup(left, partner=right, limit=1, cursor=page["next_cursor"])[
@@ -381,3 +381,20 @@ def test_recheck_preserves_study_scope_and_separates_leads():
     batch.decisions[0].follow_up = None
     with pytest.raises(ValueError, match="Open question"):
         apply_batch(deepcopy(load_graph("20261213-update").reports), batch)
+
+
+def test_phase4_evidence_adds_context_not_endpoint_closure():
+    cli = runpy.run_path(str(SCRIPT))
+    baseline = cli["audit"]("20261214-recheck")
+    latest = cli["audit"]("20261214-revisit")
+    diff = cli["diff"](baseline, latest)
+    assert diff["linked_before"] == diff["linked_after_on_baseline"] == 105
+    assert len(diff["added_pmids"]) == 6
+    pending = cli["review_queue"]("20261214-revisit")
+    assert pending["counts"] == {"endpoint": 8, "signal": 6}
+    assert sum(x["batch"] == "20261214-revisit" for x in pending["pending"]) == 11
+    statin = lookup("warfarin", partner="rosuvastatin")
+    assert "22149769" in statin["research"] and statin["uncertainty"] == "unresolved"
+    other = lookup("simvastatin", partner="voriconazole")
+    assert "26502771" not in other["research"]
+    assert other["open_questions"][0]["scope"] == "endpoint"

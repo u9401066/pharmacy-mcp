@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[研究再查](../docs/architecture/audits/ddi-20261214-revisit-queue.json)新增 6 篇原始研究，98 篇研究連結到 105/112 組。8 個終點與 6 組差異仍未解。
+
 [第五版成分對照](../docs/architecture/audits/tw-profile-gaps-r4-v5.json)在相同 1,402 張中由 657 增至 753 張，仍有 649 張須停止。這個分母不代表全部台灣藥證。
 
 先讀[第三期交接](../evals/phase3/readiness.md)。下一批沿用第四版 1,402 張基線。研究待辦尚有 11 組本期未再查。更新後以 [--bind-current](../docs/curation.md) 核對載入版本，禁止視為獨立審閱。
