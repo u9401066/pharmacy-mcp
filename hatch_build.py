@@ -1,4 +1,4 @@
-"""Pack the wheel from the original JSON files supplied by the source distribution."""
+"""Pack the frozen gap history in the sdist and runtime profiles in the wheel."""
 
 import runpy
 from pathlib import Path
@@ -7,15 +7,25 @@ from tempfile import TemporaryDirectory
 from hatchling.builders.hooks.plugin.interface import BuildHookInterface
 
 
-class ProfileWheelHook(BuildHookInterface):
+class ProfileBuildHook(BuildHookInterface):
     def initialize(self, version, build_data):
         if version == "editable":
+            return
+        self._tmp = TemporaryDirectory(prefix="pharmacy-profile-")
+        if self.target_name == "sdist":
+            import lzma
+
+            codec = runpy.run_path(str(Path(self.root) / "scripts/tw_gap_history.py"))
+            audits = "docs/architecture/audits"
+            output = Path(self._tmp.name) / codec["COMPRESSED"]
+            raw = codec["history_bytes"](Path(self.root) / audits)
+            output.write_bytes(lzma.compress(raw, preset=4))
+            build_data["force_include"][str(output)] = audits + "/" + output.name
             return
         root = Path(self.root) / "src/pharmacy_mcp"
         codec = runpy.run_path(
             str(root / "infrastructure/storage/tw_profile_archive.py")
         )
-        self._tmp = TemporaryDirectory(prefix="pharmacy-profile-")
         output = Path(self._tmp.name) / codec["ARCHIVE"]
         output.write_bytes(codec["pack"](root / "data"))
         build_data["force_include"][str(output)] = "pharmacy_mcp/data/" + output.name

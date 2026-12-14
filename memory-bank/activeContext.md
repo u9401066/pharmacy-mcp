@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[製備量與有效量](docs/curation.md#microcaps)讓 Agent 分辨微膠囊、賦形劑和另外添加的成分。保留兩列原料，只查一次乙醯胺酚。固定群組 1,199/1,402（85.52%）。
+
 [恩必復每瓶規格](docs/antibiotic-handoff.md#salt-equivalence)把 avibactam 活性量、登記鈉鹽重量及配製後濃度分列，保留整證停止。
 
 [共通成分與來源衝突](docs/curation.md#common-actives)讓 Agent 把六種口味的 30 列登記解析為五個成分，遇到同證仿單與包裝含量衝突則停止。固定群組 1,198/1,402（85.45%）。

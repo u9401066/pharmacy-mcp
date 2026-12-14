@@ -71,7 +71,38 @@ class SharedActives(Strict):
         )
 
 
+class Microcaps(Strict):
+    """One documented preparation plus a separate active row, all per gram."""
+
+    code: Literal["2808000100"]
+    description: Literal["(93%)"]
+    preparation_mg: Literal["86"]
+    active_mg: Literal["80"]
+    excipient: Literal["Ethylcellulose"]
+    excipient_mg: Literal["6.0"]
+    separate_active_mg: Literal["80"]
+    label_mg_per_g: Literal["160"]
+
+    def matches(self, rows: list[Record]) -> bool:
+        pending = {self.description: self.preparation_mg, "": self.separate_active_mg}
+        for row in rows:
+            raw = row["raw"]
+            amount = pending.pop(raw["含量描述"], None)
+            if (
+                amount is None
+                or row["mapping_status"] != "matched"
+                or row["ingredient"] != "acetaminophen"
+                or raw["成分代碼"] != self.code
+                or raw["含量單位"] != "MG"
+                or raw["處方標示"] != "EACH GM CONTAINS:"
+                or Decimal(raw["含量"]) != Decimal(amount)
+            ):
+                return False
+        return not pending
+
+
 class PackageReview(Strict):
+    microcaps: Microcaps | None = None
     declared_equivalent: DeclaredEquivalent | None = None
     shared: SharedActives | None = None
     jurisdiction: Literal["TW"]
@@ -88,7 +119,7 @@ class PackageReview(Strict):
     pack_g: Literal["5"] | None = None
     registered_basis: Literal["g"] | None = None
     weight_box: Digest | None = None
-    basis: Literal["mL", "tablet", "capsule", "pack"] | None = None
+    basis: Literal["mL", "tablet", "capsule", "pack", "g"] | None = None
     basis_boxes: list[Digest] | None = None
     mark: str | None = None
     code: Literal["9200004401", "9200004405"] | None = None
@@ -100,6 +131,11 @@ class PackageReview(Strict):
     stop: (
         Literal[
             "package_mass",
+            "preparation",
+            "hydration",
+            "stereochemistry",
+            "coating",
+            "salt_basis",
             "strength_conflict",
             "flavor_scope",
             "extra_rows",
@@ -187,6 +223,7 @@ class PackageReview(Strict):
         """Accept a transcribed unit only for the pinned insert, boxes and complete MG rows."""
         forms = {
             "pack": {"內服顆粒劑"},
+            "g": {"內服顆粒劑"},
             "mL": {"糖漿劑", "內服液劑"},
             "tablet": {"錠劑", "膜衣錠"},
             "capsule": {"膠囊劑"},
@@ -230,6 +267,25 @@ class PackageReview(Strict):
         ):
             return False
         eq = self.declared_equivalent
+        if self.basis == "g" or self.microcaps:
+            return bool(
+                self.basis == "g"
+                and self.microcaps
+                and self.prior_stop == "preparation"
+                and self.mark == "EACH GM CONTAINS:"
+                and not eq
+                and not self.shared
+                and self.mg_by_code
+                == {self.microcaps.code: self.microcaps.label_mg_per_g}
+                and len(inserts) == len({d.document_sha256 for d in inserts}) == 2
+                and all(
+                    d.section_sha256 and d.permit == "衛署藥製字第042650號"
+                    for d in inserts
+                )
+                and len(self.basis_boxes) == len(boxes) == 2
+                and set(self.basis_boxes) == boxes
+                and self.microcaps.matches(rows)
+            )
         if self.shared:
             if (
                 self.mark
@@ -315,7 +371,7 @@ class PackageBatch(Strict):
 
 
 class UnitBatch(Strict):
-    version: Literal["tw-profile/43", "tw-profile/44"]
+    version: Literal["tw-profile/43", "tw-profile/44", "tw-profile/45"]
     base_sha256: Digest
     exports: list[dict[str, Digest]]
     permits: dict[str, PackageReview]

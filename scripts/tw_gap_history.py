@@ -7,6 +7,7 @@ from pathlib import Path
 
 AUDITS = Path(__file__).resolve().parents[1] / "docs/architecture/audits"
 HISTORY = "tw-gap-history-r4-v3-43.json"
+COMPRESSED = HISTORY + ".xz"
 HISTORY_SHA256 = "cca5a286235258ce1730ec28bcf6de7715137696e2d50f098d410071cf13476d"
 REPORTS = ("tw-profile-expanded-r4-v3.json",) + tuple(
     f"tw-profile-gaps-r4-v{n}.json" for n in range(4, 44)
@@ -63,11 +64,36 @@ def verify(payload, audits):
         previous_digest = sha256(raw).hexdigest()
 
 
-def read_history(audits):
-    raw = (audits / HISTORY).read_bytes()
+def checked(raw):
     if sha256(raw).hexdigest() != HISTORY_SHA256:
         raise ValueError("Changed history archive")
-    return json.loads(raw)
+    return raw
+
+
+def unpack_history(payload):
+    import lzma
+
+    decoder = lzma.LZMADecompressor(format=lzma.FORMAT_XZ, memlimit=32 * 1024 * 1024)
+    try:
+        raw = decoder.decompress(payload, max_length=2 * 1024 * 1024)
+    except lzma.LZMAError as exc:
+        raise ValueError("Invalid compressed history") from exc
+    if not decoder.eof or decoder.unused_data:
+        raise ValueError("Invalid compressed history")
+    return checked(raw)
+
+
+def history_bytes(audits):
+    archive = audits / COMPRESSED
+    if archive.exists():
+        if (audits / HISTORY).exists():
+            raise ValueError("Ambiguous history archive")
+        return unpack_history(archive.read_bytes())
+    return checked((audits / HISTORY).read_bytes())
+
+
+def read_history(audits):
+    return json.loads(history_bytes(audits))
 
 
 def read_report(audits, name):

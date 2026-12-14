@@ -378,6 +378,23 @@ def verify_packages(folder, batch):
                 active = extract(permit, raw)
                 if item.shared:
                     verify_common_actives(item, active, raw)
+                if cap := item.microcaps:
+                    from tw_formulation_html import visible
+
+                    html = visible(raw.decode("utf-8-sig"))
+                    expected = (
+                        f"有效成分及含量有效成分及含量：每公克含：Acetaminophen(Microcaps){cap.description}|"
+                        f"{cap.preparation_mg}mg(equivalenttoAcetaminophen{cap.active_mg}mg，"
+                        f"{cap.excipient}{cap.excipient_mg}mg)Acetaminophen|{cap.separate_active_mg}mg"
+                    )
+                    if (
+                        re.sub(r"…+", "|", active) != expected
+                        or f"小兒普挪痛顆粒{cap.label_mg_per_g}毫克/公克" not in html
+                        or f"PANATOLGRANULE{cap.label_mg_per_g}MG/G" not in html
+                    ):
+                        raise ValueError(
+                            "Changed preparation or declared product strength"
+                        )
                 if eq := item.declared_equivalent:
                     term = f"Caffeineanhydrous{eq.registered_mg}mg(eq.toCaffeine{eq.equivalent_mg}mg)"
                     if active.count(term) != 1:

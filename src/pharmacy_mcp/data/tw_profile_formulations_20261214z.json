@@ -1,0 +1,664 @@
+{
+  "version": "tw-profile/45",
+  "base_sha256": "92516565045619bf2ee21b97720698243a0acf03d5f110f43dd1fd6c584017cf",
+  "exports": [
+    {
+      "37": "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654",
+      "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+      "43": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750"
+    },
+    {
+      "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+      "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+      "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3"
+    }
+  ],
+  "permits": {
+    "衛署藥製字第042650號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "內服顆粒劑",
+      "record_sha256": [
+        "8b72e688a4eeb02fa9474416e64057767004f8daf05dcb3cd7555dbfeb464fb5",
+        "0dbbc2e154eceefd58a4d795e8d6b15b80a878f4f71a21a6ba3752bd12a3b8fe"
+      ],
+      "previous_mapping": "ambiguous",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第042650號",
+          "observed_at": "2026-12-14T01:29:13.578706Z",
+          "document_sha256": "6a4dd49d314fb7e71a3a23918876837e201748162c68193ba0f452e547ef1f95",
+          "permit": "衛署藥製字第042650號",
+          "locator": "品名、1.1",
+          "section_sha256": "d7bc7c1f61442950fb9c89d066caea9909bf61d53a3f6d1a58eb3d2bade8ee6a"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第042650號",
+          "observed_at": "2026-12-14T09:30:22.931844+00:00",
+          "document_sha256": "ff6b43666c7bf25bfa275717bec0f11ef16ac32e4cf374bf260a2d427cefbba1",
+          "permit": "衛署藥製字第042650號",
+          "locator": "品名、1.1",
+          "section_sha256": "d7bc7c1f61442950fb9c89d066caea9909bf61d53a3f6d1a58eb3d2bade8ee6a"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/e02431c0-b183-4406-9e83-b6c105e51090_0?c=2",
+          "observed_at": "2026-12-14T09:30:28.084733+00:00",
+          "document_sha256": "245c8ef752737e733da48a9ee31e0a2a6dc722ab313093156a263b4d949e6e24",
+          "permit": "衛署藥製字第042650號",
+          "locator": "p.1 品名與每公克有效成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/e02431c0-b183-4406-9e83-b6c105e51090_1?c=2",
+          "observed_at": "2026-12-14T09:31:23.594204+00:00",
+          "document_sha256": "d41d28ffc733422e80600d6a1b660d41cf838afff3f92c2d2db439b1ab727285",
+          "permit": "衛署藥製字第042650號",
+          "locator": "p.1 品名與每公克成分"
+        }
+      ],
+      "prior_stop": "preparation",
+      "prior_sha256": "6a4dd49d314fb7e71a3a23918876837e201748162c68193ba0f452e547ef1f95",
+      "basis": "g",
+      "basis_boxes": [
+        "245c8ef752737e733da48a9ee31e0a2a6dc722ab313093156a263b4d949e6e24",
+        "d41d28ffc733422e80600d6a1b660d41cf838afff3f92c2d2db439b1ab727285"
+      ],
+      "mark": "EACH GM CONTAINS:",
+      "mg_by_code": {
+        "2808000100": "160"
+      },
+      "microcaps": {
+        "code": "2808000100",
+        "description": "(93%)",
+        "preparation_mg": "86",
+        "active_mg": "80",
+        "excipient": "Ethylcellulose",
+        "excipient_mg": "6.0",
+        "separate_active_mg": "80",
+        "label_mg_per_g": "160"
+      },
+      "finding": "品名及兩份包裝均列乙醯胺酚 160 mg/g。每公克中 86 mg 微膠囊相當於乙醯胺酚 80 mg，另含乙基纖維素 6 mg。另一列為單獨的乙醯胺酚 80 mg。不相加原料總重，不由 93% 推算。"
+    },
+    "衛署藥製字第022117號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "錠劑",
+      "record_sha256": [
+        "20c8b9e89ab876a7e19695de6e0030ac63f25ab3e29fcab7a3ba882dc46d8221",
+        "a6f3b82b2f810cc5b69dd09f975ac7df12c9bdbc0e209e691a32af200cd6ba45"
+      ],
+      "previous_mapping": "ambiguous",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第022117號",
+          "observed_at": "2026-12-14T01:28:27.985596Z",
+          "document_sha256": "cc8b7dffdaf40551e4fcb07252377d80f03c77a116cfe52186c2a2878b421b9c",
+          "permit": "衛署藥製字第022117號",
+          "locator": "1.1",
+          "section_sha256": "1809806b81abdaea3d6ca0a5ac053fd64dc7768d12f53b885b1e5c462dd38d2e"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第022117號",
+          "observed_at": "2026-12-14T09:30:52.016813+00:00",
+          "document_sha256": "c2f56308fa6f327df527232757e8e71d94e8c3dee301c92fa2493817c852a17d",
+          "permit": "衛署藥製字第022117號",
+          "locator": "1.1",
+          "section_sha256": "1809806b81abdaea3d6ca0a5ac053fd64dc7768d12f53b885b1e5c462dd38d2e"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/c86efb4d-29b9-42ef-b6c0-091d29d36963_2?c=2",
+          "observed_at": "2026-12-14T09:30:58.141600+00:00",
+          "document_sha256": "72d449573d6615ec92fa99182e7a8734f9412a7e7308ced1e4aa78a6a0c1f24e",
+          "permit": "衛署藥製字第022117號",
+          "locator": "p.1、6 外盒含量"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/c86efb4d-29b9-42ef-b6c0-091d29d36963_5?c=2",
+          "observed_at": "2026-12-14T09:30:59.380450+00:00",
+          "document_sha256": "66ad4fe78f3f085988193b7ccf4b36d29839f6f9ff45f6a429a24766c110935b",
+          "permit": "衛署藥製字第022117號",
+          "locator": "p.1 外盒含量"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/c86efb4d-29b9-42ef-b6c0-091d29d36963_9?c=2",
+          "observed_at": "2026-12-14T09:31:09.734127+00:00",
+          "document_sha256": "52c587d1716e0e804ed82082ff2f29ebe22da01fb3b5dd2b2cee5d6ec589d9bd",
+          "permit": "衛署藥製字第022117號",
+          "locator": "p.1 外盒含量"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/eee6c7bd-5155-472c-91ac-7f61465aa7e0?c=2",
+          "observed_at": "2026-12-14T09:31:03.010648+00:00",
+          "document_sha256": "e8194937393927a4414edd6fab3671f8a662b2e26c6c8c516650509575cf836a",
+          "permit": "衛署藥製字第022117號",
+          "locator": "p.1 外盒含量"
+        }
+      ],
+      "prior_stop": "preparation",
+      "prior_sha256": "cc8b7dffdaf40551e4fcb07252377d80f03c77a116cfe52186c2a2878b421b9c",
+      "stop": "preparation",
+      "finding": "三色登記均寫 500 mg 及 (90% 560MG)。仿單與外盒列 500 mg，所查面板未解釋製備量。",
+      "next_step": "查三色核准原料規格及相當量。不從百分比估算。",
+      "difference": {
+        "registered_description": "(90% 560MG)",
+        "registered_mg_per_tablet": "500",
+        "insert_and_box_mg_per_tablet": "500"
+      }
+    },
+    "衛署藥製字第033975號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "液劑",
+      "record_sha256": [
+        "bcb75069810e11ace5f76e368f97798e321295c4a0805d9bbf55ee2ba85ef9a6",
+        "0847a8e5ba91ecbe0453cd10c462656b8dbf723150b7a8fe3247af77457a700c"
+      ],
+      "previous_mapping": "ambiguous",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9138431d-ac3d-4393-ac2f-601c8a139ce4?c=2",
+          "observed_at": "2026-12-14T09:29:47.523056+00:00",
+          "document_sha256": "ee3548c876ea780cd03af5087a3acf552aa1b653b071532702672bb9f6595e56",
+          "permit": "衛署藥製字第033975號",
+          "locator": "p.1 仿單成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/684115da-686e-4357-bf8b-37c675e8fd42_1?c=2",
+          "observed_at": "2026-12-14T09:29:40.430227+00:00",
+          "document_sha256": "1e9c88343147449a2b5981e1c3e7a735d6e6518ce6478af494b4a2e1f16216a1",
+          "permit": "衛署藥製字第033975號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "prior_stop": "stereochemistry",
+      "prior_sha256": "ee3548c876ea780cd03af5087a3acf552aa1b653b071532702672bb9f6595e56",
+      "stop": "stereochemistry",
+      "finding": "每毫升 0.40 mg 的 Methylephedrine 鹽酸鹽前綴第二字形仍難辨識。",
+      "next_step": "查有明確立體標記的核准原料名稱。"
+    },
+    "衛署藥製字第031765號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "膜衣錠",
+      "record_sha256": [
+        "8a02f5b5666e733c6fd1f0d287d1cee7212b9d743d5c669ae7581dcb6f329f7e",
+        "6b3c1208d10a750e8dd329af7085aed3ed0d3a6be70db399bfc86632c4b4beb4"
+      ],
+      "previous_mapping": "ambiguous",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_895961e5-0f81-4f09-9b27-9f1a2849187d?c=2",
+          "observed_at": "2026-12-14T09:29:41.182648+00:00",
+          "document_sha256": "6ab0bff7d73fee0010078c1b22761cab32b3350136e41afc02b1dc1c226cb54f",
+          "permit": "衛署藥製字第031765號",
+          "locator": "p.1 仿單成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/deda9d82-0919-43f7-abe7-6dfe7a96c237_0?c=2",
+          "observed_at": "2026-12-14T09:29:41.670957+00:00",
+          "document_sha256": "767744966d488dd254f9a9e76d43ef0679efa4792b6f6d4da1a43c6a524aec31",
+          "permit": "衛署藥製字第031765號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "prior_stop": "coating",
+      "prior_sha256": "6ab0bff7d73fee0010078c1b22761cab32b3350136e41afc02b1dc1c226cb54f",
+      "stop": "coating",
+      "finding": "外盒明印 F.C.Tablets，與仿單及品名膜衣錠相符。登記處方為 S.C.。",
+      "next_step": "查包衣變更與處方版本。"
+    },
+    "衛署藥製字第013960號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "膠囊劑",
+      "record_sha256": [
+        "29753195a802d518911099a26e9af68ae1d516443ee87c10d0e87355e19060ce",
+        "568335ce60208c90686ee5d3db9de0786bd1acedfd83bb30ef4f761a0831553e"
+      ],
+      "previous_mapping": "ambiguous",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_27c137de-c84f-42b0-8eeb-379a31e69649?c=2",
+          "observed_at": "2026-12-14T09:29:42.168743+00:00",
+          "document_sha256": "3e1c79189d052612fef2e1cbade9415b91c1b1e0dc1c06de85a1eeef6428f506",
+          "permit": "衛署藥製字第013960號",
+          "locator": "p.1 仿單成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/1fdbdae7-791e-4c60-9e3a-ab4732b2e24f_4?c=2",
+          "observed_at": "2026-12-14T09:29:53.711139+00:00",
+          "document_sha256": "2a18c14361ae06a64ebc96f35ef2965d6ac836a477e9a4d82a5fdb51e3e0fb7e",
+          "permit": "衛署藥製字第013960號",
+          "locator": "p.1 上下兩處成分"
+        }
+      ],
+      "prior_stop": "hydration",
+      "prior_sha256": "3e1c79189d052612fef2e1cbade9415b91c1b1e0dc1c06de85a1eeef6428f506",
+      "stop": "hydration",
+      "finding": "登記每粒無水咖啡因 30 mg。包裝檔同一頁上方有 Anhydrous，下方只印 Caffeine。",
+      "next_step": "核對兩面板適用日期及無水型依據。"
+    },
+    "衛署藥製字第015461號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "膠囊劑",
+      "record_sha256": [
+        "88532e74f5400eee5cfd40338091390724eb501c6c72b9039ad07b1cd441f64e",
+        "7544c4f0d15a4a4535e91449f2d6b8c37378a159f976b2beb5fd350e00b12bc8"
+      ],
+      "previous_mapping": "ambiguous",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第015461號",
+          "observed_at": "2026-12-14T02:56:48.689723Z",
+          "document_sha256": "12e5fb89003354701841009df3aab26e535209d59aa79f7742d09d9966377b76",
+          "permit": "衛署藥製字第015461號",
+          "locator": "1.1",
+          "section_sha256": "89cd915b9bc0880ca22474246b9b56d3f2b414093cde3def7eecc6971604a3f0"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第015461號",
+          "observed_at": "2026-12-14T09:29:45.572124+00:00",
+          "document_sha256": "150ab268906c07cc8f5b40590783f20c9fbfdb49fdd04d46f980e250a547f392",
+          "permit": "衛署藥製字第015461號",
+          "locator": "1.1",
+          "section_sha256": "89cd915b9bc0880ca22474246b9b56d3f2b414093cde3def7eecc6971604a3f0"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/fb620720-aea3-4437-a1de-9381e6051f32?c=2",
+          "observed_at": "2026-12-14T09:30:20.146234+00:00",
+          "document_sha256": "ddd15bbea6c2b4b1e80546ce82c6db3ada11eec37adbca770d93f6ad350ee854",
+          "permit": "衛署藥製字第015461號",
+          "locator": "p.3 有效成分及含量"
+        }
+      ],
+      "prior_stop": "hydration",
+      "prior_sha256": "12e5fb89003354701841009df3aab26e535209d59aa79f7742d09d9966377b76",
+      "stop": "hydration",
+      "finding": "仿單及包裝第 3 頁列 Caffeine Anhydrous 50 mg。登記僅 CAFFEINE 50 mg。",
+      "next_step": "查原料規格及登記是否省略無水型。"
+    },
+    "衛署藥製字第015686號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "糖衣錠",
+      "record_sha256": [
+        "ba6b1b195d2cb545b073ad78f87f93b817734039dab80181ce12c352414b5c77",
+        "f58623b463ac0bd1ae3b853fc4d60bd1dc7c78997e73e5b25b97ca20439601b8"
+      ],
+      "previous_mapping": "ambiguous",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第015686號",
+          "observed_at": "2026-12-14T02:58:13.439850Z",
+          "document_sha256": "17f1c5d335add734d1c92565a2895c1361733995ab2b4c6b19877e0665795c56",
+          "permit": "衛署藥製字第015686號",
+          "locator": "1.1",
+          "section_sha256": "e7e422e32f44968a93915d863ae802f5cf9d050e512399d84b932c9ce5dcb793"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第015686號",
+          "observed_at": "2026-12-14T09:30:32.184516+00:00",
+          "document_sha256": "fe45663c679f6306f9dda2ae64cbadecf629d3241b6da335a46d1385152a1ba0",
+          "permit": "衛署藥製字第015686號",
+          "locator": "1.1",
+          "section_sha256": "e7e422e32f44968a93915d863ae802f5cf9d050e512399d84b932c9ce5dcb793"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/791eeb36-119d-4946-ae9f-ca6b4276aed7_2?c=2",
+          "observed_at": "2026-12-14T09:30:42.042896+00:00",
+          "document_sha256": "84801a6fe68d4b3e42384711fb96df86c07d2a48e7474d12ac7640e69e3053a5",
+          "permit": "衛署藥製字第015686號",
+          "locator": "p.1 包裝成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/791eeb36-119d-4946-ae9f-ca6b4276aed7_4?c=2",
+          "observed_at": "2026-12-14T09:30:47.195515+00:00",
+          "document_sha256": "ab2d8b4d47d6aaeaadb458ba2988731ee03804ed8f5d4b8ef8c840d02286806a",
+          "permit": "衛署藥製字第015686號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "prior_stop": "hydration",
+      "prior_sha256": "17f1c5d335add734d1c92565a2895c1361733995ab2b4c6b19877e0665795c56",
+      "stop": "hydration",
+      "finding": "登記含量描述有 ANHYDROUS，登記成分名、仿單與兩份包裝僅列 Caffeine 25 mg。",
+      "next_step": "核對核准原料規格與含量基準。"
+    },
+    "衛署藥製字第019734號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "內服液劑",
+      "record_sha256": [
+        "e0201bc064b5c65fa03f1b4c8a9426e7910a42f43c69aebf19e033dd6f4174bb",
+        "dd98bb8186785825b73b6293d52861c3c7bb330bda656eff867e8e3ec4858c69"
+      ],
+      "previous_mapping": "ambiguous",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_2244089f-3a55-46fc-adb6-bad08a9cc7c9?c=2",
+          "observed_at": "2026-12-14T09:29:48.270202+00:00",
+          "document_sha256": "247d8128ee1bf2bacf0b483517962365dc2a78d856e0d604844910b6539630a8",
+          "permit": "衛署藥製字第019734號",
+          "locator": "p.1 仿單成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/a0975d6e-7de1-4bb4-a717-1e796bb72f6c_1?c=2",
+          "observed_at": "2026-12-14T09:29:51.036910+00:00",
+          "document_sha256": "c47b9668cc2cb83fd4415fda52e91a6199d6456cf45858f4724395a2e29a6868",
+          "permit": "衛署藥製字第019734號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "prior_stop": "hydration",
+      "prior_sha256": "247d8128ee1bf2bacf0b483517962365dc2a78d856e0d604844910b6539630a8",
+      "stop": "hydration",
+      "finding": "仿單列無水咖啡因，登記及標籤只列 caffeine 每毫升 1.5 mg。",
+      "next_step": "查無水型與含量依據。"
+    },
+    "衛署藥製字第018819號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "散劑",
+      "record_sha256": [
+        "861dd024361932b40cdbe6e82a38a934ee9640a7d5b5e68c0d02bf3d1908ab3e",
+        "9249fde8cb687cc70025d217005ee5bac9309b2eafb75a55111aa7f83ddb2e31"
+      ],
+      "previous_mapping": "ambiguous",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第018819號",
+          "observed_at": "2026-12-14T01:31:47.426873Z",
+          "document_sha256": "90f9a61870c6a691e8f1513164516085e6b556ca001eb010d6a0b0c10f1336a9",
+          "permit": "衛署藥製字第018819號",
+          "locator": "1.1",
+          "section_sha256": "be1ba60af21c7ebaad4c4a0c9697e57df6500772bc11ec7a14a59cc4fa64916a"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第018819號",
+          "observed_at": "2026-12-14T09:29:52.165281+00:00",
+          "document_sha256": "ecc01364a36f04bd64b18c8c03a45748e930d58228ceae9f9fc4f84f327c3cc4",
+          "permit": "衛署藥製字第018819號",
+          "locator": "1.1",
+          "section_sha256": "be1ba60af21c7ebaad4c4a0c9697e57df6500772bc11ec7a14a59cc4fa64916a"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/83735542-51cb-415c-bebd-a0db211c9b9e?c=2",
+          "observed_at": "2026-12-14T09:30:10.413681+00:00",
+          "document_sha256": "1dc867a623630d2d40323267365390413f764a0ece29e9663c4a975dcad88c4b",
+          "permit": "衛署藥製字第018819號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "prior_stop": "hydration",
+      "prior_sha256": "90f9a61870c6a691e8f1513164516085e6b556ca001eb010d6a0b0c10f1336a9",
+      "stop": "hydration",
+      "finding": "三色登記為無水咖啡因 80 mg，仿單及包裝第 1 頁只列 Caffeine 80 mg。",
+      "next_step": "逐色核對核准原料規格與包裝對應。"
+    },
+    "衛署藥製字第027207號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "膠囊劑",
+      "record_sha256": [
+        "262f21ec900dca2edddfa6149a118f44a1301ea1a121ff367503691a1ad19ecb",
+        "87c2f030caf8733f1566999f84991c1e6ea08916d367288d855d555934ac465e"
+      ],
+      "previous_mapping": "ambiguous",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_cddb56c9-2781-4c5b-85b5-d34008cfaf19?c=2",
+          "observed_at": "2026-12-14T09:30:19.264860+00:00",
+          "document_sha256": "fa7c123e5bba6f7cf829789d3b97b19a9182faaa4a8eb585f847863c81b5db3a",
+          "permit": "衛署藥製字第027207號",
+          "locator": "p.1 仿單成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/e737b1dd-bf0e-4c54-89d8-1642f3e0b78a_1?c=2",
+          "observed_at": "2026-12-14T09:31:05.514623+00:00",
+          "document_sha256": "3957986f2ce91e5fec545c51385a1cefc1e91629e89527361b23b4e7012f7ccb",
+          "permit": "衛署藥製字第027207號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "prior_stop": "component_form",
+      "prior_sha256": "fa7c123e5bba6f7cf829789d3b97b19a9182faaa4a8eb585f847863c81b5db3a",
+      "stop": "hydration",
+      "finding": "每粒 30 mg，登記為 CAFFEINE ANHYDROUS，仿單及瓶身只有 Caffeine。",
+      "next_step": "查原料規格與無水型依據。"
+    },
+    "衛署藥製字第032124號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "膠囊劑",
+      "record_sha256": [
+        "30bf3f58cdf21b4fee1b5c7b464f85d2c524781d9012eacd3e099115657c1625",
+        "5d4c00fbb4022b26b6134f065bec1fe1a8d66274c059651934a80995480aa8f5"
+      ],
+      "previous_mapping": "ambiguous",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032124號",
+          "observed_at": "2026-12-14T02:39:05.725405Z",
+          "document_sha256": "d1d4d55c3b814107ffc3746dafb4e69f0c68b5739160224c591920e41bc8c9ec",
+          "permit": "衛署藥製字第032124號",
+          "locator": "1.1",
+          "section_sha256": "3fe8dc7ee8180f306af2731f46ed34a643a7eb8779a9e70ce65bddf06edba76d"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032124號",
+          "observed_at": "2026-12-14T09:31:06.393006+00:00",
+          "document_sha256": "59fec49a77a37c9b766b38b0723816cd65dc6134b4298f78e2dbb5f7b1229238",
+          "permit": "衛署藥製字第032124號",
+          "locator": "1.1",
+          "section_sha256": "3fe8dc7ee8180f306af2731f46ed34a643a7eb8779a9e70ce65bddf06edba76d"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/5afbfc4f-77a3-410b-a708-bbd248a412b9_0?c=2",
+          "observed_at": "2026-12-14T09:31:11.247740+00:00",
+          "document_sha256": "63345f78f76bc391923a1bcf1deadad225dc85bfc9bf538d5ea2522367bb432a",
+          "permit": "衛署藥製字第032124號",
+          "locator": "p.1 普樂康"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/5afbfc4f-77a3-410b-a708-bbd248a412b9_2?c=2",
+          "observed_at": "2026-12-14T09:31:11.271197+00:00",
+          "document_sha256": "0a12c7794a84d9983fc00cf7f7cc67d87f3dc5fcda8da6c9bd4c5f4cffa9a3fc",
+          "permit": "衛署藥製字第032124號",
+          "locator": "p.1 景德"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/5afbfc4f-77a3-410b-a708-bbd248a412b9_3?c=2",
+          "observed_at": "2026-12-14T09:31:12.474952+00:00",
+          "document_sha256": "74db290a649b88fa6efbb5a877aa05383a9e8b7320807bf9a1d4d4e140c35ee0",
+          "permit": "衛署藥製字第032124號",
+          "locator": "p.1 景德"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/c317caef-56b3-455c-9ffb-8f59df683bdd?c=2",
+          "observed_at": "2026-12-14T09:31:17.441462+00:00",
+          "document_sha256": "1238254bf213e38c0f3b8f6dcca68d95aac68f0083f8137e87aa4a13d7a26096",
+          "permit": "衛署藥製字第032124號",
+          "locator": "p.1 普樂康"
+        }
+      ],
+      "prior_stop": "stereochemistry",
+      "prior_sha256": "d1d4d55c3b814107ffc3746dafb4e69f0c68b5739160224c591920e41bc8c9ec",
+      "stop": "stereochemistry",
+      "finding": "仿單未明示 Methylephedrine HCl 立體標記，登記列 DL。包裝檔另見普樂康綜合感冒膠囊及景德感冒寧膠囊兩種品名。",
+      "next_step": "查立體標記、品名變更及各標籤適用版本。"
+    },
+    "衛署藥製字第042436號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "膠囊劑",
+      "record_sha256": [
+        "07a480a32f10b325397bd59e04cf950e8a7ff63673d7e454e8dfb3dc17d8e162",
+        "d9a08d60a034a513bb7aaca1b4dfb272686c0d4623be4a6acccc6684691cc92d"
+      ],
+      "previous_mapping": "ambiguous",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9df0f8a4-ffc6-4f64-84d0-9226eb1b84e4?c=2",
+          "observed_at": "2026-12-14T09:30:13.464818+00:00",
+          "document_sha256": "75369dab8c7260ca999a0874aa2d02e838510c4f43420aabdb5acc61bf87629b",
+          "permit": "衛署藥製字第042436號",
+          "locator": "p.1 仿單成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/bacc4f53-01b7-4b6f-a938-168f07eb9dc3_3?c=2",
+          "observed_at": "2026-12-14T09:30:15.423705+00:00",
+          "document_sha256": "26a188e6e8ba56faa24ba6daf3c7c5b1cdfd75a9d961ea0f9cc8e6c3affcb157",
+          "permit": "衛署藥製字第042436號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "prior_stop": "stereochemistry",
+      "prior_sha256": "75369dab8c7260ca999a0874aa2d02e838510c4f43420aabdb5acc61bf87629b",
+      "stop": "stereochemistry",
+      "finding": "登記 DL-CHLORPHENIRAMINE MALEATE。仿單及包裝未標明該成分的 DL。",
+      "next_step": "查核准立體標記，不沿用另一成分的前綴。"
+    },
+    "衛署藥製字第043792號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "散劑",
+      "record_sha256": [
+        "7d8810bc7d8ac0dd385a1b4f4572e24fb4cbdb40e8c2d626d2e6fa6842501d34",
+        "e830bffba00c48e52c71bb242dd0c46babbdd56ca3587daa9c5d17fdcca711a1"
+      ],
+      "previous_mapping": "ambiguous",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043792號",
+          "observed_at": "2026-12-14T02:58:13.818850Z",
+          "document_sha256": "b54b7783a15bcc217897ac76305e97a569fae532a67cc2310bab145dd3a061ad",
+          "permit": "衛署藥製字第043792號",
+          "locator": "1.1",
+          "section_sha256": "43c4c6502929a6c8b98b7c692967582a432e45e7cd6f08eaab10c48984532c9a"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043792號",
+          "observed_at": "2026-12-14T09:31:14.481366+00:00",
+          "document_sha256": "98c0eaeb9bb8f225f0d53e193cc719b193bbb50dfa66196c83cde41fb2391aca",
+          "permit": "衛署藥製字第043792號",
+          "locator": "1.1",
+          "section_sha256": "43c4c6502929a6c8b98b7c692967582a432e45e7cd6f08eaab10c48984532c9a"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/1089c134-74a0-448d-bb8e-ae0d0f6c8d05?c=2",
+          "observed_at": "2026-12-14T09:31:52.046967+00:00",
+          "document_sha256": "0b26d268041543aba191185c24354b02bf30ecf4eddcf7c287cfeb75eb283bfa",
+          "permit": "衛署藥製字第043792號",
+          "locator": "p.1 包裝成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/1bf491b3-4816-44e9-9606-76e4e5b42165_0?c=2",
+          "observed_at": "2026-12-14T09:33:00.937207+00:00",
+          "document_sha256": "27656c5cd16205a627a83024bc68ab394f4457de48761ca8a24541f99e83c5b4",
+          "permit": "衛署藥製字第043792號",
+          "locator": "p.1 包裝成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/1bf491b3-4816-44e9-9606-76e4e5b42165_1?c=2",
+          "observed_at": "2026-12-14T09:31:27.456687+00:00",
+          "document_sha256": "60e84cebd8dd38d3d22097e874ba5ae0ce5ca83faad3b096884f1a93769814e0",
+          "permit": "衛署藥製字第043792號",
+          "locator": "p.1 包裝成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/f8644d27-accd-47a3-bb14-6e2034a9205d?c=2",
+          "observed_at": "2026-12-14T09:31:28.326148+00:00",
+          "document_sha256": "df11cfe18018e2c7bf90f1391f5c23382807e86380dfac72ef59d8b4c0db362c",
+          "permit": "衛署藥製字第043792號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "prior_stop": "stereochemistry",
+      "prior_sha256": "b54b7783a15bcc217897ac76305e97a569fae532a67cc2310bab145dd3a061ad",
+      "stop": "stereochemistry",
+      "finding": "仿單及包裝明列 dl-chlorpheniramine maleate 每克 2 mg，登記未載 dl。",
+      "next_step": "查原料立體標記與對應登記。"
+    },
+    "衛署藥製字第041790號": {
+      "jurisdiction": "TW",
+      "review": "unreviewed",
+      "effective_on": null,
+      "method": "agent_page_transcription",
+      "form": "內服液劑",
+      "record_sha256": [
+        "c700e5f01dca3453c1337cedacdc718e9c2dc6efe0dba820307034f6c71e12de",
+        "60bf23f2b67961ce5211bc39ed1664ac08dfbfc306e73dac26e2cc8d1216421e"
+      ],
+      "previous_mapping": "ambiguous",
+      "insert_count": 1,
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6da6d54a-56d5-4d7d-90a5-101178d0c14f?c=2",
+          "observed_at": "2026-12-14T09:30:27.224393+00:00",
+          "document_sha256": "cfd75ade760fe065066fa77d33dafbffe113ca7b331d1b079a5bb101ce323bf6",
+          "permit": "衛署藥製字第041790號",
+          "locator": "p.1 仿單成分"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/f2402591-a9c8-4560-b680-e1d37a1e8e00_3?c=2",
+          "observed_at": "2026-12-14T09:30:54.136567+00:00",
+          "document_sha256": "d0914eb51c62a9ad62875e45532880fc2975f06a367d21ae9908b729270489e8",
+          "permit": "衛署藥製字第041790號",
+          "locator": "p.1 包裝成分"
+        }
+      ],
+      "prior_stop": "salt_basis",
+      "prior_sha256": "cfd75ade760fe065066fa77d33dafbffe113ca7b331d1b079a5bb101ce323bf6",
+      "stop": "salt_basis",
+      "finding": "登記每毫升 tipepidine hibenzate 1.107 mg 並註相當於 citrate 1 mg。仿單及外盒只印 citrate 1 mg。",
+      "next_step": "查實際鹽型及生效版本，不以相當量選定鹽型。",
+      "difference": {
+        "registered_salt": "tipepidine hibenzate",
+        "registered_mg_per_ml": "1.107",
+        "declared_equivalent": "tipepidine citrate",
+        "equivalent_mg_per_ml": "1",
+        "insert_and_box": "tipepidine citrate",
+        "insert_and_box_mg_per_ml": "1"
+      }
+    }
+  }
+}

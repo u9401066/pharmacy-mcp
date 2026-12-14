@@ -76,7 +76,7 @@ def test_phase3_before_and_after_are_pinned():
 
 
 def test_current_binding_rejects_stale_profiles_or_hidden_open_questions():
-    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v44.json")
+    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v45.json")
     queue, _ = OPS["read"](AUDITS / "ddi-20261214-revisit-queue.json")
     bound = OPS["bind_current"](report, queue)
     assert bound["status"] == "bound_unreviewed"
@@ -185,7 +185,7 @@ def test_gap_history_preserves_frozen_rows_and_rejects_changed_indices(
     monkeypatch.syspath_prepend(str(ROOT / "scripts"))
     import tw_gap_history as history
 
-    raw = (AUDITS / history.HISTORY).read_bytes()
+    raw = history.history_bytes(AUDITS)
     (tmp_path / history.HISTORY).write_bytes(raw)
     for name in history.REPORTS:
         restored = history.read_report(tmp_path, name)
@@ -230,7 +230,7 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     import tw_gap_history as history
 
     path = tmp_path / history.HISTORY
-    path.write_bytes((AUDITS / history.HISTORY).read_bytes())
+    path.write_bytes(history.history_bytes(AUDITS))
     latest = history.REPORTS[-1]
     assert latest == "tw-profile-gaps-r4-v43.json"
     restored, _ = OPS["read"](tmp_path / latest)
@@ -282,3 +282,23 @@ def test_profile_archive_is_byte_exact_and_never_falls_back(tmp_path, monkeypatc
     monkeypatch.setattr(storage, "MAX_BYTES", 2)
     with pytest.raises(ValueError, match="length"):
         storage.unpack(packed)
+
+
+def test_compressed_history_requires_one_complete_pinned_stream(tmp_path):
+    import lzma
+
+    import tw_gap_history as history
+
+    raw = history.history_bytes(AUDITS)
+    payload = lzma.compress(raw, preset=4)
+    (tmp_path / history.COMPRESSED).write_bytes(payload)
+    assert history.history_bytes(tmp_path) == raw
+    assert history.read_report(tmp_path, BASE.name) == history.read_report(
+        AUDITS, BASE.name
+    )
+    (tmp_path / history.HISTORY).write_bytes(raw)
+    with pytest.raises(ValueError, match="Ambiguous"):
+        history.read_history(tmp_path)
+    for broken in (payload[:-1], payload + b"extra", lzma.compress(b"changed")):
+        with pytest.raises(ValueError):
+            history.unpack_history(broken)

@@ -352,7 +352,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/44"
+    assert data["schema"] == "tw-profile/45"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -1768,7 +1768,7 @@ def test_flavor_groups_require_each_panel_and_each_ingredient_once():
     from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
     book, _ = load_profiles()
-    batch = book.unit_reviews[-1]
+    batch = book.unit_reviews[1]
     permit = "衛署藥製字第050211號"
     item = batch.permits[permit]
     first, latest, *boxes = item.documents
@@ -1809,7 +1809,7 @@ def test_equivalence_is_a_declaration_and_strength_conflicts_remain_open():
     from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
     book, _ = load_profiles()
-    cases = book.unit_reviews[-1].permits
+    cases = book.unit_reviews[1].permits
     liquid = cases["衛署藥製字第031492號"]
     eq = liquid.declared_equivalent
     assert liquid.mg_by_code[eq.code] == eq.registered_mg == "1.37"
@@ -1822,3 +1822,96 @@ def test_equivalence_is_a_declaration_and_strength_conflicts_remain_open():
     assert pack.stop == "package_mass" and pack.mg_by_code is None
     assert pack.difference["registered_pack_g"] == "1.2"
     assert pack.difference["box_pack_g"] == "1.4"
+
+
+def test_microcaps_need_both_rows_distinct_panels_and_declared_strength():
+    from copy import deepcopy
+
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    before, _ = load_profiles("20261214y-formulas")
+    book, _ = load_profiles()
+    batch = book.unit_reviews[2]
+    permit = "衛署藥製字第042650號"
+    item = batch.permits[permit]
+    first, latest, *boxes = item.documents
+    assert first.section_sha256 == latest.section_sha256
+    edges = [
+        {
+            "source": 37,
+            "row": 1,
+            "attributes": {
+                "中文品名": '"汎生"小兒普挪痛顆粒160毫克/公克(乙醯胺酚)',
+                "劑型": "內服顆粒劑",
+                "英文品名": 'CHILDREN\'S PANATOL GRANULE 160MG/G (ACETAMINOPHEN) "PANBIOTIC"',
+                "藥品類別": "醫師藥師藥劑生指示藥品",
+                "許可證種類": "製\u3000劑",
+            },
+        },
+        {
+            "source": 39,
+            "row": 2,
+            "attributes": {
+                "insert_urls": [first.url],
+                "box_urls": [box.url for box in boxes],
+            },
+        },
+    ]
+    for mg, description in [("86", "(93%)"), ("80", "")]:
+        edges.append(
+            {
+                "source": 43,
+                "row": len(edges) + 1,
+                "attributes": {
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "含量": mg + ".000000",
+                    "含量描述": description,
+                    "含量單位": "MG",
+                    "處方標示": "EACH GM CONTAINS:",
+                },
+            }
+        )
+    record = {
+        "permit": permit,
+        "edges": edges,
+        "facts": [],
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "formula_exports": batch.exports[0],
+    }
+    old = before.resolve(record)
+    product = book.resolve(record)
+    assert old["formulation_stop"] == "preparation"
+    assert (
+        product["mapping"] == "mapped"
+        and product["prior_package_stop"] == old["page_stop"]
+    )
+    assert product["preparation_rows"] == {"microcaps": 3, "separate_active": 4}
+    assert product["package_review"]["mg_by_code"] == {"2808000100": "160"}
+    assert [q["query"] for q in product["interaction_queries"]] == ["acetaminophen"]
+    for change in (
+        {"microcaps": None},
+        {"basis": "pack"},
+        {"basis_boxes": [boxes[0].document_sha256] * 2},
+        {"mg_by_code": {"2808000100": "166"}},
+        {"documents": [first, *boxes]},
+    ):
+        assert not item.model_copy(update=change).matches(record, old, batch.exports)
+    for index, key, value in [
+        (0, "中文品名", "166毫克/公克"),
+        (2, "含量描述", ""),
+        (2, "含量", "80.000000"),
+        (3, "含量單位", "G"),
+    ]:
+        changed = deepcopy(record)
+        changed["edges"][index]["attributes"][key] = value
+        result = book.resolve(changed)
+        assert result["mapping"] != "mapped" and not result["interaction_queries"]
+    for changed_edges in (edges[:-1], edges + edges[-1:]):
+        assert not book.resolve({**record, "edges": changed_edges})[
+            "interaction_queries"
+        ]
+    stopped = batch.permits["衛署藥製字第022117號"]
+    assert stopped.stop == "preparation" and stopped.microcaps is None
+    assert stopped.difference["registered_description"] == "(90% 560MG)"

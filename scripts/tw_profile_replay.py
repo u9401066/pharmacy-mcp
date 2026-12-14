@@ -374,6 +374,17 @@ async def replay():
                 )
             ):
                 raise ValueError("Changed package review")
+            if package.microcaps:
+                roles = product["preparation_rows"]
+                rows_by_id = {c["row"]: c["raw"] for c in product["components"]}
+                if (
+                    set(roles) != {"microcaps", "separate_active"}
+                    or set(roles.values()) != rows_by_id.keys()
+                    or rows_by_id[roles["microcaps"]]["含量描述"] != "(93%)"
+                    or rows_by_id[roles["separate_active"]]["含量描述"] != ""
+                ):
+                    raise ValueError("Changed microcapsule roles")
+                multi["preparation_rows"] = roles
             if package.shared:
                 groups = product["variant_rows"]
                 if (

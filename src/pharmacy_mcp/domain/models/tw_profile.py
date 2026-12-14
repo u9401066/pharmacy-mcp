@@ -587,6 +587,7 @@ class Profiles(Strict):
         "tw-profile/42",
         "tw-profile/43",
         "tw-profile/44",
+        "tw-profile/45",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -1508,6 +1509,13 @@ class Profiles(Strict):
                 if "page_stop" in result:
                     result["prior_package_stop"] = result.pop("page_stop")
                     result.pop("formulation_stop")
+                if microcaps := package.microcaps:
+                    result["preparation_rows"] = {
+                        "microcaps"
+                        if c["raw"]["含量描述"] == microcaps.description
+                        else "separate_active": c["row"]
+                        for c in components
+                    }
                 if package.shared:
                     result["variant_rows"] = {
                         mark: [

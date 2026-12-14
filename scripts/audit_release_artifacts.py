@@ -71,6 +71,7 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/tw_profile_formulations_20261214w.json",
     "pharmacy_mcp/data/tw_profile_formulations_20261214x.json",
     "pharmacy_mcp/data/tw_profile_formulations_20261214y.json",
+    "pharmacy_mcp/data/tw_profile_formulations_20261214z.json",
     "pharmacy_mcp/data/tw_profile_formulations_20261214.json",
     "pharmacy_mcp/data/tw_profile_formulations_20261214b.json",
     "pharmacy_mcp/data/tw_profile_formulations_20261214c.json",
@@ -132,7 +133,7 @@ def main() -> int:
     parser.add_argument("--max-wheel-bytes", type=int, default=500_000)
     args = parser.parse_args()
 
-    from tw_gap_history import HISTORY, HISTORY_SHA256, REPORTS, verify
+    from tw_gap_history import COMPRESSED, REPORTS, unpack_history, verify
 
     expected_version = _expected_project_version()
     dist_dir = args.dist_dir
@@ -158,21 +159,21 @@ def main() -> int:
             metadata = _read_sdist_metadata(archive, names)
             audits = f"{ARTIFACT_STEM}-{expected_version}/docs/architecture/audits/"
             histories = [n for n in names if n.startswith(audits + "tw-gap-history-")]
-            if histories != [audits + HISTORY] or any(
+            if histories != [audits + COMPRESSED] or any(
                 audits + n in names for n in REPORTS
             ):
                 errors.append("Missing or redundant gap history")
             else:
-                archived = archive.getmember(audits + HISTORY)
+                archived = archive.getmember(audits + COMPRESSED)
                 if not archived.isfile() or not (
                     stream := archive.extractfile(archived)
                 ):
                     errors.append("Invalid history member")
                 else:
-                    payload = stream.read()
-                    if sha256(payload).hexdigest() != HISTORY_SHA256:
-                        errors.append("Unexpected historical archive digest")
-                    verify(payload, PROJECT_ROOT / "docs/architecture/audits")
+                    verify(
+                        unpack_history(stream.read()),
+                        PROJECT_ROOT / "docs/architecture/audits",
+                    )
             prefix = f"{ARTIFACT_STEM}-{expected_version}/src/"
             contents = {}
             for member in archive.getmembers():

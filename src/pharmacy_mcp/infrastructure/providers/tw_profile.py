@@ -100,6 +100,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214w-formulas",
         "20261214x-formulas",
         "20261214y-formulas",
+        "20261214z-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -161,11 +162,15 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             book = book.model_copy(
                 update={"packages": packages, "version": packages.version}
             )
-        elif key in {"20261214x-formulas", "20261214y-formulas"}:
+        elif key in {"20261214x-formulas", "20261214y-formulas", "20261214z-formulas"}:
             number, fingerprint = {
                 "20261214x": (
                     43,
                     "3614a4039b59336daded38124d283b0f27def72aaa9f24e9c87e53732c0e49e7",
+                ),
+                "20261214z": (
+                    45,
+                    "de8a689acc4050c61bb0b8f11d682ffac694180b4a615b6917ae5cf6eaf99aab",
                 ),
                 "20261214y": (
                     44,

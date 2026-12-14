@@ -85,6 +85,9 @@ exclude = ["/src/pharmacy_mcp/data/tw_profile_*.json"]
 [tool.hatch.build.targets.wheel.hooks.custom]
 path = "hatch_build.py"
 
+[tool.hatch.build.targets.sdist.hooks.custom]
+path = "hatch_build.py"
+
 [tool.hatch.build.targets.sdist]
 exclude = [
     "/.asset-aware-mcp",
@@ -116,6 +119,7 @@ exclude = [
     "/docs/architecture/audits/tw-gap-history-r4-v17-35.json",
     "/docs/architecture/audits/tw-gap-history-r4-v3-38.json",
     "/docs/architecture/audits/tw-gap-history-r4-v3-41.json",
+    "/docs/architecture/audits/tw-gap-history-r4-v3-43.json",
     "/docs/architecture/audits/tw-profile-expanded-r4-v3.json",
     "/docs/architecture/audits/tw-profile-gaps-r4-v[4-9].json",
     "/docs/architecture/audits/tw-profile-gaps-r4-v[12]?.json",
