@@ -1383,6 +1383,63 @@ def verify_maleate(folder, book):
         print(permit, panel.stop or "maleate names")
 
 
+def verify_comparisons(folder, book):
+    import csv
+
+    from tw_small_products import extract
+
+    for permit, panel in book.comparisons.items():
+        payment = panel.payment
+        extension = "html" if payment else "pdf"
+        for i, doc in enumerate(panel.documents):
+            if doc.observed_at >= doc.rechecked_at:
+                raise ValueError("Invalid comparison capture order")
+            for tag, expected in (
+                ("first", doc.document_sha256),
+                ("again", doc.repeat_sha256),
+            ):
+                body = (
+                    folder / f"imprint-{tag}-{permit[-7:-1]}-{i}.{extension}"
+                ).read_bytes()
+                if sha256(body).hexdigest() != expected:
+                    raise ValueError("Changed comparison source")
+                if payment:
+                    section = extract(permit, body)
+                    if sha256(
+                        section.encode()
+                    ).hexdigest() != payment.section_sha256 or not re.search(
+                        r"DextromethorphanHydrobromide…+10mg", section
+                    ):
+                        raise ValueError("Changed printed salt")
+                elif (
+                    not body.startswith(b"%PDF-")
+                    or doc.document_sha256 != doc.repeat_sha256
+                ):
+                    raise ValueError("Changed comparison PDF")
+        if not payment:
+            continue
+        path = folder / "payment.csv"
+        if sha256(path.read_bytes()).hexdigest() != payment.document_sha256:
+            raise ValueError("Changed NHI payment file")
+        periods = []
+        with path.open(encoding="utf-8-sig", newline="") as src:
+            for i, row in enumerate(csv.DictReader(src), 2):
+                if row["藥品代號"] != payment.code:
+                    continue
+                if (
+                    row["藥品中文名稱"] != "為您好感冒膠囊"
+                    or row["藥品英文名稱"] != "GOOD FOR YOU ANTI-COLD CAPSULES"
+                    or row["藥品代碼超連結"]
+                    != "https://lmspiq.fda.gov.tw/web/DRPIQ/DRPIQ1000Result?licId="
+                    + payment.link_id
+                    or row["成分"].split("+").count(payment.payment_component) != 1
+                ):
+                    raise ValueError("Changed payment identity or component")
+                periods.append((i, row["有效起日"].strip(), row["有效迄日"].strip()))
+        if periods != payment.periods:
+            raise ValueError("Changed payment periods")
+
+
 def verify_imprints(folder, book):
     import csv
     import io
@@ -2051,6 +2108,7 @@ def main():
     verify_maleate(args.folder, book)
     verify_registered_salt(args.folder, book)
     verify_imprints(args.folder, book)
+    verify_comparisons(args.folder, book)
     verify_spelling(args.folder, book)
     if book.am404:
         verify_studies(args.folder, book.am404, "am404", (0, 1, 1, 1))

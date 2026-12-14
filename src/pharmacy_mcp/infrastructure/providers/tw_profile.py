@@ -82,6 +82,7 @@ _MECHANISMS = {
     "20261214ap": "6de721ee6a465c3e0cbb832375219ff3b424e7a2202be3731ed65bdd1732acad",
     "20261214aq": "ae83a6825cba379f661d8d8fcad635f2c78cd5353e111fa923b9991657504199",
     "20261214ar": "f0cc000d4618952ea9f1f2e9924ae5770f14912a33d4ced22f0fa19389c98ec5",
+    "20261214as": "6ee58dc29910710f316f9925641d5dc2ebb033bd24562bb0c0c74489ed96756b",
 }
 
 
@@ -447,6 +448,12 @@ class TaiwanProfileProvider:
                         panel["url"],
                         panel["document_sha256"],
                     )
+            if payment := p.get("panel_comparison", {}).get("payment"):
+                cite(
+                    "NHI · " + payment["code"],
+                    payment["url"],
+                    payment["document_sha256"],
+                )
             if package := p.get("package_review"):
                 for panel in package["documents"]:
                     cite(
@@ -744,6 +751,7 @@ class TaiwanProfileProvider:
                 or p.get("permit_imprint")
                 or p.get("registered_salt")
                 or p.get("basis_check")
+                or p.get("panel_comparison")
             ):
                 for panel in [*spelling["documents"], *spelling.get("history", [])]:
                     for key in ("document_sha256", "repeat_sha256"):

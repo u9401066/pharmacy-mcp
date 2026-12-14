@@ -18,6 +18,7 @@ from pharmacy_mcp.domain.models.tw_columns import (
     CrossCheckedImprint,
     GramPanel,
     MaleateNames,
+    PanelComparison,
     PermitImprint,
     PrintedSpelling,
     RegisteredSalt,
@@ -616,6 +617,7 @@ class MechanismBatch(Strict):
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
+    comparisons: dict[str, PanelComparison] = Field(default_factory=dict)
     basis_checks: dict[str, GramPanel | TabletPanel] = Field(default_factory=dict)
     registered_salt: RegisteredSalt | None = None
     glucose: GlucoseEvidence | None = None
@@ -689,6 +691,7 @@ class MechanismBatch(Strict):
         "tw-profile/73",
         "tw-profile/74",
         "tw-profile/75",
+        "tw-profile/76",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -779,6 +782,7 @@ class Profiles(Strict):
         "tw-profile/73",
         "tw-profile/74",
         "tw-profile/75",
+        "tw-profile/76",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -794,6 +798,7 @@ class Profiles(Strict):
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
+    comparisons: dict[str, PanelComparison] = Field(default_factory=dict)
     basis_checks: dict[str, GramPanel | TabletPanel] = Field(default_factory=dict)
     registered_salt: RegisteredSalt | None = None
     glucose: GlucoseEvidence | None = None
@@ -950,6 +955,7 @@ class Profiles(Strict):
                 ("tw-profile/72", "tw-profile/73"),
                 ("tw-profile/73", "tw-profile/74"),
                 ("tw-profile/74", "tw-profile/75"),
+                ("tw-profile/75", "tw-profile/76"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1112,6 +1118,17 @@ class Profiles(Strict):
             result.citrate = deepcopy(batch.citrate)
         elif batch.citrate:
             raise ValueError("Unexpected citrate evidence")
+        if batch.version == "tw-profile/76":
+            if (
+                batch.entries
+                or self.comparisons
+                or rows_digest([batch.model_dump(mode="json")["comparisons"]])
+                != "ef1cee64650c3cd181df4b9222db10cd2ccc93543d6b0aef703f3318ee9ba893"
+            ):
+                raise ValueError("Changed comparison evidence")
+            result.comparisons = deepcopy(batch.comparisons)
+        elif batch.comparisons:
+            raise ValueError("Unexpected comparison evidence")
         if batch.version == "tw-profile/75":
             if (
                 batch.entries
@@ -1383,6 +1400,7 @@ class Profiles(Strict):
             and not batch.compositions
             and not batch.botanicals
             and not batch.capsule_variants
+            and not batch.comparisons
             and not batch.basis_checks
             and not batch.registered_salt
             and not batch.glucose
@@ -2367,6 +2385,12 @@ class Profiles(Strict):
                 )
                 if package.stop:
                     result["formulation_stop"] = package.stop
+                    if comparison := self.comparisons.get(record["permit"]):
+                        if comparison.matches(record, result):
+                            result["panel_comparison"] = comparison.model_dump(
+                                mode="json"
+                            )
+                        return result
                     if (
                         (note := self.spellings.get(record["permit"]))
                         and note.stop

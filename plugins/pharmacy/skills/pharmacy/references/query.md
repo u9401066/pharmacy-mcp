@@ -1,5 +1,7 @@
 # Minimal requests
 
+For panel_comparison, report the source-specific amounts and unresolved stop. A null basis is unknown. Do not pool editions or infer equivalent salts, payment status or interactions.
+
 For basis_check, preserve per-gram amounts separately from container sizes. For day/night tablets ask which column applies. Only compare two explicit portions, and keep their interaction results separate.
 
 For registered_salt, cite the detailed prescription and prior_page_stop together. Keep the original spelling. Never use a vitamin class alone to assign a salt or transfer a permit-specific match to another product.

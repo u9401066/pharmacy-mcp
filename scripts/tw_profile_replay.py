@@ -1049,6 +1049,29 @@ async def replay():
                     raise ValueError("Incomplete package group")
                 multi["variant_rows"] = groups
             multi["package_review"] = product["package_review"]
+        if permit in book.comparisons:
+            comparison = book.comparisons[permit]
+            refs = {(s.uri, s.version) for s in response.sources}
+            if (
+                product.get("panel_comparison") != comparison.model_dump(mode="json")
+                or product["mapping"] != "ambiguous"
+                or product["mechanisms"]
+                or product["interaction_queries"]
+                or product["formulation_stop"] != "missing_basis"
+                or not any(comparison.next_step in w for w in response.warnings)
+                or any(
+                    (d.url, h) not in refs
+                    for d in comparison.documents
+                    for h in (d.document_sha256, d.repeat_sha256)
+                )
+                or (
+                    comparison.payment
+                    and (comparison.payment.url, comparison.payment.document_sha256)
+                    not in refs
+                )
+            ):
+                raise ValueError("Missing comparison or unsafe mapping")
+            multi["panel_comparison"] = product["panel_comparison"]
         if permit in (gram, night_tablet):
             unit_check = book.basis_checks[permit]
             refs = {(s.uri, s.version) for s in response.sources}

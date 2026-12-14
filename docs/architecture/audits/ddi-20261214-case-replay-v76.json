@@ -1,0 +1,42 @@
+{
+  "10.18773/austprescr.2012.040": {
+    "context": {
+      "system": "doi"
+    },
+    "scope": "endpoint",
+    "signal": "10.18773/austprescr.2012.040",
+    "status": "partial"
+  },
+  "case_sha256": "f41a5657e22bdc3ab96cd7402fccea7b29e49f2e70806d862c85a9f4019d2794",
+  "current_signals": 1,
+  "graph": "5fccc63c677d6335a88fac6999ae5c49d4238f7648381147d9e61e236292fcd1",
+  "next_step": "分別查母藥與酸型的人體藥動學資料，以及有比較組與分母的肌病研究。",
+  "previous_signals": 0,
+  "profile_sha256": "da3617130e4b31c2e41e3f2561f471258062e96a38708b1c0bc27ed70f6306aa",
+  "remaining": "未提供 simvastatin 或其酸型的暴露測量及肌病風險分母。",
+  "simvastatin": {
+    "context": {
+      "partner": "voriconazole"
+    },
+    "scope": "endpoint",
+    "signal": "10.18773/austprescr.2012.040",
+    "status": "partial"
+  },
+  "snapshot": "45c79da365917a5d87ca69250da38efb1efacb420e3f1ca4f0dfc83ba6d22de2",
+  "voriconazole": {
+    "context": {
+      "partner": "simvastatin"
+    },
+    "scope": "endpoint",
+    "signal": "10.18773/austprescr.2012.040",
+    "status": "partial"
+  },
+  "衛署藥製字第043151號": {
+    "context": {
+      "interactor": "voriconazole"
+    },
+    "scope": "endpoint",
+    "signal": "10.18773/austprescr.2012.040",
+    "status": "partial"
+  }
+}

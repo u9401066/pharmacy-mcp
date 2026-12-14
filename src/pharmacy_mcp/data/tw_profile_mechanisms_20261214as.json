@@ -1,0 +1,205 @@
+{
+  "version": "tw-profile/76",
+  "base_sha256": "025c2e1be361bf0af1f513a49285b3ba2b7bd0c7658a6c53648a01fb3884c904",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "comparisons": {
+    "衛署藥製字第042367號": {
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_2e31e5f2-e90a-4037-8c51-f5e2724d9812?c=2",
+          "document_sha256": "5ab3071cdfd93cac7332709e6b1fba6f279b3d8b3c1ca205b6898919afcfc4de",
+          "observed_at": "2026-12-14T17:11:06.026767Z",
+          "locator": "p.1 每粒膠囊中含，p.2 證號、製造廠",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T17:11:26.253498Z",
+          "repeat_sha256": "5ab3071cdfd93cac7332709e6b1fba6f279b3d8b3c1ca205b6898919afcfc4de"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_72f46e7a-e5e7-499f-8259-46246af3c7f3?c=2",
+          "document_sha256": "42e735d3e8bb81ff24b46e9caa16c520551588a4d815c267ad6cbc277e223f1e",
+          "observed_at": "2026-12-14T17:11:09.893878Z",
+          "locator": "p.1 有效成份及含量、證號，未註明基準",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T17:11:30.258739Z",
+          "repeat_sha256": "42e735d3e8bb81ff24b46e9caa16c520551588a4d815c267ad6cbc277e223f1e"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/ae3d7d02-bee6-4b58-b71f-cd717c48df67_0?c=2",
+          "document_sha256": "fdb6bb43dbb3bd6bc160576b7755279f69127f5a00bb03456915c8e70b824d1d",
+          "observed_at": "2026-12-14T17:11:09.892132Z",
+          "locator": "p.1 紙盒五項含量",
+          "role": "active_list",
+          "rechecked_at": "2026-12-14T17:11:28.635509Z",
+          "repeat_sha256": "fdb6bb43dbb3bd6bc160576b7755279f69127f5a00bb03456915c8e70b824d1d"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/ae3d7d02-bee6-4b58-b71f-cd717c48df67_1?c=2",
+          "document_sha256": "0014262b90ad233ba185c486454749b588ecd38f29f290bb6e04b064d748f0a7",
+          "observed_at": "2026-12-14T17:11:11.619411Z",
+          "locator": "p.1 1000C 標籤五項含量",
+          "role": "active_list",
+          "rechecked_at": "2026-12-14T17:11:29.215100Z",
+          "repeat_sha256": "0014262b90ad233ba185c486454749b588ecd38f29f290bb6e04b064d748f0a7"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/ae3d7d02-bee6-4b58-b71f-cd717c48df67_2?c=2",
+          "document_sha256": "e616f10ee79fd73c502eb11d6c75b023ba767a670b9eb30ef888df241f231ca1",
+          "observed_at": "2026-12-14T17:11:11.561039Z",
+          "locator": "p.1 鋁箔證號與廠名，無定量",
+          "role": "appearance",
+          "rechecked_at": "2026-12-14T17:11:30.012741Z",
+          "repeat_sha256": "e616f10ee79fd73c502eb11d6c75b023ba767a670b9eb30ef888df241f231ca1"
+        }
+      ],
+      "signatures": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "14a91bca17d66e7ce6ddc04d42c86ffff1659ffed502b6fb47580f23f7c56dd3",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "a89c7fbe87610e0a3608c448581962143192e0178c485d9ab7b5235ceff10cd6"
+      },
+      "prior_stop": "missing_basis",
+      "finding": "第一份仿單每粒五項與登記相符。第二份仿單、紙盒及瓶標列相同數值，未另標每粒。",
+      "next_step": "查第二份仿單的適用日期及每粒基準，不把第一份的基準套用至其他版本。",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "scope": "source_only",
+      "stop": "edition_unknown",
+      "basis_by_document": [
+        "per_capsule",
+        null,
+        null,
+        null,
+        null
+      ],
+      "printed_mg": {
+        "2808000100": "160",
+        "0400000813": "1",
+        "4800001010": "7.5",
+        "1212001813": "5",
+        "2820000450": "30"
+      },
+      "payment": null
+    },
+    "衛署藥製字第044808號": {
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_dd826f38-d7d2-4889-b88f-e7ec36bb03bb?c=2",
+          "document_sha256": "74373072c5cf1cec25a533bd8e90c6381c457e0ab0f0c1b1f39065c61c5e2e90",
+          "observed_at": "2026-12-14T17:11:11.568137Z",
+          "locator": "p.1 成分、賦形劑，p.2 每毫升瓶標、證號、製造廠",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T17:11:30.996064Z",
+          "repeat_sha256": "74373072c5cf1cec25a533bd8e90c6381c457e0ab0f0c1b1f39065c61c5e2e90"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/20924a58-e9ef-44e3-a436-35498cdc765f_0?c=2",
+          "document_sha256": "74373072c5cf1cec25a533bd8e90c6381c457e0ab0f0c1b1f39065c61c5e2e90",
+          "observed_at": "2026-12-14T17:11:13.825212Z",
+          "locator": "p.1–2 與仿單同檔，不重複計證",
+          "role": "duplicate",
+          "rechecked_at": "2026-12-14T17:11:31.971878Z",
+          "repeat_sha256": "74373072c5cf1cec25a533bd8e90c6381c457e0ab0f0c1b1f39065c61c5e2e90"
+        }
+      ],
+      "signatures": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "c499ff0a6996338c55c8ffa56e7cdc38275554b12ea00dbec9d78cdd035d3f61",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "80112d1cc083dd7e542ac9b4dbbee758809ac259262b66878773871ad329148a"
+      },
+      "prior_stop": "missing_basis",
+      "finding": "仿單和第二頁瓶標每毫升五項相符，登記數值相符，處方標示仍空白。兩個連結為同一檔。",
+      "next_step": "查同證核定處方或登記更正，不由瓶容量回填空白或推定每次劑量。",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "scope": "source_only",
+      "stop": "registry_basis_blank",
+      "basis_by_document": [
+        "per_ml",
+        "per_ml"
+      ],
+      "printed_mg": {
+        "2808000100": "10",
+        "0400000810": "0.1",
+        "1212001813": "0.5",
+        "4800002800": "2.5",
+        "2820000450": "1.25"
+      },
+      "payment": null
+    },
+    "衛署藥製字第034818號": {
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第034818號",
+          "document_sha256": "cc14fb525c8d9ccfd81de6abe7e3671a0209bc7260d17f3d39125872529c1cc6",
+          "observed_at": "2026-12-14T17:11:08.042461Z",
+          "locator": "1.1 有效成分及含量",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T17:11:27.173315Z",
+          "repeat_sha256": "23f13c0b204642d750b070ba1dbab58b8a2f97a0ee1cfea238801936de78a780"
+        }
+      ],
+      "signatures": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "43ada5a68fe0da104bda82c8d698a4b0e7c816ece3cff03f31c8333306d75ce3",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "2303b2be49f16b4f20efbb68b902aa6cac08a5ec7e2f0b72c3b56e64f502518f"
+      },
+      "prior_stop": "missing_basis",
+      "finding": "TFDA 登記與仿單為 dextromethorphan HBr，健保五個期間均列 HCl。兩邊都列 10 mg，鹽名不同。",
+      "next_step": "查健保原申報與處方變更日，勿以同名同量認定同鹽、換算當量或合併版本。",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "scope": "source_only",
+      "stop": "payment_salt_conflict",
+      "basis_by_document": [
+        null
+      ],
+      "printed_mg": {
+        "2808000100": "200",
+        "2808600900": "166",
+        "4800001010": "10",
+        "1212001813": "8",
+        "0400000810": "2.5",
+        "2820000450": "25"
+      },
+      "payment": {
+        "url": "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001",
+        "document_sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+        "observed_at": "2026-12-14T16:57:58.888188Z",
+        "code": "A034818100",
+        "link_id": "01034818",
+        "periods": [
+          [
+            186614,
+            "900401",
+            "1001130"
+          ],
+          [
+            186615,
+            "1001201",
+            "1060731"
+          ],
+          [
+            186616,
+            "1060801",
+            "9991231"
+          ],
+          [
+            188150,
+            "840301",
+            "890331"
+          ],
+          [
+            188151,
+            "890401",
+            "900331"
+          ]
+        ],
+        "tfda_code": "4800001010",
+        "tfda_name": "DEXTROMETHORPHAN HBR",
+        "section_sha256": "b5ae8804886ae5411ecc8cc7b0dab8cf53d2c9339140b91aabf1ffbe812d8491",
+        "printed_name": "Dextromethorphan Hydrobromide",
+        "payment_component": "DEXTROMETHORPHAN HCL 10 MG"
+      }
+    }
+  }
+}

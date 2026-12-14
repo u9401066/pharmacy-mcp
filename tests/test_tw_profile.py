@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/75"
+    assert data["schema"] == "tw-profile/76"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -7525,3 +7525,239 @@ def test_pinned_mechanisms_detect_byte_drift_even_for_old_queries(monkeypatch, k
     monkeypatch.setattr(provider, "read_batch", changed)
     with pytest.raises(ValueError, match="Changed mechanism source " + key):
         provider.load_profiles.__wrapped__(key)
+
+
+def test_payment_salt_mismatch_does_not_resolve_a_stopped_permit():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214ar")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214as.json")
+    )
+    book = old.extend(batch, version)
+    data = {
+        "permit": "衛署藥製字第034818號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 68109,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": "為您好感冒膠囊",
+                    "劑型": "膠囊劑",
+                    "有效日期": "2027/01/17",
+                    "申請商名稱": "永勝藥品工業股份有限公司",
+                    "申請商統一編號": "30853589",
+                    "異動日期": "2024/11/18",
+                    "發證日期": "1992/01/17",
+                    "舊證字號": "",
+                    "英文品名": "GOOD FOR YOU ANTI-COLD CAPSULES",
+                    "製程": "",
+                    "製造商名稱": "永勝藥品工業股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 23245,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": "為您好感冒膠囊",
+                    "劑型": "膠囊劑",
+                    "申請商名稱": "永勝藥品工業股份有限公司",
+                    "申請商統一編號": "30853589",
+                    "異動日期": "2024/11/18",
+                    "發證日期": "1992/01/17",
+                    "英文品名": "GOOD FOR YOU ANTI-COLD CAPSULES",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "永勝藥品工業股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 3503,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/50de4764-ff40-4cf6-926e-364938591f5a?c=2"
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第034818號"
+                    ],
+                },
+            },
+            {
+                "source": 42,
+                "row": 2693,
+                "relation": "appearance",
+                "attributes": {
+                    "刻痕": "無",
+                    "外觀圖檔連結": "https://mcp.fda.gov.tw/insert/shapeImg/493b34a0-2ccb-4efb-b0b2-6f691db66ea2?c=o",
+                    "外觀尺寸": "21",
+                    "形狀": "膠囊",
+                    "標註一": "ANTICOLD",
+                    "標註二": "",
+                    "顏色": "紅;;;透明",
+                },
+            },
+            {
+                "source": 43,
+                "row": 26385,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "200.000000",
+                    "含量單位": "MG",
+                    "含量描述": "200",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 26386,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "166.000000",
+                    "含量單位": "MG",
+                    "含量描述": "166",
+                    "成分代碼": "2808600900",
+                    "成分名稱": "ETHENZAMIDE (ETHOXYBENZAMIDE)",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 26387,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "10.000000",
+                    "含量單位": "MG",
+                    "含量描述": "10",
+                    "成分代碼": "4800001010",
+                    "成分名稱": "DEXTROMETHORPHAN HBR",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 26388,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "8.000000",
+                    "含量單位": "MG",
+                    "含量描述": "8",
+                    "成分代碼": "1212001813",
+                    "成分名稱": "DL-METHYLEPHEDRINE HCL",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 26389,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "2.500000",
+                    "含量單位": "MG",
+                    "含量描述": "2.5",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 26390,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "25.000000",
+                    "含量單位": "MG",
+                    "含量描述": "25",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [
+            {
+                "assertion": "affirmed",
+                "concept": "common_cold_symptom_relief",
+                "extractor": "exact-field-v2",
+                "field": "適應症",
+                "kind": "indication",
+                "origin": "permit_field",
+                "permit": "衛署藥製字第034818號",
+                "review": "unreviewed",
+                "row": 23245,
+                "source": 37,
+            },
+            {
+                "assertion": "affirmed",
+                "comparator": None,
+                "concept": "common_cold_symptom_relief",
+                "direction": None,
+                "document_sha256": "60ad882436cc2c622354affd14da0c7bed72f688f870518d6d14ee03bd018add",
+                "effective_on": None,
+                "exposure": None,
+                "extractor": "tw-section2-v1",
+                "kind": "indication",
+                "observed_at": "2026-12-14T02:39:13.896016Z",
+                "origin": "label",
+                "paragraph": 1,
+                "permit": "衛署藥製字第034818號",
+                "population": "unspecified",
+                "review": "unreviewed",
+                "row": 3503,
+                "section": "2",
+                "source": 39,
+                "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第034818號",
+            },
+        ],
+        "facts_truncated": False,
+    }
+    before = old.resolve(data)
+    after = book.resolve(data)
+    panel = after.pop("panel_comparison")
+    assert after == before and after["mapping"] == "ambiguous"
+    assert after["formulation_stop"] == "missing_basis"
+    assert not after["mechanisms"] and not after["interaction_queries"]
+    assert panel["stop"] == "payment_salt_conflict"
+    pay = panel["payment"]
+    assert pay["tfda_name"] == "DEXTROMETHORPHAN HBR"
+    assert pay["payment_component"] == "DEXTROMETHORPHAN HCL 10 MG"
+    assert len(pay["periods"]) == 5
+    for bad in (dict(data, edges_truncated=True), dict(data, facts_truncated=True)):
+        assert "panel_comparison" not in book.resolve(bad)
+    for source, key, value in [
+        (39, "box_urls", []),
+        (37, "劑型", "錠劑"),
+        (43, "成分名稱", "DEXTROMETHORPHAN HCL"),
+    ]:
+        changed = deepcopy(data)
+        next(
+            e["attributes"]
+            for e in changed["edges"]
+            if e["source"] == source
+            and (source != 43 or e["attributes"]["成分代碼"] == pay["tfda_code"])
+        )[key] = value
+        stopped = book.resolve(changed)
+        assert not stopped["interaction_queries"] and "panel_comparison" not in stopped
+    batch.comparisons[data["permit"]].payment.periods.pop()
+    with pytest.raises(ValueError, match="Changed comparison evidence"):
+        old.extend(batch, version)

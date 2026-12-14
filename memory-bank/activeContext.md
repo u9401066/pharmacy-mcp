@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[同樣是 10 mg，成分就相同嗎？](../docs/curation.md#panel-comparisons) 034818 的 TFDA 登記和仿單寫 HBr，健保五個期間都寫 HCl。查詢保留兩種鹽名和原始計量疑義，停止整證推論。
+
 [日錠和夜錠的成分有何不同？](../docs/curation.md#formula-basis) 049524 的夜錠多了 chlorpheniramine maleate。指定日夜欄可比較，未指定時停止。020125 則按每公克核對九項成分，瓶裝與罐裝規格另列。
 
 [藥盒只寫 Vitamin B6，能認定是哪種成分嗎？](../docs/curation.md#registered-salt) 003159 可從詳細處方追到鹽型。保留仿單拼字、登記原名及對照來源，遇到同碼的 040707 仍停止。
@@ -84,7 +86,7 @@ Updated: 2026-12-14
 
 [膠囊殼與有效成分](../docs/curation.md#capsule-shell)把生達的 11 列登記分成 6 種有效成分及 5 種膠殼材料。固定群組達 1,203/1,402。另有一張複方錠的抗壞血酸含量不符，保留停查。
 
-[歷史重建](../docs/curation.md#固定分母驗收)涵蓋第 3 至 75 版共 73 份凍結報告。用 tw_gap_history.py plan 核對既有指紋和逐版退步。
+[歷史重建](../docs/curation.md#固定分母驗收)涵蓋第 3 至 76 版共 74 份凍結報告。用 tw_gap_history.py plan 核對既有指紋和逐版退步。
 
 [製劑重量與成分量](../docs/curation.md#prepared-materials)讓 Agent 分辨衛克感每顆 209.91 mg 原料中的 200 mg 乙醯胺酚。固定群組 1,202/1,402，衛格熱飲的包衣組成仍待核對。
 

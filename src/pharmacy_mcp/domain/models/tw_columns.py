@@ -542,6 +542,34 @@ class GramPanel(Imprint):
         )
 
 
+class PaymentSalt(Strict):
+    url: str
+    document_sha256: Digest
+    observed_at: AwareDatetime
+    code: str
+    link_id: str
+    periods: list[tuple[int, str, str]]
+    tfda_code: Code
+    tfda_name: str
+    section_sha256: Digest
+    printed_name: str
+    payment_component: str
+
+
+class PanelComparison(BoundPanel):
+    """Observations on stopped products never authorize a mapping."""
+
+    jurisdiction: Literal["TW"]
+    effective_on: None
+    review: Literal["unreviewed"]
+    scope: Literal["source_only"]
+    prior_stop: Literal["missing_basis"]
+    stop: Literal["edition_unknown", "registry_basis_blank", "payment_salt_conflict"]
+    basis_by_document: list[Literal["per_capsule", "per_ml"] | None]
+    printed_mg: dict[Code, str]
+    payment: PaymentSalt | None
+
+
 class TabletPanel(BoundPanel):
     prior_stop: Literal["day_night"]
     basis: Literal["tablet"]
