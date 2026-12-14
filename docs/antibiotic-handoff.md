@@ -12,6 +12,28 @@
 
 ## 重播
 
+### 另查每瓶規格
+
+當下游另有可信的每瓶活性成分標示時，傳入 `vial_mg`，鍵須與 `expected_ingredients` 的小寫學名全集相同，值為各自的正整數毫克。不得使用鹽重、總量、濃度或病人劑量推算。下例均為標示核對，最後一筆故意錯配。
+
+```jsonl
+{"query":"J01DD04","sources":["tw-graph"],"context":{"system":"atc","scope":"listed","expected_ingredients":["ceftriaxone"],"vial_mg":{"ceftriaxone":1000}}}
+{"query":"J01CR05","sources":["tw-graph"],"context":{"system":"atc","scope":"listed","expected_ingredients":["piperacillin","tazobactam"],"vial_mg":{"piperacillin":2000,"tazobactam":250}}}
+{"query":"J01CR05","sources":["tw-graph"],"context":{"system":"atc","scope":"listed","expected_ingredients":["piperacillin","tazobactam"],"vial_mg":{"piperacillin":2000,"tazobactam":500}}}
+```
+
+[九組重播](architecture/audits/tw-vials-r9.json)中這三筆分別吻合 4/20、8/16、0/16 張。以衛署藥製字第045704號為例，只有第二筆的成分和規格都符合，`vial_check.status=label_strength_match` 指向 TFDA 43 第 20056、20057 列及原件 1.1。整證的 `composition_check.status=stop` 仍有效。保留 partial，不合併其他列，不由標示推論供應、給付或治療。沒有規格證據時不得用整證候選替補。不要由名稱或 ATC 補造缺失的含量。
+
+- 逐一閱讀仿單第 1.1 節後，按明載的各成分效價及每瓶分組指定 TFDA 43 列號。核實 39、41、43 版本、唯一主 ATC 和仿單連結、全部列指紋、碼名、單位與含量，包含未選規格。僅做 GM、MG 的十進位換算。任一規格不符時停止。換頁須沿用完整條件。
+- 共 36 張藥證，15 件有本批可讀原件，12 件共 34 個規格建檔。衛署藥製字第034329號的鈉鹽效價描述須再確認，衛署藥輸字第024790號的鹽重列與效價規格未一一對應，衛署藥製字第039694號有外銷專用列。其餘 21 張先補成分列或仿單原件。這些缺口不影響 1,402 張固定群組的計數。
+- 以[觀測表](architecture/audits/tw-20261214-labels-r9.json)及隨包 tw_vials.json 的指紋定位原件。將同版檔案命名為「完整藥證號.html」放入本機 verify 目錄。原件驗證涵蓋身分、章節和版本，分組語義需獨立覆核。原件與資料庫不隨套件發行。
+
+```bash
+uv run --locked python scripts/tw_vial_replay.py .cache/p7/verify .cache/tw/r9.db .cache/vials.json
+```
+
+### 成分與交互作用
+
 [50 例重播](architecture/audits/tw-profile-cases-r8-v9.json)包含已核實的台灣單方機制。以藥證查詢 clarithromycin 的仿單第 10.1 節，並查既有 digoxin 研究。
 
 ```json

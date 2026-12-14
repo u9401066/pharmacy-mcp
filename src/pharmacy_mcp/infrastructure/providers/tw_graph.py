@@ -71,6 +71,20 @@ class TaiwanGraphProvider:
             warnings.append(
                 "僅比對 TFDA 主 ATC 及完整成分列。stop 必須停止。其餘仍須核實鹽類、劑型、途徑、規格與給付，不可據此選藥或替代。"
             )
+        if filters.vial_mg:
+            warnings.append(
+                "指定規格只看 vial_check。仿單第 1.1 節的每瓶活性含量不代表劑量、鹽重、現貨或可替代性。不得解除整證停止條件。"
+            )
+            for product in data["results"]:
+                if doc := product["vial_check"].get("document"):
+                    sources.append(
+                        SourceReference(
+                            provider=self.descriptor.id,
+                            title=product["permit"] + " · 1.1",
+                            uri=doc["url"],
+                            version=doc["sha256"],
+                        )
+                    )
         if data["organizations"]:
             warnings.append(
                 "申請商統編不識別製造廠。名稱、廠別及製程只反映各來源列，異動日不證明更名、移轉或其生效日。"

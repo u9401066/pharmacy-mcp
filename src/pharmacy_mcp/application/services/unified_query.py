@@ -140,8 +140,8 @@ class UnifiedQueryService:
             )
         if (
             context
-            and "expected_ingredients" in context
-            and (sources != ["tw-graph"] or context["expected_ingredients"] is None)
+            and ("expected_ingredients" in context or "vial_mg" in context)
+            and (sources != ["tw-graph"] or context.get("expected_ingredients") is None)
         ):
             return ServiceResult(
                 status=ResponseStatus.ERROR,

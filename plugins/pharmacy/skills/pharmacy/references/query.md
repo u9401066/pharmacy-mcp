@@ -36,6 +36,12 @@ For antibiotic handoff require a ready downstream decision, active ID and matchi
 
 The second request uses a synthetic code. An absent or conflicting ATC blocks product return. Never fall back to fuzzy matching.
 
+When an independent source gives the exact active mg per vial, supply all components as positive integers. Read vial_check separately. Only label_strength_match supports citing the section 1.1 presentation. Keep the permit-level stop. Never infer a dose, supply, substitution or reimbursement from the match.
+
+```json
+{"query":"J01CR05","sources":["tw-graph"],"context":{"system":"atc","scope":"listed","expected_ingredients":["piperacillin","tazobactam"],"vial_mg":{"piperacillin":2000,"tazobactam":250}}}
+```
+
 
 ```jsonl
 {"query":"衛署藥製字第049719號","sources":["tw-profile"],"context":{"interactor":"esomeprazole"}}

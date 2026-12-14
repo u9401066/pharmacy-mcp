@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Antibiotic vial checks](docs/antibiotic-handoff.md) match 34 presentations on 12 permits against TFDA section 1.1. Permit-level stops remain in force.
 - [Profile v10 and r9](docs/curation.md) verify a maleate synonym, add six ingredient mechanisms including three antibiotics and move fixed mappings from 939 to 944 of 1,402. Multiple strengths still stop.
 - [Profile v9 and local r8](docs/curation.md) add six Taiwan antibiotic mechanisms. A separate fixed cohort gains 19 complete ingredient mappings to reach 939 of 1,402. TFDA 36 and 37 were retrieved in full. Insert candidates cover 73 permits and remain unreviewed.
 - [Antibiotic handoff](docs/antibiotic-handoff.md) checks the primary ATC and complete ingredient rows for a downstream lookup. Exact NHI queries can require an expected ATC. Site inventory, internal histories and prescribing decisions stay outside Pharmacy.

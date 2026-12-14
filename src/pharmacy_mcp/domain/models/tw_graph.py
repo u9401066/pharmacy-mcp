@@ -8,6 +8,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from pharmacy_mcp.domain.models.tw_vials import VialAmounts
+
 
 class GraphFilters(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -24,6 +26,7 @@ class GraphFilters(BaseModel):
     ] = "permit"
     scope: Literal["all", "listed"] = "all"
     cursor: str | None = Field(default=None, max_length=150)
+    vial_mg: VialAmounts | None = None
     expected_ingredients: list[str] | None = Field(
         default=None, min_length=1, max_length=4
     )
@@ -42,6 +45,10 @@ class GraphFilters(BaseModel):
                     "Explicit listed ATC and distinct ingredient names required"
                 )
             self.expected_ingredients = names
+        if "vial_mg" in self.model_fields_set:
+            if not self.vial_mg or sorted(self.vial_mg) != self.expected_ingredients:
+                raise ValueError("Supply exact positive active mg for every ingredient")
+            self.vial_mg = dict(sorted(self.vial_mg.items()))
         return self
 
 

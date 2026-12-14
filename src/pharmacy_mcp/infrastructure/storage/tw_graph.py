@@ -26,6 +26,7 @@ from pharmacy_mcp.domain.models.tw_graph import (
     normalize,
     supply_signal,
 )
+from pharmacy_mcp.domain.models.tw_vials import VialCatalog
 from pharmacy_mcp.infrastructure.storage.tw_facts import (
     add_indication,
     index_candidates,
@@ -363,6 +364,23 @@ def query_graph(
                 "sha256": hashlib.sha256(raw).hexdigest(),
                 "tfda43_sha256": source["sha256"],
             }
+        vials = None
+        if filters.vial_mg:
+            raw_vials = (
+                files("pharmacy_mcp").joinpath("data/tw_vials.json").read_bytes()
+            )
+            vials = VialCatalog.model_validate_json(raw_vials)
+            if {
+                str(s["id"]): s["sha256"]
+                for s in info["sources"]
+                if s["id"] in {39, 41, 43} and "retained_from" not in s
+            } != vials.exports:
+                raise ValueError("Check vial evidence snapshot")
+            evidence.update(
+                vial_mg=filters.vial_mg,
+                vial_schema=vials.schema_id,
+                vial_sha256=hashlib.sha256(raw_vials).hexdigest(),
+            )
         token = _digest(
             json.dumps([info["snapshot"], filters.system, filters.scope, key, evidence])
         )
@@ -413,6 +431,10 @@ def query_graph(
                 product["composition_check"] = check_composition(
                     product, key, expected, names["terms"]
                 )
+                if vials and filters.vial_mg:
+                    product["vial_check"] = vials.check(
+                        product, key, filters.vial_mg, names["terms"]
+                    )
         return {
             "snapshot": info["snapshot"],
             "indexed_at": info["indexed_at"],

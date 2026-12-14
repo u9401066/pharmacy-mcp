@@ -429,6 +429,7 @@ async def test_patient_grants_are_isolated_and_expire(loopback, monkeypatch, tmp
         {"expected_atc": "J01DD04"},
         {"nhi_exact": True, "expected_atc": "J01"},
         {"expected_ingredients": ["amoxicillin"]},
+        {"vial_mg": {"ceftriaxone": 500}},
     ]:
         rejected = await harness.query("A000015421", sources=["tw-nhi"], context=ctx)
         assert rejected.status == "error" and not rejected.data["providers_queried"]
