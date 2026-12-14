@@ -30,7 +30,7 @@ Preserve all qualifiers in label_scope. Lists of organisms and infections do not
 
 For a five or six ingredient combination require mapped status and the explicit formulation document. Preserve its unit basis, form, component codes and document hash. Report formulation_stop when present. Keep per-ingredient mechanisms separate. A missing pair is an evidence gap. Never estimate a combination effect or convert per gram to per packet.
 
-For antibiotic handoff require a ready downstream decision, active ID and matching generic name. Pass only national identifiers. Never supply a hospital catalog, patient data or prescription text. Use query_pharmacy and inspect composition_check on every row. Stop on mismatches or uncertain amounts. An ingredient candidate still needs independent form, route, strength and reimbursement checks. Do not rank treatments.
+For antibiotic handoff require a ready downstream decision, active ID and matching generic name. Pass only generic names or national identifiers. Never supply a hospital catalog, patient data or prescription text. Use query_pharmacy and inspect composition_check on every row. Stop on mismatches or uncertain amounts. An ingredient candidate still needs independent form, route, strength and reimbursement checks. Do not rank treatments.
 
 ```jsonl
 {"query":"J01CR02","sources":["tw-graph"],"context":{"system":"atc","scope":"listed","expected_ingredients":["amoxicillin","clavulanate"]}}
@@ -38,6 +38,13 @@ For antibiotic handoff require a ready downstream decision, active ID and matchi
 ```
 
 The second request uses a synthetic code. An absent or conflicting ATC blocks product return. Never fall back to fuzzy matching.
+
+For an independent international classification lookup, use an exact curated generic name. Keep the catalog value unchanged. Inspect classification.scope, limitation and stop before each composition_check. A related classification cannot identify a product. No treatment or susceptibility inference.
+
+```jsonl
+{"query":"cefiderocol","sources":["tw-graph"],"context":{"system":"antibiotic","scope":"listed"}}
+{"query":"aztreonam","sources":["tw-graph"],"context":{"system":"antibiotic","scope":"listed"}}
+```
 
 When an independent source gives the exact active mg per vial, supply all components as positive integers. Read vial_check separately. Only label_strength_match supports citing the section 1.1 presentation. Keep the permit-level stop. Never infer a dose, supply, substitution or reimbursement from the match.
 

@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Antibiotic lookup](docs/antibiotic-handoff.md) supports 37 exact names. Among 82 active entries, 44 yield candidates using catalog ATCs and 52 with independent screening. Clinical suitability is unassessed.
+
 [Local r11](docs/curation.md) adds four whole-field antibiotic indications with their restrictions. Permit mappings increase by 248 and label candidates cover eight additional permits.
 
 [Complete formulas v13](docs/curation.md) add 22 individually verified Taiwan compositions. Profiles cover 1,019 of 1,402 permits with 383 unresolved. The 60 five- or six-ingredient exceptions are permit-specific.

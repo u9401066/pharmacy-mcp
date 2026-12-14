@@ -18,6 +18,7 @@ class GraphFilters(BaseModel):
         "permit",
         "ingredient_code",
         "atc",
+        "antibiotic",
         "name",
         "ingredient",
         "applicant_ubn",
@@ -33,13 +34,33 @@ class GraphFilters(BaseModel):
 
     @model_validator(mode="after")
     def validate_composition(self) -> GraphFilters:
+        if self.system == "antibiotic" and (
+            self.scope != "listed"
+            or self.expected_ingredients is not None
+            or "vial_mg" in self.model_fields_set
+        ):
+            raise ValueError("Use a listed generic name without composition overrides")
         if self.expected_ingredients is not None:
             names = sorted(normalize(x) for x in self.expected_ingredients)
             if (
                 self.system != "atc"
                 or self.scope != "listed"
                 or len(set(names)) != len(names)
-                or any(not re.fullmatch("[a-z]{2,60}", n) for n in names)
+                or any(
+                    not re.fullmatch("[a-z]{2,60}", n)
+                    and n
+                    not in {
+                        "benzathine penicillin g",
+                        "cefpodoxime proxetil",
+                        "ceftaroline fosamil",
+                        "colistimethate sodium",
+                        "penicillin g",
+                        "penicillin v",
+                        "polymyxin b",
+                        "tedizolid phosphate",
+                    }
+                    for n in names
+                )
             ):
                 raise ValueError(
                     "Explicit listed ATC and distinct ingredient names required"

@@ -226,3 +226,104 @@ def test_vial_check_stops_on_conflict_including_other_strength():
     groups[1]["rows"]["bb"] = 2
     with pytest.raises(ValueError, match="Ambiguous"):
         VialCatalog.model_validate(payload)
+
+
+def test_national_screen_is_explicit_and_does_not_override_conflict():
+    from pharmacy_mcp.infrastructure.storage.tw_antibiotic import vocabulary
+
+    known = {n for _, n in vocabulary()["terms"].values()}
+    record = {"name": "cefixime", "atc": "", "active": True, "sha256": "b" * 64}
+    decision = {
+        "decision_status": "ready",
+        "selected_drug_id": "example",
+        "selected_drug": "cefixime",
+    }
+
+    def run(row, national=True):
+        return OPS["handoff"]({"example": row}, decision, known, national)
+
+    with pytest.raises(ValueError, match="missing_or_unverified"):
+        run(record, False)
+    screened = run(record)
+    assert screened["catalog_atc"] == record["atc"] == ""
+    assert screened["classification"]["code"] == "J01DD08"
+    assert screened["lookup"]["context"] == {"system": "antibiotic", "scope": "listed"}
+    for code in ["J01DD02", "J01DD", "J01DC (pending)", False]:
+        with pytest.raises(ValueError, match="atc_conflict"):
+            run({**record, "atc": code})
+    for name in [
+        "cefepime-taniborbactam",
+        "ceftaroline",
+        "tedizolid",
+        "liposomal inhaled amikacin",
+    ]:
+        assert OPS["request_for"]({**record, "name": name}, known, True) == (
+            "related_only",
+            None,
+        )
+    for overrides in [
+        {"scope": "all"},
+        {"expected_ingredients": ["cefixime"]},
+        {"vial_mg": {"cefixime": 100}},
+    ]:
+        with pytest.raises(ValueError):
+            GraphFilters.model_validate({**screened["lookup"]["context"], **overrides})
+
+
+def test_vocabulary_preserves_salts_prodrugs_and_existing_codes():
+    import json
+
+    from pharmacy_mcp.infrastructure.storage.tw_antibiotic import (
+        DATA,
+        merge_names,
+        reference,
+        vocabulary,
+    )
+
+    source = DATA.joinpath("tw_antibiotic_names.json").read_bytes()
+    ext = json.loads(DATA.joinpath("tw_antibiotic_names_20261214.json").read_bytes())
+    merged = vocabulary()
+    assert len(merged["terms"]) == 139
+    assert merged["terms"]["0812000320"][1] == "colistimethate sodium"
+    assert "0812000310" not in merged["terms"]
+    assert merged["terms"]["9200042100"][1] == "tedizolid phosphate"
+    assert merged["terms"]["0812601610"][1] != "penicillin g"
+    assert reference("aztreonam-avibactam")["scope"] == "class_screen"
+    assert reference("sulbactam-durlobactam")["code"] == "J01CG30"
+    with pytest.raises(ValueError):
+        reference("cefixime 100mg")
+    for changes in [
+        {"terms": {"0812100100": ["AMIKACIN", "ceftriaxone"]}},
+        {"base_sha256": "0" * 64},
+        {"tfda43_sha256": "0" * 64},
+    ]:
+        with pytest.raises(ValueError):
+            merge_names(source, json.dumps({**ext, **changes}).encode())
+
+
+def test_fixed_audit_rejects_permit_replacement_and_denominator_drift():
+    from copy import deepcopy
+
+    compare = runpy.run_path("scripts/tw_antibiotic_replay.py")["compare"]
+    old = {
+        "summary": {
+            "records": 1,
+            "status": {"candidate_only": 1},
+            "catalog_sha256": "a",
+            "nhi_sha256": "b",
+        },
+        "local_only": [
+            {
+                "catalog_row_sha256": "c",
+                "status": "candidate_only",
+                "results": [{"permit": "P", "status": "ingredient_candidate"}],
+            }
+        ],
+    }
+    new = deepcopy(old)
+    new["local_only"][0]["results"][0]["permit"] = "Q"
+    with pytest.raises(ValueError, match="Lost"):
+        compare(old, new)
+    new["local_only"][0]["catalog_row_sha256"] = "d"
+    with pytest.raises(ValueError, match="Different"):
+        compare(old, new)

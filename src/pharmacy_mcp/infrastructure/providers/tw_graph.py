@@ -67,7 +67,20 @@ class TaiwanGraphProvider:
         warnings = [
             "Listings, cancellation, production, reimbursement, batch recalls and supply are independent. Verify notice text, dates and batches. Missing rows do not establish absence."
         ]
-        if filters.expected_ingredients:
+        if classification := data.get("classification"):
+            sources.append(
+                SourceReference(
+                    provider=self.descriptor.id,
+                    title=classification["source"],
+                    uri=classification["url"],
+                    version=classification["sha256"],
+                    retrieved_at=classification["observed_at"],
+                )
+            )
+            warnings.append(classification["limitation"])
+            if classification.get("stop"):
+                warnings.append("只列分類參考，停止藥證對照。")
+        if filters.expected_ingredients or data.get("composition_evidence"):
             warnings.append(
                 "僅比對 TFDA 主 ATC 及完整成分列。stop 必須停止。其餘仍須核實鹽類、劑型、途徑、規格與給付，不可據此選藥或替代。"
             )
@@ -99,7 +112,7 @@ class TaiwanGraphProvider:
         return ProviderResult(
             provider_id=self.descriptor.id,
             status=ResponseStatus.PARTIAL
-            if truncated or retained or filters.expected_ingredients
+            if truncated or retained or filters.expected_ingredients or classification
             else ResponseStatus.OK,
             data=data,
             sources=sources,

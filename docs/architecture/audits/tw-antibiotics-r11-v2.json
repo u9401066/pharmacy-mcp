@@ -1,0 +1,508 @@
+{
+  "snapshot": "45c79da365917a5d87ca69250da38efb1efacb420e3f1ca4f0dfc83ba6d22de2",
+  "names_sha256": "bbf641dae1722be9c34e0c3e92a71eb686e511b8226149063e5cb4e99afe9848",
+  "index_sha256": "e51ac1617545fc32d6b54fd6fb54f26b0b3ba403b2aaedecb4ae6744cb9035cd",
+  "examples": {
+    "fidaxomicin": {
+      "code": "A07AA12",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 1,
+      "candidates": [],
+      "overlapping_stops": {
+        "uncertain_basis": 1
+      }
+    },
+    "eravacycline": {
+      "code": "J01AA13",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 0,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "omadacycline": {
+      "code": "J01AA15",
+      "scope": "name_screen",
+      "stop": "unreviewed_tfda_name",
+      "listed": null,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "pivmecillinam": {
+      "code": "J01CA08",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 0,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "penicillin g": {
+      "code": "J01CE01",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 3,
+      "candidates": [
+        "衛署藥製字第023250號"
+      ],
+      "overlapping_stops": {
+        "not_unique_primary_atc": 1,
+        "unreviewed_code": 1,
+        "different_composition": 1,
+        "duplicate_ingredient": 1
+      }
+    },
+    "penicillin v": {
+      "code": "J01CE02",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 1,
+      "candidates": [
+        "內衛藥製字第002479號"
+      ],
+      "overlapping_stops": {}
+    },
+    "benzathine penicillin g": {
+      "code": "J01CE08",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 2,
+      "candidates": [],
+      "overlapping_stops": {
+        "not_unique_primary_atc": 1,
+        "unreviewed_code": 1,
+        "different_composition": 1,
+        "duplicate_ingredient": 1,
+        "uncertain_basis": 1
+      }
+    },
+    "nafcillin": {
+      "code": "J01CF06",
+      "scope": "name_screen",
+      "stop": "unreviewed_tfda_name",
+      "listed": null,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "sulbactam-durlobactam": {
+      "code": "J01CG30",
+      "scope": "name_screen",
+      "stop": "unreviewed_tfda_name",
+      "listed": null,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "cefoxitin": {
+      "code": "J01DC01",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 9,
+      "candidates": [
+        "衛署藥製字第040982號",
+        "衛部藥製字第059867號"
+      ],
+      "overlapping_stops": {
+        "different_composition": 4,
+        "duplicate_ingredient": 4,
+        "missing_or_invalid_quantity": 1,
+        "uncertain_basis": 1,
+        "no_composition": 2
+      }
+    },
+    "cefixime": {
+      "code": "J01DD08",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 5,
+      "candidates": [
+        "衛署藥製字第045699號",
+        "衛署藥製字第048892號",
+        "衛部藥製字第059292號"
+      ],
+      "overlapping_stops": {
+        "no_composition": 2
+      }
+    },
+    "cefpodoxime": {
+      "code": "J01DD13",
+      "scope": "name_screen",
+      "stop": "unreviewed_tfda_name",
+      "listed": null,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "cefepime-enmetazobactam": {
+      "code": "J01DE51",
+      "scope": "related_only",
+      "stop": "related_only",
+      "listed": null,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "aztreonam": {
+      "code": "J01DF01",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 1,
+      "candidates": [],
+      "overlapping_stops": {
+        "different_composition": 1,
+        "not_unique_primary_atc": 1,
+        "uncertain_basis": 1
+      }
+    },
+    "aztreonam-avibactam": {
+      "code": "J01DF51",
+      "scope": "class_screen",
+      "stop": null,
+      "listed": 1,
+      "candidates": [],
+      "overlapping_stops": {
+        "uncertain_basis": 1
+      }
+    },
+    "meropenem-vaborbactam": {
+      "code": "J01DH52",
+      "scope": "name_screen",
+      "stop": "unreviewed_tfda_name",
+      "listed": null,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "imipenem/cilastatin/relebactam": {
+      "code": "J01DH56",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 1,
+      "candidates": [
+        "衛部藥輸字第028392號"
+      ],
+      "overlapping_stops": {}
+    },
+    "ceftaroline fosamil": {
+      "code": "J01DI02",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 1,
+      "candidates": [
+        "衛部藥輸字第026611號"
+      ],
+      "overlapping_stops": {}
+    },
+    "cefiderocol": {
+      "code": "J01DI04",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 1,
+      "candidates": [
+        "衛部藥輸字第028637號"
+      ],
+      "overlapping_stops": {}
+    },
+    "trimethoprim": {
+      "code": "J01EA01",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 64,
+      "candidates": [
+        "衛署藥製字第024044號",
+        "衛署藥製字第027234號",
+        "衛署藥製字第028015號",
+        "衛署藥製字第028210號",
+        "衛署藥製字第030896號",
+        "衛署藥製字第031000號",
+        "衛署藥製字第031189號",
+        "衛署藥製字第031666號",
+        "衛署藥製字第032952號",
+        "衛署藥製字第036422號",
+        "衛署藥製字第036484號",
+        "衛署藥製字第038453號",
+        "衛署藥製字第038480號"
+      ],
+      "overlapping_stops": {
+        "different_composition": 50,
+        "not_unique_primary_atc": 50,
+        "no_composition": 1
+      }
+    },
+    "liposomal inhaled amikacin": {
+      "code": "J01GB06",
+      "scope": "related_only",
+      "stop": "related_only",
+      "listed": null,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "plazomicin": {
+      "code": "J01GB14",
+      "scope": "name_screen",
+      "stop": "unreviewed_tfda_name",
+      "listed": null,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "teicoplanin": {
+      "code": "J01XA02",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 17,
+      "candidates": [
+        "衛署藥製字第049304號",
+        "衛署藥輸字第021848號",
+        "衛署藥輸字第024371號",
+        "衛部藥製字第061055號",
+        "衛部藥製字第061066號",
+        "衛部藥製字第061942號",
+        "衛部藥製字第061943號"
+      ],
+      "overlapping_stops": {
+        "different_composition": 8,
+        "duplicate_ingredient": 8,
+        "uncertain_basis": 7,
+        "unreviewed_code": 2
+      }
+    },
+    "telavancin": {
+      "code": "J01XA03",
+      "scope": "name_screen",
+      "stop": "unreviewed_tfda_name",
+      "listed": null,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "dalbavancin": {
+      "code": "J01XA04",
+      "scope": "name_screen",
+      "stop": "unreviewed_tfda_name",
+      "listed": null,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "oritavancin": {
+      "code": "J01XA05",
+      "scope": "name_screen",
+      "stop": "unreviewed_tfda_name",
+      "listed": null,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "colistimethate sodium": {
+      "code": "J01XB01",
+      "scope": "class_screen",
+      "stop": null,
+      "listed": 9,
+      "candidates": [
+        "衛署藥製字第015180號",
+        "衛署藥製字第024961號",
+        "衛部藥製字第058553號",
+        "衛部藥製字第060351號",
+        "衛部藥製字第061064號",
+        "衛部藥製字第061506號"
+      ],
+      "overlapping_stops": {
+        "no_composition": 2,
+        "not_unique_primary_atc": 1,
+        "different_composition": 1,
+        "duplicate_ingredient": 1
+      }
+    },
+    "polymyxin b": {
+      "code": "J01XB02",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 2,
+      "candidates": [],
+      "overlapping_stops": {
+        "not_unique_primary_atc": 2,
+        "uncertain_basis": 1,
+        "unreviewed_code": 1,
+        "no_composition": 1
+      }
+    },
+    "tedizolid": {
+      "code": "J01XX11",
+      "scope": "related_only",
+      "stop": "related_only",
+      "listed": null,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "rifapentine": {
+      "code": "J04AB05",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 0,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "bedaquiline": {
+      "code": "J04AK05",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 2,
+      "candidates": [
+        "衛部藥輸字第026692號"
+      ],
+      "overlapping_stops": {
+        "uncertain_basis": 1
+      }
+    },
+    "delamanid": {
+      "code": "J04AK06",
+      "scope": "name_screen",
+      "stop": "unreviewed_tfda_name",
+      "listed": null,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "pretomanid": {
+      "code": "J04AK08",
+      "scope": "name_screen",
+      "stop": "unreviewed_tfda_name",
+      "listed": null,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "clofazimine": {
+      "code": "J04BA01",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 0,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "dapsone": {
+      "code": "J04BA02",
+      "scope": "name_screen",
+      "stop": null,
+      "listed": 1,
+      "candidates": [
+        "衛署藥製字第050876號"
+      ],
+      "overlapping_stops": {}
+    },
+    "cefepime-taniborbactam": {
+      "code": "J01DE51",
+      "scope": "related_only",
+      "stop": "related_only",
+      "listed": null,
+      "candidates": [],
+      "overlapping_stops": {}
+    },
+    "ceftaroline": {
+      "code": "J01DI02",
+      "scope": "related_only",
+      "stop": "related_only",
+      "listed": null,
+      "candidates": [],
+      "overlapping_stops": {}
+    }
+  },
+  "strict": {
+    "before": {
+      "schema": "antibiotic-audit/1",
+      "graph": "0fb9aa4decdc6316eaceac1565aeb338579cce44e77b6b6a7a0e9555ab18870b",
+      "nhi_sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+      "catalog_sha256": "eba9cb486efbccc6f12d900ad6d2e0ddee206fd8d80c19e24275176b5b38b31f",
+      "records": 83,
+      "status": {
+        "candidate_only": 41,
+        "all_stopped": 5,
+        "missing_or_unverified_atc": 22,
+        "unreviewed_name": 14,
+        "inactive": 1
+      },
+      "nhi_rows": {
+        "no_history": 35,
+        "placeholder_or_invalid": 31,
+        "check_atc": 3
+      },
+      "candidate_pairs": 414,
+      "stopped_pairs": 504,
+      "scope": "discovery_only",
+      "names_sha256": "05e0f936d1ef51e6f8106b609275b20732308a7d2a4f93d014fe0206f38ee9d3"
+    },
+    "after": {
+      "schema": "antibiotic-audit/2",
+      "mode": "catalog_atc",
+      "graph": "45c79da365917a5d87ca69250da38efb1efacb420e3f1ca4f0dfc83ba6d22de2",
+      "nhi_sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+      "catalog_sha256": "eba9cb486efbccc6f12d900ad6d2e0ddee206fd8d80c19e24275176b5b38b31f",
+      "records": 83,
+      "status": {
+        "candidate_only": 44,
+        "all_stopped": 7,
+        "missing_or_unverified_atc": 22,
+        "unreviewed_name": 8,
+        "no_atc_rows": 1,
+        "inactive": 1
+      },
+      "nhi_rows": {
+        "no_history": 35,
+        "placeholder_or_invalid": 31,
+        "check_atc": 3
+      },
+      "candidate_pairs": 422,
+      "stopped_pairs": 512,
+      "scope": "discovery_only",
+      "names_sha256": "bbf641dae1722be9c34e0c3e92a71eb686e511b8226149063e5cb4e99afe9848"
+    },
+    "gained_pairs": 8,
+    "lost_pairs": 0
+  },
+  "national": {
+    "before": {
+      "schema": "antibiotic-audit/2",
+      "mode": "catalog_atc",
+      "graph": "45c79da365917a5d87ca69250da38efb1efacb420e3f1ca4f0dfc83ba6d22de2",
+      "nhi_sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+      "catalog_sha256": "eba9cb486efbccc6f12d900ad6d2e0ddee206fd8d80c19e24275176b5b38b31f",
+      "records": 83,
+      "status": {
+        "candidate_only": 44,
+        "all_stopped": 7,
+        "missing_or_unverified_atc": 22,
+        "unreviewed_name": 8,
+        "no_atc_rows": 1,
+        "inactive": 1
+      },
+      "nhi_rows": {
+        "no_history": 35,
+        "placeholder_or_invalid": 31,
+        "check_atc": 3
+      },
+      "candidate_pairs": 422,
+      "stopped_pairs": 512,
+      "scope": "discovery_only",
+      "names_sha256": "bbf641dae1722be9c34e0c3e92a71eb686e511b8226149063e5cb4e99afe9848"
+    },
+    "after": {
+      "schema": "antibiotic-audit/2",
+      "mode": "national",
+      "graph": "45c79da365917a5d87ca69250da38efb1efacb420e3f1ca4f0dfc83ba6d22de2",
+      "nhi_sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+      "catalog_sha256": "eba9cb486efbccc6f12d900ad6d2e0ddee206fd8d80c19e24275176b5b38b31f",
+      "records": 83,
+      "status": {
+        "candidate_only": 52,
+        "all_stopped": 10,
+        "related_only": 5,
+        "unreviewed_name": 11,
+        "no_atc_rows": 4,
+        "inactive": 1
+      },
+      "nhi_rows": {
+        "no_history": 35,
+        "placeholder_or_invalid": 31,
+        "check_atc": 3
+      },
+      "candidate_pairs": 451,
+      "stopped_pairs": 587,
+      "scope": "discovery_only",
+      "names_sha256": "bbf641dae1722be9c34e0c3e92a71eb686e511b8226149063e5cb4e99afe9848",
+      "index_sha256": "e51ac1617545fc32d6b54fd6fb54f26b0b3ba403b2aaedecb4ae6744cb9035cd"
+    },
+    "gained_pairs": 29,
+    "lost_pairs": 0
+  }
+}

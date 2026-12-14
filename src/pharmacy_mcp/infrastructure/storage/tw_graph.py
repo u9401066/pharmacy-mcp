@@ -27,6 +27,11 @@ from pharmacy_mcp.domain.models.tw_graph import (
     supply_signal,
 )
 from pharmacy_mcp.domain.models.tw_vials import VialCatalog
+from pharmacy_mcp.infrastructure.storage.tw_antibiotic import (
+    COMBINATIONS,
+    reference,
+    vocabulary,
+)
 from pharmacy_mcp.infrastructure.storage.tw_facts import (
     add_indication,
     index_candidates,
@@ -343,17 +348,49 @@ def query_graph(
             if filters.system == "applicant_ubn" and not re.fullmatch("[0-9]{8}", key):
                 raise ValueError("Use an eight-digit applicant UBN")
         expected = filters.expected_ingredients
-        evidence = {}
+        evidence: dict[str, Any] = {}
+        classification = None
+        system: str = filters.system
+        names = vocabulary() if expected or filters.system == "antibiotic" else {}
+        if filters.system == "antibiotic":
+            classification = reference(key)
+            name = classification["query_name"]
+            parts = COMBINATIONS.get(name, [name])
+            known = {v[1] for v in names["terms"].values()}
+            if classification["scope"] == "related_only" or not set(parts) <= known:
+                if filters.cursor is not None:
+                    raise ValueError("No classification cursor")
+                classification["stop"] = (
+                    "related_only"
+                    if classification["scope"] == "related_only"
+                    else "unreviewed_tfda_name"
+                )
+                return {
+                    "snapshot": info["snapshot"],
+                    "indexed_at": info["indexed_at"],
+                    "scope": filters.scope,
+                    "system": system,
+                    "classification": classification,
+                    "results": [],
+                    "next_cursor": None,
+                    "organizations": info.get("organizations"),
+                    "sources": info["sources"],
+                }
+            expected = sorted(parts)
+            system = "atc"
+            key = normalize(classification["code"])
         if expected:
-            raw = (
-                files("pharmacy_mcp")
-                .joinpath("data/tw_antibiotic_names.json")
-                .read_bytes()
+            source: dict[str, Any] = next(
+                (s for s in info["sources"] if s["id"] == 43), {}
             )
-            names = json.loads(raw)
-            source = next(s for s in info["sources"] if s["id"] == 43)
             if (
-                names["source"]["sha256"] != source["sha256"]
+                names["source"]["sha256"] != source.get("sha256")
+                or {
+                    s["id"]
+                    for s in info["sources"]
+                    if s["id"] in {37, 41, 43} and "retained_from" not in s
+                }
+                != {37, 41, 43}
                 or not re.fullmatch("[a-z][0-9]{2}[a-z]{2}[0-9]{2}", key)
                 or not set(expected) <= {v[1] for v in names["terms"].values()}
             ):
@@ -361,7 +398,8 @@ def query_graph(
             evidence = {
                 "expected_ingredients": expected,
                 "schema": names["schema"],
-                "sha256": hashlib.sha256(raw).hexdigest(),
+                "sha256": names["sha256"],
+                "delta_sha256": names["delta_sha256"],
                 "tfda43_sha256": source["sha256"],
             }
         vials = None
@@ -382,7 +420,16 @@ def query_graph(
                 vial_sha256=hashlib.sha256(raw_vials).hexdigest(),
             )
         token = _digest(
-            json.dumps([info["snapshot"], filters.system, filters.scope, key, evidence])
+            json.dumps(
+                [
+                    info["snapshot"],
+                    filters.system,
+                    filters.scope,
+                    key,
+                    evidence,
+                    *([classification] if classification else []),
+                ]
+            )
         )
         offset = 0
         if filters.cursor is not None:
@@ -417,7 +464,7 @@ def query_graph(
             ORDER BY id LIMIT :size OFFSET :offset
             """,
             {
-                "system": filters.system,
+                "system": system,
                 "permit": text.strip(),
                 "key": key,
                 "scope": filters.scope,
@@ -440,6 +487,7 @@ def query_graph(
             "indexed_at": info["indexed_at"],
             "scope": filters.scope,
             **({"composition_evidence": evidence} if expected else {}),
+            **({"classification": classification} if classification else {}),
             "system": filters.system,
             "organizations": info.get("organizations"),
             "next_cursor": f"{token}.{offset + limit}" if len(rows) > limit else None,

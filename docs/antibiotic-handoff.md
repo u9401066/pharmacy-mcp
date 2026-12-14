@@ -1,5 +1,32 @@
 # 抗生素藥物識別交接
 
+## 由精確學名獨立核對分類
+
+使用本機 r11 和隨包對照。新增 34 個十碼成分碼，共 139 碼，逐碼核對 TFDA 43 完整原名。WHO 藥品統計方法合作中心的 [ATC/DDD Index](https://atcddd.fhi.no/atc_ddd_index/) 標示更新日為 2026-01-20。37 筆查詢使用 35 張分類頁，保留更新日、雜湊及取得時間。國際分類與台灣許可分列。下列查詢可直接用於 query_pharmacy。
+
+```jsonl
+{"query":"cefiderocol","sources":["tw-graph"],"context":{"system":"antibiotic","scope":"listed"}}
+{"query":"aztreonam","sources":["tw-graph"],"context":{"system":"antibiotic","scope":"listed"}}
+{"query":"aztreonam-avibactam","sources":["tw-graph"],"context":{"system":"antibiotic","scope":"listed"}}
+{"query":"tedizolid","sources":["tw-graph"],"context":{"system":"antibiotic","scope":"listed"}}
+```
+
+- 先讀 classification。name_screen 表示可用學名查核。class_screen 代表分類較寬，須逐證比對特定成分。related_only 只提供相近分類參考。stop 有值時沒有篩藥證，稽核表的 listed 為 null，不能解讀成台灣沒有產品。
+- cefiderocol 可追到衛部藥輸字第028637號。衛部藥輸字第029036號的主碼為 J01DF51，次碼 J01DF01。單方 aztreonam 查詢因次碼及組成不同停止，複方因 TFDA 43 的基準缺值仍停止。tedizolid 與 phosphate 前驅藥不相互代入。
+- 原交接預設仍要求完整 ATC。選用 `--national` 會在有獨立來源的學名上明列原始 catalog_atc 和 classification。原碼衝突或只具相關分類就停止。未收錄的新名稱仍須原交接條件。直接查學名不代表下游決策已就緒。
+
+[固定目錄結果](architecture/audits/tw-antibiotics-r11-v2.json)含 83 筆，啟用 82 筆。原候選 41 筆，擴充成分碼後只用原始 ATC 有 44 筆，另用獨立分類有 52 筆。按目錄列與藥證配對為 414 → 422 → 451，未遺失原候選。其餘 30 筆中，11 筆缺台灣成分對照、5 筆僅有相關分類、4 筆在指定清單未命中 ATC、10 筆所有藥證均停止。分別回查精確成分、前驅藥或特定劑型、主管機關版本、逐證重複及含量基準。原先 22 筆 ATC 欄位不完整仍保留，不回填下游。[9 筆規格](architecture/audits/tw-vials-r11.json)與 r10 一致。未以候選計入 1,402 張藥證成分映射或療效驗證。
+
+重播時使用同版目錄、TFDA 匯出及健保索引。從套件 antibiotic_atc.json 按 url 取得原頁，存為「分類碼.html」。目錄與稽核的 local_only 僅留本機。舊基線由提交 21b35bf 配合 r10 產生，三份報告須是不同檔案。
+
+```bash
+catalog=../mcp-medicine-recommendation/data/drugs/antibiotics
+uv run --locked --extra dev python scripts/tw_antibiotic_handoff.py "$catalog" .cache/strict.json audit .cache/tw/r11.db .cache/nhi/r2.db
+uv run --locked --extra dev python scripts/tw_antibiotic_handoff.py "$catalog" .cache/national.json --national audit .cache/tw/r11.db .cache/nhi/r2.db
+uv run --locked python scripts/tw_antibiotic_replay.py .cache/p10/atc .cache/p6/selected/tfda-43.csv .cache/tw/r11.db .cache/replay-abx.json --compare .cache/p9/abx10.json .cache/strict.json .cache/national.json
+```
+
+
 ## 責任與資料邊界
 
 下游知識庫維護臨床主張、文獻及發布狀態。搜尋排序只決定閱讀順序。Pharmacy 核對台灣的產品識別、成分及給付資料。院內採購、院內碼、歷史標註、病人處置及治療選擇都在本流程之外。院網資料只供發現公開來源。
