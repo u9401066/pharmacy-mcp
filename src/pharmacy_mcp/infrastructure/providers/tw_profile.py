@@ -15,6 +15,7 @@ from pharmacy_mcp.domain.models.response import (
     ResponseStatus,
     SourceReference,
 )
+from pharmacy_mcp.domain.models.tw_formulation import FormulationBatch
 from pharmacy_mcp.domain.models.tw_profile import (
     MechanismBatch,
     ProfileFilters,
@@ -51,6 +52,11 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
     else:
         if through is not None:
             raise ValueError("Unknown profile batch")
+        raw = data.joinpath("tw_profile_formulations_20261214.json").read_bytes()
+        book = book.with_formulas(
+            FormulationBatch.model_validate_json(raw), digest.hexdigest()
+        )
+        digest.update(raw)
     book.check_sources(load_graph().reports["labels"])
     return book, digest.hexdigest()
 
@@ -114,6 +120,15 @@ class TaiwanProfileProvider:
             if s["id"] in {34, 36, 37, 39, 43, 104, 105, 106}:
                 cite(f"TFDA export {s['id']}", s["url"], s["sha256"])
         for p in data["products"]:
+            if formula := p.get("formulation"):
+                cite(
+                    p["permit"] + " · " + formula["section"],
+                    formula["url"],
+                    formula["document_sha256"],
+                )
+                warnings.append(
+                    "仿單成分欄支持同一基準的成分組成。成分機制分列，不能據此推論複方療效、劑量或相互作用安全性。"
+                )
             for component in p["components"]:
                 if evidence := component.get("form_evidence"):
                     cite(evidence["title"], evidence["url"], evidence["version"])

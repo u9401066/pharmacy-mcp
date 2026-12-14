@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第十版](architecture/audits/tw-profile-gaps-r4-v10.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第十一版](architecture/audits/tw-profile-gaps-r4-v11.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,10 +56,10 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v10.json .cache/v10-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v9.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v11.json .cache/v11-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v10.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
-輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/10`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
+輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
 
 `bound_unreviewed` 只表示報告與載入版本及待辦一致。要查出原始列是否抄錯，仍需用相同來源重新建表。當來源內容變動、臨床意義不明或資料權利不清時，保留候選並停止升級。
 
@@ -99,6 +99,35 @@ uv run --locked pharmacy-query A000015421 --source tw-nhi --context-json '{"nhi_
 
 ## 完整度如何驗收
 
+### 第八期單一配方證據
+
+[第十一版](architecture/audits/tw-profile-gaps-r4-v11.json)從第十版唯一停止原因為超過四成分的 113 張逐張回查。[觀測清單](architecture/audits/tw-formulations-r9-v11.json)有 46 份 HTML 及 62 份 PDF，含 4 張多文件、9 張無連結。PDF 中 34 份有文字，28 份無可擷取文字。僅收單一文件、單一配方且來源一致的 28 張 HTML 和 10 張文字 PDF，合計 17 張膠囊、16 張內服液、3 張錠劑、1 張糖漿、1 張顆粒。核對 210 個成分列。固定 1,402 張由 944 增至 982，退步 0，312 張不完整及 108 張含混。683 張已映射藥證仍涉及多重或未知標的。這批增加的是產品組成證據，沒有新增臨床研究或獨立覆核。
+
+原四成分一般規則保留。另建逐證列明的證據，限本版所列五或六項不同成分。要求唯一藥證、TFDA 37 劑型、39 唯一連結、43 全部原始欄位指紋、各碼名及含量單位均相符。HTML 需完整 1.1 節及 1.2 節界線，PDF 需完整證號與第一頁連續成分段，僅讀文字層。含量逐項以十進位比對，不取近似值。r4 及 r9 的三檔版本分別綁定，新增匯出需另批取證。截斷、缺列、重複、已知仿單版本相衝或換版時停止。離線吻合不保證現行有效，也不能當作劑量、複方療效或安全結論。
+
+[99 例](architecture/audits/tw-profile-cases-r9-v11.json)含 38 張新配方、4 張反例及原 57 例。下例以不同劑型做成分層比較，逐成分查 warfarin。查無研究不得視為排除交互作用。
+
+```json
+{"query":"衛署藥製字第010588號","sources":["tw-profile"],"context":{"compare_permit":"衛署藥製字第005050號","interactor":"warfarin"}}
+```
+
+| 停止原因 | 下一步 |
+|---|---|
+| no_insert_link、multiple_documents | 找主管機關可核實的藥證連結，逐份確認日期與版次 |
+| pdf_permit、pdf_heading | 核對原件證號和完整成分段。掃描影像或多欄交錯暫停，不用推測補字 |
+| section_locator、unsupported_markup | 核對舊格式與表格邊界，補整段解析反例 |
+| no_explicit_basis、unparsed_component | 另取可確認的每單位基準與完整鹽型。049630 仿單每包，43 每克，不能等同 |
+| unit、split_number、amount | 029862 有單位缺值。032044 有多餘小數點。047481 的 0.2475 與 0.248 mg 須取原廠或主管機關確認 |
+| component_set | 033160 的咖啡因形態及含量精度均須回查，不能以相同母成分合併 |
+
+重建使用觀測清單列明的版本與原取得時間，單一文件以完整藥證號加 .html 或 .pdf 存在本機 verify。多份文件不擇一。安裝 Poppler 的 pdftotext，版本見觀測表。輸出至新目錄，核對 stops.json、隨包資料及固定群組差異。本機 hook 可設 PHARMACY_VERIFY_FORMULA_DIR 指向 verify 重驗原件。禁止提交全文和資料庫。
+
+```bash
+uv run --locked python scripts/tw_formulation_batch.py .cache/p8/verify --build docs/architecture/audits/tw-profile-gaps-r4-v10.json .cache/tw/r4.db .cache/tw/r9.db .cache/rebuilt11
+uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/gaps11.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v10.json --compact
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r9.db .cache/replay11.json
+```
+
 ### 第七期同鹽名稱與多規格
 
 [第十版](architecture/audits/tw-profile-gaps-r4-v10.json)以 PubChem CID 5281070 的同鹽兩個名稱核對 d 型，未納入消旋物。另採 openFDA 對 brompheniramine、meclizine、ascorbic acid 的標示。後兩項未指派確定標的。固定 1,402 張補 5 張至 944 張，另 4 張仍含混。剩 312 張不完整及 146 張含混。美國標示另支持 ceftriaxone、piperacillin 與 tazobactam 的成分機制。後兩項分別追到同一標示 12.4，不推定個別產品、菌種或病人適用。[57 例](architecture/audits/tw-profile-cases-r9-v10.json)含兩例重複規格停止。
@@ -134,12 +163,12 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r8.db .cache/cases
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第九版、第十版。第二步固定第十版，用新版原始 TFDA 43 逐列重播 r9。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r9-v10.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第十版、第十一版。第二步固定第十一版，用新版原始 TFDA 43 逐列重播 r9。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r9-v11.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r9.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v10.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v11.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

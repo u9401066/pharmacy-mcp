@@ -5,6 +5,7 @@ python_files=()
 tests=()
 verify_mechanisms=false
 verify_vials=false
+verify_formulas=false
 verify_tw_tasks=false
 while IFS= read -r -d '' path; do
     case "$path" in
@@ -21,6 +22,10 @@ while IFS= read -r -d '' path; do
             match="tests/test_${path##*/}"
             if [[ -f "$match" ]]; then tests+=("$match"); fi ;;
     esac
+    if [[ "$path" == */tw_formulation*.py || "$path" == */tw_profile_formulations_*.json ]]; then
+        verify_formulas=true
+        tests+=(tests/test_tw_formulation.py tests/test_tw_profile.py)
+    fi
     if [[ "$path" == */tw_vials.json || "$path" == */tw_vials.py || "$path" == scripts/tw_vial_replay.py ]]; then
         verify_vials=true
         tests+=(tests/test_tw_antibiotic.py tests/test_tw_graph.py)
@@ -67,6 +72,9 @@ if (( ${#tests[@]} )); then
     "${run[@]}" pytest -q --tb=short -o addopts= "${selected[@]}"
 fi
 
+if [[ "$verify_formulas" == true && -n "${PHARMACY_VERIFY_FORMULA_DIR:-}" ]]; then
+    "${run[@]}" python scripts/tw_formulation_batch.py "$PHARMACY_VERIFY_FORMULA_DIR"
+fi
 if [[ "$verify_vials" == true && -n "${PHARMACY_VERIFY_LABEL_DIR:-}" ]]; then
     "${run[@]}" python scripts/tw_vial_replay.py "$PHARMACY_VERIFY_LABEL_DIR"
 fi

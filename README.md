@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Profile v11](docs/curation.md) verifies 210 rows on 38 combination permits against Taiwan labels. Fixed mappings rise from 944 to 982 of 1,402. Conflicting units, amounts, forms or versions stop inference.
+
 [Antibiotic vial checks](docs/antibiotic-handoff.md) match 34 presentations on 12 permits against TFDA section 1.1. Permit-level stops remain in force.
 
 [Profile v10 and r9](docs/curation.md) verify a maleate synonym, add six ingredient mechanisms including three antibiotics and move fixed mappings from 939 to 944 of 1,402. Multiple strengths still stop.

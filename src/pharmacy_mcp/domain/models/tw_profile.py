@@ -8,6 +8,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
+from pharmacy_mcp.domain.models.tw_formulation import FormulationBatch
 from pharmacy_mcp.domain.models.tw_graph import normalize
 
 Record = dict[str, Any]
@@ -201,7 +202,9 @@ class Profiles(Strict):
         "tw-profile/8",
         "tw-profile/9",
         "tw-profile/10",
+        "tw-profile/11",
     ]
+    formulas: FormulationBatch | None = None
     observed: str
     mapping_source: Record
     ingredients: dict[str, Ingredient]
@@ -304,6 +307,24 @@ class Profiles(Strict):
         result.version = batch.version
         return result
 
+    def with_formulas(self, batch: FormulationBatch, base_sha256: str) -> Profiles:
+        if (
+            self.version != "tw-profile/10"
+            or self.formulas
+            or batch.base_sha256 != base_sha256
+        ):
+            raise ValueError("Mismatched formulation baseline")
+        code_index = {
+            code: name for name, item in self.ingredients.items() for code in item.names
+        }
+        for item in batch.permits.values():
+            names = {code_index.get(code) for code in item.mg_by_code}
+            if None in names or len(names) != len(item.mg_by_code):
+                raise ValueError("Unknown or duplicate formula ingredient")
+        return self.model_copy(
+            update={"formulas": batch, "version": batch.version}, deep=True
+        )
+
     def check_sources(self, labels: Record) -> None:
         seen: set[str] = set()
         for drug, item in self.ingredients.items():
@@ -361,13 +382,25 @@ class Profiles(Strict):
                 }
             )
         known = sorted({x["ingredient"] for x in components if x["ingredient"]})
+        formula = self.formulas.permits.get(record["permit"]) if self.formulas else None
+        conflict = None
+        if self.formulas and formula:
+            conflict = (
+                formula.conflict(record)
+                if record.get("formula_exports") in self.formulas.exports
+                else "source_version"
+            )
         if record["edges_truncated"]:
             reason = "truncated"
         elif not components or not known:
             reason = "unknown"
         elif any(not x["ingredient"] for x in components):
             reason = "incomplete"
-        elif len(components) != len(known) or len(known) > 4:
+        elif (
+            conflict
+            or len(components) != len(known)
+            or (len(known) > 4 and not formula)
+        ):
             reason = "ambiguous"
         else:
             reason = "mapped"
@@ -406,6 +439,11 @@ class Profiles(Strict):
             "us_references": {},
             "interaction_queries": [],
         }
+        if formula:
+            if reason == "mapped":
+                result["formulation"] = formula.model_dump(mode="json")
+            else:
+                result["formulation_stop"] = conflict or reason
         for component in components:
             evidence = self.alias_sources.get(component["raw"]["成分代碼"])
             if component["ingredient"] and evidence:

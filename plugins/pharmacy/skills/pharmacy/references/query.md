@@ -27,6 +27,8 @@ Taiwan candidate queries require a tw-graph/2 snapshot. Preserve partial status.
 
 ## Taiwan pharmacology
 
+For a five or six ingredient combination require mapped status and the explicit formulation document. Preserve its unit basis, form, component codes and document hash. Report formulation_stop when present. Keep per-ingredient mechanisms separate. A missing pair is an evidence gap. Never estimate a combination effect or convert per gram to per packet.
+
 For antibiotic handoff require a ready downstream decision, active ID and matching generic name. Pass only national identifiers. Never supply a hospital catalog, patient data or prescription text. Use query_pharmacy and inspect composition_check on every row. Stop on mismatches or uncertain amounts. An ingredient candidate still needs independent form, route, strength and reimbursement checks. Do not rank treatments.
 
 ```jsonl

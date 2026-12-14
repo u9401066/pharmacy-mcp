@@ -550,6 +550,14 @@ def diff_graph(before: Path, after: Path, out: TextIO) -> None:
             )
 
 
+def profile_exports(info: dict[str, Any]) -> dict[str, str]:
+    """Only fresh, uniquely identified source sets can support a formula."""
+    relevant = [s for s in info["sources"] if s["id"] in {37, 39, 43}]
+    if len(relevant) != 3 or any("retained_from" in s for s in relevant):
+        return {}
+    return {str(s["id"]): s["sha256"] for s in relevant}
+
+
 def profile_inputs(
     path: Path, permits: list[str]
 ) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -570,6 +578,7 @@ def profile_inputs(
             facts = db.execute(
                 "SELECT body FROM facts WHERE permit=? ORDER BY id LIMIT 51", (permit,)
             ).fetchall()
+            record["formula_exports"] = profile_exports(info)
             record["facts"] = [json.loads(row[0]) for row in facts[:50]]
             record["facts_truncated"] = len(facts) > 50
             records.append(record)

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
+from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
 CASES = [
     ("衛署藥輸字第023935號", "mapped", None, None),
@@ -72,7 +73,21 @@ CASES = [
 async def replay():
     harness = PharmacyHarness()
     summary = {}
-    for permit, expected, other, drug in CASES:
+    formulas = load_profiles()[0].formulas.permits
+    additional = [(p, "mapped", None, None) for p in formulas]
+    additional.extend(
+        (p, "ambiguous", None, None)
+        for p in [
+            "衛署藥製字第047481號",
+            "衛署藥製字第033160號",
+            "衛署藥製字第049630號",
+            "衛署藥製字第029862號",
+        ]
+    )
+    for permit, expected, other, drug in [*CASES, *additional]:
+        if permit == "衛署藥製字第010588號":
+            other = "衛署藥製字第005050號"
+            drug = "warfarin"
         context = {}
         if other:
             context["compare_permit"] = other
@@ -88,7 +103,22 @@ async def replay():
         product = data["products"][0]
         if product["mapping"] != expected:
             raise ValueError(f"Review mapping change for {permit}")
+        if permit in formulas:
+            doc = formulas[permit]
+            if (
+                product.get("formulation") != doc.model_dump(mode="json")
+                or len(product["mechanisms"]) != len(doc.mg_by_code)
+                or not any(
+                    source.version == doc.document_sha256 for source in response.sources
+                )
+            ):
+                raise ValueError(f"Missing formulation evidence for {permit}")
         summary[permit] = {
+            **(
+                {"formula_sha256": formulas[permit].document_sha256}
+                if permit in formulas
+                else {}
+            ),
             "request": query,
             "mapping": expected,
             "ingredients": sorted(product["mechanisms"]),

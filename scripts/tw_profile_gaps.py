@@ -16,6 +16,7 @@ from pharmacy_mcp.infrastructure.storage.tw_graph import (
     _edges,
     connect,
     metadata,
+    profile_exports,
 )
 
 
@@ -50,7 +51,23 @@ def reconcile(db, source_file, book, cohort_codes):
     component_counts = Counter()
     for permit in permits:
         raw = _edges(db, permit)
-        product = book.resolve({**raw, "facts": [], "facts_truncated": False})
+        facts = []
+        if book.formulas and permit in book.formulas.permits:
+            facts = [
+                json.loads(row[0])
+                for row in db.execute(
+                    "SELECT body FROM facts WHERE permit=? ORDER BY id LIMIT 51",
+                    (permit,),
+                )
+            ]
+        product = book.resolve(
+            {
+                **raw,
+                "formula_exports": profile_exports(info),
+                "facts": facts[:50],
+                "facts_truncated": len(facts) > 50,
+            }
+        )
         components = product["components"]
         if (
             raw["edges_truncated"]

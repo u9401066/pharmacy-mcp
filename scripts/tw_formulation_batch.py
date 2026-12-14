@@ -1,0 +1,158 @@
+"""Reconcile complete HTML and PDF formulas against pinned local TFDA exports."""
+
+import argparse
+import json
+import re
+from contextlib import ExitStack, closing
+from datetime import UTC, datetime
+from hashlib import sha256
+from importlib.resources import files
+from pathlib import Path
+
+from pharmacy_mcp.domain.models.tw_formulation import (
+    Formula,
+    FormulationBatch,
+    rows_digest,
+)
+from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+from pharmacy_mcp.infrastructure.storage.tw_formulation import (
+    extract_formula,
+    extract_pdf,
+)
+from pharmacy_mcp.infrastructure.storage.tw_graph import (
+    _edges,
+    connect,
+    metadata,
+    profile_exports,
+)
+
+
+def verify(folder, batch):
+    for permit, item in batch.permits.items():
+        pdf = item.section != "1.1"
+        payload = (folder / (permit + (".pdf" if pdf else ".html"))).read_bytes()
+        if sha256(payload).hexdigest() != item.document_sha256 or (
+            extract_pdf if pdf else extract_formula
+        )(permit, payload) != (item.basis, item.mg_by_code):
+            raise ValueError(f"Recheck formula for {permit}")
+    print(len(batch.permits), "complete TFDA formulas")
+
+
+def collect(folder, baseline, snapshots):
+    book, digest = load_profiles("20261214h")
+    prior = json.loads(baseline.read_bytes())
+    if prior["profile_sha256"] != digest:
+        raise ValueError("Expected v10 profile gaps")
+    outputs = {}
+    stops = {}
+    with ExitStack() as stack:
+        dbs = [stack.enter_context(closing(connect(p))) for p in snapshots]
+        if metadata(dbs[0])["snapshot"] != prior["snapshot"]:
+            raise ValueError("Expected original graph first")
+        exports = [profile_exports(metadata(db)) for db in dbs]
+        for gap in prior["gaps"]:
+            if gap["stop_reasons"] != ["over_component_limit"]:
+                continue
+            permit = gap["permit"]
+            records = [_edges(db, permit) for db in dbs]
+            links = [
+                u
+                for e in records[0]["edges"]
+                if e["source"] == 39
+                for u in e["attributes"]["insert_urls"]
+            ]
+            if len(links) != 1:
+                stops[permit] = "multiple_documents" if links else "no_insert_link"
+                continue
+            url = links[0]
+            pdf = bool(
+                re.fullmatch(
+                    r"https://mcp\.fda\.gov\.tw/insert/pdfcasefile/i_[a-f0-9-]{36}\?c=2",
+                    url,
+                )
+            )
+            path = folder / (permit + (".pdf" if pdf else ".html"))
+            if not path.exists():
+                stops[permit] = "no_local_document"
+                continue
+            payload = path.read_bytes()
+            rows = [e["attributes"] for e in records[0]["edges"] if e["source"] == 43]
+            try:
+                basis, amounts = (extract_pdf if pdf else extract_formula)(
+                    permit, payload
+                )
+            except ValueError as exc:
+                stops[permit] = str(exc)
+                continue
+            forms = [
+                e["attributes"]["劑型"]
+                for e in records[0]["edges"]
+                if e["source"] == 37
+            ]
+            if len(forms) != 1:
+                stops[permit] = "source_or_form"
+                continue
+            item = Formula(
+                form=forms[0],
+                url=url,
+                section="PDF p.1 成分" if pdf else "1.1",
+                jurisdiction="TW",
+                observed_at=datetime.fromtimestamp(path.stat().st_mtime, UTC),
+                effective_on=None,
+                document_sha256=sha256(payload).hexdigest(),
+                rows_sha256=rows_digest(rows),
+                basis=basis,
+                mg_by_code=amounts,
+            )
+            for record in records:
+                if reason := item.conflict(record):
+                    stops[permit] = reason
+                    break
+                product = book.resolve(
+                    {**record, "facts": [], "facts_truncated": False}
+                )
+                names = [c["ingredient"] for c in product["components"]]
+                if (
+                    product["mapping"] != "ambiguous"
+                    or not all(names)
+                    or len(set(names)) != len(rows)
+                ):
+                    raise ValueError(
+                        "Expected previously unresolved distinct ingredients"
+                    )
+            else:
+                outputs[permit] = item
+    return FormulationBatch(
+        version="tw-profile/11", base_sha256=digest, exports=exports, permits=outputs
+    ), stops
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("folder", type=Path)
+    ap.add_argument(
+        "--build", type=Path, nargs=4, metavar=("BASELINE", "R4", "R9", "OUT")
+    )
+    args = ap.parse_args()
+    if args.build:
+        baseline, old, new, out = args.build
+        batch, stops = collect(args.folder, baseline, [old, new])
+        verify(args.folder, batch)
+        out.mkdir()
+        (out / "tw_profile_formulations_20261214.json").write_text(
+            batch.model_dump_json(indent=2) + "\n"
+        )
+        (out / "stops.json").write_text(
+            json.dumps(stops, ensure_ascii=False, indent=2) + "\n"
+        )
+    else:
+        raw = (
+            files("pharmacy_mcp")
+            .joinpath("data/tw_profile_formulations_20261214.json")
+            .read_bytes()
+        )
+        verify(args.folder, FormulationBatch.model_validate_json(raw))
+
+
+if __name__ == "__main__":
+    main()
