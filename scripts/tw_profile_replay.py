@@ -10,6 +10,11 @@ from pharmacy_mcp.config import settings
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
 CASES = [
+    ("內衛藥製字第005246號", "mapped", None, None),
+    ("衛署藥製字第037317號", "mapped", None, None),
+    ("衛部藥製字第058355號", "mapped", None, None),
+    ("衛部藥製字第060162號", "mapped", None, None),
+    ("內衛藥製字第001450號", "ambiguous", None, None),
     ("衛署藥製字第014774號", "mapped", None, None),
     ("衛署藥製字第015740號", "mapped", None, None),
     ("衛署藥製字第016432號", "mapped", None, None),

@@ -170,9 +170,41 @@ class ComponentRoleSource(Strict):
         )
 
 
+class BiochemicalRoleSource(MechanismSource):
+    """Biochemical context only, potentially described on another product."""
+
+    source_type: Literal["biochemical_role"]
+
+
+class PubChemObservation(Strict):
+    url: str
+    version: str = Field(pattern=r"^sha256:[a-f0-9]{64}$")
+    observed_at: AwareDatetime
+
+
+class ThiamineNitrateIdentity(PubChemObservation):
+    id: Literal["10762"]
+    title: Literal["PubChem · thiamine nitrate"]
+    limitation: str = Field(min_length=1)
+    components: PubChemObservation
+    moiety: PubChemObservation
+
+    @model_validator(mode="after")
+    def check_locators(self) -> ThiamineNitrateIdentity:
+        base = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/"
+        if (
+            self.url != base + "name/thiamine%20mononitrate/synonyms/JSON"
+            or self.components.url != base + "cid/10762/cids/JSON?cids_type=component"
+            or self.moiety.url != base + "name/thiamine/cids/JSON"
+        ):
+            raise ValueError("Invalid salt identity locator")
+        return self
+
+
 class MechanismEntry(Strict):
+    salt_identity: ThiamineNitrateIdentity | None = None
     ingredient: Ingredient
-    source: MechanismSource | ComponentRoleSource
+    source: BiochemicalRoleSource | MechanismSource | ComponentRoleSource
     additional_source: MechanismSource | None = None
     contrast: MechanismContrast | None = None
 
@@ -227,6 +259,7 @@ class MechanismBatch(Strict):
         "tw-profile/9",
         "tw-profile/10",
         "tw-profile/12",
+        "tw-profile/15",
     ]
     base_sha256: Digest
     tfda43_sha256: Digest
@@ -253,6 +286,7 @@ class Profiles(Strict):
         "tw-profile/12",
         "tw-profile/13",
         "tw-profile/14",
+        "tw-profile/15",
     ]
     formulas: FormulationBatch | None = None
     variants: FormulationBatch | None = None
@@ -260,13 +294,13 @@ class Profiles(Strict):
     mapping_source: Record
     ingredients: dict[str, Ingredient]
     references: dict[str, Reference]
-    alias_sources: dict[str, MechanismSource | SynonymSource] = Field(
-        default_factory=dict
-    )
+    alias_sources: dict[
+        str, MechanismSource | SynonymSource | ThiamineNitrateIdentity
+    ] = Field(default_factory=dict)
     contrasts: dict[str, MechanismContrast] = Field(default_factory=dict)
-    mechanism_sources: dict[str, MechanismSource | ComponentRoleSource] = Field(
-        default_factory=dict
-    )
+    mechanism_sources: dict[
+        str, BiochemicalRoleSource | MechanismSource | ComponentRoleSource
+    ] = Field(default_factory=dict)
     additional_sources: dict[str, MechanismSource] = Field(default_factory=dict)
 
     def extend(self, batch: MechanismBatch, base_sha256: str) -> Profiles:
@@ -283,6 +317,7 @@ class Profiles(Strict):
                 ("tw-profile/8", "tw-profile/9"),
                 ("tw-profile/9", "tw-profile/10"),
                 ("tw-profile/11", "tw-profile/12"),
+                ("tw-profile/14", "tw-profile/15"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -333,6 +368,36 @@ class Profiles(Strict):
             codes.update(names)
         for name, entry in batch.entries.items():
             item = entry.ingredient
+            if isinstance(entry.source, BiochemicalRoleSource):
+                if (
+                    item.target is not None
+                    or entry.source.jurisdiction != "US"
+                    or entry.contrast
+                    or entry.additional_source
+                ):
+                    raise ValueError("Unsupported biochemical inference")
+            elif batch.version == "tw-profile/15" and name in {
+                "thiamine",
+                "riboflavin",
+                "niacinamide",
+            }:
+                raise ValueError("Missing biochemical scope")
+            if entry.salt_identity or name == "thiamine":
+                if (
+                    not entry.salt_identity
+                    or name != "thiamine"
+                    or item.names
+                    != {
+                        "8810100900": "THIAMINE HYDROCHLORIDE",
+                        "8810101001": "THIAMINE MONONITRATE",
+                        "8810101000": "THIAMINE NITRATE",
+                        "8810100500": "THIAMINE (VITAMIN B1)",
+                        "8810191010": "VITAMIN B1 (THIAMINE HCL)",
+                    }
+                ):
+                    raise ValueError("Unverified thiamine identity")
+                for code in ("8810101001", "8810101000"):
+                    result.alias_sources[code] = entry.salt_identity
             if isinstance(entry.source, ComponentRoleSource) and (
                 not entry.source.supports(item)
                 or entry.additional_source
@@ -546,7 +611,7 @@ class Profiles(Strict):
                 **item.model_dump(exclude={"names"}),
                 "section": source.section if source else "12.1",
             }
-            if isinstance(source, ComponentRoleSource):
+            if isinstance(source, ComponentRoleSource | BiochemicalRoleSource):
                 result["mechanisms"][name]["evidence_scope"] = source.source_type
             if other := self.additional_sources.get(name):
                 result["mechanisms"][name]["additional_source"] = other.model_dump(

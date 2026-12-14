@@ -1,0 +1,175 @@
+{
+  "version": "tw-profile/15",
+  "base_sha256": "cd32b1f0f2403d0c434eae065f16c676f9cd933a18562ddfffa03fbae033f99a",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {
+    "thiamine": {
+      "ingredient": {
+        "names": {
+          "8810100900": "THIAMINE HYDROCHLORIDE",
+          "8810101001": "THIAMINE MONONITRATE",
+          "8810101000": "THIAMINE NITRATE",
+          "8810100500": "THIAMINE (VITAMIN B1)",
+          "8810191010": "VITAMIN B1 (THIAMINE HCL)"
+        },
+        "target": null,
+        "action": "Thiamine 可轉為輔酶 thiamine pyrophosphate，參與醣類代謝。",
+        "active_entity": "thiamine pyrophosphate",
+        "label": "thiamine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "5140c112-45d0-6503-e063-6394a90af692",
+        "title": "THIAMINE HYDROCHLORIDE injection, solution",
+        "version": "4",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:5140c112-45d0-6503-e063-6394a90af692",
+        "effective_on": "2026-05-07",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "35df1618095fb1cd68c3631e7e384b42ad8f6d53b021685c8e3727e494d0611c",
+        "fields_sha256": {
+          "description": "789489461ec1dae07e55e7a6feb99c42ae1a8623c5fe0d84a0474b25e9725022",
+          "clinical_pharmacology": "13de900d9c0212f3ef81b051f5e3fde43dadc162279d2cc50b72f207d64c73b6"
+        },
+        "observed_at": "2026-12-14T03:45:25.992751+00:00",
+        "limitation": "美國鹽酸鹽注射劑只支持 thiamine 的生化角色。硝酸鹽另核實成分身分，不推定等重、吸收、途徑或療效。",
+        "source_type": "biochemical_role"
+      },
+      "salt_identity": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/thiamine%20mononitrate/synonyms/JSON",
+        "version": "sha256:7ef1479d8faa5268609b3296199d00a342582f896e693cb4f5fe018f8d3eb4c7",
+        "observed_at": "2026-12-14T03:53:09.562575+00:00",
+        "title": "PubChem · thiamine nitrate",
+        "id": "10762",
+        "limitation": "僅確認硝酸鹽別名及其含 thiamine 離子。不可換算鹽重或推定臨床等效。",
+        "moiety": {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/thiamine/cids/JSON",
+          "version": "sha256:6c1c8fc24029f14a4796d7e5334ab4f2434c9573554b4d567514190a79ffa36f",
+          "observed_at": "2026-12-14T03:52:29.553574+00:00"
+        },
+        "components": {
+          "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/10762/cids/JSON?cids_type=component",
+          "version": "sha256:dbd9b392f461110935b320201829d8e22596593353b62ea583cab6c0c29550d9",
+          "observed_at": "2026-12-14T03:53:37.963265+00:00"
+        }
+      }
+    },
+    "riboflavin": {
+      "ingredient": {
+        "names": {
+          "8810200400": "RIBOFLAVIN (VIT B2)"
+        },
+        "target": null,
+        "action": "由 pyridoxine phosphate 轉為 pyridoxal phosphate 的反應需要 riboflavin。",
+        "active_entity": "riboflavin",
+        "label": "riboflavin",
+        "prodrug": null
+      },
+      "source": {
+        "id": "621c0b5c-be50-4bb5-9475-6acba6114cbe",
+        "title": "Pyridoxine Hydrochloride",
+        "version": "5",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:621c0b5c-be50-4bb5-9475-6acba6114cbe",
+        "effective_on": "2024-10-15",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "8451bd0c20c4cb36bff9c20cba2ceacb3363057e781708e56ef8d6332e8d781b",
+        "fields_sha256": {
+          "description": "5bb7d1da6decc091a42eb17555ca393319ea2b152861c02bbef3051ef9490481",
+          "clinical_pharmacology": "28865295bf1704149d0210f381c33423819408fce234cf9acd007807bdedc285"
+        },
+        "observed_at": "2026-12-14T03:53:06.739518+00:00",
+        "limitation": "來源為美國 pyridoxine hydrochloride 注射劑的生化說明。B2 在該段為反應所需因子，不是該注射劑的有效成分。未主張 B2 製劑有 B6 的作用。",
+        "source_type": "biochemical_role"
+      }
+    },
+    "niacinamide": {
+      "ingredient": {
+        "names": {
+          "8810000300": "NIACINAMIDE (NICOTINAMIDE)"
+        },
+        "target": null,
+        "action": "Niacinamide 是維生素 B3 的一種形式。B3 參與 NAD、NADP 輔酶代謝。",
+        "active_entity": "niacinamide",
+        "label": "niacinamide",
+        "prodrug": null
+      },
+      "source": {
+        "id": "ad7f541a-77bf-4739-aa19-d592c0e4b241",
+        "title": "DermaNIC",
+        "version": "2",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:ad7f541a-77bf-4739-aa19-d592c0e4b241",
+        "effective_on": "2017-07-28",
+        "section": "Description, Pharmacology · Niacin",
+        "sha256": "3a18497f896bb0df08073881baeb4b534793c8c7fdfb2d1fb70ac03c566879c3",
+        "fields_sha256": {
+          "description": "79120db213258dbd35b14bb518af18886f46940213d354b830cd637e0771bce0",
+          "clinical_pharmacology": "e2f1ad1708c1bf7b89fc59809a8592e23c18a82414adb701cca931b3d04bb937",
+          "spl_product_data_elements": "d15d0b6014dcf68dd9b1b04265e787d829f0943f4d2a99ec349c5a3e6e6f65d7"
+        },
+        "observed_at": "2026-12-14T03:53:06.957460+00:00",
+        "limitation": "美國膳食補充品標示的 B3 段落。僅限共同生化角色，不推定菸鹼酸的降脂效果或台灣產品核准用途。",
+        "source_type": "biochemical_role"
+      }
+    },
+    "triprolidine": {
+      "ingredient": {
+        "names": {
+          "0400004110": "TRIPROLIDINE HCL"
+        },
+        "target": "histamine H1 receptor",
+        "action": "antagonism",
+        "active_entity": "triprolidine",
+        "label": "triprolidine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "71f3d0dd-fdc0-4aed-9026-00ef91276ce0",
+        "title": "Triacin-C",
+        "version": "4",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:71f3d0dd-fdc0-4aed-9026-00ef91276ce0",
+        "effective_on": "2015-07-28",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "bfeb3361aac670f0333e714358fa62707a8f63c123e0b7b0265d6ae82ee3516a",
+        "fields_sha256": {
+          "description": "598b100b807ffbfcce95887c72488b646278423b267eefd2afbfa9342c96262f",
+          "clinical_pharmacology": "7b43d5206115ddc7a7236c524a06f9a3700d3050e25f79245c4e310ad9e62f37",
+          "spl_product_data_elements": "26dbb291cb8eec640fc1bf5183d130a269b784113a4072ea9187c21abdba7f17"
+        },
+        "observed_at": "2026-12-14T03:53:06.859349+00:00",
+        "limitation": "僅採美國 2015 年複方標示中的 triprolidine hydrochloride 段落。未確認現行供應，不移植其他成分的作用。"
+      }
+    },
+    "dimenhydrinate": {
+      "ingredient": {
+        "names": {
+          "5622000400": "DIMENHYDRINATE"
+        },
+        "target": null,
+        "action": "具有抑制過度刺激之迷路功能的作用，確切作用機轉未明。",
+        "active_entity": "dimenhydrinate",
+        "label": "dimenhydrinate",
+        "prodrug": null
+      },
+      "source": {
+        "id": "b3e3433d-c18b-4ed3-b2ba-1e550474ca33",
+        "title": "Dimenhydrinate",
+        "version": "5",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:b3e3433d-c18b-4ed3-b2ba-1e550474ca33",
+        "effective_on": "2025-01-15",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "f3c66a04e1fc8252189b7ac7c57400f91d33a30dcff66c6d9a1f9a843105e12e",
+        "fields_sha256": {
+          "description": "ceee0d810873595c89642b3d30dbd2f72be0194c1c4e9a8a40ec6a1eca3d82b1",
+          "clinical_pharmacology": "ee70084b744bbccd56ce8ac31ced30fe9130b503e55f43b1e033edf610b55fa0"
+        },
+        "observed_at": "2026-12-14T03:45:25.834179+00:00",
+        "limitation": "美國注射劑標示未確立精確作用機轉。不推定單一受體或台灣產品途徑。"
+      }
+    }
+  },
+  "additional_names": {}
+}

@@ -6,7 +6,11 @@ import re
 from hashlib import sha256
 from pathlib import Path
 
-from pharmacy_mcp.domain.models.tw_profile import ComponentRoleSource, SynonymSource
+from pharmacy_mcp.domain.models.tw_profile import (
+    ComponentRoleSource,
+    SynonymSource,
+    ThiamineNitrateIdentity,
+)
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
 
@@ -87,12 +91,40 @@ def verify(source, payload):
     return "fields"
 
 
+def verify_nitrate(source, synonyms, components, moiety):
+    for doc, raw in [
+        (source, synonyms),
+        (source.components, components),
+        (source.moiety, moiety),
+    ]:
+        if doc.version != "sha256:" + sha256(raw).hexdigest():
+            raise ValueError("Changed PubChem identity observation")
+    (entry,) = json.loads(synonyms)["InformationList"]["Information"]
+    if (
+        str(entry["CID"]) != source.id
+        or not {"THIAMINE MONONITRATE", "thiamine nitrate"} <= set(entry["Synonym"])
+        or sorted(json.loads(components)["IdentifierList"]["CID"]) != [944, 1130]
+        or json.loads(moiety)["IdentifierList"]["CID"] != [1130]
+    ):
+        raise ValueError("Unverified thiamine component")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
     book, _ = load_profiles()
     for name, source in {**book.mechanism_sources, **book.alias_sources}.items():
+        if isinstance(source, ThiamineNitrateIdentity):
+            verify_nitrate(
+                source,
+                *[
+                    (args.folder / (stem + ".json")).read_bytes()
+                    for stem in ["thiamine%20mononitrate", "parts", "thiamine-cid"]
+                ],
+            )
+            print(name, "salt components")
+            continue
         if isinstance(source, ComponentRoleSource):
             print(
                 name, verify(source, (args.folder / f"{source.id}.html").read_bytes())

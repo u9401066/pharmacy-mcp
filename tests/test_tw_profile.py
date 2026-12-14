@@ -344,7 +344,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/14"
+    assert data["schema"] == "tw-profile/15"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -718,3 +718,73 @@ async def test_manufacturer_role_cannot_imply_target_or_other_salt(
     assert data["comparison"]["components"][0]["target"] == "unknown"
     assert any("原廠" in w for w in out.warnings)
     assert not (await read(h, "L", interactor="digoxin"))["ddi"]
+
+
+@pytest.mark.asyncio
+async def test_biochemical_role_is_not_product_identity_or_target(
+    tmp_path, monkeypatch
+):
+    h = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {
+            "K": [
+                ("8810101001", "THIAMINE MONONITRATE"),
+                ("8810200400", "RIBOFLAVIN (VIT B2)"),
+            ],
+            "L": [("8810101001", "THIAMINE HYDROCHLORIDE")],
+            "M": [
+                ("8810100900", "THIAMINE HYDROCHLORIDE"),
+                ("8810101000", "THIAMINE NITRATE"),
+            ],
+            "N": [("0400004110", "TRIPROLIDINE HCL")],
+            "O": [("5622000400", "DIMENHYDRINATE")],
+        },
+    )
+    out = await h.query("K", sources=["tw-profile"], context={"compare_permit": "N"})
+    data = out.data["provider_results"]["tw-profile"]
+    product, other = data["products"]
+    assert not product["us_references"]
+    assert data["labels"]["riboflavin"]["title"] == "Pyridoxine Hydrochloride"
+    assert product["components"][0]["form_evidence"]["id"] == "10762"
+    assert any("生化角色" in w for w in out.warnings)
+    assert (
+        len([s for s in out.sources if "pubchem.ncbi.nlm.nih.gov" in str(s.uri)]) == 3
+    )
+    for m in product["mechanisms"].values():
+        assert m["evidence_scope"] == "biochemical_role" and m["target"] is None
+    assert other["mechanisms"]["triprolidine"]["target"] == "histamine H1 receptor"
+    assert all(c["target"] == "unknown" for c in data["comparison"]["components"])
+    for key in ["L", "M"]:
+        assert not (await read(h, key))["products"][0]["mechanisms"]
+    assert (await read(h, "O"))["products"][0]["mechanisms"]["dimenhydrinate"][
+        "target"
+    ] is None
+
+
+def test_nitrate_proof_and_biochemical_scope_are_mandatory():
+    import runpy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, digest = load_profiles("20261214c-formulas")
+    batch = MechanismBatch.model_validate_json(
+        Path("src/pharmacy_mcp/data/tw_profile_mechanisms_20261214j.json").read_bytes()
+    )
+    assert old.extend(batch, digest) == load_profiles()[0]
+    entry = batch.entries["thiamine"]
+    verify = runpy.run_path("scripts/tw_profile_verify.py")["verify_nitrate"]
+    with pytest.raises(ValueError, match="PubChem"):
+        verify(entry.salt_identity, b"wrong", b"wrong", b"wrong")
+    with pytest.raises(ValidationError):
+        MechanismBatch.model_validate_json(
+            batch.model_dump_json().replace("cid/10762/", "cid/1130/")
+        )
+    entry.ingredient.target = "unfounded"
+    with pytest.raises(ValueError, match="biochemical"):
+        old.extend(batch, digest)
+    entry.ingredient.target = None
+    entry.salt_identity = None
+    with pytest.raises(ValueError, match="thiamine"):
+        old.extend(batch, digest)

@@ -33,7 +33,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
     base = data.joinpath("tw_profiles.json").read_bytes()
     book = Profiles.model_validate_json(base)
     digest = hashlib.sha256(base)
-    for date in (
+    batches = (
         "20261213",
         "20261214",
         "20261214b",
@@ -43,47 +43,29 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214f",
         "20261214g",
         "20261214h",
-    ):
-        raw = data.joinpath(f"tw_profile_mechanisms_{date}.json").read_bytes()
-        book = book.extend(MechanismBatch.model_validate_json(raw), digest.hexdigest())
-        digest.update(raw)
-        if through == date:
-            break
-    else:
-        if through not in (
-            None,
-            "20261214-formulas",
-            "20261214i",
-            "20261214b-formulas",
-        ):
-            raise ValueError("Unknown profile batch")
-        raw = data.joinpath("tw_profile_formulations_20261214.json").read_bytes()
-        book = book.with_formulas(
-            FormulationBatch.model_validate_json(raw), digest.hexdigest()
-        )
-        digest.update(raw)
-        if through != "20261214-formulas":
-            raw = data.joinpath("tw_profile_mechanisms_20261214i.json").read_bytes()
+        "20261214-formulas",
+        "20261214i",
+        "20261214b-formulas",
+        "20261214c-formulas",
+        "20261214j",
+    )
+    if through is not None and through not in batches:
+        raise ValueError("Unknown profile batch")
+    for key in batches:
+        date = key.removesuffix("-formulas")
+        if date != key:
+            raw = data.joinpath(f"tw_profile_formulations_{date}.json").read_bytes()
+            book = book.with_formulas(
+                FormulationBatch.model_validate_json(raw), digest.hexdigest()
+            )
+        else:
+            raw = data.joinpath(f"tw_profile_mechanisms_{date}.json").read_bytes()
             book = book.extend(
                 MechanismBatch.model_validate_json(raw), digest.hexdigest()
             )
-            digest.update(raw)
-            if through != "20261214i":
-                raw = data.joinpath(
-                    "tw_profile_formulations_20261214b.json"
-                ).read_bytes()
-                book = book.with_formulas(
-                    FormulationBatch.model_validate_json(raw), digest.hexdigest()
-                )
-                digest.update(raw)
-                if through is None:
-                    raw = data.joinpath(
-                        "tw_profile_formulations_20261214c.json"
-                    ).read_bytes()
-                    book = book.with_formulas(
-                        FormulationBatch.model_validate_json(raw), digest.hexdigest()
-                    )
-                    digest.update(raw)
+        digest.update(raw)
+        if through == key:
+            break
     book.check_sources(load_graph().reports["labels"])
     return book, digest.hexdigest()
 
@@ -163,6 +145,10 @@ class TaiwanProfileProvider:
             for component in p["components"]:
                 if evidence := component.get("form_evidence"):
                     cite(evidence["title"], evidence["url"], evidence["version"])
+                    for key in ("components", "moiety"):
+                        if key in evidence:
+                            doc = evidence[key]
+                            cite("PubChem · " + key, doc["url"], doc["version"])
             for mechanism in p["mechanisms"].values():
                 if other := mechanism.get("additional_source"):
                     cite(other["title"], other["url"], other["version"])
@@ -188,6 +174,10 @@ class TaiwanProfileProvider:
 
         def labels(values: dict[str, Any]) -> None:
             for label in values.values():
+                if label.get("source_type") == "biochemical_role":
+                    warnings.append(
+                        "生化角色僅支持該成分參與的反應。來源產品不一定含該成分，不推定適應症或療效。"
+                    )
                 if label.get("source_type") == "manufacturer_component_role":
                     cite("JP · " + label["title"], label["url"], label["version"])
                     warnings.append(
