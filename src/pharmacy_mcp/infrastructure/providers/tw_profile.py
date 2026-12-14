@@ -4,7 +4,6 @@ import asyncio
 import hashlib
 import sqlite3
 from functools import lru_cache
-from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
@@ -55,8 +54,7 @@ from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 @lru_cache(maxsize=4)
 def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
     """Pin the immutable baseline and the separately versioned mechanism addendum."""
-    data = files("pharmacy_mcp").joinpath("data")
-    base = data.joinpath("tw_profiles.json").read_bytes()
+    base = read_batch("tw_profiles.json")
     book = Profiles.model_validate_json(base)
     digest = hashlib.sha256(base)
     batches = (

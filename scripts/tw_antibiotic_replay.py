@@ -11,12 +11,12 @@ from pathlib import Path
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
 from pharmacy_mcp.infrastructure.storage.tw_antibiotic import (
-    DATA,
     atc_digest,
     reference,
     vocabulary,
 )
 from pharmacy_mcp.infrastructure.storage.tw_graph import _csv_file
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
 
 def verify_sources(folder, source):
@@ -30,9 +30,7 @@ def verify_sources(folder, source):
     for code, (term, _) in names["terms"].items():
         if observed[code] != {term}:
             raise ValueError("Absent, conflicting or changed ingredient")
-    for name in json.loads(DATA.joinpath("antibiotic_atc.json").read_bytes())[
-        "entries"
-    ]:
+    for name in json.loads(read_batch("antibiotic_atc.json"))["entries"]:
         ref = reference(name)
         code = ref["code"]
         raw = (folder / f"{code}.html").read_bytes()
@@ -48,7 +46,7 @@ def verify_sources(folder, source):
         "verified",
         len(names["terms"]),
         "TFDA terms and",
-        len(json.loads(DATA.joinpath("antibiotic_atc.json").read_bytes())["entries"]),
+        len(json.loads(read_batch("antibiotic_atc.json"))["entries"]),
         "ATC references",
     )
 
@@ -106,9 +104,7 @@ async def replay(snapshot):
     harness = PharmacyHarness()
     result = {}
     snapshots = set()
-    for name in json.loads(DATA.joinpath("antibiotic_atc.json").read_bytes())[
-        "entries"
-    ]:
+    for name in json.loads(read_batch("antibiotic_atc.json"))["entries"]:
         ref = reference(name)
         context = {"system": "antibiotic", "scope": "listed"}
         matches = []

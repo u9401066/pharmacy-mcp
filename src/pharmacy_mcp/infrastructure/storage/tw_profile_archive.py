@@ -12,8 +12,18 @@ ARCHIVE = "pharmacy_evidence.v2.xz"
 MAX_BYTES = 8 * 1024 * 1024
 DDI_DIR = "ddi_batches"
 DDI_PATTERN = r"ddi_batches/[0-9]{8}-[a-z0-9]+(?:-[a-z0-9]+)*\.json"
+CATALOGS = (
+    "antibiotic_atc.json",
+    "tw_antibiotic_names.json",
+    "tw_antibiotic_names_20261214.json",
+    "tw_profiles.json",
+    "tw_vial_equivalents.json",
+    "tw_vials.json",
+)
 NAME = re.compile(
-    DDI_PATTERN
+    "|".join(map(re.escape, CATALOGS))
+    + "|"
+    + DDI_PATTERN
     + r"|ddi_(?:scope|case_reports|comparisons|evidence|pk_tables|regulatory(?:_[0-9]{8})?|roles)\.json|"
     + r"tw_profile_(?:formulations|mechanisms|repeats)_[0-9]{8}[a-z]{0,2}\.json"
 )
@@ -75,6 +85,7 @@ def pack(root: Path) -> bytes:
 
     paths = sorted(
         [
+            *(root / name for name in CATALOGS if (root / name).exists()),
             *root.glob("tw_profile_*.json"),
             *root.glob("ddi_*.json"),
             *(root / DDI_DIR).glob("*.json"),
@@ -138,7 +149,8 @@ def _archive() -> dict[str, bytes] | None:
     root = files("pharmacy_mcp").joinpath("data")
     batches = root.joinpath(DDI_DIR)
     if any(
-        p.name.startswith(("tw_profile_", "ddi_")) and p.name.endswith(".json")
+        p.name in CATALOGS
+        or (p.name.startswith(("tw_profile_", "ddi_")) and p.name.endswith(".json"))
         for p in root.iterdir()
     ) or (
         batches.is_dir() and any(p.name.endswith(".json") for p in batches.iterdir())

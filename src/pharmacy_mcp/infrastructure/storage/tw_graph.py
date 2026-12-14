@@ -14,7 +14,6 @@ import zipfile
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
 from datetime import UTC, datetime
-from importlib.resources import files
 from pathlib import Path
 from typing import Any, TextIO
 
@@ -36,6 +35,7 @@ from pharmacy_mcp.infrastructure.storage.tw_facts import (
     add_indication,
     index_candidates,
 )
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
 # Export ID, data.gov.tw ID, relation, fields retained verbatim per source row.
 NOTICE = "公告更新時間 中文品名 供應狀態"
@@ -73,9 +73,8 @@ MAX_BYTES = 256 * 1024 * 1024
 
 
 def load_vials() -> tuple[VialCatalog, str]:
-    root = files("pharmacy_mcp").joinpath("data")
-    base = root.joinpath("tw_vials.json").read_bytes()
-    raw = root.joinpath("tw_vial_equivalents.json").read_bytes()
+    base = read_batch("tw_vials.json")
+    raw = read_batch("tw_vial_equivalents.json")
     digest = hashlib.sha256(raw).hexdigest()
     catalog = VialCatalog.model_validate_json(base)
     supplement = VialSupplement.model_validate_json(raw)

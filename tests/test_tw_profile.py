@@ -168,11 +168,7 @@ async def test_profile_fail_closed(profiles):
 
 
 def test_profiles_reject_label_drift():
-    book = Profiles.model_validate_json(
-        (
-            Path(__file__).parents[1] / "src/pharmacy_mcp/data/tw_profiles.json"
-        ).read_bytes()
-    )
+    book = Profiles.model_validate_json(read_batch("tw_profiles.json"))
     book.references["metformin"].version = "bad"
     with pytest.raises(ValueError):
         book.check_sources(load_graph().reports["labels"])
@@ -191,11 +187,7 @@ def test_fixed_denominator_keeps_permit_changes_separate(profiles):
         assert report["before"] == report["after"]
         assert report["before"]["kinds"] == {"route": 1}
         assert report["fixed_listed"] == 10 and report["source_changes"] == []
-        book = Profiles.model_validate_json(
-            (
-                Path(__file__).parents[1] / "src/pharmacy_mcp/data/tw_profiles.json"
-            ).read_bytes()
-        )
+        book = Profiles.model_validate_json(read_batch("tw_profiles.json"))
         assert cli["mapping_summary"](db, book)["incomplete"] == 1
 
 
@@ -221,9 +213,7 @@ def test_reconcile_rejects_wrong_tfda_source_and_preserves_gaps(profiles):
     assert profiles
     root = Path(__file__).parents[1]
     reconcile = runpy.run_path(str(root / "scripts/tw_profile_gaps.py"))["reconcile"]
-    book = Profiles.model_validate_json(
-        (root / "src/pharmacy_mcp/data/tw_profiles.json").read_bytes()
-    )
+    book = Profiles.model_validate_json(read_batch("tw_profiles.json"))
     path = Path(settings.tw_graph_path)
     with closing(connect(path)) as db:
         report = reconcile(db, path.parent / "tfda-43.csv", book, {"2012600220"})
@@ -241,8 +231,7 @@ def test_mechanism_batch_preserves_baseline_and_rejects_drift():
 
     from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
 
-    root = Path(__file__).parents[1] / "src/pharmacy_mcp/data"
-    base = (root / "tw_profiles.json").read_bytes()
+    base = read_batch("tw_profiles.json")
     batch = MechanismBatch.model_validate_json(
         read_batch("tw_profile_mechanisms_20261213.json")
     )

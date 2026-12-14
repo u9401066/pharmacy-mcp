@@ -4,12 +4,11 @@ import json
 import re
 from datetime import date, datetime
 from hashlib import sha256
-from importlib.resources import files
 from typing import Any
 
 from pharmacy_mcp.domain.models.tw_graph import normalize
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
-DATA = files("pharmacy_mcp").joinpath("data")
 COMBINATIONS = {
     "aztreonam-avibactam": ["aztreonam", "avibactam"],
     "imipenem/cilastatin/relebactam": ["imipenem", "cilastatin", "relebactam"],
@@ -51,8 +50,8 @@ def merge_names(base: bytes, delta: bytes) -> dict[str, Any]:
 
 def vocabulary() -> dict[str, Any]:
     return merge_names(
-        DATA.joinpath("tw_antibiotic_names.json").read_bytes(),
-        DATA.joinpath("tw_antibiotic_names_20261214.json").read_bytes(),
+        read_batch("tw_antibiotic_names.json"),
+        read_batch("tw_antibiotic_names_20261214.json"),
     )
 
 
@@ -61,11 +60,11 @@ class UnknownAntibiotic(ValueError):
 
 
 def atc_digest() -> str:
-    return sha256(DATA.joinpath("antibiotic_atc.json").read_bytes()).hexdigest()
+    return sha256(read_batch("antibiotic_atc.json")).hexdigest()
 
 
 def reference(name: str) -> dict[str, Any]:
-    raw = DATA.joinpath("antibiotic_atc.json").read_bytes()
+    raw = read_batch("antibiotic_atc.json")
     doc = json.loads(raw)
     name = normalize(name)
     if name == "colistimethate sodium (cms)":

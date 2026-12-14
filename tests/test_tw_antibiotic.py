@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from pharmacy_mcp.domain.models.tw_graph import GraphFilters, check_composition
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
 OPS = runpy.run_path(
     str(Path(__file__).parents[1] / "scripts/tw_antibiotic_handoff.py")
@@ -274,14 +275,13 @@ def test_vocabulary_preserves_salts_prodrugs_and_existing_codes():
     import json
 
     from pharmacy_mcp.infrastructure.storage.tw_antibiotic import (
-        DATA,
         merge_names,
         reference,
         vocabulary,
     )
 
-    source = DATA.joinpath("tw_antibiotic_names.json").read_bytes()
-    ext = json.loads(DATA.joinpath("tw_antibiotic_names_20261214.json").read_bytes())
+    source = read_batch("tw_antibiotic_names.json")
+    ext = json.loads(read_batch("tw_antibiotic_names_20261214.json"))
     merged = vocabulary()
     assert len(merged["terms"]) == 139
     assert merged["terms"]["0812000320"][1] == "colistimethate sodium"

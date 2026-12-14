@@ -10,7 +10,6 @@ from pharmacy_mcp.infrastructure.storage.tw_profile_archive import (
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDITS = ROOT / "docs/architecture/audits"
-DATA = ROOT / "src/pharmacy_mcp/data"
 
 
 def load(path):
@@ -35,7 +34,7 @@ def test_calibration_references_resolve_in_the_baseline():
     tasks = load(ROOT / "evals/questions.json")
     keys = load(ROOT / "evals/review.json")["items"]
     research = json.loads(read_batch("ddi_evidence.json"))["research"]
-    labels = load(DATA / "tw_profiles.json")["references"]
+    labels = json.loads(read_batch("tw_profiles.json"))["references"]
     profiles = load(AUDITS / "tw-profile-cases-20261213.json")
     manifest = load(AUDITS / "tw-20261213-r4.json")["manifest"]
     assert manifest["snapshot"] == profiles["snapshot"]

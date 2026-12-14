@@ -696,3 +696,28 @@ def test_history_files_require_two_distinct_observations_and_preserve_multiplici
     assert inspect(1)["status"] == "changed_pdf"
     path.write_bytes(b"%PDF-truncated")
     assert inspect(1)["status"] == "invalid_pdf"
+
+
+def test_catalogs_are_exact_and_never_shadow_a_packaged_copy(tmp_path, monkeypatch):
+    from pharmacy_mcp.infrastructure.storage import tw_profile_archive as storage
+
+    root = tmp_path / "data"
+    root.mkdir()
+    originals = {
+        name: (f'{{"藥證":"{name}"}}\r\n').encode() for name in storage.CATALOGS
+    }
+    for name, body in originals.items():
+        (root / name).write_bytes(body)
+    payload = storage.pack(root)
+    assert storage.unpack(payload) == originals
+    (root / storage.ARCHIVE).write_bytes(payload)
+    monkeypatch.setattr(storage, "files", lambda _package: tmp_path)
+    with pytest.raises(ValueError, match="Ambiguous"):
+        storage._archive.__wrapped__()
+    for invalid in [
+        "tw_profilesXjson",
+        "tw_profiles.json/../tw_profiles.json",
+        "tw_antibiotic_names_20261215.json",
+    ]:
+        with pytest.raises(ValueError, match="Invalid"):
+            storage.read_batch(invalid)

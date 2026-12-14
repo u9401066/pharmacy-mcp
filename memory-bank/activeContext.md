@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+六份台灣對照檔與機制批次共用 read_batch，維持原始位元組及發行容量門檻。
+
 [歷史仿單清單](../docs/curation.md#history-inventory)完成。[力克感膠囊](../docs/curation.md#capsule-variants)有 12 列登記，每粒含六種有效成分。查詢時保留兩組原始列，每個成分只送出一次交互作用查詢。
 
 [跨版核對成分拼字](../docs/curation.md#printed-spelling)。七張藥證中，龍杏有同證紙本仿單、外盒及歷史版本支持鹽型。其餘六張保留差異。
