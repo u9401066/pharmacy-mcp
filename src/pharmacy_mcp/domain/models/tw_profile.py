@@ -72,6 +72,7 @@ from pharmacy_mcp.domain.models.tw_mixture import (
     CAPSULE_NAMES,
     CHINTENG,
     CHISO,
+    DECLARATION_PINS,
     EDITION_SCOPE,
     ETHYLCARBONATE,
     FONANLIN,
@@ -89,6 +90,7 @@ from pharmacy_mcp.domain.models.tw_mixture import (
     YULUAN,
     BorneolCheck,
     CapsulePanel,
+    DeclarationPanel,
     EditionCheck,
     Mixture,
     NestedExtract,
@@ -599,7 +601,8 @@ class MechanismBatch(Strict):
         | EditionCheck
         | PrintingSet
         | SharedPanels
-        | TannatePanels,
+        | TannatePanels
+        | DeclarationPanel,
     ] = Field(default_factory=dict)
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
@@ -640,6 +643,7 @@ class MechanismBatch(Strict):
         "tw-profile/59",
         "tw-profile/60",
         "tw-profile/61",
+        "tw-profile/62",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -716,6 +720,7 @@ class Profiles(Strict):
         "tw-profile/59",
         "tw-profile/60",
         "tw-profile/61",
+        "tw-profile/62",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -734,7 +739,8 @@ class Profiles(Strict):
         | EditionCheck
         | PrintingSet
         | SharedPanels
-        | TannatePanels,
+        | TannatePanels
+        | DeclarationPanel,
     ] = Field(default_factory=dict)
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
@@ -858,6 +864,7 @@ class Profiles(Strict):
                 ("tw-profile/58", "tw-profile/59"),
                 ("tw-profile/59", "tw-profile/60"),
                 ("tw-profile/60", "tw-profile/61"),
+                ("tw-profile/61", "tw-profile/62"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -929,6 +936,7 @@ class Profiles(Strict):
             "tw-profile/59": {TSZ_TUNG, FONANLIN},
             "tw-profile/60": {WUNZUCUN, SUTUNANHOW},
             "tw-profile/61": set(TANNATE_PRODUCTS),
+            "tw-profile/62": set(DECLARATION_PINS),
         }
         if batch.version == "tw-profile/54":
             if (
@@ -1010,6 +1018,10 @@ class Profiles(Strict):
                     or (
                         isinstance(mixture, TannatePanels)
                         != (batch.version == "tw-profile/61")
+                    )
+                    or (
+                        isinstance(mixture, DeclarationPanel)
+                        != (batch.version == "tw-profile/62")
                     )
                     or not mixture.bound(p)
                     or self.formula_batch(p)

@@ -1,5 +1,7 @@
 # Minimal requests
 
+For permit 衛署藥製字第041470號, read printed_mg_per_ml separately from interaction_queries. Keep each registered extract code and salt form. A foreign_permit stop means the linked document identifies another permit. Request the matching insert before proceeding.
+
 Keep the tannate mass separate from the free base. A GSRS active moiety link does not establish a dose or interaction. The hesperidin beverage trial is context only. An excipient_letter stop requires the approved active ingredient panel.
 
 A single_flavor_only stop means evidence covers one flavor. Repeated rows alone cannot establish how many flavors exist or whether they share a composition.

@@ -370,6 +370,33 @@ async def replay():
                     "ethenzamide",
                 }
             )
+            if "printed_mg_per_ml" in expected_check:
+                if mixture.stop:
+                    if product.get("materials") or product["interaction_queries"]:
+                        raise ValueError("Unverified declaration escaped stop")
+                else:
+                    terms = {
+                        "niacinamide",
+                        "caffeine",
+                        "taurine",
+                        "thiamine",
+                        "riboflavin",
+                        "pyridoxine",
+                        "pantothenic acid",
+                    }
+                    if (
+                        len(product["components"]) != 11
+                        or len(product["materials"]) != 4
+                        or any(
+                            m["target"]
+                            or m["pure_ingredient_mg"]
+                            or m["ddi_status"] != "not_assessed"
+                            for m in product["materials"].values()
+                        )
+                    ):
+                        raise ValueError("Unexpected extract or salt inference")
+                if not any(mixture.next_step in w for w in response.warnings):
+                    raise ValueError("Missing declaration follow-up")
             if "gsrs" in expected_check:
                 if product["prior_product_check"]["stop"] != prior[permit]["stop"]:
                     raise ValueError("Lost earlier salt or letter stop")

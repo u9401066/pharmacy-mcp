@@ -1018,9 +1018,61 @@ def verify_tannate(folder, permit, check):
     print(permit, "GSRS and PMID", study.pmid)
 
 
+def verify_declaration(folder, permit, check):
+    import csv
+
+    from pharmacy_mcp.infrastructure.storage.tw_graph import _csv_file
+
+    for digest, expected in check.rhizome_name_rows.items():
+        path = folder / f"panel62-{digest}.csv"
+        if sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError("Changed rhizome name export")
+        with _csv_file(path) as source:
+            rows = [
+                i
+                for i, r in enumerate(csv.DictReader(source), 1)
+                if r["成分代碼"] == "9200024910"
+                and r["成分名稱"] == "CNIDIUM RHIZOMA(CNIDII RHIZOMA)"
+            ]
+        if rows != expected:
+            raise ValueError("Changed registered material name")
+    for i, doc in enumerate(check.documents):
+        suffix = f"-{permit[-7:-1]}-{i}.pdf"
+        body = (folder / ("panel62-first" + suffix)).read_bytes()
+        if (
+            not body.startswith(b"%PDF-")
+            or sha256(body).hexdigest() != doc.document_sha256
+            or body != (folder / ("panel62-again" + suffix)).read_bytes()
+        ):
+            raise ValueError("Changed permit document " + permit)
+        # Only the two text inserts can be independently checked here. Scans
+        # require visual review whenever the pinned document changes.
+        if i or check.stop not in (None, "foreign_permit"):
+            continue
+        text = run(
+            ["pdftotext", "-layout", "-", "-"],
+            input=body,
+            capture_output=True,
+            check=True,
+        ).stdout.decode()
+        text = re.sub(r"[\s…]", "", text).lower()
+        if check.stop:
+            if "衛署成製字第014756號" not in text or permit in text:
+                raise ValueError("Recheck foreign permit")
+        else:
+            panel = text.partition("eachmlcontains:")[2].partition("【賦形劑】")[0]
+            if permit not in text or panel != "".join(
+                line.printed.lower().replace(" ", "") + line.mg + "mg"
+                for line in check.printed_mg_per_ml.values()
+            ):
+                raise ValueError("Recheck per-mL declaration")
+    print(permit, check.stop or "declared per mL")
+
+
 def verify_mixtures(folder, book):
     from pharmacy_mcp.domain.models.tw_mixture import (
         BorneolCheck,
+        DeclarationPanel,
         EditionCheck,
         NestedExtract,
         PanelReview,
@@ -1030,6 +1082,9 @@ def verify_mixtures(folder, book):
     )
 
     for permit, mixture in book.mixtures.items():
+        if isinstance(mixture, DeclarationPanel):
+            verify_declaration(folder, permit, mixture)
+            continue
         if isinstance(mixture, TannatePanels):
             verify_tannate(folder, permit, mixture)
             continue

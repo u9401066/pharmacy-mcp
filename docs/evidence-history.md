@@ -2,6 +2,8 @@
 
 下列各項為當批結論，依新到舊排列，保留當時的分母與待辦。最新查詢與驗收方式見[資料維運](curation.md)。
 
+[咳熱愛兒康與頓風寧](curation.md#tannate)可核對四項成分，並查 GSRS 的單寧酸鹽關係與 Hesperidin 人體研究。鹽重不換算游離鹼，成人研究不外推兒童療效。固定群組由 1,214 增至 1,216/1,402，186 張待釐清。
+
 [穩治感與賜痛安好液](curation.md#flavor-coverage)示範重複列的證據門檻。穩治感兩種口味可查三項共通成分。賜痛安好液只見一種口味，仍停查。固定群組由 1,213 增至 1,214/1,402，188 張待釐清。
 
 [賜通感冒液](curation.md#shared-panels)十列登記只查五項共通成分，保留口味歸屬未知。風安寧有一份仿單的咖啡因讀值不清，仍停查。固定群組由 1,212 增至 1,213/1,402，189 張待釐清。
@@ -170,6 +172,8 @@
 ## English
 
 Each entry records the evidence and limits at the time of that update, newest first. See [curation](curation.md) for the current baseline and replay instructions.
+
+[Two granule products](curation.md#tannate) link to GSRS salt records and a hesperidin trial. The salt mass does not establish a free base dose. The adult beverage trial cannot establish pediatric efficacy. Coverage rose from 1,214 to 1,216 of 1,402 permits, leaving 186 unresolved.
 
 [Flavor coverage](curation.md#flavor-coverage) supports three shared actives for Wunzucun. Sutunanhow remains unresolved because only one flavor is documented across six repetitions of each ingredient. Coverage rose from 1,213 to 1,214 of 1,402 permits, leaving 188 unresolved.
 

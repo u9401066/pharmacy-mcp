@@ -23,11 +23,11 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
-[咳熱愛兒康與頓風寧](docs/curation.md#tannate)可核對四項成分，並查 GSRS 的單寧酸鹽關係與 Hesperidin 人體研究。鹽重不換算游離鹼，成人研究不外推兒童療效。固定群組由 1,214 增至 1,216/1,402，186 張待釐清。
+[補給液的 11 項成分](docs/curation.md#declarations)中，7 項可送交互作用查詢，另 4 項僅能確認標示材料。六張藥證保留停止原因，包括官方連結指向別張藥證。固定群組由 1,216 增至 1,217/1,402，185 張待釐清。
 
 **如何交給下游 Agent？** [抗生素辨識](docs/antibiotic-handoff.md)保留成分、劑型、單位與未解欄位。[原始研究](docs/architecture/ddi-evidence.md)目前連結 110/117 組，仍有 8 個研究終點缺證和 6 組未解差異。配對、終點與差異分開計數。
 
-[版本紀錄](docs/evidence-history.md) · [固定群組未解清單](docs/architecture/audits/tw-profile-gaps-r4-v61.json) · [重建與來源核對](docs/curation.md#固定分母驗收) · [組織異動](docs/organization-history.md) · [公開線索](docs/source-discovery.md)
+[版本紀錄](docs/evidence-history.md) · [固定群組未解清單](docs/architecture/audits/tw-profile-gaps-r4-v62.json) · [重建與來源核對](docs/curation.md#固定分母驗收) · [組織異動](docs/organization-history.md) · [公開線索](docs/source-discovery.md)
 
 [建置流程](docs/curation.md#release-compression)逐檔核對 wheel，並比對整份原始碼 tar。安裝端沿用標準 ZIP 與 gzip。
 

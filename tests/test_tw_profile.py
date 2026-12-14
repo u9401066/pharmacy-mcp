@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/61"
+    assert data["schema"] == "tw-profile/62"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -4133,5 +4133,251 @@ def test_tannate_registry_link_does_not_transfer_dose_or_interactions():
         old.extend(bad, version)
     bad = batch.model_copy(deep=True)
     bad.mixtures["衛署藥製字第055050號"].stop = None
+    with pytest.raises(ValueError, match="mixture evidence"):
+        old.extend(bad, version)
+
+
+def test_per_ml_names_do_not_merge_extract_codes_or_free_lysine():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214ad")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214ae.json")
+    )
+    book = old.extend(batch, version)
+    data = {
+        "permit": "衛署藥製字第041470號",
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "facts": [],
+        "edges": [
+            {
+                "source": 36,
+                "row": 62604,
+                "attributes": {
+                    "中文品名": "補給液",
+                    "劑型": "內服液劑",
+                    "有效日期": "2029/04/25",
+                    "申請商名稱": "長安化學工業股份有限公司",
+                    "申請商統一編號": "59212326",
+                    "異動日期": "2024/06/12",
+                    "發證日期": "1997/09/18",
+                    "舊證字號": "",
+                    "英文品名": "BUGEI SOLUTION",
+                    "製程": "",
+                    "製造商名稱": "長安化學工業股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 2410,
+                "attributes": {
+                    "中文品名": "補給液",
+                    "劑型": "內服液劑",
+                    "申請商名稱": "長安化學工業股份有限公司",
+                    "申請商統一編號": "59212326",
+                    "異動日期": "2024/06/12",
+                    "發證日期": "1997/09/18",
+                    "英文品名": "BUGEI SOLUTION",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "長安化學工業股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 7840,
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/fb7a2595-76b9-43df-9bf6-3d0f3feb747c_0?c=2"
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_92b069ec-1fd5-43ae-b656-4b055e73e4f0?c=2"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 34563,
+                "attributes": {
+                    "含量": "0.150000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "8810000300",
+                    "成分名稱": "NIACINAMIDE (NICOTINAMIDE)",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 34564,
+                "attributes": {
+                    "含量": "0.500000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2820000400",
+                    "成分名稱": "CAFFEINE",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 34565,
+                "attributes": {
+                    "含量": "1.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "9200000900",
+                    "成分名稱": "TAURINE (EQ TO 2-AMINOETHANE SULFONIC ACID)",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 34566,
+                "attributes": {
+                    "含量": "0.050000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "9200004012",
+                    "成分名稱": "GINSENG RADIX EXTRACT",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 34567,
+                "attributes": {
+                    "含量": "0.020000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "9200024911",
+                    "成分名稱": "CNIDIUM RHIZOMA EXTRACT",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 34568,
+                "attributes": {
+                    "含量": "0.100000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "8810100900",
+                    "成分名稱": "THIAMINE HYDROCHLORIDE",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 34569,
+                "attributes": {
+                    "含量": "0.020000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "8810200400",
+                    "成分名稱": "RIBOFLAVIN (VIT B2)",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 34570,
+                "attributes": {
+                    "含量": "0.010000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "8810600300",
+                    "成分名稱": "PYRIDOXINE HCL",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 34571,
+                "attributes": {
+                    "含量": "0.100000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "9200017911",
+                    "成分名稱": "ANGELICA RADIX EXTRACT",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 34572,
+                "attributes": {
+                    "含量": "0.050000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "8812300200",
+                    "成分名稱": "PANTOTHENATE CALCIUM",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 34573,
+                "attributes": {
+                    "含量": "0.200000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "4020101312",
+                    "成分名稱": "LYSINE L- HCL ( EQ TO L-LYSINE HCL)",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+        ],
+    }
+    assert old.resolve(data)["mapping"] == "incomplete"
+    out = book.resolve(data)
+    assert out["mapping"] == "mapped"
+    assert len(out["components"]) == 11 and len(out["mechanisms"]) == 7
+    herb = out["materials"]["cnidium rhizoma extract"]
+    assert (herb["label_name"], herb["code"], herb["declared_mg"]) == (
+        "Cnidii Rhizoma Extract",
+        "9200024911",
+        "0.02",
+    )
+    assert out["materials"]["l-lysine hydrochloride"]["pure_ingredient_mg"] is None
+    assert {q["query"] for q in out["interaction_queries"]} == set(out["mechanisms"])
+    for key, value in [
+        ("成分代碼", "9200024950"),
+        ("含量單位", "ML"),
+        ("含量", "0.2"),
+        ("處方標示", "EACH 100ML CONTAINS:"),
+    ]:
+        changed = deepcopy(data)
+        row = next(
+            e["attributes"]
+            for e in changed["edges"]
+            if e["attributes"].get("成分代碼") == "9200024911"
+        )
+        row[key] = value
+        result = book.resolve(changed)
+        assert result["mapping"] != "mapped" and not result["interaction_queries"]
+    bad = batch.model_copy(deep=True)
+    bad.mixtures[data["permit"]].printed_mg_per_ml[
+        "9200024911"
+    ].printed = "Cnidium Extract"
+    with pytest.raises(ValueError, match="mixture evidence"):
+        old.extend(bad, version)
+    bad = batch.model_copy(deep=True)
+    bad.mixtures["內衛藥製字第013446號"].stop = None
     with pytest.raises(ValueError, match="mixture evidence"):
         old.extend(bad, version)

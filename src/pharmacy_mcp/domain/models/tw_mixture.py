@@ -1236,3 +1236,88 @@ class TannatePanels(MixtureSource):
                 ("hesperidin", "8832000200"),
             )
         }
+
+
+class PrintedAmount(Strict):
+    printed: str
+    mg: Amount
+    material: str | None
+
+
+# Frozen transcriptions are not inferred from matching amounts or a similar name.
+DECLARATION_PINS = {
+    "內衛藥製字第013446號": "a888cbcdb7e208d4c00d9f50a409c0ba513635d224a93e8628200f1252e1286c",
+    "內衛藥製字第015650號": "4db4a0138744f1bc73d39f3c9d103506e65cd9e804540fe1858c792ec5680592",
+    "衛署藥製字第003290號": "c11732f971c19adb6f42663504989e95454f02cfce1470e755356931dc9bef5e",
+    "衛署藥製字第033974號": "4fec321a07c832ed199f1a796591ba70ba2befd25d57f5ee909d05fe2eb6394a",
+    "衛署藥製字第040970號": "8464f52473430f3f9a0e995dbd7f0afe3951240e2b391ddbad44a321e3ea52d5",
+    "衛署藥製字第041392號": "09f78144607679e37471147d66f96115ba08ae7561b9a81bbbbb805448111773",
+    "衛署藥製字第041470號": "960d0748144ffcc497710b081f4ab7c6a98fd75e1b44f21de3be68b4795fd4e2",
+}
+
+
+class DeclarationPanel(MixtureSource):
+    row_codes: list[Code]
+    printed_mg_per_ml: dict[Code, PrintedAmount]
+    rhizome_name_rows: dict[Digest, list[int]]
+    stop: (
+        Literal[
+            "foreign_permit",
+            "calcium_form",
+            "salt_and_hydrate",
+            "fluidextract_name",
+            "pack_precision",
+            "amino_acid_basis",
+        ]
+        | None
+    )
+    finding: str
+    next_step: str
+
+    def bound(self, permit: str) -> bool:
+        return (
+            rows_digest([self.model_dump(mode="json")]) == DECLARATION_PINS.get(permit)
+            and len(set(self.row_codes)) == len(self.row_codes)
+            and all(d.observed_at < d.rechecked_at for d in self.documents)
+            and (
+                not self.printed_mg_per_ml and not self.rhizome_name_rows
+                if self.stop
+                else self.printed_mg_per_ml.keys() == set(self.row_codes)
+                and len(self.rhizome_name_rows) == 2
+            )
+        )
+
+    def matches(self, record: dict[str, Any], components: list[dict[str, Any]]) -> bool:
+        if not self.matches_source(record, components, set(self.row_codes), set()):
+            return False
+        if self.stop:
+            return True
+        for c in components:
+            r = c["raw"]
+            line = self.printed_mg_per_ml[r["成分代碼"]]
+            if (
+                r["處方標示"] != "EACH ML CONTAINS:"
+                or r["含量單位"] != "MG"
+                or Decimal(r["含量"]) != Decimal(line.mg)
+                or c["mapping_status"]
+                != ("uncurated_code" if line.material else "matched")
+            ):
+                return False
+        return True
+
+    def materials(self) -> dict[str, Any]:
+        return {
+            line.material: {
+                "code": code,
+                "scope": "registered_material_only",
+                "basis": "per_ml",
+                "label_name": line.printed,
+                "declared_mg": line.mg,
+                "pure_ingredient_mg": None,
+                "product_unii": None,
+                "target": None,
+                "ddi_status": "not_assessed",
+            }
+            for code, line in self.printed_mg_per_ml.items()
+            if line.material and not self.stop
+        }

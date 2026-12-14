@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Bugei Solution](docs/curation.md#declarations) has 11 labeled ingredients. Agents can query interactions for seven and identify four only as declared materials. Six other permits remain open, including one linked to a different permit’s insert. Coverage rose from 1,216 to 1,217 of 1,402 permits, leaving 185 unresolved.
 
 - Verify lossless build-time compression of wheel and source archives while preserving evidence and existing size limits.
 - [Two granule products](docs/curation.md#tannate) link to GSRS salt records and a hesperidin trial. The salt mass does not establish a free base dose. The adult beverage trial cannot establish pediatric efficacy. Coverage rose from 1,214 to 1,216 of 1,402 permits, leaving 186 unresolved.
