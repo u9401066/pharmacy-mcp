@@ -1206,6 +1206,19 @@ uv run --locked python scripts/tw_insert_history.py 衛署藥製字第052586號 
 
 [固定群組](architecture/audits/tw-profile-gaps-r4-v66.json)由 1,219 增至 1,220/1,402（86.95% → 87.02%），缺漏 87、含混 95，零退步。[493 例](architecture/audits/tw-profile-cases-r11-v66.json)僅以上七例變動。[完整度](architecture/audits/tw-20261214-completeness-r11-v66.json)仍未通過。缺單一標的 920 → 921，僅新增龍杏。8 個研究終點、6 組差異、7 組未連 PMID 維持未解。
 
+### History inventory
+
+[第 66 版未解清單的來源盤點](architecture/audits/tw-history-inventory-r11-v66.json)固定 182/1,402 張。r4 與 r11 逐證比對 TFDA 39 與 43，037926、040072 僅成分換序，重複次數相同。內衛與衛署的 000977 分別保留，只有後者有電子仿單。26 張沒有 39 關聯，4 張未列仿單，97 張僅有 PDF，均須另追核准或變更紀錄。
+
+55 張從當期電子仿單比對兩次完整證號及歷史清單。109 個歷史連結中，20 筆電子版兩次成分段落一致，89 筆 PDF 兩次位元相同。013908、015280、055986 各重複一份，同證去重後剩 86 份 PDF。25 個連結標示廠商自行上傳。檔名日期不代表生效日，穩定取件未驗證 PDF 內文或核准狀態。022117 首次未見可驗證證號，清單只記錄重取成功的兩次。017299 舊電子版仍列 dI 和 HCI，舊 PDF 列 dl 和 HCl。036594 歷史 PDF 文字層仍列 HCI。兩張均待查原核准更正。
+
+```sh
+uv run python scripts/tw_history_inventory.py .cache/tw/r4.db .cache/tw/r11.db .cache/history .cache/history.json --fetch
+uv run python scripts/tw_history_inventory.py .cache/tw/r4.db .cache/tw/r11.db .cache/history .cache/replay.json
+```
+
+新觀測需新目錄。`--fetch` 僅補缺件。首份和複取以 first、again 命名，依原檔修改時間記錄觀測順序。例為 `first-042079-0.html`、`again-042079-h2.pdf`，歷史序號從零起算。保留原時間即可離線重播。變更連結或錯證不得沿用舊文件。歷史盤點留在 Git，執行期與發布套件不依賴這份清單。
+
 ### 固定分母驗收
 
 sdist 以 XZ 無損壓縮歷史索引與 16 份處方核對紀錄。後者存放在 tw-formulation-ledgers-v1.json.xz，經 tw_gap_history.read_report 以原檔名讀取。讀取時限制解壓大小，核對原始 JSON 的 SHA-256，拒收截斷、附加內容與雙份索引。Git 的凍結報告及原索引均維持原樣。 舊版針劑重播與第 46 版個案選取收據保留在 Git 和文件網站。sdist 保留 r11-v2 針劑重播。

@@ -654,3 +654,44 @@ def test_history_popup_is_same_permit_and_never_promotes_an_upload(monkeypatch):
     ):
         with pytest.raises(ValueError):
             pair(permit, encoded, bad.encode())
+
+
+def test_history_files_require_two_distinct_observations_and_preserve_multiplicity(
+    tmp_path,
+):
+    import os
+
+    from tw_history_inventory import compare, inspect_link
+
+    a = {39: [], 43: [{"code": "a"}, {"code": "b"}, {"code": "b"}]}
+    assert compare(a, {39: [], 43: list(reversed(a[43]))})
+    for other in ({39: [], 43: a[43][:2]}, {39: [{}], 43: a[43]}):
+        with pytest.raises(ValueError):
+            compare(a, other)
+
+    permit = "衛署藥製字第015280號"
+    ref = {
+        "filename": "仿單(廠商自行上傳).pdf",
+        "url": "https://mcp.fda.gov.tw/insert/example",
+    }
+    seen = {}
+
+    def inspect(idx=0):
+        return inspect_link(permit, ref, tmp_path, idx, seen)
+
+    assert inspect()["status"] == "missing_or_undated"
+    for idx in (0, 1):
+        for tag in ("first", "again"):
+            path = tmp_path / f"{tag}-015280-h{idx}.pdf"
+            path.write_bytes(b"%PDF-1.5\n%%EOF")
+            os.utime(path, (100, 100))
+        assert inspect(idx)["status"] == "missing_or_undated"
+        os.utime(path, (101, 101))
+        result = inspect(idx)
+        assert result["vendor_marked"]
+        assert result["status"] == ("stable_pdf" if not idx else "duplicate_pdf")
+    assert result["first_index"] == 0
+    path.write_bytes(b"%PDF-1.6\n%%EOF")
+    assert inspect(1)["status"] == "changed_pdf"
+    path.write_bytes(b"%PDF-truncated")
+    assert inspect(1)["status"] == "invalid_pdf"

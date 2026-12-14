@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Replay 109 historical TFDA links and track missing sources across the 182 unresolved v66 permits.
 - [Compare spellings across label versions](docs/curation.md#printed-spelling). Printed inserts, packaging and historical copies support one capsule formulation. Six other permits remain unresolved.
 
 - Store repeated evidence digests once in the package and validate the restored bytes, size and index before use.
