@@ -1149,11 +1149,80 @@ def verify_column_checks(folder, book):
         print(p, review.stop, len(review.documents), "printed only")
 
 
+def verify_historical_salt(folder, permit, check):
+    from tw_material_names import material_names
+
+    def paired(name, expected):
+        data = (folder / ("historical-first-" + name)).read_bytes()
+        if (
+            data != (folder / ("historical-again-" + name)).read_bytes()
+            or sha256(data).hexdigest() != expected
+        ):
+            raise ValueError("Changed historical salt source")
+        return data
+
+    evidence = material_names(
+        folder / "historical-refresh-36.csv",
+        folder / "historical-refresh-43.csv",
+        {int(k): v.model_dump() for k, v in check.name_exports.items()},
+        {check.material_code},
+    )[check.material_code]
+    if (
+        evidence["status"] != "one_name"
+        or evidence["withheld"]
+        or evidence["records"] != [r.model_dump() for r in check.material_records]
+    ):
+        raise ValueError("Changed historical material records")
+    entry = check.gsrs["75S19OE56R"]
+    rel = check.gsrs["75S19OE56R relationships"]
+    salt = json.loads(paired("salt.json", entry.document_sha256))
+    links = json.loads(paired("rel.json", rel.document_sha256))
+    if (
+        salt["status"] != "approved"
+        or salt["approvalID"] != "75S19OE56R"
+        or salt["version"] != entry.version
+        or salt["_name"].upper() != check.material_records[0].english_title
+        or salt["_relationships"]["url"] != rel.url
+        or [
+            (
+                link["relatedSubstance"]["approvalID"],
+                link["relatedSubstance"]["refPname"],
+            )
+            for link in links
+            if link["type"] == "ACTIVE MOIETY"
+        ]
+        != [("FF28EJQ494", "Promethazine")]
+    ):
+        raise ValueError("Changed historical salt identity")
+    body = paired(permit[-7:-1] + "-0.pdf", check.documents[0].document_sha256)
+    text = run(
+        ["pdftotext", "-layout", "-f", "1", "-l", "1", "-", "-"],
+        input=body,
+        capture_output=True,
+        check=True,
+    ).stdout.decode()
+    text = re.sub(r"\s", "", text).lower()
+    active = text.partition("有效成分及含量：")[2].partition("賦形劑：")[0]
+    if (
+        permit not in text
+        or "eachcapsulecontains" not in text
+        or not re.fullmatch(
+            r"salicylamide[.]+300mgacetaminophen[.]+180mgcaffeineanhydrous[.]+25mg"
+            + check.material_records[0].registered_name.lower().replace(" ", "")
+            + r"[.]+13[.]5mg",
+            active,
+        )
+    ):
+        raise ValueError("Recheck capsule panel")
+    print(permit, "historical name and per-capsule salt")
+
+
 def verify_mixtures(folder, book):
     from pharmacy_mcp.domain.models.tw_mixture import (
         BorneolCheck,
         DeclarationPanel,
         EditionCheck,
+        HistoricalSalt,
         NestedExtract,
         PanelReview,
         PrintingSet,
@@ -1162,6 +1231,9 @@ def verify_mixtures(folder, book):
     )
 
     for permit, mixture in book.mixtures.items():
+        if isinstance(mixture, HistoricalSalt):
+            verify_historical_salt(folder, permit, mixture)
+            continue
         if isinstance(mixture, DeclarationPanel):
             verify_declaration(folder, permit, mixture)
             continue

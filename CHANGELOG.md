@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Caspin Capsules](docs/curation.md#caspin) link a printed salt name to two historical material registrations. The 13.5 mg per capsule refers to the salt. The records cannot establish a free base dose or supplier.
 
 - Trace unresolved ingredient codes through single-material TFDA registrations. Preserve alternate names, cancellations, conflicting rows and missing evidence.
 - [Day and night labels](docs/curation.md#printed-columns) distinguish pheniramine maleate in the night sachet from chlorpheniramine maleate in the night capsule. Three permits still have registration discrepancies. Agents can compare printed amounts while interaction queries remain blocked.

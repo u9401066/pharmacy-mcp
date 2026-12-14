@@ -1321,3 +1321,91 @@ class DeclarationPanel(MixtureSource):
             for code, line in self.printed_mg_per_ml.items()
             if line.material and not self.stop
         }
+
+
+class NameExport(Strict):
+    url: str
+    sha256: Digest
+    observed_at: AwareDatetime
+    rows: int
+
+
+class MaterialName(Strict):
+    permit: str
+    rows36: list[int]
+    row43: int
+    english_title: str
+    registered_name: str
+    cancellation: str
+    cancelled_on: str
+
+
+CASPIN = "衛署藥製字第051525號"
+
+
+class HistoricalSalt(MixtureSource):
+    """Material permits identify a name only, never the product's supplier."""
+
+    basis: Literal["per_capsule"]
+    prior_reason: Literal["salt_spelling"]
+    stop: None
+    printed_mg: dict[Code, Amount]
+    material_code: Code
+    name_exports: dict[str, NameExport]
+    material_records: list[MaterialName]
+    gsrs: dict[str, RegistryObservation]
+    finding: str
+    next_step: str
+
+    def bound(self, permit: str) -> bool:
+        return (
+            permit == CASPIN
+            and rows_digest([self.model_dump(mode="json")])
+            == "f29fdca25915c1a149df115b82481bce7cbddce46f9f5d352cdffdc6f846c7d9"
+            and self.documents[0].observed_at < self.documents[0].rechecked_at
+            and len({r.permit for r in self.material_records}) == 2
+            and len(
+                {(r.english_title, r.registered_name) for r in self.material_records}
+            )
+            == 1
+        )
+
+    def matches(self, record: dict[str, Any], components: list[dict[str, Any]]) -> bool:
+        if not self.matches_source(record, components, set(self.printed_mg), set()):
+            return False
+        for c in components:
+            row = c["raw"]
+            code = row["成分代碼"]
+            salt = code == self.material_code
+            if (
+                row["處方標示"] != "Each Capsule contains:"
+                or row["含量單位"] != "MG"
+                or row["含量描述"]
+                or Decimal(row["含量"]) != Decimal(self.printed_mg[code])
+                or (
+                    salt and row["成分名稱"] != self.material_records[0].registered_name
+                )
+                or c["mapping_status"] != ("uncurated_code" if salt else "matched")
+            ):
+                return False
+        return True
+
+    def materials(self) -> dict[str, Any]:
+        ref = self.material_records[0]
+        return {
+            ref.english_title.lower(): {
+                "code": self.material_code,
+                "scope": "registered_material_only",
+                "basis": self.basis,
+                "label_name": ref.registered_name,
+                "declared_mg": self.printed_mg[self.material_code],
+                "registry_salt_unii": "75S19OE56R",
+                "registry_active_moiety": "Promethazine",
+                "moiety_unii": "FF28EJQ494",
+                "free_base_mg": None,
+                "pure_ingredient_mg": None,
+                "product_unii": None,
+                "target": None,
+                "ddi_status": "not_assessed",
+            }
+        }

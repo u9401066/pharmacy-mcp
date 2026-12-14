@@ -397,7 +397,29 @@ async def replay():
                         raise ValueError("Unexpected extract or salt inference")
                 if not any(mixture.next_step in w for w in response.warnings):
                     raise ValueError("Missing declaration follow-up")
-            if "gsrs" in expected_check:
+            if "material_records" in expected_check:
+                terms = {"salicylamide", "acetaminophen", "caffeine"}
+                salt = product["materials"]["promethazine methylenedisalicylate"]
+                if (
+                    product["prior_product_check"]["stop"] != prior[permit]["stop"]
+                    or salt["declared_mg"] != "13.5"
+                    or salt["free_base_mg"] is not None
+                    or salt["product_unii"] is not None
+                    or salt["ddi_status"] != "not_assessed"
+                    or any(
+                        (e["url"], e["sha256"]) not in refs
+                        for e in expected_check["name_exports"].values()
+                    )
+                    or any(
+                        (e["url"], e["document_sha256"]) not in refs
+                        for e in expected_check["gsrs"].values()
+                    )
+                    or not any(mixture.next_step in w for w in response.warnings)
+                ):
+                    raise ValueError(
+                        "Lost material record or inferred product exposure"
+                    )
+            if "hesperidin_study" in expected_check:
                 if product["prior_product_check"]["stop"] != prior[permit]["stop"]:
                     raise ValueError("Lost earlier salt or letter stop")
                 if not mixture.stop:

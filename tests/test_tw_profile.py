@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/63"
+    assert data["schema"] == "tw-profile/64"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -4565,3 +4565,173 @@ def test_printed_columns_never_assign_unmarked_rows_or_clinical_effects():
     raw["column_checks"]["衛署藥製字第057301號"]["identity"]["equivalent_mg"] = "120"
     with pytest.raises(ValueError, match="equivalent_mg"):
         MechanismBatch.model_validate(raw)
+
+
+def test_cancelled_material_permits_support_only_the_named_salt():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214af")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214ag.json")
+    )
+    book = old.extend(batch, version)
+    data = {
+        "permit": "衛署藥製字第051525號",
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "facts": [],
+        "edges": [
+            {
+                "source": 36,
+                "row": 58665,
+                "attributes": {
+                    "中文品名": "“新喜”感平膠囊",
+                    "劑型": "膠囊劑",
+                    "有效日期": "2029/08/27",
+                    "申請商名稱": "新喜國際企業股份有限公司",
+                    "申請商統一編號": "72175181",
+                    "異動日期": "2024/04/22",
+                    "發證日期": "2009/10/07",
+                    "舊證字號": "",
+                    "英文品名": "Caspin Capsules“N.C.P”",
+                    "製程": "",
+                    "製造商名稱": "新喜國際企業股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 15622,
+                "attributes": {
+                    "中文品名": "“新喜”感平膠囊",
+                    "劑型": "膠囊劑",
+                    "申請商名稱": "新喜國際企業股份有限公司",
+                    "申請商統一編號": "72175181",
+                    "異動日期": "2024/04/22",
+                    "發證日期": "2009/10/07",
+                    "英文品名": "Caspin Capsules“N.C.P”",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "新喜國際企業股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 2302,
+                "attributes": {
+                    "box_urls": [],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_37a63f84-2a18-423e-9192-0a4d7808f86c?c=2"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 35213,
+                "attributes": {
+                    "含量": "300.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808601400",
+                    "成分名稱": "SALICYLAMIDE",
+                    "處方標示": "Each Capsule contains:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 35214,
+                "attributes": {
+                    "含量": "180.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "Each Capsule contains:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 35215,
+                "attributes": {
+                    "含量": "25.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "Each Capsule contains:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 35216,
+                "attributes": {
+                    "含量": "13.500000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "0400003330",
+                    "成分名稱": "PROMETHAZINE METHYLENDISALICYLATE",
+                    "處方標示": "Each Capsule contains:",
+                },
+            },
+        ],
+    }
+    permit = data["permit"]
+    prior = old.resolve(data)
+    assert prior["formulation_stop"] == "salt_spelling"
+    v = book.resolve(data)
+    assert (
+        v["mapping"] == "mapped" and v["prior_product_check"] == prior["product_check"]
+    )
+    assert {q["query"] for q in v["interaction_queries"]} == {
+        "salicylamide",
+        "acetaminophen",
+        "caffeine",
+    }
+    assert len(v["components"]) == 4
+    salt = v["materials"]["promethazine methylenedisalicylate"]
+    assert salt["declared_mg"] == "13.5" and salt["basis"] == "per_capsule"
+    assert salt["moiety_unii"] == "FF28EJQ494" and salt["ddi_status"] == "not_assessed"
+    assert salt["product_unii"] is salt["target"] is salt["free_base_mg"] is None
+    assert {r["cancelled_on"] for r in v["mixture_check"]["material_records"]} == {
+        "1985/08/27",
+        "2013/12/05",
+    }
+    assert v["lifecycle"] == prior["lifecycle"]
+    for k, value in [
+        ("成分代碼", "0400083330"),
+        ("成分名稱", "PROMETHAZINE HCL"),
+        ("含量", "13.0"),
+        ("含量單位", "MCG"),
+    ]:
+        bad = deepcopy(data)
+        row = next(
+            e["attributes"]
+            for e in bad["edges"]
+            if e["attributes"].get("成分代碼") == "0400003330"
+        )
+        row[k] = value
+        changed = book.resolve(bad)
+        assert changed["mapping"] != "mapped" and not changed["interaction_queries"]
+    changed_batch = batch.model_copy(deep=True)
+    changed_batch.mixtures[permit].material_records[
+        0
+    ].english_title = "PROMETHAZINE HCL"
+    with pytest.raises(ValueError, match="mixture evidence"):
+        old.extend(changed_batch, version)
+    changed_batch = batch.model_copy(deep=True)
+    changed_batch.mixtures[permit].material_records.pop()
+    with pytest.raises(ValueError, match="mixture evidence"):
+        old.extend(changed_batch, version)

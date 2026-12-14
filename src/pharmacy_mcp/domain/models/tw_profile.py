@@ -71,6 +71,7 @@ from pharmacy_mcp.domain.models.tw_graph import normalize
 from pharmacy_mcp.domain.models.tw_mixture import (
     ANTICOL,
     CAPSULE_NAMES,
+    CASPIN,
     CHINTENG,
     CHISO,
     DECLARATION_PINS,
@@ -93,6 +94,7 @@ from pharmacy_mcp.domain.models.tw_mixture import (
     CapsulePanel,
     DeclarationPanel,
     EditionCheck,
+    HistoricalSalt,
     Mixture,
     NestedExtract,
     PanelReview,
@@ -604,7 +606,8 @@ class MechanismBatch(Strict):
         | PrintingSet
         | SharedPanels
         | TannatePanels
-        | DeclarationPanel,
+        | DeclarationPanel
+        | HistoricalSalt,
     ] = Field(default_factory=dict)
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
@@ -647,6 +650,7 @@ class MechanismBatch(Strict):
         "tw-profile/61",
         "tw-profile/62",
         "tw-profile/63",
+        "tw-profile/64",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -725,6 +729,7 @@ class Profiles(Strict):
         "tw-profile/61",
         "tw-profile/62",
         "tw-profile/63",
+        "tw-profile/64",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -745,7 +750,8 @@ class Profiles(Strict):
         | PrintingSet
         | SharedPanels
         | TannatePanels
-        | DeclarationPanel,
+        | DeclarationPanel
+        | HistoricalSalt,
     ] = Field(default_factory=dict)
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
     compositions: dict[str, Composition] = Field(default_factory=dict)
@@ -871,6 +877,7 @@ class Profiles(Strict):
                 ("tw-profile/60", "tw-profile/61"),
                 ("tw-profile/61", "tw-profile/62"),
                 ("tw-profile/62", "tw-profile/63"),
+                ("tw-profile/63", "tw-profile/64"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -962,6 +969,7 @@ class Profiles(Strict):
             "tw-profile/60": {WUNZUCUN, SUTUNANHOW},
             "tw-profile/61": set(TANNATE_PRODUCTS),
             "tw-profile/62": set(DECLARATION_PINS),
+            "tw-profile/64": {CASPIN},
         }
         if batch.version == "tw-profile/54":
             if (
@@ -1047,6 +1055,10 @@ class Profiles(Strict):
                     or (
                         isinstance(mixture, DeclarationPanel)
                         != (batch.version == "tw-profile/62")
+                    )
+                    or (
+                        isinstance(mixture, HistoricalSalt)
+                        != (batch.version == "tw-profile/64")
                     )
                     or not mixture.bound(p)
                     or self.formula_batch(p)
@@ -1817,7 +1829,7 @@ class Profiles(Strict):
             "interaction_queries": [],
         }
         if mix := self.mixtures.get(record["permit"]):
-            if isinstance(mix, TannatePanels):
+            if isinstance(mix, (TannatePanels, HistoricalSalt)):
                 if (
                     not check
                     or conflict != mix.prior_reason

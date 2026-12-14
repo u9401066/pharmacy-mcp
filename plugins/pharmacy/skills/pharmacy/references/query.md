@@ -1,5 +1,7 @@
 # Minimal requests
 
+For 衛署藥製字第051525號, read mixture_check.material_records as historical spelling evidence. Keep the cancellation dates with those material permits. Do not infer a supplier, the product’s status, a free base dose or an interaction with another salt.
+
 When column_evidence.scope is printed_columns_only, compare common_mg, day_only_mg, night_only_mg and different_mg once per permit. Preserve basis, stop and next_step. Do not pool columns or infer a zero from a dash. Pheniramine and chlorpheniramine are different ingredients. A salt relationship does not establish a labeled equivalent dose.
 
 For permit 衛署藥製字第041470號, read printed_mg_per_ml separately from interaction_queries. Keep each registered extract code and salt form. A foreign_permit stop means the linked document identifies another permit. Request the matching insert before proceeding.

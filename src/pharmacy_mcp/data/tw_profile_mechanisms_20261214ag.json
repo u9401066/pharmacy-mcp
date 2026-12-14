@@ -1,0 +1,94 @@
+{
+  "version": "tw-profile/64",
+  "base_sha256": "354ae72748601a7c3b617565b8378549c6ad8988c6275460d45cf407f64ce60b",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "mixtures": {
+    "衛署藥製字第051525號": {
+      "title": "“新喜”感平膠囊",
+      "form": "膠囊劑",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "rows_sha256": "cbc67eeaa7021a7890a3f22b835c3972cb7ddf3d04ed410008eaf84efa8aa3b8",
+      "lifecycle_by_export": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "f4003bef6c39a9d039b72f735e6f46707df49d3e7d35d1323195e697dd8c1217",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "a1366eb3038aa4e3fa7f8a7a961670bc78f178e476e14e3d0f02a38715ef57cc"
+      },
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_37a63f84-2a18-423e-9192-0a4d7808f86c?c=2",
+          "observed_at": "2026-12-14T14:06:34.138075+00:00",
+          "rechecked_at": "2026-12-14T14:06:49.135207+00:00",
+          "document_sha256": "71f6c4eb6d7289a47d14ffb296eca14681d4f3b06444ccc4cadf9f74dc57e9ed",
+          "role": "insert",
+          "locator": "第 1 頁每膠囊有效成分及含量"
+        }
+      ],
+      "basis": "per_capsule",
+      "prior_reason": "salt_spelling",
+      "stop": null,
+      "printed_mg": {
+        "2808601400": "300",
+        "2808000100": "180",
+        "2820000450": "25",
+        "0400003330": "13.5"
+      },
+      "gsrs": {
+        "75S19OE56R": {
+          "url": "https://gsrs.ncats.nih.gov/api/v1/substances/75S19OE56R",
+          "observed_at": "2026-12-14T14:06:57.479524+00:00",
+          "document_sha256": "688bf00448992ad1fc8b5f4895f2ed63e90abc51ec3663fc2572d5427dd56803",
+          "version": "11"
+        },
+        "75S19OE56R relationships": {
+          "url": "https://gsrs.ncats.nih.gov/api/v1/substances(cbf68b83-6df8-4930-b12c-1e95934fa592)/relationships",
+          "observed_at": "2026-12-14T14:06:57.747490+00:00",
+          "document_sha256": "acf41e427948b767af2acc2e2ff934dfaf64c1fa088c85f463c755cb30f76221",
+          "version": null
+        }
+      },
+      "material_code": "0400003330",
+      "name_exports": {
+        "36": {
+          "url": "https://data.gov.tw/dataset/9122",
+          "sha256": "d2c9a9e17e7efc539f8e355a387841ad6e972a19c735438641b47294f6c0c1af",
+          "observed_at": "2026-12-14T14:08:40.074392+00:00",
+          "rows": 72168
+        },
+        "43": {
+          "url": "https://data.gov.tw/dataset/9121",
+          "sha256": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+          "observed_at": "2026-12-14T14:08:42.614453+00:00",
+          "rows": 126078
+        }
+      },
+      "material_records": [
+        {
+          "permit": "內衛藥輸字第006205號",
+          "rows36": [
+            60552
+          ],
+          "row43": 102753,
+          "english_title": "PROMETHAZINE METHYLENEDISALICYLATE",
+          "registered_name": "PROMETHAZINE METHYLENDISALICYLATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/08/27"
+        },
+        {
+          "permit": "衛署藥輸字第013829號",
+          "rows36": [
+            39266
+          ],
+          "row43": 14537,
+          "english_title": "PROMETHAZINE METHYLENEDISALICYLATE",
+          "registered_name": "PROMETHAZINE METHYLENDISALICYLATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2013/12/05"
+        }
+      ],
+      "finding": "感平仿單與登記均列每膠囊 Promethazine Methylendisalicylate 13.5 mg。兩張已註銷原料藥證在英文品名與主成分欄並列兩種拼法，同碼 0400003330。僅核對此鹽名稱與標示量。",
+      "next_step": "若要確認原料供應、純量或臨床交互作用，另取同證原料規格及研究。不得轉用鹽酸鹽或推定供應關係。"
+    }
+  }
+}

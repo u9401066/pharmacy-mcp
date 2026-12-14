@@ -2,6 +2,8 @@
 
 下列各項為當批結論，依新到舊排列，保留當時的分母與待辦。最新查詢與驗收方式見[資料維運](curation.md)。
 
+[日夜複方比較](curation.md#printed-columns)保留三款產品的共通成分與分欄差異。舒冒熱飲夜包是 pheniramine maleate，康利舒冒夜膠囊是 chlorpheniramine maleate。三證仍有登記差異，只顯示標示，不合併計量或推定交互作用。
+
 [補給液的 11 項成分](curation.md#declarations)中，7 項可送交互作用查詢，另 4 項僅能確認標示材料。六張藥證保留停止原因，包括官方連結指向別張藥證。固定群組由 1,216 增至 1,217/1,402，185 張待釐清。
 
 [咳熱愛兒康與頓風寧](curation.md#tannate)可核對四項成分，並查 GSRS 的單寧酸鹽關係與 Hesperidin 人體研究。鹽重不換算游離鹼，成人研究不外推兒童療效。固定群組由 1,214 增至 1,216/1,402，186 張待釐清。
@@ -174,6 +176,8 @@
 ## English
 
 Each entry records the evidence and limits at the time of that update, newest first. See [curation](curation.md) for the current baseline and replay instructions.
+
+[Day and night labels](curation.md#printed-columns) distinguish pheniramine maleate in the night sachet from chlorpheniramine maleate in the night capsule. Three permits still have registration discrepancies. Agents can compare printed amounts while interaction queries remain blocked.
 
 [Bugei Solution](curation.md#declarations) has 11 labeled ingredients. Agents can query interactions for seven and identify four only as declared materials. Six other permits remain open, including one linked to a different permit’s insert. Coverage rose from 1,216 to 1,217 of 1,402 permits, leaving 185 unresolved.
 

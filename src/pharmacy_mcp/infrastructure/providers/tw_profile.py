@@ -122,6 +122,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214ad",
         "20261214ae",
         "20261214af",
+        "20261214ag",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -263,6 +264,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214ag"
+                and hashlib.sha256(raw).hexdigest()
+                != "e5e5571c87bedb084a1d3c3f9a77239f76ad1c7e1f6c8964cf88f44499560b2c"
+            ):
+                raise ValueError("Changed historical salt evidence")
             if (
                 key == "20261214af"
                 and hashlib.sha256(raw).hexdigest()
@@ -551,6 +558,8 @@ class TaiwanProfileProvider:
                     cite(
                         "PubChem · " + ref["query"], ref["url"], ref["document_sha256"]
                     )
+                for number, export in mixture.get("name_exports", {}).items():
+                    cite("TFDA export " + number, export["url"], export["sha256"])
                 for key, ref in mixture.get("gsrs", {}).items():
                     cite("GSRS · " + key, ref["url"], ref["document_sha256"])
                 if study := mixture.get("hesperidin_study"):
@@ -580,7 +589,9 @@ class TaiwanProfileProvider:
                 warnings.append(
                     p["permit"]
                     + (
-                        " 仿單及包裝轉錄未獨立覆核。"
+                        " 仿單轉錄未獨立覆核。"
+                        if "material_records" in mixture
+                        else " 仿單及包裝轉錄未獨立覆核。"
                         if "label_mcg" in mixture
                         or "panels" in mixture
                         or "printings" in mixture
