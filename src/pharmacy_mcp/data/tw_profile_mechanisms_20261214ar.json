@@ -1,0 +1,147 @@
+{
+  "version": "tw-profile/75",
+  "base_sha256": "8d9a4f711689e2a9d68a7f5ab7b16d5a385aa93b84d7dcb1db02e2dac18a4818",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "basis_checks": {
+    "衛署藥製字第020125號": {
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_8a8bf025-27dd-4713-9b7e-50e517b2ddf5?c=2",
+          "document_sha256": "afbae271d669cf4b4b428480a86b73ae296c99bbaa77bdbbfc1dc054acc47513",
+          "observed_at": "2026-12-14T16:57:11.781278Z",
+          "locator": "p.1 證號、每 1 公克九項成分及量匙，p.2 包裝、製造廠",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T16:57:20.467098Z",
+          "repeat_sha256": "afbae271d669cf4b4b428480a86b73ae296c99bbaa77bdbbfc1dc054acc47513"
+        }
+      ],
+      "signatures": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "f606a942f5be0312ee47e6387ccc6131fbb16e65dffb72e2a3c4eaa3b990a598",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "58bcd077711282fbb74ad4345e6ed4e0c9fa31272f127853dd1856849c1a85b8"
+      },
+      "prior_stop": "basis_typo",
+      "finding": "登記原文 PAKAGE (1GM)。仿單每 1 公克九項成分均與登記一致，另載量匙 1 公克。第 2 頁瓶裝和罐裝與 TFDA 37 相符。",
+      "next_step": "只按每公克核對。未證實有一克小包，不換算每包、每瓶或服用量。",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "scope": "permit_only",
+      "stop": null,
+      "printed_permit": "衛署藥製字第020125號",
+      "title": "\"華興\"貝適可顆粒",
+      "form": "內服顆粒劑",
+      "printed_manufacturer": "華興化學製藥廠股份有限公司",
+      "registered_manufacturer": "華興化學製藥廠股份有限公司",
+      "manufacturer_rows": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": 25076,
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": 23694
+      },
+      "printed_names": {
+        "0400000810": "Chlorpheniramine Maleate",
+        "2808000100": "Acetaminophen",
+        "2808600900": "Ethoxybenzamide",
+        "2820000450": "Caffeine Anhydrous",
+        "2808800110": "Codeine phosphate",
+        "1212001813": "dl-Methylephedrine HCl",
+        "4800002800": "Potassium Guaiacol Sulfonate",
+        "8810100800": "Thiamine Disulfide",
+        "8810200400": "Riboflavin"
+      },
+      "printed_mg": {
+        "0400000810": "2.5",
+        "2808000100": "200",
+        "2808600900": "150",
+        "2820000450": "30",
+        "2808800110": "4.8",
+        "1212001813": "10",
+        "4800002800": "69",
+        "8810100800": "8",
+        "8810200400": "4"
+      },
+      "basis": "per_gram",
+      "registered_basis": "EACH PAKAGE (1GM) CONTAINS:",
+      "bottle_g": [
+        100,
+        500,
+        1000
+      ],
+      "can_g": [
+        1000
+      ],
+      "package_mg": null
+    },
+    "衛署藥製字第049524號": {
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6b88a7b6-c70d-4952-b68f-e881e804d4e1?c=2",
+          "document_sha256": "d791305b4bc53d97322db48f76300ac6724704048f228bd04890edf3b4c3bb2e",
+          "observed_at": "2026-12-14T16:57:13.451642Z",
+          "locator": "p.1 證號、每錠日夜成分",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T16:57:23.911428Z",
+          "repeat_sha256": "d791305b4bc53d97322db48f76300ac6724704048f228bd04890edf3b4c3bb2e"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/6c8ab930-8a9f-4790-a90b-d200977f70d4_0?c=2",
+          "document_sha256": "b179914112b8e6fbe8743308c0f53c4e92e8159149f0e946b850bb5511bdc945",
+          "observed_at": "2026-12-14T16:57:13.526826Z",
+          "locator": "p.1 日錠夜錠並列成分表",
+          "role": "active_list",
+          "rechecked_at": "2026-12-14T16:57:27.722898Z",
+          "repeat_sha256": "b179914112b8e6fbe8743308c0f53c4e92e8159149f0e946b850bb5511bdc945"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/6c8ab930-8a9f-4790-a90b-d200977f70d4_1?c=2",
+          "document_sha256": "974b9487709007d8077647c907bb3d4cd145b42e570d007c3133fbc220d436d0",
+          "observed_at": "2026-12-14T16:57:14.031174Z",
+          "locator": "p.1 Day / Night 鋁箔位置，無定量",
+          "role": "appearance",
+          "rechecked_at": "2026-12-14T16:57:23.596958Z",
+          "repeat_sha256": "974b9487709007d8077647c907bb3d4cd145b42e570d007c3133fbc220d436d0"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/6c8ab930-8a9f-4790-a90b-d200977f70d4_2?c=2",
+          "document_sha256": "3cca40d818e77eacd1cfe325d5a97b2c9c52a97fea5901b4472bfb16378b0b94",
+          "observed_at": "2026-12-14T16:57:15.522868Z",
+          "locator": "p.1 藍面日錠夜錠兩欄、證號及製造廠",
+          "role": "active_list",
+          "rechecked_at": "2026-12-14T16:57:26.788777Z",
+          "repeat_sha256": "3cca40d818e77eacd1cfe325d5a97b2c9c52a97fea5901b4472bfb16378b0b94"
+        }
+      ],
+      "signatures": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "4acc00f10748757236bd045cedbdacf375530d134debf92e5626b066b1450134",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "d93b053a31ae523c08cc21f05bb38b86be55ad5d8f1aa2dab73b6869f5c67d21"
+      },
+      "prior_stop": "day_night",
+      "finding": "仿單和兩份外盒分列日錠二項、夜錠三項，與每組登記的成分及含量相符。夜錠標記保留 ?G，未認定尾碼含義。",
+      "next_step": "先確認日錠或夜錠，只查所選欄。不可合併兩欄或推定實際使用。",
+      "basis": "tablet",
+      "scope": "separate_columns_only",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "title": "\"中美\" 全日通日夜錠",
+      "form": "錠劑",
+      "registered_manufacturer": "中美兄弟製藥股份有限公司",
+      "manufacturer_rows": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": 14471,
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": 21846
+      },
+      "marks": [
+        "Each Day tablet contains",
+        "Each Night Tablet contains?G"
+      ],
+      "day_mg": {
+        "2808000100": "500",
+        "1212002610": "30"
+      },
+      "night_mg": {
+        "2808000100": "500",
+        "1212002610": "30",
+        "0400000810": "2"
+      }
+    }
+  }
+}

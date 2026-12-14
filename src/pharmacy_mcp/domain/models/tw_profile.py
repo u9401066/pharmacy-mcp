@@ -16,10 +16,12 @@ from pharmacy_mcp.domain.models.tw_columns import (
     CitrateCheck,
     ColumnCheck,
     CrossCheckedImprint,
+    GramPanel,
     MaleateNames,
     PermitImprint,
     PrintedSpelling,
     RegisteredSalt,
+    TabletPanel,
 )
 from pharmacy_mcp.domain.models.tw_composition import (
     GRANULES,
@@ -614,6 +616,7 @@ class MechanismBatch(Strict):
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
+    basis_checks: dict[str, GramPanel | TabletPanel] = Field(default_factory=dict)
     registered_salt: RegisteredSalt | None = None
     glucose: GlucoseEvidence | None = None
     am404: AM404Evidence | None = None
@@ -685,6 +688,7 @@ class MechanismBatch(Strict):
         "tw-profile/72",
         "tw-profile/73",
         "tw-profile/74",
+        "tw-profile/75",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -774,6 +778,7 @@ class Profiles(Strict):
         "tw-profile/72",
         "tw-profile/73",
         "tw-profile/74",
+        "tw-profile/75",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -789,6 +794,7 @@ class Profiles(Strict):
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
+    basis_checks: dict[str, GramPanel | TabletPanel] = Field(default_factory=dict)
     registered_salt: RegisteredSalt | None = None
     glucose: GlucoseEvidence | None = None
     am404: AM404Evidence | None = None
@@ -943,6 +949,7 @@ class Profiles(Strict):
                 ("tw-profile/71", "tw-profile/72"),
                 ("tw-profile/72", "tw-profile/73"),
                 ("tw-profile/73", "tw-profile/74"),
+                ("tw-profile/74", "tw-profile/75"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1105,6 +1112,17 @@ class Profiles(Strict):
             result.citrate = deepcopy(batch.citrate)
         elif batch.citrate:
             raise ValueError("Unexpected citrate evidence")
+        if batch.version == "tw-profile/75":
+            if (
+                batch.entries
+                or self.basis_checks
+                or rows_digest([batch.model_dump(mode="json")["basis_checks"]])
+                != "d1ab017d372045975ac5990313f858a5d8dacca89987d5f87ae7353850c2cc62"
+            ):
+                raise ValueError("Changed unit evidence")
+            result.basis_checks = deepcopy(batch.basis_checks)
+        elif batch.basis_checks:
+            raise ValueError("Unexpected unit evidence")
         if batch.version == "tw-profile/74":
             if (
                 batch.entries
@@ -1365,6 +1383,7 @@ class Profiles(Strict):
             and not batch.compositions
             and not batch.botanicals
             and not batch.capsule_variants
+            and not batch.basis_checks
             and not batch.registered_salt
             and not batch.glucose
             and not batch.am404
@@ -2227,6 +2246,18 @@ class Profiles(Strict):
         timed = units.portions.get(record["permit"]) if units else None
         if portion is not None and (not timed or portion not in ("day", "night")):
             raise ValueError("No day/night evidence for permit")
+        basis_check = self.basis_checks.get(record["permit"])
+        if isinstance(basis_check, GramPanel):
+            if not basis_check.matches(record, result):
+                if result["mapping"] == "mapped":
+                    result["mapping"] = "ambiguous"
+                    result["formulation_stop"] = "basis_mismatch"
+                return result
+            result["basis_check"] = basis_check.model_dump(mode="json")
+            result["prior_page_stop"] = result.pop("page_stop")
+            result.pop("formulation_stop")
+            result["mapping"] = reason = "mapped"
+            variant = True
         if units and timed:
             changed = (
                 timed.conflict(record)
@@ -2241,6 +2272,13 @@ class Profiles(Strict):
                 return result
             if result["mapping"] == "mapped":
                 raise ValueError("A timed label must not be pooled")
+            if isinstance(basis_check, TabletPanel):
+                rebound = basis_check.bind(record, result, timed)
+                if rebound is None:
+                    result["formulation_stop"] = "column_version"
+                    return result
+                timed = rebound
+                result["basis_check"] = basis_check.model_dump(mode="json")
             if columns_check := self.column_checks.get(record["permit"]):
                 if not columns_check.matches(record):
                     result["formulation_stop"] = "column_version"
@@ -2265,6 +2303,8 @@ class Profiles(Strict):
                 variant = True
             elif not result.get("formulation_stop"):
                 result["formulation_stop"] = "unresolved_day_night"
+            if isinstance(basis_check, TabletPanel) and "page_stop" in result:
+                result["prior_page_stop"] = result.pop("page_stop")
         if self.maleate and (salt_panel := self.maleate.products.get(record["permit"])):
             if not salt_panel.matches(record, result):
                 if result["mapping"] == "mapped":

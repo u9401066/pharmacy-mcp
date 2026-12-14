@@ -186,6 +186,9 @@ async def replay():
     printed.add("衛署藥製字第031056號")
     b6 = "內衛藥製字第003159號"
     printed.add(b6)
+    gram = "衛署藥製字第020125號"
+    night_tablet = "衛署藥製字第049524號"
+    printed.add(gram)
     stops = {
         p: v
         for b in book.combinations
@@ -298,7 +301,12 @@ async def replay():
         product = data["products"][0]
         if product["mapping"] != expected:
             raise ValueError(f"Review mapping change for {permit}")
-        if permit in stops and permit not in printed and permit not in maleates:
+        if (
+            permit in stops
+            and permit not in printed
+            and permit not in maleates
+            and permit != night_tablet
+        ):
             stop = stops[permit]
             if (
                 product.get("page_stop") != stop.model_dump(mode="json")
@@ -1041,6 +1049,42 @@ async def replay():
                     raise ValueError("Incomplete package group")
                 multi["variant_rows"] = groups
             multi["package_review"] = product["package_review"]
+        if permit in (gram, night_tablet):
+            unit_check = book.basis_checks[permit]
+            refs = {(s.uri, s.version) for s in response.sources}
+            if (
+                product["basis_check"] != unit_check.model_dump(mode="json")
+                or not any(unit_check.next_step in w for w in response.warnings)
+                or any(
+                    (d.url, h) not in refs
+                    for d in unit_check.documents
+                    for h in (d.document_sha256, d.repeat_sha256)
+                )
+            ):
+                raise ValueError("Missing formula basis source")
+            multi["basis_check"] = product["basis_check"]
+            if permit == night_tablet:
+                if (
+                    product.get("prior_page_stop")
+                    != stops[permit].model_dump(mode="json")
+                    or product.get("formulation_stop") != "day_night"
+                ):
+                    raise ValueError("Changed tablet stop")
+                multi.update(
+                    prior_page_stop=product["prior_page_stop"],
+                    formulation_stop=product["formulation_stop"],
+                    timed_label=product["timed_label"],
+                )
+            if permit == gram:
+                if (
+                    product["prior_page_stop"] != stops[permit].model_dump(mode="json")
+                    or product["us_references"]
+                    or len(product["interaction_queries"]) != 9
+                    or {q["query"] for q in product["interaction_queries"]}
+                    != set(product["mechanisms"])
+                ):
+                    raise ValueError("Changed per-gram evidence")
+                multi["prior_page_stop"] = product["prior_page_stop"]
         if permit == b6:
             panel_b6 = book.registered_salt
             refs = {(s.uri, s.version) for s in response.sources}
@@ -1282,7 +1326,8 @@ async def replay():
         if permit in portions:
             evidence = portions[permit]
             if (
-                product.get("timed_label", {}).get("selectable") != bool(evidence.marks)
+                product.get("timed_label", {}).get("selectable")
+                != (bool(evidence.marks) or permit == night_tablet)
                 or product["mechanisms"]
                 or product["interaction_queries"]
                 or not {
@@ -1517,7 +1562,10 @@ async def replay():
                         else {}
                     ),
                 }
-                if permit in stops and permit not in printed and permit not in maleates
+                if permit in stops
+                and permit not in printed
+                and permit not in maleates
+                and permit != night_tablet
                 else {}
             ),
             **(
@@ -1620,7 +1668,12 @@ async def replay():
         ):
             raise ValueError("Changed snapshot for portion comparison")
         day, night = data["products"]
-        if evidence.marks:
+        if p == night_tablet and any(
+            x.get("basis_check") != book.basis_checks[p].model_dump(mode="json")
+            for x in (day, night)
+        ):
+            raise ValueError("Lost per-tablet evidence")
+        if evidence.marks or p == night_tablet:
             if data["comparison"]["status"] != "research_only" or len(
                 data["ddi"]
             ) != len(evidence.day_mg) + len(evidence.night_mg):

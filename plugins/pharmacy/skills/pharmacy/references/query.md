@@ -1,5 +1,7 @@
 # Minimal requests
 
+For basis_check, preserve per-gram amounts separately from container sizes. For day/night tablets ask which column applies. Only compare two explicit portions, and keep their interaction results separate.
+
 For registered_salt, cite the detailed prescription and prior_page_stop together. Keep the original spelling. Never use a vitamin class alone to assign a salt or transfer a permit-specific match to another product.
 
 Read glucose_evidence only for metformin. A shared reference label does not transfer this evidence to sitagliptin. Report endogenous glucose production by cohort, with uncertainty. Keep clearance, tracer uptake and subgroup effects separate.

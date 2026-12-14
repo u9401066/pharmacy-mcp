@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/74"
+    assert data["schema"] == "tw-profile/75"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -7105,4 +7105,410 @@ def test_b6_hydrochloride_requires_exact_product_and_registered_salt():
         assert not book.resolve(bad)["mechanisms"]
     batch.registered_salt.references["6019"].document_sha256 = "0" * 64
     with pytest.raises(ValueError, match="Changed registered salt"):
+        old.extend(batch, version)
+
+
+def test_unit_basis_is_not_a_package_and_night_rows_cannot_leak_to_day():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214aq")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214ar.json")
+    )
+    book = old.extend(batch, version)
+    gram = {
+        "permit": "衛署藥製字第020125號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 60004,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": '"華興"貝適可顆粒',
+                    "劑型": "內服顆粒劑",
+                    "有效日期": "2029/12/31",
+                    "申請商名稱": "華興化學製藥廠股份有限公司",
+                    "申請商統一編號": "59117998",
+                    "異動日期": "2024/11/25",
+                    "發證日期": "1980/01/07",
+                    "舊證字號": "",
+                    "英文品名": 'COLD GRANULE "H.H."',
+                    "製程": "",
+                    "製造商名稱": "華興化學製藥廠股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 23693,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": '"華興"貝適可顆粒',
+                    "劑型": "內服顆粒劑",
+                    "申請商名稱": "華興化學製藥廠股份有限公司",
+                    "申請商統一編號": "59117998",
+                    "異動日期": "2024/11/25",
+                    "發證日期": "1980/01/07",
+                    "英文品名": 'COLD GRANULE "H.H."',
+                    "藥品類別": "須由醫師處方使用",
+                    "製程": "",
+                    "製造商名稱": "華興化學製藥廠股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 12050,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_8a8bf025-27dd-4713-9b7e-50e517b2ddf5?c=2"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 81103,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "4.800000",
+                    "含量單位": "MG",
+                    "含量描述": "4.8",
+                    "成分代碼": "2808800110",
+                    "成分名稱": "CODEINE PHOSPHATE",
+                    "處方標示": "EACH PAKAGE (1GM) CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 81104,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "200.000000",
+                    "含量單位": "MG",
+                    "含量描述": "200",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH PAKAGE (1GM) CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 81105,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "150.000000",
+                    "含量單位": "MG",
+                    "含量描述": "150.0",
+                    "成分代碼": "2808600900",
+                    "成分名稱": "ETHENZAMIDE (ETHOXYBENZAMIDE)",
+                    "處方標示": "EACH PAKAGE (1GM) CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 81106,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "30.000000",
+                    "含量單位": "MG",
+                    "含量描述": "30.0",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "EACH PAKAGE (1GM) CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 81107,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "10.000000",
+                    "含量單位": "MG",
+                    "含量描述": "10.0",
+                    "成分代碼": "1212001813",
+                    "成分名稱": "DL-METHYLEPHEDRINE HCL",
+                    "處方標示": "EACH PAKAGE (1GM) CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 81108,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "69.000000",
+                    "含量單位": "MG",
+                    "含量描述": "69.0",
+                    "成分代碼": "4800002800",
+                    "成分名稱": "POTASSIUM GUAIACOLSULFONATE",
+                    "處方標示": "EACH PAKAGE (1GM) CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 81109,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "2.500000",
+                    "含量單位": "MG",
+                    "含量描述": "2.5",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "EACH PAKAGE (1GM) CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 81110,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "8.000000",
+                    "含量單位": "MG",
+                    "含量描述": "8.0",
+                    "成分代碼": "8810100800",
+                    "成分名稱": "THIAMINE DISULFIDE",
+                    "處方標示": "EACH PAKAGE (1GM) CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 81111,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "4.000000",
+                    "含量單位": "MG",
+                    "含量描述": "4.0",
+                    "成分代碼": "8810200400",
+                    "成分名稱": "RIBOFLAVIN (VIT B2)",
+                    "處方標示": "EACH PAKAGE (1GM) CONTAINS:",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [
+            {
+                "assertion": "affirmed",
+                "concept": "common_cold_symptom_relief",
+                "extractor": "exact-field-v2",
+                "field": "適應症",
+                "kind": "indication",
+                "origin": "permit_field",
+                "permit": "衛署藥製字第020125號",
+                "review": "unreviewed",
+                "row": 23693,
+                "source": 37,
+            }
+        ],
+        "facts_truncated": False,
+    }
+    prior = old.resolve(gram)
+    assert prior["formulation_stop"] == "basis_typo" and not prior["mechanisms"]
+    product = book.resolve(gram)
+    assert product["prior_page_stop"] == prior["page_stop"]
+    assert len(product["interaction_queries"]) == 9
+    check = product["basis_check"]
+    assert check["basis"] == "per_gram" and check["package_mg"] is None
+    assert check["bottle_g"] == [100, 500, 1000] and check["can_g"] == [1000]
+    assert check["printed_mg"]["2808800110"] == "4.8"
+    for field, value in (
+        ("處方標示", "EACH PACKAGE (1GM) CONTAINS:"),
+        ("含量單位", "GM"),
+        ("含量", "5.000000"),
+    ):
+        modified = deepcopy(gram)
+        next(e["attributes"] for e in modified["edges"] if e["source"] == 43)[field] = (
+            value
+        )
+        assert not book.resolve(modified)["mechanisms"]
+    tablet = {
+        "permit": "衛署藥製字第049524號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 57798,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": '"中美" 全日通日夜錠',
+                    "劑型": "錠劑",
+                    "有效日期": "2028/06/24",
+                    "申請商名稱": "中美兄弟製藥股份有限公司",
+                    "申請商統一編號": "58090015",
+                    "異動日期": "2023/05/02",
+                    "發證日期": "2008/06/24",
+                    "舊證字號": "",
+                    "英文品名": 'Chenton Day & Night Tablets "C.M."',
+                    "製程": "",
+                    "製造商名稱": "中美兄弟製藥股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 21845,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": '"中美" 全日通日夜錠',
+                    "劑型": "錠劑",
+                    "申請商名稱": "中美兄弟製藥股份有限公司",
+                    "申請商統一編號": "58090015",
+                    "異動日期": "2023/05/02",
+                    "發證日期": "2008/06/24",
+                    "英文品名": 'Chenton Day & Night Tablets "C.M."',
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "中美兄弟製藥股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 23770,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/6c8ab930-8a9f-4790-a90b-d200977f70d4_0?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/6c8ab930-8a9f-4790-a90b-d200977f70d4_1?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/6c8ab930-8a9f-4790-a90b-d200977f70d4_2?c=2",
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6b88a7b6-c70d-4952-b68f-e881e804d4e1?c=2"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 5261,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "30.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "1212002610",
+                    "成分名稱": "PSEUDOEPHEDRINE HCL",
+                    "處方標示": "Each Day tablet contains",
+                },
+            },
+            {
+                "source": 43,
+                "row": 5262,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "500.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "Each Day tablet contains",
+                },
+            },
+            {
+                "source": 43,
+                "row": 5263,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "2.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "Each Night Tablet contains?G",
+                },
+            },
+            {
+                "source": 43,
+                "row": 5264,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "30.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "1212002610",
+                    "成分名稱": "PSEUDOEPHEDRINE HCL",
+                    "處方標示": "Each Night Tablet contains?G",
+                },
+            },
+            {
+                "source": 43,
+                "row": 5265,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "500.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "Each Night Tablet contains?G",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [
+            {
+                "assertion": "affirmed",
+                "concept": "common_cold_symptom_relief",
+                "extractor": "exact-field-v2",
+                "field": "適應症",
+                "kind": "indication",
+                "origin": "permit_field",
+                "permit": "衛署藥製字第049524號",
+                "review": "unreviewed",
+                "row": 21845,
+                "source": 37,
+            }
+        ],
+        "facts_truncated": False,
+    }
+    assert not old.resolve(tablet, "night")["interaction_queries"]
+    whole = book.resolve(tablet)
+    assert whole["timed_label"]["selectable"] and whole["mapping"] == "ambiguous"
+    assert whole["prior_page_stop"] == old.resolve(tablet)["page_stop"]
+    assert not whole["mechanisms"] and not whole["interaction_queries"]
+    day = book.resolve(tablet, "day")
+    night = book.resolve(tablet, "night")
+    assert set(day["mechanisms"]) == {"acetaminophen", "pseudoephedrine"}
+    assert set(night["mechanisms"]) == set(day["mechanisms"]) | {"chlorpheniramine"}
+    assert all(
+        c["raw"]["處方標示"] == "Each Night Tablet contains?G"
+        for c in night["components"]
+    )
+    assert not old.resolve(tablet, "day")["mechanisms"]
+    for source, key, value in (
+        (39, "box_urls", []),
+        (37, "劑型", "膜衣錠"),
+        (43, "含量", "13.000000"),
+        (43, "處方標示", "Each Night Tablet contains"),
+    ):
+        bad = deepcopy(tablet)
+        next(
+            e["attributes"]
+            for e in bad["edges"]
+            if e["source"] == source
+            and (source != 43 or e["attributes"]["處方標示"].endswith("?G"))
+        )[key] = value
+        for part in ("day", "night"):
+            assert not book.resolve(bad, part)["interaction_queries"]
+    batch.basis_checks[tablet["permit"]].marks = ("day", "night")
+    with pytest.raises(ValueError, match="Changed unit evidence"):
         old.extend(batch, version)

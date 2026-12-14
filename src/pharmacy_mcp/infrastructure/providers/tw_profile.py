@@ -131,6 +131,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214ao",
         "20261214ap",
         "20261214aq",
+        "20261214ar",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -272,6 +273,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214ar"
+                and hashlib.sha256(raw).hexdigest()
+                != "f0cc000d4618952ea9f1f2e9924ae5770f14912a33d4ced22f0fa19389c98ec5"
+            ):
+                raise ValueError("Changed unit source")
             if (
                 key == "20261214aq"
                 and hashlib.sha256(raw).hexdigest()
@@ -899,12 +906,13 @@ class TaiwanProfileProvider:
                         + p["portion"]
                         + "。整張藥證仍不可合併推論。"
                     )
-                else:
+                elif "basis_check" not in p:
                     warnings.append(p["permit"] + " " + unit["stop"])
             if (
                 spelling := p.get("spelling_check")
                 or p.get("permit_imprint")
                 or p.get("registered_salt")
+                or p.get("basis_check")
             ):
                 for panel in [*spelling["documents"], *spelling.get("history", [])]:
                     for key in ("document_sha256", "repeat_sha256"):

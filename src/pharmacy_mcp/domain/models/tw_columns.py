@@ -521,3 +521,60 @@ class RegisteredSalt(BoundPanel):
                 for r in rows
             )
         )
+
+
+class GramPanel(Imprint):
+    """A declared gram is a composition basis, not a dispensing unit."""
+
+    prior_stop: Literal["basis_typo"]
+    basis: Literal["per_gram"]
+    registered_basis: str
+    bottle_g: list[int]
+    can_g: list[int]
+    package_mg: None
+
+    def matches(self, record: dict[str, Any], result: dict[str, Any]) -> bool:
+        return (
+            self.stop is None
+            and len(self.documents) == 1
+            and self.printed_manufacturer == self.registered_manufacturer
+            and self._matches_rows(record, result, 9, self.registered_basis)
+        )
+
+
+class TabletPanel(BoundPanel):
+    prior_stop: Literal["day_night"]
+    basis: Literal["tablet"]
+    scope: Literal["separate_columns_only"]
+    jurisdiction: Literal["TW"]
+    effective_on: None
+    review: Literal["unreviewed"]
+    title: str
+    form: str
+    registered_manufacturer: str
+    manufacturer_rows: dict[Digest, int]
+    marks: tuple[str, str]
+    day_mg: dict[Code, str]
+    night_mg: dict[Code, str]
+
+    def bind(
+        self, record: dict[str, Any], result: dict[str, Any], timed: TimedLabel
+    ) -> TimedLabel | None:
+        if (
+            not self.matches(record, result)
+            or timed.marks
+            or timed.day_mg != self.day_mg
+            or timed.night_mg != self.night_mg
+            or self.basis != timed.basis
+            or [
+                e["attributes"]["box_urls"]
+                for e in record["edges"]
+                if e["source"] == 39
+            ]
+            != [[d.url for d in self.documents[1:]]]
+            or self.documents[0].document_sha256
+            != timed.documents[0].latest.document_sha256
+        ):
+            return None
+        # Match the complete raw strings, including the unidentified suffix.
+        return timed.model_copy(update={"marks": self.marks, "stop": self.next_step})

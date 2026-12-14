@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[日錠和夜錠的成分有何不同？](../docs/curation.md#formula-basis) 049524 的夜錠多了 chlorpheniramine maleate。指定日夜欄可比較，未指定時停止。020125 則按每公克核對九項成分，瓶裝與罐裝規格另列。
+
 [藥盒只寫 Vitamin B6，能認定是哪種成分嗎？](../docs/curation.md#registered-salt) 003159 可從詳細處方追到鹽型。保留仿單拼字、登記原名及對照來源，遇到同碼的 040707 仍停止。
 
 [健保品名交叉查找](../docs/source-discovery.md#nhi-title-leads)會列出同名異證、舊證字號與歷次給付紀錄。名稱相同只作查證線索。
@@ -12,7 +14,7 @@ Updated: 2026-12-14
 
 [追查 acetaminophen 的代謝物 AM404](../docs/curation.md#am404)。人體腦脊髓液、動物行為與細胞通道研究各自記錄。774 張已映射藥證可沿用研究，人體止痛標的仍未確立。
 
-[依成分安排藥理研究](../docs/curation.md#target-followup)。929 張未指定單一標的的藥證中，320 張僅一項待查，609 張有多項。可追查既有受體研究、仿單章節與未解差異。
+[依成分安排藥理研究](../docs/curation.md#target-followup)。930 張未指定單一標的的藥證中，320 張僅一項待查，610 張有多項。可追查既有受體研究、仿單章節與未解差異。
 
 [從仿單與外盒核對藥證](../docs/curation.md#cross-checked-imprints)。上讚感冒液可查六項成分。免風寧液有兩版製造廠記載，保留兩份原文差異，暫停整證推論。
 
@@ -82,7 +84,7 @@ Updated: 2026-12-14
 
 [膠囊殼與有效成分](../docs/curation.md#capsule-shell)把生達的 11 列登記分成 6 種有效成分及 5 種膠殼材料。固定群組達 1,203/1,402。另有一張複方錠的抗壞血酸含量不符，保留停查。
 
-[歷史重建](../docs/curation.md#固定分母驗收)涵蓋第 3 至 74 版共 72 份凍結報告。用 tw_gap_history.py plan 核對既有指紋和逐版退步。
+[歷史重建](../docs/curation.md#固定分母驗收)涵蓋第 3 至 75 版共 73 份凍結報告。用 tw_gap_history.py plan 核對既有指紋和逐版退步。
 
 [製劑重量與成分量](../docs/curation.md#prepared-materials)讓 Agent 分辨衛克感每顆 209.91 mg 原料中的 200 mg 乙醯胺酚。固定群組 1,202/1,402，衛格熱飲的包衣組成仍待核對。
 

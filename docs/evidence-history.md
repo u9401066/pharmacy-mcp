@@ -2,6 +2,8 @@
 
 下列各項為當批結論，依新到舊排列，保留當時的分母與待辦。最新查詢與驗收方式見[資料維運](curation.md)。
 
+[藥盒只寫 Vitamin B6，能認定是哪種成分嗎？](curation.md#registered-salt) 003159 可從詳細處方追到鹽型。保留仿單拼字、登記原名及對照來源，遇到同碼的 040707 仍停止。
+
 [為什麼 Metformin 降血糖時，內生性葡萄糖生成可能上升？](curation.md#glucose-kinetics) 七篇研究分開記錄生成、清除和腸道示蹤。131 張已映射藥證可查研究條件及未解差異。
 
 [追查 acetaminophen 的代謝物 AM404](curation.md#am404)。人體腦脊髓液、動物行為與細胞通道研究各自記錄。774 張已映射藥證可沿用研究，人體止痛標的仍未確立。
@@ -196,6 +198,8 @@
 ## English
 
 Each entry records the evidence and limits at the time of that update, newest first. See [curation](curation.md) for the current baseline and replay instructions.
+
+[Which form of vitamin B6 is in this capsule?](curation.md#registered-salt) The detailed prescription for permit 003159 specifies a salt. The box alone does not. Inspect the registry names and original spelling before answering.
 
 [Does metformin always reduce endogenous glucose production?](curation.md#glucose-kinetics) Seven studies distinguish glucose production, clearance and intestinal imaging. Compare their results across 131 mapped permits.
 

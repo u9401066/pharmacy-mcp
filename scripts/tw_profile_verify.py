@@ -1388,8 +1388,14 @@ def verify_imprints(folder, book):
     import io
     import zipfile
 
-    for permit, check in book.imprints.items():
+    panels = book.imprints | book.basis_checks
+    for permit, check in panels.items():
         for i, doc in enumerate(check.documents):
+            if permit in book.basis_checks and (
+                doc.document_sha256 != doc.repeat_sha256
+                or doc.observed_at >= doc.rechecked_at
+            ):
+                raise ValueError("Review unit observations")
             for tag, h in (
                 ("first", doc.document_sha256),
                 ("again", doc.repeat_sha256),
@@ -1398,7 +1404,7 @@ def verify_imprints(folder, book):
                 if not b.startswith(b"%PDF-") or sha256(b).hexdigest() != h:
                     raise ValueError("Changed permit imprint " + permit)
     # r4 lacks manufacturer edges, so replay against both pinned raw exports.
-    exports = {h for check in book.imprints.values() for h in check.manufacturer_rows}
+    exports = {h for check in panels.values() for h in check.manufacturer_rows}
     for h in exports:
         path = folder / f"imprint-{h}.zip"
         if sha256(path.read_bytes()).hexdigest() != h:
@@ -1409,19 +1415,28 @@ def verify_imprints(folder, book):
             with io.TextIOWrapper(z.open(name), encoding="utf-8-sig") as src:
                 for index, row in enumerate(csv.DictReader(src), 2):
                     permit = row["許可證字號"]
-                    if permit not in book.imprints:
+                    if permit not in panels:
                         continue
-                    check = book.imprints[permit]
+                    check = panels[permit]
                     if (
                         permit in seen
                         or check.manufacturer_rows[h] != index
                         or row["製造商名稱"] != check.registered_manufacturer
                         or row["劑型"] != check.form
                         or row["中文品名"] != check.title
+                        or (
+                            permit == "衛署藥製字第020125號"
+                            and sorted(row["包裝"].split(";;"))
+                            != sorted(["罐裝", "瓶裝"])
+                        )
+                        or (
+                            permit == "衛署藥製字第049524號"
+                            and row["包裝"] != "PTP 鋁箔盒裝"
+                        )
                     ):
                         raise ValueError("Changed TFDA 37 imprint " + permit)
                     seen.add(permit)
-            if seen != book.imprints.keys():
+            if seen != panels.keys():
                 raise ValueError("Missing permit imprint")
 
 

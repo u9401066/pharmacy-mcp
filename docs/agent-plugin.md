@@ -129,6 +129,8 @@ Graphviz 只用於渲染。圖會合併相同顯示內容並節錄長文字，�
 
 ## tw-profile
 
+讀到 basis_check 時，先核對[成分計量基準](curation.md#formula-basis)。020125 只提供每公克成分，不能當成每瓶或每包。049524 須指定 day 或 night，夜錠另列的 chlorpheniramine 不得套給日錠。
+
 日夜產品須先確認實際的錠別或包別。保留整證查詢，從 `products[].timed_label.selectable` 讀取能否分欄。指定 `portion` 查第一張，`compare_portion` 查第二張，分別接受 `day` 或 `night`。不從查詢時間、另一側或品名猜測。只有兩欄相異才能以同證號比較。
 
 ```json
