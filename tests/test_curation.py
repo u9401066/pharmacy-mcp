@@ -193,6 +193,18 @@ def test_gap_history_preserves_frozen_rows_and_rejects_changed_indices(
             assert restored == (AUDITS / name).read_bytes()
         (tmp_path / name).write_bytes(restored)
     assert history.pack(tmp_path) == raw
+    # The Git checkout can build the pinned index from individual reports alone.
+    (tmp_path / history.HISTORY).unlink()
+    assert history.history_bytes(tmp_path) == raw
+    changed_report = tmp_path / history.REPORTS[-1]
+    frozen = changed_report.read_bytes()
+    changed_report.write_bytes(
+        frozen.replace(b'"indexed_at": "', b'"indexed_at": "other-')
+    )
+    with pytest.raises(ValueError, match="Changed history archive"):
+        history.history_bytes(tmp_path)
+    changed_report.write_bytes(frozen)
+    (tmp_path / history.HISTORY).write_bytes(raw)
     name = history.REPORTS[0]
     changed = json.loads(raw)
     indices = changed["reports"][name]["report"]["gaps"]
@@ -232,7 +244,7 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     path = tmp_path / history.HISTORY
     path.write_bytes(history.history_bytes(AUDITS))
     latest = history.REPORTS[-1]
-    assert latest == "tw-profile-gaps-r4-v49.json"
+    assert latest == "tw-profile-gaps-r4-v51.json"
     restored, _ = OPS["read"](tmp_path / latest)
     by_permit = {row["permit"]: row for row in restored["gaps"]}
     assert "衛署藥輸字第024428號" not in by_permit
@@ -241,6 +253,10 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     assert by_permit["衛署藥輸字第024045號"]["missing_codes"] == ["4800003310"]
     assert "衛署藥製字第049630號" not in by_permit
     assert "衛署藥製字第042650號" not in by_permit
+    assert "衛署藥製字第029248號" not in by_permit
+    assert "amount_conflict" in by_permit["衛署藥製字第055986號"]["stop_reasons"]
+    assert "衛部藥輸字第026856號" not in by_permit
+    assert "衛部藥輸字第028241號" not in by_permit
     assert "name_conflict" in by_permit["衛署藥製字第027096號"]["stop_reasons"]
     name = "tw-profile-gaps-r4-v35.json"
     report, digest = OPS["read"](tmp_path / name)

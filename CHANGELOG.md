@@ -10,7 +10,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ### Added
 - [Two Kaigen products](docs/curation.md#botanical-powders) distinguish botanical powders from individual compounds. Both retain discrepancies between unit and daily amounts. Coverage reaches 1,205/1,402.
 - [Capsule shell evidence](docs/curation.md#capsule-shell) separates six active ingredients from five shell materials. Coverage reaches 1,203/1,402. A separate caplet stops on conflicting ascorbic acid amounts.
-- [History restoration](docs/curation.md#固定分母驗收) covers the 47 original gap reports from versions 3 through 49.
+- [History restoration](docs/curation.md#固定分母驗收) rebuilds the index from 49 frozen reports for versions 3 through 51 and checks the pinned digest before packaging.
 - [Prepared materials](docs/curation.md#prepared-materials) separate 209.91 mg of a registered preparation from 200 mg of acetaminophen per capsule. Coverage reaches 1,202/1,402. A powder with an unresolved coating stays on hold.
 - [Glycyrrhizic acid](docs/curation.md#experimental-binding) adds one verified ingredient mapping to the fixed cohort (1,201/1,402). Two experimental studies retain their scope. A different product stops at an additional ingredient on the insert.
 - The source distribution and wheel now share a [lossless profile archive](docs/curation.md#profile-archive). Each release checks every reconstructed batch against the staged originals.
