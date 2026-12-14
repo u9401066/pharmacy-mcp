@@ -1383,14 +1383,113 @@ def verify_maleate(folder, book):
         print(permit, panel.stop or "maleate names")
 
 
+def verify_maker(folder, permit, panel):
+    import csv
+    import io
+    import zipfile
+
+    for db, number, digest, line in [
+        (
+            "r4",
+            36,
+            "d2c9a9e17e7efc539f8e355a387841ad6e972a19c735438641b47294f6c0c1af",
+            56031,
+        ),
+        ("r4", 37, list(panel.signatures)[0], 19935),
+        ("r12", 37, list(panel.signatures)[1], 18826),
+    ]:
+        path = folder / f"maker-{db}-{number}.zip"
+        if sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError("Changed manufacturer export")
+        with zipfile.ZipFile(path) as z, z.open(f"{number}_2.csv") as raw:
+            rows = csv.DictReader(io.TextIOWrapper(raw, encoding="utf-8-sig"))
+            hits = [
+                (i, row["製造商名稱"])
+                for i, row in enumerate(rows, 1)
+                if row["許可證字號"] == permit
+            ]
+            if hits != [(line, "旭能醫藥生技股份有限公司")]:
+                raise ValueError("Changed registered manufacturer")
+
+
+def verify_unit_conflict(permit, panel, pages, pdf):
+    from decimal import Decimal
+
+    from tw_insert_history import pair
+    from tw_small_products import extract
+
+    history = panel.documents[1]
+    if pair(permit, *pages)["links"] != [
+        {"url": history.url, "filename": history.locator.split()[0]}
+    ]:
+        raise ValueError("Changed historical link")
+    names = [
+        "Acetaminophen",
+        "Chlorpheniraminemaleate",
+        "Caffeineanhydrous",
+        "Dextromethorphanhydrobromide",
+        "ThiamineHydrochloride",
+        "DL-Methylephedrinehydrochloride",
+        "Riboflavin",
+        "PotassiumGuaiacolsulfonate",
+    ]
+    amounts = {key: Decimal(value) for key, value in panel.printed_mg.items()}
+    expected = list(zip(names, panel.printed_mg.values(), strict=True))
+
+    def ingredients(text):
+        return re.findall(r"([A-Za-z-]+)\.{2,}([0-9.]+)mg", text)
+
+    for raw in pages:
+        html = raw.decode("utf-8-sig")
+        active = extract(permit, raw)
+        rows = [
+            re.findall(r'<td data-label="[^"]+">([^<]*)</td>', r)
+            for r in re.findall(r"<tr>(.*?)</tr>", html, re.S)
+            if 'data-label="成分代碼"' in r
+        ]
+        if (
+            "好安感冒維他命膠囊" not in html
+            or html.count("<td>EACH CAPSULE CONTAINS:</td>") != 1
+            or sha256(active.encode()).hexdigest()
+            != "eb5f504bcef165ecae3ae4148e656d6a0571747d32c918fafdfd1683a04184f0"
+            or ingredients(active) != expected
+            or len(rows) != 8
+            or {
+                k: Decimal(value)
+                for role, k, _, value, _, unit in rows
+                if role == "主成分" and unit == "MG"
+            }
+            != amounts
+        ):
+            raise ValueError("Changed capsule composition")
+    text = run(
+        ["pdftotext", "-layout", "-f", "1", "-l", "1", "-", "-"],
+        input=pdf,
+        capture_output=True,
+        check=True,
+    ).stdout.decode()
+    text = "".join(text.split())
+    if (
+        permit not in text
+        or "感冒維他命膠囊" not in text
+        or "【成分】每錠含" not in text
+        or ingredients(text.split("其他成分")[0]) != expected
+    ):
+        raise ValueError("Changed historical unit or composition")
+
+
 def verify_comparisons(folder, book):
     from tw_small_products import extract
 
     for permit, panel in (book.comparisons | book.payment_checks).items():
         payment = panel.payment
         salt = payment and permit in book.comparisons
-        extension = "html" if salt else "pdf"
+        conflict = panel.stop == "historical_unit_conflict"
+        pages = []
+        if panel.stop == "manufacturer_conflict":
+            verify_maker(folder, permit, panel)
         for i, doc in enumerate(panel.documents):
+            extension = "html" if salt or (conflict and i == 0) else "pdf"
             if doc.observed_at >= doc.rechecked_at:
                 raise ValueError("Invalid comparison capture order")
             for tag, expected in (
@@ -1402,7 +1501,9 @@ def verify_comparisons(folder, book):
                 ).read_bytes()
                 if sha256(body).hexdigest() != expected:
                     raise ValueError("Changed comparison source")
-                if salt:
+                if conflict and i == 0:
+                    pages.append(body)
+                elif salt:
                     section = extract(permit, body)
                     if sha256(
                         section.encode()
@@ -1415,6 +1516,8 @@ def verify_comparisons(folder, book):
                     or doc.document_sha256 != doc.repeat_sha256
                 ):
                     raise ValueError("Changed comparison PDF")
+                elif conflict and tag == "again":
+                    verify_unit_conflict(permit, panel, pages, body)
         if payment:
             verify_payment(folder, payment, salt)
 

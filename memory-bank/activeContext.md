@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[v79](../docs/curation.md#label-conflicts) 待查 027096 單位勘誤及 046615 製造廠核准變更。兩份同內容的歷史 PDF 只算一份。核對檔 v4 由 read_report 無損讀取 22 份。
+
 [r12](../docs/organization-history.md#recall-names) 只改本機回收公告欄位及索引，保留 r11、r4 及健保 r2。027096 在兩期公告有不同品名及持有者。查主管機關核定版本，不推定移轉日期。
 
 [第 78 版](../docs/curation.md#registered-formula)以兩版詳細處方、歷史 PDF 文字層及同證包裝核對 017299。兩份電子成分段仍有差異。另查 032043、035036、015280 的歷史影像無法單憑字形消除疑義，待文字版或核准勘誤。

@@ -6,10 +6,10 @@ from hashlib import sha256
 from pathlib import Path
 
 AUDITS = Path(__file__).resolve().parents[1] / "docs/architecture/audits"
-LAST_VERSION = 78
+LAST_VERSION = 79
 HISTORY = f"tw-gap-history-r4-v3-{LAST_VERSION}.json"
 COMPRESSED = HISTORY + ".xz"
-HISTORY_SHA256 = "cc3c07cb4d9675007a894f47da3043581817a7fb0350ae4b400ba92e029f1769"
+HISTORY_SHA256 = "247aa4c34a11d3230640628487048ae8aa76ca7518d62e556b3cb8207ceef47d"
 MAX_BYTES = 2 * 1024 * 1024
 
 
@@ -167,9 +167,11 @@ LEDGERS = (
     "tw-20261214-labels-r11.json",
     "tw-20261214-recheck-r11.json",
     "tw-20261214-page-observations.json",
+    "tw-small-products-r11-v19.json",
+    "tw-extract-recheck-r11-v51.json",
 )
-LEDGER_ARCHIVE = "tw-formulation-ledgers-v3.json.xz"
-LEDGER_SHA256 = "ab7c5dbc871362782cc0c8b3e847f7a948acffa9825bcb48987babab227c6dd5"
+LEDGER_ARCHIVE = "tw-formulation-ledgers-v4.json.xz"
+LEDGER_SHA256 = "2ce426a1b5a65351841e4e6ffbceb25a51cd012dd40ff7d647c31ecadebb54aa"
 
 
 def check_ledgers(raw):

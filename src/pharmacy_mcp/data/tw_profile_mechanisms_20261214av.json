@@ -1,0 +1,103 @@
+{
+  "version": "tw-profile/79",
+  "base_sha256": "a941f6a3b9e0f6b53d7d898fa56faede322e54d659c75f98cfa494bc02a8f856",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "comparisons": {
+    "衛署藥製字第027096號": {
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第027096號",
+          "document_sha256": "0352a75264fc94d40724f9cdef6f02b09b860e21a649b5775f8087ac03d1fefa",
+          "observed_at": "2026-12-14T18:29:41.527988Z",
+          "locator": "1.1、詳細處方、歷史仿單",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T18:30:08.634323Z",
+          "repeat_sha256": "c9aa851e37827d0742d53c6a251c30a988ec3a763bf6ec44e1fdc23db496bf20"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f20b99fa-7115-4411-928c-e0984a3d6ef5",
+          "document_sha256": "c8695f0c4626dbad9b49849d2c49f95b5e0c00c4ee9b1bc8dc461a37ad956fb1",
+          "observed_at": "2026-12-14T18:30:23.805463Z",
+          "locator": "諾得感冒維他命膠囊-仿單-108-02-18.pdf p.1 成分",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T18:30:26.171307Z",
+          "repeat_sha256": "c8695f0c4626dbad9b49849d2c49f95b5e0c00c4ee9b1bc8dc461a37ad956fb1"
+        }
+      ],
+      "signatures": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "2cff72a6d845e39515b8524eecde3456035ca2ec0d98b499b7c58c6bbdfe7a99",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "2aad7ad8c4e63e40ca6c505076b4a0e1c939b0cc314770239039a7ea8d41d2a4"
+      },
+      "prior_stop": "name_conflict",
+      "finding": "好安 1.1 未寫基準，詳細處方列每粒。諾得舊仿單標題為膠囊，成分欄寫每錠含。八項數值相同。",
+      "next_step": "查核定版、品名變更日及單位勘誤。勿將每錠換成每粒。",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "scope": "source_only",
+      "stop": "historical_unit_conflict",
+      "basis_by_document": [
+        null,
+        "per_tablet"
+      ],
+      "printed_mg": {
+        "2808000100": "300",
+        "0400000810": "2.5",
+        "2820000450": "30",
+        "4800001010": "15",
+        "8810100900": "8",
+        "1212001813": "10",
+        "8810200400": "4",
+        "4800002800": "60"
+      },
+      "payment": null
+    },
+    "衛署藥製字第046615號": {
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f70c7fb8-3690-4732-8cdf-a40fa620e710?c=2",
+          "document_sha256": "f1203b0491aeec8e8f2a76622ee7aa2c08665156e48b1cd36d1180370793a010",
+          "observed_at": "2026-12-14T18:29:45.653291Z",
+          "locator": "p.1 主成份、製造廠",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T18:30:00.404962Z",
+          "repeat_sha256": "f1203b0491aeec8e8f2a76622ee7aa2c08665156e48b1cd36d1180370793a010"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/53e41c84-1077-4251-a30f-54fffb2b9e53_0?c=2",
+          "document_sha256": "21e6fbbac59e87575efc6964742f351e7911b7f1a552e6b94099f9ce02e8b380",
+          "observed_at": "2026-12-14T18:29:46.808425Z",
+          "locator": "p.1 展開圖主成份、製造廠",
+          "role": "active_list",
+          "rechecked_at": "2026-12-14T18:30:04.161630Z",
+          "repeat_sha256": "21e6fbbac59e87575efc6964742f351e7911b7f1a552e6b94099f9ce02e8b380"
+        }
+      ],
+      "signatures": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "d630befb3edef1e887d1a1debe87c11c2244f08bb0b1332b702ea02689e2abdd",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "89802295e519f430bc6a80206e75ff7fbe4e33d74c80a7a44761b514a6420f10"
+      },
+      "prior_stop": "missing_basis",
+      "finding": "仿單與外盒印歐帕生技醫藥股份有限公司，TFDA 36、37 列旭能醫藥生技股份有限公司。",
+      "next_step": "查製造廠核准變更日與同版每錠標示，勿推定更名或沿用舊處方。",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "scope": "source_only",
+      "stop": "manufacturer_conflict",
+      "basis_by_document": [
+        "per_tablet",
+        null
+      ],
+      "printed_mg": {
+        "2808000100": "320",
+        "0400000813": "1.6",
+        "4800001010": "12",
+        "1212002610": "28",
+        "2820000450": "28"
+      },
+      "payment": null
+    }
+  }
+}

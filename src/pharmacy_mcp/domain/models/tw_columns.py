@@ -630,9 +630,15 @@ class PanelComparison(BoundPanel):
     effective_on: None
     review: Literal["unreviewed"]
     scope: Literal["source_only"]
-    prior_stop: Literal["missing_basis"]
-    stop: Literal["edition_unknown", "registry_basis_blank", "payment_salt_conflict"]
-    basis_by_document: list[Literal["per_capsule", "per_ml"] | None]
+    prior_stop: Literal["missing_basis", "name_conflict"]
+    stop: Literal[
+        "edition_unknown",
+        "registry_basis_blank",
+        "payment_salt_conflict",
+        "historical_unit_conflict",
+        "manufacturer_conflict",
+    ]
+    basis_by_document: list[Literal["per_capsule", "per_ml", "per_tablet"] | None]
     printed_mg: dict[Code, str]
     payment: PaymentSalt | None
 

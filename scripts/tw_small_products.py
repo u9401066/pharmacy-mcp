@@ -129,7 +129,7 @@ def check_file(path, meta):
 
 
 def verify(args):
-    raw = (AUDITS / "tw-small-products-r11-v19.json").read_bytes()
+    raw = read_report(AUDITS, "tw-small-products-r11-v19.json")
     baseline = read_report(AUDITS, "tw-profile-gaps-r4-v18.json")
     report = json.loads(raw)
     if (

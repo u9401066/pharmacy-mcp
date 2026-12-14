@@ -698,6 +698,7 @@ class MechanismBatch(Strict):
         "tw-profile/76",
         "tw-profile/77",
         "tw-profile/78",
+        "tw-profile/79",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -791,6 +792,7 @@ class Profiles(Strict):
         "tw-profile/76",
         "tw-profile/77",
         "tw-profile/78",
+        "tw-profile/79",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -968,6 +970,7 @@ class Profiles(Strict):
                 ("tw-profile/75", "tw-profile/76"),
                 ("tw-profile/76", "tw-profile/77"),
                 ("tw-profile/77", "tw-profile/78"),
+                ("tw-profile/78", "tw-profile/79"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1162,6 +1165,15 @@ class Profiles(Strict):
             ):
                 raise ValueError("Changed comparison evidence")
             result.comparisons = deepcopy(batch.comparisons)
+        elif batch.version == "tw-profile/79":
+            if (
+                batch.entries
+                or self.comparisons.keys() & batch.comparisons.keys()
+                or rows_digest([batch.model_dump(mode="json")["comparisons"]])
+                != "e9152ea70cc8c162f34d63afd83a1d1755536517088802b796c12006357d68e8"
+            ):
+                raise ValueError("Changed comparison evidence")
+            result.comparisons.update(deepcopy(batch.comparisons))
         elif batch.comparisons:
             raise ValueError("Unexpected comparison evidence")
         if batch.version == "tw-profile/75":

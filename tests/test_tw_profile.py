@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/78"
+    assert data["schema"] == "tw-profile/79"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -8177,4 +8177,41 @@ def test_registered_prescription_requires_both_versions_and_all_five_rows():
         assert not rejected["interaction_queries"] and not rejected["mechanisms"]
     batch.prescription.history[0].printed = rx["pdf_text"]
     with pytest.raises(ValueError, match="Changed detailed prescription"):
+        old.extend(batch, version)
+
+
+def test_conflicting_labels_are_additive_and_never_overwrite_earlier_panels():
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214au")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214av.json")
+    )
+    before = set(old.comparisons)
+    book = old.extend(batch, version)
+    assert set(old.comparisons) == before
+    assert set(book.comparisons) == before | set(batch.comparisons)
+    unit = book.comparisons["衛署藥製字第027096號"]
+    maker = book.comparisons["衛署藥製字第046615號"]
+    assert unit.prior_stop == "name_conflict" and unit.basis_by_document == [
+        None,
+        "per_tablet",
+    ]
+    assert maker.prior_stop == "missing_basis" and maker.basis_by_document == [
+        "per_tablet",
+        None,
+    ]
+    for panel in (unit, maker):
+        record = {
+            "formula_exports": {"37": next(iter(panel.signatures))},
+            "edges": [],
+            "edges_truncated": False,
+            "facts_truncated": False,
+        }
+        assert not panel.matches(
+            record, {"formulation_stop": panel.prior_stop, "mapping": "ambiguous"}
+        )
+    batch.comparisons["衛署藥製字第027096號"].basis_by_document[1] = "per_capsule"
+    with pytest.raises(ValueError, match="Changed comparison evidence"):
         old.extend(batch, version)

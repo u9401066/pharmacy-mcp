@@ -17,7 +17,7 @@ PIN = "52747f12af1c3f4925157d778b0a157624161d9b5a2b4157847d794d753f69ed"
 
 
 def baseline():
-    raw = (AUDITS / "tw-extract-recheck-r11-v51.json").read_bytes()
+    raw = read_report(AUDITS, "tw-extract-recheck-r11-v51.json")
     report = read_report(AUDITS, "tw-profile-gaps-r4-v51.json")
     data = json.loads(raw)
     gaps = json.loads(report)
