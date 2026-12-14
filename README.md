@@ -12,6 +12,8 @@ Pharmacy helps agents trace a Taiwan product to its ingredients, investigate
 interaction mechanisms and check what the underlying studies actually measured.
 The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
+[What belongs in a shared drug knowledge base?](docs/agent-evaluation.md#knowledge-scope) Prioritize traceable facts that change an answer across tools. See how formulation differences and the antibiotic catalog guide that choice.
+
 [Does a change in cough reflex mean patients cough less?](docs/curation.md#endpoint-evidence) Compare 003241 and 003809. Separate provoked cough, spontaneous symptoms and mucus clearance. The studies cannot rank the two drugs.
 
 [Can an agent tell an observed interaction from a prediction?](docs/architecture/ddi-evidence.md#registry-signals) Follow Taiwan permit 001535 to noscapine. Two human probe results, Swedish and Norwegian reports and two models answer different questions. The Swedish source disagrees on day five versus day six. Both readings remain visible.

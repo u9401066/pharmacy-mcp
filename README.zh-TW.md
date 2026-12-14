@@ -10,6 +10,8 @@
 
 Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用機制追到原始研究，判斷哪些問題有證據、哪些仍有爭議。Plugin 使用 MCP SDK，與 CLI、Python 共用查詢及證據規則。
 
+[哪一層知識值得長期維護？](docs/agent-evaluation.md#knowledge-scope) 優先整理能改變判斷、可回查且能跨工具重用的藥品事實。以製劑差異和抗生素目錄示範怎麼決定收錄深度。
+
 [咳嗽反射改變，患者的咳嗽也改善嗎？](docs/curation.md#endpoint-evidence) 比較 003241 和 003809，分開查看誘發咳嗽、自然咳嗽與痰液清除的研究。研究條件不同，無法由此排列兩藥的療效。
 
 [同一筆 INR 7.2，發生在第幾天？](docs/architecture/ddi-evidence.md#registry-signals) 從台灣藥證 001535 查到 noscapine，能分開查瑞典 8 件與挪威 4 件疑似通報。瑞典正文寫第 6 天，表格寫第 5 天。Agent 可分別引用兩處，並停止推算發生時間。
