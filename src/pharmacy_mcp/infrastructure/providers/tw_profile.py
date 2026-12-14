@@ -108,6 +108,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214r",
         "20261214s",
         "20261214t",
+        "20261214u",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -249,6 +250,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214u"
+                and hashlib.sha256(raw).hexdigest()
+                != "be0e1533ce23e82df848350bcaeff08450f258c87322c8e72a94f84d969286ee"
+            ):
+                raise ValueError("Changed mixed formula evidence")
             if (
                 key == "20261214t"
                 and hashlib.sha256(raw).hexdigest()
@@ -459,6 +466,19 @@ class TaiwanProfileProvider:
                     + review["finding"]
                     + review.get("next_step", "")
                     + "包裝由 Agent 逐欄轉錄，未獨立覆核。"
+                )
+            if mixture := p.get("mixture_check"):
+                for doc in mixture["documents"]:
+                    cite(
+                        p["permit"] + " · " + doc["locator"],
+                        doc["url"],
+                        doc["document_sha256"],
+                    )
+                warnings.append(
+                    p["permit"]
+                    + " 仿單及包裝轉錄未獨立覆核，藥材交互作用未評估。"
+                    + mixture["finding"]
+                    + mixture["next_step"]
                 )
             if plant := p.get("botanical_check"):
                 for doc in [plant["earlier"], *plant["documents"], plant["attachment"]]:

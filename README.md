@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Extracts and declared equivalents](docs/curation.md#mixed-formulas) separate seven herbal materials from five molecular queries in a 12-row product. Two other permits stop on a unit conflict or an unresolved spelling. Coverage reaches 1,206/1,402.
+
 [Licorice extract review](docs/curation.md#extract-recheck) records 14 unresolved permits including a packaging name discrepancy and a missing night-tablet amount.
 
 [Two Kaigen products](docs/curation.md#botanical-powders) distinguish botanical powders from individual compounds. Both retain discrepancies between unit and daily amounts. Coverage reaches 1,205/1,402.

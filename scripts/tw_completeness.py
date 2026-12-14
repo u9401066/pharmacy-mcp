@@ -299,6 +299,9 @@ def run(args):
             if not review.stop
         }
         powders = {p: entry.powders for p, entry in book.botanicals.items()}
+        powders.update(
+            {p: entry.herbs for p, entry in book.mixtures.items() if not entry.stop}
+        )
         unknown_targets = sorted(
             p
             for p in cohort - unresolved

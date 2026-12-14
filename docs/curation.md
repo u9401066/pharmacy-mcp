@@ -42,7 +42,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第五十一版](architecture/audits/tw-profile-gaps-r4-v51.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第五十二版](architecture/audits/tw-profile-gaps-r4-v52.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -58,10 +58,10 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v51.json .cache/v51-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v50.json --bind-current docs/architecture/audits/ddi-20261214-inr-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v52.json .cache/v52-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v51.json --bind-current docs/architecture/audits/ddi-20261214-inr-queue.json
 ```
 
-輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/51`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
+輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/52`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
 
 `bound_unreviewed` 只表示報告與載入版本及待辦一致。要查出原始列是否抄錯，仍需用相同來源重新建表。當來源內容變動、臨床意義不明或資料權利不清時，保留候選並停止升級。
 
@@ -945,6 +945,21 @@ TFDA 43 另五列均明載 capsule shell，與第 1.2 節及包裝的 gelatin、
 
 按清單 documents 順序由 0 起存為六位證號-序號.pdf，含 exportpdf 的網址用 .html。執行 `uv run --locked python scripts/tw_extract_recheck.py .cache/tw/r11.db 取件目錄 .cache/recheck.json`。固定第 51 版與 r11，取件的檔案時間視為本次觀測時間。任何原件位元組變更均列入 changed 並退出 2，即使只有成分段相同也要重審其他欄位。取件不全即停止。後續版本另立索引。
 
+### Mixed formulas
+
+以 `{"query":"衛署藥製字第048194號","sources":["tw-profile"],"context":{"interactor":"warfarin"}}` 核對井田複方感冒顆粒熱飲。[仿單](https://mcp.fda.gov.tw/insert/pdfcasefile/i_e7572eb0-07b3-47ab-b177-930c5bfa9d32?c=2)與[包裝](https://mcp.fda.gov.tw/insert/lablefiles/27706aee-6e68-4a6a-9cb2-11e67d9ec19a_4?c=2)第 1 頁上下兩處均列每公克含量。TFDA 43 的 12 列逐一核對。查詢只送出 acetaminophen、ethenzamide、noscapine、chlorpheniramine、caffeine。Noscapine HCl 3.02 mg 和標示當量 noscapine 2.67 mg 同屬一列，保留 `mixture_check.label_mg` 和 `declared_noscapine_mg`，不可相加。
+
+七項原料分列。葛根、大棗、生薑浸膏標 5:1，麻黃浸膏標 3.75:1。芍藥、桂皮、甘草不補浸膏比例。`materials` 只記登記層級的名稱、原料量與比例，不換算原藥材、純分子、物種或療效，交互作用未評估。
+
+換證號可重播兩項反例，均保留原始列，整證停止機制及交互作用查詢。
+
+- 衛署藥製字第032102號克傷風感冒液的桂皮浸膏每毫升登記 0.011 mL，三份[仿單](https://mcp.fda.gov.tw/insert/pdfcasefile/i_6d844d9e-5197-4796-811f-5c0926bb798e?c=2)與三件定量包裝都列 0.011 mg。數字相同但量綱不同，`unit_conflict` 等待原處方與規格。
+- 衛署藥製字第045968號友露安[仿單](https://mcp.fda.gov.tw/insert/pdfcasefile/i_e5dd2678-cc6c-462f-ae6e-995396020cc0?c=2)及[包裝](https://mcp.fda.gov.tw/insert/lablefiles/e5f0ab4d-5654-4b0b-a96d-8b827c159d48_2?c=2)均作 Epherae herba extract。TFDA 43 作 EPHEDRA HERBA EXTRACT。保留 `herb_spelling`，待查同證拉丁原料名，不套用井田資料。
+
+2026-12-14 兩輪取得 12 件不同的 TFDA PDF，每件兩次位元組相同。生效日未知，逐欄轉錄未獨立覆核。按 tw_profile_mechanisms_20261214u.json 各證 documents 的次序由 0 起，將兩輪原件分別存至 PHARMACY_VERIFY_LABEL_DIR 的 mixed-first-六位證號-序號.pdf 和 mixed-again-六位證號-序號.pdf。暫存 pre-commit 核對 PDF 及原始指紋，實際查詢核對匯出、產品、劑型、成分、標示與文件連結。版本不合則停止，原件不隨包發布。
+
+[第 52 版](architecture/audits/tw-profile-gaps-r4-v52.json)固定 1,205 → 1,206/1,402（85.95% → 86.02%），沒有退步。[467 例](architecture/audits/tw-profile-cases-r11-v52.json)新增三證，原 464 例、8 組日夜比較及 46 張其他藥證不變。[完整度](architecture/audits/tw-20261214-completeness-r11-v52.json)仍有 97 張不完整、99 張含混，已映射仍缺單一標的由 906 增至 907。
+
 ### 固定分母驗收
 
 sdist 只將歷史索引以 XZ 無損壓縮。讀取時限制解壓大小，核對原始 JSON 的 SHA-256，拒收截斷、附加內容與雙份索引。Git 的凍結報告及原索引均維持原樣。
@@ -970,12 +985,12 @@ Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB �
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第五十版、第五十一版。第二步固定第五十一版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[v46 原驗收](architecture/audits/tw-20261214-completeness-r11-v46.json)與[加入 INR 研究後的完整度](architecture/audits/tw-20261214-completeness-r11-v46-inr.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第五十一版、第五十二版。第二步固定第五十二版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[v46 原驗收](architecture/audits/tw-20261214-completeness-r11-v46.json)與[加入 INR 研究後的完整度](architecture/audits/tw-20261214-completeness-r11-v46-inr.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v51.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v52.json \
   docs/architecture/audits/ddi-20261214-inr-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/51"
+    assert data["schema"] == "tw-profile/52"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -2446,7 +2446,7 @@ def test_powder_evidence_cannot_supply_molecular_amounts_or_merge_site_roles():
     from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
     old, digest = load_profiles("20261214s")
-    book, _ = load_profiles()
+    book, _ = load_profiles("20261214t")
     batch = MechanismBatch.model_validate_json(
         read_batch("tw_profile_mechanisms_20261214t.json")
     )
@@ -2555,3 +2555,215 @@ def test_powder_evidence_cannot_supply_molecular_amounts_or_merge_site_roles():
     batch.botanicals[TABLETS].attachment = None
     with pytest.raises(ValueError, match="botanical evidence"):
         old.extend(batch, digest)
+
+
+def test_mixtures_require_same_dimension_spelling_and_extract_ratio():
+    from copy import deepcopy
+    from decimal import Decimal
+
+    from pharmacy_mcp.domain.models.tw_mixture import ANTICOL, CHINTENG, YULUAN
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    before, digest = load_profiles("20261214t")
+    book, _ = load_profiles()
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214u.json")
+    )
+    assert before.extend(batch, digest) == book
+    exports = next(
+        e for e in book.product_checks.exports if e["37"].startswith("5bf6ae1b")
+    )
+    cases = {
+        "衛署藥製字第032102號": (
+            {
+                36: {
+                    "中文品名": "克傷風感冒液",
+                    "劑型": "液劑",
+                    "有效日期": "2027/05/25",
+                    "異動日期": "2022/07/07",
+                    "舊證字號": "",
+                    "英文品名": "ANTICOL LIQUID",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+                37: {
+                    "中文品名": "克傷風感冒液",
+                    "劑型": "液劑",
+                    "英文品名": "ANTICOL LIQUID",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            [
+                ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)", ""),
+                ("0400000810", "CHLORPHENIRAMINE MALEATE", ""),
+                ("2820000450", "CAFFEINE ANHYDROUS", ""),
+                ("5610000101", "CINNAMON EXTRACT", ""),
+                ("9200004412", "GLYCYRRHIZA RADIX EXTRACT", ""),
+            ],
+            "EACH ML CONTAINS:",
+        ),
+        "衛署藥製字第045968號": (
+            {
+                36: {
+                    "中文品名": "三支雨傘友露安克感熱飲顆粒",
+                    "劑型": "內服顆粒劑",
+                    "有效日期": "2028/12/04",
+                    "異動日期": "2023/08/23",
+                    "舊證字號": "",
+                    "英文品名": "YuLuAn COLD, COUGH & FLU RELIEF HOT REMEDY GRANULES",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+                37: {
+                    "中文品名": "三支雨傘友露安克感熱飲顆粒",
+                    "劑型": "內服顆粒劑",
+                    "英文品名": "YuLuAn COLD, COUGH & FLU RELIEF HOT REMEDY GRANULES",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            [
+                ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)", ""),
+                ("9200004410", "GLYCYRRHIZA RADIX", ""),
+                ("1212003611", "EPHEDRA HERBA EXTRACT", ""),
+                ("4800002400", "NOSCAPINE", ""),
+                ("0400000810", "CHLORPHENIRAMINE MALEATE", ""),
+                ("2820000450", "CAFFEINE ANHYDROUS", ""),
+                ("9200032102", "PUERARIAE RADIX EXTRACT", ""),
+                ("9200036101", "ZIZYPHI FRUCTUS EXTRACT", ""),
+                ("9200028110", "PAEONIAE RADIX", ""),
+                ("5610000103", "CINNAMON POWDER (CINNAMON CORTEX POWDER)", ""),
+                ("9200015013", "ZINGIBERIS RHIZOMA EXTRACT", ""),
+            ],
+            "EACH GM CONTAINS：",
+        ),
+        "衛署藥製字第048194號": (
+            {
+                36: {
+                    "中文品名": '"井田" 複方感冒顆粒熱飲',
+                    "劑型": "內服顆粒劑",
+                    "有效日期": "2031/09/01",
+                    "異動日期": "2026/04/14",
+                    "舊證字號": "",
+                    "英文品名": 'Anti Cold & Flu Hot Remedy Granules "Chinteng"',
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+                37: {
+                    "中文品名": '"井田" 複方感冒顆粒熱飲',
+                    "劑型": "內服顆粒劑",
+                    "英文品名": 'Anti Cold & Flu Hot Remedy Granules "Chinteng"',
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            [
+                ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)", ""),
+                ("1212003611", "EPHEDRA HERBA EXTRACT", "(3.75:1)"),
+                ("9200028110", "PAEONIAE RADIX", ""),
+                ("5610009110", "CINNAMOMI CORTEX", ""),
+                ("2808600900", "ETHENZAMIDE (ETHOXYBENZAMIDE)", ""),
+                ("4800002410", "NOSCAPINE HCL", "(eq. to NOSCAPINE 2.67MG)"),
+                ("9200004415", "GLYCYRRHIZAE RADIX", ""),
+                ("0400000810", "CHLORPHENIRAMINE MALEATE", ""),
+                ("2820000450", "CAFFEINE ANHYDROUS", ""),
+                ("9200032100", "PUERARIAE RADIX", "(5:1)"),
+                ("9200095200", "ZIZYPHI FRUCTUS", "(5:1)"),
+                ("9200015013", "ZINGIBERIS RHIZOMA EXTRACT", "(5:1)"),
+            ],
+            "Each gm contains:",
+        ),
+    }
+    for permit, (anchors, items, mark) in cases.items():
+        mixture = book.mixtures[permit]
+        edges = [{"source": n, "attributes": attrs} for n, attrs in anchors.items()]
+        edges.append(
+            {
+                "source": 39,
+                "attributes": {
+                    "insert_urls": [
+                        d.url for d in mixture.documents if d.role == "insert"
+                    ],
+                    "box_urls": [
+                        d.url for d in mixture.documents if d.role != "insert"
+                    ],
+                },
+            }
+        )
+        for i, (code, name, desc) in enumerate(items):
+            edges.append(
+                {
+                    "source": 43,
+                    "row": i,
+                    "attributes": {
+                        "成分代碼": code,
+                        "成分名稱": name,
+                        "處方標示": mark,
+                        "含量描述": desc,
+                        "含量": f"{Decimal(mixture.label_mg[code]):.6f}",
+                        "含量單位": "ML" if code == "5610000101" else "MG",
+                    },
+                }
+            )
+        record = {
+            "permit": permit,
+            "edges": edges,
+            "formula_exports": exports,
+            "facts": [],
+            "facts_truncated": False,
+            "edges_truncated": False,
+        }
+        assert before.resolve(record)["mapping"] == "incomplete"
+        product = book.resolve(record)
+        if permit == CHINTENG:
+            assert product["mapping"] == "mapped"
+            assert product["mixture_check"]["declared_noscapine_mg"] == "2.67"
+            assert product["mixture_check"]["label_mg"]["4800002410"] == "3.02"
+            assert len(product["materials"]) == 7
+            assert (
+                product["materials"]["ephedra herba extract"]["extract_ratio"]
+                == "3.75:1"
+            )
+            assert all(
+                x["ddi_status"] == "not_assessed" and x["pure_ingredient_mg"] is None
+                for x in product["materials"].values()
+            )
+            assert sorted(q["query"] for q in product["interaction_queries"]) == [
+                "acetaminophen",
+                "caffeine",
+                "chlorpheniramine",
+                "ethenzamide",
+                "noscapine",
+            ]
+        else:
+            assert (
+                product["formulation_stop"]
+                == {ANTICOL: "unit_conflict", YULUAN: "herb_spelling"}[permit]
+            )
+            assert not product["interaction_queries"] and "materials" not in product
+        altered = deepcopy(record)
+        altered["edges"][2]["attributes"]["box_urls"].clear()
+        assert book.resolve(altered)["formulation_stop"] == "mixture_version"
+        for key, value in [
+            ("含量描述", "(3:1)"),
+            ("含量單位", "G"),
+            ("成分名稱", "other"),
+        ]:
+            changed = deepcopy(record)
+            changed["edges"][4]["attributes"][key] = value
+            result = book.resolve(changed)
+            assert result["formulation_stop"] == "mixture_version"
+            assert not result["mechanisms"] and not result["interaction_queries"]
+    for permit in (ANTICOL, YULUAN):
+        invalid = batch.model_copy(deep=True)
+        invalid.mixtures[permit].stop = None
+        with pytest.raises(ValueError, match="mixture evidence"):
+            before.extend(invalid, digest)
+    batch.mixtures[CHINTENG].herbs["1212003611"].ratio = "5:1"
+    with pytest.raises(ValueError, match="mixture evidence"):
+        before.extend(batch, digest)

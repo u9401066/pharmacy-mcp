@@ -560,6 +560,20 @@ def verify_packages(folder, batch):
         raise ValueError("Review registry result")
 
 
+def verify_mixtures(folder, book):
+    for permit, mixture in book.mixtures.items():
+        for i, doc in enumerate(mixture.documents):
+            for stage in ("first", "again"):
+                path = folder / f"mixed-{stage}-{permit[-7:-1]}-{i}.pdf"
+                raw = path.read_bytes()
+                if (
+                    not raw.startswith(b"%PDF-")
+                    or sha256(raw).hexdigest() != doc.document_sha256
+                ):
+                    raise ValueError("Changed mixed formula document")
+        print(permit, "mixture", mixture.stop or mixture.basis)
+
+
 def verify_botanicals(folder, book):
     from tw_formulation_html import visible
 
@@ -757,6 +771,7 @@ def main():
     verify_preparations(args.folder, book)
     verify_compositions(args.folder, book)
     verify_botanicals(args.folder, book)
+    verify_mixtures(args.folder, book)
     if book.units:
         verify_product_units(args.folder, book)
     if book.repeats:

@@ -128,6 +128,10 @@ async def replay():
         p: d for batch in book.formula_batches() for p, d in batch.permits.items()
     }
     additional = [(p, "mapped", None, None) for p in formulas]
+    additional.extend(
+        (p, "incomplete" if x.stop else "mapped", None, "warfarin")
+        for p, x in book.mixtures.items()
+    )
     additional.extend((p, "mapped", None, "warfarin") for p in book.botanicals)
     additional.extend(
         (p, "incomplete" if x.stop else "mapped", None, "warfarin")
@@ -310,6 +314,36 @@ async def replay():
             and not any("逐欄轉錄" in w for w in response.warnings)
         ):
             raise ValueError(f"Missing unreviewed disclosure for {permit}")
+        if mixture := book.mixtures.get(permit):
+            refs = {(s.uri, s.version) for s in response.sources}
+            terms = (
+                set()
+                if mixture.stop
+                else {
+                    "acetaminophen",
+                    "caffeine",
+                    "chlorpheniramine",
+                    "noscapine",
+                    "ethenzamide",
+                }
+            )
+            if (
+                product.get("mixture_check") != mixture.model_dump(mode="json")
+                or product.get("formulation_stop") != mixture.stop
+                or any(
+                    (d.url, d.document_sha256) not in refs for d in mixture.documents
+                )
+                or not any(mixture.finding in w for w in response.warnings)
+                or set(product["mechanisms"]) != terms
+                or sorted(row["query"] for row in data["ddi"]) != sorted(terms)
+                or product.get("materials", {}) != mixture.materials()
+                or (
+                    not mixture.stop
+                    and {x["ingredient"] for x in product["components"]}
+                    != terms | product["materials"].keys()
+                )
+            ):
+                raise ValueError("Unexpected mixed formula scope")
         if plant := book.botanicals.get(permit):
             refs = {(s.uri, s.version) for s in response.sources}
             terms = {"acetaminophen", "caffeine", "dl-methylephedrine"}
@@ -789,6 +823,15 @@ async def replay():
                 raise ValueError("Unbounded material inference")
             multi["materials"] = product["materials"]
         summary[permit] = {
+            **(
+                {
+                    "mixture_check": product["mixture_check"],
+                    "materials": product.get("materials", {}),
+                    "formulation_stop": product.get("formulation_stop"),
+                }
+                if permit in book.mixtures
+                else {}
+            ),
             **(
                 {
                     "botanical_check": product["botanical_check"],

@@ -88,6 +88,8 @@ Read roles with their entity and footnotes. Paths describe hypotheses only.
 Never convert mechanism_only to an observed effect or unknown to safety.
 Use next_cursor until null with the same query and context.
 
+In mixture_check, keep salt mass and its declared equivalent on one row. Never add them. Preserve extract ratios without inferring constituent exposure. Stop the whole permit on unit_conflict or herb_spelling.
+
 Keep botanical_check.unit_mg and daily_mg separate. Stop conversion on nonadditive_columns. Compare material names only. A powder with ddi_status not_assessed cannot inherit a constituent’s study or imply safety. Preserve site_role_stop when describing manufacturing records.
 
 Preserve all rows in composition_check cases. Only rows classified as shell_excipient for that specific permit are excluded from active queries. Never infer excipient safety. Stop on amount_conflict and retain each repeated row.
