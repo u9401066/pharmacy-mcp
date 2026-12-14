@@ -25,7 +25,9 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     MultiFormula,
     MultiSource,
     ObservedStop,
+    PackFormula,
     PageFormula,
+    PortionBatch,
     PreparationStop,
     PrintedFormula,
     ProductNameFormula,
@@ -129,7 +131,7 @@ async def replay():
         for b in book.combinations
         if isinstance(b, BatchWithStops)
         for p, v in b.stops.items()
-        if not isinstance(formulas.get(p), EmbeddedFormula)
+        if not isinstance(formulas.get(p), (EmbeddedFormula, PackFormula))
     }
     additional.extend(
         (
@@ -177,6 +179,10 @@ async def replay():
             ("衛署藥製字第003809號", "incomplete", None, None),
         ]
     )
+    portions = next(
+        b.portions for b in book.combinations if isinstance(b, PortionBatch)
+    )
+    additional.extend((p, "incomplete", None, None) for p in portions if p not in stops)
     for permit, expected, other, drug in [*CASES, *additional]:
         if permit == "衛署藥製字第010588號":
             other = "衛署藥製字第005050號"
@@ -298,6 +304,30 @@ async def replay():
                 raise ValueError(f"Missing salt conflict for {permit}")
         entry = formulas.get(permit) or stops.get(permit)
         multi = {}
+        if isinstance(entry, PackFormula):
+            if not {
+                (entry.box.url, entry.box.document_sha256),
+                (entry.url, entry.latest_sha256),
+            } <= {(s.uri, s.version) for s in response.sources}:
+                raise ValueError("Missing pack or repeat observation")
+            multi["pack_g"] = entry.pack_g
+            multi["box_sha256"] = entry.box.document_sha256
+        if permit in portions:
+            evidence = portions[permit]
+            if (
+                product.get("timed_label", {}).get("selectable") != bool(evidence.marks)
+                or product["mechanisms"]
+                or product["interaction_queries"]
+                or not {
+                    (d.url, obs.document_sha256)
+                    for d in evidence.documents
+                    for obs in (d.first, d.latest)
+                }
+                <= {(s.uri, s.version) for s in response.sources}
+            ):
+                raise ValueError("Changed whole-permit stop or citation")
+            if permit not in stops:
+                multi["timed_label"] = product["timed_label"]
         if isinstance(entry, (DeclaredFormula, PreparationStop, DeclarationStop)):
             refs = {(s.uri, s.version) for s in response.sources}
             if not all(
@@ -444,6 +474,7 @@ async def replay():
                         ServingFormula,
                         AluminumFormula,
                         DeclaredFormula,
+                        PackFormula,
                         ExtractFormula,
                         PageFormula,
                         EmbeddedFormula,
@@ -516,7 +547,56 @@ async def replay():
             version = identity
         elif identity != version:
             raise ValueError("Changed snapshot during replay")
-    return {**version, "examples": summary}
+    comparisons = {}
+    for p, evidence in portions.items():
+        context = {
+            "portion": "day",
+            "compare_permit": p,
+            "compare_portion": "night",
+            "interactor": "warfarin",
+        }
+        response = await harness.query(p, sources=["tw-profile"], context=context)
+        data = response.data["provider_results"]["tw-profile"]
+        if response.status != "partial" or any(
+            data[k] != v for k, v in version.items()
+        ):
+            raise ValueError("Changed snapshot for portion comparison")
+        day, night = data["products"]
+        if evidence.marks:
+            if data["comparison"]["status"] != "research_only" or len(
+                data["ddi"]
+            ) != len(evidence.day_mg) + len(evidence.night_mg):
+                raise ValueError("Missing column comparison")
+            for part, product, amounts in [
+                ("day", day, evidence.day_mg),
+                ("night", night, evidence.night_mg),
+            ]:
+                queries = {d["query"] for d in data["ddi"] if d["portion"] == part}
+                if (
+                    product["portion"] != part
+                    or product["permit_mapping"] != "ambiguous"
+                    or product["us_references"]
+                    or queries != product["mechanisms"].keys()
+                    or len(queries) != len(amounts)
+                    or {c["raw"]["成分代碼"] for c in product["components"]}
+                    != amounts.keys()
+                ):
+                    raise ValueError("Incorrect column or leaked interaction")
+        elif (
+            data["ddi"]
+            or day["mechanisms"]
+            or night["mechanisms"]
+            or data["comparison"]["status"] != "insufficient_mapping"
+        ):
+            raise ValueError("Unverified column inference")
+        comparisons[p] = {
+            "context": context,
+            "status": data["comparison"]["status"],
+            "day": sorted(day["mechanisms"]),
+            "night": sorted(night["mechanisms"]),
+            "documents": [d.latest.document_sha256 for d in evidence.documents],
+        }
+    return {**version, "examples": summary, "portion_comparisons": comparisons}
 
 
 def main():

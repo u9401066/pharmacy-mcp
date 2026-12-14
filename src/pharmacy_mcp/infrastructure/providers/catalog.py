@@ -163,7 +163,7 @@ PROVIDER_CATALOG: tuple[ProviderDescriptor, ...] = (
             C.LIFECYCLE,
         ),
         enabled_by_default=False,
-        notes="Explicit exact permit on tw-graph/2. Optional compare_permit and interactor. Research only.",
+        notes="Explicit exact permit on tw-graph/2. Optional compare_permit and interactor. For verified day/night packs set portion and compare_portion independently to day or night. Research only.",
     ),
     ProviderDescriptor(
         id="tw-graph",

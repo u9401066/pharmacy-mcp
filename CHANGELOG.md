@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Profile v35](docs/agent-plugin.md#tw-profile) supports separate day and night queries on three of eight combination packs. A verified pack weight brings whole-permit coverage to 1,174/1,402 (83.74%).
 - [Profile v34](docs/curation.md) maps 1,173/1,402 permits (83.67%). Agents can inspect conflicting product or ingredient names from TFDA registrations, inserts and packaging before comparing medicines.
 - [Profile v33](docs/curation.md) verifies three more products for 1,171/1,402 permits (83.52%). Queries retain conflicting senega units, different structure keys for two similar names, and the stated weight of coated vitamin C.
 - [Source distributions](docs/curation.md) can reconstruct the 15 historical gap reports from v17 through v31. Release checks compare each restored file byte for byte with its frozen original.

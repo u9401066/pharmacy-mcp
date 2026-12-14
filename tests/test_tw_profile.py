@@ -152,7 +152,15 @@ async def test_profile_fail_closed(profiles):
         product = data["products"][0]
         assert product["mapping"] == reason and not product["mechanisms"]
         assert data["comparison"] == {"status": "insufficient_mapping"}
-    for ctx in [{"compare_permit": "A"}, {"interactor": "apixaban"}, {"dose": "10"}]:
+    for ctx in [
+        {"compare_permit": "A"},
+        {"interactor": "apixaban"},
+        {"dose": "10"},
+        {"portion": "day"},
+        {"portion": "both"},
+        {"compare_portion": "night"},
+        {"portion": "day", "compare_permit": "A", "compare_portion": "day"},
+    ]:
         assert (
             await profiles.query("A", sources=["tw-profile"], context=ctx)
         ).status == "error"
@@ -344,7 +352,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/34"
+    assert data["schema"] == "tw-profile/35"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [

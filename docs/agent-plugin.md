@@ -129,6 +129,14 @@ Graphviz 只用於渲染。圖會合併相同顯示內容並節錄長文字，�
 
 ## tw-profile
 
+日夜產品須先確認實際的錠別或包別。保留整證查詢，從 `products[].timed_label.selectable` 讀取能否分欄。指定 `portion` 查第一張，`compare_portion` 查第二張，分別接受 `day` 或 `night`。不從查詢時間、另一側或品名猜測。只有兩欄相異才能以同證號比較。
+
+```json
+{"query":"衛署藥製字第047807號","sources":["tw-profile"],"context":{"portion":"day","compare_permit":"衛署藥製字第047807號","compare_portion":"night","interactor":"warfarin"}}
+```
+
+核對 `products[].portion`、`components`、`ddi[].portion`。本例兩欄的 Pseudoephedrine HCl 分別標示每包 60、30 mg，Diphenhydramine HCl 25 mg 僅見於夜包。不得加總或據此推定用量。選定欄位時 `mapping` 僅指該欄，整證仍為 `permit_mapping: ambiguous`。仿單候選及異動仍屬整證。兩欄均須符合來源，任一欄改變即停止。未確認者保留 `timed_label.stop`。無日夜資料的證號指定時段會回報錯誤。詳見[逐證記錄](curation.md)。
+
 明確指定此來源，將台灣許可證字號、產品關係及藥理資料一起查回。需設定 `PHARMACY_MCP_TW_GRAPH_PATH` 指向本機 tw-graph/2。沒有仿單候選時仍能比對成分。沒有藥證快照時停止。此來源回傳 `partial`，無法提供臨床處方等效判定。
 
 ```jsonl

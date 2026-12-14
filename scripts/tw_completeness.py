@@ -18,6 +18,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     AluminumBatch,
     DeclaredFormula,
     ExtractBatch,
+    PackFormula,
     ProductNameFormula,
 )
 from pharmacy_mcp.domain.models.tw_graph import normalize
@@ -146,7 +147,7 @@ def run(args):
                     declarations.add(formula.code)
                     term, material = DECLARATIONS[formula.code]
                     crosswalk[formula.code] = (normalize(term), material)
-                if isinstance(formula, ProductNameFormula):
+                if isinstance(formula, (ProductNameFormula, PackFormula)):
                     crosswalk[formula.code] = (
                         normalize(formula.registered),
                         formula.ingredient,

@@ -1526,3 +1526,119 @@ def test_box_and_product_conflicts_do_not_follow_a_changed_link_or_name():
         "Potassium Guaiacol Sulfate",
     )
     assert other.box.url != stop.box.url
+
+
+def test_day_night_selection_checks_both_groups_and_never_pools():
+    from pharmacy_mcp.application.tw_profile import build_profile
+    from pharmacy_mcp.domain.models.tw_profile import ProfileFilters
+    from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+
+    book = load_profiles("20261214t-formulas")[0]
+    batch = book.combinations[-1]
+    p = "衛署藥製字第047807號"
+    timed = batch.portions[p]
+    terms = {
+        c: t
+        for ingredient in book.ingredients.values()
+        for c, t in ingredient.names.items()
+    }
+    rows = [
+        {
+            "處方標示": mark,
+            "成分代碼": code,
+            "成分名稱": terms[code],
+            "含量單位": "MG",
+            "含量": amount + ".000000",
+            "含量描述": "",
+        }
+        for mark, group in zip(timed.marks, [timed.day_mg, timed.night_mg], strict=True)
+        for code, amount in group.items()
+    ]
+    assert rows_digest(rows) == timed.rows_sha256
+    r = {
+        "permit": p,
+        "formula_exports": batch.exports[1],
+        "facts": [],
+        "facts_truncated": False,
+        "edges_truncated": False,
+        "edges": [
+            {"source": 37, "attributes": {"劑型": timed.form}},
+            {"source": 39, "attributes": {"insert_urls": [timed.documents[0].url]}},
+            *[
+                {"source": 43, "row": i, "attributes": row}
+                for i, row in enumerate(rows)
+            ],
+        ],
+    }
+    assert book.resolve(r)["mapping"] == "ambiguous"
+    day = book.resolve(r, "day")
+    night = book.resolve(r, "night")
+    assert day["permit_mapping"] == night["permit_mapping"] == "ambiguous"
+    assert day["components"][1]["raw"]["含量"] == "60.000000"
+    assert night["components"][1]["raw"]["含量"] == "30.000000"
+    assert (
+        "diphenhydramine" in night["mechanisms"]
+        and "diphenhydramine" not in day["mechanisms"]
+    )
+    assert not night["us_references"] and not day["us_references"]
+    other = deepcopy(r)
+    other["permit"] = "未知"
+    other["edges"] = []
+    data = build_profile(
+        [other, r],
+        book,
+        load_graph(),
+        ProfileFilters(
+            compare_permit=p, compare_portion="night", interactor="warfarin"
+        ),
+        10,
+    )
+    assert data["comparison"]["status"] == "insufficient_mapping"
+    assert len(data["ddi"]) == 3 and all(d["portion"] == "night" for d in data["ddi"])
+    assert "portion" not in data["products"][0]
+    rows[-1]["含量"] = "20.000000"
+    assert not book.resolve(r, "day")["mechanisms"]
+    rows[-1]["含量"] = "25.000000"
+    r["edges"] = r["edges"][:4]
+    stopped = book.resolve(r, "day")
+    assert (
+        stopped["mapping"] != "mapped"
+        and not stopped["interaction_queries"]
+        and "timed_label" not in stopped
+    )
+
+
+def test_pack_requires_explicit_weight_and_exact_per_gram_values(monkeypatch):
+    monkeypatch.syspath_prepend("scripts")
+    from tw_formulation_portions import pack_amounts
+
+    from pharmacy_mcp.domain.models.tw_formulation import PortionBatch
+
+    batch = load_profiles("20261214t-formulas")[0].combinations[-1]
+    item = batch.permits["衛署藥製字第057190號"]
+    assert item.pack_g == "5" and item.mg_by_code["8816000102"] == "125"
+    with pytest.raises(ValueError, match="Unverified pack weight"):
+        pack_amounts("有效成分及含量每包含：Ascorbicacid125mg", "每包5公克")
+    rows = [
+        {
+            "處方標示": "Each gm contains:",
+            "含量單位": "MG",
+            "含量描述": "",
+            "成分代碼": code,
+            "成分名稱": item.registered if code == item.code else "",
+            "含量": value,
+        }
+        for code, value in zip(
+            item.mg_by_code, ["65", "1", "3", "7.5", "0.4", "25"], strict=True
+        )
+    ]
+    assert item.check_rows(rows) is None
+    rows[-1]["含量"] = "24.999999"
+    assert item.check_rows(rows) == "amount"
+    raw = batch.model_dump()
+    raw["portions"]["衛署藥製字第055055號"]["marks"] = (
+        "Each tablet contains",
+        "Each F.C. tablet contains：",
+    )
+    with pytest.raises(ValueError, match="Unverified pack"):
+        PortionBatch.model_validate(raw)

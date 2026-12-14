@@ -16,7 +16,10 @@ def build_profile(
     filters: ProfileFilters,
     limit: int,
 ) -> Record:
-    products = [profiles.resolve(r) for r in raw]
+    products = [
+        profiles.resolve(r, filters.portion if i == 0 else filters.compare_portion)
+        for i, r in enumerate(raw)
+    ]
     data: Record = {
         "schema": profiles.version,
         "ddi_snapshot": graph.snapshot,
@@ -42,6 +45,11 @@ def build_profile(
                 data["ddi"].append(
                     {
                         "permit": product["permit"],
+                        **(
+                            {"portion": product["portion"]}
+                            if "portion" in product
+                            else {}
+                        ),
                         "query": name,
                         "context": ctx.model_dump(exclude_none=True),
                         "result": graph.lookup(name, ctx, limit),

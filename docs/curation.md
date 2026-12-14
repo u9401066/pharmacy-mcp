@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第三十四版](architecture/audits/tw-profile-gaps-r4-v34.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第三十五版](architecture/audits/tw-profile-gaps-r4-v35.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v34.json .cache/v34-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v33.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v35.json .cache/v35-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v34.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -597,6 +597,26 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/case
 cmp .cache/cases34.json docs/architecture/audits/tw-profile-cases-r11-v34.json
 ```
 
+### 日夜配方與包重
+
+[第三十五版](architecture/audits/tw-profile-gaps-r4-v35.json)在 TFDA r11 與健保 r2 上更新隨包證據，完整成分由 1,173 增至 1,174/1,402（83.67% → 83.74%），零退步。113 張不完整、115 張含混，已映射中未知或多重標的由 874 增至 875。交互作用的原始研究缺口、未解差異與未連結配對仍有 8、6、7 組。[437 項重播與 8 項分欄對照](architecture/audits/tw-profile-cases-r11-v35.json)中原有 434 項只有 057190 從缺證改為映射。
+
+[逐證來源](architecture/audits/tw-portions-r11-v35.json)收錄 v34 僅缺 8816000102 的一張，以及同一缺口群組中 TFDA 37 中文品名含「日夜」的全部八張。每份仿單核對兩次，HTML 比對成分及適應症，PDF 比對完整指紋，第一頁表格與包裝為 Agent 轉錄，未獨立覆核。觀測時間不代表生效日。
+
+- 衛署藥製字第057190號。第 1.1 節每包 Ascorbic acid 125 mg，第 6 節明載每包 5 公克。另見 TFDA 39 包裝標籤第 2 頁每包 5 g 及六項含量。登記每克 25 mg。逐項比對六個原值與包重，保留兩種基準，不由比值倒推包重。只有此證的 8816000102 對應 ascorbic acid。
+- 047807、048683、050166 的兩個完整分組可按[指定欄位](agent-plugin.md#tw-profile)查詢。分欄能力從 0/8 增至 3/8。未指定時八張均停止整證推論。分欄時不套用完整產品的美國參照資料。每張先核對所有原始列、版本和標示，再選取成分及交互作用。
+- 049524 夜錠標記有 `?G`，055055 只標錠型。024438 仿單日錠有無水咖啡因，登記第二組缺標記及含量。這三張都須查回日夜列歸屬，橫線不視為零。
+- 055022 兩份仿單每包 12.5 g。每克 0.615 和 1.231 mg 乘包重與仿單 7.7 和 15.4 mg 不完全相符，無日夜標記。057301 三份仿單的 Ascorbic Acid 120 mg 與登記 Sodium Ascorbate Crystalline 135 mg 缺核准當量，保留差異。不得以連結順序推定版本先後。
+
+原件按來源表存於本機。檔名為 `unit-first-<完整證號>.html`、`unit-latest-<完整證號>.html`，PDF 改副檔名，多份時在證號後加 `-0`、`-1` 等序號，包裝為 `unit-box-057190.pdf`。
+
+```bash
+uv run --locked python scripts/tw_formulation_portions.py .cache/tw/r4.db .cache/tw/r11.db .cache/portions35 .cache/formulas35.json
+cmp .cache/formulas35.json src/pharmacy_mcp/data/tw_profile_formulations_20261214t.json
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases35.json
+cmp .cache/cases35.json docs/architecture/audits/tw-profile-cases-r11-v35.json
+```
+
 ### 固定分母驗收
 
 原始碼發行包將 v17 至 v31 的 4,230 個缺口列位置指向 545 筆不同內容。完整報告與[共用列及版本索引](architecture/audits/tw-gap-history-r4-v17-31.json)均保留在 Git。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 還原全部 15 份，按原始順序、SHA-256 與暫存原件逐一核對。使用新輸出路徑。
@@ -611,12 +631,12 @@ cmp .cache/history-v17-31.json docs/architecture/audits/tw-gap-history-r4-v17-31
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第三十三版、第三十四版。第二步固定第三十四版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v34.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第三十四版、第三十五版。第二步固定第三十五版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v35.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v34.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v35.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

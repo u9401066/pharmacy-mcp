@@ -1706,6 +1706,172 @@ class DeclarationStop(ObservedSource):
         return None
 
 
+class PackFormula(Formula, ObservedSource):
+    """Only the exact pack with an independent weight and complete per-pack panel."""
+
+    section: Literal["1.1"]
+    method: Literal["html_active_section"]
+    basis: Literal["pack"]
+    pack_g: Literal["5"]
+    registered_basis: Literal["g"]
+    box: RegistryObservation
+    prior_sha256: Digest
+    code: Literal["8816000102"]
+    registered: Literal["ASCORBIC ACID"]
+    ingredient: Literal["ascorbic acid"]
+
+    def compatible_form(self) -> bool:
+        return (
+            self.form == "內服顆粒劑"
+            and self.code in self.mg_by_code
+            and len(self.mg_by_code) == 6
+        )
+
+    def resolves(self, prior: FormulaSource | None) -> bool:
+        return (
+            isinstance(prior, ProductNameStop)
+            and prior.reason == "basis_mismatch"
+            and rows_digest([prior.model_dump(mode="json")]) == self.prior_sha256
+            and (self.url, self.rows_sha256, self.document_sha256)
+            == (prior.url, prior.rows_sha256, prior.document_sha256)
+        )
+
+    def source_conflict(self, record: dict[str, Any]) -> str | None:
+        if reason := super().source_conflict(record):
+            return reason
+        if [
+            e["attributes"].get("box_urls")
+            for e in record["edges"]
+            if e["source"] == 39
+        ] != [[self.box.url]]:
+            return "box_version"
+        return None
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if {r["處方標示"] for r in rows} != {"Each gm contains:"}:
+            return "basis"
+        if [r["成分名稱"] for r in rows if r["成分代碼"] == self.code] != [
+            self.registered
+        ]:
+            return "name_mismatch"
+        if (
+            len(rows) != len(self.mg_by_code)
+            or {r["成分代碼"] for r in rows} != self.mg_by_code.keys()
+        ):
+            return "component_set"
+        for r in rows:
+            if (
+                r["含量單位"] != "MG"
+                or r["含量描述"]
+                or not re.fullmatch(r"[0-9]{1,6}(?:\.[0-9]{1,6})?", r["含量"])
+            ):
+                return "unit_or_description"
+            if Decimal(r["含量"]) * Decimal(self.pack_g) != Decimal(
+                self.mg_by_code[r["成分代碼"]]
+            ):
+                return "amount"
+        return None
+
+
+class PortionObservation(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    document_sha256: Digest
+    observed_at: AwareDatetime
+
+
+class PortionDocument(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    url: str
+    section: Literal["PDF p.1", "有效成分及含量", "1.1"]
+    first: PortionObservation
+    latest: PortionObservation
+    active_sha256: Digest | None = None
+    indication_sha256: Digest | None = None
+
+
+class TimedLabel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    documents: list[PortionDocument] = Field(min_length=1)
+    rows_sha256: Digest
+    prior_sha256: Digest | None
+    form: str
+    basis: Literal["tablet", "capsule", "pack_5g", "pack_12.5g"]
+    day_mg: dict[str, Amount]
+    night_mg: dict[str, Amount]
+    marks: tuple[str, str] | None
+    stop: str
+    jurisdiction: Literal["TW"] = "TW"
+    effective_on: None = None
+    review: Literal["unreviewed"] = "unreviewed"
+
+    def conflict(self, record: dict[str, Any]) -> str | None:
+        if record["edges_truncated"] or record["facts_truncated"]:
+            return "truncated"
+        edges = record["edges"]
+        if [e["attributes"]["劑型"] for e in edges if e["source"] == 37] != [
+            self.form
+        ] or [e["attributes"]["insert_urls"] for e in edges if e["source"] == 39] != [
+            [d.url for d in self.documents]
+        ]:
+            return "source_or_form"
+        pairs = {(d.url, d.first.document_sha256) for d in self.documents}
+        if any(
+            f.get("origin") == "label"
+            and (f.get("url"), f.get("document_sha256")) not in pairs
+            for f in record["facts"]
+        ):
+            return "label_version"
+        if (
+            rows_digest([e["attributes"] for e in edges if e["source"] == 43])
+            != self.rows_sha256
+        ):
+            return "changed_row"
+        return None
+
+    def select(
+        self, product: dict[str, Any], part: Literal["day", "night"]
+    ) -> list[dict[str, Any]]:
+        prior = product.get("page_stop")
+        if (
+            not self.marks
+            or not prior
+            or product["mapping"] != "ambiguous"
+            or product.get("formulation_stop") != "day_night"
+            or rows_digest([prior]) != self.prior_sha256
+        ):
+            return []
+        columns = prior["separate"]
+        if (
+            columns["day_mg"] != self.day_mg
+            or columns["night_mg"] != self.night_mg
+            or columns["basis"] != self.basis
+        ):
+            return []
+        groups = []
+        for mark, expected in zip(
+            self.marks, (self.day_mg, self.night_mg), strict=True
+        ):
+            group = [c for c in product["components"] if c["raw"]["處方標示"] == mark]
+            if (
+                len(group) != len(expected)
+                or {c["raw"]["成分代碼"] for c in group} != expected.keys()
+                or len({c["ingredient"] for c in group}) != len(group)
+                or any(
+                    not c["ingredient"]
+                    or c["raw"]["含量單位"] != "MG"
+                    or c["raw"]["含量描述"]
+                    or Decimal(c["raw"]["含量"])
+                    != Decimal(expected[c["raw"]["成分代碼"]])
+                    for c in group
+                )
+            ):
+                return []
+            groups.append(group)
+        if sum(map(len, groups)) != len(product["components"]):
+            return []
+        return groups[0 if part == "day" else 1]
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[
@@ -1728,12 +1894,14 @@ class FormulationBatch(BaseModel):
         "tw-profile/32",
         "tw-profile/33",
         "tw-profile/34",
+        "tw-profile/35",
     ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
     permits: dict[
         str,
-        DeclaredFormula
+        PackFormula
+        | DeclaredFormula
         | AluminumFormula
         | ServingFormula
         | ProductNameFormula
@@ -1778,7 +1946,10 @@ class FormulationBatch(BaseModel):
             self, PreparationBatch
         ):
             raise ValueError("Missing preparation evidence")
+        if self.version == "tw-profile/35" and not isinstance(self, PortionBatch):
+            raise ValueError("Missing portion evidence")
         allowed = {
+            "tw-profile/35": (PackFormula,),
             "tw-profile/33": (DeclaredFormula,),
             "tw-profile/34": (DeclaredFormula,),
             "tw-profile/32": (AluminumFormula,),
@@ -1965,6 +2136,20 @@ class PreparationBatch(FormulationBatch):
             }[self.version]
         ):
             raise ValueError("Unverified preparation evidence")
+        return self
+
+
+class PortionBatch(FormulationBatch):
+    version: Literal["tw-profile/35"]
+    portions: dict[str, TimedLabel]
+
+    @model_validator(mode="after")
+    def verify_units(self) -> PortionBatch:
+        if (
+            rows_digest([self.model_dump(mode="json")])
+            != "4344f70cbbdc85977385d4e7d712eda8f0ba390c2e8db6bed375af975db4f120"
+        ):
+            raise ValueError("Unverified pack or column evidence")
         return self
 
 

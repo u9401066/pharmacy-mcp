@@ -29,8 +29,10 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     MultiBatch,
     MultiFormula,
     ObservedBatch,
+    PackFormula,
     PageBatch,
     PdfBatch,
+    PortionBatch,
     PreparationBatch,
     PrintedFormula,
     ProductNameBatch,
@@ -48,6 +50,8 @@ class Strict(BaseModel):
 
 
 class ProfileFilters(Strict):
+    portion: Literal["day", "night"] | None = None
+    compare_portion: Literal["day", "night"] | None = None
     compare_permit: str | None = Field(default=None, min_length=1, max_length=64)
     interactor: str | None = Field(default=None, min_length=1, max_length=120)
 
@@ -424,6 +428,7 @@ class Profiles(Strict):
         "tw-profile/32",
         "tw-profile/33",
         "tw-profile/34",
+        "tw-profile/35",
     ]
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
@@ -694,6 +699,7 @@ class Profiles(Strict):
                 ("tw-profile/31", "tw-profile/32"),
                 ("tw-profile/32", "tw-profile/33"),
                 ("tw-profile/33", "tw-profile/34"),
+                ("tw-profile/34", "tw-profile/35"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
             or bool(self.variants)
@@ -716,6 +722,7 @@ class Profiles(Strict):
                     "tw-profile/32",
                     "tw-profile/33",
                     "tw-profile/34",
+                    "tw-profile/35",
                 }
             )
             or len(self.combinations)
@@ -735,6 +742,7 @@ class Profiles(Strict):
                 "tw-profile/32": 13,
                 "tw-profile/33": 14,
                 "tw-profile/34": 15,
+                "tw-profile/35": 16,
             }.get(batch.version, 0)
             or (
                 self.product_checks is not None
@@ -750,13 +758,24 @@ class Profiles(Strict):
             or (batch.version == "tw-profile/29") != isinstance(batch, CoughBatch)
             or (batch.version in ("tw-profile/33", "tw-profile/34"))
             != isinstance(batch, PreparationBatch)
+            or (batch.version == "tw-profile/35") != isinstance(batch, PortionBatch)
             or (batch.version == "tw-profile/32") != isinstance(batch, AluminumBatch)
             or (batch.version == "tw-profile/31") != isinstance(batch, ObservedBatch)
             or (batch.version == "tw-profile/30") != isinstance(batch, ProductNameBatch)
             or batch.base_sha256 != base_sha256
         ):
             raise ValueError("Mismatched formulation baseline")
-        image_source = None
+        resolved_source: FormulationBatch | None = None
+        if isinstance(batch, PortionBatch):
+            resolved_source = next(
+                (b for b in self.combinations if isinstance(b, ProductNameBatch)), None
+            )
+            if not isinstance(resolved_source, ProductNameBatch) or any(
+                not isinstance(f, PackFormula)
+                or not f.resolves(resolved_source.stops.get(p))
+                for p, f in batch.permits.items()
+            ):
+                raise ValueError("Unverified previous basis mismatch")
         if batch.version == "tw-profile/24":
             prior_batch = self.combinations[-1]
             if (
@@ -769,7 +788,7 @@ class Profiles(Strict):
                 )
             ):
                 raise ValueError("Unverified image resolution")
-            image_source = prior_batch
+            resolved_source = prior_batch
         if isinstance(batch, BatchWithStops) and (
             self.salt_conflicts.keys() & batch.stops.keys()
             or (
@@ -813,7 +832,7 @@ class Profiles(Strict):
                 code_index[code] = material
         for item in batch.permits.values():
             index = code_index
-            if isinstance(item, ProductNameFormula):
+            if isinstance(item, (ProductNameFormula, PackFormula)):
                 if item.code in index or item.ingredient not in self.ingredients:
                     raise ValueError("Conflicting product-local mapping")
                 index = {**index, item.code: item.ingredient}
@@ -826,7 +845,7 @@ class Profiles(Strict):
                 or prior.permits.keys() & batch.permits.keys()
                 or (
                     isinstance(prior, BatchWithStops)
-                    and prior is not image_source
+                    and prior is not resolved_source
                     and prior.stops.keys() & batch.permits.keys()
                 )
                 or (
@@ -852,6 +871,7 @@ class Profiles(Strict):
                 "tw-profile/32",
                 "tw-profile/33",
                 "tw-profile/34",
+                "tw-profile/35",
                 "tw-profile/16",
                 "tw-profile/17",
                 "tw-profile/18",
@@ -910,7 +930,9 @@ class Profiles(Strict):
             None,
         )
 
-    def resolve(self, record: Record) -> Record:
+    def resolve(
+        self, record: Record, portion: Literal["day", "night"] | None = None
+    ) -> Record:
         edges = record["edges"]
         components = []
         crosswalk = {
@@ -948,7 +970,7 @@ class Profiles(Strict):
         if isinstance(formula, DeclaredFormula) and not conflict:
             spelling, material = DECLARATIONS[formula.code]
             crosswalk[formula.code] = (normalize(spelling), material)
-        if isinstance(formula, ProductNameFormula) and not conflict:
+        if isinstance(formula, (ProductNameFormula, PackFormula)) and not conflict:
             crosswalk[formula.code] = (
                 normalize(formula.registered),
                 formula.ingredient,
@@ -1092,6 +1114,45 @@ class Profiles(Strict):
             evidence = self.alias_sources.get(component["raw"]["成分代碼"])
             if component["ingredient"] and evidence:
                 component["form_evidence"] = evidence.model_dump(mode="json")
+        units = next(
+            (b for b in self.combinations if isinstance(b, PortionBatch)), None
+        )
+        timed = units.portions.get(record["permit"]) if units else None
+        if portion is not None and (not timed or portion not in ("day", "night")):
+            raise ValueError("No day/night evidence for permit")
+        if units and timed:
+            changed = (
+                timed.conflict(record)
+                if record.get("formula_exports") in units.exports
+                else "source_version"
+            )
+            if changed:
+                if result["mapping"] == "mapped":
+                    result["mapping"] = "ambiguous"
+                result.pop("page_stop", None)
+                result["formulation_stop"] = changed
+                return result
+            if result["mapping"] == "mapped":
+                raise ValueError("A timed label must not be pooled")
+            result["timed_label"] = {
+                **timed.model_dump(mode="json"),
+                "key_type": "ingredient_code" if timed.prior_sha256 else "label_name",
+                "selectable": bool(timed.select(result, "day")),
+            }
+            if portion is not None and (selected := timed.select(result, portion)):
+                result.pop("page_stop")
+                result.pop("formulation_stop")
+                result.update(
+                    permit_mapping=reason,
+                    mapping="mapped",
+                    portion=portion,
+                    components=selected,
+                )
+                reason = "mapped"
+                known = sorted(c["ingredient"] for c in selected)
+                variant = True
+            elif not result.get("formulation_stop"):
+                result["formulation_stop"] = "unresolved_day_night"
         if reason != "mapped":
             return result
         for name in known:

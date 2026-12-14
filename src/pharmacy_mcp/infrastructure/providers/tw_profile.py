@@ -25,6 +25,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     ObservedBatch,
     PageBatch,
     PdfBatch,
+    PortionBatch,
     PreparationBatch,
     ProductNameBatch,
 )
@@ -83,6 +84,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214q-formulas",
         "20261214r-formulas",
         "20261214s-formulas",
+        "20261214t-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -102,6 +104,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 "20261214q-formulas": AluminumBatch,
                 "20261214r-formulas": PreparationBatch,
                 "20261214s-formulas": PreparationBatch,
+                "20261214t-formulas": PortionBatch,
             }
             model = models.get(key, FormulationBatch)
             book = book.with_formulas(
@@ -137,7 +140,7 @@ class TaiwanProfileProvider:
                     ErrorDetail(
                         provider=self.descriptor.id,
                         code="invalid_profile",
-                        message="Check distinct permits, interactor, evidence versions and tw-graph/2 snapshot.",
+                        message="Check permits, portion selectors, interactor, evidence versions and tw-graph/2 snapshot.",
                     )
                 ],
             )
@@ -145,7 +148,14 @@ class TaiwanProfileProvider:
     def _read(self, request: ProviderQuery) -> ProviderResult:
         filters = ProfileFilters.model_validate(request.context)
         permits = [request.text.strip()]
-        if not permits[0] or permits[0] == filters.compare_permit:
+        if (
+            not permits[0]
+            or (filters.compare_portion and not filters.compare_permit)
+            or (
+                permits[0] == filters.compare_permit
+                and {filters.portion, filters.compare_portion} != {"day", "night"}
+            )
+        ):
             raise ValueError("Invalid permits")
         if filters.compare_permit:
             permits.append(filters.compare_permit)
@@ -220,6 +230,26 @@ class TaiwanProfileProvider:
                     warnings.append(
                         "仿單品名「銳立」與登記「銳利」用字不同，黃錠與白錠的賦形劑不同。僅依證號核對共通有效成分，不建立品名別名。"
                     )
+            if unit := p.get("timed_label"):
+                for d in unit["documents"]:
+                    for version in ("first", "latest"):
+                        cite(
+                            p["permit"] + " · " + d["section"],
+                            d["url"],
+                            d[version]["document_sha256"],
+                        )
+                warnings.append(
+                    "日夜配方依仿單逐欄核對，未獨立覆核，不合計、不推定服用時間。"
+                )
+                if "portion" in p:
+                    warnings.append(
+                        p["permit"]
+                        + " 僅查指定欄 "
+                        + p["portion"]
+                        + "。整張藥證仍不可合併推論。"
+                    )
+                else:
+                    warnings.append(p["permit"] + " " + unit["stop"])
             if stop := p.get("page_stop"):
                 if box := stop.get("box"):
                     cite(
@@ -280,6 +310,15 @@ class TaiwanProfileProvider:
                     "甘草萃取物僅按登記名稱及標示重量比對，物種、萃取比例與甘草酸含量未確認。NCCIH 僅供背景參照。交互作用查詢不含該萃取物，不得推定安全或等效。"
                 )
             if formula := p.get("formulation"):
+                if box := formula.get("box"):
+                    cite(
+                        p["permit"] + " · TFDA 包裝標籤 p.2",
+                        box["url"],
+                        box["document_sha256"],
+                    )
+                    warnings.append(
+                        "仿單第 6 節與包裝均列每包 5 公克。登記以每克、仿單與包裝以每包列示，僅核對組成。"
+                    )
                 if formula.get("latest_sha256"):
                     cite(
                         p["permit"] + " · " + formula["section"],
