@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/92"
+    assert data["schema"] == "tw-profile/93"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -9450,3 +9450,203 @@ def test_liquid_spelling_is_per_permit_and_never_repairs_registration():
         setattr(bad.spellings[permit], key, value)
         with pytest.raises(ValueError, match="liquid spelling"):
             old.extend(bad, digest)
+
+
+def test_flavor_conflict_is_local_to_the_printed_document():
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, digest = load_profiles("20261214bi")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214bj.json")
+    )
+    book = old.extend(batch, digest)
+    record = {
+        "permit": "衛署藥製字第036594號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 59477,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": "安安感冒加強液",
+                    "劑型": "內服液劑",
+                    "有效日期": "2028/07/28",
+                    "申請商名稱": "美西製藥有限公司",
+                    "申請商統一編號": "85610030",
+                    "異動日期": "2024/08/28",
+                    "發證日期": "1993/07/28",
+                    "舊證字號": "",
+                    "英文品名": "AN AN ANTICOLD INTENSE SOLUTION",
+                    "製程": "",
+                    "製造商名稱": "美西製藥有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 12704,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": "安安感冒加強液",
+                    "劑型": "內服液劑",
+                    "申請商名稱": "美西製藥有限公司",
+                    "申請商統一編號": "85610030",
+                    "異動日期": "2024/08/28",
+                    "發證日期": "1993/07/28",
+                    "英文品名": "AN AN ANTICOLD INTENSE SOLUTION",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "美西製藥有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 28451,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_0?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_11?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_12?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_14?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_1?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_2?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_4?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_7?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_8?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_9?c=2",
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036594號"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 105652,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "4.000000",
+                    "含量單位": "MG",
+                    "含量描述": "4",
+                    "成分代碼": "4800002800",
+                    "成分名稱": "POTASSIUM GUAIACOLSULFONATE",
+                    "處方標示": "EACH ML CONTAINS:(當歸口味)",
+                },
+            },
+            {
+                "source": 43,
+                "row": 105653,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "15.000000",
+                    "含量單位": "MG",
+                    "含量描述": "15",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH ML CONTAINS:(當歸口味)",
+                },
+            },
+            {
+                "source": 43,
+                "row": 105654,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.500000",
+                    "含量單位": "MG",
+                    "含量描述": "0.5",
+                    "成分代碼": "1212001813",
+                    "成分名稱": "DL-METHYLEPHEDRINE HCL",
+                    "處方標示": "EACH ML CONTAINS:(當歸口味)",
+                },
+            },
+            {
+                "source": 43,
+                "row": 105655,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "2.500000",
+                    "含量單位": "MG",
+                    "含量描述": "2.5",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "EACH ML CONTAINS:(當歸口味)",
+                },
+            },
+            {
+                "source": 43,
+                "row": 105656,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.125000",
+                    "含量單位": "MG",
+                    "含量描述": "0.125",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "EACH ML CONTAINS:(當歸口味)",
+                },
+            },
+            {
+                "source": 43,
+                "row": 105657,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.750000",
+                    "含量單位": "MG",
+                    "含量描述": "0.75",
+                    "成分代碼": "4800001010",
+                    "成分名稱": "DEXTROMETHORPHAN HBR",
+                    "處方標示": "EACH ML CONTAINS:(當歸口味)",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [],
+        "facts_truncated": False,
+    }
+    result = book.resolve(record)
+    panel = result.pop("flavor_evidence")
+    assert result == old.resolve(record)
+    assert not result["interaction_queries"] and not result["mechanisms"]
+    assert panel["selected_version"] is panel["selected_lot"] is None
+    assert len(panel["registry_rows_by_mark"]["EACH ML CONTAINS:(當歸口味)"]) == 6
+    boxes = [doc for doc in panel["documents"] if doc["role"] == "box"]
+    assert [d["tfda39_position"] for d in boxes if d["comparison"] == "conflict"] == [4]
+    assert boxes[2]["comparison"] == "selected_markers_agree"
+    assert boxes[2]["flavor"] == boxes[3]["flavor"] == "柑橘"
+    assert boxes[1]["flavor"] is None and boxes[1]["comparison"] == "no_excipient_panel"
+    for changed in (
+        dict(record, facts_truncated=True),
+        dict(record, edges_truncated=True),
+        dict(record, edges=record["edges"][:-1]),
+        dict(record, formula_exports={}),
+    ):
+        assert "flavor_evidence" not in book.resolve(changed)
+    item = book.flavor_evidence[record["permit"]]
+    assert not item.matches(dict(record, permit="衛署藥製字第028219號"), result)
+    assert not item.matches(record, dict(result, formulation_stop="flavor_scope"))
+    bad = batch.model_copy(deep=True)
+    bad.flavor_evidence[record["permit"]].documents[
+        5
+    ].comparison = "selected_markers_agree"
+    with pytest.raises(ValueError, match="flavor comparison"):
+        MechanismBatch.model_validate_json(bad.model_dump_json())
+    with pytest.raises(ValueError, match="flavor evidence"):
+        old.extend(bad, digest)
+    powder = batch.flavor_evidence["衛署藥製字第051595號"]
+    assert powder.documents[0].draft and powder.documents[0].flavor is None
+    assert powder.documents[1].flavor == "藍莓果香"
+    powder.box_amounts.per_packet_mg["Acetaminophen"] = "100"
+    with pytest.raises(ValueError, match="packet amounts"):
+        MechanismBatch.model_validate_json(batch.model_dump_json())

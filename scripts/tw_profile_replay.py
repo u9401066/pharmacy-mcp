@@ -1318,6 +1318,24 @@ async def replay():
                 prescription_check=product["prescription_check"],
                 prior_page_stop=product["prior_page_stop"],
             )
+        if flavors := book.flavor_evidence.get(permit):
+            refs = {(s.uri, s.version) for s in response.sources}
+            if (
+                product.get("formulation_stop") != flavors.prior_stop
+                or product["interaction_queries"]
+                or product["mechanisms"]
+                or not product.get("flavor_evidence", {}).get("registry_rows_by_mark")
+                or product["flavor_evidence"]["documents"]
+                != flavors.model_dump(mode="json")["documents"]
+                or not any(flavors.next_step in w for w in response.warnings)
+                or any(
+                    (doc.url, o.sha256) not in refs
+                    for doc in flavors.documents
+                    for o in doc.observations
+                )
+            ):
+                raise ValueError("Missing flavor evidence or unsafe inference")
+            multi["flavor_evidence"] = product["flavor_evidence"]
         if permit in book.spellings or permit in book.imprints:
             key = "permit_imprint" if permit in book.imprints else "spelling_check"
             spelling = (

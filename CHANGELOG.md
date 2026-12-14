@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- [Evidence 2026.12.14.93](docs/curation.md#flavor-evidence) exposes document comparisons for six Taiwan permits. Preserves a conflict between citrus cartons, checks per-packet amounts, and retains every registration row and mapping stop.
+
 - [Permit 036594](docs/curation.md#flavor-labels) has two citrus cartons with different excipient lists. The source audit leaves the applicable version and batch unknown.
 
 - [Evidence 2026.12.14.92](docs/curation.md#manufacturer-listing) compares three Taiwan liquid formulations with packaging and historical inserts. A permit-specific manufacturer page preserves two discrepancies. All three remain ambiguous.

@@ -818,6 +818,138 @@ class OtherPrecautions(PrecautionSource):
         }
 
 
+class FlavorDocument(Strict):
+    role: Literal["insert", "history", "box"]
+    url: str
+    format: Literal["html", "pdf"]
+    locator: str
+    observations: tuple[LabelCapture, ...] = Field(min_length=2)
+    tfda39_position: int | None = None
+    flavor: str | None = None
+    selected_excipients: tuple[str, ...] = ()
+    comparison: (
+        Literal["conflict", "selected_markers_agree", "no_excipient_panel"] | None
+    ) = None
+    draft: Literal[True] | None = None
+
+    @model_validator(mode="after")
+    def check_document(self) -> FlavorDocument:
+        times = [o.observed_at for o in self.observations]
+        if (
+            not self.url.startswith("https://mcp.fda.gov.tw/")
+            or sorted(set(times)) != times
+            or (
+                self.format == "pdf" and len({o.sha256 for o in self.observations}) != 1
+            )
+            or (self.role == "box") != (self.tfda39_position is not None)
+        ):
+            raise ValueError("Invalid document or capture sequence")
+        return self
+
+
+class BoxAmounts(Strict):
+    grams: int = Field(gt=0, strict=True)
+    per_gram_mg: dict[str, str]
+    per_packet_mg: dict[str, str]
+
+    @model_validator(mode="after")
+    def check_amounts(self) -> BoxAmounts:
+        from decimal import Decimal
+
+        if (
+            not self.per_gram_mg
+            or self.per_gram_mg.keys() != self.per_packet_mg.keys()
+            or any(
+                not re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", value)
+                for values in (self.per_gram_mg, self.per_packet_mg)
+                for value in values.values()
+            )
+            or any(
+                Decimal(amount) * self.grams != Decimal(self.per_packet_mg[name])
+                for name, amount in self.per_gram_mg.items()
+            )
+        ):
+            raise ValueError("Inconsistent packet amounts")
+        return self
+
+
+class FlavorEvidence(Strict):
+    """Compare documents without assigning a formulation to a product or lot."""
+
+    permit: str
+    jurisdiction: Literal["TW"]
+    scope: Literal["document_comparison_only"]
+    review: Literal["not_independently_reviewed"]
+    effective_on: None
+    selected_version: None
+    selected_lot: None
+    snapshot_rows: dict[Digest, Digest]
+    prior_stop: Literal["spelling", "flavor_scope", "single_flavor_only"]
+    documents: tuple[FlavorDocument, ...] = Field(min_length=2)
+    box_amounts: BoxAmounts | None
+    insert_markers_by_flavor: dict[str, tuple[str, ...]]
+    finding: str
+    next_step: str
+    limitation: str
+
+    @model_validator(mode="after")
+    def check_boxes(self) -> FlavorEvidence:
+        boxes = [d for d in self.documents if d.role == "box"]
+        if (
+            self.documents[0].role != "insert"
+            or not boxes
+            or [d.tfda39_position for d in boxes] != list(range(1, len(boxes) + 1))
+        ):
+            raise ValueError("Missing insert or box position")
+        for doc in boxes:
+            if not self.insert_markers_by_flavor:
+                if doc.comparison is not None:
+                    raise ValueError("Missing reference for comparison")
+                continue
+            expected = "no_excipient_panel"
+            if doc.selected_excipients:
+                if doc.flavor not in self.insert_markers_by_flavor:
+                    raise ValueError("Unknown flavor")
+                expected = (
+                    "selected_markers_agree"
+                    if doc.selected_excipients
+                    == self.insert_markers_by_flavor[doc.flavor]
+                    else "conflict"
+                )
+            if doc.comparison != expected:
+                raise ValueError("Changed flavor comparison")
+        return self
+
+    def matches(self, record: Record, result: Record) -> bool:
+        if (
+            record["permit"] != self.permit
+            or result.get("formulation_stop") != self.prior_stop
+            or record.get("edges_truncated", True)
+            or record.get("facts_truncated", True)
+            or not record.get("formula_exports")
+        ):
+            return False
+        version, rows = PrecautionSource.fingerprints(record)
+        return self.snapshot_rows.get(version) == rows
+
+    def public(self, record: Record) -> Record:
+        # These are literal registration marks. Repeats have no implied divisor or dose.
+        groups: dict[str, dict[str, list[int]]] = {}
+        for edge in record["edges"]:
+            if edge["source"] == 43:
+                attrs = edge["attributes"]
+                key = rows_digest([attrs])
+                groups.setdefault(attrs["處方標示"], {}).setdefault(key, []).append(
+                    edge["row"]
+                )
+        return {
+            **self.model_dump(mode="json"),
+            "registry_rows_by_mark": {
+                mark: list(entries.values()) for mark, entries in groups.items()
+            },
+        }
+
+
 class MechanismBatch(Strict):
     capsule_variants: dict[str, CapsuleVariants] = Field(default_factory=dict)
     maleate: MaleateNames | None = None
@@ -842,6 +974,7 @@ class MechanismBatch(Strict):
     reporting_evidence: dict[str, ReportingEvidence] = Field(default_factory=dict)
     precautions: dict[str, PrecautionPanel] = Field(default_factory=dict)
     other_precautions: dict[str, OtherPrecautions] = Field(default_factory=dict)
+    flavor_evidence: dict[str, FlavorEvidence] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -928,6 +1061,7 @@ class MechanismBatch(Strict):
         "tw-profile/90",
         "tw-profile/91",
         "tw-profile/92",
+        "tw-profile/93",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -1035,6 +1169,7 @@ class Profiles(Strict):
         "tw-profile/90",
         "tw-profile/91",
         "tw-profile/92",
+        "tw-profile/93",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -1065,6 +1200,7 @@ class Profiles(Strict):
     reporting_evidence: dict[str, ReportingEvidence] = Field(default_factory=dict)
     precautions: dict[str, PrecautionPanel] = Field(default_factory=dict)
     other_precautions: dict[str, OtherPrecautions] = Field(default_factory=dict)
+    flavor_evidence: dict[str, FlavorEvidence] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -1234,6 +1370,7 @@ class Profiles(Strict):
                 ("tw-profile/89", "tw-profile/90"),
                 ("tw-profile/90", "tw-profile/91"),
                 ("tw-profile/91", "tw-profile/92"),
+                ("tw-profile/92", "tw-profile/93"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1420,6 +1557,17 @@ class Profiles(Strict):
             result.regimen_evidence = deepcopy(regimens)
         elif batch.regimen_evidence:
             raise ValueError("Unexpected regimen evidence")
+        if batch.version == "tw-profile/93":
+            if (
+                batch.entries
+                or self.flavor_evidence
+                or rows_digest([batch.model_dump(mode="json")["flavor_evidence"]])
+                != "45b3d53ecdc72013bc63d4bd87045267941dfe74263c4f03e3d256b56fa1d86d"
+            ):
+                raise ValueError("Changed flavor evidence")
+            result.flavor_evidence = deepcopy(batch.flavor_evidence)
+        elif batch.flavor_evidence:
+            raise ValueError("Unexpected flavor evidence")
         if batch.version == "tw-profile/91":
             others = batch.other_precautions
             if (
@@ -1927,6 +2075,7 @@ class Profiles(Strict):
             and not batch.reporting_evidence
             and not batch.precautions
             and not batch.other_precautions
+            and not batch.flavor_evidence
             and not batch.isomer_evidence
             and not batch.am404
             and not batch.maleate
@@ -2386,6 +2535,13 @@ class Profiles(Strict):
                     "tables": precautions.disposition.model_dump(mode="json"),
                     "limitation": "此研究區分原藥與代謝物，不能解決仿單內部差異、替代 120 人試驗或證明本產品效果。",
                 }
+        if (
+            portion is None
+            and result["mapping"] in ("ambiguous", "incomplete")
+            and (flavors := self.flavor_evidence.get(record["permit"]))
+            and flavors.matches(record, result)
+        ):
+            result["flavor_evidence"] = flavors.public(record)
         if (
             (panel := self.payment_checks.get(record["permit"]))
             and result["mapping"] in ("incomplete", "ambiguous")

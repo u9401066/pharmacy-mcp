@@ -6,10 +6,10 @@ from hashlib import sha256
 from pathlib import Path
 
 AUDITS = Path(__file__).resolve().parents[1] / "docs/architecture/audits"
-LAST_VERSION = 92
+LAST_VERSION = 93
 HISTORY = f"tw-gap-history-r4-v3-{LAST_VERSION}.json"
 COMPRESSED = HISTORY + ".xz"
-HISTORY_SHA256 = "d3ba3a6c85d91a0aff93940fc6870ffbc775a89112519900b3c4aa6b154430ba"
+HISTORY_SHA256 = "fed29144b9aad54ffe006c05d9107605a5254e1279949244b1eafe64a2e3f862"
 MAX_BYTES = 2 * 1024 * 1024
 
 

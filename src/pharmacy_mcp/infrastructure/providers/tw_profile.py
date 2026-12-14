@@ -103,8 +103,9 @@ _MECHANISMS = (
     "20261214bg",
     "20261214bh",
     "20261214bi",
+    "20261214bj",
 )
-_MECHANISM_ROOT = "5e45f67f30e18fa13c95a537a055b9ea953884b63e70a0e048b86b2c98694648"
+_MECHANISM_ROOT = "471f947abe8d25b2197cbdcdf1f0a80bdca720aeff99398af2c78e6081bfba0a"
 
 
 def _pinned_mechanisms() -> dict[str, bytes]:
@@ -863,6 +864,21 @@ class TaiwanProfileProvider:
                     + spelling["finding"]
                     + spelling["next_step"]
                     + "包裝由 Agent 轉錄，未獨立覆核。"
+                )
+            if flavors := p.get("flavor_evidence"):
+                for flavor_doc in flavors["documents"]:
+                    for observation in flavor_doc["observations"]:
+                        cite(
+                            p["permit"] + " · " + flavor_doc["locator"],
+                            flavor_doc["url"],
+                            observation["sha256"],
+                        )
+                warnings.append(
+                    p["permit"]
+                    + " "
+                    + flavors["finding"]
+                    + flavors["next_step"]
+                    + flavors["limitation"]
                 )
             if panel := p.get("label_precautions"):
                 for capture in panel["captures"]:

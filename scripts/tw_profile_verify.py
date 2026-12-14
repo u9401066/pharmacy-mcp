@@ -2009,6 +2009,59 @@ def product_listing(payload: bytes, name: str, permit: str) -> dict[str, str]:
     return results
 
 
+def verify_flavors(folder, book):
+    from html import unescape
+
+    from tw_insert_history import pair
+
+    for permit, check in book.flavor_evidence.items():
+        pages = []
+        history = []
+        for doc in check.documents:
+            for obs in doc.observations:
+                source = folder / f"flavor-{obs.sha256}.{doc.format}"
+                raw = source.read_bytes()
+                if sha256(raw).hexdigest() != obs.sha256:
+                    raise ValueError("Changed flavor source")
+                if doc.format == "html":
+                    pages.append(raw)
+                    text = unescape(re.sub("<[^>]*>", "", raw.decode()))
+                else:
+                    if not raw.startswith(b"%PDF-"):
+                        raise ValueError("Expected PDF")
+                    # Box images and draft text are manually transcribed, bound by digest.
+                    if doc.role == "box" or doc.draft:
+                        continue
+                    text = run(
+                        ["pdftotext", "-layout", str(source), "-"],
+                        check=True,
+                        capture_output=True,
+                    ).stdout.decode()
+                compact = "".join(text.split())
+                if permit not in compact or (
+                    doc.flavor and doc.flavor + "口味" not in compact
+                ):
+                    raise ValueError("Changed permit or flavor")
+                if check.insert_markers_by_flavor:
+                    left, right = compact.split("當歸口味：", 1)[1].split(
+                        "柑橘口味：", 1
+                    )
+                    if "DL-MethylephedrineHCI" not in compact or any(
+                        name.replace(" ", "") not in panel
+                        for flavor, panel in (("當歸", left), ("柑橘", right))
+                        for name in check.insert_markers_by_flavor[flavor]
+                    ):
+                        raise ValueError("Changed salt or excipient panel")
+            if doc.role == "history":
+                history.append(doc.url)
+        if pages and any(
+            [link["url"] for link in pair(permit, *pages[i : i + 2])["links"]]
+            != history
+            for i in range(0, len(pages), 2)
+        ):
+            raise ValueError("Changed insert history")
+
+
 def verify_spelling(folder, book):
     from tw_insert_history import pair
     from tw_small_products import extract
@@ -2721,6 +2774,7 @@ def main():
     verify_comparisons(args.folder, book)
     verify_prescription(args.folder, book)
     verify_grouped_prescription(args.folder, book)
+    verify_flavors(args.folder, book)
     verify_spelling(args.folder, book)
     # Each new group is checked automatically. Multi-query batches must record
     # which original (non-broadened) search supplied each paper.

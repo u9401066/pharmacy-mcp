@@ -1,0 +1,673 @@
+{
+  "version": "tw-profile/93",
+  "base_sha256": "cf92a0c352c891cc6aff9d2e0030d4fd4e30aca7e1ebe9e78b4ab5433f79608d",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "flavor_evidence": {
+    "衛署藥製字第028219號": {
+      "permit": "衛署藥製字第028219號",
+      "jurisdiction": "TW",
+      "scope": "document_comparison_only",
+      "review": "not_independently_reviewed",
+      "effective_on": null,
+      "selected_version": null,
+      "selected_lot": null,
+      "snapshot_rows": {
+        "b8ddfe5ca59f1dc8b9d93dc8231072bbf6054e5a4ab7ca86e911c97265c591b9": "fa1acf48a21d6325979d3d550f163efafca56c9b837406f044ca430315273fb4",
+        "bb113724cbf95ae12cc0b61ce225339b4a17930d07dcf100ac8d5bbded9cdd1c": "1e8aaaea7c4804ad4f21e6add01bd75f2259b56dfee74f15d47fc120233d2a5b"
+      },
+      "prior_stop": "flavor_scope",
+      "documents": [
+        {
+          "role": "insert",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_3c27f1e8-bfcb-4fe6-857f-d129c82d7fb2?c=2",
+          "format": "pdf",
+          "locator": "p.1–2 品名、成分及包裝規格",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T23:23:43.134899Z",
+              "sha256": "12a6e64749ca45fda2be82cc00b053d8cb5875150af2b95dfc1dce98cf24cb1a"
+            },
+            {
+              "observed_at": "2026-12-14T23:23:45.331347Z",
+              "sha256": "12a6e64749ca45fda2be82cc00b053d8cb5875150af2b95dfc1dce98cf24cb1a"
+            }
+          ],
+          "tfda39_position": null,
+          "flavor": "橘子",
+          "selected_excipients": [],
+          "comparison": null,
+          "draft": null
+        },
+        {
+          "role": "box",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/ec1543b8-2516-4652-96ac-712f26b2b696_12?c=2",
+          "format": "pdf",
+          "locator": "p.1 外盒圖及標題",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T23:23:44.193984Z",
+              "sha256": "7213fdd556ac1e76b5e5109e7df1d1c5a2a642d2cb40bba0d7bf61f9581bf5d5"
+            },
+            {
+              "observed_at": "2026-12-14T23:23:47.378020Z",
+              "sha256": "7213fdd556ac1e76b5e5109e7df1d1c5a2a642d2cb40bba0d7bf61f9581bf5d5"
+            }
+          ],
+          "tfda39_position": 1,
+          "flavor": "橘子",
+          "selected_excipients": [],
+          "comparison": null,
+          "draft": null
+        }
+      ],
+      "box_amounts": null,
+      "insert_markers_by_flavor": {},
+      "finding": "仿單與外盒只見橘子口味。仿單品名、每粒成分及外盒均指向膠囊，仿單包裝規格卻以錠計。六種處方標示中兩種截斷。",
+      "next_step": "取得未截斷登記、其他五組核准標籤與包裝規格勘誤。",
+      "limitation": "文件由 Agent 轉錄，未獨立覆核。不得合計重複列、跨口味套用或推定特定批次成分及臨床可替代性。"
+    },
+    "衛署藥製字第028469號": {
+      "permit": "衛署藥製字第028469號",
+      "jurisdiction": "TW",
+      "scope": "document_comparison_only",
+      "review": "not_independently_reviewed",
+      "effective_on": null,
+      "selected_version": null,
+      "selected_lot": null,
+      "snapshot_rows": {
+        "b8ddfe5ca59f1dc8b9d93dc8231072bbf6054e5a4ab7ca86e911c97265c591b9": "1574500e56ba4d59cab3ea6baeffa4e028cb51575b64f99de34bc1a0b4fac465",
+        "bb113724cbf95ae12cc0b61ce225339b4a17930d07dcf100ac8d5bbded9cdd1c": "d866a3158f521701b463511f21abaeb3350699cfc31b301bf618dc525561ff83"
+      },
+      "prior_stop": "flavor_scope",
+      "documents": [
+        {
+          "role": "insert",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9ff45669-b053-4e79-b390-1dd043718996?c=2",
+          "format": "pdf",
+          "locator": "p.1 品名及成分",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T23:23:43.656363Z",
+              "sha256": "d57ba2b6b443f3664f8669443567010d75f892d79510cb6f6e2020d93b52da80"
+            },
+            {
+              "observed_at": "2026-12-14T23:23:45.885929Z",
+              "sha256": "d57ba2b6b443f3664f8669443567010d75f892d79510cb6f6e2020d93b52da80"
+            }
+          ],
+          "tfda39_position": null,
+          "flavor": "薑",
+          "selected_excipients": [],
+          "comparison": null,
+          "draft": null
+        },
+        {
+          "role": "box",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/086baf8a-3616-4cb6-97c7-b0172c254d39_11?c=2",
+          "format": "pdf",
+          "locator": "p.1 外盒圖及標題",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T23:23:48.121422Z",
+              "sha256": "f1b5ce357b32c6e2fb829f2eb51fddf3ae6c44cbc3d7e2b2ff22b4ea1b072bda"
+            },
+            {
+              "observed_at": "2026-12-14T23:23:50.588265Z",
+              "sha256": "f1b5ce357b32c6e2fb829f2eb51fddf3ae6c44cbc3d7e2b2ff22b4ea1b072bda"
+            }
+          ],
+          "tfda39_position": 1,
+          "flavor": "薑",
+          "selected_excipients": [],
+          "comparison": null,
+          "draft": null
+        }
+      ],
+      "box_amounts": null,
+      "insert_markers_by_flavor": {},
+      "finding": "仿單與外盒標薑口味，四種登記標示均未明列薑，NO.2、NO.3、NO.4 未各列計量基準。",
+      "next_step": "取得各編號的處方基準及口味對照。",
+      "limitation": "文件由 Agent 轉錄，未獨立覆核。不得合計重複列、跨口味套用或推定特定批次成分及臨床可替代性。"
+    },
+    "衛署藥製字第037560號": {
+      "permit": "衛署藥製字第037560號",
+      "jurisdiction": "TW",
+      "scope": "document_comparison_only",
+      "review": "not_independently_reviewed",
+      "effective_on": null,
+      "selected_version": null,
+      "selected_lot": null,
+      "snapshot_rows": {
+        "b8ddfe5ca59f1dc8b9d93dc8231072bbf6054e5a4ab7ca86e911c97265c591b9": "af965d12a84ab62313f2f726e46886eabc188079254f7110a98fbc6bdbd1e341",
+        "bb113724cbf95ae12cc0b61ce225339b4a17930d07dcf100ac8d5bbded9cdd1c": "f4ad31d5594cfd4fdc19b1352b070dadee7b3606236297175babc1e852a3948f"
+      },
+      "prior_stop": "flavor_scope",
+      "documents": [
+        {
+          "role": "insert",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_736f8f93-0adb-459b-9f23-a73cc9af863b?c=2",
+          "format": "pdf",
+          "locator": "p.1 品名及成分",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T23:23:48.600169Z",
+              "sha256": "20ea4985f2046f455ed5670656355da2f42e9fdf4506a345f6485fd918c345e5"
+            },
+            {
+              "observed_at": "2026-12-14T23:23:50.656783Z",
+              "sha256": "20ea4985f2046f455ed5670656355da2f42e9fdf4506a345f6485fd918c345e5"
+            }
+          ],
+          "tfda39_position": null,
+          "flavor": "香檳",
+          "selected_excipients": [],
+          "comparison": null,
+          "draft": null
+        },
+        {
+          "role": "box",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/de5d7eeb-61d7-4c0d-84da-2aee08757fa7_4?c=2",
+          "format": "pdf",
+          "locator": "p.1 外盒圖及標題",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T23:23:49.866136Z",
+              "sha256": "468cac520143a99c12785cac139e294e0833186c81a92fc5850199ec405889b0"
+            },
+            {
+              "observed_at": "2026-12-14T23:23:51.934366Z",
+              "sha256": "468cac520143a99c12785cac139e294e0833186c81a92fc5850199ec405889b0"
+            }
+          ],
+          "tfda39_position": 1,
+          "flavor": "香檳",
+          "selected_excipients": [],
+          "comparison": null,
+          "draft": null
+        }
+      ],
+      "box_amounts": null,
+      "insert_markers_by_flavor": {},
+      "finding": "仿單及外盒圖標題列香檳口味，該仿單每 mL 列 Glycyrrhiza Extract 6 mg。另五種口味缺對照。",
+      "next_step": "取得各口味核准成分表，核對甘草萃取物規格與成分映射。",
+      "limitation": "文件由 Agent 轉錄，未獨立覆核。不得合計重複列、跨口味套用或推定特定批次成分及臨床可替代性。"
+    },
+    "衛署藥製字第039977號": {
+      "permit": "衛署藥製字第039977號",
+      "jurisdiction": "TW",
+      "scope": "document_comparison_only",
+      "review": "not_independently_reviewed",
+      "effective_on": null,
+      "selected_version": null,
+      "selected_lot": null,
+      "snapshot_rows": {
+        "b8ddfe5ca59f1dc8b9d93dc8231072bbf6054e5a4ab7ca86e911c97265c591b9": "575fd21f6cdcf61029ea5f5e654a2bfd5b6ef16b451dda106ee91c4fc25f2233",
+        "bb113724cbf95ae12cc0b61ce225339b4a17930d07dcf100ac8d5bbded9cdd1c": "ff87a03506d5ac6d7d6b166fbcfcc5471fbd317134eeb7bcb718e7362fa29174"
+      },
+      "prior_stop": "single_flavor_only",
+      "documents": [
+        {
+          "role": "insert",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_04552c20-4b57-4569-9085-f82ca15baad4?c=2",
+          "format": "pdf",
+          "locator": "p.1 品名及成分",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T23:23:52.639591Z",
+              "sha256": "7328d2209d806a132540a0cf63c290d3a6625d70e3698b02197856ddd5ea4988"
+            },
+            {
+              "observed_at": "2026-12-14T23:23:55.528283Z",
+              "sha256": "7328d2209d806a132540a0cf63c290d3a6625d70e3698b02197856ddd5ea4988"
+            }
+          ],
+          "tfda39_position": null,
+          "flavor": "香檳",
+          "selected_excipients": [],
+          "comparison": null,
+          "draft": null
+        },
+        {
+          "role": "box",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/39fa19ac-7c84-46d1-b6da-bb5e5b1f2387_2?c=2",
+          "format": "pdf",
+          "locator": "p.1 外盒圖及標題",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T23:23:52.814888Z",
+              "sha256": "8231afe16afa428f3d5a2073cdb0369c4ea81bddbd4bcb595ad25da71c0fbe16"
+            },
+            {
+              "observed_at": "2026-12-14T23:23:55.718218Z",
+              "sha256": "8231afe16afa428f3d5a2073cdb0369c4ea81bddbd4bcb595ad25da71c0fbe16"
+            }
+          ],
+          "tfda39_position": 1,
+          "flavor": "香檳",
+          "selected_excipients": [],
+          "comparison": null,
+          "draft": null
+        }
+      ],
+      "box_amounts": null,
+      "insert_markers_by_flavor": {},
+      "finding": "仿單及外盒只見香檳口味。單一標示下四種成分列各出現六次，次數無法決定口味數。",
+      "next_step": "取得原始處方分組鍵及對應核准標籤。",
+      "limitation": "文件由 Agent 轉錄，未獨立覆核。不得合計重複列、跨口味套用或推定特定批次成分及臨床可替代性。"
+    },
+    "衛署藥製字第051595號": {
+      "permit": "衛署藥製字第051595號",
+      "jurisdiction": "TW",
+      "scope": "document_comparison_only",
+      "review": "not_independently_reviewed",
+      "effective_on": null,
+      "selected_version": null,
+      "selected_lot": null,
+      "snapshot_rows": {
+        "b8ddfe5ca59f1dc8b9d93dc8231072bbf6054e5a4ab7ca86e911c97265c591b9": "28c3f5fd85674005def5831114e79c14f22d649ac3c14287025e4200e311429b",
+        "bb113724cbf95ae12cc0b61ce225339b4a17930d07dcf100ac8d5bbded9cdd1c": "c9d59be6d1896dded833e3660860790749f56c325dde9215bdcbc3234f5e0c21"
+      },
+      "prior_stop": "flavor_scope",
+      "documents": [
+        {
+          "role": "insert",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_7be073b1-0add-4d7e-b9b4-7c55cd66edbe?c=2",
+          "format": "pdf",
+          "locator": "p.1 稿次、成分及賦形劑",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T23:23:55.026697Z",
+              "sha256": "cd21d91aab0149f70babdbf58e7b2dca8f9edb4cd7bb5d0994d0127daac17ec3"
+            },
+            {
+              "observed_at": "2026-12-14T23:24:01.342144Z",
+              "sha256": "cd21d91aab0149f70babdbf58e7b2dca8f9edb4cd7bb5d0994d0127daac17ec3"
+            }
+          ],
+          "tfda39_position": null,
+          "flavor": null,
+          "selected_excipients": [
+            "Menthol Powder Flavouring E.41580",
+            "Blackcurrant Flavour 50.460AP"
+          ],
+          "comparison": null,
+          "draft": true
+        },
+        {
+          "role": "box",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/5cc9f1dd-b98e-456a-881f-f9ae69613708_2?c=2",
+          "format": "pdf",
+          "locator": "p.1 外盒正面及背面主要成分",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T23:23:59.400834Z",
+              "sha256": "f9c912468ecbd470aaadae89848ac287b916ee080100aa6892da0a657fe86702"
+            },
+            {
+              "observed_at": "2026-12-14T23:24:02.693442Z",
+              "sha256": "f9c912468ecbd470aaadae89848ac287b916ee080100aa6892da0a657fe86702"
+            }
+          ],
+          "tfda39_position": 1,
+          "flavor": "藍莓果香",
+          "selected_excipients": [],
+          "comparison": null,
+          "draft": null
+        }
+      ],
+      "box_amounts": {
+        "grams": 5,
+        "per_gram_mg": {
+          "Acetaminophen": "100",
+          "Phenylephrine Hydrochloride": "1.66",
+          "Ascorbic Acid (Coated)": "6.67"
+        },
+        "per_packet_mg": {
+          "Acetaminophen": "500",
+          "Phenylephrine Hydrochloride": "8.30",
+          "Ascorbic Acid (Coated)": "33.35"
+        }
+      },
+      "insert_markers_by_flavor": {},
+      "finding": "外盒寫藍莓果香，每包 5 g，三項含量可由每克數值核對。仿單標示 1st Draft，賦形劑列 Menthol 與 Blackcurrant 香料，不能據此指定藍莓或藍莓薄荷組。",
+      "next_step": "取兩種口味的核准仿單、樣稿及適用期間。",
+      "limitation": "文件由 Agent 轉錄，未獨立覆核。不得合計重複列、跨口味套用或推定特定批次成分及臨床可替代性。"
+    },
+    "衛署藥製字第036594號": {
+      "permit": "衛署藥製字第036594號",
+      "jurisdiction": "TW",
+      "scope": "document_comparison_only",
+      "review": "not_independently_reviewed",
+      "effective_on": null,
+      "selected_version": null,
+      "selected_lot": null,
+      "snapshot_rows": {
+        "b8ddfe5ca59f1dc8b9d93dc8231072bbf6054e5a4ab7ca86e911c97265c591b9": "ba95eccd3c122064cd075886fa04695ac9304b112d7f93e11fae24a286505d07",
+        "bb113724cbf95ae12cc0b61ce225339b4a17930d07dcf100ac8d5bbded9cdd1c": "94c31948eff1fddf1272f221e56062c2747723d27557001997ccb7ee4393abda"
+      },
+      "prior_stop": "spelling",
+      "documents": [
+        {
+          "role": "insert",
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036594號",
+          "format": "html",
+          "locator": "1.1 及 1.2",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T14:49:14.756417Z",
+              "sha256": "8b1dd3b0675299633000081099fd8f9262b8183055b2ebbef09aa88e12c6006c"
+            },
+            {
+              "observed_at": "2026-12-14T14:49:17.469967Z",
+              "sha256": "16b526293ff573360bd27cf9cc7a145e0d5d536d46bae11d154f771c1933a7af"
+            },
+            {
+              "observed_at": "2026-12-14T22:31:47.777755Z",
+              "sha256": "5d7d8cdc2b6b3e55d30f30e744821b09b6b688a69f34367c13452ad9a67af871"
+            },
+            {
+              "observed_at": "2026-12-14T22:31:49.169790Z",
+              "sha256": "06683430538af34e66e4f36e292d4c1105bd7b186172d8aa95237b464aae5446"
+            }
+          ],
+          "tfda39_position": null,
+          "flavor": null,
+          "selected_excipients": [],
+          "comparison": null,
+          "draft": null
+        },
+        {
+          "role": "history",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_ba38ca4b-9b1f-4be1-8680-ba38d296c165",
+          "format": "pdf",
+          "locator": "p.1 有效成分及其他成分",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T14:50:06.513730Z",
+              "sha256": "f1f2a0ec30b569cc08615209f63debdd0dfa0cc45ab8ad5482eb57e948168a7c"
+            },
+            {
+              "observed_at": "2026-12-14T14:50:07.171273Z",
+              "sha256": "f1f2a0ec30b569cc08615209f63debdd0dfa0cc45ab8ad5482eb57e948168a7c"
+            }
+          ],
+          "tfda39_position": null,
+          "flavor": null,
+          "selected_excipients": [],
+          "comparison": null,
+          "draft": null
+        },
+        {
+          "role": "box",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_0?c=2",
+          "format": "pdf",
+          "locator": "p.1 標籤",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T14:52:46.984057Z",
+              "sha256": "556f73c5f44b4d0bf4daab31903216958a0a39f9e2186788283c7b2bb2bd5774"
+            },
+            {
+              "observed_at": "2026-12-14T14:53:07.232166Z",
+              "sha256": "556f73c5f44b4d0bf4daab31903216958a0a39f9e2186788283c7b2bb2bd5774"
+            }
+          ],
+          "tfda39_position": 1,
+          "flavor": "當歸",
+          "selected_excipients": [],
+          "comparison": "no_excipient_panel",
+          "draft": null
+        },
+        {
+          "role": "box",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_11?c=2",
+          "format": "pdf",
+          "locator": "p.1 標籤",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T14:52:48.334693Z",
+              "sha256": "dc97b4f7a70c06969387eb63e0b3e8ce325cb019ec39095ab81413a49fcc4a67"
+            },
+            {
+              "observed_at": "2026-12-14T14:53:09.789027Z",
+              "sha256": "dc97b4f7a70c06969387eb63e0b3e8ce325cb019ec39095ab81413a49fcc4a67"
+            }
+          ],
+          "tfda39_position": 2,
+          "flavor": null,
+          "selected_excipients": [],
+          "comparison": "no_excipient_panel",
+          "draft": null
+        },
+        {
+          "role": "box",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_12?c=2",
+          "format": "pdf",
+          "locator": "p.1 正面及賦形劑欄",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T14:52:48.263889Z",
+              "sha256": "f29f5f1c28ba7ff411c48d8860231a2723cc7abf5e33ea8a932fbbc58ea8e733"
+            },
+            {
+              "observed_at": "2026-12-14T14:53:08.872450Z",
+              "sha256": "f29f5f1c28ba7ff411c48d8860231a2723cc7abf5e33ea8a932fbbc58ea8e733"
+            },
+            {
+              "observed_at": "2026-12-14T23:17:42.171803Z",
+              "sha256": "f29f5f1c28ba7ff411c48d8860231a2723cc7abf5e33ea8a932fbbc58ea8e733"
+            }
+          ],
+          "tfda39_position": 3,
+          "flavor": "柑橘",
+          "selected_excipients": [
+            "Food Color Yellow No.5",
+            "Orange Oil"
+          ],
+          "comparison": "selected_markers_agree",
+          "draft": null
+        },
+        {
+          "role": "box",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_14?c=2",
+          "format": "pdf",
+          "locator": "p.1 正面及賦形劑欄",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T14:52:51.372441Z",
+              "sha256": "1c5488a93214697ee6d30c1a51a153b2b83219f24a8cd2ca483c17ae2ab42aa5"
+            },
+            {
+              "observed_at": "2026-12-14T14:53:11.754163Z",
+              "sha256": "1c5488a93214697ee6d30c1a51a153b2b83219f24a8cd2ca483c17ae2ab42aa5"
+            },
+            {
+              "observed_at": "2026-12-14T23:17:41.119638Z",
+              "sha256": "1c5488a93214697ee6d30c1a51a153b2b83219f24a8cd2ca483c17ae2ab42aa5"
+            }
+          ],
+          "tfda39_position": 4,
+          "flavor": "柑橘",
+          "selected_excipients": [
+            "Caramel",
+            "Cassia Oil",
+            "Ginger Oil",
+            "Carrot Essence"
+          ],
+          "comparison": "conflict",
+          "draft": null
+        },
+        {
+          "role": "box",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_1?c=2",
+          "format": "pdf",
+          "locator": "p.1 標籤",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T14:52:50.488139Z",
+              "sha256": "3cf186493b47e361f7b6e9b7f8701e55f2cc35bb46a9cc8b2ff0b86f83dd1cc8"
+            },
+            {
+              "observed_at": "2026-12-14T14:53:10.318579Z",
+              "sha256": "3cf186493b47e361f7b6e9b7f8701e55f2cc35bb46a9cc8b2ff0b86f83dd1cc8"
+            }
+          ],
+          "tfda39_position": 5,
+          "flavor": "當歸",
+          "selected_excipients": [],
+          "comparison": "no_excipient_panel",
+          "draft": null
+        },
+        {
+          "role": "box",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_2?c=2",
+          "format": "pdf",
+          "locator": "p.1 正面及賦形劑欄",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T14:52:50.880596Z",
+              "sha256": "9f900e42af28088174e779f3941ea6a1e9c9912ad8adcbbff640e0cbed682388"
+            },
+            {
+              "observed_at": "2026-12-14T14:53:12.282191Z",
+              "sha256": "9f900e42af28088174e779f3941ea6a1e9c9912ad8adcbbff640e0cbed682388"
+            },
+            {
+              "observed_at": "2026-12-14T23:17:44.598891Z",
+              "sha256": "9f900e42af28088174e779f3941ea6a1e9c9912ad8adcbbff640e0cbed682388"
+            }
+          ],
+          "tfda39_position": 6,
+          "flavor": "當歸",
+          "selected_excipients": [
+            "Caramel",
+            "Cassia Oil",
+            "Ginger Oil",
+            "Carrot Essence"
+          ],
+          "comparison": "selected_markers_agree",
+          "draft": null
+        },
+        {
+          "role": "box",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_4?c=2",
+          "format": "pdf",
+          "locator": "p.1 標籤",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T14:52:52.751080Z",
+              "sha256": "f7cf5cea090d9921314ad42401acc1208a37ae2a114e8ba4d1a758ddd674fb2c"
+            },
+            {
+              "observed_at": "2026-12-14T14:53:12.032681Z",
+              "sha256": "f7cf5cea090d9921314ad42401acc1208a37ae2a114e8ba4d1a758ddd674fb2c"
+            }
+          ],
+          "tfda39_position": 7,
+          "flavor": "柑橘",
+          "selected_excipients": [],
+          "comparison": "no_excipient_panel",
+          "draft": null
+        },
+        {
+          "role": "box",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_7?c=2",
+          "format": "pdf",
+          "locator": "p.1 賦形劑欄註明當歸口味",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T14:52:54.375038Z",
+              "sha256": "f35308cf508d6f0895745ae4249fb42511702233bc956da3d9068cdcb8322c53"
+            },
+            {
+              "observed_at": "2026-12-14T14:53:14.930799Z",
+              "sha256": "f35308cf508d6f0895745ae4249fb42511702233bc956da3d9068cdcb8322c53"
+            },
+            {
+              "observed_at": "2026-12-14T23:17:53.445636Z",
+              "sha256": "f35308cf508d6f0895745ae4249fb42511702233bc956da3d9068cdcb8322c53"
+            }
+          ],
+          "tfda39_position": 8,
+          "flavor": "當歸",
+          "selected_excipients": [
+            "Caramel",
+            "Cassia Oil",
+            "Ginger Oil",
+            "Carrot Essence"
+          ],
+          "comparison": "selected_markers_agree",
+          "draft": null
+        },
+        {
+          "role": "box",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_8?c=2",
+          "format": "pdf",
+          "locator": "p.1 正面及賦形劑欄",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T14:52:53.183405Z",
+              "sha256": "3eaad3e5418041f6271695e259f95e9a1da9ce8d95399bd43b43c2c3acb8348c"
+            },
+            {
+              "observed_at": "2026-12-14T14:53:13.464229Z",
+              "sha256": "3eaad3e5418041f6271695e259f95e9a1da9ce8d95399bd43b43c2c3acb8348c"
+            },
+            {
+              "observed_at": "2026-12-14T23:17:46.240147Z",
+              "sha256": "3eaad3e5418041f6271695e259f95e9a1da9ce8d95399bd43b43c2c3acb8348c"
+            }
+          ],
+          "tfda39_position": 9,
+          "flavor": "當歸",
+          "selected_excipients": [
+            "Caramel",
+            "Cassia Oil",
+            "Ginger Oil",
+            "Carrot Essence"
+          ],
+          "comparison": "selected_markers_agree",
+          "draft": null
+        },
+        {
+          "role": "box",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_9?c=2",
+          "format": "pdf",
+          "locator": "p.1 標籤",
+          "observations": [
+            {
+              "observed_at": "2026-12-14T14:52:54.178730Z",
+              "sha256": "a2c0cb661e83351cd12d34c67b7895390e0e58b156d20f7210bda18b43c8d1b3"
+            },
+            {
+              "observed_at": "2026-12-14T14:53:13.736665Z",
+              "sha256": "a2c0cb661e83351cd12d34c67b7895390e0e58b156d20f7210bda18b43c8d1b3"
+            }
+          ],
+          "tfda39_position": 10,
+          "flavor": "柑橘",
+          "selected_excipients": [],
+          "comparison": "no_excipient_panel",
+          "draft": null
+        }
+      ],
+      "box_amounts": null,
+      "insert_markers_by_flavor": {
+        "當歸": [
+          "Caramel",
+          "Cassia Oil",
+          "Ginger Oil",
+          "Carrot Essence"
+        ],
+        "柑橘": [
+          "Food Color Yellow No.5",
+          "Orange Oil"
+        ]
+      },
+      "finding": "TFDA 39 第 4 個外盒連結正面為柑橘口味，選定的賦形劑與當歸欄相符。第 3 個外盒的柑橘口味與柑橘欄相符。登記只列當歸口味，兩份仿單鹽名仍見 HCI。",
+      "next_step": "依同證查兩份柑橘外盒核准樣稿、變更與適用期間，另核對登記有無柑橘口味分列與正式鹽名。不能推定批次成分、實際換料或勘誤。",
+      "limitation": "文件由 Agent 轉錄，未獨立覆核。不得合計重複列、跨口味套用或推定特定批次成分及臨床可替代性。"
+    }
+  }
+}

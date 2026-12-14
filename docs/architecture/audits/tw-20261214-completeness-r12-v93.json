@@ -1,0 +1,287 @@
+{
+  "before": "dd606cd18110b6fdc92aac6af2af7a4a7062cecb5c60949a63b28c309af835d4",
+  "after": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3",
+  "profile_report_sha256": "735f0048c132ebdfebb6bc0cb7ca5886ef5d09e75df684eb04621e9c166d94b8",
+  "queue_sha256": "9ebbd62976411b33bec5f4e70cdb5a921a87ae9307f5414f687a091799df19fb",
+  "binding": {
+    "profile": "tw-profile/93",
+    "profile_sha256": "2d36aadf5f5f04edf5abe39daa870efc3e3caf1880a60ef797c00a3ef7c2d61e",
+    "ddi_snapshot": "c5c8123e770b3763e2c2a436865a01f1de76705c8e0b993518133122351f1bbe",
+    "open": {
+      "endpoint": 8,
+      "signal": 7
+    },
+    "status": "bound_unreviewed"
+  },
+  "coverage": {
+    "listed": {
+      "before": 22281,
+      "after": 22281,
+      "missing": 0
+    },
+    "ingredient_code": {
+      "before": 19696,
+      "after": 19703,
+      "missing": 2578
+    },
+    "atc": {
+      "before": 21534,
+      "after": 21537,
+      "missing": 744
+    },
+    "insert_links": {
+      "before": 18981,
+      "after": 18981,
+      "missing": 3300
+    },
+    "permit_mappings": {
+      "before": 1431,
+      "after": 3474,
+      "missing": 18807
+    },
+    "label_candidates": {
+      "before": 11,
+      "after": 207,
+      "missing": 22074
+    },
+    "reviewed": {
+      "before": 0,
+      "after": 0,
+      "missing": 22281
+    }
+  },
+  "retained_exports": [],
+  "tfda43": {
+    "id": 43,
+    "url": "https://data.gov.tw/dataset/9121",
+    "sha256": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+    "rows": 126078,
+    "unmatched_at_import": 0,
+    "empty_marker": false
+  },
+  "codes_verified": 134,
+  "profile_cohort": 1402,
+  "separate_tablet_cohort": {
+    "prior_profile_sha256": "fd18f927c1a3393881a0f1fa91de1f7358df654bdb0e9c782a44e57c9adcd35c",
+    "cohort_sha256": "468088599c444390854c4d206634d348abac535d8f4856faca5c1e2c03341903",
+    "permits": [
+      "衛部藥輸字第026599號",
+      "衛部藥輸字第026600號",
+      "衛部藥輸字第026601號"
+    ],
+    "before": {
+      "unknown": 3
+    },
+    "after": {
+      "mapped": 3
+    }
+  },
+  "additional_ingredient_groups": {
+    "rivaroxaban": {
+      "before": {
+        "unknown": 29
+      },
+      "after": {
+        "mapped": 29
+      },
+      "cohort_sha256": "e0c14b0c38fcee91803565988627f4ff23280089fd34ba1cc097e951be35948d",
+      "resolved": [
+        "衛署藥輸字第025129號",
+        "衛署藥輸字第025647號",
+        "衛署藥輸字第025648號",
+        "衛部藥製字第060205號",
+        "衛部藥製字第062097號",
+        "衛部藥製字第062117號",
+        "衛部藥製字第062118號",
+        "衛部藥製字第062120號",
+        "衛部藥製字第062123號",
+        "衛部藥製字第062124號",
+        "衛部藥製字第062125號",
+        "衛部藥製字第062126號",
+        "衛部藥製字第062360號",
+        "衛部藥輸字第027733號",
+        "衛部藥輸字第027734號",
+        "衛部藥輸字第027735號",
+        "衛部藥輸字第027750號",
+        "衛部藥輸字第028888號",
+        "衛部藥輸字第028889號",
+        "衛部藥輸字第028947號",
+        "衛部藥輸字第028948號",
+        "衛部藥輸字第029091號",
+        "衛部藥輸字第029092號",
+        "衛部藥輸字第029093號",
+        "衛部藥輸字第029122號",
+        "衛部藥輸字第029188號",
+        "衛部藥輸字第029189號",
+        "衛部藥輸字第029190號",
+        "衛部藥輸字第029218號"
+      ],
+      "remaining": []
+    },
+    "itraconazole": {
+      "before": {
+        "unknown": 5
+      },
+      "after": {
+        "mapped": 4,
+        "unknown": 1
+      },
+      "cohort_sha256": "e9a9fea009b1826ed0ccf8eaedcdbb77f5f4bd99ebaa1f195ea303da1229beee",
+      "resolved": [
+        "衛署藥製字第046283號",
+        "衛署藥製字第047443號",
+        "衛署藥製字第050129號",
+        "衛署藥輸字第022816號"
+      ],
+      "remaining": [
+        "衛署藥製字第050204號"
+      ]
+    },
+    "voriconazole": {
+      "before": {
+        "unknown": 12
+      },
+      "after": {
+        "unknown": 3,
+        "mapped": 9
+      },
+      "cohort_sha256": "26a67da6b119bf75579a31478c09899afd188e55fe5e32521e81989ec72457c4",
+      "resolved": [
+        "衛署藥輸字第023646號",
+        "衛署藥輸字第023647號",
+        "衛部藥製字第059232號",
+        "衛部藥製字第059743號",
+        "衛部藥製字第060356號",
+        "衛部藥輸字第026337號",
+        "衛部藥輸字第027416號",
+        "衛部藥輸字第027755號",
+        "衛部藥輸字第027758號"
+      ],
+      "remaining": [
+        "衛署藥製字第050185號",
+        "衛署藥輸字第023648號",
+        "衛部藥輸字第026698號"
+      ]
+    }
+  },
+  "pk_sha256": "9eafa63ccf25a66f249fd390e82a60cc6ef8eb2718c392fabdd2f09f64c5b233",
+  "endpoint_scope_sha256": "94fe1fe65fe6b9301ba13d13e20cf90a810e2c4c9d78d0c39f604c12921bf2b7",
+  "case_sha256": "f41a5657e22bdc3ab96cd7402fccea7b29e49f2e70806d862c85a9f4019d2794",
+  "doi_case_pairs_without_pmid": [
+    [
+      "simvastatin",
+      "voriconazole"
+    ]
+  ],
+  "regulatory_sha256": "c262a4b1b614fca9fbe67bd0d4bb371e11b712a52a332d1b76606a1c46d84c8a",
+  "all_raw_rows_have_unambiguous_code_name": 1402,
+  "profile_mapping": {
+    "incomplete": 85,
+    "mapped": 1231,
+    "ambiguous": 86
+  },
+  "unresolved_profiles": 171,
+  "unmapped_targets_in_mapped_permits": 932,
+  "pairs": 128,
+  "linked_pairs": 121,
+  "nhi": {
+    "before": {
+      "source_url": "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001",
+      "sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+      "resource_id": "A21030000I-E41001-001",
+      "schema_version": "3",
+      "indexed_at": "2026-12-13T14:17:53.411236+00:00",
+      "row_count": "225124"
+    },
+    "after": {
+      "source_url": "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001",
+      "sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+      "resource_id": "A21030000I-E41001-001",
+      "schema_version": "3",
+      "indexed_at": "2026-12-14T01:26:58.652632+00:00",
+      "row_count": "225124"
+    },
+    "source_changed": false
+  },
+  "profile_stop_reasons_overlapping": {
+    "extra_label_ingredient": 4,
+    "over_component_limit": 159,
+    "uncurated_code": 85,
+    "no_link": 2,
+    "spelling": 24,
+    "component_scope": 2,
+    "identity_conflict": 2,
+    "package_mass": 2,
+    "active_boundary": 1,
+    "foreign_permit": 1,
+    "amount_conflict": 14,
+    "calcium_form": 1,
+    "stereochemistry": 6,
+    "salt_and_hydrate": 1,
+    "hydration": 12,
+    "insert_conflict": 1,
+    "missing_amount": 3,
+    "product_title": 1,
+    "product_name_conflict": 2,
+    "extract_specification": 1,
+    "salt_unspecified": 1,
+    "no_insert": 1,
+    "extract_name": 2,
+    "unit_conflict": 3,
+    "duplicate_ingredient": 22,
+    "preparation": 1,
+    "partial_page": 1,
+    "extra_rows": 1,
+    "unclear_panel": 1,
+    "name_conflict": 1,
+    "flavor_scope": 4,
+    "missing_unit": 2,
+    "title_conflict": 1,
+    "unclear_permit": 1,
+    "narrative": 1,
+    "coating": 1,
+    "missing_extract": 1,
+    "strength_conflict": 2,
+    "extract_name_conflict": 1,
+    "fluidextract_name": 1,
+    "salt_conflict": 3,
+    "missing_basis": 6,
+    "potency_basis": 1,
+    "ingredient_conflict": 2,
+    "ingredient_name_conflict": 1,
+    "single_flavor_only": 1,
+    "role_conflict": 1,
+    "pack_precision": 1,
+    "amino_acid_basis": 1,
+    "salt_basis": 3,
+    "layers": 1,
+    "herb_spelling": 1,
+    "day_night": 5,
+    "shell_conflict": 1,
+    "alias": 1,
+    "unverified_alias": 1,
+    "equivalent_mass": 1,
+    "unclear_strength": 1,
+    "unresolved_day_night": 3,
+    "excipient_letter": 1,
+    "missing_sachet_panel": 2,
+    "missing_label_ingredient": 1,
+    "unclear_salt": 1
+  },
+  "blockers": {
+    "ingredient_code": 2578,
+    "atc": 744,
+    "insert_links": 3300,
+    "permit_mappings": 18807,
+    "label_candidates": 22074,
+    "reviewed": 22281,
+    "unresolved_profiles": 171,
+    "unmapped_targets_in_mapped_permits": 932,
+    "itraconazole_unresolved": 1,
+    "voriconazole_unresolved": 3,
+    "endpoint": 8,
+    "signal": 7,
+    "unlinked_pairs": 7
+  },
+  "status": "incomplete"
+}

@@ -112,6 +112,8 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 
 ## Interaction graph
 
+When flavor_evidence is present, cite the exact document and locator. Compare only the listed markers. Report conflicts and missing panels separately. Preserve formulation_stop. Never infer a lot, sum repeated registry rows, assign a draft to a flavor or apply a carton to other versions.
+
 For spelling_check.web_page, quote manufacturer wording separately. Confirm the permit and per-unit basis. Never transfer a listing to another permit based on matching quantities. Preserve formulation_stop even when all quantities agree.
 
 For selected_label_sections_only, distinguish an absent key from no_information_stated. Read differences and all cited headings. Taiwan permit 047884 has a warning in section 5 despite the section 7 statement. Keep the external_context parent and metabolite tables separate from the unnamed trial. Query ddi-evidence with carisoprodol and partner oxycodone for PMID 21840651. Report the placebo contrast, timing and excluded observations. A joint_response does not identify a victim drug or quantify synergy.
