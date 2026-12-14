@@ -518,7 +518,9 @@ def test_formulation_ledgers_are_lossless_and_unambiguous(tmp_path, monkeypatch)
 
     raw = history.ledger_bytes(AUDITS)
     f = tmp_path / history.LEDGER_ARCHIVE
-    f.write_bytes(lzma.compress(raw))
+    with pytest.raises(ValueError, match="version"):
+        history.unpack_ledgers(lzma.compress(raw))
+    f.write_bytes(history.pack_ledgers(AUDITS))
     for name in history.LEDGERS:
         assert history.read_report(tmp_path, name) == history.read_report(AUDITS, name)
     (tmp_path / name).write_bytes(b"duplicate")

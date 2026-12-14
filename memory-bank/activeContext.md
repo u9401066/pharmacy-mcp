@@ -6,7 +6,7 @@ Updated: 2026-12-14
 
 [第 77 版](../docs/curation.md#payment-comparisons)將共用知識限於可定位的產品、成分、版本及差異。下游可據此找文獻。下一步查 033209 申報精度、022197 仿單版次及 040707 酸名與成分角色。
 
-第 2 版歷史核對檔可由 tw_gap_history.read_report 讀取 20 份紀錄。模擬藥品檔與本機覆寫需分開驗證。
+第 3 版歷史核對檔可由 tw_gap_history.read_report 讀取 20 份紀錄。模擬藥品檔與本機覆寫需分開驗證。
 
 [Aciphex](../docs/architecture/ddi-evidence.md#aciphex)沿革可由成分或台灣 009714 藥證查得。SPL 和歷史仿單重複不代表獨立研究，禁止選用維持量。
 

@@ -168,7 +168,7 @@ LEDGERS = (
     "tw-20261214-recheck-r11.json",
     "tw-20261214-page-observations.json",
 )
-LEDGER_ARCHIVE = "tw-formulation-ledgers-v2.json.xz"
+LEDGER_ARCHIVE = "tw-formulation-ledgers-v3.json.xz"
 LEDGER_SHA256 = "ab7c5dbc871362782cc0c8b3e847f7a948acffa9825bcb48987babab227c6dd5"
 
 
@@ -176,6 +176,36 @@ def check_ledgers(raw):
     if sha256(raw).hexdigest() != LEDGER_SHA256:
         raise ValueError("Changed formulation ledgers")
     return raw
+
+
+def ledger_codec():
+    # The isolated hatch build has no installed project dependencies.
+    import runpy
+
+    path = (
+        Path(__file__).resolve().parents[1]
+        / "src/pharmacy_mcp/infrastructure/storage/tw_profile_archive.py"
+    )
+    return runpy.run_path(str(path))
+
+
+def pack_ledgers(audits):
+    import lzma
+
+    raw = ledger_codec()["_index"](ledger_bytes(audits))
+    filters = [
+        {"id": lzma.FILTER_LZMA2, "preset": 6 | lzma.PRESET_EXTREME, "lc": 4, "pb": 0}
+    ]
+    return lzma.compress(raw, filters=filters)
+
+
+def unpack_ledgers(payload):
+    codec = ledger_codec()
+    encoded = decompress(payload)
+    raw = codec["_expand"](encoded)
+    if len(raw) > MAX_BYTES or codec["_index"](raw) != encoded:
+        raise ValueError("Invalid formulation ledger index")
+    return check_ledgers(raw)
 
 
 def ledger_bytes(audits):
@@ -188,7 +218,7 @@ def ledger_bytes(audits):
     if bundle.is_file():
         if any((audits / name).exists() for name in LEDGERS):
             raise ValueError("Ambiguous formulation ledgers")
-        return check_ledgers(decompress(bundle.read_bytes()))
+        return unpack_ledgers(bundle.read_bytes())
     sources = {name: (audits / name).read_bytes().decode() for name in LEDGERS}
     return check_ledgers(
         json.dumps(sources, ensure_ascii=False, separators=(",", ":")).encode()

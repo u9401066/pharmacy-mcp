@@ -178,10 +178,9 @@ def main() -> int:
         LEDGER_ARCHIVE,
         LEDGERS,
         REPORTS,
-        check_ledgers,
-        decompress,
         ledger_bytes,
         unpack_history,
+        unpack_ledgers,
         verify,
     )
 
@@ -254,7 +253,7 @@ def main() -> int:
                 if (
                     not member.isfile()
                     or not (stream := archive.extractfile(member))
-                    or check_ledgers(decompress(stream.read()))
+                    or unpack_ledgers(stream.read())
                     != ledger_bytes(PROJECT_ROOT / "docs/architecture/audits")
                 ):
                     errors.append("Invalid formulation ledgers")

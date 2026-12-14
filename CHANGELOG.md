@@ -9,6 +9,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 - [Taiwan v77](docs/curation.md#payment-comparisons) preserves three discrepancies across five inserts and ten payment periods. No new mappings.
+- Reuse the v5 index for the 20 source reconciliation files in the sdist.
 - Archive v5 preserves exact JSON spacing and reduces the size of packaged evidence.
 - [Aciphex history](docs/architecture/ddi-evidence.md#aciphex) links 20 FDA documents to the open digoxin discrepancy.
 - Preserve three more catalogs in the evidence archive and four Taiwan records in the lossless source history.

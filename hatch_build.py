@@ -25,8 +25,7 @@ class ProfileBuildHook(BuildHookInterface):
             output.write_bytes(lzma.compress(raw, filters=filters))
             build_data["force_include"][str(output)] = audits + "/" + output.name
             ledgers = Path(self._tmp.name) / codec["LEDGER_ARCHIVE"]
-            raw = codec["ledger_bytes"](Path(self.root) / audits)
-            ledgers.write_bytes(lzma.compress(raw, filters=filters))
+            ledgers.write_bytes(codec["pack_ledgers"](Path(self.root) / audits))
             build_data["force_include"][str(ledgers)] = audits + "/" + ledgers.name
         root = Path(self.root) / "src/pharmacy_mcp"
         codec = runpy.run_path(
