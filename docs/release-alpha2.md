@@ -13,13 +13,13 @@
 
 共 35 個 MCP 工具。新增 `inspect_fhir_server` 與 `read_knowledge_document`，並整合選用的 SOAP/WCF 來源。查詢超出來源上限時會回傳 `provider_budget_exceeded`，請先縮小來源範圍。文件引用請改用文件 ID、雜湊與字元區間。搜尋與讀取不再回傳檔案路徑或根目錄清單。詳見[連接器說明](connectors.md)。
 
-藥證查詢已升至 [tw-profile/3](agent-plugin.md#tw-profile)。保留 v1 基線，新增成分層級的美國與歐盟來源。用戶端須接受前驅藥狀態及其差異為 null，並依各成分的章節欄位定位。
+藥證查詢已升至 [tw-profile/4](agent-plugin.md#tw-profile)。保留 v1 基線，新增成分層級的美國與歐盟來源。用戶端須接受前驅藥狀態及其差異為 null，並依各成分的章節欄位定位。
 
 ## 安裝及移轉
 
 1. 需要 Python 3.11 以上及 uv。從已驗證的工作分支根目錄執行 `uv sync --locked`，在宿主可存取的環境中提供 `pharmacy-mcp` 執行檔，再依[宿主設定](agent-plugin.md)載入 plugin。使用 wheel 時先驗證 SHA256SUMS，再以 `uv tool install ./pharmacy_mcp-1.0.0a2-py3-none-any.whl` 安裝。宿主的 plugin 設定檔位於 repo 或獨立的 plugin 壓縮包。
 2. 保留舊快照與設定。依[建置說明](agent-plugin.md)重建 tw-graph/2，設定 PHARMACY_MCP_TW_GRAPH_PATH 並重啟宿主。無授權候選仍能建公開資料索引。NHI 另用 SQLite v3，預設不自動下載。不要沿用舊版價格範例。
-3. MCP、CLI、Python 的外層 QueryResponse 維持 v1。讀取 ddi-evidence/3 的配對研究範圍、查核層級及未解變因。tw-profile/3 與 tw-facts 必須明確選用，研究輸出為 partial。缺映射或條件時停止個案推論。
+3. MCP、CLI、Python 的外層 QueryResponse 維持 v1。讀取 ddi-evidence/3 的配對研究範圍、查核層級及未解變因。tw-profile/4 與 tw-facts 必須明確選用，研究輸出為 partial。缺映射或條件時停止個案推論。
 4. 先重播下方離線查詢，再用[八組藥證實例](architecture/audits/tw-profile-cases-20261213.json)檢查實際環境的許可證、成分、版本和事件。新版來源有差異時記錄新指紋，不改寫舊觀測。
 
 ```bash

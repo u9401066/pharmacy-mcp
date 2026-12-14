@@ -1,0 +1,97 @@
+{
+  "version": "tw-profile/4",
+  "base_sha256": "6c157686bbe66fbe7c3305a6e8dc2e157a76d31ad86cb7e97135f97ffb8aedb3",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {
+    "chlorpheniramine": {
+      "ingredient": {
+        "names": {
+          "0400000810": "CHLORPHENIRAMINE MALEATE"
+        },
+        "target": "histamine H1 receptor",
+        "action": "antagonism",
+        "active_entity": "chlorpheniramine",
+        "label": "chlorpheniramine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "c64324ef-f77f-4467-844a-711a6b305582",
+        "version": "6",
+        "title": "Tuxarin",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:c64324ef-f77f-4467-844a-711a6b305582",
+        "effective_on": "2024-01-10",
+        "section": "11, 12.1",
+        "sha256": "8f510ce524702ccf1d3c3dd9d23bb408ccd46e3ec976cca3a5e626a0fe9f9932",
+        "fields_sha256": {
+          "description": "f190e3be10760a3b44333f285db82fd0e4c44821c51d106b02a57340c3eb75ba",
+          "mechanism_of_action": "2ae580ff3998b70a3c7478dd42ea152eb2cf0b6fe0519b262c1c8a2567e75763"
+        },
+        "observed_at": "2026-12-14T00:48:37.997862+00:00",
+        "limitation": "美國緩釋複方僅採 chlorpheniramine 段落。不可推定台灣產品含 codeine、劑型一致或可替代。"
+      }
+    },
+    "codeine": {
+      "ingredient": {
+        "names": {
+          "2808800110": "CODEINE PHOSPHATE"
+        },
+        "target": "mu-opioid receptor",
+        "action": "agonism",
+        "active_entity": "codeine and active metabolites including morphine and morphine-6-glucuronide",
+        "label": "codeine",
+        "prodrug": null
+      },
+      "source": {
+        "id": "c64324ef-f77f-4467-844a-711a6b305582",
+        "version": "6",
+        "title": "Tuxarin",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:c64324ef-f77f-4467-844a-711a6b305582",
+        "effective_on": "2024-01-10",
+        "section": "11, 12.1, 12.3",
+        "sha256": "8f510ce524702ccf1d3c3dd9d23bb408ccd46e3ec976cca3a5e626a0fe9f9932",
+        "fields_sha256": {
+          "description": "f190e3be10760a3b44333f285db82fd0e4c44821c51d106b02a57340c3eb75ba",
+          "mechanism_of_action": "2ae580ff3998b70a3c7478dd42ea152eb2cf0b6fe0519b262c1c8a2567e75763",
+          "pharmacokinetics": "d3a128d4bd8b664c3a231f3d8a404cca614672fcfcdce893168d0980b7eee3ac"
+        },
+        "observed_at": "2026-12-14T00:48:37.997862+00:00",
+        "limitation": "CYP2D6 參與轉化為 morphine。母藥具受體活性，止咳與止痛各自的精確貢獻未確立。僅採美國複方中該成分段落，保留台灣原鹽名與未知水合數。"
+      }
+    },
+    "chlorzoxazone": {
+      "ingredient": {
+        "names": {
+          "1220000600": "CHLORZOXAZONE"
+        },
+        "target": null,
+        "action": "於脊髓與皮質下區域抑制與骨骼肌痙攣有關的多突觸反射弧",
+        "active_entity": "chlorzoxazone",
+        "label": "chlorzoxazone",
+        "prodrug": null
+      },
+      "source": {
+        "id": "8b8a3310-04e1-4930-8c69-9f8d470b8925",
+        "version": "2",
+        "title": "CHLORZOXAZONE",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:8b8a3310-04e1-4930-8c69-9f8d470b8925",
+        "effective_on": "2025-03-01",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "53529c4a3afc467587cb4992dcd5dce9430ff452d67e051dbce31df159597efd",
+        "fields_sha256": {
+          "description": "52791e343e7441e08f83e4f3127d4471f1b2185cf0d1b8a357cad79913939b64",
+          "clinical_pharmacology": "1f9cf49f6e6675165329e8a718e2974b3b6444db098213ed26f71e0810cbba41"
+        },
+        "observed_at": "2026-12-14T00:49:08.502478+00:00",
+        "limitation": "美國標示綜合動物與人體研究，未指明分子標的，不可由中樞作用推定與其他肌肉鬆弛劑等效。"
+      }
+    }
+  },
+  "additional_names": {
+    "caffeine": {
+      "2820000450": "CAFFEINE ANHYDROUS"
+    }
+  }
+}

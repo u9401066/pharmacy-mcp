@@ -136,7 +136,7 @@ Graphviz 只用於渲染。圖會合併相同顯示內容並節錄長文字，�
 
 `products` 保留 TFDA 43 成分碼、原名稱、鹽型與處方標示。代碼須完全一致，名稱僅正規化 Unicode、大小寫、空白。組合缺項、重複成分、超過四個成分或證據列截斷即停止該產品的機制對照。若原來源未列出全部成分，本庫無法獨立發現。不同商品的一致標的只提供研究方向。`tw_route_candidate` 只讀本機明載的單筆肯定候選。缺漏、多筆或不確定時為空。來源章節可在 `taiwan_candidates` 核對。台灣仿單未明示版本生效日時保留 null。
 
-`tw-profile/3` 的 `mechanisms[成分名稱].label`對應 `labels` 中的仿單識別碼、管轄區、版本和網址。以各成分的 `section` 定位原始章節。未核實前驅藥狀態時，`prodrug` 及依此比較的 `prodrug_difference` 為 null。僅當組成符合、單一相容劑型且無已知途徑衝突時，另提供 `us_references` 的適應症節錄、腎肝功能及兒童族群摘要。未知台灣途徑時仍可讀取美國資料，但不得推論台灣核准途徑。新增的機制欄位指紋取 openFDA 原陣列以 Python `json.dumps(values, ensure_ascii=False, separators=(",", ":"))` 序列化後的 UTF-8 SHA-256。舊基線使用預設分隔符。台美標示不可互換。獨立研究關聯由 `ddi` 逐成分傳回，若截斷，用該筆 query、context 和 next_cursor 改查 `ddi-evidence`。
+`tw-profile/4` 的 `mechanisms[成分名稱].label`對應 `labels` 中的仿單識別碼、管轄區、版本和網址。以各成分的 `section` 定位原始章節。未核實前驅藥狀態時，`prodrug` 及依此比較的 `prodrug_difference` 為 null。僅當組成符合、單一相容劑型且無已知途徑衝突時，另提供 `us_references` 的適應症節錄、腎肝功能及兒童族群摘要。未知台灣途徑時仍可讀取美國資料，但不得推論台灣核准途徑。新增的機制欄位指紋取 openFDA 原陣列以 Python `json.dumps(values, ensure_ascii=False, separators=(",", ":"))` 序列化後的 UTF-8 SHA-256。舊基線使用預設分隔符。台美標示不可互換。獨立研究關聯由 `ddi` 逐成分傳回，若截斷，用該筆 query、context 和 next_cursor 改查 `ddi-evidence`。
 
 | 重播字號 | 觀察與停止條件 |
 |---|---|
@@ -164,6 +164,10 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r4.db .cache/tw/pr
 見[固定分母差異](architecture/audits/tw-profile-20261213.json)、[來源案例](architecture/audits/tw-profile-cases-20261213.json)及 [r4 清冊](architecture/audits/tw-20261213-r4.json)。同批 22,281 張未註銷藥證中，18,981 張有仿單連結，仿單候選由 1 張 6 筆增加至 11 張 23 筆。候選含 15 筆適應症、4 筆交互作用與 4 筆給藥途徑。獨立覆核為零。私有 HTML、候選與快照不隨套件發行，重播缺文件時無法重現其候選。第一版 15 組成分碼與名稱對應 7 個成分。含這些碼的 276 張藥證中，237 張能對上來源所列全部成分，39 張只對上部分成分。分母限此快照與詞表。
 
 ### 定位不完整的成分
+
+第四版[成分來源](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_profile_mechanisms_20261214b.json)新增 chlorpheniramine、codeine 及 chlorzoxazone，另依 TFDA 43 的 `2820000450` 與 `CAFFEINE ANHYDROUS` 一起匹配既有 caffeine 機制。保留無水型原名，不作重量或劑型換算。名稱不合、相同成分重複出現仍停止。美國 Tuxarin 的兩個成分共用一份仿單，核對檔分別存為 codeine.json、chlorpheniramine.json。chlorzoxazone.json 僅支持作用部位與作用，分子標的未知。
+
+[第四版重播](architecture/audits/tw-profile-cases-r4-v4.json)含 21 個正反例。衛署藥製字第032986號檢查 chlorpheniramine 與無水咖啡因，不能因美國仿單含 codeine 就推定台灣產品也含有。衛署藥製字第011929號補齊成分碼後仍有重複列，維持停止。參閱[內部維運流程](curation.md)。
 
 第三版[增量](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_profile_mechanisms_20261214.json)以舊版原始位元組按載入順序串接的 SHA-256 為前提。四份美國仿單僅取成分段落，保留台灣標示的鹽型和水合物原名。未列水合數不可推定。profile_observed 為基線日期，後續來源另查 labels 中各項 observed_at。以來源中成分名稱作檔名，含空白的 `bempedoic acid.json` 需保留空白，acetaminophen 和 caffeine 核對同一份複方文件。
 

@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Added three mechanisms and one form-specific caffeine mapping in tw-profile/4. Preserved duplicate ingredients and 745 unresolved permits.
 - [Internal curation](docs/curation.md) ranks ingredient gaps by distinct permits and checks source drift and regressions.
 - Added answer-free review packets and per-task adjudication checks. Use `evaluation_score.py aggregate` with a review file.
 - Exposed open interaction endpoints and unresolved signals in `open_questions` for pair and permit queries. Open endpoint responses now return `partial`.

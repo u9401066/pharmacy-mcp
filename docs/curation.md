@@ -30,6 +30,18 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 
 ## 其他內部能力
 
+### 第三期固定群組驗收
+
+[舊快照](architecture/audits/tw-profile-expanded-r4-v3.json)與[候選報告](architecture/audits/tw-profile-gaps-r4-v4.json)固定同一組 1,402 張許可證，完整映射由 593 增至 657，0 張退步。新增的 64 張中只缺無水咖啡因者 39 張、只缺 codeine phosphate 或 chlorzoxazone 各 12 張、同時缺 chlorpheniramine maleate 和無水咖啡因 1 張。745 張仍須停止，其中 734 張不完整、11 張含混。沒有改變原四成分上限。
+
+```bash
+uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
+```
+
+下一輪固定群組請改用第四版作基線。擴大詞表另計，不能拿其他 22,281 張藥證的狀態補這個分母。
+
+### 取證與審閱
+
 - 來源建檔以原始版本、雜湊、章節、司法管轄區及觀測日期為單位。藥證、成分、原始研究、交互作用終點及產品異動各自有分母。維持來源變更、編碼衝突與缺證三種待辦。
 - 查核交互作用先看 [研究取證流程](architecture/ddi-evidence.md)。資料收錄與查詢輸出分開。研究命中須確認對象、途徑、對照、時間與終點後才可建立關聯。
 - 正式評測沿用[獨立審閱流程](../evals/phase2/readiness.md)。公開回歸題不得用於宣稱盲測效果。外部發布前另核對可再散布權利。

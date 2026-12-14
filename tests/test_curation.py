@@ -59,3 +59,12 @@ def test_gate_rejects_unbound_counts_source_drift_and_permit_swaps():
     after["delta"]["regressed"] = ["another"]
     with pytest.raises(ValueError, match="regressed"):
         valid(report, after, digest)
+
+
+def test_phase3_before_and_after_are_pinned():
+    prior, digest = OPS["read"](BASE)
+    current, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v4.json")
+    result = OPS["gate"](prior, current, digest)
+    assert len(result["resolved"]) == 64 and not result["regressed"]
+    assert current["mapping"] == {"mapped": 657, "ambiguous": 11, "incomplete": 734}
+    assert "衛署藥製字第011929號" in OPS["queue"](current)["manual_review"]

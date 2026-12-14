@@ -344,7 +344,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/3"
+    assert data["schema"] == "tw-profile/4"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -378,7 +378,11 @@ def test_v3_fixed_and_expanded_cohorts_are_separate():
     assert fixed["mapping"] == {"mapped": 372} and not fixed["gaps"]
     assert expanded["permits"] == 1402 and len(expanded["gaps"]) == 809
     assert all(g["stop_reasons"] for g in expanded["gaps"])
-    assert fixed["profile_sha256"] == expanded["profile_sha256"] == load_profiles()[1]
+    assert (
+        fixed["profile_sha256"]
+        == expanded["profile_sha256"]
+        == load_profiles("20261214")[1]
+    )
 
 
 @pytest.mark.asyncio
@@ -388,3 +392,49 @@ async def test_profile_preserves_open_endpoint_despite_linked_study(profiles):
     assert "38803134" in pair["research"]
     assert pair["open_questions"][0]["scope"] == "endpoint"
     assert "出血" in pair["open_questions"][0]["reason"]
+
+
+@pytest.mark.asyncio
+async def test_phase3_matching_retains_raw_form_and_fails_on_duplicate(
+    tmp_path, monkeypatch
+):
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    harness = make_profiles(
+        tmp_path,
+        monkeypatch,
+        {
+            "K": [
+                ("2820000450", "CAFFEINE ANHYDROUS"),
+                ("0400000810", "CHLORPHENIRAMINE MALEATE"),
+            ],
+            "L": [("2820000450", "CAFFEINE ANHYDROUS"), ("2820000400", "CAFFEINE")],
+            "M": [("2820000450", "CAFFEINE")],
+            "N": [("2808800110", "CODEINE PHOSPHATE")],
+        },
+    )
+    data = await read(harness, "K")
+    item = data["products"][0]
+    assert item["components"][0]["raw"]["成分名稱"] == "CAFFEINE ANHYDROUS"
+    assert set(item["mechanisms"]) == {"chlorpheniramine", "caffeine"}
+    assert item["mechanisms"]["caffeine"]["target"] is None
+    assert not item["us_references"]
+    assert (await read(harness, "L"))["products"][0]["mapping"] == "ambiguous"
+    assert (await read(harness, "M"))["products"][0]["mapping"] == "unknown"
+    assert set((await read(harness, "N"))["products"][0]["mechanisms"]) == {"codeine"}
+    old, digest = load_profiles("20261214")
+    assert "2820000450" not in old.ingredients["caffeine"].names
+    root = Path(__file__).parents[1]
+    batch = MechanismBatch.model_validate_json(
+        (
+            root / "src/pharmacy_mcp/data/tw_profile_mechanisms_20261214b.json"
+        ).read_bytes()
+    )
+    batch.additional_names["caffeine"] = {"2808000100": "CAFFEINE"}
+    with pytest.raises(ValueError, match="alias"):
+        old.extend(batch, digest)
+    report = json.loads(
+        (root / "docs/architecture/audits/tw-profile-gaps-r4-v4.json").read_bytes()
+    )
+    assert load_profiles()[1] == report["profile_sha256"]

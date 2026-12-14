@@ -9,6 +9,12 @@ from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
 
 CASES = [
+    ("衛署藥製字第015199號", "mapped", None, None),
+    ("衛署藥製字第002573號", "mapped", None, None),
+    ("衛署藥製字第017877號", "mapped", None, None),
+    ("衛署藥製字第032986號", "mapped", None, None),
+    ("衛署藥製字第011929號", "ambiguous", None, None),
+    ("衛署藥製字第013666號", "ambiguous", None, None),
     ("衛部藥製字第062376號", "mapped", None, "rifampin"),
     ("衛署藥輸字第025041號", "mapped", None, None),
     ("衛署藥製字第049719號", "mapped", None, "esomeprazole"),

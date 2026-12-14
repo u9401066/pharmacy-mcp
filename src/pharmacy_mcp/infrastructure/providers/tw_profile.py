@@ -25,17 +25,22 @@ from pharmacy_mcp.infrastructure.providers.ddi import load_graph
 from pharmacy_mcp.infrastructure.storage.tw_graph import profile_inputs
 
 
-@lru_cache(maxsize=1)
-def load_profiles() -> tuple[Profiles, str]:
+@lru_cache(maxsize=4)
+def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
     """Pin the immutable baseline and the separately versioned mechanism addendum."""
     data = files("pharmacy_mcp").joinpath("data")
     base = data.joinpath("tw_profiles.json").read_bytes()
     book = Profiles.model_validate_json(base)
     digest = hashlib.sha256(base)
-    for date in ("20261213", "20261214"):
+    for date in ("20261213", "20261214", "20261214b"):
         raw = data.joinpath(f"tw_profile_mechanisms_{date}.json").read_bytes()
         book = book.extend(MechanismBatch.model_validate_json(raw), digest.hexdigest())
         digest.update(raw)
+        if through == date:
+            break
+    else:
+        if through is not None:
+            raise ValueError("Unknown profile batch")
     book.check_sources(load_graph().reports["labels"])
     return book, digest.hexdigest()
 

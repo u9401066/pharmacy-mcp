@@ -4,9 +4,11 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+目前 tw-profile/4。下一輪固定分母請用 tw-profile-gaps-r4-v4.json。657/1,402 張，745 張仍須停止。
+
 [第三期內部維運](docs/curation.md)可依完整藥證排定收錄順序，並攔下來源變更與映射退步。
 
-第二期交接見 evals/phase2/readiness.md。先用 prepare-review 分批取得來源定位，aggregate 需要審閱檔。無審閱或無授權時不得執行對照。下一期從 809 張未解藥證及指定研究終點著手。
+第二期交接見 evals/phase2/readiness.md。先用 prepare-review 分批取得來源定位，aggregate 需要審閱檔。無審閱或無授權時不得執行對照。第三期起點為 809 張未解藥證及指定研究終點。
 
 交互作用查詢需讀取 open_questions。以 apixaban 併未分段 heparin 為例，研究連結只支持檢驗干擾，出血終點仍缺證。
 
@@ -14,7 +16,7 @@ Updated: 2026-12-14
 
 新增院區共用目標。先讀 docs/fhir.md。TW Core 1.0.0、R4.0.1 藥品代碼接台灣來源。病人查詢限定可信宿主逐次綁定，禁用工具參數傳入病人 ID。第二期自 5d6527f 接續。可用 PHARMACY_MCP_QUERY_SLOT_DIR 啟用 Linux 同主機跨程序上限。HTTP 限制仍為單實例。健保碼第二次查詢須攜帶 lookups 的 context.nhi_exact=true，拒絕跨來源和模糊搜尋。只讀取當日有效品項，禁止回推醫囑當日的歷史給付。未驗證院內授權、完整病歷與多程序吞吐。
 
-tw-profile/2 載入凍結 v1 加 10 種成分機制，來源 9 份美國及 1 份歐盟仿單，均限成分層級且未審。15 組碼名固定 276 張由 237 增至 276 張完整，無退步。第三版新增 5 成分，固定群組 357 → 372/372。新群組 593/1,402。下一輪用 scripts/tw_profile_gaps.py --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json。未改動 8 個研究終點或 6 組未解差異。
+tw-profile/2 載入凍結 v1 加 10 種成分機制，來源 9 份美國及 1 份歐盟仿單，均限成分層級且未審。15 組碼名固定 276 張由 237 增至 276 張完整，無退步。第三版新增 5 成分，固定群組 357 → 372/372。新群組 593/1,402。第三期使用 scripts/tw_profile_gaps.py --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json。未改動 8 個研究終點或 6 組未解差異。
 
 第一期 100/100 題候選，獨立審閱 0/100。evals/phase1/manifest.json 凍結 tw-1、evidence-1 的問題及核對表。缺測與配對彙整見 evals/phase1/readiness.md。下一步獨立審閱、隔離與授權，保留與開發案例隔離的規則。
 
