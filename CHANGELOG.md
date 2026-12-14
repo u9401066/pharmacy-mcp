@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Source distributions restore v17–35 gap reports from 557 distinct rows. Verification checks the archive digest and all 19 original reports.
 - [Profile v36](docs/curation.md) maps four more oral liquids for 1,178/1,402 permits (84.02%). Queries preserve the labeled volume, keep flavors separate and leave glycyrrhizin content unknown.
 - [Profile v35](docs/agent-plugin.md#tw-profile) supports separate day and night queries on three of eight combination packs. A verified pack weight brings whole-permit coverage to 1,174/1,402 (83.74%).
 - [Profile v34](docs/curation.md) maps 1,173/1,402 permits (83.67%). Agents can inspect conflicting product or ingredient names from TFDA registrations, inserts and packaging before comparing medicines.

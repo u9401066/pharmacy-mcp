@@ -6,8 +6,9 @@ from hashlib import sha256
 from pathlib import Path
 
 AUDITS = Path(__file__).resolve().parents[1] / "docs/architecture/audits"
-HISTORY = "tw-gap-history-r4-v17-31.json"
-REPORTS = tuple(f"tw-profile-gaps-r4-v{n}.json" for n in range(17, 32))
+HISTORY = "tw-gap-history-r4-v17-35.json"
+HISTORY_SHA256 = "30c190523f99f429badee5d979db050db09659021498c959db33f9d0809d0f6a"
+REPORTS = tuple(f"tw-profile-gaps-r4-v{n}.json" for n in range(17, 36))
 
 
 def encode(value):
@@ -50,11 +51,18 @@ def verify(payload, audits):
             raise ValueError("History differs from frozen original: " + name)
 
 
+def read_history(audits):
+    raw = (audits / HISTORY).read_bytes()
+    if sha256(raw).hexdigest() != HISTORY_SHA256:
+        raise ValueError("Changed history archive")
+    return json.loads(raw)
+
+
 def read_report(audits, name):
     path = audits / name
     if path.exists() or name not in REPORTS:
         return path.read_bytes()
-    return restore(json.loads((audits / HISTORY).read_bytes()), name)
+    return restore(read_history(audits), name)
 
 
 if __name__ == "__main__":
@@ -67,7 +75,7 @@ if __name__ == "__main__":
         with args.output.open("xb") as f:
             f.write(payload)
     else:
-        data = json.loads((AUDITS / HISTORY).read_bytes())
+        data = read_history(AUDITS)
         restored = {name: restore(data, name) for name in REPORTS}
         args.output.mkdir()
         for name, raw in restored.items():

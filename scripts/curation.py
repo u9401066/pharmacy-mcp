@@ -128,7 +128,12 @@ def gate(before, after, baseline_hash):
 
 
 def read(path):
-    raw = path.read_bytes()
+    if path.exists():
+        raw = path.read_bytes()
+    else:
+        from tw_gap_history import read_report
+
+        raw = read_report(path.parent, path.name)
     return json.loads(raw), sha256(raw).hexdigest()
 
 

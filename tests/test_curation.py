@@ -204,3 +204,30 @@ def test_gap_history_preserves_frozen_rows_and_rejects_changed_indices(
     assert history.read_report(tmp_path, name) == b"changed"
     with pytest.raises(ValueError, match="differs"):
         history.verify(raw, tmp_path)
+
+
+def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
+    tmp_path, monkeypatch
+):
+    import json
+    from hashlib import sha256
+
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    import tw_gap_history as history
+
+    path = tmp_path / history.HISTORY
+    path.write_bytes((AUDITS / history.HISTORY).read_bytes())
+    name = "tw-profile-gaps-r4-v35.json"
+    report, digest = OPS["read"](tmp_path / name)
+    current, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v36.json")
+    assert len(OPS["gate"](report, current, digest)["resolved"]) == 4
+    changed = json.loads(path.read_bytes())
+    entry = changed["reports"][name]
+    entry["report"]["gaps"].reverse()
+    report["gaps"].reverse()
+    entry["sha256"] = sha256(history.encode(report)).hexdigest()
+    path.write_bytes(history.encode(changed))
+    with pytest.raises(ValueError, match="Changed history archive"):
+        OPS["read"](tmp_path / name)
+    with pytest.raises(FileNotFoundError):
+        OPS["read"](tmp_path / "unknown.json")

@@ -122,7 +122,7 @@ def main() -> int:
     parser.add_argument("--max-wheel-bytes", type=int, default=500_000)
     args = parser.parse_args()
 
-    from tw_gap_history import HISTORY, REPORTS, verify
+    from tw_gap_history import HISTORY, HISTORY_SHA256, REPORTS, verify
 
     expected_version = _expected_project_version()
     dist_dir = args.dist_dir
@@ -147,7 +147,8 @@ def main() -> int:
             names = archive.getnames()
             metadata = _read_sdist_metadata(archive, names)
             audits = f"{ARTIFACT_STEM}-{expected_version}/docs/architecture/audits/"
-            if names.count(audits + HISTORY) != 1 or any(
+            histories = [n for n in names if n.startswith(audits + "tw-gap-history-")]
+            if histories != [audits + HISTORY] or any(
                 audits + n in names for n in REPORTS
             ):
                 errors.append("Missing or redundant gap history")
@@ -158,7 +159,10 @@ def main() -> int:
                 ):
                     errors.append("Invalid history member")
                 else:
-                    verify(stream.read(), PROJECT_ROOT / "docs/architecture/audits")
+                    payload = stream.read()
+                    if sha256(payload).hexdigest() != HISTORY_SHA256:
+                        errors.append("Unexpected historical archive digest")
+                    verify(payload, PROJECT_ROOT / "docs/architecture/audits")
             prefix = f"{ARTIFACT_STEM}-{expected_version}/src/"
             contents = {}
             for member in archive.getmembers():

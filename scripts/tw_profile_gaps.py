@@ -147,7 +147,11 @@ def main():
     )
     args = parser.parse_args()
     book, profile_hash = load_profiles()
-    old = json.loads(args.baseline.read_bytes()) if args.baseline else None
+    old = None
+    if args.baseline:
+        from curation import read
+
+        old, baseline_digest = read(args.baseline)
     codes = (
         set(old["cohort_codes"])
         if old
@@ -164,7 +168,7 @@ def main():
         before = {x["permit"] for x in old["gaps"]}
         after = {x["permit"] for x in report["gaps"]}
         report["delta"] = {
-            "baseline_sha256": digest(args.baseline),
+            "baseline_sha256": baseline_digest,
             "before": old["mapping"],
             "resolved": sorted(before - after),
             "regressed": sorted(after - before),

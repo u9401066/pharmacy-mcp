@@ -641,14 +641,14 @@ cmp .cache/cases36.json docs/architecture/audits/tw-profile-cases-r11-v36.json
 
 ### 固定分母驗收
 
-原始碼發行包將 v17 至 v31 的 4,230 個缺口列位置指向 545 筆不同內容。完整報告與[共用列及版本索引](architecture/audits/tw-gap-history-r4-v17-31.json)均保留在 Git。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 還原全部 15 份，按原始順序、SHA-256 與暫存原件逐一核對。使用新輸出路徑。
+原始碼發行包將 v17 至 v35 的 5,152 個缺口列位置指向 557 筆不同內容。完整報告與[共用列及版本索引](architecture/audits/tw-gap-history-r4-v17-35.json)均保留在 Git。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 19 份，按原始順序、SHA-256 與暫存原件逐一核對。舊版 v17–31 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
 
 ```bash
 # Git 與 sdist 都可還原
-uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v17-31
+uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v17-35
 # 由 Git 原件重建索引
-uv run --locked python scripts/tw_gap_history.py pack .cache/history-v17-31.json
-cmp .cache/history-v17-31.json docs/architecture/audits/tw-gap-history-r4-v17-31.json
+uv run --locked python scripts/tw_gap_history.py pack .cache/history-v17-35.json
+cmp .cache/history-v17-35.json docs/architecture/audits/tw-gap-history-r4-v17-35.json
 ```
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
