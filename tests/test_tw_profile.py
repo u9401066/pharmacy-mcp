@@ -379,3 +379,12 @@ def test_v3_fixed_and_expanded_cohorts_are_separate():
     assert expanded["permits"] == 1402 and len(expanded["gaps"]) == 809
     assert all(g["stop_reasons"] for g in expanded["gaps"])
     assert fixed["profile_sha256"] == expanded["profile_sha256"] == load_profiles()[1]
+
+
+@pytest.mark.asyncio
+async def test_profile_preserves_open_endpoint_despite_linked_study(profiles):
+    data = await read(profiles, "A", interactor="heparin")
+    pair = data["ddi"][0]["result"]
+    assert "38803134" in pair["research"]
+    assert pair["open_questions"][0]["scope"] == "endpoint"
+    assert "出血" in pair["open_questions"][0]["reason"]

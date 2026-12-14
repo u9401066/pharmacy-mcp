@@ -30,6 +30,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [台灣藥證藥理查詢](docs/agent-plugin.md#tw-profile)以 `tw-profile` 精確比對成分碼與名稱，可比較標的、前驅藥、併用研究與異動。需本機 tw-graph/2 快照。美國與歐盟機制來源保留版本及地區限制。
 
 [交互作用機制圖譜](docs/architecture/ddi-evidence.md)支援配對、機制、PMID、未解差異與藥物比較。418 條角色關係、112 組配對，其中 105 組連到原始研究。原先 8 個待補終點與 6 組未解差異均已再查，仍需追蹤。藥理比較限研究用途，尚未獨立覆核。見[兩條長期主線](ROADMAP.md)。
+查交互作用時讀取 `open_questions`。即使已有 PMID，仍可能缺少指定終點，回應會標為 `partial`。
 
 [固定 276 張藥證](docs/architecture/audits/tw-profile-gaps-r4-v2.json)的完整成分映射由 237 張增至 276 張。[固定 372 張](docs/architecture/audits/tw-profile-gaps-r4-v3.json)由 357 張增至 372 張完整。[再擴至 1,402 張](docs/architecture/audits/tw-profile-expanded-r4-v3.json)有 593 張完整，809 張須停止。這只計算 TFDA 所列成分的映射，不代表全台覆蓋、臨床覆核或交互作用證據充分。
 

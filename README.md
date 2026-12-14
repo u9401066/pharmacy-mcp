@@ -29,6 +29,8 @@ Linux workers can share a fixed number of query slots on one host. See [deployme
 
 [Nine public calibration examples](evals/README.md) illustrate failure modes such as missing ingredients, batch recalls and mismatched endpoints. They are excluded from the planned evaluation.
 
+Interaction lookups expose `open_questions` with reasons and next steps. A linked study may still leave an endpoint unanswered.
+
 [繁體中文](README.zh-TW.md) · [Documentation](https://u9401066.github.io/pharmacy-mcp/) · [Architecture](ARCHITECTURE.md) · [Connector guide](docs/connectors.md)
 
 [Agent plugin, local snapshots and lifecycle evidence](docs/agent-plugin.md) · Codex and Claude Code

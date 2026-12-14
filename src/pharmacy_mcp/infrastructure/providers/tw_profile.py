@@ -124,6 +124,10 @@ class TaiwanProfileProvider:
                 )
             if table := result["role_source"]:
                 cite("FDA · Table 1", table["url"], table["table_sha256"])
+            if any(q["scope"] == "endpoint" for q in result["open_questions"]):
+                warnings.append(
+                    "配對仍缺指定終點。依各成分的 open_questions 核對缺證原因與下一步。"
+                )
             if result["uncertainty"] == "unresolved":
                 warnings.append("研究差異未解，變因需另行驗證。")
             if result["truncated"]:

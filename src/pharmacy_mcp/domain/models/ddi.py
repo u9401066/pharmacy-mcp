@@ -288,6 +288,18 @@ class DDIGraph:
                 for edge in edges
                 for i in edge["notes"]
             }
+        # Pair queries retain their stop reason even on a later pathway-only page.
+        open_questions: dict[tuple[str, ...], Record] = {}
+        for claim in claims if partner and filters.system == "drug" else page["claims"]:
+            history = claim.get("trace", [])
+            if history and (follow_up := history[-1].get("follow_up")):
+                pair = tuple(sorted(claim["pair"]))
+                open_questions[pair] = {
+                    "pair": list(pair),
+                    "batch": history[-1]["batch"],
+                    "observed": history[-1]["observed"],
+                    **follow_up,
+                }
         more = start + limit < len(items)
         return deepcopy(
             {
@@ -312,6 +324,7 @@ class DDIGraph:
                 "labels": labels,
                 "research": studies,
                 "role_source": table,
+                "open_questions": list(open_questions.values()),
                 "uncertainty": "unresolved"
                 if any(c.get("signals") for c in claims)
                 or any(

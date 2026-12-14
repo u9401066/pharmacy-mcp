@@ -299,3 +299,34 @@ def test_incremental_recheck_does_not_erase_original_uncertainties():
         cli["diff"](after, before)
     with pytest.raises(ValueError, match="Unknown batch"):
         cli["audit"]("bogus")
+
+
+@pytest.mark.asyncio
+async def test_follow_up_scope_is_explicit_in_either_direction():
+    snapshot = json.loads(
+        (
+            SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261213-update.json"
+        ).read_text()
+    )
+    assert sum(d["scope"] == "endpoint" for d in snapshot["open"]) == 8
+    for item in snapshot["open"]:
+        first, second = item["pair"]
+        for left, right in [(first, second), (second, first)]:
+            page = lookup(left, partner=right, limit=1)
+            assert len(page["open_questions"]) == 1
+            question = page["open_questions"][0]
+            assert {k: question[k] for k in item} == item
+            assert question["batch"] == "20261213-update"
+            if page["truncated"]:
+                assert lookup(left, partner=right, limit=1, cursor=page["next_cursor"])[
+                    "open_questions"
+                ] == [question]
+    result = await PharmacyHarness().query(
+        "apixaban", sources=["ddi-evidence"], context={"partner": "heparin"}
+    )
+    assert result.status == "partial"
+    data = result.data["provider_results"]["ddi-evidence"]
+    assert data["uncertainty"] == "not_assessed"
+    assert data["open_questions"][0]["scope"] == "endpoint"
+    assert "38803134" in data["research"]
+    assert not lookup("apixaban", partner="enoxaparin")["open_questions"]

@@ -16,6 +16,10 @@
 
 ## Agent 直接查詢
 
+查詢 `{"query":"apixaban","sources":["ddi-evidence"],"context":{"partner":"heparin"}}` 時，PMID 38803134 描述轉換治療時的檢測干擾。它無法提供刻意併用未分段肝素的出血率。即使有研究連結，仍回傳 `partial`。低分子量肝素 enoxaparin 的證據不能補這個缺口。
+
+`open_questions` 列出配對最近一次再查紀錄中的 scope、reason、next_step、批次與觀測日。endpoint 指缺指定終點，signal 指待解研究差異。兩者分開計數。指定配對時每頁保留停止原因，其他查詢只彙整當頁 claims，去除重複配對。清單空白只表示未列待查事項。研究歧異仍以 uncertainty 及各主張的 signals 判讀。台灣藥證查詢保留 `ddi[].result.open_questions`。
+
 明確指定 `ddi-evidence`，使用本機隨套件提供的基線、比較群組與增量 JSON。無外部連線。英文名稱不分大小寫，保留鹽型、組合、立體異構物和代謝物差異。台灣商品名應先經 `tw-graph` 核對實際成分，尚未完成自動跨語言對照。
 
 ```jsonl

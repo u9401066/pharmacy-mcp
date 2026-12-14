@@ -99,6 +99,10 @@ class DDIEvidenceProvider:
         warnings = [
             "未經專業覆核。美國仿單有版本及地區限制。查核範圍以各筆摘要或全文定位為準，無資料不能推論安全。"
         ]
+        if any(q["scope"] == "endpoint" for q in data["open_questions"]):
+            warnings.append(
+                "配對仍缺指定終點。依 open_questions 核對原因與下一步，不得用其他終點補值。"
+            )
         if data["uncertainty"] == "unresolved":
             warnings.append(
                 "有未解差異。並列各研究的條件與結果，變因僅供查證，不代表已證實的原因。"
@@ -117,6 +121,7 @@ class DDIEvidenceProvider:
             provider_id=self.descriptor.id,
             status=ResponseStatus.PARTIAL
             if data["truncated"]
+            or data["open_questions"]
             or data["resolution"] in {"mechanism_only", "comparison_only"}
             or data["uncertainty"] == "unresolved"
             else ResponseStatus.OK,
