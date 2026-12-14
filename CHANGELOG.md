@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Evidence history](docs/evidence-history.md) separates historical coverage from the current README. The local release audit reports the bytes remaining in each artifact.
 - [Ycole](docs/curation.md#ycole) resolves seven ingredients for the granules and flags an extra ingredient on the tablet label. Coverage rose from 1,208 to 1,209 of 1,402 permits, leaving 193 unresolved.
 - [Supermon](docs/curation.md#supermon) links nine ingredients to one permit and keeps micrograms separate from milligrams. Coverage rose from 1,207 to 1,208 of 1,402 permits, leaving 194 unresolved.
 - [EU labels and study endpoints](docs/architecture/ddi-evidence.md#endpoint-scope) distinguish class warnings, historical contraindications and measured results for five pairs. Seven pairs still lack a matching PMID.

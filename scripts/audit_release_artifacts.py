@@ -305,6 +305,12 @@ def main() -> int:
         return 1
 
     print("Release artifact audit passed")
+    for artifact, limit in [
+        (sdists[0], args.max_sdist_bytes),
+        (wheels[0], args.max_wheel_bytes),
+    ]:
+        size = artifact.stat().st_size
+        print(f"{artifact.name} {size}/{limit} bytes ({limit - size} available)")
     return 0
 
 
