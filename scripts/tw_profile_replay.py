@@ -21,6 +21,8 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     MultiSource,
     PageFormula,
     PrintedFormula,
+    ProductNameFormula,
+    ProductNameStop,
     ReconciledFormula,
     SaltFormula,
     VariantFormula,
@@ -127,7 +129,9 @@ async def replay():
     additional.extend(
         (
             p,
-            "incomplete" if isinstance(stops[p], ExtractStop) else "ambiguous",
+            "incomplete"
+            if isinstance(stops[p], (ExtractStop, ProductNameStop))
+            else "ambiguous",
             None,
             None,
         )
@@ -253,6 +257,7 @@ async def replay():
                     PageFormula,
                     MultiFormula,
                     CoughFormula,
+                    ProductNameFormula,
                     ExtractFormula,
                     ReconciledFormula,
                     SaltFormula,
@@ -304,6 +309,15 @@ async def replay():
                 raise ValueError(f"Missing salt conflict for {permit}")
         entry = formulas.get(permit) or stops.get(permit)
         multi = {}
+        if isinstance(entry, ProductNameFormula):
+            refs = {(s.uri, s.version) for s in response.sources}
+            if (
+                not all((s.url, s.document_sha256) in refs for s in entry.name_sources)
+                or (entry.url, entry.latest_sha256) not in refs
+                or not any("名稱對照只適用本證" in w for w in response.warnings)
+            ):
+                raise ValueError("Missing product-specific citations")
+            multi["name_cids"] = [s.cid for s in entry.name_sources]
         if isinstance(entry, MultiSource):
             references = {(s.uri, s.version) for s in response.sources}
             if not all(
@@ -365,6 +379,7 @@ async def replay():
                     (
                         MultiFormula,
                         CoughFormula,
+                        ProductNameFormula,
                         ExtractFormula,
                         PageFormula,
                         EmbeddedFormula,

@@ -105,6 +105,10 @@ def manufacturer_rows(folder, p):
             "e3a980e7e93ea387bd5f758146cda844ac9c5bced53465a0fc483f86e9ea1f39",
         ),
     ]
+    return check_manufacturers(folder, p, versions, 3, {"製造商名稱", "製造廠廠址"})
+
+
+def check_manufacturers(folder, p, versions, count, varying):
     for key, digest, _ in versions:
         path = folder / f"cough-{key}-37.csv"
         if path.is_symlink() or sha256(path.read_bytes()).hexdigest() != digest:
@@ -114,10 +118,9 @@ def manufacturer_rows(folder, p):
                 r for r in csv.DictReader(stream, strict=True) if r["許可證字號"] == p
             ]
         if (
-            len(rows) != 3
-            or len({r["製造商名稱"] for r in rows}) != 3
-            or {k for k in rows[0] if len({r[k] for r in rows}) > 1}
-            != {"製造商名稱", "製造廠廠址"}
+            len(rows) != count
+            or len({r["製造商名稱"] for r in rows}) != count
+            or {k for k in rows[0] if len({r[k] for r in rows}) > 1} != varying
         ):
             raise ValueError("Different registered products")
     return {digest: edges for _, digest, edges in versions}
@@ -226,8 +229,12 @@ def verify_cough(folder, batch):
 def collect(folder, r4, r11):
     batch = rebuild(folder)
     base = pinned("tw-profile-gaps-r4-v28.json", BASE)
+    return check_products(batch, base, r4, r11, "20261214m", "ambiguous")
+
+
+def check_products(batch, base, r4, r11, previous, mapping):
     rows = {x["permit"]: x["rows"] for x in base["gaps"]}
-    before, digest = load_profiles("20261214m")
+    before, digest = load_profiles(previous)
     after = before.with_formulas(batch, digest)
     cohort = [*batch.permits, *batch.stops]
     for i, path in enumerate((r4, r11)):
@@ -238,7 +245,7 @@ def collect(folder, r4, r11):
             if (
                 r["permit"] != p
                 or r["formula_exports"] != batch.exports[i]
-                or before.resolve(r)["mapping"] != "ambiguous"
+                or before.resolve(r)["mapping"] != mapping
                 or not i
                 and rows[p] != [e["row"] for e in r["edges"] if e["source"] == 43]
             ):
@@ -252,7 +259,7 @@ def collect(folder, r4, r11):
                         f"Check formula for {p}: {result.get('formulation_stop')}"
                     )
             elif (
-                result["mapping"] != "ambiguous"
+                result["mapping"] != mapping
                 or result["mechanisms"]
                 or result["interaction_queries"]
                 or result.get("formulation_stop") != batch.stops[p].reason

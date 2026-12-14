@@ -13,6 +13,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     EXTRACT_CODE,
     EXTRACT_NAME,
     ExtractBatch,
+    ProductNameFormula,
 )
 from pharmacy_mcp.domain.models.tw_graph import normalize
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
@@ -126,6 +127,13 @@ def run(args):
         }
         if any(isinstance(b, ExtractBatch) for b in book.combinations):
             crosswalk[EXTRACT_CODE] = (normalize(EXTRACT_NAME), EXTRACT_NAME)
+        for batch in book.combinations:
+            for formula in batch.permits.values():
+                if isinstance(formula, ProductNameFormula):
+                    crosswalk[formula.code] = (
+                        normalize(formula.registered),
+                        formula.ingredient,
+                    )
         seen = set()
         names = defaultdict(set)
         row_by_permit = defaultdict(list)

@@ -25,6 +25,8 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     PageBatch,
     PdfBatch,
     PrintedFormula,
+    ProductNameBatch,
+    ProductNameFormula,
     VariantFormula,
 )
 from pharmacy_mcp.domain.models.tw_graph import normalize
@@ -407,8 +409,9 @@ class Profiles(Strict):
         "tw-profile/25",
         "tw-profile/26",
         "tw-profile/27",
-        "tw-profile/29",
         "tw-profile/28",
+        "tw-profile/29",
+        "tw-profile/30",
     ]
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
@@ -674,6 +677,7 @@ class Profiles(Strict):
                 ("tw-profile/25", "tw-profile/26"),
                 ("tw-profile/26", "tw-profile/27"),
                 ("tw-profile/28", "tw-profile/29"),
+                ("tw-profile/29", "tw-profile/30"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
             or bool(self.variants)
@@ -691,6 +695,7 @@ class Profiles(Strict):
                     "tw-profile/26",
                     "tw-profile/27",
                     "tw-profile/29",
+                    "tw-profile/30",
                 }
             )
             or len(self.combinations)
@@ -705,6 +710,7 @@ class Profiles(Strict):
                 "tw-profile/26": 8,
                 "tw-profile/27": 9,
                 "tw-profile/29": 10,
+                "tw-profile/30": 11,
             }.get(batch.version, 0)
             or (
                 self.product_checks is not None
@@ -717,6 +723,7 @@ class Profiles(Strict):
             or (batch.version == "tw-profile/26") != isinstance(batch, MultiBatch)
             or (batch.version == "tw-profile/27") != isinstance(batch, ExtractBatch)
             or (batch.version == "tw-profile/29") != isinstance(batch, CoughBatch)
+            or (batch.version == "tw-profile/30") != isinstance(batch, ProductNameBatch)
             or batch.base_sha256 != base_sha256
         ):
             raise ValueError("Mismatched formulation baseline")
@@ -754,7 +761,12 @@ class Profiles(Strict):
                 raise ValueError("Material cannot be a molecular ingredient")
             code_index[EXTRACT_CODE] = EXTRACT_NAME
         for item in batch.permits.values():
-            names = {code_index.get(code) for code in item.mg_by_code}
+            index = code_index
+            if isinstance(item, ProductNameFormula):
+                if item.code in index or item.ingredient not in self.ingredients:
+                    raise ValueError("Conflicting product-local mapping")
+                index = {**index, item.code: item.ingredient}
+            names = {index.get(code) for code in item.mg_by_code}
             if None in names or len(names) != len(item.mg_by_code):
                 raise ValueError("Unknown or duplicate formula ingredient")
         if self.formulas:
@@ -784,6 +796,7 @@ class Profiles(Strict):
                 "tw-profile/26",
                 "tw-profile/27",
                 "tw-profile/29",
+                "tw-profile/30",
                 "tw-profile/16",
                 "tw-profile/17",
                 "tw-profile/18",
@@ -854,6 +867,19 @@ class Profiles(Strict):
         # A botanical material is identified only for evidence-bound permits.
         if isinstance(batch, ExtractBatch):
             crosswalk[EXTRACT_CODE] = (normalize(EXTRACT_NAME), EXTRACT_NAME)
+        formula = batch.permits[record["permit"]] if batch else None
+        conflict = None
+        if batch and formula:
+            conflict = (
+                formula.conflict(record)
+                if record.get("formula_exports") in batch.exports
+                else "source_version"
+            )
+        if isinstance(formula, ProductNameFormula) and not conflict:
+            crosswalk[formula.code] = (
+                normalize(formula.registered),
+                formula.ingredient,
+            )
         for edge in edges:
             if edge["source"] != 43:
                 continue
@@ -878,18 +904,10 @@ class Profiles(Strict):
                 }
             )
         known = sorted({x["ingredient"] for x in components if x["ingredient"]})
-        formula = batch.permits[record["permit"]] if batch else None
         variant = isinstance(formula, VariantFormula) or (
             isinstance(formula, (PrintedFormula, MultiFormula, ExtractFormula))
             and bool(formula.marks)
         )
-        conflict = None
-        if batch and formula:
-            conflict = (
-                formula.conflict(record)
-                if record.get("formula_exports") in batch.exports
-                else "source_version"
-            )
         check = None
         if self.product_checks and record["permit"] in self.product_checks.permits:
             conflict = self.product_checks.conflict(record)
@@ -985,7 +1003,9 @@ class Profiles(Strict):
                 result["formulation_stop"] = conflict or reason
         if not formula and reason in ("ambiguous", "incomplete"):
             for prior in self.combinations:
-                if reason == "incomplete" and not isinstance(prior, ExtractBatch):
+                if reason == "incomplete" and not isinstance(
+                    prior, (ExtractBatch, ProductNameBatch)
+                ):
                     continue
                 if isinstance(prior, BatchWithStops) and (
                     stop := prior.stops.get(record["permit"])

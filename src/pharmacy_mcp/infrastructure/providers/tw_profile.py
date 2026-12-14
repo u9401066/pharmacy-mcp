@@ -23,6 +23,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     MultiBatch,
     PageBatch,
     PdfBatch,
+    ProductNameBatch,
 )
 from pharmacy_mcp.domain.models.tw_profile import (
     MechanismBatch,
@@ -70,6 +71,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214m-formulas",
         "20261214m",
         "20261214n-formulas",
+        "20261214o-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -84,6 +86,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 "20261214l-formulas": MultiBatch,
                 "20261214m-formulas": ExtractBatch,
                 "20261214n-formulas": CoughBatch,
+                "20261214o-formulas": ProductNameBatch,
             }
             model = models.get(key, FormulationBatch)
             book = book.with_formulas(
@@ -244,7 +247,21 @@ class TaiwanProfileProvider:
                     warnings.append(
                         "仿單影像由 Agent 逐欄轉錄，尚未獨立覆核。僅支持列示成分，請核對原頁。"
                     )
-                if formula.get("manufacturer_rows"):
+                if formula.get("name_sources"):
+                    for proof in formula["name_sources"]:
+                        cite(
+                            "PubChem · CID " + proof["cid"],
+                            proof["url"],
+                            proof["document_sha256"],
+                        )
+                    warnings.append(
+                        "名稱對照只適用本證的已核對處方。PubChem 僅提供異名，不據此推定水合狀態、換算含量或等效性。"
+                    )
+                    if formula.get("manufacturer_rows"):
+                        warnings.append(
+                            "此證 TFDA 37 的兩列僅製造商名稱、廠址及國別有別。保留原列，不推定供應或委製關係。"
+                        )
+                elif formula.get("manufacturer_rows"):
                     warnings.append(
                         "此證 TFDA 37 有三列，僅製造商名稱及廠址有別。保留各列，不據此推定三種配方、委製關係或供應狀態。"
                     )

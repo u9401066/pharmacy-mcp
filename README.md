@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Profile v30](docs/curation.md) verifies five product-specific name mappings for 1,158/1,402 permits (82.60%). Permit 039056 keeps 0.84 and 0.83 mg per tablet separate and stops before mechanism or interaction lookup.
+
 [Profile v29](docs/curation.md) adds seven combinations for 1,153/1,402 permits (82.24%). Compare the labeled unit amounts in 023984 and 055944. The salt in 041790 remains unresolved.
 
 [Profile v28](docs/curation.md) links Japanese and Taiwanese ingredient evidence for three cough medicines. Eleven combinations still need product checks. Coverage remains 1,146/1,402.

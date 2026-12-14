@@ -199,13 +199,20 @@ def main():
             "l",
             "m",
             "n",
+            "o",
         ):
             raw = (
                 files("pharmacy_mcp")
                 .joinpath(f"data/tw_profile_formulations_20261214{suffix}.json")
                 .read_bytes()
             )
-            if suffix == "n":
+            if suffix == "o":
+                from tw_formulation_names import verify_names
+
+                from pharmacy_mcp.domain.models.tw_formulation import ProductNameBatch
+
+                verify_names(args.folder, ProductNameBatch.model_validate_json(raw))
+            elif suffix == "n":
                 from tw_formulation_cough import verify_cough
 
                 from pharmacy_mcp.domain.models.tw_formulation import CoughBatch

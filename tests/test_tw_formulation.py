@@ -1147,3 +1147,86 @@ def test_cough_registration_multiplicity_requires_all_pinned_rows():
     assert not item.matches_forms(record, [item.form] * 3)
     assert batch.stops["衛署藥製字第041790號"].reason == "salt_basis"
     assert batch.stops["衛署藥製字第033026號"].reason == "repeated_rows"
+
+
+def test_product_alias_requires_the_entire_observed_product():
+    from pharmacy_mcp.domain.models.tw_formulation import ProductNameBatch
+
+    book, _ = load_profiles("20261214o-formulas")
+    batch = book.combinations[-1]
+    assert isinstance(batch, ProductNameBatch)
+    assert (len(batch.permits), len(batch.stops)) == (5, 4)
+    permit = "衛署藥製字第033286號"
+    item = batch.permits[permit]
+    assert item.code not in book.ingredients["caffeine"].names
+    names = {
+        code: spelling
+        for i in book.ingredients.values()
+        for code, spelling in i.names.items()
+    }
+    names[item.code] = item.registered
+    rows = [
+        {
+            "處方標示": "EACH ML CONTAINS:",
+            "成分代碼": code,
+            "成分名稱": names[code],
+            "含量": mg,
+            "含量描述": "",
+            "含量單位": "MG",
+        }
+        for code, mg in item.mg_by_code.items()
+    ]
+    item.rows_sha256 = rows_digest(rows)
+    record = {
+        "permit": permit,
+        "facts": [],
+        "facts_truncated": False,
+        "edges_truncated": False,
+        "formula_exports": batch.exports[0],
+        "edges": [
+            {"source": 37, "attributes": {"劑型": item.form}},
+            {"source": 39, "attributes": {"insert_urls": [item.url]}},
+            *[{"source": 43, "row": i, "attributes": r} for i, r in enumerate(rows)],
+        ],
+    }
+    result = book.resolve(record)
+    assert result["mapping"] == "mapped"
+    assert result["formulation"]["scope"] == "verified_product_only"
+    for override in [
+        {"permit": "衛署藥製字第000001號"},
+        {"formula_exports": {}},
+        {
+            "facts": [
+                {"origin": "label", "kind": "ingredient", "document_sha256": "0" * 64}
+            ]
+        },
+    ]:
+        changed = book.resolve({**record, **override})
+        assert not changed["mechanisms"] and not changed["interaction_queries"]
+        assert (
+            next(c for c in changed["components"] if c["raw"]["成分代碼"] == item.code)[
+                "ingredient"
+            ]
+            is None
+        )
+    rows[0]["含量"] = "123"
+    assert book.resolve(record)["formulation_stop"] == "amount"
+
+
+def test_product_name_evidence_cannot_hide_a_strength_conflict():
+    from pharmacy_mcp.domain.models.tw_formulation import ProductNameFormula
+
+    book, _ = load_profiles("20261214o-formulas")
+    batch = book.combinations[-1]
+    item = batch.permits["衛署藥製字第038769號"]
+    assert [proof.cid for proof in item.name_sources] == ["5464025", "3516"]
+    wrong = item.model_dump()
+    wrong["name_sources"] = wrong["name_sources"][:1]
+    with pytest.raises(ValueError):
+        ProductNameFormula.model_validate(wrong)
+    stop = batch.stops["衛署藥製字第039056號"]
+    assert (stop.difference.registered_mg, stop.difference.label_mg) == (
+        "0.840000",
+        "0.83",
+    )
+    assert stop.check_rows([{"成分代碼": "unknown"}] * 6) == "changed_row"

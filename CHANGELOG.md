@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Profile v30](docs/curation.md) verifies five product-specific name mappings for 1,158/1,402 permits (82.60%). Permit 039056 keeps 0.84 and 0.83 mg per tablet separate and stops before mechanism or interaction lookup.
 - [Profile v29](docs/curation.md) adds seven combinations for 1,153/1,402 permits (82.24%). Compare the labeled unit amounts in 023984 and 055944. The salt in 041790 remains unresolved.
 - [Profile v28](docs/curation.md) links Japanese and Taiwanese ingredient evidence for three cough medicines. Eleven combinations still need product checks. Coverage remains 1,146/1,402.
 - [Profile v27](docs/curation.md) adds 16 product mappings, reaching 1,146/1,402 (81.74%). The 6 mg/mL in permit 011195 refers to the extract. Glycyrrhizin content is unknown. Automated interaction queries exclude this material.

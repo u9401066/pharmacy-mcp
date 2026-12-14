@@ -1117,6 +1117,205 @@ class CoughStop(FormulaSource):
         )
 
 
+# Product-local spelling links. Do not extend Ingredient.names with these.
+PRODUCT_NAMES = {
+    "4800001440": (
+        "GUAIACOL POTASSIUM SULPHONATE",
+        "potassium guaiacolsulfonate",
+        "102601439",
+    ),
+    "8816000102": ("ASCORBIC ACID", "ascorbic acid", "54670067"),
+    "4800091010": ("DEXTROMETHORPHAN (HBR)", "dextromethorphan", "5464025"),
+    "2820000460": ("CAFFEINE HYDRATE", "caffeine", "64119"),
+}
+NAME_TERMS = {
+    "102601439": (
+        "potassium guaiacolsulfonate",
+        "Potassium Guaiacolsulfonate",
+        "potassium guaiacolsulphonate",
+    ),
+    "54670067": ("ascorbic acid", "ascorbic acid", "vitamin C"),
+    "5464025": (
+        "dextromethorphan hydrobromide",
+        "Dextromethorphan HBr",
+        "Dextromethorphan hydrobromide",
+    ),
+    "3516": ("guaifenesin", "Guaiacol glyceryl ether", "Glyceryl guaiacyl ether"),
+    "64119": ("caffeine hydrate", "caffeine hydrate", "Caffeine monohydrate"),
+}
+
+
+class ProductNameSource(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    cid: str
+    terms: tuple[str, str]
+    url: str
+    observed_at: AwareDatetime
+    document_sha256: Digest
+    scope: Literal["name_only"] = "name_only"
+
+    @model_validator(mode="after")
+    def locator(self) -> ProductNameSource:
+        if self.cid not in NAME_TERMS:
+            raise ValueError("Unknown synonym source")
+        lookup, left, right = NAME_TERMS[self.cid]
+        if (
+            self.terms != (left, right)
+            or self.url
+            != "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"
+            + lookup.replace(" ", "%20")
+            + "/synonyms/JSON"
+        ):
+            raise ValueError("Invalid product synonym")
+        return self
+
+
+class ProductNameFormula(Formula):
+    section: Literal["1.1", "PDF p.1 成分"]
+    basis: Literal["capsule", "mL"]
+    method: Literal["html_active_section", "agent_page_transcription"]
+    mg_by_code: dict[Code, Amount] = Field(min_length=5, max_length=7)
+    heading: str
+    printed_permit: str | None
+    review: Literal["unreviewed"]
+    latest_at: AwareDatetime
+    latest_sha256: Digest
+    observation_sha256: Digest
+    manufacturer_rows: dict[Digest, Digest] | None
+    code: Code
+    registered: str
+    ingredient: str
+    name_sources: tuple[ProductNameSource, ...]
+    scope: Literal["verified_product_only"] = "verified_product_only"
+
+    def compatible_form(self) -> bool:
+        if self.code not in PRODUCT_NAMES or self.latest_at <= self.observed_at:
+            return False
+        spelling, parent, cid = PRODUCT_NAMES[self.code]
+        required = (cid, "3516") if self.code == "4800091010" else (cid,)
+        if (
+            self.registered != spelling
+            or self.ingredient != parent
+            or tuple(s.cid for s in self.name_sources) != required
+            or self.mg_by_code.keys() & PRODUCT_NAMES.keys() != {self.code}
+        ):
+            return False
+        if self.section == "PDF p.1 成分":
+            if (
+                not self.printed_permit
+                or self.method != "agent_page_transcription"
+                or self.latest_sha256 != self.document_sha256
+            ):
+                return False
+        elif self.printed_permit is not None or self.method != "html_active_section":
+            return False
+        return (
+            self.code,
+            self.heading,
+            self.basis,
+            self.form,
+            len(self.mg_by_code),
+            self.printed_permit,
+            self.manufacturer_rows is not None,
+        ) in {
+            ("4800001440", "Eachmlcontains", "mL", "糖漿劑", 6, None, True),
+            ("4800001440", "EachCapsuleContains", "capsule", "膠囊劑", 7, None, False),
+            ("2820000460", "每毫升含有", "mL", "內服液劑", 5, None, False),
+            (
+                "4800091010",
+                "每ml中含有下列成分",
+                "mL",
+                "液劑",
+                6,
+                "衛署藥製字第038769號",
+                False,
+            ),
+            (
+                "8816000102",
+                "每粒含有",
+                "capsule",
+                "膠囊劑",
+                6,
+                "衛署藥製字第10479號",
+                False,
+            ),
+        }
+
+    def valid_link(self, permit: str) -> bool:
+        if (
+            self.printed_permit
+            and self.printed_permit.replace("第10479號", "第010479號") != permit
+        ):
+            return False
+        return super().valid_link(permit)
+
+    def matches_forms(self, record: dict[str, Any], forms: list[str]) -> bool:
+        if self.manufacturer_rows is None:
+            return super().matches_forms(record, forms)
+        export = record.get("formula_exports", {}).get("37")
+        return (
+            record["permit"] == "衛署藥製字第015919號"
+            and forms == [self.form] * 2
+            and self.manufacturer_rows.get(export)
+            == rows_digest([e for e in record["edges"] if e["source"] == 37])
+        )
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if [r["成分名稱"] for r in rows if r["成分代碼"] == self.code] != [
+            self.registered
+        ]:
+            return "changed_row"
+        if self.manufacturer_rows and {r["處方標示"] for r in rows} == {
+            "EACH 1ML CONTAINS:"
+        }:
+            return self.check_amounts(rows)
+        return super().check_rows(rows)
+
+
+class ProductNameStop(FormulaSource):
+    section: Literal["PDF p.1", "1.1"]
+    review: Literal["unreviewed"]
+    method: Literal["html_active_section", "agent_page_transcription"]
+    observation_sha256: Digest
+    reason: Literal["amount_conflict", "spelling", "basis_mismatch", "unclear_salt"]
+    next_step: str = Field(min_length=1)
+
+    difference: LabelDifference | None
+
+    @model_validator(mode="after")
+    def check_difference(self) -> ProductNameStop:
+        if (self.reason == "amount_conflict") != (self.difference is not None):
+            raise ValueError("Missing or unexpected amount difference")
+        return self
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if (diff := self.difference) and (
+            diff.basis != "tablet"
+            or self.form != "膜衣錠"
+            or self.section != "PDF p.1"
+            or Decimal(diff.registered_mg) == Decimal(diff.label_mg)
+            or [
+                (r["成分名稱"], r["含量"], r["含量單位"], r["處方標示"])
+                for r in rows
+                if r["成分代碼"] == diff.code
+            ]
+            != [
+                (
+                    diff.registered_name,
+                    diff.registered_mg,
+                    "MG",
+                    "EACH TABLET CONTAINS:",
+                )
+            ]
+        ):
+            return "changed_row"
+        return (
+            None
+            if len(rows) == (10 if self.reason == "unclear_salt" else 6)
+            else "component_set"
+        )
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[
@@ -1134,12 +1333,14 @@ class FormulationBatch(BaseModel):
         "tw-profile/26",
         "tw-profile/27",
         "tw-profile/29",
+        "tw-profile/30",
     ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
     permits: dict[
         str,
-        CoughFormula
+        ProductNameFormula
+        | CoughFormula
         | ExtractFormula
         | ExtractMulti
         | MultiFormula
@@ -1170,7 +1371,10 @@ class FormulationBatch(BaseModel):
             raise ValueError("Missing extract context")
         if self.version == "tw-profile/29" and not isinstance(self, CoughBatch):
             raise ValueError("Missing cough evidence")
+        if self.version == "tw-profile/30" and not isinstance(self, ProductNameBatch):
+            raise ValueError("Missing product name evidence")
         allowed = {
+            "tw-profile/30": (ProductNameFormula,),
             "tw-profile/29": (CoughFormula,),
             "tw-profile/27": (ExtractFormula, ExtractMulti),
             "tw-profile/26": (MultiFormula,),
@@ -1288,6 +1492,21 @@ class CoughBatch(FormulationBatch):
         return self
 
 
-BatchWithStops = (
+class ProductNameBatch(FormulationBatch):
+    version: Literal["tw-profile/30"]
+    stops: dict[str, ProductNameStop] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def separate_outcomes(self) -> ProductNameBatch:
+        if self.permits.keys() & self.stops.keys() or any(
+            not re.fullmatch(r"(?:衛[部署]|內衛)藥製字第[0-9]{6}號", p)
+            or not stop.valid_link(p)
+            for p, stop in self.stops.items()
+        ):
+            raise ValueError("Invalid or overlapping product name stops")
+        return self
+
+
+BatchWithStops = ProductNameBatch | (
     CoughBatch | ExtractBatch | PageBatch | HtmlBatch | PdfBatch | MultiBatch
 )
