@@ -920,3 +920,22 @@ async def test_digoxin_source_conflict_reaches_the_permit_query(profiles):
     )
     assert len([s for s in answer.sources if "Aciphex" in s.title]) == 2
     assert any("維持量不一致" in w for w in answer.warnings)
+
+
+@pytest.mark.asyncio
+async def test_macrolide_pk_stays_with_route_and_denominator(tmp_path, monkeypatch):
+    h = make_profiles(tmp_path, monkeypatch, {"K": [("0812509600", "CLARITHROMYCIN")]})
+    answer = await h.query(
+        "K", sources=["tw-profile"], context={"interactor": "digoxin"}
+    )
+    page = answer.data["provider_results"]["tw-profile"]["ddi"][0]["result"]
+    assert page["uncertainty"] == "unresolved"
+    (row,) = page["pk_tables"]["rows"]
+    oral, iv, renal, non_glomerular = row["endpoints"]
+    assert [r["n"] for r in row["endpoints"]] == [12, 3, 10, 10]
+    assert oral["route"] == "oral" and oral["difference_ci95"] == [7, 12]
+    assert iv["route"] == "iv" and iv["p_value"] is iv["difference_ci95"] is None
+    assert renal["p_value"] == 0.09 and non_glomerular["p_value"] == 0.03
+    assert non_glomerular["difference_ci95"] == [-45, -7.2]
+    assert any("提前停止" in w for w in answer.warnings)
+    assert any("PMC1884337" in s.uri for s in answer.sources)

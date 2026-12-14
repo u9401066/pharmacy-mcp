@@ -9,6 +9,7 @@ from typing import Any
 
 from pharmacy_mcp.domain.models.ddi import DDIFilters, DDIGraph, StudyGroup
 from pharmacy_mcp.domain.models.ddi_batch import EvidenceBatch, apply_batch
+from pharmacy_mcp.domain.models.ddi_pk import PKTables
 from pharmacy_mcp.domain.models.ddi_regulatory import (
     RegulatoryAddition,
     RegulatoryEvidence,
@@ -45,8 +46,12 @@ def load_graph(through: str | None = None) -> DDIGraph:
     comparisons = data.joinpath("ddi_comparisons.json").read_bytes()
     digest.update(comparisons)
     reviews = None
+    pk_tables = None
     version = None
     if through is None:
+        pk_tables = PKTables(
+            data.joinpath("ddi_pk_tables.json").read_bytes(), digest.hexdigest(), merged
+        )
         raw = data.joinpath("ddi_regulatory.json").read_bytes()
         reviews = RegulatoryEvidence.model_validate_json(raw).bind(
             digest.hexdigest(), merged["claims"]
@@ -66,6 +71,7 @@ def load_graph(through: str | None = None) -> DDIGraph:
         [StudyGroup.model_validate(g) for g in json.loads(comparisons)],
         reviews,
         version,
+        pk_tables,
     )
 
 
@@ -81,6 +87,33 @@ def conflict_sources(review: dict[str, Any]) -> Iterator[tuple[str, str, str]]:
                 source["url"],
                 source["document_sha256"],
             )
+
+
+def pk_sources(
+    data: dict[str, Any], warnings: list[str]
+) -> Iterator[tuple[str, str, str]]:
+    if tables := data.get("pk_tables"):
+        for study in tables["studies"].values():
+            source = study["source"]
+            yield "PMC · " + study["pmid"], source["url"], source["sha256"]
+        for name, source in tables["sources"].items():
+            title = {
+                "pub.html": "Springer · Results",
+                "aws.pdf": "PMC · Supplemental figure 1",
+                "EU.html": "EudraCT · 2017-004453-16",
+                "crossref.json": "Crossref · DOI",
+            }.get(name)
+            if not title:
+                target = next(
+                    r["target"]
+                    for r in tables["rows"]
+                    if r.get("publisher_table") == name
+                )
+                title = "Springer · " + target
+            yield title, source["url"], source["sha256"]
+        for row in tables["rows"]:
+            if row["stop"] not in warnings:
+                warnings.append(row["stop"])
 
 
 class DDIEvidenceProvider:
@@ -154,6 +187,12 @@ class DDIEvidenceProvider:
         warnings = [
             "未經專業覆核。美國仿單有版本及地區限制。查核範圍以各筆摘要或全文定位為準，無資料不能推論安全。"
         ]
+        for title, url, version in pk_sources(data, warnings):
+            sources.append(
+                SourceReference(
+                    provider=self.descriptor.id, title=title, uri=url, version=version
+                )
+            )
         if any("dose_conflict" in r for r in data["regulatory_reviews"]):
             warnings.append(CONFLICT_WARNING)
         if data["regulatory_reviews"]:

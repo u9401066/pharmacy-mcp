@@ -8,6 +8,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from pharmacy_mcp.domain.models.ddi_pk import PKTables
+
 
 class DDIFilters(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -46,8 +48,11 @@ class DDIGraph:
         groups: list[StudyGroup] | None = None,
         regulatory: dict[tuple[str, ...], Record] | None = None,
         regulatory_sha256: str | None = None,
+        pk_tables: PKTables | None = None,
     ):
         self.snapshot = snapshot
+        self.pk_tables = pk_tables
+        self.pk_sha256 = pk_tables.sha256 if pk_tables else None
         self.regulatory = regulatory or {}
         self.regulatory_sha256 = regulatory_sha256
         self.reports = reports
@@ -199,6 +204,7 @@ class DDIGraph:
                 [
                     self.snapshot,
                     self.regulatory_sha256,
+                    self.pk_sha256,
                     q,
                     filters.model_dump(exclude={"cursor"}),
                 ]
@@ -326,6 +332,10 @@ class DDIGraph:
                 "schema": "ddi-evidence/3",
                 "snapshot": self.snapshot,
                 "regulatory_sha256": self.regulatory_sha256,
+                "pk_sha256": self.pk_sha256,
+                "pk_tables": self.pk_tables.select(page["claims"], page["comparisons"])
+                if self.pk_tables
+                else None,
                 "regulatory_reviews": reviews,
                 "review": self.reports["review"],
                 "retrieved_on": self.reports["retrieved_on"],

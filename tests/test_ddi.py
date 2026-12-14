@@ -518,3 +518,86 @@ def test_regulatory_increment_preserves_estimands_and_conflicts():
     assert json.loads(json.dumps(ops["coverage"](g))) == json.loads(
         report_file.read_bytes()
     )
+
+
+def test_pk_table_capture_and_open_cohort():
+    import os
+
+    from pharmacy_mcp.domain.models.ddi_pk import PKTables
+
+    ops = runpy.run_path(str(SCRIPT.with_name("ddi_pk_tables.py")))
+    raw = (DATA / "ddi_pk_tables.json").read_bytes()
+    graph = load_graph()
+    if root := os.environ.get("PHARMACY_VERIFY_PK_DIR"):
+        assert ops["encode"](ops["rebuild"](Path(root))) == raw
+    report = ops["coverage"](graph)
+    assert (
+        ops["encode"](report)
+        == (
+            SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-pk-tables.json"
+        ).read_bytes()
+    )
+    assert (
+        report["signals_open"],
+        report["signals_with_table_after"],
+        report["endpoint_rows"],
+    ) == (6, 2, 76)
+    with pytest.raises(ValueError, match="baseline"):
+        PKTables(raw, "0" * 64, graph.reports)
+    with pytest.raises(ValueError, match="Changed"):
+        PKTables(raw.replace(b'"n": 3,', b'"n": 12,'), graph.snapshot, graph.reports)
+    assert lookup("digoxin", partner="erythromycin")["pk_tables"] is None
+    assert load_graph("20261214-revisit").pk_tables is None
+
+
+def test_pk_tables_do_not_spread_across_pmid_or_comparison():
+    first = lookup("34273071", system="pmid", limit=1)
+    (row,) = first["pk_tables"]["rows"]
+    assert {row["target"], row["coexposure"]} == set(first["claims"][0]["pair"])
+    assert len(lookup("34273071", system="pmid", limit=50)["pk_tables"]["rows"]) == 18
+    assert set(first["pk_tables"]["sources"]) == {row["publisher_table"]}
+    for i in range(6):
+        comparison = lookup(
+            "edoxaban", system="compare", partner="apixaban", axis="study", limit=6
+        )
+        c = comparison["comparisons"][i]
+        rows = [
+            r
+            for r in comparison["pk_tables"]["rows"]
+            if r["coexposure"] == c["coexposure"]
+        ]
+        assert {r["target"] for r in rows} == {"edoxaban", "apixaban"}
+    page = lookup("apixaban", partner="voriconazole")
+    auc, peak, *_ = page["pk_tables"]["rows"][0]["endpoints"]
+    assert auc["significant_vs_baseline"] and not peak["significant_vs_baseline"]
+    assert "aws.pdf" not in page["pk_tables"]["sources"]
+    assert lookup("edoxaban", partner="isavuconazole")["uncertainty"] != "unresolved"
+
+
+@pytest.mark.asyncio
+async def test_pk_disputed_text_is_not_an_estimate():
+    h = PharmacyHarness()
+    answer = await h.query(
+        "itraconazole", sources=["ddi-evidence"], context={"partner": "edoxaban"}
+    )
+    page = answer.data["provider_results"]["ddi-evidence"]
+    assert answer.status == "partial" and page["uncertainty"] == "unresolved"
+    (row,) = page["pk_tables"]["rows"]
+    assert row["locator"] == "Table 2" and row["publisher_table"] == "Tab3.html"
+    assert row["discrepancy"]["disputed_text_only"] == {
+        "auc_inf_fold": 1.52,
+        "cmax_fold": 1.59,
+    }
+    assert not page["claims"][0]["studies"][0]["measurements"]
+    auc, peak, *_ = row["endpoints"]
+    assert (auc["control"]["geometric_mean"], auc["exposed"]["geometric_mean"]) == (
+        51.7,
+        96.0,
+    )
+    assert peak["exposed"]["ci95"] == [235, 315]
+    assert any(s.uri.endswith("/tables/3") for s in answer.sources)
+    assert any("禁採" in w for w in answer.warnings)
+    row["endpoints"].clear()
+    assert lookup("edoxaban", partner="itraconazole")["pk_tables"]["rows"][0][
+        "endpoints"
+    ]

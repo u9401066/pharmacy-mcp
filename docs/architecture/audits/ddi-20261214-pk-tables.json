@@ -1,0 +1,72 @@
+{
+  "all_pairs": 112,
+  "endpoint_rows": 76,
+  "pk_sha256": "9eafa63ccf25a66f249fd390e82a60cc6ef8eb2718c392fabdd2f09f64c5b233",
+  "pk_table_pairs_after": 19,
+  "pk_table_pairs_before": 0,
+  "queue_sha256": "ca3ed6414a6c0a16de7db0fb62c724b5148d714b5e9dba3475584c47cc11d1ce",
+  "signals": [
+    {
+      "next_step": "查病情分層及腎功能配對的 PK 資料。",
+      "pair": [
+        "captopril",
+        "digoxin"
+      ],
+      "remaining": "新增雙盲試驗和開放研究及 NYHA II 男性資料。血清濃度上升仍與其他研究不一致，腎功能與病情分層不足以合併。",
+      "tables": []
+    },
+    {
+      "next_step": "核對對照研究的採樣、併用時序、尿液回收及個體配對值。",
+      "pair": [
+        "clarithromycin",
+        "digoxin"
+      ],
+      "remaining": "與 PMID 12362931 的條件差異仍在，尚無法定量拆分腸道與腎臟作用。",
+      "tables": [
+        "12848773"
+      ]
+    },
+    {
+      "next_step": "按 CYP2C19、對照及血小板檢測方法分層。",
+      "pair": [
+        "clopidogrel",
+        "esomeprazole"
+      ],
+      "remaining": "新增 CYP2C19 分層、VASP-PRI 與 LTA 研究，未見顯著組間差異不代表等效。既有相異結果保留，對照與抗血小板方案不一。",
+      "tables": []
+    },
+    {
+      "next_step": "查相同受試者的口服及靜脈對照，並依還原產物排出狀態、腎功能和抗生素暴露分層。",
+      "pair": [
+        "digoxin",
+        "erythromycin"
+      ],
+      "remaining": "再查命中 PMID 12362931 的靜脈研究，無法用總腎清除變化排除口服後腸菌還原途徑。病例與健康志願者也缺乏相同基線。",
+      "tables": []
+    },
+    {
+      "next_step": "需作者的估計方法、原始配對值或正式更正。",
+      "pair": [
+        "edoxaban",
+        "itraconazole"
+      ],
+      "remaining": "正文的 AUC 與 Cmax 倍數亦出現在 isavuconazole 段落，無從確定原因。",
+      "tables": [
+        "34273071"
+      ]
+    },
+    {
+      "next_step": "追查基線 INR、劑量調整與抗凝穩定度。",
+      "pair": [
+        "rosuvastatin",
+        "warfarin"
+      ],
+      "remaining": "新增健康人調整至穩態後的交叉試驗。起始 INR、族群與觀察時窗仍異，不能直接換算臨床出血風險。",
+      "tables": []
+    }
+  ],
+  "signals_open": 6,
+  "signals_with_table_after": 2,
+  "signals_with_table_before": 0,
+  "snapshot": "8c02953ae97b89237b7866ece6df8c168188c5dbc5a9b125dc1924bb7ca50c37"
+}

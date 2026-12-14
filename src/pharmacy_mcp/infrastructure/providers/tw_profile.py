@@ -40,6 +40,7 @@ from pharmacy_mcp.infrastructure.providers.ddi import (
     CONFLICT_WARNING,
     conflict_sources,
     load_graph,
+    pk_sources,
 )
 from pharmacy_mcp.infrastructure.storage.tw_graph import profile_inputs
 
@@ -459,6 +460,8 @@ class TaiwanProfileProvider:
         for lookup in data["ddi"]:
             result = lookup["result"]
             labels(result["labels"])
+            for title, url, version in pk_sources(result, warnings):
+                cite(title, url, version)
             for review in result["regulatory_reviews"]:
                 cite("FDA · " + review["nda"], review["url"], review["document_sha256"])
                 if "dose_conflict" in review:
