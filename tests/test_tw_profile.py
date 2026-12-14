@@ -344,7 +344,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/20"
+    assert data["schema"] == "tw-profile/21"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -787,4 +787,87 @@ def test_nitrate_proof_and_biochemical_scope_are_mandatory():
     entry.ingredient.target = None
     entry.salt_identity = None
     with pytest.raises(ValueError, match="thiamine"):
+        old.extend(batch, digest)
+
+
+def test_salt_requires_component_and_parent_and_retains_conflict():
+    import runpy
+    from hashlib import sha256
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, digest = load_profiles("20261214g-formulas")
+    batch = MechanismBatch.model_validate_json(
+        Path("src/pharmacy_mcp/data/tw_profile_mechanisms_20261214l.json").read_bytes()
+    )
+    book = old.extend(batch, digest)
+    assert book == load_profiles("20261214l")[0]
+    assert book.ingredients["pantothenic acid"].target is None
+    proof = batch.salt_forms["4800001020"]
+    verify = runpy.run_path("scripts/tw_profile_verify.py")["verify_salt"]
+    synonyms = b'{"InformationList":{"Information":[{"CID":5483943,"Synonym":["Dextromethorphan HCl"]}]}}'
+    parent = b'{"IdentifierList":{"CID":[5360696]}}'
+    wrong = b'{"IdentifierList":{"CID":[5360696,5360696]}}'
+    for doc, raw in (
+        (proof, synonyms),
+        (proof.components, wrong),
+        (proof.moiety, parent),
+    ):
+        doc.version = "sha256:" + sha256(raw).hexdigest()
+    with pytest.raises(ValueError, match="Unverified"):
+        verify(proof, synonyms, wrong, parent)
+    with pytest.raises(ValidationError):
+        MechanismBatch.model_validate_json(
+            batch.model_dump_json().replace("cid/5483943/", "cid/5360696/")
+        )
+    permit = "衛署藥製字第039645號"
+    item = book.salt_conflicts[permit]
+    names = {
+        code: name
+        for ingredient in book.ingredients.values()
+        for code, name in ingredient.names.items()
+    }
+    edges = [
+        {"source": 37, "attributes": {"劑型": "糖漿劑"}},
+        {"source": 39, "attributes": {"insert_urls": [item.url]}},
+    ]
+    for i, (code, amount) in enumerate(
+        [
+            ("2808000100", "21.667000"),
+            ("1212002610", "2.000000"),
+            ("0400000810", "0.133000"),
+            ("4800001020", "1.000000"),
+        ]
+    ):
+        edges.append(
+            {
+                "source": 43,
+                "row": i,
+                "attributes": {
+                    "含量": amount,
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": code,
+                    "成分名稱": names[code],
+                    "處方標示": "EACH 1ML CONTAINS:",
+                },
+            }
+        )
+    record = {
+        "permit": permit,
+        "facts": [],
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "edges": edges,
+        "formula_exports": book.formulas.exports[0],
+    }
+    result = book.resolve(record)
+    assert result["mapping"] == "ambiguous" and not result["mechanisms"]
+    assert result["salt_conflict"]["labeled"] == "Dextromethorphan Hydrobromide"
+    edges[-1]["attributes"]["含量"] = "2.000000"
+    changed = book.resolve(record)
+    assert changed["mapping"] == "ambiguous" and "salt_conflict" not in changed
+    batch.salt_conflicts.clear()
+    with pytest.raises(ValueError, match="discrepancy"):
         old.extend(batch, digest)

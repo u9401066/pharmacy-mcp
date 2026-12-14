@@ -52,8 +52,10 @@ def reconcile(db, source_file, book, cohort_codes):
     for permit in permits:
         raw = _edges(db, permit)
         facts = []
-        if book.formula_batch(permit) or (
-            book.product_checks and permit in book.product_checks.permits
+        if (
+            permit in book.salt_conflicts
+            or book.formula_batch(permit)
+            or (book.product_checks and permit in book.product_checks.permits)
         ):
             facts = [
                 json.loads(row[0])
@@ -102,6 +104,11 @@ def reconcile(db, source_file, book, cohort_codes):
                 "unresolved": missing,
                 "stop_reasons": sorted(
                     {r["reason"] for r in missing}
+                    | (
+                        {product["formulation_stop"]}
+                        if product.get("formulation_stop")
+                        else set()
+                    )
                     | (
                         {"duplicate_ingredient"}
                         if len([c for c in components if c["ingredient"]])

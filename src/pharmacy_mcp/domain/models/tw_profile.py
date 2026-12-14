@@ -10,6 +10,7 @@ from typing import Annotated, Any, Literal
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from pharmacy_mcp.domain.models.tw_formulation import (
+    FormulaSource,
     FormulationBatch,
     PageBatch,
     VariantFormula,
@@ -253,6 +254,89 @@ class SynonymSource(Strict):
         )
 
 
+# TFDA spelling, parent name, PubChem lookup, synonym and component identifiers.
+# Registry salt identity provides no potency, route or clinical equivalence.
+SALT_FORMS = {
+    "4800002410": (
+        "NOSCAPINE HCL",
+        "noscapine",
+        "noscapine hydrochloride",
+        "Noscapine HCl",
+        9933439,
+        275196,
+        313,
+    ),
+    "4800001020": (
+        "DEXTROMETHORPHAN HCL",
+        "dextromethorphan",
+        "dextromethorphan hydrochloride",
+        "Dextromethorphan HCl",
+        5483943,
+        5360696,
+        313,
+    ),
+    "8812300200": (
+        "PANTOTHENATE CALCIUM",
+        "pantothenic acid",
+        "calcium pantothenate",
+        "Pantothenate calcium",
+        443753,
+        6613,
+        5460341,
+    ),
+}
+
+
+class SaltIdentity(PubChemObservation):
+    code: Literal["4800002410", "4800001020", "8812300200"]
+    scope: Literal["salt_identity_only"]
+    id: str
+    title: str
+    parent: str
+    parent_cid: int
+    other_cid: int
+    term: str
+    limitation: str = Field(min_length=1)
+    components: PubChemObservation
+    moiety: PubChemObservation
+
+    @model_validator(mode="after")
+    def validate_salt(self) -> SaltIdentity:
+        return self.verify_locators()
+
+    def verify_locators(self) -> SaltIdentity:
+        _, name, lookup, term, cid, parent, other = SALT_FORMS[self.code]
+        base = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/"
+        if (
+            (self.id, self.parent, self.parent_cid, self.other_cid, self.term)
+            != (str(cid), name, parent, other, term)
+            or self.title != "PubChem · " + lookup
+            or self.url
+            != base + "name/" + lookup.replace(" ", "%20") + "/synonyms/JSON"
+            or self.components.url != base + f"cid/{cid}/cids/JSON?cids_type=component"
+            or self.moiety.url
+            != base + "name/" + name.replace(" ", "%20") + "/cids/JSON"
+        ):
+            raise ValueError("Mismatched PubChem salt or component locator")
+        return self
+
+
+class SaltConflict(FormulaSource):
+    section: Literal["1.1", "PDF p.1 成分"]
+    code: Literal["4800001020"]
+    registered: Literal["DEXTROMETHORPHAN HCL"]
+    labeled: Literal["Dextromethorphan Hydrobromide"]
+    review: Literal["unreviewed"]
+    next_step: str = Field(min_length=1)
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if [r["成分名稱"] for r in rows if r["成分代碼"] == self.code] != [
+            self.registered
+        ]:
+            return "changed_row"
+        return None
+
+
 class MechanismBatch(Strict):
     version: Literal[
         "tw-profile/2",
@@ -267,7 +351,10 @@ class MechanismBatch(Strict):
         "tw-profile/12",
         "tw-profile/15",
         "tw-profile/19",
+        "tw-profile/21",
     ]
+    salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
+    salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
     base_sha256: Digest
     tfda43_sha256: Digest
@@ -300,7 +387,9 @@ class Profiles(Strict):
         "tw-profile/18",
         "tw-profile/19",
         "tw-profile/20",
+        "tw-profile/21",
     ]
+    salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
     formulas: FormulationBatch | None = None
     variants: FormulationBatch | None = None
@@ -310,7 +399,7 @@ class Profiles(Strict):
     ingredients: dict[str, Ingredient]
     references: dict[str, Reference]
     alias_sources: dict[
-        str, MechanismSource | SynonymSource | ThiamineNitrateIdentity
+        str, MechanismSource | SynonymSource | ThiamineNitrateIdentity | SaltIdentity
     ] = Field(default_factory=dict)
     contrasts: dict[str, MechanismContrast] = Field(default_factory=dict)
     mechanism_sources: dict[
@@ -334,6 +423,7 @@ class Profiles(Strict):
                 ("tw-profile/11", "tw-profile/12"),
                 ("tw-profile/14", "tw-profile/15"),
                 ("tw-profile/18", "tw-profile/19"),
+                ("tw-profile/20", "tw-profile/21"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -341,6 +431,27 @@ class Profiles(Strict):
             raise ValueError("Mismatched profile or TFDA source")
         if (batch.version == "tw-profile/19") != (batch.product_checks is not None):
             raise ValueError("Missing or unexpected product evidence")
+        if batch.version == "tw-profile/21":
+            if (
+                batch.salt_forms.keys() != SALT_FORMS.keys()
+                or set(batch.entries) != {"pantothenic acid"}
+                or batch.additional_names
+            ):
+                raise ValueError("Incomplete salt identity batch")
+            if batch.entries["pantothenic acid"].ingredient.names != {
+                "8812300200": SALT_FORMS["8812300200"][0]
+            }:
+                raise ValueError("Unverified calcium pantothenate")
+            if set(batch.salt_conflicts) != {
+                "衛署藥製字第034273號",
+                "衛署藥製字第039645號",
+            } or any(
+                not conflict.valid_link(p)
+                for p, conflict in batch.salt_conflicts.items()
+            ):
+                raise ValueError("Missing salt discrepancy")
+        elif batch.salt_forms or batch.salt_conflicts:
+            raise ValueError("Unexpected salt identity batch")
         result = self.model_copy(deep=True)
         if batch.product_checks:
             if (
@@ -412,7 +523,7 @@ class Profiles(Strict):
             codes.update(names)
         for name, entry in batch.entries.items():
             item = entry.ingredient.model_copy(deep=True)
-            if name == "taurine" and not isinstance(
+            if name in {"taurine", "pantothenic acid"} and not isinstance(
                 entry.source, BiochemicalRoleSource
             ):
                 raise ValueError("Missing biochemical scope")
@@ -478,6 +589,18 @@ class Profiles(Strict):
             item.names.update(batch.additional_names.get(name, {}))
             result.ingredients[name] = item
             result.mechanism_sources[name] = entry.source
+        result.salt_conflicts.update(deepcopy(batch.salt_conflicts))
+        for code, salt_proof in batch.salt_forms.items():
+            spelling, parent, *_ = SALT_FORMS[code]
+            salt_proof.verify_locators()
+            if (
+                salt_proof.code != code
+                or code in result.alias_sources
+                or (code in codes and parent not in batch.entries)
+            ):
+                raise ValueError("Conflicting salt identity")
+            result.ingredients[parent].names[code] = spelling
+            result.alias_sources[code] = salt_proof
         result.version = batch.version
         return result
 
@@ -643,6 +766,16 @@ class Profiles(Strict):
             if not conflict:
                 check = deepcopy(self.product_checks.permits[record["permit"]])
                 conflict = check.get("stop")
+        discrepancy = self.salt_conflicts.get(record["permit"])
+        mismatch = None
+        if discrepancy:
+            mismatch = (
+                discrepancy.conflict(record)
+                if self.formulas
+                and record.get("formula_exports") in self.formulas.exports
+                else "source_version"
+            )
+            conflict = mismatch or "salt_conflict"
         if record["edges_truncated"]:
             reason = "truncated"
         elif not components or not known:
@@ -693,6 +826,8 @@ class Profiles(Strict):
             "us_references": {},
             "interaction_queries": [],
         }
+        if discrepancy and not mismatch:
+            result["salt_conflict"] = discrepancy.model_dump(mode="json")
         if check:
             result["product_check"] = {
                 "review": "unreviewed",

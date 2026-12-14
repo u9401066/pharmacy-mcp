@@ -5,9 +5,11 @@ import json
 import re
 from hashlib import sha256
 from pathlib import Path
+from subprocess import run
 
 from pharmacy_mcp.domain.models.tw_profile import (
     ComponentRoleSource,
+    SaltIdentity,
     SynonymSource,
     ThiamineNitrateIdentity,
 )
@@ -109,12 +111,75 @@ def verify_nitrate(source, synonyms, components, moiety):
         raise ValueError("Unverified thiamine component")
 
 
+def verify_salt(source, synonyms, components, moiety):
+    source.verify_locators()
+    for doc, raw in (
+        (source, synonyms),
+        (source.components, components),
+        (source.moiety, moiety),
+    ):
+        if doc.version != "sha256:" + sha256(raw).hexdigest():
+            raise ValueError("Changed salt observation")
+    (entry,) = json.loads(synonyms)["InformationList"]["Information"]
+    if (
+        str(entry["CID"]) != source.id
+        or source.term not in entry["Synonym"]
+        or sorted(json.loads(components)["IdentifierList"]["CID"])
+        != sorted([source.parent_cid, source.other_cid])
+        or json.loads(moiety)["IdentifierList"]["CID"] != [source.parent_cid]
+    ):
+        raise ValueError("Unverified salt components")
+
+
+def verify_discrepancy(permit, source, raw):
+    if (
+        not source.valid_link(permit)
+        or sha256(raw).hexdigest() != source.document_sha256
+    ):
+        raise ValueError("Changed conflicting document")
+    if source.section == "1.1":
+        from tw_small_products import extract
+
+        text = extract(permit, raw)
+    else:
+        result = run(
+            ["pdftotext", "-f", "1", "-l", "1", "-", "-"],
+            input=raw,
+            check=True,
+            capture_output=True,
+            timeout=20,
+        )
+        page = "".join(result.stdout.decode().split())
+        if (
+            page.count(permit) != 1
+            or page.count("成份：") != 1
+            or page.count("賦形劑：") != 1
+        ):
+            raise ValueError("Unverified PDF locator")
+        text = page.split("成份：")[1].split("賦形劑：")[0]
+    if (
+        text.count(source.labeled.replace(" ", "")) != 1
+        or "DextromethorphanHCl" in text
+    ):
+        raise ValueError("Missing salt discrepancy")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
     book, _ = load_profiles()
     for name, source in {**book.mechanism_sources, **book.alias_sources}.items():
+        if isinstance(source, SaltIdentity):
+            verify_salt(
+                source,
+                *[
+                    (args.folder / f"{source.id}-{field}.json").read_bytes()
+                    for field in ("synonyms", "components", "parent")
+                ],
+            )
+            print(name, "salt identity only")
+            continue
         if isinstance(source, ThiamineNitrateIdentity):
             verify_nitrate(
                 source,
@@ -152,6 +217,12 @@ def main():
         ext = "json" if source.jurisdiction == "US" else "pdf"
         print(name, verify(source, (args.folder / f"{name}.{ext}").read_bytes()))
 
+    for permit, conflict in book.salt_conflicts.items():
+        suffix = ".html" if conflict.section == "1.1" else ".pdf"
+        verify_discrepancy(
+            permit, conflict, (args.folder / (permit + suffix)).read_bytes()
+        )
+        print(permit, "salt conflict")
     for name, contrast in book.contrasts.items():
         record = json.loads((args.folder / f"{contrast.pmid}.json").read_bytes())
         if (

@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第二十版](architecture/audits/tw-profile-gaps-r4-v20.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第二十一版](architecture/audits/tw-profile-gaps-r4-v21.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v20.json .cache/v20-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v19.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v21.json .cache/v21-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v20.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -339,16 +339,24 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/case
 cmp .cache/cases20.json docs/architecture/audits/tw-profile-cases-r11-v20.json
 ```
 
+### 鹽型、母體與仿單衝突
+
+[第二十一版](architecture/audits/tw-profile-gaps-r4-v21.json)維持 1,100/1,402。未辨識成分列從 373 降至 348，缺碼 170 → 158 張，含混 132 → 144 張。PubChem CID 9933439、5483943、443753 支持 noscapine hydrochloride、dextromethorphan hydrochloride、calcium pantothenate 的名稱及組分。Dexpanthenol Injection 標示只支持泛酸的生化角色。不得推定實際產品鹽型、有效重量或可替代性。
+
+[270 項重播](architecture/audits/tw-profile-cases-r11-v21.json)中，前版唯一變更是衛署藥製字第039645號由缺碼轉為含混。查 `{"query":"衛署藥製字第039645號","sources":["tw-profile"]}` 可見 TFDA 43 登記 HCl 與 PDF 第一頁 Hydrobromide 的衝突，另有每毫升 0.133 與 0.1334 mg 差異。034273 的 HTML 亦為 Hydrobromide，另有未解成分。兩張均不回傳機制推論。原件或列變動即停止引用舊差異。
+
+依隨包 tw_profile_mechanisms_20261214l.json 所列 URL 與指紋，在前版驗證目錄加入每個鹽型 CID 的 `<CID>-synonyms.json`、`<CID>-components.json`、`<CID>-parent.json`、`pantothenic acid.json` 及完整證號為檔名的 034273 HTML 和 039645 PDF。以 `uv run --locked python scripts/tw_profile_verify.py .cache/verify` 核對。
+
 ### 固定分母驗收
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第十九版、第二十版。第二步固定第二十版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v20.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第二十版、第二十一版。第二步固定第二十一版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v21.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v20.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v21.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

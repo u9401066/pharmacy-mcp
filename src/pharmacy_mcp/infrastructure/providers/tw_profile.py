@@ -53,6 +53,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214f-formulas",
         "20261214k",
         "20261214g-formulas",
+        "20261214l",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -135,6 +136,13 @@ class TaiwanProfileProvider:
             if s["id"] in {34, 36, 37, 39, 43, 104, 105, 106}:
                 cite(f"TFDA export {s['id']}", s["url"], s["sha256"])
         for p in data["products"]:
+            if discrepancy := p.get("salt_conflict"):
+                cite(
+                    p["permit"] + " · " + discrepancy["section"],
+                    discrepancy["url"],
+                    discrepancy["document_sha256"],
+                )
+                warnings.append(p["permit"] + " 鹽型衝突。" + discrepancy["next_step"])
             if check := p.get("product_check"):
                 for key in ("latest", "indexed"):
                     if key in check:
@@ -179,6 +187,10 @@ class TaiwanProfileProvider:
                 )
             for component in p["components"]:
                 if evidence := component.get("form_evidence"):
+                    if evidence.get("scope") == "salt_identity_only":
+                        warnings.append(
+                            "PubChem 僅確認登記鹽型與組成。不能證明仿單一致，也不能換算等重、推定吸收、療效或可替代性。"
+                        )
                     cite(evidence["title"], evidence["url"], evidence["version"])
                     for key in ("components", "moiety"):
                         if key in evidence:

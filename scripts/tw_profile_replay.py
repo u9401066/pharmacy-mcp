@@ -140,8 +140,25 @@ async def replay():
     )
     checked = book.product_checks.permits if book.product_checks else {}
     additional.extend(
-        (p, "incomplete" if "stop" in entry else "mapped", None, None)
+        (
+            p,
+            "ambiguous"
+            if entry.get("stop") == "salt_conflict"
+            else "incomplete"
+            if "stop" in entry
+            else "mapped",
+            None,
+            None,
+        )
         for p, entry in checked.items()
+    )
+    additional.extend(
+        [
+            ("衛署藥製字第034273號", "incomplete", None, None),
+            ("衛署藥製字第041687號", "incomplete", None, None),
+            ("衛署藥製字第003809號", "incomplete", None, None),
+            ("衛署藥製字第041479號", "ambiguous", None, None),
+        ]
     )
     for permit, expected, other, drug in [*CASES, *additional]:
         if permit == "衛署藥製字第010588號":
@@ -225,7 +242,24 @@ async def replay():
                 )
             ):
                 raise ValueError(f"Missing product check for {permit}")
+        if permit in book.salt_conflicts:
+            discrepancy = book.salt_conflicts[permit]
+            if (
+                product.get("salt_conflict") != discrepancy.model_dump(mode="json")
+                or product.get("formulation_stop") != "salt_conflict"
+                or product["mechanisms"]
+                or product["interaction_queries"]
+                or not any(
+                    s.version == discrepancy.document_sha256 for s in response.sources
+                )
+            ):
+                raise ValueError(f"Missing salt conflict for {permit}")
         summary[permit] = {
+            **(
+                {"salt_conflict": product["salt_conflict"]}
+                if "salt_conflict" in product
+                else {}
+            ),
             **(
                 {"product_check": product["product_check"]} if permit in checked else {}
             ),

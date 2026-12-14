@@ -1,0 +1,143 @@
+{
+  "version": "tw-profile/21",
+  "base_sha256": "600c07ffae67c6d2d4a0a379e06f9efa3d3ad35d582462aca8ede17ba2d8299e",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {
+    "pantothenic acid": {
+      "ingredient": {
+        "names": {
+          "8812300200": "PANTOTHENATE CALCIUM"
+        },
+        "target": null,
+        "action": "泛酸是輔酶 A 的前驅物。輔酶 A 參與乙醯基轉移反應。",
+        "active_entity": "pantothenic acid",
+        "label": "pantothenic acid",
+        "prodrug": null
+      },
+      "source": {
+        "id": "001e0ea1-8bd0-48fc-a97d-726bd777d7df",
+        "title": "Dexpanthenol Injection",
+        "version": "2",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:001e0ea1-8bd0-48fc-a97d-726bd777d7df",
+        "effective_on": "2016-11-09",
+        "section": "Description, Clinical Pharmacology",
+        "sha256": "aa03379fb10e5bb4abdbe3c1f0cfa6eb63a367f09d0af61aa069d5945a4bb66e",
+        "fields_sha256": {
+          "description": "23886f419b6787fd443e0a04c6c453aa1038272a62b6d9f6b89a0f90f51c672b",
+          "clinical_pharmacology": "353d6e23f202b53c519bf9fc9ef317e5f4f153fa6fff7f21b4c674c45f9d16af"
+        },
+        "observed_at": "2026-12-14T04:47:07.345245+00:00",
+        "limitation": "美國 dexpanthenol 注射液標示只支持泛酸的生化角色。泛酸鈣另核對化學身分，未將 dexpanthenol 視為同一原料，不推定途徑、療效或重量換算。",
+        "source_type": "biochemical_role"
+      }
+    }
+  },
+  "additional_names": {},
+  "salt_forms": {
+    "4800002410": {
+      "code": "4800002410",
+      "scope": "salt_identity_only",
+      "id": "9933439",
+      "title": "PubChem · noscapine hydrochloride",
+      "parent": "noscapine",
+      "parent_cid": 275196,
+      "other_cid": 313,
+      "term": "Noscapine HCl",
+      "limitation": "識別登記名稱及 PubChem 所列結構組分。不能推斷產品實際鹽型、解離狀態、含量等價、療效或可替代性。",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/noscapine%20hydrochloride/synonyms/JSON",
+      "observed_at": "2026-12-14T04:47:04.932998+00:00",
+      "version": "sha256:5b9a41eddeadcce7102ed3c9d42840216f0c1f0927cdde04b1263699e3c920bd",
+      "moiety": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/noscapine/cids/JSON",
+        "observed_at": "2026-12-14T04:47:06.142419+00:00",
+        "version": "sha256:b343ff9571105456d1379b645f20c6ef4f124620e59bb76f076e31d2a9bd6432"
+      },
+      "components": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/9933439/cids/JSON?cids_type=component",
+        "observed_at": "2026-12-14T04:47:05.572940+00:00",
+        "version": "sha256:7d3fd74a2604022eb59611ad53fbbd15a1182053af942ffebfc5a23b18292981"
+      }
+    },
+    "4800001020": {
+      "code": "4800001020",
+      "scope": "salt_identity_only",
+      "id": "5483943",
+      "title": "PubChem · dextromethorphan hydrochloride",
+      "parent": "dextromethorphan",
+      "parent_cid": 5360696,
+      "other_cid": 313,
+      "term": "Dextromethorphan HCl",
+      "limitation": "識別登記名稱及 PubChem 所列結構組分。不能推斷產品實際鹽型、解離狀態、含量等價、療效或可替代性。",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/dextromethorphan%20hydrochloride/synonyms/JSON",
+      "observed_at": "2026-12-14T04:47:04.937836+00:00",
+      "version": "sha256:0fa01fd575155198b32943fc3d3de3abb26290c37de0dd05663b44cfc0503975",
+      "moiety": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/dextromethorphan/cids/JSON",
+        "observed_at": "2026-12-14T04:47:06.185532+00:00",
+        "version": "sha256:5d1514700401d6649354ec3242367c243c1aca04dee38d2a8bb6796678a8d879"
+      },
+      "components": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5483943/cids/JSON?cids_type=component",
+        "observed_at": "2026-12-14T04:47:05.607051+00:00",
+        "version": "sha256:00b743792e63ce30619f3584ddd20529efa3e7add19a524f82d19ce7113e2da3"
+      }
+    },
+    "8812300200": {
+      "code": "8812300200",
+      "scope": "salt_identity_only",
+      "id": "443753",
+      "title": "PubChem · calcium pantothenate",
+      "parent": "pantothenic acid",
+      "parent_cid": 6613,
+      "other_cid": 5460341,
+      "term": "Pantothenate calcium",
+      "limitation": "識別登記名稱及 PubChem 所列結構組分。不能推斷產品實際鹽型、解離狀態、含量等價、療效或可替代性。",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/calcium%20pantothenate/synonyms/JSON",
+      "observed_at": "2026-12-14T04:47:04.945626+00:00",
+      "version": "sha256:b291fefd352a368a1fd663311b2e9569219f86fcef9c15177899226d99d32e58",
+      "moiety": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/pantothenic%20acid/cids/JSON",
+        "observed_at": "2026-12-14T04:47:06.160172+00:00",
+        "version": "sha256:a14fe060e4f945acbb442f3ae9e4e6ad0f71adb2af73fd5447d96d0dc41c984d"
+      },
+      "components": {
+        "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/443753/cids/JSON?cids_type=component",
+        "observed_at": "2026-12-14T04:47:05.579011+00:00",
+        "version": "sha256:9828b82045410798fa696e69c4c230cf3f76ebebe752a8b094e257107f2f33ad"
+      }
+    }
+  },
+  "salt_conflicts": {
+    "衛署藥製字第034273號": {
+      "document_sha256": "c8889626288304c19fe64447db0a7a65a012a22d6945e088964022a05e9fddbc",
+      "observed_at": "2026-12-14T02:57:39.531396+00:00",
+      "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第034273號",
+      "section": "1.1",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "rows_sha256": "7a0a8850c1636a51f217dbe549f2b29f4ee1d0b2166119633d9faeeefd6cfd59",
+      "form": "錠劑",
+      "code": "4800001020",
+      "registered": "DEXTROMETHORPHAN HCL",
+      "labeled": "Dextromethorphan Hydrobromide",
+      "review": "unreviewed",
+      "next_step": "核對同一版藥證列與仿單的 dextromethorphan 鹽型，勿互換。另核實 lysozyme 效價。"
+    },
+    "衛署藥製字第039645號": {
+      "document_sha256": "3878d95a7a6be19177a40e5704615583f9be36150d7cd5baf892abe11f9257fa",
+      "observed_at": "2026-12-14T04:48:10.211141+00:00",
+      "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f37f8ee0-0357-4e98-be80-d02925bffe4f?c=2",
+      "section": "PDF p.1 成分",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "rows_sha256": "d8b151ffc89b01009f577fe09aaaca50cdf946828283161d8ce90a1ed671249b",
+      "form": "糖漿劑",
+      "code": "4800001020",
+      "registered": "DEXTROMETHORPHAN HCL",
+      "labeled": "Dextromethorphan Hydrobromide",
+      "review": "unreviewed",
+      "next_step": "核對同一版藥證列與仿單的 dextromethorphan 鹽型，勿互換。另查 chlorpheniramine maleate 每毫升 0.133 mg 與 0.1334 mg 的差異。"
+    }
+  }
+}
