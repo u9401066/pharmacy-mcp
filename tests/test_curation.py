@@ -77,7 +77,7 @@ def test_phase3_before_and_after_are_pinned():
 
 def test_current_binding_rejects_stale_profiles_or_hidden_open_questions():
     report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v76.json")
-    queue, _ = OPS["read"](AUDITS / "ddi-20261214-xanthine-queue.json")
+    queue, _ = OPS["read"](AUDITS / "ddi-20261214-ablation-queue.json")
     bound = OPS["bind_current"](report, queue)
     assert bound["status"] == "bound_unreviewed"
     with pytest.raises(ValueError, match="Profile"):
@@ -552,6 +552,7 @@ def test_release_repack_keeps_member_bytes_and_rejects_corrupt_candidates(
     with zipfile.ZipFile(wheel) as archive:
         assert archive.read("data/file.json") == payload
         assert archive.read("data/file.xz") == b"\x00\xff"
+        assert archive.getinfo("data/file.xz").compress_type == zipfile.ZIP_STORED
         assert archive.read("dist-info/RECORD") == b"example\n"
     old = source.read_bytes()
     monkeypatch.setattr(

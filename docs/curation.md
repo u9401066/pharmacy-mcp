@@ -46,7 +46,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ### 取證與審閱
 
-[14 組研究待辦](architecture/audits/ddi-20261214-xanthine-queue.json)可藉由 ddi_update.py review-queue 重建。若下一批僅新增研究而沒有處理既有缺口，載入與差異稽核均拒絕悄悄移除或重新分類待辦。
+[14 組研究待辦](architecture/audits/ddi-20261214-ablation-queue.json)可藉由 ddi_update.py review-queue 重建。若下一批僅新增研究而沒有處理既有缺口，載入與差異稽核均拒絕悄悄移除或重新分類待辦。
 
 - 來源建檔以原始版本、雜湊、章節、司法管轄區及觀測日期為單位。藥證、成分、原始研究、交互作用終點及產品異動各自有分母。維持來源變更、編碼衝突與缺證三種待辦。
 - 查核交互作用先看 [研究取證流程](architecture/ddi-evidence.md)。資料收錄與查詢輸出分開。研究命中須確認對象、途徑、對照、時間與終點後才可建立關聯。
@@ -58,7 +58,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v76.json .cache/v76-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v75.json --bind-current docs/architecture/audits/ddi-20261214-xanthine-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v76.json .cache/v76-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v75.json --bind-current docs/architecture/audits/ddi-20261214-ablation-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/76`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -1399,6 +1399,8 @@ uv run --locked python scripts/tw_history_inventory.py .cache/tw/r4.db .cache/tw
 
 [第 76 版原件清單](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_profile_mechanisms_20261214as.json)的兩次取件按上一節格式存入 PHARMACY_VERIFY_LABEL_DIR。034818 只用第 0 份 .html，另存 payment.csv。暫存驗收比對兩次第 1.1 節、完整證號、健保檔案指紋、雙語名稱、網址、鹽名與全部給付期間。PDF 比對兩次指紋，頁面為 Agent 轉錄，未獨立覆核。沿用[第 75 版來源](architecture/audits/tw-20261214-selection-v75.json)和本機 r11、健保 r2。
 
+更新[消融研究](architecture/ddi-evidence.md#ablation)後，[完整度報告](architecture/audits/tw-20261214-completeness-r11-v76-ablation.json)只改變清單指紋和綁定。重跑 tw_profile_replay.py，除 ddi_snapshot 外 495 例逐項不變，新輸出 SHA-256 為 `2ded1d330c81acd7c7d9d61f1b1839925667719663822ea5d0d2452128e6b9c8`。
+
 [495 例重播](architecture/audits/tw-profile-cases-r11-v76.json)僅三例增加對照欄位。[固定群組](architecture/audits/tw-profile-gaps-r4-v76.json)仍為 1,229/1,402，85 張缺漏、88 張含混，無新增映射或退步。[完整度](architecture/audits/tw-20261214-completeness-r11-v76.json)仍未達標。
 
 ### 固定分母驗收
@@ -1434,7 +1436,7 @@ cmp .cache/restored-v3-76/tw-profile-gaps-r4-v76.json docs/architecture/audits/t
 
 ### Release compression
 
-Hatch 建置結束後由 `scripts/repack_release.py` 以 Zopfli 0.4.3 產生標準 DEFLATE 及 gzip。只有建置與開發環境需要此依賴。wheel 僅替換當前 CPython ZIP 寫入器的私有 `_compressor`，缺少該介面時沿用原編碼器。已壓縮的 XZ 資料不套用 Zopfli。升級 Python 時要重驗這個介面及套件容量。
+Hatch 建置結束後由 `scripts/repack_release.py` 以 Zopfli 0.4.3 產生標準 DEFLATE 及 gzip。只有建置與開發環境需要此依賴。wheel 僅替換當前 CPython ZIP 寫入器的私有 `_compressor`，缺少該介面時沿用原編碼器。已壓縮的 XZ 直接保存，其他 DEFLATE 成員與原始碼 gzip 分別使用 15、8 次壓縮迭代。升級 Python 時要重驗這個介面及套件容量。
 
 標準函式庫重讀候選檔，比對 wheel 路徑、順序、外部屬性、時間和每一項解壓後的位元組，以及 sdist 的整份 tar。差異或損毀中止建置，保留原件。只在縮小時原子置換。仍執行 staged pre-commit 的 `--release`，維持 500,000 與 1,000,000 bytes 上限。壓縮不改變藥證分母、來源或證據等級。
 
@@ -1460,7 +1462,7 @@ Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB �
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
   docs/architecture/audits/tw-profile-gaps-r4-v76.json \
-  docs/architecture/audits/ddi-20261214-xanthine-queue.json \
+  docs/architecture/audits/ddi-20261214-ablation-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete
 ```

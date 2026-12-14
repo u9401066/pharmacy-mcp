@@ -316,16 +316,25 @@ async def test_follow_up_scope_is_explicit_in_either_direction():
         ).read_text()
     )
     assert sum(d["scope"] == "endpoint" for d in snapshot["open"]) == 8
+    updated = EvidenceBatch.model_validate_json(
+        read_batch("ddi_batches/20261214-z01-ablation.json")
+    )
+    (change,) = updated.decisions
     for item in snapshot["open"]:
         first, second = item["pair"]
+        expected_batch = (
+            batch.batch_id if (first, second) in rechecked else "20261214-revisit"
+        )
+        if tuple(item["pair"]) == change.pair:
+            assert change.follow_up and change.follow_up.scope == item["scope"]
+            item = {**item, **change.follow_up.model_dump()}
+            expected_batch = updated.batch_id
         for left, right in [(first, second), (second, first)]:
             page = lookup(left, partner=right, limit=1)
             assert len(page["open_questions"]) == 1
             question = page["open_questions"][0]
             assert {k: question[k] for k in item} == item
-            assert question["batch"] == (
-                batch.batch_id if (first, second) in rechecked else "20261214-revisit"
-            )
+            assert question["batch"] == expected_batch
             if page["truncated"]:
                 assert lookup(left, partner=right, limit=1, cursor=page["next_cursor"])[
                     "open_questions"
@@ -889,7 +898,7 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
 
     cli = runpy.run_path(str(SCRIPT))
     path = (
-        SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-xanthine-queue.json"
+        SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-ablation-queue.json"
     )
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
@@ -936,3 +945,46 @@ def test_follow_up_refuses_a_one_sided_loss_of_a_stop():
 
     with pytest.raises(ValueError, match="asymmetric"):
         cli["_follow_up_row"](Asymmetric(), item)
+
+
+def test_ablation_bleeding_definitions_and_ufh_assays_stay_separate():
+    cli = runpy.run_path(str(SCRIPT))
+    before = cli["audit"]("20261214-xanthine-trials")
+    after = cli["audit"]("20261214-z01-ablation")
+    saved = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-ablation.json"
+    delta = cli["diff"](before, after)
+    assert json.loads(json.dumps(delta)) == json.loads(saved.read_bytes())
+    assert (before["papers"], after["papers"]) == (106, 109)
+    assert delta["fixed_pairs"] == 117 and delta["added_pairs"] == []
+    assert delta["linked_before"] == delta["linked_after_on_baseline"] == 110
+    assert len(delta["unlinked"]) == 7 and len(delta["open"]) == 14
+    pair = lookup("heparin", partner="apixaban")
+    assert set(pair["research"]) == {"38803134", "29579168", "31104262", "28735423"}
+    assert pair["research"]["29579168"]["checked"] == "fulltext_section"
+    assert lookup("10.1093/eurheartj/ehy176", system="doi")["doi_match"]["pmids"] == [
+        "29579168"
+    ]
+    (claim,) = pair["claims"]
+    assert claim["direction"] == "increased"
+    assert pair["open_questions"][0]["scope"] == "endpoint"
+    studies = {s["pmid"]: s for s in claim["studies"]}
+    trial = studies["29579168"]
+    assert trial["locator"].startswith("Table 3")
+    assert trial["design"] == "randomized_trial" and trial["direction"] == "reported"
+    assert trial["measurements"] == {
+        "apixaban_n": 318,
+        "vka_n": 315,
+        "apixaban_barc_2_5": 20,
+        "vka_barc_2_5": 25,
+        "apixaban_isth_major": 10,
+        "vka_isth_major": 14,
+    }
+    assert studies["31104262"]["measurements"] == {
+        "apixaban_n": 157,
+        "warfarin_n": 102,
+        "apixaban_major_bleeds": 1,
+        "warfarin_major_bleeds": 2,
+    }
+    pd = studies["28735423"]
+    assert pd["relation"] == "different_endpoint" and pd["direction"] == "mixed"
+    assert pd["measurements"] == {"apixaban_n": 17, "rivaroxaban_n": 73}

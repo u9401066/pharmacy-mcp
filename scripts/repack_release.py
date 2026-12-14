@@ -14,7 +14,7 @@ class _Deflate:
     """Encode one member written in a single call, without zlib framing."""
 
     def compress(self, data: bytes) -> bytes:
-        return zopfli.zlib.compress(data, numiterations=5)[2:-4]
+        return zopfli.zlib.compress(data, numiterations=15)[2:-4]
 
     def flush(self) -> bytes:
         return b""
@@ -28,7 +28,10 @@ def _wheel(source: Path, target: Path) -> None:
             dst.comment = src.comment
             for entry in src.infolist():
                 body = src.read(entry)
-                with dst.open(copy(entry), "w") as member:
+                info = copy(entry)
+                if entry.filename.endswith(".xz"):
+                    info.compress_type = zipfile.ZIP_STORED
+                with dst.open(info, "w") as member:
                     # CPython has no public custom encoder API. Change just this
                     # member, never global zipfile state. Other implementations
                     # keep their own compressor. XZ is already compressed.
@@ -55,7 +58,7 @@ def repack(path: Path) -> None:
         output = Path(temp) / path.name
         if path.name.endswith(".tar.gz"):
             tar = gzip.decompress(path.read_bytes())
-            output.write_bytes(zopfli.gzip.compress(tar, numiterations=3))
+            output.write_bytes(zopfli.gzip.compress(tar, numiterations=8))
             if gzip.decompress(output.read_bytes()) != tar:
                 raise ValueError("Source payload changed")
         elif path.suffix == ".whl":

@@ -12,6 +12,8 @@ Pharmacy helps agents trace a Taiwan product to its ingredients, investigate
 interaction mechanisms and check what the underlying studies actually measured.
 The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
+[Trace a Taiwan permit to an ablation trial](docs/architecture/ddi-evidence.md#ablation). The graph now links 109 papers. Agents can distinguish bleeding definitions and denominators and see why the UFH overlap question remains open.
+
 Both distributions use the [same version 4 archive](docs/curation.md#固定分母驗收) for evidence batches. Use the batch reader to recover the original bytes. The same archive now includes the baseline profiles, vial data, antibiotic names and ATC references. The source distribution also retains a lossless history of gaps and formula reviews.
 
 **When to use it.** A general pharmacology explanation can stand on its own.

@@ -1,0 +1,129 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261214-z01-ablation",
+  "observed": "2026-12-14",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "ablation": {
+      "query": "(29021846[pmid] OR 28846806[pmid] OR 31104262[pmid] OR 28735423[pmid] OR \"Apixaban in patients at risk of stroke undergoing atrial fibrillation ablation\"[Title])",
+      "observed": "2026-12-14",
+      "limit": 8,
+      "pmids": [
+        "31104262",
+        "28846806",
+        "28735423",
+        "29021846"
+      ],
+      "total": 4,
+      "warnings": [
+        "PubMed did not find quoted phrase \"Apixaban in patients at risk of stroke undergoing atrial fibrillation ablation\"[Title]; that clause matched nothing."
+      ]
+    },
+    "axafa": {
+      "query": "(29579168[pmid] OR 10.1093/eurheartj/ehy176[doi] OR (Kirchhof P[author] AND apixaban[ti] AND ablation[ti]))",
+      "observed": "2026-12-14",
+      "limit": 10,
+      "pmids": [
+        "29579168",
+        "28130378"
+      ],
+      "total": 2,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "29579168": {
+      "pmid": "29579168",
+      "title": "Apixaban in patients at risk of stroke undergoing atrial fibrillation ablation.",
+      "year": "2018",
+      "doi": "10.1093/eurheartj/ehy176",
+      "abstract_sha256": "34b421a55dccee7b38bf3b23bfd79572f629e6f1987c56fd5999800bec21d9e1",
+      "pmcid": "PMC6110196",
+      "xml_sha256": "16c541e44fc3a610b1e8e9f26cd0acb0cd634ad3b51308926ebed30b31e74da3"
+    },
+    "31104262": {
+      "pmid": "31104262",
+      "title": "Feasibility and safety of uninterrupted apixaban in patients undergoing radiofrequency ablation for atrial fibrillation.",
+      "year": "2020",
+      "doi": "10.1007/s10840-019-00563-6",
+      "abstract_sha256": "9cca77e8cc6efb837c866c22d90d79d3c5543b5d8fa47f0ddd817d1e7f1bcc20"
+    },
+    "28735423": {
+      "pmid": "28735423",
+      "title": "The anticoagulant effect of heparin during radiofrequency ablation (RFA) in patients taking apixaban or rivaroxaban.",
+      "year": "2017",
+      "doi": "10.1007/s10840-017-0274-2",
+      "abstract_sha256": "100165e00d8464611e8cd53208967e53f311d49323fc5dc2849f6a0fe891b97f"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "兩項消融出血比較未明示肝素類型，皆無未加肝素對照。明示 UFH 的檢驗研究不能補足出血分母。",
+        "next_step": "逐組核實 UFH、兩藥實際重疊時段及期內出血人數與分母。排除序貫、低分子量肝素及檢驗干擾。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "apixaban",
+        "heparin"
+      ],
+      "searches": [
+        "ablation",
+        "axafa"
+      ],
+      "findings": [
+        {
+          "pmid": "29579168",
+          "design": "randomized_trial",
+          "relation": "supporting_endpoint",
+          "endpoint": "AF ablation, BARC 2–5 and ISTH major bleeding",
+          "direction": "reported",
+          "observation": "AXAFA 隨機比較持續 apixaban（含當晨）與 VKA，兩組方案均要求房間隔穿刺前或緊接其後給肝素。消融集自隨機起算，非限重疊期間。兩種定義勿相加，複合終點各 22、23 人不能當出血數。",
+          "pathways": [],
+          "measurements": {
+            "apixaban_n": 318.0,
+            "vka_n": 315.0,
+            "apixaban_barc_2_5": 20.0,
+            "vka_barc_2_5": 25.0,
+            "apixaban_isth_major": 10.0,
+            "vka_isth_major": 14.0
+          },
+          "locator": "Table 3 and Methods"
+        },
+        {
+          "pmid": "31104262",
+          "design": "observational",
+          "relation": "supporting_endpoint",
+          "endpoint": "AF ablation, major bleeding",
+          "direction": "no_significant_change",
+          "observation": "前瞻非隨機，口服抗凝含當晨未停，術中靜脈肝素，術末 protamine 逆轉。未顯著不代表等效，MRI 子群非出血分母。",
+          "pathways": [],
+          "measurements": {
+            "apixaban_n": 157.0,
+            "warfarin_n": 102.0,
+            "apixaban_major_bleeds": 1.0,
+            "warfarin_major_bleeds": 2.0
+          }
+        },
+        {
+          "pmid": "28735423",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "AF ablation, anti-Xa vs D-dimer and F1+2",
+          "direction": "mixed",
+          "observation": "靜脈 UFH 前及後 10、60、360 分鐘採血。相較 rivaroxaban 組，apixaban 組抗 Xa 活性較高，D-dimer 與 F1+2 卻顯示凝血活化較高。摘要無分組出血數。",
+          "pathways": [],
+          "measurements": {
+            "apixaban_n": 17.0,
+            "rivaroxaban_n": 73.0
+          }
+        }
+      ],
+      "lead_pmids": [
+        "29021846",
+        "28846806",
+        "28130378"
+      ]
+    }
+  ]
+}

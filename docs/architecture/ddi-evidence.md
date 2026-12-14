@@ -1,5 +1,33 @@
 # 交互作用機制圖譜與文獻回查
 
+## Ablation
+
+用 `{"query":"衛部藥輸字第026124號","sources":["tw-profile"],"context":{"interactor":"heparin"}}` 查 r11。沒有台灣索引時，用 `{"query":"apixaban","sources":["ddi-evidence"],"context":{"partner":"heparin"}}`。兩路都會找到四篇文獻並保留 `partial`。DOI 指向單篇論文，配對仍會帶回其他研究，請依 PMID 讀取對應的 `studies`。
+
+| 原始研究 | 可引用的結果 | 停止條件 |
+|---|---|---|
+| [AXAFA-AFNET 5，表 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC6110196/#ehy176-T3) | 持續使用 apixaban 與維生素 K 拮抗劑的消融組分別為 318、315 人。BARC 2–5 出血各 20、25 人，ISTH 重大出血各 10、14 人。 | 分派的是口服抗凝策略，兩組方案均要求房間隔穿刺前或緊接其後給肝素。自隨機分派起算，勿將死亡、中風或出血的複合終點各 22、23 人當成出血人數，勿合計兩套定義。 |
+| [31104262，摘要](https://pubmed.ncbi.nlm.nih.gov/31104262/) | 非隨機、持續口服抗凝、術中靜脈肝素、術末逆轉。重大出血在 apixaban 組 1/157，warfarin 組 2/102。 | 無顯著差異不證明等效。61 人是影像子群。兩篇出血研究核對範圍內都未明示肝素類型。 |
+| [28735423，摘要](https://pubmed.ncbi.nlm.nih.gov/28735423/) | 明示未分段肝素（UFH）。apixaban 17 人對 rivaroxaban 73 人，抗 Xa 與凝血活化指標方向不同。 | 無分組出血計數。不可移用另兩篇事件數，也不可推定零事件。 |
+
+PubMed Search MCP 0.12.0 於 2026-12-14 執行 `unified_search`，來源 pubmed，各限 12 筆。第一式 20 筆取 12，第二式精確命中 3 筆，排除另 9 筆擴大結果。
+
+```text
+(apixaban[tiab] AND (heparin[tiab] OR UFH[tiab]) AND ablation[tiab] AND (bleeding[tiab] OR hemorrhage[tiab]))
+(AXAFA-AFNET[tiab] AND apixaban[tiab] AND ablation[tiab])
+```
+
+[收錄批次](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/ddi_batches/20261214-z01-ablation.json)保留後續檢索、題名未命中警告、摘要與全文指紋。改以 PMID、DOI 及作者查得結果論文，經 Europe PMC XML 核對 Methods 和 Table 3。28130378 僅為設計，29021846 研究停晨劑後殘餘濃度，28846806 術日中斷，均不併入持續治療組。後兩篇未取得可複核的 XML。
+
+[固定分母差異](audits/ddi-20261214-ablation.json)為 106 → 109 篇，110/117 組有連結，七組仍缺。另有八個終點及六組差異，清單有重疊。下一步查明實際 UFH 重疊時段、期內出血人數及同時暴露分母。估算肝素增加的風險還需要適當對照。
+
+```sh
+uv run --locked python scripts/ddi_update.py audit .cache/prior.json --through 20261214-xanthine-trials
+uv run --locked python scripts/ddi_update.py audit .cache/next.json --through 20261214-z01-ablation
+uv run --locked python scripts/ddi_update.py diff .cache/prior.json .cache/next.json .cache/ablation.json
+cmp .cache/ablation.json docs/architecture/audits/ddi-20261214-ablation.json
+```
+
 ## Current follow-up
 
 [研究編號追查](audits/ddi-20261214-study-ids.json)記錄 2026-12-14 兩次 PubMed 查詢。P08124 和 E3810-A001-102 的原檢索各回傳零筆。自動擴大後改以 OR 連接詞項，分別回傳 11 筆及 10 筆，只要命中單一藥名也可能入列。這批結果無法確認研究身分，亦無法排除研究存在。
@@ -9,7 +37,7 @@
 - P08124 須找到 simvastatin 或其酸型實測組，其他 statin 的暴露量不能移用。
 - E3810-A001-102 須核對申辦者原報告與標示沿革。維持量相差十倍，採樣點仍不明，保留差異並停止劑量推論。
 
-[本次追查清單](audits/ddi-20261214-actions-v68.json)以[原始搜尋待辦](audits/ddi-20261214-xanthine-queue.json)為基線，逐一重播 14 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，五組沿用原先的追查方向。這次整理沒有新增原始研究，8 項終點與 6 項差異仍未解。
+[本次追查清單](audits/ddi-20261214-actions-ablation.json)以[原始搜尋待辦](audits/ddi-20261214-ablation-queue.json)為基線，逐一重播 14 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，五組沿用原先的追查方向。消融研究已計入搜尋紀錄，8 項終點與 6 項差異仍未解。
 
 | 後續證據 | 組數 | 判讀例 |
 |---|---:|---|
@@ -20,8 +48,8 @@
 | 原始查證紀錄 | 5 | apixaban 與 heparin 仍須確認實際同時暴露與出血事件分母 |
 
 ```sh
-uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-xanthine-queue.json .cache/actions.json
-cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-v68.json
+uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-ablation-queue.json .cache/actions.json
+cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-ablation.json
 ```
 
 輸出使用新檔名。來源清單和本機圖譜不一致、結果截斷、雙向資料不同或衝突消失時停止。新搜尋批次需另行建立 review-queue 並比較差異，保留歷史清單。藥審、表格、病例及範圍資料各自固定來源指紋。這份衍生清單保留在 Git，可由原始碼發行包重建。
@@ -37,18 +65,18 @@ cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-v68.json
 
 [登錄查核](audits/ddi-20261214-registry.json)保存七條完整查詢、指紋與命中組別。NCT07838987、NCT06899061 的 rabeprazole 與 digoxin 分屬不同組，NCT02297126 評估基因檢測方案。三筆均無登錄結果。另查 P08124 零筆。PubMed Search MCP 對 PMID 12901036 回報完成，但正文僅為公開 API 存取提示，未採用。零命中不能否定試驗存在。原待辦保留，優先讀取 `open_questions[].scope_update` 的後續行動。
 
-[11 次重播](audits/ddi-20261214-scope-v76.json)涵蓋五組雙向與台灣藥證。範圍資料從 0 增至 5 組，原圖譜仍有 110/117 組連到 PMID，八項終點與六組差異未解。歷史批次不套用此層。
+[11 次重播](audits/ddi-20261214-scope-v76-ablation.json)涵蓋五組雙向與台灣藥證。範圍資料從 0 增至 5 組，原圖譜仍有 110/117 組連到 PMID，八項終點與六組差異未解。歷史批次不套用此層。
 
 ```bash
 uv run --locked python scripts/ddi_scope_replay.py .cache/tw/r11.db .cache/scope.json
-cmp .cache/scope.json docs/architecture/audits/ddi-20261214-scope-v76.json
+cmp .cache/scope.json docs/architecture/audits/ddi-20261214-scope-v76-ablation.json
 ```
 
 加上 `--captures DIR` 時依 `ddi_scope.json` 的 sources.file 存放四份 PDF 與一份 HTML。用 pdftotext 及原表核對，原件變更須重新審閱。
 
 ## Caffeine
 
-以 `{"query":"衛署藥輸字第025057號","sources":["tw-profile"],"context":{"interactor":"ciprofloxacin"}}` 重播[熱龍案例](audits/ddi-20261214-caffeine-v76.json)。原先只找到 FDA 的 CYP1A2 抑制劑與受質角色，現在可追溯咖啡因人體研究。既有路徑保留，無法僅由路徑認定個人因果。其餘四項化學成分結果皆為 unknown，七項藥材及浸膏未評估。改用衛署藥輸字第025415號風龍時整證停止。
+以 `{"query":"衛署藥輸字第025057號","sources":["tw-profile"],"context":{"interactor":"ciprofloxacin"}}` 重播[熱龍案例](audits/ddi-20261214-caffeine-v76-ablation.json)。原先只找到 FDA 的 CYP1A2 抑制劑與受質角色，現在可追溯咖啡因人體研究。既有路徑保留，無法僅由路徑認定個人因果。其餘四項化學成分結果皆為 unknown，七項藥材及浸膏未評估。改用衛署藥輸字第025415號風龍時整證停止。
 
 | 研究 | 觀察 | 解讀限制 |
 |---|---|---|
@@ -61,11 +89,11 @@ cmp .cache/scope.json docs/architecture/audits/ddi-20261214-scope-v76.json
 
 `{"query":"ciprofloxacin","sources":["ddi-evidence"],"context":{"system":"compare","partner":"ofloxacin","axis":"study"}}` 僅列同研究、同探針、同終點、同對照且雙向指定的組別。換成 ofloxacin 對 temafloxacin 無共同試驗可比。先看 `kinetic_arm.observation`，no_apparent_change 表示摘要未見明顯變化，reported 只表示有研究。不得外推全類藥物、判斷安全或推薦替換。
 
-[差異](audits/ddi-20261214-xanthine.json)維持 106/113，新增四組後 110/117，研究 102 → 106 篇。[14 個待辦](audits/ddi-20261214-xanthine-queue.json)逐項未變，七組未連結見差異檔。[完整度](audits/tw-20261214-completeness-r11-v76.json)仍未通過。批次按完整檔名字典序套用。pack 拒絕排入已發布批次之前的檔名及缺少對應組別的比較。
+[差異](audits/ddi-20261214-xanthine.json)維持 106/113，新增四組後 110/117，研究 102 → 106 篇。[14 個待辦](audits/ddi-20261214-xanthine-queue.json)逐項未變，七組未連結見差異檔。[完整度](audits/tw-20261214-completeness-r11-v76-ablation.json)仍未通過。批次按完整檔名字典序套用。pack 拒絕排入已發布批次之前的檔名及缺少對應組別的比較。
 
 ```bash
 uv run --locked python scripts/ddi_caffeine_replay.py .cache/tw/r11.db .cache/caffeine.json
-cmp .cache/caffeine.json docs/architecture/audits/ddi-20261214-caffeine-v76.json
+cmp .cache/caffeine.json docs/architecture/audits/ddi-20261214-caffeine-v76-ablation.json
 uv run --locked python scripts/ddi_update.py audit .cache/caf-old.json --through 20261214-warfarin-trials
 uv run --locked python scripts/ddi_update.py audit .cache/caf-new.json --through 20261214-xanthine-trials
 uv run --locked python scripts/ddi_update.py diff .cache/caf-old.json .cache/caf-new.json .cache/caf-diff.json
@@ -102,7 +130,7 @@ ddi_batch_names 按檔名字典序回傳含 ddi_batches/ 的相對路徑，沿�
 
 ```bash
 uv run --locked python scripts/ddi_case_replay.py .cache/tw/r11.db .cache/case-replay.json
-cmp .cache/case-replay.json docs/architecture/audits/ddi-20261214-case-replay-v76.json
+cmp .cache/case-replay.json docs/architecture/audits/ddi-20261214-case-replay-v76-ablation.json
 ```
 
 若有同一版原件，可在第一行末加 `--captures 目錄`。從 ddi_case_reports.json 的 html、pdf、metadata 取得原件，依序命名 aust.html、aust.pdf、crossref.json。使用 pdftotext 核對頁面。檔案指紋變更時停止並重新核實，勿覆寫舊收據。
@@ -127,7 +155,7 @@ cmp .cache/case-replay.json docs/architecture/audits/ddi-20261214-case-replay-v7
 
 ```bash
 uv run --locked python scripts/ddi_inr_replay.py .cache/tw/r11.db .cache/inr-product.json
-cmp .cache/inr-product.json docs/architecture/audits/ddi-20261214-inr-product-v76.json
+cmp .cache/inr-product.json docs/architecture/audits/ddi-20261214-inr-product-v76-ablation.json
 uv run --locked python scripts/ddi_update.py audit .cache/inr-before.json --through 20261214-revisit
 uv run --locked python scripts/ddi_update.py audit .cache/inr-after.json --through 20261214-warfarin-trials
 uv run --locked python scripts/ddi_update.py diff .cache/inr-before.json .cache/inr-after.json .cache/inr-diff.json

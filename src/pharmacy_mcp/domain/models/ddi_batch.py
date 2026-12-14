@@ -78,6 +78,7 @@ class Finding(StrictRecord):
         "human_pk_pd",
         "human_pd",
         "observational",
+        "randomized_trial",
         "subgroup",
         "in_vitro",
         "in_vitro_model",

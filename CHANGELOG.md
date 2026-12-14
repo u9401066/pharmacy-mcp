@@ -8,6 +8,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Three ablation studies](docs/architecture/ddi-evidence.md#ablation) with separate clinical definitions and coagulation measurements. The apixaban and heparin question stays open.
+
 - [Same amount, different salts](docs/curation.md#panel-comparisons). For 034818, the TFDA registry and insert report dextromethorphan hydrobromide. All five NHI periods list the hydrochloride. Both say 10 mg. Keep the discrepancy open.
 - Store the original UTF-8 batches directly in the [version 4 evidence archive](docs/curation.md#profile-archive). Preserve each digest and reject mixed versions.
 - [Trace study ID searches](docs/architecture/audits/ddi-20261214-study-ids.json) for P08124 and E3810-A001-102. Separate broadened results from direct matches and preserve both open questions.
