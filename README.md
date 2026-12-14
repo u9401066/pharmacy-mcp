@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Profile v24](docs/curation.md) links the embedded image on permit 032026 to six ingredients per capsule. Coverage reaches 1,114/1,402 (79.46%), leaving 288 unresolved.
+
 [Profile v23](docs/curation.md) checks 41 HTML labels and adds eight verified formulations, reaching 1,113/1,402 (79.39%). Permits 047807 and 055055 return separate day and night columns and stop combined inference.
 
 [Profile v22](docs/curation.md) verifies 5 of 12 combinations, reaching 1,105/1,402 (78.82%). Permit 011850 has five ingredients per mL. Permit 039645 still stops on a salt discrepancy.

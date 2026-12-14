@@ -8,6 +8,7 @@ from pathlib import Path
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.tw_formulation import (
+    EmbeddedFormula,
     HtmlBatch,
     HtmlFormula,
     HtmlVariants,
@@ -115,6 +116,7 @@ async def replay():
         for b in book.combinations
         if isinstance(b, (PageBatch, HtmlBatch))
         for p, v in b.stops.items()
+        if not isinstance(formulas.get(p), EmbeddedFormula)
     }
     additional.extend((p, "ambiguous", None, None) for p in stops)
     additional.extend(
@@ -209,6 +211,11 @@ async def replay():
                 )
             ):
                 raise ValueError(f"Missing formulation evidence for {permit}")
+        if isinstance(formulas.get(permit), EmbeddedFormula) and not any(
+            s.uri == doc.attachment_url and s.version == doc.attachment_sha256
+            for s in response.sources
+        ):
+            raise ValueError("Missing attachment citation")
         if isinstance(formulas.get(permit), VariantFormula):
             groups = product["variant_rows"]
             if (
@@ -220,7 +227,8 @@ async def replay():
                 raise ValueError(f"Missing variant rows for {permit}")
         if (
             isinstance(
-                formulas.get(permit), (PageFormula, ReconciledFormula, SaltFormula)
+                formulas.get(permit),
+                (PageFormula, ReconciledFormula, SaltFormula, EmbeddedFormula),
             )
             and doc.method == "agent_page_transcription"
             and not any("逐欄轉錄" in w for w in response.warnings)
@@ -293,6 +301,7 @@ async def replay():
                     formulas.get(permit),
                     (
                         PageFormula,
+                        EmbeddedFormula,
                         ReconciledFormula,
                         SaltFormula,
                         HtmlFormula,
@@ -312,6 +321,11 @@ async def replay():
             **(
                 {"variant_rows": product["variant_rows"]}
                 if "variant_rows" in product
+                else {}
+            ),
+            **(
+                {"attachment_sha256": doc.attachment_sha256}
+                if isinstance(formulas.get(permit), EmbeddedFormula)
                 else {}
             ),
             **(

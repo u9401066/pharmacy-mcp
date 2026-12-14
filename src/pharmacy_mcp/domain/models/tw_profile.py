@@ -10,6 +10,7 @@ from typing import Annotated, Any, Literal
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from pharmacy_mcp.domain.models.tw_formulation import (
+    EmbeddedFormula,
     FormulaSource,
     FormulationBatch,
     HtmlBatch,
@@ -391,6 +392,7 @@ class Profiles(Strict):
         "tw-profile/21",
         "tw-profile/22",
         "tw-profile/23",
+        "tw-profile/24",
     ]
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
@@ -620,6 +622,7 @@ class Profiles(Strict):
                 ("tw-profile/19", "tw-profile/20"),
                 ("tw-profile/21", "tw-profile/22"),
                 ("tw-profile/22", "tw-profile/23"),
+                ("tw-profile/23", "tw-profile/24"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
             or bool(self.variants)
@@ -632,6 +635,7 @@ class Profiles(Strict):
                     "tw-profile/20",
                     "tw-profile/22",
                     "tw-profile/23",
+                    "tw-profile/24",
                 }
             )
             or len(self.combinations)
@@ -641,6 +645,7 @@ class Profiles(Strict):
                 "tw-profile/20": 3,
                 "tw-profile/22": 4,
                 "tw-profile/23": 5,
+                "tw-profile/24": 6,
             }.get(batch.version, 0)
             or (
                 self.product_checks is not None
@@ -652,6 +657,20 @@ class Profiles(Strict):
             or batch.base_sha256 != base_sha256
         ):
             raise ValueError("Mismatched formulation baseline")
+        image_source = None
+        if batch.version == "tw-profile/24":
+            prior_batch = self.combinations[-1]
+            if (
+                not isinstance(prior_batch, HtmlBatch)
+                or not batch.permits
+                or any(
+                    not isinstance(item, EmbeddedFormula)
+                    or not item.resolves_image(p, prior_batch.stops.get(p))
+                    for p, item in batch.permits.items()
+                )
+            ):
+                raise ValueError("Unverified image resolution")
+            image_source = prior_batch
         if isinstance(batch, HtmlBatch) and (
             self.salt_conflicts.keys() & batch.stops.keys()
             or (
@@ -677,6 +696,7 @@ class Profiles(Strict):
                 or prior.permits.keys() & batch.permits.keys()
                 or (
                     isinstance(prior, (PageBatch, HtmlBatch))
+                    and prior is not image_source
                     and prior.stops.keys() & batch.permits.keys()
                 )
                 or (
@@ -692,6 +712,7 @@ class Profiles(Strict):
                 )
             if batch.version in {
                 "tw-profile/23",
+                "tw-profile/24",
                 "tw-profile/16",
                 "tw-profile/17",
                 "tw-profile/18",

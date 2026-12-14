@@ -691,3 +691,65 @@ def test_html_columns_require_units_and_intact_order(monkeypatch):
     formula = batch.permits["衛署藥製字第038478號"]
     assert len(formula.marks) == 6
     assert formula.check_rows([{"處方標示": formula.marks[0]}]) == "variant_set"
+
+
+def test_embedded_image_supersedes_only_its_own_matching_stop(monkeypatch):
+    import runpy
+    from pathlib import Path
+
+    from pharmacy_mcp.domain.models.tw_formulation import EmbeddedFormula
+
+    scripts = Path(__file__).resolve().parents[1] / "scripts"
+    monkeypatch.syspath_prepend(str(scripts))
+    locate = runpy.run_path(str(scripts / "tw_formulation_embedded.py"))[
+        "attachment_url"
+    ]
+    old, digest = load_profiles("20261214i-formulas")
+    book, _ = load_profiles("20261214j-formulas")
+    batch = book.combinations[-1]
+    p = "衛署藥製字第032026號"
+    doc = batch.permits[p]
+    assert isinstance(doc, EmbeddedFormula)
+    assert old.with_formulas(batch, digest) == book
+    assert old.combinations[-1].stops[p].reason == "image"
+    assert doc.mg_by_code["2808600900"] == "83.33"
+    assert doc.attachment_sha256 != doc.document_sha256
+    tag = (
+        '<img src="'
+        + doc.attachment_url.removeprefix("https://mcp.fda.gov.tw")
+        + '" />'
+    )
+
+    def html(body):
+        return (
+            ">有效成分及含量</td><tr><td>"
+            + body
+            + "</td></tr><td>其他成分(賦形劑)</td>"
+        )
+
+    assert locate(html(tag)) == doc.attachment_url
+    for body in (
+        tag + tag,
+        tag + "more",
+        tag.replace("/insert", "https://example.org/insert"),
+        "",
+    ):
+        with pytest.raises(ValueError):
+            locate(html(body))
+    for update in (
+        {"review": "approved"},
+        {"basis": "tablet"},
+        {"attachment_url": doc.url},
+        {"last_seen": doc.observed_at},
+    ):
+        with pytest.raises(ValueError):
+            EmbeddedFormula.model_validate({**doc.model_dump(), **update})
+    for key in ("document_sha256", "prior_stop_sha256", "rows_sha256"):
+        changed = batch.model_copy(deep=True)
+        setattr(changed.permits[p], key, "0" * 64)
+        with pytest.raises(ValueError, match="image"):
+            old.with_formulas(changed, digest)
+    changed = old.model_copy(deep=True)
+    changed.combinations[-1].stops[p].reason = "missing_unit"
+    with pytest.raises(ValueError, match="image"):
+        changed.with_formulas(batch, digest)

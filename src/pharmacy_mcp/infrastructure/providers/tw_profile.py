@@ -60,6 +60,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214l",
         "20261214h-formulas",
         "20261214i-formulas",
+        "20261214j-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -175,6 +176,15 @@ class TaiwanProfileProvider:
                 )
                 warnings.append(p["permit"] + " 暫停映射。" + stop["next_step"])
             if formula := p.get("formulation"):
+                if "attachment_url" in formula:
+                    cite(
+                        p["permit"] + " · 有效成分圖",
+                        formula["attachment_url"],
+                        formula["attachment_sha256"],
+                    )
+                    warnings.append(
+                        "內嵌圖與仿單分別保存觀測指紋，離線查詢不確認線上圖片是否已更新。"
+                    )
                 if (
                     formula.get("method") in ("html_active_section", "html_table")
                     and formula.get("review") == "unreviewed"

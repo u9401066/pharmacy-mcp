@@ -184,13 +184,19 @@ def main():
 
         from pharmacy_mcp.domain.models.tw_formulation import PageBatch
 
-        for suffix in ("", "b", "c", "d", "e", "f", "g", "h", "i"):
+        for suffix in ("", "b", "c", "d", "e", "f", "g", "h", "i", "j"):
             raw = (
                 files("pharmacy_mcp")
                 .joinpath(f"data/tw_profile_formulations_20261214{suffix}.json")
                 .read_bytes()
             )
-            if suffix == "i":
+            if suffix == "j":
+                from tw_formulation_embedded import rebuild
+
+                if rebuild(args.folder) != FormulationBatch.model_validate_json(raw):
+                    raise ValueError("Changed embedded image evidence")
+                print("1 embedded TFDA formula")
+            elif suffix == "i":
                 from tw_formulation_html import verify_html
 
                 from pharmacy_mcp.domain.models.tw_formulation import HtmlBatch

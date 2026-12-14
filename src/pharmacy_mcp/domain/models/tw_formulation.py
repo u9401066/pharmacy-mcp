@@ -532,6 +532,41 @@ class HtmlStop(FormulaSource):
         return None
 
 
+class EmbeddedFormula(Formula):
+    """A separately observed attachment resolving an earlier image-only stop."""
+
+    section: Literal["有效成分及含量"]
+    method: Literal["agent_page_transcription"]
+    review: Literal["unreviewed"]
+    attachment_url: str = Field(
+        pattern=r"^https://mcp\.fda\.gov\.tw/insert/imagedata/[a-f0-9-]{36}\?c=3p$"
+    )
+    attachment_sha256: Digest
+    first_seen: AwareDatetime
+    last_seen: AwareDatetime
+    prior_stop_sha256: Digest
+    transcription_sha256: Digest
+
+    def compatible_form(self) -> bool:
+        return (
+            self.form == "膠囊劑"
+            and self.basis == "capsule"
+            and len(self.mg_by_code) == 6
+            and self.observed_at <= self.first_seen <= self.last_seen
+        )
+
+    def resolves_image(self, permit: str, stop: HtmlStop | None) -> bool:
+        return bool(
+            stop
+            and stop.reason == "image"
+            and self.valid_link(permit)
+            and self.prior_stop_sha256 == rows_digest([stop.model_dump(mode="json")])
+            and all(
+                getattr(self, k) == getattr(stop, k) for k in FormulaSource.model_fields
+            )
+        )
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[
@@ -544,12 +579,14 @@ class FormulationBatch(BaseModel):
         "tw-profile/20",
         "tw-profile/22",
         "tw-profile/23",
+        "tw-profile/24",
     ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
     permits: dict[
         str,
-        HtmlFormula
+        EmbeddedFormula
+        | HtmlFormula
         | HtmlVariants
         | SaltFormula
         | ReconciledFormula
@@ -576,6 +613,7 @@ class FormulationBatch(BaseModel):
             "tw-profile/20": (ReconciledFormula,),
             "tw-profile/22": (SaltFormula,),
             "tw-profile/23": (HtmlFormula, HtmlVariants),
+            "tw-profile/24": (EmbeddedFormula,),
         }
         if any(type(f) not in allowed[self.version] for f in self.permits.values()):
             raise ValueError("Unexpected formulation evidence type")
