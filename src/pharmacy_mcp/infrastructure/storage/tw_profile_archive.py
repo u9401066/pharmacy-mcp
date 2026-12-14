@@ -32,7 +32,7 @@ def pack(root: Path) -> bytes:
     raw = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode()
     if len(raw) > MAX_BYTES or not rows or not all(NAME.fullmatch(r[0]) for r in rows):
         raise ValueError("Check profile archive inputs")
-    return lzma.compress(raw, preset=4)
+    return lzma.compress(raw, preset=6 | lzma.PRESET_EXTREME)
 
 
 def unpack(payload: bytes) -> dict[str, bytes]:

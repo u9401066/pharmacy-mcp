@@ -232,9 +232,11 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     path = tmp_path / history.HISTORY
     path.write_bytes(history.history_bytes(AUDITS))
     latest = history.REPORTS[-1]
-    assert latest == "tw-profile-gaps-r4-v47.json"
+    assert latest == "tw-profile-gaps-r4-v49.json"
     restored, _ = OPS["read"](tmp_path / latest)
     by_permit = {row["permit"]: row for row in restored["gaps"]}
+    assert "衛署藥輸字第024428號" not in by_permit
+    assert "equivalent_mass" in by_permit["衛署藥製字第050050號"]["stop_reasons"]
     assert "shell_conflict" in by_permit["衛署藥製字第047884號"]["stop_reasons"]
     assert by_permit["衛署藥輸字第024045號"]["missing_codes"] == ["4800003310"]
     assert "衛署藥製字第049630號" not in by_permit

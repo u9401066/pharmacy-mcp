@@ -902,19 +902,19 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/case
 
 sdist 只將歷史索引以 XZ 無損壓縮。讀取時限制解壓大小，核對原始 JSON 的 SHA-256，拒收截斷、附加內容與雙份索引。Git 的凍結報告及原索引均維持原樣。
 
-原始碼發行包將第 3 版擴充群組與第 4 至 47 版的 14,591 個缺口列位置指向 2,427 筆不同內容。完整報告與[共用列及版本索引](architecture/audits/tw-gap-history-r4-v3-47.json)均保留在 Git。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 45 份，按原始順序、SHA-256 與暫存原件逐一核對。建檔與驗收均重算 44 組相鄰版本的固定分母差異，若來源、前一版指紋、已解或退步名單不符則停止。舊版 v17–31、v17–35、v3–38、v3–41、v3–43、v3–45 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
+原始碼發行包將第 3 版擴充群組與第 4 至 49 版的 14,992 個缺口列位置指向 2,428 筆不同內容。完整報告與[共用列及版本索引](architecture/audits/tw-gap-history-r4-v3-49.json)均保留在 Git。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 47 份，按原始順序、SHA-256 與暫存原件逐一核對。建檔與驗收均重算 46 組相鄰版本的固定分母差異，若來源、前一版指紋、已解或退步名單不符則停止。舊版 v17–31、v17–35、v3–38、v3–41、v3–43、v3–45、v3–47 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
 
 ```bash
 # Git 與 sdist 都可還原
-uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v3-47
+uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v3-49
 # 由 Git 原件重建索引
-uv run --locked python scripts/tw_gap_history.py pack .cache/history-v3-47.json
-cmp .cache/history-v3-47.json docs/architecture/audits/tw-gap-history-r4-v3-47.json
+uv run --locked python scripts/tw_gap_history.py pack .cache/history-v3-49.json
+cmp .cache/history-v3-49.json docs/architecture/audits/tw-gap-history-r4-v3-49.json
 ```
 
 ### Profile archive
 
-Git 保存獨立 JSON。Hatchling 建置 sdist 和 wheel 時，將 tw_profile_ 開頭的機制、配方與重複列批次封裝為一個 tw_profile_batches.json.xz。載入器以 Python 標準函式庫 lzma 在記憶體還原，沿用原始位元組計算各版本指紋。若壓縮資料截斷、重複、超出還原上限或少了所需版本，停止讀取。安裝 wheel 的 Python 須具備 lzma 模組。
+Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB 解碼記憶體與 8 MiB 還原上限。Hatchling 建置 sdist 和 wheel 時，將 tw_profile_ 開頭的機制、配方與重複列批次封裝為一個 tw_profile_batches.json.xz。載入器以 Python 標準函式庫 lzma 在記憶體還原，沿用原始位元組計算各版本指紋。若壓縮資料截斷、重複、超出還原上限或少了所需版本，停止讀取。安裝 wheel 的 Python 須具備 lzma 模組。
 
 從 sdist 建立 wheel 時，先解碼檢查完整性，再沿用同一個壓縮檔。同時存在獨立批次和封裝檔時停止。兩種發布包皆以 read_batch 讀取各批。本機暫存發布檢查分別還原兩包內的各批位元組與 Git 原件比對，並還原 sdist 的缺口歷史報告。歷史報告與執行時資料分開，台灣資料庫仍須另建。
 

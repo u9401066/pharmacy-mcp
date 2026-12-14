@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[歷史重建](../docs/curation.md#固定分母驗收)涵蓋第 3 至 49 版，可逐份還原原始缺口報告。
+
 [製劑重量與成分量](../docs/curation.md#prepared-materials)讓 Agent 分辨衛克感每顆 209.91 mg 原料中的 200 mg 乙醯胺酚。固定群組 1,202/1,402，衛格熱飲的包衣組成仍待核對。
 
 [甘草酸機制與每包成分](../docs/curation.md#experimental-binding)新增一張固定群組映射，達 1,201/1,402。保留兩篇實驗研究的適用條件，另對仿單多列咖啡因的藥證停查。
