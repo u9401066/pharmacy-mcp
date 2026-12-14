@@ -1278,6 +1278,12 @@ uv run python scripts/tw_history_inventory.py .cache/tw/r4.db .cache/tw/r11.db .
 
 ### Reporting signals
 
+#### Historical case series
+
+[1953 年 Sedormid 紫斑症研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC2029000/)先前僅列書目。PubMed Search MCP 的全文回傳為 partial，另核對同一篇的[四頁公開掃描與彙總紀錄](architecture/audits/tw-20261214-sedormid-r12-v89.json)。第 128 頁明列 Sedormid 的成分為 allylisopropylacetylurea，第 129 頁列出兩年內六例疑似轉介，作者認為其中兩例有明確體外檢驗結果。第 130 至 131 頁討論診斷的不確定性及檢驗時點。兩例是作者的判讀，不能估計檢驗敏感度或用藥者發生率。保留為獨立歷史線索，不與 JADER 皮膚通報合併。未保存個案明細，未計入藥理研究或交互作用圖譜。
+
+#### JADER
+
 第 89 版以 [PubMed 28966270](https://pubmed.ncbi.nlm.nih.gov/28966270/) 核對 [日本藥學會原文](https://www.jstage.jst.go.jp/article/yakushi/137/10/137_17-00120/_pdf)。[上次檢索](architecture/audits/tw-20261214-animal-followup-r12-v88.json)只掌握摘要。這次補入表 4 左半部 AIAU 的十組器官系統分類及表 2 的皮膚事件背景資料。TFDA 43 成分碼 2824800300 明列 APRONALIDE 與 ALLYLISOPROPYLACETYLUREA 的對應。
 
 ```json
@@ -1831,6 +1837,16 @@ cmp .cache/azole-replay.json src/pharmacy_mcp/data/tw_azole_history_20261214.jso
 以 warfarin 為查詢對象，八個成分中只有 acetaminophen 命中這版的交互作用圖譜，連至 [15752384](https://pubmed.ncbi.nlm.nih.gov/15752384/)、[17145598](https://pubmed.ncbi.nlm.nih.gov/17145598/)、[17461702](https://pubmed.ncbi.nlm.nih.gov/17461702/)、[21191575](https://pubmed.ncbi.nlm.nih.gov/21191575/)。049170 的 300 mg 是每粒含量。保留研究各組的每日用量，產品的 `label_daily_mg`、`same_daily_amount` 均為 null，`product_effect` 為 `not_established`。其餘七項沒有命中，無法據此排除交互作用。
 
 ### Unchanged exports
+
+2026-12-14 22:16–22:17 UTC [第 89 版重新取件](architecture/audits/tw-20261214-selection-v89.json)。以第 86 版核實的原件為對照，逐項檢查收到的檔案及解壓後的候選指紋。十份 TFDA 匯出和健保 CSV 均相同，沿用 TFDA r12、健保 r2。仿單連結清單相同不能保證每個網址的內容沒有改版。另保留固定群組 171 張未解，不以重取次數計為補齊。將本次原件與 retrieval.json、nhi-retrieval.json 放在 .cache/p89/raw，使用新輸出路徑。
+
+```bash
+uv run --locked python scripts/tw_refresh.py select .cache/tw/r12.db .cache/p86/verified .cache/p89/raw .cache/v89-selected
+uv run --locked python scripts/tw_refresh.py unchanged .cache/tw/r12.db .cache/p89/raw .cache/v89-selected .cache/nhi/r2.db .cache/v89-receipt.json
+cmp .cache/v89-receipt.json docs/architecture/audits/tw-20261214-selection-v89.json
+```
+
+#### Earlier receipt
 
 2026-12-14 21:34–21:35 UTC 重取十份 TFDA 及健保 CSV，與[上次](architecture/audits/tw-20261214-selection-tablets.json)相比只有觀測時間變動。健保原件 96,615,781 位元組，r2 共 225,124 列。以新取 TFDA 43 和健保 CSV 重跑[完整度](#worklist-replay)，報告和本機工作清單均與第 86 版使用前次原件的結果相同，嚴格模式仍以 2 結束。
 

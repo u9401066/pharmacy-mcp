@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 長期目標
 
+[第 89 版後續核實](docs/curation.md#historical-case-series)已取得 PMID 13059410 公開原頁。追查其餘只有索引的文獻時，逐項區分轉介病例、體外終點與直接藥理比較。下次取件以 v89 原件及本機庫核對。
+
 [第 89 版](docs/curation.md#reporting-signals)已核實 JADER 表 4 的 AIAU 十列。後續查獨立的用藥人數、共同成分與時間資料。以比較對象、事件與病例分母驗收，避免把通報比例推論為發生率。另追查人體藥理資料及 171 張停止藥證。
 
 [第 88 版後續取證](docs/architecture/audits/tw-20261214-animal-followup-r12-v88.json)兩項德文書目改按卷頁追查。apronalide 34 筆已查書目，26 筆缺摘要。先查 PMID 28966270 的通報分層原表。另取有公開原文的病例，區分不良反應、單方暴露和其他共同介入。

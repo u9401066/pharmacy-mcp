@@ -22,7 +22,7 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 [Does lower active metabolite exposure mean less pain relief?](docs/architecture/ddi-evidence.md#tramadol) Follow permit 056706 through two human crossover trials. The parent drug and metabolite can move in opposite directions, and pain responses depend on the test.
 
-[Do 7.58 and 1.9 describe the same signal?](docs/curation.md#reporting-signals) Query Taiwan permit 016432. Version 89 separates class reporting odds from ten apronalide strata in a Japanese reporting study. Patient incidence remains unknown.
+[Do 7.58 and 1.9 describe the same signal?](docs/curation.md#reporting-signals) Query Taiwan permit 016432. Version 89 separates class reporting odds from ten apronalide strata in a Japanese reporting study. Patient incidence remains unknown. Read the [historical case series](docs/curation.md#historical-case-series) separately.
 
 [Metabolic probes](docs/architecture/ddi-evidence.md#noscapine) distinguish measured ratios from warfarin predictions. [Taiwan v88](docs/curation.md#scanned-endpoints) links all 2,472 fixed permit–ingredient pairs to original research. The last 67 links come from one rat experiment. Human efficacy remains unknown.
 
@@ -99,7 +99,7 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Historical ingredient names](docs/curation.md#material-names) can help resolve spelling discrepancies. Cancelled permits provide historical names only. A shared code cannot establish a current supplier or an equivalent dose.
 
-[December 14 export check](docs/curation.md#unchanged-exports) matched all ten TFDA files to r12 and the 225,124-row NHI index to r2. Evidence package 2026.12.14.89 adds research independently of those snapshots.
+[December 14 export check at 22:16–22:17 UTC](docs/curation.md#unchanged-exports) matched all ten TFDA files to r12 and the 225,124-row NHI index to r2. Evidence package 2026.12.14.89 adds research independently of those snapshots.
 
 [Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v89.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
 

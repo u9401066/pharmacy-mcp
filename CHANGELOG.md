@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- [Source follow-up](docs/curation.md#historical-case-series) records aggregate findings from a 1953 paper separately from JADER. The [latest export receipt](docs/curation.md#unchanged-exports) preserves unchanged TFDA and NHI snapshots.
+
 - [Evidence 2026.12.14.89](docs/curation.md#reporting-signals) links ten Taiwan permits to the Japanese JADER study and checks ten AIAU strata against Table 4. Class reporting odds and patient incidence remain separate.
 
 - [Follow-up search records](docs/architecture/audits/tw-20261214-animal-followup-r12-v88.json) distinguish two unlocated historical citations, broadened searches and laboratory standards from new human evidence.

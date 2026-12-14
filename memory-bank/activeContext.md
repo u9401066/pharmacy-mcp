@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+最新[取件紀錄](../docs/architecture/audits/tw-20261214-selection-v89.json)於 22:16–22:17 UTC 確認十份 TFDA 及健保檔未異動。PMID 13059410 已回查掃描，34 筆中僅有書目的由 26 降至 25，禁止把歷史轉介數當成一般用藥人數。
+
 [第 89 版](../docs/curation.md#reporting-signals)證據包 2026.12.14.89。十張 apronalide 藥證新增 reporting_evidence，保留第 88 版原藥理計數。沿用 r12、健保 r2 與 formulation 待辦。下一步查獨立資料及共同成分，勿推算台灣產品發生率。
 
 [動物證據後續](../docs/architecture/audits/tw-20261214-animal-followup-r12-v88.json)第 223 頁兩筆參考文獻原式零命中。apronalide 已核對 34/34 筆詳細紀錄，8 筆有摘要，6 筆擴大結果另計，未將檢驗內標或索引標題算成人體研究。

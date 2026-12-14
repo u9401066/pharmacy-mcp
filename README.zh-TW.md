@@ -20,7 +20,7 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [活性代謝物變少，止痛作用一定減弱嗎？](docs/architecture/ddi-evidence.md#tramadol) 從藥證 056706 查兩篇 tramadol 併用研究。分開查看原藥、代謝物、冷壓痛與壓痛耐受閾值。
 
-[7.58 和 1.9 都在講 apronalide 嗎？](docs/curation.md#reporting-signals) 查衛署藥製字第016432號。第 89 版將日本 JADER 研究的整類藥品通報勝算比與成分分層比較分開。無法據此估計台灣服藥者的發生率。
+[7.58 和 1.9 都在講 apronalide 嗎？](docs/curation.md#reporting-signals) 查衛署藥製字第016432號。第 89 版將日本 JADER 研究的整類藥品通報勝算比與成分分層比較分開。無法據此估計台灣服藥者的發生率。另見[歷史紫斑症研究](docs/curation.md#historical-case-series)的判讀限制。
 
 [代謝探針](docs/architecture/ddi-evidence.md#noscapine)把實測比值與 warfarin 模型預測分開。[第 88 版](docs/curation.md#scanned-endpoints)固定 2,472 組成分與藥證配對均有原始研究連結。新增的 67 組來自同一篇大鼠實驗，人體排痰效果仍未知。
 
@@ -91,7 +91,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [原料藥名稱對照](docs/curation.md#material-names)可追查拼法差異。已註銷藥證只供核對歷史名稱，同碼不能證明供應商或劑量當量。
 
-[12 月 14 日原件核對](docs/curation.md#unchanged-exports)確認十份 TFDA 與 r12 一致，健保檔與 225,124 列的 r2 一致。研究資料隨證據包 2026.12.14.89 更新。
+[12 月 14 日 22:16–22:17 UTC 原件核對](docs/curation.md#unchanged-exports)確認十份 TFDA 與 r12 一致，健保檔與 225,124 列的 r2 一致。研究資料隨證據包 2026.12.14.89 更新。
 
 [版本紀錄](docs/evidence-history.md) · [固定群組未解清單](docs/architecture/audits/tw-profile-gaps-r4-v89.json) · [重建與來源核對](docs/curation.md#固定分母驗收) · [組織異動](docs/organization-history.md) · [公開線索](docs/source-discovery.md)
 
