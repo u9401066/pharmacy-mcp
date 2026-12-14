@@ -65,7 +65,9 @@ CASES = [
     ("衛署藥製字第002573號", "mapped", None, None),
     ("衛署藥製字第017877號", "mapped", None, None),
     ("衛署藥製字第032986號", "mapped", None, None),
-    ("衛署藥製字第011929號", "ambiguous", None, None),
+    ("衛署藥製字第033257號", "ambiguous", None, None),
+    ("衛署藥製字第015287號", "ambiguous", None, None),
+    ("衛署藥製字第048683號", "ambiguous", None, None),
     ("衛署藥製字第013666號", "ambiguous", None, None),
     ("衛部藥製字第062376號", "mapped", None, "rifampin"),
     ("衛署藥輸字第025041號", "mapped", None, None),
@@ -88,7 +90,8 @@ CASES = [
 async def replay():
     harness = PharmacyHarness()
     summary = {}
-    formulas = load_profiles()[0].formulas.permits
+    book, _ = load_profiles()
+    formulas = book.formulas.permits | book.variants.permits
     additional = [(p, "mapped", None, None) for p in formulas]
     additional.extend(
         (p, "ambiguous", None, None)
@@ -128,7 +131,21 @@ async def replay():
                 )
             ):
                 raise ValueError(f"Missing formulation evidence for {permit}")
+        if permit in book.variants.permits:
+            groups = product["variant_rows"]
+            if (
+                list(groups) != doc.marks
+                or any(len(rows) != len(doc.mg_by_code) for rows in groups.values())
+                or sorted(n for rows in groups.values() for n in rows)
+                != sorted(c["row"] for c in product["components"])
+            ):
+                raise ValueError(f"Missing variant rows for {permit}")
         summary[permit] = {
+            **(
+                {"variant_rows": product["variant_rows"]}
+                if "variant_rows" in product
+                else {}
+            ),
             **(
                 {"formula_sha256": formulas[permit].document_sha256}
                 if permit in formulas

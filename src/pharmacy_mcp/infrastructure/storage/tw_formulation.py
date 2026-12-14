@@ -10,6 +10,9 @@ from pharmacy_mcp.infrastructure.storage.tw_label_html import _Anchors
 
 # Exact spellings for this batch, preserving stereochemistry, salt and hydration.
 NAMES = {
+    "chlorzoxazone": "1220000600",
+    "bromvalerylurea": "2824000300",
+    "thiaminedisulfide": "8810100800",
     "noscapine": "4800002400",
     "potassiumguaiacolsulfonate": "4800002800",
     "carbinoxaminemaleate": "0400000610",
@@ -39,6 +42,9 @@ NAMES = {
 }
 HEADERS: dict[Basis, tuple[str, ...]] = {
     "capsule": (
+        "每膠囊中含有:",
+        "每一膠囊含有:",
+        "每粒膠囊中含(eachcapsulecontains):",
         "每粒中含有:",
         "有效成分及含量(eachcapsulecontains):",
         "每一粒膠囊含",
@@ -58,6 +64,12 @@ HEADERS: dict[Basis, tuple[str, ...]] = {
         "(每粒中含有)",
     ),
     "tablet": (
+        "有效成分及含量:每錠含:",
+        "有效成分及含量:每錠含有:",
+        "每錠中含有:有效成分及含量:",
+        "每錠含:有效成分及含量:",
+        "eachtabletcontains:有效成分及含量",
+        "eachtabletcontains:有效成分及含量有效成分含量",
         "每錠中含有:",
         "(每錠)",
         "每錠中含:有效成分及含量:",
@@ -65,6 +77,10 @@ HEADERS: dict[Basis, tuple[str, ...]] = {
         "每錠中含有:【有效成分及含量】",
     ),
     "mL": (
+        "每毫升(ml)含有",
+        "每毫升(ml)含有含量:",
+        "有效成分及含量:每ml含有:",
+        "每ml含有:有效成分及含量:",
         "每ml中含有:",
         "每ml含有:",
         "每毫升(ml)中含有有效成分及含量:",
@@ -84,7 +100,12 @@ HEADERS: dict[Basis, tuple[str, ...]] = {
         "每ml中含有下列成分:",
         "有效成分及含量:(每ml中含有)",
     ),
-    "g": ("每g含:", "有效成分及含量:eachgramcontains:"),
+    "g": (
+        "每公克(包)含:",
+        "eachgmcontains:有效成分及含量:有效成分及含量:",
+        "每g含:",
+        "有效成分及含量:eachgramcontains:",
+    ),
 }
 ITEM = re.compile(
     r"("
@@ -94,7 +115,9 @@ ITEM = re.compile(
 PUNCT = str.maketrans("︰：（），", "::(),")
 
 
-def extract_formula(permit: str, payload: bytes) -> tuple[Basis, dict[str, str]]:
+def extract_formula(
+    permit: str, payload: bytes, *, variant: bool = False
+) -> tuple[Basis, dict[str, str]]:
     text = payload.decode("utf-8-sig")
     anchors = _Anchors()
     anchors.feed(text)
@@ -129,10 +152,12 @@ def extract_formula(permit: str, payload: bytes) -> tuple[Basis, dict[str, str]]
         raise ValueError("no_explicit_basis")
     header, basis = max(headers, key=lambda x: len(x[0]))
     body = body[len(header) :].removesuffix("。")
-    return basis, parse_amounts(body)
+    return basis, parse_amounts(
+        body.removesuffix(".") if variant else body, variant=variant
+    )
 
 
-def parse_amounts(body: str) -> dict[str, str]:
+def parse_amounts(body: str, *, variant: bool = False) -> dict[str, str]:
     amounts = {}
     while body:
         item = ITEM.match(body)
@@ -145,7 +170,7 @@ def parse_amounts(body: str) -> dict[str, str]:
         body = body[item.end() :]
         if len(body) > 1 and body[0] in "、,":
             body = body[1:]
-    if len(amounts) not in (5, 6):
+    if not (1 if variant else 5) <= len(amounts) <= 6:
         raise ValueError("component_count")
     return amounts
 

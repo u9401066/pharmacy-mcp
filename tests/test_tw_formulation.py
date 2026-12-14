@@ -145,7 +145,7 @@ def test_extension_keeps_prior_formulas_and_rejects_reuse():
     from pharmacy_mcp.domain.models.tw_formulation import FormulationBatch
 
     book, digest = load_profiles("20261214i")
-    current, _ = load_profiles()
+    current, _ = load_profiles("20261214b-formulas")
     raw = Path(
         "src/pharmacy_mcp/data/tw_profile_formulations_20261214b.json"
     ).read_bytes()
@@ -179,3 +179,91 @@ def test_new_formula_requires_exact_names_units_and_single_heading():
     ]:
         with pytest.raises(ValueError):
             pdf_formula(PERMIT, changed)
+
+
+def test_variants_need_identical_whole_groups_and_indexed_version():
+    from pharmacy_mcp.domain.models.tw_formulation import VariantFormula
+
+    prior, digest = load_profiles("20261214b-formulas")
+    book, _ = load_profiles()
+    assert len(book.variants.permits) == 14 and book.variants.base_sha256 == digest
+    permit = "衛署藥製字第011929號"
+    item = book.variants.permits[permit]
+    names = {c: n for i in book.ingredients.values() for c, n in i.names.items()}
+    rows = [
+        {
+            "成分代碼": code,
+            "成分名稱": names[code],
+            "含量": mg,
+            "含量單位": "MG",
+            "含量描述": "",
+            "處方標示": mark,
+        }
+        for mark in item.marks
+        for code, mg in item.mg_by_code.items()
+    ]
+    record = {
+        "permit": permit,
+        "formula_exports": book.variants.exports[0],
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "facts": [],
+        "edges": [
+            {"source": 39, "attributes": {"insert_urls": [item.url]}},
+            {"source": 37, "attributes": {"劑型": item.form}},
+        ]
+        + [{"source": 43, "row": i, "attributes": r} for i, r in enumerate(rows, 1)],
+    }
+    assert prior.resolve(record)["mapping"] == "ambiguous"
+    assert not book.resolve(record)["mechanisms"]
+    synthetic = book.model_copy(deep=True)
+    synthetic.variants.permits[permit] = item.model_copy(
+        update={"rows_sha256": rows_digest(rows)}
+    )
+    product = synthetic.resolve(record)
+    assert product["mapping"] == "mapped"
+    assert product["variant_rows"] == dict(
+        zip(item.marks, [[1, 2], [3, 4]], strict=True)
+    )
+    assert len(product["components"]) == 4 and len(product["mechanisms"]) == 2
+    assert product["formulation"]["mg_by_code"] == {
+        "1220000600": "150",
+        "2808000100": "150",
+    }
+    assert not product["us_references"]
+    assert item.check_rows(rows[:2]) == "variant_set"
+    assert item.check_rows(rows + [rows[0]]) == "component_set"
+    assert (
+        item.check_rows(rows[:-1] + [{**rows[-1], "含量描述": "150.0001"}]) == "amount"
+    )
+    for mark in [
+        item.marks[0].lower(),
+        "EACH CAPSULE CONTAINS:(夜用)",
+        "EACH TABLET CONTAINS:",
+    ]:
+        with pytest.raises(ValueError):
+            VariantFormula.model_validate(
+                {**item.model_dump(), "marks": [item.marks[0], mark]}
+            )
+    for patch in [
+        {"formula_exports": {}},
+        {"edges": record["edges"][:4]},
+        {
+            "facts": [
+                {"origin": "label", "kind": "indication", "document_sha256": "0" * 64}
+            ]
+        },
+    ]:
+        stopped = synthetic.resolve({**record, **patch})
+        assert stopped["mapping"] != "mapped" and not stopped["mechanisms"]
+        assert "variant_rows" not in stopped
+
+
+def test_variant_section_is_still_consumed_in_full():
+    text = "每膠囊中含有：Chlorzoxazone 150mg、Acetaminophen 150mg"
+    assert len(extract_formula(PERMIT, page(text), variant=True)[1]) == 2
+    with pytest.raises(ValueError):
+        extract_formula(PERMIT, page(text))
+    for extra in ["、Other 1mg", "、Acetaminophen 1mg", "<img>", " 夜錠"]:
+        with pytest.raises(ValueError):
+            extract_formula(PERMIT, page(text + extra), variant=True)

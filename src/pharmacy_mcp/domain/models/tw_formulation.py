@@ -95,11 +95,13 @@ class Formula(BaseModel):
         ):
             return "source_or_form"
         rows = [e["attributes"] for e in edges if e["source"] == 43]
-        if (
-            len(rows) != len(self.mg_by_code)
-            or {r["成分代碼"] for r in rows} != self.mg_by_code.keys()
-        ):
-            return "component_set"
+        if reason := self.check_rows(rows):
+            return reason
+        if self.rows_sha256 != rows_digest(rows):
+            return "changed_row"
+        return None
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
         bases = {r["處方標示"] for r in rows}
         if (
             len(bases) != 1
@@ -107,6 +109,14 @@ class Formula(BaseModel):
             not in MARKS[self.basis]
         ):
             return "basis"
+        return self.check_amounts(rows)
+
+    def check_amounts(self, rows: list[dict[str, str]]) -> str | None:
+        if (
+            len(rows) != len(self.mg_by_code)
+            or {r["成分代碼"] for r in rows} != self.mg_by_code.keys()
+        ):
+            return "component_set"
         for r in rows:
             if r["含量單位"] != "MG":
                 return "unit"
@@ -115,20 +125,61 @@ class Formula(BaseModel):
                     value
                 ) != Decimal(self.mg_by_code[r["成分代碼"]]):
                     return "amount"
-        if self.rows_sha256 != rows_digest(rows):
-            return "changed_row"
+        return None
+
+
+# Only separately identified colors, flavors and shell sources. Every group
+# needs a unit basis and the entire same composition. No strengths are summed.
+VARIANT_MARKS: dict[Basis, str] = {
+    "tablet": r"eachtabletcontains:{1,2}(?:\((?:白色錠?|黃色錠?|粉紅色|(?:人參|甜橙|草莓|葡萄|鳳梨|香檳)口味)\)|甜橙口味)?",
+    "capsule": r"eachcapsulecontains:?(?:\((?:定源膠囊殼|薄荷味|膠囊殼來源衛(?:署藥製字第026824|部藥製第059412)號)\))?",
+    "g": r"(?:eachg\(powder\)contains:\((?:白色|黃色|橘色)\)|eachgmcontains:\((?:人參|甜橙|草莓|葡萄|鳳梨|香檳)口味\))",
+    "mL": r"(?:eachmlcontains:?\((?:(?:人蔘|杏仁|香檳|香蕉|葡萄|草莓|柑橘|當歸|高麗參|清涼薄荷|水蜜桃|梅子)口味|梅子|水蜜桃|香蕉)\):?|(?:柑橘|水蜜桃)口味eachmlcontains:|處方[一二三四]:\((?:薑|桂皮|人蔘|草莓)口味\)eachmlcontains:)",
+}
+
+
+class VariantFormula(Formula):
+    section: Literal["1.1"]
+    mg_by_code: dict[Code, Amount] = Field(min_length=1, max_length=6)
+    marks: list[str] = Field(min_length=2, max_length=6)
+    scope: Literal["shared_active_composition"]
+
+    @model_validator(mode="after")
+    def distinct_marks(self) -> VariantFormula:
+        seen = set()
+        for mark in self.marks:
+            text = "".join(mark.casefold().split()).replace("：", ":")
+            if not re.fullmatch(VARIANT_MARKS[self.basis], text):
+                raise ValueError("Unverified variant basis")
+            identity = text.replace(":", "")
+            if identity in seen:
+                raise ValueError("Duplicate variant mark")
+            seen.add(identity)
+        return self
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if {r["處方標示"] for r in rows} != set(self.marks):
+            return "variant_set"
+        for mark in self.marks:
+            if reason := self.check_amounts([r for r in rows if r["處方標示"] == mark]):
+                return reason
         return None
 
 
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    version: Literal["tw-profile/11", "tw-profile/13"]
+    version: Literal["tw-profile/11", "tw-profile/13", "tw-profile/14"]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
-    permits: dict[str, Formula] = Field(min_length=1)
+    permits: dict[str, VariantFormula | Formula] = Field(min_length=1)
 
     @model_validator(mode="after")
     def check_sources(self) -> FormulationBatch:
+        if any(
+            isinstance(f, VariantFormula) != (self.version == "tw-profile/14")
+            for f in self.permits.values()
+        ):
+            raise ValueError("Unexpected formulation evidence type")
         if any(set(s) != {"37", "39", "43"} for s in self.exports) or any(
             not re.fullmatch(r"(?:衛[部署]|內衛)藥[製輸]字第[0-9]{6}號", p)
             or not f.valid_link(p)

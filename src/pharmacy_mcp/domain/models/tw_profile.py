@@ -250,10 +250,12 @@ class Profiles(Strict):
         "tw-profile/9",
         "tw-profile/10",
         "tw-profile/11",
-        "tw-profile/13",
         "tw-profile/12",
+        "tw-profile/13",
+        "tw-profile/14",
     ]
     formulas: FormulationBatch | None = None
+    variants: FormulationBatch | None = None
     observed: str
     mapping_source: Record
     ingredients: dict[str, Ingredient]
@@ -371,8 +373,10 @@ class Profiles(Strict):
             not in {
                 ("tw-profile/10", "tw-profile/11"),
                 ("tw-profile/12", "tw-profile/13"),
+                ("tw-profile/13", "tw-profile/14"),
             }
-            or bool(self.formulas) != (batch.version == "tw-profile/13")
+            or bool(self.formulas) != (batch.version != "tw-profile/11")
+            or self.variants is not None
             or batch.base_sha256 != base_sha256
         ):
             raise ValueError("Mismatched formulation baseline")
@@ -389,6 +393,10 @@ class Profiles(Strict):
                 or self.formulas.permits.keys() & batch.permits.keys()
             ):
                 raise ValueError("Conflicting formulation extension")
+            if batch.version == "tw-profile/14":
+                return self.model_copy(
+                    update={"variants": batch, "version": batch.version}, deep=True
+                )
             batch = batch.model_copy(
                 update={"permits": {**self.formulas.permits, **batch.permits}}
             )
@@ -453,12 +461,14 @@ class Profiles(Strict):
                 }
             )
         known = sorted({x["ingredient"] for x in components if x["ingredient"]})
-        formula = self.formulas.permits.get(record["permit"]) if self.formulas else None
+        variant = self.variants.permits.get(record["permit"]) if self.variants else None
+        batch = self.variants if variant else self.formulas
+        formula = batch.permits.get(record["permit"]) if batch else None
         conflict = None
-        if self.formulas and formula:
+        if batch and formula:
             conflict = (
                 formula.conflict(record)
-                if record.get("formula_exports") in self.formulas.exports
+                if record.get("formula_exports") in batch.exports
                 else "source_version"
             )
         if record["edges_truncated"]:
@@ -469,7 +479,8 @@ class Profiles(Strict):
             reason = "incomplete"
         elif (
             conflict
-            or len(components) != len(known)
+            or (len(components) != len(known) and not variant)
+            or (formula and len(known) != len(formula.mg_by_code))
             or (len(known) > 4 and not formula)
         ):
             reason = "ambiguous"
@@ -513,6 +524,13 @@ class Profiles(Strict):
         if formula:
             if reason == "mapped":
                 result["formulation"] = formula.model_dump(mode="json")
+                if variant:
+                    result["variant_rows"] = {
+                        mark: [
+                            x["row"] for x in components if x["raw"]["處方標示"] == mark
+                        ]
+                        for mark in result["formulation"]["marks"]
+                    }
             else:
                 result["formulation_stop"] = conflict or reason
         for component in components:
@@ -541,7 +559,7 @@ class Profiles(Strict):
             result["interaction_queries"].append(
                 {"query": name, "sources": ["ddi-evidence"]}
             )
-            if source:
+            if source or variant:
                 continue
             ref = self.references[item.label]
             if (

@@ -104,6 +104,8 @@ exclude = [
     "/dist",
     "/daily_update.py",
     "/daily_update.zip",
+    # Generated harness reports remain in Git and on the docs site.
+    "/docs/architecture/audits/tw-profile-cases-r*-v??.json",
     "/docs/superpowers",
     "/htmlcov",
     "/scripts/hooks",

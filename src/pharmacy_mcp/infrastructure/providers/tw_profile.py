@@ -50,7 +50,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         if through == date:
             break
     else:
-        if through not in (None, "20261214-formulas", "20261214i"):
+        if through not in (
+            None,
+            "20261214-formulas",
+            "20261214i",
+            "20261214b-formulas",
+        ):
             raise ValueError("Unknown profile batch")
         raw = data.joinpath("tw_profile_formulations_20261214.json").read_bytes()
         book = book.with_formulas(
@@ -63,7 +68,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 MechanismBatch.model_validate_json(raw), digest.hexdigest()
             )
             digest.update(raw)
-            if through is None:
+            if through != "20261214i":
                 raw = data.joinpath(
                     "tw_profile_formulations_20261214b.json"
                 ).read_bytes()
@@ -71,6 +76,14 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                     FormulationBatch.model_validate_json(raw), digest.hexdigest()
                 )
                 digest.update(raw)
+                if through is None:
+                    raw = data.joinpath(
+                        "tw_profile_formulations_20261214c.json"
+                    ).read_bytes()
+                    book = book.with_formulas(
+                        FormulationBatch.model_validate_json(raw), digest.hexdigest()
+                    )
+                    digest.update(raw)
     book.check_sources(load_graph().reports["labels"])
     return book, digest.hexdigest()
 
@@ -135,6 +148,10 @@ class TaiwanProfileProvider:
                 cite(f"TFDA export {s['id']}", s["url"], s["sha256"])
         for p in data["products"]:
             if formula := p.get("formulation"):
+                if "variant_rows" in p:
+                    warnings.append(
+                        "各處方標示分組核對後只列共通有效成分。禁止將不同組別的含量相加，不推論賦形劑、供應或可替代性。"
+                    )
                 cite(
                     p["permit"] + " · " + formula["section"],
                     formula["url"],

@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Grouped formulations](docs/curation.md) preserve all four rows for permit 011929 and return two shared ingredients without adding strengths. Mapping rose from 1,019 to 1,033 of 1,402 permits. 369 remain unresolved.
 - [Antibiotic lookup](docs/antibiotic-handoff.md) supports 37 exact names. Among 82 active entries, 44 yield candidates using catalog ATCs and 52 with independent screening. Clinical suitability is unassessed.
 - [Local r11](docs/curation.md) adds four whole-field antibiotic indications with their restrictions. Permit mappings increase by 248 and label candidates cover eight additional permits.
 - [Complete formulas v13](docs/curation.md) add 22 individually verified Taiwan compositions. Profiles cover 1,019 of 1,402 permits with 383 unresolved. The 60 five- or six-ingredient exceptions are permit-specific.

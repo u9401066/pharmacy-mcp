@@ -13,6 +13,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     FORMS,
     Formula,
     FormulationBatch,
+    VariantFormula,
     rows_digest,
 )
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
@@ -32,9 +33,17 @@ def verify(folder, batch):
     for permit, item in batch.permits.items():
         pdf = item.section != "1.1"
         payload = (folder / (permit + (".pdf" if pdf else ".html"))).read_bytes()
-        if sha256(payload).hexdigest() != item.document_sha256 or (
-            extract_pdf if pdf else extract_formula
-        )(permit, payload) != (item.basis, item.mg_by_code):
+        found = (
+            extract_pdf(permit, payload)
+            if pdf
+            else extract_formula(
+                permit, payload, variant=isinstance(item, VariantFormula)
+            )
+        )
+        if sha256(payload).hexdigest() != item.document_sha256 or found != (
+            item.basis,
+            item.mg_by_code,
+        ):
             raise ValueError(f"Recheck formula for {permit}")
     print(len(batch.permits), "complete TFDA formulas")
 
@@ -161,7 +170,7 @@ def main():
             json.dumps(stops, ensure_ascii=False, indent=2) + "\n"
         )
     else:
-        for suffix in ("", "b"):
+        for suffix in ("", "b", "c"):
             raw = (
                 files("pharmacy_mcp")
                 .joinpath(f"data/tw_profile_formulations_20261214{suffix}.json")
