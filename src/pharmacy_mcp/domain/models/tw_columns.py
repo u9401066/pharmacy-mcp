@@ -542,13 +542,38 @@ class GramPanel(Imprint):
         )
 
 
-class PaymentSalt(Strict):
+class PaymentFile(Strict):
     url: str
     document_sha256: Digest
     observed_at: AwareDatetime
     code: str
     link_id: str
     periods: list[tuple[int, str, str]]
+
+
+class PaymentPanel(PaymentFile):
+    title: str
+    english: str
+    components: list[str]
+
+
+class PaymentComparison(BoundPanel):
+    """Document-specific observations without merging editions or payment periods."""
+
+    jurisdiction: Literal["TW"]
+    effective_on: None
+    review: Literal["unreviewed"]
+    scope: Literal["source_only"]
+    stop: Literal["strength_conflict", "payment_omission", "name_conflict"]
+    payment: PaymentPanel
+    tfda_code: Code | None
+    printed_name: str
+    basis: Literal["per_ml", "per_gram", "per_capsule"]
+    printed_mg_by_document: list[str | None]
+    role_by_document: list[Literal["active", "excipient", "unknown"]]
+
+
+class PaymentSalt(PaymentFile):
     tfda_code: Code
     tfda_name: str
     section_sha256: Digest

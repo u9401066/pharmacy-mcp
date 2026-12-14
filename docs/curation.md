@@ -42,7 +42,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第七十六版](architecture/audits/tw-profile-gaps-r4-v76.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第七十七版](architecture/audits/tw-profile-gaps-r4-v77.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -58,10 +58,10 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v76.json .cache/v76-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v75.json --bind-current docs/architecture/audits/ddi-20261214-ablation-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v77.json .cache/v77-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v76.json --bind-current docs/architecture/audits/ddi-20261214-ablation-queue.json
 ```
 
-輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/76`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
+輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/77`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
 
 `bound_unreviewed` 只表示報告與載入版本及待辦一致。要查出原始列是否抄錯，仍需用相同來源重新建表。當來源內容變動、臨床意義不明或資料權利不清時，保留候選並停止升級。
 
@@ -1399,11 +1399,29 @@ uv run --locked python scripts/tw_history_inventory.py .cache/tw/r4.db .cache/tw
 
 [第 76 版原件清單](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_profile_mechanisms_20261214as.json)的兩次取件按上一節格式存入 PHARMACY_VERIFY_LABEL_DIR。034818 只用第 0 份 .html，另存 payment.csv。暫存驗收比對兩次第 1.1 節、完整證號、健保檔案指紋、雙語名稱、網址、鹽名與全部給付期間。PDF 比對兩次指紋，頁面為 Agent 轉錄，未獨立覆核。沿用[第 75 版來源](architecture/audits/tw-20261214-selection-v75.json)和本機 r11、健保 r2。
 
-[Aciphex 沿革](architecture/ddi-evidence.md#aciphex)只更新[目前完整度報告](architecture/audits/tw-20261214-completeness-r11-v76-aciphex.json)的 regulatory_sha256。固定分母、未解清單及台灣來源未變。
+[Aciphex 沿革](architecture/ddi-evidence.md#aciphex)只更新[當時完整度報告](architecture/audits/tw-20261214-completeness-r11-v76-aciphex.json)的 regulatory_sha256。固定分母、未解清單及台灣來源未變。
 
 更新[消融研究](architecture/ddi-evidence.md#ablation)後，[完整度報告](architecture/audits/tw-20261214-completeness-r11-v76-ablation.json)只改變清單指紋和綁定。重跑 tw_profile_replay.py，除 ddi_snapshot 外 495 例逐項不變，新輸出 SHA-256 為 `2ded1d330c81acd7c7d9d61f1b1839925667719663822ea5d0d2452128e6b9c8`。
 
 [495 例重播](architecture/audits/tw-profile-cases-r11-v76.json)僅三例增加對照欄位。[固定群組](architecture/audits/tw-profile-gaps-r4-v76.json)仍為 1,229/1,402，85 張缺漏、88 張含混，無新增映射或退步。[完整度](architecture/audits/tw-20261214-completeness-r11-v76.json)仍未達標。
+
+### Payment comparisons
+
+對同一藥證逐份保存觀測值。藥品知識庫負責核對產品與成分，抗生素檢索等下游可用已核實的成分尋找研究。遇到差異可帶著原名與來源分開查證，不以健保欄位補處方、選定版本或啟動全品項交互作用推論。
+
+```json
+{"query":"衛署藥製字第022197號","sources":["tw-profile"],"context":{"interactor":"warfarin"}}
+```
+
+查本機 r4 或 r11，讀 products[0].panel_comparison。第 77 版按 documents 順序讀 printed_mg_by_document 和 role_by_document，null 表示該欄未載。payment.components 保留健保原文，periods 是同一檔案的紀錄。期間不能決定仿單生效日。原始資料或停止條件不符就不附對照。
+
+|藥證與健保代碼|仿單及登記|健保成分欄|待查|
+|---|---|---|---|
+|033209 A033209100|含量數值五列空白，描述與仿單列每毫升 2.66 mg|三期 guaifenesin 2.67 mg/ml|核定處方與申報精度|
+|022197 A022197177|第一份仿單與登記列七項，含每公克 acetaminophen 75 mg|五期六項，未列此項|原申報與兩份仿單的版次|
+|040707 A040707100|兩份列 Glucuronic Acid 為賦形劑，另一份列 100 mg，角色未明|兩期 GLUCONIC ACID 100 MG，未列登記的人參粉|查核准版與申報，保留不同酸名|
+
+依[第 77 版來源](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_profile_mechanisms_20261214at.json)將兩次原件依序存成 PHARMACY_VERIFY_LABEL_DIR 下的 `imprint-{first,again}-六位證號-從零起算序號.pdf` 及 payment.csv。驗收比對雙次指紋、健保雙語品名、藥證連結、成分及全部期間。頁面為 Agent 轉錄，未獨立覆核。[495 例](architecture/audits/tw-profile-cases-r11-v77.json)只有上述三例增加欄位。[完整度報告](architecture/audits/tw-20261214-completeness-r11-v77.json)仍有 173 張未解，映射零退步。
 
 ### 固定分母驗收
 
@@ -1411,7 +1429,7 @@ uv run --locked python scripts/tw_history_inventory.py .cache/tw/r4.db .cache/tw
 
 下方 tw_completeness.py 同步寫入本機 worklist.json 的 `profile_followup`。先比對 snapshot、profile_sha256、cohort_sha256 及 TFDA 36、37、39、43 四檔指紋，再按完整藥證字號對照 `profile` 的未配對成分。pending 每證一筆，保留圖中的來源列號、全部仿單與包裝連結、原停止原因及逐項 actions。field 指向 tw-profile 查詢的證據欄位，tfda39 表示待取件。連結無法證明已取得原文，多個連結也可能是同一份文件。
 
-第 76 版 173 張共 220 項來源追查，130 張一項、39 張兩項、4 張三項。143 張有仿單連結，4 張有 39 列但缺仿單連結，26 張沒有 39 列。後兩組需查後續 TFDA 匯出或申請商核准版本。取件後仍須對回藥證、製造商、劑型與計量。031698 同時保留 unclear_permit 和 manufacturer_conflict，不因其中一項取得新材料而消除另一項。凍結報告不合計重疊的待查事項。
+第 77 版 173 張共 223 項來源追查，127 張一項、42 張兩項、4 張三項。143 張有仿單連結，4 張有 39 列但缺仿單連結，26 張沒有 39 列。後兩組需查後續 TFDA 匯出或申請商核准版本。取件後仍須對回藥證、製造商、劑型與計量。031698 同時保留 unclear_permit 和 manufacturer_conflict，不因其中一項取得新材料而消除另一項。凍結報告不合計重疊的待查事項。
 
 例如從本機工作清單列出同時有多項待查的藥證
 
@@ -1421,20 +1439,20 @@ jq '.profile_followup.pending[] | select(.actions | length > 1) | {permit, actio
 
 缺少來源列、截斷、有仿單連結卻無查證步驟或已停止卻有機制推論時，建檔中止。發布驗收逐一比對四支重建腳本，工作清單只在本機產生。
 
-sdist 以 XZ 無損壓縮歷史索引與 20 份核對紀錄（含 16 份處方、原料名稱、仿單、來源重查及頁面觀測）。兩個檔案採 LZMA2 preset 6 extreme、pb=0，解壓後仍是原始 JSON，沿用 32 MiB 解碼記憶體限制。後者存放在 tw-formulation-ledgers-v1.json.xz，經 tw_gap_history.read_report 以原檔名讀取。讀取時限制解壓大小，核對原始 JSON 的 SHA-256，拒收截斷、附加內容與雙份索引。Git 的凍結報告及原索引均維持原樣。 舊版針劑重播與第 46 版個案選取收據保留在 Git 和文件網站。sdist 保留 r11-v2 針劑重播。
+sdist 以 XZ 無損壓縮歷史索引與 20 份核對紀錄（含 16 份處方、原料名稱、仿單、來源重查及頁面觀測）。兩個檔案採 LZMA2 preset 6 extreme、pb=0，解壓後仍是原始 JSON，沿用 32 MiB 解碼記憶體限制。後者存放在 tw-formulation-ledgers-v2.json.xz，經 tw_gap_history.read_report 以原檔名讀取。讀取時限制解壓大小，核對原始 JSON 的 SHA-256，拒收截斷、附加內容與雙份索引。Git 的凍結報告及原索引均維持原樣。 舊版針劑重播與第 46 版個案選取收據保留在 Git 和文件網站。sdist 保留 r11-v2 針劑重播。
 
-原始碼發行包將第 3 版擴充群組與第 4 至 76 版的 19,986 個缺口列位置指向 2,455 筆不同內容。從 Git 中的凍結原件直接組成索引，整份原始 JSON 的 SHA-256 固定於 scripts/tw_gap_history.py，不再為每一批提交重複的共用列。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 74 份，按原始順序、SHA-256 與暫存原件逐一核對。建檔與驗收均重算 73 組相鄰版本的固定分母差異，若來源、前一版指紋、已解或退步名單不符則停止。舊版 v17–31、v17–35、v3–38、v3–41、v3–43、v3–45、v3–47、[v3–49](architecture/audits/tw-gap-history-r4-v3-49.json) 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
+原始碼發行包將第 3 版擴充群組與第 4 至 77 版的 20,159 個缺口列位置指向 2,455 筆不同內容。從 Git 中的凍結原件直接組成索引，整份原始 JSON 的 SHA-256 固定於 scripts/tw_gap_history.py，不再為每一批提交重複的共用列。此表只壓縮相同的歷史紀錄，不改變藥證分母。個別原件存在時優先讀取，內容不符即停止。發行驗收從 sdist 核對整份索引雜湊並還原全部 74 份，按原始順序、SHA-256 與暫存原件逐一核對。建檔與驗收均重算 73 組相鄰版本的固定分母差異，若來源、前一版指紋、已解或退步名單不符則停止。舊版 v17–31、v17–35、v3–38、v3–41、v3–43、v3–45、v3–47、[v3–49](architecture/audits/tw-gap-history-r4-v3-49.json) 索引仍保留在 Git。當 sdist 沒有個別歷史原件時，`curation.py` 和 `tw_profile_gaps.py --baseline` 從同一目錄的索引取回原始位元組。檔名不在索引範圍時停止。使用新輸出路徑。
 
 ```bash
 # Git 與 sdist 都可還原
-uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v3-76
+uv run --locked python scripts/tw_gap_history.py restore .cache/restored-v3-77
 # 由 Git 原件重建索引
-uv run --locked python scripts/tw_gap_history.py pack .cache/history-v3-76.json
-sha256sum .cache/history-v3-76.json
-cmp .cache/restored-v3-76/tw-profile-gaps-r4-v76.json docs/architecture/audits/tw-profile-gaps-r4-v76.json
+uv run --locked python scripts/tw_gap_history.py pack .cache/history-v3-77.json
+sha256sum .cache/history-v3-77.json
+cmp .cache/restored-v3-77/tw-profile-gaps-r4-v77.json docs/architecture/audits/tw-profile-gaps-r4-v77.json
 ```
 
-第 76 版索引指紋為 `a53a92affc6c359e598ef19ba686baa59bb5622b9e9ac1ebcb90c1e282b0ba5e`。在 Git 原件目錄執行 `uv run --locked python scripts/tw_gap_history.py plan 76` 可重算本版索引摘要。追加版本時先凍結新報告，再以相同指令指定新末版號。此步驟唯讀，先核對既有整份索引指紋，再重算逐版分母、已解與退步名單，並檢查 2 MiB 解壓上限。缺版、舊檔竄改、基線錯誤或映射退步時停止。核對每筆差異與來源後才更新 LAST_VERSION、HISTORY_SHA256、sdist 個別報告排除範圍和最新案例測試。以本機暫存 pre-commit 發行驗收從 sdist 逐份還原比對。缺檔、內容異動或基線不符時不得重新指定雜湊來跳過問題。
+第 77 版索引指紋為 `6b3416439bc9063caa3d1bfdba6af1219bbdea97978b6f87a5d0f20dfb42735d`。在 Git 原件目錄執行 `uv run --locked python scripts/tw_gap_history.py plan 77` 可重算本版索引摘要。追加版本時先凍結新報告，再以相同指令指定新末版號。此步驟唯讀，先核對既有整份索引指紋，再重算逐版分母、已解與退步名單，並檢查 2 MiB 解壓上限。缺版、舊檔竄改、基線錯誤或映射退步時停止。核對每筆差異與來源後才更新 LAST_VERSION、HISTORY_SHA256、sdist 個別報告排除範圍和最新案例測試。以本機暫存 pre-commit 發行驗收從 sdist 逐份還原比對。缺檔、內容異動或基線不符時不得重新指定雜湊來跳過問題。
 
 ### Release compression
 
@@ -1458,12 +1476,12 @@ Git 保存獨立 JSON。隨包批次採用 XZ preset 6 extreme，維持 32 MiB �
 
 #### Worklist replay
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第七十五版、第七十六版。第二步固定第七十六版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[v46 原驗收](architecture/audits/tw-20261214-completeness-r11-v46.json)與[加入 INR 研究後的完整度](architecture/audits/tw-20261214-completeness-r11-v46-inr.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第七十五版、第七十七版。第二步固定第七十七版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[v46 原驗收](architecture/audits/tw-20261214-completeness-r11-v46.json)與[加入 INR 研究後的完整度](architecture/audits/tw-20261214-completeness-r11-v46-inr.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v76.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v77.json \
   docs/architecture/audits/ddi-20261214-ablation-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

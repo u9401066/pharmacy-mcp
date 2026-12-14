@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/76"
+    assert data["schema"] == "tw-profile/77"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -7767,4 +7767,176 @@ def test_payment_salt_mismatch_does_not_resolve_a_stopped_permit():
         assert not stopped["interaction_queries"] and "panel_comparison" not in stopped
     batch.comparisons[data["permit"]].payment.periods.pop()
     with pytest.raises(ValueError, match="Changed comparison evidence"):
+        old.extend(batch, version)
+
+
+def test_payment_discrepancy_preserves_blank_amount_and_stops_on_drift():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214as")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214at.json")
+    )
+    book = old.extend(batch, version)
+    data = {
+        "permit": "衛署藥製字第033209號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 53331,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": '"井田 " 感樂感冒液',
+                    "劑型": "內服液劑",
+                    "有效日期": "2030/11/15",
+                    "申請商名稱": "井田國際醫藥廠股份有限公司",
+                    "申請商統一編號": "24430803",
+                    "異動日期": "2025/06/25",
+                    "發證日期": "1990/11/15",
+                    "舊證字號": "",
+                    "英文品名": 'CONLO COLD SOLUTION "CHIN TERG"',
+                    "製程": "",
+                    "製造商名稱": "井田國際醫藥廠股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 16400,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": '"井田 " 感樂感冒液',
+                    "劑型": "內服液劑",
+                    "申請商名稱": "井田國際醫藥廠股份有限公司",
+                    "申請商統一編號": "24430803",
+                    "異動日期": "2025/06/25",
+                    "發證日期": "1990/11/15",
+                    "英文品名": 'CONLO COLD SOLUTION "CHIN TERG"',
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "井田國際醫藥廠股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 22419,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_5b4c4d0b-25fb-472b-bdb8-2081643f8a2e?c=2"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 75239,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "",
+                    "含量單位": "MG",
+                    "含量描述": "(10MG)",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH ML CONTAINS;",
+                },
+            },
+            {
+                "source": 43,
+                "row": 75240,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "",
+                    "含量單位": "MG",
+                    "含量描述": "(0.5MG)",
+                    "成分代碼": "4800001010",
+                    "成分名稱": "DEXTROMETHORPHAN HBR",
+                    "處方標示": "EACH ML CONTAINS;",
+                },
+            },
+            {
+                "source": 43,
+                "row": 75241,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "",
+                    "含量單位": "MG",
+                    "含量描述": "(0.3MG)",
+                    "成分代碼": "1212001813",
+                    "成分名稱": "DL-METHYLEPHEDRINE HCL",
+                    "處方標示": "EACH ML CONTAINS;",
+                },
+            },
+            {
+                "source": 43,
+                "row": 75242,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "",
+                    "含量單位": "MG",
+                    "含量描述": "(2.66MG)",
+                    "成分代碼": "4800001420",
+                    "成分名稱": "GUAIACOL GLYCERYL ETHER (EQ TO GUAIFENESIN)",
+                    "處方標示": "EACH ML CONTAINS;",
+                },
+            },
+            {
+                "source": 43,
+                "row": 75243,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "",
+                    "含量單位": "MG",
+                    "含量描述": "(0.08MG)",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "EACH ML CONTAINS;",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [],
+        "facts_truncated": False,
+    }
+    before = old.resolve(data)
+    after = book.resolve(data)
+    panel = after.pop("panel_comparison")
+    assert after == before and after["formulation_stop"] == "missing_amount"
+    assert not after["mechanisms"] and not after["interaction_queries"]
+    assert panel["printed_mg_by_document"] == ["2.66"]
+    assert panel["payment"]["components"][-1].endswith("2.67 MG/ML")
+    assert len(panel["payment"]["periods"]) == 3
+    for bad in (dict(data, edges_truncated=True), dict(data, facts_truncated=True)):
+        assert "panel_comparison" not in book.resolve(bad)
+    for source, key, value in [(39, "insert_urls", []), (43, "含量", "2.67")]:
+        changed = deepcopy(data)
+        next(
+            e["attributes"]
+            for e in changed["edges"]
+            if e["source"] == source
+            and (source != 43 or e["attributes"]["成分代碼"] == panel["tfda_code"])
+        )[key] = value
+        stopped = book.resolve(changed)
+        assert not stopped["interaction_queries"] and "panel_comparison" not in stopped
+    for item in batch.payment_checks.values():
+        assert (
+            len(item.documents)
+            == len(item.printed_mg_by_document)
+            == len(item.role_by_document)
+        )
+    batch.payment_checks[data["permit"]].payment.periods.pop()
+    with pytest.raises(ValueError, match="Changed payment evidence"):
         old.extend(batch, version)

@@ -1,0 +1,238 @@
+{
+  "version": "tw-profile/77",
+  "base_sha256": "da3617130e4b31c2e41e3f2561f471258062e96a38708b1c0bc27ed70f6306aa",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "payment_checks": {
+    "衛署藥製字第033209號": {
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_5b4c4d0b-25fb-472b-bdb8-2081643f8a2e?c=2",
+          "document_sha256": "04562b3de1b6f17eb08cf022c9e11458241ac60f008de89c38ef36d351535a0c",
+          "observed_at": "2026-12-14T17:59:45.264933Z",
+          "locator": "第 1 頁 成分",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T17:59:58.548835Z",
+          "repeat_sha256": "04562b3de1b6f17eb08cf022c9e11458241ac60f008de89c38ef36d351535a0c"
+        }
+      ],
+      "signatures": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "1b3d9bc2811afa413784ec52866e3f952f637ac7dd560728b7a018ad96f84054",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "bae07d8378afd0baa7f4632783d0b20abdf852500a186c1201259e85cb3a26a7"
+      },
+      "prior_stop": "missing_amount",
+      "finding": "登記五列含量數值空白。該項描述和仿單為每毫升 2.66 mg，健保三期為 2.67 mg。",
+      "next_step": "查核定處方、登記數值與申報精度，不推定四捨五入。",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "scope": "source_only",
+      "stop": "strength_conflict",
+      "payment": {
+        "url": "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001",
+        "document_sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+        "observed_at": "2026-12-14T16:57:58.888188Z",
+        "code": "A033209100",
+        "link_id": "01033209",
+        "periods": [
+          [
+            183723,
+            "860101",
+            "890331"
+          ],
+          [
+            183724,
+            "890401",
+            "890630"
+          ],
+          [
+            183725,
+            "890701",
+            "9991231"
+          ]
+        ],
+        "title": "\"井田 \" 感樂感冒液",
+        "english": "CONLO COLD SOLUTION \"CHIN TERG\"",
+        "components": [
+          "ACETAMINOPHEN (=PARACETAMOL) 10 MG/ML",
+          "CHLORPHENIRAMINE MALEATE .08 MG/ML",
+          "METHYLEPHEDRINE DL- HCL .3 MG/ML",
+          "DEXTROMETHORPHAN HBR .5 MG/ML",
+          "GUAIACOL GLYCERYL ETHER (=GUAIFENESIN) 2.67 MG/ML"
+        ]
+      },
+      "tfda_code": "4800001420",
+      "printed_name": "Guaiacol Glycerin Ether",
+      "basis": "per_ml",
+      "printed_mg_by_document": [
+        "2.66"
+      ],
+      "role_by_document": [
+        "active"
+      ]
+    },
+    "衛署藥製字第022197號": {
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_c20571f6-048e-49b5-8ce4-68395e0622d9?c=2",
+          "document_sha256": "5578a5db3fbeb4bfb8479526e49f498a6c613adbc6a9ca044c9746ca72827c33",
+          "observed_at": "2026-12-14T17:59:40.408492Z",
+          "locator": "第 1 頁 成分",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T17:59:52.943585Z",
+          "repeat_sha256": "5578a5db3fbeb4bfb8479526e49f498a6c613adbc6a9ca044c9746ca72827c33"
+        }
+      ],
+      "signatures": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "bea4c23487e6d7980120f4dd65b01a325117244f54b06f75afa52d059dfa4d69",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "89914ca0e43a19fb10f6b6e890d67aa892b0ce0d60fcba584d51467ccbe2eb10"
+      },
+      "prior_stop": "partial_page",
+      "finding": "登記及第一份仿單列七項，含每公克 acetaminophen 75 mg。健保五期只列六項，未列此項。",
+      "next_step": "查原申報與兩份仿單版次，未列不能推定不含。",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "scope": "source_only",
+      "stop": "payment_omission",
+      "payment": {
+        "url": "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001",
+        "document_sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+        "observed_at": "2026-12-14T16:57:58.888188Z",
+        "code": "A022197177",
+        "link_id": "01022197",
+        "periods": [
+          [
+            146895,
+            "840301",
+            "860630"
+          ],
+          [
+            147149,
+            "860701",
+            "890331"
+          ],
+          [
+            147150,
+            "890401",
+            "900331"
+          ],
+          [
+            147151,
+            "900401",
+            "920228"
+          ],
+          [
+            147152,
+            "920301",
+            "9991231"
+          ]
+        ],
+        "title": "\"中美\"咳風樂內服顆粒劑",
+        "english": "SAUHONRO GRANULES \"C.M.\"",
+        "components": [
+          "CAFFEINE 20 MG/GM",
+          "CHLORPHENIRAMINE MALEATE 1.2 MG/GM",
+          "METHYLEPHEDRINE DL- HCL 5 MG/GM",
+          "ETHENZAMIDE (=ETHOXYBENZAMIDE) 125 MG/GM",
+          "NOSCAPINE 5 MG/GM",
+          "POTASSIUM GUAIACOL SULFONATE 30 MG/GM"
+        ]
+      },
+      "tfda_code": "2808000100",
+      "printed_name": "Acetaminophen",
+      "basis": "per_gram",
+      "printed_mg_by_document": [
+        "75"
+      ],
+      "role_by_document": [
+        "active"
+      ]
+    },
+    "衛署藥製字第040707號": {
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_5b8030a4-a6c8-4fc9-b946-7a059af92f5e?c=2",
+          "document_sha256": "eecaa59749f15bb69198c7a4718687b5411769de1910abb1df08e392c380bf26",
+          "observed_at": "2026-12-14T17:59:44.361733Z",
+          "locator": "第 1 頁 賦形劑",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T17:59:55.248399Z",
+          "repeat_sha256": "eecaa59749f15bb69198c7a4718687b5411769de1910abb1df08e392c380bf26"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_697599f3-59e0-4015-8c00-a8e8b01c7fbe?c=2",
+          "document_sha256": "9a0665c6a9dcd53749ce7dc42dc384cfb12da1dfa6e6479d05f99b843e548e6e",
+          "observed_at": "2026-12-14T17:59:44.241938Z",
+          "locator": "第 1 頁 成分",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T17:59:55.682484Z",
+          "repeat_sha256": "9a0665c6a9dcd53749ce7dc42dc384cfb12da1dfa6e6479d05f99b843e548e6e"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_71768e07-e9af-4845-8787-4f41f36ce794?c=2",
+          "document_sha256": "82fb8b60aaea4837e1a47663cb9a69c4a8c9b3421e41bffec76b276419ebd339",
+          "observed_at": "2026-12-14T17:59:46.176240Z",
+          "locator": "第 1 頁 賦形劑",
+          "role": "insert",
+          "rechecked_at": "2026-12-14T17:59:56.877675Z",
+          "repeat_sha256": "82fb8b60aaea4837e1a47663cb9a69c4a8c9b3421e41bffec76b276419ebd339"
+        }
+      ],
+      "signatures": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "8dbe810fcad43f813846f46319ca7f83e6b3b7c2b90e1f16b3a9defdc1cd14d1",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "0b11a852c46648793dcd58203075dc412c3610b3d7e7f7ef01770276cf7fd2f7"
+      },
+      "prior_stop": "role_conflict",
+      "finding": "仿單兩份列 Glucuronic Acid 為賦形劑，另一份列 100 mg。健保兩期列 GLUCONIC ACID 100 MG，未列登記的人參粉。",
+      "next_step": "查核定版次及原申報，兩個酸名不可合併，勿據此判定有效成分。",
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "scope": "source_only",
+      "stop": "name_conflict",
+      "payment": {
+        "url": "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001",
+        "document_sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+        "observed_at": "2026-12-14T16:57:58.888188Z",
+        "code": "A040707100",
+        "link_id": "01040707",
+        "periods": [
+          [
+            156811,
+            "940401",
+            "9991231"
+          ],
+          [
+            158863,
+            "900701",
+            "940331"
+          ]
+        ],
+        "title": "\"盈盈\" 蔘樂命膠囊",
+        "english": "POLY-GINSENG CAPSULES \"SOURIREE\"",
+        "components": [
+          "METHYLTESTOSTERONE 10 MG",
+          "CAFFEINE 30 MG",
+          "GLUCONIC ACID 100 MG",
+          "VITAMIN B1 (MONONITRATE) 20 MG",
+          "VITAMIN B2 (YEAST CONC.) 5 MG",
+          "VITAMIN B6 (HCL FROM YEAST CONC.) 3 MG"
+        ]
+      },
+      "tfda_code": null,
+      "printed_name": "Glucuronic Acid",
+      "basis": "per_capsule",
+      "printed_mg_by_document": [
+        null,
+        "100",
+        null
+      ],
+      "role_by_document": [
+        "excipient",
+        "unknown",
+        "excipient"
+      ]
+    }
+  }
+}

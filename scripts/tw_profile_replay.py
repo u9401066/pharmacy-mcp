@@ -1049,15 +1049,21 @@ async def replay():
                     raise ValueError("Incomplete package group")
                 multi["variant_rows"] = groups
             multi["package_review"] = product["package_review"]
-        if permit in book.comparisons:
-            comparison = book.comparisons[permit]
+        if comparison := book.comparisons.get(permit) or book.payment_checks.get(
+            permit
+        ):
             refs = {(s.uri, s.version) for s in response.sources}
             if (
                 product.get("panel_comparison") != comparison.model_dump(mode="json")
-                or product["mapping"] != "ambiguous"
+                or product["mapping"]
+                != (
+                    "incomplete"
+                    if comparison.prior_stop == "role_conflict"
+                    else "ambiguous"
+                )
                 or product["mechanisms"]
                 or product["interaction_queries"]
-                or product["formulation_stop"] != "missing_basis"
+                or product["formulation_stop"] != comparison.prior_stop
                 or not any(comparison.next_step in w for w in response.warnings)
                 or any(
                     (d.url, h) not in refs

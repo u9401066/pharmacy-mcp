@@ -19,6 +19,7 @@ from pharmacy_mcp.domain.models.tw_columns import (
     GramPanel,
     MaleateNames,
     PanelComparison,
+    PaymentComparison,
     PermitImprint,
     PrintedSpelling,
     RegisteredSalt,
@@ -618,6 +619,7 @@ class MechanismBatch(Strict):
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
     comparisons: dict[str, PanelComparison] = Field(default_factory=dict)
+    payment_checks: dict[str, PaymentComparison] = Field(default_factory=dict)
     basis_checks: dict[str, GramPanel | TabletPanel] = Field(default_factory=dict)
     registered_salt: RegisteredSalt | None = None
     glucose: GlucoseEvidence | None = None
@@ -692,6 +694,7 @@ class MechanismBatch(Strict):
         "tw-profile/74",
         "tw-profile/75",
         "tw-profile/76",
+        "tw-profile/77",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -783,6 +786,7 @@ class Profiles(Strict):
         "tw-profile/74",
         "tw-profile/75",
         "tw-profile/76",
+        "tw-profile/77",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -799,6 +803,7 @@ class Profiles(Strict):
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
     comparisons: dict[str, PanelComparison] = Field(default_factory=dict)
+    payment_checks: dict[str, PaymentComparison] = Field(default_factory=dict)
     basis_checks: dict[str, GramPanel | TabletPanel] = Field(default_factory=dict)
     registered_salt: RegisteredSalt | None = None
     glucose: GlucoseEvidence | None = None
@@ -956,6 +961,7 @@ class Profiles(Strict):
                 ("tw-profile/73", "tw-profile/74"),
                 ("tw-profile/74", "tw-profile/75"),
                 ("tw-profile/75", "tw-profile/76"),
+                ("tw-profile/76", "tw-profile/77"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1118,6 +1124,17 @@ class Profiles(Strict):
             result.citrate = deepcopy(batch.citrate)
         elif batch.citrate:
             raise ValueError("Unexpected citrate evidence")
+        if batch.version == "tw-profile/77":
+            if (
+                batch.entries
+                or self.payment_checks
+                or rows_digest([batch.model_dump(mode="json")["payment_checks"]])
+                != "bbdbf644b5245f629dad8f3f7c860c54562e6d865f39254b59966bfda395698b"
+            ):
+                raise ValueError("Changed payment evidence")
+            result.payment_checks = deepcopy(batch.payment_checks)
+        elif batch.payment_checks:
+            raise ValueError("Unexpected payment evidence")
         if batch.version == "tw-profile/76":
             if (
                 batch.entries
@@ -1401,6 +1418,7 @@ class Profiles(Strict):
             and not batch.botanicals
             and not batch.capsule_variants
             and not batch.comparisons
+            and not batch.payment_checks
             and not batch.basis_checks
             and not batch.registered_salt
             and not batch.glucose
@@ -1833,6 +1851,18 @@ class Profiles(Strict):
         )
 
     def resolve(
+        self, record: Record, portion: Literal["day", "night"] | None = None
+    ) -> Record:
+        result = self._resolve(record, portion)
+        if (
+            (panel := self.payment_checks.get(record["permit"]))
+            and result["mapping"] in ("incomplete", "ambiguous")
+            and panel.matches(record, result)
+        ):
+            result["panel_comparison"] = panel.model_dump(mode="json")
+        return result
+
+    def _resolve(
         self, record: Record, portion: Literal["day", "night"] | None = None
     ) -> Record:
         edges = record["edges"]

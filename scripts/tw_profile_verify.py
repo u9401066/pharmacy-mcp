@@ -1388,9 +1388,10 @@ def verify_comparisons(folder, book):
 
     from tw_small_products import extract
 
-    for permit, panel in book.comparisons.items():
+    for permit, panel in (book.comparisons | book.payment_checks).items():
         payment = panel.payment
-        extension = "html" if payment else "pdf"
+        salt = payment and permit in book.comparisons
+        extension = "html" if salt else "pdf"
         for i, doc in enumerate(panel.documents):
             if doc.observed_at >= doc.rechecked_at:
                 raise ValueError("Invalid comparison capture order")
@@ -1403,7 +1404,7 @@ def verify_comparisons(folder, book):
                 ).read_bytes()
                 if sha256(body).hexdigest() != expected:
                     raise ValueError("Changed comparison source")
-                if payment:
+                if salt:
                     section = extract(permit, body)
                     if sha256(
                         section.encode()
@@ -1427,12 +1428,17 @@ def verify_comparisons(folder, book):
                 if row["藥品代號"] != payment.code:
                     continue
                 if (
-                    row["藥品中文名稱"] != "為您好感冒膠囊"
-                    or row["藥品英文名稱"] != "GOOD FOR YOU ANTI-COLD CAPSULES"
+                    row["藥品中文名稱"] != ("為您好感冒膠囊" if salt else payment.title)
+                    or row["藥品英文名稱"]
+                    != ("GOOD FOR YOU ANTI-COLD CAPSULES" if salt else payment.english)
                     or row["藥品代碼超連結"]
                     != "https://lmspiq.fda.gov.tw/web/DRPIQ/DRPIQ1000Result?licId="
                     + payment.link_id
-                    or row["成分"].split("+").count(payment.payment_component) != 1
+                    or (
+                        row["成分"].split("+").count(payment.payment_component) != 1
+                        if salt
+                        else row["成分"].split("+") != payment.components
+                    )
                 ):
                     raise ValueError("Changed payment identity or component")
                 periods.append((i, row["有效起日"].strip(), row["有效迄日"].strip()))
