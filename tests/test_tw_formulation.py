@@ -481,3 +481,42 @@ def test_page_batch_preserves_basis_and_explains_stops_only_on_matching_sources(
         stopped = clone.resolve({**record, **change})
         assert stopped["mapping"] == "ambiguous" and "page_stop" not in stopped
         assert not stopped["mechanisms"] and not stopped["interaction_queries"]
+
+
+def test_followup_requires_exact_serving_and_complete_source(monkeypatch):
+    import runpy
+    from pathlib import Path
+
+    from pharmacy_mcp.domain.models.tw_formulation import ReconciledFormula
+
+    prior, digest = load_profiles("20261214k")
+    book, _ = load_profiles("20261214g-formulas")
+    batch = book.combinations[-1]
+    assert prior.with_formulas(batch, digest) == book
+    assert len(batch.permits) == 4
+    item = batch.permits["衛署藥製字第030564號"]
+    assert item.section == "PDF p.2 成分" and item.basis == "two_capsules"
+    assert item.mg_by_code["2808000100"] == "200"
+    assert item.check_rows([{"處方標示": "EACH CAPSULE CONTAINS:"}]) == "basis"
+    for change in (
+        {"basis": "capsule"},
+        {"section": "PDF p.1 成分"},
+        {"method": "html_section"},
+        {"review": "reviewed"},
+    ):
+        with pytest.raises(ValueError):
+            ReconciledFormula.model_validate({**item.model_dump(), **change})
+    assert len(batch.permits["內衛藥製字第015313號"].mg_by_code) == 11
+    liquid = batch.permits["衛署藥製字第015112號"]
+    assert liquid.check_rows([{"處方標示": "EACH 20ML CONTAINS:"}]) == "basis"
+    scripts = Path(__file__).resolve().parents[1] / "scripts"
+    monkeypatch.syspath_prepend(str(scripts))
+    ops = runpy.run_path(str(scripts / "tw_formulation_followup.py"))
+    with pytest.raises(ValueError, match="duplicate"):
+        ops["amounts"]([("Acetaminophen", "10"), ("N-Acetyl-p-Aminophenol", "10")])
+    with pytest.raises(ValueError, match="Unknown"):
+        ops["amounts"]([("Dl-Methylephedring Hydrochloride", "2.5")])
+    with pytest.raises(ValueError, match="serving"):
+        ops["section_items"](
+            "衛署藥製字第029847號", "有效成分及含量Each20mlcontains：Taurine…10mg"
+        )

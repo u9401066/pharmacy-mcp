@@ -10,6 +10,7 @@ from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.tw_formulation import (
     PageBatch,
     PageFormula,
+    ReconciledFormula,
     VariantFormula,
 )
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
@@ -115,6 +116,11 @@ async def replay():
     additional.extend(
         (p, "ambiguous", None, None)
         for p in [
+            "內衛藥製字第000727號",
+            "內衛藥製字第004730號",
+            "內衛藥製字第009495號",
+            "內衛藥製字第010387號",
+            "衛署藥製字第013908號",
             "衛署藥製字第047481號",
             "衛署藥製字第033160號",
             "衛署藥製字第049630號",
@@ -186,8 +192,10 @@ async def replay():
                 != sorted(c["row"] for c in product["components"])
             ):
                 raise ValueError(f"Missing variant rows for {permit}")
-        if isinstance(formulas.get(permit), PageFormula) and not any(
-            "逐欄轉錄" in w for w in response.warnings
+        if (
+            isinstance(formulas.get(permit), (PageFormula, ReconciledFormula))
+            and doc.method == "agent_page_transcription"
+            and not any("逐欄轉錄" in w for w in response.warnings)
         ):
             raise ValueError(f"Missing unreviewed disclosure for {permit}")
         if permit in checked:
@@ -231,7 +239,7 @@ async def replay():
             ),
             **(
                 {"formula_method": doc.method, "review": doc.review}
-                if isinstance(formulas.get(permit), PageFormula)
+                if isinstance(formulas.get(permit), (PageFormula, ReconciledFormula))
                 else {}
             ),
             **(

@@ -13,8 +13,11 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validato
 Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 Amount = Annotated[str, Field(pattern=r"^[0-9]{1,6}(?:\.[0-9]{1,6})?$")]
 Code = Annotated[str, Field(pattern=r"^[0-9]{10}$")]
-Basis = Literal["capsule", "tablet", "mL", "g", "pack_1g", "pack_1.2g", "pack_2.5g"]
+Basis = Literal[
+    "capsule", "tablet", "mL", "g", "pack_1g", "pack_1.2g", "pack_2.5g", "two_capsules"
+]
 FORMS = {
+    "two_capsules": {"膠囊劑"},
     "pack_1g": {"散劑"},
     "pack_2.5g": {"顆粒劑"},
     "pack_1.2g": {"內服顆粒劑"},
@@ -24,6 +27,7 @@ FORMS = {
     "g": {"內服顆粒劑", "散劑"},
 }
 MARKS = {
+    "two_capsules": {"each2capsulecontains:"},
     "pack_1g": {"eachpackage(gm)contains:"},
     "pack_2.5g": {"eachpackage(2.5g)contains:"},
     "pack_1.2g": {"eachpack(1.2g)contains:"},
@@ -52,7 +56,7 @@ def rows_digest(rows: list[dict[str, str]]) -> str:
 class FormulaSource(BaseModel):
     model_config = ConfigDict(extra="forbid")
     url: str
-    section: Literal["1.1", "PDF p.1 成分", "PDF p.1"]
+    section: Literal["1.1", "PDF p.1 成分", "PDF p.1", "PDF p.2 成分"]
     jurisdiction: Literal["TW"]
     observed_at: AwareDatetime
     effective_on: None
@@ -126,12 +130,16 @@ class PageStop(FormulaSource):
 
 
 class Formula(FormulaSource):
-    section: Literal["1.1", "PDF p.1 成分"]
+    section: Literal["1.1", "PDF p.1 成分", "PDF p.2 成分"]
     basis: Basis
     mg_by_code: dict[Code, Amount] = Field(min_length=5, max_length=6)
 
     def compatible_form(self) -> bool:
-        return self.basis != "pack_2.5g" and self.form in FORMS[self.basis]
+        return (
+            self.basis not in {"pack_2.5g", "two_capsules"}
+            and self.form in FORMS[self.basis]
+            and self.section != "PDF p.2 成分"
+        )
 
     @model_validator(mode="after")
     def check_positive(self) -> Formula:
@@ -290,6 +298,35 @@ class PageFormula(Formula):
         )
 
 
+class ReconciledFormula(Formula):
+    """Bounded single servings from two individually checked PDF pages and two HTML sections."""
+
+    method: Literal["agent_page_transcription", "html_section"]
+    review: Literal["unreviewed"]
+    observation_sha256: Digest
+    mg_by_code: dict[Code, Amount] = Field(min_length=6, max_length=11)
+
+    def compatible_form(self) -> bool:
+        return self.form in FORMS[self.basis] and (
+            self.section,
+            self.basis,
+            self.method,
+            len(self.mg_by_code),
+        ) in {
+            ("1.1", "mL", "html_section", 6),
+            ("1.1", "capsule", "html_section", 11),
+            ("PDF p.1 成分", "mL", "agent_page_transcription", 9),
+            ("PDF p.2 成分", "two_capsules", "agent_page_transcription", 7),
+        }
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if self.section == "PDF p.1 成分":
+            if {r["處方標示"] for r in rows} != {"EACH 1ML CONTAINS:"}:
+                return "basis"
+            return self.check_amounts(rows)
+        return super().check_rows(rows)
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[
@@ -299,11 +336,18 @@ class FormulationBatch(BaseModel):
         "tw-profile/16",
         "tw-profile/17",
         "tw-profile/18",
+        "tw-profile/20",
     ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
     permits: dict[
-        str, PageFormula | CapsuleVariants | VariantFormula | ExtendedFormula | Formula
+        str,
+        ReconciledFormula
+        | PageFormula
+        | CapsuleVariants
+        | VariantFormula
+        | ExtendedFormula
+        | Formula,
     ] = Field(min_length=1)
 
     @model_validator(mode="after")
@@ -317,6 +361,7 @@ class FormulationBatch(BaseModel):
             "tw-profile/16": (Formula, ExtendedFormula, CapsuleVariants),
             "tw-profile/17": (Formula,),
             "tw-profile/18": (PageFormula,),
+            "tw-profile/20": (ReconciledFormula,),
         }
         if any(type(f) not in allowed[self.version] for f in self.permits.values()):
             raise ValueError("Unexpected formulation evidence type")

@@ -179,17 +179,20 @@ def main():
             json.dumps(stops, ensure_ascii=False, indent=2) + "\n"
         )
     else:
+        from tw_formulation_followup import verify_followup
         from tw_formulation_scans import verify_pages
 
         from pharmacy_mcp.domain.models.tw_formulation import PageBatch
 
-        for suffix in ("", "b", "c", "d", "e", "f"):
+        for suffix in ("", "b", "c", "d", "e", "f", "g"):
             raw = (
                 files("pharmacy_mcp")
                 .joinpath(f"data/tw_profile_formulations_20261214{suffix}.json")
                 .read_bytes()
             )
-            if suffix == "f":
+            if suffix == "g":
+                verify_followup(args.folder, FormulationBatch.model_validate_json(raw))
+            elif suffix == "f":
                 verify_pages(args.folder, PageBatch.model_validate_json(raw))
             else:
                 verify(args.folder, FormulationBatch.model_validate_json(raw))

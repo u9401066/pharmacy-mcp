@@ -299,6 +299,7 @@ class Profiles(Strict):
         "tw-profile/17",
         "tw-profile/18",
         "tw-profile/19",
+        "tw-profile/20",
     ]
     product_checks: ProductChecks | None = None
     formulas: FormulationBatch | None = None
@@ -490,12 +491,22 @@ class Profiles(Strict):
                 ("tw-profile/15", "tw-profile/16"),
                 ("tw-profile/16", "tw-profile/17"),
                 ("tw-profile/17", "tw-profile/18"),
+                ("tw-profile/19", "tw-profile/20"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
             or bool(self.variants)
-            != (batch.version in {"tw-profile/16", "tw-profile/17", "tw-profile/18"})
+            != (
+                batch.version
+                in {"tw-profile/16", "tw-profile/17", "tw-profile/18", "tw-profile/20"}
+            )
             or len(self.combinations)
-            != {"tw-profile/17": 1, "tw-profile/18": 2}.get(batch.version, 0)
+            != {"tw-profile/17": 1, "tw-profile/18": 2, "tw-profile/20": 3}.get(
+                batch.version, 0
+            )
+            or (
+                self.product_checks is not None
+                and bool(self.product_checks.permits.keys() & batch.permits.keys())
+            )
             or (batch.version == "tw-profile/18") != isinstance(batch, PageBatch)
             or batch.base_sha256 != base_sha256
         ):
@@ -512,6 +523,10 @@ class Profiles(Strict):
                 prior.exports != batch.exports
                 or prior.permits.keys() & batch.permits.keys()
                 or (
+                    isinstance(prior, PageBatch)
+                    and prior.stops.keys() & batch.permits.keys()
+                )
+                or (
                     isinstance(batch, PageBatch)
                     and prior.permits.keys() & batch.stops.keys()
                 )
@@ -522,7 +537,12 @@ class Profiles(Strict):
                 return self.model_copy(
                     update={"variants": batch, "version": batch.version}, deep=True
                 )
-            if batch.version in {"tw-profile/16", "tw-profile/17", "tw-profile/18"}:
+            if batch.version in {
+                "tw-profile/16",
+                "tw-profile/17",
+                "tw-profile/18",
+                "tw-profile/20",
+            }:
                 return self.model_copy(
                     update={
                         "combinations": (*self.combinations, batch),

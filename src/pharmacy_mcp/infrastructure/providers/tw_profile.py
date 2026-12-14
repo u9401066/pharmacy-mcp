@@ -52,6 +52,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214e-formulas",
         "20261214f-formulas",
         "20261214k",
+        "20261214g-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -159,6 +160,10 @@ class TaiwanProfileProvider:
                 if formula.get("method") == "agent_page_transcription":
                     warnings.append(
                         "仿單影像由 Agent 逐欄轉錄，尚未獨立覆核。僅支持列示成分，請核對原頁。"
+                    )
+                if formula["basis"] == "two_capsules":
+                    warnings.append(
+                        "此證原件以每兩粒膠囊列示含量，不可視為單粒含量或服用指示。"
                     )
                 if "variant_rows" in p:
                     warnings.append(

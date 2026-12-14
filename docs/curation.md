@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第十九版](architecture/audits/tw-profile-gaps-r4-v19.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第二十版](architecture/audits/tw-profile-gaps-r4-v20.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v19.json .cache/v19-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v18.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v20.json .cache/v20-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v19.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -212,7 +212,7 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r8.db .cache/cases
 
 ### 同一藥證的多組處方
 
-第三版起的逐次查詢重播報告及已被後續版本取代的第六、八、九、十一版缺口報告及 r8、r9 仿單收錄報告保留在 Git 和文件站，從 sdist 排除。程式、隨包知識與測試所需的基線仍收錄，套件大小門檻不變。
+第三版起的逐次查詢重播報告及已被後續版本取代的第六、八、九、十一版缺口報告、r8 至 r10 仿單收錄報告、第十一與十三版配方觀測表及第九版重複列報告保留在 Git 和文件站，從 sdist 排除。程式、隨包知識與測試所需的基線仍收錄，套件大小門檻不變。
 
 [重抓紀錄](architecture/audits/tw-20261214-recheck-r11.json)顯示 TFDA 十份檔案及健保 225,124 列均與 r11、r2 的輸入一致。沿用本機庫，抓取時間不代表資料生效日。[第十四版](architecture/audits/tw-profile-gaps-r4-v14.json)隨包增加 14 張逐證配方，1,019 → 1,033/1,402（73.68%），無退步。219 張缺成分，150 張含混。這是成分映射，734 張已映射藥證仍有標的未定。
 
@@ -322,16 +322,33 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/case
 cmp .cache/cases19.json docs/architecture/audits/tw-profile-cases-r11-v19.json
 ```
 
+### 九張補碼後的複方
+
+[第二十版](architecture/audits/tw-profile-gaps-r4-v20.json)從 1,096 增至 1,100/1,402（78.46%），無退步。剩 170 張缺碼、132 張含混。801 張已映射藥證的標的仍未知或有多個。上游 TFDA r11、健保 r2 及交互作用證據未變更。
+
+[逐證處理](architecture/audits/tw-combinations-r11-v20.json)記錄 9 張藥證、9 份連結文件。010387 無連結，009495 有兩版，先核對成分角色再判斷版本。000727 登記為漱口劑，原件載內服。004730 有多種單位與添加物，013908 原件拼寫有異。這五張均保留含混。三張 HTML 的兩次下載及索引版本第 1.1 節可見文字和第 2 節擷取內容一致，四張單一 PDF 的兩次原檔相同。
+
+[266 項重播](architecture/audits/tw-profile-cases-r11-v20.json)保留前版 257 項結果。內衛藥製字第015313號為每膠囊十一項，衛署藥製字第015112號及第029847號為每毫升九項及六項。查 `{"query":"衛署藥製字第030564號","sources":["tw-profile"]}` 可見第二頁每兩粒的七項含量及 `two_capsules` 基準。兩份 PDF 由 Agent 逐欄轉錄，未獨立覆核。CID 1983 和 3516 分別證實 N-Acetyl-p-aminophenol 及 Guaiacol glycerin ether 別名。不推論用量或臨床等效。
+
+按觀測指紋在獨立的 follow20 目錄保存原件。單一連結的兩次下載使用 `first-<證號>.pdf`、`latest-<證號>.pdf`，HTML 使用相同命名加 `.html` 副檔名，索引版 HTML 不加前綴。009495 依連結順序以完整證號加 `-0.pdf`、`-1.pdf`，另備 1983.json 與 3516.json。指紋或成分欄變動須另外追蹤，重播不會自行判讀像素。
+
+```bash
+uv run --locked python scripts/tw_formulation_followup.py .cache/tw/r4.db .cache/tw/r11.db .cache/follow20 .cache/formulas20.json
+cmp .cache/formulas20.json src/pharmacy_mcp/data/tw_profile_formulations_20261214g.json
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases20.json
+cmp .cache/cases20.json docs/architecture/audits/tw-profile-cases-r11-v20.json
+```
+
 ### 固定分母驗收
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第十八版、第十九版。第二步固定第十九版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v19.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第十九版、第二十版。第二步固定第二十版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v20.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v19.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v20.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

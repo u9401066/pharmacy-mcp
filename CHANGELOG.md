@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Profile v20](docs/curation.md) verifies four more combinations, reaching 1,100 of 1,402 permits (78.46%). Permit 030564 preserves the two-capsule basis. 302 remain unresolved.
 - [Profile v19](docs/curation.md) adds seven ingredient records and two synonym codes. Coverage reached 1,096 of 1,402 permits (78.17%). 306 remain unresolved, including a salt conflict for 039645.
 - [A review of 23 permits](docs/curation.md) flags a salt conflict for 039645 and separates formulation mass from ingredient mass for 024428.
 - [Profile v18](docs/curation.md) adds 27 unreviewed image-based formulas, bringing coverage to 1,092 of 1,402 permits (77.89%). Agents can retrieve the reasons for 11 stops. 310 permits remain unresolved.
