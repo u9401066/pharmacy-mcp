@@ -295,6 +295,16 @@ cmp .cache/cases18.json docs/architecture/audits/tw-profile-cases-r11-v18.json
 | `{"query":"衛部藥製字第059712號","sources":["tw-profile"]}` | `formulation.method=agent_page_transcription`，`review=unreviewed`，六成分。每克含 12.5 mg Dextromethorphan HBr。保留每包 1.2 g 的欄頭 |
 | `{"query":"衛署藥製字第031762號","sources":["tw-profile"]}` | `formulation_stop=narrative`，查看 `page_stop.next_step` 及來源，不產生機制或交互作用查詢 |
 
+### 只因缺碼停止的 23 張藥證
+
+[逐證重查清單](architecture/audits/tw-small-products-r11-v19.json)凍結第十八版僅有 `uncurated_code` 的 23 張。取得 21 份原件，2 張沒有連結。每筆保留 37 劑型、39 連結、43 完整有序列指紋與文件版本。046047 兩版列次序不同，原列各自核實。046047、048766 的 HTML 整頁指紋不同，第 1.1 節可見文字及第 2 節內容相同。只有 4 張符合完整每錠配方檢查，其餘 19 張列出停止原因與下一步。查核本身不增加涵蓋率。
+
+039645 資料列為鹽酸鹽，原件為氫溴酸鹽。024428 的製粒總重含 gelatin 或 glycerol tristearate，不能當作活性成分重量。026027 的每錠及六錠欄分開核對。查核不建立用量建議。依指紋將下載文件放在 pages19，以完整證號加 `.pdf` 或 `.html` 命名，另將兩份已建索引的 HTML 放在 prior19，以完整證號命名，不加副檔名。原件不同須另行建版。重播需 Poppler。
+
+```bash
+uv run --locked python scripts/tw_small_products.py .cache/tw/r4.db .cache/tw/r11.db .cache/pages19 .cache/prior19 .cache/checked19.json
+```
+
 ### 固定分母驗收
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
