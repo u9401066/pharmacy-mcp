@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [逐證查詢驗收](docs/curation.md#scanned-endpoints)涵蓋本批 491 張相關藥證及 171 張停止案例。前者有 409 張至少一項成分連到本批人體研究。
 
+[哪些搜尋結果不能當成人體證據？](docs/architecture/audits/tw-20261214-animal-followup-r12-v88.json) 追查舊文獻時保留零命中的原查詢，分開記錄檢驗用內標及真正的用藥暴露。
+
 [同一篇研究的兩個 p 值，可以直接比較兩藥嗎？](docs/curation.md#isomer-evidence) 用 049170 和 003241 查 dl-methylephedrine、pseudoephedrine。兩個 p 值各自對照安慰劑，Agent 會保留比較對象、研究用量和未知的兩藥直接檢定。
 
 [如何衡量複方研究覆蓋？](docs/curation.md#scanned-endpoints) 固定待查的 2,472 組藥證與成分配對，有研究連結的由 1,671 增至 2,472。另列僅有動物實驗的群組及研究衝突。

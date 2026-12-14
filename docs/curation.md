@@ -1278,6 +1278,14 @@ uv run python scripts/tw_history_inventory.py .cache/tw/r4.db .cache/tw/r11.db .
 
 ### Scanned endpoints
 
+[動物實驗後續檢索](architecture/audits/tw-20261214-animal-followup-r12-v88.json)保留三次 PubMed Search MCP 查詢。第 223 頁參考文獻 7（Gordonoff 與 Wyss，1934 年，92 卷 169 頁）及 8（Knapp 與 Suter，1903 年，50 卷 332 頁）用作者與舊名檢索，兩次原查詢都沒有結果，每次另回傳 40 筆擴大搜尋結果。未取得兩篇原件，不能引用二手敘述作為獨立研究。後續可按卷頁查歷史期刊館藏。
+
+apronalide 及舊名 Sedormid 原查詢 34 筆，擴大 6 筆另列。34 筆均以 fetch_article_details 核對，8 筆有摘要，26 筆僅有書目。例見 [PMID 1522708](https://pubmed.ncbi.nlm.nih.gov/1522708/)，檢驗使用 allylisopropylacetylurea 當內標，不能推定受試者服用該藥。[PMID 12798177](https://pubmed.ncbi.nlm.nih.gov/12798177/) 涉及解剖檢體，無法由檢驗方法推定人體處置或死因。這批追查沒有增加研究連結數。
+
+[PMID 28966270](https://pubmed.ncbi.nlm.nih.gov/28966270/) 提供日本 JADER 藥物安全訊號。2004 年 4 月至 2016 年 11 月共 430,587 件通報，其中 750 件涉及非處方解熱鎮痛藥。皮膚及皮下組織疾病的通報勝算比 7.58（6.56–8.76）屬整體分類。含 allylisopropylacetylurea 的品項相較不含者有較高通報比例，但摘要未給這項比較的專屬 ROR。不能套用 7.58、推算病例發生率或判定因果。
+
+重查時以紀錄的 query、limit 及 pubmed 來源逐次執行 unified_search。只比對 retrieval.tier 為 exact 且未擴大的 PMID。用 details 中各組 pmids 的順序取回詳細資料，另核對摘要雜湊或缺摘要狀態。檢索索引會變動，新的回傳另存觀測時間及差異。
+
 第 88 版新增一篇無摘要的原始研究。[固定分母差異](architecture/audits/tw-20261214-target-diff-r12-v88.json)沿用 r12、健保 r2，成分研究由 47/48 增至 48/48 群，獨立 PMID 由 108 增至 109。固定 2,472 組配對的研究連結由 2,405 增至 2,472（97.29% → 100%），不含另列的 45 群原料。這個比例只計任何模型的直接研究連結。動物實驗也可能沒有觀察到作用。不能推論全部藥品具有人體證據、唯一標的、有效性或替代性。
 
 ```json

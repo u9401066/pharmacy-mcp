@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[動物證據後續](../docs/architecture/audits/tw-20261214-animal-followup-r12-v88.json)第 223 頁兩筆參考文獻原式零命中。apronalide 已核對 34/34 筆詳細紀錄，8 筆有摘要，6 筆擴大結果另計，未將檢驗內標或索引標題算成人體研究。
+
 [第 88 版](../docs/curation.md#scanned-endpoints)證據包 2026.12.14.88，沿用 TFDA r12、健保 r2、formulation 待辦。2,472/2,472 僅表示有直接研究連結。011061 查到第 223 頁鉀鹽的大鼠實驗。下一步查同一口服鉀鹽及 apronalide 的人體資料，維持 171 張停止案例與所有待查差異。
 
 [收錄原則](../docs/agent-evaluation.md#knowledge-scope)從可改變答案的條件出發。PMID 8910849 為體外溶離追查線索，另查人體製劑試驗。一般藥理、即時搜尋和專題解讀分工。

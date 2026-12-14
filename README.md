@@ -28,6 +28,8 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 [Replay the endpoint queries](docs/curation.md#scanned-endpoints) for 491 affected permits and 171 unresolved permits. Among the 491, 409 have an ingredient linked to human research in this batch.
 
+[Which hits cannot establish human exposure?](docs/architecture/audits/tw-20261214-animal-followup-r12-v88.json) Inspect two historical searches with no exact hits and a laboratory study that used the drug as an internal standard.
+
 [Do these two p-values compare the drugs?](docs/curation.md#isomer-evidence) Compare 049170 and 003241. Both reported PET comparisons use placebo. Keep the direct comparison unknown and isolate stereoisomer experiments from human evidence.
 
 [How many ingredients link to research?](docs/curation.md#scanned-endpoints) Among 2,472 fixed permit–ingredient pairs awaiting target review, study links increased from 1,671 to 2,472. Conflicting findings remain separate.

@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- [Follow-up search records](docs/architecture/audits/tw-20261214-animal-followup-r12-v88.json) distinguish two unlocated historical citations, broadened searches and laboratory standards from new human evidence.
+
 - [Evidence 2026.12.14.88](docs/curation.md#scanned-endpoints) binds four scanned pages to PMID 20321635. A rat experiment supplies 67 links across the fixed cohort. Human expectorant efficacy remains unknown.
 
 - [Knowledge scope](docs/agent-evaluation.md#knowledge-scope) explains which drug facts to curate and how agents can check formulation and comparator mismatches.

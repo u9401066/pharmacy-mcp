@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 長期目標
 
+[第 88 版後續取證](docs/architecture/audits/tw-20261214-animal-followup-r12-v88.json)兩項德文書目改按卷頁追查。apronalide 34 筆已查書目，26 筆缺摘要。先查 PMID 28966270 的通報分層原表。另取有公開原文的病例，區分不良反應、單方暴露和其他共同介入。
+
 [第 88 版](docs/curation.md#scanned-endpoints)固定 48 群已有研究連結。下一步追查僅有動物實驗的兩群及原文參考文獻 7、8。保留相同的 2,472 組分母，分開報告模型、途徑、終點與能否歸因。另有 171 張成分映射未解，交互作用 8 項終點、7 項差異待查。
 
 [第 87 版](docs/curation.md#regimen-attribution)剩 1 群、67 組。優先找 potassium guaiacolsulfonate 原始單方研究、背景治療一致的對照或可核實的早期全文。另按證號回查 171 張未解成分。保留所有研究差異。

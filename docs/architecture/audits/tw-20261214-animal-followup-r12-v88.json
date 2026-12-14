@@ -1,0 +1,407 @@
+{
+  "tool": "PubMed Search MCP 0.12.0",
+  "sources": "pubmed",
+  "scope": "followup_only",
+  "prior": {
+    "pmid": "20321635",
+    "page": 223,
+    "sha256": "5ae329996d8db6bef91c764bae20a7336ac20c35175e8025600a758dfc5b0427"
+  },
+  "searches": [
+    {
+      "purpose": "reference_7",
+      "query": "(Gordonoff[au] AND Wyss[au]) OR kaliumsulfoguaiacolicum[tiab] OR kaliumsulfoguajacolicum[tiab] OR kaliumsulfoguaiakolicum[tiab]",
+      "limit": 40,
+      "original_pmids": [],
+      "broadened_excluded": 40,
+      "summary": "original returned 0 of requested 40 (PubMed total 0) → broadened with broad_tiab, adding 40 lower-precision record(s)",
+      "sha256": "9194496cd5ab7f605c7d95930ac9b1691f1d69d31f35abfb20f7a65786bce1fc",
+      "observed_at": "2026-12-14T22:09:02.107758+00:00"
+    },
+    {
+      "purpose": "reference_8",
+      "query": "(Knapp[au] AND Suter[au] AND (guaiacol*[tiab] OR guajacol*[tiab] OR guajakol*[tiab])) OR (guajacolderivate[tiab] OR guaiacolderivate[tiab] OR guajakolderivate[tiab])",
+      "limit": 40,
+      "original_pmids": [],
+      "broadened_excluded": 40,
+      "summary": "original returned 0 of requested 40 (PubMed total 0) → broadened with broad_tiab, adding 40 lower-precision record(s)",
+      "sha256": "cbd26c0ac5a327516fab3a0588fd48d1e2b359e5f0d25c4e0530431c2eee05ea",
+      "observed_at": "2026-12-14T22:09:05.843117+00:00"
+    },
+    {
+      "purpose": "apronalide_human",
+      "query": "(apronalide[tiab] OR allylisopropylacetylurea[tiab] OR allylisopropylacetylcarbamide[tiab] OR allylisopropylacetylureide[tiab] OR apronal[tiab] OR sedormid[tiab]) AND (human*[tiab] OR patient*[tiab] OR pharmacokinetics[tiab] OR volunteer*[tiab] OR sedation[tiab] OR hypnotic*[tiab])",
+      "limit": 40,
+      "original_pmids": [
+        "12798177",
+        "15869852",
+        "40065875",
+        "1522708",
+        "1682528",
+        "13946168",
+        "14449451",
+        "41276678",
+        "31340064",
+        "13019715",
+        "13059410",
+        "13884383",
+        "13190689",
+        "28966270",
+        "13283415",
+        "13088910",
+        "13028203",
+        "13167142",
+        "13233723",
+        "15398916",
+        "13037766",
+        "13153073",
+        "13141582",
+        "13310286",
+        "13055881",
+        "13036748",
+        "13058942",
+        "13156484",
+        "14886699",
+        "13093187",
+        "13271391",
+        "13776399",
+        "13491956",
+        "15430983"
+      ],
+      "broadened_excluded": 6,
+      "summary": "original returned 34 of requested 40 (PubMed total 34) → broadened with broad_tiab, adding 6 lower-precision record(s)",
+      "sha256": "dd0ef63584ad0b46b8eb4580629d7ec118cac6708154da66cbbc8ad6671dac6f",
+      "observed_at": "2026-12-14T22:09:10.795381+00:00"
+    }
+  ],
+  "details": [
+    {
+      "pmids": [
+        "12798177",
+        "1522708",
+        "1682528",
+        "40065875",
+        "13019715",
+        "13059410",
+        "15398916"
+      ],
+      "sha256": "b0985ea0c72c1f4321e86339fa2a98edeb2289bd61c350e8d2e7e7c874f22a11",
+      "observed_at": "2026-12-14T22:09:33.494741+00:00"
+    },
+    {
+      "pmids": [
+        "15869852",
+        "13946168",
+        "14449451",
+        "41276678",
+        "31340064",
+        "13884383",
+        "13190689",
+        "28966270",
+        "13283415",
+        "13088910"
+      ],
+      "sha256": "c4f87747bcde0dddbbfdb96a298970854b59c2cbd9730ade66067e5206ecdc67",
+      "observed_at": "2026-12-14T22:14:09.075777+00:00"
+    },
+    {
+      "pmids": [
+        "13028203",
+        "13167142",
+        "13233723",
+        "13037766",
+        "13153073",
+        "13141582",
+        "13310286",
+        "13055881",
+        "13036748",
+        "13058942"
+      ],
+      "sha256": "8cd28e384e0efa341950a5e0a7b1486e6801a2547c805cd9aa25422c547ba6a1",
+      "observed_at": "2026-12-14T22:14:09.442587+00:00"
+    },
+    {
+      "pmids": [
+        "13156484",
+        "14886699",
+        "13093187",
+        "13271391",
+        "13776399",
+        "13491956",
+        "15430983"
+      ],
+      "sha256": "00c7ff2787076ef02d15e370735470c5d386e66b1e016c8ae7cb59e51724b0af",
+      "observed_at": "2026-12-14T22:14:09.902324+00:00"
+    }
+  ],
+  "screened": [
+    {
+      "pmid": "12798177",
+      "pmcid": null,
+      "scope": "abstract",
+      "abstract_sha256": "3a4767b6539f61bf2b1344ba7be6b90864942275ac01976019402c9288434546",
+      "reason": "檢驗方法用於解剖檢體。不能用檢出能力推定藥物處置、臨床作用或死因。"
+    },
+    {
+      "pmid": "1522708",
+      "pmcid": null,
+      "scope": "abstract",
+      "abstract_sha256": "02b319a403b9d66ef6949ad89e14efba82e385004e40aadcee23b55a91a00fe4",
+      "reason": "本品為檢驗內標，研究分析物為 bromisovalum。內標不能代表受試者暴露。"
+    },
+    {
+      "pmid": "1682528",
+      "pmcid": null,
+      "scope": "abstract",
+      "abstract_sha256": "a7b3166af6d8947a77dd075869142f82dd120fef218d57ea0f6b5b3430625a6f",
+      "reason": "血清與尿液檢驗方法的回收率和檢出限，不能將重複分析次數當成受試者數。"
+    },
+    {
+      "pmid": "40065875",
+      "pmcid": "PMC11891463",
+      "scope": "abstract",
+      "abstract_sha256": "cf61e766e346eac2b61fe4251cabf747c18e35a75ac80b845a85b9e5122af2f6",
+      "reason": "摘要討論 bromvalerylurea 停藥事件，不能歸因於 apronalide。"
+    },
+    {
+      "pmid": "13019715",
+      "pmcid": "PMC1822680",
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "病例書目。索引無摘要，須核對原始病例及共暴露。"
+    },
+    {
+      "pmid": "13059410",
+      "pmcid": "PMC2029000",
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "紫斑症診斷書目。索引無摘要，須核對原始研究設計。"
+    },
+    {
+      "pmid": "15398916",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "血塊收縮相關書目。索引無摘要，須核對檢體、作用終點及直接對照。"
+    },
+    {
+      "pmid": "15869852",
+      "pmcid": null,
+      "scope": "abstract",
+      "abstract_sha256": "d126e253c0b48dee10444c7185e2f7b5eb10bc9731b5205cb6fadfc3f63a7a0b",
+      "reason": "檢驗方法比較血清篩檢能力。不能證實受試者服藥或治療效果。"
+    },
+    {
+      "pmid": "13946168",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "14449451",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "41276678",
+      "pmcid": null,
+      "scope": "abstract",
+      "abstract_sha256": "a7d944f8de8f90763496912a324141527e7e0360dd78275beb43fef7d97fc1a8",
+      "reason": "病例曾在篩檢中檢出該成分，另有共同暴露。摘要未提供該成分的直接處置比較。"
+    },
+    {
+      "pmid": "31340064",
+      "pmcid": null,
+      "scope": "abstract",
+      "abstract_sha256": "038d8fbb519513506498b0da611379f4427a93277e6df8d5e3b1e543ad23989b",
+      "reason": "法醫案例列為分析物，無該成分單獨作用的比較。"
+    },
+    {
+      "pmid": "13884383",
+      "pmcid": "PMC1243500",
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13190689",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "28966270",
+      "pmcid": null,
+      "scope": "abstract",
+      "abstract_sha256": "c1b41a4489b8c8c338b93bc1d7c9d48f298d3c3314d7e4fa5378ad9ee3561e40",
+      "reason": "日本自發通報的含藥與不含藥品項比較。整體 ROR 不能當成該成分的風險值或因果推論。"
+    },
+    {
+      "pmid": "13283415",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13088910",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13028203",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13167142",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13233723",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13037766",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13153073",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13141582",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13310286",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13055881",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13036748",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13058942",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13156484",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "14886699",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13093187",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13271391",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13776399",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "13491956",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    },
+    {
+      "pmid": "15430983",
+      "pmcid": null,
+      "scope": "metadata_only",
+      "abstract_sha256": null,
+      "reason": "索引無摘要。未憑題名歸為人體藥理證據，需核對本文。"
+    }
+  ],
+  "signal_followup": {
+    "pmid": "28966270",
+    "doi": "10.1248/yakushi.17-00120",
+    "source": "JADER",
+    "jurisdiction": "JP",
+    "period": [
+      "2004-04",
+      "2016-11"
+    ],
+    "reports_total": 430587,
+    "otc_analgesic_antipyretic_reports": 750,
+    "endpoint": "Skin & subcutaneous tissue disorders",
+    "category_ror": 7.58,
+    "category_interval": [
+      6.56,
+      8.76
+    ],
+    "comparison": "AIAU-containing versus non-AIAU OTC analgesics and antipyretics",
+    "reported_direction": "higher_reporting_ratio",
+    "ingredient_specific_ror_in_abstract": null,
+    "incidence": null,
+    "causal_effect": null,
+    "review": "unreviewed",
+    "next_step": "回查原文分層表的成分、共同用藥與報告數。不可套用整體 ROR 或推算發生率。"
+  },
+  "next_steps": [
+    "依原頁卷次頁碼查 Gordonoff 與 Wyss（1934）、Knapp 與 Suter（1903）的原件。PubMed 原查詢零筆不能排除舊文獻。",
+    "另查 Sedormid 人體研究。分析檢驗、病例與研究性人體給藥分開，逐篇核對暴露及對照。"
+  ],
+  "added_to_study_counts": []
+}
