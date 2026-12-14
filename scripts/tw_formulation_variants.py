@@ -44,6 +44,7 @@ def indexed_version(
     *,
     variant,
     combination=False,
+    compare_prior=False,
 ):
     versions = {
         f["document_sha256"]
@@ -51,10 +52,12 @@ def indexed_version(
         for f in r["facts"]
         if f["origin"] == "label"
     }
-    if versions and versions != {doc["document_sha256"]}:
+    if compare_prior or (versions and versions != {doc["document_sha256"]}):
         previous, original = observation(prior / permit)
-        notes.update(indexed_observation=original)
-        if versions != {original["document_sha256"]}:
+        if versions and versions not in (
+            {original["document_sha256"]},
+            {doc["document_sha256"]},
+        ):
             raise ValueError("unknown_version")
         before, after = section_two(previous, permit), section_two(raw, permit)
         if (
@@ -68,7 +71,11 @@ def indexed_version(
         ):
             raise ValueError("section_drift")
         notes["version_check"] = "same_parsed_1.1_and_normalized_2"
-        doc = original
+        if versions == {original["document_sha256"]}:
+            notes.update(indexed_observation=original)
+            doc = original
+        else:
+            notes.update(previous_observation=original)
     return doc
 
 

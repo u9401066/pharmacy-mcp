@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Profile v17](docs/curation.md) verified ten more combinations, reaching 1,065 of 1,402 permits (75.96%). Permit 041827 passes. A strength discrepancy blocks 041828. 337 permits remain unresolved.
 - [Profile v16](docs/curation.md) resolved 18 of 32 combinations after ingredient identification. Coverage reached 1,055 of 1,402 permits (75.25%). Permit 026510 preserves 48 rows across six groups with eight shared ingredients per capsule.
 - [Profile v15](docs/curation.md) separates salt identity, biochemical roles and receptor activity. Coverage reached 1,037 of 1,402 permits (73.97%). 365 remain unresolved.
 - [Grouped formulations](docs/curation.md) preserve all four rows for permit 011929 and return two shared ingredients without adding strengths. Mapping rose from 1,019 to 1,033 of 1,402 permits. 369 remain unresolved.

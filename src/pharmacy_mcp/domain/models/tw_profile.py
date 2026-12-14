@@ -288,10 +288,11 @@ class Profiles(Strict):
         "tw-profile/14",
         "tw-profile/15",
         "tw-profile/16",
+        "tw-profile/17",
     ]
     formulas: FormulationBatch | None = None
     variants: FormulationBatch | None = None
-    combinations: FormulationBatch | None = None
+    combinations: tuple[FormulationBatch, ...] = ()
     observed: str
     mapping_source: Record
     ingredients: dict[str, Ingredient]
@@ -442,10 +443,12 @@ class Profiles(Strict):
                 ("tw-profile/12", "tw-profile/13"),
                 ("tw-profile/13", "tw-profile/14"),
                 ("tw-profile/15", "tw-profile/16"),
+                ("tw-profile/16", "tw-profile/17"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
-            or bool(self.variants) != (batch.version == "tw-profile/16")
-            or self.combinations is not None
+            or bool(self.variants)
+            != (batch.version in {"tw-profile/16", "tw-profile/17"})
+            or len(self.combinations) != (1 if batch.version == "tw-profile/17" else 0)
             or batch.base_sha256 != base_sha256
         ):
             raise ValueError("Mismatched formulation baseline")
@@ -457,25 +460,23 @@ class Profiles(Strict):
             if None in names or len(names) != len(item.mg_by_code):
                 raise ValueError("Unknown or duplicate formula ingredient")
         if self.formulas:
-            if (
-                self.formulas.exports != batch.exports
-                or (
-                    self.variants
-                    and (
-                        self.variants.exports != batch.exports
-                        or self.variants.permits.keys() & batch.permits.keys()
-                    )
-                )
-                or self.formulas.permits.keys() & batch.permits.keys()
+            if any(
+                prior.exports != batch.exports
+                or prior.permits.keys() & batch.permits.keys()
+                for prior in self.formula_batches()
             ):
                 raise ValueError("Conflicting formulation extension")
             if batch.version == "tw-profile/14":
                 return self.model_copy(
                     update={"variants": batch, "version": batch.version}, deep=True
                 )
-            if batch.version == "tw-profile/16":
+            if batch.version in {"tw-profile/16", "tw-profile/17"}:
                 return self.model_copy(
-                    update={"combinations": batch, "version": batch.version}, deep=True
+                    update={
+                        "combinations": (*self.combinations, batch),
+                        "version": batch.version,
+                    },
+                    deep=True,
                 )
             batch = batch.model_copy(
                 update={"permits": {**self.formulas.permits, **batch.permits}}
@@ -509,13 +510,16 @@ class Profiles(Strict):
             ):
                 raise ValueError("Unverified label version")
 
+    def formula_batches(self) -> tuple[FormulationBatch, ...]:
+        return tuple(
+            b
+            for b in (self.formulas, self.variants, *self.combinations)
+            if b is not None
+        )
+
     def formula_batch(self, permit: str) -> FormulationBatch | None:
         return next(
-            (
-                b
-                for b in (self.formulas, self.variants, self.combinations)
-                if b and permit in b.permits
-            ),
+            (b for b in self.formula_batches() if permit in b.permits),
             None,
         )
 

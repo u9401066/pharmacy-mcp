@@ -97,7 +97,9 @@ async def replay():
     harness = PharmacyHarness()
     summary = {}
     book, _ = load_profiles()
-    formulas = book.formulas.permits | book.variants.permits | book.combinations.permits
+    formulas = {
+        p: d for batch in book.formula_batches() for p, d in batch.permits.items()
+    }
     additional = [(p, "mapped", None, None) for p in formulas]
     additional.extend(
         (p, "ambiguous", None, None)
@@ -110,6 +112,13 @@ async def replay():
             "衛署藥製字第049170號",
             "衛署藥製字第019968號",
             "衛署藥製字第052586號",
+            "衛署藥製字第011493號",
+            "衛署藥製字第042436號",
+            "衛署藥製字第043792號",
+            "衛署藥製字第011059號",
+            "衛署藥製字第013965號",
+            "衛署藥製字第019847號",
+            "衛署藥製字第033222號",
         ]
     )
     for permit, expected, other, drug in [*CASES, *additional]:
@@ -156,7 +165,7 @@ async def replay():
                     "formula_basis": formulas[permit].basis,
                     "component_count": len(formulas[permit].mg_by_code),
                 }
-                if permit in book.combinations.permits
+                if any(permit in b.permits for b in book.combinations)
                 else {}
             ),
             **(

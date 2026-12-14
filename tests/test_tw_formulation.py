@@ -291,7 +291,7 @@ def test_full_combination_requires_explicit_basis_and_batch():
         extract_pdf("衛署藥製字第030982號", b"%PDF-changed", combination=True)
     old, digest = load_profiles("20261214j")
     book, _ = load_profiles("20261214d-formulas")
-    batch = book.combinations
+    batch = book.combinations[0]
     assert len(batch.permits) == 18 and old.with_formulas(batch, digest) == book
     with pytest.raises(ValueError, match="evidence type"):
         FormulationBatch.model_validate(
@@ -305,7 +305,7 @@ def test_eight_ingredient_variants_preserve_every_flavor_and_strength():
     from pharmacy_mcp.domain.models.tw_formulation import CapsuleVariants
 
     book, _ = load_profiles("20261214d-formulas")
-    item = book.combinations.permits["衛署藥製字第026510號"]
+    item = book.combinations[0].permits["衛署藥製字第026510號"]
     assert isinstance(item, CapsuleVariants)
     rows = [
         {
@@ -330,6 +330,41 @@ def test_eight_ingredient_variants_preserve_every_flavor_and_strength():
                 "marks": [*item.marks[:-1], "Each capsule contains:(night)"],
             }
         )
-    pack = book.combinations.permits["衛署藥製字第018831號"]
+    pack = book.combinations[0].permits["衛署藥製字第018831號"]
     assert pack.basis == "pack_1g" and pack.mg_by_code["2820009450"] == "25"
     assert pack.check_rows([{"處方標示": "Each gm contains:"}]) == "basis"
+
+
+def test_recheck_cannot_rewrite_old_layout_or_combine_forms():
+    old, digest = load_profiles("20261214d-formulas")
+    book, _ = load_profiles("20261214e-formulas")
+    batch = book.combinations[-1]
+    assert len(batch.permits) == 10 and old.with_formulas(batch, digest) == book
+    assert book.combinations[:-1] == old.combinations
+    prior = old.combinations[0]
+    with pytest.raises(ValueError, match="Conflicting"):
+        old.with_formulas(batch.model_copy(update={"permits": prior.permits}), digest)
+    item = batch.permits["衛署藥製字第021855號"]
+    assert item.form == "糖衣錠"
+    partial = [{"處方標示": "EACH S.C. TABLET CONTAINS:"}]
+    assert item.check_rows(partial) == "component_set"
+    assert item.model_copy(update={"form": "錠劑"}).check_rows(partial) == "basis"
+    text = PERMIT + "[成分]:每ml中含有:" + BODY + "[賦形劑]:"
+    assert pdf_formula(PERMIT, text, combination=True, recheck=True)[0] == "mL"
+    for bad in [text.replace("[賦形劑]:", ""), text.replace("HBr", "HCI"), text + text]:
+        with pytest.raises(ValueError):
+            pdf_formula(PERMIT, bad, combination=True, recheck=True)
+    with pytest.raises(ValueError):
+        pdf_formula(PERMIT, text, combination=True)
+
+
+def test_parenthesized_anhydrous_code_requires_exact_evidence():
+    permit = "衛署藥製字第046182號"
+    text = "每膠囊中含有:" + BODY.replace("Caffeine Anhydrous", "Caffeine (Anhydrous)")
+    raw = page(text).replace(PERMIT.encode(), permit.encode())
+    assert extract_formula(permit, raw, combination=True)[1]["2820009450"] == "0.25"
+    for value in [b"", b"Hydrate", b"Anhydrous"]:
+        with pytest.raises(ValueError):
+            extract_formula(
+                permit, raw.replace(b"(Anhydrous)", value), combination=True
+            )

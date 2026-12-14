@@ -17,7 +17,7 @@ Basis = Literal["capsule", "tablet", "mL", "g", "pack_1g", "pack_1.2g"]
 FORMS = {
     "pack_1g": {"散劑"},
     "pack_1.2g": {"內服顆粒劑"},
-    "capsule": {"膠囊劑"},
+    "capsule": {"膠囊劑", "微粒膠囊"},
     "tablet": {"錠劑", "糖衣錠"},
     "mL": {"內服液劑", "糖漿劑"},
     "g": {"內服顆粒劑", "散劑"},
@@ -107,10 +107,12 @@ class Formula(BaseModel):
 
     def check_rows(self, rows: list[dict[str, str]]) -> str | None:
         bases = {r["處方標示"] for r in rows}
+        allowed = MARKS[self.basis]
+        if self.form == "糖衣錠" and self.basis == "tablet":
+            allowed = allowed | {"eachs.c.tabletcontains:"}
         if (
             len(bases) != 1
-            or "".join(bases.pop().casefold().split()).replace("：", ":")
-            not in MARKS[self.basis]
+            or "".join(bases.pop().casefold().split()).replace("：", ":") not in allowed
         ):
             return "basis"
         return self.check_amounts(rows)
@@ -197,7 +199,13 @@ class CapsuleVariants(VariantFormula):
 
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    version: Literal["tw-profile/11", "tw-profile/13", "tw-profile/14", "tw-profile/16"]
+    version: Literal[
+        "tw-profile/11",
+        "tw-profile/13",
+        "tw-profile/14",
+        "tw-profile/16",
+        "tw-profile/17",
+    ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
     permits: dict[str, CapsuleVariants | VariantFormula | ExtendedFormula | Formula] = (
@@ -211,6 +219,7 @@ class FormulationBatch(BaseModel):
             "tw-profile/13": (Formula,),
             "tw-profile/14": (VariantFormula,),
             "tw-profile/16": (Formula, ExtendedFormula, CapsuleVariants),
+            "tw-profile/17": (Formula,),
         }
         if any(type(f) not in allowed[self.version] for f in self.permits.values()):
             raise ValueError("Unexpected formulation evidence type")

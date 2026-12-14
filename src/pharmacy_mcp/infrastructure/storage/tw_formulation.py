@@ -191,11 +191,18 @@ def extract_formula(
         raise ValueError("no_explicit_basis")
     header, basis = max(headers, key=lambda x: len(x[0]))
     body = body[len(header) :].removesuffix("。")
-    return basis, parse_amounts(
+    amounts = parse_amounts(
         body.removesuffix(".") if variant else body,
         variant=variant,
         combination=combination,
     )
+
+    if combination and permit == "衛署藥製字第046182號":
+        # Both documents spell the anhydrous form with parentheses.
+        if "caffeine(anhydrous)" not in body or "2820000450" not in amounts:
+            raise ValueError("unverified_caffeine_form")
+        amounts["2820009450"] = amounts.pop("2820000450")
+    return basis, amounts
 
 
 def parse_amounts(
@@ -257,7 +264,12 @@ PDF_EXTENDED: dict[Basis, tuple[str, ...]] = {
 
 
 def pdf_formula(
-    permit: str, text: str, *, extended: bool = True, combination: bool = False
+    permit: str,
+    text: str,
+    *,
+    extended: bool = True,
+    combination: bool = False,
+    recheck: bool = False,
 ) -> tuple[Basis, dict[str, str]]:
     text = unicodedata.normalize("NFKC", text)
     clean = "".join(text.split())
@@ -280,6 +292,19 @@ def pdf_formula(
             )
         if permit == "衛署藥製字第018831號":
             headings["pack_1g"] = ("【主要成分】每包(1公克)中含有:",)
+    if recheck:
+        headings = {
+            **headings,
+            "capsule": (
+                *headings["capsule"],
+                "[成分]:每粒膠囊中含有:",
+                "【成份】每粒膠囊中含",
+                "【成分】:每粒膠囊內含",
+            ),
+            "mL": (*headings["mL"], "[成分]:每ml中含有:"),
+            "tablet": (*headings["tablet"], "【成分】每錠含:"),
+            "g": (*headings.get("g", ()), "【成分】每公克中含有:"),
+        }
     matches = [
         (heading, basis)
         for basis, items in headings.items()
@@ -292,11 +317,12 @@ def pdf_formula(
     section = first.split(heading)[1]
     if extended:
         section = section.removeprefix(permit)
-    parts = re.split(
-        r"其他成分\(賦形劑\)|【適應症】|【賦形劑】|【作用】|適應症:|賦形劑:|〔適應症〕",
-        section,
-        maxsplit=1,
+    end = (
+        r"其他成分\(賦形劑\)|【適應症】|【賦形劑】|【作用】|適應症:|賦形劑:|〔適應症〕"
     )
+    if recheck:
+        end += r"|\[賦形劑\]:|【劑型】"
+    parts = re.split(end, section, maxsplit=1)
     if len(parts) != 2:
         raise ValueError("pdf_end")
     amounts = parse_amounts(parts[0], combination=combination)
@@ -323,11 +349,16 @@ CHECKED_PDFS = {
 
 
 def extract_pdf(
-    permit: str, payload: bytes, *, extended: bool = True, combination: bool = False
+    permit: str,
+    payload: bytes,
+    *,
+    extended: bool = True,
+    combination: bool = False,
+    recheck: bool = False,
 ) -> tuple[Basis, dict[str, str]]:
     if not payload.startswith(b"%PDF-") or len(payload) > 10485760:
         raise ValueError("pdf_format")
-    mode = "-layout"
+    mode = "-raw" if recheck else "-layout"
     if combination and permit in CHECKED_PDFS:
         expected, mode = CHECKED_PDFS[permit]
         if sha256(payload).hexdigest() != expected:
@@ -342,5 +373,9 @@ def extract_pdf(
     if combination and not result.stdout.strip():
         raise ValueError("no_pdf_text")
     return pdf_formula(
-        permit, result.stdout.decode(), extended=extended, combination=combination
+        permit,
+        result.stdout.decode(),
+        extended=extended,
+        combination=combination,
+        recheck=recheck,
     )
