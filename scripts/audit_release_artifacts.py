@@ -223,6 +223,8 @@ def main() -> int:
                 "tw_gap_history.py",
                 "tw_completeness.py",
                 "tw_profile_gaps.py",
+                "tw_profile_replay.py",
+                "tw_profile_verify.py",
             ):
                 path = f"{ARTIFACT_STEM}-{expected_version}/scripts/{file}"
                 expected = (PROJECT_ROOT / "scripts" / file).read_bytes()

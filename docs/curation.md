@@ -1276,6 +1276,32 @@ uv run python scripts/tw_history_inventory.py .cache/tw/r4.db .cache/tw/r11.db .
 
 [固定群組](architecture/audits/tw-profile-gaps-r4-v71.json)由 1,226 增至 1,227/1,402（87.45% → 87.52%），缺漏 86、含混 89，零退步。[494 例](architecture/audits/tw-profile-cases-r11-v71.json)僅上述兩例變更。沿用[上游重取紀錄](architecture/audits/tw-20261214-selection-v70.json)及 r11、健保 r2。[完整度](architecture/audits/tw-20261214-completeness-r11-v71.json)仍未達標。新映射的 017425 也缺至少一項單一標的，合計 928 張。研究終點缺口 8、未解差異 6、未連 PMID 的配對 7。
 
+### Target followup
+
+執行下方 tw_completeness.py 後，在本機 worklist.json 讀取 `target_followup`。從所有已映射產品的 mechanisms 和 materials 建立清單，再逐證比對既有按 TFDA 原始碼計算的 unknown_targets。集合不同、重複或證據不一致即停止。固定群組 1,402 張中，175 張產品尚待解析，299 張已映射且各項有單一標的，928 張已映射但至少一項沒有單一標的。三組分開計算。
+
+v71 的 928 張有 320 張僅一個待查項目，608 張有多項。清單按成分或原料、名稱、證據範圍和原料代碼分為 48 組成分、45 組原料或投入物。每組 permits 是涉及的藥證，only_gap_permits 是其中僅有該項待查的藥證。不同組可能重疊。萃取投入物不是另一個已確定的有效成分。這些數字反映核對範圍，不保證能找到唯一標的。
+
+| 成分 | 涉及藥證 | 僅該項待查 | 回查重點 |
+|---|---:|---:|---|
+| acetaminophen | 774 | 190 | 保留止痛機制尚未確立的限制 |
+| caffeine | 474 | 1 | [兩份受體研究](#receptor-studies)依暴露和研究條件分列 |
+| dl-methylephedrine | 236 | 0 | 區分直接作用與間接作用 |
+| ethenzamide | 150 | 0 | 保留 [PMID 32147623](https://pubmed.ncbi.nlm.nih.gov/32147623/) 的動物研究與標示差異 |
+| metformin | 131 | 129 | 核對各作用途徑，不選一個標的代表全部作用 |
+
+例如前兩組取聯集為 797 張。調查時依 snapshot、profile_sha256 與 cohort_sha256 回查相同版本，以 permits 中的藥證查 tw-profile。label 是機制來源鍵，section 是章節，study_pmids 僅列該項的 receptor_studies 和 experimental_evidence 所載研究。contrast 另列衝突及 PMID。空陣列不表示沒有文獻。只在工作清單內保留逐證明細。
+
+```python
+import json
+from pathlib import Path
+
+queue = json.loads(Path(".cache/readiness/worklist.json").read_text())["target_followup"]
+for group in queue["groups"][:5]:
+    print(group["name"], len(group["permits"]), len(group["only_gap_permits"]))
+    print(group.get("study_pmids"), group.get("contrast"), group["next_step"])
+```
+
 ### 固定分母驗收
 
 下方 tw_completeness.py 同步寫入本機 worklist.json 的 `profile_followup`。先比對 snapshot、profile_sha256、cohort_sha256 及 TFDA 36、37、39、43 四檔指紋，再按完整藥證字號對照 `profile` 的未配對成分。pending 每證一筆，保留圖中的來源列號、全部仿單與包裝連結、原停止原因及逐項 actions。field 指向 tw-profile 查詢的證據欄位，tfda39 表示待取件。連結無法證明已取得原文，多個連結也可能是同一份文件。

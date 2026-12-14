@@ -25,7 +25,7 @@ def digest(path):
         return hashlib.file_digest(raw, "sha256").hexdigest()
 
 
-def reconcile(db, source_file, book, cohort_codes, *, on_gap=None):
+def reconcile(db, source_file, book, cohort_codes, *, on_gap=None, on_mapped=None):
     info = metadata(db)
     source = next(item for item in info["sources"] if item["id"] == 43)
     if source["sha256"] != digest(source_file):
@@ -89,6 +89,8 @@ def reconcile(db, source_file, book, cohort_codes, *, on_gap=None):
             raise ValueError("Graph component rows differ from TFDA export")
         counts[product["mapping"]] += 1
         if product["mapping"] == "mapped":
+            if on_mapped is not None:
+                on_mapped(product)
             continue
         missing = []
         for item in components:

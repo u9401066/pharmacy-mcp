@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Prioritize mechanism research](docs/curation.md#target-followup) by counting overlapping permits and checking which receptor studies, label sections and conflicting findings are already available.
 - [Match the insert to the package](docs/curation.md#cross-checked-imprints). An agent can trace six ingredients for permit 017425. Two inserts for 009495 name different manufacturers, so product inference stops.
 - [Check chlorpheniramine stereochemistry](docs/curation.md#maleate-names) across three Taiwanese products. A fourth still lacks a specification for its licorice extract.
 - Include concurrent evidence gaps and acquisition steps in the local TFDA worklist. Verify the four reconstruction scripts in the source distribution.

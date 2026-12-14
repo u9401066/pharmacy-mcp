@@ -812,3 +812,40 @@ def test_time_uuid_roundtrip_and_incompatible_archives(tmp_path, monkeypatch):
         storage.pack(root)
     with pytest.raises(ValueError, match="Incompatible"):
         storage._archive.__wrapped__()
+
+
+def test_target_followup_distinguishes_overlap_studies_and_materials():
+    checks = runpy.run_path(str(ROOT / "scripts/tw_completeness.py"))
+    evidence = checks["target_evidence"]
+    group = checks["target_followup"]
+    ingredient = {
+        "label": "example",
+        "section": "12.1",
+        "target": None,
+        "receptor_studies": {"studies": [{"pmid": "123"}, {"pmid": "456"}]},
+    }
+    sample = {
+        "mapping": "mapped",
+        "mechanisms": {"first": ingredient, "known": {"target": "known"}},
+        "materials": {"first": {"code": "0001", "scope": "registered_extract_only"}},
+    }
+    items = list(evidence(sample))
+    assert len(items) == 2
+    assert items[0]["study_pmids"] == ["123", "456"]
+    assert items[0]["scope"] == "receptor_studies"
+    assert items[1]["kind"] == "material"
+    index = {"b": items, "a": items[:1]}
+    result = group(index, ["a", "b"])
+    assert result["permits"] == 2
+    assert result["single_gap_permits"] == result["multiple_gap_permits"] == 1
+    first, second = result["groups"]
+    assert first["permits"] == ["a", "b"] and first["only_gap_permits"] == ["a"]
+    assert second["permits"] == ["b"] and not second["only_gap_permits"]
+    assert ingredient["target"] is None
+    with pytest.raises(ValueError, match="Unresolved"):
+        list(evidence(dict(sample, mapping="ambiguous")))
+    with pytest.raises(ValueError, match="permit set"):
+        group(index, ["a", "c"])
+    for invalid in ([], items * 2, [dict(items[0], study_pmids=[])]):
+        with pytest.raises(ValueError, match="target evidence"):
+            group(dict(index, b=invalid), ["a", "b"])

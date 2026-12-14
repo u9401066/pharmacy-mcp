@@ -35,6 +35,8 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Match the insert to the package](docs/curation.md#cross-checked-imprints). An agent can trace six ingredients for permit 017425. Two inserts for 009495 name different manufacturers, so product inference stops.
 
+[Prioritize mechanism research](docs/curation.md#target-followup) by counting overlapping permits and checking which receptor studies, label sections and conflicting findings are already available.
+
 [Interaction follow-up](docs/architecture/ddi-evidence.md#current-follow-up) links 14 open questions to the next evidence needed. Nine have supplementary sources.
 
 [Historical insert inventory](docs/curation.md#history-inventory) covers all 182 unresolved permits in v66. Three of 89 PDF links repeat a file for the same permit.

@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[依成分安排藥理研究](../docs/curation.md#target-followup)。928 張未指定單一標的的藥證中，320 張僅一項待查，608 張有多項。可追查既有受體研究、仿單章節與未解差異。
+
 [從仿單與外盒核對藥證](../docs/curation.md#cross-checked-imprints)。上讚感冒液可查六項成分。免風寧液有兩版製造廠記載，保留兩份原文差異，暫停整證推論。
 
 [核對氯苯那敏的立體化學](../docs/curation.md#maleate-names)。永信風咳液、派感膠囊與咳精散可查標示成分。陽生感冒液仍缺甘草萃取物規格。

@@ -174,6 +174,94 @@ def followup(raw, product, gap):
     }
 
 
+def target_evidence(product):
+    """Index evidence already present without assigning a single target."""
+    if product["mapping"] != "mapped":
+        raise ValueError("Unresolved profile in target queue")
+    for name, item in product["mechanisms"].items():
+        if item["target"] is not None:
+            continue
+        experimental = item.get("experimental_evidence", {})
+        studies = item.get("receptor_studies", {})
+        scope = (
+            "receptor_studies"
+            if studies
+            else experimental.get("source_type")
+            or item.get("evidence_scope")
+            or "mechanism"
+        )
+        yield {
+            "kind": "ingredient",
+            "name": name,
+            "scope": scope,
+            "label": item["label"],
+            "contrast": {k: item["contrast"][k] for k in ("status", "pmid")}
+            if item.get("contrast")
+            else None,
+            "additional_source_id": item.get("additional_source", {}).get("id"),
+            "section": item["section"],
+            "study_pmids": sorted(
+                {
+                    s["pmid"]
+                    for group in (studies, experimental)
+                    for s in group.get("studies", [])
+                }
+            ),
+            "next_step": (
+                "查原研究的物質、受體或終點、暴露及適用族群，保留多標的和實驗限制。"
+                if studies or experimental
+                else "核對作用敘述與來源章節，另查直接標的研究。不可由成分角色推定單一標的。"
+            ),
+        }
+    for name, material in product.get("materials", {}).items():
+        if material.get("target") is None:
+            yield {
+                "kind": "material",
+                "name": name,
+                "scope": material["scope"],
+                "code": material["code"],
+                "next_step": "先確認原料規格、含量基準及分子身分，保留萃取物和投入原料的區別。",
+            }
+
+
+def target_followup(index, expected):
+    """Keep overlaps explicit and check the independent raw-code denominator."""
+    if sorted(index) != sorted(expected):
+        raise ValueError("Changed target permit set")
+    groups = {}
+    only = 0
+    for permit, items in sorted(index.items()):
+        keys = set()
+        if not items:
+            raise ValueError("Missing target evidence")
+        only += len(items) == 1
+        for item in items:
+            key = item["kind"], item["name"], item["scope"], item.get("code")
+            evidence, permits, alone = groups.setdefault(key, (item, [], []))
+            if key in keys or evidence != item:
+                raise ValueError("Duplicate or inconsistent target evidence")
+            keys.add(key)
+            permits.append(permit)
+            if len(items) == 1:
+                alone.append(permit)
+    rows = [dict(item, permits=p, only_gap_permits=a) for item, p, a in groups.values()]
+    return {
+        "permits": len(index),
+        "single_gap_permits": only,
+        "multiple_gap_permits": len(index) - only,
+        "groups": sorted(
+            rows,
+            key=lambda x: (
+                -len(x["permits"]),
+                x["kind"],
+                x["name"],
+                x["scope"],
+                x.get("code", ""),
+            ),
+        ),
+    }
+
+
 def run(args):
     fixed, fixed_hash = read(args.fixed)
     pending, queue_hash = read(args.queue)
@@ -280,12 +368,23 @@ def run(args):
         if len(exports) != 4:
             raise ValueError("Incomplete follow-up sources")
         actions = []
+        targets = {}
+
+        def capture_targets(product):
+            items = list(target_evidence(product))
+            if items:
+                targets[product["permit"]] = items
 
         def capture(raw, product, gap):
             actions.append(followup(raw, product, gap))
 
         replay = reconcile(
-            db, args.tfda43, book, set(fixed["cohort_codes"]), on_gap=capture
+            db,
+            args.tfda43,
+            book,
+            set(fixed["cohort_codes"]),
+            on_gap=capture,
+            on_mapped=capture_targets,
         )
         # The three strengths are outside r4's original 1,402, so measure
         # them separately against the same source rows in both profile versions.
@@ -425,6 +524,12 @@ def run(args):
                 "pending": actions,
             },
             unknown_targets=unknown_targets,
+            target_followup={
+                "snapshot": info["snapshot"],
+                "profile_sha256": fixed["profile_sha256"],
+                "cohort_sha256": fixed["cohort_sha256"],
+                **target_followup(targets, unknown_targets),
+            },
             raw_identifiers=raw_ambiguous,
         )
     if len(unknown_targets) > replay["mapping"]["mapped"]:

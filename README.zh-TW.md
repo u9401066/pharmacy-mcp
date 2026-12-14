@@ -27,6 +27,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [從仿單與外盒核對藥證](docs/curation.md#cross-checked-imprints)。上讚感冒液可查六項成分。免風寧液有兩版製造廠記載，保留兩份原文差異，暫停整證推論。
 
+[依成分安排藥理研究](docs/curation.md#target-followup)。928 張未指定單一標的的藥證中，320 張僅一項待查，608 張有多項。可追查既有受體研究、仿單章節與未解差異。
+
 [交互作用追查](docs/architecture/ddi-evidence.md#current-follow-up)整合 14 組待辦及下一步。九組已有補充來源，仍保留原始問題。
 
 [歷史仿單清單](docs/curation.md#history-inventory)保留第 66 版全部 182 張未解藥證。89 個歷史 PDF 連結中有 3 個指向同證相同檔案。
