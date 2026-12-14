@@ -1307,6 +1307,51 @@ cmp .cache/diff90.json "$d/tw-20261214-target-diff-r12-v90.json"
 
 [662 次查詢](architecture/audits/tw-20261214-endpoints-r12-v90.json)涵蓋全部 171 張停止案例。新欄位獨立於[固定映射](architecture/audits/tw-profile-gaps-r4-v90.json)，仍為 1,231/1,402（87.80%），85 缺漏、86 含混、零退步。[研究差異](architecture/audits/tw-20261214-target-diff-r12-v90.json)不增加任何原始研究或機制配對。[完整度](architecture/audits/tw-20261214-completeness-r12-v90.json)仍未達標。
 
+### Other precaution layouts
+
+[另六份原件](architecture/audits/tw-20261214-other-sections-r12-v90.json)列出兩次取件中相同的 13 個段落。這份紀錄只供資料維運，尚未提供查詢。43/49 的工具涵蓋率保持不變。
+
+| 藥證 | 可核對的範圍 | 下次驗收 |
+|---|---|---|
+| 000977 | 3.2.3 的心臟病與懷孕注意事項，未界定大量 | 不把 3.2 當成使用前就醫 |
+| 016490 | 第 3 節以中文數字列項，另有第 5 節警語 | 保留 20 週前後的區別與第七項的條件 |
+| 047807 | 未編章號，含 MAOI 停用期間、末期腎衰竭及透析條件 | 夜間型嗜睡與駕駛警語不得套用日間型 |
+| 033580、047884、058952 | 交互作用在第 7 節，均明寫目前尚無資訊。047884 第 4 節有過敏禁忌，另兩張第 4 節明寫目前尚無資訊 | 分開標示未提供資訊、段落未取得及明確禁忌。不得判定沒有交互作用 |
+
+在本機保留同一批 98 份原件後，用下列指令核對其中 12 份的章節雜湊。取第一個相同標題到下一個標題之間的可見文字，移除空白並以 UTF-8 計算。雜湊只驗證來源範圍，語義仍待獨立覆核。
+
+```bash
+PYTHONPATH=scripts uv run --locked python - <<'PY'
+import json, os, re
+from hashlib import sha256
+from pathlib import Path
+from tw_profile_precautions import extract, visible
+
+folder = Path(os.environ["PHARMACY_VERIFY_LABEL_DIR"])
+audits = Path("docs/architecture/audits")
+report = json.loads((audits / "tw-20261214-other-sections-r12-v90.json").read_bytes())
+base = (audits / report["source"]).read_bytes()
+assert sha256(base).hexdigest() == report["source_sha256"]
+pending = {k: v for k, v in json.loads(base)["permits"].items() if not v["items"]}
+assert pending.keys() == report["permits"].keys() and len(pending) == 6
+for permit, entry in report["permits"].items():
+    assert entry["captures"] == pending[permit]["captures"]
+    assert entry["url"] == pending[permit]["url"]
+    for tag, capture in zip(("first", "again"), entry["captures"], strict=True):
+        raw = (folder / f"precautions-{tag}-{permit}.html").read_bytes()
+        assert sha256(raw).hexdigest() == capture["sha256"] and not extract(permit, raw)
+        page = raw.decode("utf-8-sig")
+        titles = list(re.finditer('<span class="title-name"[^>]*>(.*?)</span>', page))
+        for heading, item in entry["sections"].items():
+            index = next(i for i, t in enumerate(titles) if t[1].strip() == heading)
+            body = visible(page[titles[index].end():titles[index+1].start()])
+            assert body and sha256(body.encode()).hexdigest() == item["section_sha256"]
+            if item["observations"].get("status") == "no_information_stated":
+                assert body.rstrip("。") == "目前尚無資訊"
+print(len(pending), sum(len(v["sections"]) for v in report["permits"].values()))
+PY
+```
+
 ### Reporting signals
 
 以下第 89 版重播使用 518086e。

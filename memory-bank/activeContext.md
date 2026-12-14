@@ -4,7 +4,7 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
-[第 90 版](../docs/curation.md#label-precautions)沿用 r12 與健保 r2。49 張未解電子仿單中 43 張已有獨立警語索引。固定群組仍有 85 缺漏與 86 含混，另有 7 組未連 PMID。先查第 4、5 節格式，另追原料規格及核准勘誤。
+[第 90 版](../docs/curation.md#label-precautions)沿用 r12 與健保 r2。49 張未解電子仿單中 43 張已有獨立警語索引。固定群組仍有 85 缺漏與 86 含混，另有 7 組未連 PMID。[另六份的 13 個段落](../docs/curation.md#other-precaution-layouts)已核對。下一步依章節標題與適用範圍接入查詢，另追原料規格及核准勘誤。
 
 最新[取件紀錄](../docs/architecture/audits/tw-20261214-selection-v89.json)於 22:16–22:17 UTC 確認十份 TFDA 及健保檔未異動。PMID 13059410 已回查掃描，34 筆中僅有書目的由 26 降至 25，禁止把歷史轉介數當成一般用藥人數。
 
