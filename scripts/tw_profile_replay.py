@@ -8,8 +8,12 @@ from pathlib import Path
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.tw_formulation import (
+    EXTRACT_NAME,
     BatchWithStops,
     EmbeddedFormula,
+    ExtractFormula,
+    ExtractMulti,
+    ExtractStop,
     HtmlFormula,
     HtmlVariants,
     MultiFormula,
@@ -119,7 +123,19 @@ async def replay():
         for p, v in b.stops.items()
         if not isinstance(formulas.get(p), EmbeddedFormula)
     }
-    additional.extend((p, "ambiguous", None, None) for p in stops)
+    additional.extend(
+        (
+            p,
+            "incomplete" if isinstance(stops[p], ExtractStop) else "ambiguous",
+            None,
+            None,
+        )
+        for p in stops
+    )
+    additional.extend(
+        (f"衛署藥製字第{k}號", "incomplete", None, None)
+        for k in ("011298", "022716", "031083")
+    )
     additional.extend(
         (p, "ambiguous", None, None)
         for p in [
@@ -203,7 +219,8 @@ async def replay():
             doc = formulas[permit]
             if (
                 product.get("formulation") != doc.model_dump(mode="json")
-                or len(product["mechanisms"]) != len(doc.mg_by_code)
+                or len(product["mechanisms"]) + len(product.get("materials", {}))
+                != len(doc.mg_by_code)
                 or not any(
                     source.version == doc.document_sha256 for source in response.sources
                 )
@@ -215,7 +232,9 @@ async def replay():
         ):
             raise ValueError("Missing attachment citation")
         if isinstance(formulas.get(permit), VariantFormula) or (
-            isinstance(formulas.get(permit), (PrintedFormula, MultiFormula))
+            isinstance(
+                formulas.get(permit), (PrintedFormula, MultiFormula, ExtractFormula)
+            )
             and doc.marks
         ):
             groups = product["variant_rows"]
@@ -232,6 +251,7 @@ async def replay():
                 (
                     PageFormula,
                     MultiFormula,
+                    ExtractFormula,
                     ReconciledFormula,
                     SaltFormula,
                     EmbeddedFormula,
@@ -289,6 +309,25 @@ async def replay():
             ) or not any("順序不代表版本" in w for w in response.warnings):
                 raise ValueError(f"Missing document set for {permit}")
             multi["documents"] = [d.document_sha256 for d in entry.documents]
+        if isinstance(entry, (ExtractFormula, ExtractMulti)):
+            material = product["materials"][EXTRACT_NAME]
+            context = material["context_only"]
+            if (
+                material["glycyrrhizin_mg"] is not None
+                or EXTRACT_NAME in product["mechanisms"]
+                or any(
+                    q["query"] == EXTRACT_NAME for q in product["interaction_queries"]
+                )
+                or not any("不含該萃取物" in w for w in response.warnings)
+                or not any(
+                    s.version == context["document_sha256"] and s.uri == context["url"]
+                    for s in response.sources
+                )
+                or isinstance(entry, ExtractFormula)
+                and not any(s.version == entry.latest_sha256 for s in response.sources)
+            ):
+                raise ValueError("Unbounded material inference")
+            multi["materials"] = product["materials"]
         summary[permit] = {
             **multi,
             **(
@@ -323,6 +362,7 @@ async def replay():
                     formulas.get(permit),
                     (
                         MultiFormula,
+                        ExtractFormula,
                         PageFormula,
                         EmbeddedFormula,
                         ReconciledFormula,

@@ -10,8 +10,12 @@ from typing import Annotated, Any, Literal
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from pharmacy_mcp.domain.models.tw_formulation import (
+    EXTRACT_CODE,
+    EXTRACT_NAME,
     BatchWithStops,
     EmbeddedFormula,
+    ExtractBatch,
+    ExtractFormula,
     FormulaSource,
     FormulationBatch,
     HtmlBatch,
@@ -400,6 +404,7 @@ class Profiles(Strict):
         "tw-profile/24",
         "tw-profile/25",
         "tw-profile/26",
+        "tw-profile/27",
     ]
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
@@ -632,6 +637,7 @@ class Profiles(Strict):
                 ("tw-profile/23", "tw-profile/24"),
                 ("tw-profile/24", "tw-profile/25"),
                 ("tw-profile/25", "tw-profile/26"),
+                ("tw-profile/26", "tw-profile/27"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
             or bool(self.variants)
@@ -647,6 +653,7 @@ class Profiles(Strict):
                     "tw-profile/24",
                     "tw-profile/25",
                     "tw-profile/26",
+                    "tw-profile/27",
                 }
             )
             or len(self.combinations)
@@ -659,6 +666,7 @@ class Profiles(Strict):
                 "tw-profile/24": 6,
                 "tw-profile/25": 7,
                 "tw-profile/26": 8,
+                "tw-profile/27": 9,
             }.get(batch.version, 0)
             or (
                 self.product_checks is not None
@@ -669,6 +677,7 @@ class Profiles(Strict):
             or (batch.version == "tw-profile/23") != isinstance(batch, HtmlBatch)
             or (batch.version == "tw-profile/25") != isinstance(batch, PdfBatch)
             or (batch.version == "tw-profile/26") != isinstance(batch, MultiBatch)
+            or (batch.version == "tw-profile/27") != isinstance(batch, ExtractBatch)
             or batch.base_sha256 != base_sha256
         ):
             raise ValueError("Mismatched formulation baseline")
@@ -701,6 +710,10 @@ class Profiles(Strict):
         code_index = {
             code: name for name, item in self.ingredients.items() for code in item.names
         }
+        if isinstance(batch, ExtractBatch):
+            if EXTRACT_CODE in code_index or EXTRACT_NAME in self.ingredients:
+                raise ValueError("Material cannot be a molecular ingredient")
+            code_index[EXTRACT_CODE] = EXTRACT_NAME
         for item in batch.permits.values():
             names = {code_index.get(code) for code in item.mg_by_code}
             if None in names or len(names) != len(item.mg_by_code):
@@ -730,6 +743,7 @@ class Profiles(Strict):
                 "tw-profile/24",
                 "tw-profile/25",
                 "tw-profile/26",
+                "tw-profile/27",
                 "tw-profile/16",
                 "tw-profile/17",
                 "tw-profile/18",
@@ -796,6 +810,10 @@ class Profiles(Strict):
             for ingredient, item in self.ingredients.items()
             for code, spelling in item.names.items()
         }
+        batch = self.formula_batch(record["permit"])
+        # A botanical material is identified only for evidence-bound permits.
+        if isinstance(batch, ExtractBatch):
+            crosswalk[EXTRACT_CODE] = (normalize(EXTRACT_NAME), EXTRACT_NAME)
         for edge in edges:
             if edge["source"] != 43:
                 continue
@@ -820,10 +838,10 @@ class Profiles(Strict):
                 }
             )
         known = sorted({x["ingredient"] for x in components if x["ingredient"]})
-        batch = self.formula_batch(record["permit"])
         formula = batch.permits[record["permit"]] if batch else None
         variant = isinstance(formula, VariantFormula) or (
-            isinstance(formula, (PrintedFormula, MultiFormula)) and bool(formula.marks)
+            isinstance(formula, (PrintedFormula, MultiFormula, ExtractFormula))
+            and bool(formula.marks)
         )
         conflict = None
         if batch and formula:
@@ -925,8 +943,10 @@ class Profiles(Strict):
                     }
             else:
                 result["formulation_stop"] = conflict or reason
-        if not formula and reason == "ambiguous":
+        if not formula and reason in ("ambiguous", "incomplete"):
             for prior in self.combinations:
+                if reason == "incomplete" and not isinstance(prior, ExtractBatch):
+                    continue
                 if isinstance(prior, BatchWithStops) and (
                     stop := prior.stops.get(record["permit"])
                 ):
@@ -944,6 +964,22 @@ class Profiles(Strict):
         if reason != "mapped":
             return result
         for name in known:
+            if name == EXTRACT_NAME and isinstance(batch, ExtractBatch) and formula:
+                result["materials"] = {
+                    name: {
+                        "code": EXTRACT_CODE,
+                        "scope": "registered_extract_only",
+                        "basis": formula.basis,
+                        "extract_mg": formula.mg_by_code[EXTRACT_CODE],
+                        "species": None,
+                        "extraction_ratio": None,
+                        "glycyrrhizin_mg": None,
+                        "molecular_identity": None,
+                        "ddi_status": "not_assessed",
+                        "context_only": batch.context.model_dump(mode="json"),
+                    }
+                }
+                continue
             item = self.ingredients[name]
             source = self.mechanism_sources.get(item.label)
             result["mechanisms"][name] = {
@@ -1010,7 +1046,23 @@ def compare_profiles(left: Record, right: Record) -> Record:
                     else None,
                 }
             )
+    materials = left.get("materials", {}).keys() | right.get("materials", {}).keys()
     return {
+        **(
+            {
+                "materials": [
+                    {
+                        "name": name,
+                        "same_registered_material": name in left.get("materials", {})
+                        and name in right.get("materials", {}),
+                        "same_molecular_composition": None,
+                    }
+                    for name in sorted(materials)
+                ]
+            }
+            if materials
+            else {}
+        ),
         "status": "research_only",
         "components": rows,
         "therapeutic_equivalence": "not_assessed",

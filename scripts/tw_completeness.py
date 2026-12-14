@@ -9,6 +9,11 @@ from pathlib import Path
 from curation import bind_current, read, validate
 from tw_profile_gaps import digest, reconcile
 
+from pharmacy_mcp.domain.models.tw_formulation import (
+    EXTRACT_CODE,
+    EXTRACT_NAME,
+    ExtractBatch,
+)
 from pharmacy_mcp.domain.models.tw_graph import normalize
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 from pharmacy_mcp.infrastructure.storage.tw_facts import coverage_rows
@@ -119,6 +124,8 @@ def run(args):
             for key, item in book.ingredients.items()
             for code, spelling in item.names.items()
         }
+        if any(isinstance(b, ExtractBatch) for b in book.combinations):
+            crosswalk[EXTRACT_CODE] = (normalize(EXTRACT_NAME), EXTRACT_NAME)
         seen = set()
         names = defaultdict(set)
         row_by_permit = defaultdict(list)
@@ -156,7 +163,7 @@ def run(args):
             p
             for p in cohort - unresolved
             if any(
-                book.ingredients[crosswalk[c][1]].target is None
+                c == EXTRACT_CODE or book.ingredients[crosswalk[c][1]].target is None
                 for c in row_by_permit[p]
             )
         )

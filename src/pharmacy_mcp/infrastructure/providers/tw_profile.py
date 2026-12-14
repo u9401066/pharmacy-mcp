@@ -16,6 +16,7 @@ from pharmacy_mcp.domain.models.response import (
     SourceReference,
 )
 from pharmacy_mcp.domain.models.tw_formulation import (
+    ExtractBatch,
     FormulationBatch,
     HtmlBatch,
     MultiBatch,
@@ -65,6 +66,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214j-formulas",
         "20261214k-formulas",
         "20261214l-formulas",
+        "20261214m-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -77,6 +79,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 "20261214i-formulas": HtmlBatch,
                 "20261214k-formulas": PdfBatch,
                 "20261214l-formulas": MultiBatch,
+                "20261214m-formulas": ExtractBatch,
             }
             model = models.get(key, FormulationBatch)
             book = book.with_formulas(
@@ -200,7 +203,23 @@ class TaiwanProfileProvider:
                     stop["document_sha256"],
                 )
                 warnings.append(p["permit"] + " 暫停映射。" + stop["next_step"])
+            for material in p.get("materials", {}).values():
+                ctx = material["context_only"]
+                cite(
+                    "NCCIH · Licorice Root · " + ctx["section"],
+                    ctx["url"],
+                    ctx["document_sha256"],
+                )
+                warnings.append(
+                    "甘草萃取物僅按登記名稱及標示重量比對，物種、萃取比例與甘草酸含量未確認。NCCIH 僅供背景參照。交互作用查詢不含該萃取物，不得推定安全或等效。"
+                )
             if formula := p.get("formulation"):
+                if formula.get("latest_sha256"):
+                    cite(
+                        p["permit"] + " · " + formula["section"],
+                        formula["url"],
+                        formula["latest_sha256"],
+                    )
                 if "attachment_url" in formula:
                     cite(
                         p["permit"] + " · 有效成分圖",

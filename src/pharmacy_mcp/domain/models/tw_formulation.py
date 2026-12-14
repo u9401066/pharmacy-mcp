@@ -870,6 +870,154 @@ class MultiStop(MultiSource):
         return None if rows else "changed_row"
 
 
+EXTRACT_CODE = "9200004401"
+EXTRACT_NAME = "glycyrrhiza extract"
+EXTRACT_MARKS = [
+    f"EACH ML CONTAINS:({flavor}口味)"
+    for flavor in ("無", "薑", "桂皮", "薄荷", "草莓", "葡萄")
+]
+
+
+class ExtractContext(BaseModel):
+    """General composition limits only. This source never identifies a TW product."""
+
+    model_config = ConfigDict(extra="forbid")
+    url: Literal["https://www.nccih.nih.gov/health/licorice-root"]
+    updated: Literal["2025-04"]
+    document_sha256: Digest
+    observed_at: AwareDatetime
+    jurisdiction: Literal["US"] = "US"
+    section: Literal["Latin Names; What Do We Know About Safety?"] = (
+        "Latin Names; What Do We Know About Safety?"
+    )
+    effective_on: None = None
+
+
+class ExtractFormula(Formula):
+    section: Literal["1.1", "PDF p.1 成分"]
+    basis: Literal["mL"]
+    mg_by_code: dict[Code, Amount] = Field(min_length=6, max_length=7)
+    method: Literal["agent_page_transcription", "html_active_section"]
+    review: Literal["unreviewed"]
+    observation_sha256: Digest
+    marks: list[str] | None
+    printed_permit: str | None
+    heading: str
+    latest_sha256: Digest
+    latest_at: AwareDatetime
+
+    def compatible_form(self) -> bool:
+        if (
+            EXTRACT_CODE not in self.mg_by_code
+            or self.latest_at <= self.observed_at
+            or self.form not in ("內服液劑", "糖漿劑", "液劑")
+        ):
+            return False
+        if self.section == "1.1":
+            return (
+                self.method == "html_active_section"
+                and self.printed_permit is None
+                and self.heading
+                in {
+                    "(每mL中含有)",
+                    "每ml中含有",
+                    "每ml中含有下列成分",
+                    "EachmlContains",
+                }
+                and (
+                    self.marks is None
+                    or (
+                        self.marks == EXTRACT_MARKS
+                        and self.form == "內服液劑"
+                        and len(self.mg_by_code) == 6
+                    )
+                )
+            )
+        return (
+            self.method == "agent_page_transcription"
+            and self.marks is None
+            and self.document_sha256 == self.latest_sha256
+            and self.printed_permit is not None
+            and self.heading
+            in {"Each mL contains", "每ml中含", "每毫升含有", "Each ml contains"}
+        )
+
+    def valid_link(self, permit: str) -> bool:
+        if self.printed_permit:
+            match = re.fullmatch(r"衛署藥製字第([0-9]{5,6})號", self.printed_permit)
+            if not match or "衛署藥製字第" + match[1].zfill(6) + "號" != permit:
+                return False
+        return super().valid_link(permit)
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if self.marks:
+            return check_groups(self, self.marks, rows)
+        if {r["處方標示"] for r in rows} == {"EACH 1ML CONTAINS:"}:
+            return self.check_amounts(rows)
+        return super().check_rows(rows)
+
+
+class ExtractMulti(MultiFormula):
+    def compatible_form(self) -> bool:
+        return (
+            self.basis == "mL"
+            and self.form == "內服液劑"
+            and self.marks is None
+            and len(self.mg_by_code) == 7
+            and EXTRACT_CODE in self.mg_by_code
+            and len(self.documents) == 3
+            and all(
+                d.heading == "每ml中含有下列成分"
+                and d.variant is None
+                and d.mg_by_code == self.mg_by_code
+                for d in self.documents
+            )
+        )
+
+
+class ExtractStop(FormulaSource):
+    section: Literal["1.1", "PDF p.1"]
+    review: Literal["unreviewed"]
+    observation_sha256: Digest
+    reason: Literal[
+        "extract_name",
+        "spelling",
+        "basis_typo",
+        "flavor_scope",
+        "missing_extract",
+        "stereochemistry",
+        "amount_conflict",
+        "ingredient_conflict",
+        "abbreviation",
+        "repeated_rows",
+        "hydration",
+    ]
+    next_step: str = Field(min_length=1)
+    difference: LabelDifference | None = None
+    prior_order: PriorOrder | None = None
+
+    def conflict(self, record: dict[str, Any]) -> str | None:
+        if (
+            self.prior_order
+            and (record.get("formula_exports") or {}).get("43")
+            == self.prior_order.export
+        ):
+            return self.model_copy(
+                update={"prior_order": None, "rows_sha256": self.prior_order.digest}
+            ).conflict(record)
+        return super().conflict(record)
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if (
+            not any(r["成分代碼"] == EXTRACT_CODE for r in rows)
+            or (self.reason == "ingredient_conflict") != (self.difference is not None)
+            or self.difference
+            and not self.difference.matches(rows)
+        ):
+            return "changed_row"
+        return None
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[
@@ -885,12 +1033,15 @@ class FormulationBatch(BaseModel):
         "tw-profile/24",
         "tw-profile/25",
         "tw-profile/26",
+        "tw-profile/27",
     ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
     permits: dict[
         str,
-        MultiFormula
+        ExtractFormula
+        | ExtractMulti
+        | MultiFormula
         | PrintedFormula
         | EmbeddedFormula
         | HtmlFormula
@@ -914,7 +1065,10 @@ class FormulationBatch(BaseModel):
             raise ValueError("Missing PDF stops")
         if self.version == "tw-profile/26" and not isinstance(self, MultiBatch):
             raise ValueError("Missing multi-document stops")
+        if self.version == "tw-profile/27" and not isinstance(self, ExtractBatch):
+            raise ValueError("Missing extract context")
         allowed = {
+            "tw-profile/27": (ExtractFormula, ExtractMulti),
             "tw-profile/26": (MultiFormula,),
             "tw-profile/11": (Formula,),
             "tw-profile/13": (Formula,),
@@ -996,4 +1150,19 @@ class MultiBatch(FormulationBatch):
         return self
 
 
-BatchWithStops = PageBatch | HtmlBatch | PdfBatch | MultiBatch
+class ExtractBatch(FormulationBatch):
+    version: Literal["tw-profile/27"]
+    context: ExtractContext
+    stops: dict[str, ExtractStop] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def separate_outcomes(self) -> ExtractBatch:
+        if self.permits.keys() & self.stops.keys() or any(
+            not re.fullmatch(r"衛署藥製字第[0-9]{6}號", p) or not stop.valid_link(p)
+            for p, stop in self.stops.items()
+        ):
+            raise ValueError("Invalid or overlapping extract stops")
+        return self
+
+
+BatchWithStops = ExtractBatch | PageBatch | HtmlBatch | PdfBatch | MultiBatch

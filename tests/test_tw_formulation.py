@@ -950,3 +950,142 @@ def test_color_variants_need_two_complete_separate_documents():
     assert batch.stops["衛署藥製字第031388號"].reason == "title_conflict"
     for key in ["048647", "052574"]:
         assert batch.stops[f"衛署藥製字第{key}號"].reason == "repeated_rows"
+
+
+def test_extract_is_only_mapped_on_a_verified_product_and_not_a_ddi_query():
+    from pharmacy_mcp.application.tw_profile import build_profile
+    from pharmacy_mcp.domain.models.tw_formulation import (
+        EXTRACT_CODE,
+        EXTRACT_NAME,
+        ExtractBatch,
+    )
+    from pharmacy_mcp.domain.models.tw_profile import ProfileFilters
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_graph
+
+    book, _ = load_profiles("20261214m-formulas")
+    batch = book.combinations[-1]
+    assert isinstance(batch, ExtractBatch)
+    assert (len(batch.permits), len(batch.stops)) == (16, 13)
+    p = "衛署藥製字第011195號"
+    item = batch.permits[p]
+    names = {
+        code: spelling
+        for i in book.ingredients.values()
+        for code, spelling in i.names.items()
+    }
+    assert EXTRACT_CODE not in names
+    names[EXTRACT_CODE] = "GLYCYRRHIZA EXTRACT"
+    rows = [
+        {
+            "處方標示": "EACH ML CONTAINS:",
+            "成分代碼": code,
+            "成分名稱": names[code],
+            "含量": mg,
+            "含量描述": "",
+            "含量單位": "MG",
+        }
+        for code, mg in item.mg_by_code.items()
+    ]
+    item.rows_sha256 = rows_digest(rows)
+    record = {
+        "permit": p,
+        "facts": [],
+        "facts_truncated": False,
+        "edges_truncated": False,
+        "formula_exports": batch.exports[0],
+        "edges": [
+            {"source": 37, "attributes": {"劑型": item.form}},
+            {"source": 39, "attributes": {"insert_urls": [item.url]}},
+            *[{"source": 43, "row": i, "attributes": r} for i, r in enumerate(rows)],
+        ],
+    }
+    data = build_profile(
+        [record, record], book, load_graph(), ProfileFilters(interactor="warfarin"), 5
+    )
+    result = data["products"][0]
+    assert result["mapping"] == "mapped"
+    material = result["materials"][EXTRACT_NAME]
+    assert material["extract_mg"] == "6" and material["glycyrrhizin_mg"] is None
+    assert (
+        material["molecular_identity"] is None
+        and material["ddi_status"] == "not_assessed"
+    )
+    assert len(result["mechanisms"]) == 5 and EXTRACT_NAME not in result["mechanisms"]
+    assert len(data["ddi"]) == 10 and all(
+        q["query"] != EXTRACT_NAME for q in data["ddi"]
+    )
+    assert data["comparison"]["materials"] == [
+        {
+            "name": EXTRACT_NAME,
+            "same_registered_material": True,
+            "same_molecular_composition": None,
+        }
+    ]
+    assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
+    for change in [
+        {"permit": PERMIT},
+        {"formula_exports": {}},
+        {"facts_truncated": True},
+    ]:
+        failed = book.resolve({**record, **change})
+        assert (
+            failed["mapping"] != "mapped"
+            and "materials" not in failed
+            and not failed["interaction_queries"]
+        )
+    extract = next(r for r in rows if r["成分代碼"] == EXTRACT_CODE)
+    for field, bad in [
+        ("成分名稱", "GLYCYRRHIZINE EXTRACT"),
+        ("成分代碼", "9200004405"),
+        ("含量", "3"),
+    ]:
+        before = extract[field]
+        extract[field] = bad
+        stop = book.resolve(record)
+        assert (
+            stop["mapping"] != "mapped"
+            and not stop["mechanisms"]
+            and "materials" not in stop
+        )
+        extract[field] = before
+
+
+def test_extract_scopes_and_conflicts_are_not_interchangeable(monkeypatch):
+    from pathlib import Path
+
+    from pharmacy_mcp.domain.models.tw_formulation import ExtractFormula, ExtractMulti
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from tw_formulation_extract import amounts, parse_active
+
+    prefix = "有效成分及含量每ml中含有下列成分："
+    text = prefix + "GlycyrrhizaExtract……6mg"
+    assert amounts(PERMIT, parse_active(text)[1]) == {"9200004401": "6"}
+    for bad in [
+        text.replace("Extract", "Ext"),
+        text.replace("Glycyrrhiza", "Glycyrrhizine"),
+        text.replace("6mg", "6mcg"),
+        text.replace("每ml", "每10ml"),
+        text + "Other…1mg",
+    ]:
+        with pytest.raises(ValueError):
+            amounts(PERMIT, parse_active(bad)[1])
+    batch = load_profiles("20261214m-formulas")[0].combinations[-1]
+    formula = batch.permits["衛署藥製字第041471號"]
+    assert len(formula.marks) == 6
+    for change in [
+        {"marks": formula.marks[:-1]},
+        {"basis": "g"},
+        {"latest_at": formula.observed_at},
+    ]:
+        with pytest.raises(ValueError):
+            ExtractFormula.model_validate({**formula.model_dump(), **change})
+    multi = batch.permits["衛署藥製字第034303號"].model_dump()
+    multi["documents"][-1]["mg_by_code"]["9200004401"] = "3"
+    with pytest.raises(ValueError):
+        ExtractMulti.model_validate(multi)
+    assert (
+        batch.stops["衛署藥製字第036457號"].difference.registered_name
+        == "CARBINOXAMINE MALEATE"
+    )
+    assert batch.stops["衛署藥製字第032218號"].reason == "missing_extract"
