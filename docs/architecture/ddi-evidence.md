@@ -1,5 +1,32 @@
 # 交互作用機制圖譜與文獻回查
 
+## Hypericum
+
+同為 Xa 抑制劑，能把 rivaroxaban 的研究數字拿來回答 apixaban 嗎？查詢兩組的 research、endpoint_scope 與 open_questions。兩筆都會列為 reported，只有前者連到特定萃取物的人體試驗。
+
+```jsonl
+{"query":"apixaban","sources":["ddi-evidence"],"context":{"partner":"st. john's wort"}}
+{"query":"rivaroxaban","sources":["ddi-evidence"],"context":{"partner":"st. john's wort"}}
+```
+
+| 證據 | 可確認的範圍 | 不可推論 |
+|---|---|---|
+| [Eliquis 第 4.5 節](#endpoint-scope) | 聖約翰草列為強誘導劑範例，實測數值屬 rifampicin | 不可將該下降幅度給 apixaban 與聖約翰草 |
+| [PMID 32959922](https://pubmed.ncbi.nlm.nih.gov/32959922/) | 12 位健康受試者口服 rivaroxaban 20 mg，特定萃取物兩週後與使用前的 AUC 幾何平均比 0.76，90% CI 0.70–0.82。Xa 抑制作用曲線下面積比 0.80，90% CI 0.71–0.89 | 藥物暴露、藥效與臨床事件各有不同終點，不能將數字轉給 apixaban |
+| [PMID 30192025](https://pubmed.ncbi.nlm.nih.gov/30192025/) | 12 人完成序貫試驗，另有 macitentan 背景，摘要報告 rivaroxaban 的 AUC 與 Cmax 均減少 25% | 未合併估算。此研究保留在查核資料，未新增圖譜連結 |
+| [PMID 30739325](https://pubmed.ncbi.nlm.nih.gov/30739325/) | 低 hyperforin 製劑 Ze 117 在 20 位健康受試者的探針試驗中未見相同的 CYP3A4 與 P-gp 誘導訊號 | 製劑及受測藥物不同，不能據此排除風險 |
+| [PMID 32159869](https://pubmed.ncbi.nlm.nih.gov/32159869/) | 有 apixaban 微劑量，併用藥為 voriconazole、cobicistat 或單次 rifampicin | 單次暴露無法回答聖約翰草的持續誘導 |
+
+[2026-12-14 檢索與逐篇理由](audits/ddi-20261214-hypericum.json)補充既有待辦的歷史說明。三次搜尋各限 40 筆，依工具回傳的 retrieval.tier 分類。120 筆去重後共 113 筆。核對全部 16 筆原查詢命中及 2 筆擴展結果的摘要，另 95 筆未逐篇審讀。這 18 筆中沒有可核對的配對試驗。仍須追查同組 Hypericum 製劑、hyperforin 含量、療程、併用藥、apixaban 劑量及途徑、採樣時間與 AUC、Cmax。保留 121/128 組研究連結、7 組缺口、8 項終點及 7 組差異。
+
+重播使用 Git 工作樹。第一行只讀取凍結紀錄與內部圖譜。第二行另核對留存的五份 PubMed Search MCP 原始 JSON。第三行比較另一次搜尋。用 unified_search 逐一執行 searches 的 query、sources、limit 及 output_format，依次存為 lit-0.json 到 lit-2.json。原件另有兩次 fetch_article_details，PMID 順序及檔名見 details，均使用 JSON。新結果另存，原始回應不入庫。搜尋條件不同或來源失敗會停止。missing_from_window 只表示本次上限內未再出現。新增或排名變動須另審，程式不會修改圖譜。
+
+```sh
+uv run --locked python scripts/ddi_hypericum_replay.py
+uv run --locked python scripts/ddi_hypericum_replay.py --captures .cache/p93
+uv run --locked python scripts/ddi_hypericum_replay.py --compare .cache/new-hypericum
+```
+
 ## Psychomotor
 
 [047884 仿單選段](../curation.md#selected-sections)第 7 節明示尚無資訊，5.1.2 卻提醒 carisoprodol 與酒精、其他中樞抑制劑或影響精神的藥物併用可能有加成作用。查特定配對時須另讀研究。

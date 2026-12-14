@@ -103,6 +103,8 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Historical ingredient names](docs/curation.md#material-names) can help resolve spelling discrepancies. Cancelled permits provide historical names only. A shared code cannot establish a current supplier or an equivalent dose.
 
+[Can two factor Xa inhibitors share a study estimate?](docs/architecture/ddi-evidence.md#hypericum) Compare the human study of rivaroxaban with St John’s wort and the class warning for apixaban. Keep the measured exposure with its original drug and extract.
+
 [December 14 export check at 23:07–23:10 UTC](docs/curation.md#unchanged-exports) matched all ten TFDA files to r12 and the 225,124-row NHI index to r2. [Evidence package 2026.12.14.93](docs/curation.md#flavor-evidence) compares six permits. Ask about 036594 to see two citrus cartons with different excipient lists. Ask about 051595 to verify three amounts per packet while keeping the draft insert separate. Neither identifies a specific lot.
 
 [Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v93.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)

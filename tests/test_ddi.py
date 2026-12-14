@@ -1456,3 +1456,37 @@ async def test_joint_response_is_not_a_victim_drug_or_interaction_coefficient():
     batch["decisions"][0]["pair"][1] = "ethanol"
     with pytest.raises(ValueError, match="psychomotor"):
         EvidenceBatch.model_validate(batch)
+
+
+def test_hypericum_screen_separates_label_and_measured_victim():
+    op = runpy.run_path(str(SCRIPT.with_name("ddi_hypericum_replay.py")))
+    screen = op["load_screen"]()
+    assert op["replay"](screen)["decision"] == "keep_open"
+    screen["context_only"][0]["victim"] = "apixaban"
+    with pytest.raises(ValueError, match="research scope"):
+        op["replay"](screen)
+
+    baseline = {
+        "query": "hypericum",
+        "limit": 2,
+        "ranks": [["1", "exact"], ["2", "broad"]],
+    }
+    sample = {
+        "tool": "unified_search",
+        "search_status": {"state": "completed", "failed_sources": []},
+        "source_metadata": {"pubmed": {"logical_query": "hypericum"}},
+        "broadening": {"requested_limit": 2},
+        "articles": [
+            {"source": "pubmed", "pmid": k, "retrieval": {"tier": "exact"}}
+            for k in ("2", "3")
+        ],
+    }
+    assert op["search_delta"](baseline, sample) == {
+        "changed": True,
+        "new": ["3"],
+        "missing_from_window": ["1"],
+        "tier_changed": ["2"],
+    }
+    sample["search_status"]["failed_sources"] = ["pubmed"]
+    with pytest.raises(ValueError, match="Incomparable"):
+        op["search_delta"](baseline, sample)

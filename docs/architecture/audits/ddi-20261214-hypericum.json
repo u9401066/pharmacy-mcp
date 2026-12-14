@@ -1,0 +1,894 @@
+{
+  "graph_snapshot": "c5c8123e770b3763e2c2a436865a01f1de76705c8e0b993518133122351f1bbe",
+  "scope_sha256": "94fe1fe65fe6b9301ba13d13e20cf90a810e2c4c9d78d0c39f604c12921bf2b7",
+  "claim": "71dbc3c54c7591e7",
+  "pair": [
+    "st. john's wort",
+    "apixaban"
+  ],
+  "scope": "human_pair_specific_pk",
+  "decision": "keep_open",
+  "review": "agent_abstract_screen_only",
+  "source": "PubMed Search MCP 0.12.0",
+  "searches": [
+    {
+      "source": {
+        "filename": "lit-0.json",
+        "observed_at": "2026-12-14T23:23:30.688700+00:00",
+        "sha256": "365f2df4f6081db18df7567941fca0d7846b18d2b62b08aba4a96db3db77e336"
+      },
+      "query": "(Hypericum OR hyperforin OR \"St John’s wort\" OR \"St Johns wort\" OR \"St. John’s wort\" OR \"LI 160\" OR \"Ze 117\") AND (apixaban OR Eliquis OR BMS-562247 OR \"factor Xa inhibitor\" OR DOAC OR DOACs OR \"direct oral anticoagulants\")",
+      "sources": "pubmed",
+      "limit": 40,
+      "output_format": "json",
+      "exact_count": 4,
+      "ranks": [
+        [
+          "34445237",
+          "exact"
+        ],
+        [
+          "42432791",
+          "exact"
+        ],
+        [
+          "31795773",
+          "exact"
+        ],
+        [
+          "20584229",
+          "exact"
+        ],
+        [
+          "30739325",
+          "broad"
+        ],
+        [
+          "12424553",
+          "broad"
+        ],
+        [
+          "38684848",
+          "broad"
+        ],
+        [
+          "19015839",
+          "broad"
+        ],
+        [
+          "37029349",
+          "broad"
+        ],
+        [
+          "39684380",
+          "broad"
+        ],
+        [
+          "32211986",
+          "broad"
+        ],
+        [
+          "31742659",
+          "broad"
+        ],
+        [
+          "39236592",
+          "broad"
+        ],
+        [
+          "36395608",
+          "broad"
+        ],
+        [
+          "25963330",
+          "broad"
+        ],
+        [
+          "35294606",
+          "broad"
+        ],
+        [
+          "28885074",
+          "broad"
+        ],
+        [
+          "26384487",
+          "broad"
+        ],
+        [
+          "19585471",
+          "broad"
+        ],
+        [
+          "11518078",
+          "broad"
+        ],
+        [
+          "34515077",
+          "broad"
+        ],
+        [
+          "16342849",
+          "broad"
+        ],
+        [
+          "28502251",
+          "broad"
+        ],
+        [
+          "16737673",
+          "broad"
+        ],
+        [
+          "29846749",
+          "broad"
+        ],
+        [
+          "33972911",
+          "broad"
+        ],
+        [
+          "30536388",
+          "broad"
+        ],
+        [
+          "19909690",
+          "broad"
+        ],
+        [
+          "15487805",
+          "broad"
+        ],
+        [
+          "12784536",
+          "broad"
+        ],
+        [
+          "11209989",
+          "broad"
+        ],
+        [
+          "21053786",
+          "broad"
+        ],
+        [
+          "10357718",
+          "broad"
+        ],
+        [
+          "12132961",
+          "broad"
+        ],
+        [
+          "12602839",
+          "broad"
+        ],
+        [
+          "8704522",
+          "broad"
+        ],
+        [
+          "12132965",
+          "broad"
+        ],
+        [
+          "12189216",
+          "broad"
+        ],
+        [
+          "11221494",
+          "broad"
+        ],
+        [
+          "15671504",
+          "broad"
+        ]
+      ]
+    },
+    {
+      "source": {
+        "filename": "lit-1.json",
+        "observed_at": "2026-12-14T23:23:34.990905+00:00",
+        "sha256": "14679613643792d88b489b91151f547402d779233b5c55bd3490880f9f3acd7e"
+      },
+      "query": "(Hypericum OR hyperforin OR \"St Johns wort\") AND (rivaroxaban OR edoxaban OR dabigatran OR apixaban) AND (volunteer OR clinical trial OR pharmacokinetics)",
+      "sources": "pubmed",
+      "limit": 40,
+      "output_format": "json",
+      "exact_count": 7,
+      "ranks": [
+        [
+          "34445237",
+          "exact"
+        ],
+        [
+          "30192025",
+          "exact"
+        ],
+        [
+          "32959922",
+          "exact"
+        ],
+        [
+          "31795773",
+          "exact"
+        ],
+        [
+          "25137168",
+          "exact"
+        ],
+        [
+          "17520107",
+          "exact"
+        ],
+        [
+          "16541195",
+          "exact"
+        ],
+        [
+          "37138193",
+          "broad"
+        ],
+        [
+          "28210454",
+          "broad"
+        ],
+        [
+          "29295790",
+          "broad"
+        ],
+        [
+          "28064110",
+          "broad"
+        ],
+        [
+          "28122753",
+          "broad"
+        ],
+        [
+          "19015839",
+          "broad"
+        ],
+        [
+          "29411879",
+          "broad"
+        ],
+        [
+          "32624982",
+          "broad"
+        ],
+        [
+          "35294606",
+          "broad"
+        ],
+        [
+          "37963759",
+          "broad"
+        ],
+        [
+          "36442576",
+          "broad"
+        ],
+        [
+          "16640452",
+          "broad"
+        ],
+        [
+          "39236592",
+          "broad"
+        ],
+        [
+          "30536388",
+          "broad"
+        ],
+        [
+          "38806518",
+          "broad"
+        ],
+        [
+          "12570773",
+          "broad"
+        ],
+        [
+          "11155492",
+          "broad"
+        ],
+        [
+          "37063288",
+          "broad"
+        ],
+        [
+          "24033566",
+          "broad"
+        ],
+        [
+          "28377273",
+          "broad"
+        ],
+        [
+          "25511254",
+          "broad"
+        ],
+        [
+          "21848657",
+          "broad"
+        ],
+        [
+          "16342849",
+          "broad"
+        ],
+        [
+          "26156546",
+          "broad"
+        ],
+        [
+          "16973193",
+          "broad"
+        ],
+        [
+          "22924417",
+          "broad"
+        ],
+        [
+          "26876610",
+          "broad"
+        ],
+        [
+          "25678043",
+          "broad"
+        ],
+        [
+          "12445866",
+          "broad"
+        ],
+        [
+          "15041470",
+          "broad"
+        ],
+        [
+          "19223175",
+          "broad"
+        ],
+        [
+          "14709617",
+          "broad"
+        ],
+        [
+          "16320199",
+          "broad"
+        ]
+      ]
+    },
+    {
+      "source": {
+        "filename": "lit-2.json",
+        "observed_at": "2026-12-14T23:23:39.336669+00:00",
+        "sha256": "72e9d49bb6f31d050740718887eb377167fd078f4f7c464223336543caf090fe"
+      },
+      "query": "(apixaban OR Eliquis) AND (microdose OR cocktail) AND (induction OR inducer OR herbal OR drug interactions)",
+      "sources": "pubmed",
+      "limit": 40,
+      "output_format": "json",
+      "exact_count": 7,
+      "ranks": [
+        [
+          "36870039",
+          "exact"
+        ],
+        [
+          "34273071",
+          "exact"
+        ],
+        [
+          "30828771",
+          "exact"
+        ],
+        [
+          "40290437",
+          "exact"
+        ],
+        [
+          "32159869",
+          "exact"
+        ],
+        [
+          "37778107",
+          "exact"
+        ],
+        [
+          "39218046",
+          "exact"
+        ],
+        [
+          "31030372",
+          "broad"
+        ],
+        [
+          "31269280",
+          "broad"
+        ],
+        [
+          "38180321",
+          "broad"
+        ],
+        [
+          "37980924",
+          "broad"
+        ],
+        [
+          "28676335",
+          "broad"
+        ],
+        [
+          "38196431",
+          "broad"
+        ],
+        [
+          "36281394",
+          "broad"
+        ],
+        [
+          "28440204",
+          "broad"
+        ],
+        [
+          "31089975",
+          "broad"
+        ],
+        [
+          "24697979",
+          "broad"
+        ],
+        [
+          "31599871",
+          "broad"
+        ],
+        [
+          "22746245",
+          "broad"
+        ],
+        [
+          "29437963",
+          "broad"
+        ],
+        [
+          "28279251",
+          "broad"
+        ],
+        [
+          "32960820",
+          "broad"
+        ],
+        [
+          "38057072",
+          "broad"
+        ],
+        [
+          "40262011",
+          "broad"
+        ],
+        [
+          "11043",
+          "broad"
+        ],
+        [
+          "24277644",
+          "broad"
+        ],
+        [
+          "37897124",
+          "broad"
+        ],
+        [
+          "34934565",
+          "broad"
+        ],
+        [
+          "31378995",
+          "broad"
+        ],
+        [
+          "30209126",
+          "broad"
+        ],
+        [
+          "10886171",
+          "broad"
+        ],
+        [
+          "29798783",
+          "broad"
+        ],
+        [
+          "25377080",
+          "broad"
+        ],
+        [
+          "27653758",
+          "broad"
+        ],
+        [
+          "31505618",
+          "broad"
+        ],
+        [
+          "31653627",
+          "broad"
+        ],
+        [
+          "34155947",
+          "broad"
+        ],
+        [
+          "34075813",
+          "broad"
+        ],
+        [
+          "27149680",
+          "broad"
+        ],
+        [
+          "22722590",
+          "broad"
+        ]
+      ]
+    }
+  ],
+  "details": [
+    {
+      "source": {
+        "filename": "details-0.json",
+        "observed_at": "2026-12-14T23:24:11.606859+00:00",
+        "sha256": "61c608741340ec0c60444fbdf70a525423916f3eae70975c86c826801d4d58be"
+      },
+      "pmids": [
+        "32959922",
+        "30192025",
+        "32159869",
+        "30828771",
+        "30739325",
+        "34445237",
+        "29411879",
+        "40290437",
+        "34273071",
+        "36870039"
+      ]
+    },
+    {
+      "source": {
+        "filename": "more-0.json",
+        "observed_at": "2026-12-14T23:33:26.065498+00:00",
+        "sha256": "141c9e2324c37ebb053cdd2a417a01c68201abbcb989bb4c2763679b6f163dc1"
+      },
+      "pmids": [
+        "42432791",
+        "31795773",
+        "20584229",
+        "25137168",
+        "17520107",
+        "16541195",
+        "37778107",
+        "39218046"
+      ]
+    }
+  ],
+  "unique_pmids": 113,
+  "exact_unique": 16,
+  "screened": 18,
+  "direct_primary_pmids": [],
+  "papers": {
+    "32959922": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32959922/",
+      "title": "Effects of Hypericum perforatum (St John's wort) on the pharmacokinetics and pharmacodynamics of rivaroxaban in humans.",
+      "first_author": "Scholz Irene",
+      "year": "2021",
+      "doi": "10.1111/bcp.14553",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "abstract_sha256": "b15ce675ec1180b95c03213dde99f8ab41093aec2aab1d80d0f7a3e1609575b7",
+      "retrieval": "exact",
+      "excluded_as": "other_victim",
+      "reason": "12 位健康受試者，口服 rivaroxaban 20 mg，特定 Hypericum 萃取物使用兩週的前後比較。CYP3A4、P-gp 表型同時改變，不能拆分兩條路徑對個別藥物的貢獻。"
+    },
+    "30192025": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30192025/",
+      "title": "Rivaroxaban and macitentan can be coadministered without dose adjustment but the combination of rivaroxaban and St John's wort should be avoided.",
+      "first_author": "Huppertz Andrea",
+      "year": "2018",
+      "doi": "10.1111/bcp.13757",
+      "publication_types": [
+        "Clinical Trial, Phase I",
+        "Journal Article"
+      ],
+      "abstract_sha256": "78ff5eb27dddf8d40c37616e30011d747da67d1124c3cd0af9635238c0d4f665",
+      "retrieval": "exact",
+      "excluded_as": "other_victim",
+      "reason": "12 人完成第一期序貫研究。測量 rivaroxaban、macitentan 和 midazolam 探針。聖約翰草誘導階段另有 macitentan 背景，不能視為 apixaban 單一配對。"
+    },
+    "32159869": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32159869/",
+      "title": "Application of a microdosed cocktail of 3 oral factor Xa inhibitors to study drug-drug interactions with different perpetrator drugs.",
+      "first_author": "Mikus Gerd",
+      "year": "2020",
+      "doi": "10.1111/bcp.14277",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "abstract_sha256": "51d30c7fad658938493531c1ef5351672f16df4c18d6bc7e267481d31b07bc3c",
+      "retrieval": "exact",
+      "excluded_as": "other_perpetrator",
+      "reason": "三組各 6 位健康受試者。三種 Xa 抑制劑微劑量分別配 voriconazole、cobicistat 或單次 rifampicin。不能把單次給藥當成長期誘導。"
+    },
+    "30828771": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30828771/",
+      "title": "Microdosed Cocktail of Three Oral Factor Xa Inhibitors to Evaluate Drug-Drug Interactions with Potential Perpetrator Drugs.",
+      "first_author": "Mikus Gerd",
+      "year": "2019",
+      "doi": "10.1007/s40262-019-00749-1",
+      "publication_types": [
+        "Journal Article",
+        "Randomized Controlled Trial",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "abstract_sha256": "c03aff5a43915c5773f68efd9ab87a77f662e068db00e6fc083c15a3921ede81",
+      "retrieval": "exact",
+      "excluded_as": "other_perpetrator",
+      "reason": "18 人交叉試驗使用 ketoconazole，研究的是抑制劑與三種微劑量 Xa 抑制劑。"
+    },
+    "30739325": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30739325/",
+      "title": "No Clinically Relevant Interactions of St. John's Wort Extract Ze 117 Low in Hyperforin With Cytochrome P450 Enzymes and P-glycoprotein.",
+      "first_author": "Zahner Catherine",
+      "year": "2019",
+      "doi": "10.1002/cpt.1392",
+      "publication_types": [
+        "Clinical Trial, Phase I",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "abstract_sha256": "e16c7e884b6e8792f19574db50ac3b9bda066e811af490dc6ce9f1b8980e46e5",
+      "retrieval": "expanded",
+      "excluded_as": "probe_only",
+      "reason": "低 hyperforin 製劑 Ze 117，20 位健康受試者。CYP3A4 與 P-gp 探針未見相同的誘導訊號，無 apixaban 專屬結果。不可外推其他萃取物或否定類別警語。"
+    },
+    "34445237": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34445237/",
+      "title": "The Clinical Significance of Drug-Food Interactions of Direct Oral Anticoagulants.",
+      "first_author": "Grześk Grzegorz",
+      "year": "2021",
+      "doi": "10.3390/ijms22168531",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "abstract_sha256": "ffb5d6bea8ecf0a1267eeb22b197c579cac5f36254456751bfbea828f6f783cf",
+      "retrieval": "exact",
+      "excluded_as": "review",
+      "reason": "口服抗凝劑與食物交互作用綜述。"
+    },
+    "29411879": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29411879/",
+      "title": "Understanding drug interactions with St John's wort (Hypericum perforatum L.): impact of hyperforin content.",
+      "first_author": "Chrubasik-Hausmann Sigrun",
+      "year": "2019",
+      "doi": "10.1111/jphp.12858",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "abstract_sha256": "305363644b5e74f3e39982f4171d3679ee4fdf468823c78a6c5864f351fbb368",
+      "retrieval": "expanded",
+      "excluded_as": "review",
+      "reason": "彙整 hyperforin 暴露與製劑差異，不能用於推算特定配對的安全閾值。"
+    },
+    "40290437": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40290437/",
+      "title": "Effect of the frequently used antiepileptic drugs carbamazepine, gabapentin, and pregabalin on the pharmacokinetics of edoxaban and other oral factor xa inhibitors in healthy volunteers.",
+      "first_author": "Lenard Alexander",
+      "year": "2025",
+      "doi": "10.3389/fphar.2025.1542063",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "abstract_sha256": "8d714a39955bbcd0073d68d2660cb88d4449d16770ef4a8df3eaddeea285036a",
+      "retrieval": "exact",
+      "excluded_as": "other_perpetrator",
+      "reason": "抗癲癇藥達穩態時比較微劑量 Xa 抑制劑。治療劑量資料屬 edoxaban，誘導劑為 carbamazepine。"
+    },
+    "34273071": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34273071/",
+      "title": "Perpetrator Characteristics of Azole Antifungal Drugs on Three Oral Factor Xa Inhibitors Administered as a Microdosed Cocktail.",
+      "first_author": "Rohr Brit Silja",
+      "year": "2022",
+      "doi": "10.1007/s40262-021-01051-9",
+      "publication_types": [
+        "Journal Article",
+        "Randomized Controlled Trial",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "abstract_sha256": "49b7b14c82c05986398bfaa0e288380cc596fe324d25b6b94d49147b0dda868c",
+      "retrieval": "exact",
+      "excluded_as": "other_perpetrator",
+      "reason": "六種 azole 與微劑量 apixaban、edoxaban、rivaroxaban 交叉試驗。"
+    },
+    "36870039": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36870039/",
+      "title": "Effect of Clarithromycin, a Strong CYP3A and P-glycoprotein Inhibitor, on the Pharmacokinetics of Edoxaban in Healthy Volunteers and the Evaluation of the Drug Interaction with Other Oral Factor Xa Inhibitors by a Microdose Cocktail Approach.",
+      "first_author": "Lenard Alexander",
+      "year": "2024",
+      "doi": "10.1007/s10557-023-07443-2",
+      "publication_types": [
+        "Journal Article",
+        "Clinical Trial",
+        "Research Support, Non-U.S. Gov't"
+      ],
+      "abstract_sha256": "f676b56b312a8647de3c5eeb78941ac1995f205577302c9caa7dc73d7c6c4af4",
+      "retrieval": "exact",
+      "excluded_as": "other_perpetrator",
+      "reason": "Clarithromycin 與微劑量 apixaban 等比較。60 mg 組為 edoxaban。"
+    },
+    "42432791": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42432791/",
+      "title": "Assessment of community pharmacists' knowledge, attitudes, awareness, and practice-related responses regarding oral anticoagulants in the Northern West Bank, Palestine: a cross-sectional study.",
+      "first_author": "Alayyad Hanan M",
+      "year": "2026",
+      "doi": "10.1186/s40780-026-00607-w",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "abstract_sha256": "43a221528d84310233b4daa79735036d3f570ecde1e198b37dc3ff4beeb230a0",
+      "retrieval": "exact",
+      "excluded_as": "survey",
+      "reason": "社區藥師知識與執業情境橫斷面調查，無人體藥物暴露測量。"
+    },
+    "31795773": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31795773/",
+      "title": "Clinically relevant drug interactions between newer antidepressants and oral anticoagulants.",
+      "first_author": "Spina Edoardo",
+      "year": "2020",
+      "doi": "10.1080/17425255.2020.1700952",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "abstract_sha256": "8cc0b82a3034c504528648e3ca5e1a04d4a74be98370f18ef4834e29341b114d",
+      "retrieval": "exact",
+      "excluded_as": "review",
+      "reason": "抗憂鬱劑與抗凝劑交互作用綜述。"
+    },
+    "20584229": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20584229/",
+      "title": "Drug and dietary interactions of the new and emerging oral anticoagulants.",
+      "first_author": "Walenga J M",
+      "year": "2010",
+      "doi": "10.1111/j.1742-1241.2009.02286.x",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ],
+      "abstract_sha256": "a63ddaaacca1ae4072f1beb9ba2edf387743ec2fbd656708bbf961eb5060af9b",
+      "retrieval": "exact",
+      "excluded_as": "review",
+      "reason": "口服抗凝劑藥物及飲食交互作用綜述。"
+    },
+    "25137168": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25137168/",
+      "title": "[Review of pharmacological interactions of oral anticancer drugs provided at pharmacy department].",
+      "first_author": "Sánchez Gómez E",
+      "year": "2014",
+      "doi": "10.7399/fh.2014.38.4.1157",
+      "publication_types": [
+        "English Abstract",
+        "Journal Article",
+        "Review"
+      ],
+      "abstract_sha256": "eba2a9fb68154af10c33e762822b327b827d52af7acb628c597f15cd4e7eef7f",
+      "retrieval": "exact",
+      "excluded_as": "review",
+      "reason": "口服抗癌藥交互作用回顧。"
+    },
+    "17520107": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17520107/",
+      "title": "Gateways to clinical trials.",
+      "first_author": "Bayes Miriam",
+      "year": "2007",
+      "doi": "",
+      "publication_types": [
+        "Bibliography",
+        "Journal Article"
+      ],
+      "abstract_sha256": "9d8fe2caf0188e1252cacefdbce1c99bdeeb9264a6eb5d8ed627e382744e734e",
+      "retrieval": "exact",
+      "excluded_as": "bibliography",
+      "reason": "試驗書目索引，藥名並列無法確定共同暴露。"
+    },
+    "16541195": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16541195/",
+      "title": "Gateways to clinical trials.",
+      "first_author": "Bayés M",
+      "year": "2006",
+      "doi": "",
+      "publication_types": [
+        "Bibliography",
+        "Journal Article"
+      ],
+      "abstract_sha256": "625bc73ab6efcc25a5970ed9171ba5e87b8099443dfb560e440eb4d41b5c3351",
+      "retrieval": "exact",
+      "excluded_as": "bibliography",
+      "reason": "試驗書目索引，缺少同組配對測量。"
+    },
+    "37778107": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37778107/",
+      "title": "Involvement of multiple cytochrome P450 isoenzymes in drug interactions between ritonavir and direct oral anticoagulants.",
+      "first_author": "Tamemoto Yuta",
+      "year": "2023",
+      "doi": "10.1016/j.dmpk.2023.100498",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "abstract_sha256": "5c8e60442be5ffb96136c9b124ddd76b1692204abdd4cd82a59caa24bf13bbe6",
+      "retrieval": "exact",
+      "excluded_as": "other_model",
+      "reason": "Ritonavir 與口服抗凝劑的體外代謝評估。"
+    },
+    "39218046": {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39218046/",
+      "title": "In vitro assessment of inhibitory effects of kinase inhibitors on CYP2C9, 3A and 1A2: Prediction of drug-drug interaction risk with warfarin and direct oral anticoagulants.",
+      "first_author": "Jin Shasha",
+      "year": "2024",
+      "doi": "10.1016/j.ejps.2024.106884",
+      "publication_types": [
+        "Journal Article"
+      ],
+      "abstract_sha256": "217451202ecf2ac961f73a666eca2896993f660d6f5ebf131a7af7d16584ef36",
+      "retrieval": "exact",
+      "excluded_as": "other_model",
+      "reason": "激酶抑制劑的體外 CYP 抑制與交互作用預測。"
+    }
+  },
+  "context_only": [
+    {
+      "pmid": "32959922",
+      "victim": "rivaroxaban",
+      "subjects": 12,
+      "comparison": "after_before_induction",
+      "auc_gmr": 0.76,
+      "auc_ci90": [
+        0.7,
+        0.82
+      ],
+      "cmax_gmr": 0.86,
+      "cmax_ci90": [
+        0.76,
+        0.97
+      ],
+      "factor_xa_inhibition_auec_gmr": 0.8,
+      "auec_ci90": [
+        0.71,
+        0.89
+      ]
+    },
+    {
+      "pmid": "30192025",
+      "victim": "rivaroxaban",
+      "subjects": 12,
+      "background": "macitentan",
+      "reported_auc_decrease_percent": 25,
+      "reported_cmax_decrease_percent": 25
+    }
+  ],
+  "unresolved_variables": [
+    "Hypericum preparation",
+    "hyperforin exposure",
+    "duration",
+    "apixaban dose and route",
+    "concurrent drugs",
+    "sampling window",
+    "apixaban AUC and Cmax"
+  ],
+  "next_step": "追查指明 Hypericum 製劑、hyperforin 含量、給藥途徑及 apixaban 暴露的研究組。",
+  "limitation": "每次上限 40，擴展結果僅選兩筆補讀。未完整評讀所有命中及全文。不可回填 apixaban 數值、推定無交互作用或指定劑量。"
+}

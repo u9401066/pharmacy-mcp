@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[聖約翰草補查](../docs/architecture/ddi-evidence.md#hypericum)仍缺同組 apixaban 暴露。查不同製劑、hyperforin 劑量、共用藥與採樣期間，勿跨 Xa 抑制劑移用數值。
+
 [第 93 版](../docs/curation.md#flavor-evidence)保留 036594 同口味衝突。續查同證核准版本、039977 分組鍵、051595 兩份核准處方。維持 171 張未解與 7 組原始研究缺口。
 
 [036594 口味差異](../docs/curation.md#flavor-labels)已核對 10 個包裝連結。查第 3、4 份柑橘盒的核准版本及適用期間，禁止指定實際批次。未寫入第 92 版套件。
