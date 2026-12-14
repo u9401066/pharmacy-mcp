@@ -665,3 +665,105 @@ def test_recall_rows_keep_distinct_batches_and_notice_names(graph, tmp_path):
     assert (
         change["observed_count_delta"] == 1 and change["attributes"]["產品"] == "近名"
     )
+
+
+def test_unchanged_receipt_binds_both_exports_and_databases(graph, tmp_path):
+    import runpy
+    import sqlite3
+    from contextlib import closing
+    from pathlib import Path
+
+    from pharmacy_mcp.infrastructure.storage.nhi_index import (
+        _CSV_FIELDS,
+        NHI_DATASET_URL,
+        NHIIndex,
+    )
+
+    script = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/tw_refresh.py")
+    )
+    selected = tmp_path / "selected"
+    when = "2026-12-14T04:00:00+00:00"
+    observations = [
+        {
+            "source": i,
+            "url": f"https://data.fda.gov.tw/data/opendata/export/{i}/csv",
+            "retrieved_at": when,
+            "last_modified": None,
+        }
+        for i in SOURCES
+    ]
+    retrieval = tmp_path / "retrieval.json"
+    retrieval.write_text(json.dumps(observations))
+    script["prepare"](graph, tmp_path, tmp_path, selected, set())
+    nhi = tmp_path / "nhi.csv"
+    with nhi.open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=_CSV_FIELDS.values())
+        writer.writeheader()
+        writer.writerow(
+            {
+                "藥品代號": "A000000001",
+                "藥品英文名稱": "Example",
+                "支付價": "1",
+                "有效起日": "1150101",
+                "有效迄日": "9991231",
+            }
+        )
+    db = tmp_path / "nhi.db"
+    NHIIndex(db, auto_download=False).build_from_csv(nhi)
+    log = tmp_path / "nhi-retrieval.json"
+    log.write_text(json.dumps({"url": NHI_DATASET_URL, "retrieved_at": when}))
+
+    def write(out):
+        script["unchanged"](graph, tmp_path, selected, db, out)
+
+    out = tmp_path / "receipt.json"
+    write(out)
+    receipt = json.loads(out.read_bytes())
+    assert receipt.pop("nhi")["received_sha256"] == script["sha"](nhi)
+    selection = selected / "selection.json"
+    assert receipt == json.loads(selection.read_bytes())
+    with pytest.raises(FileExistsError):
+        write(out)
+    rejected = tmp_path / "bad.json"
+
+    def reject(message):
+        with pytest.raises(ValueError, match=message):
+            write(rejected)
+        assert not rejected.exists()
+
+    def changed(file, data, message):
+        prior = file.read_bytes()
+        file.write_bytes(data)
+        reject(message)
+        file.write_bytes(prior)
+
+    changed(
+        retrieval, json.dumps(observations + observations[:1]).encode(), "duplicate"
+    )
+    changed(
+        retrieval,
+        json.dumps(
+            [{**observations[0], "url": "https://example.test"}, *observations[1:]]
+        ).encode(),
+        "Unverified TFDA",
+    )
+    changed(
+        log,
+        json.dumps({"url": NHI_DATASET_URL, "retrieved_at": "2026-12-14"}).encode(),
+        "UTC offset",
+    )
+    changed(
+        log,
+        json.dumps({"url": "https://example.test", "retrieved_at": when}).encode(),
+        "unverified NHI",
+    )
+    changed(nhi, b"changed", "unverified NHI")
+    for folder in (tmp_path, selected):
+        changed(folder / "tfda-43.csv", b"changed", "Changed TFDA")
+    receipt["sources"][0]["status"] = "retained_truncated_zip"
+    changed(selection, json.dumps(receipt).encode(), "selection mismatch")
+    with closing(sqlite3.connect(db)) as conn:
+        conn.execute("DELETE FROM nhi_drugs")
+        conn.commit()
+    reject("count mismatch")

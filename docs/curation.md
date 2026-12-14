@@ -1517,6 +1517,25 @@ cmp .cache/azole-replay.json src/pharmacy_mcp/data/tw_azole_history_20261214.jso
 - PHARMACY_VERIFY_LABEL_DIR 保留兩份既有 panel-文件指紋.html。當期頁、按連結順序的五件包裝與歷史原件用 group-{first,again}-049170- 加 0.html、1.pdf 至 5.pdf 及 h0.pdf 存入。暫存 hook 核對兩版處方來源、四份電子頁、五份包裝與歷史檔的兩次指紋。歷史掃描件換版需重新判讀。
 - [重取十份 TFDA 與健保](architecture/audits/tw-20261214-selection-v81.json)均與 r12 及健保 r2 相同。只有隨包證據更新至 2026.12.14.81。[495 例](architecture/audits/tw-profile-cases-r12-v81.json)只有此證改變。[固定群組](architecture/audits/tw-profile-gaps-r4-v81.json)從 1,230 增至 1,231/1,402，85 缺漏、86 含混，無退步。[完整度](architecture/audits/tw-20261214-completeness-r12-v81.json)仍有 932 張已映射藥證的部分成分缺單一標的，較前版多此證。
 
+以 warfarin 為查詢對象，八個成分中只有 acetaminophen 命中這版的交互作用圖譜，連至 [15752384](https://pubmed.ncbi.nlm.nih.gov/15752384/)、[17145598](https://pubmed.ncbi.nlm.nih.gov/17145598/)、[17461702](https://pubmed.ncbi.nlm.nih.gov/17461702/)、[21191575](https://pubmed.ncbi.nlm.nih.gov/21191575/)。049170 的 300 mg 是每粒含量。保留研究各組的每日用量，產品的 `label_daily_mg`、`same_daily_amount` 均為 null，`product_effect` 為 `not_established`。其餘七項沒有命中，無法據此排除交互作用。
+
+### Unchanged exports
+
+每次下載都保留本次取得的原件與觀測紀錄。以下重播 [v81 的取件結果](architecture/audits/tw-20261214-selection-v81.json)。準備 r12、健保 r2，以及同一批原始目錄的十件 tfda-編號.csv、retrieval.json、nhi.csv、nhi-retrieval.json。前者的 TFDA 觀測清單依匯出順序記錄 source、url、retrieved_at、last_modified。後者記錄健保原件的來源與下載完成時間，本次取件時以本機寫檔完成時間記錄。重播沿用該次觀測，不能改填重播時間。
+
+```json
+{"url":"https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001","retrieved_at":"2026-12-14T19:31:22.722748+00:00"}
+```
+
+```bash
+uv run --locked python scripts/tw_refresh.py select .cache/tw/r12.db .cache/p68/verified .cache/p78/raw .cache/v81-selected
+uv run --locked python scripts/tw_refresh.py unchanged .cache/tw/r12.db .cache/p78/raw .cache/v81-selected .cache/nhi/r2.db .cache/v81-receipt.json
+cmp .cache/v81-receipt.json docs/architecture/audits/tw-20261214-selection-v81.json
+```
+
+- 第二步重新讀取兩庫與原件。TFDA 的十份原件、選用檔與圖譜指紋必須逐一相同，並核對上期快照、固定網址及本次選用紀錄。健保核對官方資料集、索引格式、實際筆數和原始 CSV 指紋。觀測時間必須附時區，輸出檔不得存在。
+- 來源重複、舊檔遞補、截斷或內容變動皆停止。變更時另作新快照與差異稽核。這項重播只能證實本機原件與紀錄相符，無法獨立認證取件時間、保證上游已更新或推出生效日。重播成功不增加覆蓋率。
+
 ### 固定分母驗收
 
 [健保歷史品名線索](source-discovery.md#nhi-title-leads)在同一份本機 worklist.json 的 nhi_title_leads。按 36、37 檔案與前後健保指紋核對，分開比對名稱和處方。

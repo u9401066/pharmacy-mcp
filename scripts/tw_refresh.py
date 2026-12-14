@@ -13,6 +13,11 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from pharmacy_mcp.domain.models.tw_facts import ANTIBIOTIC_SCOPE, indication_text
+from pharmacy_mcp.infrastructure.storage.nhi_index import (
+    NHI_DATASET_URL,
+    NHI_INDEX_SCHEMA_VERSION,
+    NHI_RESOURCE_ID,
+)
 from pharmacy_mcp.infrastructure.storage.tw_facts import vocabulary_bytes
 from pharmacy_mcp.infrastructure.storage.tw_graph import (
     PERMIT,
@@ -79,6 +84,77 @@ def prepare(db_path, old, new, directory, retain):
         json.dumps({"previous_snapshot": info["snapshot"], "sources": report}, indent=2)
         + "\n"
     )
+
+
+def check_nhi(database):
+    with closing(connect(database)) as db:
+        info = dict(db.execute("SELECT * FROM metadata"))
+        count = db.execute("SELECT count(*) FROM nhi_drugs").fetchone()[0]
+        if not count or count != int(info["row_count"]):
+            raise ValueError("NHI index count mismatch")
+        return info
+
+
+def observed(value):
+    if not isinstance(value, str) or datetime.fromisoformat(value).tzinfo is None:
+        raise ValueError("Missing observation time with UTC offset")
+    return value
+
+
+def unchanged(database, incoming, selected, nhi_database, output):
+    """Recreate a receipt from local observations, never from a prior receipt."""
+    with closing(connect(database)) as db:
+        info = metadata(db)
+    records = json.loads((incoming / "retrieval.json").read_bytes())
+    if [r["id"] for r in info["sources"]] != list(SOURCES) or [
+        r["source"] for r in records
+    ] != list(SOURCES):
+        raise ValueError("Missing, reordered or duplicate TFDA observation")
+    rows = []
+    for prior, record in zip(info["sources"], records, strict=True):
+        key = prior["id"]
+        url = f"https://data.fda.gov.tw/data/opendata/export/{key}/csv"
+        if record["url"] != url or "retained_from" in prior:
+            raise ValueError(f"Unverified TFDA source {key}")
+        file = f"tfda-{key}.csv"
+        digest = prior["sha256"]
+        if sha(incoming / file) != digest or sha(selected / file) != digest:
+            raise ValueError(f"Changed TFDA export {key}")
+        rows.append(
+            {
+                "source": key,
+                "url": url,
+                "retrieved_at": observed(record["retrieved_at"]),
+                "last_modified": record["last_modified"],
+                "previous_sha256": digest,
+                "received_sha256": digest,
+                "selected_sha256": digest,
+                "status": "unchanged",
+            }
+        )
+    receipt = {"previous_snapshot": info["snapshot"], "sources": rows}
+    if receipt != json.loads((selected / "selection.json").read_bytes()):
+        raise ValueError("TFDA selection mismatch")
+    index = check_nhi(nhi_database)
+    data = incoming / "nhi.csv"
+    observation = json.loads((incoming / "nhi-retrieval.json").read_bytes())
+    if (
+        index["resource_id"] != NHI_RESOURCE_ID
+        or index["schema_version"] != NHI_INDEX_SCHEMA_VERSION
+        or index["source_url"] != NHI_DATASET_URL
+        or observation["url"] != NHI_DATASET_URL
+        or index["sha256"] != sha(data)
+    ):
+        raise ValueError("Changed or unverified NHI export")
+    receipt["nhi"] = {
+        "retrieved_at": observed(observation["retrieved_at"]),
+        "url": NHI_DATASET_URL,
+        "received_sha256": index["sha256"],
+        "bytes": data.stat().st_size,
+        "status": "unchanged",
+    }
+    with output.open("x") as dest:
+        dest.write(json.dumps(receipt, indent=2) + "\n")
 
 
 def comparison(path, hashes, permit, current):
@@ -287,6 +363,12 @@ def main():
     for arg in ("database", "old", "incoming", "output"):
         s.add_argument(arg, type=Path)
     s.add_argument("--retain", nargs="+", type=int, default=[])
+    u = sub.add_parser(
+        "unchanged",
+        help="Rebuild a receipt only for byte-identical TFDA and NHI observations",
+    )
+    for arg in ("database", "incoming", "selected", "nhi_database", "output"):
+        u.add_argument(arg, type=Path)
     e = sub.add_parser("extract")
     for arg in ("folder", "pages", "previous", "output"):
         e.add_argument(arg, type=Path)
@@ -297,6 +379,10 @@ def main():
     args = parser.parse_args()
     if args.cmd == "replay":
         asyncio.run(replay(args.snapshot, args.batch, args.output))
+    elif args.cmd == "unchanged":
+        unchanged(
+            args.database, args.incoming, args.selected, args.nhi_database, args.output
+        )
     elif args.cmd == "select":
         prepare(args.database, args.old, args.incoming, args.output, set(args.retain))
     else:

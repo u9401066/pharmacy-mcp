@@ -14,6 +14,8 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 [What does a blank prescription field mean?](docs/curation.md#grouped-prescription) Permit 049170 has seven blank row markers. A single TFDA table heading and two insert versions explicitly give the per-capsule basis for all eight ingredients. The original fields remain blank.
 
+Querying 049170 with warfarin links acetaminophen to four studies. The 300 mg strength is per capsule. Daily exposure and the other seven interactions remain unknown. [Replay the download record](docs/curation.md#unchanged-exports) against the ten TFDA exports and NHI CSV.
+
 [Does the linked PDF belong to this permit?](docs/curation.md#azole-history) A TFDA history link under injectable 026698 opens a PDF printed with 026308, a cancelled tablet permit. The shared ingredient code cannot resolve this discrepancy. Agents can inspect both registrations, package markings and source fingerprints.
 
 [Where does the insert describe the mechanism?](docs/curation.md#itraconazole-solutions) Two Taiwan itraconazole inserts report no information in section 10.1. Section 10.2 and earlier PDFs describe an in vitro effect. Agents can distinguish oral solution, IV concentrate and mixed solution. Four of five permits now resolve.

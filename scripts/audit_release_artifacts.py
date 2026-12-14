@@ -303,6 +303,7 @@ def main() -> int:
             "tw_profile_gaps.py",
             "tw_profile_replay.py",
             "tw_profile_verify.py",
+            "tw_refresh.py",
         ):
             path = f"{ARTIFACT_STEM}-{expected_version}/scripts/{file}"
             expected = (PROJECT_ROOT / "scripts" / file).read_bytes()

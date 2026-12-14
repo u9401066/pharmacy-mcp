@@ -8435,7 +8435,9 @@ def test_changed_package_image_requires_new_review(monkeypatch, tmp_path):
 def test_group_basis_does_not_fill_export_rows_or_survive_drift():
     from copy import deepcopy
 
-    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.application.tw_profile import build_profile
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch, ProfileFilters
+    from pharmacy_mcp.infrastructure.providers.ddi import load_graph
     from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
     # r12 TFDA 36/37/39/43 projection, retaining original row ids and blank markers.
@@ -8630,6 +8632,19 @@ def test_group_basis_does_not_fill_export_rows_or_survive_drift():
     assert group["printed_mg"]["2808000100"] == "300"
     assert sum(not c["raw"]["處方標示"] for c in product["components"]) == 7
     assert product["components"] == before["components"]
+    # This product has a per-capsule strength only. Keep the study arms separate.
+    data = build_profile(
+        [record], book, load_graph(), ProfileFilters(interactor="warfarin"), 10
+    )
+    lookups = {item["query"]: item for item in data["ddi"]}
+    assert len(lookups) == 8
+    assert {name for name, item in lookups.items() if item["result"]["claims"]} == {
+        "acetaminophen"
+    }
+    scope = lookups["acetaminophen"]["study_scope"]
+    assert len(scope["study_daily_mg"]) == 4
+    assert scope["label_daily_mg"] is None and scope["same_daily_amount"] is None
+    assert scope["product_effect"] == "not_established"
     for key, value in [
         ("處方標示", "Each capsule contains："),
         ("含量", "60.1"),

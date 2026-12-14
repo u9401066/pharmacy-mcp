@@ -9,6 +9,7 @@ from pathlib import Path
 
 from curation import bind_current, read, validate
 from tw_profile_gaps import digest, reconcile
+from tw_refresh import check_nhi
 
 from pharmacy_mcp.domain.models.tw_formulation import (
     ALUMINUM_CODES,
@@ -70,15 +71,6 @@ def compare(before, after):
             "missing": len(after["listed"] - after[field]),
         }
     return counts
-
-
-def check_nhi(database):
-    with closing(connect(database)) as db:
-        info = dict(db.execute("SELECT * FROM metadata"))
-        count = db.execute("SELECT count(*) FROM nhi_drugs").fetchone()[0]
-        if not count or count != int(info["row_count"]):
-            raise ValueError("NHI index count mismatch")
-        return info
 
 
 def blockers(report):

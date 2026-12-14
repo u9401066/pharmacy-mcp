@@ -12,6 +12,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [七列處方標示空白，能確認每粒成分嗎？](docs/curation.md#grouped-prescription) 049170 的詳細處方只有一個每膠囊表頭。兩版同證仿單都明列八項含量，查詢保留原始空欄與包裝限制。
 
+以 049170 和 warfarin 實查，八項中只有 acetaminophen 命中四篇研究。每粒 300 mg 無法推得每日用量，其他七項未命中仍屬未知。[重播取件紀錄](docs/curation.md#unchanged-exports)可核對十份 TFDA 與健保原件是否變動。
+
 [同成分且由官方連結的 PDF，能直接引用嗎？](docs/curation.md#azole-history) 026698 是凍晶注射劑，歷史 PDF 首頁卻印著 026308，一張已註銷的膜衣錠藥證。Agent 可查兩份登記、包裝標示、版本與原件指紋，並保留衝突。
 
 [仿單第 10.1 節寫無資訊，還能查到機轉嗎？](docs/curation.md#itraconazole-solutions) 兩張 itraconazole 液劑在第 10.2 節及歷史 PDF 有體外證據。獨立群組從 2/5 增至 4/5。

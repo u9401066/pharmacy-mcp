@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[每批更新](../docs/curation.md#unchanged-exports)保留 TFDA 與健保取件紀錄。來源內容相同才能重建未變動紀錄。049170 對 warfarin 只有 acetaminophen 命中，不能用每粒含量推算研究日量。
+
 [v81](../docs/curation.md#grouped-prescription) 只映射 049170 仿單每粒組成。未解 171 證、222 項來源追查，另有 932 張已映射藥證須查標的。029862、048659 的詳細處方也缺登記單位，不得照仿單補填。500 粒裝仍待查適用版本。資料套件 2026.12.14.81，台灣圖譜 r12、健保 r2。
 
 [四張 azole](../docs/curation.md#azole-history) 仍停止。026698 歷史 PDF 印 026308，後者登記劑型不同，不能轉移其註銷狀態。下一步查 TFDA 核准原件、裝量和勘誤。
