@@ -126,6 +126,8 @@ exclude = [
     "/docs/architecture/audits/tw-duplicates-r4-v9.json",
     "/docs/superpowers",
     "/htmlcov",
+    # Internal planning notes stay in Git. Keep locked builds and source ledgers.
+    "/memory-bank",
     "/scripts/hooks",
     "/scripts/check_source_health.py",
     "/fetch_data_wcf.py",

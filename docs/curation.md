@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第二十五版](architecture/audits/tw-profile-gaps-r4-v25.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第二十六版](architecture/audits/tw-profile-gaps-r4-v26.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v25.json .cache/v25-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v24.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v26.json .cache/v26-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v25.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -212,7 +212,7 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r8.db .cache/cases
 
 ### 同一藥證的多組處方
 
-第三版起的逐次查詢重播報告及已被後續版本取代的第六、八至十六及二十三版缺口報告、第八至二十四版逐次完整度報告、r6 至 r10 快照報告、第十四版分組及第十六、十七版複方觀測表、r8 至 r10 仿單收錄報告、第十一與十三版配方觀測表及第九版重複列報告保留在 Git 和文件站，從 sdist 排除。程式、隨包知識與測試所需的基線仍收錄，套件大小門檻不變。
+第三版起的逐次查詢重播報告及已被後續版本取代的第六、八至十六及二十三版缺口報告、第八至二十四版逐次完整度報告、r6 至 r10 快照報告、第十四版分組及第十六、十七版複方觀測表、r8 至 r10 仿單收錄報告、第十一與十三版配方觀測表及第九版重複列報告保留在 Git 和文件站，從 sdist 排除。Memory Bank 的開發筆記保留在 Git，不放入 sdist。程式、隨包知識與測試所需的基線仍收錄，套件大小門檻不變。
 
 [重抓紀錄](architecture/audits/tw-20261214-recheck-r11.json)顯示 TFDA 十份檔案及健保 225,124 列均與 r11、r2 的輸入一致。沿用本機庫，抓取時間不代表資料生效日。[第十四版](architecture/audits/tw-profile-gaps-r4-v14.json)隨包增加 14 張逐證配方，1,019 → 1,033/1,402（73.68%），無退步。219 張缺成分，150 張含混。這是成分映射，734 張已映射藥證仍有標的未定。
 
@@ -418,16 +418,42 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/case
 cmp .cache/cases25.json docs/architecture/audits/tw-profile-cases-r11-v25.json
 ```
 
+### 同一藥證有多份仿單時
+
+[第二十六版](architecture/audits/tw-profile-gaps-r4-v26.json)從 1,121 增至 1,130/1,402（80.60%），零退步。剩 158 張成分未完全對照、114 張含混。831 張已映射產品仍有未知或多重標的。沿用 TFDA r11、健保 r2、交互作用證據。此比例只描述固定群組的成分對照。
+
+[19 張藥證的來源記錄](architecture/audits/tw-multi-r11-v26.json)包含 46 個連結及 41 種檔案雜湊，兩次觀測逐檔一致。Agent 逐欄轉錄第一頁，未獨立覆核。只有各份分別具備相同基準、完整成分及精確含量，且與兩版登記列相符，才提供共通成分。不能用其他文件補缺欄。離線查詢綁定已觀測版本，不能確定網站後續是否更新。讀取 `formulation.documents` 或 `page_stop.documents` 全部引文，外層 `url` 為第一筆連結，沒有優先權。
+
+以 `{"query":"衛署藥製字第013666號","sources":["tw-profile"]}` 查詢。下列證號除 009495 為內衛藥製字外，均為衛署藥製字。
+
+| 證號末六碼 | 共通成分或停止原因 |
+|---|---|
+| 013666 | 登記「銳利」、兩份仿單「銳立」。僅按藥證比對黃、白兩組，均為每錠 acetaminophen 500 mg。保留兩個列號，賦形劑不同，不合計、不當作同義品名或替代藥 |
+| 016387、012193、033941、035200、048425 | 每毫升。016387 六個連結只有三種內容，不能當作六份獨立證據 |
+| 006428、019968、034828 | 分別按每糖衣錠、每公克、每粒膠囊。019968 兩份各列九項成分 |
+| 009495、006130、022197、042367 | 主成分界線、證號、頁面完整性或計量基準不足 |
+| 017008、020163、031388、032245 | 拼字、立體型、品名或含量差異。031388 的安速風達感冒液與感風痛友感冒液尚無核定變更日期 |
+| 048647、052574 | 同一標記下列重複，不能依賦形劑口味替登記列分組 |
+
+[364 項查詢](architecture/audits/tw-profile-cases-r11-v26.json)核對每份引文。舊 349 項有 345 項不變，006428、013666、019968 新增映射，009495 補上停止原因。新增 15 項。將兩次原件依清單順序從 0 起存為 `first-<完整證號>-<序號>.pdf`、`latest-<完整證號>-<序號>.pdf`。重建會檢查原件指紋與已保存轉錄，未重新判讀像素。歷史版本的查詢範例請在對應 Git 版本執行。
+
+```bash
+uv run --locked python scripts/tw_formulation_multi.py .cache/tw/r4.db .cache/tw/r11.db .cache/pdf26 .cache/formulas26.json
+cmp .cache/formulas26.json src/pharmacy_mcp/data/tw_profile_formulations_20261214l.json
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases26.json
+cmp .cache/cases26.json docs/architecture/audits/tw-profile-cases-r11-v26.json
+```
+
 ### 固定分母驗收
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第二十四版、第二十五版。第二步固定第二十五版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v25.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第二十五版、第二十六版。第二步固定第二十六版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v26.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v25.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v26.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

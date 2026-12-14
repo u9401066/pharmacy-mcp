@@ -18,6 +18,7 @@ from pharmacy_mcp.domain.models.response import (
 from pharmacy_mcp.domain.models.tw_formulation import (
     FormulationBatch,
     HtmlBatch,
+    MultiBatch,
     PageBatch,
     PdfBatch,
 )
@@ -63,6 +64,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214i-formulas",
         "20261214j-formulas",
         "20261214k-formulas",
+        "20261214l-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -74,6 +76,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 "20261214f-formulas": PageBatch,
                 "20261214i-formulas": HtmlBatch,
                 "20261214k-formulas": PdfBatch,
+                "20261214l-formulas": MultiBatch,
             }
             model = models.get(key, FormulationBatch)
             book = book.with_formulas(
@@ -170,6 +173,21 @@ class TaiwanProfileProvider:
                 else:
                     warnings.append(
                         "每錠成分已與資料列比對，未獨立覆核。六錠欄如有列出僅供核對，不推論建議劑量。"
+                    )
+            evidence_set = p.get("formulation") or p.get("page_stop") or {}
+            if documents := evidence_set.get("documents"):
+                for document in documents:
+                    cite(
+                        p["permit"] + " · " + evidence_set["section"],
+                        document["url"],
+                        document["document_sha256"],
+                    )
+                warnings.append(
+                    "同一藥證有多個連結，順序不代表版本先後。相同檔案不構成獨立證據，未確認生效日期。"
+                )
+                if p["permit"] == "衛署藥製字第013666號":
+                    warnings.append(
+                        "仿單品名「銳立」與登記「銳利」用字不同，黃錠與白錠的賦形劑不同。僅依證號核對共通有效成分，不建立品名別名。"
                     )
             if stop := p.get("page_stop"):
                 if stop.get("method") == "agent_page_transcription":

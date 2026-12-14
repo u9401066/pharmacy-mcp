@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Profile v26](docs/curation.md) compares all indexed inserts for 19 permits. It distinguishes the shared ingredient of two tablet colors (013666) from conflicting product titles (031388). Nine new mappings bring the total to 1,130/1,402 (80.60%).
+
 [Profile v25](docs/curation.md) checks 28 PDFs and adds seven formulations, reaching 1,121/1,402 (79.96%). Permit 036487 flags different antihistamines in the registry and label. Permit 050166 preserves separate day and night tablets.
 
 [Profile v24](docs/curation.md) links the embedded image on permit 032026 to six ingredients per capsule. Coverage reaches 1,114/1,402 (79.46%), leaving 288 unresolved.

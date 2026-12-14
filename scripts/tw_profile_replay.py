@@ -12,6 +12,8 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     EmbeddedFormula,
     HtmlFormula,
     HtmlVariants,
+    MultiFormula,
+    MultiSource,
     PageFormula,
     PrintedFormula,
     ReconciledFormula,
@@ -84,7 +86,6 @@ CASES = [
     ("衛署藥製字第033257號", "ambiguous", None, None),
     ("衛署藥製字第015287號", "ambiguous", None, None),
     ("衛署藥製字第048683號", "ambiguous", None, None),
-    ("衛署藥製字第013666號", "ambiguous", None, None),
     ("衛部藥製字第062376號", "mapped", None, "rifampin"),
     ("衛署藥輸字第025041號", "mapped", None, None),
     ("衛署藥製字第049719號", "mapped", None, "esomeprazole"),
@@ -124,7 +125,6 @@ async def replay():
         for p in [
             "內衛藥製字第000727號",
             "內衛藥製字第004730號",
-            "內衛藥製字第009495號",
             "內衛藥製字第010387號",
             "衛署藥製字第013908號",
             "衛署藥製字第047481號",
@@ -133,7 +133,6 @@ async def replay():
             "衛署藥製字第029862號",
             "衛署藥製字第041828號",
             "衛署藥製字第049170號",
-            "衛署藥製字第019968號",
             "衛署藥製字第052586號",
             "衛署藥製字第011493號",
             "衛署藥製字第042436號",
@@ -142,7 +141,6 @@ async def replay():
             "衛署藥製字第013965號",
             "衛署藥製字第019847號",
             "衛署藥製字第033222號",
-            "衛署藥製字第006428號",
             "衛署藥製字第016501號",
             "衛署藥製字第028994號",
             "衛署藥製字第031056號",
@@ -217,7 +215,8 @@ async def replay():
         ):
             raise ValueError("Missing attachment citation")
         if isinstance(formulas.get(permit), VariantFormula) or (
-            isinstance(formulas.get(permit), PrintedFormula) and doc.marks
+            isinstance(formulas.get(permit), (PrintedFormula, MultiFormula))
+            and doc.marks
         ):
             groups = product["variant_rows"]
             if (
@@ -230,7 +229,13 @@ async def replay():
         if (
             isinstance(
                 formulas.get(permit),
-                (PageFormula, ReconciledFormula, SaltFormula, EmbeddedFormula),
+                (
+                    PageFormula,
+                    MultiFormula,
+                    ReconciledFormula,
+                    SaltFormula,
+                    EmbeddedFormula,
+                ),
             )
             and doc.method == "agent_page_transcription"
             and not any("逐欄轉錄" in w for w in response.warnings)
@@ -275,7 +280,17 @@ async def replay():
                 )
             ):
                 raise ValueError(f"Missing salt conflict for {permit}")
+        entry = formulas.get(permit) or stops.get(permit)
+        multi = {}
+        if isinstance(entry, MultiSource):
+            references = {(s.uri, s.version) for s in response.sources}
+            if not all(
+                (d.url, d.document_sha256) in references for d in entry.documents
+            ) or not any("順序不代表版本" in w for w in response.warnings):
+                raise ValueError(f"Missing document set for {permit}")
+            multi["documents"] = [d.document_sha256 for d in entry.documents]
         summary[permit] = {
+            **multi,
             **(
                 {"salt_conflict": product["salt_conflict"]}
                 if "salt_conflict" in product
@@ -307,6 +322,7 @@ async def replay():
                 if isinstance(
                     formulas.get(permit),
                     (
+                        MultiFormula,
                         PageFormula,
                         EmbeddedFormula,
                         ReconciledFormula,

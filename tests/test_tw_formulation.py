@@ -873,3 +873,80 @@ def test_pdf_difference_needs_current_sources_and_day_night_groups():
     rows[-1]["處方標示"] = rows[0]["處方標示"]
     item.rows_sha256 = rows_digest(rows)
     assert clone.resolve(record)["formulation_stop"] == "changed_row"
+
+
+def test_all_insert_links_are_required_even_for_duplicate_content():
+    from pharmacy_mcp.domain.models.tw_formulation import MultiBatch, MultiFormula
+
+    prior, digest = load_profiles("20261214k-formulas")
+    book, _ = load_profiles("20261214l-formulas")
+    batch = book.combinations[-1]
+    assert isinstance(batch, MultiBatch)
+    assert prior.with_formulas(batch, digest) == book
+    assert (len(batch.permits), len(batch.stops)) == (9, 10)
+    permit = "衛署藥製字第016387號"
+    item = batch.permits[permit]
+    urls = [d.url for d in item.documents]
+    assert len(urls) == 6 and len({d.document_sha256 for d in item.documents}) == 3
+    rec = {
+        "permit": permit,
+        "facts": [],
+        "facts_truncated": False,
+        "edges_truncated": False,
+        "edges": [
+            {"source": 37, "attributes": {"劑型": item.form}},
+            {"source": 39, "attributes": {"insert_urls": urls}},
+        ],
+    }
+    assert item.source_conflict(rec) is None
+    for changed in [urls[:-1], urls[::-1], urls + [urls[0]]]:
+        bad = deepcopy(rec)
+        bad["edges"][1]["attributes"]["insert_urls"] = changed
+        assert item.source_conflict(bad) == "source_or_form"
+    assert item.source_conflict({**rec, "edges_truncated": True}) == "source_or_form"
+    assert (
+        item.source_conflict({**rec, "facts": [{"origin": "label"}]}) == "label_version"
+    )
+    assert item.source_conflict({**rec, "facts_truncated": True}) == "label_version"
+    for change in [
+        {"heading": "每錠含"},
+        {"url": urls[0]},
+        {"mg_by_code": {**item.mg_by_code, "2820000400": "2"}},
+    ]:
+        bad = item.model_dump()
+        bad["documents"][-1].update(change)
+        with pytest.raises(ValueError):
+            MultiFormula.model_validate(bad)
+    bad = batch.model_dump()
+    bad["permits"][permit]["documents"][1]["printed_permit"] = "衛署藥製字第016386號"
+    with pytest.raises(ValueError):
+        MultiBatch.model_validate(bad)
+
+
+def test_color_variants_need_two_complete_separate_documents():
+    from pharmacy_mcp.domain.models.tw_formulation import MultiFormula
+
+    batch = load_profiles("20261214l-formulas")[0].combinations[-1]
+    item = batch.permits["衛署藥製字第013666號"]
+    rows = [
+        {
+            "處方標示": mark,
+            "成分代碼": "2808000100",
+            "含量": "500",
+            "含量單位": "MG",
+            "含量描述": "",
+        }
+        for mark in item.marks
+    ]
+    assert item.check_rows(rows) is None
+    assert item.check_rows(rows[:1]) == "variant_set"
+    assert item.check_rows(rows + [rows[0]]) == "component_set"
+    assert item.check_rows([rows[0], {**rows[1], "含量": "250"}]) == "amount"
+    for change in [{"variant": "黃色錠"}, {"document_sha256": item.document_sha256}]:
+        bad = item.model_dump()
+        bad["documents"][1].update(change)
+        with pytest.raises(ValueError):
+            MultiFormula.model_validate(bad)
+    assert batch.stops["衛署藥製字第031388號"].reason == "title_conflict"
+    for key in ["048647", "052574"]:
+        assert batch.stops[f"衛署藥製字第{key}號"].reason == "repeated_rows"

@@ -110,7 +110,24 @@ def verify_pdf(folder, batch):
 def collect(r4, r11, folder):
     notes = ledger(folder)
     base = pinned("tw-profile-gaps-r4-v24.json", BASE)
-    old, digest = load_profiles("20261214j-formulas")
+    return reconcile(
+        r4,
+        r11,
+        folder,
+        notes,
+        base,
+        "20261214j-formulas",
+        "tw-profile/25",
+        PdfBatch,
+        PdfStop,
+        evidence,
+    )
+
+
+def reconcile(
+    r4, r11, folder, notes, base, through, version, batch_type, stop_type, read_item
+):
+    old, digest = load_profiles(through)
     gaps = {g["permit"]: g["rows"] for g in base["gaps"] if g["mapping"] == "ambiguous"}
     snapshots = [profile_inputs(path, list(notes)) for path in (r4, r11)]
     exports = [records[0]["formula_exports"] for _, records in snapshots]
@@ -127,7 +144,7 @@ def collect(r4, r11, folder):
     ):
         if gaps[p] != [e["row"] for e in records[0]["edges"] if e["source"] == 43]:
             raise ValueError("Changed baseline rows")
-        item = evidence(folder, p, note)
+        item = read_item(folder, p, note)
         for record in records:
             before = old.resolve(record)
             if (
@@ -137,9 +154,9 @@ def collect(r4, r11, folder):
                 or item.conflict(record)
             ):
                 raise ValueError(f"Review {p} before use")
-        (stops if isinstance(item, PdfStop) else permits)[p] = item
-    batch = PdfBatch(
-        version="tw-profile/25",
+        (stops if isinstance(item, stop_type) else permits)[p] = item
+    batch = batch_type(
+        version=version,
         base_sha256=digest,
         exports=exports,
         permits=permits,

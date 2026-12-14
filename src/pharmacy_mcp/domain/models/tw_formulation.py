@@ -186,6 +186,17 @@ class Formula(FormulaSource):
         return None
 
 
+def check_groups(
+    formula: Formula, marks: list[str], rows: list[dict[str, str]]
+) -> str | None:
+    if {r["處方標示"] for r in rows} != set(marks):
+        return "variant_set"
+    for mark in marks:
+        if reason := formula.check_amounts([r for r in rows if r["處方標示"] == mark]):
+            return reason
+    return None
+
+
 # Only separately identified colors, flavors and shell sources. Every group
 # needs a unit basis and the entire same composition. No strengths are summed.
 VARIANT_MARKS: dict[Basis, str] = {
@@ -221,12 +232,7 @@ class VariantFormula(Formula):
         return self
 
     def check_rows(self, rows: list[dict[str, str]]) -> str | None:
-        if {r["處方標示"] for r in rows} != set(self.marks):
-            return "variant_set"
-        for mark in self.marks:
-            if reason := self.check_amounts([r for r in rows if r["處方標示"] == mark]):
-                return reason
-        return None
+        return check_groups(self, self.marks, rows)
 
 
 class ExtendedFormula(Formula):
@@ -621,12 +627,7 @@ class PrintedFormula(PageFormula):
     def check_rows(self, rows: list[dict[str, str]]) -> str | None:
         if not self.marks:
             return super().check_rows(rows)
-        if {r["處方標示"] for r in rows} != set(self.marks):
-            return "variant_set"
-        for mark in self.marks:
-            if reason := self.check_amounts([r for r in rows if r["處方標示"] == mark]):
-                return reason
-        return None
+        return check_groups(self, self.marks, rows)
 
 
 class LabelDifference(BaseModel):
@@ -725,6 +726,150 @@ class PdfStop(FormulaSource):
         return None
 
 
+class PdfReference(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    url: str = Field(
+        pattern=r"^https://mcp\.fda\.gov\.tw/insert/pdfcasefile/i_[a-f0-9-]{36}\?c=2$"
+    )
+    document_sha256: Digest
+    observed_at: AwareDatetime
+    observation_sha256: Digest
+
+
+class ServingReference(PdfReference):
+    printed_permit: str
+    heading: str
+    variant: Literal["黃色錠", "白色錠"] | None
+    mg_by_code: dict[Code, Amount]
+
+
+class MultiSource(FormulaSource):
+    """The first link is a compatibility field, never a preferred version."""
+
+    documents: tuple[PdfReference, ...] = Field(min_length=2, max_length=6)
+    method: Literal["agent_page_transcription"]
+    review: Literal["unreviewed"]
+
+    @model_validator(mode="after")
+    def all_links(self) -> MultiSource:
+        first = self.documents[0]
+        if (self.url, self.document_sha256, self.observed_at) != (
+            first.url,
+            first.document_sha256,
+            first.observed_at,
+        ) or len({d.url for d in self.documents}) != len(self.documents):
+            raise ValueError("Duplicate or inconsistent PDF links")
+        return self
+
+    def source_conflict(self, record: dict[str, Any]) -> str | None:
+        if record.get("facts_truncated") or any(
+            f.get("origin") == "label" for f in record.get("facts", [])
+        ):
+            return "label_version"
+        edges = record["edges"]
+        if (
+            record["edges_truncated"]
+            or not self.valid_link(record["permit"])
+            or [e["attributes"]["insert_urls"] for e in edges if e["source"] == 39]
+            != [[d.url for d in self.documents]]
+            or [e["attributes"]["劑型"] for e in edges if e["source"] == 37]
+            != [self.form]
+        ):
+            return "source_or_form"
+        return None
+
+
+MULTI_HEADINGS = {
+    "每錠含": "tablet",
+    "每錠中含": "tablet",
+    "每ml中含": "mL",
+    "每ml中含有下列成分": "mL",
+    "Each gm contains": "g",
+    "每膠囊中含有下列成分": "capsule",
+    "每膠囊含": "capsule",
+    "Each mL Contains": "mL",
+    "Each ml contains": "mL",
+    "每毫升含有": "mL",
+}
+
+
+class MultiFormula(MultiSource, Formula):
+    section: Literal["PDF p.1 成分"]
+    scope: Literal["shared_active_composition"]
+    documents: tuple[ServingReference, ...] = Field(min_length=2, max_length=6)
+    mg_by_code: dict[Code, Amount] = Field(min_length=1, max_length=9)
+    marks: list[str] | None
+
+    def valid_link(self, permit: str) -> bool:
+        for doc in self.documents:
+            printed = doc.printed_permit
+            if printed == "衛署藥製字006428號":
+                printed = "衛署藥製字第006428號"
+            if printed == "衛署藥製字第12193號":
+                printed = "衛署藥製字第012193號"
+            if printed != permit:
+                return False
+        return super().valid_link(permit)
+
+    def compatible_form(self) -> bool:
+        if not super().compatible_form() or any(
+            MULTI_HEADINGS.get(d.heading) != self.basis
+            or d.mg_by_code != self.mg_by_code
+            for d in self.documents
+        ):
+            return False
+        if self.marks is not None:
+            return (
+                self.form == "錠劑"
+                and self.basis == "tablet"
+                and self.mg_by_code == {"2808000100": "500"}
+                and self.marks
+                == ["EACH TABLET CONTAINS: (黃色錠)", "EACH TABLET CONTAINS: (白色錠)"]
+                and [d.variant for d in self.documents] == ["黃色錠", "白色錠"]
+                and len({d.document_sha256 for d in self.documents}) == 2
+            )
+        return all(d.variant is None for d in self.documents) and (
+            self.form,
+            self.basis,
+            len(self.mg_by_code),
+        ) in {
+            ("糖衣錠", "tablet", 6),
+            ("糖漿劑", "mL", 5),
+            ("內服液劑", "mL", 5),
+            ("內服液劑", "mL", 6),
+            ("內服顆粒劑", "g", 9),
+            ("膠囊劑", "capsule", 6),
+        }
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if self.marks:
+            return check_groups(self, self.marks, rows)
+        if self.form == "糖衣錠":
+            if {r["處方標示"] for r in rows} != {"EACH TABLET (380MG) CONTAINS:"}:
+                return "basis"
+            return self.check_amounts(rows)
+        return super().check_rows(rows)
+
+
+class MultiStop(MultiSource):
+    section: Literal["PDF p.1"]
+    reason: Literal[
+        "active_boundary",
+        "no_permit",
+        "spelling",
+        "stereochemistry",
+        "partial_page",
+        "title_conflict",
+        "amount_conflict",
+        "missing_basis",
+        "repeated_rows",
+    ]
+    next_step: str = Field(min_length=1)
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        return None if rows else "changed_row"
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[
@@ -739,12 +884,14 @@ class FormulationBatch(BaseModel):
         "tw-profile/23",
         "tw-profile/24",
         "tw-profile/25",
+        "tw-profile/26",
     ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
     permits: dict[
         str,
-        PrintedFormula
+        MultiFormula
+        | PrintedFormula
         | EmbeddedFormula
         | HtmlFormula
         | HtmlVariants
@@ -765,7 +912,10 @@ class FormulationBatch(BaseModel):
             raise ValueError("Missing HTML stops")
         if self.version == "tw-profile/25" and not isinstance(self, PdfBatch):
             raise ValueError("Missing PDF stops")
+        if self.version == "tw-profile/26" and not isinstance(self, MultiBatch):
+            raise ValueError("Missing multi-document stops")
         allowed = {
+            "tw-profile/26": (MultiFormula,),
             "tw-profile/11": (Formula,),
             "tw-profile/13": (Formula,),
             "tw-profile/14": (VariantFormula,),
@@ -831,4 +981,19 @@ class PdfBatch(FormulationBatch):
         return self
 
 
-BatchWithStops = PageBatch | HtmlBatch | PdfBatch
+class MultiBatch(FormulationBatch):
+    version: Literal["tw-profile/26"]
+    stops: dict[str, MultiStop] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def separate_outcomes(self) -> MultiBatch:
+        if self.permits.keys() & self.stops.keys() or any(
+            not re.fullmatch(r"(?:衛署|內衛)藥製字第[0-9]{6}號", p)
+            or not stop.valid_link(p)
+            for p, stop in self.stops.items()
+        ):
+            raise ValueError("Invalid or overlapping multi-document stops")
+        return self
+
+
+BatchWithStops = PageBatch | HtmlBatch | PdfBatch | MultiBatch

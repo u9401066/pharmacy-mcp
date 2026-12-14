@@ -15,6 +15,8 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     FormulaSource,
     FormulationBatch,
     HtmlBatch,
+    MultiBatch,
+    MultiFormula,
     PageBatch,
     PdfBatch,
     PrintedFormula,
@@ -397,6 +399,7 @@ class Profiles(Strict):
         "tw-profile/23",
         "tw-profile/24",
         "tw-profile/25",
+        "tw-profile/26",
     ]
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
@@ -628,6 +631,7 @@ class Profiles(Strict):
                 ("tw-profile/22", "tw-profile/23"),
                 ("tw-profile/23", "tw-profile/24"),
                 ("tw-profile/24", "tw-profile/25"),
+                ("tw-profile/25", "tw-profile/26"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
             or bool(self.variants)
@@ -642,6 +646,7 @@ class Profiles(Strict):
                     "tw-profile/23",
                     "tw-profile/24",
                     "tw-profile/25",
+                    "tw-profile/26",
                 }
             )
             or len(self.combinations)
@@ -653,6 +658,7 @@ class Profiles(Strict):
                 "tw-profile/23": 5,
                 "tw-profile/24": 6,
                 "tw-profile/25": 7,
+                "tw-profile/26": 8,
             }.get(batch.version, 0)
             or (
                 self.product_checks is not None
@@ -662,6 +668,7 @@ class Profiles(Strict):
             or (batch.version == "tw-profile/18") != isinstance(batch, PageBatch)
             or (batch.version == "tw-profile/23") != isinstance(batch, HtmlBatch)
             or (batch.version == "tw-profile/25") != isinstance(batch, PdfBatch)
+            or (batch.version == "tw-profile/26") != isinstance(batch, MultiBatch)
             or batch.base_sha256 != base_sha256
         ):
             raise ValueError("Mismatched formulation baseline")
@@ -722,6 +729,7 @@ class Profiles(Strict):
                 "tw-profile/23",
                 "tw-profile/24",
                 "tw-profile/25",
+                "tw-profile/26",
                 "tw-profile/16",
                 "tw-profile/17",
                 "tw-profile/18",
@@ -815,7 +823,7 @@ class Profiles(Strict):
         batch = self.formula_batch(record["permit"])
         formula = batch.permits[record["permit"]] if batch else None
         variant = isinstance(formula, VariantFormula) or (
-            isinstance(formula, PrintedFormula) and bool(formula.marks)
+            isinstance(formula, (PrintedFormula, MultiFormula)) and bool(formula.marks)
         )
         conflict = None
         if batch and formula:

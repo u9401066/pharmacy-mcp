@@ -184,13 +184,19 @@ def main():
 
         from pharmacy_mcp.domain.models.tw_formulation import PageBatch
 
-        for suffix in ("", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k"):
+        for suffix in ("", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l"):
             raw = (
                 files("pharmacy_mcp")
                 .joinpath(f"data/tw_profile_formulations_20261214{suffix}.json")
                 .read_bytes()
             )
-            if suffix == "k":
+            if suffix == "l":
+                from tw_formulation_multi import verify_multi
+
+                from pharmacy_mcp.domain.models.tw_formulation import MultiBatch
+
+                verify_multi(args.folder, MultiBatch.model_validate_json(raw))
+            elif suffix == "k":
                 from tw_formulation_pdf import verify_pdf
 
                 from pharmacy_mcp.domain.models.tw_formulation import PdfBatch
