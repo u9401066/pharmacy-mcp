@@ -22,6 +22,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     HtmlBatch,
     MultiBatch,
     MultiFormula,
+    ObservedBatch,
     PageBatch,
     PdfBatch,
     PrintedFormula,
@@ -412,6 +413,7 @@ class Profiles(Strict):
         "tw-profile/28",
         "tw-profile/29",
         "tw-profile/30",
+        "tw-profile/31",
     ]
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
@@ -678,6 +680,7 @@ class Profiles(Strict):
                 ("tw-profile/26", "tw-profile/27"),
                 ("tw-profile/28", "tw-profile/29"),
                 ("tw-profile/29", "tw-profile/30"),
+                ("tw-profile/30", "tw-profile/31"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
             or bool(self.variants)
@@ -696,6 +699,7 @@ class Profiles(Strict):
                     "tw-profile/27",
                     "tw-profile/29",
                     "tw-profile/30",
+                    "tw-profile/31",
                 }
             )
             or len(self.combinations)
@@ -711,6 +715,7 @@ class Profiles(Strict):
                 "tw-profile/27": 9,
                 "tw-profile/29": 10,
                 "tw-profile/30": 11,
+                "tw-profile/31": 12,
             }.get(batch.version, 0)
             or (
                 self.product_checks is not None
@@ -723,6 +728,7 @@ class Profiles(Strict):
             or (batch.version == "tw-profile/26") != isinstance(batch, MultiBatch)
             or (batch.version == "tw-profile/27") != isinstance(batch, ExtractBatch)
             or (batch.version == "tw-profile/29") != isinstance(batch, CoughBatch)
+            or (batch.version == "tw-profile/31") != isinstance(batch, ObservedBatch)
             or (batch.version == "tw-profile/30") != isinstance(batch, ProductNameBatch)
             or batch.base_sha256 != base_sha256
         ):
@@ -797,6 +803,7 @@ class Profiles(Strict):
                 "tw-profile/27",
                 "tw-profile/29",
                 "tw-profile/30",
+                "tw-profile/31",
                 "tw-profile/16",
                 "tw-profile/17",
                 "tw-profile/18",

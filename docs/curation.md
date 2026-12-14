@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第三十版](architecture/audits/tw-profile-gaps-r4-v30.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第三十一版](architecture/audits/tw-profile-gaps-r4-v31.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v30.json .cache/v30-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v29.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v31.json .cache/v31-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v30.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -515,16 +515,39 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/case
 cmp .cache/cases30.json docs/architecture/audits/tw-profile-cases-r11-v30.json
 ```
 
+### 既有含混藥證的仿單重查
+
+[第三十一版](architecture/audits/tw-profile-gaps-r4-v31.json)固定 1,402 張由 1,158 增至 1,161（82.60% → 82.81%），零退步。尚餘 126 張成分不完整、115 張含混。已映射仍有未知或多重標的由 859 增至 862。原始研究缺口、未解差異與未連結交互作用仍有 8、6、7 組。[416 項重播](architecture/audits/tw-profile-cases-r11-v31.json)請求不變，391 項結果相同，3 張完成組成核對，22 張保留含混並新增阻礙與下一步。
+
+[原件指紋與判讀](architecture/audits/tw-replayed-labels-r11-v31.json)記錄逐證兩次觀測。11 份 PDF 各自逐位元相同，僅由 Agent 轉錄，未獨立覆核。14 份 HTML 均比對第 1.1 節，13 份同時核對正規化適應症。052586 用途段未按一般第 2 節編號，且 Thiamine HC1 拼寫存疑。重複觀測無法證明生效日或獨立來源。
+
+| tw-profile 查詢 | 能確認的範圍 |
+|---|---|
+| 衛署藥製字第016501號 | 讀取 `formulation.basis` 為 `5mL`，其中 acetaminophen 為 50 mg，保留每 5 mL 的原始標示。 |
+| 衛署藥製字第019847號 | 同一文件第一頁的「一粒中含」六項與第二頁證號分別定位，`permit_page=2`。 |
+| 衛署藥製字第047047號 | 第 1.1 節每膠囊五項，核對 acetaminophen pellets 的限定，無法據此推論釋放動力學。 |
+| [衛署藥製字第048683號](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第048683號) | `page_stop.separate` 分開日錠三項與夜錠四項，僅後者列 diphenhydramine HCl 25 mg。停止機制及交互作用推論。 |
+| 衛署藥製字第015287號、衛署藥製字第049170號 | 前者三列各 500 mg 不加總，後者八列有七列未載基準，不向下填值。 |
+
+將觀測原件放在本機以 `replay-first-<完整證號>.html` 與 `replay-latest-<完整證號>.html` 命名，PDF 用 `.pdf`。依指紋核對，來源變更應另建觀測。沿用舊版重建所需的來源表，歷史完整度報告 v6 至 v8、v27 至 v30 以及架構和處方整合說明留在 Git，從原始碼發行包排除。
+
+```bash
+uv run --locked python scripts/tw_formulation_recheck.py .cache/tw/r4.db .cache/tw/r11.db .cache/recheck31 .cache/formulas31.json
+cmp .cache/formulas31.json src/pharmacy_mcp/data/tw_profile_formulations_20261214p.json
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases31.json
+cmp .cache/cases31.json docs/architecture/audits/tw-profile-cases-r11-v31.json
+```
+
 ### 固定分母驗收
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第二十九版、第三十版。第二步固定第三十版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v30.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第三十版、第三十一版。第二步固定第三十一版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v31.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v30.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v31.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

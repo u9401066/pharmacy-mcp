@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Profile v31](docs/curation.md) resolves 3 of 25 previously ambiguous products and documents 22 stops. Coverage reaches 1,161/1,402 (82.81%). Permit 048683 keeps day and night tablets separate.
+
 [Interaction evidence](docs/architecture/ddi-evidence.md) adds trials E3810-A001-102 and CVT 3011. A digoxin dose discrepancy between the trial and the Aciphex label triggers `do_not_infer_dose` in both pair and Taiwan permit queries.
 
 [Profile v30](docs/curation.md) verifies five product-specific name mappings for 1,158/1,402 permits (82.60%). Permit 039056 keeps 0.84 and 0.83 mg per tablet separate and stops before mechanism or interaction lookup.

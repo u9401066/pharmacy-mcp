@@ -21,6 +21,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     FormulationBatch,
     HtmlBatch,
     MultiBatch,
+    ObservedBatch,
     PageBatch,
     PdfBatch,
     ProductNameBatch,
@@ -76,6 +77,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214m",
         "20261214n-formulas",
         "20261214o-formulas",
+        "20261214p-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -91,6 +93,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 "20261214m-formulas": ExtractBatch,
                 "20261214n-formulas": CoughBatch,
                 "20261214o-formulas": ProductNameBatch,
+                "20261214p-formulas": ObservedBatch,
             }
             model = models.get(key, FormulationBatch)
             book = book.with_formulas(
@@ -204,6 +207,12 @@ class TaiwanProfileProvider:
                         "仿單品名「銳立」與登記「銳利」用字不同，黃錠與白錠的賦形劑不同。僅依證號核對共通有效成分，不建立品名別名。"
                     )
             if stop := p.get("page_stop"):
+                if stop.get("latest_sha256"):
+                    cite(
+                        p["permit"] + " · " + stop["section"],
+                        stop["url"],
+                        stop["latest_sha256"],
+                    )
                 if stop.get("method") == "agent_page_transcription":
                     warnings.append(
                         "PDF 第一頁由 Agent 逐欄轉錄，未獨立覆核。停止處方合併及機制推論。"

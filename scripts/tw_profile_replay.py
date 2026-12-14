@@ -19,12 +19,14 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     HtmlVariants,
     MultiFormula,
     MultiSource,
+    ObservedStop,
     PageFormula,
     PrintedFormula,
     ProductNameFormula,
     ProductNameStop,
     ReconciledFormula,
     SaltFormula,
+    ServingFormula,
     VariantFormula,
 )
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
@@ -90,9 +92,6 @@ CASES = [
     ("衛署藥製字第002573號", "mapped", None, None),
     ("衛署藥製字第017877號", "mapped", None, None),
     ("衛署藥製字第032986號", "mapped", None, None),
-    ("衛署藥製字第033257號", "ambiguous", None, None),
-    ("衛署藥製字第015287號", "ambiguous", None, None),
-    ("衛署藥製字第048683號", "ambiguous", None, None),
     ("衛部藥製字第062376號", "mapped", None, "rifampin"),
     ("衛署藥輸字第025041號", "mapped", None, None),
     ("衛署藥製字第049719號", "mapped", None, "esomeprazole"),
@@ -144,28 +143,7 @@ async def replay():
     additional.extend(
         (p, "ambiguous", None, None)
         for p in [
-            "內衛藥製字第000727號",
-            "內衛藥製字第004730號",
             "內衛藥製字第010387號",
-            "衛署藥製字第013908號",
-            "衛署藥製字第047481號",
-            "衛署藥製字第033160號",
-            "衛署藥製字第049630號",
-            "衛署藥製字第029862號",
-            "衛署藥製字第041828號",
-            "衛署藥製字第049170號",
-            "衛署藥製字第052586號",
-            "衛署藥製字第011493號",
-            "衛署藥製字第042436號",
-            "衛署藥製字第043792號",
-            "衛署藥製字第011059號",
-            "衛署藥製字第013965號",
-            "衛署藥製字第019847號",
-            "衛署藥製字第033222號",
-            "衛署藥製字第016501號",
-            "衛署藥製字第028994號",
-            "衛署藥製字第031056號",
-            "衛署藥製字第047047號",
         ]
     )
     checked = book.product_checks.permits if book.product_checks else {}
@@ -187,7 +165,6 @@ async def replay():
             ("衛署藥製字第034273號", "incomplete", None, None),
             ("衛署藥製字第041687號", "incomplete", None, None),
             ("衛署藥製字第003809號", "incomplete", None, None),
-            ("衛署藥製字第041479號", "ambiguous", None, None),
         ]
     )
     for permit, expected, other, drug in [*CASES, *additional]:
@@ -258,6 +235,7 @@ async def replay():
                     MultiFormula,
                     CoughFormula,
                     ProductNameFormula,
+                    ServingFormula,
                     ExtractFormula,
                     ReconciledFormula,
                     SaltFormula,
@@ -309,6 +287,13 @@ async def replay():
                 raise ValueError(f"Missing salt conflict for {permit}")
         entry = formulas.get(permit) or stops.get(permit)
         multi = {}
+        if isinstance(entry, (ServingFormula, ObservedStop)):
+            if not any(
+                s.uri == entry.url and s.version == entry.latest_sha256
+                for s in response.sources
+            ):
+                raise ValueError(f"Missing repeat observation for {permit}")
+            multi["latest_sha256"] = entry.latest_sha256
         if isinstance(entry, ProductNameFormula):
             refs = {(s.uri, s.version) for s in response.sources}
             if (
@@ -380,6 +365,7 @@ async def replay():
                         MultiFormula,
                         CoughFormula,
                         ProductNameFormula,
+                        ServingFormula,
                         ExtractFormula,
                         PageFormula,
                         EmbeddedFormula,

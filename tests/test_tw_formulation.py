@@ -1230,3 +1230,69 @@ def test_product_name_evidence_cannot_hide_a_strength_conflict():
         "0.83",
     )
     assert stop.check_rows([{"成分代碼": "unknown"}] * 6) == "changed_row"
+
+
+def test_rechecked_servings_require_original_basis_and_permit_page():
+    from pharmacy_mcp.domain.models.tw_formulation import ServingFormula
+
+    batch = load_profiles("20261214p-formulas")[0].combinations[-1]
+    assert (len(batch.permits), len(batch.stops)) == (3, 22)
+    liquid = batch.permits["衛署藥製字第016501號"]
+    assert liquid.basis == "5mL" and liquid.mg_by_code["2808000100"] == "50"
+    rows = [
+        {
+            "處方標示": "EACH 5ML CONTAINS:",
+            "成分代碼": code,
+            "含量": v,
+            "含量單位": "MG",
+            "含量描述": "",
+        }
+        for code, v in liquid.mg_by_code.items()
+    ]
+    assert liquid.check_rows(rows) is None
+    for row in rows:
+        row["處方標示"] = "EACH ML CONTAINS:"
+    assert liquid.check_rows(rows) == "basis"
+    product = batch.permits["衛署藥製字第019847號"]
+    assert product.permit_page == 2 and product.section == "PDF p.1 成分"
+    for override in [
+        {"permit_page": 1},
+        {"latest_sha256": "0" * 64},
+        {"latest_at": product.observed_at},
+    ]:
+        with pytest.raises(ValueError):
+            ServingFormula.model_validate({**product.model_dump(), **override})
+    assert batch.stops["衛署藥製字第049170號"].reason == "missing_basis"
+    assert batch.stops["衛署藥製字第011059號"].reason == "product_title"
+
+
+def test_rechecked_day_night_requires_exact_separate_columns(monkeypatch):
+    monkeypatch.syspath_prepend("scripts")
+    from tw_formulation_html import day_night
+    from tw_formulation_recheck import capsule
+
+    batch = load_profiles("20261214p-formulas")[0].combinations[-1]
+    stop = batch.stops["衛署藥製字第048683號"]
+    pair = stop.separate
+    assert "0400001610" not in pair.day_mg and pair.night_mg["0400001610"] == "25"
+    rows = [
+        {
+            "處方標示": f"Each {mark} caplet contains：",
+            "成分代碼": code,
+            "含量": v,
+            "含量描述": "",
+            "含量單位": "MG",
+        }
+        for mark, group in (("Day", pair.day_mg), ("Night", pair.night_mg))
+        for code, v in group.items()
+    ]
+    assert stop.check_rows(rows) is None
+    rows[-1]["處方標示"] = "Each Day caplet contains："
+    assert stop.check_rows(rows) == "changed_row"
+    with pytest.raises(ValueError):
+        day_night("048683", "", [["DiphenhydramineHCl", "25mg", "－"]])
+    with pytest.raises(ValueError):
+        capsule(
+            "衛署藥製字第047047號",
+            "有效成分及含量有效成分及含量：每膠囊中含：Acetaminophen325mg",
+        )

@@ -54,6 +54,7 @@ TABLES = {
     "023984": ["有效成分", "1日量(3粒)中", "1粒量中", "說明"],
     "038478": ["有效成分", "含量"],
     "040348": ["主成分名", "含量(mg)"],
+    "048683": ["每一錠含有", "日錠", "夜錠"],
     "055055": ["每一錠含有：", "日錠", "夜錠"],
 }
 UNNUMBERED = {"017299", "032026", "047807", "061472"}
@@ -194,7 +195,13 @@ def parse_formula(k, active, table):
 
 
 def day_night(k, active, table):
-    if k == "055055":
+    if k in ("055055", "048683"):
+        if k == "048683":
+            if [r for r in table if r[1] == "－"] != [
+                ["DiphenhydramineHCl", "－", "25mg"]
+            ]:
+                raise ValueError("Unexpected absent day component")
+            table = [[term, "-" if d == "－" else d, n] for term, d, n in table]
         day = amounts(
             k, [(name, d.removesuffix("mg")) for name, d, _ in table if d != "-"]
         )

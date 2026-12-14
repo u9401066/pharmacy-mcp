@@ -14,6 +14,7 @@ Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 Amount = Annotated[str, Field(pattern=r"^[0-9]{1,6}(?:\.[0-9]{1,6})?$")]
 Code = Annotated[str, Field(pattern=r"^[0-9]{10}$")]
 Basis = Literal[
+    "5mL",
     "capsule",
     "tablet",
     "mL",
@@ -25,6 +26,7 @@ Basis = Literal[
     "pack",
 ]
 FORMS = {
+    "5mL": set(),  # Only ServingFormula with an explicitly verified heading.
     "two_capsules": {"膠囊劑"},
     "pack_1g": {"散劑"},
     "pack_2.5g": {"顆粒劑"},
@@ -1316,6 +1318,126 @@ class ProductNameStop(FormulaSource):
         )
 
 
+# Values stay on the labelled basis. The page with the permit number may
+# differ from the page with the ingredient table in the same PDF.
+class ObservedSource(FormulaSource):
+    latest_at: AwareDatetime
+    latest_sha256: Digest
+    observation_sha256: Digest
+    review: Literal["unreviewed"]
+    method: Literal["agent_page_transcription", "html_active_section"]
+
+    @model_validator(mode="after")
+    def check_pair(self) -> ObservedSource:
+        pdf = self.section.startswith("PDF")
+        if (
+            self.latest_at <= self.observed_at
+            or pdf != (self.method == "agent_page_transcription")
+            or pdf
+            and self.latest_sha256 != self.document_sha256
+        ):
+            raise ValueError("Inconsistent label observations")
+        return self
+
+
+class ServingFormula(Formula, ObservedSource):
+    basis: Literal["5mL", "capsule"]
+    section: Literal["1.1", "PDF p.1 成分"]
+    heading: str
+    printed_permit: str | None
+    permit_page: Literal[1, 2] | None
+    mg_by_code: dict[Code, Amount] = Field(min_length=5, max_length=6)
+
+    def compatible_form(self) -> bool:
+        return (
+            self.section,
+            self.printed_permit,
+            self.permit_page,
+            self.heading,
+            self.form,
+            self.basis,
+            len(self.mg_by_code),
+        ) in {
+            (
+                "PDF p.1 成分",
+                "衛署藥製字第016501號",
+                1,
+                "Each (5ml) contains",
+                "內服液劑",
+                "5mL",
+                5,
+            ),
+            (
+                "PDF p.1 成分",
+                "衛署藥製字第019847號",
+                2,
+                "一粒中含",
+                "膠囊劑",
+                "capsule",
+                6,
+            ),
+            ("1.1", None, None, "每膠囊中含", "膠囊劑", "capsule", 5),
+        }
+
+    def valid_link(self, permit: str) -> bool:
+        return (
+            not self.printed_permit or self.printed_permit == permit
+        ) and super().valid_link(permit)
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if self.basis == "5mL":
+            if {r["處方標示"] for r in rows} != {"EACH 5ML CONTAINS:"}:
+                return "basis"
+            return self.check_amounts(rows)
+        return super().check_rows(rows)
+
+
+class ObservedStop(ObservedSource):
+    section: Literal["1.1", "PDF p.1"]
+    reason: Literal[
+        "component_scope",
+        "product_title",
+        "missing_basis",
+        "basis_typo",
+        "spelling",
+        "repeated_rows",
+        "missing_amount",
+        "missing_unit",
+        "stereochemistry",
+        "amount_conflict",
+        "unit_conflict",
+        "day_night",
+        "basis_mismatch",
+    ]
+    next_step: str = Field(min_length=1)
+    separate: DayNight | None = None
+
+    @model_validator(mode="after")
+    def check_columns(self) -> ObservedStop:
+        if (self.reason == "day_night") != (self.separate is not None) or (
+            self.separate
+            and (self.separate.basis, self.form, self.section)
+            != ("tablet", "膜衣錠", "1.1")
+        ):
+            raise ValueError("Invalid separate columns")
+        return self
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if (
+            not rows
+            or self.separate
+            and not self.separate.matches(
+                rows,
+                tablet_marks=(
+                    "Each Day caplet contains：",
+                    "Each Night caplet contains：",
+                ),
+            )
+        ):
+            return "changed_row"
+        return None
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[
@@ -1334,12 +1456,14 @@ class FormulationBatch(BaseModel):
         "tw-profile/27",
         "tw-profile/29",
         "tw-profile/30",
+        "tw-profile/31",
     ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
     permits: dict[
         str,
-        ProductNameFormula
+        ServingFormula
+        | ProductNameFormula
         | CoughFormula
         | ExtractFormula
         | ExtractMulti
@@ -1373,7 +1497,10 @@ class FormulationBatch(BaseModel):
             raise ValueError("Missing cough evidence")
         if self.version == "tw-profile/30" and not isinstance(self, ProductNameBatch):
             raise ValueError("Missing product name evidence")
+        if self.version == "tw-profile/31" and not isinstance(self, ObservedBatch):
+            raise ValueError("Missing observed products")
         allowed = {
+            "tw-profile/31": (ServingFormula,),
             "tw-profile/30": (ProductNameFormula,),
             "tw-profile/29": (CoughFormula,),
             "tw-profile/27": (ExtractFormula, ExtractMulti),
@@ -1507,6 +1634,23 @@ class ProductNameBatch(FormulationBatch):
         return self
 
 
-BatchWithStops = ProductNameBatch | (
-    CoughBatch | ExtractBatch | PageBatch | HtmlBatch | PdfBatch | MultiBatch
+class ObservedBatch(FormulationBatch):
+    version: Literal["tw-profile/31"]
+    stops: dict[str, ObservedStop] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def separate_outcomes(self) -> ObservedBatch:
+        if self.permits.keys() & self.stops.keys() or any(
+            not re.fullmatch(r"(?:衛[部署]|內衛)藥製字第[0-9]{6}號", p)
+            or not stop.valid_link(p)
+            for p, stop in self.stops.items()
+        ):
+            raise ValueError("Invalid or overlapping observed stops")
+        return self
+
+
+BatchWithStops = (
+    ObservedBatch
+    | ProductNameBatch
+    | (CoughBatch | ExtractBatch | PageBatch | HtmlBatch | PdfBatch | MultiBatch)
 )
