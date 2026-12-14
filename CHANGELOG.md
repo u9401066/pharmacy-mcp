@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- Added cross-checks for loaded ingredient and interaction data, open study questions and all packaged JSON files in both distribution formats.
 - Added request-scoped local FHIR code maps and optional, bounded Medication history reads with subject and version checks.
 - The [study review queue](docs/architecture/audits/ddi-20261214-queue.json) separates linked papers from unverified leads. One new case report leaves all 14 open questions unresolved.
 - Added three mechanisms and one form-specific caffeine mapping in tw-profile/4. Preserved duplicate ingredients and 745 unresolved permits.

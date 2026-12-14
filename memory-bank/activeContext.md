@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+先讀[第三期交接](../evals/phase3/readiness.md)。下一批沿用第四版 1,402 張基線。研究待辦尚有 11 組本期未再查。更新後以 [--bind-current](../docs/curation.md) 核對載入版本，禁止視為獨立審閱。
+
 院內碼綁定 PatientGrant，另由宿主授權 vread。不得在工具參數指定碼表、病人或授權。詳見 [FHIR](../docs/fhir.md)。
 
 [研究待辦](../docs/architecture/audits/ddi-20261214-queue.json)將已連結的 PMID 與排除或待查線索分開。112 組配對共 92 篇研究，仍有 8 個終點與 6 組差異待查。

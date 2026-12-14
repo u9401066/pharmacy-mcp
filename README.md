@@ -32,6 +32,7 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 The [study review queue](docs/architecture/audits/ddi-20261214-queue.json) separates linked papers from unverified leads. One new case report leaves all 14 open questions unresolved.
 
 [Internal curation](docs/curation.md) ranks ingredient gaps by distinct permits and checks source drift and regressions.
+The [phase 3 handoff](evals/phase3/readiness.md) lists remaining gaps and explains how to verify the loaded data, review queue and packaged files.
 
 [Nine public calibration examples](evals/README.md) illustrate failure modes such as missing ingredients, batch recalls and mismatched endpoints. They are excluded from the planned evaluation.
 

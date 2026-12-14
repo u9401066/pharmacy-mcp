@@ -132,11 +132,78 @@ def read(path):
     return json.loads(raw), sha256(raw).hexdigest()
 
 
+def bind_current(report, pending):
+    """Require that the proposed reports describe the same loaded data."""
+    from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    profiles, profile_hash = load_profiles()
+    graph = load_graph()
+    if (
+        profile_hash != report["profile_sha256"]
+        or profiles.mapping_source["sha256"] != report["source"]["sha256"]
+    ):
+        raise ValueError("Profile report is stale")
+    if graph.snapshot != pending["snapshot"]:
+        raise ValueError("DDI queue is stale")
+    expected = {}
+    claims = defaultdict(list)
+    for claim in graph.reports["claims"]:
+        claims[tuple(sorted(claim["pair"]))].append(claim)
+    for pair, trace in graph.reports["traces"].items():
+        last = trace["history"][-1]
+        if follow := last.get("follow_up"):
+            expected[pair] = {
+                **follow,
+                "linked_pmids": sorted(
+                    {
+                        study["pmid"]
+                        for claim in claims[pair]
+                        for study in claim.get("studies", [])
+                    }
+                ),
+                "relations": sorted(
+                    {
+                        study["relation"]
+                        for claim in claims[pair]
+                        for study in claim.get("studies", [])
+                    }
+                ),
+                "signals": sorted({signal["kind"] for signal in trace["signals"]}),
+                "observed": last["observed"],
+                "batch": last["batch"],
+                "search_ids": last["searches"],
+                "excluded_or_uncertain_leads": last["lead_pmids"],
+            }
+    actual = {tuple(item["pair"]): item for item in pending["pending"]}
+    counts = Counter(item["scope"] for item in expected.values())
+    if (
+        len(claims) != pending["pairs"]
+        or len(actual) != len(pending["pending"])
+        or actual.keys() != expected.keys()
+        or counts != pending["counts"]
+        or any(
+            actual[key].get(field) != value
+            for key, row in expected.items()
+            for field, value in row.items()
+        )
+    ):
+        raise ValueError("DDI open questions differ from graph")
+    return {
+        "profile": profiles.version,
+        "profile_sha256": profile_hash,
+        "ddi_snapshot": graph.snapshot,
+        "open": dict(counts),
+        "status": "bound_unreviewed",
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--baseline", type=Path)
+    parser.add_argument("--bind-current", type=Path, metavar="DDI_QUEUE")
     args = parser.parse_args()
     report, digest = read(args.report)
     result = {
@@ -147,6 +214,12 @@ def main():
     if args.baseline:
         old, base_hash = read(args.baseline)
         result["checked_delta"] = gate(old, report, base_hash)
+    if args.bind_current:
+        pending, queue_hash = read(args.bind_current)
+        result["binding"] = {
+            **bind_current(report, pending),
+            "queue_sha256": queue_hash,
+        }
     with args.output.open("x", encoding="utf8") as out:
         json.dump(result, out, ensure_ascii=False, indent=2)
         out.write("\n")

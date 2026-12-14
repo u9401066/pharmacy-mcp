@@ -8,6 +8,7 @@ import tarfile
 import tomllib
 import zipfile
 from email.parser import Parser
+from hashlib import sha256
 from pathlib import Path
 
 FORBIDDEN_PARTS = {
@@ -57,6 +58,24 @@ PROJECT_NAME = "pharmacy-mcp"
 ARTIFACT_STEM = "pharmacy_mcp"
 
 
+def _verify_data(files: dict[str, bytes], root: Path) -> list[str]:
+    """Compare package data against the staged checkout, including every addendum."""
+    expected = {
+        path.relative_to(root).as_posix(): path
+        for path in (root / "pharmacy_mcp/data").rglob("*.json")
+    }
+    errors = []
+    for name in sorted(expected.keys() | files.keys()):
+        if (
+            name not in files
+            or name not in expected
+            or sha256(files[name]).digest()
+            != sha256(expected[name].read_bytes()).digest()
+        ):
+            errors.append(f"Package data mismatch: {name}")
+    return errors
+
+
 def main() -> int:
     """Run the artifact audit."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -87,6 +106,19 @@ def main() -> int:
         with tarfile.open(sdist) as archive:
             names = archive.getnames()
             metadata = _read_sdist_metadata(archive, names)
+            prefix = f"{ARTIFACT_STEM}-{expected_version}/src/"
+            contents = {}
+            for member in archive.getmembers():
+                if member.name.startswith(
+                    prefix + "pharmacy_mcp/data/"
+                ) and member.name.endswith(".json"):
+                    file = archive.extractfile(member) if member.isfile() else None
+                    key = member.name.removeprefix(prefix)
+                    if file is None or key in contents:
+                        errors.append(f"Invalid sdist member: {key}")
+                    else:
+                        contents[key] = file.read()
+            errors.extend(_verify_data(contents, PROJECT_ROOT / "src"))
         errors.extend(_forbidden_name_errors(sdist.name, names, strip_root=True))
         errors.extend(_metadata_errors(sdist.name, metadata, expected_version))
 
@@ -101,6 +133,19 @@ def main() -> int:
         with zipfile.ZipFile(wheel) as archive:
             names = archive.namelist()
             metadata = _read_wheel_metadata(archive, names)
+            data_names = [
+                n
+                for n in names
+                if n.startswith("pharmacy_mcp/data/") and n.endswith(".json")
+            ]
+            if len(set(data_names)) != len(data_names):
+                errors.append("Duplicate wheel data")
+            errors.extend(
+                _verify_data(
+                    {name: archive.read(name) for name in data_names},
+                    PROJECT_ROOT / "src",
+                )
+            )
         errors.extend(_forbidden_name_errors(wheel.name, names, strip_root=False))
         errors.extend(_metadata_errors(wheel.name, metadata, expected_version))
         batch_dir = PROJECT_ROOT / "src/pharmacy_mcp/data/ddi_batches"

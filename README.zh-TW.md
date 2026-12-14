@@ -24,6 +24,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [研究待辦](docs/architecture/audits/ddi-20261214-queue.json)將已連結的 PMID 與排除或待查線索分開。112 組配對共 92 篇研究，仍有 8 個終點與 6 組差異待查。
 
 [第三期內部維運](docs/curation.md)可依完整藥證排定收錄順序，並攔下來源變更與映射退步。
+[第三期交接](evals/phase3/readiness.md)列出未解清單，以及如何核對載入版本、研究待辦與套件內容。
 
 [九題公開校準案例](evals/README.md)涵蓋複方漏項、批號回收與研究終點等問題，供開發者核對評分規則。
 

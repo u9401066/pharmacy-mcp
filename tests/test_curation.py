@@ -68,3 +68,34 @@ def test_phase3_before_and_after_are_pinned():
     assert len(result["resolved"]) == 64 and not result["regressed"]
     assert current["mapping"] == {"mapped": 657, "ambiguous": 11, "incomplete": 734}
     assert "衛署藥製字第011929號" in OPS["queue"](current)["manual_review"]
+
+
+def test_current_binding_rejects_stale_profiles_or_hidden_open_questions():
+    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v4.json")
+    queue, _ = OPS["read"](AUDITS / "ddi-20261214-queue.json")
+    bound = OPS["bind_current"](report, queue)
+    assert bound["status"] == "bound_unreviewed"
+    with pytest.raises(ValueError, match="Profile"):
+        OPS["bind_current"](OPS["read"](BASE)[0], queue)
+    with pytest.raises(ValueError, match="DDI queue"):
+        OPS["bind_current"](report, {**queue, "snapshot": "0" * 64})
+    changed = deepcopy(queue)
+    changed["pending"][0]["linked_pmids"].append("999999")
+    with pytest.raises(ValueError, match="open questions"):
+        OPS["bind_current"](report, changed)
+    queue["pending"].pop()
+    with pytest.raises(ValueError, match="open questions"):
+        OPS["bind_current"](report, queue)
+
+
+def test_packages_require_matching_data_not_just_filenames(tmp_path):
+    check = runpy.run_path(str(ROOT / "scripts/audit_release_artifacts.py"))[
+        "_verify_data"
+    ]
+    name = "pharmacy_mcp/data/tw_profile_mechanisms_20261214b.json"
+    target = tmp_path / name
+    target.parent.mkdir(parents=True)
+    target.write_bytes(b"frozen")
+    assert not check({name: b"frozen"}, tmp_path)
+    for files in ({}, {name: b"stale"}, {name: b"frozen", "other.json": b"extra"}):
+        assert check(files, tmp_path)
