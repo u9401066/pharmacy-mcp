@@ -4,7 +4,7 @@ Updated: 2026-12-14
 
 ## 長期目標
 
-[第 92 版](docs/curation.md#manufacturer-listing)已分開廠商頁和仿單。接續查同證核准原件及 036594 不同口味的標示，未核實不跨口味推論。
+[第 92 版](docs/curation.md#manufacturer-listing)已分開廠商頁和仿單。[036594 的柑橘外盒](docs/curation.md#flavor-labels)有兩種賦形劑標示。接續查核准樣稿、適用版本及同證正式處方，保留停止。
 
 [第 91 版](docs/curation.md#selected-sections)完成本批 49 份電子仿單各至少一項警語查詢。047884 的 120 人試驗[已追查 10 篇候選](docs/architecture/ddi-evidence.md#unnamed-trial)，接續查原刊與核准修訂，保留蓄積差異。另按固定停止清單核對 PDF 來源及未解交互作用。
 

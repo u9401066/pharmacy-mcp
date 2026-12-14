@@ -1276,6 +1276,21 @@ uv run python scripts/tw_history_inventory.py .cache/tw/r4.db .cache/tw/r11.db .
 
 [固定群組](architecture/audits/tw-profile-gaps-r4-v71.json)由 1,226 增至 1,227/1,402（87.45% → 87.52%），缺漏 86、含混 89，零退步。[494 例](architecture/audits/tw-profile-cases-r11-v71.json)僅上述兩例變更。沿用[上游重取紀錄](architecture/audits/tw-20261214-selection-v70.json)及 r11、健保 r2。[完整度](architecture/audits/tw-20261214-completeness-r11-v71.json)仍未達標。新映射的 017425 也缺至少一項單一標的，合計 928 張。研究終點缺口 8、未解差異 6、未連 PMID 的配對 7。
 
+### Flavor labels
+
+**同一張藥證、相同口味，能直接回答賦形劑嗎？** 衛署藥製字第036594號安安感冒加強液的[電子仿單](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036594號)第 1.2 節和[歷史仿單](https://mcp.fda.gov.tw/insert/pdfcasefile/i_ba38ca4b-9b1f-4be1-8680-ba38d296c165)第 1 頁分別列當歸和柑橘兩組。TFDA 43 第 105652 至 105657 列的計量基準只列當歸口味。限於下列差異項核對，完整配方及實際批次均待查。
+
+| 依 r12 TFDA 39 第 28451 列的包裝連結順序 | 讀到的標示 | 比對結果 |
+|---|---|---|
+| [第 3 份](https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_12?c=2) | 正面柑橘，側面有 Food Color Yellow No.5、Orange Oil | 與仿單柑橘欄相符 |
+| [第 4 份](https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_14?c=2) | 正面柑橘，側面有 Caramel、Cassia Oil、Ginger Oil、Carrot Essence | 這四項出現在仿單當歸欄，保留衝突 |
+| [第 6 份](https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_2?c=2)、[第 8 份](https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_7?c=2)、[第 9 份](https://mcp.fda.gov.tw/insert/lablefiles/66d6fed8-b6e5-4c10-a0e8-b9c22b55f553_8?c=2) | 正面或賦形劑欄標明當歸 | 這四項與仿單當歸欄相符 |
+| 第 1、2、5、7、10 份 | 標籤未列可比的賦形劑欄 | 不以未列推論無添加，不按顏色指派口味 |
+
+[來源清單與定位](audits/tw-20261214-anan-flavors-r12-v92.json)保存 12 個連結共 31 次觀測。核對 TFDA 36、37、39、43 的原始指紋、列號及完整證號。依 URL 比對 SHA-256，查電子頁 1.1、1.2 與歷史頁。十份包裝檔均判讀第 1 頁，另重取五份外盒，分別與前兩份觀測的原件相同。異動須新增版本。連結次序不代表生效日。
+
+本項為未經獨立覆核的資料維運紀錄。第 92 版 `tw-profile` 對此證仍回報拼字停止，尚未提供上述口味差異查詢。須取得同證核准樣稿、變更日期及批次依據才可判定適用版本。不得認定製造錯誤、實際換料或某批次含有特定賦形劑。
+
 ### Manufacturer listing
 
 查詢「廠商網頁的成分和核定仿單有沒有差異？」時，使用完整藥證比對同一劑型與計量基準。第 92 版選了三張每 mL 列出 DL-methylephedrine 的內服液劑。它們的電子仿單都寫 HCI，登記代碼 1212001813 為 DL-METHYLEPHEDRINE HCL。歷史影像無法可靠區分 I 和小寫 l，保留原有停止。每張證的數值均以 mg/mL 表示。

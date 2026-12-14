@@ -103,7 +103,7 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Historical ingredient names](docs/curation.md#material-names) can help resolve spelling discrepancies. Cancelled permits provide historical names only. A shared code cannot establish a current supplier or an equivalent dose.
 
-[December 14 export check at 23:07–23:10 UTC](docs/curation.md#unchanged-exports) matched all ten TFDA files to r12 and the 225,124-row NHI index to r2. [Evidence package 2026.12.14.92](docs/curation.md#manufacturer-listing) compares three cold medicines. A manufacturer lists the same five amounts as the registry for 032043 with two spelling discrepancies. Its page cannot resolve the other permit with matching quantities.
+[December 14 export check at 23:07–23:10 UTC](docs/curation.md#unchanged-exports) matched all ten TFDA files to r12 and the 225,124-row NHI index to r2. [Evidence package 2026.12.14.92](docs/curation.md#manufacturer-listing) compares three cold medicines. A manufacturer lists the same five amounts as the registry for 032043 with two spelling discrepancies. Its page cannot resolve the other permit with matching quantities. A separate [packaging audit](docs/curation.md#flavor-labels) records conflicting excipient lists for two citrus cartons.
 
 [Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v92.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
 

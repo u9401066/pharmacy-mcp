@@ -93,7 +93,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [原料藥名稱對照](docs/curation.md#material-names)可追查拼法差異。已註銷藥證只供核對歷史名稱，同碼不能證明供應商或劑量當量。
 
-[12 月 14 日 23:07–23:10 UTC 原件核對](docs/curation.md#unchanged-exports)確認十份 TFDA 與 r12 一致，健保檔與 225,124 列的 r2 一致。[證據包 2026.12.14.92](docs/curation.md#manufacturer-listing)核對三張感冒液藥證。032043 廠商頁的五個數值與登記相同，仍有兩處名稱差異。035036 即使數值相同，也不能套用前一張的資料。
+[12 月 14 日 23:07–23:10 UTC 原件核對](docs/curation.md#unchanged-exports)確認十份 TFDA 與 r12 一致，健保檔與 225,124 列的 r2 一致。[證據包 2026.12.14.92](docs/curation.md#manufacturer-listing)核對三張感冒液藥證。032043 廠商頁的五個數值與登記相同，仍有兩處名稱差異。035036 即使數值相同，也不能套用前一張的資料。另見[同證同口味的外盒差異](docs/curation.md#flavor-labels)，目前只供來源核對。
 
 [版本紀錄](docs/evidence-history.md) · [固定群組未解清單](docs/architecture/audits/tw-profile-gaps-r4-v92.json) · [重建與來源核對](docs/curation.md#固定分母驗收) · [組織異動](docs/organization-history.md) · [公開線索](docs/source-discovery.md)
 

@@ -4,7 +4,9 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
-[第 92 版](../docs/curation.md#manufacturer-listing)沿用 TFDA r12、健保 r2。三張感冒液保留拼字停止。查同證核准處方、原料規格及正式勘誤。另查 036594 口味對應與未連原始研究的七組交互作用。
+[036594 口味差異](../docs/curation.md#flavor-labels)已核對 10 個包裝連結。查第 3、4 份柑橘盒的核准版本及適用期間，禁止指定實際批次。未寫入第 92 版套件。
+
+[第 92 版](../docs/curation.md#manufacturer-listing)沿用 TFDA r12、健保 r2。三張感冒液保留拼字停止。查同證核准處方、原料規格及正式勘誤。另查未連原始研究的七組交互作用。
 
 047884 的[六份仿單](../docs/architecture/ddi-evidence.md#tolton-history)均已對讀。改查原申請案引文、核准勘誤與膠囊殼規格。未取得前維持成分未解與積蓄差異。
 

@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- [Permit 036594](docs/curation.md#flavor-labels) has two citrus cartons with different excipient lists. The source audit leaves the applicable version and batch unknown.
+
 - [Evidence 2026.12.14.92](docs/curation.md#manufacturer-listing) compares three Taiwan liquid formulations with packaging and historical inserts. A permit-specific manufacturer page preserves two discrepancies. All three remain ambiguous.
 
 - [Tolton label history](docs/architecture/ddi-evidence.md#tolton-history) traces trial figures, conflicting accumulation statements and a unit discrepancy across six documents. No independent trial or shell supplier was inferred.
