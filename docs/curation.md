@@ -937,6 +937,14 @@ TFDA 43 另五列均明載 capsule shell，與第 1.2 節及包裝的 gelatin、
 
 [固定群組](architecture/audits/tw-profile-gaps-r4-v51.json) 1,203 → 1,205/1,402（85.81% → 85.95%），無退步。[464 例](architecture/audits/tw-profile-cases-r11-v51.json)新增兩證，原 462 例、8 組日夜比較與 46 張其他藥證不變。[完整度](architecture/audits/tw-20261214-completeness-r11-v51.json)仍有 98 張不完整、99 張含混，已映射仍缺單一標的由 904 增至 906。
 
+### Extract recheck
+
+[第 51 版唯一缺碼為 9200004401 的 14 張藥證](architecture/audits/tw-extract-recheck-r11-v51.json)逐證保留來源、原因與下一步。2026-12-14 重查 8 份 PDF 仿單與先前指紋一致，3 份電子仿單第 1.1 節一致，另查 7 份包裝。011298、031083 的 TFDA 39 缺連結，電子仿單路徑僅回查詢表。14 張全數保留未解，轉錄未獨立覆核。
+
+034951 [電子頁](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第034951號)列抗痛寧加強液、三正貿易有限公司，限制欄有不得製造。[包裝](https://mcp.fda.gov.tw/insert/lablefiles/240cc66c-8e4f-44db-a9bb-a3078fb7a138_1?c=2)第 1 頁同證號列千鶴感冒液。需核實包裝適用期及限制生效資料，不能判定改名順序、停產或撤證。024438 仿單及外盒日夜表一致，登記仍缺第二組處方標示與咖啡因數值，保留橫線與缺值。
+
+按清單 documents 順序由 0 起存為六位證號-序號.pdf，含 exportpdf 的網址用 .html。執行 `uv run --locked python scripts/tw_extract_recheck.py .cache/tw/r11.db 取件目錄 .cache/recheck.json`。固定第 51 版與 r11，取件的檔案時間視為本次觀測時間。任何原件位元組變更均列入 changed 並退出 2，即使只有成分段相同也要重審其他欄位。取件不全即停止。後續版本另立索引。
+
 ### 固定分母驗收
 
 sdist 只將歷史索引以 XZ 無損壓縮。讀取時限制解壓大小，核對原始 JSON 的 SHA-256，拒收截斷、附加內容與雙份索引。Git 的凍結報告及原索引均維持原樣。

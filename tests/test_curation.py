@@ -333,3 +333,34 @@ def test_compressed_history_requires_one_complete_pinned_stream(tmp_path):
     for broken in (payload[:-1], payload + b"extra", lzma.compress(b"changed")):
         with pytest.raises(ValueError):
             history.unpack_history(broken)
+
+
+def test_extract_recheck_never_converts_a_lookup_or_changed_package_into_evidence(
+    tmp_path,
+):
+    from hashlib import sha256
+
+    from tw_extract_recheck import baseline, compare
+
+    data = baseline()["held"]
+    permit = "衛署藥製字第011298號"
+    prior = data[permit]["documents"][0]
+    assert prior["role"] == "lookup_only"
+    (tmp_path / "011298-0.html").write_text(permit)
+    assert compare(tmp_path, permit, 0, prior)["comparison"] == "check_new_page"
+    permit = "衛署藥製字第034951號"
+    prior = data[permit]["documents"][1]
+    assert "千鶴感冒液" in data[permit]["finding"]
+    path = tmp_path / "034951-1.pdf"
+    path.write_bytes(b"%PDF-example")
+    result = compare(tmp_path, permit, 1, prior)
+    assert result["comparison"] == "review_document" and "finding" not in result
+    assert (
+        compare(
+            tmp_path,
+            permit,
+            1,
+            {**prior, "document_sha256": sha256(path.read_bytes()).hexdigest()},
+        )["comparison"]
+        == "same_bytes"
+    )

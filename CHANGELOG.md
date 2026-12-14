@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Licorice extract review](docs/curation.md#extract-recheck) records 14 unresolved permits including a packaging name discrepancy and a missing night-tablet amount.
 - [Two Kaigen products](docs/curation.md#botanical-powders) distinguish botanical powders from individual compounds. Both retain discrepancies between unit and daily amounts. Coverage reaches 1,205/1,402.
 - [Capsule shell evidence](docs/curation.md#capsule-shell) separates six active ingredients from five shell materials. Coverage reaches 1,203/1,402. A separate caplet stops on conflicting ascorbic acid amounts.
 - [History restoration](docs/curation.md#固定分母驗收) rebuilds the index from 49 frozen reports for versions 3 through 51 and checks the pinned digest before packaging.

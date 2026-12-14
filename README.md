@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Licorice extract review](docs/curation.md#extract-recheck) records 14 unresolved permits including a packaging name discrepancy and a missing night-tablet amount.
+
 [Two Kaigen products](docs/curation.md#botanical-powders) distinguish botanical powders from individual compounds. Both retain discrepancies between unit and daily amounts. Coverage reaches 1,205/1,402.
 
 [Capsule shell evidence](docs/curation.md#capsule-shell) separates six active ingredients from five shell materials. Coverage reaches 1,203/1,402. A separate caplet stops on conflicting ascorbic acid amounts.

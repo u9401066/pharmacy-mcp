@@ -1,0 +1,294 @@
+{
+  "jurisdiction": "TW",
+  "review": "unreviewed",
+  "effective_on": null,
+  "scope": "第 51 版固定群組唯一缺碼為 9200004401。包裝第 1 頁，保留其他阻礙，均不提升映射。",
+  "snapshot": "45c79da365917a5d87ca69250da38efb1efacb420e3f1ca4f0dfc83ba6d22de2",
+  "baseline_sha256": "08d024e0697777b593ba9b17dd106f7f862dfb1c59c94a611b63e44029bf4e82",
+  "profile_sha256": "0f6d29c25e259a9dc727e151ab57ee33030c96cb5672242596e6ded3b7ebf89d",
+  "held": {
+    "衛署藥製字第011298號": {
+      "title": "\"三能\"蓋風感冒液",
+      "applicant": "詠大製藥股份有限公司",
+      "form": "內服液劑",
+      "rows_sha256": "4692c34d6715a505bb5254d87179b73b03e40d91e20ce9f3f8e45ec5e04a84d2",
+      "reason": "no_link_search_form",
+      "next_step": "向 TFDA 或申請商查同證核定仿單及完整處方。",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第011298號",
+          "role": "lookup_only",
+          "document_sha256": "81987bac06bce56abd97ddd125d7f8c604ed97e1e1ac307c6daabb8fa2d1018b",
+          "observed_at": "2026-12-14T11:13:42.621058+00:00"
+        }
+      ],
+      "finding": "TFDA 39 無連結，電子仿單路徑僅回查詢表。"
+    },
+    "衛署藥製字第011879號": {
+      "title": "\"松林\"陽生感冒液",
+      "applicant": "松林藥品有限公司",
+      "form": "內服液劑",
+      "rows_sha256": "9fbae4f5b068c8123eaa3ea8027666a467d8c813404a7568454d9ee4225463f2",
+      "reason": "stereochemistry",
+      "next_step": "登記 DL-Chlorpheniramine Maleate，仿單未列 DL，萃取物含量描述另有 (PURE)。需核對兩者規格。",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第011879號",
+          "role": "insert",
+          "document_sha256": "e83e5d210d526f0d38d9924a36c1504ed59dc4e5b2662c9f5e06d34a3b2c8d42",
+          "observed_at": "2026-12-14T11:13:42.516354+00:00",
+          "section_sha256": "21c0e28b6412ae92562fdb9f4f979fe66be9c2b18484955a8a83ac7f4855c45d",
+          "previous_sha256": "b708e469d7736668938403d2b6bdda6a2935d77bea70f545c28f9c35333119e6"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/2d4c282c-7e78-4dcf-910b-7aa08d74e3fc?c=2",
+          "role": "package",
+          "document_sha256": "947969673296c164d33c7eb3811f4056482240defb824810e925f8fa7c5885cd",
+          "observed_at": "2026-12-14T11:13:42.802612+00:00"
+        }
+      ],
+      "finding": "包裝第 1 頁成分表未提供萃取物 PURE 的定義。"
+    },
+    "衛署藥製字第012531號": {
+      "title": "都達能感冒液",
+      "applicant": "長安化學工業股份有限公司",
+      "form": "內服液劑",
+      "rows_sha256": "46095710a4bad2f2df4a8406fd0b1f911ea1f404d8488bef495c74635ae50d12",
+      "reason": "extract_name",
+      "next_step": "仿單列 Extra, Glycyrrhizine，需查明藥材、萃取物及單一成分的關係。",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_ce7d6822-87f3-4e75-a988-d2a1db60f984?c=2",
+          "role": "insert",
+          "document_sha256": "65ef76d584031f7bdd312eb900bd1340b8a548ab366dd9e47b618a015f8743b3",
+          "observed_at": "2026-12-14T11:13:44.887600+00:00",
+          "previous_sha256": "65ef76d584031f7bdd312eb900bd1340b8a548ab366dd9e47b618a015f8743b3"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/9282ea64-4e4d-4bb1-8733-d7be3e3e2811_0?c=2",
+          "role": "package",
+          "document_sha256": "14f28844ff511c99b58e59433b6b9dac722de57a275a8ed01b3c466343b749bd",
+          "observed_at": "2026-12-14T11:13:44.257988+00:00"
+        }
+      ],
+      "finding": "包裝第 1 頁為外觀，無法核對原料名稱。"
+    },
+    "衛署藥製字第012743號": {
+      "title": "\"德山\"感冒液",
+      "applicant": "德山製藥股份有限公司",
+      "form": "內服液劑",
+      "rows_sha256": "d806e6c458c4528c51983e9ba23c59ec320f8486aacd66792f6f124c72e14bd9",
+      "reason": "spelling",
+      "next_step": "核對同證勘誤、適用日期及原料規格。",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_062fe52a-4c56-4f00-b143-c618e28a2fa1?c=2",
+          "role": "insert",
+          "document_sha256": "28884b20e6f57d1f28cc5c25a0a6a825842bb3e2ed3a77c556fd55d59c94a9cb",
+          "observed_at": "2026-12-14T11:13:44.563238+00:00",
+          "previous_sha256": "28884b20e6f57d1f28cc5c25a0a6a825842bb3e2ed3a77c556fd55d59c94a9cb"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/a07c32e6-72d9-4b17-bd39-cb2e112cf8df_1?c=2",
+          "role": "package",
+          "document_sha256": "16f4c3b1ae010166ee68246754d1078e1f411c94a7480629ad746834e348cacf",
+          "observed_at": "2026-12-14T11:13:46.753645+00:00"
+        }
+      ],
+      "finding": "包裝標籤寫 Glycyrrhiza Extract，原仿單拼為 Glycyrriza Extrdct。兩處每毫升均列 6 mg，未確認更正。"
+    },
+    "衛署藥製字第022716號": {
+      "title": "國安感冒液",
+      "applicant": "三洋藥品工業股份有限公司大發廠",
+      "form": "內服液劑",
+      "rows_sha256": "d1e13cddc261f23f135888391ff8cee3547c53fd8330646bacc8c2c2af8b55f3",
+      "reason": "unclear_panel",
+      "next_step": "取得清晰的同證成分欄和原料規格。",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/d1363654-9292-445f-99a2-e67b179e36c9_0?c=2",
+          "role": "package",
+          "document_sha256": "01f281ba308950b583062360260fc65e959ab6523532d27083bbc176197debd7",
+          "observed_at": "2026-12-14T11:13:46.143216+00:00"
+        }
+      ],
+      "finding": "第 39 項只有標籤。甘草萃取物的含量受印章遮擋，咖啡因標為無水，登記未註明水合狀態。"
+    },
+    "衛署藥製字第031083號": {
+      "title": "\"澤豐\"克風寧感冒液",
+      "applicant": "依必朗化學製藥股份有限公司",
+      "form": "內服液劑",
+      "rows_sha256": "7f553094c1dc10245d8bf6fe3ecd2d65cb68a963be27b83c201f6a0758b8ddbc",
+      "reason": "no_link_search_form",
+      "next_step": "向 TFDA 或申請商查同證核定仿單及完整處方。",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第031083號",
+          "role": "lookup_only",
+          "document_sha256": "8c966d4fdfe12194614a36b5b785229b3db9d81dc8b1c03db144ec122f8c0893",
+          "observed_at": "2026-12-14T11:13:48.711181+00:00"
+        }
+      ],
+      "finding": "TFDA 39 無連結，電子仿單路徑僅回查詢表。"
+    },
+    "衛署藥製字第032218號": {
+      "title": "\"鳥頭\" 大眾感冒液",
+      "applicant": "正和製藥股份有限公司新營廠",
+      "form": "內服液劑",
+      "rows_sha256": "d6c8a425726babe99d9152b9480ea0c4353dde7eff3ad10cc3006a87462abbb5",
+      "reason": "missing_extract",
+      "next_step": "登記甘草萃取物每毫升 3 mg，仿單第一頁成分欄僅列其餘五項。需核對是否有處方變更。",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_16edab3d-23e6-45a4-8499-d40f54066d80?c=2",
+          "role": "insert",
+          "document_sha256": "7fbbcff44311cc890e842a8914d8d91557df472c8f18ad9d3597c2ea06e323f9",
+          "observed_at": "2026-12-14T11:13:48.272173+00:00",
+          "previous_sha256": "7fbbcff44311cc890e842a8914d8d91557df472c8f18ad9d3597c2ea06e323f9"
+        }
+      ]
+    },
+    "衛署藥製字第034297號": {
+      "title": "百士感冒液",
+      "applicant": "愛肝生物科技股份有限公司",
+      "form": "內服液劑",
+      "rows_sha256": "c117ccbe7ed29ff831edb9845fda7d68529758648e452b034e528b9688c32ffc",
+      "reason": "amount_conflict",
+      "next_step": "登記 DL-Methylephedrine HCl 含量 0.248 mg，含量描述與仿單每毫升為 0.2475 mg。需核實精度。",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_7792a29c-823f-475e-8260-c33ec1ee34f1?c=2",
+          "role": "insert",
+          "document_sha256": "17917442df73fa45be0056b65acd7520fd01096aab36b21c4663fd054866777f",
+          "observed_at": "2026-12-14T11:13:49.520809+00:00",
+          "previous_sha256": "17917442df73fa45be0056b65acd7520fd01096aab36b21c4663fd054866777f"
+        }
+      ]
+    },
+    "衛署藥製字第034951號": {
+      "title": "抗痛寧加強液",
+      "applicant": "三正貿易有限公司",
+      "form": "內服液劑",
+      "rows_sha256": "df15b37511a64be6930d6a92c5df223647642b0392298fc027886d0daeebb645",
+      "reason": "extract_name",
+      "next_step": "成分欄作 Glycyrrhizine Extract，需核實與登記 Glycyrrhiza Extract 的關係。另查同證歷史核准品名、申請商、包裝適用日期及製造限制生效資料。",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第034951號",
+          "role": "insert",
+          "document_sha256": "d345e9cefff7925eb68a5e5ad2cc0e8a9ff1f4ecb667efe7720d2564b6398a8d",
+          "observed_at": "2026-12-14T11:13:51.065647+00:00",
+          "section_sha256": "ff6c687abac02930082783640f02fef9a7ee88f16024cee92538688cdf1a9f6c",
+          "previous_sha256": "0a0267e2d51961f227532372aa3674b4d91265509f83d27cc3eae3052ce721ee"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/240cc66c-8e4f-44db-a9bb-a3078fb7a138_1?c=2",
+          "role": "package",
+          "document_sha256": "ee563d4d55bf84a2eeb1745df0a2c94f26aae51d6c7743f3969334206442aa98",
+          "observed_at": "2026-12-14T11:13:50.720821+00:00"
+        }
+      ],
+      "finding": "TFDA 37 與電子仿單為抗痛寧加強液、三正貿易有限公司。外盒第 1 頁同證號列千鶴感冒液，兩處均寫 Glycyrrhizine Extract。電子頁限制項目列不得製造，不推定已停產、撤證或改名順序。"
+    },
+    "衛署藥製字第035790號": {
+      "title": "感冒液",
+      "applicant": "愛肝生物科技股份有限公司",
+      "form": "內服液劑",
+      "rows_sha256": "c117ccbe7ed29ff831edb9845fda7d68529758648e452b034e528b9688c32ffc",
+      "reason": "amount_conflict",
+      "next_step": "登記 DL-Methylephedrine HCl 含量 0.248 mg，含量描述與仿單每毫升為 0.2475 mg。需核實精度。",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_2effb3d8-5ede-499b-bebe-1afbc48aac22?c=2",
+          "role": "insert",
+          "document_sha256": "3ac3f02ab772bd009ebcd5890f829e73942d1fc800c06c82c0379d4859018fc7",
+          "observed_at": "2026-12-14T11:13:52.642231+00:00",
+          "previous_sha256": "3ac3f02ab772bd009ebcd5890f829e73942d1fc800c06c82c0379d4859018fc7"
+        }
+      ]
+    },
+    "衛署藥製字第036457號": {
+      "title": "\"井田\"您好感冒液",
+      "applicant": "井田國際醫藥廠股份有限公司",
+      "form": "內服液劑",
+      "rows_sha256": "5bf5bc990d98fe739441fa2fdd523428a3184fb5ac042e197bbf60df56d94e4a",
+      "reason": "ingredient_conflict",
+      "next_step": "登記 carbinoxamine maleate，PDF 為 chlorpheniramine maleate，均為每毫升 0.12 mg。需核對哪版處方適用。",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_8896c2fb-6d03-4557-ab24-acc2527fadb4?c=2",
+          "role": "insert",
+          "document_sha256": "f4f963a01283450d468a81ca8789b9da4a186bc722ef58ec93bfa731b3dcee42",
+          "observed_at": "2026-12-14T11:13:55.223232+00:00",
+          "previous_sha256": "f4f963a01283450d468a81ca8789b9da4a186bc722ef58ec93bfa731b3dcee42"
+        }
+      ]
+    },
+    "衛署藥製字第037560號": {
+      "title": "\"長安\"鎮痛熱液",
+      "applicant": "長安化學工業股份有限公司",
+      "form": "內服液劑",
+      "rows_sha256": "c5f4bf2a8319d5f873ae6390fcf3ff194e1c04d4748069483ed83495cac7f3c0",
+      "reason": "flavor_scope",
+      "next_step": "第一頁標明香檳口味，登記含六組。需取得其餘口味的對應成分表。",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_736f8f93-0adb-459b-9f23-a73cc9af863b?c=2",
+          "role": "insert",
+          "document_sha256": "20ea4985f2046f455ed5670656355da2f42e9fdf4506a345f6485fd918c345e5",
+          "observed_at": "2026-12-14T11:13:53.257890+00:00",
+          "previous_sha256": "20ea4985f2046f455ed5670656355da2f42e9fdf4506a345f6485fd918c345e5"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/de5d7eeb-61d7-4c0d-84da-2aee08757fa7_4?c=2",
+          "role": "package",
+          "document_sha256": "468cac520143a99c12785cac139e294e0833186c81a92fc5850199ec405889b0",
+          "observed_at": "2026-12-14T11:13:54.570344+00:00"
+        }
+      ],
+      "finding": "外盒第 1 頁及仿單只見香檳口味，未核實另外五種口味。"
+    },
+    "衛署藥製字第040072號": {
+      "title": "諾諾感冒液",
+      "applicant": "正和製藥股份有限公司新營廠",
+      "form": "內服液劑",
+      "rows_sha256": "8fd9fb3fbc6633852c74d6c288c643d9ca09ad7e3212d73be805dcd0ef355977",
+      "reason": "hydration",
+      "next_step": "登記無水咖啡因，仿單未標示無水，且兩份登記列序不同。需核對水合型。",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_4ae6317e-f80b-421b-b708-d72e3eaf64e5?c=2",
+          "role": "insert",
+          "document_sha256": "76a699d9ca336955b0d17798684d52756a3dd435a37a2a408d7f12bbdb3b1798",
+          "observed_at": "2026-12-14T11:13:55.305037+00:00",
+          "previous_sha256": "76a699d9ca336955b0d17798684d52756a3dd435a37a2a408d7f12bbdb3b1798"
+        }
+      ]
+    },
+    "衛署藥輸字第024438號": {
+      "title": "熱龍日夜感冒藥糖衣錠",
+      "applicant": "德佑藥品有限公司",
+      "form": "糖衣錠",
+      "rows_sha256": "444e6031f579cf07028960f4a6fc7127c19961942057b18d964b654c9a5b437a",
+      "reason": "unresolved_day_night",
+      "next_step": "仿單日錠含無水咖啡因 16.65 mg，夜錠為橫線。登記第二組缺處方標示與咖啡因含量。需查日夜列歸屬與缺值，不補零。",
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024438號",
+          "role": "insert",
+          "document_sha256": "7d912e1915aec940b387de3649258af98c5d9b0e5fa7101a36c399002927b440",
+          "observed_at": "2026-12-14T11:13:57.702947+00:00",
+          "section_sha256": "12fdd4445adce31040938cc05aac9abb01aa292d29b9a1b9de1814f707394668",
+          "previous_sha256": "eece9156ad8f75ec96976af6b9dd722a095bb65ae13dfbbd55022f8f45e1d8d4"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/8949f6a7-0a68-4be2-9714-5655254c3349?c=2",
+          "role": "package",
+          "document_sha256": "d2b7fd22a1e40df5df1276bbed6bbe6de14067e29a6944bfd6f04f9aa877b469",
+          "observed_at": "2026-12-14T11:14:01.371485+00:00"
+        }
+      ],
+      "finding": "外盒第 1 頁日夜表與仿單均列日錠無水咖啡因 16.65 mg，夜錠橫線。不能把 TFDA 43 缺值補零。"
+    }
+  }
+}
