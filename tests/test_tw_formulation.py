@@ -753,3 +753,123 @@ def test_embedded_image_supersedes_only_its_own_matching_stop(monkeypatch):
     changed.combinations[-1].stops[p].reason = "missing_unit"
     with pytest.raises(ValueError, match="image"):
         changed.with_formulas(batch, digest)
+
+
+def test_printed_groups_need_each_complete_serving():
+    from pharmacy_mcp.domain.models.tw_formulation import PdfBatch, PrintedFormula
+
+    old, digest = load_profiles("20261214j-formulas")
+    book, _ = load_profiles("20261214k-formulas")
+    batch = book.combinations[-1]
+    assert isinstance(batch, PdfBatch)
+    assert (len(batch.permits), len(batch.stops)) == (7, 21)
+    assert old.with_formulas(batch, digest) == book
+    item = batch.permits["衛署藥製字第016028號"]
+    rows = [
+        {
+            "處方標示": mark,
+            "成分代碼": code,
+            "含量": value,
+            "含量單位": "MG",
+            "含量描述": "",
+        }
+        for mark in item.marks
+        for code, value in item.mg_by_code.items()
+    ]
+    assert item.check_rows(rows) is None
+    assert item.check_rows(rows[:4]) == "variant_set"
+    assert item.check_rows(rows[:-1]) == "component_set"
+    rows[0]["含量"] = "400"
+    assert item.check_rows(rows) == "amount"
+    for change in (
+        {"basis": "capsule"},
+        {"marks": None},
+        {"heading": "Each 2 tablets contain"},
+        {"scope": "single_serving"},
+    ):
+        with pytest.raises(ValueError):
+            PrintedFormula.model_validate({**item.model_dump(), **change})
+    extra = batch.permits["衛署藥製字第048170號"]
+    assert not extra.valid_link("衛署藥製字第048171號")
+    assert extra.valid_link("衛署藥製字第048170號")
+    assert len(batch.permits["衛署藥製字第026203號"].mg_by_code) == 8
+
+
+def test_pdf_difference_needs_current_sources_and_day_night_groups():
+    from pharmacy_mcp.domain.models.tw_formulation import PdfStop, rows_digest
+
+    book, _ = load_profiles("20261214k-formulas")
+    batch = book.combinations[-1]
+    stop = batch.stops["衛署藥製字第016367號"]
+    d = stop.difference
+    assert (d.registered_mg, d.label_mg) == ("15.000000", "5")
+    with pytest.raises(ValueError, match="Identical"):
+        PdfStop.model_validate(
+            {**stop.model_dump(), "difference": {**d.model_dump(), "label_mg": "15"}}
+        )
+    current = batch.stops["衛署藥製字第036487號"].difference
+    assert current.registered_name == "CARBINOXAMINE MALEATE"
+    assert current.label_name == "Chlorpheniramine Maleate"
+    row = {
+        "成分代碼": current.code,
+        "處方標示": "EACH ML CONTAINS:",
+        "成分名稱": current.registered_name,
+        "含量單位": "MG",
+        "含量": "0.124000",
+    }
+    assert current.matches([row])
+    assert not current.matches([{**row, "含量單位": "MCG"}])
+    assert not current.matches([row, row])
+    p = "衛署藥製字第050166號"
+    clone = book.model_copy(deep=True)
+    item = clone.combinations[-1].stops[p]
+    columns = item.separate
+    assert "0400001610" not in columns.day_mg and columns.night_mg["0400001610"] == "25"
+    names = {
+        c: s
+        for ingredient in book.ingredients.values()
+        for c, s in ingredient.names.items()
+    }
+    rows = [
+        {
+            "處方標示": f"Each {tag} F.C. Caplet Contains：",
+            "成分代碼": code,
+            "成分名稱": names[code],
+            "含量": mg,
+            "含量單位": "MG",
+            "含量描述": "",
+        }
+        for tag, parts in (("Day", columns.day_mg), ("Night", columns.night_mg))
+        for code, mg in parts.items()
+    ]
+    item.rows_sha256 = rows_digest(rows)
+    edges = [
+        {"source": 37, "attributes": {"劑型": item.form}},
+        {"source": 39, "attributes": {"insert_urls": [item.url]}},
+    ]
+    edges.extend(
+        {"source": 43, "row": i, "attributes": row} for i, row in enumerate(rows)
+    )
+    record = {
+        "permit": p,
+        "edges": edges,
+        "edges_truncated": False,
+        "facts": [],
+        "facts_truncated": False,
+        "formula_exports": batch.exports[0],
+    }
+    result = clone.resolve(record)
+    assert result["formulation_stop"] == "day_night" and not result["mechanisms"]
+    assert (
+        not result["interaction_queries"]
+        and result["page_stop"]["separate"]["day_mg"] == columns.day_mg
+    )
+    for delta in (
+        {"formula_exports": {}},
+        {"facts_truncated": True},
+        {"edges_truncated": True},
+    ):
+        assert "page_stop" not in clone.resolve({**record, **delta})
+    rows[-1]["處方標示"] = rows[0]["處方標示"]
+    item.rows_sha256 = rows_digest(rows)
+    assert clone.resolve(record)["formulation_stop"] == "changed_row"

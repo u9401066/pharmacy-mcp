@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Profile v25](docs/curation.md) checks 28 PDFs and adds seven formulations, reaching 1,121/1,402 (79.96%). Permit 036487 flags different antihistamines in the registry and label. Permit 050166 preserves separate day and night tablets.
 - [Profile v24](docs/curation.md) links the embedded image on permit 032026 to six ingredients per capsule. Coverage reaches 1,114/1,402 (79.46%), leaving 288 unresolved.
 - [Profile v23](docs/curation.md) checks 41 HTML labels and adds eight verified formulations, reaching 1,113/1,402 (79.39%). Permits 047807 and 055055 return separate day and night columns and stop combined inference.
 - [Profile v22](docs/curation.md) verifies 5 of 12 combinations, reaching 1,105/1,402 (78.82%). Permit 011850 has five ingredients per mL. Permit 039645 still stops on a salt discrepancy.

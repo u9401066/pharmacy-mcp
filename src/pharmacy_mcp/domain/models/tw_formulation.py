@@ -437,7 +437,9 @@ class DayNight(BaseModel):
     night_mg: dict[Code, Amount]
     scope: Literal["label_columns_only"]
 
-    def matches(self, rows: list[dict[str, str]]) -> bool:
+    def matches(
+        self, rows: list[dict[str, str]], *, tablet_marks: tuple[str, str] | None = None
+    ) -> bool:
         # Tablet registration marks do not assign time of day. Compare the
         # two whole sets independently of ordering, never by summing rows.
         groups: dict[str, dict[str, Decimal]] = {}
@@ -462,6 +464,11 @@ class DayNight(BaseModel):
             or any(n <= 0 for n in [*day.values(), *night.values()])
         ):
             return False
+        if tablet_marks:
+            return self.basis == "tablet" and groups == {
+                tablet_marks[0]: day,
+                tablet_marks[1]: night,
+            }
         if self.basis == "pack_5g":
             return groups == {
                 "Each bag contains:(日間型)": day,
@@ -567,6 +574,157 @@ class EmbeddedFormula(Formula):
         )
 
 
+# Include the exact printed heading and number, separately from the registry ID.
+PDF_SERVINGS = {
+    "衛署藥製字第11902號": ("每毫升(ml)含有", "糖漿劑", "mL", 5),
+    "衛署藥製字第12298號": ("每ml中含", "內服液劑", "mL", 5),
+    "衛署藥製字第016028號": ("Each tablet contains", "錠劑", "tablet", 4),
+    "衛署藥製字第20682號": ("Each Capsule contains", "膠囊劑", "capsule", 7),
+    "衛署藥製字第21251號": ("Each ml contains", "內服液劑", "mL", 5),
+    "衛署藥製字第26203號": (
+        "每一膠囊含(Each capsules contains)",
+        "膠囊劑",
+        "capsule",
+        8,
+    ),
+    "衛署藥製字第G-9224 048170號": ("Each ml contains", "糖漿劑", "mL", 6),
+}
+
+
+class PrintedFormula(PageFormula):
+    mg_by_code: dict[Code, Amount] = Field(min_length=4, max_length=8)
+    marks: list[str] | None
+    scope: Literal["shared_active_composition", "single_serving"]
+
+    def compatible_form(self) -> bool:
+        if PDF_SERVINGS.get(self.printed_permit) != (
+            self.heading,
+            self.form,
+            self.basis,
+            len(self.mg_by_code),
+        ):
+            return False
+        if self.basis == "tablet":
+            return self.scope == "shared_active_composition" and self.marks == [
+                "EACH TABLET CONTAINS",
+                "EACH TABLET (棕色橢圓錠)CONTAINS",
+            ]
+        return self.scope == "single_serving" and self.marks is None
+
+    def valid_link(self, permit: str) -> bool:
+        if self.printed_permit == "衛署藥製字第G-9224 048170號":
+            return permit == "衛署藥製字第048170號" and FormulaSource.valid_link(
+                self, permit
+            )
+        return super().valid_link(permit)
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if not self.marks:
+            return super().check_rows(rows)
+        if {r["處方標示"] for r in rows} != set(self.marks):
+            return "variant_set"
+        for mark in self.marks:
+            if reason := self.check_amounts([r for r in rows if r["處方標示"] == mark]):
+                return reason
+        return None
+
+
+class LabelDifference(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    code: Code
+    basis: Literal["tablet", "mL"]
+    registered_name: str = Field(min_length=1)
+    registered_mg: Amount
+    label_name: str = Field(min_length=1)
+    label_mg: Amount
+
+    def matches(self, rows: list[dict[str, str]]) -> bool:
+        matches = [r for r in rows if r["成分代碼"] == self.code]
+        if len(matches) != 1:
+            return False
+        r = matches[0]
+        return (
+            r["成分名稱"] == self.registered_name
+            and r["含量單位"] == "MG"
+            and r["含量"] == self.registered_mg
+            and r["處方標示"]
+            == (
+                "EACH S.C. TABLET CONTAINS:"
+                if self.basis == "tablet"
+                else "EACH ML CONTAINS:"
+            )
+        )
+
+
+PDF_TABLET_MARKS = {
+    "錠劑": ("Each Day tablet contains", "Each Night Tablet contains?G"),
+    "膜衣錠": ("Each Day F.C. Caplet Contains：", "Each Night F.C. Caplet Contains："),
+}
+
+
+class PdfStop(FormulaSource):
+    section: Literal["PDF p.1"]
+    review: Literal["unreviewed"]
+    method: Literal["agent_page_transcription"]
+    observation_sha256: Digest
+    reason: Literal[
+        "spelling",
+        "hydration",
+        "amount_conflict",
+        "permit_spelling",
+        "basis_typo",
+        "truncated_marks",
+        "missing_amount",
+        "stereochemistry",
+        "ingredient_conflict",
+        "repeated_rows",
+        "missing_basis",
+        "day_night",
+    ]
+    next_step: str = Field(min_length=1)
+    difference: LabelDifference | None = None
+    separate: DayNight | None = None
+
+    @model_validator(mode="after")
+    def verify_reason(self) -> PdfStop:
+        if (self.reason == "day_night") != (self.separate is not None) or (
+            self.separate
+            and (self.form not in PDF_TABLET_MARKS or self.separate.basis != "tablet")
+        ):
+            raise ValueError("Expected separate tablet columns")
+        if (self.reason in {"amount_conflict", "ingredient_conflict"}) != (
+            self.difference is not None
+        ):
+            raise ValueError("Missing or unexpected difference")
+        if d := self.difference:
+            if (
+                d.basis == "tablet"
+                and self.form != "糖衣錠"
+                or d.basis == "mL"
+                and self.form != "內服液劑"
+            ):
+                raise ValueError("Incompatible difference basis")
+            if self.reason == "amount_conflict" and Decimal(d.registered_mg) == Decimal(
+                d.label_mg
+            ):
+                raise ValueError("Identical amounts")
+            if (
+                self.reason == "ingredient_conflict"
+                and d.registered_name.casefold() == d.label_name.casefold()
+            ):
+                raise ValueError("Identical ingredients")
+        return self
+
+    def check_rows(self, rows: list[dict[str, str]]) -> str | None:
+        if not rows or self.difference and not self.difference.matches(rows):
+            return "changed_row"
+        if self.separate and not self.separate.matches(
+            rows, tablet_marks=PDF_TABLET_MARKS[self.form]
+        ):
+            return "changed_row"
+        return None
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
     version: Literal[
@@ -580,12 +738,14 @@ class FormulationBatch(BaseModel):
         "tw-profile/22",
         "tw-profile/23",
         "tw-profile/24",
+        "tw-profile/25",
     ]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
     permits: dict[
         str,
-        EmbeddedFormula
+        PrintedFormula
+        | EmbeddedFormula
         | HtmlFormula
         | HtmlVariants
         | SaltFormula
@@ -603,6 +763,8 @@ class FormulationBatch(BaseModel):
             raise ValueError("Missing page stops")
         if self.version == "tw-profile/23" and not isinstance(self, HtmlBatch):
             raise ValueError("Missing HTML stops")
+        if self.version == "tw-profile/25" and not isinstance(self, PdfBatch):
+            raise ValueError("Missing PDF stops")
         allowed = {
             "tw-profile/11": (Formula,),
             "tw-profile/13": (Formula,),
@@ -614,6 +776,7 @@ class FormulationBatch(BaseModel):
             "tw-profile/22": (SaltFormula,),
             "tw-profile/23": (HtmlFormula, HtmlVariants),
             "tw-profile/24": (EmbeddedFormula,),
+            "tw-profile/25": (PrintedFormula,),
         }
         if any(type(f) not in allowed[self.version] for f in self.permits.values()):
             raise ValueError("Unexpected formulation evidence type")
@@ -652,3 +815,20 @@ class HtmlBatch(FormulationBatch):
         ):
             raise ValueError("Invalid or overlapping HTML stops")
         return self
+
+
+class PdfBatch(FormulationBatch):
+    version: Literal["tw-profile/25"]
+    stops: dict[str, PdfStop] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def separate_outcomes(self) -> PdfBatch:
+        if self.permits.keys() & self.stops.keys() or any(
+            not re.fullmatch(r"衛署藥製字第[0-9]{6}號", p) or not stop.valid_link(p)
+            for p, stop in self.stops.items()
+        ):
+            raise ValueError("Invalid or overlapping PDF stops")
+        return self
+
+
+BatchWithStops = PageBatch | HtmlBatch | PdfBatch

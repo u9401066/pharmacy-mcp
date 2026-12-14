@@ -8,12 +8,12 @@ from pathlib import Path
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.tw_formulation import (
+    BatchWithStops,
     EmbeddedFormula,
-    HtmlBatch,
     HtmlFormula,
     HtmlVariants,
-    PageBatch,
     PageFormula,
+    PrintedFormula,
     ReconciledFormula,
     SaltFormula,
     VariantFormula,
@@ -114,7 +114,7 @@ async def replay():
     stops = {
         p: v
         for b in book.combinations
-        if isinstance(b, (PageBatch, HtmlBatch))
+        if isinstance(b, BatchWithStops)
         for p, v in b.stops.items()
         if not isinstance(formulas.get(p), EmbeddedFormula)
     }
@@ -216,7 +216,9 @@ async def replay():
             for s in response.sources
         ):
             raise ValueError("Missing attachment citation")
-        if isinstance(formulas.get(permit), VariantFormula):
+        if isinstance(formulas.get(permit), VariantFormula) or (
+            isinstance(formulas.get(permit), PrintedFormula) and doc.marks
+        ):
             groups = product["variant_rows"]
             if (
                 list(groups) != doc.marks
@@ -286,6 +288,11 @@ async def replay():
                 {
                     "formulation_stop": stops[permit].reason,
                     "page_sha256": stops[permit].document_sha256,
+                    **(
+                        {"difference": product["page_stop"]["difference"]}
+                        if product["page_stop"].get("difference")
+                        else {}
+                    ),
                     **(
                         {"separate": product["page_stop"]["separate"]}
                         if product["page_stop"].get("separate")

@@ -10,11 +10,14 @@ from typing import Annotated, Any, Literal
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from pharmacy_mcp.domain.models.tw_formulation import (
+    BatchWithStops,
     EmbeddedFormula,
     FormulaSource,
     FormulationBatch,
     HtmlBatch,
     PageBatch,
+    PdfBatch,
+    PrintedFormula,
     VariantFormula,
 )
 from pharmacy_mcp.domain.models.tw_graph import normalize
@@ -393,12 +396,13 @@ class Profiles(Strict):
         "tw-profile/22",
         "tw-profile/23",
         "tw-profile/24",
+        "tw-profile/25",
     ]
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
     product_checks: ProductChecks | None = None
     formulas: FormulationBatch | None = None
     variants: FormulationBatch | None = None
-    combinations: tuple[PageBatch | HtmlBatch | FormulationBatch, ...] = ()
+    combinations: tuple[BatchWithStops | FormulationBatch, ...] = ()
     observed: str
     mapping_source: Record
     ingredients: dict[str, Ingredient]
@@ -623,6 +627,7 @@ class Profiles(Strict):
                 ("tw-profile/21", "tw-profile/22"),
                 ("tw-profile/22", "tw-profile/23"),
                 ("tw-profile/23", "tw-profile/24"),
+                ("tw-profile/24", "tw-profile/25"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
             or bool(self.variants)
@@ -636,6 +641,7 @@ class Profiles(Strict):
                     "tw-profile/22",
                     "tw-profile/23",
                     "tw-profile/24",
+                    "tw-profile/25",
                 }
             )
             or len(self.combinations)
@@ -646,6 +652,7 @@ class Profiles(Strict):
                 "tw-profile/22": 4,
                 "tw-profile/23": 5,
                 "tw-profile/24": 6,
+                "tw-profile/25": 7,
             }.get(batch.version, 0)
             or (
                 self.product_checks is not None
@@ -654,6 +661,7 @@ class Profiles(Strict):
             or bool(self.salt_conflicts.keys() & batch.permits.keys())
             or (batch.version == "tw-profile/18") != isinstance(batch, PageBatch)
             or (batch.version == "tw-profile/23") != isinstance(batch, HtmlBatch)
+            or (batch.version == "tw-profile/25") != isinstance(batch, PdfBatch)
             or batch.base_sha256 != base_sha256
         ):
             raise ValueError("Mismatched formulation baseline")
@@ -671,14 +679,14 @@ class Profiles(Strict):
             ):
                 raise ValueError("Unverified image resolution")
             image_source = prior_batch
-        if isinstance(batch, HtmlBatch) and (
+        if isinstance(batch, BatchWithStops) and (
             self.salt_conflicts.keys() & batch.stops.keys()
             or (
                 self.product_checks
                 and self.product_checks.permits.keys() & batch.stops.keys()
             )
             or any(
-                isinstance(b, PageBatch) and b.stops.keys() & batch.stops.keys()
+                isinstance(b, BatchWithStops) and b.stops.keys() & batch.stops.keys()
                 for b in self.combinations
             )
         ):
@@ -695,12 +703,12 @@ class Profiles(Strict):
                 prior.exports != batch.exports
                 or prior.permits.keys() & batch.permits.keys()
                 or (
-                    isinstance(prior, (PageBatch, HtmlBatch))
+                    isinstance(prior, BatchWithStops)
                     and prior is not image_source
                     and prior.stops.keys() & batch.permits.keys()
                 )
                 or (
-                    isinstance(batch, (PageBatch, HtmlBatch))
+                    isinstance(batch, BatchWithStops)
                     and prior.permits.keys() & batch.stops.keys()
                 )
                 for prior in self.formula_batches()
@@ -713,6 +721,7 @@ class Profiles(Strict):
             if batch.version in {
                 "tw-profile/23",
                 "tw-profile/24",
+                "tw-profile/25",
                 "tw-profile/16",
                 "tw-profile/17",
                 "tw-profile/18",
@@ -805,7 +814,9 @@ class Profiles(Strict):
         known = sorted({x["ingredient"] for x in components if x["ingredient"]})
         batch = self.formula_batch(record["permit"])
         formula = batch.permits[record["permit"]] if batch else None
-        variant = isinstance(formula, VariantFormula)
+        variant = isinstance(formula, VariantFormula) or (
+            isinstance(formula, PrintedFormula) and bool(formula.marks)
+        )
         conflict = None
         if batch and formula:
             conflict = (
@@ -908,7 +919,7 @@ class Profiles(Strict):
                 result["formulation_stop"] = conflict or reason
         if not formula and reason == "ambiguous":
             for prior in self.combinations:
-                if isinstance(prior, (PageBatch, HtmlBatch)) and (
+                if isinstance(prior, BatchWithStops) and (
                     stop := prior.stops.get(record["permit"])
                 ):
                     if record.get("formula_exports") not in prior.exports:

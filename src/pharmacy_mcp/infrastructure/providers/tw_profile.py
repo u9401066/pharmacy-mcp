@@ -19,6 +19,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     FormulationBatch,
     HtmlBatch,
     PageBatch,
+    PdfBatch,
 )
 from pharmacy_mcp.domain.models.tw_profile import (
     MechanismBatch,
@@ -61,6 +62,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214h-formulas",
         "20261214i-formulas",
         "20261214j-formulas",
+        "20261214k-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -71,6 +73,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             models: dict[str, type[FormulationBatch]] = {
                 "20261214f-formulas": PageBatch,
                 "20261214i-formulas": HtmlBatch,
+                "20261214k-formulas": PdfBatch,
             }
             model = models.get(key, FormulationBatch)
             book = book.with_formulas(
@@ -169,6 +172,10 @@ class TaiwanProfileProvider:
                         "每錠成分已與資料列比對，未獨立覆核。六錠欄如有列出僅供核對，不推論建議劑量。"
                     )
             if stop := p.get("page_stop"):
+                if stop.get("method") == "agent_page_transcription":
+                    warnings.append(
+                        "PDF 第一頁由 Agent 逐欄轉錄，未獨立覆核。停止處方合併及機制推論。"
+                    )
                 cite(
                     p["permit"] + " · " + stop["section"],
                     stop["url"],
