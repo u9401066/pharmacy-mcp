@@ -16,6 +16,7 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [台灣 TW Core 與院區部署](docs/fhir.md)說明如何由 FHIR 藥品代碼查藥證、健保和成分，以及多 Agent 共用服務的容量與授權界線。已用合成資料實測本機 HTTP 及健保碼精確查詢。應保留 `context.nhi_exact=true`，同碼多筆有效資料時停止，院區正式授權和吞吐量仍待驗收。
 Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序共用名額)。跨主機總量與個別 Agent 配額需由院區閘道控制。
+可信宿主可逐次綁定有版本的院內碼表。跨筆僅選配特定版本的 Medication 讀取，預設不追查。
 
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。

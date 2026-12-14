@@ -14,8 +14,10 @@ from pydantic import SecretStr
 from pharmacy_mcp.domain.models.tw_core import (
     PATIENT_TYPES,
     SYSTEMS,
+    SiteCatalog,
     project,
     valid_code,
+    versioned_reference,
 )
 from pharmacy_mcp.infrastructure.api.fhir import FHIRClient
 
@@ -29,6 +31,8 @@ class PatientGrant:
     resources: frozenset[str]
     token: SecretStr
     expires_at: float
+    catalog: SiteCatalog | None = None
+    allow_medication_vread: bool = False
 
 
 _grant: ContextVar[PatientGrant | None] = ContextVar("fhir_grant", default=None)
@@ -51,6 +55,13 @@ def _authorize(client: FHIRClient, kind: str) -> PatientGrant:
         and grant.audience == client.base_url
         and kind in grant.resources
         and grant.expires_at > time.time()
+        and (
+            grant.catalog is None
+            or (
+                grant.catalog.audience == client.base_url
+                and grant.catalog.valid_from <= time.time() < grant.catalog.expires_at
+            )
+        )
         and grant.token.get_secret_value()
         and re.fullmatch(r"[A-Za-z0-9.-]{1,64}", grant.subject)
     ):
@@ -135,7 +146,19 @@ async def search_tw_core(
         for link in links
     ):
         raise ValueError("Invalid bundle links")
-    results = []
+    catalog = grant.catalog if grant else None
+    results: list[dict[str, Any]] = []
+    pending: dict[str, list[int]] = {}
+    can_read = bool(
+        grant
+        and grant.allow_medication_vread is True
+        and "Medication" in grant.resources
+        and "Medication" in client.medication_resources
+        and any(
+            cap["resource_type"] == "Medication" and "vread" in cap["interactions"]
+            for cap in caps["pharmacy_resources"]
+        )
+    )
     for entry in entries:
         r = entry["resource"]
         if (
@@ -145,7 +168,27 @@ async def search_tw_core(
             raise ValueError("Unexpected entry")
         if grant and r["subject"]["reference"] != value:
             raise PermissionError("Unverified subject")
-        results.append(project(r, kind, expected))
+        row = project(r, kind, expected, catalog)
+        if row["resolution"] == "unresolved_reference" and can_read:
+            reference = r["medicationReference"]
+            path = reference["reference"]
+            if versioned_reference(path) and not (
+                set(reference) - {"reference", "type", "display"}
+            ):
+                pending.setdefault(path, []).append(len(results))
+        results.append(row)
+    # Validate the entire page before reading any additional resources.
+    if len(pending) > 4:
+        raise ValueError("Too many medication references")
+    for path, indices in pending.items():
+        access = _authorize(client, kind)
+        medication = await client.read_medication_version(
+            path, access_token=access.token.get_secret_value()
+        )
+        _authorize(client, kind)
+        resolved = project(medication, "Medication", None, catalog)
+        for index in indices:
+            results[index] = {**resolved, "version_checked": True}
     if grant:
         _authorize(client, kind)
     return {

@@ -24,6 +24,7 @@ stopping and cost. See the [maintenance roadmap](ROADMAP.md).
 
 [Taiwan FHIR integration](docs/fhir.md) covers TW Core medication codes, host-scoped patient searches and shared query limits. The integration tests use real HTTP on loopback with synthetic records. Preserve `context.nhi_exact=true` for a local read-only NHI lookup. Multiple distinct active records stop identification. Hospital authorization and capacity remain unverified.
 Linux workers can share a fixed number of query slots on one host. See [deployment and limits](docs/fhir.md#同主機多程序共用名額).
+Trusted hosts can bind a site code map to an individual grant. Version-specific Medication reads require explicit permission and advertised vread support.
 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.

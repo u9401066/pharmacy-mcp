@@ -1,7 +1,13 @@
 """TW Core IG 1.0.0 medication identifiers. No inference from display text."""
 
 import re
-from typing import Any
+from collections.abc import Mapping
+from functools import cached_property
+from hashlib import sha256
+from types import MappingProxyType
+from typing import Any, Literal, Self
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 ROOT = "https://twcore.mohw.gov.tw/ig/twcore"
 SYSTEMS = {
@@ -20,8 +26,62 @@ def valid_code(system: str, code: str) -> bool:
     return bool(pattern and re.fullmatch(pattern, code))
 
 
+class SiteEntry(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
+    local: str = Field(min_length=1, max_length=128)
+    target: Literal["nhi", "fda"]
+    code: str
+
+
+class SiteCatalog(BaseModel):
+    """One trusted, versioned coding system bound to a single server."""
+
+    model_config = ConfigDict(
+        extra="forbid", frozen=True, strict=True, allow_inf_nan=False
+    )
+    audience: str = Field(min_length=1)
+    system: str = Field(min_length=1)
+    version: str = Field(min_length=1, max_length=128)
+    valid_from: float
+    expires_at: float
+    entries: tuple[SiteEntry, ...] = Field(min_length=1)
+
+    @model_validator(mode="after")
+    def check(self) -> Self:
+        if self.system in SYSTEMS.values() or self.valid_from >= self.expires_at:
+            raise ValueError("Invalid local coding system or validity")
+        if len({r.local for r in self.entries}) != len(self.entries) or any(
+            not valid_code(r.target, r.code) or not r.local.strip()
+            for r in self.entries
+        ):
+            raise ValueError("Ambiguous or invalid crosswalk")
+        return self
+
+    @cached_property
+    def by_code(self) -> Mapping[str, SiteEntry]:
+        return MappingProxyType({r.local: r for r in self.entries})
+
+    @cached_property
+    def fingerprint(self) -> str:
+        return sha256(self.model_dump_json().encode()).hexdigest()
+
+
+def versioned_reference(value: Any) -> tuple[str, str] | None:
+    if not isinstance(value, str):
+        return None
+    match = re.fullmatch(
+        r"Medication/([A-Za-z0-9.-]{1,64})/_history/([A-Za-z0-9.-]{1,64})", value
+    )
+    if match is None or any(part in {".", ".."} for part in match.groups()):
+        return None
+    return match[1], match[2]
+
+
 def project(
-    resource: dict[str, Any], kind: str, expected: tuple[str, str] | None
+    resource: dict[str, Any],
+    kind: str,
+    expected: tuple[str, str] | None,
+    catalog: SiteCatalog | None = None,
 ) -> dict[str, Any]:
     """Generate local-only lookup candidates. Do not return subject or narrative."""
     if (
@@ -36,7 +96,10 @@ def project(
         if "medicationReference" in resource:
             if concept is not None:
                 raise ValueError("Ambiguous medication choice")
-            ref = resource["medicationReference"]["reference"]
+            reference = resource["medicationReference"]
+            if reference.get("type", "Medication") != "Medication":
+                raise ValueError("Unexpected reference type")
+            ref = reference["reference"]
             if not isinstance(ref, str) or not ref.startswith("#") or len(ref) < 2:
                 return {"resolution": "unresolved_reference", "lookups": []}
             contained = [
@@ -44,11 +107,22 @@ def project(
             ]
             if len(contained) != 1 or contained[0].get("resourceType") != "Medication":
                 return {"resolution": "unresolved_reference", "lookups": []}
-            return project(contained[0], "Medication", None)
+            return project(contained[0], "Medication", None, catalog)
     identifiers: dict[str, str] = {}
     if not isinstance(concept, dict) or not isinstance(concept.get("coding", []), list):
         raise ValueError("Missing code concept")
+    local = None
     for coding in concept.get("coding", []):
+        if catalog and coding.get("system") == catalog.system:
+            if coding.get("version") != catalog.version:
+                return {"resolution": "unresolved_local_version", "lookups": []}
+            match = catalog.by_code.get(coding.get("code", ""))
+            if not match:
+                return {"resolution": "unknown_local_code", "lookups": []}
+            if local and match != local:
+                raise ValueError("Conflicting local identifiers")
+            local = match
+            continue
         for key, uri in SYSTEMS.items():
             if coding.get("system") != uri:
                 continue
@@ -58,10 +132,15 @@ def project(
             if key in identifiers and identifiers[key] != code:
                 raise ValueError("Conflicting product identifiers")
             identifiers[key] = code
+    if local:
+        if identifiers and identifiers != {local.target: local.code}:
+            raise ValueError("Local and official coding disagree")
+        identifiers[local.target] = local.code
     if expected and identifiers.get(expected[0]) != expected[1]:
         raise ValueError("Unmatched product")
     return {
         "resolution": "candidate" if identifiers else "unknown_system",
+        **({"site_catalog_sha256": catalog.fingerprint} if local and catalog else {}),
         "lookups": [
             {
                 "query": code,

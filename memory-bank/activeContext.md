@@ -4,11 +4,13 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
-[研究待辦](docs/architecture/audits/ddi-20261214-queue.json)將已連結的 PMID 與排除或待查線索分開。112 組配對共 92 篇研究，仍有 8 個終點與 6 組差異待查。
+院內碼綁定 PatientGrant，另由宿主授權 vread。不得在工具參數指定碼表、病人或授權。詳見 [FHIR](../docs/fhir.md)。
+
+[研究待辦](../docs/architecture/audits/ddi-20261214-queue.json)將已連結的 PMID 與排除或待查線索分開。112 組配對共 92 篇研究，仍有 8 個終點與 6 組差異待查。
 
 目前 tw-profile/4。下一輪固定分母請用 tw-profile-gaps-r4-v4.json。657/1,402 張，745 張仍須停止。
 
-[第三期內部維運](docs/curation.md)可依完整藥證排定收錄順序，並攔下來源變更與映射退步。
+[第三期內部維運](../docs/curation.md)可依完整藥證排定收錄順序，並攔下來源變更與映射退步。
 
 第二期交接見 evals/phase2/readiness.md。先用 prepare-review 分批取得來源定位，aggregate 需要審閱檔。無審閱或無授權時不得執行對照。第三期起點為 809 張未解藥證及指定研究終點。
 

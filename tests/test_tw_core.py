@@ -17,7 +17,13 @@ from pydantic import SecretStr
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.application.services.taiwan_drug import TaiwanDrugService
 from pharmacy_mcp.config import settings
-from pharmacy_mcp.domain.models.tw_core import SYSTEMS, project
+from pharmacy_mcp.domain.models.tw_core import (
+    SYSTEMS,
+    SiteCatalog,
+    SiteEntry,
+    project,
+    versioned_reference,
+)
 from pharmacy_mcp.infrastructure.api.fhir import FHIRClient
 from pharmacy_mcp.infrastructure.api.nhi import NHIClient
 from pharmacy_mcp.infrastructure.api.tw_core import PatientGrant, patient_scope
@@ -82,7 +88,14 @@ def loopback():
                     resources.append(
                         {
                             "type": kind,
-                            "interaction": [{"code": "search-type"}],
+                            "interaction": [{"code": "search-type"}]
+                            + (
+                                [{"code": "vread"}]
+                                if kind == "Medication"
+                                and self.headers.get("Authorization")
+                                != "Bearer synthetic-nocap"
+                                else []
+                            ),
                             "searchParam": [param],
                         }
                     )
@@ -91,6 +104,34 @@ def loopback():
                         "resourceType": "CapabilityStatement",
                         "fhirVersion": "4.0.1",
                         "rest": [{"mode": "server", "resource": resources}],
+                    }
+                )
+                return
+            if url.path.startswith("/r4/Medication/"):
+                assert url.path == "/r4/Medication/local-rx/_history/7"
+                auth = self.headers["Authorization"]
+                assert auth in {
+                    "Bearer synthetic-site1",
+                    "Bearer synthetic-site2",
+                    "Bearer synthetic-wrongversion",
+                }
+                self.respond(
+                    {
+                        "resourceType": "Medication",
+                        "id": "local-rx",
+                        "meta": {
+                            "versionId": "8" if auth.endswith("wrongversion") else "7"
+                        },
+                        "code": {
+                            "coding": [
+                                {
+                                    "system": "urn:example:hospital",
+                                    "version": "v2",
+                                    "code": "internal-88",
+                                }
+                            ],
+                            "text": "private-note",
+                        },
                     }
                 )
                 return
@@ -122,6 +163,26 @@ def loopback():
             identifier = subject.split("/")[1]
             assert self.headers["Authorization"] == "Bearer synthetic-" + identifier
             code = "A000015421" if identifier == "one" else "B000015421"
+            if identifier in {
+                "site1",
+                "site2",
+                "wrongversion",
+                "nocap",
+                "outside",
+                "badpath",
+            }:
+                path = {
+                    "outside": "https://outside.invalid/Medication/local-rx/_history/7",
+                    "badpath": "Medication/../_history/7",
+                }.get(identifier, "Medication/local-rx/_history/7")
+                self.search(
+                    {
+                        "resourceType": kind,
+                        "subject": {"reference": subject},
+                        "medicationReference": {"reference": path},
+                    }
+                )
+                return
             if identifier in {"local", "ref", "next", "broken"}:
                 item = {"resourceType": kind, "subject": {"reference": subject}}
                 links = []
@@ -511,3 +572,208 @@ async def test_shared_http_capacity_and_cancellation_recovery(monkeypatch):
     release.set()
     await asyncio.wait_for(second, 1)
     assert peak == 1 and active == 0
+
+
+def fake_catalog(audience, code, ttl=60):
+    return SiteCatalog(
+        audience=audience,
+        system="urn:example:hospital",
+        version="v2",
+        valid_from=time.time() - 100,
+        expires_at=time.time() + ttl,
+        entries=(SiteEntry(local="internal-88", target="nhi", code=code),),
+    )
+
+
+@pytest.mark.asyncio
+async def test_versioned_medication_is_opt_in_and_bound_to_each_grant(loopback):
+    base, seen = loopback
+    registry = ProviderRegistry()
+    registry.register(FHIRKnowledgeProvider(FHIRClient(base)))
+    harness = PharmacyHarness(registry)
+    kind = "MedicationRequest"
+
+    async def search(subject, catalog, allow=True, medication=True):
+        grant = PatientGrant(
+            base,
+            subject,
+            frozenset([kind, "Medication"] if medication else [kind]),
+            SecretStr("synthetic-" + subject),
+            time.time() + 60,
+            catalog,
+            allow,
+        )
+        with patient_scope(grant):
+            response = await harness.query(
+                "medications", sources=["fhir"], context={"tw_core": kind}
+            )
+        assert not any(
+            v in response.model_dump_json()
+            for v in (
+                "internal-88",
+                "private-note",
+                "urn:example",
+                "local-rx",
+                "synthetic-",
+                "Patient/",
+            )
+        )
+        return response
+
+    one = fake_catalog(base, "A000015421")
+    two = fake_catalog(base, "B000015421")
+    for catalog in (
+        fake_catalog(base + "other", "A000015421"),
+        fake_catalog(base, "A000015421", -1),
+    ):
+        assert (await search("site1", catalog)).errors[0].code == "fhir_access_denied"
+    assert not seen
+    for subject, allow, read in [
+        ("site1", False, True),
+        ("site1", True, False),
+        ("nocap", True, True),
+        ("outside", True, True),
+        ("badpath", True, True),
+    ]:
+        response = await search(subject, one, allow, read)
+        row = response.data["provider_results"]["fhir"]["results"][0]
+        assert row == {"resolution": "unresolved_reference", "lookups": []}
+    assert seen == ["/r4/metadata", "/r4/MedicationRequest/_search"] * 5
+    a, b = await asyncio.gather(search("site1", one), search("site2", two))
+    for response, catalog in ((a, one), (b, two)):
+        assert response.status == "partial"
+        row = response.data["provider_results"]["fhir"]["results"][0]
+        assert (
+            row["version_checked"] and row["site_catalog_sha256"] == catalog.fingerprint
+        )
+        assert row["lookups"][0]["query"] == catalog.entries[0].code
+        assert row["lookups"][0]["context"] == {"nhi_exact": True}
+    invalid = await search("wrongversion", one)
+    assert (
+        invalid.errors[0].code == "fhir_contract_mismatch"
+        and not invalid.data["provider_results"]
+    )
+    assert seen.count("/r4/Medication/local-rx/_history/7") == 3
+
+
+def test_catalog_disagreement_and_unsafe_reference_never_resolve():
+    catalog = fake_catalog("https://example.invalid/r4/", "A000015421")
+    with pytest.raises(ValueError, match="Ambiguous"):
+        SiteCatalog.model_validate(
+            {**catalog.model_dump(), "entries": catalog.entries * 2}
+        )
+    site = {"system": catalog.system, "version": "v2", "code": "internal-88"}
+
+    def resolve(*codes):
+        return project({"code": {"coding": list(codes)}}, "Medication", None, catalog)
+
+    assert (
+        resolve({**site, "version": "v3"})["resolution"] == "unresolved_local_version"
+    )
+    assert resolve({**site, "code": "unknown"})["resolution"] == "unknown_local_code"
+    with pytest.raises(ValueError, match="disagree"):
+        resolve(site, {"system": SYSTEMS["nhi"], "code": "B000015421"})
+    for v in (
+        "Medication/id",
+        "Medication/../_history/a",
+        "Medication/a/_history/..",
+        "Medication/a/_history/7?other",
+        "Medication/a%2fb/_history/x",
+        "Patient/a/_history/x",
+    ):
+        assert versioned_reference(v) is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("case", ["mixed", "overflow", "repeat"])
+async def test_validate_full_page_and_bound_history_reads(case):
+    kind = "MedicationRequest"
+    base = "https://synthetic.invalid/r4/"
+    seen = []
+
+    async def handle(request):
+        path = request.url.path
+        seen.append(path)
+        if path.endswith("/metadata"):
+            return httpx.Response(
+                200,
+                json={
+                    "resourceType": "CapabilityStatement",
+                    "fhirVersion": "4.0.1",
+                    "rest": [
+                        {
+                            "mode": "server",
+                            "resource": [
+                                {
+                                    "type": kind,
+                                    "interaction": [{"code": "search-type"}],
+                                    "searchParam": [
+                                        {"name": "subject", "type": "reference"}
+                                    ],
+                                },
+                                {
+                                    "type": "Medication",
+                                    "interaction": [{"code": "vread"}],
+                                },
+                            ],
+                        }
+                    ],
+                },
+            )
+        if path.endswith("/_search"):
+            entries = [
+                {
+                    "resource": {
+                        "resourceType": kind,
+                        "subject": {
+                            "reference": "Patient/other"
+                            if case == "mixed" and i == 4
+                            else "Patient/demo"
+                        },
+                        "medicationReference": {
+                            "reference": f"Medication/m{0 if case == 'repeat' else i}/_history/2"
+                        },
+                    }
+                }
+                for i in range(5)
+            ]
+            return httpx.Response(
+                200,
+                json={"resourceType": "Bundle", "type": "searchset", "entry": entries},
+            )
+        return httpx.Response(
+            200,
+            json={
+                "resourceType": "Medication",
+                "id": "m0",
+                "meta": {"versionId": "2"},
+                "code": concept("fda", PERMIT),
+            },
+        )
+
+    registry = ProviderRegistry()
+    registry.register(
+        FHIRKnowledgeProvider(FHIRClient(base, transport=httpx.MockTransport(handle)))
+    )
+    grant = PatientGrant(
+        base,
+        "demo",
+        frozenset({kind, "Medication"}),
+        SecretStr("test"),
+        time.time() + 30,
+        allow_medication_vread=True,
+    )
+    with patient_scope(grant):
+        result = await PharmacyHarness(registry).query(
+            "medications", sources=["fhir"], context={"tw_core": kind}
+        )
+    paths = ["/r4/metadata", "/r4/MedicationRequest/_search"]
+    if case == "repeat":
+        assert seen == paths + ["/r4/Medication/m0/_history/2"]
+        assert len(result.data["provider_results"]["fhir"]["results"]) == 5
+    else:
+        assert seen == paths
+        assert result.errors[0].code == (
+            "fhir_access_denied" if case == "mixed" else "fhir_contract_mismatch"
+        )
+        assert not result.data["provider_results"]

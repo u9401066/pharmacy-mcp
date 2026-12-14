@@ -10,7 +10,7 @@ from typing import Any
 import httpx
 
 from pharmacy_mcp.config import settings
-from pharmacy_mcp.domain.models.tw_core import PATIENT_TYPES
+from pharmacy_mcp.domain.models.tw_core import PATIENT_TYPES, versioned_reference
 
 FHIR_RESOURCE_ALLOWLIST = frozenset(
     {
@@ -189,6 +189,28 @@ class FHIRClient:
             return {"_count": str(limit), "_text": query}
 
         return await self._search_group(self.inventory_resources, params)
+
+    async def read_medication_version(
+        self, reference: str, *, access_token: str
+    ) -> dict[str, Any]:
+        expected = versioned_reference(reference)
+        if (
+            not expected
+            or "Medication" not in self.medication_resources
+            or not access_token
+        ):
+            raise PermissionError("Unapproved medication reference")
+        response = await self._request(reference, {}, access_token=access_token)
+        response.raise_for_status()
+        resource = response.json()
+        if (
+            not isinstance(resource, dict)
+            or resource.get("resourceType") != "Medication"
+            or (resource.get("id"), resource.get("meta", {}).get("versionId"))
+            != expected
+        ):
+            raise ValueError("Medication history mismatch")
+        return resource
 
     async def search_http(
         self,

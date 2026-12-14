@@ -94,7 +94,7 @@ are preserved rather than flattened into a lossy internal schema.
 
 - [TFDA 藥證](https://twcore.mohw.gov.tw/ig/twcore/CodeSystem-medication-fda-tw.html)採 `https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/medication-fda-tw`。目前接受中文「字第」及六位數「號」格式，再由 `tw-profile` 核對成分和機制。官方 [Medication 範例](https://twcore.mohw.gov.tw/ig/twcore/Medication-med-example.json)也使用此系統。
 - [健保碼](https://twcore.mohw.gov.tw/ig/twcore/CodeSystem-medication-nhi-tw.html)採 `https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/medication-nhi-tw`。目前接受十位大寫英數碼，對應 `system=nhi`。後續查詢須保留 `context.nhi_exact=true`，限定 `tw-nhi` 單一來源。不可從健保碼猜藥證。
-- 保留兩種代碼的獨立候選，不據此建立跨表映射。只有 ATC、院內碼或文字時停止。支援直接編碼及同筆內嵌的 `#id` Medication。外部或跨筆參照不發出追查。衝突的同系統代碼、錯置病人、無效搜尋集合或授權拒絕均停止。
+- 保留兩種代碼的獨立候選，不據此建立跨表映射。只有 ATC、未授權對照的院內碼或文字時停止。支援直接編碼及同筆內嵌的 `#id` Medication。拒絕外部連結。跨筆參照預設不追查，僅在下列條件下可讀特定版本。衝突的同系統代碼、錯置病人、無效搜尋集合或授權拒絕均停止。
 - TW Core 模式只輸出識別候選，維持 `partial`。只處理第一頁，`has_next` 為真時不可宣稱完整。每個 HTTP 回應上限 2 MiB。院區端請設定 `PHARMACY_MCP_FHIR_TW_CORE_ONLY=true`，拒絕一般 FHIR 查詢。未指定時保留一般模式，仍可能回傳院內自訂欄位，不得對院區共用 Agent 開放未經篩選的一般模式。
 
 ### 健保碼如何接上成分
@@ -115,6 +115,35 @@ are preserved rather than flattened into a lossy internal schema.
 | `index_stale` 或 `index_unavailable` | 請資料管理端先查核來源及版本。查詢流程不觸發更新 |
 
 ### 病人範圍與多 Agent
+
+#### 可信宿主選配院內碼與跨筆版本
+
+院方在受保護環境中核定碼表，不得從 Agent 的 context 載入。以下範例為合成資料，假定 `grant` 是院方已核准讀取該次藥品歷史版本及搜尋該病人醫囑的短期授權，resources 已包含 Medication 與 MedicationRequest。未具備這些權限時不可自行擴權。
+
+```python
+from dataclasses import replace
+from time import time
+from pharmacy_mcp.domain.models.tw_core import SiteCatalog, SiteEntry
+from pharmacy_mcp.infrastructure.api.tw_core import patient_scope
+
+now = time()
+catalog = SiteCatalog(
+    audience=grant.audience, system="urn:example:hospital", version="v2",
+    valid_from=now - 60, expires_at=now + 120,
+    entries=(SiteEntry(local="internal-88", target="nhi", code="A000015421"),),
+)
+with patient_scope(replace(grant, catalog=catalog, allow_medication_vread=True)):
+    result = await shared_harness.query(
+        "medications", sources=["fhir"], context={"tw_core": "MedicationRequest"}
+    )
+```
+
+- 可信宿主先驗證碼表來源、版本、機構、期限及適用範圍，依請求綁定。有效期用 Unix 秒，自起點到終點前。受眾須與 FHIR 基底 URL 完全一致，包含結尾斜線。每個院內碼只允許一個目標。遇到不同版本、未知院內碼或與官方編碼不一致時停止。時間有效只表示碼表可用，不能反推處方當時的給付情形。
+- 只從病人查詢結果採用 `Medication/{id}/_history/{version}` 的相對參照。須允許 Medication、獲得額外授權且能力聲明明列 vread。整頁主體與結構核對後才發請求。至多四個不同參照，超量拒絕整頁。相同參照只在該請求內共用讀取結果。拒絕絕對 URL、未指定版本、額外查詢參數與路徑跳脫。核對回傳 resourceType、id 和 meta.versionId，不回退至最新版。
+- `version_checked` 只確認參照指向指定版本，`site_catalog_sha256` 是 SiteCatalog.model_dump_json() 的 UTF-8 指紋，用於核對本次碼表。兩者都不能證明藥證、臨床有效性或實際服用。僅向 Agent 輸出官方識別候選與有限的核對欄位。院方仍須限制 HTTP 路徑紀錄，保護伺服器端存取軌跡。
+- 依 [R4 vread](https://hl7.org/fhir/R4/http.html#vread) 實作有限支援。上線前核對真實伺服器歷史保留政策、同意、授權及版本可讀性。此選配只在可信 Python 宿主提供，獨立 stdio Agent 無法啟用。
+
+#### 請求授權
 
 已移除由工具參數指定 `context.patient_id` 的做法。獨立 MCP 程序沒有病人授權，預設拒絕。可信宿主必須在同一 Python 程序驗證 SMART 發行者、受眾、期限、主體、資源讀取與搜尋權限、操作者和同意，再將結果轉成單次 `PatientGrant`。下例中的 `grant` 必須由受信任的院方元件提供，不能由模型填寫。
 
@@ -153,7 +182,7 @@ export PHARMACY_MCP_QUERY_SLOT_DIR=/run/pharmacy/query-slots
 - 只在停機且目錄為空時建立。從 0 連號，第一個缺號即截止，最多 512 個。執行中不可移除、替換檔案或改掛載，避免不同程序鎖到不同 inode。先建立 worker 再受理查詢，持鎖時禁止 fork。
 - 統一查詢先取單實例名額，再以非阻塞 flock 取一個主機名額。請求完成、取消、逾時或持有程序死亡時釋放。檔案不寫入請求內容。額滿回傳可重試的 `query_busy`，宿主應限制重試並退避。目錄不存在、缺第 0 格、權限不安全或平台不支援時回傳 `query_capacity_unavailable`。未設定時只套用實例限制。
 - 此限制計算統一查詢，無法限制單次查詢的全部下游請求或已在背景執行的同步工作。僅適用同主機可信程序，禁止使用網路檔案系統。多主機總量、每個 Agent 的公平配額、未經此入口的工具和上游 HTTP 都需另設閘道。
-- `tests/test_unified_query.py` 使用另一個程序占用名額，驗證拒絕、程序終止後回復、不同實例取消和逾時。合成 HTTP 另驗證僅有院內碼、跨筆 Medication 參照均停止，分頁只保留本頁及 has_next，禁止轉交游標。分頁連結缺欄位時拒絕整筆回應。
+- `tests/test_unified_query.py` 使用另一個程序占用名額，驗證拒絕、程序終止後回復、不同實例取消和逾時。合成 HTTP 另驗證預設模式下僅有院內碼、跨筆 Medication 參照均停止，分頁只保留本頁及 has_next，禁止轉交游標。分頁連結缺欄位時拒絕整筆回應。
 
 
 ### 實測與上線前清單
