@@ -88,8 +88,10 @@ def test_sheet_rejects_formulas_and_excludes_raw_rows(leads, monkeypatch):
 
 def test_plan_requires_frozen_snapshot(leads, monkeypatch):
     plan = leads["plan"]
+    from tw_gap_history import read_report
+
     report = json.loads(
-        (ROOT / "docs/architecture/audits/tw-profile-gaps-r4-v7.json").read_bytes()
+        read_report(ROOT / "docs/architecture/audits", "tw-profile-gaps-r4-v7.json")
     )
     monkeypatch.setitem(plan.__globals__, "metadata", lambda _db: {"snapshot": "other"})
     with pytest.raises(ValueError, match="Wrong snapshot"):

@@ -44,6 +44,7 @@ from pharmacy_mcp.infrastructure.providers.ddi import (
     pk_sources,
 )
 from pharmacy_mcp.infrastructure.storage.tw_graph import profile_inputs
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
 
 @lru_cache(maxsize=4)
@@ -98,7 +99,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
     for key in batches:
         date = key.removesuffix("-formulas")
         if key == "20261214-repeats":
-            raw = data.joinpath("tw_profile_repeats_20261214.json").read_bytes()
+            raw = read_batch("tw_profile_repeats_20261214.json")
             repeats = RepeatBatch.model_validate_json(raw)
             if (
                 book.version != "tw-profile/37"
@@ -111,7 +112,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 update={"repeats": repeats, "version": repeats.version}
             )
         elif date != key:
-            raw = data.joinpath(f"tw_profile_formulations_{date}.json").read_bytes()
+            raw = read_batch(f"tw_profile_formulations_{date}.json")
             models: dict[str, type[FormulationBatch]] = {
                 "20261214f-formulas": PageBatch,
                 "20261214i-formulas": HtmlBatch,
@@ -132,7 +133,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 model.model_validate_json(raw), digest.hexdigest()
             )
         else:
-            raw = data.joinpath(f"tw_profile_mechanisms_{date}.json").read_bytes()
+            raw = read_batch(f"tw_profile_mechanisms_{date}.json")
             if (
                 key == "20261214o"
                 and hashlib.sha256(raw).hexdigest()

@@ -371,7 +371,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         assert not stopped["ddi"]
 
 
-def test_v3_fixed_and_expanded_cohorts_are_separate():
+def test_v3_fixed_and_expanded_cohorts_are_separate(monkeypatch):
     import hashlib
 
     from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
@@ -379,7 +379,10 @@ def test_v3_fixed_and_expanded_cohorts_are_separate():
     root = Path(__file__).parents[1] / "docs/architecture/audits"
     before = (root / "tw-profile-expanded-r4-v2.json").read_bytes()
     fixed = json.loads((root / "tw-profile-gaps-r4-v3.json").read_bytes())
-    expanded = json.loads((root / "tw-profile-expanded-r4-v3.json").read_bytes())
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "scripts"))
+    from tw_gap_history import read_report
+
+    expanded = json.loads(read_report(root, "tw-profile-expanded-r4-v3.json"))
     assert fixed["delta"]["baseline_sha256"] == hashlib.sha256(before).hexdigest()
     assert fixed["cohort_sha256"] == json.loads(before)["cohort_sha256"]
     assert len(fixed["delta"]["resolved"]) == 15 and not fixed["delta"]["regressed"]
@@ -442,8 +445,11 @@ async def test_phase3_matching_retains_raw_form_and_fails_on_duplicate(
     batch.additional_names["caffeine"] = {"2808000100": "CAFFEINE"}
     with pytest.raises(ValueError, match="alias"):
         old.extend(batch, digest)
+    monkeypatch.syspath_prepend(str(root / "scripts"))
+    from tw_gap_history import read_report
+
     report = json.loads(
-        (root / "docs/architecture/audits/tw-profile-gaps-r4-v4.json").read_bytes()
+        read_report(root / "docs/architecture/audits", "tw-profile-gaps-r4-v4.json")
     )
     assert load_profiles("20261214b")[1] == report["profile_sha256"]
 

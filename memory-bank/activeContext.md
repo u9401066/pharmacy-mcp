@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[發布資料](docs/curation.md)在 wheel 內合併壓縮台灣藥品批次。原始碼包保留各批 JSON，離線查詢不須解壓到磁碟。
+
 [Rivaroxaban 與 itraconazole](docs/curation.md#oral-units)分別核對 29/29、2/5 張藥證。另三證保留仿單機轉缺漏或跨證衝突，不套用同成分其他產品的研究。
 
 [重複列與每錠含量](docs/curation.md#repeated-tablets)逐證比對兩次仿單和官方包裝。固定群組 1,178 → 1,181/1,402，保留十列原始資料與外觀差異。
@@ -20,7 +22,7 @@ Updated: 2026-12-14
 
 [第三十三版](../docs/curation.md)新增 3 張製劑的完整成分映射，達 1,171/1,402（83.52%）。保留 Hesperidin 與 Hesperidine 的結構鍵差異、Senega 糖漿的 mg 與 mL 衝突，不換算包衣維生素 C 純重。
 
-[來源包重建](../docs/curation.md)可還原第 17 至 35 版缺口報告。19 份原件在 Git 各自保存，發布驗收逐位元核對。
+[來源包重建](../docs/curation.md)可還原第 3 版擴充群組及第 4 至 38 版缺口報告。36 份原件在 Git 各自保存，發布驗收逐位元核對。
 
 [第三十二版](../docs/curation.md)核對 7 張 aspirin aluminum 藥證，達 1,168/1,402（83.31%）。分開鋁鹽標示量與 aspirin 母體，保留 PubChem 異名與 GSRS 組成差異。
 

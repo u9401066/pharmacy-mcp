@@ -12,6 +12,11 @@ AUDITS = ROOT / "docs/architecture/audits"
 BASE = AUDITS / "tw-profile-expanded-r4-v3.json"
 
 
+@pytest.fixture(autouse=True)
+def script_path(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+
+
 def test_coverage_is_per_permit_and_multi_code_bundles_are_not_double_counted():
     report, _ = OPS["read"](BASE)
     result = OPS["queue"](report)
@@ -231,3 +236,32 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
         OPS["read"](tmp_path / name)
     with pytest.raises(FileNotFoundError):
         OPS["read"](tmp_path / "unknown.json")
+
+
+def test_profile_archive_is_byte_exact_and_never_falls_back(tmp_path, monkeypatch):
+    import json
+    import lzma
+
+    from pharmacy_mcp.infrastructure.storage import tw_profile_archive as storage
+
+    name = "tw_profile_mechanisms_20261214b.json"
+    original = '{"scope":"臺灣"}\r\n'.encode()
+    (tmp_path / name).write_bytes(original)
+    packed = storage.pack(tmp_path)
+    assert storage.unpack(packed) == {name: original}
+    for malformed in (
+        packed[:-1],
+        packed + packed,
+        lzma.compress(b"[]"),
+        lzma.compress(json.dumps([[name, "a"], [name, "b"]]).encode()),
+        lzma.compress(b'[["../a","x"]]'),
+    ):
+        with pytest.raises(ValueError):
+            storage.unpack(malformed)
+    monkeypatch.setattr(storage, "_archive", lambda: {name: original})
+    assert storage.read_batch(name) == original
+    with pytest.raises(ValueError, match="Missing"):
+        storage.read_batch("tw_profile_mechanisms_20261213.json")
+    monkeypatch.setattr(storage, "MAX_BYTES", 2)
+    with pytest.raises(ValueError, match="length"):
+        storage.unpack(packed)

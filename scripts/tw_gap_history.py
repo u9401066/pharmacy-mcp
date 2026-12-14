@@ -6,9 +6,11 @@ from hashlib import sha256
 from pathlib import Path
 
 AUDITS = Path(__file__).resolve().parents[1] / "docs/architecture/audits"
-HISTORY = "tw-gap-history-r4-v17-35.json"
-HISTORY_SHA256 = "30c190523f99f429badee5d979db050db09659021498c959db33f9d0809d0f6a"
-REPORTS = tuple(f"tw-profile-gaps-r4-v{n}.json" for n in range(17, 36))
+HISTORY = "tw-gap-history-r4-v3-38.json"
+HISTORY_SHA256 = "3d07e2a754d213a2899844a38ba6c04fa57e7ce0d49d9d0772951c8ef50c3e2b"
+REPORTS = ("tw-profile-expanded-r4-v3.json",) + tuple(
+    f"tw-profile-gaps-r4-v{n}.json" for n in range(4, 39)
+)
 
 
 def encode(value):

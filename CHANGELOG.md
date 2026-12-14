@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Release data](docs/curation.md) now stores Taiwan profile batches in one XZ member in the wheel. The source distribution retains individual JSON files and the release audit checks every original byte.
 - [Rivaroxaban and itraconazole](docs/curation.md#oral-units) add 29/29 and 2/5 permit mappings. Three products retain explicit stops for missing mechanisms or a mismatched insert.
 - [Repeated tablet rows](docs/curation.md#repeated-tablets) now preserve all ten registrations across three permits and return one shared strength per tablet. The fixed cohort moves from 1,178 to 1,181/1,402.
 - [Three edoxaban permits](docs/curation.md#edoxaban) now distinguish registered salt mass from free base and link to factor Xa inhibition. The separate series moves from 0 to 3/3. The fixed cohort remains at 1,178/1,402.

@@ -6,7 +6,6 @@ import re
 from contextlib import ExitStack, closing
 from datetime import UTC, datetime
 from hashlib import sha256
-from importlib.resources import files
 from pathlib import Path
 
 from pharmacy_mcp.domain.models.tw_formulation import (
@@ -27,6 +26,7 @@ from pharmacy_mcp.infrastructure.storage.tw_graph import (
     metadata,
     profile_exports,
 )
+from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
 
 def verify(folder, batch):
@@ -207,11 +207,7 @@ def main():
             "t",
             "u",
         ):
-            raw = (
-                files("pharmacy_mcp")
-                .joinpath(f"data/tw_profile_formulations_20261214{suffix}.json")
-                .read_bytes()
-            )
+            raw = read_batch(f"tw_profile_formulations_20261214{suffix}.json")
             if suffix == "u":
                 from tw_formulation_liquids import verify_liquids
 

@@ -191,6 +191,15 @@ def main() -> int:
             )
         if wheel.stat().st_size > args.max_wheel_bytes:
             errors.append(f"wheel too large: {wheel} ({wheel.stat().st_size} bytes)")
+        import runpy
+
+        codec = runpy.run_path(
+            str(
+                PROJECT_ROOT
+                / "src/pharmacy_mcp/infrastructure/storage/tw_profile_archive.py"
+            )
+        )
+        bundle = "pharmacy_mcp/data/" + codec["ARCHIVE"]
         with zipfile.ZipFile(wheel) as archive:
             names = archive.namelist()
             metadata = _read_wheel_metadata(archive, names)
@@ -201,12 +210,19 @@ def main() -> int:
             ]
             if len(set(data_names)) != len(data_names):
                 errors.append("Duplicate wheel data")
-            errors.extend(
-                _verify_data(
-                    {name: archive.read(name) for name in data_names},
-                    PROJECT_ROOT / "src",
+            logical = {name: archive.read(name) for name in data_names}
+            if names.count(bundle) != 1 or any(
+                n.startswith("pharmacy_mcp/data/tw_profile_") for n in data_names
+            ):
+                errors.append("Missing or duplicate profile archive")
+            else:
+                logical.update(
+                    {
+                        "pharmacy_mcp/data/" + name: body
+                        for name, body in codec["unpack"](archive.read(bundle)).items()
+                    }
                 )
-            )
+            errors.extend(_verify_data(logical, PROJECT_ROOT / "src"))
         errors.extend(_forbidden_name_errors(wheel.name, names, strip_root=False))
         errors.extend(_metadata_errors(wheel.name, metadata, expected_version))
         batch_dir = PROJECT_ROOT / "src/pharmacy_mcp/data/ddi_batches"
@@ -217,7 +233,7 @@ def main() -> int:
         if not batches:
             errors.append("Missing DDI evidence batches")
         for suffix in (*REQUIRED_WHEEL_SUFFIXES, *batches):
-            if not any(name.endswith(suffix) for name in names):
+            if suffix not in logical and suffix not in names:
                 errors.append(f"wheel missing required package data: {suffix}")
 
     if errors:

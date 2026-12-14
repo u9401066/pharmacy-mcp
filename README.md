@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Release data](docs/curation.md) now stores Taiwan profile batches in one XZ member in the wheel. The source distribution retains individual JSON files and the release audit checks every original byte.
+
 [Rivaroxaban and itraconazole](docs/curation.md#oral-units) add 29/29 and 2/5 permit mappings. Three products retain explicit stops for missing mechanisms or a mismatched insert.
 
 [Repeated tablet rows](docs/curation.md#repeated-tablets) now preserve all ten registrations across three permits and return one shared strength per tablet. The fixed cohort moves from 1,178 to 1,181/1,402.
@@ -47,7 +49,7 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Profile v33](docs/curation.md) verifies three more products for 1,171/1,402 permits (83.52%). Queries retain conflicting senega units, different structure keys for two similar names, and the stated weight of coated vitamin C.
 
-[Source distributions](docs/curation.md) can reconstruct the 19 historical gap reports from v17 through v35. Release checks compare each restored file byte for byte with its frozen original.
+[Source distributions](docs/curation.md) can reconstruct the expanded v3 cohort and v4–38 gap reports. Release checks compare each restored file byte for byte with its frozen original.
 
 [Profile v32](docs/curation.md) verifies seven aspirin aluminum products for 1,168/1,402 permits (83.31%). Salt mass stays separate from aspirin. Two distinct GSRS records explain a PubChem synonym conflict.
 
