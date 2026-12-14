@@ -9,6 +9,7 @@ from typing import Any
 
 from pharmacy_mcp.domain.models.ddi import DDIFilters, DDIGraph, StudyGroup
 from pharmacy_mcp.domain.models.ddi_batch import EvidenceBatch, apply_batch
+from pharmacy_mcp.domain.models.ddi_case import CaseReports
 from pharmacy_mcp.domain.models.ddi_pk import PKTables
 from pharmacy_mcp.domain.models.ddi_regulatory import (
     RegulatoryAddition,
@@ -37,6 +38,18 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
     digest = hashlib.sha256(reports + table)
     comparisons = data.joinpath("ddi_comparisons.json").read_bytes()
     layer_snapshot = None
+    signals = None
+    case_snapshot = None
+    case_sha256 = None
+    if through is None:
+        case_raw = data.joinpath("ddi_case_reports.json").read_bytes()
+        case_sha256 = hashlib.sha256(case_raw).hexdigest()
+        if (
+            case_sha256
+            != "f41a5657e22bdc3ab96cd7402fccea7b29e49f2e70806d862c85a9f4019d2794"
+        ):
+            raise ValueError("Changed case evidence")
+        signals = CaseReports.model_validate_json(case_raw)
     for file in sorted(data.joinpath("ddi_batches").iterdir(), key=lambda p: p.name):
         if file.name.endswith(".json"):
             raw = file.read_bytes()
@@ -45,6 +58,9 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
                 raise ValueError("Unexpected DDI batch filename")
             apply_batch(merged, batch)
             digest.update(raw)
+            if signals and batch.batch_id == signals.through:
+                case_snapshot = digest.copy()
+                case_snapshot.update(comparisons)
             if batch.batch_id == LAYER_BATCH:
                 prefix = digest.copy()
                 prefix.update(comparisons)
@@ -84,6 +100,10 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         reviews,
         version,
         pk_tables,
+        signals.bind(case_snapshot.hexdigest() if case_snapshot else None, merged)
+        if signals
+        else None,
+        case_sha256,
     )
 
 
@@ -99,6 +119,17 @@ def conflict_sources(review: dict[str, Any]) -> Iterator[tuple[str, str, str]]:
                 source["url"],
                 source["document_sha256"],
             )
+
+
+def case_sources(
+    data: dict[str, Any], warnings: list[str]
+) -> Iterator[tuple[str, str, str]]:
+    for report in data["case_reports"]:
+        if report["stop"] not in warnings:
+            warnings.append(report["stop"])
+        for name in ("html", "pdf", "metadata"):
+            source = report[name]
+            yield report["title"] + " · " + name, source["url"], source["sha256"]
 
 
 def pk_sources(
@@ -146,7 +177,7 @@ class DDIEvidenceProvider:
                     ErrorDetail(
                         code="invalid_ddi_query",
                         provider=self.descriptor.id,
-                        message="Check system, drug, pathway, PMID, signal, axis, role, distinct partner and cursor.",
+                        message="Check system, drug, pathway, PMID, DOI, signal, axis, role, distinct partner and cursor.",
                     )
                 ],
             )
@@ -199,7 +230,10 @@ class DDIEvidenceProvider:
         warnings = [
             "未經專業覆核。美國仿單有版本及地區限制。查核範圍以各筆摘要或全文定位為準，無資料不能推論安全。"
         ]
-        for title, url, version in pk_sources(data, warnings):
+        for title, url, version in (
+            *pk_sources(data, warnings),
+            *case_sources(data, warnings),
+        ):
             sources.append(
                 SourceReference(
                     provider=self.descriptor.id, title=title, uri=url, version=version

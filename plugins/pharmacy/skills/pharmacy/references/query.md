@@ -70,6 +70,7 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 {"query":"midazolam","sources":["ddi-evidence"],"context":{"system":"compare","axis":"role","partner":"triazolam"}}
 {"query":"apixaban","sources":["ddi-evidence"],"context":{"system":"compare","axis":"study","partner":"rivaroxaban"}}
 {"query":"24971633","sources":["ddi-evidence"],"context":{"system":"pmid"}}
+{"query":"10.18773/austprescr.2012.040","sources":["ddi-evidence"],"context":{"system":"doi"}}
 ```
 
 Compare drugs only on the requested axis. Read both entities and footnotes for same_role and opposite_modulation. For same_study keep coexposure, regimen, endpoints and uncertainty. Different within-group significance cannot prove between-drug differences. Do not rank replacements or infer equivalent efficacy.
@@ -86,5 +87,7 @@ Search with public substances and endpoint terms when authorized.
 Read roles with their entity and footnotes. Paths describe hypotheses only.
 Never convert mechanism_only to an observed effect or unknown to safety.
 Use next_cursor until null with the same query and context.
+
+Use bare DOI with system doi. Cite exact hits from doi_match. Other papers on the pair provide context. Read case_reports and open_questions[].case_updates together. Count HTML, PDF and Crossref for one DOI once. A case signal cannot establish causality, incidence or exposure ratios.
 
 For drug pairs, read open_questions[].regulatory_update alongside the historical trace. Cite regulatory_reviews separately from PMID research. Preserve analyte, comparison, scale, uncertainty and both snapshot hashes. Never infer clinical event rates from exposure.

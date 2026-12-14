@@ -17,7 +17,7 @@ refresh datasets from a query. For missing software or snapshots, report the gap
   or add an English ingredient as interactor. Keep Taiwan candidates and US
   labels separate. Stop at incomplete mapping, unknown route or mismatched form.
 - For local TFDA relationships use tw-graph. For payment items use tw-nhi.
-  For interactions, comparisons, unresolved differences, pathways or PMID use ddi-evidence. Never infer therapeutic substitution. Keep claims, study endpoints and shared-path hypotheses separate. See [examples](references/query.md).
+  For interactions, comparisons, unresolved differences, pathways, DOI or PMID use ddi-evidence. Never infer therapeutic substitution. Keep claims, study endpoints and shared-path hypotheses separate. See [examples](references/query.md).
 - For TW Core NHI lookups keep the returned context (`nhi_exact: true`) and
   use only tw-nhi. Stop on missing, stale or ambiguous results. The effective
   date is the lookup day. Never infer a permit or past coverage from the code.

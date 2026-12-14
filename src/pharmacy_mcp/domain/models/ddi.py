@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import re
 from collections import defaultdict
 from copy import deepcopy
 from typing import Any, Literal
@@ -13,7 +14,7 @@ from pharmacy_mcp.domain.models.ddi_pk import PKTables
 
 class DDIFilters(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    system: Literal["drug", "pathway", "pmid", "signal", "compare"] = "drug"
+    system: Literal["drug", "pathway", "pmid", "doi", "signal", "compare"] = "drug"
     axis: Literal["role", "study"] | None = None
     partner: str | None = Field(default=None, min_length=1, max_length=150)
     role: Literal["inhibitor", "inducer", "substrate"] | None = None
@@ -49,8 +50,12 @@ class DDIGraph:
         regulatory: dict[tuple[str, ...], Record] | None = None,
         regulatory_sha256: str | None = None,
         pk_tables: PKTables | None = None,
+        cases: dict[str, list[Record]] | None = None,
+        case_sha256: str | None = None,
     ):
         self.snapshot = snapshot
+        self.cases = cases or {}
+        self.case_sha256 = case_sha256
         self.pk_tables = pk_tables
         self.pk_sha256 = pk_tables.sha256 if pk_tables else None
         self.regulatory = regulatory or {}
@@ -84,8 +89,13 @@ class DDIGraph:
             }
             for pathway in pathways:
                 self.claims["pathway", key(pathway)].append(claim)
+            dois = {r["doi"].casefold() for r in self.cases.get(claim["id"], [])}
             for pmid in sorted({r["pmid"] for r in claim.get("studies", [])}):
+                if doi := reports["research"][pmid].get("doi"):
+                    dois.add(doi.casefold())
                 self.claims["pmid", pmid].append(claim)
+            for doi in dois:
+                self.claims["doi", doi].append(claim)
         for row in table["edges"]:
             for field in ("drug", "pathway"):
                 self.roles[field, key(row[field])].append(row)
@@ -199,12 +209,17 @@ class DDIGraph:
             filters.role or not q.isascii() or not q.isdecimal()
         ):
             raise ValueError("Invalid PMID")
+        if filters.system == "doi":
+            q = text.strip().casefold()
+            if filters.role or not re.fullmatch(r"10\.[0-9]{4,9}/\S+", q):
+                raise ValueError("Invalid DOI")
         token = hashlib.sha256(
             json.dumps(
                 [
                     self.snapshot,
                     self.regulatory_sha256,
                     self.pk_sha256,
+                    self.case_sha256,
                     q,
                     filters.model_dump(exclude={"cursor"}),
                 ]
@@ -260,6 +275,7 @@ class DDIGraph:
             page[name].append(row)
         for n, c in enumerate(page["claims"]):
             findings = c.get("studies", [])
+            has_signal = c["id"] in self.cases
             levels = {self.reports["research"][s["pmid"]]["checked"] for s in findings}
             page["claims"][n] = {
                 **c,
@@ -267,8 +283,10 @@ class DDIGraph:
                 if "fulltext_section" in levels
                 else "abstract_checked"
                 if findings
+                else "case_report_only"
+                if has_signal
                 else "not_linked",
-                "research_scope": "pair" if findings else "none",
+                "research_scope": "pair" if findings or has_signal else "none",
             }
         labels = {
             c["label"]: self.reports["labels"][c["label"]]
@@ -305,7 +323,11 @@ class DDIGraph:
             }
         # Pair queries retain their stop reason even on a later pathway-only page.
         open_questions: dict[tuple[str, ...], Record] = {}
+        case_reports = []
         for claim in claims if partner and filters.system == "drug" else page["claims"]:
+            for report in self.cases.get(claim["id"], []):
+                if filters.system != "doi" or report["doi"].casefold() == q:
+                    case_reports.append(report)
             history = claim.get("trace", [])
             if history and (follow_up := history[-1].get("follow_up")):
                 pair = tuple(sorted(claim["pair"]))
@@ -315,6 +337,14 @@ class DDIGraph:
                     "observed": history[-1]["observed"],
                     **follow_up,
                 }
+        for report in case_reports:
+            if question := open_questions.get(tuple(sorted(report["pair"]))):
+                question.setdefault("case_updates", []).append(
+                    {
+                        k: report[k]
+                        for k in ("doi", "endpoint", "remaining", "next_step", "stop")
+                    }
+                )
         reviews = []
         if filters.system == "drug":
             for pair, question in open_questions.items():
@@ -333,6 +363,19 @@ class DDIGraph:
                 "snapshot": self.snapshot,
                 "regulatory_sha256": self.regulatory_sha256,
                 "pk_sha256": self.pk_sha256,
+                "case_sha256": self.case_sha256,
+                "case_reports": case_reports,
+                "doi_match": {
+                    "doi": q,
+                    "pmids": sorted(
+                        pid
+                        for pid, study in studies.items()
+                        if (study.get("doi") or "").casefold() == q
+                    ),
+                    "case_dois": [report["doi"] for report in case_reports],
+                }
+                if filters.system == "doi"
+                else None,
                 "pk_tables": self.pk_tables.select(page["claims"], page["comparisons"])
                 if self.pk_tables
                 else None,

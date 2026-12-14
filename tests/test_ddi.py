@@ -695,3 +695,69 @@ def test_inr_study_capture_requires_complete_abstract():
     details["articles"][0]["abstract"] = "snippet"
     with pytest.raises(ValueError, match="Changed study"):
         ops["verify_capture"](search, details, papers)
+
+
+def test_doi_index_retains_pair_context_and_scopes_publication():
+    import os
+
+    doi = "10.18773/austprescr.2012.040"
+    result = lookup(doi.upper(), system="doi")
+    (signal,) = result["case_reports"]
+    assert result["doi_match"] == {"doi": doi, "case_dois": [doi], "pmids": []}
+    assert not result["research"] and not result["claims"][0].get("studies")
+    assert result["claims"][0]["research_status"] == "case_report_only"
+    assert signal["exposure_ratio"] is signal["incidence"] is signal["pmid"] is None
+    assert (
+        signal["causality"] == "suspected"
+        and signal["mechanism_status"] == "proposed_only"
+    )
+    pair = lookup("simvastatin", partner="voriconazole", limit=1)
+    page = lookup(
+        "simvastatin", partner="voriconazole", limit=1, cursor=pair["next_cursor"]
+    )
+    assert page["case_reports"] == pair["case_reports"] == [signal]
+    assert (
+        page["open_questions"][0]["case_updates"][0]["remaining"] == signal["remaining"]
+    )
+    assert not lookup("simvastatin", partner="itraconazole")["case_reports"]
+    assert not lookup("voriconazole", system="compare")["case_reports"]
+    assert lookup(doi + "0", system="doi")["resolution"] == "unknown"
+    for invalid in ("10.1/abc", "https://doi.org/" + doi, doi + " other"):
+        with pytest.raises(ValueError):
+            lookup(invalid, system="doi")
+    with pytest.raises(ValueError):
+        lookup(doi, system="doi", role="inhibitor")
+    study = lookup("10.1007/s00228-010-0975-2", system="doi")
+    assert len(study["research"]) == 4 and study["doi_match"]["pmids"] == ["21191575"]
+    assert not study["case_reports"]
+    assert not load_graph("20261214-warfarin-trials").cases
+    if directory := os.environ.get("PHARMACY_VERIFY_CASE_DIR"):
+        ops = runpy.run_path(str(SCRIPT.with_name("ddi_case_replay.py")))
+        ops["verify_capture"](Path(directory), signal)
+
+
+def test_published_signal_rejects_duplicate_or_unsupported_evidence():
+    from pharmacy_mcp.domain.models.ddi_case import CaseReports
+
+    graph = load_graph("20261214-warfarin-trials")
+    raw = (DATA / "ddi_case_reports.json").read_bytes()
+    batch = CaseReports.model_validate_json(raw)
+    with pytest.raises(ValueError):
+        batch.bind("0" * 64, graph.reports)
+    for field, value in [
+        ("pair", ["voriconazole", "atorvastatin"]),
+        ("n", True),
+        ("incidence", 1),
+        ("exposure_ratio", 2),
+        ("causality", "established"),
+        ("pmid", "26502771"),
+        ("mechanism_status", "confirmed"),
+        ("claim_id", "other"),
+    ]:
+        payload = json.loads(raw)
+        payload["reports"][0][field] = value
+        with pytest.raises(ValueError):
+            CaseReports.model_validate(payload).bind(graph.snapshot, graph.reports)
+    batch.reports.append(batch.reports[0])
+    with pytest.raises(ValueError):
+        batch.bind(graph.snapshot, graph.reports)

@@ -1,5 +1,23 @@
 # 交互作用機制圖譜與文獻回查
 
+## DOI
+
+`{"query":"10.18773/austprescr.2012.040","sources":["ddi-evidence"],"context":{"system":"doi"}}` 以裸 DOI 精確查詢，忽略大小寫。`doi_match` 列出本頁確實命中的 PMID 或個案文獻 DOI。`research` 保留同配對的 PMID 研究脈絡，例如查 10.1007/s00228-010-0975-2 僅 21191575 直接命中。未收錄的 DOI 不能推論沒有研究。
+
+[澳洲期刊原文](https://doi.org/10.18773/austprescr.2012.040)第 88 頁報告 simvastatin 與 voriconazole 併用後出現橫紋肌溶解。作者提出 CYP3A4 假說。單篇個案報告無法確立因果或估計風險，亦未測得 simvastatin 或酸型暴露比值。只收錄公開文獻的結構化訊號。期刊 HTML 與 PDF 核對事件和限制，Crossref 只核書目，合計一篇。尚未獨立覆核。
+
+[實查四個入口](audits/ddi-20261214-case-replay.json)包含 `{"query":"衛署藥製字第043151號","sources":["tw-profile"],"context":{"interactor":"voriconazole"}}`。原配對有仿單警示，現在 `research_status=case_report_only` 並有 `case_reports`。原查核歷史保留，`open_questions[].case_updates` 列出後續問題。此為成分配對證據，不能推定特定台灣產品效應。比對時同時使用主圖譜指紋及 `case_sha256`。
+
+2026-12-14 以 PubMed Search MCP unified_search 限 PubMed 查 `"10.18773/austprescr.2012.040"[AID]`，另以作者 Doran E 和兩個成分標題詞查詢，每次上限 12 筆，未核實此文 PMID。題名跨庫搜尋亦有來源失敗，不推論未收錄。PMID 26502771 的終點方向不同。原有 7 組缺 PMID 中，此次新增的 DOI 個案文獻涵蓋 1 組。PMID 仍為 106/113 組，8 個未解終點和 6 組差異保留。
+
+```bash
+uv run --locked python scripts/ddi_case_replay.py .cache/tw/r11.db .cache/case-replay.json
+cmp .cache/case-replay.json docs/architecture/audits/ddi-20261214-case-replay.json
+```
+
+若有同一版原件，可在第一行末加 `--captures 目錄`。從 ddi_case_reports.json 的 html、pdf、metadata 取得原件，依序命名 aust.html、aust.pdf、crossref.json。使用 pdftotext 核對頁面。檔案指紋變更時停止並重新核實，勿覆寫舊收據。
+
+
 ## Warfarin INR
 
 [實際重播](audits/ddi-20261214-inr-product.json)使用 `{"query":"衛部藥輸字第027129號","sources":["tw-profile"],"context":{"interactor":"warfarin"}}`。七項查詢中，acetaminophen 從 unknown 變為 reported，六項仍未知。Bezoar Bovis 只記錄登記材料。直接查 `{"query":"acetaminophen","sources":["ddi-evidence"],"context":{"partner":"warfarin"}}` 可回查四篇摘要及各自的 SHA-256。

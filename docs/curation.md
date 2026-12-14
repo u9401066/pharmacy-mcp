@@ -4,6 +4,8 @@
 
 ## 如何決定下一批
 
+2026-12-14 [重新取得十份 TFDA 與健保原檔](architecture/audits/tw-20261214-selection-v46-cases.json)。36、37、39 首次出現 HTTP 503，重取成功。核對 ZIP 完整性和指紋後，與 r11、健保 r2 相同。沿用既有索引。[完整度](architecture/audits/tw-20261214-completeness-r11-v46-cases.json)另列已有個案文獻 DOI 但缺 PMID 的配對，仍列入未解。
+
 用[院網、廠商與試算表](source-discovery.md)找線索。先以固定群組定位缺碼，再核對官方欄位和版本。
 
 ```bash

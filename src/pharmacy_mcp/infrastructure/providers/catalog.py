@@ -197,7 +197,7 @@ PROVIDER_CATALOG: tuple[ProviderDescriptor, ...] = (
         state=ProviderState.READY,
         capabilities=(C.INTERACTION,),
         enabled_by_default=True,
-        notes="context.system drug, pathway, pmid, signal or compare. Compare by axis role or study with optional partner. No inference of therapeutic equivalence.",
+        notes="context.system drug, pathway, pmid, doi, signal or compare. Compare by axis role or study with optional partner. No inference of therapeutic equivalence.",
     ),
     ProviderDescriptor(
         id="tw-nhi",

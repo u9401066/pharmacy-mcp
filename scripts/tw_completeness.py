@@ -342,6 +342,15 @@ def run(args):
         "separate_tablet_cohort": strengths,
         "additional_ingredient_groups": oral,
         "pk_sha256": load_graph().pk_sha256,
+        "case_sha256": load_graph().case_sha256,
+        "doi_case_pairs_without_pmid": sorted(
+            {
+                tuple(sorted(signal["pair"]))
+                for group in load_graph().cases.values()
+                for signal in group
+            }
+            - linked
+        ),
         "regulatory_sha256": load_graph().regulatory_sha256,
         "all_raw_rows_have_unambiguous_code_name": len(cohort) - len(raw_ambiguous),
         "profile_mapping": dict(replay["mapping"]),

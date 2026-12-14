@@ -41,6 +41,7 @@ from pharmacy_mcp.domain.models.tw_profile_repeats import RepeatBatch, SharedLiq
 from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descriptor
 from pharmacy_mcp.infrastructure.providers.ddi import (
     CONFLICT_WARNING,
+    case_sources,
     conflict_sources,
     load_graph,
     pk_sources,
@@ -703,7 +704,10 @@ class TaiwanProfileProvider:
                     + "研究用量僅描述試驗條件，不能推定特定產品的效應、出血機率或安全劑量。"
                 )
             labels(result["labels"])
-            for title, url, version in pk_sources(result, warnings):
+            for title, url, version in (
+                *pk_sources(result, warnings),
+                *case_sources(result, warnings),
+            ):
                 cite(title, url, version)
             for review in result["regulatory_reviews"]:
                 cite("FDA · " + review["nda"], review["url"], review["document_sha256"])

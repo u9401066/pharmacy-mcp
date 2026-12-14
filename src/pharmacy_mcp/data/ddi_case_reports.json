@@ -1,0 +1,55 @@
+{
+  "version": "ddi-case-reports/1",
+  "through": "20261214-warfarin-trials",
+  "snapshot": "6a8eed4dff54aec28dc86e8fcfb85a5b8109e8ac19d7af4782be62ae8656bc40",
+  "reports": [
+    {
+      "doi": "10.18773/austprescr.2012.040",
+      "pmid": null,
+      "claim_id": "277cd383467af123",
+      "pair": [
+        "voriconazole",
+        "simvastatin"
+      ],
+      "jurisdiction": "AU",
+      "title": "Fatal rhabdomyolysis following voriconazole and simvastatin",
+      "publication_date": "2012-06-01",
+      "journal": "Australian Prescriber",
+      "locator": "35(3) pp.88–89, Case p.88 and Comment pp.88–89",
+      "html": {
+        "url": "https://australianprescriber.tg.org.au/articles/fatal-rhabdomyolysis-following-voriconazole-and-simvastatin.html",
+        "sha256": "6d445491612e5a8a714d7d13d0487a14e7fa4092b6d11d2ae753acdc22fe3450",
+        "observed_at": "2026-12-14T10:06:52.460689+00:00"
+      },
+      "pdf": {
+        "url": "https://australianprescriber.tg.org.au/assets/00f051c86d629a23-7ffc28311330-7cfe201d1feb0e48083ceeeca319fb760cfccfc1afad87181c2fdbde72d4.pdf",
+        "sha256": "439ce95b1bbd468fdcf99c623a0d90b09a2a725cf7e516e95e52bb452ace0bb0",
+        "observed_at": "2026-12-14T10:07:21.730102+00:00"
+      },
+      "metadata": {
+        "url": "https://api.crossref.org/works/10.18773/austprescr.2012.040",
+        "sha256": "5e6747314c8389c547e13dd4143cc9c62cfe5ec01c103d1d98b991a0350fc3e7",
+        "observed_at": "2026-12-14T10:07:22.778469+00:00"
+      },
+      "design": "case_report",
+      "relation": "case_signal",
+      "review": "unreviewed",
+      "n": 1,
+      "endpoint": "rhabdomyolysis",
+      "pathway": "CYP3A4",
+      "mechanism_status": "proposed_only",
+      "causality": "suspected",
+      "incidence": null,
+      "exposure_ratio": null,
+      "stop": "單一病例不能確定因果、估計發生率或補入藥動學比值。",
+      "remaining": "未提供 simvastatin 或其酸型的暴露測量及肌病風險分母。",
+      "next_step": "分別查母藥與酸型的人體藥動學資料，以及有比較組與分母的肌病研究。",
+      "finding": "文獻報告兩藥併用後發生橫紋肌溶解，作者懷疑存在交互作用。",
+      "limitations": [
+        "單一觀察且同時停用兩藥",
+        "腎功能及其他用藥可能影響判讀",
+        "無對照組"
+      ]
+    }
+  ]
+}

@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Permit, ingredient and DOI lookup](docs/architecture/ddi-evidence.md#doi) returns the same published interaction signal with the limits on causality, incidence and exposure.
 - [Acetaminophen and warfarin](docs/architecture/ddi-evidence.md#warfarin-inr) now link to four randomized trial abstracts. The tool separates study exposures from product labeling and does not estimate individual bleeding risk. Linked pairs remain 105/112 on the frozen cohort and reach 106/113 overall.
 - [Daily totals](docs/curation.md#daily-total) preserve the six-tablet basis for eight components and keep a separate record of conflicting Neusilin label values. Fixed coverage reached 1,200/1,402 (85.59%).
 - [Microcapsules](docs/curation.md#microcaps) preserve both registered rows and distinguish preparation mass from active strength. The agent queries acetaminophen once. Fixed coverage reached 1,199/1,402 (85.52%).
