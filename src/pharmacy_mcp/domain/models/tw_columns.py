@@ -254,15 +254,11 @@ class CapsuleVariants(BoundPanel):
         return not pending and len({c["ingredient"] for c in result["components"]}) == 6
 
 
-class PermitImprint(BoundPanel):
-    """A printed permit located outside the original heading or handwritten field."""
-
+class Imprint(BoundPanel):
     jurisdiction: Literal["TW"]
     effective_on: None
     review: Literal["unreviewed"]
     scope: Literal["permit_only"]
-    basis: Literal["per_ml"]
-    prior_stop: Literal["no_permit", "unclear_permit"]
     stop: Literal["manufacturer_conflict"] | None
     printed_permit: str
     title: str
@@ -273,13 +269,18 @@ class PermitImprint(BoundPanel):
     printed_names: dict[Code, str]
     printed_mg: dict[Code, str]
 
-    def matches(self, record: dict[str, Any], result: dict[str, Any]) -> bool:
-        if not super().matches(record, result) or len(self.documents) != 2:
+    def _matches_rows(
+        self,
+        record: dict[str, Any],
+        result: dict[str, Any],
+        count: int,
+        declaration: str,
+    ) -> bool:
+        if not super().matches(record, result):
             return False
-        insert, label = self.documents
         rows = result["components"]
         page = result.get("page_stop", {})
-        duplicate = insert.document_sha256 == label.document_sha256
+        insert = self.documents[0]
         return (
             self.printed_permit == record["permit"]
             and self.signatures.keys() == self.manufacturer_rows.keys()
@@ -289,24 +290,10 @@ class PermitImprint(BoundPanel):
             and page.get("form") == self.form
             and page.get("url") == insert.url
             and insert.role == "insert"
-            and label.role == ("duplicate" if duplicate else "active_list")
             and all(
                 d.observed_at < d.rechecked_at and d.document_sha256 == d.repeat_sha256
                 for d in self.documents
             )
-            and (
-                self.stop is not None
-                or (
-                    not duplicate
-                    and self.printed_manufacturer == self.registered_manufacturer
-                )
-            )
-            and [
-                e["attributes"]["box_urls"]
-                for e in record["edges"]
-                if e["source"] == 39
-            ]
-            == [[label.url]]
             and all(
                 (e["attributes"]["中文品名"], e["attributes"]["劑型"])
                 == (self.title, self.form)
@@ -321,15 +308,110 @@ class PermitImprint(BoundPanel):
             and self.printed_names.keys()
             == self.printed_mg.keys()
             == {c["raw"]["成分代碼"] for c in rows}
-            and len(rows) == 5 == len({c["ingredient"] for c in rows})
+            and len(rows) == count == len({c["ingredient"] for c in rows})
             and all(
                 c["mapping_status"] == "matched"
-                and c["raw"]["處方標示"] == "EACH ML CONTAINS:"
+                and c["raw"]["處方標示"] == declaration
                 and c["raw"]["含量單位"] == "MG"
                 and Decimal(c["raw"]["含量"])
                 == Decimal(self.printed_mg[c["raw"]["成分代碼"]])
                 for c in rows
             )
+        )
+
+
+class PermitImprint(Imprint):
+    """A printed permit located outside the original heading or handwritten field."""
+
+    basis: Literal["per_ml"]
+    prior_stop: Literal["no_permit", "unclear_permit"]
+
+    def matches(self, record: dict[str, Any], result: dict[str, Any]) -> bool:
+        if len(self.documents) != 2 or not self._matches_rows(
+            record, result, 5, "EACH ML CONTAINS:"
+        ):
+            return False
+        insert, label = self.documents
+        duplicate = insert.document_sha256 == label.document_sha256
+        return (
+            label.role == ("duplicate" if duplicate else "active_list")
+            and (
+                self.stop is not None
+                or (
+                    not duplicate
+                    and self.printed_manufacturer == self.registered_manufacturer
+                )
+            )
+            and [
+                e["attributes"]["box_urls"]
+                for e in record["edges"]
+                if e["source"] == 39
+            ]
+            == [[label.url]]
+        )
+
+
+class CrossCheckedImprint(Imprint):
+    """Keep the transcription of each insert separate from the registry key."""
+
+    prior_stop: Literal["permit_spelling", "active_boundary"]
+    basis: Literal["per_ml", "per_30ml"]
+    insert_permits: list[str]
+    insert_manufacturers: list[str]
+    label_permit: str
+    excipients_in_split_panel: list[str]
+
+    def matches(self, record: dict[str, Any], result: dict[str, Any]) -> bool:
+        split = self.prior_stop == "active_boundary"
+        roles = (
+            ["insert", "insert", "active_list", "appearance", "active_list"]
+            if split
+            else ["insert", "active_list"]
+        )
+        if [d.role for d in self.documents] != roles or len(
+            {d.document_sha256 for d in self.documents}
+        ) != len(roles):
+            return False
+        links = [e["attributes"] for e in record["edges"] if e["source"] == 39]
+        n = 2 if split else 1
+        if (
+            len(links) != 1
+            or links[0]["insert_urls"] != [d.url for d in self.documents[:n]]
+            or links[0]["box_urls"] != [d.url for d in self.documents[n:]]
+            or self.printed_manufacturer != self.registered_manufacturer
+            or not self._matches_rows(
+                record,
+                result,
+                6,
+                "EACH 30ML CONTAINS:" if split else "EACH ML CONTAINS:",
+            )
+        ):
+            return False
+        if split:
+            return (
+                self.stop == "manufacturer_conflict"
+                and self.basis == "per_30ml"
+                and self.printed_permit == "內衛藥製字第009495號"
+                and self.label_permit == "內衛藥製字第09495號"
+                and self.insert_permits == [self.label_permit] * 2
+                and self.insert_manufacturers
+                == ["三能化學股份有限公司", self.registered_manufacturer]
+                and self.insert_manufacturers[0] != self.registered_manufacturer
+                and len(set(self.excipients_in_split_panel)) == 8
+                and [(d.url, d.document_sha256) for d in self.documents[:2]]
+                == [
+                    (x["url"], x["document_sha256"])
+                    for x in result["page_stop"]["documents"]
+                ]
+            )
+        return (
+            self.stop is None
+            and self.basis == "per_ml"
+            and self.printed_permit == "衛署藥製字第017425號"
+            and self.label_permit == "衛署藥製字第17425號"
+            and self.insert_permits == ["衛屬藥製字第17425號"]
+            and self.insert_manufacturers == [self.registered_manufacturer]
+            and not self.excipients_in_split_panel
         )
 
 

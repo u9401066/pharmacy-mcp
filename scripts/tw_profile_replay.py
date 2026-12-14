@@ -176,10 +176,12 @@ async def replay():
         raise ValueError("Changed spelling decisions")
     if {p: panel.stop for p, panel in book.imprints.items()} != {
         "衛署藥製字第037172號": None,
+        "衛署藥製字第017425號": None,
+        "內衛藥製字第009495號": "manufacturer_conflict",
         "衛署藥製字第031698號": "manufacturer_conflict",
     }:
         raise ValueError("Changed permit imprint decisions")
-    printed.add("衛署藥製字第037172號")
+    printed.update({"衛署藥製字第037172號", "衛署藥製字第017425號"})
     printed.add("衛署藥製字第031056號")
     stops = {
         p: v
@@ -1023,7 +1025,9 @@ async def replay():
                     or "page_stop" in product
                     or product["us_references"]
                     or len(product["interaction_queries"])
-                    != (5 if permit in book.imprints else 8)
+                    != {"衛署藥製字第017425號": 6, "衛署藥製字第037172號": 5}.get(
+                        permit, 8
+                    )
                     or {q["query"] for q in product["interaction_queries"]}
                     != set(product["mechanisms"])
                     or {c["raw"]["成分代碼"] for c in product["components"]}

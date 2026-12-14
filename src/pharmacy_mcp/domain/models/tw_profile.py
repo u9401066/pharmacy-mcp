@@ -15,6 +15,7 @@ from pharmacy_mcp.domain.models.tw_columns import (
     CapsuleVariants,
     CitrateCheck,
     ColumnCheck,
+    CrossCheckedImprint,
     MaleateNames,
     PermitImprint,
     PrintedSpelling,
@@ -604,7 +605,9 @@ class UnitStop(Strict):
 class MechanismBatch(Strict):
     capsule_variants: dict[str, CapsuleVariants] = Field(default_factory=dict)
     maleate: MaleateNames | None = None
-    imprints: dict[str, PermitImprint] = Field(default_factory=dict)
+    imprints: dict[str, PermitImprint | CrossCheckedImprint] = Field(
+        default_factory=dict
+    )
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
@@ -672,6 +675,7 @@ class MechanismBatch(Strict):
         "tw-profile/68",
         "tw-profile/69",
         "tw-profile/70",
+        "tw-profile/71",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -757,6 +761,7 @@ class Profiles(Strict):
         "tw-profile/68",
         "tw-profile/69",
         "tw-profile/70",
+        "tw-profile/71",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -766,7 +771,9 @@ class Profiles(Strict):
     repeats: RepeatBatch | None = None
     capsule_variants: dict[str, CapsuleVariants] = Field(default_factory=dict)
     maleate: MaleateNames | None = None
-    imprints: dict[str, PermitImprint] = Field(default_factory=dict)
+    imprints: dict[str, PermitImprint | CrossCheckedImprint] = Field(
+        default_factory=dict
+    )
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
@@ -917,6 +924,7 @@ class Profiles(Strict):
                 ("tw-profile/67", "tw-profile/68"),
                 ("tw-profile/68", "tw-profile/69"),
                 ("tw-profile/69", "tw-profile/70"),
+                ("tw-profile/70", "tw-profile/71"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1032,6 +1040,15 @@ class Profiles(Strict):
             ):
                 raise ValueError("Changed permit imprint evidence")
             result.imprints = deepcopy(batch.imprints)
+        elif batch.version == "tw-profile/71":
+            if (
+                batch.entries
+                or self.imprints.keys() & batch.imprints.keys()
+                or rows_digest([batch.model_dump(mode="json")["imprints"]])
+                != "c0a03cbf7343ce7817f1aa999ffae54cc0984e75d2909bd029897c3f9a78f137"
+            ):
+                raise ValueError("Changed cross-checked imprints")
+            result.imprints = deepcopy(self.imprints | batch.imprints)
         elif batch.imprints:
             raise ValueError("Unexpected permit imprint evidence")
         if batch.version == "tw-profile/67":

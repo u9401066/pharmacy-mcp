@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/70"
+    assert data["schema"] == "tw-profile/71"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -6365,4 +6365,379 @@ def test_maleate_names_do_not_bridge_single_enantiomer_or_incomplete_extract():
         changed_batch = batch.model_copy(deep=True)
         setattr(changed_batch.maleate.products[f"衛署藥製字第{permit}號"], field, value)
         with pytest.raises(ValueError, match="Changed maleate"):
+            old.extend(changed_batch, version)
+
+
+def test_printed_permit_needs_independent_box_and_agreeing_manufacturer():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214am")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214an.json")
+    )
+    book = old.extend(batch, version)
+    data = {
+        "permit": "衛署藥製字第017425號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 54896,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": "上讚感冒液",
+                    "劑型": "內服液劑",
+                    "有效日期": "2028/05/25",
+                    "申請商名稱": "仙台藥品工業股份有限公司",
+                    "申請商統一編號": "71078598",
+                    "異動日期": "2022/12/13",
+                    "發證日期": "1979/05/11",
+                    "舊證字號": "",
+                    "英文品名": "SHIANG CHAN CALD SOLUTION",
+                    "製程": "",
+                    "製造商名稱": "仙台藥品工業股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 3354,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": "上讚感冒液",
+                    "劑型": "內服液劑",
+                    "申請商名稱": "仙台藥品工業股份有限公司",
+                    "申請商統一編號": "71078598",
+                    "異動日期": "2022/12/13",
+                    "發證日期": "1979/05/11",
+                    "英文品名": "SHIANG CHAN CALD SOLUTION",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "仙台藥品工業股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 7443,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/f7efa561-fa2c-4729-b6ba-905758937a13_0?c=2"
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_51ab0c22-3b72-41db-b7be-fce47abd27d4?c=2"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 3012,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "10.000000",
+                    "含量單位": "MG",
+                    "含量描述": "10",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 3013,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.500000",
+                    "含量單位": "MG",
+                    "含量描述": "0.5",
+                    "成分代碼": "4800001010",
+                    "成分名稱": "DEXTROMETHORPHAN HBR",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 3014,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.125000",
+                    "含量單位": "MG",
+                    "含量描述": "0.125",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 3015,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "0.500000",
+                    "含量單位": "MG",
+                    "含量描述": "0.5",
+                    "成分代碼": "1212001813",
+                    "成分名稱": "DL-METHYLEPHEDRINE HCL",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 3016,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "2.830000",
+                    "含量單位": "MG",
+                    "含量描述": "2.83",
+                    "成分代碼": "4800002800",
+                    "成分名稱": "POTASSIUM GUAIACOLSULFONATE",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 3017,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "1.500000",
+                    "含量單位": "MG",
+                    "含量描述": "1.5",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "EACH ML CONTAINS:",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [
+            {
+                "assertion": "affirmed",
+                "concept": "common_cold_symptom_relief",
+                "extractor": "exact-field-v2",
+                "field": "適應症",
+                "kind": "indication",
+                "origin": "permit_field",
+                "permit": "衛署藥製字第017425號",
+                "review": "unreviewed",
+                "row": 3354,
+                "source": 37,
+            }
+        ],
+        "facts_truncated": False,
+    }
+    prior = old.resolve(data)
+    assert prior["formulation_stop"] == "permit_spelling"
+    assert data["permit"] not in old.imprints
+    result = book.resolve(data)
+    assert (
+        result["mapping"] == "mapped"
+        and result["prior_page_stop"] == prior["page_stop"]
+    )
+    evidence = result["permit_imprint"]
+    assert evidence["insert_permits"] == ["衛屬藥製字第17425號"]
+    assert evidence["label_permit"] == "衛署藥製字第17425號"
+    assert evidence["printed_mg"]["4800002800"] == "2.83"
+    assert len(result["interaction_queries"]) == 6
+    for source, key, value in (
+        (37, "製造商名稱", "其他廠"),
+        (39, "box_urls", []),
+        (43, "含量", "0.000000"),
+        (43, "處方標示", "EACH 30ML CONTAINS:"),
+    ):
+        changed = deepcopy(data)
+        next(e["attributes"] for e in changed["edges"] if e["source"] == source)[
+            key
+        ] = value
+        assert not book.resolve(changed)["interaction_queries"]
+    for bad in (dict(data, edges_truncated=True), dict(data, facts_truncated=True)):
+        assert not book.resolve(bad)["interaction_queries"]
+    split = {
+        "permit": "內衛藥製字第009495號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 49455,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": "免風寧液",
+                    "劑型": "內服液劑",
+                    "有效日期": "2027/01/26",
+                    "申請商名稱": "惠生藥業股份有限公司",
+                    "申請商統一編號": "51628005",
+                    "異動日期": "2021/12/27",
+                    "發證日期": "1970/09/07",
+                    "舊證字號": "",
+                    "英文品名": "BAN COLDENIN SOLUTION",
+                    "製程": "",
+                    "製造商名稱": "詠大製藥股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 2701,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": "免風寧液",
+                    "劑型": "內服液劑",
+                    "申請商名稱": "惠生藥業股份有限公司",
+                    "申請商統一編號": "51628005",
+                    "異動日期": "2021/12/27",
+                    "發證日期": "1970/09/07",
+                    "英文品名": "BAN COLDENIN SOLUTION",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "詠大製藥股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 8346,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/f9c7b849-9ff8-4958-9d72-a1390463795d_0?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/f9c7b849-9ff8-4958-9d72-a1390463795d_3?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/f9c7b849-9ff8-4958-9d72-a1390463795d_4?c=2",
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_02a725a6-077b-4736-917c-e7b28cc6397a?c=2",
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_797d53a8-c3a7-46e1-8111-841c80e3c940?c=2",
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 505,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "200.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH 30ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 506,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "50.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2820000400",
+                    "成分名稱": "CAFFEINE",
+                    "處方標示": "EACH 30ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 507,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "15.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "1212001813",
+                    "成分名稱": "DL-METHYLEPHEDRINE HCL",
+                    "處方標示": "EACH 30ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 508,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "2.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "EACH 30ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 509,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "100.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "8816000100",
+                    "成分名稱": "ASCORBIC ACID (VIT C)",
+                    "處方標示": "EACH 30ML CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 510,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "100.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "9200000900",
+                    "成分名稱": "TAURINE (EQ TO 2-AMINOETHANE SULFONIC ACID)",
+                    "處方標示": "EACH 30ML CONTAINS:",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [
+            {
+                "assertion": "affirmed",
+                "concept": "common_cold_symptom_relief",
+                "extractor": "exact-field-v2",
+                "field": "適應症",
+                "kind": "indication",
+                "origin": "permit_field",
+                "permit": "內衛藥製字第009495號",
+                "review": "unreviewed",
+                "row": 2701,
+                "source": 37,
+            }
+        ],
+        "facts_truncated": False,
+    }
+    stopped = book.resolve(split)
+    conflict = stopped["permit_imprint"]
+    assert stopped["formulation_stop"] == "active_boundary"
+    assert (
+        conflict["stop"] == "manufacturer_conflict" and conflict["basis"] == "per_30ml"
+    )
+    assert len(set(conflict["insert_manufacturers"])) == 2
+    assert len(conflict["excipients_in_split_panel"]) == 8
+    assert not stopped["interaction_queries"] and not stopped["mechanisms"]
+    for permit, field, value in [
+        (data["permit"], "label_permit", "衛屬藥製字第17425號"),
+        (split["permit"], "stop", None),
+    ]:
+        changed_batch = batch.model_copy(deep=True)
+        setattr(changed_batch.imprints[permit], field, value)
+        with pytest.raises(ValueError, match="Changed cross-checked"):
             old.extend(changed_batch, version)

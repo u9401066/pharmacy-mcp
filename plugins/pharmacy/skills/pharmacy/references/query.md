@@ -1,5 +1,7 @@
 # Minimal requests
 
+For cross-checked permit_imprint records, cite insert_permits and label_permit separately. Keep manufacturer_conflict alongside active_boundary. Do not infer version order or corporate continuity from a matching formula.
+
 Use maleate_check only for the named salt on that permit. Keep dexchlorpheniramine separate. Do not infer product purity or interchangeability. Respect extract_specification even after salt identity is resolved.
 
 Use permit_imprint.printed_names and printed_mg together by code for per-mL amounts. A duplicate PDF adds no independent support. For 衛署藥製字第031698號 retain both the unclear handwriting and the conflicting manufacturer. Do not infer company succession or product interactions.
