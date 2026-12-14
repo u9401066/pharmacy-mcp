@@ -27,6 +27,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 **如何交給下游 Agent？** [抗生素辨識](docs/antibiotic-handoff.md)保留成分、劑型、單位與未解欄位。[原始研究](docs/architecture/ddi-evidence.md)目前連結 110/117 組，仍有 8 個研究終點缺證和 6 組未解差異。配對、終點與差異分開計數。
 
+[原料藥名稱對照](docs/curation.md#material-names)可追查拼法差異。已註銷藥證只供核對歷史名稱，同碼不能證明供應商或劑量當量。
+
 [版本紀錄](docs/evidence-history.md) · [固定群組未解清單](docs/architecture/audits/tw-profile-gaps-r4-v63.json) · [重建與來源核對](docs/curation.md#固定分母驗收) · [組織異動](docs/organization-history.md) · [公開線索](docs/source-discovery.md)
 
 [建置流程](docs/curation.md#release-compression)逐檔核對 wheel，並比對整份原始碼 tar。安裝端沿用標準 ZIP 與 gzip。

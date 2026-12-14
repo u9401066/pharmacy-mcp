@@ -8,6 +8,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+
+- Trace unresolved ingredient codes through single-material TFDA registrations. Preserve alternate names, cancellations, conflicting rows and missing evidence.
 - [Day and night labels](docs/curation.md#printed-columns) distinguish pheniramine maleate in the night sachet from chlorpheniramine maleate in the night capsule. Three permits still have registration discrepancies. Agents can compare printed amounts while interaction queries remain blocked.
 - [Bugei Solution](docs/curation.md#declarations) has 11 labeled ingredients. Agents can query interactions for seven and identify four only as declared materials. Six other permits remain open, including one linked to a different permit’s insert. Coverage rose from 1,216 to 1,217 of 1,402 permits, leaving 185 unresolved.
 

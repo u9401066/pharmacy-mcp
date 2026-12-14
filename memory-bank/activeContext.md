@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+原料名稱稽核固定在第 63 版缺口、r11 藥證和 TFDA 36/43。125 碼中 12 碼僅有一組名稱，33 碼多組，80 碼無合格紀錄。逐碼查看 records 及 withheld，不能自動建立別名。
+
 [日夜複方比較](../docs/curation.md#printed-columns)保留三款產品的共通成分與分欄差異。舒冒熱飲夜包是 pheniramine maleate，康利舒冒夜膠囊是 chlorpheniramine maleate。三證仍有登記差異，只顯示標示，不合併計量或推定交互作用。
 
 [補給液的 11 項成分](../docs/curation.md#declarations)中，7 項可送交互作用查詢，另 4 項僅能確認標示材料。六張藥證保留停止原因，包括官方連結指向別張藥證。固定群組由 1,216 增至 1,217/1,402，185 張待釐清。

@@ -1,0 +1,4561 @@
+{
+  "scope": "name_leads_only",
+  "gap_sha256": "0d61617e55bb2a57ecb49263c5520cdc10e93c0ebd148a95ad8a66402ea3793d",
+  "cohort_sha256": "f5c7998bb903eedfd94ec9b1ba5f38db78d385947852f7efcb43cd8c218ea4da",
+  "snapshot": "45c79da365917a5d87ca69250da38efb1efacb420e3f1ca4f0dfc83ba6d22de2",
+  "indexed_at": "2026-12-14T03:30:57.627595+00:00",
+  "sources": {
+    "36": {
+      "id": 36,
+      "url": "https://data.gov.tw/dataset/9122",
+      "sha256": "d2c9a9e17e7efc539f8e355a387841ad6e972a19c735438641b47294f6c0c1af",
+      "rows": 72168,
+      "unmatched_at_import": 0,
+      "empty_marker": false
+    },
+    "43": {
+      "id": 43,
+      "url": "https://data.gov.tw/dataset/9121",
+      "sha256": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+      "rows": 126078,
+      "unmatched_at_import": 0,
+      "empty_marker": false
+    }
+  },
+  "counts": {
+    "multiple_names": 33,
+    "one_name": 12,
+    "none": 80
+  },
+  "codes": {
+    "0400001650": {
+      "permits": [
+        "衛署藥製字第055050號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥製字第007729號",
+          "rows36": [
+            209
+          ],
+          "row43": 78651,
+          "english_title": "BENATANNIN (DIPHENHYDRAMINE TANNATE)",
+          "registered_name": "DIPHENHYDRAMINE TANNATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/07/07"
+        },
+        {
+          "permit": "內衛藥輸字第004781號",
+          "rows36": [
+            28797
+          ],
+          "row43": 72042,
+          "english_title": "RESTAMIN TANNATE (DIPHENHYDRAMINE TANNATE) \"KOWA\"",
+          "registered_name": "DIPHENHYDRAMINE TANNATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/06/28"
+        },
+        {
+          "permit": "內衛藥輸字第006313號",
+          "rows36": [
+            40082
+          ],
+          "row43": 102824,
+          "english_title": "DIPHENHYDRAMINE TANNATE",
+          "registered_name": "DIPHENHYDRAMINE TANNATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/09/10"
+        },
+        {
+          "permit": "內衛藥輸字第006760號",
+          "rows36": [
+            43321
+          ],
+          "row43": 1061,
+          "english_title": "DIPHENAMINE TANNATE",
+          "registered_name": "DIPHENHYDRAMINE TANNATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/06/16"
+        },
+        {
+          "permit": "衛署藥輸字第000671號",
+          "rows36": [
+            13825
+          ],
+          "row43": 99068,
+          "english_title": "DIPHENHYDRAMINE TANNATE \"KONGO\"",
+          "registered_name": "DIPHENHYDRAMINE TANNATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2003/05/12"
+        },
+        {
+          "permit": "衛署藥輸字第013565號",
+          "rows36": [
+            5677
+          ],
+          "row43": 116562,
+          "english_title": "RESTAMIN TANNATE (DIPHENHYDRAMINE TANNATE) \"KOWA\"",
+          "registered_name": "DIPHENHYDRAMINE TANNATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2009/12/31"
+        }
+      ],
+      "withheld": []
+    },
+    "0400001710": {
+      "permits": [
+        "衛署藥製字第010648號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "衛署藥輸字第000222號",
+          "rows36": [
+            27370
+          ],
+          "row43": 91913,
+          "english_title": "DIPHENYLPYRALINE HCL",
+          "registered_name": "DIPHENYLPYRALINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "2014/01/28"
+        },
+        {
+          "permit": "衛署藥輸字第002401號",
+          "rows36": [
+            27400
+          ],
+          "row43": 13206,
+          "english_title": "DIPHENYLPYRALINE HCL \"EISA\"",
+          "registered_name": "DIPHENYLPYRALINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1988/09/02"
+        },
+        {
+          "permit": "衛署藥輸字第002500號",
+          "rows36": [
+            27450
+          ],
+          "row43": 13284,
+          "english_title": "DIPHENYLPYRALINE HCL \"TROPONWERKE\"",
+          "registered_name": "DIPHENYLPYRALINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/10/25"
+        },
+        {
+          "permit": "衛署藥輸字第002750號",
+          "rows36": [
+            7769
+          ],
+          "row43": 123543,
+          "english_title": "DIPHENYLPYRALINE HCL \"CILAG\"",
+          "registered_name": "DIPHENYLPYRALINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/07/27"
+        },
+        {
+          "permit": "衛署藥輸字第010006號",
+          "rows36": [
+            42230
+          ],
+          "row43": 84179,
+          "english_title": "PLOKON H",
+          "registered_name": "DIPHENYLPYRALINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        },
+        {
+          "permit": "衛署藥輸字第020072號",
+          "rows36": [
+            36119
+          ],
+          "row43": 70214,
+          "english_title": "DIPHENYLPYRALINE HYDROCHLORIDE",
+          "registered_name": "DIPHENYLPYRALINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/10/16"
+        },
+        {
+          "permit": "衛署藥輸字第022024號",
+          "rows36": [
+            39699
+          ],
+          "row43": 37839,
+          "english_title": "DIPHENYLPYRALINE HYDROCHLORIDE",
+          "registered_name": "DIPHENYLPYRALINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/05/31"
+        }
+      ],
+      "withheld": []
+    },
+    "0400003010": {
+      "permits": [
+        "衛署藥製字第055022號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "衛署藥輸字第001040號",
+          "rows36": [
+            17406
+          ],
+          "row43": 106848,
+          "english_title": "AVIL MALEATE \"HOECHST\"",
+          "registered_name": "PHENIRAMINE MALEATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/07/16"
+        },
+        {
+          "permit": "衛署藥輸字第003531號",
+          "rows36": [
+            13969
+          ],
+          "row43": 27401,
+          "english_title": "PHENIRAMINE MALEATE \"CFS\"",
+          "registered_name": "PHENIRAMINE MALEATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        },
+        {
+          "permit": "衛署藥輸字第003963號",
+          "rows36": [
+            30117
+          ],
+          "row43": 44249,
+          "english_title": "PHENIRAMINE MALEATE \"FUKUZYU\"",
+          "registered_name": "PHENIRAMINE MALEATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第007261號",
+          "rows36": [
+            27615
+          ],
+          "row43": 20883,
+          "english_title": "PHENIRAMINE MALEATE \"ISOFARM\"",
+          "registered_name": "PHENIRAMINE MALEATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/10/18"
+        },
+        {
+          "permit": "衛署藥輸字第015118號",
+          "rows36": [
+            35933
+          ],
+          "row43": 53560,
+          "english_title": "AVIL MALEATE \"HOECHST\"",
+          "registered_name": "PHENIRAMINE MALEATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2006/05/23"
+        }
+      ],
+      "withheld": []
+    },
+    "0400003330": {
+      "permits": [
+        "衛署藥製字第051525號"
+      ],
+      "status": "one_name",
+      "records": [
+        {
+          "permit": "內衛藥輸字第006205號",
+          "rows36": [
+            60552
+          ],
+          "row43": 102753,
+          "english_title": "PROMETHAZINE METHYLENEDISALICYLATE",
+          "registered_name": "PROMETHAZINE METHYLENDISALICYLATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/08/27"
+        },
+        {
+          "permit": "衛署藥輸字第013829號",
+          "rows36": [
+            39266
+          ],
+          "row43": 14537,
+          "english_title": "PROMETHAZINE METHYLENEDISALICYLATE",
+          "registered_name": "PROMETHAZINE METHYLENDISALICYLATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2013/12/05"
+        }
+      ],
+      "withheld": []
+    },
+    "0820000610": {
+      "permits": [
+        "衛署藥製字第028346號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥輸字第001054號",
+          "rows36": [
+            46389
+          ],
+          "row43": 702,
+          "english_title": "QUININE HYDROCHLORIDE",
+          "registered_name": "QUININE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/05/21"
+        },
+        {
+          "permit": "內衛藥輸字第006964號",
+          "rows36": [
+            43352
+          ],
+          "row43": 1105,
+          "english_title": "QUININI HYDROCHLORIDUM",
+          "registered_name": "QUININE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1987/04/24"
+        },
+        {
+          "permit": "內衛藥輸字第007099號",
+          "rows36": [
+            43378
+          ],
+          "row43": 1143,
+          "english_title": "QUININE HYDROCHLORIDE",
+          "registered_name": "QUININE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/07/14"
+        },
+        {
+          "permit": "衛署藥製字第008931號",
+          "rows36": [
+            16227
+          ],
+          "row43": 2413,
+          "english_title": "QUININE HYDROCHLORIDE \"P.L.\"",
+          "registered_name": "QUININE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1991/04/23"
+        },
+        {
+          "permit": "衛署藥製字第013160號",
+          "rows36": [
+            16350
+          ],
+          "row43": 88710,
+          "english_title": "QUININE HYDROCHLORIDE \"S.S.\"",
+          "registered_name": "QUININE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/08/08"
+        },
+        {
+          "permit": "衛署藥輸字第002748號",
+          "rows36": [
+            7767
+          ],
+          "row43": 123541,
+          "english_title": "QUININE HYDROCHLORIDE \"ALPS\"",
+          "registered_name": "QUININE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "2014/01/28"
+        },
+        {
+          "permit": "衛署藥輸字第006219號",
+          "rows36": [
+            17607
+          ],
+          "row43": 99425,
+          "english_title": "QUININE HYDROCHLORIDE \"LAKE\"",
+          "registered_name": "QUININE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1991/02/01"
+        },
+        {
+          "permit": "衛署藥輸字第009307號",
+          "rows36": [
+            24652
+          ],
+          "row43": 35979,
+          "english_title": "QUININE HYDROCHLORIDE",
+          "registered_name": "QUININE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第010529號",
+          "rows36": [
+            14245
+          ],
+          "row43": 116081,
+          "english_title": "QUININE HYDROCHLORIDE \"BOEHRINGER MANNHEIM\"",
+          "registered_name": "QUININE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1992/03/09"
+        }
+      ],
+      "withheld": []
+    },
+    "1208000601": {
+      "permits": [
+        "內衛藥製字第013698號"
+      ],
+      "status": "one_name",
+      "records": [
+        {
+          "permit": "衛署藥輸字第016236號",
+          "rows36": [
+            48755
+          ],
+          "row43": 108526,
+          "english_title": "BELLADONNA DRY EXTRACT",
+          "registered_name": "BELLADONNA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/06/27"
+        }
+      ],
+      "withheld": []
+    },
+    "1208004503": {
+      "permits": [
+        "內衛成製字第001444號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥輸字第007273號",
+          "rows36": [
+            49525
+          ],
+          "row43": 1203,
+          "english_title": "PULVISEXTRACTI SCOPOLIAE 10%",
+          "registered_name": "SCOPOLIA EXTRACT POWDER",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/07/10"
+        },
+        {
+          "permit": "衛署藥輸字第015183號",
+          "rows36": [
+            24889
+          ],
+          "row43": 61640,
+          "english_title": "PULVIS EXTRACTI SCOPOLIAE",
+          "registered_name": "SCOPOLIA EXTRACT POWDER",
+          "cancellation": null,
+          "cancelled_on": null
+        }
+      ],
+      "withheld": []
+    },
+    "1208094503": {
+      "permits": [
+        "內衛藥製字第014352號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "1212001710": {
+      "permits": [
+        "內衛藥製字第014467號",
+        "衛署藥製字第003486號",
+        "衛署藥製字第033580號",
+        "衛部藥製字第058952號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥輸字第001325號",
+          "rows36": [
+            15377
+          ],
+          "row43": 896,
+          "english_title": "METHOXYPHENAMINE HCL",
+          "registered_name": "METHOXYPHENAMINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/07/24"
+        },
+        {
+          "permit": "內衛藥輸字第001705號",
+          "rows36": [
+            54699
+          ],
+          "row43": 110322,
+          "english_title": "METHOXYPHENAMINE HCL",
+          "registered_name": "METHOXYPHENAMINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/09/13"
+        },
+        {
+          "permit": "衛署藥輸字第000113號",
+          "rows36": [
+            27304
+          ],
+          "row43": 91843,
+          "english_title": "METHOXYPHENAMINE HYDROCHLORIDE",
+          "registered_name": "METHOXYPHENAMINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第000175號",
+          "rows36": [
+            27325
+          ],
+          "row43": 91868,
+          "english_title": "METHOXYPHENAMINE HCL",
+          "registered_name": "METHOXYPHENAMINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第000406號",
+          "rows36": [
+            10686
+          ],
+          "row43": 92096,
+          "english_title": "METHOXYPHENAMINE HCL",
+          "registered_name": "METHOXYPHENAMINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第000825號",
+          "rows36": [
+            48090
+          ],
+          "row43": 99221,
+          "english_title": "METHOXYPHENAMINE HYDROCHLORIDE \"KNOLL\"",
+          "registered_name": "METHOXYPHENAMINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/07/18"
+        },
+        {
+          "permit": "衛署藥輸字第005530號",
+          "rows36": [
+            42096
+          ],
+          "row43": 83676,
+          "english_title": "METHOXYPHENAMINE HCL \"AMSA\"",
+          "registered_name": "METHOXYPHENAMINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第007327號",
+          "rows36": [
+            38896
+          ],
+          "row43": 20955,
+          "english_title": "ETHOXYPHENAMINE HYDROCHLORIDE \"PROCOS\"",
+          "registered_name": "METHOXYPHENAMINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/10/25"
+        },
+        {
+          "permit": "衛署藥輸字第013696號",
+          "rows36": [
+            27921
+          ],
+          "row43": 116718,
+          "english_title": "METHOXYPHENAMINE HYDROCHLORIDE",
+          "registered_name": "METHOXYPHENAMINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/09/21"
+        },
+        {
+          "permit": "衛署藥輸字第013711號",
+          "rows36": [
+            27933
+          ],
+          "row43": 116741,
+          "english_title": "METHOXYPHENAMINE HCL",
+          "registered_name": "METHOXYPHENAMINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/10/18"
+        },
+        {
+          "permit": "衛署藥輸字第014050號",
+          "rows36": [
+            42502
+          ],
+          "row43": 124866,
+          "english_title": "METHOXYPHENAMINE HCL",
+          "registered_name": "METHOXYPHENAMINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/10/25"
+        },
+        {
+          "permit": "衛署藥輸字第014992號",
+          "rows36": [
+            2547
+          ],
+          "row43": 53329,
+          "english_title": "METHOXYPHENAMINE HCL \"PROCOS\"",
+          "registered_name": "METHOXYPHENAMINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1993/12/03"
+        },
+        {
+          "permit": "衛署藥輸字第019299號",
+          "rows36": [
+            45913
+          ],
+          "row43": 28841,
+          "english_title": "METHOXYPHENAMINE HCL",
+          "registered_name": "METHOXYPHENAMINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1997/11/04"
+        }
+      ],
+      "withheld": []
+    },
+    "1212001803": {
+      "permits": [
+        "衛署藥製字第012217號",
+        "衛署藥製字第041467號",
+        "衛署藥製字第041469號"
+      ],
+      "status": "one_name",
+      "records": [
+        {
+          "permit": "衛署藥製字第036573號",
+          "rows36": [
+            38276
+          ],
+          "row43": 105620,
+          "english_title": "DL-METHYLEPHEDRINE HYDROCHLORIDE \"SYN TECH\"",
+          "registered_name": "METHYLEPHEDRINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "2008/05/30"
+        }
+      ],
+      "withheld": []
+    },
+    "1212001810": {
+      "permits": [
+        "衛署藥製字第026595號",
+        "衛署藥製字第037926號"
+      ],
+      "status": "one_name",
+      "records": [
+        {
+          "permit": "內衛藥輸字第006210號",
+          "rows36": [
+            36698
+          ],
+          "row43": 102758,
+          "english_title": "METHYLEPHEDRINE HYDROCHLORIDE",
+          "registered_name": "METHYLEPHEDRINE HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/06/25"
+        }
+      ],
+      "withheld": []
+    },
+    "1212003611": {
+      "permits": [
+        "衛署藥製字第038624號",
+        "衛署藥製字第045968號",
+        "衛署藥製字第045969號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "1212003620": {
+      "permits": [
+        "衛署藥輸字第025415號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "2004800100": {
+      "permits": [
+        "衛署藥製字第041392號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥輸字第003257號",
+          "rows36": [
+            6728
+          ],
+          "row43": 39329,
+          "english_title": "LIVER EXTRACT",
+          "registered_name": "LIVER EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/07/14"
+        },
+        {
+          "permit": "內衛藥輸字第007820號",
+          "rows36": [
+            46484
+          ],
+          "row43": 1276,
+          "english_title": "LIVER INJECTION",
+          "registered_name": "LIVER EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1988/11/08"
+        },
+        {
+          "permit": "內衛藥輸字第007821號",
+          "rows36": [
+            46485
+          ],
+          "row43": 1277,
+          "english_title": "LIVER EXTRACT",
+          "registered_name": "LIVER EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1988/11/08"
+        },
+        {
+          "permit": "衛署藥輸字第000191號",
+          "rows36": [
+            27341
+          ],
+          "row43": 91884,
+          "english_title": "EXT.HEPATIS PRO INJ.\"REFINED TYPE\"FREE FROM HISTAMINE FOR IM INJ.50U/ML",
+          "registered_name": "LIVER EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/12/03"
+        },
+        {
+          "permit": "衛署藥輸字第000192號",
+          "rows36": [
+            27342
+          ],
+          "row43": 91885,
+          "english_title": "EXT.HEPATIS PRO INJ.\"REFINED TYPE\"FREE FROM HISTAMINE FOR IM INJ.2.5U/ML",
+          "registered_name": "LIVER EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/12/03"
+        },
+        {
+          "permit": "衛署藥輸字第000193號",
+          "rows36": [
+            27343
+          ],
+          "row43": 91886,
+          "english_title": "EXTRACT HEPATIS PER OS,LIQUID,1:750 STANDARDIZED",
+          "registered_name": "LIVER EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第000194號",
+          "rows36": [
+            27344
+          ],
+          "row43": 91887,
+          "english_title": "EXT.HEPATIS PRO INJ.\"REFINED TYPE\"FREE FROM HISTAMINE FOR IM INJ.10U/ML",
+          "registered_name": "LIVER EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/12/03"
+        },
+        {
+          "permit": "衛署藥輸字第000195號",
+          "rows36": [
+            27345
+          ],
+          "row43": 91888,
+          "english_title": "EXTRACT.HEPATIS PER OS,PASTE,1:100",
+          "registered_name": "LIVER EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第000196號",
+          "rows36": [
+            27346
+          ],
+          "row43": 91889,
+          "english_title": "EXT.HEPATIS PRO INJ.\"REFINED TYPE\"FREE FROM HISTAMINE FOR IM INJ.150",
+          "registered_name": "LIVER EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/12/03"
+        },
+        {
+          "permit": "衛署藥輸字第000198號",
+          "rows36": [
+            27348
+          ],
+          "row43": 91891,
+          "english_title": "EXT.HEPATIS PRO INJ.\"REFINED TYPE\"FREE FROM HISTAMINE FOR IM INJ.5U/CC",
+          "registered_name": "LIVER EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/12/03"
+        },
+        {
+          "permit": "衛署藥輸字第000199號",
+          "rows36": [
+            27349
+          ],
+          "row43": 91892,
+          "english_title": "EXT.HEPATIS PRO INJ.\"REFINED TYPE\"FREE FROM HISTAMINE FOR IM INJ.15U/CC",
+          "registered_name": "LIVER EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/12/03"
+        },
+        {
+          "permit": "衛署藥輸字第000200號",
+          "rows36": [
+            27350
+          ],
+          "row43": 91893,
+          "english_title": "EXT.HEPATIS SICCUM POWDER PROTEOLYSATUM 1:125 STANDARD",
+          "registered_name": "LIVER EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第000528號",
+          "rows36": [
+            10761
+          ],
+          "row43": 98978,
+          "english_title": "LIVER EXTRACT \"PARKE-DAVIS\"",
+          "registered_name": "LIVER EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1997/12/05"
+        }
+      ],
+      "withheld": []
+    },
+    "2808600200": {
+      "permits": [
+        "衛署藥製字第003971號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥製字第008052號",
+          "rows36": [
+            22321
+          ],
+          "row43": 86839,
+          "english_title": "HYPYRIN POWDER",
+          "registered_name": "ALUMINUM BIS(ACETYLSALICYLATE)(ALUMINUM ACETYLSALICYLA",
+          "cancellation": "已註銷",
+          "cancelled_on": "1993/07/05"
+        },
+        {
+          "permit": "內衛藥輸字第001098號",
+          "rows36": [
+            46403
+          ],
+          "row43": 720,
+          "english_title": "ALUMINUM ACETYLSALICYLATE",
+          "registered_name": "ALUMINUM BIS(ACETYLSALICYLATE)(ALUMINUM ACETYLSALICYLA",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/12/30"
+        },
+        {
+          "permit": "內衛藥輸字第007543號",
+          "rows36": [
+            46470
+          ],
+          "row43": 1233,
+          "english_title": "ALUMINUM ACETYLSALICYLATE",
+          "registered_name": "ALUMINUM BIS(ACETYLSALICYLATE)(ALUMINUM ACETYLSALICYLA",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/01/06"
+        },
+        {
+          "permit": "衛署藥製字第001454號",
+          "rows36": [
+            34665
+          ],
+          "row43": 88010,
+          "english_title": "ALUMINUM ACETYLSALICYLATE \"S.S.\"",
+          "registered_name": "ALUMINUM BIS(ACETYLSALICYLATE)(ALUMINUM ACETYLSALICYLA",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/02/08"
+        },
+        {
+          "permit": "衛署藥製字第015683號",
+          "rows36": [
+            4495
+          ],
+          "row43": 65711,
+          "english_title": "ALUMINUM ASPIRIN \"P.L.\"",
+          "registered_name": "ALUMINUM BIS(ACETYLSALICYLATE)(ALUMINUM ACETYLSALICYLA",
+          "cancellation": "已註銷",
+          "cancelled_on": "2016/06/02"
+        },
+        {
+          "permit": "衛署藥輸字第002755號",
+          "rows36": [
+            7774
+          ],
+          "row43": 123548,
+          "english_title": "ALUMINUM ASPIRIN NF \"HUTH\"",
+          "registered_name": "ALUMINUM BIS(ACETYLSALICYLATE)(ALUMINUM ACETYLSALICYLA",
+          "cancellation": "已註銷",
+          "cancelled_on": "1993/02/16"
+        },
+        {
+          "permit": "衛署藥輸字第004899號",
+          "rows36": [
+            5367
+          ],
+          "row43": 68443,
+          "english_title": "ALUMINUM ACETYLSALICYLATE \"RHONE POULENC\"",
+          "registered_name": "ALUMINUM BIS(ACETYLSALICYLATE)(ALUMINUM ACETYLSALICYLA",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/09/04"
+        },
+        {
+          "permit": "衛署藥輸字第010376號",
+          "rows36": [
+            45441
+          ],
+          "row43": 6014,
+          "english_title": "ASPIRIN ALUMINUM FINE GRANULES \"FCI\"",
+          "registered_name": "ALUMINUM BIS(ACETYLSALICYLATE)(ALUMINUM ACETYLSALICYLA",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/15"
+        },
+        {
+          "permit": "衛署藥輸字第014568號",
+          "rows36": [
+            17997
+          ],
+          "row43": 28204,
+          "english_title": "ALUMINUM ACETYLSALICYLATE",
+          "registered_name": "ALUMINUM BIS(ACETYLSALICYLATE)(ALUMINUM ACETYLSALICYLA",
+          "cancellation": "已註銷",
+          "cancelled_on": "1988/09/02"
+        },
+        {
+          "permit": "衛署藥輸字第014608號",
+          "rows36": [
+            30525
+          ],
+          "row43": 28278,
+          "english_title": "ALUMINUM ACETYLSALICYLATE",
+          "registered_name": "ALUMINUM BIS(ACETYLSALICYLATE)(ALUMINUM ACETYLSALICYLA",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/10/25"
+        },
+        {
+          "permit": "衛署藥輸字第015628號",
+          "rows36": [
+            39352
+          ],
+          "row43": 85073,
+          "english_title": "ASPIRIN ALUMINUM \"PERMACHEM\"",
+          "registered_name": "ALUMINUM BIS(ACETYLSALICYLATE)(ALUMINUM ACETYLSALICYLA",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/02/08"
+        }
+      ],
+      "withheld": []
+    },
+    "2820000420": {
+      "permits": [
+        "內衛藥製字第010317號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥製字第000061號",
+          "rows36": [
+            63438
+          ],
+          "row43": 29746,
+          "english_title": "CAFFEINA ET SODII BENZOAS CH.P.II \"K.Y.\"",
+          "registered_name": "CAFFEINE SODIUM BENZOATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/08/08"
+        },
+        {
+          "permit": "內衛藥製字第010258號",
+          "rows36": [
+            9153
+          ],
+          "row43": 8798,
+          "english_title": "CAFFEINE AND SODIUM BENZOATE",
+          "registered_name": "CAFFEINE SODIUM BENZOATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/08/23"
+        },
+        {
+          "permit": "內衛藥輸字第001066號",
+          "rows36": [
+            53828
+          ],
+          "row43": 712,
+          "english_title": "CAFFEINE SODIUM BENZOATE",
+          "registered_name": "CAFFEINE SODIUM BENZOATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/09/07"
+        },
+        {
+          "permit": "衛署藥製字第002354號",
+          "rows36": [
+            37404
+          ],
+          "row43": 103587,
+          "english_title": "CAFFEINE AND SODIUM BENZOATE \"S.S.\"",
+          "registered_name": "CAFFEINE SODIUM BENZOATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/02/08"
+        },
+        {
+          "permit": "衛署藥輸字第006994號",
+          "rows36": [
+            62635
+          ],
+          "row43": 13516,
+          "english_title": "CAFFEINE SODIUM BENZOATE USP \"BOEHRINGER\"",
+          "registered_name": "CAFFEINE SODIUM BENZOATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2006/09/25"
+        },
+        {
+          "permit": "衛署藥輸字第013734號",
+          "rows36": [
+            39181
+          ],
+          "row43": 116765,
+          "english_title": "CAFFEINE SODIUM BENZOATE",
+          "registered_name": "CAFFEINE SODIUM BENZOATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        },
+        {
+          "permit": "衛署藥輸字第013892號",
+          "rows36": [
+            8273
+          ],
+          "row43": 14627,
+          "english_title": "CAFFEINE SODIUM BENZOATE",
+          "registered_name": "CAFFEINE SODIUM BENZOATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/10/18"
+        }
+      ],
+      "withheld": []
+    },
+    "2820000460": {
+      "permits": [
+        "衛署藥製字第039056號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥製字第011505號",
+          "rows36": [
+            12324
+          ],
+          "row43": 16577,
+          "english_title": "CAFFEINE \"PRINCE\"",
+          "registered_name": "CAFFEINE HYDRATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1991/08/05"
+        },
+        {
+          "permit": "衛署藥製字第001450號",
+          "rows36": [
+            34661
+          ],
+          "row43": 88006,
+          "english_title": "CAFFEINE HYDROUS \"S.S.\"",
+          "registered_name": "CAFFEINE HYDRATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2023/07/18"
+        },
+        {
+          "permit": "衛署藥輸字第023025號",
+          "rows36": [
+            3011
+          ],
+          "row43": 77716,
+          "english_title": "CAFFEINE HYDRATE",
+          "registered_name": "CAFFEINE HYDRATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2003/06/09"
+        }
+      ],
+      "withheld": []
+    },
+    "2820000470": {
+      "permits": [
+        "衛署藥製字第020567號",
+        "衛署藥製字第029941號",
+        "衛署藥製字第041729號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "2824000200": {
+      "permits": [
+        "內衛藥製字第006312號",
+        "內衛藥製字第006314號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "4012004000": {
+      "permits": [
+        "內衛成製字第000894號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "4020001700": {
+      "permits": [
+        "衛署藥製字第034861號"
+      ],
+      "status": "one_name",
+      "records": [
+        {
+          "permit": "衛署藥輸字第008585號",
+          "rows36": [
+            30304
+          ],
+          "row43": 5789,
+          "english_title": "NEUTRAL PELLETS \"EURAND\"",
+          "registered_name": "SUCROSE (SUGAR REFINED)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/10/16"
+        }
+      ],
+      "withheld": [
+        {
+          "permit": "衛署藥輸字第006801號",
+          "reason": "multiple_component_rows",
+          "rows36": [
+            35522
+          ],
+          "rows43": [
+            115597,
+            115598
+          ]
+        },
+        {
+          "permit": "衛署藥輸字第024114號",
+          "reason": "multiple_component_rows",
+          "rows36": [
+            51045
+          ],
+          "rows43": [
+            117898,
+            117899,
+            117900,
+            117901,
+            117902,
+            117903
+          ]
+        },
+        {
+          "permit": "衛署藥輸字第024647號",
+          "reason": "multiple_component_rows",
+          "rows36": [
+            62841
+          ],
+          "rows43": [
+            23045,
+            23046,
+            23047,
+            23048,
+            23049
+          ]
+        }
+      ]
+    },
+    "4020100000": {
+      "permits": [
+        "內衛藥製字第015650號",
+        "衛署藥製字第041392號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "4020100430": {
+      "permits": [
+        "衛署藥製字第041392號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": [
+        {
+          "permit": "內衛藥輸字第000490號",
+          "reason": "multiple_component_rows",
+          "rows36": [
+            40014
+          ],
+          "rows43": [
+            102413,
+            102414
+          ]
+        }
+      ]
+    },
+    "4020100440": {
+      "permits": [
+        "衛署藥製字第041392號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": [
+        {
+          "permit": "內衛藥輸字第000490號",
+          "reason": "multiple_component_rows",
+          "rows36": [
+            40014
+          ],
+          "rows43": [
+            102413,
+            102414
+          ]
+        }
+      ]
+    },
+    "4020101302": {
+      "permits": [
+        "內衛藥製字第015650號",
+        "衛署藥製字第003290號",
+        "衛署藥製字第033974號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "4020101503": {
+      "permits": [
+        "內衛藥製字第015650號",
+        "衛署藥製字第003290號",
+        "衛署藥製字第033974號",
+        "衛署藥製字第041392號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥製字第000540號",
+          "rows36": [
+            8985
+          ],
+          "row43": 38639,
+          "english_title": "DL-METHIONINE J.P.VII \"K.Y.\"",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "2013/10/16"
+        },
+        {
+          "permit": "內衛藥輸字第000005號",
+          "rows36": [
+            36575
+          ],
+          "row43": 102286,
+          "english_title": "DL-METHIONINE",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/01/07"
+        },
+        {
+          "permit": "內衛藥輸字第005380號",
+          "rows36": [
+            33903
+          ],
+          "row43": 87388,
+          "english_title": "DL-METHIONINUM",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/10/16"
+        },
+        {
+          "permit": "內衛藥輸字第005783號",
+          "rows36": [
+            3485
+          ],
+          "row43": 94945,
+          "english_title": "DL-METHIONINE",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/09/21"
+        },
+        {
+          "permit": "內衛藥輸字第006604號",
+          "rows36": [
+            40144
+          ],
+          "row43": 1019,
+          "english_title": "DL-METHIONINE",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/10/14"
+        },
+        {
+          "permit": "內衛藥輸字第006990號",
+          "rows36": [
+            60627
+          ],
+          "row43": 1123,
+          "english_title": "DL-METHIONINE",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/06/24"
+        },
+        {
+          "permit": "衛署藥製字第001409號",
+          "rows36": [
+            34649
+          ],
+          "row43": 87980,
+          "english_title": "DL-METHIONEINE \"Y.F.\"",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "1998/08/07"
+        },
+        {
+          "permit": "衛署藥製字第001455號",
+          "rows36": [
+            34666
+          ],
+          "row43": 88011,
+          "english_title": "DL-METHIONINE \"S.S.\"",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "2023/07/18"
+        },
+        {
+          "permit": "衛署藥輸字第000245號",
+          "rows36": [
+            7666
+          ],
+          "row43": 91935,
+          "english_title": "DL-METHIONINE",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "2014/01/28"
+        },
+        {
+          "permit": "衛署藥輸字第002912號",
+          "rows36": [
+            41947
+          ],
+          "row43": 20373,
+          "english_title": "DL-METHIONINE \"E.MERCK\"",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/12/24"
+        },
+        {
+          "permit": "衛署藥輸字第004170號",
+          "rows36": [
+            32639
+          ],
+          "row43": 44439,
+          "english_title": "DL-METHIONINE \"KYOWA\"",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/12/02"
+        },
+        {
+          "permit": "衛署藥輸字第004388號",
+          "rows36": [
+            2122
+          ],
+          "row43": 51989,
+          "english_title": "DL-METHIONINE \"CARL FELK\"",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/07/27"
+        },
+        {
+          "permit": "衛署藥輸字第006091號",
+          "rows36": [
+            48315
+          ],
+          "row43": 99291,
+          "english_title": "DL-METHIONINE",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "1993/08/12"
+        },
+        {
+          "permit": "衛署藥輸字第014114號",
+          "rows36": [
+            11307
+          ],
+          "row43": 124939,
+          "english_title": "DL-METHIONINE",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        },
+        {
+          "permit": "衛署藥輸字第014232號",
+          "rows36": [
+            45633
+          ],
+          "row43": 125085,
+          "english_title": "DL-METHIONINUM",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "1993/04/03"
+        },
+        {
+          "permit": "衛署藥輸字第014437號",
+          "rows36": [
+            48686
+          ],
+          "row43": 21769,
+          "english_title": "DL-METHIONINE \"E.MERCK\"",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第015069號",
+          "rows36": [
+            58813
+          ],
+          "row43": 53450,
+          "english_title": "DL-METHIONINE",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "1988/01/12"
+        },
+        {
+          "permit": "衛署藥輸字第016158號",
+          "rows36": [
+            14500
+          ],
+          "row43": 108425,
+          "english_title": "DL-METHIONINE",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/10/18"
+        },
+        {
+          "permit": "衛署藥輸字第019468號",
+          "rows36": [
+            48961
+          ],
+          "row43": 37528,
+          "english_title": "DL-METHIONINE",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/09/04"
+        },
+        {
+          "permit": "衛署藥輸字第019721號",
+          "rows36": [
+            30885
+          ],
+          "row43": 54094,
+          "english_title": "DL-METHIONINUM",
+          "registered_name": "METHIONINE DL-",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        }
+      ],
+      "withheld": []
+    },
+    "4026000400": {
+      "permits": [
+        "內衛藥製字第015650號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "4040000412": {
+      "permits": [
+        "衛署藥製字第019870號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥製字第001591號",
+          "rows36": [
+            12146
+          ],
+          "row43": 63239,
+          "english_title": "BUCETIN \"C.C.S.I.\"",
+          "registered_name": "HYDROXYBUTYRIC ACID BETA- P-PHENETIDIDE (BUCETIN)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2017/02/09"
+        },
+        {
+          "permit": "內衛藥輸字第003717號",
+          "rows36": [
+            9346
+          ],
+          "row43": 47721,
+          "english_title": "B-HYDROXYBUTYRIC ACID P-PHENETIDIDE",
+          "registered_name": "HYDROXYBUTYRIC ACID BETA- P-PHENETIDIDE (BUCETIN)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1988/09/05"
+        },
+        {
+          "permit": "衛署藥製字第021352號",
+          "rows36": [
+            16563
+          ],
+          "row43": 112645,
+          "english_title": "BUCETIN \"KINGDOM\"",
+          "registered_name": "HYDROXYBUTYRIC ACID BETA- P-PHENETIDIDE (BUCETIN)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2006/04/19"
+        },
+        {
+          "permit": "衛署藥輸字第012542號",
+          "rows36": [
+            14331
+          ],
+          "row43": 69311,
+          "english_title": "BUCETIN",
+          "registered_name": "HYDROXYBUTYRIC ACID BETA- P-PHENETIDIDE (BUCETIN)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第013927號",
+          "rows36": [
+            8302
+          ],
+          "row43": 14675,
+          "english_title": "BUCETIN",
+          "registered_name": "HYDROXYBUTYRIC ACID BETA- P-PHENETIDIDE (BUCETIN)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1992/04/09"
+        }
+      ],
+      "withheld": []
+    },
+    "4400001310": {
+      "permits": [
+        "衛署藥製字第034273號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥輸字第007739號",
+          "rows36": [
+            46481
+          ],
+          "row43": 1268,
+          "english_title": "LYSOZYME CHLORIDE",
+          "registered_name": "LYSOZYME CHLORIDE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/10/11"
+        },
+        {
+          "permit": "衛署藥輸字第000828號",
+          "rows36": [
+            48091
+          ],
+          "row43": 99222,
+          "english_title": "LYSOZYME CHLORIDE \"SEIKAGAKU\"",
+          "registered_name": "LYSOZYME CHLORIDE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/12/02"
+        },
+        {
+          "permit": "衛署藥輸字第002398號",
+          "rows36": [
+            27397
+          ],
+          "row43": 13203,
+          "english_title": "LYSOZYME CHLORIDE \"EISAI\"",
+          "registered_name": "LYSOZYME CHLORIDE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1988/09/02"
+        },
+        {
+          "permit": "衛署藥輸字第006493號",
+          "rows36": [
+            21198
+          ],
+          "row43": 107297,
+          "english_title": "YSOZYME CHLORIDE FOR ORAL USE \"SEIKAGAKU\"",
+          "registered_name": "LYSOZYME CHLORIDE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/10/25"
+        },
+        {
+          "permit": "衛署藥輸字第014619號",
+          "rows36": [
+            30532
+          ],
+          "row43": 28294,
+          "english_title": "LYSOZYME HYDROCHLORIDE",
+          "registered_name": "LYSOZYME CHLORIDE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/10/21"
+        },
+        {
+          "permit": "衛署藥輸字第014884號",
+          "rows36": [
+            33118
+          ],
+          "row43": 45566,
+          "english_title": "LYSOZYME CHLORIDE",
+          "registered_name": "LYSOZYME CHLORIDE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1994/03/11"
+        },
+        {
+          "permit": "衛署藥輸字第014888號",
+          "rows36": [
+            33122
+          ],
+          "row43": 45570,
+          "english_title": "LYSOZYME CHLORIDE",
+          "registered_name": "LYSOZYME CHLORIDE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/01/07"
+        },
+        {
+          "permit": "衛署藥輸字第015346號",
+          "rows36": [
+            5779
+          ],
+          "row43": 69574,
+          "english_title": "LYSOZYME CHLORIDE",
+          "registered_name": "LYSOZYME CHLORIDE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2020/04/10"
+        },
+        {
+          "permit": "衛署藥輸字第017265號",
+          "rows36": [
+            28055
+          ],
+          "row43": 62004,
+          "english_title": "LYSOZYME CHLORIDE \"IMPERIAL\"",
+          "registered_name": "LYSOZYME CHLORIDE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1995/01/12"
+        }
+      ],
+      "withheld": []
+    },
+    "4400001311": {
+      "permits": [
+        "衛署藥輸字第025742號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "衛署藥輸字第006477號",
+          "rows36": [
+            21185
+          ],
+          "row43": 107282,
+          "english_title": "LYSOZYME HYDROCHLORIDE \"SPA\"",
+          "registered_name": "LYSOZYME HYDROCHLORIDE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/10/16"
+        },
+        {
+          "permit": "衛署藥輸字第020485號",
+          "rows36": [
+            39613
+          ],
+          "row43": 101200,
+          "english_title": "LYSOZYME HYYDROCHLORIDE",
+          "registered_name": "LYSOZYME HYDROCHLORIDE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2004/06/25"
+        },
+        {
+          "permit": "衛署藥輸字第022350號",
+          "rows36": [
+            46029
+          ],
+          "row43": 54241,
+          "english_title": "LYSOZYME HYDROCHLORIDE",
+          "registered_name": "LYSOZYME HYDROCHLORIDE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/08/16"
+        },
+        {
+          "permit": "衛署藥輸字第023456號",
+          "rows36": [
+            39786
+          ],
+          "row43": 93943,
+          "english_title": "LYSOZYME HYDROCHLORIDE",
+          "registered_name": "LYSOZYME HYDROCHLORIDE",
+          "cancellation": null,
+          "cancelled_on": "2003/05/01"
+        }
+      ],
+      "withheld": []
+    },
+    "4400091310": {
+      "permits": [
+        "衛署藥製字第035004號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "4800000710": {
+      "permits": [
+        "衛署藥製字第010648號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "衛署藥輸字第003068號",
+          "rows36": [
+            10796
+          ],
+          "row43": 20484,
+          "english_title": "CHLOPHEDIANOL HCL \"HUTH\"",
+          "registered_name": "CHLOPHEDIANOL HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "1993/02/09"
+        },
+        {
+          "permit": "衛署藥輸字第015259號",
+          "rows36": [
+            24954
+          ],
+          "row43": 61773,
+          "english_title": "CHLOPHEDIANOL HCL",
+          "registered_name": "CHLOPHEDIANOL HCL",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/15"
+        }
+      ],
+      "withheld": []
+    },
+    "4800001015": {
+      "permits": [
+        "衛署藥製字第011170號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "4800001110": {
+      "permits": [
+        "衛署藥製字第028346號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥輸字第001177號",
+          "rows36": [
+            46434
+          ],
+          "row43": 762,
+          "english_title": "SODIUM 2,6-DITERTIARYBUTYL-NAPHTHALENE MONOSLFONATE",
+          "registered_name": "DIBUNATE SODIUM (CORTEMIN SSODIUM 2,6-DI-TERTIAR",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/12/24"
+        },
+        {
+          "permit": "內衛藥輸字第004093號",
+          "rows36": [
+            12453
+          ],
+          "row43": 55974,
+          "english_title": "SODIUM 2,6-DITERT-BUTYL NAPHTANATE SULFONATE",
+          "registered_name": "DIBUNATE SODIUM (CORTEMIN SSODIUM 2,6-DI-TERTIAR",
+          "cancellation": "已註銷",
+          "cancelled_on": "2004/12/23"
+        },
+        {
+          "permit": "內衛藥輸字第004214號",
+          "rows36": [
+            15486
+          ],
+          "row43": 63997,
+          "english_title": "2,6-DITERBUTYL NAPHTHALENE SODIUM SULFONATE",
+          "registered_name": "DIBUNATE SODIUM (CORTEMIN SSODIUM 2,6-DI-TERTIAR",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/05/19"
+        },
+        {
+          "permit": "內衛藥輸字第005884號",
+          "rows36": [
+            3509
+          ],
+          "row43": 95015,
+          "english_title": "SODIUM 2,6-DITERTIARYBUTYLNAPHTHALENE SULFONA",
+          "registered_name": "DIBUNATE SODIUM (CORTEMIN SSODIUM 2,6-DI-TERTIAR",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/09/23"
+        },
+        {
+          "permit": "衛署藥輸字第000280號",
+          "rows36": [
+            7696
+          ],
+          "row43": 91968,
+          "english_title": "SODIUM-2,6-DITERT.-BUTYL-NAPHTHALENE SULFONATE",
+          "registered_name": "DIBUNATE SODIUM (CORTEMIN SSODIUM 2,6-DI-TERTIAR",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/09/05"
+        },
+        {
+          "permit": "衛署藥輸字第000460號",
+          "rows36": [
+            10733
+          ],
+          "row43": 98929,
+          "english_title": "BECANTEX (2-6-DITERBUTYL NAPHTALENE DISULFONATE SODIUM)",
+          "registered_name": "DIBUNATE SODIUM (CORTEMIN SSODIUM 2,6-DI-TERTIAR",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第001899號",
+          "rows36": [
+            35389
+          ],
+          "row43": 115144,
+          "english_title": "BUTYLEX \"ATLED\"",
+          "registered_name": "DIBUNATE SODIUM (CORTEMIN SSODIUM 2,6-DI-TERTIAR",
+          "cancellation": "已註銷",
+          "cancelled_on": "1993/02/09"
+        },
+        {
+          "permit": "衛署藥輸字第014073號",
+          "rows36": [
+            11269
+          ],
+          "row43": 124891,
+          "english_title": "SODIUM 2,6-DITERTIARYBUTYL NAPHTHALENE SULFONATE",
+          "registered_name": "DIBUNATE SODIUM (CORTEMIN SSODIUM 2,6-DI-TERTIAR",
+          "cancellation": "已註銷",
+          "cancelled_on": "1991/10/01"
+        },
+        {
+          "permit": "衛署藥輸字第014455號",
+          "rows36": [
+            48698
+          ],
+          "row43": 21799,
+          "english_title": "DIBUNATE SODIUM",
+          "registered_name": "DIBUNATE SODIUM (CORTEMIN SSODIUM 2,6-DI-TERTIAR",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/10/25"
+        },
+        {
+          "permit": "衛署藥輸字第014989號",
+          "rows36": [
+            2545
+          ],
+          "row43": 45693,
+          "english_title": "2,6 DITERBUTYL NAPHTHALENE SODIUM SULFONATE",
+          "registered_name": "DIBUNATE SODIUM (CORTEMIN SSODIUM 2,6-DI-TERTIAR",
+          "cancellation": "已註銷",
+          "cancelled_on": "1993/08/12"
+        },
+        {
+          "permit": "衛署藥輸字第019570號",
+          "rows36": [
+            18258
+          ],
+          "row43": 37688,
+          "english_title": "2,6-DITERBUTYL NAPHTALENE DISULFONATE SODIUM",
+          "registered_name": "DIBUNATE SODIUM (CORTEMIN SSODIUM 2,6-DI-TERTIAR",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        }
+      ],
+      "withheld": []
+    },
+    "4800001440": {
+      "permits": [
+        "衛部藥製字第058175號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "4800003250": {
+      "permits": [
+        "衛署藥製字第043831號",
+        "衛署藥製字第055986號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "衛署藥輸字第003121號",
+          "rows36": [
+            10829
+          ],
+          "row43": 20527,
+          "english_title": "TERPIN HYDRATE \"WINTHROP\"",
+          "registered_name": "TERPIN HYDRATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第004076號",
+          "rows36": [
+            21082
+          ],
+          "row43": 44358,
+          "english_title": "TERPIN HYDRATE CRYST \"E. MERCK\"",
+          "registered_name": "TERPIN HYDRATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/07/03"
+        },
+        {
+          "permit": "衛署藥輸字第017960號",
+          "rows36": [
+            14615
+          ],
+          "row43": 93518,
+          "english_title": "TERPIN HYDRATE CRYST \"E. MERCK\"",
+          "registered_name": "TERPIN HYDRATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/09/21"
+        }
+      ],
+      "withheld": []
+    },
+    "4800003310": {
+      "permits": [
+        "衛署藥製字第036501號",
+        "衛署藥輸字第024045號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥輸字第006358號",
+          "rows36": [
+            40105
+          ],
+          "row43": 102854,
+          "english_title": "ASVERIN (TIPEPIDINE CITRATE)",
+          "registered_name": "TIPEPIDINE CITRATE (ASTRAZAN)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/09/10"
+        },
+        {
+          "permit": "衛署藥輸字第018347號",
+          "rows36": [
+            21739
+          ],
+          "row43": 108811,
+          "english_title": "TIPEPIDINE CITRATE",
+          "registered_name": "TIPEPIDINE CITRATE (ASTRAZAN)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/03/24"
+        }
+      ],
+      "withheld": []
+    },
+    "4800003600": {
+      "permits": [
+        "衛署藥製字第027415號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "4800003602": {
+      "permits": [
+        "內衛成製字第003774號",
+        "內衛藥製字第002483號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "4800003610": {
+      "permits": [
+        "衛署藥製字第000977號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "4800003700": {
+      "permits": [
+        "衛署藥製字第008465號",
+        "衛署藥製字第034273號",
+        "衛署藥製字第035004號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥製字第000019號",
+          "rows36": [
+            6357
+          ],
+          "row43": 29689,
+          "english_title": "POTASSIUM CRESOL SULFONATE \"K.Y.\"",
+          "registered_name": "POTASSIUM CRESOLSULFONATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/08/08"
+        },
+        {
+          "permit": "內衛藥製字第014930號",
+          "rows36": [
+            3360
+          ],
+          "row43": 78897,
+          "english_title": "POTASSIUM CRESOLSULFONATE \"PRINCE\"",
+          "registered_name": "POTASSIUM CRESOLSULFONATE",
+          "cancellation": null,
+          "cancelled_on": null
+        },
+        {
+          "permit": "內衛藥製字第015993號",
+          "rows36": [
+            3411
+          ],
+          "row43": 87290,
+          "english_title": "POTASSIUM CRESOLSULFONATE \"DELTA\"",
+          "registered_name": "POTASSIUM CRESOLSULFONATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2023/07/06"
+        },
+        {
+          "permit": "衛署藥製字第003408號",
+          "rows36": [
+            43998
+          ],
+          "row43": 111320,
+          "english_title": "POTASSIUM CRESOLSULFONATE \"P.L.\"",
+          "registered_name": "POTASSIUM CRESOLSULFONATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2016/06/02"
+        },
+        {
+          "permit": "衛署藥輸字第001378號",
+          "rows36": [
+            32579
+          ],
+          "row43": 5410,
+          "english_title": "POTASSIUM CRESOLSUFONATE",
+          "registered_name": "POTASSIUM CRESOLSULFONATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2009/12/31"
+        }
+      ],
+      "withheld": []
+    },
+    "4800003800": {
+      "permits": [
+        "衛署藥製字第027415號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "5604000370": {
+      "permits": [
+        "衛署藥製字第042248號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "5604000501": {
+      "permits": [
+        "衛署藥製字第033442號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "衛署藥輸字第003097號",
+          "rows36": [
+            10813
+          ],
+          "row43": 20511,
+          "english_title": "NEOALUMIN \"TOMITA\"",
+          "registered_name": "MAGNESIUM ALUMINUM METASILICATE (NEUSILIN)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2004/12/23"
+        },
+        {
+          "permit": "衛署藥輸字第004984號",
+          "rows36": [
+            27528
+          ],
+          "row43": 68502,
+          "english_title": "NEUSILIN \"IL YANG\"",
+          "registered_name": "MAGNESIUM ALUMINUM METASILICATE (NEUSILIN)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2004/12/23"
+        }
+      ],
+      "withheld": []
+    },
+    "5604001200": {
+      "permits": [
+        "內衛成製字第003774號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥製字第000131號",
+          "rows36": [
+            6397
+          ],
+          "row43": 29802,
+          "english_title": "CALCII CARBONAS PRECIPITATUS CH.P.II \"K.Y.\"",
+          "registered_name": "CALCIUM CARBONATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2013/10/16"
+        },
+        {
+          "permit": "衛署藥輸字第004122號",
+          "rows36": [
+            21110
+          ],
+          "row43": 44390,
+          "english_title": "CALCIUM CARBONATE \"WINTHROP\"",
+          "registered_name": "CALCIUM CARBONATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第012375號",
+          "rows36": [
+            45499
+          ],
+          "row43": 61451,
+          "english_title": "PPT.CALCIUM CARBONATE",
+          "registered_name": "CALCIUM CARBONATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/03"
+        },
+        {
+          "permit": "衛署藥輸字第012560號",
+          "rows36": [
+            14346
+          ],
+          "row43": 69335,
+          "english_title": "CALCIUM CARBONATE, PRECIPITATED, (EXTRA HEAVY)",
+          "registered_name": "CALCIUM CARBONATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2004/12/23"
+        }
+      ],
+      "withheld": [
+        {
+          "permit": "內衛藥輸字第000455號",
+          "reason": "multiple_component_rows",
+          "rows36": [
+            53797
+          ],
+          "rows43": [
+            102380,
+            102381,
+            102382
+          ]
+        },
+        {
+          "permit": "衛署藥輸字第013968號",
+          "reason": "multiple_component_rows",
+          "rows36": [
+            57071
+          ],
+          "rows43": [
+            14724,
+            14725
+          ]
+        }
+      ]
+    },
+    "5604002700": {
+      "permits": [
+        "衛署藥製字第003971號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥輸字第000233號",
+          "rows36": [
+            36600
+          ],
+          "row43": 102322,
+          "english_title": "MAGNESIUM TRISILICATE",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/10/24"
+        },
+        {
+          "permit": "內衛藥輸字第005398號",
+          "rows36": [
+            33912
+          ],
+          "row43": 87403,
+          "english_title": "MAGNESIUM TRISILICATE",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/07/27"
+        },
+        {
+          "permit": "內衛藥輸字第006153號",
+          "rows36": [
+            36680
+          ],
+          "row43": 102686,
+          "english_title": "MAGNESII SILICAS",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/10/23"
+        },
+        {
+          "permit": "衛署藥製字第003316號",
+          "rows36": [
+            40829
+          ],
+          "row43": 2146,
+          "english_title": "MAGNESIUM TRISILICATE \"P.L.\"",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1991/04/23"
+        },
+        {
+          "permit": "衛署藥輸字第000929號",
+          "rows36": [
+            17354
+          ],
+          "row43": 106764,
+          "english_title": "MAGNESIUM TRISILICATE \"WARNER-CHILCOTT\"",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/04/07"
+        },
+        {
+          "permit": "衛署藥輸字第004924號",
+          "rows36": [
+            27490
+          ],
+          "row43": 68458,
+          "english_title": "MAGNESIUM TRISILICATE \"IL YANG\"",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2004/12/23"
+        },
+        {
+          "permit": "衛署藥輸字第005202號",
+          "rows36": [
+            38862
+          ],
+          "row43": 76072,
+          "english_title": "MAGNESIUM TRISILICATE \"KYOWA\"",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2009/05/27"
+        },
+        {
+          "permit": "衛署藥輸字第005414號",
+          "rows36": [
+            7950
+          ],
+          "row43": 83563,
+          "english_title": "MAGNESIUM TRISILICATE \"NILA\"",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1997/04/03"
+        },
+        {
+          "permit": "衛署藥輸字第011299號",
+          "rows36": [
+            35710
+          ],
+          "row43": 69020,
+          "english_title": "MAGNESIUM TRISILICATE FINE GRANULES \"TOMITA\"",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/04/18"
+        },
+        {
+          "permit": "衛署藥輸字第013416號",
+          "rows36": [
+            24798
+          ],
+          "row43": 6649,
+          "english_title": "MAGNESIUM TRISILICATE-FINE GRANULES \"TOMITA\"",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1993/08/12"
+        },
+        {
+          "permit": "衛署藥輸字第014247號",
+          "rows36": [
+            45645
+          ],
+          "row43": 125101,
+          "english_title": "MAGNESII SILICAS",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/10/25"
+        },
+        {
+          "permit": "衛署藥輸字第016866號",
+          "rows36": [
+            2669
+          ],
+          "row43": 37439,
+          "english_title": "MAGNESIUM TRISILICATE \"IL-YANG\"",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2006/09/25"
+        },
+        {
+          "permit": "衛署藥輸字第018812號",
+          "rows36": [
+            39464
+          ],
+          "row43": 14998,
+          "english_title": "MAGNESIUM TRISILICATE \"TOMITA\"",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2018/03/21"
+        },
+        {
+          "permit": "衛署藥輸字第018848號",
+          "rows36": [
+            39501
+          ],
+          "row43": 15044,
+          "english_title": "MAGNESIUM TRISILICATE",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/10/16"
+        },
+        {
+          "permit": "衛署藥輸字第018944號",
+          "rows36": [
+            8532
+          ],
+          "row43": 125292,
+          "english_title": "MAGNESIUM TRISILICATE \"NORISTAN\"",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第022690號",
+          "rows36": [
+            18437
+          ],
+          "row43": 62622,
+          "english_title": "MAGNESIUM TRISILICATE PHARMACEUTICAL GRADE",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2009/12/23"
+        },
+        {
+          "permit": "衛署藥輸字第023590號",
+          "rows36": [
+            43007
+          ],
+          "row43": 101494,
+          "english_title": "MAGNESIUM TRISILICATE",
+          "registered_name": "MAGNESIUM TRISILICATE",
+          "cancellation": null,
+          "cancelled_on": null
+        }
+      ],
+      "withheld": []
+    },
+    "5610000100": {
+      "permits": [
+        "內衛成製字第001444號",
+        "內衛藥製字第014352號"
+      ],
+      "status": "one_name",
+      "records": [
+        {
+          "permit": "衛署藥輸字第012364號",
+          "rows36": [
+            45488
+          ],
+          "row43": 61440,
+          "english_title": "CINNAMON FLAVOR E1446",
+          "registered_name": "CINNAMON (CINNAMON CORTEX ) (CINNAMON BARK)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1994/06/27"
+        }
+      ],
+      "withheld": []
+    },
+    "5610000101": {
+      "permits": [
+        "衛署藥製字第032102號"
+      ],
+      "status": "one_name",
+      "records": [
+        {
+          "permit": "衛署藥輸字第010938號",
+          "rows36": [
+            21316
+          ],
+          "row43": 21567,
+          "english_title": "CINNAMON EXTRACT (DRIED)",
+          "registered_name": "CINNAMON EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/09/21"
+        }
+      ],
+      "withheld": []
+    },
+    "5610000103": {
+      "permits": [
+        "內衛藥製字第013446號",
+        "衛署藥製字第040970號",
+        "衛署藥製字第045968號",
+        "衛署藥製字第045969號"
+      ],
+      "status": "one_name",
+      "records": [
+        {
+          "permit": "衛署藥輸字第013641號",
+          "rows36": [
+            27867
+          ],
+          "row43": 116661,
+          "english_title": "CINNAMON POWDER",
+          "registered_name": "CINNAMON POWDER (CINNAMON CORTEX POWDER)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        }
+      ],
+      "withheld": []
+    },
+    "5610000106": {
+      "permits": [
+        "衛署藥製字第038624號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "5610000109": {
+      "permits": [
+        "衛署藥輸字第025415號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "5610000400": {
+      "permits": [
+        "衛署藥輸字第025415號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "5610000401": {
+      "permits": [
+        "衛署藥製字第040970號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "5616000400": {
+      "permits": [
+        "內衛成製字第003774號",
+        "衛署藥製字第000977號",
+        "衛署藥製字第027415號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "5616000401": {
+      "permits": [
+        "衛署藥製字第040970號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "5620000303": {
+      "permits": [
+        "內衛成製字第003774號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "5620000500": {
+      "permits": [
+        "衛署藥製字第009282號",
+        "衛署藥製字第013134號",
+        "衛署藥製字第013445號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "5620000501": {
+      "permits": [
+        "衛署藥製字第036463號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥輸字第005281號",
+          "rows36": [
+            31391
+          ],
+          "row43": 79405,
+          "english_title": "SENEGA SOFT EXTRACT",
+          "registered_name": "SENEGA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/01/06"
+        },
+        {
+          "permit": "衛署藥輸字第005113號",
+          "rows36": [
+            38814
+          ],
+          "row43": 75977,
+          "english_title": "SENEGA LIQUID EXTRACT",
+          "registered_name": "SENEGA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第014519號",
+          "rows36": [
+            17962
+          ],
+          "row43": 28090,
+          "english_title": "SENEGA SOFT EXTRACT",
+          "registered_name": "SENEGA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/03"
+        },
+        {
+          "permit": "衛署藥輸字第019219號",
+          "rows36": [
+            11610
+          ],
+          "row43": 28751,
+          "english_title": "SENEGA EXTRACTS",
+          "registered_name": "SENEGA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/05/11"
+        }
+      ],
+      "withheld": []
+    },
+    "5620000502": {
+      "permits": [
+        "內衛藥製字第002483號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "5620000510": {
+      "permits": [
+        "衛署藥製字第000977號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "6816000600": {
+      "permits": [
+        "內衛藥製字第006314號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥輸字第000976號",
+          "rows36": [
+            43299
+          ],
+          "row43": 663,
+          "english_title": "ETHINYL ESTRADIOL",
+          "registered_name": "ESTRADIOL ETHINYL (EQ TO ETHINYLOESTRADIOL)(EQ TO ETHINYLESTRADIOL)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/03/15"
+        },
+        {
+          "permit": "內衛藥輸字第002377號",
+          "rows36": [
+            22401
+          ],
+          "row43": 24016,
+          "english_title": "ETHINYL ESTRADIOL",
+          "registered_name": "ESTRADIOL ETHINYL (EQ TO ETHINYLOESTRADIOL)(EQ TO ETHINYLESTRADIOL)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/08/27"
+        },
+        {
+          "permit": "內衛藥輸字第004766號",
+          "rows36": [
+            28790
+          ],
+          "row43": 72028,
+          "english_title": "ETHINYL-ESTRADIOL",
+          "registered_name": "ESTRADIOL ETHINYL (EQ TO ETHINYLOESTRADIOL)(EQ TO ETHINYLESTRADIOL)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/03/15"
+        },
+        {
+          "permit": "內衛藥輸字第004942號",
+          "rows36": [
+            28853
+          ],
+          "row43": 79178,
+          "english_title": "ETHINYLESTRADIOL",
+          "registered_name": "ESTRADIOL ETHINYL (EQ TO ETHINYLOESTRADIOL)(EQ TO ETHINYLESTRADIOL)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/11/09"
+        },
+        {
+          "permit": "衛署藥輸字第000465號",
+          "rows36": [
+            10735
+          ],
+          "row43": 98947,
+          "english_title": "ETHINYL ESTRADIOL",
+          "registered_name": "ESTRADIOL ETHINYL (EQ TO ETHINYLOESTRADIOL)(EQ TO ETHINYLESTRADIOL)",
+          "cancellation": null,
+          "cancelled_on": null
+        },
+        {
+          "permit": "衛署藥輸字第003786號",
+          "rows36": [
+            17500
+          ],
+          "row43": 35565,
+          "english_title": "ETHINYL-ESTRADIOL \"BUCHMANN\"",
+          "registered_name": "ESTRADIOL ETHINYL (EQ TO ETHINYLOESTRADIOL)(EQ TO ETHINYLESTRADIOL)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/10/21"
+        },
+        {
+          "permit": "衛署藥輸字第004355號",
+          "rows36": [
+            2097
+          ],
+          "row43": 51960,
+          "english_title": "ETHINYLESTRADIOL \"DIOSYNTH\"",
+          "registered_name": "ESTRADIOL ETHINYL (EQ TO ETHINYLOESTRADIOL)(EQ TO ETHINYLESTRADIOL)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2004/08/18"
+        },
+        {
+          "permit": "衛署藥輸字第011735號",
+          "rows36": [
+            27780
+          ],
+          "row43": 116509,
+          "english_title": "ETHINYLOESTRADIOL",
+          "registered_name": "ESTRADIOL ETHINYL (EQ TO ETHINYLOESTRADIOL)(EQ TO ETHINYLESTRADIOL)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/10/16"
+        },
+        {
+          "permit": "衛署藥輸字第014337號",
+          "rows36": [
+            14418
+          ],
+          "row43": 21647,
+          "english_title": "ETHINYLESTRADIOL",
+          "registered_name": "ESTRADIOL ETHINYL (EQ TO ETHINYLOESTRADIOL)(EQ TO ETHINYLESTRADIOL)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1995/05/26"
+        },
+        {
+          "permit": "衛署藥輸字第020774號",
+          "rows36": [
+            11682
+          ],
+          "row43": 109149,
+          "english_title": "ETHINYLESTRADIOL",
+          "registered_name": "ESTRADIOL ETHINYL (EQ TO ETHINYLOESTRADIOL)(EQ TO ETHINYLESTRADIOL)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2004/05/04"
+        }
+      ],
+      "withheld": []
+    },
+    "7200000301": {
+      "permits": [
+        "內衛藥製字第013446號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "7200000305": {
+      "permits": [
+        "衛署藥製字第040970號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "8408000300": {
+      "permits": [
+        "內衛藥製字第013446號"
+      ],
+      "status": "one_name",
+      "records": [
+        {
+          "permit": "內衛藥製字第000553號",
+          "rows36": [
+            8994
+          ],
+          "row43": 38648,
+          "english_title": "MENTHOL CH.P.II \"K.Y.\"",
+          "registered_name": "MENTHOL",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/08/08"
+        }
+      ],
+      "withheld": []
+    },
+    "8408000302": {
+      "permits": [
+        "衛署藥製字第040970號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "8412001502": {
+      "permits": [
+        "衛署藥輸字第025415號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "8424200200": {
+      "permits": [
+        "內衛藥製字第014352號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "8810101100": {
+      "permits": [
+        "衛部藥輸字第028248號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥輸字第000756號",
+          "rows36": [
+            43237
+          ],
+          "row43": 102549,
+          "english_title": "O-BUTYRYLTHIAMINE DISULFIDE",
+          "registered_name": "BISBENTIAMINE (THIAMINE O-BENZOYL DISULFIDE)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1984/12/31"
+        },
+        {
+          "permit": "內衛藥輸字第006359號",
+          "rows36": [
+            40106
+          ],
+          "row43": 102855,
+          "english_title": "O-BENZOYLTHIAMINE DISULFIDE",
+          "registered_name": "BISBENTIAMINE (THIAMINE O-BENZOYL DISULFIDE)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/07/10"
+        },
+        {
+          "permit": "衛署藥製字第028109號",
+          "rows36": [
+            38047
+          ],
+          "row43": 121578,
+          "english_title": "BISBENTIAMINE (O-BENZDYLTHIAMINE DISULFIDE) \"",
+          "registered_name": "BISBENTIAMINE (THIAMINE O-BENZOYL DISULFIDE)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2013/10/16"
+        },
+        {
+          "permit": "衛署藥輸字第012973號",
+          "rows36": [
+            21417
+          ],
+          "row43": 92903,
+          "english_title": "O-BUTYRYLTHIAMINE DISULFIDE",
+          "registered_name": "BISBENTIAMINE (THIAMINE O-BENZOYL DISULFIDE)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        },
+        {
+          "permit": "衛署藥輸字第013625號",
+          "rows36": [
+            5732
+          ],
+          "row43": 116645,
+          "english_title": "O-BENZOYLTHIAMINE DISULFIDE",
+          "registered_name": "BISBENTIAMINE (THIAMINE O-BENZOYL DISULFIDE)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        }
+      ],
+      "withheld": []
+    },
+    "8810102510": {
+      "permits": [
+        "衛署藥輸字第025742號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": [
+        {
+          "permit": "衛部藥製字第061900號",
+          "reason": "missing_or_conflicting_name",
+          "rows36": [
+            46753
+          ],
+          "rows43": [
+            87969
+          ]
+        }
+      ]
+    },
+    "8810181700": {
+      "permits": [
+        "衛署藥製字第048766號",
+        "衛署藥製字第049596號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "8810191001": {
+      "permits": [
+        "衛署藥製字第040707號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "8810200404": {
+      "permits": [
+        "衛署藥製字第040707號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "8810200510": {
+      "permits": [
+        "衛部藥輸字第028248號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "8810600100": {
+      "permits": [
+        "內衛藥製字第015650號",
+        "衛署藥製字第003290號",
+        "衛署藥製字第033974號",
+        "衛署藥製字第041392號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥輸字第000755號",
+          "rows36": [
+            43236
+          ],
+          "row43": 102548,
+          "english_title": "PYRIDOXAL PHOSPHATE",
+          "registered_name": "PYRIDOXINE(VITAMIN B6)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1984/08/31"
+        },
+        {
+          "permit": "衛署藥輸字第002695號",
+          "rows36": [
+            49966
+          ],
+          "row43": 123482,
+          "english_title": "PYRIDOXAL PHOSPHATE \"DAIICHI\"",
+          "registered_name": "PYRIDOXINE(VITAMIN B6)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/10/24"
+        },
+        {
+          "permit": "衛署藥輸字第004265號",
+          "rows36": [
+            32714
+          ],
+          "row43": 51888,
+          "english_title": "PYRIDOXAL 5'-MONOPHOSPHORIC ACID ESTER \"ROCHE\"",
+          "registered_name": "PYRIDOXINE(VITAMIN B6)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/04/11"
+        },
+        {
+          "permit": "衛署藥輸字第005854號",
+          "rows36": [
+            45273
+          ],
+          "row43": 92281,
+          "english_title": "PYRIDOXAL-5'-PHOSPHATE \"E.MERCK\"",
+          "registered_name": "PYRIDOXINE(VITAMIN B6)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/06/23"
+        },
+        {
+          "permit": "衛署藥輸字第012547號",
+          "rows36": [
+            14336
+          ],
+          "row43": 69316,
+          "english_title": "PYRIDOXAL-5-PHOSPHATE \"KYOWA\"",
+          "registered_name": "PYRIDOXINE(VITAMIN B6)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/12/02"
+        },
+        {
+          "permit": "衛署藥輸字第017910號",
+          "rows36": [
+            14566
+          ],
+          "row43": 93466,
+          "english_title": "PYRIDOXAL-5'-PHOSPHATE \"E. MERCK\"",
+          "registered_name": "PYRIDOXINE(VITAMIN B6)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/09/21"
+        },
+        {
+          "permit": "衛署藥輸字第018250號",
+          "rows36": [
+            30771
+          ],
+          "row43": 108671,
+          "english_title": "PYRIDOXAL PHOSPHATE \"DAIICHI\"",
+          "registered_name": "PYRIDOXINE(VITAMIN B6)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/28"
+        }
+      ],
+      "withheld": []
+    },
+    "8810609300": {
+      "permits": [
+        "內衛藥製字第003159號",
+        "衛署藥製字第040707號"
+      ],
+      "status": "one_name",
+      "records": [
+        {
+          "permit": "內衛藥輸字第003245號",
+          "rows36": [
+            56463
+          ],
+          "row43": 39317,
+          "english_title": "VITAMIN B6",
+          "registered_name": "VITAMIN B6 (HCL)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/10/01"
+        }
+      ],
+      "withheld": []
+    },
+    "8811200300": {
+      "permits": [
+        "衛署藥製字第041392號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥輸字第000459號",
+          "rows36": [
+            39989
+          ],
+          "row43": 102386,
+          "english_title": "VITAMIN B-12 0.1% GELATIN POWDER",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        },
+        {
+          "permit": "內衛藥輸字第000910號",
+          "rows36": [
+            43270
+          ],
+          "row43": 102596,
+          "english_title": "LIVER INJECTION CRUDE 2MCG/ML",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        },
+        {
+          "permit": "內衛藥輸字第000911號",
+          "rows36": [
+            43271
+          ],
+          "row43": 102597,
+          "english_title": "LIVER INJECTION 10MCG/ML",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        },
+        {
+          "permit": "內衛藥輸字第002048號",
+          "rows36": [
+            254
+          ],
+          "row43": 118789,
+          "english_title": "VITAMIN B12 CRYST",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/12/24"
+        },
+        {
+          "permit": "內衛藥輸字第002270號",
+          "rows36": [
+            308
+          ],
+          "row43": 118916,
+          "english_title": "CRYSTALLINE VITAMIN B-12",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/09/26"
+        },
+        {
+          "permit": "內衛藥輸字第003779號",
+          "rows36": [
+            9359
+          ],
+          "row43": 55733,
+          "english_title": "VITAMIN B12",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1987/04/07"
+        },
+        {
+          "permit": "內衛藥輸字第005121號",
+          "rows36": [
+            31356
+          ],
+          "row43": 79302,
+          "english_title": "CYANOCOBALAMIN (VITAMIN B12)",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/10/16"
+        },
+        {
+          "permit": "內衛藥輸字第006398號",
+          "rows36": [
+            40116
+          ],
+          "row43": 102876,
+          "english_title": "RUBRAMIN PC (SOLUBLE) ORAL POWDER WITH MANITOL GROUND",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/02/04"
+        },
+        {
+          "permit": "衛署藥輸字第000308號",
+          "rows36": [
+            7713
+          ],
+          "row43": 91995,
+          "english_title": "VITAMIN B12 0.1% IN GELATIN, CRYSTALLINE \"PARKE,DAVIS\"",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1993/01/15"
+        },
+        {
+          "permit": "衛署藥輸字第000694號",
+          "rows36": [
+            13843
+          ],
+          "row43": 99090,
+          "english_title": "VITAMIN B12 \"ROVETO\"",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        },
+        {
+          "permit": "衛署藥輸字第000869號",
+          "rows36": [
+            48115
+          ],
+          "row43": 106713,
+          "english_title": "CYANOCOBALAMIN \"HOECHST\"",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1987/04/20"
+        },
+        {
+          "permit": "衛署藥輸字第001205號",
+          "rows36": [
+            30045
+          ],
+          "row43": 107002,
+          "english_title": "VITAMIN B12 (CYANOCOBALAMIN)",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1987/05/16"
+        },
+        {
+          "permit": "衛署藥輸字第001564號",
+          "rows36": [
+            1958
+          ],
+          "row43": 5490,
+          "english_title": "VITAMIN B12 \"CFS\"",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        },
+        {
+          "permit": "衛署藥輸字第002883號",
+          "rows36": [
+            7848
+          ],
+          "row43": 123656,
+          "english_title": "VITAMIN B12 \"E.MERCK\"",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/06/23"
+        },
+        {
+          "permit": "衛署藥輸字第003477號",
+          "rows36": [
+            13937
+          ],
+          "row43": 27341,
+          "english_title": "VITAMIN B12 CRYSTALLINE",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": null,
+          "cancelled_on": null
+        },
+        {
+          "permit": "衛署藥輸字第003518號",
+          "rows36": [
+            13959
+          ],
+          "row43": 27391,
+          "english_title": "CYANOCOBALAMINE \"JOBA\"",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1993/02/09"
+        },
+        {
+          "permit": "衛署藥輸字第003695號",
+          "rows36": [
+            48246
+          ],
+          "row43": 35456,
+          "english_title": "VITAMIN B12 \"MICHAEL OSTERMANN\"",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        },
+        {
+          "permit": "衛署藥輸字第004550號",
+          "rows36": [
+            35484
+          ],
+          "row43": 60372,
+          "english_title": "VITAMIN B-12 \"PRIMASINT\"",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1993/08/12"
+        },
+        {
+          "permit": "衛署藥輸字第004873號",
+          "rows36": [
+            5353
+          ],
+          "row43": 68429,
+          "english_title": "VITAMIN B12 \"RHONE POULENC\"",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/09/04"
+        },
+        {
+          "permit": "衛署藥輸字第006366號",
+          "rows36": [
+            30225
+          ],
+          "row43": 107136,
+          "english_title": "VITAMIN B12 0.1% SD",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/09/21"
+        },
+        {
+          "permit": "衛署藥輸字第010384號",
+          "rows36": [
+            45448
+          ],
+          "row43": 6021,
+          "english_title": "CYANOCOBALAMIN 1% SPRAY DRIED POWDER",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1995/01/31"
+        },
+        {
+          "permit": "衛署藥輸字第010704號",
+          "rows36": [
+            17759
+          ],
+          "row43": 14172,
+          "english_title": "CYANOCOBALAMIN 1% ON RESIN USP",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2004/12/23"
+        },
+        {
+          "permit": "衛署藥輸字第012752號",
+          "rows36": [
+            17858
+          ],
+          "row43": 84849,
+          "english_title": "COBALAMIN CONCENTRATE ORAL",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/03"
+        },
+        {
+          "permit": "衛署藥輸字第012765號",
+          "rows36": [
+            17871
+          ],
+          "row43": 84864,
+          "english_title": "CYANOCOBALAMIN CRYSTALLINE",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/03"
+        },
+        {
+          "permit": "衛署藥輸字第013259號",
+          "rows36": [
+            2485
+          ],
+          "row43": 108094,
+          "english_title": "Vitamin B12 0.1% WS (Spray dried)",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": null,
+          "cancelled_on": null
+        },
+        {
+          "permit": "衛署藥輸字第013511號",
+          "rows36": [
+            24880
+          ],
+          "row43": 6782,
+          "english_title": "CYANOCOBALAMIN",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/12/02"
+        },
+        {
+          "permit": "衛署藥輸字第013675號",
+          "rows36": [
+            27900
+          ],
+          "row43": 116697,
+          "english_title": "DRY VITAMIN B12 CYANOCOBALAMIN 1.0% GELATIN COATED P  HARMA GRADE",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/09/21"
+        },
+        {
+          "permit": "衛署藥輸字第014126號",
+          "rows36": [
+            11319
+          ],
+          "row43": 124951,
+          "english_title": "CRYSTALLINE VITAMIN B-12 \"GLAXO\"",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/03"
+        },
+        {
+          "permit": "衛署藥輸字第014220號",
+          "rows36": [
+            45621
+          ],
+          "row43": 125073,
+          "english_title": "CYANOCOBALAMIN (VITAMIN B12)",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1995/05/26"
+        },
+        {
+          "permit": "衛署藥輸字第014420號",
+          "rows36": [
+            48672
+          ],
+          "row43": 21751,
+          "english_title": "VITAMIN B12 CRYST",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/10/25"
+        },
+        {
+          "permit": "衛署藥輸字第015072號",
+          "rows36": [
+            35896
+          ],
+          "row43": 53453,
+          "english_title": "DRY VITAMIN B12 CYANOCOBALAMIN 0.1% GELATIN COATED PHARMA GRADE",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        },
+        {
+          "permit": "衛署藥輸字第015743號",
+          "rows36": [
+            8409
+          ],
+          "row43": 85282,
+          "english_title": "CYANOCOBALAMIN",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1992/07/01"
+        },
+        {
+          "permit": "衛署藥輸字第017928號",
+          "rows36": [
+            14584
+          ],
+          "row43": 93484,
+          "english_title": "Vitamin B12 (cyanocobalamin)",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2014/07/16"
+        },
+        {
+          "permit": "衛署藥輸字第020283號",
+          "rows36": [
+            5986
+          ],
+          "row43": 85841,
+          "english_title": "CYANOCOBALAMIN/VITAMIN B12",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/09/21"
+        },
+        {
+          "permit": "衛署藥輸字第020769號",
+          "rows36": [
+            11677
+          ],
+          "row43": 109144,
+          "english_title": "CYANOCOBALAMIN (VITAMIN B12)",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2004/05/04"
+        },
+        {
+          "permit": "衛署藥輸字第021466號",
+          "rows36": [
+            33530
+          ],
+          "row43": 125615,
+          "english_title": "VITAMIN B12 1% TYPE SD",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2018/03/05"
+        },
+        {
+          "permit": "衛署藥輸字第022914號",
+          "rows36": [
+            33581
+          ],
+          "row43": 70536,
+          "english_title": "CYANOCOBALAMIN",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/05/31"
+        },
+        {
+          "permit": "衛署藥輸字第022937號",
+          "rows36": [
+            33603
+          ],
+          "row43": 70588,
+          "english_title": "CYANOCOBALAMIN U.S.P.",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2013/12/16"
+        },
+        {
+          "permit": "衛署藥陸輸字第000113號",
+          "rows36": [
+            23086
+          ],
+          "row43": 48512,
+          "english_title": "CYANOCOBALAMIN",
+          "registered_name": "CYANOCOBALAMIN (VIT B12)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2026/05/08"
+        }
+      ],
+      "withheld": [
+        {
+          "permit": "內衛藥輸字第004043號",
+          "reason": "multiple_component_rows",
+          "rows36": [
+            12440
+          ],
+          "rows43": [
+            55955,
+            55956
+          ]
+        }
+      ]
+    },
+    "8812300300": {
+      "permits": [
+        "衛署藥製字第041392號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "衛署藥輸字第000097號",
+          "rows36": [
+            27298
+          ],
+          "row43": 91824,
+          "english_title": "SODIUM PANTOTHENATE",
+          "registered_name": "SODIUM PANTOTHENATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2014/01/24"
+        },
+        {
+          "permit": "衛署藥輸字第002894號",
+          "rows36": [
+            41934
+          ],
+          "row43": 123667,
+          "english_title": "SODIUM PANTOTHENATE \"E.MERCK\"",
+          "registered_name": "SODIUM PANTOTHENATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/06/28"
+        },
+        {
+          "permit": "衛署藥輸字第017642號",
+          "rows36": [
+            42682
+          ],
+          "row43": 77593,
+          "english_title": "SODIUM PANTOTHENATE \"ALPS\"",
+          "registered_name": "SODIUM PANTOTHENATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2016/05/24"
+        }
+      ],
+      "withheld": []
+    },
+    "8816000102": {
+      "permits": [
+        "衛署藥製字第055986號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "8816000152": {
+      "permits": [
+        "衛署藥製字第051595號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "8816000400": {
+      "permits": [
+        "內衛成製字第000141號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥輸字第001048號",
+          "rows36": [
+            46383
+          ],
+          "row43": 696,
+          "english_title": "SODIUM ASCORBATE CRYSTAL",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/05/29"
+        },
+        {
+          "permit": "內衛藥輸字第002742號",
+          "rows36": [
+            55601
+          ],
+          "row43": 24288,
+          "english_title": "SODIUM ASCORBATE (VITAMIN C SODIUM SALT)",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/07/24"
+        },
+        {
+          "permit": "內衛藥輸字第006086號",
+          "rows36": [
+            36659
+          ],
+          "row43": 102661,
+          "english_title": "SODIUM L-ASCORBATE POWDER",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/10/25"
+        },
+        {
+          "permit": "內衛藥輸字第006399號",
+          "rows36": [
+            60578
+          ],
+          "row43": 102877,
+          "english_title": "SODIUM ASCORBATE",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/11/08"
+        },
+        {
+          "permit": "衛署藥輸字第002888號",
+          "rows36": [
+            7853
+          ],
+          "row43": 123661,
+          "english_title": "SODIUM ASCORBATE \"E.MERCK\"",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/06/23"
+        },
+        {
+          "permit": "衛署藥輸字第010311號",
+          "rows36": [
+            45392
+          ],
+          "row43": 107920,
+          "english_title": "SODIUM ASCORBATE FINE POWDER \"SYNTETIC\"",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第011015號",
+          "rows36": [
+            21379
+          ],
+          "row43": 36361,
+          "english_title": "SODIUM ASCORBATE CRYSTALLINE",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": null,
+          "cancelled_on": null
+        },
+        {
+          "permit": "衛署藥輸字第011105號",
+          "rows36": [
+            32961
+          ],
+          "row43": 36546,
+          "english_title": "SODIUM ASCORBATE GRANULAR",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/09/21"
+        },
+        {
+          "permit": "衛署藥輸字第012766號",
+          "rows36": [
+            17872
+          ],
+          "row43": 84865,
+          "english_title": "SODIUM ASCORBATE",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/03"
+        },
+        {
+          "permit": "衛署藥輸字第013540號",
+          "rows36": [
+            5659
+          ],
+          "row43": 6845,
+          "english_title": "SODIUM ASCORBATE",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2016/05/24"
+        },
+        {
+          "permit": "衛署藥輸字第013684號",
+          "rows36": [
+            27909
+          ],
+          "row43": 116706,
+          "english_title": "SODIUM ASCORBATE POWDER",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/09/21"
+        },
+        {
+          "permit": "衛署藥輸字第015180號",
+          "rows36": [
+            35979
+          ],
+          "row43": 61637,
+          "english_title": "SODIUM ASCORBATE CRYSTALLINE (NATRIUM-L-ASCORBATKRISTALLINE)",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        },
+        {
+          "permit": "衛署藥輸字第015394號",
+          "rows36": [
+            5821
+          ],
+          "row43": 69688,
+          "english_title": "SODIUM ASCORBATE",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/03"
+        },
+        {
+          "permit": "衛署藥輸字第015446號",
+          "rows36": [
+            27979
+          ],
+          "row43": 69771,
+          "english_title": "SODIUM ASCORBATE GRANULAR (NATRIUM-L-ASCORBAT GRANULAR)",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        },
+        {
+          "permit": "衛署藥輸字第015506號",
+          "rows36": [
+            28028
+          ],
+          "row43": 77204,
+          "english_title": "SODIUM ASCORBATE FINE POWDER",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/16"
+        },
+        {
+          "permit": "衛署藥輸字第017974號",
+          "rows36": [
+            14629
+          ],
+          "row43": 93533,
+          "english_title": "SODIUM L(+) ASCORBATE \"E.MERCK\"",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/09/21"
+        },
+        {
+          "permit": "衛署藥輸字第021619號",
+          "rows36": [
+            36191
+          ],
+          "row43": 22582,
+          "english_title": "SODIUM ASCORBATE,TYPE AG",
+          "registered_name": "SODIUM ASCORBATE",
+          "cancellation": "已註銷",
+          "cancelled_on": "2007/04/10"
+        }
+      ],
+      "withheld": [
+        {
+          "permit": "衛署藥輸字第021578號",
+          "reason": "multiple_component_rows",
+          "rows36": [
+            58889
+          ],
+          "rows43": [
+            22530,
+            22531
+          ]
+        },
+        {
+          "permit": "衛署藥輸字第024527號",
+          "reason": "multiple_component_rows",
+          "rows36": [
+            62827
+          ],
+          "rows43": [
+            22906,
+            22907
+          ]
+        }
+      ]
+    },
+    "8816000422": {
+      "permits": [
+        "衛署藥製字第057301號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "8816000620": {
+      "permits": [
+        "衛署藥製字第050050號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "8832000200": {
+      "permits": [
+        "內衛成製字第000141號",
+        "內衛藥製字第000977號",
+        "衛署藥製字第046051號",
+        "衛署藥製字第055050號",
+        "衛部藥製字第059659號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥輸字第004786號",
+          "rows36": [
+            58207
+          ],
+          "row43": 72047,
+          "english_title": "HESPERIDIN (VITAMIN P)",
+          "registered_name": "HESPERIDIN (VIT P)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/08/09"
+        },
+        {
+          "permit": "內衛藥輸字第005705號",
+          "rows36": [
+            3458
+          ],
+          "row43": 87673,
+          "english_title": "HESPERIN",
+          "registered_name": "HESPERIDIN (VIT P)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/08/14"
+        },
+        {
+          "permit": "內衛藥輸字第006364號",
+          "rows36": [
+            40108
+          ],
+          "row43": 102860,
+          "english_title": "HESPERIDIN",
+          "registered_name": "HESPERIDIN (VIT P)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/09/10"
+        },
+        {
+          "permit": "內衛藥輸字第007393號",
+          "rows36": [
+            46464
+          ],
+          "row43": 1225,
+          "english_title": "HESPERIDIN",
+          "registered_name": "HESPERIDIN (VIT P)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/12/30"
+        },
+        {
+          "permit": "衛署藥輸字第013726號",
+          "rows36": [
+            39174
+          ],
+          "row43": 116756,
+          "english_title": "HESPERIDIN",
+          "registered_name": "HESPERIDIN (VIT P)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第014541號",
+          "rows36": [
+            17978
+          ],
+          "row43": 28119,
+          "english_title": "HESPERIDIN",
+          "registered_name": "HESPERIDIN (VIT P)",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        }
+      ],
+      "withheld": []
+    },
+    "8832001000": {
+      "permits": [
+        "衛署藥製字第028346號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200004000": {
+      "permits": [
+        "內衛藥製字第006312號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200004004": {
+      "permits": [
+        "衛署藥製字第038624號",
+        "衛署藥製字第040707號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200004012": {
+      "permits": [
+        "內衛藥製字第015650號",
+        "衛署藥製字第003290號"
+      ],
+      "status": "one_name",
+      "records": [
+        {
+          "permit": "衛署藥輸字第022057號",
+          "rows36": [
+            8686
+          ],
+          "row43": 37872,
+          "english_title": "GINSENG EXTRACT 30%",
+          "registered_name": "GINSENG RADIX EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/08/16"
+        }
+      ],
+      "withheld": []
+    },
+    "9200004050": {
+      "permits": [
+        "衛署藥製字第033974號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200004400": {
+      "permits": [
+        "內衛藥製字第002483號",
+        "衛署藥製字第040970號",
+        "衛署藥輸字第025415號"
+      ],
+      "status": "one_name",
+      "records": [
+        {
+          "permit": "衛署藥輸字第013361號",
+          "rows36": [
+            35849
+          ],
+          "row43": 108251,
+          "english_title": "SPRAY DRIED LICORICE EXTRACT \"MAFCO\"",
+          "registered_name": "GLYCYRRHIZA (LIQUORICE)",
+          "cancellation": "已註銷",
+          "cancelled_on": "2004/04/19"
+        }
+      ],
+      "withheld": []
+    },
+    "9200004401": {
+      "permits": [
+        "內衛藥製字第014467號",
+        "衛署藥製字第003486號",
+        "衛署藥製字第011170號",
+        "衛署藥製字第011298號",
+        "衛署藥製字第011879號",
+        "衛署藥製字第012531號",
+        "衛署藥製字第012743號",
+        "衛署藥製字第022716號",
+        "衛署藥製字第031083號",
+        "衛署藥製字第032218號",
+        "衛署藥製字第034297號",
+        "衛署藥製字第034861號",
+        "衛署藥製字第034951號",
+        "衛署藥製字第035790號",
+        "衛署藥製字第036457號",
+        "衛署藥製字第037560號",
+        "衛署藥製字第040072號",
+        "衛署藥輸字第024438號",
+        "衛部藥製字第058952號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "內衛藥輸字第004520號",
+          "rows36": [
+            15536
+          ],
+          "row43": 64227,
+          "english_title": "LICORICE EXTRACT",
+          "registered_name": "GLYCYRRHIZA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1986/06/13"
+        },
+        {
+          "permit": "衛署藥輸字第001375號",
+          "rows36": [
+            32576
+          ],
+          "row43": 5407,
+          "english_title": "LIQUORICE PASTE USF 562",
+          "registered_name": "GLYCYRRHIZA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/12/21"
+        },
+        {
+          "permit": "衛署藥輸字第004799號",
+          "rows36": [
+            5312
+          ],
+          "row43": 68382,
+          "english_title": "SPRAY DRIED LICORICE EXTRACT \"MAFCO\"",
+          "registered_name": "GLYCYRRHIZA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1992/11/13"
+        },
+        {
+          "permit": "衛署藥輸字第006634號",
+          "rows36": [
+            32812
+          ],
+          "row43": 115417,
+          "english_title": "LIQUORICE EXTRACT",
+          "registered_name": "GLYCYRRHIZA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第007068號",
+          "rows36": [
+            5385
+          ],
+          "row43": 13622,
+          "english_title": "LICON P",
+          "registered_name": "GLYCYRRHIZA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1993/07/09"
+        },
+        {
+          "permit": "衛署藥輸字第007069號",
+          "rows36": [
+            5386
+          ],
+          "row43": 13623,
+          "english_title": "LICON FLAKE",
+          "registered_name": "GLYCYRRHIZA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1993/07/09"
+        },
+        {
+          "permit": "衛署藥輸字第008838號",
+          "rows36": [
+            32847
+          ],
+          "row43": 13757,
+          "english_title": "LICOLITE POWDER 30",
+          "registered_name": "GLYCYRRHIZA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/11/08"
+        },
+        {
+          "permit": "衛署藥輸字第008839號",
+          "rows36": [
+            32848
+          ],
+          "row43": 13758,
+          "english_title": "LICOLITE POWDER 100",
+          "registered_name": "GLYCYRRHIZA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/11/08"
+        },
+        {
+          "permit": "衛署藥輸字第009062號",
+          "rows36": [
+            2304
+          ],
+          "row43": 21025,
+          "english_title": "POWDERED LIQUORICE EXTRACTS",
+          "registered_name": "GLYCYRRHIZA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/10/02"
+        },
+        {
+          "permit": "衛署藥輸字第009585號",
+          "rows36": [
+            27694
+          ],
+          "row43": 52595,
+          "english_title": "LICOLITE A",
+          "registered_name": "GLYCYRRHIZA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/11/08"
+        },
+        {
+          "permit": "衛署藥輸字第010417號",
+          "rows36": [
+            45468
+          ],
+          "row43": 6119,
+          "english_title": "LIQUORICE EXTRACT SOLID",
+          "registered_name": "GLYCYRRHIZA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1984/09/13"
+        },
+        {
+          "permit": "衛署藥輸字第010451號",
+          "rows36": [
+            14193
+          ],
+          "row43": 6201,
+          "english_title": "S.D.L.E. (SPRAY DRIED LICORICE EXTRACT POWDER)",
+          "registered_name": "GLYCYRRHIZA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1998/09/01"
+        },
+        {
+          "permit": "衛署藥輸字第011179號",
+          "rows36": [
+            2340
+          ],
+          "row43": 52849,
+          "english_title": "LICORICE EXTRACT",
+          "registered_name": "GLYCYRRHIZA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/12/02"
+        },
+        {
+          "permit": "衛署藥輸字第013413號",
+          "rows36": [
+            35885
+          ],
+          "row43": 6646,
+          "english_title": "EXTRACTUM GLYCYRRHIZAE CRUDUM \"ALPS\"",
+          "registered_name": "GLYCYRRHIZA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "2020/04/07"
+        },
+        {
+          "permit": "衛署藥輸字第014912號",
+          "rows36": [
+            33148
+          ],
+          "row43": 45597,
+          "english_title": "LICORICE ECTRACT POWDER",
+          "registered_name": "GLYCYRRHIZA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "2004/12/23"
+        },
+        {
+          "permit": "衛署藥輸字第015770號",
+          "rows36": [
+            42527
+          ],
+          "row43": 85323,
+          "english_title": "POWDERED ORIENTAL LICORICE EXTRACT",
+          "registered_name": "GLYCYRRHIZA EXTRACT",
+          "cancellation": "已註銷",
+          "cancelled_on": "2004/04/19"
+        }
+      ],
+      "withheld": []
+    },
+    "9200004402": {
+      "permits": [
+        "內衛藥製字第013446號",
+        "內衛藥製字第014352號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200004405": {
+      "permits": [
+        "衛署藥製字第038624號",
+        "衛署藥製字第043803號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200004410": {
+      "permits": [
+        "衛署藥製字第000977號",
+        "衛署藥製字第045968號",
+        "衛署藥製字第045969號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200004412": {
+      "permits": [
+        "衛署藥製字第032102號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200004600": {
+      "permits": [
+        "衛署藥製字第027415號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "衛署藥輸字第005194號",
+          "rows36": [
+            38857
+          ],
+          "row43": 76067,
+          "english_title": "GLYCYRRHIZIC ACID \"MARUZEN\"",
+          "registered_name": "GLYCYRRHIZINIC ACID (EQ TO GLYCYRRHETINIC ACID GLYCOSIDE)(EQ TO GLYCYRRHIZIC ACID )",
+          "cancellation": "已註銷",
+          "cancelled_on": "2009/05/21"
+        },
+        {
+          "permit": "衛署藥輸字第005711號",
+          "rows36": [
+            10971
+          ],
+          "row43": 92143,
+          "english_title": "GLYCYRRHIZIC ACID \"SANYO\"",
+          "registered_name": "GLYCYRRHIZINIC ACID (EQ TO GLYCYRRHETINIC ACID GLYCOSIDE)(EQ TO GLYCYRRHIZIC ACID )",
+          "cancellation": "已註銷",
+          "cancelled_on": "1995/02/28"
+        },
+        {
+          "permit": "衛署藥輸字第008287號",
+          "rows36": [
+            48426
+          ],
+          "row43": 84097,
+          "english_title": "EXTRACT GLYCYRRHIZIN 23%",
+          "registered_name": "GLYCYRRHIZINIC ACID (EQ TO GLYCYRRHETINIC ACID GLYCOSIDE)(EQ TO GLYCYRRHIZIC ACID )",
+          "cancellation": "已註銷",
+          "cancelled_on": "1990/12/04"
+        },
+        {
+          "permit": "衛署藥輸字第009581號",
+          "rows36": [
+            27692
+          ],
+          "row43": 52568,
+          "english_title": "GLYTINON (GLYCYRRHIZIC ACID) \"TOKIWA\"",
+          "registered_name": "GLYCYRRHIZINIC ACID (EQ TO GLYCYRRHETINIC ACID GLYCOSIDE)(EQ TO GLYCYRRHIZIC ACID )",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/09/05"
+        },
+        {
+          "permit": "衛署藥輸字第010611號",
+          "rows36": [
+            48484
+          ],
+          "row43": 14003,
+          "english_title": "EXTRACTUM GLYCYRRHIZAE CRUDUM \"ALPS\"",
+          "registered_name": "GLYCYRRHIZINIC ACID (EQ TO GLYCYRRHETINIC ACID GLYCOSIDE)(EQ TO GLYCYRRHIZIC ACID )",
+          "cancellation": "已註銷",
+          "cancelled_on": "1985/04/18"
+        },
+        {
+          "permit": "衛署藥輸字第017357號",
+          "rows36": [
+            28138
+          ],
+          "row43": 62126,
+          "english_title": "GLYCYRRHIZINIC ACID A \"ALPS\"",
+          "registered_name": "GLYCYRRHIZINIC ACID (EQ TO GLYCYRRHETINIC ACID GLYCOSIDE)(EQ TO GLYCYRRHIZIC ACID )",
+          "cancellation": "已註銷",
+          "cancelled_on": "2022/06/28"
+        },
+        {
+          "permit": "衛署藥輸字第017983號",
+          "rows36": [
+            48821
+          ],
+          "row43": 93542,
+          "english_title": "GLYTINON",
+          "registered_name": "GLYCYRRHIZINIC ACID (EQ TO GLYCYRRHETINIC ACID GLYCOSIDE)(EQ TO GLYCYRRHIZIC ACID )",
+          "cancellation": "已註銷",
+          "cancelled_on": "1999/09/22"
+        },
+        {
+          "permit": "衛署藥輸字第019786號",
+          "rows36": [
+            21834
+          ],
+          "row43": 54165,
+          "english_title": "ALPSRHIZINE-NL",
+          "registered_name": "GLYCYRRHIZINIC ACID (EQ TO GLYCYRRHETINIC ACID GLYCOSIDE)(EQ TO GLYCYRRHIZIC ACID )",
+          "cancellation": "已註銷",
+          "cancelled_on": "2014/01/28"
+        },
+        {
+          "permit": "衛署藥輸字第020744號",
+          "rows36": [
+            11652
+          ],
+          "row43": 109117,
+          "english_title": "GLYCYRRHIZIC ACID",
+          "registered_name": "GLYCYRRHIZINIC ACID (EQ TO GLYCYRRHETINIC ACID GLYCOSIDE)(EQ TO GLYCYRRHIZIC ACID )",
+          "cancellation": "已註銷",
+          "cancelled_on": "2000/10/30"
+        }
+      ],
+      "withheld": []
+    },
+    "9200004601": {
+      "permits": [
+        "衛署藥製字第032944號",
+        "衛署藥製字第033580號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200014401": {
+      "permits": [
+        "內衛藥製字第013446號",
+        "內衛藥製字第014352號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200015013": {
+      "permits": [
+        "衛署藥製字第038624號",
+        "衛署藥製字第045968號",
+        "衛署藥製字第045969號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200017960": {
+      "permits": [
+        "衛署藥製字第033974號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200022711": {
+      "permits": [
+        "衛署藥製字第003290號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200024810": {
+      "permits": [
+        "衛署藥輸字第025415號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200024902": {
+      "permits": [
+        "內衛藥製字第015650號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200024940": {
+      "permits": [
+        "衛署藥製字第033974號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200025200": {
+      "permits": [
+        "衛署藥製字第003290號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200025202": {
+      "permits": [
+        "內衛藥製字第015650號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200028110": {
+      "permits": [
+        "衛署藥製字第045968號",
+        "衛署藥製字第045969號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200028111": {
+      "permits": [
+        "衛署藥製字第038624號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200028410": {
+      "permits": [
+        "內衛藥製字第006312號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200028411": {
+      "permits": [
+        "內衛藥製字第015650號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200029100": {
+      "permits": [
+        "內衛成製字第001444號",
+        "內衛藥製字第014352號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200029402": {
+      "permits": [
+        "內衛成製字第001444號",
+        "內衛藥製字第014352號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200032102": {
+      "permits": [
+        "衛署藥製字第038624號",
+        "衛署藥製字第045968號",
+        "衛署藥製字第045969號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200032110": {
+      "permits": [
+        "衛署藥輸字第025415號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200033700": {
+      "permits": [
+        "內衛成製字第001444號",
+        "內衛藥製字第014352號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200033901": {
+      "permits": [
+        "衛署藥輸字第025415號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9200036101": {
+      "permits": [
+        "衛署藥製字第038624號",
+        "衛署藥製字第045968號",
+        "衛署藥製字第045969號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9600012700": {
+      "permits": [
+        "衛署藥製字第047884號"
+      ],
+      "status": "multiple_names",
+      "records": [
+        {
+          "permit": "衛署藥製字第031235號",
+          "rows36": [
+            26870
+          ],
+          "row43": 113344,
+          "english_title": "EMPTY HARD CAPSULES NO.0 \"UM\"",
+          "registered_name": "GELATIN",
+          "cancellation": "已註銷",
+          "cancelled_on": "2010/02/08"
+        },
+        {
+          "permit": "衛署藥製字第044076號",
+          "rows36": [
+            24047
+          ],
+          "row43": 114530,
+          "english_title": "NO.00 EMPTY HARD CAPSULES \"D.F.\"",
+          "registered_name": "GELATIN",
+          "cancellation": "已註銷",
+          "cancelled_on": "2025/03/31"
+        },
+        {
+          "permit": "衛署藥輸字第001231號",
+          "rows36": [
+            20945
+          ],
+          "row43": 107024,
+          "english_title": "GELATIN GRANULES",
+          "registered_name": "GELATIN",
+          "cancellation": "已註銷",
+          "cancelled_on": "1991/10/01"
+        },
+        {
+          "permit": "衛署藥輸字第001372號",
+          "rows36": [
+            32573
+          ],
+          "row43": 5404,
+          "english_title": "GELATIN HARD CAPSULE 230",
+          "registered_name": "GELATIN",
+          "cancellation": "已註銷",
+          "cancelled_on": "2005/06/03"
+        },
+        {
+          "permit": "衛署藥輸字第002183號",
+          "rows36": [
+            5188
+          ],
+          "row43": 13051,
+          "english_title": "SKIN GELATIN BLOOM GRANULES \"UPJOHN",
+          "registered_name": "GELATIN",
+          "cancellation": "已註銷",
+          "cancelled_on": "2004/12/16"
+        },
+        {
+          "permit": "衛署藥輸字第012376號",
+          "rows36": [
+            45500
+          ],
+          "row43": 61452,
+          "english_title": "GELATIN HARD CAPSULES 210 GRAN",
+          "registered_name": "GELATIN",
+          "cancellation": "已註銷",
+          "cancelled_on": "1994/06/27"
+        }
+      ],
+      "withheld": [
+        {
+          "permit": "衛署藥輸字第023095號",
+          "reason": "multiple_component_rows",
+          "rows36": [
+            61253
+          ],
+          "rows43": [
+            77827,
+            77828,
+            77829
+          ]
+        },
+        {
+          "permit": "衛署藥陸輸字第000042號",
+          "reason": "multiple_component_rows",
+          "rows36": [
+            51314
+          ],
+          "rows43": [
+            48438,
+            48439,
+            48440,
+            48441,
+            48442
+          ]
+        }
+      ]
+    },
+    "9600019830": {
+      "permits": [
+        "內衛成製字第003774號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9600040810": {
+      "permits": [
+        "衛署藥製字第040970號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9800010200": {
+      "permits": [
+        "內衛成製字第001444號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "9900028700": {
+      "permits": [
+        "內衛成製字第001444號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "Z102100573": {
+      "permits": [
+        "內衛成製字第003343號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "Z102100574": {
+      "permits": [
+        "內衛成製字第003343號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "Z102100575": {
+      "permits": [
+        "內衛成製字第003343號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    },
+    "Z102100576": {
+      "permits": [
+        "內衛成製字第003343號"
+      ],
+      "status": "none",
+      "records": [],
+      "withheld": []
+    }
+  }
+}

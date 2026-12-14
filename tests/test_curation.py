@@ -542,3 +542,47 @@ def test_release_repack_keeps_member_bytes_and_rejects_corrupt_candidates(
     with pytest.raises((ValueError, zipfile.BadZipFile)):
         repack(wheel)
     assert wheel.read_bytes() == old
+
+
+def test_material_names_preserve_cancelled_records_and_stop_on_ambiguous_rows(tmp_path):
+    from tw_material_names import fingerprint, material_names
+
+    titles = tmp_path / "36.csv"
+    codes = tmp_path / "43.csv"
+    titles.write_text(
+        "許可證字號,許可證種類,英文品名,主成分略述,註銷狀態,註銷日期,製程\n"
+        "A,原料藥,NAME,TERM,已註銷,2001/01/01,生產\n"
+        "A,原料藥,NAME,TERM,已註銷,2001/01/01,包裝\n"
+        "B,原料藥,OTHER,TERM,,,\n"
+        "C,原料藥,NAME,TERM,,,\n"
+        "D,製劑,NAME,TERM,,,\n"
+        "E,原料藥,NAME,TERM,,,\n"
+        "F,原料藥,NAME,TERM,,,\n"
+        "F,原料藥,DIFFERENT,TERM,,,\n",
+        encoding="utf-8",
+    )
+    codes.write_text(
+        "許可證字號,成分代碼,成分名稱\nA,01,TERM\nB,01,TERM\nC,01,TERM\nC,01,TERM\nD,02,TERM\nE,02,TERMS\nF,02,TERM\n",
+        encoding="utf-8",
+    )
+    sources = {
+        36: {"rows": 8, "sha256": fingerprint(titles)},
+        43: {"rows": 7, "sha256": fingerprint(codes)},
+    }
+    index = material_names(titles, codes, sources, {"01", "02"})
+    assert index["01"]["status"] == "multiple_names"
+    first, second = index["01"]["records"]
+    assert first["rows36"] == [1, 2] and first["cancelled_on"] == "2001/01/01"
+    assert second["permit"] == "B"
+    assert index["01"]["withheld"][0]["reason"] == "multiple_component_rows"
+    assert index["02"]["status"] == "none" and index["02"]["records"] == []
+    assert [x["reason"] for x in index["02"]["withheld"]] == [
+        "missing_or_conflicting_name",
+        "conflicting_registration",
+    ]
+    sources[43]["rows"] = 6
+    with pytest.raises(ValueError, match="row count"):
+        material_names(titles, codes, sources, {"01"})
+    titles.write_text("changed", encoding="utf-8")
+    with pytest.raises(ValueError, match="source mismatch"):
+        material_names(titles, codes, sources, {"01"})

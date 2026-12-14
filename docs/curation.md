@@ -1145,6 +1145,21 @@ TFDA 36、37 主成分略述與 43 逐列對照。以 39 的連結順序核對[�
 
 [493 例](architecture/audits/tw-profile-cases-r11-v63.json)只有上述三例更新。[固定群組](architecture/audits/tw-profile-gaps-r4-v63.json)仍為 1,217/1,402，89 張缺漏、96 張含混。[完整度](architecture/audits/tw-20261214-completeness-r11-v63.json)未通過。第 62 版與第 63 版的工作清單相同，沒有把分欄或物質身分當成藥證已解。
 
+### Material names
+
+[第 63 版名稱線索](architecture/audits/tw-material-names-r11-v63.json)由 185 張未解藥證中的 125 個缺碼出發。這份清單保留該版的固定範圍。2026-12-14 14:08 UTC 複取 [TFDA 36](https://data.gov.tw/dataset/9122) 和 [43](https://data.gov.tw/dataset/9121)，與 r11 的指紋相同。輸入藥證、原始匯出檔及新輸出路徑，可重建逐碼清單。
+
+```bash
+uv run --locked python scripts/tw_material_names.py \
+  docs/architecture/audits/tw-profile-gaps-r4-v63.json .cache/tw/r11.db \
+  .cache/p39/verified/tfda-36.csv .cache/p39/verified/tfda-43.csv .cache/material-names.json
+cmp .cache/material-names.json docs/architecture/audits/tw-material-names-r11-v63.json
+```
+
+以完整藥證號聯結原料藥紀錄。36 檔按製程重複時，品名、主成分、類別與註銷資訊須一致，保留所有列號。43 檔必須只有一列，且成分名須與 36 主成分完全相同。列號從標頭下第一列起算。複方、重複列、空名和衝突另列於 `withheld`。檔案指紋或行數與本機圖譜不合會中止。
+
+295 筆合格紀錄涵蓋 45 碼。按英文品名和成分名配對計數，12 碼只有一組、33 碼多組，另 80 碼無合格紀錄。前兩類均須進一步核對同證仿單、原料身分和計量基準。無合格紀錄時查核定處方或原廠規格。例如 8810181700 的 BIOTAMINE 無合格紀錄，不與其他藥證的 BIOTAMIN 合併。歷史註銷只描述該原料藥證狀態，不能判定成品停售或原料供應關係。
+
 ### 固定分母驗收
 
 sdist 以 XZ 無損壓縮歷史索引與 16 份處方核對紀錄。後者存放在 tw-formulation-ledgers-v1.json.xz，經 tw_gap_history.read_report 以原檔名讀取。讀取時限制解壓大小，核對原始 JSON 的 SHA-256，拒收截斷、附加內容與雙份索引。Git 的凍結報告及原索引均維持原樣。 舊版針劑重播與第 46 版個案選取收據保留在 Git 和文件網站。sdist 保留 r11-v2 針劑重播。
