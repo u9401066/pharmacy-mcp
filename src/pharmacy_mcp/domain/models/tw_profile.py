@@ -45,7 +45,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     rows_digest,
 )
 from pharmacy_mcp.domain.models.tw_graph import normalize
-from pharmacy_mcp.domain.models.tw_package_review import PackageBatch
+from pharmacy_mcp.domain.models.tw_package_review import PackageBatch, UnitBatch
 from pharmacy_mcp.domain.models.tw_product_review import (
     DL_CODE,
     DL_NAME,
@@ -585,8 +585,10 @@ class Profiles(Strict):
         "tw-profile/40",
         "tw-profile/41",
         "tw-profile/42",
+        "tw-profile/43",
     ]
     packages: PackageBatch | None = None
+    unit_reviews: UnitBatch | None = None
     reviews: ReviewBatch | None = None
     shared_liquids: SharedLiquidBatch | None = None
     units: dict[str, OralUnit] = Field(default_factory=dict)
@@ -1480,6 +1482,8 @@ class Profiles(Strict):
             ):
                 result["alias_check"] = alias.model_dump(mode="json")
             package = self.packages.permits.get(record["permit"])
+            if self.unit_reviews and not package:
+                package = self.unit_reviews.permits.get(record["permit"])
             if package:
                 if not package.matches(record, result, self.packages.exports):
                     if result["mapping"] == "mapped":
@@ -1495,13 +1499,14 @@ class Profiles(Strict):
                 if "page_stop" in result:
                     result["prior_package_stop"] = result.pop("page_stop")
                     result.pop("formulation_stop")
-                result["materials"] = package.material()
-                for row in components:
-                    if row["raw"]["成分代碼"] == package.code:
-                        row.update(
-                            ingredient=next(iter(result["materials"])),
-                            mapping_status="matched",
-                        )
+                if package.code:
+                    result["materials"] = package.material()
+                    for row in components:
+                        if row["raw"]["成分代碼"] == package.code:
+                            row.update(
+                                ingredient=next(iter(result["materials"])),
+                                mapping_status="matched",
+                            )
                 result["mapping"] = reason = "mapped"
                 variant = True
         tablet = self.repeats and self.repeats.permits.get(record["permit"])

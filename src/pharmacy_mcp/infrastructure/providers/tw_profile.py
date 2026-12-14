@@ -30,7 +30,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     PreparationBatch,
     ProductNameBatch,
 )
-from pharmacy_mcp.domain.models.tw_package_review import PackageBatch
+from pharmacy_mcp.domain.models.tw_package_review import PackageBatch, UnitBatch
 from pharmacy_mcp.domain.models.tw_product_review import ReviewBatch
 from pharmacy_mcp.domain.models.tw_profile import (
     MechanismBatch,
@@ -98,6 +98,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214b-repeats",
         "20261214v-formulas",
         "20261214w-formulas",
+        "20261214x-formulas",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -158,6 +159,26 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
                 raise ValueError("Changed package observations or baseline")
             book = book.model_copy(
                 update={"packages": packages, "version": packages.version}
+            )
+        elif key == "20261214x-formulas":
+            raw = read_batch("tw_profile_formulations_20261214x.json")
+            units = UnitBatch.model_validate_json(raw)
+            if (
+                book.version != "tw-profile/42"
+                or not book.packages
+                or units.exports != book.packages.exports
+                or not units.permits.keys().isdisjoint(book.packages.permits)
+                or any(
+                    item.code or not (item.stop or item.basis_boxes)
+                    for item in units.permits.values()
+                )
+                or units.base_sha256 != digest.hexdigest()
+                or hashlib.sha256(raw).hexdigest()
+                != "3614a4039b59336daded38124d283b0f27def72aaa9f24e9c87e53732c0e49e7"
+            ):
+                raise ValueError("Changed unit observations or baseline")
+            book = book.model_copy(
+                update={"unit_reviews": units, "version": units.version}
             )
         elif date != key:
             raw = read_batch(f"tw_profile_formulations_{date}.json")
@@ -336,7 +357,7 @@ class TaiwanProfileProvider:
                     + package.get("next_step", "")
                     + "包裝由 Agent 逐欄轉錄，未獨立覆核。"
                 )
-                if not package.get("stop"):
+                if package.get("code") and not package.get("stop"):
                     warnings.append(
                         "僅核對每毫升登記重量。甘草萃取物未確認物種、萃取比例或甘草酸含量，不推論分子標的或交互作用。"
                     )

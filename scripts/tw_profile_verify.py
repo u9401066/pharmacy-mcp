@@ -341,7 +341,28 @@ def verify_packages(folder, batch):
     for permit, item in batch.permits.items():
         for doc in item.documents:
             if doc.section_sha256:
-                active = extract(permit, read(doc, "html"))
+                raw = read(doc, "html")
+                active = extract(permit, raw)
+                if item.basis == "pack":
+                    from tw_formulation_followup import NAMES
+                    from tw_formulation_html import parse_line, visible
+
+                    html = visible(raw.decode("utf-8-sig"))
+                    header = "有效成分及含量每包含："
+                    if (
+                        not active.startswith(header)
+                        or html.count("5公克") != 2
+                        or html.count("6包裝6~200包鋁箔袋盒裝（每包5公克）。7儲存方式")
+                        != 1
+                        or html.count("包裝(每包5公克)6~200包鋁箔袋盒裝") != 1
+                    ):
+                        raise ValueError("Changed package mass")
+                    terms = [
+                        (NAMES[term.lower()], amount)
+                        for term, amount in parse_line(active[len(header) :])
+                    ]
+                    if len(terms) != 6 or dict(terms) != item.mg_by_code:
+                        raise ValueError("Changed per-pack contents")
                 if sha256(active.encode()).hexdigest() != doc.section_sha256:
                     raise ValueError("Changed extract section")
             elif not read(doc, "pdf").startswith(b"%PDF-"):
@@ -356,8 +377,10 @@ def verify_packages(folder, batch):
             permit,
             len(item.documents),
             "documents",
-            item.stop or "registered extract only",
+            item.stop or ("registered extract only" if item.code else item.basis),
         )
+    if not hasattr(batch, "alias_check"):
+        return
     check = batch.alias_check
     query = json.loads(read(check.query, "json"))
     names = json.loads(read(check.names, "json"))
@@ -387,6 +410,8 @@ def main():
         verify_reviews(args.folder, book.reviews)
     if book.packages:
         verify_packages(args.folder, book.packages)
+    if book.unit_reviews:
+        verify_packages(args.folder, book.unit_reviews)
     if book.strengths:
         from tw_formulation_html import visible
 

@@ -132,7 +132,12 @@ async def replay():
     additional.extend((p, "mapped", None, None) for p in repeats)
     shared = book.shared_liquids.permits if book.shared_liquids else {}
     additional.extend((p, "mapped", None, None) for p in shared)
-    packages = book.packages.permits if book.packages else {}
+    packages = {
+        p: item
+        for batch in (book.packages, book.unit_reviews)
+        if batch
+        for p, item in batch.permits.items()
+    }
     additional.extend(
         (p, e.previous_mapping if e.stop else "mapped", None, None)
         for p, e in packages.items()
@@ -345,6 +350,7 @@ async def replay():
             multi["alias_check"] = product["alias_check"]
         if permit in packages:
             package = packages[permit]
+            materials = package.material() if package.code and not package.stop else {}
             refs = {(s.uri, s.version) for s in response.sources}
             docs = [*package.documents]
             if package.equivalent_names:
@@ -359,11 +365,12 @@ async def replay():
                 and (product["mechanisms"] or product["interaction_queries"])
                 or not package.stop
                 and (
-                    product.get("materials") != package.material()
+                    product.get("materials", {}) != materials
                     or product.get("prior_package_stop", {}).get("reason")
                     != package.prior_stop
-                    or len(product["mechanisms"]) + 1 != len(package.mg_by_code)
-                    or set(product["mechanisms"]) & package.material().keys()
+                    or len(product["mechanisms"]) + len(materials)
+                    != len(package.mg_by_code)
+                    or set(product["mechanisms"]) & materials.keys()
                     or sorted(q["query"] for q in product["interaction_queries"])
                     != sorted(product["mechanisms"])
                     or product["us_references"]

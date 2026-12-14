@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Unit evidence](docs/curation.md#unit-evidence) separates per-gram registration from per-pack content and traces per-mL, tablet and capsule amounts. Eight of 17 reviews resolved ambiguity, bringing fixed coverage to 1,194/1,402 (85.16%).
 - [Package reviews](docs/curation.md#package-reviews) add three liquid formulations, bringing fixed coverage to 1,186/1,402. Five package discrepancies and two unresolved ASTRAZAN annotations remain visible.
 - Source distributions now restore 39 frozen cohort reports through v41, including the latest shell and stereochemistry stops.
 - [Product reviews](docs/curation.md#product-reviews) resolve one of four products sharing a methylephedrine code and retain a separate gelatin weight discrepancy. Coverage reached 1,183/1,402.

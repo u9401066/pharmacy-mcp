@@ -51,7 +51,11 @@ class PackageReview(Strict):
     prior_sha256: Digest | None = None
     documents: list[Panel]
     insert_count: int
-    basis: Literal["mL"] | None = None
+    pack_g: Literal["5"] | None = None
+    registered_basis: Literal["g"] | None = None
+    weight_box: Digest | None = None
+    basis: Literal["mL", "tablet", "capsule", "pack"] | None = None
+    basis_boxes: list[Digest] | None = None
     mark: str | None = None
     code: Literal["9200004401", "9200004405"] | None = None
     registered: str | None = None
@@ -61,7 +65,15 @@ class PackageReview(Strict):
     finding: str
     stop: (
         Literal[
-            "package_mass", "extra_rows", "unclear_panel", "salt_conflict", "spelling"
+            "package_mass",
+            "extra_rows",
+            "unclear_panel",
+            "salt_conflict",
+            "spelling",
+            "missing_basis",
+            "name_conflict",
+            "missing_unit",
+            "basis_mismatch",
         ]
         | None
     ) = None
@@ -104,6 +116,8 @@ class PackageReview(Strict):
             return False
         if self.stop:
             return bool(self.next_step)
+        if self.basis_boxes is not None:
+            return self.matches_unit(links, rows)
         if (
             not self.code
             or not self.mg_by_code
@@ -130,6 +144,73 @@ class PackageReview(Strict):
                 ):
                     return False
             elif r["mapping_status"] != "matched":
+                return False
+        return True
+
+    def matches_unit(self, links: Record, rows: list[Record]) -> bool:
+        """Accept a transcribed unit only for the pinned insert, boxes and complete MG rows."""
+        forms = {
+            "pack": {"內服顆粒劑"},
+            "mL": {"糖漿劑", "內服液劑"},
+            "tablet": {"錠劑", "膜衣錠"},
+            "capsule": {"膠囊劑"},
+        }
+        boxes = {
+            d.document_sha256 for d in self.documents if d.url in links["box_urls"]
+        }
+        inserts = [d for d in self.documents if d.url in links["insert_urls"]]
+        multiplier = Decimal(1)
+        if self.basis == "pack":
+            if (
+                self.prior_stop != "basis_mismatch"
+                or self.pack_g != "5"
+                or self.registered_basis != "g"
+                or not self.basis_boxes
+                or self.weight_box not in self.basis_boxes
+                or self.mark != "Each gm contains："
+                or len(rows) != 6
+                or not all(d.section_sha256 for d in inserts)
+            ):
+                return False
+            multiplier = Decimal(self.pack_g)
+        elif (
+            self.prior_stop not in {"basis_typo", "missing_basis"}
+            or self.pack_g
+            or self.registered_basis
+            or self.weight_box
+        ):
+            return False
+        if (
+            self.previous_mapping != "ambiguous"
+            or self.insert_count != 1
+            or not inserts
+            or self.prior_sha256 != inserts[0].document_sha256
+            or len({d.section_sha256 for d in inserts}) != 1
+            or any(d.document_sha256 in boxes for d in inserts)
+            or not self.basis_boxes
+            or not set(self.basis_boxes) <= boxes
+            or not self.basis
+            or self.form not in forms[self.basis]
+            or self.code
+            or not self.mark
+            or not self.mg_by_code
+            or len(rows) != len(self.mg_by_code)
+            or {r["raw"]["成分代碼"] for r in rows} != self.mg_by_code.keys()
+            or len({r["ingredient"] for r in rows}) != len(rows)
+        ):
+            return False
+        for row in rows:
+            raw = row["raw"]
+            amount = self.mg_by_code[raw["成分代碼"]]
+            if (
+                row["mapping_status"] != "matched"
+                or not row["ingredient"]
+                or raw["處方標示"] != self.mark
+                or raw["含量單位"] != "MG"
+                or raw["含量描述"] not in (("", amount) if multiplier == 1 else ("",))
+                or Decimal(raw["含量"]) * multiplier != Decimal(amount)
+                or Decimal(amount) <= 0
+            ):
                 return False
         return True
 
@@ -161,3 +242,10 @@ class PackageBatch(Strict):
     exports: list[dict[str, Digest]]
     permits: dict[str, PackageReview]
     alias_check: AliasCheck
+
+
+class UnitBatch(Strict):
+    version: Literal["tw-profile/43"]
+    base_sha256: Digest
+    exports: list[dict[str, Digest]]
+    permits: dict[str, PackageReview]

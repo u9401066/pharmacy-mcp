@@ -352,7 +352,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/42"
+    assert data["schema"] == "tw-profile/43"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -1668,3 +1668,95 @@ def test_package_basis_refinement_retains_the_original_typo_and_excludes_extract
     ):
         result = book.resolve({**record, **change})
         assert result["mapping"] != "mapped" and not result["interaction_queries"]
+
+
+def test_pack_requires_the_documented_mass_and_all_six_per_gram_rows():
+    from copy import deepcopy
+    from decimal import Decimal
+
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    before, _ = load_profiles("20261214w-formulas")
+    book, _ = load_profiles()
+    p = "衛署藥製字第049630號"
+    item = book.unit_reviews.permits[p]
+    first, latest, *boxes = item.documents
+    assert first.section_sha256 == latest.section_sha256
+    edges = [
+        {
+            "source": 37,
+            "row": 1,
+            "attributes": {
+                "中文品名": "感冒靈綜合感冒熱飲顆粒",
+                "劑型": "內服顆粒劑",
+                "英文品名": "Coldenin Remedy Granules",
+                "藥品類別": "醫師藥師藥劑生指示藥品",
+                "許可證種類": "製\u3000劑",
+            },
+        },
+        {
+            "source": 39,
+            "row": 2,
+            "attributes": {
+                "insert_urls": [first.url],
+                "box_urls": [box.url for box in boxes],
+            },
+        },
+    ]
+    for code, name, mg in [
+        ("2808000100", "ACETAMINOPHEN (EQ TO PARACETAMOL)", "65"),
+        ("2820000450", "CAFFEINE ANHYDROUS", "7.5"),
+        ("1212002310", "PHENYLEPHRINE HCL", "1"),
+        ("4800001010", "DEXTROMETHORPHAN HBR", "3"),
+        ("8816000100", "ASCORBIC ACID (VIT C)", "25"),
+        ("0400000810", "CHLORPHENIRAMINE MALEATE", "0.4"),
+    ]:
+        edges.append(
+            {
+                "source": 43,
+                "row": len(edges) + 1,
+                "attributes": {
+                    "成分代碼": code,
+                    "成分名稱": name,
+                    "含量": format(Decimal(mg), ".6f"),
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "處方標示": "Each gm contains：",
+                },
+            }
+        )
+    record = {
+        "permit": p,
+        "edges": edges,
+        "edges_truncated": False,
+        "facts": [],
+        "facts_truncated": False,
+        "formula_exports": book.unit_reviews.exports[0],
+    }
+    old = before.resolve(record)
+    product = book.resolve(record)
+    assert old["formulation_stop"] == "basis_mismatch"
+    assert product["mapping"] == "mapped" and len(product["interaction_queries"]) == 6
+    assert product["prior_package_stop"] == old["page_stop"]
+    assert product["components"][0]["raw"]["含量"] == "65.000000"
+    assert product["package_review"]["mg_by_code"]["2808000100"] == "325"
+    assert "materials" not in product
+    for change in (
+        {"weight_box": None},
+        {"basis_boxes": [first.document_sha256]},
+        {"pack_g": None},
+        {"mg_by_code": {**item.mg_by_code, "1212002310": "1"}},
+    ):
+        assert not item.model_copy(update=change).matches(
+            record, old, book.unit_reviews.exports
+        )
+    for index, key, value in [
+        (1, "box_urls", [boxes[0].url]),
+        (-1, "含量單位", ""),
+        (2, "含量", "325.000000"),
+        (3, "處方標示", ""),
+    ]:
+        altered = deepcopy(record)
+        altered["edges"][index]["attributes"][key] = value
+        blocked = book.resolve(altered)
+        assert blocked["mapping"] != "mapped" and not blocked["interaction_queries"]
