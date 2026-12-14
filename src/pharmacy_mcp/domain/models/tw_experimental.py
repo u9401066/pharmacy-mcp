@@ -1,9 +1,9 @@
 """Distinguish the package declaration from an experimental ingredient target."""
 
 from decimal import Decimal
-from typing import Any, Generic, Literal, TypeVar
+from typing import Any, Generic, Literal, Self, TypeVar
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from pharmacy_mcp.domain.models.tw_formulation import Digest
 
@@ -424,6 +424,7 @@ class EndpointStudy(AbstractRecord[str | None]):
         "isolated_tissue_and_animal",
         "in_vitro",
         "in_vitro_model",
+        "pbpk_model",
     ]
     population: str
     participants: int | None = Field(strict=True, gt=0)
@@ -439,6 +440,35 @@ class IdentityEvidence(Strict):
     searches: list[str] = Field(min_length=1)
     studies: list[Abstract] = Field(min_length=1)
     clinical_target: None
+    product_effect: Literal["not_established"]
+    review: Literal["unreviewed"]
+    limitation: str
+    next_step: str
+
+
+class RegimenStudy(AbstractRecord[str | None]):
+    """The two arms differ in multiple ingredients. Preserve allocation, not causality."""
+
+    participants: int = Field(gt=0, strict=True)
+    exposed: int = Field(gt=0, strict=True)
+    comparator: int = Field(gt=0, strict=True)
+    cointerventions: list[str] = Field(min_length=1)
+    comparator_regimen: list[str] = Field(min_length=1)
+    isolated_effect: None
+
+    @model_validator(mode="after")
+    def check_arms(self) -> Self:
+        if self.exposed + self.comparator != self.participants or set(
+            self.cointerventions
+        ) == set(self.comparator_regimen):
+            raise ValueError("Check allocation and unmatched cointerventions")
+        return self
+
+
+class RegimenEvidence(Strict):
+    source_type: Literal["regimen_only"]
+    searches: list[str] = Field(min_length=1)
+    studies: list[RegimenStudy] = Field(min_length=1)
     product_effect: Literal["not_established"]
     review: Literal["unreviewed"]
     limitation: str
@@ -465,6 +495,10 @@ class EndpointEvidence(Strict):
         "experimental_pain",
         "hepatic_enzyme_activity",
         "oral_disposition_and_nutrition",
+        "renal_elimination",
+        "acid_base_response",
+        "particle_size_and_absorption",
+        "phenotype_and_prediction",
     ]
     searches: list[str] = Field(min_length=1)
     studies: list[EndpointStudy] = Field(min_length=1)

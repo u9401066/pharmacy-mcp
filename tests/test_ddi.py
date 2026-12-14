@@ -905,11 +905,12 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
 
     cli = runpy.run_path(str(SCRIPT))
     path = (
-        SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-tramadol-queue.json"
+        SCRIPT.parents[1]
+        / "docs/architecture/audits/ddi-20261214-formulation-queue.json"
     )
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 125 and result["counts"] == {"endpoint": 8, "signal": 7}
+    assert result["pairs"] == 127 and result["counts"] == {"endpoint": 8, "signal": 7}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -1358,3 +1359,53 @@ async def test_tramadol_metabolite_does_not_determine_pain_response():
         else:
             assert values["plus_M1_auc_inf_p"] == 0.0027
             assert values["cold_pressor_auec_1_12h_p"] == 0.71
+
+
+@pytest.mark.asyncio
+async def test_formulation_experiments_cannot_share_exposure_estimates():
+    from pharmacy_mcp.domain.models.ddi_batch import Finding
+
+    cli = runpy.run_path(str(SCRIPT))
+    old = cli["audit"]("20261214-z06-tramadol")
+    new = cli["audit"]("20261214-z07-formulation")
+    delta = cli["diff"](old, new)
+    audit = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-formulation.json"
+    assert json.loads(json.dumps(delta)) == json.loads(audit.read_bytes())
+    assert (delta["fixed_pairs"], delta["linked_after_on_baseline"]) == (125, 118)
+    assert (new["pairs"], new["linked_pairs"], new["papers"]) == (127, 120, 121)
+    assert len(delta["unlinked"]) == 7 and len(delta["open"]) == 15
+    h = PharmacyHarness()
+    answer = await h.query(
+        "glyburide",
+        sources=["ddi-evidence"],
+        context={"partner": "magnesium hydroxide"},
+    )
+    assert any("非微粒化" in w for w in answer.warnings)
+    finding = answer.data["provider_results"]["ddi-evidence"]["claims"][0]["studies"][0]
+    first, second = finding["formulation_arms"]
+    assert first["participants"] == 7 and first.get("total_auc_fold") is None
+    assert (
+        second["participants"] == 6
+        and second["auc_0_3h_fold"] == 5
+        and second["total_auc_fold"] == 3
+    )
+    raw = json.loads(read_batch("ddi_batches/20261214-z07-formulation.json"))[
+        "decisions"
+    ][0]["findings"][0]
+    micro, standard = raw["formulation_arms"]
+    for arms in (
+        [standard, micro],
+        [dict(micro, total_auc_fold=3), standard],
+        [micro, dict(standard, participants=13)],
+        None,
+    ):
+        with pytest.raises(ValueError):
+            Finding.model_validate({**raw, "formulation_arms": arms})
+    renal = await h.query(
+        "probenecid", sources=["ddi-evidence"], context={"partner": "dyphylline"}
+    )
+    study = renal.data["provider_results"]["ddi-evidence"]["claims"][0]["studies"][0]
+    assert (
+        study["kinetic_arm"]["participants"] == 12
+        and study["measurements"]["total_clearance_exposed_ml_kg_h"] == 95
+    )

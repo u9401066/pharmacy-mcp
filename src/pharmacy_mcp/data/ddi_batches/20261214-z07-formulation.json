@@ -1,0 +1,154 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261214-z07-formulation",
+  "observed": "2026-12-14",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "form": {
+      "query": "(glyburide[tiab] OR glibenclamide[tiab]) AND magnesium hydroxide[tiab]",
+      "observed": "2026-12-14",
+      "limit": 30,
+      "pmids": [
+        "7955775",
+        "1931470",
+        "8910849",
+        "14648637"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "papers": {
+      "query": "6851414[pmid] OR 1931470[pmid]",
+      "observed": "2026-12-14",
+      "limit": 2,
+      "pmids": [
+        "1931470",
+        "6851414"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "renal": {
+      "query": "(dyphylline[tiab] OR diprophylline[tiab]) AND probenecid[tiab]",
+      "observed": "2026-12-14",
+      "limit": 30,
+      "pmids": [
+        "1432614",
+        "2886621",
+        "6851414",
+        "7464894"
+      ],
+      "total": 4,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "1931470": {
+      "pmid": "1931470",
+      "title": "The effects of magnesium hydroxide on the absorption and efficacy of two glibenclamide preparations.",
+      "year": "1991",
+      "doi": "10.1111/j.1365-2125.1991.tb03884.x",
+      "abstract_sha256": "fb6c0e4be00573d8c01ee059c32dfb12b5fc33440611e5442072657895d96416",
+      "pmcid": "PMC1368446"
+    },
+    "6851414": {
+      "pmid": "6851414",
+      "title": "Effect of probenecid on dyphylline elimination.",
+      "year": "1983",
+      "doi": "10.1038/clpt.1983.112",
+      "abstract_sha256": "5c1253714ae8c7c77390bc6cfd955d1d8bf5bc16ee57175cb8217ec223b2f474"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "magnesium hydroxide",
+        "glyburide"
+      ],
+      "searches": [
+        "form",
+        "papers"
+      ],
+      "findings": [
+        {
+          "formulation_arms": [
+            {
+              "formulation": "micronized",
+              "participants": 7,
+              "studied_mg": 1.75,
+              "comparator": "same formulation followed by water alone",
+              "absorption": "faster",
+              "total_exposure": "no_change_reported",
+              "auc_0_3h_fold": null,
+              "total_auc_fold": null,
+              "cmax_fold": null
+            },
+            {
+              "formulation": "non_micronized",
+              "participants": 6,
+              "studied_mg": 2.5,
+              "comparator": "same formulation followed by water alone",
+              "absorption": "increased_exposure",
+              "total_exposure": "increased",
+              "auc_0_3h_fold": 5.0,
+              "total_auc_fold": 3.0,
+              "cmax_fold": 3.0
+            }
+          ],
+          "pmid": "1931470",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "glyburide absorption and response by formulation",
+          "direction": "mixed",
+          "observation": "兩個獨立隨機交叉試驗。各製劑後接氫氧化鎂 850 mg 或水。微粒化組吸收略加快，吸收程度、胰島素及血糖反應未見改變。非微粒化組的 0 至 3 小時 AUC 為對照五倍、總 AUC 及峰值各三倍。兩試驗劑量與分母不同，不能交換估值。",
+          "pathways": [
+            "oral absorption"
+          ]
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "probenecid",
+        "dyphylline"
+      ],
+      "searches": [
+        "renal",
+        "papers"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "dyphylline",
+            "coadministered": "probenecid",
+            "cohort": "6 男、6 女",
+            "participants": 12,
+            "probe_regimen": "single oral dose 20 mg/kg",
+            "coadministered_regimen": "probenecid 1 g before dyphylline",
+            "comparator": "dyphylline alone",
+            "design": "crossover",
+            "observation": "change",
+            "applicability": "study_only"
+          },
+          "pmid": "6851414",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "dyphylline total body clearance",
+          "direction": "decreased",
+          "observation": "12 名受試者交叉比較，併用後全身清除率下降，半衰期延長，表觀分布容積差異未達顯著。全身清除率不能視為實測腎清除率，未明確指定個別轉運蛋白。",
+          "pathways": [
+            "renal elimination"
+          ],
+          "measurements": {
+            "total_clearance_control_ml_kg_h": 173.0,
+            "total_clearance_exposed_ml_kg_h": 95.0,
+            "half_life_control_h": 2.57,
+            "half_life_exposed_h": 4.88
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

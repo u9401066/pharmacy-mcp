@@ -151,11 +151,16 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         for k in ("anchor", "candidate")
     )
     arms = [s["kinetic_arm"] for s in findings if s.get("kinetic_arm")]
+    warnings = []
+    if any(s.get("formulation_arms") for s in findings):
+        warnings.append(
+            "微粒化與非微粒化 glyburide 為不同試驗。請按 formulation_arms 各自的劑型、分母與對照引用。不可套用另一製劑的倍數或推論替代性。"
+        )
     if not arms:
-        return []
-    warnings = [
+        return warnings
+    warnings.append(
         "人體藥動學限於列出的試驗條件，不能推定個別產品的效應、調整劑量或外推整類藥物。"
-    ]
+    )
     if any(s.get("oral_auc_strata") for s in findings):
         warnings.append(
             "請按 oral_auc_strata 分列觀察期間的 AUC 比值及摘要概述。未見改變不等於比值為 1，不能由兩點推算劑量閾值。"

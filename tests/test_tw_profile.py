@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/86"
+    assert data["schema"] == "tw-profile/87"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -8876,6 +8876,13 @@ async def test_probe_measurements_are_not_warfarin_exposure_or_chemical_identity
     identity = (await read(h, "P"))["products"][0]["mechanisms"][raw]
     assert identity["identity_evidence"]["studies"][0]["pmid"] == "6491940"
     assert identity["target"] is None and "endpoint_evidence" not in identity
+    (trial,) = identity["regimen_evidence"]["studies"]
+    assert (
+        trial["exposed"] == 98
+        and trial["comparator"] == 108
+        and trial["isolated_effect"] is None
+    )
+    assert trial["cointerventions"] == ["intravenous ribavirin"]
     sedation = (await read(h, "U"))["products"][0]["mechanisms"]["bromovalerylurea"][
         "endpoint_evidence"
     ]
@@ -9006,3 +9013,51 @@ async def test_parent_metabolite_and_subjective_endpoints_remain_distinct(
     assert studies[-1]["observations"][-1]["result"] == "no_significant_difference"
     c = await read(h, "C", interactor="paroxetine")
     assert not c["products"][0]["mechanisms"] and not c["ddi"]
+
+
+def test_regimen_does_not_establish_isolated_effect_or_change_denominator():
+    from pharmacy_mcp.domain.models.tw_experimental import RegimenStudy
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    prior, digest = load_profiles("20261214bc")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214bd.json")
+    )
+    (trial,) = batch.regimen_evidence["potassium guaiacolsulfonate"].studies
+    for override in (
+        {"exposed": 206},
+        {"isolated_effect": "improved"},
+        {"cointerventions": []},
+        {"comparator_regimen": trial.cointerventions},
+    ):
+        with pytest.raises(ValueError):
+            RegimenStudy.model_validate({**trial.model_dump(), **override})
+    trial.exposed, trial.comparator = trial.comparator, trial.exposed
+    with pytest.raises(ValueError, match="regimen evidence"):
+        prior.extend(batch, digest)
+
+
+@pytest.mark.asyncio
+async def test_predicted_exposure_is_not_a_measured_interaction(tmp_path, monkeypatch):
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    book, _ = load_profiles()
+    row = next(iter(book.ingredients["tipepidine"].names.items()))
+    h = make_profiles(
+        tmp_path, monkeypatch, {"T": [row], "U": [row, ("0000", "unknown")]}
+    )
+    result = await read(h, "T", interactor="quinidine")
+    group = result["products"][0]["mechanisms"]["tipepidine"]["endpoint_evidence"]
+    observed, mouse, model = group["studies"]
+    assert observed["model"] == "human" and observed["participants"] is None
+    assert (
+        mouse["model"] == "animal" and mouse["observations"][0]["result"] == "increase"
+    )
+    assert (
+        model["model"] == "pbpk_model"
+        and model["observations"][0]["result"] == "predicted_increase"
+    )
+    assert not result["ddi"][0]["result"]["claims"]
+    stopped = await read(h, "U", interactor="quinidine")
+    assert not stopped["ddi"] and not stopped["products"][0]["mechanisms"]

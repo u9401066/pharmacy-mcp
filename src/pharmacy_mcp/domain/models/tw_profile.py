@@ -51,6 +51,7 @@ from pharmacy_mcp.domain.models.tw_experimental import (
     IdentityEvidence,
     IsomerEvidence,
     PackCheck,
+    RegimenEvidence,
     compare_challenges,
     shared_pet,
 )
@@ -652,6 +653,7 @@ class MechanismBatch(Strict):
     isomer_evidence: IsomerEvidence | None = None
     endpoint_evidence: dict[str, EndpointEvidence] = Field(default_factory=dict)
     identity_evidence: dict[str, IdentityEvidence] = Field(default_factory=dict)
+    regimen_evidence: dict[str, RegimenEvidence] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -732,6 +734,7 @@ class MechanismBatch(Strict):
         "tw-profile/84",
         "tw-profile/85",
         "tw-profile/86",
+        "tw-profile/87",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -833,6 +836,7 @@ class Profiles(Strict):
         "tw-profile/84",
         "tw-profile/85",
         "tw-profile/86",
+        "tw-profile/87",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -859,6 +863,7 @@ class Profiles(Strict):
     isomer_evidence: IsomerEvidence | None = None
     endpoint_evidence: dict[str, EndpointEvidence] = Field(default_factory=dict)
     identity_evidence: dict[str, IdentityEvidence] = Field(default_factory=dict)
+    regimen_evidence: dict[str, RegimenEvidence] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -1022,6 +1027,7 @@ class Profiles(Strict):
                 ("tw-profile/83", "tw-profile/84"),
                 ("tw-profile/84", "tw-profile/85"),
                 ("tw-profile/85", "tw-profile/86"),
+                ("tw-profile/86", "tw-profile/87"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1186,8 +1192,22 @@ class Profiles(Strict):
             raise ValueError("Unexpected citrate evidence")
         if batch.identity_evidence and batch.version != "tw-profile/84":
             raise ValueError("Unexpected analytical evidence")
-        if batch.version in {"tw-profile/85", "tw-profile/86"}:
+        if batch.version == "tw-profile/87":
+            regimens = batch.regimen_evidence
+            if (
+                self.regimen_evidence
+                or rows_digest(
+                    [{k: v.model_dump(mode="json") for k, v in regimens.items()}]
+                )
+                != "64c23c6e2cf2db8bfcd635bb396b4fe9d12ddb99a3efab877f18c5baf55f7728"
+            ):
+                raise ValueError("Changed regimen evidence or attribution")
+            result.regimen_evidence = deepcopy(regimens)
+        elif batch.regimen_evidence:
+            raise ValueError("Unexpected regimen evidence")
+        if batch.version in {"tw-profile/85", "tw-profile/86", "tw-profile/87"}:
             expected_studies = {
+                "tw-profile/87": "d47fd8047ef7ab857140432456ae042ca510cc699636bc04d2eacf1715ba51e3",
                 "tw-profile/85": "c8735ff0426750b322105578b345e938a2f63419c1df542422e44fcb19fc4c28",
                 "tw-profile/86": "5faae24ffffab5655dffbff9c03e420b639b77d48a8502a0e45d32170cf5efe1",
             }
@@ -2883,6 +2903,10 @@ class Profiles(Strict):
                 )
             if identity := self.identity_evidence.get(name):
                 result["mechanisms"][name]["identity_evidence"] = identity.model_dump(
+                    mode="json"
+                )
+            if regimen := self.regimen_evidence.get(name):
+                result["mechanisms"][name]["regimen_evidence"] = regimen.model_dump(
                     mode="json"
                 )
             if endpoint := self.endpoint_evidence.get(name):

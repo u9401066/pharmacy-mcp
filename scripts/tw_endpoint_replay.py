@@ -44,6 +44,12 @@ def scoped_names(book, evidence):
                 != part.ingredient
             ):
                 raise ValueError("Conflicting permit-specific identities")
+    if (
+        (panel := book.registered_salt)
+        and "pyridoxine" in evidence
+        and scoped.setdefault((panel.permit, panel.code), "pyridoxine") != "pyridoxine"
+    ):
+        raise ValueError("Conflicting registered salt identity")
     return scoped
 
 

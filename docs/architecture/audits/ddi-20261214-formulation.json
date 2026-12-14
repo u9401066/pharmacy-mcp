@@ -1,0 +1,218 @@
+{
+  "from": "39c17d46adc7a6b6929dddc07da7f25fb9bb69e936d8141bd48a1849c56680f1",
+  "to": "48291038898233480bea4fe3b6f7e665d136db48341dc3e4f380b59a72676d6a",
+  "fixed_pairs": 125,
+  "linked_before": 118,
+  "linked_after_on_baseline": 118,
+  "added_pairs": [
+    [
+      "dyphylline",
+      "probenecid"
+    ],
+    [
+      "glyburide",
+      "magnesium hydroxide"
+    ]
+  ],
+  "added_pmids": [
+    "1931470",
+    "6851414"
+  ],
+  "unlinked": [
+    [
+      "apixaban",
+      "st. john's wort"
+    ],
+    [
+      "boceprevir",
+      "simvastatin"
+    ],
+    [
+      "conivaptan",
+      "digoxin"
+    ],
+    [
+      "digoxin",
+      "rabeprazole"
+    ],
+    [
+      "digoxin",
+      "ranolazine"
+    ],
+    [
+      "dronedarone",
+      "simvastatin"
+    ],
+    [
+      "simvastatin",
+      "voriconazole"
+    ]
+  ],
+  "open": [
+    {
+      "pair": [
+        "apixaban",
+        "heparin"
+      ],
+      "reason": "已查得當晨或持續 apixaban 加術中 UFH 的術後出血及 30 日重大出血，兩研究均無未加 UFH 對照，無法判定重疊期事件數或額外風險。",
+      "next_step": "查事件時間、UFH 停用或逆轉時間、重疊期暴露分母與可比的未加 UFH 組。分開術前停藥、序貫換藥、檢驗指標及未明示肝素類型的研究。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "apixaban",
+        "st. john's wort"
+      ],
+      "reason": "僅命中飲食交互作用綜述，未取得可核對製劑與暴露量的 apixaban 人體 PK。",
+      "next_step": "追溯 Hypericum 製劑、hyperforin 含量和 apixaban 專屬 PK 試驗。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "boceprevir",
+        "simvastatin"
+      ],
+      "reason": "唯一命中為 statin 類別綜述，無法用其他 statin 結果推定 simvastatin 暴露。",
+      "next_step": "比對 Victrelis 藥審報告，區分機制禁忌與實測。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "captopril",
+        "digoxin"
+      ],
+      "reason": "新增雙盲試驗和開放研究及 NYHA II 男性資料。血清濃度上升仍與其他研究不一致，腎功能與病情分層不足以合併。",
+      "next_step": "查病情分層及腎功能配對的 PK 資料。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "chlorzoxazone",
+        "midazolam"
+      ],
+      "reason": "PMID 31222796 摘要概述與表 4 的觀察期間 AUC 倍數不同。另一篇兩小時代謝物比值不能裁定差異。",
+      "next_step": "查 PMID 31222796 作者澄清、勘誤或統計分析計畫，核對摘要所指積分時窗與概述精度。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "clarithromycin",
+        "digoxin"
+      ],
+      "reason": "PMID 9296239 為腎功能不全個案。12362931 測靜脈 digoxin 的腎清除，12848773 另有口服暴露及非腎絲球腎清除結果，途徑與清除定義不能直接合併。",
+      "next_step": "按腎功能分層，核對相同途徑、採樣區間、腎絲球過濾與非腎絲球清除的原始測量。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "clopidogrel",
+        "esomeprazole"
+      ],
+      "reason": "新增 CYP2C19 分層、VASP-PRI 與 LTA 研究，未見顯著組間差異不代表等效。既有相異結果保留，對照與抗血小板方案不一。",
+      "next_step": "按 CYP2C19、對照及血小板檢測方法分層。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "conivaptan",
+        "digoxin"
+      ],
+      "reason": "兩筆命中分別為急性心衰治療與乳癌相關研究，未辨識出同時測量 conivaptan 與 digoxin 的人體 PK 表。",
+      "next_step": "追查 Vaprisol 臨床藥理審查與受試者給藥途徑。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "digoxin",
+        "erythromycin"
+      ],
+      "reason": "再查命中 PMID 12362931 的靜脈研究，無法用總腎清除變化排除口服後腸菌還原途徑。病例與健康志願者也缺乏相同基線。",
+      "next_step": "查相同受試者的口服及靜脈對照，並依還原產物排出狀態、腎功能和抗生素暴露分層。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "digoxin",
+        "rabeprazole"
+      ],
+      "reason": "再查 9 筆，PMID 12901036 仍缺可核實摘要。處方轉換與健康成人穩態合併用藥的研究設計不可混用。",
+      "next_step": "取得合法全文並核對處方轉換的對照、採血時間與濃度。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "digoxin",
+        "ranolazine"
+      ],
+      "reason": "僅命中 ranolazine 臨床藥動學概述，仍欠可定位至同一原試驗的 digoxin 穩態比較。",
+      "next_step": "查 Ranexa 審查資料中的穩態 digoxin 濃度與試驗編號。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "dronedarone",
+        "simvastatin"
+      ],
+      "reason": "命中 PBPK 模型驗證，需追到模型引用的實測試驗，模擬不能取代人體 simvastatin 暴露測量。",
+      "next_step": "查 Multaq 審查資料與個別 statin 肌病分層。",
+      "scope": "endpoint"
+    },
+    {
+      "pair": [
+        "edoxaban",
+        "itraconazole"
+      ],
+      "reason": "以 PMID、成分與更正或微劑量限定詞再查無命中。不能由零命中排除勘誤，原始估計量差異未解。",
+      "next_step": "查勘誤、估計量及分析集，未釐清前不補比值。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "rosuvastatin",
+        "warfarin"
+      ],
+      "reason": "新增健康人調整至穩態後的交叉試驗。起始 INR、族群與觀察時窗仍異，不能直接換算臨床出血風險。",
+      "next_step": "追查基線 INR、劑量調整與抗凝穩定度。",
+      "scope": "signal"
+    },
+    {
+      "pair": [
+        "simvastatin",
+        "voriconazole"
+      ],
+      "reason": "PMID 26502771 涉及 voriconazole 濃度與肝炎，方向及終點均與 simvastatin 暴露或肌病不同。",
+      "next_step": "分開查 simvastatin acid 暴露及肌病病例，排除其他 azole。",
+      "scope": "endpoint"
+    }
+  ],
+  "signals": [
+    [
+      "captopril",
+      "digoxin"
+    ],
+    [
+      "chlorzoxazone",
+      "midazolam"
+    ],
+    [
+      "clarithromycin",
+      "digoxin"
+    ],
+    [
+      "clopidogrel",
+      "esomeprazole"
+    ],
+    [
+      "digoxin",
+      "erythromycin"
+    ],
+    [
+      "edoxaban",
+      "itraconazole"
+    ],
+    [
+      "rosuvastatin",
+      "warfarin"
+    ]
+  ]
+}

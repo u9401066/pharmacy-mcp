@@ -112,6 +112,13 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 
 ## Interaction graph
 
+Match each formulation_arms entry to the registered form and its own comparator. For 046732 the threefold total AUC comes from the separate non-micronized experiment. Leave the micronized ratio unknown. For 011061 keep regimen_evidence separate from endpoint_evidence. Several treatments changed together, so the isolated effect remains unknown.
+
+```jsonl
+{"query":"衛署藥製字第046732號","sources":["tw-profile"],"context":{"interactor":"magnesium hydroxide"}}
+{"query":"衛署藥製字第011061號","sources":["tw-profile"]}
+```
+
 For tramadol, query paroxetine and escitalopram separately. Match each PMID to its parent or metabolite, comparator and pain measure. Avoid ranking the drugs by p-value. A missing DOI can accompany a verified PMID and abstract fingerprint.
 
 ```jsonl

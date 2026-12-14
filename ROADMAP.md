@@ -4,6 +4,10 @@ Updated: 2026-12-14
 
 ## 長期目標
 
+[第 87 版](docs/curation.md#regimen-attribution)剩 1 群、67 組。優先找 potassium guaiacolsulfonate 原始單方研究、背景治療一致的對照或可核實的早期全文。另按證號回查 171 張未解成分。保留所有研究差異。
+
+共用藥品知識庫優先收錄會改變 Agent 回答的事實。先從兩項製劑試驗延伸至可查的製劑、途徑及族群符合條件，再把來源版本、證據類型、未解變因及停止原因傳給抗生素等下游。以同一問題在更新前後能否避免錯誤外推、能否重現原文為驗收依據。院內藥品管理與院內歷史標注不在範圍內。
+
 [第 86 版](docs/curation.md#clinical-endpoints)剩 19 群、109 組。67 組仍需查明確鹽類的排痰原始研究，另 42 組按成分查人體研究，優先 niacinamide、pentoxyverine、prosultiamine。各組保留鹽類、途徑和直接終點。
 
 [第 85 版](docs/curation.md#disposition-studies)餘 28 群、181 組缺成分研究。優先查 potassium guaiacolsulfonate 原始配方及排痰終點，另核對 PMID 31222796 的 AUC 時窗及 PMID 7104464 的比值。保留 171 張停止藥證，不能以研究連結改寫映射。

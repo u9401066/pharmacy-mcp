@@ -2568,54 +2568,25 @@ def main():
     verify_prescription(args.folder, book)
     verify_grouped_prescription(args.folder, book)
     verify_spelling(args.folder, book)
-    for name in (
-        "ergotamine",
-        "carbinoxamine",
-        "carisoprodol",
-        "orphenadrine",
-        "tramadol",
-        "diphenhydramine",
-        "mephenoxalone",
-        "apronalide",
-        "taurine",
-        "thiamine",
-        "riboflavin",
-        "thiamine disulfide",
-        "ascorbic acid",
-        "chlorzoxazone",
-        "salicylamide",
-        "chlormezanone",
+    # Each new group is checked automatically. Multi-query batches must record
+    # which original (non-broadened) search supplied each paper.
+    query_indices = {
+        "noscapine": (0, 0, 0, 1, 1, 1, 1),
+        "dextromethorphan": (0, 0, 1, 2),
+        "guaifenesin": (0, 0, 1, 2, 2),
+    }
+    for prefix, groups in (
+        ("endpoint", book.endpoint_evidence),
+        ("identity", book.identity_evidence),
+        ("regimen", book.regimen_evidence),
     ):
-        if group := book.endpoint_evidence.get(name):
-            verify_studies(
-                args.folder, group, "endpoint-" + name, (0,) * len(group.studies)
+        for name, group in groups.items():
+            indices = (
+                (0,) * len(group.studies)
+                if len(group.searches) == 1
+                else query_indices[name]
             )
-    if book.identity_evidence:
-        name = "potassium guaiacolsulfonate"
-        verify_studies(
-            args.folder, book.identity_evidence[name], "identity-" + name, (0,)
-        )
-        verify_studies(
-            args.folder,
-            book.endpoint_evidence["bromovalerylurea"],
-            "endpoint-bromovalerylurea",
-            (0, 0, 0),
-        )
-        verify_studies(
-            args.folder,
-            book.endpoint_evidence["noscapine"],
-            "endpoint-noscapine",
-            (0, 0, 0, 1, 1, 1, 1),
-        )
-    if book.endpoint_evidence:
-        for name, indices in {
-            "ethenzamide": (0,),
-            "dextromethorphan": (0, 0, 1, 2),
-            "guaifenesin": (0, 0, 1, 2, 2),
-        }.items():
-            verify_studies(
-                args.folder, book.endpoint_evidence[name], "endpoint-" + name, indices
-            )
+            verify_studies(args.folder, group, f"{prefix}-{name}", indices)
     if book.isomer_evidence:
         verify_studies(args.folder, book.isomer_evidence, "isomer", (0, 1, 1, 0, 0))
     if book.am404:

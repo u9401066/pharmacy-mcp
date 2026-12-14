@@ -1,0 +1,146 @@
+{
+  "report_sha256": "23cddb23d16ad4c396f667ab7b9147a159eb2232054a9a116ef784219c436b9a",
+  "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3",
+  "tfda43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+  "profile_sha256": "35d3afbb709199f89e6d99e4ccabe1a8312fabbe759be33d42b0f75e7b1e580b",
+  "ddi_snapshot": "48291038898233480bea4fe3b6f7e665d136db48341dc3e4f380b59a72676d6a",
+  "registry_sha256": "910fba5faca893f06f11a010fd8e9abf4cba3b73bc5866b577b08fb2d9741374",
+  "registry_pmids": [
+    "17875192",
+    "19282895"
+  ],
+  "direct_queries": 24,
+  "kinetics": [
+    {
+      "pair": [
+        "glyburide",
+        "magnesium hydroxide"
+      ],
+      "pmids": [
+        "1931470"
+      ],
+      "uncertainty": "not_assessed"
+    },
+    {
+      "pair": [
+        "dyphylline",
+        "probenecid"
+      ],
+      "pmids": [
+        "6851414"
+      ],
+      "uncertainty": "not_assessed"
+    },
+    {
+      "pair": [
+        "tramadol",
+        "paroxetine"
+      ],
+      "pmids": [
+        "15903129"
+      ],
+      "uncertainty": "not_assessed"
+    },
+    {
+      "pair": [
+        "tramadol",
+        "escitalopram"
+      ],
+      "pmids": [
+        "19710642"
+      ],
+      "uncertainty": "not_assessed"
+    },
+    {
+      "pair": [
+        "chlorzoxazone",
+        "midazolam"
+      ],
+      "pmids": [
+        "11736864",
+        "31222796"
+      ],
+      "uncertainty": "unresolved"
+    },
+    {
+      "pair": [
+        "chlorzoxazone",
+        "aspirin"
+      ],
+      "pmids": [
+        "16397290"
+      ],
+      "uncertainty": "not_assessed"
+    },
+    {
+      "pair": [
+        "chlorzoxazone",
+        "disulfiram"
+      ],
+      "pmids": [
+        "8513656"
+      ],
+      "uncertainty": "not_assessed"
+    },
+    {
+      "pair": [
+        "thiamine",
+        "trimethoprim"
+      ],
+      "pmids": [
+        "37151050"
+      ],
+      "uncertainty": "not_assessed"
+    }
+  ],
+  "table4_sha256": "fd811d64c15e63a9abcba1bfe89bd4726cef987647627fadf682e2e98c430e38",
+  "product_queries": 344,
+  "regimen_only_pmids": [
+    "19407945"
+  ],
+  "groups": {
+    "noscapine": {
+      "permits": 39,
+      "permits_sha256": "c5ad7558beac580945988bcc3e24000dc4e342f8d20220c7ddb85b77e9040d68"
+    },
+    "potassium guaiacolsulfonate": {
+      "permits": 67,
+      "permits_sha256": "e9c0f9087ab47739f0e7716ff8df79f6e2453147aaced3c7f1d5ae8b72605e52"
+    },
+    "thiamine": {
+      "permits": 35,
+      "permits_sha256": "5120018f453f9ecca6f14786acb2b9357e72652bc4825e05e3b71123d9dcaa6e"
+    },
+    "chlorzoxazone": {
+      "permits": 22,
+      "permits_sha256": "6360827795c8917fd592597d0060686943c3327ee6f2fd8c1c06e71b3c99d889"
+    },
+    "tramadol": {
+      "permits": 8,
+      "permits_sha256": "0c59be464be87760fa0b1da27282c72b3bcc1eaad85ee7c244576fcf782f8c32"
+    },
+    "glyburide": {
+      "permits": 2,
+      "permits_sha256": "82987fd1962f1ab8409e30acc7bf43bf2630c7c44a47a2443739661a28f9dd81"
+    },
+    "dyphylline": {
+      "permits": 2,
+      "permits_sha256": "4ae121f3573cefe4a2c10aca1ae70c0ddb2e68aaeff8c654edec58f4c491a344"
+    }
+  },
+  "pair_resolution": {
+    "losartan": "reported",
+    "omeprazole": "reported",
+    "warfarin": "case_signal_only",
+    "midazolam": "unknown"
+  },
+  "probe_study": "20668444",
+  "model_only_pmids": [
+    "24046330",
+    "20233183"
+  ],
+  "identity_only_pmids": [
+    "6491940"
+  ],
+  "review": "unreviewed"
+}

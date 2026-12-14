@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[第 87 版](../docs/curation.md#regimen-attribution)沿用 r12、健保 r2。證據包 2026.12.14.87 使用 formulation 待辦。研究連結 2,405/2,472。67 組仍缺可歸因的鉀鹽原始研究。查 011061 保留方案及分析資料，查 046732 分開製劑。下一步按[追查清單](../docs/architecture/audits/ddi-20261214-actions-formulation.json)核對原表與族群，另查 171 張未解藥證。
+
 最新[重取原件](../docs/architecture/audits/tw-20261214-selection-v86.json)於 2026-12-14 21:34–21:35 UTC 寫入。十份 TFDA 與健保檔皆無異動。保留現有 r12、健保 r2 索引與原始建庫日期。
 
 [第 86 版](../docs/curation.md#clinical-endpoints)使用 r12、健保 r2、證據包 2026.12.14.86 和 tramadol 待辦。19 群、109 組成分研究待補。171 張仍須停止。7 組缺原始研究，8 個終點及 7 組差異仍待追查。舊文獻的 DOI 缺值只接受有雙份 PubMed 紀錄及摘要指紋的明示 null。

@@ -91,7 +91,24 @@ class OralAUCStratum(StrictRecord):
         return self
 
 
+class FormulationArm(StrictRecord):
+    """Separate crossover experiments, each with its own within-study control."""
+
+    formulation: Literal["micronized", "non_micronized"]
+    participants: int = Field(gt=0, strict=True)
+    studied_mg: float = Field(gt=0, strict=True)
+    comparator: Text
+    absorption: Literal["faster", "increased_exposure"]
+    total_exposure: Literal["no_change_reported", "increased"]
+    auc_0_3h_fold: float | None = Field(gt=0, strict=True)
+    total_auc_fold: float | None = Field(gt=0, strict=True)
+    cmax_fold: float | None = Field(gt=0, strict=True)
+
+
 class Finding(StrictRecord):
+    formulation_arms: list[FormulationArm] | None = Field(
+        default=None, min_length=2, max_length=2
+    )
     oral_auc_strata: list[OralAUCStratum] | None = Field(default=None, min_length=2)
     kinetic_arm: KineticArm | None = None
     exposure: Exposure | None = None
@@ -135,6 +152,40 @@ class Finding(StrictRecord):
 
     @model_validator(mode="after")
     def check(self) -> Self:
+        if self.formulation_arms is not None:
+            micro, standard = self.formulation_arms
+            if (
+                self.pmid != "1931470"
+                or self.design != "human_pk_pd"
+                or self.direction != "mixed"
+                or self.kinetic_arm
+                or self.exposure
+                or self.measurements
+                or micro.comparator != standard.comparator
+                or (
+                    micro.formulation,
+                    micro.participants,
+                    micro.studied_mg,
+                    micro.absorption,
+                    micro.total_exposure,
+                )
+                != ("micronized", 7, 1.75, "faster", "no_change_reported")
+                or (micro.auc_0_3h_fold, micro.total_auc_fold, micro.cmax_fold)
+                != (None, None, None)
+                or (
+                    standard.formulation,
+                    standard.participants,
+                    standard.studied_mg,
+                    standard.absorption,
+                    standard.total_exposure,
+                )
+                != ("non_micronized", 6, 2.5, "increased_exposure", "increased")
+                or (standard.auc_0_3h_fold, standard.total_auc_fold, standard.cmax_fold)
+                != (5, 3, 3)
+            ):
+                raise ValueError("Changed glyburide formulation or study arm")
+        elif self.pmid == "1931470":
+            raise ValueError("Missing glyburide formulation arms")
         if self.oral_auc_strata is not None:
             arm = self.kinetic_arm
             doses = [s.coadministered_mg for s in self.oral_auc_strata]
@@ -261,6 +312,11 @@ class EvidenceBatch(StrictRecord):
                         "Between-study differences require multiple studies"
                     )
             for f in decision.findings:
+                if f.formulation_arms and decision.pair != (
+                    "magnesium hydroxide",
+                    "glyburide",
+                ):
+                    raise ValueError("Unrelated formulation experiment")
                 if (arm := f.kinetic_arm) and (
                     (arm.coadministered, arm.probe) != decision.pair
                     or f.design != "human_pk"

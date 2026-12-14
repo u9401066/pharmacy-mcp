@@ -20,13 +20,15 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 [Does lower active metabolite exposure mean less pain relief?](docs/architecture/ddi-evidence.md#tramadol) Follow permit 056706 through two human crossover trials. The parent drug and metabolite can move in opposite directions, and pain responses depend on the test.
 
-[Metabolic probes](docs/architecture/ddi-evidence.md#noscapine) distinguish measured ratios from warfarin predictions. [Taiwan v86](docs/curation.md#clinical-endpoints) links 2,363 of 2,472 ingredient and permit pairs to original pharmacology studies.
+[Metabolic probes](docs/architecture/ddi-evidence.md#noscapine) distinguish measured ratios from warfarin predictions. [Taiwan v87](docs/curation.md#regimen-attribution) links 2,405 of 2,472 ingredient and permit pairs to original pharmacology studies.
 
-[Replay the endpoint queries](docs/curation.md#clinical-endpoints) for 447 affected permits and 171 unresolved permits. Among the 447, 399 have an ingredient linked to human research in this batch.
+[Can agents transfer a result between formulations?](docs/architecture/ddi-evidence.md#formulation-arms) Query 046732 to separate two glyburide experiments. Query 011061 to see why a combination trial cannot identify one ingredient’s effect.
+
+[Replay the endpoint queries](docs/curation.md#regimen-attribution) for 456 affected permits and 171 unresolved permits. Among the 456, 409 have an ingredient linked to human research in this batch.
 
 [Do these two p-values compare the drugs?](docs/curation.md#isomer-evidence) Compare 049170 and 003241. Both reported PET comparisons use placebo. Keep the direct comparison unknown and isolate stereoisomer experiments from human evidence.
 
-[How many ingredients link to research?](docs/curation.md#clinical-endpoints) Among 2,472 fixed permit–ingredient pairs awaiting target review, study links increased from 1,671 to 2,363. Conflicting findings remain separate.
+[How many ingredients link to research?](docs/curation.md#regimen-attribution) Among 2,472 fixed permit–ingredient pairs awaiting target review, study links increased from 1,671 to 2,405. Conflicting findings remain separate.
 
 [What does a blank prescription field mean?](docs/curation.md#grouped-prescription) Permit 049170 has seven blank row markers. A single TFDA table heading and two insert versions explicitly give the per-capsule basis for all eight ingredients. The original fields remain blank.
 
@@ -46,7 +48,7 @@ Querying 049170 with warfarin links acetaminophen to four studies. The 300 mg st
 
 [Compare 20 US Aciphex documents](docs/architecture/ddi-evidence.md#aciphex) and see why a tenfold discrepancy in the study description remains unresolved.
 
-[Trace a Taiwan permit to an ablation trial](docs/architecture/ddi-evidence.md#ablation). The interaction graph links 119 papers. [Two studies with explicit UFH exposure](docs/architecture/ddi-evidence.md#ufh) separate postoperative bleeding from a 30-day major bleeding endpoint. Neither isolates the additional risk attributable to UFH. The source package includes a [Table 3 check](docs/architecture/ddi-evidence.md#verify-table-3) and an [offline check of the two UFH cohorts](docs/architecture/ddi-evidence.md#verify-ufh-cohorts).
+[Trace a Taiwan permit to an ablation trial](docs/architecture/ddi-evidence.md#ablation). The interaction graph links 121 papers. [Two studies with explicit UFH exposure](docs/architecture/ddi-evidence.md#ufh) separate postoperative bleeding from a 30-day major bleeding endpoint. Neither isolates the additional risk attributable to UFH. The source package includes a [Table 3 check](docs/architecture/ddi-evidence.md#verify-table-3) and an [offline check of the two UFH cohorts](docs/architecture/ddi-evidence.md#verify-ufh-cohorts).
 
 [Mechanism integrity](docs/curation.md#mechanism-integrity) covers the ordered file names and every byte of the pinned batches, including when replaying earlier results.
 
@@ -91,9 +93,9 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Historical ingredient names](docs/curation.md#material-names) can help resolve spelling discrepancies. Cancelled permits provide historical names only. A shared code cannot establish a current supplier or an equivalent dose.
 
-[December 14 export check](docs/curation.md#unchanged-exports) matched all ten TFDA files to r12 and the 225,124-row NHI index to r2. Evidence package 2026.12.14.86 adds research independently of those snapshots.
+[December 14 export check](docs/curation.md#unchanged-exports) matched all ten TFDA files to r12 and the 225,124-row NHI index to r2. Evidence package 2026.12.14.87 adds research independently of those snapshots.
 
-[Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v86.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
+[Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v87.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
 
 Interaction lookups expose `open_questions` with reasons and next steps. A linked study may still leave an endpoint unanswered.
 
@@ -107,7 +109,7 @@ The [build hook](docs/curation.md#release-compression) checks every wheel member
 
 [Taiwan pharmacology profiles](docs/agent-plugin.md#tw-profile) link exact permits to ingredient mechanisms, P0 interaction studies, local product events and versioned US references. Use the explicit `tw-profile` source with a local tw-graph/2 snapshot. Uncertain product mappings stop interpretation.
 
-[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. The [1,402-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v86.json) rose from 657 at the [v4 baseline](docs/architecture/audits/tw-profile-gaps-r4-v4.json) to 1,231 (87.80%), leaving 171 open. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
+[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. The [1,402-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v87.json) rose from 657 at the [v4 baseline](docs/architecture/audits/tw-profile-gaps-r4-v4.json) to 1,231 (87.80%), leaving 171 open. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
 
 [Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261214-r5.json) separates links from extracted records.
 

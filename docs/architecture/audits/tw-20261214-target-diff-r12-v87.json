@@ -1,0 +1,223 @@
+{
+  "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3",
+  "tfda43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+  "cohort_sha256": "f5c7998bb903eedfd94ec9b1ba5f38db78d385947852f7efcb43cd8c218ea4da",
+  "permits": 1402,
+  "reports": [
+    "c4721be0ec23238e2e92e76e9c89d985615ba3976a9257b82a33d3d93e64b8a2",
+    "23cddb23d16ad4c396f667ab7b9147a159eb2232054a9a116ef784219c436b9a"
+  ],
+  "profiles": [
+    "1c092c3c7fbaceb0be8cf7a0d22e8edc72408236eb4dcfd990ddbc7c9119593e",
+    "35d3afbb709199f89e6d99e4ccabe1a8312fabbe759be33d42b0f75e7b1e580b"
+  ],
+  "scope": "ingredient_study_links_only",
+  "members_sha256": "a536b2303f3d2a03e25ff16cd6768e2b1d325ab389074ba4368bfe29e21ef947",
+  "before": {
+    "ingredient_groups": 48,
+    "groups_with_studies": 29,
+    "distinct_pmids": 81,
+    "permits_with_any_study": 932,
+    "ingredient_permit_pairs": 2472,
+    "pairs_with_studies": 2363,
+    "material_groups_excluded": 45
+  },
+  "after": {
+    "ingredient_groups": 48,
+    "groups_with_studies": 47,
+    "distinct_pmids": 108,
+    "permits_with_any_study": 932,
+    "ingredient_permit_pairs": 2472,
+    "pairs_with_studies": 2405,
+    "material_groups_excluded": 45
+  },
+  "changes": [
+    {
+      "ingredient": "ammonium chloride",
+      "permits": 1,
+      "before": [],
+      "after": [
+        "3214123"
+      ],
+      "scope": "acid_base_response"
+    },
+    {
+      "ingredient": "bromhexine",
+      "permits": 1,
+      "before": [],
+      "after": [
+        "6897618"
+      ],
+      "scope": "route_and_absorption"
+    },
+    {
+      "ingredient": "cyanocobalamin",
+      "permits": 1,
+      "before": [],
+      "after": [
+        "1190217"
+      ],
+      "scope": "route_and_absorption"
+    },
+    {
+      "ingredient": "dimenhydrinate",
+      "permits": 1,
+      "before": [],
+      "after": [
+        "2328304"
+      ],
+      "scope": "route_and_absorption"
+    },
+    {
+      "ingredient": "dyphylline",
+      "permits": 2,
+      "before": [],
+      "after": [
+        "6851414",
+        "7229976",
+        "7309903"
+      ],
+      "scope": "renal_elimination"
+    },
+    {
+      "ingredient": "ephedrine",
+      "permits": 1,
+      "before": [],
+      "after": [
+        "973934"
+      ],
+      "scope": "route_and_absorption"
+    },
+    {
+      "ingredient": "glyburide",
+      "permits": 2,
+      "before": [],
+      "after": [
+        "1931470",
+        "6433769"
+      ],
+      "scope": "particle_size_and_absorption"
+    },
+    {
+      "ingredient": "meclizine",
+      "permits": 1,
+      "before": [],
+      "after": [
+        "21903894"
+      ],
+      "scope": "route_and_absorption"
+    },
+    {
+      "ingredient": "methyltestosterone",
+      "permits": 2,
+      "before": [],
+      "after": [
+        "3958925"
+      ],
+      "scope": "route_and_absorption"
+    },
+    {
+      "ingredient": "niacinamide",
+      "permits": 5,
+      "before": [],
+      "after": [
+        "1410588",
+        "38093631"
+      ],
+      "scope": "renal_elimination"
+    },
+    {
+      "ingredient": "pantothenic acid",
+      "permits": 2,
+      "before": [],
+      "after": [
+        "2978017",
+        "7336654"
+      ],
+      "scope": "vitamin_transport"
+    },
+    {
+      "ingredient": "pentoxyverine",
+      "permits": 5,
+      "before": [],
+      "after": [
+        "20650784"
+      ],
+      "scope": "route_and_absorption"
+    },
+    {
+      "ingredient": "phenobarbital",
+      "permits": 1,
+      "before": [],
+      "after": [
+        "7068937"
+      ],
+      "scope": "route_and_absorption"
+    },
+    {
+      "ingredient": "prosultiamine",
+      "permits": 5,
+      "before": [],
+      "after": [
+        "6500755"
+      ],
+      "scope": "disulfide_metabolism"
+    },
+    {
+      "ingredient": "pyridoxine",
+      "permits": 4,
+      "before": [],
+      "after": [
+        "19923636",
+        "24123059"
+      ],
+      "scope": "route_and_absorption"
+    },
+    {
+      "ingredient": "quinine",
+      "permits": 1,
+      "before": [],
+      "after": [
+        "7604754"
+      ],
+      "scope": "route_and_absorption"
+    },
+    {
+      "ingredient": "scopolamine",
+      "permits": 3,
+      "before": [],
+      "after": [
+        "11028944",
+        "3295650"
+      ],
+      "scope": "route_and_absorption"
+    },
+    {
+      "ingredient": "tipepidine",
+      "permits": 4,
+      "before": [],
+      "after": [
+        "33167920",
+        "37305902",
+        "38193900"
+      ],
+      "scope": "phenotype_and_prediction"
+    }
+  ],
+  "separate_contrasts": {
+    "ethenzamide": {
+      "status": "unresolved",
+      "pmid": "32147623"
+    }
+  },
+  "without_study_links": [
+    {
+      "ingredient": "potassium guaiacolsulfonate",
+      "permits": 67,
+      "next_step": "追查明確使用 potassium guaiacolsulfonate 的單方或其餘治療相同的比較試驗，核對呼吸道分泌物及清除終點。原料分析與多成分對照組均不計入。",
+      "regimen_only_pmids": [
+        "19407945"
+      ]
+    }
+  ]
+}

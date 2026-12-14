@@ -1,6 +1,35 @@
 # 交互作用機制圖譜與文獻回查
 
+## Formulation arms
+
+```jsonl
+{"query":"衛署藥製字第046732號","sources":["tw-profile"],"context":{"interactor":"magnesium hydroxide"}}
+{"query":"內衛藥製字第008544號","sources":["tw-profile"],"context":{"interactor":"probenecid"}}
+{"query":"glyburide","sources":["ddi-evidence"],"context":{"partner":"magnesium hydroxide"}}
+```
+
+[PMID 1931470](https://pubmed.ncbi.nlm.nih.gov/1931470/) 的 formulation_arms 分別記錄兩個交叉試驗，各自對照水。以下數值僅用於辨識研究條件。
+
+| glyburide 試驗 | 併用氫氧化鎂時的結果 |
+|---|---|
+| 微粒化 1.75 mg，7 人 | 吸收略快，吸收程度未見改變，沒有總 AUC 倍數。 |
+| 非微粒化 2.5 mg，6 人 | 0 至 3 小時 AUC 為對照 5 倍，總 AUC 和 Cmax 各 3 倍。 |
+
+台灣成分碼 6820600720 記載微粒化。不能轉用非微粒化研究的 3 倍，亦不能合併兩項試驗估算製劑差異或替代性。
+
+[PMID 6851414](https://pubmed.ncbi.nlm.nih.gov/6851414/) 的 12 人交叉試驗中，併 probenecid 後 dyphylline 全身清除率由 173 降為 95 mL/kg/h，半衰期由 2.57 延長至 4.88 小時。這裡的清除率是全身數值，不能指定腎清除率或特定轉運蛋白。
+
+[圖譜差異](audits/ddi-20261214-formulation.json)原有 118/125 組研究連結全數保留，新增兩組後為 120/127，119 → 121 篇。7 組缺研究連結、8 項終點、7 項差異待查。[重播](audits/tw-20261214-probes-r12-v87.json)包含 24 次直接查詢及 344 次藥證查詢。另見[不可歸因的合併療法](../curation.md#regimen-attribution)。
+
+```bash
+d=docs/architecture/audits
+uv run --locked python scripts/tw_probe_replay.py .cache/tw/r12.db .cache/p86/verified/tfda-43.csv "$d/tw-profile-gaps-r4-v87.json" .cache/probes87.json
+cmp .cache/probes87.json "$d/tw-20261214-probes-r12-v87.json"
+```
+
 ## Tramadol
+
+本節凍結重播使用 `de7f0f2`。
 
 ```jsonl
 {"query":"衛署藥製字第056706號","sources":["tw-profile"],"context":{"interactor":"paroxetine"}}
@@ -216,7 +245,7 @@ uv run --locked python scripts/ddi_label_history.py .cache/aciphex --observed 20
 - P08124 須找到 simvastatin 或其酸型實測組，其他 statin 的暴露量不能移用。
 - E3810-A001-102 須核對申辦者原報告與標示沿革。維持量相差十倍，採樣點仍不明，保留差異並停止劑量推論。
 
-[本次追查清單](audits/ddi-20261214-actions-tramadol.json)以[原始搜尋待辦](audits/ddi-20261214-tramadol-queue.json)為基線，逐一重播 15 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，六組依搜尋紀錄追查。消融研究已計入搜尋紀錄，8 項終點與 7 項差異仍未解。
+[本次追查清單](audits/ddi-20261214-actions-formulation.json)以[原始搜尋待辦](audits/ddi-20261214-formulation-queue.json)為基線，逐一重播 15 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，六組依搜尋紀錄追查。消融研究已計入搜尋紀錄，8 項終點與 7 項差異仍未解。
 
 | 後續證據 | 組數 | 判讀例 |
 |---|---:|---|
@@ -227,8 +256,8 @@ uv run --locked python scripts/ddi_label_history.py .cache/aciphex --observed 20
 | 原始查證紀錄 | 6 | apixaban 與 heparin 仍須確認實際同時暴露與出血事件分母 |
 
 ```sh
-uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-tramadol-queue.json .cache/actions.json
-cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-tramadol.json
+uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-formulation-queue.json .cache/actions.json
+cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-formulation.json
 ```
 
 輸出使用新檔名。來源清單和本機圖譜不一致、結果截斷、雙向資料不同或衝突消失時停止。新搜尋批次需另行建立 review-queue 並比較差異，保留歷史清單。藥審、表格、病例及範圍資料各自固定來源指紋。這份衍生清單保留在 Git，可由原始碼發行包重建。

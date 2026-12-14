@@ -91,6 +91,10 @@ def compare(before, after):
         if row["contrast"]:
             contrasts[row["name"]] = row["contrast"]
         prior, now = set(old["study_pmids"]), set(row["study_pmids"])
+        if now.intersection(row.get("regimen_only_pmids", [])) or now.intersection(
+            row.get("identity_only_pmids", [])
+        ):
+            raise ValueError("Non-attributable evidence counted as ingredient study")
         if prior - now:
             raise ValueError("Lost study linkage")
         if now - prior:
@@ -109,6 +113,11 @@ def compare(before, after):
                     "ingredient": row["name"],
                     "permits": len(row["permits"]),
                     "next_step": row["next_step"],
+                    **(
+                        {"regimen_only_pmids": row["regimen_only_pmids"]}
+                        if row.get("regimen_only_pmids")
+                        else {}
+                    ),
                 }
             )
     return {

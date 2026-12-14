@@ -76,8 +76,8 @@ def test_phase3_before_and_after_are_pinned():
 
 
 def test_current_binding_rejects_stale_profiles_or_hidden_open_questions():
-    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v86.json")
-    queue, _ = OPS["read"](AUDITS / "ddi-20261214-tramadol-queue.json")
+    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v87.json")
+    queue, _ = OPS["read"](AUDITS / "ddi-20261214-formulation-queue.json")
     bound = OPS["bind_current"](report, queue)
     assert bound["status"] == "bound_unreviewed"
     with pytest.raises(ValueError, match="Profile"):
@@ -244,7 +244,7 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     path = tmp_path / history.HISTORY
     path.write_bytes(history.history_bytes(AUDITS))
     latest = history.REPORTS[-1]
-    assert latest == "tw-profile-gaps-r4-v86.json"
+    assert latest == "tw-profile-gaps-r4-v87.json"
     restored, _ = OPS["read"](tmp_path / latest)
     by_permit = {row["permit"]: row for row in restored["gaps"]}
     assert "衛署藥製字第001343號" not in by_permit
@@ -1092,6 +1092,8 @@ def test_fixed_study_links_count_ingredients_without_double_counting_papers():
     (missing,) = compare(before, before)["without_study_links"]
     assert missing["ingredient"] == "B"
     for invalid, reason in [
+        ([a, dict(linked, regimen_only_pmids=["111"]), material], "Non-attributable"),
+        ([a, dict(linked, identity_only_pmids=["111"]), material], "Non-attributable"),
         ([a, linked], "target groups"),
         ([a, linked, material, material], "Duplicate"),
         ([a, dict(b, permits=["2"]), material], "target permits"),
@@ -1189,6 +1191,9 @@ def test_probe_replay_rejects_wrong_compartment_and_model_promotion(tmp_path):
         checks["check_probe"]("losartan", page, study)
     item = {
         "target": None,
+        "regimen_evidence": book.regimen_evidence[checks["MATERIAL"]].model_dump(
+            mode="json"
+        ),
         "identity_evidence": book.identity_evidence[checks["MATERIAL"]].model_dump(
             mode="json"
         ),
@@ -1199,6 +1204,14 @@ def test_probe_replay_rejects_wrong_compartment_and_model_promotion(tmp_path):
             item["identity_evidence"]["studies"][0]["abstract_sha256"],
         )
     }
+    with pytest.raises(ValueError, match="regimen"):
+        checks["check_material"](item, ref)
+    ref.add(
+        (
+            "https://pubmed.ncbi.nlm.nih.gov/19407945/",
+            item["regimen_evidence"]["studies"][0]["abstract_sha256"],
+        )
+    )
     checks["check_material"](item, ref)
     with pytest.raises(ValueError):
         checks["check_material"]({**item, "endpoint_evidence": {}}, ref)
@@ -1212,12 +1225,16 @@ def test_probe_replay_rejects_wrong_compartment_and_model_promotion(tmp_path):
         checks["check_series"](series, sources, (html, html))
 
 
-def test_probe_replay_scopes_vitamin_c_to_pack_and_declared_preparation():
+def test_probe_replay_scopes_vitamins_to_pack_salt_and_declared_preparation():
     from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
     replay = runpy.run_path(str(ROOT / "scripts/tw_endpoint_replay.py"))
     book, _ = load_profiles()
     scoped = replay["scoped_names"](book, book.endpoint_evidence)
+    assert scoped["內衛藥製字第003159號", "8810609300"] == "pyridoxine"
+    assert not replay["expected_names"](
+        "衛署藥製字第003159號", {"8810609300"}, {}, scoped
+    )
     for p, code in (
         ("衛署藥製字第057190號", "8816000102"),
         ("衛署藥輸字第024428號", "8816000130"),

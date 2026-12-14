@@ -60,6 +60,17 @@ def check_probe(partner, page, study):
 
 
 def check_material(item, refs):
+    (trial,) = item["regimen_evidence"]["studies"]
+    if (
+        trial["pmid"] != "19407945"
+        or trial["isolated_effect"] is not None
+        or trial["cointerventions"] != ["intravenous ribavirin"]
+        or (trial["exposed"], trial["comparator"], trial["participants"])
+        != (98, 108, 206)
+        or ("https://pubmed.ncbi.nlm.nih.gov/19407945/", trial["abstract_sha256"])
+        not in refs
+    ):
+        raise ValueError("Unverified regimen or isolated effect")
     identity = item["identity_evidence"]
     (paper,) = identity["studies"]
     if (
@@ -149,6 +160,8 @@ def check_series(page, refs, capture=None):
 
 
 KINETICS = {
+    ("glyburide", "magnesium hydroxide"): {"1931470"},
+    ("dyphylline", "probenecid"): {"6851414"},
     ("tramadol", "paroxetine"): {"15903129"},
     ("tramadol", "escitalopram"): {"19710642"},
     ("chlorzoxazone", "midazolam"): {"31222796", "11736864"},
@@ -196,6 +209,7 @@ async def replay(args):
         PMID not in ingredient["study_pmids"]
         or material["identity_only_pmids"] != ["6491940"]
         or material["study_pmids"]
+        or material["regimen_only_pmids"] != ["19407945"]
         or len(set(material["permits"])) != 67
         or len(set(ingredient["permits"])) != 39
     ):
@@ -347,6 +361,7 @@ async def replay(args):
             "html_sha256"
         ],
         "product_queries": len(tasks),
+        "regimen_only_pmids": material["regimen_only_pmids"],
         "groups": {
             g["name"]: {
                 "permits": len(g["permits"]),
@@ -359,6 +374,9 @@ async def replay(args):
                 material,
                 by_name["thiamine"],
                 by_name["chlorzoxazone"],
+                by_name["tramadol"],
+                by_name["glyburide"],
+                by_name["dyphylline"],
             )
         },
         "pair_resolution": {k: v["resolution"] for k, v in direct.items()},

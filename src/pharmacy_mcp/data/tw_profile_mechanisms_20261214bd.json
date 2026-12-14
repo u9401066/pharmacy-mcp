@@ -1,0 +1,1023 @@
+{
+  "version": "tw-profile/87",
+  "base_sha256": "1c092c3c7fbaceb0be8cf7a0d22e8edc72408236eb4dcfd990ddbc7c9119593e",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {},
+  "endpoint_evidence": {
+    "niacinamide": {
+      "source_type": "renal_elimination",
+      "searches": [
+        "(nicotinamide[ti] OR niacinamide[ti]) AND (pharmacokinetics[ti] OR bioavailability[ti]) AND humans[mh]"
+      ],
+      "studies": [
+        {
+          "pmid": "38093631",
+          "title": "Impact of Pregnancy on the Pharmacokinetics and Metabolism of Nicotinamide in Humans.",
+          "doi": "10.1002/cpt.3146",
+          "year": "2024",
+          "abstract_sha256": "49405e24407819c3df6de3a0aad6ce36ac51b0c43a6ac4625a59f6bb5d9155a7",
+          "observed_at": "2026-12-14T21:39:39.858709Z",
+          "scope": "abstract",
+          "study_context": "單次口服 nicotinamide，血漿觀察 24 小時，尿液收集 8 小時。",
+          "finding": "母體化合物及中間代謝物 MNA 的 AUC 組間差異未達顯著。孕婦的終末代謝物 M2PY 暴露較低（p < 0.001），腎清除率較高。",
+          "model": "human",
+          "population": "健康孕婦（24 至 33 週）及非孕女性各 6 人",
+          "participants": 12,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "nicotinamide_AUC_0_24h",
+              "comparison": "nonpregnant",
+              "stratum": "pregnant",
+              "result": "no_significant_difference",
+              "p_value": 0.43
+            },
+            {
+              "endpoint": "MNA_AUC_0_24h",
+              "comparison": "nonpregnant",
+              "stratum": "pregnant",
+              "result": "no_significant_difference",
+              "p_value": 0.515
+            },
+            {
+              "endpoint": "M2PY_AUC_0_24h",
+              "comparison": "nonpregnant",
+              "stratum": "pregnant",
+              "result": "decrease",
+              "p_value": null
+            },
+            {
+              "endpoint": "M2PY_renal_clearance",
+              "comparison": "nonpregnant",
+              "stratum": "pregnant",
+              "result": "increase",
+              "p_value": 0.002
+            }
+          ]
+        },
+        {
+          "pmid": "1410588",
+          "title": "Pharmacokinetics of nicotinamide and its effect on blood pressure, pulse and body temperature in normal human volunteers.",
+          "doi": "10.1016/0167-8140(92)90193-x",
+          "year": "1992",
+          "abstract_sha256": "59775903b0c1a919c100e3ec480d7dea196db071349785309c7dd470cc4478b6",
+          "observed_at": "2026-12-14T21:39:39.858709Z",
+          "scope": "abstract",
+          "study_context": "口服後比較不同劑量。",
+          "finding": "半衰期隨劑量增加而延長，達峰時間沒有相同趨勢。",
+          "model": "human",
+          "population": "4 名志願者",
+          "participants": 4,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "half_life",
+              "comparison": "lower dose",
+              "stratum": "higher dose",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "nicotinamide 與 nicotinic acid 不可互換。M2PY 的數據不能代替原藥，也未證實妊娠安全性或預防效果。",
+      "next_step": "查不同孕期、腎功能及重複暴露下的母體與胎兒終點。"
+    },
+    "pentoxyverine": {
+      "source_type": "route_and_absorption",
+      "searches": [
+        "(pentoxyverine[ti] OR carbetapentane[ti]) AND (pharmacokinetics[tiab] OR citrate[tiab] OR cough[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "20650784",
+          "title": "[Bioequivalence evaluation of orally disintegrating tablet of pentoxyverine citrate].",
+          "doi": null,
+          "year": "2010",
+          "abstract_sha256": "00f94ea867e653879ed9b931980ac9868bfc1c02560e6860a0d42788c7a2515e",
+          "observed_at": "2026-12-14T21:40:47.061903Z",
+          "scope": "abstract",
+          "study_context": "隨機兩期交叉，比較 pentoxyverine citrate 口崩錠及參考製劑。",
+          "finding": "作者判為生體相等。摘要列 Cmax 比值的 90% 信賴區間為 81.4% 至 138.4%，AUC0–∞ 為 86.5% 至 121.2%。保留原文數值與判語。",
+          "model": "human",
+          "population": "20 名健康男性",
+          "participants": 20,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "Cmax_ratio_90CI",
+              "comparison": "reference",
+              "stratum": "orally disintegrating tablet, 81.4%-138.4%",
+              "result": "reported",
+              "p_value": null
+            },
+            {
+              "endpoint": "AUC_inf_ratio_90CI",
+              "comparison": "reference",
+              "stratum": "orally disintegrating tablet, 86.5%-121.2%",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "未取得預設等效界值，不能獨立裁定。只適用於受試製劑，無法判斷臺灣產品的可替代性或鎮咳強度。",
+      "next_step": "核對原刊的等效界值、受試製劑、時窗和分析計畫。"
+    },
+    "prosultiamine": {
+      "source_type": "disulfide_metabolism",
+      "searches": [
+        "(prosultiamine[ti] OR thiamine propyl disulfide[ti] OR thiamine propyl disulphide[ti])"
+      ],
+      "studies": [
+        {
+          "pmid": "6500755",
+          "title": "Measurement of urinary thiamine propyl disulfide metabolites as an index of liver function.",
+          "doi": null,
+          "year": "1984",
+          "abstract_sha256": "619702d427a635c9168ef18304f229a7ab2ed814e211dbdb494f05abef07fff6",
+          "observed_at": "2026-12-14T21:40:47.604261Z",
+          "scope": "abstract",
+          "study_context": "口服 thiamine propyl disulfide，量測尿中主要代謝物 2-hydroxypropyl methyl sulfone（2HPMS）。",
+          "finding": "肝病較嚴重者尿中 2HPMS 排出量較少。作者限於腸道吸收及腎排泄功能未明顯受損者討論。",
+          "model": "human",
+          "population": "肝病患者，摘要未列人數",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "urinary_2HPMS",
+              "comparison": "less severe liver disease",
+              "stratum": "more severe liver disease",
+              "result": "decrease",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "尿中代謝物不是原藥血中濃度。勿移用至 thiamine disulfide 或 thiamine 鹽類，也不能推算肝功能調整。",
+      "next_step": "查肝病分層、腎功能、受試人數與原藥暴露。"
+    },
+    "pyridoxine": {
+      "source_type": "route_and_absorption",
+      "searches": [
+        "(pyridoxine hydrochloride[tiab] OR pyridoxine HCl[tiab]) AND (bioavailability[tiab] OR pharmacokinetics[tiab]) AND humans[mh]"
+      ],
+      "studies": [
+        {
+          "pmid": "19923636",
+          "title": "Pharmacokinetic comparison of a delayed-release combination of doxylamine succinate and pyridoxine hydrocholoride (Diclectin) and oral solutions of these drugs in healthy women of childbearing age.",
+          "doi": null,
+          "year": "2009",
+          "abstract_sha256": "9a0589f59e1824256a5151e99d5fb19cc6a579a56ac40900a4e595e024359c12",
+          "observed_at": "2026-12-14T21:39:45.508847Z",
+          "scope": "abstract",
+          "study_context": "開放隨機交叉，對比 doxylamine succinate 與 pyridoxine HCl 複方遲釋製劑及口服溶液。",
+          "finding": "作者報告吸收程度相近，兩成分達峰時間延長至溶液的 3 至 6 倍。",
+          "model": "human",
+          "population": "18 名健康非孕成年女性",
+          "participants": 18,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "Tmax",
+              "comparison": "oral solutions",
+              "stratum": "delayed release combination",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "24123059",
+          "title": "Sex differences in the pharmacokinetics and bioequivalence of the delayed-release combination of doxylamine succinate-pyridoxine hydrochloride; implications for pharmacotherapy in pregnancy.",
+          "doi": "10.1002/jcph.184",
+          "year": "2013",
+          "abstract_sha256": "5470f6f803fd8ff3494bb97554f7a31faa1018b4fbdbe623318d15a38c39791f",
+          "observed_at": "2026-12-14T21:39:45.508847Z",
+          "scope": "abstract",
+          "study_context": "同一遲釋複方分兩期測量。",
+          "finding": "女性 pyridoxine AUC0–t 較高，35 對 25 ng·h/mL（p ≤ 0.05）。",
+          "model": "human",
+          "population": "12 名男性、12 名非孕女性",
+          "participants": 24,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "pyridoxine_AUC_0_t",
+              "comparison": "men",
+              "stratum": "nonpregnant women",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "兩試驗皆未納入孕婦，不能由適應症推定孕期暴露或把遲釋結果移用到一般錠劑。",
+      "next_step": "查單方、不同釋放劑型及妊娠分期資料。"
+    },
+    "tipepidine": {
+      "source_type": "phenotype_and_prediction",
+      "searches": [
+        "tipepidine[ti] AND (hibenzate[tiab] OR pharmacokinetics[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "33167920",
+          "title": "Using the drug repositioning approach to develop a novel therapy, tipepidine hibenzate sustained-release tablet (TS-141), for children and adolescents with attention-deficit/hyperactivity disorder.",
+          "doi": "10.1186/s12888-020-02932-2",
+          "year": "2020",
+          "abstract_sha256": "d7f59539832945abfb59e8748690e62c49c33fc9bd83345b113214cb177639b4",
+          "observed_at": "2026-12-14T21:39:45.872713Z",
+          "scope": "abstract",
+          "study_context": "第一期研究緩釋製劑 TS-141 的暴露，第二期另評估 ADHD 症狀。",
+          "finding": "第一期暴露受 CYP2D6 表型影響。第二期各組自基線改善，但與安慰劑相比量表變化未達顯著。",
+          "model": "human",
+          "population": "第一期健康成人，第二期 216 名兒童及青少年隨機分派",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "plasma_exposure",
+              "comparison": "other phenotypes",
+              "stratum": "phase I, CYP2D6",
+              "result": "difference_direction_unspecified",
+              "p_value": null
+            },
+            {
+              "endpoint": "ADHD_RS_IV_J_change",
+              "comparison": "placebo",
+              "stratum": "phase II, randomized n=216",
+              "result": "no_significant_difference",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "37305902",
+          "title": "Estimation of contribution of CYP2D6 to tipepidine metabolism in humans and prolongation of the half-life of tipepidine by combination use with a CYP2D6 inhibitor in chimeric mice with humanised liver.",
+          "doi": "10.1080/00498254.2023.2224863",
+          "year": "2023",
+          "abstract_sha256": "819ed0e9a53edf4d9f4bddffe411e45fe18fd7ae8158bed50f1c91f65cdad475",
+          "observed_at": "2026-12-14T21:39:45.872713Z",
+          "scope": "abstract",
+          "study_context": "只收錄與 quinidine 併用的動物藥動學，另有體外代謝研究。",
+          "finding": "小鼠 Cmax、AUC0–t 及半衰期分別為對照的 1.5、3.2 及 3.0 倍。",
+          "model": "animal",
+          "population": "人源化肝臟小鼠",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "tipepidine_AUC_0_t",
+              "comparison": "tipepidine alone",
+              "stratum": "mouse, quinidine, 3.2-fold",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "38193900",
+          "title": "Prediction of combination effect of quinidine on the pharmacokinetics of tipepidine using a physiologically based pharmacokinetic model.",
+          "doi": "10.1080/00498254.2024.2304129",
+          "year": "2024",
+          "abstract_sha256": "2304a140f04b48a6c02901fc43a6ee1e119c5139a7494b7c26be867bfa8367f5",
+          "observed_at": "2026-12-14T21:39:45.872713Z",
+          "scope": "abstract",
+          "study_context": "模擬與 quinidine 併用。",
+          "finding": "預測 Cmax、AUC 及半衰期分別為對照的 3.4、6.6 及 2.4 倍。未提供人體併用實測值。",
+          "model": "pbpk_model",
+          "population": "日本族群的生理藥動學模型",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "tipepidine_AUC",
+              "comparison": "simulated alone",
+              "stratum": "PBPK, quinidine, 6.6-fold",
+              "result": "predicted_increase",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "人源化肝臟小鼠仍為動物，PBPK 是預測。兩組倍數不能相互驗證或當作人體實測。第一、二期分母及終點不同，不能套用於鎮咳或判定療效。",
+      "next_step": "追查明確劑型、代謝表型與併用條件下的人體藥動學試驗。"
+    },
+    "scopolamine": {
+      "source_type": "route_and_absorption",
+      "searches": [
+        "(scopolamine[ti] OR hyoscine[ti]) AND (hydrobromide[tiab] OR HBr[tiab]) AND (volunteers[tiab] OR pharmacokinetic*[tiab] OR absorption[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "11028944",
+          "title": "Effects of pH and dose on nasal absorption of scopolamine hydrobromide in human subjects.",
+          "doi": "10.1023/a:1007551927177",
+          "year": "2000",
+          "abstract_sha256": "7c629284b35b9ba63c7dd25d0bd965e82113d20315dc1e1fe23b9cf3de5cff3d",
+          "observed_at": "2026-12-14T21:40:48.189018Z",
+          "scope": "abstract",
+          "study_context": "比較 scopolamine hydrobromide 鼻用製劑不同 pH 與劑量。",
+          "finding": "0.4 mg 組在 pH 4、7、9 時平均 Tmax 依序為 26.7、15.0、8.8 分鐘。摘要文字卻說 pH 下降時 Tmax 縮短，兩者方向不同。",
+          "model": "human",
+          "population": "鼻用試驗，摘要未列人數",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "nasal_Tmax_min",
+              "comparison": "pH 4, 7, 9",
+              "stratum": "0.4 mg, 26.7 / 15.0 / 8.8, direction unresolved",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "3295650",
+          "title": "Serum antimuscarinic activity after a single dose of oral scopolamine hydrobromide solution measured by radioreceptor assay.",
+          "doi": "10.1016/0030-4220(87)90222-2",
+          "year": "1987",
+          "abstract_sha256": "da4efa98e708d5d490a70bc939a616725de0886be2025e2a42c68d26c82c37db",
+          "observed_at": "2026-12-14T21:40:48.189018Z",
+          "scope": "abstract",
+          "study_context": "單次口服氫溴酸鹽溶液，測量血清抗毒蕈鹼活性及臨床反應。",
+          "finding": "40 至 60 分鐘觀察到鎮靜及抑制唾液分泌。三小時內血清測量未能可靠評估活性。",
+          "model": "human",
+          "population": "10 名健康志願者",
+          "participants": 10,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "sedation_and_salivation",
+              "comparison": "within study",
+              "stratum": "oral solution, 40-60 min",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "鼻用研究的文字與數值不一致，不採方向結論。分開口服與鼻用。不可套用貼片或其他鹽類。",
+      "next_step": "回查原刊各 pH 組與勘誤，確認 Tmax 的方向。"
+    },
+    "dyphylline": {
+      "source_type": "renal_elimination",
+      "searches": [
+        "(dyphylline[ti] OR diprophylline[ti]) AND (clearance[tiab] OR pharmacokinetics[tiab] OR absorption[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "7229976",
+          "title": "Pharmacokinetics of dyphylline elimination by uremic patients.",
+          "doi": null,
+          "year": "1981",
+          "abstract_sha256": "6acb3db10df856e972f2a449acc838afcd2f581ea66245fd5472df707c379ccf",
+          "observed_at": "2026-12-14T21:41:21.196452Z",
+          "scope": "abstract",
+          "study_context": "比較透析時的清除與另次非透析期測量。",
+          "finding": "平均透析清除率 108.7 mL/min。透析期半衰期 3.43 至 7.62 小時，非透析期兩人為 10.6 及 13.2 小時。",
+          "model": "human",
+          "population": "4 名長期血液透析患者，其中 2 名另測非透析期",
+          "participants": 4,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "half_life_h",
+              "comparison": "separate observations",
+              "stratum": "dialysis n=4, off dialysis n=2",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "6851414",
+          "title": "Effect of probenecid on dyphylline elimination.",
+          "doi": "10.1038/clpt.1983.112",
+          "year": "1983",
+          "abstract_sha256": "5c1253714ae8c7c77390bc6cfd955d1d8bf5bc16ee57175cb8217ec223b2f474",
+          "observed_at": "2026-12-14T21:41:21.196452Z",
+          "scope": "abstract",
+          "study_context": "交叉比較單用及 probenecid 預處理後口服 dyphylline。",
+          "finding": "全身清除率由 173 降至 95 mL/kg/h，半衰期由 2.57 增至 4.88 小時。",
+          "model": "human",
+          "population": "12 人，男女各 6 名",
+          "participants": 12,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "total_body_clearance",
+              "comparison": "alone",
+              "stratum": "probenecid",
+              "result": "decrease",
+              "p_value": null
+            },
+            {
+              "endpoint": "half_life",
+              "comparison": "alone",
+              "stratum": "probenecid",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "7309903",
+          "title": "Dyphylline elimination kinetics in lactating women: blood to milk transfer.",
+          "doi": "10.1002/j.1552-4604.1981.tb01741.x",
+          "year": "1981",
+          "abstract_sha256": "4f7fc0bcd3455fec96fa866698a748a996a302a39b2f8e93973e8e3c4990e2e4",
+          "observed_at": "2026-12-14T21:41:21.196452Z",
+          "scope": "abstract",
+          "study_context": "單次臀部注射，分析乳汁與血清分布。",
+          "finding": "乳汁與血清濃度比為 2.08 ± 0.52。",
+          "model": "human",
+          "population": "20 名哺乳女性",
+          "participants": 20,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "milk_to_serum_ratio",
+              "comparison": "maternal serum",
+              "stratum": "single intragluteal dose",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "透析期與非透析期分母不同。全身清除率、透析清除率與乳汁分布不得合併。未測嬰兒臨床效果。",
+      "next_step": "核對透析器、腎功能與採樣。摘要透析液回收量 278.6 mg 與 1,000 mg 的 28.34% 不一致，追查原表。"
+    },
+    "glyburide": {
+      "source_type": "particle_size_and_absorption",
+      "searches": [
+        "(glibenclamide[ti] OR glyburide[ti]) AND (micronized[tiab] OR micronised[tiab]) AND (bioavailability[tiab] OR pharmacokinetics[tiab] OR healthy[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "1931470",
+          "title": "The effects of magnesium hydroxide on the absorption and efficacy of two glibenclamide preparations.",
+          "doi": "10.1111/j.1365-2125.1991.tb03884.x",
+          "year": "1991",
+          "abstract_sha256": "fb6c0e4be00573d8c01ee059c32dfb12b5fc33440611e5442072657895d96416",
+          "observed_at": "2026-12-14T21:40:48.908326Z",
+          "scope": "abstract",
+          "study_context": "各製劑分別比較氫氧化鎂與水。",
+          "finding": "微粒化組吸收略加快，程度與血糖反應未見改變。非微粒化組早期 AUC 為對照五倍，總 AUC 為三倍。",
+          "model": "human",
+          "population": "兩個獨立交叉試驗，微粒化組 7 人，非微粒化組 6 人",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "absorption_rate",
+              "comparison": "water",
+              "stratum": "micronized, n=7",
+              "result": "increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "extent_of_absorption",
+              "comparison": "water",
+              "stratum": "micronized, n=7",
+              "result": "no_effect_observed",
+              "p_value": null
+            },
+            {
+              "endpoint": "AUC_0_3h",
+              "comparison": "water",
+              "stratum": "non-micronized, n=6",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "6433769",
+          "title": "Pharmacokinetics and effects of glibenclamide in two formulations, HB 419 and HB 420, in type 2 diabetes.",
+          "doi": null,
+          "year": "1983",
+          "abstract_sha256": "caa3d901615f3f28fbec624844a425d64d3a38a689f7dfa8e6fa2208e47de87a",
+          "observed_at": "2026-12-14T21:40:48.908326Z",
+          "scope": "abstract",
+          "study_context": "雙盲交叉，比較微粒化 HB 420 及 HB 419，劑量不同。",
+          "finding": "HB 420 血清濃度較高，血糖、胰島素及 C-peptide 未見相應差異。",
+          "model": "human",
+          "population": "8 名第二型糖尿病患者",
+          "participants": 8,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "serum_glibenclamide",
+              "comparison": "HB 419",
+              "stratum": "HB 420",
+              "result": "increase",
+              "p_value": null
+            },
+            {
+              "endpoint": "blood_glucose",
+              "comparison": "HB 419",
+              "stratum": "HB 420",
+              "result": "no_effect_observed",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "TFDA 6820600720 登記為微粒化。不得把非微粒化製劑的倍數套用於此，也不能換算兩製劑劑量。",
+      "next_step": "核對同一粒徑、劑量、賦形劑與給藥順序的直接研究。"
+    },
+    "methyltestosterone": {
+      "source_type": "route_and_absorption",
+      "searches": [
+        "methyltestosterone[ti] AND (pharmacokinetics[tiab] OR bioavailability[tiab] OR disposition[tiab] OR excretion[tiab]) AND humans[mh]"
+      ],
+      "studies": [
+        {
+          "pmid": "3958925",
+          "title": "Stable-isotope methodology in the bioavailability study of 17 alpha-methyltestosterone using gas chromatography-mass spectrometry.",
+          "doi": "10.1002/jps.2600750212",
+          "year": "1986",
+          "abstract_sha256": "8bea04f04b9d1db2eef02c9ed2ec18fa41deae0914d180450151ad69d251a86a",
+          "observed_at": "2026-12-14T21:41:22.002110Z",
+          "scope": "abstract",
+          "study_context": "同時口服錠劑及以穩定同位素標記的溶液。",
+          "finding": "兩者吸收程度相近，摘要未列等效界值。",
+          "model": "human",
+          "population": "8 名健康男性",
+          "participants": 8,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "extent_of_absorption",
+              "comparison": "labelled solution",
+              "stratum": "oral tablet",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "同位素比較不能證明其他劑型可替代或長期效果。",
+      "next_step": "核對完整區間及製劑資料。"
+    },
+    "pantothenic acid": {
+      "source_type": "vitamin_transport",
+      "searches": [
+        "(\"calcium pantothenate\"[tiab] OR \"calcium d-pantothenate\"[tiab] OR \"calcium pantothenate\"[ti]) AND (patients[tiab] OR volunteers[tiab] OR excretion[tiab] OR subjects[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "7336654",
+          "title": "[Pantothenic acid biotransformation in human vitamin deficiency].",
+          "doi": null,
+          "year": "1981",
+          "abstract_sha256": "750fd92304f3f6914781a7d2f366ce9bbf5798956630a82b18c41669ccd49012",
+          "observed_at": "2026-12-14T21:42:21.531396Z",
+          "scope": "abstract",
+          "study_context": "口服或肌注 calcium pantothenate，觀察白血球及尿液。",
+          "finding": "兩組白血球內指標於 6 小時內上升。尿中排出時間分布不同，未列個別途徑的分組人數。",
+          "model": "human",
+          "population": "42 名供者與 25 名慢性酒精使用患者",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "leukocyte_CoA",
+              "comparison": "before loading",
+              "stratum": "within 6 h",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        },
+        {
+          "pmid": "2978017",
+          "title": "[Effect of a diet containing calcium pantothenate on urinary vitamin excretion and on the liver and kidney total pantothenic acid level in rats].",
+          "doi": null,
+          "year": "1988",
+          "abstract_sha256": "81039f574864e41155cef32d9628d564c647821f7b15c0827d340b6cc3e7892c",
+          "observed_at": "2026-12-14T21:42:21.531396Z",
+          "scope": "abstract",
+          "study_context": "比較不同飲食含量。",
+          "finding": "最高含量組的尿中排出量較大，肝腎含量各組相近。",
+          "model": "animal",
+          "population": "4 組成年大鼠，每組 5 隻",
+          "participants": null,
+          "count_basis": null,
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "urinary_pantothenic_acid",
+              "comparison": "lowest intake",
+              "stratum": "highest intake",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "登記列是鈣鹽。不能從名稱或動物飲食結果補入游離酸當量，也不能合併不同途徑。",
+      "next_step": "核對化學型態、製劑標示基準與各途徑人數。"
+    },
+    "ammonium chloride": {
+      "source_type": "acid_base_response",
+      "searches": [
+        "ammonium chloride[ti] AND (acidosis[tiab] OR acidification[tiab]) AND (healthy[tiab] OR volunteers[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "3214123",
+          "title": "The acidification response of normal subjects to ammonium chloride using a 3-day loading test.",
+          "doi": "10.1177/000456328802500414",
+          "year": "1988",
+          "abstract_sha256": "cc643c74ec53c89ae95d80f778533436798857f7a440d6bf47277f179e8fef68",
+          "observed_at": "2026-12-14T21:41:47.112652Z",
+          "scope": "abstract",
+          "study_context": "三日負荷後第 4 日空腹採樣，尿液數值校正體表面積。",
+          "finding": "尿淨酸排出與尿磷酸鹽、可滴定酸及銨呈正相關。",
+          "model": "human",
+          "population": "16 名健康受試者",
+          "participants": 16,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "urinary_net_acid_secretion",
+              "comparison": "correlation analysis",
+              "stratum": "day 4",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "酸化試驗不能驗證祛痰作用或腎病患者安全性。",
+      "next_step": "另查呼吸道直接效應及腎功能分層。"
+    },
+    "bromhexine": {
+      "source_type": "route_and_absorption",
+      "searches": [
+        "bromhexine[ti] AND (mucociliary[tiab] OR sputum[tiab] OR pharmacokinetics[tiab]) AND humans[mh]"
+      ],
+      "studies": [
+        {
+          "pmid": "6897618",
+          "title": "Bioavailability of bromhexine tablets and preliminary pharmacokinetics in humans.",
+          "doi": "10.1002/bdd.2510030407",
+          "year": "1982",
+          "abstract_sha256": "8c54a9d10aa8a0b7299e5784b1414ae5c982f7fc4082403e205d77e2d636be45",
+          "observed_at": "2026-12-14T21:41:21.620049Z",
+          "scope": "abstract",
+          "study_context": "兩期交叉比較兩種鹽酸鹽錠劑，血漿觀察 4 小時。",
+          "finding": "兩製劑的峰值、達峰時間及 AUC 未見顯著差異。首渡與半衰期估算限四人。",
+          "model": "human",
+          "population": "10 名志願者，其中 4 人另分析尿液",
+          "participants": 10,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "Cmax_Tmax_AUC",
+              "comparison": "Bisolvon",
+              "stratum": "Bromhexin DAK",
+              "result": "no_significant_difference",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "血漿比較不能證明排痰效應、臺灣產品等效或代謝物貢獻。",
+      "next_step": "回查 PMID 4819770 的黏液清除研究，現有摘要欄空白。"
+    },
+    "cyanocobalamin": {
+      "source_type": "route_and_absorption",
+      "searches": [
+        "cyanocobalamin[ti] AND (absorption[ti] OR pharmacokinetics[ti] OR bioavailability[ti]) AND humans[mh]"
+      ],
+      "studies": [
+        {
+          "pmid": "1190217",
+          "title": "Comparison of the bioavailability of cyanocobalamin from capsule and liquid dosage forms.",
+          "doi": null,
+          "year": "1975",
+          "abstract_sha256": "a054898b705e2093977944a8d2478168e6b15a9b5ed1ecceab722b2f91898412",
+          "observed_at": "2026-12-14T21:41:47.427209Z",
+          "scope": "abstract",
+          "study_context": "同時給予不同同位素標記的膠囊與液體。",
+          "finding": "液體組標記物排出較高，研究以排出作為吸收指標。",
+          "model": "human",
+          "population": "42 名受試者",
+          "participants": 42,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "tracer_excretion",
+              "comparison": "capsule",
+              "stratum": "liquid",
+              "result": "increase",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "排出量是間接指標，不能推論臨床缺乏改善、注射劑暴露或不同 B12 型態等效。",
+      "next_step": "查絕對吸收及長期血液指標。"
+    },
+    "dimenhydrinate": {
+      "source_type": "route_and_absorption",
+      "searches": [
+        "dimenhydrinate[ti] AND (pharmacokinetics[tiab] OR bioavailability[tiab] OR plasma[tiab]) AND humans[mh]"
+      ],
+      "studies": [
+        {
+          "pmid": "2328304",
+          "title": "Diphenhydramine kinetics following intravenous, oral, and sublingual dimenhydrinate administration.",
+          "doi": "10.1002/bdd.2510110302",
+          "year": "1990",
+          "abstract_sha256": "5fa65328ffaf2b0cbf2e913083e411a4037df3129501f68620b5dd059cc64473",
+          "observed_at": "2026-12-14T21:41:47.860801Z",
+          "scope": "abstract",
+          "study_context": "隨機順序給予 dimenhydrinate，分別口服、舌下及靜注。量測 diphenhydramine。",
+          "finding": "口服與舌下的 diphenhydramine 峰值及 AUC 差異未達顯著。",
+          "model": "human",
+          "population": "8 名健康志願者",
+          "participants": 8,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "diphenhydramine_AUC",
+              "comparison": "oral dimenhydrinate",
+              "stratum": "sublingual dimenhydrinate",
+              "result": "no_significant_difference",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "分析物不同於給予的藥品。不得移植單用 diphenhydramine 的 PET 占有率或換算相同毫克。",
+      "next_step": "另查對應製劑的暈動症與嗜睡終點。"
+    },
+    "ephedrine": {
+      "source_type": "route_and_absorption",
+      "searches": [
+        "ephedrine[ti] AND (ephedrine hydrochloride[tiab] OR ephedrine HCl[tiab]) AND (pharmacokinetics[tiab] OR bioavailability[tiab]) AND humans[mh]"
+      ],
+      "studies": [
+        {
+          "pmid": "973934",
+          "title": "The pharmacokinetics of ephedrine after oral dosage in asthmatics receiving acute and chronic treatment.",
+          "doi": "10.1111/j.1365-2125.1976.tb00579.x",
+          "year": "1976",
+          "abstract_sha256": "7ac3d7de941725aa11c6e9a247602ecffa7e0803b2351c05b42bce9aa3854f48",
+          "observed_at": "2026-12-14T21:41:48.230527Z",
+          "scope": "abstract",
+          "study_context": "研究 ephedrine hydrochloride 單用與合併給藥，在持續治療前後評估。",
+          "finding": "受試者內的藥動學參數未見顯著改變。",
+          "model": "human",
+          "population": "10 名氣喘患者",
+          "participants": 10,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "within_person_kinetics",
+              "comparison": "before chronic treatment",
+              "stratum": "after chronic treatment",
+              "result": "no_significant_difference",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "不能據此排除耐受、交互作用或推論麻黃製品等效。",
+      "next_step": "另查各組分母及直接藥效終點。"
+    },
+    "meclizine": {
+      "source_type": "route_and_absorption",
+      "searches": [
+        "meclizine[ti] AND (pharmacokinetics[tiab] OR meclizine hydrochloride[tiab]) AND humans[mh]"
+      ],
+      "studies": [
+        {
+          "pmid": "21903894",
+          "title": "Meclizine metabolism and pharmacokinetics: formulation on its absorption.",
+          "doi": "10.1177/0091270011414575",
+          "year": "2012",
+          "abstract_sha256": "985c4533898f43c07be3e2cc4a1e7cf8fa99d20a03110a686a590c66d1f71323",
+          "observed_at": "2026-12-14T21:41:48.710815Z",
+          "scope": "abstract",
+          "study_context": "比較 meclizine 混懸液及口服錠，另有體外代謝研究。",
+          "finding": "混懸液達峰較快，AUC 未見顯著差異。CYP2D6 主要來自體外資料。",
+          "model": "human",
+          "population": "20 名健康志願者",
+          "participants": 20,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "Tmax",
+              "comparison": "oral tablet",
+              "stratum": "suspension",
+              "result": "decrease",
+              "p_value": null
+            },
+            {
+              "endpoint": "AUC_0_24h",
+              "comparison": "oral tablet",
+              "stratum": "suspension",
+              "result": "no_significant_difference",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "達峰較快不能證明臨床起效較快，摘要未確認登記鹽型或臺灣製劑。",
+      "next_step": "核對原文製劑與鹽型並查暈動症症狀時間。"
+    },
+    "phenobarbital": {
+      "source_type": "route_and_absorption",
+      "searches": [
+        "phenobarbital[ti] AND (bioavailability[ti] OR pharmacokinetics[ti]) AND (volunteers[tiab] OR healthy[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "7068937",
+          "title": "Phenobarbital pharmacokinetics and bioavailability in adults.",
+          "doi": "10.1002/j.1552-4604.1982.tb02662.x",
+          "year": "1982",
+          "abstract_sha256": "5bf1e8b4ce7ec65a6fbc665150a0dd84aa77c87317e3a469bf019aae4c7db7d9",
+          "observed_at": "2026-12-14T21:41:49.029610Z",
+          "scope": "abstract",
+          "study_context": "口服錠與靜脈給藥後追蹤血清濃度 21 天。",
+          "finding": "研究報告錠劑校正後絕對生體可用率 94.9%，口服平均排除半衰期 5.1 天。",
+          "model": "human",
+          "population": "6 名健康成人",
+          "participants": 6,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "adjusted_absolute_bioavailability",
+              "comparison": "intravenous",
+              "stratum": "tablet",
+              "result": "reported",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "單次研究不評估長期酵素誘導、個別清除或替代劑量。",
+      "next_step": "查重複給藥及肝腎功能條件。"
+    },
+    "quinine": {
+      "source_type": "route_and_absorption",
+      "searches": [
+        "quinine[ti] AND (quinine sulfate[tiab] OR quinine sulphate[tiab]) AND (pharmacokinetics[tiab] OR bioavailability[tiab]) AND humans[mh]"
+      ],
+      "studies": [
+        {
+          "pmid": "7604754",
+          "title": "Bioavailability of sulphate and dihydrochloride salts of quinine.",
+          "doi": null,
+          "year": "1994",
+          "abstract_sha256": "e164b83c3fd5fb7d3be21547f6a2a322274a977dc6797d313353ef49d4b2b072",
+          "observed_at": "2026-12-14T21:41:49.508903Z",
+          "scope": "abstract",
+          "study_context": "隨機交叉，比較硫酸鹽膠囊及二鹽酸鹽一般錠。",
+          "finding": "峰值、達峰時間與 AUC 未見顯著差異。另有一款硫酸鹽糖衣錠未檢出 quinine。",
+          "model": "human",
+          "population": "6 名健康男性",
+          "participants": 6,
+          "count_basis": "studied",
+          "trial": null,
+          "observations": [
+            {
+              "endpoint": "Cmax_Tmax_AUC",
+              "comparison": "dihydrochloride plain tablet",
+              "stratum": "sulfate capsule",
+              "result": "no_significant_difference",
+              "p_value": null
+            }
+          ]
+        }
+      ],
+      "clinical_target": null,
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "特定糖衣錠的品質問題不可移用到其他產品。未顯著不代表不同鹽類等效。",
+      "next_step": "核對受試批號、含量基準及分析方法。"
+    }
+  },
+  "regimen_evidence": {
+    "potassium guaiacolsulfonate": {
+      "source_type": "regimen_only",
+      "searches": [
+        "(guaiacolsulfonate[tiab] OR guaiacolsulphonate[tiab] OR guaiacol sulfonate[tiab] OR potassium sulfoguaiacol[tiab] OR potassium guaiacolsulfonate[tiab] OR potassium guaiacol sulphonate[tiab] OR sulfoguaiacol[tiab] OR sulphoguaiacol[tiab])"
+      ],
+      "studies": [
+        {
+          "pmid": "19407945",
+          "title": "Evaluation by survival analysis on effect of traditional Chinese medicine in treating children with respiratory syncytial viral pneumonia of phlegm-heat blocking Fei syndrome.",
+          "doi": "10.1007/s11655-009-0095-y",
+          "year": "2009",
+          "abstract_sha256": "48a65cb49b671821ace8d09929b2a98e9e611a33eeeffe309034d59a6d2b4122",
+          "observed_at": "2026-12-14T21:41:49.810089Z",
+          "scope": "abstract",
+          "study_context": "兒童呼吸道融合病毒肺炎特定證型，多中心隨機試驗。對照組 98 人口服 potassium guaiacol sulfonate 並靜脈使用 ribavirin，另一組接受兩種不同藥物。",
+          "finding": "研究比較兩個完整方案，包含咳嗽、多痰等症狀開始改善時間。無法分離鉀鹽單獨貢獻。",
+          "participants": 206,
+          "exposed": 98,
+          "comparator": 108,
+          "cointerventions": [
+            "intravenous ribavirin"
+          ],
+          "comparator_regimen": [
+            "intravenous Qingkailing injection",
+            "oral Ertong Qingfei liquid"
+          ],
+          "isolated_effect": null
+        }
+      ],
+      "product_effect": "not_established",
+      "review": "unreviewed",
+      "limitation": "只有含此鉀鹽的對照方案，兩組同時改變多個成分。不能歸因於單一成分、推定併用交互作用或套用於臺灣產品。",
+      "next_step": "追查明確使用 potassium guaiacolsulfonate 的單方或其餘治療相同的比較試驗，核對呼吸道分泌物及清除終點。原料分析與多成分對照組均不計入。"
+    }
+  }
+}
