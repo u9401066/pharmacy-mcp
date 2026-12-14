@@ -22,6 +22,7 @@ from pharmacy_mcp.domain.models.response import (
 )
 from pharmacy_mcp.domain.models.tw_core import valid_code
 from pharmacy_mcp.infrastructure.providers.registry import ProviderRegistry
+from pharmacy_mcp.infrastructure.query_slots import host_slot
 
 
 class UnifiedQueryService:
@@ -36,6 +37,7 @@ class UnifiedQueryService:
         max_providers: int | None = None,
     ) -> None:
         self.registry = registry
+        self.slot_dir = settings.query_slot_dir
         self.max_inflight = settings.query_max_inflight
         self._slots = asyncio.BoundedSemaphore(self.max_inflight)
         self.provider_timeout = (
@@ -129,19 +131,32 @@ class UnifiedQueryService:
         # On this event loop a non-contended acquire completes without yielding.
         # Reject overflow before spawning tasks. No unbounded backlog of agents.
         if self._slots.locked():
-            return ServiceResult(
-                status=ResponseStatus.ERROR,
-                data={"providers_queried": [], "provider_results": {}},
-                errors=[
-                    ErrorDetail(
-                        code="query_busy",
-                        message="Shared query capacity reached.",
-                        retryable=True,
-                    )
-                ],
-            )
+            return self._unavailable()
         async with self._slots:
-            return await self._execute(text, capabilities, sources, limit, context)
+            with host_slot(self.slot_dir) as admitted:
+                if admitted is None:
+                    return self._unavailable(configuration_error=True)
+                if not admitted:
+                    return self._unavailable()
+                return await self._execute(text, capabilities, sources, limit, context)
+
+    @staticmethod
+    def _unavailable(*, configuration_error: bool = False) -> ServiceResult:
+        return ServiceResult(
+            status=ResponseStatus.ERROR,
+            data={"providers_queried": [], "provider_results": {}},
+            errors=[
+                ErrorDetail(
+                    code="query_capacity_unavailable"
+                    if configuration_error
+                    else "query_busy",
+                    message="Shared query capacity unavailable."
+                    if configuration_error
+                    else "Shared query capacity reached.",
+                    retryable=not configuration_error,
+                )
+            ],
+        )
 
     async def _execute(
         self,

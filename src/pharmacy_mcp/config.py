@@ -71,6 +71,7 @@ class Settings(BaseSettings):
     request_timeout: int = 30
     max_retries: int = 3
     provider_timeout_seconds: float = 20.0
+    query_slot_dir: str | None = None
     query_max_inflight: int = Field(default=16, ge=1, le=512)
     fhir_max_parallel: int = Field(default=4, ge=1, le=64)
     provider_max_parallel: int = Field(default=6, ge=1, le=64)

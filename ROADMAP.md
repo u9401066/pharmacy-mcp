@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated: 2026-12-13
+Updated: 2026-12-14
 
 ## 長期目標
 
@@ -35,6 +35,8 @@ B 的分母按藥證、成分、藥物配對、終點及文獻分列。連結、
 [第二版固定分母](docs/architecture/audits/tw-profile-gaps-r4-v2.json)由 237 增至 276 張完整映射，無退步。[新群組](docs/architecture/audits/tw-profile-expanded-r4-v2.json)有 15 張仍須停止。下一輪優先核對 atorvastatin 和 pitavastatin 的鹽型與水合物，另列 acetaminophen、caffeine 及 bempedoic acid。
 
 ## 院區多 Agent 共用
+
+- [x] 第二期提供 Linux 同主機共用名額與離線故障回復測例，合成 HTTP 保留院內碼、跨筆參照與分頁的停止條件。
 
 - [x] 查核 TW Core IG 1.0.0 藥品資源與代碼。以本機合成 FHIR HTTP 驗證 MCP 銜接台灣藥證與藥理查詢、並行病人範圍隔離、背壓與取消。
 - [x] 以合成醫囑與調劑實測健保碼到本機品項及成分，核對日期邊界、同碼衝突與禁止模糊回填。

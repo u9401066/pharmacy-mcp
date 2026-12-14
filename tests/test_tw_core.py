@@ -53,12 +53,13 @@ def loopback():
             self.end_headers()
             self.wfile.write(json.dumps(payload).encode())
 
-        def search(self, r):
+        def search(self, r, links=None):
             self.respond(
                 {
                     "resourceType": "Bundle",
                     "type": "searchset",
                     "entry": [{"resource": r}],
+                    "link": links or [],
                 }
             )
 
@@ -121,6 +122,38 @@ def loopback():
             identifier = subject.split("/")[1]
             assert self.headers["Authorization"] == "Bearer synthetic-" + identifier
             code = "A000015421" if identifier == "one" else "B000015421"
+            if identifier in {"local", "ref", "next", "broken"}:
+                item = {"resourceType": kind, "subject": {"reference": subject}}
+                links = []
+                if identifier == "ref":
+                    item["medicationReference"] = {
+                        "reference": "Medication/private-id",
+                        "display": "private-note",
+                    }
+                elif identifier == "local":
+                    item["medicationCodeableConcept"] = {
+                        "coding": [
+                            {
+                                "system": "https://example.invalid/site",
+                                "code": "A000015421",
+                            }
+                        ],
+                        "text": PERMIT,
+                    }
+                else:
+                    item["medicationCodeableConcept"] = concept("nhi", code)
+                    links = (
+                        [
+                            {
+                                "relation": "next",
+                                "url": "https://example.invalid/private-cursor",
+                            }
+                        ]
+                        if identifier == "next"
+                        else [{"url": "https://example.invalid/private-cursor"}]
+                    )
+                self.search(item, links)
+                return
             if identifier == "mismatch":
                 subject = "Patient/other"
             self.search(
@@ -331,6 +364,46 @@ async def test_patient_grants_are_isolated_and_expire(loopback, monkeypatch, tmp
     )
     assert (await query("MedicationStatement")).errors[0].code == "fhir_access_denied"
     assert len(seen) == 6
+
+
+@pytest.mark.asyncio
+async def test_loopback_stops_at_unknown_system_external_reference_or_page(loopback):
+    base, seen = loopback
+    kind = "MedicationRequest"
+    registry = ProviderRegistry()
+    registry.register(FHIRKnowledgeProvider(FHIRClient(base)))
+    harness = PharmacyHarness(registry)
+    for subject, expected in [
+        ("local", "unknown_system"),
+        ("ref", "unresolved_reference"),
+        ("next", "candidate"),
+        ("broken", None),
+    ]:
+        grant = PatientGrant(
+            base,
+            subject,
+            frozenset({kind}),
+            SecretStr("synthetic-" + subject),
+            time.time() + 60,
+        )
+        with patient_scope(grant):
+            result = await harness.query(
+                "medications", sources=["fhir"], context={"tw_core": kind}
+            )
+        assert (
+            "private-" not in result.model_dump_json()
+            and PERMIT not in result.model_dump_json()
+        )
+        if not expected:
+            assert result.errors[0].code == "fhir_contract_mismatch"
+            continue
+        assert result.status == "partial"
+        data = result.data["provider_results"]["fhir"]
+        assert data["has_next"] is (subject == "next")
+        row = data["results"][0]
+        assert row["resolution"] == expected
+        assert bool(row["lookups"]) is (subject == "next")
+    assert seen == ["/r4/metadata", "/r4/MedicationRequest/_search"] * 4
 
 
 def test_reference_and_conflicting_identifiers_stop():

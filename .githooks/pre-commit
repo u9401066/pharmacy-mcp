@@ -11,7 +11,7 @@ while IFS= read -r -d '' path; do
     esac
     case "$path" in
         tests/test_*.py) tests+=("$path") ;;
-        src/*/providers/*.py|src/*/models/provider.py) tests+=(tests/test_unified_query.py) ;;
+        src/*/query_slots.py|src/*/providers/*.py|src/*/models/provider.py) tests+=(tests/test_unified_query.py) ;;
         src/*/nhi.py|src/*/nhi_index.py|src/*/taiwan_drug.py)
             tests+=(tests/test_nhi_index.py tests/test_taiwan_api.py tests/test_legacy_gateways.py::test_taiwan_service_routes_all_atomic_query_modes) ;;
         src/*/interaction.py|src/*/ddi*.py|src/*/data/ddi*.json) tests+=(tests/test_interaction_simulation.py) ;;

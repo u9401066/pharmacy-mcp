@@ -138,6 +138,24 @@ with patient_scope(grant):
 
 部署時在同一事件迴圈重用一個 Harness。MCP 的共用查詢服務使用相同限制。不同 stdio、worker、pod 及其他工具各有自己的邊界，院區總量不能直接套用單程序數字。
 
+### 同主機多程序共用名額
+
+Linux 可選設 `PHARMACY_MCP_QUERY_SLOT_DIR`。由部署者在受信任的本機檔案系統預先建立唯讀名額檔。下例在服務啟動前，為同一帳號的程序配置四個名額。請在所有程序沿用相同的絕對路徑及同一組實體檔案。
+
+```bash
+install -d -m 700 /run/pharmacy/query-slots
+for n in 0 1 2 3; do
+  install -m 600 /dev/null "/run/pharmacy/query-slots/$n.slot"
+done
+export PHARMACY_MCP_QUERY_SLOT_DIR=/run/pharmacy/query-slots
+```
+
+- 只在停機且目錄為空時建立。從 0 連號，第一個缺號即截止，最多 512 個。執行中不可移除、替換檔案或改掛載，避免不同程序鎖到不同 inode。先建立 worker 再受理查詢，持鎖時禁止 fork。
+- 統一查詢先取單實例名額，再以非阻塞 flock 取一個主機名額。請求完成、取消、逾時或持有程序死亡時釋放。檔案不寫入請求內容。額滿回傳可重試的 `query_busy`，宿主應限制重試並退避。目錄不存在、缺第 0 格、權限不安全或平台不支援時回傳 `query_capacity_unavailable`。未設定時只套用實例限制。
+- 此限制計算統一查詢，無法限制單次查詢的全部下游請求或已在背景執行的同步工作。僅適用同主機可信程序，禁止使用網路檔案系統。多主機總量、每個 Agent 的公平配額、未經此入口的工具和上游 HTTP 都需另設閘道。
+- `tests/test_unified_query.py` 使用另一個程序占用名額，驗證拒絕、程序終止後回復、不同實例取消和逾時。合成 HTTP 另驗證僅有院內碼、跨筆 Medication 參照均停止，分頁只保留本頁及 has_next，禁止轉交游標。分頁連結缺欄位時拒絕整筆回應。
+
+
 ### 實測與上線前清單
 
 本機 `tests/test_tw_core.py` 以隨機埠啟動合成 R4 伺服器，僅監聽 127.0.0.1。MCP SDK stdio 客戶端經 HTTP 讀 metadata 和 Medication，另以本機圖譜核對成分及未解終點。病人情境以共用 Python Harness 並行重播。固定測試日為民國 115 年 12 月 13 日。兩筆合成病人授權分別查醫囑及調劑，再以回傳的 context 查本機健保索引。A 碼恰為有效末日，回傳 SYNTHETIC-A。B 碼過期且僅於其他產品成分欄命中，回傳 no_current_match。另驗證同碼同價不同成分停止。HTTP 明文僅供本機合成測例，院內必須驗證 HTTPS。只依暫存 pre-commit 驗收。測例無須外部帳密或真實病歷。

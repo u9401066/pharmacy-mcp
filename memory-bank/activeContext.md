@@ -1,12 +1,12 @@
 # Active Context
 
-Updated: 2026-12-13
+Updated: 2026-12-14
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
 先讀 AGENTS.md、ROADMAP.md 與 docs/agent-evaluation.md。工程基線 92f9afc。九類 100 題為目標，尚無可比的 Agent 效益結果。公開校準與正式題庫分開，不能以系統回應自訂標準答案。交接需列出 A 的案例與反例、B 的固定分母差異、評測就緒程度、未解項和下一步。日常驗收限本機 staged pre-commit，不跑基準。
 
-新增院區共用目標。先讀 docs/fhir.md。TW Core 1.0.0、R4.0.1 藥品代碼接台灣來源。病人查詢限定可信宿主逐次綁定，禁用工具參數傳入病人 ID。共用服務與 HTTP 並行限制只在單實例有效。健保碼第二次查詢須攜帶 lookups 的 context.nhi_exact=true，拒絕跨來源和模糊搜尋。只讀取當日有效品項，禁止回推醫囑當日的歷史給付。未驗證院內授權、完整病歷與多程序吞吐。
+新增院區共用目標。先讀 docs/fhir.md。TW Core 1.0.0、R4.0.1 藥品代碼接台灣來源。病人查詢限定可信宿主逐次綁定，禁用工具參數傳入病人 ID。第二期自 5d6527f 接續。可用 PHARMACY_MCP_QUERY_SLOT_DIR 啟用 Linux 同主機跨程序上限。HTTP 限制仍為單實例。健保碼第二次查詢須攜帶 lookups 的 context.nhi_exact=true，拒絕跨來源和模糊搜尋。只讀取當日有效品項，禁止回推醫囑當日的歷史給付。未驗證院內授權、完整病歷與多程序吞吐。
 
 tw-profile/2 載入凍結 v1 加 10 種成分機制，來源 9 份美國及 1 份歐盟仿單，均限成分層級且未審。15 組碼名固定 276 張由 237 增至 276 張完整，無退步。25 組碼名的擴大群組 357/372，15 張仍停止。下一輪用 scripts/tw_profile_gaps.py --baseline docs/architecture/audits/tw-profile-expanded-r4-v2.json。未改動 8 個研究終點或 6 組未解差異。
 

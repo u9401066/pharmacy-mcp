@@ -125,6 +125,16 @@ async def search_tw_core(
         or len(entries) > limit
     ):
         raise ValueError("Invalid search response")
+    links = bundle.get("link", [])
+    if not isinstance(links, list) or any(
+        not isinstance(link, dict)
+        or not isinstance(link.get("relation"), str)
+        or not link["relation"].strip()
+        or not isinstance(link.get("url"), str)
+        or not link["url"].strip()
+        for link in links
+    ):
+        raise ValueError("Invalid bundle links")
     results = []
     for entry in entries:
         r = entry["resource"]
@@ -143,5 +153,5 @@ async def search_tw_core(
         "fhir_version": "4.0.1",
         "tw_core_ig": "1.0.0",
         "results": results,
-        "has_next": any(x.get("relation") == "next" for x in bundle.get("link", [])),
+        "has_next": any(x.get("relation") == "next" for x in links),
     }

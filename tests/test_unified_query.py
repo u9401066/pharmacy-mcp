@@ -1,6 +1,7 @@
 """Tests for provider discovery and the unified query orchestrator."""
 
 import asyncio
+import sys
 from typing import Any
 
 import pytest
@@ -435,3 +436,80 @@ async def test_fhir_context_never_fans_out_to_other_providers():
         assert response.errors[0].code == "invalid_fhir_context"
         assert "hidden" not in response.model_dump_json()
     assert public.calls == 0
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="Linux host slots")
+@pytest.mark.asyncio
+async def test_shared_host_slots_crash_recovery_and_isolation(tmp_path, monkeypatch):
+    from pharmacy_mcp.config import settings
+
+    pool = tmp_path / "pool"
+    pool.mkdir(mode=0o700)
+    monkeypatch.setattr(settings, "query_slot_dir", str(pool))
+    registry = ProviderRegistry()
+    provider = FakeProvider("local")
+    registry.register(provider)
+    service = UnifiedQueryService(registry)
+    invalid = await service.query(text="private")
+    assert invalid.errors[0].code == "query_capacity_unavailable"
+    assert not invalid.errors[0].retryable and not provider.calls
+    (pool / "0.slot").touch(mode=0o600)
+    worker = await asyncio.create_subprocess_exec(
+        sys.executable,
+        "-c",
+        """import sys
+from pharmacy_mcp.infrastructure.query_slots import host_slot
+with host_slot(sys.argv[1]) as admitted:
+    print(admitted, flush=True)
+    sys.stdin.read()
+""",
+        str(pool),
+        stdin=asyncio.subprocess.PIPE,
+        stdout=asyncio.subprocess.PIPE,
+    )
+    try:
+        assert await asyncio.wait_for(worker.stdout.readline(), 10) == b"True\n"
+        blocked = await service.query(text="private")
+        assert blocked.errors[0].code == "query_busy" and blocked.errors[0].retryable
+        assert not provider.calls and "private" not in str(blocked.data)
+    finally:
+        if worker.returncode is None:
+            worker.kill()
+        await worker.wait()
+    assert (await service.query(text="released")).status == ResponseStatus.OK
+    assert (pool / "0.slot").read_bytes() == b""
+
+
+@pytest.mark.skipif(sys.platform != "linux", reason="Linux host slots")
+@pytest.mark.asyncio
+async def test_host_cancel_and_timeout_release_for_other_harness(tmp_path, monkeypatch):
+    from pharmacy_mcp.config import settings
+
+    (tmp_path / "0.slot").touch(mode=0o600)
+    monkeypatch.setattr(settings, "query_slot_dir", str(tmp_path))
+    ready = asyncio.Event()
+
+    class Blocked(FakeProvider):
+        async def query(self, _request):
+            ready.set()
+            await asyncio.Event().wait()
+
+    registry = ProviderRegistry()
+    registry.register(Blocked("slow"))
+    registry.register(FakeProvider("quick"))
+    a = UnifiedQueryService(registry)
+    b = UnifiedQueryService(registry, provider_timeout=0.1)
+    task = asyncio.create_task(a.query(text="one", sources=["slow"]))
+    try:
+        await asyncio.wait_for(ready.wait(), 2)
+        assert (await b.query(text="two", sources=["quick"])).errors[
+            0
+        ].code == "query_busy"
+    finally:
+        task.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await task
+    assert (await b.query(text="three", sources=["slow"])).errors[
+        0
+    ].code == "provider_timeout"
+    assert (await a.query(text="four", sources=["quick"])).status == ResponseStatus.OK
