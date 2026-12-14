@@ -10,6 +10,8 @@
 
 Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用機制追到原始研究，判斷哪些問題有證據、哪些仍有爭議。Plugin 使用 MCP SDK，與 CLI、Python 共用查詢及證據規則。
 
+[同成分且由官方連結的 PDF，能直接引用嗎？](docs/curation.md#azole-history) 026698 是凍晶注射劑，歷史 PDF 首頁卻印著 026308，一張已註銷的膜衣錠藥證。Agent 可查兩份登記、包裝標示、版本與原件指紋，並保留衝突。
+
 [仿單第 10.1 節寫無資訊，還能查到機轉嗎？](docs/curation.md#itraconazole-solutions) 兩張 itraconazole 液劑在第 10.2 節及歷史 PDF 有體外證據。獨立群組從 2/5 增至 4/5。
 
 [八項含量數字都相同，為何還要停？](docs/curation.md#label-conflicts) 027096 的膠囊舊仿單寫「每錠含」。046615 的印刷製造廠與登記名稱相異。兩案都回傳證據及待查事項，停止交互作用推論。

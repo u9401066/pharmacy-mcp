@@ -12,6 +12,8 @@ Pharmacy helps agents trace a Taiwan product to its ingredients, investigate
 interaction mechanisms and check what the underlying studies actually measured.
 The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
+[Does the linked PDF belong to this permit?](docs/curation.md#azole-history) A TFDA history link under injectable 026698 opens a PDF printed with 026308, a cancelled tablet permit. The shared ingredient code cannot resolve this discrepancy. Agents can inspect both registrations, package markings and source fingerprints.
+
 [Where does the insert describe the mechanism?](docs/curation.md#itraconazole-solutions) Two Taiwan itraconazole inserts report no information in section 10.1. Section 10.2 and earlier PDFs describe an in vitro effect. Agents can distinguish oral solution, IV concentrate and mixed solution. Four of five permits now resolve.
 
 [When should an agent stop?](docs/curation.md#label-conflicts) For permit 027096, eight amounts agree but the old capsule insert says “per tablet”. For 046615, two printed labels name a different manufacturer from the register. Both queries return the sources and withhold interaction inferences.

@@ -8,6 +8,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Azole source history](docs/curation.md#azole-history) links 18 insert documents and four package images to four unresolved permits. Preserve the historical PDF bearing a different permit and dosage form. Evidence package 2026.12.14.80.2.
+
 - Split the offline evidence into a version-pinned local distribution. Verify each JSON against Git, check the installed digest and report combined artifact sizes. Both wheels are required.
 - [Taiwan v80](docs/curation.md#itraconazole-solutions) resolves two itraconazole solutions from section 10.2 and historical inserts. Concentrate and mixed strengths remain separate.
 - Bind ordered mechanism batches by a single SHA-256 over their names and full digests. Preserve all 34 historical hashes in offline tests.

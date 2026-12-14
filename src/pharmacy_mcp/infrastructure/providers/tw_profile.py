@@ -2,6 +2,7 @@
 
 import asyncio
 import hashlib
+import json
 import sqlite3
 from functools import lru_cache
 from pathlib import Path
@@ -28,6 +29,7 @@ from pharmacy_mcp.domain.models.tw_formulation import (
     PortionBatch,
     PreparationBatch,
     ProductNameBatch,
+    rows_digest,
 )
 from pharmacy_mcp.domain.models.tw_package_review import PackageBatch, UnitBatch
 from pharmacy_mcp.domain.models.tw_product_review import ReviewBatch
@@ -314,6 +316,32 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
     return book, digest.hexdigest()
 
 
+AZOLE_HISTORY_SHA256 = (
+    "731867f6f075bf4d8df571940e3313c897bb2f3b6fe8e4a94c9bd748625232e3"
+)
+
+
+def unit_history(
+    snapshot: str, permit: str, stop: dict[str, Any]
+) -> dict[str, Any] | None:
+    """Supplement stopped cases only on their bound source snapshot."""
+    raw = read_batch("tw_azole_history_20261214.json")
+    if hashlib.sha256(raw).hexdigest() != AZOLE_HISTORY_SHA256:
+        raise ValueError("Changed azole history")
+    history = json.loads(raw)
+    if snapshot != history["snapshot"] or permit not in history["permits"]:
+        return None
+    row = history["permits"][permit]
+    if rows_digest([stop]) != row["stop_sha256"]:
+        raise ValueError("Changed azole stop")
+    return {
+        **{k: v for k, v in history.items() if k != "permits"},
+        "sha256": AZOLE_HISTORY_SHA256,
+        "permit": permit,
+        **row,
+    }
+
+
 class TaiwanProfileProvider:
     descriptor = get_provider_descriptor("tw-profile")
 
@@ -382,6 +410,20 @@ class TaiwanProfileProvider:
         for p in data["products"]:
             if blocked := p.get("unit_stop"):
                 warnings.append(blocked["observation"] + blocked["next_step"])
+                if history := unit_history(info["snapshot"], p["permit"], blocked):
+                    p["unit_history"] = history
+                    warnings.append(history["limitation"])
+                    for document in [*history["documents"], history["package_panel"]]:
+                        printed = document.get("printed_permits", [])
+                        title = p["permit"] + " · " + document["locator"]
+                        if printed and p["permit"] not in printed:
+                            title += " · 異證 " + ", ".join(printed)
+                        for capture in document["observations"]:
+                            cite(
+                                title + " · " + capture["at"],
+                                document["url"],
+                                capture["sha256"],
+                            )
                 for ref in blocked["documents"]:
                     cite(
                         ref["printed_permit"] + " · " + ref["locator"],

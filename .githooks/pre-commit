@@ -44,7 +44,7 @@ while IFS= read -r -d '' path; do
         evals/*.json) tests+=(tests/test_evaluation_docs.py) ;;
         */tw_core.py|*/api/fhir.py|*/providers/builtin.py) tests+=(tests/test_tw_core.py tests/test_fhir.py) ;;
         plugins/*|.agents/plugins/*|agent-contract.json|*/ddi*.py|*/ddi*.json) tests+=(tests/test_agent_plugin.py tests/test_ddi.py) ;;
-        */tw_profile*.py|*/tw_profile*.json) tests+=(tests/test_tw_profile.py tests/test_tw_graph.py tests/test_agent_plugin.py) ;;
+        scripts/tw_azole_history.py|*/tw_azole_history_*.json|*/tw_profile*.py|*/tw_profile*.json) tests+=(tests/test_tw_profile.py tests/test_tw_graph.py tests/test_agent_plugin.py) ;;
         */tw_graph*.py|*/tw_facts*.py|*/tw_label_html.py|*/tw_snapshot*.py|scripts/tw_refresh.py) tests+=(tests/test_tw_graph.py) ;;
     esac
 done < <(git diff --cached --name-only -z --diff-filter=ACMR)

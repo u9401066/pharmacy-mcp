@@ -8365,3 +8365,68 @@ def test_azole_solution_requires_exact_strength_and_separate_evidence(iv):
     batch.units[p].mixed_mg_per_ml = None if iv else "3.33"
     with pytest.raises(ValueError, match="Changed solution evidence"):
         old.extend(batch, version)
+
+
+def test_stopped_history_requires_the_same_snapshot_permit_and_unaltered_stop(
+    monkeypatch,
+):
+    from pharmacy_mcp.infrastructure.providers import tw_profile as provider
+
+    snapshot = "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3"
+    permit = "衛部藥輸字第026698號"
+    printed = "衛部藥輸字第026308號"
+    book, _ = provider.load_profiles("20261214aw")
+    stop = book.unit_stops[permit].public_record()
+    read = provider.unit_history
+    history = read(snapshot, permit, stop)
+    assert history and history["effective_on"] is None
+    *html, pdf = history["documents"]
+    assert len(html) == 6 and all(
+        d["label_vial_mg"] == "200" and d["displayed_table_mg"] == "211.3" for d in html
+    )
+    assert html[1]["listed_update"] == "2026-08-11"
+    assert pdf["identity"] == "different_permit" and pdf["printed_permits"] == [printed]
+    assert pdf["usable_for_mapping"] is False
+    panel = history["package_panel"]
+    assert panel["permit_digits"] == "026698" and panel["displayed_mg"] == "200"
+    assert panel["usable_for_mapping"] is False
+    assert (
+        len(panel["observations"]) == 2
+        and panel["observations"][0]["sha256"] == panel["observations"][1]["sha256"]
+    )
+    other = history["other_registrations"][printed]
+    assert other["劑型"] == "膜衣錠" and other["註銷日期"] == "2022/04/01"
+    assert history["registry"]["劑型"] == "凍晶注射劑"
+    assert (
+        read(snapshot, printed, stop) is None and read("0" * 64, permit, stop) is None
+    )
+    with pytest.raises(ValueError, match="Changed azole stop"):
+        read(snapshot, "衛署藥輸字第023648號", stop)
+    monkeypatch.setattr(provider, "read_batch", lambda _: b"{}")
+    with pytest.raises(ValueError, match="Changed azole history"):
+        read(snapshot, permit, stop)
+
+
+def test_azole_history_never_attaches_a_date_by_position_alone(monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from tw_azole_history import updates
+
+    page = '<div data_popup="popup-history"><tr><td data-label="仿單更新時間">115/01/02</td><td><a href="/a">檢視</a></td></tr><a data-popup_close="popup-history"></a></div>'.encode()
+    link = {"url": "https://mcp.fda.gov.tw/a", "filename": None}
+    assert updates(page, [link]) == {link["url"]: "2026-01-02"}
+    with pytest.raises(ValueError, match="Unbound"):
+        updates(page.replace(b"/a", b"/b"), [link])
+    with pytest.raises(ValueError):
+        updates(page.replace(b"01/02", b"02/30"), [link])
+
+
+def test_changed_package_image_requires_new_review(monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import tw_azole_history as history
+
+    record = {
+        "edges": [{"source": 39, "attributes": {"insert_urls": [], "box_urls": ["a"]}}]
+    }
+    monkeypatch.setattr(history, "paired", lambda *_: ([], [b"changed", b"changed"]))
+    with pytest.raises(ValueError, match="Review changed"):
+        history.panel(tmp_path, history.TYFEND, record)

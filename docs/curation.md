@@ -1473,6 +1473,36 @@ PHARMACY_VERIFY_LABEL_DIR 內使用原完整藥證字號.html、solution-{first,
 
 [同分母重播](architecture/audits/tw-profile-cases-r12-v80.json)的 495 例全部相同，另列 46 例僅此兩張新增。從 [v79](architecture/audits/tw-20261214-completeness-r12-v79.json) 到 [v80](architecture/audits/tw-20261214-completeness-r12-v80.json)，itraconazole 由 2/5 提升至 4/5，固定 1,402 張仍有 172 張未解。050204 保留不同證號的原件，不拼接。三張 voriconazole 亦維持原停止條件。
 
+### Azole history
+
+以 r12 本機圖譜查詢下列公開藥證。程式、資料套件 2026.12.14.80.2、TFDA 快照及每份文件的觀測時間分開記錄。這一版新增 4 張停止案例的來源沿革，沒有新增可映射的藥證。
+
+```json
+{"query":"衛部藥輸字第026698號","sources":["tw-profile"],"context":{"compare_permit":"衛署藥輸字第023648號","interactor":"rivaroxaban"}}
+```
+
+查看每個產品的 `unit_stop` 和 `unit_history`。兩張針劑都保留 211.3 mg 與 200 mg 差異，未調用產品交互作用推論。未見直接證據說明差額，不推定充填量。查詢其他快照或登記來源變動時，不沿用這批歷史註記。補充檔有獨立 SHA-256，沒有改動第 80 版主表與固定分母。
+
+| 完整藥證與來源 | 另查結果 | 仍須查證 |
+|---|---|---|
+| [衛部藥輸字第026698號](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026698號) | [歷史 PDF](https://mcp.fda.gov.tw/insert/pdfcasefile/i_100c9a25-5b14-4ac4-a752-66e5301a306e)首頁列凍晶注射劑，印的卻是衛部藥輸字第026308號。TFDA 36、43 顯示後者是 50 mg 膜衣錠，2022-04-01 自請註銷。兩者成分代碼同為 0812204300 | 查原核准文件與更正紀錄。不得將註銷狀態轉給 026698 |
+| [衛署藥輸字第023648號](https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023648號) | [歷史共用仿單](https://mcp.fda.gov.tw/insert/pdfcasefile/i_5074c23e-d723-49f5-816c-8d68d3634086)首頁另列兩張錠劑證號 | 查同證針劑核准裝量與規格 |
+| 衛署藥製字第050204號 | 重取兩份 PDF 均與原先相同，一份印 046283，另一份反面才印 050204 | 查同證核准正面，不拼接 |
+| 衛署藥製字第050185號 | 兩份同證 PDF 分別與舊檔一致，仍是兩個不同版本 | 查核准修訂及生效日，不依網址順序選版 |
+
+兩張輸入藥證各保留當期電子頁、五份歷史電子頁、一份歷史 PDF。十二個電子頁皆核對第 1.1 節每瓶含量和頁面所顯示的處方表。動態處方表可能顯示當期登記，不能證明歷史處方。更新時間依同列網址配對，版次字串與生效日分開。共 18 份仿單文件及 4 份包裝、44 次觀測，重取相同文件只供版本比對，不能當成獨立研究。
+
+每證另選一份 TFDA 39 包裝 PDF，以 `package_panel` 獨立記錄原件 URL、位置、兩次觀測及影像判讀。050204 標籤印有每膠囊 itraconazole 100 mg，補充早期仿單缺證。050185 外盒另見 G-10630 字樣。023648 與 026698 外盒均有 200 mg。這些資料未獨立覆核，不據此確認仿單版本、銷售狀態或登記差額。影像內容異動即停用原判讀，重播核對的是原檔指紋。
+
+包裝檔用 first 和 again 兩個前綴。按 r12 仿單再接外盒的 URL 順序從 0 編號，四證分別用 `050204-5.pdf`、`050185-2.pdf`、`023648-1.pdf`、`026698-3.pdf`。
+
+原件留在本機。依 `tw_azole_history_20261214.json` 中的 URL、時間與 SHA-256 還原已授權保存的來源。檔名為 `first-六位證號-0.html`、`first-六位證號-h0.html` 到 `h4.html` 與 `h5.pdf`，第二次觀測用 `again-`。兩張國產證用 `first-六位證號-0.pdf` 與 `-1.pdf`，先前觀測由 v80 已綁定的同雜湊文件提供。保留取得時的檔案時間。使用 Poppler pdftotext 解析 PDF 首頁。下列命令只寫新檔。若重取內容或時間不同，另存新一輪觀測，不更改凍結時間。
+
+```bash
+uv run --locked python scripts/tw_azole_history.py .cache/tw/r12.db .cache/azole-captures .cache/azole-replay.json
+cmp .cache/azole-replay.json src/pharmacy_mcp/data/tw_azole_history_20261214.json
+```
+
 ### 固定分母驗收
 
 [健保歷史品名線索](source-discovery.md#nhi-title-leads)在同一份本機 worklist.json 的 nhi_title_leads。按 36、37 檔案與前後健保指紋核對，分開比對名稱和處方。

@@ -1874,6 +1874,29 @@ async def replay():
                 )
             ):
                 raise ValueError("Missing product stop")
+            if (
+                data["snapshot"]
+                == "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3"
+                and permit
+                in {
+                    "衛署藥輸字第023648號",
+                    "衛部藥輸字第026698號",
+                    "衛署藥製字第050204號",
+                    "衛署藥製字第050185號",
+                }
+            ):
+                history = product["unit_history"]
+                if (
+                    history["permit"] != permit
+                    or history["reason"] != stop.reason
+                    or history["limitation"] not in response.warnings
+                    or any(
+                        (doc["url"], obs["sha256"]) not in refs
+                        for doc in [*history["documents"], history["package_panel"]]
+                        for obs in doc["observations"]
+                    )
+                ):
+                    raise ValueError("Unbound history observations")
             groups[permit] = {
                 "stop": stop.reason,
                 "sources": [d.document_sha256 for d in stop.documents],
