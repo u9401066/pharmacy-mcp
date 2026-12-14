@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Profile v16](docs/curation.md) resolved 18 of 32 combinations after ingredient identification. Coverage reached 1,055 of 1,402 permits (75.25%). Permit 026510 preserves 48 rows across six groups with eight shared ingredients per capsule.
+
 [Profile v15](docs/curation.md) separates salt identity, biochemical roles and receptor activity. Coverage reached 1,037 of 1,402 permits (73.97%). 365 remain unresolved.
 
 [Grouped formulations](docs/curation.md) preserve all four rows for permit 011929 and return two shared ingredients without adding strengths. This batch resolved 14 permits.

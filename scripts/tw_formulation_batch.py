@@ -31,13 +31,17 @@ from pharmacy_mcp.infrastructure.storage.tw_graph import (
 
 def verify(folder, batch):
     for permit, item in batch.permits.items():
+        combination = batch.version == "tw-profile/16"
         pdf = item.section != "1.1"
         payload = (folder / (permit + (".pdf" if pdf else ".html"))).read_bytes()
         found = (
-            extract_pdf(permit, payload)
+            extract_pdf(permit, payload, combination=combination)
             if pdf
             else extract_formula(
-                permit, payload, variant=isinstance(item, VariantFormula)
+                permit,
+                payload,
+                variant=isinstance(item, VariantFormula),
+                combination=combination,
             )
         )
         if sha256(payload).hexdigest() != item.document_sha256 or found != (
@@ -170,7 +174,7 @@ def main():
             json.dumps(stops, ensure_ascii=False, indent=2) + "\n"
         )
     else:
-        for suffix in ("", "b", "c"):
+        for suffix in ("", "b", "c", "d"):
             raw = (
                 files("pharmacy_mcp")
                 .joinpath(f"data/tw_profile_formulations_20261214{suffix}.json")

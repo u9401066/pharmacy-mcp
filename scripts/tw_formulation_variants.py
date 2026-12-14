@@ -32,16 +32,19 @@ def observation(path):
     }
 
 
-def reconcile(permit, records, pages, prior, notes):
-    links = [
-        e["attributes"]["insert_urls"] for e in records[0]["edges"] if e["source"] == 39
-    ]
-    url = "https://mcp.fda.gov.tw/exportpdf/" + permit
-    if links != [[url]]:
-        raise ValueError("requires_unique_html")
-    raw, doc = observation(pages / permit)
-    notes.update(url=url, latest_observation=doc)
-    basis, amounts = extract_formula(permit, raw, variant=True)
+def indexed_version(
+    permit,
+    records,
+    prior,
+    notes,
+    raw,
+    doc,
+    basis,
+    amounts,
+    *,
+    variant,
+    combination=False,
+):
     versions = {
         f["document_sha256"]
         for r in records
@@ -58,11 +61,30 @@ def reconcile(permit, records, pages, prior, notes):
             not before
             or not after
             or indication_text(before) != indication_text(after)
-            or extract_formula(permit, previous, variant=True) != (basis, amounts)
+            or extract_formula(
+                permit, previous, variant=variant, combination=combination
+            )
+            != (basis, amounts)
         ):
             raise ValueError("section_drift")
         notes["version_check"] = "same_parsed_1.1_and_normalized_2"
         doc = original
+    return doc
+
+
+def reconcile(permit, records, pages, prior, notes):
+    links = [
+        e["attributes"]["insert_urls"] for e in records[0]["edges"] if e["source"] == 39
+    ]
+    url = "https://mcp.fda.gov.tw/exportpdf/" + permit
+    if links != [[url]]:
+        raise ValueError("requires_unique_html")
+    raw, doc = observation(pages / permit)
+    notes.update(url=url, latest_observation=doc)
+    basis, amounts = extract_formula(permit, raw, variant=True)
+    doc = indexed_version(
+        permit, records, prior, notes, raw, doc, basis, amounts, variant=True
+    )
     forms = [e["attributes"]["劑型"] for e in records[0]["edges"] if e["source"] == 37]
     if len(forms) != 1 or forms[0] not in FORMS[basis]:
         raise ValueError("incompatible_form")

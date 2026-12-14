@@ -8,7 +8,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
-from pharmacy_mcp.domain.models.tw_formulation import FormulationBatch
+from pharmacy_mcp.domain.models.tw_formulation import FormulationBatch, VariantFormula
 from pharmacy_mcp.domain.models.tw_graph import normalize
 
 Record = dict[str, Any]
@@ -287,9 +287,11 @@ class Profiles(Strict):
         "tw-profile/13",
         "tw-profile/14",
         "tw-profile/15",
+        "tw-profile/16",
     ]
     formulas: FormulationBatch | None = None
     variants: FormulationBatch | None = None
+    combinations: FormulationBatch | None = None
     observed: str
     mapping_source: Record
     ingredients: dict[str, Ingredient]
@@ -439,9 +441,11 @@ class Profiles(Strict):
                 ("tw-profile/10", "tw-profile/11"),
                 ("tw-profile/12", "tw-profile/13"),
                 ("tw-profile/13", "tw-profile/14"),
+                ("tw-profile/15", "tw-profile/16"),
             }
             or bool(self.formulas) != (batch.version != "tw-profile/11")
-            or self.variants is not None
+            or bool(self.variants) != (batch.version == "tw-profile/16")
+            or self.combinations is not None
             or batch.base_sha256 != base_sha256
         ):
             raise ValueError("Mismatched formulation baseline")
@@ -455,12 +459,23 @@ class Profiles(Strict):
         if self.formulas:
             if (
                 self.formulas.exports != batch.exports
+                or (
+                    self.variants
+                    and (
+                        self.variants.exports != batch.exports
+                        or self.variants.permits.keys() & batch.permits.keys()
+                    )
+                )
                 or self.formulas.permits.keys() & batch.permits.keys()
             ):
                 raise ValueError("Conflicting formulation extension")
             if batch.version == "tw-profile/14":
                 return self.model_copy(
                     update={"variants": batch, "version": batch.version}, deep=True
+                )
+            if batch.version == "tw-profile/16":
+                return self.model_copy(
+                    update={"combinations": batch, "version": batch.version}, deep=True
                 )
             batch = batch.model_copy(
                 update={"permits": {**self.formulas.permits, **batch.permits}}
@@ -494,6 +509,16 @@ class Profiles(Strict):
             ):
                 raise ValueError("Unverified label version")
 
+    def formula_batch(self, permit: str) -> FormulationBatch | None:
+        return next(
+            (
+                b
+                for b in (self.formulas, self.variants, self.combinations)
+                if b and permit in b.permits
+            ),
+            None,
+        )
+
     def resolve(self, record: Record) -> Record:
         edges = record["edges"]
         components = []
@@ -526,9 +551,9 @@ class Profiles(Strict):
                 }
             )
         known = sorted({x["ingredient"] for x in components if x["ingredient"]})
-        variant = self.variants.permits.get(record["permit"]) if self.variants else None
-        batch = self.variants if variant else self.formulas
-        formula = batch.permits.get(record["permit"]) if batch else None
+        batch = self.formula_batch(record["permit"])
+        formula = batch.permits[record["permit"]] if batch else None
+        variant = isinstance(formula, VariantFormula)
         conflict = None
         if batch and formula:
             conflict = (

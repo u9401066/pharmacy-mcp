@@ -7,6 +7,7 @@ from pathlib import Path
 
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
+from pharmacy_mcp.domain.models.tw_formulation import VariantFormula
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 
 CASES = [
@@ -96,7 +97,7 @@ async def replay():
     harness = PharmacyHarness()
     summary = {}
     book, _ = load_profiles()
-    formulas = book.formulas.permits | book.variants.permits
+    formulas = book.formulas.permits | book.variants.permits | book.combinations.permits
     additional = [(p, "mapped", None, None) for p in formulas]
     additional.extend(
         (p, "ambiguous", None, None)
@@ -105,6 +106,10 @@ async def replay():
             "衛署藥製字第033160號",
             "衛署藥製字第049630號",
             "衛署藥製字第029862號",
+            "衛署藥製字第041828號",
+            "衛署藥製字第049170號",
+            "衛署藥製字第019968號",
+            "衛署藥製字第052586號",
         ]
     )
     for permit, expected, other, drug in [*CASES, *additional]:
@@ -136,7 +141,7 @@ async def replay():
                 )
             ):
                 raise ValueError(f"Missing formulation evidence for {permit}")
-        if permit in book.variants.permits:
+        if isinstance(formulas.get(permit), VariantFormula):
             groups = product["variant_rows"]
             if (
                 list(groups) != doc.marks
@@ -146,6 +151,14 @@ async def replay():
             ):
                 raise ValueError(f"Missing variant rows for {permit}")
         summary[permit] = {
+            **(
+                {
+                    "formula_basis": formulas[permit].basis,
+                    "component_count": len(formulas[permit].mg_by_code),
+                }
+                if permit in book.combinations.permits
+                else {}
+            ),
             **(
                 {"variant_rows": product["variant_rows"]}
                 if "variant_rows" in product

@@ -3,6 +3,7 @@
 import re
 import subprocess
 import unicodedata
+from hashlib import sha256
 from html import unescape
 
 from pharmacy_mcp.domain.models.tw_formulation import Basis
@@ -107,16 +108,53 @@ HEADERS: dict[Basis, tuple[str, ...]] = {
         "有效成分及含量:eachgramcontains:",
     ),
 }
-ITEM = re.compile(
-    r"("
-    + "|".join(map(re.escape, sorted(NAMES, key=len, reverse=True)))
-    + r")(?:[.…]{2,}|…|-{4,})?(\()?([0-9]{1,6}(?:\.[0-9]{1,6})?)(?:mg|毫克\(mg\))(?(2)\))"
-)
+# A vocabulary change must not change the yield of a frozen batch.
+COMBINATION_NAMES = {
+    **NAMES,
+    "triprolidinehcl": "0400004110",
+    "guaiphenesin": "4800001420",
+    "thiaminehydrochloride": "8810100900",
+    "thiaminehcl": "8810100900",
+    "thiaminemononitrate": "8810101001",
+    "thiaminenitrate": "8810101000",
+    "riboflavin": "8810200400",
+    "riboflavin(vitb2)": "8810200400",
+    "riboflavin(維他命b2)": "8810200400",
+    "thiaminehydrochloride(維他命b1)": "8810100900",
+    "triprolidinehydrochloride": "0400004110",
+    "paracetamol": "2808000100",
+    "acetaminophen(paracetamol)": "2808000100",
+}
+COMBINATION_HEADERS: dict[Basis, tuple[str, ...]] = {
+    **HEADERS,
+    "pack_1.2g": ("每包(1.2g)中含",),
+    "capsule": (
+        "每膠囊中含有",
+        "每粒膠囊中含有",
+        "有效成分及含量:每膠囊中含:",
+        "有效成分及含量:每粒膠囊中含有:",
+        "有效成分及含量eachcapsulecontains:",
+        *HEADERS["capsule"],
+    ),
+    "tablet": ("每錠中含:", *HEADERS["tablet"]),
+}
+
+
+def item_pattern(names: dict[str, str]) -> re.Pattern[str]:
+    return re.compile(
+        r"("
+        + "|".join(map(re.escape, sorted(names, key=len, reverse=True)))
+        + r")(?:[.…]{2,}|…|-{4,})?(\()?([0-9]{1,6}(?:\.[0-9]{1,6})?)(?:mg|毫克\(mg\))(?(2)\))"
+    )
+
+
+ITEM = item_pattern(NAMES)
+COMBINATION_ITEM = item_pattern(COMBINATION_NAMES)
 PUNCT = str.maketrans("︰：（），", "::(),")
 
 
 def extract_formula(
-    permit: str, payload: bytes, *, variant: bool = False
+    permit: str, payload: bytes, *, variant: bool = False, combination: bool = False
 ) -> tuple[Basis, dict[str, str]]:
     text = payload.decode("utf-8-sig")
     anchors = _Anchors()
@@ -145,32 +183,43 @@ def extract_formula(
     if re.search(r"[0-9]\s+[0-9]|\s\.[0-9]", visible):
         raise ValueError("split_number")
     body = "".join(visible.casefold().split()).translate(PUNCT)
+    vocabulary = COMBINATION_HEADERS if combination else HEADERS
     headers = [
-        (h, b) for b, values in HEADERS.items() for h in values if body.startswith(h)
+        (h, b) for b, values in vocabulary.items() for h in values if body.startswith(h)
     ]
     if not headers:
         raise ValueError("no_explicit_basis")
     header, basis = max(headers, key=lambda x: len(x[0]))
     body = body[len(header) :].removesuffix("。")
     return basis, parse_amounts(
-        body.removesuffix(".") if variant else body, variant=variant
+        body.removesuffix(".") if variant else body,
+        variant=variant,
+        combination=combination,
     )
 
 
-def parse_amounts(body: str, *, variant: bool = False) -> dict[str, str]:
+def parse_amounts(
+    body: str, *, variant: bool = False, combination: bool = False
+) -> dict[str, str]:
     amounts = {}
+    pattern, names = (
+        (COMBINATION_ITEM, COMBINATION_NAMES) if combination else (ITEM, NAMES)
+    )
     while body:
-        item = ITEM.match(body)
+        item = pattern.match(body)
         if not item:
             raise ValueError("unparsed_component")
-        code = NAMES[item[1]]
+        code = names[item[1]]
         if code in amounts:
             raise ValueError("duplicate_component")
         amounts[code] = item[3]
         body = body[item.end() :]
         if len(body) > 1 and body[0] in "、,":
             body = body[1:]
-    if not (1 if variant else 5) <= len(amounts) <= 6:
+    if combination:
+        if len(amounts) not in ((8,) if variant else (5, 6, 7, 8)):
+            raise ValueError("component_count")
+    elif not (1 if variant else 5) <= len(amounts) <= 6:
         raise ValueError("component_count")
     return amounts
 
@@ -208,7 +257,7 @@ PDF_EXTENDED: dict[Basis, tuple[str, ...]] = {
 
 
 def pdf_formula(
-    permit: str, text: str, *, extended: bool = True
+    permit: str, text: str, *, extended: bool = True, combination: bool = False
 ) -> tuple[Basis, dict[str, str]]:
     text = unicodedata.normalize("NFKC", text)
     clean = "".join(text.split())
@@ -217,9 +266,23 @@ def pdf_formula(
     first_page = text.split("\f")[0].casefold()
     # Never concatenate numbers split across words or columns into one strength.
     first = "".join(re.sub(r"(?<=\d)\s+(?=\d)", "?", first_page).split())
+    headings = PDF_EXTENDED if extended else PDF_HEADINGS
+    if combination:
+        headings = {
+            **headings,
+            "g": ("【成分】每gm中含",),
+            "capsule": (*headings["capsule"], "成分:eachcapsulecontains:"),
+        }
+        if permit == "衛署藥製字第030982號":
+            headings["capsule"] = (
+                *headings["capsule"],
+                "【主成分】:eachcapsulesconatins:",
+            )
+        if permit == "衛署藥製字第018831號":
+            headings["pack_1g"] = ("【主要成分】每包(1公克)中含有:",)
     matches = [
         (heading, basis)
-        for basis, items in (PDF_EXTENDED if extended else PDF_HEADINGS).items()
+        for basis, items in headings.items()
         for heading in items
         if heading in first
     ]
@@ -236,19 +299,48 @@ def pdf_formula(
     )
     if len(parts) != 2:
         raise ValueError("pdf_end")
-    return basis, parse_amounts(parts[0])
+    amounts = parse_amounts(parts[0], combination=combination)
+    if basis == "pack_1g":
+        # 018831 explicitly lists one gram per packet. The TFDA row uses the
+        # alternative code CAFFEINE (ANHYDROUS), never unspecified caffeine.
+        if "2820000450" not in amounts:
+            raise ValueError("missing_anhydrous_caffeine")
+        amounts["2820009450"] = amounts.pop("2820000450")
+    return basis, amounts
+
+
+# Page-one layout and headings were visually checked for these exact files.
+CHECKED_PDFS = {
+    "衛署藥製字第030982號": (
+        "3e992e7e2da613ce33c4c6520e35e53a72de1155c55abe895fc932b9bdb5b749",
+        "-raw",
+    ),
+    "衛署藥製字第018831號": (
+        "e8fc911798bee0ce7475a540260e01fd41f8b10ed17310c9fab687ddf20db1c0",
+        "-layout",
+    ),
+}
 
 
 def extract_pdf(
-    permit: str, payload: bytes, *, extended: bool = True
+    permit: str, payload: bytes, *, extended: bool = True, combination: bool = False
 ) -> tuple[Basis, dict[str, str]]:
     if not payload.startswith(b"%PDF-") or len(payload) > 10485760:
         raise ValueError("pdf_format")
+    mode = "-layout"
+    if combination and permit in CHECKED_PDFS:
+        expected, mode = CHECKED_PDFS[permit]
+        if sha256(payload).hexdigest() != expected:
+            raise ValueError("pdf_layout_changed")
     result = subprocess.run(
-        ["pdftotext", "-layout", "-enc", "UTF-8", "-", "-"],
+        ["pdftotext", mode, "-enc", "UTF-8", "-", "-"],
         input=payload,
         capture_output=True,
         timeout=15,
         check=True,
     )
-    return pdf_formula(permit, result.stdout.decode(), extended=extended)
+    if combination and not result.stdout.strip():
+        raise ValueError("no_pdf_text")
+    return pdf_formula(
+        permit, result.stdout.decode(), extended=extended, combination=combination
+    )

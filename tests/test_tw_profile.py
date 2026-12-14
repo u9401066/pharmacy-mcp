@@ -344,7 +344,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/15"
+    assert data["schema"] == "tw-profile/16"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -772,7 +772,7 @@ def test_nitrate_proof_and_biochemical_scope_are_mandatory():
     batch = MechanismBatch.model_validate_json(
         Path("src/pharmacy_mcp/data/tw_profile_mechanisms_20261214j.json").read_bytes()
     )
-    assert old.extend(batch, digest) == load_profiles()[0]
+    assert old.extend(batch, digest) == load_profiles("20261214j")[0]
     entry = batch.entries["thiamine"]
     verify = runpy.run_path("scripts/tw_profile_verify.py")["verify_nitrate"]
     with pytest.raises(ValueError, match="PubChem"):

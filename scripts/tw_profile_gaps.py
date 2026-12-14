@@ -52,10 +52,7 @@ def reconcile(db, source_file, book, cohort_codes):
     for permit in permits:
         raw = _edges(db, permit)
         facts = []
-        if any(
-            batch and permit in batch.permits
-            for batch in (book.formulas, book.variants)
-        ):
+        if book.formula_batch(permit):
             facts = [
                 json.loads(row[0])
                 for row in db.execute(

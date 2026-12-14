@@ -267,3 +267,69 @@ def test_variant_section_is_still_consumed_in_full():
     for extra in ["、Other 1mg", "、Acetaminophen 1mg", "<img>", " 夜錠"]:
         with pytest.raises(ValueError):
             extract_formula(PERMIT, page(text + extra), variant=True)
+
+
+def test_full_combination_requires_explicit_basis_and_batch():
+    from pharmacy_mcp.domain.models.tw_formulation import FormulationBatch
+    from pharmacy_mcp.infrastructure.storage.tw_formulation import extract_pdf
+
+    body = "每包(1.2g)中含" + BODY + "、Thiamine Mononitrate 8mg、Riboflavin 4mg"
+    basis, amounts = extract_formula(PERMIT, page(body), combination=True)
+    assert basis == "pack_1.2g" and len(amounts) == 7
+    with pytest.raises(ValueError):
+        extract_formula(PERMIT, page(body))
+    for bad in [
+        body.replace("1.2g", "1g"),
+        body.replace("Mononitrate", "HC1"),
+        body + "、Riboflavin 3mg",
+        body + "、Salicylamide 1mg、Noscapine 2mg",
+        body.replace("8mg", "8mcg"),
+    ]:
+        with pytest.raises(ValueError):
+            extract_formula(PERMIT, page(bad), combination=True)
+    with pytest.raises(ValueError, match="layout"):
+        extract_pdf("衛署藥製字第030982號", b"%PDF-changed", combination=True)
+    old, digest = load_profiles("20261214j")
+    book, _ = load_profiles("20261214d-formulas")
+    batch = book.combinations
+    assert len(batch.permits) == 18 and old.with_formulas(batch, digest) == book
+    with pytest.raises(ValueError, match="evidence type"):
+        FormulationBatch.model_validate(
+            {**batch.model_dump(), "version": "tw-profile/13"}
+        )
+    with pytest.raises(ValueError, match="baseline"):
+        book.with_formulas(batch, digest)
+
+
+def test_eight_ingredient_variants_preserve_every_flavor_and_strength():
+    from pharmacy_mcp.domain.models.tw_formulation import CapsuleVariants
+
+    book, _ = load_profiles("20261214d-formulas")
+    item = book.combinations.permits["衛署藥製字第026510號"]
+    assert isinstance(item, CapsuleVariants)
+    rows = [
+        {
+            "成分代碼": code,
+            "含量": amount,
+            "含量描述": "",
+            "含量單位": "MG",
+            "處方標示": mark,
+        }
+        for mark in item.marks
+        for code, amount in item.mg_by_code.items()
+    ]
+    assert len(rows) == 48 and item.check_rows(rows) is None
+    assert item.check_rows(rows[:-1]) == "component_set"
+    assert item.check_rows(rows[8:]) == "variant_set"
+    rows[-1]["含量描述"] = "0.0001"
+    assert item.check_rows(rows) == "amount"
+    with pytest.raises(ValueError, match="basis"):
+        CapsuleVariants.model_validate(
+            {
+                **item.model_dump(),
+                "marks": [*item.marks[:-1], "Each capsule contains:(night)"],
+            }
+        )
+    pack = book.combinations.permits["衛署藥製字第018831號"]
+    assert pack.basis == "pack_1g" and pack.mg_by_code["2820009450"] == "25"
+    assert pack.check_rows([{"處方標示": "Each gm contains:"}]) == "basis"

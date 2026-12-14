@@ -40,7 +40,7 @@ uv run --locked python scripts/curation.py .cache/candidate.json .cache/review.j
 uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/tfda-43.csv .cache/candidate.json --baseline docs/architecture/audits/tw-profile-expanded-r4-v3.json --compact
 ```
 
-第四期以第四版為基線，後續請用[第十五版](architecture/audits/tw-profile-gaps-r4-v15.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
+第四期以第四版為基線，後續請用[第十六版](architecture/audits/tw-profile-gaps-r4-v16.json)。擴大詞表另計，不能以 22,281 張清單的其他藥證抵銷這個分母的缺口。
 
 ### 取證與審閱
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/tw_profile_gaps.py .cache/tw/r4.db .cache/tw/r2/t
 
 ```bash
 mkdir -p .cache
-uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v15.json .cache/v15-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v14.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
+uv run --locked python scripts/curation.py docs/architecture/audits/tw-profile-gaps-r4-v16.json .cache/v16-review.json --baseline docs/architecture/audits/tw-profile-gaps-r4-v15.json --bind-current docs/architecture/audits/ddi-20261214-revisit-queue.json
 ```
 
 輸出中的 `checked_delta` 核對藥證增減，`binding` 保存執行時成分對照、交互作用快照及待辦檔案指紋。預期為 `tw-profile/11`、8 個終點與 6 組差異。若換了版本，即使未解數量不變，仍須對照每組的來源批次、研究關聯、排除線索和下一步。版本不合時重新產生對應報告，不手動改寫指紋。需要重播舊版時使用當時的程式與資料。
@@ -212,7 +212,7 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r8.db .cache/cases
 
 ### 同一藥證的多組處方
 
-兩位數版本的逐次查詢重播報告保留在 Git 和文件站，從 sdist 排除。程式、隨包知識與測試所需的基線仍收錄，套件大小門檻不變。
+第三版起的逐次查詢重播報告保留在 Git 和文件站，從 sdist 排除。程式、隨包知識與測試所需的基線仍收錄，套件大小門檻不變。
 
 [重抓紀錄](architecture/audits/tw-20261214-recheck-r11.json)顯示 TFDA 十份檔案及健保 225,124 列均與 r11、r2 的輸入一致。沿用本機庫，抓取時間不代表資料生效日。[第十四版](architecture/audits/tw-profile-gaps-r4-v14.json)隨包增加 14 張逐證配方，1,019 → 1,033/1,402（73.68%），無退步。219 張缺成分，150 張含混。這是成分映射，734 張已映射藥證仍有標的未定。
 
@@ -237,16 +237,31 @@ uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/case
 - Triprolidine 的 H1 拮抗來自美國複方中明列的單一成分段落。Dimenhydrinate 的精確作用機轉未明。兩者均不使不完整處方通過映射。
 - 依隨包 `tw_profile_mechanisms_20261214j.json` 的網址保存五份 openFDA 回應為成分英文鍵加 `.json`。另依 `salt_identity`、`components`、`moiety` 網址分別保存為 `thiamine%20mononitrate.json`、`parts.json`、`thiamine-cid.json`。連同前批原件以 `PHARMACY_VERIFY_LABEL_DIR` 指定資料夾，暫存對應資料後由本機 pre-commit 核對版本、欄位指紋與 CID。原件不入包。
 
+### 補齊代碼後如何核對複方
+
+[第十六版](architecture/audits/tw-profile-gaps-r4-v16.json)固定分母從 1,037 增至 1,055/1,402（75.25%），無退步。183 張仍缺碼，164 張組成含混。756 張已映射藥證仍有未知或多重標的。此次更新隨包配方，沿用原本的 TFDA r11、健保 r2 與交互作用證據。
+
+[32 張逐證結果與下一步](architecture/audits/tw-combinations-r11-v16.json)來自第十四版缺碼且第十五版轉為含混的交集。3 張缺仿單連結，29 張共取得 30 份原件，15 張單一配方與 3 張分組配方通過。9 份整頁異動已比對兩版的完整成分和適應症，049170 仍因部分列缺基準而停止。另有 041828 的含量描述與仿單同為 0.0625 mg，數值欄卻是 0.063 mg，不自動改寫。052586 須查證原件的 HC1 拼寫和基準。
+
+[179 筆實際查詢](architecture/audits/tw-profile-cases-r11-v16.json)包含 `{"query":"衛署藥製字第026510號","sources":["tw-profile"]}`。六組各八成分，查 `variant_rows` 保留 48 列。027902 的每包 1.2 g 與 032145 的每克基準分開。018831 依核對過的第一頁記錄每包 1 g，含無水咖啡因，使用證上實際代碼。030982 的雙欄 PDF 以原始文字順序抽取，核對呈現頁面後限該文件指紋。未提供證據的產品維持一般四成分限制。
+
+在新目錄依逐證結果下載，保留原件及觀測時間。唯一文件用完整證號加 `.html` 或 `.pdf`，019968 依連結順序加 `-0.pdf` 和 `-1.pdf`。prior 以完整證號為檔名，提供與索引匹配的舊版。需安裝 Poppler 的 pdftotext。新版本指紋不符應重核，不得改寫已凍結報告。
+
+```bash
+uv run --locked python scripts/tw_formulation_combinations.py docs/architecture/audits/tw-profile-gaps-r4-v14.json docs/architecture/audits/tw-profile-gaps-r4-v15.json .cache/tw/r4.db .cache/tw/r11.db .cache/pages .cache/prior .cache/combinations
+uv run --locked python scripts/tw_profile_replay.py .cache/tw/r11.db .cache/cases16.json
+```
+
 ### 固定分母驗收
 
 [r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第十四版、第十五版。第二步固定第十五版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v15.json)是兩次核對後的第二步。
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第十五版、第十六版。第二步固定第十六版，用新版原始 TFDA 43 逐列重播 r11。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r11-v16.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
   .cache/tw/r4.db .cache/tw/r11.db .cache/p6/selected/tfda-43.csv \
-  docs/architecture/audits/tw-profile-gaps-r4-v15.json \
+  docs/architecture/audits/tw-profile-gaps-r4-v16.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \
   .cache/readiness --require-complete

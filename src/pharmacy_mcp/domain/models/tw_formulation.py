@@ -13,14 +13,18 @@ from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validato
 Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 Amount = Annotated[str, Field(pattern=r"^[0-9]{1,6}(?:\.[0-9]{1,6})?$")]
 Code = Annotated[str, Field(pattern=r"^[0-9]{10}$")]
-Basis = Literal["capsule", "tablet", "mL", "g"]
+Basis = Literal["capsule", "tablet", "mL", "g", "pack_1g", "pack_1.2g"]
 FORMS = {
+    "pack_1g": {"散劑"},
+    "pack_1.2g": {"內服顆粒劑"},
     "capsule": {"膠囊劑"},
     "tablet": {"錠劑", "糖衣錠"},
     "mL": {"內服液劑", "糖漿劑"},
     "g": {"內服顆粒劑", "散劑"},
 }
 MARKS = {
+    "pack_1g": {"eachpackage(gm)contains:"},
+    "pack_1.2g": {"eachpack(1.2g)contains:"},
     "capsule": {
         "eachcapsulecontains:",
         "eachcapsule(410mg)contains:",
@@ -144,12 +148,17 @@ class VariantFormula(Formula):
     marks: list[str] = Field(min_length=2, max_length=6)
     scope: Literal["shared_active_composition"]
 
+    def valid_mark(self, text: str) -> bool:
+        return self.basis in VARIANT_MARKS and bool(
+            re.fullmatch(VARIANT_MARKS[self.basis], text)
+        )
+
     @model_validator(mode="after")
     def distinct_marks(self) -> VariantFormula:
         seen = set()
         for mark in self.marks:
             text = "".join(mark.casefold().split()).replace("：", ":")
-            if not re.fullmatch(VARIANT_MARKS[self.basis], text):
+            if not self.valid_mark(text):
                 raise ValueError("Unverified variant basis")
             identity = text.replace(":", "")
             if identity in seen:
@@ -166,19 +175,44 @@ class VariantFormula(Formula):
         return None
 
 
+class ExtendedFormula(Formula):
+    """A single complete serving with seven or eight explicitly labeled ingredients."""
+
+    mg_by_code: dict[Code, Amount] = Field(min_length=7, max_length=8)
+
+
+class CapsuleVariants(VariantFormula):
+    """Eight ingredients per capsule, never a mixture of different servings."""
+
+    mg_by_code: dict[Code, Amount] = Field(min_length=8, max_length=8)
+
+    def valid_mark(self, text: str) -> bool:
+        return self.basis == "capsule" and bool(
+            re.fullmatch(
+                r"eachcapsulecontains(?:\((?:人參|原味|奇異果|檸檬)\):|:\((?:(?:champagne|ginseng|grape|orange|strawberry)flavour|pineappleflavor|膠囊來源衛(?:署藥製字第012950|部藥製第059412)號)\))",
+                text,
+            )
+        )
+
+
 class FormulationBatch(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    version: Literal["tw-profile/11", "tw-profile/13", "tw-profile/14"]
+    version: Literal["tw-profile/11", "tw-profile/13", "tw-profile/14", "tw-profile/16"]
     base_sha256: Digest
     exports: list[dict[str, Digest]] = Field(min_length=1)
-    permits: dict[str, VariantFormula | Formula] = Field(min_length=1)
+    permits: dict[str, CapsuleVariants | VariantFormula | ExtendedFormula | Formula] = (
+        Field(min_length=1)
+    )
 
     @model_validator(mode="after")
     def check_sources(self) -> FormulationBatch:
-        if any(
-            isinstance(f, VariantFormula) != (self.version == "tw-profile/14")
-            for f in self.permits.values()
-        ):
+        allowed = {
+            "tw-profile/11": (Formula,),
+            "tw-profile/13": (Formula,),
+            "tw-profile/14": (VariantFormula,),
+            "tw-profile/16": (Formula, ExtendedFormula, CapsuleVariants),
+        }
+        if any(type(f) not in allowed[self.version] for f in self.permits.values()):
             raise ValueError("Unexpected formulation evidence type")
         if any(set(s) != {"37", "39", "43"} for s in self.exports) or any(
             not re.fullmatch(r"(?:衛[部署]|內衛)藥[製輸]字第[0-9]{6}號", p)
