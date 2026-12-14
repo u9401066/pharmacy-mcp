@@ -2,6 +2,13 @@
 
 ## Current follow-up
 
+[研究編號追查](audits/ddi-20261214-study-ids.json)記錄 2026-12-14 兩次 PubMed 查詢。P08124 和 E3810-A001-102 的原檢索各回傳零筆。自動擴大後改以 OR 連接詞項，分別回傳 11 筆及 10 筆，只要命中單一藥名也可能入列。這批結果無法確認研究身分，亦無法排除研究存在。
+
+在 PubMed Search MCP 呼叫 `unified_search`，使用紀錄的 `arguments` 和每筆 `query`。分開核對 `broadening.attempts` 的原查詢與擴大查詢，再核對每筆文章的 `retrieval.broadened`。指紋對應當次儲存的 UTF-8 回應，重查結果會隨索引變動。新命中先核對研究編號、受試組、藥物與測量終點，另存日期及差異。
+
+- P08124 須找到 simvastatin 或其酸型實測組，其他 statin 的暴露量不能移用。
+- E3810-A001-102 須核對申辦者原報告與標示沿革。維持量相差十倍，採樣點仍不明，保留差異並停止劑量推論。
+
 [本次追查清單](audits/ddi-20261214-actions-v68.json)以[原始搜尋待辦](audits/ddi-20261214-xanthine-queue.json)為基線，逐一重播 14 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，五組沿用原先的追查方向。這次整理沒有新增原始研究，8 項終點與 6 項差異仍未解。
 
 | 後續證據 | 組數 | 判讀例 |

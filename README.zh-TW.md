@@ -31,7 +31,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [依成分安排藥理研究](docs/curation.md#target-followup)。930 張未指定單一標的的藥證中，320 張僅一項待查，610 張有多項。可追查既有受體研究、仿單章節與未解差異。
 
-[交互作用追查](docs/architecture/ddi-evidence.md#current-follow-up)整合 14 組待辦及下一步。九組已有補充來源，仍保留原始問題。
+[交互作用追查](docs/architecture/ddi-evidence.md#current-follow-up)整合 14 組待辦及下一步。九組已有補充來源，仍保留原始問題。[兩次研究編號檢索](docs/architecture/audits/ddi-20261214-study-ids.json)僅在擴大條件後取得 21 筆，兩項終點仍待查。
 
 [歷史仿單清單](docs/curation.md#history-inventory)保留第 66 版全部 182 張未解藥證。89 個歷史 PDF 連結中有 3 個指向同證相同檔案。
 

@@ -39,7 +39,7 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Prioritize mechanism research](docs/curation.md#target-followup) by counting overlapping permits and checking which receptor studies, label sections and conflicting findings are already available.
 
-[Interaction follow-up](docs/architecture/ddi-evidence.md#current-follow-up) links 14 open questions to the next evidence needed. Nine have supplementary sources.
+[Interaction follow-up](docs/architecture/ddi-evidence.md#current-follow-up) links 14 open questions to the next evidence needed. Nine have supplementary sources. [Two study ID searches](docs/architecture/audits/ddi-20261214-study-ids.json) returned 21 records only after broadening. Both questions remain open.
 
 [Historical insert inventory](docs/curation.md#history-inventory) covers all 182 unresolved permits in v66. Three of 89 PDF links repeat a file for the same permit.
 

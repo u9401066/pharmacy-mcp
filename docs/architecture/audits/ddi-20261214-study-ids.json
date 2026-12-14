@@ -1,0 +1,70 @@
+{
+  "scope": "discovery_only",
+  "tool": "PubMed Search MCP unified_search",
+  "arguments": {
+    "sources": "pubmed",
+    "limit": 12,
+    "output_format": "json"
+  },
+  "prior_actions": "ddi-20261214-actions-v68.json",
+  "prior_sha256": "c3a1d3bc0bb5711cafd4411a0b46e487e470fd338cd4eab423851ab0e22d246f",
+  "bounded": true,
+  "exhaustive": false,
+  "searches": [
+    {
+      "study": "P08124",
+      "pair": [
+        "boceprevir",
+        "simvastatin"
+      ],
+      "saved_utc": "2026-12-14T17:05:25+00:00",
+      "response_sha256": "2faade5dbca965885299752704f54a398354d57afea4b5195a34ea717bee6f4b",
+      "query": "(\"P08124\" OR \"MK-3034-124\" OR \"MK3034-124\") AND (boceprevir OR statin OR simvastatin)",
+      "exact_returned": 0,
+      "expanded_query": "\"P08124\"[Title/Abstract] OR \"MK-3034-124\"[Title/Abstract] OR \"MK3034-124\"[Title/Abstract] OR \"boceprevir\"[Title/Abstract] OR \"statin\"[Title/Abstract]",
+      "expanded_only_pmids": [
+        "26904396",
+        "36958647",
+        "32495058",
+        "30828558",
+        "22076489",
+        "38712783",
+        "30662020",
+        "30464153",
+        "24792743",
+        "30207553",
+        "26324293"
+      ],
+      "accepted_pmids": [],
+      "stop": "歷史歐盟禁忌未提供此配對的實測暴露量。不得轉用其他 statin 數值或判定台灣現行標示。",
+      "next_step": "按 P08124 追查完整試驗報告與研究承諾履行情形，核對是否另有 simvastatin 或其酸型的實測組。"
+    },
+    {
+      "study": "E3810-A001-102",
+      "pair": [
+        "digoxin",
+        "rabeprazole"
+      ],
+      "saved_utc": "2026-12-14T17:05:28+00:00",
+      "response_sha256": "7a2210b7e5254673ec9e1e593d7dbdee13d655a12d5be9743818bb2af8da87ae",
+      "query": "(\"E3810-A001-102\" OR \"E3810 A001 102\") AND (rabeprazole OR digoxin)",
+      "exact_returned": 0,
+      "expanded_query": "\"E3810-A001-102\"[Title/Abstract] OR \"E3810 A001 102\"[Title/Abstract] OR \"rabeprazole\"[Title/Abstract] OR \"digoxin\"[Title/Abstract]",
+      "expanded_only_pmids": [
+        "6734052",
+        "3890507",
+        "9506245",
+        "11111605",
+        "6706051",
+        "10582820",
+        "33461697",
+        "11931540",
+        "24916324",
+        "35536912"
+      ],
+      "accepted_pmids": [],
+      "stop": "do_not_infer_dose",
+      "next_step": "追查申辦者原報告與標示修訂紀錄，核對維持量、檢體及 digoxin 仿單血清採樣點。不得推算或選用任一劑量。"
+    }
+  ]
+}
