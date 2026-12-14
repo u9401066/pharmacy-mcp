@@ -456,6 +456,33 @@ def xml_hash(path: Path, pmid: str, locator: str) -> str:
     raise ValueError(f"Unknown PMID or table {pmid} {locator}")
 
 
+def verify_psychomotor(path, context):
+    """MCP section text has a stable digest independent of session metadata."""
+    page = json.loads(path.read_bytes())
+    ids = page["identifiers"]
+    body = page["content"]
+    if (
+        not page["fulltext_available"]
+        or ids["pmid"] != "21840651"
+        or ids["pmcid"] != "PMC3240720"
+        or ids["doi"] != "10.1016/j.drugalcdep.2011.07.006"
+        or sha(body.encode()) != context["content_sha256"]
+        or not all(
+            fragment in body
+            for fragment in (
+                "8 males and 7 females",
+                "double-blind, randomized, placebo-controlled",
+                "followed 60 min later by",
+                "between 30 min after the third capsule",
+                "300 min after the third capsule",
+                "significant impairment was obtained on ART, the DSST, and the LRT",
+                "30 and 60 min after carisoprodol had been ingested were not included",
+            )
+        )
+    ):
+        raise ValueError("Wrong psychomotor source or observation window")
+
+
 def pack(cache: Path, review: Path, output: Path) -> None:
     from pharmacy_mcp.domain.models.ddi_batch import EvidenceBatch, apply_batch
     from pharmacy_mcp.infrastructure.providers.ddi import load_graph
@@ -505,6 +532,8 @@ def pack(cache: Path, review: Path, output: Path) -> None:
             previous = papers.setdefault(pmid, paper.copy())
             if any(previous[k] != v for k, v in paper.items()):
                 raise ValueError(f"Conflicting metadata for {pmid}")
+            if context := f.get("psychomotor_context"):
+                verify_psychomotor(cache.parent / "PMC3240720.json", context)
             if f.get("oral_auc_strata"):
                 if (
                     pmid != "31222796"

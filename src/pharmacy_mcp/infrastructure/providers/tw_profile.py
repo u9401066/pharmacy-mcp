@@ -101,8 +101,9 @@ _MECHANISMS = (
     "20261214be",
     "20261214bf",
     "20261214bg",
+    "20261214bh",
 )
-_MECHANISM_ROOT = "989aa6c1c788c2ec1ca83a9149b59adcf41f8d95c64ff24bce01e66bd3417e1e"
+_MECHANISM_ROOT = "c9b158239009c949a457328b360d9d8b01f98071872b2aa8c6cc36d5bf9f5d15"
 
 
 def _pinned_mechanisms() -> dict[str, bytes]:
@@ -859,9 +860,30 @@ class TaiwanProfileProvider:
             if panel := p.get("label_precautions"):
                 for capture in panel["captures"]:
                     cite(
-                        p["permit"] + " · TFDA 3.1–3.3", panel["url"], capture["sha256"]
+                        p["permit"]
+                        + (
+                            " · TFDA 3.1–3.3"
+                            if panel["scope"] == "whole_label_index_only"
+                            else " · TFDA 仿單選段"
+                        ),
+                        panel["url"],
+                        capture["sha256"],
                     )
                 warnings.append(p["permit"] + " " + panel["limitation"])
+                if context_study := panel.get("external_context"):
+                    source = context_study["study"]
+                    disposition = context_study["tables"]
+                    cite(
+                        "PMC8836664 · Tables 2–3",
+                        disposition["url"],
+                        disposition["document_sha256"],
+                    )
+                    cite(
+                        source["title"],
+                        f"https://pubmed.ncbi.nlm.nih.gov/{source['pmid']}/",
+                        source["abstract_sha256"],
+                    )
+                    warnings.append(context_study["limitation"])
             if stop := p.get("page_stop") or p.get("prior_page_stop"):
                 if box := stop.get("box"):
                     cite(

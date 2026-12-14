@@ -177,7 +177,7 @@ async def replay(args):
     settings.tw_graph_path = str(args.database.resolve())
     harness = PharmacyHarness()
 
-    if not book.precautions.keys() <= stopped:
+    if not (book.precautions.keys() | book.other_precautions.keys()) <= stopped:
         raise ValueError("Precautions escaped stopped cohort")
 
     async def query(permit):
@@ -192,8 +192,39 @@ async def replay(args):
             or product["permit"] != permit
         ):
             raise ValueError(f"Wrong query scope for {permit}")
-        panel = book.precautions.get(permit)
-        if product.get("label_precautions") != (panel.public() if panel else None):
+        panel = book.precautions.get(permit) or book.other_precautions.get(permit)
+        actual = (
+            dict(product["label_precautions"])
+            if "label_precautions" in product
+            else None
+        )
+        context = actual.pop("external_context", None) if actual else None
+        if permit == "衛署藥製字第047884號":
+            (study,) = (
+                s
+                for s in evidence["carisoprodol"]["studies"]
+                if s["pmid"] == "35160309"
+            )
+            tables = book.other_precautions[permit].disposition.model_dump(mode="json")
+            if (
+                not context
+                or context["scope"] != "ingredient_research_only"
+                or context["study"] != study
+                or context["tables"] != tables
+                or not any(context["limitation"] in w for w in response.warnings)
+                or not {
+                    (
+                        "https://pubmed.ncbi.nlm.nih.gov/35160309/",
+                        study["abstract_sha256"],
+                    ),
+                    (tables["url"], tables["document_sha256"]),
+                }
+                <= {(s.uri, s.version) for s in response.sources}
+            ):
+                raise ValueError("Unverified accumulation context")
+        elif context:
+            raise ValueError("Unrelated accumulation context")
+        if actual != (panel.public() if panel else None):
             raise ValueError(f"Changed precaution attribution for {permit}")
         if panel and (
             any(
@@ -232,6 +263,14 @@ async def replay(args):
         "cohort_sha256": current["cohort_sha256"],
         "queries": len(permits),
         "stopped": len(stopped),
+        "additional_label_sections": {
+            p: {
+                "items": sum(len(s.items) for s in panel.sections.values()),
+                "sections": {k: s.status for k, s in panel.sections.items()},
+                "differences": [d.kind for d in panel.differences],
+            }
+            for p, panel in book.other_precautions.items()
+        },
         "label_precautions_only": {
             p: len(panel.items) for p, panel in book.precautions.items()
         },

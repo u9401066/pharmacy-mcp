@@ -20,7 +20,7 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [活性代謝物變少，止痛作用一定減弱嗎？](docs/architecture/ddi-evidence.md#tramadol) 從藥證 056706 查兩篇 tramadol 併用研究。分開查看原藥、代謝物、冷壓痛與壓痛耐受閾值。
 
-[成分映射卡住，還能查到什麼？](docs/curation.md#label-precautions) 比較衛署藥製字第048766號與第015461號。兩份仿單都提及抗凝血劑，前者列在「請勿使用」，後者列在「使用前請洽醫師診治」。第 90 版收錄 43 份仿單的 518 項警語索引，兩張藥證仍保留成分疑義。[另六份仿單](docs/curation.md#other-precaution-layouts)的不同格式已建檔，仍待接入查詢。
+[成分映射卡住，還能查到什麼？](docs/curation.md#label-precautions) 比較衛署藥製字第048766號與第015461號。兩份仿單都提及抗凝血劑，前者列在「請勿使用」，後者列在「使用前請洽醫師診治」。第 90 版收錄 43 份仿單的 518 項警語索引，兩張藥證仍保留成分疑義。[第 91 版](docs/curation.md#selected-sections)接入另外六張的仿單選段。047884 的第 7 節明示缺資訊，第 5 節仍有併用警語。可另查[特定配對研究](docs/architecture/ddi-evidence.md#psychomotor)。
 
 [7.58 和 1.9 都在講 apronalide 嗎？](docs/curation.md#reporting-signals) 查衛署藥製字第016432號。第 89 版將日本 JADER 研究的整類藥品通報勝算比與成分分層比較分開。無法據此估計台灣服藥者的發生率。另見[歷史紫斑症研究](docs/curation.md#historical-case-series)的判讀限制。
 
@@ -54,7 +54,7 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [追溯 Aciphex 歷版仿單](docs/architecture/ddi-evidence.md#aciphex)可查到 20 份美國文件的原頁及日期。七版沿用同一段研究條件，與原試驗紀錄仍有十倍差異。
 
-[心房顫動消融案例](docs/architecture/ddi-evidence.md#ablation)展示怎樣用藥證追到原文表格。交互作用圖譜可查 121 篇原始研究。[兩篇明示術中使用未分段肝素的研究](docs/architecture/ddi-evidence.md#ufh)分別記錄術後軟顎出血及 30 日重大出血。無法估計加用肝素的額外風險，查詢仍回傳 `partial`。原始碼套件附[原文表 3 核對工具](docs/architecture/ddi-evidence.md#verify-table-3)與[兩篇 UFH 研究分組核對工具](docs/architecture/ddi-evidence.md#verify-ufh-cohorts)。
+[心房顫動消融案例](docs/architecture/ddi-evidence.md#ablation)展示怎樣用藥證追到原文表格。交互作用圖譜可查 122 篇原始研究。[兩篇明示術中使用未分段肝素的研究](docs/architecture/ddi-evidence.md#ufh)分別記錄術後軟顎出血及 30 日重大出血。無法估計加用肝素的額外風險，查詢仍回傳 `partial`。原始碼套件附[原文表 3 核對工具](docs/architecture/ddi-evidence.md#verify-table-3)與[兩篇 UFH 研究分組核對工具](docs/architecture/ddi-evidence.md#verify-ufh-cohorts)。
 
 [機制資料完整性](docs/curation.md#mechanism-integrity)核對整組受保護的批次名稱、順序與完整內容。重播早期版本也使用同一套驗證。
 
@@ -93,9 +93,9 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [原料藥名稱對照](docs/curation.md#material-names)可追查拼法差異。已註銷藥證只供核對歷史名稱，同碼不能證明供應商或劑量當量。
 
-[12 月 14 日 22:16–22:17 UTC 原件核對](docs/curation.md#unchanged-exports)確認十份 TFDA 與 r12 一致，健保檔與 225,124 列的 r2 一致。仿單警語由證據包 2026.12.14.90 提供。
+[12 月 14 日 22:16–22:17 UTC 原件核對](docs/curation.md#unchanged-exports)確認十份 TFDA 與 r12 一致，健保檔與 225,124 列的 r2 一致。仿單警語由證據包 2026.12.14.91 提供。
 
-[版本紀錄](docs/evidence-history.md) · [固定群組未解清單](docs/architecture/audits/tw-profile-gaps-r4-v90.json) · [重建與來源核對](docs/curation.md#固定分母驗收) · [組織異動](docs/organization-history.md) · [公開線索](docs/source-discovery.md)
+[版本紀錄](docs/evidence-history.md) · [固定群組未解清單](docs/architecture/audits/tw-profile-gaps-r4-v91.json) · [重建與來源核對](docs/curation.md#固定分母驗收) · [組織異動](docs/organization-history.md) · [公開線索](docs/source-discovery.md)
 
 [建置流程](docs/curation.md#release-compression)逐檔核對 wheel，並比對整份原始碼 tar。安裝端沿用標準 ZIP 與 gzip。
 
@@ -110,7 +110,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [交互作用機制圖譜](docs/architecture/ddi-evidence.md)支援配對、機制、PMID、未解差異與藥物比較。原先 8 個待補終點與 6 組未解差異均已再查，仍需追蹤。藥理比較限研究用途，尚未獨立覆核。見[兩條長期主線](ROADMAP.md)。
 查交互作用時讀取 `open_questions`。即使已有 PMID，仍可能缺少指定終點，回應會標為 `partial`。
 
-[固定 276 張藥證](docs/architecture/audits/tw-profile-gaps-r4-v2.json)的完整成分映射由 237 張增至 276 張。[固定 372 張](docs/architecture/audits/tw-profile-gaps-r4-v3.json)由 357 張增至 372 張完整。[固定 1,402 張](docs/architecture/audits/tw-profile-gaps-r4-v90.json)完整映射由[第 4 版基線](docs/architecture/audits/tw-profile-gaps-r4-v4.json)的 657 張增至 1,231 張（87.80%），171 張須停止。這只計算 TFDA 所列成分的映射，不代表全台覆蓋、臨床覆核或交互作用證據充分。
+[固定 276 張藥證](docs/architecture/audits/tw-profile-gaps-r4-v2.json)的完整成分映射由 237 張增至 276 張。[固定 372 張](docs/architecture/audits/tw-profile-gaps-r4-v3.json)由 357 張增至 372 張完整。[固定 1,402 張](docs/architecture/audits/tw-profile-gaps-r4-v91.json)完整映射由[第 4 版基線](docs/architecture/audits/tw-profile-gaps-r4-v4.json)的 657 張增至 1,231 張（87.80%），171 張須停止。這只計算 TFDA 所列成分的映射，不代表全台覆蓋、臨床覆核或交互作用證據充分。
 
 [台灣結構化查詢](docs/agent-plugin.md)可用 `tw-facts` 依藥證、成分碼、ATC 或概念查未覆核候選。[資料完整性報告](docs/architecture/audits/tw-20261214-r5.json)分開統計仿單連結、藥證欄位對照及實際抽取。
 

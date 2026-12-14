@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- [Evidence 2026.12.14.91](docs/curation.md#selected-sections) adds 23 sections across six Taiwan inserts, four cross-section issues, and distinct day-specific peak concentrations for a parent and its metabolite. [PMID 21840651](docs/architecture/ddi-evidence.md#psychomotor) adds one joint-response pair.
+
 - [Six other TFDA layouts](docs/curation.md#other-precaution-layouts) document 13 sections separately for curation. Three explicitly lack interaction information. None establishes a negative interaction result.
 
 - [Evidence 2026.12.14.90](docs/curation.md#label-precautions) indexes 518 precaution entries from 43 Taiwan permits with unresolved ingredients. The shared query returns their original section headings and source fingerprints. Six other electronic labels remain outside this layout.

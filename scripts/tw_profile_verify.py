@@ -2660,9 +2660,17 @@ def main():
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
     book, _ = load_profiles()
+    from ddi_update import verify_psychomotor
     from tw_profile_precautions import verify_precautions
 
+    from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
+
     verify_precautions(args.folder, book)
+    pair = json.loads(read_batch("ddi_batches/20261214-z08-psychomotor.json"))
+    verify_psychomotor(
+        args.folder / "PMC3240720.json",
+        pair["decisions"][0]["findings"][0]["psychomotor_context"],
+    )
     for signal in book.reporting_evidence.values():
         verify_reporting(args.folder, signal)
     verify_packs(args.folder, book)

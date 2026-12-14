@@ -647,7 +647,7 @@ class LabelCapture(Strict):
     sha256: Digest
 
 
-class PrecautionPanel(Strict):
+class PrecautionSource(Strict):
     """Permit-only index of label headings, independent of mechanism resolution."""
 
     permit: str
@@ -657,24 +657,15 @@ class PrecautionPanel(Strict):
     review: Literal["unreviewed"]
     captures: tuple[LabelCapture, LabelCapture]
     snapshot_rows: dict[Digest, Digest]
-    items: tuple[PrecautionItem, ...] = Field(min_length=3)
 
     @model_validator(mode="after")
-    def check_panel(self) -> PrecautionPanel:
+    def check_identity(self) -> PrecautionSource:
         if (
             self.url != "https://mcp.fda.gov.tw/exportpdf/" + self.permit
             or self.captures[0].observed_at >= self.captures[1].observed_at
             or not self.snapshot_rows
         ):
             raise ValueError("Changed label identity or capture order")
-        for section in ("3.1", "3.2", "3.3"):
-            group = [i for i in self.items if i.section == section]
-            if (
-                not group
-                or [i.ordinal for i in group] != list(range(1, len(group) + 1))
-                or len({i.layout for i in group}) != 1
-            ):
-                raise ValueError("Missing or mixed precaution items")
         return self
 
     @staticmethod
@@ -693,6 +684,22 @@ class PrecautionPanel(Strict):
             return False
         version, rows = self.fingerprints(record)
         return self.snapshot_rows.get(version) == rows
+
+
+class PrecautionPanel(PrecautionSource):
+    items: tuple[PrecautionItem, ...] = Field(min_length=3)
+
+    @model_validator(mode="after")
+    def check_panel(self) -> PrecautionPanel:
+        for section in ("3.1", "3.2", "3.3"):
+            group = [i for i in self.items if i.section == section]
+            if (
+                not group
+                or [i.ordinal for i in group] != list(range(1, len(group) + 1))
+                or len({i.layout for i in group}) != 1
+            ):
+                raise ValueError("Missing or mixed precaution items")
+        return self
 
     def public(self) -> Record:
         return {
@@ -714,6 +721,99 @@ class PrecautionPanel(Strict):
                 )
             },
             "limitation": "僅索引同證仿單 3.1 至 3.3 節。標題與個別條件須併讀，保留重疊警語。未獨立覆核或確認生效日。缺項不表示安全，不據此推論成分、特定錠別、交互作用或用藥建議。",
+        }
+
+
+class LabelTopic(Strict):
+    locator: str = Field(min_length=1)
+    topic: str = Field(min_length=1)
+    scope: Literal["label", "night"]
+
+
+class LabelSection(Strict):
+    heading: str = Field(min_length=1)
+    section_sha256: Digest
+    status: Literal["no_information_stated", "reported"]
+    items: tuple[LabelTopic, ...]
+
+    @model_validator(mode="after")
+    def check_status(self) -> LabelSection:
+        if bool(self.items) != (self.status == "reported") or len(
+            {i.locator for i in self.items}
+        ) != len(self.items):
+            raise ValueError("Missing or conflicting section items")
+        return self
+
+
+class LabelDifference(Strict):
+    kind: Literal["unresolved", "information_elsewhere", "trial_source_unknown"]
+    sections: tuple[str, str]
+    issue: str = Field(min_length=1)
+    next_step: str = Field(min_length=1)
+
+
+class PeakConcentration(Strict):
+    table: Literal[2, 3]
+    substance: Literal["carisoprodol", "meprobamate"]
+    day: Literal[1, 14]
+    n: Literal[12, 13]
+    mean_ng_ml: float = Field(gt=0, strict=True)
+    sd_ng_ml: float = Field(gt=0, strict=True)
+
+
+class DispositionTables(Strict):
+    url: Literal["https://pmc.ncbi.nlm.nih.gov/articles/PMC8836664/"]
+    document_sha256: Digest
+    observed_at: AwareDatetime
+    cmax: tuple[PeakConcentration, ...]
+
+    @model_validator(mode="after")
+    def conditions(self) -> DispositionTables:
+        if [(r.table, r.substance, r.day, r.n) for r in self.cmax] != [
+            (table, analyte, day, n)
+            for table, analyte in ((2, "carisoprodol"), (3, "meprobamate"))
+            for day, n in ((1, 13), (14, 12))
+        ]:
+            raise ValueError("Wrong table, analyte or day denominator")
+        return self
+
+
+class OtherPrecautions(PrecautionSource):
+    """Exact headings for nonstandard inserts. Absence is not a negative finding."""
+
+    sections: dict[str, LabelSection] = Field(min_length=1)
+    differences: tuple[LabelDifference, ...]
+    context_pmid: Literal["35160309"] | None
+    disposition: DispositionTables | None
+
+    @model_validator(mode="after")
+    def check_links(self) -> OtherPrecautions:
+        if any(
+            not k or (k != "unnumbered" and not k.isdecimal()) for k in self.sections
+        ):
+            raise ValueError("Unexpected heading")
+        for difference in self.differences:
+            a, b = difference.sections
+            if a == b or a not in self.sections or b not in self.sections:
+                raise ValueError("Unbound section difference")
+            if difference.kind == "information_elsewhere" and (
+                self.sections[a].status != "no_information_stated"
+                or not self.sections[b].items
+            ):
+                raise ValueError("Changed section status")
+        if (self.disposition is None) != (self.context_pmid is None) or (
+            self.context_pmid is not None
+        ) != (self.permit == "衛署藥製字第047884號"):
+            raise ValueError("Unrelated context study")
+        return self
+
+    def public(self) -> Record:
+        return {
+            **self.model_dump(
+                mode="json", exclude={"snapshot_rows", "context_pmid", "disposition"}
+            ),
+            "scope": "selected_label_sections_only",
+            "limitation": "同證仿單選段，未獨立覆核，生效日未知。no_information_stated 只代表該節明示缺資訊，未收錄段落仍未知。須併讀不同章節及限定條件。不得推論無交互作用、成分映射、個別錠別或臨床適用性。",
         }
 
 
@@ -740,6 +840,7 @@ class MechanismBatch(Strict):
     regimen_evidence: dict[str, RegimenEvidence] = Field(default_factory=dict)
     reporting_evidence: dict[str, ReportingEvidence] = Field(default_factory=dict)
     precautions: dict[str, PrecautionPanel] = Field(default_factory=dict)
+    other_precautions: dict[str, OtherPrecautions] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -824,6 +925,7 @@ class MechanismBatch(Strict):
         "tw-profile/88",
         "tw-profile/89",
         "tw-profile/90",
+        "tw-profile/91",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -929,6 +1031,7 @@ class Profiles(Strict):
         "tw-profile/88",
         "tw-profile/89",
         "tw-profile/90",
+        "tw-profile/91",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -958,6 +1061,7 @@ class Profiles(Strict):
     regimen_evidence: dict[str, RegimenEvidence] = Field(default_factory=dict)
     reporting_evidence: dict[str, ReportingEvidence] = Field(default_factory=dict)
     precautions: dict[str, PrecautionPanel] = Field(default_factory=dict)
+    other_precautions: dict[str, OtherPrecautions] = Field(default_factory=dict)
     caffeine_pet: CaffeinePET | None = None
     mixtures: dict[
         str,
@@ -1125,6 +1229,7 @@ class Profiles(Strict):
                 ("tw-profile/87", "tw-profile/88"),
                 ("tw-profile/88", "tw-profile/89"),
                 ("tw-profile/89", "tw-profile/90"),
+                ("tw-profile/90", "tw-profile/91"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -1302,6 +1407,28 @@ class Profiles(Strict):
             result.regimen_evidence = deepcopy(regimens)
         elif batch.regimen_evidence:
             raise ValueError("Unexpected regimen evidence")
+        if batch.version == "tw-profile/91":
+            others = batch.other_precautions
+            if (
+                batch.entries
+                or self.other_precautions
+                or self.precautions.keys() & others.keys()
+                or any(p != other.permit for p, other in others.items())
+                or rows_digest(
+                    [batch.model_dump(mode="json", include={"other_precautions"})]
+                )
+                != "d3fcd3c460a8d5e7d2122be78efea88d0b1fe1232faecfd419c6f23c0196748d"
+                or "carisoprodol" not in self.endpoint_evidence
+                or sum(
+                    study.pmid == "35160309"
+                    for study in self.endpoint_evidence["carisoprodol"].studies
+                )
+                != 1
+            ):
+                raise ValueError("Changed alternate label evidence or context")
+            result.other_precautions = deepcopy(others)
+        elif batch.other_precautions:
+            raise ValueError("Unexpected alternate label evidence")
         if batch.version == "tw-profile/90":
             panels = batch.precautions
             if (
@@ -1786,6 +1913,7 @@ class Profiles(Strict):
             and not batch.endpoint_evidence
             and not batch.reporting_evidence
             and not batch.precautions
+            and not batch.other_precautions
             and not batch.isomer_evidence
             and not batch.am404
             and not batch.maleate
@@ -2222,10 +2350,29 @@ class Profiles(Strict):
         if (
             portion is None
             and result["mapping"] in ("ambiguous", "incomplete")
-            and (precautions := self.precautions.get(record["permit"]))
+            and (
+                precautions := self.precautions.get(record["permit"])
+                or self.other_precautions.get(record["permit"])
+            )
             and precautions.matches(record)
         ):
             result["label_precautions"] = precautions.public()
+            if (
+                isinstance(precautions, OtherPrecautions)
+                and precautions.context_pmid
+                and precautions.disposition
+            ):
+                (study,) = (
+                    s
+                    for s in self.endpoint_evidence["carisoprodol"].studies
+                    if s.pmid == precautions.context_pmid
+                )
+                result["label_precautions"]["external_context"] = {
+                    "scope": "ingredient_research_only",
+                    "study": study.model_dump(mode="json"),
+                    "tables": precautions.disposition.model_dump(mode="json"),
+                    "limitation": "此研究區分原藥與代謝物，不能解決仿單內部差異、替代 120 人試驗或證明本產品效果。",
+                }
         if (
             (panel := self.payment_checks.get(record["permit"]))
             and result["mapping"] in ("incomplete", "ambiguous")

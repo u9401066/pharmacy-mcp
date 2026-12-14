@@ -112,6 +112,8 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 
 ## Interaction graph
 
+For selected_label_sections_only, distinguish an absent key from no_information_stated. Read differences and all cited headings. Taiwan permit 047884 has a warning in section 5 despite the section 7 statement. Keep the external_context parent and metabolite tables separate from the unnamed trial. Query ddi-evidence with carisoprodol and partner oxycodone for PMID 21840651. Report the placebo contrast, timing and excluded observations. A joint_response does not identify a victim drug or quantify synergy.
+
 For tw-profile, compare 衛署藥製字第048766號 with context.compare_permit 衛署藥製字第015461號. Read each product’s label_precautions.sections with heading, item ordinal, conditions and captures. Both mention anticoagulants. Preserve the different headings and the unresolved mapping. These entries index the whole Taiwan label. Never transfer them to a selected day/night tablet, infer an interaction magnitude or treat an absent entry as clearance.
 
 Query 衛署藥製字第016432號 with tw-profile and read apronalide.reporting_evidence. Table 4 compares event proportions for products with and without AIAU. For skin events cite 132/246 versus 137/478, reported relative risk 1.9, Pearson p < 0.001. Table 2 gives class reporting odds under different reference populations. Do not infer patient incidence, clinical causation, protection or a Taiwan product effect.

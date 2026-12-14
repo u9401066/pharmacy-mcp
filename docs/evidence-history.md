@@ -2,6 +2,8 @@
 
 下列各項為當批結論，依新到舊排列，保留當時的分母與待辦。最新查詢與驗收方式見[資料維運](curation.md)。
 
+[第 91 版](curation.md#selected-sections)收錄另外六份仿單選段，保留同證不同章節的差異。新增[精神動作測驗研究](architecture/ddi-evidence.md#psychomotor)，交互作用圖譜 121/128 組連到原始研究。
+
 [第 90 版仿單警語](curation.md#label-precautions)提供 43 份可查索引。[另六份](curation.md#other-precaution-layouts)保留 13 段待整合資料，含第 7 節明示缺證的三張藥證。
 
 [藥盒只寫 Vitamin B6，能認定是哪種成分嗎？](curation.md#registered-salt) 003159 可從詳細處方追到鹽型。保留仿單拼字、登記原名及對照來源，遇到同碼的 040707 仍停止。
@@ -200,6 +202,8 @@
 ## English
 
 Each entry records the evidence and limits at the time of that update, newest first. See [curation](curation.md) for the current baseline and replay instructions.
+
+[Version 91](curation.md#selected-sections) indexes selected sections from six more inserts and retains discrepancies. The [joint response study](architecture/ddi-evidence.md#psychomotor) adds a new pair.
 
 [Version 90](curation.md#label-precautions) adds 43 searchable precaution panels. [Six additional labels](curation.md#other-precaution-layouts) have 13 separately recorded sections awaiting integration.
 

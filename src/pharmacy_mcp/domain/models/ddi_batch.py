@@ -105,7 +105,35 @@ class FormulationArm(StrictRecord):
     cmax_fold: float | None = Field(gt=0, strict=True)
 
 
+class PsychomotorContext(StrictRecord):
+    """Reported within-subject contrasts. No interaction coefficient was derived."""
+
+    pmcid: Literal["PMC3240720"]
+    content_sha256: Literal[
+        "63081d909ad70f82ba799e93f06857702d28e5591f545fee780f8648373ae075"
+    ]
+    sections: Literal["2.1–2.4, 3.1–3.2"]
+    design: Literal["randomized_double_blind_crossover"]
+    healthy_volunteers: Literal[15]
+    conditions: tuple[
+        Literal["placebo"],
+        Literal["carisoprodol"],
+        Literal["oxycodone"],
+        Literal["sequential_combination"],
+    ]
+    first: Literal["carisoprodol"]
+    second: Literal["oxycodone"]
+    interval_minutes: Literal[60]
+    window_after_second_minutes: tuple[Literal[30], Literal[300]]
+    comparator: Literal["placebo"]
+    impaired_tests: tuple[Literal["ART"], Literal["DSST"], Literal["LRT"]]
+    excluded_early_minutes_after_first: tuple[Literal[30], Literal[60]]
+    interaction_coefficient: None
+    product_effect: Literal["not_established"]
+
+
 class Finding(StrictRecord):
+    psychomotor_context: PsychomotorContext | None = None
     formulation_arms: list[FormulationArm] | None = Field(
         default=None, min_length=2, max_length=2
     )
@@ -152,6 +180,23 @@ class Finding(StrictRecord):
 
     @model_validator(mode="after")
     def check(self) -> Self:
+        if self.psychomotor_context is not None:
+            if (
+                self.pmid != "21840651"
+                or self.design != "human_pd"
+                or self.direction != "mixed"
+                or self.relation != "primary_source"
+                or self.locator != "abstract"
+                or self.endpoint != "subjective effects and psychomotor performance"
+                or self.measurements
+                or self.kinetic_arm
+                or self.exposure
+                or self.oral_auc_strata
+                or self.formulation_arms
+            ):
+                raise ValueError("Changed psychomotor comparison")
+        elif self.pmid == "21840651":
+            raise ValueError("Missing psychomotor context")
         if self.formulation_arms is not None:
             micro, standard = self.formulation_arms
             if (
@@ -337,6 +382,12 @@ class EvidenceBatch(StrictRecord):
                 paper = self.papers.get(f.pmid)
                 if f.pmid not in hits or not paper or paper.pmid != f.pmid:
                     raise ValueError("Finding has no retrieved article")
+                if f.psychomotor_context and (
+                    decision.pair != ("carisoprodol", "oxycodone")
+                    or paper.pmcid != f.psychomotor_context.pmcid
+                    or paper.doi != "10.1016/j.drugalcdep.2011.07.006"
+                ):
+                    raise ValueError("Wrong psychomotor study or pair")
                 if f.oral_auc_strata or paper.html_sha256:
                     if not (
                         paper.html_sha256
@@ -390,6 +441,11 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
             raise ValueError(f"Unexpected new/existing pair: {pair}")
         if d.new:
             study = d.findings[0]
+            roles: Record = (
+                {"joint_response": True}
+                if study.psychomotor_context
+                else {"coadministered": d.pair[0], "affected": d.pair[1]}
+            )
             stable = json.dumps([d.pair, study.pmid, study.endpoint])
             reports["claims"].append(
                 {
@@ -403,8 +459,7 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                     "endpoint": study.endpoint,
                     "direction": study.direction,
                     "limitations": study.observation,
-                    "coadministered": d.pair[0],
-                    "affected": d.pair[1],
+                    **roles,
                 }
             )
         trace = status.setdefault(pair, {"history": [], "findings": [], "signals": []})

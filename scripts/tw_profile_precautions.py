@@ -76,7 +76,102 @@ def extract(permit, payload):
     return entries
 
 
+def selected_sections(permit, payload, headings):
+    if extract(permit, payload):
+        raise ValueError("Overlapping label layouts")
+    page = payload.decode("utf-8-sig")
+    titles = list(re.finditer('<span class="title-name"[^>]*>(.*?)</span>', page))
+    stops = [i for i, t in enumerate(titles) if t[1].strip() == "全部選擇"]
+    if len(stops) != 1:
+        raise ValueError("Missing label boundary")
+    scope = titles[: stops[0] + 1]
+    sections = {}
+    for heading in headings:
+        (index,) = [i for i, t in enumerate(scope[:-1]) if t[1].strip() == heading]
+        segment = page[scope[index].end() : scope[index + 1].start()]
+        if re.search(r"<(?:script|iframe|object|img|svg|style)\b", segment, re.I):
+            raise ValueError("Unsupported section layout")
+        body = visible(segment)
+        if not body:
+            raise ValueError("Empty section")
+        sections[heading] = body
+    return sections
+
+
+def disposition_rows(payload):
+    from xml.etree import ElementTree
+
+    root = ElementTree.fromstring(payload)
+    if any(
+        root.findtext(f"./front/article-meta/article-id[@pub-id-type='{key}']") != value
+        for key, value in (
+            ("pmid", "35160309"),
+            ("pmcid", "PMC8836664"),
+            ("doi", "10.3390/jcm11030858"),
+        )
+    ):
+        raise ValueError("Changed disposition paper")
+    result = []
+    for number, substance in ((2, "carisoprodol"), (3, "meprobamate")):
+        (table,) = root.findall(f".//table-wrap[@id='jcm-11-00858-t00{number}']")
+        if (
+            table.findtext("label") != f"Table {number}"
+            or substance not in "".join(table.find("caption").itertext()).lower()
+        ):
+            raise ValueError("Wrong analyte")
+        day = None
+        for tr in table.findall(".//tr"):
+            fields = ["".join(c.itertext()).strip() for c in tr]
+            if fields[0].startswith("Day "):
+                day = int(fields[0].split()[1])
+            if fields[0] == "Cmax (ng/mL)":
+                result.append(
+                    {
+                        "table": number,
+                        "substance": substance,
+                        "day": day,
+                        "n": int(fields[1]),
+                        "mean_ng_ml": float(fields[2]),
+                        "sd_ng_ml": float(fields[3]),
+                    }
+                )
+    return result
+
+
+def verify_other(folder, book):
+    for permit, panel in book.other_precautions.items():
+        for tag, receipt in zip(("first", "again"), panel.captures, strict=True):
+            raw = (folder / f"precautions-{tag}-{permit}.html").read_bytes()
+            if sha256(raw).hexdigest() != receipt.sha256:
+                raise ValueError("Changed alternate label")
+            bodies = selected_sections(
+                permit, raw, [x.heading for x in panel.sections.values()]
+            )
+            for section in panel.sections.values():
+                text = bodies[section.heading]
+                missing = text.rstrip("。") == "目前尚無資訊" or (
+                    section.heading == "10 藥理特性"
+                    and text
+                    == "目前尚無資訊10.1作用機轉目前尚無資訊10.2藥效藥理特性目前尚無資訊10.3臨床前安全性資料目前尚無資訊"
+                )
+                if (
+                    sha256(text.encode()).hexdigest() != section.section_sha256
+                    or (section.status == "no_information_stated") != missing
+                ):
+                    raise ValueError("Changed section contents or status")
+        if panel.disposition:
+            payload = (folder / "PMC8836664.xml").read_bytes()
+            if sha256(
+                payload
+            ).hexdigest() != panel.disposition.document_sha256 or disposition_rows(
+                payload
+            ) != [r.model_dump() for r in panel.disposition.cmax]:
+                raise ValueError("Changed parent/metabolite comparison")
+    print(len(book.other_precautions), "other TFDA precaution panels verified")
+
+
 def verify_precautions(folder, book):
+    verify_other(folder, book)
     for permit, panel in book.precautions.items():
         expected = [row.model_dump(exclude={"topic"}) for row in panel.items]
         for capture, receipt in zip(("first", "again"), panel.captures, strict=True):

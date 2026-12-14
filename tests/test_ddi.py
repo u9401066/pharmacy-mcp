@@ -906,11 +906,11 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     cli = runpy.run_path(str(SCRIPT))
     path = (
         SCRIPT.parents[1]
-        / "docs/architecture/audits/ddi-20261214-formulation-queue.json"
+        / "docs/architecture/audits/ddi-20261214-psychomotor-queue.json"
     )
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 127 and result["counts"] == {"endpoint": 8, "signal": 7}
+    assert result["pairs"] == 128 and result["counts"] == {"endpoint": 8, "signal": 7}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -1409,3 +1409,50 @@ async def test_formulation_experiments_cannot_share_exposure_estimates():
         study["kinetic_arm"]["participants"] == 12
         and study["measurements"]["total_clearance_exposed_ml_kg_h"] == 95
     )
+
+
+@pytest.mark.asyncio
+async def test_joint_response_is_not_a_victim_drug_or_interaction_coefficient():
+    cli = runpy.run_path(str(SCRIPT))
+    before = cli["audit"]("20261214-z07-formulation")
+    after = cli["audit"]("20261214-z08-psychomotor")
+    delta = cli["diff"](before, after)
+    assert json.loads(json.dumps(delta)) == json.loads(
+        (
+            SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-psychomotor.json"
+        ).read_bytes()
+    )
+    assert (delta["fixed_pairs"], delta["linked_after_on_baseline"]) == (127, 120)
+    assert (after["pairs"], after["linked_pairs"], after["papers"]) == (128, 121, 122)
+    assert len(delta["unlinked"]) == 7 and len(delta["open"]) == 15
+    response = await PharmacyHarness().query(
+        "oxycodone", sources=["ddi-evidence"], context={"partner": "carisoprodol"}
+    )
+    (claim,) = response.data["provider_results"]["ddi-evidence"]["claims"]
+    assert claim["joint_response"] and "affected" not in claim
+    (study,) = claim["studies"]
+    assert study["pmid"] == "21840651"
+    window = study["psychomotor_context"]
+    assert window["window_after_second_minutes"] == [30, 300]
+    assert window["excluded_early_minutes_after_first"] == [30, 60]
+    assert window.get("interaction_coefficient") is None
+    assert any(s.version == window["content_sha256"] for s in response.sources)
+    assert any("協同係數" in w or "協同作用" in w for w in response.warnings)
+    assert lookup("21840651", system="pmid")["claims"] == [claim]
+    assert not lookup("carisoprodol", partner="ethanol")["claims"]
+    raw = read_batch("ddi_batches/20261214-z08-psychomotor.json")
+    for key, value in [
+        ("healthy_volunteers", 120),
+        ("interval_minutes", 0),
+        ("comparator", "carisoprodol"),
+        ("interaction_coefficient", 1),
+        ("window_after_second_minutes", [0, 300]),
+    ]:
+        batch = json.loads(raw)
+        batch["decisions"][0]["findings"][0]["psychomotor_context"][key] = value
+        with pytest.raises(ValueError):
+            EvidenceBatch.model_validate(batch)
+    batch = json.loads(raw)
+    batch["decisions"][0]["pair"][1] = "ethanol"
+    with pytest.raises(ValueError, match="psychomotor"):
+        EvidenceBatch.model_validate(batch)

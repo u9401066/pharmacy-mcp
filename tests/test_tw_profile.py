@@ -342,7 +342,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/90"
+    assert data["schema"] == "tw-profile/91"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -9226,3 +9226,54 @@ def test_precaution_parser_stops_on_unknown_headings_and_mixed_rows(monkeypatch)
         extract("A", body.replace("<ol>", "extra<ol>").encode())
     with pytest.raises(ValueError):
         extract("B", body.encode())
+
+
+def test_other_layouts_preserve_absent_unknown_conflicting_and_night_scope():
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch, OtherPrecautions
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    prior, digest = load_profiles("20261214bg")
+    assert len(prior.precautions) == 43 and not prior.other_precautions
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214bh.json")
+    )
+    panels = batch.other_precautions
+    assert len(panels) == 6 and not panels.keys() & prior.precautions.keys()
+    assert sum(len(p.sections) for p in panels.values()) == 23
+    panel = panels["衛署藥製字第047884號"]
+    assert (
+        panel.sections["7"].status == "no_information_stated"
+        and "6" not in panel.sections
+    )
+    assert any("加成" in i.topic for i in panel.sections["5"].items)
+    assert {d.kind for d in panel.differences} == {
+        "information_elsewhere",
+        "unresolved",
+        "trial_source_unknown",
+    }
+    assert (
+        panel.sections["4"].status == "reported"
+        and panels["衛署藥製字第033580號"].sections["4"].status
+        == "no_information_stated"
+    )
+    (night,) = [
+        i
+        for i in panels["衛署藥製字第047807號"].sections["unnumbered"].items
+        if i.scope == "night"
+    ]
+    assert "嗜睡" in night.topic
+    for change in ("n", "section", "status", "analyte"):
+        obj = panel.model_dump()
+        if change == "n":
+            obj["disposition"]["cmax"][1]["n"] = 13
+        if change == "analyte":
+            obj["disposition"]["cmax"][0]["substance"] = "meprobamate"
+        if change == "section":
+            del obj["sections"]["5"]
+        if change == "status":
+            obj["sections"]["7"]["status"] = "reported"
+        with pytest.raises(ValueError):
+            OtherPrecautions.model_validate(obj)
+    panel.sections["5"].items[0].topic = "沒有風險"
+    with pytest.raises(ValueError, match="alternate label"):
+        prior.extend(batch, digest)

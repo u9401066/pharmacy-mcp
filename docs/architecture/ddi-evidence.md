@@ -1,5 +1,27 @@
 # 交互作用機制圖譜與文獻回查
 
+## Psychomotor
+
+[047884 仿單選段](../curation.md#selected-sections)第 7 節明示尚無資訊，5.1.2 卻提醒 carisoprodol 與酒精、其他中樞抑制劑或影響精神的藥物併用可能有加成作用。查特定配對時須另讀研究。
+
+```jsonl
+{"query":"carisoprodol","sources":["ddi-evidence"],"context":{"partner":"oxycodone"}}
+{"query":"21840651","sources":["ddi-evidence"],"context":{"system":"pmid"}}
+```
+
+[PMID 21840651](https://pubmed.ncbi.nlm.nih.gov/21840651/) 是 15 名健康受試者的隨機雙盲交叉研究。[原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC3240720/)第 2.1 至 2.4 及 3.1 至 3.2 節記錄安慰劑、兩種單藥與間隔 60 分鐘的合併條件。psychomotor_context 分開記錄先後順序與分析時間。分析採第二藥後 30 至 300 分鐘，排除第一藥後 30 和 60 分鐘。與安慰劑相比，合併條件下部分主觀效應增加，聽覺反應、數字符號替代與邏輯推理測驗表現下降。joint_response 表示合併條件下的觀察，沒有指定受影響藥物、推導協同係數、估計呼吸抑制率或判定個別產品效果。
+
+[PMID 35160309 表 2、3](https://pmc.ncbi.nlm.nih.gov/articles/PMC8836664/)提供另一個問題的證據。047884 的 external_context 連結已收錄的成分研究，補上峰濃度原表。第 1 天 13 人，第 14 天 12 人，不能解讀為 13 組配對差值。
+
+| Cmax 平均值 ± 標準差（ng/mL） | 第 1 天 | 第 14 天 |
+|---|---|---|
+| carisoprodol | 2579.82 ± 1214.05 | 2503.58 ± 730.08 |
+| meprobamate | 2181.38 ± 605.49 | 5758.05 ± 1255.01 |
+
+作者報告代謝物蓄積，原藥未見蓄積。仿單兩段敘述沒有區分這兩個量測對象。外部研究無法代替核准勘誤，也無法辨識仿單所述的 120 人試驗。
+
+[圖譜差異](audits/ddi-20261214-psychomotor.json)原 127 組仍有 120 組連結研究，新增一組後 121/128，121 → 122 篇。原有 7 組未連結、8 項終點及 7 項差異繼續追蹤。用 ddi_update.py audit --through 20261214-z07-formulation 取得舊版，--through 20261214-z08-psychomotor 取得新版，再以 diff 比對。重建批次須使用 [批次](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/ddi_batches/20261214-z08-psychomotor.json)記錄的搜尋式及同版 PMC3240720.json。取件時 PubMed Search MCP 提供可讀全文，另取 Europe PMC XML 未成功。保留實際核對的章節文字指紋。
+
 ## Formulation arms
 
 [第 90 版](../curation.md#label-precautions)按每張藥證分開標示併用警語和原章節。產品仿單提及抗凝血劑，仍須另查特定成分、交互作用配對與原始研究。
@@ -251,7 +273,7 @@ uv run --locked python scripts/ddi_label_history.py .cache/aciphex --observed 20
 - P08124 須找到 simvastatin 或其酸型實測組，其他 statin 的暴露量不能移用。
 - E3810-A001-102 須核對申辦者原報告與標示沿革。維持量相差十倍，採樣點仍不明，保留差異並停止劑量推論。
 
-[本次追查清單](audits/ddi-20261214-actions-formulation.json)以[原始搜尋待辦](audits/ddi-20261214-formulation-queue.json)為基線，逐一重播 15 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，六組依搜尋紀錄追查。消融研究已計入搜尋紀錄，8 項終點與 7 項差異仍未解。
+[本次追查清單](audits/ddi-20261214-actions-psychomotor.json)以[原始搜尋待辦](audits/ddi-20261214-psychomotor-queue.json)為基線，逐一重播 15 組配對的雙向查詢。先讀 actions 內的來源、剩餘問題或停止條件及 next_step，再回查同一配對的原始 reason 與搜尋紀錄。九組有補充資料，六組依搜尋紀錄追查。消融研究已計入搜尋紀錄，8 項終點與 7 項差異仍未解。
 
 | 後續證據 | 組數 | 判讀例 |
 |---|---:|---|
@@ -262,8 +284,8 @@ uv run --locked python scripts/ddi_label_history.py .cache/aciphex --observed 20
 | 原始查證紀錄 | 6 | apixaban 與 heparin 仍須確認實際同時暴露與出血事件分母 |
 
 ```sh
-uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-formulation-queue.json .cache/actions.json
-cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-formulation.json
+uv run --locked python scripts/ddi_update.py follow-up docs/architecture/audits/ddi-20261214-psychomotor-queue.json .cache/actions.json
+cmp .cache/actions.json docs/architecture/audits/ddi-20261214-actions-psychomotor.json
 ```
 
 輸出使用新檔名。來源清單和本機圖譜不一致、結果截斷、雙向資料不同或衝突消失時停止。新搜尋批次需另行建立 review-queue 並比較差異，保留歷史清單。藥審、表格、病例及範圍資料各自固定來源指紋。這份衍生清單保留在 Git，可由原始碼發行包重建。

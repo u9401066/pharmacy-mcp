@@ -22,7 +22,7 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 [Does lower active metabolite exposure mean less pain relief?](docs/architecture/ddi-evidence.md#tramadol) Follow permit 056706 through two human crossover trials. The parent drug and metabolite can move in opposite directions, and pain responses depend on the test.
 
-[Can a label answer a question when ingredient mapping stops?](docs/curation.md#label-precautions) Compare Taiwan permits 048766 and 015461. Both mention anticoagulants, under different instructions. Version 90 indexes 518 entries across 43 labels and preserves the unresolved ingredient issues. [Six other layouts](docs/curation.md#other-precaution-layouts) remain outside the query.
+[Can a label answer a question when ingredient mapping stops?](docs/curation.md#label-precautions) Compare Taiwan permits 048766 and 015461. Both mention anticoagulants, under different instructions. Version 90 indexes 518 entries across 43 labels and preserves the unresolved ingredient issues. [Version 91](docs/curation.md#selected-sections) adds selected sections from the six remaining electronic labels in this cohort. On 047884, section 7 states that no information is available, yet section 5 carries a warning. Compare the [separate crossover study](docs/architecture/ddi-evidence.md#psychomotor).
 
 [Do 7.58 and 1.9 describe the same signal?](docs/curation.md#reporting-signals) Query Taiwan permit 016432. Version 89 separates class reporting odds from ten apronalide strata in a Japanese reporting study. Patient incidence remains unknown. Read the [historical case series](docs/curation.md#historical-case-series) separately.
 
@@ -56,7 +56,7 @@ Querying 049170 with warfarin links acetaminophen to four studies. The 300 mg st
 
 [Compare 20 US Aciphex documents](docs/architecture/ddi-evidence.md#aciphex) and see why a tenfold discrepancy in the study description remains unresolved.
 
-[Trace a Taiwan permit to an ablation trial](docs/architecture/ddi-evidence.md#ablation). The interaction graph links 121 papers. [Two studies with explicit UFH exposure](docs/architecture/ddi-evidence.md#ufh) separate postoperative bleeding from a 30-day major bleeding endpoint. Neither isolates the additional risk attributable to UFH. The source package includes a [Table 3 check](docs/architecture/ddi-evidence.md#verify-table-3) and an [offline check of the two UFH cohorts](docs/architecture/ddi-evidence.md#verify-ufh-cohorts).
+[Trace a Taiwan permit to an ablation trial](docs/architecture/ddi-evidence.md#ablation). The interaction graph links 122 papers. [Two studies with explicit UFH exposure](docs/architecture/ddi-evidence.md#ufh) separate postoperative bleeding from a 30-day major bleeding endpoint. Neither isolates the additional risk attributable to UFH. The source package includes a [Table 3 check](docs/architecture/ddi-evidence.md#verify-table-3) and an [offline check of the two UFH cohorts](docs/architecture/ddi-evidence.md#verify-ufh-cohorts).
 
 [Mechanism integrity](docs/curation.md#mechanism-integrity) covers the ordered file names and every byte of the pinned batches, including when replaying earlier results.
 
@@ -101,9 +101,9 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Historical ingredient names](docs/curation.md#material-names) can help resolve spelling discrepancies. Cancelled permits provide historical names only. A shared code cannot establish a current supplier or an equivalent dose.
 
-[December 14 export check at 22:16–22:17 UTC](docs/curation.md#unchanged-exports) matched all ten TFDA files to r12 and the 225,124-row NHI index to r2. Evidence package 2026.12.14.90 adds label precautions independently of those snapshots.
+[December 14 export check at 22:16–22:17 UTC](docs/curation.md#unchanged-exports) matched all ten TFDA files to r12 and the 225,124-row NHI index to r2. Evidence package 2026.12.14.91 adds label precautions independently of those snapshots.
 
-[Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v90.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
+[Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v91.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
 
 Interaction lookups expose `open_questions` with reasons and next steps. A linked study may still leave an endpoint unanswered.
 
@@ -117,7 +117,7 @@ The [build hook](docs/curation.md#release-compression) checks every wheel member
 
 [Taiwan pharmacology profiles](docs/agent-plugin.md#tw-profile) link exact permits to ingredient mechanisms, P0 interaction studies, local product events and versioned US references. Use the explicit `tw-profile` source with a local tw-graph/2 snapshot. Uncertain product mappings stop interpretation.
 
-[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. The [1,402-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v90.json) rose from 657 at the [v4 baseline](docs/architecture/audits/tw-profile-gaps-r4-v4.json) to 1,231 (87.80%), leaving 171 open. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
+[Component mapping](docs/architecture/audits/tw-profile-gaps-r4-v2.json) improved from 237 to 276 complete mappings in a fixed cohort of 276 permits. The [372-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v3.json) improved from 357 to 372. The [1,402-permit cohort](docs/architecture/audits/tw-profile-gaps-r4-v91.json) rose from 657 at the [v4 baseline](docs/architecture/audits/tw-profile-gaps-r4-v4.json) to 1,231 (87.80%), leaving 171 open. This only counts listed ingredients. It does not measure clinical validation, market coverage or completeness of interaction studies.
 
 [Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261214-r5.json) separates links from extracted records.
 

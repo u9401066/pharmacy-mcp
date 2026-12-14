@@ -1,0 +1,97 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261214-z08-psychomotor",
+  "observed": "2026-12-14",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "combination": {
+      "query": "carisoprodol[tiab] AND oxycodone[tiab] AND (psychomotor[tiab] OR performance[tiab])",
+      "observed": "2026-12-14",
+      "limit": 15,
+      "pmids": [
+        "21840651",
+        "21619723"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "papers": {
+      "query": "21840651[pmid]",
+      "observed": "2026-12-14",
+      "limit": 1,
+      "pmids": [
+        "21840651"
+      ],
+      "total": 1,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "21840651": {
+      "pmid": "21840651",
+      "title": "Subjective and psychomotor effects of carisoprodol in combination with oxycodone in healthy volunteers.",
+      "year": "2012",
+      "doi": "10.1016/j.drugalcdep.2011.07.006",
+      "abstract_sha256": "4638d55244f1f15a068506d8a52d1fc4dc507b6887054964a2886bfd77282d65",
+      "pmcid": "PMC3240720"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "carisoprodol",
+        "oxycodone"
+      ],
+      "searches": [
+        "combination",
+        "papers"
+      ],
+      "findings": [
+        {
+          "psychomotor_context": {
+            "pmcid": "PMC3240720",
+            "content_sha256": "63081d909ad70f82ba799e93f06857702d28e5591f545fee780f8648373ae075",
+            "sections": "2.1–2.4, 3.1–3.2",
+            "design": "randomized_double_blind_crossover",
+            "healthy_volunteers": 15,
+            "conditions": [
+              "placebo",
+              "carisoprodol",
+              "oxycodone",
+              "sequential_combination"
+            ],
+            "first": "carisoprodol",
+            "second": "oxycodone",
+            "interval_minutes": 60,
+            "window_after_second_minutes": [
+              30,
+              300
+            ],
+            "comparator": "placebo",
+            "impaired_tests": [
+              "ART",
+              "DSST",
+              "LRT"
+            ],
+            "excluded_early_minutes_after_first": [
+              30,
+              60
+            ],
+            "interaction_coefficient": null,
+            "product_effect": "not_established"
+          },
+          "pmid": "21840651",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "subjective effects and psychomotor performance",
+          "direction": "mixed",
+          "observation": "健康受試者交叉研究，兩藥在同一時段分先後給予。與安慰劑相比，合併條件下部分主觀效應增加、精神動作表現下降。並未涵蓋兩藥所有峰值，不推算協同係數、呼吸抑制率或特定複方效果。",
+          "pathways": [
+            "psychomotor performance"
+          ]
+        }
+      ],
+      "new": true
+    }
+  ]
+}
