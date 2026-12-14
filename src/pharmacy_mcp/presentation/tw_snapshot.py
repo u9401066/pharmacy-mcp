@@ -22,6 +22,7 @@ from pharmacy_mcp.infrastructure.storage.tw_graph import (
     export_events,
     fetch_sources,
     metadata,
+    organization_coverage,
     query_graph,
 )
 from pharmacy_mcp.infrastructure.storage.tw_label_html import verify_html
@@ -85,6 +86,16 @@ def render_dot(path: Path, permit: str) -> str:
                         val = val.split("，")[0] + "…"
                 short = val[:65] + "…" if len(val) > 65 else val
                 parts.extend(textwrap.wrap(short, width=32))
+        if source in {34, 36, 37}:
+            for role in (
+                "申請商統一編號",
+                "申請商名稱",
+                "製造商名稱",
+                "製程",
+                "許可證持有者",
+            ):
+                if values.get(role):
+                    parts.extend(textwrap.wrap(f"{role} · {values[role]}", width=32))
         label = quote("\n".join(parts))
         if label in seen:
             continue
@@ -137,9 +148,10 @@ def main() -> None:
             if "facts" not in info:
                 parser.error("Build a graph with a fact index first")
             if args.operation == "audit":
-                print(
-                    json.dumps(coverage_summary(db, info), ensure_ascii=False, indent=2)
-                )
+                report = coverage_summary(db, info)
+                if info.get("organizations"):
+                    report["organization_observations"] = organization_coverage(db)
+                print(json.dumps(report, ensure_ascii=False, indent=2))
             elif args.operation == "coverage":
                 for row in coverage_rows(db):
                     print(json.dumps(row, ensure_ascii=False))

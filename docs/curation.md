@@ -87,7 +87,7 @@ uv run --locked python -m pharmacy_mcp.presentation.tw_snapshot diff .cache/tw/r
 此批對 61 份本機 HTML 比對字號、唯一仿單 URL、第二章標題、完整單段詞表及 TFDA 37 同一概念。新增 33 張未覆核候選，21 份無法匹配單段詞表，另 7 份無法從藥證欄位得到同一概念。相同概念不代表兩份標示版本、所有症狀或條件完全相同。沒有標示生效日就留空。頁面有多個連結、內嵌圖片、否定、用量或多段文字時停止自動收錄。已有候選的字號另行比較文件，不能自動覆蓋。
 
 ```bash
-export PHARMACY_MCP_TW_GRAPH_PATH="$PWD/.cache/tw/r6.db"
+export PHARMACY_MCP_TW_GRAPH_PATH="$PWD/.cache/tw/r7.db"
 export PHARMACY_MCP_NHI_INDEX_PATH="$PWD/.cache/nhi/r2.db"
 uv run --locked pharmacy-query 衛部藥輸字第029249號 --source tw-graph
 uv run --locked pharmacy-query 衛署藥製字第015346號 --source tw-facts --context-json '{"origin":"label"}'
@@ -99,11 +99,13 @@ uv run --locked pharmacy-query A000015421 --source tw-nhi --context-json '{"nhi_
 
 ## 完整度如何驗收
 
-分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第七版、第八版。第二步固定第八版，用新版原始 TFDA 43 逐列重播 r6。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-v8.json)是兩次核對後的第二步。
+[r7 組織欄位](organization-history.md)沿用 r6 的十份來源及 68 列仿單候選。來源檔與詞表不變。重建時以新路徑保存，舊索引沒有組織欄位，不可直接比較新舊欄位差異。
+
+分兩次核對。第一步在原來的 r4 與相同的 1,402 張藥證上比較成分對照第七版、第八版。第二步固定第八版，用新版原始 TFDA 43 逐列重播 r7。成分來源、列號或藥證集合變動時不得當成機制收錄的增量。[本批完整度報告](architecture/audits/tw-20261214-completeness-r7-v8.json)是兩次核對後的第二步。
 
 ```bash
 uv run --locked python scripts/tw_completeness.py \
-  .cache/tw/r4.db .cache/tw/r6.db .cache/p4/selected/tfda-43.csv \
+  .cache/tw/r4.db .cache/tw/r7.db .cache/p4/selected/tfda-43.csv \
   docs/architecture/audits/tw-profile-gaps-r4-v8.json \
   docs/architecture/audits/ddi-20261214-revisit-queue.json \
   .cache/nhi/r1.db .cache/nhi/r2.db .cache/p4/nhi.csv \

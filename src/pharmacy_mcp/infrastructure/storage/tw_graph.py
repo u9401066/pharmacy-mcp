@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import sqlite3
 import tempfile
 import zipfile
@@ -26,22 +27,30 @@ from pharmacy_mcp.infrastructure.storage.tw_facts import (
 
 # Export ID, data.gov.tw ID, relation, fields retained verbatim per source row.
 NOTICE = "公告更新時間 中文品名 供應狀態"
+ORG_SCHEMA = "tw-organizations/1"
+ORG_FIELDS = "發證日期 申請商統一編號 申請商名稱 製造商名稱 製造廠國別 製程"
+ORG_SYSTEMS = {
+    "applicant_ubn": "申請商統一編號",
+    "applicant": "申請商名稱",
+    "manufacturer": "製造商名稱",
+}
 SOURCES = {
     36: (
         9122,
         "permit_record",
-        "中文品名 英文品名 劑型 註銷狀態 註銷日期 註銷理由 有效日期 異動日期 舊證字號",
+        "中文品名 英文品名 劑型 註銷狀態 註銷日期 註銷理由 有效日期 異動日期 舊證字號 "
+        + ORG_FIELDS,
     ),
     37: (
         9123,
         "listed_in_uncancelled_file",
-        "中文品名 英文品名 許可證種類 劑型 藥品類別 適應症",
+        "中文品名 英文品名 許可證種類 劑型 藥品類別 適應症 異動日期 " + ORG_FIELDS,
     ),
     39: (9117, "document_links", "仿單圖檔連結 外盒圖檔連結"),
     43: (9121, "lists_ingredient", "成分名稱 成分代碼 處方標示 含量描述 含量 含量單位"),
     41: (9119, "classified_as", "代碼 主或次項"),
     42: (9120, "appearance", "形狀 顏色 刻痕 外觀尺寸 標註一 標註二 外觀圖檔連結"),
-    34: (6947, "recall_notice", "日期 文號 回收分級 批號 原因"),
+    34: (6947, "recall_notice", "日期 文號 回收分級 批號 原因 許可證持有者"),
     104: (54504, "supply_with_alternatives", NOTICE),
     105: (54505, "supply_without_alternatives", NOTICE),
     106: (54506, "shortage_resolved_notice", NOTICE),
@@ -179,6 +188,16 @@ def _import(db: sqlite3.Connection, folder: Path, source: int) -> dict[str, Any]
             )
             if source in (36, 37):
                 db.execute("INSERT OR IGNORE INTO permits VALUES (?)", (permit,))
+                for role, column in ORG_SYSTEMS.items():
+                    value = normalize(attrs[column])
+                    if not value or (
+                        role == "applicant_ubn" and not re.fullmatch("[0-9]{8}", value)
+                    ):
+                        continue
+                    db.execute(
+                        "INSERT OR IGNORE INTO lookup VALUES (?,?,?)",
+                        (f"{source}:{role}", value, permit),
+                    )
             if source == 37:
                 db.execute("INSERT OR IGNORE INTO listed VALUES (?)", (permit,))
             if source in (36, 37, 41, 43):
@@ -260,9 +279,11 @@ def build_graph(
             manifest = {
                 "facts": fact_info,
                 "schema": SCHEMA,
+                "organizations": ORG_SCHEMA,
                 "indexed_at": datetime.now(UTC).isoformat(),
                 "snapshot": _digest(
-                    SCHEMA + json.dumps([sources, fact_info], sort_keys=True)
+                    SCHEMA
+                    + json.dumps([ORG_SCHEMA, sources, fact_info], sort_keys=True)
                 ),
                 "sources": sources,
                 "permits": db.execute("SELECT count(*) FROM permits").fetchone()[0],
@@ -309,6 +330,11 @@ def query_graph(
         raise ValueError("Empty identifier")
     with closing(connect(path)) as db:
         info = metadata(db)
+        if filters.system in ORG_SYSTEMS:
+            if info.get("organizations") != ORG_SCHEMA:
+                raise ValueError("Rebuild the graph with organization fields")
+            if filters.system == "applicant_ubn" and not re.fullmatch("[0-9]{8}", key):
+                raise ValueError("Use an eight-digit applicant UBN")
         token = _digest(
             json.dumps([info["snapshot"], filters.system, filters.scope, key])
         )
@@ -334,6 +360,11 @@ def query_graph(
                 WHERE :system IN ('atc', 'ingredient_code') AND system = :system AND value = :key
                 UNION ALL
                 SELECT permit FROM lookup
+                WHERE :system IN ('applicant_ubn','applicant','manufacturer')
+                  AND system IN ('37:' || :system, CASE WHEN :scope='all' THEN '36:' || :system END)
+                  AND value=:key
+                UNION ALL
+                SELECT permit FROM lookup
                 WHERE :system IN ('name', 'ingredient') AND system = :system AND instr(value, :key) > 0
             )
             AND (:scope = 'all' OR id IN (SELECT id FROM listed))
@@ -353,6 +384,7 @@ def query_graph(
             "indexed_at": info["indexed_at"],
             "scope": filters.scope,
             "system": filters.system,
+            "organizations": info.get("organizations"),
             "next_cursor": f"{token}.{offset + limit}" if len(rows) > limit else None,
             "unlinked_source_rows": {
                 str(s["id"]): s["unmatched_at_import"]
@@ -362,6 +394,44 @@ def query_graph(
             "results": [_edges(db, row[0]) for row in rows[:limit]],
             "sources": info["sources"],
         }
+
+
+def organization_coverage(db: sqlite3.Connection) -> dict[str, Any]:
+    """Measure observable roles, never infer legal identity or effective dates."""
+    result = {}
+    for source in (36, 37):
+        names: dict[str, set[str]] = {}
+        manufacturers: dict[str, set[str]] = {}
+        incomplete = set()
+        permits = set()
+        rows = 0
+        for permit, body in db.execute(
+            "SELECT permit,body FROM edges WHERE source=?", (source,)
+        ):
+            rows += 1
+            attrs = json.loads(body)
+            ubn = normalize(attrs["申請商統一編號"])
+            applicant = attrs["申請商名稱"]
+            maker = attrs["製造商名稱"]
+            permits.add(permit)
+            if maker:
+                manufacturers.setdefault(permit, set()).add(maker)
+            valid = bool(re.fullmatch("[0-9]{8}", ubn))
+            if valid and applicant:
+                names.setdefault(ubn, set()).add(applicant)
+            if not valid or not applicant or not maker:
+                incomplete.add(permit)
+        result[str(source)] = {
+            "rows": rows,
+            "permits": len(permits),
+            "all_rows_have_names_and_eight_digit_id": len(permits - incomplete),
+            "named_applicant_ids": len(names),
+            "ids_with_multiple_name_strings": sum(len(v) > 1 for v in names.values()),
+            "permits_with_multiple_manufacturer_strings": sum(
+                len(v) > 1 for v in manufacturers.values()
+            ),
+        }
+    return result
 
 
 def export_events(path: Path, out: TextIO) -> None:
@@ -389,7 +459,9 @@ def diff_graph(before: Path, after: Path, out: TextIO) -> None:
     """Report observed changes. A disappeared row cannot establish cessation."""
     with closing(connect(before)) as db, closing(connect(after)) as other:
         left, right = metadata(db), metadata(other)
-        if left["schema"] != right["schema"]:
+        if left["schema"] != right["schema"] or left.get("organizations") != right.get(
+            "organizations"
+        ):
             raise ValueError(
                 "Rebuild both source sets with the same graph schema before diff"
             )

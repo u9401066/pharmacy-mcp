@@ -179,7 +179,7 @@ PROVIDER_CATALOG: tuple[ProviderDescriptor, ...] = (
             C.SHORTAGE,
         ),
         enabled_by_default=True,
-        notes="Use explicit source tw-graph. context.system defaults to permit. Other systems are name, ingredient, ingredient_code and atc.",
+        notes="Use explicit source tw-graph. context.system defaults to permit. Other systems are name, ingredient, ingredient_code, atc, applicant_ubn (eight digits), applicant and manufacturer (exact names, rebuilt index).",
     ),
     ProviderDescriptor(
         id="tw-facts",

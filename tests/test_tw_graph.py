@@ -33,8 +33,19 @@ def graph(tmp_path):
                 writer.writerow({"編號": "沒有資料"})
                 continue
             values = {
-                36: {"中文品名": "測試Ａ"},
-                37: {"許可證種類": "製　劑", "適應症": "高血壓。"},
+                36: {
+                    "中文品名": "測試Ａ",
+                    "申請商統一編號": "00123456",
+                    "申請商名稱": "甲",
+                    "製造商名稱": "乙工廠",
+                },
+                37: {
+                    "許可證種類": "製　劑",
+                    "適應症": "高血壓。",
+                    "申請商統一編號": "00123456",
+                    "申請商名稱": "甲新名",
+                    "製造商名稱": "乙台中廠",
+                },
                 39: {
                     "仿單圖檔連結": "https://mcp.fda.gov.tw/exportpdf/P1; https://mcp.fda.gov.tw/exportpdf/P1;https://mcp.fda.gov.tw/insert/b",
                     "外盒圖檔連結": "https://mcp.fda.gov.tw/insert/box",
@@ -466,3 +477,50 @@ def test_spasm_full_indication_does_not_substitute_anatomy_or_drop_conditions():
     )
     assert indication_code("緩解脊椎或肌肉痙攣引起的疼痛。") is None
     assert indication_code(text + "、神經緊張") is None
+
+
+def test_organization_roles_scope_and_legacy_index(graph):
+    import sqlite3
+
+    from pharmacy_mcp.infrastructure.storage.tw_graph import organization_coverage
+
+    def permits(system, query, scope="listed"):
+        data = query_graph(graph, query, GraphFilters(system=system, scope=scope), 10)
+        assert data["organizations"] == "tw-organizations/1"
+        return [r["permit"] for r in data["results"]]
+
+    assert permits("applicant_ubn", "00123456", "all") == ["P1", "P2"]
+    assert permits("applicant_ubn", "00123456") == ["P1"]
+    assert permits("manufacturer", "乙台中廠") == ["P1"]
+    assert not permits("manufacturer", "乙工廠")
+    assert not permits("applicant", "乙台中廠")
+    assert not permits("applicant", "甲")
+    assert permits("applicant", "甲新名") == ["P1"]
+    with pytest.raises(ValueError, match="eight-digit"):
+        permits("applicant_ubn", "123456")
+    with sqlite3.connect(graph) as db:
+        assert organization_coverage(db)["36"]["permits"] == 2
+        db.execute("UPDATE manifest SET body=json_remove(body,'$.organizations')")
+    with pytest.raises(ValueError, match="Rebuild"):
+        permits("applicant", "甲")
+    assert query_graph(graph, "P1", GraphFilters(), 1)["organizations"] is None
+
+
+def test_observed_name_diff_is_not_a_legal_event(graph, tmp_path):
+    path = tmp_path / "tfda-37.csv"
+    path.write_text(
+        path.read_text(encoding="utf-8-sig").replace("甲新名", "甲別名"),
+        encoding="utf-8-sig",
+    )
+    newer = tmp_path / "newer.db"
+    build_graph(tmp_path, newer)
+    out = io.StringIO()
+    diff_graph(graph, newer, out)
+    delta = [json.loads(line) for line in out.getvalue().splitlines()]
+    assert {
+        x["attributes"]["申請商名稱"]: x["observed_count_delta"] for x in delta
+    } == {"甲新名": -1, "甲別名": 1}
+    assert all(
+        x["relation"] == "listed_in_uncancelled_file" and x["source"] == 37
+        for x in delta
+    )

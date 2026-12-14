@@ -11,7 +11,16 @@ from pydantic import BaseModel, ConfigDict, Field
 class GraphFilters(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    system: Literal["permit", "ingredient_code", "atc", "name", "ingredient"] = "permit"
+    system: Literal[
+        "permit",
+        "ingredient_code",
+        "atc",
+        "name",
+        "ingredient",
+        "applicant_ubn",
+        "applicant",
+        "manufacturer",
+    ] = "permit"
     scope: Literal["all", "listed"] = "all"
     cursor: str | None = Field(default=None, max_length=150)
 

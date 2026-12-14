@@ -48,7 +48,7 @@ class TaiwanGraphProvider:
                 errors=[
                     ErrorDetail(
                         code="invalid_graph_request",
-                        message="Check graph system, scope, snapshot and cursor.",
+                        message="Check graph system, scope, snapshot and cursor. Organization queries require a rebuilt index and applicant_ubn requires eight digits.",
                         provider=self.descriptor.id,
                     )
                 ],
@@ -67,6 +67,10 @@ class TaiwanGraphProvider:
         warnings = [
             "Listings, cancellation, production, reimbursement, batch recalls and supply are independent. Verify notice text, dates and batches. Missing rows do not establish absence."
         ]
+        if data["organizations"]:
+            warnings.append(
+                "申請商統編不識別製造廠。名稱、廠別及製程只反映各來源列，異動日不證明更名、移轉或其生效日。"
+            )
         if retained:
             data["retained_exports"] = retained
             warnings.append(f"TFDA {retained} 沿用舊快照，不能據此確認最新狀態。")

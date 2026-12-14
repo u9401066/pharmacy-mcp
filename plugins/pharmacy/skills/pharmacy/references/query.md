@@ -6,6 +6,7 @@ Use only the source needed. Each line is a separate query_pharmacy request.
 {"query":"衛署藥製字第041628號","sources":["tw-graph"],"capabilities":["lifecycle"],"context":{"system":"permit"}}
 {"query":"2808000100","sources":["tw-graph"],"context":{"system":"ingredient_code","scope":"listed"},"limit":5}
 {"query":"N02BE01","sources":["tw-graph"],"context":{"system":"atc"},"limit":5}
+{"query":"00403405","sources":["tw-graph"],"context":{"system":"applicant_ubn","scope":"listed"},"limit":5}
 {"query":"clopidogrel","sources":["ddi-evidence"],"capabilities":["interaction"],"context":{"partner":"warfarin"}}
 {"query":"A000000001","sources":["tw-nhi"],"capabilities":["reimbursement"]}
 ```
@@ -14,6 +15,8 @@ The last code is synthetic. Use the next cursor with the same query and filters
 until it is null. Preserve the snapshot identifier. A notice date may differ
 from its effective date. Respect batch boundaries and review the original notice.
 For DDI, report the measured endpoint, direction, evidence type and study context.
+
+For organization lookups require tw-organizations/1. Keep leading zeros. Use applicant or manufacturer for exact names. Keep each role, source row and date. Multiple names or changes in a record cannot establish a legal rename, transfer, site closure or effective date.
 
 Taiwan candidate queries require a tw-graph/2 snapshot. Preserve partial status.
 
