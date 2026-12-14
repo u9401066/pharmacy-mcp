@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Supermon](docs/curation.md#supermon) links nine ingredients to one permit and keeps micrograms separate from milligrams. Coverage rose from 1,207 to 1,208 of 1,402 permits, leaving 194 unresolved.
 - [EU labels and study endpoints](docs/architecture/ddi-evidence.md#endpoint-scope) distinguish class warnings, historical contraindications and measured results for five pairs. Seven pairs still lack a matching PMID.
 - [Caffeine receptor studies and borneol](docs/curation.md#receptor-studies) distinguish A1 tracer displacement from A2A occupancy. Two powders stop on unresolved stereochemistry or a conflicting ingredient list.
 - [Caffeine and quinolones](docs/architecture/ddi-evidence.md#caffeine) link four human studies to a Taiwan combination. Compare antibiotics only within a shared crossover protocol. The original cohort stays at 106/113 linked pairs, with 110/117 after expansion.

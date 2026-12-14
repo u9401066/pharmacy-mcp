@@ -73,6 +73,7 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/tw_profile_mechanisms_20261214u.json",
     "pharmacy_mcp/data/tw_profile_mechanisms_20261214v.json",
     "pharmacy_mcp/data/tw_profile_mechanisms_20261214w.json",
+    "pharmacy_mcp/data/tw_profile_mechanisms_20261214x.json",
     "pharmacy_mcp/data/tw_profile_repeats_20261214.json",
     "pharmacy_mcp/data/tw_profile_repeats_20261214b.json",
     "pharmacy_mcp/data/tw_profile_formulations_20261214v.json",
@@ -148,7 +149,17 @@ def main() -> int:
     parser.add_argument("--max-wheel-bytes", type=int, default=500_000)
     args = parser.parse_args()
 
-    from tw_gap_history import COMPRESSED, REPORTS, unpack_history, verify
+    from tw_gap_history import (
+        COMPRESSED,
+        LEDGER_ARCHIVE,
+        LEDGERS,
+        REPORTS,
+        check_ledgers,
+        decompress,
+        ledger_bytes,
+        unpack_history,
+        verify,
+    )
 
     expected_version = _expected_project_version()
     dist_dir = args.dist_dir
@@ -183,6 +194,18 @@ def main() -> int:
             names = archive.getnames()
             metadata = _read_sdist_metadata(archive, names)
             audits = f"{ARTIFACT_STEM}-{expected_version}/docs/architecture/audits/"
+            ledgers = audits + LEDGER_ARCHIVE
+            if names.count(ledgers) != 1 or any(audits + n in names for n in LEDGERS):
+                errors.append("Missing or redundant formulation ledgers")
+            else:
+                member = archive.getmember(ledgers)
+                if (
+                    not member.isfile()
+                    or not (stream := archive.extractfile(member))
+                    or check_ledgers(decompress(stream.read()))
+                    != ledger_bytes(PROJECT_ROOT / "docs/architecture/audits")
+                ):
+                    errors.append("Invalid formulation ledgers")
             histories = [n for n in names if n.startswith(audits + "tw-gap-history-")]
             if histories != [audits + COMPRESSED] or any(
                 audits + n in names for n in REPORTS

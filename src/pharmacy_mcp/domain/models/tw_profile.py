@@ -26,6 +26,7 @@ from pharmacy_mcp.domain.models.tw_experimental import (
     POWDER,
     CaffeinePET,
     ExperimentalBinding,
+    HumanMetabolism,
     PackCheck,
 )
 from pharmacy_mcp.domain.models.tw_formulation import (
@@ -64,13 +65,16 @@ from pharmacy_mcp.domain.models.tw_formulation import (
 from pharmacy_mcp.domain.models.tw_graph import normalize
 from pharmacy_mcp.domain.models.tw_mixture import (
     ANTICOL,
+    CAPSULE_NAMES,
     CHINTENG,
     CHISO,
     KAZERYU,
     LONGCOSO,
     NETSURYU,
+    SUPERMON,
     YULUAN,
     BorneolCheck,
+    CapsulePanel,
     Mixture,
     NestedExtract,
 )
@@ -284,6 +288,7 @@ class MechanismEntry(Strict):
         BiochemicalRoleSource
         | MechanismSource
         | ComponentRoleSource
+        | HumanMetabolism
         | ExperimentalBinding
     )
     additional_source: MechanismSource | None = None
@@ -555,7 +560,7 @@ class UnitStop(Strict):
 
 class MechanismBatch(Strict):
     caffeine_pet: CaffeinePET | None = None
-    mixtures: dict[str, Mixture | NestedExtract | BorneolCheck] = Field(
+    mixtures: dict[str, Mixture | NestedExtract | BorneolCheck | CapsulePanel] = Field(
         default_factory=dict
     )
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
@@ -590,6 +595,7 @@ class MechanismBatch(Strict):
         "tw-profile/52",
         "tw-profile/53",
         "tw-profile/54",
+        "tw-profile/55",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -659,6 +665,7 @@ class Profiles(Strict):
         "tw-profile/52",
         "tw-profile/53",
         "tw-profile/54",
+        "tw-profile/55",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -667,7 +674,7 @@ class Profiles(Strict):
     units: dict[str, ProductUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
     caffeine_pet: CaffeinePET | None = None
-    mixtures: dict[str, Mixture | NestedExtract | BorneolCheck] = Field(
+    mixtures: dict[str, Mixture | NestedExtract | BorneolCheck | CapsulePanel] = Field(
         default_factory=dict
     )
     botanicals: dict[str, BotanicalCheck] = Field(default_factory=dict)
@@ -694,6 +701,7 @@ class Profiles(Strict):
         BiochemicalRoleSource
         | MechanismSource
         | ComponentRoleSource
+        | HumanMetabolism
         | ExperimentalBinding,
     ] = Field(default_factory=dict)
     additional_sources: dict[str, MechanismSource] = Field(default_factory=dict)
@@ -783,6 +791,7 @@ class Profiles(Strict):
                 ("tw-profile/51", "tw-profile/52"),
                 ("tw-profile/52", "tw-profile/53"),
                 ("tw-profile/53", "tw-profile/54"),
+                ("tw-profile/54", "tw-profile/55"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -847,6 +856,7 @@ class Profiles(Strict):
             "tw-profile/52": {ANTICOL, CHINTENG, YULUAN},
             "tw-profile/53": {NETSURYU, KAZERYU},
             "tw-profile/54": {LONGCOSO, CHISO},
+            "tw-profile/55": {SUPERMON},
         }
         if batch.version == "tw-profile/54":
             if (
@@ -859,10 +869,36 @@ class Profiles(Strict):
             result.caffeine_pet = deepcopy(batch.caffeine_pet)
         elif batch.caffeine_pet:
             raise ValueError("Unexpected caffeine PET evidence")
+        capsule_batch = batch.version == "tw-profile/55"
+        if capsule_batch:
+            if set(batch.entries) != set(CAPSULE_NAMES) or not isinstance(
+                batch.mixtures.get(SUPERMON), CapsulePanel
+            ):
+                raise ValueError("Missing capsule evidence")
+            dl = batch.entries["dl-methionine"].source
+            vit = batch.entries["cyanocobalamin"].source
+            if (
+                not isinstance(dl, HumanMetabolism)
+                or [r.pmid for r in dl.studies] != ["445853", "108991"]
+                or not isinstance(vit, BiochemicalRoleSource)
+                or vit.id != "5a299d3b-fc7a-44a0-a9bc-fbcd7eb83e19"
+                or any(
+                    e.ingredient.names != CAPSULE_NAMES[k]
+                    or e.ingredient.active_entity != k
+                    or e.ingredient.target is not None
+                    or e.ingredient.prodrug is not None
+                    or e.contrast
+                    or e.additional_source
+                    for k, e in batch.entries.items()
+                )
+            ):
+                raise ValueError("Changed capsule scope")
+        elif any(isinstance(e.source, HumanMetabolism) for e in batch.entries.values()):
+            raise ValueError("Unexpected metabolism study")
         if batch.version in mixture_permits:
             if (
                 not self.product_checks
-                or batch.entries
+                or (batch.entries and not capsule_batch)
                 or set(batch.mixtures) != mixture_permits[batch.version]
                 or batch.mixtures.keys() & self.mixtures.keys()
                 or any(
@@ -1424,6 +1460,10 @@ class Profiles(Strict):
             for ingredient, item in self.ingredients.items()
             for code, spelling in item.names.items()
         }
+        if record["permit"] != SUPERMON:
+            for scoped_names in CAPSULE_NAMES.values():
+                for scoped_code in scoped_names:
+                    crosswalk.pop(scoped_code, None)
         batch = self.formula_batch(record["permit"])
         # A botanical material is identified only for evidence-bound permits.
         if isinstance(batch, ExtractBatch):
@@ -1979,9 +2019,11 @@ class Profiles(Strict):
                 **item.model_dump(exclude={"names"}),
                 "section": source.section if source else "12.1",
             }
-            if isinstance(source, ComponentRoleSource | BiochemicalRoleSource):
+            if isinstance(
+                source, ComponentRoleSource | BiochemicalRoleSource | HumanMetabolism
+            ):
                 result["mechanisms"][name]["evidence_scope"] = source.source_type
-            if isinstance(source, ExperimentalBinding):
+            if isinstance(source, ExperimentalBinding | HumanMetabolism):
                 result["mechanisms"][name]["experimental_evidence"] = source.model_dump(
                     mode="json"
                 )

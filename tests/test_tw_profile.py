@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/54"
+    assert data["schema"] == "tw-profile/55"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -3002,3 +3002,222 @@ def test_receptor_and_borneol_evidence_do_not_override_missing_identity():
     altered.caffeine_pet.studies[1].coffee_groups[0].n = 5
     with pytest.raises(ValueError, match="PET evidence"):
         old.extend(altered, digest)
+
+
+def test_capsule_mixed_units_and_scoped_studies():
+    from pharmacy_mcp.domain.models.tw_mixture import SUPERMON
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+    from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
+
+    old, version = load_profiles("20261214w")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214x.json")
+    )
+    new = old.extend(batch, version)
+    assert "dl-methionine" not in old.ingredients
+    assert new == load_profiles("20261214x")[0]
+    mix = batch.mixtures[SUPERMON]
+    assert mix.label_mcg == {"8811200300": "10"}
+    assert new.ingredients["cyanocobalamin"].target is None
+    bad = batch.model_copy(deep=True)
+    bad.mixtures[SUPERMON].label_mg.update(bad.mixtures[SUPERMON].label_mcg)
+    with pytest.raises(ValueError, match="mixture evidence"):
+        old.extend(bad, version)
+    bad = batch.model_copy(deep=True)
+    bad.entries["dl-methionine"].ingredient.active_entity = "l-methionine"
+    with pytest.raises(ValueError, match="capsule scope"):
+        old.extend(bad, version)
+    record = {
+        "permit": "衛署藥製字第001343號",
+        "edges": [
+            {
+                "source": 36,
+                "row": 64841,
+                "attributes": {
+                    "中文品名": "〝漁人〞補力蒙膠囊",
+                    "劑型": "膠囊劑",
+                    "有效日期": "2030/05/24",
+                    "申請商名稱": "漁人製藥股份有限公司",
+                    "申請商統一編號": "83648834",
+                    "異動日期": "2025/01/17",
+                    "發證日期": "1972/07/14",
+                    "舊證字號": "",
+                    "英文品名": 'SUPERMON CAPSULES "F.M."',
+                    "製程": "",
+                    "製造商名稱": "臺灣派頓化學製藥股份有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 25108,
+                "attributes": {
+                    "中文品名": "〝漁人〞補力蒙膠囊",
+                    "劑型": "膠囊劑",
+                    "申請商名稱": "漁人製藥股份有限公司",
+                    "申請商統一編號": "83648834",
+                    "異動日期": "2025/01/17",
+                    "發證日期": "1972/07/14",
+                    "英文品名": 'SUPERMON CAPSULES "F.M."',
+                    "藥品類別": "須由醫師處方使用",
+                    "製程": "",
+                    "製造商名稱": "臺灣派頓化學製藥股份有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 1508,
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/8df33fea-9635-44ed-8ce3-69d0c22b06f1_3?c=2"
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_7e01bd1a-ef81-4f8e-bb8c-cc0c9fe4e8cd?c=2"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 80296,
+                "attributes": {
+                    "含量": "20.000000",
+                    "含量單位": "MG",
+                    "含量描述": "20",
+                    "成分代碼": "6808001300",
+                    "成分名稱": "METHYLTESTOSTERONE",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 80297,
+                "attributes": {
+                    "含量": "20.000000",
+                    "含量單位": "MG",
+                    "含量描述": "20",
+                    "成分代碼": "8810100900",
+                    "成分名稱": "THIAMINE HYDROCHLORIDE",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 80298,
+                "attributes": {
+                    "含量": "2.000000",
+                    "含量單位": "MG",
+                    "含量描述": "2",
+                    "成分代碼": "8810200400",
+                    "成分名稱": "RIBOFLAVIN (VIT B2)",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 80299,
+                "attributes": {
+                    "含量": "2.000000",
+                    "含量單位": "MG",
+                    "含量描述": "2",
+                    "成分代碼": "8810600300",
+                    "成分名稱": "PYRIDOXINE HCL",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 80300,
+                "attributes": {
+                    "含量": "20.000000",
+                    "含量單位": "MG",
+                    "含量描述": "20",
+                    "成分代碼": "8810000300",
+                    "成分名稱": "NIACINAMIDE (NICOTINAMIDE)",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 80301,
+                "attributes": {
+                    "含量": "200.000000",
+                    "含量單位": "MG",
+                    "含量描述": "200",
+                    "成分代碼": "4020101503",
+                    "成分名稱": "METHIONINE DL-",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 80302,
+                "attributes": {
+                    "含量": "30.000000",
+                    "含量單位": "MG",
+                    "含量描述": "30",
+                    "成分代碼": "2820000400",
+                    "成分名稱": "CAFFEINE",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 80303,
+                "attributes": {
+                    "含量": "50.000000",
+                    "含量單位": "MG",
+                    "含量描述": "50",
+                    "成分代碼": "9200000900",
+                    "成分名稱": "TAURINE (EQ TO 2-AMINOETHANE SULFONIC ACID)",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 80304,
+                "attributes": {
+                    "含量": "10.000000",
+                    "含量單位": "MCG",
+                    "含量描述": "10",
+                    "成分代碼": "8811200300",
+                    "成分名稱": "CYANOCOBALAMIN (VIT B12)",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "edges_truncated": False,
+        "facts_truncated": False,
+        "facts": [],
+    }
+    assert old.resolve(record)["mapping"] == "incomplete"
+    assert len(new.resolve(record)["mechanisms"]) == 9
+    assert (
+        new.resolve({**record, "permit": "衛署藥製字第999999號"})["mapping"]
+        == "incomplete"
+    )
+    for key, value in [
+        ("含量單位", "MG"),
+        ("含量", "0.010000"),
+        ("處方標示", "EACH TABLET CONTAINS:"),
+    ]:
+        changed = json.loads(json.dumps(record))
+        (target,) = [
+            e["attributes"]
+            for e in changed["edges"]
+            if e["attributes"].get("成分代碼") == "8811200300"
+        ]
+        target[key] = value
+        product = new.resolve(changed)
+        assert product["formulation_stop"] == "mixture_version"
+        assert not product["mechanisms"] and not product["interaction_queries"]

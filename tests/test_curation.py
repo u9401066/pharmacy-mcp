@@ -76,7 +76,7 @@ def test_phase3_before_and_after_are_pinned():
 
 
 def test_current_binding_rejects_stale_profiles_or_hidden_open_questions():
-    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v54.json")
+    report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v55.json")
     queue, _ = OPS["read"](AUDITS / "ddi-20261214-xanthine-queue.json")
     bound = OPS["bind_current"](report, queue)
     assert bound["status"] == "bound_unreviewed"
@@ -244,9 +244,10 @@ def test_history_binds_latest_baseline_and_rejects_self_consistent_edits(
     path = tmp_path / history.HISTORY
     path.write_bytes(history.history_bytes(AUDITS))
     latest = history.REPORTS[-1]
-    assert latest == "tw-profile-gaps-r4-v54.json"
+    assert latest == "tw-profile-gaps-r4-v55.json"
     restored, _ = OPS["read"](tmp_path / latest)
     by_permit = {row["permit"]: row for row in restored["gaps"]}
+    assert "衛署藥製字第001343號" not in by_permit
     assert "extra_label_ingredient" in by_permit["衛署藥製字第027415號"]["stop_reasons"]
     assert "stereochemistry" in by_permit["衛署藥製字第000977號"]["stop_reasons"]
     assert "衛署藥製字第048194號" not in by_permit
@@ -448,3 +449,21 @@ def test_packaged_ddi_uses_only_ordered_evidence_paths(tmp_path, monkeypatch):
     monkeypatch.setattr(storage, "_archive", lambda: {"ddi_roles.json": b"{}"})
     with pytest.raises(ValueError, match="Missing"):
         storage.ddi_batch_names()
+
+
+def test_formulation_ledgers_are_lossless_and_unambiguous(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    import lzma
+
+    import tw_gap_history as history
+
+    raw = history.ledger_bytes(AUDITS)
+    f = tmp_path / history.LEDGER_ARCHIVE
+    f.write_bytes(lzma.compress(raw))
+    for name in history.LEDGERS:
+        assert history.read_report(tmp_path, name) == history.read_report(AUDITS, name)
+    (tmp_path / name).write_bytes(b"duplicate")
+    with pytest.raises(ValueError, match="Ambiguous"):
+        history.read_report(tmp_path, name)
+    with pytest.raises(ValueError, match="Changed formulation"):
+        history.check_ledgers(raw + b" ")

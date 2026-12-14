@@ -1,0 +1,129 @@
+{
+  "version": "tw-profile/55",
+  "base_sha256": "aca1502ceba06db1b9d26c7c3b18952c4691c033ae46fd3f7d205402737d8a62",
+  "tfda43_sha256": "6675e76cf96586d2d38528a62e477093613cb12ed1dc3adca28bbe2003899750",
+  "entries": {
+    "dl-methionine": {
+      "ingredient": {
+        "names": {
+          "4020101503": "METHIONINE DL-"
+        },
+        "action": "含硫胺基酸。人體研究觀察口服後呼氣代謝物與靜脈營養後異構物排泄。",
+        "target": null,
+        "active_entity": "dl-methionine",
+        "prodrug": null,
+        "label": "dl-methionine"
+      },
+      "source": {
+        "source_type": "human_metabolism",
+        "section": "PubMed abstracts",
+        "search": "\"DL-methionine\" AND (isomers OR stereoisomers OR D-methionine) AND (human OR volunteers) AND (plasma OR metabolism)",
+        "studies": [
+          {
+            "pmid": "445853",
+            "title": "Clinical application of breath analysis for dimethyl sulfide following ingestion of DL-methionine.",
+            "doi": "10.1016/0009-8981(79)90288-2",
+            "year": "1979",
+            "scope": "abstract",
+            "observed_at": "2026-12-14T12:14:52.803404+00:00",
+            "abstract_sha256": "2f5222becda0aaf5d58df95cde553f5a6b8b2b7e5041ea0f7cc12ff927af5a94",
+            "study_context": "空腹口服 DL-methionine 2 g，測呼氣二甲硫醚。",
+            "finding": "正常組 9 人、肝硬化組 13 人的呼氣二甲硫醚半消失時間各為 61.7 ± 4.7 與 159.2 ± 30.4 分鐘（平均值 ± 標準誤）。"
+          },
+          {
+            "pmid": "108991",
+            "title": "Utilization of D-methionine during total parenteral nutrition in postsurgical patients.",
+            "doi": "10.1093/ajcn/32.6.1200",
+            "year": "1979",
+            "scope": "abstract",
+            "observed_at": "2026-12-14T12:14:52.803404+00:00",
+            "abstract_sha256": "e535d56e027a1692d32afc4afed396f48c86a2b3fc3dbeb40dc111c3a1d21db7",
+            "study_context": "胃繞道術後靜脈營養，5 人使用含 DL 型配方，4 人使用只含 L 型配方。",
+            "finding": "DL 組尿中排出的 methionine 有 90–98% 為 D 型。兩組輸入量與配方不同。"
+          }
+        ],
+        "clinical_target": null,
+        "product_effect": "not_established",
+        "limitation": "呼氣代謝物半消失時間不是原藥半衰期。靜脈營養與口服研究不可合併，不能推定此複方的肝功能劑量或以 L 型取代 DL 型。"
+      }
+    },
+    "cyanocobalamin": {
+      "ingredient": {
+        "names": {
+          "8811200300": "CYANOCOBALAMIN (VIT B12)"
+        },
+        "action": "維生素 B12 參與造血及髓鞘合成。",
+        "target": null,
+        "active_entity": "cyanocobalamin",
+        "prodrug": null,
+        "label": "cyanocobalamin"
+      },
+      "source": {
+        "source_type": "biochemical_role",
+        "id": "5a299d3b-fc7a-44a0-a9bc-fbcd7eb83e19",
+        "title": "Cyanocobalamin injection",
+        "version": "1",
+        "jurisdiction": "US",
+        "url": "https://api.fda.gov/drug/label.json?search=id:5a299d3b-fc7a-44a0-a9bc-fbcd7eb83e19",
+        "section": "Clinical Pharmacology",
+        "effective_on": "2025-06-12",
+        "observed_at": "2026-12-14T12:14:55.063556+00:00",
+        "sha256": "5731f55a7e4314ff90e8fb89c3ad402f09eed1ed54337282c5de7eba468badce",
+        "fields_sha256": {
+          "clinical_pharmacology": "a69cd22050218db1b60c46e350d3a2787cf1d59a60115a0599951e1c450f1fc6",
+          "description": "dd9e2e939ddba361fa5baef372d40b01a33876928ea9b19ac8cd71a6899c15d1"
+        },
+        "limitation": "美國注射劑仿單僅提供生化角色，不能將注射劑吸收資料轉用於台灣口服複方。"
+      }
+    }
+  },
+  "mixtures": {
+    "衛署藥製字第001343號": {
+      "jurisdiction": "TW",
+      "effective_on": null,
+      "review": "unreviewed",
+      "title": "〝漁人〞補力蒙膠囊",
+      "form": "膠囊劑",
+      "rows_sha256": "e9430f0ab16b9b5c43de3ddd5aca31033d945ebe312589e2eb84459b6110c570",
+      "lifecycle_by_export": {
+        "5bf6ae1b72428cfeabf6fc321b9618616e52df92950ca9bece554a684cc69654": "9fd654489bb81e46e5a8e9fd51e7e3022c45f86bd712389207ef9e3089264232",
+        "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087": "ffd10aaff100bd818c2e5554ee0130ea10a3dbd9fd8705587c250f101d44a411"
+      },
+      "documents": [
+        {
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_7e01bd1a-ef81-4f8e-bb8c-cc0c9fe4e8cd?c=2",
+          "observed_at": "2026-12-14T12:13:32.029750+00:00",
+          "rechecked_at": "2026-12-14T12:14:16.099053+00:00",
+          "document_sha256": "1683d22ac03d5645ed99d16be7ea7c664dda756d9129aab46411f42e97e75e95",
+          "role": "insert",
+          "locator": "第 1 頁主成分，每膠囊"
+        },
+        {
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/8df33fea-9635-44ed-8ce3-69d0c22b06f1_3?c=2",
+          "observed_at": "2026-12-14T12:13:33.937791+00:00",
+          "rechecked_at": "2026-12-14T12:14:17.975107+00:00",
+          "document_sha256": "485db70d7b0698bf875f77de2fff007c6b538325a4dcfae170a23cc76a7db065",
+          "role": "appearance",
+          "locator": "第 1 頁鋁箔，僅核對品名與證號"
+        }
+      ],
+      "basis": "per_capsule",
+      "stop": null,
+      "finding": "每粒 9 項主成分。Cyanocobalamin 使用微克，其他八項使用毫克。鋁箔確認品名和證號，沒有定量表。",
+      "next_step": "處方、單位或包裝版本異動需重新核對。",
+      "label_mg": {
+        "6808001300": "20",
+        "8810100900": "20",
+        "8810200400": "2",
+        "8810600300": "2",
+        "8810000300": "20",
+        "4020101503": "200",
+        "2820000400": "30",
+        "9200000900": "50"
+      },
+      "label_mcg": {
+        "8811200300": "10"
+      }
+    }
+  }
+}

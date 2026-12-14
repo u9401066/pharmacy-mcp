@@ -23,6 +23,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 [第一期評測候選](evals/README.md)已建立九類 100 題。分檔保留 TFDA 原始列、45 篇研究摘要與 10 份仿單定位，尚未獨立審閱或執行 Agent 對照。參閱[評分流程與就緒報告](evals/phase1/readiness.md)。
 [第二期交接](evals/phase2/readiness.md)提供分批來源審閱與逐題裁決核對流程。
 
+[補力蒙膠囊](docs/curation.md#supermon)可由藥證逐項查九種成分，分辨微克與毫克。固定群組由 1,207 增至 1,208/1,402，194 張仍停查。
+
 [歐盟仿單與原始研究](docs/architecture/ddi-evidence.md#endpoint-scope)分開查詢類別警語、禁忌和實測終點。五組配對附來源，七組仍缺對應 PMID。
 
 [咖啡因受體研究與龍腦](docs/curation.md#receptor-studies)分開標示 A1 配體置換與 A2A 受體占有率。兩張龍腦複方保留異構物和成分疑義。
@@ -41,7 +43,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [膠囊殼與有效成分](docs/curation.md#capsule-shell)把生達的 11 列登記分成 6 種有效成分及 5 種膠殼材料。固定群組達 1,203/1,402。另有一張複方錠的抗壞血酸含量不符，保留停查。
 
-[歷史重建](docs/curation.md#固定分母驗收)涵蓋第 3 至 54 版共 52 份凍結報告。追加前用 `tw_gap_history.py plan` 核對既有指紋與逐版藥證差異。
+[歷史重建](docs/curation.md#固定分母驗收)涵蓋第 3 至 55 版共 53 份凍結報告。追加前用 `tw_gap_history.py plan` 核對既有指紋與逐版藥證差異。
 
 [製劑重量與成分量](docs/curation.md#prepared-materials)讓 Agent 分辨衛克感每顆 209.91 mg 原料中的 200 mg 乙醯胺酚。固定群組 1,202/1,402，衛格熱飲的包衣組成仍待核對。
 

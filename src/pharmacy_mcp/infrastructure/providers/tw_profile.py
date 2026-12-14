@@ -113,6 +113,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214u",
         "20261214v",
         "20261214w",
+        "20261214x",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -254,6 +255,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214x"
+                and hashlib.sha256(raw).hexdigest()
+                != "2538c55030e9dd7307e5f72561def23f37bce4daee3c3e4d9ece5408d643a3dd"
+            ):
+                raise ValueError("Changed capsule evidence")
             if (
                 key == "20261214w"
                 and hashlib.sha256(raw).hexdigest()
@@ -508,7 +515,11 @@ class TaiwanProfileProvider:
                     )
                 warnings.append(
                     p["permit"]
-                    + " 仿單及包裝轉錄未獨立覆核，藥材交互作用未評估。"
+                    + (
+                        " 仿單及包裝轉錄未獨立覆核。"
+                        if "label_mcg" in mixture
+                        else " 仿單及包裝轉錄未獨立覆核，藥材交互作用未評估。"
+                    )
                     + mixture["finding"]
                     + mixture["next_step"]
                 )
@@ -844,6 +855,7 @@ class TaiwanProfileProvider:
         def labels(values: dict[str, Any]) -> None:
             for label in values.values():
                 if label.get("source_type") == "biochemical_role":
+                    warnings.append(label["limitation"])
                     warnings.append(
                         "生化角色僅支持該成分參與的反應。來源產品不一定含該成分，不推定適應症或療效。"
                     )

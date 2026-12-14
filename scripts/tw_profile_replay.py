@@ -359,6 +359,34 @@ async def replay():
                     "ethenzamide",
                 }
             )
+            if "label_mcg" in expected_check:
+                terms = {
+                    "methyltestosterone",
+                    "thiamine",
+                    "riboflavin",
+                    "pyridoxine",
+                    "niacinamide",
+                    "cyanocobalamin",
+                    "dl-methionine",
+                    "taurine",
+                    "caffeine",
+                }
+                evidence = product["mechanisms"]["dl-methionine"][
+                    "experimental_evidence"
+                ]
+                if (
+                    any(
+                        (
+                            f"https://pubmed.ncbi.nlm.nih.gov/{s['pmid']}/",
+                            s["abstract_sha256"],
+                        )
+                        not in refs
+                        for s in evidence["studies"]
+                    )
+                    or data["labels"]["cyanocobalamin"]["limitation"]
+                    not in response.warnings
+                ):
+                    raise ValueError("Changed capsule source")
             if (
                 any(
                     (r["url"], r["document_sha256"]) not in refs

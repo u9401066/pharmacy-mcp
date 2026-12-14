@@ -169,3 +169,13 @@ class CaffeinePET(Strict):
             ]
             == [(3, 129.5, 54.2), (2, 259, 65.1)]
         )
+
+
+class HumanMetabolism(Strict):
+    source_type: Literal["human_metabolism"]
+    section: Literal["PubMed abstracts"]
+    search: str
+    clinical_target: None
+    product_effect: Literal["not_established"]
+    studies: list[Abstract] = Field(min_length=2, max_length=2)
+    limitation: str

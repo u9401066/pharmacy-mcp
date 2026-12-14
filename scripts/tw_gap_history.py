@@ -6,10 +6,10 @@ from hashlib import sha256
 from pathlib import Path
 
 AUDITS = Path(__file__).resolve().parents[1] / "docs/architecture/audits"
-LAST_VERSION = 54
+LAST_VERSION = 55
 HISTORY = f"tw-gap-history-r4-v3-{LAST_VERSION}.json"
 COMPRESSED = HISTORY + ".xz"
-HISTORY_SHA256 = "2d943d91bc7e523e6c26736ca1d4c0afef863eea9bf191fa9f5d55df65b96423"
+HISTORY_SHA256 = "c3b8920a51ff62f836d957123aea5ad3f63d586fa392379d00f8918b88f1b830"
 MAX_BYTES = 2 * 1024 * 1024
 
 
@@ -129,7 +129,7 @@ def checked(raw):
     return raw
 
 
-def unpack_history(payload):
+def decompress(payload):
     import lzma
 
     decoder = lzma.LZMADecompressor(format=lzma.FORMAT_XZ, memlimit=32 * 1024 * 1024)
@@ -139,7 +139,51 @@ def unpack_history(payload):
         raise ValueError("Invalid compressed history") from exc
     if not decoder.eof or decoder.unused_data:
         raise ValueError("Invalid compressed history")
-    return checked(raw)
+    return raw
+
+
+def unpack_history(payload):
+    return checked(decompress(payload))
+
+
+LEDGERS = (
+    "tw-aspirin-aluminum-r11-v32.json",
+    "tw-combinations-r11-v20.json",
+    "tw-combinations-r11-v22.json",
+    "tw-cough-r11-v29.json",
+    "tw-declarations-r11-v34.json",
+    "tw-embedded-r11-v24.json",
+    "tw-extract-r11-v27.json",
+    "tw-html-r11-v23.json",
+    "tw-liquids-r11-v36.json",
+    "tw-multi-r11-v26.json",
+    "tw-pdf-r11-v25.json",
+    "tw-portions-r11-v35.json",
+    "tw-preparations-r11-v33.json",
+    "tw-product-names-r11-v30.json",
+    "tw-replayed-labels-r11-v31.json",
+    "tw-scan-pages-r11-v18.json",
+)
+LEDGER_ARCHIVE = "tw-formulation-ledgers-v1.json.xz"
+LEDGER_SHA256 = "3249a1da6cb4b89b29861ad0e41b29641d8b7eb8609be4feae792997485b902c"
+
+
+def check_ledgers(raw):
+    if sha256(raw).hexdigest() != LEDGER_SHA256:
+        raise ValueError("Changed formulation ledgers")
+    return raw
+
+
+def ledger_bytes(audits):
+    bundle = audits / LEDGER_ARCHIVE
+    if bundle.is_file():
+        if any((audits / name).exists() for name in LEDGERS):
+            raise ValueError("Ambiguous formulation ledgers")
+        return check_ledgers(decompress(bundle.read_bytes()))
+    sources = {name: (audits / name).read_bytes().decode() for name in LEDGERS}
+    return check_ledgers(
+        json.dumps(sources, ensure_ascii=False, separators=(",", ":")).encode()
+    )
 
 
 def history_bytes(audits):
@@ -160,6 +204,8 @@ def read_history(audits):
 
 
 def read_report(audits, name):
+    if name in LEDGERS and (audits / LEDGER_ARCHIVE).is_file():
+        return json.loads(ledger_bytes(audits))[name].encode()
     path = audits / name
     if path.exists() or name not in REPORTS:
         return path.read_bytes()

@@ -1,5 +1,7 @@
 # Minimal requests
 
+Preserve label_mcg separately from label_mg. In human_metabolism studies report the analyte and route. Do not infer a parent half-life from a breath metabolite or apply injection data to a capsule.
+
 Read endpoint_scope by exact claim and open_questions[].scope_update for later evidence. Keep EU historical warnings distinct from measured effects. Preserve endpoint-specific sample sizes, route, source precision and any regimen discrepancy.
 
 Keep receptor_studies separate from clinical targets. Preserve PET ligand, region, exposure and population. Never equate tracer displacement with occupancy from a different study or infer product stereochemistry from a registry name.

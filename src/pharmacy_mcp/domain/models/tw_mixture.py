@@ -439,3 +439,63 @@ class BorneolCheck(MixtureSource):
 
     def materials(self) -> dict[str, dict[str, Any]]:
         return {}
+
+
+SUPERMON = "衛署藥製字第001343號"
+CAPSULE_NAMES = {
+    "dl-methionine": {"4020101503": "METHIONINE DL-"},
+    "cyanocobalamin": {"8811200300": "CYANOCOBALAMIN (VIT B12)"},
+}
+
+
+class CapsulePanel(MixtureSource):
+    """Preserve both printed units and the separate foil identity check."""
+
+    basis: Literal["per_capsule"]
+    label_mg: dict[Code, Amount]
+    label_mcg: dict[Code, Amount]
+    stop: None
+    finding: str
+    next_step: str
+
+    def bound(self, permit: str) -> bool:
+        return (
+            permit == SUPERMON
+            and self.form == "膠囊劑"
+            and self.stop is None
+            and [d.role for d in self.documents] == ["insert", "appearance"]
+            and all(d.observed_at < d.rechecked_at for d in self.documents)
+            and len(self.label_mg) == 8
+            and self.label_mg.get("4020101503") == "200"
+            and self.label_mcg == {"8811200300": "10"}
+            and not self.label_mg.keys() & self.label_mcg.keys()
+        )
+
+    def matches(self, record: dict[str, Any], components: list[dict[str, Any]]) -> bool:
+        insert = self.documents[0]
+        expected = {
+            code: (unit, Decimal(value))
+            for unit, amounts in (("MG", self.label_mg), ("MCG", self.label_mcg))
+            for code, value in amounts.items()
+        }
+        return (
+            self.bound(record["permit"])
+            and self.matches_source(
+                record,
+                components,
+                set(expected),
+                {(insert.url, insert.document_sha256)},
+            )
+            and len({c["ingredient"] for c in components}) == len(expected)
+            and all(
+                c["mapping_status"] == "matched"
+                and c["ingredient"]
+                and c["raw"]["處方標示"] == "EACH CAPSULE CONTAINS:"
+                and (c["raw"]["含量單位"], Decimal(c["raw"]["含量"]))
+                == expected[c["raw"]["成分代碼"]]
+                for c in components
+            )
+        )
+
+    def materials(self) -> dict[str, dict[str, Any]]:
+        return {}

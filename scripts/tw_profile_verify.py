@@ -7,7 +7,10 @@ from hashlib import sha256
 from pathlib import Path
 from subprocess import run
 
-from pharmacy_mcp.domain.models.tw_experimental import ExperimentalBinding
+from pharmacy_mcp.domain.models.tw_experimental import (
+    ExperimentalBinding,
+    HumanMetabolism,
+)
 from pharmacy_mcp.domain.models.tw_profile import (
     ComponentRoleSource,
     SaltIdentity,
@@ -682,10 +685,48 @@ def verify_borneol(folder, permit, check):
     print(permit, check.stop)
 
 
+def verify_capsule(folder, check):
+    for i, doc in enumerate(check.documents):
+        first = (folder / f"001343-{i}.pdf").read_bytes()
+        repeat = (folder / f"again-001343-{i}.pdf").read_bytes()
+        if first != repeat or sha256(first).hexdigest() != doc.document_sha256:
+            raise ValueError("Changed Supermon PDF")
+        if i:
+            continue
+        text = run(
+            ["pdftotext", "-layout", "-", "-"],
+            input=first,
+            capture_output=True,
+            check=True,
+        ).stdout.decode()
+        section = text.split("Each Capsule Contains:")[1].split("賦形劑")[0]
+        rows = [
+            re.sub(r"[.\s…]+", "", line)
+            for line in section.splitlines()
+            if line.strip()
+        ]
+        if "衛署藥製字第001343號" not in "".join(text.split()) or rows != [
+            "Methyltestosterone20mg",
+            "ThiamineHydrochloride20mg",
+            "Riboflavin2mg",
+            "PyridoxineHydrochloride2mg",
+            "Nicotinamide20mg",
+            "Cyanocobalamin10mcg",
+            "DL-Methionine200mg",
+            "Caffeine30mg",
+            "Taurine50mg",
+        ]:
+            raise ValueError("Check Supermon quantities and units")
+    print("Supermon", len(rows), "components")
+
+
 def verify_mixtures(folder, book):
     from pharmacy_mcp.domain.models.tw_mixture import BorneolCheck, NestedExtract
 
     for permit, mixture in book.mixtures.items():
+        if permit == "衛署藥製字第001343號":
+            verify_capsule(folder, mixture)
+            continue
         if isinstance(mixture, BorneolCheck):
             verify_borneol(folder, permit, mixture)
             continue
@@ -936,6 +977,36 @@ def main():
                 raise ValueError("Changed tablet strength or mechanism")
             print(source.id, "tablet strength")
     for name, source in {**book.mechanism_sources, **book.alias_sources}.items():
+        if isinstance(source, HumanMetabolism):
+            search = json.loads((args.folder / "dl-search.json").read_bytes())
+            details = json.loads((args.folder / "dl-details.json").read_bytes())
+            if (
+                search["tool"] != "unified_search"
+                or search["analysis"]["original_query"] != source.search
+                or search["search_status"]["state"] != "completed"
+                or search["search_status"]["failed_sources"]
+                or details["tool"] != "fetch_article_details"
+            ):
+                raise ValueError("Missing methionine study search")
+            for study in source.studies:
+                (article,) = [a for a in details["articles"] if a["pmid"] == study.pmid]
+                if (
+                    not any(
+                        a["pmid"] == study.pmid
+                        and a["title"] == study.title
+                        and a["retrieval"]["tier"] == "exact"
+                        for a in search["articles"]
+                    )
+                    or any(
+                        article[k] != getattr(study, k)
+                        for k in ("title", "doi", "year")
+                    )
+                    or sha256(article["abstract"].encode()).hexdigest()
+                    != study.abstract_sha256
+                ):
+                    raise ValueError("Changed methionine study")
+                print(name, study.pmid)
+            continue
         if isinstance(source, ExperimentalBinding):
             verify_binding(
                 source, (args.folder / "glycyrrhizic-acid-abstracts.json").read_bytes()
