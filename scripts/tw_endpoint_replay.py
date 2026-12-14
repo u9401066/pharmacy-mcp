@@ -1,0 +1,175 @@
+"""Replay ingredient-study provenance and all stopped permits through the local agent API."""
+
+import argparse
+import asyncio
+import json
+from collections import Counter
+from contextlib import closing
+from hashlib import sha256
+from pathlib import Path
+
+from curation import read, validate
+from tw_profile_gaps import reconcile
+
+from pharmacy_mcp.application.harness import PharmacyHarness
+from pharmacy_mcp.config import settings
+from pharmacy_mcp.domain.models.tw_formulation import ProductNameFormula
+from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+from pharmacy_mcp.infrastructure.storage.tw_graph import connect
+
+
+def expected_names(permit, codes, ordinary, scoped):
+    """Some code mappings require an exact permit in addition to TFDA 43."""
+    return {name for name, ids in ordinary.items() if codes & ids} | {
+        name for (p, code), name in scoped.items() if p == permit and code in codes
+    }
+
+
+def check_product(product, mapping, expected, evidence, refs, warnings):
+    if product["mapping"] != mapping:
+        raise ValueError("Unexpected mapping")
+    mechanisms = product["mechanisms"]
+    if mapping != "mapped":
+        if mechanisms or product["interaction_queries"]:
+            raise ValueError("Unresolved permit activated a mechanism")
+        return
+    found = {name for name, item in mechanisms.items() if "endpoint_evidence" in item}
+    if found != expected or mechanisms.keys() & evidence.keys() != expected:
+        raise ValueError("Unexpected study attribution")
+    for name in expected:
+        mechanism = mechanisms[name]
+        group = evidence[name]
+        if (
+            mechanism["endpoint_evidence"] != group
+            or mechanism["target"] is not None
+            or group["product_effect"] != "not_established"
+            or not any(group["limitation"] in w for w in warnings)
+            or any(
+                (f"https://pubmed.ncbi.nlm.nih.gov/{s['pmid']}/", s["abstract_sha256"])
+                not in refs
+                for s in group["studies"]
+            )
+        ):
+            raise ValueError("Changed endpoint, source or scope")
+
+
+def summarize(expected, evidence):
+    groups = {}
+    human = set()
+    for name, group in evidence.items():
+        ids = sorted(p for p, names in expected.items() if name in names)
+        if not ids:
+            raise ValueError("Missing ingredient group")
+        models = {study["pmid"]: study["model"] for study in group["studies"]}
+        if "human" in models.values():
+            human.update(ids)
+        groups[name] = {
+            "permits": len(ids),
+            "permits_sha256": sha256("\n".join(ids).encode()).hexdigest(),
+            "study_models": models,
+        }
+    return {
+        "scope": "endpoint_evidence_only",
+        "groups": groups,
+        "distinct_permits": len(expected),
+        "pairs": sum(len(names) for names in expected.values()),
+        "with_human_ingredient_study": len(human),
+        "without_human_ingredient_study": len(expected.keys() - human),
+        "overlap": dict(
+            sorted(
+                Counter(
+                    " + ".join(sorted(names)) for names in expected.values()
+                ).items()
+            )
+        ),
+    }
+
+
+async def replay(args):
+    report, report_hash = read(args.fixed)
+    stopped = validate(report)
+    book, digest = load_profiles()
+    if report["profile_sha256"] != digest or not book.endpoint_evidence:
+        raise ValueError("Wrong endpoint evidence version")
+    evidence = {k: v.model_dump(mode="json") for k, v in book.endpoint_evidence.items()}
+    ordinary = {name: set(book.ingredients[name].names) for name in evidence}
+    scoped = {
+        (p, formula.code): formula.ingredient
+        for batch in book.combinations
+        for p, formula in batch.permits.items()
+        if isinstance(formula, ProductNameFormula) and formula.ingredient in evidence
+    }
+    expected = {}
+
+    def capture(product):
+        permit = product["permit"]
+        codes = {item["raw"]["成分代碼"] for item in product["components"]}
+        names = expected_names(permit, codes, ordinary, scoped)
+        if names != product["mechanisms"].keys() & evidence.keys():
+            raise ValueError(f"Review code attribution for {permit}")
+        if names:
+            expected[permit] = names
+
+    with closing(connect(args.database)) as db:
+        current = reconcile(
+            db, args.tfda43, book, set(report["cohort_codes"]), on_mapped=capture
+        )
+    if (
+        current["cohort_sha256"] != report["cohort_sha256"]
+        or current["mapping"] != report["mapping"]
+        or validate({**current, "profile_sha256": digest}) != stopped
+    ):
+        raise ValueError("Changed cohort or mapping")
+    mappings = {item["permit"]: item["mapping"] for item in current["gaps"]}
+    settings.tw_graph_path = str(args.database.resolve())
+    harness = PharmacyHarness()
+
+    async def query(permit):
+        response = await harness.query(permit, sources=["tw-profile"])
+        data = response.data["provider_results"]["tw-profile"]
+        (product,) = data["products"]
+        if (
+            response.status != "partial"
+            or data["snapshot"] != current["snapshot"]
+            or data["profile_sha256"] != digest
+            or data["ddi"]
+            or product["permit"] != permit
+        ):
+            raise ValueError(f"Wrong query scope for {permit}")
+        check_product(
+            product,
+            mappings.get(permit, "mapped"),
+            expected.get(permit, set()),
+            evidence,
+            {(s.uri, s.version) for s in response.sources},
+            response.warnings,
+        )
+
+    permits = sorted(expected.keys() | stopped)
+    for i in range(0, len(permits), 4):
+        await asyncio.gather(*(query(p) for p in permits[i : i + 4]))
+    return {
+        "snapshot": current["snapshot"],
+        "tfda43": current["source"]["sha256"],
+        "report_sha256": report_hash,
+        "profile_sha256": digest,
+        "cohort": current["permits"],
+        "cohort_sha256": current["cohort_sha256"],
+        "queries": len(permits),
+        "stopped": len(stopped),
+        **summarize(expected, evidence),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("database", "tfda43", "fixed", "output"):
+        parser.add_argument(name, type=Path)
+    args = parser.parse_args()
+    report = asyncio.run(replay(args))
+    with args.output.open("x") as dest:
+        dest.write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    main()

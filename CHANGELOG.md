@@ -8,6 +8,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Replay endpoint queries](docs/curation.md#endpoint-replay) with four concurrent local requests, permit-specific aliases, study fingerprints and explicit stops. Count permits with human ingredient studies separately.
+
 - [Taiwan v83](docs/curation.md#endpoint-evidence) adds ten primary research abstracts across three ingredients. Separate cough endpoints, animal gastric observations and the unresolved ethenzamide contrast. Keep all 171 unresolved permits open.
 
 - [Compare ingredient study links](docs/curation.md#study-link-delta) on fixed permit membership. Reject dropped citations, changed contrasts and member swaps even when totals stay constant.

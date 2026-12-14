@@ -12,6 +12,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [咳嗽反射改變，患者的咳嗽也改善嗎？](docs/curation.md#endpoint-evidence) 比較 003241 和 003809，分開查看誘發咳嗽、自然咳嗽與痰液清除的研究。研究條件不同，無法由此排列兩藥的療效。
 
+[逐證查詢驗收](docs/curation.md#endpoint-replay)涵蓋本批 314 張相關藥證及 171 張停止案例。前者只有 182 張至少一項成分連到本批人體研究。
+
 [同一篇研究的兩個 p 值，可以直接比較兩藥嗎？](docs/curation.md#isomer-evidence) 用 049170 和 003241 查 dl-methylephedrine、pseudoephedrine。兩個 p 值各自對照安慰劑，Agent 會保留比較對象、研究用量和未知的兩藥直接檢定。
 
 [如何衡量複方研究覆蓋？](docs/curation.md#study-link-delta) 固定待查的 2,472 組藥證與成分配對，有研究連結的由 1,671 增至 2,040。另列未連結項目及研究衝突。

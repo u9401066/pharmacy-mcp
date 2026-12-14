@@ -1100,3 +1100,60 @@ def test_fixed_study_links_count_ingredients_without_double_counting_papers():
     ]:
         with pytest.raises(ValueError, match=reason):
             compare(before, invalid)
+
+
+def test_endpoint_replay_keeps_the_permit_scoped_alias_and_counts_overlap_once():
+    audit = runpy.run_path(str(ROOT / "scripts/tw_endpoint_replay.py"))
+    select = audit["expected_names"]
+    narrow = {"dextromethorphan": {"4800001010", "4800001020"}}
+    scoped = {("衛署藥製字第038769號", "4800091010"): "dextromethorphan"}
+    assert select("衛署藥製字第038769號", {"4800091010"}, narrow, scoped) == {
+        "dextromethorphan"
+    }
+    assert not select("other", {"4800091010"}, narrow, scoped)
+    assert not select("衛署藥製字第038769號", {"other"}, narrow, scoped)
+    assert select("other", {"4800001010"}, narrow, scoped) == {"dextromethorphan"}
+    linkage = audit["summarize"](
+        {"a": {"animal", "human"}, "b": {"animal"}},
+        {
+            "animal": {"studies": [{"pmid": "123", "model": "animal"}]},
+            "human": {"studies": [{"pmid": "456", "model": "human"}]},
+        },
+    )
+    assert linkage["distinct_permits"] == 2 and linkage["pairs"] == 3
+    assert (
+        linkage["with_human_ingredient_study"]
+        == linkage["without_human_ingredient_study"]
+        == 1
+    )
+
+
+def test_endpoint_replay_rejects_unbound_sources_and_leaking_stops():
+    check = runpy.run_path(str(ROOT / "scripts/tw_endpoint_replay.py"))["check_product"]
+    evidence = {
+        "product_effect": "not_established",
+        "limitation": "scope",
+        "studies": [{"pmid": "123", "abstract_sha256": "1" * 64}],
+    }
+    group = {"A": evidence}
+    refs = {("https://pubmed.ncbi.nlm.nih.gov/123/", "1" * 64)}
+    product = {
+        "mapping": "mapped",
+        "mechanisms": {"A": {"target": None, "endpoint_evidence": evidence}},
+        "interaction_queries": [],
+    }
+    check(product, "mapped", {"A"}, group, refs, ["scope"])
+    with pytest.raises(ValueError, match="attribution"):
+        check(product, "mapped", {"B"}, group, refs, ["scope"])
+    for sources, warnings in [
+        (refs, []),
+        ({("https://pubmed.ncbi.nlm.nih.gov/123/", "2" * 64)}, ["scope"]),
+    ]:
+        with pytest.raises(ValueError, match="source or scope"):
+            check(product, "mapped", {"A"}, group, sources, warnings)
+    for changed in [
+        dict(product, mapping="ambiguous"),
+        dict(product, mapping="ambiguous", mechanisms={}, interaction_queries=["A"]),
+    ]:
+        with pytest.raises(ValueError, match="Unresolved"):
+            check(changed, "ambiguous", set(), group, refs, [])

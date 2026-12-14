@@ -1306,6 +1306,30 @@ cmp .cache/target-diff-v83.json "$d/tw-20261214-target-diff-r12-v83.json"
 
 2026-12-14 透過 PubMed Search MCP 取得原始研究摘要，未獨立覆核。依[結構化紀錄](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_profile_mechanisms_20261214az.json)各成分 searches 順序使用 unified_search，來源 pubmed、每式上限 20，非窮盡查找。依 studies 順序以 fetch_article_details 取回各組詳細資料。PHARMACY_VERIFY_LABEL_DIR 下檔名用 endpoint-成分名-search-從零開始的序號.json 及 endpoint-成分名-details.json，暫存 hook 查核命中、篇名、年份、DOI 及摘要指紋。
 
+### Endpoint replay
+
+[第 83 版查詢驗收](architecture/audits/tw-20261214-endpoints-r12-v83.json)限定本批十篇研究。用以下指令在同一個本機快照上重建。需要本版證據套件、TFDA 43 原件與對應 r12 圖譜。比較前先依[取件紀錄](#unchanged-exports)確認來源。輸出需用新檔名。
+
+```bash
+d=docs/architecture/audits
+uv run --locked python scripts/tw_endpoint_replay.py .cache/tw/r12.db .cache/p78/verified/tfda-43.csv \
+  "$d/tw-profile-gaps-r4-v83.json" .cache/endpoints-v83.json
+cmp .cache/endpoints-v83.json "$d/tw-20261214-endpoints-r12-v83.json"
+```
+
+先核對 1,402 張固定群組的原始成分列、映射與未解名單，再由原始碼和限定證號的處方對照找出本批成分。例見[衛署藥製字第038769號仿單](https://mcp.fda.gov.tw/insert/pdfcasefile/i_091f48e9-e2c5-4940-ae9f-2ad632c5add7?c=2)。單用一般成分碼會得到 117 張，加入此證專屬的 4800091010 對照才得到 118 張 dextromethorphan。換證或換碼不可套用。
+
+程式每次最多四個並行查詢，僅呼叫本機 tw-profile。對 314 張相關藥證和 171 張未解藥證逐一比對查詢結果。證號、版本、成分歸屬、研究內容、指紋或限制缺漏便停止。未解者不能產生機制或交互作用查詢。這 485 次與既有 495 例有重疊，不可相加計算涵蓋率。
+
+| 計算範圍 | 結果 |
+|---|---|
+| 本批新增研究連結 | 369 組藥證與成分，涉及 314 張不同藥證 |
+| 本批至少有一篇人體成分研究 | 182 張。兩種止咳或祛痰成分同時出現的 35 張只計一次 |
+| 本批只有非人體研究 | 132 張。人源培養細胞不計入人體試驗 |
+| ethenzamide | 152 張，含另有 dextromethorphan 的 19 張及另有 guaifenesin 的 1 張 |
+
+一張藥證可以因其他成分有人體研究而被計入 182 張。不能把該人體研究套到 ethenzamide，也不能推定藥證本身經人體試驗或其複方有合用證據。
+
 ### Isomer evidence
 
 ```json

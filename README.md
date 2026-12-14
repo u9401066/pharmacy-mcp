@@ -14,6 +14,8 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 [Does a change in cough reflex mean patients cough less?](docs/curation.md#endpoint-evidence) Compare 003241 and 003809. Separate provoked cough, spontaneous symptoms and mucus clearance. The studies cannot rank the two drugs.
 
+[Replay the endpoint queries](docs/curation.md#endpoint-replay) for 314 affected permits and 171 unresolved permits. Among the 314, 182 have an ingredient linked to human research in this batch.
+
 [Do these two p-values compare the drugs?](docs/curation.md#isomer-evidence) Compare 049170 and 003241. Both reported PET comparisons use placebo. Keep the direct comparison unknown and isolate stereoisomer experiments from human evidence.
 
 [How many ingredients link to research?](docs/curation.md#study-link-delta) Among 2,472 fixed permit–ingredient pairs awaiting target review, study links increased from 1,671 to 2,040. Conflicting findings remain separate.
