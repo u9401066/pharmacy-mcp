@@ -1,0 +1,23 @@
+{
+  "schema": "antibiotic-audit/1",
+  "graph": "ed8d2265f7ff8dfa1ce4ada98a13c20cc3dc0dd9e21938213a682ec91445796b",
+  "nhi_sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+  "catalog_sha256": "eba9cb486efbccc6f12d900ad6d2e0ddee206fd8d80c19e24275176b5b38b31f",
+  "records": 83,
+  "status": {
+    "candidate_only": 41,
+    "all_stopped": 5,
+    "missing_or_unverified_atc": 22,
+    "unreviewed_name": 14,
+    "inactive": 1
+  },
+  "nhi_rows": {
+    "no_history": 35,
+    "placeholder_or_invalid": 31,
+    "check_atc": 3
+  },
+  "candidate_pairs": 414,
+  "stopped_pairs": 504,
+  "scope": "discovery_only",
+  "names_sha256": "05e0f936d1ef51e6f8106b609275b20732308a7d2a4f93d014fe0206f38ee9d3"
+}

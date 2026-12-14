@@ -31,6 +31,8 @@ Trusted hosts can bind a site code map to an individual grant. Version-specific 
 [Phase 1](evals/README.md) has 100 candidates across nine categories with separate source locators and scoring criteria. [Scoring and readiness](evals/phase1/readiness.md) document the pending independent review and controlled runs.
 See the [phase 2 handoff](evals/phase2/readiness.md) for independent source review and per-task checks.
 
+[Antibiotic handoff](docs/antibiotic-handoff.md) checks the primary ATC and complete ingredient rows for a downstream lookup. Exact NHI queries can require an expected ATC. Site inventory, internal histories and prescribing decisions stay outside Pharmacy.
+
 [Organization lookup](docs/organization-history.md) supports applicant IDs and exact applicant or manufacturer names. In r7, 42 of 712 named eight-digit IDs have multiple spellings in the TFDA 37 export. Historical changes require independent evidence.
 
 [Hospital leads](docs/source-discovery.md) led to 18 TFDA insert checks. Local r6 covers 56 permits with unreviewed insert candidates, up from 44. Profile v8 maps 920 of 1,402 permits.

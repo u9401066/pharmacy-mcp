@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import re
 import time
 from uuid import uuid4
 
@@ -110,11 +111,20 @@ class UnifiedQueryService:
             )
         if (
             context
-            and "nhi_exact" in context
+            and ("nhi_exact" in context or "expected_atc" in context)
             and (
                 sources != ["tw-nhi"]
-                or set(context) != {"nhi_exact"}
-                or context["nhi_exact"] is not True
+                or not set(context) <= {"nhi_exact", "expected_atc"}
+                or context.get("nhi_exact") is not True
+                or (
+                    "expected_atc" in context
+                    and (
+                        not isinstance(context["expected_atc"], str)
+                        or not re.fullmatch(
+                            "[A-Z][0-9]{2}[A-Z]{2}[0-9]{2}", context["expected_atc"]
+                        )
+                    )
+                )
                 or not valid_code("nhi", text)
             )
         ):
@@ -125,6 +135,21 @@ class UnifiedQueryService:
                     ErrorDetail(
                         code="invalid_nhi_context",
                         message="Use one NHI code with only tw-nhi and nhi_exact=true.",
+                    )
+                ],
+            )
+        if (
+            context
+            and "expected_ingredients" in context
+            and (sources != ["tw-graph"] or context["expected_ingredients"] is None)
+        ):
+            return ServiceResult(
+                status=ResponseStatus.ERROR,
+                data={"providers_queried": [], "provider_results": {}},
+                errors=[
+                    ErrorDetail(
+                        code="invalid_composition_context",
+                        message="Use expected_ingredients only with tw-graph.",
                     )
                 ],
             )

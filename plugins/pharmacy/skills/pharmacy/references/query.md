@@ -27,6 +27,16 @@ Taiwan candidate queries require a tw-graph/2 snapshot. Preserve partial status.
 
 ## Taiwan pharmacology
 
+For antibiotic handoff require a ready downstream decision, active ID and matching generic name. Pass only national identifiers. Never supply a hospital catalog, patient data or prescription text. Use query_pharmacy and inspect composition_check on every row. Stop on mismatches or uncertain amounts. An ingredient candidate still needs independent form, route, strength and reimbursement checks. Do not rank treatments.
+
+```jsonl
+{"query":"J01CR02","sources":["tw-graph"],"context":{"system":"atc","scope":"listed","expected_ingredients":["amoxicillin","clavulanate"]}}
+{"query":"A000000001","sources":["tw-nhi"],"context":{"nhi_exact":true,"expected_atc":"J01CR02"}}
+```
+
+The second request uses a synthetic code. An absent or conflicting ATC blocks product return. Never fall back to fuzzy matching.
+
+
 ```jsonl
 {"query":"衛署藥製字第049719號","sources":["tw-profile"],"context":{"interactor":"esomeprazole"}}
 {"query":"衛署藥製字第049792號","sources":["tw-profile"],"context":{"compare_permit":"衛署藥製字第057940號","interactor":"fostamatinib"}}

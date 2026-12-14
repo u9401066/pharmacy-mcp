@@ -532,13 +532,30 @@ class NHIProvider:
             )
         source = _source(self.descriptor.id)
         source.version = info["sha256"]
+        if (
+            exact
+            and data["resolution"] == "exact"
+            and "expected_atc" in request.context
+        ):
+            expected = request.context["expected_atc"]
+            actual = data["results"][0].get("atc_code")
+            if not actual or actual != expected:
+                data.update(
+                    resolution="atc_conflict" if actual else "atc_missing",
+                    expected_atc=expected,
+                    observed_atc=actual,
+                    results=[],
+                    result_count=0,
+                )
         if exact and data["resolution"] != "exact":
             return ProviderResult(
                 provider_id=self.descriptor.id,
                 status=ResponseStatus.PARTIAL,
                 data=data,
                 sources=[source],
-                warnings=["No unique current NHI record. Stop product identification."],
+                warnings=[
+                    "No unique current NHI record meeting all requested checks. Stop product identification."
+                ],
             )
         return ProviderResult(
             provider_id=self.descriptor.id,

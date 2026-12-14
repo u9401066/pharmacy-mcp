@@ -335,6 +335,7 @@ async def test_patient_grants_are_isolated_and_expire(loopback, monkeypatch, tmp
                 {
                     "藥品代號": code,
                     "成分": ingredient,
+                    "ATC代碼": "J01DD04" if code == "A000015421" else "",
                     "有效起日": "1150101",
                     "有效迄日": end,
                     "支付價": "1.00",
@@ -407,6 +408,30 @@ async def test_patient_grants_are_isolated_and_expire(loopback, monkeypatch, tmp
         conflict.status == "partial" and "CONFLICT-" not in conflict.model_dump_json()
     )
     assert conflict.data["provider_results"]["tw-nhi"]["resolution"] == "ambiguous"
+    for atc, code, expected in [
+        ("J01DD04", "A000015421", "exact"),
+        ("J01CA04", "A000015421", "atc_conflict"),
+        ("J01DD04", "C000015421", "atc_missing"),
+    ]:
+        checked = await harness.query(
+            code, sources=["tw-nhi"], context={"nhi_exact": True, "expected_atc": atc}
+        )
+        item = checked.data["provider_results"]["tw-nhi"]
+        assert item["resolution"] == expected
+        if expected != "exact":
+            assert (
+                checked.status == "partial"
+                and item["results"] == []
+                and not item["result_count"]
+            )
+            assert "SYNTHETIC-A" not in checked.model_dump_json()
+    for ctx in [
+        {"expected_atc": "J01DD04"},
+        {"nhi_exact": True, "expected_atc": "J01"},
+        {"expected_ingredients": ["amoxicillin"]},
+    ]:
+        rejected = await harness.query("A000015421", sources=["tw-nhi"], context=ctx)
+        assert rejected.status == "error" and not rejected.data["providers_queried"]
     for text, sources, flag in [
         ("A000015421", ["tw-nhi", "fhir"], True),
         ("A00001", ["tw-nhi"], True),

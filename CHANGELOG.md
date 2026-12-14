@@ -8,6 +8,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ## [Unreleased] · 1.0.0a2 candidate
 
 ### Added
+- [Antibiotic handoff](docs/antibiotic-handoff.md) checks the primary ATC and complete ingredient rows for a downstream lookup. Exact NHI queries can require an expected ATC. Site inventory, internal histories and prescribing decisions stay outside Pharmacy.
 - [Organization lookup](docs/organization-history.md) supports applicant IDs and exact applicant or manufacturer names. In r7, 42 of 712 named eight-digit IDs have multiple spellings in the TFDA 37 export. Historical changes require independent evidence.
 - [Hospital leads](docs/source-discovery.md) led to 18 TFDA insert checks. Local r6 covers 56 permits with unreviewed insert candidates, up from 44. Profile v8 maps 920 of 1,402 permits.
 - [Source discovery](docs/source-discovery.md) generates queries from unresolved permits and checks saved hospital results and authorized spreadsheet exports offline. Reused hospital codes stop matching.

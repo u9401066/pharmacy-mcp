@@ -1,5 +1,7 @@
 # Hospital FHIR and inventory
 
+院內藥品管理與歷史標註由宿主負責。此處只規範通用資料交換、權限隔離及停止條件。
+
 The `fhir` provider is shipped but registers only when
 `PHARMACY_MCP_FHIR_BASE_URL` is set. This keeps an unconfigured deployment
 honest: `list_knowledge_sources` reports `state=ready` and `registered=false`.

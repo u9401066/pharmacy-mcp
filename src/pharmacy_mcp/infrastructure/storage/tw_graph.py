@@ -14,12 +14,18 @@ import zipfile
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
 from datetime import UTC, datetime
+from importlib.resources import files
 from pathlib import Path
 from typing import Any, TextIO
 
 import httpx
 
-from pharmacy_mcp.domain.models.tw_graph import GraphFilters, normalize, supply_signal
+from pharmacy_mcp.domain.models.tw_graph import (
+    GraphFilters,
+    check_composition,
+    normalize,
+    supply_signal,
+)
 from pharmacy_mcp.infrastructure.storage.tw_facts import (
     add_indication,
     index_candidates,
@@ -335,8 +341,30 @@ def query_graph(
                 raise ValueError("Rebuild the graph with organization fields")
             if filters.system == "applicant_ubn" and not re.fullmatch("[0-9]{8}", key):
                 raise ValueError("Use an eight-digit applicant UBN")
+        expected = filters.expected_ingredients
+        evidence = {}
+        if expected:
+            raw = (
+                files("pharmacy_mcp")
+                .joinpath("data/tw_antibiotic_names.json")
+                .read_bytes()
+            )
+            names = json.loads(raw)
+            source = next(s for s in info["sources"] if s["id"] == 43)
+            if (
+                names["source"]["sha256"] != source["sha256"]
+                or not re.fullmatch("[a-z][0-9]{2}[a-z]{2}[0-9]{2}", key)
+                or not set(expected) <= {v[1] for v in names["terms"].values()}
+            ):
+                raise ValueError("Check component vocabulary, ATC and TFDA version")
+            evidence = {
+                "expected_ingredients": expected,
+                "schema": names["schema"],
+                "sha256": hashlib.sha256(raw).hexdigest(),
+                "tfda43_sha256": source["sha256"],
+            }
         token = _digest(
-            json.dumps([info["snapshot"], filters.system, filters.scope, key])
+            json.dumps([info["snapshot"], filters.system, filters.scope, key, evidence])
         )
         offset = 0
         if filters.cursor is not None:
@@ -379,10 +407,17 @@ def query_graph(
                 "offset": offset,
             },
         ).fetchall()
+        products = [_edges(db, row[0]) for row in rows[:limit]]
+        if expected:
+            for product in products:
+                product["composition_check"] = check_composition(
+                    product, key, expected, names["terms"]
+                )
         return {
             "snapshot": info["snapshot"],
             "indexed_at": info["indexed_at"],
             "scope": filters.scope,
+            **({"composition_evidence": evidence} if expected else {}),
             "system": filters.system,
             "organizations": info.get("organizations"),
             "next_cursor": f"{token}.{offset + limit}" if len(rows) > limit else None,
@@ -391,7 +426,7 @@ def query_graph(
                 for s in info["sources"]
                 if s["unmatched_at_import"]
             },
-            "results": [_edges(db, row[0]) for row in rows[:limit]],
+            "results": products,
             "sources": info["sources"],
         }
 

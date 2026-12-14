@@ -524,3 +524,11 @@ def test_observed_name_diff_is_not_a_legal_event(graph, tmp_path):
         x["relation"] == "listed_in_uncancelled_file" and x["source"] == 37
         for x in delta
     )
+
+
+def test_unknown_tfda_export_does_not_inherit_ingredient_checks(graph):
+    filters = GraphFilters(
+        system="atc", scope="listed", expected_ingredients=["amoxicillin"]
+    )
+    with pytest.raises(ValueError, match="vocabulary"):
+        query_graph(graph, "J01CA04", filters, 1)

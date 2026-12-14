@@ -69,6 +69,8 @@ uv run --locked pharmacy-query 2808000100 --source tw-graph --limit 3 --context-
 
 ## 台灣結構化候選與完整性
 
+跨系統查抗生素時先讀[藥物識別交接](antibiotic-handoff.md)，依主 ATC、成分碼和完整原名核實，禁止用單一關鍵字命中推論給付。
+
 `tw-facts` 只接受明確指定來源的查詢。預先建好的 SQLite 索引與 `tw-graph` 共用路徑，查詢時不抓網頁、不呼叫模型。第一版的兩種來源各有不同涵義。
 
 - `permit_field` 從 TFDA 37 的適應症欄位產生。經過 NFKC 正規化、移除空白及尾端句號後，整欄符合內部詞表才收錄。保留 CSV 列號，不把複合文字切成不帶條件的結論。不同來源列可能指向相同藥證，統計產品時要依字號去重。
