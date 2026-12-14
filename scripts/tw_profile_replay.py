@@ -154,7 +154,14 @@ async def replay():
         p: item for batch in book.package_batches() for p, item in batch.permits.items()
     }
     additional.extend(
-        (p, e.previous_mapping if e.stop else "mapped", None, None)
+        (
+            p,
+            e.previous_mapping
+            if e.stop and p not in book.capsule_variants
+            else "mapped",
+            None,
+            None,
+        )
         for p, e in packages.items()
     )
     printed = {p for p, panel in book.spellings.items() if not panel.stop}
@@ -789,7 +796,42 @@ async def replay():
             ):
                 raise ValueError("Missing unresolved registry lookup")
             multi["alias_check"] = product["alias_check"]
-        if permit in packages:
+        if permit in book.capsule_variants:
+            shell = book.capsule_variants[permit]
+            package = packages[permit]
+            refs = {(s.uri, s.version) for s in response.sources}
+            if (
+                product["prior_package_review"]
+                != package.model_dump(mode="json", exclude_unset=True)
+                or product["prior_package_stop"]["reason"] != "missing_basis"
+                or product["capsule_variants"] != shell.model_dump(mode="json")
+                or sorted(map(len, product["variant_rows"].values())) != [6, 6]
+                or set(sum(product["variant_rows"].values(), []))
+                != {c["row"] for c in product["components"]}
+                or len(product["interaction_queries"]) != 6
+                or {q["query"] for q in product["interaction_queries"]}
+                != set(product["mechanisms"])
+                or product["us_references"]
+                or "formulation_stop" in product
+                or any(
+                    (d.url, h) not in refs
+                    for d in shell.documents
+                    for h in (d.document_sha256, d.repeat_sha256)
+                )
+                or any(
+                    (d.url, d.document_sha256) not in refs for d in package.documents
+                )
+                or not any(shell.finding in w for w in response.warnings)
+            ):
+                raise ValueError("Missing capsule review")
+            for field in (
+                "prior_package_stop",
+                "prior_package_review",
+                "capsule_variants",
+                "variant_rows",
+            ):
+                multi[field] = product[field]
+        elif permit in packages:
             package = packages[permit]
             materials = package.material() if package.code and not package.stop else {}
             refs = {(s.uri, s.version) for s in response.sources}

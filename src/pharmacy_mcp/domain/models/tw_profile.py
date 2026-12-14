@@ -12,6 +12,7 @@ from typing import Annotated, Any, Literal
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from pharmacy_mcp.domain.models.tw_columns import (
+    CapsuleVariants,
     CitrateCheck,
     ColumnCheck,
     PrintedSpelling,
@@ -597,6 +598,7 @@ class UnitStop(Strict):
 
 
 class MechanismBatch(Strict):
+    capsule_variants: dict[str, CapsuleVariants] = Field(default_factory=dict)
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
@@ -659,6 +661,7 @@ class MechanismBatch(Strict):
         "tw-profile/64",
         "tw-profile/65",
         "tw-profile/66",
+        "tw-profile/67",
     ]
     salt_forms: dict[str, SaltIdentity] = Field(default_factory=dict)
     salt_conflicts: dict[str, SaltConflict] = Field(default_factory=dict)
@@ -740,6 +743,7 @@ class Profiles(Strict):
         "tw-profile/64",
         "tw-profile/65",
         "tw-profile/66",
+        "tw-profile/67",
     ]
     packages: PackageBatch | None = None
     unit_reviews: tuple[UnitBatch, ...] = ()
@@ -747,6 +751,7 @@ class Profiles(Strict):
     shared_liquids: SharedLiquidBatch | None = None
     units: dict[str, ProductUnit] = Field(default_factory=dict)
     repeats: RepeatBatch | None = None
+    capsule_variants: dict[str, CapsuleVariants] = Field(default_factory=dict)
     spellings: dict[str, PrintedSpelling] = Field(default_factory=dict)
     citrate: CitrateCheck | None = None
     column_checks: dict[str, ColumnCheck] = Field(default_factory=dict)
@@ -892,6 +897,7 @@ class Profiles(Strict):
                 ("tw-profile/63", "tw-profile/64"),
                 ("tw-profile/64", "tw-profile/65"),
                 ("tw-profile/65", "tw-profile/66"),
+                ("tw-profile/66", "tw-profile/67"),
             }
             or batch.base_sha256 != base_sha256
             or batch.tfda43_sha256 != self.mapping_source["sha256"]
@@ -985,6 +991,17 @@ class Profiles(Strict):
             "tw-profile/62": set(DECLARATION_PINS),
             "tw-profile/64": {CASPIN},
         }
+        if batch.version == "tw-profile/67":
+            if (
+                batch.entries
+                or self.capsule_variants
+                or rows_digest([batch.model_dump(mode="json")["capsule_variants"]])
+                != "892a1519895a011bdbfab42acc7e80e504d8d0e510cfaec655ce62e6b347a315"
+            ):
+                raise ValueError("Changed capsule evidence")
+            result.capsule_variants = deepcopy(batch.capsule_variants)
+        elif batch.capsule_variants:
+            raise ValueError("Unexpected capsule evidence")
         if batch.version == "tw-profile/66":
             if (
                 batch.entries
@@ -1225,6 +1242,7 @@ class Profiles(Strict):
             and not batch.preparations
             and not batch.compositions
             and not batch.botanicals
+            and not batch.capsule_variants
             and not batch.spellings
             and not batch.citrate
             and not batch.column_checks
@@ -2152,7 +2170,17 @@ class Profiles(Strict):
                         and note.matches(record, result)
                     ):
                         result["spelling_check"] = note.model_dump(mode="json")
-                    return result
+                    capsule = self.capsule_variants.get(record["permit"])
+                    if not capsule or not capsule.matches(record, result):
+                        return result
+                    result["prior_package_review"] = result.pop("package_review")
+                    result["capsule_variants"] = capsule.model_dump(mode="json")
+                    result["variant_rows"] = {
+                        mark: [
+                            c["row"] for c in components if c["raw"]["處方標示"] == mark
+                        ]
+                        for mark in sorted({c["raw"]["處方標示"] for c in components})
+                    }
                 if "page_stop" in result:
                     result["prior_package_stop"] = result.pop("page_stop")
                     result.pop("formulation_stop")

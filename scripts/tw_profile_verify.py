@@ -1075,6 +1075,93 @@ def pdf_payload(raw):
     return re.sub(rb"(/ID\[<[A-F0-9]{32}>)<[A-F0-9]{32}>\]", rb"\1<>]", raw, count=1)
 
 
+def verify_capsules(folder, book):
+    from tw_formulation_html import visible
+    from tw_insert_history import pair
+    from tw_small_products import extract
+
+    for permit, review in book.capsule_variants.items():
+        docs = review.documents
+
+        def read(doc, ext):
+            bodies = []
+            for digest in (doc.document_sha256, doc.repeat_sha256):
+                body = (folder / f"capsule-{digest}.{ext}").read_bytes()
+                if (
+                    sha256(body).hexdigest() != digest
+                    or doc.observed_at >= doc.rechecked_at
+                ):
+                    raise ValueError("Changed capsule source")
+                bodies.append(body)
+            if ext == "pdf" and (
+                bodies[0] != bodies[1] or not bodies[0].startswith(b"%PDF-")
+            ):
+                raise ValueError("Unstable capsule PDF")
+            return bodies
+
+        if pair(permit, *read(docs[0], "html"))["links"] != [
+            {"url": d.url, "filename": f}
+            for d, f in zip(docs[1:5], review.history_files, strict=True)
+        ]:
+            raise ValueError("Changed shell history")
+        panels = []
+        for doc in docs[:3]:
+            for body in read(doc, "html"):
+                active = extract(permit, body)
+                shell = (
+                    visible(body.decode())
+                    .split("1.2其他成分(賦形劑)")[1]
+                    .split("2用途(適應症)")[0]
+                )
+                if (
+                    sha256(active.encode()).hexdigest() != review.active_sha256
+                    or sha256(shell.encode()).hexdigest() != review.excipients_sha256
+                    or not all(
+                        name in shell for name in ("大豐膠囊", "廣得利膠囊", "Gelatin")
+                    )
+                ):
+                    raise ValueError("Changed capsule panel")
+                panels.append(active)
+        for doc in docs[3:5]:
+            raw = read(doc, "pdf")[0]
+            text = run(
+                ["pdftotext", "-layout", "-f", "1", "-l", "1", "-", "-"],
+                input=raw,
+                capture_output=True,
+                check=True,
+                timeout=20,
+            ).stdout.decode()
+            compact = "".join(text.split())
+            if permit not in compact or "Gelatin" not in compact:
+                raise ValueError("Unverified printed shell")
+            panels.append(compact)
+        terms = (
+            "Acetaminophen(Paracetamol)",
+            "Ethenzamide(Ethoxybenzamide)",
+            "CodeinePhosphate",
+            "ChlorpheniramineMaleate",
+            "DL-MethylephedrineHCl",
+            "CaffeineAnhydrous",
+        )
+        for panel in panels:
+            if "每粒膠囊中含有" not in panel or not all(
+                term + mg + "mg" in re.sub(r"\.{2,}", "", panel)
+                for term, mg in zip(terms, review.mg_by_code.values(), strict=True)
+            ):
+                raise ValueError("Missing per capsule amount")
+        for body in read(docs[5], "html"):
+            active = extract(review.shell_permit, body)
+            if (
+                sha256(active.encode()).hexdigest() != review.shell_active_sha256
+                or "Gelatin" + review.empty_shell_gelatin_mg + "mg"
+                not in active.replace("…", "")
+            ):
+                raise ValueError("Empty capsule mismatch")
+        for doc in docs[6:]:
+            read(doc, "pdf")
+        print(permit, len(docs), "capsule sources")
+
+
 def verify_spelling(folder, book):
     from tw_insert_history import pair
     from tw_small_products import extract
@@ -1630,6 +1717,7 @@ def main():
     verify_mixtures(args.folder, book)
     verify_column_checks(args.folder, book)
     verify_citrate(args.folder, book)
+    verify_capsules(args.folder, book)
     verify_spelling(args.folder, book)
     if book.caffeine_pet:
         verify_pet(args.folder, book.caffeine_pet)

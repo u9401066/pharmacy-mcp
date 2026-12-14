@@ -353,7 +353,7 @@ async def test_profile_v3_salts_activation_and_uncertain_targets(tmp_path, monke
         },
     )
     data = await read(profiles, "K", compare_permit="L", interactor="warfarin")
-    assert data["schema"] == "tw-profile/66"
+    assert data["schema"] == "tw-profile/67"
     assert data["comparison"]["components"][0]["target"] == "same"
     assert data["comparison"]["therapeutic_equivalence"] == "not_assessed"
     assert [
@@ -5352,3 +5352,279 @@ def test_printed_salt_requires_bound_capsule_and_prior_spelling_stop():
             changed_batch.spellings["衛署藥製字第017127號"].stop = None
         with pytest.raises(ValueError, match="spelling evidence"):
             old.extend(changed_batch, version)
+
+
+def test_two_capsule_shells_keep_six_shared_actives_and_do_not_pool_rows():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.tw_profile import MechanismBatch
+    from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
+
+    old, version = load_profiles("20261214ai")
+    batch = MechanismBatch.model_validate_json(
+        read_batch("tw_profile_mechanisms_20261214aj.json")
+    )
+    book = old.extend(batch, version)
+    data = {
+        "permit": "衛署藥製字第042079號",
+        "edges_truncated": False,
+        "edges": [
+            {
+                "source": 36,
+                "row": 52555,
+                "relation": "permit_record",
+                "attributes": {
+                    "中文品名": "力克感膠囊",
+                    "劑型": "膠囊劑",
+                    "有效日期": "2026/08/29",
+                    "申請商名稱": "美西製藥有限公司",
+                    "申請商統一編號": "85610030",
+                    "異動日期": "2025/10/01",
+                    "發證日期": "1998/04/02",
+                    "舊證字號": "01034291",
+                    "英文品名": "RECUKAN CAPSULES",
+                    "製程": "",
+                    "製造商名稱": "美西製藥有限公司",
+                    "製造廠國別": "TW",
+                    "註銷日期": "",
+                    "註銷狀態": "",
+                    "註銷理由": "",
+                },
+            },
+            {
+                "source": 37,
+                "row": 5201,
+                "relation": "listed_in_uncancelled_file",
+                "attributes": {
+                    "中文品名": "力克感膠囊",
+                    "劑型": "膠囊劑",
+                    "申請商名稱": "美西製藥有限公司",
+                    "申請商統一編號": "85610030",
+                    "異動日期": "2025/10/01",
+                    "發證日期": "1998/04/02",
+                    "英文品名": "RECUKAN CAPSULES",
+                    "藥品類別": "醫師藥師藥劑生指示藥品",
+                    "製程": "",
+                    "製造商名稱": "美西製藥有限公司",
+                    "製造廠國別": "TW",
+                    "許可證種類": "製\u3000劑",
+                },
+            },
+            {
+                "source": 39,
+                "row": 23201,
+                "relation": "document_links",
+                "attributes": {
+                    "box_urls": [
+                        "https://mcp.fda.gov.tw/insert/lablefiles/9c31b690-ada7-4e9e-9f5b-554025f975a8_0?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/9c31b690-ada7-4e9e-9f5b-554025f975a8_1?c=2",
+                        "https://mcp.fda.gov.tw/insert/lablefiles/9c31b690-ada7-4e9e-9f5b-554025f975a8_2?c=2",
+                    ],
+                    "insert_urls": [
+                        "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第042079號"
+                    ],
+                },
+            },
+            {
+                "source": 43,
+                "row": 59574,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "1.250000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 59575,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "6.670000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "1212001813",
+                    "成分名稱": "DL-METHYLEPHEDRINE HCL",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 59576,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "100.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 59577,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "83.330000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808600900",
+                    "成分名稱": "ETHENZAMIDE (ETHOXYBENZAMIDE)",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 59578,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "3.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808800110",
+                    "成分名稱": "CODEINE PHOSPHATE",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 59579,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "20.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "EACH CAPSULE CONTAINS:",
+                },
+            },
+            {
+                "source": 43,
+                "row": 59580,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "1.250000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "0400000810",
+                    "成分名稱": "CHLORPHENIRAMINE MALEATE",
+                    "處方標示": "衛署藥製026824號膠囊殼",
+                },
+            },
+            {
+                "source": 43,
+                "row": 59581,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "6.670000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "1212001813",
+                    "成分名稱": "DL-METHYLEPHEDRINE HCL",
+                    "處方標示": "衛署藥製026824號膠囊殼",
+                },
+            },
+            {
+                "source": 43,
+                "row": 59582,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "100.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808000100",
+                    "成分名稱": "ACETAMINOPHEN (EQ TO PARACETAMOL)",
+                    "處方標示": "衛署藥製026824號膠囊殼",
+                },
+            },
+            {
+                "source": 43,
+                "row": 59583,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "83.330000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808600900",
+                    "成分名稱": "ETHENZAMIDE (ETHOXYBENZAMIDE)",
+                    "處方標示": "衛署藥製026824號膠囊殼",
+                },
+            },
+            {
+                "source": 43,
+                "row": 59584,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "3.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2808800110",
+                    "成分名稱": "CODEINE PHOSPHATE",
+                    "處方標示": "衛署藥製026824號膠囊殼",
+                },
+            },
+            {
+                "source": 43,
+                "row": 59585,
+                "relation": "lists_ingredient",
+                "attributes": {
+                    "含量": "20.000000",
+                    "含量單位": "MG",
+                    "含量描述": "",
+                    "成分代碼": "2820000450",
+                    "成分名稱": "CAFFEINE ANHYDROUS",
+                    "處方標示": "衛署藥製026824號膠囊殼",
+                },
+            },
+        ],
+        "formula_exports": {
+            "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+            "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+            "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+        },
+        "facts": [],
+        "facts_truncated": False,
+    }
+    before = old.resolve(data)
+    assert before["formulation_stop"] == "missing_basis"
+    after = book.resolve(data)
+    assert after["prior_package_stop"] == before["page_stop"]
+    assert after["prior_package_review"] == before["package_review"]
+    assert "formulation_stop" not in after and "package_review" not in after
+    assert after["mapping"] == "mapped"
+    assert len(after["components"]) == 12
+    assert list(map(len, after["variant_rows"].values())) == [6, 6]
+    evidence = after["capsule_variants"]
+    assert evidence["mg_by_code"]["2808800110"] == "3"
+    assert evidence["selected_shell"] is None and not evidence["additive"]
+    assert (
+        len(after["interaction_queries"]) == 6 and "gelatin" not in after["mechanisms"]
+    )
+    for key, value in [
+        ("含量", "6.000000"),
+        ("處方標示", "衛署藥製033670號膠囊殼"),
+        ("含量單位", "MCG"),
+    ]:
+        changed = deepcopy(data)
+        next(
+            e["attributes"]
+            for e in changed["edges"]
+            if e["source"] == 43
+            and e["attributes"]["成分代碼"] == "2808800110"
+            and "膠囊殼" in e["attributes"]["處方標示"]
+        )[key] = value
+        assert not book.resolve(changed)["interaction_queries"]
+    for source in (36, 37, 39, 43):
+        bad = deepcopy(data)
+        bad["edges"].remove(next(e for e in bad["edges"] if e["source"] == source))
+        assert not book.resolve(bad)["interaction_queries"]
+    assert not book.resolve(dict(data, edges_truncated=True))["interaction_queries"]
+    assert not book.resolve(dict(data, facts_truncated=True))["interaction_queries"]
+    batch.capsule_variants[data["permit"]].mg_by_code["2808800110"] = "6"
+    with pytest.raises(ValueError, match="capsule evidence"):
+        old.extend(batch, version)

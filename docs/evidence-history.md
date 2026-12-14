@@ -2,6 +2,8 @@
 
 下列各項為當批結論，依新到舊排列，保留當時的分母與待辦。最新查詢與驗收方式見[資料維運](curation.md)。
 
+[跨版核對成分拼字](curation.md#printed-spelling)。七張藥證中，龍杏有同證紙本仿單、外盒及歷史版本支持鹽型。其餘六張保留差異。
+
 [同一成分，兩種查詢結果](curation.md#citrate)。熱龍可核對每粒七項成分，六項能延伸查詢。天仙另有鉀鹽名稱衝突，整方仍須停止。
 
 [感平膠囊](curation.md#caspin)的仿單與兩張歷史原料藥證支持特定鹽名。每膠囊標示 13.5 mg，不換算游離鹼，不推定供應商。
@@ -180,6 +182,8 @@
 ## English
 
 Each entry records the evidence and limits at the time of that update, newest first. See [curation](curation.md) for the current baseline and replay instructions.
+
+[Compare spellings across label versions](curation.md#printed-spelling). Printed inserts, packaging and historical copies support one capsule formulation. Six other permits remain unresolved.
 
 [Two products share a citrate name](curation.md#citrate). All seven capsule ingredients match the printed panel. Six have follow-up queries. A separate potassium salt conflict blocks the liquid formulation.
 

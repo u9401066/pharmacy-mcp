@@ -201,3 +201,52 @@ class CitrateCheck(Strict):
     material_records: list[MaterialName]
     identity: SaltContext
     products: dict[str, CitrateProduct]
+
+
+class CapsuleVariants(BoundPanel):
+    """Two inserts declare the same per-capsule actives with distinct shell recipes."""
+
+    jurisdiction: Literal["TW"]
+    review: Literal["unreviewed"]
+    effective_on: None
+    scope: Literal["common_actives_only"]
+    basis: Literal["per_capsule"]
+    additive: Literal[False]
+    prior_stop: Literal["missing_basis"]
+    shell_permit: Literal["衛署藥製字第026824號"]
+    empty_shell_gelatin_mg: Literal["101.98"]
+    selected_shell: None
+    mg_by_code: dict[Code, str]
+    active_sha256: Digest
+    excipients_sha256: Digest
+    shell_active_sha256: Digest
+    history_files: list[str | None]
+
+    def matches(self, record: dict[str, Any], result: dict[str, Any]) -> bool:
+        if (
+            not super().matches(record, result)
+            or result["mapping"] != "ambiguous"
+            or result["package_review"].get("stop") != self.prior_stop
+            or self.active_sha256
+            != result["package_review"]["documents"][0].get("section_sha256")
+            or len(self.mg_by_code) != 6
+        ):
+            return False
+        pending = {
+            (mark, code)
+            for mark in ("EACH CAPSULE CONTAINS:", "衛署藥製026824號膠囊殼")
+            for code in self.mg_by_code
+        }
+        for component in result["components"]:
+            raw = component["raw"]
+            key = (raw["處方標示"], raw["成分代碼"])
+            if (
+                key not in pending
+                or component["mapping_status"] != "matched"
+                or raw["含量單位"] != "MG"
+                or raw["含量描述"]
+                or Decimal(raw["含量"]) != Decimal(self.mg_by_code[key[1]])
+            ):
+                return False
+            pending.remove(key)
+        return not pending and len({c["ingredient"] for c in result["components"]}) == 6

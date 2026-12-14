@@ -125,6 +125,7 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
         "20261214ag",
         "20261214ah",
         "20261214ai",
+        "20261214aj",
     )
     if through is not None and through not in batches:
         raise ValueError("Unknown profile batch")
@@ -266,6 +267,12 @@ def load_profiles(through: str | None = None) -> tuple[Profiles, str]:
             )
         else:
             raw = read_batch(f"tw_profile_mechanisms_{date}.json")
+            if (
+                key == "20261214aj"
+                and hashlib.sha256(raw).hexdigest()
+                != "cb29dffa95e9eb968c238d1571ac84d8b1239077f1e16106d9117ec60a85b6f2"
+            ):
+                raise ValueError("Changed capsule evidence")
             if (
                 key == "20261214ai"
                 and hashlib.sha256(raw).hexdigest()
@@ -520,6 +527,27 @@ class TaiwanProfileProvider:
                         ref["document_sha256"],
                     )
                 warnings.append(lookup["finding"])
+            if capsule := p.get("capsule_variants"):
+                for panel in capsule["documents"]:
+                    for key in ("document_sha256", "repeat_sha256"):
+                        cite(
+                            p["permit"] + " · " + panel["locator"],
+                            panel["url"],
+                            panel[key],
+                        )
+                warnings.append(
+                    p["permit"]
+                    + " "
+                    + capsule["finding"]
+                    + capsule["next_step"]
+                    + "包裝由 Agent 轉錄，未獨立覆核。"
+                )
+                for panel in p["prior_package_review"]["documents"]:
+                    cite(
+                        p["permit"] + " · " + panel["locator"],
+                        panel["url"],
+                        panel["document_sha256"],
+                    )
             if package := p.get("package_review"):
                 for panel in package["documents"]:
                     cite(
