@@ -1,6 +1,8 @@
-# Progress (Updated: 2026-12-14)
+# Progress (Updated: 2026-12-15)
 
 ## Agent 效益與長期維護
+
+[日期與空值重播](../docs/curation.md#export-dates)核對 343,653 列 XML 及 126,078 列成分 JSON。指紋相同，無新增登記或成分映射。
 
 [甘草補充](../docs/architecture/ddi-evidence.md#licorice)增加 6 組、3 篇。原群組 121/128，擴充後 127/134，125 篇。重播 19 張未解及兩張已核對萃取物重量的藥證。495 例未變。
 

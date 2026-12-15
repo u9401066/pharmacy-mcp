@@ -97,7 +97,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [同類抗凝劑能共用研究數值嗎？](docs/architecture/ddi-evidence.md#hypericum) 聖約翰草與 rivaroxaban 有特定製劑的人體試驗，apixaban 仍缺配對測量。可用兩筆查詢檢查 agent 是否保留這個差別。
 
-[12 月 14 日 23:07–23:10 UTC 原件核對](docs/curation.md#unchanged-exports)確認十份 TFDA 與 r12 一致，健保檔與 225,124 列的 r2 一致。[證據包 2026.12.14.94](docs/curation.md#prescription-tables)比對 49 張電子仿單共 343 列。查 048683 可看到詳情頁表頭寫日錠，表內的 diphenhydramine 卻只對應夜錠。可指定日、夜分別查詢。
+[12 月 14 日 23:58 至 15 日 00:00 UTC 原件核對](docs/curation.md#export-dates)確認十份 TFDA 與 r12 一致，健保檔與 225,124 列的 r2 一致。[證據包 2026.12.14.94](docs/curation.md#prescription-tables)比對 49 張電子仿單共 343 列。查 048683 可看到詳情頁表頭寫日錠，表內的 diphenhydramine 卻只對應夜錠。可指定日、夜分別查詢。
 
 [版本紀錄](docs/evidence-history.md) · [固定群組未解清單](docs/architecture/audits/tw-profile-gaps-r4-v94.json) · [重建與來源核對](docs/curation.md#固定分母驗收) · [組織異動](docs/organization-history.md) · [公開線索](docs/source-discovery.md)
 

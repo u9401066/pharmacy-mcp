@@ -2059,6 +2059,22 @@ cmp .cache/azole-replay.json src/pharmacy_mcp/data/tw_azole_history_20261214.jso
 
 以 warfarin 為查詢對象，八個成分中只有 acetaminophen 命中這版的交互作用圖譜，連至 [15752384](https://pubmed.ncbi.nlm.nih.gov/15752384/)、[17145598](https://pubmed.ncbi.nlm.nih.gov/17145598/)、[17461702](https://pubmed.ncbi.nlm.nih.gov/17461702/)、[21191575](https://pubmed.ncbi.nlm.nih.gov/21191575/)。049170 的 300 mg 是每粒含量。保留研究各組的每日用量，產品的 `label_daily_mg`、`same_daily_amount` 均為 null，`product_effect` 為 `not_established`。其餘七項沒有命中，無法據此排除交互作用。
 
+### Export dates
+
+[選檔紀錄](architecture/audits/tw-20261215-selection.json)顯示，2026-12-14 23:58 至 15 日 00:00 UTC 收到的十份 TFDA CSV 與健保檔案均與本機 r12、健保 r2 相符，未重建索引。健保檔沒有由此確認的發布日。下載日、建索引日、來源宣告更新日及個別事實生效日應分開查。
+
+[跨格式重播](architecture/audits/tw-20261215-source-dates.json)逐欄核對十份 XML 的 343,653 列，保留順序、重複與 105 的「沒有資料」占位。依 XML 1.0 統一換行。最後更新日期來自相同內容的 XML 表頭。36、39、104、106 標示 12 月 7 日，105 為 8 日，43 為 9 日，37、41、42 為 11 日，34 為 11 月 17 日。這些日期不能斷言產品在當日仍可取得。
+
+43 的 JSON 另逐列核對 126,078 筆。僅允許 JSON 含量 null 對應 CSV 空欄，計 17,061 列，另有 3,792 列單位空白，兩者可重疊。這些是全檔欄位計數，同一資料的三種序列化只算一個來源。不能拿來改動固定群組分母，空白也不能當零。
+
+原件留在本機。RAW 放選檔前的 tfda-N.csv，AUX 依紀錄中的網址保存 N.xml 和 43.json，保留原壓縮格式。首次比對省略 --replay，補充檔觀測時間使用剛下載的檔案寫入時間。重播須有當時原件，核對雜湊後沿用當時觀測時間。選用舊檔、跨期差異或格式變動須停下另核。更新後先建立新基線，不能把舊日期套給新列。
+
+```sh
+d=docs/architecture/audits/tw-20261215
+uv run python scripts/tw_source_dates.py "$RAW" "$AUX" "$d-selection.json" .cache/dates-copy.json --replay "$d-source-dates.json"
+cmp .cache/dates-copy.json "$d-source-dates.json"
+```
+
 ### Unchanged exports
 
 2026-12-14 23:07–23:10 UTC [第 92 版重取](architecture/audits/tw-20261214-selection-v92.json)確認十份 TFDA 與健保均未變，維持 r12 與 r2。第 36 號第一次回應的壓縮檔截斷，棄用後重取完整檔。用下方第 89 版指令依序將 p89 改為 p92、p86 改為 p89、v89 改為 v92。已保留上一版的原始取件時間。

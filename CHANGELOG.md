@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- [TFDA export replay](docs/curation.md#export-dates) matches ten CSV and XML exports in row order and checks ingredient nulls against JSON. The December 15 retrieval retains r12 and NHI r2.
+
 - [Evidence 2026.12.14.95](docs/architecture/ddi-evidence.md#licorice) adds six study-specific interactions across three papers. The original 128 pairs retain 121 links. The expanded graph links 127 of 134 pairs.
 
 - [Evidence 2026.12.14.94](docs/curation.md#prescription-tables) compares 343 TFDA table rows across 49 permits. It retains ambiguous row links and separates day and night components despite a shared heading.

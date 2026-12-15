@@ -107,7 +107,7 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Can two factor Xa inhibitors share a study estimate?](docs/architecture/ddi-evidence.md#hypericum) Compare the human study of rivaroxaban with St John’s wort and the class warning for apixaban. Keep the measured exposure with its original drug and extract.
 
-[December 14 export check at 23:07–23:10 UTC](docs/curation.md#unchanged-exports) matched all ten TFDA files to r12 and the 225,124-row NHI index to r2. [Evidence package 2026.12.14.94](docs/curation.md#prescription-tables) compares 343 rows across 49 Taiwan permits. The portal shows a day heading for 048683, but only the night tablet has a matching diphenhydramine row. Query the two portions separately.
+[December 14–15 export check at 23:58–00:00 UTC](docs/curation.md#export-dates) matched all ten TFDA files to r12 and the 225,124-row NHI index to r2. [Evidence package 2026.12.14.94](docs/curation.md#prescription-tables) compares 343 rows across 49 Taiwan permits. The portal shows a day heading for 048683, but only the night tablet has a matching diphenhydramine row. Query the two portions separately.
 
 [Version notes](docs/evidence-history.md#english) · [Open permits](docs/architecture/audits/tw-profile-gaps-r4-v94.json) · [Restore source records](docs/curation.md#固定分母驗收) · [Organization changes](docs/organization-history.md) · [Source discovery](docs/source-discovery.md)
 
