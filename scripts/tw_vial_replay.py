@@ -4,6 +4,7 @@ import argparse
 import asyncio
 import hashlib
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -13,16 +14,51 @@ from pharmacy_mcp.domain.models.tw_vials import (
     EquivalentVial,
     HydrateVial,
     Page,
+    PanelVial,
     SectionVial,
+    Syringe,
 )
 from pharmacy_mcp.infrastructure.storage.tw_graph import load_vials
 from pharmacy_mcp.infrastructure.storage.tw_label_html import _Anchors
 
 
+def verify_panel(folder, permit, entry, payload):
+    html = payload.decode("utf-8-sig").replace("\r\n", "\n")
+    if html.count(">1.1</td>") != 1 or html.count(">1.2</td>") != 1:
+        raise ValueError("Changed section boundaries")
+    section = html.split(">1.1</td>")[1].split(">1.2</td>")[0].rsplit("<td", 1)[0]
+    links = re.findall(r'<img[^>]*?\bsrc="([^"]+)"', section)
+    if (
+        hashlib.sha256(section.encode()).hexdigest() != entry.section_sha256
+        or section.count("<img") != len(links)
+        or ["https://mcp.fda.gov.tw" + src for src in links]
+        != [i.url for i in entry.structure_images]
+    ):
+        raise ValueError(f"Changed panel for {permit}")
+    prefix = permit[-7:-1]
+    for i, doc in enumerate(entry.structure_images):
+        raw = (folder / f"{prefix}-i{i}.raw").read_bytes()
+        if hashlib.sha256(raw).hexdigest() != doc.sha256:
+            raise ValueError(f"Changed structure image for {permit}")
+    if isinstance(entry, PanelVial):
+        for group in entry.groups:
+            for box in group.packages:
+                raw = (folder / f"{prefix}-b{box.box_index}.pdf").read_bytes()
+                if (
+                    not raw.startswith(b"%PDF-")
+                    or hashlib.sha256(raw).hexdigest() != box.sha256
+                ):
+                    raise ValueError(f"Changed carton for {permit}")
+
+
 def verify_pages(catalog, folder):
     from tw_small_products import extract
 
-    for permit, entry in {**catalog.permits, **catalog.conflicts}.items():
+    for permit, entry in {
+        **catalog.permits,
+        **catalog.conflicts,
+        **catalog.syringes,
+    }.items():
         if isinstance(entry.document, Page):
             for key, doc in [
                 ("insert_urls", entry.document),
@@ -36,7 +72,9 @@ def verify_pages(catalog, folder):
                     raise ValueError(f"Changed PDF for {permit}")
             continue
         payload = (folder / (permit + ".html")).read_bytes()
-        if (isinstance(entry, SectionVial) or permit in catalog.conflicts) and (
+        if isinstance(entry, (PanelVial, Syringe)):
+            verify_panel(folder, permit, entry, payload)
+        elif (isinstance(entry, SectionVial) or permit in catalog.conflicts) and (
             hashlib.sha256(extract(permit, payload).encode()).hexdigest()
             != entry.section_sha256
         ):
@@ -87,27 +125,59 @@ async def replay(catalog):
     requests["J01CR05", (("piperacillin", 2000), ("tazobactam", 500))] = {}
     requests["J01DF51", (("avibactam", 542), ("aztreonam", 1500))] = {}
     requests["J01CR01", (("ampicillin", 500), ("sulbactam", 500))] = {}
-    for mass in (570, 1140):
+    requests["J01CR01", (("ampicillin", 532), ("sulbactam", 274))] = {}
+    requests["J01CR01", (("ampicillin", 1063), ("sulbactam", 547))] = {}
+    requests["J01CE08", (("benzathine penicillin g", 600000),)] = {}
+    for mass in (285, 570, 1140):
         requests["J01DH02", (("meropenem", mass),)] = {}
     discovery = {}
-    for permit, entry in {**catalog.permits, **catalog.conflicts}.items():
+    for permit, entry in {
+        **catalog.permits,
+        **catalog.conflicts,
+        **catalog.syringes,
+    }.items():
         reply = await harness.query(
             permit,
             sources=["tw-graph"],
             context={"system": "permit", "scope": "listed"},
         )
         (product,) = reply.data["provider_results"]["tw-graph"]["results"]
-        evidence = product["vial_evidence"]
+        evidence = product[
+            "syringe_evidence" if permit in catalog.syringes else "vial_evidence"
+        ]
+        if isinstance(entry, (PanelVial, Syringe)) and not {
+            i.sha256 for i in entry.structure_images
+        } <= {s.version for s in reply.sources}:
+            raise ValueError("Missing structure source")
         if (
             reply.status != "partial"
             or entry.document.sha256 not in {s.version for s in reply.sources}
             or evidence["review"] != "unreviewed"
         ):
             raise ValueError("Missing permit source or qualification")
-        if permit in catalog.permits:
+        if isinstance(entry, Syringe):
+            if (
+                evidence["status"] != "syringe_presentations"
+                or evidence["presentations"]
+                != [g.model_dump() for g in entry.presentations]
+                or "vial_evidence" in product
+            ):
+                raise ValueError("Changed syringe declaration")
+        elif permit in catalog.permits:
             groups = [
                 {"active_mg_per_vial": g.mg, "rows": g.rows} for g in entry.groups
             ]
+            if isinstance(entry, PanelVial):
+                for group, source in zip(groups, entry.groups, strict=True):
+                    group.update(
+                        registered_mg_per_vial=source.registered_mg,
+                        export_only_rows=source.export_only_rows,
+                        packages=[b.model_dump(mode="json") for b in source.packages],
+                    )
+                    if not {b.sha256 for b in source.packages} <= {
+                        s.version for s in reply.sources
+                    }:
+                        raise ValueError("Missing strength-specific carton")
             if isinstance(entry, HydrateVial):
                 for group, source in zip(groups, entry.groups, strict=True):
                     group.update(
@@ -205,6 +275,15 @@ async def replay(catalog):
                             raise ValueError(
                                 "Hydrate mass or package transferred across strengths"
                             )
+                    if isinstance(entry, PanelVial):
+                        (source,) = (g for g in entry.groups if g.mg == dict(items))
+                        if (
+                            result["registered_mg_per_vial"] != source.registered_mg
+                            or result["packages"]
+                            != [b.model_dump(mode="json") for b in source.packages]
+                            or result["export_only_rows"] != source.export_only_rows
+                        ):
+                            raise ValueError("Changed exact panel")
                     matches[permit] = result["rows"]
                 else:
                     stops[result["reason"]] += 1
@@ -297,11 +376,21 @@ def verify_selection(catalog, folder, graph, manifest, prior):
             or anchors.permits != [permit]
         ):
             raise ValueError("Changed selected label")
-        target = catalog.permits.get(permit) or catalog.conflicts.get(permit)
+        target = (
+            catalog.permits.get(permit)
+            or catalog.conflicts.get(permit)
+            or catalog.syringes.get(permit)
+        )
+        if not target and permit != "衛署藥輸字第025757號":
+            raise ValueError("Missing follow-up")
         if target and doc != target.document:
             raise ValueError("Inconsistent selected source")
+        # Preserve the v4 manifest's seven pending dispositions.
         expected = (
-            "vial"
+            "pending"
+            if isinstance(target, (PanelVial, Syringe))
+            or permit == "衛署藥輸字第024790號"
+            else "vial"
             if permit in catalog.permits
             else "conflict"
             if permit in catalog.conflicts

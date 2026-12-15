@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+[證據包 2026.12.15.6](../docs/antibiotic-handoff.md#vials-and-syringes)重播 37 張藥證和 28 組查詢。每瓶規格 74 → 85 組，另列三組針筒。82 筆中有成分候選 53、僅有標示 7、兩者皆缺 22，未遺失候選。
+
 [打包範圍](../docs/curation.md#release-compression)調整 21 份舊報告的散布位置。保留所有凍結檔，新增五份基線與兩支逐瓶重播相關程式的位元核對。
 
 [證據包 2026.12.15.5](../docs/antibiotic-handoff.md#meropenem-hydrate)重播 24 份電子仿單及 30 張逐證查詢。新增兩組明列水合物等價量的規格，共 74 組。固定目錄仍為 53/82。

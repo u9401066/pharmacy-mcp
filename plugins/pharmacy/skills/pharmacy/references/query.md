@@ -96,6 +96,8 @@ For an independent international classification lookup, use an exact curated gen
 {"query":"aztreonam","sources":["tw-graph"],"context":{"system":"antibiotic","scope":"listed"}}
 ```
 
+For 衛部藥輸字第026966號 read syringe_evidence.presentations. Keep nominal_units and fill_units separate. Never pass either through vial_mg. For 衛署藥輸字第020144號 match both active amounts together and cite packages only for the returned strength. Keep export_only_rows separate and preserve all composition stops.
+
 For 衛部藥輸字第026737號, keep registered_mg_per_vial separate from active_mg_per_vial. Only the declared active amount belongs in vial_mg. A null package_match means the package is unconfirmed for that strength.
 
 For a permit such as 衛署藥製字第057762號, read vial_evidence.presentations only for label_presentations. Keep each group intact. A stop blocks strength confirmation even if the ingredient is a candidate. Missing observations are unknown.

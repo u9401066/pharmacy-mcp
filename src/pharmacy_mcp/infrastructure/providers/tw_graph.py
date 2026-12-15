@@ -108,28 +108,39 @@ class TaiwanGraphProvider:
             )
         has_vials = False
         for product in data["results"]:
-            obs = product.get("vial_check") or product.get("vial_evidence")
+            obs = (
+                product.get("vial_check")
+                or product.get("vial_evidence")
+                or product.get("syringe_evidence")
+            )
             if not obs:
                 continue
             has_vials = True
-            for field in ("document", "prior", "package"):
-                if proof := obs.get(field):
-                    sources.append(
-                        SourceReference(
-                            provider=self.descriptor.id,
-                            title=product["permit"]
-                            + " · "
-                            + field
-                            + " "
-                            + proof["section"],
-                            uri=proof["url"],
-                            version=proof["sha256"],
-                            retrieved_at=proof["observed_at"],
-                        )
+            if "syringe_evidence" in product:
+                warnings.append(
+                    "針筒標示單位與實際充填量不可互換，不得換算每瓶毫克或推定劑量。"
+                )
+            proofs = [(k, obs[k]) for k in ("document", "prior", "package") if k in obs]
+            proofs.extend(("structure", i) for i in obs.get("structure_images", []))
+            for group in obs.get("presentations", [obs]):
+                proofs.extend(("package", b) for b in group.get("packages", []))
+            for field, proof in proofs:
+                sources.append(
+                    SourceReference(
+                        provider=self.descriptor.id,
+                        title=product["permit"]
+                        + " · "
+                        + field
+                        + " "
+                        + proof["section"],
+                        uri=proof["url"],
+                        version=proof["sha256"],
+                        retrieved_at=proof["observed_at"],
                     )
+                )
         if has_vials:
             warnings.append(
-                "vial_evidence 只列同證仿單規格或衝突，指定規格只看 vial_check。每瓶活性含量、登記鹽重及配製後濃度分列。未獨立覆核，不得跨規格組合、解除整證停止條件、推定劑量、供應或可替代性。"
+                "vial_evidence 只列同證仿單規格或衝突，指定規格只看 vial_check。每瓶活性含量、登記量及配製後濃度分列。外銷專用列另列，不計為另一規格。未獨立覆核，不得跨規格組合、解除整證停止條件、推定劑量、供應或可替代性。"
             )
         if data["organizations"]:
             warnings.append(

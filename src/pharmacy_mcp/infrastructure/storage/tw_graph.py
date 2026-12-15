@@ -29,6 +29,7 @@ from pharmacy_mcp.domain.models.tw_graph import (
 from pharmacy_mcp.domain.models.tw_tablets import TabletCatalog
 from pharmacy_mcp.domain.models.tw_vials import (
     HydrateBatch,
+    PanelBatch,
     VialCatalog,
     VialExpansion,
     VialSupplement,
@@ -121,12 +122,25 @@ def load_vials() -> tuple[VialCatalog, str]:
         or hydrate.permits.keys() & (prior.keys() | extension.permits.keys())
     ):
         raise ValueError("Changed hydrate source or duplicate permit")
+    raw_panels = read_batch("tw_vials_panels_20261215.json")
+    panels = PanelBatch.model_validate_json(raw_panels)
+    latest_digest = hashlib.sha256(raw_panels).hexdigest()
+    existing = {**prior, **extension.permits, **hydrate.permits}
+    if (
+        latest_digest
+        != "4301288d409f673bca3a85be237df9b9306fac4294e2e5433f783dd1046e5f4c"
+        or panels.base_sha256 != final
+        or (existing.keys() | extension.conflicts.keys())
+        & (panels.permits.keys() | panels.conflicts.keys() | panels.syringes.keys())
+    ):
+        raise ValueError("Changed panel batch or duplicate permit")
     return VialCatalog(
-        schema_id=hydrate.schema_id,
+        schema_id=panels.schema_id,
         exports=catalog.exports,
-        permits={**prior, **extension.permits, **hydrate.permits},
-        conflicts=extension.conflicts,
-    ), final
+        permits={**existing, **panels.permits},
+        conflicts={**extension.conflicts, **panels.conflicts},
+        syringes=panels.syringes,
+    ), latest_digest
 
 
 def fetch_sources(folder: Path, *, quarantine: bool = False) -> None:
@@ -492,6 +506,14 @@ def query_graph(
                     or (key == c.atc.casefold() and c.ingredients == expected)
                 }
             )
+            selected.update(
+                {
+                    p: s.atc
+                    for p, s in candidate.syringes.items()
+                    if (system == "permit" and p == text.strip())
+                    or (key == s.atc.casefold() and [s.ingredient] == expected)
+                }
+            )
             if selected or filters.vial_mg:
                 versions = {
                     str(s["id"]): s["sha256"]
@@ -611,7 +633,12 @@ def query_graph(
                         product, key, filters.vial_mg, names["terms"]
                     )
                 elif product["permit"] in selected:
-                    product["vial_evidence"] = {
+                    field = (
+                        "syringe_evidence"
+                        if product["permit"] in vials.syringes
+                        else "vial_evidence"
+                    )
+                    product[field] = {
                         "catalog_sha256": vial_digest,
                         **vials.check(
                             product, selected[product["permit"]], None, names["terms"]

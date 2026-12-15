@@ -701,3 +701,99 @@ def test_hydrate_registration_is_not_a_strength_or_shared_package():
             HydrateVial.model_validate(data)
     edges[-1]["attributes"]["含量描述"] = ""
     assert query(500)["status"] == "stop"
+
+
+def test_panel_salt_scope_and_syringe_stops():
+    from pharmacy_mcp.domain.models.tw_vials import PanelVial, Syringe
+    from pharmacy_mcp.infrastructure.storage.tw_antibiotic import vocabulary
+    from pharmacy_mcp.infrastructure.storage.tw_graph import load_vials
+
+    catalog, _ = load_vials()
+    permit = "衛署藥輸字第020144號"
+    panel = catalog.permits[permit]
+    terms = vocabulary()["terms"]
+    edges = [
+        {
+            "source": 39,
+            "attributes": {
+                "insert_urls": [panel.document.url],
+                "box_urls": [b.url for b in panel.groups[1].packages],
+            },
+        },
+        {"source": 41, "attributes": {"代碼": "J01CR01", "主或次項": "主"}},
+    ]
+    for n, code, amount, group in [
+        (70360, "4410009510", "0.274000", "0.75G"),
+        (70361, "0812600320", "0.532000", "0.75G"),
+        (70362, "4410009510", "0.547000", "1.5G"),
+        (70363, "0812600320", "1.063000", "1.5G"),
+    ]:
+        edges.append(
+            {
+                "source": 43,
+                "row": n,
+                "attributes": {
+                    "成分代碼": code,
+                    "成分名稱": terms[code][0],
+                    "含量": amount,
+                    "含量單位": "GM",
+                    "處方標示": f"EACH VIAL ({group}) CONTAINS:",
+                    "含量描述": "(STERILE)",
+                },
+            }
+        )
+
+    def lookup(s, a):
+        return catalog.check(
+            {"permit": permit, "edges": edges, "edges_truncated": False},
+            panel.atc,
+            {"sulbactam": s, "ampicillin": a},
+            terms,
+        )
+
+    assert lookup(250, 500)["packages"] == []
+    assert len(lookup(500, 1000)["packages"]) == 2
+    for pair in [(274, 532), (547, 1063), (500, 500), (250, 1000)]:
+        assert lookup(*pair)["reason"] == "no_exact_strength"
+    edges[0]["attributes"]["box_urls"].reverse()
+    assert lookup(250, 500)["reason"] == "vial_source_conflict"
+    edges[0]["attributes"]["box_urls"].reverse()
+    edges[-1]["attributes"]["處方標示"] = "EACH VIAL (0.75G) CONTAINS:"
+    assert lookup(250, 500)["reason"] == "vial_source_conflict"
+
+    data = panel.model_dump()
+    data["groups"][0]["mg"]["sulbactam"] = 500
+    with pytest.raises(ValueError, match="active amount"):
+        PanelVial.model_validate(data)
+    data = catalog.permits["衛署藥製字第039694號"].model_dump()
+    data["groups"][0]["export_only_rows"]["piperacillin"] = 98189
+    with pytest.raises(ValueError, match="Repeated registration"):
+        PanelVial.model_validate(data)
+    data = catalog.syringes["衛部藥輸字第026966號"].model_dump()
+    data["presentations"][0]["nominal_units"] = 620100
+    with pytest.raises(ValueError, match="syringe declaration"):
+        Syringe.model_validate(data)
+
+
+def test_changed_embedded_image_stops_replay(tmp_path):
+    import hashlib
+
+    from pharmacy_mcp.infrastructure.storage.tw_graph import load_vials
+
+    verify = runpy.run_path(
+        str(Path(__file__).parents[1] / "scripts/tw_vial_replay.py")
+    )["verify_panel"]
+    catalog, _ = load_vials()
+    permit = "衛署藥製字第038854號"
+    source = catalog.permits[permit]
+    url = source.structure_images[0].url.removeprefix("https://mcp.fda.gov.tw")
+    section = f'<img src="{url}">'
+    entry = source.model_copy(
+        update={"section_sha256": hashlib.sha256(section.encode()).hexdigest()}
+    )
+    payload = f">1.1</td>{section}<td>1.2</td>".encode()
+    (tmp_path / "038854-i0.raw").write_bytes(b"changed")
+    with pytest.raises(ValueError, match="structure image"):
+        verify(tmp_path, permit, entry, payload)
+    with pytest.raises(ValueError, match="Changed panel"):
+        verify(tmp_path, permit, entry, payload.replace(b"img", b"span"))

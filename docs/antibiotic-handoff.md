@@ -1,5 +1,45 @@
 # 抗生素藥物識別交接
 
+## Vials and syringes
+
+**同證的兩種複方規格可以拆開重組嗎？** 第 020144 號的仿單只支持兩組活性量。下游 Agent 應保留整組成分、列號及各自的包裝頁碼。第 026966 號按每支針筒標示，不能傳入每瓶毫克查詢。
+
+```jsonl
+{"query":"衛署藥輸字第020144號","sources":["tw-graph"],"context":{"system":"permit","scope":"listed"}}
+{"query":"J01CR01","sources":["tw-graph"],"context":{"system":"atc","scope":"listed","expected_ingredients":["ampicillin","sulbactam"],"vial_mg":{"ampicillin":500,"sulbactam":250}}}
+{"query":"衛部藥輸字第026966號","sources":["tw-graph"],"context":{"system":"permit","scope":"listed"}}
+{"query":"衛署藥輸字第024790號","sources":["tw-graph"],"context":{"system":"permit","scope":"listed"}}
+```
+
+| TFDA 第 1.1 節 | 對照 TFDA 43 的結果 | 停止或限制 |
+|---|---|---|
+| [020144](https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第020144號) | 依 sulbactam、ampicillin 順序，70360–61 登記鈉鹽 274、532 mg 對應活性量 250、500 mg。70362–63 登記 547、1,063 mg 對應 500、1,000 mg | 兩份外盒第 2 頁均只佐證 1.5 g。0.75 g 缺同規格外盒。輸入鹽重或跨規格配對均停止 |
+| [039694](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第039694號) | piperacillin 與 tazobactam 為 4,000 + 500 或 2,000 + 250 mg | 98193–94 是外銷專用列，另列於 `export_only_rows`。不新增規格、不推定供應 |
+| [038854](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第038854號) | ceftazidime 500、1,000、2,000 mg | 三種規格各自成立，不能加總 |
+| [047979](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047979號) | meropenem 三水合物 285、570 mg 對應 250、500 mg | 外盒第 4、3 頁分別佐證，不沿用至其他藥證 |
+| [022115](https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022115號) | meropenem 仿單明列 0.25、0.5 g 效價 | 不推算水合物質量 |
+| [026966](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026966號) | benzathine penicillin G 每支標示 60、120、240 萬單位，實際充填 620,100、1,240,200、2,475,100 單位 | `syringe_evidence.presentations` 分列標示和充填體積及單位。不可互換或據此換算劑量 |
+| [024790](https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024790號) | ceftriaxone 三種標示效價，登記只有兩筆含水合鹽說明的重量 | `unconfirmed_strength`。取得逐列明示鹽重及活性量的核准資料或更正登記後重查 |
+
+查詢以 `partial` 回傳未獨立覆核的標示。按證讀 `vial_evidence.presentations`，指定活性量則讀各頁的 `vial_check`。新批次 `packages` 空陣列表示沒有收錄該規格的外盒佐證。不得解除 `composition_check` 的停止條件或推定可替代性。
+
+### 重播 2026.12.15.6
+
+[固定 24 份清單](architecture/audits/tw-20261215-vial-selection.json)原有七份待核。追查後共 18 份每瓶觀測、一份針筒、一份錠劑、四份衝突。另有一份 PDF 衝突。[全批逐證重播](architecture/audits/tw-vials-r12-v5.json)共 37 張藥證、28 個查詢條件，31 張可列每瓶成分，規格由 74 增至 85 組。三組針筒另計。[82 筆固定目錄](architecture/audits/tw-antibiotics-r12-v5.json)中成分候選仍為 53，僅有標示 6 → 7，兩者皆缺 23 → 22。與 4833558 相比新增一組候選配對，未遺失配對。
+
+使用下節的 v4 原件與相同的 PRIOR_NATIONAL。依 `tw_vials_panels_20261215.json` 的 URL 將六份結構圖依序存為「證號末六碼-i索引.raw」，三份包裝存為「證號末六碼-b索引.pdf」，索引從 0 起，包裝用 `box_index`。先比對完整原件 SHA-256，第 1.1 節的圖文指紋另將 CRLF 統一為 LF，逐一核對圖片位置、網址及內容。來源變更時保留舊版、另批核讀，不能自行略過圖片。下游目錄與原件留在本機。
+
+```sh
+d=docs/architecture/audits
+catalog=../mcp-medicine-recommendation/data/drugs/antibiotics
+uv run --locked python scripts/tw_vial_replay.py "$VERIFY" .cache/tw/r12.db .cache/vials-v5.json --selection "$d/tw-20261215-vial-selection.json" "$PRIOR_NATIONAL"
+uv run --locked python scripts/tw_antibiotic_handoff.py "$catalog" .cache/strict-v5.json audit .cache/tw/r12.db .cache/nhi/r2.db
+uv run --locked python scripts/tw_antibiotic_handoff.py "$catalog" .cache/national-v5.json --national audit .cache/tw/r12.db .cache/nhi/r2.db
+uv run --locked python scripts/tw_antibiotic_replay.py .cache/p10/atc .cache/p78/verified/tfda-43.csv .cache/tw/r12.db .cache/abx-v5.json --compare-modes .cache/strict-v5.json .cache/national-v5.json --prior-national "$PRIOR_NATIONAL"
+cmp .cache/vials-v5.json "$d/tw-vials-r12-v5.json"
+cmp .cache/abx-v5.json "$d/tw-antibiotics-r12-v5.json"
+```
+
 ## Meropenem hydrate
 
 **登記的 570 mg 能當成 570 mg 的 meropenem 規格嗎？** 衛部藥輸字第026737號的 TFDA 43 含量描述與[電子仿單第 1.1 節](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026737號)明列相當的無水活性量。依原件逐列連結，不從分子量或比例推算。
@@ -23,7 +63,7 @@
 
 [逐瓶資料](architecture/audits/tw-vials-r12-v4.json)涵蓋 26 張、74 組規格與四張衝突，重播 30 張藥證及 24 組規格查詢。[抗生素目錄](architecture/audits/tw-antibiotics-r12-v4.json)仍為 53/82 筆有成分候選，6 筆僅有標示，23 筆兩者皆缺。
 
-使用下方 v3 的原件目錄，依清單補齊全部 24 份「完整證號.html」和 `mem-box_urls.pdf`。PRIOR_NATIONAL 指向基線 4833558 的 national 本機報告。使用最新程式重新產生兩種目錄模式的本機結果。保留所有舊版檔案。
+以下 v4 指令以提交 9153806 執行。使用下方 v3 的原件目錄，依清單補齊全部 24 份「完整證號.html」和 `mem-box_urls.pdf`。PRIOR_NATIONAL 指向基線 4833558 的 national 本機報告。使用最新程式重新產生兩種目錄模式的本機結果。保留所有舊版檔案。
 
 ```sh
 d=docs/architecture/audits

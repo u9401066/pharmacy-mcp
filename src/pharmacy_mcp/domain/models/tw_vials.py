@@ -175,33 +175,176 @@ class VialExpansion(Strict):
     conflicts: dict[str, VialConflict] = Field(min_length=1)
 
 
+class Carton(Document):
+    box_index: int = Field(ge=0, strict=True)
+    section: Literal["p.2", "p.3", "p.4"]
+    url: str = Field(pattern=r"^https://mcp\.fda\.gov\.tw/insert/lablefiles/")
+
+
+class StructureImage(VialDocument):
+    url: str = Field(pattern=r"^https://mcp\.fda\.gov\.tw/insert/imagedata/")
+
+
+class PanelGroup(Presentation):
+    registered_mg: VialAmounts
+    export_only_rows: dict[str, Positive]
+    packages: list[Carton]
+
+    @model_validator(mode="after")
+    def check_basis(self) -> PanelGroup:
+        if self.registered_mg.keys() != self.mg.keys() or (
+            self.export_only_rows and self.export_only_rows.keys() != self.mg.keys()
+        ):
+            raise ValueError("Incomplete panel")
+        if self.registered_mg != self.mg:
+            pairs = [
+                ({"meropenem": 285}, {"meropenem": 250}),
+                ({"meropenem": 570}, {"meropenem": 500}),
+                (
+                    {"sulbactam": 274, "ampicillin": 532},
+                    {"sulbactam": 250, "ampicillin": 500},
+                ),
+                (
+                    {"sulbactam": 547, "ampicillin": 1063},
+                    {"sulbactam": 500, "ampicillin": 1000},
+                ),
+            ]
+            if (self.registered_mg, self.mg) not in pairs:
+                raise ValueError("Unconfirmed active amount")
+        return self
+
+
+class PanelVial(SectionVial):
+    """Raw section fingerprint includes reviewed structure-image locators."""
+
+    groups: list[PanelGroup] = Field(min_length=2)
+    structure_images: list[StructureImage]
+
+    @model_validator(mode="after")
+    def check_scopes(self) -> PanelVial:
+        rows = [
+            n
+            for g in self.groups
+            for n in (*g.rows.values(), *g.export_only_rows.values())
+        ]
+        if len(rows) != len(set(rows)):
+            raise ValueError("Repeated registration row")
+        return self
+
+    def matches(self, by_id: dict[int, Any], boxes: list[list[str]]) -> bool:
+        if len(boxes) != 1 or by_id.keys() != {
+            n
+            for g in self.groups
+            for n in (*g.rows.values(), *g.export_only_rows.values())
+        }:
+            return False
+        for group in self.groups:
+            if any(
+                b.box_index >= len(boxes[0]) or boxes[0][b.box_index] != b.url
+                for b in group.packages
+            ):
+                return False
+            for key, n in group.rows.items():
+                row = by_id[n]
+                if "外銷" in row["處方標示"]:
+                    return False
+                if key in group.export_only_rows and by_id[
+                    group.export_only_rows[key]
+                ] != {**row, "處方標示": row["處方標示"] + "(外銷專用)"}:
+                    return False
+        return True
+
+
+class SyringeFill(Strict):
+    row: Positive
+    nominal_ml: Positive
+    nominal_units: Positive
+    fill_ml: str
+    fill_units: Positive
+
+
+class Syringe(Strict):
+    atc: Literal["J01CE08"]
+    ingredient: Literal["benzathine penicillin g"]
+    rows_sha256: Digest
+    document: VialDocument
+    section_sha256: Digest
+    structure_images: list[StructureImage] = Field(min_length=1)
+    presentations: list[SyringeFill]
+
+    @model_validator(mode="after")
+    def verify_fill(self) -> Syringe:
+        if [
+            (g.row, g.nominal_ml, g.nominal_units, g.fill_ml, g.fill_units)
+            for g in self.presentations
+        ] != [
+            (9340, 1, 600000, "1.17", 620100),
+            (9339, 2, 1200000, "2.34", 1240200),
+            (9338, 4, 2400000, "4.67", 2475100),
+        ]:
+            raise ValueError("Changed syringe declaration")
+        return self
+
+    def matches(self, by_id: dict[int, Any], terms: dict[str, list[str]]) -> bool:
+        if by_id.keys() != {g.row for g in self.presentations}:
+            return False
+        for g in self.presentations:
+            row = by_id[g.row]
+            if (
+                terms.get(row["成分代碼"]) != [row["成分名稱"], self.ingredient]
+                or row["含量單位"] != "LF(UNITS)"
+                or row["處方標示"] != f"每支針筒內含{g.nominal_units:,}單位"
+                or Decimal(row["含量"]) != g.fill_units
+            ):
+                return False
+        return True
+
+
+class PanelBatch(Strict):
+    schema_id: Literal["tw-vials/5"]
+    base_sha256: Digest
+    permits: dict[str, PanelVial] = Field(min_length=1)
+    syringes: dict[str, Syringe] = Field(min_length=1)
+    conflicts: dict[str, VialConflict] = Field(min_length=1)
+
+
 class VialCatalog(Strict):
-    schema_id: Literal["tw-vials/1", "tw-vials/2", "tw-vials/3", "tw-vials/4"]
+    schema_id: Literal[
+        "tw-vials/1", "tw-vials/2", "tw-vials/3", "tw-vials/4", "tw-vials/5"
+    ]
     conflicts: dict[str, VialConflict] = Field(default_factory=dict)
+    syringes: dict[str, Syringe] = Field(default_factory=dict)
     exports: dict[str, Digest]
-    permits: dict[str, VialEvidence | EquivalentVial | SectionVial | HydrateVial] = (
-        Field(min_length=1)
-    )
+    permits: dict[
+        str, VialEvidence | EquivalentVial | SectionVial | HydrateVial | PanelVial
+    ] = Field(min_length=1)
 
     @model_validator(mode="after")
     def locators(self) -> VialCatalog:
         if {p for p, v in self.permits.items() if isinstance(v, HydrateVial)} != (
-            {"衛部藥輸字第026737號"} if self.schema_id == "tw-vials/4" else set()
+            {"衛部藥輸字第026737號"}
+            if self.schema_id in ("tw-vials/4", "tw-vials/5")
+            else set()
         ):
             raise ValueError("Check hydrate permit")
+        if self.syringes.keys() != (
+            {"衛部藥輸字第026966號"} if self.schema_id == "tw-vials/5" else set()
+        ) or self.syringes.keys() & (self.permits.keys() | self.conflicts.keys()):
+            raise ValueError("Check syringe permit")
         extra = {p for p, v in self.permits.items() if isinstance(v, EquivalentVial)}
         if extra != (
             {"衛部藥輸字第029036號"} if self.schema_id != "tw-vials/1" else set()
         ):
             raise ValueError("Unexpected vial supplement")
+        located: dict[str, VialEvidence | Syringe] = {**self.permits, **self.syringes}
         if self.exports.keys() != {"39", "41", "43"} or any(
             not re.fullmatch(r"(?:衛[部署]|內衛)藥[製輸]字第[0-9]{6}號", permit)
             or entry.document.url != "https://mcp.fda.gov.tw/exportpdf/" + permit
-            for permit, entry in self.permits.items()
+            for permit, entry in located.items()
         ):
             raise ValueError("Invalid vial source")
         if self.permits.keys() & self.conflicts.keys() or bool(self.conflicts) != (
-            self.schema_id in ("tw-vials/3", "tw-vials/4")
+            self.schema_id in ("tw-vials/3", "tw-vials/4", "tw-vials/5")
         ):
             raise ValueError("Conflicting vial outcomes")
         for p, stop in self.conflicts.items():
@@ -235,7 +378,8 @@ class VialCatalog(Strict):
         """Reconcile every row, even those of strengths the caller did not request."""
         evidence = self.permits.get(record["permit"])
         conflict = self.conflicts.get(record["permit"])
-        source = evidence or conflict
+        syringe = self.syringes.get(record["permit"])
+        source = evidence or conflict or syringe
         if not source:
             return {"status": "stop", "reason": "no_vial_evidence"}
         edges = record["edges"]
@@ -259,6 +403,16 @@ class VialCatalog(Strict):
             or len(rows) != len(by_id)
         ):
             return {"status": "stop", "reason": "vial_source_conflict"}
+        if syringe:
+            if not syringe.matches(by_id, terms):
+                return {"status": "stop", "reason": "syringe_source_conflict"}
+            if wanted is not None:
+                return {"status": "stop", "reason": "not_per_vial_mg"}
+            return {
+                "status": "syringe_presentations",
+                "review": "unreviewed",
+                **syringe.model_dump(mode="json"),
+            }
         if conflict:
             if (wanted is not None and sorted(wanted) != conflict.ingredients) or (
                 conflict.package
@@ -273,7 +427,17 @@ class VialCatalog(Strict):
                 "review": "unreviewed",
                 **conflict.model_dump(mode="json", exclude_none=True),
             }
-        if not evidence or by_id.keys() != {
+        if isinstance(evidence, PanelVial):
+            if not evidence.matches(
+                by_id,
+                [
+                    e["attributes"].get("box_urls", [])
+                    for e in edges
+                    if e["source"] == 39
+                ],
+            ):
+                return {"status": "stop", "reason": "vial_source_conflict"}
+        elif not evidence or by_id.keys() != {
             n for group in evidence.groups for n in group.rows.values()
         }:
             return {"status": "stop", "reason": "vial_source_conflict"}
@@ -285,7 +449,11 @@ class VialCatalog(Strict):
         for group in evidence.groups:
             for key, n in group.rows.items():
                 row = by_id[n]
-                registered = group.mg[key]
+                registered = (
+                    group.registered_mg[key]
+                    if isinstance(group, PanelGroup)
+                    else group.mg[key]
+                )
                 if isinstance(evidence, EquivalentVial):
                     salt = evidence.salt
                     is_salt = key == salt.ingredient
@@ -322,6 +490,10 @@ class VialCatalog(Strict):
         if wanted is not None and not match:
             return {"status": "stop", "reason": "no_exact_strength"}
         extra: dict[str, Any] = {}
+        if isinstance(evidence, PanelVial):
+            extra["structure_images"] = [
+                i.model_dump(mode="json") for i in evidence.structure_images
+            ]
         if isinstance(evidence, SectionVial):
             extra.update(section_sha256=evidence.section_sha256, review="unreviewed")
         if isinstance(evidence, EquivalentVial):
@@ -340,6 +512,12 @@ class VialCatalog(Strict):
 
         def amounts(g: Presentation) -> dict[str, Any]:
             result: dict[str, Any] = {"active_mg_per_vial": g.mg, "rows": g.rows}
+            if isinstance(g, PanelGroup):
+                result.update(
+                    registered_mg_per_vial=g.registered_mg,
+                    export_only_rows=g.export_only_rows,
+                    packages=[b.model_dump(mode="json") for b in g.packages],
+                )
             if isinstance(g, HydratePresentation):
                 result.update(
                     registered_mg_per_vial=g.registered_mg,

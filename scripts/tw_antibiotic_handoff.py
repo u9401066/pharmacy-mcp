@@ -192,7 +192,11 @@ def audit(records, known, graph, nhi, national=False):
                         for r in page["results"]
                     )
                     for product in page["results"]:
-                        for field in ("vial_evidence", "tablet_evidence"):
+                        for field in (
+                            "vial_evidence",
+                            "tablet_evidence",
+                            "syringe_evidence",
+                        ):
                             if proof := product.get(field):
                                 observations.append(
                                     {

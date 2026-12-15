@@ -253,6 +253,7 @@ def compare_release(previous, national):
             if obs["permit"] not in products or field not in (
                 "vial_evidence",
                 "tablet_evidence",
+                "syringe_evidence",
             ):
                 raise ValueError("Unrelated observation")
             versions[field].add(obs["catalog_sha256"])
@@ -262,6 +263,7 @@ def compare_release(previous, national):
                 obs["status"]
                 == {
                     "vial_evidence": "label_presentations",
+                    "syringe_evidence": "syringe_presentations",
                     "tablet_evidence": "label_observation",
                 }[field]
             ):
