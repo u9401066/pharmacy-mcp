@@ -103,6 +103,8 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Historical ingredient names](docs/curation.md#material-names) can help resolve spelling discrepancies. Cancelled permits provide historical names only. A shared code cannot establish a current supplier or an equivalent dose.
 
+[What can an agent verify about a missing unit?](docs/curation.md#missing-fields) Taiwan permit 029862 lists 2.49 with a blank registry unit. The label prints 2.49 mg per mL. A historical insert also lists a licorice excipient absent from the electronic list. Evidence 2026.12.15.1 keeps the documents separate and leaves the registry unchanged.
+
 [Does the licorice preparation matter?](docs/architecture/ddi-evidence.md#licorice) Evidence package 2026.12.14.95 adds six pairs from three human studies. It keeps the low glycyrrhizic acid extract separate from glycyrrhizin and products of unknown composition.
 
 [Can two factor Xa inhibitors share a study estimate?](docs/architecture/ddi-evidence.md#hypericum) Compare the human study of rivaroxaban with St John’s wort and the class warning for apixaban. Keep the measured exposure with its original drug and extract.

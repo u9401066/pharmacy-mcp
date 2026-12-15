@@ -89,7 +89,7 @@ uv run --locked python scripts/tw_antibiotic_replay.py .cache/p10/atc .cache/p6/
 
 下游知識庫維護臨床主張、文獻及發布狀態。搜尋排序只決定閱讀順序。Pharmacy 核對台灣的產品識別、成分及給付資料。院內採購、院內碼、歷史標註、病人處置及治療選擇都在本流程之外。院網資料只供發現公開來源。
 
-下游既有文件列出的舊工具名不適用於現行介面。以 `query_pharmacy` 的明確來源查詢。用三個步驟保留不同層次的證據。
+下游 73ff72ac 的 README 所列六個工具仍在本機 MCP 的 `tools/list` 中。清單只證明工具已註冊。跨專案交接使用 `query_pharmacy`，明確選擇來源，以保留快照、候選和停止原因。若另用 `get_nhi_drug_price`，參數是 `nhi_code`，不能傳下游的藥品名稱。`list_nhi_coverage_rules` 不接受藥品參數。以下三步各自核對證據。
 
 1. 用 `get_drug_details` 查核下游唯一 ID 與學名。決策交接只取 `get_decision_bundle` 的 `decision_status`、`selected_drug_id`、`selected_drug`。必須為 ready，且同版目錄含有相符的 active ID 與完整學名。禁止從排名、品牌或歷史 ID 推斷。宿主須核實來源和版本，工具不驗證身分或臨床判斷。
 2. 用主 ATC 取得藥證候選，再核對 TFDA 43 的十碼成分碼及完整原名。保留鹽類、劑型、含量、單位、每劑基準及所有原始列。含未知成分、缺量、重複列、超過四成分、不同基準、只有次 ATC 或列截斷時停止。不同鹽類的歸組限檢索使用。前驅藥不從母藥名稱自動展開。

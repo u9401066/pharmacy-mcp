@@ -95,6 +95,7 @@ async def read(harness, permit, **ctx):
 @pytest.mark.asyncio
 async def test_single_combination_and_role_boundaries(profiles):
     data = await read(profiles, "A", compare_permit="E", interactor="rifampin")
+    assert data["source_dates"]["scope"] == "unverified"
     first, second = data["products"]
     assert (
         first["tw_route_candidate"] == "oral"
@@ -9860,3 +9861,81 @@ def test_one_portal_heading_does_not_merge_day_night_rows():
     assert table.public(record, book.precautions[p]) is None
     with pytest.raises(ValueError, match="table coverage"):
         old.extend(batch, digest)
+
+
+def test_field_evidence_stops_on_new_snapshot_changed_unit_and_missing_capture(
+    monkeypatch,
+):
+    from pharmacy_mcp.domain.models.tw_formulation import rows_digest
+    from pharmacy_mcp.infrastructure.providers import tw_fields
+
+    dates = json.loads(
+        (
+            Path(__file__).resolve().parents[1]
+            / "docs/architecture/audits/tw-20261215-source-dates.json"
+        ).read_bytes()
+    )
+    info = {
+        "snapshot": dates["snapshot"],
+        "sources": [
+            {"id": s["id"], "sha256": s["csv_sha256"]} for s in dates["exports"]
+        ],
+    }
+    catalog = tw_fields.load_fields(info)
+    assert {k: v for k, v in catalog.items() if k != "permits"} == dates
+    assert tw_fields.load_fields({**info, "snapshot": "earlier"}) is None
+    for change in ({"retained_from": "older"}, {"sha256": "different"}):
+        assert (
+            tw_fields.load_fields(
+                {
+                    **info,
+                    "sources": [{**info["sources"][0], **change}, *info["sources"][1:]],
+                }
+            )
+            is None
+        )
+    assert len(catalog["permits"]) == 4
+    assert sum(len(x["registry_gaps"]) for x in catalog["permits"].values()) == 5
+    day = catalog["permits"]["衛署藥輸字第024438號"]
+    assert day["observed_in_each_label"][1]["kind"] == "dash"
+    assert day["registry_gaps"][0]["含量"] == ""
+    potency = catalog["permits"]["衛署藥製字第034273號"]
+    assert (
+        potency["observed_in_each_label"][0]["kind"] == "potency"
+        and potency["stop"] == "salt_conflict"
+    )
+    p = "衛署藥製字第029862號"
+    row = catalog["permits"][p]
+    assert not row["excipient_name_check"]["electronic_listed"]
+    assert row["excipient_name_check"]["history_listed"]
+    table = {"test": "synthetic"}
+    row["registry_table_sha256"] = rows_digest([table])
+    product = {
+        "permit": p,
+        "prescription_table": table,
+        "label_precautions": row["electronic"],
+        "formulation_stop": "missing_unit",
+    }
+    gap = row["registry_gaps"][0].copy()
+    record = {
+        "permit": p,
+        "edges": [{"source": 43, "row": gap.pop("row"), "attributes": gap}],
+    }
+    check = tw_fields.field_evidence
+    assert check(catalog, product, record)["stop"] == "missing_unit"
+    for change in (
+        {"label_precautions": {}},
+        {"prescription_table": {"new": "version"}},
+        {"formulation_stop": None},
+        {"permit": "other"},
+    ):
+        assert check(catalog, {**product, **change}, record) is None
+    gap["含量單位"] = "MG"
+    assert check(catalog, product, record) is None
+    assert (
+        tw_fields.load_fields(info)["permits"][p]["registry_table_sha256"]
+        != row["registry_table_sha256"]
+    )
+    monkeypatch.setattr(tw_fields, "read_batch", lambda _name: b"{}")
+    with pytest.raises(ValueError, match="Changed TFDA"):
+        tw_fields.load_fields(info)

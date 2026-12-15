@@ -4,6 +4,8 @@ Updated: 2026-12-15
 
 ## 長期目標
 
+[缺欄比對](docs/curation.md#missing-fields)後優先查核 029862 賦形劑變更核准、024438 日夜對應、034273 效價與鹽型及兩款液劑的登記單位。分開衡量可引用標示和已確認映射。
+
 [逐檔日期](docs/curation.md#export-dates)已核對十份 TFDA XML。維持全國藥證與藥理證據層，供抗生素檢索等下游引用。下次先比對指紋，再判斷哪些藥證的成分、版本或研究條件須重查。
 
 [甘草製劑研究](docs/architecture/ddi-evidence.md#licorice)後續查相同萃取物規格、正文與各探針的區間。追查 19 張未解藥證的 25 列來源。

@@ -130,6 +130,8 @@ Graphviz 只用於渲染。圖會合併相同顯示內容並節錄長文字，�
 
 ## tw-profile
 
+[證據包 2026.12.15.1](curation.md#missing-fields)提供 source_dates。snapshot_exports_only 表示十份文件均符合已核對的快照。以 exports 的 id 尋找 xml_declared_update 和 csv_retrieved_at，勿當成產品生效日。快照、指紋不同或沿用舊檔則為 unverified。products[].missing_field_evidence 僅在證號、表格、仿單、登記缺欄及原停止原因相符時提供。registry_gaps 保留原值，observed_in_each_label 限於所列文件的印刷欄位，不能寫回登記。欄位缺席不代表無疑義。比較 029862 與 024438 時，comparison 只回傳 status 為 insufficient_mapping。此時停止，不讀取 therapeutic_equivalence，也不推定可互換。
+
 [比較 itraconazole 口服液與靜脈注射液](curation.md#itraconazole-solutions)
 
 ```json

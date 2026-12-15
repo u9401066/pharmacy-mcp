@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+[五筆登記缺欄](../docs/curation.md#missing-fields)增加六個印刷讀值、五份歷史 PDF 引用及版本差異。49 份詳情表重播，固定群組及 DDI 缺口清單均無變動。
+
 [日期與空值重播](../docs/curation.md#export-dates)核對 343,653 列 XML 及 126,078 列成分 JSON。指紋相同，無新增登記或成分映射。
 
 [甘草補充](../docs/architecture/ddi-evidence.md#licorice)增加 6 組、3 篇。原群組 121/128，擴充後 127/134，125 篇。重播 19 張未解及兩張已核對萃取物重量的藥證。495 例未變。

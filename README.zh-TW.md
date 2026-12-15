@@ -93,6 +93,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [原料藥名稱對照](docs/curation.md#material-names)可追查拼法差異。已註銷藥證只供核對歷史名稱，同碼不能證明供應商或劑量當量。
 
+[缺單位還能回答什麼？](docs/curation.md#missing-fields) 衛署藥製字第029862號登記值為 2.49，單位空白。仿單標示每毫升 2.49 mg。歷史版賦形劑另列甘草萃取物，電子版未列該名稱。證據包 2026.12.15.1 保留這項差異和空欄，供下游查證。
+
 [甘草萃取物能套用甘草酸研究嗎？](docs/architecture/ddi-evidence.md#licorice) 證據包 2026.12.14.95 新增三篇人體研究、六組配對。製劑與終點分開列出，保留台灣產品未標示的含量。
 
 [同類抗凝劑能共用研究數值嗎？](docs/architecture/ddi-evidence.md#hypericum) 聖約翰草與 rivaroxaban 有特定製劑的人體試驗，apixaban 仍缺配對測量。可用兩筆查詢檢查 agent 是否保留這個差別。

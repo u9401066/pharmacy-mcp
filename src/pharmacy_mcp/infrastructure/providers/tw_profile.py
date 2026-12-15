@@ -50,6 +50,11 @@ from pharmacy_mcp.infrastructure.providers.ddi import (
     pk_sources,
     scope_sources,
 )
+from pharmacy_mcp.infrastructure.providers.tw_fields import (
+    FIELDS_SHA256,
+    field_evidence,
+    load_fields,
+)
 from pharmacy_mcp.infrastructure.storage.tw_graph import profile_inputs
 from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
@@ -422,7 +427,51 @@ class TaiwanProfileProvider:
         for s in [*info["sources"], profiles.mapping_source]:
             if s["id"] in {34, 36, 37, 39, 43, 104, 105, 106}:
                 cite(f"TFDA export {s['id']}", s["url"], s["sha256"])
+        catalog = load_fields(info)
+        if catalog is not None:
+            data["source_dates"] = {
+                "scope": "snapshot_exports_only",
+                "schema": catalog["schema"],
+                "sha256": FIELDS_SHA256,
+                "exports": [
+                    {
+                        "id": item["id"],
+                        "xml_declared_update": item["xml_declared_update"],
+                        "csv_retrieved_at": item["csv_retrieved_at"],
+                        "xml_observed_at": item["xml"]["observed_at"],
+                    }
+                    for item in catalog["exports"]
+                ],
+                "limitation": "XML 表頭更新日期僅適用於該檔。下載、建索引及個別事實生效日期各自獨立。不同格式來自同一資料集。",
+            }
+            for export in catalog["exports"]:
+                for fmt in ("xml", "json"):
+                    if receipt := export.get(fmt):
+                        cite(
+                            f"TFDA {export['id']} · {fmt.upper()}",
+                            receipt["url"],
+                            receipt["sha256"],
+                        )
+        else:
+            data["source_dates"] = {
+                "scope": "unverified",
+                "limitation": "未核對這組檔案的 XML 日期與缺欄證據，不可套用別版資料。",
+            }
+        by_permit = {r["permit"]: r for r in records}
         for p in data["products"]:
+            if catalog is not None and (
+                fields := field_evidence(catalog, p, by_permit[p["permit"]])
+            ):
+                p["missing_field_evidence"] = fields
+                for document in fields["history"]:
+                    cite(
+                        p["permit"] + " · 歷史仿單 · " + document["locator"],
+                        document["url"],
+                        document["observations"][0]["sha256"],
+                    )
+                warnings.append(
+                    p["permit"] + " " + fields["finding"] + fields["limitation"]
+                )
             if blocked := p.get("unit_stop"):
                 warnings.append(blocked["observation"] + blocked["next_step"])
                 if history := unit_history(info["snapshot"], p["permit"], blocked):

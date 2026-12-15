@@ -2059,6 +2059,27 @@ cmp .cache/azole-replay.json src/pharmacy_mcp/data/tw_azole_history_20261214.jso
 
 以 warfarin 為查詢對象，八個成分中只有 acetaminophen 命中這版的交互作用圖譜，連至 [15752384](https://pubmed.ncbi.nlm.nih.gov/15752384/)、[17145598](https://pubmed.ncbi.nlm.nih.gov/17145598/)、[17461702](https://pubmed.ncbi.nlm.nih.gov/17461702/)、[21191575](https://pubmed.ncbi.nlm.nih.gov/21191575/)。049170 的 300 mg 是每粒含量。保留研究各組的每日用量，產品的 `label_daily_mg`、`same_daily_amount` 均為 null，`product_effect` 為 `not_established`。其餘七項沒有命中，無法據此排除交互作用。
 
+### Missing fields
+
+證據包 2026.12.15.1 在 tw-profile/94 的 49 份[處方表](#prescription-tables)中找出全部四張有缺量或缺單位的藥證。加入六個標示欄位，對照五筆登記缺欄，未補寫任何登記值。[完整度報告](architecture/audits/tw-20261214-completeness-r12-licorice.json)和工作清單重跑相同。映射仍為 1,231/1,402。沒有新增 DDI 配對或人體證據。
+
+| 藥證末六碼 | TFDA 43 列 | 電子版 1.1 及歷史 PDF 第 1 頁的共同讀值 | 仍須查明 |
+| --- | --- | --- | --- |
+| 029862 | 66685 | Guaiacol Glyceryl Ether 每毫升 2.49 mg | 登記單位及賦形劑適用版本 |
+| 048659 | 91700、91701 | 每毫升 Potassium Guaiacolsulfonate 3 mg、Caffeine Anhydrous 1.5 mg | 兩列登記單位 |
+| 034273 | 11607 | Lysozyme Chloride 每錠 6.67 mg (potency) | 含量欄空白，效價不能換算成原料質量。另有 dextromethorphan 鹽型衝突 |
+| 024438 | 126052 | 無水咖啡因日錠 16.65 mg，夜錠橫線 | 舊印德佑，電子版為熱龍。不能把空列指為夜錠或當零 |
+
+歷史 PDF 的印刷讀值由本次逐份讀取，未獨立覆核。四張藥證的五份 PDF 各核對兩次檔案指紋與電子版歷史連結，不能從檔名指定生效日。029862 歷史 PDF 的其他成分列 Glycyrrhiza Extract，電子版 1.2 未列此名稱。即使主成分讀值相符，也不能將[某項甘草研究](architecture/ddi-evidence.md#licorice)移植到本品。需要賦形劑變更核准、批次、萃取規格及暴露資料。
+
+```sh
+export PHARMACY_MCP_TW_GRAPH_PATH="$R12"
+uv run python -m pharmacy_mcp.presentation.cli 衛署藥製字第029862號 --source tw-profile --format json_compact
+uv run python scripts/tw_field_replay.py "$R12" docs/architecture/audits/tw-20261215-source-dates.json "$LABELS" "$HISTORY"
+```
+
+LABELS 沿用處方表的三批 HTML。HISTORY 依隨包 tw_fields_20261215.json 保存 first-NNNNNN-hI.pdf 與 again-NNNNNN-hI.pdf，I 為 history_index，NNNNNN 為藥證末六碼。重播檢查 49 份表格、四份電子版文字和歷史連結、十次 PDF 指紋及舊停止條件。PDF 指紋只能驗證所讀檔案，重播不會重新判讀圖像。
+
 ### Export dates
 
 [選檔紀錄](architecture/audits/tw-20261215-selection.json)顯示，2026-12-14 23:58 至 15 日 00:00 UTC 收到的十份 TFDA CSV 與健保檔案均與本機 r12、健保 r2 相符，未重建索引。健保檔沒有由此確認的發布日。下載日、建索引日、來源宣告更新日及個別事實生效日應分開查。
