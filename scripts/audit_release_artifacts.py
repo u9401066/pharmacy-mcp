@@ -420,6 +420,17 @@ def main() -> int:
     with zipfile.ZipFile(wheel) as archive:
         names = archive.namelist()
         metadata = _read_wheel_metadata(archive, names)
+        # A stale provider can change the frozen material payload even if the data match.
+        for module in (
+            "pharmacy_mcp/domain/models/tw_profile.py",
+            "pharmacy_mcp/domain/models/tw_profile_followup.py",
+            "pharmacy_mcp/infrastructure/providers/tw_profile.py",
+        ):
+            if (
+                names.count(module) != 1
+                or archive.read(module) != (PROJECT_ROOT / "src" / module).read_bytes()
+            ):
+                errors.append(f"Missing or changed profile module: {module}")
         _check_pair(metadata, names, version, errors)
     errors.extend(_forbidden_name_errors(wheel.name, names, strip_root=False))
     errors.extend(_metadata_errors(wheel.name, metadata, expected_version))

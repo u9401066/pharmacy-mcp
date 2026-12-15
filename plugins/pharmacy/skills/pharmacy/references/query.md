@@ -120,7 +120,7 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 
 ## Interaction graph
 
-Check comparison.materials[].registration_match and both codes. A shared name or code alone cannot establish a match. Even same_key leaves molecular composition unknown. Read each material’s follow_up before citing a target.
+Check comparison.materials[].registration_match and both codes. A shared name or code alone cannot establish a match. Even same_key leaves molecular composition unknown. Read products[].material_follow_up by material name before citing a target.
 
 For stopped tw-profile products report every follow_up action and unresolved row. Keep package_conflict readings separate by source and unit. Never select a strength by majority or infer a negative interaction from an empty result.
 

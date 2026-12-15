@@ -22,6 +22,7 @@ def collisions(rows, key, other):
 
 
 def material_row(product, name, material):
+    plan = product.get("material_follow_up", {}).get(name, {})
     rows = [
         c for c in product["components"] if c["raw"]["成分代碼"] == material["code"]
     ]
@@ -32,12 +33,13 @@ def material_row(product, name, material):
             c["ingredient"] != name or c["mapping_status"] != "matched" for c in rows
         )
         or len({c["row"] for c in rows}) != len(rows)
-        or material["target"] is not None
+        or material.get("target") is not None
+        or "follow_up" in material
         or material["ddi_status"] != "not_assessed"
         or name in product["mechanisms"]
         or any(q["query"] == name for q in product["interaction_queries"])
-        or material["follow_up"]["status"] != "stop"
-        or not material["follow_up"]["next_step"]
+        or plan.get("status") != "stop"
+        or not plan.get("next_step")
     ):
         raise ValueError("Unbound material: " + product["permit"] + " " + name)
     return {
@@ -50,7 +52,7 @@ def material_row(product, name, material):
             }
             for c in rows
         ],
-        "reason": material["follow_up"]["reason"],
+        "reason": plan["reason"],
     }
 
 
@@ -112,6 +114,8 @@ async def replay(graph, work, source):
         (product,) = data["products"]
         if product["permit"] != permit or product["facts_truncated"]:
             raise ValueError("Changed product")
+        if product["materials"].keys() != product.get("material_follow_up", {}).keys():
+            raise ValueError("Different follow-up keys")
         for name, m in product["materials"].items():
             seen[name, m["code"], m["scope"]].append(material_row(product, name, m))
     if {k: {r["permit"] for r in v} for k, v in seen.items()} != expected:

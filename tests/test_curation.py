@@ -1471,8 +1471,16 @@ def test_material_audit_preserves_each_registered_basis():
         "code": "C",
         "target": None,
         "ddi_status": "not_assessed",
-        "follow_up": {"status": "stop", "reason": "input_only", "next_step": "check"},
     }
+    product["material_follow_up"] = {
+        "x": {"status": "stop", "reason": "input_only", "next_step": "check"}
+    }
+    with pytest.raises(ValueError):
+        audit(dict(product, material_follow_up={}), "x", material)
+    with pytest.raises(ValueError):
+        audit(
+            product, "x", dict(material, follow_up=product["material_follow_up"]["x"])
+        )
     assert [i["basis"] for i in audit(product, "x", material)["registry"]] == ["1", "2"]
     for change in ({"row": 7}, {"ingredient": "other"}, {"mapping_status": "unknown"}):
         with pytest.raises(ValueError):

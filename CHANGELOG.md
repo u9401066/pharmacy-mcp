@@ -9,7 +9,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
-- [Material comparisons](docs/curation.md#material-keys) now require matching names, codes and registration scope. Replayed 81 observations against 94 TFDA rows. Extract inputs stay separate.
+- [Material comparisons](docs/curation.md#material-keys) now require matching names, codes and registration scope. Replayed 81 observations against 94 TFDA rows. Extract inputs stay separate. A sibling `material_follow_up` field preserves the frozen material records.
 
 - [Evidence 2026.12.15.9](docs/curation.md#profile-followup) exposes 231 follow-up actions across 171 stopped permits. Three inserts and five packaging documents preserve unresolved strength or unit conflicts.
 

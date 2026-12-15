@@ -2166,7 +2166,7 @@ cmp .cache/v86-receipt.json docs/architecture/audits/tw-20261214-selection-v86.j
 | 048194 與 038624 | puerariae radix extract 及 zizyphi fructus extract 各有兩碼。1212003611 對應 ephedra 與 ephedrae 兩種寫法。zingiberis rhizoma extract 登記鍵一致 |
 | 003809 與 038624 | 9200004405 同碼，分列 glycyrrhizae extract 與 glycyrrhizae radix extract |
 
-各項 `products[].materials` 的 `follow_up` 說明重查所需的產品文件。81 筆分為萃取規格 39、其他原料規格 16、鹽型或水合狀態 9、鋁鹽組成 8、投入物 7、包衣比例與體積基準各 1。未取得相應核定規格、定量及研究物質對照前，不配對標的或對該原料發出交互作用查詢。
+`products[].material_follow_up` 依原料名稱列出重查所需的產品文件，與 `materials` 的鍵逐項對應。原料紀錄維持凍結格式。81 筆分為萃取規格 39、其他原料規格 16、鹽型或水合狀態 9、鋁鹽組成 8、投入物 7、包衣比例與體積基準各 1。未取得相應核定規格、定量及研究物質對照前，不配對標的或對該原料發出交互作用查詢。
 
 ```sh
 uv run --locked python -m pharmacy_mcp.presentation.cli 衛署藥製字第048194號 --source tw-profile --context-json '{"compare_permit":"衛署藥製字第038624號"}' --format json_compact

@@ -99,7 +99,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [原料藥名稱對照](docs/curation.md#material-names)可追查拼法差異。已註銷藥證只供核對歷史名稱，同碼不能證明供應商或劑量當量。
 
-[原料同名就能套用同一份研究嗎？](docs/curation.md#material-keys) 45 群原料中找到三組同名異碼、兩組同碼異名。查詢逐項列出登記差異及須補的規格，保留分子組成未知。
+[原料同名就能套用同一份研究嗎？](docs/curation.md#material-keys) 45 群原料中找到三組同名異碼、兩組同碼異名。查詢逐項列出登記差異。`material_follow_up` 按名稱列出須補的規格，保留分子組成未知。
 
 [查到成分，為什麼還要停止？](docs/curation.md#profile-followup) 衛署藥製字第016367號仿單寫每錠無水咖啡因 5 mg，外盒寫 15 mg。查詢保留兩份來源與未解原因。171 張停止藥證均可讀取 `follow_up.actions`。
 

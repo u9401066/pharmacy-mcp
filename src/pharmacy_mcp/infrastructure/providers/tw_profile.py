@@ -1015,9 +1015,11 @@ class TaiwanProfileProvider:
                 )
                 if not p.get("prior_page_stop"):
                     warnings.append(p["permit"] + " 暫停映射。" + stop["next_step"])
-            for material_name, material in p.get("materials", {}).items():
-                material.setdefault("target", None)
-                material["follow_up"] = material_review(material_name, material)
+            if materials := p.get("materials"):
+                p["material_follow_up"] = {
+                    name: material_review(name, m) for name, m in materials.items()
+                }
+            for material in p.get("materials", {}).values():
                 if material["scope"] == "extract_input":
                     continue
                 if material["scope"] == "registered_material_only":
