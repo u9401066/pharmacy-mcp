@@ -211,6 +211,12 @@ def test_vial_check_stops_on_conflict_including_other_strength():
         return catalog.check(r, "J01CR05", wanted, terms)
 
     assert check(record)["rows"] == {"aa": 1, "bb": 2}
+    discovery = catalog.check(record, "J01CR05", None, terms)
+    assert discovery["status"] == "label_presentations"
+    assert [g["active_mg_per_vial"] for g in discovery["presentations"]] == [
+        wanted,
+        {"aa": 4000, "bb": 500},
+    ]
     assert (
         catalog.check(record, "J01CR05", {"aa": 2000, "bb": 500}, terms)["status"]
         == "stop"
@@ -221,6 +227,7 @@ def test_vial_check_stops_on_conflict_including_other_strength():
     drift = deepcopy(record)
     drift["edges"][-1]["attributes"]["含量單位"] = "MG"
     assert check(drift)["status"] == "stop"
+    assert catalog.check(drift, "J01CR05", None, terms)["status"] == "stop"
     groups[1]["mg"]["bb"] = 501
     catalog = VialCatalog.model_validate(payload)
     assert check(record)["reason"] == "vial_component_conflict"
@@ -283,7 +290,11 @@ def test_vocabulary_preserves_salts_prodrugs_and_existing_codes():
     source = read_batch("tw_antibiotic_names.json")
     ext = json.loads(read_batch("tw_antibiotic_names_20261214.json"))
     merged = vocabulary()
-    assert len(merged["terms"]) == 139
+    assert len(merged["terms"]) == 140
+    assert merged["terms"]["0812302320"] == [
+        "STERILE CEFTAZIDIME (SODIUM CARBONATE)",
+        "ceftazidime",
+    ]
     assert merged["terms"]["0812000320"][1] == "colistimethate sodium"
     assert "0812000310" not in merged["terms"]
     assert merged["terms"]["9200042100"][1] == "tedizolid phosphate"
@@ -537,3 +548,95 @@ def test_tablet_replay_separates_strengths_and_rejects_changed_captures(
     path.write_bytes(b"changed")
     with pytest.raises(ValueError, match="Source changed"):
         replay["read_capture"](path, "0" * 64)
+
+
+def test_conflicting_registered_strength_cannot_be_confirmed_by_any_query():
+    from pharmacy_mcp.infrastructure.storage.tw_antibiotic import vocabulary
+    from pharmacy_mcp.infrastructure.storage.tw_graph import load_vials
+
+    catalog, _ = load_vials()
+    terms = vocabulary()["terms"]
+    permit = "衛署藥製字第041013號"
+    entry = catalog.conflicts[permit]
+    links = {"insert_urls": [entry.document.url], "box_urls": [entry.package.url]}
+    row = {
+        "成分代碼": "0812302320",
+        "成分名稱": "STERILE CEFTAZIDIME (SODIUM CARBONATE)",
+        "處方標示": "EACH VAIL CONTAINS:",
+        "含量": "0.500000",
+        "含量單位": "GM",
+        "含量描述": "0.5",
+    }
+    product = {
+        "permit": permit,
+        "edges_truncated": False,
+        "edges": [
+            {"source": 39, "attributes": links},
+            {"source": 41, "attributes": {"主或次項": "主", "代碼": "J01DD02"}},
+            {"source": 43, "row": 19528, "attributes": row},
+        ],
+    }
+    assert (
+        check_composition(product, "J01DD02", ["ceftazidime"], terms)["status"]
+        == "ingredient_candidate"
+    )
+    for wanted in (
+        None,
+        {"ceftazidime": 500},
+        {"ceftazidime": 1000},
+        {"ceftazidime": 2000},
+    ):
+        stop = catalog.check(product, "J01DD02", wanted, terms)
+        assert stop["status"] == "stop" and stop["reason"] == "presentation_scope"
+        assert not {"active_mg_per_vial", "presentations"} & stop.keys()
+    links["box_urls"] = []
+    assert (
+        catalog.check(product, "J01DD02", None, terms)["reason"]
+        == "vial_source_conflict"
+    )
+
+
+def test_label_only_is_never_added_to_ingredient_candidates():
+    import json
+    from copy import deepcopy
+    from hashlib import sha256
+
+    compare = runpy.run_path("scripts/tw_antibiotic_replay.py")["compare_release"]
+    item = {
+        "catalog_row_sha256": "c",
+        "status": "all_stopped",
+        "results": [{"permit": "P", "status": "stop"}],
+    }
+    previous = {
+        "summary": {
+            "mode": "national",
+            "graph": "r",
+            "index_sha256": "i",
+            "records": 1,
+            "status": {"all_stopped": 1},
+            "nhi_sha256": "n",
+            "catalog_sha256": sha256(json.dumps(["c"]).encode()).hexdigest(),
+            "candidate_pairs": 0,
+            "stopped_pairs": 1,
+            "scope": "discovery_only",
+        },
+        "local_only": [item],
+    }
+    latest = deepcopy(previous)
+    proof = {
+        "permit": "P",
+        "field": "vial_evidence",
+        "status": "label_presentations",
+        "catalog_sha256": "v",
+    }
+    latest["local_only"][0]["label_observations"] = [proof]
+    delta = compare(previous, latest)
+    assert delta["exclusive"] == {"label_only": 1} and not delta["gained_pairs"]
+    proof.update(status="stop", reason="unit_conflict")
+    assert compare(previous, latest)["exclusive"] == {"neither": 1}
+    proof.update(permit="Q")
+    with pytest.raises(ValueError, match="Unrelated"):
+        compare(previous, latest)
+    latest["summary"]["graph"] = "changed"
+    with pytest.raises(ValueError, match="Incompatible"):
+        compare(previous, latest)

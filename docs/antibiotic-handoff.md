@@ -1,5 +1,48 @@
 # 抗生素藥物識別交接
 
+## Vial discovery
+
+**同張藥證列出六筆成分，能把任兩筆組成一瓶嗎？** 衛署藥製字第057762號的[電子仿單](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第057762號)第 1.1 節按規格分欄。TFDA 43 有六列。以下兩個數字均為每瓶活性量，供辨識規格，不代表給藥劑量。
+
+| 登記列號 | ampicillin (mg) | sulbactam (mg) |
+|---|---:|---:|
+| 75925、75926 | 500 | 250 |
+| 75927、75928 | 1,000 | 500 |
+| 75929、75930 | 2,000 | 1,000 |
+
+```jsonl
+{"query":"衛署藥製字第057762號","sources":["tw-graph"],"context":{"system":"permit","scope":"listed"}}
+{"query":"J01CR01","sources":["tw-graph"],"context":{"system":"atc","scope":"listed","expected_ingredients":["ampicillin","sulbactam"],"vial_mg":{"ampicillin":500,"sulbactam":250}}}
+{"query":"J01CR01","sources":["tw-graph"],"context":{"system":"atc","scope":"listed","expected_ingredients":["ampicillin","sulbactam"],"vial_mg":{"ampicillin":500,"sulbactam":500}}}
+{"query":"衛署藥製字第041013號","sources":["tw-graph"],"context":{"system":"permit","scope":"listed"}}
+```
+
+1. 藥證、指定成分的 ATC 或已收錄的獨立學名查詢可讀 `vial_evidence`。只有 `label_presentations` 才逐組列出仿單規格。找不到欄位表示本次未提供觀測，不代表沒有該規格。
+2. 有獨立規格時傳入全組 `vial_mg`。逐頁查看 `vial_check`，第二例在第 057762 號回傳 `label_strength_match`，第三例跨欄組合無法吻合。核對時連未指定的規格也要重驗。保留 `composition_check` 原判定及 `partial`，不作臨床替代推論。
+3. 第 041013 號與第 041754 號共用 TFDA 43 成分碼 0812302320。核對四列原名及兩證仿單後，新增 ceftazidime 檢索詞對照，保留含 sodium carbonate 的原名。第 041013 號可列為成分候選，仍須停止規格判斷。
+
+| 停止案例 | 觀測 | 再查條件 |
+|---|---|---|
+| 衛署藥製字第046544號 | 四列登記單位 MG，仿單同數字用 gm | 取得更正紀錄或核定單位 |
+| 衛署藥製字第049655號 | 登記多一組 2 g 與 1 g，仿單第 1.1 節只列兩組較小規格 | 查同證較大規格的核定版本 |
+| 衛部藥製字第058266號 | 第 24415 列含量描述寫 250g，仿單列 250mg 效價 | 核對原始等價量及單位 |
+| 衛署藥製字第041013號 | 第 19528 列 0.5 GM，[仿單](https://mcp.fda.gov.tw/insert/pdfcasefile/i_6b548c3d-12db-43e0-a80b-4e8851b38567?c=2)首頁列三種規格，[包裝](https://mcp.fda.gov.tw/insert/lablefiles/3794771a-868d-4466-a496-04ff207d3b9a_0?c=2)首頁為 1 Gm | 逐一核實各規格適用的登記與包裝版本 |
+
+### 固定分母與重播
+
+2026.12.15.4 沿用 TFDA r12、健保 r2 及下游 73ff72ac。[同版目錄比較](architecture/audits/tw-antibiotics-r12-v3.json)保留 83 列中的 1 列未啟用。以 82 筆啟用項目為分母，原分類模式 44 → 45 筆，獨立分類模式 52 → 53 筆（63.41% → 64.63%），原 451 組成分候選配對全部保留，新增一組。其餘 29 筆中有 6 筆只取得每錠或每瓶標示，23 筆兩者皆缺。未獲候選的原因為 11 筆學名待核、9 筆逐證停止、5 筆只具相關分類、4 筆無對應 ATC 列。與 1,402 張藥證整證映射分開計數。
+
+[逐瓶重播](architecture/audits/tw-vials-r12-v3.json)涵蓋 22 組指定規格查詢和 29 張藥證查詢。可列每瓶含量的藥證由 13 增至 25 張，規格由 35 增至 72 組，另保留四張衝突。結構化讀值由 Agent 核對，未獨立覆核。原件指紋僅能驗證所用版本。沒有把不同時間的取件視為同時生效。
+
+保留基線提交 4833558 在同一份下游目錄產生的 national 稽核於本機。依下節準備 ATC 原頁、TFDA 43 匯出與兩種新模式的本機結果。沿用原逐瓶驗收目錄，依 `tw_vials_20261215.json` 新增 15 份「完整證號.html」，另存第 041013 號仿單為 `caz-insert_urls.pdf`、包裝為 `caz-box_urls.pdf`。若原件改版，另存新批次再核對。目錄資料及 PDF 不進 Git。
+
+```sh
+uv run --locked python scripts/tw_vial_replay.py "$VERIFY" .cache/tw/r12.db .cache/vials-v3.json
+uv run --locked python scripts/tw_antibiotic_replay.py .cache/p10/atc .cache/p78/verified/tfda-43.csv .cache/tw/r12.db .cache/abx-v3.json --compare-modes .cache/strict-r12.json .cache/national-r12.json --prior-national "$PRIOR_NATIONAL"
+cmp .cache/vials-v3.json docs/architecture/audits/tw-vials-r12-v3.json
+cmp .cache/abx-v3.json docs/architecture/audits/tw-antibiotics-r12-v3.json
+```
+
 ## Tablet evidence
 
 三張藥證的仿單可回答每錠活性量。先按證號查看 `tablet_evidence.status`，只有 `label_observation` 帶回仿單與包裝的觀測值。`active_mg` 限該證每錠，`registered_mg` 保留 TFDA 43 原始重量，`label_strengths_mg` 是同一份仿單提到的規格，不能全數歸到這張藥證。
@@ -35,6 +78,8 @@ cmp .cache/tablets-query.json docs/architecture/audits/tw-tablets-r12.json
 完整驗收核對兩次電子仿單原檔與第 1.1 節指紋、核准證號、成對的鹽量與活性量。斯耐瑞的分子結構圖位於數值段落之後，未用圖估算。包裝的逐份圖面判讀由 Agent 完成，重播只核實兩次取件與該版 PDF 位元組相同。歷史 PDF 另核對原頁證號與每錠含量。重取網頁即使只有動態內容改變也可能無法通過原件驗收，應另建批次核對，勿用新指紋改寫舊版。
 
 ## Compare modes
+
+以下為 4833558 的重播指令和預期結果。新版本請依上節加入舊版報告，再與 v3 比對。
 
 如果下游學名已知，但分類碼缺漏，獨立核對分類能找回多少台灣成分候選？[r12 實測](architecture/audits/tw-antibiotics-r12-modes.json)使用同一份下游目錄、139 筆 TFDA 成分對照、37 筆 ATC 來源及健保 r2。兩種模式都檢查藥證成分。差異在於是否允許已收錄的精確學名使用獨立分類來源。
 

@@ -106,16 +106,50 @@ class VialSupplement(Strict):
     permits: dict[str, EquivalentVial] = Field(min_length=1)
 
 
+class SectionVial(VialEvidence):
+    section_sha256: Digest
+
+
+class Page(Document):
+    section: Literal["p.1"]
+
+
+class VialConflict(Strict):
+    atc: str = Field(pattern=r"^[A-Z][0-9]{2}[A-Z]{2}[0-9]{2}$")
+    rows_sha256: Digest
+    ingredients: list[str] = Field(min_length=1)
+    document: VialDocument | Page
+    section_sha256: Digest | None = None
+    package: Page | None = None
+    reason: Literal[
+        "unit_conflict",
+        "unconfirmed_strength",
+        "equivalence_conflict",
+        "presentation_scope",
+    ]
+    detail: str = Field(min_length=1)
+
+
+class VialExpansion(Strict):
+    schema_id: Literal["tw-vials/3"]
+    base_sha256: Digest
+    permits: dict[str, SectionVial] = Field(min_length=1)
+    conflicts: dict[str, VialConflict] = Field(min_length=1)
+
+
 class VialCatalog(Strict):
-    schema_id: Literal["tw-vials/1", "tw-vials/2"]
+    schema_id: Literal["tw-vials/1", "tw-vials/2", "tw-vials/3"]
+    conflicts: dict[str, VialConflict] = Field(default_factory=dict)
     exports: dict[str, Digest]
-    permits: dict[str, VialEvidence | EquivalentVial] = Field(min_length=1)
+    permits: dict[str, VialEvidence | EquivalentVial | SectionVial] = Field(
+        min_length=1
+    )
 
     @model_validator(mode="after")
     def locators(self) -> VialCatalog:
         extra = {p for p, v in self.permits.items() if isinstance(v, EquivalentVial)}
         if extra != (
-            {"衛部藥輸字第029036號"} if self.schema_id == "tw-vials/2" else set()
+            {"衛部藥輸字第029036號"} if self.schema_id != "tw-vials/1" else set()
         ):
             raise ValueError("Unexpected vial supplement")
         if self.exports.keys() != {"39", "41", "43"} or any(
@@ -124,18 +158,43 @@ class VialCatalog(Strict):
             for permit, entry in self.permits.items()
         ):
             raise ValueError("Invalid vial source")
+        if self.permits.keys() & self.conflicts.keys() or bool(self.conflicts) != (
+            self.schema_id == "tw-vials/3"
+        ):
+            raise ValueError("Conflicting vial outcomes")
+        for p, stop in self.conflicts.items():
+            if isinstance(stop.document, Page):
+                if (
+                    not stop.package
+                    or stop.section_sha256
+                    or not stop.document.url.startswith(
+                        "https://mcp.fda.gov.tw/insert/pdfcasefile/i_"
+                    )
+                    or not stop.package.url.startswith(
+                        "https://mcp.fda.gov.tw/insert/lablefiles/"
+                    )
+                ):
+                    raise ValueError("Check vial PDF locators")
+            elif (
+                stop.document.url != "https://mcp.fda.gov.tw/exportpdf/" + p
+                or not stop.section_sha256
+                or stop.package
+            ):
+                raise ValueError("Check conflict section")
         return self
 
     def check(
         self,
         record: dict[str, Any],
         atc: str,
-        wanted: VialAmounts,
+        wanted: VialAmounts | None,
         terms: dict[str, list[str]],
     ) -> dict[str, Any]:
         """Reconcile every row, even those of strengths the caller did not request."""
         evidence = self.permits.get(record["permit"])
-        if not evidence:
+        conflict = self.conflicts.get(record["permit"])
+        source = evidence or conflict
+        if not source:
             return {"status": "stop", "reason": "no_vial_evidence"}
         edges = record["edges"]
         links = [e["attributes"]["insert_urls"] for e in edges if e["source"] == 39]
@@ -151,14 +210,30 @@ class VialCatalog(Strict):
         by_id = dict(rows)
         if (
             record["edges_truncated"]
-            or links != [[evidence.document.url]]
-            or primary != [evidence.atc]
-            or evidence.atc.casefold() != atc.casefold()
-            or hashlib.sha256(raw).hexdigest() != evidence.rows_sha256
+            or links != [[source.document.url]]
+            or primary != [source.atc]
+            or source.atc.casefold() != atc.casefold()
+            or hashlib.sha256(raw).hexdigest() != source.rows_sha256
             or len(rows) != len(by_id)
-            or by_id.keys()
-            != {n for group in evidence.groups for n in group.rows.values()}
         ):
+            return {"status": "stop", "reason": "vial_source_conflict"}
+        if conflict:
+            if (wanted is not None and sorted(wanted) != conflict.ingredients) or (
+                conflict.package
+                and [
+                    e["attributes"].get("box_urls") for e in edges if e["source"] == 39
+                ]
+                != [[conflict.package.url]]
+            ):
+                return {"status": "stop", "reason": "vial_source_conflict"}
+            return {
+                "status": "stop",
+                "review": "unreviewed",
+                **conflict.model_dump(mode="json", exclude_none=True),
+            }
+        if not evidence or by_id.keys() != {
+            n for group in evidence.groups for n in group.rows.values()
+        }:
             return {"status": "stop", "reason": "vial_source_conflict"}
         if isinstance(evidence, EquivalentVial) and [
             e["attributes"].get("box_urls") for e in edges if e["source"] == 39
@@ -192,13 +267,27 @@ class VialCatalog(Strict):
                     return {"status": "stop", "reason": "vial_component_conflict"}
             if group.mg == wanted:
                 match = group
-        if not match:
+        if wanted is not None and not match:
             return {"status": "stop", "reason": "no_exact_strength"}
-        extra = {}
+        extra: dict[str, Any] = {}
+        if isinstance(evidence, SectionVial):
+            extra.update(section_sha256=evidence.section_sha256, review="unreviewed")
         if isinstance(evidence, EquivalentVial):
             extra = evidence.model_dump(
                 mode="json", exclude={"document", "atc", "groups", "rows_sha256"}
             )
+        if wanted is None:
+            return {
+                **extra,
+                "status": "label_presentations",
+                "review": "unreviewed",
+                "document": evidence.document.model_dump(mode="json"),
+                "presentations": [
+                    {"active_mg_per_vial": g.mg, "rows": g.rows}
+                    for g in evidence.groups
+                ],
+            }
+        assert match is not None
         return {
             **extra,
             "status": "label_strength_match",

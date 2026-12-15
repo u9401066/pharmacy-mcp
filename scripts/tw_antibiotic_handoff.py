@@ -173,6 +173,7 @@ def audit(records, known, graph, nhi, national=False):
                         }
                     )
             rows = []
+            observations = []
             if request:
                 context = request["context"].copy()
                 while True:
@@ -190,6 +191,18 @@ def audit(records, known, graph, nhi, national=False):
                         {"permit": r["permit"], **r["composition_check"]}
                         for r in page["results"]
                     )
+                    for product in page["results"]:
+                        for field in ("vial_evidence", "tablet_evidence"):
+                            if proof := product.get(field):
+                                observations.append(
+                                    {
+                                        "permit": product["permit"],
+                                        "field": field,
+                                        "status": proof["status"],
+                                        "reason": proof.get("reason"),
+                                        "catalog_sha256": proof["catalog_sha256"],
+                                    }
+                                )
                     if not page["next_cursor"]:
                         break
                     context["cursor"] = page["next_cursor"]
@@ -213,6 +226,7 @@ def audit(records, known, graph, nhi, national=False):
                     "status": reason,
                     "nhi": codes,
                     "results": rows,
+                    "label_observations": observations,
                 }
             )
     summary = {

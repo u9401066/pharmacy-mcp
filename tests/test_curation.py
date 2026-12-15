@@ -750,7 +750,7 @@ def test_catalogs_are_exact_and_never_shadow_a_packaged_copy(tmp_path, monkeypat
     for invalid in [
         "tw_profilesXjson",
         "tw_profiles.json/../tw_profiles.json",
-        "tw_antibiotic_names_20261215.json",
+        "tw_antibiotic_names_00000000.json",
     ]:
         with pytest.raises(ValueError, match="Invalid"):
             storage.read_batch(invalid)

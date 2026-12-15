@@ -19,12 +19,18 @@ COMBINATIONS = {
 
 def merge_names(base: bytes, delta: bytes) -> dict[str, Any]:
     old = json.loads(base)
+    return extend_names(old, delta, "tw-antibiotic-names/2", base)
+
+
+def extend_names(
+    old: dict[str, Any], delta: bytes, schema: str, base: bytes
+) -> dict[str, Any]:
     batch = json.loads(delta)
     if (
         batch["base_sha256"] != sha256(base).hexdigest()
         or batch["tfda43_sha256"] != old["source"]["sha256"]
         or batch["jurisdiction"] != "TW"
-        or batch["schema"] != "tw-antibiotic-names/2"
+        or batch["schema"] != schema
         or batch["url"] != "https://data.fda.gov.tw/data/opendata/export/43/csv"
         or not datetime.fromisoformat(batch["observed_at"]).tzinfo
         or batch["effective_on"] is not None
@@ -49,9 +55,14 @@ def merge_names(base: bytes, delta: bytes) -> dict[str, Any]:
 
 
 def vocabulary() -> dict[str, Any]:
-    return merge_names(
-        read_batch("tw_antibiotic_names.json"),
-        read_batch("tw_antibiotic_names_20261214.json"),
+    base = read_batch("tw_antibiotic_names.json")
+    previous = read_batch("tw_antibiotic_names_20261214.json")
+    old = merge_names(base, previous)
+    return extend_names(
+        old,
+        read_batch("tw_antibiotic_names_20261215.json"),
+        "tw-antibiotic-names/3",
+        base + previous,
     )
 
 

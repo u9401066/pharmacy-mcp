@@ -96,6 +96,8 @@ For an independent international classification lookup, use an exact curated gen
 {"query":"aztreonam","sources":["tw-graph"],"context":{"system":"antibiotic","scope":"listed"}}
 ```
 
+For a permit such as 衛署藥製字第057762號, read vial_evidence.presentations only for label_presentations. Keep each group intact. A stop blocks strength confirmation even if the ingredient is a candidate. Missing observations are unknown.
+
 When an independent source gives the exact active mg per vial, supply all components as positive integers. Read vial_check separately. Only label_strength_match supports citing the section 1.1 presentation. Keep the permit-level stop. Never infer a dose, supply, substitution or reimbursement from the match.
 
 ```json

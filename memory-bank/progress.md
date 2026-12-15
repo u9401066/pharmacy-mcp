@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+[證據包 2026.12.15.4](../docs/antibiotic-handoff.md#vial-discovery)抗生素候選由 52 增至 53/82，新增 1 組藥證配對，流失 0 組。逐瓶標示 35 → 72 組，四張規格衝突保留。
+
 [原七組重查與新四組](../docs/architecture/ddi-evidence.md#azole-statin)合計 55 個不同 PMID。新增三篇，原 127/134 維持，擴充後 131/138。重播 495 個藥證案例，僅 DDI 快照更新。
 
 [證據包 2026.12.15.2](../docs/curation.md#registry-names)比對 167 筆成分與九段舊證候選，78 次轉址觀測。紙本仿單與產品映射均未補值。

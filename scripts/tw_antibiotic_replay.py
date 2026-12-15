@@ -209,6 +209,82 @@ async def replay(snapshot):
     }
 
 
+def compare_release(previous, national):
+    """Use the same catalog, including inactive rows, and isolate label-only observations."""
+    result = compare(previous, national)
+    before, after = result["before"], result["after"]
+    if (
+        before["mode"] != "national"
+        or after["mode"] != "national"
+        or any(before[k] != after[k] for k in ("index_sha256", "graph", "scope"))
+        or before["scope"] != "discovery_only"
+    ):
+        raise ValueError("Incompatible national screening cohorts")
+    for report in (previous, national):
+        counts = Counter()
+        hashes = []
+        for row in report["local_only"]:
+            hashes.append(row["catalog_row_sha256"])
+            products = {p["permit"]: p["status"] for p in row["results"]}
+            if len(products) != len(row["results"]) or set(products.values()) - {
+                "ingredient_candidate",
+                "stop",
+            }:
+                raise ValueError("Invalid national permits")
+            counts.update(products.values())
+        summary = report["summary"]
+        if (
+            sha256(json.dumps(sorted(hashes)).encode()).hexdigest()
+            != summary["catalog_sha256"]
+            or counts["ingredient_candidate"] != summary["candidate_pairs"]
+            or counts["stop"] != summary["stopped_pairs"]
+        ):
+            raise ValueError("Changed national denominator")
+    outcomes = Counter()
+    conflicts = Counter()
+    versions = defaultdict(set)
+    for row in national["local_only"]:
+        if row["status"] == "inactive":
+            continue
+        products = {p["permit"] for p in row["results"]}
+        observed = set()
+        for obs in row["label_observations"]:
+            field = obs["field"]
+            if obs["permit"] not in products or field not in (
+                "vial_evidence",
+                "tablet_evidence",
+            ):
+                raise ValueError("Unrelated observation")
+            versions[field].add(obs["catalog_sha256"])
+            if obs["status"] == "stop":
+                conflicts[obs["reason"]] += 1
+            elif (
+                obs["status"]
+                == {
+                    "vial_evidence": "label_presentations",
+                    "tablet_evidence": "label_observation",
+                }[field]
+            ):
+                observed.add(obs["permit"])
+            else:
+                raise ValueError("Unknown observation")
+        if row["status"] == "candidate_only":
+            outcomes["ingredient_candidate"] += 1
+        elif observed:
+            outcomes["label_only"] += 1
+        else:
+            outcomes["neither"] += 1
+    if any(len(v) != 1 for v in versions.values()):
+        raise ValueError("Mixed label catalogs")
+    return {
+        **result,
+        "active": sum(outcomes.values()),
+        "exclusive": dict(outcomes),
+        "label_stops_by_pair": dict(conflicts),
+        "catalogs": {k: next(iter(v)) for k, v in versions.items()},
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("atc", type=Path)
@@ -222,7 +298,10 @@ def main():
     modes.add_argument(
         "--compare", nargs=3, type=Path, metavar=("OLD", "STRICT", "NATIONAL")
     )
+    parser.add_argument("--prior-national", type=Path)
     args = parser.parse_args()
+    if args.prior_national and not args.compare_modes:
+        parser.error("--prior-national requires --compare-modes")
     verify_sources(args.atc, args.tfda43)
     result = asyncio.run(replay(args.snapshot))
     if paths := args.compare or args.compare_modes:
@@ -243,6 +322,10 @@ def main():
             result["national"] = compare(strict, national)
         else:
             result["national"] = compare_modes(strict, national)
+        if args.prior_national:
+            result["release_delta"] = compare_release(
+                json.loads(args.prior_national.read_bytes()), national
+            )
         for item in national["local_only"]:
             if item["national_screen"]:
                 example = result["examples"][item["classification"]["query_name"]]

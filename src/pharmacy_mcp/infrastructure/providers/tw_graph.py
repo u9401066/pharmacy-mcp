@@ -106,35 +106,31 @@ class TaiwanGraphProvider:
             warnings.append(
                 "tablet_evidence 僅為該證每錠活性量的仿單與包裝觀測，尚未獨立覆核。不得移用共用仿單的其他規格、把鹽重當活性量、推定劑量或解除成分停止條件。"
             )
-        if filters.vial_mg:
-            warnings.append(
-                "指定規格只看 vial_check。仿單第 1.1 節的每瓶活性含量不代表劑量、鹽重、現貨或可替代性。不得解除整證停止條件。"
-            )
-            for product in data["results"]:
-                if doc := product["vial_check"].get("document"):
+        has_vials = False
+        for product in data["results"]:
+            obs = product.get("vial_check") or product.get("vial_evidence")
+            if not obs:
+                continue
+            has_vials = True
+            for field in ("document", "prior", "package"):
+                if proof := obs.get(field):
                     sources.append(
                         SourceReference(
                             provider=self.descriptor.id,
-                            title=product["permit"] + " · 1.1",
-                            uri=doc["url"],
-                            version=doc["sha256"],
+                            title=product["permit"]
+                            + " · "
+                            + field
+                            + " "
+                            + proof["section"],
+                            uri=proof["url"],
+                            version=proof["sha256"],
+                            retrieved_at=proof["observed_at"],
                         )
                     )
-                if "salt" in product["vial_check"]:
-                    warnings.append(
-                        "仿單與包裝由 Agent 核對，未獨立覆核。登記鹽重、每瓶活性量及配製後每毫升濃度分列。"
-                    )
-                    for field in ("prior", "package"):
-                        proof = product["vial_check"][field]
-                        sources.append(
-                            SourceReference(
-                                provider=self.descriptor.id,
-                                title=product["permit"] + " · " + proof["section"],
-                                uri=proof["url"],
-                                version=proof["sha256"],
-                                retrieved_at=proof["observed_at"],
-                            )
-                        )
+        if has_vials:
+            warnings.append(
+                "vial_evidence 只列同證仿單規格或衝突，指定規格只看 vial_check。每瓶活性含量、登記鹽重及配製後濃度分列。未獨立覆核，不得跨規格組合、解除整證停止條件、推定劑量、供應或可替代性。"
+            )
         if data["organizations"]:
             warnings.append(
                 "申請商統編不識別製造廠。名稱、廠別及製程只反映各來源列，異動日不證明更名、移轉或其生效日。"
@@ -154,6 +150,7 @@ class TaiwanGraphProvider:
             or filters.expected_ingredients
             or classification
             or has_tablets
+            or has_vials
             else ResponseStatus.OK,
             data=data,
             sources=sources,

@@ -9,17 +9,34 @@ from pathlib import Path
 
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
-from pharmacy_mcp.domain.models.tw_vials import EquivalentVial
+from pharmacy_mcp.domain.models.tw_vials import EquivalentVial, Page, SectionVial
 from pharmacy_mcp.infrastructure.storage.tw_graph import load_vials
 from pharmacy_mcp.infrastructure.storage.tw_label_html import _Anchors
 
 
 def verify_pages(catalog, folder):
-    for permit, entry in catalog.permits.items():
-        payload = (folder / (permit + ".html")).read_bytes()
-        if isinstance(entry, EquivalentVial):
-            from tw_small_products import extract
+    from tw_small_products import extract
 
+    for permit, entry in {**catalog.permits, **catalog.conflicts}.items():
+        if isinstance(entry.document, Page):
+            for key, doc in [
+                ("insert_urls", entry.document),
+                ("box_urls", entry.package),
+            ]:
+                pdf = (folder / f"caz-{key}.pdf").read_bytes()
+                if (
+                    not pdf.startswith(b"%PDF-")
+                    or hashlib.sha256(pdf).hexdigest() != doc.sha256
+                ):
+                    raise ValueError(f"Changed PDF for {permit}")
+            continue
+        payload = (folder / (permit + ".html")).read_bytes()
+        if (isinstance(entry, SectionVial) or permit in catalog.conflicts) and (
+            hashlib.sha256(extract(permit, payload).encode()).hexdigest()
+            != entry.section_sha256
+        ):
+            raise ValueError(f"Changed section for {permit}")
+        if isinstance(entry, EquivalentVial):
             prior = (folder / f"vial-prior-{permit}.html").read_bytes()
             package = (folder / f"vial-panel-{permit}.pdf").read_bytes()
             section = extract(permit, payload)
@@ -56,6 +73,34 @@ async def replay(catalog):
             requests.setdefault(key, {})[permit] = group.rows
     requests["J01CR05", (("piperacillin", 2000), ("tazobactam", 500))] = {}
     requests["J01DF51", (("avibactam", 542), ("aztreonam", 1500))] = {}
+    requests["J01CR01", (("ampicillin", 500), ("sulbactam", 500))] = {}
+    discovery = {}
+    for permit, entry in {**catalog.permits, **catalog.conflicts}.items():
+        reply = await harness.query(
+            permit,
+            sources=["tw-graph"],
+            context={"system": "permit", "scope": "listed"},
+        )
+        (product,) = reply.data["provider_results"]["tw-graph"]["results"]
+        evidence = product["vial_evidence"]
+        if (
+            reply.status != "partial"
+            or entry.document.sha256 not in {s.version for s in reply.sources}
+            or evidence["review"] != "unreviewed"
+        ):
+            raise ValueError("Missing permit source or qualification")
+        if permit in catalog.permits:
+            if evidence["status"] != "label_presentations" or evidence[
+                "presentations"
+            ] != [{"active_mg_per_vial": g.mg, "rows": g.rows} for g in entry.groups]:
+                raise ValueError("Changed vial grouping")
+        elif (
+            evidence["status"] != "stop"
+            or evidence["reason"] != entry.reason
+            or "presentations" in evidence
+        ):
+            raise ValueError("Conflict promoted to a presentation")
+        discovery[permit] = evidence.get("reason", evidence["status"])
     summary = []
     fingerprints = set()
     for (code, items), expected in requests.items():
@@ -80,10 +125,22 @@ async def replay(catalog):
             )
             for p in page["results"]:
                 permit = p["permit"]
-                if permit in seen or p["composition_check"]["status"] != "stop":
+                status = (
+                    "ingredient_candidate"
+                    if permit == "衛署藥製字第041013號"
+                    else "stop"
+                )
+                if permit in seen or p["composition_check"]["status"] != status:
                     raise ValueError("Review change to permit-level screening")
                 seen.add(permit)
                 result = p["vial_check"]
+                if (conflict := catalog.conflicts.get(permit)) and (
+                    result.get("reason") != conflict.reason
+                    or result["status"] != "stop"
+                    or result["document"]["sha256"]
+                    not in {s.version for s in response.sources}
+                ):
+                    raise ValueError("Lost strength conflict")
                 if result["status"] == "label_strength_match":
                     if (
                         result["active_mg_per_vial"] != dict(items)
@@ -122,7 +179,12 @@ async def replay(catalog):
             }
         )
     ((snapshot, digest),) = fingerprints
-    return {"snapshot": snapshot, "vial_sha256": digest, "examples": summary}
+    return {
+        "snapshot": snapshot,
+        "vial_sha256": digest,
+        "permit_discovery": discovery,
+        "examples": summary,
+    }
 
 
 def main():
@@ -135,7 +197,9 @@ def main():
         parser.error("Supply both snapshot and output to run harness replay")
     catalog, _ = load_vials()
     verify_pages(catalog, args.pages)
-    print(len(catalog.permits), "TFDA vial documents")
+    print(
+        len(catalog.permits), "TFDA vial entries,", len(catalog.conflicts), "conflicts"
+    )
     if args.snapshot:
         settings.tw_graph_path = str(args.snapshot.resolve())
         result = asyncio.run(replay(catalog))

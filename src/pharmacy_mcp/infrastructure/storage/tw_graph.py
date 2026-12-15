@@ -27,7 +27,11 @@ from pharmacy_mcp.domain.models.tw_graph import (
     supply_signal,
 )
 from pharmacy_mcp.domain.models.tw_tablets import TabletCatalog
-from pharmacy_mcp.domain.models.tw_vials import VialCatalog, VialSupplement
+from pharmacy_mcp.domain.models.tw_vials import (
+    VialCatalog,
+    VialExpansion,
+    VialSupplement,
+)
 from pharmacy_mcp.infrastructure.storage.tw_antibiotic import (
     COMBINATIONS,
     reference,
@@ -97,11 +101,22 @@ def load_vials() -> tuple[VialCatalog, str]:
         or not catalog.permits.keys().isdisjoint(supplement.permits)
     ):
         raise ValueError("Changed vial evidence or baseline")
+    latest = read_batch("tw_vials_20261215.json")
+    current = hashlib.sha256(latest).hexdigest()
+    extension = VialExpansion.model_validate_json(latest)
+    prior = {**catalog.permits, **supplement.permits}
+    if (
+        current != "fdf13abd4575c8561ef3484b9f24d3258b5e78feaff0dc6ab51571de47a3bc95"
+        or extension.base_sha256 != digest
+        or prior.keys() & extension.permits.keys()
+    ):
+        raise ValueError("Changed vial evidence expansion")
     return VialCatalog(
-        schema_id=supplement.schema_id,
+        schema_id=extension.schema_id,
         exports=catalog.exports,
-        permits={**catalog.permits, **supplement.permits},
-    ), digest
+        permits={**prior, **extension.permits},
+        conflicts=extension.conflicts,
+    ), current
 
 
 def fetch_sources(folder: Path, *, quarantine: bool = False) -> None:
@@ -451,19 +466,42 @@ def query_graph(
                 "tfda43_sha256": source["sha256"],
             }
         vials = None
-        if filters.vial_mg:
-            vials, vial_digest = load_vials()
-            if {
-                str(s["id"]): s["sha256"]
-                for s in info["sources"]
-                if s["id"] in {39, 41, 43} and "retained_from" not in s
-            } != vials.exports:
-                raise ValueError("Check vial evidence snapshot")
-            evidence.update(
-                vial_mg=filters.vial_mg,
-                vial_schema=vials.schema_id,
-                vial_sha256=vial_digest,
+        if expected or system == "permit":
+            candidate, vial_digest = load_vials()
+            selected = {
+                p: e.atc
+                for p, e in candidate.permits.items()
+                if (system == "permit" and p == text.strip())
+                or (key == e.atc.casefold() and sorted(e.groups[0].mg) == expected)
+            }
+            selected.update(
+                {
+                    p: c.atc
+                    for p, c in candidate.conflicts.items()
+                    if (system == "permit" and p == text.strip())
+                    or (key == c.atc.casefold() and c.ingredients == expected)
+                }
             )
+            if selected or filters.vial_mg:
+                versions = {
+                    str(s["id"]): s["sha256"]
+                    for s in info["sources"]
+                    if s["id"] in {39, 41, 43} and "retained_from" not in s
+                }
+                if versions != candidate.exports:
+                    if filters.vial_mg:
+                        raise ValueError("Check vial evidence snapshot")
+                else:
+                    vials = candidate
+                    if not names:
+                        names = vocabulary()
+                    if names["source"]["sha256"] != versions["43"]:
+                        raise ValueError("Changed vial vocabulary source")
+                    evidence.update(
+                        vial_mg=filters.vial_mg,
+                        vial_schema=vials.schema_id,
+                        vial_sha256=vial_digest,
+                    )
         tablets = None
         if system == "permit" or (expected and not filters.vial_mg):
             catalog, tablet_digest = load_tablets()
@@ -556,10 +594,19 @@ def query_graph(
                 product["composition_check"] = check_composition(
                     product, key, expected, names["terms"]
                 )
-                if vials and filters.vial_mg:
+        if vials:
+            for product in products:
+                if filters.vial_mg:
                     product["vial_check"] = vials.check(
                         product, key, filters.vial_mg, names["terms"]
                     )
+                elif product["permit"] in selected:
+                    product["vial_evidence"] = {
+                        "catalog_sha256": vial_digest,
+                        **vials.check(
+                            product, selected[product["permit"]], None, names["terms"]
+                        ),
+                    }
         return {
             "snapshot": info["snapshot"],
             "indexed_at": info["indexed_at"],
