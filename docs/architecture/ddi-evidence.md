@@ -23,7 +23,7 @@
 | 同篇試驗 II | 另項 12 人試驗，pravastatin 藥動學未見顯著改變 | 不填入比值 1，不宣告等效，不能當成與試驗 I 的頭對頭比較 |
 | [12451430 摘要](https://pubmed.ncbi.nlm.nih.gov/12451430/) | 14 名健康男性，fluconazole 併用 rosuvastatin，AUC0-t 與 Cmax 的幾何最小平方平均值分別增加 14%、9% | AUC 比值的 90% 信賴區間為 0.967–1.341，個體比值範圍為 0.59–2.23，兩者用途不同 |
 
-2026-12-15 以 PubMed Search MCP 追查[原七組缺口](audits/ddi-20261215-azole-statin-queue.json)，七次原查詢共 40 筆、39 個不重複 PMID。試驗代碼詞組 CVT 3011、CVT 3021、INT 4880 未被 PubMed 辨識，保留警告。另查兩種 azole 與五種 statin 題名共 17 筆，兩批合併 55 個 PMID。只採原查詢命中，未將系統加寬搜尋的命中算入。問卷、其他配對、模型和病例不能填補原人體暴露缺口。PMID 10952477 未取得正文，12451430 只回傳存取提示。37251310 另用 read_session 取回完整公開文字，核對人體方法與結果段，無法逐點比對的代謝物仍待查原表。
+2026-12-15 以 PubMed Search MCP 追查[原七組缺口](audits/ddi-20261215-azole-statin-queue.json)，七次原查詢共 40 筆、39 個不重複 PMID。試驗代碼詞組 CVT 3011、CVT 3021、INT 4880 未被 PubMed 辨識，保留警告。另查兩種 azole 與五種 statin 題名共 17 筆，兩批合併 55 個 PMID。只採原查詢命中，未將系統加寬搜尋的命中算入。問卷、其他配對、模型和病例不能填補原人體暴露缺口。PMID 10952477 未取得正文，12451430 只回傳存取提示。37251310 另用 read_session 取回完整公開文字，核對人體方法與結果段，後續另查[代謝物原表](#statin-table)。
 
 [固定分母比較](audits/ddi-20261215-azole-statin.json)維持 127/134。新群組 131/138，125 → 128 篇。舊七組未連結、八項終點與七項差異仍列在[工作清單](audits/ddi-20261215-actions-azole-statin.json)。代謝物文字對應的問題留在該研究內，未計入既有跨研究差異。[完整度門檻](audits/tw-20261215-completeness-r12-azole-statin.json)仍未通過。495 個藥證案例除 DDI 快照外均未變。
 
@@ -33,6 +33,34 @@ uv run python scripts/ddi_statin_replay.py --captures "$CAPTURES"
 ```
 
 第一個指令離線驗證 11 組雙向查詢。第二個指令另比對[原件清單](audits/ddi-20261215-azole-statin-sources.json)中的 lit-0 至 lit-6、azole-0、more-0 至 more-3、statin-0 與 statin-1 的 JSON 及 PMC10213937.json。後者為 read_session 讀取 fulltext.json 的完整回應。新搜尋須另存新批次，不能覆蓋歷史指紋。
+
+### Statin table
+
+**兩個代謝物在五個時點都下降嗎？** [出版社第 6 頁表 1](https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2023.1165950/pdf)與 [Europe PMC T1](https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10213937/fullTextXML) 的 40 格讀值相同。這是同一篇研究的兩種格式。依各格首值比較，兩個代謝物在 0 小時的併用組都較高，在 1、2、12、24 小時都較低。個別時點的統計顯著性與人體 AUC 未由此確立。
+
+下表依序列出 atorvastatin 單用組與合併 voriconazole 組的首值。表 1 未印濃度單位，欄內以加號分隔兩個數字。統計方法段使用 mean ± SD。圖 2 的母藥和兩個代謝物濃度軸為 ng/mL，voriconazole 軸為 10³ ng/mL，僅記作圖軸資訊。
+
+| 時點（小時） | 2-hydroxy-atorvastatin 單用／併用 | 4-hydroxy-atorvastatin 單用／併用 |
+|---:|---:|---:|
+| 0 | 3.401／4.239 | 4.073／5.047 |
+| 1 | 21.602／5.543 | 15.510／8.150 |
+| 2 | 15.196／10.100 | 14.783／6.537 |
+| 12 | 10.106／4.475 | 6.863／3.717 |
+| 24 | 3.950／2.200 | 6.103／3.563 |
+
+沿用上方查詢或依 PMID 查詢。
+
+```jsonl
+{"query":"37251310","sources":["ddi-evidence"],"context":{"system":"pmid"}}
+```
+
+證據包 2026.12.15.8 在該篇的 `claims[].studies[].statin_table` 回傳表內原印讀值、兩份文件指紋與圖軸資訊。第 5 頁圖 2 圖說寫 voriconazole 前處理三天，第 6 頁表 1 表題寫六天。`caption_pretreatment_days` 同時保留兩者，`uncertainty` 為 `unresolved`。表列數值能定位時點，正文各四個百分比仍不逐點指派。需取得勘誤或原始紀錄。這是同篇內的疑義，另計於七項既有跨來源差異之外。沿用原批次查詢可重現當時僅有正文的狀態。
+
+下載上方兩份原件，在同一個目錄存成 `publisher.pdf` 和 `pmc.xml`。使用 Poppler 的 pdftotext 與下列命令，依來源指紋、識別碼、欄序、時間、40 格原值與圖表前處理天數驗收。任一版本改變須另存新檔再核對。未獨立覆核，不套用其他 statin、產品或個人。
+
+```sh
+uv run --locked python scripts/ddi_statin_replay.py --captures "$CAPTURES" --table "$TABLES"
+```
 
 ## Licorice
 

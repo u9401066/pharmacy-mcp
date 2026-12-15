@@ -4,6 +4,8 @@ Updated: 2026-12-15
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[表 1 核對](../docs/architecture/ddi-evidence.md#statin-table)已取得 PMC10213937 原表與 XML。圖 2 標三日，表 1 標六日，原表未印濃度單位。查勘誤或原始紀錄，正文降幅仍不指定時點。
+
 [前驅藥與歷史仿單](../docs/antibiotic-handoff.md#antibiotic-follow-up)區分登記、轉化與活性標的。30 項中 29 項仍無候選，各有重查條件。另追 019397 原件、007061 缺量及十筆未命中的英文異名。
 
 [原始碼包](../docs/curation.md#release-compression)釘選 r12 第 94 版差異與終點、電子仿單選樣、v4 與 v5 各兩份報告及 30 筆追查結果。更新時同步檢查打包清單及來源比對。
@@ -12,7 +14,7 @@ Updated: 2026-12-15
 
 [逐瓶規格](../docs/antibiotic-handoff.md#vial-discovery)保留整證停止條件。追查 046544、049655、058266、041013 核定原件。藥證群組 171 張及研究缺口未變。
 
-[證據包 2026.12.15.3](../docs/architecture/ddi-evidence.md#azole-statin)七組仍未連結。仍待核對 PMC10213937 表 1，正文四個代謝物降幅不能指定給五個時點。台灣固定群組仍有 171 張未解。
+[證據包 2026.12.15.3](../docs/architecture/ddi-evidence.md#azole-statin)七組仍未連結。當時僅核對 PMC10213937 正文，四個代謝物降幅不能指定給五個時點。台灣固定群組仍有 171 張未解。
 
 [26 張缺連結](../docs/curation.md#registry-names)仍待核定仿單。逐段查舊證，034864、035543 的成分碼或劑型有差異，自我引用的 011298 不展開。
 

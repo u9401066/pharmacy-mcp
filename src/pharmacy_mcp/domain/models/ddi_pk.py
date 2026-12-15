@@ -70,3 +70,53 @@ class PKTables:
             "sources": {k: self.sources[k] for k in sorted(names)},
             "rows": rows,
         }
+
+
+class StatinTable:
+    """Original human observations, independent of the narrative percentages."""
+
+    pair = ("atorvastatin", "voriconazole")
+
+    def __init__(self, raw: bytes, batch: bytes, reports: Record):
+        self.sha256 = hashlib.sha256(raw).hexdigest()
+        if (
+            self.sha256
+            != "3a8bcbb776a4902066911732de7b2f4f0c8615268a48c2299c0b450a00310280"
+        ):
+            raise ValueError("Changed statin table")
+        table = json.loads(raw)
+        paper = reports["research"][table["pmid"]]
+        if (
+            hashlib.sha256(batch).hexdigest() != table["batch_sha256"]
+            or any(paper.get(k) != table[k] for k in ("doi", "pmcid"))
+            or paper["checked"] != "fulltext_section"
+        ):
+            raise ValueError("Wrong statin source")
+        (finding,) = [
+            s
+            for s in reports["traces"][self.pair]["findings"]
+            if s["pmid"] == table["pmid"]
+        ]
+        course = finding.get("statin_time_course", {})
+        if (
+            any(
+                course.get(k) != table[k]
+                for k in ("pmcid", "content_sha256", "participants", "population")
+            )
+            or course.get("postdose_hours") != [r["hour"] for r in table["rows"]]
+            or course.get("human_auc_ratio") is not None
+            or course.get("metabolite_alignment")
+            != "unresolved_four_percentages_five_times"
+        ):
+            raise ValueError("Changed human statin time course")
+        self.table: Record = {"sha256": self.sha256, **table}
+
+    def attach(self, claim: Record) -> Record:
+        if tuple(sorted(claim["pair"])) != self.pair:
+            return claim
+        studies = []
+        for study in claim.get("studies", []):
+            if study["pmid"] == self.table["pmid"] and study.get("statin_time_course"):
+                study = {**study, "statin_table": self.table}
+            studies.append(study)
+        return {**claim, "studies": studies}

@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- [Evidence 2026.12.15.8](docs/architecture/ddi-evidence.md#statin-table) binds 40 human concentration cells to PMID 37251310. The two captions disagree on pretreatment duration. The eight narrative percentages remain unassigned.
+
 - [Evidence 2026.12.15.7](docs/antibiotic-handoff.md#antibiotic-follow-up) exposes follow-up evidence for all 30 baseline gaps. Seven permit-specific labels cover five mechanisms and distinguish three prodrugs from their active forms. The v5 candidate report is unchanged.
 
 - [Evidence 2026.12.15.6](docs/antibiotic-handoff.md#vials-and-syringes) adds 11 per-vial and three per-syringe presentations, verifies six embedded images and three cartons, and stops on an unconfirmed ceftriaxone strength mapping.

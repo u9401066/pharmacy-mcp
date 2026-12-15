@@ -109,6 +109,8 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Historical ingredient names](docs/curation.md#material-names) can help resolve spelling discrepancies. Cancelled permits provide historical names only. A shared code cannot establish a current supplier or an equivalent dose.
 
+[Did both atorvastatin metabolites fall at every sampling time?](docs/architecture/ddi-evidence.md#statin-table) Table 1 shows higher values with voriconazole at hour zero and lower values at the four later times. The figure and table disagree on pretreatment duration.
+
 [What does 16.89-fold measure?](docs/architecture/ddi-evidence.md#azole-statin) Evidence 2026.12.15.3 separates five plasma sampling times in three patients from an animal AUC. Four additional azole–statin pairs bring the graph to 131/138 linked pairs. All seven earlier gaps remain open.
 
 [Which registered names can an agent verify without a label?](docs/curation.md#registry-names) Evidence 2026.12.15.2 checks 167 rows for 26 permits. Four of nine possible historical links differ in ingredient codes. Keep each product separate.

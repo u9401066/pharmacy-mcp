@@ -99,6 +99,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [原料藥名稱對照](docs/curation.md#material-names)可追查拼法差異。已註銷藥證只供核對歷史名稱，同碼不能證明供應商或劑量當量。
 
+[併用 voriconazole 後兩種代謝物都下降嗎？](docs/architecture/ddi-evidence.md#statin-table) 原表 0 小時的併用組數值較高，其餘四個時點較低。圖 2 和表 1 對前處理天數說法不同，查詢保留差異。
+
 [16.89 倍指什麼？](docs/architecture/ddi-evidence.md#azole-statin) 證據包 2026.12.15.3 分開三名病人的五個濃度時點與動物 AUC。新增四組抗黴菌藥與 statin 配對，累計 131/138 組有研究連結。原七組重新追查後仍未解。
 
 [查不到仿單，能核實哪些成分？](docs/curation.md#registry-names) 證據包 2026.12.15.2 比對 26 張藥證、167 筆成分列。九筆舊證候選關聯中有四筆的成分碼不同，無法沿用舊處方。

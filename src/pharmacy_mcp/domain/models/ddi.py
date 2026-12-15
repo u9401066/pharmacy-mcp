@@ -9,7 +9,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from pharmacy_mcp.domain.models.ddi_pk import PKTables
+from pharmacy_mcp.domain.models.ddi_pk import PKTables, StatinTable
 from pharmacy_mcp.domain.models.ddi_scope import EndpointScope
 
 
@@ -56,8 +56,10 @@ class DDIGraph:
         scope_raw: bytes | None = None,
         registry: list[Record] | None = None,
         registry_sha256: str | None = None,
+        statin_table: StatinTable | None = None,
     ):
         self.snapshot = snapshot
+        self.statin_table = statin_table
         self.registry_sha256 = registry_sha256
         self.registry: dict[tuple[str, str], list[Record]] = defaultdict(list)
         for signal in registry or []:
@@ -305,6 +307,7 @@ class DDIGraph:
                     self.pk_sha256,
                     self.case_sha256,
                     self.registry_sha256,
+                    *([self.statin_table.sha256] if self.statin_table else []),
                     self.scope.sha256 if self.scope else None,
                     q,
                     filters.model_dump(exclude={"cursor"}),
@@ -367,6 +370,8 @@ class DDIGraph:
         for name, row in items[start : start + limit]:
             page[name].append(row)
         for n, c in enumerate(page["claims"]):
+            if self.statin_table:
+                c = self.statin_table.attach(c)
             findings = c.get("studies", [])
             has_signal = c["id"] in self.cases
             levels = {self.reports["research"][s["pmid"]]["checked"] for s in findings}
@@ -510,7 +515,12 @@ class DDIGraph:
                 "role_source": table,
                 "open_questions": list(open_questions.values()),
                 "uncertainty": "unresolved"
-                if any(s["discrepancy"] for s in page["registry_signals"])
+                if any(
+                    s.get("statin_table")
+                    for c in page["claims"]
+                    for s in c.get("studies", [])
+                )
+                or any(s["discrepancy"] for s in page["registry_signals"])
                 or any("dose_conflict" in r for r in reviews)
                 or any(c.get("signals") for c in claims)
                 or any(

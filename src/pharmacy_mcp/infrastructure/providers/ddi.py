@@ -11,7 +11,7 @@ from pydantic import TypeAdapter
 from pharmacy_mcp.domain.models.ddi import DDIFilters, DDIGraph, StudyGroup
 from pharmacy_mcp.domain.models.ddi_batch import EvidenceBatch, apply_batch
 from pharmacy_mcp.domain.models.ddi_case import CaseReports, RegistrySignal
-from pharmacy_mcp.domain.models.ddi_pk import PKTables
+from pharmacy_mcp.domain.models.ddi_pk import PKTables, StatinTable
 from pharmacy_mcp.domain.models.ddi_regulatory import (
     RegulatoryAddition,
     RegulatoryEvidence,
@@ -133,6 +133,13 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         read_batch("ddi_scope.json") if through is None else None,
         registry,
         registry_sha256,
+        StatinTable(
+            read_batch("ddi_statin_table_20261215.json"),
+            read_batch("ddi_batches/20261215-azole-statin.json"),
+            merged,
+        )
+        if through is None
+        else None,
     )
 
 
@@ -159,6 +166,10 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
     if any(s.get("statin_time_course") for s in findings):
         warnings.append(
             "三位病人的 atorvastatin 母藥倍數僅限各採樣點。摘要 AUC 為大鼠資料。兩種代謝物各列四個降幅、五個時點，無法逐點配對。不可外推 simvastatin。"
+        )
+    if any(s.get("statin_table") for s in findings):
+        warnings.append(
+            "表 1 可按時點讀取原始欄值，不能補正文百分比。兩種代謝物在 0 小時與後四個時點方向相反。圖 2 與表 1 的前處理天數矛盾。表格未印單位，圖軸另列。"
         )
     if any(s.get("pmid") in {"10952477", "12451430"} for s in findings):
         warnings.append(
@@ -317,6 +328,16 @@ class DDIEvidenceProvider:
             )
         for claim in data["claims"]:
             for finding in claim.get("studies", []):
+                for proof in finding.get("statin_table", {}).get("sources", []):
+                    sources.append(
+                        SourceReference(
+                            provider=self.descriptor.id,
+                            title="PMID 37251310 · " + proof["locator"],
+                            uri=proof["url"],
+                            version=proof["sha256"],
+                            retrieved_at=proof["observed_at"],
+                        )
+                    )
                 if context := finding.get("psychomotor_context") or finding.get(
                     "statin_time_course"
                 ):

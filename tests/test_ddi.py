@@ -1592,3 +1592,45 @@ def test_statins_are_separate_trials_and_human_timepoints_are_not_rat_auc():
     )
     with pytest.raises(ValueError, match="time points"):
         EvidenceBatch.model_validate(bad)
+
+
+def test_human_statin_table_is_independent_of_reported_percentages():
+    from pharmacy_mcp.domain.models.ddi_pk import StatinTable
+
+    result = lookup("37251310", system="pmid")
+    assert result["uncertainty"] == "unresolved"
+    (study,) = result["claims"][0]["studies"]
+    table = study["statin_table"]
+    assert table["participants"] == 3 and table["table_unit"] is None
+    assert table["caption_pretreatment_days"] == {"figure2": 3, "table1": 6}
+    assert study["statin_time_course"]["human_auc_ratio"] is None
+    for name in ("2-hydroxy-atorvastatin", "4-hydroxy-atorvastatin"):
+        assert len(table["reported_decrease_percent_unassigned"][name]) == 4
+        assert [r["hour"] for r in table["rows"]] == [0, 1, 2, 12, 24]
+        for row in table["rows"]:
+            cell = row[name]
+            assert (
+                float(cell["combination"].split()[0])
+                > float(cell["atorvastatin_alone"].split()[0])
+            ) == (row["hour"] == 0)
+    table["rows"][0]["atorvastatin"]["combination"] = "changed"
+    reverse = lookup("voriconazole", partner="atorvastatin")
+    assert (
+        reverse["claims"][0]["studies"][0]["statin_table"]["rows"][0]["atorvastatin"][
+            "combination"
+        ]
+        == "10.502 + 2.104"
+    )
+    prefix = load_graph("20261215-azole-statin")
+    historical = prefix.lookup("atorvastatin", DDIFilters(partner="voriconazole"), 10)
+    assert "statin_table" not in historical["claims"][0]["studies"][0]
+    assert (
+        "statin_table"
+        not in lookup("rosuvastatin", partner="fluconazole")["claims"][0]["studies"][0]
+    )
+    raw = read_batch("ddi_statin_table_20261215.json")
+    batch = read_batch("ddi_batches/20261215-azole-statin.json")
+    with pytest.raises(ValueError, match="Changed statin table"):
+        StatinTable(raw.replace(b"10.502", b"11.502"), batch, prefix.reports)
+    with pytest.raises(ValueError, match="Wrong statin source"):
+        StatinTable(raw, batch + b" ", prefix.reports)

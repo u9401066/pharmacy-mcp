@@ -84,6 +84,81 @@ def verify(folder, audit, batch):
     verify_statin(folder / file, course.model_dump())
 
 
+def verify_table(folder):
+    """Check the publisher PDF and independently parse all 40 Europe PMC cells."""
+    import re
+    import subprocess
+    from xml.etree import ElementTree
+
+    from pharmacy_mcp.domain.models.ddi_pk import StatinTable
+
+    graph = load_graph()
+    layer = graph.statin_table
+    if not layer:
+        raise ValueError("Missing statin supplement")
+    data = layer.table
+    pdf, xml = data["sources"]
+    path = folder / "publisher.pdf"
+    raw = (folder / "pmc.xml").read_bytes()
+    if (
+        sha256(raw).hexdigest() != xml["sha256"]
+        or sha256(path.read_bytes()).hexdigest() != pdf["sha256"]
+    ):
+        raise ValueError("Changed statin article")
+    article = ElementTree.fromstring(raw)
+    ids = {x.get("pub-id-type"): x.text for x in article.findall(".//article-id")}
+    if any(ids.get(k) != data[k] for k in ("pmid", "pmcid", "doi")):
+        raise ValueError("Changed article identifiers")
+    (t,) = article.findall(".//table-wrap[@id='T1']")
+    (fig,) = article.findall(".//fig[@id='F2']")
+    captions = data["caption_pretreatment_days"]
+    for node, key in [(t, "table1"), (fig, "figure2")]:
+        if f"{captions[key]}-day pretreatment" not in "".join(node.itertext()):
+            raise ValueError("Changed pretreatment duration")
+    rows = [
+        [" ".join("".join(c.itertext()).split()) for c in tr]
+        for tr in t.findall(".//tr")
+    ]
+    if rows[:2] != [
+        ["Time (h)", "ATO", "2-Hydroxy-ATO", "4-Hydroxy-ATO", "VOR"],
+        ["ATO", "VOR + ATO"] * 4,
+    ]:
+        raise ValueError("Check Table 1 header or arms")
+    page = subprocess.run(
+        ["pdftotext", "-layout", "-f", "6", "-l", "6", str(path), "-"],
+        capture_output=True,
+        check=True,
+    ).stdout.decode()
+    table = page.split("TABLE 1 ", 1)[1].split("than 9.6%", 1)[0]
+    if "Time (h) ATO 2-Hydroxy-ATO 4-Hydroxy-ATO VOR" not in " ".join(table.split()):
+        raise ValueError("Changed PDF table")
+    for row, actual in zip(data["rows"], rows[2:], strict=True):
+        printed = [str(row["hour"])]
+        for name in (
+            "atorvastatin",
+            "2-hydroxy-atorvastatin",
+            "4-hydroxy-atorvastatin",
+            "voriconazole",
+        ):
+            for arm in ("atorvastatin_alone", "combination"):
+                printed.append(row[name][arm])
+        if actual != printed or not any(
+            " ".join(line.split()) == " ".join(printed) for line in table.splitlines()
+        ):
+            raise ValueError("Changed hour, cell or arm")
+    for values in data["reported_decrease_percent_unassigned"].values():
+        if any(not re.search(r"\b" + re.escape(x) + "%", page) for x in values):
+            raise ValueError("Changed narrative percentages")
+    for arg in StatinTable.pair:
+        (claim,) = graph.lookup(
+            arg, DDIFilters(partner=next(x for x in StatinTable.pair if x != arg)), 10
+        )["claims"]
+        (study,) = claim["studies"]
+        if study.get("statin_table") != data:
+            raise ValueError("Inconsistent paired response")
+    print("PMID 37251310 · Table 1 verified, 40 cells, caption conflict retained")
+
+
 def replay(folder=None):
     batch = EvidenceBatch.model_validate_json(
         read_batch("ddi_batches/" + BATCH + ".json")
@@ -118,4 +193,8 @@ def replay(folder=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures", type=Path)
-    print(replay(parser.parse_args().captures))
+    parser.add_argument("--table", type=Path)
+    args = parser.parse_args()
+    print(replay(args.captures))
+    if args.table:
+        verify_table(args.table)

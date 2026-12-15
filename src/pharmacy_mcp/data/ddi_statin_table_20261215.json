@@ -1,0 +1,157 @@
+{
+  "schema": "ddi-statin-table/1",
+  "review": "unreviewed",
+  "pmid": "37251310",
+  "doi": "10.3389/fphar.2023.1165950",
+  "pmcid": "PMC10213937",
+  "batch_sha256": "d6d3c0b28534103e43a43c6eef397d7054adc7248ed47c66f9bf9b7320e306b5",
+  "content_sha256": "7843c7858efb211b98a4e1b77328c9d6ee82b23ad94af3cfa4791712288431d2",
+  "participants": 3,
+  "population": "critical_care_patients",
+  "endpoint": "human plasma concentrations",
+  "sources": [
+    {
+      "observed_at": "2026-12-15T07:52:49.010290+00:00",
+      "url": "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2023.1165950/pdf",
+      "sha256": "c4069558be0e9e65239759943627f62aac9c53134758f96d555134db13db1bc0",
+      "locator": "pp. 5–6, Figure 2, Table 1"
+    },
+    {
+      "observed_at": "2026-12-15T07:53:05.213442+00:00",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10213937/fullTextXML",
+      "sha256": "90e01b82b862c334bea79184d4d14d02cd8545ffef2732cf7ecd14e63561df43",
+      "locator": "F2, T1"
+    }
+  ],
+  "cells": "按表列出兩個數字與原印加號，統計方法段記為 mean ± SD。",
+  "table_unit": null,
+  "figure2_axis_units": {
+    "atorvastatin": "ng/mL",
+    "2-hydroxy-atorvastatin": "ng/mL",
+    "4-hydroxy-atorvastatin": "ng/mL",
+    "voriconazole": "10^3 ng/mL"
+  },
+  "rows": [
+    {
+      "hour": 0,
+      "atorvastatin": {
+        "atorvastatin_alone": "2.697 + 1.342",
+        "combination": "10.502 + 2.104"
+      },
+      "2-hydroxy-atorvastatin": {
+        "atorvastatin_alone": "3.401 + 1.028",
+        "combination": "4.239 + 2.160"
+      },
+      "4-hydroxy-atorvastatin": {
+        "atorvastatin_alone": "4.073 + 2.168",
+        "combination": "5.047 + 0.882"
+      },
+      "voriconazole": {
+        "atorvastatin_alone": "0.007 + 0.012",
+        "combination": "2.870 + 0.325"
+      }
+    },
+    {
+      "hour": 1,
+      "atorvastatin": {
+        "atorvastatin_alone": "25.710 + 1.426",
+        "combination": "41.227 + 4.557"
+      },
+      "2-hydroxy-atorvastatin": {
+        "atorvastatin_alone": "21.602 + 1.929",
+        "combination": "5.543 + 2.235"
+      },
+      "4-hydroxy-atorvastatin": {
+        "atorvastatin_alone": "15.510 + 1.283",
+        "combination": "8.150 + 1.219"
+      },
+      "voriconazole": {
+        "atorvastatin_alone": "0.000 + 0.000",
+        "combination": "2.673 + 0.465"
+      }
+    },
+    {
+      "hour": 2,
+      "atorvastatin": {
+        "atorvastatin_alone": "17.093 + 3.491",
+        "combination": "47.753 + 3.937"
+      },
+      "2-hydroxy-atorvastatin": {
+        "atorvastatin_alone": "15.196 + 1.779",
+        "combination": "10.100 + 1.896"
+      },
+      "4-hydroxy-atorvastatin": {
+        "atorvastatin_alone": "14.783 + 3.501",
+        "combination": "6.537 + 0.304"
+      },
+      "voriconazole": {
+        "atorvastatin_alone": "0.007 + 0.012",
+        "combination": "2.563 + 0.122"
+      }
+    },
+    {
+      "hour": 12,
+      "atorvastatin": {
+        "atorvastatin_alone": "2.663 + 1.678",
+        "combination": "26.818 + 3.867"
+      },
+      "2-hydroxy-atorvastatin": {
+        "atorvastatin_alone": "10.106 + 2.969",
+        "combination": "4.475 + 2.687"
+      },
+      "4-hydroxy-atorvastatin": {
+        "atorvastatin_alone": "6.863 + 1.586",
+        "combination": "3.717 + 0.807"
+      },
+      "voriconazole": {
+        "atorvastatin_alone": "0.000 + 0.000",
+        "combination": "2.780 + 0.317"
+      }
+    },
+    {
+      "hour": 24,
+      "atorvastatin": {
+        "atorvastatin_alone": "1.210 + 1.326",
+        "combination": "20.437 + 5.778"
+      },
+      "2-hydroxy-atorvastatin": {
+        "atorvastatin_alone": "3.950 + 1.867",
+        "combination": "2.200 + 1.184"
+      },
+      "4-hydroxy-atorvastatin": {
+        "atorvastatin_alone": "6.103 + 2.640",
+        "combination": "3.563 + 1.830"
+      },
+      "voriconazole": {
+        "atorvastatin_alone": "0.007 + 0.012",
+        "combination": "2.820 + 0.540"
+      }
+    }
+  ],
+  "reported_decrease_percent_unassigned": {
+    "2-hydroxy-atorvastatin": [
+      "74.34",
+      "33.53",
+      "55.72",
+      "44.30"
+    ],
+    "4-hydroxy-atorvastatin": [
+      "47.45",
+      "55.78",
+      "45.85",
+      "41.62"
+    ]
+  },
+  "caption_pretreatment_days": {
+    "figure2": 3,
+    "table1": 6
+  },
+  "stop": [
+    "caption_duration_conflict",
+    "four_percentages_five_times",
+    "no_unit_in_table",
+    "no_human_auc_ratio"
+  ],
+  "finding": "依表內各欄首值比較，兩種代謝物在 0 小時併用組均較高，在 1、2、12、24 小時均較低。僅描述方向，不能推定各點顯著性。",
+  "next_step": "查勘誤或原始採血紀錄，釐清前處理天數、表列單位及各百分比的時點。不得將正文四個百分比依序填入五個時點，亦不可沿用大鼠 AUC。"
+}

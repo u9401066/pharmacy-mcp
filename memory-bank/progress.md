@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+[證據包 2026.12.15.8](../docs/architecture/ddi-evidence.md#statin-table)逐格比對第 6 頁表 1 與 XML T1。四種分析物、兩組、五個採樣時間均一致。保留圖表與正文疑義，原始研究連結仍為 131/138。
+
 [證據包 2026.12.15.7](../docs/antibiotic-handoff.md#antibiotic-follow-up)逐項重播基線 30 筆、七張藥證和五種機制。三種前驅藥保留轉化條件，五張已註銷藥證分列。固定成分候選仍為 53/82，v5 報告逐位元相同。
 
 [證據包 2026.12.15.6](../docs/antibiotic-handoff.md#vials-and-syringes)重播 37 張藥證和 28 組查詢。每瓶規格 74 → 85 組，另列三組針筒。82 筆中有成分候選 53、僅有標示 7、兩者皆缺 22，未遺失候選。

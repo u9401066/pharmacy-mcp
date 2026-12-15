@@ -1245,6 +1245,12 @@ class TaiwanProfileProvider:
                 )
             for claim in result["claims"]:
                 for finding in claim.get("studies", []):
+                    for proof in finding.get("statin_table", {}).get("sources", []):
+                        cite(
+                            "PMID 37251310 · " + proof["locator"],
+                            proof["url"],
+                            proof["sha256"],
+                        )
                     if section := finding.get("statin_time_course"):
                         cite(
                             section["pmcid"] + " · " + section["sections"],

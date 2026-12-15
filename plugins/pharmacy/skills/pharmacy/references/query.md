@@ -120,6 +120,8 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 
 ## Interaction graph
 
+Read statin_table.rows for the two arms at each sampling time. Keep table_unit unknown and report figure axes separately. Flag the conflicting pretreatment durations and leave the narrative percentages unassigned.
+
 For atorvastatin with voriconazole use statin_time_course. The reported 16.89-fold value is a single plasma time point at 24 hours in three patients. Human AUC remains unknown. Never transfer the animal AUC, assign the four metabolite changes to five times or substitute simvastatin. For fluconazole distinguish each statin trial and individual ratios from confidence limits.
 
 When a Taiwan permit has no TFDA 39 row, inspect registration_evidence if present. For 衛署藥製字第034864號 compare the two caffeine codes in candidate_history. Preserve the original code and separate permit numbers. Matching registry names cannot replace a label. Stop at trace_stop and never infer uninterrupted supply, product equivalence or a formulation change date.

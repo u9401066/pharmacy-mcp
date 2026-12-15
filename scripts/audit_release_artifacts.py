@@ -61,6 +61,7 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/tw_vials.json",
     "pharmacy_mcp/data/tw_tablets_20261214.json",
     "pharmacy_mcp/data/tw_vial_equivalents.json",
+    "pharmacy_mcp/data/ddi_statin_table_20261215.json",
     "pharmacy_mcp/data/tw_antibiotic_followup_20261215.json",
     "pharmacy_mcp/data/tw_vials_panels_20261215.json",
     "pharmacy_mcp/data/tw_vials_hydrate_20261215.json",

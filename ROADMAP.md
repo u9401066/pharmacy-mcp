@@ -10,7 +10,7 @@ Updated: 2026-12-15
 
 [30 項基線缺口](docs/antibiotic-handoff.md#antibiotic-follow-up)已逐一重播，仍有 29/82 筆缺候選。11 筆學名中一筆僅見前驅藥，十筆需補異名或新成分碼。下次 TFDA 更新按成分、主碼、列名及註銷日比對。另追 041013 的版本與單位差異。
 
-[抗黴菌藥與 statin](docs/architecture/ddi-evidence.md#azole-statin)已區分人體濃度與動物 AUC。再查原表代謝物時點、兩篇限摘要試驗及七組缺口的原報告。
+[抗黴菌藥與 statin](docs/architecture/ddi-evidence.md#azole-statin)已區分人體濃度與動物 AUC。已核實[表 1 五個時點](docs/architecture/ddi-evidence.md#statin-table)。待查圖表天數矛盾的勘誤、兩篇限摘要試驗及七組缺口的原報告。
 
 [登記名單核對](docs/curation.md#registry-names)完成 26 張缺連結者的逐列對照。分開追查四段成分碼差異、未配對舊證及核准變更文件。
 
