@@ -4,6 +4,8 @@ Updated: 2026-12-15
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[原始碼包](../docs/curation.md#release-compression)釘選 r12 第 94 版差異與終點、電子仿單選樣和兩份 v4 報告。更新時同步檢查打包清單及來源比對。
+
 [第 026737 號](../docs/antibiotic-handoff.md#meropenem-hydrate)兩種規格均有仿單，500 mg 包裝仍未知。七份待核及三份電子仿單衝突分列，另有一份 PDF 規格衝突。
 
 [逐瓶規格](../docs/antibiotic-handoff.md#vial-discovery)保留整證停止條件。追查 046544、049655、058266、041013 核定原件。藥證群組 171 張及研究缺口未變。

@@ -111,6 +111,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [建置流程](docs/curation.md#release-compression)逐檔核對 wheel，並比對整份原始碼 tar。安裝端沿用標準 ZIP 與 gzip。
 
+原始碼包保留 r12 第 94 版案例與終點報告及第 4 版抗生素重播基線。較早報告可從 Git 或文件網站取得。
+
 [套件快速入門](PACKAGE.md) · [English](README.md) · [說明網站](https://u9401066.github.io/pharmacy-mcp/) · [架構](ARCHITECTURE.md) · [連接器指南](docs/connectors.md)
 
 [安裝 Codex／Claude Code Plugin、建立藥品圖譜與追蹤公告](docs/agent-plugin.md)

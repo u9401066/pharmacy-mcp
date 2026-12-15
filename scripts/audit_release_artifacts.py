@@ -321,6 +321,20 @@ def main() -> int:
         names = archive.getnames()
         metadata = _read_sdist_metadata(archive, names)
         audits = f"{ARTIFACT_STEM}-{expected_version}/docs/architecture/audits/"
+        for file in (
+            "tw-20261214-cases-delta-r12-v94.json",
+            "tw-20261214-endpoints-r12-v94.json",
+            "tw-20261215-vial-selection.json",
+            "tw-antibiotics-r12-v4.json",
+            "tw-vials-r12-v4.json",
+        ):
+            if (
+                names.count(audits + file) != 1
+                or not (stream := archive.extractfile(audits + file))
+                or stream.read()
+                != (PROJECT_ROOT / "docs/architecture/audits" / file).read_bytes()
+            ):
+                errors.append(f"Missing or changed audit baseline: {file}")
         # The private worklist must be reproducible without shipping it.
         for file in (
             "curation.py",
@@ -330,6 +344,8 @@ def main() -> int:
             "tw_antibiotic_handoff.py",
             "tw_antibiotic_replay.py",
             "tw_tablets_replay.py",
+            "tw_vial_replay.py",
+            "tw_small_products.py",
             "tw_insert_history.py",
             "tw_leads.py",
             "ddi_label_history.py",

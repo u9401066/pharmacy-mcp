@@ -123,6 +123,8 @@ Interaction lookups expose `open_questions` with reasons and next steps. A linke
 
 The [build hook](docs/curation.md#release-compression) checks every wheel member and the entire source tar before replacing an archive. Installed clients still read standard ZIP and gzip files.
 
+The source package includes the r12 v94 case and endpoint reports and the v4 antibiotic replay baselines. Earlier reports remain in Git and on the documentation site.
+
 [Package quickstart](PACKAGE.md) · [繁體中文](README.zh-TW.md) · [Documentation](https://u9401066.github.io/pharmacy-mcp/) · [Architecture](ARCHITECTURE.md) · [Connector guide](docs/connectors.md)
 
 [Agent plugin, local snapshots and lifecycle evidence](docs/agent-plugin.md) · Codex and Claude Code
