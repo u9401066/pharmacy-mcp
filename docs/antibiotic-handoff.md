@@ -1,5 +1,38 @@
 # 抗生素藥物識別交接
 
+## Meropenem hydrate
+
+**登記的 570 mg 能當成 570 mg 的 meropenem 規格嗎？** 衛部藥輸字第026737號的 TFDA 43 含量描述與[電子仿單第 1.1 節](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026737號)明列相當的無水活性量。依原件逐列連結，不從分子量或比例推算。
+
+| TFDA 43 列號 | 每瓶三水合物登記量 | 每瓶無水活性量 | [這份包裝](https://mcp.fda.gov.tw/insert/lablefiles/dbca29c8-dc0c-454d-b1d9-e77e21464408_2?c=2)可支持的規格 |
+|---|---:|---:|---|
+| 110894 | 570 mg | 500 mg | 未確認，package_match 為 null |
+| 110895 | 1,140 mg | 1,000 mg | 首頁標示 1 g，package_match 為 true |
+
+```jsonl
+{"query":"衛部藥輸字第026737號","sources":["tw-graph"],"context":{"system":"permit","scope":"listed"}}
+{"query":"J01DH02","sources":["tw-graph"],"context":{"system":"atc","scope":"listed","expected_ingredients":["meropenem"],"vial_mg":{"meropenem":500}}}
+{"query":"J01DH02","sources":["tw-graph"],"context":{"system":"atc","scope":"listed","expected_ingredients":["meropenem"],"vial_mg":{"meropenem":570}}}
+```
+
+讀取 `vial_evidence.presentations` 或分頁找到本證的 `vial_check`。核對 `registered_mg_per_vial`、`active_mg_per_vial` 和 `declaration`。570 與 1,140 都會得到 `no_exact_strength`。只在 1,000 mg 的精確比對附包裝佐證。這些是未獨立覆核的標示觀測，不能解除整證停止、推定現貨或當成劑量建議。
+
+### 重播 2026.12.15.5
+
+從基線 4833558 的 national 本機報告，選出所有藥證都停止的項目。排除已收錄的 13 張逐瓶藥證、非唯一主碼、無成分列或缺有效含量者。保留唯一連結為同證電子仿單者並按證號去重。[24 份原件清單](architecture/audits/tw-20261215-vial-selection.json)包含 13 份每瓶觀測、3 份衝突、1 份既有錠劑與 7 份待核對，逐項附取件時間、指紋與未解原因。另查的第 041013 號為 PDF，單獨計入第四項衝突。
+
+[逐瓶資料](architecture/audits/tw-vials-r12-v4.json)涵蓋 26 張、74 組規格與四張衝突，重播 30 張藥證及 24 組規格查詢。[抗生素目錄](architecture/audits/tw-antibiotics-r12-v4.json)仍為 53/82 筆有成分候選，6 筆僅有標示，23 筆兩者皆缺。
+
+使用下方 v3 的原件目錄，依清單補齊全部 24 份「完整證號.html」和 `mem-box_urls.pdf`。PRIOR_NATIONAL 指向基線 4833558 的 national 本機報告。使用最新程式重新產生兩種目錄模式的本機結果。保留所有舊版檔案。
+
+```sh
+d=docs/architecture/audits
+uv run --locked python scripts/tw_vial_replay.py "$VERIFY" .cache/tw/r12.db .cache/vials-v4.json --selection "$d/tw-20261215-vial-selection.json" "$PRIOR_NATIONAL"
+uv run --locked python scripts/tw_antibiotic_replay.py .cache/p10/atc .cache/p78/verified/tfda-43.csv .cache/tw/r12.db .cache/abx-v4.json --compare-modes .cache/strict-r12.json .cache/national-r12.json --prior-national "$PRIOR_NATIONAL"
+cmp .cache/vials-v4.json "$d/tw-vials-r12-v4.json"
+cmp .cache/abx-v4.json "$d/tw-antibiotics-r12-v4.json"
+```
+
 ## Vial discovery
 
 **同張藥證列出六筆成分，能把任兩筆組成一瓶嗎？** 衛署藥製字第057762號的[電子仿單](https://mcp.fda.gov.tw/exportpdf/衛署藥製字第057762號)第 1.1 節按規格分欄。TFDA 43 有六列。以下兩個數字均為每瓶活性量，供辨識規格，不代表給藥劑量。
@@ -34,7 +67,7 @@
 
 [逐瓶重播](architecture/audits/tw-vials-r12-v3.json)涵蓋 22 組指定規格查詢和 29 張藥證查詢。可列每瓶含量的藥證由 13 增至 25 張，規格由 35 增至 72 組，另保留四張衝突。結構化讀值由 Agent 核對，未獨立覆核。原件指紋僅能驗證所用版本。沒有把不同時間的取件視為同時生效。
 
-保留基線提交 4833558 在同一份下游目錄產生的 national 稽核於本機。依下節準備 ATC 原頁、TFDA 43 匯出與兩種新模式的本機結果。沿用原逐瓶驗收目錄，依 `tw_vials_20261215.json` 新增 15 份「完整證號.html」，另存第 041013 號仿單為 `caz-insert_urls.pdf`、包裝為 `caz-box_urls.pdf`。若原件改版，另存新批次再核對。目錄資料及 PDF 不進 Git。
+以下 v3 指令以提交 46eb0f1 執行。保留基線提交 4833558 在同一份下游目錄產生的 national 稽核於本機。依下節準備 ATC 原頁、TFDA 43 匯出與兩種新模式的本機結果。沿用原逐瓶驗收目錄，依 `tw_vials_20261215.json` 新增 15 份「完整證號.html」，另存第 041013 號仿單為 `caz-insert_urls.pdf`、包裝為 `caz-box_urls.pdf`。若原件改版，另存新批次再核對。目錄資料及 PDF 不進 Git。
 
 ```sh
 uv run --locked python scripts/tw_vial_replay.py "$VERIFY" .cache/tw/r12.db .cache/vials-v3.json
@@ -79,7 +112,7 @@ cmp .cache/tablets-query.json docs/architecture/audits/tw-tablets-r12.json
 
 ## Compare modes
 
-以下為 4833558 的重播指令和預期結果。新版本請依上節加入舊版報告，再與 v3 比對。
+以下為 4833558 的重播指令和預期結果。新版本依上方對應版本的說明加入舊版報告並比對。
 
 如果下游學名已知，但分類碼缺漏，獨立核對分類能找回多少台灣成分候選？[r12 實測](architecture/audits/tw-antibiotics-r12-modes.json)使用同一份下游目錄、139 筆 TFDA 成分對照、37 筆 ATC 來源及健保 r2。兩種模式都檢查藥證成分。差異在於是否允許已收錄的精確學名使用獨立分類來源。
 

@@ -640,3 +640,64 @@ def test_label_only_is_never_added_to_ingredient_candidates():
     latest["summary"]["graph"] = "changed"
     with pytest.raises(ValueError, match="Incompatible"):
         compare(previous, latest)
+
+
+def test_hydrate_registration_is_not_a_strength_or_shared_package():
+    from pharmacy_mcp.domain.models.tw_vials import HydrateVial
+    from pharmacy_mcp.infrastructure.storage.tw_antibiotic import vocabulary
+    from pharmacy_mcp.infrastructure.storage.tw_graph import load_vials
+
+    permit = "衛部藥輸字第026737號"
+    catalog, _ = load_vials()
+    entry = catalog.permits[permit]
+    terms = vocabulary()["terms"]
+    edges = [
+        {
+            "source": 39,
+            "attributes": {
+                "insert_urls": [entry.document.url],
+                "box_urls": [entry.package.url],
+            },
+        },
+        {"source": 41, "attributes": {"主或次項": "主", "代碼": "J01DH02"}},
+    ]
+    for n, amount, active in [
+        (110894, "570.000000", "500 mg"),
+        (110895, "1140.000000", "1 g"),
+    ]:
+        edges.append(
+            {
+                "source": 43,
+                "row": n,
+                "attributes": {
+                    "成分代碼": "0812010110",
+                    "成分名稱": "MEROPENEM TRIHYDRATE",
+                    "含量": amount,
+                    "含量單位": "MG",
+                    "含量描述": f"(corresponding to anhydrous Meropenem....{active})",
+                    "處方標示": "Each vial contains:",
+                },
+            }
+        )
+    product = {"permit": permit, "edges_truncated": False, "edges": edges}
+
+    def query(mg):
+        return catalog.check(product, entry.atc, {"meropenem": mg}, terms)
+
+    assert query(500)["registered_mg_per_vial"] == 570
+    assert query(500)["package_match"] is None and "package" not in query(500)
+    assert query(1000)["registered_mg_per_vial"] == 1140
+    assert query(1000)["package"]["sha256"] == entry.package.sha256
+    for mg in [570, 1140]:
+        assert query(mg)["reason"] == "no_exact_strength"
+    for key, value in [
+        ("package_match", True),
+        ("registered_mg", 500),
+        ("declaration", "500 mg"),
+    ]:
+        data = entry.model_dump()
+        data["groups"][0][key] = value
+        with pytest.raises(ValueError):
+            HydrateVial.model_validate(data)
+    edges[-1]["attributes"]["含量描述"] = ""
+    assert query(500)["status"] == "stop"

@@ -4,6 +4,8 @@ Updated: 2026-12-15
 
 ## 長期目標
 
+[24 份仿單](docs/architecture/audits/tw-20261215-vial-selection.json)尚有七份待核對。追查 026737 的 500 mg 包裝，另核 020144 的兩組鹽重、024790 的三種效價和五份圖文標示。
+
 [逐瓶核對](docs/antibiotic-handoff.md#vial-discovery)後尚有 29/82 筆未取得成分候選。先追三項單位及規格差異和第 041013 號各規格的版本，另外核對 11 筆待查學名。
 
 [抗黴菌藥與 statin](docs/architecture/ddi-evidence.md#azole-statin)已區分人體濃度與動物 AUC。再查原表代謝物時點、兩篇限摘要試驗及七組缺口的原報告。

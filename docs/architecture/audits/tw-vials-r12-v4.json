@@ -1,0 +1,605 @@
+{
+  "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3",
+  "vial_sha256": "a1baca40910fc49cf05f7ca294b0af0d098d38cd077d323ea9273dfe9c0b015d",
+  "permit_discovery": {
+    "衛署藥製字第036751號": "label_presentations",
+    "衛署藥製字第037741號": "label_presentations",
+    "衛署藥製字第038615號": "label_presentations",
+    "衛署藥製字第039940號": "label_presentations",
+    "衛署藥製字第045704號": "label_presentations",
+    "衛署藥製字第046687號": "label_presentations",
+    "衛署藥製字第051036號": "label_presentations",
+    "衛署藥製字第055966號": "label_presentations",
+    "衛署藥製字第056759號": "label_presentations",
+    "衛署藥輸字第020971號": "label_presentations",
+    "衛署藥製字第049375號": "label_presentations",
+    "衛署藥製字第055110號": "label_presentations",
+    "衛部藥輸字第029036號": "label_presentations",
+    "衛署藥製字第034329號": "label_presentations",
+    "衛署藥製字第041754號": "label_presentations",
+    "衛署藥製字第042091號": "label_presentations",
+    "衛署藥製字第049155號": "label_presentations",
+    "衛署藥製字第050063號": "label_presentations",
+    "衛署藥製字第050081號": "label_presentations",
+    "衛署藥製字第050256號": "label_presentations",
+    "衛署藥製字第050343號": "label_presentations",
+    "衛署藥製字第055264號": "label_presentations",
+    "衛署藥製字第055892號": "label_presentations",
+    "衛署藥製字第052553號": "label_presentations",
+    "衛署藥製字第057762號": "label_presentations",
+    "衛部藥輸字第026737號": "label_presentations",
+    "衛署藥製字第046544號": "unit_conflict",
+    "衛署藥製字第049655號": "unconfirmed_strength",
+    "衛部藥製字第058266號": "equivalence_conflict",
+    "衛署藥製字第041013號": "presentation_scope"
+  },
+  "examples": [
+    {
+      "atc": "J01DD04",
+      "vial_mg": {
+        "ceftriaxone": 250
+      },
+      "listed": 20,
+      "matches": {
+        "衛署藥製字第034329號": {
+          "ceftriaxone": 11717
+        },
+        "衛署藥製字第036751號": {
+          "ceftriaxone": 4213
+        },
+        "衛署藥製字第037741號": {
+          "ceftriaxone": 19259
+        },
+        "衛署藥製字第038615號": {
+          "ceftriaxone": 51188
+        },
+        "衛署藥製字第039940號": {
+          "ceftriaxone": 105958
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 15
+      }
+    },
+    {
+      "atc": "J01DD04",
+      "vial_mg": {
+        "ceftriaxone": 2000
+      },
+      "listed": 20,
+      "matches": {
+        "衛署藥製字第034329號": {
+          "ceftriaxone": 11718
+        },
+        "衛署藥製字第036751號": {
+          "ceftriaxone": 4214
+        },
+        "衛署藥製字第037741號": {
+          "ceftriaxone": 19262
+        },
+        "衛署藥製字第038615號": {
+          "ceftriaxone": 51191
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 15,
+        "no_exact_strength": 1
+      }
+    },
+    {
+      "atc": "J01DD04",
+      "vial_mg": {
+        "ceftriaxone": 1000
+      },
+      "listed": 20,
+      "matches": {
+        "衛署藥製字第034329號": {
+          "ceftriaxone": 11719
+        },
+        "衛署藥製字第036751號": {
+          "ceftriaxone": 4215
+        },
+        "衛署藥製字第037741號": {
+          "ceftriaxone": 19261
+        },
+        "衛署藥製字第038615號": {
+          "ceftriaxone": 51190
+        },
+        "衛署藥製字第039940號": {
+          "ceftriaxone": 105960
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 15
+      }
+    },
+    {
+      "atc": "J01DD04",
+      "vial_mg": {
+        "ceftriaxone": 500
+      },
+      "listed": 20,
+      "matches": {
+        "衛署藥製字第034329號": {
+          "ceftriaxone": 11720
+        },
+        "衛署藥製字第036751號": {
+          "ceftriaxone": 4216
+        },
+        "衛署藥製字第037741號": {
+          "ceftriaxone": 19260
+        },
+        "衛署藥製字第038615號": {
+          "ceftriaxone": 51189
+        },
+        "衛署藥製字第039940號": {
+          "ceftriaxone": 105959
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 15
+      }
+    },
+    {
+      "atc": "J01CR05",
+      "vial_mg": {
+        "piperacillin": 2000,
+        "tazobactam": 250
+      },
+      "listed": 16,
+      "matches": {
+        "衛署藥製字第045704號": {
+          "piperacillin": 20056,
+          "tazobactam": 20057
+        },
+        "衛署藥製字第046687號": {
+          "piperacillin": 43701,
+          "tazobactam": 43702
+        },
+        "衛署藥製字第049375號": {
+          "piperacillin": 5108,
+          "tazobactam": 5109
+        },
+        "衛署藥製字第051036號": {
+          "piperacillin": 35182,
+          "tazobactam": 35183
+        },
+        "衛署藥製字第055110號": {
+          "piperacillin": 51579,
+          "tazobactam": 51580
+        },
+        "衛署藥製字第055966號": {
+          "piperacillin": 60133,
+          "tazobactam": 60134
+        },
+        "衛署藥製字第056759號": {
+          "piperacillin": 60351,
+          "tazobactam": 60352
+        },
+        "衛署藥輸字第020971號": {
+          "piperacillin": 117473,
+          "tazobactam": 117474
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 8
+      }
+    },
+    {
+      "atc": "J01CR05",
+      "vial_mg": {
+        "piperacillin": 4000,
+        "tazobactam": 500
+      },
+      "listed": 16,
+      "matches": {
+        "衛署藥製字第045704號": {
+          "piperacillin": 20058,
+          "tazobactam": 20059
+        },
+        "衛署藥製字第046687號": {
+          "piperacillin": 43703,
+          "tazobactam": 43704
+        },
+        "衛署藥製字第049375號": {
+          "piperacillin": 5110,
+          "tazobactam": 5111
+        },
+        "衛署藥製字第051036號": {
+          "piperacillin": 35184,
+          "tazobactam": 35185
+        },
+        "衛署藥製字第055110號": {
+          "piperacillin": 51581,
+          "tazobactam": 51582
+        },
+        "衛署藥製字第055966號": {
+          "piperacillin": 60135,
+          "tazobactam": 60136
+        },
+        "衛署藥製字第056759號": {
+          "piperacillin": 60353,
+          "tazobactam": 60354
+        },
+        "衛署藥輸字第020971號": {
+          "piperacillin": 117475,
+          "tazobactam": 117476
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 8
+      }
+    },
+    {
+      "atc": "J01CR05",
+      "vial_mg": {
+        "piperacillin": 3000,
+        "tazobactam": 375
+      },
+      "listed": 16,
+      "matches": {
+        "衛署藥製字第049375號": {
+          "piperacillin": 5112,
+          "tazobactam": 5113
+        },
+        "衛署藥製字第055110號": {
+          "piperacillin": 51583,
+          "tazobactam": 51584
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 8,
+        "no_exact_strength": 6
+      }
+    },
+    {
+      "atc": "J01CR05",
+      "vial_mg": {
+        "piperacillin": 36000,
+        "tazobactam": 4500
+      },
+      "listed": 16,
+      "matches": {
+        "衛署藥製字第049375號": {
+          "piperacillin": 5114,
+          "tazobactam": 5115
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 8,
+        "no_exact_strength": 7
+      }
+    },
+    {
+      "atc": "J01DF51",
+      "vial_mg": {
+        "avibactam": 500,
+        "aztreonam": 1500
+      },
+      "listed": 1,
+      "matches": {
+        "衛部藥輸字第029036號": {
+          "aztreonam": 56563,
+          "avibactam": 56564
+        }
+      },
+      "stops": {}
+    },
+    {
+      "atc": "J01DD02",
+      "vial_mg": {
+        "ceftazidime": 500
+      },
+      "listed": 13,
+      "matches": {
+        "衛署藥製字第041754號": {
+          "ceftazidime": 43542
+        },
+        "衛署藥製字第042091號": {
+          "ceftazidime": 59605
+        },
+        "衛署藥製字第050081號": {
+          "ceftazidime": 13008
+        },
+        "衛署藥製字第055892號": {
+          "ceftazidime": 51822
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 8,
+        "presentation_scope": 1
+      }
+    },
+    {
+      "atc": "J01DD02",
+      "vial_mg": {
+        "ceftazidime": 1000
+      },
+      "listed": 13,
+      "matches": {
+        "衛署藥製字第041754號": {
+          "ceftazidime": 43543
+        },
+        "衛署藥製字第042091號": {
+          "ceftazidime": 59606
+        },
+        "衛署藥製字第050081號": {
+          "ceftazidime": 13009
+        },
+        "衛署藥製字第055892號": {
+          "ceftazidime": 51823
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 8,
+        "presentation_scope": 1
+      }
+    },
+    {
+      "atc": "J01DD02",
+      "vial_mg": {
+        "ceftazidime": 2000
+      },
+      "listed": 13,
+      "matches": {
+        "衛署藥製字第041754號": {
+          "ceftazidime": 43544
+        },
+        "衛署藥製字第042091號": {
+          "ceftazidime": 59607
+        },
+        "衛署藥製字第050081號": {
+          "ceftazidime": 13010
+        },
+        "衛署藥製字第055892號": {
+          "ceftazidime": 51824
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 8,
+        "presentation_scope": 1
+      }
+    },
+    {
+      "atc": "J01DH02",
+      "vial_mg": {
+        "meropenem": 250
+      },
+      "listed": 18,
+      "matches": {
+        "衛署藥製字第049155號": {
+          "meropenem": 106557
+        },
+        "衛署藥製字第050063號": {
+          "meropenem": 12990
+        },
+        "衛署藥製字第050256號": {
+          "meropenem": 35085
+        },
+        "衛署藥製字第050343號": {
+          "meropenem": 35105
+        },
+        "衛署藥製字第055264號": {
+          "meropenem": 51665
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 11,
+        "equivalence_conflict": 1,
+        "no_exact_strength": 1
+      }
+    },
+    {
+      "atc": "J01DH02",
+      "vial_mg": {
+        "meropenem": 500
+      },
+      "listed": 18,
+      "matches": {
+        "衛署藥製字第049155號": {
+          "meropenem": 106558
+        },
+        "衛署藥製字第050063號": {
+          "meropenem": 12991
+        },
+        "衛署藥製字第050256號": {
+          "meropenem": 35086
+        },
+        "衛署藥製字第050343號": {
+          "meropenem": 35106
+        },
+        "衛署藥製字第055264號": {
+          "meropenem": 51666
+        },
+        "衛部藥輸字第026737號": {
+          "meropenem": 110894
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 11,
+        "equivalence_conflict": 1
+      }
+    },
+    {
+      "atc": "J01DH02",
+      "vial_mg": {
+        "meropenem": 1000
+      },
+      "listed": 18,
+      "matches": {
+        "衛署藥製字第049155號": {
+          "meropenem": 106559
+        },
+        "衛署藥製字第050256號": {
+          "meropenem": 35087
+        },
+        "衛署藥製字第050343號": {
+          "meropenem": 35107
+        },
+        "衛署藥製字第055264號": {
+          "meropenem": 51667
+        },
+        "衛部藥輸字第026737號": {
+          "meropenem": 110895
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 11,
+        "no_exact_strength": 1,
+        "equivalence_conflict": 1
+      }
+    },
+    {
+      "atc": "J01DD02",
+      "vial_mg": {
+        "ceftazidime": 250
+      },
+      "listed": 13,
+      "matches": {
+        "衛署藥製字第055892號": {
+          "ceftazidime": 51821
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 8,
+        "presentation_scope": 1,
+        "no_exact_strength": 3
+      }
+    },
+    {
+      "atc": "J01CR01",
+      "vial_mg": {
+        "ampicillin": 500,
+        "sulbactam": 250
+      },
+      "listed": 14,
+      "matches": {
+        "衛署藥製字第052553號": {
+          "ampicillin": 43966,
+          "sulbactam": 43967
+        },
+        "衛署藥製字第057762號": {
+          "ampicillin": 75925,
+          "sulbactam": 75926
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 10,
+        "unit_conflict": 1,
+        "unconfirmed_strength": 1
+      }
+    },
+    {
+      "atc": "J01CR01",
+      "vial_mg": {
+        "ampicillin": 1000,
+        "sulbactam": 500
+      },
+      "listed": 14,
+      "matches": {
+        "衛署藥製字第052553號": {
+          "ampicillin": 43968,
+          "sulbactam": 43969
+        },
+        "衛署藥製字第057762號": {
+          "ampicillin": 75927,
+          "sulbactam": 75928
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 10,
+        "unit_conflict": 1,
+        "unconfirmed_strength": 1
+      }
+    },
+    {
+      "atc": "J01CR01",
+      "vial_mg": {
+        "ampicillin": 2000,
+        "sulbactam": 1000
+      },
+      "listed": 14,
+      "matches": {
+        "衛署藥製字第052553號": {
+          "ampicillin": 43970,
+          "sulbactam": 43971
+        },
+        "衛署藥製字第057762號": {
+          "ampicillin": 75929,
+          "sulbactam": 75930
+        }
+      },
+      "stops": {
+        "no_vial_evidence": 10,
+        "unit_conflict": 1,
+        "unconfirmed_strength": 1
+      }
+    },
+    {
+      "atc": "J01CR05",
+      "vial_mg": {
+        "piperacillin": 2000,
+        "tazobactam": 500
+      },
+      "listed": 16,
+      "matches": {},
+      "stops": {
+        "no_vial_evidence": 8,
+        "no_exact_strength": 8
+      }
+    },
+    {
+      "atc": "J01DF51",
+      "vial_mg": {
+        "avibactam": 542,
+        "aztreonam": 1500
+      },
+      "listed": 1,
+      "matches": {},
+      "stops": {
+        "no_exact_strength": 1
+      }
+    },
+    {
+      "atc": "J01CR01",
+      "vial_mg": {
+        "ampicillin": 500,
+        "sulbactam": 500
+      },
+      "listed": 14,
+      "matches": {},
+      "stops": {
+        "no_vial_evidence": 10,
+        "unit_conflict": 1,
+        "unconfirmed_strength": 1,
+        "no_exact_strength": 2
+      }
+    },
+    {
+      "atc": "J01DH02",
+      "vial_mg": {
+        "meropenem": 570
+      },
+      "listed": 18,
+      "matches": {},
+      "stops": {
+        "no_vial_evidence": 11,
+        "no_exact_strength": 6,
+        "equivalence_conflict": 1
+      }
+    },
+    {
+      "atc": "J01DH02",
+      "vial_mg": {
+        "meropenem": 1140
+      },
+      "listed": 18,
+      "matches": {},
+      "stops": {
+        "no_vial_evidence": 11,
+        "no_exact_strength": 6,
+        "equivalence_conflict": 1
+      }
+    }
+  ]
+}

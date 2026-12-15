@@ -4,6 +4,8 @@ Updated: 2026-12-15
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[第 026737 號](../docs/antibiotic-handoff.md#meropenem-hydrate)兩種規格均有仿單，500 mg 包裝仍未知。七份待核及三份電子仿單衝突分列，另有一份 PDF 規格衝突。
+
 [逐瓶規格](../docs/antibiotic-handoff.md#vial-discovery)保留整證停止條件。追查 046544、049655、058266、041013 核定原件。藥證群組 171 張及研究缺口未變。
 
 [證據包 2026.12.15.3](../docs/architecture/ddi-evidence.md#azole-statin)七組仍未連結。仍待核對 PMC10213937 表 1，正文四個代謝物降幅不能指定給五個時點。台灣固定群組仍有 171 張未解。

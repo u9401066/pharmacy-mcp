@@ -28,6 +28,7 @@ from pharmacy_mcp.domain.models.tw_graph import (
 )
 from pharmacy_mcp.domain.models.tw_tablets import TabletCatalog
 from pharmacy_mcp.domain.models.tw_vials import (
+    HydrateBatch,
     VialCatalog,
     VialExpansion,
     VialSupplement,
@@ -111,12 +112,21 @@ def load_vials() -> tuple[VialCatalog, str]:
         or prior.keys() & extension.permits.keys()
     ):
         raise ValueError("Changed vial evidence expansion")
+    raw_hydrate = read_batch("tw_vials_hydrate_20261215.json")
+    hydrate = HydrateBatch.model_validate_json(raw_hydrate)
+    final = hashlib.sha256(raw_hydrate).hexdigest()
+    if (
+        final != "a1baca40910fc49cf05f7ca294b0af0d098d38cd077d323ea9273dfe9c0b015d"
+        or hydrate.base_sha256 != current
+        or hydrate.permits.keys() & (prior.keys() | extension.permits.keys())
+    ):
+        raise ValueError("Changed hydrate source or duplicate permit")
     return VialCatalog(
-        schema_id=extension.schema_id,
+        schema_id=hydrate.schema_id,
         exports=catalog.exports,
-        permits={**prior, **extension.permits},
+        permits={**prior, **extension.permits, **hydrate.permits},
         conflicts=extension.conflicts,
-    ), current
+    ), final
 
 
 def fetch_sources(folder: Path, *, quarantine: bool = False) -> None:

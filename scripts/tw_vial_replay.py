@@ -9,7 +9,12 @@ from pathlib import Path
 
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.config import settings
-from pharmacy_mcp.domain.models.tw_vials import EquivalentVial, Page, SectionVial
+from pharmacy_mcp.domain.models.tw_vials import (
+    EquivalentVial,
+    HydrateVial,
+    Page,
+    SectionVial,
+)
 from pharmacy_mcp.infrastructure.storage.tw_graph import load_vials
 from pharmacy_mcp.infrastructure.storage.tw_label_html import _Anchors
 
@@ -36,6 +41,14 @@ def verify_pages(catalog, folder):
             != entry.section_sha256
         ):
             raise ValueError(f"Changed section for {permit}")
+        if isinstance(entry, HydrateVial):
+            box = (folder / "mem-box_urls.pdf").read_bytes()
+            text = extract(permit, payload)
+            if hashlib.sha256(box).hexdigest() != entry.package.sha256 or any(
+                "相當於" + amount + "之anhydrousmeropenem" not in text
+                for amount in ("500毫克", "1公克")
+            ):
+                raise ValueError("Changed meropenem package or declaration")
         if isinstance(entry, EquivalentVial):
             prior = (folder / f"vial-prior-{permit}.html").read_bytes()
             package = (folder / f"vial-panel-{permit}.pdf").read_bytes()
@@ -74,6 +87,8 @@ async def replay(catalog):
     requests["J01CR05", (("piperacillin", 2000), ("tazobactam", 500))] = {}
     requests["J01DF51", (("avibactam", 542), ("aztreonam", 1500))] = {}
     requests["J01CR01", (("ampicillin", 500), ("sulbactam", 500))] = {}
+    for mass in (570, 1140):
+        requests["J01DH02", (("meropenem", mass),)] = {}
     discovery = {}
     for permit, entry in {**catalog.permits, **catalog.conflicts}.items():
         reply = await harness.query(
@@ -90,9 +105,22 @@ async def replay(catalog):
         ):
             raise ValueError("Missing permit source or qualification")
         if permit in catalog.permits:
-            if evidence["status"] != "label_presentations" or evidence[
-                "presentations"
-            ] != [{"active_mg_per_vial": g.mg, "rows": g.rows} for g in entry.groups]:
+            groups = [
+                {"active_mg_per_vial": g.mg, "rows": g.rows} for g in entry.groups
+            ]
+            if isinstance(entry, HydrateVial):
+                for group, source in zip(groups, entry.groups, strict=True):
+                    group.update(
+                        registered_mg_per_vial=source.registered_mg,
+                        package_match=source.package_match,
+                        declaration=source.declaration,
+                    )
+                if entry.package.sha256 not in {s.version for s in reply.sources}:
+                    raise ValueError("Missing hydrate package")
+            if (
+                evidence["status"] != "label_presentations"
+                or evidence["presentations"] != groups
+            ):
                 raise ValueError("Changed vial grouping")
         elif (
             evidence["status"] != "stop"
@@ -161,6 +189,22 @@ async def replay(catalog):
                         <= {s.version for s in response.sources}
                     ):
                         raise ValueError("Changed salt declaration, sources or stop")
+                    if isinstance(entry, HydrateVial):
+                        mass = dict(items)["meropenem"]
+                        if (
+                            result["registered_mg_per_vial"]
+                            != {500: 570, 1000: 1140}[mass]
+                            or result["package_match"]
+                            is not {500: None, 1000: True}[mass]
+                            or (
+                                entry.package.sha256
+                                in {s.version for s in response.sources}
+                            )
+                            != (mass == 1000)
+                        ):
+                            raise ValueError(
+                                "Hydrate mass or package transferred across strengths"
+                            )
                     matches[permit] = result["rows"]
                 else:
                     stops[result["reason"]] += 1
@@ -187,16 +231,117 @@ async def replay(catalog):
     }
 
 
+def verify_selection(catalog, folder, graph, manifest, prior):
+    """Recreate the eligible electronic-label cohort from the frozen audit."""
+    from contextlib import closing
+
+    from pharmacy_mcp.domain.models.tw_vials import VialDocument
+    from pharmacy_mcp.infrastructure.storage.tw_graph import _edges, connect, metadata
+
+    baseline = prior["summary"]
+    if baseline["mode"] != "national" or (
+        baseline["graph"],
+        baseline["catalog_sha256"],
+        baseline["names_sha256"],
+    ) != (
+        manifest["graph"],
+        manifest["catalog_sha256"],
+        manifest["prior_names_sha256"],
+    ):
+        raise ValueError("Wrong audit baseline")
+    if (
+        hashlib.sha256(
+            json.dumps(
+                sorted(x["catalog_row_sha256"] for x in prior["local_only"])
+            ).encode()
+        ).hexdigest()
+        != baseline["catalog_sha256"]
+    ):
+        raise ValueError("Changed catalog")
+    eligible = set()
+    with closing(connect(graph)) as db:
+        if metadata(db)["snapshot"] != manifest["graph"]:
+            raise ValueError("Changed snapshot")
+        for item in prior["local_only"]:
+            if item["status"] != "all_stopped":
+                continue
+            for row in item["results"]:
+                permit = row["permit"]
+                if (
+                    permit in catalog.permits
+                    and not isinstance(catalog.permits[permit], SectionVial)
+                ) or set(row["reasons"]) & {
+                    "not_unique_primary_atc",
+                    "no_composition",
+                    "missing_or_invalid_quantity",
+                }:
+                    continue
+                product = _edges(db, permit)
+                if not product["edges_truncated"] and [
+                    e["attributes"]["insert_urls"]
+                    for e in product["edges"]
+                    if e["source"] == 39
+                ] == [["https://mcp.fda.gov.tw/exportpdf/" + permit]]:
+                    eligible.add(permit)
+    if eligible != manifest["observations"].keys() or len(eligible) != 24:
+        raise ValueError("Changed selection denominator")
+    for permit, row in manifest["observations"].items():
+        doc = VialDocument.model_validate(row["source"])
+        payload = (folder / (permit + ".html")).read_bytes()
+        anchors = _Anchors()
+        anchors.feed(payload.decode("utf-8-sig"))
+        anchors.close()
+        if (
+            doc.url != "https://mcp.fda.gov.tw/exportpdf/" + permit
+            or hashlib.sha256(payload).hexdigest() != doc.sha256
+            or anchors.permits != [permit]
+        ):
+            raise ValueError("Changed selected label")
+        target = catalog.permits.get(permit) or catalog.conflicts.get(permit)
+        if target and doc != target.document:
+            raise ValueError("Inconsistent selected source")
+        expected = (
+            "vial"
+            if permit in catalog.permits
+            else "conflict"
+            if permit in catalog.conflicts
+            else "tablet"
+            if permit == "衛署藥輸字第025757號"
+            else "pending"
+        )
+        if row["status"] != expected or (
+            expected in ("pending", "conflict") and not row.get("next_step")
+        ):
+            raise ValueError("Review label disposition")
+    print(
+        "eligible",
+        len(eligible),
+        Counter(x["status"] for x in manifest["observations"].values()),
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pages", type=Path)
     parser.add_argument("snapshot", type=Path, nargs="?")
     parser.add_argument("output", type=Path, nargs="?")
+    parser.add_argument(
+        "--selection", type=Path, nargs=2, metavar=("MANIFEST", "PRIOR_NATIONAL")
+    )
     args = parser.parse_args()
+    if args.selection and not args.snapshot:
+        parser.error("Supply snapshot for selection replay")
     if bool(args.snapshot) != bool(args.output):
         parser.error("Supply both snapshot and output to run harness replay")
     catalog, _ = load_vials()
     verify_pages(catalog, args.pages)
+    if args.selection:
+        verify_selection(
+            catalog,
+            args.pages,
+            args.snapshot,
+            *(json.loads(p.read_bytes()) for p in args.selection),
+        )
     print(
         len(catalog.permits), "TFDA vial entries,", len(catalog.conflicts), "conflicts"
     )

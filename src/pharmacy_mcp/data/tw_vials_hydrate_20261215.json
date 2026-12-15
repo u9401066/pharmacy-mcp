@@ -1,0 +1,53 @@
+{
+  "schema_id": "tw-vials/4",
+  "base_sha256": "fdf13abd4575c8561ef3484b9f24d3258b5e78feaff0dc6ab51571de47a3bc95",
+  "permits": {
+    "衛部藥輸字第026737號": {
+      "atc": "J01DH02",
+      "rows_sha256": "36255e43102ddce616c60997cdaa9facfb1af1dcbf0e1681130f20f12925d8d4",
+      "document": {
+        "jurisdiction": "TW",
+        "effective_on": null,
+        "observed_at": "2026-12-15T07:10:49.349981+00:00",
+        "url": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026737號",
+        "sha256": "9114b86d3e2fc5409b117073ef8a96a7058a8b8c59a0864482d3477ce8101a06",
+        "section": "1.1"
+      },
+      "section_sha256": "9f4e10f6cdba095aa3780e9d001b7ddb101ef4787662f5cb904d435dce8174aa",
+      "package": {
+        "jurisdiction": "TW",
+        "effective_on": null,
+        "observed_at": "2026-12-15T07:21:05.331508+00:00",
+        "url": "https://mcp.fda.gov.tw/insert/lablefiles/dbca29c8-dc0c-454d-b1d9-e77e21464408_2?c=2",
+        "sha256": "74fb410ecb32702d9839e19b4f7d45ab48846d2538016a751c5c48e799e5cdd7",
+        "section": "p.1"
+      },
+      "registered_form": "MEROPENEM TRIHYDRATE",
+      "active_form": "anhydrous meropenem",
+      "groups": [
+        {
+          "rows": {
+            "meropenem": 110894
+          },
+          "mg": {
+            "meropenem": 500
+          },
+          "registered_mg": 570,
+          "declaration": "(corresponding to anhydrous Meropenem....500 mg)",
+          "package_match": null
+        },
+        {
+          "rows": {
+            "meropenem": 110895
+          },
+          "mg": {
+            "meropenem": 1000
+          },
+          "registered_mg": 1140,
+          "declaration": "(corresponding to anhydrous Meropenem....1 g)",
+          "package_match": true
+        }
+      ]
+    }
+  }
+}

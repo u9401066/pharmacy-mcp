@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from collections.abc import Sequence
 from decimal import Decimal
 from typing import Annotated, Any, Literal
 
@@ -52,7 +53,7 @@ class VialEvidence(Strict):
     atc: str = Field(pattern=r"^[A-Z][0-9]{2}[A-Z]{2}[0-9]{2}$")
     rows_sha256: Digest
     document: VialDocument
-    groups: list[Presentation] = Field(min_length=2)
+    groups: Sequence[Presentation] = Field(min_length=2)
 
     @model_validator(mode="after")
     def unique(self) -> VialEvidence:
@@ -114,6 +115,43 @@ class Page(Document):
     section: Literal["p.1"]
 
 
+class HydratePresentation(Presentation):
+    registered_mg: Positive
+    declaration: str
+    package_match: Literal[True] | None
+
+
+class HydrateVial(SectionVial):
+    package: Page
+    registered_form: Literal["MEROPENEM TRIHYDRATE"]
+    active_form: Literal["anhydrous meropenem"]
+    groups: list[HydratePresentation] = Field(min_length=2, max_length=2)
+
+    @model_validator(mode="after")
+    def verify_bases(self) -> HydrateVial:
+        if self.atc != "J01DH02" or not self.package.url.startswith(
+            "https://mcp.fda.gov.tw/insert/lablefiles/"
+        ):
+            raise ValueError("Invalid hydrate evidence")
+        for g in self.groups:
+            if (g.mg != {"meropenem": 500} and g.mg != {"meropenem": 1000}) or (
+                g.registered_mg,
+                g.declaration,
+                g.package_match,
+            ) != {
+                500: (570, "(corresponding to anhydrous Meropenem....500 mg)", None),
+                1000: (1140, "(corresponding to anhydrous Meropenem....1 g)", True),
+            }[g.mg["meropenem"]]:
+                raise ValueError("Invalid per-vial hydrate declaration")
+        return self
+
+
+class HydrateBatch(Strict):
+    schema_id: Literal["tw-vials/4"]
+    base_sha256: Digest
+    permits: dict[str, HydrateVial] = Field(min_length=1)
+
+
 class VialConflict(Strict):
     atc: str = Field(pattern=r"^[A-Z][0-9]{2}[A-Z]{2}[0-9]{2}$")
     rows_sha256: Digest
@@ -138,15 +176,19 @@ class VialExpansion(Strict):
 
 
 class VialCatalog(Strict):
-    schema_id: Literal["tw-vials/1", "tw-vials/2", "tw-vials/3"]
+    schema_id: Literal["tw-vials/1", "tw-vials/2", "tw-vials/3", "tw-vials/4"]
     conflicts: dict[str, VialConflict] = Field(default_factory=dict)
     exports: dict[str, Digest]
-    permits: dict[str, VialEvidence | EquivalentVial | SectionVial] = Field(
-        min_length=1
+    permits: dict[str, VialEvidence | EquivalentVial | SectionVial | HydrateVial] = (
+        Field(min_length=1)
     )
 
     @model_validator(mode="after")
     def locators(self) -> VialCatalog:
+        if {p for p, v in self.permits.items() if isinstance(v, HydrateVial)} != (
+            {"衛部藥輸字第026737號"} if self.schema_id == "tw-vials/4" else set()
+        ):
+            raise ValueError("Check hydrate permit")
         extra = {p for p, v in self.permits.items() if isinstance(v, EquivalentVial)}
         if extra != (
             {"衛部藥輸字第029036號"} if self.schema_id != "tw-vials/1" else set()
@@ -159,7 +201,7 @@ class VialCatalog(Strict):
         ):
             raise ValueError("Invalid vial source")
         if self.permits.keys() & self.conflicts.keys() or bool(self.conflicts) != (
-            self.schema_id == "tw-vials/3"
+            self.schema_id in ("tw-vials/3", "tw-vials/4")
         ):
             raise ValueError("Conflicting vial outcomes")
         for p, stop in self.conflicts.items():
@@ -235,7 +277,7 @@ class VialCatalog(Strict):
             n for group in evidence.groups for n in group.rows.values()
         }:
             return {"status": "stop", "reason": "vial_source_conflict"}
-        if isinstance(evidence, EquivalentVial) and [
+        if isinstance(evidence, (EquivalentVial, HydrateVial)) and [
             e["attributes"].get("box_urls") for e in edges if e["source"] == 39
         ] != [[evidence.package.url]]:
             return {"status": "stop", "reason": "vial_source_conflict"}
@@ -257,6 +299,16 @@ class VialCatalog(Strict):
                         return {"status": "stop", "reason": "vial_component_conflict"}
                     if is_salt:
                         registered = salt.registered_mg
+                if isinstance(evidence, HydrateVial):
+                    if (
+                        not isinstance(group, HydratePresentation)
+                        or row["成分名稱"] != evidence.registered_form
+                        or row["含量描述"] != group.declaration
+                        or row["含量單位"] != "MG"
+                        or row["處方標示"] != "Each vial contains:"
+                    ):
+                        return {"status": "stop", "reason": "vial_component_conflict"}
+                    registered = group.registered_mg
                 factor = {"GM": 1000, "MG": 1}.get(row["含量單位"])
                 if (
                     terms.get(row["成分代碼"]) != [row["成分名稱"], key]
@@ -276,22 +328,38 @@ class VialCatalog(Strict):
             extra = evidence.model_dump(
                 mode="json", exclude={"document", "atc", "groups", "rows_sha256"}
             )
+        if isinstance(evidence, HydrateVial):
+            extra.update(
+                registered_form=evidence.registered_form,
+                active_form=evidence.active_form,
+            )
+            if match is None or (
+                isinstance(match, HydratePresentation) and match.package_match
+            ):
+                extra["package"] = evidence.package.model_dump(mode="json")
+
+        def amounts(g: Presentation) -> dict[str, Any]:
+            result: dict[str, Any] = {"active_mg_per_vial": g.mg, "rows": g.rows}
+            if isinstance(g, HydratePresentation):
+                result.update(
+                    registered_mg_per_vial=g.registered_mg,
+                    package_match=g.package_match,
+                    declaration=g.declaration,
+                )
+            return result
+
         if wanted is None:
             return {
                 **extra,
                 "status": "label_presentations",
                 "review": "unreviewed",
                 "document": evidence.document.model_dump(mode="json"),
-                "presentations": [
-                    {"active_mg_per_vial": g.mg, "rows": g.rows}
-                    for g in evidence.groups
-                ],
+                "presentations": [amounts(g) for g in evidence.groups],
             }
         assert match is not None
         return {
             **extra,
             "status": "label_strength_match",
-            "rows": match.rows,
-            "active_mg_per_vial": match.mg,
+            **amounts(match),
             "document": evidence.document.model_dump(mode="json"),
         }

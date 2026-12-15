@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- [Evidence 2026.12.15.5](docs/antibiotic-handoff.md#meropenem-hydrate) separates two registered hydrate masses from active meropenem strengths, limits package evidence to 1 g and replays 24 electronic labels.
+
 - [Evidence 2026.12.15.4](docs/antibiotic-handoff.md#vial-discovery) adds 37 per-vial presentations across 12 permits, four explicit stops and one ceftazidime code. The fixed antibiotic catalog gains one ingredient candidate with no losses.
 
 - [Evidence 2026.12.15.3](docs/architecture/ddi-evidence.md#azole-statin) adds four azole–statin pairs from three original reports. The seven previously unlinked pairs have updated search records and remain unresolved.

@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+[證據包 2026.12.15.5](../docs/antibiotic-handoff.md#meropenem-hydrate)重播 24 份電子仿單及 30 張逐證查詢。新增兩組明列水合物等價量的規格，共 74 組。固定目錄仍為 53/82。
+
 [證據包 2026.12.15.4](../docs/antibiotic-handoff.md#vial-discovery)抗生素候選由 52 增至 53/82，新增 1 組藥證配對，流失 0 組。逐瓶標示 35 → 72 組，四張規格衝突保留。
 
 [原七組重查與新四組](../docs/architecture/ddi-evidence.md#azole-statin)合計 55 個不同 PMID。新增三篇，原 127/134 維持，擴充後 131/138。重播 495 個藥證案例，僅 DDI 快照更新。

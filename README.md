@@ -99,6 +99,8 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Historical insert inventory](docs/curation.md#history-inventory) covers all 182 unresolved permits in v66. Three of 89 PDF links repeat a file for the same permit.
 
+[Evidence 2026.12.15.5](docs/antibiotic-handoff.md#meropenem-hydrate) separates meropenem trihydrate mass from active strength. The 1 g package supports only that presentation.
+
 **What can a downstream agent reuse?** [Three tablet labels](docs/antibiotic-handoff.md#tablet-evidence) separate per-tablet active amounts from registered salt mass and other strengths on the same label. [Replay the permit and mismatch cases](docs/antibiotic-handoff.md#tablet-replay) offline. [Evidence 2026.12.15.4](docs/antibiotic-handoff.md#vial-discovery) finds Taiwan ingredient candidates for 45 of 82 active antibiotics using catalog ATC codes and 53 with independent classifications. Six more have label observations only. Use vial_evidence to inspect intact presentations and stop on conflicting units. The [antibiotic handoff](docs/antibiotic-handoff.md) preserves ingredients, forms, units and missing fields. [Study links](docs/architecture/ddi-evidence.md#azole-statin) cover 131 of 138 interaction pairs. [Eight endpoints lack evidence and seven discrepancies remain open](docs/architecture/audits/ddi-20261215-actions-azole-statin.json). Count pairs, endpoints and discrepancies separately.
 
 [Historical ingredient names](docs/curation.md#material-names) can help resolve spelling discrepancies. Cancelled permits provide historical names only. A shared code cannot establish a current supplier or an equivalent dose.
