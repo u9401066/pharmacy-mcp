@@ -1,5 +1,48 @@
 # 抗生素藥物識別交接
 
+## Antibiotic follow-up
+
+**查詢 cefpodoxime 沒有列名候選，還能回答什麼？** TFDA 43 有兩列英文名稱含 cefpodoxime，實際登記為 cefpodoxime proxetil。第 019396 號仿單記載口服後水解成活性實體，藥證在 2007 年 3 月 28 日註銷。此證不進入列名候選。另一列 019397 的登記不沿用本證仿單。
+
+下列請求可交給 `query_pharmacy`。讀取 `data.provider_results["tw-graph"].follow_up`，原本的 `results`、`classification.stop` 與 `composition_check` 各自保留。依學名查詢可以看到含歷史觀測的補充資料。依證號查歷史時明確使用 `scope=all`，只回傳本證的標示。
+
+```jsonl
+{"query":"cefpodoxime","sources":["tw-graph"],"context":{"system":"antibiotic","scope":"listed"}}
+{"query":"ceftaroline","sources":["tw-graph"],"context":{"system":"antibiotic","scope":"listed"}}
+{"query":"tedizolid","sources":["tw-graph"],"context":{"system":"antibiotic","scope":"listed"}}
+{"query":"衛部藥輸字第027161號","sources":["tw-graph"],"context":{"system":"permit","scope":"all"}}
+{"query":"J01CR01","sources":["tw-graph"],"context":{"system":"atc","scope":"listed","expected_ingredients":["ampicillin","sulbactam"]}}
+```
+
+| 查詢 | 同證標示與機制 | 查詢邊界 |
+|---|---|---|
+| cefpodoxime | [019396](https://mcp.fda.gov.tw/insert/pdfcasefile/i_9296ece7-3ad9-4946-a5d1-46140b49e5f9?c=2) 第 1、2 頁記載腸管壁酯酶水解、PBP1 和 PBP3 親和性與細胞壁合成抑制 | 依菌種而異。登記含量空白，不從描述補值 |
+| ceftaroline | [026611](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026611號) 第 1.1、10.1、11 節記載血漿磷酸酶轉化 fosamil 及體外 PBP 結合 | 每瓶 fosamil 600 mg 與 ceftaroline 530 mg 依標示分列，不能加總 |
+| tedizolid | [062404](https://mcp.fda.gov.tw/exportpdf/衛部藥製字第062404號) 第 1.1、10.1.1 節記載磷酸酶轉化及 50S 結合 | 200 mg 屬 phosphate。已註銷的 027161 膜衣錠與 027162 注射劑原件指紋相同，依各證限定劑型 |
+| eravacycline | [028576](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第028576號) 第 1.1、10.1 節記載 30S 結合及抑制蛋白質合成 | 2024 年註銷。50 mg 與二鹽酸鹽 63.5 mg 為不同基準 |
+| rifapentine | [027203](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第027203號) 第 1.1、10.1 節記載對 DNA 依賴型 RNA 聚合酶的作用 | 2025 年註銷。保留仿單的感受性條件 |
+
+### 讀取缺口
+
+[30 筆固定清單](architecture/audits/tw-antibiotic-followup-r12.json)逐項列出查詢結果。從 4833558 到本版，成分候選 52 → 53/82，配對 451 → 452，無遺失。唯一增加的是先前已核對的 ceftazidime。證據包 2026.12.15.7 將這 30 筆的查核條件交給 Agent，補入五種藥、七張藥證的仿單機制，兩張列名、五張已註銷。這些觀測獨立於 v5 的列名規格計數。
+
+- 11 筆待查學名中，除 cefpodoxime 之外，其餘十筆的指定成分或複方中的一項在 TFDA 43 的英文片語計數為零。只比對正規化後的連續字串，未涵蓋所有異名。即使一項成分命中，也不能組成複方。
+- 五筆只有相關分類，須確認化學型、抑制劑或給藥方式。四筆無同碼列名證，其中 clofazimine 有健保歷史，不能推定現行給付。
+- 九筆有同碼列名證但整證皆停止。按 `recheck` 回查指定成分、單位、規格或主碼。既有查詢仍須檢查每張藥證的停止原因。
+- `observations` 的 ATC 計數含主次碼並按證去重，健保只計同碼歷史藥品代碼數。各自有不同分母，未命中不能判定未核准、停產或缺貨。仿單的取件日不當作生效日。機制未經獨立覆核，不能推定可替代性、用量或個案療效。
+
+### 來源重播
+
+使用下節的 r12、健保 r2、TFDA 43 及 national 兩版報告。依隨證據包的 `tw_antibiotic_followup_20261215.json` 中 `entries.*.labels[].document.url` 另存七份原件至 `LABELS`，檔名為完整證號加上 `.pdf` 或 `.html`。歷史 PDF 按證號分存，共用內容仍各驗網址。重新取件若指紋改變，須另建批次核讀。工具核實原件指紋、電子仿單證號、登記列、查詢回應及來源，醫學內容需按表中頁節核讀。
+
+```sh
+catalog=../mcp-medicine-recommendation/data/drugs/antibiotics
+uv run --locked python scripts/tw_antibiotic_followup.py .cache/tw/r12.db .cache/nhi/r2.db .cache/p78/verified/tfda-43.csv "$LABELS" .cache/follow.json --cohort "$catalog" "$PRIOR_NATIONAL" .cache/national-v5.json
+cmp .cache/follow.json docs/architecture/audits/tw-antibiotic-followup-r12.json
+```
+
+沒有本機目錄時可省略 `--cohort` 與其三個參數，只重播公開資料與 Agent 查詢，無法獨立驗證原始目錄分母。資料快照或必要匯出版本不符時不附加舊批次。原始仿單、逐筆目錄與健保檔留在本機。
+
 ## Vials and syringes
 
 **同證的兩種複方規格可以拆開重組嗎？** 第 020144 號的仿單只支持兩組活性量。下游 Agent 應保留整組成分、列號及各自的包裝頁碼。第 026966 號按每支針筒標示，不能傳入每瓶毫克查詢。

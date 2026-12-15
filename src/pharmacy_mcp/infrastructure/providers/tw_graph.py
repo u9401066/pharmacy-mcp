@@ -83,7 +83,31 @@ class TaiwanGraphProvider:
             )
             warnings.append(classification["limitation"])
             if classification.get("stop"):
-                warnings.append("只列分類參考，停止藥證對照。")
+                warnings.append("分類僅供參考，停止列名成分比對。")
+        if review := data.get("follow_up"):
+            history = review["nhi_history"]
+            sources.append(
+                SourceReference(
+                    provider=self.descriptor.id,
+                    title="健保歷史 · 僅按 ATC 統計",
+                    uri=history["source_url"],
+                    version=history["sha256"],
+                )
+            )
+            for label in review["labels"]:
+                document = label["document"]
+                sources.append(
+                    SourceReference(
+                        provider=self.descriptor.id,
+                        title=f"{label['registry']['permit']} · 仿單 {document['section']}",
+                        uri=document["url"],
+                        version=document["sha256"],
+                        retrieved_at=document["observed_at"],
+                    )
+                )
+            warnings.append(
+                "follow_up 另列全庫與列名統計、健保歷史及未覆核仿單。舊證不計為列名候選，未命中不代表未核准。前驅藥與活性實體不可互換，不得解除停止、換算劑量或推定供應及給付。"
+            )
         if filters.expected_ingredients or data.get("composition_evidence"):
             warnings.append(
                 "僅比對 TFDA 主 ATC 及完整成分列。stop 必須停止。其餘仍須核實鹽類、劑型、途徑、規格與給付，不可據此選藥或替代。"
@@ -160,6 +184,7 @@ class TaiwanGraphProvider:
             or retained
             or filters.expected_ingredients
             or classification
+            or review
             or has_tablets
             or has_vials
             else ResponseStatus.OK,

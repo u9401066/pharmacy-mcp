@@ -1,0 +1,886 @@
+{
+  "schema": "tw-antibiotic-followup/1",
+  "jurisdiction": "TW",
+  "effective_on": null,
+  "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3",
+  "indexed_at": "2026-12-14T18:32:06.388863+00:00",
+  "exports": {
+    "36": "d2c9a9e17e7efc539f8e355a387841ad6e972a19c735438641b47294f6c0c1af",
+    "37": "539b516f5a75800a1badb727db8390e4af5f27716f9202d357077f642373f087",
+    "39": "6d02da8b2f4821ae8c2b5beb2d584c15e99ad13dc3a456064a30e0e0ebfcfd2d",
+    "43": "4e05ea15e3e936878781ec02c974b607a0f1717639ec5fabd71c834e215fe7c3",
+    "41": "be9cb40e54340e662194eea9512d9022bd31f276b2fc7ffba5b71fbc5c86b3cb"
+  },
+  "nhi_history": {
+    "source_url": "https://info.nhi.gov.tw/api/iode0000s01/Dataset?rId=A21030000I-E41001-001",
+    "indexed_at": "2026-12-14T01:26:58.652632+00:00",
+    "sha256": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680"
+  },
+  "catalog_sha256": "eba9cb486efbccc6f12d900ad6d2e0ddee206fd8d80c19e24275176b5b38b31f",
+  "names_sha256": "ce62eac837ca4563aed541a503caa6f91ec0df19e42dae8b07661fa3b0d65d9f",
+  "index_sha256": "e51ac1617545fc32d6b54fd6fb54f26b0b3ba403b2aaedecb4ae6744cb9035cd",
+  "entries": {
+    "ampicillin-sulbactam": {
+      "atc": "J01CR01",
+      "query": {
+        "system": "atc",
+        "scope": "listed",
+        "expected_ingredients": [
+          "ampicillin",
+          "sulbactam"
+        ]
+      },
+      "baseline": "all_stopped",
+      "outcome": "all_stopped",
+      "observations": {
+        "atc_permits_all": 17,
+        "atc_permits_listed": 14,
+        "nhi_history_codes_atc_only": 30,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "按同一瓶分組比對兩種鹽重與活性量，缺 020144 的 0.75 g 外盒，不合併重複成分列。",
+      "labels": []
+    },
+    "aztreonam": {
+      "atc": "J01DF01",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "all_stopped",
+      "outcome": "all_stopped",
+      "observations": {
+        "atc_permits_all": 5,
+        "atc_permits_listed": 1,
+        "nhi_history_codes_atc_only": 10,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "029036 的主碼屬複方，單方碼僅為次項。須另有單方主碼及單方成分列。",
+      "labels": []
+    },
+    "aztreonam-avibactam": {
+      "atc": "J01DF51",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "all_stopped",
+      "outcome": "all_stopped",
+      "observations": {
+        "atc_permits_all": 1,
+        "atc_permits_listed": 1,
+        "nhi_history_codes_atc_only": 0,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "029036 的 avibactam sodium 542 mg 與活性量 500 mg 分列，待核定成分基準。",
+      "labels": []
+    },
+    "benzathine penicillin g": {
+      "atc": "J01CE08",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "all_stopped",
+      "outcome": "all_stopped",
+      "observations": {
+        "atc_permits_all": 5,
+        "atc_permits_listed": 2,
+        "nhi_history_codes_atc_only": 12,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "026966 標示單位與實際充填量不同，須有對應登記基準才能比對。",
+      "labels": []
+    },
+    "cefepime-enmetazobactam": {
+      "atc": "J01DE51",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "related_only",
+      "outcome": "related_only",
+      "observations": {
+        "atc_permits_all": 0,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 0,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "分類未指定抑制劑，須同證列出 cefepime 與 enmetazobactam，不能由類別碼回填。",
+      "labels": []
+    },
+    "cefepime-taniborbactam": {
+      "atc": "J01DE51",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "related_only",
+      "outcome": "related_only",
+      "observations": {
+        "atc_permits_all": 0,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 0,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "分類未指定抑制劑，須同證列出 cefepime 與 taniborbactam，不能由類別碼回填。",
+      "labels": []
+    },
+    "cefpodoxime": {
+      "atc": "J01DD13",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "unreviewed_name",
+      "outcome": "unreviewed_name",
+      "observations": {
+        "atc_permits_all": 1,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 4,
+        "tfda43_substring_rows": {
+          "cefpodoxime": 2
+        }
+      },
+      "recheck": "019396 登記前驅藥且已註銷，須有列名藥證及明示成分與含量。不得當作母藥。",
+      "labels": [
+        {
+          "registry": {
+            "permit": "衛署藥輸字第019396號",
+            "registered": "CEFPODOXIME PROXETIL",
+            "form": "錠劑",
+            "listed": false,
+            "cancellation_on": "2007/03/28",
+            "cancellation_reason": "自請註銷",
+            "rows": {
+              "36": [
+                67053
+              ],
+              "37": [],
+              "39": [
+                15936
+              ],
+              "41": [
+                2351,
+                2352
+              ],
+              "43": [
+                28950
+              ]
+            },
+            "rows_sha256": "81b4cee77a43f38d7b46f3554d2fcbb64b6430eedf0a28cb5fbac61004ba95f7"
+          },
+          "document": {
+            "jurisdiction": "TW",
+            "effective_on": null,
+            "observed_at": "2026-12-15T07:41:28.083175+00:00",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_9296ece7-3ad9-4946-a5d1-46140b49e5f9?c=2",
+            "sha256": "8f11ad7e3d3025b179577cdf5d46a2cabc900c0bf528c863415d9ef870105ef2",
+            "section": "p.1、p.2 藥效藥理"
+          },
+          "active": "cefpodoxime",
+          "activation": "口服後由腸管壁酯酶水解",
+          "target": "PBP1、PBP3",
+          "action": "抑制細菌細胞壁合成",
+          "condition": "舊仿單描述一般親和性，作用點依菌種而異。登記含量欄空白。"
+        }
+      ]
+    },
+    "ceftaroline": {
+      "atc": "J01DI02",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "related_only",
+      "outcome": "related_only",
+      "observations": {
+        "atc_permits_all": 1,
+        "atc_permits_listed": 1,
+        "nhi_history_codes_atc_only": 1,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "主碼對應 fosamil 前驅藥。須另外核實指定化學型，不得以活性實體取代。",
+      "labels": [
+        {
+          "registry": {
+            "permit": "衛部藥輸字第026611號",
+            "registered": "Ceftaroline fosamil",
+            "form": "乾粉注射劑",
+            "listed": true,
+            "cancellation_on": null,
+            "cancellation_reason": null,
+            "rows": {
+              "36": [
+                46875,
+                46876,
+                46877
+              ],
+              "37": [
+                12128,
+                12129,
+                12130
+              ],
+              "39": [
+                22981
+              ],
+              "41": [
+                53717
+              ],
+              "43": [
+                110763
+              ]
+            },
+            "rows_sha256": "56d3b8e66031b5a59b89a034f20df4d5499470f65fa31f41436e075994eaa7e1"
+          },
+          "document": {
+            "jurisdiction": "TW",
+            "effective_on": null,
+            "observed_at": "2026-12-15T07:41:29.249846+00:00",
+            "url": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026611號",
+            "sha256": "a8418012b8828eea9892323bbb6ea34c3ac21af32d6f3bdc7a1e6ce71ced54a5",
+            "section": "1.1、10.1、11 代謝"
+          },
+          "active": "ceftaroline",
+          "activation": "血漿磷酸酶轉化前驅藥",
+          "target": "細菌青黴素結合蛋白 PBP",
+          "action": "結合並抑制細菌細胞壁合成",
+          "condition": "仿單引述體外試驗。不得將針對個別蛋白的親和性推定為臨床療效。",
+          "label_mg_per_unit": {
+            "ceftaroline fosamil": 600,
+            "ceftaroline": 530
+          }
+        }
+      ]
+    },
+    "ceftazidime": {
+      "atc": "J01DD02",
+      "query": {
+        "system": "atc",
+        "scope": "listed",
+        "expected_ingredients": [
+          "ceftazidime"
+        ]
+      },
+      "baseline": "all_stopped",
+      "outcome": "candidate_only",
+      "observations": {
+        "atc_permits_all": 24,
+        "atc_permits_listed": 13,
+        "nhi_history_codes_atc_only": 70,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "已有登記成分候選。041013 的規格衝突仍須核對同版本原件。",
+      "labels": []
+    },
+    "ceftriaxone": {
+      "atc": "J01DD04",
+      "query": {
+        "system": "atc",
+        "scope": "listed",
+        "expected_ingredients": [
+          "ceftriaxone"
+        ]
+      },
+      "baseline": "all_stopped",
+      "outcome": "all_stopped",
+      "observations": {
+        "atc_permits_all": 38,
+        "atc_permits_listed": 20,
+        "nhi_history_codes_atc_only": 104,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "024790 三種效價缺逐列鹽重對應，待核准規格或更正登記。",
+      "labels": []
+    },
+    "clofazimine": {
+      "atc": "J04BA01",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "no_atc_rows",
+      "outcome": "no_atc_rows",
+      "observations": {
+        "atc_permits_all": 0,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 1,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "健保有同碼歷史，但無同碼列名證。須查同成分現行藥證與主碼。",
+      "labels": []
+    },
+    "dalbavancin": {
+      "atc": "J01XA04",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "unreviewed_name",
+      "outcome": "unreviewed_name",
+      "observations": {
+        "atc_permits_all": 0,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 0,
+        "tfda43_substring_rows": {
+          "dalbavancin": 0
+        }
+      },
+      "recheck": "未命中 dalbavancin 英文片語及主次碼。待 TFDA 43 提供可核對的成分碼、異名或新登記，再查同證主碼。",
+      "labels": []
+    },
+    "delamanid": {
+      "atc": "J04AK06",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "unreviewed_name",
+      "outcome": "unreviewed_name",
+      "observations": {
+        "atc_permits_all": 0,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 0,
+        "tfda43_substring_rows": {
+          "delamanid": 0
+        }
+      },
+      "recheck": "未命中 delamanid 英文片語及主次碼。待 TFDA 43 提供可核對的成分碼、異名或新登記，再查同證主碼。",
+      "labels": []
+    },
+    "eravacycline": {
+      "atc": "J01AA13",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "no_atc_rows",
+      "outcome": "no_atc_rows",
+      "observations": {
+        "atc_permits_all": 1,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 0,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "028576 已註銷，重新查核須有列名證與完整成分。",
+      "labels": [
+        {
+          "registry": {
+            "permit": "衛部藥輸字第028576號",
+            "registered": "ERAVACYCLINE",
+            "form": "凍晶乾燥注射劑",
+            "listed": false,
+            "cancellation_on": "2024/10/17",
+            "cancellation_reason": "自請註銷",
+            "rows": {
+              "36": [
+                19589,
+                19590
+              ],
+              "37": [],
+              "39": [
+                28404
+              ],
+              "41": [
+                4371
+              ],
+              "43": [
+                48216
+              ]
+            },
+            "rows_sha256": "a76ae92350eed40d7d85d72c6c0034fd038c5f57e1314a072b292f60c3ff0450"
+          },
+          "document": {
+            "jurisdiction": "TW",
+            "effective_on": null,
+            "observed_at": "2026-12-15T07:41:33.703444+00:00",
+            "url": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第028576號",
+            "sha256": "24c1f96143ed92289588e2f25cab35f7f9aeca141750f80ea752b64599318caf",
+            "section": "1.1、10.1"
+          },
+          "active": "eravacycline",
+          "activation": null,
+          "target": "細菌核糖體 30S 次單元",
+          "action": "結合並阻礙蛋白質合成",
+          "condition": "舊證凍晶乾粉，仿單明列二鹽酸鹽等價量。",
+          "label_mg_per_unit": {
+            "eravacycline": 50,
+            "eravacycline dihydrochloride": 63.5
+          }
+        }
+      ]
+    },
+    "fidaxomicin": {
+      "atc": "A07AA12",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "all_stopped",
+      "outcome": "all_stopped",
+      "observations": {
+        "atc_permits_all": 1,
+        "atc_permits_listed": 1,
+        "nhi_history_codes_atc_only": 2,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "待確認同證每錠登記量與標示基準。仿單觀測不可解除整證停止。",
+      "labels": []
+    },
+    "liposomal inhaled amikacin": {
+      "atc": "J01GB06",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "related_only",
+      "outcome": "related_only",
+      "observations": {
+        "atc_permits_all": 34,
+        "atc_permits_listed": 13,
+        "nhi_history_codes_atc_only": 68,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "一般 amikacin 分類無法辨認吸入脂質體，須同證仿單明示載體與途徑。",
+      "labels": []
+    },
+    "meropenem": {
+      "atc": "J01DH02",
+      "query": {
+        "system": "atc",
+        "scope": "listed",
+        "expected_ingredients": [
+          "meropenem"
+        ]
+      },
+      "baseline": "all_stopped",
+      "outcome": "all_stopped",
+      "observations": {
+        "atc_permits_all": 25,
+        "atc_permits_listed": 18,
+        "nhi_history_codes_atc_only": 81,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "須逐瓶核對水合物和無水效價，026737 缺 500 mg 包裝佐證。",
+      "labels": []
+    },
+    "meropenem-vaborbactam": {
+      "atc": "J01DH52",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "unreviewed_name",
+      "outcome": "unreviewed_name",
+      "observations": {
+        "atc_permits_all": 0,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 0,
+        "tfda43_substring_rows": {
+          "meropenem": 53,
+          "vaborbactam": 0
+        }
+      },
+      "recheck": "未命中 vaborbactam 英文片語及主次碼。待 TFDA 43 提供可核對的成分碼、異名或新登記，再查同證主碼。",
+      "labels": []
+    },
+    "nafcillin": {
+      "atc": "J01CF06",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "unreviewed_name",
+      "outcome": "unreviewed_name",
+      "observations": {
+        "atc_permits_all": 0,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 0,
+        "tfda43_substring_rows": {
+          "nafcillin": 0
+        }
+      },
+      "recheck": "未命中 nafcillin 英文片語及主次碼。待 TFDA 43 提供可核對的成分碼、異名或新登記，再查同證主碼。",
+      "labels": []
+    },
+    "omadacycline": {
+      "atc": "J01AA15",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "unreviewed_name",
+      "outcome": "unreviewed_name",
+      "observations": {
+        "atc_permits_all": 0,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 0,
+        "tfda43_substring_rows": {
+          "omadacycline": 0
+        }
+      },
+      "recheck": "未命中 omadacycline 英文片語及主次碼。待 TFDA 43 提供可核對的成分碼、異名或新登記，再查同證主碼。",
+      "labels": []
+    },
+    "oritavancin": {
+      "atc": "J01XA05",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "unreviewed_name",
+      "outcome": "unreviewed_name",
+      "observations": {
+        "atc_permits_all": 0,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 0,
+        "tfda43_substring_rows": {
+          "oritavancin": 0
+        }
+      },
+      "recheck": "未命中 oritavancin 英文片語及主次碼。待 TFDA 43 提供可核對的成分碼、異名或新登記，再查同證主碼。",
+      "labels": []
+    },
+    "piperacillin/tazobactam": {
+      "atc": "J01CR05",
+      "query": {
+        "system": "atc",
+        "scope": "listed",
+        "expected_ingredients": [
+          "piperacillin",
+          "tazobactam"
+        ]
+      },
+      "baseline": "all_stopped",
+      "outcome": "all_stopped",
+      "observations": {
+        "atc_permits_all": 20,
+        "atc_permits_listed": 16,
+        "nhi_history_codes_atc_only": 62,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "待明示逐瓶成分與配對，外銷專用列不併入一般規格。",
+      "labels": []
+    },
+    "pivmecillinam": {
+      "atc": "J01CA08",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "no_atc_rows",
+      "outcome": "no_atc_rows",
+      "observations": {
+        "atc_permits_all": 1,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 1,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "007061 未展延且登記量空白。重查列名證與明示含量，不沿用健保歷史。",
+      "labels": []
+    },
+    "plazomicin": {
+      "atc": "J01GB14",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "unreviewed_name",
+      "outcome": "unreviewed_name",
+      "observations": {
+        "atc_permits_all": 0,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 0,
+        "tfda43_substring_rows": {
+          "plazomicin": 0
+        }
+      },
+      "recheck": "未命中 plazomicin 英文片語及主次碼。待 TFDA 43 提供可核對的成分碼、異名或新登記，再查同證主碼。",
+      "labels": []
+    },
+    "polymyxin b": {
+      "atc": "J01XB02",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "all_stopped",
+      "outcome": "all_stopped",
+      "observations": {
+        "atc_permits_all": 3,
+        "atc_permits_listed": 2,
+        "nhi_history_codes_atc_only": 1,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "023811 只有微生物效價、028829 缺成分，兩者均僅次碼。須補主碼及藥品成分列。",
+      "labels": []
+    },
+    "pretomanid": {
+      "atc": "J04AK08",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "unreviewed_name",
+      "outcome": "unreviewed_name",
+      "observations": {
+        "atc_permits_all": 0,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 0,
+        "tfda43_substring_rows": {
+          "pretomanid": 0
+        }
+      },
+      "recheck": "未命中 pretomanid 英文片語及主次碼。待 TFDA 43 提供可核對的成分碼、異名或新登記，再查同證主碼。",
+      "labels": []
+    },
+    "rifapentine": {
+      "atc": "J04AB05",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "no_atc_rows",
+      "outcome": "no_atc_rows",
+      "observations": {
+        "atc_permits_all": 1,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 0,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "027203 已註銷，待列名證與同證登記成分。健保未命中不能判定供應。",
+      "labels": [
+        {
+          "registry": {
+            "permit": "衛部藥輸字第027203號",
+            "registered": "Rifapentine",
+            "form": "膜衣錠",
+            "listed": false,
+            "cancellation_on": "2025/10/07",
+            "cancellation_reason": "自請註銷",
+            "rows": {
+              "36": [
+                12684,
+                12685,
+                12686
+              ],
+              "37": [],
+              "39": [
+                23541
+              ],
+              "41": [
+                43270
+              ],
+              "43": [
+                119330
+              ]
+            },
+            "rows_sha256": "bf9dd23444f8b001ed7efe0cd30d96165b6ac9efabba9874ce9fe2afae34af20"
+          },
+          "document": {
+            "jurisdiction": "TW",
+            "effective_on": null,
+            "observed_at": "2026-12-15T07:41:34.745586+00:00",
+            "url": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第027203號",
+            "sha256": "146dd674441b27dac17bb3e20e9abf52641d51823f269e92e2e057e950bbce13",
+            "section": "1.1、10.1"
+          },
+          "active": "rifapentine",
+          "activation": null,
+          "target": "DNA 依賴型 RNA 聚合酶",
+          "action": "結合並抑制 RNA 合成",
+          "condition": "限仿單描述的具感受性結核分枝桿菌。",
+          "label_mg_per_unit": {
+            "rifapentine": 150
+          }
+        }
+      ]
+    },
+    "sulbactam-durlobactam": {
+      "atc": "J01CG30",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "unreviewed_name",
+      "outcome": "unreviewed_name",
+      "observations": {
+        "atc_permits_all": 0,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 0,
+        "tfda43_substring_rows": {
+          "sulbactam": 40,
+          "durlobactam": 0
+        }
+      },
+      "recheck": "未命中 durlobactam 英文片語及主次碼。待 TFDA 43 提供可核對的成分碼、異名或新登記，再查同證主碼。",
+      "labels": []
+    },
+    "tedizolid": {
+      "atc": "J01XX11",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "related_only",
+      "outcome": "related_only",
+      "observations": {
+        "atc_permits_all": 3,
+        "atc_permits_listed": 1,
+        "nhi_history_codes_atc_only": 0,
+        "tfda43_substring_rows": {}
+      },
+      "recheck": "phosphate 為前驅藥。先確認化學型及同證劑型，舊證共用仿單不移用。",
+      "labels": [
+        {
+          "registry": {
+            "permit": "衛部藥製字第062404號",
+            "registered": "Tedizolid Phosphate",
+            "form": "凍晶注射劑",
+            "listed": true,
+            "cancellation_on": null,
+            "cancellation_reason": null,
+            "rows": {
+              "36": [
+                15690
+              ],
+              "37": [
+                9733
+              ],
+              "39": [
+                16322
+              ],
+              "41": [
+                4181
+              ],
+              "43": [
+                95376
+              ]
+            },
+            "rows_sha256": "00307f1dbc1055c9fbe10805563a63835b2a3edcecf79cdb0fdc8769124dfe11"
+          },
+          "document": {
+            "jurisdiction": "TW",
+            "effective_on": null,
+            "observed_at": "2026-12-15T07:41:53.914674+00:00",
+            "url": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第062404號",
+            "sha256": "1303e5c8fff8eaa1c46221cc8ca447c519a8dcce726cca738a94c6e01c49ede7",
+            "section": "1.1、10.1.1"
+          },
+          "active": "tedizolid",
+          "activation": "磷酸酶轉化前驅藥",
+          "target": "細菌核糖體 50S 次單元",
+          "action": "結合並抑制蛋白質合成",
+          "condition": "本證為注射劑。標示量屬前驅藥。",
+          "label_mg_per_unit": {
+            "tedizolid phosphate": 200
+          }
+        },
+        {
+          "registry": {
+            "permit": "衛部藥輸字第027161號",
+            "registered": "Tedizolid Phosphate",
+            "form": "膜衣錠",
+            "listed": false,
+            "cancellation_on": "2018/06/07",
+            "cancellation_reason": "自請註銷",
+            "rows": {
+              "36": [
+                12648
+              ],
+              "37": [],
+              "39": [
+                1278
+              ],
+              "41": [
+                43211
+              ],
+              "43": [
+                119288
+              ]
+            },
+            "rows_sha256": "75237cf6e39428c6b985694118b4f04b2c1c337bfec3b1ea6bff94a98d378d82"
+          },
+          "document": {
+            "jurisdiction": "TW",
+            "effective_on": null,
+            "observed_at": "2026-12-15T07:42:32.385568+00:00",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_1c938891-74e0-4cb9-81d5-102761a42dcd?c=2",
+            "sha256": "197d3cea44225adb50b7dfa4d32da7fac6e6a1892ce52106a367f661eeb1b547",
+            "section": "p.1"
+          },
+          "active": "tedizolid",
+          "activation": "磷酸酶轉化前驅藥",
+          "target": "細菌核糖體 50S 次單元",
+          "action": "結合並抑制蛋白質合成",
+          "condition": "已註銷膜衣錠。與 027162 共用仿單，依本證登記限定劑型。",
+          "label_mg_per_unit": {
+            "tedizolid phosphate": 200
+          }
+        },
+        {
+          "registry": {
+            "permit": "衛部藥輸字第027162號",
+            "registered": "Tedizolid Phosphate",
+            "form": "凍晶注射劑",
+            "listed": false,
+            "cancellation_on": "2018/06/07",
+            "cancellation_reason": "自請註銷",
+            "rows": {
+              "36": [
+                12649,
+                12650
+              ],
+              "37": [],
+              "39": [
+                1279
+              ],
+              "41": [
+                43212
+              ],
+              "43": [
+                119289
+              ]
+            },
+            "rows_sha256": "086ec33ca703467bd63e5abd26029b655f5d083127793f668bf87dcab1d37840"
+          },
+          "document": {
+            "jurisdiction": "TW",
+            "effective_on": null,
+            "observed_at": "2026-12-15T07:43:36.199123+00:00",
+            "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_91dfb7ec-1315-4234-95f2-8d58dd3e0045?c=2",
+            "sha256": "197d3cea44225adb50b7dfa4d32da7fac6e6a1892ce52106a367f661eeb1b547",
+            "section": "p.1"
+          },
+          "active": "tedizolid",
+          "activation": "磷酸酶轉化前驅藥",
+          "target": "細菌核糖體 50S 次單元",
+          "action": "結合並抑制蛋白質合成",
+          "condition": "已註銷凍晶注射劑。與 027161 共用仿單，依本證登記限定劑型。",
+          "label_mg_per_unit": {
+            "tedizolid phosphate": 200
+          }
+        }
+      ]
+    },
+    "telavancin": {
+      "atc": "J01XA03",
+      "query": {
+        "system": "antibiotic",
+        "scope": "listed"
+      },
+      "baseline": "unreviewed_name",
+      "outcome": "unreviewed_name",
+      "observations": {
+        "atc_permits_all": 0,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 0,
+        "tfda43_substring_rows": {
+          "telavancin": 0
+        }
+      },
+      "recheck": "未命中 telavancin 英文片語及主次碼。待 TFDA 43 提供可核對的成分碼、異名或新登記，再查同證主碼。",
+      "labels": []
+    }
+  }
+}

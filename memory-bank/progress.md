@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+[證據包 2026.12.15.7](../docs/antibiotic-handoff.md#antibiotic-follow-up)逐項重播基線 30 筆、七張藥證和五種機制。三種前驅藥保留轉化條件，五張已註銷藥證分列。固定成分候選仍為 53/82，v5 報告逐位元相同。
+
 [證據包 2026.12.15.6](../docs/antibiotic-handoff.md#vials-and-syringes)重播 37 張藥證和 28 組查詢。每瓶規格 74 → 85 組，另列三組針筒。82 筆中有成分候選 53、僅有標示 7、兩者皆缺 22，未遺失候選。
 
 [打包範圍](../docs/curation.md#release-compression)調整 21 份舊報告的散布位置。保留所有凍結檔，新增五份基線與兩支逐瓶重播相關程式的位元核對。

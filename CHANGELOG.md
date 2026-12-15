@@ -9,9 +9,11 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- [Evidence 2026.12.15.7](docs/antibiotic-handoff.md#antibiotic-follow-up) exposes follow-up evidence for all 30 baseline gaps. Seven permit-specific labels cover five mechanisms and distinguish three prodrugs from their active forms. The v5 candidate report is unchanged.
+
 - [Evidence 2026.12.15.6](docs/antibiotic-handoff.md#vials-and-syringes) adds 11 per-vial and three per-syringe presentations, verifies six embedded images and three cartons, and stops on an unconfirmed ceftriaxone strength mapping.
 
-- [Source packaging](docs/curation.md#release-compression) verifies seven baseline reports and the vial replay scripts while keeping 21 older reports in Git and the documentation site.
+- [Source packaging](docs/curation.md#release-compression) verifies eight baseline reports and the vial replay scripts while keeping 21 older reports in Git and the documentation site.
 
 - [Evidence 2026.12.15.5](docs/antibiotic-handoff.md#meropenem-hydrate) separates two registered hydrate masses from active meropenem strengths, limits package evidence to 1 g and replays 24 electronic labels.
 

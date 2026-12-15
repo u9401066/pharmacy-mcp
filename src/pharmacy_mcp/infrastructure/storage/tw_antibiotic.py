@@ -102,3 +102,99 @@ def reference(name: str) -> dict[str, Any]:
         "source": doc["source"],
         "index_sha256": sha256(raw).hexdigest(),
     }
+
+
+def label_rows(record: dict[str, Any], code: str, url: str) -> dict[str, Any]:
+    permit = record["permit"]
+    rows = [e for e in record["edges"] if e["source"] in (36, 37, 39, 41, 43)]
+
+    def pick(s: int) -> list[dict[str, Any]]:
+        return [e["attributes"] for e in rows if e["source"] == s]
+
+    if (
+        record["edges_truncated"]
+        or [x["代碼"] for x in pick(41) if x["主或次項"] == "主"] != [code]
+        or [x["insert_urls"] for x in pick(39)] != [[url]]
+        or not pick(36)
+        or len(pick(43)) != 1
+    ):
+        raise ValueError("Check label and permit")
+    (state,) = {(x["註銷狀態"], x["註銷日期"], x["註銷理由"]) for x in pick(36)}
+    return {
+        "permit": permit,
+        "registered": pick(43)[0]["成分名稱"],
+        "form": pick(36)[0]["劑型"],
+        "listed": bool(pick(37)),
+        "cancellation_on": state[1] or None,
+        "cancellation_reason": state[2] or None,
+        "rows": {
+            str(s): [e["row"] for e in rows if e["source"] == s]
+            for s in (36, 37, 39, 41, 43)
+        },
+        "rows_sha256": sha256(
+            json.dumps(rows, sort_keys=True, ensure_ascii=False).encode()
+        ).hexdigest(),
+    }
+
+
+FOLLOWUP_DIGEST = "a71ca1b382f2542ed2f4efad8d57d72dfe90725d569f5121be50657c0eeb2fd3"
+
+
+def followup_batch() -> dict[str, Any]:
+    raw = read_batch("tw_antibiotic_followup_20261215.json")
+    if sha256(raw).hexdigest() != FOLLOWUP_DIGEST:
+        raise ValueError("Changed antibiotic follow-up")
+    batch: dict[str, Any] = json.loads(raw)
+    return batch
+
+
+def matching_review(
+    info: dict[str, Any], system: str, key: str, expected: list[str] | None, scope: str
+) -> dict[str, Any] | None:
+    """Keep historical label observations apart from listed composition matches."""
+    if system not in ("permit", "antibiotic") and (system != "atc" or not expected):
+        return None
+    batch = followup_batch()
+    if batch["snapshot"] != info["snapshot"] or batch["exports"] != {
+        str(s["id"]): s["sha256"]
+        for s in info["sources"]
+        if str(s["id"]) in batch["exports"] and "retained_from" not in s
+    }:
+        return None
+    for name, entry in batch["entries"].items():
+        route = entry["query"]
+        labels = entry["labels"]
+        if system == "permit":
+            labels = [
+                x
+                for x in labels
+                if x["registry"]["permit"] == key
+                and (scope == "all" or x["registry"]["listed"])
+            ]
+            if not labels:
+                continue
+        elif (
+            route["system"] != system
+            or route.get("expected_ingredients") != expected
+            or key != (name if system == "antibiotic" else normalize(entry["atc"]))
+        ):
+            continue
+        if (
+            batch["index_sha256"] != atc_digest()
+            or batch["names_sha256"] != vocabulary()["sha256"]
+        ):
+            raise ValueError("Recheck follow-up after terminology update")
+        return {
+            "schema": batch["schema"],
+            "sha256": FOLLOWUP_DIGEST,
+            "review": "unreviewed",
+            "jurisdiction": batch["jurisdiction"],
+            "effective_on": batch["effective_on"],
+            "name": name,
+            "atc": entry["atc"],
+            "observations": entry["observations"],
+            "nhi_history": batch["nhi_history"],
+            "recheck": entry["recheck"],
+            "labels": labels,
+        }
+    return None

@@ -797,3 +797,77 @@ def test_changed_embedded_image_stops_replay(tmp_path):
         verify(tmp_path, permit, entry, payload)
     with pytest.raises(ValueError, match="Changed panel"):
         verify(tmp_path, permit, entry, payload.replace(b"img", b"span"))
+
+
+def test_follow_up_is_separate_from_listed_composition_and_pinned_to_snapshot():
+    from pharmacy_mcp.infrastructure.storage.tw_antibiotic import (
+        followup_batch,
+        matching_review,
+    )
+
+    batch = followup_batch()
+    info = {
+        "snapshot": batch["snapshot"],
+        "sources": [{"id": int(k), "sha256": v} for k, v in batch["exports"].items()],
+    }
+
+    def lookup(name):
+        return matching_review(info, "antibiotic", name, None, "listed")
+
+    old = "衛署藥輸字第019396號"
+    pod = lookup("cefpodoxime")
+    assert pod["observations"]["atc_permits_listed"] == 0
+    assert pod["observations"]["tfda43_substring_rows"] == {"cefpodoxime": 2}
+    (label,) = pod["labels"]
+    assert label["registry"]["registered"] == "CEFPODOXIME PROXETIL"
+    assert label["registry"]["cancellation_on"] == "2007/03/28"
+    assert label["active"] == "cefpodoxime" and label["activation"]
+    assert matching_review(info, "permit", old, None, "listed") is None
+    assert matching_review(info, "permit", old, None, "all")["labels"] == [label]
+    assert matching_review(info, "permit", old.replace("0", "０"), None, "all") is None
+    assert lookup("cefpodoxime proxetil") is None
+    assert matching_review(info, "atc", "j01cr01", ["ampicillin"], "listed") is None
+    assert lookup("dalbavancin")["labels"] == []
+    assert lookup("meropenem-vaborbactam")["observations"]["tfda43_substring_rows"] == {
+        "meropenem": 53,
+        "vaborbactam": 0,
+    }
+    assert lookup("clofazimine")["observations"] == {
+        "atc_permits_all": 0,
+        "atc_permits_listed": 0,
+        "nhi_history_codes_atc_only": 1,
+        "tfda43_substring_rows": {},
+    }
+    info["sources"][0]["retained_from"] = "previous"
+    assert lookup("cefpodoxime") is None
+    del info["sources"][0]["retained_from"]
+    info["snapshot"] = "changed"
+    assert lookup("tedizolid") is None
+
+
+def test_follow_up_keeps_shared_pdf_permit_specific_and_rejects_changes(tmp_path):
+    from pharmacy_mcp.infrastructure.storage.tw_antibiotic import (
+        followup_batch,
+        matching_review,
+    )
+
+    batch = followup_batch()
+    info = {
+        "snapshot": batch["snapshot"],
+        "sources": [{"id": int(k), "sha256": v} for k, v in batch["exports"].items()],
+    }
+
+    def permit(code):
+        p = f"衛部藥輸字第{code}號"
+        (item,) = matching_review(info, "permit", p, None, "all")["labels"]
+        return item
+
+    a, b = permit("027161"), permit("027162")
+    assert a["document"]["sha256"] == b["document"]["sha256"]
+    assert a["document"]["url"] != b["document"]["url"]
+    assert a["registry"]["form"] == "膜衣錠" and b["registry"]["form"] == "凍晶注射劑"
+    assert a["label_mg_per_unit"] == {"tedizolid phosphate": 200}
+    verify = runpy.run_path("scripts/tw_antibiotic_followup.py")["verify_document"]
+    (tmp_path / "衛部藥輸字第027161號.pdf").write_bytes(b"%PDF-changed")
+    with pytest.raises(ValueError, match="Changed label"):
+        verify(tmp_path, a)

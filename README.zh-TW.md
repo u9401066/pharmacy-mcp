@@ -89,11 +89,13 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [歷史仿單清單](docs/curation.md#history-inventory)保留第 66 版全部 182 張未解藥證。89 個歷史 PDF 連結中有 3 個指向同證相同檔案。
 
+[查不到列名候選，還能回答什麼？](docs/antibiotic-handoff.md#antibiotic-follow-up) 證據包 2026.12.15.7 逐筆追查 30 項基線缺口。七張藥證提供五種藥的作用機制，包含三種前驅藥。活化途徑、標的、註銷日與成分候選分列。
+
 [證據包 2026.12.15.6](docs/antibiotic-handoff.md#vials-and-syringes) 新增 11 組每瓶規格，另列三種針筒的標示與充填量。82 筆抗生素中，53 筆有成分候選，7 筆僅有標示，22 筆兩者皆缺。
 
 [證據包 2026.12.15.5](docs/antibiotic-handoff.md#meropenem-hydrate)區分 meropenem 三水合物重量和無水活性量。1 g 包裝證據僅適用該規格。
 
-**如何交給下游 Agent？** [每錠含量案例](docs/antibiotic-handoff.md#tablet-evidence)區分 bedaquiline 的兩種規格、鹽重及活性量。可[重播藥證、學名及錯配案例](docs/antibiotic-handoff.md#tablet-replay)。[證據包 2026.12.15.4](docs/antibiotic-handoff.md#vial-discovery)在 82 筆抗生素中以目錄 ATC 找到 45 筆成分候選，加入獨立分類後有 53 筆。另 6 筆僅有仿單規格。可按證號查詢每瓶完整組合與規格衝突。[抗生素辨識](docs/antibiotic-handoff.md)保留成分、劑型、單位與未解欄位。[原始研究](docs/architecture/ddi-evidence.md#azole-statin)目前連結 131/138 組，仍有 [8 個研究終點缺證和 7 組未解差異](docs/architecture/audits/ddi-20261215-actions-azole-statin.json)。配對、終點與差異分開計數。
+**如何交給下游 Agent？** [每錠含量案例](docs/antibiotic-handoff.md#tablet-evidence)區分 bedaquiline 的兩種規格、鹽重及活性量。可[重播藥證、學名及錯配案例](docs/antibiotic-handoff.md#tablet-replay)。[證據包 2026.12.15.4](docs/antibiotic-handoff.md#vial-discovery)在 82 筆抗生素中以目錄 ATC 找到 45 筆成分候選，加入獨立分類後有 53 筆。該版另 6 筆僅有仿單規格。可按證號查詢每瓶完整組合與規格衝突。[抗生素辨識](docs/antibiotic-handoff.md)保留成分、劑型、單位與未解欄位。[原始研究](docs/architecture/ddi-evidence.md#azole-statin)目前連結 131/138 組，仍有 [8 個研究終點缺證和 7 組未解差異](docs/architecture/audits/ddi-20261215-actions-azole-statin.json)。配對、終點與差異分開計數。
 
 [原料藥名稱對照](docs/curation.md#material-names)可追查拼法差異。已註銷藥證只供核對歷史名稱，同碼不能證明供應商或劑量當量。
 

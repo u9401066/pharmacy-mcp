@@ -4,7 +4,9 @@ Updated: 2026-12-15
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
-[原始碼包](../docs/curation.md#release-compression)釘選 r12 第 94 版差異與終點、電子仿單選樣和v4 與 v5 各兩份報告。更新時同步檢查打包清單及來源比對。
+[前驅藥與歷史仿單](../docs/antibiotic-handoff.md#antibiotic-follow-up)區分登記、轉化與活性標的。30 項中 29 項仍無候選，各有重查條件。另追 019397 原件、007061 缺量及十筆未命中的英文異名。
+
+[原始碼包](../docs/curation.md#release-compression)釘選 r12 第 94 版差異與終點、電子仿單選樣、v4 與 v5 各兩份報告及 30 筆追查結果。更新時同步檢查打包清單及來源比對。
 
 [第 026737 號](../docs/antibiotic-handoff.md#meropenem-hydrate)兩種規格均有仿單，500 mg 包裝仍未知。[七份後續核對](../docs/antibiotic-handoff.md#vials-and-syringes)新增五份逐瓶觀測和一份針筒。第 024790 號仍缺逐列對照，合計四份電子仿單及一份 PDF 衝突。第 020144 號缺 0.75 g 包裝佐證。
 

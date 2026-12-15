@@ -36,6 +36,8 @@ from pharmacy_mcp.domain.models.tw_vials import (
 )
 from pharmacy_mcp.infrastructure.storage.tw_antibiotic import (
     COMBINATIONS,
+    label_rows,
+    matching_review,
     reference,
     vocabulary,
 )
@@ -435,6 +437,26 @@ def query_graph(
                 raise ValueError("Use an eight-digit applicant UBN")
         expected = filters.expected_ingredients
         evidence: dict[str, Any] = {}
+        follow_up = (
+            None
+            if filters.vial_mg
+            else matching_review(
+                info,
+                filters.system,
+                text.strip() if filters.system == "permit" else key,
+                expected,
+                filters.scope,
+            )
+        )
+        if follow_up:
+            for label in follow_up["labels"]:
+                registry = label["registry"]
+                record = _edges(db, registry["permit"])
+                if (
+                    label_rows(record, follow_up["atc"], label["document"]["url"])
+                    != registry
+                ):
+                    raise ValueError("Changed follow-up rows")
         classification = None
         system: str = filters.system
         names = vocabulary() if expected or filters.system == "antibiotic" else {}
@@ -457,6 +479,7 @@ def query_graph(
                     "scope": filters.scope,
                     "system": system,
                     "classification": classification,
+                    **({"follow_up": follow_up} if follow_up else {}),
                     "results": [],
                     "next_cursor": None,
                     "organizations": info.get("organizations"),
@@ -555,6 +578,7 @@ def query_graph(
                     key,
                     evidence,
                     *([classification] if classification else []),
+                    *([follow_up["sha256"]] if follow_up else []),
                 ]
             )
         )
@@ -650,6 +674,7 @@ def query_graph(
             "scope": filters.scope,
             **({"composition_evidence": evidence} if expected else {}),
             **({"classification": classification} if classification else {}),
+            **({"follow_up": follow_up} if follow_up else {}),
             "system": filters.system,
             "organizations": info.get("organizations"),
             "recall_names": info.get("recall_names"),

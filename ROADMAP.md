@@ -8,7 +8,7 @@ Updated: 2026-12-15
 
 [24 份仿單](docs/antibiotic-handoff.md#vials-and-syringes)均已核對，四份仍有衝突。第 024790 號須取得核准鹽重與效價逐列對照。追查 026737 的 500 mg 與 020144 的 0.75 g 外盒。
 
-[逐瓶核對](docs/antibiotic-handoff.md#vial-discovery)後尚有 29/82 筆未取得成分候選。先追三項單位及規格差異和第 041013 號各規格的版本，另外核對 11 筆待查學名。
+[30 項基線缺口](docs/antibiotic-handoff.md#antibiotic-follow-up)已逐一重播，仍有 29/82 筆缺候選。11 筆學名中一筆僅見前驅藥，十筆需補異名或新成分碼。下次 TFDA 更新按成分、主碼、列名及註銷日比對。另追 041013 的版本與單位差異。
 
 [抗黴菌藥與 statin](docs/architecture/ddi-evidence.md#azole-statin)已區分人體濃度與動物 AUC。再查原表代謝物時點、兩篇限摘要試驗及七組缺口的原報告。
 
