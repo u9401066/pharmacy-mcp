@@ -38,7 +38,7 @@ from pharmacy_mcp.domain.models.tw_profile import (
     ProfileFilters,
     Profiles,
 )
-from pharmacy_mcp.domain.models.tw_profile_followup import review_steps
+from pharmacy_mcp.domain.models.tw_profile_followup import material_review, review_steps
 from pharmacy_mcp.domain.models.tw_profile_repeats import RepeatBatch, SharedLiquidBatch
 from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descriptor
 from pharmacy_mcp.infrastructure.providers.ddi import (
@@ -1015,7 +1015,9 @@ class TaiwanProfileProvider:
                 )
                 if not p.get("prior_page_stop"):
                     warnings.append(p["permit"] + " 暫停映射。" + stop["next_step"])
-            for material in p.get("materials", {}).values():
+            for material_name, material in p.get("materials", {}).items():
+                material.setdefault("target", None)
+                material["follow_up"] = material_review(material_name, material)
                 if material["scope"] == "extract_input":
                     continue
                 if material["scope"] == "registered_material_only":

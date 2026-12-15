@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- [Material comparisons](docs/curation.md#material-keys) now require matching names, codes and registration scope. Replayed 81 observations against 94 TFDA rows. Extract inputs stay separate.
+
 - [Evidence 2026.12.15.9](docs/curation.md#profile-followup) exposes 231 follow-up actions across 171 stopped permits. Three inserts and five packaging documents preserve unresolved strength or unit conflicts.
 
 - [Evidence 2026.12.15.8](docs/architecture/ddi-evidence.md#statin-table) binds 40 human concentration cells to PMID 37251310. The two captions disagree on pretreatment duration. The eight narrative percentages remain unassigned.
@@ -17,7 +19,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 - [Evidence 2026.12.15.6](docs/antibiotic-handoff.md#vials-and-syringes) adds 11 per-vial and three per-syringe presentations, verifies six embedded images and three cartons, and stops on an unconfirmed ceftriaxone strength mapping.
 
-- [Source packaging](docs/curation.md#release-compression) verifies nine baseline reports and the vial replay scripts while keeping 21 older reports in Git and the documentation site.
+- [Source packaging](docs/curation.md#release-compression) verifies ten baseline reports and the vial replay scripts while keeping 21 older reports in Git and the documentation site.
 
 - [Evidence 2026.12.15.5](docs/antibiotic-handoff.md#meropenem-hydrate) separates two registered hydrate masses from active meropenem strengths, limits package evidence to 1 g and replays 24 electronic labels.
 

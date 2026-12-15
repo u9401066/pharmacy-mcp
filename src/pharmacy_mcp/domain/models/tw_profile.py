@@ -139,6 +139,7 @@ from pharmacy_mcp.domain.models.tw_product_review import (
     DL_TERM,
     ReviewBatch,
 )
+from pharmacy_mcp.domain.models.tw_profile_followup import compare_materials
 from pharmacy_mcp.domain.models.tw_profile_repeats import RepeatBatch, SharedLiquidBatch
 from pharmacy_mcp.domain.models.tw_small_products import ProductChecks
 
@@ -3547,23 +3548,9 @@ def compare_profiles(left: Record, right: Record) -> Record:
                     else None,
                 }
             )
-    materials = left.get("materials", {}).keys() | right.get("materials", {}).keys()
+    materials = compare_materials(left.get("materials", {}), right.get("materials", {}))
     return {
-        **(
-            {
-                "materials": [
-                    {
-                        "name": name,
-                        "same_registered_material": name in left.get("materials", {})
-                        and name in right.get("materials", {}),
-                        "same_molecular_composition": None,
-                    }
-                    for name in sorted(materials)
-                ]
-            }
-            if materials
-            else {}
-        ),
+        **({"materials": materials} if materials else {}),
         "status": "research_only",
         "components": rows,
         "therapeutic_equivalence": "not_assessed",

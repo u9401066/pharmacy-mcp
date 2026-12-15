@@ -1452,3 +1452,34 @@ def test_packaging_drift_cannot_settle_strength(tmp_path):
             check(result, {insert["sha256"]}, tmp_path)
         with pytest.raises(ValueError, match="Unexpected resolution"):
             check(dict(result, resolved_value="5 mg"), set(), None)
+
+
+def test_material_audit_preserves_each_registered_basis():
+    audit = runpy.run_path(str(ROOT / "scripts/tw_profile_materials.py"))[
+        "material_row"
+    ]
+    raw = {"成分代碼": "C", "成分名稱": "X", "處方標示": "1"}
+    row = {"row": 7, "raw": raw, "ingredient": "x", "mapping_status": "matched"}
+    product = {
+        "permit": "P",
+        "mapping": "mapped",
+        "components": [row, dict(row, row=8, raw={**raw, "處方標示": "2"})],
+        "mechanisms": {},
+        "interaction_queries": [],
+    }
+    material = {
+        "code": "C",
+        "target": None,
+        "ddi_status": "not_assessed",
+        "follow_up": {"status": "stop", "reason": "input_only", "next_step": "check"},
+    }
+    assert [i["basis"] for i in audit(product, "x", material)["registry"]] == ["1", "2"]
+    for change in ({"row": 7}, {"ingredient": "other"}, {"mapping_status": "unknown"}):
+        with pytest.raises(ValueError):
+            audit(
+                dict(product, components=[row, {**product["components"][1], **change}]),
+                "x",
+                material,
+            )
+    with pytest.raises(ValueError):
+        audit(product, "x", dict(material, target="inferred"))

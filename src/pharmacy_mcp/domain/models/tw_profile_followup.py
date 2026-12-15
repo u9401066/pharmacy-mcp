@@ -126,3 +126,88 @@ def review_steps(raw: Record, product: Record) -> Record | None:
         "unresolved_rows": gap["unresolved"],
         "actions": plan["actions"],
     }
+
+
+def material_review(name: str, material: Record) -> Record:
+    """State the missing product-specific evidence before considering molecular targets."""
+    scope = material["scope"]
+    if scope == "extract_input":
+        reason, step = (
+            "input_only",
+            "核對投入藥材、萃取製程、收率與成品定量。投入量不能當作成品含量。",
+        )
+    elif scope == "registered_salt_only":
+        reason, step = (
+            "salt_composition",
+            "查核定鋁鹽組成、化學計量與適用版次。不得從異名選定 UNII 或換算 aspirin。",
+        )
+    elif scope == "registered_extract_volume_only":
+        reason, step = (
+            "volume_only",
+            "取得同規格的萃取比例、密度與指標成分定量。不得把體積當質量。",
+        )
+    elif scope == "registered_extract_only" or name.endswith(" extract"):
+        reason, step = (
+            "extract_specification",
+            "核對同證藥材來源、部位、製程、萃取比例與指標成分定量。",
+        )
+    elif material["code"] == "8816000152":
+        reason, step = (
+            "coating_fraction",
+            "查同證包衣原料規格、有效成分比例與標示基準。不能套用其他產品的當量。",
+        )
+    elif name.endswith(
+        (" hydrochloride", " citrate", " tannate", " methylenedisalicylate", " hydrate")
+    ):
+        reason, step = (
+            "chemical_form",
+            "查核定鹽型或水合狀態、化學計量與標示基準，核實母體身分及當量。",
+        )
+    else:
+        reason, step = (
+            "material_specification",
+            "查同證核定原料規格、來源、鑑別、含量基準及與研究物質的對照。",
+        )
+    return {"status": "stop", "reason": reason, "next_step": step}
+
+
+def compare_materials(left: Record, right: Record) -> list[Record]:
+    """Compare registration keys only. Keep same-code spelling differences visible."""
+    rows = []
+    for name in sorted(left.keys() | right.keys()):
+        a, b = left.get(name, {}), right.get(name, {})
+        x, y = a.get("code"), b.get("code")
+        alternatives = sorted(
+            {
+                other
+                for side, code in ((right, x), (left, y))
+                for other, item in side.items()
+                if code and other != name and item.get("code") == code
+            }
+        )
+        if not a or not b:
+            match = "code_only" if alternatives else "one_side"
+        elif not x or not y or not a.get("scope") or not b.get("scope"):
+            match = "missing_key"
+        elif x != y:
+            match = "different_codes"
+        elif a["scope"] != b["scope"]:
+            match = "different_scopes"
+        elif a["scope"] == "extract_input":
+            match = "input_only"
+        else:
+            match = "same_key"
+        rows.append(
+            {
+                "name": name,
+                "left_code": x,
+                "right_code": y,
+                "left_scope": a.get("scope"),
+                "right_scope": b.get("scope"),
+                "other_names_for_code": alternatives,
+                "registration_match": match,
+                "same_registered_material": True if match == "same_key" else None,
+                "same_molecular_composition": None,
+            }
+        )
+    return rows

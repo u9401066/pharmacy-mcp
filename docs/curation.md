@@ -456,7 +456,7 @@ cmp .cache/cases26.json docs/architecture/audits/tw-profile-cases-r11-v26.json
 
 以 `{"query":"衛署藥製字第011195號","sources":["tw-profile"],"context":{"compare_permit":"衛署藥製字第012684號","interactor":"warfarin"}}` 查詢。
 
-- `products[].materials["glycyrrhiza extract"]` 的 `extract_mg` 分別為每毫升 6、0.21 mg。其餘成分按原有規則查詢。比較的 `same_registered_material` 僅指共同登記名稱。兩者的分子組成是否相同仍未知。
+- `products[].materials["glycyrrhiza extract"]` 的 `extract_mg` 分別為每毫升 6、0.21 mg。其餘成分按原有規則查詢。比較的 `same_registered_material` 須同名、同碼且登記範圍一致，見[原料比較](#material-keys)。兩者的分子組成是否相同仍未知。
 - [NCCIH 甘草資料](https://www.nccih.nih.gov/health/licorice-root)列出多種甘草和去甘草酸產品。該頁僅解釋為何要保留未知值，不能辨認台灣產品的物種、萃取比例或甘草酸含量。材料不列入 `mechanisms`、`interaction_queries` 或自動配對。下游須顯示 `ddi_status=not_assessed`。不得推定整張處方安全、劑量或可替換性。
 - [逐證來源與下一步](architecture/audits/tw-extract-r11-v27.json)限 v26 僅缺 9200004401 的 32 張。29 張共 31 份連結文件。13 份 HTML 各比對兩次觀測的第 1.1 節與正規化第 2 節。18 份 PDF 各比對兩次原檔及 Agent 第一頁轉錄。所有轉錄均未獨立覆核。重建核對檔案與轉錄指紋，未重新辨識影像。
 - 9 張 HTML、7 張 PDF 藥證通過。034303 的三份 PDF 各自列齊七項。041471 六組處方標示各自核對六項，不合計。012684 的 Glyceryl Guaiacolate 經既有 PubChem CID 3516 同義詞比對，保留登記代碼。未對其他藥證套用 9200004401，不合併 9200004405。
@@ -2154,6 +2154,28 @@ cmp .cache/v86-receipt.json docs/architecture/audits/tw-20261214-selection-v86.j
 - 第二步重新讀取兩庫與原件。TFDA 的十份原件、選用檔與圖譜指紋必須逐一相同，並核對上期快照、固定網址及本次選用紀錄。健保核對官方資料集、索引格式、實際筆數和原始 CSV 指紋。觀測時間必須附時區，輸出檔不得存在。
 - 來源重複、舊檔遞補、截斷或內容變動皆停止。變更時另作新快照與差異稽核。這項重播只能證實本機原件與紀錄相符，無法獨立認證取件時間、保證上游已更新或推出生效日。重播成功不增加覆蓋率。
 
+### 原料比較的停止條件 {#material-keys}
+
+以 `4833558` 和本期相同的 r12、1,402 張藥證及第 94 版藥理資料比對。1,231 張已映射，其中 299 張各項有單一標的，932 張至少一項未定。後者分為 48 群成分與 45 群原料。成分已有研究連結，不表示有唯一人體標的。原料另見[逐列清單](architecture/audits/tw-profile-materials-r12.json)，49 張藥證、81 筆藥證與原料配對均已核對，對應 [TFDA 43](https://data.gov.tw/dataset/9121) 的 94 列。010743、025784、041471、060432 各有多列，保留每列原名與計量基準，不加總。沒有增加映射或單一標的。
+
+`comparison.materials` 原先會把三組同名異碼當成共同登記原料。現在三組均回傳 `different_codes`。同一代碼出現不同名稱時，保留各自的 `code_only` 列及對方名稱。名稱、代碼與登記範圍都一致才標示 `same_key`。萃取投入物另列。鍵值有異不表示物質一定不同，鍵值相同也不能證明分子組成或臨床可替代性。
+
+| 比對藥證（衛署藥製字） | 重播時應見 |
+| --- | --- |
+| 016751 與 019260 | aspirin aluminum 同名，代碼 2808600200 與 2808600320 不同 |
+| 048194 與 038624 | puerariae radix extract 及 zizyphi fructus extract 各有兩碼。1212003611 對應 ephedra 與 ephedrae 兩種寫法。zingiberis rhizoma extract 登記鍵一致 |
+| 003809 與 038624 | 9200004405 同碼，分列 glycyrrhizae extract 與 glycyrrhizae radix extract |
+
+各項 `products[].materials` 的 `follow_up` 說明重查所需的產品文件。81 筆分為萃取規格 39、其他原料規格 16、鹽型或水合狀態 9、鋁鹽組成 8、投入物 7、包衣比例與體積基準各 1。未取得相應核定規格、定量及研究物質對照前，不配對標的或對該原料發出交互作用查詢。
+
+```sh
+uv run --locked python -m pharmacy_mcp.presentation.cli 衛署藥製字第048194號 --source tw-profile --context-json '{"compare_permit":"衛署藥製字第038624號"}' --format json_compact
+uv run --locked python scripts/tw_profile_materials.py "$PHARMACY_MCP_TW_GRAPH_PATH" "$WORK/worklist.json" "$TFDA43" "$WORK/materials.json"
+cmp "$WORK/materials.json" docs/architecture/audits/tw-profile-materials-r12.json
+```
+
+`TFDA43` 指 r12 原始下載的壓縮檔。用下方固定分母驗收產生本機工作清單。重播逐證比對未解清單與共用查詢，再從原件按藥證及代碼重新取出全部列。更新時若指紋、登記列或配對變動，另建報告比較，保留舊檔。
+
 ### Agent 逐證查核與包裝差異 {#profile-followup}
 
 `tw-profile` 在已核對的 r12 快照回傳 `products[].follow_up`。先讀 `stop_reasons` 與 `unresolved_rows`，再逐一處理 `actions`。即使某一成分已配對，整證仍可能因含量衝突停止。快照不符、資料截斷或缺乏可繫結的查核依據時，不附清單。沒有清單也不能據以判定安全。
@@ -2209,7 +2231,7 @@ cmp .cache/restored-v3-94/tw-profile-gaps-r4-v94.json docs/architecture/audits/t
 
 ### Release compression
 
-主程式原始碼包保留 r12 第 94 版案例差異與研究終點、24 份電子仿單清單和第 4、5 版逐瓶及抗生素報告。另保留 30 筆抗生素與 171 張藥證的追查結果。驗收逐位元核對這九份檔案與重播程式。第 84–93 版案例差異、第 85–93 版終點和第 3 版逐瓶及抗生素報告仍在 Git 與文件網站，可按提交追溯。資料套件與發行大小上限不變。
+主程式原始碼包保留 r12 第 94 版案例差異與研究終點、24 份電子仿單清單和第 4、5 版逐瓶及抗生素報告。另保留 30 筆抗生素、171 張藥證的追查結果與 45 群原料核對紀錄。驗收逐位元核對這十份檔案與重播程式。第 84–93 版案例差異、第 85–93 版終點和第 3 版逐瓶及抗生素報告仍在 Git 與文件網站，可按提交追溯。資料套件與發行大小上限不變。
 
 Hatch 建置結束後由 `scripts/repack_release.py` 以 Zopfli 0.4.3 產生標準 DEFLATE 及 gzip。只有建置與開發環境需要此依賴。wheel 僅替換當前 CPython ZIP 寫入器的私有 `_compressor`，缺少該介面時沿用原編碼器。已壓縮的 XZ 直接保存，其他 DEFLATE 成員與原始碼 gzip 分別使用 15、8 次壓縮迭代。升級 Python 時要重驗這個介面及套件容量。
 

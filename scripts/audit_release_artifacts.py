@@ -335,6 +335,7 @@ def main() -> int:
             "tw-antibiotics-r12-v5.json",
             "tw-antibiotic-followup-r12.json",
             "tw-profile-followup-r12.json",
+            "tw-profile-materials-r12.json",
         ):
             if (
                 names.count(audits + file) != 1
@@ -363,6 +364,7 @@ def main() -> int:
             "tw_completeness.py",
             "tw_profile_gaps.py",
             "tw_profile_followup.py",
+            "tw_profile_materials.py",
             "tw_profile_replay.py",
             "tw_profile_verify.py",
             "tw_profile_precautions.py",

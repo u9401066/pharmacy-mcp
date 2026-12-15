@@ -1014,6 +1014,12 @@ def test_extract_is_only_mapped_on_a_verified_product_and_not_a_ddi_query():
     assert data["comparison"]["materials"] == [
         {
             "name": EXTRACT_NAME,
+            "registration_match": "same_key",
+            "left_code": "9200004401",
+            "right_code": "9200004401",
+            "left_scope": "registered_extract_only",
+            "right_scope": "registered_extract_only",
+            "other_names_for_code": [],
             "same_registered_material": True,
             "same_molecular_composition": None,
         }

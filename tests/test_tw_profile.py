@@ -10001,3 +10001,45 @@ def test_registry_names_do_not_supply_a_missing_label_or_inherit_an_old_permit(
     assert fn("old", record) is None
     assert fn(data["snapshot"], {**record, "edges_truncated": True}) is None
     assert fn(data["snapshot"], {**record, "edges": [{"source": 39}]}) is None
+
+
+def test_material_comparison_does_not_join_name_or_code_alone():
+    from pharmacy_mcp.domain.models.tw_profile_followup import (
+        compare_materials,
+        material_review,
+    )
+
+    a = {"code": "2808600200", "scope": "registered_salt_only"}
+    b = dict(a, code="2808600320")
+    for left, right in [(a, b), (b, a)]:
+        (row,) = compare_materials(
+            {"aspirin aluminum": left}, {"aspirin aluminum": right}
+        )
+        assert row["registration_match"] == "different_codes"
+        assert (
+            row["same_registered_material"] is row["same_molecular_composition"] is None
+        )
+        assert material_review("aspirin aluminum", left)["reason"] == "salt_composition"
+    x = {"code": "1212003611", "scope": "registered_material_only"}
+    rows = compare_materials(
+        {"ephedra herba extract": x}, {"ephedrae herba extract": x}
+    )
+    assert len(rows) == 2 and all(
+        r["registration_match"] == "code_only"
+        and r["other_names_for_code"]
+        and r["same_registered_material"] is None
+        for r in rows
+    )
+    for left, right, status in (
+        (x, dict(x, scope="extract_input"), "different_scopes"),
+        (x, dict(x, code=""), "missing_key"),
+        (dict(x, scope="extract_input"), dict(x, scope="extract_input"), "input_only"),
+    ):
+        (row,) = compare_materials({"X": left}, {"X": right})
+        assert (
+            row["registration_match"] == status
+            and row["same_registered_material"] is None
+        )
+    assert (
+        material_review("X", dict(x, scope="extract_input"))["reason"] == "input_only"
+    )

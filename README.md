@@ -109,6 +109,8 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Historical ingredient names](docs/curation.md#material-names) can help resolve spelling discrepancies. Cancelled permits provide historical names only. A shared code cannot establish a current supplier or an equivalent dose.
 
+[Can two products list the same material under different codes?](docs/curation.md#material-keys) The Taiwan snapshot has three such names. Compare the registration codes and evidence scope before using a study. Molecular composition remains unknown.
+
 [Why does a permit lookup stop?](docs/curation.md#profile-followup) Inspect `follow_up.actions` for each unresolved permit. For 衛署藥製字第016367號 the insert lists 5 mg of caffeine per tablet and the carton lists 15 mg. The agent cites both and leaves the strength unresolved.
 
 [Did both atorvastatin metabolites fall at every sampling time?](docs/architecture/ddi-evidence.md#statin-table) Table 1 shows higher values with voriconazole at hour zero and lower values at the four later times. The figure and table disagree on pretreatment duration.
