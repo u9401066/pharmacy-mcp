@@ -2059,6 +2059,31 @@ cmp .cache/azole-replay.json src/pharmacy_mcp/data/tw_azole_history_20261214.jso
 
 以 warfarin 為查詢對象，八個成分中只有 acetaminophen 命中這版的交互作用圖譜，連至 [15752384](https://pubmed.ncbi.nlm.nih.gov/15752384/)、[17145598](https://pubmed.ncbi.nlm.nih.gov/17145598/)、[17461702](https://pubmed.ncbi.nlm.nih.gov/17461702/)、[21191575](https://pubmed.ncbi.nlm.nih.gov/21191575/)。049170 的 300 mg 是每粒含量。保留研究各組的每日用量，產品的 `label_daily_mg`、`same_daily_amount` 均為 null，`product_effect` 為 `not_established`。其餘七項沒有命中，無法據此排除交互作用。
 
+### Registry names
+
+從[固定未解清單](architecture/audits/tw-profile-gaps-r4-v94.json)扣除有 TFDA 39 列的藥證，剩 26 張。2026-12-15 以完整證號核對[三個公開入口](architecture/audits/tw-20261215-redirects.json)，exportpdf 轉到帶有 export=opendata 的詳情頁，帶與不帶參數的詳情頁均轉回 /im。這次未取到仿單，不能據此判定沒有核准文件。原件在本機，每筆收錄網址模板、時間與回應體指紋。
+
+第 36 與 37 號的主成分略述在這 26 張上的順序都不同。分別按雙分號切分，與第 43 號的 167 筆完整原名逐字比對並保留出現次數，三者名單相同。查 tw-profile 的 products[].registration_evidence 可見登記品名所對應的成分原名、代碼及三份來源列號。這是登記資料內的一致性，不能確認製劑含量、藥理映射或臨床替代性。固定群組仍是 1,231/1,402。
+
+| 查詢藥證 | candidate_history 的舊證候選（同為衛署藥製字） | 觀測與限制 |
+|---|---|---|
+| 034864 | 012699 | 登記碼有 2820000450 與 2820009450 之別。舊證列廠商移轉，不能據此推論配方未變 |
+| 035543 | 031078、029909 | 第一段成分碼相同，舊證註銷理由仍列賦形劑與劑型變更。第二段成分碼有差異 |
+| 036463 | 035089、031251、011094 | 三段成分碼相同，分別保存發證與註銷日，不拼接供應期間 |
+| 031083、034861、039386 | 分別為 029783、025044、036980 | 前兩段成分碼有差異，末段相同 |
+| 011298 | 無 | 舊證欄指向自己。即使仍見於 37，也不可據此斷言有效或已停產 |
+
+只將八位舊證欄與 DHY0 後八碼、末兩碼為數字的通關簽審文件編號作唯一候選比對。六張找到合計九段，皆未見舊證 39 列。每段獨立比對成分碼與重複次數，不能把末段結果套到整條鏈。候選不代表已確認沿革。缺欄、全零、格式異常、無唯一對應、重複列及迴圈均停止。下一步查各證核定版本、原料與變更依據。
+
+```sh
+d=docs/architecture/audits
+uv run python scripts/tw_registration.py "$RAW" "$d/tw-20261215-source-dates.json" "$d/tw-profile-gaps-r4-v94.json" .cache/registration-copy.json
+cmp .cache/registration-copy.json src/pharmacy_mcp/data/tw_registration_20261215.json
+PHARMACY_MCP_TW_GRAPH_PATH="$R12" uv run python -m pharmacy_mcp.presentation.cli 衛署藥製字第034864號 --source tw-profile --format json_compact
+```
+
+RAW 使用[跨格式核對](#export-dates)的檔案。快照、四個來源、成分列及缺連結條件改變時先重取核對，不轉用這批結果。
+
 ### Missing fields
 
 證據包 2026.12.15.1 在 tw-profile/94 的 49 份[處方表](#prescription-tables)中找出全部四張有缺量或缺單位的藥證。加入六個標示欄位，對照五筆登記缺欄，未補寫任何登記值。[完整度報告](architecture/audits/tw-20261214-completeness-r12-licorice.json)和工作清單重跑相同。映射仍為 1,231/1,402。沒有新增 DDI 配對或人體證據。

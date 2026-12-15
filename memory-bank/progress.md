@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+[證據包 2026.12.15.2](../docs/curation.md#registry-names)比對 167 筆成分與九段舊證候選，78 次轉址觀測。紙本仿單與產品映射均未補值。
+
 [五筆登記缺欄](../docs/curation.md#missing-fields)增加六個印刷讀值、五份歷史 PDF 引用及版本差異。49 份詳情表重播，固定群組及 DDI 缺口清單均無變動。
 
 [日期與空值重播](../docs/curation.md#export-dates)核對 343,653 列 XML 及 126,078 列成分 JSON。指紋相同，無新增登記或成分映射。

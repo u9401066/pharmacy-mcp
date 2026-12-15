@@ -1,0 +1,381 @@
+{
+  "scope": "public_lookup_only",
+  "base": "https://mcp.fda.gov.tw",
+  "routes": {
+    "im_detail_1": "/im_detail_1/{permit}",
+    "exportpdf": "/exportpdf/{permit}",
+    "opendata": "/im_detail_1/{permit}?export=opendata"
+  },
+  "status": 302,
+  "targets": {
+    "im_detail_1": "/im",
+    "exportpdf": "opendata",
+    "opendata": "/im"
+  },
+  "observations": {
+    "內衛成製字第000894號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:19:16.293020+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:19:17.836121+00:00",
+        "sha256": "e8345d976836ae25e206be144229ea64a24d148904c810e19e1b8259d6a9a9d2"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:22:49.639092+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "內衛成製字第001444號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:19:19.790912+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:19:21.239410+00:00",
+        "sha256": "d9f69720b92e42bd1534f0b671b7004a07342950ffe9ba30e5ba521a85a4d27c"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:22:50.970700+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "內衛藥製字第001450號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:19:23.340615+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:19:24.735563+00:00",
+        "sha256": "eedb805c0b1ca8ec21a57a86a0950d2abce14b503760ee3c436a65f039e08695"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:22:52.447598+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "內衛藥製字第002483號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:19:26.630027+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:19:28.227071+00:00",
+        "sha256": "567da0c5a2baa10beae92469dc0f9343bc4d209d9dd7079196fb81379bfef6f6"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:22:53.755768+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "內衛藥製字第006312號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:19:29.797678+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:19:31.527026+00:00",
+        "sha256": "94d006e5741ec69835d1d9bdf2fb8aaf0aac35057625d256d8cf8b2165ec9515"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:22:55.166733+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "內衛藥製字第006314號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:19:33.198482+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:19:34.862427+00:00",
+        "sha256": "10757f62f0c169d4fc492a042688357e7250bdd3caf6eef4024b4d5862d72ec3"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:22:56.462448+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "內衛藥製字第010387號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:19:36.479022+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:19:37.786619+00:00",
+        "sha256": "a300f92eff19bafb4549654bf4a1e8af6f40198a2b3d97738b268770c896efbe"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:22:57.796850+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "內衛藥製字第013698號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:19:39.312741+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:19:41.201758+00:00",
+        "sha256": "c0e04f37d7cbe2f272bd65f9615f1f88cf7d39bdaf5d69670c3bea48c03eff10"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:22:59.138502+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "內衛藥製字第014352號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:19:43.280872+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:19:44.930333+00:00",
+        "sha256": "19799795c8687f1d26f6c5f03440f064a94ed04636da2894bd082c6a93fa8533"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:01.094179+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第005741號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:19:46.718602+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:19:48.054455+00:00",
+        "sha256": "45e4e5400583773f29e3ff62f5a766e0699261b1f21a74faac73f0cf7929df7e"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:02.387501+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第005851號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:19:49.696998+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:19:51.616478+00:00",
+        "sha256": "332b31fb1bbf2ea8ad232cb2b032c5590e739295e18ee39b8edb67b853903c8e"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:03.728808+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第006085號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:19:53.365522+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:19:54.960485+00:00",
+        "sha256": "059de2161cae6d29cf3122362f7fb526bd00678ce669ee203b246f5fbd6231c6"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:05.086008+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第008465號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:19:56.617911+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:19:58.320676+00:00",
+        "sha256": "db06cea4c1cc7664b0709a5df1e8abc14194664eba6f0f7ac3c46931b89eb853"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:06.596582+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第011298號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:19:59.984753+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:20:01.300017+00:00",
+        "sha256": "7b43f71d57d4d5369d78bb8f89a248247db5205bccf0377e2ebeff6639becaa7"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:07.933743+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第011753號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:20:02.794391+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:20:04.122808+00:00",
+        "sha256": "1efd951c029fd9760d84d6676d13940043fd2eed641c99f4607bee650e6c6aa9"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:09.256934+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第022271號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:20:05.460222+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:20:07.570953+00:00",
+        "sha256": "c1c71416b4c7bc4f4045d651ad5b20cb9850bbf2ab3a7ee5abeb01638fa552e1"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:10.606227+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第031083號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:20:09.084856+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:20:10.607360+00:00",
+        "sha256": "1c5c4e9e4486ceab077fbf97bd860ad1e529bea87ea5400d25f3a480ba0bd350"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:12.034111+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第034861號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:20:12.170327+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:20:13.886093+00:00",
+        "sha256": "8919f57b02f138251c2403151b68c77397edd7ac90eff9a4ffce9e1504cd6a46"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:13.568392+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第034864號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:20:15.264218+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:20:16.867259+00:00",
+        "sha256": "f93a9b37970cf220e06f1ea6794f1bc457a3c4a1a6f259cfe1802eb2f5d3464b"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:15.036236+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第035543號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:20:18.534310+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:20:20.215566+00:00",
+        "sha256": "dbdcafec83201d334450e8668f15225ba6f97769cad96a488e2905a2f9113536"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:16.372099+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第036463號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:20:21.376192+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:20:22.603202+00:00",
+        "sha256": "a2c95726c52a61bcdd092d862a444809c24808cacc1b620ce3ff51291a8cfda5"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:17.670618+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第039386號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:20:24.198081+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:20:25.838772+00:00",
+        "sha256": "114b13b8101b8c506dae820d9ecd4c4876abdb5644abab030e268a3d700fb576"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:18.992662+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第041551號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:20:27.844757+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:20:29.396474+00:00",
+        "sha256": "049b01eae4d5f6d11fd6e4b0586dd669df1a6a1793054522a4755444b4b34cdb"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:20.274528+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第041582號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:20:30.893213+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:20:32.296062+00:00",
+        "sha256": "45bbf8f37978572170767ee959bebdd052ea82018b6aad445508c02e6b365e0c"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:21.624496+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第043803號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:20:33.276411+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:20:34.869210+00:00",
+        "sha256": "dcc17608f8321ba2e082b876f89ab92bbbbc74ffca383439c4fa5778b6063f7f"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:23.239985+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    },
+    "衛署藥製字第045969號": {
+      "im_detail_1": {
+        "observed_at": "2026-12-15T00:20:36.381714+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      },
+      "exportpdf": {
+        "observed_at": "2026-12-15T00:20:37.536936+00:00",
+        "sha256": "acf322b4d0c045eb48ea848df00df8e741191d4bb9f057b52250a4706bb40f49"
+      },
+      "opendata": {
+        "observed_at": "2026-12-15T00:23:24.674926+00:00",
+        "sha256": "6abb83b18b55dd9a384aff90484dc378426b1c624aac6abccdbbb08f13827929"
+      }
+    }
+  }
+}

@@ -54,6 +54,7 @@ from pharmacy_mcp.infrastructure.providers.tw_fields import (
     FIELDS_SHA256,
     field_evidence,
     load_fields,
+    registration_evidence,
 )
 from pharmacy_mcp.infrastructure.storage.tw_graph import profile_inputs
 from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
@@ -459,6 +460,13 @@ class TaiwanProfileProvider:
             }
         by_permit = {r["permit"]: r for r in records}
         for p in data["products"]:
+            if catalog is not None and (
+                registry := registration_evidence(
+                    info["snapshot"], by_permit[p["permit"]]
+                )
+            ):
+                p["registration_evidence"] = registry
+                warnings.append(p["permit"] + " " + registry["limitation"])
             if catalog is not None and (
                 fields := field_evidence(catalog, p, by_permit[p["permit"]])
             ):

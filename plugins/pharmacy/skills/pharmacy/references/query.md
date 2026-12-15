@@ -112,6 +112,8 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 
 ## Interaction graph
 
+When a Taiwan permit has no TFDA 39 row, inspect registration_evidence if present. For 衛署藥製字第034864號 compare the two caffeine codes in candidate_history. Preserve the original code and separate permit numbers. Matching registry names cannot replace a label. Stop at trace_stop and never infer uninterrupted supply, product equivalence or a formulation change date.
+
 In tw-profile, distinguish source_dates.exports[].xml_declared_update from csv_retrieved_at and any product effective date. Stop date claims when scope is unverified. For 衛署藥製字第029862號 read missing_field_evidence under the product. Quote observed_in_each_label separately from registry_gaps. Check excipient_name_check before linking a study. The historical licorice entry cannot establish exposure for a current lot. Keep formulation_stop even when a unit appears in a label.
 
 For licorice, distinguish glycyrrhizin from the studied low glycyrrhizic acid extract. Never use extract mass as constituent dose. A nonsignificant probe result does not establish equivalence.

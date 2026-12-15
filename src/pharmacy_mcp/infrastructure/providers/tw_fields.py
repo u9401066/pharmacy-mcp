@@ -53,3 +53,41 @@ def field_evidence(
     ):
         return None
     return {**row, "sha256": FIELDS_SHA256}
+
+
+REGISTRATION_SHA256 = "9c65b10c2d6e350f6d186c880519cf0f0b07f3dfd058466068a86988fa9a1219"
+
+
+def registration_evidence(
+    snapshot: str, record: dict[str, Any]
+) -> dict[str, Any] | None:
+    """Bind the registration-only reading to the exact permit and all observed rows."""
+    if record["edges_truncated"] or any(e["source"] == 39 for e in record["edges"]):
+        return None
+    raw = read_batch("tw_registration_20261215.json")
+    if hashlib.sha256(raw).hexdigest() != REGISTRATION_SHA256:
+        raise ValueError("Changed registration evidence")
+    data = json.loads(raw)
+    row = data["permits"].get(record["permit"])
+    if not row or data["snapshot"] != snapshot:
+        return None
+    edges = [
+        {k: e[k] for k in ("source", "row", "attributes")}
+        for e in record["edges"]
+        if e["source"] in (36, 37, 43)
+    ]
+    if rows_digest(edges) != row["binding"]:
+        return None
+    return {
+        "schema": data["schema"],
+        "sha256": REGISTRATION_SHA256,
+        "scope": "registry_names_only",
+        "jurisdiction": "TW",
+        "review": "unreviewed",
+        "effective_on": None,
+        "name_check": "same_names_with_multiplicity_36_37_43",
+        "history_basis": "舊證字號與通關簽審文件編號中間八碼的唯一匹配，僅供查核。",
+        "limitation": "缺 TFDA 39 列。登記名單相符不能確認藥理映射。舊證候選不能補作本證仿單、證明配方沿用或判定供應及停產。",
+        "next_step": "取得本證核定仿單、變更依據與適用日期，逐列核對成分、規格及劑型。",
+        **row,
+    }

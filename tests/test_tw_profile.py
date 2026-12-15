@@ -9939,3 +9939,65 @@ def test_field_evidence_stops_on_new_snapshot_changed_unit_and_missing_capture(
     monkeypatch.setattr(tw_fields, "read_batch", lambda _name: b"{}")
     with pytest.raises(ValueError, match="Changed TFDA"):
         tw_fields.load_fields(info)
+
+
+def test_registry_names_do_not_supply_a_missing_label_or_inherit_an_old_permit(
+    monkeypatch,
+):
+    import runpy
+
+    from pharmacy_mcp.infrastructure.providers import tw_fields
+
+    root = Path(__file__).resolve().parents[1]
+    tools = runpy.run_path(str(root / "scripts/tw_registration.py"))
+    trace = tools["trace"]
+    records = {"a": (1, {"舊證字號": "01000002"}), "b": (2, {"舊證字號": "01000001"})}
+    assert trace("a", records, {"01000002": ["a"]}) == ([], "self_reference")
+    assert trace("a", records, {"01000002": ["a", "b"]}) == ([], "ambiguous_key")
+    assert trace("a", records, {"01000002": ["b"], "01000001": ["a"]}) == (
+        ["b"],
+        "cycle",
+    )
+    assert tools["customs_key"]("DHY00101269909") == "01012699"
+    assert tools["customs_key"]("DHY00101269909x") is None
+    compare = tools["comparison"]
+    code = (1, {"成分代碼": "001"})
+    assert compare([code, code], [code])["only_in_referencing_row"] == ["001"]
+    assert compare([code], []) == {"status": "incomplete_codes"}
+    raw = read_batch("tw_registration_20261215.json")
+    data = json.loads(raw)
+    entries = data["permits"]
+    assert (
+        len(entries) == 26
+        and sum(len(r["ingredients"]) for r in entries.values()) == 167
+    )
+    assert len(entries["衛署藥製字第036463號"]["candidate_history"]) == 3
+    assert entries["衛署藥製字第011298號"]["trace_stop"] == "self_reference"
+    redirects = json.loads(
+        (root / "docs/architecture/audits/tw-20261215-redirects.json").read_bytes()
+    )
+    assert redirects["observations"].keys() == entries.keys()
+    assert all(
+        set(v) == {"im_detail_1", "exportpdf", "opendata"}
+        for v in redirects["observations"].values()
+    )
+    p = "衛署藥製字第034864號"
+    delta = entries[p]["candidate_history"][0]["code_comparison"]
+    assert delta["only_in_candidate"] == ["2820009450"] and delta[
+        "only_in_referencing_row"
+    ] == ["2820000450"]
+    record = {"permit": p, "edges": [], "edges_truncated": False}
+    fn = tw_fields.registration_evidence
+    assert fn(data["snapshot"], record) is None
+    entries[p]["binding"] = tw_fields.rows_digest([])
+    fake = json.dumps(data).encode()
+    monkeypatch.setattr(tw_fields, "read_batch", lambda _name: fake)
+    with pytest.raises(ValueError, match="Changed registration"):
+        fn(data["snapshot"], record)
+    monkeypatch.setattr(
+        tw_fields, "REGISTRATION_SHA256", tw_fields.hashlib.sha256(fake).hexdigest()
+    )
+    assert fn(data["snapshot"], record)["scope"] == "registry_names_only"
+    assert fn("old", record) is None
+    assert fn(data["snapshot"], {**record, "edges_truncated": True}) is None
+    assert fn(data["snapshot"], {**record, "edges": [{"source": 39}]}) is None
