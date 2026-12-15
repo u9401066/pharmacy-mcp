@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+[原七組重查與新四組](../docs/architecture/ddi-evidence.md#azole-statin)合計 55 個不同 PMID。新增三篇，原 127/134 維持，擴充後 131/138。重播 495 個藥證案例，僅 DDI 快照更新。
+
 [證據包 2026.12.15.2](../docs/curation.md#registry-names)比對 167 筆成分與九段舊證候選，78 次轉址觀測。紙本仿單與產品映射均未補值。
 
 [五筆登記缺欄](../docs/curation.md#missing-fields)增加六個印刷讀值、五份歷史 PDF 引用及版本差異。49 份詳情表重播，固定群組及 DDI 缺口清單均無變動。

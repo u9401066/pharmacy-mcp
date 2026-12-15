@@ -456,6 +456,36 @@ def xml_hash(path: Path, pmid: str, locator: str) -> str:
     raise ValueError(f"Unknown PMID or table {pmid} {locator}")
 
 
+def verify_statin(path, context):
+    response = json.loads(path.read_bytes())
+    if not response["success"] or response["truncated"]:
+        raise ValueError("Truncated statin report")
+    article = json.loads(response["content"])
+    body = article["content"]
+    ids = article["identifiers"]
+    if (
+        not article["fulltext_available"]
+        or ids["pmid"] != "37251310"
+        or ids["pmcid"] != context["pmcid"]
+        or ids["doi"] != "10.3389/fphar.2023.1165950"
+        or sha(body.encode()) != context["content_sha256"]
+    ):
+        raise ValueError("Changed statin report")
+    human = body.split(
+        "Effects of VOR on ATO pharmacokinetics in clinical practice", 1
+    )[1].split("Effects of VOR on ATO pharmacokinetics in rats", 1)[0]
+    if not all(
+        x in human
+        for x in (
+            "3.89-, 1.60-, 2.79-, 10.07-, and 16.89-fold",
+            "0 h, 1 h, 2 h, 12 h, and 24 h",
+            "74.34%, 33.53%, 55.72%, and 44.30%",
+            "47.45%, 55.78%, 45.85%, and 41.62%",
+        )
+    ):
+        raise ValueError("Check human time points and unaligned metabolites")
+
+
 def verify_psychomotor(path, context):
     """MCP section text has a stable digest independent of session metadata."""
     page = json.loads(path.read_bytes())
@@ -532,6 +562,8 @@ def pack(cache: Path, review: Path, output: Path) -> None:
             previous = papers.setdefault(pmid, paper.copy())
             if any(previous[k] != v for k, v in paper.items()):
                 raise ValueError(f"Conflicting metadata for {pmid}")
+            if statin := f.get("statin_time_course"):
+                verify_statin(cache.parent / "PMC10213937.json", statin)
             if context := f.get("psychomotor_context"):
                 verify_psychomotor(cache.parent / "PMC3240720.json", context)
             if f.get("oral_auc_strata"):

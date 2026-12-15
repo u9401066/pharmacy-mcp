@@ -1243,6 +1243,14 @@ class TaiwanProfileProvider:
                 warnings.append(
                     "依 regulatory_update 核對人體試驗及剩餘缺口，限於 FDA 報告所列條件與終點。"
                 )
+            for claim in result["claims"]:
+                for finding in claim.get("studies", []):
+                    if section := finding.get("statin_time_course"):
+                        cite(
+                            section["pmcid"] + " · " + section["sections"],
+                            f"https://pmc.ncbi.nlm.nih.gov/articles/{section['pmcid']}/",
+                            section["content_sha256"],
+                        )
             for study in result["research"].values():
                 cite(
                     study["title"],

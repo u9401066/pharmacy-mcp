@@ -9,6 +9,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ### Added
 
+- [Evidence 2026.12.15.3](docs/architecture/ddi-evidence.md#azole-statin) adds four azole–statin pairs from three original reports. The seven previously unlinked pairs have updated search records and remain unresolved.
+
 - [Evidence 2026.12.15.2](docs/curation.md#registry-names) checks the registered ingredient names of 26 permits missing label links. Nine historical candidate links retain per-step code differences and cancellation reasons.
 
 - [Evidence 2026.12.15.1](docs/curation.md#missing-fields) exposes verified export dates and compares five blank registry fields with four electronic labels and five historical PDFs. Agent responses retain all four formulation stops.

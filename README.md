@@ -58,7 +58,7 @@ Querying 049170 with warfarin links acetaminophen to four studies. The 300 mg st
 
 [Compare 20 US Aciphex documents](docs/architecture/ddi-evidence.md#aciphex) and see why a tenfold discrepancy in the study description remains unresolved.
 
-[Trace a Taiwan permit to an ablation trial](docs/architecture/ddi-evidence.md#ablation). The interaction graph links 125 papers. [Two studies with explicit UFH exposure](docs/architecture/ddi-evidence.md#ufh) separate postoperative bleeding from a 30-day major bleeding endpoint. Neither isolates the additional risk attributable to UFH. The source package includes a [Table 3 check](docs/architecture/ddi-evidence.md#verify-table-3) and an [offline check of the two UFH cohorts](docs/architecture/ddi-evidence.md#verify-ufh-cohorts).
+[Trace a Taiwan permit to an ablation trial](docs/architecture/ddi-evidence.md#ablation). The interaction graph links 128 papers. [Two studies with explicit UFH exposure](docs/architecture/ddi-evidence.md#ufh) separate postoperative bleeding from a 30-day major bleeding endpoint. Neither isolates the additional risk attributable to UFH. The source package includes a [Table 3 check](docs/architecture/ddi-evidence.md#verify-table-3) and an [offline check of the two UFH cohorts](docs/architecture/ddi-evidence.md#verify-ufh-cohorts).
 
 [Mechanism integrity](docs/curation.md#mechanism-integrity) covers the ordered file names and every byte of the pinned batches, including when replaying earlier results.
 
@@ -99,9 +99,11 @@ See the [phase 2 handoff](evals/phase2/readiness.md) for independent source revi
 
 [Historical insert inventory](docs/curation.md#history-inventory) covers all 182 unresolved permits in v66. Three of 89 PDF links repeat a file for the same permit.
 
-**What can a downstream agent reuse?** [Three tablet labels](docs/antibiotic-handoff.md#tablet-evidence) separate per-tablet active amounts from registered salt mass and other strengths on the same label. [Replay the permit and mismatch cases](docs/antibiotic-handoff.md#tablet-replay) offline. [A paired comparison](docs/antibiotic-handoff.md#compare-modes) found Taiwan ingredient candidates for 44 of 82 active antibiotic entries using catalog ATC codes and 52 with independently sourced classifications. The [antibiotic handoff](docs/antibiotic-handoff.md) preserves ingredients, forms, units and missing fields. [Study links](docs/architecture/ddi-evidence.md) cover 112 of 119 interaction pairs. Eight endpoints lack evidence and six discrepancies remain open. Count pairs, endpoints and discrepancies separately.
+**What can a downstream agent reuse?** [Three tablet labels](docs/antibiotic-handoff.md#tablet-evidence) separate per-tablet active amounts from registered salt mass and other strengths on the same label. [Replay the permit and mismatch cases](docs/antibiotic-handoff.md#tablet-replay) offline. [A paired comparison](docs/antibiotic-handoff.md#compare-modes) found Taiwan ingredient candidates for 44 of 82 active antibiotic entries using catalog ATC codes and 52 with independently sourced classifications. The [antibiotic handoff](docs/antibiotic-handoff.md) preserves ingredients, forms, units and missing fields. [Study links](docs/architecture/ddi-evidence.md#azole-statin) cover 131 of 138 interaction pairs. [Eight endpoints lack evidence and seven discrepancies remain open](docs/architecture/audits/ddi-20261215-actions-azole-statin.json). Count pairs, endpoints and discrepancies separately.
 
 [Historical ingredient names](docs/curation.md#material-names) can help resolve spelling discrepancies. Cancelled permits provide historical names only. A shared code cannot establish a current supplier or an equivalent dose.
+
+[What does 16.89-fold measure?](docs/architecture/ddi-evidence.md#azole-statin) Evidence 2026.12.15.3 separates five plasma sampling times in three patients from an animal AUC. Four additional azole–statin pairs bring the graph to 131/138 linked pairs. All seven earlier gaps remain open.
 
 [Which registered names can an agent verify without a label?](docs/curation.md#registry-names) Evidence 2026.12.15.2 checks 167 rows for 26 permits. Four of nine possible historical links differ in ingredient codes. Keep each product separate.
 

@@ -156,6 +156,14 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         warnings.append(
             "低甘草酸萃取物與 glycyrrhizin 分開查核。四種探針出自同一組 14 人。不可將研究用製劑套用於只登記甘草萃取物的產品，亦不能從萃取物重量換算甘草酸暴露。"
         )
+    if any(s.get("statin_time_course") for s in findings):
+        warnings.append(
+            "三位病人的 atorvastatin 母藥倍數僅限各採樣點。摘要 AUC 為大鼠資料。兩種代謝物各列四個降幅、五個時點，無法逐點配對。不可外推 simvastatin。"
+        )
+    if any(s.get("pmid") in {"10952477", "12451430"} for s in findings):
+        warnings.append(
+            "各 statin 分開試驗。沒有顯著差異不能推論等效，個體範圍與群體信賴區間不可混用。"
+        )
     if any(s.get("psychomotor_context") for s in findings):
         warnings.append(
             "限 15 名健康受試者的特定交叉試驗。相對安慰劑，部分主觀反應增加、精神動作表現下降。分析排除較早時點，不能據此量化協同作用、推定血中濃度或套用於個別產品。"
@@ -309,12 +317,14 @@ class DDIEvidenceProvider:
             )
         for claim in data["claims"]:
             for finding in claim.get("studies", []):
-                if context := finding.get("psychomotor_context"):
+                if context := finding.get("psychomotor_context") or finding.get(
+                    "statin_time_course"
+                ):
                     sources.append(
                         SourceReference(
                             provider=self.descriptor.id,
-                            title="PMC3240720 · " + context["sections"],
-                            uri="https://pmc.ncbi.nlm.nih.gov/articles/PMC3240720/",
+                            title=context["pmcid"] + " · " + context["sections"],
+                            uri=f"https://pmc.ncbi.nlm.nih.gov/articles/{context['pmcid']}/",
                             version=context["content_sha256"],
                         )
                     )

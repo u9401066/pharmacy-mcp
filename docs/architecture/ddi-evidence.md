@@ -1,5 +1,39 @@
 # 交互作用機制圖譜與文獻回查
 
+## Azole statin
+
+**Voriconazole 併用 atorvastatin，人體 AUC 增加 16.89 倍嗎？** [原文人體結果段](https://pmc.ncbi.nlm.nih.gov/articles/PMC10213937/)將 16.89 倍列在服用 atorvastatin 後 24 小時的母藥血漿濃度。這個時點不能回答整段暴露。摘要所列 AUC 數值來自大鼠。
+
+```jsonl
+{"query":"衛署藥輸字第024390號","sources":["tw-profile"],"context":{"interactor":"voriconazole"}}
+{"query":"atorvastatin","sources":["ddi-evidence"],"context":{"partner":"voriconazole"}}
+{"query":"simvastatin","sources":["ddi-evidence"],"context":{"partner":"voriconazole"}}
+{"query":"pravastatin","sources":["ddi-evidence"],"context":{"partner":"fluconazole"}}
+```
+
+三名重症病人先用 atorvastatin 三日，再加入靜脈 voriconazole。讀取 claims[].studies[].statin_time_course。以下為人體結果段原報告的倍數，未由圖形估值。兩種代謝物的降幅各只有四個數字卻列出五個時點，暫不配對。未確認對特定台灣藥品的效應，不推定臨床替代性、個人劑量或肌病風險。
+
+| 服藥後小時 | 0 | 1 | 2 | 12 | 24 |
+|---|---:|---:|---:|---:|---:|
+| 母藥濃度倍數 | 3.89 | 1.60 | 2.79 | 10.07 | 16.89 |
+
+| 已核對來源 | 試驗 | 使用限制 |
+|---|---|---|
+| [10952477 摘要](https://pubmed.ncbi.nlm.nih.gov/10952477/) | 試驗 I，12 人。fluconazole 併用 fluvastatin 平均 AUC 至無窮增加 84%，Cmax 增加 44%，半衰期延長 80% | CYP2C9 抑制是作者提出的解釋 |
+| 同篇試驗 II | 另項 12 人試驗，pravastatin 藥動學未見顯著改變 | 不填入比值 1，不宣告等效，不能當成與試驗 I 的頭對頭比較 |
+| [12451430 摘要](https://pubmed.ncbi.nlm.nih.gov/12451430/) | 14 名健康男性，fluconazole 併用 rosuvastatin，AUC0-t 與 Cmax 的幾何最小平方平均值分別增加 14%、9% | AUC 比值的 90% 信賴區間為 0.967–1.341，個體比值範圍為 0.59–2.23，兩者用途不同 |
+
+2026-12-15 以 PubMed Search MCP 追查[原七組缺口](audits/ddi-20261215-azole-statin-queue.json)，七次原查詢共 40 筆、39 個不重複 PMID。試驗代碼詞組 CVT 3011、CVT 3021、INT 4880 未被 PubMed 辨識，保留警告。另查兩種 azole 與五種 statin 題名共 17 筆，兩批合併 55 個 PMID。只採原查詢命中，未將系統加寬搜尋的命中算入。問卷、其他配對、模型和病例不能填補原人體暴露缺口。PMID 10952477 未取得正文，12451430 只回傳存取提示。37251310 另用 read_session 取回完整公開文字，核對人體方法與結果段，無法逐點比對的代謝物仍待查原表。
+
+[固定分母比較](audits/ddi-20261215-azole-statin.json)維持 127/134。新群組 131/138，125 → 128 篇。舊七組未連結、八項終點與七項差異仍列在[工作清單](audits/ddi-20261215-actions-azole-statin.json)。代謝物文字對應的問題留在該研究內，未計入既有跨研究差異。[完整度門檻](audits/tw-20261215-completeness-r12-azole-statin.json)仍未通過。495 個藥證案例除 DDI 快照外均未變。
+
+```sh
+uv run python scripts/ddi_statin_replay.py
+uv run python scripts/ddi_statin_replay.py --captures "$CAPTURES"
+```
+
+第一個指令離線驗證 11 組雙向查詢。第二個指令另比對[原件清單](audits/ddi-20261215-azole-statin-sources.json)中的 lit-0 至 lit-6、azole-0、more-0 至 more-3、statin-0 與 statin-1 的 JSON 及 PMC10213937.json。後者為 read_session 讀取 fulltext.json 的完整回應。新搜尋須另存新批次，不能覆蓋歷史指紋。
+
 ## Licorice
 
 **「藥證寫甘草萃取物，能直接引用 glycyrrhizin 與 midazolam 的研究結果嗎？」** 先看製劑、探針和終點。證據包 2026.12.14.95 將特定低甘草酸萃取物與 glycyrrhizin 分成兩個查詢名稱。查台灣產品時，先看 materials 中的物種、萃取比例及甘草酸含量。沒有成分規格就停止跨製劑推論。

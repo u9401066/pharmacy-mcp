@@ -4,6 +4,8 @@ Updated: 2026-12-15
 
 ## 長期目標
 
+[抗黴菌藥與 statin](docs/architecture/ddi-evidence.md#azole-statin)已區分人體濃度與動物 AUC。再查原表代謝物時點、兩篇限摘要試驗及七組缺口的原報告。
+
 [登記名單核對](docs/curation.md#registry-names)完成 26 張缺連結者的逐列對照。分開追查四段成分碼差異、未配對舊證及核准變更文件。
 
 [缺欄比對](docs/curation.md#missing-fields)後優先查核 029862 賦形劑變更核准、024438 日夜對應、034273 效價與鹽型及兩款液劑的登記單位。分開衡量可引用標示和已確認映射。

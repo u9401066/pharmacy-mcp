@@ -77,7 +77,7 @@ def test_phase3_before_and_after_are_pinned():
 
 def test_current_binding_rejects_stale_profiles_or_hidden_open_questions():
     report, _ = OPS["read"](AUDITS / "tw-profile-gaps-r4-v94.json")
-    queue, _ = OPS["read"](AUDITS / "ddi-20261214-licorice-queue.json")
+    queue, _ = OPS["read"](AUDITS / "ddi-20261215-azole-statin-queue.json")
     bound = OPS["bind_current"](report, queue)
     assert bound["status"] == "bound_unreviewed"
     with pytest.raises(ValueError, match="Profile"):

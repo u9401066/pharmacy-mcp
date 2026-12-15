@@ -320,6 +320,11 @@ async def test_follow_up_scope_is_explicit_in_either_direction():
         read_batch("ddi_batches/20261214-z02-ufh.json")
     )
     (change,) = updated.decisions
+    azole_batch = EvidenceBatch.model_validate_json(
+        read_batch("ddi_batches/20261215-azole-statin.json")
+    )
+    refreshed = {tuple(sorted(d.pair)): d for d in azole_batch.decisions if d.follow_up}
+    assert len(refreshed) == 7
     for item in snapshot["open"]:
         first, second = item["pair"]
         expected_batch = (
@@ -329,6 +334,11 @@ async def test_follow_up_scope_is_explicit_in_either_direction():
             assert change.follow_up and change.follow_up.scope == item["scope"]
             item = {**item, **change.follow_up.model_dump()}
             expected_batch = updated.batch_id
+        if latest := refreshed.get((first, second)):
+            assert latest.follow_up.scope == item["scope"] == "endpoint"
+            assert not latest.findings
+            item = {**item, **latest.follow_up.model_dump()}
+            expected_batch = azole_batch.batch_id
         for left, right in [(first, second), (second, first)]:
             page = lookup(left, partner=right, limit=1)
             assert len(page["open_questions"]) == 1
@@ -905,11 +915,12 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
 
     cli = runpy.run_path(str(SCRIPT))
     path = (
-        SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261214-licorice-queue.json"
+        SCRIPT.parents[1]
+        / "docs/architecture/audits/ddi-20261215-azole-statin-queue.json"
     )
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 134 and result["counts"] == {"endpoint": 8, "signal": 7}
+    assert result["pairs"] == 138 and result["counts"] == {"endpoint": 8, "signal": 7}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -1531,3 +1542,53 @@ def test_licorice_extract_is_not_the_isolated_constituent():
     )
     with pytest.raises(ValueError, match="extract"):
         EvidenceBatch.model_validate(obj)
+
+
+def test_statins_are_separate_trials_and_human_timepoints_are_not_rat_auc():
+    cli = runpy.run_path(str(SCRIPT))
+    before = cli["audit"]("20261214-z09-licorice")
+    after = cli["audit"]("20261215-azole-statin")
+    assert (after["pairs"], after["linked_pairs"], after["papers"]) == (138, 131, 128)
+    delta = cli["diff"](before, after)
+    assert (delta["fixed_pairs"], delta["linked_after_on_baseline"]) == (134, 127)
+    assert json.loads(json.dumps(delta)) == json.loads(
+        (
+            SCRIPT.parents[1]
+            / "docs/architecture/audits/ddi-20261215-azole-statin.json"
+        ).read_bytes()
+    )
+    for name in ("fluvastatin", "pravastatin", "rosuvastatin"):
+        data = lookup(name, partner="fluconazole")
+        (f,) = data["claims"][0]["studies"]
+        assert not f["kinetic_arm"]["compare_with"]
+        if name == "fluvastatin":
+            assert f["measurements"]["auc_increase_percent"] == 84
+        elif name == "pravastatin":
+            assert not f.get("measurements") and f["direction"] == "undetermined"
+        else:
+            assert f["measurements"]["individual_auc_ratio_max"] == 2.23
+            assert f["measurements"]["auc_ci90_high"] == 1.341
+    data = lookup("atorvastatin", partner="voriconazole")
+    f = data["claims"][0]["studies"][0]
+    assert data["research"]["37251310"]["checked"] == "fulltext_section"
+    course = f["statin_time_course"]
+    assert f["locator"] == course["sections"] and course["participants"] == 3
+    assert course["human_auc_ratio"] is None and course["reported_fold"][-1] == 16.89
+    assert not lookup("simvastatin", partner="voriconazole")["research"]
+    raw = read_batch("ddi_batches/20261215-azole-statin.json")
+    for i, change in (
+        (-1, {"measurements": {"auc_ratio": 3.28}}),
+        (-1, {"statin_time_course": None}),
+        (-3, {"measurements": {"auc_ratio": 1}}),
+        (-2, {"endpoint": "rosuvastatin AUC0-infinity"}),
+    ):
+        bad = json.loads(raw)
+        bad["decisions"][i]["findings"][0].update(change)
+        with pytest.raises(ValueError):
+            EvidenceBatch.model_validate(bad)
+    bad = json.loads(raw)
+    bad["decisions"][-1]["findings"][0]["statin_time_course"]["reported_fold"][1] = (
+        16.89
+    )
+    with pytest.raises(ValueError, match="time points"):
+        EvidenceBatch.model_validate(bad)

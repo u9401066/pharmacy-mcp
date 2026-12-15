@@ -1,0 +1,480 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261215-azole-statin",
+  "observed": "2026-12-15",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "coni": {
+      "query": "(conivaptan OR YM087 OR vaprisol) AND (digoxin OR lanoxin)",
+      "observed": "2026-12-15",
+      "limit": 30,
+      "pmids": [
+        "39585882",
+        "24223323"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "rano": {
+      "query": "(ranolazine OR ranexa OR \"CVT 3011\" OR \"CVT 3021\") AND (digoxin OR lanoxin)",
+      "observed": "2026-12-15",
+      "limit": 30,
+      "pmids": [
+        "38324103",
+        "24662047",
+        "22920483",
+        "29508636",
+        "28601914",
+        "16640453",
+        "11980386"
+      ],
+      "total": 7,
+      "warnings": [
+        "PubMed did not find quoted phrase \"CVT 3011\"; that clause matched nothing.",
+        "PubMed did not find quoted phrase \"CVT 3021\"; that clause matched nothing.",
+        "PubMed did not find quoted phrase \"CVT 3011\"[Title/Abstract]; that clause matched nothing.",
+        "PubMed did not find quoted phrase \"CVT 3021\"[Title/Abstract]; that clause matched nothing."
+      ]
+    },
+    "dron": {
+      "query": "(dronedarone OR multaq OR \"INT 4880\") AND (simvastatin OR zocor OR myopathy)",
+      "observed": "2026-12-15",
+      "limit": 30,
+      "pmids": [
+        "31898737",
+        "37777293",
+        "36834603",
+        "42260802",
+        "36683488",
+        "38962834",
+        "33586850",
+        "20383346",
+        "18850047",
+        "17136234"
+      ],
+      "total": 10,
+      "warnings": [
+        "PubMed did not find quoted phrase \"INT 4880\"; that clause matched nothing.",
+        "PubMed did not find quoted phrase \"INT 4880\"[Title/Abstract]; that clause matched nothing."
+      ]
+    },
+    "vori": {
+      "query": "(voriconazole OR vfend) AND (simvastatin OR zocor) AND (rhabdomyolysis OR myopathy OR pharmacokinetics)",
+      "observed": "2026-12-15",
+      "limit": 30,
+      "pmids": [
+        "39585167",
+        "29793534",
+        "26502771",
+        "19734738",
+        "32662547",
+        "17655375"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "boce": {
+      "query": "(boceprevir OR victrelis OR SCH503034) AND (simvastatin OR zocor)",
+      "observed": "2026-12-15",
+      "limit": 30,
+      "pmids": [
+        "23703578",
+        "25561795",
+        "18193114"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "rabe": {
+      "query": "(rabeprazole OR aciphex OR pariet) AND (digoxin OR lanoxin)",
+      "observed": "2026-12-15",
+      "limit": 30,
+      "pmids": [
+        "12901036",
+        "40589842",
+        "12369444",
+        "16944963",
+        "10555604",
+        "14664653",
+        "10491725",
+        "11980386",
+        "12428432"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "apix": {
+      "query": "(apixaban OR eliquis) AND (hypericum OR hyperforin OR \"St Johns Wort\")",
+      "observed": "2026-12-15",
+      "limit": 30,
+      "pmids": [
+        "34445237",
+        "42432791",
+        "20584229"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "statin": {
+      "query": "(fluconazole[ti] OR voriconazole[ti]) AND (simvastatin[ti] OR atorvastatin[ti] OR fluvastatin[ti] OR pravastatin[ti] OR rosuvastatin[ti])",
+      "observed": "2026-12-15",
+      "limit": 30,
+      "pmids": [
+        "31068304",
+        "37251310",
+        "10952477",
+        "26502771",
+        "12451430",
+        "11863260",
+        "38095652",
+        "31750437",
+        "22850990",
+        "39802811",
+        "18481486",
+        "27430348",
+        "12841814",
+        "18838657",
+        "27697125",
+        "21365557",
+        "15625612"
+      ],
+      "total": 17,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "10952477": {
+      "pmid": "10952477",
+      "title": "Effect of fluconazole on plasma fluvastatin and pravastatin concentrations.",
+      "year": "2000",
+      "doi": "10.1007/s002280000127",
+      "abstract_sha256": "9b7ae67da08b165fc35aeb55de0aa42e5cdb9c2df5618c12e4df90989536a7d0"
+    },
+    "12451430": {
+      "pmid": "12451430",
+      "title": "The effect of fluconazole on the pharmacokinetics of rosuvastatin.",
+      "year": "2002",
+      "doi": "10.1007/s00228-002-0508-8",
+      "abstract_sha256": "39b9eb59aa311e76c6b680b6e436211b85974319bf80f06e219e5080b786be9f"
+    },
+    "37251310": {
+      "pmid": "37251310",
+      "title": "Interaction and potential mechanisms between atorvastatin and voriconazole, agents used to treat dyslipidemia and fungal infections.",
+      "year": "2023",
+      "doi": "10.3389/fphar.2023.1165950",
+      "abstract_sha256": "e57b891e9593d2d31fde15a9e705f94c54bea125548f11760782ad157bf38c47",
+      "pmcid": "PMC10213937"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "藥名與 YM087 再查 2 筆。心衰治療文章與乳癌研究均未提供兩藥併用的 digoxin 採血條件。",
+        "next_step": "核對 Vaprisol 048 的 Cmin、血清採樣定義與製劑途徑。勿把口服研究套至靜脈製劑。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "conivaptan",
+        "digoxin"
+      ],
+      "searches": [
+        "coni"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "39585882",
+        "24223323"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "再查 7 筆，包含 ranolazine 藥動學概述與心律轉復比較。PubMed 未辨識兩個 CVT 試驗編號詞組，無可核實的同試驗血清終點。",
+        "next_step": "追 CVT 3011 及 3021 原報告的檢體及穩態採樣。不可直接套用血漿 AUC 或峰值。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "digoxin",
+        "ranolazine"
+      ],
+      "searches": [
+        "rano"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "16640453",
+        "38324103"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "再查 10 筆。INT 4880 詞組未命中。模型、肺纖維化通報及其他藥物的出血關聯均不能補足同組肌病分母。",
+        "next_step": "查 INT 4880 的分臂暴露及併用兩藥的肌病原始計數。母藥與酸型分開。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "dronedarone",
+        "simvastatin"
+      ],
+      "searches": [
+        "dron"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "36683488",
+        "42260802",
+        "38962834"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "再查 6 筆。PMID 39585167 摘要的 simvastatin 橫紋肌溶解組合是 fluconazole，26502771 為反方向的肝炎病例。原 DOI 病例沒有發生率分母。",
+        "next_step": "追同組 simvastatin 母藥與酸型暴露、肌病事件和分母。勿引用 atorvastatin 的採樣點倍數。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "simvastatin",
+        "voriconazole"
+      ],
+      "searches": [
+        "vori"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "39585167",
+        "26502771",
+        "17655375"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "再查 3 筆。statin 綜述、非人體藥動學試驗及試驗彙編未提供兩藥共同暴露的原始人體結果。",
+        "next_step": "追 Victrelis 同組原試驗與 simvastatin acid 終點。其他 statin 不可代填。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "boceprevir",
+        "simvastatin"
+      ],
+      "searches": [
+        "boce"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "23703578",
+        "25561795",
+        "18193114"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "再查 9 筆，PMID 12901036 仍無摘要，藥物動力學概述與候選藥物研究不能還原處方轉換設計。",
+        "next_step": "追合法全文，核對處方轉換前後採樣、劑量與檢體。ACIPHEX 健康成人資料分列。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "digoxin",
+        "rabeprazole"
+      ],
+      "searches": [
+        "rabe"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "12901036",
+        "12369444",
+        "40589842"
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "再查 3 筆。PMID 42432791 為藥師知識問卷。另兩篇為食物或藥物交互作用綜述，均缺同組 apixaban 暴露值。",
+        "next_step": "查明 Hypericum 製劑、hyperforin 含量、誘導時程與 apixaban 專屬人體 PK 對照。",
+        "scope": "endpoint"
+      },
+      "pair": [
+        "apixaban",
+        "st. john's wort"
+      ],
+      "searches": [
+        "apix"
+      ],
+      "findings": [],
+      "lead_pmids": [
+        "42432791",
+        "34445237",
+        "20584229"
+      ]
+    },
+    {
+      "pair": [
+        "fluconazole",
+        "fluvastatin"
+      ],
+      "searches": [
+        "statin"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "fluvastatin",
+            "coadministered": "fluconazole",
+            "cohort": "健康志願者，試驗 I",
+            "participants": 12,
+            "probe_regimen": "第 4 日單次口服 40 mg，採樣至 24 小時。",
+            "coadministered_regimen": "口服首日 400 mg，第 2 至 4 日各 200 mg。",
+            "comparator": "安慰劑，雙盲",
+            "design": "randomized_crossover",
+            "observation": "change",
+            "applicability": "study_only"
+          },
+          "pmid": "10952477",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "fluvastatin AUC0-infinity",
+          "direction": "increased",
+          "observation": "試驗 I 的平均 AUC 增加 84%，峰值增加 44%，半衰期延長 80%。作者提出 CYP2C9 抑制假說。試驗 II 另測 pravastatin，不能當成同組直接比較。",
+          "pathways": [
+            "CYP2C9"
+          ],
+          "measurements": {
+            "auc_increase_percent": 84.0,
+            "cmax_increase_percent": 44.0,
+            "half_life_increase_percent": 80.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluconazole",
+        "pravastatin"
+      ],
+      "searches": [
+        "statin"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "pravastatin",
+            "coadministered": "fluconazole",
+            "cohort": "健康志願者，試驗 II",
+            "participants": 12,
+            "probe_regimen": "第 4 日單次口服 40 mg，採樣至 24 小時。",
+            "coadministered_regimen": "口服首日 400 mg，第 2 至 4 日各 200 mg。",
+            "comparator": "安慰劑，雙盲",
+            "design": "randomized_crossover",
+            "observation": "no_apparent_change",
+            "applicability": "study_only"
+          },
+          "pmid": "10952477",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "pravastatin pharmacokinetics",
+          "direction": "undetermined",
+          "observation": "試驗 II 未見顯著藥動學變化。摘要未給比值或等效界限。不可把試驗 I 的 fluvastatin 變化移植至本組。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluconazole",
+        "rosuvastatin"
+      ],
+      "searches": [
+        "statin"
+      ],
+      "findings": [
+        {
+          "kinetic_arm": {
+            "probe": "rosuvastatin",
+            "coadministered": "fluconazole",
+            "cohort": "健康男性",
+            "participants": 14,
+            "probe_regimen": "第 8 日 80 mg，採樣至 96 小時。",
+            "coadministered_regimen": "200 mg 每日一次，共 11 日。",
+            "comparator": "安慰劑，雙盲",
+            "design": "randomized_crossover",
+            "observation": "change",
+            "applicability": "study_only"
+          },
+          "pmid": "12451430",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "rosuvastatin AUC0-t",
+          "direction": "increased",
+          "observation": "AUC0-t 及 Cmax 幾何最小平方平均值分別增加 14% 和 9%，兩個比值的 90% 信賴區間都包含 1。個體比值範圍另列。試驗用量不作臨床建議。",
+          "pathways": [
+            "CYP2C9",
+            "CYP2C19"
+          ],
+          "measurements": {
+            "auc_increase_percent": 14.0,
+            "cmax_increase_percent": 9.0,
+            "auc_ci90_low": 0.967,
+            "auc_ci90_high": 1.341,
+            "cmax_ci90_low": 0.874,
+            "cmax_ci90_high": 1.355,
+            "individual_auc_ratio_min": 0.59,
+            "individual_auc_ratio_max": 2.23,
+            "individual_cmax_ratio_min": 0.52,
+            "individual_cmax_ratio_max": 2.28
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "voriconazole",
+        "atorvastatin"
+      ],
+      "searches": [
+        "statin"
+      ],
+      "findings": [
+        {
+          "statin_time_course": {
+            "pmcid": "PMC10213937",
+            "content_sha256": "7843c7858efb211b98a4e1b77328c9d6ee82b23ad94af3cfa4791712288431d2",
+            "sections": "Patient blood sample collection in clinics / Effects of VOR on ATO pharmacokinetics in clinical practice",
+            "population": "critical_care_patients",
+            "participants": 3,
+            "comparator": "atorvastatin alone",
+            "analyte": "parent atorvastatin in plasma",
+            "atorvastatin_mg": 20,
+            "voriconazole_route": "intravenous",
+            "postdose_hours": [
+              0,
+              1,
+              2,
+              12,
+              24
+            ],
+            "reported_fold": [
+              3.89,
+              1.6,
+              2.79,
+              10.07,
+              16.89
+            ],
+            "metabolite_alignment": "unresolved_four_percentages_five_times",
+            "human_auc_ratio": null
+          },
+          "pmid": "37251310",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "atorvastatin plasma concentration by time",
+          "direction": "increased",
+          "observation": "全文人體結果段列三名重症病人的母藥血漿濃度。先用 atorvastatin 三日，加入靜脈 voriconazole 後按時點比較。CYP3A4 為作者提出的解釋。摘要的 AUC 數值來自大鼠，不能套用於人體。",
+          "pathways": [
+            "CYP3A4"
+          ]
+        }
+      ],
+      "new": true
+    }
+  ]
+}

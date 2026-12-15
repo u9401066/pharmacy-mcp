@@ -135,7 +135,36 @@ class PsychomotorContext(StrictRecord):
 LOW_GA_EXTRACT = "glycyrrhiza glabra extract (low glycyrrhizic acid)"
 
 
+class StatinTimeCourse(StrictRecord):
+    """Clinical paragraph only. The AUC reported in the abstract is from rats."""
+
+    pmcid: Literal["PMC10213937"]
+    content_sha256: Literal[
+        "7843c7858efb211b98a4e1b77328c9d6ee82b23ad94af3cfa4791712288431d2"
+    ]
+    sections: Literal[
+        "Patient blood sample collection in clinics / Effects of VOR on ATO pharmacokinetics in clinical practice"
+    ]
+    population: Literal["critical_care_patients"]
+    participants: Literal[3]
+    comparator: Literal["atorvastatin alone"]
+    analyte: Literal["parent atorvastatin in plasma"]
+    atorvastatin_mg: Literal[20]
+    voriconazole_route: Literal["intravenous"]
+    postdose_hours: tuple[Literal[0], Literal[1], Literal[2], Literal[12], Literal[24]]
+    reported_fold: tuple[float, float, float, float, float]
+    metabolite_alignment: Literal["unresolved_four_percentages_five_times"]
+    human_auc_ratio: None
+
+    @model_validator(mode="after")
+    def check(self) -> Self:
+        if self.reported_fold != (3.89, 1.60, 2.79, 10.07, 16.89):
+            raise ValueError("Changed atorvastatin time points")
+        return self
+
+
 class Finding(StrictRecord):
+    statin_time_course: StatinTimeCourse | None = None
     psychomotor_context: PsychomotorContext | None = None
     formulation_arms: list[FormulationArm] | None = Field(
         default=None, min_length=2, max_length=2
@@ -180,6 +209,79 @@ class Finding(StrictRecord):
     pathways: list[Text]
     measurements: dict[str, float] = Field(default_factory=dict)
     locator: Text = "abstract"
+
+    def check_statin(self, pair: tuple[str, str]) -> None:
+        if (
+            self.design != "human_pk"
+            or self.relation != "primary_source"
+            or self.locator != "abstract"
+        ):
+            raise ValueError("Check statin design")
+        if self.pmid == "37251310":
+            if (
+                pair != ("voriconazole", "atorvastatin")
+                or not self.statin_time_course
+                or self.kinetic_arm
+                or self.measurements
+                or self.endpoint != "atorvastatin plasma concentration by time"
+                or self.direction != "increased"
+            ):
+                raise ValueError("Do not transfer rat AUC to human atorvastatin")
+            return
+        arm = self.kinetic_arm
+        if (
+            not arm
+            or arm.compare_with
+            or arm.design != "randomized_crossover"
+            or pair[0] != "fluconazole"
+        ):
+            raise ValueError("Check independent fluconazole studies")
+        expected = {
+            ("10952477", "fluvastatin"): (
+                12,
+                "change",
+                "increased",
+                "fluvastatin AUC0-infinity",
+                {
+                    "auc_increase_percent": 84,
+                    "cmax_increase_percent": 44,
+                    "half_life_increase_percent": 80,
+                },
+            ),
+            ("10952477", "pravastatin"): (
+                12,
+                "no_apparent_change",
+                "undetermined",
+                "pravastatin pharmacokinetics",
+                {},
+            ),
+            ("12451430", "rosuvastatin"): (
+                14,
+                "change",
+                "increased",
+                "rosuvastatin AUC0-t",
+                {
+                    "auc_increase_percent": 14,
+                    "cmax_increase_percent": 9,
+                    "auc_ci90_low": 0.967,
+                    "auc_ci90_high": 1.341,
+                    "cmax_ci90_low": 0.874,
+                    "cmax_ci90_high": 1.355,
+                    "individual_auc_ratio_min": 0.59,
+                    "individual_auc_ratio_max": 2.23,
+                    "individual_cmax_ratio_min": 0.52,
+                    "individual_cmax_ratio_max": 2.28,
+                },
+            ),
+        }
+        if (
+            arm.participants,
+            arm.observation,
+            self.direction,
+            self.endpoint,
+            self.measurements,
+        ) != expected.get((self.pmid, pair[1])):
+            raise ValueError("Changed statin endpoint or population")
 
     def check_licorice_arm(self, pair: tuple[str, str]) -> None:
         # A study of an authenticated extract cannot identify a registry-only material.
@@ -438,6 +540,14 @@ class EvidenceBatch(StrictRecord):
                 paper = self.papers.get(f.pmid)
                 if f.pmid not in hits or not paper or paper.pmid != f.pmid:
                     raise ValueError("Finding has no retrieved article")
+                if f.statin_time_course and (
+                    f.pmid != "37251310"
+                    or paper.pmcid != f.statin_time_course.pmcid
+                    or paper.doi != "10.3389/fphar.2023.1165950"
+                ):
+                    raise ValueError("Wrong atorvastatin clinical report")
+                if f.pmid in {"37251310", "10952477", "12451430"}:
+                    f.check_statin(decision.pair)
                 if f.pmid in {"36328482", "20393696", "20350051"}:
                     f.check_licorice_arm(decision.pair)
                 if f.psychomotor_context and (
@@ -543,6 +653,11 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
             trace["signals"].append(d.signal.model_dump())
         for finding in d.findings:
             obj = finding.model_dump(mode="json", exclude_none=True)
+            if course := finding.statin_time_course:
+                # The batch also binds the PubMed abstract. Expose the actual measurement locator.
+                obj["locator"] = course.sections
+                obj["statin_time_course"] = course.model_dump(mode="json")
+                reports["research"][finding.pmid]["checked"] = "fulltext_section"
             if obj not in trace["findings"]:
                 trace["findings"].append(obj)
     reports["retrieved_on"] = max(reports["retrieved_on"], batch.observed.isoformat())

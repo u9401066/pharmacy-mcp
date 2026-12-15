@@ -1,0 +1,402 @@
+{
+  "snapshot": "f20b1b2863344954c747f530cfdea3c7c7444f4e863b622231e2553e5d913ae0",
+  "pairs": 138,
+  "counts": {
+    "endpoint": 8,
+    "signal": 7
+  },
+  "pending": [
+    {
+      "pair": [
+        "apixaban",
+        "heparin"
+      ],
+      "reason": "已查得當晨或持續 apixaban 加術中 UFH 的術後出血及 30 日重大出血，兩研究均無未加 UFH 對照，無法判定重疊期事件數或額外風險。",
+      "next_step": "查事件時間、UFH 停用或逆轉時間、重疊期暴露分母與可比的未加 UFH 組。分開術前停藥、序貫換藥、檢驗指標及未明示肝素類型的研究。",
+      "scope": "endpoint",
+      "observed": "2026-12-14",
+      "batch": "20261214-z02-ufh",
+      "search_ids": [
+        "af",
+        "overlap",
+        "ablationUFH",
+        "priorLead"
+      ],
+      "linked_pmids": [
+        "28735423",
+        "29579168",
+        "31104262",
+        "32528566",
+        "36983237",
+        "38803134"
+      ],
+      "excluded_or_uncertain_leads": [
+        "29021846",
+        "28846806",
+        "28130378",
+        "31624510",
+        "34196416"
+      ],
+      "relations": [
+        "different_endpoint",
+        "supporting_endpoint"
+      ],
+      "signals": []
+    },
+    {
+      "pair": [
+        "apixaban",
+        "st. john's wort"
+      ],
+      "reason": "再查 3 筆。PMID 42432791 為藥師知識問卷。另兩篇為食物或藥物交互作用綜述，均缺同組 apixaban 暴露值。",
+      "next_step": "查明 Hypericum 製劑、hyperforin 含量、誘導時程與 apixaban 專屬人體 PK 對照。",
+      "scope": "endpoint",
+      "observed": "2026-12-15",
+      "batch": "20261215-azole-statin",
+      "search_ids": [
+        "apix"
+      ],
+      "linked_pmids": [],
+      "excluded_or_uncertain_leads": [
+        "42432791",
+        "34445237",
+        "20584229"
+      ],
+      "relations": [],
+      "signals": []
+    },
+    {
+      "pair": [
+        "boceprevir",
+        "simvastatin"
+      ],
+      "reason": "再查 3 筆。statin 綜述、非人體藥動學試驗及試驗彙編未提供兩藥共同暴露的原始人體結果。",
+      "next_step": "追 Victrelis 同組原試驗與 simvastatin acid 終點。其他 statin 不可代填。",
+      "scope": "endpoint",
+      "observed": "2026-12-15",
+      "batch": "20261215-azole-statin",
+      "search_ids": [
+        "boce"
+      ],
+      "linked_pmids": [],
+      "excluded_or_uncertain_leads": [
+        "23703578",
+        "25561795",
+        "18193114"
+      ],
+      "relations": [],
+      "signals": []
+    },
+    {
+      "pair": [
+        "conivaptan",
+        "digoxin"
+      ],
+      "reason": "藥名與 YM087 再查 2 筆。心衰治療文章與乳癌研究均未提供兩藥併用的 digoxin 採血條件。",
+      "next_step": "核對 Vaprisol 048 的 Cmin、血清採樣定義與製劑途徑。勿把口服研究套至靜脈製劑。",
+      "scope": "endpoint",
+      "observed": "2026-12-15",
+      "batch": "20261215-azole-statin",
+      "search_ids": [
+        "coni"
+      ],
+      "linked_pmids": [],
+      "excluded_or_uncertain_leads": [
+        "39585882",
+        "24223323"
+      ],
+      "relations": [],
+      "signals": []
+    },
+    {
+      "pair": [
+        "digoxin",
+        "rabeprazole"
+      ],
+      "reason": "再查 9 筆，PMID 12901036 仍無摘要，藥物動力學概述與候選藥物研究不能還原處方轉換設計。",
+      "next_step": "追合法全文，核對處方轉換前後採樣、劑量與檢體。ACIPHEX 健康成人資料分列。",
+      "scope": "endpoint",
+      "observed": "2026-12-15",
+      "batch": "20261215-azole-statin",
+      "search_ids": [
+        "rabe"
+      ],
+      "linked_pmids": [],
+      "excluded_or_uncertain_leads": [
+        "12901036",
+        "12369444",
+        "40589842"
+      ],
+      "relations": [],
+      "signals": []
+    },
+    {
+      "pair": [
+        "digoxin",
+        "ranolazine"
+      ],
+      "reason": "再查 7 筆，包含 ranolazine 藥動學概述與心律轉復比較。PubMed 未辨識兩個 CVT 試驗編號詞組，無可核實的同試驗血清終點。",
+      "next_step": "追 CVT 3011 及 3021 原報告的檢體及穩態採樣。不可直接套用血漿 AUC 或峰值。",
+      "scope": "endpoint",
+      "observed": "2026-12-15",
+      "batch": "20261215-azole-statin",
+      "search_ids": [
+        "rano"
+      ],
+      "linked_pmids": [],
+      "excluded_or_uncertain_leads": [
+        "16640453",
+        "38324103"
+      ],
+      "relations": [],
+      "signals": []
+    },
+    {
+      "pair": [
+        "dronedarone",
+        "simvastatin"
+      ],
+      "reason": "再查 10 筆。INT 4880 詞組未命中。模型、肺纖維化通報及其他藥物的出血關聯均不能補足同組肌病分母。",
+      "next_step": "查 INT 4880 的分臂暴露及併用兩藥的肌病原始計數。母藥與酸型分開。",
+      "scope": "endpoint",
+      "observed": "2026-12-15",
+      "batch": "20261215-azole-statin",
+      "search_ids": [
+        "dron"
+      ],
+      "linked_pmids": [],
+      "excluded_or_uncertain_leads": [
+        "36683488",
+        "42260802",
+        "38962834"
+      ],
+      "relations": [],
+      "signals": []
+    },
+    {
+      "pair": [
+        "simvastatin",
+        "voriconazole"
+      ],
+      "reason": "再查 6 筆。PMID 39585167 摘要的 simvastatin 橫紋肌溶解組合是 fluconazole，26502771 為反方向的肝炎病例。原 DOI 病例沒有發生率分母。",
+      "next_step": "追同組 simvastatin 母藥與酸型暴露、肌病事件和分母。勿引用 atorvastatin 的採樣點倍數。",
+      "scope": "endpoint",
+      "observed": "2026-12-15",
+      "batch": "20261215-azole-statin",
+      "search_ids": [
+        "vori"
+      ],
+      "linked_pmids": [],
+      "excluded_or_uncertain_leads": [
+        "39585167",
+        "26502771",
+        "17655375"
+      ],
+      "relations": [],
+      "signals": []
+    },
+    {
+      "pair": [
+        "captopril",
+        "digoxin"
+      ],
+      "reason": "新增雙盲試驗和開放研究及 NYHA II 男性資料。血清濃度上升仍與其他研究不一致，腎功能與病情分層不足以合併。",
+      "next_step": "查病情分層及腎功能配對的 PK 資料。",
+      "scope": "signal",
+      "observed": "2026-12-14",
+      "batch": "20261214-revisit",
+      "search_ids": [
+        "capt"
+      ],
+      "linked_pmids": [
+        "11471775",
+        "1711623",
+        "2562844",
+        "3524169",
+        "7971502"
+      ],
+      "excluded_or_uncertain_leads": [
+        "2645147"
+      ],
+      "relations": [
+        "contrasting_result",
+        "different_endpoint",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "chlorzoxazone",
+        "midazolam"
+      ],
+      "reason": "PMID 31222796 摘要概述與表 4 的觀察期間 AUC 倍數不同。另一篇兩小時代謝物比值不能裁定差異。",
+      "next_step": "查 PMID 31222796 作者澄清、勘誤或統計分析計畫，核對摘要所指積分時窗與概述精度。",
+      "scope": "signal",
+      "observed": "2026-12-14",
+      "batch": "20261214-z05-cocktail",
+      "search_ids": [
+        "cyp",
+        "papers"
+      ],
+      "linked_pmids": [
+        "11736864",
+        "31222796"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "different_endpoint",
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "clarithromycin",
+        "digoxin"
+      ],
+      "reason": "PMID 9296239 為腎功能不全個案。12362931 測靜脈 digoxin 的腎清除，12848773 另有口服暴露及非腎絲球腎清除結果，途徑與清除定義不能直接合併。",
+      "next_step": "按腎功能分層，核對相同途徑、採樣區間、腎絲球過濾與非腎絲球清除的原始測量。",
+      "scope": "signal",
+      "observed": "2026-12-14",
+      "batch": "20261214-recheck",
+      "search_ids": [
+        "dig"
+      ],
+      "linked_pmids": [
+        "12362931",
+        "12848773",
+        "20724802",
+        "9296239"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "case_signal",
+        "contrasting_result",
+        "supporting_endpoint",
+        "supporting_mechanism"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "clopidogrel",
+        "esomeprazole"
+      ],
+      "reason": "新增 CYP2C19 分層、VASP-PRI 與 LTA 研究，未見顯著組間差異不代表等效。既有相異結果保留，對照與抗血小板方案不一。",
+      "next_step": "按 CYP2C19、對照及血小板檢測方法分層。",
+      "scope": "signal",
+      "observed": "2026-12-14",
+      "batch": "20261214-revisit",
+      "search_ids": [
+        "esom"
+      ],
+      "linked_pmids": [
+        "21696537",
+        "22093203",
+        "23474843",
+        "25891840",
+        "26549402",
+        "31660706"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "contrasting_result",
+        "different_regimen",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    },
+    {
+      "pair": [
+        "digoxin",
+        "erythromycin"
+      ],
+      "reason": "再查命中 PMID 12362931 的靜脈研究，無法用總腎清除變化排除口服後腸菌還原途徑。病例與健康志願者也缺乏相同基線。",
+      "next_step": "查相同受試者的口服及靜脈對照，並依還原產物排出狀態、腎功能和抗生素暴露分層。",
+      "scope": "signal",
+      "observed": "2026-12-14",
+      "batch": "20261214-recheck",
+      "search_ids": [
+        "dig"
+      ],
+      "linked_pmids": [
+        "12362931",
+        "20724802",
+        "2800579",
+        "7266632"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "case_signal",
+        "contrasting_result",
+        "different_regimen",
+        "supporting_mechanism"
+      ],
+      "signals": [
+        "context_difference"
+      ]
+    },
+    {
+      "pair": [
+        "edoxaban",
+        "itraconazole"
+      ],
+      "reason": "以 PMID、成分與更正或微劑量限定詞再查無命中。不能由零命中排除勘誤，原始估計量差異未解。",
+      "next_step": "查勘誤、估計量及分析集，未釐清前不補比值。",
+      "scope": "signal",
+      "observed": "2026-12-14",
+      "batch": "20261214-revisit",
+      "search_ids": [
+        "edox"
+      ],
+      "linked_pmids": [
+        "34273071"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "primary_source"
+      ],
+      "signals": [
+        "source_discrepancy"
+      ]
+    },
+    {
+      "pair": [
+        "rosuvastatin",
+        "warfarin"
+      ],
+      "reason": "新增健康人調整至穩態後的交叉試驗。起始 INR、族群與觀察時窗仍異，不能直接換算臨床出血風險。",
+      "next_step": "追查基線 INR、劑量調整與抗凝穩定度。",
+      "scope": "signal",
+      "observed": "2026-12-14",
+      "batch": "20261214-revisit",
+      "search_ids": [
+        "rosu"
+      ],
+      "linked_pmids": [
+        "16027403",
+        "16133549",
+        "22149769",
+        "32533893"
+      ],
+      "excluded_or_uncertain_leads": [],
+      "relations": [
+        "association",
+        "contrasting_result",
+        "supporting_endpoint"
+      ],
+      "signals": [
+        "discordant_results"
+      ]
+    }
+  ]
+}
