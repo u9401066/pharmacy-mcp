@@ -1338,3 +1338,117 @@ def test_manufacturer_listing_keeps_source_terms_and_rejects_mixed_layouts():
     ):
         with pytest.raises(ValueError):
             product_listing(invalid.encode(), name, permit)
+
+
+def test_agent_followup_requires_complete_stopped_evidence():
+    from pharmacy_mcp.domain.models.tw_profile_followup import (
+        followup,
+        profile_gap,
+        review_steps,
+    )
+
+    verify = runpy.run_path(str(ROOT / "scripts/tw_profile_followup.py"))["verify_plan"]
+    raw = {
+        "permit": "P",
+        "edges_truncated": False,
+        "edges": [{"source": 37, "row": 1}, {"source": 43, "row": 2}],
+    }
+    product = {
+        "permit": "P",
+        "mapping": "incomplete",
+        "facts_truncated": False,
+        "components": [
+            {
+                "row": 2,
+                "raw": {"成分代碼": "1", "成分名稱": "X"},
+                "mapping_status": "uncurated_code",
+                "ingredient": None,
+            }
+        ],
+        "mechanisms": {},
+        "interaction_queries": [],
+        "page_stop": {"reason": "unknown", "next_step": "verify"},
+        "prior_page_stop": {"next_step": "old"},
+    }
+    gap = profile_gap(product)
+    pending = followup(raw, product, gap)
+    plan = review_steps(raw, product)
+    assert [a["reason"] for a in plan["actions"]] == ["no_link", "unknown"]
+    assert not {"insert_urls", "box_urls", "rows"} & plan.keys()
+    verify(dict(product, follow_up=plan), gap, pending)
+    for change in (
+        {"facts_truncated": True},
+        {"mapping": "mapped"},
+        {"permit": "Q"},
+        {"mechanisms": {"X": {}}},
+    ):
+        assert review_steps(raw, dict(product, **change)) is None
+    assert review_steps(dict(raw, edges_truncated=True), product) is None
+    for change in (
+        {"follow_up": dict(plan, actions=plan["actions"][:1])},
+        {"follow_up": plan, "mechanisms": {"X": {}}},
+    ):
+        with pytest.raises(ValueError):
+            verify(dict(product, **change), gap, pending)
+
+
+def test_packaging_drift_cannot_settle_strength(tmp_path):
+    import json
+
+    from pharmacy_mcp.infrastructure.providers.tw_fields import package_conflict
+    from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
+
+    data = json.loads(read_batch("tw_package_conflicts_20261215.json"))
+    check = runpy.run_path(str(ROOT / "scripts/tw_profile_followup.py"))[
+        "check_documents"
+    ]
+    for permit, case in data["permits"].items():
+        insert, *boxes = case["documents"]
+        page = {
+            "url": insert["url"],
+            "reason": case["reason"],
+            "rows_sha256": case["rows_sha256"],
+            "document_sha256": insert["sha256"],
+        }
+        product = {
+            "permit": permit,
+            "mapping": "ambiguous",
+            "follow_up": {"status": "stop"},
+            "page_stop": page,
+            "formulation_stop": case["reason"],
+        }
+        links = {"insert_urls": [insert["url"]], "box_urls": [d["url"] for d in boxes]}
+        record = {
+            "permit": permit,
+            "edges_truncated": False,
+            "edges": [case["registry"], {"source": 39, "attributes": links}],
+        }
+        snapshot = data["snapshot"]
+        result = package_conflict(snapshot, product, record)
+        assert result["resolved_value"] is None and result["status"] == "stop"
+        assert package_conflict("other", product, record) is None
+        for field in (
+            "url",
+            "document_sha256",
+            "rows_sha256",
+            "latest_sha256",
+            "reason",
+        ):
+            assert (
+                package_conflict(
+                    snapshot, dict(product, page_stop={**page, field: "other"}), record
+                )
+                is None
+            )
+        for key in ("insert_urls", "box_urls"):
+            original = links[key]
+            links[key] = original[::-1] if len(original) > 1 else []
+            assert package_conflict(snapshot, product, record) is None
+            links[key] = original
+        case["registry"]["attributes"]["含量"] = "0"
+        assert package_conflict(snapshot, product, record) is None
+        (tmp_path / (permit[-7:-1] + "-insert0.pdf")).write_bytes(b"%PDF-changed")
+        with pytest.raises(ValueError, match="Changed capture"):
+            check(result, {insert["sha256"]}, tmp_path)
+        with pytest.raises(ValueError, match="Unexpected resolution"):
+            check(dict(result, resolved_value="5 mg"), set(), None)

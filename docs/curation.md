@@ -2154,6 +2154,28 @@ cmp .cache/v86-receipt.json docs/architecture/audits/tw-20261214-selection-v86.j
 - 第二步重新讀取兩庫與原件。TFDA 的十份原件、選用檔與圖譜指紋必須逐一相同，並核對上期快照、固定網址及本次選用紀錄。健保核對官方資料集、索引格式、實際筆數和原始 CSV 指紋。觀測時間必須附時區，輸出檔不得存在。
 - 來源重複、舊檔遞補、截斷或內容變動皆停止。變更時另作新快照與差異稽核。這項重播只能證實本機原件與紀錄相符，無法獨立認證取件時間、保證上游已更新或推出生效日。重播成功不增加覆蓋率。
 
+### Agent 逐證查核與包裝差異 {#profile-followup}
+
+`tw-profile` 在已核對的 r12 快照回傳 `products[].follow_up`。先讀 `stop_reasons` 與 `unresolved_rows`，再逐一處理 `actions`。即使某一成分已配對，整證仍可能因含量衝突停止。快照不符、資料截斷或缺乏可繫結的查核依據時，不附清單。沒有清單也不能據以判定安全。
+
+以 `4833558` 的 1,402 張為固定分母，已映射維持 1,231 張。另有 85 張不完整與 86 張歧義。[171 次 Agent 查詢](architecture/audits/tw-profile-followup-r12.json)逐證比對本機工作清單，119 張有一項動作、44 張兩項、8 張三項，共 231 項。以 warfarin 為查詢對象，171 次都須回傳 partial，不產生機制或交互作用。下列補查保留在 `package_conflict`，不重算原動作。
+
+| 藥證與 TFDA 43 列 | 登記 | 仿單第 1 頁 | TFDA 39 包裝第 1 頁 | 尚須確認 |
+| --- | --- | --- | --- | --- |
+| 內衛藥製字第014467號 · 71637 | 甘草萃取物 2 mg/25 mL | 0.2 mg/mL | 外盒、瓶標均 0.2 mg/mL，QR 文稿無該含量 | 核定處方、萃取物規格與計量基準 |
+| 衛署藥製字第013134號 · 88693 | 遠志糖漿 0.068 mL/mL | 0.068 mg/mL | 外盒 0.068 ml/mL | 核定單位，體積與質量不能直接換算 |
+| 衛署藥製字第016367號 · 80738 | 無水咖啡因 15 mg/錠 | 5 mg/錠 | 外盒 15 mg/錠 | 核定處方及變更版次 |
+
+[逐份紀錄](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_package_conflicts_20261215.json)含原始網址、指紋及觀測時間。三份仿單重取後指紋與上次一致。五份包裝中四份列出該成分含量。包裝與仿單可能同源，生效日未知。逐頁轉錄未經覆核，`resolved_value` 保持 null，不推算現售規格、劑量或替代性。
+
+先依下節產生本機 worklist.json。使用新路徑輸出，原件以證號末六碼搭配 `-insert0.pdf`、`-box0.pdf` 等命名，包裝依 TFDA 39 順序從零編號。不提供 `--captures` 時僅驗查回應和來源引用。原件重播檢查檔案指紋，無法自動校對轉錄。
+
+```sh
+uv run --locked python -m pharmacy_mcp.presentation.cli 衛署藥製字第016367號 --source tw-profile --context-json '{"interactor":"warfarin"}' --format json_compact
+uv run --locked python scripts/tw_profile_followup.py "$PHARMACY_MCP_TW_GRAPH_PATH" "$WORK/worklist.json" "$WORK/follow.json" --captures "$PDF_DIR"
+cmp "$WORK/follow.json" docs/architecture/audits/tw-profile-followup-r12.json
+```
+
 ### 固定分母驗收
 
 [健保歷史品名線索](source-discovery.md#nhi-title-leads)在同一份本機 worklist.json 的 nhi_title_leads。按 36、37 檔案與前後健保指紋核對，分開比對名稱和處方。
@@ -2187,7 +2209,7 @@ cmp .cache/restored-v3-94/tw-profile-gaps-r4-v94.json docs/architecture/audits/t
 
 ### Release compression
 
-主程式原始碼包保留 r12 第 94 版案例差異與研究終點、24 份電子仿單清單和第 4、5 版逐瓶及抗生素報告。另保留 30 筆抗生素追查結果。驗收逐位元核對這八份檔案與重播程式。第 84–93 版案例差異、第 85–93 版終點和第 3 版逐瓶及抗生素報告仍在 Git 與文件網站，可按提交追溯。資料套件與發行大小上限不變。
+主程式原始碼包保留 r12 第 94 版案例差異與研究終點、24 份電子仿單清單和第 4、5 版逐瓶及抗生素報告。另保留 30 筆抗生素與 171 張藥證的追查結果。驗收逐位元核對這九份檔案與重播程式。第 84–93 版案例差異、第 85–93 版終點和第 3 版逐瓶及抗生素報告仍在 Git 與文件網站，可按提交追溯。資料套件與發行大小上限不變。
 
 Hatch 建置結束後由 `scripts/repack_release.py` 以 Zopfli 0.4.3 產生標準 DEFLATE 及 gzip。只有建置與開發環境需要此依賴。wheel 僅替換當前 CPython ZIP 寫入器的私有 `_compressor`，缺少該介面時沿用原編碼器。已壓縮的 XZ 直接保存，其他 DEFLATE 成員與原始碼 gzip 分別使用 15、8 次壓縮迭代。升級 Python 時要重驗這個介面及套件容量。
 

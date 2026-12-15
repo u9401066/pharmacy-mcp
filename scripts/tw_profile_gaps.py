@@ -8,6 +8,7 @@ from collections import Counter, defaultdict
 from contextlib import closing
 from pathlib import Path
 
+from pharmacy_mcp.domain.models.tw_profile_followup import profile_gap
 from pharmacy_mcp.infrastructure.providers.tw_profile import load_profiles
 from pharmacy_mcp.infrastructure.storage.tw_graph import (
     PERMIT,
@@ -92,44 +93,9 @@ def reconcile(db, source_file, book, cohort_codes, *, on_gap=None, on_mapped=Non
             if on_mapped is not None:
                 on_mapped(product)
             continue
-        missing = []
-        for item in components:
-            if item["mapping_status"] == "matched":
-                continue
-            attrs = item["raw"]
-            code = attrs["成分代碼"]
-            component_counts[code] += 1
-            missing.append(
-                {
-                    "row": item["row"],
-                    "code": code,
-                    "name": attrs["成分名稱"],
-                    "reason": item["mapping_status"],
-                }
-            )
-        gaps.append(
-            {
-                "permit": permit,
-                "rows": [c["row"] for c in components],
-                "mapping": product["mapping"],
-                "unresolved": missing,
-                "stop_reasons": sorted(
-                    {r["reason"] for r in missing}
-                    | (
-                        {product["formulation_stop"]}
-                        if product.get("formulation_stop")
-                        else set()
-                    )
-                    | (
-                        {"duplicate_ingredient"}
-                        if len([c for c in components if c["ingredient"]])
-                        != len({c["ingredient"] for c in components if c["ingredient"]})
-                        else set()
-                    )
-                    | ({"over_component_limit"} if len(components) > 4 else set())
-                ),
-            }
-        )
+        gap = profile_gap(product)
+        component_counts.update(row["code"] for row in gap["unresolved"])
+        gaps.append(gap)
         if on_gap is not None:
             on_gap(raw, product, gaps[-1])
     return {

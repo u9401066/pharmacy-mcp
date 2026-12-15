@@ -4,6 +4,8 @@ Updated: 2026-12-15
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[逐證查核](../docs/curation.md#profile-followup)保留完整工作清單在本機。以 4833558 為基線，1,231/1,402 張已映射，另 171 張須查核。追三張藥證核定版本，包裝讀值不得單獨解鎖。
+
 [表 1 核對](../docs/architecture/ddi-evidence.md#statin-table)已取得 PMC10213937 原表與 XML。圖 2 標三日，表 1 標六日，原表未印濃度單位。查勘誤或原始紀錄，正文降幅仍不指定時點。
 
 [前驅藥與歷史仿單](../docs/antibiotic-handoff.md#antibiotic-follow-up)區分登記、轉化與活性標的。30 項中 29 項仍無候選，各有重查條件。另追 019397 原件、007061 缺量及十筆未命中的英文異名。

@@ -38,6 +38,7 @@ from pharmacy_mcp.domain.models.tw_profile import (
     ProfileFilters,
     Profiles,
 )
+from pharmacy_mcp.domain.models.tw_profile_followup import review_steps
 from pharmacy_mcp.domain.models.tw_profile_repeats import RepeatBatch, SharedLiquidBatch
 from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descriptor
 from pharmacy_mcp.infrastructure.providers.ddi import (
@@ -54,6 +55,7 @@ from pharmacy_mcp.infrastructure.providers.tw_fields import (
     FIELDS_SHA256,
     field_evidence,
     load_fields,
+    package_conflict,
     registration_evidence,
 )
 from pharmacy_mcp.infrastructure.storage.tw_graph import profile_inputs
@@ -460,6 +462,21 @@ class TaiwanProfileProvider:
             }
         by_permit = {r["permit"]: r for r in records}
         for p in data["products"]:
+            if catalog is not None and (
+                plan := review_steps(by_permit[p["permit"]], p)
+            ):
+                p["follow_up"] = plan
+                if package_check := package_conflict(
+                    info["snapshot"], p, by_permit[p["permit"]]
+                ):
+                    p["package_conflict"] = package_check
+                    warnings.append(p["permit"] + " " + package_check["limitation"])
+                    for doc in package_check["documents"]:
+                        cite(
+                            p["permit"] + " · " + doc["kind"] + " p.1",
+                            doc["url"],
+                            doc["sha256"],
+                        )
             if catalog is not None and (
                 registry := registration_evidence(
                     info["snapshot"], by_permit[p["permit"]]

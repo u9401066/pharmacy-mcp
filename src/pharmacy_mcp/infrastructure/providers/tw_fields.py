@@ -91,3 +91,50 @@ def registration_evidence(
         "next_step": "取得本證核定仿單、變更依據與適用日期，逐列核對成分、規格及劑型。",
         **row,
     }
+
+
+PACKAGE_SHA256 = "b39e4bf132d16e9436d547995e49f01c42f76cb202b6351d9bb0955717098f8c"
+
+
+def package_conflict(
+    snapshot: str, product: dict[str, Any], record: dict[str, Any]
+) -> dict[str, Any] | None:
+    """Only compare the observed insert and all its packaging on the matching export."""
+    page = product.get("page_stop")
+    if (
+        not page
+        or product.get("follow_up", {}).get("status") != "stop"
+        or record["edges_truncated"]
+        or product["permit"] != record["permit"]
+        or product["mapping"] not in ("incomplete", "ambiguous")
+    ):
+        return None
+    raw = read_batch("tw_package_conflicts_20261215.json")
+    if hashlib.sha256(raw).hexdigest() != PACKAGE_SHA256:
+        raise ValueError("Changed packaging evidence")
+    data = json.loads(raw)
+    row = data["permits"].get(record["permit"])
+    if not row or data["snapshot"] != snapshot:
+        return None
+    insert, *boxes = row["documents"]
+    links = [e["attributes"] for e in record["edges"] if e["source"] == 39]
+    registry = [
+        {k: e[k] for k in ("row", "source", "attributes")}
+        for e in record["edges"]
+        if e["source"] == 43 and e["row"] == row["registry"]["row"]
+    ]
+    if (
+        row["permit"] != record["permit"]
+        or registry != [row["registry"]]
+        or row["reason"] != page["reason"]
+        or row["reason"] != product.get("formulation_stop")
+        or row["rows_sha256"] != page["rows_sha256"]
+        or insert["url"] != page["url"]
+        or insert["sha256"] != page["document_sha256"]
+        or page.get("latest_sha256", insert["sha256"]) != insert["sha256"]
+        or [insert["url"]] != [url for link in links for url in link["insert_urls"]]
+        or [d["url"] for d in boxes]
+        != [url for link in links for url in link["box_urls"]]
+    ):
+        return None
+    return {"schema": data["schema"], "sha256": PACKAGE_SHA256, **row}

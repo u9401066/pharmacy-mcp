@@ -99,6 +99,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [原料藥名稱對照](docs/curation.md#material-names)可追查拼法差異。已註銷藥證只供核對歷史名稱，同碼不能證明供應商或劑量當量。
 
+[查到成分，為什麼還要停止？](docs/curation.md#profile-followup) 衛署藥製字第016367號仿單寫每錠無水咖啡因 5 mg，外盒寫 15 mg。查詢保留兩份來源與未解原因。171 張停止藥證均可讀取 `follow_up.actions`。
+
 [併用 voriconazole 後兩種代謝物都下降嗎？](docs/architecture/ddi-evidence.md#statin-table) 原表 0 小時的併用組數值較高，其餘四個時點較低。圖 2 和表 1 對前處理天數說法不同，查詢保留差異。
 
 [16.89 倍指什麼？](docs/architecture/ddi-evidence.md#azole-statin) 證據包 2026.12.15.3 分開三名病人的五個濃度時點與動物 AUC。新增四組抗黴菌藥與 statin 配對，累計 131/138 組有研究連結。原七組重新追查後仍未解。

@@ -61,6 +61,7 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/tw_vials.json",
     "pharmacy_mcp/data/tw_tablets_20261214.json",
     "pharmacy_mcp/data/tw_vial_equivalents.json",
+    "pharmacy_mcp/data/tw_package_conflicts_20261215.json",
     "pharmacy_mcp/data/ddi_statin_table_20261215.json",
     "pharmacy_mcp/data/tw_antibiotic_followup_20261215.json",
     "pharmacy_mcp/data/tw_vials_panels_20261215.json",
@@ -333,6 +334,7 @@ def main() -> int:
             "tw-vials-r12-v5.json",
             "tw-antibiotics-r12-v5.json",
             "tw-antibiotic-followup-r12.json",
+            "tw-profile-followup-r12.json",
         ):
             if (
                 names.count(audits + file) != 1
@@ -360,6 +362,7 @@ def main() -> int:
             "tw_gap_history.py",
             "tw_completeness.py",
             "tw_profile_gaps.py",
+            "tw_profile_followup.py",
             "tw_profile_replay.py",
             "tw_profile_verify.py",
             "tw_profile_precautions.py",

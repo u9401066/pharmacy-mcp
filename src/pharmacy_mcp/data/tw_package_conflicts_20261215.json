@@ -1,0 +1,199 @@
+{
+  "schema": "tw.package-conflicts.v1",
+  "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3",
+  "permits": {
+    "內衛藥製字第014467號": {
+      "permit": "內衛藥製字第014467號",
+      "registry": {
+        "source": 43,
+        "row": 71637,
+        "attributes": {
+          "含量": "2.000000",
+          "含量單位": "MG",
+          "含量描述": "2",
+          "成分代碼": "9200004401",
+          "成分名稱": "GLYCYRRHIZA EXTRACT",
+          "處方標示": "EACH 25ML CONTAINS:"
+        }
+      },
+      "reason": "amount_conflict",
+      "rows_sha256": "aa6b4ab1a6f75c2f78be16dee5e0dc17b4386289791fb93a3dd4e669ae50694d",
+      "status": "stop",
+      "review": "unreviewed",
+      "method": "agent_page_transcription",
+      "documents": [
+        {
+          "jurisdiction": "TW",
+          "effective_on": null,
+          "observed_at": "2026-12-15T07:59:25.176894+00:00",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_45e1341a-b319-44d8-90b8-7080b0d43ddc?c=2",
+          "sha256": "44ace1565607a2384ec182b2a4c15dd05898eeaae1fdfa939a33e68ce4f7ffc2",
+          "kind": "insert",
+          "page": 1,
+          "reading": {
+            "name": "Glycyrrhiza extrace",
+            "amount": "0.2",
+            "unit": "mg",
+            "per": "mL"
+          }
+        },
+        {
+          "jurisdiction": "TW",
+          "effective_on": null,
+          "observed_at": "2026-12-15T07:59:14.351783+00:00",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/cf8e3ea7-018b-4e7b-828c-b128d1645531_0?c=2",
+          "sha256": "316d4153aab36e5bbfc9d9f3126dd712894fafcb32e5725a733a73ac716101fe",
+          "kind": "carton",
+          "page": 1,
+          "reading": {
+            "name": "Glycyrrhiza extrace",
+            "amount": "0.2",
+            "unit": "mg",
+            "per": "mL"
+          }
+        },
+        {
+          "jurisdiction": "TW",
+          "effective_on": null,
+          "observed_at": "2026-12-15T07:58:52.279438+00:00",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/cf8e3ea7-018b-4e7b-828c-b128d1645531_2?c=2",
+          "sha256": "7a5be998b26eb61db1616a66ba1cf03793812d93015b9468d9c0f1d3d0a708a8",
+          "kind": "bottle",
+          "page": 1,
+          "reading": {
+            "name": "Glycyrrhiza extrace",
+            "amount": "0.2",
+            "unit": "mg",
+            "per": "mL"
+          }
+        },
+        {
+          "jurisdiction": "TW",
+          "effective_on": null,
+          "observed_at": "2026-12-15T07:59:04.926107+00:00",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/cf8e3ea7-018b-4e7b-828c-b128d1645531_3?c=2",
+          "sha256": "12d6bfd3a07f5b04e1f3327769c4328dab2930448f89693f50a02f7e8fd864e0",
+          "kind": "qr_copy",
+          "page": 1,
+          "reading": null
+        }
+      ],
+      "finding": "仿單、外盒及瓶標每毫升 0.2 mg，與登記每 25 mL 2 mg 不合。QR 文稿未見該含量。",
+      "resolved_value": null,
+      "next_step": "取得同證核定處方及包裝版次，核對甘草萃取物名稱、含量與每份體積。",
+      "limitation": "文件適用版本未定。包裝與仿單可能同源，不以數量裁決，不能推論現售規格或用量。"
+    },
+    "衛署藥製字第013134號": {
+      "permit": "衛署藥製字第013134號",
+      "registry": {
+        "source": 43,
+        "row": 88693,
+        "attributes": {
+          "含量": "0.068000",
+          "含量單位": "ML",
+          "含量描述": "(SYRUP)",
+          "成分代碼": "5620000500",
+          "成分名稱": "SENEGA",
+          "處方標示": "EACH ML CONTAINS:"
+        }
+      },
+      "reason": "unit_conflict",
+      "rows_sha256": "3ca28a1562595979e0d386783cc8ac400da4048c2499c4ad6bf5d0ba04eb6114",
+      "status": "stop",
+      "review": "unreviewed",
+      "method": "agent_page_transcription",
+      "documents": [
+        {
+          "jurisdiction": "TW",
+          "effective_on": null,
+          "observed_at": "2026-12-15T08:00:04.514188+00:00",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_01c19429-51a9-4839-8dcd-67231bf99fd7?c=2",
+          "sha256": "eaac33a9cb383169bb1d20c1808bd937deb0b78a10a5476484d2189b3890c9e1",
+          "kind": "insert",
+          "page": 1,
+          "reading": {
+            "name": "Senega Syrup",
+            "amount": "0.068",
+            "unit": "mg",
+            "per": "mL"
+          }
+        },
+        {
+          "jurisdiction": "TW",
+          "effective_on": null,
+          "observed_at": "2026-12-15T08:00:36.135850+00:00",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/a62b8ba8-1d3a-4d75-8dd1-88e929402fe0_1?c=2",
+          "sha256": "b6e543f73e1e6f6be0c2fc070515d1c55cdd9b76698bc49821fc79ce82bb378a",
+          "kind": "carton",
+          "page": 1,
+          "reading": {
+            "name": "Senega Syrup",
+            "amount": "0.068",
+            "unit": "ml",
+            "per": "mL"
+          }
+        }
+      ],
+      "finding": "外盒和登記以體積表達，仿單用質量。數字相同無法確認單位。",
+      "resolved_value": null,
+      "next_step": "取得核定單位與適用版本。若涉及體積與質量換算，另須同規格糖漿密度。",
+      "limitation": "文件適用版本未定。包裝與仿單可能同源，不以數量裁決，不能推論現售規格或用量。"
+    },
+    "衛署藥製字第016367號": {
+      "permit": "衛署藥製字第016367號",
+      "registry": {
+        "source": 43,
+        "row": 80738,
+        "attributes": {
+          "含量": "15.000000",
+          "含量單位": "MG",
+          "含量描述": "15",
+          "成分代碼": "2820000450",
+          "成分名稱": "CAFFEINE ANHYDROUS",
+          "處方標示": "EACH S.C. TABLET CONTAINS:"
+        }
+      },
+      "reason": "amount_conflict",
+      "rows_sha256": "25d175792a7f588cfd10601917ab75a05dcf6083cb83482524a3c831703b4b7a",
+      "status": "stop",
+      "review": "unreviewed",
+      "method": "agent_page_transcription",
+      "documents": [
+        {
+          "jurisdiction": "TW",
+          "effective_on": null,
+          "observed_at": "2026-12-15T07:59:51.801869+00:00",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_a11747db-87d1-4377-971d-69c161d203b7?c=2",
+          "sha256": "f4d0eab796abd7a3e0b097f8ae438614e5465f620536a7c4263ed148f4c9d56e",
+          "kind": "insert",
+          "page": 1,
+          "reading": {
+            "name": "Caffeine Anhydrous",
+            "amount": "5",
+            "unit": "mg",
+            "per": "tablet"
+          }
+        },
+        {
+          "jurisdiction": "TW",
+          "effective_on": null,
+          "observed_at": "2026-12-15T08:00:30.603979+00:00",
+          "url": "https://mcp.fda.gov.tw/insert/lablefiles/f2ed60f2-ce98-4dc6-b84c-74a70b73158a_0?c=2",
+          "sha256": "9d2ac402a2ffa16080f3884c4cc0473aafe444df48c670bfea1ce103ef30a48b",
+          "kind": "carton",
+          "page": 1,
+          "reading": {
+            "name": "Caffeine Anhydrous",
+            "amount": "15",
+            "unit": "mg",
+            "per": "tablet"
+          }
+        }
+      ],
+      "finding": "每錠無水咖啡因外盒與登記均為 15 mg，仿單為 5 mg。",
+      "resolved_value": null,
+      "next_step": "取得同證核定處方及歷次變更文件，核對仿單與外盒各版每錠含量及生效日。",
+      "limitation": "文件適用版本未定。包裝與仿單可能同源，不以數量裁決，不能推論現售規格或用量。"
+    }
+  }
+}

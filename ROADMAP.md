@@ -4,6 +4,8 @@ Updated: 2026-12-15
 
 ## 長期目標
 
+[171 張停止藥證](docs/curation.md#profile-followup)均可按證查核。先追 014467、013134、016367 核定處方、變更版次與生效日。新增包裝不消除原衝突。更新後重跑 1,402 張固定分母及停止案例差異。
+
 [發行包](docs/curation.md#release-compression)保留可重播基線。更新時核對來源及重播程式，已被取代的差異報告留在 Git 與文件網站。
 
 [24 份仿單](docs/antibiotic-handoff.md#vials-and-syringes)均已核對，四份仍有衝突。第 024790 號須取得核准鹽重與效價逐列對照。追查 026737 的 500 mg 與 020144 的 0.75 g 外盒。

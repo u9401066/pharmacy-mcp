@@ -120,6 +120,8 @@ Read products separately. Use the US label only as a jurisdiction-specific refer
 
 ## Interaction graph
 
+For stopped tw-profile products report every follow_up action and unresolved row. Keep package_conflict readings separate by source and unit. Never select a strength by majority or infer a negative interaction from an empty result.
+
 Read statin_table.rows for the two arms at each sampling time. Keep table_unit unknown and report figure axes separately. Flag the conflicting pretreatment durations and leave the narrative percentages unassigned.
 
 For atorvastatin with voriconazole use statin_time_course. The reported 16.89-fold value is a single plasma time point at 24 hours in three patients. Human AUC remains unknown. Never transfer the animal AUC, assign the four metabolite changes to five times or substitute simvastatin. For fluconazole distinguish each statin trial and individual ratios from confidence limits.
