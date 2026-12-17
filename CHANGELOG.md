@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased] · 1.0.0a2 candidate
 
+- Documented fixed MCP calls across four hosts, tool discovery costs, cache recovery and the criteria for evaluating optional search indexes.
+
 - Added five explicit lookup intents to MCP, CLI and Python. The bundled plugin now exposes three tools with compact JSON. Existing plugin callers must supply an intent or nonempty sources. Set `PHARMACY_MCP_TOOLSET=full` in the host to restore the specialist catalog and capability-only routing. Direct server defaults are unchanged.
 
 - Added a compact antibiotic screening view and exact name lookup for five snapshot-bound ATC queries. Unknown antibiotic names now have a dedicated error. The release audit rejects retired order modules.

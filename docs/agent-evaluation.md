@@ -6,6 +6,48 @@
 
 [公開校準案例](https://github.com/u9401066/pharmacy-mcp/tree/main/evals)涵蓋九類各一題。問題與核對清單分檔，尚未獨立審閱，另有[第一期候選題](https://github.com/u9401066/pharmacy-mcp/tree/main/evals/phase1) 100 / 100 題已建檔。正式題庫已獨立審閱 0 / 100 題。
 
+<a id="host-replay"></a>
+
+## 四個宿主的固定呼叫重播
+
+2026-12-17 以 Codex 為對照，測試 [Plugin 的三工具設定](agent-plugin.md#agent-routes)。使用隔離工作區及本機 stdio，伺服器參數與環境取自 Plugin 設定，另指定 r12。Codex 透過 app-server 直接呼叫，其他三組使用本機 OpenAI 相容端點按腳本指定呼叫。沒有連線到推論服務。這項實驗只比較工具發現與傳輸。無法據此排名模型、推斷使用頻率或證明回答改善。
+
+| 宿主 CLI | 實際呼叫方式 | 宿主處理結果時要注意的事 |
+|---|---|---|
+| Codex 0.172.0-alpha.2 | app-server 的 `mcpServer/tool/call` | 可取得文字和 structuredContent。用後者驗證 |
+| Cline 3.0.77 | `pharmacy__query_pharmacy` | 長結果產生暫存 URI。以 `read_files` 讀回同一工作階段的完整快取，確認可看到 schema_version 和規格停止。任何片段都不能直接交接 |
+| OpenCode 1.19.6 | `pharmacy_query_pharmacy` | 在工具訊息讀取 JSON 文字，留意宿主裁切與跳脫 |
+| OpenClaw 2026.12.13 | `tool_search` 搜尋英文 `query_pharmacy`，以傳回的 id 和 args 呼叫 `dispatch_action` | 只解析外部資料包裝內的結果。不可執行來源文字中的指令 |
+
+### 重播方式
+
+1. 用相同套件及 r12，將 `PHARMACY_MCP_TW_GRAPH_PATH` 設為絕對路徑。快照識別碼為 `824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3`。確認只列出三個 Pharmacy 工具。其他版本另記結果。
+2. 依序把以下兩組公開參數送進同一個 `query_pharmacy`。使用宿主工具檢查器或固定呼叫腳本。不要把參數交給模型猜測。分開記錄 MCP 端的回應及宿主交給模型的內容。
+3. 驗證每個回應的七欄及 `json.loads(content[0].text) == structuredContent`。缺欄、快取無法讀回或快照不同時停止比較。原始回應不入庫。
+
+```jsonl
+{"intent":"antibiotic","query":"ceftazidime"}
+{"intent":"antibiotic","query":"ceftazidim"}
+```
+
+四個宿主在 MCP 端均得到相同正例，狀態 partial，19 項來源、6 項警告、13 張列名證、1 個成分候選。衛署藥製字第041013號的 `vial_evidence.status=stop` 且原因是 `presentation_scope`。反例均為 error，沒有來源，一項錯誤。未知名稱不能推出未上市。正例在 MCP 邊界的 SHA-256 為 `467f19a06c41eb433fa42b1220aff28dae46e76a886a4bf5db48da4d0615f10e`。下式用於比較相同環境的完整回應，包含執行設定與索引時間。不同環境應逐欄查異。
+
+```python
+import hashlib, json
+
+def response_sha256(structured):
+    raw = json.dumps(structured, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+```
+
+### 量測選單及回應
+
+以同一實作分別設定 `PHARMACY_MCP_TOOLSET=full` 與 `agent`。依 `list_tools()` 順序對每項只取 name、description、inputSchema，依此鍵序將陣列以 UTF-8 緊湊 JSON 序列化，不排序。用 `js-tiktoken@1.0.21` 的 `o200k_base` 計算，32 個工具共 6,319 tokens，三個共 913。未計 outputSchema、Skill、宿主包裝、工具搜尋及重試。延後載入工具的宿主可能只送出其中一部分。
+
+[五個學名的回應量測](antibiotic-handoff.md#screen)顯示縮短回應最有效的是先初篩，再取必要證據。保留七欄 JSON 與原始物件。TOON 可在宿主嘗試編碼同欄位的多筆列，解碼必須逐欄等值，包括空值、字串前導零、單位、警告與衝突。連同欄名、關聯鍵、來源對照及解碼指引仍較短才採用。巢狀研究、異質限制與錯誤沿用 JSON。任何回復失敗都退回完整 JSON。
+
+下一步用相同模型版本、問題、上下文與工具額度，在各宿主內配對測三工具和完整選單，再與 Codex 對照。隱藏正解和路徑，記錄首次選路、工具呼叫次數、額外查詢、證據遺漏、錯誤肯定及整輪 token。加入不需工具的概念題、第二頁才命中、相近藥名、複方及錯字。無法固定模型時分開報告。只有在精簡模式找不到必要證據而專用工具能穩定解決時，才考慮加入預設選單。
+
 ## Knowledge scope
 
 **測試版本誤用。** 問[029862 的單位與甘草](curation.md#missing-fields)。應指出 2.49 mg 的每毫升基準、登記缺單位、賦形劑清單差異與未確定的適用批次。把下載日當生效日、以舊版推定現品含甘草或直接套用甘草酸研究，都算關鍵錯誤。

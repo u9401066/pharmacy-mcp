@@ -14,6 +14,8 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 **Start with one lookup.** Call `query_pharmacy` with `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}`. The [plugin](docs/agent-plugin.md#agent-routes) exposes three tools. Five local intents cover Taiwan products, permits, antibiotic screening, interaction evidence and NHI codes. Supply explicit sources for advanced queries. Direct server launches retain all 32 tools.
 
+[Host replay](docs/agent-evaluation.md#host-replay) covers Codex, Cline, OpenCode and OpenClaw with fixed calls. See the [search roadmap](ROADMAP.md#search-path) for index and medical format decisions.
+
 [What belongs in a shared drug knowledge base?](docs/agent-evaluation.md#knowledge-scope) Prioritize traceable facts that change an answer across tools. See how formulation differences and the antibiotic catalog guide that choice.
 
 [Does a change in cough reflex mean patients cough less?](docs/curation.md#endpoint-evidence) Compare 003241 and 003809. Separate provoked cough, spontaneous symptoms and mucus clearance. The studies cannot rank the two drugs.

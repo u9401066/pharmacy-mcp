@@ -6,6 +6,8 @@
 
 ## 用一個工具查五種問題
 
+見[四個宿主的發現方式、快取與重播結果](agent-evaluation.md#host-replay)。
+
 Plugin 設定 `PHARMACY_MCP_TOOLSET=agent`，預設 `json_compact`。日常用 `query_pharmacy`。來源狀態不明才用 `list_knowledge_sources({"source":"tw-graph"})` 查單一來源的 `registered`。目錄的 `state` 不能證明本機已有快照。查健保時用 `get_nhi_data_status` 確認時效。直接啟動伺服器預設 `full`。如既有 Plugin 呼叫需要專用工具、提示或僅傳 capabilities，請把宿主設定改為 `full` 並重啟。這是選單設定，來源權限仍由部署端管控。
 
 每行是獨立的 `query_pharmacy` 參數。第一行使用內附交互作用資料，其餘需相應的本機索引。

@@ -12,6 +12,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 **先查一個問題。** 例如把 `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}` 交給 `query_pharmacy`。[Plugin 操作表](docs/agent-plugin.md#agent-routes)提供商品、藥證、抗生素初篩、交互作用和健保碼五條本機捷徑。Plugin 只列三個工具，進階查詢指定來源。直接啟動伺服器仍提供 32 個工具。
 
+[四個宿主實測](docs/agent-evaluation.md#host-replay)記錄 Codex、Cline、OpenCode、OpenClaw 的固定呼叫與快取處理。另見[搜尋和醫療格式規劃](ROADMAP.md#search-path)。
+
 [哪一層知識值得長期維護？](docs/agent-evaluation.md#knowledge-scope) 優先整理能改變判斷、可回查且能跨工具重用的藥品事實。以製劑差異和抗生素目錄示範怎麼決定收錄深度。
 
 [咳嗽反射改變，患者的咳嗽也改善嗎？](docs/curation.md#endpoint-evidence) 比較 003241 和 003809，分開查看誘發咳嗽、自然咳嗽與痰液清除的研究。研究條件不同，無法由此排列兩藥的療效。
