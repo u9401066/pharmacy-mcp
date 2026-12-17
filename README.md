@@ -12,6 +12,8 @@ Pharmacy helps agents trace a Taiwan product to its ingredients, investigate
 interaction mechanisms and check what the underlying studies actually measured.
 The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
+**Start with one lookup.** Call `query_pharmacy` with `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}`. The [plugin](docs/agent-plugin.md#agent-routes) exposes three tools. Five local intents cover Taiwan products, permits, antibiotic screening, interaction evidence and NHI codes. Supply explicit sources for advanced queries. Direct server launches retain all 32 tools.
+
 [What belongs in a shared drug knowledge base?](docs/agent-evaluation.md#knowledge-scope) Prioritize traceable facts that change an answer across tools. See how formulation differences and the antibiotic catalog guide that choice.
 
 [Does a change in cough reflex mean patients cough less?](docs/curation.md#endpoint-evidence) Compare 003241 and 003809. Separate provoked cough, spontaneous symptoms and mucus clearance. The studies cannot rank the two drugs.
@@ -158,10 +160,10 @@ The source package includes the r12 v94 case and endpoint reports and the v4 ant
 
 | Guarantee | Runtime behavior |
 |---|---|
-| One agent entry point | `query_pharmacy` routes by explicit source or capability across heterogeneous providers. |
+| One agent entry point | `query_pharmacy` accepts one local intent or explicit sources. The full server also supports capability routing. |
 | Bounded parallelism | Operators control provider count, concurrency, timeout, payload size, and result limits; callers cannot widen them. |
 | Scope | Medication orders are handled outside this project. FHIR access remains read-only. Formulary and renal examples are bundled reference data. |
-| Stable machine output | All 32 tools return strict `QueryResponse` v1.0 `structuredContent`; JSON and Markdown are deterministic views. |
+| Stable machine output | The full server’s 32 tools and the plugin’s three tools return strict `QueryResponse` v1.0 `structuredContent`; JSON and Markdown are deterministic views. |
 | Partial success | One failed or unsupported provider cannot erase successful results from the others. |
 | Evidence provenance | Provider payloads, source references, warnings, typed errors, execution policy, and document locators stay separate. |
 | Hospital-safe boundaries | FHIR is read-only; paths, SQL, endpoints, URLs, resources, and projected fields are operator-allowlisted. |

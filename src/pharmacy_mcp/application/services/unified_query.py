@@ -8,6 +8,7 @@ import re
 import time
 from uuid import uuid4
 
+from pharmacy_mcp.application.query_intent import QueryIntent, plan_lookup
 from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.provider import (
     KnowledgeProvider,
@@ -65,11 +66,32 @@ class UnifiedQueryService:
         text: str,
         capabilities: list[str] | None = None,
         sources: list[str] | None = None,
-        limit: int = 10,
+        limit: int | None = None,
+        intent: QueryIntent | None = None,
         context: dict[str, object] | None = None,
     ) -> ServiceResult:
         """Execute providers concurrently with isolated timeout/error handling."""
 
+        default_limit = 10
+        if intent is not None:
+            try:
+                if sources is not None or capabilities is not None:
+                    raise ValueError(
+                        "Choose intent or explicit sources and capabilities, not both."
+                    )
+                source, capability, context, default_limit = plan_lookup(
+                    intent, text, context
+                )
+                capabilities = [capability.value]
+                sources = [source]
+            except ValueError as exc:
+                return ServiceResult(
+                    status=ResponseStatus.ERROR,
+                    data={"providers_queried": [], "provider_results": {}},
+                    errors=[ErrorDetail(code="invalid_lookup", message=str(exc))],
+                )
+        if limit is None:
+            limit = default_limit
         if context and ({"tw_core", "patient_id", "nhi_exact"} & context.keys()):
             started = time.monotonic()
             event_id = uuid4().hex

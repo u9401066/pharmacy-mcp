@@ -15,6 +15,8 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    toolset: Literal["full", "agent"] = "full"
+
     # Public medication knowledge APIs
     rxnorm_base_url: str = "https://rxnav.nlm.nih.gov/REST"
     fda_base_url: str = "https://api.fda.gov"

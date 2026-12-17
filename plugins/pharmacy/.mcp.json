@@ -2,8 +2,16 @@
   "mcpServers": {
     "pharmacy": {
       "command": "pharmacy-mcp",
-      "args": ["--transport", "stdio"],
-      "env": {"PHARMACY_MCP_FILE_ROOTS": "", "PHARMACY_MCP_NHI_AUTO_DOWNLOAD": "false"}
+      "args": [
+        "--transport",
+        "stdio"
+      ],
+      "env": {
+        "PHARMACY_MCP_FILE_ROOTS": "",
+        "PHARMACY_MCP_NHI_AUTO_DOWNLOAD": "false",
+        "PHARMACY_MCP_TOOLSET": "agent",
+        "PHARMACY_MCP_DEFAULT_OUTPUT_FORMAT": "json_compact"
+      }
     }
   }
 }

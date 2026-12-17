@@ -1,5 +1,17 @@
 # Minimal requests
 
+Call query_pharmacy once per line. Use only public identifiers.
+
+```jsonl
+{"query":"clopidogrel","intent":"interaction","context":{"partner":"warfarin"}}
+{"query":"普拿疼","intent":"product"}
+{"query":"衛署藥製字第049719號","intent":"permit"}
+{"query":"ceftazidime","intent":"antibiotic"}
+{"query":"A000015421","intent":"nhi"}
+```
+
+Use the following details only for matching evidence fields.
+
 For panel_comparison, report the source-specific amounts and unresolved stop. A null basis is unknown. Do not pool editions or infer equivalent salts, payment status or interactions.
 
 For basis_check, preserve per-gram amounts separately from container sizes. For day/night tablets ask which column applies. Only compare two explicit portions, and keep their interaction results separate.

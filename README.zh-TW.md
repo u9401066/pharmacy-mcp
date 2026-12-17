@@ -10,6 +10,8 @@
 
 Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用機制追到原始研究，判斷哪些問題有證據、哪些仍有爭議。Plugin 使用 MCP SDK，與 CLI、Python 共用查詢及證據規則。
 
+**先查一個問題。** 例如把 `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}` 交給 `query_pharmacy`。[Plugin 操作表](docs/agent-plugin.md#agent-routes)提供商品、藥證、抗生素初篩、交互作用和健保碼五條本機捷徑。Plugin 只列三個工具，進階查詢指定來源。直接啟動伺服器仍提供 32 個工具。
+
 [哪一層知識值得長期維護？](docs/agent-evaluation.md#knowledge-scope) 優先整理能改變判斷、可回查且能跨工具重用的藥品事實。以製劑差異和抗生素目錄示範怎麼決定收錄深度。
 
 [咳嗽反射改變，患者的咳嗽也改善嗎？](docs/curation.md#endpoint-evidence) 比較 003241 和 003809，分開查看誘發咳嗽、自然咳嗽與痰液清除的研究。研究條件不同，無法由此排列兩藥的療效。
@@ -147,10 +149,10 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 | 保證 | Runtime 行為 |
 |---|---|
-| Agent 單一入口 | `query_pharmacy` 依明確來源或 capability 路由不同協議的 provider。 |
+| Agent 單一入口 | `query_pharmacy` 接受一個 intent 或明確來源。完整伺服器另可依能力路由。 |
 | 有界平行查詢 | 管理者控制 provider 數、同時執行數、timeout、payload 與結果上限；caller 不能放寬。 |
 | 服務範圍 | 醫囑操作已移出本庫。FHIR 僅供讀取，藥品檔與腎功能資料為隨附範例。 |
-| 穩定機器輸出 | 全部 32 tools 回傳嚴格 `QueryResponse` v1.0 `structuredContent`；JSON/Markdown 只是 deterministic view。 |
+| 穩定機器輸出 | 完整伺服器的 32 個工具與 Plugin 的三個工具均回傳 `QueryResponse` v1.0 `structuredContent`；JSON/Markdown 只是 deterministic view。 |
 | 部分成功 | 單一來源失敗或不支援，不會抹除其他來源的成功結果。 |
 | 證據可追溯 | Provider payload、來源、警告、typed errors、執行 policy 與文件 locator 分開保留。 |
 | 院內安全邊界 | FHIR 唯讀；path、SQL、endpoint、URL、resource 與輸出欄位皆由管理者 allowlist。 |

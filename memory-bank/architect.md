@@ -1,8 +1,10 @@
 # System Architect
 
-Updated: 2026-07-24
+Updated: 2026-12-17
 
 ## Current system shape
+
+`application/query_intent.py` selects one registered source, capability, context and default limit before ordinary query admission. MCP, CLI and Python share that plan. The bundled MCP profile requires a route and limits advertised tools. Explicit source access still follows provider policy. `toolset` controls discovery, never authorization. The v1 response is shared across profiles.
 
 Pharmacy MCP is a schema-bound gateway, not a collection of unrelated tool
 wrappers. FastMCP owns the transport contract, the application layer owns

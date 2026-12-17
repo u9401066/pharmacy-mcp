@@ -75,7 +75,34 @@ async def test_plugin_stdio_integration(tmp_path):
     ):
         await session.initialize()
         catalog = await session.list_tools()
-        assert "query_pharmacy" in [tool.name for tool in catalog.tools]
+        assert {tool.name for tool in catalog.tools} == {
+            "query_pharmacy",
+            "list_knowledge_sources",
+            "get_nhi_data_status",
+        }
+        raw = await session.call_tool(
+            "list_knowledge_sources", {"source": "ddi-evidence"}
+        )
+        catalog_result = QueryResponse.model_validate(raw.structuredContent)
+        assert catalog_result.data["count"] == 1
+        assert catalog_result.data["providers"][0]["registered"] is True
+        for args in ({"query": "x"}, {"query": "x", "sources": []}):
+            raw = await session.call_tool("query_pharmacy", args)
+            refusal = QueryResponse.model_validate(raw.structuredContent)
+            assert refusal.errors[0].code == "missing_query_route"
+            assert not refusal.data["providers_queried"]
+        raw = await session.call_tool(
+            "query_pharmacy",
+            {
+                "intent": "interaction",
+                "query": "clopidogrel",
+                "context": {"partner": "warfarin"},
+            },
+        )
+        assert json.loads(raw.content[0].text) == raw.structuredContent
+        intent_result = QueryResponse.model_validate(raw.structuredContent)
+        assert intent_result.meta.output_format == "json_compact"
+        assert intent_result.data["providers_queried"] == ["ddi-evidence"]
         request = {
             "sources": ["ddi-evidence"],
             "query": "clopidogrel",
@@ -85,6 +112,7 @@ async def test_plugin_stdio_integration(tmp_path):
         result = QueryResponse.model_validate(raw.structuredContent)
         assert result.status == "ok"
         claim = result.data["provider_results"]["ddi-evidence"]["claims"][0]
+        assert intent_result.data["provider_results"] == result.data["provider_results"]
         assert claim["endpoint"] == "bleeding risk" and claim["sections"] == ["7.5"]
         request.update(
             query="apixaban",
@@ -175,3 +203,63 @@ def test_release_rejects_retired_order_code_but_keeps_tfda_tables():
         )
         == 2
     )
+
+
+@pytest.mark.asyncio
+async def test_intents_stop_before_provider_resolution():
+    harness = PharmacyHarness(ProviderRegistry())
+    for request in [
+        {"intent": "product", "sources": ["tw-graph"]},
+        {"intent": "product", "capabilities": ["search"]},
+        {"intent": "product", "context": {"patient_id": "x"}},
+        {"intent": "interaction"},
+        {"intent": "interaction", "context": {"partner": "drug1+drug2"}},
+        {"intent": "antibiotic", "context": {"view": "full"}},
+        {"intent": "nhi"},
+        {"intent": "permit"},
+    ]:
+        result = await harness.query("041013", **request)
+        assert result.errors[0].code == "invalid_lookup"
+        assert result.data["providers_queried"] == []
+
+
+def test_lookup_plans():
+    from pharmacy_mcp.application.query_intent import plan_lookup
+
+    screen = plan_lookup("antibiotic", "ceftazidime", {"cursor": "next"})
+    assert screen.context == {
+        "scope": "listed",
+        "system": "antibiotic",
+        "view": "screen",
+        "cursor": "next",
+    }
+    assert screen.source == "tw-graph" and screen.default_limit == 100
+    name = plan_lookup("product", "藥名", None)
+    assert name.source == "tw-graph" and name.context == {
+        "system": "name",
+        "scope": "listed",
+    }
+    assert name.default_limit == 3
+    assert plan_lookup("permit", "衛署藥製字第041013號", None).source == "tw-profile"
+    nhi = plan_lookup("nhi", "A000015421", None)
+    assert nhi.context == {"nhi_exact": True} and nhi.source == "tw-nhi"
+
+
+def test_cli_local_intent(capsys):
+    from pharmacy_mcp.presentation.cli import run_cli
+
+    assert (
+        run_cli(
+            [
+                "clopidogrel",
+                "--intent",
+                "interaction",
+                "--context-json",
+                '{"partner":"warfarin"}',
+            ]
+        )
+        == 0
+    )
+    result = QueryResponse.model_validate_json(capsys.readouterr().out)
+    assert result.data["providers_queried"] == ["ddi-evidence"]
+    assert result.data["capabilities"] == ["interaction"]

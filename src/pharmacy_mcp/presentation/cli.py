@@ -7,8 +7,10 @@ import asyncio
 import json
 import sys
 from collections.abc import Sequence
+from typing import get_args
 
 from pharmacy_mcp.application.harness import PharmacyHarness
+from pharmacy_mcp.application.query_intent import QueryIntent
 from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.provider import QueryCapability
 from pharmacy_mcp.domain.models.response import OutputFormat, ResponseStatus
@@ -35,7 +37,12 @@ def build_parser() -> argparse.ArgumentParser:
         dest="sources",
         help="Explicit provider ID; repeat for multiple sources",
     )
-    parser.add_argument("--limit", type=int, default=10, choices=range(1, 101))
+    parser.add_argument(
+        "--intent",
+        choices=get_args(QueryIntent),
+        help="One local lookup, mutually exclusive with explicit sources and capabilities",
+    )
+    parser.add_argument("--limit", type=int, choices=range(1, 101))
     parser.add_argument(
         "--format",
         choices=[item.value for item in OutputFormat],
@@ -70,6 +77,7 @@ def run_cli(argv: Sequence[str] | None = None) -> int:
             capabilities=args.capabilities,
             sources=args.sources,
             limit=args.limit,
+            intent=args.intent,
             context=context,
             output_format=args.output_format,
             locale=args.locale,

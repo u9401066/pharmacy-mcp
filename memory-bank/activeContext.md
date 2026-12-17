@@ -4,6 +4,8 @@ Updated: 2026-12-17
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[Plugin](../docs/agent-plugin.md#agent-routes) 使用三工具及五條指定路徑。保留完整伺服器和進階來源模式。評估時分開記錄工具發現、查得證據與自主選路。
+
 [抗生素初篩](../docs/antibiotic-handoff.md#screen)須核對所有分頁與分開的成分、規格狀態。保留 QueryResponse。TOON 僅於宿主端評估。
 
 醫囑驗證、提交、停止及模擬 HIS 已移出。本庫的 FHIR 介面只讀取授權的用藥資訊。

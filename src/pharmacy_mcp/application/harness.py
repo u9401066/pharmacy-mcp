@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from pharmacy_mcp.application.query_intent import QueryIntent
 from pharmacy_mcp.application.services.unified_query import UnifiedQueryService
 from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.response import OutputFormat, QueryResponse
@@ -21,8 +22,9 @@ def build_agent_contract(
 
     return f"""You are using Pharmacy MCP as the single entry point for medication knowledge.
 
-1. Call `query_pharmacy` for cross-source medication questions. Select explicit
-   capabilities and sources when the task requires them.
+1. Call `query_pharmacy` with one local intent (product, permit, antibiotic,
+   interaction with context.partner, or nhi) or explicit sources. Follow
+   next_cursor to exhaustion. Keep ingredient candidates and formulation stops separate.
 2. Treat MCP `structuredContent` as authoritative. It must validate as
    `QueryResponse` schema version 1.0.
 3. Preserve these top-level fields exactly when forwarding a result:
@@ -59,7 +61,8 @@ class PharmacyHarness:
         *,
         capabilities: list[str] | None = None,
         sources: list[str] | None = None,
-        limit: int = 10,
+        limit: int | None = None,
+        intent: QueryIntent | None = None,
         context: dict[str, object] | None = None,
         output_format: OutputFormat | str | None = None,
         locale: str | None = None,
@@ -70,6 +73,7 @@ class PharmacyHarness:
         selected_locale = locale or settings.default_locale
         result = await self.service.query(
             text=text,
+            intent=intent,
             capabilities=capabilities,
             sources=sources,
             limit=limit,

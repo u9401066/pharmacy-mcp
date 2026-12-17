@@ -2,6 +2,34 @@
 
 這個 plugin 讓 Agent 宿主載入共用 Skill、MCP 啟動設定和操作範例。後端沿用 Python MCP SDK、`query_pharmacy` 與 [QueryResponse v1](architecture/response-contract.md)。`tw-graph`、`tw-nhi`、`ddi-evidence` 是伺服器內部的資料來源。每個來源都可獨立查詢。
 
+<a id="agent-routes"></a>
+
+## 用一個工具查五種問題
+
+Plugin 設定 `PHARMACY_MCP_TOOLSET=agent`，預設 `json_compact`。日常用 `query_pharmacy`。來源狀態不明才用 `list_knowledge_sources({"source":"tw-graph"})` 查單一來源的 `registered`。目錄的 `state` 不能證明本機已有快照。查健保時用 `get_nhi_data_status` 確認時效。直接啟動伺服器預設 `full`。如既有 Plugin 呼叫需要專用工具、提示或僅傳 capabilities，請把宿主設定改為 `full` 並重啟。這是選單設定，來源權限仍由部署端管控。
+
+每行是獨立的 `query_pharmacy` 參數。第一行使用內附交互作用資料，其餘需相應的本機索引。
+
+```jsonl
+{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}
+{"intent":"product","query":"普拿疼"}
+{"intent":"permit","query":"衛署藥製字第049719號","context":{"interactor":"esomeprazole"}}
+{"intent":"antibiotic","query":"ceftazidime"}
+{"intent":"nhi","query":"A000015421"}
+```
+
+| 輸入 | 單一來源及預設 limit | 何時繼續或停止 |
+|---|---|---|
+| interaction | ddi-evidence，10 | 每次一對成分。依作用方向及終點看證據，未知不能推定安全 |
+| product | tw-graph，3 | 查列名商品。多筆先釐清規格和藥證。歷史查詢另指定來源與範圍 |
+| permit | tw-profile，10 | 保留完整字首與六碼。可給 compare_permit 比對兩證，未解成分或途徑時停止推論 |
+| antibiotic | tw-graph，100 | 僅限[五項已核對學名](antibiotic-handoff.md#screen)。分開成分與規格，錯字不可自動修正 |
+| nhi | tw-nhi，1 | 以查詢日核對十碼，可指定 expected_atc。過期、歧義或不符時停止 |
+
+同一問題的其餘頁沿用原條件並以 `context.cursor` 傳回 `next_cursor`。換條件或換快照後從首頁開始。CLI 可用 `pharmacy-query clopidogrel --intent interaction --context-json '{"partner":"warfarin"}'`。Python 可用 `await PharmacyHarness().query("clopidogrel", intent="interaction", context={"partner":"warfarin"})`。
+
+進階需求如跨研究比較改傳 `{"query":"apixaban","sources":["ddi-evidence"],"context":{"system":"compare","axis":"study","partner":"rivaroxaban"}}`。不要混用 intent 與 sources 或 capabilities。Plugin 缺路徑回 `missing_query_route`，捷徑參數衝突回 `invalid_lookup`。未知的 enum 值也可能先被 SDK 拒絕。缺少索引不會改查其他來源。每次先讀 status、warnings、errors，遇 partial 保留限制。
+
 ## 何時需要工具
 
 | Agent 收到的問題 | 最少需要的查證 |
@@ -27,7 +55,7 @@ uv tool install .
 | Claude Code | `claude --plugin-dir "$PWD/plugins/pharmacy"` |
 | 其他 MCP 用戶端 | 使用 `plugins/pharmacy/.mcp.json` 內的 stdio 設定，並將 `plugins/pharmacy/skills/pharmacy/SKILL.md` 作為工作指引 |
 
-設定檔不包含執行環境、資料庫或憑證。宿主須允許啟動本機程序。啟動時從可信環境提供絕對路徑，若宿主不繼承環境，請在其本機 MCP 設定中設置。不要將機構設定提交到 plugin。預設關閉本機文件搜尋與 NHI 自動下載。首次使用先呼叫 `list_knowledge_sources`，確認所需來源已註冊。NHI 另用 `get_nhi_data_status` 確認索引狀態。
+設定檔不包含執行環境、資料庫或憑證。宿主須允許啟動本機程序。啟動時從可信環境提供絕對路徑，若宿主不繼承環境，請在其本機 MCP 設定中設置。不要將機構設定提交到 plugin。預設關閉本機文件搜尋與 NHI 自動下載。若不確定所需來源是否已註冊，用 `list_knowledge_sources` 指定 source。NHI 另用 `get_nhi_data_status` 確認索引狀態。
 
 宿主可依 repo 根目錄的 `agent-contract.json` 包裝交接成果，原本的七欄回應完整放入 `payload`，附上已驗證的程式 commit、授權去識別輸入雜湊與限制。無法取得來源版本時停止跨專案交接。僅將已確認的公開成分交給 PubMed Search，對 NSForge 僅提供有來源的公式、假設與單位。不傳病歷或啟動自動遞迴呼叫。
 

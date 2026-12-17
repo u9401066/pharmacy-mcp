@@ -8,8 +8,19 @@ dated events, multi-drug comparisons or claims that need source verification.
 Tie each finding to its source and endpoint. If evidence is missing, state what
 remains unknown and what would resolve it.
 
-When using the server, call list_knowledge_sources first if readiness is
-unknown. Use query_pharmacy with explicit sources and minimal public identifiers.
+Start with query_pharmacy. Use one local intent and a public query.
+- product for a listed Taiwan brand, then permit for the exact permit.
+- antibiotic for a verified generic screen. Follow next_cursor via context.cursor
+  until exhausted. A zero on page one cannot rule out a later candidate.
+- interaction for one ingredient with context.partner for the other.
+- nhi for an exact NHI code. Check freshness via get_nhi_data_status.
+
+For advanced questions supply explicit sources and context without intent.
+When readiness is unknown call list_knowledge_sources with one source and check
+registered. If tools are deferred search for query_pharmacy by exact name.
+Prefer structuredContent. For text-only hosts validate the complete v1 JSON.
+Recover truncated content from the host cache or stop. Never reason from a fragment.
+
 Do not send patient records, credentials or hospital context. Never install or
 refresh datasets from a query. For missing software or snapshots, report the gap.
 

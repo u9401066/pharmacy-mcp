@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+2026-12-17 在 r12 與健保 r2 分別實跑五條捷徑。普拿疼回三筆首頁候選，049719 為 partial，A000015421 回一筆，clopidogrel 配 warfarin 取回三項來源，ceftazidime 限五筆為 partial。Plugin 拒絕未指定路徑的請求。
+
 2026-12-17 在 r12 核對五項學名、81 張藥證。ceftazidime 的第二頁候選保留規格停止。五份初篩 JSON 計 21,690 tokens，同物件 TOON 為 21,817。詳見[操作紀錄](../docs/antibiotic-handoff.md#screen)。
 
 2026-12-17 移除醫囑工具、流程與模擬服務。藥品檔及腎功能範例由獨立唯讀介面取得。

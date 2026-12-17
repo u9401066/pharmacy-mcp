@@ -15,6 +15,7 @@ from starlette.routing import Mount
 from starlette.types import Receive, Scope, Send
 
 from pharmacy_mcp.application.harness import AGENT_CONTRACT_NAME, build_agent_contract
+from pharmacy_mcp.application.query_intent import QueryIntent
 from pharmacy_mcp.application.services.connector_access import ConnectorAccessService
 from pharmacy_mcp.application.services.dosage import DosageService
 from pharmacy_mcp.application.services.drug_info import DrugInfoService
@@ -26,8 +27,10 @@ from pharmacy_mcp.application.services.unified_query import UnifiedQueryService
 from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.provider import QueryCapability
 from pharmacy_mcp.domain.models.response import (
+    ErrorDetail,
     OutputFormat,
     QueryResponse,
+    ResponseStatus,
     ServiceResult,
 )
 from pharmacy_mcp.infrastructure.knowledge.formula_catalog import FormulaCatalog
@@ -229,22 +232,39 @@ def create_server(
         log_level="INFO",
     )
 
+    agent_only = settings.toolset == "agent"
+
     @server.tool(
         description=(
-            "Single pharmaceutical knowledge entry point. Query compatible public "
-            "APIs, Taiwan NHI/TFDA, hospital FHIR inventory, SQL, files, vector "
-            "search, and configured web sources concurrently."
+            "Search public drug and medication evidence. Choose one intent: product (Taiwan brand), "
+            "permit (full Taiwan number), antibiotic (listed generic screen), "
+            "interaction (ingredient plus context.partner), nhi (exact code). "
+            "Follow next_cursor via context.cursor. For advanced queries use explicit "
+            "sources and context instead of intent. Never send patient identifiers."
         )
     )
     async def query_pharmacy(
         query: str,
         capabilities: list[str] | None = None,
         sources: list[str] | None = None,
-        limit: int = 10,
+        limit: int | None = None,
+        intent: QueryIntent | None = None,
         context: dict[str, Any] | None = None,
     ) -> ToolResult:
+        if agent_only and intent is None and not sources:
+            return ServiceResult(
+                status=ResponseStatus.ERROR,
+                data={"providers_queried": [], "provider_results": {}},
+                errors=[
+                    ErrorDetail(
+                        code="missing_query_route",
+                        message="Choose one intent or explicit sources.",
+                    )
+                ],
+            ).model_dump(mode="json")
         result = await get_unified_query_service().query(
             text=query,
+            intent=intent,
             capabilities=capabilities,
             sources=sources,
             limit=limit,
@@ -259,10 +279,13 @@ def create_server(
         )
     )
     def list_knowledge_sources(
+        source: str | None = None,
         state: str | None = None,
         capability: str | None = None,
     ) -> ToolResult:
         catalog = get_provider_registry().catalog()
+        if source is not None:
+            catalog = [item for item in catalog if item["id"] == source]
         if state:
             catalog = [item for item in catalog if item["state"] == state]
         if capability:
@@ -277,6 +300,27 @@ def create_server(
     )
     def get_nhi_data_status() -> ToolResult:
         return get_taiwan_drug_service().get_nhi_data_status()
+
+    if not agent_only:
+        _register_specialist_tools(server)
+
+    @server.prompt(
+        name=AGENT_CONTRACT_NAME,
+        description=(
+            "Constrain an agent to the versioned Pharmacy MCP response envelope."
+        ),
+    )
+    def pharmacy_query_contract(
+        output_format: str = settings.default_output_format,
+        locale: str = settings.default_locale,
+    ) -> str:
+        return build_agent_contract(_parse_output_format(output_format), locale)
+
+    return server
+
+
+def _register_specialist_tools(server: PharmacyFastMCP) -> None:
+    """Only register specialist tools and their prompts on the full server."""
 
     @server.tool(
         description=(
@@ -650,20 +694,6 @@ def create_server(
             "formula is only a screening approximation. Draft or external formulas "
             "must not be used for clinical decisions until committed and tested."
         )
-
-    @server.prompt(
-        name=AGENT_CONTRACT_NAME,
-        description=(
-            "Constrain an agent to the versioned Pharmacy MCP response envelope."
-        ),
-    )
-    def pharmacy_query_contract(
-        output_format: str = settings.default_output_format,
-        locale: str = settings.default_locale,
-    ) -> str:
-        return build_agent_contract(_parse_output_format(output_format), locale)
-
-    return server
 
 
 def _decorate_tools(tools: list[Tool]) -> list[Tool]:
