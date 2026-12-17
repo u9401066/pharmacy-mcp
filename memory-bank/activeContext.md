@@ -1,8 +1,10 @@
 # Active Context
 
-Updated: 2026-12-15
+Updated: 2026-12-17
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
+
+醫囑驗證、提交、停止及模擬 HIS 已移出。本庫的 FHIR 介面只讀取授權的用藥資訊。
 
 [原料比較](../docs/curation.md#material-keys)固定 45 群、49 張藥證。原始 materials 不可加入追查欄位，另查同層 material_follow_up。查核定規格及研究物質對照前，保留原料標的未知。重播前須備妥 r12、TFDA 43 原件與本機工作清單。
 
@@ -388,7 +390,7 @@ organization contracts and pre-existing harness edits remain local-only.
 
 - PR #2 was merged into `main`; local `main` and `origin/main` were synchronized
   before this phase began.
-- `PharmacyFastMCP` exposes 35 tools through strict `QueryResponse` v1.0.
+- `PharmacyFastMCP` exposes 32 tools through strict `QueryResponse` v1.0.
 - `query_pharmacy` resolves capability-compatible providers, rejects fan-out
   above the operator budget, bounds simultaneous provider execution, applies
   per-provider timeouts, and preserves partial success and provenance.

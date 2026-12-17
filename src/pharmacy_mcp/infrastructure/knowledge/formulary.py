@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from pharmacy_mcp.domain.value_objects.order_result import FormularyItem
+from pharmacy_mcp.domain.value_objects.drug_reference import FormularyItem
 from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
 

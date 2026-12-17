@@ -45,9 +45,6 @@ EXPECTED_TOOL_NAMES = {
     "get_formulary_item",
     "search_formulary",
     "get_renal_adjustment",
-    "validate_order",
-    "submit_order",
-    "stop_order",
     "list_formula_catalog",
     "get_formula_details",
     "explain_interaction_mechanism",
@@ -93,6 +90,7 @@ class TestMCPServer:
 
         assert len(tools) == EXPECTED_TOOL_COUNT
         assert tool_names == EXPECTED_TOOL_NAMES
+        assert not any(name.endswith("_order") for name in tool_names)
 
         search_tool = next(tool for tool in tools if tool.name == "search_drug")
         assert search_tool.inputSchema["properties"]["max_results"]["default"] == 10
@@ -180,8 +178,8 @@ class TestMCPServer:
         assert mechanism["data"]["mechanism"]["pathway"] == "CYP2C9"
         assert simulation["data"]["simulation"]["outputs"]["auc_ratio"] > 1
 
-    async def test_server_routes_prescription_tool_calls(self):
-        """Test hospital workflow tools route through FastMCP."""
+    async def test_server_routes_read_only_reference_tools(self):
+        """Check the read-only examples without an order service."""
         server = create_server()
 
         _, formulary_item = await server.call_tool(
@@ -200,22 +198,10 @@ class TestMCPServer:
             "get_renal_adjustment",
             {"drug_code": "GENTA-INJ", "crcl": 25},
         )
-        _, validation = await server.call_tool(
-            "validate_order",
-            {
-                "drug_code": "GENTA-INJ",
-                "dose": 80,
-                "dose_unit": "mg",
-                "route": "IV",
-                "frequency": "q8h",
-            },
-        )
-
         assert formulary_item["data"]["drug_code"] == "GENTA-INJ"
         assert missing_item["data"]["error"] == "Drug code NOPE not found in formulary"
         assert search_result["data"]["count"] >= 1
         assert renal["data"]["drug_code"] == "GENTA-INJ"
-        assert validation["data"]["valid"] is True
 
     async def test_server_exposes_formula_resources(self):
         """Test FastMCP exposes read-only formula resources."""

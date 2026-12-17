@@ -11,7 +11,7 @@
 
 ## 合併後的介面
 
-共 35 個 MCP 工具。新增 `inspect_fhir_server` 與 `read_knowledge_document`，並整合選用的 SOAP/WCF 來源。查詢超出來源上限時會回傳 `provider_budget_exceeded`，請先縮小來源範圍。文件引用請改用文件 ID、雜湊與字元區間。搜尋與讀取不再回傳檔案路徑或根目錄清單。詳見[連接器說明](connectors.md)。
+共 32 個 MCP 工具。醫囑操作已移出本庫。新增 `inspect_fhir_server` 與 `read_knowledge_document`，並整合選用的 SOAP/WCF 來源。查詢超出來源上限時會回傳 `provider_budget_exceeded`，請先縮小來源範圍。文件引用請改用文件 ID、雜湊與字元區間。搜尋與讀取不再回傳檔案路徑或根目錄清單。詳見[連接器說明](connectors.md)。
 
 藥證查詢已升至 [tw-profile/4](agent-plugin.md#tw-profile)。保留 v1 基線，新增成分層級的美國與歐盟來源。用戶端須接受前驅藥狀態及其差異為 null，並依各成分的章節欄位定位。
 

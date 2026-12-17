@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased] · 1.0.0a2 candidate
 
+- Removed order validation, submission and discontinuation, the mock HIS, the prescription service and the LangGraph example. FHIR reads and reference lookups remain available.
+
 ### Added
 
 - [Material comparisons](docs/curation.md#material-keys) now require matching names, codes and registration scope. Replayed 81 observations against 94 TFDA rows. Extract inputs stay separate. A sibling `material_follow_up` field preserves the frozen material records.

@@ -18,7 +18,7 @@ flowchart LR
     end
 
     subgraph Presentation
-        FM["PharmacyFastMCP<br/>35 tools"]
+        FM["PharmacyFastMCP<br/>32 tools"]
         SC["QueryResponse v1.0<br/>outputSchema + renderer"]
     end
 
@@ -149,10 +149,10 @@ endpoint/action/field values and private archives remain ignored local assets.
 | Drug knowledge | `search_drug`, `get_drug_info`, `get_drug_dosage`, `get_drug_warnings` |
 | Interactions and dose calculation | 9 interaction, dose, renal, infusion, and conversion tools |
 | Taiwan | 6 TFDA/NHI and terminology tools |
-| Formulary/order compatibility | 7 formulary, renal-adjustment, validation, and order tools |
+| Read-only references | 3 bundled formulary and renal reference tools |
 | Trusted simulation | 5 formula, mechanism, PK, and concentration tools |
 
-Total: 35 tools. `structuredContent` is authoritative for every tool and always
+Total: 32 tools. `structuredContent` is authoritative for every tool and always
 contains `schema_version`, `status`, `data`, `sources`, `warnings`, `errors`, and
 `meta`.
 

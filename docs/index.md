@@ -100,7 +100,7 @@
 - PDF、DOC/DOCX、CSV、XLS/XLSX、Markdown、text
 - 文件搜尋提供 SHA-256、行/字元 locator，並能用 opaque ID 安全調閱片段
 - read-only SQLite、vendor-neutral vector gateway、固定 HTTPS 文件
-- 原有劑量、交互作用、院內 formulary 與處方 workflow tools
+- 劑量與交互作用查詢、唯讀藥品檔及腎功能範例
 - 具來源、假設、限制與驗證 fixtures 的 PK/DDI formula/simulation tools
 
 需要商業授權的 DrugBank、FDB 與 Micromedex 只列入 catalog，不會被靜默

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from pharmacy_mcp.domain.value_objects.order_result import RenalAdjustment
+from pharmacy_mcp.domain.value_objects.drug_reference import RenalAdjustment
 from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
 

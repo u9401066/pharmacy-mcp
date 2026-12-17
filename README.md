@@ -158,7 +158,8 @@ The source package includes the r12 v94 case and endpoint reports and the v4 ant
 |---|---|
 | One agent entry point | `query_pharmacy` routes by explicit source or capability across heterogeneous providers. |
 | Bounded parallelism | Operators control provider count, concurrency, timeout, payload size, and result limits; callers cannot widen them. |
-| Stable machine output | All 35 tools return strict `QueryResponse` v1.0 `structuredContent`; JSON and Markdown are deterministic views. |
+| Scope | Medication orders are handled outside this project. FHIR access remains read-only. Formulary and renal examples are bundled reference data. |
+| Stable machine output | All 32 tools return strict `QueryResponse` v1.0 `structuredContent`; JSON and Markdown are deterministic views. |
 | Partial success | One failed or unsupported provider cannot erase successful results from the others. |
 | Evidence provenance | Provider payloads, source references, warnings, typed errors, execution policy, and document locators stay separate. |
 | Hospital-safe boundaries | FHIR is read-only; paths, SQL, endpoints, URLs, resources, and projected fields are operator-allowlisted. |

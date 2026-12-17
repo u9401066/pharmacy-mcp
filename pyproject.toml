@@ -235,11 +235,9 @@ exclude = [
     "/README.md",
     "/README.zh-TW.md",
     "/docs/**/*.md",
-    "/PRESCRIPTION_INTEGRATION.md",
     "/ARCHITECTURE.md",
     "/evals/**/*.md",
     "/evals/README.md",
-    "/examples/langgraph_prescription",
     "/docs/architecture/audits/tw-20261213-r[23].json",
     "/docs/architecture/audits/tw-20261214-selection.json",
     "/docs/architecture/audits/tw-20261214-selection-r8.json",
@@ -264,7 +262,6 @@ ignore = ["E501"]
 known-first-party = ["pharmacy_mcp"]
 
 [tool.ruff.lint.per-file-ignores]
-"examples/langgraph_prescription/demo.py" = ["E402"]
 
 [tool.mypy]
 python_version = "3.11"

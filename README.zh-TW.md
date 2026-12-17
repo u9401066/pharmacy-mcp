@@ -147,7 +147,8 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 |---|---|
 | Agent 單一入口 | `query_pharmacy` 依明確來源或 capability 路由不同協議的 provider。 |
 | 有界平行查詢 | 管理者控制 provider 數、同時執行數、timeout、payload 與結果上限；caller 不能放寬。 |
-| 穩定機器輸出 | 全部 35 tools 回傳嚴格 `QueryResponse` v1.0 `structuredContent`；JSON/Markdown 只是 deterministic view。 |
+| 服務範圍 | 醫囑操作已移出本庫。FHIR 僅供讀取，藥品檔與腎功能資料為隨附範例。 |
+| 穩定機器輸出 | 全部 32 tools 回傳嚴格 `QueryResponse` v1.0 `structuredContent`；JSON/Markdown 只是 deterministic view。 |
 | 部分成功 | 單一來源失敗或不支援，不會抹除其他來源的成功結果。 |
 | 證據可追溯 | Provider payload、來源、警告、typed errors、執行 policy 與文件 locator 分開保留。 |
 | 院內安全邊界 | FHIR 唯讀；path、SQL、endpoint、URL、resource 與輸出欄位皆由管理者 allowlist。 |

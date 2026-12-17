@@ -20,7 +20,6 @@ from pharmacy_mcp.application.services.dosage import DosageService
 from pharmacy_mcp.application.services.drug_info import DrugInfoService
 from pharmacy_mcp.application.services.drug_search import DrugSearchService
 from pharmacy_mcp.application.services.interaction import InteractionService
-from pharmacy_mcp.application.services.prescription import PrescriptionService
 from pharmacy_mcp.application.services.simulation import SimulationService
 from pharmacy_mcp.application.services.taiwan_drug import TaiwanDrugService
 from pharmacy_mcp.application.services.unified_query import UnifiedQueryService
@@ -32,6 +31,8 @@ from pharmacy_mcp.domain.models.response import (
     ServiceResult,
 )
 from pharmacy_mcp.infrastructure.knowledge.formula_catalog import FormulaCatalog
+from pharmacy_mcp.infrastructure.knowledge.formulary import FormularyKnowledge
+from pharmacy_mcp.infrastructure.knowledge.renal_dosing import RenalDosingKnowledge
 from pharmacy_mcp.infrastructure.providers.catalog import PROVIDER_CATALOG
 from pharmacy_mcp.infrastructure.providers.registry import (
     ProviderRegistry,
@@ -171,9 +172,13 @@ def get_taiwan_drug_service() -> TaiwanDrugService:
 
 
 @lru_cache(maxsize=1)
-def get_prescription_service() -> PrescriptionService:
-    """Return the lazily initialized prescription service."""
-    return PrescriptionService()
+def get_formulary_reference() -> FormularyKnowledge:
+    return FormularyKnowledge()
+
+
+@lru_cache(maxsize=1)
+def get_renal_reference() -> RenalDosingKnowledge:
+    return RenalDosingKnowledge()
 
 
 @lru_cache(maxsize=1)
@@ -491,82 +496,29 @@ def create_server(
     async def list_nhi_coverage_rules() -> ToolResult:
         return get_taiwan_drug_service().list_nhi_coverage_rules()
 
-    @server.tool(description="Get hospital formulary item details by drug code.")
+    @server.tool(description="Get bundled demo formulary item details by drug code.")
     def get_formulary_item(drug_code: str) -> ToolResult:
-        item = get_prescription_service().get_formulary_item(drug_code)
+        item = get_formulary_reference().get_item(drug_code)
         if item:
             return item.to_dict()
         return {"error": f"Drug code {drug_code} not found in formulary"}
 
-    @server.tool(description="Search hospital formulary by drug name or code.")
+    @server.tool(description="Search bundled demo formulary by drug name or code.")
     def search_formulary(query: str, limit: int = 10) -> ToolResult:
-        items = get_prescription_service().search_formulary(query=query, limit=limit)
+        items = get_formulary_reference().search(query=query, limit=limit)
         return {"count": len(items), "items": [item.to_dict() for item in items]}
 
     @server.tool(
         description=(
-            "Get renal dosing adjustment recommendation based on creatinine "
+            "Look up a bundled renal dosing example based on creatinine "
             "clearance (CrCl)."
         )
     )
     def get_renal_adjustment(drug_code: str, crcl: float) -> ToolResult:
-        adjustment = get_prescription_service().get_renal_adjustment(
+        adjustment = get_renal_reference().get_adjustment(
             drug_code=drug_code, crcl=crcl
         )
         return adjustment.to_dict()
-
-    @server.tool(description="Validate a medication order before submission.")
-    def validate_order(
-        drug_code: str,
-        dose: float,
-        dose_unit: str,
-        route: str,
-        frequency: str,
-        patient_crcl: float | None = None,
-    ) -> ToolResult:
-        result = get_prescription_service().validate_order(
-            drug_code=drug_code,
-            dose=dose,
-            dose_unit=dose_unit,
-            route=route,
-            frequency=frequency,
-            patient_crcl=patient_crcl,
-        )
-        return result.to_dict()
-
-    @server.tool(description="Submit a medication order to the HIS service.")
-    async def submit_order(
-        patient_id: str,
-        drug_code: str,
-        dose: float,
-        dose_unit: str,
-        route: str,
-        frequency: str,
-        duration_days: int,
-        physician_id: str,
-        override_warnings: bool = False,
-        notes: str | None = None,
-    ) -> ToolResult:
-        result = await get_prescription_service().submit_order(
-            patient_id=patient_id,
-            drug_code=drug_code,
-            dose=dose,
-            dose_unit=dose_unit,
-            route=route,
-            frequency=frequency,
-            duration_days=duration_days,
-            physician_id=physician_id,
-            override_warnings=override_warnings,
-            notes=notes,
-        )
-        return result.to_dict()
-
-    @server.tool(description="Discontinue an active medication order.")
-    async def stop_order(order_id: str, reason: str) -> ToolResult:
-        result = await get_prescription_service().stop_order(
-            order_id=order_id, reason=reason
-        )
-        return result.to_dict()
 
     @server.tool(description="List trusted PK/DDI formulas available for simulation.")
     def list_formula_catalog(status: str | None = "trusted") -> ToolResult:
