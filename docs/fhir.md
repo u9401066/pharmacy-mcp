@@ -71,6 +71,8 @@ are preserved rather than flattened into a lossy internal schema.
 
 ## 台灣藥品 API 串接
 
+請參閱[分層驗收計畫](../ROADMAP.md#tw-core-path)。本機識別、完整資源驗證與實際伺服器互通各自需要獨立證據。
+
 ### 衛福部規格涵蓋多少病歷？
 
 [衛福部 TW Core IG](https://twcore.mohw.gov.tw/ig/twcore/) 本次核對為 `tw.gov.mohw.twcore#1.0.0`，依據 FHIR R4.0.1，頁面生成日為 2025-12-10。它定義核心資料的交換方式，無法保證院方已提供全部病歷。實際可讀範圍取決於院方建檔、支援的 Profile、查詢參數、期間、同意及授權。缺資料不可解讀成未用藥。

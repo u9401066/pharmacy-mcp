@@ -6,6 +6,20 @@ Updated: 2026-12-17
 
 [六條本機路徑](docs/agent-plugin.md#agent-routes)已共用同一查詢入口。優先驗證 Agent 能否自主選擇、正確停止和完整引用。判斷需否增加工具前先找出現有路徑失敗的原因。
 
+<a id="tw-core-path"></a>
+
+### TW Core 接軌順序
+
+既有呼叫端可從[公開藥品編碼](docs/fhir.md#local-coding)開始。保留藥品知識圖與 QueryResponse v1，FHIR 格式轉換集中在交換介面。三個驗收層次分開報告。
+
+| 層次 | 已驗證 | 下一個交付條件 |
+|---|---|---|
+| 藥品識別 | 衛福部 1.0.0 公開範例與本機 TFDA、健保衝突反例 | 補同證多規格、鹽、複方、版本異動與跨系統映射的固定案例。錯誤自動選藥必須為零，另報無法判定比例 |
+| 完整 Medication 交換 | 目前只處理編碼子集 | 固定 FHIR R4.0.1、TW Core 套件與術語依賴版本。使用 HL7 FHIR Validator 分別驗證正例、故意錯置劑型和重複切片。未通過前不宣稱可產出合規資源 |
+| 服務互通 | 本機合成 HTTP、MCP、授權隔離、版本參照與停止條件 | 在授權的測試環境核對 CapabilityStatement、SMART scopes、分頁、版本及多 Agent 隔離。只用合成資料，院方碼表由宿主管理 |
+
+每次 IG 換版先比對 canonical、切片上限、必須支援欄位、術語綁定及搜尋參數。對同批案例分開重播舊版與新版，不能沿用未重新核實的碼表。檢查通過的資源仍須獨立核對產品身分與證據。
+
 <a id="search-path"></a>
 
 ### 搜尋與醫療格式擴充順序
@@ -443,7 +457,7 @@ terminal-only push; no credential was written into the repository.
 - [ ] Add observable metrics/tracing without logging patient context or secrets
 - [ ] Add configurable provider concurrency/rate limits and circuit breakers
 - [ ] Add signed source snapshots and dataset freshness policies
-- [ ] Add institution-specific FHIR conformance fixtures and inventory mappings
+- [ ] Verify TW Core interoperability with public and synthetic fixtures. Keep site mappings under host control.
 
 ## v1.0.0 — stable contract
 

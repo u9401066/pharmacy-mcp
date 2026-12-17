@@ -2,6 +2,8 @@
 
 ## Agent 效益與長期維護
 
+2026-12-17 `8201d47` 本機 pre-commit 選取 7 個檔案共 112 項測例通過。後續按 [TW Core 三層驗收](../ROADMAP.md#tw-core-path)分開報告編碼、資源與服務相容性。
+
 2026-12-17 依衛福部 TW Core 1.0.0 的 Medication 公開範例重播 r12，衛署藥輸字第025485號回 partial，20 項來源。健保 r2 的 A000015421 單碼查得 S01AB91，刻意提供 J01DD04 時保留 atc_conflict 並清空候選。僅 ATC 或同時提供兩種產品碼均未派送。見[公開案例](../docs/fhir.md#local-coding)。
 
 2026-12-17 [固定呼叫](../docs/agent-evaluation.md#host-replay)核對 Codex、Cline、OpenCode、OpenClaw 正反例。四份 MCP 正例雜湊一致。Cline 需讀回快取，OpenClaw 需先查工具。工具清單 6,319 → 913 tokens。未測模型選路能力。
