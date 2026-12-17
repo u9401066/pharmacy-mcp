@@ -871,3 +871,114 @@ def test_follow_up_keeps_shared_pdf_permit_specific_and_rejects_changes(tmp_path
     (tmp_path / "衛部藥輸字第027161號.pdf").write_bytes(b"%PDF-changed")
     with pytest.raises(ValueError, match="Changed label"):
         verify(tmp_path, a)
+
+
+def test_name_resolution_uses_only_exact_snapshot_routes():
+    from pharmacy_mcp.infrastructure.storage.tw_antibiotic import (
+        followup_batch,
+        matching_review,
+    )
+
+    batch = followup_batch()
+    info = {
+        "snapshot": batch["snapshot"],
+        "sources": [{"id": int(i), "sha256": v} for i, v in batch["exports"].items()],
+    }
+
+    def resolve(key, scope="listed"):
+        return matching_review(info, "antibiotic", key, None, scope)
+
+    expected = {
+        "ampicillin-sulbactam": "J01CR01",
+        "ceftazidime": "J01DD02",
+        "ceftriaxone": "J01DD04",
+        "meropenem": "J01DH02",
+        "piperacillin/tazobactam": "J01CR05",
+    }
+    for name, atc in expected.items():
+        result = resolve(name)
+        assert result["atc"] == atc
+        assert result["atc_query"] == batch["entries"][name]["query"]
+        assert result["atc_query"]["system"] == "atc"
+    assert resolve("ceftazidime")["atc_query"]["expected_ingredients"] == [
+        "ceftazidime"
+    ]
+    assert resolve("ampicillin-sulbactam")["atc_query"]["expected_ingredients"] == [
+        "ampicillin",
+        "sulbactam",
+    ]
+    assert resolve("ceftazidim") is None and resolve("ceftazidime", "all") is None
+    assert "atc_query" not in resolve("meropenem-vaborbactam")
+    info["sources"][0]["retained_from"] = "previous"
+    assert resolve("ceftazidime") is None
+    info["sources"][0].pop("retained_from")
+    info["snapshot"] = "different"
+    assert resolve("ceftazidime") is None
+
+
+def test_screen_is_a_projection_not_a_strength_decision():
+    from pharmacy_mcp.domain.models.tw_graph import screening_page
+
+    conflict = {
+        "status": "stop",
+        "reason": "presentation_scope",
+        "detail": "different versions",
+        "document": {"url": "example"},
+    }
+    raw = {
+        "snapshot": "v1",
+        "next_cursor": "next",
+        "results": [
+            {
+                "permit": "P1",
+                "edges_truncated": False,
+                "edges": [{}],
+                "composition_check": {
+                    "status": "ingredient_candidate",
+                    "reasons": [],
+                    "rows": [1],
+                },
+                "vial_evidence": conflict,
+            },
+            {
+                "permit": "P2",
+                "edges_truncated": True,
+                "edges": [],
+                "composition_check": {
+                    "status": "stop",
+                    "reasons": ["truncated"],
+                    "rows": [2],
+                },
+            },
+        ],
+    }
+    screen = screening_page(raw)
+    a, b = screen["results"]
+    assert (
+        a["composition"] == "ingredient_candidate"
+        and a["vial_evidence"]["status"] == "stop"
+    )
+    assert (
+        a["vial_evidence"]["reason"] == "presentation_scope"
+        and a["vial_evidence"]["detail"] == "different versions"
+    )
+    assert b["edges_truncated"] and b["reasons"] == ["truncated"]
+    assert (
+        screen["next_cursor"] == "next"
+        and screen["page"]["next_step"] == "continue_cursor"
+    )
+    assert screen["page"]["ingredient_candidates"] == 1
+    assert "edges" not in a and "edges" in raw["results"][0]
+    for context in (
+        {"system": "permit"},
+        {"system": "atc", "scope": "listed"},
+        {"system": "antibiotic", "scope": "all"},
+        {
+            "system": "atc",
+            "scope": "listed",
+            "expected_ingredients": ["ceftazidime"],
+            "vial_mg": {"ceftazidime": 500},
+        },
+    ):
+        with pytest.raises(ValueError):
+            GraphFilters.model_validate({**context, "view": "screen"})

@@ -28,6 +28,7 @@ class GraphFilters(BaseModel):
         "manufacturer",
     ] = "permit"
     scope: Literal["all", "listed"] = "all"
+    view: Literal["full", "screen"] = "full"
     cursor: str | None = Field(default=None, max_length=150)
     vial_mg: VialAmounts | None = None
     expected_ingredients: list[str] | None = Field(
@@ -36,6 +37,16 @@ class GraphFilters(BaseModel):
 
     @model_validator(mode="after")
     def validate_composition(self) -> GraphFilters:
+        if self.view == "screen" and (
+            "vial_mg" in self.model_fields_set
+            or not (
+                self.system == "antibiotic"
+                or (self.system == "atc" and self.expected_ingredients)
+            )
+        ):
+            raise ValueError(
+                "Screen only a listed antibiotic or an ATC with ingredients"
+            )
         if self.system == "antibiotic" and (
             self.scope != "listed"
             or self.expected_ingredients is not None
@@ -138,4 +149,43 @@ def check_composition(
         "reasons": sorted(reasons),
         "rows": rows,
         "observed": actual,
+    }
+
+
+def screening_page(data: dict[str, Any]) -> dict[str, Any]:
+    """Project a verified page without dropping stops, cursor or provenance."""
+    rows = []
+    for item in data["results"]:
+        check = item["composition_check"]
+        row = {
+            "permit": item["permit"],
+            "edges_truncated": item["edges_truncated"],
+            "composition": check["status"],
+            "reasons": check["reasons"],
+            "tfda43_rows": check["rows"],
+        }
+        for field in ("tablet_evidence", "syringe_evidence", "vial_evidence"):
+            if obs := item.get(field):
+                row[field] = {
+                    k: obs[k]
+                    for k in ("status", "review", "reason", "detail", "catalog_sha256")
+                    if k in obs
+                }
+        rows.append(row)
+    return {
+        **data,
+        "results": rows,
+        "view": "screen",
+        "page": {
+            "returned": len(rows),
+            "ingredient_candidates": sum(
+                r["composition"] == "ingredient_candidate" for r in rows
+            ),
+            "has_more": data["next_cursor"] is not None,
+            "next_step": "continue_cursor"
+            if data["next_cursor"]
+            else "inspect_full_evidence"
+            if rows
+            else "check_coverage",
+        },
     }

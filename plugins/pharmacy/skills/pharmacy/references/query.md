@@ -89,6 +89,12 @@ For antibiotic handoff require a ready downstream decision, active ID and matchi
 
 The second request uses a synthetic code. An absent or conflicting ATC blocks product return. Never fall back to fuzzy matching.
 
+For a compact first pass use the query below. Follow next_cursor with context.cursor on the same view until exhausted. Read each page count separately. Keep composition and formulation stops distinct. On a snapshot-bound name match check follow_up.atc_query and the ATC. For full evidence remove view and cursor and start from the first page. Never interpret antibiotic_name_unresolved as absence.
+
+```jsonl
+{"query":"ceftazidime","sources":["tw-graph"],"limit":100,"context":{"system":"antibiotic","scope":"listed","view":"screen"}}
+```
+
 For an independent international classification lookup, use an exact curated generic name. Keep the catalog value unchanged. Inspect classification.scope, limitation and stop before each composition_check. A related classification cannot identify a product. No treatment or susceptibility inference.
 
 ```jsonl

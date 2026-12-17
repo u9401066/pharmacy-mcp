@@ -164,6 +164,13 @@ def matching_review(
     for name, entry in batch["entries"].items():
         route = entry["query"]
         labels = entry["labels"]
+        by_name = (
+            system == "antibiotic"
+            and scope == "listed"
+            and key == name
+            and expected is None
+            and route["system"] == "atc"
+        )
         if system == "permit":
             labels = [
                 x
@@ -173,7 +180,7 @@ def matching_review(
             ]
             if not labels:
                 continue
-        elif (
+        elif not by_name and (
             route["system"] != system
             or route.get("expected_ingredients") != expected
             or key != (name if system == "antibiotic" else normalize(entry["atc"]))
@@ -185,6 +192,7 @@ def matching_review(
         ):
             raise ValueError("Recheck follow-up after terminology update")
         return {
+            **({"atc_query": route} if by_name else {}),
             "schema": batch["schema"],
             "sha256": FOLLOWUP_DIGEST,
             "review": "unreviewed",

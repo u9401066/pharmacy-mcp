@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased] · 1.0.0a2 candidate
 
+- Added a compact antibiotic screening view and exact name lookup for five snapshot-bound ATC queries. Unknown antibiotic names now have a dedicated error. The release audit rejects retired order modules.
+
 - Removed order validation, submission and discontinuation, the mock HIS, the prescription service and the LangGraph example. FHIR reads and reference lookups remain available.
 
 ### Added

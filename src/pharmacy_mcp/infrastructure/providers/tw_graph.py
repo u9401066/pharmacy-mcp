@@ -10,8 +10,9 @@ from pharmacy_mcp.domain.models.response import (
     ResponseStatus,
     SourceReference,
 )
-from pharmacy_mcp.domain.models.tw_graph import GraphFilters
+from pharmacy_mcp.domain.models.tw_graph import GraphFilters, screening_page
 from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descriptor
+from pharmacy_mcp.infrastructure.storage.tw_antibiotic import UnknownAntibiotic
 from pharmacy_mcp.infrastructure.storage.tw_graph import query_graph
 
 
@@ -37,6 +38,20 @@ class TaiwanGraphProvider:
                         code="index_unavailable",
                         message="TFDA graph snapshot unavailable.",
                         provider=self.descriptor.id,
+                    )
+                ],
+            )
+        except UnknownAntibiotic:
+            return ProviderResult(
+                provider_id=self.descriptor.id,
+                status=ResponseStatus.ERROR,
+                data=None,
+                errors=[
+                    ErrorDetail(
+                        code="antibiotic_name_unresolved",
+                        message="No exact antibiotic route on this snapshot. Check the generic name or supply a verified ATC and all expected ingredients. This does not establish absence.",
+                        provider=self.descriptor.id,
+                        retryable=False,
                     )
                 ],
             )
@@ -176,6 +191,11 @@ class TaiwanGraphProvider:
         if truncated:
             warnings.append(
                 "More than 100 evidence rows for a permit. Review the original records."
+            )
+        if filters.view == "screen":
+            data = screening_page(data)
+            warnings.append(
+                "僅列本頁成分初篩。依 next_cursor 查完各頁，移除 view 並從首頁重查完整證據。規格與成分分開判定，不得據以替代。"
             )
         return ProviderResult(
             provider_id=self.descriptor.id,

@@ -1,5 +1,57 @@
 # 抗生素藥物識別交接
 
+## 依學名初篩 {#screen}
+
+在台灣快照 r12 查 ceftazidime，列名的 13 張藥證只有一張成分候選。每頁五筆時，第一頁沒有候選，第二頁的衛署藥製字第041013號符合成分條件，規格卻仍有衝突。查詢先看 `page.has_more` 與 `next_cursor`，不可用第一頁的零筆候選回答整個問題。
+
+```json
+{"query":"ceftazidime","sources":["tw-graph"],"limit":100,"context":{"system":"antibiotic","scope":"listed","view":"screen"}}
+```
+
+- `view=screen` 僅適用於列名抗生素，或列名 ATC 搭配完整 `expected_ingredients`。保留來源、版本、限制、分類與後續查核，省略逐列關聯及文件細節。不可與指定規格的 `vial_mg` 同用。
+- `page.ingredient_candidates` 只計本頁。保留查詢條件，以 `context.cursor` 傳回下一頁游標直至沒有下一頁。依 `results[].composition`、`reasons`、`tfda43_rows` 核對成分。另查 `vial_evidence`、`syringe_evidence`、`tablet_evidence` 的狀態與原因。缺少欄位不能當成通過。
+- 詳讀時移除 `view` 和 `cursor`，從第一頁開始核對同一快照的 `composition_check` 與完整文件。成分候選無法證明規格、適應症、庫存或可替代性。041013 仍為 `presentation_scope` 停止。
+- 下表五項直接採用[已核對的查詢紀錄](https://github.com/u9401066/pharmacy-mcp/blob/main/src/pharmacy_mcp/data/tw_antibiotic_followup_20261215.json)，`follow_up.atc_query` 回傳比對條件。名稱只正規化字寬、大小寫與空白。名稱表、快照或匯出指紋不同就不套用這些映射。沒有可用的學名路徑時回傳 `antibiotic_name_unresolved`，請查完整名稱或已核實的 ATC 與成分。這個錯誤無法判斷市場狀態。
+
+| 輸入學名 | ATC | 列名證 | 成分候選 | 完整 JSON | 初篩 JSON | 初篩 TOON |
+|---|---|---:|---:|---:|---:|---:|
+| ceftazidime | J01DD02 | 13 | 1 | 15,535 | 3,990 | 3,999 |
+| ceftriaxone | J01DD04 | 20 | 0 | 20,401 | 4,030 | 4,115 |
+| ampicillin-sulbactam | J01CR01 | 14 | 0 | 16,712 | 3,990 | 4,009 |
+| meropenem | J01DH02 | 18 | 0 | 24,166 | 4,993 | 5,002 |
+| piperacillin/tazobactam | J01CR05 | 16 | 0 | 21,678 | 4,687 | 4,692 |
+
+### 格式與成本
+
+2026-12-17 使用本機 MCP stdio，五次學名查詢各採 `limit=100` 和 `output_format=json_compact`，分別取預設完整結果與初篩結果。比較的是同一批公開查詢回應的 `structuredContent`，排除工具定義、傳輸包裝與模型回覆。以 `js-tiktoken@1.0.21` 的 `o200k_base` 計數，實際宿主帳單與其他查詢可能不同。
+
+完整 JSON 共 98,492 tokens，初篩 JSON 共 21,690。兩者提供不同深度，初篩後若需要原文應另計詳讀成本。將相同初篩物件以 `@toon-format/toon@4.4.0` 預設編碼並解碼核對後，共 21,817 tokens。另取 ceftazidime 的 13 筆成分列，只保留證號、狀態、以豎線串接的原因代碼及截斷旗標，JSON 427、TOON 319。此扁平表缺證據和規格限制，不可單獨交接。
+
+宿主如已使用上述 Node 套件，可用下列函式檢查公開查詢的格式成本。保留原始結構作為核對依據。正式 MCP 與 CLI 未新增格式或套件依賴。
+
+```js
+import { encode, decode } from "@toon-format/toon"
+import { getEncoding } from "js-tiktoken"
+import { isDeepStrictEqual } from "node:util"
+
+const tokenizer = getEncoding("o200k_base")
+function compareFormats(structuredContent) {
+  const json = JSON.stringify(structuredContent)
+  const toon = encode(structuredContent)
+  if (!isDeepStrictEqual(decode(toon), structuredContent)) {
+    throw new Error("TOON round trip changed the response")
+  }
+  return {
+    json: tokenizer.encode(json, [], []).length,
+    toon: tokenizer.encode(toon, [], []).length
+  }
+}
+```
+
+### 搜尋引擎的分工
+
+下一步可從藥品主檔與已核實異名建立可重建的索引。參考下游 Meilisearch 的分工，名稱拼寫、中文商品名及異名用來召回候選。藥證、ATC、健保碼、數字與單位採精確匹配。候選需回到相同快照，核對完整成分、鹽型、劑型、規格與文件版本後再查機制。索引版本不合時停用該索引，仍允許查詢已核實的精確識別碼。發布前以同名異碼、同碼異名、前驅藥、複方缺成分和分頁遺漏驗收。現行初篩直接讀取本機 SQLite，沒有啟動額外搜尋服務。
+
 ## Antibiotic follow-up
 
 **查詢 cefpodoxime 沒有列名候選，還能回答什麼？** TFDA 43 有兩列英文名稱含 cefpodoxime，實際登記為 cefpodoxime proxetil。第 019396 號仿單記載口服後水解成活性實體，藥證在 2007 年 3 月 28 日註銷。此證不進入列名候選。另一列 019397 的登記不沿用本證仿單。

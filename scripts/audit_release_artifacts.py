@@ -29,6 +29,11 @@ FORBIDDEN_PARTS = {
     ".env.local",
     "htmlcov",
     "daily_update.py",
+    "his_mock.py",
+    "langgraph_prescription",
+    "prescription_integration.md",
+    "order_result.py",
+    "test_prescription.py",
     "daily_update.zip",
     "fetch_data_wcf.py",
     "fetch_data_wcf.zip",
@@ -539,6 +544,11 @@ def _forbidden_name_errors(
         ):
             errors.append(f"{artifact_name} contains forbidden path: {name}")
             continue
+        if normalized.removeprefix("src/") in {
+            "pharmacy_mcp/application/services/prescription.py",
+            "pharmacy_mcp/domain/entities/order.py",
+        }:
+            errors.append(f"{artifact_name} contains retired order module: {name}")
         if normalized.startswith(FORBIDDEN_PREFIXES):
             errors.append(f"{artifact_name} contains non-runtime asset: {name}")
     return errors

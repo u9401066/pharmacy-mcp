@@ -767,3 +767,16 @@ def test_unchanged_receipt_binds_both_exports_and_databases(graph, tmp_path):
         conn.execute("DELETE FROM nhi_drugs")
         conn.commit()
     reject("count mismatch")
+
+
+@pytest.mark.asyncio
+async def test_antibiotic_route_does_not_transfer_to_unverified_snapshot(graph):
+    result = await TaiwanGraphProvider(graph).query(
+        ProviderQuery(
+            text="ceftazidime",
+            context={"system": "antibiotic", "scope": "listed", "view": "screen"},
+            limit=5,
+        )
+    )
+    assert result.status == "error" and result.data is None
+    assert result.errors[0].code == "antibiotic_name_unresolved"

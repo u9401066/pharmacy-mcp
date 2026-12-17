@@ -139,3 +139,39 @@ def test_release_assets_exclude_local_evidence():
         )
         == 5
     )
+
+
+def test_release_rejects_retired_order_code_but_keeps_tfda_tables():
+    check = runpy.run_path(str(ROOT / "scripts/audit_release_artifacts.py"))[
+        "_forbidden_name_errors"
+    ]
+    assert (
+        len(
+            check(
+                "wheel",
+                [
+                    "pharmacy_mcp/application/services/prescription.py",
+                    "pharmacy_mcp/domain/entities/order.py",
+                    "pharmacy_mcp/infrastructure/api/his_mock.py",
+                    "pharmacy_mcp/domain/value_objects/order_result.py",
+                    "pharmacy_mcp/domain/value_objects/drug_reference.py",
+                ],
+                strip_root=False,
+            )
+        )
+        == 4
+    )
+    assert (
+        len(
+            check(
+                "source",
+                [
+                    "root/examples/langgraph_prescription/demo.py",
+                    "root/src/pharmacy_mcp/domain/entities/order.py",
+                    "root/scripts/tw_prescription_tables.py",
+                ],
+                strip_root=True,
+            )
+        )
+        == 2
+    )

@@ -460,7 +460,16 @@ def query_graph(
         classification = None
         system: str = filters.system
         names = vocabulary() if expected or filters.system == "antibiotic" else {}
-        if filters.system == "antibiotic":
+        if follow_up and "atc_query" in follow_up:
+            # Only exact names with a frozen, snapshot-bound ATC query. Reuse all
+            # normal component, document and vocabulary checks below.
+            route = GraphFilters.model_validate(follow_up["atc_query"])
+            if route.system != "atc" or not route.expected_ingredients or route.vial_mg:
+                raise ValueError("Invalid follow-up route")
+            expected = route.expected_ingredients
+            system = "atc"
+            key = normalize(follow_up["atc"])
+        elif filters.system == "antibiotic":
             classification = reference(key)
             name = classification["query_name"]
             parts = COMBINATIONS.get(name, [name])
@@ -578,6 +587,12 @@ def query_graph(
                     key,
                     evidence,
                     *([classification] if classification else []),
+                    *([filters.view] if filters.view != "full" else []),
+                    *(
+                        [follow_up["name"]]
+                        if follow_up and "atc_query" in follow_up
+                        else []
+                    ),
                     *([follow_up["sha256"]] if follow_up else []),
                 ]
             )
