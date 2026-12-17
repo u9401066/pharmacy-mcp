@@ -10,7 +10,7 @@
 
 Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用機制追到原始研究，判斷哪些問題有證據、哪些仍有爭議。Plugin 使用 MCP SDK，與 CLI、Python 共用查詢及證據規則。
 
-**先查一個問題。** 例如把 `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}` 交給 `query_pharmacy`。[Plugin 操作表](docs/agent-plugin.md#agent-routes)提供商品、藥證、抗生素初篩、交互作用和健保碼五條本機捷徑。Plugin 只列三個工具，進階查詢指定來源。直接啟動伺服器仍提供 32 個工具。
+**先查一個問題。** 例如把 `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}` 交給 `query_pharmacy`。[Plugin 操作表](docs/agent-plugin.md#agent-routes)提供商品、藥證、抗生素初篩、交互作用、健保碼和 [TW Core 藥品編碼](docs/fhir.md#local-coding)六條本機捷徑。Plugin 只列三個工具，進階查詢指定來源。直接啟動伺服器仍提供 32 個工具。
 
 [四個宿主實測](docs/agent-evaluation.md#host-replay)記錄 Codex、Cline、OpenCode、OpenClaw 的固定呼叫與快取處理。另見[搜尋和醫療格式規劃](ROADMAP.md#search-path)。
 

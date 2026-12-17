@@ -238,7 +238,8 @@ def create_server(
         description=(
             "Search public drug and medication evidence. Choose one intent: product (Taiwan brand), "
             "permit (full Taiwan number), antibiotic (listed generic screen), "
-            "interaction (ingredient plus context.partner), nhi (exact code). "
+            "interaction (ingredient plus context.partner), nhi (exact code), "
+            "tw_core (query Medication, context.coding = all public Medication.code.coding entries). "
             "Follow next_cursor via context.cursor. For advanced queries use explicit "
             "sources and context instead of intent. Never send patient identifiers."
         )

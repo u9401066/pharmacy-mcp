@@ -4,6 +4,8 @@ Updated: 2026-12-17
 
 ## Current system shape
 
+The local `tw_core` intent shares the TW Core 1.0.0 medication code projection with the authorized R4 reader. Only the public fragment is accepted. A single unversioned official identifier can reach the local index. ATC can constrain the exact NHI query. The remote reader, host authorization, and FHIR profile validation remain distinct concerns.
+
 `application/query_intent.py` selects one registered source, capability, context and default limit before ordinary query admission. MCP, CLI and Python share that plan. The bundled MCP profile requires a route and limits advertised tools. Explicit source access still follows provider policy. `toolset` controls discovery, never authorization. The v1 response is shared across profiles.
 
 Pharmacy MCP is a schema-bound gateway, not a collection of unrelated tool

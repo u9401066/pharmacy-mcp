@@ -538,16 +538,17 @@ class NHIProvider:
             and "expected_atc" in request.context
         ):
             expected = request.context["expected_atc"]
+            data["expected_atc"] = expected
             actual = data["results"][0].get("atc_code")
             if not actual or actual != expected:
                 data.update(
                     resolution="atc_conflict" if actual else "atc_missing",
-                    expected_atc=expected,
                     observed_atc=actual,
                     results=[],
                     result_count=0,
                 )
         if exact and data["resolution"] != "exact":
+            data["next_action"] = {"type": "verify_coding", "retry_same_query": False}
             return ProviderResult(
                 provider_id=self.descriptor.id,
                 status=ResponseStatus.PARTIAL,

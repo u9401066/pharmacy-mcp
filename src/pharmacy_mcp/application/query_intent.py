@@ -3,9 +3,11 @@
 from typing import Literal, NamedTuple
 
 from pharmacy_mcp.domain.models.provider import QueryCapability
-from pharmacy_mcp.domain.models.tw_core import valid_code
+from pharmacy_mcp.domain.models.tw_core import CodingIssue, project, valid_code
 
-QueryIntent = Literal["product", "permit", "antibiotic", "interaction", "nhi"]
+QueryIntent = Literal[
+    "product", "permit", "antibiotic", "interaction", "nhi", "tw_core"
+]
 
 
 class LookupPlan(NamedTuple):
@@ -13,6 +15,7 @@ class LookupPlan(NamedTuple):
     capability: QueryCapability
     context: dict[str, object]
     default_limit: int
+    text: str
 
 
 def plan_lookup(
@@ -20,6 +23,41 @@ def plan_lookup(
 ) -> LookupPlan:
     """Choose one data source. Do not guess codes, repair names or split combinations."""
     params = dict(context or {})
+    if intent == "tw_core":
+        # Only public coding fragments. Never accept a resource or follow a reference.
+        codings = params.get("coding")
+        if (
+            text != "Medication"
+            or set(params) != {"coding"}
+            or not isinstance(codings, list)
+            or not 1 <= len(codings) <= 6
+            or any(
+                not isinstance(c, dict)
+                or not {"system", "code"}
+                <= c.keys()
+                <= {"system", "code", "version", "display"}
+                or not all(isinstance(v, str) and 0 < len(v) <= 512 for v in c.values())
+                for c in codings
+            )
+        ):
+            raise CodingIssue("invalid_coding")
+        row = project({"code": params}, "Medication", None)
+        if not row["lookups"]:
+            raise CodingIssue(row["resolution"])
+        if len(row["lookups"]) != 1:
+            raise CodingIssue("multiple_product_systems")
+        lookup = row["lookups"][0]
+        if lookup["sources"] == ["tw-nhi"]:
+            return LookupPlan(
+                "tw-nhi",
+                QueryCapability.REIMBURSEMENT,
+                lookup["context"],
+                1,
+                lookup["query"],
+            )
+        if lookup["sources"] == ["tw-profile"]:
+            return plan_lookup("permit", lookup["query"], None)
+        raise CodingIssue("unknown_system")
     if not text.strip() or len(text) > 500:
         raise ValueError("Provide one public drug identifier or name.")
     if intent == "permit":
@@ -36,7 +74,7 @@ def plan_lookup(
             "portion",
             "compare_portion",
         }:
-            return LookupPlan("tw-profile", QueryCapability.IDENTITY, params, 10)
+            return LookupPlan("tw-profile", QueryCapability.IDENTITY, params, 10, text)
     elif intent == "nhi":
         if not valid_code("nhi", text):
             raise ValueError("Use one exact ten-character NHI code.")
@@ -46,6 +84,7 @@ def plan_lookup(
                 QueryCapability.REIMBURSEMENT,
                 {"nhi_exact": True, **params},
                 1,
+                text,
             )
     elif intent == "interaction":
         partner = params.get("partner")
@@ -57,13 +96,16 @@ def plan_lookup(
         ):
             raise ValueError("Use one ingredient in query and one in context.partner.")
         if params.keys() <= {"partner", "cursor"}:
-            return LookupPlan("ddi-evidence", QueryCapability.INTERACTION, params, 10)
+            return LookupPlan(
+                "ddi-evidence", QueryCapability.INTERACTION, params, 10, text
+            )
     elif intent == "product" and params.keys() <= {"cursor"}:
         return LookupPlan(
             "tw-graph",
             QueryCapability.SEARCH,
             {"system": "name", "scope": "listed", **params},
             3,
+            text,
         )
     elif intent == "antibiotic" and params.keys() <= {"cursor"}:
         return LookupPlan(
@@ -71,6 +113,7 @@ def plan_lookup(
             QueryCapability.SEARCH,
             {"system": "antibiotic", "scope": "listed", "view": "screen", **params},
             100,
+            text,
         )
     raise ValueError(
         "Unknown intent or unsupported context. Use explicit sources for advanced options."

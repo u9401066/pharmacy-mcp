@@ -23,7 +23,8 @@ def build_agent_contract(
     return f"""You are using Pharmacy MCP as the single entry point for medication knowledge.
 
 1. Call `query_pharmacy` with one local intent (product, permit, antibiotic,
-   interaction with context.partner, or nhi) or explicit sources. Follow
+   interaction with context.partner, nhi, or tw_core with query Medication and
+   all public codings in context.coding) or explicit sources. Follow
    next_cursor to exhaustion. Keep ingredient candidates and formulation stops separate.
 2. Treat MCP `structuredContent` as authoritative. It must validate as
    `QueryResponse` schema version 1.0.

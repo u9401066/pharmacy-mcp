@@ -12,7 +12,7 @@ Pharmacy helps agents trace a Taiwan product to its ingredients, investigate
 interaction mechanisms and check what the underlying studies actually measured.
 The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
-**Start with one lookup.** Call `query_pharmacy` with `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}`. The [plugin](docs/agent-plugin.md#agent-routes) exposes three tools. Five local intents cover Taiwan products, permits, antibiotic screening, interaction evidence and NHI codes. Supply explicit sources for advanced queries. Direct server launches retain all 32 tools.
+**Start with one lookup.** Call `query_pharmacy` with `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}`. The [plugin](docs/agent-plugin.md#agent-routes) exposes three tools. Six local intents cover Taiwan products, permits, antibiotic screening, interaction evidence, NHI codes and [TW Core medication codings](docs/fhir.md#local-coding). Supply explicit sources for advanced queries. Direct server launches retain all 32 tools.
 
 [Host replay](docs/agent-evaluation.md#host-replay) covers Codex, Cline, OpenCode and OpenClaw with fixed calls. See the [search roadmap](ROADMAP.md#search-path) for index and medical format decisions.
 

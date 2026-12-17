@@ -8,6 +8,7 @@ Call query_pharmacy once per line. Use only public identifiers.
 {"query":"衛署藥製字第049719號","intent":"permit"}
 {"query":"ceftazidime","intent":"antibiotic"}
 {"query":"A000015421","intent":"nhi"}
+{"intent":"tw_core","query":"Medication","context":{"coding":[{"system":"https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/medication-fda-tw","code":"衛署藥輸字第025485號"}]}}
 ```
 
 Use the following details only for matching evidence fields.

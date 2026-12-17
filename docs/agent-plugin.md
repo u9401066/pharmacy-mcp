@@ -4,7 +4,7 @@
 
 <a id="agent-routes"></a>
 
-## 用一個工具查五種問題
+## 用一個工具查六種問題
 
 見[四個宿主的發現方式、快取與重播結果](agent-evaluation.md#host-replay)。
 
@@ -18,6 +18,7 @@ Plugin 設定 `PHARMACY_MCP_TOOLSET=agent`，預設 `json_compact`。日常用 `
 {"intent":"permit","query":"衛署藥製字第049719號","context":{"interactor":"esomeprazole"}}
 {"intent":"antibiotic","query":"ceftazidime"}
 {"intent":"nhi","query":"A000015421"}
+{"intent":"tw_core","query":"Medication","context":{"coding":[{"system":"https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/medication-fda-tw","code":"衛署藥輸字第025485號"}]}}
 ```
 
 | 輸入 | 單一來源及預設 limit | 何時繼續或停止 |
@@ -26,6 +27,7 @@ Plugin 設定 `PHARMACY_MCP_TOOLSET=agent`，預設 `json_compact`。日常用 `
 | product | tw-graph，3 | 查列名商品。多筆先釐清規格和藥證。歷史查詢另指定來源與範圍 |
 | permit | tw-profile，10 | 保留完整字首與六碼。可給 compare_permit 比對兩證，未解成分或途徑時停止推論 |
 | antibiotic | tw-graph，100 | 僅限[五項已核對學名](antibiotic-handoff.md#screen)。分開成分與規格，錯字不可自動修正 |
+| tw_core | tw-profile 或 tw-nhi | [公開編碼](fhir.md#local-coding)整組送入。遇到衝突不得挑一碼重查 |
 | nhi | tw-nhi，1 | 以查詢日核對十碼，可指定 expected_atc。過期、歧義或不符時停止 |
 
 同一問題的其餘頁沿用原條件並以 `context.cursor` 傳回 `next_cursor`。換條件或換快照後從首頁開始。CLI 可用 `pharmacy-query clopidogrel --intent interaction --context-json '{"partner":"warfarin"}'`。Python 可用 `await PharmacyHarness().query("clopidogrel", intent="interaction", context={"partner":"warfarin"})`。

@@ -84,7 +84,41 @@ are preserved rather than flattened into a lossy internal schema.
 | [MedicationDispense](https://twcore.mohw.gov.tw/ig/twcore/StructureDefinition-MedicationDispense-twcore.html) | 同上 | 調劑紀錄中的藥品，不能推定已服用 |
 | [MedicationStatement](https://twcore.mohw.gov.tw/ig/twcore/StructureDefinition-MedicationStatement-twcore.html) | 同上 | 用藥陳述中的藥品，須另核對時間與狀態 |
 
-### 產品查詢
+<a id="local-coding"></a>
+
+### 直接查公開的 Medication 編碼
+
+已有藥品編碼時可在本機查證，不需 FHIR 伺服器或 SMART 權杖。以衛福部 [Medication 範例](https://twcore.mohw.gov.tw/ig/twcore/Medication-med-example.json) 的公開 `code.coding` 為例，將整組編碼交給 `query_pharmacy`。不接受病歷、完整資源、參照或院內碼。需要設定本機 TFDA 快照或健保索引。
+
+```json
+{"intent":"tw_core","query":"Medication","context":{"coding":[{"system":"https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/medication-fda-tw","code":"衛署藥輸字第025485號"}]}}
+```
+
+CLI 的等價查詢如下。
+
+```bash
+pharmacy-query Medication --intent tw_core --context-json '{"coding":[{"system":"https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/medication-fda-tw","code":"衛署藥輸字第025485號"}]}'
+```
+
+`query` 固定為 `Medication`。本機介面僅收 1 至 6 筆公開 Coding，每筆含 system 及 code，可附 display 和 version。不要自行刪掉不支援的編碼來取得結果。display 不用於配對或回傳。無法核實的 Coding.version 一律停止。IG 版本、術語版本、健保生效日與本機快照時間彼此獨立。未帶版本只查本機資料，不能推定歷史狀態。
+
+| 輸入 | 本機結果 |
+|---|---|
+| 一個完整 TFDA 藥品許可證碼 | 精確送 tw-profile。r12 核對上述官方範例回 partial，20 項來源。不能推定相同劑型或適用性 |
+| 一個十碼健保碼，可另有一個完整 ATC | 精確送 tw-nhi，ATC 系統須為 `http://www.whocc.no/atc`。核對當日有效列與分類 |
+| 只有 ATC，或藥證加 ATC | `atc_requires_nhi`。此版本僅支援健保碼與 ATC 一起核對 |
+| 同時有兩種產品碼 | `multiple_product_systems`。需要可核實的跨系統對照，不自動任選 |
+| 重複的同系統產品碼、未知系統或帶入未核實版本 | `duplicate_product_system`、`unknown_system` 或 `unverified_coding_version`。不從名稱、字形或順序推定 |
+
+派送前的編碼停止會回傳 `status=error`，`data.providers_queried=[]`，`data.next_action.retry_same_query=false`。健保精確檢查未通過時，讀取 `data.provider_results["tw-nhi"].resolution` 與同層 next_action。實例在 r2 查 A000015421 為 S01AB91，刻意並列 J01DD04 時回 partial、atc_conflict 及空結果。此例僅驗證衝突處理。若索引過期須另行更新，不把當日結果當永久映射。
+
+#### 規格依據與限制
+
+2026-12-17 核對[官方版本清單](https://twcore.mohw.gov.tw/ig/twcore/package-list.json)及 [Medication StructureDefinition](https://twcore.mohw.gov.tw/ig/twcore/StructureDefinition-Medication-twcore.json)。TW Core 1.0.0 基於 R4.0.1。Medication.code.coding 的六個具名切片各為 0..1，包含 TFDA、健保、中藥健保、RxNorm、ATC、SNOMED CT。每筆資料不必同時具有六碼。本機上限與停止規則是應用限制。未實作所有切片、擴充欄位、劑型或完整資源驗證。官方 [TFDA 值集](https://twcore.mohw.gov.tw/ig/twcore/ValueSet-medication-fda-tw.json)還包括醫療器材系統，本庫不將器材當藥品。另見[健保值集](https://twcore.mohw.gov.tw/ig/twcore/ValueSet-medication-nhi-tw.json)與 [ATC 值集](https://twcore.mohw.gov.tw/ig/twcore/ValueSet-medcation-atc-tw.json)。
+
+核對用 SHA-256 以官方檔案原始位元組計算。範例為 `4b1a673864fc6933de4f6277bf461cefdaf981cb75817e72b92efa915a84d751`，Medication 定義為 `c2e1b4c3329a6fc1dc771afbf0429a6bd37b723dee98f6a5be65da97f7c32aeb`。內容變動需先檢查差異。
+
+### 透過已授權的 FHIR 伺服器查詢產品
 
 先用 `inspect_fhir_server` 檢查設定。此模式每次查詢會再次核對 FHIR 4.0.1、`search-type` 及對應的 token 或 reference 搜尋能力。這是有限的相容性檢查，不包含完整 Profile 驗證。請單獨指定來源。
 
@@ -96,7 +130,7 @@ are preserved rather than flattened into a lossy internal schema.
 
 - [TFDA 藥證](https://twcore.mohw.gov.tw/ig/twcore/CodeSystem-medication-fda-tw.html)採 `https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/medication-fda-tw`。目前接受中文「字第」及六位數「號」格式，再由 `tw-profile` 核對成分和機制。官方 [Medication 範例](https://twcore.mohw.gov.tw/ig/twcore/Medication-med-example.json)也使用此系統。
 - [健保碼](https://twcore.mohw.gov.tw/ig/twcore/CodeSystem-medication-nhi-tw.html)採 `https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/medication-nhi-tw`。目前接受十位大寫英數碼，對應 `system=nhi`。後續查詢須保留 `context.nhi_exact=true`，限定 `tw-nhi` 單一來源。不可從健保碼猜藥證。
-- 保留兩種代碼的獨立候選，不據此建立跨表映射。只有 ATC、未授權對照的院內碼或文字時停止。支援直接編碼及同筆內嵌的 `#id` Medication。拒絕外部連結。跨筆參照預設不追查，僅在下列條件下可讀特定版本。衝突的同系統代碼、錯置病人、無效搜尋集合或授權拒絕均停止。
+- 遠端模式可保留兩種代碼的獨立候選，不據此建立跨表映射或自動選碼。未知系統與已知碼並存時停止。遇未核實的官方版本或重複產品碼會拒絕該頁。健保碼若同時附 ATC，後續必須保留 expected_atc。只有 ATC、未授權對照的院內碼或文字時停止。支援直接編碼及同筆內嵌的 `#id` Medication。拒絕外部連結。跨筆參照預設不追查，僅在下列條件下可讀特定版本。衝突的同系統代碼、錯置病人、無效搜尋集合或授權拒絕均停止。
 - TW Core 模式只輸出識別候選，維持 `partial`。只處理第一頁，`has_next` 為真時不可宣稱完整。每個 HTTP 回應上限 2 MiB。院區端請設定 `PHARMACY_MCP_FHIR_TW_CORE_ONLY=true`，拒絕一般 FHIR 查詢。未指定時保留一般模式，仍可能回傳院內自訂欄位，不得對院區共用 Agent 開放未經篩選的一般模式。
 
 ### 健保碼如何接上成分

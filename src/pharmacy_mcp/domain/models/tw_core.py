@@ -10,6 +10,7 @@ from typing import Any, Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 ROOT = "https://twcore.mohw.gov.tw/ig/twcore"
+ATC_SYSTEM = "http://www.whocc.no/atc"
 SYSTEMS = {
     "fda": f"{ROOT}/CodeSystem/medication-fda-tw",
     "nhi": f"{ROOT}/CodeSystem/medication-nhi-tw",
@@ -17,6 +18,20 @@ SYSTEMS = {
 PATIENT_TYPES = frozenset(
     {"MedicationRequest", "MedicationDispense", "MedicationStatement"}
 )
+
+
+class CodingIssue(ValueError):
+    """Stable, non-retryable reason without any supplied coding or narrative."""
+
+    def __init__(self, reason: str):
+        self.reason = reason
+        super().__init__(reason)
+
+
+def valid_atc(code: object) -> bool:
+    return isinstance(code, str) and bool(
+        re.fullmatch(r"[A-Z][0-9]{2}[A-Z]{2}[0-9]{2}", code)
+    )
 
 
 def valid_code(system: str, code: str) -> bool:
@@ -48,7 +63,11 @@ class SiteCatalog(BaseModel):
 
     @model_validator(mode="after")
     def check(self) -> Self:
-        if self.system in SYSTEMS.values() or self.valid_from >= self.expires_at:
+        if (
+            self.system in SYSTEMS.values()
+            or self.system == ATC_SYSTEM
+            or self.valid_from >= self.expires_at
+        ):
             raise ValueError("Invalid local coding system or validity")
         if len({r.local for r in self.entries}) != len(self.entries) or any(
             not valid_code(r.target, r.code) or not r.local.strip()
@@ -112,7 +131,20 @@ def project(
     if not isinstance(concept, dict) or not isinstance(concept.get("coding", []), list):
         raise ValueError("Missing code concept")
     local = None
+    atc = None
+    unsupported = False
     for coding in concept.get("coding", []):
+        if not isinstance(coding, dict):
+            raise CodingIssue("invalid_coding")
+        system = coding.get("system")
+        if system == ATC_SYSTEM or system in SYSTEMS.values():
+            if "version" in coding:
+                raise CodingIssue("unverified_coding_version")
+            if system == ATC_SYSTEM:
+                if atc is not None or not valid_atc(coding.get("code")):
+                    raise CodingIssue("invalid_atc")
+                atc = coding["code"]
+                continue
         if catalog and coding.get("system") == catalog.system:
             if coding.get("version") != catalog.version:
                 return {"resolution": "unresolved_local_version", "lookups": []}
@@ -128,16 +160,26 @@ def project(
                 continue
             code = coding.get("code")
             if not isinstance(code, str) or not valid_code(key, code):
-                raise ValueError("Invalid product identifier")
-            if key in identifiers and identifiers[key] != code:
-                raise ValueError("Conflicting product identifiers")
+                raise CodingIssue("invalid_product_code")
+            if key in identifiers:
+                raise CodingIssue("duplicate_product_system")
             identifiers[key] = code
+            break
+        else:
+            unsupported = True
     if local:
         if identifiers and identifiers != {local.target: local.code}:
             raise ValueError("Local and official coding disagree")
         identifiers[local.target] = local.code
     if expected and identifiers.get(expected[0]) != expected[1]:
         raise ValueError("Unmatched product")
+    if unsupported:
+        return {"resolution": "unknown_system", "lookups": []}
+    if atc is not None and set(identifiers) != {"nhi"}:
+        return {"resolution": "atc_requires_nhi", "lookups": []}
+    nhi_context: dict[str, object] = {"nhi_exact": True}
+    if atc is not None:
+        nhi_context["expected_atc"] = atc
     return {
         "resolution": "candidate" if identifiers else "unknown_system",
         **({"site_catalog_sha256": catalog.fingerprint} if local and catalog else {}),
@@ -146,7 +188,7 @@ def project(
                 "query": code,
                 "sources": ["tw-profile" if key == "fda" else "tw-nhi"],
                 "system": SYSTEMS[key],
-                **({"context": {"nhi_exact": True}} if key == "nhi" else {}),
+                **({"context": nhi_context} if key == "nhi" else {}),
             }
             for key, code in sorted(identifiers.items())
         ],

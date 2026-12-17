@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased] · 1.0.0a2 candidate
 
+- Added a local `tw_core` intent for public Medication codings with no FHIR server dependency. Only a single supported product identifier can be routed automatically. The shared R4 reader now stops on unverified official coding versions, duplicate systems and unsupported mixed codings. An accompanying full ATC is checked against the current NHI item. Exact NHI mismatches include non-retry guidance.
+
 - Documented fixed MCP calls across four hosts, tool discovery costs, cache recovery and the criteria for evaluating optional search indexes.
 
 - Added five explicit lookup intents to MCP, CLI and Python. The bundled plugin now exposes three tools with compact JSON. Existing plugin callers must supply an intent or nonempty sources. Set `PHARMACY_MCP_TOOLSET=full` in the host to restore the specialist catalog and capability-only routing. Direct server defaults are unchanged.

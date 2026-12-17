@@ -13,6 +13,9 @@ Start with query_pharmacy. Use one local intent and a public query.
 - antibiotic for a verified generic screen. Follow next_cursor via context.cursor
   until exhausted. A zero on page one cannot rule out a later candidate.
 - interaction for one ingredient with context.partner for the other.
+- tw_core for public TW Core Medication codes. Use query Medication and put
+  all public Medication.code.coding entries in context.coding. Never send a
+  record or drop a code, version or ATC to bypass a stop. Respect retry_same_query.
 - nhi for an exact NHI code. Check freshness via get_nhi_data_status.
 
 For advanced questions supply explicit sources and context without intent.

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import logging
-import re
 import time
 from uuid import uuid4
 
@@ -22,7 +21,7 @@ from pharmacy_mcp.domain.models.response import (
     ServiceResult,
     SourceReference,
 )
-from pharmacy_mcp.domain.models.tw_core import valid_code
+from pharmacy_mcp.domain.models.tw_core import CodingIssue, valid_atc, valid_code
 from pharmacy_mcp.infrastructure.providers.registry import ProviderRegistry
 from pharmacy_mcp.infrastructure.query_slots import host_slot
 
@@ -79,11 +78,33 @@ class UnifiedQueryService:
                     raise ValueError(
                         "Choose intent or explicit sources and capabilities, not both."
                     )
-                source, capability, context, default_limit = plan_lookup(
-                    intent, text, context
+                plan = plan_lookup(intent, text, context)
+                text, context, default_limit = (
+                    plan.text,
+                    plan.context,
+                    plan.default_limit,
                 )
-                capabilities = [capability.value]
-                sources = [source]
+                capabilities = [plan.capability.value]
+                sources = [plan.source]
+            except CodingIssue as exc:
+                return ServiceResult(
+                    status=ResponseStatus.ERROR,
+                    data={
+                        "providers_queried": [],
+                        "provider_results": {},
+                        "resolution": exc.reason,
+                        "next_action": {
+                            "type": "verify_coding",
+                            "retry_same_query": False,
+                        },
+                    },
+                    errors=[
+                        ErrorDetail(
+                            code=exc.reason,
+                            message="Stop. Verify the complete public Medication coding set and version. Never drop a conflicting code or guess from display.",
+                        )
+                    ],
+                )
             except ValueError as exc:
                 return ServiceResult(
                     status=ResponseStatus.ERROR,
@@ -139,13 +160,7 @@ class UnifiedQueryService:
                 or not set(context) <= {"nhi_exact", "expected_atc"}
                 or context.get("nhi_exact") is not True
                 or (
-                    "expected_atc" in context
-                    and (
-                        not isinstance(context["expected_atc"], str)
-                        or not re.fullmatch(
-                            "[A-Z][0-9]{2}[A-Z]{2}[0-9]{2}", context["expected_atc"]
-                        )
-                    )
+                    "expected_atc" in context and not valid_atc(context["expected_atc"])
                 )
                 or not valid_code("nhi", text)
             )

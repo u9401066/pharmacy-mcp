@@ -4,7 +4,7 @@ Updated: 2026-12-17
 
 ## 長期目標
 
-[五條本機路徑](docs/agent-plugin.md#agent-routes)已共用同一查詢入口。優先驗證 Agent 能否自主選擇、正確停止和完整引用。判斷需否增加工具前先找出現有路徑失敗的原因。
+[六條本機路徑](docs/agent-plugin.md#agent-routes)已共用同一查詢入口。優先驗證 Agent 能否自主選擇、正確停止和完整引用。判斷需否增加工具前先找出現有路徑失敗的原因。
 
 <a id="search-path"></a>
 

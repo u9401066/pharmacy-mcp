@@ -18,6 +18,7 @@ from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.application.services.taiwan_drug import TaiwanDrugService
 from pharmacy_mcp.config import settings
 from pharmacy_mcp.domain.models.tw_core import (
+    ATC_SYSTEM,
     SYSTEMS,
     SiteCatalog,
     SiteEntry,
@@ -304,6 +305,31 @@ async def test_stdio_to_real_http_and_denial(loopback, tmp_path):
         profile = local.structuredContent["data"]["provider_results"]["tw-profile"]
         assert profile["products"][0]["mechanisms"]["clopidogrel"]["target"] == "P2Y12"
         assert profile["ddi"][0]["result"]["uncertainty"] == "unresolved"
+        # A coding fragment goes directly to the local profile, never the remote server.
+        direct = await session.call_tool(
+            "query_pharmacy",
+            {
+                "query": "Medication",
+                "intent": "tw_core",
+                "context": {
+                    "coding": [
+                        {
+                            "system": SYSTEMS["fda"],
+                            "code": PERMIT,
+                            "display": "ignored-label",
+                        }
+                    ]
+                },
+            },
+        )
+        assert direct.structuredContent["data"]["providers_queried"] == ["tw-profile"]
+        assert (
+            direct.structuredContent["data"]["provider_results"]["tw-profile"][
+                "products"
+            ][0]["permit"]
+            == PERMIT
+        )
+        assert "ignored-label" not in str(direct)
         denied = await call("nhi", "A000015421")
         assert denied["errors"][0]["code"] == "fhir_access_denied"
     assert seen == ["/r4/metadata", "/r4/Medication"] * 2
@@ -425,6 +451,24 @@ async def test_patient_grants_are_isolated_and_expire(loopback, monkeypatch, tmp
                 and not item["result_count"]
             )
             assert "SYNTHETIC-A" not in checked.model_dump_json()
+    for atc, expected in [("J01DD04", "exact"), ("S01AB91", "atc_conflict")]:
+        coding = [
+            {"system": ATC_SYSTEM, "code": atc},
+            {"system": SYSTEMS["nhi"], "code": "A000015421"},
+        ]
+        direct = await harness.query(
+            "Medication", intent="tw_core", context={"coding": coding}
+        )
+        assert direct.data["providers_queried"] == ["tw-nhi"]
+        checked_row = direct.data["provider_results"]["tw-nhi"]
+        assert checked_row["resolution"] == expected
+        assert checked_row["expected_atc"] == atc
+        if expected == "atc_conflict":
+            assert checked_row["next_action"]["retry_same_query"] is False
+        assert bool(checked_row["results"]) == (expected == "exact")
+        assert project(
+            {"code": {"coding": list(reversed(coding))}}, "Medication", None
+        )["lookups"][0]["context"] == {"nhi_exact": True, "expected_atc": atc}
     for ctx in [
         {"expected_atc": "J01DD04"},
         {"nhi_exact": True, "expected_atc": "J01"},
@@ -803,3 +847,64 @@ async def test_validate_full_page_and_bound_history_reads(case):
             "fhir_access_denied" if case == "mixed" else "fhir_contract_mismatch"
         )
         assert not result.data["provider_results"]
+
+
+def test_mohw_public_medication_example_routes_only_by_code():
+    from pharmacy_mcp.application.query_intent import plan_lookup
+
+    # Medication-med-example.json, tw.gov.mohw.twcore#1.0.0
+    public = {
+        "system": SYSTEMS["fda"],
+        "code": "衛署藥輸字第025485號",
+        "display": "阿立批挫",
+    }
+    plan = plan_lookup("tw_core", "Medication", {"coding": [public]})
+    assert plan.text == "衛署藥輸字第025485號" and plan.source == "tw-profile"
+    assert plan.context == {}
+
+
+@pytest.mark.asyncio
+async def test_tw_core_local_stops_before_any_provider():
+    harness = PharmacyHarness(ProviderRegistry())
+    nhi = {"system": SYSTEMS["nhi"], "code": "A000015421"}
+    fda = {"system": SYSTEMS["fda"], "code": PERMIT}
+    atc = {"system": ATC_SYSTEM, "code": "J01DD04"}
+    unknown = {"system": "urn:unknown", "code": "private-value"}
+    for codings, reason in [
+        ([], "invalid_coding"),
+        ([{"display": "private-value"}], "invalid_coding"),
+        ([{**nhi, "_code": "private-value"}], "invalid_coding"),
+        ([nhi] * 7, "invalid_coding"),
+        ([nhi, unknown], "unknown_system"),
+        ([unknown, nhi], "unknown_system"),
+        ([{**nhi, "version": "private-value"}], "unverified_coding_version"),
+        ([{**nhi, "code": "a000015421"}], "invalid_product_code"),
+        ([{**fda, "code": "049719"}], "invalid_product_code"),
+        ([nhi, {**nhi, "code": "B000015421"}], "duplicate_product_system"),
+        ([fda, fda], "duplicate_product_system"),
+        ([nhi, fda], "multiple_product_systems"),
+        ([atc], "atc_requires_nhi"),
+        ([atc, fda], "atc_requires_nhi"),
+        ([nhi, atc, atc], "invalid_atc"),
+        ([nhi, {**atc, "code": "J01"}], "invalid_atc"),
+    ]:
+        stopped = await harness.query(
+            "Medication", intent="tw_core", context={"coding": codings}
+        )
+        assert stopped.status == "error" and stopped.errors[0].code == reason
+        assert stopped.data["next_action"]["retry_same_query"] is False
+        assert stopped.data["providers_queried"] == []
+        assert "private-value" not in stopped.model_dump_json()
+    for extra in (
+        {"patient_id": "private-value"},
+        {"tw_core": "Medication"},
+        {"resourceType": "Medication"},
+    ):
+        stopped = await harness.query(
+            "Medication", intent="tw_core", context={"coding": [nhi], **extra}
+        )
+        assert stopped.errors[0].code == "invalid_coding"
+        assert (
+            not stopped.data["providers_queried"]
+            and "private-value" not in stopped.model_dump_json()
+        )
