@@ -4,9 +4,10 @@ from typing import Literal, NamedTuple
 
 from pharmacy_mcp.domain.models.provider import QueryCapability
 from pharmacy_mcp.domain.models.tw_core import CodingIssue, project, valid_code
+from pharmacy_mcp.domain.models.tw_identity import identity_key
 
 QueryIntent = Literal[
-    "product", "permit", "antibiotic", "interaction", "nhi", "tw_core"
+    "product", "permit", "antibiotic", "interaction", "nhi", "tw_core", "identify"
 ]
 
 
@@ -60,6 +61,17 @@ def plan_lookup(
         raise CodingIssue("unknown_system")
     if not text.strip() or len(text) > 500:
         raise ValueError("Provide one public drug identifier or name.")
+    if intent == "identify" and params.keys() <= {"cursor"}:
+        system, _ = identity_key(text)
+        if system == "permit" and params:
+            raise ValueError("No paging for permit identification.")
+        return LookupPlan(
+            "tw-graph",
+            QueryCapability.IDENTITY,
+            {"system": system, "scope": "listed", "view": "identity", **params},
+            3,
+            text,
+        )
     if intent == "permit":
         if not valid_code("fda", text) or (
             "compare_permit" in params

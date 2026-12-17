@@ -4,9 +4,11 @@ Updated: 2026-12-17
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
-本機 `intent=tw_core` 僅接受公開 Medication.code.coding。遇未知系統、版本、重複或無法單獨核實的多碼停止。遠端 FHIR 讀取仍需可信宿主。後續只在有版本對照與正反例後放寬，勿宣稱通過整份 Profile 驗證。
+[藥證識別與 TW Core](../docs/fhir.md#identity-export)以 34 碼子集驗證 6 份最小 Medication。名稱不可自選藥證。後續須用完整術語版本另建回歸資料，不放寬未知碼判讀。
 
-[Plugin](../docs/agent-plugin.md#agent-routes) 使用三工具及六條指定路徑。保留完整伺服器和進階來源模式。評估時分開記錄工具發現、查得證據與自主選路。
+本機 `intent=tw_core` 僅接受公開 Medication.code.coding。遇未知系統、未核實版本、重複或無法單獨核實的多碼停止。遠端 FHIR 讀取仍需可信宿主。後續只在有版本對照與正反例後放寬，勿宣稱通過整份 Profile 驗證。
+
+[Plugin](../docs/agent-plugin.md#agent-routes) 使用三工具及七條指定路徑。保留完整伺服器和進階來源模式。評估時分開記錄工具發現、查得證據與自主選路。
 
 下一步依[搜尋規劃](../ROADMAP.md#search-path)凍結中文及異名題，記錄錯誤身分判定。待控制模型後再做跨宿主配對，固定呼叫不計入正式審閱。
 

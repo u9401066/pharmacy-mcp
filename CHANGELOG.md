@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased] · 1.0.0a2 candidate
 
+- Added identify for listed Taiwan permit checks, a validated host-side identity brief and TW Core 1.0.0 subset replay. Name-only matches withhold IDs. Explicit product searches still list candidates. Minimal R4 Medication exports require a verified code and name in the pinned 34-code subset.
+
 - Added a local `tw_core` intent for public Medication codings with no FHIR server dependency. Only a single supported product identifier can be routed automatically. The shared R4 reader now stops on unverified official coding versions, duplicate systems and unsupported mixed codings. An accompanying full ATC is checked against the current NHI item. Exact NHI mismatches include non-retry guidance.
 
 - Documented fixed MCP calls across four hosts, tool discovery costs, cache recovery and the criteria for evaluating optional search indexes.

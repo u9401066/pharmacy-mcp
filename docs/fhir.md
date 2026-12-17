@@ -71,6 +71,39 @@ are preserved rather than flattened into a lossy internal schema.
 
 ## 台灣藥品 API 串接
 
+<a id="identity-export"></a>
+
+### 從列名藥證輸出最小 Medication
+
+`pharmacy-query 衛署藥輸字第025485號 --intent identify` 只查本機。檢查 `data.provider_results["tw-graph"]`。精確列名證才可能得到 `resolution=permit_only`。每個 TFDA 43 成分列依序為來源列號、成分碼、登記原名。保留前導零與鹽型，禁止據此推定標的、活性量或整品可替代。stops 與 partial 仍有效。產品是否列名、是否可轉成資源、是否可用於臨床為三種判斷。
+
+| 公開代碼或案例 | r12 結果 | 判讀界線 |
+|---|---|---|
+| 衛署藥輸字第025485號 | TFDA 37 第 1319 列阿立批挫，與官方名稱相符 | 許可證種類是原料藥，停止推定成品及含量 |
+| 衛署藥輸字第005728號 | 37 第 20137 列每瞳令－普益點眼液，官方為半形連字號 | 先有同一張證才允許此差異。43 第 92163、92164 列兩成分分開 |
+| 衛署藥製字第049719號 | 43 第 114937 列 CLOPIDOGREL HYDROGEN SULPHATE | 鹽型及前驅藥需用 permit 另查，保留原始成分 |
+| 衛署藥輸字第025326號 | 兩筆成分，未收於本版交換子集 | 不能只取複方的第一筆 |
+| 衛署藥製字第041013號 | 43 第 19528 列。規格有 presentation_scope 停止 | 身分成立不能解除規格衝突 |
+
+**交換邊界。** 2026-12-17 以 r12 快照 `824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3`、[TW Core 1.0.0 package](https://twcore.mohw.gov.tw/ig/twcore/package.tgz) 固定重播。套件內 CodeSystem-medication-fda-tw 的 content 為 complete，但說明明載只擷取部分資料。第一次試送四張本機藥證，官方範例通過，其餘三張回 Unknown code。改為先核對套件收錄的 34 碼及藥名指紋。本機列名命中 6/34，精確名稱 5 筆、連字號寬度 1 筆。另 28 筆列名未命中，未判定停產、撤銷或失效。這個分母只代表該套件子集。
+
+`tw_core.label_check` 為 exact 或 hyphen_width 才產生 `medication`。outside_ig_subset 保留可核實的台灣身分但不輸出 FHIR，display_conflict 停止。輸出只有 R4 Medication、Profile、藥證及生成的 XHTML 敘述。未映射的劑型、途徑、成分配比、單位與日期不補值。先核對能力與授權才可交換。未寫入任何外部服務。
+
+#### 離線重播
+
+準備未改動的官方套件及公開 [Medication 範例](https://twcore.mohw.gov.tw/ig/twcore/Medication-med-example.json)。腳本固定檢查兩份檔案與碼表的 SHA-256，並拒絕覆寫既有輸出目錄。使用 Java 21 和 [HL7 Validator 7.0.10](https://github.com/hapifhir/org.hl7.fhir.core/releases/tag/7.0.10)，jar SHA-256 為 `ffbde7e60e6a949a0bc6f73461732f06f47fad96e2df13bd95094c83e5143e37`。將相依套件放入隔離使用者的 FHIR cache。網路隔離另由執行環境提供，`-tx n/a` 僅停用外部術語服務。
+
+```bash
+cases="$PWD/.cache/tw-core-replay-01"
+uv run --locked python scripts/tw_core_replay.py "$cases" --package package.tgz --example Medication-med-example.json --graph .cache/tw/r12.db
+java -jar validator_cli.jar "$cases"/*.json -version 4.0.1 -ig 'tw.gov.mohw.twcore#1.0.0' -tx n/a -output "$cases-outcome.json"
+uv run --locked python scripts/tw_core_replay.py "$cases" --outcome "$cases-outcome.json"
+```
+
+驗證器包含刻意錯誤，須閱讀 OperationOutcome。首版六筆皆有 dom-6 警告。補上藥證敘述後，六份新資源與一份官方正例皆為零錯誤、零警告。三個反例各有一項預期錯誤，分別是重複藥證切片、錯置劑型系統及將顯示名改成 Warfarin。反例共四項警告，來自刻意缺少敘述及未載入的 ATC 系統。此驗證不代表完整病歷、所有藥品或院端互通認證。
+
+本次載入套件清單包含 `hl7.fhir.r4.core#4.0.1`、`hl7.fhir.xver-extensions#0.1.0`、`hl7.fhir.uv.extensions.r4#5.2.0`、`hl7.fhir.uv.extensions.r5#5.2.0`、`hl7.fhir.uv.extensions#5.2.0`、`hl7.terminology.r4` 的 5.0.0、6.2.0 和 7.0.0、`hl7.terminology#7.0.0`、`hl7.terminology.r5#6.2.0`、`fhir.dicom#2022.4.20221006`、`hl7.fhir.uv.ips#1.1.0`、`hl7.fhir.r4.examples#4.0.1`、`hl7.fhir.uv.sdc#3.0.0` 與 `tw.gov.mohw.twcore#1.0.0`。
+
 請參閱[分層驗收計畫](../ROADMAP.md#tw-core-path)。本機識別、完整資源驗證與實際伺服器互通各自需要獨立證據。
 
 ### 衛福部規格涵蓋多少病歷？
@@ -102,7 +135,7 @@ CLI 的等價查詢如下。
 pharmacy-query Medication --intent tw_core --context-json '{"coding":[{"system":"https://twcore.mohw.gov.tw/ig/twcore/CodeSystem/medication-fda-tw","code":"衛署藥輸字第025485號"}]}'
 ```
 
-`query` 固定為 `Medication`。本機介面僅收 1 至 6 筆公開 Coding，每筆含 system 及 code，可附 display 和 version。不要自行刪掉不支援的編碼來取得結果。display 不用於配對或回傳。無法核實的 Coding.version 一律停止。IG 版本、術語版本、健保生效日與本機快照時間彼此獨立。未帶版本只查本機資料，不能推定歷史狀態。
+`query` 固定為 `Medication`。本機介面僅收 1 至 6 筆公開 Coding，每筆含 system 及 code，可附 display 和 version。不要自行刪掉不支援的編碼來取得結果。display 不做代碼推測，也不轉交下游。對已核對的 34 碼，若提供 display 就核對名稱指紋，矛盾時停止。其他碼無法驗證顯示名，不能把 display 當成證據。目前只有這 34 碼可核對 Coding.version=2024-06-20，其餘指定版本一律停止。IG 版本、術語版本、健保生效日與本機快照時間彼此獨立。未帶版本只查本機資料，不能推定歷史狀態。
 
 | 輸入 | 本機結果 |
 |---|---|

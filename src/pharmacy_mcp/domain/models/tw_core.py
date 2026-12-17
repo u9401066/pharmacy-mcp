@@ -9,6 +9,12 @@ from typing import Any, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
+from pharmacy_mcp.domain.models.tw_core_subset import (
+    CODE_VERSION,
+    DISPLAY_SHA256,
+    label_match,
+)
+
 ROOT = "https://twcore.mohw.gov.tw/ig/twcore"
 ATC_SYSTEM = "http://www.whocc.no/atc"
 SYSTEMS = {
@@ -138,8 +144,25 @@ def project(
             raise CodingIssue("invalid_coding")
         system = coding.get("system")
         if system == ATC_SYSTEM or system in SYSTEMS.values():
-            if "version" in coding:
+            code = coding.get("code")
+            known = (
+                system == SYSTEMS["fda"]
+                and isinstance(code, str)
+                and code in DISPLAY_SHA256
+            )
+            if "version" in coding and not (
+                known and coding["version"] == CODE_VERSION
+            ):
                 raise CodingIssue("unverified_coding_version")
+            if (
+                known
+                and "display" in coding
+                and (
+                    not isinstance(coding["display"], str)
+                    or label_match(str(code), coding["display"]) == "display_conflict"
+                )
+            ):
+                raise CodingIssue("display_conflict")
             if system == ATC_SYSTEM:
                 if atc is not None or not valid_atc(coding.get("code")):
                     raise CodingIssue("invalid_atc")

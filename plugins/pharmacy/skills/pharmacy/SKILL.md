@@ -9,7 +9,10 @@ Tie each finding to its source and endpoint. If evidence is missing, state what
 remains unknown and what would resolve it.
 
 Start with query_pharmacy. Use one local intent and a public query.
-- product for a listed Taiwan brand, then permit for the exact permit.
+- identify first for identity only, using the Taiwan name or full permit unchanged.
+  Report only a permit_only ID. Even one name candidate requires clarification.
+  Respect stops, never convert a raw material into a finished medicine.
+- product for explicit product lists, permit for evidence on an exact permit.
 - antibiotic for a verified generic screen. Follow next_cursor via context.cursor
   until exhausted. A zero on page one cannot rule out a later candidate.
 - interaction for one ingredient with context.partner for the other.

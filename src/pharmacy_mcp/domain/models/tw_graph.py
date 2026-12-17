@@ -28,7 +28,7 @@ class GraphFilters(BaseModel):
         "manufacturer",
     ] = "permit"
     scope: Literal["all", "listed"] = "all"
-    view: Literal["full", "screen"] = "full"
+    view: Literal["full", "screen", "identity"] = "full"
     cursor: str | None = Field(default=None, max_length=150)
     vial_mg: VialAmounts | None = None
     expected_ingredients: list[str] | None = Field(
@@ -37,6 +37,13 @@ class GraphFilters(BaseModel):
 
     @model_validator(mode="after")
     def validate_composition(self) -> GraphFilters:
+        if self.view == "identity" and (
+            self.system not in ("name", "permit")
+            or self.scope != "listed"
+            or not self.model_fields_set <= {"view", "system", "scope", "cursor"}
+            or (self.system == "permit" and self.cursor is not None)
+        ):
+            raise ValueError("Identity requires a listed name or permit.")
         if self.view == "screen" and (
             "vial_mg" in self.model_fields_set
             or not (

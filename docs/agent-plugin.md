@@ -4,7 +4,7 @@
 
 <a id="agent-routes"></a>
 
-## 用一個工具查六種問題
+## 用一個工具查七種問題
 
 見[四個宿主的發現方式、快取與重播結果](agent-evaluation.md#host-replay)。
 
@@ -14,6 +14,7 @@ Plugin 設定 `PHARMACY_MCP_TOOLSET=agent`，預設 `json_compact`。日常用 `
 
 ```jsonl
 {"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}
+{"intent":"identify","query":"普拿疼"}
 {"intent":"product","query":"普拿疼"}
 {"intent":"permit","query":"衛署藥製字第049719號","context":{"interactor":"esomeprazole"}}
 {"intent":"antibiotic","query":"ceftazidime"}
@@ -24,6 +25,7 @@ Plugin 設定 `PHARMACY_MCP_TOOLSET=agent`，預設 `json_compact`。日常用 `
 | 輸入 | 單一來源及預設 limit | 何時繼續或停止 |
 |---|---|---|
 | interaction | ddi-evidence，10 | 每次一對成分。依作用方向及終點看證據，未知不能推定安全 |
+| identify | tw-graph，3 | 只核對列名身分。僅完整藥證可回 permit_only。名稱只回消歧線索 |
 | product | tw-graph，3 | 查列名商品。多筆先釐清規格和藥證。歷史查詢另指定來源與範圍 |
 | permit | tw-profile，10 | 保留完整字首與六碼。可給 compare_permit 比對兩證，未解成分或途徑時停止推論 |
 | antibiotic | tw-graph，100 | 僅限[五項已核對學名](antibiotic-handoff.md#screen)。分開成分與規格，錯字不可自動修正 |
@@ -33,6 +35,22 @@ Plugin 設定 `PHARMACY_MCP_TOOLSET=agent`，預設 `json_compact`。日常用 `
 同一問題的其餘頁沿用原條件並以 `context.cursor` 傳回 `next_cursor`。換條件或換快照後從首頁開始。CLI 可用 `pharmacy-query clopidogrel --intent interaction --context-json '{"partner":"warfarin"}'`。Python 可用 `await PharmacyHarness().query("clopidogrel", intent="interaction", context={"partner":"warfarin"})`。
 
 進階需求如跨研究比較改傳 `{"query":"apixaban","sources":["ddi-evidence"],"context":{"system":"compare","axis":"study","partner":"rivaroxaban"}}`。不要混用 intent 與 sources 或 capabilities。Plugin 缺路徑回 `missing_query_route`，捷徑參數衝突回 `invalid_lookup`。未知的 enum 值也可能先被 SDK 拒絕。缺少索引不會改查其他來源。每次先讀 status、warnings、errors，遇 partial 保留限制。
+
+### 只確認藥證時
+
+先選 identify。輸入與查詢鍵分開保留。只有完整中文藥證可摺疊全形數字。FHIR Coding 保持嚴格格式。姓名、病歷和院內碼不得送入。若需求明確為商品清單才用 product，深讀藥證用 permit。不能因只有一個名稱命中就繞過停止。
+
+宿主若只需把身分判斷交給模型，可在可信通道取得完整回應後使用以下 Python 介面。保留原物件供引用和後續查證。若宿主另有外部資料包裝，先由該宿主解封。摘要只適用於核對單一藥證，不能作為治療建議、證據交接或劑量判讀。
+
+```python
+from pharmacy_mcp.application.identity_brief import identity_brief, parse_identity_result
+
+def permit_decision(query, structured_content):
+    response = parse_identity_result(structured_content)
+    return identity_brief(query, response)
+```
+
+`STOP` 表示不能回報確定藥證。若要消歧，提供劑型、規格或完整藥證。正式轉交仍保留全部七欄。摘要函式會拒絕缺少來源、輸入不符、截斷無法解析、來源錯置或非身分查詢的資料。見 [TW Core 輸出限制](fhir.md#identity-export)。
 
 ## 何時需要工具
 

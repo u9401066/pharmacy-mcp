@@ -236,7 +236,7 @@ def create_server(
 
     @server.tool(
         description=(
-            "Search public drug and medication evidence. Choose one intent: product (Taiwan brand), "
+            "Search public drug and medication evidence. Choose one intent: identify (Taiwan name or permit, compact identity only, never pick a name match), product (Taiwan brand), "
             "permit (full Taiwan number), antibiotic (listed generic screen), "
             "interaction (ingredient plus context.partner), nhi (exact code), "
             "tw_core (query Medication, context.coding = all public Medication.code.coding entries). "

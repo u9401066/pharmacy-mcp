@@ -11,6 +11,7 @@ from pharmacy_mcp.domain.models.response import (
     SourceReference,
 )
 from pharmacy_mcp.domain.models.tw_graph import GraphFilters, screening_page
+from pharmacy_mcp.domain.models.tw_identity import identity_key, identity_page
 from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descriptor
 from pharmacy_mcp.infrastructure.storage.tw_antibiotic import UnknownAntibiotic
 from pharmacy_mcp.infrastructure.storage.tw_graph import query_graph
@@ -25,8 +26,13 @@ class TaiwanGraphProvider:
     async def query(self, request: ProviderQuery) -> ProviderResult:
         try:
             filters = GraphFilters.model_validate(request.context)
+            key = request.text
+            if filters.view == "identity":
+                system, key = identity_key(key)
+                if system != filters.system:
+                    raise ValueError("Mismatched lookup")
             data = await asyncio.to_thread(
-                query_graph, self.path, request.text, filters, request.limit
+                query_graph, self.path, key, filters, request.limit
             )
         except (OSError, sqlite3.DatabaseError):
             return ProviderResult(
@@ -68,6 +74,9 @@ class TaiwanGraphProvider:
                     )
                 ],
             )
+        if filters.view == "identity":
+            # Registry names come from 36/37, listing from 37, ingredients from 43.
+            data["sources"] = [s for s in data["sources"] if s["id"] in {36, 37, 43}]
         retained = [s["id"] for s in data["sources"] if "retained_from" in s]
         sources = [
             SourceReference(
@@ -181,7 +190,7 @@ class TaiwanGraphProvider:
             warnings.append(
                 "vial_evidence 只列同證仿單規格或衝突，指定規格只看 vial_check。每瓶活性含量、登記量及配製後濃度分列。外銷專用列另列，不計為另一規格。未獨立覆核，不得跨規格組合、解除整證停止條件、推定劑量、供應或可替代性。"
             )
-        if data["organizations"]:
+        if data["organizations"] and filters.view != "identity":
             warnings.append(
                 "申請商統編不識別製造廠。名稱、廠別及製程只反映各來源列，異動日不證明更名、移轉或其生效日。"
             )
@@ -192,6 +201,11 @@ class TaiwanGraphProvider:
             warnings.append(
                 "More than 100 evidence rows for a permit. Review the original records."
             )
+        if filters.view == "identity":
+            data = identity_page(data, request.text, key, filters.cursor is not None)
+            warnings.append(
+                "僅核對列名藥證。名稱一律為候選。TFDA 43 列依序為列號、代碼、原成分名。不可據以判定規格、成分等同或可替代性。"
+            )
         if filters.view == "screen":
             data = screening_page(data)
             warnings.append(
@@ -200,7 +214,8 @@ class TaiwanGraphProvider:
         return ProviderResult(
             provider_id=self.descriptor.id,
             status=ResponseStatus.PARTIAL
-            if truncated
+            if filters.view == "identity"
+            or truncated
             or retained
             or filters.expected_ingredients
             or classification
