@@ -4,6 +4,8 @@ Updated: 2026-12-17
 
 ## 長期目標
 
+[四宿主受控實測](docs/agent-evaluation.md#identity-replay)已完成四題配對，修正只識別身分時洩露候選證號的問題。下一階段保留未看過的易混淆藥名、複方與鹽型題，分開量測宿主原生模型、選路提示和摘要的影響。
+
 [七條本機路徑](docs/agent-plugin.md#agent-routes)已共用同一查詢入口。優先驗證 Agent 能否自主選擇、正確停止和完整引用。判斷需否增加工具前先找出現有路徑失敗的原因。
 
 <a id="tw-core-path"></a>

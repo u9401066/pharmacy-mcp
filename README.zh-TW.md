@@ -14,6 +14,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 核對藥品身分先用 `{"intent":"identify","query":"衛署藥製字第０４９７１９號"}`。名稱只能列出消歧線索，單筆命中也不自選藥證。見 [TW Core 輸出與 HL7 驗證紀錄](docs/fhir.md#identity-export)。
 
+[四宿主身分查詢實測](docs/agent-evaluation.md#identity-replay)用同一本機模型做四題配對，分開記錄有證據的回答、無依據選擇、拒答與 token。尚無臨床錯藥率下降的證據。
+
 [四個宿主實測](docs/agent-evaluation.md#host-replay)記錄 Codex、Cline、OpenCode、OpenClaw 的固定呼叫與快取處理。另見[搜尋和醫療格式規劃](ROADMAP.md#search-path)。
 
 [哪一層知識值得長期維護？](docs/agent-evaluation.md#knowledge-scope) 優先整理能改變判斷、可回查且能跨工具重用的藥品事實。以製劑差異和抗生素目錄示範怎麼決定收錄深度。
@@ -72,7 +74,7 @@ Git 使用 `uv sync --locked`。離線部署需保留[同批驗證的兩個 whee
 
 **目前資料到哪裡？** [第四期交接](evals/phase4/readiness.md)分開列出本機資料庫、套件資料與未解缺口。[完整度檢查](docs/curation.md)目前為 incomplete。安裝套件不會自動取得台灣索引。
 
-**實際改善多少？** 目前尚未驗證。[Agent 效益評測](docs/agent-evaluation.md)規劃用相同問題比較工具可用前後的正確率、遺漏、引用、停止判斷與成本，作為[長期維護](ROADMAP.md)的選題依據。
+**實際改善多少？** [四題受控實測](docs/agent-evaluation.md#identity-replay)比較了兩版藥證查詢流程。使用與不使用 Plugin 的差異目前尚未驗證。[Agent 效益評測](docs/agent-evaluation.md)規劃用相同問題比較工具可用前後的正確率、遺漏、引用、停止判斷與成本，作為[長期維護](ROADMAP.md)的選題依據。
 
 [台灣 TW Core 與院區部署](docs/fhir.md)說明如何由 FHIR 藥品代碼查藥證、健保和成分，以及多 Agent 共用服務的容量與授權界線。已用合成資料實測本機 HTTP 及健保碼精確查詢。應保留 `context.nhi_exact=true`，同碼多筆有效資料時停止，院區正式授權和吞吐量仍待驗收。
 Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序共用名額)。跨主機總量與個別 Agent 配額需由院區閘道控制。

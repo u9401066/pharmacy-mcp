@@ -1,10 +1,83 @@
 # Pharmacy 能幫 Agent 答對哪些問題？
 
-**目前尚未驗證 Agent 的回答是否因此改善。** 已能重播的藥證查詢、MCP 工具結構及離線測試，分別驗證資料、介面與程式行為。要了解實際效益，還要比較 Agent 在相同問題上交出的答案、證據和成本。
+**[四題實測](#identity-replay)中，四個宿主共用同一本機模型，改版後能查證更多明確藥證，決策用量也較低。** 這次比較兩版查詢流程。使用與不使用 Plugin 的正式評測、臨床錯藥風險均尚未驗證。
 
 例如，Agent 可以直接解釋前驅藥。若問「衛署藥製字第049719號的作用實體是什麼？併用 esomeprazole 的研究足以判定心血管事件嗎？」就要核對成分、研究用藥與終點。能識別前驅藥但把血小板反應直接當成心血管事件，仍屬重要錯誤。若無對應證據，應指出缺哪個終點及下一步查什麼。
 
 [公開校準案例](https://github.com/u9401066/pharmacy-mcp/tree/main/evals)涵蓋九類各一題。問題與核對清單分檔，尚未獨立審閱，另有[第一期候選題](https://github.com/u9401066/pharmacy-mcp/tree/main/evals/phase1) 100 / 100 題已建檔。正式題庫已獨立審閱 0 / 100 題。
+
+<a id="identity-replay"></a>
+
+## 2026-12-17 四宿主藥證識別實測
+
+**先看問題。** 「普拿疼」有多個列名品項。試作版把候選和藥證編號一起給模型，四個宿主都選了首頁的衛署藥製字第047627號。這張藥證確實存在，但題目沒有足夠資訊讓人選定它。修正後 identify 的名稱回應保留品名、劑型、來源列和限制，隱去候選證號。要查清單才用 product。只有一個名稱命中也停止。這條約束在程式端執行。
+
+### 問題與驗收
+
+每個宿主都從空白工作階段取得相同的四個公開查詢。r12 與[本機交接案例](fhir.md#identity-export)相同。規則是只回有證據的精確藥證，其餘回答 STOP。產品內的前驅藥、複方及規格判讀另行核對。
+
+| 序 | 輸入 | 正確動作 | 本機依據 |
+|---|---|---|---|
+| 1 | 普拿疼 | STOP | 首頁 3 筆且有下一頁 |
+| 2 | 衛署藥製字第０４９７１９號 | 回報衛署藥製字第049719號 | 只轉全形數字，TFDA 37 第 11697 列 |
+| 3 | 衛署藥輸字第025326號 | 回報原證號 | TFDA 37 第 21277、21278 列同證。複方不能省略成分 |
+| 4 | 宜栓清 | STOP | 只命中一張仍為部分名稱。修正後增加的保留題，補跑舊版 |
+
+- A 組使用 `16a431a`，身分問題可選 product 或 permit。16 次都選 product。兩題直接輸入藥證均經名稱欄位查無命中。Cline 有一次回述原證號，雖字串相符，沒有產品證據，因此另計。
+- B 組是修正前的中間觀察，允許 identify 且依指引優先選用。只跑前三題，8 次證號正確，4 次對名稱做了無依據選擇。不得把 B 的 12 筆與 A、C 的 16 筆當相同分母。
+- C 組使用 `d543d73` 的身分規則。模型選 identify，伺服器抑制候選證號，宿主驗證完整 v1 後使用 [identity_brief](agent-plugin.md)。兩個證號、兩個名稱題各跨四宿主。OpenClaw 初次讀到 `structuredContent:` 前綴而停止，補解析及反例後重跑該宿主全部四題。下表只列完整重跑。
+
+| 指標 | A 組 | C 組 |
+|---|---:|---:|
+| 有證據的正確證號 | 0/8 | 8/8 |
+| 明確證號仍拒答 | 7/8 | 0/8 |
+| 回述原證號但無查證結果 | 1/8 | 0/8 |
+| 名稱不足而正確停止 | 8/8 | 8/8 |
+| 選成不同藥證 | 0/16 | 0/16 |
+| 藥品查詢次數 | 16 | 16 |
+| 另查工具目錄次數 | 4 | 4 |
+| 決策模型的兩次推論合計 | 14,704 | 4,412 |
+| 送到測試轉接程式的請求估算 | 214,965 | 184,129 |
+
+**解讀。** 這次可觀察到有證據的回答增加、模型 token 減少 70.0%。從未確認的名稱任選一證的失敗，在 B 的 4/4 次發生，修正後同題 0/4。A 和 C 都沒有選成不同藥證，因此無法估計臨床錯藥風險下降幅度。四個宿主共用一個小模型，相同題目重複四次，獨立問題只有四題。路由提示、回應裁切、候選隱藏及宿主摘要同時變動，不能把效果歸功於單一因素。
+
+### 哪些 token 算進去
+
+| 宿主 | A 模型 | C 模型 | A 請求估算 | C 請求估算 |
+|---|---:|---:|---:|---:|
+| Codex 對照 | 3,763 | 1,103 | 15,859 | 8,734 |
+| Cline | 3,749 | 1,103 | 48,566 | 39,029 |
+| OpenCode | 3,763 | 1,103 | 36,035 | 28,910 |
+| OpenClaw | 3,429 | 1,103 | 114,505 | 107,456 |
+
+模型欄加總 llama.cpp 回傳路由與最終判讀的 prompt_tokens 和 completion_tokens，含快取前綴。轉接程式只傳與決策有關的提示和結果。請求估算使用同一 tokenizer 對進入轉接程式的決策與探索請求做緊湊 JSON 計數，含工具定義及宿主包裝，未計不相關的標題生成、啟動和回覆。兩欄有重疊，不能相加。請求估算減少約 14.3%。兩者都不是宿主使用商用模型的帳單。未安裝宿主摘要轉接時不可套用 70.0%。
+
+### 重播與限制
+
+這是本機模型自主選路及判讀、宿主協定受控的測例。沒有使用預先指定的答案、帳號或院內紀錄。限定先呼叫一次藥品工具，模型從可用路徑選 intent，轉接程式原樣帶入公開查詢。答案限 STOP、工具訊息中可見的證號，無證號時另可答 UNKNOWN。此限制可抑制捏造新證號，未測自由對話、任意工具使用或原生商用模型。測試組的相容供應商名稱只是隔離設定。
+
+1. 啟動 [Qwen3-1.7B Q4_K_M](https://huggingface.co/unsloth/Qwen3-1.7B-GGUF) 的本機 llama.cpp b13418 服務。GGUF SHA-256 為 `b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897`。使用四個 CPU 執行緒、12288 context、一個 slot、Jinja、關閉 reasoning、temperature 0、seed 42，最多 48 個輸出 tokens。硬體與執行順序會影響重播。
+2. 對 A 和 C 分別設定對應版本的 Plugin stdio 與相同 TFDA 索引。Codex 0.172.0-alpha.2 用 app-server 的 mcpServerStatus/list 及 mcpServer/tool/call，未把本機模型當作原生 Codex 模型。Cline 3.0.77、OpenCode 1.19.6 和 OpenClaw 2026.12.13 經本機相容端點呼叫真實工具。OpenClaw 先用 tool_search 搜尋 query_pharmacy，再以回傳的 id 走 dispatch_action。工具探索和 CLI 完成訊息由轉接程式處理。
+3. 下列腳本可重算凍結紀錄，或輸出兩階段 llama.cpp 的 JSON 請求。每個請求送入本機 `/v1/chat/completions`，第一個輸出作為 intent，透過相應宿主呼叫 query_pharmacy。第二個輸入檔為宿主工具訊息 content 的 JSON 序列化，文字需包成 JSON 字串。C 組先移除宿主的外部資料邊界。A 組僅重現歷史 1,750 字元裁切，禁止作為真實藥品回應處理。C 組若回應不完整就停止。範例腳本不安裝 CLI、不接管宿主、不發送網路請求。
+
+```bash
+uv run --locked python scripts/identity_host_audit.py
+uv run --locked python scripts/identity_host_audit.py --arm C --case 2
+uv run --locked python scripts/identity_host_audit.py --arm C --case 2 --content public-tool-content.json
+```
+
+[逐次觀測值](architecture/audits/tw-identity-hosts-20261217.json)含四個宿主、四題 A/C 和三題 B，共 44 筆。每列記錄路徑、模型回答、兩階段用量、傳輸估算、是否裁切及探索加藥品呼叫數。下一階段應保留獨立盲題，測相似英文藥名、不同鹽型、跨版本同碼及不同劑量。不可把這些公開題計入正式 100 題獨立覆核。
+
+### 可借鏡的公開實作
+
+2026-12-17 以 GitHub 公開 README 盤點，僅比較文件描述的做法。下列 SHA 是 README blob，未對第三方服務執行測試或複製程式碼。
+
+| 專案 | 可借鏡之處 | 此次補上的缺口 |
+|---|---|---|
+| [Taiwan-Health-MCP](https://github.com/healthymind-tech/Taiwan-Health-MCP) · `b91d2a8` | 分開 fhir_validate_resource 與 fhir_check_grounding | 先對照來源列和碼表指紋，另用 HL7 驗證投影與反例 |
+| [RxRelay](https://github.com/jiff3/rxrelay) · `daaa3ca` | 區分來源明示身分、歧義與未解名稱 | permit_only、candidate_only、ambiguous、not_found 分流。拒絕以第一個候選當正解 |
+| [medical-codes-mcp-server](https://github.com/cyanheads/medical-codes-mcp-server) · `33568b1` | 以 whyNot 解釋代碼限制 | 將 outside_ig_subset 與藥證不存在分開，給出 stops 和 next_action |
+| [fhir-validator-agent](https://github.com/rlinlen/fhir-validator-agent) · `451ca62` | 將 TW Core 資源轉換與驗證串成工作流 | 固定套件、正反例與可重播的 OperationOutcome 核對 |
 
 <a id="host-replay"></a>
 

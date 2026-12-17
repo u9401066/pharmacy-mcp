@@ -16,6 +16,8 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 For a permit check use `{"intent":"identify","query":"衛署藥製字第０４９７１９號"}`. A name alone never selects a permit. See [TW Core export limits and HL7 validation](docs/fhir.md#identity-export).
 
+[Four-host identity experiment](docs/agent-evaluation.md#identity-replay) compares supported answers, abstentions and model tokens under a constrained local model. Four questions cannot establish a reduction in clinical error rates.
+
 [Host replay](docs/agent-evaluation.md#host-replay) covers Codex, Cline, OpenCode and OpenClaw with fixed calls. See the [search roadmap](ROADMAP.md#search-path) for index and medical format decisions.
 
 [What belongs in a shared drug knowledge base?](docs/agent-evaluation.md#knowledge-scope) Prioritize traceable facts that change an answer across tools. See how formulation differences and the antibiotic catalog guide that choice.
@@ -79,7 +81,7 @@ a mapping or endpoint is missing.
 
 **Data readiness.** The [phase 4 handoff](evals/phase4/readiness.md) distinguishes installed evidence from local Taiwan indexes. The [completeness check](docs/curation.md) reports incomplete coverage. Taiwan indexes require a separate local build.
 
-**Does the plugin improve answers?** This is still unverified. Our
+**Does the plugin improve answers?** The [controlled replay](docs/agent-evaluation.md#identity-replay) compared two plugin versions on four identity questions. The benefit over using no plugin remains unverified. Our
 [Agent evaluation plan](docs/agent-evaluation.md) compares the same tasks with
 and without Pharmacy, tracking accuracy, omissions, citation support, safe
 stopping and cost. See the [maintenance roadmap](ROADMAP.md).
