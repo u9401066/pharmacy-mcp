@@ -101,8 +101,45 @@ def digest(data: str) -> str:
     return hashlib.sha256(data.encode()).hexdigest()
 
 
-def build(graph: Path, manifest: Path, inbox: Path) -> dict[str, Any]:
+def build(
+    graph: Path,
+    manifest: Path,
+    inbox: Path,
+    *,
+    index_only: bool = False,
+    row_files: bool = False,
+    base_graph: Path | None = None,
+) -> dict[str, Any]:
     batch = Batch.model_validate_json(manifest.read_bytes())
+    inputs = [
+        (row, inbox / (str(row.row) if row_files else row.sha256))
+        for row in batch.records
+    ]
+    if base_graph is not None:
+        root = library(base_graph)
+        with closing(connect(root / "catalog.sqlite")) as old:
+            saved, version = old.execute(
+                "SELECT snapshot,version FROM manifest"
+            ).fetchone()
+            previous = Batch(
+                snapshot=saved,
+                records=[
+                    PhotoRecord.model_validate_json(raw)
+                    for (raw,) in old.execute(
+                        "SELECT record FROM images ORDER BY rowid"
+                    )
+                ],
+            )
+            if saved != batch.snapshot or digest(previous.model_dump_json()) != version:
+                raise ValueError("Inconsistent base catalog.")
+        inputs = [
+            (row, root / "sha256" / row.sha256) for row in previous.records
+        ] + inputs
+        batch = Batch(snapshot=batch.snapshot, records=[r for r, _ in inputs])
+    if (index_only or row_files or base_graph is not None) and any(
+        row.source != "tfda42" for row in batch.records
+    ):
+        raise ValueError("Use only TFDA references for linked archives.")
     output = library(graph)
     if output.exists():
         raise FileExistsError(
@@ -125,7 +162,7 @@ def build(graph: Path, manifest: Path, inbox: Path) -> dict[str, Any]:
             index.execute(
                 "CREATE TABLE images (record TEXT PRIMARY KEY,grid TEXT NOT NULL)"
             )
-            for ref in batch.records:
+            for ref, source_file in inputs:
                 rows = db.execute(
                     "SELECT body FROM edges JOIN listed ON listed.id=edges.permit WHERE source=42 AND row_no=? AND permit=?",
                     (ref.row, ref.permit),
@@ -134,12 +171,12 @@ def build(graph: Path, manifest: Path, inbox: Path) -> dict[str, Any]:
                     raise ValueError("Unknown, unlisted or unaligned appearance.")
                 if ref.source == "tfda42" and ref.locator != public_url(attrs):
                     raise ValueError("Source link mismatch.")
-                data = read_image(inbox / ref.sha256)
+                data = read_image(source_file)
                 result = signature(data)
                 if result.sha256 != ref.sha256:
                     raise ValueError("Image digest mismatch.")
                 obj = objects / ref.sha256
-                if not obj.exists():
+                if not index_only and not obj.exists():
                     obj.write_bytes(data)
                 record = ref.model_dump_json()
                 index.execute("INSERT INTO images VALUES (?,?)", (record, result.grid))
@@ -149,6 +186,7 @@ def build(graph: Path, manifest: Path, inbox: Path) -> dict[str, Any]:
     return {
         "version": version,
         "photos": len(batch.records),
+        "stores_originals": not index_only,
         "record_sha256": review_ids,
     }
 

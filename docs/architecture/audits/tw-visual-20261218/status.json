@@ -1,0 +1,17 @@
+{
+  "cohort_sha256": "25e325dcf7f6dba1b7ef4bdaed11d4e221b7247b5392bf6aaf936e361d40bb7e",
+  "observed": "2026-12-18",
+  "planned": 64,
+  "accepted": 63,
+  "distinct_files": 51,
+  "excluded": [
+    {
+      "row": 1947,
+      "sha256": "a8dd646bdb93e1532c0bc0ae4e1e66dfc1f43d60d9b7b85654df6426a24bcd63",
+      "bytes": 18369664,
+      "reason": "image_guard",
+      "guard": "Require one bounded frame.",
+      "next": "inspect_source_within_decoder_policy"
+    }
+  ]
+}

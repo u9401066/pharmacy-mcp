@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased] · 1.0.0a2 candidate
 
+- Added pinned TFDA retrieval, an offline intake report, an optional index-only archive and 63 stdio reference checks. Recorded RGB and SqueezeNet controls. Shared files now warn about multiple permits.
+
 - Recovered 554 repeated-color rows without pairing unrelated fields. Published 346 TFDA appearance conflict groups, source rows and 1,138 unresolved rows. Form and ingredient-code differences now survive display limits.
 
 - Preserved identical TFDA appearances outside the photo catalog. Replayed seven English name, salt and strength queries, a mixed coding version, four reference photos and a held-out fifth image.

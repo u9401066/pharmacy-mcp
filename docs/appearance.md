@@ -111,3 +111,69 @@ uv run --locked python scripts/tw_appearance_cohort.py .cache/tw/r12.db .cache/n
 ```
 
 輸出目錄須為新路徑。比較來源雜湊後，按藥證與原始欄位複核跨版差異，列號僅在同一快照內有效。第一期挑選條件獨立於新增 554 列，固定取雙面有刻印的 23 組及單面有刻印且劑型有別的 8 組。
+
+<a id="visual-cases"></a>
+
+## 兩種比對方式的試驗與採用決定
+
+**保留現行色彩比對和外觀欄位核對。** SqueezeNet 在本次門檻下找回較多同組紀錄，也常帶入不同組的品項，未啟用於 Agent 查詢。兩種方法遇到單一候選都需要停止核實，不能用來判定散裝藥錠的身分。
+
+### 實際取得的資料
+
+2026-12-18 在相同 r12 快照，從前述 31 組選出 64 個 TFDA 42 公開連結，64 筆均取得原檔。第 1947 列為 5,376 × 4,032 像素，超過 1,600 萬像素，保留原檔雜湊和未收錄原因。沒有放寬限制或縮圖後混入。[收錄表](architecture/audits/tw-visual-20261218/batch.json)有 63 筆，按 SHA-256 及解碼後的像素分組均為 51 份，12 份各用在兩張藥證。[取得報告](architecture/audits/tw-visual-20261218/status.json)包含 1 筆排除。第一期四筆和本期無重疊，目前試收錄為 **67/5,266** 筆對齊且帶連結的列，約 1.27%。不是全台藥品照片完整度。
+
+[Plugin stdio 重播](architecture/audits/tw-visual-20261218/stdio.json)在合併的 67 筆索引中逐一查回本期 63 筆。63/63 都保留來源列、歧義和 STOP，24 筆帶有多證共圖警示。相同原圖可能被多個商品使用，不能直接以雜湊當藥品主鍵。這只檢查工程行為。
+
+### 取回外觀同組的其他藥證
+
+[逐例紀錄](architecture/audits/tw-visual-20261218/visual-cases.json)使用本期 63 筆，逐筆移除查詢照片本身、同藥證、同 SHA-256、相同解碼像素的所有列，保留其他列。目標是取回**外觀欄位同組但不同藥證**的參照。每筆都會輪流作查詢，沒有訓練模型。扣除複本後有 39 筆仍有同組參照，24 筆沒有。不同組只代表 TFDA 欄位分組不同，無法據此證明實物或成分有別。這些列並非互相獨立的盲測樣本。
+
+| 觀察 | RGB8 | SqueezeNet 1.1 |
+|---|---:|---:|
+| 不設門檻，第一筆屬同組 | 19/39 | 17/39 |
+| 不設門檻，前三筆含同組 | 23/39 | 20/39 |
+| 設門檻後只取回同組 | 10/39 | 8/39 |
+| 同組和其他組混在一起 | 0/39 | 8/39 |
+| 僅取回其他組 | 0/39 | 2/39 |
+| 有同組但未取回任何列 | 29/39 | 21/39 |
+| 無同組時正確不回傳 | 24/24 | 14/24 |
+
+兩種門檻未經臨床校準，不能只比較命中數。RGB8 用絕對差總和 ≤768。另一組採 [ONNX Model Zoo 的 SqueezeNet 1.1](https://github.com/onnx/models/tree/main/validated/vision/classification/squeezenet)，僅作本機研究。統一 EXIF 方向和白底，整幅以雙線性縮至 224×224，ImageNet RGB 標準化，擷取 concat7，空間平均及 L2 正規化得到 512 維。取一減餘弦相似度，乘百萬後四捨五入至整數，≤50,000 才回傳。排序同分依列號。相同拍攝場景、版面與廠商仍可能共用，未測手機照片、不同角度、批次或獨立臨床判讀。
+
+### 維護者重播
+
+只在有取得及本機處理權限的環境執行。一般 Plugin 安裝不需要模型，也不會觸發下列網路呼叫。原件與指紋不得放進公開資料集。以下在 Linux 的 repo 根目錄執行。first.db 和 next.db 是同一個唯讀 r12 快照的兩個路徑，用於區隔兩版圖庫，目錄要是新的。正式環境切換前先核實檔案權限、快照與服務設定。
+
+```bash
+set -e
+work=.cache/visual-replay
+d=docs/architecture/audits/tw-visual-20261218
+mkdir -m 700 "$work"
+ln -s "$PWD/.cache/tw/r12.db" "$work/first.db"
+ln -s "$PWD/.cache/tw/r12.db" "$work/next.db"
+uv run --locked python scripts/tw_photo_fetch.py "$work/base" --base
+uv run --locked python scripts/tw_photo_fetch.py "$work/rows"
+uv run --locked --extra images python scripts/tw_photos.py build "$work/first.db" docs/architecture/audits/tw-appearance-20261218.json "$work/base"
+uv run --locked --extra images python scripts/tw_photos.py build "$work/next.db" "$d/batch.json" "$work/rows" --row-files --index-only --base-graph "$work/first.db"
+uv run --locked --extra images python scripts/tw_photo_stdio.py "$work/next.db" "$work/rows"
+```
+
+fetch 限固定官方 HTTPS 圖片和內容雜湊，逐檔下載。重跑會跳過雜湊已確認的完整檔案，中斷的單檔需重取。可用 `--row 829` 限定一列。遇重新導向、HTTP 拒絕、來源換檔或本機衝突即記錄並傳回非零狀態，不覆蓋舊檔。第 1947 列只核對檔案指紋，不在可用圖庫內。`--index-only` 限 TFDA 參照，保留本機向量及來源資料，不建立第二份圖檔。原件須另行保管，這種索引不能作為自攝分享或新批次的原件來源。
+
+新觀測需另開目錄，先由 cohort 腳本建立對應該快照的清單。維護者依授權取得原件，依 TFDA 42 列號命名。以下範例對原快照產生新的觀測報告，日期請使用實際取得日。先檢查 status.json 的取得失敗、解碼失敗與尺寸限制，核對新增、撤下與變更後才更換本機索引。重新收錄不會自動替換凍結清單。
+
+```bash
+uv run --locked --extra images python scripts/tw_photo_intake.py "$work/next.db" "$d/cohort.json" "$work/rows" "$work/observed" --observed "$(date -u +%F)"
+```
+
+視覺模型試驗另需 Python 3.12、Pillow 13.0.0 和下列隔離依賴。權重由官方 Git LFS 取得，載入前比對指紋。不同硬體及數值庫可能造成邊界差異。
+
+```bash
+curl -fL --max-filesize 6000000 https://media.githubusercontent.com/media/onnx/models/main/validated/vision/classification/squeezenet/model/squeezenet1.1-7.onnx -o "$work/net.onnx"
+uv run --locked --extra images --with numpy==2.5.5 --with onnx==1.23.2 --with onnxruntime==1.32.0 python scripts/tw_visual_cases.py "$work/rows" "$work/net.onnx" > "$work/cases.json"
+cmp "$work/cases.json" "$d/visual-cases.json"
+```
+
+### 下架與撤回
+
+收到撤回通知時，先依原檔雜湊找出所有共用列，停用該批對外存取與核可檔。從新清單移除受影響原件、圖片特徵和鏡像，重建唯讀索引後核對舊版不可再派送，記錄來源、日期、受影響版號與處理狀態。公開發布前應先指定接收撤回的聯絡管道。本期未啟用外部圖庫服務，也未發布圖像或特徵。

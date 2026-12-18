@@ -16,6 +16,8 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 Match public Taiwan imprints with `{"intent":"appearance","query":"appearance","context":{"imprint":"C75","reverse":"A100"}}`. Photo features are optional and local. Never identify a pill or recommend its use from appearance.
 
+[Local image retrieval checks](docs/appearance.md#visual-cases) cover 64 TFDA records, 63 accepted and 51 distinct files. The optional SqueezeNet experiment returned out-of-group candidates and remains offline. Only metadata and audit results are distributed.
+
 [Taiwan appearance conflicts](docs/appearance.md#conflicts) cover 346 groups. Even a one-row answer flags differences in registered forms and TFDA ingredient codes across all matches.
 
 [Why a matching photo can leave two products](docs/appearance.md#replay) shows a real PL T20 collision. A photo outside the test library would have ranked an unrelated product first without a distance cutoff.

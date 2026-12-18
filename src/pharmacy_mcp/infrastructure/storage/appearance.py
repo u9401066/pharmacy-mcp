@@ -164,6 +164,8 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
             for k, v in (hits or {}).items()
             if any(p["match"] == "same_digest" for p in v)
         }
+        if catalog is not None:
+            catalog["same_digest_permits"] = len({permit for _, permit in exact})
         # Never let a near neighbour win when contrary markings eliminated the original.
         if exact and not exact.issubset({(r, p) for _, r, p, _, _ in found}):
             found.clear()

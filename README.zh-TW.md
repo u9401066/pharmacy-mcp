@@ -14,6 +14,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 雙面刻印用 `{"intent":"appearance","query":"appearance","context":{"imprint":"C75","reverse":"A100"}}`。可選本機圖片比對。單一候選仍須核對原包裝，不能據此服用。
 
+[圖片比對實測](docs/appearance.md#visual-cases)取得 64 筆、通過 63 筆，去重後為 51 份原件。模型在沒有同組參照時仍可能回傳其他品項，僅供離線重播。
+
 [台灣外觀衝突資料集](docs/appearance.md#conflicts)收錄 346 組。即使只顯示一筆，仍會提示所有候選的劑型或成分代碼差異。
 
 [兩種藥都刻 PL T20](docs/appearance.md#replay)。只收錄一張照片也要保留另一個外觀相同的品項。

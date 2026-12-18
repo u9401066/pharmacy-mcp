@@ -54,6 +54,10 @@ class TaiwanGraphProvider:
                         )
                     )
                 alerts = []
+                if data["catalog"] and data["catalog"]["same_digest_permits"] > 1:
+                    alerts.append(
+                        "同一圖檔雜湊對應多張藥證。不得選定其中一張，請核對原包裝。"
+                    )
                 if data["ingredient_codes"] == "different":
                     alerts.append(
                         "候選的 TFDA 43 成分代碼集合有差異。禁止由外觀推定成分或沿用其他品項的作用資訊。"

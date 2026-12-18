@@ -21,13 +21,40 @@ def main() -> None:
         ("share", ["graph", "approvals", "output"]),
     ]:
         cmd = sub.add_parser(command)
+        if command == "build":
+            cmd.add_argument(
+                "--row-files",
+                action="store_true",
+                help="TFDA input files are named by row number.",
+            )
+            cmd.add_argument(
+                "--base-graph",
+                type=Path,
+                help="Include an earlier TFDA archive with original objects on this same snapshot.",
+            )
+            cmd.add_argument(
+                "--index-only",
+                action="store_true",
+                help="Keep local signatures without a second copy of linked TFDA originals.",
+            )
         for field in fields:
             cmd.add_argument(field, type=Path)
     args = parser.parse_args()
     if args.command == "signature":
         print(json.dumps({"photo": signature(read_image(args.image)).model_dump()}))
     elif args.command == "build":
-        print(json.dumps(build(args.graph, args.manifest, args.inbox)))
+        print(
+            json.dumps(
+                build(
+                    args.graph,
+                    args.manifest,
+                    args.inbox,
+                    index_only=args.index_only,
+                    row_files=args.row_files,
+                    base_graph=args.base_graph,
+                )
+            )
+        )
     else:
         print(
             json.dumps(

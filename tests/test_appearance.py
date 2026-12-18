@@ -391,3 +391,187 @@ def test_public_cohort_keeps_source_denominators_and_holdouts():
         report["after"]["rows"] + sum(map(len, report["unresolved_by_field"].values()))
         == 6408
     )
+
+
+def test_intake_index_only_and_unchanged_repeated_hash(graph):
+    import runpy
+    from pathlib import Path
+
+    intake = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/tw_photo_intake.py")
+    )["intake"]
+    folder = graph.parent
+    ingest(
+        graph,
+        frame(),
+        source="tfda42",
+        license="unverified",
+        locator=URL,
+        view="source",
+    )
+    cohort = folder / "cohort.json"
+    cohort.write_text(
+        json.dumps(
+            {
+                "snapshot": SNAP,
+                "photo_groups": [
+                    {
+                        "members": [
+                            {
+                                "row": 2,
+                                "permit": CODE.replace("000001", "000002"),
+                                "locator": URL,
+                            }
+                        ]
+                    }
+                ],
+            }
+        )
+    )
+    (folder / "2").write_bytes(frame())
+    output = folder / "intake"
+    intake(graph, cohort, folder, "2026-12-18", output)
+    assert json.loads((output / "status.json").read_bytes())["accepted"] == 1
+    new = folder / "v2.db"
+    new.symlink_to(graph)
+    report = build(
+        new,
+        output / "batch.json",
+        folder,
+        row_files=True,
+        index_only=True,
+        base_graph=graph,
+    )
+    assert report["photos"] == 2 and not report["stores_originals"]
+    assert not list((library(new) / "sha256").iterdir())
+    assert (library(graph) / "sha256" / signature(frame()).sha256).exists()
+    criteria = Appearance(photo=signature(frame()))
+    result = search(new, criteria, 3)
+    assert (
+        result["catalog"]["same_digest_permits"] == 2
+        and result["resolution"] == "ambiguous"
+    )
+    assert (
+        search(new, Appearance(photo=signature(frame()), imprint="B"), 3)["resolution"]
+        == "conflicting_observations"
+    )
+    with pytest.raises(ValueError):
+        approve(new, report)
+
+
+def test_no_visual_score_credit_for_duplicate_images_or_missing_targets():
+    import runpy
+    from pathlib import Path
+
+    scoring = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/tw_visual_cases.py")
+    )
+    case = scoring["rank_case"]([(2, 5), (4, 1), (7, 4)], [5], 5)
+    assert case["has_peer"] and case["other_group"] and not case["stopped"]
+
+    class Unit:
+        def __matmul__(self, other):
+            return 1.0
+
+    rows = {
+        i: {
+            "group": 1,
+            "permit": str(i),
+            "pixels": "same",
+            "sha": str(i),
+            "rgb": signature(frame()),
+            "embedding": Unit(),
+        }
+        for i in (1, 2)
+    }
+    results = scoring["evaluate"](rows)
+    assert results["eligible"] == 0 and results["no_peer"] == 2
+    for summary in results["summary"].values():
+        assert summary["no_peer_stopped"] == 2 and summary["nearest_peer"] == 0
+
+
+def test_visual_receipts_do_not_drop_exclusions():
+    from pathlib import Path
+
+    root = (
+        Path(__file__).resolve().parents[1]
+        / "docs/architecture/audits/tw-visual-20261218"
+    )
+    status = json.loads((root / "status.json").read_bytes())
+    batch = json.loads((root / "batch.json").read_bytes())
+    results = json.loads((root / "visual-cases.json").read_bytes())
+    assert status["planned"] == 64 == len(batch["records"]) + len(status["excluded"])
+    assert (
+        status["distinct_files"] == len({r["sha256"] for r in batch["records"]}) == 51
+    )
+    assert all(r["license"] == "unverified" for r in batch["records"])
+    assert (
+        results["batch_sha256"]
+        == hashlib.sha256((root / "batch.json").read_bytes()).hexdigest()
+    )
+    assert results["eligible"] == 39 and results["no_peer"] == 24
+    assert {r["row"] for r in results["observations"]} == {
+        r["row"] for r in batch["records"]
+    }
+
+
+def test_pinned_fetch_checks_origins_changes_and_cache(tmp_path):
+    import runpy
+    from pathlib import Path
+
+    import httpx
+
+    tools = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/tw_photo_fetch.py")
+    )
+    fetch = tools["fetch_one"]
+    assert len(tools["pinned"](False)) == 64 and len(tools["pinned"](True)) == 4
+    payload = frame()
+    sha = hashlib.sha256(payload).hexdigest()
+    output = tmp_path / "1"
+    calls = []
+
+    def respond(request):
+        calls.append(request.url)
+        if len(calls) == 1:
+            return httpx.Response(302, headers={"Location": "https://example.com"})
+        return httpx.Response(200, content=payload)
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
+        with pytest.raises(ValueError):
+            fetch(client, URL.replace("mcp.fda.gov.tw", "example.com"), sha, output)
+        assert fetch(client, URL, sha, output) == "http_302" and not output.exists()
+        assert (
+            fetch(client, URL, "0" * 64, output) == "source_changed"
+            and not output.exists()
+        )
+        assert fetch(client, URL, sha, output) == "downloaded"
+        assert fetch(client, URL, sha, output) == "cached"
+        assert fetch(client, URL, "a" * 64, output) == "local_conflict"
+        assert len(calls) == 3 and output.read_bytes() == payload
+
+
+def test_intake_all_missing_keeps_audit_without_installable_batch(graph):
+    import runpy
+    from pathlib import Path
+
+    intake = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/tw_photo_intake.py")
+    )["intake"]
+    plan = graph.parent / "plan.json"
+    plan.write_text(
+        json.dumps(
+            {
+                "snapshot": SNAP,
+                "photo_groups": [
+                    {"members": [{"row": 1, "permit": CODE, "locator": URL}]}
+                ],
+            }
+        )
+    )
+    dest = graph.parent / "result"
+    intake(graph, plan, graph.parent, "2026-12-18", dest)
+    assert not (dest / "batch.json").exists()
+    status = json.loads((dest / "status.json").read_bytes())
+    assert status["planned"] == 1 and status["accepted"] == 0
+    assert status["excluded"][0]["reason"] == "missing_or_unreadable"
