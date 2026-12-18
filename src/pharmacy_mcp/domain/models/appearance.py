@@ -1,0 +1,120 @@
+"""Conservative retrieval of public Taiwan appearance records. Never identify a pill."""
+
+import re
+from typing import Annotated, Literal, Self
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+from pharmacy_mcp.domain.models.tw_core import valid_code
+
+Digest = Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
+Mark = Annotated[
+    str, Field(min_length=1, max_length=64, pattern=r"^[^;\x00-\x1f\x7f]+$")
+]
+FIELDS = ("標註一", "標註二", "形狀", "顏色", "刻痕", "外觀尺寸", "外觀圖檔連結")
+MAX_DISTANCE = 4
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+
+
+class Signature(Strict):
+    version: Literal["rgb8-v1"]
+    sha256: Digest
+    grid: str = Field(pattern=r"^[0-9a-f]{384}$")
+
+    @model_validator(mode="after")
+    def contrast(self) -> Self:
+        rgb = bytes.fromhex(self.grid)
+        if all(max(rgb[c::3]) - min(rgb[c::3]) < 12 for c in range(3)):
+            raise ValueError("Insufficient image contrast.")
+        return self
+
+    def distance(self, other: Self) -> int:
+        # Absolute differences in 64 RGB cells, in 8-bit channel units. No probability.
+        return sum(
+            abs(a - b)
+            for a, b in zip(
+                bytes.fromhex(self.grid), bytes.fromhex(other.grid), strict=True
+            )
+        )
+
+
+class Appearance(Strict):
+    imprint: Mark | None = None
+    reverse: Mark | None = None
+    shape: Mark | None = None
+    color: Mark | None = None
+    photo: Signature | None = None
+
+    @model_validator(mode="after")
+    def require_anchor(self) -> Self:
+        if not self.imprint and (self.reverse or not self.photo):
+            raise ValueError("Supply a literal imprint or a local photo signature.")
+        for field in self.model_fields_set:
+            value = getattr(self, field)
+            if value is None or (
+                isinstance(value, str)
+                and (
+                    value != value.strip()
+                    or "://" in value
+                    or value.startswith(("/", "\\"))
+                )
+            ):
+                raise ValueError("Use exact public markings.")
+        return self
+
+    def matches(self, attrs: dict[str, str]) -> bool:
+        marks = (attrs["標註一"], attrs["標註二"])
+        if self.imprint and self.imprint not in marks:
+            return False
+        if self.reverse and (self.imprint, self.reverse) not in (marks, marks[::-1]):
+            return False
+        return (not self.shape or self.shape == attrs["形狀"]) and (
+            not self.color or self.color == attrs["顏色"]
+        )
+
+
+def single(attrs: dict[str, str]) -> bool:
+    return all(isinstance(attrs.get(k), str) and ";" not in attrs[k] for k in FIELDS)
+
+
+def public_url(attrs: dict[str, str]) -> str | None:
+    url = attrs["外觀圖檔連結"]
+    if re.fullmatch(
+        r"https://mcp\.fda\.gov\.tw/insert/shapeImg/[a-f0-9-]{36}(?:_img_[0-9]+)?\?c=o",
+        url,
+    ):
+        return url
+    return None
+
+
+class PhotoRecord(Strict):
+    row: int = Field(gt=0)
+    permit: Mark
+    sha256: Digest
+    source: Literal["tfda42", "original"]
+    observed: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    attribution: Mark
+    locator: str = Field(min_length=1, max_length=200)
+    license: Literal["unverified", "private", "CC0-1.0", "CC-BY-4.0"]
+    view: Literal["source", "front", "back", "both"]
+
+    @model_validator(mode="after")
+    def provenance(self) -> Self:
+        from datetime import date
+
+        date.fromisoformat(self.observed)
+        if not valid_code("fda", self.permit):
+            raise ValueError("A complete permit is required.")
+        if self.source == "tfda42":
+            if self.license != "unverified" or self.view != "source":
+                raise ValueError("Linked third-party photos are local only.")
+        elif (
+            self.view == "source"
+            or self.license == "unverified"
+            or not re.fullmatch(r"[a-zA-Z0-9_-]{1,80}", self.locator)
+        ):
+            raise ValueError("Provide a capture ID and declared rights.")
+        return self

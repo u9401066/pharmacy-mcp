@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased] · 1.0.0a2 candidate
 
+- Added candidate-only Taiwan appearance lookup, optional local image signatures, a private SQLite archive and a reviewed export for original photographs. Only source links and checksums are distributed.
+
 - Added 44 public host observations, a paired identity audit and local model request reproduction for Codex, Cline, OpenCode and OpenClaw.
 
 - Added identify for listed Taiwan permit checks, a validated host-side identity brief and TW Core 1.0.0 subset replay. Name-only matches withhold IDs. Explicit product searches still list candidates. Minimal R4 Medication exports require a verified code and name in the pinned 34-code subset.

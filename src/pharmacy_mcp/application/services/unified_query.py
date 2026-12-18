@@ -138,6 +138,25 @@ class UnifiedQueryService:
         limit: int,
         context: dict[str, object] | None,
     ) -> ServiceResult:
+        if (
+            context
+            and ({"appearance", "photo", "imprint"} & context.keys())
+            and (
+                sources != ["tw-graph"]
+                or set(context) != {"appearance"}
+                or text != "appearance"
+            )
+        ):
+            return ServiceResult(
+                status=ResponseStatus.ERROR,
+                data={"providers_queried": [], "provider_results": {}},
+                errors=[
+                    ErrorDetail(
+                        code="invalid_appearance_context",
+                        message="Use the local appearance intent only.",
+                    )
+                ],
+            )
         # Never fan out a patient or TW Core context to public providers.
         if context and (
             "patient_id" in context or ("tw_core" in context and sources != ["fhir"])

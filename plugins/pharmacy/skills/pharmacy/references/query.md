@@ -5,6 +5,7 @@ Call query_pharmacy once per line. Use only public identifiers.
 ```jsonl
 {"query":"clopidogrel","intent":"interaction","context":{"partner":"warfarin"}}
 {"query":"普拿疼","intent":"identify"}
+{"query":"appearance","intent":"appearance","context":{"imprint":"C75","reverse":"A100"}}
 {"query":"衛署藥製字第０４９７１９號","intent":"identify"}
 {"query":"普拿疼","intent":"product"}
 {"query":"衛署藥製字第049719號","intent":"permit"}

@@ -4,6 +4,7 @@ import asyncio
 import sqlite3
 from pathlib import Path
 
+from pharmacy_mcp.domain.models.appearance import Appearance
 from pharmacy_mcp.domain.models.provider import ProviderQuery, ProviderResult
 from pharmacy_mcp.domain.models.response import (
     ErrorDetail,
@@ -13,6 +14,7 @@ from pharmacy_mcp.domain.models.response import (
 from pharmacy_mcp.domain.models.tw_graph import GraphFilters, screening_page
 from pharmacy_mcp.domain.models.tw_identity import identity_key, identity_page
 from pharmacy_mcp.infrastructure.providers.catalog import get_provider_descriptor
+from pharmacy_mcp.infrastructure.storage.appearance import search
 from pharmacy_mcp.infrastructure.storage.tw_antibiotic import UnknownAntibiotic
 from pharmacy_mcp.infrastructure.storage.tw_graph import query_graph
 
@@ -25,6 +27,41 @@ class TaiwanGraphProvider:
 
     async def query(self, request: ProviderQuery) -> ProviderResult:
         try:
+            if "appearance" in request.context:
+                if request.text != "appearance" or set(request.context) != {
+                    "appearance"
+                }:
+                    raise ValueError
+                criteria = Appearance.model_validate(request.context["appearance"])
+                data = await asyncio.to_thread(
+                    search, self.path, criteria, request.limit
+                )
+                refs = [
+                    SourceReference(
+                        provider=self.descriptor.id,
+                        title=f"TFDA export {src['id']}",
+                        uri=src["url"],
+                        version=src["sha256"],
+                    )
+                    for src in data.pop("sources")
+                ]
+                if data["catalog"]:
+                    refs.append(
+                        SourceReference(
+                            provider=self.descriptor.id,
+                            title="Local photo catalog",
+                            version=data["catalog"]["version"],
+                        )
+                    )
+                return ProviderResult(
+                    provider_id=self.descriptor.id,
+                    status=ResponseStatus.PARTIAL,
+                    data=data,
+                    sources=refs,
+                    warnings=[
+                        "外觀及相同圖檔只提供候選。勿判定藥品身分、劑量或服用方式。核對原包裝及完整藥證，無法確認時請藥師查證。"
+                    ],
+                )
             filters = GraphFilters.model_validate(request.context)
             key = request.text
             if filters.view == "identity":
@@ -42,7 +79,9 @@ class TaiwanGraphProvider:
                 errors=[
                     ErrorDetail(
                         code="index_unavailable",
-                        message="TFDA graph snapshot unavailable.",
+                        message="TFDA graph or local photo catalog unavailable. Stop and check the installed snapshot."
+                        if "appearance" in request.context
+                        else "TFDA graph snapshot unavailable.",
                         provider=self.descriptor.id,
                     )
                 ],
@@ -69,7 +108,9 @@ class TaiwanGraphProvider:
                 errors=[
                     ErrorDetail(
                         code="invalid_graph_request",
-                        message="Check graph system, scope, snapshot and cursor. For expected_ingredients use supported names, listed scope, full ATC and matching TFDA 43. Recall and organization queries require a rebuilt index and applicant_ubn requires eight digits.",
+                        message="Stop. Check appearance fields, photo signature and graph version."
+                        if "appearance" in request.context
+                        else "Check graph system, scope, snapshot and cursor. For expected_ingredients use supported names, listed scope, full ATC and matching TFDA 43. Recall and organization queries require a rebuilt index and applicant_ubn requires eight digits.",
                         provider=self.descriptor.id,
                     )
                 ],

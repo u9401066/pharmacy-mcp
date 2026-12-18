@@ -12,7 +12,9 @@ Pharmacy helps agents trace a Taiwan product to its ingredients, investigate
 interaction mechanisms and check what the underlying studies actually measured.
 The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
-**Start with one lookup.** Call `query_pharmacy` with `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}`. The [plugin](docs/agent-plugin.md#agent-routes) exposes three tools. Seven local intents cover permit identification, Taiwan products, permits, antibiotic screening, interaction evidence, NHI codes and [TW Core medication codings](docs/fhir.md#local-coding). Supply explicit sources for advanced queries. Direct server launches retain all 32 tools.
+**Start with one lookup.** Call `query_pharmacy` with `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}`. The [plugin](docs/agent-plugin.md#agent-routes) exposes three tools. Eight local intents cover [appearance candidates](docs/appearance.md), permit identification, Taiwan products, permits, antibiotic screening, interaction evidence, NHI codes and [TW Core medication codings](docs/fhir.md#local-coding). Supply explicit sources for advanced queries. Direct server launches retain all 32 tools.
+
+Match public Taiwan imprints with `{"intent":"appearance","query":"appearance","context":{"imprint":"C75","reverse":"A100"}}`. Photo features are optional and local. Never identify a pill or recommend its use from appearance.
 
 For a permit check use `{"intent":"identify","query":"衛署藥製字第０４９７１９號"}`. A name alone never selects a permit. See [TW Core export limits and HL7 validation](docs/fhir.md#identity-export).
 

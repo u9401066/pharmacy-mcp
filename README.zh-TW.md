@@ -10,7 +10,9 @@
 
 Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用機制追到原始研究，判斷哪些問題有證據、哪些仍有爭議。Plugin 使用 MCP SDK，與 CLI、Python 共用查詢及證據規則。
 
-**先查一個問題。** 例如把 `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}` 交給 `query_pharmacy`。[Plugin 操作表](docs/agent-plugin.md#agent-routes)提供身分核對、商品、藥證、抗生素初篩、交互作用、健保碼和 [TW Core 藥品編碼](docs/fhir.md#local-coding)七條本機捷徑。Plugin 只列三個工具，進階查詢指定來源。直接啟動伺服器仍提供 32 個工具。
+**先查一個問題。** 例如把 `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}` 交給 `query_pharmacy`。[Plugin 操作表](docs/agent-plugin.md#agent-routes)提供[外觀候選](docs/appearance.md)、身分核對、商品、藥證、抗生素初篩、交互作用、健保碼和 [TW Core 藥品編碼](docs/fhir.md#local-coding)八條本機捷徑。Plugin 只列三個工具，進階查詢指定來源。直接啟動伺服器仍提供 32 個工具。
+
+雙面刻印用 `{"intent":"appearance","query":"appearance","context":{"imprint":"C75","reverse":"A100"}}`。可選本機圖片比對。單一候選仍須核對原包裝，不能據此服用。
 
 核對藥品身分先用 `{"intent":"identify","query":"衛署藥製字第０４９７１９號"}`。名稱只能列出消歧線索，單筆命中也不自選藥證。見 [TW Core 輸出與 HL7 驗證紀錄](docs/fhir.md#identity-export)。
 

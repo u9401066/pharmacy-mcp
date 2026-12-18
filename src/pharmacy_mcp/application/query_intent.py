@@ -2,12 +2,20 @@
 
 from typing import Literal, NamedTuple
 
+from pharmacy_mcp.domain.models.appearance import Appearance
 from pharmacy_mcp.domain.models.provider import QueryCapability
 from pharmacy_mcp.domain.models.tw_core import CodingIssue, project, valid_code
 from pharmacy_mcp.domain.models.tw_identity import identity_key
 
 QueryIntent = Literal[
-    "product", "permit", "antibiotic", "interaction", "nhi", "tw_core", "identify"
+    "product",
+    "permit",
+    "antibiotic",
+    "interaction",
+    "nhi",
+    "tw_core",
+    "identify",
+    "appearance",
 ]
 
 
@@ -24,6 +32,22 @@ def plan_lookup(
 ) -> LookupPlan:
     """Choose one data source. Do not guess codes, repair names or split combinations."""
     params = dict(context or {})
+    if intent == "appearance":
+        try:
+            if text != "appearance":
+                raise ValueError
+            criteria = Appearance.model_validate(params)
+        except ValueError:
+            raise ValueError(
+                "Use query appearance with a literal context.imprint or host photo signature. Never send files or URLs."
+            ) from None
+        return LookupPlan(
+            "tw-graph",
+            QueryCapability.SEARCH,
+            {"appearance": criteria.model_dump(exclude_none=True)},
+            3,
+            text,
+        )
     if intent == "tw_core":
         # Only public coding fragments. Never accept a resource or follow a reference.
         codings = params.get("coding")

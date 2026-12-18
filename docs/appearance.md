@@ -1,0 +1,55 @@
+# 台灣藥品外觀查詢與社群圖庫
+
+**外觀只提供核對線索。** 只剩散裝藥錠或照片時，不應據以服用、配藥或自行更換藥品。查原包裝、完整藥證、規格及劑型，無法確認時請藥師查證。勿將圖像結果轉成 TW Core Medication。
+
+## 直接查刻印
+
+已有 [TFDA 圖索引](agent-plugin.md)即可查詢。下例在 repo 根目錄執行，替換為自己的本機快照路徑。
+
+```bash
+export PHARMACY_MCP_TW_GRAPH_PATH=.cache/tw/r12.db
+uv run --locked pharmacy-query appearance --intent appearance --context-json '{"imprint":"C75","reverse":"A100","shape":"橢圓形","color":"粉"}'
+```
+
+Agent 使用同一組輸入，query 和 intent 都是 `appearance`。刻印可在任一面，兩個刻印須在同列的不同面，順序可交換。保留空格、大小寫及易混字，不做 OCR 猜測。可選形狀、顏色，單憑這兩項拒查。每次只讀本機 tw-graph，依 TFDA 42 列號回溯外觀、依 37 列號核對列名與品名。來源連結限官方網域，不由 MCP 開圖。
+
+正常回應為 partial 和 STOP。預設顯示三筆，最多十筆，match_count 和 truncated 以全部符合列計算。ambiguous 要繼續消歧，candidate_only 也需查包裝。no_match 僅代表在本批可查資料中沒有找到，conflicting_observations 表示圖片候選與指定欄位不合。圖庫缺失、指紋矛盾、快照不合時停止，不得偷偷移除條件重查。所有結果均不傳回確定藥證。
+
+## 本機照片與物件儲存
+
+1. **照片原件**以 SHA-256 命名，保留原始位元組。每個 graph 旁的 `<graph>.photos/sha256/<digest>` 是私有物件目錄，可在部署端依相同鍵放入私有 S3 相容儲存，開啟版本控制和限制讀取。跨機同步後核對雜湊。此版本不建立 bucket、不接收雲端憑證、不自動同步或公開。服務只需唯讀圖索引和 catalog.sqlite。建庫與查詢分開。
+2. **SQLite** 保存來源、日期、拍攝面、權利狀態、快照及向量。查詢時同時保留同檔與近似命中。固定將 JPEG 或 PNG 依 EXIF 方向、白底、BOX 縮成 8×8 RGB 共 192 個八位元值，只在記憶體計算特徵。原圖不改寫。rgb8-v1 逐筆求絕對差總和，暫取 ≤768，平均每通道 ≤4。這是未校準的近似構圖篩選，不能推算機率。不同雜湊且向量相同也僅為 similar_frame。未校正拍攝角度、光線、比例、背景、正反面或遮擋，低對比圖拒收。
+3. **外部向量服務**暫不啟用。現有 vector gateway 是文字搜尋介面。圖庫變大後，以授權照片分批比較精確掃描和近鄰索引，按藥證、拍攝批次及裝置切分，避免同圖重複，另測未知品、外觀近似品、同名不同劑量與錯誤刻印。保留漏掉正解、誤入候選、拒查率、首 K 候選涵蓋及延遲。外部召回仍須回本機核對來源、刻印、版本及衝突。
+
+### 重建試收錄
+
+2026-12-18 依衛福部食品藥物管理署[藥品外觀資料集 9120](https://data.gov.tw/dataset/9120)及[政府資料開放授權條款第 1 版](https://data.gov.tw/license)標明資料來源。r12 的 42 匯出 SHA-256 為 `92ab2c131665b0e6ca98ebf9adb3abb7c3d4e9f15fb6d1aeefbfbb7c97e240c5`。共 6,478 筆，6,408 筆可接當期列名，另 70 筆未接。6,404 筆有圖連結。含多值分隔的 1,692 筆列名資料整列保留在原快照、暫停反查，不建立跨欄組合。可反查 4,716 筆，其中 4,712 筆有圖連結。**本機試收錄 4/4,712**，連結是否持續可用及整體圖像授權仍未知。
+
+[公開清單](architecture/audits/tw-appearance-20261218.json)僅含四筆官方連結、日期、原檔雜湊、來源及對應藥證，沒有照片或特徵。資料集條款不自動延伸到所有連結原件，即使沒有改圖、標註來源也需核實影像再散布權利。本批一律 unverified，不可由分享工具匯出。觀測日不是藥品生效日。
+
+由維護者在有權使用的環境取得清單所列原檔，放在私有 inbox，以清單的 SHA-256 命名，無副檔名。若網站換檔，保留兩次觀測，重新查核來源並建立另一批。不要覆寫舊清單或用轉檔方式湊雜湊。每批用新的圖索引路徑建庫，成功後再切換服務。舊庫保留以供回滾，撤回授權的物件要另行隔離並停止供應。
+
+```bash
+graph=.cache/tw/r12.db
+batch=docs/architecture/audits/tw-appearance-20261218.json
+uv run --locked --extra images python scripts/tw_photos.py build "$graph" "$batch" .cache/inbox
+uv run --locked --extra images python scripts/tw_photos.py signature .cache/inbox/10d951e27b2c426c442b64c51ff0ad86389b19e3d267bc1bf9c6698bdead3f58
+```
+
+trusted host 將 signature 的 JSON 物件直接作為 context，可再加 imprint 等欄位。只在受控本機傳遞，勿寫入對話、命令列歷史或日誌。圖片雜湊和向量仍可能識別來源。不得送出病人資料、影像路徑、URL 或 base64。解碼上限 20,000,000 bytes、1,600 萬像素、短邊至少 32 像素、單張靜態影像。拒絕超限或無法解碼的檔案。網路檔案應在隔離環境處理。
+
+## 自攝與回饋社群
+
+優先拍攝已核對原包裝和許可證的單一品項，固定背景、色卡、比例尺和光源，正反面分開拍，避免病人、處方、個資、定位與反光。保留原件，分開管理包裝佐證。若需後製去識別，應改以無敏感資訊的重新拍攝原件提交。此版本只接受能綁定單一 TFDA 42 列及同一列名藥證的圖片。其他來源另放待核對清單。
+
+自攝沿用上述批次格式。source 填 original，locator 填英數、底線或短橫線組成的拍攝代號，view 填 front、back 或 both。記錄作者署名、觀測日期及雜湊。license 預設應選 private。確認圖片、商標及包裝權利後，作者可明示 CC0-1.0 或 CC-BY-4.0。逐張以 build 輸出的 record_sha256 綁定該批次的完整來源與授權。審閱者另建本機核可清單，文件不含照片。
+
+```json
+[{"record_sha256":"替換為該筆64位雜湊","reviewer":"審閱代號","rights_and_privacy_checked":true,"package_checked":true}]
+```
+
+```bash
+uv run --locked --extra images python scripts/tw_photos.py share "$graph" .cache/approvals.json .cache/release
+```
+
+只產生本機待發布資料夾，含已核可自攝原檔及 manifest。第三方圖、私有授權、同雜湊存在受限宣告、未核可項、檔案變更或可辨識的非白名單中繼資料均阻擋該批。核可檔是維護者聲明，沒有數位簽章或自動查核權利的功能。中繼資料檢查也無法檢查像素中的個資。人工核對待發布目錄、逐圖授權與署名、下架聯絡管道和資料卡後，再決定公開範圍。不得將整座私有圖庫同步到公開站台。

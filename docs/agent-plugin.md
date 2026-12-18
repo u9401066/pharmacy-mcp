@@ -4,7 +4,7 @@
 
 <a id="agent-routes"></a>
 
-## 用一個工具查七種問題
+## 用一個工具查八種問題
 
 見[四個宿主的發現方式、快取與重播結果](agent-evaluation.md#host-replay)。
 
@@ -15,6 +15,7 @@ Plugin 設定 `PHARMACY_MCP_TOOLSET=agent`，預設 `json_compact`。日常用 `
 ```jsonl
 {"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}
 {"intent":"identify","query":"普拿疼"}
+{"intent":"appearance","query":"appearance","context":{"imprint":"C75","reverse":"A100"}}
 {"intent":"product","query":"普拿疼"}
 {"intent":"permit","query":"衛署藥製字第049719號","context":{"interactor":"esomeprazole"}}
 {"intent":"antibiotic","query":"ceftazidime"}
@@ -25,6 +26,7 @@ Plugin 設定 `PHARMACY_MCP_TOOLSET=agent`，預設 `json_compact`。日常用 `
 | 輸入 | 單一來源及預設 limit | 何時繼續或停止 |
 |---|---|---|
 | interaction | ddi-evidence，10 | 每次一對成分。依作用方向及終點看證據，未知不能推定安全 |
+| [appearance](appearance.md) | tw-graph，3 | 查刻印或本機圖片特徵。所有結果只作候選，核對原包裝前停止 |
 | identify | tw-graph，3 | 只核對列名身分。僅完整藥證可回 permit_only。名稱只回消歧線索 |
 | product | tw-graph，3 | 查列名商品。多筆先釐清規格和藥證。歷史查詢另指定來源與範圍 |
 | permit | tw-profile，10 | 保留完整字首與六碼。可給 compare_permit 比對兩證，未解成分或途徑時停止推論 |
@@ -100,7 +102,7 @@ uv run --locked pharmacy-query 2808000100 --source tw-graph --limit 3 --context-
 | [36](https://data.gov.tw/dataset/9122)、[37](https://data.gov.tw/dataset/9123) | 藥證與未註銷清單 | 分別保留狀態、日期、理由及名單證據。自請註銷、逾期、移轉的意義各異 |
 | [43](https://data.gov.tw/dataset/9121)、[41](https://data.gov.tw/dataset/9119) | 處方成分與 ATC | 保留處方、單位、原始含量及主次分類。複方不可用單一 ATC 取代 |
 | [39](https://data.gov.tw/dataset/9117) | 文件索引 | 分開列出 `insert_urls` 與 `box_urls`。每列依分號拆分與去重，多個網址保留，沒有指定最新版 |
-| [42](https://data.gov.tw/dataset/9120) | 外觀 | 形狀、顏色、刻痕、尺寸、標註及圖檔連結。無自動辨識、下載或重發影像 |
+| [42](https://data.gov.tw/dataset/9120) | 外觀 | 形狀、顏色、刻痕、尺寸、標註及圖檔連結。可本機反查外觀候選，查詢不下載或重發影像 |
 | [34](https://data.gov.tw/dataset/6947) | 回收事件 | 核對當時品名、持有者、日期、文號、分級與批號。不能擴大到所有批次 |
 | [104](https://data.gov.tw/dataset/54504)、[105](https://data.gov.tw/dataset/54505)、[106](https://data.gov.tw/dataset/54506) | 供應與解除短缺公告 | 文字提到停產或停供時只列入覆核。否定、預計、實際與恢復事件要讀原文 |
 
