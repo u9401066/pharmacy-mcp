@@ -80,6 +80,25 @@ def single(attrs: dict[str, str]) -> bool:
     return all(isinstance(attrs.get(k), str) and ";" not in attrs[k] for k in FIELDS)
 
 
+def aligned(attrs: dict[str, str]) -> dict[str, str] | None:
+    """Accept exactly two byte-identical color tokens only when every other field is scalar."""
+    if single(attrs):
+        return attrs
+    color = attrs.get("顏色")
+    if not isinstance(color, str):
+        return None
+    parts = color.split(";;;")
+    if (
+        len(parts) != 2
+        or parts[0] != parts[1]
+        or not parts[0].strip()
+        or parts[0] != parts[0].strip()
+    ):
+        return None
+    result = {**attrs, "顏色": parts[0]}
+    return result if single(result) else None
+
+
 def visual_key(attrs: dict[str, str]) -> tuple[str, ...]:
     """Keep both sides exchangeable. Missing values are never wildcards."""
     return (

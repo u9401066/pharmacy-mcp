@@ -1,6 +1,7 @@
 """Read-only TFDA candidates, optionally filtered by a graph-bound photo collection."""
 
 import json
+import sqlite3
 from contextlib import closing
 from pathlib import Path
 from typing import Any
@@ -10,8 +11,8 @@ from pharmacy_mcp.domain.models.appearance import (
     Appearance,
     PhotoRecord,
     Signature,
+    aligned,
     public_url,
-    single,
     visual_key,
 )
 from pharmacy_mcp.infrastructure.storage.tw_graph import connect, metadata
@@ -57,6 +58,47 @@ def picture_hits(
         return hits, count, version
 
 
+def comparison(
+    db: sqlite3.Connection, permits: list[str], *, ingredients: bool
+) -> dict[str, Any]:
+    """Compare literal registered forms and sets of TFDA 43 codes, not clinical equivalence."""
+    products = sorted(set(permits))
+    forms = set()
+    code_sets = set()
+    incomplete = 0
+    for permit in products:
+        observed = set()
+        missing = False
+        for source, body in db.execute(
+            "SELECT source,body FROM edges WHERE permit=? AND source IN (37,43)",
+            (permit,),
+        ):
+            if source == 37:
+                if form := json.loads(body).get("劑型"):
+                    forms.add(form)
+            elif ingredients:
+                code = json.loads(body).get("成分代碼")
+                if isinstance(code, str) and code.strip():
+                    observed.add(code)
+                else:
+                    missing = True
+        if missing or not observed:
+            incomplete += 1
+        else:
+            code_sets.add(frozenset(observed))
+    return {
+        "multiple_listed_forms": len(forms) > 1,
+        "ingredient_codes": "not_compared"
+        if len(products) < 2
+        else "different"
+        if len(code_sets) > 1
+        else "incomplete"
+        if incomplete
+        else "no_difference_observed",
+        "missing_code_sets": incomplete,
+    }
+
+
 def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
     with closing(connect(graph)) as db:
         info = metadata(db)
@@ -75,14 +117,26 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
             }
         found = []
         others: dict[tuple[str, ...], list[tuple[int, str, dict[str, str]]]] = {}
+        repeated: dict[int, str] = {}
+        pending = 0
         excluded = 0
         total = 0
         for row, permit, body in db.execute(ROWS):
             total += 1
-            attrs = json.loads(body)
-            if not single(attrs):
+            raw = json.loads(body)
+            attrs = aligned(raw)
+            if attrs is None:
                 excluded += 1
+                # Count one literal observation only. Never create pairs from arrays.
+                if criteria.imprint and any(
+                    isinstance(raw.get(side), str)
+                    and criteria.imprint in raw[side].split(";;;")
+                    for side in ("標註一", "標註二")
+                ):
+                    pending += 1
                 continue
+            if raw["顏色"] != attrs["顏色"]:
+                repeated[row] = raw["顏色"]
             pictures = hits.get((row, permit), []) if hits is not None else []
             if not criteria.matches(attrs):
                 continue
@@ -119,10 +173,17 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
             for key in {visual_key(entry[3]) for entry in found}:
                 for row, permit, attrs in others.get(key, []):
                     found.append((MAX_DISTANCE * 192 + 1, row, permit, attrs, []))
+        # Include form disagreements outside the display limit. Missing values cannot establish agreement.
+        codes = [
+            s for s in info["sources"] if s["id"] == 43 and not s.get("retained_from")
+        ]
+        if found:
+            sources.extend(codes)
+        checks = comparison(db, [item[2] for item in found], ingredients=bool(codes))
         candidates = []
         for _, row, permit, attrs, pictures in sorted(found)[: min(limit, 10)]:
             names = db.execute(
-                "SELECT row_no, json_extract(body,'$.中文品名') FROM edges WHERE source=37 AND permit=? ORDER BY row_no LIMIT 4",
+                "SELECT row_no, json_extract(body,'$.中文品名'), json_extract(body,'$.劑型') FROM edges WHERE source=37 AND permit=? ORDER BY row_no LIMIT 4",
                 (permit,),
             ).fetchall()
             candidates.append(
@@ -138,6 +199,8 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
                     "more_labels": len(names) > 3,
                     "imprints": [attrs["標註一"], attrs["標註二"]],
                     "color": attrs["顏色"],
+                    **({"color_as_listed": repeated[row]} if row in repeated else {}),
+                    "forms": list(dict.fromkeys(n[2] for n in names[:3] if n[2])),
                     "shape": attrs["形狀"],
                     "score_line": attrs["刻痕"],
                     "size_as_listed": attrs["外觀尺寸"],
@@ -163,6 +226,9 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
             "scope": "listed",
             "listed_rows": total,
             "excluded_unaligned": excluded,
+            "repeated_color_rows": len(repeated),
+            "excluded_with_imprint": pending,
+            **checks,
             "resolution": resolution,
             "match_count": len(found),
             "additional_lookalikes": len(found) - direct,

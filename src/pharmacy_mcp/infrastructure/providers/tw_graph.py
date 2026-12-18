@@ -53,13 +53,29 @@ class TaiwanGraphProvider:
                             version=data["catalog"]["version"],
                         )
                     )
+                alerts = []
+                if data["ingredient_codes"] == "different":
+                    alerts.append(
+                        "候選的 TFDA 43 成分代碼集合有差異。禁止由外觀推定成分或沿用其他品項的作用資訊。"
+                    )
+                if data["missing_code_sets"]:
+                    alerts.append("部分候選缺完整成分代碼，差異無法排除。")
+                if data["multiple_listed_forms"]:
+                    alerts.append(
+                        "候選列名有不同劑型。不得由外觀選定劑型、推算釋放方式或推定可替代。"
+                    )
+                if data["excluded_with_imprint"]:
+                    alerts.append(
+                        "另有未對齊列含輸入刻印，未驗證其餘條件。候選不完整。"
+                    )
                 return ProviderResult(
                     provider_id=self.descriptor.id,
                     status=ResponseStatus.PARTIAL,
                     data=data,
                     sources=refs,
                     warnings=[
-                        "外觀及相同圖檔只提供候選。勿判定藥品身分、劑量或服用方式。核對原包裝及完整藥證，無法確認時請藥師查證。"
+                        *alerts,
+                        "外觀及相同圖檔只提供候選。勿判定藥品身分、劑量或服用方式。核對原包裝及完整藥證，無法確認時請藥師查證。",
                     ],
                 )
             filters = GraphFilters.model_validate(request.context)

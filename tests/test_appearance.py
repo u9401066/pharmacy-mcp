@@ -289,3 +289,105 @@ def test_same_appearance_outside_photo_library_is_retained_even_when_truncated(g
         "same_listed_appearance",
     ]
     assert both["results"][1]["photos"] == []
+
+
+def test_only_identical_double_color_can_be_collapsed(graph):
+    from pharmacy_mcp.domain.models.appearance import aligned
+
+    with closing(sqlite3.connect(graph)) as db:
+        row = json.loads(
+            db.execute(
+                "SELECT body FROM edges WHERE source=42 AND row_no=1"
+            ).fetchone()[0]
+        )
+        row["顏色"] = "白;;;白"
+        db.execute(
+            "UPDATE edges SET body=? WHERE source=42 AND row_no=1", (json.dumps(row),)
+        )
+        db.commit()
+    before = dict(row)
+    assert aligned(row)["顏色"] == "白" and row == before
+    for color in ["白;;;藍", "白;;;白;;;白", ";;;", " 白;;; 白", "白;;白", "白;;;"]:
+        assert aligned({**row, "顏色": color}) is None
+    for field in ("標註一", "外觀尺寸", "外觀圖檔連結", "形狀", "刻痕"):
+        assert aligned({**row, field: row[field] + ";;;" + row[field]}) is None
+    ingest(graph, frame())
+    result = search(
+        graph, Appearance(imprint="B", color="白", photo=signature(frame())), 3
+    )
+    assert result["results"][0]["color_as_listed"] == "白;;;白"
+    assert result["repeated_color_rows"] == 1 and result["excluded_with_imprint"] == 1
+    assert result["action"] == "STOP"
+
+
+async def test_form_disagreement_survives_truncation(graph):
+    with closing(sqlite3.connect(graph)) as db:
+        for i, form in enumerate(["錠劑", "腸溶膜衣錠"], 1):
+            db.execute(
+                "UPDATE edges SET body=json_set(body,'$.劑型',?) WHERE source=37 AND row_no=?",
+                (form, i),
+            )
+        db.commit()
+    registry = ProviderRegistry()
+    registry.register(TaiwanGraphProvider(graph))
+    result = await PharmacyHarness(registry).query(
+        "appearance", intent="appearance", context={"imprint": "A"}, limit=1
+    )
+    page = result.data["provider_results"]["tw-graph"]
+    assert page["multiple_listed_forms"] and page["truncated"]
+    assert page["results"][0]["forms"] == ["錠劑"]
+    assert any("不同劑型" in w for w in result.warnings)
+    assert any("未對齊" in w for w in result.warnings)
+
+
+async def test_different_codes_beyond_limit_cannot_be_merged(graph):
+    with closing(sqlite3.connect(graph)) as db:
+        db.execute(
+            "UPDATE manifest SET body=json_insert(body,'$.sources[#]',json_object('id',43,'sha256',?,'url','https://example.org/43'))",
+            (SNAP,),
+        )
+        for i, code in [(1, "123"), (1, "123"), (2, "123"), (2, "456")]:
+            db.execute(
+                "INSERT INTO edges VALUES (?,?,43,?)",
+                (i, CODE.replace("000001", f"{i:06}"), json.dumps({"成分代碼": code})),
+            )
+        db.commit()
+    registry = ProviderRegistry()
+    registry.register(TaiwanGraphProvider(graph))
+    result = await PharmacyHarness(registry).query(
+        "appearance", intent="appearance", context={"imprint": "A"}, limit=1
+    )
+    page = result.data["provider_results"]["tw-graph"]
+    assert page["ingredient_codes"] == "different" and page["truncated"]
+    assert any("成分代碼集合" in w for w in result.warnings)
+    assert any(ref.title == "TFDA export 43" for ref in result.sources)
+    with closing(sqlite3.connect(graph)) as db:
+        db.execute("UPDATE edges SET body='{}' WHERE source=43 AND row_no=2")
+        db.commit()
+    assert search(graph, Appearance(imprint="A"), 3)["ingredient_codes"] == "incomplete"
+
+
+def test_public_cohort_keeps_source_denominators_and_holdouts():
+    import runpy
+    from pathlib import Path
+
+    base = Path(__file__).resolve().parents[1]
+    root = base / "docs/architecture/audits/tw-visual-20261218"
+    report = json.loads((root / "cohort.json").read_bytes())
+    lines = (root / "conflicts.jsonl").read_bytes()
+    assert hashlib.sha256(lines).hexdigest() == report["conflicts_sha256"]
+    groups = [json.loads(line) for line in lines.splitlines()]
+    counted = runpy.run_path(str(base / "scripts/tw_appearance_cohort.py"))["counts"]
+    assert (
+        counted({tuple(g["key"]): g["members"] for g in groups})["collision_rows"]
+        == 1518
+    )
+    assert len(groups) == report["after"]["collision_groups"] == 346
+    assert sum(g["ingredient_codes"] == "different" for g in groups) == 264
+    selected = [m["row"] for g in report["photo_groups"] for m in g["members"]]
+    assert len(selected) == len(set(selected)) == 64
+    assert len(report["recovered_rows"]) == 554
+    assert (
+        report["after"]["rows"] + sum(map(len, report["unresolved_by_field"].values()))
+        == 6408
+    )

@@ -9,7 +9,7 @@ from pathlib import Path
 
 from pharmacy_mcp.application.harness import PharmacyHarness
 from pharmacy_mcp.application.identity_brief import identity_brief
-from pharmacy_mcp.domain.models.appearance import single, visual_key
+from pharmacy_mcp.domain.models.appearance import aligned, visual_key
 from pharmacy_mcp.domain.models.tw_core import SYSTEMS
 from pharmacy_mcp.infrastructure.providers.registry import ProviderRegistry
 from pharmacy_mcp.infrastructure.providers.tw_graph import TaiwanGraphProvider
@@ -139,7 +139,7 @@ async def replay(graph: Path, photos: bool, holdout: Path | None = None) -> dict
         groups = Counter(
             visual_key(a)
             for _, _, body in db.execute(ROWS)
-            if single(a := json.loads(body))
+            if (a := aligned(json.loads(body))) is not None
         )
     report["appearance_groups"] = {
         "distinct": len(groups),

@@ -17,8 +17,8 @@ from pharmacy_mcp.domain.models.appearance import (
     PhotoRecord,
     Signature,
     Strict,
+    aligned,
     public_url,
-    single,
 )
 from pharmacy_mcp.infrastructure.storage.appearance import library
 from pharmacy_mcp.infrastructure.storage.tw_graph import connect, metadata
@@ -130,7 +130,7 @@ def build(graph: Path, manifest: Path, inbox: Path) -> dict[str, Any]:
                     "SELECT body FROM edges JOIN listed ON listed.id=edges.permit WHERE source=42 AND row_no=? AND permit=?",
                     (ref.row, ref.permit),
                 ).fetchall()
-                if len(rows) != 1 or not single(attrs := json.loads(rows[0][0])):
+                if len(rows) != 1 or (attrs := aligned(json.loads(rows[0][0]))) is None:
                     raise ValueError("Unknown, unlisted or unaligned appearance.")
                 if ref.source == "tfda42" and ref.locator != public_url(attrs):
                     raise ValueError("Source link mismatch.")
