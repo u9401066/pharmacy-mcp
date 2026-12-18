@@ -58,6 +58,14 @@ class TaiwanGraphProvider:
                     alerts.append(
                         "同一圖檔雜湊對應多張藥證。不得選定其中一張，請核對原包裝。"
                     )
+                if data["catalog"] and data["catalog"]["shared_reference_conflicts"]:
+                    alerts.append(
+                        "共用參照圖的登錄資料相互衝突。停止比對，其他外觀條件不能排除此衝突。"
+                    )
+                if data["different_listed_mg"]:
+                    alerts.append(
+                        "同成分代碼的候選錠劑有不同標示毫克數。請以包裝核對規格，不可由照片或刻印推定含量。"
+                    )
                 if data["ingredient_codes"] == "different":
                     alerts.append(
                         "候選的 TFDA 43 成分代碼集合有差異。禁止由外觀推定成分或沿用其他品項的作用資訊。"

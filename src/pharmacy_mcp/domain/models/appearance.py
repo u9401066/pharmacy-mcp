@@ -1,6 +1,8 @@
 """Conservative retrieval of public Taiwan appearance records. Never identify a pill."""
 
 import re
+import unicodedata
+from decimal import Decimal, InvalidOperation
 from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -13,6 +15,38 @@ Mark = Annotated[
 ]
 FIELDS = ("標註一", "標註二", "形狀", "顏色", "刻痕", "外觀尺寸", "外觀圖檔連結")
 MAX_DISTANCE = 4
+
+
+def title_strength(name: str) -> tuple[str, Decimal] | None:
+    """Only a single literal mg expression. Do not infer strengths from salt conversions."""
+    text = "".join(unicodedata.normalize("NFKC", name).lower().split())
+    hits = re.findall(r"[0-9]+(?:\.[0-9]+)?(?:毫克|mg)", text)
+    if len(hits) != 1 or any(c in text for c in "/+%"):
+        return None
+    return text.replace(hits[0], ""), Decimal(hits[0][:-2])
+
+
+def tablet_mg(
+    labels: set[tuple[str, str]], formulas: list[dict[str, str]]
+) -> tuple[str, Decimal] | None:
+    if len(labels) != 1 or len(formulas) != 1:
+        return None
+    name, form = next(iter(labels))
+    ref = formulas[0]
+    if (
+        "錠" not in form
+        or not ref.get("成分代碼", "").strip()
+        or ref.get("含量單位") != "MG"
+    ):
+        return None
+    try:
+        value = Decimal(ref.get("含量", ""))
+    except (TypeError, InvalidOperation):
+        return None
+    stated = title_strength(name)
+    if stated and value.is_finite() and value > 0 and value == stated[1]:
+        return ref["成分代碼"], value
+    return None
 
 
 class Strict(BaseModel):

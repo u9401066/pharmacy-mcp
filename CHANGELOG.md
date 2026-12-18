@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased] · 1.0.0a2 candidate
 
+- Check listed tablet strengths before pagination and suppress conflicting shared-image candidates. Support pinned, incremental TFDA reference batches and local tablet pair replays.
+
 - Added row-level appearance retrieval with explicit unassigned colors and links. Preserved 26 conflicting rows and froze 294 same-permit and different-strength tablet cases.
 
 - Added pinned TFDA retrieval, an offline intake report, an optional index-only archive and 63 stdio reference checks. Recorded RGB and SqueezeNet controls. Shared files now warn about multiple permits.

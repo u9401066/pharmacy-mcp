@@ -449,7 +449,9 @@ def test_intake_index_only_and_unchanged_repeated_hash(graph):
     result = search(new, criteria, 3)
     assert (
         result["catalog"]["same_digest_permits"] == 2
-        and result["resolution"] == "ambiguous"
+        and result["resolution"] == "conflicting_observations"
+        and result["catalog"]["shared_reference_conflicts"] == ["appearance"]
+        and not result["results"]
     )
     assert (
         search(new, Appearance(photo=signature(frame()), imprint="B"), 3)["resolution"]
@@ -680,3 +682,218 @@ def test_frozen_tablet_challenge_counts_and_members():
             assert a["permit"] != b["permit"] and a["form"] == b["form"]
         else:
             assert g["kind"] == "same_permit" and a["permit"] == b["permit"]
+
+
+def test_pinned_index_only_increment_checks_feature_bytes_and_link_position(graph):
+    from pharmacy_mcp.infrastructure.storage.photo_archive import index_identity
+
+    folder = graph.parent
+    url2 = URL.replace("aaaa", "bbbb")
+    replace_appearance(graph, 1, 外觀圖檔連結=URL + ";;;" + url2)
+    payload = frame()
+    (folder / "1-0").write_bytes(payload)
+    (folder / "1-1").write_bytes(frame(8))
+
+    def manifest(locator, data):
+        path = folder / "images.json"
+        ref = {
+            "row": 1,
+            "permit": CODE,
+            "source": "tfda42",
+            "locator": locator,
+            "observed": "2026-12-18",
+            "license": "unverified",
+            "attribution": "test",
+            "sha256": hashlib.sha256(data).hexdigest(),
+            "view": "source",
+        }
+        path.write_text(json.dumps({"snapshot": SNAP, "records": [ref]}))
+        return path
+
+    receipt = build(
+        graph, manifest(URL, payload), folder, index_only=True, link_files=True
+    )
+    pin = receipt["feature_fingerprint"]
+    assert index_identity(graph)[2] == pin
+    next_graph = folder / "next.db"
+    next_graph.symlink_to(graph)
+    with pytest.raises(ValueError, match="Duplicate public"):
+        build(
+            next_graph,
+            manifest(URL, payload),
+            folder,
+            index_only=True,
+            link_files=True,
+            base_graph=graph,
+            base_fingerprint=pin,
+        )
+    with pytest.raises(ValueError, match="digest mismatch"):
+        build(
+            next_graph,
+            manifest(url2, payload),
+            folder,
+            index_only=True,
+            link_files=True,
+            base_graph=graph,
+            base_fingerprint=pin,
+        )
+    batch = manifest(url2, frame(8))
+    assert (
+        build(
+            next_graph,
+            batch,
+            folder,
+            index_only=True,
+            link_files=True,
+            base_graph=graph,
+            base_fingerprint=pin,
+        )["photos"]
+        == 2
+    )
+    assert not list((library(next_graph) / "sha256").iterdir())
+    assert (
+        search(next_graph, Appearance(photo=signature(payload)), 1)["catalog"]["photos"]
+        == 2
+    )
+    with closing(sqlite3.connect(library(graph) / "catalog.sqlite")) as db:
+        db.execute("UPDATE images SET grid=?", (signature(frame(10)).grid,))
+        db.commit()
+    third = folder / "third.db"
+    third.symlink_to(graph)
+    with pytest.raises(ValueError, match="feature fingerprint"):
+        build(
+            third,
+            batch,
+            folder,
+            index_only=True,
+            link_files=True,
+            base_graph=graph,
+            base_fingerprint=pin,
+        )
+    assert not library(third).exists()
+
+
+async def test_dose_disagreement_is_checked_before_truncation(graph):
+    with closing(sqlite3.connect(graph)) as db:
+        db.execute(
+            "UPDATE manifest SET body=json_insert(body,'$.sources[#]',json_object('id',43,'sha256',?,'url','https://example.org/43'))",
+            (SNAP,),
+        )
+        for i in (1, 2):
+            db.execute(
+                "UPDATE edges SET body=? WHERE source=37 AND row_no=?",
+                (json.dumps({"劑型": "膜衣錠", "中文品名": f"測試膜衣錠{i}毫克"}), i),
+            )
+            db.execute(
+                "INSERT INTO edges VALUES (?,?,43,?)",
+                (
+                    i,
+                    CODE.replace("000001", f"{i:06}"),
+                    json.dumps({"成分代碼": "123", "含量": str(i), "含量單位": "MG"}),
+                ),
+            )
+        db.commit()
+    registry = ProviderRegistry()
+    registry.register(TaiwanGraphProvider(graph))
+    reply = await PharmacyHarness(registry).query(
+        "appearance", intent="appearance", context={"imprint": "A"}, limit=1
+    )
+    result = reply.data["provider_results"]["tw-graph"]
+    assert (
+        result["truncated"]
+        and result["different_listed_mg"]
+        and result["action"] == "STOP"
+    )
+    assert any("毫克數" in w for w in reply.warnings)
+    with closing(sqlite3.connect(graph)) as db:
+        db.execute(
+            "UPDATE edges SET body=json_set(body,'$.含量單位','MCG') WHERE source=43 AND row_no=1"
+        )
+        db.commit()
+    assert search(graph, Appearance(imprint="A"), 1)["listed_mg_check"] == "incomplete"
+
+
+def test_rollout_rejects_reordered_queue_and_changed_files(graph):
+    import runpy
+    from pathlib import Path
+
+    methods = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/tw_photo_rollout.py")
+    )
+    changed = graph.parent / "bad.jsonl"
+    changed.write_bytes(b"{}\n")
+    with pytest.raises(ValueError, match="reordered"):
+        methods["selected"](graph, changed, 0, 1)
+    path = graph.parent / "1-0"
+    path.write_bytes(frame())
+    assert methods["inspect_image"](path, "1" * 64)[1] == "source_changed"
+    assert methods["inspect_image"](path, None)[1] is None
+    path.write_bytes(b"partial")
+    assert methods["inspect_image"](path, None)[1] == "decode_failed"
+
+
+def test_same_reference_distinct_strengths_stop_even_after_matching_a_mark(graph):
+    folder = graph.parent
+    shared = frame()
+    ingest(
+        graph, shared, source="tfda42", license="unverified", locator=URL, view="source"
+    )
+    other = folder / "conflict.db"
+    other.symlink_to(graph)
+    url2 = URL.replace("aaaa", "bbbb")
+    replace_appearance(graph, 2, 外觀圖檔連結=url2)
+    with closing(sqlite3.connect(graph)) as db:
+        db.execute(
+            "UPDATE manifest SET body=json_insert(body,'$.sources[#]',json_object('id',43,'sha256',?,'url','https://example.org/43'))",
+            (SNAP,),
+        )
+        for i, mg in [(1, "4.5"), (2, "9")]:
+            db.execute(
+                "UPDATE edges SET body=? WHERE source=37 AND row_no=?",
+                (json.dumps({"劑型": "錠劑", "中文品名": f"測試錠{mg}毫克"}), i),
+            )
+            db.execute(
+                "INSERT INTO edges VALUES (?,?,43,?)",
+                (
+                    i,
+                    CODE.replace("000001", f"{i:06}"),
+                    json.dumps({"成分代碼": "0001", "含量": mg, "含量單位": "MG"}),
+                ),
+            )
+        db.commit()
+    descriptor = folder / "batch.json"
+    raw = json.loads(descriptor.read_bytes())
+    raw["records"][0].update(
+        row=2, permit=CODE.replace("000001", "000002"), locator=url2
+    )
+    descriptor.write_text(json.dumps(raw))
+    build(other, descriptor, folder, base_graph=graph, index_only=True)
+    for img in (frame(), frame(7)):
+        for args in ({}, {"imprint": "B"}, {"imprint": "8"}):
+            result = search(other, Appearance(photo=signature(img), **args), 1)
+            assert result["catalog"]["shared_reference_conflicts"] == [
+                "appearance",
+                "listed_mg",
+            ]
+            assert result["catalog"]["conflicting_tfda42"] == [1, 2]
+            assert (
+                result["action"] == "STOP"
+                and result["resolution"] == "conflicting_observations"
+            )
+            assert result["listed_mg_check"] == "different" and not result["results"]
+
+
+def test_distinct_mg_duplicate_never_scores_as_good_retrieval():
+    import runpy
+    from pathlib import Path
+
+    script = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/tw_tablet_pairs.py")
+    )
+    classify = script["classify"]
+    assert classify("same_permit", True, 0, 768) == "duplicate"
+    assert classify("same_permit", False, 768, 768) == "retrieved"
+    assert classify("different_mg", True, 0, 768) == "different_mg_returned"
+    assert classify("different_mg", False, 769, 768) == "separated"
+    totals = script["summary"]([{"kind": "different_mg", "missing": [[123, 0]]}])
+    assert totals["different_mg"]["rgb8"] == {"incomplete": 1}

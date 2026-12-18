@@ -57,6 +57,13 @@ def fetch_one(client, url, expected, target):
             if hashlib.sha256(read_image(target)).hexdigest() == expected
             else "local_conflict"
         )
+    return receive(client, url, target, expected=expected)
+
+
+def receive(client, url, target, *, expected):
+    """For a new observation, store only in a private staging directory until intake."""
+    if not url or public_url({"外觀圖檔連結": url}) != url:
+        raise ValueError("Unsupported source URL.")
     start = time.monotonic()
     with client.stream(
         "GET", url, headers={"Accept-Encoding": "identity"}, follow_redirects=False
@@ -65,6 +72,8 @@ def fetch_one(client, url, expected, target):
             return f"http_{response.status_code}"
         if response.headers.get("content-encoding", "identity").lower() != "identity":
             return "unexpected_encoding"
+        if int(response.headers.get("content-length", "0")) > MAX_BYTES:
+            return "byte_limit"
         with tempfile.NamedTemporaryFile(dir=target.parent) as tmp:
             digest = hashlib.sha256()
             for chunk in response.iter_bytes(chunk_size=65536):
@@ -75,7 +84,7 @@ def fetch_one(client, url, expected, target):
                     return "resource_limit"
                 digest.update(chunk)
                 tmp.write(chunk)
-            if digest.hexdigest() != expected:
+            if expected is not None and digest.hexdigest() != expected:
                 return "source_changed"
             tmp.flush()
             os.link(tmp.name, target)

@@ -3,8 +3,6 @@
 import argparse
 import hashlib
 import json
-import re
-import unicodedata
 from collections import Counter, defaultdict
 from contextlib import closing
 from decimal import Decimal, InvalidOperation
@@ -15,6 +13,7 @@ from pharmacy_mcp.domain.models.appearance import (
     aligned,
     link_list,
     listed_appearance,
+    title_strength,
     visual_key,
 )
 from pharmacy_mcp.infrastructure.storage.appearance import ROWS
@@ -23,15 +22,6 @@ from pharmacy_mcp.infrastructure.storage.tw_graph import connect, metadata
 
 AUDITS = Path(__file__).resolve().parents[1] / "docs/architecture/audits"
 PREVIOUS = AUDITS / "tw-visual-20261218"
-
-
-def title_strength(name):
-    """Only a single literal mg expression. Do not infer strengths from salt conversions."""
-    text = "".join(unicodedata.normalize("NFKC", name).lower().split())
-    hits = re.findall(r"[0-9]+(?:\.[0-9]+)?(?:毫克|mg)", text)
-    if len(hits) != 1 or any(c in text for c in "/+%"):
-        return None
-    return text.replace(hits[0], ""), Decimal(hits[0][:-2])
 
 
 def candidates(db, permit):

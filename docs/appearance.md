@@ -214,3 +214,11 @@ uv run --locked python scripts/tw_photo_plan.py .cache/tw/r12.db .cache/new-tabl
 ```
 
 輸出包含 plan.json、cases.jsonl 及本機 queue.jsonl。原 5,266 個單圖連結扣除已有的 67 筆，尚有 5,199 筆。若含整列證據則 6,378 列共有 6,878 個連結。起始佇列排除 67 筆及 1 筆已隔離的超限檔案，共 6,810 項。兩者分母不同。先處理上述 588 個對照連結，其餘按 TFDA 42 原始列號及連結順序處理。佇列代表待查項，不能當作圖片已下載的證據。
+
+### 共用圖片與含量差異
+
+在顯示上限生效前，先對所有候選逐一核對 TFDA 37、43。同一成分代碼的錠劑，只有在單一品名與劑型、單一配方列、正值 MG 和品名唯一的毫克標示一致時才參與比較。不同代碼、複方或缺值不推算。listed_mg_check 區分 different、incomplete、no_shared_code、no_difference_observed 和 not_compared。另報 unchecked_mg_records。沒有偵測到差異仍不能推定含量相同。
+
+第 138 組達伯坦錠 4.5 毫克與 9 毫克，TFDA 42 第 4129、4130 列的網址不同，原件 SHA-256 卻相同。刻印、形狀及登記含量有差異。這只能確認參照不足以區分，無法據此判定哪一方有誤。當圖片命中共用原件，且登記外觀、劑型、成分代碼集合或上述毫克數相衝突，回傳 conflicting_observations、shared_reference_conflicts 及最多十個相關列號，清空候選並 STOP。補入任一方刻印不能解除共用原件的衝突。不同原件的相似圖若有含量差異則保留警告，即使 limit=1 也不解除 STOP。
+
+維護者可用 tw_photo_rollout.py 依已核對的快照、佇列雜湊及網址分批處理，每次最多 600 個連結。預設只讀本機，檔名為「列號-從零起算的連結序號」。首次觀測與依 --pins 重播須分開存檔。借用既有 TFDA 索引時，限 --index-only 搭配 --base-graph 和先前獨立保存的 --base-fingerprint。可用 tw_photos.py fingerprint 核對。指紋包含來源目錄與圖像特徵，驗證索引一致性，無法替代原件或權利證明。來源撤回時須排除該筆再重建。

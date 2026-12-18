@@ -3,6 +3,7 @@
 import json
 import sqlite3
 from contextlib import closing
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -15,6 +16,7 @@ from pharmacy_mcp.domain.models.appearance import (
     listed_appearance,
     public_url,
     row_details,
+    tablet_mg,
     visual_key,
 )
 from pharmacy_mcp.infrastructure.storage.tw_graph import connect, metadata
@@ -61,33 +63,59 @@ def picture_hits(
 
 
 def comparison(
-    db: sqlite3.Connection, permits: list[str], *, ingredients: bool
+    db: sqlite3.Connection,
+    permits: list[str],
+    *,
+    ingredients: bool,
+    check_mg: bool = False,
 ) -> dict[str, Any]:
     """Compare literal registered forms and sets of TFDA 43 codes, not clinical equivalence."""
     products = sorted(set(permits))
     forms = set()
     code_sets = set()
+    mg: dict[str, set[Decimal]] = {}
+    assessed = 0
     incomplete = 0
     for permit in products:
+        labels = set()
+        formulas = []
         observed = set()
         missing = False
         for source, body in db.execute(
             "SELECT source,body FROM edges WHERE permit=? AND source IN (37,43)",
             (permit,),
         ):
+            attrs = json.loads(body)
             if source == 37:
-                if form := json.loads(body).get("劑型"):
+                labels.add((attrs.get("中文品名", ""), attrs.get("劑型", "")))
+                if form := attrs.get("劑型"):
                     forms.add(form)
             elif ingredients:
-                code = json.loads(body).get("成分代碼")
+                formulas.append(attrs)
+                code = attrs.get("成分代碼")
                 if isinstance(code, str) and code.strip():
                     observed.add(code)
                 else:
                     missing = True
+        if check_mg and (quantity := tablet_mg(labels, formulas)):
+            code, value = quantity
+            mg.setdefault(code, set()).add(value)
+            assessed += 1
         if missing or not observed:
             incomplete += 1
         else:
             code_sets.add(frozenset(observed))
+    difference = any(len(values) > 1 for values in mg.values())
+    strength = "not_compared"
+    if difference:
+        strength = "different"
+    elif len(products) > 1:
+        if assessed < len(products):
+            strength = "incomplete"
+        elif len(mg) == assessed:
+            strength = "no_shared_code"
+        else:
+            strength = "no_difference_observed"
     return {
         "multiple_listed_forms": len(forms) > 1,
         "ingredient_codes": "not_compared"
@@ -98,6 +126,15 @@ def comparison(
         if incomplete
         else "no_difference_observed",
         "missing_code_sets": incomplete,
+        **(
+            {
+                "different_listed_mg": difference,
+                "listed_mg_check": strength,
+                "unchecked_mg_records": len(products) - assessed,
+            }
+            if check_mg
+            else {}
+        ),
     }
 
 
@@ -117,6 +154,14 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
                 "method": "rgb8-v1",
                 "max_error_sum": MAX_DISTANCE * 192,
             }
+        codes = [
+            s for s in info["sources"] if s["id"] == 43 and not s.get("retained_from")
+        ]
+        shared: dict[str, set[tuple[int, str]]] = {}
+        for identity, photos in (hits or {}).items():
+            for item in photos:
+                shared.setdefault(item["sha256"], set()).add(identity)
+        keys: dict[tuple[int, str], tuple[str, ...]] = {}
         found = []
         others: dict[tuple[str, ...], list[tuple[int, str, dict[str, str]]]] = {}
         repeated = 0
@@ -147,6 +192,8 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
                 else:
                     repeated += 1
             pictures = hits.get((row, permit), []) if hits is not None else []
+            if pictures:
+                keys[(row, permit)] = visual_key(attrs)
             if not criteria.matches(attrs):
                 continue
             raw_by_row[row] = raw
@@ -174,8 +221,33 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
             for k, v in (hits or {}).items()
             if any(p["match"] == "same_digest" for p in v)
         }
+        blocked: set[tuple[int, str]] = set()
+        reasons = set()
+        visible = {(r, p) for _, r, p, _, _ in found}
+        for identities in shared.values():
+            if len(identities) < 2 or not identities.intersection(visible | exact):
+                continue
+            facts = comparison(
+                db, [p for _, p in identities], ingredients=bool(codes), check_mg=True
+            )
+            issues = set()
+            if len({keys.get(k) for k in identities}) != 1:
+                issues.add("appearance")
+            if facts["different_listed_mg"]:
+                issues.add("listed_mg")
+            if facts["ingredient_codes"] == "different":
+                issues.add("ingredient_codes")
+            if facts["multiple_listed_forms"]:
+                issues.add("form")
+            if issues:
+                reasons.update(issues)
+                blocked.update(identities)
         if catalog is not None:
             catalog["same_digest_permits"] = len({permit for _, permit in exact})
+            catalog["shared_reference_conflicts"] = sorted(reasons)
+            catalog["conflicting_tfda42"] = sorted(row for row, _ in blocked)[:10]
+        if blocked:
+            found.clear()
         # Never let a near neighbour win when contrary markings eliminated the original.
         if exact and not exact.issubset({(r, p) for _, r, p, _, _ in found}):
             found.clear()
@@ -186,12 +258,14 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
                 for row, permit, attrs in others.get(key, []):
                     found.append((MAX_DISTANCE * 192 + 1, row, permit, attrs, []))
         # Include form disagreements outside the display limit. Missing values cannot establish agreement.
-        codes = [
-            s for s in info["sources"] if s["id"] == 43 and not s.get("retained_from")
-        ]
-        if found:
+        if found or blocked:
             sources.extend(codes)
-        checks = comparison(db, [item[2] for item in found], ingredients=bool(codes))
+        checks = comparison(
+            db,
+            [item[2] for item in found] + [p for _, p in blocked],
+            ingredients=bool(codes),
+            check_mg=True,
+        )
         candidates = []
         for _, row, permit, attrs, pictures in sorted(found)[: min(limit, 10)]:
             names = db.execute(
