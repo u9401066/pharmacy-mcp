@@ -72,7 +72,7 @@ class Appearance(Strict):
         if self.reverse and (self.imprint, self.reverse) not in (marks, marks[::-1]):
             return False
         return (not self.shape or self.shape == attrs["形狀"]) and (
-            not self.color or self.color == attrs["顏色"]
+            not self.color or self.color in attrs["顏色"].split(";;;")
         )
 
 
@@ -118,6 +118,63 @@ def public_url(attrs: dict[str, str]) -> str | None:
     ):
         return url
     return None
+
+
+INVARIANT_FIELDS = ("形狀", "刻痕", "外觀尺寸", "標註一", "標註二")
+
+
+def link_list(attrs: dict[str, str]) -> tuple[str, ...]:
+    """Return only complete TFDA URL lists, with no implied order or view."""
+    value = attrs.get("外觀圖檔連結", "")
+    if not value:
+        return ()
+    urls = value.split(";;;")
+    if (
+        len(urls) > 16
+        or len(set(urls)) != len(urls)
+        or not all(public_url({"外觀圖檔連結": url}) for url in urls)
+    ):
+        return ()
+    return tuple(urls)
+
+
+def listed_appearance(raw: dict[str, str]) -> dict[str, str] | None:
+    """Only row-level observations. Never zip colors, links or markings by position."""
+    legacy = aligned(raw)
+    if legacy is not None:
+        return legacy
+    if not all(isinstance(raw.get(k), str) for k in FIELDS):
+        return None
+    if raw["外觀圖檔連結"] and not link_list(raw):
+        return None
+    result = raw.copy()
+    for k in (*INVARIANT_FIELDS, "顏色"):
+        tokens = raw[k].split(";;;")
+        if len(tokens) > 16 or any(";" in v or v.strip() != v for v in tokens):
+            return None
+        values = sorted(set(tokens))
+        if len(values) > 1 and (k != "顏色" or "" in values):
+            return None
+        result[k] = ";;;".join(values)
+    return result
+
+
+def row_details(raw: dict[str, str], attrs: dict[str, str]) -> dict[str, object]:
+    """Expose unassigned evidence without suggesting a particular colored side."""
+    urls = link_list(raw)
+    details: dict[str, object] = {}
+    if len(urls) > 1:
+        details.update(source_links=list(urls[:3]), source_link_count=len(urls))
+    if ";" in raw["顏色"]:
+        details["color_as_listed"] = raw["顏色"]
+    if ";" in attrs["顏色"]:
+        details.update(color=None, listed_colors=attrs["顏色"].split(";;;"))
+    repeated = {k: raw[k] for k in INVARIANT_FIELDS if ";" in raw[k]}
+    if repeated:
+        details["repeated_as_listed"] = repeated
+    if aligned(raw) is None:
+        details["association"] = "row_only"
+    return details
 
 
 class PhotoRecord(Strict):

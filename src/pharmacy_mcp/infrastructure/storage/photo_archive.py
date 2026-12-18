@@ -18,7 +18,8 @@ from pharmacy_mcp.domain.models.appearance import (
     Signature,
     Strict,
     aligned,
-    public_url,
+    link_list,
+    listed_appearance,
 )
 from pharmacy_mcp.infrastructure.storage.appearance import library
 from pharmacy_mcp.infrastructure.storage.tw_graph import connect, metadata
@@ -167,10 +168,17 @@ def build(
                     "SELECT body FROM edges JOIN listed ON listed.id=edges.permit WHERE source=42 AND row_no=? AND permit=?",
                     (ref.row, ref.permit),
                 ).fetchall()
-                if len(rows) != 1 or (attrs := aligned(json.loads(rows[0][0]))) is None:
+                if (
+                    len(rows) != 1
+                    or (attrs := listed_appearance(json.loads(rows[0][0]))) is None
+                ):
                     raise ValueError("Unknown, unlisted or unaligned appearance.")
-                if ref.source == "tfda42" and ref.locator != public_url(attrs):
+                if ref.source == "tfda42" and ref.locator not in link_list(attrs):
                     raise ValueError("Source link mismatch.")
+                if ref.source == "original" and aligned(json.loads(rows[0][0])) is None:
+                    raise ValueError(
+                        "Do not associate a capture with an unassigned row."
+                    )
                 data = read_image(source_file)
                 result = signature(data)
                 if result.sha256 != ref.sha256:

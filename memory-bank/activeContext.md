@@ -4,9 +4,11 @@ Updated: 2026-12-18
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[第三批](../docs/appearance.md#tablet-plan)整列線索不等於單一外觀。5,270 筆舊範圍維持原口徑，6,382 筆可查整列屬擴大範圍。勿按順序配對欄位，單一候選仍 STOP。
+
 [圖片第二批](../docs/appearance.md#visual-cases)為本機參照。此工作區 .cache/visual2/graph.db 可指定新索引，原 r12 路徑仍是四圖版。SqueezeNet 只作離線對照。重新取得、核可及撤回需分開管理。
 
-目前 [TFDA 42](../docs/appearance.md#conflicts) 5,270 列對齊，3,567 列有刻印。查詢須保留劑型及成分代碼差異提示，未對齊刻印另記。先前 4,716 列為凍結基線。
+第二批 [TFDA 42](../docs/appearance.md#conflicts) 5,270 列對齊，3,567 列有刻印。查詢須保留劑型及成分代碼差異提示，未對齊刻印另記。先前 4,716 列為凍結基線。
 
 [PL T20 回歸](../docs/appearance.md#replay)原圖回查必須補入相同外觀列，庫外圖拒絕硬選第一名。受控模型成績不適用於圖片。
 

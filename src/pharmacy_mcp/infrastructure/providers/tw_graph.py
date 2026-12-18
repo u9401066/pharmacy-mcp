@@ -68,6 +68,10 @@ class TaiwanGraphProvider:
                     alerts.append(
                         "候選列名有不同劑型。不得由外觀選定劑型、推算釋放方式或推定可替代。"
                     )
+                if data["row_only_matches"]:
+                    alerts.append(
+                        "部分候選僅核對整列外觀。顏色、照片和刻印無逐項關係，不推定正反面、不同顏色同時存在或同一規格。"
+                    )
                 if data["excluded_with_imprint"]:
                     alerts.append(
                         "另有未對齊列含輸入刻印，未驗證其餘條件。候選不完整。"

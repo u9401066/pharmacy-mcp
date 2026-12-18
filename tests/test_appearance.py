@@ -575,3 +575,108 @@ def test_intake_all_missing_keeps_audit_without_installable_batch(graph):
     status = json.loads((dest / "status.json").read_bytes())
     assert status["planned"] == 1 and status["accepted"] == 0
     assert status["excluded"][0]["reason"] == "missing_or_unreadable"
+
+
+def replace_appearance(graph, row, **fields):
+    with closing(sqlite3.connect(graph)) as db:
+        value = json.loads(
+            db.execute(
+                "SELECT body FROM edges WHERE source=42 AND row_no=?", (row,)
+            ).fetchone()[0]
+        )
+        value.update(fields)
+        db.execute(
+            "UPDATE edges SET body=? WHERE source=42 AND row_no=?",
+            (json.dumps(value), row),
+        )
+        db.commit()
+    return value
+
+
+def test_row_level_colors_and_links_are_never_zipped(graph):
+    from pharmacy_mcp.domain.models.appearance import listed_appearance
+
+    url2 = URL.replace("aaaa", "bbbb")
+    raw = replace_appearance(
+        graph, 1, 顏色="藍;;;透明", 外觀圖檔連結=URL + ";;;" + url2
+    )
+    for color in ("藍", "透明"):
+        result = search(graph, Appearance(imprint="B", color=color), 3)
+        entry = result["results"][0]
+        assert entry["association"] == "row_only" and entry["color"] is None
+        assert entry["color_as_listed"] == "藍;;;透明" and entry["listed_colors"] == [
+            "藍",
+            "透明",
+        ]
+        assert entry["source_link"] is None and entry["source_links"] == [URL, url2]
+        assert result["row_only_matches"] == 1 and result["action"] == "STOP"
+    assert search(graph, Appearance(imprint="B", color="綠"), 3)["match_count"] == 0
+    for malformed in (URL + ";;;https://example.com", URL + ";;;" + URL, URL + ";;;"):
+        assert listed_appearance({**raw, "外觀圖檔連結": malformed}) is None
+    for color in ("白;;;", "白;;; 透明", "白;;透明"):
+        assert listed_appearance({**raw, "顏色": color}) is None
+    with pytest.raises(ValueError):
+        ingest(graph, frame())
+    ingest(
+        graph,
+        frame(),
+        source="tfda42",
+        license="unverified",
+        view="source",
+        locator=url2,
+    )
+    result = search(graph, Appearance(photo=signature(frame())), 1)
+    assert result["results"][0]["association"] == "row_only"
+
+
+def test_repeated_attributes_do_not_authorize_positional_pairs(graph):
+    from pharmacy_mcp.domain.models.appearance import listed_appearance
+
+    raw = replace_appearance(
+        graph, 1, 形狀="圓形;;;圓形", 標註一="AB;;;AB", 顏色="白;;;粉"
+    )
+    entry = search(graph, Appearance(imprint="AB", reverse="B"), 3)["results"][0]
+    assert entry["repeated_as_listed"]["標註一"] == "AB;;;AB"
+    for k in ("形狀", "刻痕", "外觀尺寸", "標註一", "標註二"):
+        assert listed_appearance({**raw, k: "X;;;Y"}) is None
+    replace_appearance(graph, 1, 標註一="H1;;;H2")
+    for criteria in [Appearance(imprint="H1", reverse="H2"), Appearance(imprint="H2")]:
+        result = search(graph, criteria, 1)
+        assert result["resolution"] == "unresolved_appearance" and result[
+            "unresolved_tfda42"
+        ] == [1]
+        assert result["match_count"] == 0 and result["action"] == "STOP"
+
+
+def test_frozen_tablet_challenge_counts_and_members():
+    import runpy
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    selection = runpy.run_path(str(root / "scripts/tw_photo_plan.py"))
+    assert selection["title_strength"]("測試錠１０毫克")[1] == 10
+    for text in ("0.5MG/5ML", "錠 5mg+2mg", "不明", "10%"):
+        assert selection["title_strength"](text) is None
+    data = root / "docs/architecture/audits/tw-tablet-20261218"
+    report = json.loads((data / "plan.json").read_bytes())
+    groups = (data / "cases.jsonl").read_bytes()
+    assert hashlib.sha256(groups).hexdigest() == report["cases_sha256"]
+    assert (
+        len(report["unresolved"]) == 26
+        and sum(map(len, report["recovered_by_field"].values())) == 1112
+    )
+    assert report["counts"]["eligible_rows"] + len(report["unresolved"]) == 6408
+    assert (
+        report["counts"]["base_missing"] == 5199 and report["counts"]["queued"] == 6810
+    )
+    for g in map(json.loads, groups.splitlines()):
+        a, b = g["members"]
+        assert a["locator"] != b["locator"]
+        if g["kind"] == "different_mg":
+            assert (
+                a["ingredient_code"] == b["ingredient_code"]
+                and a["listed_mg"] != b["listed_mg"]
+            )
+            assert a["permit"] != b["permit"] and a["form"] == b["form"]
+        else:
+            assert g["kind"] == "same_permit" and a["permit"] == b["permit"]

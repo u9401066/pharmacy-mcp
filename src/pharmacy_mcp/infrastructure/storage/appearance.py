@@ -12,7 +12,9 @@ from pharmacy_mcp.domain.models.appearance import (
     PhotoRecord,
     Signature,
     aligned,
+    listed_appearance,
     public_url,
+    row_details,
     visual_key,
 )
 from pharmacy_mcp.infrastructure.storage.tw_graph import connect, metadata
@@ -117,29 +119,37 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
             }
         found = []
         others: dict[tuple[str, ...], list[tuple[int, str, dict[str, str]]]] = {}
-        repeated: dict[int, str] = {}
-        pending = 0
+        repeated = 0
+        raw_by_row: dict[int, dict[str, str]] = {}
+        row_only = set()
+        pending: list[int] = []
         excluded = 0
         total = 0
         for row, permit, body in db.execute(ROWS):
             total += 1
             raw = json.loads(body)
-            attrs = aligned(raw)
+            attrs = listed_appearance(raw)
             if attrs is None:
                 excluded += 1
-                # Count one literal observation only. Never create pairs from arrays.
-                if criteria.imprint and any(
-                    isinstance(raw.get(side), str)
-                    and criteria.imprint in raw[side].split(";;;")
+                # Count either literal observation only. Never create pairs from arrays.
+                if any(
+                    mark
+                    and isinstance(raw.get(side), str)
+                    and mark in raw[side].split(";;;")
+                    for mark in (criteria.imprint, criteria.reverse)
                     for side in ("標註一", "標註二")
                 ):
-                    pending += 1
+                    pending.append(row)
                 continue
-            if raw["顏色"] != attrs["顏色"]:
-                repeated[row] = raw["顏色"]
+            if attrs is not raw:
+                if aligned(raw) is None:
+                    row_only.add(row)
+                else:
+                    repeated += 1
             pictures = hits.get((row, permit), []) if hits is not None else []
             if not criteria.matches(attrs):
                 continue
+            raw_by_row[row] = raw
             if hits is not None and not pictures:
                 others.setdefault(visual_key(attrs), []).append((row, permit, attrs))
                 continue
@@ -201,7 +211,7 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
                     "more_labels": len(names) > 3,
                     "imprints": [attrs["標註一"], attrs["標註二"]],
                     "color": attrs["顏色"],
-                    **({"color_as_listed": repeated[row]} if row in repeated else {}),
+                    **row_details(raw_by_row[row], attrs),
                     "forms": list(dict.fromkeys(n[2] for n in names[:3] if n[2])),
                     "shape": attrs["形狀"],
                     "score_line": attrs["刻痕"],
@@ -218,6 +228,8 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
             if found
             else "conflicting_observations"
             if hits
+            else "unresolved_appearance"
+            if pending
             else "no_match"
         )
         return {
@@ -228,8 +240,11 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
             "scope": "listed",
             "listed_rows": total,
             "excluded_unaligned": excluded,
-            "repeated_color_rows": len(repeated),
-            "excluded_with_imprint": pending,
+            "repeated_color_rows": repeated,
+            "row_only_records": len(row_only),
+            "row_only_matches": sum(row in row_only for _, row, *_ in found),
+            "excluded_with_imprint": len(pending),
+            "unresolved_tfda42": pending[:3],
             **checks,
             "resolution": resolution,
             "match_count": len(found),
