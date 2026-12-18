@@ -41,7 +41,7 @@ def main() -> None:
             cmd.add_argument(
                 "--base-graph",
                 type=Path,
-                help="Include an earlier TFDA archive with original objects on this same snapshot.",
+                help="Include a same-snapshot TFDA archive with original objects or a pinned index.",
             )
             cmd.add_argument(
                 "--index-only",

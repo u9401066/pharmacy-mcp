@@ -1,0 +1,91 @@
+{
+  "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3",
+  "features": "dcc942ac4c37230daee8ecd28e0979ab5270572177d3efd9cb15e9027b18a6e3",
+  "images": 631,
+  "checks": [
+    {
+      "case": "multiple_colors",
+      "resolution": "candidate_only",
+      "action": "STOP",
+      "count": 1,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": []
+    },
+    {
+      "case": "multiple_links",
+      "resolution": "candidate_only",
+      "action": "STOP",
+      "count": 1,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": []
+    },
+    {
+      "case": "unresolved",
+      "resolution": "unresolved_appearance",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": []
+    },
+    {
+      "case": "different_strengths",
+      "resolution": "ambiguous",
+      "action": "STOP",
+      "count": 23,
+      "truncated": true,
+      "mg_difference": true,
+      "reference_conflicts": []
+    },
+    {
+      "case": "different_form_codes",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "form",
+        "ingredient_codes"
+      ]
+    },
+    {
+      "case": "shared",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": true,
+      "reference_conflicts": [
+        "appearance",
+        "listed_mg"
+      ]
+    },
+    {
+      "case": "shared_first_mark",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": true,
+      "reference_conflicts": [
+        "appearance",
+        "listed_mg"
+      ]
+    },
+    {
+      "case": "shared_second_mark",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": true,
+      "reference_conflicts": [
+        "appearance",
+        "listed_mg"
+      ]
+    }
+  ]
+}

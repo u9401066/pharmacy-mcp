@@ -897,3 +897,91 @@ def test_distinct_mg_duplicate_never_scores_as_good_retrieval():
     assert classify("different_mg", False, 769, 768) == "separated"
     totals = script["summary"]([{"kind": "different_mg", "missing": [[123, 0]]}])
     assert totals["different_mg"]["rgb8"] == {"incomplete": 1}
+
+
+def test_tablet_audit_accounts_for_every_planned_link_and_preserves_conflicts():
+    import runpy
+    from pathlib import Path
+
+    from pharmacy_mcp.infrastructure.storage.photo_archive import Batch
+
+    script = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/tw_tablet_pairs.py")
+    )
+    root = script["ROOT"]
+    plan = json.loads((root / "plan.json").read_bytes())
+    data = (root / "batch.json").read_bytes()
+    batch = Batch.model_validate_json(data)
+    status = json.loads((root / "status.json").read_bytes())
+    report = json.loads((root / "pairs.json").read_bytes())
+    replay = json.loads((root / "stdio.json").read_bytes())
+    cases = (root / "cases.jsonl").read_bytes()
+    assert (
+        batch.snapshot
+        == plan["snapshot"]
+        == status["snapshot"]
+        == report["snapshot"]
+        == replay["snapshot"]
+    )
+    assert (
+        hashlib.sha256(data).hexdigest()
+        == status["batch_sha256"]
+        == report["batch_sha256"]
+    )
+    assert (
+        hashlib.sha256(cases).hexdigest()
+        == plan["cases_sha256"]
+        == report["cases_sha256"]
+    )
+    refs = {r.locator: r for r in batch.records}
+    excluded = {r["locator"]: r for r in status["issues"]}
+    assert len(refs) == len(batch.records) == status["accepted"]
+    assert len(excluded) == len(status["issues"]) == status["planned"] - len(refs)
+    assert replay["images"] == plan["counts"]["base_indexed"] + len(refs)
+    assert all(
+        r.license == "unverified" and r.source == "tfda42" for r in refs.values()
+    )
+    assert len(report["results"]) == 294
+    for i, (group, result) in enumerate(
+        zip(map(json.loads, cases.splitlines()), report["results"], strict=True), 1
+    ):
+        assert result["case"] == i and group["kind"] == result["kind"]
+        missing = []
+        for item in group["members"]:
+            url = item["locator"]
+            if url in refs:
+                ref = refs.pop(url)
+                assert (ref.row, ref.permit) == (item["row"], item["permit"])
+            else:
+                issue = excluded.pop(url)
+                assert issue["reason"] and issue["next"]
+                missing.append([item["row"], item["part"]])
+        assert result.get("missing", []) == missing
+        if missing:
+            assert "rgb8" not in result and "squeezenet" not in result
+        else:
+            for method, key, limit in (
+                ("rgb8", "rgb_error_sum", 768),
+                ("squeezenet", "cosine_distance_ppm", 50000),
+            ):
+                assert result[method] == script["classify"](
+                    group["kind"], result["same_pixels"], result[key], limit
+                )
+    assert not refs and not excluded
+    assert report["summary"] == script["summary"](report["results"])
+    assert report["results"][137]["same_pixels"]
+    assert len(replay["checks"]) == 8 and all(
+        r["action"] == "STOP" for r in replay["checks"]
+    )
+    shared = [r for r in replay["checks"] if r["case"].startswith("shared")]
+    assert len(shared) == 3 and all(
+        r["mg_difference"]
+        and r["count"] == 0
+        and r["resolution"] == "conflicting_observations"
+        for r in shared
+    )
+    other = next(r for r in replay["checks"] if r["case"] == "different_form_codes")
+    assert other["count"] == 0 and set(other["reference_conflicts"]) == {
+        "form",
+        "ingredient_codes",
+    }

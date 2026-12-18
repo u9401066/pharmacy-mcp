@@ -1,4 +1,4 @@
-"""Run seven fixed appearance safety cases through the local agent plugin."""
+"""Run eight fixed appearance safety cases through the local agent plugin."""
 
 import argparse
 import asyncio
@@ -27,8 +27,8 @@ async def verify(graph, folder):
     config["env"]["PHARMACY_MCP_TW_GRAPH_PATH"] = str(graph.absolute())
     config["command"] = str(Path(sys.executable).parent / config["command"])
 
-    def photo(n):
-        sig = signature(read_image(folder / f"{n}-0"))
+    def photo(n, part=0):
+        sig = signature(read_image(folder / f"{n}-{part}"))
         if not any(r.row == n and r.sha256 == sig.sha256 for r in catalog.records):
             raise ValueError("Not an indexed reference.")
         return sig.model_dump()
@@ -36,11 +36,15 @@ async def verify(graph, folder):
     shared = photo(4129)
     if shared != photo(4130):
         raise ValueError("Recheck changed source pair.")
+    other = photo(366, 1)
+    if other != photo(4010) or other != photo(5529, 1):
+        raise ValueError("Recheck changed reference across three permits.")
     cases = [
         ("multiple_colors", {"imprint": "YSP BTCp", "color": "透明"}),
         ("multiple_links", {"imprint": "T P 602", "color": "棕"}),
         ("unresolved", {"imprint": "H2"}),
         ("different_strengths", {"photo": photo(240)}),
+        ("different_form_codes", {"photo": other}),
         ("shared", {"photo": shared}),
         ("shared_first_mark", {"photo": shared, "imprint": "4 5"}),
         ("shared_second_mark", {"photo": shared, "imprint": "9"}),
@@ -87,6 +91,16 @@ async def verify(graph, folder):
                     and attrs["same_digest_permits"] >= 2
                     and {"appearance", "listed_mg"} <= set(reasons)
                     and page["different_listed_mg"]
+                    and "TFDA export 43" in source_ids
+                )
+            elif case == "different_form_codes":
+                passed = (
+                    page["resolution"] == "conflicting_observations"
+                    and not page["results"]
+                    and page["match_count"] == 0
+                    and attrs["same_digest_permits"] == 3
+                    and {"form", "ingredient_codes"} <= set(reasons)
+                    and {366, 4010, 5529} <= set(attrs["conflicting_tfda42"])
                     and "TFDA export 43" in source_ids
                 )
             elif case == "different_strengths":

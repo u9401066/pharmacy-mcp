@@ -222,3 +222,61 @@ uv run --locked python scripts/tw_photo_plan.py .cache/tw/r12.db .cache/new-tabl
 第 138 組達伯坦錠 4.5 毫克與 9 毫克，TFDA 42 第 4129、4130 列的網址不同，原件 SHA-256 卻相同。刻印、形狀及登記含量有差異。這只能確認參照不足以區分，無法據此判定哪一方有誤。當圖片命中共用原件，且登記外觀、劑型、成分代碼集合或上述毫克數相衝突，回傳 conflicting_observations、shared_reference_conflicts 及最多十個相關列號，清空候選並 STOP。補入任一方刻印不能解除共用原件的衝突。不同原件的相似圖若有含量差異則保留警告，即使 limit=1 也不解除 STOP。
 
 維護者可用 tw_photo_rollout.py 依已核對的快照、佇列雜湊及網址分批處理，每次最多 600 個連結。預設只讀本機，檔名為「列號-從零起算的連結序號」。首次觀測與依 --pins 重播須分開存檔。借用既有 TFDA 索引時，限 --index-only 搭配 --base-graph 和先前獨立保存的 --base-fingerprint。可用 tw_photos.py fingerprint 核對。指紋包含來源目錄與圖像特徵，驗證索引一致性，無法替代原件或權利證明。來源撤回時須排除該筆再重建。
+
+<a id="tablet-results"></a>
+
+## 台灣錠劑圖片實測與缺口
+
+2026-12-18 核對 588 個 TFDA 42 連結。[收錄清單](architecture/audits/tw-tablet-20261218/batch.json)列 564 筆、561 份不同檔案，橫跨 479 列。[未收錄清單](architecture/audits/tw-tablet-20261218/status.json)保留 18 筆超過 20,000,000 bytes、6 筆不符單幅及尺寸限制，附列號、網址及下一步。公開項目限來源、雜湊及查核結果。原圖授權均為 unverified，不派送原件或特徵向量。
+
+| 同一 r12 口徑 | 收錄前 | 收錄後 |
+|---|---:|---:|
+| 舊版單圖連結 | 67 / 5,266 (1.27%) | 447 / 5,266 (8.49%) |
+| 含多圖的全部可查連結 | 67 / 6,878 (0.97%) | 631 / 6,878 (9.17%) |
+| 至少一張圖片已收錄的來源列 | 67 / 6,378 (1.05%) | 546 / 6,378 (8.56%) |
+
+合併後本機索引含 616 份不同檔案。6,247 個連結仍未入庫，其中 6,222 個尚未處理，24 個為本批限制，另有原第 1947 列。多圖列只取得其一即可計入列涵蓋率。這些分母限 r12 已列且可用的 TFDA 42 外觀資料，不代表全台全部藥證。
+
+[逐例距離與結果](architecture/audits/tw-tablet-20261218/pairs.json)沿用第二批的整圖前處理、RGB8 與 SqueezeNet 門檻，逐對量測兩張圖是否落入相似範圍。以下只在雙方均取得的配對計算，無資料者另列。
+
+| 對照 | 計畫 | 不完整 | RGB8 門檻內 | SqueezeNet 門檻內 |
+|---|---:|---:|---:|---:|
+| 同證雙圖，排除相同像素（本次 0 組） | 100 | 15 | 3 / 85 (3.53%) | 3 / 85 (3.53%) |
+| 同成分不同含量，含 1 組相同像素 | 194 | 7 | 38 / 187 (20.32%) | 64 / 187 (34.22%) |
+
+同證組兩種方法均命中第 259、294 組，另各命中不同的一組。不同含量落入相似範圍是應揭露的風險。相似度無法可靠區分同證、不同含量、拍攝方式與版面。這是定向配對，沒有驗證使用者手機照片或全庫排名，不能推算臨床誤認率。維持本機 RGB8 僅作候選線索，SqueezeNet 僅做離線對照。
+
+[八例 MCP stdio 重播](architecture/audits/tw-tablet-20261218/stdio.json)均為 partial、STOP。樂壓定 4、6 毫克兩個參照的 RGB8 差值總和 257。以第 240 列查詢共有 23 個候選，僅顯示一筆仍提示含量有異。達伯坦共圖三次查詢均未列候選。另有第 366、4010、5529 列跨三張藥證共用一份檔案，登記劑型與成分代碼集合不同，同樣停查。這些結果來自外掛實際工具呼叫，尚未測試不同宿主能否正確解讀或節省 token。
+
+### 重播本批
+
+以同一 r12 快照、上述第二批的 next.db 和 net.onnx 開始，在有權限的隔離目錄執行。先重建來源佇列，再按原件 SHA-256 收錄。若已取得原圖可移除 --fetch。只放入本輪第三批原件，避免與其他版本混用。使用實際觀測日，新報表內的日期允許不同。退出碼 2 表示有未收錄項，重播時僅接受凍結批次之外的連結被跳過。下列檢查有其他失敗就中止。
+
+```bash
+set -e
+d=docs/architecture/audits/tw-tablet-20261218
+work=.cache/tablet-replay
+base=.cache/visual-replay
+mkdir -m 700 "$work"
+ln -s "$PWD/.cache/tw/r12.db" "$work/graph.db"
+uv run --locked python scripts/tw_photo_plan.py "$work/graph.db" "$work/plan"
+cmp "$d/cases.jsonl" "$work/plan/cases.jsonl"
+uv run --locked --extra images python scripts/tw_photo_rollout.py "$work/graph.db" "$work/plan/queue.jsonl" "$work/rows" "$work/new" --count 588 --fetch --pins "$d/batch.json" --observed "$(date -u +%F)" || test "$?" = 2
+uv run --locked python - "$d" "$work/new" <<'PY'
+import json, sys
+from pathlib import Path
+a,b = map(Path, sys.argv[1:])
+def entries(p):
+    return [{k:v for k,v in r.items() if k != "observed"} for r in json.loads((p/"batch.json").read_bytes())["records"]]
+issues = json.loads((b/"status.json").read_bytes())["issues"]
+if entries(a) != entries(b) or any(r["reason"] != "not_in_frozen_batch" for r in issues):
+    raise SystemExit("Review intake changes before rebuilding.")
+PY
+uv run --locked --extra images python scripts/tw_photos.py build "$work/graph.db" "$d/batch.json" "$work/rows" --link-files --index-only --base-graph "$base/next.db" --base-fingerprint fc344af2686603b3f592576b2a516a69c032c7e868a6fda488c0e895d97fccb9 > "$work/receipt.json"
+uv run --locked --extra images python scripts/tw_tablet_stdio.py "$work/graph.db" "$work/rows" > "$work/stdio.json"
+cmp "$work/stdio.json" "$d/stdio.json"
+uv run --locked --extra images --with numpy==2.5.5 --with onnx==1.23.2 --with onnxruntime==1.32.0 python scripts/tw_tablet_pairs.py "$work/rows" "$d/batch.json" "$base/net.onnx" > "$work/pairs.json"
+cmp "$work/pairs.json" "$d/pairs.json"
+```
+
+只有透過驗收的本機索引才指定 PHARMACY_MCP_TW_GRAPH_PATH="$work/graph.db"。既有圖庫、安裝預設與來源授權不受影響。下一批自 --start 588 起，另建目錄、不套用本批的 --pins。凍結批次的失敗項須另案核對。
