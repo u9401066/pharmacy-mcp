@@ -14,6 +14,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 雙面刻印用 `{"intent":"appearance","query":"appearance","context":{"imprint":"C75","reverse":"A100"}}`。可選本機圖片比對。單一候選仍須核對原包裝，不能據此服用。
 
+[兩種藥都刻 PL T20](docs/appearance.md#replay)。只收錄一張照片也要保留另一個外觀相同的品項。
+
 核對藥品身分先用 `{"intent":"identify","query":"衛署藥製字第０４９７１９號"}`。名稱只能列出消歧線索，單筆命中也不自選藥證。見 [TW Core 輸出與 HL7 驗證紀錄](docs/fhir.md#identity-export)。
 
 [四宿主身分查詢實測](docs/agent-evaluation.md#identity-replay)用同一本機模型做四題配對，分開記錄有證據的回答、無依據選擇、拒答與 token。尚無臨床錯藥率下降的證據。

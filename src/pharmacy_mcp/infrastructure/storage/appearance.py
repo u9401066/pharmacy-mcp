@@ -12,6 +12,7 @@ from pharmacy_mcp.domain.models.appearance import (
     Signature,
     public_url,
     single,
+    visual_key,
 )
 from pharmacy_mcp.infrastructure.storage.tw_graph import connect, metadata
 
@@ -73,6 +74,7 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
                 "max_error_sum": MAX_DISTANCE * 192,
             }
         found = []
+        others: dict[tuple[str, ...], list[tuple[int, str, dict[str, str]]]] = {}
         excluded = 0
         total = 0
         for row, permit, body in db.execute(ROWS):
@@ -82,7 +84,10 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
                 excluded += 1
                 continue
             pictures = hits.get((row, permit), []) if hits is not None else []
-            if (hits is not None and not pictures) or not criteria.matches(attrs):
+            if not criteria.matches(attrs):
+                continue
+            if hits is not None and not pictures:
+                others.setdefault(visual_key(attrs), []).append((row, permit, attrs))
                 continue
             pictures.sort(
                 key=lambda p: (
@@ -108,6 +113,12 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
         # Never let a near neighbour win when contrary markings eliminated the original.
         if exact and not exact.issubset({(r, p) for _, r, p, _, _ in found}):
             found.clear()
+        # A sparse library cannot rule out another listing with the same appearance.
+        direct = len(found)
+        if hits:
+            for key in {visual_key(entry[3]) for entry in found}:
+                for row, permit, attrs in others.get(key, []):
+                    found.append((MAX_DISTANCE * 192 + 1, row, permit, attrs, []))
         candidates = []
         for _, row, permit, attrs, pictures in sorted(found)[: min(limit, 10)]:
             names = db.execute(
@@ -117,6 +128,11 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
             candidates.append(
                 {
                     "tfda42": row,
+                    "basis": "photo"
+                    if pictures
+                    else "same_listed_appearance"
+                    if hits is not None
+                    else "markings",
                     "tfda37": [n[0] for n in names[:3]],
                     "labels": list(dict.fromkeys(n[1] for n in names[:3])),
                     "more_labels": len(names) > 3,
@@ -149,6 +165,7 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
             "excluded_unaligned": excluded,
             "resolution": resolution,
             "match_count": len(found),
+            "additional_lookalikes": len(found) - direct,
             "truncated": len(candidates) < len(found),
             "results": candidates,
             "action": "STOP",

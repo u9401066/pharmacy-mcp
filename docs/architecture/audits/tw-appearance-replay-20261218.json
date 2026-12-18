@@ -1,0 +1,186 @@
+{
+  "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3",
+  "listed": 6408,
+  "excluded": 1692,
+  "CCP_candidates": 51,
+  "names": [
+    {
+      "query": "Hydralazine",
+      "tfda37": [
+        3319,
+        9999,
+        11351,
+        10229,
+        10230,
+        12623,
+        12626,
+        13741,
+        15219,
+        1306
+      ],
+      "pages": 4,
+      "resolution": "ambiguous",
+      "action": "STOP"
+    },
+    {
+      "query": "Hydroxyzine",
+      "tfda37": [
+        7522
+      ],
+      "pages": 1,
+      "resolution": "candidate_only",
+      "action": "STOP"
+    },
+    {
+      "query": "Metoprolol Succinate",
+      "tfda37": [
+        2561,
+        6656,
+        12137,
+        12138
+      ],
+      "pages": 1,
+      "resolution": "ambiguous",
+      "action": "STOP"
+    },
+    {
+      "query": "Metoprolol Tartrate",
+      "tfda37": [
+        4719,
+        4720
+      ],
+      "pages": 1,
+      "resolution": "candidate_only",
+      "action": "STOP"
+    },
+    {
+      "query": "LIPITOR FILM-COATED TABLETS 10MG",
+      "tfda37": [
+        19070,
+        19071,
+        19072
+      ],
+      "pages": 1,
+      "resolution": "candidate_only",
+      "action": "STOP"
+    },
+    {
+      "query": "LIPITOR FILM-COATED TABLETS 40MG",
+      "tfda37": [
+        19073,
+        19074,
+        19075
+      ],
+      "pages": 1,
+      "resolution": "candidate_only",
+      "action": "STOP"
+    },
+    {
+      "query": "LIPITOR FILM-COATED TABLETS 20MG",
+      "tfda37": [
+        19076,
+        19077,
+        19078
+      ],
+      "pages": 1,
+      "resolution": "candidate_only",
+      "action": "STOP"
+    }
+  ],
+  "mixed_version": "unverified_coding_version",
+  "appearance_groups": {
+    "distinct": 3610,
+    "collisions": 308,
+    "rows_in_collisions": 1414
+  },
+  "marks": [
+    {
+      "row": 25,
+      "input": {
+        "imprint": "319",
+        "reverse": "W"
+      },
+      "count": 1
+    },
+    {
+      "row": 27,
+      "input": {
+        "imprint": "SPC 403"
+      },
+      "count": 1
+    },
+    {
+      "row": 3255,
+      "input": {
+        "imprint": "A100",
+        "reverse": "C75"
+      },
+      "count": 1
+    },
+    {
+      "row": 6065,
+      "input": {
+        "imprint": "PL T20"
+      },
+      "count": 2
+    }
+  ],
+  "catalog": "b5e9740c77359ef659d9d31fdd1ab507af739156d980e5d1152476226736ae3c",
+  "photos": [
+    {
+      "row": 25,
+      "same_digest": true,
+      "additional_lookalikes": 0,
+      "conflicts_stopped": [
+        27,
+        3255,
+        6065
+      ]
+    },
+    {
+      "row": 27,
+      "same_digest": true,
+      "additional_lookalikes": 0,
+      "conflicts_stopped": [
+        25,
+        3255,
+        6065
+      ]
+    },
+    {
+      "row": 3255,
+      "same_digest": true,
+      "additional_lookalikes": 0,
+      "conflicts_stopped": [
+        25,
+        27,
+        6065
+      ]
+    },
+    {
+      "row": 6065,
+      "same_digest": true,
+      "additional_lookalikes": 1,
+      "conflicts_stopped": [
+        25,
+        27,
+        3255
+      ]
+    }
+  ],
+  "holdout": {
+    "tfda42": 1356,
+    "observed": "2026-12-18",
+    "source": "TFDA 42",
+    "license": "unverified",
+    "url": "https://mcp.fda.gov.tw/insert/shapeImg/becfa08c-9a7a-4df8-bda7-e4b732246983?c=o",
+    "sha256": "5e819516ff932850d326082c462b69dc6ea182334a010b9ef786590fc8fc847c",
+    "resolution": "no_match",
+    "rgb_error_sum": {
+      "25": 3295,
+      "27": 8294,
+      "3255": 10414,
+      "6065": 5226
+    }
+  }
+}

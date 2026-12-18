@@ -80,6 +80,17 @@ def single(attrs: dict[str, str]) -> bool:
     return all(isinstance(attrs.get(k), str) and ";" not in attrs[k] for k in FIELDS)
 
 
+def visual_key(attrs: dict[str, str]) -> tuple[str, ...]:
+    """Keep both sides exchangeable. Missing values are never wildcards."""
+    return (
+        *sorted((attrs["標註一"], attrs["標註二"])),
+        attrs["形狀"],
+        attrs["顏色"],
+        attrs["刻痕"],
+        attrs["外觀尺寸"],
+    )
+
+
 def public_url(attrs: dict[str, str]) -> str | None:
     url = attrs["外觀圖檔連結"]
     if re.fullmatch(

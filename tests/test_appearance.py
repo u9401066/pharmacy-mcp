@@ -259,3 +259,33 @@ def test_atomic_failure_and_decoder_guards(graph):
             locator=URL + "x",
         )
     assert not library(graph).exists()
+
+
+def test_same_appearance_outside_photo_library_is_retained_even_when_truncated(graph):
+    # Another product, same declared attributes, opposite order of sides.
+    with closing(sqlite3.connect(graph)) as db:
+        attrs = json.loads(
+            db.execute(
+                "SELECT body FROM edges WHERE row_no=1 AND source=42"
+            ).fetchone()[0]
+        )
+        attrs.update(標註一="B", 標註二="A", 外觀圖檔連結="")
+        db.execute(
+            "UPDATE edges SET body=? WHERE row_no=2 AND source=42", (json.dumps(attrs),)
+        )
+        db.commit()
+    ingest(graph, frame())
+    photo = Appearance(photo=signature(frame()), imprint="B", reverse="A")
+    partial = search(graph, photo, 1)
+    assert (
+        partial["resolution"] == "ambiguous"
+        and partial["truncated"]
+        and partial["match_count"] == 2
+    )
+    both = search(graph, photo, 3)
+    assert both["additional_lookalikes"] == 1 and both["action"] == "STOP"
+    assert [item["basis"] for item in both["results"]] == [
+        "photo",
+        "same_listed_appearance",
+    ]
+    assert both["results"][1]["photos"] == []

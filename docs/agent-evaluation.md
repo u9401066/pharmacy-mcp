@@ -223,3 +223,9 @@ def response_sha256(structured):
 每輪記錄程式提交、資料指紋、能力案例與離線反例、固定分母的前後變化、未解項目與下一個最小工作。沒有可比實測時只報工程及資料進度。依 repo 的 AGENTS.md，日常維護僅跑本機暫存 pre-commit。本設計不啟動基準測試、排程或 GitHub Actions。
 
 [第三期交接](https://github.com/u9401066/pharmacy-mcp/blob/main/evals/phase3/readiness.md)記錄[維運檢查](curation.md)與資料更新。評測前要保存實際載入的版本，避免把資料批次的變更歸因於模型。
+
+## 2026-12-18 相似身分與圖片的固定反例
+
+[本機逐列結果](architecture/audits/tw-appearance-replay-20261218.json)核對 TFDA 37 的七個英文查詢，Hydralazine 與 Hydroxyzine、Metoprolol Succinate 與 Tartrate、LIPITOR 10、20 與 40 MG。保留所有頁面並驗證回傳英文名稱及指定來源列。首次只查首頁時漏掉 Hydralazine 第 1306 列。改查完四頁，其餘六題各一頁。7/7 均找回指定列且不輸出確定藥證。另把 TW Core 1.0.0 已收錄的衛署藥輸字第025485號搭配已知版本和合成未核實版本，查詢前即停止。
+
+[五張圖的重播與限制](appearance.md#replay)涵蓋同刻印、同外觀、圖庫外樣本和跨品項錯配。全部是直接執行 Plugin 共用查詢路徑的工程案例，沒有新一輪原生模型、盲評或 token 測量，不與前期四宿主實測合併。

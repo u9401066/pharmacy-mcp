@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased] · 1.0.0a2 candidate
 
+- Preserved identical TFDA appearances outside the photo catalog. Replayed seven English name, salt and strength queries, a mixed coding version, four reference photos and a held-out fifth image.
+
 - Added candidate-only Taiwan appearance lookup, optional local image signatures, a private SQLite archive and a reviewed export for original photographs. Only source links and checksums are distributed.
 
 - Added 44 public host observations, a paired identity audit and local model request reproduction for Codex, Cline, OpenCode and OpenClaw.
