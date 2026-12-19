@@ -137,6 +137,7 @@ def build(
     base_graph: Path | None = None,
     base_fingerprint: str | None = None,
     link_files: bool = False,
+    verified_signatures: dict[str, Signature] | None = None,
 ) -> dict[str, Any]:
     batch = Batch.model_validate_json(manifest.read_bytes())
     inputs = [
@@ -148,6 +149,18 @@ def build(
         raise ValueError("Choose one filename convention.")
     if base_fingerprint is not None and (base_graph is None or not index_only):
         raise ValueError("Imported features require a pinned base and index-only mode.")
+    if verified_signatures is not None:
+        if not index_only or row_files or link_files or base_fingerprint is None:
+            raise ValueError(
+                "Local observations require a pinned, index-only TFDA build."
+            )
+        if set(verified_signatures) != {r.sha256 for r in batch.records}:
+            raise ValueError("Incomplete or extra observations.")
+        for ref in batch.records:
+            observed = verified_signatures[ref.sha256]
+            if observed.sha256 != ref.sha256:
+                raise ValueError("Signature digest mismatch.")
+            trusted[ref.model_dump_json()] = observed.grid
     if base_graph is not None:
         previous, grids, fingerprint = index_identity(base_graph)
         if previous.snapshot != batch.snapshot:
@@ -155,7 +168,17 @@ def build(
         if base_fingerprint is not None:
             if base_fingerprint != fingerprint:
                 raise ValueError("Base feature fingerprint changed.")
-            trusted = grids
+            if verified_signatures is not None:
+                for ref in previous.records:
+                    if (
+                        ref.sha256 in verified_signatures
+                        and verified_signatures[ref.sha256].grid
+                        != grids[ref.model_dump_json()]
+                    ):
+                        raise ValueError(
+                            "Inconsistent observation of a previous image."
+                        )
+            trusted.update(grids)
         root = library(base_graph)
         inputs = [
             (row, root / "sha256" / row.sha256) for row in previous.records

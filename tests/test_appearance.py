@@ -985,3 +985,104 @@ def test_tablet_audit_accounts_for_every_planned_link_and_preserves_conflicts():
         "form",
         "ingredient_codes",
     }
+
+
+def test_local_observations_require_exact_set_digest_and_pinned_index(graph):
+    from pharmacy_mcp.infrastructure.storage.photo_archive import index_identity
+
+    folder = graph.parent
+    baseline = frame()
+    ingest(
+        graph,
+        baseline,
+        source="tfda42",
+        license="unverified",
+        locator=URL,
+        view="source",
+    )
+    pin = index_identity(graph)[2]
+    other = folder / "more.db"
+    other.symlink_to(graph)
+    url = URL.replace("aaaa", "bbbb")
+    replace_appearance(graph, 2, 外觀圖檔連結=url)
+    manifest = folder / "batch.json"
+    content = json.loads(manifest.read_bytes())
+    observed = signature(frame(8))
+    content["records"][0].update(
+        row=2,
+        permit=CODE.replace("000001", "000002"),
+        locator=url,
+        sha256=observed.sha256,
+    )
+    manifest.write_text(json.dumps(content))
+    kwargs = {"index_only": True, "base_graph": graph, "base_fingerprint": pin}
+    with pytest.raises(ValueError, match="pinned"):
+        build(other, manifest, folder, verified_signatures={})
+    with pytest.raises(ValueError, match="Incomplete"):
+        build(other, manifest, folder, verified_signatures={}, **kwargs)
+    with pytest.raises(ValueError, match="digest mismatch"):
+        build(
+            other,
+            manifest,
+            folder,
+            verified_signatures={observed.sha256: signature(baseline)},
+            **kwargs,
+        )
+    result = build(
+        other,
+        manifest,
+        folder,
+        verified_signatures={observed.sha256: observed},
+        **kwargs,
+    )
+    assert result["photos"] == 2 and not result["stores_originals"]
+    assert not list((library(other) / "sha256").iterdir())
+    assert search(other, Appearance(photo=observed), 1)["action"] == "STOP"
+
+
+def test_checkpoint_retry_and_public_projection(graph, monkeypatch):
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import tw_photo_collect as collect
+    import tw_photo_finish as finish
+
+    items = [
+        {"row": n, "permit": CODE, "locator": URL, "part": 0} for n in (1, 2, 1947)
+    ]
+    data = frame()
+    path = graph.parent / "original"
+    path.write_bytes(data)
+    info = collect.inspect(path)
+    entries = [
+        {"snapshot": SNAP, "n": n, "item": item, "observed": "2026-12-19"}
+        for n, item in enumerate(items)
+    ]
+    entries[0].update(info)
+    entries[1].update(reason="http_503")
+    entries[2].update(info)
+    raw = finish.jsonl(entries)
+    first = collect.read_checkpoint(raw, SNAP, items)
+    with pytest.raises(ValueError, match="checkpoint"):
+        collect.read_checkpoint(raw + raw, SNAP, items)
+    with pytest.raises(ValueError, match="checkpoint"):
+        collect.read_checkpoint(raw, SNAP, items[::-1])
+    with pytest.raises(ValueError, match="changed"):
+        finish.load_pass(path, "a" * 64, SNAP, items)
+    with pytest.raises(ValueError, match="incomplete"):
+        finish.combine(first, {}, 4)
+    with pytest.raises(ValueError, match="Retry"):
+        finish.combine(first, {}, 3)
+    with pytest.raises(ValueError, match="Retry"):
+        finish.combine(first, {0: first[0]}, 3)
+    rows = finish.combine(first, {1: {**first[1], "reason": "byte_limit"}}, 3)
+    refs, features, public = finish.projection(rows, first, "b" * 64)
+    assert len(refs) == len(features) == 1
+    assert public[1]["previous_failure"] == "http_503"
+    assert public[2]["reason"] == "source_changed"
+    assert b"grid" not in finish.jsonl(public) and info[
+        "grid"
+    ].encode() not in finish.jsonl(public)
+    entries[0]["width"] = 16000001
+    with pytest.raises(ValueError, match="dimensions"):
+        collect.read_checkpoint(finish.jsonl(entries), SNAP, items)

@@ -280,3 +280,29 @@ cmp "$work/pairs.json" "$d/pairs.json"
 ```
 
 只有透過驗收的本機索引才指定 PHARMACY_MCP_TW_GRAPH_PATH="$work/graph.db"。既有圖庫、安裝預設與來源授權不受影響。下一批自 --start 588 起，另建目錄、不套用本批的 --pins。凍結批次的失敗項須另案核對。
+
+<a id="r12-backlog"></a>
+
+## 從第三批續建 r12 私有圖庫
+
+收錄器僅供維護者在有權處理原圖的 Linux 隔離環境執行。固定分母是 TFDA 42 可連到 r12 列名、欄位可按整列核對的 6,878 個圖檔位置。沿用第三批的 631 個位置，這次先核對佇列從 588 起的 6,222 筆，再重查第三批 24 筆與舊第 1947 列。最後按列號、藥證和網址比對全集，任一筆未處理都不能封存。佇列序號與本次 records.jsonl 的 n 不同，本次 n 從 0 起算。
+
+單一程序最多十個在途請求，兩次啟動間隔至少 0.4 秒。限核對過的官方 HTTPS 網址，拒絕重新導向。403、429 停止排新工作，先確認來源限制才恢復。每個原件在私有暫存目錄檢查，保留限制與失敗原因，隨即清除。中斷後核對並清理該次殘留的暫存原件。私有日誌含圖片特徵，限制存取，勿上傳。日誌雜湊只能驗證觀測後有無變動，須在受信任的主機收錄。
+
+以下沿用第三批的 graph.db 與 plan，設置有足夠空間的私有 TMPDIR。一般查詢不執行下載。第一輪中斷可重複 collect，勿同時開多個程序。另一個目錄的 retry 只重查短暫網路錯誤，保留第一輪的紀錄。保存各次完整收錄後印出的 journal_sha256，於另一個步驟核對後設為 FIRST 和 RETRY。
+
+```bash
+set -e
+umask 077
+root=.cache/backlog
+base=.cache/tablet-replay
+mkdir -m 700 "$root"
+ln -s "$PWD/.cache/tw/r12.db" "$root/graph.db"
+graph="$root/graph.db"
+queue="$base/plan/queue.jsonl"
+uv run --locked --extra images python scripts/tw_photo_collect.py "$graph" "$queue" "$root/first" --fetch
+uv run --locked --extra images python scripts/tw_photo_collect.py "$graph" "$queue" "$root/retry" --fetch --retry "$root/first/observations.jsonl"
+uv run --locked --extra images python scripts/tw_photo_finish.py "$graph" "$queue" "$base/graph.db" "$root/first/observations.jsonl" "$root/audit" --sha256 "$FIRST" --retry "$root/retry/observations.jsonl" "$RETRY"
+```
+
+完成後核對 summary.json 的快照、來源與涵蓋率，以及 records.jsonl 的觀測日期、原件雜湊、來源與連結位置。issues.jsonl 僅列失敗項，shared.jsonl 僅列跨藥證共檔。未取得完整檔案就沒有原件雜湊。舊第 1947 列已有原件雜湊，換檔時隔離。日期代表觀測日。現有圖庫不因續建而替換，重新觀測必須另建目錄，依列號和網址核對變更後才能切換。授權及下架規則沿用前述規範。
