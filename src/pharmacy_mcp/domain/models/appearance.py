@@ -227,7 +227,11 @@ class PhotoRecord(Strict):
         from datetime import date
 
         date.fromisoformat(self.observed)
-        if not valid_code("fda", self.permit):
+        # TFDA 37 also lists R-prefixed permits. This archive key is checked against
+        # the source row during ingestion and grants no TW Core export eligibility.
+        if not valid_code("fda", self.permit) and not re.fullmatch(
+            r"衛[署部]藥[製輸]字第R[0-9]{5}號", self.permit
+        ):
             raise ValueError("A complete permit is required.")
         if self.source == "tfda42":
             if self.license != "unverified" or self.view != "source":

@@ -202,6 +202,8 @@ def finish(args):
             "features": new["feature_fingerprint"],
             "catalog": new["version"],
             "records_sha256": hashlib.sha256(content).hexdigest(),
+            "shared_sha256": hashlib.sha256(jsonl(shared)).hexdigest(),
+            "issues_sha256": hashlib.sha256(jsonl(issues)).hexdigest(),
             "source": "tfda42",
             "attribution": "衛生福利部食品藥物管理署 TFDA 42 外觀圖檔連結",
             "license": "unverified",

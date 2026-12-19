@@ -1229,3 +1229,93 @@ def test_device_pilot_plan_is_not_an_observed_study(graph):
     plan, _ = capture_fixture(graph)
     with pytest.raises(ValueError, match="complete r12 pilot"):
         api["check_plan"](api["CaptureStudy"].model_validate_json(json.dumps(plan)))
+
+
+def test_expanded_replay_pins_catalog_and_conflict_receipts(graph):
+    import runpy
+    from pathlib import Path
+
+    from pharmacy_mcp.infrastructure.storage.photo_archive import index_identity
+
+    fn = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/tw_tablet_stdio.py")
+    )["conflict_cases"]
+    ingest(
+        graph,
+        frame(),
+        source="tfda42",
+        license="unverified",
+        locator=URL,
+        view="source",
+    )
+    catalog, grids, features = index_identity(graph)
+    root = graph.parent
+    raw = json.dumps(
+        {
+            "sha256": catalog.records[0].sha256,
+            "different_appearance": True,
+            "multiple_listed_forms": False,
+            "ingredient_codes": "incomplete",
+            "different_listed_mg": False,
+        }
+    ).encode()
+    (root / "shared.jsonl").write_bytes(raw)
+    (root / "summary.json").write_text(
+        json.dumps(
+            {
+                "snapshot": SNAP,
+                "features": features,
+                "shared_sha256": hashlib.sha256(raw).hexdigest(),
+                "shared_files_across_permits": 1,
+            }
+        )
+    )
+    cases, expected = fn(root, catalog, features, grids)
+    assert expected[cases[0][0]] == {"appearance"}
+    assert cases[0][1]["photo"] == signature(frame()).model_dump()
+    with pytest.raises(ValueError, match="catalog"):
+        fn(root, catalog, "c" * 64, grids)
+    (root / "shared.jsonl").write_bytes(raw + b"\n")
+    with pytest.raises(ValueError, match="Changed"):
+        fn(root, catalog, features, grids)
+
+
+def test_r_permit_is_exactly_graph_bound_and_does_not_enable_tw_core(graph):
+    from pharmacy_mcp.domain.models.appearance import PhotoRecord
+    from pharmacy_mcp.domain.models.tw_core import valid_code
+
+    permit = "衛署藥輸字第R00063號"
+    assert not valid_code("fda", permit)
+    data = frame()
+    values = {
+        "row": 1,
+        "permit": permit,
+        "source": "tfda42",
+        "locator": URL,
+        "observed": "2026-12-19",
+        "license": "unverified",
+        "attribution": "test",
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "view": "source",
+    }
+    for other in (
+        "R00063",
+        "衛署藥輸字第R000063號",
+        "衛署藥輸字第r00063號",
+        "衛署藥輸字第A00063號",
+        "任意字第R00063號",
+    ):
+        with pytest.raises(ValueError):
+            PhotoRecord.model_validate({**values, "permit": other})
+    manifest = graph.parent / "r.json"
+    manifest.write_text(json.dumps({"snapshot": SNAP, "records": [values]}))
+    (graph.parent / values["sha256"]).write_bytes(data)
+    with pytest.raises(ValueError, match="Unknown, unlisted"):
+        build(graph, manifest, graph.parent, index_only=True)
+    with closing(sqlite3.connect(graph)) as db:
+        db.execute("UPDATE listed SET id=? WHERE id=?", (permit, CODE))
+        db.execute("UPDATE edges SET permit=? WHERE permit=?", (permit, CODE))
+        db.commit()
+    receipt = build(graph, manifest, graph.parent, index_only=True)
+    assert receipt["photos"] == 1
+    assert search(graph, Appearance(photo=signature(data)), 1)["action"] == "STOP"

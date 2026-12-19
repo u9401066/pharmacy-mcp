@@ -308,3 +308,11 @@ uv run --locked --extra images python scripts/tw_photo_finish.py "$graph" "$queu
 ```
 
 完成後核對 summary.json 的快照、來源與涵蓋率，以及 records.jsonl 的觀測日期、原件雜湊、來源與連結位置。issues.jsonl 僅列失敗項，shared.jsonl 僅列跨藥證共檔。未取得完整檔案就沒有原件雜湊。舊第 1947 列已有原件雜湊，換檔時隔離。日期代表觀測日。現有圖庫不因續建而替換，重新觀測必須另建目錄，依列號和網址核對變更後才能切換。授權及下架規則沿用前述規範。
+
+TFDA 37、42 包含放射性藥品，例如第 3359 列的衛署藥輸字第R00063號。圖片清單接受衛署或衛部、藥製或藥輸的「字第R 加五位數字再加號」原始格式，仍須在同快照核對完整藥證及外觀列，不補零、不去除 R。這不改動 TW Core 編碼匯出條件。
+
+使用下列命令重播已收錄的本機特徵。會先核對索引和跨藥證共圖報表的指紋，再經實際 MCP stdio 核對前期八例，以及本批共圖中登記外觀、成分代碼、劑型或可比較含量有差異的每一組。這是索引和查詢的回歸驗證，沒有測到重新拍攝的辨識率。
+
+```bash
+uv run --locked --extra images python scripts/tw_tablet_stdio.py "$graph" --index-audit "$root/audit" > "$root/stdio.json"
+```

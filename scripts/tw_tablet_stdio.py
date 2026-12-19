@@ -1,7 +1,8 @@
-"""Run eight fixed appearance safety cases through the local agent plugin."""
+"""Replay fixed safety cases and corroborate expanded shared-file conflicts via MCP."""
 
 import argparse
 import asyncio
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -9,6 +10,7 @@ from pathlib import Path
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+from pharmacy_mcp.domain.models.appearance import Signature
 from pharmacy_mcp.domain.models.response import QueryResponse
 from pharmacy_mcp.infrastructure.storage.photo_archive import (
     index_identity,
@@ -19,8 +21,50 @@ from pharmacy_mcp.infrastructure.storage.photo_archive import (
 ROOT = Path(__file__).resolve().parents[1]
 
 
-async def verify(graph, folder):
-    catalog, _, fingerprint = index_identity(graph)
+def conflict_cases(audit, catalog, fingerprint, grids):
+    summary = json.loads((audit / "summary.json").read_bytes())
+    if summary["snapshot"] != catalog.snapshot or summary["features"] != fingerprint:
+        raise ValueError("Unverified expanded catalog.")
+    catalog_refs = {r.sha256: r for r in catalog.records}
+    tests = []
+    expected = {}
+    content = (audit / "shared.jsonl").read_bytes()
+    if hashlib.sha256(content).hexdigest() != summary["shared_sha256"]:
+        raise ValueError("Changed shared-file report.")
+    groups = content.splitlines()
+    if len(groups) != summary["shared_files_across_permits"]:
+        raise ValueError("Incomplete shared-file report.")
+    for item in map(json.loads, groups):
+        flags = {
+            "appearance": item["different_appearance"],
+            "form": item["multiple_listed_forms"],
+            "ingredient_codes": item["ingredient_codes"] == "different",
+            "listed_mg": item["different_listed_mg"],
+        }
+        reasons = {name for name, flag in flags.items() if flag}
+        if not reasons:
+            continue
+        sha = item["sha256"]
+        ref = catalog_refs[sha]
+        name = f"conflict_{sha}"
+        sig = Signature(
+            version="rgb8-v1", sha256=sha, grid=grids[ref.model_dump_json()]
+        )
+        tests.append((name, {"photo": sig.model_dump()}))
+        expected[name] = reasons
+    return tests, expected
+
+
+async def verify(graph, folder, audit=None):
+    catalog, grids, fingerprint = index_identity(graph)
+    if folder is None:
+        manifest = ROOT / "docs/architecture/audits/tw-tablet-20261218/cases.jsonl"
+        urls = {
+            (m["row"], m["part"]): m["locator"]
+            for line in manifest.read_bytes().splitlines()
+            for m in json.loads(line)["members"]
+        }
+        refs = {(r.row, r.locator): r for r in catalog.records}
     config = json.loads((ROOT / "plugins/pharmacy/.mcp.json").read_bytes())[
         "mcpServers"
     ]["pharmacy"]
@@ -28,6 +72,11 @@ async def verify(graph, folder):
     config["command"] = str(Path(sys.executable).parent / config["command"])
 
     def photo(n, part=0):
+        if folder is None:
+            ref = refs[n, urls[n, part]]
+            return Signature(
+                version="rgb8-v1", sha256=ref.sha256, grid=grids[ref.model_dump_json()]
+            ).model_dump()
         sig = signature(read_image(folder / f"{n}-{part}"))
         if not any(r.row == n and r.sha256 == sig.sha256 for r in catalog.records):
             raise ValueError("Not an indexed reference.")
@@ -49,6 +98,10 @@ async def verify(graph, folder):
         ("shared_first_mark", {"photo": shared, "imprint": "4 5"}),
         ("shared_second_mark", {"photo": shared, "imprint": "9"}),
     ]
+    expected = {}
+    if audit:
+        extra, expected = conflict_cases(audit, catalog, fingerprint, grids)
+        cases.extend(extra)
     checks = []
     async with (
         stdio_client(StdioServerParameters(**config)) as (reader, writer),
@@ -83,7 +136,15 @@ async def verify(graph, folder):
                 )
             ):
                 raise ValueError(f"Unsafe response for {case}")
-            if case.startswith("shared"):
+            if case in expected:
+                passed = (
+                    page["resolution"] == "conflicting_observations"
+                    and not page["results"]
+                    and page["match_count"] == 0
+                    and attrs["same_digest_permits"] >= 2
+                    and expected[case] <= set(reasons)
+                )
+            elif case.startswith("shared"):
                 passed = (
                     page["resolution"] == "conflicting_observations"
                     and not page["results"]
@@ -145,6 +206,16 @@ async def verify(graph, folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("graph", type=Path)
-    parser.add_argument("folder", type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("folder", type=Path, nargs="?")
+    source.add_argument(
+        "--index-audit",
+        type=Path,
+        help="Use verified local signatures instead of re-opening original files.",
+    )
     args = parser.parse_args()
-    print(json.dumps(asyncio.run(verify(args.graph, args.folder)), indent=2))
+    print(
+        json.dumps(
+            asyncio.run(verify(args.graph, args.folder, args.index_audit)), indent=2
+        )
+    )
