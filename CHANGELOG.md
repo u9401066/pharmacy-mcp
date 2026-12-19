@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased] · 1.0.0a2 candidate
 
+- Added resumable r12 image intake, a private paired-capture schema and a device-disjoint pilot plan with offline tests for leakage and unseen-product candidates.
+
 - Recorded 564 accepted TFDA image references and 24 exclusions, 294 tablet pairs and eight MCP safety checks. Documented fixed-denominator coverage, reproducible intake and unresolved cases.
 
 - Check listed tablet strengths before pagination and suppress conflicting shared-image candidates. Support pinned, incremental TFDA reference batches and local tablet pair replays.

@@ -14,6 +14,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 雙面刻印用 `{"intent":"appearance","query":"appearance","context":{"imprint":"C75","reverse":"A100"}}`。可選本機圖片比對。單一候選仍須核對原包裝，不能據此服用。
 
+[自攝收錄與跨裝置驗證](docs/capture-study.md)提供私有清單、分組規則與三台裝置共 52 張的先導規劃。合成反例已驗證流程，尚無真實裝置辨識率。
+
 [台灣藥錠圖片實測](docs/appearance.md#tablet-results)合併後本機索引有 631 筆參照，涵蓋 546 列。兩種含量共用原圖時，即使刻印符合一方仍停查。公開查核資料與建置方式，原圖與向量未發布。
 
 [台灣藥錠評測與整列外觀線索](docs/appearance.md#tablet-plan)保留多色及多圖的原始關係。1,112 列新增線索不推定照片的正反面或顏色對應。

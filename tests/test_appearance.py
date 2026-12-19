@@ -1086,3 +1086,146 @@ def test_checkpoint_retry_and_public_projection(graph, monkeypatch):
     entries[0]["width"] = 16000001
     with pytest.raises(ValueError, match="dimensions"):
         collect.read_checkpoint(finish.jsonl(entries), SNAP, items)
+
+
+def capture_fixture(graph):
+    import runpy
+    from pathlib import Path
+
+    run = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/tw_capture_study.py")
+    )["evaluate"]
+    folder = graph.parent
+    for name in ("images", "evidence"):
+        (folder / name).mkdir()
+
+    def put(name, data):
+        key = hashlib.sha256(data).hexdigest()
+        (folder / name / key).write_bytes(data)
+        return key
+
+    def original(base):
+        img = Image.new("RGB", (640, 640), (base, 5, 10))
+        img.paste((240, base, 0), (0, 320, 640, 640))
+        stream = BytesIO()
+        img.save(stream, format="PNG")
+        return put("images", stream.getvalue())
+
+    samples = []
+    for i, role in enumerate(("gallery", "known", "unseen"), 1):
+        n = 2 if i == 3 else 1
+        samples.append(
+            {
+                "role": role,
+                "unit": f"U{i:05}",
+                "device": "D001" if i == 1 else "D002",
+                "session": f"S{i:05}",
+                "lot": f"L{i:05}",
+                "operator": "P001",
+                "row": n,
+                "permit": CODE.replace("000001", f"{n:06}"),
+                "observed": "2026-12-19",
+                "lighting": "diffuse",
+                "background": "gray",
+                "package_sha256": put("evidence", f"synthetic-package-{i}".encode()),
+                "front": original(4 + i),
+                "back": original(204 + i if i != 3 else 90),
+            }
+        )
+    plan = {
+        "protocol": "tw-capture-v1",
+        "kind": "synthetic",
+        "reviewer": "P002",
+        "snapshot": SNAP,
+        "unmodified": True,
+        "package_and_lot_checked": True,
+        "rights_and_privacy_checked": True,
+        "captures": samples,
+    }
+
+    def evaluate():
+        path = folder / "study.json"
+        path.write_text(json.dumps(plan))
+        return run(graph, path, folder)
+
+    return plan, evaluate
+
+
+def test_capture_cross_device_with_unseen_false_singleton_and_no_match(graph):
+    plan, evaluate = capture_fixture(graph)
+    result = evaluate()
+    assert result["gallery_images"] == 2 and len(result["results"]) == 4
+    assert result["groups"]["known"]["both_sides_at_3"] == 1
+    unseen = result["groups"]["unseen/D002"]
+    assert (
+        unseen["wrong_singleton"] == 1
+        and unseen["no_match"] == 1
+        and unseen["target_at_10"] == 0
+    )
+    assert all(x["action"] == "STOP" for x in result["results"])
+    assert plan["captures"][0]["front"] not in json.dumps(result)
+    assert not library(graph).exists()
+
+
+@pytest.mark.parametrize(
+    "field", ["front", "device", "unit", "session", "lot", "package_sha256"]
+)
+def test_capture_refuses_gallery_leakage(graph, field):
+    plan, evaluate = capture_fixture(graph)
+    gallery, probe, _ = plan["captures"]
+    probe[field] = gallery[field]
+    with pytest.raises(ValueError, match="overlap|Reused|inconsistent"):
+        evaluate()
+
+
+def test_capture_refuses_unreviewed_or_changed_package(graph):
+    plan, evaluate = capture_fixture(graph)
+    plan["rights_and_privacy_checked"] = False
+    with pytest.raises(ValueError):
+        evaluate()
+    plan["rights_and_privacy_checked"] = True
+    plan["captures"][2]["role"] = "known"
+    with pytest.raises(ValueError, match="unseen"):
+        evaluate()
+    plan["captures"][2]["role"] = "unseen"
+    (graph.parent / "evidence" / plan["captures"][2]["package_sha256"]).write_bytes(
+        b"changed"
+    )
+    with pytest.raises(ValueError, match="package evidence"):
+        evaluate()
+
+
+def test_capture_rejects_reencoded_copy_and_wrong_source(graph):
+    plan, evaluate = capture_fixture(graph)
+    first, probe, _ = plan["captures"]
+    probe["row"] = 2
+    with pytest.raises(ValueError, match="TFDA row"):
+        evaluate()
+    probe["row"] = 1
+    folder = graph.parent / "images"
+    stream = BytesIO()
+    with Image.open(folder / first["front"]) as img:
+        img.save(stream, format="PNG", compress_level=1)
+    sha = hashlib.sha256(stream.getvalue()).hexdigest()
+    assert sha != first["front"]
+    (folder / sha).write_bytes(stream.getvalue())
+    probe["front"] = sha
+    with pytest.raises(ValueError, match="Duplicate decoded"):
+        evaluate()
+
+
+def test_device_pilot_plan_is_not_an_observed_study(graph):
+    import runpy
+    from collections import Counter
+    from pathlib import Path
+
+    api = runpy.run_path(
+        str(Path(__file__).resolve().parents[1] / "scripts/tw_capture_study.py")
+    )
+    proposal = api["pilot_plan"]()
+    assert proposal["kind"] == "plan_only" and proposal["images"] == 52
+    roles = Counter(x["role"] for x in proposal["slots"])
+    assert roles == {"gallery": 6, "known": 12, "unseen": 8}
+    plan, _ = capture_fixture(graph)
+    with pytest.raises(ValueError, match="complete r12 pilot"):
+        api["check_plan"](api["CaptureStudy"].model_validate_json(json.dumps(plan)))

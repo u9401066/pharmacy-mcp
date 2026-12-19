@@ -4,6 +4,8 @@ Updated: 2026-12-18
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[自攝試驗](../docs/capture-study.md)使用獨立暫時圖庫。只讓 gallery 參與檢索，已知和未入庫樣本要用不同於參照組的裝置與批號。計畫位置不可當作照片收錄，先導不等於盲測。
+
 [第三批本機索引](../docs/appearance.md#tablet-results)可設定 PHARMACY_MCP_TW_GRAPH_PATH=.cache/visual3/graph.db。631 筆參照，未存原件。跨含量或劑型與成分的共圖衝突會清空候選。保持 STOP，不能用刻印覆蓋衝突。後續維護核對 stdio.json 的 features 指紋，另開目錄續建。
 
 [第三批](../docs/appearance.md#tablet-plan)整列線索不等於單一外觀。5,270 筆舊範圍維持原口徑，6,382 筆可查整列屬擴大範圍。勿按順序配對欄位，單一候選仍 STOP。
