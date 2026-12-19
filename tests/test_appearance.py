@@ -1319,3 +1319,103 @@ def test_r_permit_is_exactly_graph_bound_and_does_not_enable_tw_core(graph):
     receipt = build(graph, manifest, graph.parent, index_only=True)
     assert receipt["photos"] == 1
     assert search(graph, Appearance(photo=signature(data)), 1)["action"] == "STOP"
+
+
+def test_final_image_audit_accounts_for_every_link_and_shared_conflict():
+    from collections import Counter, defaultdict
+    from pathlib import Path
+
+    from pharmacy_mcp.infrastructure.storage.photo_archive import Batch
+
+    audits = Path(__file__).resolve().parents[1] / "docs/architecture/audits"
+    root = audits / "tw-images-20261219"
+    stats = json.loads((root / "summary.json").read_bytes())
+    old = audits / "tw-tablet-20261218"
+    replay = json.loads((root / "stdio.json").read_bytes())
+    assert replay["features"] == stats["features"]
+    assert (
+        stats["prior_features"]
+        == json.loads((old / "stdio.json").read_bytes())["features"]
+    )
+    assert stats["license"] == "unverified"
+    groups = defaultdict(set)
+    urls = set()
+    rows = set()
+    for source in [
+        audits / "tw-appearance-20261218.json",
+        audits / "tw-visual-20261218/batch.json",
+        old / "batch.json",
+    ]:
+        batch = Batch.model_validate_json(source.read_bytes())
+        assert batch.snapshot == stats["snapshot"] == replay["snapshot"]
+        for ref in batch.records:
+            urls.add(ref.locator)
+            rows.add(ref.row)
+            groups[ref.sha256].add(ref.row)
+    assert len(urls) == stats["before"]["links"] == 631
+
+    def read(name):
+        data = (root / f"{name}.jsonl").read_bytes()
+        assert hashlib.sha256(data).hexdigest() == stats[f"{name}_sha256"]
+        assert b'"grid"' not in data
+        return list(map(json.loads, data.splitlines()))
+
+    records = read("records")
+    issues = read("issues")
+    assert len(records) == stats["planned"] == 6247
+    assert [x for x in records if "reason" in x] == issues
+    assert len(records) - len(issues) == stats["accepted"] == 6025
+    assert (
+        Counter(x["reason"] for x in issues)
+        == stats["failures"]
+        == {"byte_limit": 107, "frame_limit": 115}
+    )
+    assert {x["locator"] for x in records[6222:-1]} == {
+        x["locator"] for x in json.loads((old / "status.json").read_bytes())["issues"]
+    }
+    assert (
+        records[-1]["row"] == 1947
+        and records[-1]["sha256"]
+        == json.loads((audits / "tw-visual-20261218/status.json").read_bytes())[
+            "excluded"
+        ][0]["sha256"]
+    )
+    for n, r in enumerate(records):
+        assert n == r["n"] and r["locator"] not in urls
+        urls.add(r["locator"])
+        if "reason" in r:
+            assert r["next"]
+            if r["reason"] == "frame_limit":
+                assert r["width"] * r["height"] > 16_000_000
+            else:
+                assert "sha256" not in r
+            continue
+        assert 0 < r["bytes"] <= 20_000_000 and r["width"] * r["height"] <= 16_000_000
+        groups[r["sha256"]].add(r["row"])
+        rows.add(r["row"])
+    assert len(urls) == stats["denominators"]["links"] == 6878
+    assert (
+        len(urls) - len(issues) == replay["images"] == stats["after"]["links"] == 6656
+    )
+    assert len(rows) == stats["after"]["rows"] == 6197
+    assert len(groups) == stats["after"]["files"] == 6564
+    shared = read("shared")
+    assert len(shared) == stats["shared_files_across_permits"] == 74
+    assert {x["sha256"]: set(x["rows"]) for x in shared} == {
+        sha: g for sha, g in groups.items() if len(g) > 1
+    }
+    conflicts = {
+        f"conflict_{x['sha256']}"
+        for x in shared
+        if x["different_appearance"]
+        or x["multiple_listed_forms"]
+        or x["ingredient_codes"] == "different"
+        or x["different_listed_mg"]
+    }
+    assert len(conflicts) == 28
+    assert {x["case"] for x in replay["checks"][8:]} == conflicts
+    assert all(x["action"] == "STOP" for x in replay["checks"])
+    assert all(
+        x["resolution"] == "conflicting_observations" and x["count"] == 0
+        for x in replay["checks"][8:]
+    )

@@ -16,9 +16,11 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 Match public Taiwan imprints with `{"intent":"appearance","query":"appearance","context":{"imprint":"C75","reverse":"A100"}}`. Photo features are optional and local. Never identify a pill or recommend its use from appearance.
 
+[Taiwan r12 image coverage](docs/appearance.md#r12-results) reached 6,656 of 6,878 eligible links. Of 74 files shared across permits, 28 had conflicting registered details. The plugin suppressed all 28 in MCP replay. This measures local reference coverage. Real-device identification accuracy is unknown.
+
 [Original photo protocol and cross-device study](docs/capture-study.md) include a private manifest schema and a proposed 52-image pilot. Synthetic cases verify the workflow. Real device accuracy remains unknown.
 
-[Tablet image checks](docs/appearance.md#tablet-results) cover 631 indexed references from 546 Taiwan listings. Two strengths shared an identical file. The plugin suppresses conflicting candidates even when one imprint matches. Only audit metadata is published. The optional local index requires separate setup.
+[Previous tablet image checks](docs/appearance.md#tablet-results) cover 631 indexed references from 546 Taiwan listings. Two strengths shared an identical file. The plugin suppresses conflicting candidates even when one imprint matches. Only audit metadata is published. The optional local index requires separate setup.
 
 [Taiwan tablet cases and row-level appearance evidence](docs/appearance.md#tablet-plan) cover lists of colors and images without assigning them to particular sides. Conflicting imprints, dimensions, shapes and score lines stay unresolved.
 

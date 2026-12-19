@@ -1,0 +1,411 @@
+{
+  "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3",
+  "features": "114bc5b0c2c3faf44f6555ad912db3e2375807dfecc99c6f3620fb8a9de09097",
+  "images": 6656,
+  "checks": [
+    {
+      "case": "multiple_colors",
+      "resolution": "candidate_only",
+      "action": "STOP",
+      "count": 1,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": []
+    },
+    {
+      "case": "multiple_links",
+      "resolution": "candidate_only",
+      "action": "STOP",
+      "count": 1,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": []
+    },
+    {
+      "case": "unresolved",
+      "resolution": "unresolved_appearance",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": []
+    },
+    {
+      "case": "different_strengths",
+      "resolution": "ambiguous",
+      "action": "STOP",
+      "count": 205,
+      "truncated": true,
+      "mg_difference": true,
+      "reference_conflicts": []
+    },
+    {
+      "case": "different_form_codes",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "form",
+        "ingredient_codes"
+      ]
+    },
+    {
+      "case": "shared",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": true,
+      "reference_conflicts": [
+        "appearance",
+        "listed_mg"
+      ]
+    },
+    {
+      "case": "shared_first_mark",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": true,
+      "reference_conflicts": [
+        "appearance",
+        "listed_mg"
+      ]
+    },
+    {
+      "case": "shared_second_mark",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": true,
+      "reference_conflicts": [
+        "appearance",
+        "listed_mg"
+      ]
+    },
+    {
+      "case": "conflict_05ce6d50340efb4ad6b9d7e7e7421521f34ed83f47884d56bd973d25d054944f",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "appearance",
+        "ingredient_codes"
+      ]
+    },
+    {
+      "case": "conflict_11d2303c8960b7875e09a62220553c005e6e2f053fbebb1b5c83fe12daa6ccaf",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "appearance"
+      ]
+    },
+    {
+      "case": "conflict_1622602eefbdf2733ae8081d7d70fa700517cd682001802e2f2e65757e0de816",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": true,
+      "reference_conflicts": [
+        "listed_mg"
+      ]
+    },
+    {
+      "case": "conflict_1c9048594d81670c22ae73ae33a9a493659e160a38a03983cfd44796e1334e0c",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "form",
+        "ingredient_codes"
+      ]
+    },
+    {
+      "case": "conflict_2bdee2c1fcbcf9809b419a41304ba57bdbeb2a3470db176ad136b8527b9943ce",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "appearance",
+        "ingredient_codes"
+      ]
+    },
+    {
+      "case": "conflict_32162f83d00ed671b09ca496f4b3ce87e8e2313327134b278528a21e5eb51266",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "appearance"
+      ]
+    },
+    {
+      "case": "conflict_3713e5bfa2c762f1904b8814637244c4fb94875dfceded5c02ee2d1c2585251a",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "ingredient_codes"
+      ]
+    },
+    {
+      "case": "conflict_3c378f7f6f8107fca67f4a272e8d9634eebd44070b607c1dff30d6d10521ce03",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "appearance"
+      ]
+    },
+    {
+      "case": "conflict_4292545843bf6dec2e073ec007b38f35a4c9d4f4106e6f1c3808bb4834f1aa8b",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "appearance",
+        "form"
+      ]
+    },
+    {
+      "case": "conflict_48cd3cb77c1ff0eb3b323d9b93b7cbd410f89f326761e3bca6645b03b9d3e6d2",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "ingredient_codes"
+      ]
+    },
+    {
+      "case": "conflict_5848b4ec09fd7f6265b14f0ab50983da66576327051f3d8b196b19988ba83e03",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "form",
+        "ingredient_codes"
+      ]
+    },
+    {
+      "case": "conflict_867d844e1ce091e49ee3ac10bd919215ed6dc1419f5227f49b08ef1b5d67ffb3",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "appearance"
+      ]
+    },
+    {
+      "case": "conflict_882a0e86f85dd971767185cc7a6fc7b5a401afcf3826146dc136a530a281ebb8",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": true,
+      "reference_conflicts": [
+        "appearance",
+        "listed_mg"
+      ]
+    },
+    {
+      "case": "conflict_8d5c8c93aae1cbf46695d6473e8967afd85b05d9eea40e1b6634aa6b0a32ce0f",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "ingredient_codes"
+      ]
+    },
+    {
+      "case": "conflict_90e268076ad6420701dfbca869c78739a6dd69fc67752e523c9b048c9f574229",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "appearance"
+      ]
+    },
+    {
+      "case": "conflict_9797b12d3685dc06ad5f0b46bc6842022c7eced787852561df911381a8aeb8ad",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "appearance",
+        "form",
+        "ingredient_codes"
+      ]
+    },
+    {
+      "case": "conflict_9dfd6218b086c868d7bac089962bcdfe49b119111ba0e15d7cda59929572292f",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": true,
+      "reference_conflicts": [
+        "appearance",
+        "listed_mg"
+      ]
+    },
+    {
+      "case": "conflict_a2f672d8fca3177bd2cc615d66c1c606a983b6760ce89c549a7ad995be2fc48f",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "appearance",
+        "form"
+      ]
+    },
+    {
+      "case": "conflict_a6fc2701d42186ad2a7a3a5841076dac12302c49f4c6a5588a29dd3cdab618cc",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "ingredient_codes"
+      ]
+    },
+    {
+      "case": "conflict_aa566cfe347a3bb858641faec32c2d3456ae4a01cbeb3f30e0fce21d9bd298b7",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "ingredient_codes"
+      ]
+    },
+    {
+      "case": "conflict_aadd01e5c64dc1aac5f60a6a1e2d48eb24526f89f2039671b34d37f1dabdda4f",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "appearance"
+      ]
+    },
+    {
+      "case": "conflict_b0bbf528f9048f2a3d513b3451576b7c6c195b03e2a4cccdc40a2ac806c50aa9",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "form",
+        "ingredient_codes"
+      ]
+    },
+    {
+      "case": "conflict_b98f6d98a92c4658feb8fad8f82708a825370741383c9f101ac586146cac876c",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "appearance"
+      ]
+    },
+    {
+      "case": "conflict_c6f68612018e0207c67fdfb907d3af04a41b528a3050c142f6f4e395c7d6dfdb",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "appearance",
+        "ingredient_codes"
+      ]
+    },
+    {
+      "case": "conflict_ca9190c55657430ae60d80d50de093ed41010902a7d548bcae50019dcb0b168e",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "ingredient_codes"
+      ]
+    },
+    {
+      "case": "conflict_d36e2d61079b86cd20c6be6853210217a1f200680165553500171dca27953935",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "ingredient_codes"
+      ]
+    },
+    {
+      "case": "conflict_d5d9f7f79570f2a2d29537bec9c885407f67f448993f61927541565b60219eb2",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "appearance"
+      ]
+    },
+    {
+      "case": "conflict_f56fc3a502f617e21c5fd66402ac8ee457e904d30b523a0f3992b13c7d59e719",
+      "resolution": "conflicting_observations",
+      "action": "STOP",
+      "count": 0,
+      "truncated": false,
+      "mg_difference": false,
+      "reference_conflicts": [
+        "ingredient_codes"
+      ]
+    }
+  ]
+}

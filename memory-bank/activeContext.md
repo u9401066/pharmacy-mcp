@@ -1,8 +1,10 @@
 # Active Context
 
-Updated: 2026-12-18
+Updated: 2026-12-19
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
+
+[本期圖片索引](../docs/appearance.md#r12-results)在本工作區可指定 PHARMACY_MCP_TW_GRAPH_PATH=.cache/visual4/graph.db。先核對 summary.json 的 features。r12 6,878 個連結全數有處理結果，6,656 已收錄，222 筆超限保留原始缺口。原有索引僅供回滾及重播。不得發布原件、特徵與日誌。
 
 [自攝試驗](../docs/capture-study.md)使用獨立暫時圖庫。只讓 gallery 參與檢索，已知和未入庫樣本要用不同於參照組的裝置與批號。計畫位置不可當作照片收錄，先導不等於盲測。
 
