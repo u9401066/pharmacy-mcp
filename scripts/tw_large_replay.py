@@ -46,6 +46,9 @@ def measure(reply, target, labels, version, photo):
         )
     ):
         raise ValueError("Unexpected or unsafe MCP response.")
+    similar = page["catalog"].get("similarity_only", False)
+    if similar and not any("即使只剩一筆" in warning for warning in reply.warnings):
+        raise ValueError("Missing similarity warning.")
     rank = next(
         (
             k
@@ -62,6 +65,7 @@ def measure(reply, target, labels, version, photo):
         "count": page["match_count"],
         "rank": rank,
         "other_permit_in_top3": others,
+        "similarity_warning": similar,
         "wrong_singleton": page["match_count"] == 1 and others,
         "truncated": page["truncated"],
         "mg_alert": page["different_listed_mg"],
@@ -78,6 +82,7 @@ def metrics(checks):
             for key in (
                 "other_permit_in_top3",
                 "wrong_singleton",
+                "similarity_warning",
                 "truncated",
                 "mg_alert",
             )
@@ -137,7 +142,9 @@ async def replay(graph, base, private, audit):
             if len(names) != 3 or "query_pharmacy" not in names:
                 raise ValueError("Unexpected agent tool surface.")
             for kind in (
-                ["proxy"] if group == "before" else ["proxy", "exact", "marked"]
+                ["proxy", "marked"]
+                if group == "before"
+                else ["proxy", "exact", "marked"]
             ):
                 checks = []
                 for row in controls:
@@ -177,6 +184,9 @@ async def replay(graph, base, private, audit):
                 )
                 print(name, summary[name], file=sys.stderr, flush=True)
     subset = {x["n"] for x in results["after_marked"]}
+    summary["before_proxy_paired"] = metrics(
+        [x for x in results["before_proxy"] if x["n"] in subset]
+    )
     summary["after_proxy_paired"] = metrics(
         [x for x in results["after_proxy"] if x["n"] in subset]
     )

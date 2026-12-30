@@ -266,6 +266,9 @@ def search(graph: Path, criteria: Appearance, limit: int) -> dict[str, Any]:
             ingredients=bool(codes),
             check_mg=True,
         )
+        if catalog is not None:
+            catalog["similarity_only"] = bool(direct and not exact)
+            catalog["imprint_supplied"] = criteria.imprint is not None
         candidates = []
         for _, row, permit, attrs, pictures in sorted(found)[: min(limit, 10)]:
             names = db.execute(

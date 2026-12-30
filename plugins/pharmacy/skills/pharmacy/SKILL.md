@@ -12,7 +12,7 @@ Start with query_pharmacy. Use one local intent and a public query.
 - identify first for identity only, using the Taiwan name or full permit unchanged.
   Report only a permit_only ID. Even one name candidate requires clarification.
   Respect stops, never convert a raw material into a finished medicine.
-- appearance with query appearance and context.imprint (optional reverse, shape, color). A trusted local host may supply a precomputed context.photo signature. Never send image files, paths, URLs or base64 to MCP. Do not invent descriptors or paste them into chat. For an authorized local file, the CLI can read the image from stdin with --photo-stdin. See references/query.md. Preserve conflicts, total count and truncation. A unique result is still a candidate. STOP and verify the original package, permit and strength separately.
+- appearance with query appearance and context.imprint (optional reverse, shape, color). A trusted local host may supply a precomputed context.photo signature. Never send image files, paths, URLs or base64 to MCP. Do not invent descriptors or paste them into chat. For an authorized local file, the CLI can read the image from stdin with --photo-stdin. See references/query.md. Preserve conflicts, total count and truncation. When catalog.similarity_only is true, explicitly warn that even a sole result can be a different product. Never copy markings from a candidate back into the request. A unique result is still a candidate. STOP and verify the original package, permit and strength separately.
 - product for explicit product lists, permit for evidence on an exact permit.
 - antibiotic for a verified generic screen. Follow next_cursor via context.cursor
   until exhausted. A zero on page one cannot rule out a later candidate.

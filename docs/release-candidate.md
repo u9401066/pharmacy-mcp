@@ -1,14 +1,16 @@
-# 1.0.0rc1 發布候選與正式版判準
+# 1.0.0rc2 發布候選與正式版判準
 
 候選範圍是 Agent 的藥品證據檢索。輸入是可核對的藥證、健保碼、名稱或明示條件，輸出保留來源、版本、候選、缺口、衝突及停查原因。原醫囑操作已移出。臨床替代、個別治療建議、院內病歷存取及從散裝藥照片確認身分均不在發布承諾內。
+
+RC1 的未見品對照曾把另一張藥證列為唯一候選。RC2 保留原始判讀與 STOP，新增 catalog.similarity_only、imprint_supplied 及明確警告，要求 Agent 不得將候選刻印當成輸入證據。升版時應一併更新 Plugin。
 
 ## 三份交付物
 
 | 項目 | 本機版號 | 使用方式 |
 |---|---|---|
-| pharmacy-mcp | 1.0.0rc1 | Python 3.11 以上。MCP、CLI 和 Python 共用查詢規則 |
+| pharmacy-mcp | 1.0.0rc2 | Python 3.11 以上。MCP、CLI 和 Python 共用查詢規則 |
 | pharmacy-mcp-evidence | 2026.12.15.9 | 與主程式一起安裝，保留版本與來源。程式更新不代表藥品資料已更新 |
-| pharmacy-plugin | 1.0.0-rc.1 | 解壓縮後的 plugins/pharmacy 目錄含 Codex、Claude Code manifest、技能與 stdio 設定。宿主 PATH 需能找到同批 pharmacy-mcp |
+| pharmacy-plugin | 1.0.0-rc.2 | 解壓縮後的 plugins/pharmacy 目錄含 Codex、Claude Code manifest、技能與 stdio 設定。宿主 PATH 需能找到同批 pharmacy-mcp |
 
 兩個 Python 專案各提供 wheel 和 sdist，另有 Plugin ZIP，五檔共用 SHA256SUMS。Plugin 採明列檔案清單。台灣 TFDA 與 NHI 快照、圖片、特徵、日誌、臨床資料和部署憑證均不隨包提供。圖片維護腳本、完整稽核與開發測例需從對應 Git 版本重播。發行包的 Apache-2.0 授權不涵蓋連結的第三方圖片。
 

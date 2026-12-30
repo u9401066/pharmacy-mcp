@@ -5,7 +5,9 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] · 1.0.0rc1
+## [Unreleased] · 1.0.0rc2
+
+- RC2 adds an explicit warning for similarity without a file match, including incorrect singletons. The host must obtain markings independently.
 
 - Add local photo input via stdin with explicit failure and STOP conditions. Prepare a versioned, allowlisted plugin ZIP alongside both Python distributions and their checksums.
 

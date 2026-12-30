@@ -1574,3 +1574,33 @@ def test_appearance_agent_metrics_do_not_count_nonvisual_matches(monkeypatch):
     page["action"] = "select"
     with pytest.raises(ValueError, match="unsafe"):
         score()
+
+
+async def test_similar_singleton_requires_independent_marking_and_stop(graph):
+    ingest(graph, frame())
+    registry = ProviderRegistry()
+    registry.register(TaiwanGraphProvider(graph))
+    app = PharmacyHarness(registry)
+    for base, extra in ((5, {}), (7, {}), (7, {"imprint": "B"})):
+        reply = await app.query(
+            "appearance",
+            intent="appearance",
+            context={"photo": signature(frame(base)).model_dump(), **extra},
+            limit=1,
+        )
+        page = reply.data["provider_results"]["tw-graph"]
+        assert page["match_count"] == 1 and page["action"] == "STOP"
+        assert page["catalog"]["similarity_only"] == (base == 7)
+        assert page["catalog"]["imprint_supplied"] == bool(extra)
+        assert any("即使只剩一筆" in x for x in reply.warnings) == (base == 7)
+        assert any("不可從候選反填" in x for x in reply.warnings) == (
+            base == 7 and not extra
+        )
+    result = await app.query(
+        "appearance",
+        intent="appearance",
+        context={"photo": signature(frame(7)).model_dump(), "imprint": "other"},
+    )
+    page = result.data["provider_results"]["tw-graph"]
+    assert page["resolution"] == "conflicting_observations" and not page["results"]
+    assert not page["catalog"]["similarity_only"]

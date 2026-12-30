@@ -54,6 +54,15 @@ class TaiwanGraphProvider:
                         )
                     )
                 alerts = []
+                if data["catalog"] and data["catalog"]["similarity_only"]:
+                    alerts.append(
+                        "圖片僅有畫面相似，沒有相同原檔。即使只剩一筆也可能是其他藥品。"
+                        + (
+                            "已提供的刻印不代表身分已確認。"
+                            if data["catalog"]["imprint_supplied"]
+                            else "請獨立核對包裝與實物兩面刻印，不可從候選反填刻印。"
+                        )
+                    )
                 if data["catalog"] and data["catalog"]["same_digest_permits"] > 1:
                     alerts.append(
                         "同一圖檔雜湊對應多張藥證。不得選定其中一張，請核對原包裝。"
