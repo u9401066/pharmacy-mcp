@@ -8,7 +8,7 @@ Updated: 2026-12-30
 
 [台灣錠劑圖片實測](docs/appearance.md#tablet-results)完成 294 組逐對核對，22 組資料不足。[第五批](docs/appearance.md#large-results)重查全部 222 個超限位置，新增 78 筆。餘 144 筆傳輸失敗，先查 120 列完全沒有參照的來源。另向來源方核對跨證共圖的標示與版本，不能以裁切或自攝換掉原始紀錄。
 
-[1.0.0rc2](docs/release-candidate.md)已在 Python 3.12 離線安裝及實測 MCP。下期先補其他支援版本、實際宿主驗收與回退演練，確認證據版號、權利及公開範圍後再評估正式版。外觀仍只作候選檢索。
+[1.0.0](docs/release-candidate.md#ga-checks)已凍結三工具與回應，完成三版 Python 安裝與回退、五檔校驗及[四宿主 CLI 驗收](docs/agent-evaluation.md#ga-hosts)。維護期間以相容修正、證據版本及授權撤回為優先。公開散布前確認渠道與授權。自由生成模型、商店安裝、跨裝置實拍及院區容量另行驗證。外觀查詢一律停查。
 
 [整列外觀反查](docs/appearance.md#tablet-plan)已核對先前 1,138 列。26 列需來源逐項對照，1,112 列只增加整列線索。下一步以授權包裝證據驗證多圖、拍攝視角與版本，不從順序推測。
 

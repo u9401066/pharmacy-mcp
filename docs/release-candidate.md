@@ -4,6 +4,41 @@
 
 RC1 的未見品對照曾把另一張藥證列為唯一候選。RC2 保留原始判讀與 STOP，新增 catalog.similarity_only、imprint_supplied 及明確警告，要求 Agent 不得將候選刻印當成輸入證據。升版時應一併更新 Plugin。
 
+<a id="ga-checks"></a>
+
+## 2026-12-30 本機發行包驗收
+
+建置來源為提交 [708790b](https://github.com/u9401066/pharmacy-mcp/commit/708790bdbbae292c4c93054d10b82b1c3fbf7987)。[五個檔案的 SHA-256](architecture/audits/release-1.0.0/SHA256SUMS.txt)及[環境與宿主收據](architecture/audits/release-1.0.0/acceptance.json)供核對。已完成本機發行準備，未建立公開標籤、上架或簽章。
+
+| 檢查 | 結果 |
+|---|---|
+| 套件建置 | 本機 pre-commit 發布階段 134 項選測通過，完成內容、大小、必要來源、證據指紋及文件嚴格建置 |
+| 發行檔 | 主程式 wheel 325,522 bytes，sdist 990,610 bytes。證據 wheel 308,991 bytes，sdist 311,196 bytes。Plugin ZIP 另計。只安裝與驗收同一組校驗值的檔案 |
+| 乾淨安裝 | Linux x86_64，CPython 3.11.18、3.12.14、3.13.5，含 Pillow 13.0.0。各環境鎖定依賴後離線安裝兩個 wheel，41 個套件相依性通過。141 份資料可讀，沒有舊腎功能表 |
+| 回退 | 每個版本以兩個隔離環境切換 RC2、1.0.0、RC2、1.0.0。各次重啟 stdio 並搭配相符的程式、證據及 Plugin。兩代使用相同 r12 圖庫。每次六個查詢，合計 72 次。回退與起點的檢查摘要相同，重新啟用與第一次升級相同 |
+| 宿主 | [四宿主及反例](agent-evaluation.md#ga-hosts)只涵蓋實際 CLI、Plugin 的 stdio 設定與受控本機模型。未驗證各廠牌預設雲端模型、原生商店安裝或無防護的自由回答 |
+
+### 重播安裝與回退
+
+先以可信方式核對兩批發行包與上方雜湊。RC2 的驗收限原有合法本機環境。不要從外部下載未核實的舊包。以下在版本庫根目錄執行，依序將 RUN 和 DIST 切到各自的隔離環境及對應發行目錄。GRAPH 是已驗證的本機 r12 絕對路徑，保留符號連結以使用同目錄的圖片索引。
+
+```bash
+set -e
+(cd "$DIST" && sha256sum -c SHA256SUMS)
+UV_PROJECT_ENVIRONMENT="$RUN" uv sync --offline --locked --no-install-project --no-install-package pharmacy-mcp-evidence --extra images --python "$PYTHON"
+uv pip install --python "$RUN/bin/python" --no-index --no-deps "$DIST"/*.whl
+uv pip check --python "$RUN/bin/python"
+"$RUN/bin/python" -I scripts/release_smoke.py "$DIST"/*.zip "$GRAPH"
+```
+
+每個環境只安裝一次，回退及再啟用只重跑最後一行。檢查缺少路徑時拒查、研究缺證保留四個來源、名稱歧義、全形藥證、錯字及外觀停止。裝置、宿主或舊證據授權不同時不得沿用這份收據。
+
+### 發布判定
+
+- 可交付給已核實權利的研究環境。正式版號限查詢契約穩定性。圖片仍僅供候選核對。自動交接需獨立整合 permit_handoff，保留原始來源與警告，禁止將權限交給自由生成文字。
+- 公開發布時以明列的五檔為準。核實公開渠道適用[來源限制](#rights)及撤回窗口，避免將資料當作隨程式授權。Git 匯出排除規則不會清除歷史或限制 git clone。不得以 RC2 或未驗證的自動壓縮檔取代當批發行檔。
+- 先在目標環境驗證套件、權利及回退，再依維護者授權決定實際上架與標籤。若修改套件來源、設定或發布內容，需要重新建立校驗清單及重播相應驗收。
+
 ## 三份交付物
 
 | 項目 | 本機版號 | 使用方式 |
@@ -78,4 +113,4 @@ pharmacy-query simvastatin --source ddi-evidence --context-json '{"partner":"boc
 | 第三方藥圖、向量、私有日誌、宿主及模型 | 無 | 不得從開放資料入口推定圖片授權。實驗環境與資料另行取得 |
 | 舊腎功能劑量表 | 由 142 個證據成員中排除一份，保留其餘 141 份 | 來源標示商業指南，缺少再散布許可。完整工具組 get_renal_adjustment 預設回報 renal_reference_unavailable 與 STOP。Python 的 RenalDosingKnowledge 只讀明示的合法本機檔，缺規則拋出 LookupError |
 
-本次不修改既有 Git 歷史或凍結研究。歷史 checkout、候選包及舊下載連結不適用新版散布判定。若要外部散布，僅審核當批五檔，勿以整庫或舊包代替。回退 RC2 限本機驗收，不可將其舊劑量表重新上線。Git 自動產生的原始碼壓縮檔可能包含歷史研究與舊表，公開標籤前應先處理該範圍。權利疑義請在 [issue tracker](https://github.com/u9401066/pharmacy-mcp/issues) 提供公開來源定位、版本和需移除的項目，勿附病例或受限原件。
+本次不修改既有 Git 歷史或凍結研究。歷史 checkout、候選包及舊下載連結不適用新版散布判定。若要外部散布，僅審核當批五檔，勿以整庫或舊包代替。回退 RC2 限本機驗收，不可將其舊劑量表重新上線。驗收提交後加入 .gitattributes 排除舊表，發布前需在實際渠道核實該規則已生效。權利疑義請在 [issue tracker](https://github.com/u9401066/pharmacy-mcp/issues) 提供公開來源定位、版本和需移除的項目，勿附病例或受限原件。

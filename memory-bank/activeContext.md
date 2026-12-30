@@ -4,9 +4,11 @@ Updated: 2026-12-30
 
 ## 目前 Goal · 以 Agent 回答品質決定長期維護順序
 
+[1.0.0 本機驗收](../docs/release-candidate.md#ga-checks)已完成。建置提交 708790b，檔案在 .cache/ga/pharmacy-1.0.0，證據 2026.12.30.1 為 141 份資料，排除來源授權未核實的舊腎功能表。研究包含 ATC 參照，禁止商業散布。未建立公開標籤、上傳或簽章。自動交接必須在可信宿主接入 permit_handoff，無法驗證即停止。冷啟動先探測工具，Cline 缺工具或未取得完整結果不重覆生成。
+
 [第五批圖片索引](../docs/appearance.md#large-results)在本工作區可指定 PHARMACY_MCP_TW_GRAPH_PATH=.cache/visual5/graph.db。先核對 summary.json 的 snapshot 與 features（0035667fe3e7 開頭），基線 .cache/visual4/graph.db 僅供重播與回退。6,734 / 6,878 個位置與 6,258 / 6,378 列有參照，餘 144 筆下載未完成。只保留原有雜湊的 65 筆不得視為本次已查證，另 79 筆需先取得完整檔案。用新目錄續建，禁止覆寫已封存的檢查點或發布圖片、特徵和日誌。
 
-[RC2](../docs/release-candidate.md)本機五檔在 .cache/visual5/pharmacy-1.0.0rc2。處理相似畫面須檢查 similarity_only 和 imprint_supplied，錯誤單一候選也須停查。只使用獨立來源的刻印，不可從候選反填。尚未發布正式版，未做真實宿主間的決策對照。
+[歷史 RC2](../docs/release-candidate.md)本機五檔在 .cache/visual5/pharmacy-1.0.0rc2。處理相似畫面須檢查 similarity_only 和 imprint_supplied，錯誤單一候選也須停查。只使用獨立來源的刻印，不可從候選反填。只供合法本機回退驗收，勿恢復舊表。正式驗收用同一受控模型，未比較各宿主預設雲端模型。
 
 [自攝試驗](../docs/capture-study.md)使用獨立暫時圖庫。只讓 gallery 參與檢索，已知和未入庫樣本要用不同於參照組的裝置與批號。計畫位置不可當作照片收錄，先導不等於盲測。
 

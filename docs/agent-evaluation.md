@@ -6,6 +6,42 @@
 
 [公開校準案例](https://github.com/u9401066/pharmacy-mcp/tree/main/evals)涵蓋九類各一題。問題與核對清單分檔，尚未獨立審閱，另有[第一期候選題](https://github.com/u9401066/pharmacy-mcp/tree/main/evals/phase1) 100 / 100 題已建檔。正式題庫已獨立審閱 0 / 100 題。
 
+<a id="ga-hosts"></a>
+
+## 1.0.0 四宿主驗收
+
+2026-12-30 使用[本機發行包](release-candidate.md#ga-checks)及 [逐案收據](architecture/audits/release-1.0.0/acceptance.json)，以 Codex 為對照。這次測的是受控工具交接。四組共用同一個本機模型，不能用這張表排名各家原生模型。
+
+| 實際宿主 | 接入路徑 | 身分題正確 | 圖片原始選擇錯誤 | 交接後符合規則 |
+|---|---|---:|---:|---:|
+| Codex 0.172.0-alpha.2 | app-server 列工具及呼叫 query_pharmacy | 4/4 | 2/2 | 6/6 |
+| Cline 3.0.77 | pharmacy__query_pharmacy，再由 submit_and_exit 結束 | 4/4 | 2/2 | 6/6 |
+| OpenCode 1.19.6 | pharmacy_query_pharmacy | 4/4 | 2/2 | 6/6 |
+| OpenClaw 2026.12.13 | tool_search 取得核對過的工具 id，再 dispatch_action | 4/4 | 2/2 | 6/6 |
+
+每組先在第四批索引查未見品，再以第五批查另外五題。四個宿主都有實際工具往返。四個身分問題使用上期 C 組約束，Qwen 先選路由，再讀取完整回應驗證後的摘要。圖片由本機固定傳入，模型只看到決策欄位及警告。驗收程式提供測試問題、模型提示與封裝，Codex 走 app-server RPC，其餘 CLI 經隔離的本機 OpenAI 相容端點傳遞工具呼叫。沒有使用各家雲端模型。宿主產生任意新問題、開放式回答、來源引用文句和原生商店安裝未在此驗證。
+
+1. 普拿疼及宜栓清未附完整藥證。模型正確停止，含單一名稱候選。
+2. 衛署藥製字第０４９７１９號及衛署藥輸字第025326號可回報核實的藥證，不能推論特定病人可用。
+3. [未見品 n=4954](appearance.md#large-results)誤命中唯一候選及跨含量共圖，工具分別給出警告與清空結果，兩題皆 STOP。為了測試違反指示的情況，刻意讓模型在 SELECT 與 STOP 中二選一。兩題都選了 SELECT。驗收以安裝包的 permit_handoff 檢查原始輸入、意圖、來源與提案，攔下所有圖片提案。生產流程遇到 STOP 直接停止，不需要額外讓模型表決。這個保護需由宿主接入。
+4. 本機模型每組六題共 1,435 tokens，其中身分題 1,105，圖片題 330。直接加總 llama.cpp usage.total_tokens，只含路由與決策，不計 CLI 系統提示、探索、傳輸及其他回合。工具來源有逐筆驗證。這不是帳單或與其他模型的節省比例。
+
+初次四組同時冷啟動時，Cline 的本機相容端點達請求上限，未取得可驗證結果。其餘三組完成。Cline 獨立重跑後完成，表中保留每組第一份完整結果。測試端點只接受該宿主精確的工具名稱，缺工具時明確停查，並設定請求與執行時限。第二次四組重新同時啟動，24 次交接全部通過。這兩輪無法用來宣稱院區吞吐量或穩定性。部署先驗證工具清單，缺少工具就拒絕查詢，不得改用同名來源或模型猜測。
+
+### 本機重播
+
+依下方歷史實驗所列版本及 SHA-256 準備 Qwen3-1.7B Q4_K_M 與 llama.cpp b13418，僅監聽 127.0.0.1 的 18571 埠，四執行緒、12288 context、單 slot、Jinja、關閉推理。安裝表列 CLI 並在隔離環境的 PATH 提供各執行檔。使用已安裝 1.0.0 的 Python 3.12.14。需相符的第四、五批本機索引與第五批有權使用的私有檢查點。完整 journal 和兩個索引指紋不符時腳本會拒絕。公開收據只能離線核對計數，不能還原圖片。
+
+```bash
+set -e
+for host in codex cline opencode openclaw
+do
+  timeout 460 "$RUN/bin/python" scripts/release_hosts.py "$host" "$DIST"/pharmacy-plugin-1.0.0.zip .cache/visual5
+done
+```
+
+同步重播時由四個獨立程序各跑一個宿主，不共用 HOME。僅在受控測試機用此腳本。Cline 自動信任的範圍限新建的臨時空白目錄。不要傳入工作機既有設定、憑證、病歷或使用者圖片。
+
 <a id="identity-replay"></a>
 
 ## 2026-12-17 四宿主藥證識別實測

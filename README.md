@@ -14,6 +14,8 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 **1.0.0 local release build.** The agent contract is frozen. Use [the host-side permit check](docs/agent-plugin.md) for automatic handoffs. The research data package has [separate distribution limits](docs/release-candidate.md#rights).
 
+[Four CLI hosts](docs/agent-evaluation.md#ga-hosts) passed 24 controlled handoffs on a concurrent rerun. The shared local model selected on both image counterexamples in every host. Only the separate permit check blocked all eight unsafe proposals. An earlier Cline cold start hit the request limit. These results do not cover the hosts’ default models.
+
 **Start with one lookup.** Call `query_pharmacy` with `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}`. The [plugin](docs/agent-plugin.md#agent-routes) exposes three tools. Eight local intents cover [appearance candidates](docs/appearance.md), permit identification, Taiwan products, permits, antibiotic screening, interaction evidence, NHI codes and [TW Core medication codings](docs/fhir.md#local-coding). Supply explicit sources for advanced queries. Direct server launches retain all 32 tools.
 
 Match public Taiwan imprints with `{"intent":"appearance","query":"appearance","context":{"imprint":"C75","reverse":"A100"}}`. Photo features are optional and local. Never identify a pill or recommend its use from appearance.
@@ -238,7 +240,7 @@ flowchart LR
 | Drug identity and labels | RxNorm/RxClass, all seven openFDA drug surfaces, DailyMed, PubChem, MedlinePlus Connect |
 | Evidence discovery | PubMed, ClinicalTrials.gov, ChEMBL, Open Targets |
 | Taiwan | TFDA permits, official NHI monthly drug items, price/ATC/effective dates, coverage rules, terminology |
-| Hospital interoperability | FHIR R4/R5 medication, order, dispense, inventory, and supply; configured SOAP/WCF; bundled formulary |
+| Hospital interoperability | FHIR R4/R5 medication, inventory and supply, with grant-scoped read-only TW Core medication histories |
 | Organization knowledge | PDF, DOC/DOCX, CSV, XLS/XLSX, Markdown, text, read-only SQLite, vector gateway, fixed HTTPS pages |
 | PK/DDI | Trusted formula catalog, concentration-time estimates, mechanistic CYP inhibition screening, validation fixtures |
 | Licensed catalog | DrugBank, FDB, and Micromedex remain discoverable as `license_required`; they are never scraped or presented as enabled without a license |
@@ -259,6 +261,7 @@ query and response envelope—not the clinical resource itself.
 | Intent | FHIR resources | Guardrail |
 |---|---|---|
 | Identity and formulary | `Medication`, `MedicationKnowledge` | Configurable resource allowlist; bounded search results |
+| TW Core medication histories | MedicationRequest, MedicationDispense, MedicationStatement | Read-only with a trusted grant. Reject patient IDs from tools. |
 | R5 inventory | `InventoryItem`, `InventoryReport` | Capability-specific query; unsupported resources become warnings |
 | R4 supply fallback | `SupplyDelivery`, optionally `SupplyRequest` | Server-advertised support can be compared before rollout |
 

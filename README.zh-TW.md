@@ -12,6 +12,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 **1.0.0 已凍結三工具契約。** 自動交接藥證前須接入[宿主核對](docs/agent-plugin.md)。研究資料包有[獨立散布限制](docs/release-candidate.md#rights)。目前為本機建置。
 
+[四宿主同步實測](docs/agent-evaluation.md#ga-hosts)重跑 24 次交接都符合預期。共用本機模型在圖片反例提出 8 次錯誤選擇，交接程式全數攔下。首輪 Cline 冷啟動達請求上限，紀錄一併保留。安裝 Plugin 不會自動攔截宿主後續回答。
+
 **先查一個問題。** 例如把 `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}` 交給 `query_pharmacy`。[Plugin 操作表](docs/agent-plugin.md#agent-routes)提供[外觀候選](docs/appearance.md)、身分核對、商品、藥證、抗生素初篩、交互作用、健保碼和 [TW Core 藥品編碼](docs/fhir.md#local-coding)八條本機捷徑。Plugin 只列三個工具，進階查詢指定來源。直接啟動伺服器仍提供 32 個工具。
 
 雙面刻印用 `{"intent":"appearance","query":"appearance","context":{"imprint":"C75","reverse":"A100"}}`。可選本機圖片比對。單一候選仍須核對原包裝，不能據此服用。
@@ -226,7 +228,7 @@ flowchart LR
 | 藥品識別與標籤 | RxNorm/RxClass、openFDA 全七個藥品端點、DailyMed、PubChem、MedlinePlus Connect |
 | 證據探索 | PubMed、ClinicalTrials.gov、ChEMBL、Open Targets |
 | 台灣 | TFDA 許可證、健保署官方每月藥品項目、藥價/ATC/有效日期、給付規則、藥名對照 |
-| 醫院互通 | FHIR R4/R5 藥品、醫囑、調劑、庫存與供應；設定式 SOAP/WCF；bundled formulary |
+| 醫院互通 | FHIR R4/R5 藥品、庫存與供應，另支援授權範圍內的 TW Core 用藥紀錄唯讀查詢 |
 | 組織知識 | PDF、DOC/DOCX、CSV、XLS/XLSX、Markdown、text、唯讀 SQLite、vector gateway、固定 HTTPS 文件 |
 | PK/DDI | 可信任公式 catalog、濃度時間估算、機轉式 CYP 抑制 screening、驗證 fixtures |
 | 商業資料 catalog | DrugBank、FDB、Micromedex 維持 `license_required`；未授權時不抓取也不假裝啟用 |
@@ -245,6 +247,7 @@ FHIR adapter 對準常見藥事 workflow，但不會把不同 resource 強壓成
 | 查詢意圖 | FHIR resources | Guardrail |
 |---|---|---|
 | 藥品識別與 formulary | `Medication`、`MedicationKnowledge` | 可設定 resource allowlist；有界搜尋結果 |
+| TW Core 用藥紀錄唯讀查詢 | MedicationRequest、MedicationDispense、MedicationStatement | 需可信宿主授權。禁止工具輸入病人 ID 或寫入醫囑 |
 | R5 庫存 | `InventoryItem`、`InventoryReport` | 依 capability 啟動；不支援的 resource 降級為 warning |
 | R4 供應 fallback | `SupplyDelivery`，可選 `SupplyRequest` | 上線前可比對 server 宣告的能力 |
 

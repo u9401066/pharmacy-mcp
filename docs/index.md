@@ -6,14 +6,14 @@
 
 從一張台灣藥證出發，核對完整成分、連結交互作用機制，並分辨研究量測的是藥物濃度、替代終點或臨床事件。Agent 可以透過 Plugin 使用 `query_pharmacy`，保留來源、日期與尚未解決的差異。
 
-一般概念可直接解釋。需要核對產品或研究時，先讀[查詢與停止規則](agent-plugin.md)。[Agent 效益評測](agent-evaluation.md)說明如何驗證工具是否改善回答，目前未有對照結果。
+一般概念可直接解釋。需要核對產品或研究時，先讀[查詢與停止規則](agent-plugin.md)。[Agent 效益評測](agent-evaluation.md)說明如何驗證工具是否改善回答，已完成受控宿主重播，尚無臨床效果驗證。
 
 [5 分鐘開始使用](agent-harness.md){ .md-button .md-button--primary }
 [查看資料來源](data-sources.md){ .md-button }
 
 </div>
 
-[台灣藥證藥理比較](agent-plugin.md#tw-profile) · [研究追溯與未解差異](architecture/ddi-evidence.md) · [1.0.0rc2 發布準備](release-candidate.md)
+[台灣藥證藥理比較](agent-plugin.md#tw-profile) · [研究追溯與未解差異](architecture/ddi-evidence.md) · [1.0.0 發布驗收](release-candidate.md)
 
 <div class="grid cards" markdown>
 
@@ -95,7 +95,7 @@
 
 - RxNorm/RxClass、openFDA、DailyMed、PubChem、MedlinePlus Connect
 - 台灣 TFDA 與健保署官方藥品項目月資料
-- FHIR R4/R5 medication、inventory/supply
+- FHIR R4/R5 medication、inventory/supply 與授權的 TW Core 用藥紀錄唯讀查詢
 - operator-configured SOAP/WCF 藥品資料（field allowlist + TTL cache）
 - PDF、DOC/DOCX、CSV、XLS/XLSX、Markdown、text
 - 文件搜尋提供 SHA-256、行/字元 locator，並能用 opaque ID 安全調閱片段

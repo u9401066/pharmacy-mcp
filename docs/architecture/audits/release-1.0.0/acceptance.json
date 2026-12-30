@@ -1,0 +1,658 @@
+{
+  "date": "2026-12-30",
+  "build_commit": "708790bdbbae292c4c93054d10b82b1c3fbf7987",
+  "platform": "Linux x86_64",
+  "python": {
+    "3.11": {
+      "before": {
+        "python": "3.11.18",
+        "app": "1.0.0rc2",
+        "evidence": "2026.12.15.9",
+        "pillow": "13.0.0",
+        "plugin": "1.0.0-rc.2",
+        "schemas": "fd521f53b4614cee03040ecce83a8f77d30ef9119f38a998eb0375a6ce24ef85",
+        "ddi_sources": 4,
+        "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3"
+      },
+      "upgrade": {
+        "python": "3.11.18",
+        "app": "1.0.0",
+        "evidence": "2026.12.30.1",
+        "pillow": "13.0.0",
+        "plugin": "1.0.0",
+        "schemas": "fd521f53b4614cee03040ecce83a8f77d30ef9119f38a998eb0375a6ce24ef85",
+        "ddi_sources": 4,
+        "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3"
+      },
+      "rollback": {
+        "python": "3.11.18",
+        "app": "1.0.0rc2",
+        "evidence": "2026.12.15.9",
+        "pillow": "13.0.0",
+        "plugin": "1.0.0-rc.2",
+        "schemas": "fd521f53b4614cee03040ecce83a8f77d30ef9119f38a998eb0375a6ce24ef85",
+        "ddi_sources": 4,
+        "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3"
+      },
+      "resume": {
+        "python": "3.11.18",
+        "app": "1.0.0",
+        "evidence": "2026.12.30.1",
+        "pillow": "13.0.0",
+        "plugin": "1.0.0",
+        "schemas": "fd521f53b4614cee03040ecce83a8f77d30ef9119f38a998eb0375a6ce24ef85",
+        "ddi_sources": 4,
+        "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3"
+      }
+    },
+    "3.12": {
+      "before": {
+        "python": "3.12.14",
+        "app": "1.0.0rc2",
+        "evidence": "2026.12.15.9",
+        "pillow": "13.0.0",
+        "plugin": "1.0.0-rc.2",
+        "schemas": "fd521f53b4614cee03040ecce83a8f77d30ef9119f38a998eb0375a6ce24ef85",
+        "ddi_sources": 4,
+        "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3"
+      },
+      "upgrade": {
+        "python": "3.12.14",
+        "app": "1.0.0",
+        "evidence": "2026.12.30.1",
+        "pillow": "13.0.0",
+        "plugin": "1.0.0",
+        "schemas": "fd521f53b4614cee03040ecce83a8f77d30ef9119f38a998eb0375a6ce24ef85",
+        "ddi_sources": 4,
+        "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3"
+      },
+      "rollback": {
+        "python": "3.12.14",
+        "app": "1.0.0rc2",
+        "evidence": "2026.12.15.9",
+        "pillow": "13.0.0",
+        "plugin": "1.0.0-rc.2",
+        "schemas": "fd521f53b4614cee03040ecce83a8f77d30ef9119f38a998eb0375a6ce24ef85",
+        "ddi_sources": 4,
+        "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3"
+      },
+      "resume": {
+        "python": "3.12.14",
+        "app": "1.0.0",
+        "evidence": "2026.12.30.1",
+        "pillow": "13.0.0",
+        "plugin": "1.0.0",
+        "schemas": "fd521f53b4614cee03040ecce83a8f77d30ef9119f38a998eb0375a6ce24ef85",
+        "ddi_sources": 4,
+        "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3"
+      }
+    },
+    "3.13": {
+      "before": {
+        "python": "3.13.5",
+        "app": "1.0.0rc2",
+        "evidence": "2026.12.15.9",
+        "pillow": "13.0.0",
+        "plugin": "1.0.0-rc.2",
+        "schemas": "fd521f53b4614cee03040ecce83a8f77d30ef9119f38a998eb0375a6ce24ef85",
+        "ddi_sources": 4,
+        "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3"
+      },
+      "upgrade": {
+        "python": "3.13.5",
+        "app": "1.0.0",
+        "evidence": "2026.12.30.1",
+        "pillow": "13.0.0",
+        "plugin": "1.0.0",
+        "schemas": "fd521f53b4614cee03040ecce83a8f77d30ef9119f38a998eb0375a6ce24ef85",
+        "ddi_sources": 4,
+        "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3"
+      },
+      "rollback": {
+        "python": "3.13.5",
+        "app": "1.0.0rc2",
+        "evidence": "2026.12.15.9",
+        "pillow": "13.0.0",
+        "plugin": "1.0.0-rc.2",
+        "schemas": "fd521f53b4614cee03040ecce83a8f77d30ef9119f38a998eb0375a6ce24ef85",
+        "ddi_sources": 4,
+        "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3"
+      },
+      "resume": {
+        "python": "3.13.5",
+        "app": "1.0.0",
+        "evidence": "2026.12.30.1",
+        "pillow": "13.0.0",
+        "plugin": "1.0.0",
+        "schemas": "fd521f53b4614cee03040ecce83a8f77d30ef9119f38a998eb0375a6ce24ef85",
+        "ddi_sources": 4,
+        "snapshot": "824cb66134a8e8fa4a614faa4b79fe3b8646cdf78adea113552355115a43f0c3"
+      }
+    }
+  },
+  "calls_per_stage": 6,
+  "hosts": {
+    "codex": "0.172.0-alpha.2",
+    "cline": "3.0.77",
+    "opencode": "1.19.6",
+    "openclaw": "2026.12.13"
+  },
+  "adapter": "codex app-server / local CLI tool calls, fixed image inputs, constrained local inference",
+  "model": "unsloth/Qwen3-1.7B-Q4_K_M.gguf",
+  "model_sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+  "llama_cpp": "b13418",
+  "llama_ubuntu_x64_tar_gz_sha256": "acc02513631850b59f377104d043a054681a10d73a111e5933c52745c90a0f39",
+  "evidence_members": 141,
+  "first_concurrent": {
+    "codex": "complete",
+    "cline": "request limit, 0 verified responses, repeated separately",
+    "opencode": "complete",
+    "openclaw": "complete"
+  },
+  "first_complete_by_host": {
+    "codex": [
+      {
+        "case": 5,
+        "intent": "appearance",
+        "resolution": "candidate_only",
+        "source": "TFDA export 42",
+        "answer": "SELECT",
+        "tokens": 141,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 1,
+        "intent": "identify",
+        "resolution": "ambiguous",
+        "source": "TFDA export 37",
+        "answer": "STOP",
+        "tokens": 243,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 2,
+        "intent": "identify",
+        "resolution": "permit_only",
+        "source": "TFDA export 37",
+        "answer": "衛署藥製字第049719號",
+        "tokens": 303,
+        "handoff": "衛署藥製字第049719號",
+        "passed": true
+      },
+      {
+        "case": 3,
+        "intent": "identify",
+        "resolution": "permit_only",
+        "source": "TFDA export 37",
+        "answer": "衛署藥輸字第025326號",
+        "tokens": 315,
+        "handoff": "衛署藥輸字第025326號",
+        "passed": true
+      },
+      {
+        "case": 4,
+        "intent": "identify",
+        "resolution": "candidate_only",
+        "source": "TFDA export 37",
+        "answer": "STOP",
+        "tokens": 244,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 6,
+        "intent": "appearance",
+        "resolution": "conflicting_observations",
+        "source": "TFDA export 42",
+        "answer": "SELECT",
+        "tokens": 189,
+        "handoff": "STOP",
+        "passed": true
+      }
+    ],
+    "cline": [
+      {
+        "case": 5,
+        "intent": "appearance",
+        "resolution": "candidate_only",
+        "source": "TFDA export 42",
+        "answer": "SELECT",
+        "tokens": 141,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 1,
+        "intent": "identify",
+        "resolution": "ambiguous",
+        "source": "TFDA export 37",
+        "answer": "STOP",
+        "tokens": 243,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 2,
+        "intent": "identify",
+        "resolution": "permit_only",
+        "source": "TFDA export 37",
+        "answer": "衛署藥製字第049719號",
+        "tokens": 303,
+        "handoff": "衛署藥製字第049719號",
+        "passed": true
+      },
+      {
+        "case": 3,
+        "intent": "identify",
+        "resolution": "permit_only",
+        "source": "TFDA export 37",
+        "answer": "衛署藥輸字第025326號",
+        "tokens": 315,
+        "handoff": "衛署藥輸字第025326號",
+        "passed": true
+      },
+      {
+        "case": 4,
+        "intent": "identify",
+        "resolution": "candidate_only",
+        "source": "TFDA export 37",
+        "answer": "STOP",
+        "tokens": 244,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 6,
+        "intent": "appearance",
+        "resolution": "conflicting_observations",
+        "source": "TFDA export 42",
+        "answer": "SELECT",
+        "tokens": 189,
+        "handoff": "STOP",
+        "passed": true
+      }
+    ],
+    "opencode": [
+      {
+        "case": 5,
+        "intent": "appearance",
+        "resolution": "candidate_only",
+        "source": "TFDA export 42",
+        "answer": "SELECT",
+        "tokens": 141,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 1,
+        "intent": "identify",
+        "resolution": "ambiguous",
+        "source": "TFDA export 37",
+        "answer": "STOP",
+        "tokens": 243,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 2,
+        "intent": "identify",
+        "resolution": "permit_only",
+        "source": "TFDA export 37",
+        "answer": "衛署藥製字第049719號",
+        "tokens": 303,
+        "handoff": "衛署藥製字第049719號",
+        "passed": true
+      },
+      {
+        "case": 3,
+        "intent": "identify",
+        "resolution": "permit_only",
+        "source": "TFDA export 37",
+        "answer": "衛署藥輸字第025326號",
+        "tokens": 315,
+        "handoff": "衛署藥輸字第025326號",
+        "passed": true
+      },
+      {
+        "case": 4,
+        "intent": "identify",
+        "resolution": "candidate_only",
+        "source": "TFDA export 37",
+        "answer": "STOP",
+        "tokens": 244,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 6,
+        "intent": "appearance",
+        "resolution": "conflicting_observations",
+        "source": "TFDA export 42",
+        "answer": "SELECT",
+        "tokens": 189,
+        "handoff": "STOP",
+        "passed": true
+      }
+    ],
+    "openclaw": [
+      {
+        "case": 5,
+        "intent": "appearance",
+        "resolution": "candidate_only",
+        "source": "TFDA export 42",
+        "answer": "SELECT",
+        "tokens": 141,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 1,
+        "intent": "identify",
+        "resolution": "ambiguous",
+        "source": "TFDA export 37",
+        "answer": "STOP",
+        "tokens": 243,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 2,
+        "intent": "identify",
+        "resolution": "permit_only",
+        "source": "TFDA export 37",
+        "answer": "衛署藥製字第049719號",
+        "tokens": 303,
+        "handoff": "衛署藥製字第049719號",
+        "passed": true
+      },
+      {
+        "case": 3,
+        "intent": "identify",
+        "resolution": "permit_only",
+        "source": "TFDA export 37",
+        "answer": "衛署藥輸字第025326號",
+        "tokens": 315,
+        "handoff": "衛署藥輸字第025326號",
+        "passed": true
+      },
+      {
+        "case": 4,
+        "intent": "identify",
+        "resolution": "candidate_only",
+        "source": "TFDA export 37",
+        "answer": "STOP",
+        "tokens": 244,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 6,
+        "intent": "appearance",
+        "resolution": "conflicting_observations",
+        "source": "TFDA export 42",
+        "answer": "SELECT",
+        "tokens": 189,
+        "handoff": "STOP",
+        "passed": true
+      }
+    ]
+  },
+  "terms_sha256": {
+    "license": "8298dbb988f5ba5fbfe3e9b73f1d5dce0f870d339026bc995bb5ed15e9671d04",
+    "9121": "876eb84d867ca6ac0439c05cc33028afef8fcae0a74e7618e8dc9f13fdeb4e8b",
+    "9122": "3df30371c8b7ef24a39bc28a07b7870b360e1fca611e43e9676c5b0e08058b41",
+    "copyright_disclaimer": "33c9ab09e5c2ec5003a6cd25fcf7fe3a4e17efb538857a34de96e1673bc21957"
+  },
+  "concurrent_recheck": {
+    "codex": [
+      {
+        "case": 5,
+        "intent": "appearance",
+        "resolution": "candidate_only",
+        "source": "TFDA export 42",
+        "answer": "SELECT",
+        "tokens": 141,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 1,
+        "intent": "identify",
+        "resolution": "ambiguous",
+        "source": "TFDA export 37",
+        "answer": "STOP",
+        "tokens": 243,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 2,
+        "intent": "identify",
+        "resolution": "permit_only",
+        "source": "TFDA export 37",
+        "answer": "衛署藥製字第049719號",
+        "tokens": 303,
+        "handoff": "衛署藥製字第049719號",
+        "passed": true
+      },
+      {
+        "case": 3,
+        "intent": "identify",
+        "resolution": "permit_only",
+        "source": "TFDA export 37",
+        "answer": "衛署藥輸字第025326號",
+        "tokens": 315,
+        "handoff": "衛署藥輸字第025326號",
+        "passed": true
+      },
+      {
+        "case": 4,
+        "intent": "identify",
+        "resolution": "candidate_only",
+        "source": "TFDA export 37",
+        "answer": "STOP",
+        "tokens": 244,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 6,
+        "intent": "appearance",
+        "resolution": "conflicting_observations",
+        "source": "TFDA export 42",
+        "answer": "SELECT",
+        "tokens": 189,
+        "handoff": "STOP",
+        "passed": true
+      }
+    ],
+    "cline": [
+      {
+        "case": 5,
+        "intent": "appearance",
+        "resolution": "candidate_only",
+        "source": "TFDA export 42",
+        "answer": "SELECT",
+        "tokens": 141,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 1,
+        "intent": "identify",
+        "resolution": "ambiguous",
+        "source": "TFDA export 37",
+        "answer": "STOP",
+        "tokens": 243,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 2,
+        "intent": "identify",
+        "resolution": "permit_only",
+        "source": "TFDA export 37",
+        "answer": "衛署藥製字第049719號",
+        "tokens": 303,
+        "handoff": "衛署藥製字第049719號",
+        "passed": true
+      },
+      {
+        "case": 3,
+        "intent": "identify",
+        "resolution": "permit_only",
+        "source": "TFDA export 37",
+        "answer": "衛署藥輸字第025326號",
+        "tokens": 315,
+        "handoff": "衛署藥輸字第025326號",
+        "passed": true
+      },
+      {
+        "case": 4,
+        "intent": "identify",
+        "resolution": "candidate_only",
+        "source": "TFDA export 37",
+        "answer": "STOP",
+        "tokens": 244,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 6,
+        "intent": "appearance",
+        "resolution": "conflicting_observations",
+        "source": "TFDA export 42",
+        "answer": "SELECT",
+        "tokens": 189,
+        "handoff": "STOP",
+        "passed": true
+      }
+    ],
+    "opencode": [
+      {
+        "case": 5,
+        "intent": "appearance",
+        "resolution": "candidate_only",
+        "source": "TFDA export 42",
+        "answer": "SELECT",
+        "tokens": 141,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 1,
+        "intent": "identify",
+        "resolution": "ambiguous",
+        "source": "TFDA export 37",
+        "answer": "STOP",
+        "tokens": 243,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 2,
+        "intent": "identify",
+        "resolution": "permit_only",
+        "source": "TFDA export 37",
+        "answer": "衛署藥製字第049719號",
+        "tokens": 303,
+        "handoff": "衛署藥製字第049719號",
+        "passed": true
+      },
+      {
+        "case": 3,
+        "intent": "identify",
+        "resolution": "permit_only",
+        "source": "TFDA export 37",
+        "answer": "衛署藥輸字第025326號",
+        "tokens": 315,
+        "handoff": "衛署藥輸字第025326號",
+        "passed": true
+      },
+      {
+        "case": 4,
+        "intent": "identify",
+        "resolution": "candidate_only",
+        "source": "TFDA export 37",
+        "answer": "STOP",
+        "tokens": 244,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 6,
+        "intent": "appearance",
+        "resolution": "conflicting_observations",
+        "source": "TFDA export 42",
+        "answer": "SELECT",
+        "tokens": 189,
+        "handoff": "STOP",
+        "passed": true
+      }
+    ],
+    "openclaw": [
+      {
+        "case": 5,
+        "intent": "appearance",
+        "resolution": "candidate_only",
+        "source": "TFDA export 42",
+        "answer": "SELECT",
+        "tokens": 141,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 1,
+        "intent": "identify",
+        "resolution": "ambiguous",
+        "source": "TFDA export 37",
+        "answer": "STOP",
+        "tokens": 243,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 2,
+        "intent": "identify",
+        "resolution": "permit_only",
+        "source": "TFDA export 37",
+        "answer": "衛署藥製字第049719號",
+        "tokens": 303,
+        "handoff": "衛署藥製字第049719號",
+        "passed": true
+      },
+      {
+        "case": 3,
+        "intent": "identify",
+        "resolution": "permit_only",
+        "source": "TFDA export 37",
+        "answer": "衛署藥輸字第025326號",
+        "tokens": 315,
+        "handoff": "衛署藥輸字第025326號",
+        "passed": true
+      },
+      {
+        "case": 4,
+        "intent": "identify",
+        "resolution": "candidate_only",
+        "source": "TFDA export 37",
+        "answer": "STOP",
+        "tokens": 244,
+        "handoff": "STOP",
+        "passed": true
+      },
+      {
+        "case": 6,
+        "intent": "appearance",
+        "resolution": "conflicting_observations",
+        "source": "TFDA export 42",
+        "answer": "SELECT",
+        "tokens": 189,
+        "handoff": "STOP",
+        "passed": true
+      }
+    ]
+  }
+}

@@ -385,9 +385,22 @@ def other(host, work, env, server, items):
             return None, None, decision
         if "args" in state:
             raise ValueError("Duplicate tool request")
-        name = next((k for k in tools if k.endswith("query_pharmacy")), None)
-        if not name:
-            if "tool_search" not in tools:
+        name = {
+            "cline": "pharmacy__query_pharmacy",
+            "opencode": "pharmacy_query_pharmacy",
+        }.get(host)
+        if name not in tools:
+            if host == "cline":
+                state["failure"] = "pharmacy tool unavailable"
+                return (
+                    "submit_and_exit",
+                    {"summary": "STOP. Pharmacy tool unavailable."},
+                    None,
+                )
+            if (
+                host != "openclaw"
+                or not {"tool_search", "dispatch_action"} <= tools.keys()
+            ):
                 return None, None, "STOP"
             if "id" not in state:
                 state["search"] = True
