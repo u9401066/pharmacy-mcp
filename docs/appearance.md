@@ -48,6 +48,8 @@ uv run --locked --extra images python scripts/tw_photos.py signature .cache/inbo
 
 trusted host 將 signature 的 JSON 物件直接作為 context，可再加 imprint 等欄位。只在受控本機傳遞，勿寫入對話、命令列歷史或日誌。圖片雜湊和向量仍可能識別來源。不得送出病人資料、影像路徑、URL 或 base64。解碼上限 20,000,000 bytes、1,600 萬像素、短邊至少 32 像素、單張靜態影像。拒絕超限或無法解碼的檔案。網路檔案應在隔離環境處理。
 
+<a id="community-originals"></a>
+
 ## 自攝與回饋社群
 
 [自攝收錄及跨裝置試驗](capture-study.md)提供 JSON Schema、52 張照片的先導位置表及本機驗證命令。

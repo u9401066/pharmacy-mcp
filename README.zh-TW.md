@@ -82,7 +82,7 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [機制資料完整性](docs/curation.md#mechanism-integrity)核對整組受保護的批次名稱、順序與完整內容。重播早期版本也使用同一套驗證。
 
-Git 使用 `uv sync --locked`。離線部署需保留[同批驗證的兩個 wheel](docs/release-alpha2.md#evidence)。程式鎖定本機 `pharmacy-mcp-evidence` 的版本與全檔指紋。台灣資料庫另建。
+Git 使用 `uv sync --locked`。離線部署需保留[同批驗證的兩個 wheel](docs/release-rc1.md#evidence)。程式鎖定本機 `pharmacy-mcp-evidence` 的版本與全檔指紋。台灣資料庫另建。
 
 模擬藥品檔、腎功能範例及公式沿用同一套讀取方式，明確指定的本機檔優先。資料套件的兩種發行檔共用[第 5 版證據索引](docs/curation.md#profile-archive)。原始碼包的 22 份核對紀錄也沿用此索引。藥證基線、針劑、抗生素學名與 ATC 對照也可由同一讀取介面還原原始位元組與來源指紋。原始碼套件另保留可無損還原的歷版缺口與處方核對紀錄。
 
@@ -153,7 +153,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [安裝 Codex／Claude Code Plugin、建立藥品圖譜與追蹤公告](docs/agent-plugin.md)
 
-[1.0.0a2 發布準備](docs/release-alpha2.md)提供移轉步驟、離線案例、資料授權範圍和回滾方式。
+[1.0.0rc1 發布準備](docs/release-rc1.md)提供移轉步驟、離線案例、資料授權範圍和回滾方式。
 
 [台灣藥證藥理查詢](docs/agent-plugin.md#tw-profile)以 `tw-profile` 精確比對成分碼與名稱，可比較標的、前驅藥、併用研究與異動。需本機 tw-graph/2 快照。美國與歐盟機制來源保留版本及地區限制。
 

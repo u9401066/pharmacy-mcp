@@ -104,7 +104,7 @@ uv run --locked python scripts/tw_core_replay.py "$cases" --outcome "$cases-outc
 
 本次載入套件清單包含 `hl7.fhir.r4.core#4.0.1`、`hl7.fhir.xver-extensions#0.1.0`、`hl7.fhir.uv.extensions.r4#5.2.0`、`hl7.fhir.uv.extensions.r5#5.2.0`、`hl7.fhir.uv.extensions#5.2.0`、`hl7.terminology.r4` 的 5.0.0、6.2.0 和 7.0.0、`hl7.terminology#7.0.0`、`hl7.terminology.r5#6.2.0`、`fhir.dicom#2022.4.20221006`、`hl7.fhir.uv.ips#1.1.0`、`hl7.fhir.r4.examples#4.0.1`、`hl7.fhir.uv.sdc#3.0.0` 與 `tw.gov.mohw.twcore#1.0.0`。
 
-請參閱[分層驗收計畫](../ROADMAP.md#tw-core-path)。本機識別、完整資源驗證與實際伺服器互通各自需要獨立證據。
+請參閱[分層驗收計畫](https://github.com/u9401066/pharmacy-mcp/blob/main/ROADMAP.md#tw-core-path)。本機識別、完整資源驗證與實際伺服器互通各自需要獨立證據。
 
 ### 衛福部規格涵蓋多少病歷？
 

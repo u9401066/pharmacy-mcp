@@ -5,7 +5,9 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] · 1.0.0a2 candidate
+## [Unreleased] · 1.0.0rc1
+
+- Add local photo input via stdin with explicit failure and STOP conditions. Prepare a versioned, allowlisted plugin ZIP alongside both Python distributions and their checksums.
 
 - Indexed 6,025 more TFDA references locally, including source-verified R-prefixed permits. Published 222 image exclusions and MCP checks of 28 cross-permit file conflicts. TW Core export rules are unchanged.
 

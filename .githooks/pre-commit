@@ -94,8 +94,10 @@ if [[ "${1:-}" == "--release" ]]; then
         exit 1
     fi
     git diff --quiet || { echo "Separate unstaged changes before packaging"; exit 1; }
-    mkdir -p .cache
-    out="$(mktemp -d "$PWD/.cache/release.XXXXXXXX")"
+    release_root="${PHARMACY_RELEASE_ROOT:-$PWD/.cache}"
+    mkdir -p "$release_root"
+    release_root="$(cd "$release_root" && pwd -P)"
+    out="$(mktemp -d "$release_root/release.XXXXXXXX")"
     echo "Local release output $out"
     # Only tracked, staged inputs can enter the archives.
     mkdir "$out/source"
@@ -103,7 +105,8 @@ if [[ "${1:-}" == "--release" ]]; then
     (cd "$out/source/evidence" && uv build --out-dir "$out")
     (cd "$out/source" && uv build --out-dir "$out")
     "${run[@]}" python "$out/source/scripts/audit_release_artifacts.py" "$out"
-    (cd "$out" && sha256sum ./*.whl ./*.tar.gz > SHA256SUMS)
+    "${run[@]}" python "$out/source/scripts/release_plugin.py" "$out"
+    (cd "$out" && sha256sum ./*.whl ./*.tar.gz ./*.zip > SHA256SUMS && sha256sum -c SHA256SUMS)
     uv pip install --no-index --no-deps --target "$out/installed" "$out"/*.whl
     PYTHONPATH="$out/installed" .venv/bin/python -S -P -c '
 import runpy, sys
@@ -112,5 +115,5 @@ module = Path(sys.path[0]) / "pharmacy_mcp/infrastructure/storage/tw_profile_arc
 reader = runpy.run_path(str(module))
 print("Installed evidence members", len(reader["_archive"]()))
 '
-    uv run --locked --extra docs mkdocs build -f "$out/source/mkdocs.yml" -d "$out/site"
+    uv run --locked --extra docs --extra dev mkdocs build --strict -f "$out/source/mkdocs.yml" -d "$out/site"
 fi

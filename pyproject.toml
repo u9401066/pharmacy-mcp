@@ -1,6 +1,6 @@
 [project]
 name = "pharmacy-mcp"
-version = "1.0.0a2"
+version = "1.0.0rc1"
 description = "Unified pharmacy knowledge MCP gateway and agent harness with Taiwan NHI, FHIR, local data, and trusted PK/DDI simulation."
 readme = "PACKAGE.md"
 license = "Apache-2.0"
@@ -26,7 +26,7 @@ keywords = [
     "ddi",
 ]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Healthcare Industry",
     "License :: OSI Approved :: Apache Software License",
     "Programming Language :: Python :: 3.11",
@@ -101,6 +101,19 @@ path = "hatch_build.py"
 exclude = [
     "/src/pharmacy_mcp/data",
     "/evidence",
+    # Frozen image studies and the associated maintenance harness require Git.
+    "/docs/architecture/audits/tw-images-*",
+    "/docs/architecture/audits/tw-appearance-*",
+    "/docs/architecture/audits/tw-visual-*",
+    "/docs/architecture/audits/tw-tablet-20261218",
+    "/scripts/tw_photo*.py",
+    "/scripts/tw_large_*.py",
+    "/scripts/tw_tablet_stdio.py",
+    "/scripts/tw_tablet_pairs.py",
+    "/scripts/tw_visual*.py",
+    "/scripts/tw_appearance*.py",
+    "/scripts/tw_capture_study.py",
+    "/tests/test_appearance.py",
     "/.asset-aware-mcp",
     "/.cache",
     "/.coverage",
@@ -233,6 +246,8 @@ exclude = [
     # Internal planning notes stay in Git. Keep locked builds and source ledgers.
     "/memory-bank",
     "/ROADMAP.md",
+    # Version history lives in Git and release notes, alongside the roadmap.
+    "/CHANGELOG.md",
     # The documentation site is published separately from the Python source.
     "/README.md",
     "/README.zh-TW.md",

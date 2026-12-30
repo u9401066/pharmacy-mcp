@@ -20,7 +20,12 @@ provide a measured exposure change for this specific pair. Read
 
 Check `status`, `sources`, `warnings` and `errors` alongside `data`. Missing
 evidence leaves the question open. Comparisons do not establish clinical
-interchangeability. This alpha is for research and requires clinical review.
+interchangeability. This release candidate is for research and requires clinical review.
+
+With the optional images dependency and a separately verified local photo index,
+use `pharmacy-query appearance --intent appearance --photo-stdin` to process a
+local image on stdin. A candidate cannot establish identity. Stop to verify
+the original package even for a single result.
 
 Run `pharmacy-mcp` for MCP over stdio. Taiwan permit queries need a separately
 built TFDA index. Insurance lookup needs the NHI index. The distribution

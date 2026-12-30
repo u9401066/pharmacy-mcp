@@ -36,7 +36,9 @@ def test_manifests_and_contract():
                 "version"
             ]
         )
-        assert manifest["version"] == __version__.replace("a", "-alpha.")
+        assert manifest["version"] == runpy.run_path(
+            str(ROOT / "scripts/release_plugin.py")
+        )["semver"](__version__)
         assert (PLUGIN / manifest["skills"] / "pharmacy/SKILL.md").is_file()
         assert (PLUGIN / manifest["mcpServers"]).is_file()
     contract = json.loads((ROOT / "agent-contract.json").read_text())
@@ -263,3 +265,21 @@ def test_cli_local_intent(capsys):
     result = QueryResponse.model_validate_json(capsys.readouterr().out)
     assert result.data["providers_queried"] == ["ddi-evidence"]
     assert result.data["capabilities"] == ["interaction"]
+
+
+def test_release_bundle_has_versioned_agent_only_payload(tmp_path):
+    import zipfile
+
+    script = runpy.run_path(str(ROOT / "scripts/release_plugin.py"))
+    assert script["semver"]("1.0.0rc1") == "1.0.0-rc.1"
+    assert script["semver"]("1.0.0") == "1.0.0"
+    archive = script["bundle"](ROOT, tmp_path)
+    with zipfile.ZipFile(archive) as payload:
+        assert len(payload.namelist()) == 8
+        assert all(
+            p == "LICENSE" or p.startswith(("plugins/pharmacy/", ".agents/plugins/"))
+            for p in payload.namelist()
+        )
+        assert all(
+            payload.read(p) == (ROOT / p).read_bytes() for p in payload.namelist()
+        )

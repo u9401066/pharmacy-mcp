@@ -86,7 +86,7 @@ Querying 049170 with warfarin links acetaminophen to four studies. The 300 mg st
 
 [Mechanism integrity](docs/curation.md#mechanism-integrity) covers the ordered file names and every byte of the pinned batches, including when replaying earlier results.
 
-Use `uv sync --locked` from Git. For offline deployment keep the [two verified wheels](docs/release-alpha2.md#evidence) together. The application pins the local `pharmacy-mcp-evidence` package by version and by the contents of every record file. Neither package includes the Taiwan database.
+Use `uv sync --locked` from Git. For offline deployment keep the [two verified wheels](docs/release-rc1.md#evidence) together. The application pins the local `pharmacy-mcp-evidence` package by version and by the contents of every record file. Neither package includes the Taiwan database.
 
 The evidence wheel and its source distribution share the [version 5 archive](docs/curation.md#profile-archive). Use the batch reader to recover the original bytes. The application source distribution also uses this index for 22 reconciliation files. The bundled mock formulary, renal examples and trusted formulas use this reader too. Explicit local file paths still take precedence. The same archive includes the baseline profiles, vial data, antibiotic names and ATC references. The source distribution also retains a lossless history of gaps and formula reviews.
 
@@ -173,7 +173,7 @@ The source package includes the r12 v94 case and endpoint reports and the v4 ant
 
 [Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261214-r5.json) separates links from extracted records.
 
-[1.0.0a2 release preparation](docs/release-alpha2.md) · Local wheel and source build, data boundaries and migration steps.
+[1.0.0rc1 release preparation](docs/release-rc1.md) · Local wheel and source build, data boundaries and migration steps.
 
 > **1.0 prerelease:** reference data only. It is not medical advice and does not
 > replace a pharmacist, physician, or validated clinical decision-support system.
