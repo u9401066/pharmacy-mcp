@@ -1,5 +1,6 @@
 """Host manifests, plugin discovery and actual MCP SDK stdio calls."""
 
+import hashlib
 import json
 import runpy
 import tomllib
@@ -82,10 +83,21 @@ async def test_plugin_stdio_integration(tmp_path):
             "list_knowledge_sources",
             "get_nhi_data_status",
         }
+        frozen = json.loads((ROOT / "agent-contract.json").read_bytes())["core_1_0"]
+        schemas = {t.name: [t.inputSchema, t.outputSchema] for t in catalog.tools}
+        assert sorted(schemas) == frozen["tools"]
+        assert len(catalog.tools) == len(schemas)
+        assert (
+            hashlib.sha256(
+                json.dumps(schemas, sort_keys=True, separators=(",", ":")).encode()
+            ).hexdigest()
+            == frozen["tool_schemas_sha256"]
+        )
         raw = await session.call_tool(
             "list_knowledge_sources", {"source": "ddi-evidence"}
         )
         catalog_result = QueryResponse.model_validate(raw.structuredContent)
+        assert catalog_result.schema_version == frozen["response_schema"]
         assert catalog_result.data["count"] == 1
         assert catalog_result.data["providers"][0]["registered"] is True
         for args in ({"query": "x"}, {"query": "x", "sources": []}):

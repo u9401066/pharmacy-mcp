@@ -4,6 +4,11 @@
   "repository": "https://github.com/u9401066/pharmacy-mcp",
   "runtime_peer_dependencies": [],
   "optional_inputs": ["medication_identifier", "ingredient", "evidence_question"],
+  "core_1_0": {
+    "response_schema": "1.0",
+    "tools": ["get_nhi_data_status", "list_knowledge_sources", "query_pharmacy"],
+    "tool_schemas_sha256": "fd521f53b4614cee03040ecce83a8f77d30ef9119f38a998eb0375a6ce24ef85"
+  },
   "provides": {
     "kind": "medication_evidence",
     "required_fields": ["schema_version", "status", "data", "sources", "warnings", "errors", "meta"],
