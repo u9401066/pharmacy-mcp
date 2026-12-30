@@ -5,7 +5,6 @@ from pathlib import Path
 from typing import Any
 
 from pharmacy_mcp.domain.value_objects.drug_reference import RenalAdjustment
-from pharmacy_mcp.infrastructure.storage.tw_profile_archive import read_batch
 
 
 class RenalDosingKnowledge:
@@ -18,14 +17,12 @@ class RenalDosingKnowledge:
         """初始化知識庫
 
         Args:
-            data_path: JSON 資料檔路徑，預設為 data/renal_adjustments.json
+            data_path: 經授權的本機 JSON 路徑，預設不載入調整表
         """
         self._adjustments: dict[str, dict[str, Any]] = {}
-        raw = (
-            read_batch("renal_adjustments.json")
-            if data_path is None
-            else data_path.read_bytes()
-        )
+        if data_path is None:
+            return
+        raw = data_path.read_bytes()
         data = json.loads(raw.decode("utf-8"))
 
         self._adjustments = data.get("adjustments", {})
@@ -42,12 +39,7 @@ class RenalDosingKnowledge:
         """
         # 檢查是否有此藥品的調整規則
         if drug_code not in self._adjustments:
-            return RenalAdjustment(
-                drug_code=drug_code,
-                crcl_range="N/A",
-                needs_adjustment=False,
-                recommendation="此藥品無腎功能調整資料",
-            )
+            raise LookupError("無可用調整資料，停止查詢")
 
         drug_data = self._adjustments[drug_code]
         ranges = drug_data.get("ranges", [])
@@ -83,13 +75,7 @@ class RenalDosingKnowledge:
                     contraindicated=range_data.get("contraindicated", False),
                 )
 
-        # 未找到適用範圍
-        return RenalAdjustment(
-            drug_code=drug_code,
-            crcl_range="未知",
-            needs_adjustment=False,
-            recommendation=f"CrCl {crcl} 未找到適用的調整規則",
-        )
+        raise LookupError("無適用調整範圍，停止查詢")
 
     def get_all_drugs_with_adjustments(self) -> list[str]:
         """取得所有有調整規則的藥品代碼"""

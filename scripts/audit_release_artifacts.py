@@ -18,6 +18,7 @@ FORBIDDEN_PARTS = {
     "local-audit.json",
     "authorized-pages",
     "verified_pages",
+    "renal_adjustments.json",
     ".env",
     ".mypy_cache",
     ".pytest_cache",
@@ -184,7 +185,6 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/ddi_aciphex.json",
     "pharmacy_mcp/data/ddi_regulatory_20261214.json",
     "pharmacy_mcp/data/ddi_pk_tables.json",
-    "pharmacy_mcp/data/renal_adjustments.json",
 )
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 PROJECT_NAME = "pharmacy-mcp"
@@ -196,6 +196,7 @@ def _verify_data(files: dict[str, bytes], root: Path) -> list[str]:
     expected = {
         path.relative_to(root).as_posix(): path
         for path in (root / "pharmacy_mcp/data").rglob("*.json")
+        if path != root / "pharmacy_mcp/data/renal_adjustments.json"
     }
     errors = []
     for name in sorted(expected.keys() | files.keys()):

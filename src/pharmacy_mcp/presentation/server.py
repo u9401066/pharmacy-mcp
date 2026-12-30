@@ -55,7 +55,12 @@ SERVER_INSTRUCTIONS = (
 )
 SERVER_WEBSITE_URL = "https://github.com/u9401066/pharmacy-mcp"
 SERVICE_RESULT_TOOLS = frozenset(
-    {"query_pharmacy", "read_knowledge_document", "inspect_fhir_server"}
+    {
+        "query_pharmacy",
+        "read_knowledge_document",
+        "inspect_fhir_server",
+        "get_renal_adjustment",
+    }
 )
 
 ToolResult = dict[str, Any]
@@ -556,15 +561,28 @@ def _register_specialist_tools(server: PharmacyFastMCP) -> None:
 
     @server.tool(
         description=(
-            "Look up a bundled renal dosing example based on creatinine "
-            "clearance (CrCl)."
+            "Check an operator-provided renal reference. Stop when unavailable."
         )
     )
     def get_renal_adjustment(drug_code: str, crcl: float) -> ToolResult:
-        adjustment = get_renal_reference().get_adjustment(
-            drug_code=drug_code, crcl=crcl
-        )
-        return adjustment.to_dict()
+        try:
+            adjustment = get_renal_reference().get_adjustment(
+                drug_code=drug_code, crcl=crcl
+            )
+        except LookupError:
+            return ServiceResult(
+                status=ResponseStatus.ERROR,
+                data={"action": "STOP"},
+                errors=[
+                    ErrorDetail(
+                        code="renal_reference_unavailable",
+                        message="No applicable authorized renal reference. Do not infer a dose.",
+                    )
+                ],
+            ).model_dump(mode="json")
+        return ServiceResult(
+            status=ResponseStatus.OK, data=adjustment.to_dict()
+        ).model_dump(mode="json")
 
     @server.tool(description="List trusted PK/DDI formulas available for simulation.")
     def list_formula_catalog(status: str | None = "trusted") -> ToolResult:

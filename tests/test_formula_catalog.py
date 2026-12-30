@@ -170,7 +170,7 @@ def test_packaged_catalogs_preserve_explicit_overrides_and_missing_files(tmp_pat
     local = tmp_path / "custom.json"
     local.write_text('{"items":[],"adjustments":{}}')
     for factory in (FormularyKnowledge, RenalDosingKnowledge):
-        assert factory().count > 0
+        assert (factory().count > 0) == (factory is FormularyKnowledge)
         assert factory(local).count == 0
         with pytest.raises(FileNotFoundError):
             factory(tmp_path / "missing.json")

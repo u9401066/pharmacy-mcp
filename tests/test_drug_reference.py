@@ -1,6 +1,9 @@
 """Offline formulary and renal reference lookups."""
 
-from pharmacy_mcp.domain.value_objects.drug_reference import RenalAdjustment
+import json
+
+import pytest
+
 from pharmacy_mcp.infrastructure.knowledge.formulary import FormularyKnowledge
 from pharmacy_mcp.infrastructure.knowledge.renal_dosing import RenalDosingKnowledge
 
@@ -43,36 +46,44 @@ class TestFormularyKnowledge:
 
 
 class TestRenalDosingKnowledge:
-    """腎功能劑量調整知識庫測試"""
-
-    def test_get_adjustment_low_renal(self):
-        """測試低腎功能的劑量調整"""
+    def test_without_authorized_data_cannot_suggest_no_adjustment(self):
         renal = RenalDosingKnowledge()
-        adj = renal.get_adjustment("GENTA-INJ", crcl=15.0)
+        assert renal.count == 0
+        with pytest.raises(LookupError):
+            renal.get_adjustment("GENTA-INJ", 15)
+        with pytest.raises(LookupError):
+            renal.is_contraindicated("unknown", 30)
 
-        assert adj.needs_adjustment is True
-        assert adj.recommendation != ""
-
-    def test_get_adjustment_moderate_renal(self):
-        """測試中度腎功能不全的劑量調整"""
-        renal = RenalDosingKnowledge()
-        # CrCl 35 在 30-49 範圍，需要調整頻率到 Q24H
-        adj = renal.get_adjustment("VANCO-INJ", crcl=35.0)
-        # 即使 dose_adjustment=1.0，頻率從 Q12H 改為 Q24H 也算需要調整
-        assert adj.suggested_frequency == "Q24H"
-
-    def test_get_adjustment_normal_renal(self):
-        """測試腎功能正常"""
-        renal = RenalDosingKnowledge()
-        adj = renal.get_adjustment("GENTA-INJ", crcl=100.0)
-
-        # CrCl 100 可能仍在某個範圍內，檢查是否有回傳
-        assert isinstance(adj, RenalAdjustment)
-
-    def test_get_adjustment_unknown_drug(self):
-        """測試未知藥品"""
-        renal = RenalDosingKnowledge()
-        adj = renal.get_adjustment("UNKNOWN-DRUG", crcl=30.0)
-
-        assert adj.needs_adjustment is False
-        assert "無" in adj.recommendation or "N/A" in adj.crcl_range
+    def test_explicit_synthetic_reference(self, tmp_path):
+        path = tmp_path / "synthetic.json"
+        path.write_text(
+            json.dumps(
+                {
+                    "adjustments": {
+                        "fixture": {
+                            "normal_dose": "unit A",
+                            "ranges": [
+                                {
+                                    "crcl_min": 0,
+                                    "crcl_max": 10,
+                                    "dose_adjustment": 0.5,
+                                    "recommendation": "synthetic",
+                                },
+                                {"crcl_min": 11, "crcl_max": 20, "frequency": "B"},
+                                {"crcl_min": 21, "crcl_max": 30, "frequency": "A"},
+                            ],
+                        }
+                    }
+                }
+            )
+        )
+        renal = RenalDosingKnowledge(path)
+        assert renal.get_adjustment("fixture", 5).needs_adjustment
+        assert renal.get_adjustment("fixture", 5).recommendation == "synthetic"
+        changed = renal.get_adjustment("fixture", 15)
+        assert changed.needs_adjustment and changed.suggested_frequency == "B"
+        assert not renal.get_adjustment("fixture", 25).needs_adjustment
+        with pytest.raises(LookupError):
+            renal.get_adjustment("fixture", 40)
+        with pytest.raises(LookupError):
+            renal.get_adjustment("other", 15)

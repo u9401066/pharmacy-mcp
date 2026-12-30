@@ -5,7 +5,13 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] · 1.0.0rc2
+## [Unreleased] · 1.0.0
+
+- Freeze the three-tool agent contract. Gate permit-only automation on the verified input, complete response and exact proposed permit. All image proposals stop.
+- Pair with evidence 2026.12.30.1. Exclude the legacy renal table pending redistribution rights. An unavailable reference now stops with an error. Python consumers must supply their own authorized table and handle LookupError for missing rules.
+- Add installed-package checks, rollback steps and local CLI host acceptance. The code license does not extend to third-party data. See [distribution limits](docs/release-candidate.md#rights).
+
+### Candidate history
 
 - Rechecked all 222 oversized links. Added 78 local references, retained 144 incomplete transfers and recorded 370 MCP calls with STOP. In two unseen-product cases the previous index gave a single wrong candidate.
 - RC2 warns when a match relies on visual similarity alone. The host must obtain markings independently.

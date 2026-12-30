@@ -201,7 +201,9 @@ class TestMCPServer:
         assert formulary_item["data"]["drug_code"] == "GENTA-INJ"
         assert missing_item["data"]["error"] == "Drug code NOPE not found in formulary"
         assert search_result["data"]["count"] >= 1
-        assert renal["data"]["drug_code"] == "GENTA-INJ"
+        assert renal["data"] == {"action": "STOP"}
+        assert renal["status"] == "error"
+        assert renal["errors"][0]["code"] == "renal_reference_unavailable"
 
     async def test_server_exposes_formula_resources(self):
         """Test FastMCP exposes read-only formula resources."""

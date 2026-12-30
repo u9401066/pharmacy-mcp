@@ -12,6 +12,8 @@ Pharmacy helps agents trace a Taiwan product to its ingredients, investigate
 interaction mechanisms and check what the underlying studies actually measured.
 The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
+**1.0.0 local release build.** The agent contract is frozen. Use [the host-side permit check](docs/agent-plugin.md) for automatic handoffs. The research data package has [separate distribution limits](docs/release-candidate.md#rights).
+
 **Start with one lookup.** Call `query_pharmacy` with `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}`. The [plugin](docs/agent-plugin.md#agent-routes) exposes three tools. Eight local intents cover [appearance candidates](docs/appearance.md), permit identification, Taiwan products, permits, antibiotic screening, interaction evidence, NHI codes and [TW Core medication codings](docs/fhir.md#local-coding). Supply explicit sources for advanced queries. Direct server launches retain all 32 tools.
 
 Match public Taiwan imprints with `{"intent":"appearance","query":"appearance","context":{"imprint":"C75","reverse":"A100"}}`. Photo features are optional and local. Never identify a pill or recommend its use from appearance.
@@ -90,7 +92,7 @@ Querying 049170 with warfarin links acetaminophen to four studies. The 300 mg st
 
 Use `uv sync --locked` from Git. For offline deployment keep the [two verified wheels](docs/release-candidate.md#evidence) together. The application pins the local `pharmacy-mcp-evidence` package by version and by the contents of every record file. Neither package includes the Taiwan database.
 
-The evidence wheel and its source distribution share the [version 5 archive](docs/curation.md#profile-archive). Use the batch reader to recover the original bytes. The application source distribution also uses this index for 22 reconciliation files. The bundled mock formulary, renal examples and trusted formulas use this reader too. Explicit local file paths still take precedence. The same archive includes the baseline profiles, vial data, antibiotic names and ATC references. The source distribution also retains a lossless history of gaps and formula reviews.
+The evidence wheel and its source distribution share the [version 5 archive](docs/curation.md#profile-archive). Use the batch reader to recover the original bytes. The application source distribution also uses this index for 22 reconciliation files. The bundled mock formulary and trusted formulas use this reader too. Explicit local file paths still take precedence. The same archive includes the baseline profiles, vial data, antibiotic names and ATC references. The source distribution also retains a lossless history of gaps and formula reviews.
 
 **When to use it.** A general pharmacology explanation can stand on its own.
 Use Pharmacy when the answer depends on an exact permit, a dated product event,
@@ -175,7 +177,7 @@ The source package includes the r12 v94 case and endpoint reports and the v4 ant
 
 [Taiwan structured search](docs/agent-plugin.md) uses the optional `tw-facts` source for indexed, unreviewed permit mappings and label observations. The [coverage report](docs/architecture/audits/tw-20261214-r5.json) separates links from extracted records.
 
-[1.0.0rc2 release preparation](docs/release-candidate.md) · Local wheel and source build, data boundaries and migration steps.
+[1.0.0 release checks](docs/release-candidate.md) · Local wheel and source build, data boundaries and migration steps.
 
 > **1.0 prerelease:** reference data only. It is not medical advice and does not
 > replace a pharmacist, physician, or validated clinical decision-support system.
@@ -186,7 +188,7 @@ The source package includes the r12 v94 case and endpoint reports and the v4 ant
 |---|---|
 | One agent entry point | `query_pharmacy` accepts one local intent or explicit sources. The full server also supports capability routing. |
 | Bounded parallelism | Operators control provider count, concurrency, timeout, payload size, and result limits; callers cannot widen them. |
-| Scope | Medication orders are handled outside this project. FHIR access remains read-only. Formulary and renal examples are bundled reference data. |
+| Scope | Medication orders are handled outside this project. FHIR access remains read-only. A mock formulary is bundled. Legacy renal rules are excluded. |
 | Stable machine output | The full server’s 32 tools and the plugin’s three tools return strict `QueryResponse` v1.0 `structuredContent`; JSON and Markdown are deterministic views. |
 | Partial success | One failed or unsupported provider cannot erase successful results from the others. |
 | Evidence provenance | Provider payloads, source references, warnings, typed errors, execution policy, and document locators stay separate. |
@@ -257,7 +259,6 @@ query and response envelope—not the clinical resource itself.
 | Intent | FHIR resources | Guardrail |
 |---|---|---|
 | Identity and formulary | `Medication`, `MedicationKnowledge` | Configurable resource allowlist; bounded search results |
-| Patient orders and dispensing | `MedicationRequest`, `MedicationDispense` | TW Core mode requires a trusted host grant. Tool-supplied patient IDs are rejected |
 | R5 inventory | `InventoryItem`, `InventoryReport` | Capability-specific query; unsupported resources become warnings |
 | R4 supply fallback | `SupplyDelivery`, optionally `SupplyRequest` | Server-advertised support can be compared before rollout |
 

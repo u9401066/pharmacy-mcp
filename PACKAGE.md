@@ -20,7 +20,7 @@ provide a measured exposure change for this specific pair. Read
 
 Check `status`, `sources`, `warnings` and `errors` alongside `data`. Missing
 evidence leaves the question open. Comparisons do not establish clinical
-interchangeability. This release candidate is for research and requires clinical review.
+interchangeability. Version 1.0 freezes the three-tool agent contract. Evidence is for research and requires clinical review. Legacy renal dosing tables and third-party images are excluded. Automated permit-only clients must enforce the documented permit_handoff check.
 
 With the optional images dependency and a separately verified local photo index,
 use `pharmacy-query appearance --intent appearance --photo-stdin` to process a
@@ -34,3 +34,9 @@ contains curated evidence and source references, without hospital records.
 [Setup and agent plugin](https://github.com/u9401066/pharmacy-mcp#readme) ·
 [繁體中文](https://github.com/u9401066/pharmacy-mcp/blob/main/README.zh-TW.md) ·
 [Data and limitations](https://github.com/u9401066/pharmacy-mcp/blob/main/docs/curation.md)
+
+The code license applies to software. The required research evidence package
+includes ATC references © WHO Collaborating Centre for Drug Statistics
+Methodology, Oslo, Norway. [ATC terms](https://atcddd.fhi.no/copyright_disclaimer/)
+restrict copying, modification and commercial distribution. Review source terms
+before use. Do not commercially redistribute the combined research bundle.

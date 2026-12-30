@@ -10,6 +10,8 @@
 
 Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用機制追到原始研究，判斷哪些問題有證據、哪些仍有爭議。Plugin 使用 MCP SDK，與 CLI、Python 共用查詢及證據規則。
 
+**1.0.0 已凍結三工具契約。** 自動交接藥證前須接入[宿主核對](docs/agent-plugin.md)。研究資料包有[獨立散布限制](docs/release-candidate.md#rights)。目前為本機建置。
+
 **先查一個問題。** 例如把 `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}` 交給 `query_pharmacy`。[Plugin 操作表](docs/agent-plugin.md#agent-routes)提供[外觀候選](docs/appearance.md)、身分核對、商品、藥證、抗生素初篩、交互作用、健保碼和 [TW Core 藥品編碼](docs/fhir.md#local-coding)八條本機捷徑。Plugin 只列三個工具，進階查詢指定來源。直接啟動伺服器仍提供 32 個工具。
 
 雙面刻印用 `{"intent":"appearance","query":"appearance","context":{"imprint":"C75","reverse":"A100"}}`。可選本機圖片比對。單一候選仍須核對原包裝，不能據此服用。
@@ -86,7 +88,7 @@ RC2 的 370 次 MCP 查詢全數停查。新增的 78 張同源縮圖都把來�
 
 Git 使用 `uv sync --locked`。離線部署需保留[同批驗證的兩個 wheel](docs/release-candidate.md#evidence)。程式鎖定本機 `pharmacy-mcp-evidence` 的版本與全檔指紋。台灣資料庫另建。
 
-模擬藥品檔、腎功能範例及公式沿用同一套讀取方式，明確指定的本機檔優先。資料套件的兩種發行檔共用[第 5 版證據索引](docs/curation.md#profile-archive)。原始碼包的 22 份核對紀錄也沿用此索引。藥證基線、針劑、抗生素學名與 ATC 對照也可由同一讀取介面還原原始位元組與來源指紋。原始碼套件另保留可無損還原的歷版缺口與處方核對紀錄。
+模擬藥品檔及公式沿用同一套讀取方式，明確指定的本機檔優先。資料套件的兩種發行檔共用[第 5 版證據索引](docs/curation.md#profile-archive)。原始碼包的 22 份核對紀錄也沿用此索引。藥證基線、針劑、抗生素學名與 ATC 對照也可由同一讀取介面還原原始位元組與來源指紋。原始碼套件另保留可無損還原的歷版缺口與處方核對紀錄。
 
 **什麼時候值得查？** 一般藥理概念可以直接解釋。涉及特定藥證、指定日期的異動、多藥比對或研究衝突時，應查證來源。成分對照不完整或研究終點不符時，清楚說明還缺什麼。
 
@@ -155,7 +157,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 
 [安裝 Codex／Claude Code Plugin、建立藥品圖譜與追蹤公告](docs/agent-plugin.md)
 
-[1.0.0rc2 發布準備](docs/release-candidate.md)提供移轉步驟、離線案例、資料授權範圍和回滾方式。
+[1.0.0 發布驗收](docs/release-candidate.md)提供移轉步驟、離線案例、資料授權範圍和回滾方式。
 
 [台灣藥證藥理查詢](docs/agent-plugin.md#tw-profile)以 `tw-profile` 精確比對成分碼與名稱，可比較標的、前驅藥、併用研究與異動。需本機 tw-graph/2 快照。美國與歐盟機制來源保留版本及地區限制。
 
@@ -175,7 +177,7 @@ Linux 可啟用[同主機跨程序查詢上限](docs/fhir.md#同主機多程序�
 |---|---|
 | Agent 單一入口 | `query_pharmacy` 接受一個 intent 或明確來源。完整伺服器另可依能力路由。 |
 | 有界平行查詢 | 管理者控制 provider 數、同時執行數、timeout、payload 與結果上限；caller 不能放寬。 |
-| 服務範圍 | 醫囑操作已移出本庫。FHIR 僅供讀取，藥品檔與腎功能資料為隨附範例。 |
+| 服務範圍 | 醫囑操作已移出本庫。FHIR 僅供讀取，隨附模擬藥品檔，未附舊腎功能調整表。 |
 | 穩定機器輸出 | 完整伺服器的 32 個工具與 Plugin 的三個工具均回傳 `QueryResponse` v1.0 `structuredContent`；JSON/Markdown 只是 deterministic view。 |
 | 部分成功 | 單一來源失敗或不支援，不會抹除其他來源的成功結果。 |
 | 證據可追溯 | Provider payload、來源、警告、typed errors、執行 policy 與文件 locator 分開保留。 |
@@ -243,7 +245,6 @@ FHIR adapter 對準常見藥事 workflow，但不會把不同 resource 強壓成
 | 查詢意圖 | FHIR resources | Guardrail |
 |---|---|---|
 | 藥品識別與 formulary | `Medication`、`MedicationKnowledge` | 可設定 resource allowlist；有界搜尋結果 |
-| 病人醫囑與調劑 | `MedicationRequest`、`MedicationDispense` | TW Core 模式限可信宿主綁定授權，拒絕工具傳入病人 ID |
 | R5 庫存 | `InventoryItem`、`InventoryReport` | 依 capability 啟動；不支援的 resource 降級為 warning |
 | R4 供應 fallback | `SupplyDelivery`，可選 `SupplyRequest` | 上線前可比對 server 宣告的能力 |
 

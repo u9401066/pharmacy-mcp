@@ -1491,3 +1491,20 @@ def test_material_audit_preserves_each_registered_basis():
             )
     with pytest.raises(ValueError):
         audit(product, "x", dict(material, target="inferred"))
+
+
+def test_legacy_renal_table_cannot_enter_a_distribution(tmp_path):
+    from pharmacy_mcp.infrastructure.storage import tw_profile_archive as storage
+
+    name = "renal_adjustments.json"
+    assert name not in storage.CATALOGS
+    with pytest.raises(ValueError, match="Invalid"):
+        storage.read_batch(name)
+    audit = runpy.run_path(str(ROOT / "scripts/audit_release_artifacts.py"))
+    key = "pharmacy_mcp/data/" + name
+    folder = tmp_path / "pharmacy_mcp/data"
+    folder.mkdir(parents=True)
+    (folder / name).write_bytes(b"{}")
+    assert not audit["_verify_data"]({}, tmp_path)
+    assert audit["_verify_data"]({key: b"{}"}, tmp_path)
+    assert audit["_forbidden_name_errors"]("example", [key], strip_root=False)

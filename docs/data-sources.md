@@ -20,7 +20,7 @@ catalog status and whether an executable adapter is actually registered.
 | `ddi-evidence` | [DDI graph](architecture/ddi-evidence.md) | US labels, original study abstracts, selected PMC tables, comparison contexts and FDA mechanism roles, pending review | ready |
 | `tw-tfda` | [TFDA open data](https://data.gov.tw/dataset/9122) | permits, ingredients, product identity | ready |
 | `tw-nhi` | [NHI drug-item dataset](https://info.nhi.gov.tw/IODE0000/IODE0000S09?id=111) | reimbursement item and coverage metadata | ready |
-| `fhir` | [HL7 FHIR](https://hl7.org/fhir/) | hospital medications, formulary, orders, dispense and inventory | ready; endpoint required |
+| `fhir` | [HL7 FHIR](https://hl7.org/fhir/) | hospital medications, formulary and inventory | ready; endpoint required |
 | `wcf` | configured internal SOAP/WCF service | local medication identity, formulary, stock and status fields | ready; private contract + field allowlists required |
 | `local-formulary` | bundled or hospital formulary | local product rules | ready |
 | `sql` | allowlisted read-only SQLite | formulary, price, inventory | ready; mapping required |
