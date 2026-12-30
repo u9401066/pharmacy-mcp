@@ -233,3 +233,13 @@ Read oral_unit per tablet or capsule and vial_unit per vial. Keep conflicting am
 Use bare DOI with system doi. Cite exact hits from doi_match. Other papers on the pair provide context. Read case_reports and open_questions[].case_updates together. Count HTML, PDF and Crossref for one DOI once. A case signal cannot establish causality, incidence or exposure ratios.
 
 For drug pairs, read open_questions[].regulatory_update alongside the historical trace. Cite regulatory_reviews separately from PMID research. Preserve analyte, comparison, scale, uncertainty and both snapshot hashes. Never infer clinical event rates from exposure.
+
+### Local photo lookup
+
+Use an authorized, non-identifying JPEG or PNG on a host with the optional images dependency and a verified local TFDA graph plus its matching photo index. Use the user's authorized input file for PHOTO. Read it only on that host.
+
+```sh
+pharmacy-query appearance --intent appearance --photo-stdin --limit 3 --format json_compact < "$PHOTO"
+```
+
+Add literal markings only if actually observed, for example `--context-json '{"imprint":"C75"}'`. Do not weaken a failed query. A host using MCP directly sends only the local signature in context.photo with query and intent appearance. Keep descriptors out of chat. A missing index, rejected image or conflicting observation ends this lookup. Explain same-file and strength conflicts, missing evidence and truncation. A similar frame or an exact reference cannot confirm the physical drug. Never recommend use, substitution or a FHIR coding from an image.

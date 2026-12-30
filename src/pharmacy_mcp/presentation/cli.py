@@ -55,6 +55,11 @@ def build_parser() -> argparse.ArgumentParser:
         default="{}",
         help="Authorized provider context as a JSON object; never put secrets here",
     )
+    parser.add_argument(
+        "--photo-stdin",
+        action="store_true",
+        help="Read one authorized JPEG/PNG from stdin for the local appearance lookup only.",
+    )
     return parser
 
 
@@ -69,6 +74,31 @@ def run_cli(argv: Sequence[str] | None = None) -> int:
         parser.error(f"--context-json is not valid JSON: {exc.msg}")
     if not isinstance(context, dict):
         parser.error("--context-json must decode to a JSON object")
+
+    if args.photo_stdin:
+        if (
+            args.query != "appearance"
+            or args.intent != "appearance"
+            or args.capabilities
+            or args.sources
+            or "photo" in context
+        ):
+            parser.error("--photo-stdin requires only appearance and no other photo")
+        from pharmacy_mcp.infrastructure.storage.photo_archive import (
+            MAX_BYTES,
+            signature,
+        )
+
+        try:
+            from PIL import Image
+        except ImportError:
+            parser.error("Install the images extra to process a local image.")
+        try:
+            context["photo"] = signature(
+                sys.stdin.buffer.read(MAX_BYTES + 1)
+            ).model_dump()
+        except (Image.DecompressionBombError, OSError, SyntaxError, ValueError):
+            parser.error("Image rejected. Stop and check the original package.")
 
     harness = PharmacyHarness()
     response = asyncio.run(

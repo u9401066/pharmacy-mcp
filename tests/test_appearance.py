@@ -1419,3 +1419,47 @@ def test_final_image_audit_accounts_for_every_link_and_shared_conflict():
         x["resolution"] == "conflicting_observations" and x["count"] == 0
         for x in replay["checks"][8:]
     )
+
+
+def test_local_photo_stdin_never_routed_or_retried(graph, monkeypatch, capsys):
+    import sys
+    from types import SimpleNamespace
+
+    from pharmacy_mcp.config import settings
+    from pharmacy_mcp.presentation.cli import run_cli
+
+    data = frame()
+    ingest(
+        graph, data, source="tfda42", license="unverified", locator=URL, view="source"
+    )
+    monkeypatch.setattr(settings, "tw_graph_path", str(graph))
+
+    def feed(payload):
+        monkeypatch.setattr(sys, "stdin", SimpleNamespace(buffer=BytesIO(payload)))
+
+    feed(data)
+    args = [
+        "appearance",
+        "--intent",
+        "appearance",
+        "--photo-stdin",
+        "--format",
+        "json_compact",
+    ]
+    for invalid in (
+        ["abc", "--photo-stdin"],
+        args + ["--source", "rxnorm"],
+        args + ["--context-json", '{"photo":{}}'],
+    ):
+        with pytest.raises(SystemExit):
+            run_cli(invalid)
+        assert sys.stdin.buffer.tell() == 0
+    capsys.readouterr()
+    assert run_cli(args) == 0
+    text = capsys.readouterr().out
+    assert signature(data).grid not in text and "STOP" in text and "same_digest" in text
+    feed(b"not a photo")
+    with pytest.raises(SystemExit):
+        run_cli(args + ["--context-json", '{"imprint":"A"}'])
+    error = capsys.readouterr()
+    assert not error.out and "Image rejected" in error.err

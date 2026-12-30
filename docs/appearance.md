@@ -15,6 +15,16 @@ Agent 使用同一組輸入，query 和 intent 都是 `appearance`。刻印可�
 
 正常回應為 partial 和 STOP。預設顯示三筆，最多十筆，match_count 和 truncated 以全部符合列計算。ambiguous 要繼續消歧，candidate_only 也需查包裝。no_match 僅代表在本批可查資料中沒有找到，conflicting_observations 表示圖片候選與指定欄位不合。圖庫缺失、指紋矛盾、快照不合時停止，不得偷偷移除條件重查。所有結果均不傳回確定藥證。
 
+## 在本機直接查照片
+
+安裝 images 選項並設定已驗證的 PHARMACY_MCP_TW_GRAPH_PATH 和對應私有圖庫後，讓受信任的本機程式讀取獲准處理、不含個資的一張 PNG 或 JPEG。PHOTO 指向本機原件。若另有親眼核對的刻印才加 --context-json，不能從照片推測填入。
+
+```bash
+pharmacy-query appearance --intent appearance --photo-stdin --limit 3 --format json_compact < "$PHOTO"
+```
+
+此入口只接受 appearance 查詢，禁止顯式指定其他來源或另傳 photo。圖檔受一般解碼上限約束，失敗時停查。不要因為錯誤而移除條件重送。直接使用 MCP 時，由可信宿主在本機計算 context.photo，不把路徑、URL、原件、base64 或特徵貼到對話中。檢查 action、match_count、truncated、警告及來源。完全同圖、唯一候選仍須核對原包裝。
+
 ## 本機照片與物件儲存
 
 1. **照片原件**以 SHA-256 命名，保留原始位元組。每個 graph 旁的 `<graph>.photos/sha256/<digest>` 是私有物件目錄，可在部署端依相同鍵放入私有 S3 相容儲存，開啟版本控制和限制讀取。跨機同步後核對雜湊。此版本不建立 bucket、不接收雲端憑證、不自動同步或公開。服務只需唯讀圖索引和 catalog.sqlite。建庫與查詢分開。
