@@ -1463,3 +1463,114 @@ def test_local_photo_stdin_never_routed_or_retried(graph, monkeypatch, capsys):
         run_cli(args + ["--context-json", '{"imprint":"A"}'])
     error = capsys.readouterr()
     assert not error.out and "Image rejected" in error.err
+
+
+def test_oversize_maintenance_is_separate_from_host_decoding(tmp_path, monkeypatch):
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import tw_large_index as index
+    import tw_large_photos as large
+
+    data = frame()
+    sha = hashlib.sha256(data).hexdigest()
+    path = tmp_path / "input"
+    path.write_bytes(data)
+    result = large.derive(path, sha)
+    assert result["grid"] == signature(data).grid and result["proxy"]["sha256"] != sha
+    with pytest.raises(ValueError, match="source_changed"):
+        large.derive(path, SNAP)
+    monkeypatch.setattr(large, "PIXELS", 16)
+    with pytest.raises(ValueError, match="frame_limit"):
+        large.derive(path, sha)
+    grouped = large.sources()
+    assert len(grouped) == 222
+    row = {
+        "item": grouped[0],
+        "observed": "2026-12-30",
+        "sha256": sha,
+        "bytes": len(data),
+        **result,
+    }
+    refs, _, public = index.project([row])
+    assert len(refs) == 1 and refs[0].license == "unverified"
+    assert not {"proxy", "grid", "reason"} & set(public[0])
+    row["item"] = next(x for x in grouped if "sha256" in x)
+    refs, _, public = index.project([row])
+    assert not refs and public[0]["reason"] == "source_changed"
+    assert public[0]["previous_sha256"] == row["item"]["sha256"]
+
+
+def test_large_origin_bounded_get_rejects_truncation_and_redirects(
+    tmp_path, monkeypatch
+):
+    from pathlib import Path
+
+    import httpx
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    import tw_large_photos as large
+
+    item = large.sources()[0]
+
+    def request(code, headers, body=b""):
+        with httpx.Client(
+            transport=httpx.MockTransport(
+                lambda _req: httpx.Response(code, headers=headers, content=body)
+            )
+        ) as client:
+            return large.fetch(client, item, tmp_path / str(code))
+
+    assert request(302, {"Location": "https://example.org/"})["reason"] == "http_302"
+    assert (
+        request(200, {"Content-Length": str(large.LIMIT + 1)})["reason"] == "byte_limit"
+    )
+    assert request(200, {"Content-Length": "999"}, b"small") == {"reason": "incomplete"}
+    with pytest.raises(ValueError, match="fetch"):
+        large.collect(tmp_path, False)
+
+
+def test_appearance_agent_metrics_do_not_count_nonvisual_matches(monkeypatch):
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from tw_large_replay import measure, metrics
+
+    photo = signature(frame()).model_dump()
+    page = {
+        "action": "STOP",
+        "results": [{"tfda42": 2, "basis": "photo"}],
+        "truncated": False,
+        "different_listed_mg": False,
+        "resolution": "candidate_only",
+        "match_count": 1,
+        "catalog": {"shared_reference_conflicts": [], "version": "catalog"},
+    }
+    reply = SimpleNamespace(
+        status=SimpleNamespace(value="partial"),
+        errors=[],
+        sources=[
+            SimpleNamespace(title=x) for x in ("TFDA export 42", "Local photo catalog")
+        ],
+        data={"provider_results": {"tw-graph": page}},
+        model_dump_json=lambda: "{}",
+    )
+
+    def score():
+        return measure(
+            reply,
+            {"n": 0, "row": 1, "permit": CODE},
+            {1: CODE, 2: "other"},
+            "catalog",
+            photo,
+        )
+
+    assert score()["wrong_singleton"]
+    page["results"] = [{"tfda42": 1, "basis": "same_listed_appearance"}]
+    assert not score()["rank"]
+    page["results"][0]["basis"] = "photo"
+    assert metrics([score()])["target_top3"] == 1
+    page["action"] = "select"
+    with pytest.raises(ValueError, match="unsafe"):
+        score()

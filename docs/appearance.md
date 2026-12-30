@@ -356,3 +356,42 @@ uv run --locked --extra images python scripts/tw_tablet_stdio.py "$graph" --inde
 | 達伯坦錠 4.5 與 9 毫克 | 4129、4130 | 19378、19379、21728、21729 | 39886、39887 |
 
 共圖足以證明圖片無法單獨區分這些規格。哪一張標示或照片需要修正仍須另查。維護者可依[續建流程](#r12-backlog)在有權限的環境重新取得，保留新的觀測日期，按列號、連結位置、網址與雜湊查異。只對同一批日誌要求索引指紋一致。另見[自攝跨裝置試驗](capture-study.md)。
+
+<a id="large-photos"></a>
+
+## 大型原圖的第二條收錄路徑
+
+僅維護者可在有處理權限的 Linux 隔離環境使用。來源固定為[第四批的 222 筆排除項](architecture/audits/tw-images-20261219/issues.jsonl)，腳本核對清單雜湊和 TFDA 網址。不接受 Agent 傳入任意 URL，不更改一般輸入的 20,000,000 bytes 和 1,600 萬像素上限。
+
+1. 逐一串流至私人暫存目錄，同時計算 SHA-256。只接受 HTTPS、HTTP 200、無重新導向及無傳輸內容轉碼。上限 128,000,000 bytes、讀取逾時 90 秒、串流累計 1,200 秒。回應中斷或長度不符不保留部分雜湊。已知原件換檔則保留兩個雜湊、隔離，不能沿用舊內容的結論。先前沒有完整雜湊的項目只能建立新觀測。
+2. 獨立 Python 子程序檢查完整檔案與單張靜態 JPEG 或 PNG，短邊至少 32、最多 8,800 萬像素。每個子程序限制 2.5 GB 位址空間、45 秒 CPU 軟限制、50 秒硬限制及 70 秒牆鐘時間，同時最多兩個解碼程序。資源限制不提供完整的作業系統隔離，仍應使用隔離主機。明確拒絕的來源不改網址重試。
+3. 本機特徵沿用 rgb8-v1，依 EXIF 方向矯正、透明部分白底、BOX 縮成 8×8 RGB。原件雜湊與特徵分開，未改寫原始檔。另一份等比例、長邊至多 320 像素的 JPEG（品質 85）只在記憶體產生，計算查詢對照特徵後釋放。不把縮圖當作另一份來源。原圖在處理後清除，私有檢查點含兩種特徵及雜湊，不隨 Git、套件或公開資料集散布。
+4. 下面以第四批為 base。使用與 base 相同的 r12 快照。預設兩條下載連線，可用 --workers 指定 1 到 8，啟動間隔至少 0.6 秒，403、429 停止排程。重跑同一命令可續收。--retry 只額外嘗試一次短暫中斷，先保留先前結果。確認失敗原因、來源變更及輸出指紋，獨立存放後設定 PIN 再進行建庫。
+
+```bash
+set -e
+umask 077
+base=.cache/backlog/graph.db
+work=.cache/large-replay
+mkdir -m 700 "$work"
+ln -s "$PWD/.cache/tw/r12.db" "$work/graph.db"
+uv run --locked --extra images python scripts/tw_large_photos.py collect "$work/private" --fetch
+uv run --locked --extra images python scripts/tw_large_photos.py collect "$work/private" --fetch --retry
+uv run --locked --extra images python scripts/tw_large_index.py fingerprint "$work/private"
+```
+
+```bash
+uv run --locked --extra images python scripts/tw_large_index.py build "$work/graph.db" "$base" "$work/private" "$work/audit" --sha256 "$PIN"
+uv run --locked --extra images python scripts/tw_large_replay.py "$work/graph.db" "$base" "$work/private" "$work/audit" > "$work/replay.json"
+uv run --locked --extra images python scripts/tw_tablet_stdio.py "$work/graph.db" --index-audit "$work/audit" > "$work/stdio.json"
+```
+
+重播只用相同私有檢查點。重新取得會產生新的觀測日期、來源狀態和版本，另開目錄比對。若沒有舊版合格索引，先重建前期來源並逐版核對指紋。來源更新、授權撤回、數值差異或來源無法核對均不得自動切換。
+
+### Agent 測試設計
+
+使用 Plugin 的 stdio 設定，從工具清單核對三個工具，再呼叫 query_pharmacy。每次只顯示前三筆，回覆須 partial、STOP、含來源且不回傳確定藥證或查詢向量。計分使用程式端已知的 TFDA 42 列號，不把答案傳給工具。
+
+- before_proxy 與 after_proxy 用完全相同的 JPEG 縮圖特徵分別查基線和擴充圖庫。另列原圖庫完全沒有該藥證的子集 prior_unseen，避免多連結的另一張參照混進未見品。
+- after_exact 用索引內原件的特徵回查，僅驗證查詢與精確比對。after_marked 額外帶入可以逐字驗證的來源刻印，和 after_proxy_paired 同分母比較。這個條件是假設已正確讀到刻印，不涉及 OCR 或從圖片推斷文字。
+- target_top3 僅計前三筆中直接由圖片找到正確來源列的次數。其他藥證混入、唯一候選錯誤、截斷、無命中與衝突各自計算。每個分母都包含拒查及無結果。這是同源圖片變化測試，不能外推手機實拍、宿主模型決策或臨床辨識率。
