@@ -7,7 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## [Unreleased] · 1.0.0rc2
 
-- RC2 adds an explicit warning for similarity without a file match, including incorrect singletons. The host must obtain markings independently.
+- Rechecked all 222 oversized links. Added 78 local references, retained 144 incomplete transfers and recorded 370 MCP calls with STOP. In two unseen-product cases the previous index gave a single wrong candidate.
+- RC2 warns when a match relies on visual similarity alone. The host must obtain markings independently.
 
 - Add local photo input via stdin with explicit failure and STOP conditions. Prepare a versioned, allowlisted plugin ZIP alongside both Python distributions and their checksums.
 

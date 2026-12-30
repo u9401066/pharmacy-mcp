@@ -1604,3 +1604,86 @@ async def test_similar_singleton_requires_independent_marking_and_stop(graph):
     page = result.data["provider_results"]["tw-graph"]
     assert page["resolution"] == "conflicting_observations" and not page["results"]
     assert not page["catalog"]["similarity_only"]
+
+
+def test_large_audit_reconciles_frozen_sources_and_agent_decisions(monkeypatch):
+    from pathlib import Path
+
+    monkeypatch.syspath_prepend(str(Path(__file__).resolve().parents[1] / "scripts"))
+    from tw_large_photos import ISSUES, ROOT, sources
+    from tw_large_replay import metrics
+
+    folder = ROOT.with_name("tw-images-20261230")
+    info = json.loads((folder / "summary.json").read_bytes())
+    old = json.loads((ROOT / "summary.json").read_bytes())
+    assert info["prior_issues_sha256"] == ISSUES
+    assert info["prior_features"] == old["features"]
+    assert info["before"] == old["after"]
+    assert info["denominators"] == old["denominators"]
+
+    def read(name):
+        raw = (folder / f"{name}.jsonl").read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == info[f"{name}_sha256"]
+        assert b'"grid"' not in raw and b'"proxy"' not in raw
+        return [json.loads(line) for line in raw.splitlines()]
+
+    records = read("records")
+    assert len(records) == info["planned"] == 222
+    assert read("issues") == [r for r in records if "reason" in r]
+    assert len(read("shared")) == info["shared_files_across_permits"]
+    accepted = []
+    for item, row in zip(sources(), records, strict=True):
+        assert all(item[k] == row[k] for k in ("n", "permit", "row", "part", "locator"))
+        assert row["previous_reason"] == item["reason"]
+        assert row.get("previous_sha256") == item.get("sha256")
+        if "reason" in row:
+            assert row["next"]
+            continue
+        assert len(bytes.fromhex(row["sha256"])) == 32
+        assert row["sha256"] == item.get("sha256", row["sha256"])
+        accepted.append(row["n"])
+    assert (
+        len(accepted)
+        == info["accepted"]
+        == info["after"]["links"] - info["before"]["links"]
+    )
+
+    replay = json.loads((folder / "replay.json").read_bytes())
+    assert replay["features"] == info["features"]
+    assert replay["planned"] - replay["unavailable"] == len(accepted)
+    results = replay["results"]
+    marked = [x["n"] for x in results["after_marked"]]
+    assert set(marked) <= set(accepted)
+    for phase in (
+        "before_proxy",
+        "before_marked",
+        "after_proxy",
+        "after_exact",
+        "after_marked",
+    ):
+        checks = results[phase]
+        assert [x["n"] for x in checks] == (
+            marked if phase.endswith("marked") else accepted
+        )
+        assert all(x["action"] == "STOP" for x in checks)
+        assert replay["summary"][phase] == metrics(checks)
+        if phase.endswith("proxy"):
+            assert replay["summary"][phase + "_paired"] == metrics(
+                [x for x in checks if x["n"] in marked]
+            )
+    errors = [x for x in results["before_proxy"] if x["wrong_singleton"]]
+    assert {x["n"] for x in errors} == {2722, 4954}
+    assert all(
+        x["similarity_warning"] and x["n"] in replay["prior_unseen"] for x in errors
+    )
+    assert replay["summary"]["after_proxy_paired"]["other_permit_in_top3"] == 18
+    assert replay["summary"]["after_marked"]["other_permit_in_top3"] == 0
+    stdio = json.loads((folder / "stdio.json").read_bytes())
+    assert stdio["features"] == replay["features"]
+    assert len(stdio["checks"]) == 36
+    assert all(x["action"] == "STOP" for x in stdio["checks"])
+    assert all(
+        x["resolution"] == "conflicting_observations" and not x["count"]
+        for x in stdio["checks"][8:]
+    )
+    assert sum(map(len, results.values())) + len(stdio["checks"]) == 370
