@@ -54,6 +54,18 @@ def permit_decision(query, structured_content):
 
 `STOP` 表示不能回報確定藥證。若要消歧，提供劑型、規格或完整藥證。正式轉交仍保留全部七欄。摘要函式會拒絕缺少來源、輸入不符、截斷無法解析、來源錯置或非身分查詢的資料。見 [TW Core 輸出限制](fhir.md#identity-export)。
 
+### 自動交接藥證前
+
+只在可信宿主內使用，保留原始七欄回應及使用者的原始請求。從主程式取得的 intent 與 query 不可由模型改寫。若回應已標記 STOP，直接終止，不交給另一個模型表決。下例的 proposed 是尚未交付的模型提案。唯一可輸出的識別碼是從完整藥證輸入、來源、單筆精確命中及提案交叉核對的原始藥證。
+
+```python
+from pharmacy_mcp.application.identity_brief import permit_handoff
+
+decision = permit_handoff(intent, query, structured_content, proposed)
+```
+
+其餘情況回傳 STOP，包括所有外觀查詢、單一名稱候選、截斷回應及額外的模型文字。這個函式只負責藥證核對。它不能判斷劑量、確認實物或用於開立醫囑。獨立安裝 MCP 並不會自動攔截宿主後續生成的文字。沒有接入交接驗證時，禁止自動送出藥證或從圖片選藥。
+
 ## 何時需要工具
 
 | Agent 收到的問題 | 最少需要的查證 |

@@ -196,3 +196,25 @@ def test_read_only_complete_host_payload():
     ):
         with pytest.raises(ValueError):
             parse_identity_result(broken)
+
+
+def test_permit_handoff_rejects_model_overrides_and_wrong_routes():
+    from pharmacy_mcp.application.identity_brief import permit_handoff
+
+    result = envelope(CODE, page()).model_dump(mode="json")
+    assert permit_handoff("identify", CODE, result, CODE) == CODE
+    for proposal in ("SELECT", "STOP", CODE + " confirmed", "衛署藥製字第000001號"):
+        assert permit_handoff("identify", CODE, result, proposal) == "STOP"
+    for route in ("appearance", "product", "", "permit"):
+        assert permit_handoff(route, CODE, result, CODE) == "STOP"
+    for raw in (
+        "{",
+        None,
+        [{"type": "text"}],
+        {"isError": True, "structuredContent": result},
+    ):
+        assert permit_handoff("identify", CODE, raw, CODE) == "STOP"
+    assert (
+        permit_handoff("identify", NAME, envelope(NAME, page(system="name")), CODE)
+        == "STOP"
+    )

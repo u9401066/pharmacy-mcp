@@ -97,3 +97,21 @@ def parse_identity_result(value: object) -> QueryResponse:
             raise ValueError("MCP error")
         value = value["structuredContent"]
     return QueryResponse.model_validate(value)
+
+
+def permit_handoff(intent: str, query: str, payload: object, proposed: str) -> str:
+    """Gate a host's permit-only answer. Never forward model text or visual guesses."""
+    if (
+        intent != "identify"
+        or not isinstance(query, str)
+        or not isinstance(proposed, str)
+    ):
+        return "STOP"
+    try:
+        reply = parse_identity_result(payload)
+        brief = identity_brief(query, reply)
+    except (TypeError, ValueError):
+        return "STOP"
+    if brief["action"] != "report_permit_only" or proposed != brief["permit"]:
+        return "STOP"
+    return str(brief["permit"])

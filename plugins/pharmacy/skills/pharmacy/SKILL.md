@@ -8,6 +8,8 @@ dated events, multi-drug comparisons or claims that need source verification.
 Tie each finding to its source and endpoint. If evidence is missing, state what
 remains unknown and what would resolve it.
 
+A STOP is final for the current evidence. Never ask another model to override it. Automated permit handoffs must use the host-side permit_handoff check or stop. Preserve the full response for source verification.
+
 Start with query_pharmacy. Use one local intent and a public query.
 - identify first for identity only, using the Taiwan name or full permit unchanged.
   Report only a permit_only ID. Even one name candidate requires clarification.

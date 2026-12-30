@@ -32,6 +32,9 @@ async def run(plugin, graph):
         manifest = json.loads(
             archive.read("plugins/pharmacy/.codex-plugin/plugin.json")
         )
+    config_path = Path(__file__).resolve().parents[1] / "plugins/pharmacy/.mcp.json"
+    if config != json.loads(config_path.read_bytes())["mcpServers"]["pharmacy"]:
+        raise ValueError("Unexpected plugin configuration")
     app = version("pharmacy-mcp")
     if manifest["version"].replace("-rc.", "rc") != app:
         raise ValueError("Plugin version mismatch")
