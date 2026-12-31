@@ -3,6 +3,7 @@
 import hashlib
 import json
 import os
+import re
 import runpy
 from pathlib import Path
 
@@ -184,6 +185,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s15", ("s15", "s15b"), 64, 30),
         ("s16", ("s16", "s16b"), 59, 28),
         ("s17", ("s17", "s17b"), 57, 19),
+        ("s18", ("s18", "s18b"), 51, 14),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -779,3 +781,66 @@ def test_s17_direct_pairs_exclude_the_clearance_model_and_unverified_salt():
     assert "ketoconazole" not in e["TAMSULOSIN HCL"]["after"]
     assert e["GINKGO BILOBA EXTRACT"]["after"]["warfarin"] == ["22097347"]
     assert e["CETUXIMAB, CHIMERIC ANTIBODY"]["after"]["irinotecan"] == ["16051481"]
+
+
+def test_s18_keep_baseline_and_exclude_case_and_conflicting_time_courses():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-s18b.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for field in ("receipts_sha256", "follow_sha256"):
+        current[field] = prior[field]
+    assert M["delta"](prior, current) == patch
+    seats = current["counts"]["seats"]
+    assert seats["n"] == 459 and seats["field_match_and_3"] == 127
+    assert seats["after"] == {"at_least_1": 225, "at_least_3": 192}
+    e = current["evidence"]
+    assert "allopurinol" not in e["BENZBROMARONE"]["after"]
+    assert e["BENZBROMARONE"]["held"]["allopurinol"] == ["3780828", "7094977"]
+    assert len(e["CLOTRIMAZOLE"]["after"]) == 2
+    for seat in ("A07E-1", "A07E-2", "A11G-1"):
+        name = current["seats"][seat]["name"]
+        assert e[name]["name_match"]["seat"] == seat and not e[name]["before"]
+    assert current["counts"]["names"]["after"]["at_least_3"] == 178
+
+
+def test_s18_replay_fulltext_attempts_and_distinct_xml_tables():
+    import xml.etree.ElementTree as ET
+
+    p = ROOT / "s18-receipts.json"
+    log = READ(ROOT / "s18-access.json")
+    assert M["sha"](p) == log["receipts_sha256"]
+    receipts = READ(p)
+    batch = READ(REPO / "src/pharmacy_mcp/data/ddi_batches/20261231-s18.json")
+    for pid, detail in {**log["papers"], **log["xml"]}.items():
+        assert pid in receipts[detail["search"]]["pmids"]
+        if "tables" in detail:
+            assert detail["xml_sha256"] == batch["papers"][pid]["xml_sha256"]
+        else:
+            assert detail["limits"] and detail["next_step"]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        root = Path(cache) / "review"
+        for pid, detail in log["papers"].items():
+            assert (
+                M["sha"](root / f"full-{pid}.json")
+                == detail["fulltext_request"]["sha256"]
+            )
+        doc = ET.parse(root / "PMC4029757.xml")
+        tables = {v.findtext("label"): v for v in doc.findall("./body//table-wrap")}
+        rows = [
+            x["findings"][0]
+            for x in batch["decisions"]
+            if x["findings"][0]["pmid"] == "24868146"
+        ]
+        assert len(rows) == 4
+        for row in rows:
+            table = tables[row["locator"]]
+            text = " ".join(table.itertext())
+            data = row["measurements"]
+            for metric in ("cmax", "auc"):
+                point, lo, hi = (data[metric + "_" + k] for k in ("ratio", "lo", "hi"))
+                ratios = re.findall(r"(\d+\.\d+) \((\d+\.\d+), (\d+\.\d+)\)", text)
+                assert (point, lo, hi) in [tuple(map(float, v)) for v in ratios]

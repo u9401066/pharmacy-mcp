@@ -1,0 +1,180 @@
+{
+  "index_sha256": "f3c4657d44c1981bea43b640f6e0e303f687e7ea7e6e44ae9a70578d64780c1e",
+  "prior_sha256": "49aa40d5a1c392cd9b4d175d73d1708263fd0aa6f0bfa7f749a834a13136683f",
+  "seats": {
+    "A07E-1": {
+      "code": "AB43929100",
+      "permit": "衛署藥製字第043929號",
+      "form": "錠劑",
+      "ingredient": "SULFASALAZINE (=SALAZOSULPHAPYRIDINE) 500 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "ee04729a7935a157c26d65c1bae799cbf157f619eb1f3a8a71a28c0bdd48d18b",
+      "section_sha256": "c3693e3f15e0671c56568213c0a1f7adf194f92f5f05ab1fb5e1216f6249f71e",
+      "pairs": {
+        "digoxin": {
+          "pmid": "10123",
+          "pmids": [
+            "10123"
+          ],
+          "status": "direction_only",
+          "limits": "第 7 節載 digoxin 吸收降低。十人交叉試驗單用與併用時血清 AUC 由 8.79 降至 6.66 ng·h/mL，未證實直接吸附。",
+          "locator": "7",
+          "section_sha256": "c3693e3f15e0671c56568213c0a1f7adf194f92f5f05ab1fb5e1216f6249f71e"
+        }
+      },
+      "ingredient_review": {
+        "registered": [
+          "SULFASALAZINE (SALAZOSULPHAPYRIDINE)"
+        ],
+        "section_sha256": "624bfae3c38e1a29e317837d64a1d62373ddea1a70af302ad8134e9de506a239",
+        "administration_sha256": "b1ed278c93707a6b9fe02511f9805aecd84c3153a4c56eccda0c9fa0fe76cade",
+        "basis": "第 1 節為每顆 Sulfasalazine 500 mg。藥證欄為錠劑，第 1、3 節明列腸溶錠，不將所有錠劑視為同一釋放方式。"
+      }
+    },
+    "A07E-2": {
+      "code": "BC24962112",
+      "permit": "衛署藥輸字第024962號",
+      "form": "顆粒劑",
+      "ingredient": "MESALAZINE （＝AMINOSALICYLIC ACID META-) 2 GM",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "89083313e601f59c8bd83a4b929badd96c3ffd8d213eec4c8a1b0d43fdad7bff",
+      "section_sha256": "6edf65c77b8eb9a11b771642bb4bda0a3772892a81c5f2d4c852967e89f0fb93",
+      "pairs": {
+        "azathioprine": {
+          "pmid": "22664938",
+          "pmids": [
+            "22664938"
+          ],
+          "status": "different_conditions",
+          "limits": "第 7 節列合用骨髓抑制警示。回溯資料合併兩種硫嘌呤，前瞻部分固定 azathioprine 加 5-ASA，不能將合報事件率套用此一配對。",
+          "locator": "7",
+          "section_sha256": "6edf65c77b8eb9a11b771642bb4bda0a3772892a81c5f2d4c852967e89f0fb93"
+        },
+        "mercaptopurine": {
+          "pmid": "16181300",
+          "pmids": [
+            "16181300"
+          ],
+          "status": "different_conditions",
+          "limits": "第 7 節列 6-mercaptopurine 與骨髓抑制。17 人停用再加入研究觀察代謝物改變，白血球數及 TPMT 活性穩定，不能解除警示。",
+          "locator": "7",
+          "section_sha256": "6edf65c77b8eb9a11b771642bb4bda0a3772892a81c5f2d4c852967e89f0fb93"
+        }
+      },
+      "ingredient_review": {
+        "registered": [
+          "MESALAZINE(MESALAMINE)"
+        ],
+        "section_sha256": "d4b72d7cc22dad318d241e11cb368c81a56441566a5687f7ffe85ca2b5d849b0",
+        "administration_sha256": "e677e65ce6a9b60b096dd436a491e6b5d7d8a3a66c6f0d6f1b774b52e8408fba",
+        "basis": "原登錄併列 mesalazine 與 mesalamine。第 1、3 節為口服持續性藥效顆粒，MMX 研究僅支持成分比較。"
+      }
+    },
+    "A11G-1": {
+      "route": "injection",
+      "next_step": "第 1 節 vitamin C 50 mg/mL，第 3 節列皮下、肌肉及靜脈注射。第 7 節無資料，不能用口服或未明途徑的結果推定安全，另找注射併用研究。",
+      "pairs": {}
+    },
+    "M04A-1": {
+      "route": "oral",
+      "next_step": "第 1 節為 benzbromarone 50 mg 錠。第 7 節提醒 Coumarin 類抗凝血劑，未直接具名 warfarin。保留整類警示，查具名引文與不同療程的腎排除差異。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "A07E-1": {
+      "code": "AB43929100",
+      "source_sha256s": [
+        "ee04729a7935a157c26d65c1bae799cbf157f619eb1f3a8a71a28c0bdd48d18b"
+      ],
+      "studies": {
+        "10123": {
+          "route": "unknown",
+          "basis": "digoxin 為酏劑，未明示 sulfasalazine 給藥途徑。"
+        },
+        "19569219": {
+          "route": "oral",
+          "basis": "單次口服腸溶錠 500 mg。"
+        },
+        "28906558": {
+          "route": "oral",
+          "basis": "口服探針 500 mg，靜脈為 rolapitant 組。"
+        },
+        "39513407": {
+          "route": "oral",
+          "basis": "PMC11739741 方法段確認口服錠 1000 mg。"
+        }
+      }
+    },
+    "A07E-2": {
+      "code": "BC24962112",
+      "source_sha256s": [
+        "89083313e601f59c8bd83a4b929badd96c3ffd8d213eec4c8a1b0d43fdad7bff"
+      ],
+      "studies": {
+        "22664938": {
+          "route": "unknown",
+          "basis": "5-ASA 每日 3 g，未明示途徑。"
+        },
+        "16181300": {
+          "route": "unknown",
+          "basis": "列每日中位劑量，未明示途徑。"
+        },
+        "24868146": {
+          "route": "oral",
+          "basis": "四組口服 MMX 研究，不直接外推顆粒劑。"
+        }
+      }
+    },
+    "A11G-1": {
+      "code": "NC06513212",
+      "source_sha256s": [
+        "cbd981ab26efe7c20138c8ccfe558cd64b49e94164e63b2ea880e4344f4e402d"
+      ],
+      "studies": {
+        "7589058": {
+          "route": "unknown",
+          "basis": "口服指 propranolol，維生素 C 預處理途徑未明。"
+        },
+        "15767232": {
+          "route": "unknown",
+          "basis": "控制飲食，摘要未明載維生素 C 給藥途徑。"
+        },
+        "24601693": {
+          "route": "oral",
+          "basis": "維生素 C 500 mg 溶於 120 mL 水口服。"
+        }
+      },
+      "injection_routes": [
+        "subcutaneous",
+        "intramuscular",
+        "intravenous"
+      ],
+      "administration_sha256": "2afafe30c2c4ec8cd56243df3e04199a2bd618c377fc5b955082f931c3f5ff1a"
+    },
+    "M04A-1": {
+      "code": "AC427541G0",
+      "source_sha256s": [
+        "d86d28ccbb6f0a08a3b2cebf7d29e0264ff78fd2bbb90b555653fd23dc0c5b30"
+      ],
+      "studies": {
+        "10613612": {
+          "route": "oral",
+          "basis": "口服 benzbromarone 每日 50 mg。"
+        },
+        "2258255": {
+          "route": "oral",
+          "basis": "單次口服 100 mg。"
+        },
+        "35322793": {
+          "route": "unknown",
+          "basis": "UREX 交叉比較未載給藥途徑。"
+        }
+      }
+    }
+  }
+}

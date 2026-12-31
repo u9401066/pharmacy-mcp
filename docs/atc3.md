@@ -854,3 +854,28 @@ python scripts/atc3_product_evidence.py lookup KC00877238
 python scripts/atc3_product_evidence.py lookup AC406991G0
 python scripts/atc3_product_evidence.py lookup AC365061G0
 ```
+
+## s18b 健保長名、原文短名與途徑
+
+[51 次檢索](architecture/atc3/s18-receipts.json)取得 430 筆，423 個不同 PMID，5 次零命中。[圖譜差異](architecture/audits/ddi-20261231-s18b.json)由 845 對、752 篇增至 863 對、766 篇。兩篇補入既有配對，包含 clotrimazole、tacrolimus 與 sirolimus 同用的腎毒性病例。無法分開個別貢獻，未計為第三個直接夥伴。
+
+[固定分母](architecture/atc3/progress-114-s18b.json)至少一組由 221 增至 225 席，至少三組由 188 增至 192 席（41.83%），對應 178/436 名稱。127 席也符合原始欄位核對條件。高風險補充清單 10/10。距 414 席尚差 222 席。[前輪十個差一組者](architecture/atc3/last-partner-s18b.json)均保留停止原因，另有 sulfamethoxazole 達兩組。[未達標清單](architecture/atc3/triage-114-s18b.json)仍有 267 席。
+
+### 重播名稱對照
+
+在 `query_pharmacy` 使用 `{"intent":"interaction","query":"mesalamine","context":{"partner":"metronidazole"}}`。查詢與配對欄都能解析經核對的名稱，同藥不同名組合會停止。若兩端均有對照，第二筆記在 `partner_name_match`。比對限精確文字、登錄成分與特定研究版本，遇到已有獨立紀錄的名稱不覆蓋。原始排名和舊批次不改。成分層達標不能證明該藥證、處方或病人適用。
+
+| 健保碼 | 成分與[仿單限制](architecture/atc3/product-114-s18b-review.json) | 原始研究 |
+|---|---|---|
+| AB43929100 | Sulfasalazine 登錄為錠劑，仿單載腸溶錠。第 7 節提及 digoxin 吸收下降。 | [十人交叉試驗](https://pubmed.ncbi.nlm.nih.gov/10123/)與 [BCRP 探針](https://pmc.ncbi.nlm.nih.gov/articles/PMC11739741/)分列。 |
+| BC24962112 | Mesalazine 登錄併列 mesalamine。台灣為持續性藥效顆粒，研究另用 MMX。 | [四項交叉試驗表二至五](https://pmc.ncbi.nlm.nih.gov/articles/PMC4029757/)中 metronidazole 穩態 AUC 比 0.979（90% CI 0.961–0.998），在預設範圍內。sulfamethoxazole 比值 1.15（1.12–1.18），有 trimethoprim 背景。 |
+| NC06513212 | Ascorbic acid 仿單列 vitamin C，皮下、肌肉、靜脈注射均須保留。 | [口服試驗](https://pubmed.ncbi.nlm.nih.gov/24601693/)途徑不符，[預處理研究](https://pubmed.ncbi.nlm.nih.gov/7589058/)未明列維生素 C 途徑。 |
+| AC427541G0 | Benzbromarone 只列 Coumarin 類警示，不作具名仿單對照。 | [UREX](https://pubmed.ncbi.nlm.nih.gov/35322793/)十人交叉比較，與同篇 RED 分開。合用 allopurinol 的單次和七日研究仍有差異，維持暫停。 |
+
+共 191 份仿單收件、252 項對照，排除 23 項來源差異後 31 席達三項對照。[全文紀錄](architecture/atc3/s18-access.json)分開列出摘要、全文取得限制及核讀的 XML 表格。保留 8 個終點缺口、33 項訊號。原表觀察與個案未用於模擬推論。
+
+```sh
+python scripts/atc3_product_evidence.py lookup BC24962112
+python scripts/atc3_product_evidence.py lookup NC06513212
+python scripts/atc3_product_evidence.py lookup AC427541G0
+```

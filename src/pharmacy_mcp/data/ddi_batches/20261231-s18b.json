@@ -1,0 +1,106 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s18b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s18-benzbromarone": {
+      "query": "\"benzbromarone\"[ti] AND (warfarin[tiab] OR losartan[tiab] OR CYP2C9[tiab] OR furosemide[tiab] OR allopurinol[tiab] OR probenecid[tiab] OR S-oxide[tiab]) AND (interaction*[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR absorption[tiab] OR concomitant[tiab] OR pretreatment[tiab] OR coadministration[tiab] OR coadministered[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "3780828",
+        "8090336",
+        "7094977",
+        "29100760",
+        "16135657",
+        "978666",
+        "33478218",
+        "7194674",
+        "26907620",
+        "1778540",
+        "15955872",
+        "8852393",
+        "10613612",
+        "20962433"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "s18-clotrimazole-sirolimus": {
+      "query": "clotrimazole[tiab] AND sirolimus[tiab] AND (levels[tiab] OR trough[tiab] OR concentration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "22094953",
+        "26684920"
+      ],
+      "total": 2,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "8852393": {
+      "pmid": "8852393",
+      "title": "Enhancement of anticoagulant action by warfarin-benzbromarone interaction.",
+      "year": "1996",
+      "doi": "10.1002/j.1552-4604.1996.tb04182.x",
+      "abstract_sha256": "5428b3f77650f70fc94bfe6eef2cfacbcfac497b3ec5ab22c524de793080e9f5"
+    },
+    "26684920": {
+      "pmid": "26684920",
+      "title": "Clotrimazole troches induce supratherapeutic blood levels of sirolimus and tacrolimus in an allogeneic hematopoietic cell-transplant recipient resulting in acute kidney injury.",
+      "year": "2016",
+      "doi": "10.1016/j.hemonc.2015.11.001",
+      "abstract_sha256": "63288797dd56fb57a82dd5aef9abf63d1caf0a918fc74340c2365956a06b9b3e"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "benzbromarone",
+        "warfarin"
+      ],
+      "searches": [
+        "s18-benzbromarone"
+      ],
+      "findings": [
+        {
+          "pmid": "8852393",
+          "design": "human_pk_pd",
+          "relation": "different_endpoint",
+          "endpoint": "anticoagulant response during withdrawal and restart",
+          "direction": "increased",
+          "observation": "長期併用 warfarin potassium，停 benzbromarone 一週後 thrombotest 值與第二凝血因子活性上升，PIVKA-II 下降，重啟後趨向回復。停用後總 warfarin 濃度下降但游離濃度幾乎未變。作者認為併用增強抗凝，摘要未報人數與出血率，不另將鉀鹽計為新夥伴。",
+          "pathways": [],
+          "measurements": {
+            "withdrawal_days": 7.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "clotrimazole",
+        "tacrolimus"
+      ],
+      "searches": [
+        "s18-clotrimazole-sirolimus"
+      ],
+      "findings": [
+        {
+          "pmid": "26684920",
+          "design": "case_report",
+          "relation": "case_signal",
+          "endpoint": "supratherapeutic levels and renal toxicity with concurrent sirolimus",
+          "direction": "increased",
+          "observation": "一例造血細胞移植後同用 tacrolimus 與 sirolimus，使用 clotrimazole 口含錠後兩藥濃度過高且出現嚴重腎毒性。停兩種免疫抑制劑並給予 phenytoin 後腎功能改善。多重用藥，不能區分各藥貢獻或估計發生率。",
+          "pathways": [],
+          "measurements": {
+            "n": 1.0
+          }
+        }
+      ]
+    }
+  ]
+}

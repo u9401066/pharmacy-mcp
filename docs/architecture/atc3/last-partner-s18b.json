@@ -1,0 +1,108 @@
+{
+  "inputs": [
+    "679293f1e91822b02a5756ab6573a35b6adc39478c170623aebf5d231521179d",
+    "2fd0ee3e8905db84ab975c4b9cdbfa13dcacf63b233942bb0d4c56803f8dabed",
+    "7b5148c3fa38f7ecb3e80c22d9ee9bbab90390b29107d8b26a8937979d09320a"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s18-atomoxetine": [
+          "14610241"
+        ]
+      },
+      "reason": "已收兩個代謝探針。文中體外預測不增加人體配對。",
+      "next_step": "追查 paroxetine 合用研究原方法的鹽型。",
+      "added": []
+    },
+    "CEFIXIME": {
+      "searches": {
+        "s18-cefixime": [
+          "1489189",
+          "2610509"
+        ]
+      },
+      "reason": "nifedipine 與鋁鎂制酸劑皆為已有夥伴。",
+      "next_step": "核對其他制酸劑研究年代與複方組成。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s18-clotrimazole-sirolimus": [
+          "26684920",
+          "22094953"
+        ]
+      },
+      "reason": "同用 sirolimus 和 tacrolimus 的腎毒性病例列為警訊，不計第三組。",
+      "next_step": "找定量且有比較組的 sirolimus 研究，分開基因與共用藥。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s18-noscapine-warfarin": []
+      },
+      "reason": "限縮凝血及出血查詢未命中，不排除風險。",
+      "next_step": "追查病例引文，核對 INR 及加停藥時程。",
+      "added": []
+    },
+    "OXYTOCIN": {
+      "searches": {
+        "s18-oxytocin": [
+          "2605788"
+        ]
+      },
+      "reason": "高張食鹽水及 naloxone 研究測量內源 oxytocin 濃度，並未給予 oxytocin。",
+      "next_step": "查外源 oxytocin 輸注合用藥的比較。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s18-pramipexole": [
+          "32090332",
+          "26360835"
+        ]
+      },
+      "reason": "生理藥動模型與轉運蛋白研究不增加直接配對。",
+      "next_step": "查實際人體藥動樣本和各組腎清除率。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s18-risdiplam": []
+      },
+      "reason": "腎臟轉運與特定底物的限定查詢無命中。",
+      "next_step": "以審查資料追蹤 MATE1 底物用藥及人體試驗編號。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s18-silodosin": []
+      },
+      "reason": "抑制劑與血流動力的組合查詢無命中。",
+      "next_step": "用核准資料查找 diltiazem 或 ketoconazole 的試驗編號。",
+      "added": []
+    },
+    "TAMSULOSIN HCL": {
+      "searches": {
+        "s18-tamsulosin": [
+          "25465944",
+          "24615171"
+        ]
+      },
+      "reason": "finasteride 已有，固定複方生體相等性不能識別併用的獨立效果。",
+      "next_step": "追查抑制劑試驗第二組用藥鹽型。",
+      "added": []
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "searches": {
+        "s18-trazodone": [
+          "6380447",
+          "12723462"
+        ]
+      },
+      "reason": "合用 cocaine hydrochloride 和 ritonavir 均已收。",
+      "next_step": "查明示鹽型且有獨立比較的其他受試藥。",
+      "added": []
+    }
+  }
+}

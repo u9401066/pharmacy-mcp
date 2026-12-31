@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-s17b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-s18b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 845 and result["counts"] == {"endpoint": 8, "signal": 33}
+    assert result["pairs"] == 863 and result["counts"] == {"endpoint": 8, "signal": 33}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2072,3 +2072,43 @@ async def test_cetuximab_reviewed_name_is_scoped_and_cannot_form_a_self_pair():
     graph = load_graph.__wrapped__("20261231-s17b")
     graph.reports["research"]["31788317"]["xml_sha256"] = "0" * 64
     assert "name_match" not in graph.lookup("cetuximab", DDIFilters(), 10)
+
+
+@pytest.mark.asyncio
+async def test_reviewed_ingredient_aliases_require_the_bound_paper_and_reject_self():
+    from pharmacy_mcp.domain.models.ddi import NHI_STUDY_NAMES
+
+    h = PharmacyHarness()
+    for entry, partner in zip(
+        NHI_STUDY_NAMES, ["digoxin", "metronidazole", "levothyroxine"], strict=True
+    ):
+        answer = await h.query(
+            partner, intent="interaction", context={"partner": entry["term"].upper()}
+        )
+        data = answer.data["provider_results"]["ddi-evidence"]
+        assert data["claims"] and data["name_match"] == {
+            **entry,
+            "fields": ["partner"],
+            "clinical_transfer": False,
+        }
+        assert any(src.version == entry["section_sha256"] for src in answer.sources)
+        assert lookup(entry["registered"], partner=partner)["claims"] == data["claims"]
+        assert "name_match" not in load_graph("20261231-s17b").lookup(
+            entry["term"], DDIFilters(), 10
+        )
+        with pytest.raises(ValueError, match="Invalid partner"):
+            lookup(entry["term"], partner=entry["target"])
+    with pytest.raises(ValueError, match="Invalid partner"):
+        lookup("mesalamine", partner="mesalazine")
+    for q in [
+        "mesalazine sodium",
+        "ascorbic acid (unverified)",
+        "sulfasalazine 500 mg",
+    ]:
+        assert "name_match" not in lookup(q)
+    graph = load_graph.__wrapped__("20261231-s18b")
+    graph.reports["research"]["7589058"]["abstract_sha256"] = "0" * 64
+    assert graph.reviewed_name("ascorbic acid (=vit c)") is None
+    both = lookup("mesalamine", partner="ascorbic acid (=vit c)")
+    assert both["name_match"]["fields"] == ["query"]
+    assert both["partner_name_match"]["fields"] == ["partner"] and not both["claims"]

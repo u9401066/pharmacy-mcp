@@ -44,8 +44,9 @@ PREVIOUS = {
     "s15b": "s14b",
     "s16b": "s15b",
     "s17b": "s16b",
+    "s18b": "s17b",
 }
-LATEST = "s17b"
+LATEST = "s18b"
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -560,6 +561,7 @@ def validate_case(key, row, case, identity, cache):
         "持續性藥效膜衣錠",
         "緩釋錠",
         "軟膠囊劑",
+        "顆粒劑",
     }
     injection = case["route"] == "injection" and row["form"] in {"注射劑", "凍晶注射劑"}
     if (
@@ -727,6 +729,14 @@ def verify_current_links(review, evidence):
             raise ValueError("Prior dispute needs renewed review")
 
 
+REVIEWED_INJECTION_ROUTES = {
+    (
+        "內衛藥製字第006513號",
+        "2afafe30c2c4ec8cd56243df3e04199a2bd618c377fc5b955082f931c3f5ff1a",
+    ): ["subcutaneous", "intramuscular", "intravenous"]
+}
+
+
 def screen_routes(row, product_route, partners, screen):
     """Compare the representative's own route to each study, never the partner's."""
     forms = {
@@ -736,6 +746,7 @@ def screen_routes(row, product_route, partners, screen):
         "注射劑": "injection",
         "乾粉注射劑": "injection",
         "軟膠囊劑": "oral",
+        "顆粒劑": "oral",
         "眼用液劑": "ophthalmic",
         "點眼液劑": "ophthalmic",
     }
@@ -752,17 +763,33 @@ def screen_routes(row, product_route, partners, screen):
         or ("source_sha256" in screen and "source_sha256s" in screen)
     ):
         raise ValueError("Route screen needs the original product and insert")
+    allowed = {product_route}
     if product_route == "injection":
-        detail = screen["injection_route"]
+        detail = screen.get("injection_route")
+        multi = screen.get("injection_routes")
+        routes = REVIEWED_INJECTION_ROUTES.get(
+            (row["permit"], screen.get("administration_sha256"))
+        )
+
         if (
-            detail not in {"intramuscular", "intravenous"}
+            (
+                routes is None
+                and (
+                    multi is not None or detail not in ("intramuscular", "intravenous")
+                )
+            )
+            or (routes is not None and (multi != routes or detail is not None))
             or len(captures) != 1
             or not screen.get("administration_sha256")
             or screen["administration_sha256"]
             != captures[0].get("section_sha256", {}).get("3")
         ):
             raise ValueError("Unbound injection route")
-        product_route = detail
+        if routes:
+            allowed = set(routes)
+        else:
+            product_route = detail
+            allowed = {detail}
     # Index each PMID once even if multiple arms of one study are eligible.
     expected = {p for ids in partners.values() for p in ids}
     studies = screen["studies"]
@@ -784,6 +811,7 @@ def screen_routes(row, product_route, partners, screen):
                 "oral_and_intravenous",
                 "intravenous",
                 "intracoronary",
+                "subcutaneous",
                 "unknown",
             }
             or not item["basis"].strip()
@@ -796,12 +824,17 @@ def screen_routes(row, product_route, partners, screen):
             if route == "unknown"
             else "mixed_routes"
             if route == "oral_and_intravenous"
-            and product_route in {"oral", "intravenous"}
+            and allowed.intersection({"oral", "intravenous"})
             else "same_route"
-            if route == product_route
+            if route in allowed
             else "different_route",
         }
-    return {"product_route": product_route, "studies": out, "scope": "route_only"}
+    return {
+        "product_route": product_route,
+        "studies": out,
+        "scope": "route_only",
+        **({"product_routes": sorted(allowed)} if len(allowed) > 1 else {}),
+    }
 
 
 def extend_review(document, cache=None, batch="r2"):
@@ -1122,6 +1155,25 @@ def extend_review(document, cache=None, batch="r2"):
             ):
                 raise ValueError("Unbound section or study")
             note["pairs"][p] = link
+    if BATCHES.index(batch) >= BATCHES.index("s18b"):
+        from pharmacy_mcp.domain.models.ddi import NHI_STUDY_NAMES
+
+        for link in NHI_STUDY_NAMES:
+            seat = link["seat"]
+            row = records[seat]
+            identity = identities[row["code"]]
+            if (
+                studies[row["name"]].get("name_match") != link
+                or row["name"].casefold() != link["term"]
+                or row["code"] != link["code"]
+                or row["permit"] != link["permit"]
+                or identity.get("ingredients") != [link["registered"]]
+                or len(row["captures"]) != 1
+                or row["captures"][0]["section_sha256"].get(link["section"])
+                != link["section_sha256"]
+            ):
+                raise ValueError("Unbound study name")
+            notes["seats"][seat]["name_match"] = dict(link, clinical_transfer=False)
     screens = document.get("route_screens", {})
     if not screens.keys() <= records.keys():
         raise ValueError("Unknown route screen")

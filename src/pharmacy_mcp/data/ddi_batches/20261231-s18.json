@@ -1,0 +1,784 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s18",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s18-mesalamine": {
+      "query": "\"mesalamine\"[tiab] AND (thiopurine[tiab] OR azathioprine[tiab] OR 6-mercaptopurine[tiab] OR ciprofloxacin[tiab] OR rifampin[tiab] OR amoxicillin[tiab] OR lactulose[tiab] OR metronidazole[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR bioavailability[ti] OR disposition[ti] OR absorption[ti] OR clearance[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "11600468",
+        "24868146",
+        "16181300"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "s18-mesalazine": {
+      "query": "\"mesalazine\"[ti] AND (azathioprine[tiab] OR mercaptopurine[tiab] OR thioguanine[tiab] OR warfarin[tiab] OR lactulose[tiab] OR rifampin[tiab]) AND (interaction*[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR absorption[tiab] OR concomitant[tiab] OR pretreatment[tiab] OR coadministration[tiab] OR coadministered[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "17206639",
+        "9723828",
+        "16181300",
+        "33999201",
+        "39753503"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s18-sulfasalazine": {
+      "query": "\"sulfasalazine\"[tiab] AND (digoxin[tiab] OR folate[tiab] OR methotrexate[tiab] OR rifampin[tiab] OR curcumin[tiab] OR BCRP[tiab] OR ABCG2[tiab] OR imatinib[tiab] OR pantoprazole[tiab] OR azathioprine[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR bioavailability[ti] OR disposition[ti] OR absorption[ti] OR clearance[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "29880631",
+        "18167504",
+        "28906558",
+        "11856081",
+        "15593184",
+        "36150668",
+        "19944137",
+        "22083890",
+        "28485193",
+        "28951049",
+        "19569219",
+        "39864598",
+        "18408567",
+        "25380981",
+        "25872459",
+        "28322941",
+        "10123",
+        "39513407",
+        "23179005",
+        "1360212"
+      ],
+      "total": 30,
+      "warnings": []
+    },
+    "s18-benzbromarone": {
+      "query": "\"benzbromarone\"[ti] AND (warfarin[tiab] OR losartan[tiab] OR CYP2C9[tiab] OR furosemide[tiab] OR allopurinol[tiab] OR probenecid[tiab] OR S-oxide[tiab]) AND (interaction*[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR absorption[tiab] OR concomitant[tiab] OR pretreatment[tiab] OR coadministration[tiab] OR coadministered[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "3780828",
+        "8090336",
+        "7094977",
+        "29100760",
+        "16135657",
+        "978666",
+        "33478218",
+        "7194674",
+        "26907620",
+        "1778540",
+        "15955872",
+        "8852393",
+        "10613612",
+        "20962433"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "s18-ascorbic-acid": {
+      "query": "\"ascorbic acid\"[tiab] AND (indinavir[tiab] OR acetaminophen[tiab] OR paracetamol[tiab] OR aspirin[tiab] OR salicylate[tiab] OR ethinylestradiol[tiab] OR estrogen[tiab] OR propranolol[tiab] OR levothyroxine[tiab] OR deferoxamine[tiab] OR warfarin[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR bioavailability[ti] OR disposition[ti] OR absorption[ti] OR clearance[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "7589058",
+        "6517215",
+        "34292735",
+        "17309179",
+        "4679014",
+        "5066913",
+        "11284338",
+        "9804622",
+        "21894768",
+        "7750288",
+        "38973337",
+        "1145638",
+        "7964128"
+      ],
+      "total": 13,
+      "warnings": []
+    },
+    "s18-benzbromarone-third": {
+      "query": "benzbromarone[tiab] AND (combination[tiab] OR concomitant[tiab] OR coadministration[tiab] OR coadministered[tiab] OR combined[tiab]) AND (clearance[tiab] OR interactions[tiab] OR pharmacokinetic*[tiab] OR excretion[tiab]) NOT (warfarin[ti] OR allopurinol[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "33436520",
+        "39611414",
+        "33836300",
+        "18845662",
+        "33478218",
+        "24517053",
+        "12759298",
+        "42489861",
+        "35322793",
+        "18670416",
+        "38670244",
+        "3374026",
+        "39458543",
+        "8842764",
+        "21530277",
+        "9799074",
+        "29868853",
+        "2258255",
+        "27760998",
+        "16081671"
+      ],
+      "total": 38,
+      "warnings": []
+    },
+    "s18-vitamin-c": {
+      "query": "(\"vitamin C\"[ti] OR \"ascorbic acid\"[ti]) AND (indinavir[tiab] OR levothyroxine[tiab] OR warfarin[tiab] OR ethinylestradiol[tiab] OR aspirin[tiab] OR deferoxamine[tiab] OR acetaminophen[tiab] OR paracetamol[tiab] OR propranolol[tiab]) AND (effects[tiab] OR effect[tiab] OR kinetics[tiab] OR influence[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "31393833",
+        "6811490",
+        "32325408",
+        "27219124",
+        "580687",
+        "31238523",
+        "17218764",
+        "16529823",
+        "7589058",
+        "24601693",
+        "26709300",
+        "8707080",
+        "19490763",
+        "41210509",
+        "15767232",
+        "7750288",
+        "8694019",
+        "25641731",
+        "11328262",
+        "26018112"
+      ],
+      "total": 43,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "24868146": {
+      "pmid": "24868146",
+      "title": "Effect of MMX® mesalamine coadministration on the pharmacokinetics of amoxicillin, ciprofloxacin XR, metronidazole, and sulfamethoxazole: results from four randomized clinical trials.",
+      "year": "2014",
+      "doi": "10.2147/DDDT.S55373",
+      "abstract_sha256": "d483f20cdf97d89f2cf1d55d5baf5dabe24089f139555a2ffdc02813b2702e82",
+      "pmcid": "PMC4029757",
+      "xml_sha256": "7e78ebb451f299c31522f433101645414dc58ddeacb7d4f48a0e74d73288d4b5"
+    },
+    "16181300": {
+      "pmid": "16181300",
+      "title": "The pharmacokinetic effect of discontinuation of mesalazine on mercaptopurine metabolite levels in inflammatory bowel disease patients.",
+      "year": "2005",
+      "doi": "10.1111/j.1365-2036.2005.02630.x",
+      "abstract_sha256": "e18382b08f7c1d5e88d7dbdf7bdbcc79e4d7982114732b5f3402b2c41e31b523"
+    },
+    "10123": {
+      "pmid": "10123",
+      "title": "Effect of sulfasalazine on digoxin bioavailability.",
+      "year": "1976",
+      "doi": "10.1002/cpt1976204387",
+      "abstract_sha256": "a776cca90de4f19c464f0fafb8b821284fae4829a7048fd239c10576be95e91d"
+    },
+    "19569219": {
+      "pmid": "19569219",
+      "title": "Oral sulfasalazine as a clinical BCRP probe substrate: pharmacokinetic effects of genetic variation (C421A) and pantoprazole coadministration.",
+      "year": "2010",
+      "doi": "10.1002/jps.21860",
+      "abstract_sha256": "7b601653bb68531365675045a4a25bf78b1a4dbd3f571297910de9d009d85628"
+    },
+    "28906558": {
+      "pmid": "28906558",
+      "title": "Effects of Rolapitant Administered Intravenously or Orally on the Pharmacokinetics of Digoxin (P-glycoprotein Substrate) and Sulfasalazine (Breast Cancer Resistance Protein Substrate) in Healthy Volunteers.",
+      "year": "2018",
+      "doi": "10.1002/jcph.1005",
+      "abstract_sha256": "9225a99392f004316b892474fb2050651801e211b9c5f7f2340a5117e739bc5c"
+    },
+    "39513407": {
+      "pmid": "39513407",
+      "title": "Effects of GLPG3970 on Sulfasalazine and Methotrexate Pharmacokinetics in Healthy Adults: Two Open-Label, Phase I, Drug-Drug Interaction Studies.",
+      "year": "2025",
+      "doi": "10.1002/cpt.3438",
+      "abstract_sha256": "6ea494147a3e4756e8f8affa82bedee81e79bdebdcfa45c33bc1aece4d53d467",
+      "pmcid": "PMC11739741",
+      "xml_sha256": "2bb8755661e6f20ea013de0997e67077f315129238c20ca4f6b8f00e30aefd49"
+    },
+    "10613612": {
+      "pmid": "10613612",
+      "title": "Potentiation of anticoagulant effect of warfarin caused by enantioselective metabolic inhibition by the uricosuric agent benzbromarone.",
+      "year": "1999",
+      "doi": "10.1053/cp.1999.v66.103378001",
+      "abstract_sha256": "b54ae7928139b56024071ac36f1d887e77d7c6614c34e244f9dd54e3be9eb6cd"
+    },
+    "7589058": {
+      "pmid": "7589058",
+      "title": "Influence of vitamin C on the absorption and first pass metabolism of propranolol.",
+      "year": "1995",
+      "doi": "10.1007/BF00198315",
+      "abstract_sha256": "4c375bbd6641ef2b15295fc7c83e9a24dfa67f05f2dc1a4b978efc55ae572fe2"
+    },
+    "35322793": {
+      "pmid": "35322793",
+      "title": "SGLT2 Inhibition and Uric Acid Excretion in Patients with Type 2 Diabetes and Normal Kidney Function.",
+      "year": "2022",
+      "doi": "10.2215/CJN.11480821",
+      "abstract_sha256": "b38d85e2d502185dd5bf2e9ff2124be9255ff1010d6bb07e151d090064bcd5a9",
+      "pmcid": "PMC9269569"
+    },
+    "2258255": {
+      "pmid": "2258255",
+      "title": "The influence of benzbromarone and its combination with hydrochlorothiazide on renal excretion of uric acid and electrolytes.",
+      "year": "1990",
+      "doi": null,
+      "abstract_sha256": "d724e2ee3de46315b1e61204f8b92d0c11566aee0d0bc943d776786e0435ffc9"
+    },
+    "15767232": {
+      "pmid": "15767232",
+      "title": "Effect of high-dose vitamin C on the steady-state pharmacokinetics of the protease inhibitor indinavir in healthy volunteers.",
+      "year": "2005",
+      "doi": "10.1592/phco.25.2.165.56945",
+      "abstract_sha256": "4665869c816e5389fb774564e1ddc7a75a72602b330c2879907c6ad724431a0c"
+    },
+    "24601693": {
+      "pmid": "24601693",
+      "title": "Effect of vitamin C on the absorption of levothyroxine in patients with hypothyroidism and gastritis.",
+      "year": "2014",
+      "doi": "10.1210/jc.2013-4360",
+      "abstract_sha256": "5aca73fe1816c29b2988e48f5e650d50375ba0cecb83d26a79763b0078412303"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "mesalazine",
+        "amoxicillin"
+      ],
+      "searches": [
+        "s18-mesalamine"
+      ],
+      "findings": [
+        {
+          "pmid": "24868146",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "amoxicillin single dose peak and AUC with oral MMX mesalamine",
+          "direction": "no_significant_change",
+          "observation": "健康人隨機開放兩期交叉，口服 MMX mesalamine 每日 4.8 g 或安慰劑四天。第 4 天單次 amoxicillin 500 mg，表 2 兩期安慰劑與合用的藥動人數 60 和 59。合用對安慰劑峰值比 0.991，至無限期 AUC 比 1.02，兩者 90% 信賴區間均在 0.80 至 1.25 內。未核對台灣顆粒劑，不能推定安全。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 62.0,
+            "placebo_n": 60.0,
+            "combined_n": 59.0,
+            "cmax_ratio": 0.991,
+            "cmax_lo": 0.94,
+            "cmax_hi": 1.04,
+            "auc_ratio": 1.02,
+            "auc_lo": 0.995,
+            "auc_hi": 1.04
+          },
+          "locator": "Table 2"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mesalazine",
+        "ciprofloxacin"
+      ],
+      "searches": [
+        "s18-mesalamine"
+      ],
+      "findings": [
+        {
+          "pmid": "24868146",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ciprofloxacin single dose peak and AUC with oral MMX mesalamine",
+          "direction": "no_significant_change",
+          "observation": "健康人隨機開放兩期交叉，口服 MMX mesalamine 每日 4.8 g 或安慰劑四天。第 4 天單次 ciprofloxacin XR 500 mg，表 3 兩期安慰劑與合用的藥動人數 29 和 30。合用對安慰劑峰值比 0.999，至無限期 AUC 比 1.013，兩者 90% 信賴區間均在 0.80 至 1.25 內。緩釋劑型，不外推一般錠。未核對台灣顆粒劑，不能推定安全。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 30.0,
+            "placebo_n": 29.0,
+            "combined_n": 30.0,
+            "cmax_ratio": 0.999,
+            "cmax_lo": 0.893,
+            "cmax_hi": 1.117,
+            "auc_ratio": 1.013,
+            "auc_lo": 0.933,
+            "auc_hi": 1.1
+          },
+          "locator": "Table 3"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mesalazine",
+        "metronidazole"
+      ],
+      "searches": [
+        "s18-mesalamine"
+      ],
+      "findings": [
+        {
+          "pmid": "24868146",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "metronidazole steady state peak and AUC with oral MMX mesalamine",
+          "direction": "reported",
+          "observation": "健康人隨機開放兩期交叉，口服 MMX mesalamine 每日 4.8 g 或安慰劑四天。前三日 metronidazole 750 mg 每日兩次，第 4 天一次，表 4 兩期安慰劑與合用的藥動人數 29 和 29。合用對安慰劑峰值比 0.993，穩態 AUC 比 0.979，兩者 90% 信賴區間均在 0.80 至 1.25 內。AUC 90% 區間略低於 1，摘要稱無顯著影響，等效界限與差異檢定須分讀。未核對台灣顆粒劑，不能推定安全。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 30.0,
+            "placebo_n": 29.0,
+            "combined_n": 29.0,
+            "cmax_ratio": 0.993,
+            "cmax_lo": 0.951,
+            "cmax_hi": 1.04,
+            "auc_ratio": 0.979,
+            "auc_lo": 0.961,
+            "auc_hi": 0.998
+          },
+          "locator": "Table 4"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mesalazine",
+        "sulfamethoxazole"
+      ],
+      "searches": [
+        "s18-mesalamine"
+      ],
+      "findings": [
+        {
+          "pmid": "24868146",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "sulfamethoxazole steady state peak and AUC with oral MMX mesalamine",
+          "direction": "increased",
+          "observation": "健康人隨機開放兩期交叉，口服 MMX mesalamine 每日 4.8 g 或安慰劑四天。前三日 sulfamethoxazole 800 mg 加 trimethoprim 160 mg 每日兩次，第 4 天一次，表 5 兩期安慰劑與合用的藥動人數 43 和 43。合用對安慰劑峰值比 1.12，穩態 AUC 比 1.15，兩者 90% 信賴區間均在 0.80 至 1.25 內。暴露顯著上升，仍在研究預設範圍。固定 trimethoprim 背景，不能外推單方。未核對台灣顆粒劑，不能推定安全。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 44.0,
+            "placebo_n": 43.0,
+            "combined_n": 43.0,
+            "cmax_ratio": 1.12,
+            "cmax_lo": 1.09,
+            "cmax_hi": 1.15,
+            "auc_ratio": 1.15,
+            "auc_lo": 1.12,
+            "auc_hi": 1.18
+          },
+          "locator": "Table 5"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mesalazine",
+        "mercaptopurine"
+      ],
+      "searches": [
+        "s18-mesalazine"
+      ],
+      "findings": [
+        {
+          "pmid": "16181300",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "erythrocyte thioguanine levels during withdrawal and reintroduction",
+          "direction": "increased",
+          "observation": "17 名病況穩定的發炎性腸病患者持續 mercaptopurine 平均每日 0.78 mg/kg，mesalazine 每日中位數 3000 mg。停用前、停用及再加入後紅血球 thioguanine 平均為 262、209 及 270 pmol/8×10⁸ 紅血球。受試者均為 TPMT 野生型，體內酵素活性及白血球數穩定，機制未證實，不能排除骨髓抑制。",
+          "pathways": [],
+          "measurements": {
+            "n": 17.0,
+            "baseline": 262.0,
+            "withdrawn": 209.0,
+            "reintroduced": 270.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sulfasalazine",
+        "digoxin"
+      ],
+      "searches": [
+        "s18-sulfasalazine"
+      ],
+      "findings": [
+        {
+          "pmid": "10123",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "digoxin exposure after six days of sulfasalazine",
+          "direction": "decreased",
+          "observation": "十名健康受試者交叉比較 digoxin 酏劑 0.5 mg 單用及 sulfasalazine 六天後使用，血清 AUC 由 8.79 降為 6.66 ng·h/mL（p < 0.05），十天尿排出量由 278 降至 228 μg。生體可用率可能受影響，體外未證實直接吸附。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "auc_alone": 8.79,
+            "auc_with": 6.66,
+            "urine_alone_mcg": 278.0,
+            "urine_with_mcg": 228.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pantoprazole",
+        "sulfasalazine"
+      ],
+      "searches": [
+        "s18-sulfasalazine"
+      ],
+      "findings": [
+        {
+          "pmid": "19569219",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "sulfasalazine exposure across ABCG2 421 genotype groups",
+          "direction": "no_significant_change",
+          "observation": "36 名健康男性按 ABCG2 421 CC、CA、AA 各 12 人，三期固定順序交叉，口服腸溶 sulfasalazine 500 mg 單用與加 pantoprazole 40 mg 各型均未見藥動受影響。受試者間變異大，摘要提供基因分組值，未列併用比，不推定沒有交互作用。",
+          "pathways": [],
+          "measurements": {
+            "n": 36.0,
+            "per_genotype_n": 12.0,
+            "partner_mg": 40.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "famotidine",
+        "sulfasalazine"
+      ],
+      "searches": [
+        "s18-sulfasalazine"
+      ],
+      "findings": [
+        {
+          "pmid": "19569219",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "sulfasalazine exposure across ABCG2 421 genotype groups",
+          "direction": "no_significant_change",
+          "observation": "36 名健康男性按 ABCG2 421 CC、CA、AA 各 12 人，三期固定順序交叉，口服腸溶 sulfasalazine 500 mg 單用與加 famotidine 40 mg 各型均未見藥動受影響。受試者間變異大，摘要提供基因分組值，未列併用比，不推定沒有交互作用。",
+          "pathways": [],
+          "measurements": {
+            "n": 36.0,
+            "per_genotype_n": 12.0,
+            "partner_mg": 40.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rolapitant",
+        "sulfasalazine"
+      ],
+      "searches": [
+        "s18-sulfasalazine"
+      ],
+      "findings": [
+        {
+          "pmid": "28906558",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "peak and AUC to last quantifiable time with oral rolapitant",
+          "direction": "increased",
+          "observation": "四項開放第一期試驗。單次口服 rolapitant 180 mg 與口服 sulfasalazine 500 mg（BCRP 探針）併用，相較探針單用峰值比 2.4（90% CI 2.02 至 2.86），末次可測 AUC 比 2.27（1.94 至 2.65）。靜脈 rolapitant 166.5 mg 未見具臨床意義的影響，不合併兩種給藥條件。",
+          "pathways": [],
+          "measurements": {
+            "cmax_ratio": 2.4,
+            "cmax_lo": 2.02,
+            "cmax_hi": 2.86,
+            "auc_ratio": 2.27,
+            "auc_lo": 1.94,
+            "auc_hi": 2.65
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rolapitant",
+        "digoxin"
+      ],
+      "searches": [
+        "s18-sulfasalazine"
+      ],
+      "findings": [
+        {
+          "pmid": "28906558",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "peak and AUC to last quantifiable time with oral rolapitant",
+          "direction": "increased",
+          "observation": "四項開放第一期試驗。單次口服 rolapitant 180 mg 與口服 digoxin 0.5 mg（P-gp 探針）併用，相較探針單用峰值比 1.71（90% CI 1.49 至 1.95），末次可測 AUC 比 1.3（1.19 至 1.42）。靜脈 rolapitant 166.5 mg 未見具臨床意義的影響，不合併兩種給藥條件。",
+          "pathways": [],
+          "measurements": {
+            "cmax_ratio": 1.71,
+            "cmax_lo": 1.49,
+            "cmax_hi": 1.95,
+            "auc_ratio": 1.3,
+            "auc_lo": 1.19,
+            "auc_hi": 1.42
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "glpg3970",
+        "sulfasalazine"
+      ],
+      "searches": [
+        "s18-sulfasalazine"
+      ],
+      "findings": [
+        {
+          "pmid": "39513407",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "sulfasalazine AUC and peak during intestinal BCRP inhibition",
+          "direction": "increased",
+          "observation": "健康人第 1 天單用口服 sulfasalazine 1000 mg（8 人），第 5 天同時加 GLPG3970 350 mg（7 人）。AUC 至無限期比 1.82（90% CI 1.43 至 2.32），峰值比 1.65（1.14 至 2.39）。第 9 天晚兩小時加藥的 AUC 比仍達 1.84。符合腸道 BCRP 抑制，體外強度不能轉用人體。",
+          "pathways": [],
+          "measurements": {
+            "alone_n": 8.0,
+            "combined_n": 7.0,
+            "auc_ratio": 1.82,
+            "auc_lo": 1.43,
+            "auc_hi": 2.32,
+            "cmax_ratio": 1.65,
+            "cmax_lo": 1.14,
+            "cmax_hi": 2.39,
+            "staggered_auc_ratio": 1.84
+          },
+          "locator": "Table 2 SSZ arm"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "glpg3970",
+        "methotrexate"
+      ],
+      "searches": [
+        "s18-sulfasalazine"
+      ],
+      "findings": [
+        {
+          "pmid": "39513407",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral low dose methotrexate and 7-OH-MTX pharmacokinetics",
+          "direction": "mixed",
+          "observation": "健康人第 1 天單用口服 methotrexate 7.5 mg（15 人）及第 5 天合用 GLPG3970 350 mg（14 人）。母藥 AUC 至末次比 0.93（90% CI 0.86 至 1.01），峰值比 1.08（0.96 至 1.21）。7-OH-MTX 末次 AUC 比 0.80（0.69 至 0.92）。不外推高劑量。",
+          "pathways": [],
+          "measurements": {
+            "alone_n": 15.0,
+            "combined_n": 14.0,
+            "auc_last_ratio": 0.93,
+            "auc_last_lo": 0.86,
+            "auc_last_hi": 1.01,
+            "cmax_ratio": 1.08,
+            "metabolite_auc_last_ratio": 0.8
+          },
+          "locator": "Table 2 MTX arm"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "benzbromarone",
+        "warfarin"
+      ],
+      "searches": [
+        "s18-benzbromarone"
+      ],
+      "findings": [
+        {
+          "pmid": "10613612",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "S warfarin clearance during oral benzbromarone treatment",
+          "direction": "decreased",
+          "observation": "心臟病患者口服併用 benzbromarone 每日 50 mg（13 人）與未用（18 人）比較，S-warfarin 7 羥化生成清除率、游離口服清除率、口服清除率分別低 65%、53%、54%。R 型未見顯著差異。體外競爭抑制 CYP2C9 支持機制，組間用藥差異與模型不能換算調藥量。",
+          "pathways": [
+            "CYP2C9"
+          ],
+          "measurements": {
+            "combined_n": 13.0,
+            "alone_n": 18.0,
+            "formation_decrease_pct": 65.0,
+            "unbound_clearance_decrease_pct": 53.0,
+            "oral_clearance_decrease_pct": 54.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ascorbic acid",
+        "propranolol"
+      ],
+      "searches": [
+        "s18-ascorbic-acid"
+      ],
+      "findings": [
+        {
+          "pmid": "7589058",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "propranolol AUC over 24 hours after vitamin C pretreatment",
+          "direction": "decreased",
+          "observation": "口服 propranolol 80 mg 比較有無 ascorbic acid 2 g 預處理。峰值由 463 降至 334 nmol/L，24 小時 AUC 由 3.13 降至 1.96 μmol·h/L。尿回收由 12.6 降至 4.29 mg，消除速率未變，吸收及首渡代謝影響待核。摘要未確認維生素 C 途徑，不套用台灣注射劑。",
+          "pathways": [],
+          "measurements": {
+            "cmax_before": 463.0,
+            "cmax_after": 334.0,
+            "auc24_before": 3.13,
+            "auc24_after": 1.96
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "empagliflozin",
+        "benzbromarone"
+      ],
+      "searches": [
+        "s18-benzbromarone-third"
+      ],
+      "findings": [
+        {
+          "pmid": "35322793",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "plasma urate and fractional excretion with URAT1 blockade",
+          "direction": "no_significant_change",
+          "observation": "UREX（NCT05210517）十名第二型糖尿病受試者交叉比較各一週的 empagliflozin、benzbromarone 及兩藥合用。單藥均降低血漿尿酸並增加分率排泄。合用與 benzbromarone 單用未見差異，支持 URAT1 參與的假說。另項 RED 試驗藥物及人數皆不同，不移用其數值。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "days": 7.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydrochlorothiazide",
+        "benzbromarone"
+      ],
+      "searches": [
+        "s18-benzbromarone-third"
+      ],
+      "findings": [
+        {
+          "pmid": "2258255",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "single dose urate excretion and plasma response",
+          "direction": "reported",
+          "observation": "十名健康志願者口服 benzbromarone 100 mg 單用或同時加入 hydrochlorothiazide。作者未見合用減弱單次促尿酸排泄或血漿降尿酸作用。單用 6、24 小時血漿尿酸各降 39%、53%，並非組間差。摘要未報合用量值，不能外推長期。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "benzbromarone_mg": 100.0,
+            "alone_decrease_6h_pct": 39.0,
+            "alone_decrease_24h_pct": 53.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ascorbic acid",
+        "indinavir"
+      ],
+      "searches": [
+        "s18-vitamin-c"
+      ],
+      "findings": [
+        {
+          "pmid": "15767232",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady state indinavir peak and extrapolated eight hour AUC",
+          "direction": "decreased",
+          "observation": "七名健康志願者前瞻開放兩期試驗，控制飲食，indinavir 每八小時 800 mg 共四次，洗脫七天後 vitamin C 每日 1000 mg 七天，第六天重啟相同 indinavir 療程。峰值降低 20%，採樣至五小時，外推八小時 AUC 降低 14%。臨床意義待核，不套用注射劑。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "cmax_decrease_pct": 20.0,
+            "extrapolated_auc8_decrease_pct": 14.0,
+            "hours_sampled": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ascorbic acid",
+        "levothyroxine"
+      ],
+      "searches": [
+        "s18-vitamin-c"
+      ],
+      "findings": [
+        {
+          "pmid": "24601693",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "TSH and free T4 during oral levothyroxine administration",
+          "direction": "mixed",
+          "observation": "31 名甲狀腺低下且有腸胃道病變者，三期各兩月，比較口服 levothyroxine 配 120 mL 水有無 vitamin C 500 mg。TSH 中位數由 11.1 降至 4.2 μIU/mL，游離 T4 由 1.1 升至 1.3 ng/dL。未直接量測吸收量，不外推其他族群或注射劑。",
+          "pathways": [],
+          "measurements": {
+            "n": 31.0,
+            "tsh_control": 11.1,
+            "tsh_with": 4.2,
+            "t4_control": 1.1,
+            "t4_with": 1.3
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

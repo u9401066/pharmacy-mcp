@@ -1377,3 +1377,45 @@ def test_s17_reviewed_sources_replay_table_means_without_replacing_text():
                 assert sum(map(Decimal, cells[-16:])) / 16 == Decimal(
                     str(means["table_mean"][drug][j])
                 )
+
+
+def test_s18_aliases_require_composition_and_all_three_injection_routes():
+    _, path, review = M["locations"]("s18b")
+    cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
+    if cache:
+        assert M["capture"](Path(cache), "s18b") == M["read"](path)
+    doc = M["read"](review)
+    index, notes = M["extend_review"](doc, Path(cache) if cache else None, "s18b")
+    assert index["snapshot"] == load_graph("20261231-s18b").snapshot
+    assert len(notes["seats"]) == 192
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 252
+    assert sum(len(v["captures"]) for v in index["records"].values()) == 191
+    for seat in ["A07E-1", "A07E-2", "A11G-1"]:
+        row = index["records"][seat]
+        link = notes["seats"][seat]["name_match"]
+        assert link["section_sha256"] == row["captures"][0]["section_sha256"]["1"]
+        assert not link["clinical_transfer"]
+    mesalazine = M["lookup"]("BC24962112")
+    assert mesalazine["form"] == "顆粒劑" and set(mesalazine["pairs"]) == {
+        "azathioprine",
+        "mercaptopurine",
+    }
+    assert len(mesalazine["route_screen"]["studies"]["24868146"]["partners"]) == 4
+    screen = M["lookup"]("NC06513212")["route_screen"]
+    assert set(screen["product_routes"]) == {
+        "subcutaneous",
+        "intramuscular",
+        "intravenous",
+    }
+    assert screen["studies"]["24601693"]["status"] == "different_route"
+    assert screen["studies"]["7589058"]["status"] == "unknown"
+    bad = deepcopy(doc)
+    injection = bad["route_screens"]["A11G-1"]
+    del injection["injection_routes"]
+    injection["injection_route"] = "intravenous"
+    with pytest.raises(ValueError, match="Unbound injection"):
+        M["extend_review"](bad, batch="s18b")
+    bad = deepcopy(doc)
+    bad["seats"]["A07E-2"]["ingredient_review"]["registered"] = ["MESALAZINE"]
+    with pytest.raises(ValueError, match="Unverified ingredient"):
+        M["extend_review"](bad, batch="s18b")

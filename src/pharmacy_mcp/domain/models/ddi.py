@@ -43,6 +43,50 @@ CETUXIMAB_NAME = {
 }
 
 
+# Reviewed ingredient identities. A salt, release form or dose must never be
+# removed by a general string transformation. The evidence ledger validates
+# the same entries against the frozen NHI exemplar and TFDA section.
+NHI_STUDY_NAMES = [
+    {
+        "term": "sulfasalazine (=salazosulphapyridine)",
+        "target": "sulfasalazine",
+        "registered": "SULFASALAZINE (SALAZOSULPHAPYRIDINE)",
+        "seat": "A07E-1",
+        "code": "AB43929100",
+        "permit": "衛署藥製字第043929號",
+        "section": "1",
+        "section_sha256": "624bfae3c38e1a29e317837d64a1d62373ddea1a70af302ad8134e9de506a239",
+        "pmid": "39513407",
+        "xml_sha256": "2bb8755661e6f20ea013de0997e67077f315129238c20ca4f6b8f00e30aefd49",
+    },
+    {
+        "term": "mesalazine （＝aminosalicylic acid meta-)",
+        "target": "mesalazine",
+        "synonym": "mesalamine",
+        "registered": "MESALAZINE(MESALAMINE)",
+        "seat": "A07E-2",
+        "code": "BC24962112",
+        "permit": "衛署藥輸字第024962號",
+        "section": "1",
+        "section_sha256": "d4b72d7cc22dad318d241e11cb368c81a56441566a5687f7ffe85ca2b5d849b0",
+        "pmid": "24868146",
+        "xml_sha256": "7e78ebb451f299c31522f433101645414dc58ddeacb7d4f48a0e74d73288d4b5",
+    },
+    {
+        "term": "ascorbic acid (=vit c)",
+        "target": "ascorbic acid",
+        "registered": "ASCORBIC ACID (VIT C)",
+        "seat": "A11G-1",
+        "code": "NC06513212",
+        "permit": "內衛藥製字第006513號",
+        "section": "1",
+        "section_sha256": "f260535d5b8be940817081ac4de0d1a088f1dacd5204b19fe3eac558fd05c50a",
+        "pmid": "7589058",
+        "abstract_sha256": "4c375bbd6641ef2b15295fc7c83e9a24dfa67f05f2dc1a4b978efc55ae572fe2",
+    },
+]
+
+
 class StudyGroup(BaseModel):
     """Curated co-exposures, not inferred from sharing a PMID."""
 
@@ -282,33 +326,49 @@ class DDIGraph:
                         )
         return paths
 
+    def reviewed_name(self, term: str) -> dict[str, str] | None:
+        """Only apply a unique alias backed by an indexed study in this snapshot."""
+        if not term or any(
+            idx.get(("drug", term)) for idx in (self.claims, self.roles, self.registry)
+        ):
+            return None
+        matches = [
+            row
+            for row in (CETUXIMAB_NAME, *NHI_STUDY_NAMES)
+            if term in (row["term"], row["registered"].casefold())
+            or row.get("synonym") == term
+        ]
+        if len(matches) != 1:
+            return None
+        match = matches[0]
+        pid = match["pmid"]
+        digest = "xml_sha256" if "xml_sha256" in match else "abstract_sha256"
+        target = match.get("target", match["registered"])
+        if self.reports["research"].get(pid, {}).get(digest) != match[
+            digest
+        ] or not any(
+            study["pmid"] == pid
+            for row in self.claims.get(("drug", target), [])
+            for study in row.get("studies", [])
+        ):
+            return None
+        return {**match, "term": term}
+
     def lookup(self, text: str, filters: DDIFilters, limit: int) -> Record:
         q = key(text)
         partner = key(filters.partner or "")
-        match = CETUXIMAB_NAME
-        term, target = match["term"], match["registered"]
-        alias_fields = []
-        if (
-            filters.system in {"drug", "compare"}
-            and term in (q, partner)
-            and not any(
-                idx.get(("drug", term))
-                for idx in (self.claims, self.roles, self.registry)
-            )
-            and self.reports["research"].get(match["pmid"], {}).get("xml_sha256")
-            == match["xml_sha256"]
-            and any(
-                study["pmid"] == match["pmid"]
-                for row in self.claims.get(("drug", target), [])
-                for study in row.get("studies", [])
-            )
-        ):
-            if q == term:
-                q = target
-                alias_fields.append("query")
-            if partner == term:
-                partner = target
-                alias_fields.append("partner")
+        matches: list[Record] = []
+        if filters.system in {"drug", "compare"}:
+            for field, term in (("query", q), ("partner", partner)):
+                if link := self.reviewed_name(term):
+                    matches.append(
+                        {**link, "fields": [field], "clinical_transfer": False}
+                    )
+                    target = link.get("target", link["registered"])
+                    if field == "query":
+                        q = target
+                    else:
+                        partner = target
         if not q or (
             "partner" in filters.model_fields_set
             and (
@@ -498,17 +558,8 @@ class DDIGraph:
         return deepcopy(
             {
                 "schema": "ddi-evidence/3",
-                **(
-                    {
-                        "name_match": {
-                            **match,
-                            "fields": alias_fields,
-                            "clinical_transfer": False,
-                        }
-                    }
-                    if alias_fields
-                    else {}
-                ),
+                **({"name_match": matches[0]} if matches else {}),
+                **({"partner_name_match": matches[1]} if len(matches) > 1 else {}),
                 "snapshot": self.snapshot,
                 "regulatory_sha256": self.regulatory_sha256,
                 "pk_sha256": self.pk_sha256,

@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/architecture/atc3"
 BEFORE = "20261215-azole-statin"
-AFTER = "20261231-s17b"
+AFTER = "20261231-s18b"
 DIRECT = {
     "human_pk",
     "human_pk_pd",
@@ -170,6 +170,36 @@ def pairs(claims):
     return selected, withheld
 
 
+def align_names(graph, groups, ident, after, held):
+    """Bind exact NHI aliases to graph keys without changing historical cohorts."""
+    from pharmacy_mcp.domain.models.ddi import NHI_STUDY_NAMES
+
+    matched = {}
+    for link in NHI_STUDY_NAMES:
+        group, rank = link["seat"].split("-")
+        exemplar = groups[group]["top"][int(rank) - 1]
+        name = exemplar["name"]
+        product = ident["exemplars"][exemplar["example_code"]]
+        target = link["target"].upper()
+        if (
+            name.casefold() != link["term"]
+            or exemplar["example_code"] != link["code"]
+            or product["permit"] != link["permit"]
+            or product.get("cancelled")
+            or product["ingredients"] != [link["registered"]]
+            or graph.reviewed_name(link["term"]) != link
+            or name in matched
+            or after.get(name)
+            or held.get(name)
+            or not after.get(target)
+        ):
+            raise ValueError("Unverified study name")
+        matched[name] = link
+        after[name] = after[target]
+        held[name] = held[target]
+    return matched
+
+
 def report(receipts, through, follow=None):
     from pharmacy_mcp.infrastructure.providers.ddi import load_graph
 
@@ -182,6 +212,11 @@ def report(receipts, through, follow=None):
     if ident["volume_sha256"] != sha(ROOT / "volume-114.json"):
         raise ValueError("Wrong identity cohort")
     groups = volume["groups"]
+    aliases = (
+        align_names(latest, groups, ident, after, held)
+        if through >= "20261231-s18"
+        else {}
+    )
     names = {x["name"] for v in groups.values() for x in v["top"]}
     supp = {}
     with (ROOT / "supplement-114.tsv").open(encoding="utf8", newline="") as f:
@@ -267,6 +302,7 @@ def report(receipts, through, follow=None):
         if leads[name]:
             todo.append("screen_title_hits")
         ranked[name] = {
+            **({"name_match": aliases[name]} if name in aliases else {}),
             "before": before[name],
             "after": after[name],
             "held": held[name],

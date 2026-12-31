@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Add 18 study pairs and 14 papers. Bind three exact NHI ingredient names to TFDA sections and primary studies. Preserve all three injection routes for the vitamin C exemplar and keep conflicting urate results on hold.
 - Add 21 pairs and 19 papers. Recognize the reviewed Taiwan cetuximab name in either query position. Retain different metabolite endpoints, the abiraterone table discrepancy and six new product route screens.
 - Add 35 pairs from 28 papers. Compare 459 ranked names with registration text, retain mixed routes and preserve the azathioprine label discrepancy and conflicting confidence limits in a combination trial.
 - Add 28 study pairs from 30 papers. Screen administration routes for six newly covered slots, retain two isotretinoin differences, preserve inequalities in abstract replay and reject promotion of indexed case reports.

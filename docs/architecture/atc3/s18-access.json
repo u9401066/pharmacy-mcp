@@ -1,0 +1,87 @@
+{
+  "receipts_sha256": "7b5148c3fa38f7ecb3e80c22d9ee9bbab90390b29107d8b26a8937979d09320a",
+  "papers": {
+    "15204695": {
+      "search": "s18-eplerenone",
+      "fulltext_request": {
+        "sha256": "6f368523c89b5a3568a8e9032ded5430f5dbd554648d8405c31d661d8f5838d7",
+        "response": "access_notice"
+      },
+      "limits": "肝微粒體與既有廠商臨床試驗比較。ketoconazole 的估計抑制因子 4.90，文中引述人體 AUC 比 5.39，不能互換。",
+      "next_step": "查各原試驗分母、劑量、試驗編號與原表。"
+    },
+    "9723828": {
+      "search": "s18-mesalazine",
+      "fulltext_request": {
+        "sha256": "b4b27f90a48339ae9a008ca6f9183f634e302c7a6c2ce2684a0823a3e5c3ec6f",
+        "response": "access_notice"
+      },
+      "limits": "摘要未能分開 omeprazole 和 lactulose 的各組結果。PMC1873662 XML 取得失敗。",
+      "next_step": "查給藥分組與釋放規格，不拆成兩個獨立配對。"
+    },
+    "16181300": {
+      "search": "s18-mesalazine",
+      "fulltext_request": {
+        "sha256": "e262a257440e1418144805a181bc521266b97f3519e6e590b279f1d61218380b",
+        "response": "access_notice"
+      },
+      "limits": "17 人停用及再加入，代謝物改變與體內 TPMT 活性不變並存。",
+      "next_step": "查原表、途徑、製劑與血球追蹤時間。"
+    },
+    "10613612": {
+      "search": "s18-benzbromarone",
+      "fulltext_request": {
+        "sha256": "453d198f91d2f9366f9f90bd7b977515ecf3dd50aa3e2b2b8a89d6d50ba4eab5",
+        "response": "access_notice"
+      },
+      "limits": "S 型清除率組間比較與模型預測分列。",
+      "next_step": "核對抗凝強度、腎功能及組間差異。"
+    },
+    "3780828": {
+      "search": "s18-benzbromarone",
+      "fulltext_request": {
+        "sha256": "537b45e19b01f3bd94407605af7fab1e16e27cfcc6a09fa91d4b1ea8dfd1a459",
+        "response": "access_notice"
+      },
+      "limits": "七日併用與 7094977 單次研究均已收錄。原有時程差異仍未解，不重計。",
+      "next_step": "追逐日排泄與個別採樣時間。"
+    },
+    "26684920": {
+      "search": "s18-clotrimazole-sirolimus",
+      "fulltext_request": {
+        "sha256": "dd2c1962cd3f97547145dc18713c37644125ff6a2d69c0d9ab7740cb3319ed2c",
+        "response": "access_notice"
+      },
+      "limits": "單例多重暴露及同時停藥，保留病例，不增加直接配對。",
+      "next_step": "查個別血中濃度與時間軸。"
+    }
+  },
+  "xml": {
+    "24868146": {
+      "search": "s18-mesalamine",
+      "pmcid": "PMC4029757",
+      "xml_sha256": "7e78ebb451f299c31522f433101645414dc58ddeacb7d4f48a0e74d73288d4b5",
+      "tables": [
+        "Table 2",
+        "Table 3",
+        "Table 4",
+        "Table 5"
+      ]
+    },
+    "39513407": {
+      "search": "s18-sulfasalazine",
+      "pmcid": "PMC11739741",
+      "xml_sha256": "2bb8755661e6f20ea013de0997e67077f315129238c20ca4f6b8f00e30aefd49",
+      "tables": [
+        "Table 2"
+      ]
+    },
+    "35322793": {
+      "search": "s18-benzbromarone-third",
+      "pmcid": "PMC9269569",
+      "response": "HTTP 500",
+      "limits": "UREX 與 RED 為兩項試驗，僅採 UREX 摘要十人的交叉研究。",
+      "next_step": "另查原表與給藥途徑，不套用另一試驗的數值。"
+    }
+  }
+}

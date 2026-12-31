@@ -1,0 +1,537 @@
+{
+  "patch_sha256": "2fd0ee3e8905db84ab975c4b9cdbfa13dcacf63b233942bb0d4c56803f8dabed",
+  "snapshot": "584e6fd2db53901b6c02f837fb247c82d1b4163456cb9e19de0485db9d4678d7",
+  "records": {
+    "A02B-1": {
+      "name": "FAMOTIDINE",
+      "code": "AC577911G0",
+      "ingredient": "FAMOTIDINE 20 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第057791號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第057791號",
+          "sha256": "84e3851310485dba9e507846edab5cad48d311c6f52e52635c3e0cf63bb89eea",
+          "observed": "2026-12-31T16:56:46.190880+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC057791%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "70b834bc06b59aeb98db1f04fac19aae2f120afd3a09537e6994aceaf1a0375c",
+            "3": "76e677f545620d0d4d3589274ef6b648a6db98efb53a6f0a56b0a03e21551659",
+            "7": "5b38f46c99d294c25b777a78fd826ffa35aea5196c52fafd6bba9c22f69594a0",
+            "11": "0e5c660c820a2cac011d8fd20dfd661b1b93fd20e696c9b27c089f8cd12e08dc"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "A07E-1": {
+      "name": "SULFASALAZINE (=SALAZOSULPHAPYRIDINE)",
+      "code": "AB43929100",
+      "ingredient": "SULFASALAZINE (=SALAZOSULPHAPYRIDINE) 500 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第043929號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043929號",
+          "sha256": "ee04729a7935a157c26d65c1bae799cbf157f619eb1f3a8a71a28c0bdd48d18b",
+          "observed": "2026-12-31T19:24:40.697972+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC043929%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "digoxin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "624bfae3c38e1a29e317837d64a1d62373ddea1a70af302ad8134e9de506a239",
+            "3": "b1ed278c93707a6b9fe02511f9805aecd84c3153a4c56eccda0c9fa0fe76cade",
+            "7": "c3693e3f15e0671c56568213c0a1f7adf194f92f5f05ab1fb5e1216f6249f71e",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": [
+            "digoxin"
+          ]
+        }
+      ]
+    },
+    "A07E-2": {
+      "name": "MESALAZINE （＝AMINOSALICYLIC ACID META-)",
+      "code": "BC24962112",
+      "ingredient": "MESALAZINE （＝AMINOSALICYLIC ACID META-) 2 GM",
+      "form": "顆粒劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第024962號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024962號",
+          "sha256": "89083313e601f59c8bd83a4b929badd96c3ffd8d213eec4c8a1b0d43fdad7bff",
+          "observed": "2026-12-31T19:24:45.030378+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC024962%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "azathioprine",
+              "mercaptopurine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "d4b72d7cc22dad318d241e11cb368c81a56441566a5687f7ffe85ca2b5d849b0",
+            "3": "e677e65ce6a9b60b096dd436a491e6b5d7d8a3a66c6f0d6f1b774b52e8408fba",
+            "7": "6edf65c77b8eb9a11b771642bb4bda0a3772892a81c5f2d4c852967e89f0fb93",
+            "11": "79dc2760c73eed6771780de944a71a742dca63bd30dc81193b820283ac344ab3"
+          },
+          "hits": [
+            "azathioprine",
+            "mercaptopurine"
+          ]
+        }
+      ]
+    },
+    "A11G-1": {
+      "name": "ASCORBIC ACID (=VIT C)",
+      "code": "NC06513212",
+      "ingredient": "ASCORBIC ACID (=VIT C) 50 MG/ML",
+      "form": "注射劑",
+      "identity": "review",
+      "permit": "內衛藥製字第006513號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第006513號",
+          "sha256": "cbd981ab26efe7c20138c8ccfe558cd64b49e94164e63b2ea880e4344f4e402d",
+          "observed": "2026-12-31T19:24:48.551733+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E5%85%A7%E8%A1%9B%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC006513%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "f260535d5b8be940817081ac4de0d1a088f1dacd5204b19fe3eac558fd05c50a",
+            "3": "2afafe30c2c4ec8cd56243df3e04199a2bd618c377fc5b955082f931c3f5ff1a",
+            "7": "44b2f526b5a042e57828db491f0a781b81c40eb61485541e3af4916330526522",
+            "11": "44b2f526b5a042e57828db491f0a781b81c40eb61485541e3af4916330526522"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "C01A-1": {
+      "name": "DIGOXIN",
+      "code": "BC09554100",
+      "ingredient": "DIGOXIN .25 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第009554號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6eee4992-4736-4d16-acda-a9e727477f92?c=2",
+          "sha256": "cb1abe12731f9292a0a49937fb33ba1fe79e1e775883af4be74741c5eaf978ce",
+          "observed": "2026-12-31T14:56:36.580485+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6eee4992-4736-4d16-acda-a9e727477f92?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_text",
+          "hits": [
+            "acarbose",
+            "amiodarone",
+            "atorvastatin",
+            "carvedilol",
+            "diltiazem",
+            "erythromycin",
+            "gentamicin",
+            "indomethacin",
+            "itraconazole",
+            "metoclopramide",
+            "mirabegron",
+            "nefazodone",
+            "nifedipine",
+            "propafenone",
+            "quinidine",
+            "ritonavir",
+            "spironolactone",
+            "telmisartan",
+            "tolvaptan",
+            "trimethoprim",
+            "vandetanib",
+            "verapamil"
+          ]
+        }
+      ]
+    },
+    "C03A-2": {
+      "name": "HYDROCHLOROTHIAZIDE",
+      "code": "AB033881G0",
+      "ingredient": "HYDROCHLOROTHIAZIDE 50 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第003388號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第003388號",
+          "sha256": "905029486782444a69e1f8cea9240889a96686d52ef55b02067e940ab42721aa",
+          "observed": "2026-12-31T15:24:50.616499+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC003388%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "6e91ea907bbe8a7f8416618d56bd3ae68d1fd4f089fed339911268249112bf5c",
+            "3": "783fb03ac696abd6e40e97d8c6a81ca903f5b16350978aaa20559592a744e789",
+            "7": "d951e619670a07be5cd84cd2296c2750c479e1f1b7a5cc82af50582ff2ff39cf",
+            "11": "01e038143c660488be4081aaa461c33a3dc4edcaaf160bec7e1df5ca9bbc328e"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "C07A-2": {
+      "name": "PROPRANOLOL",
+      "code": "AB091021G0",
+      "ingredient": "PROPRANOLOL HCL 10 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第009102號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第009102號",
+          "sha256": "719a11d81a4872c58c9dc6aeb1910b30e75cfc1b32da809728005f526494624c",
+          "observed": "2026-12-31T15:58:31.615397+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC009102%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "epinephrine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "da871c217bdb52f3156eb93a916451640087907bc754d6134d7c25bc9d772a05",
+            "3": "2c0c688cf5501a698a3defe2049f0f2eeddba43bd59ab5329761fb285f3970c5",
+            "7": "93f8ae1494b72c9494a2f566b9206dc0925403675bc26ccb3af3558e8c3f6b7a",
+            "11": "6460dbb0357e210130795c8e8408e7a786593c4208ad9fbf490e6aab2b2b155a"
+          },
+          "hits": [
+            "epinephrine"
+          ]
+        }
+      ]
+    },
+    "D06B-2": {
+      "name": "METRONIDAZOLE",
+      "code": "AC35869335",
+      "ingredient": "METRONIDAZOLE 7.5 MG/GM",
+      "form": "外用凝膠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第035869號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第035869號",
+          "sha256": "f4fac0d4ac49b250640f43528ca66c25837523b111c4ea3fc4687a85ff721877",
+          "observed": "2026-12-31T16:12:27.285024+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC035869%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "835325568516223bf80c97ca8dfffa567e543a6209fa6f76b56ea0b3158f989a",
+            "3": "696c8ef01367e2214eae930ba39a401bdbfcd9f9ce0450d6dbcd0085b3e26573",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "G01A-3": {
+      "name": "METRONIDAZOLE",
+      "code": "NC00847500",
+      "ingredient": "METRONIDAZOLE 250 MG",
+      "form": "栓劑",
+      "identity": "concordant_fields",
+      "permit": "內衛藥製字第000847號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第000847號",
+          "sha256": "16d296a7b8eda11d2af9fb41837b5ddfc78887db21ac36b8b663918d46c6788c",
+          "observed": "2026-12-31T16:12:31.435122+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E5%85%A7%E8%A1%9B%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC000847%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "760ae2bc5eb644963a3d23c9dbc9bdbc98ab60b38077163245e4b8283a2a1aaf",
+            "3": "9c3392d32c7da9aec3b2d96e8b4e302a281509efb0111daab792c76f14aca169",
+            "7": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93",
+            "11": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "H03A-1": {
+      "name": "LEVOTHYROXINE",
+      "code": "BC25533100",
+      "ingredient": "LEVOTHYROXINE SODIUM .05 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第025533號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025533號",
+          "sha256": "46aeb2abbd434119d01306933313185b3e2fed4af009562dc59cba147a424d4a",
+          "observed": "2026-12-31T15:12:54.883058+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC025533%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "ciprofloxacin",
+              "rifampin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "5db1a7a9f13ebd14e6aadc08215a53d1a5a0b9fd66f695acb9971a322b4b3ef0",
+            "3": "e17e6fa148f19047836c303f9d77d2b369d4610d5c394cae46a613d7394a4fd4",
+            "7": "7e7bbc83334ef57905c1773f750bdc73f1ff49e2b5eefb0219d50fc10798efbc",
+            "11": "6b15799b3d93d84dcdc31cba1100d7f21067584afec2b0fd21b4b89718d1f5de"
+          },
+          "hits": [
+            "ciprofloxacin",
+            "rifampin"
+          ]
+        }
+      ]
+    },
+    "J01C-1": {
+      "name": "AMOXICILLIN",
+      "code": "AC25866100",
+      "ingredient": "AMOXYCILLIN (TRIHYDRATE) 500 MG",
+      "form": "膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥製字第025866號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第025866號",
+          "sha256": "e1c11a9e8875af4ba4f22875946c2a98b6290876bae39153f5114343e200f9ee",
+          "observed": "2026-12-31T17:12:41.147686+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC025866%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "c94abc30d1106e658d0fb99ec4aabf8fafdcc61a8ce83186aec7849dcd6968e9",
+            "3": "71988db4ac81df31ec324148c143a4d307c922bd1442c4652f6133dfa15903ad",
+            "7": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93",
+            "11": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "J01M-1": {
+      "name": "CIPROFLOXACIN",
+      "code": "AC38747100",
+      "ingredient": "CIPROFLOXACIN (HCL) 250 MG",
+      "form": "膜衣錠",
+      "identity": "review",
+      "permit": "衛署藥製字第038747號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第038747號",
+          "sha256": "7d1b639509a8eff99e0561df7d02214ac02a4f369cc7b6aa1a091b7fbba478b4",
+          "observed": "2026-12-31T14:57:28.242787+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC038747%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "sucralfate",
+              "theophylline"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "d79875fcd98c274f11fffb3f328c68fdec53679401a0d8c1686479f89975db08",
+            "3": "dbb8ac9a0cac2d73040d4ef9901faa1c795504e42dcbf6387b68145b3e84a07a",
+            "7": "822945e510125abd2230cad16f1550fe09e2bd45350cd33efa578dd13942a3c6",
+            "11": "7231c8ab600581d896def981ad20fe6424fc58bbb1a92e59c94d3295bd6f0b8c"
+          },
+          "hits": [
+            "sucralfate",
+            "theophylline"
+          ]
+        }
+      ]
+    },
+    "J01X-2": {
+      "name": "METRONIDAZOLE",
+      "code": "AC26817255",
+      "ingredient": "METRONIDAZOLE 5 MG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第026817號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第026817號",
+          "sha256": "41c4a811679a17799243a37d784fce3883e84582abc7091ce4b93e8b1d7f134d",
+          "observed": "2026-12-31T16:12:46.233331+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC026817%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "phenytoin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "2b59f2ca0a24a06c9e57a0269a629cffcad14c89e9e2aec5e6d7da4e2e1b4f90",
+            "3": "33a00d7049f17b689f84910e8baf6468e954df96070cd66d962d0687724ac25e",
+            "7": "cb4434dbcead1bfb2950825ba44f85654e06dfa35d5f01c65584b99f49418435",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": [
+            "phenytoin"
+          ]
+        }
+      ]
+    },
+    "L04A-2": {
+      "name": "METHOTREXATE",
+      "code": "BC22726100",
+      "ingredient": "METHOTREXATE (SODIUM) 2.5 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第022726號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022726號",
+          "sha256": "c76056f7f427f8d98c7b2cd1a1b03513f491990262a5fd4cf15b080292278c6b",
+          "observed": "2026-12-31T15:51:25.703667+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022726%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "aspirin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "7d2d21434d1256dd615a6a4c85acb43529a544161dbf1dbebd061c53f89a49ce",
+            "3": "acef2dcf877d1c942c2b86289e8d1e754eba44b39e015494cbaeeecba34cb79a",
+            "7": "40b02349471c088bb7eb5afcfa23fb0ac208404a0a7cf03a3969bbcf4364647a",
+            "11": "333145ddb7de72a7464a2fe6aa3d764e09fb6b9af91157b1d45df449add837c9"
+          },
+          "hits": [
+            "aspirin"
+          ]
+        }
+      ]
+    },
+    "M04A-1": {
+      "name": "BENZBROMARONE",
+      "code": "AC427541G0",
+      "ingredient": "BENZBROMARONE 50 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第042754號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第042754號",
+          "sha256": "d86d28ccbb6f0a08a3b2cebf7d29e0264ff78fd2bbb90b555653fd23dc0c5b30",
+          "observed": "2026-12-31T19:24:56.260866+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC042754%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "d2c0f6addb6d84ce42eb8e40bd638a6e99a8752f308822579e4f0ccb2b540849",
+            "3": "80e3a75da240fdfd555684a6a174c7a946a44f8fb92fd05d3112177e1392ac50",
+            "7": "6d07759557ef49670d874e88861b9f1df770a3a18b5e49f7690228e50f0eee6f",
+            "11": "29026e25642a7c831aaf457956b79ee018a69f28ccdac7797a8c9a3d2009dc4b"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "P01A-1": {
+      "name": "METRONIDAZOLE",
+      "code": "AC09587100",
+      "ingredient": "METRONIDAZOLE 250 MG",
+      "form": "腸溶糖衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第009587號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第009587號",
+          "sha256": "23906c6f4a06d89618f2f584e9ccaa2fc2971130c3656113e13f0eb5af7d9eef",
+          "observed": "2026-12-31T16:12:57.715637+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC009587%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "phenytoin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "2fa92b9120f48374f0df5cf16a094d2b21753e401368625ebbc28425ed252846",
+            "3": "2ba0bbacf412b736a43824043ad796b376d408e338b19eaf2f7a9d859632383e",
+            "7": "afb99150d1fea437dd2d29fba68b9b446b004902ea31d3c8b4d1e6b8c250b8cb",
+            "11": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93"
+          },
+          "hits": [
+            "phenytoin"
+          ]
+        }
+      ]
+    }
+  }
+}
