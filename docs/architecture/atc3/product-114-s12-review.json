@@ -1,0 +1,123 @@
+{
+  "index_sha256": "00f1cc7a19a93b74c95994eb17b11b0d056c50c9031faae48215861212506589",
+  "prior_sha256": "a8fcf6db86f286abc26d12340c5e53b0f3a9b60dba16a27ae3c07e44e6c3a0a4",
+  "seats": {
+    "C01B-3": {
+      "route": "pending",
+      "next_step": "原始 PDF 無文字可核實證號，保留檔案指紋。須取有文字的核准版或人工核對原件後再比對，不能判作無交互作用。",
+      "pairs": {}
+    },
+    "R01B-1": {
+      "route": "oral",
+      "next_step": "第 7 節記載尚無資訊，查同鹽型與 linezolid 併用的血壓變化量及易感人群。仿單缺文不能排除升壓作用。",
+      "pairs": {}
+    },
+    "C10A-1": {
+      "code": "BC24131100",
+      "permit": "衛署藥輸字第024131號",
+      "form": "膜衣錠",
+      "ingredient": "ROSUVASTATIN CALCIUM 10 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "11",
+      "sha256": "0427c47379e6cebdafdc4a71a0fee1697806f31aeaaad2ced3ed71dd26e8bfc5",
+      "section_sha256": "7d620c0b4f010ff90d2b33604a44642818539504d828bd77ad62d9153c412f4b",
+      "pairs": {
+        "silymarin": {
+          "pmid": "18236139",
+          "pmids": [
+            "18236139"
+          ],
+          "status": "direction_only",
+          "limits": "第 11 節載 140 mg 每日三次五天對 AUC 比值無臨床顯著影響。八人試驗同一療程 AUC 未顯著改變。體外抑制不能推算不同萃取物的臨床效應。",
+          "locator": "11",
+          "section_sha256": "7d620c0b4f010ff90d2b33604a44642818539504d828bd77ad62d9153c412f4b"
+        }
+      }
+    },
+    "M05B-3": {
+      "code": "AC57366100",
+      "permit": "衛署藥製字第057366號",
+      "form": "錠劑",
+      "ingredient": "ALENDRONATE SODIUM 91.37 MG",
+      "route": "oral",
+      "next_step": "每錠三水單鈉鹽 91.37 mg 相當於酸 70 mg。第 1 節將 D3 列在賦形劑，第 7 節另談其作用，未查明劑量及角色前不可套用 D3 複方試驗。另查 prednisone 原始文獻。",
+      "locator": "7",
+      "sha256": "840cdd11e67091d5680753349d5cbce13f8098c10e03875f478f1c35dd71ba96",
+      "section_sha256": "e8962b1fd3806df223eb7ee717bcf4597474404a7f649a18dd5884f9b50dbd29",
+      "pairs": {
+        "ranitidine": {
+          "pmid": "7554702",
+          "pmids": [
+            "7554702"
+          ],
+          "status": "direction_only",
+          "limits": "仿單與研究均記載靜脈 ranitidine 下口服 alendronate 生體可用率約為兩倍。口服 H2 拮抗劑影響未明，不能外推。",
+          "locator": "7",
+          "section_sha256": "e8962b1fd3806df223eb7ee717bcf4597474404a7f649a18dd5884f9b50dbd29"
+        }
+      }
+    },
+    "N06D-2": {
+      "code": "AC46989100",
+      "permit": "衛署藥製字第046989號",
+      "form": "膜衣錠",
+      "ingredient": "DONEPEZIL HCL 10 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "a281449471d07a2d88a4c74373dbe2b02de1d0361186406a5f9925654640b867",
+      "section_sha256": "58f7a4edd341af9a6401ed71315ae45001214cbc8a27247b5a0e9cb8ee54e374",
+      "pairs": {
+        "warfarin": {
+          "pmid": "9839766",
+          "pmids": [
+            "9839766"
+          ],
+          "status": "direction_only",
+          "limits": "第 7 節述對 warfarin 藥動無影響。健康男性 donepezil 10 mg 多次給藥合用單次 warfarin，兩對映體藥動及凝血酶原時間未見顯著變化。不等同慢性抗凝患者。",
+          "locator": "7",
+          "section_sha256": "58f7a4edd341af9a6401ed71315ae45001214cbc8a27247b5a0e9cb8ee54e374"
+        },
+        "digoxin": {
+          "pmid": "9839765",
+          "pmids": [
+            "9839765"
+          ],
+          "status": "different_conditions",
+          "limits": "第 7 節述對 digoxin 藥動無影響。試驗用 donepezil 5 mg 單次，與本品含量不同，24 小時傳導監測不代表長期風險。",
+          "locator": "7",
+          "section_sha256": "58f7a4edd341af9a6401ed71315ae45001214cbc8a27247b5a0e9cb8ee54e374"
+        },
+        "theophylline": {
+          "pmid": "9839764",
+          "pmids": [
+            "9839764"
+          ],
+          "status": "different_conditions",
+          "limits": "第 7 節述對 theophylline 藥動無影響。試驗為健康男性每日 5 mg 十天，非此 10 mg 品項的患者研究。",
+          "locator": "7",
+          "section_sha256": "58f7a4edd341af9a6401ed71315ae45001214cbc8a27247b5a0e9cb8ee54e374"
+        },
+        "cimetidine": {
+          "pmid": "9839762",
+          "pmids": [
+            "9839762"
+          ],
+          "status": "source_difference",
+          "limits": "仿單述 donepezil 對 cimetidine 藥動無影響。研究 cimetidine 峰值首日上升 20%，第七天未見此效應。反向 donepezil AUC 增 10%，需分清方向、統計及臨床意義。",
+          "locator": "7",
+          "section_sha256": "58f7a4edd341af9a6401ed71315ae45001214cbc8a27247b5a0e9cb8ee54e374"
+        }
+      },
+      "ingredient_review": {
+        "registered": [
+          "DONEPEZIL HYDROCHLORIDE"
+        ],
+        "section_sha256": "a20337c4318968e923b99b7dbeafee9ebc10ddaf0b9834398eefe49ed8c496b6",
+        "administration_sha256": "18270e121d1cc628c946c5ac1f25c910105fa26de10fd797651ea27b1551d2c5",
+        "basis": "第 1 節為 donepezil hydrochloride，第 3 節有每日 10 mg 口服療程，登記全名對健保 HCL 縮寫。保留原成分旗標，不能將 5 mg 單次試驗當成本品試驗。"
+      }
+    }
+  }
+}

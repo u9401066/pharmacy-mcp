@@ -1000,3 +1000,56 @@ def test_s11c_retains_disputes_and_separates_kinetic_comparators():
             == receipt["sha256"]
         )
     assert M["lookup"]("B0215491CC")["sources"][0]["scope"] == "no_interaction_heading"
+
+
+def test_s12_direction_and_day_are_preserved_without_relaxing_salt_checks():
+    _, path, review = M["locations"]("s12")
+    doc = M["read"](review)
+    cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
+    if cache:
+        assert M["capture"](Path(cache), "s12") == M["read"](path)
+    index, notes = M["extend_review"](doc, Path(cache) if cache else None, "s12")
+    assert index["snapshot"] == load_graph("20261231-s12").snapshot
+    seats = notes["seats"]
+    assert len(seats) == 161
+    assert sum(len(r["captures"]) for r in index["records"].values()) == 160
+    assert sum(len(v["pairs"]) for v in seats.values()) == 231
+    assert sum(len(M["followups"](k, v, through="s12")) for k, v in seats.items()) == 19
+    assert (
+        sum(
+            sum(p["status"] != "source_difference" for p in v["pairs"].values()) >= 3
+            for v in seats.values()
+        )
+        == 31
+    )
+    row = M["lookup"]("AC46989100")
+    link = row["source_followups"]["cimetidine"]
+    assert link["original"] == "9839762" and link["status"] == "unresolved"
+    assert row["identity"] == "review" and not row["clinical_transfer"]
+    if src := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["fulltext_receipt"](Path(src) / "review/full-9839762.json", "9839762")
+            == link["fulltext_request"]
+        )
+    assert M["lookup"]("AC43632100")["route"] == "pending"
+    assert M["lookup"]("AC169321G0")["sources"][0]["scope"] == "no_information"
+    bad = deepcopy(doc)
+    bad["seats"]["N06D-2"]["ingredient_review"]["registered"] = ["DONEPEZIL"]
+    with pytest.raises(ValueError, match="ingredient basis"):
+        M["extend_review"](bad, batch="s12")
+
+
+def test_s12_access_notice_never_substitutes_for_article_text():
+    folder = M["ROOT"]
+    receipt = folder / "s12-receipts.json"
+    logs = M["read"](folder / "s12-access.json")
+    assert logs["receipts_sha256"] == M["SHA"](receipt)
+    assert set(logs["papers"]) == {"11361053", "12796075"}
+    for pid, item in logs["papers"].items():
+        assert pid in M["read"](receipt)[item["search"]]["pmids"]
+        assert item["fulltext_request"]["response"] == "access_notice"
+        if src := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            assert (
+                M["fulltext_receipt"](Path(src) / f"review/full-{pid}.json", pid)
+                == item["fulltext_request"]
+            )

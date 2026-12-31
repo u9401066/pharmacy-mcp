@@ -1,0 +1,786 @@
+{
+  "s12-donepezil": {
+    "id": "s12-donepezil",
+    "q": "(\"donepezil hydrochloride\"[tiab] OR \"donepezil HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-donepezil",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "21d20e08342c1ef56d36e58510e1b2f157e696d687281b156574a9db2d3a1f4f",
+    "total": 25,
+    "pmids": [
+      "31230222",
+      "26076022",
+      "9839765",
+      "9839766",
+      "10598742",
+      "22915447",
+      "34287475",
+      "36181104",
+      "9839762",
+      "9839764",
+      "31027753",
+      "31264943",
+      "15496220",
+      "37733478",
+      "15496222"
+    ]
+  },
+  "s12-oxycodone": {
+    "id": "s12-oxycodone",
+    "q": "(\"oxycodone hydrochloride\"[tiab] OR \"oxycodone HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-oxycodone",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "1a3c501bbd94ea1bb8ddac967c20effda9cf76a9e2e712d7f28d70dfa0ed8748",
+    "total": 23,
+    "pmids": [
+      "24916058",
+      "20106684",
+      "15516322",
+      "15189671",
+      "22420601",
+      "31456431",
+      "28933336",
+      "32567233",
+      "34512931",
+      "35045754",
+      "18758201",
+      "22717418",
+      "20697700",
+      "29443767",
+      "15327582"
+    ]
+  },
+  "s12-atomoxetine": {
+    "id": "s12-atomoxetine",
+    "q": "(\"atomoxetine hydrochloride\"[tiab] OR \"atomoxetine HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-atomoxetine",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "c792751949ee87340f823da1edbd81db1944c9d142d6e0027dcbb311ad301514",
+    "total": 3,
+    "pmids": [
+      "14610241",
+      "42140398",
+      "40107719"
+    ]
+  },
+  "s12-tamsulosin": {
+    "id": "s12-tamsulosin",
+    "q": "(\"tamsulosin hydrochloride\"[tiab] OR \"tamsulosin HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-tamsulosin",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "72fdb3fdada06f821392a01730a2a7746ff4042960002b57054d3cfb4a95a5e1",
+    "total": 26,
+    "pmids": [
+      "21944133",
+      "39327657",
+      "26242047",
+      "21617983",
+      "20689124",
+      "24341101",
+      "20642551",
+      "24267123",
+      "25465944",
+      "35025156",
+      "35576092",
+      "21362308",
+      "10492056",
+      "33793110",
+      "41339229"
+    ]
+  },
+  "s12-duloxetine": {
+    "id": "s12-duloxetine",
+    "q": "(\"duloxetine hydrochloride\"[tiab] OR \"duloxetine HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-duloxetine",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "4f8066fc8749c5800303bf18cdc991b27bf63b9345ec88fab4172fcd74daea53",
+    "total": 5,
+    "pmids": [
+      "28272220",
+      "23471302",
+      "42174272",
+      "21962150",
+      "20646793"
+    ]
+  },
+  "s12-ivabradine": {
+    "id": "s12-ivabradine",
+    "q": "(\"ivabradine hydrochloride\"[tiab] OR \"ivabradine HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-ivabradine",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "a0f0a31c9fc0a640c060449b18dc130a54eb6a568da5544d89c8b9059303b5b6",
+    "total": 1,
+    "pmids": [
+      "31486198"
+    ]
+  },
+  "s12-lercanidipine": {
+    "id": "s12-lercanidipine",
+    "q": "(\"lercanidipine hydrochloride\"[tiab] OR \"lercanidipine HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-lercanidipine",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "6c9871a526ad19734d807d10006a30847b87c3f65c00f5b5779a473ba5053894",
+    "total": 2,
+    "pmids": [
+      "20422943",
+      "40999972"
+    ]
+  },
+  "s12-methylphenidate": {
+    "id": "s12-methylphenidate",
+    "q": "(\"methylphenidate hydrochloride\"[tiab] OR \"methylphenidate HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-methylphenidate",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "b7f7027d874242ef4f82a61c2446cdad1ca51f3378eec93a741c69d434083513",
+    "total": 11,
+    "pmids": [
+      "23519656",
+      "17046131",
+      "28006939",
+      "14993578",
+      "33462331",
+      "39285310",
+      "12973820",
+      "4034622",
+      "18180434",
+      "17283289",
+      "7013085"
+    ]
+  },
+  "s12-mexiletine": {
+    "id": "s12-mexiletine",
+    "q": "(\"mexiletine hydrochloride\"[tiab] OR \"mexiletine HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-mexiletine",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "d7192a1701b0b1d8a1a1100884a2e459bd1371e5cfb56caa7f46771173eb2aca",
+    "total": 5,
+    "pmids": [
+      "1949927",
+      "15385831",
+      "1941626",
+      "10217339",
+      "36740128"
+    ]
+  },
+  "s12-clonidine": {
+    "id": "s12-clonidine",
+    "q": "(\"clonidine hydrochloride\"[tiab] OR \"clonidine HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-clonidine",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "c3051f0b3706948b24c455d9664a1302e25f6bc8464845cf6ce846d4cbbf3788",
+    "total": 8,
+    "pmids": [
+      "24493300",
+      "2847667",
+      "7802307",
+      "881278",
+      "3987021",
+      "9089669",
+      "7352793",
+      "41390164"
+    ]
+  },
+  "s12-ropinirole": {
+    "id": "s12-ropinirole",
+    "q": "(\"ropinirole hydrochloride\"[tiab] OR \"ropinirole HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-ropinirole",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "21ccb2b36d7af17b4ab42a64ba253bf9e0ede32165bb231765a95e2723d096c5",
+    "total": 2,
+    "pmids": [
+      "22410420",
+      "33278450"
+    ]
+  },
+  "s12-trazodone": {
+    "id": "s12-trazodone",
+    "q": "(\"trazodone hydrochloride\"[tiab] OR \"trazodone HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-trazodone",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "0d87d90447e16250f66d4c3c6bf391e92a71a6eec4f53b5c22d6c1e72d7418f8",
+    "total": 10,
+    "pmids": [
+      "6380447",
+      "31262398",
+      "20581790",
+      "32488885",
+      "36141553",
+      "22574377",
+      "12723462",
+      "39587861",
+      "31027753",
+      "3461007"
+    ]
+  },
+  "s12-pseudoephedrine": {
+    "id": "s12-pseudoephedrine",
+    "q": "(\"pseudoephedrine hydrochloride\"[tiab] OR \"pseudoephedrine HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-pseudoephedrine",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "7939fee0e04abd6badab053d902338e8e88b3e5d14f6e81f92b648497dbc2742",
+    "total": 3,
+    "pmids": [
+      "11361053",
+      "17042147",
+      "12679503"
+    ]
+  },
+  "s12-doxepin": {
+    "id": "s12-doxepin",
+    "q": "(\"doxepin hydrochloride\"[tiab] OR \"doxepin HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-doxepin",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "f78f8cc3b6982f4336b09eca49e8c5522e8695f31ae49b262c0dfea9bd793779",
+    "total": 2,
+    "pmids": [
+      "3782654",
+      "6365900"
+    ]
+  },
+  "s12-phenylephrine": {
+    "id": "s12-phenylephrine",
+    "q": "(\"phenylephrine hydrochloride\"[tiab] OR \"phenylephrine HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-phenylephrine",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "36508ea359d0a434c9c3285949843db92111bc140e353c553a559bc9947e9d12",
+    "total": 6,
+    "pmids": [
+      "34437825",
+      "27622495",
+      "7258971",
+      "1977268",
+      "36872685",
+      "3419826"
+    ]
+  },
+  "s12-epirubicin": {
+    "id": "s12-epirubicin",
+    "q": "(\"epirubicin hydrochloride\"[tiab] OR \"epirubicin HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-epirubicin",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "9f45f028e08df5a55c9df7fa3acfcb3d86c4ed6606cb2f358a2524fda25cb591",
+    "total": 9,
+    "pmids": [
+      "24813390",
+      "30221675",
+      "38029570",
+      "30819074",
+      "20978763",
+      "9757198",
+      "25081671",
+      "12909223",
+      "17637555"
+    ]
+  },
+  "s12-gemcitabine": {
+    "id": "s12-gemcitabine",
+    "q": "(\"gemcitabine hydrochloride\"[tiab] OR \"gemcitabine HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-gemcitabine",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "7af1e9c6acbedfe85a4a11ba79a6b4d7b3671fe9ec8ae4040300c1d731959f40",
+    "total": 9,
+    "pmids": [
+      "24810394",
+      "16969023",
+      "23336383",
+      "23628404",
+      "26639237",
+      "25460850",
+      "24397864",
+      "29386482",
+      "19838037"
+    ]
+  },
+  "s12-raloxifene": {
+    "id": "s12-raloxifene",
+    "q": "(\"raloxifene hydrochloride\"[tiab] OR \"raloxifene HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-raloxifene",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "a678068c3dd48b87f931bd5a7809d42756030bd0cee1e74c8ffb745623f8f6e3",
+    "total": 19,
+    "pmids": [
+      "28711499",
+      "28430601",
+      "12796075",
+      "39961419",
+      "24971009",
+      "12197366",
+      "20171784",
+      "29338533",
+      "36856306",
+      "29298488",
+      "12592245",
+      "26774219",
+      "19633613",
+      "12020983",
+      "11496940"
+    ]
+  },
+  "s12-midodrine": {
+    "id": "s12-midodrine",
+    "q": "(\"midodrine hydrochloride\"[tiab] OR \"midodrine HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-midodrine",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "b4fd4e88ea6718842661d12fadc8b22263c92878e33de1e0b564df5709c877d0",
+    "total": 9,
+    "pmids": [
+      "7506717",
+      "26869679",
+      "39532439",
+      "39401808",
+      "9091692",
+      "1284487",
+      "42711604",
+      "10536458",
+      "43251240"
+    ]
+  },
+  "s12-imatinib": {
+    "id": "s12-imatinib",
+    "q": "\"imatinib mesylate\"[tiab] AND (interaction*[tiab] OR coadministration[tiab] OR concomitant[tiab] OR blockade[tiab] OR co-administ*[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-imatinib",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "6d09a7c58789c6be0bcba017ac736281c5bb11b195f0f4dc9b28020220f8b1b8",
+    "total": 158,
+    "pmids": [
+      "31291714",
+      "40653482",
+      "26447228",
+      "28128444",
+      "29576325",
+      "36341461",
+      "26428302",
+      "17614352",
+      "16015388",
+      "23446755",
+      "18161937",
+      "17218385",
+      "32991258",
+      "15657578",
+      "24036846"
+    ]
+  },
+  "s12-bromocriptine": {
+    "id": "s12-bromocriptine",
+    "q": "\"bromocriptine mesylate\"[tiab] AND (interaction*[tiab] OR coadministration[tiab] OR concomitant[tiab] OR blockade[tiab] OR co-administ*[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-bromocriptine",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "cdb6aec75bc56fde221111410b0069b0bc1ab9f750eb36dba306ba77800547e7",
+    "total": 4,
+    "pmids": [
+      "7062462",
+      "34605904",
+      "2857148",
+      "2797633"
+    ]
+  },
+  "s12-montelukast": {
+    "id": "s12-montelukast",
+    "q": "\"montelukast sodium\"[tiab] AND (interaction*[tiab] OR coadministration[tiab] OR concomitant[tiab] OR blockade[tiab] OR co-administ*[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-montelukast",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "1f9c8b776b3d4848b5749c339640b7dbcf47fc49e79e1b05ef4a68e90d9d19df",
+    "total": 9,
+    "pmids": [
+      "35013803",
+      "33309540",
+      "32592045",
+      "25910042",
+      "33051713",
+      "31581362",
+      "33063245",
+      "9625400",
+      "40154822"
+    ]
+  },
+  "s12-levocetirizine": {
+    "id": "s12-levocetirizine",
+    "q": "\"levocetirizine dihydrochloride\"[tiab] AND (interaction*[tiab] OR coadministration[tiab] OR concomitant[tiab] OR blockade[tiab] OR co-administ*[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-levocetirizine",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "822b4fa03bf6b609fb929999e5f11a86d52234977a37096f8dc279708a2c8d1f",
+    "total": 4,
+    "pmids": [
+      "36581104",
+      "33100209",
+      "19857990",
+      "40154822"
+    ]
+  },
+  "s12-cisatracurium": {
+    "id": "s12-cisatracurium",
+    "q": "\"cisatracurium besylate\"[tiab] AND (interaction*[tiab] OR coadministration[tiab] OR concomitant[tiab] OR blockade[tiab] OR co-administ*[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-cisatracurium",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "3128849118cac519752b010cff3fd288f9ae11dd785ced8ea0ca4a321e745946",
+    "total": 3,
+    "pmids": [
+      "10680107",
+      "31784219",
+      "19266825"
+    ]
+  },
+  "s12-atracurium": {
+    "id": "s12-atracurium",
+    "q": "\"atracurium besylate\"[tiab] AND (interaction*[tiab] OR coadministration[tiab] OR concomitant[tiab] OR blockade[tiab] OR co-administ*[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-atracurium",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "1f72c94f0af0cc9febd60cf9abfeafbcf7f34c8d6b9ef529a4183dcef81061d5",
+    "total": 17,
+    "pmids": [
+      "8106686",
+      "8373973",
+      "7901458",
+      "2006738",
+      "2394062",
+      "6239574",
+      "7293706",
+      "16269882",
+      "7902637",
+      "2564715",
+      "6305381",
+      "2369806",
+      "22433639",
+      "12712872",
+      "6546477"
+    ]
+  },
+  "s12-megestrol": {
+    "id": "s12-megestrol",
+    "q": "\"megestrol acetate\"[tiab] AND (interaction*[tiab] OR coadministration[tiab] OR concomitant[tiab] OR blockade[tiab] OR co-administ*[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-megestrol",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "b791815c61fc5578c283a460005c12ddc8185e1bb35a055ea4d0dd9c3f475731",
+    "total": 38,
+    "pmids": [
+      "8522825",
+      "29050522",
+      "8890970",
+      "5428836",
+      "7679038",
+      "4027891",
+      "9220057",
+      "9371353",
+      "2259929",
+      "17090640",
+      "34524495",
+      "36252624",
+      "3629749",
+      "2065267",
+      "3009970"
+    ]
+  },
+  "s12-cyproterone": {
+    "id": "s12-cyproterone",
+    "q": "\"cyproterone acetate\"[tiab] AND (interaction*[tiab] OR coadministration[tiab] OR concomitant[tiab] OR blockade[tiab] OR co-administ*[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-cyproterone",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "fa5a27be005ede85078803aab033ae914a9b91b457463b9dcda2e2163b838a88",
+    "total": 96,
+    "pmids": [
+      "2147859",
+      "12805653",
+      "11454715",
+      "28512306",
+      "31298497",
+      "33449307",
+      "15015823",
+      "21796530",
+      "12644579",
+      "28952198",
+      "19364694",
+      "11923464",
+      "9607691",
+      "17804755",
+      "8776812"
+    ]
+  },
+  "s12-alendronate": {
+    "id": "s12-alendronate",
+    "q": "alendronate[ti] AND (aspirin[tiab] OR calcium[tiab] OR vitamin[tiab] OR omeprazole[tiab] OR teriparatide[tiab] OR calcitriol[tiab] OR raloxifene[tiab] OR prednisolone[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-alendronate",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "2151fd74e69732701f5f9d8659aee4799ae73d19a1dae0ea7e75e2be16277942",
+    "total": 19,
+    "pmids": [
+      "16294137",
+      "17371886",
+      "10568224",
+      "21148044",
+      "20458350",
+      "18022226",
+      "33721033",
+      "18671457",
+      "37839263",
+      "31573608",
+      "9260798",
+      "21448918",
+      "17408022",
+      "9893132",
+      "23681426"
+    ]
+  },
+  "s12-pentoxifylline": {
+    "id": "s12-pentoxifylline",
+    "q": "pentoxifylline[ti] AND (caffeine[tiab] OR ciprofloxacin[tiab] OR nifedipine[tiab] OR warfarin[tiab] OR aspirin[tiab] OR propranolol[tiab] OR metoprolol[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-pentoxifylline",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "a8588d3ca1cfb3f304e87151392a91c58aa8c0e8514e50c8f5ec019dd5d213eb",
+    "total": 3,
+    "pmids": [
+      "16433868",
+      "2337972",
+      "2054873"
+    ]
+  },
+  "s12-vancomycin": {
+    "id": "s12-vancomycin",
+    "q": "vancomycin[ti] AND (gentamicin[tiab] OR piperacillin[tiab] OR furosemide[tiab] OR ibuprofen[tiab] OR indomethacin[tiab] OR rifampin[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-vancomycin",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "e4864aa92cb18930576312c8a71fae6dabc4f2b1afe43e8af2d2eee352ce6e69",
+    "total": 50,
+    "pmids": [
+      "27895019",
+      "34918959",
+      "25526750",
+      "22463708",
+      "8157038",
+      "38043666",
+      "9758317",
+      "35994070",
+      "29262848",
+      "16433871",
+      "26568565",
+      "26449335",
+      "31182538",
+      "9728311",
+      "37531935"
+    ]
+  },
+  "s12-teriparatide": {
+    "id": "s12-teriparatide",
+    "q": "teriparatide[ti] AND (alendronate[tiab] OR raloxifene[tiab] OR digoxin[tiab] OR hydrochlorothiazide[tiab] OR furosemide[tiab] OR denosumab[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-teriparatide",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "d73b193a3d8923236fdac13da88700b093063bd1a261b5a297a08b411a6cece7",
+    "total": 3,
+    "pmids": [
+      "30102789",
+      "17317460",
+      "12545147"
+    ]
+  },
+  "s12-estradiol": {
+    "id": "s12-estradiol",
+    "q": "estradiol[ti] AND (rifampin[tiab] OR rifampicin[tiab] OR carbamazepine[tiab] OR lamotrigine[tiab] OR levothyroxine[tiab] OR ketoconazole[tiab] OR ritonavir[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-estradiol",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "8993f75f5038111ac4241ba73d4aac1e532aab0d08bff9cc623de6b5a0364caa",
+    "total": 19,
+    "pmids": [
+      "18672535",
+      "30168175",
+      "27273461",
+      "26271371",
+      "22445438",
+      "12681003",
+      "12736515",
+      "26990825",
+      "21356585",
+      "21447864",
+      "9070594",
+      "24997757",
+      "19789374",
+      "22815312",
+      "15560889"
+    ]
+  },
+  "s12-progesterone": {
+    "id": "s12-progesterone",
+    "q": "progesterone[ti] AND (estradiol[tiab] OR ketoconazole[tiab] OR itraconazole[tiab] OR rifampicin[tiab] OR fluconazole[tiab] OR midazolam[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-progesterone",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "971276a6b16b06fd20405d507ed7da65dc770629717cb77ff3fe5fad4fb930e3",
+    "total": 72,
+    "pmids": [
+      "15358441",
+      "37339390",
+      "37611527",
+      "25944519",
+      "12841880",
+      "19412798",
+      "3579210",
+      "30265306",
+      "24895572",
+      "28567679",
+      "36727806",
+      "8560991",
+      "11134122",
+      "4054341",
+      "3758397"
+    ]
+  },
+  "s12-teicoplanin": {
+    "id": "s12-teicoplanin",
+    "q": "teicoplanin[ti] AND (gentamicin[tiab] OR tobramycin[tiab] OR rifampin[tiab] OR cyclosporin[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-teicoplanin",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "324118f3f76e422992c9344a288aade005897620cba40ef037ff42d125020892",
+    "total": 6,
+    "pmids": [
+      "9573458",
+      "9096188",
+      "7811015",
+      "2966139",
+      "11302800",
+      "2149492"
+    ]
+  },
+  "s12-minoxidil": {
+    "id": "s12-minoxidil",
+    "q": "minoxidil[ti] AND (propranolol[tiab] OR atenolol[tiab] OR clonidine[tiab] OR captopril[tiab] OR furosemide[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-minoxidil",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "c43441b26b3991da571c6cef5fa2325b15cc6ec1e6b87c90764124e69649550d",
+    "total": 7,
+    "pmids": [
+      "971700",
+      "6156349",
+      "443947",
+      "6337028",
+      "7249499",
+      "324257",
+      "7010994"
+    ]
+  },
+  "s12-neomycin": {
+    "id": "s12-neomycin",
+    "q": "neomycin[ti] AND (digoxin[tiab] OR penicillin[tiab] OR methotrexate[tiab] OR levothyroxine[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-neomycin",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "24f20a02abccb6fe5c057613084bc7d4347577943ce8e99726d5737afa20914f",
+    "total": 3,
+    "pmids": [
+      "950089",
+      "15544091",
+      "14020544"
+    ]
+  },
+  "s12-piracetam": {
+    "id": "s12-piracetam",
+    "q": "piracetam[ti] AND (warfarin[tiab] OR acenocoumarol[tiab] OR aspirin[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-piracetam",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "38da6f7f392f53ee1fe42c9c1605d993911eac277e7c247c85dfb40207dc957e",
+    "total": 0,
+    "pmids": []
+  },
+  "s12-ketotifen": {
+    "id": "s12-ketotifen",
+    "q": "ketotifen[ti] AND (theophylline[tiab] OR alcohol[tiab] OR diazepam[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-ketotifen",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "f3d5408f03e3c61185744380bb1399682a0b2a7a0fab228bc7a5a5a889bb195c",
+    "total": 6,
+    "pmids": [
+      "3582483",
+      "1546820",
+      "4008115",
+      "1486965",
+      "1350366",
+      "6346833"
+    ]
+  },
+  "s12-silymarin": {
+    "id": "s12-silymarin",
+    "q": "silymarin[ti] AND (midazolam[tiab] OR losartan[tiab] OR warfarin[tiab] OR indinavir[tiab] OR digoxin[tiab] OR rosuvastatin[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 15,
+    "name": "s12-silymarin",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "730d2d541251f0d2f76f5152c2e147aed94799a21d5ad2eaba9fa0c19fc1c8cf",
+    "total": 4,
+    "pmids": [
+      "19221727",
+      "18236139",
+      "12948016",
+      "23401473"
+    ]
+  }
+}

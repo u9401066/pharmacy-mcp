@@ -38,8 +38,9 @@ PREVIOUS = {
     "r9c": "r8b",
     "s10b": "r9c",
     "s11c": "s10b",
+    "s12": "s11c",
 }
-LATEST = "s11c"
+LATEST = "s12"
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -438,6 +439,11 @@ def followups(seat, review, through=LATEST):
             ROOT / "source-recheck-s11c.json",
             *locations("s11c")[::2],
             ROOT / "s11c-receipts.json",
+        ),
+        (
+            ROOT / "source-recheck-s12.json",
+            *locations("s12")[::2],
+            ROOT / "s12-receipts.json",
         ),
     ):
         if patch not in allowed:

@@ -700,3 +700,22 @@ python scripts/atc3_product_evidence.py lookup BC248774FK
 python scripts/atc3_product_evidence.py lookup BC12601100
 python scripts/atc3_product_evidence.py lookup AC425841G0
 ```
+
+### s12 核實研究鹽型與雙向終點
+
+[39 次檢索](architecture/atc3/s12-receipts.json)取得 317 筆、315 個不同 PMID，一次零命中。以題名及可得摘要核對個別配對。[新增 30 對、29 篇](architecture/audits/ddi-20261231-s12.json)，累計 710 對與 619 篇。[固定 459 席](architecture/atc3/progress-114-s12.json)有一位直接研究夥伴以上者從 180 增至 195，三位以上由 157 增至 161（35.08%）。新增 alendronate、donepezil HCl、mexiletine HCl、pseudoephedrine HCl。身分欄位一致且達三位者 103 → 106 席。[其餘 298 席](architecture/atc3/triage-114-s12.json)仍需追查，含十個僅差一位的名稱。鹽型未核、病例、模型推估及不計分的草藥或咖啡因夥伴均不可補數。
+
+[核對 11 席](architecture/atc3/product-114-s12.json)，新增四份仿單收件。[231 項對照](architecture/atc3/product-114-s12-review.json)有 19 項未解來源差異，另有 31 項暫停。35 席有三項以上對照，排除來源差異後 31/459（6.75%），仍包括劑量和情境不同的比較。未判定臨床適用或安全。
+
+- `AC46989100` 與 [cimetidine 研究](https://pubmed.ncbi.nlm.nih.gov/9839762/)用藥方向相反時結果不同。[原表追查](architecture/atc3/source-recheck-s12.json)暫無全文，Europe PMC 重試後回報 500。不能以仿單的概括結論抹去首日峰值或把統計差異等同臨床風險。
+- `AC169321G0` 第 7 節無資訊。[Linezolid 合用研究](https://pubmed.ncbi.nlm.nih.gov/11361053/)題名明列鹽型，摘要顯示升壓但無幅度。[全文回應](architecture/atc3/s12-access.json)僅存取通知，另有 raloxifene 單例留作線索。
+- `AC43632100` PDF 無文字，保留證號核對停點。`AC57366100` 的 D3 出現在賦形劑欄，不能直接套用含 D3 複方試驗。靜脈 ranitidine 研究不代表口服效果。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_progress.py report "$d/screen-114.json" /tmp/progress-s12.json --through 20261231-s12 --follow "$d/follow-114.json" --prior "$d/progress-114.json"
+python scripts/atc3_triage.py "$d/progress-114-s12.json" .cache/atc3 /tmp/triage-s12.json
+python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/product-s12.json --batch s12
+python scripts/atc3_product_evidence.py lookup AC46989100
+python scripts/atc3_product_evidence.py lookup AC169321G0
+```

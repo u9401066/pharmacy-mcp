@@ -1,0 +1,1367 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s12",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s12-donepezil": {
+      "query": "(\"donepezil hydrochloride\"[tiab] OR \"donepezil HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "31230222",
+        "26076022",
+        "9839765",
+        "9839766",
+        "10598742",
+        "22915447",
+        "34287475",
+        "36181104",
+        "9839762",
+        "9839764",
+        "31027753",
+        "31264943",
+        "15496220",
+        "37733478",
+        "15496222"
+      ],
+      "total": 25,
+      "warnings": []
+    },
+    "s12-mexiletine": {
+      "query": "(\"mexiletine hydrochloride\"[tiab] OR \"mexiletine HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "1949927",
+        "15385831",
+        "1941626",
+        "10217339",
+        "36740128"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s12-pseudoephedrine": {
+      "query": "(\"pseudoephedrine hydrochloride\"[tiab] OR \"pseudoephedrine HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "11361053",
+        "17042147",
+        "12679503"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "s12-oxycodone": {
+      "query": "(\"oxycodone hydrochloride\"[tiab] OR \"oxycodone HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "24916058",
+        "20106684",
+        "15516322",
+        "15189671",
+        "22420601",
+        "31456431",
+        "28933336",
+        "32567233",
+        "34512931",
+        "35045754",
+        "18758201",
+        "22717418",
+        "20697700",
+        "29443767",
+        "15327582"
+      ],
+      "total": 23,
+      "warnings": []
+    },
+    "s12-alendronate": {
+      "query": "alendronate[ti] AND (aspirin[tiab] OR calcium[tiab] OR vitamin[tiab] OR omeprazole[tiab] OR teriparatide[tiab] OR calcitriol[tiab] OR raloxifene[tiab] OR prednisolone[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "16294137",
+        "17371886",
+        "10568224",
+        "21148044",
+        "20458350",
+        "18022226",
+        "33721033",
+        "18671457",
+        "37839263",
+        "31573608",
+        "9260798",
+        "21448918",
+        "17408022",
+        "9893132",
+        "23681426"
+      ],
+      "total": 19,
+      "warnings": []
+    },
+    "s12-teriparatide": {
+      "query": "teriparatide[ti] AND (alendronate[tiab] OR raloxifene[tiab] OR digoxin[tiab] OR hydrochlorothiazide[tiab] OR furosemide[tiab] OR denosumab[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "30102789",
+        "17317460",
+        "12545147"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "s12-tamsulosin": {
+      "query": "(\"tamsulosin hydrochloride\"[tiab] OR \"tamsulosin HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "21944133",
+        "39327657",
+        "26242047",
+        "21617983",
+        "20689124",
+        "24341101",
+        "20642551",
+        "24267123",
+        "25465944",
+        "35025156",
+        "35576092",
+        "21362308",
+        "10492056",
+        "33793110",
+        "41339229"
+      ],
+      "total": 26,
+      "warnings": []
+    },
+    "s12-silymarin": {
+      "query": "silymarin[ti] AND (midazolam[tiab] OR losartan[tiab] OR warfarin[tiab] OR indinavir[tiab] OR digoxin[tiab] OR rosuvastatin[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "19221727",
+        "18236139",
+        "12948016",
+        "23401473"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s12-methylphenidate": {
+      "query": "(\"methylphenidate hydrochloride\"[tiab] OR \"methylphenidate HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "23519656",
+        "17046131",
+        "28006939",
+        "14993578",
+        "33462331",
+        "39285310",
+        "12973820",
+        "4034622",
+        "18180434",
+        "17283289",
+        "7013085"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "s12-trazodone": {
+      "query": "(\"trazodone hydrochloride\"[tiab] OR \"trazodone HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "6380447",
+        "31262398",
+        "20581790",
+        "32488885",
+        "36141553",
+        "22574377",
+        "12723462",
+        "39587861",
+        "31027753",
+        "3461007"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "s12-atomoxetine": {
+      "query": "(\"atomoxetine hydrochloride\"[tiab] OR \"atomoxetine HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "14610241",
+        "42140398",
+        "40107719"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "s12-raloxifene": {
+      "query": "(\"raloxifene hydrochloride\"[tiab] OR \"raloxifene HCl\"[tiab]) AND (interaction*[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR concomitant[tiab] OR clearance[ti] OR combined[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "28711499",
+        "28430601",
+        "12796075",
+        "39961419",
+        "24971009",
+        "12197366",
+        "20171784",
+        "29338533",
+        "36856306",
+        "29298488",
+        "12592245",
+        "26774219",
+        "19633613",
+        "12020983",
+        "11496940"
+      ],
+      "total": 19,
+      "warnings": []
+    },
+    "s12-atracurium": {
+      "query": "\"atracurium besylate\"[tiab] AND (interaction*[tiab] OR coadministration[tiab] OR concomitant[tiab] OR blockade[tiab] OR co-administ*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "8106686",
+        "8373973",
+        "7901458",
+        "2006738",
+        "2394062",
+        "6239574",
+        "7293706",
+        "16269882",
+        "7902637",
+        "2564715",
+        "6305381",
+        "2369806",
+        "22433639",
+        "12712872",
+        "6546477"
+      ],
+      "total": 17,
+      "warnings": []
+    },
+    "s12-megestrol": {
+      "query": "\"megestrol acetate\"[tiab] AND (interaction*[tiab] OR coadministration[tiab] OR concomitant[tiab] OR blockade[tiab] OR co-administ*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "8522825",
+        "29050522",
+        "8890970",
+        "5428836",
+        "7679038",
+        "4027891",
+        "9220057",
+        "9371353",
+        "2259929",
+        "17090640",
+        "34524495",
+        "36252624",
+        "3629749",
+        "2065267",
+        "3009970"
+      ],
+      "total": 38,
+      "warnings": []
+    },
+    "s12-minoxidil": {
+      "query": "minoxidil[ti] AND (propranolol[tiab] OR atenolol[tiab] OR clonidine[tiab] OR captopril[tiab] OR furosemide[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "971700",
+        "6156349",
+        "443947",
+        "6337028",
+        "7249499",
+        "324257",
+        "7010994"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s12-neomycin": {
+      "query": "neomycin[ti] AND (digoxin[tiab] OR penicillin[tiab] OR methotrexate[tiab] OR levothyroxine[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "950089",
+        "15544091",
+        "14020544"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "s12-ketotifen": {
+      "query": "ketotifen[ti] AND (theophylline[tiab] OR alcohol[tiab] OR diazepam[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "3582483",
+        "1546820",
+        "4008115",
+        "1486965",
+        "1350366",
+        "6346833"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "s12-vancomycin": {
+      "query": "vancomycin[ti] AND (gentamicin[tiab] OR piperacillin[tiab] OR furosemide[tiab] OR ibuprofen[tiab] OR indomethacin[tiab] OR rifampin[tiab]) AND (interaction*[ti] OR pharmacokinetics[tiab] OR absorption[tiab] OR crossover[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "27895019",
+        "34918959",
+        "25526750",
+        "22463708",
+        "8157038",
+        "38043666",
+        "9758317",
+        "35994070",
+        "29262848",
+        "16433871",
+        "26568565",
+        "26449335",
+        "31182538",
+        "9728311",
+        "37531935"
+      ],
+      "total": 50,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "9839762": {
+      "pmid": "9839762",
+      "title": "Concurrent administration of donepezil HCl and cimetidine: assessment of pharmacokinetic changes following single and multiple doses.",
+      "year": "1998",
+      "doi": "10.1046/j.1365-2125.1998.0460s1025.x",
+      "abstract_sha256": "589856d9b621f844355510291561b1c0f2bd1d96a3ab12540b424498833451d7",
+      "pmcid": "PMC1873814"
+    },
+    "9839765": {
+      "pmid": "9839765",
+      "title": "Concurrent administration of donepezil HCl and digoxin: assessment of pharmacokinetic changes.",
+      "year": "1998",
+      "doi": "10.1046/j.1365-2125.1998.0460s1040.x",
+      "abstract_sha256": "a9d3ae2fd2025043ce71fc92a7656d2fd9bf63086a238c89d099ffadf2fa3ce8",
+      "pmcid": "PMC1873815"
+    },
+    "9839766": {
+      "pmid": "9839766",
+      "title": "The effect of multiple doses of donepezil HCl on the pharmacokinetic and pharmacodynamic profile of warfarin.",
+      "year": "1998",
+      "doi": "10.1046/j.1365-2125.1998.0460s1045.x",
+      "abstract_sha256": "7ed3dd13ffbf53af7e24424ae2668f9697b5f5eb005ffacba19760f552e2bf0d",
+      "pmcid": "PMC1873807"
+    },
+    "9839764": {
+      "pmid": "9839764",
+      "title": "Concurrent administration of donepezil HCl and theophylline: assessment of pharmacokinetic changes following multiple-dose administration in healthy volunteers.",
+      "year": "1998",
+      "doi": "10.1046/j.1365-2125.1998.0460s1035.x",
+      "abstract_sha256": "b864cabd7ea8a45bbf728efe7df6c0b569e9c58ef94b0fa9cb94aa4078eebe7e",
+      "pmcid": "PMC1873816"
+    },
+    "15496220": {
+      "pmid": "15496220",
+      "title": "Concurrent administration of donepezil HCl and sertraline HCl in healthy volunteers: assessment of pharmacokinetic changes and safety following single and multiple oral doses.",
+      "year": "2004",
+      "doi": "10.1111/j.1365-2125.2004.01801.x",
+      "abstract_sha256": "3aaa3814b9904d0a2ebfc17e80264ed779435a232b384b0963d423381fdc60de",
+      "pmcid": "PMC1884554"
+    },
+    "1949927": {
+      "pmid": "1949927",
+      "title": "Mechanism of interaction between theophylline and mexiletine.",
+      "year": "1991",
+      "doi": "10.1177/106002809102500704",
+      "abstract_sha256": "c146e8fb4f05e4f1089870de3f0636997d408f98d1a57423b1b9cc3b70157304"
+    },
+    "15385831": {
+      "pmid": "15385831",
+      "title": "Effects of ciprofloxacin on the stereoselective disposition of mexiletine in man.",
+      "year": "2004",
+      "doi": "10.1097/00007691-200410000-00006",
+      "abstract_sha256": "9cff8ccb336a4eef0260b86dd9e898758254fcf17d725ee497785aa942ddecdc"
+    },
+    "1941626": {
+      "pmid": "1941626",
+      "title": "Influence of debrisoquine phenotype and of quinidine on mexiletine disposition in man.",
+      "year": "1991",
+      "doi": null,
+      "abstract_sha256": "2aadda42f7d2681b2b95365fe8078f0e620edff7e01791c2c39cc34b099f733b"
+    },
+    "10217339": {
+      "pmid": "10217339",
+      "title": "Stereoselective disposition of the antiarrhythmic agent mexiletine during the concomitant administration of caffeine.",
+      "year": "1999",
+      "doi": "10.1097/00007691-199904000-00009",
+      "abstract_sha256": "690b028b28dd383a280d7b4efac6d475142f65424f131ea1a872aac922bb1ea3"
+    },
+    "11361053": {
+      "pmid": "11361053",
+      "title": "Linezolid: pharmacokinetic and pharmacodynamic evaluation of coadministration with pseudoephedrine HCl, phenylpropanolamine HCl, and dextromethorpan HBr.",
+      "year": "2001",
+      "doi": "10.1177/00912700122010302",
+      "abstract_sha256": "cb9ff0f793b87700db68ef3352f276205f214ad9afd4343ddb5f91bcbcb74c11"
+    },
+    "20106684": {
+      "pmid": "20106684",
+      "title": "St John's wort greatly reduces the concentrations of oral oxycodone.",
+      "year": "2010",
+      "doi": "10.1016/j.ejpain.2009.12.007",
+      "abstract_sha256": "a71b502645cf6f6fffcea6b8fadfd476604d4e72f2930963f9656e2095943080"
+    },
+    "20697700": {
+      "pmid": "20697700",
+      "title": "Oxycodone concentrations are greatly increased by the concomitant use of ritonavir or lopinavir/ritonavir.",
+      "year": "2010",
+      "doi": "10.1007/s00228-010-0879-1",
+      "abstract_sha256": "9f212644d45343ddef447e7f293c83981e946c917b02a87465d7607ca17a25f9"
+    },
+    "15327582": {
+      "pmid": "15327582",
+      "title": "Can coadministration of oxycodone and morphine produce analgesic synergy in humans? An experimental cold pain study.",
+      "year": "2004",
+      "doi": "10.1111/j.1365-2125.2004.02141.x",
+      "abstract_sha256": "73dd2f13929525395e234329ce1009f711642bb6dfb4198bd389ba17fe684f43",
+      "pmcid": "PMC1884562"
+    },
+    "21148044": {
+      "pmid": "21148044",
+      "title": "Bioavailability of alendronate and vitamin D(3) in an alendronate/vitamin D(3) combination tablet.",
+      "year": "2011",
+      "doi": "10.1177/0091270010382010",
+      "abstract_sha256": "ac544179a31c8757f9e2e991d6854bae5798cd23789fd70d1fbc0655294b42b3"
+    },
+    "12545147": {
+      "pmid": "12545147",
+      "title": "Teriparatide has no effect on the calcium-mediated pharmacodynamics of digoxin.",
+      "year": "2003",
+      "doi": "10.1067/mcp.2003.7",
+      "abstract_sha256": "76cb2dc0e9e5d5af30f7fe10ae346536a5218182bb87b9f93109130ce8c8d048"
+    },
+    "25465944": {
+      "pmid": "25465944",
+      "title": "Pharmacokinetic interaction of finasteride with tamsulosin hydrochloride: an open-label, randomized, 3-period crossover study in healthy Chinese male volunteers.",
+      "year": "2015",
+      "doi": "10.1016/j.clinthera.2014.10.021",
+      "abstract_sha256": "5233a8d51010ab3cdf49f7a04f8986b4ed3048945d7af7fd07eca9ca2a1efc98"
+    },
+    "19221727": {
+      "pmid": "19221727",
+      "title": "Effect of silymarin on the pharmacokinetics of losartan and its active metabolite E-3174 in healthy Chinese volunteers.",
+      "year": "2009",
+      "doi": "10.1007/s00228-009-0624-9",
+      "abstract_sha256": "fc5f1558bcbba51495035217cf340504aaa9f18a2e519d9b80dce1506fe9a673"
+    },
+    "18236139": {
+      "pmid": "18236139",
+      "title": "Effect of silymarin supplement on the pharmacokinetics of rosuvastatin.",
+      "year": "2008",
+      "doi": "10.1007/s11095-007-9492-0",
+      "abstract_sha256": "609612e85d8c8d5afed19fd5b446e3c28f78c739dbc4f131c0683fe66a7a1164"
+    },
+    "23519656": {
+      "pmid": "23519656",
+      "title": "Pharmacokinetics of coadministration of guanfacine extended release and methylphenidate extended release.",
+      "year": "2013",
+      "doi": "10.1007/s40268-013-0009-5",
+      "abstract_sha256": "944ac0bae847b447fd7ed829ca1245fb501636b010420b493f05219ddd2015c3",
+      "pmcid": "PMC3627016"
+    },
+    "12723462": {
+      "pmid": "12723462",
+      "title": "Short-term exposure to low-dose ritonavir impairs clearance and enhances adverse effects of trazodone.",
+      "year": "2003",
+      "doi": "10.1177/0091270003251864",
+      "abstract_sha256": "d80af6ee24d7d3e3a7c5b9b0cb815e340b0a0fb53ce312269fbfdd47ca29dbce"
+    },
+    "14610241": {
+      "pmid": "14610241",
+      "title": "Atomoxetine hydrochloride: clinical drug-drug interaction prediction and outcome.",
+      "year": "2004",
+      "doi": "10.1124/jpet.103.058727",
+      "abstract_sha256": "883260c911f007a7b7e5e3a0df6231372dbadf4df8fd947080d0b931cc3f828e"
+    },
+    "11496940": {
+      "pmid": "11496940",
+      "title": "Divergent effects of raloxifene HCI on the pharmacokinetics and pharmacodynamics of warfarin.",
+      "year": "2001",
+      "doi": "10.1023/a:1010904815275",
+      "abstract_sha256": "19bc7d5824e0f10cf7bc98097d78c07519890c41aaf9a02859c2daeb828b827a"
+    },
+    "2006738": {
+      "pmid": "2006738",
+      "title": "Potentiation of atracurium neuromuscular blockade by enflurane: time-course of effect.",
+      "year": "1991",
+      "doi": "10.1213/00000539-199104000-00009",
+      "abstract_sha256": "9c38924859179950e274fe652f0ed68d60841f92d89b656aa080cbcafcd9b009"
+    },
+    "9371353": {
+      "pmid": "9371353",
+      "title": "Pharmacokinetic interaction of megestrol acetate with zidovudine in human immunodeficiency virus-infected patients.",
+      "year": "1997",
+      "doi": "10.1128/AAC.41.11.2480",
+      "abstract_sha256": "9f21b8c6e9de6e5412925ebd472f1253b8479b45f8675c23d5f3734d4dccc220",
+      "pmcid": "PMC164148"
+    },
+    "971700": {
+      "pmid": "971700",
+      "title": "Mechanism of the interaction of propranolol and a potent vasodilator antihypertensive agent - minoxidil.",
+      "year": "1976",
+      "doi": "10.1007/BF00606548",
+      "abstract_sha256": "93ff9ffbf03c9822ee19ec951bbed3fe4cff9e46dba4baef61d6dbd52ae213a1"
+    },
+    "7249499": {
+      "pmid": "7249499",
+      "title": "Systemic and cardiac hemodynamic interactions between clonidine and minoxidil.",
+      "year": "1981",
+      "doi": "10.1038/clpt.1981.142",
+      "abstract_sha256": "268ecfb50d6d0c09e842a68277e3f69726988889c2a84bb122301f123f270077"
+    },
+    "950089": {
+      "pmid": "950089",
+      "title": "Inhibition of digoxin absorption by neomycin.",
+      "year": "1976",
+      "doi": null,
+      "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a"
+    },
+    "3582483": {
+      "pmid": "3582483",
+      "title": "Non-interaction of ketotifen and theophylline in children with asthma--an acute study.",
+      "year": "1987",
+      "doi": "10.1007/BF00542193",
+      "abstract_sha256": "c2125d270b00fb0c735b98424d1962f44e36db87bf809fb1dc179d0851b34f8e"
+    },
+    "31182538": {
+      "pmid": "31182538",
+      "title": "Larger Dose Reductions of Vancomycin Required in Neonates with Patent Ductus Arteriosus Receiving Indomethacin versus Ibuprofen.",
+      "year": "2019",
+      "doi": "10.1128/AAC.00853-19",
+      "abstract_sha256": "a9814ebec8bb7b4c8e3a6c06fee2b915e480c17b8f1611efbeb32f0aff8b01bf",
+      "pmcid": "PMC6658745"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "cimetidine",
+        "donepezil hcl"
+      ],
+      "searches": [
+        "s12-donepezil"
+      ],
+      "findings": [
+        {
+          "pmid": "9839762",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "donepezil peak and daily exposure",
+          "direction": "increased",
+          "observation": "19 名健康男性三期交叉，每日口服 cimetidine 800 mg 合用 donepezil HCl 5 mg，第一及七天 donepezil 峰值增 11–13%，24 小時 AUC 增 10%。反向 cimetidine 峰值僅首日增 20%。作者判斷臨床意義有限，機制未定。",
+          "pathways": [],
+          "measurements": {
+            "n": 19.0,
+            "days": 7.0,
+            "auc_increase_pct": 10.0,
+            "cmax_increase_min_pct": 11.0,
+            "cmax_increase_max_pct": 13.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "donepezil hcl",
+        "digoxin"
+      ],
+      "searches": [
+        "s12-donepezil"
+      ],
+      "findings": [
+        {
+          "pmid": "9839765",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "digoxin exposure and cardiac conduction",
+          "direction": "no_significant_change",
+          "observation": "12 名健康男性三期交叉，單次口服 donepezil HCl 5 mg 與 digoxin 0.25 mg。雙方藥動參數未見顯著差異，24 小時心電監測未見具臨床意義傳導改變。未評估長期或高齡共病風險。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "donepezil_mg": 5.0,
+            "digoxin_mg": 0.25,
+            "monitor_h": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "donepezil hcl",
+        "warfarin"
+      ],
+      "searches": [
+        "s12-donepezil"
+      ],
+      "findings": [
+        {
+          "pmid": "9839766",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "warfarin enantiomer kinetics and prothrombin time",
+          "direction": "no_significant_change",
+          "observation": "12 名健康男性隨機交叉，donepezil HCl 10 mg 每日連用 19 天，第 14 天單次 warfarin 25 mg。追蹤 144 小時，兩對映體暴露未見顯著差異，凝血酶原時間峰值及曲線下面積未變。不能推至慢性抗凝。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "warfarin_mg": 25.0,
+            "followup_h": 144.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "donepezil hcl",
+        "theophylline"
+      ],
+      "searches": [
+        "s12-donepezil"
+      ],
+      "findings": [
+        {
+          "pmid": "9839764",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "theophylline exposure on day ten",
+          "direction": "no_significant_change",
+          "observation": "12 名健康男性兩期交叉，調整劑量的 theophylline 合用每日 donepezil HCl 5 mg 十天。末日取樣 24 小時，theophylline 峰值、AUC 與達峰時間均未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "days": 10.0,
+            "donepezil_mg": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sertraline hcl",
+        "donepezil hcl"
+      ],
+      "searches": [
+        "s12-donepezil"
+      ],
+      "findings": [
+        {
+          "pmid": "15496220",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "donepezil peak after first dose versus steady state",
+          "direction": "mixed",
+          "observation": "健康人三期交叉，19 人納入、16 人完成。donepezil HCl 每日 5 mg，sertraline HCl 由每日 50 mg 上調至 100 mg。合用首日 donepezil 峰值升幅小於 12%（p=0.02），AUC 未見顯著差異，第 15 天穩態未見藥動變化。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 19.0,
+            "completed": 16.0,
+            "day_one_peak_p": 0.02,
+            "steady_day": 15.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mexiletine hcl",
+        "theophylline"
+      ],
+      "searches": [
+        "s12-mexiletine"
+      ],
+      "findings": [
+        {
+          "pmid": "1949927",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "theophylline clearance and demethylation",
+          "direction": "decreased",
+          "observation": "住院合用組 6 人與單用組 16 人相比，theophylline 清除率為 0.0278 對 0.0441 L/kg/h。尿中兩項去甲基代謝產物占比較低，支持抑制去甲基化，非隨機比較。",
+          "pathways": [],
+          "measurements": {
+            "combined_n": 6.0,
+            "alone_n": 16.0,
+            "combined_l_kg_h": 0.0278,
+            "alone_l_kg_h": 0.0441
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ciprofloxacin",
+        "mexiletine hcl"
+      ],
+      "searches": [
+        "s12-mexiletine"
+      ],
+      "findings": [
+        {
+          "pmid": "15385831",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "mexiletine enantiomer clearance",
+          "direction": "decreased",
+          "observation": "19 名健康男性（10 人吸菸）口服消旋 mexiletine HCl 200 mg。併用 ciprofloxacin 750 mg 每日兩次，兩對映體清除率小幅降低 2–5 L/h，來自非腎清除下降，支持 CYP1A2 參與。吸菸者清除率本較高。",
+          "pathways": [
+            "CYP1A2"
+          ],
+          "measurements": {
+            "n": 19.0,
+            "smokers": 10.0,
+            "min_drop_l_h": 2.0,
+            "max_drop_l_h": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "quinidine",
+        "mexiletine hcl"
+      ],
+      "searches": [
+        "s12-mexiletine"
+      ],
+      "findings": [
+        {
+          "pmid": "1941626",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "mexiletine clearance among extensive metabolizers",
+          "direction": "decreased",
+          "observation": "14 名健康人單次口服 mexiletine HCl 200 mg，比較 quinidine 每次 50 mg 每日四次達穩態時。10 名廣泛代謝者總清除率由 621 降至 471 mL/min，半衰期由 9 延至 11 小時，符合 CYP2D6 抑制。不可外推至四名慢代謝者。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "n": 14.0,
+            "em_n": 10.0,
+            "baseline_ml_min": 621.0,
+            "combined_ml_min": 471.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "caffeine",
+        "mexiletine hcl"
+      ],
+      "searches": [
+        "s12-mexiletine"
+      ],
+      "findings": [
+        {
+          "pmid": "10217339",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "total clearance versus urinary N-hydroxymexiletine",
+          "direction": "mixed",
+          "observation": "14 名健康人，單次口服 mexiletine HCl 200 mg 併 caffeine 100 mg 每日四次。總清除率未見顯著差異，R 型形成 N-羥基代謝物的尿回收量在 CYP2D6 廣泛與慢代謝者分別減少 16% 與 14%，提示 CYP1A2 參與。",
+          "pathways": [
+            "CYP1A2"
+          ],
+          "measurements": {
+            "n": 14.0,
+            "em_decrease_pct": 16.0,
+            "pm_decrease_pct": 14.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "linezolid",
+        "pseudoephedrine hcl"
+      ],
+      "searches": [
+        "s12-pseudoephedrine"
+      ],
+      "findings": [
+        {
+          "pmid": "11361053",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "pseudoephedrine concentration and blood pressure",
+          "direction": "increased",
+          "observation": "原文題名明列 pseudoephedrine HCl。與口服 linezolid 合用後，pseudoephedrine 血中濃度小幅顯著升高，血壓上升，反向對 linezolid 藥動影響不顯著。可能涉及可逆單胺氧化酶抑制。摘要未列血壓變化量及易感族群數據。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "st. john's wort",
+        "oxycodone hcl"
+      ],
+      "searches": [
+        "s12-oxycodone"
+      ],
+      "findings": [
+        {
+          "pmid": "20106684",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "oral oxycodone exposure and self-reported effect",
+          "direction": "decreased",
+          "observation": "12 名健康人隨機交叉，聖約翰草 Jarsin 每日三次共 15 天，第 14 天口服 oxycodone HCl 15 mg。AUC 降 50%，半衰期由 3.8 降至 3 小時，主觀藥效下降，冷痛指標未見差異。研究針對 CYP3A 代謝，不能直接推估患者止痛成效。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "auc_decrease_pct": 50.0,
+            "alone_half_life_h": 3.8,
+            "combined_half_life_h": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ritonavir",
+        "oxycodone hcl"
+      ],
+      "searches": [
+        "s12-oxycodone"
+      ],
+      "findings": [
+        {
+          "pmid": "20697700",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "oral oxycodone AUC and perceived effect",
+          "direction": "increased",
+          "observation": "12 名健康人三期交叉，ritonavir 300 mg 每日兩次四天，第 3 天口服 oxycodone HCl 10 mg，AUC 為對照 3 倍（範圍 1.9–4.3），半衰期由 3.6 延至 5.6 小時，主觀藥效增加。另組 lopinavir/ritonavir 為 2.6 倍，無法拆出 lopinavir 效應。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "auc_ratio": 3.0,
+            "auc_ratio_min": 1.9,
+            "auc_ratio_max": 4.3,
+            "combined_half_life_h": 5.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "morphine sulphate",
+        "oxycodone hcl"
+      ],
+      "searches": [
+        "s12-oxycodone"
+      ],
+      "findings": [
+        {
+          "pmid": "15327582",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "cold pressor analgesia at half doses versus each full dose",
+          "direction": "mixed",
+          "observation": "30 名經篩選女性，口服 morphine sulphate 及 oxycodone HCl 各 0.25 mg/kg，與各單用 0.5 mg/kg 比較。冷痛耐受合用優於 morphine 單用，未顯著優於 oxycodone 單用，未顯示協同作用。不能推論呼吸抑制風險。",
+          "pathways": [],
+          "measurements": {
+            "n": 30.0,
+            "combined_each_mg_kg": 0.25,
+            "alone_mg_kg": 0.5,
+            "tolerance_vs_morphine_p": 0.007
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "vitamin d3",
+        "alendronate"
+      ],
+      "searches": [
+        "s12-alendronate"
+      ],
+      "findings": [
+        {
+          "pmid": "21148044",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "total urinary recovery with a fixed combination",
+          "direction": "no_significant_change",
+          "observation": "兩項隨機交叉試驗，單次含 vitamin D3 複方對 alendronate 70 mg 單方。尿總排出量幾何均數比符合預設生體相等範圍，反向維生素藥動也相近。限受試複方，未檢驗另服鈣片或食物的影響。",
+          "pathways": [],
+          "measurements": {
+            "alendronate_mg": 70.0,
+            "studies": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "teriparatide",
+        "digoxin"
+      ],
+      "searches": [
+        "s12-teriparatide"
+      ],
+      "findings": [
+        {
+          "pmid": "12545147",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "systolic intervals and heart rate with steady digoxin",
+          "direction": "no_significant_change",
+          "observation": "15 名健康人 digoxin 每日口服達穩態，隨機交叉加皮下 teriparatide 20 μg 或安慰劑。收縮期時間及心率未見組間差異，校正 QS2 的設計偵測差值為 6 ms，不能據此排除高血鈣患者風險。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "teriparatide_ug": 20.0,
+            "detectable_ms": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "finasteride",
+        "tamsulosin hcl"
+      ],
+      "searches": [
+        "s12-tamsulosin"
+      ],
+      "findings": [
+        {
+          "pmid": "25465944",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state tamsulosin AUC and peak under two criteria",
+          "direction": "increased",
+          "observation": "健康中國男性 15 人納入、14 人完成三期交叉。finasteride 5 mg 與緩釋 tamsulosin HCl 0.2 mg 合用，後者單次 AUC 比 1.04，穩態 AUC 比 1.18（90% CI 1.05–1.33）、峰值比 1.23（1.06–1.43）。符合研究 0.5–2 預設界限，未完全落在 0.8–1.25。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "steady_auc_ratio": 1.18,
+            "steady_cmax_ratio": 1.23,
+            "auc_low": 1.05,
+            "auc_high": 1.33
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "silymarin",
+        "losartan"
+      ],
+      "searches": [
+        "s12-silymarin"
+      ],
+      "findings": [
+        {
+          "pmid": "19221727",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "losartan and active E-3174 by CYP2C9 genotype",
+          "direction": "mixed",
+          "observation": "12 名健康男性隨機交叉，silymarin 每次 140 mg 每日三次 14 天。losartan AUC 僅 CYP2C9 *1/*1 組顯著增加，活性 E-3174 AUC 則在此組及 *1/*3 組均顯著降低，符合代謝轉換受抑。每組僅 6 人。",
+          "pathways": [
+            "CYP2C9"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "per_genotype": 6.0,
+            "days": 14.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "silymarin",
+        "rosuvastatin"
+      ],
+      "searches": [
+        "s12-silymarin"
+      ],
+      "findings": [
+        {
+          "pmid": "18236139",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "rosuvastatin exposure in humans",
+          "direction": "no_significant_change",
+          "observation": "8 名健康男性隨機分組，silymarin 140 mg 每日三次五天或安慰劑，第 4 天隔一小時給 rosuvastatin 10 mg。人體 AUC、半衰期及表觀清除未見顯著差異，雖有體外 OATP1B1 和 BCRP 抑制，不能直接換算人體風險。",
+          "pathways": [
+            "OATP1B1",
+            "BCRP"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "silymarin_mg": 140.0,
+            "rosuvastatin_mg": 10.0,
+            "sampling_h": 72.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "guanfacine",
+        "methylphenidate hcl"
+      ],
+      "searches": [
+        "s12-methylphenidate"
+      ],
+      "findings": [
+        {
+          "pmid": "23519656",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single-dose extended release d-methylphenidate exposure",
+          "direction": "no_significant_change",
+          "observation": "健康成人隨機三期交叉，38 人隨機、35 人完成。兩藥均為長效，單次口服 guanfacine 4 mg 和 methylphenidate HCl 36 mg。兩者（後者分析 d 型）AUC 及峰值比的 90% CI 均落在 0.80–1.25。合用兩人心電異常當日恢復。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 38.0,
+            "completed": 35.0,
+            "ecg_events": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ritonavir",
+        "trazodone hydrochloride"
+      ],
+      "searches": [
+        "s12-trazodone"
+      ],
+      "findings": [
+        {
+          "pmid": "12723462",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "trazodone oral clearance and adverse symptoms",
+          "direction": "decreased",
+          "observation": "10 名健康人四期交叉。單次 trazodone hydrochloride 50 mg 併 ritonavir 200 mg 共四次，表觀口服清除率由 155 降至 75 mL/min，半衰期由 6.7 延至 14.9 小時，符合 CYP3A 抑制。三人噁心、頭暈或低血壓，其中一人昏厥。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "n": 10.0,
+            "alone_ml_min": 155.0,
+            "combined_ml_min": 75.0,
+            "syncope_n": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "atomoxetine (hydrochloride)",
+        "desipramine"
+      ],
+      "searches": [
+        "s12-atomoxetine"
+      ],
+      "findings": [
+        {
+          "pmid": "14610241",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "desipramine pharmacokinetics in extensive metabolizers",
+          "direction": "no_significant_change",
+          "observation": "健康 CYP2D6 廣泛代謝者，atomoxetine hydrochloride 40 或 60 mg 每日兩次 13 天合用單次 desipramine 50 mg。人體藥動參數未變，體外預測 CYP2D6 抑制 60% 不能作為人體效應量。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "desipramine_mg": 50.0,
+            "days": 13.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "atomoxetine (hydrochloride)",
+        "midazolam"
+      ],
+      "searches": [
+        "s12-atomoxetine"
+      ],
+      "findings": [
+        {
+          "pmid": "14610241",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "midazolam pharmacokinetics in CYP2D6 poor metabolizers",
+          "direction": "undetermined",
+          "observation": "健康 CYP2D6 慢代謝者，atomoxetine hydrochloride 60 mg 每日兩次 12 天合用單次 midazolam 5 mg。人體血漿藥動約變動 16%，摘要未明列指標與方向，不採用體外 CYP3A 抑制預測值推算。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "midazolam_mg": 5.0,
+            "days": 12.0,
+            "approximate_change_pct": 16.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "raloxifene hydrochloride",
+        "warfarin"
+      ],
+      "searches": [
+        "s12-raloxifene"
+      ],
+      "findings": [
+        {
+          "pmid": "11496940",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "warfarin clearance versus prothrombin time",
+          "direction": "mixed",
+          "observation": "15 名健康停經女性，raloxifene HCl 120 mg 每日兩週前及期間各單次 warfarin 20 mg。R、S 型清除率分降 7.1%、14.1%，血中濃度略增，凝血酶原時間峰值卻降 10%，120 小時效應曲線面積降 8%。不以暴露推估抗凝強度。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "r_clearance_drop_pct": 7.1,
+            "s_clearance_drop_pct": 14.1,
+            "pt_peak_drop_pct": 10.0,
+            "pt_auc_drop_pct": 8.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "enflurane",
+        "atracurium besylate"
+      ],
+      "searches": [
+        "s12-atracurium"
+      ],
+      "findings": [
+        {
+          "pmid": "2006738",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "plasma level at constant neuromuscular blockade",
+          "direction": "decreased",
+          "observation": "10 名成人手術中調整 atracurium besylate 輸注維持固定阻斷，加入呼氣末 enflurane 1.6–1.7%。前 30 分鐘血中濃度未顯著下降，45 與 120 分鐘為起初的 67% 與 48%，提示增強阻斷具時間依賴性。非固定輸注速率。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "level_at_45min_pct": 67.0,
+            "level_at_120min_pct": 48.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "megestrol acetate",
+        "zidovudine"
+      ],
+      "searches": [
+        "s12-megestrol"
+      ],
+      "findings": [
+        {
+          "pmid": "9371353",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state zidovudine exposure and glucuronide",
+          "direction": "no_significant_change",
+          "observation": "12 名無症狀 HIV 陽性男性非隨機交叉，口服 zidovudine 每次 100 mg，合用 megestrol acetate 懸液每日 800 mg 共 13 天。母藥 12 小時 AUC 平均低 4.6%，谷濃度高 22.5%，母藥與葡萄糖醛酸代謝物的藥動差異均未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "days": 13.0,
+            "auc_drop_pct": 4.6,
+            "trough_increase_pct": 22.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "propranolol",
+        "minoxidil"
+      ],
+      "searches": [
+        "s12-minoxidil"
+      ],
+      "findings": [
+        {
+          "pmid": "971700",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "mean arterial pressure after adding propranolol",
+          "direction": "decreased",
+          "observation": "10 名原發性高血壓患者，minoxidil 後加用 propranolol，平均動脈壓再降 12.9 mmHg，心臟指數回到對照值，血漿腎素活性下降。心臟指數下降可能參與，腎素的角色未確定。不得外推至外用。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "additional_drop_mmhg": 12.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "minoxidil",
+        "clonidine"
+      ],
+      "searches": [
+        "s12-minoxidil"
+      ],
+      "findings": [
+        {
+          "pmid": "7249499",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "blood pressure after adding oral minoxidil",
+          "direction": "decreased",
+          "observation": "10 名難治或加速型高血壓住院患者，口服 clonidine 150–900 μg/日後加入口服 minoxidil 5–22.5 mg/日，平均血壓再降 24.2 mmHg。周邊阻力指數下降。與 PMID 6337028 的人數及效應相同，可能重複報告。未確認 clonidine 鹽型。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "additional_drop_mmhg": 24.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "neomycin (sulfate)",
+        "digoxin"
+      ],
+      "searches": [
+        "s12-neomycin"
+      ],
+      "findings": [
+        {
+          "pmid": "950089",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "absorption and cumulative urinary digoxin",
+          "direction": "decreased",
+          "observation": "健康人交叉試驗，neomycin sulfate 1 或 3 g 與口服 digoxin 錠 0.5 mg。digoxin AUC 及六日累積尿排出量下降，平均達峰時間延遲 1.7–3 小時。終末半衰期未顯著縮短，吸收受抑機制未定，不外推至局部製劑。",
+          "pathways": [],
+          "measurements": {
+            "digoxin_mg": 0.5,
+            "min_delay_h": 1.7,
+            "max_delay_h": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketotifen",
+        "aminophylline"
+      ],
+      "searches": [
+        "s12-ketotifen"
+      ],
+      "findings": [
+        {
+          "pmid": "3582483",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "theophylline disposition after oral aminophylline",
+          "direction": "no_significant_change",
+          "observation": "6 名氣喘兒童隨機交叉，ketotifen 糖漿 1 mg 每日兩次或安慰劑八天後，單次 aminophylline 糖漿 6 mg/kg。測量的 theophylline 峰值、達峰時間、半衰期與 AUC 及心率、脈壓差異均不顯著。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "days": 8.0,
+            "aminophylline_mg_kg": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "vancomycin"
+      ],
+      "searches": [
+        "s12-vancomycin"
+      ],
+      "findings": [
+        {
+          "pmid": "31182538",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "modeled vancomycin clearance in preterm neonates",
+          "direction": "decreased",
+          "observation": "動脈導管未閉早產兒，兩院實測血中濃度的族群藥動模型估計合併 indomethacin 時 vancomycin 清除率下降 55%。可能與腎絲球過濾有關。ibuprofen 的 16% 引自先前研究，未作同試驗直接比較，模擬劑量不列為證據。",
+          "pathways": [],
+          "measurements": {
+            "model_clearance_drop_pct": 55.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

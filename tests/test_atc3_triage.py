@@ -224,3 +224,14 @@ def test_s11c_new_hold_does_not_change_pending_denominator():
     assert queue["records"] == M["read"](ROOT / "triage-114-s11b.json")["records"]
     if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_s12_replays_the_open_slots_after_salt_review():
+    patch = ROOT / "progress-114-s12.json"
+    queue = M["read"](ROOT / "triage-114-s12.json")
+    assert queue["patch_sha256"] == M["sha"](patch)
+    assert (queue["seats"], queue["names"]) == (298, 289)
+    assert "OXYCODONE HCL" in queue["records"]
+    assert "PSEUDOEPHEDRINE HCL" not in queue["records"]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["queue"](patch, Path(cache)) == queue
