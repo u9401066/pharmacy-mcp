@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r3-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r4-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 312 and result["counts"] == {"endpoint": 8, "signal": 10}
+    assert result["pairs"] == 351 and result["counts"] == {"endpoint": 8, "signal": 10}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -1839,3 +1839,24 @@ def test_r3_separates_timing_clearance_and_negative_study_limits():
     assert study("methotrexate", "celecoxib")["direction"] == "no_significant_change"
     assert study("chlorzoxazone", "chlormethiazole")["measurements"]["n_control"] == 5
     assert not lookup("noscapine", partner="warfarin")["claims"]
+
+
+def test_r4_formulation_metabolite_and_dosing_time_are_not_interchangeable():
+    def study(a, b):
+        return lookup(a, partner=b)["claims"][0]["studies"][0]
+
+    tac = study("tacrolimus", "voriconazole")["measurements"]
+    assert tac["prolonged_auc_ratio"] == 2.62 and tac["immediate_auc_ratio"] == 6.02
+    assert study("warfarin", "enzalutamide")["endpoint"] == "S-warfarin AUCinf"
+    assert (
+        study("gemfibrozil", "enzalutamide")["measurements"]["composite_aucinf_ratio"]
+        == 2.2
+    )
+    t = study("budesonide", "ketoconazole")["measurements"]
+    assert (
+        t["simultaneous_auc0_24_ratio"] == 6.5 and t["prior_12h_auc0_24_ratio"] == 3.8
+    )
+    assert study("febuxostat", "theophylline")["direction"] == "mixed"
+    assert "ng/mL" in study("digoxin", "amlodipine")["observation"]
+    assert not lookup("budesonide", partner="fluconazole")["claims"]
+    assert not lookup("tamoxifen", partner="quinidine")["claims"]

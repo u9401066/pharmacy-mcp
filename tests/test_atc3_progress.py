@@ -167,6 +167,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("r1", ("r1", "r1b"), 45, 41),
         ("r2", ("r2",), 29, 26),
         ("r3", ("r3",), 5, 7),
+        ("r4", ("r4",), 24, 30),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -300,3 +301,28 @@ def test_r3_counts_two_lidocaine_seats_and_rejects_title_only_noscapine():
             assert READ(path)["content"].startswith(
                 "Not available for public API users"
             )
+
+
+def test_r4_replays_fixed_cohort_and_excludes_different_endpoints():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-r4.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    cur = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for key in ("receipts_sha256", "follow_sha256"):
+        cur[key] = prior[key]
+    assert M["delta"](prior, cur) == patch
+    assert cur["counts"]["seats"]["after"] == {"at_least_1": 89, "at_least_3": 79}
+    assert cur["counts"]["names"]["after"]["at_least_3"] == 72
+    assert cur["counts"]["seats"]["field_match_and_3"] == 49
+    assert "simvastatin" not in cur["evidence"]["AMLODIPINE"]["after"]
+    assert (
+        cur["seats"]["D11A-2"]["name"] == cur["seats"]["L04A-1"]["name"] == "TACROLIMUS"
+    )
+    receipts = READ(ROOT / "r4-receipts.json")
+    old = READ(ROOT / "r2-receipts.json")
+    assert len(receipts.keys() & old.keys()) == 6
+    for key in receipts.keys() & old.keys():
+        assert receipts[key] == old[key]

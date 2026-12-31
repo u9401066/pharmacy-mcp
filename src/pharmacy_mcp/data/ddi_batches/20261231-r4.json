@@ -1,0 +1,1660 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-r4",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "r2-propranolol": {
+      "query": "propranolol[ti] AND (cimetidine[ti] OR rifampin[ti] OR rifampicin[ti] OR verapamil[ti] OR diltiazem[ti] OR fluvoxamine[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "6146339",
+        "6578746",
+        "7742161",
+        "1650135",
+        "2335037",
+        "3228079",
+        "3667024",
+        "4014021",
+        "10022032",
+        "3392231",
+        "2054272",
+        "2525330",
+        "8593255",
+        "2614643",
+        "18251722",
+        "8095211",
+        "7835231",
+        "3349754"
+      ],
+      "total": 68,
+      "warnings": []
+    },
+    "r2-amlodipine": {
+      "query": "amlodipine[ti] AND (simvastatin[ti] OR atorvastatin[ti] OR sildenafil[ti] OR tacrolimus[ti] OR cyclosporine[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "30453196",
+        "29498757",
+        "31556335",
+        "32388918",
+        "31382228",
+        "24114976",
+        "28067999",
+        "23965645",
+        "19356088",
+        "37374229",
+        "23438946",
+        "34079222",
+        "31852330",
+        "14501869",
+        "20629042",
+        "8082935",
+        "31902653",
+        "31373174"
+      ],
+      "total": 47,
+      "warnings": []
+    },
+    "r4-amlodipine": {
+      "query": "amlodipine[ti] AND (sildenafil[tiab] OR simvastatin[tiab] OR digoxin[tiab] OR diltiazem[tiab] OR telmisartan[tiab]) AND (pharmacokinetic*[tiab] OR AUC[tiab] OR clearance[tiab] OR interaction*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "32727577",
+        "22721873",
+        "31440035",
+        "16097365",
+        "16296697",
+        "31564513",
+        "8370191",
+        "23965645",
+        "20650039",
+        "24114976",
+        "2459525",
+        "31273801",
+        "27422590",
+        "9773111",
+        "12801606",
+        "34079222",
+        "11185633",
+        "37498232"
+      ],
+      "total": 36,
+      "warnings": []
+    },
+    "r2-ramipril": {
+      "query": "ramipril[ti] AND (aspirin[ti] OR telmisartan[ti] OR amlodipine[ti] OR indomethacin[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "30102628",
+        "27881888",
+        "36922850",
+        "33773093",
+        "17073832",
+        "17986525",
+        "20629042",
+        "32882657",
+        "22799880"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "r2-valsartan": {
+      "query": "valsartan[ti] AND (amlodipine[ti] OR hydrochlorothiazide[ti] OR digoxin[ti] OR atorvastatin[ti] OR warfarin[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "26078177",
+        "23293040",
+        "26882812",
+        "33824764",
+        "29403906",
+        "23795576",
+        "36145135",
+        "20517471",
+        "20852001",
+        "20872895",
+        "25034618",
+        "29604332",
+        "22271159",
+        "25638433",
+        "29404054",
+        "31373174",
+        "23204617",
+        "31119689"
+      ],
+      "total": 54,
+      "warnings": []
+    },
+    "r4-valsartan": {
+      "query": "valsartan[ti] AND (digoxin[tiab] OR warfarin[tiab] OR aliskiren[tiab] OR rosuvastatin[tiab] OR furosemide[tiab]) AND (pharmacokinetic*[tiab] OR AUC[tiab] OR clearance[tiab] OR interaction*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "31119689",
+        "25767372",
+        "9272406",
+        "22271159",
+        "29318651",
+        "36181769",
+        "17073832",
+        "27618854",
+        "30895809",
+        "34963512",
+        "41951999"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "r2-tacrolimus": {
+      "query": "tacrolimus[ti] AND (rifampin[ti] OR rifampicin[ti] OR ketoconazole[ti] OR fluconazole[ti] OR voriconazole[ti] OR posaconazole[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "40904016",
+        "34192963",
+        "31820535",
+        "37340713",
+        "28224698",
+        "24931421",
+        "19384264",
+        "25565672",
+        "41696643",
+        "19966844",
+        "39129279",
+        "39928215",
+        "32472569",
+        "19665407",
+        "17044457",
+        "31426903",
+        "30083554",
+        "31152598"
+      ],
+      "total": 72,
+      "warnings": []
+    },
+    "r4-tacrolimus": {
+      "query": "tacrolimus[ti] AND (rifampin[tiab] OR ketoconazole[tiab] OR amlodipine[tiab] OR diltiazem[tiab]) AND (pharmacokinetic*[tiab] OR AUC[tiab] OR clearance[tiab] OR interaction*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "31729747",
+        "18819472",
+        "9193849",
+        "11397967",
+        "10410178",
+        "23432535",
+        "15482385",
+        "9987705",
+        "9246018",
+        "8866917",
+        "16044097",
+        "34284341",
+        "41025974",
+        "12036394",
+        "10669182",
+        "41191271",
+        "22263871",
+        "26221097"
+      ],
+      "total": 33,
+      "warnings": []
+    },
+    "r2-tamoxifen": {
+      "query": "tamoxifen[ti] AND (fluoxetine[ti] OR rifampin[ti] OR paroxetine[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "9871429",
+        "27538915",
+        "27169677",
+        "14652237",
+        "15173274",
+        "15173275",
+        "15173277"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "r4-tamoxifen": {
+      "query": "tamoxifen[ti] AND (bupropion[tiab] OR phenytoin[tiab] OR quinidine[tiab] OR fluoxetine[tiab] OR terbinafine[tiab] OR letrozole[tiab] OR anastrozole[tiab]) AND (pharmacokinetic*[tiab] OR AUC[tiab] OR clearance[tiab] OR interaction*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "30475668",
+        "26631176",
+        "21998336",
+        "27756789",
+        "24886861",
+        "26590813",
+        "30851629",
+        "23075476",
+        "10430063",
+        "26215945",
+        "16361559",
+        "26686957",
+        "22412041",
+        "17024799",
+        "19887477",
+        "18083065",
+        "14652237",
+        "28008779"
+      ],
+      "total": 35,
+      "warnings": []
+    },
+    "r4-fentanyl": {
+      "query": "fentanyl[ti] AND (ritonavir[tiab] OR voriconazole[tiab] OR fluconazole[tiab] OR rifampin[tiab] OR itraconazole[tiab] OR ketoconazole[tiab]) AND (pharmacokinetic*[tiab] OR AUC[tiab] OR clearance[tiab] OR interaction*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "25651378",
+        "40202156",
+        "10485779",
+        "15329598",
+        "24333052",
+        "9924238",
+        "17987285",
+        "12458106",
+        "16758267",
+        "25615513",
+        "21112467"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "r4-budesonide": {
+      "query": "budesonide[ti] AND (itraconazole[tiab] OR ketoconazole[tiab] OR voriconazole[tiab] OR clarithromycin[tiab]) AND (pharmacokinetic*[tiab] OR AUC[tiab] OR clearance[tiab] OR interaction*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "10945311",
+        "22538054",
+        "24757038",
+        "31953533",
+        "12386638",
+        "18048573",
+        "23807527",
+        "18706998",
+        "38404123",
+        "37813554"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "r4-topiramate": {
+      "query": "topiramate[ti] AND (metformin[tiab] OR pioglitazone[tiab] OR valproate[tiab] OR phenytoin[tiab] OR carbamazepine[tiab]) AND (pharmacokinetic*[tiab] OR AUC[tiab] OR clearance[tiab] OR interaction*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "12102670",
+        "26908152",
+        "23891703",
+        "25219351",
+        "37798835",
+        "8764818",
+        "17651416",
+        "20606310",
+        "19952878",
+        "27941476",
+        "9070595",
+        "14639056",
+        "12021622",
+        "28230619",
+        "12237076",
+        "15730535",
+        "17381447",
+        "12681003"
+      ],
+      "total": 26,
+      "warnings": []
+    },
+    "r4-enzalutamide": {
+      "query": "enzalutamide[ti] AND (midazolam[tiab] OR warfarin[tiab] OR rifampin[tiab] OR gemfibrozil[tiab] OR itraconazole[tiab] OR omeprazole[tiab]) AND (pharmacokinetic*[tiab] OR AUC[tiab] OR clearance[tiab] OR interaction*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "25929560",
+        "28901605",
+        "26454199",
+        "27604990"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "r4-febuxostat": {
+      "query": "febuxostat[ti] AND (colchicine[tiab] OR warfarin[tiab] OR naproxen[tiab] OR indomethacin[tiab] OR theophylline[tiab]) AND (pharmacokinetic*[tiab] OR AUC[tiab] OR clearance[tiab] OR interaction*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "16855070",
+        "18421623",
+        "38925627",
+        "24509406",
+        "22541837",
+        "37248357"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "r4-praziquantel": {
+      "query": "praziquantel[ti] AND (albendazole[tiab] OR dexamethasone[tiab] OR rifampin[tiab] OR cimetidine[tiab] OR ketoconazole[tiab]) AND (pharmacokinetic*[tiab] OR AUC[tiab] OR clearance[tiab] OR interaction*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "21332573",
+        "32700798",
+        "18021336",
+        "21395645",
+        "7979646",
+        "7779153",
+        "15228716",
+        "2276121",
+        "26984901",
+        "16271272",
+        "9174180",
+        "8525397",
+        "11127085",
+        "31089768",
+        "12426514",
+        "36702944"
+      ],
+      "total": 16,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "2054272": {
+      "pmid": "2054272",
+      "title": "Evaluation of potential pharmacodynamic and pharmacokinetic interactions between verapamil and propranolol in normal subjects.",
+      "year": "1991",
+      "doi": "10.1111/j.1365-2125.1991.tb05536.x",
+      "abstract_sha256": "4aaf51e8f03831813e2c2316a284c524a79b58cce52b1a3e52d5ae46ebff6953",
+      "pmcid": "PMC1368359"
+    },
+    "23438946": {
+      "pmid": "23438946",
+      "title": "Effect of CYP3A5*3 polymorphism on pharmacokinetic drug interaction between tacrolimus and amlodipine.",
+      "year": "2013",
+      "doi": "10.2133/dmpk.dmpk-12-rg-148",
+      "abstract_sha256": "4eb94ceb498277340f0900da6b07ef64978d8667e1632b1f5a95e3640140cec2"
+    },
+    "2459525": {
+      "pmid": "2459525",
+      "title": "Effects of amlodipine on steady-state digoxin concentrations and renal digoxin clearance.",
+      "year": "1988",
+      "doi": "10.1097/00005344-198807000-00001",
+      "abstract_sha256": "072a9f7e791798897d1858fc8348a31aa0dab4340313e24972744defa7096f7c"
+    },
+    "17073832": {
+      "pmid": "17073832",
+      "title": "Lack of pharmacokinetic interactions of aliskiren, a novel direct renin inhibitor for the treatment of hypertension, with the antihypertensives amlodipine, valsartan, hydrochlorothiazide (HCTZ) and ramipril in healthy volunteers.",
+      "year": "2006",
+      "doi": "10.1111/j.1742-1241.2006.01164.x",
+      "abstract_sha256": "a5c82351914dfae5b4d0101d184ad8ee62fe8da8d0c4314af0eede37795806ab"
+    },
+    "22271159": {
+      "pmid": "22271159",
+      "title": "Lack of pharmacokinetic interactions between dapagliflozin and simvastatin, valsartan, warfarin, or digoxin.",
+      "year": "2012",
+      "doi": "10.1007/s12325-011-0098-x",
+      "abstract_sha256": "b016cc262a5d3db0ecf6798003beb86ab37474785512f1090dcc347ff2554f06"
+    },
+    "9272406": {
+      "pmid": "9272406",
+      "title": "Pharmacokinetic and pharmacodynamic interaction of single oral doses of valsartan and furosemide.",
+      "year": "1997",
+      "doi": "10.1007/s002280050303",
+      "abstract_sha256": "f8a3a921f0090fd8f42f741711a6b467fbd97f044a457278be6a04cd475588ba"
+    },
+    "23795576": {
+      "pmid": "23795576",
+      "title": "Pharmacokinetic interactions of valsartan and hydrochlorothiazide: an open-label, randomized, 4-period crossover study in healthy Egyptian male volunteers.",
+      "year": "2013",
+      "doi": "10.1016/j.clinthera.2013.04.014",
+      "abstract_sha256": "3e9a27c56bd1e7074b03e44300a099ed55c75f2f4c1e0f7c11a164be0794db03"
+    },
+    "31152598": {
+      "pmid": "31152598",
+      "title": "Prolonged-Release Tacrolimus Is Less Susceptible to Interaction With the Strong CYP3A Inhibitor Voriconazole in Healthy Volunteers.",
+      "year": "2019",
+      "doi": "10.1002/cpt.1529",
+      "abstract_sha256": "d15df5363df7a8bc5fdc0abf4f09f4c5bea24c73d99bb446fe8eb26c2ae0572d"
+    },
+    "17044457": {
+      "pmid": "17044457",
+      "title": "Pharmacokinetic study of the combination of tacrolimus and fluconazole in renal transplant patients.",
+      "year": "2006",
+      "doi": null,
+      "abstract_sha256": "44fecdfd5a4193ed7c8ff4528629584d110e13e25101a5dc8699ff3df9fc0bdd"
+    },
+    "9987705": {
+      "pmid": "9987705",
+      "title": "Effects of rifampin on tacrolimus pharmacokinetics in healthy volunteers.",
+      "year": "1999",
+      "doi": "10.1177/00912709922007499",
+      "abstract_sha256": "2f583c93f6b3ac32bd4c5e2858a53be20528d0dabc440e82d899f00d620ba7e2"
+    },
+    "9246018": {
+      "pmid": "9246018",
+      "title": "Tacrolimus oral bioavailability doubles with coadministration of ketoconazole.",
+      "year": "1997",
+      "doi": "10.1016/S0009-9236(97)90150-8",
+      "abstract_sha256": "d7cfb2bed61c702101360722e783a8bdd28d23a914ac693299b43414ed736ff9"
+    },
+    "9871429": {
+      "pmid": "9871429",
+      "title": "Tamoxifen and toremifene concentrations in plasma are greatly decreased by rifampin.",
+      "year": "1998",
+      "doi": "10.1016/S0009-9236(98)90055-8",
+      "abstract_sha256": "67d04b8ea1ff136e2a4ad7177bc8ed7905fe8b970cf9d09c082aec081aa79140"
+    },
+    "14652237": {
+      "pmid": "14652237",
+      "title": "Active tamoxifen metabolite plasma concentrations after coadministration of tamoxifen and the selective serotonin reuptake inhibitor paroxetine.",
+      "year": "2003",
+      "doi": "10.1093/jnci/djg108",
+      "abstract_sha256": "79152ef453743f7003f30c0da08258e06193757bf551b3c032d2773ac757a354"
+    },
+    "16361559": {
+      "pmid": "16361559",
+      "title": "Effect of exemestane on tamoxifen pharmacokinetics in postmenopausal women treated for breast cancer.",
+      "year": "2005",
+      "doi": "10.1158/1078-0432.CCR-05-0915",
+      "abstract_sha256": "c07b5a1d66ce1855e539a234d5cde044fc5eb52bbccd57acd28dc77b012a5b77"
+    },
+    "25651378": {
+      "pmid": "25651378",
+      "title": "Pharmacokinetic interaction of intravenous fentanyl with ketoconazole.",
+      "year": "2015",
+      "doi": "10.1002/jcph.469",
+      "abstract_sha256": "89fecf7266e0f55919313449dfdab97c32a4aff60a9da69ee232755c92cc1ea5"
+    },
+    "10485779": {
+      "pmid": "10485779",
+      "title": "Ritonavir's role in reducing fentanyl clearance and prolonging its half-life.",
+      "year": "1999",
+      "doi": "10.1097/00000542-199909000-00020",
+      "abstract_sha256": "d5541dc97d06188e1a2efc42202981590b09fa7717955eb2b1bad3dab3a2840f"
+    },
+    "17987285": {
+      "pmid": "17987285",
+      "title": "Effect of voriconazole and fluconazole on the pharmacokinetics of intravenous fentanyl.",
+      "year": "2008",
+      "doi": "10.1007/s00228-007-0398-x",
+      "abstract_sha256": "f606571965d3de5938866517b065b7f4bab402757a02beb8f01269f49f98a80c"
+    },
+    "10945311": {
+      "pmid": "10945311",
+      "title": "Reduction of the inhibitory effect of ketoconazole on budesonide pharmacokinetics by separation of their time of administration.",
+      "year": "2000",
+      "doi": "10.1067/mcp.2000.106895",
+      "abstract_sha256": "9a00b7aed8bb12704ab811046b0e95c6ce1736e5810bbe296fdeaf02bf5e8478"
+    },
+    "31953533": {
+      "pmid": "31953533",
+      "title": "A prospective evaluation on the interaction of fluconazole and voriconazole on serum concentrations of budesonide in patients treated for gastrointestinal GVHD.",
+      "year": "2020",
+      "doi": "10.1038/s41409-020-0786-8",
+      "abstract_sha256": "877bb82be85e7c6825cb5ab5f450cf25088d80b65be1fbd653d327f20e60e5f7",
+      "pmcid": "PMC9512089"
+    },
+    "12386638": {
+      "pmid": "12386638",
+      "title": "Plasma concentrations of inhaled budesonide and its effects on plasma cortisol are increased by the cytochrome P4503A4 inhibitor itraconazole.",
+      "year": "2002",
+      "doi": "10.1067/mcp.2002.127397",
+      "abstract_sha256": "bd799d6985fcffffc2c5548df7892eb483c0b5cc0353cc9037637fea1354d788"
+    },
+    "12102670": {
+      "pmid": "12102670",
+      "title": "Topiramate and phenytoin pharmacokinetics during repetitive monotherapy and combination therapy to epileptic patients.",
+      "year": "2002",
+      "doi": "10.1046/j.1528-1157.2002.41701.x",
+      "abstract_sha256": "05a9ba5e1e7f5dbf36e75f86af2609583e88586b7e841c6a4426fb8fb2c113e6"
+    },
+    "8764818": {
+      "pmid": "8764818",
+      "title": "Steady-state pharmacokinetics of topiramate and carbamazepine in patients with epilepsy during monotherapy and concomitant therapy.",
+      "year": "1996",
+      "doi": "10.1111/j.1528-1157.1996.tb00651.x",
+      "abstract_sha256": "97dd227a62509e0a9c95d319f738a1ba9d0d2a85f2949beffc893e25564d6131"
+    },
+    "9070595": {
+      "pmid": "9070595",
+      "title": "Comparison of the steady-state pharmacokinetics of topiramate and valproate in patients with epilepsy during monotherapy and concomitant therapy.",
+      "year": "1997",
+      "doi": "10.1111/j.1528-1157.1997.tb01124.x",
+      "abstract_sha256": "004719eea5cfd3ac52a311a8053d3d69b038e02936ed7f5a7948682e5b797f1c"
+    },
+    "25219351": {
+      "pmid": "25219351",
+      "title": "Pharmacokinetic interactions between topiramate and pioglitazone and metformin.",
+      "year": "2014",
+      "doi": "10.1016/j.eplepsyres.2014.08.013",
+      "abstract_sha256": "72e733c386c5cecb373fa97e783a13e2a90ee046c22b5d9f9ab6d20c3e5c4850"
+    },
+    "25929560": {
+      "pmid": "25929560",
+      "title": "Pharmacokinetic Drug Interaction Studies with Enzalutamide.",
+      "year": "2015",
+      "doi": "10.1007/s40262-015-0283-1",
+      "abstract_sha256": "e7510503755682f1656b5bcbcf5791c1bd2324c6891b1e3533fe825a8236588b",
+      "pmcid": "PMC4580724"
+    },
+    "16855070": {
+      "pmid": "16855070",
+      "title": "Pharmacokinetic interactions of concomitant administration of febuxostat and NSAIDs.",
+      "year": "2006",
+      "doi": "10.1177/0091270006289848",
+      "abstract_sha256": "be4f4dd3137aac700f89dee7ae4754c1d46c28f1597e46698d530f3fbacecefa"
+    },
+    "22541837": {
+      "pmid": "22541837",
+      "title": "The effects of xanthine oxidase inhibition by febuxostat on the pharmacokinetics of theophylline.",
+      "year": "2012",
+      "doi": "10.5414/cp201648",
+      "abstract_sha256": "fc3cd7199c0a8829c590398e654c3b42f0ade632c58936a82143c5483dcc26f1"
+    },
+    "18021336": {
+      "pmid": "18021336",
+      "title": "Pharmacokinetic interaction between ketoconazole and praziquantel in healthy volunteers.",
+      "year": "2007",
+      "doi": "10.1111/j.1365-2710.2007.00862.x",
+      "abstract_sha256": "4fc418deed16341843a1e11ae0c7fece0bab62e17250d3d331497f1d512e2ea5"
+    },
+    "12426514": {
+      "pmid": "12426514",
+      "title": "Rifampin markedly decreases plasma concentrations of praziquantel in healthy volunteers.",
+      "year": "2002",
+      "doi": "10.1067/mcp.2002.129319",
+      "abstract_sha256": "f2aa20775298b950046d902a51c79c2b813e46a1f4346b802f39975901a2ee96"
+    },
+    "7779153": {
+      "pmid": "7779153",
+      "title": "Effect of cimetidine, bicarbonate and glucose on the bioavailability of different formulations of praziquantel.",
+      "year": "1995",
+      "doi": null,
+      "abstract_sha256": "19cd3e8f8453cdc8f65ba3325b2d1c2932c860d2265a5c40404bb471e53be221"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "verapamil",
+        "propranolol"
+      ],
+      "searches": [
+        "r2-propranolol"
+      ],
+      "findings": [
+        {
+          "pmid": "2054272",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "PR interval and single versus repeated dose kinetics",
+          "direction": "mixed",
+          "observation": "兩項交叉試驗共用六名健康男性。合併單次口服後 propranolol 峰值升高、verapamil 口服清除率下降。重複給藥未見相同藥動學作用，但 PR 延長實測 40%（95% CI 26–54%），個別效應相加為 23%（8–38%）。僅呈超加成趨勢，不能認定協同。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "repeated_observed_pr_increase_pct": 40.0,
+            "repeated_additive_pr_increase_pct": 23.0,
+            "observed_ci95_low_pct": 26.0,
+            "observed_ci95_high_pct": 54.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "amlodipine",
+        "tacrolimus"
+      ],
+      "searches": [
+        "r2-amlodipine"
+      ],
+      "findings": [
+        {
+          "pmid": "23438946",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "reciprocal apparent oral clearance by CYP3A5 expression",
+          "direction": "mixed",
+          "observation": "健康中國志願者分型交叉試驗。CYP3A5 表現者併 amlodipine 後，tacrolimus 表觀口服清除率下降，原文以 2.2 倍描述。反向 amlodipine 清除率為 1.4 倍。非表現者兩藥清除率皆未見改變。單次 5 mg tacrolimus 的基線型別差距不能當成併用效果。",
+          "pathways": [
+            "CYP3A5"
+          ],
+          "measurements": {
+            "single_tacrolimus_mg": 5.0,
+            "expressers_tacrolimus_clf_decrease_fold_reported": 2.2,
+            "expressers_amlodipine_clf_ratio": 1.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "amlodipine",
+        "digoxin"
+      ],
+      "searches": [
+        "r4-amlodipine"
+      ],
+      "findings": [
+        {
+          "pmid": "2459525",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state renal digoxin clearance",
+          "direction": "no_significant_change",
+          "observation": "21 名健康男性交叉試驗，digoxin 每日 0.375 mg，併 amlodipine 每日 5 mg 或安慰劑各兩週。腎清除率 207 對 202 mL/min，未見顯著改變。摘要血中濃度混用 mg/mL 與 ng/mL，待查原表，不換算。",
+          "pathways": [],
+          "measurements": {
+            "n": 21.0,
+            "placebo_renal_clearance_ml_min": 202.0,
+            "combined_renal_clearance_ml_min": 207.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "amlodipine",
+        "aliskiren"
+      ],
+      "searches": [
+        "r2-ramipril"
+      ],
+      "findings": [
+        {
+          "pmid": "17073832",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state aliskiren AUCtau",
+          "direction": "increased",
+          "observation": "健康人開放試驗 18 人，amlodipine 10 mg 與 aliskiren 300 mg 每日各一次，併用時 aliskiren 穩態 AUCτ 增加 29%（p=0.032）。作者未認定具臨床重要性，未確立機制。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "auctau_increase_pct": 29.0,
+            "p": 0.032
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aliskiren",
+        "valsartan"
+      ],
+      "searches": [
+        "r2-ramipril"
+      ],
+      "findings": [
+        {
+          "pmid": "17073832",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "valsartan AUCtau and renin activity",
+          "direction": "mixed",
+          "observation": "健康人 18 名，aliskiren 300 mg 併 valsartan 320 mg 每日一次。valsartan 穩態 AUCτ 下降 14% 未達顯著，aliskiren 抑制血漿腎素活性並阻止反應性升高。不能據短期藥動學推定雙重阻斷安全。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "auctau_decrease_pct": 14.0,
+            "p": 0.062
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aliskiren",
+        "ramipril"
+      ],
+      "searches": [
+        "r2-ramipril"
+      ],
+      "findings": [
+        {
+          "pmid": "17073832",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ramipril AUCtau",
+          "direction": "increased",
+          "observation": "17 名健康人每日給 aliskiren 300 mg 與 ramipril 10 mg，穩態 ramipril AUCτ 增加 22%。不能外推至活性代謝物、腎功能不全或長期雙重阻斷風險。",
+          "pathways": [],
+          "measurements": {
+            "n": 17.0,
+            "auctau_increase_pct": 22.0,
+            "p": 0.002
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dapagliflozin",
+        "valsartan"
+      ],
+      "searches": [
+        "r2-valsartan"
+      ],
+      "findings": [
+        {
+          "pmid": "22271159",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "valsartan AUC and peak",
+          "direction": "mixed",
+          "observation": "24 名健康受試者五期交叉試驗，dapagliflozin 20 mg 及 valsartan 320 mg 併用後，valsartan AUC 約增加 6%，峰值約下降 6%。作者未認定具臨床意義，未分辨機制。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "auc_increase_pct_approx": 6.0,
+            "cmax_decrease_pct_approx": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "valsartan",
+        "furosemide"
+      ],
+      "searches": [
+        "r4-valsartan"
+      ],
+      "findings": [
+        {
+          "pmid": "9272406",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "furosemide bioavailability and diuresis",
+          "direction": "mixed",
+          "observation": "12 名健康男性單次口服交叉試驗。valsartan 160 mg 與 furosemide 40 mg 併用，後者峰值、AUC 及尿排泄量顯著下降，水與電解質排出未見改變。前者藥動學未變，個體差異大，未確定機制。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "valsartan_mg": 160.0,
+            "furosemide_mg": 40.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydrochlorothiazide",
+        "valsartan"
+      ],
+      "searches": [
+        "r2-valsartan"
+      ],
+      "findings": [
+        {
+          "pmid": "23795576",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "fasted oral valsartan exposure versus monotherapy",
+          "direction": "decreased",
+          "observation": "48 名健康人分兩部分各 24 人，空腹單次交叉試驗。與單用 valsartan 相比，合併 hydrochlorothiazide 後 valsartan 暴露及吸收強度下降，轉運機制待查。固定複方與分開同服的生體相等性比較採不同對照，不能取代單藥比較。",
+          "pathways": [],
+          "measurements": {
+            "n": 48.0,
+            "per_part": 24.0,
+            "sampling_h": 48.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "voriconazole",
+        "tacrolimus"
+      ],
+      "searches": [
+        "r2-tacrolimus"
+      ],
+      "findings": [
+        {
+          "pmid": "31152598",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral tacrolimus AUC by release formulation",
+          "direction": "increased",
+          "observation": "18 名健康志願者四期交叉。voriconazole 抑制 CYP3A，緩釋與速放 tacrolimus 的 AUC 分別為 2.62、6.02 倍，峰值 2.02、2.7 倍。個體 AUC 倍數範圍 1.6–4.8 與 1.8–19。未證明 CYP3A5 分型足以預測相對變化。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "n": 18.0,
+            "prolonged_auc_ratio": 2.62,
+            "immediate_auc_ratio": 6.02,
+            "prolonged_peak_ratio": 2.02,
+            "immediate_peak_ratio": 2.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluconazole",
+        "tacrolimus"
+      ],
+      "searches": [
+        "r2-tacrolimus"
+      ],
+      "findings": [
+        {
+          "pmid": "17044457",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "transplant tacrolimus clearance after dose reduction",
+          "direction": "decreased",
+          "observation": "移植後第一週 15 人，tacrolimus 減量 40% 同時併 fluconazole 每日 100–200 mg 一週，清除率由 38.79 降至 14.74 L/h。符合代謝抑制。劑量同時改變，不能當作固定劑量試驗或推導處方。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "tacrolimus_dose_reduction_pct": 40.0,
+            "baseline_clearance_l_h": 38.79,
+            "combined_clearance_l_h": 14.74
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "tacrolimus"
+      ],
+      "searches": [
+        "r4-tacrolimus"
+      ],
+      "findings": [
+        {
+          "pmid": "9987705",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral bioavailability and systemic clearance",
+          "direction": "mixed",
+          "observation": "六名健康男性，rifampin 併用期 18 天，分別測口服 0.1 mg/kg 和靜脈 0.025 mg/kg tacrolimus。清除率由 36.0 升至 52.8 mL/h/kg，生體可用率由 14.4% 下降至 7.0%。可能涉及腸與肝 CYP3A 及 P-gp 誘導，無法量化各自貢獻。",
+          "pathways": [
+            "CYP3A",
+            "P-gp"
+          ],
+          "measurements": {
+            "n": 6.0,
+            "baseline_f_pct": 14.4,
+            "combined_f_pct": 7.0,
+            "baseline_cl_ml_h_kg": 36.0,
+            "combined_cl_ml_h_kg": 52.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketoconazole",
+        "tacrolimus"
+      ],
+      "searches": [
+        "r4-tacrolimus"
+      ],
+      "findings": [
+        {
+          "pmid": "9246018",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "tacrolimus oral bioavailability",
+          "direction": "increased",
+          "observation": "六名健康人分別口服及靜脈給 tacrolimus，與 ketoconazole 間隔約十小時。生體可用率 14% 至 30%，肝可用率 96% 與 97%，清除率變化不一致。作者提出腸道代謝或 P-gp 抑制假說。",
+          "pathways": [
+            "CYP3A4",
+            "P-gp"
+          ],
+          "measurements": {
+            "n": 6.0,
+            "baseline_f_pct": 14.0,
+            "combined_f_pct": 30.0,
+            "baseline_hepatic_f_pct": 96.0,
+            "combined_hepatic_f_pct": 97.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "tamoxifen"
+      ],
+      "searches": [
+        "r2-tamoxifen"
+      ],
+      "findings": [
+        {
+          "pmid": "9871429",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "parent tamoxifen AUC and Cmax",
+          "direction": "decreased",
+          "observation": "十名健康男性隨機交叉。rifampin 每日 600 mg 五天，第六天口服 tamoxifen 80 mg。母藥 AUC 下降 86%，峰值下降 55%，半衰期縮短 44%，符合 CYP3A4 誘導。不可將母藥數字移至 endoxifen 或解讀為腫瘤復發率。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 10.0,
+            "auc_decrease_pct": 86.0,
+            "cmax_decrease_pct": 55.0,
+            "half_life_decrease_pct": 44.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "paroxetine",
+        "tamoxifen"
+      ],
+      "searches": [
+        "r2-tamoxifen"
+      ],
+      "findings": [
+        {
+          "pmid": "14652237",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "plasma endoxifen by CYP2D6 genotype",
+          "direction": "decreased",
+          "observation": "12 名接受 tamoxifen 的乳癌女性併 paroxetine 四週，活性代謝物 endoxifen 平均濃度從 12.4 降至 5.5 ng/mL。CYP2D6 野生型下降 64%，變異型下降 24%。同文中 quinidine 僅為體外抑制試驗。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "baseline_endoxifen_ng_ml": 12.4,
+            "combined_endoxifen_ng_ml": 5.5,
+            "wild_type_reduction_pct": 64.0,
+            "variant_reduction_pct": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "exemestane",
+        "tamoxifen"
+      ],
+      "searches": [
+        "r4-tamoxifen"
+      ],
+      "findings": [
+        {
+          "pmid": "16361559",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state tamoxifen AUC",
+          "direction": "no_significant_change",
+          "observation": "開放交叉研究納入 32 名停經後女性，加用 exemestane 每日 25 mg 八週。tamoxifen 穩態 AUC 由 3.04 至 3.05 mg·h/L，未達顯著差異。雌激素濃度下降，不以母藥暴露推定治療效果。",
+          "pathways": [],
+          "measurements": {
+            "n_enrolled": 32.0,
+            "baseline_auc_mg_h_l": 3.04,
+            "combined_auc_mg_h_l": 3.05
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketoconazole",
+        "fentanyl"
+      ],
+      "searches": [
+        "r4-fentanyl"
+      ],
+      "findings": [
+        {
+          "pmid": "25651378",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "intravenous fentanyl AUCinf",
+          "direction": "increased",
+          "observation": "16 名健康人交叉試驗，ketoconazole 200 mg 每日兩次兩天，靜脈 fentanyl 5 µg/kg 及 naloxone。fentanyl AUC 為對照 133%，系統清除率 78%，部分代謝清除率 18%。CYP3A 抑制對去烷基化與母藥總暴露影響不同。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "n": 16.0,
+            "aucinf_pct_control": 133.0,
+            "clearance_pct_control": 78.0,
+            "partial_metabolic_clearance_pct_control": 18.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ritonavir",
+        "fentanyl"
+      ],
+      "searches": [
+        "r4-fentanyl"
+      ],
+      "findings": [
+        {
+          "pmid": "10485779",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "IV fentanyl clearance (decreased) with higher partial AUC",
+          "direction": "decreased",
+          "observation": "12 名健康人納入，一名給 fentanyl 前退出。ritonavir 第一天 200 mg 每日三次、第二天 300 mg 每日三次。第二天靜脈 fentanyl 5 µg/kg 並用 naloxone，清除率由 15.6 降至 5.2 mL/min/kg，AUC0–18 由 4.8 升至 8.8 ng·h/mL，符合 CYP3A4 抑制。勿移用至低劑量增強方案。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n_exposed": 11.0,
+            "clearance_reduction_pct": 67.0,
+            "baseline_auc0_18_ng_h_ml": 4.8,
+            "combined_auc0_18_ng_h_ml": 8.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "voriconazole",
+        "fentanyl"
+      ],
+      "searches": [
+        "r4-fentanyl"
+      ],
+      "findings": [
+        {
+          "pmid": "17987285",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "IV fentanyl clearance after azole pretreatment",
+          "direction": "decreased",
+          "observation": "12 名健康人三期交叉，口服 voriconazole 首日每次 400 mg、次日每次 200 mg，均每日兩次。靜脈 fentanyl 5 µg/kg 平均血漿清除率下降 23%，符合 CYP3A 抑制，初始濃度與分布容積未見顯著差異。不推定連續輸注或貼片的長期效果。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "clearance_reduction_pct": 23.0,
+            "fentanyl_ug_kg": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluconazole",
+        "fentanyl"
+      ],
+      "searches": [
+        "r4-fentanyl"
+      ],
+      "findings": [
+        {
+          "pmid": "17987285",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "IV fentanyl clearance after azole pretreatment",
+          "direction": "decreased",
+          "observation": "12 名健康人三期交叉，口服 fluconazole 首日每次 400 mg、次日每次 200 mg，均每日一次。靜脈 fentanyl 5 µg/kg 平均血漿清除率下降 16%，符合 CYP3A 抑制，初始濃度與分布容積未見顯著差異。不推定連續輸注或貼片的長期效果。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "clearance_reduction_pct": 16.0,
+            "fentanyl_ug_kg": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketoconazole",
+        "budesonide"
+      ],
+      "searches": [
+        "r4-budesonide"
+      ],
+      "findings": [
+        {
+          "pmid": "10945311",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral budesonide AUC0-24 by timing",
+          "direction": "increased",
+          "observation": "三期交叉，ketoconazole 200 mg 每日一次四天，第四天給口服 budesonide 3 mg。同時服用 AUC0–24 為單用的 6.5 倍，budesonide 提前十二小時仍達 3.8 倍。符合 CYP3A 抑制，時距與 ketoconazole 早晚給藥同時改變。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "simultaneous_auc0_24_ratio": 6.5,
+            "prior_12h_auc0_24_ratio": 3.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "voriconazole",
+        "budesonide"
+      ],
+      "searches": [
+        "r4-budesonide"
+      ],
+      "findings": [
+        {
+          "pmid": "31953533",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "budesonide trough and peak in GI graft-versus-host disease",
+          "direction": "increased",
+          "observation": "異體造血幹細胞移植後腸胃道移植物抗宿主病患者交叉試驗，15 人納入、9 人可評估。併 voriconazole 後 budesonide 谷值及峰值幾何平均為 8.52 與 6.63 倍。符合代謝抑制，未直接量測酵素活性。fluconazole 組招募不足。",
+          "pathways": [],
+          "measurements": {
+            "n_enrolled": 15.0,
+            "n_evaluable_overall": 9.0,
+            "trough_ratio": 8.52,
+            "cmax_ratio": 6.63
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "budesonide"
+      ],
+      "searches": [
+        "r4-budesonide"
+      ],
+      "findings": [
+        {
+          "pmid": "12386638",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "inhaled budesonide AUC and cortisol suppression",
+          "direction": "increased",
+          "observation": "十名健康人交叉，itraconazole 200 mg 每日五天，末次一小時後吸入 budesonide 1000 µg。總 AUC 4.2 倍（1.7–9.8 倍），峰值 1.6 倍。皮質醇 AUC0.5–10 下降 43%。符合 CYP3A4 抑制，不能直接套至腸用製劑。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 10.0,
+            "auc_ratio": 4.2,
+            "cmax_ratio": 1.6,
+            "cortisol_auc_half_to_10h_decrease_pct": 43.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "phenytoin",
+        "topiramate"
+      ],
+      "searches": [
+        "r4-topiramate"
+      ],
+      "findings": [
+        {
+          "pmid": "12102670",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "topiramate clearance and individual phenytoin AUC",
+          "direction": "mixed",
+          "observation": "12 名患者，併 phenytoin 後 topiramate 清除率約為兩倍，符合誘導作用。九人 phenytoin 濃度穩定，另三人 AUC 比 1.25、1.39、1.55。高濃度體外 CYP2C19 抑制不能證實個人原因。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "topiramate_clearance_ratio_approx": 2.0,
+            "phenytoin_stable_n": 9.0,
+            "phenytoin_max_auc_ratio": 1.55
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "carbamazepine",
+        "topiramate"
+      ],
+      "searches": [
+        "r4-topiramate"
+      ],
+      "findings": [
+        {
+          "pmid": "8764818",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state topiramate AUC0-12",
+          "direction": "decreased",
+          "observation": "可比較單藥的三人併 carbamazepine 時 topiramate AUC0–12、峰值及谷值均約降 40%，口服和非腎清除約二至三倍，腎清除不變，支持代謝增加。反向十人未見 carbamazepine 或環氧代謝物的顯著改變。",
+          "pathways": [],
+          "measurements": {
+            "n_topiramate_comparison": 3.0,
+            "n_carbamazepine_comparison": 10.0,
+            "auc0_12_decrease_pct_approx": 40.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "topiramate",
+        "valproate"
+      ],
+      "searches": [
+        "r4-topiramate"
+      ],
+      "findings": [
+        {
+          "pmid": "9070595",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state valproate AUC0-12",
+          "direction": "decreased",
+          "observation": "十人併 topiramate 400 mg 每十二小時，valproate AUC0–12 降低 11.3%。反向八人比較時，topiramate 單用的 AUC 比合用高 17%，分母不同。小幅暴露改變不能排除認知症狀，機制待查。",
+          "pathways": [],
+          "measurements": {
+            "n_valproate": 10.0,
+            "valproate_auc0_12_decrease_pct": 11.3,
+            "n_topiramate": 8.0,
+            "topiramate_monotherapy_auc_excess_pct": 17.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "topiramate",
+        "metformin"
+      ],
+      "searches": [
+        "r4-topiramate"
+      ],
+      "findings": [
+        {
+          "pmid": "25219351",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "metformin steady-state AUC12",
+          "direction": "increased",
+          "observation": "健康人併用 topiramate 100 mg 及 metformin 500 mg 各每日兩次。metformin 表觀口服清除率比 80%，AUC12 比 125%（90% CI 117–134%）。反向 topiramate 清除率使用歷史對照，不等同隨機比較。",
+          "pathways": [],
+          "measurements": {
+            "clf_ratio_pct": 80.0,
+            "auc12_ratio_pct": 125.0,
+            "auc12_ci90_low_pct": 117.0,
+            "auc12_ci90_high_pct": 134.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "topiramate",
+        "pioglitazone"
+      ],
+      "searches": [
+        "r4-topiramate"
+      ],
+      "findings": [
+        {
+          "pmid": "25219351",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "pioglitazone and metabolite AUC24",
+          "direction": "decreased",
+          "observation": "健康人併 topiramate 96 mg 每日兩次與 pioglitazone 30 mg 每日一次。pioglitazone、M-III 與 M-IV 的穩態 AUC24 比各為 85%、40.5%、83.8%。母藥比值不能代表活性代謝物或血糖變化，機制未確立。",
+          "pathways": [],
+          "measurements": {
+            "parent_auc24_ratio_pct": 85.0,
+            "m3_auc24_ratio_pct": 40.5,
+            "m4_auc24_ratio_pct": 83.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "gemfibrozil",
+        "enzalutamide"
+      ],
+      "searches": [
+        "r4-enzalutamide"
+      ],
+      "findings": [
+        {
+          "pmid": "25929560",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "composite AUCinf of enzalutamide and N-desmethyl enzalutamide",
+          "direction": "increased",
+          "observation": "平行試驗共 41 人，gemfibrozil 每次 600 mg 每日 2 次，enzalutamide 單次 160 mg。母藥加活性 N-desmethyl 代謝物的合併 AUC 為 2.2 倍，符合 CYP2C8 抑制，不能用作單獨母藥比值。",
+          "pathways": [
+            "CYP2C8"
+          ],
+          "measurements": {
+            "n_study_total": 41.0,
+            "composite_aucinf_ratio": 2.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "enzalutamide"
+      ],
+      "searches": [
+        "r4-enzalutamide"
+      ],
+      "findings": [
+        {
+          "pmid": "25929560",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "composite AUCinf of enzalutamide and N-desmethyl enzalutamide",
+          "direction": "increased",
+          "observation": "平行試驗共 41 人，itraconazole 每次 200 mg 每日 1 次，enzalutamide 單次 160 mg。母藥加活性 N-desmethyl 代謝物的合併 AUC 為 1.3 倍，符合 CYP3A4 抑制，不能用作單獨母藥比值。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n_study_total": 41.0,
+            "composite_aucinf_ratio": 1.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "enzalutamide",
+        "warfarin"
+      ],
+      "searches": [
+        "r4-enzalutamide"
+      ],
+      "findings": [
+        {
+          "pmid": "25929560",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "S-warfarin AUCinf",
+          "direction": "decreased",
+          "observation": "14 人單序列交叉，enzalutamide 每日 160 mg，口服 warfarin 單次 10 mg。S-warfarin 的 AUC 降低 56%，符合 CYP2C9 誘導。限該分析物及單次受質暴露，不代替臨床終點。",
+          "pathways": [
+            "CYP2C9"
+          ],
+          "measurements": {
+            "n": 14.0,
+            "aucinf_decrease_pct": 56.0,
+            "substrate_mg": 10.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "enzalutamide",
+        "omeprazole"
+      ],
+      "searches": [
+        "r4-enzalutamide"
+      ],
+      "findings": [
+        {
+          "pmid": "25929560",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "omeprazole AUCinf",
+          "direction": "decreased",
+          "observation": "14 人單序列交叉，enzalutamide 每日 160 mg，口服 omeprazole 單次 20 mg。omeprazole 的 AUC 降低 70%，符合 CYP2C19 誘導。限該分析物及單次受質暴露，不代替臨床終點。",
+          "pathways": [
+            "CYP2C19"
+          ],
+          "measurements": {
+            "n": 14.0,
+            "aucinf_decrease_pct": 70.0,
+            "substrate_mg": 20.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "enzalutamide",
+        "midazolam"
+      ],
+      "searches": [
+        "r4-enzalutamide"
+      ],
+      "findings": [
+        {
+          "pmid": "25929560",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "midazolam AUCinf",
+          "direction": "decreased",
+          "observation": "14 人單序列交叉，enzalutamide 每日 160 mg，口服 midazolam 單次 2 mg。midazolam 的 AUC 降低 86%，符合 CYP3A4 誘導。限該分析物及單次受質暴露，不代替臨床終點。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 14.0,
+            "aucinf_decrease_pct": 86.0,
+            "substrate_mg": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "naproxen",
+        "febuxostat"
+      ],
+      "searches": [
+        "r4-febuxostat"
+      ],
+      "findings": [
+        {
+          "pmid": "16855070",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "febuxostat Cmax and AUC24",
+          "direction": "increased",
+          "observation": "健康人三期交叉，febuxostat 80 mg 併用每日兩次的 naproxen 500 mg，第七天採樣。febuxostat 峰值及 AUC24 分別增加 28%、40%，反向 naproxen 兩項 90% CI 均在預設範圍內。未確立機制或長期臨床重要性。",
+          "pathways": [],
+          "measurements": {
+            "cmax_increase_pct": 28.0,
+            "auc24_increase_pct": 40.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "febuxostat"
+      ],
+      "searches": [
+        "r4-febuxostat"
+      ],
+      "findings": [
+        {
+          "pmid": "16855070",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "mutual steady-state plasma exposure",
+          "direction": "no_significant_change",
+          "observation": "健康人三期交叉，febuxostat 80 mg 每日一次及 indomethacin 50 mg 每日兩次，第五天採樣。雙方峰值、AUC 的幾何平均比 90% CI 均落在預設 0.80–1.25 內，未提供各點估計。無法排除藥效學風險。",
+          "pathways": [],
+          "measurements": {
+            "no_effect_lower": 0.8,
+            "no_effect_upper": 1.25,
+            "sampling_day": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "febuxostat",
+        "theophylline"
+      ],
+      "searches": [
+        "r4-febuxostat"
+      ],
+      "findings": [
+        {
+          "pmid": "22541837",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "theophylline exposure versus urinary metabolites",
+          "direction": "mixed",
+          "observation": "24 名健康人雙盲交叉，febuxostat 80 mg 每日七天，第五天 theophylline 400 mg。母藥峰值及 AUC 比 1.03、1.04。黃嘌呤氧化酶抑制下，尿中 1-methylxanthine 為 40.1 對 0.1 mg，1-methyluric acid 3.1 對 56.2 mg。代謝物改變與母藥暴露分列。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "cmax_ratio": 1.03,
+            "auc_last_ratio": 1.04,
+            "combined_1mx_mg": 40.1,
+            "placebo_1mx_mg": 0.1,
+            "combined_1mu_mg": 3.1,
+            "placebo_1mu_mg": 56.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketoconazole",
+        "praziquantel"
+      ],
+      "searches": [
+        "r4-praziquantel"
+      ],
+      "findings": [
+        {
+          "pmid": "18021336",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral praziquantel AUCinf and Cmax",
+          "direction": "increased",
+          "observation": "十名健康泰國男性交叉試驗，ketoconazole 每日 400 mg 五天，praziquantel 口服單次 20 mg/kg。AUC 增加 93%，峰值增加 102%，表觀口服清除率下降 58%。符合 CYP3A4 抑制首渡代謝，不分別量化對映體。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 10.0,
+            "aucinf_increase_pct": 93.0,
+            "cmax_increase_pct": 102.0,
+            "clf_reduction_pct": 58.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "praziquantel"
+      ],
+      "searches": [
+        "r4-praziquantel"
+      ],
+      "findings": [
+        {
+          "pmid": "12426514",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "praziquantel detectability and AUC0-24 by regimen",
+          "direction": "decreased",
+          "observation": "rifampin 每日 600 mg 五天預處理。單次口服 praziquantel 40 mg/kg 的十人中七人濃度測不到。多次 25 mg/kg 組仍可測的五人峰值及 AUC0–24 降低 74%、80%。符合代謝誘導，未檢出者不可視為零或併入可測者平均。",
+          "pathways": [],
+          "measurements": {
+            "single_n": 10.0,
+            "single_undetectable_n": 7.0,
+            "multiple_measurable_n": 5.0,
+            "multiple_measurable_cmax_decrease_pct": 74.0,
+            "multiple_measurable_auc0_24_decrease_pct": 80.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "praziquantel"
+      ],
+      "searches": [
+        "r4-praziquantel"
+      ],
+      "findings": [
+        {
+          "pmid": "7779153",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "brand-specific praziquantel elimination rate",
+          "direction": "mixed",
+          "observation": "埃及兩品牌人體試驗。品牌一在 3、4、6、8 小時濃度升高但整體藥動學參數未達顯著差異。品牌二的消除速率常數從 0.017 降至 0.006 每小時。摘要未提供機制與配方細節，不能推至台灣特定產品。",
+          "pathways": [],
+          "measurements": {
+            "brand2_baseline_ke_per_h": 0.017,
+            "brand2_combined_ke_per_h": 0.006
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

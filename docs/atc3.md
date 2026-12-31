@@ -357,3 +357,21 @@ python scripts/atc3_product_evidence.py lookup BC22726100
 - AC49320382 貼片兩份及 A038279238 注射劑一份 PDF 無擷取文字。AC058131G0 的兩份 PDF 有文字但未核實證號。這五份只保留收件，不提供配對。AC367941G0 第 7 節可讀，未命中本批具名夥伴。
 - BC23177100 的 celecoxib 仿單同時記載 NSAID 類別風險及 methotrexate 藥動學，與 PMID 10606360 的短期研究分層呈現。BC22726100 的 methotrexate 仿單列出 aspirin，原兩篇未解研究仍暫停。
 - 61 → 66 席，55 → 62 份收件。133 → 135 項具名命中，123 → 124 項對照，10 → 11 項暫停。來源差異維持 8 項。三項對照仍為 19/459 席，扣除來源差異為 17/459 席。以上均未認定臨床適用性。
+
+## 20261231-r4 研究進度
+
+[檢索收件](architecture/atc3/r4-receipts.json)沿用 6 組 r2 查詢，新增 18 組 PubMed Search MCP 查詢。16 組有入選研究，其餘保留檢索紀錄。核讀選定摘要後，[新增 39 組配對與 30 篇文獻](architecture/audits/ddi-20261231-r4.json)。圖譜 351 對、362 條主張、297 篇文獻，344 對有研究連結。原有 [8 個研究端點與 10 項訊號](architecture/audits/ddi-20261231-actions-r4.json)繼續追查。以 `--through 20261231-r4` 與原始 progress-114.json 重播[逐席累計差異](architecture/atc3/progress-114-r4.json)。
+
+| 指標 | r3 | r4 |
+|---|---:|---:|
+| 一個以上研究夥伴 / 459 席 | 77 | 89 |
+| 三個以上 / 459 席 | 66 (14.38%) | 79 (17.21%) |
+| 三個以上且代表欄位相符 / 459 席 | 39 | 49 |
+| 三個以上 / 436 名稱 | 61 | 72 |
+| 三個以上 / 10 補充名稱 | 10 | 10 |
+
+新增名稱為 amlodipine、budesonide、enzalutamide、febuxostat、fentanyl、praziquantel、propranolol、tacrolimus、tamoxifen、topiramate、valsartan。Budesonide 及 tacrolimus 各有兩席。計數依成分，劑型與途徑須另核實。
+
+- PMID 31152598 的 voriconazole 併用研究中，緩釋及速放 tacrolimus 的 AUC 比各為 2.62 及 6.02。PMID 23438946 的 amlodipine 研究依 CYP3A5 表現型分層，不能互換試驗或外推軟膏。
+- PMID 25929560 同時報告 enzalutamide 作為受影響藥及誘導劑的兩種研究。抑制試驗報告母藥與活性代謝物的合計，誘導試驗分開記錄受質，包含 S-warfarin。不能合併推導其他併用組合。
+- PMID 2459525 血中濃度單位不一致，僅錄腎清除率。PMID 16097365 已有暴露研究，未用它回答肌病終點。PMID 31953533 中 fluconazole 組招募不足，PMID 14652237 的 quinidine 組僅有體外資料，皆未計入直接人體研究。

@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Add 39 study pairs from 30 papers, retaining formulation, genotype, sampling interval and metabolite distinctions. The three-partner count reaches 79 of 459 slots.
 - Replay changes for six Taiwan products. Track unreadable and unverified PDFs separately and keep methotrexate toxicity warnings visible alongside short-term clearance findings.
 - Add eight study pairs from seven papers. Distinguish IV lidocaine from patches and retain three noscapine articles without accessible endpoints as leads.
 - Check pharmacokinetic tables as well as interaction sections for 61 Taiwan exemplars. Add 24 comparisons and preserve discrepancies in peak concentrations for pitavastatin and quetiapine.

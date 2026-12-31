@@ -12,7 +12,9 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-最新圖譜 20261231-r3，清單 .cache/atc3/r3result.json。五組檢索 hits/r3-*.json。noscapine 三篇無摘要，全文收件只有存取通知。已重播五個新增席次與 M01A-3。索引以 r2 完整資料加 r3 差異重建。PDF 三份無文字，兩份未核實證號。下一輪按固定分母查 382 席尚無具名直接配對的成分及既有 1–2 位夥伴的成分。先讀 .cache/atc3/hits/r2-*.json 中尚未納入的研究，核對給藥實體、製劑與原始端點。資料版 2026.12.31.7，切勿用推算消除仿單差異。
+最新圖譜 20261231-r4，開發證據 2026.12.31.8。本機清單 .cache/atc3/r4result.json，沿用 6 份 r2 收件及 18 份新收件。13 席新增，12 份 TFDA 原件已取。先查 topiramate 清除率方向、febuxostat 的均值定義及各項給藥條件。
+
+先前圖譜 20261231-r3，清單 .cache/atc3/r3result.json。五組檢索 hits/r3-*.json。noscapine 三篇無摘要，全文收件只有存取通知。已重播五個新增席次與 M01A-3。索引以 r2 完整資料加 r3 差異重建。PDF 三份無文字，兩份未核實證號。下一輪按固定分母查 382 席尚無具名直接配對的成分及既有 1–2 位夥伴的成分。先讀 .cache/atc3/hits/r2-*.json 中尚未納入的研究，核對給藥實體、製劑與原始端點。資料版 2026.12.31.7，切勿用推算消除仿單差異。
 
 先前圖譜 20261231-r2，清單 .cache/atc3/r2result.json。29 組收件 hits/r2-*.json。九個新增品項及舊品項新研究已檢視。55 份收件在 .cache/atc3/pklabels，r2 第 11 節另列命中。8 個來源差異待查，含 PMID 27121674、16390352 兩份全文請求僅回存取通知。下一批先追 calcium acetate、chlorzoxazone、lidocaine、methotrexate、noscapine 的第三個具名夥伴，保留配方、代謝探針、途徑與未解研究限制。維持 459 席。
 
