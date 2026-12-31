@@ -157,3 +157,12 @@ def test_r9_ester_and_renal_association_still_need_direct_evidence():
     assert queue["records"]["PSEUDOEPHEDRINE HCL"]["needed"] == 1
     if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_r9c_recheck_keeps_pending_slots_visible():
+    patch = ROOT / "progress-114-r9c.json"
+    queue = M["read"](ROOT / "triage-114-r9c.json")
+    assert queue["records"] == M["read"](ROOT / "triage-114-r9b.json")["records"]
+    assert queue["patch_sha256"] == M["sha"](patch)
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["queue"](patch, Path(cache)) == queue

@@ -1,0 +1,109 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-r9c",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "r9-verapamil-doxo": {
+      "query": "(doxorubicin[tiab] OR adriamycin[tiab]) AND verapamil[tiab] AND (pharmacokinetic*[tiab] OR clearance[tiab] OR AUC[tiab]) AND (lung[tiab] OR interaction*[ti] OR verapamil[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 24,
+      "pmids": [
+        "9842986",
+        "7902089",
+        "9296319",
+        "23326571",
+        "1684909",
+        "20713040",
+        "30243090",
+        "3026675",
+        "8541114",
+        "7819028",
+        "20014242",
+        "7601572",
+        "10075058",
+        "9863159",
+        "8239532",
+        "1972771",
+        "8098017",
+        "8884813",
+        "1325177"
+      ],
+      "total": 19,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "7819028": {
+      "pmid": "7819028",
+      "title": "Pharmacokinetics of doxorubicin co-administered with high-dose verapamil.",
+      "year": "1995",
+      "doi": "10.1038/bjc.1995.27",
+      "abstract_sha256": "4300f7fec93c1103afd5b8fde6a2ea6d3af99743d41272583907ad5883fb805c",
+      "pmcid": "PMC2033454"
+    },
+    "3026675": {
+      "pmid": "3026675",
+      "title": "The effect of verapamil on the pharmacokinetics of adriamycin.",
+      "year": "1986",
+      "doi": "10.1007/BF00273394",
+      "abstract_sha256": "bd60166faedd828ead4ae84d38711c00d7fa43406ab1278dd709e720983e0d49"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "兩篇研究清除率結果不同。五人研究使用口服 verapamil，另一篇摘要未載其途徑，無法由仿單描述反推原研究給藥。",
+        "next_step": "追查兩篇原始劑量與途徑、AUC 及峰值原表，核對仿單所引兩項研究及統計方法。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "3026675": "小細胞肺癌合併多藥及口服 verapamil，峰值上升、清除率下降。",
+          "7819028": "17 名難治晚期腫瘤患者，高劑量 verapamil，與先前單藥報告相較無顯著差異。"
+        },
+        "variables": [
+          "口服或靜注及配方",
+          "癌別與合併化療",
+          "單藥對照來源",
+          "峰值或穩態濃度"
+        ],
+        "uncertainty": "兩篇研究清除率結果不同。五人研究使用口服 verapamil，另一篇摘要未載其途徑，無法由仿單描述反推原研究給藥。"
+      },
+      "pair": [
+        "verapamil",
+        "doxorubicin"
+      ],
+      "searches": [
+        "r9-verapamil-doxo"
+      ],
+      "findings": [
+        {
+          "pmid": "7819028",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "doxorubicin steady-state concentration and clearance",
+          "direction": "no_significant_change",
+          "observation": "17 名難治晚期腫瘤患者併用不同濃度高劑量 verapamil。與文獻單用 doxorubicin 相較，穩態濃度、全身清除率及尿排出量未見顯著差異，缺同人單藥對照。",
+          "pathways": [],
+          "measurements": {
+            "n": 17.0
+          }
+        },
+        {
+          "pmid": "3026675",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "doxorubicin peak and clearance during oral verapamil",
+          "direction": "mixed",
+          "observation": "五名小細胞肺癌患者接受含靜注 doxorubicin、etoposide、vincristine 與 cyclophosphamide 的療程。加口服 verapamil 後 doxorubicin 峰值及終端半衰期增加、清除率降低。摘要未列變化幅度，未見毒性增強不能排除風險。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0
+          }
+        }
+      ]
+    }
+  ]
+}

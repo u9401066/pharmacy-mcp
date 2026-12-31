@@ -649,7 +649,11 @@ def test_r7c_chinese_labels_do_not_split_the_antacid_or_merge_deaths():
 def test_r7c_injection_allows_distinct_verified_and_disputed_partners():
     result = M["lookup"]("BC25289209")
     assert result["route"] == "injection" and not result["clinical_transfer"]
-    assert set(result["study_urls"]) == {"carboplatin", "prednisone"}
+    _, previous = M["extend_review"](M["read"](M["locations"]("r7c")[2]), batch="r7c")
+    assert set(previous["seats"]["L01C-3"]["pairs"]) == {"carboplatin", "prednisone"}
+    assert set(result["study_urls"]) == {"carboplatin", "prednisone", "doxorubicin"}
+    assert result["pairs"]["doxorubicin"]["status"] == "different_conditions"
+    assert result["pairs"]["doxorubicin"]["locator"] == "11"
     held = result["withheld"]["ketoconazole"]
     assert len(held["pmids"]) == 7 and "15116057" in held["pmids"]
     assert held["status"] == "unresolved"
@@ -761,3 +765,76 @@ def test_r8_pending_product_requires_composition_and_route_to_add_a_study():
         doc["seats"]["J04A-3"]["ingredient_review"][field] = "0" * 64
         with pytest.raises(ValueError, match="ingredient basis"):
             M["extend_review"](doc, batch="r8b")
+
+
+def test_r9c_replay_keeps_route_dispute_on_both_products():
+    _, path, review = M["locations"]("r9c")
+    cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
+    if cache:
+        assert M["capture"](Path(cache), "r9c") == M["read"](path)
+    index, notes = M["extend_review"](
+        M["read"](review), Path(cache) if cache else None, "r9c"
+    )
+    assert index["snapshot"] == load_graph("20261231-r9c").snapshot
+    assert len(index["records"]) == 140
+    assert sum(len(v["captures"]) for v in index["records"].values()) == 137
+    rows = list(notes["seats"].values())
+    assert sum(len(v["pairs"]) for v in rows) == 209
+    assert sum(len(v["withheld"]) for v in rows) == 25
+    assert sum(len(v["pairs"]) >= 3 for v in rows) == 33
+    assert (
+        sum(
+            sum(p["status"] != "source_difference" for p in v["pairs"].values()) >= 3
+            for v in rows
+        )
+        == 31
+    )
+    for code, partner in (("BC19953100", "doxorubicin"), ("BC22712221", "verapamil")):
+        item = M["lookup"](code)
+        assert partner not in item["pairs"]
+        assert item["withheld"][partner]["pmids"] == ["3026675", "7819028"]
+        access = item["withheld_access"][partner]
+        assert access["3026675"][0]["response"] == "access_notice"
+        assert access["7819028"][0]["response"] == "references_only"
+        if src := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            for pmid in access:
+                receipt = M["fulltext_receipt"](
+                    Path(src) / f"review/full-{pmid}.json", pmid
+                )
+                assert receipt.items() <= access[pmid][0].items()
+    assert "colchicine" in M["lookup"]("BC19953100")["pairs"]
+    assert not M["lookup"]("AB47516100")["withheld_access"]
+    assert not M["withheld_access"]("unrelated", item)
+    bad = M["read"](review)
+    bad["seats"]["C08D-2"]["withheld"]["doxorubicin"]["section_sha256"] = "a" * 64
+    with pytest.raises(ValueError, match="mixed review"):
+        M["extend_review"](bad, batch="r9c")
+
+
+def test_r9c_salt_and_formulation_must_be_reviewed_even_with_matching_dose():
+    doc = M["read"](M["locations"]("r9c")[2])
+    for key in ("L01D-1", "G04B-2"):
+        bad = deepcopy(doc)
+        del bad["seats"][key]["ingredient_review"]
+        with pytest.raises(ValueError, match="injection|ingredient basis"):
+            M["extend_review"](bad, batch="r9c")
+    oxy = M["lookup"]("AC49153100")
+    assert (
+        oxy["form"] == "緩釋錠" and "未核實" in oxy["pairs"]["itraconazole"]["limits"]
+    )
+    assert M["lookup"]("BC22712221")["pairs"]["paclitaxel"]["pmid"] == "8874332"
+    assert M["lookup"]("BC22868238")["route"] == "pending"
+    for code in ("AC455521G0", "AC47788100"):
+        item = M["lookup"](code)
+        assert item["route"] == "oral" and not item["pairs"]
+        assert "長效注射" in item["next_step"]
+
+
+def test_references_are_not_results_even_with_a_successful_fulltext_status(tmp_path):
+    path = tmp_path / "refs.json"
+    path.write_text(
+        '{"tool":"get_fulltext","identifiers":{"pmid":"1"},"status":"complete","content":"citations","content_sections":[{"title":"Selected References","content":"citations"}]}'
+    )
+    assert M["fulltext_receipt"](path, "1")["response"] == "references_only"
+    path.write_text(path.read_text().replace("Selected References", "Methods"))
+    assert M["fulltext_receipt"](path, "1")["response"] == "preview_only"

@@ -28,8 +28,16 @@ RECHECK = ROOT / "source-recheck-q3b.json"
 RECEIPTS = ROOT / "q3-receipts.json"
 
 
-PREVIOUS = {"r3": "r2", "r4": "r3", "r5b": "r4", "r6": "r5b", "r7c": "r6", "r8b": "r7c"}
-LATEST = "r8b"
+PREVIOUS = {
+    "r3": "r2",
+    "r4": "r3",
+    "r5b": "r4",
+    "r6": "r5b",
+    "r7c": "r6",
+    "r8b": "r7c",
+    "r9c": "r8b",
+}
+LATEST = "r9c"
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -370,11 +378,18 @@ def fulltext_receipt(path, pmid):
     status = "unavailable"
     if body.casefold().startswith("not available for public api users"):
         status = "access_notice"
-    elif body and any(
-        (s.get("content") or "").strip()
-        for s in response.get("content_sections", []) or []
-    ):
-        status = "preview_only"
+    elif body:
+        headings = {
+            (s.get("title") or "").strip().casefold()
+            for s in response.get("content_sections", []) or []
+            if (s.get("content") or "").strip()
+        }
+        if headings:
+            status = (
+                "references_only"
+                if headings <= {"references", "selected references", "bibliography"}
+                else "preview_only"
+            )
     return {"sha256": SHA(path), "response": status}
 
 
@@ -477,6 +492,7 @@ def validate_case(key, row, case, identity, cache):
         "持續性藥效錠",
         "膠囊劑",
         "持續性藥效膜衣錠",
+        "緩釋錠",
     }
     injection = case["route"] == "injection" and row["form"] == "注射劑"
     if (
@@ -516,7 +532,17 @@ def validate_case(key, row, case, identity, cache):
         or not case.get("composition_sha256")
         or case.get("composition_sha256") != source["section_sha256"].get("1")
         or identity.get("cancelled")
-        or identity.get("ingredients") != [row["name"]]
+        or (
+            identity.get("ingredients") != [row["name"]]
+            and not (
+                row["identity"] == "review"
+                and identity.get("flags") == ["ingredient"]
+                and identity.get("forms") == [row["form"]]
+                and identity.get("ingredients") == [row["name"] + " HYDROCHLORIDE"]
+                and row["ingredient"].startswith(row["name"] + " HCL ")
+                and case.get("ingredient_review")
+            )
+        )
     ):
         raise ValueError("Unverified injection")
     if "title_review" in case:
@@ -675,13 +701,16 @@ def extend_review(document, cache=None, batch="r2"):
             or case["pairs"].keys() | stops.keys() != hits - known
         ):
             raise ValueError("Missing review")
-        if prior and not case["pairs"]:
+        if (
+            prior
+            and not case["pairs"]
+            and len(captures) == 1
+            and captures[0]["scope"] == "pdf_text"
+        ):
             # Append a newly disputed PDF hit without replacing older links.
             if (
                 not note
                 or case["route"] != note["route"]
-                or len(captures) != 1
-                or captures[0]["scope"] != "pdf_text"
                 or not stops
                 or set(case) != {"route", "next_step", "pairs", "withheld"}
             ):
@@ -714,7 +743,9 @@ def extend_review(document, cache=None, batch="r2"):
                         raise ValueError("Wrong disputed PDF section")
             note["withheld"].update(stops)
             continue
-        if not case["pairs"]:
+        # New disputes on a previously reviewed HTML label must pass the same
+        # product, route and section checks as a mixed addition below.
+        if not case["pairs"] and not prior:
             if (
                 not {"pairs", "next_step", "route"}
                 <= case.keys()
@@ -870,6 +901,42 @@ def extend_review(document, cache=None, batch="r2"):
     return index, {"index_sha256": document["index_sha256"], "seats": notes["seats"]}
 
 
+ACCESS_LOGS = (("r9c-access.json", "r9c-receipts.json"),)
+
+
+def withheld_access(name, review):
+    """Return access receipts only for papers still held on this specific pair."""
+    result = {}
+    disputed = {
+        tuple(sorted((name.casefold(), partner))): partner
+        for partner, stop in review["withheld"].items()
+        if stop["status"] == "unresolved"
+    }
+    if not disputed:
+        return result
+    for path, receipt in ACCESS_LOGS:
+        log = read(ROOT / path)
+        partner = disputed.get(tuple(log["pair"]))
+        if partner is None:
+            continue
+        receipts = ROOT / receipt
+        if log["receipts_sha256"] != SHA(receipts):
+            raise ValueError("Stale access receipt")
+        search = read(receipts)[log["search"]]
+        if not log["papers"].keys() <= set(search["pmids"]):
+            raise ValueError("Unretrieved access record")
+        for pmid in review["withheld"][partner]["pmids"]:
+            if pmid in log["papers"]:
+                result.setdefault(partner, {}).setdefault(pmid, []).append(
+                    {
+                        **log["papers"][pmid],
+                        "search": log["search"],
+                        "search_observed": search["observed"],
+                    }
+                )
+    return result
+
+
 def lookup(code):
     index, notes = extend_review(read(locations(LATEST)[2]), batch=LATEST)
     records = index["records"]
@@ -895,6 +962,7 @@ def lookup(code):
             for partner, link in review["pairs"].items()
         },
         "source_followups": followups(k, review),
+        "withheld_access": withheld_access(item["name"], review),
         "evidence_scope": "research_only",
         "clinical_transfer": False,
         "approved_label_version": None,

@@ -1,0 +1,33 @@
+{
+  "r9-verapamil-doxo": {
+    "id": "r9-verapamil-doxo",
+    "q": "(doxorubicin[tiab] OR adriamycin[tiab]) AND verapamil[tiab] AND (pharmacokinetic*[tiab] OR clearance[tiab] OR AUC[tiab]) AND (lung[tiab] OR interaction*[ti] OR verapamil[ti]) AND humans[mh] NOT review[pt]",
+    "limit": 24,
+    "name": "r9-verapamil-doxo",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "bc25071d7685928fe66c38838ede370d6f12eaa32733685c10b20e1bef4b3959",
+    "total": 19,
+    "pmids": [
+      "9842986",
+      "7902089",
+      "9296319",
+      "23326571",
+      "1684909",
+      "20713040",
+      "30243090",
+      "3026675",
+      "8541114",
+      "7819028",
+      "20014242",
+      "7601572",
+      "10075058",
+      "9863159",
+      "8239532",
+      "1972771",
+      "8098017",
+      "8884813",
+      "1325177"
+    ]
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "index_sha256": "e20d12218f8a77e23a4444713fdc1ba1388d0ea519ad86b0804dd1767448d57d",
+  "prior_sha256": "d7b9aa7fdfbfd183de040661503f11294a57ec6cf33d4cc9b8fe06d4b0a92a43",
+  "seats": {
+    "A04A-3": {
+      "code": "BC23986100",
+      "permit": "衛署藥輸字第023986號",
+      "form": "膠囊劑",
+      "ingredient": "APREPITANT 125 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "07447dc63b1b31be041418a18d95f0073d6a49954f2f4dc50e923b5c823216c1",
+      "section_sha256": "26faf01071d3a9173c8c1ac883d79fec08dd79e0f7c2160b1da0ae8856b20ec9",
+      "pairs": {
+        "cyclophosphamide": {
+          "pmid": "22245954",
+          "pmids": [
+            "22245954"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單記載試驗合用未因潛在交互作用調整化療用量，仍提示留意。18 人試驗原形藥 AUC 比 1.23、活性代謝物 0.98，未據此證實療效或支持調量。",
+          "locator": "7",
+          "section_sha256": "26faf01071d3a9173c8c1ac883d79fec08dd79e0f7c2160b1da0ae8856b20ec9"
+        }
+      }
+    },
+    "A10B-2": {
+      "code": "BC226711G0",
+      "permit": "衛署藥輸字第022671號",
+      "form": "錠劑",
+      "ingredient": "GLIMEPIRIDE 2 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "9ebd9a06bb83dd033de7a371ed515b843d51da7a835e059496410793b6b684d5",
+      "section_sha256": "f25e17f5b0e46027abcc1d666aea520e04d8bfea4eca375a36f9457f7ba28ffb",
+      "pairs": {
+        "colesevelam": {
+          "pmid": "24019110",
+          "pmids": [
+            "24019110"
+          ],
+          "status": "direction_only",
+          "limits": "第 7 節提示結合而影響吸收。單次交叉研究同服總暴露降 18%，glimepiride 先服四小時未見同樣降幅。不能反轉順序或推論降血糖幅度。",
+          "locator": "7",
+          "section_sha256": "f25e17f5b0e46027abcc1d666aea520e04d8bfea4eca375a36f9457f7ba28ffb"
+        }
+      }
+    },
+    "B05X-2": {
+      "route": "pending",
+      "next_step": "此代表為注射劑，ATC 與成分欄位需核實。第 7 節無資訊，不能套用口服交叉或胃內灌注試驗。",
+      "pairs": {}
+    },
+    "C01D-2": {
+      "route": "oral",
+      "next_step": "健保原欄位 MONONITRTATE 拼字待查，第 1 節載 isosorbide-5-mononitrate 20 mg。第 7 節的降壓藥類別不能自動配對。另有 PMID 10898408 顯示併 sildenafil 降壓增強且不可併用，勿因缺少具名命中推定安全。",
+      "pairs": {}
+    },
+    "C01D-3": {
+      "route": "oral",
+      "next_step": "第 1 節載稀釋物 40 mg 相當於 isosorbide dinitrate 10 mg。第 7 節僅見類別警示。查具名引文，不套用單硝酸鹽研究。",
+      "pairs": {}
+    },
+    "C08D-2": {
+      "code": "BC19953100",
+      "permit": "衛署藥輸字第019953號",
+      "form": "持續性藥效錠",
+      "ingredient": "VERAPAMIL HCL 240 MG",
+      "route": "oral",
+      "locator": "7",
+      "sha256": "a448acd8ccc992c1f8bcd7b489bb034ef6a5f3666db5b2a7f9fbefe49332538a",
+      "section_sha256": "caf0bf9f6ae31a64cb465cfc1e593b7ca7a9a93cda3910eda2cf582d45b98e4b",
+      "next_step": "查口服及靜注 verapamil 的原始藥動表與引用文獻。",
+      "pairs": {},
+      "withheld": {
+        "doxorubicin": {
+          "status": "unresolved",
+          "pmids": [
+            "3026675",
+            "7819028"
+          ],
+          "reason": "Verapamil 的仿單按口服與靜注分列，doxorubicin 仿單提示濃度可能增加。五人研究口服 verapamil 後峰值提高，另篇 17 人高劑量研究未見顯著變化，摘要不足以確認後者途徑。",
+          "next_step": "核實兩篇的 verapamil 劑型、輸注時序及對照來源。藥動差異未解，不能撤去仿單警示。",
+          "section_sha256": "caf0bf9f6ae31a64cb465cfc1e593b7ca7a9a93cda3910eda2cf582d45b98e4b"
+        }
+      }
+    },
+    "C09C-2": {
+      "code": "BC25005100",
+      "permit": "衛署藥輸字第025005號",
+      "form": "膜衣錠",
+      "ingredient": "OLMESARTAN MEDOXOMIL 40 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "11",
+      "sha256": "bac004917df15a94d515e7c954b7bbe65b02d158bc8ef703437373eea4442d6e",
+      "section_sha256": "ac652428d3491e7888881c23084affe812ab33487311b8008267539d9f181938",
+      "pairs": {
+        "colesevelam": {
+          "pmid": "24019110",
+          "pmids": [
+            "24019110"
+          ],
+          "status": "different_conditions",
+          "limits": "第 11 節以 olmesartan medoxomil 40 mg 與 colesevelam hydrochloride 3750 mg 同服，活性 olmesartan AUC 降 39%、峰值降 28%。前驅藥先服四小時分別降 15% 及 4%。摘要僅核實同服總暴露降 39% 及先服影響減弱，不換算本品強度。",
+          "locator": "11",
+          "section_sha256": "ac652428d3491e7888881c23084affe812ab33487311b8008267539d9f181938"
+        }
+      }
+    },
+    "G03D-3": {
+      "route": "oral",
+      "next_step": "本品為 medroxyprogesterone acetate 5 mg 口服錠。第 7 節無資訊，現有長效注射避孕研究不得移植至此口服劑型。查相同途徑與適應症研究。",
+      "pairs": {}
+    },
+    "L02A-2": {
+      "route": "oral",
+      "next_step": "本品為 medroxyprogesterone acetate 500 mg 口服錠。第 7 節無資訊，現有長效注射避孕研究不得移植至此口服劑型。查相同途徑與適應症研究。",
+      "pairs": {}
+    },
+    "G04B-2": {
+      "code": "AC49153100",
+      "permit": "衛署藥製字第049153號",
+      "form": "緩釋錠",
+      "ingredient": "OXYBUTYNIN CHLORIDE (=OXIBUTININA HCL=OXYBUTYNIN H 5 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "550974448c7cdfb804486b7e9e0562bf1450d730e2f4f625cbe1c886fb67ceda",
+      "section_sha256": "29d6b911d5777a76570004d204a461226865ca50fbc94b77d65a76ee1b677207",
+      "pairs": {
+        "itraconazole": {
+          "pmid": "9272412",
+          "pmids": [
+            "9272412"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單提示 CYP3A4 抑制劑可能增加暴露。健康人單次 5 mg 研究峰值與 AUC 約兩倍，活性代謝物未見顯著改變。摘要未核實為此緩釋製劑。",
+          "locator": "7",
+          "section_sha256": "29d6b911d5777a76570004d204a461226865ca50fbc94b77d65a76ee1b677207"
+        }
+      },
+      "ingredient_review": {
+        "registered": [
+          "OXYBUTYNIN CHLORIDE (EQ TO OXIBUTININA HCL )"
+        ],
+        "section_sha256": "3e3e7960915ae607e3d6492bffc1b6b765ce3f6ca1f868f83a7fe55f89b96158",
+        "administration_sha256": "5cdd46001ac883754efb8e57502c9ca96eced0c3074b50941a099295724a1603",
+        "basis": "健保欄位末端截斷。第 1 節明列每粒緩釋錠 oxybutynin chloride 5 mg，第 3 節載每日一次整錠吞服。僅據首段鹽名與本證號核對。"
+      }
+    },
+    "J01C-1": {
+      "route": "oral",
+      "next_step": "三水合物與活性量須按證號核對。交互作用欄無資訊，查 500 mg 口服製劑的抑酸、採樣與原始清除率資料。",
+      "pairs": {}
+    },
+    "J02A-1": {
+      "code": "AB46283100",
+      "permit": "衛署藥製字第046283號",
+      "form": "膠囊劑",
+      "ingredient": "ITRACONAZOLE 100 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "2ca60365f87bb8d7028195bb5f284895f94b232939cd5dd04baf7907b6dc5b58",
+      "section_sha256": "dcf76248394f70f4e342b745a83a43937e83bd33f0afe6bccd7ade4d01b10b53",
+      "pairs": {
+        "oxybutynin": {
+          "pmid": "9272412",
+          "pmids": [
+            "9272412"
+          ],
+          "status": "direction_only",
+          "limits": "第 7 節提示 oxybutynin 濃度增加。雙盲交叉研究先用 itraconazole 200 mg 四天，單次 oxybutynin 5 mg 暴露約加倍，活性代謝物無顯著變化。",
+          "locator": "7",
+          "section_sha256": "dcf76248394f70f4e342b745a83a43937e83bd33f0afe6bccd7ade4d01b10b53"
+        }
+      }
+    },
+    "L01C-3": {
+      "code": "BC25289209",
+      "permit": "衛署藥輸字第025289號",
+      "form": "注射劑",
+      "ingredient": "DOCETAXEL 20 MG/ML",
+      "route": "injection",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "11",
+      "sha256": "de77e7a9712ee198435418f20ce1c490bac3e3cad62995d8fe4d7e38452bfca3",
+      "section_sha256": "bb498dc7d0dd372db49c8ae9ef3eb08e3f96563a09247f0896af85d3b2f0dbb8",
+      "pairs": {
+        "doxorubicin": {
+          "pmid": "14749894",
+          "pmids": [
+            "14749894"
+          ],
+          "status": "different_conditions",
+          "limits": "第 11 節列 doxorubicin 清除率及 doxorubicinol 濃度未受影響。九名合用 docetaxel 者的研究採聚乙二醇化脂質體，總 doxorubicin AUC 平均升 12%。製劑與終點不同，無法判定同條件的差異。",
+          "locator": "11",
+          "section_sha256": "bb498dc7d0dd372db49c8ae9ef3eb08e3f96563a09247f0896af85d3b2f0dbb8"
+        }
+      },
+      "administration_sha256": "cab2eb6d0c238ec10ebd0e81cc3e1f60048a5bf1409bdffa316ce575ccd78e9a",
+      "composition_sha256": "46aa9137ccc7caee9dba85182ac47609cd9f762ea82379e633c8e8775ed23869"
+    },
+    "L01D-1": {
+      "code": "BC22712221",
+      "permit": "衛署藥輸字第022712號",
+      "form": "注射劑",
+      "ingredient": "DOXORUBICIN HCL 2 MG/ML",
+      "route": "injection",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "2a0c2a7f3d68eabdd8589752b0ced2a3febf26664ef1e736a35335062b97dcbc",
+      "section_sha256": "ac36eb0e68de591f25b5bc4d72aa48fee668a1a74ec775aef063ac07fa7398e0",
+      "pairs": {
+        "paclitaxel": {
+          "pmid": "8874332",
+          "pmids": [
+            "8874332"
+          ],
+          "status": "direction_only",
+          "limits": "仿單提示 paclitaxel 先用可使 doxorubicin 或代謝物濃度上升。八人取樣完整的順序比較，先輸注 paclitaxel 24 小時再輸注 doxorubicin 48 小時，後者輸注末濃度升 70%。不可用脂質體研究的 AUC 代替。",
+          "locator": "7",
+          "section_sha256": "ac36eb0e68de591f25b5bc4d72aa48fee668a1a74ec775aef063ac07fa7398e0"
+        }
+      },
+      "administration_sha256": "59c802871300325166d04808ee36e231b106ef70cf2dc3032e97677736175d61",
+      "composition_sha256": "ee0397c5507ae3aa4a78a0d260505041518078bc6130e935df6f947e6fe808c7",
+      "ingredient_review": {
+        "registered": [
+          "DOXORUBICIN HYDROCHLORIDE"
+        ],
+        "section_sha256": "ee0397c5507ae3aa4a78a0d260505041518078bc6130e935df6f947e6fe808c7",
+        "administration_sha256": "59c802871300325166d04808ee36e231b106ef70cf2dc3032e97677736175d61",
+        "basis": "健保 HCL 2 mg/mL，藥證與第 1 節均列 doxorubicin hydrochloride。10 mg/5 mL、20 mg/10 mL、50 mg/25 mL 同濃度。第 3 節載靜注，非脂質體。"
+      },
+      "withheld": {
+        "verapamil": {
+          "status": "unresolved",
+          "pmids": [
+            "3026675",
+            "7819028"
+          ],
+          "reason": "Verapamil 的仿單按口服與靜注分列，doxorubicin 仿單提示濃度可能增加。五人研究口服 verapamil 後峰值提高，另篇 17 人高劑量研究未見顯著變化，摘要不足以確認後者途徑。",
+          "next_step": "核實兩篇的 verapamil 劑型、輸注時序及對照來源。藥動差異未解，不能撤去仿單警示。",
+          "section_sha256": "ac36eb0e68de591f25b5bc4d72aa48fee668a1a74ec775aef063ac07fa7398e0"
+        }
+      }
+    },
+    "N01A-2": {
+      "route": "pending",
+      "next_step": "未唯一對應 propofol 10 mg/mL 的許可證，先核對代碼期間、乳劑配方及藥證。不得以麻醉研究推估個別劑量。",
+      "pairs": {}
+    },
+    "R05D-1": {
+      "route": "oral",
+      "next_step": "本品為 dextromethorphan hydrobromide 30 mg 錠，第 7 節無資訊。續查同鹽型 CYP2D6 研究及代謝表型，尿液比值不能代替血中濃度。",
+      "pairs": {}
+    },
+    "R06A-1": {
+      "code": "BC230161G0",
+      "permit": "衛署藥輸字第023016號",
+      "form": "錠劑",
+      "ingredient": "FEXOFENADINE HYDROCHLORIDE 60 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "9da82eda60d3ce63422ca1df69d92a57602b94289391dab58f7e240bf8e069c5",
+      "section_sha256": "8cc9687edce2999b4d3aadfb8a7882999d858d3ca0fb24ee56873c3b8f74066d",
+      "pairs": {
+        "erythromycin": {
+          "pmid": "10444240",
+          "pmids": [
+            "10444240"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單與研究均未見合用 erythromycin 時 QTc 顯著增加。仿單另載 fexofenadine HCl 120 mg 每日兩次，合用峰值增 82%、AUC 增 109%。研究摘要僅核實心電圖結果，不外推本品 60 mg 劑量或排除風險。",
+          "locator": "7",
+          "section_sha256": "8cc9687edce2999b4d3aadfb8a7882999d858d3ca0fb24ee56873c3b8f74066d"
+        },
+        "ketoconazole": {
+          "pmid": "10444240",
+          "pmids": [
+            "10444240"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單與研究均未見合用 ketoconazole 時 QTc 顯著增加。仿單另載 fexofenadine HCl 120 mg 每日兩次，合用峰值增 135%、AUC 增 164%。研究摘要僅核實心電圖結果，不外推本品 60 mg 劑量或排除風險。",
+          "locator": "7",
+          "section_sha256": "8cc9687edce2999b4d3aadfb8a7882999d858d3ca0fb24ee56873c3b8f74066d"
+        }
+      }
+    }
+  }
+}

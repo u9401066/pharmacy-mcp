@@ -174,6 +174,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("r7c", ("r7c",), 2, 4),
         ("r8", ("r8", "r8b"), 28, 65),
         ("r9", ("r9", "r9b"), 37, 49),
+        ("r9c", ("r9c",), 1, 2),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -485,3 +486,22 @@ def test_r9_replay_excludes_esters_surveillance_and_mixed_endpoints():
     assert "ranitidine" not in evidence["AMOXICILLIN"]["after"]
     assert evidence["ISOSORBIDE MONONITRATE"]["after"]["sildenafil"] == ["10898408"]
     assert "sildenafil" not in evidence["ISOSORBIDE DINITRATE"]["after"]
+
+
+def test_r9c_discards_a_previously_direct_pair_after_the_route_recheck():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    old = READ(ROOT / "progress-114-r9b.json")
+    new = READ(ROOT / "progress-114-r9c.json")
+    assert new.pop("prior_sha256") == M["sha"](base)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), new["through"], READ(ROOT / "follow-114.json")
+    )
+    for field in ("receipts_sha256", "follow_sha256"):
+        current[field] = prior[field]
+    assert M["delta"](prior, current) == new
+    assert old["counts"] == new["counts"]
+    for name, partner in (("VERAPAMIL", "doxorubicin"), ("DOXORUBICIN", "verapamil")):
+        assert old["evidence"][name]["after"][partner] == ["7819028"]
+        assert partner not in current["evidence"][name]["after"]
+        assert current["evidence"][name]["held"][partner] == ["3026675", "7819028"]

@@ -603,3 +603,26 @@ python scripts/atc3_product_evidence.py lookup BC19918100
 python scripts/atc3_progress.py report docs/architecture/atc3/screen-114.json /tmp/atc3-r9b.json --through 20261231-r9b --follow docs/architecture/atc3/follow-114.json --prior docs/architecture/atc3/progress-114.json
 python scripts/atc3_triage.py docs/architecture/atc3/progress-114-r9b.json .cache/atc3 /tmp/triage-r9b.json
 ```
+
+### r9c 由台灣仿單追回研究差異
+
+[回查 19 筆](architecture/atc3/r9c-receipts.json)補入 [PMID 3026675](https://pubmed.ncbi.nlm.nih.gov/3026675/)。五名小細胞肺癌患者合用口服 verapamil 後 doxorubicin 峰值升高、清除率降低。[PMID 7819028](https://pubmed.ncbi.nlm.nih.gov/7819028/) 比較 17 名難治腫瘤患者和既有單藥資料，未見顯著改變。台灣 verapamil 仿單按口服及靜注分開描述，不能由此確認論文的途徑。兩篇均僅依摘要核讀。[全文請求](architecture/atc3/r9c-access.json)分別取得存取限制通知與參考文獻清單，均未核實方法或數值原表。
+
+[圖譜](architecture/audits/ddi-20261231-r9c.json)維持 592 對，498 → 499 篇。此對由直接研究轉為待查，兩名代表仍有至少三位其他夥伴。[140/459 席](architecture/atc3/progress-114-r9c.json)與[未達標 319 席](architecture/atc3/triage-114-r9c.json)不變。額外十名仍達門檻。模擬無法補上未核實的途徑，故未啟動四庫推算。
+
+[37 席異動](architecture/atc3/product-114-r9c.json)含 12 席新代表及 25 席既有代表。137 份仿單收件有 28 件交互作用欄無資訊。[仿單與研究對照](architecture/atc3/product-114-r9c-review.json)由 200 增至 209 項，其中 14 項來源差異，另有 25 項命中暫停。有至少三項對照者 30 → 33 席，排除來源差異後 28 → 31 席（31/459，6.75%），仍須核對研究條件。
+
+| 健保碼 | 可重播判讀 |
+|---|---|
+| BC22712221、BC19953100 | 兩端均在 `withheld` 保留兩篇研究，`withheld_access` 區分全文回應。Doxorubicin 鹽酸鹽注射劑另對照 paclitaxel 的輸注順序，保留成分旗標。 |
+| BC25005100 | 仿單第 11 節分列同服與前驅藥先服四小時。原始摘要僅核實同服暴露降 39% 及先服時影響減弱。 |
+| AC49153100 | 口服緩釋 oxybutynin 依成分及用法兩節核對，未確認 itraconazole 研究的受試劑型。 |
+| AC455521G0、AC47788100 | 5 mg 與 500 mg 口服錠均不套用長效注射研究。 |
+| BC22868238、AC27456238 | Propofol 未唯一對應藥證，碳酸氫鈉注射劑的 ATC 及成分待核，不套用口服研究。 |
+
+```sh
+python scripts/atc3_progress.py report docs/architecture/atc3/screen-114.json /tmp/atc3-r9c.json --through 20261231-r9c --follow docs/architecture/atc3/follow-114.json --prior docs/architecture/atc3/progress-114.json
+python scripts/atc3_triage.py docs/architecture/atc3/progress-114-r9c.json .cache/atc3 /tmp/triage-r9c.json
+python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/product-r9c.json --batch r9c
+python scripts/atc3_product_evidence.py lookup BC22712221
+```
