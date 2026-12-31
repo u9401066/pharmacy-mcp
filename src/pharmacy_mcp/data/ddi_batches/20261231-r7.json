@@ -1,0 +1,1491 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-r7",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "r7-riociguat": {
+      "query": "riociguat[ti] AND (sildenafil[tiab] OR aspirin[tiab] OR acetylsalicylic[tiab] OR omeprazole[tiab] OR ketoconazole[tiab] OR clarithromycin[tiab] OR antacid*[tiab] OR contraceptive*[tiab] OR PATENT PLUS[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 24,
+      "pmids": [
+        "33773120",
+        "34528477",
+        "26688897",
+        "29099661",
+        "36286873",
+        "29364918",
+        "27162627",
+        "36533232",
+        "27193179",
+        "27162626",
+        "30182153",
+        "27162625",
+        "29470642",
+        "30661547",
+        "27887774",
+        "32728421",
+        "29511676",
+        "28652963",
+        "25657022",
+        "27162633",
+        "31025569",
+        "26320288",
+        "27140341",
+        "30017517"
+      ],
+      "total": 31,
+      "warnings": []
+    },
+    "r7-lng": {
+      "query": "levonorgestrel[ti] AND (efavirenz[ti] OR carbamazepine[ti] OR rifampicin[ti] OR rifampin[ti] OR ritonavir[ti] OR dolutegravir[ti]) AND (pharmacokinetic*[tiab] OR exposure[tiab] OR concentrations[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 22,
+      "pmids": [
+        "22536010",
+        "34328253",
+        "25393993",
+        "28831309",
+        "36641094",
+        "36787829",
+        "33364598",
+        "29365101",
+        "37306344",
+        "28187506",
+        "26646680",
+        "39204395"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "r7-ampicillin": {
+      "query": "ampicillin[ti] AND (probenecid[tiab] OR antacid*[tiab] OR clavulan*[tiab] OR allopurinol[tiab] OR sulbactam[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR absorption[tiab] OR rash[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "1759832",
+        "8438948",
+        "10223940",
+        "2746851",
+        "3220007",
+        "2746850",
+        "2338029",
+        "33314138",
+        "18501431",
+        "26521833",
+        "3220008",
+        "41519407",
+        "23904004",
+        "8020088",
+        "6825385",
+        "2746849",
+        "36853585",
+        "6458626",
+        "22644082",
+        "24102758"
+      ],
+      "total": 50,
+      "warnings": []
+    },
+    "r7-pramipexole": {
+      "query": "pramipexole[ti] AND (cimetidine[tiab] OR levodopa[tiab] OR amantadine[tiab] OR interaction*[tiab]) AND (pharmacokinetic*[tiab] OR clearance[tiab] OR concentration*[tiab] OR pharmacodynamic*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "26360835",
+        "10227583",
+        "8665547",
+        "21687007",
+        "1685123",
+        "39490461",
+        "30013321",
+        "16407457",
+        "12011296",
+        "16802163",
+        "21654875",
+        "27488420",
+        "41168602",
+        "32413715",
+        "40743132",
+        "12499509",
+        "41401910"
+      ],
+      "total": 17,
+      "warnings": []
+    },
+    "r7-magoxide": {
+      "query": "\"magnesium oxide\"[tiab] AND (absorption[tiab] OR interaction*[tiab] OR bioavailability[tiab]) AND (drug*[tiab] OR pharmacokinetic*[tiab] OR concentration*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 24,
+      "pmids": [
+        "29630135",
+        "30643405",
+        "23003923",
+        "30018220",
+        "27987753",
+        "28458356",
+        "11291056",
+        "11448052",
+        "10974394",
+        "24820768",
+        "29479853",
+        "15054997",
+        "36251",
+        "31415561",
+        "27539441",
+        "21656360",
+        "12145998",
+        "30382297",
+        "22895810",
+        "22351498",
+        "31155577",
+        "35655014",
+        "4032271",
+        "7836622"
+      ],
+      "total": 42,
+      "warnings": []
+    },
+    "r7-zinc-pk": {
+      "query": "zinc[ti] AND (tetracycline*[ti] OR ciprofloxacin[ti] OR doxycycline[ti] OR quinolone*[ti] OR penicillamine[ti] OR cephale*[ti] OR norfloxacin[ti]) AND (absorption[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "22023069",
+        "1732476",
+        "36240965",
+        "786686",
+        "996681",
+        "7282103",
+        "7441655",
+        "31757447",
+        "6720176",
+        "2610494",
+        "19913957",
+        "4096307",
+        "20599502",
+        "24670353",
+        "38114024",
+        "39068835"
+      ],
+      "total": 16,
+      "warnings": []
+    },
+    "r7-acyclovir": {
+      "query": "(acyclovir[ti] OR aciclovir[ti]) AND (probenecid[tiab] OR cimetidine[tiab] OR mycophenolate[tiab] OR zidovudine[tiab] OR theophylline[tiab] OR lithium[tiab] OR ciprofloxacin[tiab]) AND (pharmacokinetic*[tiab] OR interaction*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 22,
+      "pmids": [
+        "7103460",
+        "11796358",
+        "8017721",
+        "1803995",
+        "1979522",
+        "17329857",
+        "15244498",
+        "2574006",
+        "31341258",
+        "10945832",
+        "38485347",
+        "35112329",
+        "26899973",
+        "12604532",
+        "41459673",
+        "2964805",
+        "8726608",
+        "8996645",
+        "41063629"
+      ],
+      "total": 19,
+      "warnings": []
+    },
+    "r7-spironolactone": {
+      "query": "spironolactone[ti] AND (digoxin[ti] OR trimethoprim[ti] OR aspirin[ti] OR enalapril[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 24,
+      "pmids": [
+        "6734052",
+        "6575127",
+        "25646289",
+        "761378",
+        "1606994",
+        "32798059",
+        "1623802",
+        "679595",
+        "2191586",
+        "18159900",
+        "11861441",
+        "598949",
+        "7211855",
+        "21911446",
+        "21089173",
+        "22628228",
+        "16842666",
+        "18824952",
+        "2655203",
+        "3396618",
+        "2305425",
+        "639280",
+        "26075778",
+        "3617160"
+      ],
+      "total": 45,
+      "warnings": []
+    },
+    "r7-ramipril": {
+      "query": "ramipril[ti] AND (aspirin[ti] OR indomethacin[ti] OR hydrochlorothiazide[ti] OR telmisartan[ti]) AND (combination[tiab] OR interaction*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 22,
+      "pmids": [
+        "18378520",
+        "27881888",
+        "27435392",
+        "17113349",
+        "24191305",
+        "21740829",
+        "12164885",
+        "21357827",
+        "23623755",
+        "15155118",
+        "22829023",
+        "1725034",
+        "21947289",
+        "17584560",
+        "16222899",
+        "18712142",
+        "8385183",
+        "18707986",
+        "22515416",
+        "22495138",
+        "19301691",
+        "8416760"
+      ],
+      "total": 42,
+      "warnings": []
+    },
+    "r7-docetaxel-pk": {
+      "query": "docetaxel[ti] AND (pharmacokinetic*[ti] OR interaction*[ti] OR disposition[ti] OR clearance[ti]) AND (prednisone[ti] OR ritonavir[ti] OR enzalutamide[ti] OR capecitabine[ti] OR carboplatin[ti] OR cisplatin[ti] OR gemcitabine[ti] OR doxorubicin[ti] OR midazolam[ti] OR dexamethasone[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 24,
+      "pmids": [
+        "30680523",
+        "29981409",
+        "15075667",
+        "24744161",
+        "11680814",
+        "33536797",
+        "30737835",
+        "11551423",
+        "33649517",
+        "33744986",
+        "31595980",
+        "12721251",
+        "14749894",
+        "16115937",
+        "12576465",
+        "25788133",
+        "15812395",
+        "15856233",
+        "11206274",
+        "17936723",
+        "36119522",
+        "15254059",
+        "11561784",
+        "17876342"
+      ],
+      "total": 48,
+      "warnings": []
+    },
+    "r7-docetaxel": {
+      "query": "docetaxel[ti] AND (ketoconazole[tiab] OR ritonavir[tiab] OR dexamethasone[tiab] OR predni*[tiab] OR capecitabine[tiab] OR enzalutamide[tiab]) AND (pharmacokinetic*[tiab] OR interaction*[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 22,
+      "pmids": [
+        "35405085",
+        "28753384",
+        "17256132",
+        "37071764",
+        "31412002",
+        "17645829",
+        "9440742",
+        "10071290",
+        "24211163",
+        "15133628",
+        "24705980",
+        "31497882",
+        "30773204",
+        "21505085",
+        "25556680",
+        "31217201",
+        "18585841",
+        "26499900",
+        "29031170",
+        "14584067",
+        "20430905",
+        "23000202"
+      ],
+      "total": 75,
+      "warnings": []
+    },
+    "r7-chloramphenicol": {
+      "query": "chloramphenicol[ti] AND (acetaminophen[tiab] OR paracetamol[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "12542347",
+        "3789791",
+        "3674933",
+        "3566335",
+        "476439",
+        "4009329",
+        "31168942",
+        "3376176",
+        "2713219",
+        "2864679",
+        "3444948"
+      ],
+      "total": 11,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "27162627": {
+      "pmid": "27162627",
+      "title": "Pharmacokinetic interaction of riociguat with ketoconazole, clarithromycin, and midazolam.",
+      "year": "2016",
+      "doi": "10.1086/685016",
+      "abstract_sha256": "9d785bde2f3e27bc0f7fe94155ced0aad9ed75ad987a78e1ddbd15038e37e979",
+      "pmcid": "PMC4860537"
+    },
+    "27162626": {
+      "pmid": "27162626",
+      "title": "Effects of omeprazole and aluminum hydroxide/magnesium hydroxide on riociguat absorption.",
+      "year": "2016",
+      "doi": "10.1086/682228",
+      "abstract_sha256": "395a06131582609356a49bc0ef277f39bb2f938efd103f64bd8af28526afda38",
+      "pmcid": "PMC4860530"
+    },
+    "27162625": {
+      "pmid": "27162625",
+      "title": "Riociguat (BAY 63-2521) and aspirin: a randomized, pharmacodynamic, and pharmacokinetic interaction study.",
+      "year": "2016",
+      "doi": "10.1086/685014",
+      "abstract_sha256": "6cb58e28b8566637bcde26d2cbd1106bdbd3400950497788cbe44c81d7dfec61",
+      "pmcid": "PMC4860533"
+    },
+    "25657022": {
+      "pmid": "25657022",
+      "title": "PATENT PLUS: a blinded, randomised and extension study of riociguat plus sildenafil in pulmonary arterial hypertension.",
+      "year": "2015",
+      "doi": "10.1183/09031936.00105914",
+      "abstract_sha256": "fa472ef9f0a5d806fc6984b33d9bd4d3b0d938c25e6ecd4ac7a15ad9156ba773"
+    },
+    "27162633": {
+      "pmid": "27162633",
+      "title": "Pharmacokinetic interaction study between riociguat and the combined oral contraceptives levonorgestrel and ethinylestradiol in healthy postmenopausal women.",
+      "year": "2016",
+      "doi": "10.1086/685428",
+      "abstract_sha256": "c5bbcbde771cfdb4eaad0baccfeb391cf089025750967e25116b71dfff8c83b0",
+      "pmcid": "PMC4860538"
+    },
+    "36641094": {
+      "pmid": "36641094",
+      "title": "Pharmacokinetics of dose-adjusted levonorgestrel emergency contraception combined with efavirenz-based antiretroviral therapy or rifampicin-containing tuberculosis regimens.",
+      "year": "2023",
+      "doi": "10.1016/j.contraception.2023.109951",
+      "abstract_sha256": "e185d3ede0ef441b92542a889bd4b34e2dfba0f860bb5e51666be7c1bcec8b5b",
+      "pmcid": "PMC10187685"
+    },
+    "26646680": {
+      "pmid": "26646680",
+      "title": "Unintended Pregnancies Observed With Combined Use of the Levonorgestrel Contraceptive Implant and Efavirenz-based Antiretroviral Therapy: A Three-Arm Pharmacokinetic Evaluation Over 48 Weeks.",
+      "year": "2016",
+      "doi": "10.1093/cid/civ1001",
+      "abstract_sha256": "c6f4c4e711809ed4dffecd3fcc7e9f4ab6fd5bd9d5dcae397f2de933a8d3dc97",
+      "pmcid": "PMC4772838"
+    },
+    "6825385": {
+      "pmid": "6825385",
+      "title": "Atenolol interaction with aspirin, allopurinol, and ampicillin.",
+      "year": "1983",
+      "doi": "10.1038/clpt.1983.34",
+      "abstract_sha256": "b0120a55a3de836bb69a1f70cafa45dd310fb495cde1542affcb04e7317d0621"
+    },
+    "41519407": {
+      "pmid": "41519407",
+      "title": "Pharmacokinetics of ampicillin, sulbactam and combined ampicillin/sulbactam in subcutis, muscle and plasma: A microdialysis trial in healthy volunteers.",
+      "year": "2026",
+      "doi": "10.1016/j.ijantimicag.2026.107716",
+      "abstract_sha256": "b09bc0fe8abfbd07645bb5b004ce68d6aa161080158695126dde6c2379597d1a"
+    },
+    "12011296": {
+      "pmid": "12011296",
+      "title": "Gender and pramipexole effects on levodopa pharmacokinetics and pharmacodynamics.",
+      "year": "2002",
+      "doi": "10.1212/wnl.58.9.1418",
+      "abstract_sha256": "dfe9e9848aab01b1962e058ab67da5c30877ef2dd7b7ff2651f7bf185c87da48"
+    },
+    "30382297": {
+      "pmid": "30382297",
+      "title": "Effects of magnesium oxide on pharmacokinetics of L-dopa/carbidopa and assessment of pharmacodynamic changes by a model-based simulation.",
+      "year": "2019",
+      "doi": "10.1007/s00228-018-2568-4",
+      "abstract_sha256": "c4852dffb82d6acf74b7dedccf03de863de51e725c4a1b1e1263dd886dbdd3c1"
+    },
+    "4032271": {
+      "pmid": "4032271",
+      "title": "Effects of magnesium oxide on trichlormethiazide bioavailability.",
+      "year": "1985",
+      "doi": "10.1002/jps.2600740812",
+      "abstract_sha256": "aca12d6676d0807b737435e5b0fe4e0f3c975cd3d6b6ded9033c0fad5876e1b9"
+    },
+    "786686": {
+      "pmid": "786686",
+      "title": "Effect of zinc sulphate on the absorption of tetracycline and doxycycline in man.",
+      "year": "1975",
+      "doi": "10.1007/BF00614009",
+      "abstract_sha256": "43eac16ce51af4ed1b5e640e37e080d94ea59f3eedf14f386dc4fd037cca8d02"
+    },
+    "7103460": {
+      "pmid": "7103460",
+      "title": "Effects of probenecid on the pharmacokinetics and elimination of acyclovir in humans.",
+      "year": "1982",
+      "doi": "10.1128/AAC.21.5.804",
+      "abstract_sha256": "1f0b48c43e4a288505efc6a218de9a4b9443bccb15419bc49068c8889dd02a7b",
+      "pmcid": "PMC182015"
+    },
+    "15244498": {
+      "pmid": "15244498",
+      "title": "Evaluation of pharmacokinetic interactions after oral administration of mycophenolate mofetil and valaciclovir or aciclovir to healthy subjects.",
+      "year": "2004",
+      "doi": "10.2165/00003088-200443100-00004",
+      "abstract_sha256": "5d6b3994e1e2a7cf022a9a3cfa9aad9391c78807f4a6d0353926b3d5c62a537e"
+    },
+    "1803995": {
+      "pmid": "1803995",
+      "title": "Pharmacokinetic evaluations of low- and high-dose zidovudine plus high-dose acyclovir in patients with symptomatic human immunodeficiency virus infection.",
+      "year": "1991",
+      "doi": "10.1128/AAC.35.11.2225",
+      "abstract_sha256": "b8c735cb3d902d450baa6d325f63e297f64d06768317bc49aa9fe7254a8b53a0",
+      "pmcid": "PMC245364"
+    },
+    "8996645": {
+      "pmid": "8996645",
+      "title": "Inhibition of theophylline metabolism by aciclovir.",
+      "year": "1996",
+      "doi": "10.1248/bpb.19.1591",
+      "abstract_sha256": "26e02aaa619325d011b65c04fb06b676b24683a04a511e1ecff7d56f81d4558e"
+    },
+    "679595": {
+      "pmid": "679595",
+      "title": "Spironolactone-induced changes in digoxin kinetics.",
+      "year": "1978",
+      "doi": "10.1002/cpt1978242162",
+      "abstract_sha256": "6dc3594dfca266cb453793ae07960e4387236af0414297fea526fc4efc3f0c9e"
+    },
+    "11861441": {
+      "pmid": "11861441",
+      "title": "Digoxin assays: frequent, substantial, and potentially dangerous interference by spironolactone, canrenone, and other steroids.",
+      "year": "2002",
+      "doi": null,
+      "abstract_sha256": "7bd2e8b7321acf35fd109e4689d14f81d0257dd2a83cc39cddfbffd5b8257bb4"
+    },
+    "16842666": {
+      "pmid": "16842666",
+      "title": "[Chronic effects of spironolactone in conjunction with an angiotensin-converting enzyme inhibitor enalapril on circulating procollagen marker P III NP and vascular resistance in patients with essential hypertension].",
+      "year": "2006",
+      "doi": null,
+      "abstract_sha256": "58b5ba854a2e9fdba50b66d450e30aaf4fad038d90c09f6d1c418b3531aac3a4"
+    },
+    "18378520": {
+      "pmid": "18378520",
+      "title": "Telmisartan, ramipril, or both in patients at high risk for vascular events.",
+      "year": "2008",
+      "doi": "10.1056/NEJMoa0801317",
+      "abstract_sha256": "d2734e0ae5f45f29688caf0800db63e14f661cbcb3d61711c069e9f5e87772e5"
+    },
+    "12164885": {
+      "pmid": "12164885",
+      "title": "Effect of high dose ramipril with or without indomethacin on glomerular selectivity.",
+      "year": "2002",
+      "doi": "10.1046/j.1523-1755.2002.00535.x",
+      "abstract_sha256": "e3c258fddba06731ea309bf9eef8c5eedd1b6d6e7807590d926a6f5bdbdce678"
+    },
+    "8385183": {
+      "pmid": "8385183",
+      "title": "Short report: ramipril and hydrochlorothiazide combination therapy in hypertension: a clinical trial of factorial design. The East Germany Collaborative Trial Group.",
+      "year": "1993",
+      "doi": "10.1097/00004872-199302000-00015",
+      "abstract_sha256": "1f578bf1ecfcf87f1adee029cad961db0f8a541d5b225e360a20c802a9f1bf65"
+    },
+    "30737835": {
+      "pmid": "30737835",
+      "title": "Effects of prednisone on docetaxel pharmacokinetics in men with metastatic prostate cancer: A randomized drug-drug interaction study.",
+      "year": "2019",
+      "doi": "10.1111/bcp.13889",
+      "abstract_sha256": "0c29d080a894f98a9516f3bbd032c0941c9f5df12cea081b4e20ff1318bb64de",
+      "pmcid": "PMC6475678"
+    },
+    "14749894": {
+      "pmid": "14749894",
+      "title": "Interaction pharmacokinetics of pegylated liposomal doxorubicin (Caelyx) on coadministration with paclitaxel or docetaxel.",
+      "year": "2004",
+      "doi": "10.1007/s00280-003-0750-5",
+      "abstract_sha256": "4693f90283432f140d779d32071584296cd28bc0b06f6cf444e1fcbd4fabcf5d"
+    },
+    "15856233": {
+      "pmid": "15856233",
+      "title": "Sequence effect of docetaxel and carboplatin on toxicity, tumor response and pharmacokinetics in non-small-cell lung cancer patients: a phase I study of two sequences.",
+      "year": "2005",
+      "doi": "10.1007/s00280-004-0921-z",
+      "abstract_sha256": "04158e11f377a79234c3ccb1cacbe5bd2f2de249f0571a59dc85377219476356"
+    },
+    "11561784": {
+      "pmid": "11561784",
+      "title": "Phase I and pharmacokinetic study of two sequences of gemcitabine and docetaxel administered weekly to patients with advanced cancer.",
+      "year": "2001",
+      "doi": "10.1007/s002800100317",
+      "abstract_sha256": "7db622fc1fa787e536475b0e0ac120e9e0d895df4bfe61fb0d2a3a06d5671b6d"
+    },
+    "20430905": {
+      "pmid": "20430905",
+      "title": "Pharmacokinetics and pharmacodynamics of docetaxel with or without ketoconazole modulation in chemonaive breast cancer patients.",
+      "year": "2010",
+      "doi": "10.1093/annonc/mdq230",
+      "abstract_sha256": "cfe5f5f8eaa689e7cf1369adfbf3fc277f427a1b62835a4a7c18ae1742ad5cef"
+    },
+    "3789791": {
+      "pmid": "3789791",
+      "title": "Interaction between chloramphenicol and acetaminophen.",
+      "year": "1986",
+      "doi": "10.1136/adc.61.11.1121",
+      "abstract_sha256": "cf5440868c07a2439e8371188e9a7e00c6d8dd978234d36a61011a67308528ac",
+      "pmcid": "PMC1778078"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "ketoconazole",
+        "riociguat"
+      ],
+      "searches": [
+        "r7-riociguat"
+      ],
+      "findings": [
+        {
+          "pmid": "27162627",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "riociguat exposure with multiple pathway inhibition",
+          "direction": "increased",
+          "observation": "健康男性以 ketoconazole 每日 400 mg 預處理四天，再併 riociguat 0.5 mg，暴露增加。多途徑抑制可能增加低血壓風險，吸菸者轉為 M1 的清除增加。摘要未列暴露比。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "pretreatment_days": 4.0,
+            "ketoconazole_mg": 400.0,
+            "riociguat_mg": 0.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clarithromycin",
+        "riociguat"
+      ],
+      "searches": [
+        "r7-riociguat"
+      ],
+      "findings": [
+        {
+          "pmid": "27162627",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "riociguat exposure after clarithromycin",
+          "direction": "increased",
+          "observation": "另一組健康男性先服 clarithromycin 500 mg 每日兩次四天，再併 riociguat 1 mg，暴露增加。強效 CYP3A4 抑制與吸菸狀態可能影響結果。摘要無效應比，不沿用 ketoconazole 數值。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "pretreatment_days": 4.0,
+            "clarithromycin_mg": 500.0,
+            "riociguat_mg": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "riociguat",
+        "midazolam"
+      ],
+      "searches": [
+        "r7-riociguat"
+      ],
+      "findings": [
+        {
+          "pmid": "27162627",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "midazolam plasma concentrations",
+          "direction": "no_significant_change",
+          "observation": "第三項健康男性研究先服 riociguat 2.5 mg 每日三次共三天，再併 midazolam 7.5 mg，其血漿濃度無顯著變化。方向是觀察探針 midazolam，不能反推其對 riociguat 的效應。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "pretreatment_days": 3.0,
+            "midazolam_mg": 7.5,
+            "riociguat_mg": 2.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "omeprazole",
+        "riociguat"
+      ],
+      "searches": [
+        "r7-riociguat"
+      ],
+      "findings": [
+        {
+          "pmid": "27162626",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "riociguat AUC and peak after omeprazole",
+          "direction": "decreased",
+          "observation": "12 名健康男性隨機交叉。omeprazole 40 mg 預處理四天，第五天合用 riociguat 2.5 mg。相對單用，AUC 降 26%、峰值降 35%，可能與胃內 pH 升高有關。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "auc_decrease_pct": 26.0,
+            "cmax_decrease_pct": 35.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aluminum and magnesium hydroxide",
+        "riociguat"
+      ],
+      "searches": [
+        "r7-riociguat"
+      ],
+      "findings": [
+        {
+          "pmid": "27162626",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "riociguat AUC and peak with combined antacid",
+          "direction": "decreased",
+          "observation": "另一項 12 名健康男性隨機交叉試驗，10 mL 氫氧化鋁與氫氧化鎂複方和 riociguat 2.5 mg 同時服用。AUC 降 34%、峰值降 56%，可能與胃內 pH 升高有關。不能拆為兩種單方或推算錯開時間後的變化。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "antacid_ml": 10.0,
+            "auc_decrease_pct": 34.0,
+            "cmax_decrease_pct": 56.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "riociguat",
+        "aspirin"
+      ],
+      "searches": [
+        "r7-riociguat"
+      ],
+      "findings": [
+        {
+          "pmid": "27162625",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "platelet aggregation, bleeding time and thromboxane B2",
+          "direction": "no_significant_change",
+          "observation": "18 名健康男性隨機交叉，15 人進入藥動與藥效分析。aspirin 500 mg 連續兩天，次日併 riociguat 2.5 mg。未見改變 aspirin 對血小板聚集、出血時間及血清 thromboxane B2 的作用。未測長期出血風險。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 18.0,
+            "analyzed": 15.0,
+            "aspirin_mg": 500.0,
+            "riociguat_mg": 2.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "riociguat",
+        "sildenafil"
+      ],
+      "searches": [
+        "r7-riociguat"
+      ],
+      "findings": [
+        {
+          "pmid": "25657022",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "supine blood pressure versus extension safety",
+          "direction": "mixed",
+          "observation": "PATENT PLUS 肺動脈高壓患者固定 sildenafil 20 mg 每日三次，隨機加 riociguat 最高 2.5 mg 每日三次（12 人）或安慰劑（6 人）。12 週給藥後四小時內最大臥位收縮壓變化無組間差異。延長期因低血壓停藥比例高，三人死亡，研究者未歸因於研究用藥。論文明列併用禁忌。",
+          "pathways": [
+            "sGC",
+            "PDE5"
+          ],
+          "measurements": {
+            "riociguat_n": 12.0,
+            "placebo_n": 6.0,
+            "weeks": 12.0,
+            "extension_deaths": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "riociguat",
+        "levonorgestrel"
+      ],
+      "searches": [
+        "r7-riociguat"
+      ],
+      "findings": [
+        {
+          "pmid": "27162633",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "levonorgestrel exposure in combined oral contraceptive",
+          "direction": "no_significant_change",
+          "observation": "健康停經女性交叉試驗。riociguat 2.5 mg 每日三次共 12 天，第八天單次口服 levonorgestrel 0.15 mg 加 ethinylestradiol 0.03 mg。levonorgestrel 峰值與 AUC 未變。不能推論避孕成功率、子宮內裝置或單方效果。",
+          "pathways": [],
+          "measurements": {
+            "levonorgestrel_mg": 0.15,
+            "ethinylestradiol_mg": 0.03
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "riociguat",
+        "ethinylestradiol"
+      ],
+      "searches": [
+        "r7-riociguat"
+      ],
+      "findings": [
+        {
+          "pmid": "27162633",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ethinylestradiol exposure in combined oral contraceptive",
+          "direction": "mixed",
+          "observation": "健康停經女性交叉試驗。riociguat 2.5 mg 每日三次共 12 天，第八天單次口服 levonorgestrel 0.15 mg 加 ethinylestradiol 0.03 mg。ethinylestradiol 峰值增加 20%，AUC 未變。不能推論避孕成功率、子宮內裝置或單方效果。",
+          "pathways": [],
+          "measurements": {
+            "levonorgestrel_mg": 0.15,
+            "ethinylestradiol_mg": 0.03,
+            "cmax_increase_pct": 20.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "efavirenz",
+        "levonorgestrel"
+      ],
+      "searches": [
+        "r7-lng"
+      ],
+      "findings": [
+        {
+          "pmid": "36641094",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "levonorgestrel AUC0-8 by oral dose",
+          "direction": "decreased",
+          "observation": "部分隨機平行試驗。含 efavirenz 療程下口服 levonorgestrel 1.5 mg（17 人）相對含 dolutegravir 療程同劑量（32 人）AUC0–8 比 0.50（90% CI 0.40–0.62）。前者改用 3 mg 的另一組 35 人比值 0.99，可能與代謝誘導有關。劑量組分開，未測避孕效果。",
+          "pathways": [],
+          "measurements": {
+            "same_dose_auc_ratio": 0.5,
+            "ci90_low": 0.4,
+            "ci90_high": 0.62,
+            "double_dose_auc_ratio": 0.99
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nevirapine",
+        "levonorgestrel"
+      ],
+      "searches": [
+        "r7-lng"
+      ],
+      "findings": [
+        {
+          "pmid": "26646680",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "levonorgestrel implant week 24 concentration",
+          "direction": "increased",
+          "observation": "烏干達非隨機平行藥動研究。含 nevirapine 療程 20 人相對未用抗反轉錄病毒藥 17 人，皮下植入後第 24 週幾何平均濃度 710 對 528 pg/mL，比值 1.35（90% CI 1.29–1.43）。無法區分個別成分、族群與背景療程，不推論其他途徑。",
+          "pathways": [],
+          "measurements": {
+            "week": 24.0,
+            "ratio": 1.35,
+            "ci90_low": 1.29,
+            "ci90_high": 1.43
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ampicillin",
+        "atenolol"
+      ],
+      "searches": [
+        "r7-ampicillin"
+      ],
+      "findings": [
+        {
+          "pmid": "6825385",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "atenolol bioavailability and blood pressure",
+          "direction": "mixed",
+          "observation": "六名健康人單次口服 atenolol 100 mg，併 ampicillin 1 g 時生體可用率由 60% 降至 36%，持續給藥降至 24%。另六名高血壓患者四週血壓未見差異。吸收變化機制未定，兩族群不可合併。",
+          "pathways": [],
+          "measurements": {
+            "healthy_n": 6.0,
+            "hypertensive_n": 6.0,
+            "alone_pct": 60.0,
+            "single_combined_pct": 36.0,
+            "repeated_combined_pct": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ampicillin",
+        "sulbactam"
+      ],
+      "searches": [
+        "r7-ampicillin"
+      ],
+      "findings": [
+        {
+          "pmid": "41519407",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "plasma unbound sulbactam AUC0-8",
+          "direction": "increased",
+          "observation": "30 名健康人分三組各十人，靜脈輸注 30 分鐘。ampicillin 2 g 併 sulbactam 1 g 相對單用 sulbactam，其血漿游離 AUC0–8 為 68 對 51 mg·h/L，P=0.027。ampicillin 濃度相近。未確立清除機制，不把模擬達標率當實測。",
+          "pathways": [],
+          "measurements": {
+            "per_arm": 10.0,
+            "combined_fauc_mg_h_l": 68.0,
+            "alone_fauc_mg_h_l": 51.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pramipexole",
+        "levodopa"
+      ],
+      "searches": [
+        "r7-pramipexole"
+      ],
+      "findings": [
+        {
+          "pmid": "12011296",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "levodopa bioavailability on carbidopa background",
+          "direction": "no_significant_change",
+          "observation": "巴金森氏症患者隨機使用 pramipexole 或安慰劑七週。在基線及每日 1.5、4.5 mg 時測試 carbidopa/levodopa 25/100，levodopa 生體可用率未因 pramipexole 改變。女性較高的生體可用率為族群差異。",
+          "pathways": [],
+          "measurements": {
+            "weeks": 7.0,
+            "low_daily_mg": 1.5,
+            "high_daily_mg": 4.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "magnesium oxide",
+        "levodopa"
+      ],
+      "searches": [
+        "r7-magoxide"
+      ],
+      "findings": [
+        {
+          "pmid": "30382297",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "levodopa AUC0-12 in oral combination",
+          "direction": "decreased",
+          "observation": "健康志願者非隨機兩期研究，口服 levodopa/carbidopa 複方與氧化鎂併用時，levodopa 的 AUC0–12 降低 35.3%。鹼性環境與消化道作用為候選解釋，動物途徑比較和藥效模擬均非人體療效證據。",
+          "pathways": [],
+          "measurements": {
+            "auc0_12_decrease_pct": 35.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "magnesium oxide",
+        "carbidopa"
+      ],
+      "searches": [
+        "r7-magoxide"
+      ],
+      "findings": [
+        {
+          "pmid": "30382297",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "carbidopa AUC0-12 in oral combination",
+          "direction": "decreased",
+          "observation": "健康志願者非隨機兩期研究，口服 levodopa/carbidopa 複方與氧化鎂併用時，carbidopa 的 AUC0–12 降低 80.9%。鹼性環境與消化道作用為候選解釋，動物途徑比較和藥效模擬均非人體療效證據。",
+          "pathways": [],
+          "measurements": {
+            "auc0_12_decrease_pct": 80.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "magnesium oxide",
+        "trichlormethiazide"
+      ],
+      "searches": [
+        "r7-magoxide"
+      ],
+      "findings": [
+        {
+          "pmid": "4032271",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "early urinary recovery versus 24-hour amount",
+          "direction": "mixed",
+          "observation": "十人空腹交叉試驗。trichlormethiazide 4 mg 併氧化鎂 0.5 g 時吸收速率常數與前兩小時排泄量增加，24 小時尿中回收率 62% 對單用 60%，未達顯著。溶解度與 pH 有關，摘要截斷，待查完整原表。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "combined_recovery_pct": 62.0,
+            "alone_recovery_pct": 60.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "zinc sulfate",
+        "tetracycline"
+      ],
+      "searches": [
+        "r7-zinc-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "786686",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "serum tetracycline exposure",
+          "direction": "decreased",
+          "observation": "七人交叉，單次硫酸鋅（元素鋅 45 mg）與 tetracycline hydrochloride 500 mg 同服，血中濃度、AUC 與尿排泄量均降約 30%。可能與二價離子結合有關，鋅鹽總重不能當元素鋅。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "elemental_zinc_mg": 45.0,
+            "tetracycline_hcl_mg": 500.0,
+            "auc_decrease_pct_approx": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "zinc sulfate",
+        "doxycycline"
+      ],
+      "searches": [
+        "r7-zinc-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "786686",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "doxycycline absorption",
+          "direction": "no_significant_change",
+          "observation": "同一七人交叉研究另一試驗條件。單次硫酸鋅（元素鋅 45 mg）與 doxycycline 200 mg 同服，吸收量無顯著改變。不可移用同文 tetracycline 的降幅。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "elemental_zinc_mg": 45.0,
+            "doxycycline_mg": 200.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "probenecid",
+        "acyclovir"
+      ],
+      "searches": [
+        "r7-acyclovir"
+      ],
+      "findings": [
+        {
+          "pmid": "7103460",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "acyclovir renal clearance",
+          "direction": "decreased",
+          "observation": "三名腎功能正常者輸注 acyclovir 5 mg/kg 一小時。口服 probenecid 1 g 後腎清除率由 248 降至 168 mL/min/1.73 m²，AUC 增加 40%，末端半衰期由 2.3 至 2.7 小時。支持抑制部分腎小管分泌。",
+          "pathways": [],
+          "measurements": {
+            "n": 3.0,
+            "renal_clearance_decrease_pct": 32.0,
+            "auc_increase_pct": 40.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mycophenolate mofetil",
+        "acyclovir"
+      ],
+      "searches": [
+        "r7-acyclovir"
+      ],
+      "findings": [
+        {
+          "pmid": "15244498",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "acyclovir exposure and renal clearance",
+          "direction": "mixed",
+          "observation": "15 名健康人五期交叉，口服 acyclovir 800 mg 併 mycophenolate mofetil 1 g，峰值增 40%、AUC∞ 增 31%、腎清除率降 19%。可能與 MPAG 競爭腎小管分泌。另一組 valacyclovir 2 g 未見同樣 AUC 變化，勿將前驅藥或腎功能異常者合併。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "cmax_increase_pct": 40.0,
+            "aucinf_increase_pct": 31.0,
+            "renal_clearance_decrease_pct": 19.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "acyclovir",
+        "zidovudine"
+      ],
+      "searches": [
+        "r7-acyclovir"
+      ],
+      "findings": [
+        {
+          "pmid": "1803995",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "zidovudine disposition",
+          "direction": "no_significant_change",
+          "observation": "41 名 HIV 感染患者接受每日 300、600 或 1500 mg zidovudine，隨機合併每日 4800 mg acyclovir 或單用。12 週內靜注及口服研究未見 acyclovir 改變 zidovudine 清除率，不能反推 acyclovir 濃度。",
+          "pathways": [],
+          "measurements": {
+            "n": 41.0,
+            "weeks": 12.0,
+            "acyclovir_daily_mg": 4800.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "acyclovir",
+        "theophylline"
+      ],
+      "searches": [
+        "r7-acyclovir"
+      ],
+      "findings": [
+        {
+          "pmid": "8996645",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral theophylline exposure after acyclovir",
+          "direction": "increased",
+          "observation": "病例後續的獨立人體試驗。五名健康男性口服 acyclovir 800 mg 每日五次兩天後給 aminophylline 400 mg，相當於 theophylline 320 mg。AUC∞ 從 189.9 增至 274.9 µg·h/mL，總清除率由 28.4 降至 19.8 mL/h/kg。尿中代謝物支持氧化途徑受抑。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "alone_auc_ug_h_ml": 189.9,
+            "combined_auc_ug_h_ml": 274.9,
+            "alone_clearance_ml_h_kg": 28.4,
+            "combined_clearance_ml_h_kg": 19.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "spironolactone",
+        "digoxin"
+      ],
+      "searches": [
+        "r7-spironolactone"
+      ],
+      "findings": [
+        {
+          "pmid": "679595",
+          "design": "human_pk",
+          "relation": "supporting_endpoint",
+          "endpoint": "digoxin concentration during chronic spironolactone",
+          "direction": "increased",
+          "observation": "八人靜脈給予 digoxin，於長期使用 spironolactone 期間重複測量，血漿濃度上升，腎清除率及分布容積下降。摘要未列升幅或檢測平台，不能驗證仿單 25% 估值或排除分析干擾。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0
+          }
+        },
+        {
+          "pmid": "11861441",
+          "design": "in_vitro",
+          "relation": "supporting_mechanism",
+          "endpoint": "assay-specific interference",
+          "direction": "mixed",
+          "observation": "九種檢測法的比較。加入 canrenone 3125 µg/L 後 AxSYM 結果僅為預期 42%，另一些平台呈正偏差。669 名監測患者中 25 人讀值偏低，涉及多種干擾來源。不可當成 spironolactone 改變體內濃度的幅度。",
+          "pathways": [],
+          "measurements": {
+            "assays": 9.0,
+            "monitored": 669.0,
+            "false_low": 25.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "spironolactone",
+        "enalapril"
+      ],
+      "searches": [
+        "r7-spironolactone"
+      ],
+      "findings": [
+        {
+          "pmid": "16842666",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "vascular resistance after combined therapy",
+          "direction": "decreased",
+          "observation": "130 名輕中度高血壓患者隨機分三組。enalapril 併 spironolactone 每日 20 mg（44 人）較單用 enalapril（43 人）一年後血管阻力降幅較大。各組血壓控制相近。RAAS 相關替代指標不代表臨床事件或鉀安全性。",
+          "pathways": [
+            "RAAS"
+          ],
+          "measurements": {
+            "combined_n": 44.0,
+            "alone_n": 43.0,
+            "months": 12.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "telmisartan",
+        "ramipril"
+      ],
+      "searches": [
+        "r7-ramipril"
+      ],
+      "findings": [
+        {
+          "pmid": "18378520",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "hypotension and renal dysfunction versus cardiovascular events",
+          "direction": "mixed",
+          "observation": "ONTARGET 雙盲隨機試驗，血管疾病或高風險糖尿病患者。ramipril 每日 10 mg 加 telmisartan 80 mg（8502 人）相對 ramipril 單用（8576 人），中位追蹤 56 個月，低血壓症狀 4.8% 對 1.7%，腎功能異常 13.5% 對 10.2%。雙重 RAAS 阻斷的主要複合終點 RR 0.99（95% CI 0.92–1.07）。",
+          "pathways": [
+            "RAAS"
+          ],
+          "measurements": {
+            "combined_n": 8502.0,
+            "alone_n": 8576.0,
+            "hypotension_combined_pct": 4.8,
+            "hypotension_alone_pct": 1.7,
+            "renal_combined_pct": 13.5,
+            "renal_alone_pct": 10.2,
+            "primary_rr": 0.99,
+            "ci95_low": 0.92,
+            "ci95_high": 1.07
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "ramipril"
+      ],
+      "searches": [
+        "r7-ramipril"
+      ],
+      "findings": [
+        {
+          "pmid": "12164885",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum potassium versus proteinuria",
+          "direction": "mixed",
+          "observation": "19 名非糖尿病慢性腎病且持續蛋白尿者使用最大耐受 ramipril 每日 5 至 20 mg。合併 indomethacin 75 mg 每日兩次未增強腎臟效應，僅合用時血鉀顯著上升，六人因可逆副作用提前停 indomethacin。不能將停藥均歸因於血鉀。",
+          "pathways": [],
+          "measurements": {
+            "n": 19.0,
+            "indomethacin_mg": 75.0,
+            "withdrawals": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydrochlorothiazide",
+        "ramipril"
+      ],
+      "searches": [
+        "r7-ramipril"
+      ],
+      "findings": [
+        {
+          "pmid": "8385183",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "magnitude of blood pressure reduction",
+          "direction": "increased",
+          "observation": "534 人隨機六週雙盲析因試驗。ramipril 5 mg 加 hydrochlorothiazide 12.5 或 25 mg、以及 10 mg 加 12.5 mg 的降壓幅度大於各自單用。未見單用利尿劑 25 mg 時的明顯血鉀下降。未證實超加成作用。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 534.0,
+            "weeks": 6.0,
+            "completed": 517.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "prednisone",
+        "docetaxel"
+      ],
+      "searches": [
+        "r7-docetaxel-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "30737835",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "docetaxel exposure with prednisone",
+          "direction": "no_significant_change",
+          "observation": "18 名可評估的轉移性前列腺癌男性隨機交叉，docetaxel 75 mg/m²，併 prednisone 5 mg 每日兩次。第三、六療程採血，合併及單用的 AUC∞ 分別為 2784、2647 ng·h/mL，差異不顯著。未證實預期 CYP3A4 誘導的暴露效應。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 18.0,
+            "combined_auc_ng_h_ml": 2784.0,
+            "alone_auc_ng_h_ml": 2647.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "docetaxel",
+        "pegylated liposomal doxorubicin"
+      ],
+      "searches": [
+        "r7-docetaxel-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "14749894",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "total plasma doxorubicin AUC for pegylated liposomes",
+          "direction": "increased",
+          "observation": "19 名癌症患者的受試者內比較，其中九人合併 docetaxel，七人按週、兩人單次輸注。相對單用 PEG 脂質體製劑，血中總 doxorubicin AUC 平均增加 12%（P=0.039）。未區分游離濃度，不能移至普通製劑或 paclitaxel 組。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "auc_increase_pct": 12.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "carboplatin",
+        "docetaxel"
+      ],
+      "searches": [
+        "r7-docetaxel-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "15856233",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "clearance by order of administration",
+          "direction": "no_significant_change",
+          "observation": "46 名晚期非小細胞肺癌患者隨機比較兩種先後次序。先 docetaxel 與先 carboplatin 的 docetaxel 清除率 26.7 對 22.8 L/h（P=0.19），carboplatin 111.2 對 107.8 mL/min（P=0.69）。只比較序列，未與單藥比較，不能以清除率解釋毒性差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 46.0,
+            "docetaxel_first_clearance_l_h": 26.7,
+            "docetaxel_last_clearance_l_h": 22.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "gemcitabine",
+        "docetaxel"
+      ],
+      "searches": [
+        "r7-docetaxel-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "11561784",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "sequence effects on pharmacokinetics and toxicity",
+          "direction": "no_significant_change",
+          "observation": "34 名晚期癌症患者第 1 及 8 天給藥，每 21 天一療程。劑量遞增中比較兩種先後次序，藥動與毒性未見顯著序列差異。既往療程數與嗜中性球低下有關。無單藥對照。",
+          "pathways": [],
+          "measurements": {
+            "n": 34.0,
+            "cycle_days": 21.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketoconazole",
+        "docetaxel"
+      ],
+      "searches": [
+        "r7-docetaxel"
+      ],
+      "findings": [
+        {
+          "pmid": "20430905",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "first cycle docetaxel clearance across sequential trials",
+          "direction": "decreased",
+          "observation": "乳癌兩項先後進行的第二期試驗。併 ketoconazole 組固定 70 mg docetaxel（31 人），對照用 75 mg/m²（51 人）。清除率 22.05 對 36.52 L/h，AUC 3.93 對 3.77 mg·h/L。符合 CYP3A4 抑制，但劑量及設計不同。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "combined_n": 31.0,
+            "control_n": 51.0,
+            "combined_clearance_l_h": 22.05,
+            "control_clearance_l_h": 36.52
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "acetaminophen",
+        "chloramphenicol"
+      ],
+      "searches": [
+        "r7-chloramphenicol"
+      ],
+      "findings": [
+        {
+          "pmid": "3789791",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "within-child chloramphenicol clearance",
+          "direction": "increased",
+          "observation": "五名 2.5 至 5 歲兒童於口服 acetaminophen 每日 50 mg/kg 前後比較，chloramphenicol 清除率平均增加 236 mL/kg/h，半衰期縮短 1.9 小時。葡萄醣醛酸化增加為假說。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "clearance_increase_ml_kg_h": 236.0,
+            "half_life_decrease_h": 1.9
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

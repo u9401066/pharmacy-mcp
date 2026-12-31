@@ -1,0 +1,315 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-r7b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "r7-chloramphenicol": {
+      "query": "chloramphenicol[ti] AND (acetaminophen[tiab] OR paracetamol[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "12542347",
+        "3789791",
+        "3674933",
+        "3566335",
+        "476439",
+        "4009329",
+        "31168942",
+        "3376176",
+        "2713219",
+        "2864679",
+        "3444948"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "r7-docetaxel": {
+      "query": "docetaxel[ti] AND (ketoconazole[tiab] OR ritonavir[tiab] OR dexamethasone[tiab] OR predni*[tiab] OR capecitabine[tiab] OR enzalutamide[tiab]) AND (pharmacokinetic*[tiab] OR interaction*[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 22,
+      "pmids": [
+        "35405085",
+        "28753384",
+        "17256132",
+        "37071764",
+        "31412002",
+        "17645829",
+        "9440742",
+        "10071290",
+        "24211163",
+        "15133628",
+        "24705980",
+        "31497882",
+        "30773204",
+        "21505085",
+        "25556680",
+        "31217201",
+        "18585841",
+        "26499900",
+        "29031170",
+        "14584067",
+        "20430905",
+        "23000202"
+      ],
+      "total": 75,
+      "warnings": []
+    },
+    "r7-zinc-pk": {
+      "query": "zinc[ti] AND (tetracycline*[ti] OR ciprofloxacin[ti] OR doxycycline[ti] OR quinolone*[ti] OR penicillamine[ti] OR cephale*[ti] OR norfloxacin[ti]) AND (absorption[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "22023069",
+        "1732476",
+        "36240965",
+        "786686",
+        "996681",
+        "7282103",
+        "7441655",
+        "31757447",
+        "6720176",
+        "2610494",
+        "19913957",
+        "4096307",
+        "20599502",
+        "24670353",
+        "38114024",
+        "39068835"
+      ],
+      "total": 16,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3789791": {
+      "pmid": "3789791",
+      "title": "Interaction between chloramphenicol and acetaminophen.",
+      "year": "1986",
+      "doi": "10.1136/adc.61.11.1121",
+      "abstract_sha256": "cf5440868c07a2439e8371188e9a7e00c6d8dd978234d36a61011a67308528ac",
+      "pmcid": "PMC1778078"
+    },
+    "4009329": {
+      "pmid": "4009329",
+      "title": "Absence of a pharmacokinetic interaction between chloramphenicol and acetaminophen in children.",
+      "year": "1985",
+      "doi": "10.1016/s0022-3476(85)80635-1",
+      "abstract_sha256": "4c6c27e89b166b5855e22dcb71ef5fbdcbc3e31036e710fef6deea37d22da033"
+    },
+    "2713219": {
+      "pmid": "2713219",
+      "title": "Lack of effect of paracetamol on the pharmacokinetics of chloramphenicol.",
+      "year": "1989",
+      "doi": "10.1111/j.1365-2125.1989.tb05359.x",
+      "abstract_sha256": "8c5b167899ff69447635db4e1d1d40bb7b7bb99a94deef4cd98b16c6ee64db82",
+      "pmcid": "PMC1379788"
+    },
+    "20430905": {
+      "pmid": "20430905",
+      "title": "Pharmacokinetics and pharmacodynamics of docetaxel with or without ketoconazole modulation in chemonaive breast cancer patients.",
+      "year": "2010",
+      "doi": "10.1093/annonc/mdq230",
+      "abstract_sha256": "cfe5f5f8eaa689e7cf1369adfbf3fc277f427a1b62835a4a7c18ae1742ad5cef"
+    },
+    "14584067": {
+      "pmid": "14584067",
+      "title": "Docetaxel and ketoconazole in advanced hormone-refractory prostate carcinoma: a phase I and pharmacokinetic study.",
+      "year": "2003",
+      "doi": "10.1002/cncr.11733",
+      "abstract_sha256": "b1ca8805b782ae2689dab8cf54455396015d688df9c6b049a066bd36c316d3d6"
+    },
+    "17256132": {
+      "pmid": "17256132",
+      "title": "Influence of ketoconazole on the fecal and urinary disposition of docetaxel.",
+      "year": "2007",
+      "doi": "10.1007/s00280-006-0412-5",
+      "abstract_sha256": "20f7424209b557c1825be5901cea666bb8bda6a5363bdb98da21f81d92f1807a"
+    },
+    "996681": {
+      "pmid": "996681",
+      "title": "The effect of zinc sulphate and of bicitropeptide on tetracycline absorption.",
+      "year": "1976",
+      "doi": null,
+      "abstract_sha256": "69c9a362e058c0b5c8bb5f467c96af0017b06e43ed46a8d73ee2dc4d44bed0b6"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "不同年齡、感染狀態、途徑與比較設計，無法確認同一條件下效應。",
+        "next_step": "核對兒科劑型、游離濃度、代謝物測量和採血時間，另追原始靜脈病例。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "discordant_results",
+        "contexts": {
+          "3789791": "五名兒童自身前後比較，清除率增加。",
+          "4009329": "發燒患童靜注琥珀酸酯，組間差異不顯著。",
+          "2713219": "成人雙口服研究，半衰期、AUC 及峰值無顯著變化。"
+        },
+        "variables": [
+          "年齡與肝腎功能",
+          "酯類水解及代謝",
+          "退燒藥使用時序",
+          "受試者內或組間比較"
+        ],
+        "uncertainty": "不同年齡、感染狀態、途徑與比較設計，無法確認同一條件下效應。"
+      },
+      "pair": [
+        "acetaminophen",
+        "chloramphenicol"
+      ],
+      "searches": [
+        "r7-chloramphenicol"
+      ],
+      "findings": [
+        {
+          "pmid": "3789791",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "within-child chloramphenicol clearance",
+          "direction": "increased",
+          "observation": "五名 2.5 至 5 歲兒童於口服 acetaminophen 每日 50 mg/kg 前後比較，chloramphenicol 清除率平均增加 236 mL/kg/h，半衰期縮短 1.9 小時。葡萄醣醛酸化增加為假說。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "clearance_increase_ml_kg_h": 236.0,
+            "half_life_decrease_h": 1.9
+          }
+        },
+        {
+          "pmid": "4009329",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "clearance after intravenous succinate in febrile children",
+          "direction": "no_significant_change",
+          "observation": "26 名發燒患童（3 至 58 個月）靜注 chloramphenicol succinate，18 名使用 acetaminophen、八名未用。首劑及穩態的清除率、半衰期及分布容積無顯著組間差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 26.0,
+            "combined_n": 18.0,
+            "alone_n": 8.0
+          }
+        },
+        {
+          "pmid": "2713219",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "oral chloramphenicol exposure in adults",
+          "direction": "no_significant_change",
+          "observation": "五名肝腎功能正常的成年男性患者口服 paracetamol 1 g 與 chloramphenicol 500 mg，未見半衰期、AUC 或峰值顯著改變。不能排除兒科或靜脈差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "paracetamol_mg": 1000.0,
+            "chloramphenicol_mg": 500.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "分組、癌別及劑量均有差異，未確認同一條件下清除率改變幅度。",
+        "next_step": "核對配對清除率、抑制劑暴露和個體內變異，不能用排泄量反推全身清除率。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "discordant_results",
+        "contexts": {
+          "20430905": "不同劑量的乳癌試驗間比較，清除率較低。",
+          "14584067": "前列腺癌劑量遞增試驗中藥動效應不一致。"
+        },
+        "variables": [
+          "癌別及肝功能",
+          "固定劑量或依體表面積",
+          "抑制劑時序與劑量"
+        ],
+        "uncertainty": "分組、癌別及劑量均有差異，未確認同一條件下清除率改變幅度。"
+      },
+      "pair": [
+        "ketoconazole",
+        "docetaxel"
+      ],
+      "searches": [
+        "r7-docetaxel"
+      ],
+      "findings": [
+        {
+          "pmid": "20430905",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "first cycle docetaxel clearance across sequential trials",
+          "direction": "decreased",
+          "observation": "乳癌兩項先後進行的第二期試驗。併 ketoconazole 組固定 70 mg docetaxel（31 人），對照用 75 mg/m²（51 人）。清除率 22.05 對 36.52 L/h，AUC 3.93 對 3.77 mg·h/L。符合 CYP3A4 抑制，但劑量及設計不同。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "combined_n": 31.0,
+            "control_n": 51.0,
+            "combined_clearance_l_h": 22.05,
+            "control_clearance_l_h": 36.52
+          }
+        },
+        {
+          "pmid": "14584067",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "docetaxel pharmacokinetics in dose escalation",
+          "direction": "undetermined",
+          "observation": "26 名前列腺癌患者第一期試驗。第 1 天及第 22 天輸注後比較，第八天起加入遞增劑量 ketoconazole。docetaxel 藥動變化方向不一致，個體間及個體內差異大。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 26.0,
+            "first_day": 1.0,
+            "second_day": 22.0
+          }
+        },
+        {
+          "pmid": "17256132",
+          "design": "human_pk",
+          "relation": "different_endpoint",
+          "endpoint": "fecal parent drug recovery",
+          "direction": "increased",
+          "observation": "癌症患者輸注後收集至 72 小時。合併 ketoconazole 後糞中原形藥排出比例由 2.6% 增至 5.2%，尿中原形藥未見顯著差異。CYP3A 及 ABCB1 的可能影響無法分離。",
+          "pathways": [
+            "CYP3A",
+            "ABCB1"
+          ],
+          "measurements": {
+            "alone_fecal_pct": 2.6,
+            "combined_fecal_pct": 5.2
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "zinc sulfate",
+        "tetracycline"
+      ],
+      "searches": [
+        "r7-zinc-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "996681",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "absorption with phosphate-potentiated tetracycline",
+          "direction": "decreased",
+          "observation": "另一製劑試驗使用含磷酸鹽增效的 tetracycline hydrochloride 250 mg 併硫酸鋅 220 mg，吸收減少 75%。不可將鋅鹽重量等同元素鋅，或與其他劑型平均。",
+          "pathways": [],
+          "measurements": {
+            "tetracycline_hcl_mg": 250.0,
+            "zinc_sulfate_mg": 220.0,
+            "absorption_decrease_pct": 75.0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -170,6 +170,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("r4", ("r4",), 24, 30),
         ("r5", ("r5", "r5b"), 10, 34),
         ("r6", ("r6",), 8, 19),
+        ("r7", ("r7", "r7b"), 16, 34),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -377,3 +378,30 @@ def test_r6_direct_counts_preserve_the_cohort_and_exclude_comparator_drugs():
     assert (
         current["seats"]["J01B-2"]["after"] == current["seats"]["S01A-2"]["after"] == 4
     )
+
+
+def test_r7b_replay_excludes_conflicts_and_unmeasured_combinations():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-r7b.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for k in ("receipts_sha256", "follow_sha256"):
+        current[k] = prior[k]
+    assert M["delta"](prior, current) == patch
+    assert current["counts"]["seats"]["after"] == {"at_least_1": 119, "at_least_3": 111}
+    assert current["counts"]["names"]["after"]["at_least_3"] == 98
+    assert current["counts"]["seats"]["field_match_and_3"] == 72
+    evidence = current["evidence"]
+    for name, partner, studies in [
+        ("CHLORAMPHENICOL", "acetaminophen", ["2713219", "3789791", "4009329"]),
+        ("DOCETAXEL", "ketoconazole", ["14584067", "17256132", "20430905"]),
+    ]:
+        assert evidence[name]["held"][partner] == studies
+        assert partner not in evidence[name]["after"]
+    assert evidence["SPIRONOLACTONE"]["after"]["digoxin"] == ["679595"]
+    assert "magnesium hydroxide" not in evidence["RIOCIGUAT"]["after"]
+    assert "amisulpride" not in evidence["PRAMIPEXOLE"]["after"]
+    assert "chloramphenicol" not in evidence["ACETAMINOPHEN"]["after"]

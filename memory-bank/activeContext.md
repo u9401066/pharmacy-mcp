@@ -12,7 +12,9 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-最新圖譜 20261231-r6，證據 2026.12.31.10。以 .cache/atc3/r6result.json 和 r6audit.json 為下輪比較起點。參見 triage-114-r6.json 的 359 席，優先再查 riociguat 第三個直接夥伴。另查 PMID 3789791 所提 acetaminophen 及 chloramphenicol 歷史歧異，先取得比較研究。J01B-2 註銷缺原件，S01A-2 眼用不得外推。仿單增量以前版 r6 重播，保留劑型及交互作用章節雜湊。
+最新圖譜 20261231-r7b，證據 2026.12.31.11。以 .cache/atc3/r7bresult.json 和 r7baudit.json 為下輪比較起點。16 份檢索收件含四次未納入配對的檢索。r7、r7b 一起使用，另追兩個各含三篇的差異。13 份 TFDA 原件在 pklabels，先核對舊版章節、註銷與注射途徑。
+
+前期圖譜 20261231-r6，證據 2026.12.31.10。以 .cache/atc3/r6result.json 和 r6audit.json 為下輪比較起點。參見 triage-114-r6.json 的 359 席，優先再查 riociguat 第三個直接夥伴。另查 PMID 3789791 所提 acetaminophen 及 chloramphenicol 歷史歧異，先取得比較研究。J01B-2 註銷缺原件，S01A-2 眼用不得外推。仿單增量以前版 r6 重播，保留劑型及交互作用章節雜湊。
 
 前期圖譜 20261231-r5b，證據 2026.12.31.9，清單 .cache/atc3/r5bresult.json，重用十份原始收件。r5 與 r5b 必須一起看，後者明列三項衝突。已重播 r5b 品項，13 席新增，16 份原件已取。C02K-2 和 C03B-2 品名已核對，保留原警示。H01B-1 兩份 PDF 僅算一次待查，須找凍晶口溶錠的試驗製劑與鹽基。下一批從 triage-114-r5b.json 的 111 席摘要起，先追跨席且有多名具體夥伴的收件，保留製劑及途徑。產品差異以 r5b 為前版。
 

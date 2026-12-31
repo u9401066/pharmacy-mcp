@@ -498,3 +498,25 @@ python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/produc
 python scripts/atc3_product_evidence.py lookup A024390100
 python scripts/atc3_product_evidence.py lookup BC27029100
 ```
+
+### r7b 部分涵蓋名稱的再檢索
+
+[16 份檢索收件](architecture/atc3/r7-receipts.json)含 11 次追查與五次擴充。依 [r7](../src/pharmacy_mcp/data/ddi_batches/20261231-r7.json) 及 [r7b](../src/pharmacy_mcp/data/ddi_batches/20261231-r7b.json) 順序合併，重播時指定 `--through 20261231-r7b`。本輪[增加 33 對及 34 篇](architecture/audits/ddi-20261231-r7b.json)，累計 452 對、463 條主張、384 篇，445 對有研究連結。[待查](architecture/audits/ddi-20261231-actions-r7b.json)仍有八個端點與 15 項訊號。
+
+| 固定分母 | r6 | [r7b](architecture/atc3/progress-114-r7b.json) |
+|---|---:|---:|
+| 至少一個直接研究夥伴 / 459 | 112 | 119 |
+| 至少三個直接研究夥伴 / 459 | 100 | 111 |
+| 同時符合凍結身分欄位 / 459 | 64 | 72 |
+| 至少三個直接研究夥伴的名稱 / 436 | 89 | 98 |
+| 高風險補充 / 10 | 10 | 10 |
+
+- Chloramphenicol 與 acetaminophen 的[五名兒童前後比較](https://pubmed.ncbi.nlm.nih.gov/3789791/)見清除率增加，[發燒患童組間比較](https://pubmed.ncbi.nlm.nih.gov/4009329/)及[成人口服試驗](https://pubmed.ncbi.nlm.nih.gov/2713219/)未見相應顯著差異。保留途徑、酯類水解及採樣時序待查。
+- Docetaxel 與 ketoconazole 的[乳癌試驗間比較](https://pubmed.ncbi.nlm.nih.gov/20430905/)和[前列腺癌劑量遞增試驗](https://pubmed.ncbi.nlm.nih.gov/14584067/)結果不同。[排泄研究](https://pubmed.ncbi.nlm.nih.gov/17256132/)的糞中原形藥比例不能代替全身清除率。兩組差異均暫停計分，未以四庫推算消除異質性。
+- Spironolactone 與 digoxin 增列[血漿濃度研究](https://pubmed.ncbi.nlm.nih.gov/679595/)，不能驗證特定百分比。[檢測平台偏差](https://pubmed.ncbi.nlm.nih.gov/11861441/)與[腎清除率](https://pubmed.ncbi.nlm.nih.gov/1606994/)各列不同端點。[PATENT PLUS](https://pubmed.ncbi.nlm.nih.gov/25657022/)的短期血壓結果不能抵銷延長期低血壓停藥訊號及論文明列的併用禁忌。
+
+[348 席閱讀清單](architecture/atc3/triage-114-r7b.json)有 338 個名稱。Dyphylline 相關研究須排除同一 probenecid 夥伴及非人體結論。Thiamine 須區分內生性排泄與實際併用。Pramipexole 與 amisulpride 的摘要未分列合併組效應。Zinc sulfate 與 penicillamine 的比較組不能當併藥。這些檢索不自動增加涵蓋率。
+
+```sh
+python scripts/atc3_triage.py docs/architecture/atc3/progress-114-r7b.json .cache/atc3 /tmp/triage-r7b.json
+```

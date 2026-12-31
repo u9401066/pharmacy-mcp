@@ -114,3 +114,14 @@ def test_r6_queue_retains_partial_riociguat_review():
     assert "CHLORAMPHENICOL" not in queue["records"]
     if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_r7b_replay_excludes_newly_reviewed_names():
+    patch = ROOT / "progress-114-r7b.json"
+    queue = M["read"](ROOT / "triage-114-r7b.json")
+    assert queue["patch_sha256"] == M["sha"](patch)
+    assert queue["names"] == 338 and queue["seats"] == 348
+    assert "RIOCIGUAT" not in queue["records"]
+    assert queue["records"]["PRAMIPEXOLE"]["needed"] == 1
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["queue"](patch, Path(cache)) == queue

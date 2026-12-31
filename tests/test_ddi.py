@@ -914,17 +914,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r6-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r7b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 419 and result["counts"] == {"endpoint": 8, "signal": 13}
+    assert result["pairs"] == 452 and result["counts"] == {"endpoint": 8, "signal": 15}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 12,
+        "search_history": 14,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -1908,3 +1908,32 @@ def test_r6_separates_early_auc_from_total_and_comparator_from_exposure():
     assert study("dienogest", "ketoconazole")["measurements"]["auc0_24_ratio"] == 2.86
     assert study("chloramphenicol", "phenytoin")["direction"] == "increased"
     assert study("chloramphenicol", "phenobarbital")["direction"] == "decreased"
+
+
+def test_r7b_clinical_endpoints_are_not_assays_or_simulations():
+    def studies(a, b):
+        return {s["pmid"]: s for s in lookup(a, partner=b)["claims"][0]["studies"]}
+
+    combination = studies("riociguat", "sildenafil")["25657022"]
+    assert combination["direction"] == "mixed" and "禁忌" in combination["observation"]
+    assert combination["measurements"]["extension_deaths"] == 3
+    assert "未歸因" in combination["observation"]
+    assert (
+        studies("magnesium oxide", "levodopa")["30382297"]["measurements"][
+            "auc0_12_decrease_pct"
+        ]
+        == 35.3
+    )
+    assert (
+        studies("magnesium oxide", "carbidopa")["30382297"]["measurements"][
+            "auc0_12_decrease_pct"
+        ]
+        == 80.9
+    )
+    dig = studies("digoxin", "spironolactone")
+    assert dig["11861441"]["relation"] == "supporting_mechanism"
+    assert dig["1606994"]["relation"] == "different_endpoint"
+    assert dig["679595"]["relation"] == "supporting_endpoint"
+    for a, b in (("docetaxel", "ketoconazole"), ("chloramphenicol", "acetaminophen")):
+        assert lookup(a, partner=b)["uncertainty"] == "unresolved"
+        assert len(studies(a, b)) == 3
