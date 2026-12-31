@@ -1,0 +1,51 @@
+{
+  "receipts_sha256": "c0ec0bf5b72f7e60cdd0074705788257d38201e4f19331c7c60934d8e17f13f9",
+  "papers": {
+    "16271272": {
+      "search": "s16-ivermectin-pk",
+      "fulltext_request": {
+        "sha256": "eac2a3ea617a52f6eb35f1a28c89791d8606ceedf3420d01f568ebceaadaf15d",
+        "response": "access_notice"
+      },
+      "limits": "23 人隨機交叉在固定 albendazole 背景加 praziquantel。ivermectin AUC 顯著變化，摘要未列方向或量值，作者判斷無臨床相關性。",
+      "next_step": "查逐臂 AUC 與 90% 信賴區間、空腹條件及製劑。"
+    },
+    "17556628": {
+      "search": "s16-ivermectin-pk",
+      "fulltext_request": {
+        "sha256": "9e2528a9e85433317724cfa6a73fc5f9709dbdf03ca1f71bfd117175cc7b5cc2",
+        "response": "access_notice"
+      },
+      "limits": "18 人交叉試驗加 azithromycin，ivermectin AUC、峰值各升 31% 和 27%。兩期共同有 albendazole，未驗證僅合用兩藥的效果。",
+      "next_step": "核實製劑、給藥途徑、原表及分析分母。"
+    },
+    "41667130": {
+      "search": "s16-dutasteride",
+      "fulltext_request": {
+        "sha256": "d355804f5149bdf8fc0e29e1b162481b758516c49f45d00fe8665805fb5f2990",
+        "response": "preview_only"
+      },
+      "limits": "固定複方對 dutasteride 的 IIEF-EF 差值為 4.03，摘要 95% 信賴區間為 2.35 至 -5.71，結果段預覽為 2.35 至 5.71。與主要終點 IPSS 分開，兩段均保留，不自動校正。",
+      "next_step": "查正式表格、版本與勘誤，核實各分析模型和比較方向。",
+      "intervals": {
+        "abstract": [
+          2.35,
+          -5.71
+        ],
+        "results_preview": [
+          2.35,
+          5.71
+        ]
+      }
+    },
+    "11397860": {
+      "search": "s16-testosterone",
+      "fulltext_request": {
+        "sha256": "0ec92d71ff2ea854a9ad4e10216ae3abeaefd5b9e8f46b2584db2a75ab68b226",
+        "response": "unavailable"
+      },
+      "limits": "摘要 anastrazole，PubMed MeSH 列 Anastrozole。ketoconazole 背景的經皮 testosterone，不適用於台灣凍結代表肌注酯劑。",
+      "next_step": "查藥品原表、別名與試驗條件，另尋肌注 cypionate 對照。"
+    }
+  }
+}

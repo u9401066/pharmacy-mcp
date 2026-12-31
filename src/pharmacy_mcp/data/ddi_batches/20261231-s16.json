@@ -1,0 +1,1537 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s16",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s16-vancomycin-block": {
+      "query": "vancomycin[ti] AND (histamine[ti] OR diphenhydramine[tiab] OR hydroxyzine[tiab] OR ranitidine[tiab] OR cimetidine[tiab] OR pretreatment[tiab]) AND (infusion[tiab] OR flushing[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "2449506",
+        "10507591",
+        "39117269",
+        "2572652",
+        "1694421",
+        "9743397",
+        "1693055",
+        "30572442",
+        "8968464",
+        "9728853",
+        "7914900",
+        "1434726"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "s16-teicoplanin": {
+      "query": "\"teicoplanin\"[tiab] AND (rifampin[tiab] OR rifampicin[tiab] OR gentamicin[tiab] OR tobramycin[tiab] OR amikacin[tiab] OR cyclosporine[tiab] OR vancomycin[tiab]) AND (kinetic*[tiab] OR pharmacokinetic*[tiab] OR interaction*[tiab] OR absorption[tiab] OR clearance[tiab] OR potentiation[tiab] OR attenuation[tiab] OR concomitant[tiab] OR attenuat*[ti] OR effect*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "30267931",
+        "38789000",
+        "26203181",
+        "27538956",
+        "27809799",
+        "41366645",
+        "25651463",
+        "8002095",
+        "1834010",
+        "28427133",
+        "18193385",
+        "22833247",
+        "31624217",
+        "7875018",
+        "15866007",
+        "11083640",
+        "21078943",
+        "28674307"
+      ],
+      "total": 171,
+      "warnings": []
+    },
+    "s16-dantrolene": {
+      "query": "\"dantrolene\"[tiab] AND (verapamil[tiab] OR succinylcholine[tiab] OR vecuronium[tiab] OR rocuronium[tiab] OR pancuronium[tiab] OR midazolam[tiab]) AND (kinetic*[tiab] OR pharmacokinetic*[tiab] OR interaction*[tiab] OR absorption[tiab] OR clearance[tiab] OR potentiation[tiab] OR attenuation[tiab] OR concomitant[tiab] OR attenuat*[ti] OR effect*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "30798905",
+        "2612062",
+        "40319556",
+        "8040329",
+        "18047479",
+        "7874895",
+        "10951847",
+        "4073445",
+        "40482975",
+        "1754251",
+        "6476437",
+        "22019872",
+        "7901438"
+      ],
+      "total": 13,
+      "warnings": []
+    },
+    "s16-oxytocin": {
+      "query": "\"oxytocin\"[tiab] AND (phenylephrine[tiab] OR ephedrine[tiab] OR norepinephrine[tiab] OR ondansetron[tiab] OR dexmedetomidine[tiab] OR esmolol[tiab]) AND (kinetic*[tiab] OR pharmacokinetic*[tiab] OR interaction*[tiab] OR absorption[tiab] OR clearance[tiab] OR potentiation[tiab] OR attenuation[tiab] OR concomitant[tiab] OR attenuat*[ti] OR effect*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "21600545",
+        "35524415",
+        "37150422",
+        "21215526",
+        "16046364",
+        "23697187",
+        "12824980",
+        "11600543",
+        "15585068",
+        "8238196",
+        "18375074",
+        "26742304",
+        "987081",
+        "14289918",
+        "19741494",
+        "38513814",
+        "29683007",
+        "21123816"
+      ],
+      "total": 27,
+      "warnings": []
+    },
+    "s16-oxytocin-iv": {
+      "query": "oxytocin[ti] AND (phenylephrine[tiab] OR ephedrine[tiab] OR esmolol[tiab] OR ondansetron[tiab] OR norepinephrine[tiab] OR ketamine[tiab] OR remifentanil[tiab]) AND (hemodynamic*[tiab] OR hypotension[tiab] OR tachycardia[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "26421702",
+        "18845650",
+        "19741494",
+        "21540072",
+        "38057742",
+        "37356196",
+        "29151071",
+        "3402836",
+        "35672514"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "s16-ivermectin-pk": {
+      "query": "ivermectin[ti] AND (pharmacokinetic*[ti] OR coadministration[ti] OR interaction*[ti]) AND (praziquantel[tiab] OR albendazole[tiab] OR azithromycin[tiab] OR diethylcarbamazine[tiab] OR doxycycline[tiab] OR ritonavir[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "26486704",
+        "30885157",
+        "33906234",
+        "30956111",
+        "31107869",
+        "18478051",
+        "12803872",
+        "37638539",
+        "18235853",
+        "25070998",
+        "16271272",
+        "7899788",
+        "30223985",
+        "33730100",
+        "17556628",
+        "36205215",
+        "16506546",
+        "15324466",
+        "38780257",
+        "21353271"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "s16-dutasteride": {
+      "query": "\"dutasteride\"[tiab] AND (digoxin[tiab] OR warfarin[tiab] OR ketoconazole[tiab] OR tadalafil[tiab] OR sildenafil[tiab] OR ritonavir[tiab] OR verapamil[tiab] OR diltiazem[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "35471226",
+        "24323034",
+        "41667130",
+        "21069103",
+        "17982511",
+        "20852754",
+        "22828972",
+        "19907722",
+        "21705451",
+        "23089343",
+        "20664824",
+        "19536362",
+        "12616965",
+        "16082422",
+        "18500220",
+        "26166130",
+        "16179960",
+        "33785264"
+      ],
+      "total": 43,
+      "warnings": []
+    },
+    "s16-azathioprine-ace": {
+      "query": "azathioprine[ti] AND (enalapril[tiab] OR captopril[tiab] OR lisinopril[tiab] OR allopurinol[ti] OR olsalazine[tiab] OR co-trimoxazole[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "2026995",
+        "19550063",
+        "34729677",
+        "8487012",
+        "4609544",
+        "28452864",
+        "8876853",
+        "8669118",
+        "17296529",
+        "21175793",
+        "33462145",
+        "4816203",
+        "27271488",
+        "29468701",
+        "20015102",
+        "16128682",
+        "2384739",
+        "23588559",
+        "6891901",
+        "8100914"
+      ],
+      "total": 40,
+      "warnings": []
+    },
+    "s16-vancomycin-pk": {
+      "query": "vancomycin[ti] AND (indomethacin[tiab] OR ibuprofen[tiab] OR furosemide[tiab] OR dopamine[tiab] OR aminophylline[tiab]) AND (neonat*[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "8062493",
+        "25997622",
+        "36344414",
+        "9877311",
+        "26568565",
+        "24385282",
+        "34930794",
+        "33514803",
+        "16869817",
+        "10702552",
+        "12520253",
+        "8477127",
+        "31182538",
+        "8967647"
+      ],
+      "total": 14,
+      "warnings": []
+    },
+    "s16-testosterone": {
+      "query": "\"testosterone\"[tiab] AND (sildenafil[tiab] OR tadalafil[tiab] OR spironolactone[tiab] OR letrozole[tiab] OR anastrozole[tiab] OR ketoconazole[tiab] OR ritonavir[tiab]) AND (transdermal[tiab] OR gel[tiab]) AND (kinetic*[tiab] OR pharmacokinetic*[tiab] OR interaction*[tiab] OR absorption[tiab] OR clearance[tiab] OR potentiation[tiab] OR attenuation[tiab] OR concomitant[tiab] OR attenuat*[ti] OR effect*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "12519853",
+        "26901812",
+        "27792869",
+        "23347341",
+        "2164934",
+        "15531662",
+        "11397860",
+        "23494931",
+        "23165659",
+        "26588809",
+        "27300575",
+        "20448541",
+        "27482750",
+        "16607097",
+        "22950455"
+      ],
+      "total": 15,
+      "warnings": []
+    },
+    "s16-vancomycin-dph": {
+      "query": "vancomycin[tiab] AND (diphenhydramine[tiab] OR cetirizine[tiab] OR histamine[tiab]) AND (pretreatment[tiab] OR premedication[tiab] OR prophylaxis[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "26665256",
+        "10507591",
+        "9728853",
+        "2572652",
+        "1955716",
+        "9743397",
+        "1434726"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s16-methoxsalen": {
+      "query": "(methoxsalen[ti] OR 8-methoxypsoralen[ti]) AND (metabolism[tiab] OR disposition[tiab] OR inhibition[tiab] OR clearance[tiab] OR pharmacokinetic*[tiab]) AND (caffeine[tiab] OR nicotine[tiab] OR coumarin[tiab] OR theophylline[tiab] OR melatonin[tiab] OR drug[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "17003103",
+        "3690940",
+        "11353760",
+        "14668073",
+        "7800718",
+        "15664503",
+        "1974189",
+        "9885410",
+        "3903679",
+        "588465",
+        "9784014",
+        "24475091",
+        "7438426",
+        "7945434",
+        "11169171",
+        "8896119",
+        "8554937",
+        "1822684",
+        "12383487",
+        "10611136"
+      ],
+      "total": 32,
+      "warnings": []
+    },
+    "s16-sulpiride": {
+      "query": "sulpiride[ti] AND (interaction*[ti] OR pretreatment[tiab] OR coadminist*[tiab] OR combination[ti]) AND (prolactin[tiab] OR pharmacokinetic*[tiab] OR antagonis*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "44375",
+        "111447",
+        "3129007",
+        "856708",
+        "2257856",
+        "11001233",
+        "1172258",
+        "8208984",
+        "6199950",
+        "552845",
+        "578618"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "s16-clindamycin-pk": {
+      "query": "clindamycin[ti] AND (kinetics[tiab] OR pharmacokinetic*[tiab] OR absorption[tiab] OR interaction*[tiab]) AND (influence[ti] OR effect[ti] OR interaction*[ti] OR probenecid[tiab] OR primaquine[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "6315672",
+        "16362296",
+        "37302771",
+        "2719468",
+        "37572979",
+        "25837442",
+        "28783867",
+        "33915288",
+        "712595",
+        "3056238",
+        "38332426",
+        "10406753",
+        "4008380",
+        "23097003",
+        "6673047",
+        "14576107",
+        "8726009",
+        "1329616",
+        "6373717",
+        "1211913"
+      ],
+      "total": 28,
+      "warnings": []
+    },
+    "s16-calcitriol": {
+      "query": "calcitriol[ti] AND (pharmacokinetic*[tiab] OR interaction*[tiab] OR clearance[tiab]) AND (ketoconazole[tiab] OR phenobarbital[tiab] OR rifampin[tiab] OR sevelamer[tiab] OR lanthanum[tiab] OR cinacalcet[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "20591973",
+        "20921291"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "s16-baclofen-cns": {
+      "query": "baclofen[ti] AND (diazepam[ti] OR morphine[ti] OR lorazepam[ti] OR gabapentin[ti] OR alprazolam[ti] OR cocaine[ti] OR nicotine[ti] OR cannabis[ti] OR opioid[ti]) AND (placebo[tiab] OR crossover[tiab] OR interaction*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "3906673",
+        "21785864",
+        "37526038",
+        "16740370",
+        "14624703",
+        "9189045",
+        "17449110",
+        "30192388",
+        "14504683",
+        "14728105",
+        "16407903",
+        "8552232",
+        "36258248",
+        "42349869",
+        "19414226",
+        "6279128"
+      ],
+      "total": 16,
+      "warnings": []
+    },
+    "s16-estradiol-pk": {
+      "query": "estradiol[ti] AND (pharmacokinetic*[ti] OR interaction*[ti] OR bioavailability[ti]) AND (rifampicin[tiab] OR ketoconazole[tiab] OR combination[tiab] OR drospirenone[tiab] OR progestin[tiab]) NOT (ethinyl[ti] OR ethinylestradiol[ti] OR valerate[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "8560991",
+        "17906162",
+        "24474034",
+        "1634015",
+        "8704348",
+        "10585174",
+        "8396578",
+        "10640167",
+        "8240460",
+        "10640166",
+        "12736515",
+        "23963309",
+        "3935110",
+        "35269769",
+        "29409834",
+        "36727806",
+        "34878624",
+        "3905997",
+        "25944519",
+        "37715186"
+      ],
+      "total": 31,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "2572652": {
+      "pmid": "2572652",
+      "title": "Influence of antihistamine pretreatment on vancomycin-induced red-man syndrome.",
+      "year": "1989",
+      "doi": "10.1093/infdis/160.5.876",
+      "abstract_sha256": "1df257925c42241f512accd53d90cded4b7d33a8674b22baf6383952370bd64a"
+    },
+    "28674307": {
+      "pmid": "28674307",
+      "title": "[Effects of Teicoplanin on the PT-INR Controlled by Warfarin in Infection Patients].",
+      "year": "2017",
+      "doi": "10.1248/yakushi.17-00023",
+      "abstract_sha256": "a6fef9cd5703ea7d566397aeb44ba444005504c2352448377e878cd1cd4bb8d0"
+    },
+    "4073445": {
+      "pmid": "4073445",
+      "title": "[Serum myoglobin following intermittent administration of succinylcholine and the effect of dantrolene. Clinical studies of children in halothane anesthesia].",
+      "year": "1985",
+      "doi": null,
+      "abstract_sha256": "75d0cee3652759bb91845414304984aca1aa714058c08f8692546abe5c08eac6"
+    },
+    "35524415": {
+      "pmid": "35524415",
+      "title": "Effect of dexmedetomidine on oxytocin-induced uterine contraction during optimal caesarean section anaesthesia.",
+      "year": "2022",
+      "doi": "10.1111/bcpt.13740",
+      "abstract_sha256": "789f866ab9897d6246c2fe7f5ed812d71b0245355ba919a97c0094898997807d"
+    },
+    "19741494": {
+      "pmid": "19741494",
+      "title": "Hemodynamic effects of ephedrine, phenylephrine, and the coadministration of phenylephrine with oxytocin during spinal anesthesia for elective cesarean delivery.",
+      "year": "2009",
+      "doi": "10.1097/ALN.0b013e3181b437e0",
+      "abstract_sha256": "d612d75ee405b248cd716a578b84af6bfde71d6a812c319541fc202df5cd8a24"
+    },
+    "17556628": {
+      "pmid": "17556628",
+      "title": "Pharmacokinetics of azithromycin and the combination of ivermectin and albendazole when administered alone and concurrently in healthy volunteers.",
+      "year": "2007",
+      "doi": null,
+      "abstract_sha256": "c5a2f21d1841c3cd1332840d6dbe87aba953bc5b6f1c5ae0b66f26a2a3d1063b"
+    },
+    "41667130": {
+      "pmid": "41667130",
+      "title": "Combined therapy with dutasteride and tadalafil vs dutasteride or tadalafil monotherapy in benign prostatic hyperplasia: a randomised phase III trial.",
+      "year": "2026",
+      "doi": "10.1111/bju.70163",
+      "abstract_sha256": "49153d3252fd88a89bfea4df910d9bb8e639b9613c936a305c576e56361dca31",
+      "pmcid": "PMC12962842"
+    },
+    "16271272": {
+      "pmid": "16271272",
+      "title": "Assessments of pharmacokinetic drug interactions and tolerability of albendazole, praziquantel and ivermectin combinations.",
+      "year": "2006",
+      "doi": "10.1016/j.trstmh.2005.05.017",
+      "abstract_sha256": "01cafbcb1a1932849f665b5b6eeb91de116dde325d4304a75d3a94ff428f61b4"
+    },
+    "4609544": {
+      "pmid": "4609544",
+      "title": "Co-trimoxazole and azathioprine: a safe combination.",
+      "year": "1974",
+      "doi": "10.1136/bmj.4.5935.15",
+      "abstract_sha256": "0d8a97f866c505a1a52305f854891adc953cdc50d90b73d2d40b1334f3f63f43",
+      "pmcid": "PMC1612074"
+    },
+    "23588559": {
+      "pmid": "23588559",
+      "title": "Low allopurinol doses are sufficient to optimize azathioprine therapy in inflammatory bowel disease patients with inadequate thiopurine metabolite concentrations.",
+      "year": "2013",
+      "doi": "10.1007/s00228-013-1500-1",
+      "abstract_sha256": "f338d746f21bc9254082d9022921b38d946b5439732bed8ddf3f114162ddf6f9"
+    },
+    "16869817": {
+      "pmid": "16869817",
+      "title": "Vancomycin pharmacokinetics in preterm neonates and the prediction of adult clearance.",
+      "year": "2007",
+      "doi": "10.1111/j.1365-2125.2006.02725.x",
+      "abstract_sha256": "d54765739d4abbbfa2558fe5b8d2a60ae3da288f76b72bbe086da3f843ba5c81",
+      "pmcid": "PMC2000709"
+    },
+    "11397860": {
+      "pmid": "11397860",
+      "title": "Aromatization mediates testosterone's short-term feedback restraint of 24-hour endogenously driven and acute exogenous gonadotropin-releasing hormone-stimulated luteinizing hormone and follicle-stimulating hormone secretion in young men.",
+      "year": "2001",
+      "doi": "10.1210/jcem.86.6.7520",
+      "abstract_sha256": "abd93e062c91824213d10289f21fa9cea09af33e7bc6a55fcbf896751251f43b"
+    },
+    "23165659": {
+      "pmid": "23165659",
+      "title": "Effect of testosterone replacement on response to sildenafil citrate in men with erectile dysfunction: a parallel, randomized trial.",
+      "year": "2012",
+      "doi": "10.7326/0003-4819-157-10-201211200-00004",
+      "abstract_sha256": "2c57c58b775f7ca3fa310a4a05a953eb66f98bd6897ea8f690e8d3112c4975b7"
+    },
+    "1955716": {
+      "pmid": "1955716",
+      "title": "Red man syndrome: incidence, etiology, and prophylaxis.",
+      "year": "1991",
+      "doi": "10.1093/infdis/164.6.1180",
+      "abstract_sha256": "012a17d448c5841e41e57de81d97f8175e553ffc188638f867c010824367daf8"
+    },
+    "10611136": {
+      "pmid": "10611136",
+      "title": "Single-dose methoxsalen effects on human cytochrome P-450 2A6 activity.",
+      "year": "2000",
+      "doi": null,
+      "abstract_sha256": "121c9cc75a8a1195d172b3c4542e06aa7c1d909a78ba89ad06350d4d7174fef0"
+    },
+    "1974189": {
+      "pmid": "1974189",
+      "title": "Inhibition and induction of theophylline metabolism by 8-methoxypsoralen. In vivo study in rats and humans.",
+      "year": "1990",
+      "doi": null,
+      "abstract_sha256": "64b400cff7897a9e95133af8ce2f7aec163fd3ec4d924883d99b8cdf8bdd01b9"
+    },
+    "14668073": {
+      "pmid": "14668073",
+      "title": "The effect of methoxsalen on nicotine and 4-(methylnitrosamino)-1-(3-pyridyl)-1-butanone (NNK) metabolism in vivo.",
+      "year": "2003",
+      "doi": "10.1080/14622200310001615231",
+      "abstract_sha256": "f0876aec786fd6f4d21aab1467bd2dd6b2604f83d76b663aa091c9f63e6990ca"
+    },
+    "3690940": {
+      "pmid": "3690940",
+      "title": "Methoxsalen is a potent inhibitor of the metabolism of caffeine in humans.",
+      "year": "1987",
+      "doi": "10.1038/clpt.1987.209",
+      "abstract_sha256": "849e579bfeb3c885ebcc6b289601bd6668185535ec353c65c7441ab0e64a92e7"
+    },
+    "2257856": {
+      "pmid": "2257856",
+      "title": "Dissociation of renal vasodilator and natriuretic effects of dopamine during sulpiride infusion in normal man.",
+      "year": "1990",
+      "doi": "10.1007/BF00315100",
+      "abstract_sha256": "c8c88f86fa313732a2fc0ff9ab40a0b1db11cfb894aa5e3c997f3cd7fc73804d"
+    },
+    "111447": {
+      "pmid": "111447",
+      "title": "Enhanced TSH stimulating effect of TRH by sulpiride in man.",
+      "year": "1979",
+      "doi": "10.1530/acta.0.0910257",
+      "abstract_sha256": "2c3789284e6594e95f72309d00d894ef10db2dc59158f368bcdfbd12be71935c"
+    },
+    "16362296": {
+      "pmid": "16362296",
+      "title": "Clindamycin-paclitaxel pharmacokinetic interaction in ovarian cancer patients.",
+      "year": "2006",
+      "doi": "10.1007/s00280-005-0160-y",
+      "abstract_sha256": "5c125f7f88636acbd5f44f8f5c45abb52e79aab0a86044d0a71e71a674e10285"
+    },
+    "20921291": {
+      "pmid": "20921291",
+      "title": "The effect of sevelamer carbonate and lanthanum carbonate on the pharmacokinetics of oral calcitriol.",
+      "year": "2011",
+      "doi": "10.1093/ndt/gfq598",
+      "abstract_sha256": "66e720f6f307aa6a60a323423764f1ee0acde790473ff7028f65fff7501d7760",
+      "pmcid": "PMC3084439"
+    },
+    "8552232": {
+      "pmid": "8552232",
+      "title": "Enhancement of morphine analgesia by the GABAB agonist baclofen.",
+      "year": "1995",
+      "doi": "10.1016/0306-4522(95)00335-g",
+      "abstract_sha256": "3991be9feccff0d563f1852819a86ed1492aef5ef19ae8012fc45f826ba50203"
+    },
+    "6279128": {
+      "pmid": "6279128",
+      "title": "[GH after baclofen and diazepam].",
+      "year": "1981",
+      "doi": null,
+      "abstract_sha256": "6d8c87e998f84bbe632a50e8a9ebebefa8fd4fac3a5b52a62a7263f6e420db9b"
+    },
+    "10585174": {
+      "pmid": "10585174",
+      "title": "Bioavailability of norethisterone acetate alone and in combination with estradiol administered in single or multiple oral doses to postmenopausal women.",
+      "year": "1999",
+      "doi": "10.1016/s0378-5122(99)00034-1",
+      "abstract_sha256": "0953d564f1736f164a13505731a9e0ccab530a1f33fda542b15169a60b5b5319"
+    },
+    "28783867": {
+      "pmid": "28783867",
+      "title": "Absence of Effect of Intravaginal Miconazole, Clindamycin, Nonoxynol-9, and Tampons on the Pharmacokinetics of an Anastrozole/Levonorgestrel Intravaginal Ring.",
+      "year": "2018",
+      "doi": "10.1002/jcph.984",
+      "abstract_sha256": "4f42c7c4a14b9c7a8ae3c43072551105519295c1aac2b01f3f6995a1702e9719",
+      "pmcid": "PMC5763360"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "hydroxyzine",
+        "vancomycin"
+      ],
+      "searches": [
+        "s16-vancomycin-block"
+      ],
+      "findings": [
+        {
+          "pmid": "2572652",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "erythema and pruritus with vancomycin infusion",
+          "direction": "decreased",
+          "observation": "12 名成年男性志願者每週間隔雙盲比較，vancomycin 1000 mg 一小時輸注前兩小時預處理。hydroxyzine 50 mg 相對安慰劑顯著降低紅斑及搔癢。無症狀絕對差值，不能用於推定抗菌效果或排除嚴重過敏。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "pretreatment_hours": 2.0,
+            "vancomycin_mg": 1000.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ranitidine",
+        "vancomycin"
+      ],
+      "searches": [
+        "s16-vancomycin-block"
+      ],
+      "findings": [
+        {
+          "pmid": "2572652",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "erythema and pruritus with vancomycin infusion",
+          "direction": "no_significant_change",
+          "observation": "12 名成年男性志願者每週間隔雙盲比較，vancomycin 1000 mg 一小時輸注前兩小時預處理。ranitidine 300 mg 相對安慰劑未見顯著差異，與 hydroxyzine 同用也未見額外益處。無症狀絕對差值，不能用於推定抗菌效果或排除嚴重過敏。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "pretreatment_hours": 2.0,
+            "vancomycin_mg": 1000.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "teicoplanin",
+        "warfarin"
+      ],
+      "searches": [
+        "s16-teicoplanin"
+      ],
+      "findings": [
+        {
+          "pmid": "28674307",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "PT INR change during antibiotic exposure",
+          "direction": "increased",
+          "observation": "49 名感染患者病歷回顧。合用 teicoplanin 的 18 人 PT-INR 上升幅度報為 80.9%。兩組併用不同抗生素，未排除感染與其他因素。摘要未列游離 warfarin 濃度，白蛋白置換僅是假說。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "pt_inr_change_pct": 80.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "vancomycin",
+        "warfarin"
+      ],
+      "searches": [
+        "s16-teicoplanin"
+      ],
+      "findings": [
+        {
+          "pmid": "28674307",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "PT INR change during antibiotic exposure",
+          "direction": "increased",
+          "observation": "49 名感染患者病歷回顧。合用 vancomycin 的 31 人 PT-INR 上升幅度報為 30.6%。兩組併用不同抗生素，未排除感染與其他因素。摘要未列游離 warfarin 濃度，白蛋白置換僅是假說。",
+          "pathways": [],
+          "measurements": {
+            "n": 31.0,
+            "pt_inr_change_pct": 30.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dantrolene",
+        "succinylcholine"
+      ],
+      "searches": [
+        "s16-dantrolene"
+      ],
+      "findings": [
+        {
+          "pmid": "4073445",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum myoglobin at 30 minutes after succinylcholine",
+          "direction": "decreased",
+          "observation": "30 名兒童在 halothane 麻醉下分三組。兩組各 12 人接受兩次靜脈 succinylcholine 1 mg/kg，另六人均未用。口服 dantrolene 兩次各 1 mg/kg 預處置與未預處置組相比，30 分鐘血清肌紅蛋白均值 413.7 對 1610.5 ng/mL，P=0.031。未證實臨床結局或隨機分配。",
+          "pathways": [],
+          "measurements": {
+            "n": 30.0,
+            "n_per_exposed_group": 12.0,
+            "with_ng_ml": 413.7,
+            "without_ng_ml": 1610.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dexmedetomidine",
+        "oxytocin"
+      ],
+      "searches": [
+        "s16-oxytocin"
+      ],
+      "findings": [
+        {
+          "pmid": "35524415",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "hypotension during rapid oxytocin infusion",
+          "direction": "decreased",
+          "observation": "剖腹產 60 人隨機分配靜脈 dexmedetomidine 或生理食鹽水各 30 人。娩出後快速靜脈輸注 oxytocin 時前組低血壓、噁心、嘔吐與胸悶較少。摘要無事件數及各劑量，不能推論子宮收縮力或特定機制。",
+          "pathways": [],
+          "measurements": {
+            "n": 60.0,
+            "n_per_arm": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "phenylephrine",
+        "oxytocin"
+      ],
+      "searches": [
+        "s16-oxytocin-iv"
+      ],
+      "findings": [
+        {
+          "pmid": "19741494",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "cardiac output and heart rate response after delivery",
+          "direction": "decreased",
+          "observation": "剖腹產脊髓麻醉試驗中 20 人另隨機分組，合併 phenylephrine 80 μg 相對單用 oxytocin 減弱心輸出量與心率上升及全身血管阻力下降。摘要數值來自另一個與 ephedrine 比較的問題，不能移用。",
+          "pathways": [],
+          "measurements": {
+            "n": 20.0,
+            "phenylephrine_ug": 80.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "azithromycin",
+        "ivermectin"
+      ],
+      "searches": [
+        "s16-ivermectin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "17556628",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ivermectin exposure with background albendazole",
+          "direction": "increased",
+          "observation": "18 名健康志願者隨機交叉單次給藥，比較 ivermectin 與 albendazole 固定背景有無加 azithromycin。加用後 ivermectin AUC 0 至 t 與峰值幾何平均升約 31% 與 27%。不外推至無 albendazole 的兩藥合用，反方向無法拆分。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "auc_increase_pct": 31.0,
+            "cmax_increase_pct": 27.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tadalafil",
+        "dutasteride"
+      ],
+      "searches": [
+        "s16-dutasteride"
+      ],
+      "findings": [
+        {
+          "pmid": "41667130",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "change in total IPSS at 48 weeks",
+          "direction": "decreased",
+          "observation": "良性前列腺增生隨機三組，667 人入組、619 人納入療效分析。固定 dutasteride 0.5 mg 與 tadalafil 5 mg 複方第 48 週 IPSS 變化相對各單方的最小平方平均差為 -5.09 與 -5.29。不能推定藥動作用。勃起功能差值 4.03 的信賴區間在摘要列 2.35 至 -5.71，結果段預覽為 2.35 至 5.71，待核原表。",
+          "pathways": [],
+          "measurements": {
+            "n": 667.0,
+            "n_efficacy": 619.0,
+            "vs_dutasteride": -5.09,
+            "vs_tadalafil": -5.29
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "praziquantel",
+        "ivermectin"
+      ],
+      "searches": [
+        "s16-ivermectin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "16271272",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ivermectin AUC to infinity with background albendazole",
+          "direction": "undetermined",
+          "observation": "23 名泰國健康志願者隨機開放三期交叉。口服 ivermectin 200 μg/kg 和 albendazole 400 mg 背景加 praziquantel 後，ivermectin AUC 至無限期有統計顯著變化，作者認為無臨床相關性。摘要未報方向與幅度，須查原表，不可外推無 albendazole 的合用。",
+          "pathways": [],
+          "measurements": {
+            "n": 23.0,
+            "ivermectin_ug_kg": 200.0,
+            "albendazole_mg": 400.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "co-trimoxazole",
+        "azathioprine"
+      ],
+      "searches": [
+        "s16-azathioprine-ace"
+      ],
+      "findings": [
+        {
+          "pmid": "4609544",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "leucopenia after renal transplantation",
+          "direction": "no_significant_change",
+          "observation": "94 名腎臟移植後以 azathioprine 與 prednisone 免疫抑制的泌尿道感染患者隨機接受 co-trimoxazole 或其他抗生素，白血球減少 10.6% 對 23.6%，差異未達顯著。腎功能與 azathioprine 劑量可能影響，未提供各組分母或無抗生素組。複方不可分拆或據此排除危害。",
+          "pathways": [],
+          "measurements": {
+            "n": 94.0,
+            "co_trimoxazole_pct": 10.6,
+            "other_antibiotics_pct": 23.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "allopurinol",
+        "azathioprine"
+      ],
+      "searches": [
+        "s16-azathioprine-ace"
+      ],
+      "findings": [
+        {
+          "pmid": "23588559",
+          "design": "human_mechanistic",
+          "relation": "different_regimen",
+          "endpoint": "thioguanine nucleotide level after dose escalation",
+          "direction": "undetermined",
+          "observation": "11 名原用 azathioprine 的發炎性腸病患者，六人開放試驗、五人個別治療，逐步加 allopurinol 配低劑量 azathioprine。一人因噁心退出，最後組合八週後 6-TGN 中位數 336（290 至 488）pmol/8×10^8 紅血球。合併調整劑量且缺同劑量對照，不能估計單獨作用或套用一般劑量。",
+          "pathways": [],
+          "measurements": {
+            "n": 11.0,
+            "withdrawal": 1.0,
+            "weeks": 8.0,
+            "median_6tgn": 336.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "ibuprofen",
+        "vancomycin"
+      ],
+      "searches": [
+        "s16-vancomycin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "16869817",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "population clearance and renal function in preterm neonates",
+          "direction": "decreased",
+          "observation": "214 名早產兒的 604 次監測建模。併用 ibuprofen 與清除率下降相關，作者歸因於腎功能降低。體型、月經後年齡與腎功能皆影響清除。摘要未給 ibuprofen 單獨效應量，不能據此推定獨立作用。",
+          "pathways": [],
+          "measurements": {
+            "n": 214.0,
+            "measurements": 604.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "anastrozole",
+        "testosterone"
+      ],
+      "searches": [
+        "s16-testosterone"
+      ],
+      "findings": [
+        {
+          "pmid": "11397860",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "attenuation of testosterone suppression of LH and FSH",
+          "direction": "decreased",
+          "observation": "47 名健康男性五組隨機雙盲五天，固定 ketoconazole 抑制內生性生成並經皮補充 testosterone 7.5 mg/日的背景，加芳香化酶抑制劑後不再見 24 小時及 GnRH 刺激三小時的 LH、FSH 抑制。摘要拼為 anastrazole，PubMed MeSH 明列 Anastrozole。機制依賴芳香化假設，無相同兩藥單獨使用資料。",
+          "pathways": [],
+          "measurements": {
+            "n": 47.0,
+            "days": 5.0,
+            "testosterone_mg_day": 7.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "testosterone",
+        "sildenafil"
+      ],
+      "searches": [
+        "s16-testosterone"
+      ],
+      "findings": [
+        {
+          "pmid": "23165659",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "erectile function domain score after testosterone add on",
+          "direction": "no_significant_change",
+          "observation": "低 testosterone 及勃起功能障礙男性先最佳化 sildenafil，140 人再隨機雙盲接受經皮 testosterone 或安慰劑 14 週，各 70 人。評分變化組間差 2.2，信賴區間 -0.8 至 5.1，P=0.150。未比較 testosterone 單用，無法據此推論暴露或協同作用。",
+          "pathways": [],
+          "measurements": {
+            "n": 140.0,
+            "weeks": 14.0,
+            "difference": 2.2,
+            "ci_low": -0.8,
+            "ci_high": 5.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "diphenhydramine",
+        "vancomycin"
+      ],
+      "searches": [
+        "s16-vancomycin-dph"
+      ],
+      "findings": [
+        {
+          "pmid": "1955716",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "infusion reaction at first vancomycin dose",
+          "direction": "decreased",
+          "observation": "33 人首次 vancomycin 1 g 輸注 60 分鐘前隨機雙盲給 diphenhydramine 50 mg 或安慰劑。首次反應 0/16 對 8/17，P=0.003。首次反應者再隨機，第二次仍有三人發生，其中一人預處置後更嚴重。無法據首次零事件推定保護。",
+          "pathways": [],
+          "measurements": {
+            "n": 33.0,
+            "treated_events": 0.0,
+            "treated_n": 16.0,
+            "control_events": 8.0,
+            "control_n": 17.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "methoxsalen",
+        "coumarin"
+      ],
+      "searches": [
+        "s16-methoxsalen"
+      ],
+      "findings": [
+        {
+          "pmid": "10611136",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "plasma 7 hydroxycoumarin AUC",
+          "direction": "decreased",
+          "observation": "11 名志願者隨機交叉，口服 methoxsalen 或無預處置 90 分鐘後口服 coumarin 50 mg。CYP2A6 探針代謝物 7-hydroxycoumarin 血漿 AUC 2.40 對 3.20 μg·h/mL，作者報降 24%。僅早期降低，尿中總排出不變。不能套用至 warfarin。",
+          "pathways": [
+            "CYP2A6"
+          ],
+          "measurements": {
+            "n": 11.0,
+            "auc_with": 2.4,
+            "auc_without": 3.2,
+            "reported_reduction_pct": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "methoxsalen",
+        "theophylline"
+      ],
+      "searches": [
+        "s16-methoxsalen"
+      ],
+      "findings": [
+        {
+          "pmid": "1974189",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single dose theophylline AUC",
+          "direction": "increased",
+          "observation": "僅取人體部分。三名不吸菸男性先口服 theophylline 600 mg，一週後改在口服 8-MOP 1.2 mg/kg 一小時後再給相同劑量。AUC 由 204、213、204 增至 555、364、432 μg·h/mL，清除率降低。大鼠長期誘導結果不能外推。",
+          "pathways": [],
+          "measurements": {
+            "n": 3.0,
+            "sampling_h": 48.0,
+            "pretreatment_h": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "methoxsalen",
+        "nicotine"
+      ],
+      "searches": [
+        "s16-methoxsalen"
+      ],
+      "findings": [
+        {
+          "pmid": "14668073",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "nicotine AUC and clearance after subcutaneous challenge",
+          "direction": "increased",
+          "observation": "第一試驗七名暫停吸菸者口服 methoxsalen 30 至 50 mg 半小時後開始皮下 nicotine 三次。相較安慰劑平均 AUC 升 63%、清除率降 39%，支持 CYP2A6 抑制。另一組吸菸者以呼氣 CO 校正，不能合併或推定戒菸療效。",
+          "pathways": [
+            "CYP2A6"
+          ],
+          "measurements": {
+            "n": 7.0,
+            "auc_increase_pct": 63.0,
+            "clearance_decrease_pct": 39.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "methoxsalen",
+        "caffeine"
+      ],
+      "searches": [
+        "s16-methoxsalen"
+      ],
+      "findings": [
+        {
+          "pmid": "3690940",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "caffeine clearance after methoxsalen",
+          "direction": "decreased",
+          "observation": "五名不吸菸乾癬患者先口服 caffeine 200 mg，一週後改在口服 methoxsalen 1.2 mg/kg 一小時後給藥。清除率由 110 降至 34 mL/min，最大抑制時平均半衰期由 5.6 延至 57 小時，峰值未受影響。僅限單次，探針不計分。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "baseline_ml_min": 110.0,
+            "with_ml_min": 34.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sulpiride",
+        "dopamine"
+      ],
+      "searches": [
+        "s16-sulpiride"
+      ],
+      "findings": [
+        {
+          "pmid": "2257856",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "renal and blood pressure responses to dopamine",
+          "direction": "mixed",
+          "observation": "七名健康人靜脈 sulpiride 200 mg 前後比較 dopamine 輸注反應。排鈉反應曲線位移且舒張壓下降增強，腎血管擴張反應未變。另有 α 阻斷劑預處置的組別，摘要末段截斷。不能轉用為口服抗精神病藥的血壓預測。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "sulpiride_mg": 200.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "levodopa",
+        "sulpiride"
+      ],
+      "searches": [
+        "s16-sulpiride"
+      ],
+      "findings": [
+        {
+          "pmid": "111447",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "TSH rise following sulpiride",
+          "direction": "decreased",
+          "observation": "六名健康男性，肌注 sulpiride 100 mg 單用使血漿 TSH 輕升。提前 90 分鐘口服 L-DOPA 500 mg 時升幅受抑。可能與多巴胺調節有關，未報效應量。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "pretreatment_min": 90.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sulpiride",
+        "thyrotropin-releasing hormone"
+      ],
+      "searches": [
+        "s16-sulpiride"
+      ],
+      "findings": [
+        {
+          "pmid": "111447",
+          "design": "human_mechanistic",
+          "relation": "primary_source",
+          "endpoint": "TSH response to TRH",
+          "direction": "increased",
+          "observation": "同一六人研究於肌注 sulpiride 100 mg 後 30 分鐘靜脈給 TRH 400 μg，摘要報告 TSH 反應增強。沒有單獨 TRH 對照的明確數值及方法，僅作機制線索。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "pretreatment_min": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clindamycin",
+        "paclitaxel"
+      ],
+      "searches": [
+        "s16-clindamycin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "16362296",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "paclitaxel peak and AUC to last sample",
+          "direction": "decreased",
+          "observation": "16 名晚期卵巢癌患者於 paclitaxel 加 carboplatin 鞏固療程前三週期隨機排列不加、加 600 或 1200 mg clindamycin。1200 mg 時 paclitaxel 峰值與 AUC 較低。α1 酸性糖蛋白結合置換為假說，毒性未見改變，無精確降幅。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "clindamycin_mg": 1200.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "lanthanum carbonate",
+        "calcitriol"
+      ],
+      "searches": [
+        "s16-calcitriol"
+      ],
+      "findings": [
+        {
+          "pmid": "20921291",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "serum exogenous calcitriol AUC over 48 hours",
+          "direction": "no_significant_change",
+          "observation": "41 名健康志願者隨機三期交叉，午餐口服 calcitriol 1 μg，併 lanthanum carbonate 時相對單用之外源性 AUC 最小平方平均值為 429 對 318 pg·h/mL。lanthanum 每日 3000 mg，AUC 差異不顯著（P=0.171），峰值亦然。未證明腎病患者或靜脈途徑的效果。",
+          "pathways": [],
+          "measurements": {
+            "n": 41.0,
+            "auc_with": 429.0,
+            "auc_alone": 318.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sevelamer carbonate",
+        "calcitriol"
+      ],
+      "searches": [
+        "s16-calcitriol"
+      ],
+      "findings": [
+        {
+          "pmid": "20921291",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "serum exogenous calcitriol AUC over 48 hours",
+          "direction": "decreased",
+          "observation": "41 名健康志願者隨機三期交叉，午餐口服 calcitriol 1 μg，併 sevelamer carbonate 時相對單用之外源性 AUC 最小平方平均值為 137 對 318 pg·h/mL。sevelamer 每日 7200 mg，AUC 降低（P=0.024），峰值 40.1 對 49.7 pg/mL。未證明腎病患者或靜脈途徑的效果。",
+          "pathways": [],
+          "measurements": {
+            "n": 41.0,
+            "auc_with": 137.0,
+            "auc_alone": 318.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "baclofen",
+        "morphine"
+      ],
+      "searches": [
+        "s16-baclofen-cns"
+      ],
+      "findings": [
+        {
+          "pmid": "8552232",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "postoperative analgesia",
+          "direction": "increased",
+          "observation": "雙盲安慰劑對照兩項獨立試驗，術前 baclofen 單用未改變術後疼痛，併用時靜脈 morphine 術後鎮痛效果顯著增強。可能涉及 GABA-B 與 opioid 作用。摘要無人數、劑量及 baclofen 途徑，不能推定呼吸安全。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "baclofen",
+        "pentazocine"
+      ],
+      "searches": [
+        "s16-baclofen-cns"
+      ],
+      "findings": [
+        {
+          "pmid": "8552232",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "postoperative analgesia",
+          "direction": "no_significant_change",
+          "observation": "雙盲安慰劑對照兩項獨立試驗，術前 baclofen 單用未改變術後疼痛，併用時pentazocine 鎮痛未見改變，女性鎮痛較男性強。可能涉及 GABA-B 與 opioid 作用。摘要無人數、劑量及 baclofen 途徑，不能推定呼吸安全。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "diazepam",
+        "baclofen"
+      ],
+      "searches": [
+        "s16-baclofen-cns"
+      ],
+      "findings": [
+        {
+          "pmid": "6279128",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "duration of growth hormone secretion response",
+          "direction": "increased",
+          "observation": "五名健康女性口服 baclofen 20 mg 後追蹤 210 分鐘，diazepam 每日 12 mg 口服預處置後重測。生長激素反應延長，未列延長幅度。不能由內分泌指標推定鎮靜效果或直接受體機制。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "observation_min": 210.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "estradiol",
+        "norethisterone acetate"
+      ],
+      "searches": [
+        "s16-estradiol-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "10585174",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single dose norethisterone AUC",
+          "direction": "no_significant_change",
+          "observation": "24 名停經後女性隨機交叉，單次口服 norethisterone acetate 0.5 mg 併或不併 estradiol 1 mg。norethisterone AUC 至 24 小時及無限期均未見顯著差異。另一期連用 28 天 AUC 較單次高，不能歸因於併藥。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "sampling_h": 72.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "miconazole",
+        "levonorgestrel"
+      ],
+      "searches": [
+        "s16-clindamycin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "28783867",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "average plasma concentration during vaginal ring treatment",
+          "direction": "no_significant_change",
+          "observation": "52 名健康停經前女性隨機平行分組，每組至少 11 人完成。陰道環每日釋出 anastrozole 1050 μg 和 levonorgestrel 40 μg。第 9 至 11 晚陰道用 miconazole 400 mg。levonorgestrel 平均穩態濃度比點估計與 90% 信賴區間均在 0.800 至 1.250 內。摘要未列逐組數值，不能外推口服、單方或其他製劑。",
+          "pathways": [],
+          "measurements": {
+            "n_total": 52.0,
+            "comedication_mg": 400.0,
+            "lower_bound": 0.8,
+            "upper_bound": 1.25
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "miconazole",
+        "anastrozole"
+      ],
+      "searches": [
+        "s16-clindamycin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "28783867",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "average plasma concentration during vaginal ring treatment",
+          "direction": "no_significant_change",
+          "observation": "52 名健康停經前女性隨機平行分組，每組至少 11 人完成。陰道環每日釋出 anastrozole 1050 μg 和 levonorgestrel 40 μg。第 9 至 11 晚陰道用 miconazole 400 mg。anastrozole 平均穩態濃度比點估計與 90% 信賴區間均在 0.800 至 1.250 內。摘要未列逐組數值，不能外推口服、單方或其他製劑。",
+          "pathways": [],
+          "measurements": {
+            "n_total": 52.0,
+            "comedication_mg": 400.0,
+            "lower_bound": 0.8,
+            "upper_bound": 1.25
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clindamycin",
+        "levonorgestrel"
+      ],
+      "searches": [
+        "s16-clindamycin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "28783867",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "average plasma concentration during vaginal ring treatment",
+          "direction": "no_significant_change",
+          "observation": "52 名健康停經前女性隨機平行分組，每組至少 11 人完成。陰道環每日釋出 anastrozole 1050 μg 和 levonorgestrel 40 μg。第 9 至 11 晚陰道用 clindamycin 100 mg。levonorgestrel 平均穩態濃度比點估計與 90% 信賴區間均在 0.800 至 1.250 內。摘要未列逐組數值，不能外推口服、單方或其他製劑。",
+          "pathways": [],
+          "measurements": {
+            "n_total": 52.0,
+            "comedication_mg": 100.0,
+            "lower_bound": 0.8,
+            "upper_bound": 1.25
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clindamycin",
+        "anastrozole"
+      ],
+      "searches": [
+        "s16-clindamycin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "28783867",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "average plasma concentration during vaginal ring treatment",
+          "direction": "no_significant_change",
+          "observation": "52 名健康停經前女性隨機平行分組，每組至少 11 人完成。陰道環每日釋出 anastrozole 1050 μg 和 levonorgestrel 40 μg。第 9 至 11 晚陰道用 clindamycin 100 mg。anastrozole 平均穩態濃度比點估計與 90% 信賴區間均在 0.800 至 1.250 內。摘要未列逐組數值，不能外推口服、單方或其他製劑。",
+          "pathways": [],
+          "measurements": {
+            "n_total": 52.0,
+            "comedication_mg": 100.0,
+            "lower_bound": 0.8,
+            "upper_bound": 1.25
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nonoxynol-9",
+        "levonorgestrel"
+      ],
+      "searches": [
+        "s16-clindamycin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "28783867",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "average plasma concentration during vaginal ring treatment",
+          "direction": "no_significant_change",
+          "observation": "52 名健康停經前女性隨機平行分組，每組至少 11 人完成。陰道環每日釋出 anastrozole 1050 μg 和 levonorgestrel 40 μg。第 9 至 11 晚陰道用 nonoxynol-9 75 mg。levonorgestrel 平均穩態濃度比點估計與 90% 信賴區間均在 0.800 至 1.250 內。摘要未列逐組數值，不能外推口服、單方或其他製劑。",
+          "pathways": [],
+          "measurements": {
+            "n_total": 52.0,
+            "comedication_mg": 75.0,
+            "lower_bound": 0.8,
+            "upper_bound": 1.25
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nonoxynol-9",
+        "anastrozole"
+      ],
+      "searches": [
+        "s16-clindamycin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "28783867",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "average plasma concentration during vaginal ring treatment",
+          "direction": "no_significant_change",
+          "observation": "52 名健康停經前女性隨機平行分組，每組至少 11 人完成。陰道環每日釋出 anastrozole 1050 μg 和 levonorgestrel 40 μg。第 9 至 11 晚陰道用 nonoxynol-9 75 mg。anastrozole 平均穩態濃度比點估計與 90% 信賴區間均在 0.800 至 1.250 內。摘要未列逐組數值，不能外推口服、單方或其他製劑。",
+          "pathways": [],
+          "measurements": {
+            "n_total": 52.0,
+            "comedication_mg": 75.0,
+            "lower_bound": 0.8,
+            "upper_bound": 1.25
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

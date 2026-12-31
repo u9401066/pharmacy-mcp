@@ -182,6 +182,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s13", ("s13", "s13b"), 47, 26),
         ("s14", ("s14", "s14b"), 65, 30),
         ("s15", ("s15", "s15b"), 64, 30),
+        ("s16", ("s16", "s16b"), 59, 28),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -729,3 +730,30 @@ def test_abstract_preserves_inequalities_and_requires_the_original_capture(tmp_p
     path.write_text(json.dumps(raw).replace("9%", "19%"))
     with pytest.raises(ValueError, match="replay"):
         M["abstract"](receipts, tmp_path, "x", "1")
+
+
+def test_s16_observations_add_on_and_probe_results_do_not_promote_pairs():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-s16b.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for field in ("receipts_sha256", "follow_sha256"):
+        current[field] = prior[field]
+    assert M["delta"](prior, current) == patch
+    seats = current["counts"]["seats"]
+    assert seats["n"] == 459 and seats["field_match_and_3"] == 121
+    assert seats["after"] == {"at_least_1": 218, "at_least_3": 182}
+    e = current["evidence"]
+    assert set(e["VANCOMYCIN"]["after"]) == {
+        "diphenhydramine",
+        "hydroxyzine",
+        "ranitidine",
+    }
+    assert set(e["METHOXSALEN"]["after"]) == {"theophylline", "coumarin", "nicotine"}
+    assert "sildenafil" not in e["TESTOSTERONE"]["after"]
+    assert "co-trimoxazole" in e["AZATHIOPRINE"]["after"]
+    assert "allopurinol" not in e["AZATHIOPRINE"]["after"]
+    assert e["IVERMECTIN"]["after"]["praziquantel"] == ["16271272"]

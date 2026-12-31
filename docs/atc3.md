@@ -804,3 +804,33 @@ python scripts/atc3_product_evidence.py lookup BC07538100
 python scripts/atc3_product_evidence.py lookup BC14967100
 python scripts/atc3_progress.py abstract docs/architecture/atc3/s15-receipts.json --cache .cache/atc3 --search s15-isotretinoin --pmid 15116059
 ```
+
+## s16b 藥證成分與研究途徑
+
+[59 次檢索](architecture/atc3/s16-receipts.json)在筆數上限內取得 861 筆、814 個不同 PMID。[圖譜差異](architecture/audits/ddi-20261231-s16b.json)從 789 對、705 篇增至 824 對、733 篇。新增 35 對中 28 對計分，另有 3 對觀察或模型資料、2 對聯合療效、1 對機制研究及 1 對 caffeine 探針不計分。保留既有 allopurinol 與 azathioprine 研究，另收低劑量不同療程。
+
+[固定分母](architecture/atc3/progress-114-s16b.json)至少一組由 212 增至 218 席，至少三組由 175 增至 182 席（39.65%），對應 168/436 個名稱。額外名單 10/10。新增 methoxsalen、testosterone、clindamycin、vancomycin、azathioprine、baclofen 和 ivermectin。[前批只差一組的 11 個名稱](architecture/atc3/last-partner-s16b.json)有 2 個達標，[未達三組的 277 席](architecture/atc3/triage-114-s16b.json)仍需 232 席達標才有 90%。直接研究包含顯著、未顯著與方向未報結果，不能解讀成三種已確認的臨床危害。
+
+[逐字稽核](architecture/atc3/name-audit-114.json)按席位比對凍結名稱與登記成分，277 席單一文字相同、160 席不同、3 席多項、19 席缺登記名稱。列出 222 席待核，其中 40 席即使文字相同仍有其他身分疑點。先前欄位一致的 281 席中仍有 44 席文字不同。舊口徑的欄位一致且三組達標 121 席不等於成分已核實。未改名、合併或重排。19 席仍用凍結身分，另查 [19 席後續回查](architecture/atc3/registry-114-s13b-review.json)。
+
+[七席途徑審核](architecture/atc3/product-114-s16b-review.json)按席位與 PMID 去重共 20 筆，同途徑 6、不同 3、混合 1、未明 10。多份 PDF 一併綁定，注射途徑另核第 3 節。累計仿單收件 181 份，241 項對照，36 席有三項對照，排除 23 項來源差異後剩 31 席。另有 32 項暫停。對照只描述研究與仿單內容，不推定相同劑量、途徑或核准版次。
+
+| 重播入口 | 證據與停止條件 |
+|---|---|
+| AC13985209 | 第 1、3 節是肌注 testosterone cypionate。研究為[口服油劑](https://pubmed.ncbi.nlm.nih.gov/16400081/)及[經皮母藥](https://pubmed.ncbi.nlm.nih.gov/11397860/)，不得轉用。 |
+| AC439911G0 | [33915288](https://pubmed.ncbi.nlm.nih.gov/33915288/) 含靜脈與口服兩期，標記 mixed_routes。另篇[陰道環研究](https://pubmed.ncbi.nlm.nih.gov/28783867/)不能當口服膠囊資料。 |
+| BC09147100 | 只在該藥證第 7 節雜湊一致時把 trimethoprim/sulfamethoxazole 視為一個 co-trimoxazole 夥伴。[94 人隨機比較](https://pubmed.ncbi.nlm.nih.gov/4609544/)的白血球減少 10.6% 對 23.6%，未達顯著。對照為其他抗生素，不能消除仿單記載的[血液異常爭議](architecture/atc3/source-recheck-s16b.json)。 |
+| BC27134100 | 第 7 節稱尚無臨床交互作用研究，另提 warfarin 上市後報告。現有人體試驗涵蓋不同背景藥與終點，須查核准版本。加 praziquantel 的[三期交叉試驗](https://pubmed.ncbi.nlm.nih.gov/16271272/)未列 ivermectin AUC 變化方向，保留 undetermined。 |
+| dutasteride、tadalafil | [41667130](https://pubmed.ncbi.nlm.nih.gov/41667130/) 僅聯合療效。探索性 IIEF-EF 差值 4.03 的區間在摘要為 2.35 至 −5.71，結果段預覽為 2.35 至 5.71。[取得紀錄](architecture/atc3/s16-access.json)保留兩段及後續，與主要 IPSS 終點分開。四庫計算不能確認原表或修正出版內容。 |
+
+開發環境離線重播可執行
+
+```sh
+python scripts/atc3_product_evidence.py names
+python scripts/atc3_product_evidence.py lookup AC13985209
+python scripts/atc3_product_evidence.py lookup AC439911G0
+python scripts/atc3_product_evidence.py lookup BC09147100
+python scripts/atc3_product_evidence.py lookup BC27134100
+```
+
+眼用 atropine 及口服 minoxidil 再查仍未解。[20362846](https://pubmed.ncbi.nlm.nih.gov/20362846/) 的眼部試驗含三種背景散瞳藥，無法指派給個別配對。[1173832](https://pubmed.ncbi.nlm.nih.gov/1173832/) 僅載三人需加 guanethidine，未提供獨立作用比較。保留原警示，不能由限縮檢索零命中推定安全。

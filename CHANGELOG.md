@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Add 35 pairs from 28 papers. Compare 459 ranked names with registration text, retain mixed routes and preserve the azathioprine label discrepancy and conflicting confidence limits in a combination trial.
 - Add 28 study pairs from 30 papers. Screen administration routes for six newly covered slots, retain two isotretinoin differences, preserve inequalities in abstract replay and reject promotion of indexed case reports.
 - Separate randomized add-on outcomes from directional interactions. Mark add-on-only answers partial. Add 31 study pairs from 30 papers, hold one bone turnover difference and exclude a background regimen from TFDA comparisons.
 - Recheck all 19 unmatched NHI codes. Preserve the R in the radiopharmaceutical identifier, source activity units and 14 separate TFDA label receipts. Keep 17 candidate mentions out of clinical and coverage decisions.

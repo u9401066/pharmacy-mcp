@@ -1,0 +1,110 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s16b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s16-testosterone-aromatase": {
+      "query": "testosterone[ti] AND anastrozole[tiab] AND (transdermal[tiab] OR gel[tiab]) AND (randomized[tiab] OR treatment[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "21797916",
+        "26588809",
+        "27792869",
+        "27300575"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s16-oxytocin-iv": {
+      "query": "oxytocin[ti] AND (phenylephrine[tiab] OR ephedrine[tiab] OR esmolol[tiab] OR ondansetron[tiab] OR norepinephrine[tiab] OR ketamine[tiab] OR remifentanil[tiab]) AND (hemodynamic*[tiab] OR hypotension[tiab] OR tachycardia[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "26421702",
+        "18845650",
+        "19741494",
+        "21540072",
+        "38057742",
+        "37356196",
+        "29151071",
+        "3402836",
+        "35672514"
+      ],
+      "total": 9,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "21797916": {
+      "pmid": "21797916",
+      "title": "Acute testosterone deprivation reduces insulin sensitivity in men.",
+      "year": "2012",
+      "doi": "10.1111/j.1365-2265.2011.04189.x",
+      "abstract_sha256": "da1327a33ce63a9be1ebb748725a45708de2c19fa94574fe67be3468511c912f",
+      "pmcid": "PMC3224202"
+    },
+    "26421702": {
+      "pmid": "26421702",
+      "title": "The use of phenylephrine to obtund oxytocin-induced hypotension and tachycardia during caesarean section.",
+      "year": "2015",
+      "doi": "10.1016/j.ijoa.2015.08.003",
+      "abstract_sha256": "c7eae25051fd6b720e7b1f15ad2058a0377a44ca7fa1242c8b16b366a8d7fb42"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "anastrozole",
+        "testosterone"
+      ],
+      "searches": [
+        "s16-testosterone-aromatase"
+      ],
+      "findings": [
+        {
+          "pmid": "21797916",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "estradiol and insulin sensitivity with acyline background",
+          "direction": "mixed",
+          "observation": "22 名健康男性三組隨機 28 天，acyline 加 testosterone 凝膠的兩組中，另加 anastrozole 每日 1 mg 的組別平均 estradiol 顯著降低。兩組 testosterone 均在生理範圍且胰島素敏感性未見顯著改變，無組間估計量，不與 ketoconazole 背景合併。",
+          "pathways": [],
+          "measurements": {
+            "n": 22.0,
+            "days": 28.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "phenylephrine",
+        "oxytocin"
+      ],
+      "searches": [
+        "s16-oxytocin-iv"
+      ],
+      "findings": [
+        {
+          "pmid": "26421702",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "peak versus time averaged blood pressure and heart rate",
+          "direction": "mixed",
+          "observation": "40 人剖腹產脊髓麻醉隨機試驗，oxytocin 3 U 十五秒給藥前立即靜脈給 phenylephrine 50 μg 或生理食鹽水。150 秒內收縮壓峰值變化 -16.9% 與 -19.0%，心率峰值變化 13.5% 與 14.0%，皆未達顯著。期間平均動脈壓的平均變化 -1.5% 對 -6.8%（P=0.007）。與 80 μg 合併研究分開。",
+          "pathways": [],
+          "measurements": {
+            "n": 40.0,
+            "phenylephrine_ug": 50.0,
+            "peak_sbp_pct": -16.9,
+            "control_peak_sbp_pct": -19.0,
+            "peak_hr_pct": 13.5,
+            "control_peak_hr_pct": 14.0
+          }
+        }
+      ]
+    }
+  ]
+}

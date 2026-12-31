@@ -42,8 +42,9 @@ PREVIOUS = {
     "s13b": "s12",
     "s14b": "s13b",
     "s15b": "s14b",
+    "s16b": "s15b",
 }
-LATEST = "s15b"
+LATEST = "s16b"
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -162,6 +163,17 @@ def extract(
     names = reviewed_terms(permit, sections["7"], partners)
     if names:
         hits = sorted(set(hits) | names.keys())
+    # Only this version names the combination under review. Do not split it.
+    combination = "trimethoprim/sulfamethoxazole"
+    confirmed = (
+        permit == "衛署藥輸字第009147號"
+        and hashlib.sha256(sections["7"].encode()).hexdigest()
+        == "20300c6a52b4997bdfa3d2bcaaef5e9c8d07f515ad3ac2a0c11975254467993b"
+        and "co-trimoxazole" in partners
+        and combination in sections["7"]
+    )
+    if confirmed:
+        hits = sorted(set(hits) | {"co-trimoxazole"})
     matches = {"7": hits}
     if include_pk and page.sections.get("11") == "藥物動力學特性":
         text = " ".join(page.content.get("11", []))
@@ -170,6 +182,11 @@ def extract(
             matches["11"] = terms(text, partners)
     return {
         **receipt,
+        **(
+            {"reviewed_combination": {"co-trimoxazole": combination}}
+            if confirmed
+            else {}
+        ),
         **({"reviewed_chinese": names} if names else {}),
         **({"section_hits": matches} if include_pk else {}),
         "scope": "no_information"
@@ -458,6 +475,11 @@ def followups(seat, review, through=LATEST):
             *locations("s15b")[::2],
             ROOT / "s15-receipts.json",
         ),
+        (
+            ROOT / "source-recheck-s16b.json",
+            *locations("s16b")[::2],
+            ROOT / "s16-receipts.json",
+        ),
     ):
         if patch not in allowed:
             continue
@@ -696,18 +718,38 @@ def screen_routes(row, product_route, partners, screen):
     """Compare the representative's own route to each study, never the partner's."""
     forms = {
         "錠劑": "oral",
+        "膜衣錠": "oral",
+        "膠囊劑": "oral",
+        "注射劑": "injection",
+        "乾粉注射劑": "injection",
         "軟膠囊劑": "oral",
         "眼用液劑": "ophthalmic",
         "點眼液劑": "ophthalmic",
     }
+    captures = row["captures"]
+    hashes = [c["sha256"] for c in captures]
+    # Earlier screens bound a single insert. Bind every version for multi-file products.
+    bound = screen.get("source_sha256s", [screen.get("source_sha256")])
     if (
         not row.get("permit")
         or forms.get(row["form"]) != product_route
-        or len(row["captures"]) != 1
+        or not captures
         or screen.get("code") != row["code"]
-        or screen.get("source_sha256") != row["captures"][0]["sha256"]
+        or hashes != bound
+        or ("source_sha256" in screen and "source_sha256s" in screen)
     ):
         raise ValueError("Route screen needs the original product and insert")
+    if product_route == "injection":
+        detail = screen["injection_route"]
+        if (
+            detail not in {"intramuscular", "intravenous"}
+            or len(captures) != 1
+            or not screen.get("administration_sha256")
+            or screen["administration_sha256"]
+            != captures[0].get("section_sha256", {}).get("3")
+        ):
+            raise ValueError("Unbound injection route")
+        product_route = detail
     # Index each PMID once even if multiple arms of one study are eligible.
     expected = {p for ids in partners.values() for p in ids}
     studies = screen["studies"]
@@ -723,6 +765,10 @@ def screen_routes(row, product_route, partners, screen):
                 "oral",
                 "ophthalmic",
                 "cutaneous",
+                "transdermal",
+                "vaginal",
+                "intramuscular",
+                "oral_and_intravenous",
                 "intravenous",
                 "intracoronary",
                 "unknown",
@@ -735,6 +781,9 @@ def screen_routes(row, product_route, partners, screen):
             "partners": sorted(k for k, ids in partners.items() if pid in ids),
             "status": "unknown"
             if route == "unknown"
+            else "mixed_routes"
+            if route == "oral_and_intravenous"
+            and product_route in {"oral", "intravenous"}
             else "same_route"
             if route == product_route
             else "different_route",
@@ -1063,9 +1112,8 @@ def extend_review(document, cache=None, batch="r2"):
     screens = document.get("route_screens", {})
     if not screens.keys() <= records.keys():
         raise ValueError("Unknown route screen")
-    if (
-        batch == "s15b"
-        and screens.keys() != records.keys() - previous["records"].keys()
+    if BATCHES.index(batch) >= BATCHES.index("s15b") and not (
+        records.keys() - previous["records"].keys() <= screens.keys()
     ):
         raise ValueError("Missing new product route screen")
     for key, row in records.items():
@@ -1173,6 +1221,58 @@ def registry_follow_up(code):
     }
 
 
+def compare_names(seat, identity):
+    """Compare source strings without inferring equivalent salts, esters or mixtures."""
+    ingredients = identity.get("ingredients", [])
+    if not ingredients:
+        state = "no_registered_name"
+    elif len(ingredients) != 1:
+        state = "multiple_registered_names"
+    elif ingredients[0] == seat["name"]:
+        state = "literal_match"
+    else:
+        state = "different_text"
+    return {
+        "code": seat["example_code"],
+        "ranked_name": seat["name"],
+        "registered_names": ingredients,
+        "status": state,
+        "identity": identity["status"],
+        "clinical_transfer": False,
+    }
+
+
+def name_audit():
+    """Audit all ranked slots including the ones without an eligible study."""
+    from collections import Counter
+
+    path = ROOT / "progress-114.json"
+    identity = ROOT / "identity-114.json"
+    prior = read(path)
+    if (
+        prior["identity_sha256"] != SHA(identity)
+        or len(prior["seats"]) != prior["counts"]["seats"]["n"]
+    ):
+        raise ValueError("Changed name audit denominator")
+    items = read(identity)["exemplars"]
+    rows = {
+        key: compare_names(v, items[v["example_code"]])
+        for key, v in prior["seats"].items()
+    }
+    return {
+        "scope": "literal_names_only",
+        "cohort_sha256": SHA(path),
+        "identity_sha256": SHA(identity),
+        "slots": len(rows),
+        "counts": dict(Counter(r["status"] for r in rows.values())),
+        "review": {
+            key: r
+            for key, r in rows.items()
+            if r["status"] != "literal_match" or r["identity"] != "concordant_fields"
+        },
+    }
+
+
 def lookup(code):
     index, notes = extend_review(read(locations(LATEST)[2]), batch=LATEST)
     records = index["records"]
@@ -1199,6 +1299,10 @@ def lookup(code):
         "ingredient": item["ingredient"],
         "code": code,
         "identity": item["identity"],
+        "name_screen": compare_names(
+            {"name": item["name"], "example_code": code},
+            read(ROOT / "identity-114.json")["exemplars"][code],
+        ),
         "registry_warnings": read(ROOT / "identity-114.json")["exemplars"][code].get(
             "cancelled", []
         ),
@@ -1221,6 +1325,7 @@ def lookup(code):
                     "scope",
                     "section_hits",
                     "reviewed_chinese",
+                    "reviewed_combination",
                     "section_sha256",
                 )
                 if field in c
@@ -1241,8 +1346,11 @@ if __name__ == "__main__":
     build.add_argument("--batch", choices=BATCHES, default=LATEST)
     query = sub.add_parser("lookup")
     query.add_argument("code")
+    sub.add_parser("names")
     args = parser.parse_args()
-    if args.mode == "lookup":
+    if args.mode == "names":
+        print(json.dumps(name_audit(), ensure_ascii=False, indent=2))
+    elif args.mode == "lookup":
         try:
             print(json.dumps(lookup(args.code), ensure_ascii=False))
         except ValueError as exc:

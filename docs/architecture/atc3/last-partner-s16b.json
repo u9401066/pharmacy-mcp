@@ -1,0 +1,131 @@
+{
+  "inputs": [
+    "35ddd1de5f2797d8fbc5c3c1b8c319eaf096ac662421708ea308eb9860495ccc",
+    "1639cb69d4256818d096cd06f8e34123491e854a909061a3c4cab9ff4bb9b8ee",
+    "c0ec0bf5b72f7e60cdd0074705788257d38201e4f19331c7c60934d8e17f13f9"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s16-atomoxetine": [
+          "32757634"
+        ]
+      },
+      "reason": "比較組是 methylphenidate hydrochloride，不能由標題轉用其鹽型，且非併用試驗。",
+      "next_step": "查明示 atomoxetine 鹽型及同時給藥的原始方法。",
+      "added": []
+    },
+    "AZATHIOPRINE": {
+      "searches": {
+        "s16-azathioprine-ace": [
+          "4609544",
+          "23588559"
+        ],
+        "s16-azathioprine": [
+          "11856081"
+        ]
+      },
+      "reason": "移植後抗生素隨機比較達到成分研究門檻，保留仿單差異。allopurinol 研究同步改變劑量，另一篇胺基水楊酸合報，均不當獨立配對。",
+      "next_step": "追查血液異常來源、對照抗生素與腎功能。",
+      "added": [
+        "co-trimoxazole"
+      ]
+    },
+    "CEFIXIME": {
+      "searches": {
+        "s16-cefixime": [
+          "2530541"
+        ]
+      },
+      "reason": "八人交叉研究只列兩項品牌。Maalox 可能與既有複方重疊。",
+      "next_step": "核對當年 Maalox 及 Alka-Seltzer 組成與劑量。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s16-clotrimazole": [
+          "35689488"
+        ]
+      },
+      "reason": "移植研究仍是既有 tacrolimus。",
+      "next_step": "查其他免疫抑制劑的獨立濃度資料。",
+      "added": []
+    },
+    "DUTASTERIDE": {
+      "searches": {
+        "s16-dutasteride": [
+          "41667130"
+        ]
+      },
+      "reason": "複方對各單藥為聯合療效，另有勃起功能信賴區間符號差異。",
+      "next_step": "查結果原表及正式更正。另查獨立暴露量試驗。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s16-noscapine": [
+          "3885387"
+        ]
+      },
+      "reason": "鎮咳藥比較沒有獨立的同時用藥效果。",
+      "next_step": "找不同藥動探針的併用組。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s16-pramipexole": [
+          "26360835"
+        ]
+      },
+      "reason": "cimetidine 抑制資料來自轉運細胞。",
+      "next_step": "查人體腎清除率及腎功能分層。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s16-risdiplam": [
+          "35864358"
+        ]
+      },
+      "reason": "moxifloxacin 為細胞及小鼠研究，無人體併用比較。",
+      "next_step": "查實際轉運探針資料和核准評估。",
+      "added": []
+    },
+    "RIVASTIGMINE": {
+      "searches": {
+        "s16-rivastigmine-pk": [
+          "10713582"
+        ]
+      },
+      "reason": "僅列 22 類藥物合用後不良反應分析，摘要不能識別特定藥物。",
+      "next_step": "追原表逐項分母及劑型。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s16-silodosin": [
+          "28499730"
+        ]
+      },
+      "reason": "聯合治療後撤除 α1 阻斷劑屬症狀療效比較，不能歸因藥動交互作用。",
+      "next_step": "查 CYP3A 抑制劑及單次藥動比較。",
+      "added": []
+    },
+    "TESTOSTERONE": {
+      "searches": {
+        "s16-testosterone": [
+          "11397860",
+          "23165659"
+        ],
+        "s16-testosterone-aromatase": [
+          "21797916"
+        ]
+      },
+      "reason": "固定 ketoconazole 背景下 anastrozole 對 LH 和 FSH 反應的影響。acyline 背景另列，sildenafil 僅為聯合療效。",
+      "next_step": "追肌注酯型研究與芳香化酶抑制劑名稱。",
+      "added": [
+        "anastrozole"
+      ]
+    }
+  }
+}

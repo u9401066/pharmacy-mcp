@@ -1,0 +1,223 @@
+{
+  "index_sha256": "6ae17efa41cb93797107755d312a59a7f86d811b9fdbf83bbb941f22c842aecd",
+  "prior_sha256": "c1a8ce5269f1a88da594f0687409c722a38edafa31d094316ea19d01bc6676fd",
+  "seats": {
+    "D05B-2": {
+      "route": "oral",
+      "next_step": "三份 PDF 中兩份沒有可核文字，第三份記載內服 10 mg 膜衣錠，未見三組具名交互作用。查核准版本與光療時程。",
+      "pairs": {}
+    },
+    "G03B-1": {
+      "route": "injection",
+      "next_step": "第 1、3 節為 testosterone cypionate 200 mg/mL 肌肉注射，第 7 節目前尚無資訊。口服與經皮母藥試驗不可外推。另尋同酯及肌注研究。",
+      "pairs": {}
+    },
+    "J01F-1": {
+      "route": "oral",
+      "next_step": "凍結品項為 clindamycin 膠囊，登記為 HCl，PDF 無可核文字。先查可核版本、成分及口服說明，陰道用藥及靜脈資料分開。",
+      "pairs": {}
+    },
+    "J01X-3": {
+      "route": "injection",
+      "next_step": "第 1 節為 vancomycin hydrochloride，第 3 節有靜脈途徑，第 7 節記麻醉劑及腎毒性藥警示，未列研究的三個預處置。核對品名、劑量及輸注途徑。",
+      "pairs": {}
+    },
+    "L04A-3": {
+      "code": "BC09147100",
+      "permit": "衛署藥輸字第009147號",
+      "form": "膜衣錠",
+      "ingredient": "AZATHIOPRINE 50 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "2e7dc46a7520df5e535770c065ade74a067a42557faf61a5ac5003d40a98a320",
+      "section_sha256": "20300c6a52b4997bdfa3d2bcaaef5e9c8d07f515ad3ac2a0c11975254467993b",
+      "pairs": {
+        "infliximab": {
+          "pmid": "14616155",
+          "pmids": [
+            "14616155"
+          ],
+          "status": "direction_only",
+          "limits": "第 7 節和 32 人研究均記錄 6-TGN 早期短暫上升與白血球降低，三個月恢復。研究於首劑後 1 至 3 週觀察。未確認相同引文。",
+          "locator": "7",
+          "section_sha256": "20300c6a52b4997bdfa3d2bcaaef5e9c8d07f515ad3ac2a0c11975254467993b"
+        },
+        "mesalazine": {
+          "pmid": "22664938",
+          "pmids": [
+            "22664938"
+          ],
+          "status": "different_conditions",
+          "limits": "第 7 節記胺基水楊酸衍生物抑制 TPMT。前瞻部分 16 人先用 azathioprine 50 mg/日四週後加 mesalazine 3 g/日四週，觀察 6-TGN 與骨髓毒性，未證明單一酵素機制。",
+          "locator": "7",
+          "section_sha256": "20300c6a52b4997bdfa3d2bcaaef5e9c8d07f515ad3ac2a0c11975254467993b"
+        },
+        "co-trimoxazole": {
+          "pmid": "4609544",
+          "pmids": [
+            "4609544"
+          ],
+          "status": "source_difference",
+          "limits": "第 7 節以 trimethoprim/sulfamethoxazole 合列，描述相矛盾的嚴重血液異常報告。94 人隨機試驗在 prednisone 背景比較其他抗生素，白血球減少未見顯著差異。終點和比較組不同，不排除危害。",
+          "locator": "7",
+          "section_sha256": "20300c6a52b4997bdfa3d2bcaaef5e9c8d07f515ad3ac2a0c11975254467993b"
+        }
+      }
+    },
+    "M03B-2": {
+      "route": "oral",
+      "next_step": "第 1 節 baclofen 5 mg 錠，第 7 節記降壓藥、中樞抑制劑與酒精的增強警示，未列個別配對。另查圍手術期用法與呼吸安全資料。",
+      "pairs": {}
+    },
+    "P02C-1": {
+      "route": "oral",
+      "next_step": "第 1、3 節 ivermectin 3 mg 口服。第 7 節稱尚無臨床交互作用研究且載有 warfarin 上市後報告，與現有三篇人體藥動試驗的範圍有落差。查核准版次、適應症與原始引文，不能推定無作用。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "D05B-2": {
+      "code": "AC40787100",
+      "source_sha256s": [
+        "401fffd2eba6c2e3801055690584462e305905cc3442a6cf628b7241aa46cb2c",
+        "401fffd2eba6c2e3801055690584462e305905cc3442a6cf628b7241aa46cb2c",
+        "56757d140e07f87df5edaa162f69f5c8fed01c401d5d47bd934d4440d70b671f"
+      ],
+      "studies": {
+        "10611136": {
+          "route": "oral",
+          "basis": "口服 methoxsalen 後 90 分鐘給 coumarin。"
+        },
+        "14668073": {
+          "route": "oral",
+          "basis": "第一試驗口服 30 至 50 mg，皮下注射的是 nicotine。"
+        },
+        "1974189": {
+          "route": "oral",
+          "basis": "僅取人體口服 8-MOP 預處置部分，排除大鼠。"
+        }
+      }
+    },
+    "G03B-1": {
+      "code": "AC13985209",
+      "source_sha256s": [
+        "bf438b4ad54779db45331465244c5d23b1bc21842971e055f46238ff93699086"
+      ],
+      "studies": {
+        "11397860": {
+          "route": "transdermal",
+          "basis": "經皮 testosterone 7.5 mg/日，另有 ketoconazole 背景。"
+        },
+        "16400081": {
+          "route": "oral",
+          "basis": "口服芝麻油中的 testosterone，兩個還原酶抑制劑分臂。"
+        }
+      },
+      "injection_route": "intramuscular",
+      "administration_sha256": "f2c86145f1e31b518e5b57d5422bf7e45cac2125afedb6f3064764d197ef3f7b"
+    },
+    "J01F-1": {
+      "code": "AC439911G0",
+      "source_sha256s": [
+        "e0234d32970faab3d17bf92a3ff4797b8caadbb08b030359483946a53d36f81b"
+      ],
+      "studies": {
+        "33915288": {
+          "route": "oral_and_intravenous",
+          "basis": "先連續靜脈輸注，後口服，須分開評估。"
+        },
+        "37302771": {
+          "route": "oral",
+          "basis": "起始靜脈療程後轉口服 clindamycin，再加 rifampicin。"
+        },
+        "28783867": {
+          "route": "vaginal",
+          "basis": "陰道用 clindamycin 100 mg 加雙成分陰道環。"
+        },
+        "16362296": {
+          "route": "unknown",
+          "basis": "化療期間併用兩個劑量，摘要未列 clindamycin 途徑。"
+        }
+      }
+    },
+    "J01X-3": {
+      "code": "AC51533277",
+      "source_sha256s": [
+        "e7e3c4aad4379897790deb2154ca3de0e703fd609aa64c39c88e408093245d47"
+      ],
+      "studies": {
+        "1955716": {
+          "route": "unknown",
+          "basis": "記載 vancomycin 1 g 輸注 60 分鐘，摘要未明列靜脈。"
+        },
+        "2572652": {
+          "route": "unknown",
+          "basis": "輸注 1000 mg，預處置各臂共用，待查明確途徑。"
+        }
+      },
+      "injection_route": "intravenous",
+      "administration_sha256": "ca7b6b8dbd2c02f6c0ed6e6940a22800ba60498fdd02e73293c966cfb0276cf6"
+    },
+    "L04A-3": {
+      "code": "BC09147100",
+      "source_sha256s": [
+        "2e7dc46a7520df5e535770c065ade74a067a42557faf61a5ac5003d40a98a320"
+      ],
+      "studies": {
+        "14616155": {
+          "route": "unknown",
+          "basis": "輸注指 infliximab，未明示 azathioprine 途徑。"
+        },
+        "22664938": {
+          "route": "unknown",
+          "basis": "前瞻部分列每日 50 mg，未明示途徑。"
+        },
+        "4609544": {
+          "route": "unknown",
+          "basis": "移植後合併 prednisone，未載 azathioprine 途徑。"
+        }
+      }
+    },
+    "M03B-2": {
+      "code": "AC37141100",
+      "source_sha256s": [
+        "76abcbfca3c24dd8a8adaac6f1a151fefde1b712bf592631966eca9f0beb26aa"
+      ],
+      "studies": {
+        "9929503": {
+          "route": "unknown",
+          "basis": "穩態交叉試驗，摘要未明示 baclofen 途徑。"
+        },
+        "8552232": {
+          "route": "unknown",
+          "basis": "術前 baclofen 未列途徑，靜脈指 morphine。"
+        },
+        "6279128": {
+          "route": "oral",
+          "basis": "口服 baclofen 20 mg 的生長激素反應。"
+        }
+      }
+    },
+    "P02C-1": {
+      "code": "BC27134100",
+      "source_sha256s": [
+        "e6117f09772d92026b37f4f80be17ae9adf472c39bdf5ea87950e9ffb6e0d2be"
+      ],
+      "studies": {
+        "12803872": {
+          "route": "unknown",
+          "basis": "列 200 μg/kg，摘要未明示途徑。"
+        },
+        "17556628": {
+          "route": "unknown",
+          "basis": "三期單次交叉，摘要未明示途徑。"
+        },
+        "16271272": {
+          "route": "oral",
+          "basis": "固定口服 ivermectin 和 albendazole 背景另加 praziquantel。"
+        }
+      }
+    }
+  }
+}

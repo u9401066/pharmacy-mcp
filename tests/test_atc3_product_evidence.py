@@ -1192,3 +1192,95 @@ def test_s15_access_limits_do_not_turn_a_case_series_into_a_trial():
             )
             for v in row["source_followups"].values()
         )
+
+
+def test_registry_text_audit_keeps_all_seats_and_stops_on_esters_and_mixtures():
+    report = M["name_audit"]()
+    assert report == M["read"](M["ROOT"] / "name-audit-114.json")
+    assert report["slots"] == 459 and report["counts"] == {
+        "literal_match": 277,
+        "different_text": 160,
+        "no_registered_name": 19,
+        "multiple_registered_names": 3,
+    }
+    assert len(report["review"]) == 222
+    assert (
+        sum(r["identity"] == "concordant_fields" for r in report["review"].values())
+        == 44
+    )
+    assert report["review"]["G03C-1"]["registered_names"] == ["ESTRADIOL VALERATE"]
+    assert not any(r["clinical_transfer"] for r in report["review"].values())
+    r = M["compare_names"](
+        {"example_code": "X", "name": "A"},
+        {"status": "review", "ingredients": ["A", "B"]},
+    )
+    assert r["status"] == "multiple_registered_names"
+
+
+def test_s16_injectable_ester_cannot_borrow_oral_or_transdermal_results():
+    _, path, review = M["locations"]("s16b")
+    cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
+    if cache:
+        assert M["capture"](Path(cache), "s16b") == M["read"](path)
+    doc = M["read"](review)
+    index, notes = M["extend_review"](doc, Path(cache) if cache else None, "s16b")
+    assert index["snapshot"] == load_graph("20261231-s16b").snapshot
+    assert len(notes["seats"]) == 182
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 241
+    assert sum(len(v["captures"]) for v in index["records"].values()) == 181
+    row = M["lookup"]("AC13985209")
+    assert row["identity"] == "concordant_fields"
+    assert (
+        row["name_screen"]["status"] == "different_text"
+        and not row["clinical_transfer"]
+    )
+    assert row["route_screen"]["product_route"] == "intramuscular"
+    assert all(
+        s["status"] == "different_route"
+        for s in row["route_screen"]["studies"].values()
+    )
+    assert (
+        M["lookup"]("AC439911G0")["route_screen"]["studies"]["33915288"]["status"]
+        == "mixed_routes"
+    )
+    bad = deepcopy(doc)
+    del bad["route_screens"]["D05B-2"]["source_sha256s"][1]
+    with pytest.raises(ValueError, match="original product"):
+        M["extend_review"](bad, batch="s16b")
+    bad = deepcopy(doc)
+    bad["route_screens"]["G03B-1"]["administration_sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="injection route"):
+        M["extend_review"](bad, batch="s16b")
+
+
+def test_s16_preserve_the_combined_antibiotic_and_conflicting_confidence_bounds():
+    row = M["lookup"]("BC09147100")
+    assert row["sources"][0]["reviewed_combination"] == {
+        "co-trimoxazole": "trimethoprim/sulfamethoxazole"
+    }
+    assert set(row["pairs"]) == {"infliximab", "mesalazine", "co-trimoxazole"}
+    dispute = row["source_followups"]["co-trimoxazole"]
+    assert dispute["status"] == "unresolved" and dispute["original"] == "4609544"
+    assert not row["clinical_transfer"]
+    path = M["ROOT"] / "s16-receipts.json"
+    log = M["read"](M["ROOT"] / "s16-access.json")
+    assert log["receipts_sha256"] == M["SHA"](path)
+    study = log["papers"]["41667130"]
+    assert study["intervals"] == {
+        "abstract": [2.35, -5.71],
+        "results_preview": [2.35, 5.71],
+    }
+    assert study["fulltext_request"]["response"] == "preview_only"
+    for pmid, r in {**log["papers"], "4609544": dispute}.items():
+        assert pmid in M["read"](path)[r["search"]]["pmids"]
+        assert r["next_step"] and r["limits"]
+        if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            p = Path(cache) / "review" / f"full-{pmid}.json"
+            assert M["fulltext_receipt"](p, pmid) == r["fulltext_request"]
+            if pmid == "41667130":
+                assert "2.35–5.71" in M["read"](p)["content"]
+                hit = M["read"](Path(cache) / "hits/s16-dutasteride.json")
+                assert any(
+                    a["pmid"] == pmid and "2.35 to -5.71" in a["abstract"]
+                    for a in hit["items"]
+                )
