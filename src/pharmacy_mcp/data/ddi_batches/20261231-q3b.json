@@ -1,0 +1,139 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-q3b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "q3-title-levothyroxine": {
+      "query": "levothyroxine[ti] AND (calcium[ti] OR iron[ti] OR ciprofloxacin[ti] OR sucralfate[ti] OR rifampin[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "28081173",
+        "8481187",
+        "23647409",
+        "28155174",
+        "1503346",
+        "10342905",
+        "21595516",
+        "18208953",
+        "10838651",
+        "28828345",
+        "32954749",
+        "9508149",
+        "11716045",
+        "18984662",
+        "11793625"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "q3-platelet": {
+      "query": "aspirin[ti] AND celecoxib[ti] AND (platelet[tiab] OR thromboxane[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "12211219",
+        "29771821",
+        "20664740",
+        "26456703",
+        "16952493",
+        "19183162"
+      ],
+      "total": 6,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "28081173": {
+      "pmid": "28081173",
+      "title": "Effect of Rifampin on Thyroid Function Test in Patients on Levothyroxine Medication.",
+      "year": "2017",
+      "doi": "10.1371/journal.pone.0169775",
+      "abstract_sha256": "717a97c18d850e0e4d361a5d2c372edc21c2ad96507373f1b27bd4ec26e8c9c9",
+      "pmcid": "PMC5231266"
+    },
+    "16952493": {
+      "pmid": "16952493",
+      "title": "Celecoxib, ibuprofen, and the antiplatelet effect of aspirin in patients with osteoarthritis and ischemic heart disease.",
+      "year": "2006",
+      "doi": "10.1016/j.clpt.2006.05.004",
+      "abstract_sha256": "ceaa549eabe593dd2295a8597846b9e8d0b5ab8143d5de4ba3fb04139ae0bcb3"
+    },
+    "26456703": {
+      "pmid": "26456703",
+      "title": "Celecoxib interferes to a limited extent with aspirin-mediated inhibition of platelets aggregation.",
+      "year": "2016",
+      "doi": "10.1111/bcp.12801",
+      "abstract_sha256": "7b9af3b3a30b8dfcaa6ecf9298670765c0d1561bb012acd28e2c8707ea2dfadb",
+      "pmcid": "PMC4833168"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "rifampin",
+        "levothyroxine"
+      ],
+      "searches": [
+        "q3-title-levothyroxine"
+      ],
+      "findings": [
+        {
+          "pmid": "28081173",
+          "design": "observational",
+          "relation": "different_endpoint",
+          "endpoint": "TSH after starting rifampin during levothyroxine treatment",
+          "direction": "increased",
+          "observation": "韓國 71 名接受 levothyroxine 治療的患者回溯研究，加入 rifampin 後 TSH 中位數由 0.25 升至 2.58 mIU/L。殘餘甲狀腺、採樣時間及原始劑量均可能影響結果。不可與單次六小時 T4 AUC 合併。",
+          "pathways": [],
+          "measurements": {
+            "n": 71.0,
+            "tsh_before_miu_l": 0.25,
+            "tsh_after_miu_l": 2.58
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "celecoxib",
+        "aspirin"
+      ],
+      "searches": [
+        "q3-platelet"
+      ],
+      "findings": [
+        {
+          "pmid": "16952493",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "platelet COX-1 inhibition during chronic aspirin treatment",
+          "direction": "no_significant_change",
+          "observation": "24 名骨關節炎合併穩定缺血性心臟病患者長期 aspirin 每日 100 mg，隨機三臂試驗。加入 celecoxib 200 mg 每日兩次七天，血清 TXB2 與血小板功能測量未顯示 aspirin 抑制效果減弱。未驗證先用 celecoxib 再開始 aspirin 的情境。",
+          "pathways": [
+            "COX-1"
+          ],
+          "measurements": {
+            "n_total": 24.0,
+            "days": 7.0
+          }
+        },
+        {
+          "pmid": "26456703",
+          "design": "in_vitro_model",
+          "relation": "supporting_mechanism",
+          "endpoint": "modeled platelet aggregation after starting aspirin",
+          "direction": "increased",
+          "observation": "離體結合試驗結合 PK/PD 模型，已用 celecoxib 每日 200 mg 再開始低劑量 aspirin 的頭幾日，模型預測凝集最多增加 15%。先後順序不同，僅作 COX-1 競爭假說，不是患者觀測值或臨床事件。",
+          "pathways": [
+            "COX-1"
+          ],
+          "measurements": {
+            "predicted_max_aggregation_increase_pct": 15.0
+          }
+        }
+      ]
+    }
+  ]
+}

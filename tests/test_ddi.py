@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-pk2-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-q3b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 194 and result["counts"] == {"endpoint": 8, "signal": 8}
+    assert result["pairs"] == 217 and result["counts"] == {"endpoint": 8, "signal": 8}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -1725,3 +1725,26 @@ def test_pk_distinct_partners_and_multi_exposure_exclusion():
     ][0]
     assert prodrug["measurements"]["er_auc_increase_percent"] == 71
     assert prodrug["measurements"]["ir_prior_1h_auc_increase_percent"] == 143
+
+
+def test_q3_endpoints_exposure_arms_and_table_ratios():
+    def records(a, b):
+        return {r["pmid"]: r for r in lookup(a, partner=b)["claims"][0]["studies"]}
+
+    for a, ratio in (("itraconazole", 3.8), ("gemfibrozil", 2.2)):
+        record = records(a, "loperamide")["16758263"]
+        assert record["measurements"]["aucinf_ratio"] == ratio and ratio != 12.6
+    aspirin = records("aspirin", "celecoxib")
+    assert aspirin["26456703"]["relation"] == "supporting_mechanism"
+    assert aspirin["16952493"]["direction"] == "no_significant_change"
+    thyroid = records("rifampin", "levothyroxine")
+    assert thyroid["23647409"]["measurements"]["auc6_increase_pct"] == 25
+    assert thyroid["28081173"]["relation"] == "different_endpoint"
+    levels = records("ticagrelor", "rosuvastatin")["43189242"]["measurements"]
+    assert levels["aucinf_10mg_ratio"] == 2.26 and levels["aucinf_20mg_ratio"] == 2.35
+    assert (
+        records("fostamatinib", "rosuvastatin")["26748647"]["measurements"][
+            "aucinf_ratio"
+        ]
+        == 1.956
+    )

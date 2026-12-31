@@ -12,7 +12,9 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-以 20261231-pk2 為最新圖譜。完整重播後再做差異比較。14 份查詢收件在 .cache/atc3/hits/pk-*.json。已收 27 篇 34 對，核對仿單時先確認前驅藥、劑型與給藥途徑。
+最新圖譜 20261231-q3b，完整工作清單 .cache/atc3/q3result.json。46 組查詢及兩份 XML 放在 hits 與 review。需為新增 9 席核對台灣仿單，保留舊版 pk2。
+
+先前圖譜 20261231-pk2。完整重播後再做差異比較。14 份查詢收件在 .cache/atc3/hits/pk-*.json。已收 27 篇 34 對，核對仿單時先確認前驅藥、劑型與給藥途徑。
 
 本機仿單收件 .cache/atc3/pklabels，暫存測試使用 PHARMACY_ATC3_PK_LABELS。先讀 product-114-pk2-review.json 的 source_difference，核對 PMID 27350625 的統計量和 TFDA 第 7 節。另追 37786998、26748647、17635500、9421099。29 席的回查採獨立快照，後續新增批次不得改寫。
 

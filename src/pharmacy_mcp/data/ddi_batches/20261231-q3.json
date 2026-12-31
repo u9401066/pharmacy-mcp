@@ -1,0 +1,1121 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-q3",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "contrast-statins": {
+      "query": "(rosuvastatin[tiab] AND (fostamatinib[tiab] OR ticagrelor[tiab])) AND (exposure[tiab] OR AUC[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 30,
+      "pmids": [
+        "37786998",
+        "26748647",
+        "43189242",
+        "26700956",
+        "42959808"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "contrast-macrolide": {
+      "query": "(clarithromycin[tiab] AND midazolam[tiab]) AND (intravenous[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 30,
+      "pmids": [
+        "27236320",
+        "35579824",
+        "12124305",
+        "19701237",
+        "23738582",
+        "23305158",
+        "17635500",
+        "28484975",
+        "31583609",
+        "17655375",
+        "30180803",
+        "16416302",
+        "19884323",
+        "33348239",
+        "22447511",
+        "11502544",
+        "28495568",
+        "9728893",
+        "29572563",
+        "22777148"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "contrast-anti": {
+      "query": "(itraconazole[tiab] AND digoxin[tiab]) AND (concentrations[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 30,
+      "pmids": [
+        "9421099",
+        "8936563",
+        "34417912",
+        "34668334",
+        "34260894",
+        "9101006",
+        "38288787",
+        "10660641",
+        "34273250",
+        "15969931",
+        "11019654",
+        "12134942",
+        "42140797",
+        "36642822"
+      ],
+      "total": 14,
+      "warnings": []
+    },
+    "contrast-beta3": {
+      "query": "(mirabegron[tiab] AND digoxin[tiab]) AND (AUC[tiab] OR exposure[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 30,
+      "pmids": [
+        "27350625"
+      ],
+      "total": 1,
+      "warnings": []
+    },
+    "q3-title-loperamide": {
+      "query": "loperamide[ti] AND (ritonavir[ti] OR quinidine[ti] OR itraconazole[ti] OR gemfibrozil[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "16758263",
+        "11719726",
+        "16304151",
+        "38456955",
+        "18299336"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "q3-title-gabapentin": {
+      "query": "gabapentin[ti] AND (antacid[ti] OR cimetidine[ti] OR naproxen[ti] OR magnesium[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "24988825",
+        "12411814",
+        "29551575",
+        "12766660",
+        "22240839",
+        "20573085"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "q3-platelet": {
+      "query": "aspirin[ti] AND celecoxib[ti] AND (platelet[tiab] OR thromboxane[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "12211219",
+        "29771821",
+        "20664740",
+        "26456703",
+        "16952493",
+        "19183162"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "q3-ofloxacin": {
+      "query": "ofloxacin[tiab] AND (antacid[tiab] OR aluminum[tiab] OR aluminium[tiab] OR calcium[tiab] OR sucralfate[tiab] OR iron[tiab] OR probenecid[tiab]) AND (pharmacokinetics[ti] OR clearance[ti] OR absorption[ti] OR interaction[ti] OR bioavailability[ti] OR effect[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "2088202",
+        "7988627",
+        "8148225",
+        "7961198",
+        "1329615",
+        "8192452",
+        "7840600",
+        "17404811",
+        "10913779",
+        "2920479",
+        "1759833",
+        "1663108"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "q3-title-levothyroxine": {
+      "query": "levothyroxine[ti] AND (calcium[ti] OR iron[ti] OR ciprofloxacin[ti] OR sucralfate[ti] OR rifampin[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "28081173",
+        "8481187",
+        "23647409",
+        "28155174",
+        "1503346",
+        "10342905",
+        "21595516",
+        "18208953",
+        "10838651",
+        "28828345",
+        "32954749",
+        "9508149",
+        "11716045",
+        "18984662",
+        "11793625"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "q3-title-furosemide": {
+      "query": "furosemide[ti] AND (probenecid[ti] OR ibuprofen[ti] OR aspirin[ti] OR indomethacin[ti] OR diclofenac[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "902452",
+        "9284854",
+        "902453",
+        "16932901",
+        "1572111",
+        "6470975",
+        "19187396",
+        "6864066",
+        "20234144",
+        "6391371",
+        "699479",
+        "24452745",
+        "3521327",
+        "33237382",
+        "10100306"
+      ],
+      "total": 75,
+      "warnings": []
+    },
+    "q3-furosemide": {
+      "query": "furosemide[tiab] AND (probenecid[tiab] OR aspirin[tiab] OR indomethacin[tiab] OR ibuprofen[tiab] OR naproxen[tiab] OR diclofenac[tiab] OR hydrochlorothiazide[tiab] OR sucralfate[tiab]) AND (pharmacokinetics[ti] OR clearance[ti] OR absorption[ti] OR interaction[ti] OR bioavailability[ti] OR effect[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "7033292",
+        "1643923",
+        "26576715",
+        "34389780",
+        "1415303",
+        "29544490",
+        "26501147",
+        "40319556",
+        "8286802",
+        "27469911",
+        "12164260",
+        "8705087",
+        "7551365",
+        "20650042",
+        "17093067",
+        "20489028",
+        "2188846",
+        "2703968",
+        "11309551",
+        "547103"
+      ],
+      "total": 84,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "43189242": {
+      "pmid": "43189242",
+      "title": "Ticagrelor and Rosuvastatin Drug-Drug Interaction: Results From an In Vitro Assay and a Randomized Open-Label Clinical Drug-Drug Interaction Study.",
+      "year": "2026",
+      "doi": "10.1111/cts.70801",
+      "abstract_sha256": "a068c46b2848738a3aef2faaeaf7cadad6f62c0b1dbf281e51bd92ac66197686",
+      "pmcid": "PMC13871064",
+      "xml_sha256": "4a3955a614b9b4d89edd9dd4eb00ab067a3b1408cc6ec77fec69bb6f562e7250"
+    },
+    "26748647": {
+      "pmid": "26748647",
+      "title": "Effects of Fostamatinib on the Pharmacokinetics of Oral Contraceptive, Warfarin, and the Statins Rosuvastatin and Simvastatin: Results From Phase I Clinical Studies.",
+      "year": "2016",
+      "doi": "10.1007/s40268-015-0120-x",
+      "abstract_sha256": "dcc1c3185f4f5c152c2bd58d2ada8fd25394eb96dbbdbedb658e665cc0122255",
+      "pmcid": "PMC4767723",
+      "xml_sha256": "8a1f3f84b91cc6364817da4a47c17739e2dcb77a615bf05d60b6d5280e717062"
+    },
+    "9728893": {
+      "pmid": "9728893",
+      "title": "The contribution of intestinal and hepatic CYP3A to the interaction between midazolam and clarithromycin.",
+      "year": "1998",
+      "doi": "10.1016/S0009-9236(98)90146-1",
+      "abstract_sha256": "fedb9c13d411ed067660a6f9ffb9afcc136258240dd9943274eb5445c17c4fc2"
+    },
+    "8936563": {
+      "pmid": "8936563",
+      "title": "Itraconazole increases serum digoxin concentration.",
+      "year": "1996",
+      "doi": "10.1111/j.1600-0773.1996.tb00273.x",
+      "abstract_sha256": "0b11d09f248b6d795c198c72b85107d3944320d31a9c1cd589d9a160830f161c"
+    },
+    "27350625": {
+      "pmid": "27350625",
+      "title": "Pharmacokinetic Interactions Between Mirabegron and Metformin, Warfarin, Digoxin or Combined Oral Contraceptives.",
+      "year": "2017",
+      "doi": "10.1007/s13318-016-0350-5",
+      "abstract_sha256": "7e73945ed565cc1a841d4eee70d50018baeef7467c7705cd17c5b2fb0a27d187"
+    },
+    "16758263": {
+      "pmid": "16758263",
+      "title": "Itraconazole, gemfibrozil and their combination markedly raise the plasma concentrations of loperamide.",
+      "year": "2006",
+      "doi": "10.1007/s00228-006-0133-z",
+      "abstract_sha256": "0a1b112bd7f01495af2ad3a58f253a76d15eae70b9525b67c48dc8c363a4eb37"
+    },
+    "11719726": {
+      "pmid": "11719726",
+      "title": "Ritonavir increases loperamide plasma concentrations without evidence for P-glycoprotein involvement.",
+      "year": "2001",
+      "doi": "10.1067/mcp.2001.119212",
+      "abstract_sha256": "1fcd1dbe3d57c1952cedbbae54b58a9e3da8b9df4987b2e70f0d336c6fd45561"
+    },
+    "22240839": {
+      "pmid": "22240839",
+      "title": "Impact of concomitant antacid administration on gabapentin plasma exposure and oral bioavailability in healthy adult subjects.",
+      "year": "2012",
+      "doi": "10.2133/dmpk.dmpk-11-rg-108",
+      "abstract_sha256": "cf8299336295dd4fccfe9c20f59a370a8a8be3ffcf24f6e8982bd052a000d43b"
+    },
+    "12211219": {
+      "pmid": "12211219",
+      "title": "Celecoxib does not affect the antiplatelet activity of aspirin in healthy volunteers.",
+      "year": "2002",
+      "doi": null,
+      "abstract_sha256": "19d2057d6867055903807e27b0720ff7e81dbaff2b43f7e5c6cff8b690e6dcec"
+    },
+    "2088202": {
+      "pmid": "2088202",
+      "title": "Effects of magnesium-aluminum hydroxide and calcium carbonate antacids on bioavailability of ofloxacin.",
+      "year": "1990",
+      "doi": "10.1128/AAC.34.12.2436",
+      "abstract_sha256": "3b00485878a2ac7ac759cf5ed76c7e457aab9756bf491787d2720cde2633103d",
+      "pmcid": "PMC172079"
+    },
+    "8192452": {
+      "pmid": "8192452",
+      "title": "Effect of sucralfate on absorption of norfloxacin and ofloxacin.",
+      "year": "1994",
+      "doi": "10.1128/AAC.38.2.248",
+      "abstract_sha256": "f23e91e20f30ae913622371af3f3bb8bec5bc24bf18d730d0af8f4116bca20b9",
+      "pmcid": "PMC284435"
+    },
+    "8148225": {
+      "pmid": "8148225",
+      "title": "The effect of ferrous sulphate on the absorption of norfloxacin, ciprofloxacin and ofloxacin.",
+      "year": "1994",
+      "doi": "10.1111/j.1365-2125.1994.tb04245.x",
+      "abstract_sha256": "1bdda4f502213ea59387ce898ef3aa9c76bde66e254f4e2d152779c9f02292da",
+      "pmcid": "PMC1364716"
+    },
+    "23647409": {
+      "pmid": "23647409",
+      "title": "Ciprofloxacin and rifampin have opposite effects on levothyroxine absorption.",
+      "year": "2013",
+      "doi": "10.1089/thy.2013.0014",
+      "abstract_sha256": "557787ec8880223d1657423d954d22260428fe84e1e39fdfdfe997d4a26ee766"
+    },
+    "21595516": {
+      "pmid": "21595516",
+      "title": "Absorption of levothyroxine when coadministered with various calcium formulations.",
+      "year": "2011",
+      "doi": "10.1089/thy.2010.0296",
+      "abstract_sha256": "a84c49b6cc111bb36cdeb8bbac0d892b4fc35a6f68cc26a721ff6b5b39811c14",
+      "pmcid": "PMC3092723"
+    },
+    "902453": {
+      "pmid": "902453",
+      "title": "Influence of probenecid and spironolactone on furosemide kinetics and dynamics in man.",
+      "year": "1977",
+      "doi": "10.1002/cpt1977224402",
+      "abstract_sha256": "7cccde35f9d9cb026f03d85a7fde7963d79eac5e1e4d3e92643e15bf2a8ff842"
+    },
+    "547103": {
+      "pmid": "547103",
+      "title": "Effect of combined administration of furosemide and aspirin on urinary urate excretion in man.",
+      "year": "1979",
+      "doi": "10.1007/BF01492986",
+      "abstract_sha256": "1ba4ec6134118ef33e399c94128af13ec00eef2451bd7d18f8198a30f447c6c5"
+    },
+    "16952493": {
+      "pmid": "16952493",
+      "title": "Celecoxib, ibuprofen, and the antiplatelet effect of aspirin in patients with osteoarthritis and ischemic heart disease.",
+      "year": "2006",
+      "doi": "10.1016/j.clpt.2006.05.004",
+      "abstract_sha256": "ceaa549eabe593dd2295a8597846b9e8d0b5ab8143d5de4ba3fb04139ae0bcb3"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "ticagrelor",
+        "rosuvastatin"
+      ],
+      "searches": [
+        "contrast-statins"
+      ],
+      "findings": [
+        {
+          "pmid": "43189242",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "rosuvastatin AUCinf, AUClast and Cmax by dose",
+          "direction": "increased",
+          "observation": "28 名健康成人隨機分為 10 和 20 mg 組，各組第 1、6 日單次 rosuvastatin，第 6–10 日 ticagrelor 90 mg 每日兩次。各組單用 14 人、併用 13 人。AUCinf 幾何最小平方法均值比依序為 2.26（90% CI 1.95–2.63）、2.35（2.07–2.66）。體外支持 BCRP 抑制，不能確定仿單引用或個人風險。",
+          "pathways": [
+            "BCRP"
+          ],
+          "measurements": {
+            "randomized": 28.0,
+            "alone_per_arm": 14.0,
+            "combined_per_arm": 13.0,
+            "aucinf_10mg_ratio": 2.26,
+            "aucinf_10mg_low90": 1.95,
+            "aucinf_10mg_high90": 2.63,
+            "aucinf_20mg_ratio": 2.35,
+            "aucinf_20mg_low90": 2.07,
+            "aucinf_20mg_high90": 2.66,
+            "auclast_10mg_ratio": 2.31,
+            "auclast_20mg_ratio": 2.37,
+            "cmax_10mg_ratio": 2.38,
+            "cmax_20mg_ratio": 2.65
+          },
+          "locator": "TABLE 2, geometric LS mean ratios by dose"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "fostamatinib",
+        "rosuvastatin"
+      ],
+      "searches": [
+        "contrast-statins"
+      ],
+      "findings": [
+        {
+          "pmid": "26748647",
+          "design": "human_pk",
+          "relation": "supporting_endpoint",
+          "endpoint": "rosuvastatin geometric LS mean ratios and 90% CI",
+          "direction": "increased",
+          "observation": "21 人，rosuvastatin 20 mg 併用 fostamatinib 100 mg 每日兩次。AUC0–∞ 幾何最小平方法均值 93.7 至 183.4 ng·h/mL，比值 195.6%（90% CI 177.6–215.3%），即增加 95.6%。區間含 2 倍，點估計仍低於 2 倍。",
+          "pathways": [
+            "BCRP"
+          ],
+          "measurements": {
+            "n": 21.0,
+            "aucinf_ratio": 1.956,
+            "aucinf_low90": 1.776,
+            "aucinf_high90": 2.153,
+            "auct_ratio": 1.971,
+            "cmax_ratio": 1.884,
+            "cmax_low90": 1.694,
+            "cmax_high90": 2.096
+          },
+          "locator": "Table 4, rosuvastatin ratios and 90% CI"
+        }
+      ]
+    },
+    {
+      "pair": [
+        "clarithromycin",
+        "midazolam"
+      ],
+      "searches": [
+        "contrast-macrolide"
+      ],
+      "findings": [
+        {
+          "pmid": "9728893",
+          "design": "human_pk",
+          "relation": "different_endpoint",
+          "endpoint": "midazolam systemic clearance and oral availability",
+          "direction": "mixed",
+          "observation": "16 名 20–40 歲志願者，靜注 0.05 mg/kg 並口服同位素標記 midazolam 4 mg，比較 clarithromycin 500 mg 每日兩次共七天前後。全身清除率 28 降至 10 L/h，口服生體可用率 0.31 升至 0.75，涉及腸肝 CYP3A。不可由清除率均值倒推個人 AUC 比。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "n": 16.0,
+            "clearance_before_l_h": 28.0,
+            "clearance_after_l_h": 10.0,
+            "oral_f_before": 0.31,
+            "oral_f_after": 0.75
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "digoxin"
+      ],
+      "searches": [
+        "contrast-anti"
+      ],
+      "findings": [
+        {
+          "pmid": "8936563",
+          "design": "human_pk",
+          "relation": "different_endpoint",
+          "endpoint": "digoxin at 12 hours on day 10",
+          "direction": "increased",
+          "observation": "10 名健康年輕人雙盲隨機交叉，digoxin 每日 0.25 mg 共 20 天，itraconazole 每日 200 mg 或安慰劑各 10 天。各期第十天給藥後 12 小時濃度為 1.8 與 1.0 nmol/L。無法據此判定峰值或機制。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "control_nmol_l": 1.0,
+            "combined_nmol_l": 1.8,
+            "postdose_h": 12.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "metformin",
+        "mirabegron"
+      ],
+      "searches": [
+        "contrast-beta3"
+      ],
+      "findings": [
+        {
+          "pmid": "27350625",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "mirabegron AUC and Cmax",
+          "direction": "decreased",
+          "observation": "32 名健康男性，metformin 500 mg 每日兩次搭配 mirabegron 160 mg 每日一次，後者 AUC 與峰值均降低 21%。反方向 metformin 峰值比的 90% CI 下限 79% 略低於研究界值 80%。機制未明，勿外推其他劑量。",
+          "pathways": [],
+          "measurements": {
+            "n": 32.0,
+            "auc_reduction_pct": 21.0,
+            "cmax_reduction_pct": 21.0,
+            "reverse_cmax_low90_pct": 79.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mirabegron",
+        "warfarin"
+      ],
+      "searches": [
+        "contrast-beta3"
+      ],
+      "findings": [
+        {
+          "pmid": "27350625",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "single-dose warfarin PK and INR",
+          "direction": "no_significant_change",
+          "observation": "24 名健康受試者，mirabegron 每日 100 mg 與單次 warfarin 25 mg，摘要未報告對 warfarin 藥動或 INR 的影響。未驗證慢性抗凝或出血風險。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "warfarin_mg": 25.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "loperamide"
+      ],
+      "searches": [
+        "q3-title-loperamide"
+      ],
+      "findings": [
+        {
+          "pmid": "16758263",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "loperamide AUCinf and Cmax",
+          "direction": "increased",
+          "observation": "12 名健康志願者四期交叉，itraconazole 首劑 200 mg 後 100 mg 每日兩次共五日，第 3 天 loperamide 4 mg。單一抑制劑臂 AUC 為對照 3.8 倍，峰值 2.9 倍。另加 gemfibrozil 的三藥臂 AUC 為 12.6 倍，不能歸於任一雙藥配對。心理動作測驗未見顯著差異。",
+          "pathways": [
+            "CYP3A4",
+            "P-gp"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "aucinf_ratio": 3.8,
+            "cmax_ratio": 2.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "gemfibrozil",
+        "loperamide"
+      ],
+      "searches": [
+        "q3-title-loperamide"
+      ],
+      "findings": [
+        {
+          "pmid": "16758263",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "loperamide AUCinf and Cmax",
+          "direction": "increased",
+          "observation": "12 名健康志願者四期交叉，gemfibrozil 600 mg 每日兩次五天，第 3 日 loperamide 4 mg。單一抑制劑臂 AUC 為對照 2.2 倍、峰值 1.6 倍，符合抑制代謝。未見顯著嗜睡差異，勿套用三藥臂。",
+          "pathways": [
+            "CYP2C8"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "aucinf_ratio": 2.2,
+            "cmax_ratio": 1.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ritonavir",
+        "loperamide"
+      ],
+      "searches": [
+        "q3-title-loperamide"
+      ],
+      "findings": [
+        {
+          "pmid": "11719726",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "loperamide AUC and metabolite Tmax",
+          "direction": "increased",
+          "observation": "12 名健康志願者服用 loperamide 16 mg 搭配 ritonavir 600 mg 或安慰劑，追蹤 72 小時。AUC 由 104 升至 276 h·pmol/mL，主要代謝物峰時延後，推測 CYP3A4 抑制。未觀察到中樞作用，無法確立 P-gp 參與。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "auc_control_h_pmol_ml": 104.0,
+            "auc_combined_h_pmol_ml": 276.0,
+            "metabolite_tmax_control_h": 7.1,
+            "metabolite_tmax_combined_h": 19.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "magnesium oxide",
+        "gabapentin"
+      ],
+      "searches": [
+        "q3-title-gabapentin"
+      ],
+      "findings": [
+        {
+          "pmid": "22240839",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "gabapentin AUCinf, Cmax and bioavailability",
+          "direction": "decreased",
+          "observation": "13 名健康成人隨機三期交叉，gabapentin 200 mg 與 magnesium oxide 1 g 同服，較單用 AUC 下降 43%、峰值下降 33%，尿液估計生體可用率降低 32%。腎清除率未變，支持腸道吸收減少。",
+          "pathways": [
+            "intestinal absorption"
+          ],
+          "measurements": {
+            "n": 13.0,
+            "aucinf_reduction_pct": 43.0,
+            "cmax_reduction_pct": 33.0,
+            "ba_reduction_pct": 32.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "omeprazole",
+        "gabapentin"
+      ],
+      "searches": [
+        "q3-title-gabapentin"
+      ],
+      "findings": [
+        {
+          "pmid": "22240839",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "gabapentin plasma PK and bioavailability",
+          "direction": "no_significant_change",
+          "observation": "同一 13 人三期交叉研究，gabapentin 200 mg 加 omeprazole 20 mg 相較單用 gabapentin，血漿動力學和由 24 小時尿液估計的生體可用率無顯著差異。不能把氧化鎂結果推及所有制酸治療。",
+          "pathways": [
+            "intestinal absorption"
+          ],
+          "measurements": {
+            "n": 13.0,
+            "urine_collection_h": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "celecoxib",
+        "aspirin"
+      ],
+      "searches": [
+        "q3-platelet"
+      ],
+      "findings": [
+        {
+          "pmid": "12211219",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "platelet aggregation and thromboxane inhibition",
+          "direction": "no_significant_change",
+          "observation": "16 名健康志願者雙盲試驗，celecoxib 每日 400 mg 四天，第五日再給 200 mg，對照安慰劑，兩組均合併單次 aspirin 325 mg。血栓素抑制 99.0% 對 99.4%，血小板凝集差異未達顯著，未評估長期事件。",
+          "pathways": [
+            "platelet aggregation"
+          ],
+          "measurements": {
+            "n": 16.0,
+            "inhibition_control_pct": 99.4,
+            "inhibition_combined_pct": 99.0,
+            "p": 0.555
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcium carbonate",
+        "ofloxacin"
+      ],
+      "searches": [
+        "q3-ofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "2088202",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ofloxacin absorption with separated dosing",
+          "direction": "no_significant_change",
+          "observation": "32 人隨機交叉，其中 16 人試驗 calcium carbonate 5 mL 在口服 ofloxacin 400 mg 前 24 小時、前 2 小時或後 2 小時給予。吸收速率與程度未見顯著改變。未測同時併服，另組鎂鋁複方不可拆算。",
+          "pathways": [
+            "intestinal absorption"
+          ],
+          "measurements": {
+            "n_arm": 16.0,
+            "ofloxacin_mg": 400.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sucralfate",
+        "norfloxacin"
+      ],
+      "searches": [
+        "q3-ofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "8192452",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "norfloxacin bioavailability with simultaneous and staggered dosing",
+          "direction": "decreased",
+          "observation": "各自 8 名健康受試者隨機交叉，norfloxacin 400 mg 與 sucralfate 1 g 同服使生體可用率下降 91%。抗菌藥先服兩小時時未見顯著藥動變化，未驗證反向順序。",
+          "pathways": [
+            "intestinal absorption"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "simultaneous_ba_reduction_pct": 91.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sucralfate",
+        "ofloxacin"
+      ],
+      "searches": [
+        "q3-ofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "8192452",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ofloxacin bioavailability with simultaneous and staggered dosing",
+          "direction": "decreased",
+          "observation": "各自 8 名健康受試者隨機交叉，ofloxacin 400 mg 與 sucralfate 1 g 同服使生體可用率下降 61%。抗菌藥先服兩小時時未見顯著藥動變化，未驗證反向順序。",
+          "pathways": [
+            "intestinal absorption"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "simultaneous_ba_reduction_pct": 61.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ferrous sulfate",
+        "norfloxacin"
+      ],
+      "searches": [
+        "q3-ofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "8148225",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "norfloxacin AUC0-24 and Cmax",
+          "direction": "decreased",
+          "observation": "各自 8 名健康受試者兩期交叉，隔夜禁食後 norfloxacin 400 mg 與 ferrous sulfate（元素鐵 100 mg）同服，AUC0–24 降低 73%，峰值降低 75%。吸收減少幅度因成分而異，未測臨床療效。",
+          "pathways": [
+            "intestinal absorption"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "auc24_reduction_pct": 73.0,
+            "cmax_reduction_pct": 75.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ferrous sulfate",
+        "ciprofloxacin"
+      ],
+      "searches": [
+        "q3-ofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "8148225",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ciprofloxacin AUC0-24 and Cmax",
+          "direction": "decreased",
+          "observation": "各自 8 名健康受試者兩期交叉，隔夜禁食後 ciprofloxacin 500 mg 與 ferrous sulfate（元素鐵 100 mg）同服，AUC0–24 降低 57%，峰值降低 54%。吸收減少幅度因成分而異，未測臨床療效。",
+          "pathways": [
+            "intestinal absorption"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "auc24_reduction_pct": 57.0,
+            "cmax_reduction_pct": 54.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ferrous sulfate",
+        "ofloxacin"
+      ],
+      "searches": [
+        "q3-ofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "8148225",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ofloxacin AUC0-24 and Cmax",
+          "direction": "decreased",
+          "observation": "各自 8 名健康受試者兩期交叉，隔夜禁食後 ofloxacin 400 mg 與 ferrous sulfate（元素鐵 100 mg）同服，AUC0–24 降低 25%，峰值降低 36%。吸收減少幅度因成分而異，未測臨床療效。",
+          "pathways": [
+            "intestinal absorption"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "auc24_reduction_pct": 25.0,
+            "cmax_reduction_pct": 36.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ciprofloxacin",
+        "levothyroxine"
+      ],
+      "searches": [
+        "q3-title-levothyroxine"
+      ],
+      "findings": [
+        {
+          "pmid": "23647409",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "total T4 AUC over six hours",
+          "direction": "decreased",
+          "observation": "8 名健康受試者雙盲交叉，levothyroxine 1000 μg 合併單次 ciprofloxacin 750 mg，六小時總 T4 AUC 較安慰劑降低 39%。可能改變吸收，未確認轉運機制。",
+          "pathways": [
+            "intestinal absorption"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "auc6_reduction_pct": 39.0,
+            "p": 0.035
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "levothyroxine"
+      ],
+      "searches": [
+        "q3-title-levothyroxine"
+      ],
+      "findings": [
+        {
+          "pmid": "23647409",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "total T4 AUC over six hours after single dose",
+          "direction": "increased",
+          "observation": "8 名健康受試者雙盲交叉，levothyroxine 1000 μg 合併單次 rifampin 600 mg，六小時總 T4 AUC 上升 25%。轉運機制未明，不能推論持續給藥時 TSH 的變化。",
+          "pathways": [
+            "intestinal absorption"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "auc6_increase_pct": 25.0,
+            "p": 0.003
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcium carbonate",
+        "levothyroxine"
+      ],
+      "searches": [
+        "q3-title-levothyroxine"
+      ],
+      "findings": [
+        {
+          "pmid": "21595516",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "levothyroxine absorption over six hours",
+          "direction": "decreased",
+          "observation": "8 名甲狀腺功能正常健康成人單劑試驗，與 calcium carbonate（元素鈣 500 mg）同服後追蹤六小時，吸收顯著下降。摘要僅列三種鈣鹽約下降 20–25%，無單鹽精確值，未測腎衰竭族群。",
+          "pathways": [
+            "intestinal absorption"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "elemental_calcium_mg": 500.0,
+            "sampling_h": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcium citrate",
+        "levothyroxine"
+      ],
+      "searches": [
+        "q3-title-levothyroxine"
+      ],
+      "findings": [
+        {
+          "pmid": "21595516",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "levothyroxine absorption over six hours",
+          "direction": "decreased",
+          "observation": "8 名甲狀腺功能正常健康成人單劑試驗，與 calcium citrate（元素鈣 500 mg）同服後追蹤六小時，吸收顯著下降。摘要僅列三種鈣鹽約下降 20–25%，無單鹽精確值，未測腎衰竭族群。",
+          "pathways": [
+            "intestinal absorption"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "elemental_calcium_mg": 500.0,
+            "sampling_h": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcium acetate",
+        "levothyroxine"
+      ],
+      "searches": [
+        "q3-title-levothyroxine"
+      ],
+      "findings": [
+        {
+          "pmid": "21595516",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "levothyroxine absorption over six hours",
+          "direction": "decreased",
+          "observation": "8 名甲狀腺功能正常健康成人單劑試驗，與 calcium acetate（元素鈣 500 mg）同服後追蹤六小時，吸收顯著下降。摘要僅列三種鈣鹽約下降 20–25%，無單鹽精確值，未測腎衰竭族群。",
+          "pathways": [
+            "intestinal absorption"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "elemental_calcium_mg": 500.0,
+            "sampling_h": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "probenecid",
+        "furosemide"
+      ],
+      "searches": [
+        "q3-title-furosemide"
+      ],
+      "findings": [
+        {
+          "pmid": "902453",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "furosemide renal clearance and total diuretic response",
+          "direction": "decreased",
+          "observation": "6 名健康男性拉丁方試驗，probenecid 每六小時口服 0.5 g 共三天，furosemide 40 mg 靜注。腎清除降低 78%，半衰期增加 54%。同血漿濃度下排鈉速率降低，總利尿反應未變，支持腎小管藥物暴露的重要性。",
+          "pathways": [
+            "renal tubular secretion"
+          ],
+          "measurements": {
+            "n": 6.0,
+            "renal_clearance_reduction_pct": 78.0,
+            "half_life_increase_pct": 54.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "spironolactone",
+        "furosemide"
+      ],
+      "searches": [
+        "q3-title-furosemide"
+      ],
+      "findings": [
+        {
+          "pmid": "902453",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "furosemide pharmacokinetics",
+          "direction": "no_significant_change",
+          "observation": "6 名健康男性拉丁方試驗，spironolactone 首劑 200 mg 再每六小時 50 mg 三天，比較 furosemide 40 mg 靜注的動力學。研究未見藥動交互作用，試驗有靜脈補液補鉀，無法排除電解質風險。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "furosemide_iv_mg": 40.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aspirin",
+        "furosemide"
+      ],
+      "searches": [
+        "q3-furosemide"
+      ],
+      "findings": [
+        {
+          "pmid": "547103",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "furosemide effects on urate excretion and natriuresis",
+          "direction": "mixed",
+          "observation": "7 名健康志願者口服 aspirin 每日 1 g 四天前後靜注 furosemide 20 mg。原有尿酸排泄減少的現象消失，排鈉效應未受干擾。推測涉及腎小管尿酸再吸收，勿外推低劑量 aspirin。",
+          "pathways": [
+            "renal urate reabsorption"
+          ],
+          "measurements": {
+            "n": 7.0,
+            "aspirin_daily_mg": 1000.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ibuprofen",
+        "aspirin"
+      ],
+      "searches": [
+        "q3-platelet"
+      ],
+      "findings": [
+        {
+          "pmid": "16952493",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum thromboxane B2 and platelet aggregation",
+          "direction": "increased",
+          "observation": "24 名骨關節炎合併穩定缺血性心臟病患者長期 aspirin 每日 100 mg，隨機分三臂七天。ibuprofen 600 mg 每日三次臂的血清 TXB2 中位數由 1.65 升至第七天給藥前 19.13 ng/mL，血小板凝集增強，支持 aspirin 作用減弱。尿液代謝物無顯著變化，未量測臨床事件。",
+          "pathways": [
+            "COX-1"
+          ],
+          "measurements": {
+            "n_total": 24.0,
+            "txb2_baseline_ng_ml": 1.65,
+            "txb2_d7_predose_ng_ml": 19.13,
+            "txb2_24h_ng_ml": 22.28
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

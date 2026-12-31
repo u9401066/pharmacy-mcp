@@ -159,16 +159,22 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         M["delta"](previous, current)
 
 
-def test_pk_batch_receipts_and_optional_abstract_replay():
-    logs = READ(ROOT / "pk-receipts.json")
+@pytest.mark.parametrize(
+    "tag,batches,count,n_papers",
+    [("pk", ("pk1", "pk2"), 14, 27), ("q3", ("q3", "q3b"), 46, 19)],
+)
+def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
+    logs = READ(ROOT / f"{tag}-receipts.json")
     receipts = {r["id"]: r for r in logs.values()}
-    assert len(receipts) == 14 and not receipts["pk-chlorzoxazone"]["pmids"]
+    assert len(receipts) == count
+    if tag == "pk":
+        assert not receipts["pk-chlorzoxazone"]["pmids"]
     cache = os.getenv("PHARMACY_ATC3_CAPTURE_DIR")
     if cache:
         assert M["capture"](M["plan"](logs), Path(cache)) == logs
     papers = set()
-    for num in (1, 2):
-        batch = READ(REPO / f"src/pharmacy_mcp/data/ddi_batches/20261231-pk{num}.json")
+    for num in batches:
+        batch = READ(REPO / f"src/pharmacy_mcp/data/ddi_batches/20261231-{num}.json")
         papers.update(batch["papers"])
         for key, search in batch["searches"].items():
             row = receipts[key]
@@ -189,4 +195,28 @@ def test_pk_batch_receipts_and_optional_abstract_replay():
                         hashlib.sha256(item["abstract"].encode()).hexdigest()
                         == batch["papers"][pmid]["abstract_sha256"]
                     )
-    assert len(papers) == 27
+                    paper = batch["papers"][pmid]
+                    if "xml_sha256" in paper:
+                        assert (
+                            M["sha"](Path(cache) / "review" / (paper["pmcid"] + ".xml"))
+                            == paper["xml_sha256"]
+                        )
+    assert len(papers) == n_papers
+
+
+def test_q3_fixed_cohort_counts_include_null_results_but_exclude_model():
+    path = ROOT / "progress-114.json"
+    previous = READ(path)
+    patch = READ(ROOT / "progress-114-q3b.json")
+    assert patch.pop("prior_sha256") == M["sha"](path)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for field in ("receipts_sha256", "follow_sha256"):
+        current[field] = previous[field]
+    assert M["delta"](previous, current) == patch
+    assert current["counts"]["seats"]["after"] == {"at_least_1": 56, "at_least_3": 38}
+    assert current["counts"]["seats"]["field_match_and_3"] == 27
+    assert current["counts"]["supplement"]["after"]["at_least_3"] == 8
+    assert current["evidence"]["ASPIRIN"]["after"]["celecoxib"] == ["12211219"]
+    assert current["evidence"]["GABAPENTIN"]["after"]["omeprazole"] == ["22240839"]

@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Add 23 research pairs, check two full-text tables and separate predicted platelet responses from patient observations. The fixed cohort reaches 38 of 459 slots with three studied partners.
 - Bind 29 Taiwan product exemplars to an offline label review. Keep 37 product-to-study links and five unresolved source comparisons.
 - Add 34 pharmacokinetic and pharmacodynamic pairs from 27 papers, keep regimen differences and replay changes against a fixed cohort.
 - Split TFDA attachment fields, audit 17 literature gaps and replay a positive-price sensitivity analysis without replacing the baseline.

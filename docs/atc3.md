@@ -158,3 +158,28 @@ python scripts/atc3_product_evidence.py lookup AC47370417
 ```
 
 第一例可查 losartan 的三項研究對照。第二例保留 AUC 差異。第三例為眼用 erythromycin，停止套用全身性藥品的研究。只給成分或部分代碼時回報錯誤。重播使用 `python scripts/atc3_product_evidence.py capture 收件目錄 新檔.json`。本機收件包括按席次和附件序號命名的 json、raw，PDF 另附 pdftotext 文字。設定 PHARMACY_ATC3_PK_LABELS 可在暫存選測重播。每次更新必須另存並重新核對，禁止單憑詞彙命中發表結論。
+
+## 20261231-q3b 研究進度
+
+[46 份完整收件](architecture/atc3/q3-receipts.json)來自 PubMed Search MCP 0.12.0。另一次 aspirin 標題查詢應有 15 筆但只回 14 筆，已排除。改查 aspirin、celecoxib 和血小板，取得全部 6 筆。查詢涵蓋不等於核讀全文。兩批共 20 筆文獻紀錄，依 PMID 去重後 19 篇，含既收 2 篇，另核對兩份全文表格。新增 23 對，[圖譜](architecture/audits/ddi-20261231-q3b.json)共 217 對、193 篇文獻。原有 8 項端點及 8 項訊號[待追查](architecture/audits/ddi-20261231-actions-q3b.json)。
+
+| 固定分母 | pk2 | q3b |
+|---|---:|---:|
+| 一個以上直接研究夥伴 / 459 席 | 48 | 56 |
+| 三個以上 / 459 席 | 29 (6.32%) | 38 (8.28%) |
+| 三個以上且品項欄位相符 / 459 席 | 19 | 27 |
+| 三個以上 / 436 個名稱 | 28 | 36 |
+| 三個以上 / 額外 10 個高風險名稱 | 7 | 8 |
+
+[累計差異](architecture/atc3/progress-114-q3b.json)自 glycemia-review 起算。新增跨門檻的 9 席中，J01M-3 和 S02A-1 的 ofloxacin 共用成分研究，途徑須分開。距 414 席仍差 376 席。計數包含實測無顯著改變，並不表示存在有害作用、已核對適應症或可安全共用。
+
+- PMID 16758263 的 loperamide 併 itraconazole 或 gemfibrozil，AUC 分別為 3.8、2.2 倍。兩者都用時的 12.6 倍只保留在三藥條件。
+- PMID 23647409 的單次 rifampin 合併 levothyroxine 提高六小時 T4 AUC。PMID 28081173 在患者加入 rifampin 後發現 TSH 上升。測量時間、端點和族群不同。
+- PMID 16952493 是先有 aspirin 治療的患者試驗。PMID 26456703 先用 celecoxib 再加 aspirin 的結果是模型預測，未計入直接人體證據，未用合成驗算替代來源。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_progress.py report "$d/screen-114.json" q3b-delta.json --follow "$d/follow-114.json" --through 20261231-q3b --prior "$d/progress-114.json"
+```
+
+拿掉最後的 `--prior` 及其參數並換新輸出檔即可重建完整逐席未解清單。後續以完整報告作為比較輸入。
