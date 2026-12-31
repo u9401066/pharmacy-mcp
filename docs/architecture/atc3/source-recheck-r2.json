@@ -1,0 +1,46 @@
+{
+  "review_sha256": "bf27a656d06d0496c262ee8a5e110e7c66261f3d13731c8e411aee45bfa251da",
+  "receipts_sha256": "27fcdf6b9dff39fae4a82526ce1812ba1c109f05982515f29c8c87c8a664e240",
+  "snapshot": "32b33b11013044fc253d831423f94ac15c818b9272c7e133603feb28b893ace0",
+  "patch_sha256": "68fa6c9f2531574dcc4a28d9ff61ec795bb95a05dc4bb183ff294b812811ccfb",
+  "seats": {
+    "C10A-3": {
+      "itraconazole": {
+        "original": "27121674",
+        "search": "label-pitava",
+        "reviewed": {
+          "27121674": "abstract"
+        },
+        "excluded": {
+          "37655910": "非人體模型，沒有相同人體血藥濃度端點。"
+        },
+        "fulltext_request": {
+          "sha256": "05a4dde1c918f863104da8a4b047e06043accd37f22b1cae2b7cf4cd4b9c0124",
+          "response": "access_notice"
+        },
+        "status": "unresolved",
+        "limits": "18 人納入。原研究 pitavastatin 的 Cmax 幾何平均比 90% CI 0.69–0.88，與仿單上升方向相反。尚無仿單引用試驗識別。",
+        "next_step": "核對核准版原表、箭頭與勘誤，查製造商試驗編號和原文表格，區分原藥與 lactone。"
+      }
+    },
+    "N05A-1": {
+      "ketoconazole": {
+        "original": "16390352",
+        "search": "label-quetiapine",
+        "reviewed": {
+          "16390352": "abstract"
+        },
+        "excluded": {
+          "42520392": "PBPK 模型預測，不作獨立人體觀測。"
+        },
+        "fulltext_request": {
+          "sha256": "0ad6f16ddc57f4082622c51340157e19f28f23d375b4aff10f875c9e64889e77",
+          "response": "access_notice"
+        },
+        "status": "unresolved",
+        "limits": "原研究比值 3.35，90% CI 2.51–4.47。增幅與終值比例的語意待核，不能依相同清除率變化判定同一批試驗。",
+        "next_step": "查核准版及原廠對照文字，核對 Cmax 比值定義、原表與給藥時程。"
+      }
+    }
+  }
+}

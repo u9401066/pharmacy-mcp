@@ -273,3 +273,88 @@ def test_adjudication_rejects_cross_salt_scope_and_missing_endpoints():
     assert section == "diltiazem"
     with pytest.raises(ValueError, match="PDF boundaries"):
         M["pdf_interactions"]("【藥物交互作用】 digoxin")
+
+
+def test_r2_replays_distinct_partners_and_keeps_stops_separate():
+    _, idx, path = M["locations"]("r2")
+    cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
+    index, notes = M["latest_review"](M["read"](path), Path(cache) if cache else None)
+    if cache:
+        assert M["capture"](Path(cache), "r2") == M["read"](idx)
+    assert index["snapshot"] == load_graph("20261231-r2").snapshot
+    reviews = notes["seats"]
+    assert (
+        len(reviews) == 61
+        and sum(len(row["captures"]) for row in index["records"].values()) == 55
+    )
+    assert sum(len(d["pairs"]) for d in reviews.values()) == 123
+    assert sum(len(d["withheld"]) for d in reviews.values()) == 10
+    assert sum(len(M["followups"](k, d)) for k, d in reviews.items()) == 8
+    for code in (
+        "AC42271421",
+        "AC10168100",
+        "AC45923100",
+        "AC316761G0",
+        "AB033181G0",
+        "BC215311G0",
+    ):
+        result = M["lookup"](code)
+        assert (
+            result["next_step"]
+            and not result["pairs"]
+            and not result["clinical_transfer"]
+        )
+    assert M["lookup"]("AC42271421")["route"] == "topical"
+    assert M["lookup"]("BC215311G0")["route"] == "pending"
+    assert M["lookup"]("BC09554100")["pairs"]["metoclopramide"]["pmid"] == "6499354"
+
+
+def test_r2_pk_sections_and_discrepancies_keep_their_own_scope():
+    osimertinib = M["lookup"]("BC26968100")
+    assert (
+        len(osimertinib["pairs"]) == 5
+        and not osimertinib["sources"][0]["section_hits"]["7"]
+    )
+    assert all(link["locator"] == "11" for link in osimertinib["pairs"].values())
+    assert "95.4 mg" in osimertinib["ingredient_review"]["basis"]
+    for code, p, pmid, section in (
+        ("BC25350100", "itraconazole", "27121674", "11"),
+        ("BC22543100", "ketoconazole", "16390352", "7"),
+    ):
+        item = M["lookup"](code)
+        check = item["source_followups"][p]
+        assert check["original"] == pmid and check["status"] == "unresolved"
+        assert check["fulltext_request"]["response"] == "access_notice"
+        assert item["pairs"][p]["locator"] == section
+        if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            assert (
+                M["fulltext_receipt"](
+                    Path(cache) / "review" / f"full-{pmid}.json", pmid
+                )
+                == check["fulltext_request"]
+            )
+
+
+def test_r2_rejects_wrong_chapter_and_inherited_study():
+    document = M["read"](M["locations"]("r2")[2])
+    changed = deepcopy(document)
+    case = changed["seats"]["L01E-3"]
+    case["locator"] = "7"
+    case["section_sha256"] = M["lookup"]("BC26968100")["sources"][0]["section_sha256"][
+        "7"
+    ]
+    for link in case["pairs"].values():
+        link["locator"] = "7"
+    with pytest.raises(ValueError, match="Unbound section"):
+        M["latest_review"](changed)
+    changed = deepcopy(document)
+    changed["seats"]["M01A-1"]["pairs"]["lithium"]["pmid"] = "18034666"
+    with pytest.raises(ValueError, match="Unbound section"):
+        M["latest_review"](changed)
+    changed = deepcopy(document)
+    changed["seats"]["N05C-1"]["route"] = "oral"
+    with pytest.raises(ValueError, match="Invalid stop"):
+        M["latest_review"](changed)
+    del document["seats"]["C01A-1"]
+    with pytest.raises(ValueError, match="addition scope"):
+        M["latest_review"](document)

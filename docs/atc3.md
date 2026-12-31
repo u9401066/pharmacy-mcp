@@ -149,7 +149,7 @@ python scripts/atc3_progress.py report "$d/screen-114.json" pk-delta.json --foll
 - [Mirabegron 50 mg 持續錠](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026216號)仿單第 7 節記載併用 100 mg 時，digoxin AUC 由 16.7 至 19.3 ng·h/mL。兩數直接相除的增幅約 15.6%，同段與 [PMID 27350625](https://pubmed.ncbi.nlm.nih.gov/27350625/) 均報 27%。平均數、估計量及對照是否一致待查。此處僅重算比值，未以模擬選定某一數字。
 - Rosuvastatin 併用 ticagrelor 或 fostamatinib、clarithromycin 併用靜脈 midazolam、itraconazole 併用 digoxin 也保留差異。不同試驗、族群、劑量與終點可能導致不同結果，需取得原表及仿單引用文獻。
 
-在 repo 開發環境用下列維護腳本查詢精確健保碼。下列為首批 29 席的示例，後續擴充至 52 席，未擴大已凍結的 MCP 工具介面。輸出的 study_urls 連回 PubMed，sources 連回 TFDA。回傳 clinical_transfer 為 false，缺配對表示未完成對照。上游網址內容日後可能變化。
+在 repo 開發環境用下列維護腳本查詢精確健保碼。下列為首批 29 席的示例，後續擴充至 61 席，未擴大已凍結的 MCP 工具介面。輸出的 study_urls 連回 PubMed，sources 連回 TFDA。回傳 clinical_transfer 為 false，缺配對表示未完成對照。上游網址內容日後可能變化。
 
 ```sh
 python scripts/atc3_product_evidence.py lookup BC21914100
@@ -296,3 +296,31 @@ python scripts/atc3_product_evidence.py capture 收件目錄 新檔.json --batch
 - PMID 10741623 的 diltiazem 併 methylprednisolone，總 AUC 比 2.6，12–23 小時 AUC 比 28.2，時窗不可互換。
 - PMID 10935688 的短期 ritonavir 試驗，triazolam 清除率小於對照 4%，zolpidem 為對照 78%。前者為上界，後者為點估計，不能用同類藥替代觀測結果。
 - PMID 29381826 分別觀察 itraconazole 及 rifampin 對 osimertinib 的影響，後者的穩態 AUC 為對照 22%。不同試驗、時間及劑量不疊加推算。
+
+## r2 代表品項與藥動學表格
+
+[61 席索引](architecture/atc3/product-114-r2.json)承接原 47 份收件，另取得 8 份。以相同證號、健保碼及原始雜湊核對舊品項。[新增判讀](architecture/atc3/product-114-r2-review.json)接續 r1b 的逐筆覆核。HTML 的 scope 描述第 7 節，section_hits 區分第 7 節及標題為「藥物動力學特性」的第 11 節。同品項同夥伴只計一次。PDF 仍須逐筆查印刷章節。命中不自動升級為證據。
+
+| 指標 | r1b | r2 |
+|---|---:|---:|
+| 進入仿單調查 / 459 席 | 52 | 61 |
+| 有至少三項對照 / 459 席 | 16 (3.49%) | 19 (4.14%) |
+| 排除來源差異後仍有三項 / 459 席 | 14 (3.05%) | 17 (3.70%) |
+| 命中 / 已對照 / 暫停 | 109 / 99 / 10 | 133 / 123 / 10 |
+| 方向對照 / 條件有別 / 來源差異 | 47 / 46 / 6 | 59 / 56 / 8 |
+
+24 項新增對照中，12 項只在第 11 節命中。另有六個新席次沒有具名對照，含藥證不唯一的 zolpidem、僅提 Digitalis 類別的 metoclopramide、口內膏與三個全身用類固醇品項。沒有因此補入其他劑型的結果。19 席與 17 席仍須查核准版次、引用、研究對象及適用性。
+
+```sh
+python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/product-replay-r2.json --batch r2
+python scripts/atc3_product_evidence.py lookup BC26968100
+python scripts/atc3_product_evidence.py lookup BC25350100
+python scripts/atc3_product_evidence.py lookup BC22543100
+```
+
+重建索引需本機原始收件及空白輸出路徑。精確健保碼查詢可直接讀取庫內摘要。BC26968100 查到五個具名夥伴，注意 osimertinib 可能為受影響藥或影響其他藥物的一方。
+
+另兩碼可重播[新增來源差異](architecture/atc3/source-recheck-r2.json)。[兩次定向回查](architecture/atc3/r2-recheck-receipts.json)各取得兩筆，分別排除非人體研究和模型預測。兩篇人體研究的全文回應均為存取通知，只採摘要。無法確認是否同一試驗或翻譯問題，不能以模擬裁決。
+
+- BC25350100 與 itraconazole 的表格列 pitavastatin 峰值上升 22%，[PMID 27121674](https://pubmed.ncbi.nlm.nih.gov/27121674/) 則從 63.8 降至 49.5 ng/mL。核對原廠表格、箭頭與代謝物欄位。
+- BC22543100 與 ketoconazole 的仿單寫 quetiapine 峰值上升 335%，[PMID 16390352](https://pubmed.ncbi.nlm.nih.gov/16390352/) 報告比值 3.35，約等於上升 235%。待核對倍數定義及原廠用詞。

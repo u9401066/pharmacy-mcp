@@ -1,0 +1,30 @@
+{
+  "label-pitava": {
+    "id": "label-pitava",
+    "q": "pitavastatin[ti] AND itraconazole[ti]",
+    "limit": 15,
+    "name": "label-pitava",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "762c5ade64ac90d1b831a3a58aef250dc0260ca7f4bbed02d52e7558dbdf5c29",
+    "total": 2,
+    "pmids": [
+      "37655910",
+      "27121674"
+    ]
+  },
+  "label-quetiapine": {
+    "id": "label-quetiapine",
+    "q": "quetiapine[tiab] AND ketoconazole[tiab] AND (carbamazepine[tiab] OR placebo[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 20,
+    "name": "label-quetiapine",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "7f9e2ffed5eb6d9445521e515de06ed9255db3512585ec3dbfa02a79480a2e00",
+    "total": 2,
+    "pmids": [
+      "16390352",
+      "42520392"
+    ]
+  }
+}

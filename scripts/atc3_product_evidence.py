@@ -28,8 +28,8 @@ RECHECK = ROOT / "source-recheck-q3b.json"
 RECEIPTS = ROOT / "q3-receipts.json"
 
 
-LATEST = "r1b"
-BATCHES = ("pk2", "q3b", LATEST)
+LATEST = "r2"
+BATCHES = ("pk2", "q3b", "r1b", LATEST)
 
 
 def locations(batch):
@@ -63,7 +63,7 @@ def terms(text, partners):
     )
 
 
-def extract(path, permit, url, partners, *, legacy_scope=False):
+def extract(path, permit, url, partners, *, legacy_scope=False, include_pk=False):
     receipt = read(path.with_suffix(".json"))
     raw = path.with_suffix(".raw").read_bytes()
     if (
@@ -101,18 +101,26 @@ def extract(path, permit, url, partners, *, legacy_scope=False):
     sections = {k: " ".join(page.content.get(k, [])) for k in ("1", "3", "7")}
     if not all(sections.values()):
         raise ValueError("Missing product, administration or interaction text")
+    hits = terms(sections["7"], partners)
+    matches = {"7": hits}
+    if include_pk and page.sections.get("11") == "藥物動力學特性":
+        text = " ".join(page.content.get("11", []))
+        if text:
+            sections["11"] = text
+            matches["11"] = terms(text, partners)
     return {
         **receipt,
+        **({"section_hits": matches} if include_pk else {}),
         "scope": "no_information"
         if not legacy_scope
         and re.fullmatch(
-            r"(?:[(（]依文獻記載[)）]\s*)?目前尚無資訊。?", sections["7"].strip()
+            r"(?:[(（]依文獻記載[)）]\s*)?目前尚無資[訊料]。?", sections["7"].strip()
         )
         else "html_section_7",
         "section_sha256": {
             k: hashlib.sha256(v.encode()).hexdigest() for k, v in sections.items()
         },
-        "hits": terms(sections["7"], partners),
+        "hits": sorted({p for names in matches.values() for p in names}),
     }
 
 
@@ -174,6 +182,7 @@ def capture(cache, batch="pk2"):
                 url,
                 probes,
                 legacy_scope=batch == "pk2",
+                include_pk=batch == "r2",
             )
             for n, url in enumerate(ATC["links"](product.get("inserts", [])), 1)
         ]
@@ -312,6 +321,11 @@ def followups(seat, review):
             *locations("r1b")[::2],
             ROOT / "r1-receipts.json",
         ),
+        (
+            ROOT / "source-recheck-r2.json",
+            *locations("r2")[::2],
+            ROOT / "r2-recheck-receipts.json",
+        ),
     ):
         document = read(path)
         if (
@@ -375,6 +389,7 @@ def validate_case(key, row, case, identity, cache):
         not in {
             "膜衣錠",
             "錠劑",
+            "糖衣錠",
             "持續性藥效膠囊劑",
             "持續性藥效錠",
             "膠囊劑",
@@ -388,10 +403,9 @@ def validate_case(key, row, case, identity, cache):
     if source["sha256"] != case["sha256"]:
         raise ValueError("Mismatched insert")
     if source["scope"] == "html_section_7":
-        if (
-            case["locator"] != "7"
-            or case["section_sha256"] != source["section_sha256"]["7"]
-        ):
+        if case["locator"] not in ("7", "11") or case["section_sha256"] != source[
+            "section_sha256"
+        ].get(case["locator"]):
             raise ValueError("Mismatched label section")
     elif source["scope"] == "pdf_text" and case["locator"] == "【藥物交互作用】":
         if cache:
@@ -467,8 +481,95 @@ def adjudicate(document, cache=None):
     return index, notes
 
 
+def latest_review(document, cache=None):
+    """Extend r1b only for newly observed partners and newly eligible products."""
+    previous, notes = adjudicate(read(ADJUDICATION), cache)
+    patch, path, _ = locations("r2")
+    seats, studies, snapshot = cohort("r2")
+    index = read(path)
+    records = index["records"]
+    if (
+        document["index_sha256"] != SHA(path)
+        or document["prior_sha256"] != SHA(ADJUDICATION)
+        or index["patch_sha256"] != SHA(patch)
+        or index["snapshot"] != snapshot
+        or records.keys() != targets(seats, "r2")
+        or not previous["records"].keys() <= records.keys()
+    ):
+        raise ValueError("Stale extension")
+    identities = read(ROOT / "identity-114.json")["exemplars"]
+    additions = document["seats"]
+    if not additions.keys() <= records.keys():
+        raise ValueError("Unknown addition")
+    for k, row in records.items():
+        prior = previous["records"].get(k)
+        note = notes["seats"].get(k)
+        captures = row["captures"]
+        if row["code"] != seats[k]["example_code"] or row["name"] != seats[k]["name"]:
+            raise ValueError("Changed representative")
+        if prior and (
+            any(row[field] != prior[field] for field in prior if field != "captures")
+            or [c["sha256"] for c in captures]
+            != [c["sha256"] for c in prior["captures"]]
+        ):
+            raise ValueError("Changed prior product")
+        hits = {p for c in captures for p in c["hits"]}
+        known = note["pairs"].keys() | note["withheld"].keys() if note else set()
+        if not known <= hits or (k in additions) != bool(not prior or hits - known):
+            raise ValueError("Changed addition scope")
+        if k not in additions:
+            continue
+        case = additions[k]
+        if not case["next_step"] or case["pairs"].keys() != hits - known:
+            raise ValueError("Missing review")
+        if not case["pairs"]:
+            if (
+                set(case) != {"pairs", "next_step", "route"}
+                or case["route"] not in ("pending", "topical", "oral")
+                or (not row["permit"] and case["route"] != "pending")
+            ):
+                raise ValueError("Invalid stop")
+            notes["seats"][k] = {**case, "withheld": {}}
+            continue
+        if note and note.get("ingredient_review"):
+            case = {**case, "ingredient_review": note["ingredient_review"]}
+        validate_case(k, row, case, identities[row["code"]], cache)
+        if not note:
+            note = {
+                "pairs": {},
+                "withheld": {},
+                "route": case["route"],
+                "next_step": case["next_step"],
+            }
+            notes["seats"][k] = note
+            if "ingredient_review" in case:
+                note["ingredient_review"] = case["ingredient_review"]
+        if note["route"] != case["route"]:
+            raise ValueError("Changed prior route")
+        if note.get("label_locator") and note["label_locator"] != case["locator"]:
+            del note["label_locator"]
+        for p, link in case["pairs"].items():
+            ids = studies[row["name"]]["after"].get(p)
+            if (
+                not ids
+                or link["pmids"] != ids
+                or link["pmid"] not in ids
+                or not link["limits"]
+                or link["status"]
+                not in ("source_difference", "direction_only", "different_conditions")
+                or link["locator"] != case["locator"]
+                or (
+                    captures[0]["scope"] != "pdf_text"
+                    and p not in captures[0]["section_hits"].get(link["locator"], [])
+                )
+            ):
+                raise ValueError("Unbound section or study")
+            note["pairs"][p] = link
+    return index, {"index_sha256": document["index_sha256"], "seats": notes["seats"]}
+
+
 def lookup(code):
-    index, notes = adjudicate(read(ADJUDICATION))
+    index, notes = latest_review(read(locations(LATEST)[2]))
     records = index["records"]
     matches = [k for k, v in records.items() if v["code"] == code]
     if len(matches) != 1:
@@ -493,7 +594,18 @@ def lookup(code):
         "clinical_transfer": False,
         "approved_label_version": None,
         "sources": [
-            {field: c[field] for field in ("source", "observed", "sha256", "scope")}
+            {
+                field: c[field]
+                for field in (
+                    "source",
+                    "observed",
+                    "sha256",
+                    "scope",
+                    "section_hits",
+                    "section_sha256",
+                )
+                if field in c
+            }
             for c in item["captures"]
         ],
         **review,

@@ -1,0 +1,416 @@
+{
+  "index_sha256": "b7af1b33bed62c0e383eba40c4e7f6bb5ec3d5c344c26a433846b2cba2ff8352",
+  "prior_sha256": "0f18efc934b59300ec0a018b6efe7b244711879c60cea4ce45ab1d1396b98939",
+  "seats": {
+    "A01A-2": {
+      "route": "topical",
+      "next_step": "口內膏 1 mg/g，第 7 節無資訊。須找局部用藥暴露資料，不沿用全身用藥試驗。",
+      "pairs": {}
+    },
+    "A02B-2": {
+      "code": "AC36892100",
+      "permit": "衛署藥製字第036892號",
+      "ingredient": "CIMETIDINE 200 MG",
+      "form": "膜衣錠",
+      "route": "oral",
+      "sha256": "3bdf077e49f2a4257fbd4bf36a029fe6cef6375c8ff6b62189e773c598f86338",
+      "locator": "7",
+      "section_sha256": "1945b73c2e1fffd77f1602d912f7297e8d3ade4aefe7c2d42f5c3a85393db000",
+      "pairs": {
+        "propranolol": {
+          "pmid": "3392231",
+          "pmids": [
+            "3392231"
+          ],
+          "locator": "7",
+          "status": "different_conditions",
+          "limits": "仿單列代謝減慢。早上 propranolol HCl 160 mg 配 cimetidine 800 mg 同服或睡前服，AUC 分別增加 26% 或 41%。時序須分開。"
+        }
+      },
+      "next_step": "核對核准版次、仿單引用研究與劑量製劑，保留端點差異。"
+    },
+    "A03F-3": {
+      "route": "oral",
+      "next_step": "先核對成分欄。Digitalis 類別不能直接指定 digoxin，另查具名配對及製劑。",
+      "pairs": {}
+    },
+    "C01A-1": {
+      "code": "BC09554100",
+      "permit": "衛署藥輸字第009554號",
+      "ingredient": "DIGOXIN .25 MG",
+      "form": "錠劑",
+      "route": "oral",
+      "sha256": "cb1abe12731f9292a0a49937fb33ba1fe79e1e775883af4be74741c5eaf978ce",
+      "locator": "【藥物交互作用】",
+      "section_sha256": "501e99c1dbc7a8e109bcde1a2b6ecb9e4598aa1b3ebbd1dfd2ee1d5a9d9b2f93",
+      "pairs": {
+        "metoclopramide": {
+          "pmid": "6499354",
+          "pmids": [
+            "6499354"
+          ],
+          "locator": "【藥物交互作用】",
+          "status": "different_conditions",
+          "limits": "仿單列作用減弱。錠劑 AUC24 由 12.26 降至 9.38 ng·h/mL，膠囊 12.94 與 13.45 差異未顯著。兩者達峰皆提前，未測臨床效果。"
+        }
+      },
+      "next_step": "核對核准版次、仿單引用研究與劑量製劑，保留端點差異。"
+    },
+    "C08D-1": {
+      "code": "AC103581G0",
+      "permit": "衛署藥製字第010358號",
+      "ingredient": "DILTIAZEM (HCL) 30 MG",
+      "form": "錠劑",
+      "route": "oral",
+      "sha256": "406000e3f083c1d75eaccdcc4685fb3deba4ee9cfa00f82dbbcae3fb086fc933",
+      "locator": "7",
+      "section_sha256": "1e1029b4048e4467d4af7df7a59817bc60c2aef5ea92d38a1319077d9fdbd154",
+      "pairs": {
+        "triazolam": {
+          "pmid": "8612379",
+          "pmids": [
+            "8612379"
+          ],
+          "locator": "7",
+          "status": "direction_only",
+          "limits": "仿單提示濃度與鎮靜作用增加。diltiazem 60 mg 每日三次共兩天搭配口服 triazolam 0.25 mg，AUC 約為三倍。"
+        }
+      },
+      "next_step": "核對核准版次、仿單引用研究與劑量製劑，保留端點差異。"
+    },
+    "C10A-1": {
+      "code": "BC24131100",
+      "permit": "衛署藥輸字第024131號",
+      "ingredient": "ROSUVASTATIN CALCIUM 10 MG",
+      "form": "膜衣錠",
+      "route": "oral",
+      "sha256": "0427c47379e6cebdafdc4a71a0fee1697806f31aeaaad2ced3ed71dd26e8bfc5",
+      "locator": "11",
+      "section_sha256": "7d620c0b4f010ff90d2b33604a44642818539504d828bd77ad62d9153c412f4b",
+      "pairs": {
+        "erythromycin": {
+          "pmid": "12682802",
+          "pmids": [
+            "12682802"
+          ],
+          "locator": "11",
+          "status": "different_conditions",
+          "limits": "仿單 AUC 比 0.8、Cmax 比 0.7。研究 11 名配對資料分別下降 20% 與 31%，試驗使用 rosuvastatin 80 mg。"
+        },
+        "fluconazole": {
+          "pmid": "12451430",
+          "pmids": [
+            "12451430"
+          ],
+          "locator": "11",
+          "status": "direction_only",
+          "limits": "表列 AUC 及 Cmax 比均 1.1，研究分別增加 14% 及 9%，信賴區間均含 1。不能當成已證實升高。"
+        },
+        "itraconazole": {
+          "pmid": "12709722",
+          "pmids": [
+            "12709722"
+          ],
+          "locator": "11",
+          "status": "different_conditions",
+          "limits": "仿單列 10 與 80 mg。兩試驗 AUC 增幅 39% 與 28%，共同可測時間與各自末次可測時間不同，不能合併。"
+        }
+      },
+      "next_step": "核對核准版次、仿單引用研究與劑量製劑，保留端點差異。"
+    },
+    "C10A-2": {
+      "code": "BC22890100",
+      "permit": "衛署藥輸字第022890號",
+      "ingredient": "ATORVASTATIN (CALCIUM) 20 MG",
+      "form": "膜衣錠",
+      "route": "oral",
+      "sha256": "c8670d3001aa94f905c13f90d584e78a6c60ee5e052e99db883473142fc8304e",
+      "locator": "11",
+      "section_sha256": "3e910834ee9cc06988eb04db718101b07d2059e7d7b43e710b17650bf9328884",
+      "pairs": {
+        "boceprevir": {
+          "pmid": "23529734",
+          "pmids": [
+            "23529734"
+          ],
+          "locator": "11",
+          "status": "direction_only",
+          "limits": "表列 atorvastatin AUC 及 Cmax 比 2.32 與 2.66，試驗摘要約 2.3 與 2.7。"
+        },
+        "fenofibrate": {
+          "pmid": "20413454",
+          "pmids": [
+            "20413454"
+          ],
+          "locator": "11",
+          "status": "direction_only",
+          "limits": "表列 AUC 與 Cmax 比 1.03 與 1.02，摘要稱未見重要藥動學改變，不能據此推定合用安全。"
+        }
+      },
+      "next_step": "核對核准版次、仿單引用研究與劑量製劑，保留端點差異。"
+    },
+    "C10A-3": {
+      "code": "BC25350100",
+      "permit": "衛署藥輸字第025350號",
+      "ingredient": "PITAVASTATIN CALCIUM 2 MG",
+      "form": "膜衣錠",
+      "route": "oral",
+      "sha256": "ec3ca434285ab4581f4241d195adf655a1e50d6ec36ef7c32d9fed362632a49f",
+      "locator": "11",
+      "section_sha256": "9f79f3ab1549d0c27e7db09ad54fe76f51b46c71df220d01662bfde356d465e2",
+      "pairs": {
+        "itraconazole": {
+          "pmid": "27121674",
+          "pmids": [
+            "27121674"
+          ],
+          "locator": "11",
+          "status": "source_difference",
+          "limits": "表列第 4 天 pitavastatin 4 mg，itraconazole 200 mg 每日一次共五天，AUC 下降 23%，Cmax 上升 22%。研究 AUC 由 138 降至 106 ng·h/mL，Cmax 由 63.8 降至 49.5 ng/mL。峰值方向相反。"
+        }
+      },
+      "next_step": "核對核准版次、仿單引用研究與劑量製劑，保留端點差異。"
+    },
+    "G04B-1": {
+      "code": "BC26216100",
+      "permit": "衛部藥輸字第026216號",
+      "ingredient": "MIRABEGRON 50 MG",
+      "form": "持續性藥效錠",
+      "route": "oral",
+      "sha256": "21c188b065bcdd2dc71c926b738ad3a8314a8c4b41eca317fab71ef53841519d",
+      "locator": "11",
+      "section_sha256": "34664b00b60c797201ecc1275f12dbf53ccfc3b2dc9f6d4dd0dcf376f283ce12",
+      "pairs": {
+        "metformin": {
+          "pmid": "27350625",
+          "pmids": [
+            "27350625"
+          ],
+          "locator": "11",
+          "status": "different_conditions",
+          "limits": "仿單研究採速放 160 mg。32 人試驗中 mirabegron 的 AUC 及 Cmax 均下降 21%，不直接套用至本品 50 mg 持續性藥效錠。"
+        }
+      },
+      "next_step": "核對核准版次、仿單引用研究與劑量製劑，保留端點差異。"
+    },
+    "H02A-1": {
+      "route": "oral",
+      "next_step": "先核對品名差異，再追 5 mg 錠核准仿單。第 7 節無資料。",
+      "pairs": {}
+    },
+    "H02A-2": {
+      "route": "oral",
+      "next_step": "第 7 節無資料。查 0.75 mg 錠的核准仿單與引用，區分口服、局部及靜脈研究。",
+      "pairs": {}
+    },
+    "H02A-3": {
+      "route": "oral",
+      "next_step": "先追 ATC 差異與 4 mg 錠核准版次。第 7 節無資料。",
+      "pairs": {}
+    },
+    "J02A-1": {
+      "code": "AB46283100",
+      "permit": "衛署藥製字第046283號",
+      "ingredient": "ITRACONAZOLE 100 MG",
+      "form": "膠囊劑",
+      "route": "oral",
+      "sha256": "2ca60365f87bb8d7028195bb5f284895f94b232939cd5dd04baf7907b6dc5b58",
+      "locator": "7",
+      "section_sha256": "dcf76248394f70f4e342b745a83a43937e83bd33f0afe6bccd7ade4d01b10b53",
+      "pairs": {
+        "dexamethasone": {
+          "pmid": "11103751",
+          "pmids": [
+            "11103751"
+          ],
+          "locator": "7",
+          "status": "different_conditions",
+          "limits": "仿單列暴露增加，口服與靜脈 dexamethasone 的 AUC 各為 3.7 與 3.3 倍，不涵蓋口內膏。"
+        },
+        "methylprednisolone": {
+          "pmid": "9797792",
+          "pmids": [
+            "9797792"
+          ],
+          "locator": "7",
+          "status": "different_conditions",
+          "limits": "仿單含靜脈及口服。研究只看口服 16 mg，AUC 約為 3.9 倍。"
+        },
+        "triazolam": {
+          "pmid": "7995001",
+          "pmids": [
+            "7995001"
+          ],
+          "locator": "7",
+          "status": "different_conditions",
+          "limits": "仿單禁忌期間含停藥後兩週。研究 triazolam AUC 約為 27 倍，不能用該值推算停藥間隔。"
+        }
+      },
+      "next_step": "核對核准版次、仿單引用研究與劑量製劑，保留端點差異。"
+    },
+    "J02A-3": {
+      "code": "BC23646100",
+      "permit": "衛署藥輸字第023646號",
+      "ingredient": "VORICONAZOLE 200 MG",
+      "form": "膜衣錠",
+      "route": "oral",
+      "sha256": "c38112469e4f8c130bc80a6987d426b7b5b64e7230a05075a2e8630337e1ac62",
+      "locator": "7",
+      "section_sha256": "9358b1bd2deee775263c1c70fede650e7a3164279fbb8c3ec13da0fe76a7d36d",
+      "pairs": {
+        "diclofenac": {
+          "pmid": "18034666",
+          "pmids": [
+            "18034666"
+          ],
+          "locator": "7",
+          "status": "direction_only",
+          "limits": "仿單列 diclofenac 50 mg 的 AUC 及 Cmax 增加 78% 及 114%，對應研究比值 1.78 及 2.14。"
+        }
+      },
+      "next_step": "核對核准版次、仿單引用研究與劑量製劑，保留端點差異。"
+    },
+    "L01E-3": {
+      "code": "BC26968100",
+      "permit": "衛部藥輸字第026968號",
+      "ingredient": "OSIMERTINIB 80 MG",
+      "form": "膜衣錠",
+      "route": "oral",
+      "sha256": "4b4fba9627048aaee11eae3e38f810de117b877d3c7c8fcaf770bd21271e0f6d",
+      "locator": "11",
+      "section_sha256": "d2bce7cf8d639cf7fde68669c461801d557c52055cdbce4b5a3196fd06a91bb8",
+      "pairs": {
+        "itraconazole": {
+          "pmid": "29381826",
+          "pmids": [
+            "29381826"
+          ],
+          "locator": "11",
+          "status": "direction_only",
+          "limits": "仿單及研究在 itraconazole 200 mg 每日兩次下，osimertinib AUC 增加 24%，峰值下降 20%，端點方向不同。"
+        },
+        "rifampin": {
+          "pmid": "29381826",
+          "pmids": [
+            "29381826"
+          ],
+          "locator": "11",
+          "status": "direction_only",
+          "limits": "仿單列 rifampin 600 mg 每日一次共 21 天，osimertinib 穩態 AUC 下降 78%，對應試驗比值 22%。"
+        },
+        "rosuvastatin": {
+          "pmid": "30171779",
+          "pmids": [
+            "30171779"
+          ],
+          "locator": "11",
+          "status": "direction_only",
+          "limits": "仿單與研究的 rosuvastatin AUC 增加 35%，峰值增加 72%。受影響的是 rosuvastatin。"
+        },
+        "simvastatin": {
+          "pmid": "30171779",
+          "pmids": [
+            "30171779"
+          ],
+          "locator": "11",
+          "status": "different_conditions",
+          "limits": "仿單概述未見重要臨床影響。試驗 simvastatin AUC 比 91%，Cmax 比 77% 在預定範圍外，不能概括成所有端點不變。"
+        },
+        "omeprazole": {
+          "pmid": "29178442",
+          "pmids": [
+            "29178442"
+          ],
+          "locator": "11",
+          "status": "direction_only",
+          "limits": "仿單未見影響。omeprazole 40 mg 第 1 至 5 天，第 5 天給 osimertinib 80 mg，AUC 比 106.66%，Cmax 比 101.65%。"
+        }
+      },
+      "next_step": "核對核准版次、仿單引用研究與劑量製劑，保留端點差異。",
+      "ingredient_review": {
+        "registered": [
+          "OSIMERTINIB MESYLATE"
+        ],
+        "basis": "仿單第 1 節列 osimertinib mesylate 95.4 mg 相當於 osimertinib 80 mg，配合第 3 節口服用法，只核對此膜衣錠。",
+        "section_sha256": "0b5018ee466b700ee732a495fc13b5148f2671c8c5ef68434e3786b47012a45f",
+        "administration_sha256": "18dbbe88bcc85667e0268abecefa02da4b1ece46ecc210062ed01583ac27b5fb"
+      }
+    },
+    "M01A-1": {
+      "code": "BC201571G0",
+      "permit": "衛署藥輸字第020157號",
+      "ingredient": "DICLOFENAC POTASSIUM 25 MG",
+      "form": "糖衣錠",
+      "route": "oral",
+      "sha256": "441306468f217544648ca0167a870c2cb2baaca0ff61a90c69a017c034f34524",
+      "locator": "7",
+      "section_sha256": "2c8db4a03965c95356ee470015e189e5e8eff9473eadb50937ce5b52eb6b36cf",
+      "pairs": {
+        "voriconazole": {
+          "pmid": "18034666",
+          "pmids": [
+            "18034666"
+          ],
+          "locator": "7",
+          "status": "direction_only",
+          "limits": "仿單提示 diclofenac 暴露及峰值增加，研究 50 mg 的 AUC 及 Cmax 比為 1.78 與 2.14，須核對試驗製劑。"
+        },
+        "lithium": {
+          "pmid": "7273598",
+          "pmids": [
+            "7273598"
+          ],
+          "locator": "7",
+          "status": "direction_only",
+          "limits": "仿單列 lithium 濃度增加。研究限五名女性，腎清除率下降 23%，血中濃度上升 26%。"
+        }
+      },
+      "next_step": "核對核准版次、仿單引用研究與劑量製劑，保留端點差異。"
+    },
+    "N05A-1": {
+      "code": "BC22543100",
+      "permit": "衛署藥輸字第022543號",
+      "ingredient": "QUETIAPINE (AS FUMARATE) 25 MG",
+      "form": "膜衣錠",
+      "route": "oral",
+      "sha256": "ccaf5982aeb4de2c80c90fba020109c8ce6ebeef2c703b565814563adb4648ed",
+      "locator": "7",
+      "section_sha256": "0416325f651d999d450bc87a383a990254a41f4035046a8f22710b4daf62a677",
+      "pairs": {
+        "carbamazepine": {
+          "pmid": "16390352",
+          "pmids": [
+            "16390352"
+          ],
+          "locator": "7",
+          "status": "direction_only",
+          "limits": "仿單列酵素誘導，試驗 quetiapine Cmax 下降 80%，CL/F 為 7.5 倍。"
+        },
+        "phenytoin": {
+          "pmid": "11199955",
+          "pmids": [
+            "11199955"
+          ],
+          "locator": "7",
+          "status": "different_conditions",
+          "limits": "仿單列 quetiapine 250 mg 與 phenytoin 100 mg 各每日三次。摘要顯示清除率約五倍，未載劑量。"
+        },
+        "ketoconazole": {
+          "pmid": "16390352",
+          "pmids": [
+            "16390352"
+          ],
+          "locator": "7",
+          "status": "source_difference",
+          "limits": "口服清除率均下降 84%。仿單記載最高濃度上升 335%，研究 Cmax 由 45 至 150 ng/mL，報告比值 3.35，相當於上升約 235%。保留倍數與增幅的表述差異。"
+        }
+      },
+      "next_step": "核對核准版次、仿單引用研究與劑量製劑，保留端點差異。"
+    },
+    "N05C-1": {
+      "route": "pending",
+      "next_step": "藥證非唯一。先釐清健保品項與藥證對應，停止套用其他 zolpidem 產品。",
+      "pairs": {}
+    }
+  }
+}
