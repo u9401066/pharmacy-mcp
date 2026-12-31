@@ -1,0 +1,283 @@
+{
+  "index_sha256": "366a623eec5b6e2a7cc240bd7ae8362d4e930ba76333e19706052bf75feca7e8",
+  "prior_sha256": "22ab3980a159aaedb5bfb143eab04412022bbe187cb62121fca5da00fb9e0297",
+  "seats": {
+    "A04A-3": {
+      "code": "BC23986100",
+      "permit": "衛署藥輸字第023986號",
+      "form": "膠囊劑",
+      "ingredient": "APREPITANT 125 MG",
+      "route": "oral",
+      "locator": "7",
+      "sha256": "07447dc63b1b31be041418a18d95f0073d6a49954f2f4dc50e923b5c823216c1",
+      "section_sha256": "26faf01071d3a9173c8c1ac883d79fec08dd79e0f7c2160b1da0ae8856b20ec9",
+      "next_step": "回查兩項化療研究的藥動表及代謝物採樣。",
+      "pairs": {},
+      "withheld": {
+        "cyclophosphamide": {
+          "status": "unresolved",
+          "pmids": [
+            "21415280",
+            "22245954"
+          ],
+          "reason": "第 7 節載試驗中未調整化療劑量，仍提示留意。乳癌試驗見母藥及代謝物暴露改變，移植前處理研究未見顯著差異，先前對照暫停。",
+          "next_step": "查止吐療程、代謝物與採血區間，釐清兩試驗的可比性。",
+          "section_sha256": "26faf01071d3a9173c8c1ac883d79fec08dd79e0f7c2160b1da0ae8856b20ec9"
+        }
+      }
+    },
+    "C01C-3": {
+      "code": "AC00480209",
+      "permit": "衛署藥製字第000480號",
+      "form": "注射劑",
+      "ingredient": "EPINEPHRINE (=ADRENALIN=EPIRENAMINE) 1 MG/ML",
+      "route": "injection",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "21871a16bb162074240aaca1afaf59054ba1898ec3e29bdad9cc50ad63269105",
+      "section_sha256": "cb86afdbdd330924fc34cc0fe9aca99f0ca7291aa5e4167807bff6a38cf05adc",
+      "pairs": {
+        "propranolol": {
+          "pmid": "1842159",
+          "pmids": [
+            "1842159"
+          ],
+          "status": "direction_only",
+          "limits": "仿單提示 β 相關支氣管及心臟作用受拮抗、血管收縮增強。健康人靜注試驗 β 作用受抑且 epinephrine 清除率降至對照的 54.7%。未證實個別途徑下的缺血發生率。",
+          "locator": "7",
+          "section_sha256": "cb86afdbdd330924fc34cc0fe9aca99f0ca7291aa5e4167807bff6a38cf05adc"
+        }
+      },
+      "administration_sha256": "a063a6265c25caf7f4cdbbfc7126231852f5c0bd3cc52700362f413749d65b99",
+      "composition_sha256": "97148cb1ff49d8609c7ee9dca13348e12ae8cf61f90cf5d8c26336e25bceb00a",
+      "ingredient_review": {
+        "registered": [
+          "EPINEPHRINE (ADRENALINEPIRENAMINE)"
+        ],
+        "section_sha256": "97148cb1ff49d8609c7ee9dca13348e12ae8cf61f90cf5d8c26336e25bceb00a",
+        "administration_sha256": "a063a6265c25caf7f4cdbbfc7126231852f5c0bd3cc52700362f413749d65b99",
+        "basis": "健保成分以兩個別名並列，登記欄將別名連寫。仿單第 1 節載每 1 mL 含 epinephrine 1 mg，別名 Adrenalin，第 3 節含靜脈給藥。僅核對本證號，保留原始成分旗標。"
+      }
+    },
+    "C02A-2": {
+      "route": "oral",
+      "next_step": "第 1 節載無水 methyldopa 250 mg，第 7 節無資訊。先核對 ATC 差異及核准版次，勿因欄位空白排除鐵劑交互作用。",
+      "pairs": {}
+    },
+    "C07A-2": {
+      "code": "AB091021G0",
+      "permit": "衛署藥製字第009102號",
+      "form": "錠劑",
+      "ingredient": "PROPRANOLOL HCL 10 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "719a11d81a4872c58c9dc6aeb1910b30e75cfc1b32da809728005f526494624c",
+      "section_sha256": "93f8ae1494b72c9494a2f566b9206dc0925403675bc26ccb3af3558e8c3f6b7a",
+      "pairs": {
+        "epinephrine": {
+          "pmid": "1842159",
+          "pmids": [
+            "1842159"
+          ],
+          "status": "different_conditions",
+          "limits": "口服 propranolol 仿單警示明顯高血壓、心搏過緩及心臟傳導阻斷風險。六名健康人研究使用靜注 propranolol 及靜脈輸注 epinephrine，不能套用本錠劑或推算事件率。",
+          "locator": "7",
+          "section_sha256": "93f8ae1494b72c9494a2f566b9206dc0925403675bc26ccb3af3558e8c3f6b7a"
+        }
+      }
+    },
+    "J02A-1": {
+      "code": "AB46283100",
+      "permit": "衛署藥製字第046283號",
+      "form": "膠囊劑",
+      "ingredient": "ITRACONAZOLE 100 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "2ca60365f87bb8d7028195bb5f284895f94b232939cd5dd04baf7907b6dc5b58",
+      "section_sha256": "dcf76248394f70f4e342b745a83a43937e83bd33f0afe6bccd7ade4d01b10b53",
+      "pairs": {
+        "olaparib": {
+          "pmid": "27745744",
+          "pmids": [
+            "27745744"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單列 olaparib 峰值與 AUC 上升。研究口服 olaparib 錠劑併強效 CYP3A4 抑制劑的比值分別為 1.42 與 2.70，未確認抑制劑與本品劑型相同。",
+          "locator": "7",
+          "section_sha256": "dcf76248394f70f4e342b745a83a43937e83bd33f0afe6bccd7ade4d01b10b53"
+        }
+      }
+    },
+    "J02A-2": {
+      "code": "BC21779100",
+      "permit": "衛署藥輸字第021779號",
+      "form": "膠囊劑",
+      "ingredient": "FLUCONAZOLE 50 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "53620500a120e636cb4624c83c48d204b191002abc9cb673d89d813d05cf0c5d",
+      "section_sha256": "dd754036512237b5ab1486531eb21f9872d16d4f5f59ec0cca0c74047998ee99",
+      "pairs": {
+        "cyclophosphamide": {
+          "pmid": "17580253",
+          "pmids": [
+            "17580253"
+          ],
+          "status": "source_difference",
+          "limits": "仿單提醒膽紅素與肌酸酐升高。移植研究藥動組見母藥暴露升高及活性代謝物峰值較低，另一隨機組肝腎毒性較少。族群、合併療程與終點待查，保留兩者。",
+          "locator": "7",
+          "section_sha256": "dd754036512237b5ab1486531eb21f9872d16d4f5f59ec0cca0c74047998ee99"
+        }
+      }
+    },
+    "L01C-2": {
+      "code": "AB44466221",
+      "permit": "衛署藥製字第044466號",
+      "form": "注射劑",
+      "ingredient": "PACLITAXEL 6 MG/ML",
+      "route": "injection",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "a52823b8c11727acd270203b6329e92b2c70d7a2d8e18406521edce7b37ba1fa",
+      "section_sha256": "7579aaa4dd66e44ef0ead4d20620dc00ebc260f04d36ec628cc32d402cf04e60",
+      "pairs": {
+        "doxorubicin": {
+          "pmid": "8874332",
+          "pmids": [
+            "8874332"
+          ],
+          "status": "direction_only",
+          "limits": "仿單區分延長輸注與較短療程。研究中先給 paclitaxel 24 小時再給 doxorubicin 48 小時，相較反向順序後者輸注末濃度高 70%，黏膜及血液毒性較重。僅八人藥動完整。",
+          "locator": "7",
+          "section_sha256": "7579aaa4dd66e44ef0ead4d20620dc00ebc260f04d36ec628cc32d402cf04e60"
+        },
+        "epirubicin": {
+          "pmid": "12123338",
+          "pmids": [
+            "12123338"
+          ],
+          "status": "direction_only",
+          "limits": "仿單指出 epirubicinol 可能升高，臨床意義未明。研究合用時代謝物 AUC 由 357 增至 603 ng·h/mL，未排除 Cremophor 影響。本品第 1 節亦列該賦形劑。",
+          "locator": "7",
+          "section_sha256": "7579aaa4dd66e44ef0ead4d20620dc00ebc260f04d36ec628cc32d402cf04e60"
+        }
+      },
+      "administration_sha256": "618a644649c2aef5ef6d187b176ade943114486042ab71d9224fb7010b6e7d83",
+      "composition_sha256": "bf3d7f6e4e5ceb08f575c97cde4b4f4e2c6dd2ed7f45522c3a4b4d8002df9fb0"
+    },
+    "L01F-3": {
+      "code": "KC009612B5",
+      "permit": "衛部菌疫輸字第000961號",
+      "form": "凍晶注射劑",
+      "ingredient": "TRASTUZUMAB 440 MG",
+      "route": "injection",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "de568af93ab4f474d815895dc3598a4f29e1bda2e999bb45b658c6d8ebbb601c",
+      "section_sha256": "222eb42aa7d5a40c473a222edaa3fd97b40a735816bcda8b9dce8abb0684ecd9",
+      "pairs": {
+        "capecitabine": {
+          "pmid": "22116464",
+          "pmids": [
+            "22116464"
+          ],
+          "status": "source_difference",
+          "limits": "第 7 節 JP19959 提及母藥濃度較高、半衰期較長。相同試驗摘要稱母藥及代謝物的藥動變化未達統計或臨床顯著，仍須核對數值和變異。",
+          "locator": "7",
+          "section_sha256": "222eb42aa7d5a40c473a222edaa3fd97b40a735816bcda8b9dce8abb0684ecd9"
+        },
+        "cisplatin": {
+          "pmid": "22116464",
+          "pmids": [
+            "22116464"
+          ],
+          "status": "direction_only",
+          "limits": "JP19959 的日本晚期胃癌子研究首日加 trastuzumab 八人對未加 14 人，總鉑與游離鉑藥動未見顯著差異，與仿單一致。不可外推腎毒性。",
+          "locator": "7",
+          "section_sha256": "222eb42aa7d5a40c473a222edaa3fd97b40a735816bcda8b9dce8abb0684ecd9"
+        },
+        "paclitaxel": {
+          "pmid": "14507946",
+          "pmids": [
+            "14507946"
+          ],
+          "status": "different_conditions",
+          "limits": "第 11 節區分 trastuzumab 谷值及化療藥物濃度。32 人每三週靜注研究未見 paclitaxel 暴露改變。反向谷值涉及不同療程比較，未由此研究確認。",
+          "locator": "11",
+          "section_sha256": "8d2e8df23aa3cde167742cb594d7a2843c28403d435b95f6f3953074c56e06a8"
+        }
+      },
+      "administration_sha256": "a358492218788db13313d33e59a13e8ae0bfa14f44da3a1977d730a6d49a706f",
+      "composition_sha256": "a201a770e0a81dc34d988f2a7a69a15188ffe44b985e15750750ba87f58a792a"
+    },
+    "L01X-3": {
+      "code": "BC27446100",
+      "permit": "衛部藥輸字第027446號",
+      "form": "膜衣錠",
+      "ingredient": "OLAPARIB 150 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "11",
+      "sha256": "155a43258e2057915fa44c54fe9b52b37627b86698ee40f50444d07a6777f98f",
+      "section_sha256": "59def6e3ecf13dbdfe893e1cefee5a78a0c8cc6a918241ab841c5e4d038dc5f9",
+      "pairs": {
+        "itraconazole": {
+          "pmid": "27745744",
+          "pmids": [
+            "27745744"
+          ],
+          "status": "source_difference",
+          "limits": "第 11 節峰值及 AUC 增幅 42% 與 170%，與研究比值 1.42、2.70 一致。仿單列 57 人，摘要另列收案及藥動分析各組人數，需核對分析集。",
+          "locator": "11",
+          "section_sha256": "59def6e3ecf13dbdfe893e1cefee5a78a0c8cc6a918241ab841c5e4d038dc5f9"
+        },
+        "rifampin": {
+          "pmid": "27745744",
+          "pmids": [
+            "27745744"
+          ],
+          "status": "direction_only",
+          "limits": "第 11 節載 22 人合用 rifampicin 時峰值降 71%、AUC 降 87%，與口服單次試驗比值 0.29 與 0.13 一致。不以其他中效誘導劑的模擬代替實測。",
+          "locator": "11",
+          "section_sha256": "59def6e3ecf13dbdfe893e1cefee5a78a0c8cc6a918241ab841c5e4d038dc5f9"
+        }
+      }
+    },
+    "L02B-2": {
+      "code": "BC22462100",
+      "permit": "衛署藥輸字第022462號",
+      "form": "膜衣錠",
+      "ingredient": "LETROZOLE 2.5 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "bb9aa9f13332261f2c5a33d6adcca05210d895f679277eb3387d09c1342cb0c0",
+      "section_sha256": "6ed2afd6ef782397b21247bbb1b7f88a4408066522289d8b21f456e95f01b117",
+      "pairs": {
+        "tamoxifen": {
+          "pmid": "10499602",
+          "pmids": [
+            "10499602"
+          ],
+          "status": "direction_only",
+          "limits": "仿單列每日 letrozole 2.5 mg 與 tamoxifen 20 mg 同用濃度下降 38%，與 12 名完成試驗者下降 37.6% 相近。同時用藥與依序換藥不同。",
+          "locator": "7",
+          "section_sha256": "6ed2afd6ef782397b21247bbb1b7f88a4408066522289d8b21f456e95f01b117"
+        }
+      }
+    },
+    "N04B-2": {
+      "route": "oral",
+      "next_step": "本品為硫酸鹽 100 mg 錠。第 7 節未命中研究夥伴，需查鹽型及腎功能分層。健康男性腎清除率結果不能外推所有族群。",
+      "pairs": {}
+    },
+    "R03A-2": {
+      "route": "inhaled",
+      "next_step": "本品為每 mL 2 mg 吸入用液劑，第 3 節明載不可注射。第 7 節未見具名夥伴，查霧化器、誘發試驗途徑及長效藥維持劑量。",
+      "pairs": {}
+    }
+  }
+}

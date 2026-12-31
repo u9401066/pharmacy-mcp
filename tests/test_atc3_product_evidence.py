@@ -420,7 +420,7 @@ def test_r4_product_review_chain_covers_all_new_names_and_failed_reads():
         )
         == 21
     )
-    assert sum(len(M["followups"](k, v)) for k, v in rows.items()) == 12
+    assert sum(len(M["followups"](k, v, through="r4")) for k, v in rows.items()) == 12
     assert M["lookup"]("AC29833100")["sources"][0]["scope"] == "no_information"
     assert M["lookup"]("BC22049109")["sources"][0]["scope"] == "pdf_permit_unverified"
     assert M["lookup"]("AC44332229")["route"] == "pending"
@@ -838,3 +838,91 @@ def test_references_are_not_results_even_with_a_successful_fulltext_status(tmp_p
     assert M["fulltext_receipt"](path, "1")["response"] == "references_only"
     path.write_text(path.read_text().replace("Selected References", "Methods"))
     assert M["fulltext_receipt"](path, "1")["response"] == "preview_only"
+
+
+def test_s10b_inherited_match_moves_to_dispute_only_with_bound_recheck():
+    _, path, review = M["locations"]("s10b")
+    doc = M["read"](review)
+    assert len(M["read"](path)["records"]) == 23
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "s10b") == M["read"](path)
+    ix, notes = M["extend_review"](doc, Path(cache) if cache else None, "s10b")
+    assert ix["snapshot"] == load_graph("20261231-s10b").snapshot
+    rows = notes["seats"]
+    assert (
+        len(rows) == 148
+        and sum(len(v["captures"]) for v in ix["records"].values()) == 145
+    )
+    assert sum(len(v["pairs"]) for v in rows.values()) == 220
+    assert sum(len(v["withheld"]) for v in rows.values()) == 26
+    assert sum(len(v["pairs"]) >= 3 for v in rows.values()) == 33
+    assert (
+        sum(
+            sum(p["status"] != "source_difference" for p in v["pairs"].values()) >= 3
+            for v in rows.values()
+        )
+        == 30
+    )
+    assert sum(len(M["followups"](k, v, through="s10b")) for k, v in rows.items()) == 17
+    partner = "cyclophosphamide"
+    old = M["read"](M["locations"]("r9c")[2])["seats"]["A04A-3"]
+    assert old["pairs"][partner]["pmid"] == "22245954"
+    item = M["lookup"]("BC23986100")
+    assert partner not in item["study_urls"] and partner not in item["pairs"]
+    assert item["withheld"][partner]["pmids"] == ["21415280", "22245954"]
+    assert set(item["pairs"]) == {"dexamethasone", "methylprednisolone"}
+    for pmid in item["withheld"][partner]["pmids"]:
+        receipt = item["withheld_access"][partner][pmid][0]
+        assert receipt["response"] == "unavailable"
+        if src := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            assert (
+                M["fulltext_receipt"](Path(src) / f"review/full-{pmid}.json", pmid)[
+                    "sha256"
+                ]
+                == receipt["sha256"]
+            )
+    for field, value in (("pmids", ["22245954"]), ("section_sha256", "a" * 64)):
+        bad = deepcopy(doc)
+        bad["seats"]["A04A-3"]["withheld"][partner][field] = value
+        with pytest.raises(ValueError, match="Unbound mixed review"):
+            M["extend_review"](bad, batch="s10b")
+    del doc["seats"]["A04A-3"]
+    with pytest.raises(ValueError, match="Changed addition scope"):
+        M["extend_review"](doc, batch="s10b")
+
+
+def test_s10b_lyophilized_and_ingredient_review_are_product_specific():
+    item = M["lookup"]("KC009612B5")
+    assert item["form"] == "凍晶注射劑" and item["route"] == "injection"
+    assert item["pairs"]["paclitaxel"]["locator"] == "11"
+    assert item["source_followups"]["capecitabine"]["original"] == "22116464"
+    assert item["pairs"]["cisplatin"]["status"] == "direction_only"
+    assert not item["clinical_transfer"]
+    assert M["lookup"]("AC43572414")["route"] == "inhaled"
+    assert M["lookup"]("AC00480209")["identity"] == "review"
+    _, index, review = M["locations"]("s10b")
+    document = M["read"](review)
+    for seat, field in (
+        ("C01C-3", "ingredient_review"),
+        ("L01F-3", "composition_sha256"),
+        ("L01F-3", "administration_sha256"),
+    ):
+        bad = deepcopy(document)
+        del bad["seats"][seat][field]
+        with pytest.raises(ValueError, match="Unverified injection"):
+            M["extend_review"](bad, batch="s10b")
+    for seat, partner in (
+        ("L01F-3", "capecitabine"),
+        ("L01X-3", "itraconazole"),
+        ("J02A-2", "cyclophosphamide"),
+    ):
+        check = M["lookup"](M["read"](index)["records"][seat]["code"])[
+            "source_followups"
+        ][partner]
+        assert check["status"] == "unresolved"
+        if src := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            pmid = check["original"]
+            assert (
+                M["fulltext_receipt"](Path(src) / f"review/full-{pmid}.json", pmid)
+                == check["fulltext_request"]
+            )

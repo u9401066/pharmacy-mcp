@@ -36,8 +36,9 @@ PREVIOUS = {
     "r7c": "r6",
     "r8b": "r7c",
     "r9c": "r8b",
+    "s10b": "r9c",
 }
-LATEST = "r9c"
+LATEST = "s10b"
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -427,6 +428,11 @@ def followups(seat, review, through=LATEST):
             *locations("r8b")[::2],
             ROOT / "r8-receipts.json",
         ),
+        (
+            ROOT / "source-recheck-s10b.json",
+            *locations("s10b")[::2],
+            ROOT / "s10-receipts.json",
+        ),
     ):
         if patch not in allowed:
             continue
@@ -494,7 +500,7 @@ def validate_case(key, row, case, identity, cache):
         "持續性藥效膜衣錠",
         "緩釋錠",
     }
-    injection = case["route"] == "injection" and row["form"] == "注射劑"
+    injection = case["route"] == "injection" and row["form"] in {"注射劑", "凍晶注射劑"}
     if (
         any(case.get(f) != row[f] for f in ("code", "permit", "ingredient", "form"))
         or not row["permit"]
@@ -538,8 +544,20 @@ def validate_case(key, row, case, identity, cache):
                 row["identity"] == "review"
                 and identity.get("flags") == ["ingredient"]
                 and identity.get("forms") == [row["form"]]
-                and identity.get("ingredients") == [row["name"] + " HYDROCHLORIDE"]
-                and row["ingredient"].startswith(row["name"] + " HCL ")
+                and (
+                    (
+                        identity.get("ingredients") == [row["name"] + " HYDROCHLORIDE"]
+                        and row["ingredient"].startswith(row["name"] + " HCL ")
+                    )
+                    or (
+                        row["name"] == "EPINEPHRINE"
+                        and row["permit"] == "衛署藥製字第000480號"
+                        and row["ingredient"]
+                        == "EPINEPHRINE (=ADRENALIN=EPIRENAMINE) 1 MG/ML"
+                        and identity["ingredients"]
+                        == ["EPINEPHRINE (ADRENALINEPIRENAMINE)"]
+                    )
+                )
                 and case.get("ingredient_review")
             )
         )
@@ -689,6 +707,26 @@ def extend_review(document, cache=None, batch="r2"):
             raise ValueError("Changed prior product")
         hits = {p for c in captures for p in c["hits"]}
         known = note["pairs"].keys() | note["withheld"].keys() if note else set()
+        # An earlier label match can become disputed when a second study appears.
+        # Only reopen links on the same frozen section with the original PMID.
+        reopened = (
+            note["pairs"].keys() & studies[row["name"]]["held"].keys()
+            if note
+            else set()
+        )
+        if reopened:
+            for partner in reopened:
+                link = note["pairs"][partner]
+                if (
+                    link["pmid"] not in studies[row["name"]]["held"][partner]
+                    or link.get("locator") != "7"
+                    or len(captures) != 1
+                    or not link.get("section_sha256")
+                    or link["section_sha256"]
+                    != captures[0].get("section_sha256", {}).get("7")
+                ):
+                    raise ValueError("Unbound reopened link")
+            known -= reopened
         if not known <= hits or (k in additions) != bool(not prior or hits - known):
             raise ValueError("Changed addition scope")
         if k not in additions:
@@ -701,6 +739,8 @@ def extend_review(document, cache=None, batch="r2"):
             or case["pairs"].keys() | stops.keys() != hits - known
         ):
             raise ValueError("Missing review")
+        if not reopened <= stops.keys():
+            raise ValueError("Missing renewed dispute")
         if (
             prior
             and not case["pairs"]
@@ -859,6 +899,8 @@ def extend_review(document, cache=None, batch="r2"):
                 ingredient_review=case["ingredient_review"],
                 next_step=case["next_step"],
             )
+        for partner in reopened:
+            del note["pairs"][partner]
         note["withheld"].update(stops)
         if note["route"] != case["route"]:
             raise ValueError("Changed prior route")
@@ -901,7 +943,10 @@ def extend_review(document, cache=None, batch="r2"):
     return index, {"index_sha256": document["index_sha256"], "seats": notes["seats"]}
 
 
-ACCESS_LOGS = (("r9c-access.json", "r9c-receipts.json"),)
+ACCESS_LOGS = (
+    ("r9c-access.json", "r9c-receipts.json"),
+    ("s10b-access.json", "s10-receipts.json"),
+)
 
 
 def withheld_access(name, review):

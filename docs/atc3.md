@@ -646,3 +646,22 @@ python scripts/atc3_product_evidence.py lookup BC22712221
 python scripts/atc3_progress.py report docs/architecture/atc3/screen-114.json /tmp/atc3-s10b.json --through 20261231-s10b --follow docs/architecture/atc3/follow-114.json --prior docs/architecture/atc3/progress-114.json
 python scripts/atc3_triage.py docs/architecture/atc3/progress-114-s10b.json .cache/atc3 /tmp/triage-s10b.json
 ```
+
+### s10b 仿單配對重新列為待查
+
+[23 席異動](architecture/atc3/product-114-s10b.json)包含八席新代表與十五席舊代表。148 席共 145 份收件，其中 29 份第 7 節未提供資訊。[對照紀錄](architecture/atc3/product-114-s10b-review.json)新增十二項，舊對照一項轉入待查，209 → 220 項。來源差異 14 → 17 項，另有 26 項命中暫停。至少三項對照仍為 33 席，排除差異後從 31 降至 30/459（6.54%）。
+
+- `BC23986100` 的前版配對在 [r9c](architecture/atc3/product-114-r9c-review.json) 仍可重播。新研究使 cyclophosphamide 轉為爭議，保留兩個 PMID 及[全文回應紀錄](architecture/atc3/s10b-access.json)，從目前的配對與連結清單移除。重開時必須綁定相同產品、相同仿單第 7 節雜湊及原 PMID。無法核對時停止重播。
+- `KC009612B5` 依第 1、3 節核對 440 mg 凍晶注射劑與靜脈輸注，不能套用皮下注射製劑。JP19959 的 capecitabine 數值描述與研究顯著性分列，另保留 cisplatin 結果。第 11 節 paclitaxel 濃度與反向抗體谷值分開比較。
+- `BC27446100` 的 olaparib 併 itraconazole 時，仿單與摘要的 AUC 比同為 2.70。仿單列 57 人，摘要收案 59 人，單用與合用分別分析 56 及 53 人，分析分母待核。
+- `BC21779100` 提醒併 cyclophosphamide 時膽紅素及肌酸酐可能升高，移植研究的肝腎毒性比較有不同方向。先核對族群、時段及毒性定義。
+- `AC00480209` 依該證號成分及給藥節次核對 epinephrine 與登記別名，保留成分警示。口服 propranolol 不能直接套用靜注試驗。
+
+[三項來源追查](architecture/atc3/source-recheck-s10b.json)和另兩篇暫停研究均僅核讀摘要。兩篇取得 API 權限通知，三篇未取得內文，另請求 PMC3690587 的 XML 回應 HTTP 500。查無全文不代表研究結果為陰性。
+
+```sh
+python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/product-s10b.json --batch s10b
+python scripts/atc3_product_evidence.py lookup BC23986100
+python scripts/atc3_product_evidence.py lookup KC009612B5
+python scripts/atc3_product_evidence.py lookup BC27446100
+```

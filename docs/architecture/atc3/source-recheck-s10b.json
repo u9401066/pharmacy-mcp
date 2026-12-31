@@ -1,0 +1,56 @@
+{
+  "review_sha256": "aac81611ad60109f4a9fecc0554883c0bfbbb9629c0b08b8d195b88bb9a73db0",
+  "receipts_sha256": "3684285c759ef0f24a5eeda5f6a891c0d06b3bb298f2c1373f95a0d3eb71978d",
+  "snapshot": "0f8150fb28fb227234d2eda3924569de1be59f0b6eabb4b5442a5989f03ae6ed",
+  "patch_sha256": "d9d9481cafae07016e7cfcf47742fb36e9b5080977bb0040a18e6403dfa01117",
+  "seats": {
+    "L01F-3": {
+      "capecitabine": {
+        "original": "22116464",
+        "search": "r10-trastuzumab",
+        "reviewed": {
+          "22116464": "abstract"
+        },
+        "fulltext_request": {
+          "sha256": "510f71d471fd5a72f2c835829e990c1a25a3ce1fb244713769d5357e0b245982",
+          "response": "access_notice"
+        },
+        "status": "unresolved",
+        "limits": "相同試驗中數值方向可能與未達顯著並存。未取得分析表，不能判定效應幅度。",
+        "next_step": "核對 JP19959 母藥、代謝物、取樣時間與半衰期估計及信賴區間。"
+      }
+    },
+    "L01X-3": {
+      "itraconazole": {
+        "original": "27745744",
+        "search": "r10-olaparib",
+        "reviewed": {
+          "27745744": "abstract"
+        },
+        "fulltext_request": {
+          "sha256": "d6271869fd817d0f0d19f6a8bba3750ce55bcd8eaa8d78c209bcc4f313a74eea",
+          "response": "access_notice"
+        },
+        "status": "unresolved",
+        "limits": "仿單 57 人，摘要試驗 7 收案 59 人，單藥與合併藥動分析分別 56 和 53 人。效應比值一致，分析分母未核實。",
+        "next_step": "核對 NCT01900028 的各分析集、排除原因與仿單所引版本。"
+      }
+    },
+    "J02A-2": {
+      "cyclophosphamide": {
+        "original": "17580253",
+        "search": "r10-cyclophosphamide",
+        "reviewed": {
+          "17580253": "abstract"
+        },
+        "fulltext_request": {
+          "sha256": "471ccb5da964c09ca739b92dbc5042058c717cd0801378b42857d9079eb67732",
+          "response": "unavailable"
+        },
+        "status": "unresolved",
+        "limits": "仿單警示的兩個實驗室指標不能等同移植試驗的肝腎毒性終點。藥動與毒性分屬兩群。",
+        "next_step": "取 PMC3690587 的指標、時間窗、毒性定義與對照表，另查仿單所引資料。"
+      }
+    }
+  }
+}
