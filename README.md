@@ -19,8 +19,8 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 **Start with one lookup.** Call `query_pharmacy` with `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}`. The [plugin](docs/agent-plugin.md#agent-routes) exposes three tools. Eight local intents cover [appearance candidates](docs/appearance.md), permit identification, Taiwan products, permits, antibiotic screening, interaction evidence, NHI codes and [TW Core medication codings](docs/fhir.md#local-coding). Supply explicit sources for advanced queries. Direct server launches retain all 32 tools.
 
 The [Taiwan claims cohort](docs/atc3.md) ranks candidate ingredients by 2025 billed units including bundled payments. It covers 188 ATC level 3 groups, including groups with insufficient data. The first C10A batch adds 10 study pairs from nine PubMed abstracts. The next batch adds 12 pairs and retains discordant digoxin peaks.
-The [exemplar audit](docs/architecture/atc3/identity-114.json) links 440 of 459 products to a unique permit and records 428 insert URLs. Product applicability still needs review.
-The [evidence ledger](docs/architecture/atc3/progress-114.json) tracks 436 distinct names and 10 additional priorities. Search leads and clinical applicability are counted separately.
+The [exemplar audit](docs/architecture/atc3/identity-114.json) links 440 of 459 products to a unique permit and records 428 products with insert links. Product applicability still needs review.
+The [evidence ledger](docs/architecture/atc3/progress-114.json) tracks 436 distinct names and 10 additional priorities. Study leads require separate product review. A positive payment price filter changes the ranking or selection in 19 of 188 groups.
 
 The [research handoff](docs/simulation-handoff.md) starts with observed interaction evidence. Two concurrent synthetic PK queries matched all eight reference concentrations. The host checked the scope of existing Lean 4 results and kept the numerical results separate from observed evidence. The plugin does not launch external models.
 

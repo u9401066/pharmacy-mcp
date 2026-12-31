@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Split TFDA attachment fields, audit 17 literature gaps and replay a positive-price sensitivity analysis without replacing the baseline.
 - Record two PubMed screening passes and compare distinct human study partners against the fixed ATC3 cohort.
 - Cross-check 459 NHI exemplars against TFDA permit, ATC, ingredient and insert files.
 - Add 12 A10B and C01A pairs and retain both directions of the acarbose and digoxin peak signal in development evidence 2026.12.31.2.
