@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Recheck nine bilingual title mismatches, bind six new comparisons to individual TFDA sections, and withhold three additional matches pending study or formulation review. Preserve all original identity flags.
 - Review ten frozen searches, add 42 pairs from 34 papers, and retain three conflicting study pairs outside direct coverage. Refresh the reading queue for 367 remaining slots.
 - Index the remaining 380 slots against frozen PubMed receipts. Separate full abstracts, metadata and unmatched searches, without adding graph edges.
 - Extend Taiwan product review to 79 slots. Stop transfer to topical tacrolimus, record four new source discrepancies and bound rechecks to the requested snapshot.

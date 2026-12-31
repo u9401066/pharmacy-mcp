@@ -187,12 +187,90 @@ def build(master, raw):
     }
 
 
+def title_result(code, nhi, tfda):
+    """Classify exact bilingual display differences. Never guess a letter or unit."""
+    if len(nhi) != 2 or len(tfda) != 2 or not all([*nhi, *tfda]):
+        return "hold"
+    if (
+        code == "BC26536100"
+        and list(nhi)
+        == ["奧欣明?膜衣錠10毫克", "OPSUMIT?(CM) FILM-COATED TABLETS 10 MG"]
+        and list(tfda) == [s.replace("?", "®") for s in nhi]
+    ):
+        return "reviewed_mark"
+    quotes = str.maketrans({"“": '"', "”": '"'})
+    if all(
+        a != b and a.translate(quotes) == b.translate(quotes) and "?" not in a
+        for a, b in zip(nhi, tfda, strict=True)
+    ):
+        return "quotes"
+    return "hold"
+
+
+def title_audit(master, raw):
+    """Revisit title flags without overwriting the frozen registry decision."""
+    identity = ROOT / "identity-114.json"
+    record = json.loads(identity.read_bytes())
+    volume = ROOT / "volume-114.json"
+    registry = raw / "tfda-36.csv"
+    if (
+        sha(volume) != record["volume_sha256"]
+        or sha(master) != json.loads(volume.read_bytes())["source_hashes"]["23715"]
+        or sha(registry) != record["sources"]["36"]["sha256"]
+    ):
+        raise ValueError("Changed title source")
+    flagged = {
+        code: r
+        for code, r in record["exemplars"].items()
+        if "title" in r.get("flags", [])
+    }
+    permits = {r["permit"] for r in flagged.values()}
+    names = defaultdict(set)
+    labels = defaultdict(set)
+    with master.open(encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            code = r["藥品代號"].strip()
+            if (
+                code in flagged
+                and int(r["有效起日"]) <= 1141231
+                and int(r["有效迄日"]) >= 1140101
+            ):
+                names[code].add(
+                    (norm(r["藥品中文名稱"]), norm(r["藥品英文名稱"]), norm(r["成分"]))
+                )
+    for r in rows(registry, 36):
+        permit = r["許可證字號"].strip()
+        if permit in permits:
+            labels[permit].add((norm(r["中文品名"]), norm(r["英文品名"])))
+    results = {}
+    for code, item in flagged.items():
+        permit = item["permit"]
+        if len(names[code]) != 1 or len(labels[permit]) != 1:
+            raise ValueError("Ambiguous title")
+        *nhi, ingredient = next(iter(names[code]))
+        tfda = list(next(iter(labels[permit])))
+        results[code] = {
+            "permit": permit,
+            "form": item["form"],
+            "ingredient": ingredient,
+            "nhi": nhi,
+            "tfda": tfda,
+            "status": title_result(code, nhi, tfda),
+        }
+    return {
+        "identity_sha256": sha(identity),
+        "counts": Counter(r["status"] for r in results.values()),
+        "records": results,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     for key in ("master", "tfda", "output"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--titles", action="store_true")
     args = parser.parse_args()
-    result = build(args.master, args.tfda)
+    result = (title_audit if args.titles else build)(args.master, args.tfda)
     with args.output.open("x", encoding="utf8") as f:
         json.dump(result, f, indent=2, ensure_ascii=False)
         f.write("\n")

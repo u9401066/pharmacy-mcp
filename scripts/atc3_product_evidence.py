@@ -28,8 +28,9 @@ RECHECK = ROOT / "source-recheck-q3b.json"
 RECEIPTS = ROOT / "q3-receipts.json"
 
 
-PREVIOUS = {"r3": "r2", "r4": "r3"}
-LATEST = "r4"
+PREVIOUS = {"r3": "r2", "r4": "r3", "r5b": "r4"}
+LATEST = "r5b"
+TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
 
@@ -468,6 +469,32 @@ def validate_case(key, row, case, identity, cache):
                 raise ValueError("Wrong PDF section")
     else:
         raise ValueError("No interaction section")
+    if "title_review" in case:
+        title = case["title_review"]
+        document = read(TITLES)
+        names = document["records"].get(row["code"])
+        if (
+            row["identity"] != "review"
+            or identity["flags"] != ["title"]
+            or "ingredient_review" in case
+            or identity["cancelled"]
+            or identity["ingredients"] != [row["name"]]
+            or identity["forms"] != [row["form"]]
+            or source["scope"] != "html_section_7"
+            or not names
+            or document["identity_sha256"] != SHA(ROOT / "identity-114.json")
+            or title["audit_sha256"] != SHA(TITLES)
+            or any(names[f] != row[f] for f in ("permit", "ingredient", "form"))
+            or names["status"] not in ("quotes", "reviewed_mark")
+            or names["status"]
+            != ATC["M"]["title_result"](row["code"], names["nhi"], names["tfda"])
+            or title["status"] != names["status"]
+            or not title["basis"]
+            or title["section_sha256"] != source["section_sha256"]["1"]
+            or title["administration_sha256"] != source["section_sha256"]["3"]
+        ):
+            raise ValueError("Unverified title basis")
+        return
     match = case.get("ingredient_review")
     if row["identity"] == "concordant_fields" and not match:
         return
@@ -593,7 +620,8 @@ def extend_review(document, cache=None, batch="r2"):
                 <= case.keys()
                 <= {"pairs", "next_step", "route", "withheld"}
                 or case["route"]
-                not in ("pending", "topical", "oral", "injection", "inhaled")
+                not in ("pending", "topical", "oral", "injection", "inhaled", "vaginal")
+                or (case["route"] == "vaginal" and row["form"] != "栓劑")
                 or (not row["permit"] and case["route"] != "pending")
             ):
                 raise ValueError("Invalid stop")
@@ -610,6 +638,18 @@ def extend_review(document, cache=None, batch="r2"):
                         or stop["pmids"] != evidence["after"].get(p)
                     ):
                         raise ValueError("Unbound route mismatch")
+                elif stop["status"] == "product_unverified":
+                    if (
+                        row["identity"] != "review"
+                        or "ingredient" not in identities[row["code"]]["flags"]
+                        or len(captures) < 2
+                        or any(
+                            c["scope"] != "pdf_text" or p not in c["hits"]
+                            for c in captures
+                        )
+                        or stop["pmids"] != evidence["after"].get(p)
+                    ):
+                        raise ValueError("Unbound product stop")
                 elif stop["status"] != "unresolved" or stop["pmids"] != evidence[
                     "held"
                 ].get(p):
@@ -620,6 +660,8 @@ def extend_review(document, cache=None, batch="r2"):
             raise ValueError("Mixed addition requires separate review")
         if note and note.get("ingredient_review"):
             case = {**case, "ingredient_review": note["ingredient_review"]}
+        if note and note.get("title_review"):
+            case = {**case, "title_review": note["title_review"]}
         validate_case(k, row, case, identities[row["code"]], cache)
         if not note:
             note = {
@@ -631,12 +673,24 @@ def extend_review(document, cache=None, batch="r2"):
             notes["seats"][k] = note
             if "ingredient_review" in case:
                 note["ingredient_review"] = case["ingredient_review"]
+            if "title_review" in case:
+                note["title_review"] = case["title_review"]
         if note["route"] != case["route"]:
             raise ValueError("Changed prior route")
         if note.get("label_locator") and note["label_locator"] != case["locator"]:
             del note["label_locator"]
         for p, link in case["pairs"].items():
             ids = studies[row["name"]]["after"].get(p)
+            if batch not in ("r2", "r3", "r4"):
+                if (
+                    link["locator"] not in ("7", "11")
+                    or not link.get("section_sha256")
+                    or link["section_sha256"]
+                    != captures[0]["section_sha256"].get(link["locator"])
+                ):
+                    raise ValueError("Unbound label section")
+            elif link["locator"] != case["locator"]:
+                raise ValueError("Unbound section or study")
             if (
                 not ids
                 or link["pmids"] != ids
@@ -644,7 +698,6 @@ def extend_review(document, cache=None, batch="r2"):
                 or not link["limits"]
                 or link["status"]
                 not in ("source_difference", "direction_only", "different_conditions")
-                or link["locator"] != case["locator"]
                 or (
                     captures[0]["scope"] != "pdf_text"
                     and p not in captures[0]["section_hits"].get(link["locator"], [])

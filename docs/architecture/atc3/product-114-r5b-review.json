@@ -1,0 +1,193 @@
+{
+  "index_sha256": "4109778089c4328ca0b704e5716f18e40084cb6bc8622c6189a2895907287fa2",
+  "prior_sha256": "caa67f53ae8f37b3d59d474191dd52161489e488085ac8e81f9b7924a2cbcbb8",
+  "seats": {
+    "A04A-1": {
+      "route": "oral",
+      "next_step": "兩份 PDF 均未找到本輪夥伴的英文全名。查紙本交互作用段落、中文別名及核准版次。",
+      "pairs": {}
+    },
+    "C02K-2": {
+      "code": "BC26536100",
+      "permit": "衛部藥輸字第026536號",
+      "form": "膜衣錠",
+      "ingredient": "MACITENTAN 10 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、引用版本與研究條件，研究結果不得取代仿單警語。",
+      "locator": "7",
+      "sha256": "ca5f6807930022f56053f876058984b37dc38d45cc9b60f8952d100ccbce51bb",
+      "section_sha256": "c132b4fcf6d392f03023770bb15f74e4ce9b3cd282fa4fe256cf29cf055291e8",
+      "pairs": {
+        "ketoconazole": {
+          "pmid": "23568224",
+          "pmids": [
+            "23568224"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單記載暴露約兩倍且應避免併用強效 CYP3A4 抑制劑。十人單次 macitentan 10 mg 試驗母藥 AUC 約兩倍，活性 ACT-132577 暴露反降約 26%。作者對調整劑量的討論不能解除台灣警語。",
+          "locator": "7",
+          "section_sha256": "c132b4fcf6d392f03023770bb15f74e4ce9b3cd282fa4fe256cf29cf055291e8"
+        },
+        "rifampin": {
+          "pmid": "22189899",
+          "pmids": [
+            "22189899"
+          ],
+          "status": "direction_only",
+          "limits": "仿單指出強效 CYP3A4 誘發劑會降低暴露，應避免併用。十人重複給藥試驗母藥穩態 AUCτ 降 79%，活性 ACT-132577 未見重要變化，不推算淨藥效。",
+          "locator": "7",
+          "section_sha256": "c132b4fcf6d392f03023770bb15f74e4ce9b3cd282fa4fe256cf29cf055291e8"
+        },
+        "riociguat": {
+          "pmid": "31552642",
+          "pmids": [
+            "31552642"
+          ],
+          "status": "direction_only",
+          "limits": "仿單記載未影響 1 mg 的藥物動力學。20 人試驗在 macitentan 穩態下單次給予 riociguat，暴露比的 90% CI 在 0.80 至 1.25 內。不能推論併用時血壓變化。",
+          "locator": "11",
+          "section_sha256": "9adf8a39fabf84b805d9bb839f8d2cd17b96344c4737fd95067a64eb3653df4d"
+        },
+        "rosuvastatin": {
+          "pmid": "31552642",
+          "pmids": [
+            "31552642"
+          ],
+          "status": "direction_only",
+          "limits": "仿單記載未影響 10 mg 的藥物動力學。另項 20 人試驗在 macitentan 穩態下單次給予 rosuvastatin，暴露比的 90% CI 在 0.80 至 1.25 內，不推至高劑量。",
+          "locator": "11",
+          "section_sha256": "9adf8a39fabf84b805d9bb839f8d2cd17b96344c4737fd95067a64eb3653df4d"
+        },
+        "sildenafil": {
+          "pmid": "24962473",
+          "pmids": [
+            "24962473"
+          ],
+          "status": "direction_only",
+          "limits": "仿單記載暴露增加 15%。12 人交叉試驗 sildenafil 20 mg 每日三次，AUCτ 比 1.15（90% CI 0.94 至 1.41），峰值比 1.26。不可混用峰值及區間暴露。",
+          "locator": "11",
+          "section_sha256": "9adf8a39fabf84b805d9bb839f8d2cd17b96344c4737fd95067a64eb3653df4d"
+        }
+      },
+      "title_review": {
+        "audit_sha256": "ffa3ded50868fec28b5bc58c6f3a9d3a507ada95b7074cafab2b06c14d7352be",
+        "status": "reviewed_mark",
+        "basis": "此健保碼的兩個品名各有一個問號對應相同位置的註冊商標符號。第 1 節每錠 macitentan 10 mg，第 3 節為口服 10 mg。僅核對此膜衣錠。",
+        "section_sha256": "dc6bce3313f4a0af3554c5ea57b985c63e73f5dfdd526506c22c99023a694aa8",
+        "administration_sha256": "2a622e92bc01ecfcbc29ebc02a4f1cb48e0d185ccf479cf7672f0dfd3e3a63cd"
+      }
+    },
+    "C03B-2": {
+      "code": "AC50254100",
+      "permit": "衛署藥製字第050254號",
+      "form": "錠劑",
+      "ingredient": "METOLAZONE .5 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、引用版本與研究條件，研究結果不得取代仿單警語。",
+      "locator": "7",
+      "sha256": "7d897cf7564976a00d0530a298b041fe0d413f6933c8870bb843d1575a56e1c4",
+      "section_sha256": "687084f578665549acfc5d529f406e733b191340bd746e1b72e8e4e6450fec4f",
+      "pairs": {
+        "furosemide": {
+          "pmid": "3935455",
+          "pmids": [
+            "3935455"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單警示大量液體及電解質流失。八人試驗於 furosemide 每小時 4 mg 輸注第六小時口服 metolazone 2.5 mg，利尿、排鈉與排氯增加，清除率相近。不可換算成單錠 0.5 mg 的事件率。",
+          "locator": "7",
+          "section_sha256": "687084f578665549acfc5d529f406e733b191340bd746e1b72e8e4e6450fec4f"
+        }
+      },
+      "title_review": {
+        "audit_sha256": "ffa3ded50868fec28b5bc58c6f3a9d3a507ada95b7074cafab2b06c14d7352be",
+        "status": "quotes",
+        "basis": "中英文品名只差廠牌引號。第 1 節每錠 metolazone 0.5 mg，第 3 節一粒為 1/2 mg，與健保 .5 MG 一致。",
+        "section_sha256": "1c782e8d87c6ddb1e7f2f7cba5bda95a5aad5505777211ee78935e297cf68130",
+        "administration_sha256": "e13745390d3842b8a7adf355bdcf6a794f8cb3bc73fe86ae9bff46292a9936fb"
+      }
+    },
+    "C03C-2": {
+      "route": "oral",
+      "next_step": "PDF 未抽得文字，無法由內文核對證號。找可讀核准原件，另查給藥順序與排鈉基線。",
+      "pairs": {}
+    },
+    "D06B-2": {
+      "route": "topical",
+      "next_step": "第 7 節尚無資料。查外用凝膠試驗及全身吸收，不套用口服或輸注資料。",
+      "pairs": {}
+    },
+    "G01A-3": {
+      "route": "vaginal",
+      "next_step": "第 3 節為陰道給藥，第 7 節尚無資料。查同途徑 250 mg 栓劑研究。",
+      "pairs": {}
+    },
+    "H01B-1": {
+      "route": "oral",
+      "next_step": "核對凍晶口溶錠的鹽基換算、原始劑型及兩份 PDF 核准版次。",
+      "pairs": {},
+      "withheld": {
+        "loperamide": {
+          "status": "product_unverified",
+          "pmids": [
+            "10424324"
+          ],
+          "reason": "兩份 PDF 均提示濃度約三倍及水分滯留與低血鈉風險。18 人研究口服 desmopressin 400 µg 的 AUC∞ 為 3.1 倍、峰值 2.3 倍。未確認與 60 µg 凍晶口溶錠的劑型和鹽基對應。",
+          "next_step": "核對 acetate trihydrate 標示基準、兩份仿單與研究使用的實際製劑。"
+        }
+      }
+    },
+    "J01G-2": {
+      "route": "injection",
+      "next_step": "第 7 節尚無資料。查相同注射途徑與腎功能分層。",
+      "pairs": {}
+    },
+    "J01X-2": {
+      "route": "injection",
+      "next_step": "查 metronidazole 靜脈輸注與 phenytoin 的實際給藥途徑及清除率定義。",
+      "pairs": {},
+      "withheld": {
+        "phenytoin": {
+          "status": "unresolved",
+          "pmids": [
+            "3360972",
+            "3979002"
+          ],
+          "reason": "第 7 節記載 phenytoin 清除受損、濃度增加。靜注 phenytoin 研究觀察到清除率下降，口服研究未見變化。",
+          "next_step": "核對兩藥途徑、時序、游離濃度與末次採樣，保留兩項結果。"
+        }
+      }
+    },
+    "P01A-1": {
+      "route": "oral",
+      "next_step": "查 metronidazole 口服腸溶糖衣錠與 phenytoin 的實際給藥途徑及清除率定義。",
+      "pairs": {},
+      "withheld": {
+        "phenytoin": {
+          "status": "unresolved",
+          "pmids": [
+            "3360972",
+            "3979002"
+          ],
+          "reason": "第 7 節記載 phenytoin 清除受損、濃度增加。靜注 phenytoin 研究觀察到清除率下降，口服研究未見變化。",
+          "next_step": "核對兩藥途徑、時序、游離濃度與末次採樣，保留兩項結果。"
+        }
+      }
+    },
+    "M02A-1": {
+      "route": "topical",
+      "next_step": "第 7 節尚無資料。查外用貼片的暴露研究，不能直接採用口服數據。",
+      "pairs": {}
+    },
+    "N02C-3": {
+      "route": "oral",
+      "next_step": "未命中本輪夥伴。核對 succinate 對應鹼基 50 mg 的成分標示及別名。",
+      "pairs": {}
+    },
+    "P02C-3": {
+      "route": "oral",
+      "next_step": "兩份 PDF 均未命中本輪夥伴。核對英文品名詞序、核准版次與交互作用段落。",
+      "pairs": {}
+    }
+  }
+}

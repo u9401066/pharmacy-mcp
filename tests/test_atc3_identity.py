@@ -50,3 +50,32 @@ def test_identity_snapshot_and_optional_full_replay():
     if raw := os.getenv("PHARMACY_ATC3_TFDA"):
         current = M["build"](Path(os.environ["PHARMACY_ATC3_MASTER"]), Path(raw))
         assert json.loads(json.dumps(current)) == expected
+
+
+def test_bilingual_titles_allow_only_observed_display_differences():
+    audit = json.loads((ROOT / "title-114-r5b.json").read_bytes())
+    assert audit["counts"] == {"quotes": 5, "hold": 3, "reviewed_mark": 1}
+    records = audit["records"]
+    result = M["title_result"]
+    for code, row in records.items():
+        assert result(code, row["nhi"], row["tfda"]) == row["status"]
+    assert {code for code, r in records.items() if r["status"] == "hold"} == {
+        "AB318961G0",
+        "AC324951G0",
+        "BC25021100",
+    }
+    mark = records["BC26536100"]
+    assert result("other", mark["nhi"], mark["tfda"]) == "hold"
+    assert (
+        result("BC26536100", mark["nhi"], [s.replace("10", "20") for s in mark["tfda"]])
+        == "hold"
+    )
+    assert (
+        result("BC26536100", mark["nhi"], [s.replace("®", "A") for s in mark["tfda"]])
+        == "hold"
+    )
+    if raw := os.getenv("PHARMACY_ATC3_TFDA"):
+        assert (
+            M["title_audit"](Path(os.environ["PHARMACY_ATC3_MASTER"]), Path(raw))
+            == audit
+        )

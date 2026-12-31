@@ -21,7 +21,7 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 [最新文獻追蹤](docs/architecture/atc3/progress-114-r5b.json)新增 42 對與 34 篇文獻，三項研究差異不計入直接證據。436 個不同名稱中 419 個有檢索線索，82 個有至少三位研究夥伴，對應 459 席中的 92 席。額外 10 個高風險成分也都達到三位研究夥伴。產品適用性待核。僅取給付價大於零時有 19 類排序或名單改變。
 [逐席待查清單](docs/architecture/atc3/triage-114-r5b.json)涵蓋其餘 367 席，區分可讀摘要、待取摘要、待查成分名稱及其他來源。候選文獻不計入研究涵蓋率。
 
-開發環境可用 `python scripts/atc3_product_evidence.py lookup BC21914100` 按健保碼[對照台灣仿單及研究](docs/atc3.md)。目前限 79 席，74 份仿單收件（其中 6 份 PDF 尚未核實證號）、153 項對照，12 項來源差異仍未解。`lookup BC23346329` 可見 tacrolimus 軟膏的途徑限制。`lookup BC26968100` 可見只在藥物動力學章節找到的五組對照。另用 `lookup AC373441G0` 可查 aspirin 與 methotrexate 的兩項未解研究，未認定臨床適用性。
+開發環境可用 `python scripts/atc3_product_evidence.py lookup BC21914100` 按健保碼[對照台灣仿單及研究](docs/atc3.md)。現有 92 席，90 份仿單收件（其中 7 份 PDF 尚未核實證號）、159 項對照。排除 12 項未解來源差異後，22 席有至少三項對照。`lookup BC26536100` 可查跨兩節的五項研究，`lookup BC25021100` 可查製劑未確認的停止理由。`lookup BC23346329` 可見 tacrolimus 軟膏的途徑限制。`lookup BC26968100` 可見只在藥物動力學章節找到的五組對照。另用 `lookup AC373441G0` 可查 aspirin 與 methotrexate 的兩項未解研究，未認定臨床適用性。
 
 [證據與模擬交班](docs/simulation-handoff.md)示範如何從原始研究回答交互作用問題，以及何時才需要重播合成模型或引用 Lean 4 定理。宿主已平行執行兩筆合成 PK 查詢，8 個濃度值均在工程容差內。另提供離線重播與反例。
 

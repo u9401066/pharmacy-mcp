@@ -470,3 +470,73 @@ def test_r4_discrepancies_bind_original_reports_and_fulltext_receipts():
     assert "歷史" in check["limits"]
     with pytest.raises(ValueError, match="Missing source difference"):
         M["followups"]("N03A-3", item, through="r3")
+
+
+def test_r5b_replay_and_no_inference_from_multiple_label_versions():
+    _, path, review = M["locations"]("r5b")
+    cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
+    if cache:
+        assert M["capture"](Path(cache), "r5b") == M["read"](path)
+    index, notes = M["extend_review"](
+        M["read"](review), Path(cache) if cache else None, "r5b"
+    )
+    assert index["snapshot"] == load_graph("20261231-r5b").snapshot
+    rows = list(notes["seats"].values())
+    assert len(rows) == 92
+    assert sum(len(r["captures"]) for r in index["records"].values()) == 90
+    assert sum(len(r["pairs"]) for r in rows) == 159
+    assert sum(len(r["withheld"]) for r in rows) == 15
+    assert sum(len(r["pairs"]) >= 3 for r in rows) == 25
+    assert (
+        sum(
+            sum(p["status"] != "source_difference" for p in r["pairs"].values()) >= 3
+            for r in rows
+        )
+        == 22
+    )
+    melt = M["lookup"]("BC25021100")
+    assert not melt["study_urls"] and len(melt["sources"]) == 2
+    assert melt["withheld"]["loperamide"]["status"] == "product_unverified"
+    assert M["lookup"]("NC00847500")["route"] == "vaginal"
+    for code in ("AC26817255", "AC09587100"):
+        assert M["lookup"](code)["withheld"]["phenytoin"]["pmids"] == [
+            "3360972",
+            "3979002",
+        ]
+
+
+def test_r5b_preserves_title_flags_and_distinguishes_sections():
+    info = M["lookup"]("BC26536100")
+    assert info["identity"] == "review" and not info["clinical_transfer"]
+    assert info["title_review"]["status"] == "reviewed_mark"
+    assert {p: r["locator"] for p, r in info["pairs"].items()} == {
+        "ketoconazole": "7",
+        "rifampin": "7",
+        "rosuvastatin": "11",
+        "riociguat": "11",
+        "sildenafil": "11",
+    }
+    assert M["lookup"]("AC50254100")["title_review"]["status"] == "quotes"
+    original = M["read"](M["locations"]("r5b")[2])
+    for field in (
+        "permit",
+        "ingredient",
+        "title_review.audit_sha256",
+        "title_review.section_sha256",
+        "title_review.administration_sha256",
+        "pairs.sildenafil.locator",
+        "pairs.sildenafil.section_sha256",
+        "pairs.riociguat.pmid",
+    ):
+        changed = deepcopy(original)
+        item = changed["seats"]["C02K-2"]
+        *path, name = field.split(".")
+        for key in path:
+            item = item[key]
+        item[name] = "7"
+        with pytest.raises(ValueError):
+            M["extend_review"](changed, batch="r5b")
+    bad = deepcopy(original)
+    bad["seats"]["H01B-1"]["withheld"]["loperamide"]["pmids"] = ["7228994"]
+    with pytest.raises(ValueError, match="product stop"):
+        M["extend_review"](bad, batch="r5b")

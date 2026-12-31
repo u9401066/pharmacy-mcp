@@ -450,3 +450,22 @@ python scripts/atc3_triage.py docs/architecture/atc3/progress-114-r4.json .cache
 | Metronidazole 與 phenytoin | [3360972](https://pubmed.ncbi.nlm.nih.gov/3360972/) 靜注清除率降低，[3979002](https://pubmed.ncbi.nlm.nih.gov/3979002/) 口服試驗未見變化。 | 途徑、末次給藥、自由濃度及清除率定義 |
 
 [重排閱讀清單](architecture/atc3/triage-114-r5b.json)尚有 354 名稱、367 席。111 席有候選摘要、29 席需取摘要、210 席需查其他名稱或夥伴、17 席需另查來源。字典隨新增研究夥伴擴展，dextrose 由未匹配轉為待取摘要，沒有增加研究配對。重播使用 `python scripts/atc3_triage.py docs/architecture/atc3/progress-114-r5b.json .cache/atc3 /tmp/triage-r5b.json`。
+
+### r5b 品名核查與產品對照
+
+用相同年度健保主檔與 TFDA 第 36 表重播[九筆品名差異](architecture/atc3/title-114-r5b.json)。五筆僅差中英文引號，一筆 BC26536100 的兩個品名在同一位置分別顯示問號與註冊商標。此例僅限該碼及兩個完整字串。AB318961G0 的 30MG 與 3OMG、AC324951G0 的英文詞序、BC25021100 的單位與成分標示仍待查。原始品項狀態保持不變。只有另核對許可證、單一成分、劑型、含量及仿單第 1、3 節的兩個品項增加對照。
+
+[27 席異動收件](architecture/atc3/product-114-r5b.json)包括重新檢索的 14 席與新增 13 席。比對[本輪逐席結果](architecture/atc3/product-114-r5b-review.json)後，累計 79 → 92 席、74 → 90 份仿單、153 → 159 項對照。至少三項對照從 24 增至 25 席，排除 12 項來源差異後從 21 增至 22 席。另有 15 項暫停，不計入對照。七份 PDF 無法確認證號，其中四份未抽得文字。觀測日與檔案雜湊只識別取得的文件，尚未核定生效版本。
+
+- BC26536100 的第 7 節列出兩項強效 CYP3A4 調節劑警語。第 11 節另有三個研究夥伴，逐對記錄章節雜湊。單次給藥[研究](https://pubmed.ncbi.nlm.nih.gov/23568224/)的劑量討論不解除仿單警語，母藥與活性代謝物也不能合併計算。
+- AC50254100 每錠 0.5 mg，合併 furosemide 的[試驗](https://pubmed.ncbi.nlm.nih.gov/3935455/)用了 2.5 mg。不能由排鈉幅度換算單錠事件率。
+- BC25021100 兩份 PDF 都有 loperamide，合併為一個待查項。口服 400 µg 的[研究](https://pubmed.ncbi.nlm.nih.gov/10424324/)未核對至這個 60 µg 凍晶口溶錠。AC26817255 與 AC09587100 各保留兩篇 phenytoin 研究。不同途徑或分析物不能以四庫驗算消除差異。
+
+保留本機來源時可重建到新路徑。缺少原件時仍可用最後兩行查閱已封存的研究條件與停止理由。
+
+```sh
+python scripts/atc3_identity.py "$PHARMACY_ATC3_MASTER" "$PHARMACY_ATC3_TFDA" /tmp/title-r5b.json --titles
+python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/product-r5b.json --batch r5b
+python scripts/atc3_product_evidence.py lookup BC26536100
+python scripts/atc3_product_evidence.py lookup BC25021100
+```
