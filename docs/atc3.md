@@ -741,3 +741,29 @@ python scripts/atc3_triage.py "$d/progress-114-s13b.json" .cache/atc3 /tmp/triag
 python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/product-s13b.json --batch s13b
 python scripts/atc3_product_evidence.py lookup AC46989100
 ```
+
+### s13b 回查 19 席證號
+
+[逐筆回查](architecture/atc3/registry-114-s13b.json)沿用 114 年內給付資料及原 TFDA 36、39、41、43 四份指紋。以相同的 459 席比較，新增一筆唯一通關編號對照，440 → 441（96.08%）。此處只計識別碼關聯。原版身分旗標、仿單版次及研究涵蓋率保持不變。
+
+| 回查結果 | 席次 | 下一步 |
+|---|---:|---|
+| 健保鍵與通關文件鍵唯一對應，雙語名、劑型、成分、強度與 ATC 一致 | 1 | 核對核准版次及參照日 |
+| 雙語品名一致，缺通關鍵 | 11 | 查主管機關的正式關聯表 |
+| 包裝品名或劑量基準有差異 | 2 | 查包裝版本與核准處方 |
+| 六位來源碼且無同名對照 | 5 | 查專案給付及輸入公告，禁止補零 |
+
+[14 份仿單的分開紀錄](architecture/atc3/registry-114-s13b-review.json)核實來源頁的證號及段落，六個品項共 17 組具名夥伴。每對只算一次。此表只提供回查線索，不增加原產品對照、研究配對或已確認安全的數目。查詢結果的 `registry_follow_up` 保留 s13b 快照，和主查詢的圖譜版本分開。
+
+- `BR00091223` 的 `52R00091` 與通關文件 `DHA052R0009101` 唯一對應。保留大小寫與每 mL 單位。仿單載參照日 1100 kBq/mL，並述尚無臨床交互作用研究。不能因此推定安全。
+- `BC26421100` 同名候選仿單第 11 節與 PMID 19417618 口服試驗 AUC 降低 86% 相符。摘要未提供仿單的峰值降幅。第 7 節另列 ritonavir。通關鍵未核實，主查詢的研究連結仍為空。
+- `AC44332229` 仿單每 mL 的 fentanyl citrate 0.0785 mg 相當於 fentanyl 0.05 mg，處方欄的鹽重為 0.079 mg。不可自動等量合併。`BC211401G0` 的包裝註記差異限該品名，未擴大為通用字尾刪除規則。
+
+原始檔只留本機。重播時使用有來源與雜湊的仿單收件目錄，每一候選以健保碼加 `-1.raw` 及 `-1.json` 配對。輸出必須是新檔。
+
+```sh
+python scripts/atc3_registry.py "$PHARMACY_ATC3_MASTER" "$PHARMACY_ATC3_TFDA" "$PHARMACY_ATC3_REGISTRY_LABELS" /tmp/registry-s13b.json --through s13b
+python scripts/atc3_product_evidence.py lookup BR00091223
+python scripts/atc3_product_evidence.py lookup BC26421100
+python scripts/atc3_product_evidence.py lookup X000214545
+```

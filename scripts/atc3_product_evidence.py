@@ -1025,10 +1025,64 @@ def withheld_access(name, review):
     return result
 
 
+def registry_follow_up(code):
+    """Return only a separate, version-bound authority review for a frozen gap."""
+    path = ROOT / "registry-114-s13b.json"
+    document = read(path)
+    notes = read(ROOT / "registry-114-s13b-review.json")
+    labels = document["labels"]
+    patch = locations("s13b")[0]
+    if (
+        document["identity_sha256"] != SHA(ROOT / "identity-114.json")
+        or document["clinical_transfer"] is not False
+        or notes["registry_sha256"] != SHA(path)
+        or labels["through"] != "s13b"
+        or labels["patch_sha256"] != SHA(patch)
+        or labels["snapshot"] != read(patch)["snapshot"]
+        or labels["records"].keys() != notes["notes"].keys()
+    ):
+        raise ValueError("Unbound registry follow-up")
+    row = document["records"].get(code)
+    if not row:
+        return None
+    source = labels["records"].get(code)
+    note = notes["notes"].get(code)
+    if source and (
+        source["status"] != row["status"]
+        or source["candidate_permit"] != row["candidate"]["permit"]
+        or not note["context"]
+        or note["mentions"].keys() != source["mentions"].keys()
+        or any(not v for v in note["mentions"].values())
+    ):
+        raise ValueError("Unbound candidate label or mention")
+    return {
+        "snapshot": labels["snapshot"],
+        "status": row["status"],
+        "locator": row["locator"],
+        "direct_permits": row["direct"],
+        "ingredient": row["ingredient"],
+        "form": row["form"],
+        "warnings": row["warnings"],
+        "next_step": row["next_step"],
+        "label_review": source,
+        "notes": note,
+        "clinical_transfer": False,
+    }
+
+
 def lookup(code):
     index, notes = extend_review(read(locations(LATEST)[2]), batch=LATEST)
     records = index["records"]
     matches = [k for k, v in records.items() if v["code"] == code]
+    registry = registry_follow_up(code)
+    if not matches and registry:
+        return {
+            "code": code,
+            "evidence_scope": "registry_follow_up",
+            "registry_follow_up": registry,
+            "clinical_transfer": False,
+            "approved_label_version": None,
+        }
     if len(matches) != 1:
         raise ValueError("Expected one exact NHI exemplar code in this review")
     k = matches[0]
@@ -1071,6 +1125,7 @@ def lookup(code):
             for c in item["captures"]
         ],
         **review,
+        **({"registry_follow_up": registry} if registry else {}),
     }
 
 

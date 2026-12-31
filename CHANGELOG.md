@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Recheck all 19 unmatched NHI codes. Preserve the R in the radiopharmaceutical identifier, source activity units and 14 separate TFDA label receipts. Keep 17 candidate mentions out of clinical and coverage decisions.
 - Record 20 more pairs from 26 papers. Verify incomplete searches against replacements, retain four context differences and track both unresolved label comparisons for donepezil.
 - Add 30 pairs from 29 original studies and review four more Taiwan products. Separate cimetidine exposure by direction and study day. Keep clearance model estimates outside the direct study count.
 - Recheck 157 Taiwan product slots. Withhold pulmonary studies for an intranasal product, distinguish busulfan comparison groups and flag the amiloride and enalapril studies.
