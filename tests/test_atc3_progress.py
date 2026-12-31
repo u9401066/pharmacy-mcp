@@ -166,6 +166,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("q3", ("q3", "q3b"), 46, 19),
         ("r1", ("r1", "r1b"), 45, 41),
         ("r2", ("r2",), 29, 26),
+        ("r3", ("r3",), 5, 7),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -266,3 +267,36 @@ def test_r2_preserves_three_partner_threshold_and_repeated_names():
         == "DEXAMETHASONE"
     )
     assert cur["seats"]["N05C-1"]["identity"] == "permit_not_unique"
+
+
+def test_r3_counts_two_lidocaine_seats_and_rejects_title_only_noscapine():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-r3.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    cur = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for key in ("receipts_sha256", "follow_sha256"):
+        cur[key] = prior[key]
+    assert M["delta"](prior, cur) == patch
+    assert cur["counts"]["seats"]["after"] == {"at_least_1": 77, "at_least_3": 66}
+    assert cur["counts"]["names"]["after"]["at_least_3"] == 61
+    assert cur["counts"]["seats"]["field_match_and_3"] == 39
+    assert (
+        cur["seats"]["D04A-2"]["name"] == cur["seats"]["N01B-1"]["name"] == "LIDOCAINE"
+    )
+    assert set(cur["evidence"]["NOSCAPINE"]["after"]) == {"losartan", "omeprazole"}
+    gap = READ(ROOT / "r3-noscapine-review.json")
+    receipts = ROOT / "r3-receipts.json"
+    assert gap["receipts_sha256"] == M["sha"](receipts)
+    assert len(gap["withheld"]) == 3 and gap["next_step"]
+    for pid, row in gap["withheld"].items():
+        assert pid in READ(receipts)[gap["search"]]["pmids"]
+        assert row["response"] == "access_notice"
+        if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            path = Path(cache) / "review" / f"full-{pid}.json"
+            assert M["sha"](path) == row["sha256"]
+            assert READ(path)["content"].startswith(
+                "Not available for public API users"
+            )

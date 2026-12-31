@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r2-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r3-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 304 and result["counts"] == {"endpoint": 8, "signal": 10}
+    assert result["pairs"] == 312 and result["counts"] == {"endpoint": 8, "signal": 10}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -1816,3 +1816,26 @@ def test_r2_dosage_forms_windows_and_relative_effect_bounds():
     )
     assert evidence("osimertinib", "rifampin")["measurements"]["auc_ratio"] == 0.22
     assert not lookup("lidocaine", partner="erythromycin")["claims"]
+
+
+def test_r3_separates_timing_clearance_and_negative_study_limits():
+    def study(a, b):
+        return lookup(a, partner=b)["claims"][0]["studies"][0]
+
+    exposure = study("roxadustat", "calcium acetate")["measurements"]
+    assert (
+        exposure["aucinf_decrease_pct"] == 46
+        and exposure["one_hour_before_aucinf_decrease_pct"] == 31
+    )
+    assert exposure["after_aucinf_decrease_max_pct"] == 18
+    assert (
+        study("propranolol", "lidocaine")["measurements"]["combined_clearance_ml_min"]
+        == 866
+    )
+    assert (
+        study("nadolol", "lidocaine")["measurements"]["combined_clearance_ml_min"]
+        == 850
+    )
+    assert study("methotrexate", "celecoxib")["direction"] == "no_significant_change"
+    assert study("chlorzoxazone", "chlormethiazole")["measurements"]["n_control"] == 5
+    assert not lookup("noscapine", partner="warfarin")["claims"]

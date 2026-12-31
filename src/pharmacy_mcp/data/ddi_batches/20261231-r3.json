@@ -1,0 +1,388 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-r3",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "r3-calcium-acetate": {
+      "query": "\"calcium acetate\"[tiab] AND (AUC[tiab] OR bioavailability[tiab] OR drug interaction*[tiab] OR pharmacokinetic*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 40,
+      "pmids": [
+        "33486718",
+        "39842742",
+        "21595516",
+        "35172045",
+        "12362933",
+        "17216296",
+        "38412277",
+        "26307229",
+        "14655198",
+        "1739083",
+        "33962762",
+        "42331859"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "r3-chlorzoxazone": {
+      "query": "chlorzoxazone[ti] AND (isoniazid[tiab] OR chlormethiazole[tiab] OR clomethiazole[tiab] OR fluvoxamine[tiab] OR diallyl[tiab] OR acetaminophen[tiab] OR caffeine[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 24,
+      "pmids": [
+        "9728894",
+        "9328319",
+        "6631711",
+        "458615",
+        "9695719",
+        "14586387",
+        "11530830",
+        "7663531",
+        "8625493",
+        "13730427",
+        "6072006",
+        "11736864",
+        "2384578",
+        "42550186",
+        "4196784",
+        "5312143"
+      ],
+      "total": 16,
+      "warnings": []
+    },
+    "r3-lidocaine": {
+      "query": "lidocaine[ti] AND (propranolol[ti] OR metoprolol[ti] OR erythromycin[ti] OR itraconazole[ti] OR ciprofloxacin[ti]) AND (clearance[tiab] OR AUC[tiab] OR pharmacokinetics[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "15447735",
+        "6822025",
+        "6834851",
+        "15845683",
+        "6488678",
+        "6126333",
+        "16918719",
+        "21864650",
+        "6476152",
+        "2277792",
+        "7393249",
+        "3592861",
+        "851126",
+        "6746155",
+        "4688187",
+        "3380881",
+        "2634249"
+      ],
+      "total": 17,
+      "warnings": []
+    },
+    "r3-methotrexate": {
+      "query": "methotrexate[ti] AND (naproxen[ti] OR ketoprofen[ti] OR etodolac[ti] OR celecoxib[ti] OR meloxicam[ti] OR diclofenac[ti]) AND (clearance[tiab] OR AUC[tiab] OR pharmacokinetics[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "8054251",
+        "2328562",
+        "23161397",
+        "14738590",
+        "8182625",
+        "9188769",
+        "2245165",
+        "9150070",
+        "20478302",
+        "16172183",
+        "1618240",
+        "10606360",
+        "40296622"
+      ],
+      "total": 13,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "33962762": {
+      "pmid": "33962762",
+      "title": "Effect of the Phosphate Binders Sevelamer Carbonate and Calcium Acetate on the Pharmacokinetics of Roxadustat After Concomitant or Time-separated Administration in Healthy Individuals.",
+      "year": "2021",
+      "doi": "10.1016/j.clinthera.2021.03.025",
+      "abstract_sha256": "423a431c442373df79042b6ea3199f3ea20ce02f97b4e1f9121c949234878d0f"
+    },
+    "9695719": {
+      "pmid": "9695719",
+      "title": "Inhibition of CYP2E1 by chlormethiazole as measured by chlorzoxazone pharmacokinetics in patients with alcoholism and in healthy volunteers.",
+      "year": "1998",
+      "doi": "10.1016/S0009-9236(98)90022-4",
+      "abstract_sha256": "13ecb8bc592c8d4732a04cf8fcfe130f36198c9cd7b3e20071d851b6703ad47d"
+    },
+    "6822025": {
+      "pmid": "6822025",
+      "title": "Lidocaine elimination: effects of metoprolol and of propranolol.",
+      "year": "1983",
+      "doi": "10.1038/clpt.1983.20",
+      "abstract_sha256": "8a476366c71bb8a7089f363d67d7f2a54e283c9dec82a8b43c42c4785a928239"
+    },
+    "6488678": {
+      "pmid": "6488678",
+      "title": "Effects of nadolol and propranolol on plasma lidocaine clearance.",
+      "year": "1984",
+      "doi": "10.1038/clpt.1984.225",
+      "abstract_sha256": "0428a7169eb9880c7b4302edec5bfa6e3360e48c4b1a982f6cb0f04046c59f07"
+    },
+    "2328562": {
+      "pmid": "2328562",
+      "title": "Coadministration of naproxen and low-dose methotrexate in patients with rheumatoid arthritis.",
+      "year": "1990",
+      "doi": "10.1038/clpt.1990.69",
+      "abstract_sha256": "2978934657f90b09f63e522c7f9eae06af0ac2cdeaadb4266148270ef8d855e1"
+    },
+    "9150070": {
+      "pmid": "9150070",
+      "title": "Lack of pharmacokinetic interaction of meloxicam with methotrexate in patients with rheumatoid arthritis.",
+      "year": "1997",
+      "doi": null,
+      "abstract_sha256": "424d3a03f34b969aeaea367465895672dd15bce0e96cec473443c4c3eaebe8f2"
+    },
+    "10606360": {
+      "pmid": "10606360",
+      "title": "Celecoxib, a specific COX-2 inhibitor, has no significant effect on methotrexate pharmacokinetics in patients with rheumatoid arthritis.",
+      "year": "1999",
+      "doi": null,
+      "abstract_sha256": "7df7cd47eb0c60bc7f3d6bb0fce1306b7fe3e01cbc301c10d0b0a25e2080bb0a"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "calcium acetate",
+        "roxadustat"
+      ],
+      "searches": [
+        "r3-calcium-acetate"
+      ],
+      "findings": [
+        {
+          "pmid": "33962762",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral roxadustat AUCinf and peak by timing",
+          "direction": "decreased",
+          "observation": "健康人隨機交叉試驗，24 人同服階段 roxadustat 200 mg 併餐時 calcium acetate 1900 mg，AUC 下降 46%（90% CI 41.7–50.9%），峰值下降 52%。另組提早一小時用 roxadustat 的 AUC 降幅 31%，延後一至三小時降幅 14–18%。符合腸道吸收受影響，未直接驗證結合機制，不移用 sevelamer 數值。",
+          "pathways": [],
+          "measurements": {
+            "n_concurrent": 24.0,
+            "aucinf_decrease_pct": 46.0,
+            "aucinf_decrease_ci90_low_pct": 41.7,
+            "aucinf_decrease_ci90_high_pct": 50.9,
+            "cmax_decrease_pct": 52.0,
+            "one_hour_before_aucinf_decrease_pct": 31.0,
+            "after_aucinf_decrease_min_pct": 14.0,
+            "after_aucinf_decrease_max_pct": 18.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "chlormethiazole",
+        "chlorzoxazone"
+      ],
+      "searches": [
+        "r3-chlorzoxazone"
+      ],
+      "findings": [
+        {
+          "pmid": "9695719",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "chlorzoxazone oral clearance in alcohol withdrawal versus healthy controls",
+          "direction": "decreased",
+          "observation": "16 名戒酒治療患者使用 chlormethiazole 每日 1.2 或 2.4 g 一至三天，口服 chlorzoxazone 250 mg，清除率 3.98 L/h，五名未用藥健康對照 12.7 L/h。AUC 各 73.0 與 21.3 mg·h/L。符合 CYP2E1 抑制，但兩組飲酒史不同，不能分離基線酵素誘導差異。",
+          "pathways": [
+            "CYP2E1"
+          ],
+          "measurements": {
+            "n_treated": 16.0,
+            "n_control": 5.0,
+            "treated_clearance_l_h": 3.98,
+            "control_clearance_l_h": 12.7,
+            "treated_auc_mg_h_l": 73.0,
+            "control_auc_mg_h_l": 21.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "metoprolol",
+        "lidocaine"
+      ],
+      "searches": [
+        "r3-lidocaine"
+      ],
+      "findings": [
+        {
+          "pmid": "6822025",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "intravenous lidocaine clearance after metoprolol",
+          "direction": "decreased",
+          "observation": "六名不吸菸健康青年男性，口服 metoprolol 50 mg 每六小時一次預處理一天，lidocaine 2.5–3 mg/kg 靜脈給藥十分鐘。清除率由 0.88 降至 0.61 L/h/kg，與靜息心率變化無相關。未直接辨識機制，不外推貼片。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "control_clearance_l_h_kg": 0.88,
+            "combined_clearance_l_h_kg": 0.61
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nadolol",
+        "lidocaine"
+      ],
+      "searches": [
+        "r3-lidocaine"
+      ],
+      "findings": [
+        {
+          "pmid": "6488678",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "plasma lidocaine clearance and hepatic flow during infusion",
+          "direction": "decreased",
+          "observation": "六名健康受試者使用 nadolol 160 mg 每日一次 三天，lidocaine 每分鐘 2 mg 靜脈輸注 30 小時。血漿清除率由 1030 降至 850 mL/min，肝血流由 1275 降至 902 mL/min，穩態濃度由 2.1 升至 2.7 µg/mL。內在清除率未改變，支持肝血流效應。兩個預處理臂共用對照，不能套用貼片。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "control_clearance_ml_min": 1030.0,
+            "combined_clearance_ml_min": 850.0,
+            "control_hepatic_flow_ml_min": 1275.0,
+            "combined_hepatic_flow_ml_min": 902.0,
+            "control_css_ug_ml": 2.1,
+            "combined_css_ug_ml": 2.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "propranolol",
+        "lidocaine"
+      ],
+      "searches": [
+        "r3-lidocaine"
+      ],
+      "findings": [
+        {
+          "pmid": "6488678",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "plasma lidocaine clearance and hepatic flow during infusion",
+          "direction": "decreased",
+          "observation": "六名健康受試者使用 propranolol 80 mg 每八小時一次 三天，lidocaine 每分鐘 2 mg 靜脈輸注 30 小時。血漿清除率由 1030 降至 866 mL/min，肝血流由 1275 降至 957 mL/min，穩態濃度由 2.1 升至 2.5 µg/mL。內在清除率未改變，支持肝血流效應。兩個預處理臂共用對照，不能套用貼片。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "control_clearance_ml_min": 1030.0,
+            "combined_clearance_ml_min": 866.0,
+            "control_hepatic_flow_ml_min": 1275.0,
+            "combined_hepatic_flow_ml_min": 957.0,
+            "control_css_ug_ml": 2.1,
+            "combined_css_ug_ml": 2.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "naproxen",
+        "methotrexate"
+      ],
+      "searches": [
+        "r3-methotrexate"
+      ],
+      "findings": [
+        {
+          "pmid": "2328562",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral and systemic low-dose methotrexate clearance",
+          "direction": "no_significant_change",
+          "observation": "15 名類風濕性關節炎患者中 12 名完成，methotrexate 15 mg 口服及靜脈給藥，併 naproxen 每日 1000 mg。口服清除率從 176.7 至 161.7 mL/min，系統清除率從 113.4 至 103.3 mL/min，均未達顯著差異。腎清除率與蛋白結合亦未見差異。限腎功能正常低劑量短期研究。",
+          "pathways": [],
+          "measurements": {
+            "n_completed": 12.0,
+            "oral_control_ml_min": 176.7,
+            "oral_combined_ml_min": 161.7,
+            "oral_p": 0.14,
+            "systemic_control_ml_min": 113.4,
+            "systemic_combined_ml_min": 103.3,
+            "systemic_p": 0.37
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "meloxicam",
+        "methotrexate"
+      ],
+      "searches": [
+        "r3-methotrexate"
+      ],
+      "findings": [
+        {
+          "pmid": "9150070",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "intravenous methotrexate AUC at steady meloxicam exposure",
+          "direction": "no_significant_change",
+          "observation": "13 名類風濕性關節炎患者中一名未完成，靜脈 methotrexate 15 mg，對照一週後口服 meloxicam 穩態。AUC 比值 108%（95% CI 100–117%），作者報告未達顯著差異，無法排除小幅變化。未研究口服 methotrexate、高劑量或長期腎毒性。",
+          "pathways": [],
+          "measurements": {
+            "n_enrolled": 13.0,
+            "n_completed": 12.0,
+            "auc_ratio_pct": 108.0,
+            "auc_ci95_low_pct": 100.0,
+            "auc_ci95_high_pct": 117.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "celecoxib",
+        "methotrexate"
+      ],
+      "searches": [
+        "r3-methotrexate"
+      ],
+      "findings": [
+        {
+          "pmid": "10606360",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "renal clearance of weekly methotrexate",
+          "direction": "no_significant_change",
+          "observation": "14 名女性類風濕性關節炎患者隨機交叉，methotrexate 每週 5–15 mg 穩定至少三個月。併 celecoxib 200 mg 每日兩次或安慰劑七天，腎清除率分別為 7.94 與 7.97 L/h，單用 7.98 L/h。未見顯著變化，不外推腎功能受損或高齡族群。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "control_clearance_l_h": 7.98,
+            "combined_clearance_l_h": 7.94,
+            "placebo_clearance_l_h": 7.97
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

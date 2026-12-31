@@ -324,3 +324,21 @@ python scripts/atc3_product_evidence.py lookup BC22543100
 
 - BC25350100 與 itraconazole 的表格列 pitavastatin 峰值上升 22%，[PMID 27121674](https://pubmed.ncbi.nlm.nih.gov/27121674/) 則從 63.8 降至 49.5 ng/mL。核對原廠表格、箭頭與代謝物欄位。
 - BC22543100 與 ketoconazole 的仿單寫 quetiapine 峰值上升 335%，[PMID 16390352](https://pubmed.ncbi.nlm.nih.gov/16390352/) 報告比值 3.35，約等於上升 235%。待核對倍數定義及原廠用詞。
+
+## 20261231-r3 研究進度
+
+[五組收件](architecture/atc3/r3-receipts.json)共回傳 66 筆，選讀原始摘要。[八組新增配對](architecture/audits/ddi-20261231-r3.json)來自七篇人體研究。圖譜 312 對、323 條主張、267 篇文獻，305 對有研究連結。[追查清單](architecture/audits/ddi-20261231-actions-r3.json)仍有 8 項端點、10 項訊號。以 `--through 20261231-r3` 和原 progress-114.json 重播[固定分母差異](architecture/atc3/progress-114-r3.json)。
+
+| 指標 | r2 | r3 |
+|---|---:|---:|
+| 有至少一位研究夥伴 / 459 席 | 77 | 77 |
+| 有至少三位 / 459 席 | 61 (13.29%) | 66 (14.38%) |
+| 三位以上且代表品項欄位相符 / 459 席 | 36 | 39 |
+| 三位以上 / 436 名稱 | 57 | 61 |
+| 三位以上 / 10 高風險補充名稱 | 10 | 10 |
+
+- PMID 6488678 與 6822025 研究靜脈 lidocaine。前者同時觀測肝血流及內在清除率。D04A-2 貼片與 N01B-1 注射劑共用一個成分名稱，不能把輸注證據外推到貼片。
+- PMID 33962762 口服 roxadustat 併 calcium acetate，AUC 同服降幅 46%，提早一小時降幅 31%，延後一至三小時降幅 14–18%。保留各時距，未推定其他磷結合劑的效應。
+- PMID 9695719 以不同族群比較 chlorzoxazone 暴露，保留飲酒史與 CYP2E1 誘導的混雜可能。未改動 midazolam 的差異。
+- PMID 2328562、9150070、10606360 研究 methotrexate 與三種 NSAID。短期未見顯著藥動學差異不排除高劑量、長期或腎功能異常時的風險，未解除 aspirin 的未解結果。
+- [Noscapine 三筆缺證](architecture/atc3/r3-noscapine-review.json)無摘要且全文只回存取通知。保留兩個探針夥伴。待取得病例時追查 INR、抗凝血藥、時序及其他暴露。

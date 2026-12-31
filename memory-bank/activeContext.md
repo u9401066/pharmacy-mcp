@@ -12,7 +12,9 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-最新圖譜 20261231-r2，清單 .cache/atc3/r2result.json。29 組收件 hits/r2-*.json。九個新增品項及舊品項新研究已檢視。55 份收件在 .cache/atc3/pklabels，r2 第 11 節另列命中。8 個來源差異待查，含 PMID 27121674、16390352 兩份全文請求僅回存取通知。下一批先追 calcium acetate、chlorzoxazone、lidocaine、methotrexate、noscapine 的第三個具名夥伴，保留配方、代謝探針、途徑與未解研究限制。維持 459 席。
+最新圖譜 20261231-r3，清單 .cache/atc3/r3result.json。五組檢索 hits/r3-*.json。noscapine 三篇無摘要，全文收件只有存取通知。五個新增席次已有七份收件，另查 M01A-3 與 methotrexate，勿繼承口服或注射研究至貼片。
+
+先前圖譜 20261231-r2，清單 .cache/atc3/r2result.json。29 組收件 hits/r2-*.json。九個新增品項及舊品項新研究已檢視。55 份收件在 .cache/atc3/pklabels，r2 第 11 節另列命中。8 個來源差異待查，含 PMID 27121674、16390352 兩份全文請求僅回存取通知。下一批先追 calcium acetate、chlorzoxazone、lidocaine、methotrexate、noscapine 的第三個具名夥伴，保留配方、代謝探針、途徑與未解研究限制。維持 459 席。
 
 前期 20261231-r1b，清單 .cache/atc3/r1result.json，文獻收件 hits/r1-*.json。高風險 10 名達研究門檻。已重播全部 52 席。收件 .cache/atc3/pklabels，capture --batch r1b。product-114-r1b-adjudicated.json 已核對 38 筆 pending，含 C01A-1 的 PDF 與 J02A-1 的 loperamide。七席鹽型基準只限本證號，保留凍結身分警示。追仿單 aspirin 與 digoxin 第六項差異，gabapentin 的 cimetidine 和 probenecid 缺原藥研究。確認 18 項未解問題，注意 ASA 製劑和 phenytoin 服用時距。
 
