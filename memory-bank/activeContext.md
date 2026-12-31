@@ -12,7 +12,9 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-最新圖譜 20261231-r4，開發證據 2026.12.31.8。本機清單 .cache/atc3/r4result.json，沿用 6 份 r2 收件及 18 份新收件。新增 13 席，重查 12 席。仿單 r4 差異繫結 r3，四組回查保留待查。歷史重播用 followups 的 through 指定批次。下一輪讀 docs/architecture/atc3/triage-114-r4.json。優先按 search 取 .cache/atc3/hits/C02K-1.json 的 macitentan、C03C-1 的 bumetanide、J01X-1 的 metronidazole、M02A-0 的 flurbiprofen、N02C-2 的 sumatriptan。search 為收件代號，與席次編號不同。僅取候選，不可略過原文核讀、劑型及藥證核對。重跑時保留 r4 初版清單。不要只按命中數認定有人體證據。
+最新圖譜 20261231-r5b，證據 2026.12.31.9，清單 .cache/atc3/r5bresult.json，重用十份原始收件。r5 與 r5b 必須一起看，後者明列三項衝突。13 席新增，16 份原件已取。先核對 C02K-2 和 C03B-2 的品名差異，H01B-1 兩份原件須留意凍晶口溶錠與一般口服試驗不同。
+
+前期圖譜 20261231-r4，開發證據 2026.12.31.8。本機清單 .cache/atc3/r4result.json，沿用 6 份 r2 收件及 18 份新收件。新增 13 席，重查 12 席。仿單 r4 差異繫結 r3，四組回查保留待查。歷史重播用 followups 的 through 指定批次。下一輪讀 docs/architecture/atc3/triage-114-r4.json。優先按 search 取 .cache/atc3/hits/C02K-1.json 的 macitentan、C03C-1 的 bumetanide、J01X-1 的 metronidazole、M02A-0 的 flurbiprofen、N02C-2 的 sumatriptan。search 為收件代號，與席次編號不同。僅取候選，不可略過原文核讀、劑型及藥證核對。重跑時保留 r4 初版清單。不要只按命中數認定有人體證據。
 
 先前圖譜 20261231-r3，清單 .cache/atc3/r3result.json。五組檢索 hits/r3-*.json。noscapine 三篇無摘要，全文收件只有存取通知。已重播五個新增席次與 M01A-3。索引以 r2 完整資料加 r3 差異重建。PDF 三份無文字，兩份未核實證號。下一輪按固定分母查 382 席尚無具名直接配對的成分及既有 1–2 位夥伴的成分。先讀 .cache/atc3/hits/r2-*.json 中尚未納入的研究，核對給藥實體、製劑與原始端點。資料版 2026.12.31.7，切勿用推算消除仿單差異。
 

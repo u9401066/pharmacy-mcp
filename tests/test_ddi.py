@@ -914,17 +914,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r4-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r5b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 351 and result["counts"] == {"endpoint": 8, "signal": 10}
+    assert result["pairs"] == 393 and result["counts"] == {"endpoint": 8, "signal": 13}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 9,
+        "search_history": 12,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -1860,3 +1860,28 @@ def test_r4_formulation_metabolite_and_dosing_time_are_not_interchangeable():
     assert "ng/mL" in study("digoxin", "amlodipine")["observation"]
     assert not lookup("budesonide", partner="fluconazole")["claims"]
     assert not lookup("tamoxifen", partner="quinidine")["claims"]
+
+
+def test_r5_scopes_parent_drug_exposure_and_nonadditive_diuresis():
+    def measures(a, b):
+        return lookup(a, partner=b)["claims"][0]["studies"][0]["measurements"]
+
+    mac = measures("macitentan", "ketoconazole")
+    assert (
+        mac["parent_auc_ratio_approx"] == 2
+        and mac["act132577_exposure_decrease_pct_approx"] == 26
+    )
+    bum = measures("bumetanide", "dapagliflozin")
+    assert bum["initial_combined_na_increment_mmol_day"] == 80
+    assert bum["after_dapagliflozin_na_increment_mmol_day"] == 101
+    assert bum["after_bumetanide_na_increment_mmol_day"] == 64
+    assert measures("ritonavir", "mebendazole")["long_auc0_24_pct_baseline"] == 43
+    assert "cmax" not in str(measures("amikacin", "lidocaine"))
+    for a, b in (
+        ("metronidazole", "phenytoin"),
+        ("bumetanide", "metolazone"),
+        ("probenecid", "bumetanide"),
+    ):
+        result = lookup(a, partner=b)
+        assert result["uncertainty"] == "unresolved"
+        assert len(result["claims"][0]["studies"]) == 2

@@ -87,3 +87,19 @@ def test_wrong_receipt_and_pmid_are_rejected(tmp_path):
     file.write_text("{}")
     with pytest.raises(ValueError, match="capture"):
         M["verified_articles"](receipt, tmp_path)
+
+
+def test_r5b_separate_reading_queue_does_not_promote_search_hits():
+    prior = M["read"](ROOT / "triage-114-r4.json")
+    new = M["read"](ROOT / "triage-114-r5b.json")
+    patch = ROOT / "progress-114-r5b.json"
+    assert new["patch_sha256"] == M["sha"](patch)
+    assert new["names"] == 354 and new["seats"] == 367
+    assert new["records"].keys() < prior["records"].keys()
+    assert len(prior["records"].keys() - new["records"].keys()) == 10
+    assert new["records"]["DEXTROSE"]["action"] == "retrieve_abstracts"
+    assert (
+        new["records"]["DEXTROSE"]["needed"] == prior["records"]["DEXTROSE"]["needed"]
+    )
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["queue"](patch, Path(cache)) == new

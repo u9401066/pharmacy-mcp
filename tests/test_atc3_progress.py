@@ -168,6 +168,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("r2", ("r2",), 29, 26),
         ("r3", ("r3",), 5, 7),
         ("r4", ("r4",), 24, 30),
+        ("r5", ("r5", "r5b"), 10, 34),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -326,3 +327,29 @@ def test_r4_replays_fixed_cohort_and_excludes_different_endpoints():
     assert len(receipts.keys() & old.keys()) == 6
     for key in receipts.keys() & old.keys():
         assert receipts[key] == old[key]
+
+
+def test_r5b_replays_screened_receipts_and_excludes_conflicting_pairs():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-r5b.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    screen = READ(ROOT / "screen-114.json")
+    cur = M["report"](screen, patch["through"], READ(ROOT / "follow-114.json"))
+    for key in ("receipts_sha256", "follow_sha256"):
+        cur[key] = prior[key]
+    assert M["delta"](prior, cur) == patch
+    assert cur["counts"]["seats"]["after"] == {"at_least_1": 103, "at_least_3": 92}
+    assert cur["counts"]["names"]["after"]["at_least_3"] == 82
+    assert cur["counts"]["seats"]["field_match_and_3"] == 57
+    for name, receipt in READ(ROOT / "r5-receipts.json").items():
+        assert screen[name] == receipt
+    for name, partner, ids in [
+        ("METRONIDAZOLE", "phenytoin", ["3360972", "3979002"]),
+        ("BUMETANIDE", "metolazone", ["3981464", "4031114"]),
+        ("BUMETANIDE", "probenecid", ["6641097", "7338575"]),
+    ]:
+        assert cur["evidence"][name]["held"][partner] == ids
+        assert partner not in cur["evidence"][name]["after"]
+    assert "magnesium hydroxide" not in cur["evidence"]["FLURBIPROFEN"]["after"]
+    assert "fentanyl" not in cur["evidence"]["FLURBIPROFEN"]["after"]

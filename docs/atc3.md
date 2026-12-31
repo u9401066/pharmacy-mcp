@@ -426,3 +426,27 @@ python scripts/atc3_triage.py docs/architecture/atc3/progress-114-r4.json .cache
 本輪以初篩及零命中追查為檢索範圍，研究狀態則取自 r4。先核對圖譜差異、原始收件雜湊及 PMID 順序。字典取自該輪統計名稱及已知研究夥伴，優先完整長名稱，跳過已收錄及待釐清的配對。題名或摘要可能只是列舉比較藥、引用背景或討論測量方法。研究類型與模型詞彙過濾用於安排閱讀順序，可能漏掉同時有人體試驗的研究。原始收件仍可追查。
 
 例如 C02K-2 的 macitentan 可從 C02K-1 收件查 [PMID 22189899](https://pubmed.ncbi.nlm.nih.gov/22189899/)，分開檢視 cyclosporine 及 rifampin。R05D-2 的 noscapine 搜尋結果有人體微粒體研究，不能直接計為病人合用 warfarin 的臨床終點。清單不寫入圖譜，不代表調查完成或合用安全。
+
+## 20261231-r5b 原始研究與衝突
+
+由 r4 閱讀清單選出[十組原始收件](architecture/atc3/r5-receipts.json)，沿用初篩的 PubMed Search MCP 檢索與摘要指紋。以 [r5](../src/pharmacy_mcp/data/ddi_batches/20261231-r5.json) 建立配對，接續 [r5b](../src/pharmacy_mcp/data/ddi_batches/20261231-r5b.json) 逐筆對照衝突。兩者一起發布，重播指定 `--through 20261231-r5b`，對照原 progress-114.json。[圖譜差異](architecture/audits/ddi-20261231-r5b.json)增加 42 對及 34 篇，累計 393 對、404 條主張、331 篇，其中 386 對有研究連結。三組新增差異均不計直接夥伴。
+
+| 固定分母 | r4 | r5b |
+|---|---:|---:|
+| 至少一位直接研究夥伴 / 459 席 | 89 | 103 |
+| 至少三位 / 459 席 | 79 (17.21%) | 92 (20.04%) |
+| 三位以上且代表品項欄位相符 / 459 席 | 49 | 57 |
+| 三位以上 / 436 名稱 | 72 | 82 |
+| 三位以上 / 10 高風險補充名稱 | 10 | 10 |
+
+[逐席差異](architecture/atc3/progress-114-r5b.json)所列 metronidazole 分布於四席，注射、外用及其他途徑不能共用人體試驗的效應量。Flurbiprofen axetil 沒有按母藥登錄，複方制酸劑未拆為單一鹽類證據。PMID 29561515 的 amikacin 單用峰值中位數低於摘要所列四分位距下界，保留疼痛及 AUC，峰值待查。
+
+[未解問題](architecture/audits/ddi-20261231-actions-r5b.json)有 8 個端點及 13 項訊號。本批尚無一致實驗條件，不能用四庫模擬裁決差異。
+
+| 配對 | 原始研究 | 尚待核實 |
+|---|---|---|
+| Bumetanide 與 probenecid | [6641097](https://pubmed.ncbi.nlm.nih.gov/6641097/) 在持續輸注後加藥，尿流量降至對照 47%。[7338575](https://pubmed.ncbi.nlm.nih.gov/7338575/) 先預處理未見同樣改變。 | 腎小管分泌、時序、尿液收集時窗 |
+| Bumetanide 與 metolazone | [4031114](https://pubmed.ncbi.nlm.nih.gov/4031114/) 合用未超過單用日總和，[3981464](https://pubmed.ncbi.nlm.nih.gov/3981464/) 在兩種飲食鈉狀態均見超加成排鈉。 | 基線校正、洗除期、鈉攝取與排出量 |
+| Metronidazole 與 phenytoin | [3360972](https://pubmed.ncbi.nlm.nih.gov/3360972/) 靜注清除率降低，[3979002](https://pubmed.ncbi.nlm.nih.gov/3979002/) 口服試驗未見變化。 | 途徑、末次給藥、自由濃度及清除率定義 |
+
+[重排閱讀清單](architecture/atc3/triage-114-r5b.json)尚有 354 名稱、367 席。111 席有候選摘要、29 席需取摘要、210 席需查其他名稱或夥伴、17 席需另查來源。字典隨新增研究夥伴擴展，dextrose 由未匹配轉為待取摘要，沒有增加研究配對。重播使用 `python scripts/atc3_triage.py docs/architecture/atc3/progress-114-r5b.json .cache/atc3 /tmp/triage-r5b.json`。

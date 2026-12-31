@@ -1,0 +1,302 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-r5b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "C03C-1": {
+      "query": "\"bumetanide\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "25449033",
+        "4031114",
+        "29440005",
+        "30193887",
+        "7263930",
+        "624779",
+        "2811069",
+        "6741834",
+        "6641097",
+        "25765333",
+        "7338575",
+        "11477563",
+        "8971430",
+        "1090132",
+        "7002429"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "C03B-1": {
+      "query": "\"metolazone\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "849995",
+        "319937",
+        "3935455",
+        "6786661",
+        "5138749",
+        "29145890",
+        "4031114",
+        "6784852",
+        "2869237",
+        "6493882",
+        "2109700",
+        "8199745",
+        "6796191",
+        "3981464",
+        "3561104"
+      ],
+      "total": 15,
+      "warnings": []
+    },
+    "J01X-1": {
+      "query": "\"metronidazole\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "5793214",
+        "29742864",
+        "28935536",
+        "4888076",
+        "21417792",
+        "11601665",
+        "3979002",
+        "3360972",
+        "32524154",
+        "6646177",
+        "23288239",
+        "934223",
+        "3182096",
+        "27919512",
+        "3582467"
+      ],
+      "total": 122,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "6641097": {
+      "pmid": "6641097",
+      "title": "Coupling between renal tubular secretion and effect of bumetanide.",
+      "year": "1983",
+      "doi": "10.1038/clpt.1983.253",
+      "abstract_sha256": "051db5ceb67f4152de0b8c1d2cee9698d9bb60b2ccff407ac23c36e4196b83e4"
+    },
+    "7338575": {
+      "pmid": "7338575",
+      "title": "Interaction studies with bumetanide and furosemide. Effects of probenecid and of indomethacin on response to bumetanide in man.",
+      "year": "1981",
+      "doi": "10.1002/j.1552-4604.1981.tb05677.x",
+      "abstract_sha256": "2cd0d9c1d7c0a1c5fa2aa2d274d85decc32f937e4e28d4baa289bf8e9562e4af"
+    },
+    "4031114": {
+      "pmid": "4031114",
+      "title": "Combined effect of bumetanide and metolazone in normal volunteers.",
+      "year": "1985",
+      "doi": "10.1002/j.1552-4604.1985.tb02857.x",
+      "abstract_sha256": "13a297eda1eee826dfa7c789adbf3f2ed94664df6bdb70fc5dfefa9a76030b30"
+    },
+    "3981464": {
+      "pmid": "3981464",
+      "title": "Mechanisms of the synergistic combination of metolazone and bumetanide.",
+      "year": "1985",
+      "doi": null,
+      "abstract_sha256": "0ad8005a0ace9f4d02bc2617c3781e7295a89af24dee24097ec2ba304908aab5"
+    },
+    "3360972": {
+      "pmid": "3360972",
+      "title": "Metronidazole impairs clearance of phenytoin but not of alprazolam or lorazepam.",
+      "year": "1988",
+      "doi": "10.1002/j.1552-4604.1988.tb03139.x",
+      "abstract_sha256": "2e47da42932f644576ab86136bacdfdd20476f3ca811f7bd87e09edf3833f89f"
+    },
+    "3979002": {
+      "pmid": "3979002",
+      "title": "Interaction between metronidazole and drugs eliminated by oxidative metabolism.",
+      "year": "1985",
+      "doi": "10.1038/clpt.1985.63",
+      "abstract_sha256": "628199857a9d5d9fcfbb161a51d1105efff83edc83e50341866ce815a76cb6c1"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "給藥次序和穩態不同，利尿反應方向未能統一。",
+        "next_step": "核對兩篇尿量與排鈉原表、腎功能及利尿劑腎小管分泌。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "discordant_results",
+        "contexts": {
+          "6641097": "穩態輸注後加藥，尿流量降至 47%。",
+          "7338575": "先預處理再給藥，反應未見改變。"
+        },
+        "variables": [
+          "probenecid 劑量及時序",
+          "持續輸注與單次靜脈給藥",
+          "尿液收集時窗"
+        ],
+        "uncertainty": "給藥次序和穩態不同，利尿反應方向未能統一。"
+      },
+      "pair": [
+        "probenecid",
+        "bumetanide"
+      ],
+      "searches": [
+        "C03C-1"
+      ],
+      "findings": [
+        {
+          "pmid": "6641097",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "renal clearance during continuous infusion",
+          "direction": "decreased",
+          "observation": "六名健康人持續靜脈輸注 bumetanide 每小時 200 µg 達穩態後給予 probenecid 1 g 靜脈注射。腎清除率降至對照 15.1%，尿中排泄速率 29.5%，尿流量 47%，支持腎小管分泌參與。其他給藥條件結果不同。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "renal_clearance_pct_control": 15.1,
+            "excretion_rate_pct_control": 29.5,
+            "diuresis_pct_control": 47.0
+          }
+        },
+        {
+          "pmid": "7338575",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "response to IV bumetanide after pretreatment",
+          "direction": "no_significant_change",
+          "observation": "八名健康人，probenecid 預處理後靜脈給 bumetanide 0.5 或 1 mg，累積反應及時間走勢無明顯改變。不同於達穩態後才加 probenecid 的持續輸注。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "low_mg": 0.5,
+            "high_mg": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "加成基準、鈉狀態和殘餘利尿效應可能改變結論。",
+        "next_step": "追查原表的同時窗排鈉量、清洗期及超加成計算公式。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "discordant_results",
+        "contexts": {
+          "4031114": "合用低於兩單用日排出量之和。",
+          "3981464": "兩種飲食鈉狀態均報告超加成排鈉。"
+        },
+        "variables": [
+          "鈉攝取與耗竭程度",
+          "單用基線校正",
+          "跨日清洗時間",
+          "尿量及鈉分率定義"
+        ],
+        "uncertainty": "加成基準、鈉狀態和殘餘利尿效應可能改變結論。"
+      },
+      "pair": [
+        "metolazone",
+        "bumetanide"
+      ],
+      "searches": [
+        "C03B-1",
+        "C03C-1"
+      ],
+      "findings": [
+        {
+          "pmid": "4031114",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "combined natriuresis relative to sum of monotherapies",
+          "direction": "mixed",
+          "observation": "八名正常受試者口服 bumetanide 1–2 mg、metolazone 2.5 mg 各自及合用。合用的鈉分率排泄高於個別單用，但總排鈉與尿量低於兩個單用日之和，未見超加成。metolazone 單用反應可持續 48 小時。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "metolazone_mg": 2.5,
+            "bumetanide_min_mg": 1.0,
+            "bumetanide_max_mg": 2.0
+          }
+        },
+        {
+          "pmid": "3981464",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "natriuresis and chloruresis under two sodium diets",
+          "direction": "increased",
+          "observation": "正常志願者在鈉充足與限制鈉條件均見超加成排鈉及排氯。限鈉下相對自由水清除率的降幅合用 72%，單用 64%。不能把該百分比當作排鈉增幅。",
+          "pathways": [],
+          "measurements": {
+            "combined_relative_free_water_clearance_reduction_pct": 72.0,
+            "individual_reduction_pct": 64.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "靜脈與口服試驗的清除率結果有別，不能忽略吸收與給藥時序。",
+        "next_step": "核對原表清除率算法、蛋白結合和併用持續時間，另查穩態人體資料。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "discordant_results",
+        "contexts": {
+          "3360972": "靜注清除率下降且半衰期延長。",
+          "3979002": "口服研究清除率及半衰期未見改變。"
+        },
+        "variables": [
+          "phenytoin 途徑",
+          "metronidazole 給藥頻率及末次時間",
+          "生體可用率與清除率定義"
+        ],
+        "uncertainty": "靜脈與口服試驗的清除率結果有別，不能忽略吸收與給藥時序。"
+      },
+      "pair": [
+        "metronidazole",
+        "phenytoin"
+      ],
+      "searches": [
+        "J01X-1"
+      ],
+      "findings": [
+        {
+          "pmid": "3360972",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "IV phenytoin clearance",
+          "direction": "decreased",
+          "observation": "健康人隨機順序試驗，metronidazole 250 mg 每日三次提前四天開始並持續，phenytoin 300 mg 單次靜脈注射。清除率由 0.33 降至 0.28 mL/min/kg，半衰期 16 至 23 小時，可能影響芳香環羥化。口服研究未見相同結果。",
+          "pathways": [],
+          "measurements": {
+            "phenytoin_mg": 300.0,
+            "cl_control_ml_min_kg": 0.33,
+            "cl_combined_ml_min_kg": 0.28,
+            "half_life_control_h": 16.0,
+            "half_life_combined_h": 23.0
+          }
+        },
+        {
+          "pmid": "3979002",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "oral phenytoin clearance after metronidazole",
+          "direction": "no_significant_change",
+          "observation": "健康人使用 metronidazole 400 mg 每日兩次五天。口服 phenytoin 300 mg 前後清除率 0.56 與 0.55 mL/min/kg，未見變化，羥化代謝物排泄亦未改變。",
+          "pathways": [],
+          "measurements": {
+            "control_cl_ml_min_kg": 0.56,
+            "combined_cl_ml_min_kg": 0.55,
+            "oral_phenytoin_mg": 300.0
+          }
+        }
+      ]
+    }
+  ]
+}
