@@ -1,0 +1,64 @@
+{
+  "index_sha256": "e4821ecc3aedaef79661244ecc5fbf581e78d1b40ec4e78fc000ccce8d0910ad",
+  "prior_sha256": "bf27a656d06d0496c262ee8a5e110e7c66261f3d13731c8e411aee45bfa251da",
+  "seats": {
+    "D04A-2": {
+      "route": "topical",
+      "next_step": "兩份 PDF 文字層均空，須查印刷證號。貼片不得沿用靜脈輸注試驗。",
+      "pairs": {}
+    },
+    "L04A-2": {
+      "route": "oral",
+      "next_step": "核對 ATC 差異與核准版本。仿單的 NSAIDs 類別不足以指定 naproxen、celecoxib 或 meloxicam。",
+      "pairs": {},
+      "withheld": {
+        "aspirin": {
+          "status": "unresolved",
+          "pmids": [
+            "1747136",
+            "2273459"
+          ],
+          "reason": "仿單提到低劑量併用和潛在毒性，兩項直接研究保留未解差異。",
+          "next_step": "查原始表格中的腎功能、劑量、給藥時程及清除率定義。"
+        }
+      }
+    },
+    "M01A-3": {
+      "code": "BC23177100",
+      "permit": "衛署藥輸字第023177號",
+      "form": "膠囊劑",
+      "ingredient": "CELECOXIB 200 MG",
+      "route": "oral",
+      "next_step": "查核准版次、仿單原始引用與腎功能分層。",
+      "locator": "7",
+      "sha256": "90305ac8cbae9dcf7afc73487cad9729403d85afd6fcb6efa0c766e4986bd0aa",
+      "section_sha256": "7a834899d04cd01249226b57fddb7ba55bbb18962dccdba2d16bf35ad5c26b0d",
+      "pairs": {
+        "methotrexate": {
+          "locator": "7",
+          "status": "different_conditions",
+          "pmid": "10606360",
+          "pmids": [
+            "10606360"
+          ],
+          "limits": "仿單同時提到 NSAID 類別毒性風險及 celecoxib 未改變 methotrexate 藥動學。14 名女性每週用 5–15 mg methotrexate，併 celecoxib 七天，腎清除率 7.94 L/h，安慰劑 7.97 L/h。未檢驗長期毒性。"
+        }
+      }
+    },
+    "M03B-1": {
+      "route": "oral",
+      "next_step": "兩份 PDF 擷取文字均未確認本品證號，停止配對。追對應核准仿單，勿將多份檔案合併成同一版次。",
+      "pairs": {}
+    },
+    "N01B-1": {
+      "route": "injection",
+      "next_step": "PDF 文字層空白且成分欄差異待查。先確認證號、鹽型與注射途徑，再比對試驗輸注條件。",
+      "pairs": {}
+    },
+    "V03A-1": {
+      "route": "oral",
+      "next_step": "仿單列毛地黃與四環素，未命中本批具名夥伴。追查相同製劑及原始引用，不沿用其他鈣鹽。",
+      "pairs": {}
+    }
+  }
+}

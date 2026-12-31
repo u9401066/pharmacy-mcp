@@ -278,7 +278,7 @@ def test_adjudication_rejects_cross_salt_scope_and_missing_endpoints():
 def test_r2_replays_distinct_partners_and_keeps_stops_separate():
     _, idx, path = M["locations"]("r2")
     cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
-    index, notes = M["latest_review"](M["read"](path), Path(cache) if cache else None)
+    index, notes = M["extend_review"](M["read"](path), Path(cache) if cache else None)
     if cache:
         assert M["capture"](Path(cache), "r2") == M["read"](idx)
     assert index["snapshot"] == load_graph("20261231-r2").snapshot
@@ -346,15 +346,52 @@ def test_r2_rejects_wrong_chapter_and_inherited_study():
     for link in case["pairs"].values():
         link["locator"] = "7"
     with pytest.raises(ValueError, match="Unbound section"):
-        M["latest_review"](changed)
+        M["extend_review"](changed)
     changed = deepcopy(document)
     changed["seats"]["M01A-1"]["pairs"]["lithium"]["pmid"] = "18034666"
     with pytest.raises(ValueError, match="Unbound section"):
-        M["latest_review"](changed)
+        M["extend_review"](changed)
     changed = deepcopy(document)
     changed["seats"]["N05C-1"]["route"] = "oral"
     with pytest.raises(ValueError, match="Invalid stop"):
-        M["latest_review"](changed)
+        M["extend_review"](changed)
     del document["seats"]["C01A-1"]
     with pytest.raises(ValueError, match="addition scope"):
-        M["latest_review"](document)
+        M["extend_review"](document)
+
+
+def test_r3_product_delta_includes_changed_partners_and_failed_permit_checks():
+    _, path, review = M["locations"]("r3")
+    delta = M["read"](path)
+    assert len(delta["records"]) == 6
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "r3") == delta
+    index, notes = M["extend_review"](M["read"](review), batch="r3")
+    assert len(index["records"]) == 66
+    assert sum(len(row["captures"]) for row in index["records"].values()) == 62
+    assert sum(len(row["pairs"]) for row in notes["seats"].values()) == 124
+    assert sum(len(row["withheld"]) for row in notes["seats"].values()) == 11
+    assert M["lookup"]("BC23177100")["pairs"]["methotrexate"]["pmid"] == "10606360"
+    assert M["lookup"]("BC22726100")["withheld"]["aspirin"]["pmids"] == [
+        "1747136",
+        "2273459",
+    ]
+    for code, scope in (
+        ("AC49320382", "pdf_no_text"),
+        ("AC058131G0", "pdf_permit_unverified"),
+        ("A038279238", "pdf_no_text"),
+        ("AC367941G0", "html_section_7"),
+    ):
+        result = M["lookup"](code)
+        assert not result["pairs"] and not result["clinical_transfer"]
+        assert {item["scope"] for item in result["sources"]} == {scope}
+    assert M["lookup"]("AC49320382")["route"] == "topical"
+    assert M["lookup"]("A038279238")["route"] == "injection"
+    bad = M["read"](review)
+    bad["seats"]["L04A-2"]["withheld"]["aspirin"]["pmids"].pop()
+    with pytest.raises(ValueError, match="unresolved study"):
+        M["extend_review"](bad, batch="r3")
+    bad = M["read"](review)
+    bad["prior_sha256"] = "1" * 64
+    with pytest.raises(ValueError, match="Stale extension"):
+        M["extend_review"](bad, batch="r3")

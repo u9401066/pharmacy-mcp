@@ -1,0 +1,193 @@
+{
+  "patch_sha256": "6418e56b4eb32866b86f71a063f5ad4f3ba0864c2985a9242fc7d4f0e8568d29",
+  "snapshot": "e0b940201097fefa3a7d610647989dac6e2715b71f5da289c06716f1077fa4c5",
+  "records": {
+    "D04A-2": {
+      "name": "LIDOCAINE",
+      "code": "AC49320382",
+      "ingredient": "LIDOCAINE 700 MG",
+      "form": "貼片劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第049320號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_023d96ae-12b1-4708-aca9-4e0f1e5be25c?c=2",
+          "sha256": "354f6f3a559d2cc388e19a8f7a4a6a1c108f5e0e99ea327ecb3db6a48a7248a0",
+          "observed": "2026-12-31T15:51:17.945114+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_023d96ae-12b1-4708-aca9-4e0f1e5be25c?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_b5c59cbe-dc1e-4848-bb62-d24abf6791a5?c=2",
+          "sha256": "ab2b3cc526d86fa0e900c217c72217b610edaae5ffdb1a01cf8e56a025cb322e",
+          "observed": "2026-12-31T15:51:21.235910+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_b5c59cbe-dc1e-4848-bb62-d24abf6791a5?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        }
+      ]
+    },
+    "L04A-2": {
+      "name": "METHOTREXATE",
+      "code": "BC22726100",
+      "ingredient": "METHOTREXATE (SODIUM) 2.5 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第022726號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022726號",
+          "sha256": "c76056f7f427f8d98c7b2cd1a1b03513f491990262a5fd4cf15b080292278c6b",
+          "observed": "2026-12-31T15:51:25.703667+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022726%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "aspirin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "7d2d21434d1256dd615a6a4c85acb43529a544161dbf1dbebd061c53f89a49ce",
+            "3": "acef2dcf877d1c942c2b86289e8d1e754eba44b39e015494cbaeeecba34cb79a",
+            "7": "40b02349471c088bb7eb5afcfa23fb0ac208404a0a7cf03a3969bbcf4364647a",
+            "11": "333145ddb7de72a7464a2fe6aa3d764e09fb6b9af91157b1d45df449add837c9"
+          },
+          "hits": [
+            "aspirin"
+          ]
+        }
+      ]
+    },
+    "M01A-3": {
+      "name": "CELECOXIB",
+      "code": "BC23177100",
+      "ingredient": "CELECOXIB 200 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第023177號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023177號",
+          "sha256": "90305ac8cbae9dcf7afc73487cad9729403d85afd6fcb6efa0c766e4986bd0aa",
+          "observed": "2026-12-31T15:25:18.697370+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC023177%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "aspirin",
+              "fluconazole",
+              "methotrexate",
+              "warfarin"
+            ],
+            "11": [
+              "aspirin",
+              "fluconazole"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "83b8b73d9e995ee6a615fefc8f45ce7900cfd28d31571267135348735786895a",
+            "3": "365f054442c1cd532056c9b300aba2d0478072a6835bac43d719ab37d1886a50",
+            "7": "7a834899d04cd01249226b57fddb7ba55bbb18962dccdba2d16bf35ad5c26b0d",
+            "11": "652a1a092928484a37670930382373f096db4eeafbe5126a8fca22ee64a847c4"
+          },
+          "hits": [
+            "aspirin",
+            "fluconazole",
+            "methotrexate",
+            "warfarin"
+          ]
+        }
+      ]
+    },
+    "M03B-1": {
+      "name": "CHLORZOXAZONE",
+      "code": "AC058131G0",
+      "ingredient": "CHLORZOXAZONE 200 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第005813號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/81ee0e64-29ad-46ab-8291-fbaa8336f752?c=2",
+          "sha256": "5e4255f0fd075613be81fcadc4c1415ade8a2ebf80f563e56418421f497b4119",
+          "observed": "2026-12-31T15:51:29.621662+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/81ee0e64-29ad-46ab-8291-fbaa8336f752?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_permit_unverified",
+          "hits": []
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_82d60043-8bb4-402e-81bb-16602a282867?c=2",
+          "sha256": "9732cf8bea265668c55c2c393d58d2745347464c1185fddbd91a00daf4d699c5",
+          "observed": "2026-12-31T15:51:34.019564+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_82d60043-8bb4-402e-81bb-16602a282867?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_permit_unverified",
+          "hits": []
+        }
+      ]
+    },
+    "N01B-1": {
+      "name": "LIDOCAINE",
+      "code": "A038279238",
+      "ingredient": "LIDOCAINE 20 MG/ML",
+      "form": "注射劑",
+      "identity": "review",
+      "permit": "衛署藥製字第038279號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_fc6069fc-3312-4310-88bc-d572e46a32ca?c=2",
+          "sha256": "965cbf84096dae2e14e35ae2ed055cd2e9da90d5bc144ced161df8234c5bee43",
+          "observed": "2026-12-31T15:51:37.679974+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_fc6069fc-3312-4310-88bc-d572e46a32ca?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        }
+      ]
+    },
+    "V03A-1": {
+      "name": "CALCIUM ACETATE",
+      "code": "AC367941G0",
+      "ingredient": "CALCIUM ACETATE 667 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第036794號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036794號",
+          "sha256": "c2194c0decfb095ce7c4fb7d1b930684a860c3a87b71f4b086dcd73dd0d93301",
+          "observed": "2026-12-31T15:51:41.601140+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC036794%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "30b0f0d31b5b197b2c63b74328d4adb6da9db8d0776950d7c3619e6df8d92e1f",
+            "3": "bb7ed154a7cd33c2f7059fcff76b4a9c3a881cb1e0e884164c645b098592cdce",
+            "7": "c6cbd1dd6be9d4ec7924ff6961076c97368c99678f2ae461798d7f29958df39f",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

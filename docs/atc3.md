@@ -149,7 +149,7 @@ python scripts/atc3_progress.py report "$d/screen-114.json" pk-delta.json --foll
 - [Mirabegron 50 mg 持續錠](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026216號)仿單第 7 節記載併用 100 mg 時，digoxin AUC 由 16.7 至 19.3 ng·h/mL。兩數直接相除的增幅約 15.6%，同段與 [PMID 27350625](https://pubmed.ncbi.nlm.nih.gov/27350625/) 均報 27%。平均數、估計量及對照是否一致待查。此處僅重算比值，未以模擬選定某一數字。
 - Rosuvastatin 併用 ticagrelor 或 fostamatinib、clarithromycin 併用靜脈 midazolam、itraconazole 併用 digoxin 也保留差異。不同試驗、族群、劑量與終點可能導致不同結果，需取得原表及仿單引用文獻。
 
-在 repo 開發環境用下列維護腳本查詢精確健保碼。下列為首批 29 席的示例，後續擴充至 61 席，未擴大已凍結的 MCP 工具介面。輸出的 study_urls 連回 PubMed，sources 連回 TFDA。回傳 clinical_transfer 為 false，缺配對表示未完成對照。上游網址內容日後可能變化。
+在 repo 開發環境用下列維護腳本查詢精確健保碼。下列為首批 29 席的示例，後續擴充至 66 席，未擴大已凍結的 MCP 工具介面。輸出的 study_urls 連回 PubMed，sources 連回 TFDA。回傳 clinical_transfer 為 false，缺配對表示未完成對照。上游網址內容日後可能變化。
 
 ```sh
 python scripts/atc3_product_evidence.py lookup BC21914100
@@ -342,3 +342,18 @@ python scripts/atc3_product_evidence.py lookup BC22543100
 - PMID 9695719 以不同族群比較 chlorzoxazone 暴露，保留飲酒史與 CYP2E1 誘導的混雜可能。未改動 midazolam 的差異。
 - PMID 2328562、9150070、10606360 研究 methotrexate 與三種 NSAID。短期未見顯著藥動學差異不排除高劑量、長期或腎功能異常時的風險，未解除 aspirin 的未解結果。
 - [Noscapine 三筆缺證](architecture/atc3/r3-noscapine-review.json)無摘要且全文只回存取通知。保留兩個探針夥伴。待取得病例時追查 INR、抗凝血藥、時序及其他暴露。
+
+## r3 代表品項增量重播
+
+[差異索引](architecture/atc3/product-114-r3.json)保存新達門檻的五席與研究清單異動的 M01A-3。[判讀](architecture/atc3/product-114-r3-review.json)繫結 r2 判讀及本次索引雜湊。重播會從研究清單重新計算變動席次，舊品項須維持原檔雜湊。此批 capture 僅輸出六席差異，lookup 會合併舊版資料。原件及擷取文字僅留本機。
+
+```sh
+python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/product-replay-r3.json --batch r3
+python scripts/atc3_product_evidence.py lookup AC49320382
+python scripts/atc3_product_evidence.py lookup BC23177100
+python scripts/atc3_product_evidence.py lookup BC22726100
+```
+
+- AC49320382 貼片兩份及 A038279238 注射劑一份 PDF 無擷取文字。AC058131G0 的兩份 PDF 有文字但未核實證號。這五份只保留收件，不提供配對。AC367941G0 第 7 節可讀，未命中本批具名夥伴。
+- BC23177100 的 celecoxib 仿單同時記載 NSAID 類別風險及 methotrexate 藥動學，與 PMID 10606360 的短期研究分層呈現。BC22726100 的 methotrexate 仿單列出 aspirin，原兩篇未解研究仍暫停。
+- 61 → 66 席，55 → 62 份收件。133 → 135 項具名命中，123 → 124 項對照，10 → 11 項暫停。來源差異維持 8 項。三項對照仍為 19/459 席，扣除來源差異為 17/459 席。以上均未認定臨床適用性。

@@ -28,8 +28,8 @@ RECHECK = ROOT / "source-recheck-q3b.json"
 RECEIPTS = ROOT / "q3-receipts.json"
 
 
-LATEST = "r2"
-BATCHES = ("pk2", "q3b", "r1b", LATEST)
+LATEST = "r3"
+BATCHES = ("pk2", "q3b", "r1b", "r2", LATEST)
 
 
 def locations(batch):
@@ -63,7 +63,16 @@ def terms(text, partners):
     )
 
 
-def extract(path, permit, url, partners, *, legacy_scope=False, include_pk=False):
+def extract(
+    path,
+    permit,
+    url,
+    partners,
+    *,
+    legacy_scope=False,
+    include_pk=False,
+    record_stops=False,
+):
     receipt = read(path.with_suffix(".json"))
     raw = path.with_suffix(".raw").read_bytes()
     if (
@@ -77,6 +86,12 @@ def extract(path, permit, url, partners, *, legacy_scope=False, include_pk=False
             raise ValueError("Unexpected PDF redirect")
         text = path.with_suffix(".txt").read_text(encoding="utf8")
         if permit not in re.sub(r"\s+", "", text):
+            if record_stops:
+                return {
+                    **receipt,
+                    "scope": "pdf_permit_unverified" if text.strip() else "pdf_no_text",
+                    "hits": [],
+                }
             raise ValueError("Unknown PDF permit")
         # A whole-document hit requires manual review of the printed section.
         return {**receipt, "scope": "pdf_text", "hits": terms(text, partners)}
@@ -151,9 +166,27 @@ def targets(seats, batch):
     return ids
 
 
+def changed_products(seats, studies):
+    old, prior, _ = cohort("r2")
+    return {
+        k
+        for k, v in seats.items()
+        if v["after"] >= 3
+        and (
+            old[k]["after"] < 3
+            or any(
+                studies[v["name"]][field] != prior[v["name"]][field]
+                for field in ("after", "held")
+            )
+        )
+    }
+
+
 def capture(cache, batch="pk2"):
     seats, studies, snapshot = cohort(batch)
-    selected = targets(seats, batch)
+    selected = (
+        changed_products(seats, studies) if batch == "r3" else targets(seats, batch)
+    )
     volume = read(ROOT / "volume-114.json")["groups"]
     ids = read(ROOT / "identity-114.json")["exemplars"]
     records = {}
@@ -182,7 +215,8 @@ def capture(cache, batch="pk2"):
                 url,
                 probes,
                 legacy_scope=batch == "pk2",
-                include_pk=batch == "r2",
+                include_pk=batch in ("r2", "r3"),
+                record_stops=batch == "r3",
             )
             for n, url in enumerate(ATC["links"](product.get("inserts", [])), 1)
         ]
@@ -481,19 +515,29 @@ def adjudicate(document, cache=None):
     return index, notes
 
 
-def latest_review(document, cache=None):
-    """Extend r1b only for newly observed partners and newly eligible products."""
-    previous, notes = adjudicate(read(ADJUDICATION), cache)
-    patch, path, _ = locations("r2")
-    seats, studies, snapshot = cohort("r2")
+def extend_review(document, cache=None, batch="r2"):
+    """Replay the full r2 review and subsequent changed-product deltas."""
+    patch, path, _ = locations(batch)
+    seats, studies, snapshot = cohort(batch)
     index = read(path)
+    if batch == "r2":
+        prior_path = ADJUDICATION
+        previous, notes = adjudicate(read(prior_path), cache)
+    elif batch == "r3":
+        prior_path = locations("r2")[2]
+        previous, notes = extend_review(read(prior_path), cache, "r2")
+        if index["records"].keys() != changed_products(seats, studies):
+            raise ValueError("Incomplete product delta")
+        index["records"] = previous["records"] | index["records"]
+    else:
+        raise ValueError("Unsupported extension")
     records = index["records"]
     if (
         document["index_sha256"] != SHA(path)
-        or document["prior_sha256"] != SHA(ADJUDICATION)
+        or document["prior_sha256"] != SHA(prior_path)
         or index["patch_sha256"] != SHA(patch)
         or index["snapshot"] != snapshot
-        or records.keys() != targets(seats, "r2")
+        or records.keys() != targets(seats, batch)
         or not previous["records"].keys() <= records.keys()
     ):
         raise ValueError("Stale extension")
@@ -520,17 +564,36 @@ def latest_review(document, cache=None):
         if k not in additions:
             continue
         case = additions[k]
-        if not case["next_step"] or case["pairs"].keys() != hits - known:
+        stops = case.get("withheld", {})
+        if (
+            not case["next_step"]
+            or case["pairs"].keys() & stops.keys()
+            or case["pairs"].keys() | stops.keys() != hits - known
+        ):
             raise ValueError("Missing review")
         if not case["pairs"]:
             if (
-                set(case) != {"pairs", "next_step", "route"}
-                or case["route"] not in ("pending", "topical", "oral")
+                prior
+                or not {"pairs", "next_step", "route"}
+                <= case.keys()
+                <= {"pairs", "next_step", "route", "withheld"}
+                or case["route"] not in ("pending", "topical", "oral", "injection")
                 or (not row["permit"] and case["route"] != "pending")
             ):
                 raise ValueError("Invalid stop")
-            notes["seats"][k] = {**case, "withheld": {}}
+            for p, stop in stops.items():
+                if (
+                    stop["status"] != "unresolved"
+                    or not stop["pmids"]
+                    or not stop["reason"]
+                    or not stop["next_step"]
+                    or stop["pmids"] != studies[row["name"]]["held"].get(p)
+                ):
+                    raise ValueError("Unbound unresolved study")
+            notes["seats"][k] = {**case, "withheld": stops}
             continue
+        if stops:
+            raise ValueError("Mixed addition requires separate review")
         if note and note.get("ingredient_review"):
             case = {**case, "ingredient_review": note["ingredient_review"]}
         validate_case(k, row, case, identities[row["code"]], cache)
@@ -569,7 +632,7 @@ def latest_review(document, cache=None):
 
 
 def lookup(code):
-    index, notes = latest_review(read(locations(LATEST)[2]))
+    index, notes = extend_review(read(locations(LATEST)[2]), batch=LATEST)
     records = index["records"]
     matches = [k for k, v in records.items() if v["code"] == code]
     if len(matches) != 1:
