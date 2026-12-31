@@ -90,7 +90,7 @@ def test_optional_replay_of_each_label_and_checked_section():
 def test_extension_is_disjoint_and_does_not_promote_absence():
     new = M["read"](M["NEXT_INDEX"])
     notes = M["read"](M["NEXT_NOTES"])
-    records = M["checked"](new, notes, True)
+    records = M["checked"](new, notes, "q3b")
     assert len(records) == 9 and not records.keys() & INDEX["records"].keys()
     assert sum(len(r["captures"]) for r in records.values()) == 8
     assert sum(len(r["pairs"]) for r in notes["seats"].values()) == 3
@@ -106,12 +106,12 @@ def test_extension_is_disjoint_and_does_not_promote_absence():
         route="oral", pairs=notes["seats"]["H03A-1"]["pairs"]
     )
     with pytest.raises(ValueError, match="Unresolved product"):
-        M["checked"](new, other, True)
+        M["checked"](new, other, "q3b")
     result = M["lookup"]("BC25533100")
     assert result["pairs"]["rifampin"]["status"] == "different_conditions"
     assert result["pairs"]["ciprofloxacin"]["pmid"] == "23647409"
     if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
-        assert M["capture"](Path(cache), True) == new
+        assert M["capture"](Path(cache), "q3b") == new
 
 
 def test_followups_cover_each_difference_and_preserve_pmid_scope():
@@ -140,7 +140,11 @@ def test_followups_cover_each_difference_and_preserve_pmid_scope():
             result["pairs"][p]["status"] == "source_difference"
             and check["status"] == "unresolved"
         )
-        assert result["snapshot"] == INDEX["snapshot"] != check["snapshot"]
+        assert (
+            result["snapshot"]
+            == M["read"](M["locations"](M["LATEST"])[1])["snapshot"]
+            != check["snapshot"]
+        )
         assert all(
             (frozenset((entry["name"].lower(), p)), pid) in studies
             for pid in check["reviewed"]
@@ -163,3 +167,58 @@ def test_successful_access_notice_is_not_fulltext(tmp_path):
     assert M["fulltext_receipt"](path, "1")["response"] == "access_notice"
     with pytest.raises(ValueError, match="Wrong full text"):
         M["fulltext_receipt"](path, "2")
+
+
+def test_r1_replays_prior_captures_and_classifies_all_label_hits():
+    _, idx, review = M["locations"]("r1b")
+    index, notes = M["read"](idx), M["read"](review)
+    records = M["checked"](index, notes, "r1b")
+    assert index["snapshot"] == load_graph("20261231-r1b").snapshot
+    assert (
+        len(records) == 52 and sum(len(v["captures"]) for v in records.values()) == 47
+    )
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 61
+    assert sum(len(v["withheld"]) for v in notes["seats"].values()) == 48
+    for old in (INDEX, M["read"](M["NEXT_INDEX"])):
+        for k, v in old["records"].items():
+            assert [c["sha256"] for c in records[k]["captures"]] == [
+                c["sha256"] for c in v["captures"]
+            ]
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "r1b") == index
+    with pytest.raises(ValueError, match="Unknown product review"):
+        M["locations"]("../other")
+    for key, partner, reason in (
+        ("B01A-1", "methotrexate", "Missing disputed study"),
+        ("C02K-3", "sildenafil", "Missing candidate study"),
+    ):
+        changed = deepcopy(notes)
+        changed["seats"][key]["withheld"][partner]["pmids"] = ["1"]
+        with pytest.raises(ValueError, match=reason):
+            M["checked"](index, changed, "r1b")
+    changed = deepcopy(notes)
+    stop = changed["seats"]["N02B-3"]["withheld"].pop("cimetidine")
+    with pytest.raises(ValueError, match="Unclassified label hit"):
+        M["checked"](index, changed, "r1b")
+    stop["searches"] = ["r1-aspirin"]
+    changed["seats"]["N02B-3"]["withheld"]["cimetidine"] = stop
+    with pytest.raises(ValueError, match="Unbound search"):
+        M["checked"](index, changed, "r1b")
+
+
+def test_r1_product_lookup_separates_source_disagreement_and_missing_studies():
+    aspirin = M["lookup"]("AC373441G0")
+    assert aspirin["pairs"]["digoxin"]["status"] == "source_difference"
+    check = aspirin["source_followups"]["digoxin"]
+    assert check["status"] == "unresolved" and "3204049" in check["excluded"]
+    assert aspirin["withheld"]["methotrexate"]["pmids"] == ["1747136", "2273459"]
+    assert set(aspirin["study_urls"]) == {"digoxin", "probenecid"}
+    gab = M["lookup"]("BC22823100")
+    assert set(gab["pairs"]) == {"morphine"}
+    assert set(gab["withheld"]) == {"cimetidine", "probenecid"}
+    assert "前驅藥" in gab["withheld"]["cimetidine"]["reason"]
+    assert M["lookup"]("AC30466100")["sources"][0]["scope"] == "no_information"
+    assert M["lookup"]("A032320100")["sources"][0]["scope"] == "no_interaction_heading"
+    assert M["lookup"]("AC34124321")["route"] == "topical"
+    assert not M["lookup"]("AC08956212")["pairs"]
+    assert len(M["lookup"]("BC28235100")["pairs"]) == 4

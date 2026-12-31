@@ -149,7 +149,7 @@ python scripts/atc3_progress.py report "$d/screen-114.json" pk-delta.json --foll
 - [Mirabegron 50 mg 持續錠](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026216號)仿單第 7 節記載併用 100 mg 時，digoxin AUC 由 16.7 至 19.3 ng·h/mL。兩數直接相除的增幅約 15.6%，同段與 [PMID 27350625](https://pubmed.ncbi.nlm.nih.gov/27350625/) 均報 27%。平均數、估計量及對照是否一致待查。此處僅重算比值，未以模擬選定某一數字。
 - Rosuvastatin 併用 ticagrelor 或 fostamatinib、clarithromycin 併用靜脈 midazolam、itraconazole 併用 digoxin 也保留差異。不同試驗、族群、劑量與終點可能導致不同結果，需取得原表及仿單引用文獻。
 
-在 repo 開發環境用下列維護腳本查詢精確健保碼。下列為首批 29 席的示例，後續擴充至 38 席，未擴大已凍結的 MCP 工具介面。輸出的 study_urls 連回 PubMed，sources 連回 TFDA。回傳 clinical_transfer 為 false，缺配對表示未完成對照。上游網址內容日後可能變化。
+在 repo 開發環境用下列維護腳本查詢精確健保碼。下列為首批 29 席的示例，後續擴充至 52 席，未擴大已凍結的 MCP 工具介面。輸出的 study_urls 連回 PubMed，sources 連回 TFDA。回傳 clinical_transfer 為 false，缺配對表示未完成對照。上游網址內容日後可能變化。
 
 ```sh
 python scripts/atc3_product_evidence.py lookup BC21914100
@@ -157,7 +157,7 @@ python scripts/atc3_product_evidence.py lookup BC26216100
 python scripts/atc3_product_evidence.py lookup AC47370417
 ```
 
-第一例可查 losartan 的三項研究對照。第二例保留 AUC 差異。第三例為眼用 erythromycin，停止套用全身性藥品的研究。只給成分或部分代碼時回報錯誤。重播使用 `python scripts/atc3_product_evidence.py capture 收件目錄 新檔.json`。本機收件包括按席次和附件序號命名的 json、raw，PDF 另附 pdftotext 文字。設定 PHARMACY_ATC3_PK_LABELS 可在暫存選測重播。每次更新必須另存並重新核對，禁止單憑詞彙命中發表結論。
+第一例可查 losartan 的三項研究對照。第二例保留 AUC 差異。第三例為眼用 erythromycin，停止套用全身性藥品的研究。只給成分或部分代碼時回報錯誤。重播使用 `python scripts/atc3_product_evidence.py capture 收件目錄 新檔.json --batch pk2`。本機收件包括按席次和附件序號命名的 json、raw，PDF 另附 pdftotext 文字。設定 PHARMACY_ATC3_PK_LABELS 可在暫存選測重播。每次更新必須另存並重新核對，禁止單憑詞彙命中發表結論。
 
 ## 20261231-q3b 研究進度
 
@@ -200,7 +200,7 @@ python scripts/atc3_progress.py report "$d/screen-114.json" q3b-delta.json --fol
 ```sh
 python scripts/atc3_product_evidence.py lookup BC25533100
 python scripts/atc3_product_evidence.py lookup AC47116421
-python scripts/atc3_product_evidence.py capture 收件目錄 增量.json --extension
+python scripts/atc3_product_evidence.py capture 收件目錄 增量.json --batch q3b
 ```
 
 [五項來源差異](architecture/atc3/source-recheck-q3b.json)均再查，全部保持未解。原判讀與追加證據各有圖譜快照。原五篇的全文工具回傳三筆存取提示、一筆缺正文及一筆預覽，均不直接升級為原表。另按 PMID、PMC、表名及 XML 雜湊核對下列兩份原表。
@@ -234,3 +234,27 @@ python scripts/atc3_product_evidence.py capture 收件目錄 增量.json --exten
 d=docs/architecture/atc3
 python scripts/atc3_progress.py report "$d/screen-114.json" r1b-delta.json --follow "$d/follow-114.json" --through 20261231-r1b --prior "$d/progress-114.json"
 ```
+
+## r1b 台灣品項重播
+
+[52 席完整索引](architecture/atc3/product-114-r1b.json)重讀已保存的 35 份仿單及 12 份新增收件。舊版收件時間與檔案雜湊不變。47 份中有 36 份具第 7 節正文、7 份明列目前尚無資訊、2 份未列交互作用標題、2 份為 PDF 文字擷取。正文仍可能誤植，例如 J01D-1 的交互作用章節實際列出感染適應症，停止引用。
+
+[逐席判讀](architecture/atc3/product-114-r1b-review.json)把已檢索夥伴在指定範圍的 109 個詞彙命中分流。分母限候選詞，不能代表已查完仿單所有藥物。相同研究可在雙方產品各自對照。新圖譜要連舊品項一併重播，才看得見後來加入的研究。
+
+| 輸出 | 數量 | 解讀 |
+|---|---:|---|
+| pairs | 61 | 33 項方向對照、22 項條件或端點不同、6 項來源差異 |
+| withheld.pending | 38 | 有直接研究，品項、途徑或研究條件待核 |
+| withheld.unresolved | 8 | 研究有未解差異，保留全部相關 PMID |
+| withheld.no_matched_study | 2 | 本輪沒查到相符的原藥人體研究，保留查詢代碼 |
+
+表格的 withheld 分類為各夥伴的 status 值。12 席有三項以上對照，排除來源差異後剩 9 席，皆限研究導航。第六項[來源差異](architecture/atc3/source-recheck-r1b.json)為 aspirin 與 digoxin，仿單記載腎排除減少，PMID 7116757 的 8 人單次試驗未見變化。PMID 3204049 為貓且另有藥物及飲食介入，PMID 19940604 僅為用藥分布，均不能用於裁定。舊五項追查保留原圖譜快照。
+
+```sh
+python scripts/atc3_product_evidence.py lookup AC373441G0
+python scripts/atc3_product_evidence.py lookup BC22823100
+python scripts/atc3_product_evidence.py lookup BC28235100
+python scripts/atc3_product_evidence.py capture 收件目錄 新檔.json --batch r1b
+```
+
+第一例可查 aspirin 與 probenecid、digoxin 的對照，以及 methotrexate 的兩篇未解研究。第二例 gabapentin 仿單列有 cimetidine 和 probenecid，僅收為待查。第三例 abrocitinib 以游離母藥及兩種活性代謝物的效價調整後總暴露比較四個夥伴。既有研究足以查核端點，無需用合成模型裁定。維護工具的 capture 支援 pk2、q3b 和 r1b，預設 r1b。lookup 採最新完整快照。
