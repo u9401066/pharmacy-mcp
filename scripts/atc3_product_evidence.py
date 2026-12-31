@@ -45,8 +45,9 @@ PREVIOUS = {
     "s16b": "s15b",
     "s17b": "s16b",
     "s18b": "s17b",
+    "s19b": "s18b",
 }
-LATEST = "s18b"
+LATEST = "s19b"
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -729,11 +730,23 @@ def verify_current_links(review, evidence):
             raise ValueError("Prior dispute needs renewed review")
 
 
+GLUCAGON_INSERT = (
+    "衛署菌疫輸字第000735號",
+    "58da3e84bf8bc12f36f7059baff7b8a7b77bcca3a53a6ec7c291966d10b6d62f",
+)
+# Section 3 mentions IV glucose after nonresponse, not IV glucagon for rescue.
+REVIEWED_INDICATION_ROUTES = {
+    GLUCAGON_INSERT: {
+        "severe_hypoglycemia": ["subcutaneous", "intramuscular"],
+        "diagnostic_gastrointestinal_motility": ["intravenous", "intramuscular"],
+    },
+}
 REVIEWED_INJECTION_ROUTES = {
+    GLUCAGON_INSERT: ["subcutaneous", "intramuscular", "intravenous"],
     (
         "內衛藥製字第006513號",
         "2afafe30c2c4ec8cd56243df3e04199a2bd618c377fc5b955082f931c3f5ff1a",
-    ): ["subcutaneous", "intramuscular", "intravenous"]
+    ): ["subcutaneous", "intramuscular", "intravenous"],
 }
 
 
@@ -764,12 +777,13 @@ def screen_routes(row, product_route, partners, screen):
     ):
         raise ValueError("Route screen needs the original product and insert")
     allowed = {product_route}
+    by_use = None
     if product_route == "injection":
         detail = screen.get("injection_route")
         multi = screen.get("injection_routes")
-        routes = REVIEWED_INJECTION_ROUTES.get(
-            (row["permit"], screen.get("administration_sha256"))
-        )
+        key = (row["permit"], screen.get("administration_sha256"))
+        routes = REVIEWED_INJECTION_ROUTES.get(key)
+        by_use = REVIEWED_INDICATION_ROUTES.get(key)
 
         if (
             (
@@ -790,6 +804,8 @@ def screen_routes(row, product_route, partners, screen):
         else:
             product_route = detail
             allowed = {detail}
+    if screen.get("indication_routes") != by_use:
+        raise ValueError("Missing or altered indication-specific routes")
     # Index each PMID once even if multiple arms of one study are eligible.
     expected = {p for ids in partners.values() for p in ids}
     studies = screen["studies"]
@@ -829,7 +845,22 @@ def screen_routes(row, product_route, partners, screen):
             if route in allowed
             else "different_route",
         }
+        if by_use:
+            matches = {
+                indication: "unknown"
+                if route == "unknown"
+                else "mixed_routes"
+                if route == "oral_and_intravenous" and "intravenous" in routes_for_use
+                else "same_route"
+                if route in routes_for_use
+                else "different_route"
+                for indication, routes_for_use in by_use.items()
+            }
+            out[pid]["route_status_by_indication"] = matches
+            if len(set(matches.values())) > 1:
+                out[pid]["status"] = "depends_on_indication"
     return {
+        **({"indication_routes": by_use, "clinical_transfer": False} if by_use else {}),
         "product_route": product_route,
         "studies": out,
         "scope": "route_only",

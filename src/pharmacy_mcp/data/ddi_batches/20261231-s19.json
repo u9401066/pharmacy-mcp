@@ -1,0 +1,610 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s19",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s19-sulfamethoxazole": {
+      "query": "\"sulfamethoxazole\"[ti] AND (rifampin[tiab] OR rifampicin[tiab] OR azithromycin[tiab] OR zidovudine[tiab] OR fluconazole[tiab] OR rifabutin[tiab] OR voriconazole[tiab] OR prednisone[tiab] OR pyrimethamine[tiab] OR pyridoxine[tiab] OR acetylation[tiab]) AND (interaction*[tiab] OR concomitant[tiab] OR coadministration[tiab] OR pretreated[tiab] OR administration[tiab] OR pretreatment[tiab] OR pharmacokinetic*[tiab]) AND (clinical trial[pt] OR randomized controlled trial[pt] OR crossover[tiab] OR volunteers[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "23315355",
+        "11600390",
+        "26732683",
+        "15470330",
+        "1952835",
+        "8787912"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "s19-glucagon-block": {
+      "query": "(glucagon[ti] AND (propranolol[tiab] OR metoprolol[tiab] OR beta-blockade[tiab] OR atenolol[tiab]) AND (infusion[tiab] OR pretreatment[tiab] OR pressure[tiab]) NOT glucagon-like[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 22,
+      "pmids": [
+        "6144498",
+        "6287147",
+        "7911762",
+        "33103603",
+        "3019152",
+        "7021385",
+        "3392382",
+        "4825234",
+        "4153713",
+        "1202424",
+        "3196055",
+        "863812",
+        "2655471",
+        "7004797",
+        "36413",
+        "3287952",
+        "1152673",
+        "187546",
+        "178467",
+        "6763911"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "s19-glucagon": {
+      "query": "\"glucagon\"[ti] AND (atenolol[tiab] OR propranolol[tiab] OR metoprolol[tiab] OR practolol[tiab] OR esmolol[tiab] OR beta-blockade[tiab]) NOT (GLP-1[ti] OR glucagon-like[ti]) AND (clinical trial[pt] OR randomized controlled trial[pt] OR crossover[tiab] OR volunteers[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "1493086",
+        "4153713",
+        "11079278",
+        "33103603",
+        "7004797",
+        "6124653",
+        "6287147",
+        "6147121",
+        "343472"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "s19-methimazole": {
+      "query": "\"methimazole\"[ti] AND (warfarin[tiab] OR theophylline[tiab] OR antipyrine[tiab] OR propranolol[tiab] OR digoxin[tiab] OR prednisolone[tiab]) AND (interaction*[tiab] OR concomitant[tiab] OR coadministration[tiab] OR pretreated[tiab] OR administration[tiab] OR pretreatment[tiab] OR pharmacokinetic*[tiab]) AND (clinical trial[pt] OR randomized controlled trial[pt] OR crossover[tiab] OR volunteers[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "20701025"
+      ],
+      "total": 1,
+      "warnings": []
+    },
+    "s19-clonidine-salt": {
+      "query": "(\"clonidine hydrochloride\"[tiab] AND (interaction*[tiab] OR premedication[tiab] OR pretreatment[tiab] OR coadminist*[tiab])) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 22,
+      "pmids": [
+        "6331336",
+        "8380310",
+        "7802307",
+        "9089669",
+        "41390164"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s19-torasemide": {
+      "query": "\"torasemide\"[ti] AND (digoxin[tiab] OR spironolactone[tiab] OR probenecid[tiab] OR warfarin[tiab] OR indomethacin[tiab] OR clearance[tiab] OR interaction[tiab]) AND (interaction*[tiab] OR concomitant[tiab] OR coadministration[tiab] OR pretreated[tiab] OR administration[tiab] OR pretreatment[tiab] OR pharmacokinetic*[tiab]) AND (clinical trial[pt] OR randomized controlled trial[pt] OR crossover[tiab] OR volunteers[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "9247774",
+        "25636696",
+        "3780835",
+        "3536530",
+        "2076715",
+        "3780836",
+        "3370062",
+        "3536531",
+        "35906901",
+        "7954550",
+        "8435379",
+        "3780837",
+        "2050329",
+        "3285835",
+        "3370064",
+        "7118326"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "s19-tiotropium-arm": {
+      "query": "\"tiotropium\"[tiab] AND (cimetidine[tiab] OR olodaterol[tiab] OR salmeterol[tiab] OR formoterol[tiab] OR indacaterol[tiab]) AND (pharmacokinetic*[tiab] OR interactions[tiab] OR concomitant[tiab] OR pretreatment[tiab] OR coadministration[tiab] OR co-administ*[tiab] OR exposure[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "39186816",
+        "32916296",
+        "30655277",
+        "28424359",
+        "18760583",
+        "28665534",
+        "18251761",
+        "28061907",
+        "31496678",
+        "27812637",
+        "28821260",
+        "20303247",
+        "32678719",
+        "25956072",
+        "23875741",
+        "27552524",
+        "20580216",
+        "19892540"
+      ],
+      "total": 92,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "26732683": {
+      "pmid": "26732683",
+      "title": "Pharmacokinetics of mefloquine and its effect on sulfamethoxazole and trimethoprim steady-state blood levels in intermittent preventive treatment (IPTp) of pregnant HIV-infected women in Kenya.",
+      "year": "2016",
+      "doi": "10.1186/s12936-015-1049-9",
+      "abstract_sha256": "8d15ef498d669ddf2d0e40c87e7d9fc443a34fb06e524b673e952474a47507bd",
+      "pmcid": "PMC4700759"
+    },
+    "15470330": {
+      "pmid": "15470330",
+      "title": "The effect of clarithromycin, fluconazole, and rifabutin on sulfamethoxazole hydroxylamine formation in individuals with human immunodeficiency virus infection (AACTG 283).",
+      "year": "2004",
+      "doi": "10.1016/j.clpt.2004.06.002",
+      "abstract_sha256": "39f230d408f19c82635508d6c471c10dcd3f748d282aafc2f346e58fff1820cc"
+    },
+    "3019152": {
+      "pmid": "3019152",
+      "title": "Beta-adrenergic contribution to glucagon-induced glucose production and insulin secretion in uremia.",
+      "year": "1986",
+      "doi": "10.1152/ajpendo.1986.251.3.E322",
+      "abstract_sha256": "c32dea56664a47918bf9edb3bdabfadde47663b19be659dfacae6d2b58f34398"
+    },
+    "33103603": {
+      "pmid": "33103603",
+      "title": "High-Dose Glucagon Has Hemodynamic Effects Regardless of Cardiac Beta-Adrenoceptor Blockade: A Randomized Clinical Trial.",
+      "year": "2020",
+      "doi": "10.1161/JAHA.120.016828",
+      "abstract_sha256": "8608c07ecef06b791c5ce166f57c20fbfea4825bf92086256d07970b6cabd688",
+      "pmcid": "PMC7763418"
+    },
+    "11079278": {
+      "pmid": "11079278",
+      "title": "Effect of intravenous metoprolol or intravenous metoprolol plus glucagon on dobutamine-induced myocardial ischemia.",
+      "year": "2000",
+      "doi": "10.1592/phco.20.17.1303.34888",
+      "abstract_sha256": "9a396749d300648c4ba2aacbd7273f0cc79b9826057c0f6ca8ec093580d5cf6d"
+    },
+    "20701025": {
+      "pmid": "20701025",
+      "title": "[Pharmacokinetics of digoxin in hyperthyroidism. Effect of methimazole].",
+      "year": "2010",
+      "doi": null,
+      "abstract_sha256": "7fb34a79a891fd875b3dccfce2cfe2641b06e413afd41cdf596e9b59cfa21596"
+    },
+    "8380310": {
+      "pmid": "8380310",
+      "title": "Effects of estrogen on growth hormone following clonidine stimulation.",
+      "year": "1993",
+      "doi": "10.1001/archpedi.1993.02160250065019",
+      "abstract_sha256": "667680d9b39199fed56281a5c51d65e0df99320f9a8b40b5056ea1d092835240"
+    },
+    "25636696": {
+      "pmid": "25636696",
+      "title": "Assessing pharmacokinetic interactions between the sodium glucose cotransporter 2 inhibitor empagliflozin and hydrochlorothiazide or torasemide in patients with type 2 diabetes mellitus: a randomized, open-label, crossover study.",
+      "year": "2015",
+      "doi": "10.1016/j.clinthera.2014.12.018",
+      "abstract_sha256": "40b438cb0e051d4d28b15840907427fa4b0cb4b40151c8d5daa6a8e9d7098353"
+    },
+    "23315355": {
+      "pmid": "23315355",
+      "title": "Pharmacokinetic study of azithromycin with fluconazole and cotrimoxazole (trimethoprim-sulfamethoxazole) in healthy volunteers.",
+      "year": "2000",
+      "doi": "10.2165/00044011-200020020-00008",
+      "abstract_sha256": "6ece1701dc9f02c712703d33515d04fc0193738e1ca6a88e5ca5cede90850001"
+    },
+    "28665534": {
+      "pmid": "28665534",
+      "title": "Bronchoprotective tolerance with indacaterol is not modified by concomitant tiotropium in persistent asthma.",
+      "year": "2017",
+      "doi": "10.1111/cea.12972",
+      "abstract_sha256": "b61994d28f063b575c9d6cdeb7751b2ff5eb4e279d026b2c4e8d263833daa117"
+    },
+    "7802307": {
+      "pmid": "7802307",
+      "title": "Postoperative analgesia after co-administration of clonidine and morphine by the intrathecal route in patients undergoing hip replacement.",
+      "year": "1995",
+      "doi": "10.1097/00000539-199501000-00015",
+      "abstract_sha256": "c150ee60af896e8d58bd8b532fdb9310f93cbdcf5dca0e9d3822733364e55816"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "mefloquine",
+        "sulfamethoxazole"
+      ],
+      "searches": [
+        "s19-sulfamethoxazole"
+      ],
+      "findings": [
+        {
+          "pmid": "26732683",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady state sulfamethoxazole concentration under trimethoprim prophylaxis",
+          "direction": "decreased",
+          "observation": "124 名感染 HIV 的懷孕受試者，固定 sulfamethoxazole/trimethoprim 預防療程下雙盲比較 mefloquine 與安慰劑。72 人每月接受一次 mefloquine 15 mg/kg 共三次，sulfamethoxazole 濃度較安慰劑低 53%，28 天恢復，trimethoprim 未見顯著差異。不能外推單方或眼用製劑，也不能由住院數推定抗菌保護。",
+          "pathways": [],
+          "measurements": {
+            "n": 124.0,
+            "mefloquine_n": 72.0,
+            "concentration_decrease_pct": 53.0,
+            "recovery_day": 28.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifabutin",
+        "sulfamethoxazole"
+      ],
+      "searches": [
+        "s19-sulfamethoxazole"
+      ],
+      "findings": [
+        {
+          "pmid": "15470330",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "hydroxylamine metabolite AUC with trimethoprim background",
+          "direction": "increased",
+          "observation": "AACTG 283 A 部九名 HIV-1 感染者，固定每日 sulfamethoxazole 800 mg 加 trimethoprim 160 mg。隨機順序各兩週加入不同藥物。只加 rifabutin 300 mg/日，羥胺代謝物 AUC、24 小時尿排出比例、生成清除率各升 55%、45%、53%。再併 fluconazole 的三者則較基線各降 21%、37%、46%。此為代謝物終點，不能換算毒性發生率。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "metabolite_auc_increase_pct": 55.0,
+            "urine_increase_pct": 45.0,
+            "formation_increase_pct": 53.0,
+            "triple_metabolite_auc_decrease_pct": 21.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clarithromycin",
+        "sulfamethoxazole"
+      ],
+      "searches": [
+        "s19-sulfamethoxazole"
+      ],
+      "findings": [
+        {
+          "pmid": "15470330",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "hydroxylamine production during co-trimoxazole treatment",
+          "direction": "reported",
+          "observation": "AACTG 283 B 部 12 名 HIV-1 感染者，固定每日 sulfamethoxazole 800 mg 加 trimethoprim 160 mg，隨機順序各兩週加藥。作者報告 clarithromycin 500 mg 每日兩次整體未改變羥胺生成，摘要未列數值與區間。不能推論單方母藥或不良反應。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "period_days": 14.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "propranolol",
+        "glucagon"
+      ],
+      "searches": [
+        "s19-glucagon-block"
+      ],
+      "findings": [
+        {
+          "pmid": "3019152",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "glucose production response to glucagon during beta blockade",
+          "direction": "mixed",
+          "observation": "五名尿毒症患者在血液透析後 24 小時及七名正常對照，以逐級輸注 glucagon 比較合用 propranolol 或生理食鹽水。尿毒症組在 6 至 18 ng/kg/min 時葡萄糖生成反應減弱 14% 至 24%，正常組無同樣影響。限此腎功能與輸注情境，不能等同急救注射。",
+          "pathways": [],
+          "measurements": {
+            "uremic_n": 5.0,
+            "control_n": 7.0,
+            "hours_since_dialysis": 24.0,
+            "decrease_min_pct": 14.0,
+            "decrease_max_pct": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "esmolol",
+        "glucagon"
+      ],
+      "searches": [
+        "s19-glucagon"
+      ],
+      "findings": [
+        {
+          "pmid": "33103603",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "hemodynamic response to intravenous glucagon with or without esmolol",
+          "direction": "reported",
+          "observation": "十名健康男性隨機五日交叉，靜脈 glucagon 50 μg/kg 兩分鐘推注，比較有無 esmolol。無阻斷組相對生理食鹽水，五分鐘心率平均升 13 次/分（95% CI 8 至 18）。阻斷組作者稱反應相似，未報兩組間效應量。健康人試驗不能估算中毒患者的效果。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "minutes": 5.0,
+            "unblocked_hr_increase": 13.0,
+            "unblocked_ci_lo": 8.0,
+            "unblocked_ci_hi": 18.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "glucagon",
+        "metoprolol"
+      ],
+      "searches": [
+        "s19-glucagon"
+      ],
+      "findings": [
+        {
+          "pmid": "11079278",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "peak heart rate during dobutamine stress testing",
+          "direction": "no_significant_change",
+          "observation": "22 名已有可逆灌流缺損者，隨機雙盲 dobutamine 負荷試驗。靜脈 metoprolol 與再加靜脈 glucagon 1 mg 相對未處理對照的最高心率各低 31% 及 29%。兩用藥條件間未見顯著差異，不能推定 glucagon 能充分抵銷檢查干擾。",
+          "pathways": [],
+          "measurements": {
+            "n": 22.0,
+            "glucagon_mg": 1.0,
+            "metoprolol_decrease_pct": 31.0,
+            "combined_decrease_pct": 29.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "methimazole",
+        "digoxin"
+      ],
+      "searches": [
+        "s19-methimazole"
+      ],
+      "findings": [
+        {
+          "pmid": "20701025",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single dose digoxin pharmacokinetics in hyperthyroidism",
+          "direction": "reported",
+          "observation": "28 名甲狀腺機能亢進患者及 15 名健康對照，12 名患者另評估同時給 methimazole 和單次口服 digoxin。作者未觀察到同時給藥影響藥動。甲亢病人血清濃度和 AUC 較低、半衰期較短，疾病狀態與併藥效應須分開。",
+          "pathways": [],
+          "measurements": {
+            "hyperthyroidism_n": 28.0,
+            "control_n": 15.0,
+            "simultaneous_n": 12.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "estrogen conjugated",
+        "clonidine hcl"
+      ],
+      "searches": [
+        "s19-clonidine-salt"
+      ],
+      "findings": [
+        {
+          "pmid": "8380310",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "growth hormone response after estrogen priming in children",
+          "direction": "no_significant_change",
+          "observation": "73 名生長問題兒童隨機分組，口服 clonidine hydrochloride 5 μg/kg，前夜與當晨各用 conjugated estrogen 2.5 mg 或不預處理。分析生長激素足夠的 65 人，基線、60 與 90 分鐘平均濃度無顯著差異。另述 49 人不併入隨機組。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 73.0,
+            "analyzed_n": 65.0,
+            "excluded_n": 8.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "empagliflozin",
+        "hydrochlorothiazide"
+      ],
+      "searches": [
+        "s19-torasemide"
+      ],
+      "findings": [
+        {
+          "pmid": "25636696",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady state diuretic AUC during a dosing interval and peak",
+          "direction": "reported",
+          "observation": "第二型糖尿病 22 人隨機開放交叉 NCT01276288，分組比較每日 hydrochlorothiazide 25 mg 單用或加 empagliflozin 每日 25 mg 五天。利尿劑穩態給藥間隔 AUC 比 0.963（90% CI 0.891 至 1.04），峰值比 1.018（0.886 至 1.169）。empagliflozin 對應比值 1.071 及 1.028。各在預設範圍內，不能排除血容量或血壓影響。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 22.0,
+            "diuretic_mg": 25.0,
+            "auc_ratio": 0.963,
+            "auc_lo": 0.891,
+            "auc_hi": 1.04,
+            "cmax_ratio": 1.018,
+            "cmax_lo": 0.886,
+            "cmax_hi": 1.169,
+            "empagliflozin_auc_ratio": 1.071,
+            "empagliflozin_cmax_ratio": 1.028
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "empagliflozin",
+        "torsemide"
+      ],
+      "searches": [
+        "s19-torasemide"
+      ],
+      "findings": [
+        {
+          "pmid": "25636696",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady state diuretic AUC during a dosing interval and peak",
+          "direction": "reported",
+          "observation": "第二型糖尿病 22 人隨機開放交叉 NCT01276288，分組比較每日 torsemide 5 mg 單用或加 empagliflozin 每日 25 mg 五天。利尿劑穩態給藥間隔 AUC 比 1.014（90% CI 0.991 至 1.039），峰值比 1.044（0.938 至 1.163）。empagliflozin 對應比值 1.078 及 1.075。各在預設範圍內，不能排除血容量或血壓影響。文中作 torasemide。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 22.0,
+            "diuretic_mg": 5.0,
+            "auc_ratio": 1.014,
+            "auc_lo": 0.991,
+            "auc_hi": 1.039,
+            "cmax_ratio": 1.044,
+            "cmax_lo": 0.938,
+            "cmax_hi": 1.163,
+            "empagliflozin_auc_ratio": 1.078,
+            "empagliflozin_cmax_ratio": 1.075
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "azithromycin",
+        "co-trimoxazole"
+      ],
+      "searches": [
+        "s19-sulfamethoxazole"
+      ],
+      "findings": [
+        {
+          "pmid": "23315355",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "co-trimoxazole peak and exposure in healthy volunteers",
+          "direction": "reported",
+          "observation": "24 名健康受試者開放隨機試驗。作者未見 azithromycin 影響 co-trimoxazole 峰值與暴露量。未列各成分比較區間，保留複方，不拆成兩組。另有獨立 fluconazole 試驗。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "azithromycin",
+        "fluconazole"
+      ],
+      "searches": [
+        "s19-sulfamethoxazole"
+      ],
+      "findings": [
+        {
+          "pmid": "23315355",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "reciprocal exposure in the independent fluconazole study",
+          "direction": "reported",
+          "observation": "18 名健康受試者開放隨機試驗，合用 azithromycin 時 fluconazole 峰值和暴露未見改變。反向比較亦未見顯著改變。原摘要未列區間，不能據藥動結果排除其他風險。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tiotropium",
+        "indacaterol"
+      ],
+      "searches": [
+        "s19-tiotropium-arm"
+      ],
+      "findings": [
+        {
+          "pmid": "28665534",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "mannitol sensitivity and reactivity with background inhaled corticosteroid",
+          "direction": "no_significant_change",
+          "observation": "14 名非吸菸氣喘受試者開放隨機交叉，吸入皮質類固醇與 indacaterol 固定背景下加或不加 tiotropium，追蹤四週。首次與末次給藥後谷期進行 mannitol 激發，兩組敏感度及反應性無顯著差異。各組內單次和長期比較不能當成組間差。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "weeks": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clonidine hcl",
+        "morphine sulfate"
+      ],
+      "searches": [
+        "s19-clonidine-salt"
+      ],
+      "findings": [
+        {
+          "pmid": "7802307",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "postoperative arterial pressure and analgesic requirement after intrathecal add-on",
+          "direction": "mixed",
+          "observation": "90 名髖關節置換患者在 bupivacaine 脊髓麻醉下比較鞘內 clonidine hydrochloride 75 μg 加 morphine sulfate 0.5 mg、單給 morphine 與生理食鹽水。合用組術後 2 至 5 小時平均動脈壓低於另兩組，P < 0.001。術後 24 小時自控 morphine 需求量中位數依序為 5、7、28 mg，合用與 morphine 組間未見顯著差異。不能量化協同作用。",
+          "pathways": [],
+          "measurements": {
+            "n": 90.0,
+            "combined_mg": 5.0,
+            "morphine_alone_mg": 7.0,
+            "saline_mg": 28.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

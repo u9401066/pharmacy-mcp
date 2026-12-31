@@ -186,6 +186,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s16", ("s16", "s16b"), 59, 28),
         ("s17", ("s17", "s17b"), 57, 19),
         ("s18", ("s18", "s18b"), 51, 14),
+        ("s19", ("s19", "s19b"), 61, 12),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -844,3 +845,52 @@ def test_s18_replay_fulltext_attempts_and_distinct_xml_tables():
                 point, lo, hi = (data[metric + "_" + k] for k in ("ratio", "lo", "hi"))
                 ratios = re.findall(r"(\d+\.\d+) \((\d+\.\d+), (\d+\.\d+)\)", text)
                 assert (point, lo, hi) in [tuple(map(float, v)) for v in ratios]
+
+
+def test_s19_preserve_seats_and_exclude_supplemental_observations():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-s19b.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for field in ("receipts_sha256", "follow_sha256"):
+        current[field] = prior[field]
+    assert M["delta"](prior, current) == patch
+    seats = current["counts"]["seats"]
+    assert seats["n"] == 459 and seats["field_match_and_3"] == 129
+    assert seats["after"] == {"at_least_1": 230, "at_least_3": 195}
+    e = current["evidence"]
+    assert e["GLUCAGON"]["after"] == {
+        "propranolol": ["3019152"],
+        "esmolol": ["33103603"],
+        "metoprolol": ["11079278"],
+    }
+    smx = e["SULFAMETHOXAZOLE"]["after"]
+    assert len(smx) == 5 and smx["rifabutin"] == smx["clarithromycin"] == ["15470330"]
+    assert current["counts"]["names"]["after"]["at_least_3"] == 180
+    assert current["counts"]["supplement"]["after"]["at_least_3"] == 10
+
+
+def test_s19_salt_requests_leave_unverified_formulations_open():
+    log = READ(ROOT / "s19-access.json")["papers"]
+    assert len(log) == 13
+    assert {p for p, d in log.items() if d["result"] == "xml"} == {
+        "29171020",
+        "29870591",
+    }
+    for pid, d in log.items():
+        assert d["limits"] and d["next_step"]
+        if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            source = Path(cache) / "hits" / (d["search"] + ".json")
+            assert M["sha"](source) == d["search_sha256"]
+            assert any(
+                i["pmid"] == pid and i["pmc_id"] == d["pmcid"]
+                for i in READ(source)["items"]
+            )
+            if d["result"] == "xml":
+                assert (
+                    M["sha"](Path(cache) / "review" / (d["pmcid"] + ".xml"))
+                    == d["xml_sha256"]
+                )

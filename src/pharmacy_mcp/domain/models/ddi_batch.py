@@ -472,6 +472,65 @@ class Decision(StrictRecord):
     new: bool = False
 
 
+class StudyCondition(StrictRecord):
+    """Bind additional interpretation to one existing observation and its source."""
+
+    pair: tuple[Text, Text]
+    pmid: PMID
+    endpoint: Text
+    locator: Text
+    source_sha256: Hash
+    index_drug: Text
+    measured_entity: Literal[
+        "parent", "metabolite", "parent_and_metabolite", "physiologic_response"
+    ]
+    metabolite: Text | None = None
+    documented_background: list[Text] | None = Field(default=None, min_length=1)
+    population: Text
+    limits: Text
+    clinical_transfer: Literal[False] = False
+
+    @model_validator(mode="after")
+    def check_scope(self) -> Self:
+        names = [*self.pair, *(self.documented_background or [])]
+        if (
+            self.index_drug not in self.pair
+            or len(names) != len(set(names))
+            or any(n != n.casefold() for n in names)
+            or (self.measured_entity in ("metabolite", "parent_and_metabolite"))
+            != bool(self.metabolite)
+        ):
+            raise ValueError("Invalid study population or analyte scope")
+        return self
+
+    def attach(self, reports: Record, batch_id: str) -> None:
+        trace = reports["traces"].get(tuple(sorted(self.pair)), {})
+        matches = [
+            f
+            for f in trace.get("findings", [])
+            if (f["pmid"], f["endpoint"], f["locator"])
+            == (self.pmid, self.endpoint, self.locator)
+        ]
+        source = reports["research"].get(self.pmid, {})
+        digest = "abstract_sha256" if self.locator == "abstract" else "xml_sha256"
+        if (
+            len(matches) != 1
+            or "study_condition" in matches[0]
+            or self.source_sha256 != source.get(digest)
+        ):
+            raise ValueError(
+                "Study condition needs one unannotated observation and matching source"
+            )
+        matches[0]["study_condition"] = dict(
+            self.model_dump(
+                mode="json",
+                exclude={"pair", "pmid", "endpoint", "locator"},
+                exclude_none=True,
+            ),
+            batch=batch_id,
+        )
+
+
 class EvidenceBatch(StrictRecord):
     version: Literal["ddi-batch/1"]
     batch_id: str = Field(pattern=r"^[0-9]{8}-[a-z0-9-]{1,60}$")
@@ -480,6 +539,7 @@ class EvidenceBatch(StrictRecord):
     searches: dict[str, Search]
     papers: dict[PMID, Paper]
     decisions: list[Decision] = Field(min_length=1)
+    conditions: list[StudyCondition] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def check_links(self) -> Self:
@@ -671,6 +731,11 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                 obj["locator"] = course.sections
                 obj["statin_time_course"] = course.model_dump(mode="json")
                 reports["research"][finding.pmid]["checked"] = "fulltext_section"
-            if obj not in trace["findings"]:
+            if all(
+                obj != {k: v for k, v in prior_f.items() if k != "study_condition"}
+                for prior_f in trace["findings"]
+            ):
                 trace["findings"].append(obj)
+    for condition in batch.conditions:
+        condition.attach(reports, batch.batch_id)
     reports["retrieved_on"] = max(reports["retrieved_on"], batch.observed.isoformat())

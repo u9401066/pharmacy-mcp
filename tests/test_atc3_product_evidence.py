@@ -1419,3 +1419,38 @@ def test_s18_aliases_require_composition_and_all_three_injection_routes():
     bad["seats"]["A07E-2"]["ingredient_review"]["registered"] = ["MESALAZINE"]
     with pytest.raises(ValueError, match="Unverified ingredient"):
         M["extend_review"](bad, batch="s18b")
+
+
+def test_s19_glucagon_routes_are_indication_specific():
+    _, path, review = M["locations"]("s19b")
+    cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
+    if cache:
+        assert M["capture"](Path(cache), "s19b") == M["read"](path)
+    doc = M["read"](review)
+    index, notes = M["extend_review"](doc, Path(cache) if cache else None, "s19b")
+    assert index["snapshot"] == load_graph("20261231-s19b").snapshot
+    assert len(notes["seats"]) == 195
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 253
+    assert sum(len(v["captures"]) for v in index["records"].values()) == 194
+    screen = M["lookup"]("KC00735209")["route_screen"]
+    assert not screen["clinical_transfer"]
+    assert screen["studies"]["3019152"]["status"] == "unknown"
+    for pid in ["11079278", "33103603"]:
+        study = screen["studies"][pid]
+        assert study["status"] == "depends_on_indication"
+        assert study["route_status_by_indication"] == {
+            "severe_hypoglycemia": "different_route",
+            "diagnostic_gastrointestinal_motility": "same_route",
+        }
+    bad = deepcopy(doc)
+    bad["route_screens"]["H04A-1"]["indication_routes"]["severe_hypoglycemia"].append(
+        "intravenous"
+    )
+    with pytest.raises(ValueError, match="indication-specific"):
+        M["extend_review"](bad, batch="s19b")
+    for seat, status in [("J01E-2", "same_route"), ("S01A-1", "different_route")]:
+        row = notes["seats"][seat]
+        assert not row["pairs"]
+        studies = row["route_screen"]["studies"]
+        assert studies["24868146"]["status"] == status
+        assert studies["15470330"]["status"] == "unknown"

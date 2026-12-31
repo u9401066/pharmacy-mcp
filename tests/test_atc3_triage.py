@@ -340,3 +340,21 @@ def test_s18_recheck_all_ten_names_and_keep_search_leads_separate():
     doc["records"]["SILODOSIN"]["searches"] = {"s18-clotrimazole": []}
     with pytest.raises(ValueError, match="false zero"):
         M["last_partner"](*paths, doc)
+
+
+def test_s19_recheck_eleven_names_and_leave_ten_open():
+    patch = ROOT / "progress-114-s19b.json"
+    queue = M["read"](ROOT / "triage-114-s19b.json")
+    assert queue["patch_sha256"] == M["sha"](patch)
+    assert (queue["seats"], queue["names"]) == (264, 256)
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["queue"](patch, Path(cache)) == queue
+    paths = (ROOT / "progress-114-s18b.json", patch, ROOT / "s19-receipts.json")
+    doc = M["read"](ROOT / "last-partner-s19b.json")
+    remaining = M["last_partner"](*paths, doc)
+    assert len(remaining) == 10 and doc["records"].keys() - remaining.keys() == {
+        "SULFAMETHOXAZOLE"
+    }
+    doc["records"]["SULFAMETHOXAZOLE"]["added"] = ["rifabutin"]
+    with pytest.raises(ValueError):
+        M["last_partner"](*paths, doc)

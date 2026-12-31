@@ -1,0 +1,130 @@
+{
+  "index_sha256": "cd5f2d4cc4f830585664bb3e78ae4fd591f3a9354a74e91504a09272507535a6",
+  "prior_sha256": "46b3b192efda2287814491513555cec80e0db80292d61ad0bb5fa24e63f4eb64",
+  "seats": {
+    "J02A-2": {
+      "code": "BC21779100",
+      "permit": "衛署藥輸字第021779號",
+      "form": "膠囊劑",
+      "ingredient": "FLUCONAZOLE 50 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "53620500a120e636cb4624c83c48d204b191002abc9cb673d89d813d05cf0c5d",
+      "section_sha256": "dd754036512237b5ab1486531eb21f9872d16d4f5f59ec0cca0c74047998ee99",
+      "pairs": {
+        "azithromycin": {
+          "pmid": "23315355",
+          "pmids": [
+            "23315355"
+          ],
+          "status": "direction_only",
+          "limits": "仿單第 7 節列 18 名健康受試者單次口服 azithromycin 1200 mg 與 fluconazole 800 mg，未見顯著藥動交互作用。摘要同列 18 人和雙向藥動結果，未列劑量及區間，無法確認同一試驗或排除心律風險。",
+          "locator": "7",
+          "section_sha256": "dd754036512237b5ab1486531eb21f9872d16d4f5f59ec0cca0c74047998ee99"
+        }
+      }
+    },
+    "H04A-1": {
+      "route": "injection",
+      "next_step": "第 1 節為鹽酸鹽型式的昇糖素 1 mg，第 7 節警示 beta-blocker 類可能短暫升高脈搏和血壓，未具名三種研究藥物。查個別藥物、透析條件及臨床用途。第 3 節低血糖無反應時靜脈給的是葡萄糖。",
+      "pairs": {}
+    },
+    "J01E-2": {
+      "route": "oral",
+      "next_step": "單方口服 500 mg。第 7 節無資訊。追查相同單方、劑型及途徑的比較，不將固定 trimethoprim 背景或代謝物結果外推。",
+      "pairs": {}
+    },
+    "S01A-1": {
+      "route": "ophthalmic",
+      "next_step": "單方點眼 40 mg/mL，ATC 欄仍有差異。第 7 節無資訊。追查相同單方、劑型及途徑的比較，不將固定 trimethoprim 背景或代謝物結果外推。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "H04A-1": {
+      "code": "KC00735209",
+      "source_sha256s": [
+        "baad68c023e260dd20a3187974fc4ddbd1582d54c34e99be8dd27024c5e47281"
+      ],
+      "studies": {
+        "3019152": {
+          "route": "unknown",
+          "basis": "僅明載逐級輸注，未指明途徑。"
+        },
+        "11079278": {
+          "route": "intravenous",
+          "basis": "負荷試驗靜脈給予 glucagon 1 mg。"
+        },
+        "33103603": {
+          "route": "intravenous",
+          "basis": "健康男性靜脈給予 glucagon，限血流動力試驗。"
+        }
+      },
+      "injection_routes": [
+        "subcutaneous",
+        "intramuscular",
+        "intravenous"
+      ],
+      "administration_sha256": "58da3e84bf8bc12f36f7059baff7b8a7b77bcca3a53a6ec7c291966d10b6d62f",
+      "indication_routes": {
+        "severe_hypoglycemia": [
+          "subcutaneous",
+          "intramuscular"
+        ],
+        "diagnostic_gastrointestinal_motility": [
+          "intravenous",
+          "intramuscular"
+        ]
+      }
+    },
+    "J01E-2": {
+      "code": "AC26205100",
+      "source_sha256s": [
+        "037ddeaf563cc6c529b1dd261f5086db5909e75db3f1b9240d51f959da3ba821"
+      ],
+      "studies": {
+        "8653996": {
+          "route": "unknown",
+          "basis": "摘要未明示 sulfamethoxazole 途徑，分開清除率與羥胺暴露。"
+        },
+        "24868146": {
+          "route": "oral",
+          "basis": "口服 sulfamethoxazole 與 trimethoprim，表 5 只列前者。"
+        },
+        "26732683": {
+          "route": "unknown",
+          "basis": "固定複方預防療程，摘要未明示途徑。"
+        },
+        "15470330": {
+          "route": "unknown",
+          "basis": "固定複方，限羥胺，未明示途徑。"
+        }
+      }
+    },
+    "S01A-1": {
+      "code": "AC45960435",
+      "source_sha256s": [
+        "c992e07d045eb038b2251ace5773dfc063d128cbdecf3b681bd73cf16b308842"
+      ],
+      "studies": {
+        "8653996": {
+          "route": "unknown",
+          "basis": "摘要未明示 sulfamethoxazole 途徑，分開清除率與羥胺暴露。"
+        },
+        "24868146": {
+          "route": "oral",
+          "basis": "口服 sulfamethoxazole 與 trimethoprim，表 5 只列前者。"
+        },
+        "26732683": {
+          "route": "unknown",
+          "basis": "固定複方預防療程，摘要未明示途徑。"
+        },
+        "15470330": {
+          "route": "unknown",
+          "basis": "固定複方，限羥胺，未明示途徑。"
+        }
+      }
+    }
+  }
+}

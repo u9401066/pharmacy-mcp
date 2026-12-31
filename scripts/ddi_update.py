@@ -513,7 +513,9 @@ def verify_psychomotor(path, context):
         raise ValueError("Wrong psychomotor source or observation window")
 
 
-def pack(cache: Path, review: Path, output: Path) -> None:
+def pack(
+    cache: Path, review: Path, output: Path, conditions: Path | None = None
+) -> None:
     from pharmacy_mcp.domain.models.ddi_batch import EvidenceBatch, apply_batch
     from pharmacy_mcp.infrastructure.providers.ddi import load_graph
 
@@ -601,6 +603,7 @@ def pack(cache: Path, review: Path, output: Path) -> None:
             "searches": searches,
             "papers": papers,
             "decisions": decisions,
+            "conditions": json.loads(conditions.read_text()) if conditions else [],
         }
     )
     from pharmacy_mcp.domain.models.ddi import DDIGraph
@@ -650,6 +653,11 @@ def main() -> None:
     b = sub.add_parser("pack")
     b.add_argument("cache", type=Path)
     b.add_argument("review", type=Path)
+    b.add_argument(
+        "--conditions",
+        type=Path,
+        help="Reviewed study conditions bound to original source hashes",
+    )
     b.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.command == "review-queue":
@@ -670,7 +678,7 @@ def main() -> None:
     elif args.command == "collect":
         asyncio.run(collect(json.loads(args.plan.read_text()), args.cache))
     else:
-        pack(args.cache, args.review, args.output)
+        pack(args.cache, args.review, args.output, args.conditions)
 
 
 if __name__ == "__main__":

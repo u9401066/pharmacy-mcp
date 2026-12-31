@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/architecture/atc3"
 BEFORE = "20261215-azole-statin"
-AFTER = "20261231-s18b"
+AFTER = "20261231-s19b"
 DIRECT = {
     "human_pk",
     "human_pk_pd",

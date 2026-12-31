@@ -1,0 +1,279 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s19b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s19-glucagon-gh": {
+      "query": "(glucagon[ti] AND (propranolol[ti] OR betaxolol[ti] OR atenolol[ti] OR pindolol[ti]) AND hasabstract[text]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 22,
+      "pmids": [
+        "6147121",
+        "3392382",
+        "578617",
+        "6384249",
+        "6329569",
+        "403115",
+        "1152673",
+        "1173985",
+        "218419",
+        "973778",
+        "6763911",
+        "2694115",
+        "3964363",
+        "7253755",
+        "114972"
+      ],
+      "total": 15,
+      "warnings": []
+    },
+    "s19-sulfamethoxazole": {
+      "query": "\"sulfamethoxazole\"[ti] AND (rifampin[tiab] OR rifampicin[tiab] OR azithromycin[tiab] OR zidovudine[tiab] OR fluconazole[tiab] OR rifabutin[tiab] OR voriconazole[tiab] OR prednisone[tiab] OR pyrimethamine[tiab] OR pyridoxine[tiab] OR acetylation[tiab]) AND (interaction*[tiab] OR concomitant[tiab] OR coadministration[tiab] OR pretreated[tiab] OR administration[tiab] OR pretreatment[tiab] OR pharmacokinetic*[tiab]) AND (clinical trial[pt] OR randomized controlled trial[pt] OR crossover[tiab] OR volunteers[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "23315355",
+        "11600390",
+        "26732683",
+        "15470330",
+        "1952835",
+        "8787912"
+      ],
+      "total": 6,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "6329569": {
+      "pmid": "6329569",
+      "title": "Effects of propranolol and hemodialysis on the response of glucose, insulin, C-peptide and cyclic AMP to glucagon challenge.",
+      "year": "1984",
+      "doi": null,
+      "abstract_sha256": "ebd72ce48c712f7a9070800b16cb070f26501c2c9fe15ef9bc75b4af904fe49f"
+    },
+    "15470330": {
+      "pmid": "15470330",
+      "title": "The effect of clarithromycin, fluconazole, and rifabutin on sulfamethoxazole hydroxylamine formation in individuals with human immunodeficiency virus infection (AACTG 283).",
+      "year": "2004",
+      "doi": "10.1016/j.clpt.2004.06.002",
+      "abstract_sha256": "39f230d408f19c82635508d6c471c10dcd3f748d282aafc2f346e58fff1820cc"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "propranolol",
+        "glucagon"
+      ],
+      "searches": [
+        "s19-glucagon-gh"
+      ],
+      "findings": [
+        {
+          "pmid": "6329569",
+          "design": "observational",
+          "relation": "different_regimen",
+          "endpoint": "glucose response before and after hemodialysis",
+          "direction": "decreased",
+          "observation": "血液透析患者使用與未用 propranolol 各八人。透析前後接受 glucagon 刺激，propranolol 組葡萄糖反應較低，cAMP 反應相似。非隨機分組，摘要未載給藥途徑及差值。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "per_group_n": 8.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "fluconazole",
+        "sulfamethoxazole"
+      ],
+      "searches": [
+        "s19-sulfamethoxazole"
+      ],
+      "findings": [
+        {
+          "pmid": "15470330",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "hydroxylamine AUC on fixed trimethoprim background",
+          "direction": "decreased",
+          "observation": "AACTG 283 A 部九人以固定 co-trimoxazole 背景併 fluconazole 每日 200 mg 兩週，羥胺 AUC 降低 37%，24 小時尿排出比例降 53%，生成清除率降 61%。另加 rifabutin 的變化幅度不同。不能從羥胺推定母藥或臨床毒性。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "metabolite_auc_decrease_pct": 37.0,
+            "urine_decrease_pct": 53.0,
+            "formation_decrease_pct": 61.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "fluconazole",
+        "sulfamethoxazole"
+      ],
+      "pmid": "8653996",
+      "endpoint": "hydroxylamine metabolite formation and parent clearance",
+      "locator": "abstract",
+      "source_sha256": "3aaf222d154cb771512ec9b39d05ace2b416360ffb982c1eb0025721acdaeaa7",
+      "index_drug": "sulfamethoxazole",
+      "measured_entity": "parent_and_metabolite",
+      "metabolite": "sulfamethoxazole hydroxylamine",
+      "population": "六名健康志願者",
+      "limits": "母藥清除率與代謝物 AUC 分列。摘要未明示其他併藥及途徑。"
+    },
+    {
+      "pair": [
+        "mesalazine",
+        "sulfamethoxazole"
+      ],
+      "pmid": "24868146",
+      "endpoint": "sulfamethoxazole steady state peak and AUC with oral MMX mesalamine",
+      "locator": "Table 5",
+      "source_sha256": "7e78ebb451f299c31522f433101645414dc58ddeacb7d4f48a0e74d73288d4b5",
+      "index_drug": "sulfamethoxazole",
+      "measured_entity": "parent",
+      "documented_background": [
+        "trimethoprim"
+      ],
+      "population": "健康受試者，各期藥動分析 43 人",
+      "limits": "表 5 為口服複方背景的母藥結果，限 MMX 比較。"
+    },
+    {
+      "pair": [
+        "mefloquine",
+        "sulfamethoxazole"
+      ],
+      "pmid": "26732683",
+      "endpoint": "steady state sulfamethoxazole concentration under trimethoprim prophylaxis",
+      "locator": "abstract",
+      "source_sha256": "8d15ef498d669ddf2d0e40c87e7d9fc443a34fb06e524b673e952474a47507bd",
+      "index_drug": "sulfamethoxazole",
+      "measured_entity": "parent",
+      "documented_background": [
+        "trimethoprim"
+      ],
+      "population": "124 名感染 HIV 的懷孕受試者",
+      "limits": "限瘧疾預防情境的暫時濃度變化，不能量化保護力。"
+    },
+    {
+      "pair": [
+        "rifabutin",
+        "sulfamethoxazole"
+      ],
+      "pmid": "15470330",
+      "endpoint": "hydroxylamine metabolite AUC with trimethoprim background",
+      "locator": "abstract",
+      "source_sha256": "39f230d408f19c82635508d6c471c10dcd3f748d282aafc2f346e58fff1820cc",
+      "index_drug": "sulfamethoxazole",
+      "measured_entity": "metabolite",
+      "metabolite": "sulfamethoxazole hydroxylamine",
+      "documented_background": [
+        "trimethoprim"
+      ],
+      "population": "HIV-1 感染者，AACTG 283 A 部九人",
+      "limits": "僅解讀羥胺變化。單一加藥期與同時加兩藥的結果分開，不能換算母藥或毒性。"
+    },
+    {
+      "pair": [
+        "clarithromycin",
+        "sulfamethoxazole"
+      ],
+      "pmid": "15470330",
+      "endpoint": "hydroxylamine production during co-trimoxazole treatment",
+      "locator": "abstract",
+      "source_sha256": "39f230d408f19c82635508d6c471c10dcd3f748d282aafc2f346e58fff1820cc",
+      "index_drug": "sulfamethoxazole",
+      "measured_entity": "metabolite",
+      "metabolite": "sulfamethoxazole hydroxylamine",
+      "documented_background": [
+        "trimethoprim"
+      ],
+      "population": "HIV-1 感染者，AACTG 283 B 部 12 人",
+      "limits": "僅解讀羥胺變化。單一加藥期與同時加兩藥的結果分開，不能換算母藥或毒性。"
+    },
+    {
+      "pair": [
+        "fluconazole",
+        "sulfamethoxazole"
+      ],
+      "pmid": "15470330",
+      "endpoint": "hydroxylamine AUC on fixed trimethoprim background",
+      "locator": "abstract",
+      "source_sha256": "39f230d408f19c82635508d6c471c10dcd3f748d282aafc2f346e58fff1820cc",
+      "index_drug": "sulfamethoxazole",
+      "measured_entity": "metabolite",
+      "metabolite": "sulfamethoxazole hydroxylamine",
+      "documented_background": [
+        "trimethoprim"
+      ],
+      "population": "HIV-1 感染者，AACTG 283 A 部九人",
+      "limits": "僅解讀羥胺變化。單一加藥期與同時加兩藥的結果分開，不能換算母藥或毒性。"
+    },
+    {
+      "pair": [
+        "glucagon",
+        "propranolol"
+      ],
+      "pmid": "3019152",
+      "endpoint": "glucose production response to glucagon during beta blockade",
+      "locator": "abstract",
+      "source_sha256": "c32dea56664a47918bf9edb3bdabfadde47663b19be659dfacae6d2b58f34398",
+      "index_drug": "glucagon",
+      "measured_entity": "physiologic_response",
+      "population": "透析後五名尿毒症患者及七名正常對照",
+      "limits": "比較輸注下葡萄糖生成反應，摘要未明示途徑。"
+    },
+    {
+      "pair": [
+        "glucagon",
+        "propranolol"
+      ],
+      "pmid": "6329569",
+      "endpoint": "glucose response before and after hemodialysis",
+      "locator": "abstract",
+      "source_sha256": "ebd72ce48c712f7a9070800b16cb070f26501c2c9fe15ef9bc75b4af904fe49f",
+      "index_drug": "glucagon",
+      "measured_entity": "physiologic_response",
+      "population": "16 名血液透析患者",
+      "limits": "非隨機透析前後的葡萄糖反應，不能估計急救成效。"
+    },
+    {
+      "pair": [
+        "esmolol",
+        "glucagon"
+      ],
+      "pmid": "33103603",
+      "endpoint": "hemodynamic response to intravenous glucagon with or without esmolol",
+      "locator": "abstract",
+      "source_sha256": "8608c07ecef06b791c5ce166f57c20fbfea4825bf92086256d07970b6cabd688",
+      "index_drug": "glucagon",
+      "measured_entity": "physiologic_response",
+      "population": "十名健康男性",
+      "limits": "心率增量來自未阻斷組相對生理食鹽水，不能當成兩組間差。"
+    },
+    {
+      "pair": [
+        "glucagon",
+        "metoprolol"
+      ],
+      "pmid": "11079278",
+      "endpoint": "peak heart rate during dobutamine stress testing",
+      "locator": "abstract",
+      "source_sha256": "9a396749d300648c4ba2aacbd7273f0cc79b9826057c0f6ca8ec093580d5cf6d",
+      "index_drug": "glucagon",
+      "measured_entity": "physiologic_response",
+      "documented_background": [
+        "dobutamine"
+      ],
+      "population": "22 名有可逆灌流缺損者",
+      "limits": "限負荷試驗最高心率，無顯著差異不能推論等效。"
+    }
+  ]
+}

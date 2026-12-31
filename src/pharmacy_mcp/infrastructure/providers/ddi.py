@@ -164,6 +164,15 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         warnings.append(
             "低甘草酸萃取物與 glycyrrhizin 分開查核。四種探針出自同一組 14 人。不可將研究用製劑套用於只登記甘草萃取物的產品，亦不能從萃取物重量換算甘草酸暴露。"
         )
+    conditions = [s["study_condition"] for s in findings if "study_condition" in s]
+    if any(c["index_drug"] == "sulfamethoxazole" for c in conditions):
+        warnings.append(
+            "請分開母藥與羥胺代謝物，逐項核對 trimethoprim 背景。複方結果不可套用單方或眼用製劑，代謝物變化不能推定毒性。"
+        )
+    if any(c["index_drug"] == "glucagon" for c in conditions):
+        warnings.append(
+            "請區分透析、心血管與負荷試驗條件。不可將靜脈試驗結果外推為嚴重低血糖急救成效。"
+        )
     if any(s.get("statin_time_course") for s in findings):
         warnings.append(
             "三位病人的 atorvastatin 母藥倍數僅限各採樣點。摘要 AUC 為大鼠資料。兩種代謝物各列四個降幅、五個時點，無法逐點配對。不可外推 simvastatin。"

@@ -176,6 +176,8 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/ddi_batches/20261231-s17b.json",
     "pharmacy_mcp/data/ddi_batches/20261231-s18.json",
     "pharmacy_mcp/data/ddi_batches/20261231-s18b.json",
+    "pharmacy_mcp/data/ddi_batches/20261231-s19.json",
+    "pharmacy_mcp/data/ddi_batches/20261231-s19b.json",
     "pharmacy_mcp/data/ddi_batches/20261214-z07-formulation.json",
     "pharmacy_mcp/data/ddi_batches/20261214-z06-tramadol.json",
     "pharmacy_mcp/data/ddi_batches/20261214-z04-kinetics.json",

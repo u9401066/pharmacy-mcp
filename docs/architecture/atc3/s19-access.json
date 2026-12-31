@@ -1,0 +1,126 @@
+{
+  "scope": "salt_verification_only",
+  "observed": "2026-12-31",
+  "engine": "pubmed_search.EuropePMCClient.get_fulltext_xml",
+  "papers": {
+    "12630984": {
+      "drug": "tamsulosin",
+      "pmcid": "PMC1884205",
+      "search": "G04C-0",
+      "search_sha256": "183e7654cd2cfbd27bd5f872b8390697b0844213423bcce9afc90aa87bb741df",
+      "result": "APIRequestError",
+      "next_step": "待服務恢復後核對試驗製劑及鹽型。",
+      "limits": "本批請求遇服務錯誤、限流及時間預算耗盡，未取得可核對 XML。"
+    },
+    "15089819": {
+      "drug": "duloxetine",
+      "pmcid": "PMC1884503",
+      "search": "N06A-2",
+      "search_sha256": "3840f49f778ca51e9f294ed70aa6ece088ebecec02ec087f7a5c4b69c00d1c02",
+      "result": "APIRequestError",
+      "next_step": "待服務恢復後核對試驗製劑及鹽型。",
+      "limits": "本批請求遇服務錯誤、限流及時間預算耗盡，未取得可核對 XML。"
+    },
+    "25581063": {
+      "drug": "imatinib",
+      "pmcid": "PMC4500327",
+      "search": "r1-sildenafil",
+      "search_sha256": "adef3594ecc7bee4679710996a2a330e2f2f75d6c6b46950a85a81dbfe03802b",
+      "result": "APIRequestError",
+      "next_step": "待服務恢復後核對試驗製劑及鹽型。",
+      "limits": "本批請求遇服務錯誤、限流及時間預算耗盡，未取得可核對 XML。"
+    },
+    "18500518": {
+      "drug": "imatinib",
+      "pmcid": "PMC2715160",
+      "search": "L01E-0",
+      "search_sha256": "89d8ae13e18db1c5132ec355623ab5037fcbac8c831bcaa9cfd298ea518299c6",
+      "result": "APIRequestError",
+      "next_step": "待服務恢復後核對試驗製劑及鹽型。",
+      "limits": "本批請求遇服務錯誤、限流及時間預算耗盡，未取得可核對 XML。"
+    },
+    "23519656": {
+      "drug": "methylphenidate",
+      "pmcid": "PMC3627016",
+      "search": "s12-methylphenidate",
+      "search_sha256": "b7f7027d874242ef4f82a61c2446cdad1ca51f3378eec93a741c69d434083513",
+      "result": "APIRequestError",
+      "next_step": "待服務恢復後核對試驗製劑及鹽型。",
+      "limits": "本批請求遇服務錯誤、限流及時間預算耗盡，未取得可核對 XML。"
+    },
+    "16120067": {
+      "drug": "escitalopram",
+      "pmcid": "PMC1884771",
+      "search": "pk-omeprazole",
+      "search_sha256": "fcec0aa3d7aaa8332b3560175f376b4433a6516d97d01ba15ce4df387bdb62f5",
+      "result": "APIRequestError",
+      "next_step": "待服務恢復後核對試驗製劑及鹽型。",
+      "limits": "本批請求遇服務錯誤、限流及時間預算耗盡，未取得可核對 XML。"
+    },
+    "34984851": {
+      "drug": "raloxifene",
+      "pmcid": "PMC9305550",
+      "search": "G03X-0",
+      "search_sha256": "8b6402fc0b9e084f485c79c194853a4cf6cd88cc391c216776568e17f6bd1506",
+      "result": "APIRequestError",
+      "next_step": "待服務恢復後核對試驗製劑及鹽型。",
+      "limits": "本批請求遇服務錯誤、限流及時間預算耗盡，未取得可核對 XML。"
+    },
+    "29171020": {
+      "drug": "montelukast",
+      "pmcid": "PMC6175296",
+      "search": "R03D-1",
+      "search_sha256": "6ca8b28509556bb09246e10bc4accda1f8510384aaf934d4d324400029ebb3ca",
+      "result": "xml",
+      "next_step": "追試驗製劑登記及批次關聯，保留商品名線索。",
+      "xml_sha256": "b5f019d67c8ccfdbbc5ebdc28cd194fa639062e35dbf14b53869607a90362ce8",
+      "limits": "正文未能確認 montelukast 鹽型。商品名不能取代成分證明。"
+    },
+    "29870591": {
+      "drug": "montelukast",
+      "pmcid": "PMC6221039",
+      "search": "R03D-1",
+      "search_sha256": "6ca8b28509556bb09246e10bc4accda1f8510384aaf934d4d324400029ebb3ca",
+      "result": "xml",
+      "next_step": "追試驗製劑登記及批次關聯，保留商品名線索。",
+      "xml_sha256": "d53f7776eff37f74e325e28dd3b3e16697241e44510f1fe30d78bfcf228ca498",
+      "limits": "正文未能確認 montelukast 鹽型。sodium heparin 為檢體採血管用物。"
+    },
+    "22987022": {
+      "drug": "atomoxetine",
+      "pmcid": "PMC3492533",
+      "search": "N06B-2",
+      "search_sha256": "2eb51c1277ea66a4fa86af1e8bcc763d4f45b2965cb26a16e876c1651a6878f6",
+      "result": "RetryableOperationError",
+      "next_step": "待服務恢復後核對試驗製劑及鹽型。",
+      "limits": "本批請求遇服務錯誤、限流及時間預算耗盡，未取得可核對 XML。"
+    },
+    "30571543": {
+      "drug": "atomoxetine",
+      "pmcid": "PMC6309809",
+      "search": "N06B-2",
+      "search_sha256": "2eb51c1277ea66a4fa86af1e8bcc763d4f45b2965cb26a16e876c1651a6878f6",
+      "result": "RetryableOperationError",
+      "next_step": "待服務恢復後核對試驗製劑及鹽型。",
+      "limits": "本批請求遇服務錯誤、限流及時間預算耗盡，未取得可核對 XML。"
+    },
+    "32006590": {
+      "drug": "atomoxetine",
+      "pmcid": "PMC7268440",
+      "search": "r9-oxybutynin-focus",
+      "search_sha256": "205e2a4631e6d113a57f37400998b90332ce8654a418305e5cee0797a18b7c33",
+      "result": "APIRequestError",
+      "next_step": "待服務恢復後核對試驗製劑及鹽型。",
+      "limits": "本批請求遇服務錯誤、限流及時間預算耗盡，未取得可核對 XML。"
+    },
+    "6487494": {
+      "drug": "trazodone",
+      "pmcid": "PMC1463620",
+      "search": "N06A-0",
+      "search_sha256": "d9efc64d7305e62ab8cd9b51373f59f0bd06fa589138f238b343aae57da4bff2",
+      "result": "APIRequestError",
+      "next_step": "待服務恢復後核對試驗製劑及鹽型。",
+      "limits": "本批請求遇服務錯誤、限流及時間預算耗盡，未取得可核對 XML。"
+    }
+  }
+}

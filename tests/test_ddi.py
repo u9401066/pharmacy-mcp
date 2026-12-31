@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-s18b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-s19b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 863 and result["counts"] == {"endpoint": 8, "signal": 33}
+    assert result["pairs"] == 877 and result["counts"] == {"endpoint": 8, "signal": 33}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2112,3 +2112,46 @@ async def test_reviewed_ingredient_aliases_require_the_bound_paper_and_reject_se
     both = lookup("mesalamine", partner="ascorbic acid (=vit c)")
     assert both["name_match"]["fields"] == ["query"]
     assert both["partner_name_match"]["fields"] == ["partner"] and not both["claims"]
+
+
+def test_study_conditions_bind_source_endpoint_and_review_version():
+    from pharmacy_mcp.infrastructure.providers.ddi import kinetic_warnings
+
+    pair = ("fluconazole", "sulfamethoxazole")
+    prior = load_graph("20261231-s18b")
+    assert "study_condition" not in prior.reports["traces"][pair]["findings"][0]
+    page = lookup(pair[1], partner=pair[0])
+    conditions = {s["pmid"]: s["study_condition"] for s in page["claims"][0]["studies"]}
+    assert conditions["8653996"]["measured_entity"] == "parent_and_metabolite"
+    assert "documented_background" not in conditions["8653996"]
+    assert conditions["15470330"]["measured_entity"] == "metabolite"
+    assert conditions["15470330"]["documented_background"] == ["trimethoprim"]
+    assert not conditions["15470330"]["clinical_transfer"]
+    assert "羥胺" in kinetic_warnings(page)[0]
+    assert "急救" in kinetic_warnings(lookup("glucagon", partner="metoprolol"))[0]
+    batch = EvidenceBatch.model_validate_json(
+        read_batch("ddi_batches/20261231-s19b.json")
+    )
+    assert len(batch.conditions) == 10
+    first = batch.conditions[0]
+    for change in (
+        {"source_sha256": "0" * 64},
+        {"endpoint": "other"},
+        {"pair": ["rifabutin", pair[1]]},
+        {"pmid": "15470330"},
+        {"locator": "Table 5"},
+    ):
+        with pytest.raises(ValueError, match="matching source"):
+            type(first).model_validate(first.model_dump() | change).attach(
+                prior.reports, batch.batch_id
+            )
+    for change in (
+        {"index_drug": "other"},
+        {"documented_background": [pair[0]]},
+        {"metabolite": None},
+        {"clinical_transfer": True},
+    ):
+        with pytest.raises(ValueError):
+            type(first).model_validate(first.model_dump() | change)
+    with pytest.raises(ValueError, match="unannotated"):
+        first.attach(load_graph().reports, batch.batch_id)

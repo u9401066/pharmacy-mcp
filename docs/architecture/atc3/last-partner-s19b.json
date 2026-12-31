@@ -1,0 +1,137 @@
+{
+  "inputs": [
+    "2fd0ee3e8905db84ab975c4b9cdbfa13dcacf63b233942bb0d4c56803f8dabed",
+    "4cf124824c5bebe78aba7a75b4b2e14c57226a60f0837cb73f07038ff308760f",
+    "888388b777d00c4be11e22e37c68aeeb80fcd0cf9faa293a85754f3e809adf79"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s19-atomoxetine-arm": [
+          "30571543",
+          "33245517"
+        ]
+      },
+      "reason": "pyridostigmine 與 paroxetine 研究未在摘要明列 atomoxetine 鹽型。",
+      "next_step": "查製劑方法、CYP2D6 分組及鹽型。",
+      "added": []
+    },
+    "CEFIXIME": {
+      "searches": {
+        "s19-cefixime": [
+          "2610509",
+          "1489189",
+          "9152380"
+        ]
+      },
+      "reason": "已收制酸劑與 nifedipine。大鼠灌流不能補人體配對。",
+      "next_step": "查其他胃腸道用藥的直接人體研究。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s19-clotrimazole": [],
+        "s19-clotrimazole-arm": [
+          "26684920"
+        ]
+      },
+      "reason": "限定查詢零命中，放寬後同用 sirolimus 和 tacrolimus 的病例已收。",
+      "next_step": "另找可分開 sirolimus 作用的對照。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s19-noscapine": [
+          "38809387",
+          "20668444"
+        ]
+      },
+      "reason": "群體藥動模型無法取代併藥比較。兩個探針已收。",
+      "next_step": "追查抗凝治療病例及原始對照。",
+      "added": []
+    },
+    "OXYTOCIN": {
+      "searches": {
+        "s19-oxytocin-block": [
+          "26421702",
+          "38057742"
+        ]
+      },
+      "reason": "兩文皆有 phenylephrine，已屬既有夥伴。",
+      "next_step": "追其他升壓藥的獨立對照。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s19-pramipexole": [
+          "9208359"
+        ]
+      },
+      "reason": "健康人四級劑量研究，性別與腎清除率差異沒有提供新併藥。",
+      "next_step": "查腎小管分泌抑制劑的人體比較。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s19-risdiplam": [
+          "30302786"
+        ],
+        "s19-risdiplam-arm": [
+          "34347881"
+        ]
+      },
+      "reason": "itraconazole 與 midazolam 已收。",
+      "next_step": "查其他轉運蛋白受質的人體暴露。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s19-silodosin": [
+          "20080287"
+        ]
+      },
+      "reason": "兩種 PDE5 抑制劑試驗已收。安慰劑不另計。",
+      "next_step": "查強 CYP3A 抑制劑的原始試驗。",
+      "added": []
+    },
+    "SULFAMETHOXAZOLE": {
+      "searches": {
+        "s19-sulfamethoxazole": [
+          "26732683",
+          "15470330",
+          "11600390"
+        ]
+      },
+      "reason": "加三組研究夥伴，均含 trimethoprim。抗結核多藥療程不拆成獨立夥伴。",
+      "next_step": "核對單方口服、點眼與複方，另查不同研究終點。",
+      "added": [
+        "mefloquine",
+        "rifabutin",
+        "clarithromycin"
+      ]
+    },
+    "TAMSULOSIN HCL": {
+      "searches": {
+        "s19-tamsulosin-arm": [
+          "9377617",
+          "15533493",
+          "17085157"
+        ]
+      },
+      "reason": "降壓藥、vardenafil 及 sildenafil 研究摘要未列鹽型。",
+      "next_step": "查明示鹽型與釋放方式的原方法。",
+      "added": []
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "searches": {
+        "s19-trazodone-arm": [
+          "8721280",
+          "15180173"
+        ]
+      },
+      "reason": "carbamazepine 和抗憂鬱藥監測摘要未明示 trazodone 鹽型。",
+      "next_step": "查原文的製劑與代謝物測量。",
+      "added": []
+    }
+  }
+}

@@ -879,3 +879,21 @@ python scripts/atc3_product_evidence.py lookup BC24962112
 python scripts/atc3_product_evidence.py lookup NC06513212
 python scripts/atc3_product_evidence.py lookup AC427541G0
 ```
+
+<a id="s19b"></a>
+
+## s19b 母藥、代謝物及適應症
+
+[61 次檢索](architecture/atc3/s19-receipts.json)取得 596 筆，560 個不同 PMID，5 次零命中。[圖譜差異](architecture/audits/ddi-20261231-s19b.json)由 863 對、766 篇增加到 877 對、778 篇。另兩筆補充觀察沿用既有藥對。髖關節手術後鞘內加藥與氣喘合併吸入試驗保留隨機加藥結果，不把組間差異當成協同作用。
+
+[固定分母](architecture/atc3/progress-114-s19b.json)至少一組由 225 增至 230 席，至少三組由 192 增至 195 席（42.48%），對應 180/436 個名稱。129 席同時符合原始欄位核對條件。高風險補充清單 10/10。距 414 席差 219 席。[回查十一個差一組的名稱](architecture/atc3/last-partner-s19b.json)後仍有十個只達兩組。[逐席清單](architecture/atc3/triage-114-s19b.json)收錄 264 席的下一步。
+
+在 `ddi_update.py pack` 加上 `--conditions` 可傳入與 [s19b](../src/pharmacy_mcp/data/ddi_batches/20261231-s19b.json) 中 `conditions` 相同結構的 JSON 陣列。每筆須唯一對應藥對、PMID、終點、位置及摘要或 XML 雜湊，不能覆寫既有註記。舊版仍依原始批次重播。查詢回傳的 `studies[].study_condition` 只列有記錄的背景用藥，欄位缺少時維持未知。
+
+| 查詢 | 研究能支持的範圍 | 停止條件 |
+|---|---|---|
+| sulfamethoxazole 與 fluconazole | [六位健康人](https://pubmed.ncbi.nlm.nih.gov/8653996/)的母藥總清除率降 26%，羥胺 AUC 降 94%。[AACTG 283](https://pubmed.ncbi.nlm.nih.gov/15470330/) A 部九人固定合用 trimethoprim，加入 fluconazole 後羥胺 AUC 降 37%。 | 不合併不同族群或共用藥的百分比，不推算毒性。 |
+| AC26205100 與 AC45960435 | 兩席共用成分證據，包含[孕期預防試驗](https://pubmed.ncbi.nlm.nih.gov/26732683/)與[口服複方研究表 5](https://pubmed.ncbi.nlm.nih.gov/24868146/)。 | 單方錠劑及點眼液第 7 節均缺資料。不得套用複方結果。 |
+| KC00735209 | 第 3 節按用途分列昇糖素途徑。靜脈給藥僅與診斷途徑相符。第 7 節保留 beta-blocker 類警示。[負荷試驗](https://pubmed.ncbi.nlm.nih.gov/11079278/)與[健康人試驗](https://pubmed.ncbi.nlm.nih.gov/33103603/)皆用靜脈途徑。 | 嚴重低血糖段落靜脈給的是葡萄糖。[透析後輸注研究](https://pubmed.ncbi.nlm.nih.gov/3019152/)摘要途徑未明。不能據此推論急救成效。 |
+
+執行 `python scripts/atc3_product_evidence.py lookup KC00735209` 查看 `route_status_by_indication`。[產品核對](architecture/atc3/product-114-s19b-review.json)累計 194 份收件、253 項對照。BC21779100 新增 azithromycin 雙向藥動對照，未確認仿單與摘要來自同一試驗。排除 23 項來源差異後 31 席達三項產品對照。[鹽型追溯](architecture/atc3/s19-access.json)的 13 篇有兩篇取得 XML，均缺明示鹽型，另 11 篇需重試。8 個終點缺口、33 項訊號續列。未以模型補證，本輪無新增需四庫驗算的公式。
