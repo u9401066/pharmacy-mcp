@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/architecture/atc3"
 BEFORE = "20261215-azole-statin"
-AFTER = "20261231-s12"
+AFTER = "20261231-s13b"
 DIRECT = {
     "human_pk",
     "human_pk_pd",
@@ -93,6 +93,40 @@ def capture(plan, cache):
             "pmids": ids,
         }
     return out
+
+
+def verify_partial(exclusions, receipts, cache=None):
+    """A short SDK page is never a negative result, even after a narrower search."""
+    valid = {row["id"]: row for row in receipts.values()}
+    seen = set()
+    for row in exclusions:
+        code = row["id"]
+        alternate = valid.get(row["replacement"])
+        if (
+            not re.fullmatch("[a-zA-Z0-9_-]{1,80}", code)
+            or code in seen
+            or code in valid
+            or row["reason"] != "partial_response_excluded"
+            or not row["q"].strip()
+            or not 1 <= row["limit"] <= 100
+            or not 0 <= row["returned"] < min(row["limit"], row["total"])
+            or not re.fullmatch("[a-f0-9]{64}", row["sha256"])
+            or not alternate
+            or alternate["q"] == row["q"]
+            or len(alternate["pmids"]) != min(alternate["limit"], alternate["total"])
+        ):
+            raise ValueError("Invalid partial search or replacement")
+        seen.add(code)
+        if cache is not None:
+            path = cache / "hits" / (code + ".json")
+            raw = read(path)
+            if (
+                sha(path) != row["sha256"]
+                or raw["warnings"]
+                or len(raw["items"]) != row["returned"]
+                or any(row[k] != raw[k] for k in ("q", "limit", "observed", "total"))
+            ):
+                raise ValueError("Partial search does not replay")
 
 
 def plan(rows):
@@ -323,6 +357,11 @@ def main():
     parser.add_argument("--cache", type=Path)
     parser.add_argument("--through", default=AFTER)
     parser.add_argument("--follow", type=Path)
+    parser.add_argument(
+        "--excluded",
+        type=Path,
+        help="Verify excluded partial SDK pages against their replacement receipts",
+    )
     parser.add_argument("--sdk", action="store_true")
     parser.add_argument(
         "--prior", type=Path, help="Store only changes from a full report"
@@ -330,11 +369,15 @@ def main():
     a = parser.parse_args()
     if a.prior and a.mode != "report":
         parser.error("--prior requires report")
+    if a.excluded and a.mode != "capture":
+        parser.error("--excluded requires capture")
     source = read(a.input)
     if a.mode == "capture":
         if not a.cache:
             parser.error("Use --cache with captured PubMed pages")
         result = capture(source, a.cache)
+        if a.excluded:
+            verify_partial(read(a.excluded), result, a.cache)
     elif a.mode == "plan":
         result = plan(source)
         if a.sdk:

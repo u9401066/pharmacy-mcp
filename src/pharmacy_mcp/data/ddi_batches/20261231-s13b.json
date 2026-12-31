@@ -1,0 +1,383 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s13b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s13-benzbromarone": {
+      "query": "\"benzbromarone\" [tiab] AND (warfarin[tiab] OR allopurinol[tiab] OR salicylate[tiab] OR aspirin[tiab] OR colchicine[tiab] OR tolbutamide[tiab]) AND ((pharmacokinetic*[tiab] OR absorption[tiab] OR bioavailability[tiab] OR clearance[tiab] OR crossover[tiab]) OR interaction*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "8090336",
+        "9512972",
+        "7194674",
+        "3780828",
+        "7094977",
+        "17047891",
+        "33478218",
+        "1778540",
+        "12188443",
+        "19933411",
+        "7033016",
+        "857138",
+        "18633127",
+        "16135657",
+        "1206675"
+      ],
+      "total": 27,
+      "warnings": []
+    },
+    "s13-acetylcysteine": {
+      "query": "\"acetylcysteine\" [tiab] AND (nitroglycerin[tiab] OR glyceryl[tiab] OR isosorbide[tiab] OR amoxicillin[tiab] OR doxycycline[tiab] OR cefixime[tiab]) AND ((pharmacokinetic*[tiab] OR absorption[tiab] OR bioavailability[tiab] OR clearance[tiab] OR crossover[tiab]) OR interaction*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "1728443",
+        "8205670",
+        "31164670",
+        "2511910",
+        "1930267",
+        "2127226",
+        "1781807",
+        "3130476",
+        "1714011",
+        "2503018",
+        "8277075"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "s13-torasemide": {
+      "query": "\"torasemide\" [tiab] AND (probenecid[tiab] OR spironolactone[tiab] OR digoxin[tiab] OR warfarin[tiab] OR ibuprofen[tiab] OR indomethacin[tiab]) AND ((pharmacokinetic*[tiab] OR absorption[tiab] OR bioavailability[tiab] OR clearance[tiab] OR crossover[tiab]) OR interaction*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "31666620",
+        "3536531",
+        "21842337",
+        "30069897",
+        "2703968",
+        "33279441",
+        "8374255",
+        "3608350"
+      ],
+      "total": 8,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3780828": {
+      "pmid": "3780828",
+      "title": "Kinetics of allopurinol and oxipurinol after chronic oral administration. Interaction with benzbromarone.",
+      "year": "1986",
+      "doi": "10.1007/BF00870986",
+      "abstract_sha256": "a9b7284c02bf6535880ec047f4699e69309f33807694490dbcb0550879144eba"
+    },
+    "7094977": {
+      "pmid": "7094977",
+      "title": "Kinetics of allopurinol after single intravenous and oral doses. Noninteraction with benzbromarone and hydrochlorothiazide.",
+      "year": "1982",
+      "doi": "10.1007/BF00606429",
+      "abstract_sha256": "3659b17e89dcd41005f14886281183fa2f0839cffe72bbc37a5c0fb6e292adc9"
+    },
+    "2511910": {
+      "pmid": "2511910",
+      "title": "N-acetylcysteine fails to attenuate haemodynamic tolerance to glyceryl trinitrate in healthy volunteers.",
+      "year": "1989",
+      "doi": "10.1111/j.1365-2125.1989.tb03522.x",
+      "abstract_sha256": "ae73822856b62611f8f03c0133adfd112996e4e69d6aaa02eb43fc50bf29619a",
+      "pmcid": "PMC1379992"
+    },
+    "8277075": {
+      "pmid": "8277075",
+      "title": "Altered peripheral vasodilator profile of nitroglycerin during long-term infusion of N-acetylcysteine.",
+      "year": "1994",
+      "doi": "10.1016/0735-1097(94)90515-0",
+      "abstract_sha256": "62235156441a7fc7e782379630ab67e9c3a50b0e15f968005be166802572cd5e"
+    },
+    "2127226": {
+      "pmid": "2127226",
+      "title": "Chronic administration of N-acetylcysteine fails to prevent nitrate tolerance in patients with stable angina pectoris.",
+      "year": "1990",
+      "doi": "10.1111/j.1365-2125.1990.tb03815.x",
+      "abstract_sha256": "42c02d6e20d1ddbd1d34a87a03d7600034c3049a5b8e231dc23515eeafdfbd9d",
+      "pmcid": "PMC1368247"
+    },
+    "1728443": {
+      "pmid": "1728443",
+      "title": "Preventive administration of intravenous N-acetylcysteine and development of tolerance to isosorbide dinitrate in patients with angina pectoris.",
+      "year": "1992",
+      "doi": "10.1161/01.cir.85.1.143",
+      "abstract_sha256": "8f1c2aa81a2ee0c06d8d6eb100689d71501683d35ab0f849ea19c04e4abfd6d6"
+    },
+    "1714011": {
+      "pmid": "1714011",
+      "title": "Continuous oral N-acetylcysteine treatment and development of nitrate tolerance in patients with stable angina pectoris.",
+      "year": "1991",
+      "doi": "10.1097/00005344-199106000-00005",
+      "abstract_sha256": "45a86fc85e598fef37641ba25d83c69188614dadf73b0cb1d1d068a121f6449a"
+    },
+    "3536531": {
+      "pmid": "3536531",
+      "title": "Failure of indomethacin to impair the diuretic and natriuretic effects of the loop diuretic torasemide in healthy volunteers.",
+      "year": "1986",
+      "doi": "10.1007/BF00541466",
+      "abstract_sha256": "471c9cc60ded39a8393e13b9c02bbac151156ee62bfd1074345a3216cd89506c"
+    },
+    "2703968": {
+      "pmid": "2703968",
+      "title": "Interaction between nonsteroidal anti-inflammatory drugs and loop diuretics: modulation by sodium balance.",
+      "year": "1989",
+      "doi": null,
+      "abstract_sha256": "3546283b426c32e5fea2ffc5389069b743ecd5b91a6dbfc3f3b9e4fb2345ce1e"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "母藥結果相似，代謝物在兩種時程結果不同。",
+        "next_step": "核對單次試驗合用組分母與兩篇的尿排除率及採樣時間。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "3780828": "連用七天後代謝物濃度下降，腎排除增快。",
+          "7094977": "單次試驗母藥與代謝物均未見顯著改變。"
+        },
+        "variables": [
+          "給藥天數",
+          "合用劑量",
+          "腎臟排泄",
+          "採樣時段"
+        ],
+        "uncertainty": "母藥結果相似，代謝物在兩種時程結果不同。"
+      },
+      "pair": [
+        "benzbromarone",
+        "allopurinol"
+      ],
+      "searches": [
+        "s13-benzbromarone"
+      ],
+      "findings": [
+        {
+          "pmid": "3780828",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oxipurinol concentration during seven-day coadministration",
+          "direction": "decreased",
+          "observation": "12 名志願者交叉試驗，allopurinol 單用或併 benzbromarone 20 或 100 mg 七天。母藥藥動未改變，但即使低劑量合用，oxipurinol 平均血中濃度降 30%，腎排除速率增 50%，與尿酸分率排泄相關。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "days": 7.0,
+            "metabolite_drop_pct": 30.0,
+            "renal_elimination_increase_pct": 50.0
+          }
+        },
+        {
+          "pmid": "7094977",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "single dose allopurinol and oxipurinol disposition",
+          "direction": "no_significant_change",
+          "observation": "6 名健康受試者單次靜脈或口服 allopurinol 300 mg 的研究，合用 benzbromarone 時母藥與 oxipurinol 藥動均未見顯著改變。摘要未列每個比較組人數，勿將六人作為各臂分母。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 6.0,
+            "allopurinol_mg": 300.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "劑量、途徑、療程及測量血管床不同，無法從局部血流判定全身耐受性。",
+        "next_step": "查同途徑的血管、血壓與運動耐受原始資料。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "2511910": "經皮硝酸甘油四天，血壓和心率仍呈耐受現象。",
+          "8277075": "靜脈給藥 23 小時，微循環及靜脈反應仍增強。"
+        },
+        "variables": [
+          "給藥途徑",
+          "硫醇劑量",
+          "血管床",
+          "觀察時長"
+        ],
+        "uncertainty": "劑量、途徑、療程及測量血管床不同，無法從局部血流判定全身耐受性。"
+      },
+      "pair": [
+        "acetylcysteine",
+        "nitroglycerin"
+      ],
+      "searches": [
+        "s13-acetylcysteine"
+      ],
+      "findings": [
+        {
+          "pmid": "2511910",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "development of tolerance to transdermal nitroglycerin",
+          "direction": "no_significant_change",
+          "observation": "七名健康人雙盲隨機交叉，nitroglycerin 貼片 20 mg/24 小時併 N-acetylcysteine 200 mg 每日三次或安慰劑，各四天。兩期首日均血壓降、心率升，第四天均趨回治療前，未見預防耐受性作用。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "patch_mg_day": 20.0,
+            "days": 4.0
+          }
+        },
+        {
+          "pmid": "8277075",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "subcutaneous flow with prolonged intravenous nitroglycerin",
+          "direction": "increased",
+          "observation": "8 名男性志願者雙盲交叉，nitroglycerin 0.1 μg/kg/min 靜注，N-acetylcysteine 靜注 2 g 後以 5 mg/kg/h 維持。第 23 小時皮下血流合用為 4.4，安慰劑組為 3.1 mL/100 g/min，未見相同的中型動脈增強效應。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "hours": 23.0,
+            "combined_flow": 4.4,
+            "control_flow": 3.1
+          }
+        },
+        {
+          "pmid": "2127226",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "exercise tolerance after repeated transdermal treatment",
+          "direction": "no_significant_change",
+          "observation": "八名穩定型心絞痛患者隨機交叉，nitroglycerin 貼片 10 mg/24 小時併口服 N-acetylcysteine 400 mg 每日三次或安慰劑。第四天運動時間及血流動力效果在兩期均見類似衰減。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "days": 4.0,
+            "patch_mg_day": 10.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "靜脈與緩釋療程的運動至心絞痛時間結果不同，不能將心電圖或心衰竭血流動力結果互換。",
+        "next_step": "查兩試驗的運動方案、負荷量及耐受判定時間，分開心衰竭試驗。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "1728443": "穩定型心絞痛患者靜脈輸注，延長運動至心絞痛時間。",
+          "1714011": "八天緩釋療程改善 ST 段下降，但心絞痛出現時間未改變。"
+        },
+        "variables": [
+          "劑型與給藥途徑",
+          "暴露時長",
+          "運動終點"
+        ],
+        "uncertainty": "靜脈與緩釋療程的運動至心絞痛時間結果不同，不能將心電圖或心衰竭血流動力結果互換。"
+      },
+      "pair": [
+        "acetylcysteine",
+        "isosorbide dinitrate"
+      ],
+      "searches": [
+        "s13-acetylcysteine"
+      ],
+      "findings": [
+        {
+          "pmid": "1728443",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "time to angina during nitrate infusion",
+          "direction": "increased",
+          "observation": "10 名穩定型心絞痛患者雙盲交叉，isosorbide dinitrate 每小時 5 mg 靜注 30 小時，合用 N-acetylcysteine 2 g 負荷後每小時 5 mg/kg 或安慰劑。運動至心絞痛時間 507 對 445 秒，提示部分減緩耐受。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "combined_seconds": 507.0,
+            "control_seconds": 445.0
+          }
+        },
+        {
+          "pmid": "1714011",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "exercise ST depression with controlled release acetylcysteine",
+          "direction": "mixed",
+          "observation": "七名穩定型心絞痛患者隨機交叉，isosorbide dinitrate 40 mg 及緩釋 N-acetylcysteine 600 mg 或安慰劑每日四次八天。ST 段下降程度減少 46% 對 23%，但運動時間及心絞痛出現時間未變。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "days": 8.0,
+            "combined_reduction_pct": 46.0,
+            "control_reduction_pct": 23.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "鈉攝取與給藥條件未對齊，腎素反應無法代替實際排鈉。",
+        "next_step": "查原文鈉平衡、尿液採樣窗口及同劑量對照。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "3536531": "靜脈單次試驗未報鈉攝取，排鈉未見減弱。",
+          "2703968": "兩種飲食試驗僅在限鈉時觀察到排鈉減弱。"
+        },
+        "variables": [
+          "鈉攝取",
+          "劑量",
+          "途徑"
+        ],
+        "uncertainty": "鈉攝取與給藥條件未對齊，腎素反應無法代替實際排鈉。"
+      },
+      "pair": [
+        "indomethacin",
+        "torsemide"
+      ],
+      "searches": [
+        "s13-torasemide"
+      ],
+      "findings": [
+        {
+          "pmid": "3536531",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "natriuresis and renin after intravenous torasemide",
+          "direction": "mixed",
+          "observation": "健康年輕人比較 indomethacin 預處理三天前後。torasemide 靜脈 20 mg 後的腎素活性與血管張力素二上升幾乎消失，利尿與排鈉未見減弱。摘要未列鈉攝取量。",
+          "pathways": [],
+          "measurements": {
+            "pretreatment_days": 3.0,
+            "torasemide_mg": 20.0
+          }
+        },
+        {
+          "pmid": "2703968",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "torasemide natriuresis by dietary sodium",
+          "direction": "mixed",
+          "observation": "六名健康人比較鈉攝取每日 50 與 150 mEq，測兩個 torasemide 劑量。indomethacin 在限鈉時削弱排鈉，正常鈉攝取未見此作用。兩種飲食下腎素活性均降低。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "low_meq_day": 50.0,
+            "normal_meq_day": 150.0
+          }
+        }
+      ]
+    }
+  ]
+}

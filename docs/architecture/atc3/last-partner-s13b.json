@@ -1,0 +1,130 @@
+{
+  "inputs": [
+    "02fb5bd38a363602b0922029740cdd9d16fc46929a5b9bdf2e3eb624a482742b",
+    "caf4c122cc9f52ad7a4fd4d1ce3e6204c4e1c9481338bb5543fdee2297af2185",
+    "690575e925dc9443f9d5bfa4adfabd431b69be24727c38d9e0f6fe70723a51fc"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s13-atomoxetine-cyp": [
+          "12412820",
+          "27518170"
+        ]
+      },
+      "reason": "Paroxetine 和 bupropion 人體藥動研究的題名及摘要未列 atomoxetine 鹽型。",
+      "next_step": "查處方、試驗製劑與全文方法段，核實 HCl。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s13-clotrimazole-oral": [
+          "26684920",
+          "35689488"
+        ]
+      },
+      "reason": "Sirolimus 僅移植病例，另篇 tacrolimus 已有同一夥伴。",
+      "next_step": "尋找含錠與 sirolimus 單獨合用的對照試驗。",
+      "added": []
+    },
+    "MINOXIDIL": {
+      "searches": {
+        "s13-minoxidil": [
+          "361764"
+        ]
+      },
+      "reason": "報告使用 furosemide 或透析控制水腫，未提供獨立合用效果。",
+      "next_step": "查固定利尿劑的對照研究，分開局部與全身製劑。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s13-noscapine-anticoagulation": [
+          "27177833"
+        ]
+      },
+      "reason": "Coumarin-6 是腫瘤研究的示蹤物，不能作抗凝交互作用。",
+      "next_step": "追查 warfarin 併用起停時間與系列 INR，區分個案與直接研究。",
+      "added": []
+    },
+    "OXYCODONE HCL": {
+      "searches": {
+        "s13-oxycodone": [
+          "19417618"
+        ]
+      },
+      "reason": "Rifampin 試驗明列鹽酸鹽，口服及靜脈兩臂分別量測，僅計一位夥伴。",
+      "next_step": "核對健保品項證號，未核對前不轉用研究劑量。",
+      "added": [
+        "rifampin"
+      ]
+    },
+    "PENTOXIFYLLINE": {
+      "searches": {
+        "C04A-0": [
+          "31489650"
+        ],
+        "s13-pentoxifylline": [
+          "15194011"
+        ]
+      },
+      "reason": "沿用早期檢索的 captopril 隨機試驗。Ciprofloxacin 研究為小鼠，不計入。",
+      "next_step": "追查台灣仿單提及的 warfarin 原始研究與出血終點。",
+      "added": [
+        "captopril"
+      ]
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s13-pramipexole": [
+          "26360835"
+        ]
+      },
+      "reason": "轉運機制資料無人體合併用藥對照。",
+      "next_step": "查腎小管分泌抑制劑的監管藥動研究編號與表格。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s13-risdiplam": [
+          "37148485"
+        ]
+      },
+      "reason": "FMO3 成熟度模型及兒童預測不能增加直接配對。",
+      "next_step": "依研究登錄號追查獨立人體探針的實測表。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s13-silodosin": [
+          "16518089"
+        ]
+      },
+      "reason": "單次給藥的跨物種代謝及排泄資料不足以推定合用效應。",
+      "next_step": "查 CYP3A4 或 UGT 抑制劑併用的單方對照試驗。",
+      "added": []
+    },
+    "SILYMARIN": {
+      "searches": {
+        "A05B-0": [
+          "17968815",
+          "17708067"
+        ],
+        "s13-silymarin": [
+          "15038460",
+          "19555315",
+          "25029082"
+        ]
+      },
+      "reason": "五個人體比較。不同萃取物及暴露時程不能推為共同機制。",
+      "next_step": "核對製劑、生體可用率及探針藥物。",
+      "added": [
+        "domperidone",
+        "metronidazole",
+        "nifedipine",
+        "ranitidine",
+        "talinolol"
+      ]
+    }
+  }
+}

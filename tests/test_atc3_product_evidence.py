@@ -1053,3 +1053,33 @@ def test_s12_access_notice_never_substitutes_for_article_text():
                 M["fulltext_receipt"](Path(src) / f"review/full-{pid}.json", pid)
                 == item["fulltext_request"]
             )
+
+
+def test_s13_new_discrepancy_keeps_the_original_and_requires_a_unique_permit():
+    _, path, review = M["locations"]("s13b")
+    cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
+    if cache:
+        assert M["capture"](Path(cache), "s13b") == M["read"](path)
+    index, notes = M["extend_review"](
+        M["read"](review), Path(cache) if cache else None, "s13b"
+    )
+    assert index["snapshot"] == load_graph("20261231-s13b").snapshot
+    seats = notes["seats"]
+    assert len(seats) == 164 and sum(len(v["pairs"]) for v in seats.values()) == 232
+    assert sum(len(r["captures"]) for r in index["records"].values()) == 162
+    assert (
+        sum(len(M["followups"](k, v, through="s13b")) for k, v in seats.items()) == 20
+    )
+    row = M["lookup"]("AC46989100")
+    assert {k: v["original"] for k, v in row["source_followups"].items()} == {
+        "cimetidine": "9839762",
+        "ketoconazole": "9839763",
+    }
+    if src := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["fulltext_receipt"](Path(src) / "review/full-9839763.json", "9839763")
+            == row["source_followups"]["ketoconazole"]["fulltext_request"]
+        )
+    pending = M["lookup"]("BC26421100")
+    assert pending["route"] == "pending" and pending["permit"] is None
+    assert not pending["study_urls"] and not pending["clinical_transfer"]

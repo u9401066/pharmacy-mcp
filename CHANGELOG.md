@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Record 20 more pairs from 26 papers. Verify incomplete searches against replacements, retain four context differences and track both unresolved label comparisons for donepezil.
 - Add 30 pairs from 29 original studies and review four more Taiwan products. Separate cimetidine exposure by direction and study day. Keep clearance model estimates outside the direct study count.
 - Recheck 157 Taiwan product slots. Withhold pulmonary studies for an intranasal product, distinguish busulfan comparison groups and flag the amiloride and enalapril studies.
 - Add 37 pairs and 38 papers, hold two more study differences, and replay decisions for all nine ingredients previously one partner short.

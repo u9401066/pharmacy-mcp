@@ -235,3 +235,24 @@ def test_s12_replays_the_open_slots_after_salt_review():
     assert "PSEUDOEPHEDRINE HCL" not in queue["records"]
     if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_s13_all_ten_shortfalls_include_prior_searches_but_no_unconfirmed_salt():
+    patch = ROOT / "progress-114-s13b.json"
+    queue = M["read"](ROOT / "triage-114-s13b.json")
+    assert queue["patch_sha256"] == M["sha"](patch)
+    assert (queue["seats"], queue["names"]) == (295, 286)
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["queue"](patch, Path(cache)) == queue
+    paths = (ROOT / "progress-114-s12.json", patch, ROOT / "s13-receipts.json")
+    notes = M["read"](ROOT / "last-partner-s13b.json")
+    remaining = M["last_partner"](*paths, notes)
+    assert len(remaining) == 7 and "ATOMOXETINE (HYDROCHLORIDE)" in remaining
+    assert notes["records"].keys() - remaining.keys() == {
+        "OXYCODONE HCL",
+        "PENTOXIFYLLINE",
+        "SILYMARIN",
+    }
+    del notes["records"]["PENTOXIFYLLINE"]["searches"]["C04A-0"]
+    with pytest.raises(ValueError, match="direct study"):
+        M["last_partner"](*paths, notes)

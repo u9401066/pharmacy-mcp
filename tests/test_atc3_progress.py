@@ -179,6 +179,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s11", ("s11", "s11b"), 63, 38),
         ("s11c", ("s11c",), 3, 2),
         ("s12", ("s12",), 39, 29),
+        ("s13", ("s13", "s13b"), 47, 26),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -609,3 +610,46 @@ def test_s12_direct_salt_studies_exclude_model_estimates_and_herbal_partners():
     assert "digoxin" not in e["NEOMYCIN"]["after"]
     assert e["NEOMYCIN (SULFATE)"]["after"]["digoxin"] == ["950089"]
     assert "minoxidil" not in e["CLONIDINE HCL"]["after"]
+
+
+def test_s13_short_responses_are_not_accepted_as_negatives_or_replacements():
+    rows = READ(ROOT / "s13-partial.json")
+    receipts = READ(ROOT / "s13-receipts.json")
+    cache = os.getenv("PHARMACY_ATC3_CAPTURE_DIR")
+    M["verify_partial"](rows, receipts, Path(cache) if cache else None)
+    assert {r["returned"] for r in rows} == {10, 19}
+    assert receipts["s13-alendronate-absorption"]["total"] == 0
+    for changed in (
+        {"returned": 20},
+        {"replacement": "s13-donepezil"},
+        {"id": "s13-oxycodone"},
+        {"id": "../invalid"},
+    ):
+        with pytest.raises(ValueError, match="Invalid partial"):
+            M["verify_partial"]([rows[0] | changed], receipts)
+
+
+def test_s13_different_administration_and_intake_are_not_direct_coverage():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-s13b.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for field in ("receipts_sha256", "follow_sha256"):
+        current[field] = prior[field]
+    assert M["delta"](prior, current) == patch
+    seats = current["counts"]["seats"]
+    assert seats["n"] == 459 and seats["field_match_and_3"] == 107
+    assert seats["after"] == {"at_least_1": 200, "at_least_3": 164}
+    e = current["evidence"]
+    assert e["OXYCODONE HCL"]["after"]["rifampin"] == ["19417618"]
+    for name, partner, pmids in (
+        ("BENZBROMARONE", "allopurinol", ["3780828", "7094977"]),
+        ("TORSEMIDE", "indomethacin", ["2703968", "3536531"]),
+        ("ACETYLCYSTEINE", "nitroglycerin", ["2127226", "2511910", "8277075"]),
+        ("ACETYLCYSTEINE", "isosorbide dinitrate", ["1714011", "1728443", "8205670"]),
+    ):
+        assert partner not in e[name]["after"]
+        assert e[name]["held"][partner] == pmids

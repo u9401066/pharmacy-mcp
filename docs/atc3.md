@@ -719,3 +719,25 @@ python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/produc
 python scripts/atc3_product_evidence.py lookup AC46989100
 python scripts/atc3_product_evidence.py lookup AC169321G0
 ```
+
+### s13b 查詢缺頁、劑型與療程
+
+[47 組有效檢索](architecture/atc3/s13-receipts.json)包含兩組先前檢索，466 筆、458 個不同 PMID，一次零命中。[兩筆回傳不足](architecture/atc3/s13-partial.json)分別為 19/20 與 10/11，另查口含劑及 ketoconazole。新檢索範圍較窄，無法證明舊查詢已完整。另查 alendronate 併 prednisone 或 prednisolone 的吸收或生體可用率未命中。
+
+[新增 20 對和 26 篇](architecture/audits/ddi-20261231-s13b.json)，共 730 對、645 篇。[固定 459 席](architecture/atc3/progress-114-s13b.json)有至少一位直接研究夥伴者 195 → 200，至少三位 161 → 164（35.73%），身分欄位一致且達三位 106 → 107。[差一位的十個名稱](architecture/atc3/last-partner-s13b.json)中 oxycodone HCl、pentoxifylline、silymarin 新達標，其餘七個保留待查原因。[未滿三位](architecture/atc3/triage-114-s13b.json)共 286 個名稱、295 席。
+
+- [Benzbromarone](https://pubmed.ncbi.nlm.nih.gov/3780828/) 併 allopurinol 後，代謝物在七天與單次試驗結果不同。Indomethacin 對 torsemide 排鈉的影響可能隨[鈉攝取量](https://pubmed.ncbi.nlm.nih.gov/2703968/)而變。
+- Acetylcysteine 併 nitroglycerin 的貼片和靜脈研究測量不同血管反應。併 isosorbide dinitrate 的[靜脈試驗](https://pubmed.ncbi.nlm.nih.gov/1728443/)與[緩釋試驗](https://pubmed.ncbi.nlm.nih.gov/1714011/)對運動至心絞痛時間的結果也不同。四組均列入[待查](architecture/audits/ddi-20261231-actions-s13b.json)，雙向暫停計入。
+- [16 席產品異動](architecture/atc3/product-114-s13b.json)含兩份新收件。164 席共 162 份收件，[232 項對照](architecture/atc3/product-114-s13b-review.json)中有 20 項來源差異。35 席有三項以上對照，排除差異後 31 席。另有 31 項暫停。
+- `AC46989100` 仍保留 cimetidine 差異。[Ketoconazole 追查](architecture/atc3/source-recheck-s13b.json)發現仿單記載 18 人、增幅 36%，[摘要](https://pubmed.ncbi.nlm.nih.gov/9839763/)列 21 人、第七天 AUC 增 26.4%、峰值增 26.8%。Europe PMC 取原表重試後回傳 500。分析人數及百分比分母須查原表，四庫模擬無法還原研究分母。
+- `BC26421100` 的健保連結回傳 404，通關編號未對應。保留同名線索，不計入仿單對照。`AC414881G0` 第 7 節警示 warfarin，需另查原始文獻。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_progress.py plan "$d/s13-receipts.json" /tmp/plan-s13.json
+python scripts/atc3_progress.py capture /tmp/plan-s13.json /tmp/replay-s13.json --cache .cache/atc3 --excluded "$d/s13-partial.json"
+python scripts/atc3_progress.py report "$d/screen-114.json" /tmp/progress-s13b.json --through 20261231-s13b --follow "$d/follow-114.json" --prior "$d/progress-114.json"
+python scripts/atc3_triage.py "$d/progress-114-s13b.json" .cache/atc3 /tmp/triage-s13b.json --last-partner "$d/progress-114-s12.json" "$d/s13-receipts.json" "$d/last-partner-s13b.json"
+python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/product-s13b.json --batch s13b
+python scripts/atc3_product_evidence.py lookup AC46989100
+```

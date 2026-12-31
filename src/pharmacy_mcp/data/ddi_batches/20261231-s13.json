@@ -1,0 +1,966 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s13",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s13-oxycodone": {
+      "query": "oxycodone[tiab] AND (clarithromycin[tiab] OR voriconazole[tiab] OR ketoconazole[tiab] OR grapefruit[tiab] OR itraconazole[tiab] OR fluoxetine[tiab] OR paroxetine[tiab] OR rifampicin[tiab] OR rifampin[tiab] OR pregabalin[tiab] OR diazepam[tiab] OR ethanol[tiab] OR midazolam[tiab] OR gabapentin[tiab]) AND (hydrochloride[tiab] OR HCl[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "18513225",
+        "25792176",
+        "12224444",
+        "28797721",
+        "31804357",
+        "31399868",
+        "35688442",
+        "29467238",
+        "25724154",
+        "38403077",
+        "15605126",
+        "35940353",
+        "19417618",
+        "39929871",
+        "39507605",
+        "17944902",
+        "21225019",
+        "20406214"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "C04A-0": {
+      "query": "\"pentoxifylline\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "3216031",
+        "30472662",
+        "28940685",
+        "25115616",
+        "16401852",
+        "28989072",
+        "26612282",
+        "3886306",
+        "24373697",
+        "18985182",
+        "31489650",
+        "15917336",
+        "8195355",
+        "9644296",
+        "9197354"
+      ],
+      "total": 62,
+      "warnings": []
+    },
+    "A05B-0": {
+      "query": "\"silymarin\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "17968815",
+        "18249085",
+        "18236139",
+        "25029082",
+        "31288278",
+        "31126298",
+        "33933848",
+        "17708067",
+        "23278124",
+        "15038460",
+        "23401473",
+        "28250272",
+        "31579978",
+        "31420525",
+        "38529622"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "s13-silymarin": {
+      "query": "silymarin[tiab] AND (indinavir[tiab] OR irinotecan[tiab] OR digoxin[tiab] OR talinolol[tiab] OR midazolam[tiab] OR metronidazole[tiab] OR dextromethorphan[tiab] OR domperidone[tiab] OR darunavir[tiab] OR nifedipine[tiab] OR warfarin[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "10895987",
+        "22430963",
+        "12410543",
+        "19934397",
+        "23801821",
+        "18249085",
+        "28250272",
+        "19555315",
+        "12013352",
+        "16151741",
+        "26417229",
+        "34030768",
+        "27652191",
+        "25029082",
+        "15038460",
+        "36343684",
+        "36839795",
+        "12948016",
+        "28454924",
+        "40190825"
+      ],
+      "total": 22,
+      "warnings": []
+    },
+    "s13-donepezil-azole": {
+      "query": "donepezil[ti] AND ketoconazole[ti] AND humans[mh]",
+      "observed": "2026-12-31",
+      "limit": 10,
+      "pmids": [
+        "9839763"
+      ],
+      "total": 1,
+      "warnings": []
+    },
+    "s13-cefixime": {
+      "query": "\"cefixime\" [tiab] AND (carbamazepine[tiab] OR antacid[tiab] OR nifedipine[tiab] OR probenecid[tiab] OR aluminum[tiab] OR warfarin[tiab] OR ranitidine[tiab]) AND ((pharmacokinetic*[tiab] OR absorption[tiab] OR bioavailability[tiab] OR clearance[tiab] OR crossover[tiab]) OR interaction*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "1489189",
+        "2610509",
+        "11959571",
+        "35489612",
+        "25016073",
+        "2530541",
+        "10147287",
+        "3395672"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "s13-estazolam": {
+      "query": "\"estazolam\" [tiab] AND (itraconazole[tiab] OR erythromycin[tiab] OR diltiazem[tiab] OR ritonavir[tiab] OR fluvoxamine[tiab]) AND ((pharmacokinetic*[tiab] OR absorption[tiab] OR bioavailability[tiab] OR clearance[tiab] OR crossover[tiab]) OR interaction*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "12021628"
+      ],
+      "total": 1,
+      "warnings": []
+    },
+    "s13-acetylcysteine": {
+      "query": "\"acetylcysteine\" [tiab] AND (nitroglycerin[tiab] OR glyceryl[tiab] OR isosorbide[tiab] OR amoxicillin[tiab] OR doxycycline[tiab] OR cefixime[tiab]) AND ((pharmacokinetic*[tiab] OR absorption[tiab] OR bioavailability[tiab] OR clearance[tiab] OR crossover[tiab]) OR interaction*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "1728443",
+        "8205670",
+        "31164670",
+        "2511910",
+        "1930267",
+        "2127226",
+        "1781807",
+        "3130476",
+        "1714011",
+        "2503018",
+        "8277075"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "s13-benzbromarone": {
+      "query": "\"benzbromarone\" [tiab] AND (warfarin[tiab] OR allopurinol[tiab] OR salicylate[tiab] OR aspirin[tiab] OR colchicine[tiab] OR tolbutamide[tiab]) AND ((pharmacokinetic*[tiab] OR absorption[tiab] OR bioavailability[tiab] OR clearance[tiab] OR crossover[tiab]) OR interaction*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "8090336",
+        "9512972",
+        "7194674",
+        "3780828",
+        "7094977",
+        "17047891",
+        "33478218",
+        "1778540",
+        "12188443",
+        "19933411",
+        "7033016",
+        "857138",
+        "18633127",
+        "16135657",
+        "1206675"
+      ],
+      "total": 27,
+      "warnings": []
+    },
+    "s13-temozolomide": {
+      "query": "\"temozolomide\" [tiab] AND (valproate[tiab] OR valproic[tiab] OR phenytoin[tiab] OR carbamazepine[tiab] OR ranitidine[tiab] OR dexamethasone[tiab]) AND ((pharmacokinetic*[tiab] OR absorption[tiab] OR bioavailability[tiab] OR clearance[tiab] OR crossover[tiab]) OR interaction*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "15937649",
+        "10501912",
+        "21880994",
+        "17600176"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s13-mosapride": {
+      "query": "\"mosapride\" [tiab] AND (erythromycin[tiab] OR clarithromycin[tiab] OR itraconazole[tiab] OR ketoconazole[tiab] OR fluconazole[tiab] OR omeprazole[tiab] OR rabeprazole[tiab]) AND ((pharmacokinetic*[tiab] OR absorption[tiab] OR bioavailability[tiab] OR clearance[tiab] OR crossover[tiab]) OR interaction*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "18948689",
+        "12718484",
+        "22448810",
+        "21970660"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s13-fusidic-acid": {
+      "query": "\"fusidic acid\" [tiab] AND (rifampicin[tiab] OR rifampin[tiab] OR simvastatin[tiab] OR atorvastatin[tiab] OR pravastatin[tiab] OR warfarin[tiab]) AND ((pharmacokinetic*[tiab] OR absorption[tiab] OR bioavailability[tiab] OR clearance[tiab] OR crossover[tiab]) OR interaction*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "27270283",
+        "32183790",
+        "33478218",
+        "26888941",
+        "27813241",
+        "8368308",
+        "32330996",
+        "20888103",
+        "18477279",
+        "4090962",
+        "27682068",
+        "20159376",
+        "25253536",
+        "26774158",
+        "18644925"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "s13-torasemide": {
+      "query": "\"torasemide\" [tiab] AND (probenecid[tiab] OR spironolactone[tiab] OR digoxin[tiab] OR warfarin[tiab] OR ibuprofen[tiab] OR indomethacin[tiab]) AND ((pharmacokinetic*[tiab] OR absorption[tiab] OR bioavailability[tiab] OR clearance[tiab] OR crossover[tiab]) OR interaction*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "31666620",
+        "3536531",
+        "21842337",
+        "30069897",
+        "2703968",
+        "33279441",
+        "8374255",
+        "3608350"
+      ],
+      "total": 8,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "19417618": {
+      "pmid": "19417618",
+      "title": "Rifampin greatly reduces the plasma concentrations of intravenous and oral oxycodone.",
+      "year": "2009",
+      "doi": "10.1097/ALN.0b013e31819faa54",
+      "abstract_sha256": "9bea4407f297aff7b8a8089baf86a703f33caf0757aec67e585e348413e51065"
+    },
+    "31489650": {
+      "pmid": "31489650",
+      "title": "Effects of Adding Pentoxifylline to Captopril on Primary Hypertension: A Pilot Randomized Clinical Trial.",
+      "year": "2020",
+      "doi": "10.1002/jcph.1516",
+      "abstract_sha256": "7ba4d17af2a8981c65aec76e13ba77bebbfd4c9df9fa67c63f36fc0bc0581361"
+    },
+    "17968815": {
+      "pmid": "17968815",
+      "title": "The effect of silymarin on oral nifedipine pharmacokinetics.",
+      "year": "2007",
+      "doi": "10.1055/s-2007-990256",
+      "abstract_sha256": "ff8f311e847f0d03dcf5c1325306ccf17d5288ec10479d959f67ae3f1f132965"
+    },
+    "17708067": {
+      "pmid": "17708067",
+      "title": "Effect of silymarin on the oral bioavailability of ranitidine in healthy human volunteers.",
+      "year": "2007",
+      "doi": "10.1515/dmdi.2007.22.2-3.175",
+      "abstract_sha256": "2428558f8f9efbc443f102607078d32e2d904de6e5b34cfe2c4d1396585264ff"
+    },
+    "15038460": {
+      "pmid": "15038460",
+      "title": "Study on the influence of silymarin pretreatment on metabolism and disposition of metronidazole.",
+      "year": "2004",
+      "doi": "10.1055/s-0031-1296944",
+      "abstract_sha256": "98da896725baac9162c4c588a282a738a2009f5a9e434b3acce4c2edbd80f3ab"
+    },
+    "25029082": {
+      "pmid": "25029082",
+      "title": "Effect of silymarin pretreatment on the bioavailability of domperidone in healthy human volunteers.",
+      "year": "2014",
+      "doi": "10.1515/dmdi-2014-0013",
+      "abstract_sha256": "b97a6bf818cfcf7fd122e548395f34d9810feaceda63b9e7e56999ba99a4f2f2"
+    },
+    "19555315": {
+      "pmid": "19555315",
+      "title": "Effect of continuous silymarin administration on oral talinolol pharmacokinetics in healthy volunteers.",
+      "year": "2009",
+      "doi": "10.1080/00498250903060077",
+      "abstract_sha256": "c1a53810d0f6bd2fffc661d62e0a8a2924e969c06f14e244dddb8c7cfe40e4d3"
+    },
+    "9839763": {
+      "pmid": "9839763",
+      "title": "Concurrent administration of donepezil HCl and ketoconazole: assessment of pharmacokinetic changes following single and multiple doses.",
+      "year": "1998",
+      "doi": "10.1046/j.1365-2125.1998.0460s1030.x",
+      "abstract_sha256": "e997060b20c24a7282db6fd59c822f92bbb95108e2a9ce23227a308a5ebd0b48",
+      "pmcid": "PMC1873808"
+    },
+    "1489189": {
+      "pmid": "1489189",
+      "title": "Modification of cefixime bioavailability by nifedipine in humans: involvement of the dipeptide carrier system.",
+      "year": "1992",
+      "doi": "10.1128/AAC.36.11.2462",
+      "abstract_sha256": "7f736cc503dccc7e53abb7a1ff1b571976bcd43c04725bfc0d2f426e05826ea5",
+      "pmcid": "PMC284354"
+    },
+    "2610509": {
+      "pmid": "2610509",
+      "title": "Influence of an antacid containing aluminum and magnesium on the pharmacokinetics of cefixime.",
+      "year": "1989",
+      "doi": "10.1128/AAC.33.11.1994",
+      "abstract_sha256": "0cadc4700cdfaa13a6e7b3df246a375e4dcfdaecc4bce594e1d6da71e4f76c6f",
+      "pmcid": "PMC172801"
+    },
+    "12021628": {
+      "pmid": "12021628",
+      "title": "No effect of itraconazole on the single oral dose pharmacokinetics and pharmacodynamics of estazolam.",
+      "year": "2002",
+      "doi": "10.1097/00007691-200206000-00008",
+      "abstract_sha256": "32bc1b3e933881f34849b184b6e9e76d68102e3090f8628ce764ff36d3bec540"
+    },
+    "1781807": {
+      "pmid": "1781807",
+      "title": "[The biological availability of cefadroxil given simultaneously with N-acetylcysteine].",
+      "year": "1991",
+      "doi": null,
+      "abstract_sha256": "6276269fcda892ab414320c08775d32cefbed8cf2cdc74a88c0193f455835c71"
+    },
+    "8205670": {
+      "pmid": "8205670",
+      "title": "Potentiation of isosorbide dinitrate effects with N-acetylcysteine in patients with chronic heart failure.",
+      "year": "1994",
+      "doi": "10.1161/01.cir.89.6.2595",
+      "abstract_sha256": "aab050d9b0a1f13c2d5f16b9edbd56e2ad3917bcf94d5f780386d1da80072b98"
+    },
+    "2511910": {
+      "pmid": "2511910",
+      "title": "N-acetylcysteine fails to attenuate haemodynamic tolerance to glyceryl trinitrate in healthy volunteers.",
+      "year": "1989",
+      "doi": "10.1111/j.1365-2125.1989.tb03522.x",
+      "abstract_sha256": "ae73822856b62611f8f03c0133adfd112996e4e69d6aaa02eb43fc50bf29619a",
+      "pmcid": "PMC1379992"
+    },
+    "3780828": {
+      "pmid": "3780828",
+      "title": "Kinetics of allopurinol and oxipurinol after chronic oral administration. Interaction with benzbromarone.",
+      "year": "1986",
+      "doi": "10.1007/BF00870986",
+      "abstract_sha256": "a9b7284c02bf6535880ec047f4699e69309f33807694490dbcb0550879144eba"
+    },
+    "10501912": {
+      "pmid": "10501912",
+      "title": "Effect of gastric pH on the relative oral bioavailability and pharmacokinetics of temozolomide.",
+      "year": "1999",
+      "doi": "10.1007/s002800050994",
+      "abstract_sha256": "dee53dfa0879e2ae82ab734e5016e8e3a6d7aa6e2758f77706108109cdda2708"
+    },
+    "12718484": {
+      "pmid": "12718484",
+      "title": "Drug interaction between mosapride and erythromycin without electrocardiographic changes.",
+      "year": "2003",
+      "doi": "10.1536/jhj.44.225",
+      "abstract_sha256": "760f086d3c01c60c59699973c0904203485f88c719f6e7f56454e41fa3609efb"
+    },
+    "18948689": {
+      "pmid": "18948689",
+      "title": "Prokinetics influence the pharmacokinetics of rabeprazole.",
+      "year": "2008",
+      "doi": "10.1159/000165351",
+      "abstract_sha256": "703a82657977546ac665f2b3b98a78252e39109b29599841252c404a4dc0c87e"
+    },
+    "27682068": {
+      "pmid": "27682068",
+      "title": "A Randomized Study Evaluating Oral Fusidic Acid (CEM-102) in Combination With Oral Rifampin Compared With Standard-of-Care Antibiotics for Treatment of Prosthetic Joint Infections: A Newly Identified Drug-Drug Interaction.",
+      "year": "2016",
+      "doi": "10.1093/cid/ciw665",
+      "abstract_sha256": "6f64510b61155fa8e3113744c322f11a4d6e5a815405cc18216b8aafc88b5fd0"
+    },
+    "3536531": {
+      "pmid": "3536531",
+      "title": "Failure of indomethacin to impair the diuretic and natriuretic effects of the loop diuretic torasemide in healthy volunteers.",
+      "year": "1986",
+      "doi": "10.1007/BF00541466",
+      "abstract_sha256": "471c9cc60ded39a8393e13b9c02bbac151156ee62bfd1074345a3216cd89506c"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "rifampin",
+        "oxycodone hcl"
+      ],
+      "searches": [
+        "s13-oxycodone"
+      ],
+      "findings": [
+        {
+          "pmid": "19417618",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "intravenous versus oral oxycodone exposure",
+          "direction": "decreased",
+          "observation": "12 名志願者交叉試驗，口服 rifampin 600 mg 每日一次七天，第六天給 oxycodone HCl。靜脈 0.1 mg/kg 的 AUC 減 53%，口服 15 mg 的 AUC 減 86%，口服生體可用率由 69% 降至 21%。代謝物比值升高符合 CYP3A 誘導，口服藥效較弱。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "iv_auc_drop_pct": 53.0,
+            "oral_auc_drop_pct": 86.0,
+            "oral_f_control_pct": 69.0,
+            "oral_f_combined_pct": 21.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pentoxifylline",
+        "captopril"
+      ],
+      "searches": [
+        "C04A-0"
+      ],
+      "findings": [
+        {
+          "pmid": "31489650",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "blood pressure with two months of add-on therapy",
+          "direction": "no_significant_change",
+          "observation": "62 名第一期高血壓患者隨機試驗，captopril 75 mg/日分三次，30 人加 pentoxifylline 1200 mg/日分三次、32 人未加。兩個月收縮壓 134.6 對 137.4 mmHg，舒張壓 82.6 對 84.0，組間差異均不顯著。未證明血液流變作用帶來額外降壓。",
+          "pathways": [],
+          "measurements": {
+            "n": 62.0,
+            "combined_n": 30.0,
+            "combined_systolic_mmhg": 134.6,
+            "control_systolic_mmhg": 137.4,
+            "systolic_p": 0.2,
+            "diastolic_p": 0.31
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "silymarin",
+        "nifedipine"
+      ],
+      "searches": [
+        "A05B-0"
+      ],
+      "findings": [
+        {
+          "pmid": "17968815",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "immediate-release nifedipine exposure and peak",
+          "direction": "mixed",
+          "observation": "16 名健康男性，短效 nifedipine 10 mg 前 10 與 1.5 小時給 silymarin 280 mg。AUC 比 1.13（90% CI 0.97–1.32），峰值比 0.70（0.39–1.27），峰值個體內變異係數 120%。僅提示吸收可能較慢，未證實強 CYP3A4 抑制。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 16.0,
+            "auc_ratio": 1.13,
+            "peak_ratio": 0.7,
+            "peak_cv_pct": 120.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "silymarin",
+        "ranitidine"
+      ],
+      "searches": [
+        "A05B-0"
+      ],
+      "findings": [
+        {
+          "pmid": "17708067",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ranitidine peak and exposure versus residence time",
+          "direction": "mixed",
+          "observation": "12 名健康男性空腹口服 ranitidine 150 mg，比較 silymarin 140 mg 每日三次預處理七天與單用。峰值與 AUC 未改變，一階矩曲線面積和平均滯留時間有顯著差異，摘要未列方向。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "ranitidine_mg": 150.0,
+            "days": 7.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "silymarin",
+        "metronidazole"
+      ],
+      "searches": [
+        "s13-silymarin"
+      ],
+      "findings": [
+        {
+          "pmid": "15038460",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "clearance of metronidazole and hydroxy metabolite",
+          "direction": "increased",
+          "observation": "12 名健康人依序比較，metronidazole 400 mg 每八小時共三天，合用期另給 silymarin 每日 140 mg 九天，末三天併服。母藥與羥化代謝物清除率分增 29.51% 與 31.90%，48 小時 AUC、峰值、半衰期下降。P-gp 與 CYP3A4 誘導為假說。",
+          "pathways": [
+            "P-gp",
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "parent_clearance_increase_pct": 29.51,
+            "metabolite_clearance_increase_pct": 31.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "silymarin",
+        "domperidone"
+      ],
+      "searches": [
+        "s13-silymarin"
+      ],
+      "findings": [
+        {
+          "pmid": "25029082",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral domperidone bioavailability after pretreatment",
+          "direction": "increased",
+          "observation": "人體部分先口服 domperidone 10 mg，洗脫兩週，預給 silymarin 500 mg 每日兩次六天，第七天合併 500 mg 與 domperidone 10 mg。生體可用率增加，摘要未列效應量。P-gp 及 CYP3A 抑制為作者解釋，動物腸段運輸結果不當成人體測量。",
+          "pathways": [
+            "P-gp",
+            "CYP3A"
+          ],
+          "measurements": {
+            "domperidone_mg": 10.0,
+            "silymarin_mg": 500.0,
+            "washout_weeks": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "silymarin",
+        "talinolol"
+      ],
+      "searches": [
+        "s13-silymarin"
+      ],
+      "findings": [
+        {
+          "pmid": "19555315",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "talinolol exposure and apparent oral clearance",
+          "direction": "increased",
+          "observation": "18 名健康中國男性按 MDR1 C3435T 三種基因型各六人，交叉給 silymarin 140 mg 每日三次 14 天或安慰劑。talinolol 的 AUC 至無窮大增 36.5%，表觀口服清除率降 23.1%，半衰期未改變。P-gp 受質研究，摘要未分列各基因型差異。",
+          "pathways": [
+            "P-gp"
+          ],
+          "measurements": {
+            "n": 18.0,
+            "auc_increase_pct": 36.5,
+            "oral_clearance_drop_pct": 23.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketoconazole",
+        "donepezil hcl"
+      ],
+      "searches": [
+        "s13-donepezil-azole"
+      ],
+      "findings": [
+        {
+          "pmid": "9839763",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "donepezil peak and daily exposure by day",
+          "direction": "increased",
+          "observation": "健康志願者隨機三期交叉，摘要列 21 人，每日口服 ketoconazole 200 mg 與 donepezil HCl 5 mg 七天。第七天合併與單用 AUC 分別 680.9、501.0 ng·h/mL，峰值 37.7、27.6 ng/mL。摘要報增幅 26.4% 與 26.8%，分母待查。反向未見 ketoconazole 藥動顯著改變。可能涉及 CYP3A4 抑制，另有 CYP2D6 途徑。",
+          "pathways": [
+            "CYP3A4",
+            "CYP2D6"
+          ],
+          "measurements": {
+            "n_abstract": 21.0,
+            "days": 7.0,
+            "combined_auc_ng_h_ml": 680.9,
+            "alone_auc_ng_h_ml": 501.0,
+            "combined_peak_ng_ml": 37.7,
+            "alone_peak_ng_ml": 27.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nifedipine",
+        "cefixime"
+      ],
+      "searches": [
+        "s13-cefixime"
+      ],
+      "findings": [
+        {
+          "pmid": "1489189",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "absolute bioavailability and absorption rate",
+          "direction": "increased",
+          "observation": "八名健康男性併 nifedipine 20 mg，cefixime 的絕對生體可用率由 31% 升至 53%，吸收速率由 16 升至 20.7 mg/h。D-xylose 未見顯著改變。作者推測腸道主動吸收增加，尚不能認定特定運輸蛋白。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "alone_f_pct": 31.0,
+            "combined_f_pct": 53.0,
+            "alone_mg_h": 16.0,
+            "combined_mg_h": 20.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aluminum-magnesium antacid",
+        "cefixime"
+      ],
+      "searches": [
+        "s13-cefixime"
+      ],
+      "findings": [
+        {
+          "pmid": "2610509",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral cefixime exposure with an antacid at three intervals",
+          "direction": "no_significant_change",
+          "observation": "12 名健康男性隨機四期交叉，cefixime 400 mg 單用、同時、提前或延後兩小時與 Maalox 20 mL 合用。AUC 依序為 38.3、42.8、38.5、41.6 μg·h/mL，差異未顯著。限單次鋁鎂複方，不拆成單離子。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "alone_auc": 38.3,
+            "concurrent_auc": 42.8,
+            "before_auc": 38.5,
+            "after_auc": 41.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "estazolam"
+      ],
+      "searches": [
+        "s13-estazolam"
+      ],
+      "findings": [
+        {
+          "pmid": "12021628",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "single oral estazolam kinetics and psychomotor testing",
+          "direction": "no_significant_change",
+          "observation": "十名健康男性雙盲交叉，itraconazole 每日 100 mg 或安慰劑七天，第四天單次口服 estazolam 4 mg。72 小時內峰值、表觀口服清除率、半衰期及心理動作測驗未見顯著差異。不能由此排除其他 CYP3A4 抑制療程影響。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 10.0,
+            "estazolam_mg": 4.0,
+            "followup_h": 72.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "acetylcysteine",
+        "cefadroxil"
+      ],
+      "searches": [
+        "s13-acetylcysteine"
+      ],
+      "findings": [
+        {
+          "pmid": "1781807",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single dose cefadroxil oral bioavailability",
+          "direction": "no_significant_change",
+          "observation": "12 名健康男性隨機交叉，單次口服 cefadroxil 1000 mg 合用或未合用 N-acetylcysteine 200 mg。兩期相隔一週，生體可用率符合研究相等標準，痰中濃度較高但差異不顯著。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "cefadroxil_mg": 1000.0,
+            "acetylcysteine_mg": 200.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "acetylcysteine",
+        "isosorbide dinitrate"
+      ],
+      "searches": [
+        "s13-acetylcysteine"
+      ],
+      "findings": [
+        {
+          "pmid": "8205670",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "pulmonary artery wedge pressure during nitrate exposure",
+          "direction": "decreased",
+          "observation": "14 名左室收縮功能不良的慢性心衰竭患者隨機交叉。二小時肺動脈楔壓單用下降 18%，加用 N-acetylcysteine 下降 33%。四小時心輸出量增加 2% 對 25%。支持巰基參與有機硝酸鹽作用，不等於逆轉既有耐受性。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "alone_wedge_drop_pct": 18.0,
+            "combined_wedge_drop_pct": 33.0,
+            "alone_output_increase_pct": 2.0,
+            "combined_output_increase_pct": 25.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "acetylcysteine",
+        "nitroglycerin"
+      ],
+      "searches": [
+        "s13-acetylcysteine"
+      ],
+      "findings": [
+        {
+          "pmid": "2511910",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "development of tolerance to transdermal nitroglycerin",
+          "direction": "no_significant_change",
+          "observation": "七名健康人雙盲隨機交叉，nitroglycerin 貼片 20 mg/24 小時併 N-acetylcysteine 200 mg 每日三次或安慰劑，各四天。兩期首日均血壓降、心率升，第四天均趨回治療前，未見預防耐受性作用。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "patch_mg_day": 20.0,
+            "days": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "benzbromarone",
+        "allopurinol"
+      ],
+      "searches": [
+        "s13-benzbromarone"
+      ],
+      "findings": [
+        {
+          "pmid": "3780828",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oxipurinol concentration during seven-day coadministration",
+          "direction": "decreased",
+          "observation": "12 名志願者交叉試驗，allopurinol 單用或併 benzbromarone 20 或 100 mg 七天。母藥藥動未改變，但即使低劑量合用，oxipurinol 平均血中濃度降 30%，腎排除速率增 50%，與尿酸分率排泄相關。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "days": 7.0,
+            "metabolite_drop_pct": 30.0,
+            "renal_elimination_increase_pct": 50.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ranitidine",
+        "temozolomide"
+      ],
+      "searches": [
+        "s13-temozolomide"
+      ],
+      "findings": [
+        {
+          "pmid": "10501912",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "temozolomide and MTIC exposure during gastric pH elevation",
+          "direction": "no_significant_change",
+          "observation": "15 名晚期癌症患者納入，12 名可評估。temozolomide 每日 150 mg/m² 五天，第 1–2 或 4–5 天併 ranitidine 每 12 小時 150 mg。胃內 pH 升 1–2 單位，母藥及 MTIC 併用與否未見藥動差異，但前段合用組峰值較後段低。時序影響待查。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 15.0,
+            "evaluable": 12.0,
+            "days": 5.0,
+            "ranitidine_mg": 150.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "erythromycin",
+        "mosapride"
+      ],
+      "searches": [
+        "s13-mosapride"
+      ],
+      "findings": [
+        {
+          "pmid": "12718484",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "mosapride peak and QT intervals",
+          "direction": "increased",
+          "observation": "十名健康男性 mosapride 每日 15 mg 七天，再合用 erythromycin 每日 1200 mg 七天。峰值為 1.6 倍，半衰期 1.6 延至 2.4 小時，符合代謝抑制。QT 與 QTc 未見顯著差異，不能排除罕見心律事件。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 10.0,
+            "cmax_ratio": 1.6,
+            "alone_half_life_h": 1.6,
+            "combined_half_life_h": 2.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mosapride citrate",
+        "rabeprazole sodium"
+      ],
+      "searches": [
+        "s13-mosapride"
+      ],
+      "findings": [
+        {
+          "pmid": "18948689",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "rabeprazole exposure and peak",
+          "direction": "increased",
+          "observation": "九名健康人兩期比較，先口服 rabeprazole 20 mg，隔兩週併 mosapride 5 mg，摘要明列 citrate 與 sodium。峰值與 AUC 分別為 1.57 和 1.47 倍。可能與加速胃排空相關，達峰時間由四至三小時差異不顯著。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "cmax_ratio": 1.57,
+            "auc_ratio": 1.47
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "fusidic acid"
+      ],
+      "searches": [
+        "s13-fusidic-acid"
+      ],
+      "findings": [
+        {
+          "pmid": "27682068",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "oral fusidic acid exposure versus expected concentrations",
+          "direction": "decreased",
+          "observation": "人工關節感染第二期試驗隨機 14 人，口服合併組六人有藥動資料，第六週暴露較預期低 40–45%，試驗提早終止。對照為其他靜脈抗生素，並無 fusidic acid 單用組，無法將預期值視為同試驗單用實測值。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 14.0,
+            "pk_n": 6.0,
+            "week": 6.0,
+            "drop_min_pct": 40.0,
+            "drop_max_pct": 45.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "torsemide"
+      ],
+      "searches": [
+        "s13-torasemide"
+      ],
+      "findings": [
+        {
+          "pmid": "3536531",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "natriuresis and renin after intravenous torasemide",
+          "direction": "mixed",
+          "observation": "健康年輕人比較 indomethacin 預處理三天前後。torasemide 靜脈 20 mg 後的腎素活性與血管張力素二上升幾乎消失，利尿與排鈉未見減弱。摘要未列鈉攝取量。",
+          "pathways": [],
+          "measurements": {
+            "pretreatment_days": 3.0,
+            "torasemide_mg": 20.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

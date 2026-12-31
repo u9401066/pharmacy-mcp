@@ -1,0 +1,44 @@
+{
+  "index_sha256": "6e9a22ef39c90e513045b8ba82cb4c997d8f90c92f6e75a6d814c20cec9dd349",
+  "prior_sha256": "f58d067ad8e9636ba03fa8c74f7a7c364180233a3d166e0d72656057682d6cf8",
+  "seats": {
+    "A05B-1": {
+      "route": "oral",
+      "next_step": "第 1 節為乾燥萃取物 230 mg，相當於 silymarin 150 mg，保留原成分旗標。第 7 節無資訊。追查各試驗萃取方式、製劑及劑量，不外推至本膠囊。",
+      "pairs": {}
+    },
+    "C04A-1": {
+      "route": "oral",
+      "next_step": "第 7 節警示 warfarin 併用與凝血酶原時間及出血，尚缺本持續性藥效錠的直接原始研究。追查抗凝試驗、併藥及仿單引文。",
+      "pairs": {}
+    },
+    "N02A-3": {
+      "route": "pending",
+      "next_step": "健保連結的識別碼 52026421 在凍結的 TFDA 通關編號無對照。核對同名候選品項及原始證號，確認前不套用 rifampin 的口服或靜脈研究。",
+      "pairs": {}
+    },
+    "N06D-2": {
+      "code": "AC46989100",
+      "permit": "衛署藥製字第046989號",
+      "form": "膜衣錠",
+      "ingredient": "DONEPEZIL HCL 10 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "a281449471d07a2d88a4c74373dbe2b02de1d0361186406a5f9925654640b867",
+      "section_sha256": "58f7a4edd341af9a6401ed71315ae45001214cbc8a27247b5a0e9cb8ee54e374",
+      "pairs": {
+        "ketoconazole": {
+          "pmid": "9839763",
+          "pmids": [
+            "9839763"
+          ],
+          "status": "source_difference",
+          "limits": "仿單第 7 節載 18 人、增加 36%。摘要列 21 人，第七天 AUC 增 26.4%、峰值增 26.8%。需查完成者與百分比分母，不能把 5 mg 試驗效果直接套用至本品 10 mg。",
+          "locator": "7",
+          "section_sha256": "58f7a4edd341af9a6401ed71315ae45001214cbc8a27247b5a0e9cb8ee54e374"
+        }
+      }
+    }
+  }
+}

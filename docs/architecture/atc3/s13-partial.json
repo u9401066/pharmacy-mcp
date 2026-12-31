@@ -1,0 +1,24 @@
+[
+  {
+    "id": "s13-clotrimazole",
+    "q": "clotrimazole[tiab] AND (everolimus[tiab] OR cyclosporine[tiab] OR cyclosporin[tiab] OR nifedipine[tiab] OR tacrolimus-sirolimus[tiab] OR fentanyl[tiab] OR omeprazole[tiab] OR dextromethorphan[tiab] OR triazolam[tiab]) NOT review[pt]",
+    "limit": 20,
+    "sha256": "5f4c880b54aefbfa897f415441c351b32f6b06fa0aa2cd2799156862dd0c400e",
+    "observed": "2026-12-31",
+    "total": 60,
+    "returned": 19,
+    "reason": "partial_response_excluded",
+    "replacement": "s13-clotrimazole-oral"
+  },
+  {
+    "id": "s13-donepezil",
+    "q": "donepezil[tiab] AND (ketoconazole[tiab] OR quinidine[tiab]) NOT review[pt]",
+    "limit": 20,
+    "sha256": "c6ac9ab94c3ac385a4b417aa6ba2cfdc77cabf75c24f8a810273986416bf57b1",
+    "observed": "2026-12-31",
+    "total": 11,
+    "returned": 10,
+    "reason": "partial_response_excluded",
+    "replacement": "s13-donepezil-azole"
+  }
+]
