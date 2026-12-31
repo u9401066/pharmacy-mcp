@@ -1,0 +1,3792 @@
+{
+  "scope": "reading_leads_only",
+  "snapshot": "8cd18489825657cd19b98cb1417bab041a7f68ddbc697e05b3e76e43c2278cdc",
+  "through": "20261231-r8b",
+  "patch_sha256": "da34180293f6e4cc5a7c8a523f245d592d9705ffdaf714ac2e908e512f491936",
+  "seats": 331,
+  "names": 321,
+  "seats_by_action": {
+    "inspect_names_and_other_partners": 207,
+    "read_abstracts": 93,
+    "retrieve_abstracts": 14,
+    "seek_other_sources": 17
+  },
+  "records": {
+    "A. ACUTUS ANTIVENIN 1000 TYROSINE U": {
+      "seats": [
+        "J06A-2"
+      ],
+      "needed": 3,
+      "search": "J06A-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ACETAZOLAMIDE": {
+      "seats": [
+        "S01E-1"
+      ],
+      "needed": 3,
+      "search": "S01E-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ACETYLCYSTEINE": {
+      "seats": [
+        "R05C-1"
+      ],
+      "needed": 3,
+      "search": "R05C-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ACITRETIN": {
+      "seats": [
+        "D05B-1"
+      ],
+      "needed": 3,
+      "search": "D05B-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ADAPALENE": {
+      "seats": [
+        "D10A-2"
+      ],
+      "needed": 3,
+      "search": "D10A-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "tazarotene": {
+          "12889719": "read_title_pair"
+        }
+      }
+    },
+    "AESCULUS HIPPOCASTANUM L EXTRACT": {
+      "seats": [
+        "C05C-1"
+      ],
+      "needed": 3,
+      "search": "C05C-0-alternate",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "AFLIBERCEPT": {
+      "seats": [
+        "S01L-1"
+      ],
+      "needed": 3,
+      "search": "S01L-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ALBUMIN TANNATE (=TANNALBIN)": {
+      "seats": [
+        "A07X-2"
+      ],
+      "needed": 3,
+      "search": "A07X-1-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "ALECTINIB HCL": {
+      "seats": [
+        "L01E-2"
+      ],
+      "needed": 3,
+      "search": "L01E-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ALENDRONATE": {
+      "seats": [
+        "M05B-3"
+      ],
+      "needed": 3,
+      "search": "M05B-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "levothyroxine": {
+          "28204953": "read_title_pair"
+        },
+        "teriparatide": {
+          "20164296": "read_title_pair"
+        }
+      }
+    },
+    "ALFACALCIDOL": {
+      "seats": [
+        "A11C-2"
+      ],
+      "needed": 3,
+      "search": "A11C-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "alendronate": {
+          "20406615": "read_title_pair"
+        },
+        "prednisone": {
+          "20406615": "read_title_pair"
+        }
+      }
+    },
+    "ALPROSTADIL": {
+      "seats": [
+        "C01E-3"
+      ],
+      "needed": 3,
+      "search": "C01E-2-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ALUMINUM DIHYDROXYALLANTOINATE (=ALDIOXA)": {
+      "seats": [
+        "A02A-2"
+      ],
+      "needed": 3,
+      "search": "A02A-1-alternate-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "AMANTADINE": {
+      "seats": [
+        "N04B-2"
+      ],
+      "needed": 3,
+      "search": "N04B-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "AMBROXOL HYDROCHLORIDE": {
+      "seats": [
+        "R05C-2"
+      ],
+      "needed": 3,
+      "search": "R05C-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "AMILORIDE": {
+      "seats": [
+        "C03D-3"
+      ],
+      "needed": 3,
+      "search": "C03D-2",
+      "action": "retrieve_abstracts",
+      "candidates": {
+        "amoxicillin": {
+          "11923059": "retrieve_abstract"
+        },
+        "hydrochlorothiazide": {
+          "9360571": "retrieve_abstract",
+          "1615876": "retrieve_abstract"
+        }
+      }
+    },
+    "AMINOCAPROIC ACID EPSILON-": {
+      "seats": [
+        "B02A-3"
+      ],
+      "needed": 3,
+      "search": "B02A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "AMOXICILLIN": {
+      "seats": [
+        "J01C-1"
+      ],
+      "needed": 3,
+      "search": "J01C-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "clarithromycin": {
+          "29846770": "read_title_pair"
+        },
+        "diclofenac": {
+          "16621460": "read_title_pair"
+        },
+        "omeprazole": {
+          "9037444": "read_title_pair"
+        },
+        "warfarin": {
+          "21219403": "read_abstract_pair"
+        }
+      }
+    },
+    "ANAGRELIDE HCL": {
+      "seats": [
+        "L01X-2"
+      ],
+      "needed": 3,
+      "search": "L01X-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ANTIBIOTICS-RESISTANT LACTIC ACID BACTERIAE": {
+      "seats": [
+        "A07F-1"
+      ],
+      "needed": 3,
+      "search": "A07F-0-alternate",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ANTIHEMOPHILIC FACTOR (RECOMBINANT) PEGYLATED": {
+      "seats": [
+        "B02B-3"
+      ],
+      "needed": 3,
+      "search": "B02B-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ANTIVENIN OF D.RUSSELLII": {
+      "seats": [
+        "J06A-1"
+      ],
+      "needed": 3,
+      "search": "J06A-0-alternate",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ASCORBIC ACID (=VIT C)": {
+      "seats": [
+        "A11G-1"
+      ],
+      "needed": 3,
+      "search": "A11G-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ASPARTATE CALCIUM": {
+      "seats": [
+        "A12A-1"
+      ],
+      "needed": 3,
+      "search": "A12A-0-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "ASPARTATE POTASSIUM L-": {
+      "seats": [
+        "A12B-3"
+      ],
+      "needed": 3,
+      "search": "A12B-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "seats": [
+        "N06B-3"
+      ],
+      "needed": 3,
+      "search": "N06B-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ATRACURIUM BESYLATE": {
+      "seats": [
+        "M03A-3"
+      ],
+      "needed": 3,
+      "search": "M03A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ATROPINE": {
+      "seats": [
+        "S01F-1"
+      ],
+      "needed": 3,
+      "search": "S01F-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "metoclopramide": {
+          "7064026": "read_title_pair"
+        },
+        "propofol": {
+          "12145057": "read_title_pair"
+        },
+        "propranolol": {
+          "5646700": "retrieve_abstract"
+        },
+        "verapamil": {
+          "2060572": "read_title_pair"
+        }
+      }
+    },
+    "AZATHIOPRINE": {
+      "seats": [
+        "L04A-3"
+      ],
+      "needed": 3,
+      "search": "L04A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "AZELAIC ACID": {
+      "seats": [
+        "D10A-3"
+      ],
+      "needed": 3,
+      "search": "D10A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "BACILLUS CALMETTE-GUERIN": {
+      "seats": [
+        "L03A-3"
+      ],
+      "needed": 3,
+      "search": "L03A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "BACLOFEN": {
+      "seats": [
+        "M03B-2"
+      ],
+      "needed": 3,
+      "search": "M03B-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "fentanyl": {
+          "4041321": "read_title_pair"
+        },
+        "lithium": {
+          "4123639": "retrieve_abstract"
+        }
+      }
+    },
+    "BENOXINATE": {
+      "seats": [
+        "S01H-1"
+      ],
+      "needed": 3,
+      "search": "S01H-0-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "BENZARONE": {
+      "seats": [
+        "C05C-3"
+      ],
+      "needed": 3,
+      "search": "C05C-2-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "BENZBROMARONE": {
+      "seats": [
+        "M04A-1"
+      ],
+      "needed": 3,
+      "search": "M04A-0",
+      "action": "retrieve_abstracts",
+      "candidates": {
+        "diclofenac": {
+          "18845662": "retrieve_abstract"
+        },
+        "hydrochlorothiazide": {
+          "7094977": "retrieve_abstract"
+        },
+        "warfarin": {
+          "10613612": "retrieve_abstract"
+        }
+      }
+    },
+    "BENZONATATE": {
+      "seats": [
+        "R05D-3"
+      ],
+      "needed": 3,
+      "search": "R05D-2-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "BETAHISTINE": {
+      "seats": [
+        "N07C-1"
+      ],
+      "needed": 3,
+      "search": "N07C-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "BETAMETHASONE (DIPROPIONATE)": {
+      "seats": [
+        "D07A-2"
+      ],
+      "needed": 3,
+      "search": "D07A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "BETAMETHASONE SODIUM PHOSPHATE": {
+      "seats": [
+        "S01B-2"
+      ],
+      "needed": 3,
+      "search": "S01B-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "BETHANECHOL CHLORIDE": {
+      "seats": [
+        "N07A-1"
+      ],
+      "needed": 3,
+      "search": "N07A-0-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "BEVACIZUMAB": {
+      "seats": [
+        "L01F-1"
+      ],
+      "needed": 3,
+      "search": "L01F-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "BIFONAZOLE": {
+      "seats": [
+        "D01A-1"
+      ],
+      "needed": 3,
+      "search": "D01A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "BIMATOPROST": {
+      "seats": [
+        "S01E-2"
+      ],
+      "needed": 3,
+      "search": "S01E-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "BIPERIDEN": {
+      "seats": [
+        "N04A-2"
+      ],
+      "needed": 3,
+      "search": "N04A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "BISACODYL": {
+      "seats": [
+        "A06A-3"
+      ],
+      "needed": 3,
+      "search": "A06A-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "digoxin": {
+          "1981783": "read_title_pair"
+        }
+      }
+    },
+    "BOTULINUM TOXIN TYPE A": {
+      "seats": [
+        "M03A-1"
+      ],
+      "needed": 3,
+      "search": "M03A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "BROMELAIN": {
+      "seats": [
+        "M09A-1"
+      ],
+      "needed": 3,
+      "search": "M09A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "BROMHEXINE HCL": {
+      "seats": [
+        "R05C-3"
+      ],
+      "needed": 3,
+      "search": "R05C-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "BROMOCRIPTINE (MESYLATE)": {
+      "seats": [
+        "G02C-3"
+      ],
+      "needed": 3,
+      "search": "G02C-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "BUTENAFINE HCL": {
+      "seats": [
+        "D01A-2"
+      ],
+      "needed": 3,
+      "search": "D01A-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CABERGOLINE": {
+      "seats": [
+        "G02C-2"
+      ],
+      "needed": 3,
+      "search": "G02C-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "clarithromycin": {
+          "16410677": "read_title_pair"
+        }
+      }
+    },
+    "CADEXOMER IODINE": {
+      "seats": [
+        "D03A-3"
+      ],
+      "needed": 3,
+      "search": "D03A-2-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "CALCIPOTRIOL": {
+      "seats": [
+        "D05A-1"
+      ],
+      "needed": 3,
+      "search": "D05A-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "cyclosporine": {
+          "9553911": "read_title_pair"
+        }
+      }
+    },
+    "CALCITONIN SALMON": {
+      "seats": [
+        "H05B-1"
+      ],
+      "needed": 3,
+      "search": "H05B-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CALCITRIOL (=DIHYDROXYCHOLECALCIFEROL 1-ALPHA， 25-)": {
+      "seats": [
+        "A11C-1",
+        "D05A-2"
+      ],
+      "needed": 3,
+      "search": "A11C-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CALCIUM GLUCONATE": {
+      "seats": [
+        "A12A-3"
+      ],
+      "needed": 3,
+      "search": "A12A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CARBIMAZOLE": {
+      "seats": [
+        "H03B-3"
+      ],
+      "needed": 3,
+      "search": "H03B-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CARBOMER (=CARBOPOL=CARBOXYPOLYMETHYLENE)": {
+      "seats": [
+        "S01X-1"
+      ],
+      "needed": 3,
+      "search": "S01X-0-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CARNITINE L-": {
+      "seats": [
+        "A16A-1"
+      ],
+      "needed": 3,
+      "search": "A16A-0-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CEFADROXIL (MONOHYDRATE)": {
+      "seats": [
+        "J01D-3"
+      ],
+      "needed": 3,
+      "search": "J01D-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CEFIXIME": {
+      "seats": [
+        "J01D-2"
+      ],
+      "needed": 3,
+      "search": "J01D-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "amoxicillin": {
+          "9842977": "read_title_pair"
+        },
+        "warfarin": {
+          "31561580": "read_title_pair"
+        }
+      }
+    },
+    "CENTELLA": {
+      "seats": [
+        "D03A-2"
+      ],
+      "needed": 3,
+      "search": "D03A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CENTELLA ASIATICA": {
+      "seats": [
+        "D03A-1"
+      ],
+      "needed": 3,
+      "search": "D03A-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "isoniazid": {
+          "41576612": "read_abstract_pair"
+        }
+      }
+    },
+    "CETUXIMAB, CHIMERIC ANTIBODY": {
+      "seats": [
+        "L01F-2"
+      ],
+      "needed": 3,
+      "search": "L01F-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CHARCOAL": {
+      "seats": [
+        "A07B-2"
+      ],
+      "needed": 3,
+      "search": "A07B-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "acetaminophen": {
+          "15362593": "read_abstract_pair"
+        },
+        "aspirin": {
+          "3733116": "read_abstract_pair"
+        },
+        "atenolol": {
+          "3733116": "read_abstract_pair"
+        },
+        "atropine": {
+          "15362593": "read_abstract_pair"
+        },
+        "bisacodyl": {
+          "3733116": "read_abstract_pair"
+        },
+        "digoxin": {
+          "3978996": "read_title_pair",
+          "7744534": "read_title_pair"
+        },
+        "metoclopramide": {
+          "3733116": "read_abstract_pair"
+        },
+        "phenytoin": {
+          "3662159": "read_title_pair",
+          "2221521": "read_title_pair"
+        },
+        "theophylline": {
+          "6480875": "read_title_pair"
+        }
+      }
+    },
+    "CHENODEOXYCHOLIC ACID": {
+      "seats": [
+        "A05A-3"
+      ],
+      "needed": 3,
+      "search": "A05A-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "phenobarbital": {
+          "352139": "read_title_pair"
+        }
+      }
+    },
+    "CHLORAMBUCIL": {
+      "seats": [
+        "L01A-2"
+      ],
+      "needed": 3,
+      "search": "L01A-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "theophylline": {
+          "8822937": "read_title_pair"
+        }
+      }
+    },
+    "CHLORPHENIRAMINE MALEATE": {
+      "seats": [
+        "D04A-3"
+      ],
+      "needed": 3,
+      "search": "D04A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CHOLINE SALICYLATE": {
+      "seats": [
+        "A01A-3"
+      ],
+      "needed": 3,
+      "search": "A01A-2-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CHYMOTRYPSIN": {
+      "seats": [
+        "B06A-3"
+      ],
+      "needed": 3,
+      "search": "B06A-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "heparin": {
+          "1909634": "read_title_pair"
+        }
+      }
+    },
+    "CINNARIZINE": {
+      "seats": [
+        "N07C-3"
+      ],
+      "needed": 3,
+      "search": "N07C-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CISATRACURIUM BESYLATE": {
+      "seats": [
+        "M03A-2"
+      ],
+      "needed": 3,
+      "search": "M03A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CLINDAMYCIN": {
+      "seats": [
+        "J01F-1"
+      ],
+      "needed": 3,
+      "search": "J01F-0",
+      "action": "retrieve_abstracts",
+      "candidates": {
+        "ceftazidime": {
+          "37572979": "retrieve_abstract"
+        },
+        "ciprofloxacin": {
+          "2589383": "retrieve_abstract"
+        },
+        "metronidazole": {
+          "2589383": "retrieve_abstract"
+        }
+      }
+    },
+    "CLINDAMYCIN (PHOSPHATE)": {
+      "seats": [
+        "D10A-1"
+      ],
+      "needed": 3,
+      "search": "D10A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CLOBETASOL PROPIONATE": {
+      "seats": [
+        "D07A-1"
+      ],
+      "needed": 3,
+      "search": "D07A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CLOMIPHENE CITRATE": {
+      "seats": [
+        "G03G-1"
+      ],
+      "needed": 3,
+      "search": "G03G-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "bromocriptine": {
+          "3805832": "read_title_pair"
+        },
+        "dexamethasone": {
+          "12413984": "read_title_pair"
+        },
+        "metformin": {
+          "28698075": "read_title_pair"
+        },
+        "tamoxifen": {
+          "9222807": "read_title_pair"
+        }
+      }
+    },
+    "CLONIDINE HCL": {
+      "seats": [
+        "C02A-1"
+      ],
+      "needed": 3,
+      "search": "C02A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CLOTRIMAZOLE": {
+      "seats": [
+        "G01A-2"
+      ],
+      "needed": 3,
+      "search": "G01A-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "midazolam": {
+          "20233179": "read_title_pair"
+        },
+        "tacrolimus": {
+          "30120865": "read_title_pair",
+          "33962777": "read_title_pair",
+          "30251062": "read_title_pair",
+          "16175131": "read_title_pair",
+          "24314941": "read_title_pair",
+          "11264634": "read_title_pair",
+          "31654150": "read_title_pair",
+          "26877191": "read_title_pair"
+        }
+      }
+    },
+    "COBAMAMIDE": {
+      "seats": [
+        "B03B-3"
+      ],
+      "needed": 3,
+      "search": "B03B-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "COCARBOXYLASE (=THIAMINE PYROPHOSPHATE)": {
+      "seats": [
+        "A11D-3"
+      ],
+      "needed": 3,
+      "search": "A11D-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CROMOLYN SODIUM(=SODIUM CROMOGLYCATE)": {
+      "seats": [
+        "S01G-1"
+      ],
+      "needed": 3,
+      "search": "S01G-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CROTAMITON": {
+      "seats": [
+        "P03A-3"
+      ],
+      "needed": 3,
+      "search": "P03A-2-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "CYANOCOBALAMIN (=VIT B12)": {
+      "seats": [
+        "S01X-3"
+      ],
+      "needed": 3,
+      "search": "S01X-2-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "CYCLOPHOSPHAMIDE": {
+      "seats": [
+        "L01A-1"
+      ],
+      "needed": 3,
+      "search": "L01A-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "dexamethasone": {
+          "8824688": "read_abstract_pair",
+          "7083726": "read_abstract_pair"
+        },
+        "fluconazole": {
+          "14504090": "read_abstract_pair"
+        },
+        "itraconazole": {
+          "14504090": "read_abstract_pair"
+        }
+      }
+    },
+    "CYPROTERONE ACETATE": {
+      "seats": [
+        "G03H-1"
+      ],
+      "needed": 3,
+      "search": "G03H-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "estradiol": {
+          "7847107": "read_title_pair"
+        },
+        "testosterone": {
+          "8768868": "read_title_pair",
+          "14671175": "read_title_pair"
+        }
+      }
+    },
+    "DANAZOL (=CYCLOMEN)": {
+      "seats": [
+        "G03X-2"
+      ],
+      "needed": 3,
+      "search": "G03X-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "DANTROLENE": {
+      "seats": [
+        "M03C-1"
+      ],
+      "needed": 3,
+      "search": "M03C-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "metoclopramide": {
+          "8932545": "read_title_pair"
+        }
+      }
+    },
+    "DARBEPOETIN ALFA": {
+      "seats": [
+        "B03X-2"
+      ],
+      "needed": 3,
+      "search": "B03X-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "DENOSUMAB": {
+      "seats": [
+        "M05B-1"
+      ],
+      "needed": 3,
+      "search": "M05B-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "DEXCHLORPHENIRAMINE MALEATE": {
+      "seats": [
+        "R06A-3"
+      ],
+      "needed": 3,
+      "search": "R06A-2-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "DEXTROMETHORPHAN": {
+      "seats": [
+        "R05D-1"
+      ],
+      "needed": 3,
+      "search": "R05D-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "fluoxetine": {
+          "11304901": "read_title_pair"
+        },
+        "morphine": {
+          "10687336": "read_title_pair"
+        },
+        "quinidine": {
+          "10510150": "read_abstract_pair",
+          "15505150": "read_title_pair",
+          "21659969": "retrieve_abstract"
+        },
+        "venlafaxine": {
+          "11304901": "read_title_pair"
+        }
+      }
+    },
+    "DEXTROSE": {
+      "seats": [
+        "B05B-1"
+      ],
+      "needed": 3,
+      "search": "B05B-0",
+      "action": "retrieve_abstracts",
+      "candidates": {
+        "ceftazidime": {
+          "15487883": "retrieve_abstract"
+        }
+      }
+    },
+    "DICETHIAMINE HCL": {
+      "seats": [
+        "A11D-2"
+      ],
+      "needed": 3,
+      "search": "A11D-1-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "DICYCLOMINE": {
+      "seats": [
+        "A03A-3"
+      ],
+      "needed": 3,
+      "search": "A03A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "DIHYDROERGOTAMINE METHANESULPHONATE": {
+      "seats": [
+        "N02C-1"
+      ],
+      "needed": 3,
+      "search": "N02C-0-alternate",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "DIHYDROERGOTOXINE": {
+      "seats": [
+        "C04A-2"
+      ],
+      "needed": 3,
+      "search": "C04A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "DIISOPROPYLAMINE DICHLORACETATE": {
+      "seats": [
+        "A05B-2"
+      ],
+      "needed": 3,
+      "search": "A05B-1-alternate",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "DIMETHICONE (=DIMETHYLPOLYSILOXANE=POLYMETHYL SILOXANE)": {
+      "seats": [
+        "A03A-1"
+      ],
+      "needed": 3,
+      "search": "A03A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "DINOPROSTONE": {
+      "seats": [
+        "G02A-3"
+      ],
+      "needed": 3,
+      "search": "G02A-2-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "DIOCTAHEDRAL SMECTITE (=DIOSMECTITE)": {
+      "seats": [
+        "A07B-1"
+      ],
+      "needed": 3,
+      "search": "A07B-0-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "DISODIUM CLODRONATE (TETRAHYDRATE)": {
+      "seats": [
+        "M05B-2"
+      ],
+      "needed": 3,
+      "search": "M05B-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "DONEPEZIL HCL": {
+      "seats": [
+        "N06D-2"
+      ],
+      "needed": 3,
+      "search": "N06D-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "DOXEPIN (HCL)": {
+      "seats": [
+        "D04A-1"
+      ],
+      "needed": 3,
+      "search": "D04A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "DOXORUBICIN": {
+      "seats": [
+        "L01D-1"
+      ],
+      "needed": 3,
+      "search": "L01D-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "carvedilol": {
+          "10571255": "read_title_pair"
+        }
+      }
+    },
+    "DULOXETINE( HYDROCHLORIDE)": {
+      "seats": [
+        "N06A-3"
+      ],
+      "needed": 3,
+      "search": "N06A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "DUTASTERIDE": {
+      "seats": [
+        "G04C-3"
+      ],
+      "needed": 3,
+      "search": "G04C-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "enzalutamide": {
+          "25242390": "read_title_pair"
+        },
+        "progesterone": {
+          "21486536": "read_title_pair"
+        }
+      }
+    },
+    "DYPHYLLINE": {
+      "seats": [
+        "R03D-3"
+      ],
+      "needed": 2,
+      "search": "R03D-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "theophylline": {
+          "6851414": "read_abstract_pair"
+        }
+      }
+    },
+    "EFANESOCTOCOG ALFA (BIVV001)": {
+      "seats": [
+        "B02B-1"
+      ],
+      "needed": 3,
+      "search": "B02B-0-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "EMEDASTINE (AS DIFUMARATE)": {
+      "seats": [
+        "S01G-3"
+      ],
+      "needed": 3,
+      "search": "S01G-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ENTECAVIR": {
+      "seats": [
+        "J05A-2"
+      ],
+      "needed": 3,
+      "search": "J05A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "EPINEPHRINE": {
+      "seats": [
+        "C01C-3"
+      ],
+      "needed": 3,
+      "search": "C01C-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "lidocaine": {
+          "10588559": "read_title_pair"
+        },
+        "propranolol": {
+          "7277667": "retrieve_abstract"
+        }
+      }
+    },
+    "EPIRUBICIN HCL": {
+      "seats": [
+        "L01D-2"
+      ],
+      "needed": 3,
+      "search": "L01D-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "EPLERENONE": {
+      "seats": [
+        "C03D-2"
+      ],
+      "needed": 3,
+      "search": "C03D-1",
+      "action": "retrieve_abstracts",
+      "candidates": {
+        "aspirin": {
+          "26833642": "retrieve_abstract"
+        },
+        "enalapril": {
+          "14517164": "retrieve_abstract"
+        },
+        "prednisolone": {
+          "22411952": "retrieve_abstract"
+        }
+      }
+    },
+    "EPOETIN ALFA": {
+      "seats": [
+        "B03X-3"
+      ],
+      "needed": 3,
+      "search": "B03X-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "EPOETIN BETA (GENETICAL RECOMBINANT)": {
+      "seats": [
+        "B03X-1"
+      ],
+      "needed": 3,
+      "search": "B03X-0-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ERGONOVINE MALEATE": {
+      "seats": [
+        "G02A-1"
+      ],
+      "needed": 3,
+      "search": "G02A-0-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ESCIN": {
+      "seats": [
+        "C05C-2"
+      ],
+      "needed": 3,
+      "search": "C05C-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ESCITALOPRAM (AS OXALATE)": {
+      "seats": [
+        "N06A-2"
+      ],
+      "needed": 3,
+      "search": "N06A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ESTAZOLAM": {
+      "seats": [
+        "N05C-2"
+      ],
+      "needed": 3,
+      "search": "N05C-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "itraconazole": {
+          "12021628": "read_title_pair"
+        }
+      }
+    },
+    "ESTRADIOL": {
+      "seats": [
+        "G03C-1"
+      ],
+      "needed": 3,
+      "search": "G03C-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "doxorubicin": {
+          "23518503": "read_abstract_pair"
+        },
+        "levonorgestrel": {
+          "31232280": "read_title_pair"
+        },
+        "progesterone": {
+          "15718411": "read_title_pair"
+        }
+      }
+    },
+    "ESTRIOL": {
+      "seats": [
+        "G03C-3"
+      ],
+      "needed": 3,
+      "search": "G03C-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "estradiol": {
+          "870192": "read_title_pair"
+        },
+        "hydrochlorothiazide": {
+          "679490": "read_title_pair"
+        }
+      }
+    },
+    "ESTROGEN CONJUGATED": {
+      "seats": [
+        "G03C-2"
+      ],
+      "needed": 3,
+      "search": "G03C-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ETHAMBUTOL": {
+      "seats": [
+        "J04A-2"
+      ],
+      "needed": 3,
+      "search": "J04A-1",
+      "action": "retrieve_abstracts",
+      "candidates": {
+        "amikacin": {
+          "24080479": "retrieve_abstract",
+          "8092850": "retrieve_abstract"
+        },
+        "cefepime": {
+          "9294701": "retrieve_abstract"
+        },
+        "clarithromycin": {
+          "1482157": "retrieve_abstract"
+        },
+        "isoniazid": {
+          "30185616": "retrieve_abstract",
+          "25887373": "retrieve_abstract"
+        },
+        "levofloxacin": {
+          "24080479": "retrieve_abstract"
+        },
+        "ofloxacin": {
+          "8092850": "retrieve_abstract"
+        },
+        "rifampin": {
+          "8092850": "retrieve_abstract"
+        }
+      }
+    },
+    "ETOFENAMATE": {
+      "seats": [
+        "M02A-2"
+      ],
+      "needed": 3,
+      "search": "M02A-1-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "FARICIMAB": {
+      "seats": [
+        "S01L-2"
+      ],
+      "needed": 3,
+      "search": "S01L-1-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "FENOTEROL HBR": {
+      "seats": [
+        "R03A-3"
+      ],
+      "needed": 3,
+      "search": "R03A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "FEXOFENADINE HYDROCHLORIDE": {
+      "seats": [
+        "R06A-1"
+      ],
+      "needed": 3,
+      "search": "R06A-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "carbamazepine": {
+          "19855315": "read_abstract_pair"
+        }
+      }
+    },
+    "FILGRASTIM": {
+      "seats": [
+        "L03A-1"
+      ],
+      "needed": 3,
+      "search": "L03A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "FLUDIAZEPAM": {
+      "seats": [
+        "N05B-3"
+      ],
+      "needed": 3,
+      "search": "N05B-2-alternate-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "FLUNARIZINE": {
+      "seats": [
+        "N07C-2"
+      ],
+      "needed": 3,
+      "search": "N07C-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "sumatriptan": {
+          "1321655": "read_title_pair"
+        }
+      }
+    },
+    "FLUNITRAZEPAM": {
+      "seats": [
+        "N05C-3"
+      ],
+      "needed": 3,
+      "search": "N05C-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "diazepam": {
+          "8822046": "read_title_pair",
+          "241366": "read_title_pair"
+        },
+        "erythromycin": {
+          "8822046": "read_title_pair"
+        },
+        "midazolam": {
+          "3324838": "read_title_pair"
+        }
+      }
+    },
+    "FLUOCINONIDE": {
+      "seats": [
+        "D07A-3"
+      ],
+      "needed": 3,
+      "search": "D07A-2",
+      "action": "retrieve_abstracts",
+      "candidates": {
+        "neomycin": {
+          "4600041": "retrieve_abstract"
+        }
+      }
+    },
+    "FLUOROMETHOLONE": {
+      "seats": [
+        "S01B-1"
+      ],
+      "needed": 3,
+      "search": "S01B-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "FLUOROURACIL": {
+      "seats": [
+        "L01B-2"
+      ],
+      "needed": 3,
+      "search": "L01B-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "FLUTICASONE FUROATE": {
+      "seats": [
+        "R01A-1"
+      ],
+      "needed": 3,
+      "search": "R01A-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "ketoconazole": {
+          "23116485": "read_title_pair"
+        }
+      }
+    },
+    "FOLIC ACID": {
+      "seats": [
+        "B03B-2"
+      ],
+      "needed": 3,
+      "search": "B03B-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "carboplatin": {
+          "27666654": "read_title_pair"
+        },
+        "methotrexate": {
+          "29447631": "read_title_pair"
+        },
+        "phenytoin": {
+          "1628589": "read_title_pair",
+          "7860949": "read_title_pair",
+          "6659012": "read_title_pair"
+        }
+      }
+    },
+    "FUSAFUNGINE": {
+      "seats": [
+        "R02A-1"
+      ],
+      "needed": 3,
+      "search": "R02A-0-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "FUSIDIC ACID": {
+      "seats": [
+        "D06A-1"
+      ],
+      "needed": 3,
+      "search": "D06A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "GABEXATE MESILATE": {
+      "seats": [
+        "B02A-2"
+      ],
+      "needed": 3,
+      "search": "B02A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "GEMCITABINE HYDROCHLORIDE": {
+      "seats": [
+        "L01B-3"
+      ],
+      "needed": 3,
+      "search": "L01B-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "GESTRINONE": {
+      "seats": [
+        "G03X-3"
+      ],
+      "needed": 3,
+      "search": "G03X-2-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "GINKGO BILOBA EXTRACT": {
+      "seats": [
+        "N06D-1"
+      ],
+      "needed": 3,
+      "search": "N06D-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "aspirin": {
+          "23218405": "read_title_pair"
+        },
+        "bupropion": {
+          "19694739": "read_title_pair"
+        },
+        "midazolam": {
+          "18205997": "read_title_pair",
+          "17050793": "read_title_pair"
+        },
+        "ritonavir": {
+          "18205997": "read_abstract_pair"
+        },
+        "thyroid": {
+          "22181338": "read_title_pair"
+        },
+        "tolbutamide": {
+          "17050793": "read_title_pair"
+        },
+        "warfarin": {
+          "22097347": "read_title_pair"
+        }
+      }
+    },
+    "GLUCAGON": {
+      "seats": [
+        "H04A-1"
+      ],
+      "needed": 3,
+      "search": "H04A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "GONADOTROPIN CHORIONIC": {
+      "seats": [
+        "G03G-2"
+      ],
+      "needed": 3,
+      "search": "G03G-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "GRISEOFULVIN": {
+      "seats": [
+        "D01B-2"
+      ],
+      "needed": 3,
+      "search": "D01B-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "fluvoxamine": {
+          "9029748": "read_title_pair"
+        },
+        "theophylline": {
+          "9029748": "read_title_pair"
+        }
+      }
+    },
+    "GUANETHIDINE SULFATE": {
+      "seats": [
+        "C02C-3"
+      ],
+      "needed": 3,
+      "search": "C02C-2",
+      "action": "retrieve_abstracts",
+      "candidates": {
+        "desipramine": {
+          "5630743": "retrieve_abstract"
+        }
+      }
+    },
+    "HEPARINOID (=SODIUM POLYANHYDROMANNURONIC ACID SULFATE)": {
+      "seats": [
+        "C05B-1"
+      ],
+      "needed": 3,
+      "search": "C05B-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "HUMAN ALBUMIN": {
+      "seats": [
+        "B05A-1"
+      ],
+      "needed": 3,
+      "search": "B05A-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "esomeprazole": {
+          "35367785": "read_title_pair"
+        },
+        "indomethacin": {
+          "6628166": "read_title_pair"
+        },
+        "plasma protein": {
+          "2268372": "read_title_pair"
+        },
+        "warfarin": {
+          "2886597": "read_title_pair"
+        }
+      }
+    },
+    "HUMAN IMMUNOGLOBULIN": {
+      "seats": [
+        "J06B-1"
+      ],
+      "needed": 3,
+      "search": "J06B-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "HUMAN INSULIN": {
+      "seats": [
+        "A10A-1"
+      ],
+      "needed": 3,
+      "search": "A10A-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "glucagon": {
+          "30213882": "read_abstract_pair"
+        }
+      }
+    },
+    "HUMAN PLASMA PROTEIN THEREOF IMMUNOGLOBULIN G≧96％ W": {
+      "seats": [
+        "J06B-3"
+      ],
+      "needed": 3,
+      "search": "J06B-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "HYDRALAZINE HCL": {
+      "seats": [
+        "C02D-1"
+      ],
+      "needed": 3,
+      "search": "C02D-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "HYDROXYCHLOROQUINE SULFATE": {
+      "seats": [
+        "P01B-1"
+      ],
+      "needed": 3,
+      "search": "P01B-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "HYDROXYETHYL STARCH 70000": {
+      "seats": [
+        "B05A-3"
+      ],
+      "needed": 3,
+      "search": "B05A-2-alternate",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "HYDROXYUREA": {
+      "seats": [
+        "L01X-1"
+      ],
+      "needed": 3,
+      "search": "L01X-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "paclitaxel": {
+          "8865129": "read_title_pair"
+        }
+      }
+    },
+    "HYMECROMONE (=IMECROMONE)": {
+      "seats": [
+        "A05A-2"
+      ],
+      "needed": 3,
+      "search": "A05A-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "HYOSCINE BUTYLBROMIDE": {
+      "seats": [
+        "A03B-2"
+      ],
+      "needed": 3,
+      "search": "A03B-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "HYOSCYAMINE": {
+      "seats": [
+        "A03B-1"
+      ],
+      "needed": 3,
+      "search": "A03B-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "HYPROMELLOSE (=HYDROXYPROPYLMETHYLCELLULOSE)": {
+      "seats": [
+        "S01X-2"
+      ],
+      "needed": 3,
+      "search": "S01X-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "IMATINIB MESYLATE": {
+      "seats": [
+        "L01E-1"
+      ],
+      "needed": 3,
+      "search": "L01E-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "INACTIVATED RABIES VIRUS": {
+      "seats": [
+        "J07B-1"
+      ],
+      "needed": 3,
+      "search": "J07B-0-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "INDAPAMIDE": {
+      "seats": [
+        "C03B-1"
+      ],
+      "needed": 3,
+      "search": "C03B-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "INSULIN ASPART": {
+      "seats": [
+        "A10A-2"
+      ],
+      "needed": 3,
+      "search": "A10A-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "INSULIN GLARGINE": {
+      "seats": [
+        "A10A-3"
+      ],
+      "needed": 3,
+      "search": "A10A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "IODINE (POVIDONE)": {
+      "seats": [
+        "D08A-1",
+        "R02A-2"
+      ],
+      "needed": 3,
+      "search": "D08A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "IPRATROPIUM BROMIDE": {
+      "seats": [
+        "R03B-1"
+      ],
+      "needed": 3,
+      "search": "R03B-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "prednisolone": {
+          "6225214": "read_title_pair"
+        },
+        "salbutamol": {
+          "1090337": "read_title_pair",
+          "17341317": "read_title_pair",
+          "2963059": "read_title_pair",
+          "6225214": "read_title_pair",
+          "2971564": "read_title_pair",
+          "6449369": "read_title_pair"
+        }
+      }
+    },
+    "IRON (HYDROXIDE POLYMALTOSE COMPLEX)": {
+      "seats": [
+        "B03A-1"
+      ],
+      "needed": 3,
+      "search": "B03A-0-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "IRON (POLYSACCHARIDE COMPLEX)": {
+      "seats": [
+        "B03A-2"
+      ],
+      "needed": 3,
+      "search": "B03A-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ISOSORBIDE DINITRATE": {
+      "seats": [
+        "C01D-3"
+      ],
+      "needed": 3,
+      "search": "C01D-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "digoxin": {
+          "12070557": "read_title_pair"
+        },
+        "diltiazem": {
+          "12070557": "read_title_pair"
+        },
+        "propranolol": {
+          "5634742": "retrieve_abstract",
+          "4975605": "retrieve_abstract"
+        },
+        "salbutamol": {
+          "7889288": "read_title_pair"
+        }
+      }
+    },
+    "ISOSORBIDE MONONITRATE": {
+      "seats": [
+        "C01D-2"
+      ],
+      "needed": 3,
+      "search": "C01D-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "isosorbide dinitrate": {
+          "2879959": "read_abstract_pair"
+        },
+        "metoprolol": {
+          "2879959": "read_abstract_pair"
+        },
+        "propranolol": {
+          "2879959": "read_abstract_pair",
+          "10827148": "read_title_pair"
+        }
+      }
+    },
+    "ISOTRETINOIN": {
+      "seats": [
+        "D10B-1"
+      ],
+      "needed": 3,
+      "search": "D10B-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "estradiol": {
+          "15116059": "read_title_pair"
+        },
+        "itraconazole": {
+          "27853005": "retrieve_abstract"
+        },
+        "progesterone": {
+          "15116059": "read_abstract_pair"
+        }
+      }
+    },
+    "IVABRADINE HYDROCHLORIDE": {
+      "seats": [
+        "C01E-2"
+      ],
+      "needed": 3,
+      "search": "C01E-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "IVERMECTIN": {
+      "seats": [
+        "P02C-1"
+      ],
+      "needed": 3,
+      "search": "P02C-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "KETOTIFEN": {
+      "seats": [
+        "S01G-2"
+      ],
+      "needed": 3,
+      "search": "S01G-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "adenosine": {
+          "3031398": "read_title_pair"
+        },
+        "theophylline": {
+          "3582483": "read_title_pair",
+          "4008115": "read_title_pair"
+        }
+      }
+    },
+    "LACTOBACILLI": {
+      "seats": [
+        "A07F-3"
+      ],
+      "needed": 3,
+      "search": "A07F-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "clindamycin": {
+          "25838136": "read_title_pair"
+        },
+        "metronidazole": {
+          "25838136": "read_title_pair"
+        }
+      }
+    },
+    "LACTOBACILLUS CASEI VARIETY RHAMNOSUS": {
+      "seats": [
+        "A07F-2"
+      ],
+      "needed": 3,
+      "search": "A07F-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "LENOGRASTIM(GENETICAL RECOMBINATION)": {
+      "seats": [
+        "L03A-2"
+      ],
+      "needed": 3,
+      "search": "L03A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "LERCANIDIPINE HYDROCHLORIDE": {
+      "seats": [
+        "C08C-3"
+      ],
+      "needed": 3,
+      "search": "C08C-2-alternate",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "LETROZOLE": {
+      "seats": [
+        "L02B-2"
+      ],
+      "needed": 3,
+      "search": "L02B-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "estradiol": {
+          "10430063": "read_abstract_pair"
+        },
+        "tamoxifen": {
+          "23008110": "read_title_pair",
+          "40680551": "read_title_pair",
+          "10430063": "read_title_pair"
+        }
+      }
+    },
+    "LEUCOVORIN CALCIUM": {
+      "seats": [
+        "V03A-3"
+      ],
+      "needed": 3,
+      "search": "V03A-2-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "LEUPRORELIN ACETATE": {
+      "seats": [
+        "L02A-3"
+      ],
+      "needed": 3,
+      "search": "L02A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "LEVAMISOLE": {
+      "seats": [
+        "P02C-2"
+      ],
+      "needed": 3,
+      "search": "P02C-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "finasteride": {
+          "10983877": "read_title_pair"
+        },
+        "progesterone": {
+          "10983877": "read_title_pair"
+        }
+      }
+    },
+    "LEVOCETIRIZINE DIHYDROCHLORIDE": {
+      "seats": [
+        "R06A-2"
+      ],
+      "needed": 3,
+      "search": "R06A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "LINDANE": {
+      "seats": [
+        "P03A-2"
+      ],
+      "needed": 3,
+      "search": "P03A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "LONOCTOCOG ALFA (RVIII-SINGLE CHAIN)": {
+      "seats": [
+        "B02B-2"
+      ],
+      "needed": 3,
+      "search": "B02B-1-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "MANNITOL": {
+      "seats": [
+        "B05B-3"
+      ],
+      "needed": 3,
+      "search": "B05B-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "MECOBALAMIN": {
+      "seats": [
+        "B03B-1"
+      ],
+      "needed": 3,
+      "search": "B03B-0-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "MEDROXYPROGESTERONE ACETATE": {
+      "seats": [
+        "G03D-3",
+        "L02A-2"
+      ],
+      "needed": 3,
+      "search": "L02A-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "domperidone": {
+          "2148014": "read_title_pair"
+        },
+        "efavirenz": {
+          "17880953": "read_abstract_pair",
+          "34369424": "read_title_pair"
+        },
+        "isoniazid": {
+          "34369424": "read_title_pair"
+        },
+        "testosterone": {
+          "11836283": "read_title_pair"
+        },
+        "zidovudine": {
+          "17880953": "read_abstract_pair"
+        }
+      }
+    },
+    "MEGESTROL ACETATE": {
+      "seats": [
+        "L02A-1"
+      ],
+      "needed": 3,
+      "search": "L02A-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "medroxyprogesterone acetate": {
+          "2249324": "read_title_pair"
+        },
+        "testosterone": {
+          "2249324": "read_abstract_pair"
+        },
+        "zidovudine": {
+          "9371353": "read_title_pair"
+        }
+      }
+    },
+    "MESALAZINE （＝AMINOSALICYLIC ACID META-)": {
+      "seats": [
+        "A07E-2"
+      ],
+      "needed": 3,
+      "search": "A07E-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "METHIMAZOLE": {
+      "seats": [
+        "H03B-1"
+      ],
+      "needed": 3,
+      "search": "H03B-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "amiodarone": {
+          "3020113": "read_title_pair"
+        },
+        "thyroid": {
+          "17046053": "read_title_pair"
+        },
+        "venlafaxine": {
+          "19555803": "retrieve_abstract"
+        }
+      }
+    },
+    "METHOXSALEN": {
+      "seats": [
+        "D05B-2"
+      ],
+      "needed": 3,
+      "search": "D05B-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "cyclosporine": {
+          "16809802": "read_title_pair"
+        }
+      }
+    },
+    "METHSCOPOLAMINE": {
+      "seats": [
+        "A03B-3"
+      ],
+      "needed": 3,
+      "search": "A03B-2-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "METHYLDOPA": {
+      "seats": [
+        "C02A-2"
+      ],
+      "needed": 3,
+      "search": "C02A-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "ferrous sulfate": {
+          "3356082": "read_title_pair"
+        },
+        "levodopa": {
+          "4573316": "read_title_pair",
+          "1980293": "read_title_pair"
+        }
+      }
+    },
+    "METHYLEPHEDRINE": {
+      "seats": [
+        "R03C-2"
+      ],
+      "needed": 3,
+      "search": "R03C-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "METHYLERGONOVINE MALEATE": {
+      "seats": [
+        "G02A-2"
+      ],
+      "needed": 3,
+      "search": "G02A-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "METHYLPHENIDATE HCL": {
+      "seats": [
+        "N06B-2"
+      ],
+      "needed": 3,
+      "search": "N06B-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "METHYLTESTOSTERONE": {
+      "seats": [
+        "G03B-2"
+      ],
+      "needed": 3,
+      "search": "G03B-1",
+      "action": "retrieve_abstracts",
+      "candidates": {
+        "ethinylestradiol": {
+          "5124256": "retrieve_abstract"
+        },
+        "thyroid": {
+          "4903799": "retrieve_abstract"
+        }
+      }
+    },
+    "MEXILETINE HCL": {
+      "seats": [
+        "C01B-3"
+      ],
+      "needed": 3,
+      "search": "C01B-2-alternate",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "MIDODRINE HCL": {
+      "seats": [
+        "C01C-1"
+      ],
+      "needed": 3,
+      "search": "C01C-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "MINOCYCLINE": {
+      "seats": [
+        "J01A-2"
+      ],
+      "needed": 3,
+      "search": "J01A-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "fluconazole": {
+          "24856422": "read_title_pair"
+        }
+      }
+    },
+    "MINOXIDIL": {
+      "seats": [
+        "C02D-2"
+      ],
+      "needed": 3,
+      "search": "C02D-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "adenosine": {
+          "9209249": "read_abstract_pair"
+        },
+        "aspirin": {
+          "30226287": "read_title_pair"
+        },
+        "captopril": {
+          "7010994": "read_title_pair"
+        },
+        "cyclosporine": {
+          "2402807": "retrieve_abstract"
+        },
+        "glyburide": {
+          "9209249": "read_title_pair"
+        },
+        "mefenamic acid": {
+          "11049010": "read_title_pair"
+        },
+        "propranolol": {
+          "971700": "read_title_pair"
+        }
+      }
+    },
+    "MITOMYCIN C": {
+      "seats": [
+        "L01D-3"
+      ],
+      "needed": 3,
+      "search": "L01D-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "gemcitabine": {
+          "42675137": "read_abstract_pair"
+        },
+        "tamoxifen": {
+          "8260241": "read_title_pair"
+        }
+      }
+    },
+    "MOMETASONE FUROATE": {
+      "seats": [
+        "D07X-1",
+        "R01A-2"
+      ],
+      "needed": 3,
+      "search": "D07X-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "MONTELUKAST (SODIUM)": {
+      "seats": [
+        "R03D-2"
+      ],
+      "needed": 3,
+      "search": "R03D-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "MOSAPRIDE": {
+      "seats": [
+        "A03F-1"
+      ],
+      "needed": 3,
+      "search": "A03F-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "erythromycin": {
+          "12718484": "read_title_pair"
+        },
+        "omeprazole": {
+          "22448810": "read_title_pair"
+        }
+      }
+    },
+    "NANDROLONE 19-PHENYLPROPIONATE": {
+      "seats": [
+        "A14A-2"
+      ],
+      "needed": 3,
+      "search": "A14A-1-alternate",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "NEOMYCIN": {
+      "seats": [
+        "D06A-3"
+      ],
+      "needed": 3,
+      "search": "D06A-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "spironolactone": {
+          "525647": "read_title_pair"
+        },
+        "urea": {
+          "7054022": "read_title_pair"
+        }
+      }
+    },
+    "NEOMYCIN (SULFATE)": {
+      "seats": [
+        "J01G-3"
+      ],
+      "needed": 3,
+      "search": "J01G-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "NEOSTIGMINE METHYLSULFATE": {
+      "seats": [
+        "S01E-3"
+      ],
+      "needed": 3,
+      "search": "S01E-2-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "NICERGOLINE": {
+      "seats": [
+        "C04A-3"
+      ],
+      "needed": 3,
+      "search": "C04A-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "propranolol": {
+          "6876944": "read_title_pair"
+        }
+      }
+    },
+    "NICORANDIL": {
+      "seats": [
+        "C01D-1"
+      ],
+      "needed": 3,
+      "search": "C01D-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "human albumin": {
+          "1282174": "read_abstract_pair"
+        }
+      }
+    },
+    "NIFUROXAZIDE": {
+      "seats": [
+        "A07A-2"
+      ],
+      "needed": 3,
+      "search": "A07A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "NITROFURAZONE": {
+      "seats": [
+        "D08A-2"
+      ],
+      "needed": 3,
+      "search": "D08A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "NOREPINEPHRINE (AS BITARTRATE)": {
+      "seats": [
+        "C01C-2"
+      ],
+      "needed": 3,
+      "search": "C01C-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "NOSCAPINE": {
+      "seats": [
+        "R05D-2"
+      ],
+      "needed": 1,
+      "search": "R05D-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "NUSINERSEN": {
+      "seats": [
+        "M09A-3"
+      ],
+      "needed": 3,
+      "search": "M09A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "NYSTATIN": {
+      "seats": [
+        "A07A-1",
+        "G01A-1"
+      ],
+      "needed": 3,
+      "search": "A07A-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "fluconazole": {
+          "27638348": "read_title_pair"
+        },
+        "itraconazole": {
+          "28431915": "read_title_pair"
+        },
+        "warfarin": {
+          "27416928": "read_title_pair",
+          "21332566": "read_title_pair"
+        }
+      }
+    },
+    "OCTREOTIDE": {
+      "seats": [
+        "H01C-1"
+      ],
+      "needed": 3,
+      "search": "H01C-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "bromocriptine": {
+          "8050122": "read_title_pair"
+        },
+        "erythromycin": {
+          "12182757": "read_title_pair"
+        }
+      }
+    },
+    "OLAPARIB": {
+      "seats": [
+        "L01X-3"
+      ],
+      "needed": 3,
+      "search": "L01X-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "OLMESARTAN MEDOXOMIL": {
+      "seats": [
+        "C09C-2"
+      ],
+      "needed": 3,
+      "search": "C09C-1",
+      "action": "retrieve_abstracts",
+      "candidates": {
+        "amlodipine": {
+          "18490496": "retrieve_abstract",
+          "19659504": "retrieve_abstract",
+          "19499960": "retrieve_abstract",
+          "18974285": "retrieve_abstract"
+        },
+        "atenolol": {
+          "19659504": "retrieve_abstract"
+        },
+        "glimepiride": {
+          "24019110": "retrieve_abstract"
+        },
+        "glipizide": {
+          "24019110": "retrieve_abstract"
+        },
+        "hydrochlorothiazide": {
+          "24472401": "retrieve_abstract",
+          "17163232": "retrieve_abstract",
+          "19655819": "retrieve_abstract"
+        }
+      }
+    },
+    "OTILONIUM BROMIDE": {
+      "seats": [
+        "A03A-2"
+      ],
+      "needed": 3,
+      "search": "A03A-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "OXYBUTYNIN": {
+      "seats": [
+        "G04B-2"
+      ],
+      "needed": 3,
+      "search": "G04B-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "itraconazole": {
+          "9272412": "read_title_pair"
+        },
+        "omeprazole": {
+          "16027408": "read_title_pair"
+        }
+      }
+    },
+    "OXYCODONE HCL": {
+      "seats": [
+        "N02A-3"
+      ],
+      "needed": 3,
+      "search": "N02A-2-alternate",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "OXYTOCIN": {
+      "seats": [
+        "H01B-2"
+      ],
+      "needed": 3,
+      "search": "H01B-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PACLITAXEL": {
+      "seats": [
+        "L01C-2"
+      ],
+      "needed": 3,
+      "search": "L01C-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PALIVIZUMAB": {
+      "seats": [
+        "J06B-2"
+      ],
+      "needed": 3,
+      "search": "J06B-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PALONOSETRON": {
+      "seats": [
+        "A04A-2"
+      ],
+      "needed": 3,
+      "search": "A04A-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "ethinylestradiol": {
+          "23748441": "read_abstract_pair"
+        },
+        "ketoconazole": {
+          "23748441": "read_title_pair"
+        },
+        "levonorgestrel": {
+          "23748441": "read_abstract_pair"
+        }
+      }
+    },
+    "PANAZON": {
+      "seats": [
+        "A07A-3"
+      ],
+      "needed": 3,
+      "search": "A07A-2-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "PANCREATIN (PANCREAS POWDER)": {
+      "seats": [
+        "A09A-1"
+      ],
+      "needed": 3,
+      "search": "A09A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PASIREOTIDE DIASPARTATE": {
+      "seats": [
+        "H01C-3"
+      ],
+      "needed": 3,
+      "search": "H01C-2-alternate",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PENICILLAMINE D-": {
+      "seats": [
+        "M01C-1"
+      ],
+      "needed": 3,
+      "search": "M01C-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PENTOXIFYLLINE": {
+      "seats": [
+        "C04A-1"
+      ],
+      "needed": 3,
+      "search": "C04A-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "captopril": {
+          "31489650": "read_title_pair"
+        },
+        "cimetidine": {
+          "3216031": "read_title_pair"
+        }
+      }
+    },
+    "PERMETHRIN": {
+      "seats": [
+        "P03A-1"
+      ],
+      "needed": 3,
+      "search": "P03A-0",
+      "action": "retrieve_abstracts",
+      "candidates": {
+        "indomethacin": {
+          "18639385": "retrieve_abstract"
+        }
+      }
+    },
+    "PHENAZOPYRIDINE HCL": {
+      "seats": [
+        "G04B-3"
+      ],
+      "needed": 3,
+      "search": "G04B-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PHENPROBAMATE": {
+      "seats": [
+        "M03B-3"
+      ],
+      "needed": 3,
+      "search": "M03B-2-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "PHENYLEPHRINE HCL": {
+      "seats": [
+        "S01F-3"
+      ],
+      "needed": 3,
+      "search": "S01F-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PHENYLPROPANOLAMINE HCL (=DL-NOREPHEDRINE HCL)": {
+      "seats": [
+        "R01B-2"
+      ],
+      "needed": 3,
+      "search": "R01B-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PHOSPHOLIPIDIC FRACTION FROM PIG LUNG": {
+      "seats": [
+        "R07A-1"
+      ],
+      "needed": 3,
+      "search": "R07A-0-alternate-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PILOCARPINE HCL": {
+      "seats": [
+        "N07A-2"
+      ],
+      "needed": 3,
+      "search": "N07A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PIMECROLIMUS": {
+      "seats": [
+        "D11A-1"
+      ],
+      "needed": 3,
+      "search": "D11A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PIRACETAM": {
+      "seats": [
+        "N06B-1"
+      ],
+      "needed": 3,
+      "search": "N06B-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PITOLISANT HYDROCHLORIDE": {
+      "seats": [
+        "N07X-3"
+      ],
+      "needed": 3,
+      "search": "N07X-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PLASMA PROTEIN": {
+      "seats": [
+        "B05A-2"
+      ],
+      "needed": 3,
+      "search": "B05A-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "phenytoin": {
+          "6777108": "read_title_pair"
+        },
+        "piroxicam": {
+          "6493354": "read_title_pair"
+        },
+        "valproate": {
+          "6777108": "read_abstract_pair"
+        }
+      }
+    },
+    "POLYSTYRENE SULFONATE (CALCIUM) 9 ％": {
+      "seats": [
+        "V03A-2"
+      ],
+      "needed": 3,
+      "search": "V03A-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "POTASSIUM CHLORIDE": {
+      "seats": [
+        "A12B-1",
+        "B05X-3"
+      ],
+      "needed": 3,
+      "search": "A12B-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "lidocaine": {
+          "4886550": "retrieve_abstract"
+        },
+        "propofol": {
+          "16438770": "read_title_pair"
+        },
+        "spironolactone": {
+          "5083905": "retrieve_abstract"
+        }
+      }
+    },
+    "POTASSIUM GLUCONATE": {
+      "seats": [
+        "A12B-2"
+      ],
+      "needed": 3,
+      "search": "A12B-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PRAMIPEXOLE": {
+      "seats": [
+        "N04B-1"
+      ],
+      "needed": 1,
+      "search": "N04B-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "carbidopa": {
+          "12011296": "read_abstract_pair"
+        }
+      }
+    },
+    "PRAZOSIN (HCL)": {
+      "seats": [
+        "C02C-2"
+      ],
+      "needed": 3,
+      "search": "C02C-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PREDNISOLONE ACETATE": {
+      "seats": [
+        "S01B-3"
+      ],
+      "needed": 3,
+      "search": "S01B-2-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PROCATEROL HYDROCHLORIDE HEMIHYDRATE": {
+      "seats": [
+        "R03C-1"
+      ],
+      "needed": 3,
+      "search": "R03C-0-alternate",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PROGESTERONE": {
+      "seats": [
+        "G03D-2"
+      ],
+      "needed": 3,
+      "search": "G03D-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "estradiol": {
+          "15718411": "read_title_pair",
+          "23649948": "read_abstract_pair"
+        }
+      }
+    },
+    "PROPOFOL": {
+      "seats": [
+        "N01A-2"
+      ],
+      "needed": 3,
+      "search": "N01A-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "atropine": {
+          "12145057": "read_title_pair"
+        },
+        "midazolam": {
+          "19372331": "read_title_pair",
+          "1389820": "read_title_pair"
+        }
+      }
+    },
+    "PROPYLTHIOURACIL": {
+      "seats": [
+        "H03B-2"
+      ],
+      "needed": 3,
+      "search": "H03B-1",
+      "action": "retrieve_abstracts",
+      "candidates": {
+        "thyroid": {
+          "923523": "retrieve_abstract"
+        }
+      }
+    },
+    "PSEUDOEPHEDRINE HCL": {
+      "seats": [
+        "R01B-1"
+      ],
+      "needed": 3,
+      "search": "R01B-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "dextromethorphan": {
+          "11361053": "read_abstract_pair"
+        }
+      }
+    },
+    "PYRIDOSTIGMINE BROMIDE": {
+      "seats": [
+        "N07A-3"
+      ],
+      "needed": 3,
+      "search": "N07A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "PYRIDOXINE": {
+      "seats": [
+        "A11H-1"
+      ],
+      "needed": 3,
+      "search": "A11H-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "carbidopa": {
+          "4827061": "retrieve_abstract"
+        },
+        "levodopa": {
+          "20170": "read_title_pair",
+          "4827061": "retrieve_abstract",
+          "4857104": "retrieve_abstract",
+          "5468209": "retrieve_abstract"
+        }
+      }
+    },
+    "QUINACRINE (HCL)": {
+      "seats": [
+        "P01A-3"
+      ],
+      "needed": 3,
+      "search": "P01A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "RACECADOTRIL": {
+      "seats": [
+        "A07X-1"
+      ],
+      "needed": 3,
+      "search": "A07X-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "RADIUM-223 CHLORIDE": {
+      "seats": [
+        "V10X-1"
+      ],
+      "needed": 3,
+      "search": "V10X-0-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "RALOXIFENE HYDROCHLORIDE": {
+      "seats": [
+        "G03X-1"
+      ],
+      "needed": 3,
+      "search": "G03X-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "RANIBIZUMAB": {
+      "seats": [
+        "S01L-3"
+      ],
+      "needed": 3,
+      "search": "S01L-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "RESERPINE": {
+      "seats": [
+        "C02A-3"
+      ],
+      "needed": 3,
+      "search": "C02A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "RIBOFLAVIN (=VIT B2)": {
+      "seats": [
+        "A11H-3"
+      ],
+      "needed": 3,
+      "search": "A11H-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "RILUZOLE": {
+      "seats": [
+        "N07X-1"
+      ],
+      "needed": 3,
+      "search": "N07X-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "fluvoxamine": {
+          "27106362": "read_title_pair"
+        }
+      }
+    },
+    "RISDIPLAM": {
+      "seats": [
+        "M09A-2"
+      ],
+      "needed": 3,
+      "search": "M09A-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "itraconazole": {
+          "30302786": "read_abstract_pair"
+        }
+      }
+    },
+    "RITODRINE HCL": {
+      "seats": [
+        "G02C-1"
+      ],
+      "needed": 3,
+      "search": "G02C-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "RIVASTIGMINE": {
+      "seats": [
+        "N06D-3"
+      ],
+      "needed": 3,
+      "search": "N06D-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "RIZATRIPTAN (BENZOATE)": {
+      "seats": [
+        "N02C-2"
+      ],
+      "needed": 3,
+      "search": "N02C-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ROPINIROLE HYDROCHLORIDE": {
+      "seats": [
+        "N04B-3"
+      ],
+      "needed": 3,
+      "search": "N04B-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "SALBUTAMOL": {
+      "seats": [
+        "R03A-2"
+      ],
+      "needed": 3,
+      "search": "R03A-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "digoxin": {
+          "2338119": "read_title_pair"
+        },
+        "theophylline": {
+          "7117350": "read_title_pair",
+          "3408637": "read_title_pair"
+        }
+      }
+    },
+    "SEAPROSE S": {
+      "seats": [
+        "B06A-1"
+      ],
+      "needed": 3,
+      "search": "B06A-0-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "SENNOSIDE A+B(CALCIUM)": {
+      "seats": [
+        "A06A-1"
+      ],
+      "needed": 3,
+      "search": "A06A-0-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "SERRAPEPTASE (=SERRATIOPEPTIDASE)": {
+      "seats": [
+        "B06A-2"
+      ],
+      "needed": 3,
+      "search": "B06A-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "SILODOSIN": {
+      "seats": [
+        "G04C-2"
+      ],
+      "needed": 1,
+      "search": "G04C-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "SILYMARIN": {
+      "seats": [
+        "A05B-1"
+      ],
+      "needed": 3,
+      "search": "A05B-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "doxycycline": {
+          "31579978": "read_title_pair"
+        },
+        "metronidazole": {
+          "15038460": "read_title_pair"
+        },
+        "nifedipine": {
+          "17968815": "read_title_pair"
+        },
+        "ranitidine": {
+          "17708067": "read_title_pair"
+        },
+        "rosuvastatin": {
+          "23401473": "read_abstract_pair"
+        }
+      }
+    },
+    "SODIUM BICARBONATE": {
+      "seats": [
+        "B05X-2"
+      ],
+      "needed": 2,
+      "search": "B05X-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "charcoal": {
+          "6297841": "read_title_pair"
+        },
+        "chlorpropamide": {
+          "6297841": "read_title_pair"
+        },
+        "cimetidine": {
+          "2555311": "read_title_pair"
+        },
+        "glipizide": {
+          "1646724": "read_title_pair"
+        },
+        "ritonavir": {
+          "18473792": "read_title_pair"
+        },
+        "sulpiride": {
+          "2555311": "read_title_pair"
+        }
+      }
+    },
+    "SODIUM CHLORIDE": {
+      "seats": [
+        "B05B-2",
+        "B05C-1",
+        "B05X-1"
+      ],
+      "needed": 3,
+      "search": "B05B-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "SOMATOSTATIN (ACETATE)": {
+      "seats": [
+        "H01C-2"
+      ],
+      "needed": 3,
+      "search": "H01C-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "SOMATROPIN": {
+      "seats": [
+        "H01A-1"
+      ],
+      "needed": 3,
+      "search": "H01A-0-follow",
+      "action": "read_abstracts",
+      "candidates": {
+        "octreotide": {
+          "29699852": "read_title_pair"
+        }
+      }
+    },
+    "STANOZOLOL": {
+      "seats": [
+        "A14A-1"
+      ],
+      "needed": 3,
+      "search": "A14A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "SULCONAZOLE NITRATE": {
+      "seats": [
+        "D01A-3"
+      ],
+      "needed": 3,
+      "search": "D01A-2-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "SULFADIAZINE": {
+      "seats": [
+        "J01E-3"
+      ],
+      "needed": 3,
+      "search": "J01E-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "pravastatin": {
+          "31286354": "read_title_pair"
+        },
+        "pyrimethamine": {
+          "31286354": "read_title_pair",
+          "1088340": "retrieve_abstract"
+        },
+        "simvastatin": {
+          "31286354": "read_title_pair"
+        },
+        "sulfamethoxazole": {
+          "6990859": "read_title_pair",
+          "7377748": "read_abstract_pair"
+        },
+        "trimethoprim": {
+          "6990859": "read_title_pair",
+          "7377748": "read_abstract_pair",
+          "7377749": "retrieve_abstract"
+        }
+      }
+    },
+    "SULFADIAZINE SILVER": {
+      "seats": [
+        "D06B-1"
+      ],
+      "needed": 3,
+      "search": "D06B-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "SULFAMETHOXAZOLE": {
+      "seats": [
+        "J01E-2",
+        "S01A-1"
+      ],
+      "needed": 3,
+      "search": "J01E-1",
+      "action": "read_abstracts",
+      "candidates": {
+        "amoxicillin": {
+          "21395647": "read_abstract_pair"
+        },
+        "phenytoin": {
+          "21395647": "read_abstract_pair"
+        },
+        "trimethoprim": {
+          "21395647": "read_abstract_pair"
+        }
+      }
+    },
+    "SULFASALAZINE (=SALAZOSULPHAPYRIDINE)": {
+      "seats": [
+        "A07E-1"
+      ],
+      "needed": 3,
+      "search": "A07E-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "SULPIRIDE": {
+      "seats": [
+        "N05A-2"
+      ],
+      "needed": 3,
+      "search": "N05A-1",
+      "action": "retrieve_abstracts",
+      "candidates": {
+        "cimetidine": {
+          "2555311": "retrieve_abstract"
+        },
+        "dexamethasone": {
+          "31165782": "retrieve_abstract"
+        },
+        "sodium bicarbonate": {
+          "2555311": "retrieve_abstract"
+        }
+      }
+    },
+    "TAMSULOSIN HCL": {
+      "seats": [
+        "G04C-1"
+      ],
+      "needed": 3,
+      "search": "G04C-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "TAZAROTENE": {
+      "seats": [
+        "D05A-3"
+      ],
+      "needed": 3,
+      "search": "D05A-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "adapalene": {
+          "12889719": "read_title_pair"
+        },
+        "ethinylestradiol": {
+          "15244497": "read_title_pair"
+        },
+        "progesterone": {
+          "15244497": "read_abstract_pair"
+        }
+      }
+    },
+    "TEICOPLANIN": {
+      "seats": [
+        "J01X-1"
+      ],
+      "needed": 3,
+      "search": "J01X-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "cefepime": {
+          "28139739": "read_abstract_pair"
+        },
+        "ofloxacin": {
+          "9368084": "read_title_pair"
+        },
+        "vancomycin": {
+          "28674307": "read_abstract_pair",
+          "22017186": "read_title_pair",
+          "28139739": "read_title_pair"
+        },
+        "warfarin": {
+          "28674307": "read_title_pair"
+        }
+      }
+    },
+    "TEMOZOLOMIDE": {
+      "seats": [
+        "L01A-3"
+      ],
+      "needed": 3,
+      "search": "L01A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "TENOFOVIR ALAFENAMIDE": {
+      "seats": [
+        "J05A-1"
+      ],
+      "needed": 3,
+      "search": "J05A-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "dolutegravir": {
+          "29649076": "read_abstract_pair"
+        },
+        "efavirenz": {
+          "29649076": "read_abstract_pair",
+          "41328799": "read_abstract_pair"
+        }
+      }
+    },
+    "TERBUTALINE SULFATE": {
+      "seats": [
+        "R03A-1"
+      ],
+      "needed": 3,
+      "search": "R03A-0-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "TERIPARATIDE": {
+      "seats": [
+        "H05A-1"
+      ],
+      "needed": 3,
+      "search": "H05A-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "alendronate": {
+          "20164296": "read_title_pair",
+          "15068497": "read_title_pair"
+        }
+      }
+    },
+    "TERLIPRESSIN-ACETATE (=GLYPRESSIN)": {
+      "seats": [
+        "H01B-3"
+      ],
+      "needed": 3,
+      "search": "H01B-2-alternate",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "TESTOSTERONE": {
+      "seats": [
+        "G03B-1"
+      ],
+      "needed": 3,
+      "search": "G03B-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "TETANUS TOXOID": {
+      "seats": [
+        "J07A-1"
+      ],
+      "needed": 3,
+      "search": "J07A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "TETRABENAZINE": {
+      "seats": [
+        "N07X-2"
+      ],
+      "needed": 3,
+      "search": "N07X-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "THIAMINE": {
+      "seats": [
+        "A11D-1"
+      ],
+      "needed": 2,
+      "search": "A11D-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "erythromycin": {
+          "33649974": "read_abstract_pair"
+        },
+        "metformin": {
+          "12719212": "retrieve_abstract"
+        },
+        "ranitidine": {
+          "9263236": "read_title_pair"
+        }
+      }
+    },
+    "THIAMPHENICOL": {
+      "seats": [
+        "J01B-1"
+      ],
+      "needed": 3,
+      "search": "J01B-0",
+      "action": "retrieve_abstracts",
+      "candidates": {
+        "acetylcysteine": {
+          "5612769": "retrieve_abstract",
+          "5737082": "retrieve_abstract",
+          "5630204": "retrieve_abstract"
+        }
+      }
+    },
+    "THYROID": {
+      "seats": [
+        "H03A-2"
+      ],
+      "needed": 3,
+      "search": "H03A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "THYROTROPIN ALFA": {
+      "seats": [
+        "H01A-2"
+      ],
+      "needed": 3,
+      "search": "H01A-1-follow",
+      "action": "seek_other_sources",
+      "candidates": {}
+    },
+    "TINIDAZOLE": {
+      "seats": [
+        "P01A-2"
+      ],
+      "needed": 3,
+      "search": "P01A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "TIOTROPIUM": {
+      "seats": [
+        "R03B-3"
+      ],
+      "needed": 3,
+      "search": "R03B-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "theophylline": {
+          "17056241": "read_title_pair"
+        }
+      }
+    },
+    "TOCOPHEROL NICOTINATE": {
+      "seats": [
+        "A11H-2"
+      ],
+      "needed": 3,
+      "search": "A11H-1-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "TORSEMIDE": {
+      "seats": [
+        "C03C-3"
+      ],
+      "needed": 3,
+      "search": "C03C-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "warfarin": {
+          "28523460": "read_title_pair"
+        }
+      }
+    },
+    "TRANEXAMIC ACID": {
+      "seats": [
+        "B02A-1"
+      ],
+      "needed": 3,
+      "search": "B02A-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "clopidogrel": {
+          "23426385": "read_title_pair"
+        },
+        "warfarin": {
+          "14663808": "read_title_pair"
+        }
+      }
+    },
+    "TRASTUZUMAB": {
+      "seats": [
+        "L01F-3"
+      ],
+      "needed": 3,
+      "search": "L01F-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "docetaxel": {
+          "12881383": "read_abstract_pair"
+        }
+      }
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "seats": [
+        "N06A-1"
+      ],
+      "needed": 3,
+      "search": "N06A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "TRIAMCINOLONE ACETONIDE": {
+      "seats": [
+        "A01A-1",
+        "R01A-3"
+      ],
+      "needed": 3,
+      "search": "A01A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "TRICHLORMETHIAZIDE": {
+      "seats": [
+        "C03A-1"
+      ],
+      "needed": 2,
+      "search": "C03A-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "TRIENTINE HCL": {
+      "seats": [
+        "A16A-3"
+      ],
+      "needed": 3,
+      "search": "A16A-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "TRIHEXYPHENIDYL HCL (=BENZHEXOL HYDROCHLORIDE)": {
+      "seats": [
+        "N04A-1"
+      ],
+      "needed": 3,
+      "search": "N04A-0-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "TRIMETOQUINOL HCL": {
+      "seats": [
+        "R03C-3"
+      ],
+      "needed": 3,
+      "search": "R03C-2",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "TROPICAMIDE": {
+      "seats": [
+        "S01F-2"
+      ],
+      "needed": 3,
+      "search": "S01F-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "UBIDECARENONE": {
+      "seats": [
+        "C01E-1"
+      ],
+      "needed": 3,
+      "search": "C01E-0-follow",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "UREA": {
+      "seats": [
+        "D02A-1"
+      ],
+      "needed": 3,
+      "search": "D02A-0",
+      "action": "read_abstracts",
+      "candidates": {
+        "neomycin": {
+          "7054022": "read_title_pair"
+        }
+      }
+    },
+    "VANCOMYCIN": {
+      "seats": [
+        "J01X-3"
+      ],
+      "needed": 3,
+      "search": "J01X-2",
+      "action": "read_abstracts",
+      "candidates": {
+        "indomethacin": {
+          "9877311": "read_abstract_pair"
+        },
+        "metformin": {
+          "33982376": "read_abstract_pair"
+        },
+        "simvastatin": {
+          "32058642": "read_abstract_pair"
+        }
+      }
+    },
+    "VINORELBINE TARTRATE": {
+      "seats": [
+        "L01C-1"
+      ],
+      "needed": 3,
+      "search": "L01C-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ZINC (ACETATE DIHYDRATE)": {
+      "seats": [
+        "A16A-2"
+      ],
+      "needed": 3,
+      "search": "A16A-1",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    },
+    "ZINC GLUCONATE": {
+      "seats": [
+        "A12C-1"
+      ],
+      "needed": 3,
+      "search": "A12C-0",
+      "action": "inspect_names_and_other_partners",
+      "candidates": {}
+    }
+  }
+}

@@ -172,6 +172,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("r6", ("r6",), 8, 19),
         ("r7", ("r7", "r7b"), 16, 34),
         ("r7c", ("r7c",), 2, 4),
+        ("r8", ("r8", "r8b"), 28, 65),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -423,3 +424,33 @@ def test_docetaxel_recheck_adds_studies_without_inflating_direct_counts():
     assert old["counts"] == new["counts"]
     assert len(new["evidence"]["DOCETAXEL"]["held"]["ketoconazole"]) == 7
     assert "ketoconazole" not in new["evidence"]["DOCETAXEL"]["after"]
+
+
+def test_r8_replay_holds_dose_and_case_signals_and_counts_each_partner_once():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-r8b.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for field in ("receipts_sha256", "follow_sha256"):
+        current[field] = prior[field]
+    assert M["delta"](prior, current) == patch
+    seats = current["counts"]["seats"]
+    assert seats["after"] == {"at_least_1": 135, "at_least_3": 128}
+    assert seats["field_match_and_3"] == 85
+    assert current["counts"]["names"]["after"]["at_least_3"] == 115
+    evidence = current["evidence"]
+    for name, partner, studies in [
+        ("LEVOFLOXACIN", "warfarin", ["12243605", "8973996"]),
+        ("LEVOFLOXACIN", "theophylline", ["11408986", "9378847"]),
+        ("PROPAFENONE", "digoxin", ["2708548", "2911842", "3732716"]),
+        ("FAMOTIDINE", "theophylline", ["3168576", "7657856", "8462230"]),
+        ("DOXAZOSIN", "tadalafil", ["15540759", "17906163"]),
+    ]:
+        assert evidence[name]["held"][partner] == studies
+        assert partner not in evidence[name]["after"]
+    assert evidence["COLCHICINE"]["after"]["clarithromycin"] == ["21480191"]
+    assert evidence["LEVETIRACETAM"]["after"]["valproate"] == ["15823510", "17651416"]
+    assert len(evidence["SILODOSIN"]["after"]) == 2

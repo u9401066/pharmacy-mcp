@@ -134,3 +134,14 @@ def test_recheck_leaves_all_pending_representatives_visible():
     assert queue["patch_sha256"] == M["sha"](patch)
     if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_r8_replay_preserves_incomplete_silodosin_review():
+    patch = ROOT / "progress-114-r8b.json"
+    queue = M["read"](ROOT / "triage-114-r8b.json")
+    assert queue["patch_sha256"] == M["sha"](patch)
+    assert queue["names"] == 321 and queue["seats"] == 331
+    assert "LEVOFLOXACIN" not in queue["records"]
+    assert queue["records"]["SILODOSIN"]["needed"] == 1
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["queue"](patch, Path(cache)) == queue

@@ -540,3 +540,25 @@ python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/produc
 python scripts/atc3_product_evidence.py lookup BC25289209
 python scripts/atc3_product_evidence.py lookup BB26414100
 ```
+
+## 20261231-r8b 直接研究與暫停條件
+
+[28 份 PubMed Search MCP 收件](architecture/atc3/r8-receipts.json)共 503 筆、495 個不同 PMID。首輪 dipyridamole 回收不足，另以臨床條件檢索，不採缺頁結果。[第一批](../src/pharmacy_mcp/data/ddi_batches/20261231-r8.json)與[追查批](../src/pharmacy_mcp/data/ddi_batches/20261231-r8b.json)共涉及 65 篇，含既有 PMID 2911842。[圖譜變化](architecture/audits/ddi-20261231-r8b.json)為 452 → 533 對、388 → 452 篇，原來 445 對有文獻者均保留。
+
+| [同分母重播](architecture/atc3/progress-114-r8b.json) | r7c | r8b |
+|---|---:|---:|
+| 至少一位直接研究夥伴 | 119/459 | 135/459 |
+| 至少三位直接研究夥伴 | 111/459（24.18%） | 128/459（27.89%） |
+| 同時符合代表品項欄位 | 72/459 | 85/459 |
+| 依名稱去重後至少三位 | 98/436 | 115/436 |
+
+同一篇可含多個配對，同一對可含多篇。例見 [PMID 21480191](https://pubmed.ncbi.nlm.nih.gov/21480191/)，六項獨立併用試驗僅記錄摘要報告的比值下界，未從例外組 azithromycin 推定安全。[PMID 16007523](https://pubmed.ncbi.nlm.nih.gov/16007523/) 的 RR 9.1 比較同期用藥組內有無基線腎功能受損，無法當作兩藥合用的風險倍數。兒童和成人、分時和同服、總濃度和臨床事件均須分讀。無顯著差異只表示該條件下有直接研究。
+
+[差異待查](architecture/audits/ddi-20261231-actions-r8b.json)增加五組。Propafenone 與 digoxin 的腎清除率、famotidine 與 theophylline 的排除速度有研究差異。Doxazosin 與 tadalafil 分開單次高劑量及較低日劑量。Levofloxacin 與 warfarin 的維持治療病例、與 theophylline 的三藥病例均與健康人研究分開，兩對都暫停。未採模擬消除差異，也未以模型值填補原始測量。
+
+[331 席待查](architecture/atc3/triage-114-r8b.json)含 silodosin，現僅 sildenafil 與 tadalafil 兩個夥伴。Eplerenone 併含 ritonavir 的多藥病例 [PMID 33629924](https://pubmed.ncbi.nlm.nih.gov/33629924/) 無法分離共同用藥。續查主管機關仿單引文與獨立試驗。Torsemide 續查 warfarin 劑量需求與 INR 的時間差。重播時以同一份 114 年基線做差異。
+
+```sh
+python scripts/atc3_progress.py report docs/architecture/atc3/screen-114.json /tmp/atc3-r8b.json --through 20261231-r8b --follow docs/architecture/atc3/follow-114.json --prior docs/architecture/atc3/progress-114.json
+python scripts/atc3_triage.py docs/architecture/atc3/progress-114-r8b.json .cache/atc3 /tmp/triage-r8b.json
+```

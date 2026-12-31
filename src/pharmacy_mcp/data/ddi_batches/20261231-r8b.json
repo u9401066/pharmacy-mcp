@@ -1,0 +1,653 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-r8b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "r8-doxazosin": {
+      "query": "doxazosin[ti] AND (sildenafil[tiab] OR tadalafil[tiab] OR vardenafil[tiab] OR finasteride[tiab] OR atenolol[tiab] OR hydrochlorothiazide[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "2951261",
+        "23983168",
+        "15540759",
+        "2939868",
+        "17906163",
+        "9824790",
+        "2939872",
+        "42071078"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "r8-famotidine": {
+      "query": "famotidine[ti] AND (ketoconazole[tiab] OR itraconazole[tiab] OR digoxin[tiab] OR theophylline[tiab] OR diazepam[tiab] OR warfarin[tiab] OR phenytoin[tiab] OR antacid*[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "23637566",
+        "8462230",
+        "23070146",
+        "34322894",
+        "2893637",
+        "7657856",
+        "2565119",
+        "2866097",
+        "30160964",
+        "2871051",
+        "19137909",
+        "8618369",
+        "3168576",
+        "2864251",
+        "2877572",
+        "2891370",
+        "8149895",
+        "2228341",
+        "2569486",
+        "42113309",
+        "41669574",
+        "39033046",
+        "1295124",
+        "2894822"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "r8-levofloxacin": {
+      "query": "levofloxacin[ti] AND (antacid*[tiab] OR sucralfate[tiab] OR warfarin[tiab] OR cimetidine[tiab] OR probenecid[tiab] OR theophylline[tiab] OR iron[tiab] OR calcium[tiab] OR cyclosporine[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "9378847",
+        "7742805",
+        "11599661",
+        "26505149",
+        "8851596",
+        "9333047",
+        "12751275",
+        "11408986",
+        "22404324",
+        "8973996",
+        "12971031",
+        "39697659",
+        "16174999",
+        "43105257",
+        "36253925",
+        "32628058",
+        "12243605",
+        "8786545",
+        "9597565",
+        "32428235",
+        "19067226",
+        "24472642",
+        "11444586",
+        "16481224",
+        "37942959"
+      ],
+      "total": 36,
+      "warnings": []
+    },
+    "r8-colchicine": {
+      "query": "colchicine[ti] AND (clarithromycin[tiab] OR cyclosporine[tiab] OR ritonavir[tiab] OR verapamil[tiab] OR diltiazem[tiab] OR ketoconazole[tiab] OR azithromycin[tiab] OR atorvastatin[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "12218323",
+        "36104598",
+        "15251335",
+        "21480191",
+        "16007523",
+        "30931282",
+        "10879679",
+        "32274687",
+        "30298530",
+        "27635145",
+        "24881570",
+        "28975396",
+        "37813551",
+        "19048359",
+        "9211992",
+        "12832745",
+        "21169852",
+        "1348538",
+        "26249546",
+        "25379734",
+        "32646688",
+        "9170024",
+        "33753950",
+        "32732245",
+        "34290008"
+      ],
+      "total": 45,
+      "warnings": []
+    },
+    "r8-levetiracetam": {
+      "query": "levetiracetam[ti] AND (phenytoin[tiab] OR carbamazepine[tiab] OR valproate[tiab] OR lamotrigine[tiab] OR warfarin[tiab] OR digoxin[tiab] OR ethinylestradiol[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "32203691",
+        "24880639",
+        "12576167",
+        "15823510",
+        "38520503",
+        "29415871",
+        "24401687",
+        "31166022",
+        "34451923",
+        "33336359",
+        "16417526",
+        "26798511",
+        "24286154",
+        "17651416",
+        "32026356",
+        "20726872",
+        "29210977",
+        "37592422",
+        "19596559",
+        "30915718",
+        "15257066",
+        "32406290",
+        "34753796",
+        "35271996",
+        "23639870"
+      ],
+      "total": 115,
+      "warnings": []
+    },
+    "r8-isoniazid-pk": {
+      "query": "isoniazid[ti] AND (theophylline[ti] OR phenytoin[ti] OR carbamazepine[ti] OR acetaminophen[ti] OR paracetamol[ti] OR diazepam[ti] OR triazolam[ti] OR prednisolone[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "2728504",
+        "30784985",
+        "6848966",
+        "7070898",
+        "2517288",
+        "2288839",
+        "8470644",
+        "28208250",
+        "9023573",
+        "3817069",
+        "1992890",
+        "2350534",
+        "2049229",
+        "4074601",
+        "6140941",
+        "7447424",
+        "6728897",
+        "33081955"
+      ],
+      "total": 34,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "15540759": {
+      "pmid": "15540759",
+      "title": "Interaction between the phosphodiesterase 5 inhibitor, tadalafil and 2 alpha-blockers, doxazosin and tamsulosin in healthy normotensive men.",
+      "year": "2004",
+      "doi": "10.1097/01.ju.0000142687.75577.e4",
+      "abstract_sha256": "710182866ed9e4c467f95225f6c32324724046877a5e09282e246be9d9f90927"
+    },
+    "17906163": {
+      "pmid": "17906163",
+      "title": "Hemodynamic interaction between a daily dosed phosphodiesterase 5 inhibitor, tadalafil, and the alpha-adrenergic blockers, doxazosin and tamsulosin, in middle-aged healthy male subjects.",
+      "year": "2007",
+      "doi": "10.1177/0091270007306559",
+      "abstract_sha256": "afc05f58dcbe6e57fcbdbfc45a583b18240b1da3ad01f49d5cb52a5f9209baaf"
+    },
+    "7657856": {
+      "pmid": "7657856",
+      "title": "Controlled study of the putative interaction between famotidine and theophylline in patients with chronic obstructive pulmonary disease.",
+      "year": "1995",
+      "doi": "10.1002/j.1552-4604.1995.tb04100.x",
+      "abstract_sha256": "169ddfece12d7f377be1a39cb1a9b9ff762b0df8b2e74c61b91500f91abfac5b"
+    },
+    "8462230": {
+      "pmid": "8462230",
+      "title": "Famotidine and theophylline pharmacokinetics. An unexpected cimetidine-like interaction in patients with chronic obstructive pulmonary disease.",
+      "year": "1993",
+      "doi": "10.2165/00003088-199324030-00006",
+      "abstract_sha256": "80268a9b60bee4793bfd19ddac30e4ba640b3b140048a801e2be50ce007f014a"
+    },
+    "3168576": {
+      "pmid": "3168576",
+      "title": "Famotidine effects on theophylline pharmacokinetics in subjects affected by COPD. Comparison with cimetidine and placebo.",
+      "year": "1988",
+      "doi": "10.1378/chest.94.4.807",
+      "abstract_sha256": "3e8635db6372c2b1d61950cdfefd360501d357caf6e2358d891821fe8b91adae"
+    },
+    "8973996": {
+      "pmid": "8973996",
+      "title": "Absence of an effect of levofloxacin on warfarin pharmacokinetics and anticoagulation in male volunteers.",
+      "year": "1996",
+      "doi": "10.1177/009127009603601111",
+      "abstract_sha256": "42f3442c1a46cf4726c07b61d239a8606c14010809b016cedda4ab25ba131492"
+    },
+    "12243605": {
+      "pmid": "12243605",
+      "title": "Levofloxacin and warfarin interaction.",
+      "year": "2002",
+      "doi": "10.1345/aph.1C074",
+      "abstract_sha256": "347279ddba3d36094b35069e5c38b31425b950f4365b19b39ce6cac3cf54bcfb"
+    },
+    "9378847": {
+      "pmid": "9378847",
+      "title": "Absence of a pharmacokinetic interaction between intravenous theophylline and orally administered levofloxacin.",
+      "year": "1997",
+      "doi": "10.1002/j.1552-4604.1997.tb04362.x",
+      "abstract_sha256": "189d8421b381eb69a6dca484df4a8ea6bc2b91b99f3dcf02fc6919f9918fd7bc"
+    },
+    "11408986": {
+      "pmid": "11408986",
+      "title": "Effect of levofloxacin on theophylline clearance during theophylline and clarithromycin combination therapy.",
+      "year": "2001",
+      "doi": "10.1345/aph.10307",
+      "abstract_sha256": "22ecdef6e2571293ea3c046c667babe03afeb20c8512248252d23dffaf5de67c"
+    },
+    "16007523": {
+      "pmid": "16007523",
+      "title": "Fatal interaction between clarithromycin and colchicine in patients with renal insufficiency: a retrospective study.",
+      "year": "2005",
+      "doi": "10.1086/431592",
+      "abstract_sha256": "d95a66ed5045f5f5e34dd5960de4c9accb5da4a96cc888b72fa2b92c90e76006"
+    },
+    "17651416": {
+      "pmid": "17651416",
+      "title": "Lack of pharmacokinetic interaction of levetiracetam on carbamazepine, valproic acid, topiramate, and lamotrigine in children with epilepsy.",
+      "year": "2007",
+      "doi": "10.1111/j.1528-1167.2007.01201.x",
+      "abstract_sha256": "c11ad8ccc09beeca839d2448ea86c5e74f2dc9356ccc0135ae6a394aae911381"
+    },
+    "3817069": {
+      "pmid": "3817069",
+      "title": "Interaction between isoniazid and theophylline.",
+      "year": "1987",
+      "doi": null,
+      "abstract_sha256": "2b3938f64f7587ea65d20ab775a559c3c98bc989248f039ea01410ae55dae0b9"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "劑量及達穩態時序不同，不能據平均值排除少數低血壓。",
+        "next_step": "核對相同劑量的站姿最低值、症狀與量測時間。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "15540759": "8 mg 加 20 mg，站姿降壓增強。",
+          "17906163": "較低日劑量逐步增量，平均差異不顯著。"
+        },
+        "variables": [
+          "每日與單次給藥",
+          "基線血壓",
+          "逐步增量"
+        ],
+        "uncertainty": "劑量及達穩態時序不同，不能據平均值排除少數低血壓。"
+      },
+      "pair": [
+        "tadalafil",
+        "doxazosin"
+      ],
+      "searches": [
+        "r8-doxazosin"
+      ],
+      "findings": [
+        {
+          "pmid": "15540759",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "maximum fall in standing systolic pressure",
+          "direction": "increased",
+          "observation": "18 人交叉試驗，doxazosin 8 mg 加 tadalafil 20 mg 相對加安慰劑，站姿收縮壓最大降幅平均多 9.8 mmHg，低於 85 mmHg 比例 28% 對 6%。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "doxazosin_mg": 8.0,
+            "tadalafil_mg": 20.0,
+            "difference_mmhg": 9.8,
+            "combined_pct": 28.0,
+            "placebo_pct": 6.0
+          }
+        },
+        {
+          "pmid": "17906163",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "standing systolic pressure at lower daily doses",
+          "direction": "no_significant_change",
+          "observation": "45 名健康男性試驗，tadalafil 每日 5 mg 共 28 天，末 21 天加 doxazosin 每日 1、2 至 4 mg。4 mg 時站姿收縮壓變化組間差 −0.5 mmHg（95% CI −4 至 3.1），併用仍有一人低於 85 mmHg。",
+          "pathways": [],
+          "measurements": {
+            "n": 45.0,
+            "difference_mmhg": -0.5,
+            "lower95": -4.0,
+            "upper95": 3.1
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "相異結果無法以 famotidine 日劑量單獨解釋。",
+        "next_step": "核對清除率原表、疾病嚴重度及同劑量對照。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "discordant_results",
+        "contexts": {
+          "7657856": "安慰劑交叉比較每日 80 mg，未見變化。",
+          "8462230": "合併潰瘍使用每晚 40 mg，排除變慢。",
+          "3168576": "較短的四天交叉研究未見代謝影響。"
+        },
+        "variables": [
+          "合併潰瘍",
+          "輸注量與時間",
+          "吸菸與共用藥物"
+        ],
+        "uncertainty": "相異結果無法以 famotidine 日劑量單獨解釋。"
+      },
+      "pair": [
+        "famotidine",
+        "theophylline"
+      ],
+      "searches": [
+        "r8-famotidine"
+      ],
+      "findings": [
+        {
+          "pmid": "7657856",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "intravenous theophylline disposition in COPD",
+          "direction": "no_significant_change",
+          "observation": "慢性阻塞性肺病患者開放隨機三期交叉，famotidine 每日 80 mg 共 19 劑，第 17 劑後輸注 theophylline 5 mg/kg 三十分鐘。相較安慰劑未見顯著藥動差異。",
+          "pathways": [],
+          "measurements": {
+            "daily_mg": 80.0,
+            "doses": 19.0,
+            "theophylline_mg_kg": 5.0
+          }
+        },
+        {
+          "pmid": "8462230",
+          "design": "human_pk",
+          "relation": "contrasting_result",
+          "endpoint": "theophylline elimination with peptic ulcer and COPD",
+          "direction": "decreased",
+          "observation": "七名慢性阻塞性肺病合併消化性潰瘍患者，famotidine 40 mg 每晚八天前後輸注 theophylline 3.4 mg/kg 五分鐘。排除顯著變慢，摘要未列幅度。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "days": 8.0,
+            "infusion_min": 5.0
+          }
+        },
+        {
+          "pmid": "3168576",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "theophylline metabolism in a shorter crossover study",
+          "direction": "no_significant_change",
+          "observation": "26 名慢性阻塞性肺病患者隨機交叉，famotidine、安慰劑、cimetidine 各四天。famotidine 未見影響 theophylline 代謝。",
+          "pathways": [],
+          "measurements": {
+            "n": 26.0,
+            "period_days": 4.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "病例缺少感染對照，無法確定原因或發生率。",
+        "next_step": "查維持治療同感染對照及併藥時間軸。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "8973996": "健康人單次 warfarin 的凝血時間未見差異。",
+          "12243605": "慢性治療病例有 INR 升高。"
+        },
+        "variables": [
+          "感染與飲食",
+          "維持或單次劑量",
+          "INR 追蹤時間"
+        ],
+        "uncertainty": "病例缺少感染對照，無法確定原因或發生率。"
+      },
+      "pair": [
+        "levofloxacin",
+        "warfarin"
+      ],
+      "searches": [
+        "r8-levofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "8973996",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "single warfarin dose kinetics and prothrombin time",
+          "direction": "no_significant_change",
+          "observation": "16 名健康男性雙盲安慰劑交叉，levofloxacin 500 mg 每日兩次期間單次口服 warfarin sodium 30 mg，追蹤六天。兩對映體藥動及校正基線後凝血酶原時間未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "days": 6.0,
+            "warfarin_mg": 30.0
+          }
+        },
+        {
+          "pmid": "12243605",
+          "design": "case_report",
+          "relation": "case_signal",
+          "endpoint": "INR during maintenance warfarin",
+          "direction": "increased",
+          "observation": "穩定使用 warfarin 者加入 levofloxacin 後四例，三人原目標 INR 2 至 3，於第 11、5、4 天分別升至 3.5、8.12、11.5。感染、維生素 K 與其他藥物等影響未能排除。",
+          "pathways": [],
+          "measurements": {
+            "cases": 4.0,
+            "peak_reported_inr": 11.5
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "第三藥、疾病與急性治療影響不能分開。",
+        "next_step": "查含與不含 clarithromycin 的穩態比較及疾病時序。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "9378847": "健康人雙藥靜注試驗未見顯著差異。",
+          "11408986": "含 clarithromycin 的三藥病例清除率降低。"
+        },
+        "variables": [
+          "clarithromycin 暴露",
+          "疾病狀態",
+          "長期口服或單次靜注"
+        ],
+        "uncertainty": "第三藥、疾病與急性治療影響不能分開。"
+      },
+      "pair": [
+        "levofloxacin",
+        "theophylline"
+      ],
+      "searches": [
+        "r8-levofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "9378847",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "intravenous theophylline exposure",
+          "direction": "no_significant_change",
+          "observation": "健康男性隨機交叉，14 人完成。口服 levofloxacin 500 mg 每十二小時至穩態，單次靜注 theophylline 4.5 mg/kg。合用及安慰劑組 AUC∞ 為 124 及 126 µg·h/mL，差異不顯著。",
+          "pathways": [],
+          "measurements": {
+            "completed": 14.0,
+            "auc_with": 124.0,
+            "auc_placebo": 126.0
+          }
+        },
+        {
+          "pmid": "11408986",
+          "design": "case_report",
+          "relation": "case_signal",
+          "endpoint": "clearance during triple therapy",
+          "direction": "decreased",
+          "observation": "單一病例同時使用 clarithromycin，theophylline 清除率約降至單用時的 60%，停用 levofloxacin 後回復。可能有代謝途徑疊加，無法分離兩種抗生素影響。",
+          "pathways": [
+            "CYP1A2",
+            "CYP3A4"
+          ],
+          "measurements": {
+            "cases": 1.0,
+            "approx_remaining_pct": 60.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "clarithromycin",
+        "colchicine"
+      ],
+      "searches": [
+        "r8-colchicine"
+      ],
+      "findings": [
+        {
+          "pmid": "16007523",
+          "design": "observational",
+          "relation": "association",
+          "endpoint": "mortality association during overlap",
+          "direction": "increased",
+          "observation": "116 名住院患者回溯分析，同期用藥 88 人死亡九人，先後用藥 28 人死亡一人。同期組內基線腎功能受損與死亡相關（RR 9.1，95% CI 1.75 至 47.06）。這是組內關聯，不能當作併用對未併用的風險比。",
+          "pathways": [
+            "CYP3A4",
+            "ABCB1"
+          ],
+          "measurements": {
+            "overlap_n": 88.0,
+            "overlap_deaths": 9.0,
+            "sequential_n": 28.0,
+            "sequential_deaths": 1.0,
+            "renal_rr": 9.1,
+            "lower95": 1.75,
+            "upper95": 47.06
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "levetiracetam",
+        "carbamazepine"
+      ],
+      "searches": [
+        "r8-levetiracetam"
+      ],
+      "findings": [
+        {
+          "pmid": "17651416",
+          "design": "human_pk",
+          "relation": "supporting_endpoint",
+          "endpoint": "plasma concentration in children with epilepsy",
+          "direction": "no_significant_change",
+          "observation": "第三期隨機安慰劑對照，187 名兒童中 carbamazepine 子組 35 人，基線與加入 levetiracetam 後血漿幾何均值 8.4 與 8.1 µg/mL，未見顯著影響。",
+          "pathways": [],
+          "measurements": {
+            "n": 35.0,
+            "baseline_ug_ml": 8.4,
+            "combined_ug_ml": 8.1
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "levetiracetam",
+        "valproate"
+      ],
+      "searches": [
+        "r8-levetiracetam"
+      ],
+      "findings": [
+        {
+          "pmid": "17651416",
+          "design": "human_pk",
+          "relation": "supporting_endpoint",
+          "endpoint": "plasma concentration in children with epilepsy",
+          "direction": "no_significant_change",
+          "observation": "第三期隨機安慰劑對照，187 名兒童中 valproate 子組 23 人，基線與加入 levetiracetam 後血漿幾何均值 83.8 與 82.5 µg/mL，未見顯著影響。",
+          "pathways": [],
+          "measurements": {
+            "n": 23.0,
+            "baseline_ug_ml": 83.8,
+            "combined_ug_ml": 82.5
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "levetiracetam",
+        "lamotrigine"
+      ],
+      "searches": [
+        "r8-levetiracetam"
+      ],
+      "findings": [
+        {
+          "pmid": "17651416",
+          "design": "human_pk",
+          "relation": "supporting_endpoint",
+          "endpoint": "plasma concentration in children with epilepsy",
+          "direction": "no_significant_change",
+          "observation": "第三期隨機安慰劑對照，187 名兒童中 lamotrigine 子組 22 人，基線與加入 levetiracetam 後血漿幾何均值 8.2 與 7.7 µg/mL，未見顯著影響。",
+          "pathways": [],
+          "measurements": {
+            "n": 22.0,
+            "baseline_ug_ml": 8.2,
+            "combined_ug_ml": 7.7
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "isoniazid",
+        "theophylline"
+      ],
+      "searches": [
+        "r8-isoniazid-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "3817069",
+          "design": "human_pk",
+          "relation": "supporting_endpoint",
+          "endpoint": "theophylline clearance and reciprocal exposure",
+          "direction": "decreased",
+          "observation": "七名受試者口服 isoniazid 期間，靜注 theophylline 濃度上升且清除率下降。反向有五人 isoniazid 半衰期及 AUC 增加，未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "reverse_increase_n": 5.0
+          }
+        }
+      ]
+    }
+  ]
+}

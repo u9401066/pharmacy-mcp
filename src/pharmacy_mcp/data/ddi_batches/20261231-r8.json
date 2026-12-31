@@ -1,0 +1,3254 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-r8",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "r8-propafenone": {
+      "query": "propafenone[ti] AND (digoxin[tiab] OR warfarin[tiab] OR metoprolol[tiab] OR quinidine[tiab] OR fluoxetine[tiab] OR paroxetine[tiab] OR lidocaine[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "15900513",
+        "9336306",
+        "18675768",
+        "7568317",
+        "18937289",
+        "3620296",
+        "2719900",
+        "8423765",
+        "1711617",
+        "2911842",
+        "10579479",
+        "8422740",
+        "2708548",
+        "10917404",
+        "3817368",
+        "28716517",
+        "37908936",
+        "3626668",
+        "23545398",
+        "3621785",
+        "7889284",
+        "3803798",
+        "2208201",
+        "3732716",
+        "1981549"
+      ],
+      "total": 30,
+      "warnings": []
+    },
+    "r8-nebivolol": {
+      "query": "nebivolol[ti] AND (fluoxetine[tiab] OR paroxetine[tiab] OR bupropion[tiab] OR cimetidine[tiab] OR ranitidine[tiab] OR hydrochlorothiazide[tiab] OR sildenafil[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "22050062",
+        "24845234",
+        "27300331",
+        "20489028",
+        "9131955",
+        "25267802",
+        "22388001",
+        "16297411",
+        "23334875"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "r8-bisoprolol": {
+      "query": "bisoprolol[ti] AND (rifampicin[tiab] OR rifampin[tiab] OR cimetidine[tiab] OR digoxin[tiab] OR hydrochlorothiazide[tiab] OR amlodipine[tiab] OR nifedipine[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "30074534",
+        "19427275",
+        "23539427",
+        "2877885",
+        "11549204",
+        "30232699",
+        "8018001",
+        "31359804",
+        "11416589",
+        "22947502",
+        "20922637",
+        "42515745",
+        "21082517",
+        "2439789",
+        "37114598",
+        "18974611",
+        "42764735",
+        "2961569"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "r8-enalapril": {
+      "query": "enalapril[ti] AND (hydrochlorothiazide[tiab] OR furosemide[tiab] OR digoxin[tiab] OR indomethacin[tiab] OR aspirin[tiab] OR potassium[tiab] OR lithium[tiab] OR losartan[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "11431176",
+        "1538575",
+        "25972013",
+        "12538743",
+        "21159010",
+        "3022660",
+        "8067389",
+        "12064377",
+        "12782212",
+        "2080310",
+        "1932973",
+        "2536642",
+        "9352997",
+        "16859993",
+        "15058776",
+        "2540785",
+        "15761754",
+        "9727545",
+        "2841053",
+        "10480471",
+        "2847667",
+        "3014081",
+        "16173949",
+        "2832575",
+        "2830188"
+      ],
+      "total": 84,
+      "warnings": []
+    },
+    "r8-captopril": {
+      "query": "captopril[ti] AND (antacid*[tiab] OR aspirin[tiab] OR hydrochlorothiazide[tiab] OR probenecid[tiab] OR indomethacin[tiab] OR furosemide[tiab] OR digoxin[tiab] OR potassium[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "7032555",
+        "8706772",
+        "3519238",
+        "32751409",
+        "7669485",
+        "11530945",
+        "1711602",
+        "8279680",
+        "2648648",
+        "2671477",
+        "3071139",
+        "3893341",
+        "1304414",
+        "6795115",
+        "8849309",
+        "7021045",
+        "3018566",
+        "3034318",
+        "3524169",
+        "3516532",
+        "27591621",
+        "3104056",
+        "1761066",
+        "3521328",
+        "6389377"
+      ],
+      "total": 55,
+      "warnings": []
+    },
+    "r8-captopril-effects": {
+      "query": "captopril[ti] AND (indomethacin[ti] OR indometacin[ti] OR furosemide[ti] OR frusemide[ti] OR probenecid[ti]) AND (human*[mh] OR patients[tiab] OR volunteers[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "3550214",
+        "3333523",
+        "1922609",
+        "7026199",
+        "2191978",
+        "2551988",
+        "1638713",
+        "7044652",
+        "2888942",
+        "8870106",
+        "1515758",
+        "3334054",
+        "6355617",
+        "7904860",
+        "6105292",
+        "6349901"
+      ],
+      "total": 56,
+      "warnings": []
+    },
+    "r8-dipyridamole-clinical": {
+      "query": "dipyridamole[ti] AND (aspirin[tiab] OR acetylsalicylic[tiab] OR adenosine[tiab] OR omeprazole[tiab] OR pantoprazole[tiab] OR warfarin[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "30185396",
+        "10355396",
+        "20433215",
+        "2206782",
+        "1649884",
+        "23419355",
+        "10844096",
+        "9032509",
+        "24021350",
+        "23532686",
+        "6744269",
+        "1425898",
+        "12036523",
+        "6756935",
+        "4076356",
+        "10594478",
+        "6337004",
+        "17169124",
+        "8151371",
+        "12028688"
+      ],
+      "total": 58,
+      "warnings": []
+    },
+    "r8-silodosin": {
+      "query": "silodosin[ti] AND (sildenafil[tiab] OR tadalafil[tiab] OR ketoconazole[tiab] OR itraconazole[tiab] OR diltiazem[tiab] OR digoxin[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "20080287"
+      ],
+      "total": 1,
+      "warnings": []
+    },
+    "r8-doxazosin": {
+      "query": "doxazosin[ti] AND (sildenafil[tiab] OR tadalafil[tiab] OR vardenafil[tiab] OR finasteride[tiab] OR atenolol[tiab] OR hydrochlorothiazide[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "2951261",
+        "23983168",
+        "15540759",
+        "2939868",
+        "17906163",
+        "9824790",
+        "2939872",
+        "42071078"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "r8-doxazosin-pk": {
+      "query": "doxazosin[ti] AND (sildenafil[tiab] OR vardenafil[tiab] OR nifedipine[tiab] OR amlodipine[tiab] OR interaction*[ti] OR propranolol[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "16216989",
+        "26205661",
+        "31116151",
+        "12468578",
+        "8491245",
+        "2447435",
+        "9824790",
+        "1380588",
+        "2904756",
+        "10950401",
+        "12508961",
+        "17574276",
+        "37980865",
+        "8395198",
+        "18250559"
+      ],
+      "total": 52,
+      "warnings": []
+    },
+    "r8-famotidine": {
+      "query": "famotidine[ti] AND (ketoconazole[tiab] OR itraconazole[tiab] OR digoxin[tiab] OR theophylline[tiab] OR diazepam[tiab] OR warfarin[tiab] OR phenytoin[tiab] OR antacid*[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "23637566",
+        "8462230",
+        "23070146",
+        "34322894",
+        "2893637",
+        "7657856",
+        "2565119",
+        "2866097",
+        "30160964",
+        "2871051",
+        "19137909",
+        "8618369",
+        "3168576",
+        "2864251",
+        "2877572",
+        "2891370",
+        "8149895",
+        "2228341",
+        "2569486",
+        "42113309",
+        "41669574",
+        "39033046",
+        "1295124",
+        "2894822"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "r8-levofloxacin": {
+      "query": "levofloxacin[ti] AND (antacid*[tiab] OR sucralfate[tiab] OR warfarin[tiab] OR cimetidine[tiab] OR probenecid[tiab] OR theophylline[tiab] OR iron[tiab] OR calcium[tiab] OR cyclosporine[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "9378847",
+        "7742805",
+        "11599661",
+        "26505149",
+        "8851596",
+        "9333047",
+        "12751275",
+        "11408986",
+        "22404324",
+        "8973996",
+        "12971031",
+        "39697659",
+        "16174999",
+        "43105257",
+        "36253925",
+        "32628058",
+        "12243605",
+        "8786545",
+        "9597565",
+        "32428235",
+        "19067226",
+        "24472642",
+        "11444586",
+        "16481224",
+        "37942959"
+      ],
+      "total": 36,
+      "warnings": []
+    },
+    "r8-levofloxacin-kidney": {
+      "query": "levofloxacin[tiab] AND (ciclosporin[ti] OR cyclosporine[ti] OR tacrolimus[ti] OR tacrolimus[tiab] AND transplant*[ti]) AND (pharmacokinetic*[tiab] OR interaction*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 12,
+      "pmids": [
+        "30401393",
+        "16715944",
+        "15561261",
+        "16485913",
+        "36515463"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "r8-colchicine": {
+      "query": "colchicine[ti] AND (clarithromycin[tiab] OR cyclosporine[tiab] OR ritonavir[tiab] OR verapamil[tiab] OR diltiazem[tiab] OR ketoconazole[tiab] OR azithromycin[tiab] OR atorvastatin[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "12218323",
+        "36104598",
+        "15251335",
+        "21480191",
+        "16007523",
+        "30931282",
+        "10879679",
+        "32274687",
+        "30298530",
+        "27635145",
+        "24881570",
+        "28975396",
+        "37813551",
+        "19048359",
+        "9211992",
+        "12832745",
+        "21169852",
+        "1348538",
+        "26249546",
+        "25379734",
+        "32646688",
+        "9170024",
+        "33753950",
+        "32732245",
+        "34290008"
+      ],
+      "total": 45,
+      "warnings": []
+    },
+    "r8-capecitabine": {
+      "query": "capecitabine[ti] AND (warfarin[tiab] OR esomeprazole[tiab] OR rabeprazole[tiab] OR pantoprazole[tiab] OR docetaxel[tiab] OR oxaliplatin[tiab] OR phenytoin[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "16014372",
+        "22935584",
+        "31274208",
+        "40882519",
+        "35174217",
+        "25677447",
+        "36237888",
+        "26497654",
+        "24705980",
+        "23689092",
+        "27737436",
+        "30544058",
+        "31469628",
+        "30456678",
+        "24711126",
+        "27339150",
+        "22648745",
+        "18839174",
+        "24071536",
+        "24982342",
+        "37369852",
+        "16034047",
+        "16552438",
+        "30972456",
+        "32795349"
+      ],
+      "total": 97,
+      "warnings": []
+    },
+    "r8-capecitabine-ppi": {
+      "query": "capecitabine[ti] AND (esomeprazole[tiab] OR pantoprazole[tiab] OR omeprazole[tiab] OR docetaxel[ti] OR irinotecan[ti]) AND (pharmacokinetic*[ti] OR interaction*[ti] OR crossover[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "16080556",
+        "24705980",
+        "21084429",
+        "18414865",
+        "18839174",
+        "17195945",
+        "16115937",
+        "15939714",
+        "17653851",
+        "15681535",
+        "10883663",
+        "15756252",
+        "34965386",
+        "21188464",
+        "34656072"
+      ],
+      "total": 15,
+      "warnings": []
+    },
+    "r8-clonazepam": {
+      "query": "clonazepam[ti] AND (phenytoin[tiab] OR carbamazepine[tiab] OR valproate[tiab] OR phenobarbital[tiab] OR fluoxetine[tiab] OR sertraline[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "4082246",
+        "7408397",
+        "31690348",
+        "25511520",
+        "17116023",
+        "2766464",
+        "17085857",
+        "31863341",
+        "3083450",
+        "20683042",
+        "12142639",
+        "11808828",
+        "19628415",
+        "3090564",
+        "11763006",
+        "21777642",
+        "1424422",
+        "11872335",
+        "10653204",
+        "14704468",
+        "688725",
+        "3758147",
+        "33784269",
+        "9208383",
+        "11129101"
+      ],
+      "total": 30,
+      "warnings": []
+    },
+    "r8-doxycycline": {
+      "query": "doxycycline[ti] AND (iron[tiab] OR calcium[tiab] OR antacid*[tiab] OR magnesium[tiab] OR aluminum[tiab] OR bismuth[tiab] OR rifampicin[tiab] OR phenytoin[tiab] OR carbamazepine[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "17876778",
+        "27127066",
+        "32041718",
+        "11009140",
+        "23577622",
+        "23253834",
+        "34151761",
+        "37656248",
+        "34547423",
+        "33921053",
+        "10466909",
+        "32802622",
+        "21934693",
+        "8039533",
+        "15665254",
+        "22564841",
+        "24012766",
+        "4600204",
+        "17446287",
+        "35190913",
+        "2610502",
+        "24983832",
+        "40728410",
+        "22799755",
+        "6475671"
+      ],
+      "total": 42,
+      "warnings": []
+    },
+    "r8-pregabalin": {
+      "query": "pregabalin[ti] AND (oxycodone[tiab] OR morphine[tiab] OR lorazepam[tiab] OR ethanol[tiab] OR gabapentin[tiab] OR carbamazepine[tiab] OR phenytoin[tiab] OR lamotrigine[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "40748640",
+        "37324474",
+        "27030724",
+        "29871945",
+        "40823189",
+        "29574756",
+        "25220244",
+        "23188183",
+        "22936823",
+        "28741741",
+        "22247871",
+        "29956217",
+        "21314678",
+        "20371433",
+        "29940514",
+        "28332005",
+        "15355323",
+        "20692123",
+        "23251735",
+        "25758302",
+        "22345870",
+        "38318261",
+        "20117917",
+        "21464332",
+        "31669885"
+      ],
+      "total": 84,
+      "warnings": []
+    },
+    "r8-levetiracetam": {
+      "query": "levetiracetam[ti] AND (phenytoin[tiab] OR carbamazepine[tiab] OR valproate[tiab] OR lamotrigine[tiab] OR warfarin[tiab] OR digoxin[tiab] OR ethinylestradiol[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "32203691",
+        "24880639",
+        "12576167",
+        "15823510",
+        "38520503",
+        "29415871",
+        "24401687",
+        "31166022",
+        "34451923",
+        "33336359",
+        "16417526",
+        "26798511",
+        "24286154",
+        "17651416",
+        "32026356",
+        "20726872",
+        "29210977",
+        "37592422",
+        "19596559",
+        "30915718",
+        "15257066",
+        "32406290",
+        "34753796",
+        "35271996",
+        "23639870"
+      ],
+      "total": 115,
+      "warnings": []
+    },
+    "r8-tetracycline-pk": {
+      "query": "tetracycline[ti] AND (absorption[ti] OR bioavailability[ti] OR pharmacokinetic*[ti]) AND (iron[tiab] OR aluminium[tiab] OR aluminum[tiab] OR calcium[tiab] OR antacid*[tiab] OR bismuth[tiab] OR magnesium[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "33637332",
+        "3838321",
+        "9416381",
+        "17691588",
+        "16187969",
+        "24764254",
+        "15145972",
+        "6475671",
+        "38301337",
+        "9210983",
+        "17691587",
+        "19483319",
+        "4213690",
+        "4767476",
+        "1234494",
+        "7398187",
+        "996681",
+        "435335"
+      ],
+      "total": 21,
+      "warnings": []
+    },
+    "r8-isoniazid-pk": {
+      "query": "isoniazid[ti] AND (theophylline[ti] OR phenytoin[ti] OR carbamazepine[ti] OR acetaminophen[ti] OR paracetamol[ti] OR diazepam[ti] OR triazolam[ti] OR prednisolone[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "2728504",
+        "30784985",
+        "6848966",
+        "7070898",
+        "2517288",
+        "2288839",
+        "8470644",
+        "28208250",
+        "9023573",
+        "3817069",
+        "1992890",
+        "2350534",
+        "2049229",
+        "4074601",
+        "6140941",
+        "7447424",
+        "6728897",
+        "33081955"
+      ],
+      "total": 34,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3620296": {
+      "pmid": "3620296",
+      "title": "Drug interaction between propafenone and metoprolol.",
+      "year": "1987",
+      "doi": "10.1111/j.1365-2125.1987.tb03164.x",
+      "abstract_sha256": "2a53d4d14df2e3ecaf6c1cf84d751956e97c5fb77b3d9cee411c1c780377563f",
+      "pmcid": "PMC1387752"
+    },
+    "2719900": {
+      "pmid": "2719900",
+      "title": "Genetically-determined interaction between propafenone and low dose quinidine: role of active metabolites in modulating net drug effect.",
+      "year": "1989",
+      "doi": "10.1111/j.1365-2125.1989.tb05391.x",
+      "abstract_sha256": "ee5aedacbd3aa20d12d90fce36b6824e2c9bf387f907837fa44a8434be44231c",
+      "pmcid": "PMC1379722"
+    },
+    "10579479": {
+      "pmid": "10579479",
+      "title": "Fluoxetine impairs the CYP2D6-mediated metabolism of propafenone enantiomers in healthy Chinese volunteers.",
+      "year": "1999",
+      "doi": "10.1016/S0009-9236(99)70015-9",
+      "abstract_sha256": "fd3036db83a84c8e2d58001858a106d52df532a1128c9996f9a198e9b7276900"
+    },
+    "8422740": {
+      "pmid": "8422740",
+      "title": "The pharmacokinetic and pharmacodynamic interaction between propafenone and lidocaine.",
+      "year": "1993",
+      "doi": "10.1038/clpt.1993.7",
+      "abstract_sha256": "eff22a72e1c94ff8a454ce9acd359ad27211d30514b67251f9be14c33ec4899d"
+    },
+    "3621785": {
+      "pmid": "3621785",
+      "title": "Interaction between warfarin and propafenone in healthy volunteer subjects.",
+      "year": "1987",
+      "doi": "10.1038/clpt.1987.152",
+      "abstract_sha256": "efe25bfec3961fbd02c07f70522e6f8c1d6492c5e992f449e625cc4e9428dbf5"
+    },
+    "2911842": {
+      "pmid": "2911842",
+      "title": "Interaction between digoxin and propafenone.",
+      "year": "1989",
+      "doi": "10.1097/00007691-198901000-00003",
+      "abstract_sha256": "9cc68626767220a93b50f73fd28458cb427d589d14dd080c68a383c7461319f5"
+    },
+    "3732716": {
+      "pmid": "3732716",
+      "title": "[Effect of propafenone on the pharmacokinetics of digoxin administered orally: a study in healthy volunteers].",
+      "year": "1986",
+      "doi": null,
+      "abstract_sha256": "1f5dec640a9682cf4c51eed4a06d06dd94217ff76f1020ad8f0256ceb8dbec0a"
+    },
+    "2708548": {
+      "pmid": "2708548",
+      "title": "Effects of coadministration of propafenone on the pharmacokinetics of digoxin in healthy volunteer subjects.",
+      "year": "1989",
+      "doi": "10.1002/j.1552-4604.1989.tb03236.x",
+      "abstract_sha256": "5646e7d97ca7cb45b5a3d4eab492116820d816fb0b9d9eff6baae714e1474f06"
+    },
+    "24845234": {
+      "pmid": "24845234",
+      "title": "A pharmacokinetic drug interaction study between nebivolol and paroxetine in healthy volunteers.",
+      "year": "2014",
+      "doi": "10.1111/jcpt.12180",
+      "abstract_sha256": "168777eafbe9ced77ac68e5924904007b04de97c24ae09dc77669abee8526ca9"
+    },
+    "27300331": {
+      "pmid": "27300331",
+      "title": "Assessment of a Potential Pharmacokinetic Interaction between Nebivolol and Bupropion in Healthy Volunteers.",
+      "year": "2016",
+      "doi": "10.1159/000447266",
+      "abstract_sha256": "2da3f228f969d6559b8b29e2bffb6e1e82042e2325a299eb533e1d8a713918e7"
+    },
+    "9131955": {
+      "pmid": "9131955",
+      "title": "A pharmacokinetic and pharmacodynamic interaction study between nebivolol and the H2-receptor antagonists cimetidine and ranitidine.",
+      "year": "1997",
+      "doi": "10.1046/j.1365-2125.1997.54212.x",
+      "abstract_sha256": "f9dd80cc37b00f777013b8a0de7592af1f4db0593068dd820cdde204413d1d05",
+      "pmcid": "PMC2042729"
+    },
+    "2877885": {
+      "pmid": "2877885",
+      "title": "Interaction of bisoprolol with cimetidine and rifampicin.",
+      "year": "1986",
+      "doi": "10.1007/BF00870987",
+      "abstract_sha256": "f424eeed8ffdb5a1bf4e374e83ef4c9c0f6934c16ac59703307a49608e7609f9"
+    },
+    "8018001": {
+      "pmid": "8018001",
+      "title": "A multifactorial trial design to assess combination therapy in hypertension. Treatment with bisoprolol and hydrochlorothiazide.",
+      "year": "1994",
+      "doi": null,
+      "abstract_sha256": "48221478a350e76b5f0de655b8ba08f614c7009704073bb955bb4114be26c1b0"
+    },
+    "2832575": {
+      "pmid": "2832575",
+      "title": "Treatment of hypertension with enalapril and hydrochlorothiazide or enalapril and atenolol: contrasts in hypotensive interactions.",
+      "year": "1987",
+      "doi": null,
+      "abstract_sha256": "3aa919c42c89735f4751accbd02de9f35deb171b8eeebaf77a8bd66b8551291b"
+    },
+    "11431176": {
+      "pmid": "11431176",
+      "title": "Coadministration of losartan and enalapril exerts additive antiproteinuric effect in IgA nephropathy.",
+      "year": "2001",
+      "doi": "10.1053/ajkd.2001.25176",
+      "abstract_sha256": "a869d114f3857b212431a193ec7395f2be5417cfa28073bd07fffe5c9b538ddd"
+    },
+    "10480471": {
+      "pmid": "10480471",
+      "title": "Effect of aspirin on blood pressure in hypertensive patients taking enalapril or losartan.",
+      "year": "1999",
+      "doi": "10.1016/s0895-7061(99)00037-0",
+      "abstract_sha256": "1c28b7217cf0bb9aba04f2e896aa4c70a1acbb802467c5ecd3cb3902eaea7def"
+    },
+    "3034318": {
+      "pmid": "3034318",
+      "title": "Pharmacokinetics and biological effects of captopril and hydrochlorothiazide after acute and chronic administration either alone or in combination in hypertensive patients.",
+      "year": "1987",
+      "doi": "10.1111/j.1365-2125.1987.tb03122.x",
+      "abstract_sha256": "3932a39ce1c1e62b1781a67def28c70f6b2f0e2a282a229b565012fab73901e2",
+      "pmcid": "PMC1386046"
+    },
+    "1304414": {
+      "pmid": "1304414",
+      "title": "Combined effect of captopril and aspirin in renal hemodynamics in elderly patients with congestive heart failure.",
+      "year": "1992",
+      "doi": "10.1159/000175826",
+      "abstract_sha256": "67b23fd32263bed668dee32c9e932132fced4bee662e7cf3bd667325836610e0"
+    },
+    "7026199": {
+      "pmid": "7026199",
+      "title": "Effect of indomethacin on antihypertensive action of captopril in hypertensive patients.",
+      "year": "1981",
+      "doi": "10.3109/10641968109033714",
+      "abstract_sha256": "a424375cc040ef61f120e8a6cc64122b1f4942bbc6a24af9161c31f19ef6fde0"
+    },
+    "1638713": {
+      "pmid": "1638713",
+      "title": "Furosemide-induced natriuresis is augmented by ultra-low-dose captopril but not by standard doses of captopril in chronic heart failure.",
+      "year": "1992",
+      "doi": "10.1161/01.cir.86.2.439",
+      "abstract_sha256": "bffed08e843a407658c1e0a9caa4dcc71bfd76413efbde64bf5051408958ad44"
+    },
+    "23532686": {
+      "pmid": "23532686",
+      "title": "Pharmacokinetics and pharmacodynamics of the antiplatelet combination aspirin (acetylsalicylic acid) plus extended-release dipyridamole are not altered by coadministration with the potent CYP2C19 inhibitor omeprazole.",
+      "year": "2013",
+      "doi": "10.1007/s40256-013-0018-3",
+      "abstract_sha256": "429802b3bf4784109d57198ad482a96a33719c2745747734cd4643d979ded82f"
+    },
+    "4076356": {
+      "pmid": "4076356",
+      "title": "The effect of dipyridamole on histamine- and adenosine-induced bronchoconstriction in normal and asthmatic subjects.",
+      "year": "1985",
+      "doi": null,
+      "abstract_sha256": "371504c266fbcf868858031873761c928521949be1f318d6f03f03c9b97e5258"
+    },
+    "6337004": {
+      "pmid": "6337004",
+      "title": "Effects of intravenous epoprostenol on platelets and the cardiovascular system are not potentiated by dipyridamole.",
+      "year": "1983",
+      "doi": "10.1038/clpt.1983.27",
+      "abstract_sha256": "08929765e82b64088942620160766f2f4a68e630ca1fe772b4fa064408809556"
+    },
+    "20080287": {
+      "pmid": "20080287",
+      "title": "Lack of pharmacodynamic interaction of silodosin, a highly selective alpha1a-adrenoceptor antagonist, with the phosphodiesterase-5 inhibitors sildenafil and tadalafil in healthy men.",
+      "year": "2010",
+      "doi": "10.1016/j.urology.2009.10.042",
+      "abstract_sha256": "b20a882735e1f90b4fb8c89b115e0c7baee07fe2a31293eeff85a23f0ee7266a"
+    },
+    "9824790": {
+      "pmid": "9824790",
+      "title": "Pharmacokinetic interaction between finasteride and terazosin, but not finasteride and doxazosin.",
+      "year": "1998",
+      "doi": "10.1177/009127009803801113",
+      "abstract_sha256": "d5682cd116d7af850a53a24a62e0b1f2febe84d1bdf838adccef986723bb8216"
+    },
+    "15540759": {
+      "pmid": "15540759",
+      "title": "Interaction between the phosphodiesterase 5 inhibitor, tadalafil and 2 alpha-blockers, doxazosin and tamsulosin in healthy normotensive men.",
+      "year": "2004",
+      "doi": "10.1097/01.ju.0000142687.75577.e4",
+      "abstract_sha256": "710182866ed9e4c467f95225f6c32324724046877a5e09282e246be9d9f90927"
+    },
+    "8491245": {
+      "pmid": "8491245",
+      "title": "The pharmacodynamics and pharmacokinetics of the combination of nifedipine and doxazosin.",
+      "year": "1993",
+      "doi": "10.1007/BF00271372",
+      "abstract_sha256": "2a2e173dcd202b4c1572c4bf493a0e4c231db8e85bc2791f535f8beb5649b873"
+    },
+    "10950401": {
+      "pmid": "10950401",
+      "title": "Clinically additive effect between doxazosin and amlodipine in the treatment of essential hypertension.",
+      "year": "2000",
+      "doi": "10.1016/s0895-7061(99)00279-4",
+      "abstract_sha256": "e6add42476ab33245bea0bfd80334e4966866d5645f05b1c84b53e8186a0b59d"
+    },
+    "23637566": {
+      "pmid": "23637566",
+      "title": "Effect of famotidine on the pharmacokinetics of apixaban, an oral direct factor Xa inhibitor.",
+      "year": "2013",
+      "doi": "10.2147/CPAA.S41999",
+      "abstract_sha256": "f89cca979be9ddd7881961391203299992926d9875a6a247f26c3e03aa0cd3ca",
+      "pmcid": "PMC3637032"
+    },
+    "23070146": {
+      "pmid": "23070146",
+      "title": "Effects of famotidine or an antacid preparation on the pharmacokinetics of nilotinib in healthy volunteers.",
+      "year": "2013",
+      "doi": "10.1007/s00280-012-1999-3",
+      "abstract_sha256": "bf90dea4fe6bd3f147ac8a714e67e870b911340c85dda33cda98dcf7f6fbf593"
+    },
+    "2565119": {
+      "pmid": "2565119",
+      "title": "A comparison of the influence of famotidine and cimetidine on phenytoin elimination and hepatic blood flow.",
+      "year": "1989",
+      "doi": "10.1111/j.1365-2125.1989.tb05338.x",
+      "abstract_sha256": "7921ab31f626d6fb2c981b17552799e409470c4a805055f8b207990ce840fe79",
+      "pmcid": "PMC1379708"
+    },
+    "2871051": {
+      "pmid": "2871051",
+      "title": "Interaction of diazepam with famotidine and cimetidine, two H2-receptor antagonists.",
+      "year": "1986",
+      "doi": "10.1002/j.1552-4604.1986.tb03527.x",
+      "abstract_sha256": "91b3a157372f3c19f9fdd10bf9c49b72d00eab6ed4434e0a8c5a9cfb077a15a0"
+    },
+    "2228341": {
+      "pmid": "2228341",
+      "title": "Lack of interaction between famotidine and warfarin.",
+      "year": "1990",
+      "doi": null,
+      "abstract_sha256": "5654478c8879cea97978aa960aac36f1ac9873f56f9cfe0e921d1c125076c785"
+    },
+    "7657856": {
+      "pmid": "7657856",
+      "title": "Controlled study of the putative interaction between famotidine and theophylline in patients with chronic obstructive pulmonary disease.",
+      "year": "1995",
+      "doi": "10.1002/j.1552-4604.1995.tb04100.x",
+      "abstract_sha256": "169ddfece12d7f377be1a39cb1a9b9ff762b0df8b2e74c61b91500f91abfac5b"
+    },
+    "9378847": {
+      "pmid": "9378847",
+      "title": "Absence of a pharmacokinetic interaction between intravenous theophylline and orally administered levofloxacin.",
+      "year": "1997",
+      "doi": "10.1002/j.1552-4604.1997.tb04362.x",
+      "abstract_sha256": "189d8421b381eb69a6dca484df4a8ea6bc2b91b99f3dcf02fc6919f9918fd7bc"
+    },
+    "9333047": {
+      "pmid": "9333047",
+      "title": "Effects of food and sucralfate on a single oral dose of 500 milligrams of levofloxacin in healthy subjects.",
+      "year": "1997",
+      "doi": "10.1128/AAC.41.10.2196",
+      "abstract_sha256": "6607b0a0e1bf955da52f7ec9298aba000024541b491678d9c943856f89c868cb",
+      "pmcid": "PMC164092"
+    },
+    "8973996": {
+      "pmid": "8973996",
+      "title": "Absence of an effect of levofloxacin on warfarin pharmacokinetics and anticoagulation in male volunteers.",
+      "year": "1996",
+      "doi": "10.1177/009127009603601111",
+      "abstract_sha256": "42f3442c1a46cf4726c07b61d239a8606c14010809b016cedda4ab25ba131492"
+    },
+    "16485913": {
+      "pmid": "16485913",
+      "title": "Pharmacokinetic interaction between levofloxacin and ciclosporin or tacrolimus in kidney transplant recipients: ciclosporin, tacrolimus and levofloxacin in renal transplantation.",
+      "year": "2006",
+      "doi": "10.2165/00003088-200645020-00003",
+      "abstract_sha256": "6ff1d8d8bec3537f5096b9c4f2965bc91a9f5fa63a918e0dc834ce67b8e2c357"
+    },
+    "21480191": {
+      "pmid": "21480191",
+      "title": "Novel evidence-based colchicine dose-reduction algorithm to predict and prevent colchicine toxicity in the presence of cytochrome P450 3A4/P-glycoprotein inhibitors.",
+      "year": "2011",
+      "doi": "10.1002/art.30389",
+      "abstract_sha256": "3407ac51b0c5807879e0f26f5782b8887241586b7ca8bb39ca2d1f7667e246b5"
+    },
+    "16034047": {
+      "pmid": "16034047",
+      "title": "Significant effect of capecitabine on the pharmacokinetics and pharmacodynamics of warfarin in patients with cancer.",
+      "year": "2005",
+      "doi": "10.1200/JCO.2005.09.129",
+      "abstract_sha256": "4cc91dd05cce6ff9d8c419198e7160ac4059f95b7124788ceff570882deac1ba"
+    },
+    "30972456": {
+      "pmid": "30972456",
+      "title": "Rabeprazole intake does not affect systemic exposure to capecitabine and its metabolites, 5'-deoxy-5-fluorocytidine, 5'-deoxy-5-fluorouridine, and 5-fluorouracil.",
+      "year": "2019",
+      "doi": "10.1007/s00280-019-03837-y",
+      "abstract_sha256": "9d25c588271a17ea6de90adb04f654b00fc998a5daef14ee5cb3c1e3c2945e5f"
+    },
+    "34656072": {
+      "pmid": "34656072",
+      "title": "Effect of the Proton Pump Inhibitor Esomeprazole on the Systemic Exposure of Capecitabine: Results of A Randomized Crossover Trial.",
+      "year": "2022",
+      "doi": "10.1002/cpt.2444",
+      "abstract_sha256": "1d5147bcd3e85542ef2f4e0ba7a99958a9b1838aee8087a7584d8825ebf631d2"
+    },
+    "7408397": {
+      "pmid": "7408397",
+      "title": "Influence of phenytoin and phenobarbital on the disposition of a single oral dose of clonazepam.",
+      "year": "1980",
+      "doi": "10.1038/clpt.1980.175",
+      "abstract_sha256": "ea1e53e617253c1bfb0b17988084b9d631f5d24adde551793af7d999af622f51"
+    },
+    "688725": {
+      "pmid": "688725",
+      "title": "Time-course of interaction between carbamazepine and clonazepam in normal man.",
+      "year": "1978",
+      "doi": "10.1002/cpt1978243316",
+      "abstract_sha256": "5d95811f8c0a37b7e3980b9e5eef4493e1086c181c47f1bbefa751575af78998"
+    },
+    "10653204": {
+      "pmid": "10653204",
+      "title": "Clonazepam and sertraline: absence of drug interaction in a multiple-dose study.",
+      "year": "2000",
+      "doi": "10.1097/00004714-200002000-00005",
+      "abstract_sha256": "35bc428d65f3270ae45a7abde0a88e0dc0ed5280f87faa5b8920a544340a9c56"
+    },
+    "1424422": {
+      "pmid": "1424422",
+      "title": "Fluoxetine impairs clearance of alprazolam but not of clonazepam.",
+      "year": "1992",
+      "doi": "10.1038/clpt.1992.175",
+      "abstract_sha256": "5335a6a195e556551e357bd4df1211a19ee42a0658b923978cf3cce41f7d5ae7"
+    },
+    "4600204": {
+      "pmid": "4600204",
+      "title": "Interaction between doxycycline and some antiepileptic drugs.",
+      "year": "1974",
+      "doi": "10.1136/bmj.2.5917.470",
+      "abstract_sha256": "802a1ad0cd4d064aff19d1e2decaf1fdff1c7d8cf16ac0e5be0f7e331d3a66ce",
+      "pmcid": "PMC1610633"
+    },
+    "21314678": {
+      "pmid": "21314678",
+      "title": "Pregabalin effect on steady-state pharmacokinetics of carbamazepine, lamotrigine, phenobarbital, phenytoin, topiramate, valproate, and tiagabine.",
+      "year": "2011",
+      "doi": "10.1111/j.1528-1167.2010.02763.x",
+      "abstract_sha256": "9328c1f9b30674f7ac3189bc9c30580e7dbce6ce691ec26428c4c88376d0ba3d"
+    },
+    "15823510": {
+      "pmid": "15823510",
+      "title": "Effect of levetiracetam on the pharmacokinetics of adjunctive antiepileptic drugs: a pooled analysis of data from randomized clinical trials.",
+      "year": "2005",
+      "doi": "10.1016/j.eplepsyres.2005.01.005",
+      "abstract_sha256": "3b3da2e22bd21d414bfbafc5b9feaf2b8b98a1422659cb23cec579044af9f346"
+    },
+    "17651416": {
+      "pmid": "17651416",
+      "title": "Lack of pharmacokinetic interaction of levetiracetam on carbamazepine, valproic acid, topiramate, and lamotrigine in children with epilepsy.",
+      "year": "2007",
+      "doi": "10.1111/j.1528-1167.2007.01201.x",
+      "abstract_sha256": "c11ad8ccc09beeca839d2448ea86c5e74f2dc9356ccc0135ae6a394aae911381"
+    },
+    "3838321": {
+      "pmid": "3838321",
+      "title": "Absorption of minocycline hydrochloride and tetracycline hydrochloride. Effect of food, milk, and iron.",
+      "year": "1985",
+      "doi": "10.1016/s0190-9622(85)80041-4",
+      "abstract_sha256": "af511b79069ec70558720978f25a52c8b3002bac903850df7058d341f985f28c"
+    },
+    "17691588": {
+      "pmid": "17691588",
+      "title": "Effect of an oral iron(III)-hydroxide polymaltose complex on tetracycline pharmacokinetics in patients with iron deficiency anemia.",
+      "year": "2007",
+      "doi": "10.1055/s-0031-1296687",
+      "abstract_sha256": "f9c5ff7aa13dede5d7259f4d344c7e381b72570e4d300f9bd01e9b18e34e0c53"
+    },
+    "7398187": {
+      "pmid": "7398187",
+      "title": "Effect of cimetidine and antacids on gastrointestinal absorption of tetracycline.",
+      "year": "1980",
+      "doi": "10.1038/clpt.1980.151",
+      "abstract_sha256": "ad7068b7c60f5730f7eee9ae747b9594e1354d406d3c4eecd059cde0ca9ed3ef"
+    },
+    "435335": {
+      "pmid": "435335",
+      "title": "Decreased tetracycline bioavailability caused by a bismuth subsalicylate antidiarrheal mixture.",
+      "year": "1979",
+      "doi": "10.1002/jps.2600680518",
+      "abstract_sha256": "ff0bc0159eb136c370afc1c122f5f0d3520ed4b25985dde40c6c1211d90fd358"
+    },
+    "2350534": {
+      "pmid": "2350534",
+      "title": "Lowering of theophylline clearance by isoniazid in slow and rapid acetylators.",
+      "year": "1990",
+      "doi": "10.1111/j.1365-2125.1990.tb03681.x",
+      "abstract_sha256": "beeafe96df7a2702ea2be0eccaef9f4efc5ace917958b4482349ecc47e8aa049",
+      "pmcid": "PMC1380157"
+    },
+    "2049229": {
+      "pmid": "2049229",
+      "title": "Inhibition of the metabolism of paracetamol by isoniazid.",
+      "year": "1991",
+      "doi": "10.1111/j.1365-2125.1991.tb05501.x",
+      "abstract_sha256": "7b49e7ccadc25798874d56b1c82ae1336a5935859ec24f6c313278646c39d67a",
+      "pmcid": "PMC1368379"
+    },
+    "6140941": {
+      "pmid": "6140941",
+      "title": "Differential effect of isoniazid on triazolam oxidation and oxazepam conjugation.",
+      "year": "1983",
+      "doi": "10.1111/j.1365-2125.1983.tb02256.x",
+      "abstract_sha256": "fc5e693c21264a44f738116f2a0a795a84cdd8d17df0e60080c4dc3761dd8fe2",
+      "pmcid": "PMC1428351"
+    },
+    "7447424": {
+      "pmid": "7447424",
+      "title": "Effect of prednisolone and rifampin on isoniazid metabolism in slow and rapid inactivators of isoniazid.",
+      "year": "1980",
+      "doi": "10.1128/AAC.18.5.661",
+      "abstract_sha256": "62e811f227687cec7cf9c27b2bd49b358630c046902ac129b6c0f65b55ee84b9",
+      "pmcid": "PMC284072"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "propafenone",
+        "metoprolol"
+      ],
+      "searches": [
+        "r8-propafenone"
+      ],
+      "findings": [
+        {
+          "pmid": "3620296",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "steady-state metoprolol levels and beta blockade",
+          "direction": "increased",
+          "observation": "四名患者加用 propafenone 後 metoprolol 穩態血中濃度增為 2 至 5 倍。另在健康人單次口服 150 mg 與 metoprolol 50 mg 時，後者口服清除率約減半且阻斷作用延長。反向未見 propafenone 濃度改變。",
+          "pathways": [],
+          "measurements": {
+            "patient_n": 4.0,
+            "min_fold": 2.0,
+            "max_fold": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "quinidine",
+        "propafenone"
+      ],
+      "searches": [
+        "r8-propafenone"
+      ],
+      "findings": [
+        {
+          "pmid": "2719900",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "parent and hydroxy metabolite by phenotype",
+          "direction": "mixed",
+          "observation": "七名快速代謝者合用 quinidine 抑制羥化，穩態原形藥均值 408 升至 1096 ng/mL，5-羥基代謝物 242 降至 125 ng/mL，口服清除率減少 58%。心電圖及心律不整頻率未變。兩名慢代謝者濃度未變。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "extensive_n": 7.0,
+            "poor_n": 2.0,
+            "parent_before_ng_ml": 408.0,
+            "parent_after_ng_ml": 1096.0,
+            "clearance_drop_pct": 58.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluoxetine",
+        "propafenone"
+      ],
+      "searches": [
+        "r8-propafenone"
+      ],
+      "findings": [
+        {
+          "pmid": "10579479",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "enantiomer exposure after fluoxetine",
+          "direction": "increased",
+          "observation": "九名健康華人先用 fluoxetine 20 mg 每日十天，單次口服 propafenone 400 mg。兩個對映體的峰值、半衰期及 AUC∞ 均上升。右美沙芬表型試驗顯示 CYP2D6 抑制，代謝比值不能當作暴露倍數。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "n": 9.0,
+            "fluoxetine_daily_mg": 20.0,
+            "days": 10.0,
+            "propafenone_mg": 400.0,
+            "probe_before": 0.028,
+            "probe_after": 0.08
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "propafenone",
+        "lidocaine"
+      ],
+      "searches": [
+        "r8-propafenone"
+      ],
+      "findings": [
+        {
+          "pmid": "8422740",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "infused lidocaine AUC",
+          "direction": "increased",
+          "observation": "12 名男性中 11 名快速代謝者分析藥動。propafenone 225 mg 每八小時先用四天並持續至 lidocaine 2 mg/kg/h 輸注 22 小時。AUC 由 76.3 升至 81.7 µg·h/mL，清除率由 10.27 降至 9.53 mL/min/kg，中樞症狀增加。",
+          "pathways": [],
+          "measurements": {
+            "pk_n": 11.0,
+            "auc_alone": 76.3,
+            "auc_combined": 81.7,
+            "infusion_hours": 22.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "propafenone",
+        "warfarin"
+      ],
+      "searches": [
+        "r8-propafenone"
+      ],
+      "findings": [
+        {
+          "pmid": "3621785",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "warfarin concentration and prothrombin time",
+          "direction": "increased",
+          "observation": "健康男性分別單用各一週後併用一週，warfarin 清除率下降，平均穩態血漿濃度上升 38%，凝血酶原時間延長。未見反向藥動影響。",
+          "pathways": [],
+          "measurements": {
+            "combined_days": 7.0,
+            "steady_state_increase_pct": 38.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "腎清除率是否下降尚有差異。血中濃度、尿排出量及總清除率無法個別判定腎臟機制。",
+        "next_step": "核對各研究腎功能基線、尿液採集區間及腎外清除，追查相同途徑的穩態對照。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "discordant_results",
+        "contexts": {
+          "2911842": "十名住院心律不整患者用 digoxin 每日 0.25 mg，併 propafenone 每日 600 mg 一週，腎清除率下降 31.7%。",
+          "3732716": "健康人單次口服，峰值增加而腎清除率未變。",
+          "2708548": "靜注後高劑量組總清除率下降，腎清除率未見顯著變化。"
+        },
+        "variables": [
+          "腎功能及病情",
+          "單次口服、靜注或穩態",
+          "propafenone 劑量"
+        ],
+        "uncertainty": "腎清除率是否下降尚有差異。血中濃度、尿排出量及總清除率無法個別判定腎臟機制。"
+      },
+      "pair": [
+        "digoxin",
+        "propafenone"
+      ],
+      "searches": [
+        "r8-propafenone"
+      ],
+      "findings": [
+        {
+          "pmid": "2911842",
+          "design": "human_pk",
+          "relation": "different_endpoint",
+          "endpoint": "digoxin serum concentration and clearance",
+          "direction": "increased",
+          "observation": "Serum concentration rose from 0.97 to 1.54 ng/mL. Clearance fell. This study does not verify the label AUC range.",
+          "pathways": []
+        },
+        {
+          "pmid": "3732716",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "digoxin peak and urinary recovery",
+          "direction": "increased",
+          "observation": "八名健康男性比較單次口服 digoxin 0.5 mg，合用 propafenone 150 mg 每日四次，峰值 3.07 升至 4.30 ng/mL，尿回收量 203.5 升至 277.7 µg，腎清除率未見變化。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "peak_before_ng_ml": 3.07,
+            "peak_with_ng_ml": 4.3
+          }
+        },
+        {
+          "pmid": "2708548",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "intravenous digoxin total and renal clearance",
+          "direction": "mixed",
+          "observation": "propafenone 每八小時 150 或 300 mg 用七天後靜注 digoxin。總清除率由 2.45 降至 2.17 或 1.92 mL/min/kg，僅較高劑量達顯著，腎清除率及半衰期無顯著變化。",
+          "pathways": [],
+          "measurements": {
+            "control_ml_min_kg": 2.45,
+            "low_ml_min_kg": 2.17,
+            "high_ml_min_kg": 1.92
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "paroxetine",
+        "nebivolol"
+      ],
+      "searches": [
+        "r8-nebivolol"
+      ],
+      "findings": [
+        {
+          "pmid": "24845234",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "parent and active hydroxy metabolite exposure",
+          "direction": "increased",
+          "observation": "23 名健康人開放兩期研究，先用 paroxetine 每日 20 至 40 mg 六天，之後 20 mg 併 nebivolol 5 mg。相對單用，原形藥與活性羥化代謝物 AUC∞ 分別為 6.1 與 5.7 倍，靜息血壓及心率差異不顯著。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "n": 23.0,
+            "parent_fold": 6.1,
+            "metabolite_fold": 5.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "bupropion",
+        "nebivolol"
+      ],
+      "searches": [
+        "r8-nebivolol"
+      ],
+      "findings": [
+        {
+          "pmid": "27300331",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "parent and hydroxylated metabolite exposure",
+          "direction": "increased",
+          "observation": "健康人非隨機兩期研究，bupropion 預處理七天後 300 mg 併單次 nebivolol 5 mg，原形藥及活性羥化代謝物暴露分別為 7.2 與 4 倍，未見靜息血壓或心率顯著差異。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "days": 7.0,
+            "parent_fold": 7.2,
+            "metabolite_fold": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "nebivolol"
+      ],
+      "searches": [
+        "r8-nebivolol"
+      ],
+      "findings": [
+        {
+          "pmid": "9131955",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "unchanged nebivolol AUC",
+          "direction": "increased",
+          "observation": "12 名健康人隨機交叉。單次 nebivolol 5 mg 前 24 至後 48 小時給 cimetidine 400 mg 每日兩次，代謝受抑，原形藥 AUC 均值由 7.76 升至 11.50 ng·h/mL。未見一致藥效差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "auc_placebo": 7.76,
+            "auc_combined": 11.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ranitidine",
+        "nebivolol"
+      ],
+      "searches": [
+        "r8-nebivolol"
+      ],
+      "findings": [
+        {
+          "pmid": "9131955",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "nebivolol kinetics after ranitidine",
+          "direction": "no_significant_change",
+          "observation": "12 名健康人隨機交叉，單次 nebivolol 5 mg 前 24 至後 48 小時用 ranitidine 150 mg 每日兩次，藥動無顯著差異，血壓、心率與運動指標未見一致變化。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "ranitidine_mg": 150.0,
+            "nebivolol_mg": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "bisoprolol"
+      ],
+      "searches": [
+        "r8-bisoprolol"
+      ],
+      "findings": [
+        {
+          "pmid": "2877885",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state bisoprolol kinetics",
+          "direction": "no_significant_change",
+          "observation": "六名健康人三階段研究，bisoprolol 每日 10 mg 單用七天與併 cimetidine 400 mg 每日三次七天比較，未見顯著藥動變化。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "cimetidine_mg": 400.0,
+            "days": 7.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "bisoprolol"
+      ],
+      "searches": [
+        "r8-bisoprolol"
+      ],
+      "findings": [
+        {
+          "pmid": "2877885",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state bisoprolol AUC",
+          "direction": "decreased",
+          "observation": "六名健康人每日 bisoprolol 10 mg 併 rifampin 每日 600 mg 十四天。給藥間隔 AUC 由 597 降至 397 ng·h/mL，清除率由 15.8 升至 23.8 L/h，與酵素誘導相符。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "days": 14.0,
+            "auc_before": 597.0,
+            "auc_with": 397.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydrochlorothiazide",
+        "bisoprolol"
+      ],
+      "searches": [
+        "r8-bisoprolol"
+      ],
+      "findings": [
+        {
+          "pmid": "8018001",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "additional reduction in blood pressure",
+          "direction": "increased",
+          "observation": "512 人十二週雙盲隨機析因試驗，各受試劑量降壓作用相加。bisoprolol 2.5 mg 加 hydrochlorothiazide 6.25 mg 組有 61% 舒張壓低於 90 mmHg，無法推算事件率。",
+          "pathways": [],
+          "measurements": {
+            "n": 512.0,
+            "weeks": 12.0,
+            "dbp_below_90_pct": 61.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydrochlorothiazide",
+        "enalapril"
+      ],
+      "searches": [
+        "r8-enalapril"
+      ],
+      "findings": [
+        {
+          "pmid": "2832575",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "additional antihypertensive response",
+          "direction": "increased",
+          "observation": "21 人完成四期雙盲交叉試驗，每期四週。enalapril 10 mg 及 hydrochlorothiazide 25 mg 均每日兩次，併用降壓作用符合兩者相加。",
+          "pathways": [],
+          "measurements": {
+            "n": 21.0,
+            "period_weeks": 4.0,
+            "enalapril_mg": 10.0,
+            "hctz_mg": 25.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "atenolol",
+        "enalapril"
+      ],
+      "searches": [
+        "r8-enalapril"
+      ],
+      "findings": [
+        {
+          "pmid": "2832575",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "attenuation of expected additive hypotensive response",
+          "direction": "decreased",
+          "observation": "另一試驗 16 人完成，每日 enalapril 20 mg 與 atenolol 50 mg。合用仍降壓，與完全相加的預期相比少約 30 至 50%，不能解讀成血壓降幅。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "attenuation_low_pct": 30.0,
+            "attenuation_high_pct": 50.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "losartan",
+        "enalapril"
+      ],
+      "searches": [
+        "r8-enalapril"
+      ],
+      "findings": [
+        {
+          "pmid": "11431176",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "proteinuria during combined blockade",
+          "direction": "decreased",
+          "observation": "血壓正常且有蛋白尿者隨機起始單方 enalapril 每日 10 mg 或 losartan 每日 50 mg，後續合用及各自與合併倍量。合用降低蛋白尿較多，與動態血壓相關。未能據此判定安全性。",
+          "pathways": [],
+          "measurements": {
+            "enalapril_start_mg": 10.0,
+            "losartan_start_mg": 50.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aspirin",
+        "enalapril"
+      ],
+      "searches": [
+        "r8-enalapril"
+      ],
+      "findings": [
+        {
+          "pmid": "10480471",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "blood pressure during chronic enalapril therapy",
+          "direction": "no_significant_change",
+          "observation": "七名穩定用 enalapril 至少十二週的高血壓患者，比較安慰劑、aspirin 每日 81 或 325 mg 各兩週，洗除兩週。血壓未見改變。不能套用到心衰竭急性血流動力。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "low_mg": 81.0,
+            "high_mg": 325.0,
+            "weeks": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydrochlorothiazide",
+        "captopril"
+      ],
+      "searches": [
+        "r8-captopril"
+      ],
+      "findings": [
+        {
+          "pmid": "3034318",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "free and total captopril kinetics",
+          "direction": "no_significant_change",
+          "observation": "中度高血壓且腎功能正常，captopril 50 mg 單用七人、hydrochlorothiazide 25 mg 單用十人、併用八人。首日與第 45 天測游離及總量等，兩藥藥動影響小。",
+          "pathways": [],
+          "measurements": {
+            "combined_n": 8.0,
+            "last_day": 45.0,
+            "captopril_mg": 50.0,
+            "hctz_mg": 25.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aspirin",
+        "captopril"
+      ],
+      "searches": [
+        "r8-captopril"
+      ],
+      "findings": [
+        {
+          "pmid": "1304414",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "creatinine clearance and renal plasma flow",
+          "direction": "no_significant_change",
+          "observation": "十名心衰竭患者平均 77.6 歲，四天內 captopril 調到每日最高 75 mg，第五天加 aspirin 每日 250 mg。第 0、4、9 天群體肌酸酐清除率與腎血漿流量未見顯著改變，個別患者清除率進一步下降。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "mean_age": 77.6,
+            "aspirin_mg": 250.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "captopril"
+      ],
+      "searches": [
+        "r8-captopril-effects"
+      ],
+      "findings": [
+        {
+          "pmid": "7026199",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "attenuation of captopril blood pressure response",
+          "direction": "decreased",
+          "observation": "13 名高血壓患者低鈉飲食（每日 30 mEq）時，先用 indomethacin 每日 150 mg 三天，單次口服 captopril 100 mg 的降壓反應受抑，尿 PGE2 未見原本上升。提示前列腺素參與，低腎素組較明顯。",
+          "pathways": [],
+          "measurements": {
+            "n": 13.0,
+            "diet_sodium_meq_day": 30.0,
+            "captopril_mg": 100.0,
+            "indomethacin_mg_day": 150.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "captopril",
+        "furosemide"
+      ],
+      "searches": [
+        "r8-captopril-effects"
+      ],
+      "findings": [
+        {
+          "pmid": "1638713",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "acute natriuretic response by captopril dose",
+          "direction": "mixed",
+          "observation": "十名慢性心衰竭患者隨機雙盲。相對安慰劑，captopril 1 mg 增強口服 furosemide 排鈉反應，25 mg 則略減弱並降低腎絲球過濾率。血管張力素及腎小管機制仍屬假說。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "low_mg": 1.0,
+            "high_mg": 25.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "omeprazole",
+        "dipyridamole"
+      ],
+      "searches": [
+        "r8-dipyridamole-clinical"
+      ],
+      "findings": [
+        {
+          "pmid": "23532686",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "extended-release dipyridamole steady-state AUC",
+          "direction": "no_significant_change",
+          "observation": "60 名健康人開放隨機交叉。omeprazole 每日 80 mg 先用七天，再併 aspirin 25 mg 與緩釋 dipyridamole 200 mg 複方每日兩次七天。相對複方單用，穩態 AUC₀₋₁₂ 比值 96.38%（90% CI 90.96 至 102.13%）。限此製劑。",
+          "pathways": [],
+          "measurements": {
+            "n": 60.0,
+            "auc_ratio": 0.9638,
+            "lower90": 0.9096,
+            "upper90": 1.0213
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dipyridamole",
+        "adenosine"
+      ],
+      "searches": [
+        "r8-dipyridamole-clinical"
+      ],
+      "findings": [
+        {
+          "pmid": "4076356",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "bronchoconstriction during adenosine challenge",
+          "direction": "increased",
+          "observation": "六名過敏性氣喘患者及六名健康人，靜脈輸注 dipyridamole 50 mg 共 50 分鐘。氣喘組誘發 FEV1 降低 20% 的 adenosine 濃度由 0.48 降至 0.37 mg/mL，健康人未觀察到相同反應。限支氣管激發試驗。",
+          "pathways": [],
+          "measurements": {
+            "asthma_n": 6.0,
+            "healthy_n": 6.0,
+            "pc20_before_mg_ml": 0.48,
+            "pc20_after_mg_ml": 0.37
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dipyridamole",
+        "epoprostenol"
+      ],
+      "searches": [
+        "r8-dipyridamole-clinical"
+      ],
+      "findings": [
+        {
+          "pmid": "6337004",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "cardiovascular response to prostacyclin infusion",
+          "direction": "no_significant_change",
+          "observation": "健康人比較 dipyridamole 每日 400 mg 三天與安慰劑後輸注 PGI2 每分鐘 2、4、6、8 ng/kg。心率、血壓等輸注反應未見明顯協同。dipyridamole 已改變基線出血時間，不能推論出血安全性。",
+          "pathways": [],
+          "measurements": {
+            "dipyridamole_daily_mg": 400.0,
+            "days": 3.0,
+            "peak_ng_kg_min": 8.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sildenafil",
+        "silodosin"
+      ],
+      "searches": [
+        "r8-silodosin"
+      ],
+      "findings": [
+        {
+          "pmid": "20080287",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "blood pressure and orthostatic response",
+          "direction": "mixed",
+          "observation": "22 名健康男性用 silodosin 8 mg 共 21 天，第 7、14、21 天隨機交叉單次加藥或安慰劑。sildenafil 100 mg 稍降低血壓，姿勢改變時血壓及心率差異不顯著。陽性姿勢測試 57 次對安慰劑 53 次，為次數而非人數。",
+          "pathways": [],
+          "measurements": {
+            "n": 22.0,
+            "single_mg": 100.0,
+            "positive_tests": 57.0,
+            "placebo_positive_tests": 53.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tadalafil",
+        "silodosin"
+      ],
+      "searches": [
+        "r8-silodosin"
+      ],
+      "findings": [
+        {
+          "pmid": "20080287",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "blood pressure and orthostatic response",
+          "direction": "mixed",
+          "observation": "22 名健康男性用 silodosin 8 mg 共 21 天，第 7、14、21 天隨機交叉單次加藥或安慰劑。tadalafil 20 mg 稍降低血壓，姿勢改變時血壓及心率差異不顯著。陽性姿勢測試 59 次對安慰劑 53 次，為次數而非人數。",
+          "pathways": [],
+          "measurements": {
+            "n": 22.0,
+            "single_mg": 20.0,
+            "positive_tests": 59.0,
+            "placebo_positive_tests": 53.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "finasteride",
+        "doxazosin"
+      ],
+      "searches": [
+        "r8-doxazosin"
+      ],
+      "findings": [
+        {
+          "pmid": "9824790",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "reciprocal steady-state kinetics",
+          "direction": "no_significant_change",
+          "observation": "90 名男性六組隨機研究。finasteride 與 doxazosin 合用時，兩者峰值與 AUC₀₋₂₄ 均未見顯著差異。勿套用到其他 α 阻斷劑。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 90.0,
+            "arms": 6.0,
+            "auc_hours": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tadalafil",
+        "doxazosin"
+      ],
+      "searches": [
+        "r8-doxazosin"
+      ],
+      "findings": [
+        {
+          "pmid": "15540759",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "maximum fall in standing systolic pressure",
+          "direction": "increased",
+          "observation": "18 人交叉試驗，doxazosin 8 mg 加 tadalafil 20 mg 相對加安慰劑，站姿收縮壓最大降幅平均多 9.8 mmHg，低於 85 mmHg 比例 28% 對 6%。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "doxazosin_mg": 8.0,
+            "tadalafil_mg": 20.0,
+            "difference_mmhg": 9.8,
+            "combined_pct": 28.0,
+            "placebo_pct": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nifedipine",
+        "doxazosin"
+      ],
+      "searches": [
+        "r8-doxazosin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "8491245",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "standing blood pressure on combination",
+          "direction": "decreased",
+          "observation": "12 名血壓正常男性單盲，nifedipine 20 mg 及 doxazosin 2 mg 分別先單用後合用。兩組站姿均壓由 122/66、116/68 變為 108/61、112/62 mmHg。藥動未見顯著交互作用。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "nifedipine_mg": 20.0,
+            "doxazosin_mg": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "amlodipine",
+        "doxazosin"
+      ],
+      "searches": [
+        "r8-doxazosin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "10950401",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "blood pressure on reduced dose combination",
+          "direction": "decreased",
+          "observation": "75 名高血壓患者隨機雙盲交叉，各期六週，減量合用 amlodipine 5 mg 與 doxazosin 2 mg 較單用 10 或 4 mg 進一步降壓。第二期高血壓亞組達標比例由 78% 升至 94%。不能推算等量併用效應。",
+          "pathways": [],
+          "measurements": {
+            "n": 75.0,
+            "weeks": 6.0,
+            "monotherapy_target_pct": 78.0,
+            "combination_target_pct": 94.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "famotidine",
+        "apixaban"
+      ],
+      "searches": [
+        "r8-famotidine"
+      ],
+      "findings": [
+        {
+          "pmid": "23637566",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "apixaban exposure after acid suppression",
+          "direction": "no_significant_change",
+          "observation": "18 名健康人隨機交叉，口服 apixaban 10 mg 前三小時給 famotidine 40 mg。峰值及 AUC∞ 幾何均值比為 0.978、1.007，90% 信賴區間均在 0.80 至 1.25。與溶解度不受 pH 影響相符。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "cmax_ratio": 0.978,
+            "auc_ratio": 1.007,
+            "interval_h": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "famotidine",
+        "nilotinib"
+      ],
+      "searches": [
+        "r8-famotidine"
+      ],
+      "findings": [
+        {
+          "pmid": "23070146",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "nilotinib AUC with separated dosing",
+          "direction": "no_significant_change",
+          "observation": "52 人隨機交叉，famotidine 20 mg 每日兩次三天，於單次 nilotinib 400 mg 前十與後兩小時錯開。AUC∞ 比值 0.911（90% CI 0.798 至 1.039），未達顯著，區間下界略低於 0.8。不可推至同時服用。",
+          "pathways": [],
+          "measurements": {
+            "n": 52.0,
+            "auc_ratio": 0.911,
+            "lower90": 0.798,
+            "upper90": 1.039
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "famotidine",
+        "phenytoin"
+      ],
+      "searches": [
+        "r8-famotidine"
+      ],
+      "findings": [
+        {
+          "pmid": "2565119",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single-dose phenytoin disposition",
+          "direction": "no_significant_change",
+          "observation": "十名健康人分期交叉，口服 phenytoin 100 mg，比較單用與使用 famotidine 期間的藥動，未見改變。同試驗 cimetidine 降低清除率，不能套用全類。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "phenytoin_mg": 100.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "famotidine",
+        "diazepam"
+      ],
+      "searches": [
+        "r8-famotidine"
+      ],
+      "findings": [
+        {
+          "pmid": "2871051",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "intravenous diazepam clearance",
+          "direction": "no_significant_change",
+          "observation": "11 名健康男性用 famotidine 40 mg 每日兩次，靜注 diazepam 10 mg 後追蹤七天。合用與對照清除率皆 0.28 mL/min/kg，半衰期 53 對 55 小時，差異不顯著。",
+          "pathways": [],
+          "measurements": {
+            "n": 11.0,
+            "half_with_h": 53.0,
+            "half_alone_h": 55.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "famotidine",
+        "warfarin"
+      ],
+      "searches": [
+        "r8-famotidine"
+      ],
+      "findings": [
+        {
+          "pmid": "2228341",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "warfarin response and reciprocal famotidine half-life",
+          "direction": "mixed",
+          "observation": "八名健康男性使用低於治療量的 warfarin（平均每日 4 mg），加 famotidine 每日 40 mg 七天。凝血試驗及總 warfarin 穩態濃度未變。反向 famotidine 半衰期由 2.58 延長至 2.96 小時，AUC 未變。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "famotidine_alone_h": 2.58,
+            "famotidine_with_h": 2.96
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "famotidine",
+        "theophylline"
+      ],
+      "searches": [
+        "r8-famotidine"
+      ],
+      "findings": [
+        {
+          "pmid": "7657856",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "intravenous theophylline disposition in COPD",
+          "direction": "no_significant_change",
+          "observation": "慢性阻塞性肺病患者開放隨機三期交叉，famotidine 每日 80 mg 共 19 劑，第 17 劑後輸注 theophylline 5 mg/kg 三十分鐘。相較安慰劑未見顯著藥動差異。",
+          "pathways": [],
+          "measurements": {
+            "daily_mg": 80.0,
+            "doses": 19.0,
+            "theophylline_mg_kg": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "levofloxacin",
+        "theophylline"
+      ],
+      "searches": [
+        "r8-levofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "9378847",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "intravenous theophylline exposure",
+          "direction": "no_significant_change",
+          "observation": "健康男性隨機交叉，14 人完成。口服 levofloxacin 500 mg 每十二小時至穩態，單次靜注 theophylline 4.5 mg/kg。合用及安慰劑組 AUC∞ 為 124 及 126 µg·h/mL，差異不顯著。",
+          "pathways": [],
+          "measurements": {
+            "completed": 14.0,
+            "auc_with": 124.0,
+            "auc_placebo": 126.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sucralfate",
+        "levofloxacin"
+      ],
+      "searches": [
+        "r8-levofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "9333047",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "levofloxacin absorption with separated administration",
+          "direction": "no_significant_change",
+          "observation": "24 名健康人隨機三期交叉。空腹單次口服 levofloxacin 500 mg 兩小時後才使用 sucralfate，AUC∞ 47.9 對空腹單用 50.5 µg·h/mL。未見明顯影響，無法推定同時服藥的螯合程度。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "interval_hours": 2.0,
+            "auc_with": 47.9,
+            "auc_alone": 50.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "levofloxacin",
+        "warfarin"
+      ],
+      "searches": [
+        "r8-levofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "8973996",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "single warfarin dose kinetics and prothrombin time",
+          "direction": "no_significant_change",
+          "observation": "16 名健康男性雙盲安慰劑交叉，levofloxacin 500 mg 每日兩次期間單次口服 warfarin sodium 30 mg，追蹤六天。兩對映體藥動及校正基線後凝血酶原時間未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "days": 6.0,
+            "warfarin_mg": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "levofloxacin",
+        "cyclosporine"
+      ],
+      "searches": [
+        "r8-levofloxacin-kidney"
+      ],
+      "findings": [
+        {
+          "pmid": "16485913",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "immunosuppressant exposure in kidney graft recipients",
+          "direction": "increased",
+          "observation": "腎移植患者使用 cyclosporine 微乳劑，比較 levofloxacin 前及治療第六天，平均 AUC 約上升 25%。作者提出代謝部分受抑，摘要未提供此組獨立精確比值，不能外推毒性發生率。",
+          "pathways": [],
+          "measurements": {
+            "day": 6.0,
+            "approx_auc_increase_pct": 25.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "levofloxacin",
+        "tacrolimus"
+      ],
+      "searches": [
+        "r8-levofloxacin-kidney"
+      ],
+      "findings": [
+        {
+          "pmid": "16485913",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "immunosuppressant exposure in kidney graft recipients",
+          "direction": "increased",
+          "observation": "腎移植患者使用 tacrolimus，比較 levofloxacin 前及治療第六天，平均 AUC 約上升 25%。作者提出代謝部分受抑，摘要未提供此組獨立精確比值，不能外推毒性發生率。",
+          "pathways": [],
+          "measurements": {
+            "day": 6.0,
+            "approx_auc_increase_pct": 25.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cyclosporine",
+        "colchicine"
+      ],
+      "searches": [
+        "r8-colchicine"
+      ],
+      "findings": [
+        {
+          "pmid": "21480191",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "colchicine peak and total exposure with inhibitor",
+          "direction": "increased",
+          "observation": "七個獨立開放固定順序兩期研究之 cyclosporine 試驗。colchicine 每期單次 0.6 mg，洗除至少十四天。合用與單用之峰值及 AUC∞ 比均大於 125%，為摘要下界，未分離 CYP3A4 與 P-gp 抑制貢獻。",
+          "pathways": [
+            "CYP3A4",
+            "ABCB1"
+          ],
+          "measurements": {
+            "colchicine_mg": 0.6,
+            "minimum_washout_days": 14.0,
+            "reported_threshold_pct": 125.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketoconazole",
+        "colchicine"
+      ],
+      "searches": [
+        "r8-colchicine"
+      ],
+      "findings": [
+        {
+          "pmid": "21480191",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "colchicine peak and total exposure with inhibitor",
+          "direction": "increased",
+          "observation": "七個獨立開放固定順序兩期研究之 ketoconazole 試驗。colchicine 每期單次 0.6 mg，洗除至少十四天。合用與單用之峰值及 AUC∞ 比均大於 125%，為摘要下界，未分離 CYP3A4 與 P-gp 抑制貢獻。",
+          "pathways": [
+            "CYP3A4",
+            "ABCB1"
+          ],
+          "measurements": {
+            "colchicine_mg": 0.6,
+            "minimum_washout_days": 14.0,
+            "reported_threshold_pct": 125.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ritonavir",
+        "colchicine"
+      ],
+      "searches": [
+        "r8-colchicine"
+      ],
+      "findings": [
+        {
+          "pmid": "21480191",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "colchicine peak and total exposure with inhibitor",
+          "direction": "increased",
+          "observation": "七個獨立開放固定順序兩期研究之 ritonavir 試驗。colchicine 每期單次 0.6 mg，洗除至少十四天。合用與單用之峰值及 AUC∞ 比均大於 125%，為摘要下界，未分離 CYP3A4 與 P-gp 抑制貢獻。",
+          "pathways": [
+            "CYP3A4",
+            "ABCB1"
+          ],
+          "measurements": {
+            "colchicine_mg": 0.6,
+            "minimum_washout_days": 14.0,
+            "reported_threshold_pct": 125.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clarithromycin",
+        "colchicine"
+      ],
+      "searches": [
+        "r8-colchicine"
+      ],
+      "findings": [
+        {
+          "pmid": "21480191",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "colchicine peak and total exposure with inhibitor",
+          "direction": "increased",
+          "observation": "七個獨立開放固定順序兩期研究之 clarithromycin 試驗。colchicine 每期單次 0.6 mg，洗除至少十四天。合用與單用之峰值及 AUC∞ 比均大於 125%，為摘要下界，未分離 CYP3A4 與 P-gp 抑制貢獻。",
+          "pathways": [
+            "CYP3A4",
+            "ABCB1"
+          ],
+          "measurements": {
+            "colchicine_mg": 0.6,
+            "minimum_washout_days": 14.0,
+            "reported_threshold_pct": 125.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "verapamil",
+        "colchicine"
+      ],
+      "searches": [
+        "r8-colchicine"
+      ],
+      "findings": [
+        {
+          "pmid": "21480191",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "colchicine peak and total exposure with inhibitor",
+          "direction": "increased",
+          "observation": "七個獨立開放固定順序兩期研究之 verapamil 緩釋劑型 試驗。colchicine 每期單次 0.6 mg，洗除至少十四天。合用與單用之峰值及 AUC∞ 比均大於 125%，為摘要下界，未分離 CYP3A4 與 P-gp 抑制貢獻。",
+          "pathways": [
+            "CYP3A4",
+            "ABCB1"
+          ],
+          "measurements": {
+            "colchicine_mg": 0.6,
+            "minimum_washout_days": 14.0,
+            "reported_threshold_pct": 125.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "diltiazem",
+        "colchicine"
+      ],
+      "searches": [
+        "r8-colchicine"
+      ],
+      "findings": [
+        {
+          "pmid": "21480191",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "colchicine peak and total exposure with inhibitor",
+          "direction": "increased",
+          "observation": "七個獨立開放固定順序兩期研究之 diltiazem 緩釋劑型 試驗。colchicine 每期單次 0.6 mg，洗除至少十四天。合用與單用之峰值及 AUC∞ 比均大於 125%，為摘要下界，未分離 CYP3A4 與 P-gp 抑制貢獻。",
+          "pathways": [
+            "CYP3A4",
+            "ABCB1"
+          ],
+          "measurements": {
+            "colchicine_mg": 0.6,
+            "minimum_washout_days": 14.0,
+            "reported_threshold_pct": 125.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "capecitabine",
+        "warfarin"
+      ],
+      "searches": [
+        "r8-capecitabine"
+      ],
+      "findings": [
+        {
+          "pmid": "16034047",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "S-warfarin exposure and INR",
+          "direction": "increased",
+          "observation": "四名晚期或轉移癌患者完成，療程前及第三週期第 61 天各單次口服 warfarin 20 mg。S 型 AUC∞ 升 57%，半衰期延長 51%，R 型未見顯著變化。基線校正 INR 曲線下面積為 2.8 倍，部分人使用維生素 K 可能低估反應。",
+          "pathways": [],
+          "measurements": {
+            "n": 4.0,
+            "s_auc_increase_pct": 57.0,
+            "s_half_life_increase_pct": 51.0,
+            "inr_auc_ratio": 2.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rabeprazole",
+        "capecitabine"
+      ],
+      "searches": [
+        "r8-capecitabine"
+      ],
+      "findings": [
+        {
+          "pmid": "30972456",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "dose-normalized capecitabine and metabolite exposure",
+          "direction": "no_significant_change",
+          "observation": "大腸直腸癌患者非隨機前瞻比較，五人先用 rabeprazole 每日 20 mg 至少一週，九人對照。間隔一小時給首劑 capecitabine 1000 mg/m²，原形及三代謝物劑量校正 AUC 差異不顯著。不能推論療效。",
+          "pathways": [],
+          "measurements": {
+            "treated_n": 5.0,
+            "control_n": 9.0,
+            "interval_hours": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "esomeprazole",
+        "capecitabine"
+      ],
+      "searches": [
+        "r8-capecitabine-ppi"
+      ],
+      "findings": [
+        {
+          "pmid": "34656072",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "capecitabine AUC and half-life",
+          "direction": "mixed",
+          "observation": "22 名可評估癌症患者隨機交叉。提前三小時給 esomeprazole，對單用 capecitabine 的 AUC∞ 差為 +18.9%（95% CI −10 至 57%，未顯著），半衰期中位數由 0.46 延至 0.63 小時。未證實抑酸降低暴露，不能推論腫瘤結果。",
+          "pathways": [],
+          "measurements": {
+            "n": 22.0,
+            "change_pct": 18.9,
+            "lower95_pct": -10.0,
+            "upper95_pct": 57.0,
+            "half_alone_h": 0.46,
+            "half_with_h": 0.63
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "phenytoin",
+        "clonazepam"
+      ],
+      "searches": [
+        "r8-clonazepam"
+      ],
+      "findings": [
+        {
+          "pmid": "7408397",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single-dose clonazepam clearance",
+          "direction": "increased",
+          "observation": "八人使用 phenytoin 每日 4.3 mg/kg 十九天前後，各口服 clonazepam 0.03 mg/kg，清除率升 46 至 58%，半衰期短 31%。蛋白結合無顯著差異，與代謝誘導相符。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "min_increase_pct": 46.0,
+            "max_increase_pct": 58.0,
+            "half_life_drop_pct": 31.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "phenobarbital",
+        "clonazepam"
+      ],
+      "searches": [
+        "r8-clonazepam"
+      ],
+      "findings": [
+        {
+          "pmid": "7408397",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single-dose clonazepam clearance",
+          "direction": "increased",
+          "observation": "另八人先用 phenobarbital 每日 1.4 mg/kg 十九天，口服 clonazepam 0.03 mg/kg 清除率升 19 至 24%，半衰期縮短 11% 未達顯著。與代謝誘導相符。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "min_increase_pct": 19.0,
+            "max_increase_pct": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "carbamazepine",
+        "clonazepam"
+      ],
+      "searches": [
+        "r8-clonazepam"
+      ],
+      "findings": [
+        {
+          "pmid": "688725",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "clonazepam steady-state concentration",
+          "direction": "decreased",
+          "observation": "七名健康人每日 clonazepam 1 mg 共 29 天，第八天起加 carbamazepine 每日 200 mg，五至十五天達較低穩態，濃度降 19 至 37%。尿中 D-glucaric acid 增加支持酵素誘導。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "min_drop_pct": 19.0,
+            "max_drop_pct": 37.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sertraline",
+        "clonazepam"
+      ],
+      "searches": [
+        "r8-clonazepam"
+      ],
+      "findings": [
+        {
+          "pmid": "10653204",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "clonazepam kinetics and psychomotor tests",
+          "direction": "no_significant_change",
+          "observation": "13 人完成雙盲交叉，每日 clonazepam 1 mg 加 sertraline 100 mg 或安慰劑十天。原形藥藥動及主要精神動作測驗未見顯著差異，非活性代謝物半衰期降 21%。",
+          "pathways": [],
+          "measurements": {
+            "n": 13.0,
+            "days": 10.0,
+            "metabolite_half_life_drop_pct": 21.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluoxetine",
+        "clonazepam"
+      ],
+      "searches": [
+        "r8-clonazepam"
+      ],
+      "findings": [
+        {
+          "pmid": "1424422",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "clonazepam clearance and sequence-dependent absorption",
+          "direction": "mixed",
+          "observation": "男性志願者比較每日 fluoxetine 40 mg 與安慰劑，單次口服 clonazepam 1 mg 的清除率與半衰期無顯著改變。僅先給 fluoxetine 的順序吸收速率增加，兩週後仍有代謝物殘留。",
+          "pathways": [],
+          "measurements": {
+            "fluoxetine_mg": 40.0,
+            "clonazepam_mg": 1.0,
+            "washout_weeks": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "phenytoin",
+        "doxycycline"
+      ],
+      "searches": [
+        "r8-doxycycline"
+      ],
+      "findings": [
+        {
+          "pmid": "4600204",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "doxycycline elimination half-life",
+          "direction": "decreased",
+          "observation": "長期使用 phenytoin 的 7 名患者，doxycycline 平均半衰期 7.2 小時，短於九名對照的 15.1 小時。與代謝誘導相符，未驗證臨床失敗。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "control_n": 9.0,
+            "treated_h": 7.2,
+            "control_h": 15.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "carbamazepine",
+        "doxycycline"
+      ],
+      "searches": [
+        "r8-doxycycline"
+      ],
+      "findings": [
+        {
+          "pmid": "4600204",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "doxycycline elimination half-life",
+          "direction": "decreased",
+          "observation": "長期使用 carbamazepine 的 5 名患者，doxycycline 平均半衰期 8.4 小時，短於九名對照的 15.1 小時。與代謝誘導相符，未驗證臨床失敗。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "control_n": 9.0,
+            "treated_h": 8.4,
+            "control_h": 15.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pregabalin",
+        "carbamazepine"
+      ],
+      "searches": [
+        "r8-pregabalin"
+      ],
+      "findings": [
+        {
+          "pmid": "21314678",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state concentration in epilepsy trials",
+          "direction": "no_significant_change",
+          "observation": "以三項癲癇試驗實測資料作群體藥動分析，加入 pregabalin 後 carbamazepine 穩態濃度未見改變。非 tiagabine 各藥清除率估計變化範圍 −2 至 +7%，無單藥精確估計。限單方向，不能推估鎮靜。",
+          "pathways": [],
+          "measurements": {
+            "trials": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pregabalin",
+        "lamotrigine"
+      ],
+      "searches": [
+        "r8-pregabalin"
+      ],
+      "findings": [
+        {
+          "pmid": "21314678",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state concentration in epilepsy trials",
+          "direction": "no_significant_change",
+          "observation": "以三項癲癇試驗實測資料作群體藥動分析，加入 pregabalin 後 lamotrigine 穩態濃度未見改變。非 tiagabine 各藥清除率估計變化範圍 −2 至 +7%，無單藥精確估計。限單方向，不能推估鎮靜。",
+          "pathways": [],
+          "measurements": {
+            "trials": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pregabalin",
+        "phenobarbital"
+      ],
+      "searches": [
+        "r8-pregabalin"
+      ],
+      "findings": [
+        {
+          "pmid": "21314678",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state concentration in epilepsy trials",
+          "direction": "no_significant_change",
+          "observation": "以三項癲癇試驗實測資料作群體藥動分析，加入 pregabalin 後 phenobarbital 穩態濃度未見改變。非 tiagabine 各藥清除率估計變化範圍 −2 至 +7%，無單藥精確估計。限單方向，不能推估鎮靜。",
+          "pathways": [],
+          "measurements": {
+            "trials": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pregabalin",
+        "phenytoin"
+      ],
+      "searches": [
+        "r8-pregabalin"
+      ],
+      "findings": [
+        {
+          "pmid": "21314678",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state concentration in epilepsy trials",
+          "direction": "no_significant_change",
+          "observation": "以三項癲癇試驗實測資料作群體藥動分析，加入 pregabalin 後 phenytoin 穩態濃度未見改變。非 tiagabine 各藥清除率估計變化範圍 −2 至 +7%，無單藥精確估計。限單方向，不能推估鎮靜。",
+          "pathways": [],
+          "measurements": {
+            "trials": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pregabalin",
+        "topiramate"
+      ],
+      "searches": [
+        "r8-pregabalin"
+      ],
+      "findings": [
+        {
+          "pmid": "21314678",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state concentration in epilepsy trials",
+          "direction": "no_significant_change",
+          "observation": "以三項癲癇試驗實測資料作群體藥動分析，加入 pregabalin 後 topiramate 穩態濃度未見改變。非 tiagabine 各藥清除率估計變化範圍 −2 至 +7%，無單藥精確估計。限單方向，不能推估鎮靜。",
+          "pathways": [],
+          "measurements": {
+            "trials": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pregabalin",
+        "valproate"
+      ],
+      "searches": [
+        "r8-pregabalin"
+      ],
+      "findings": [
+        {
+          "pmid": "21314678",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state concentration in epilepsy trials",
+          "direction": "no_significant_change",
+          "observation": "以三項癲癇試驗實測資料作群體藥動分析，加入 pregabalin 後 valproate 穩態濃度未見改變。非 tiagabine 各藥清除率估計變化範圍 −2 至 +7%，無單藥精確估計。限單方向，不能推估鎮靜。",
+          "pathways": [],
+          "measurements": {
+            "trials": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "levetiracetam",
+        "carbamazepine"
+      ],
+      "searches": [
+        "r8-levetiracetam"
+      ],
+      "findings": [
+        {
+          "pmid": "15823510",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state serum concentration during adjunct therapy",
+          "direction": "no_significant_change",
+          "observation": "四個第三期難治局部癲癇試驗合併分析，原劑量穩定，加 levetiracetam 每日 1000 至 4000 mg。carbamazepine 穩態血清濃度相對基線幾何均值比的 90% CI 在 0.8 至 1.25 內。未測反向影響或鎮靜加成。",
+          "pathways": [],
+          "measurements": {
+            "trials": 4.0,
+            "min_mg_day": 1000.0,
+            "max_mg_day": 4000.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "levetiracetam",
+        "phenytoin"
+      ],
+      "searches": [
+        "r8-levetiracetam"
+      ],
+      "findings": [
+        {
+          "pmid": "15823510",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state serum concentration during adjunct therapy",
+          "direction": "no_significant_change",
+          "observation": "四個第三期難治局部癲癇試驗合併分析，原劑量穩定，加 levetiracetam 每日 1000 至 4000 mg。phenytoin 穩態血清濃度相對基線幾何均值比的 90% CI 在 0.8 至 1.25 內。未測反向影響或鎮靜加成。",
+          "pathways": [],
+          "measurements": {
+            "trials": 4.0,
+            "min_mg_day": 1000.0,
+            "max_mg_day": 4000.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "levetiracetam",
+        "valproate"
+      ],
+      "searches": [
+        "r8-levetiracetam"
+      ],
+      "findings": [
+        {
+          "pmid": "15823510",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state serum concentration during adjunct therapy",
+          "direction": "no_significant_change",
+          "observation": "四個第三期難治局部癲癇試驗合併分析，原劑量穩定，加 levetiracetam 每日 1000 至 4000 mg。valproate 穩態血清濃度相對基線幾何均值比的 90% CI 在 0.8 至 1.25 內。未測反向影響或鎮靜加成。",
+          "pathways": [],
+          "measurements": {
+            "trials": 4.0,
+            "min_mg_day": 1000.0,
+            "max_mg_day": 4000.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "levetiracetam",
+        "lamotrigine"
+      ],
+      "searches": [
+        "r8-levetiracetam"
+      ],
+      "findings": [
+        {
+          "pmid": "15823510",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state serum concentration during adjunct therapy",
+          "direction": "no_significant_change",
+          "observation": "四個第三期難治局部癲癇試驗合併分析，原劑量穩定，加 levetiracetam 每日 1000 至 4000 mg。lamotrigine 穩態血清濃度相對基線幾何均值比的 90% CI 在 0.8 至 1.25 內。未測反向影響或鎮靜加成。",
+          "pathways": [],
+          "measurements": {
+            "trials": 4.0,
+            "min_mg_day": 1000.0,
+            "max_mg_day": 4000.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "levetiracetam",
+        "gabapentin"
+      ],
+      "searches": [
+        "r8-levetiracetam"
+      ],
+      "findings": [
+        {
+          "pmid": "15823510",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state serum concentration during adjunct therapy",
+          "direction": "no_significant_change",
+          "observation": "四個第三期難治局部癲癇試驗合併分析，原劑量穩定，加 levetiracetam 每日 1000 至 4000 mg。gabapentin 穩態血清濃度相對基線幾何均值比的 90% CI 在 0.8 至 1.25 內。未測反向影響或鎮靜加成。",
+          "pathways": [],
+          "measurements": {
+            "trials": 4.0,
+            "min_mg_day": 1000.0,
+            "max_mg_day": 4000.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "levetiracetam",
+        "phenobarbital"
+      ],
+      "searches": [
+        "r8-levetiracetam"
+      ],
+      "findings": [
+        {
+          "pmid": "15823510",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state serum concentration during adjunct therapy",
+          "direction": "no_significant_change",
+          "observation": "四個第三期難治局部癲癇試驗合併分析，原劑量穩定，加 levetiracetam 每日 1000 至 4000 mg。phenobarbital 穩態血清濃度相對基線幾何均值比的 90% CI 在 0.8 至 1.25 內。未測反向影響或鎮靜加成。",
+          "pathways": [],
+          "measurements": {
+            "trials": 4.0,
+            "min_mg_day": 1000.0,
+            "max_mg_day": 4000.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "levetiracetam",
+        "primidone"
+      ],
+      "searches": [
+        "r8-levetiracetam"
+      ],
+      "findings": [
+        {
+          "pmid": "15823510",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state serum concentration during adjunct therapy",
+          "direction": "no_significant_change",
+          "observation": "四個第三期難治局部癲癇試驗合併分析，原劑量穩定，加 levetiracetam 每日 1000 至 4000 mg。primidone 穩態血清濃度相對基線幾何均值比的 90% CI 在 0.8 至 1.25 內。未測反向影響或鎮靜加成。",
+          "pathways": [],
+          "measurements": {
+            "trials": 4.0,
+            "min_mg_day": 1000.0,
+            "max_mg_day": 4000.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "levetiracetam",
+        "topiramate"
+      ],
+      "searches": [
+        "r8-levetiracetam"
+      ],
+      "findings": [
+        {
+          "pmid": "17651416",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "plasma concentration in children with epilepsy",
+          "direction": "no_significant_change",
+          "observation": "第三期隨機安慰劑對照，187 名兒童中 topiramate 子組 28 人，基線與加入 levetiracetam 後血漿幾何均值 7.3 與 7.2 µg/mL，未見顯著影響。",
+          "pathways": [],
+          "measurements": {
+            "n": 28.0,
+            "baseline_ug_ml": 7.3,
+            "combined_ug_ml": 7.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ferrous sulfate",
+        "tetracycline"
+      ],
+      "searches": [
+        "r8-tetracycline-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "3838321",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "tetracycline absorption with oral iron salt",
+          "direction": "decreased",
+          "observation": "兩組各八名志願者比較口服水、牛奶、食物與 ferrous sulfate 300 mg。鹽酸 tetracycline 與此二價鐵鹽同服吸收降低 81%，不可換算元素鐵或外推所有鐵製劑。",
+          "pathways": [],
+          "measurements": {
+            "group_n": 8.0,
+            "salt_mg": 300.0,
+            "absorption_drop_pct": 81.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "iron(iii) hydroxide polymaltose complex",
+        "tetracycline"
+      ],
+      "searches": [
+        "r8-tetracycline-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "17691588",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "tetracycline absorption rate with iron complex",
+          "direction": "no_significant_change",
+          "observation": "22 名缺鐵性貧血患者完成隨機交叉。兩粒 tetracycline 250 mg 膠囊單用或同用三價鐵氫氧化物多醣複合物，未見吸收速率受抑。與二價鐵鹽分開。",
+          "pathways": [],
+          "measurements": {
+            "n": 22.0,
+            "total_tetracycline_mg": 500.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "tetracycline"
+      ],
+      "searches": [
+        "r8-tetracycline-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "7398187",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral tetracycline bioavailability",
+          "direction": "no_significant_change",
+          "observation": "五名健康人隨機交叉，每週比較 tetracycline 250 mg 膠囊與水或 cimetidine 300 mg 等。抑酸後 AUC、峰值及尿排出量未見改變。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "tetracycline_mg": 250.0,
+            "cimetidine_mg": 300.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sodium bicarbonate",
+        "tetracycline"
+      ],
+      "searches": [
+        "r8-tetracycline-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "7398187",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral tetracycline bioavailability",
+          "direction": "no_significant_change",
+          "observation": "五名健康人隨機交叉，tetracycline 250 mg 與水中碳酸氫鈉 2 g 同服，相對單用未見 AUC、峰值及尿排出量改變。勿外推到含鎂鋁製劑。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "tetracycline_mg": 250.0,
+            "sodium_bicarbonate_g": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "bismuth subsalicylate",
+        "tetracycline"
+      ],
+      "searches": [
+        "r8-tetracycline-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "435335",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral tetracycline absorption with bismuth mixture",
+          "direction": "decreased",
+          "observation": "單次 tetracycline 250 mg 膠囊與次水楊酸鉍止瀉混合液 60 mL 同服，吸收量降低 34%，個體間差異增大。可能與吸附相關，未分離配方其他因素。",
+          "pathways": [],
+          "measurements": {
+            "tetracycline_mg": 250.0,
+            "mixture_ml": 60.0,
+            "absorption_drop_pct": 34.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "isoniazid",
+        "theophylline"
+      ],
+      "searches": [
+        "r8-isoniazid-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "2350534",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "theophylline clearance after isoniazid",
+          "direction": "decreased",
+          "observation": "13 名不吸菸健康男性，isoniazid 每日 400 mg 兩週後靜注相當於 theophylline 151.2 mg 的 aminophylline，清除率由 2.80 降至 2.20 L/h。半衰期及快慢乙醯化組間差異未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "n": 13.0,
+            "baseline_l_h": 2.8,
+            "combined_l_h": 2.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "isoniazid",
+        "acetaminophen"
+      ],
+      "searches": [
+        "r8-isoniazid-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "2049229",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "acetaminophen clearance and oxidative metabolism",
+          "direction": "decreased",
+          "observation": "十名健康人使用 isoniazid 第七天，acetaminophen 500 mg 總清除率降低 15.2%，穀胱甘肽與兒茶酚代謝物生成清除率降低 69.7% 與 62.2%，停藥兩天回復。未測肝損傷風險。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "total_clearance_drop_pct": 15.2,
+            "glutathione_drop_pct": 69.7,
+            "catechol_drop_pct": 62.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "isoniazid",
+        "triazolam"
+      ],
+      "searches": [
+        "r8-isoniazid-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "6140941",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "triazolam total exposure",
+          "direction": "increased",
+          "observation": "健康人用 isoniazid 每日 180 mg 期間，單次 triazolam 0.5 mg 的 AUC 由 26.5 升至 38.6 ng·h/mL，半衰期由 2.5 延至 3.3 小時。與氧化代謝受抑相符。",
+          "pathways": [],
+          "measurements": {
+            "before_auc": 26.5,
+            "with_auc": 38.6,
+            "before_h": 2.5,
+            "with_h": 3.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "isoniazid",
+        "oxazepam"
+      ],
+      "searches": [
+        "r8-isoniazid-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "6140941",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oxazepam disposition",
+          "direction": "no_significant_change",
+          "observation": "健康人單次 oxazepam 30 mg 於對照及 isoniazid 每日 180 mg 期間比較，未觀察到藥動影響。此結果限於研究中的結合代謝受質。",
+          "pathways": [],
+          "measurements": {
+            "oxazepam_mg": 30.0,
+            "isoniazid_daily_mg": 180.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "prednisolone",
+        "isoniazid"
+      ],
+      "searches": [
+        "r8-isoniazid-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "7447424",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "isoniazid concentration by inactivation phenotype",
+          "direction": "decreased",
+          "observation": "兩藥比較中，快慢失活者的 isoniazid 血漿濃度均下降且腎清除率增加，僅慢組乙醯化加快。抽血至八小時，集尿至 8.5 小時。另有 rifampin 背景的比較僅慢組濃度顯著較低。",
+          "pathways": [],
+          "measurements": {
+            "plasma_h": 8.0,
+            "urine_h": 8.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "isoniazid"
+      ],
+      "searches": [
+        "r8-isoniazid-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "7447424",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "isoniazid disposition by phenotype",
+          "direction": "no_significant_change",
+          "observation": "患者比較單用 isoniazid 與合用 rifampin，抽血至八小時、集尿至 8.5 小時，快慢失活者均未見藥動影響。不能據此排除併用肝毒性或三藥情境。",
+          "pathways": [],
+          "measurements": {
+            "plasma_h": 8.0,
+            "urine_h": 8.5
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

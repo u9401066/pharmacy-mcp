@@ -914,17 +914,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r7c-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r8b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 452 and result["counts"] == {"endpoint": 8, "signal": 15}
+    assert result["pairs"] == 533 and result["counts"] == {"endpoint": 8, "signal": 20}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 14,
+        "search_history": 19,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -1937,3 +1937,16 @@ def test_r7b_clinical_endpoints_are_not_assays_or_simulations():
     for a, b in (("docetaxel", "ketoconazole"), ("chloramphenicol", "acetaminophen")):
         assert lookup(a, partner=b)["uncertainty"] == "unresolved"
         assert len(studies(a, b)) == (7 if a == "docetaxel" else 3)
+
+
+def test_r8_exposure_threshold_and_renal_risk_have_different_denominators():
+    claim = lookup("colchicine", partner="clarithromycin")["claims"][0]
+    studies = {s["pmid"]: s for s in claim["studies"]}
+    pk = studies["21480191"]
+    cohort = studies["16007523"]
+    assert pk["measurements"]["reported_threshold_pct"] == 125
+    assert "下界" in pk["observation"]
+    assert cohort["relation"] == "association"
+    assert cohort["measurements"]["renal_rr"] == 9.1
+    assert cohort["measurements"]["overlap_n"] == 88
+    assert "組內" in cohort["observation"]
