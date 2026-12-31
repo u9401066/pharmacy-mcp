@@ -149,7 +149,7 @@ python scripts/atc3_progress.py report "$d/screen-114.json" pk-delta.json --foll
 - [Mirabegron 50 mg 持續錠](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026216號)仿單第 7 節記載併用 100 mg 時，digoxin AUC 由 16.7 至 19.3 ng·h/mL。兩數直接相除的增幅約 15.6%，同段與 [PMID 27350625](https://pubmed.ncbi.nlm.nih.gov/27350625/) 均報 27%。平均數、估計量及對照是否一致待查。此處僅重算比值，未以模擬選定某一數字。
 - Rosuvastatin 併用 ticagrelor 或 fostamatinib、clarithromycin 併用靜脈 midazolam、itraconazole 併用 digoxin 也保留差異。不同試驗、族群、劑量與終點可能導致不同結果，需取得原表及仿單引用文獻。
 
-在 repo 開發環境用下列維護腳本查詢精確健保碼。下列為首批 29 席的示例，後續擴充至 66 席，未擴大已凍結的 MCP 工具介面。輸出的 study_urls 連回 PubMed，sources 連回 TFDA。回傳 clinical_transfer 為 false，缺配對表示未完成對照。上游網址內容日後可能變化。
+在 repo 開發環境用下列維護腳本查詢精確健保碼。下列為首批 29 席的示例，後續擴充至 79 席，未擴大已凍結的 MCP 工具介面。輸出的 study_urls 連回 PubMed，sources 連回 TFDA。回傳 clinical_transfer 為 false，缺配對表示未完成對照。上游網址內容日後可能變化。
 
 ```sh
 python scripts/atc3_product_evidence.py lookup BC21914100
@@ -375,3 +375,35 @@ python scripts/atc3_product_evidence.py lookup BC22726100
 - PMID 31152598 的 voriconazole 併用研究中，緩釋及速放 tacrolimus 的 AUC 比各為 2.62 及 6.02。PMID 23438946 的 amlodipine 研究依 CYP3A5 表現型分層，不能互換試驗或外推軟膏。
 - PMID 25929560 同時報告 enzalutamide 作為受影響藥及誘導劑的兩種研究。抑制試驗報告母藥與活性代謝物的合計，誘導試驗分開記錄受質，包含 S-warfarin。不能合併推導其他併用組合。
 - PMID 2459525 血中濃度單位不一致，僅錄腎清除率。PMID 16097365 已有暴露研究，未用它回答肌病終點。PMID 31953533 中 fluconazole 組招募不足，PMID 14652237 的 quinidine 組僅有體外資料，皆未計入直接人體研究。
+
+## r4 品項與來源差異
+
+[差異索引](architecture/atc3/product-114-r4.json)涵蓋 13 個新席次與 12 個研究夥伴清單改變的舊席次。以 r2 完整索引及 r3、r4 差異依序重建。[判讀](architecture/atc3/product-114-r4-review.json)逐版檢查前版雜湊、健保碼、原件及章節。舊版查核僅使用截至該批次的追查。第 7 節尾端的不可見字元不影響「目前尚無資訊」判讀，章節雜湊仍使用原始擷取文字。
+
+| 指標 | r3 | r4 |
+|---|---:|---:|
+| 品項 / 收件 | 66 / 62 | 79 / 74 |
+| 具名命中 / 已對照 / 暫停 | 135 / 124 / 11 | 165 / 153 / 12 |
+| 對照中有來源差異 | 8 | 12 |
+| 三項對照 / 459 席 | 19 (4.14%) | 24 (5.23%) |
+| 排除來源差異後仍有三項 / 459 席 | 17 (3.70%) | 21 (4.58%) |
+
+74 份收件包括 3 份 PDF 沒有擷取文字及 3 份 PDF 未從文字核實證號。12 項暫停包含 9 項研究未解、2 項沒有相符研究及 1 項途徑不符。相同研究在兩個品項的判讀各計一次，研究圖譜仍以不重複配對計數。
+
+```sh
+python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/product-replay-r4.json --batch r4
+python scripts/atc3_product_evidence.py lookup BC23346329
+python scripts/atc3_product_evidence.py lookup BC22043100
+python scripts/atc3_product_evidence.py lookup BC22509100
+```
+
+BC23346329 軟膏雖在仿單提及 ketoconazole，PMID 9246018 只研究口服和靜脈 tacrolimus。查詢會顯示 route_mismatch。BC22043100 膠囊另列研究，不轉用至軟膏。AC44332229 未能唯一對應藥證。BC22049109 吸入用懸浮劑的 PDF 文字無法可靠辨讀。兩者均暫停。
+
+[四項新增來源差異](architecture/atc3/source-recheck-r4.json)分別有[定向檢索收件](architecture/atc3/r4-recheck-receipts.json)。兩次全文請求僅取得存取通知，兩次無本文。皆維持摘要等級，暫無相同條件的完整數值可供四庫驗算。
+
+| 健保碼 | 研究 | 未解項目 |
+|---|---|---|
+| BC27006100 | [10945311](https://pubmed.ncbi.nlm.nih.gov/10945311/) | Budesonide 合併 ketoconazole 的 AUC，仿單八倍，口服 3 mg 同服研究 6.5 倍。須查仿單引用劑型及時距。 |
+| BC23646100 | [17987285](https://pubmed.ncbi.nlm.nih.gov/17987285/) | Voriconazole 併 fentanyl 的 AUC 比 1.34 與 1.4。須查積分時窗、精度與統計量。 |
+| BC25427100 | [22541837](https://pubmed.ncbi.nlm.nih.gov/22541837/) | Febuxostat 併 theophylline，仿單列峰值與 AUC 增加 6%、6.5%，摘要中心值比為 1.03、1.04。須查平均方式。 |
+| BC22509100 | [25219351](https://pubmed.ncbi.nlm.nih.gov/25219351/) | Metformin 暴露結果相符。反向 topiramate 清除率在仿單下降，在研究依歷史對照略升，缺同期單用對照。 |

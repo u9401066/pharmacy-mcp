@@ -1,0 +1,466 @@
+{
+  "index_sha256": "e30cf432c86ba5235b15cb1ce5432368c0a00996e22e3005b0aacd524630dbfa",
+  "prior_sha256": "ac09c8de4bec7bc037332aa0a6e54d558cd51ec9743ce59c2a9394195ea7009d",
+  "seats": {
+    "C07A-2": {
+      "route": "oral",
+      "next_step": "第 7 節有其他交互作用，但未命中本輪三個具名夥伴。查中文別名與原始引用。",
+      "pairs": {}
+    },
+    "D11A-2": {
+      "route": "topical",
+      "next_step": "追查外用 tacrolimus 的局部與全身暴露量，按皮膚受累面積分層。",
+      "pairs": {},
+      "withheld": {
+        "ketoconazole": {
+          "status": "route_mismatch",
+          "pmids": [
+            "9246018"
+          ],
+          "reason": "軟膏仿單提示特定皮膚疾病併用全身性 CYP3A4 抑制劑時須留意，未進行正式外用交互作用試驗。研究給予口服或靜脈 tacrolimus。",
+          "next_step": "找相同外用濃度、皮膚屏障狀態及併用方式的人體研究。"
+        }
+      }
+    },
+    "N01A-1": {
+      "route": "pending",
+      "next_step": "健保碼不能唯一對應藥證。先查同時期登記、製造廠及濃度，不按注射劑名稱借用其他仿單。",
+      "pairs": {}
+    },
+    "P02B-1": {
+      "route": "oral",
+      "next_step": "第 7 節明載目前尚無資訊。查核准原件、製劑及原始研究，保留未解。",
+      "pairs": {}
+    },
+    "R03B-2": {
+      "route": "inhaled",
+      "next_step": "PDF 文字擷取亂碼，證號未核實且有登記狀態警示。查核准原件及吸入裝置，不沿用口服製劑。",
+      "pairs": {}
+    },
+    "A07E-3": {
+      "code": "BC27006100",
+      "permit": "衛部藥輸字第027006號",
+      "form": "腸溶膜衣錠",
+      "ingredient": "BUDESONIDE 9 MG",
+      "route": "oral",
+      "next_step": "核對核准原件、仿單引用及給藥條件，保留研究適用範圍。",
+      "locator": "7",
+      "sha256": "dae387c2572e570d24c3f8b14a81caac7e6f6465e8c73b477b6a3f3c972bd8ff",
+      "section_sha256": "1c1128d44b08cc51b6f4f3c970b0854b23eee1b0e727efb0c39f7e1e2a144a47",
+      "pairs": {
+        "ketoconazole": {
+          "pmid": "10945311",
+          "pmids": [
+            "10945311"
+          ],
+          "status": "source_difference",
+          "limits": "腸溶膜衣錠每錠 9 mg。仿單提到 AUC 八倍，未在該句交代方案。研究口服 3 mg 同服 AUC0–24 為 6.5 倍，提前 12 小時則為 3.8 倍。不能以本品強度倒推引用研究劑量。",
+          "locator": "7"
+        }
+      }
+    },
+    "C08C-1": {
+      "code": "BC21571100",
+      "permit": "衛署藥輸字第021571號",
+      "form": "錠劑",
+      "ingredient": "AMLODIPINE (BESYLATE) 5 MG",
+      "route": "oral",
+      "next_step": "核對核准原件、仿單引用及給藥條件，保留研究適用範圍。",
+      "locator": "7",
+      "sha256": "2c3a9fb0e5b8a51b5ff80eddc2bb37e34d6fec456d2a38f7ce8522038b87cf67",
+      "section_sha256": "de9d14b91f5049f94d2912d6d1f9580545c51dc148ab392be52086b334cdae21",
+      "pairs": {
+        "tacrolimus": {
+          "pmid": "23438946",
+          "pmids": [
+            "23438946"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單列 tacrolimus 血中濃度上升風險。分型研究只在 CYP3A5 表現者觀察到其表觀口服清除率下降，不能套用至所有受試者。",
+          "locator": "7"
+        }
+      },
+      "ingredient_review": {
+        "registered": [
+          "AMLODIPINE BESYLATE"
+        ],
+        "basis": "第 1.4 節記錄苯磺酸鹽相當於 amlodipine 鹼基 5 毫克，配合第 3 節口服用法，只核對此錠劑。",
+        "section_sha256": "fb66cdc919db223c343fd1b197b0b86f011bd9509ef8320b55406edeba019d3b",
+        "administration_sha256": "c41c4ed613f20ebf776a4d783c5e4df26322047172b098886774a7fba7f4aaf3"
+      }
+    },
+    "C08D-2": {
+      "code": "BC19953100",
+      "permit": "衛署藥輸字第019953號",
+      "form": "持續性藥效錠",
+      "ingredient": "VERAPAMIL HCL 240 MG",
+      "route": "oral",
+      "next_step": "核對核准原件、仿單引用及給藥條件，保留研究適用範圍。",
+      "locator": "7",
+      "sha256": "a448acd8ccc992c1f8bcd7b489bb034ef6a5f3666db5b2a7f9fbefe49332538a",
+      "section_sha256": "caf0bf9f6ae31a64cb465cfc1e593b7ca7a9a93cda3910eda2cf582d45b98e4b",
+      "pairs": {
+        "propranolol": {
+          "pmid": "2054272",
+          "pmids": [
+            "2054272"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單列心絞痛患者 propranolol AUC 增約 65%、峰值增約 94%。研究僅六名健康男性，單次合用峰值增加，重複合用未見相同藥動學改變。PR 間期另計。",
+          "locator": "7"
+        }
+      }
+    },
+    "C09C-1": {
+      "code": "BC23374100",
+      "permit": "衛署藥輸字第023374號",
+      "form": "膜衣錠",
+      "ingredient": "VALSARTAN 160 MG",
+      "route": "oral",
+      "next_step": "核對核准原件、仿單引用及給藥條件，保留研究適用範圍。",
+      "locator": "7",
+      "sha256": "b0fd90628f8514369653b9c115451c29defcde391b78bb54b9618e7295c75c54",
+      "section_sha256": "4fce47a5f0131703ad8ebfaaac00223421373d3a7f15790e70fd4257cab8de71",
+      "pairs": {
+        "aliskiren": {
+          "pmid": "17073832",
+          "pmids": [
+            "17073832"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單列雙重阻斷的低血壓、高血鉀及腎功能風險，並列第 2 型糖尿病禁忌。健康人的短期 AUC 變化未達顯著，不能解除族群禁忌。",
+          "locator": "7"
+        },
+        "furosemide": {
+          "pmid": "9272406",
+          "pmids": [
+            "9272406"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單未認定有臨床明顯交互作用。單次試驗 furosemide 暴露減少，利尿效應未見改變，兩種端點不可互換。",
+          "locator": "7"
+        },
+        "hydrochlorothiazide": {
+          "pmid": "23795576",
+          "pmids": [
+            "23795576"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單未認定臨床明顯交互作用。空腹單次試驗相對單用時 valsartan 暴露減少，未證明臨床危害。另有固定複方與同服的比較。",
+          "locator": "7"
+        }
+      }
+    },
+    "J02A-1": {
+      "code": "AB46283100",
+      "permit": "衛署藥製字第046283號",
+      "form": "膠囊劑",
+      "ingredient": "ITRACONAZOLE 100 MG",
+      "route": "oral",
+      "next_step": "核對核准原件、仿單引用及給藥條件，保留研究適用範圍。",
+      "locator": "7",
+      "sha256": "2ca60365f87bb8d7028195bb5f284895f94b232939cd5dd04baf7907b6dc5b58",
+      "section_sha256": "dcf76248394f70f4e342b745a83a43937e83bd33f0afe6bccd7ade4d01b10b53",
+      "pairs": {
+        "budesonide": {
+          "pmid": "12386638",
+          "pmids": [
+            "12386638"
+          ],
+          "status": "direction_only",
+          "limits": "仿單分列吸入劑型與其他製劑。吸入 1000 µg 試驗的 AUC 及峰值為 4.2 與 1.6 倍，不能延伸至其他途徑。",
+          "locator": "7"
+        }
+      }
+    },
+    "J02A-2": {
+      "code": "BC21779100",
+      "permit": "衛署藥輸字第021779號",
+      "form": "膠囊劑",
+      "ingredient": "FLUCONAZOLE 50 MG",
+      "route": "oral",
+      "next_step": "核對核准原件、仿單引用及給藥條件，保留研究適用範圍。",
+      "locator": "7",
+      "sha256": "53620500a120e636cb4624c83c48d204b191002abc9cb673d89d813d05cf0c5d",
+      "section_sha256": "dd754036512237b5ab1486531eb21f9872d16d4f5f59ec0cca0c74047998ee99",
+      "pairs": {
+        "fentanyl": {
+          "pmid": "17987285",
+          "pmids": [
+            "17987285"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單有一例死亡報告及 12 人交叉試驗。研究靜脈 fentanyl 清除率平均下降 16%，不能用來判定病例因果。",
+          "locator": "7"
+        },
+        "tacrolimus": {
+          "pmid": "17044457",
+          "pmids": [
+            "17044457"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單分列口服濃度升高可達五倍與靜脈給藥未見顯著變化。研究併用時已降低 tacrolimus 劑量，清除率下降不能直接換算成濃度倍數。",
+          "locator": "7"
+        }
+      }
+    },
+    "J02A-3": {
+      "code": "BC23646100",
+      "permit": "衛署藥輸字第023646號",
+      "form": "膜衣錠",
+      "ingredient": "VORICONAZOLE 200 MG",
+      "route": "oral",
+      "next_step": "核對核准原件、仿單引用及給藥條件，保留研究適用範圍。",
+      "locator": "7",
+      "sha256": "c38112469e4f8c130bc80a6987d426b7b5b64e7230a05075a2e8630337e1ac62",
+      "section_sha256": "9358b1bd2deee775263c1c70fede650e7a3164279fbb8c3ec13da0fe76a7d36d",
+      "pairs": {
+        "budesonide": {
+          "pmid": "31953533",
+          "pmids": [
+            "31953533"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單包含吸入性類固醇長期治療的腎上腺警語。研究對象為腸胃道移植物抗宿主病患者，谷值與峰值升高無法估計吸入使用時的風險。",
+          "locator": "7"
+        },
+        "fentanyl": {
+          "pmid": "17987285",
+          "pmids": [
+            "17987285"
+          ],
+          "status": "source_difference",
+          "limits": "仿單列單次 5 µg/kg，AUC0–∞ 為 1.34 倍。原摘要報告 AUC 為 1.4 倍，清除率下降 23%。缺原表，不能直接判定四捨五入。",
+          "locator": "7"
+        },
+        "tacrolimus": {
+          "pmid": "31152598",
+          "pmids": [
+            "31152598"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單列單次 0.1 mg/kg 峰值增加 117%、AUCt 增加 221%。分劑型研究緩釋與速放的 AUC 分別為 2.62、6.02 倍，未核實相同製劑及時間窗。",
+          "locator": "7"
+        }
+      }
+    },
+    "L02B-1": {
+      "code": "BC22154100",
+      "permit": "衛署藥輸字第022154號",
+      "form": "膜衣錠",
+      "ingredient": "TAMOXIFEN CITRATE 15.2 MG",
+      "route": "oral",
+      "next_step": "核對核准原件、仿單引用及給藥條件，保留研究適用範圍。",
+      "locator": "7",
+      "sha256": "fa831cf00de707b08169c486e0a86376f6ed69f9b4fc29b0d5819634ece95471",
+      "section_sha256": "00d63ce0562a1dedb7ee56cd9db48c7265ec7fe4eaa3f92d0f8293f6b3f4e7f9",
+      "pairs": {
+        "paroxetine": {
+          "pmid": "14652237",
+          "pmids": [
+            "14652237"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單提到療效降低報告及 CYP2D6 抑制。研究測到 endoxifen 濃度下降，未測復發或存活率。",
+          "locator": "7"
+        },
+        "rifampin": {
+          "pmid": "9871429",
+          "pmids": [
+            "9871429"
+          ],
+          "status": "direction_only",
+          "limits": "仿單以 rifampicin 表示，指出血中濃度下降、臨床意義未明。健康男性單次口服 tamoxifen 80 mg，AUC 下降 86%。",
+          "locator": "7"
+        }
+      }
+    },
+    "L02B-3": {
+      "code": "BC28434100",
+      "permit": "衛部藥輸字第028434號",
+      "form": "膜衣錠",
+      "ingredient": "ENZALUTAMIDE 40 MG",
+      "route": "oral",
+      "next_step": "核對核准原件、仿單引用及給藥條件，保留研究適用範圍。",
+      "locator": "7",
+      "sha256": "86ecfe85f38270c5744344339fe72421659e2d188d7cbe5771d81728e54bd291",
+      "section_sha256": "5fc6433fad8db0aa2f288725b93c5050ab0dc0e2fe0aca2e1a0bc63458028fe2",
+      "pairs": {
+        "gemfibrozil": {
+          "pmid": "25929560",
+          "pmids": [
+            "25929560"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單列 enzalutamide 母藥 AUC 增加 326%，未結合母藥加未結合活性代謝物增加 77%。摘要合計 AUC 為 2.2 倍，未指明相同游離比例，不能互換。",
+          "locator": "7"
+        },
+        "itraconazole": {
+          "pmid": "25929560",
+          "pmids": [
+            "25929560"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單列 enzalutamide 母藥 AUC 增加 41%，未結合母藥加未結合活性代謝物增加 27%。摘要合計 AUC 為 1.3 倍，分析物範圍須分開。",
+          "locator": "7"
+        },
+        "midazolam": {
+          "pmid": "25929560",
+          "pmids": [
+            "25929560"
+          ],
+          "status": "direction_only",
+          "limits": "仿單與研究均列 enzalutamide 每日 160 mg 併單次口服受質，midazolam 的 AUC 下降 86%。僅限該分析物。",
+          "locator": "7"
+        },
+        "omeprazole": {
+          "pmid": "25929560",
+          "pmids": [
+            "25929560"
+          ],
+          "status": "direction_only",
+          "limits": "仿單與研究均列 enzalutamide 每日 160 mg 併單次口服受質，omeprazole 的 AUC 下降 70%。僅限該分析物。",
+          "locator": "7"
+        },
+        "warfarin": {
+          "pmid": "25929560",
+          "pmids": [
+            "25929560"
+          ],
+          "status": "direction_only",
+          "limits": "仿單與研究均列 enzalutamide 每日 160 mg 併單次口服受質，S-warfarin 的 AUC 下降 56%。僅限該分析物。",
+          "locator": "7"
+        }
+      }
+    },
+    "L04A-1": {
+      "code": "BC22043100",
+      "permit": "衛署藥輸字第022043號",
+      "form": "膠囊劑",
+      "ingredient": "TACROLIMUS 1 MG",
+      "route": "oral",
+      "next_step": "核對核准原件、仿單引用及給藥條件，保留研究適用範圍。",
+      "locator": "7",
+      "sha256": "bf5bbf84b550f10ef692a49f5679beeb0db837e87d9de203ffa25d6186b4db34",
+      "section_sha256": "29052beb9037538244b4152bc75c1aed80a89fa7d00b95a641e96ffcad3d67ee",
+      "pairs": {
+        "fluconazole": {
+          "pmid": "17044457",
+          "pmids": [
+            "17044457"
+          ],
+          "status": "different_conditions",
+          "limits": "本品列 azole 抑制代謝風險。移植後試驗同時減量，清除率 38.79 降至 14.74 L/h，不能由此推演固定劑量濃度。",
+          "locator": "7"
+        },
+        "rifampin": {
+          "pmid": "9987705",
+          "pmids": [
+            "9987705"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單列誘導代謝、血中濃度下降及排斥風險。六名健康人試驗生體可用率由 14.4% 降至 7.0%，未測移植排斥。",
+          "locator": "7"
+        },
+        "voriconazole": {
+          "pmid": "31152598",
+          "pmids": [
+            "31152598"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單列 azole 抑制代謝風險。兩種釋放劑型的 AUC 倍數不同，不能只依膠囊外觀選取其中一個結果。",
+          "locator": "7"
+        }
+      }
+    },
+    "M04A-2": {
+      "code": "BC25427100",
+      "permit": "衛署藥輸字第025427號",
+      "form": "膜衣錠",
+      "ingredient": "FEBUXOSTAT 80 MG",
+      "route": "oral",
+      "next_step": "核對核准原件、仿單引用及給藥條件，保留研究適用範圍。",
+      "locator": "7",
+      "sha256": "a6b5f9af41aafd76f39b219507c92e7c1bc8ee3765c5d7b7a6d1bb9ec9c2d72c",
+      "section_sha256": "e9e732facb5c4674acc923957fe9fd05be53638cd70d8b063c454a33963318f5",
+      "pairs": {
+        "indomethacin": {
+          "pmid": "16855070",
+          "pmids": [
+            "16855070"
+          ],
+          "status": "direction_only",
+          "limits": "仿單記載雙方峰值與 AUC 變動小於 7%，研究兩藥的 90% CI 均在預定範圍內。摘要不足以核實個別點估計。",
+          "locator": "7"
+        },
+        "naproxen": {
+          "pmid": "16855070",
+          "pmids": [
+            "16855070"
+          ],
+          "status": "direction_only",
+          "limits": "仿單及研究皆列 febuxostat 的峰值與 AUC 增加 28% 與 40%，反向 naproxen 未見顯著變化。",
+          "locator": "7"
+        },
+        "theophylline": {
+          "pmid": "22541837",
+          "pmids": [
+            "22541837"
+          ],
+          "status": "source_difference",
+          "limits": "仿單列 theophylline 峰值增加 6%、AUC 增加 6.5%。研究摘要的中心值比為 1.03 與 1.04，另列平均值。尿中 1-methylxanthine 的變化不能代替母藥。",
+          "locator": "7"
+        }
+      }
+    },
+    "N03A-3": {
+      "code": "BC22509100",
+      "permit": "衛署藥輸字第022509號",
+      "form": "膜衣錠",
+      "ingredient": "TOPIRAMATE 25 MG",
+      "route": "oral",
+      "next_step": "核對 metformin 試驗的歷史比較基準，另查仿單 valproic acid 與研究 valproate 的製劑和鹽型，暫不自動合併。",
+      "locator": "7",
+      "sha256": "1924aa6ccc2514a4dd8d654c9e0740bdb80c1137e7513f4e4383dcd10c08749c",
+      "section_sha256": "86cc84ee17414f9e2e17734c007663006402043882ec07bbefe4aa612b13f9b2",
+      "pairs": {
+        "carbamazepine": {
+          "pmid": "8764818",
+          "pmids": [
+            "8764818"
+          ],
+          "status": "direction_only",
+          "limits": "仿單指出 topiramate 濃度下降。研究能比較單用的只有三人，AUC0–12 約下降 40%。",
+          "locator": "7"
+        },
+        "phenytoin": {
+          "pmid": "12102670",
+          "pmids": [
+            "12102670"
+          ],
+          "status": "direction_only",
+          "limits": "仿單指出 topiramate 濃度下降且少數 phenytoin 濃度上升。研究 topiramate 清除率約兩倍，12 人中三人的 phenytoin AUC 比至少 1.25。",
+          "locator": "7"
+        },
+        "metformin": {
+          "pmid": "25219351",
+          "pmids": [
+            "25219351"
+          ],
+          "status": "source_difference",
+          "limits": "兩來源均見 metformin AUC 增加 25%、CL/F 下降 20%。反向 topiramate 口服清除率在仿單寫降低，摘要以歷史資料比較則略增。",
+          "locator": "7"
+        },
+        "pioglitazone": {
+          "pmid": "25219351",
+          "pmids": [
+            "25219351"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單母藥 AUC 降低 15%，摘要比值 85%，活性代謝物須分列。仿單稱未達顯著，摘要給 90% CI，不能倒推原本顯著水準。",
+          "locator": "7"
+        }
+      }
+    }
+  }
+}

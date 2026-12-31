@@ -1,0 +1,56 @@
+{
+  "pk-budesonide": {
+    "id": "pk-budesonide",
+    "q": "budesonide[ti] AND ketoconazole[ti] AND humans[mh] NOT review[pt]",
+    "limit": 20,
+    "name": "pk-budesonide",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "f6d18139fda83eb60ac70370c044a4707b037035058c6547eeb063672dcb8862",
+    "total": 3,
+    "pmids": [
+      "22538054",
+      "10945311",
+      "18706998"
+    ]
+  },
+  "pk-topiramate": {
+    "id": "pk-topiramate",
+    "q": "topiramate[ti] AND (metformin[ti] OR pioglitazone[ti]) AND (pharmacokinetic*[tiab] OR clearance[tiab]) NOT review[pt]",
+    "limit": 20,
+    "name": "pk-topiramate",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "89bfd3196865f117474926ff3c28dc891f7ba7974cb30449806bbb1afc63ea87",
+    "total": 1,
+    "pmids": [
+      "25219351"
+    ]
+  },
+  "pk-fentanyl": {
+    "id": "pk-fentanyl",
+    "q": "fentanyl[ti] AND voriconazole[ti] AND humans[mh] NOT review[pt]",
+    "limit": 20,
+    "name": "pk-fentanyl",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "9e926906d674caaee31259373cb35fba39cef11e86b3fc8ecc630bde22c3d3d8",
+    "total": 1,
+    "pmids": [
+      "17987285"
+    ]
+  },
+  "r4-pk-theophylline": {
+    "id": "r4-pk-theophylline",
+    "q": "febuxostat[ti] AND theophylline[ti] NOT review[pt]",
+    "limit": 20,
+    "name": "r4-pk-theophylline",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "1b32a6380d5c5046791f5b20b36ef0c022a10d86763cc6adf870fd618f382134",
+    "total": 1,
+    "pmids": [
+      "22541837"
+    ]
+  }
+}

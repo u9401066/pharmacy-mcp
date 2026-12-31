@@ -28,8 +28,9 @@ RECHECK = ROOT / "source-recheck-q3b.json"
 RECEIPTS = ROOT / "q3-receipts.json"
 
 
-LATEST = "r3"
-BATCHES = ("pk2", "q3b", "r1b", "r2", LATEST)
+PREVIOUS = {"r3": "r2", "r4": "r3"}
+LATEST = "r4"
+BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
 
 def locations(batch):
@@ -129,7 +130,8 @@ def extract(
         "scope": "no_information"
         if not legacy_scope
         and re.fullmatch(
-            r"(?:[(（]依文獻記載[)）]\s*)?目前尚無資[訊料]。?", sections["7"].strip()
+            r"(?:[(（]依文獻記載[)）]\s*)?目前尚無資[訊料]。?",
+            sections["7"].strip().strip("\ufeff").strip(),
         )
         else "html_section_7",
         "section_sha256": {
@@ -166,8 +168,8 @@ def targets(seats, batch):
     return ids
 
 
-def changed_products(seats, studies):
-    old, prior, _ = cohort("r2")
+def changed_products(seats, studies, batch):
+    old, prior, _ = cohort(PREVIOUS[batch])
     return {
         k
         for k, v in seats.items()
@@ -185,7 +187,9 @@ def changed_products(seats, studies):
 def capture(cache, batch="pk2"):
     seats, studies, snapshot = cohort(batch)
     selected = (
-        changed_products(seats, studies) if batch == "r3" else targets(seats, batch)
+        changed_products(seats, studies, batch)
+        if batch in PREVIOUS
+        else targets(seats, batch)
     )
     volume = read(ROOT / "volume-114.json")["groups"]
     ids = read(ROOT / "identity-114.json")["exemplars"]
@@ -215,8 +219,8 @@ def capture(cache, batch="pk2"):
                 url,
                 probes,
                 legacy_scope=batch == "pk2",
-                include_pk=batch in ("r2", "r3"),
-                record_stops=batch == "r3",
+                include_pk=batch == "r2" or batch in PREVIOUS,
+                record_stops=batch in PREVIOUS,
             )
             for n, url in enumerate(ATC["links"](product.get("inserts", [])), 1)
         ]
@@ -343,7 +347,9 @@ def fulltext_receipt(path, pmid):
     return {"sha256": SHA(path), "response": status}
 
 
-def followups(seat, review):
+def followups(seat, review, through=LATEST):
+    """Only include rechecks published by the requested product snapshot."""
+    allowed = {locations(batch)[0] for batch in BATCHES[: BATCHES.index(through) + 1]}
     expected = {
         k: v for k, v in review["pairs"].items() if v["status"] == "source_difference"
     }
@@ -360,7 +366,14 @@ def followups(seat, review):
             *locations("r2")[::2],
             ROOT / "r2-recheck-receipts.json",
         ),
+        (
+            ROOT / "source-recheck-r4.json",
+            *locations("r4")[::2],
+            ROOT / "r4-recheck-receipts.json",
+        ),
     ):
+        if patch not in allowed:
+            continue
         document = read(path)
         if (
             document["review_sha256"] != SHA(notes)
@@ -424,6 +437,7 @@ def validate_case(key, row, case, identity, cache):
             "膜衣錠",
             "錠劑",
             "糖衣錠",
+            "腸溶膜衣錠",
             "持續性藥效膠囊劑",
             "持續性藥效錠",
             "膠囊劑",
@@ -523,10 +537,11 @@ def extend_review(document, cache=None, batch="r2"):
     if batch == "r2":
         prior_path = ADJUDICATION
         previous, notes = adjudicate(read(prior_path), cache)
-    elif batch == "r3":
-        prior_path = locations("r2")[2]
-        previous, notes = extend_review(read(prior_path), cache, "r2")
-        if index["records"].keys() != changed_products(seats, studies):
+    elif batch in PREVIOUS:
+        predecessor = PREVIOUS[batch]
+        prior_path = locations(predecessor)[2]
+        previous, notes = extend_review(read(prior_path), cache, predecessor)
+        if index["records"].keys() != changed_products(seats, studies, batch):
             raise ValueError("Incomplete product delta")
         index["records"] = previous["records"] | index["records"]
     else:
@@ -577,18 +592,27 @@ def extend_review(document, cache=None, batch="r2"):
                 or not {"pairs", "next_step", "route"}
                 <= case.keys()
                 <= {"pairs", "next_step", "route", "withheld"}
-                or case["route"] not in ("pending", "topical", "oral", "injection")
+                or case["route"]
+                not in ("pending", "topical", "oral", "injection", "inhaled")
                 or (not row["permit"] and case["route"] != "pending")
             ):
                 raise ValueError("Invalid stop")
             for p, stop in stops.items():
-                if (
-                    stop["status"] != "unresolved"
-                    or not stop["pmids"]
-                    or not stop["reason"]
-                    or not stop["next_step"]
-                    or stop["pmids"] != studies[row["name"]]["held"].get(p)
-                ):
+                if not stop["pmids"] or not stop["reason"] or not stop["next_step"]:
+                    raise ValueError("Incomplete stop")
+                evidence = studies[row["name"]]
+                if stop["status"] == "route_mismatch":
+                    if (
+                        case["route"] != "topical"
+                        or row["form"] != "軟膏劑"
+                        or len(captures) != 1
+                        or p not in captures[0].get("section_hits", {}).get("7", [])
+                        or stop["pmids"] != evidence["after"].get(p)
+                    ):
+                        raise ValueError("Unbound route mismatch")
+                elif stop["status"] != "unresolved" or stop["pmids"] != evidence[
+                    "held"
+                ].get(p):
                     raise ValueError("Unbound unresolved study")
             notes["seats"][k] = {**case, "withheld": stops}
             continue

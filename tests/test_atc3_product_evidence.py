@@ -289,7 +289,7 @@ def test_r2_replays_distinct_partners_and_keeps_stops_separate():
     )
     assert sum(len(d["pairs"]) for d in reviews.values()) == 123
     assert sum(len(d["withheld"]) for d in reviews.values()) == 10
-    assert sum(len(M["followups"](k, d)) for k, d in reviews.items()) == 8
+    assert sum(len(M["followups"](k, d, through="r2")) for k, d in reviews.items()) == 8
     for code in (
         "AC42271421",
         "AC10168100",
@@ -395,3 +395,78 @@ def test_r3_product_delta_includes_changed_partners_and_failed_permit_checks():
     bad["prior_sha256"] = "1" * 64
     with pytest.raises(ValueError, match="Stale extension"):
         M["extend_review"](bad, batch="r3")
+
+
+def test_r4_product_review_chain_covers_all_new_names_and_failed_reads():
+    _, path, review = M["locations"]("r4")
+    delta = M["read"](path)
+    assert len(delta["records"]) == 25
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "r4") == delta
+    index, notes = M["extend_review"](M["read"](review), batch="r4")
+    assert index["snapshot"] == load_graph("20261231-r4").snapshot
+    assert (
+        len(index["records"]) == 79
+        and sum(len(row["captures"]) for row in index["records"].values()) == 74
+    )
+    rows = notes["seats"]
+    assert sum(len(v["pairs"]) for v in rows.values()) == 153
+    assert sum(len(v["withheld"]) for v in rows.values()) == 12
+    assert sum(len(v["pairs"]) >= 3 for v in rows.values()) == 24
+    assert (
+        sum(
+            sum(t["status"] != "source_difference" for t in v["pairs"].values()) >= 3
+            for v in rows.values()
+        )
+        == 21
+    )
+    assert sum(len(M["followups"](k, v)) for k, v in rows.items()) == 12
+    assert M["lookup"]("AC29833100")["sources"][0]["scope"] == "no_information"
+    assert M["lookup"]("BC22049109")["sources"][0]["scope"] == "pdf_permit_unverified"
+    assert M["lookup"]("AC44332229")["route"] == "pending"
+    assert "5 毫克" in M["lookup"]("BC21571100")["ingredient_review"]["basis"]
+
+
+def test_r4_no_transplant_oral_extrapolation_to_ointment():
+    topical = M["lookup"]("BC23346329")
+    assert topical["withheld"]["ketoconazole"]["status"] == "route_mismatch"
+    assert not topical["study_urls"] and not topical["clinical_transfer"]
+    oral = M["lookup"]("BC22043100")
+    assert oral["pairs"]["voriconazole"]["pmid"] == "31152598"
+    assert "ketoconazole" not in oral["pairs"]
+    review = M["read"](M["locations"]("r4")[2])
+    for route, pmid in (("oral", "9246018"), ("topical", "31152598")):
+        altered = deepcopy(review)
+        row = altered["seats"]["D11A-2"]
+        row["route"] = route
+        row["withheld"]["ketoconazole"]["pmids"] = [pmid]
+        with pytest.raises(ValueError, match="route mismatch"):
+            M["extend_review"](altered, batch="r4")
+
+
+def test_r4_discrepancies_bind_original_reports_and_fulltext_receipts():
+    cache = os.getenv("PHARMACY_ATC3_CAPTURE_DIR")
+    if cache:
+        progress = runpy.run_path(
+            str(Path(__file__).resolve().parents[1] / "scripts/atc3_progress.py")
+        )
+        logs = M["read"](M["ROOT"] / "r4-recheck-receipts.json")
+        assert progress["capture"](progress["plan"](logs), Path(cache)) == logs
+    for code, partner, pid in (
+        ("BC27006100", "ketoconazole", "10945311"),
+        ("BC23646100", "fentanyl", "17987285"),
+        ("BC25427100", "theophylline", "22541837"),
+        ("BC22509100", "metformin", "25219351"),
+    ):
+        item = M["lookup"](code)
+        check = item["source_followups"][partner]
+        assert item["pairs"][partner]["status"] == "source_difference"
+        assert check["original"] == pid and check["status"] == "unresolved"
+        if cache:
+            assert (
+                M["fulltext_receipt"](Path(cache) / "review" / f"full-{pid}.json", pid)
+                == check["fulltext_request"]
+            )
+    assert "歷史" in check["limits"]
+    with pytest.raises(ValueError, match="Missing source difference"):
+        M["followups"]("N03A-3", item, through="r3")

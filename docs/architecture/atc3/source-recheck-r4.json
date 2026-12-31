@@ -1,0 +1,76 @@
+{
+  "review_sha256": "caa67f53ae8f37b3d59d474191dd52161489e488085ac8e81f9b7924a2cbcbb8",
+  "receipts_sha256": "03a54a196fba1c9bfec0c9be32b691d6b5566e41cf7ee8ce00567dff0350b8ec",
+  "snapshot": "6669c8ad49befcd617ca606cc1749e2f525898b3f9c2d222fa42183ff5769021",
+  "patch_sha256": "236778c313153c08cf031540e1044515370452354b4200b8bad3c519650a2755",
+  "seats": {
+    "A07E-3": {
+      "ketoconazole": {
+        "original": "10945311",
+        "search": "pk-budesonide",
+        "reviewed": {
+          "10945311": "abstract"
+        },
+        "fulltext_request": {
+          "sha256": "371b56447a3187c64003c70400d93fa98a782eda0e70adae9d1dd51ce0ed60cb",
+          "response": "access_notice"
+        },
+        "status": "unresolved",
+        "limits": "仿單未列使用哪一種給藥方案得出八倍。摘要同服為 6.5 倍，另兩篇是腸道局部給藥。",
+        "next_step": "查原廠引文、釋放方式、劑量及採樣期間，確認八倍是否來自另一試驗。",
+        "excluded": {
+          "22538054": "近端空腸局部預處理，含模型估計。",
+          "18706998": "不同腸段局部給藥，不等同整錠口服試驗。"
+        }
+      }
+    },
+    "J02A-3": {
+      "fentanyl": {
+        "original": "17987285",
+        "search": "pk-fentanyl",
+        "reviewed": {
+          "17987285": "abstract"
+        },
+        "fulltext_request": {
+          "sha256": "0f6b207bf52c769bddf414d80f7eddaef542c862ab2ed3b07a81b4fbe01c994f",
+          "response": "access_notice"
+        },
+        "status": "unresolved",
+        "limits": "1.34 與 1.4 的報告精度不同。只有摘要，無法確認 AUC 時窗、統計量及計算基準完全一致。",
+        "next_step": "核對 AUC0–∞ 表格、受試者內比值與組平均比，查仿單引用。"
+      }
+    },
+    "M04A-2": {
+      "theophylline": {
+        "original": "22541837",
+        "search": "r4-pk-theophylline",
+        "reviewed": {
+          "22541837": "abstract"
+        },
+        "fulltext_request": {
+          "sha256": "0de4e4b9be0c8f00c8b313a9b03caacc56e00940407e4263e623824985ab2654",
+          "response": "unavailable"
+        },
+        "status": "unresolved",
+        "limits": "原摘要另列峰值均值 4.4 與 4.1 µg/mL、AUC 122.3 與 115.2 µg·h/mL。中心值比與均值之比可能不同。",
+        "next_step": "追查未四捨五入的原表、統計方法及仿單所用平均定義。"
+      }
+    },
+    "N03A-3": {
+      "metformin": {
+        "original": "25219351",
+        "search": "pk-topiramate",
+        "reviewed": {
+          "25219351": "abstract"
+        },
+        "fulltext_request": {
+          "sha256": "9b352e4f8dca29c1ce3054e7b2093d4466274c6cea6c8945d2a6556bda467305",
+          "response": "unavailable"
+        },
+        "status": "unresolved",
+        "limits": "第一個研究先給 metformin 三天，第 4 至 10 天才加入 topiramate。反向清除率使用歷史比較，不具同期單用 topiramate 對照。",
+        "next_step": "追查仿單引用、topiramate 單用基準及清除率計算方式，分開兩個方向。"
+      }
+    }
+  }
+}
