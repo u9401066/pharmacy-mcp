@@ -1,0 +1,294 @@
+"""Replay a fixed ATC3 evidence ledger without promoting search results."""
+
+import argparse
+import csv
+import hashlib
+import json
+import re
+from collections import Counter, defaultdict
+from datetime import UTC, datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1] / "docs/architecture/atc3"
+BEFORE = "20261215-azole-statin"
+AFTER = "20261231-glycemia-review"
+DIRECT = {
+    "human_pk",
+    "human_pk_pd",
+    "human_pd",
+    "randomized_trial",
+    "OCLA randomized trial",
+}
+OTHER = {
+    "glycyrrhiza glabra extract (low glycyrrhizic acid)",
+    "glycyrrhizin",
+    "st. john's wort",
+    "caffeine",
+    "grapefruit juice",
+}
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def capture(plan, cache):
+    out = {}
+    for row in plan:
+        name = row["name"]
+        code = row["id"]
+        if name in out or not re.fullmatch("[a-zA-Z0-9_-]{1,80}", code):
+            raise ValueError("Duplicate name or unsafe id")
+        sdk = row["engine"] == "sdk"
+        path = cache / ("hits" if sdk else "pub") / (code + ".json")
+        hit = read(path)
+        if sdk:
+            q, n, results, total, observed = (
+                hit[k] for k in ("q", "limit", "items", "total", "observed")
+            )
+            warnings = hit["warnings"]
+        elif row["engine"] == "unified_search":
+            meta = hit["source_metadata"]["pubmed"]
+            q = meta["logical_query"]
+            if (
+                hit["search_status"]["state"] != "completed"
+                or not meta["query_executed"]
+                or q != meta["physical_query"]
+                or meta["provider_mode"] != "relevance"
+                or meta.get("relaxation_attempts")
+            ):
+                raise ValueError("Relaxed or incomplete search")
+            n, results, total, warnings = (
+                15,
+                hit["articles"],
+                meta["total_available"],
+                meta["warnings"],
+            )
+            observed = (
+                datetime.fromtimestamp(path.stat().st_mtime, UTC).date().isoformat()
+            )
+        else:
+            raise ValueError("Unknown engine")
+        ids = [r["pmid"] for r in results]
+        if (
+            warnings
+            or (q, n) != (row["q"], row["limit"])
+            or not q.strip()
+            or not 1 <= n <= 100
+            or total is None
+            or len(ids) != min(n, total)
+            or len(ids) != len(set(ids))
+            or any(not re.fullmatch("[1-9][0-9]{0,11}", i) for i in ids)
+        ):
+            raise ValueError(f"Review search {code}")
+        out[name] = {
+            **row,
+            "observed": observed,
+            "sha256": sha(path),
+            "total": total,
+            "pmids": ids,
+        }
+    return out
+
+
+def plan(rows):
+    return [
+        {
+            k: r[k]
+            for k in ("name", "id", "q", "limit", "engine", "reason", "old")
+            if k in r
+        }
+        for r in rows.values()
+    ]
+
+
+def pairs(claims):
+    refs = defaultdict(set)
+    disputed = set()
+    context = defaultdict(set)
+    for claim in claims:
+        key = tuple(sorted(claim["pair"]))
+        if claim.get("signals"):
+            disputed.add(key)
+        for s in claim.get("studies", []):
+            context[key].add(s["pmid"])
+            if (
+                s["relation"] in ("primary_source", "supporting_endpoint")
+                and s["design"] in DIRECT
+            ):
+                refs[key].add(s["pmid"])
+    for key in disputed:
+        refs.setdefault(key, set())
+    selected = defaultdict(dict)
+    withheld = defaultdict(dict)
+    for (a, b), pmids in sorted(refs.items()):
+        if a == b or {a, b} & OTHER:
+            continue
+        for left, right in ((a, b), (b, a)):
+            dst = withheld if (a, b) in disputed else selected
+            dst[left.upper()][right] = sorted(
+                context[a, b] if dst is withheld else pmids
+            )
+    return selected, withheld
+
+
+def report(receipts, through, follow=None):
+    from pharmacy_mcp.infrastructure.providers.ddi import load_graph
+
+    baseline = load_graph(BEFORE)
+    latest = load_graph(through)
+    before, _ = pairs(baseline.reports["claims"])
+    after, held = pairs(latest.reports["claims"])
+    volume = read(ROOT / "volume-114.json")
+    ident = read(ROOT / "identity-114.json")
+    if ident["volume_sha256"] != sha(ROOT / "volume-114.json"):
+        raise ValueError("Wrong identity cohort")
+    groups = volume["groups"]
+    names = {x["name"] for v in groups.values() for x in v["top"]}
+    supp = {}
+    with (ROOT / "supplement-114.tsv").open(encoding="utf8", newline="") as f:
+        for drug, partner, pmid, question in csv.reader(f, delimiter="\t"):
+            name = drug.upper()
+            if (
+                name in names
+                or name in supp
+                or not any(
+                    set(c["pair"]) == {drug, partner}
+                    and any(s["pmid"] == pmid for s in c.get("studies", []))
+                    for c in baseline.reports["claims"]
+                )
+            ):
+                raise ValueError("Invalid supplement")
+            supp[name] = {"partner": partner, "pmid": pmid, "question": question}
+    for name, r in receipts.items():
+        code = r["id"].removesuffix("-alternate")
+        if re.fullmatch("[A-Z][0-9]{2}[A-Z]-[012]", code):
+            group, index = code.split("-")
+            if groups[group]["top"][int(index)]["name"] != name:
+                raise ValueError("Wrong seat in search")
+        elif code.removeprefix("supp-").upper() != name or (
+            name in supp
+        ) != code.startswith("supp-"):
+            raise ValueError("Wrong name in search")
+    if receipts.keys() != names | supp.keys() or any(
+        r["name"] != k for k, r in receipts.items()
+    ):
+        raise ValueError("Search denominator changed")
+    if follow is not None:
+        empty = {name for name, entry in receipts.items() if not entry["pmids"]}
+        if follow.keys() != empty or any(
+            entry["name"] != name or entry["id"] != receipts[name]["id"] + "-follow"
+            for name, entry in follow.items()
+        ):
+            raise ValueError("Follow-up must match previous zeros")
+    leads = {name: row["pmids"] for name, row in (receipts | (follow or {})).items()}
+    seats = {}
+    for code, g in groups.items():
+        for rank, r in enumerate(g["top"], start=1):
+            name = r["name"]
+            exemplar = r["example_code"]
+            check = ident["exemplars"][exemplar]
+            seats[f"{code}-{rank}"] = {
+                "name": name,
+                "example_code": exemplar,
+                "identity": check["status"],
+                "insert_link": bool(check.get("inserts")),
+                "before": len(before[name]),
+                "after": len(after[name]),
+            }
+    counts = {}
+    for label, keys in (
+        ("seats", [r["name"] for r in seats.values()]),
+        ("names", sorted(names)),
+        ("supplement", sorted(supp)),
+    ):
+        counts[label] = {
+            "n": len(keys),
+            "with_leads": sum(bool(receipts[k]["pmids"]) for k in keys),
+            "including_follow_up": sum(bool(leads[k]) for k in keys),
+        }
+        for phase, d in (("before", before), ("after", after)):
+            counts[label][phase] = {
+                f"at_least_{i}": sum(len(d[k]) >= i for k in keys) for i in (1, 3)
+            }
+    counts["seats"]["field_match_and_3"] = sum(
+        row["identity"] == "concordant_fields" and row["after"] >= 3
+        for row in seats.values()
+    )
+    ranked = {}
+    for name, row in sorted(receipts.items()):
+        todo = ["check_product_version_route"]
+        if held[name]:
+            todo.append("compare_discordant_endpoints")
+        if row.get("reason") or not row["pmids"]:
+            todo.append("check_synonyms_and_label")
+        if not leads[name]:
+            todo.append("seek_regulator_insert")
+        if len(after[name]) < 3:
+            todo.append("seek_partner_studies")
+        if leads[name]:
+            todo.append("screen_title_hits")
+        ranked[name] = {
+            "before": before[name],
+            "after": after[name],
+            "held": held[name],
+            "next": todo,
+        }
+    return {
+        "volume_sha256": ident["volume_sha256"],
+        "identity_sha256": sha(ROOT / "identity-114.json"),
+        "supplement_sha256": sha(ROOT / "supplement-114.tsv"),
+        "baseline": baseline.snapshot,
+        "through": through,
+        "snapshot": latest.snapshot,
+        "counts": counts,
+        "classes": len(groups),
+        "short_classes": {
+            k: len(v["top"]) for k, v in groups.items() if len(v["top"]) < 3
+        },
+        "retries": dict(
+            Counter(x["reason"] for x in receipts.values() if x.get("reason"))
+        ),
+        "seats": seats,
+        "supplement": supp,
+        "evidence": ranked,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("mode", choices=["capture", "plan", "report"])
+    parser.add_argument("input", type=Path)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--cache", type=Path)
+    parser.add_argument("--through", default=AFTER)
+    parser.add_argument("--follow", type=Path)
+    parser.add_argument("--sdk", action="store_true")
+    a = parser.parse_args()
+    source = read(a.input)
+    if a.mode == "capture":
+        if not a.cache:
+            parser.error("Use --cache with captured PubMed pages")
+        result = capture(source, a.cache)
+    elif a.mode == "plan":
+        result = plan(source)
+        if a.sdk:
+            for item in result:
+                item["engine"] = "sdk"
+    else:
+        result = report(source, a.through, read(a.follow) if a.follow else None)
+        if a.follow:
+            result["follow_sha256"] = sha(a.follow)
+        result["receipts_sha256"] = sha(a.input)
+        print(result["counts"])
+    with a.output.open("x", encoding="utf8") as f:
+        json.dump(result, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+if __name__ == "__main__":
+    main()

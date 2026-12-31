@@ -1,0 +1,1152 @@
+{
+  "A. ACUTUS ANTIVENIN 1000 TYROSINE U": {
+    "name": "A. ACUTUS ANTIVENIN 1000 TYROSINE U",
+    "engine": "sdk",
+    "id": "J06A-1-follow",
+    "q": "(\"acutus antivenom\"[tiab] OR \"antivenom\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "a30252e77408dff163787c7d1c9a23616fc6cb16a4d0c14316c951f6e84a16b0",
+    "total": 18,
+    "pmids": [
+      "31417406",
+      "24624150",
+      "17892234",
+      "2349578",
+      "9479470",
+      "12175616",
+      "34314803",
+      "1971128",
+      "8016849",
+      "25847302",
+      "8917700",
+      "26593212",
+      "10091133",
+      "2096528",
+      "33205728"
+    ]
+  },
+  "ALBUMIN TANNATE (=TANNALBIN)": {
+    "name": "ALBUMIN TANNATE (=TANNALBIN)",
+    "engine": "sdk",
+    "id": "A07X-1-follow",
+    "q": "\"albumin tannate\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "c435ac51fed7517c105f57337db76a344ad9ee7e5ac0c1f219c2accfccd34813",
+    "total": 0,
+    "pmids": []
+  },
+  "ALPROSTADIL": {
+    "name": "ALPROSTADIL",
+    "engine": "sdk",
+    "id": "C01E-2-follow",
+    "q": "(\"alprostadil\"[tiab] OR \"prostaglandin E1\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "2627fa688d047efcc3837e56e4b94ecda94f73d70e7c71fcc2c0392eef0bd2af",
+    "total": 302,
+    "pmids": [
+      "11149308",
+      "27930430",
+      "12409983",
+      "1252358",
+      "9106622",
+      "2891582",
+      "16845449",
+      "6334043",
+      "7527671",
+      "8549934",
+      "8224610",
+      "18817617",
+      "9679927",
+      "766087",
+      "1000127"
+    ]
+  },
+  "ALUMINUM DIHYDROXYALLANTOINATE (=ALDIOXA)": {
+    "name": "ALUMINUM DIHYDROXYALLANTOINATE (=ALDIOXA)",
+    "engine": "sdk",
+    "id": "A02A-1-alternate-follow",
+    "q": "\"aldioxa\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "f6c046bbe14a85c96bec668cf5d8b452d96df31b2c1cbf88e00e141b4750989b",
+    "total": 0,
+    "pmids": []
+  },
+  "ASPARTATE CALCIUM": {
+    "name": "ASPARTATE CALCIUM",
+    "engine": "sdk",
+    "id": "A12A-0-follow",
+    "q": "\"calcium aspartate\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "ae365fce981f75beb5bfa5cd26a2de26be25954fe435e62d8b07764a8682263b",
+    "total": 0,
+    "pmids": []
+  },
+  "BENOXINATE": {
+    "name": "BENOXINATE",
+    "engine": "sdk",
+    "id": "S01H-0-follow",
+    "q": "(\"benoxinate\"[tiab] OR \"oxybuprocaine\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "7bc95c46a3d9fcbfe453bda9bf50ea8b9ccd7a82cc1e0de2bc1b4bc7d2b1abfb",
+    "total": 5,
+    "pmids": [
+      "30639797",
+      "39722682",
+      "34177048",
+      "27483414",
+      "21524685"
+    ]
+  },
+  "BENZARONE": {
+    "name": "BENZARONE",
+    "engine": "sdk",
+    "id": "C05C-2-follow",
+    "q": "\"benzarone\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "2dc21041798ef86f3470df59debffefd87703857dcb97f7cd8b78fe786de3f65",
+    "total": 0,
+    "pmids": []
+  },
+  "BENZONATATE": {
+    "name": "BENZONATATE",
+    "engine": "sdk",
+    "id": "R05D-2-follow",
+    "q": "\"benzonatate\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "cdb81c7419aa835e8a6763b7b99227dc0c0371a7e79552139748c55b60e0e1be",
+    "total": 0,
+    "pmids": []
+  },
+  "BETAMETHASONE SODIUM PHOSPHATE": {
+    "name": "BETAMETHASONE SODIUM PHOSPHATE",
+    "engine": "sdk",
+    "id": "S01B-1-follow",
+    "q": "(\"betamethasone sodium phosphate\"[tiab] OR \"betamethasone\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "cd8979b8412408f89bd5427083cec207768c9f42065163bef5aa7d1353031125",
+    "total": 82,
+    "pmids": [
+      "1663675",
+      "28330503",
+      "15304191",
+      "8942886",
+      "20693312",
+      "23272120",
+      "25899007",
+      "27939",
+      "26076198",
+      "25707543",
+      "1681841",
+      "17315208",
+      "8462297",
+      "6239672",
+      "6701048"
+    ]
+  },
+  "BETHANECHOL CHLORIDE": {
+    "name": "BETHANECHOL CHLORIDE",
+    "engine": "sdk",
+    "id": "N07A-0-follow",
+    "q": "(\"bethanechol chloride\"[tiab] OR \"bethanechol\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "f01425860dc18739d0f100880f7ff3ea9f03f63eb1f997e03ed5b05bfb457137",
+    "total": 83,
+    "pmids": [
+      "1359071",
+      "2872022",
+      "6141740",
+      "6136992",
+      "2871953",
+      "6127794",
+      "25886199",
+      "1720093",
+      "378623",
+      "18649990",
+      "19501270",
+      "16580144",
+      "9887055",
+      "2160000",
+      "833752"
+    ]
+  },
+  "BUTENAFINE HCL": {
+    "name": "BUTENAFINE HCL",
+    "engine": "sdk",
+    "id": "D01A-1-follow",
+    "q": "\"butenafine\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "8047355fcc5da8b3e69619289cb758a72bedbff838bce966364c596f01e88cf0",
+    "total": 2,
+    "pmids": [
+      "16762206",
+      "24215461"
+    ]
+  },
+  "CADEXOMER IODINE": {
+    "name": "CADEXOMER IODINE",
+    "engine": "sdk",
+    "id": "D03A-2-follow",
+    "q": "\"cadexomer iodine\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "05000bf8eb20e590292f4320469e87e46585a1a09c07d79cf238c04a61e092dd",
+    "total": 0,
+    "pmids": []
+  },
+  "CARBOMER (=CARBOPOL=CARBOXYPOLYMETHYLENE)": {
+    "name": "CARBOMER (=CARBOPOL=CARBOXYPOLYMETHYLENE)",
+    "engine": "sdk",
+    "id": "S01X-0-follow",
+    "q": "\"carbomer\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "ef0e5c94f82f0170d2d7dbe5c1f47e347684afadd9d6a05b25c37db8825ad9ed",
+    "total": 4,
+    "pmids": [
+      "39321511",
+      "19398245",
+      "17398083",
+      "8956332"
+    ]
+  },
+  "CARNITINE L-": {
+    "name": "CARNITINE L-",
+    "engine": "sdk",
+    "id": "A16A-0-follow",
+    "q": "(\"levocarnitine\"[tiab] OR \"L-carnitine\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "8ec96de824065a13bc58f6c493b6f2f3a13e933cabfb5973b74ee76d2cb060ea",
+    "total": 159,
+    "pmids": [
+      "27885969",
+      "29981320",
+      "25390277",
+      "35293664",
+      "39812138",
+      "21148202",
+      "24347302",
+      "27499337",
+      "26902121",
+      "7562478",
+      "20708681",
+      "20158454",
+      "12270513",
+      "16539668",
+      "26365120"
+    ]
+  },
+  "CHOLINE SALICYLATE": {
+    "name": "CHOLINE SALICYLATE",
+    "engine": "sdk",
+    "id": "A01A-2-follow",
+    "q": "\"choline salicylate\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "52901c6e972a2b8ff8e01be4555cf443866e905552e422b5e2dee02d087e3739",
+    "total": 1,
+    "pmids": [
+      "33507295"
+    ]
+  },
+  "CROTAMITON": {
+    "name": "CROTAMITON",
+    "engine": "sdk",
+    "id": "P03A-2-follow",
+    "q": "\"crotamiton\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "e1808dc9b6490f2360e215bcb4c951724430b2afa4d75668438ab9c59be06112",
+    "total": 0,
+    "pmids": []
+  },
+  "CYANOCOBALAMIN (=VIT B12)": {
+    "name": "CYANOCOBALAMIN (=VIT B12)",
+    "engine": "sdk",
+    "id": "S01X-2-follow",
+    "q": "(\"cyanocobalamin\"[tiab] OR \"vitamin B12\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "575a2cd65984437d740ecd009a8ef642634cb244b335327868623f6f6923f728",
+    "total": 95,
+    "pmids": [
+      "21141702",
+      "29796230",
+      "41543266",
+      "25891525",
+      "25089530",
+      "9583842",
+      "34580381",
+      "23588242",
+      "16699836",
+      "6711254",
+      "12096086",
+      "23351309",
+      "6126492",
+      "31450076",
+      "25257064"
+    ]
+  },
+  "DARBEPOETIN ALFA": {
+    "name": "DARBEPOETIN ALFA",
+    "engine": "sdk",
+    "id": "B03X-1-follow",
+    "q": "\"darbepoetin alfa\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "24e31aea99a6881ae2e8cc0649433d2e7d9dd41ec1fa469a19f696e62848ac42",
+    "total": 4,
+    "pmids": [
+      "32438400",
+      "23089408",
+      "21098317",
+      "11308269"
+    ]
+  },
+  "DEXCHLORPHENIRAMINE MALEATE": {
+    "name": "DEXCHLORPHENIRAMINE MALEATE",
+    "engine": "sdk",
+    "id": "R06A-2-follow",
+    "q": "(\"dexchlorpheniramine maleate\"[tiab] OR \"dexchlorpheniramine\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "3030294fbac2b02ced8ea1f7d6784b6e986102d8aaaac78706c3254706e76884",
+    "total": 8,
+    "pmids": [
+      "10980276",
+      "29306307",
+      "351355",
+      "16631358",
+      "12771491",
+      "5726781",
+      "872876",
+      "5535577"
+    ]
+  },
+  "DICETHIAMINE HCL": {
+    "name": "DICETHIAMINE HCL",
+    "engine": "sdk",
+    "id": "A11D-1-follow",
+    "q": "\"dicethiamine\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "59970caf690e32df87b1cd69a74af2d908640aeef0a69cae2a291cebee1193d2",
+    "total": 0,
+    "pmids": []
+  },
+  "DINOPROSTONE": {
+    "name": "DINOPROSTONE",
+    "engine": "sdk",
+    "id": "G02A-2-follow",
+    "q": "(\"dinoprostone\"[tiab] OR \"prostaglandin E2\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "b4468a0c9dd6dd231af778ee444ca7d11ab760a164b4e238e513d070d3bee21b",
+    "total": 826,
+    "pmids": [
+      "3061568",
+      "15813989",
+      "27380212",
+      "29942116",
+      "9365150",
+      "26954392",
+      "6830407",
+      "7989342",
+      "29789128",
+      "16650848",
+      "14984413",
+      "9127814",
+      "7908638",
+      "15720523",
+      "23237743"
+    ]
+  },
+  "DIOCTAHEDRAL SMECTITE (=DIOSMECTITE)": {
+    "name": "DIOCTAHEDRAL SMECTITE (=DIOSMECTITE)",
+    "engine": "sdk",
+    "id": "A07B-0-follow",
+    "q": "(\"dioctahedral smectite\"[tiab] OR \"diosmectite\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "331c27ec67c4b406a87b8cfc87f616c59e1df4fe82ab32913675e07e18723771",
+    "total": 2,
+    "pmids": [
+      "10332080",
+      "42056456"
+    ]
+  },
+  "DISODIUM CLODRONATE (TETRAHYDRATE)": {
+    "name": "DISODIUM CLODRONATE (TETRAHYDRATE)",
+    "engine": "sdk",
+    "id": "M05B-1-follow",
+    "q": "(\"disodium clodronate\"[tiab] OR \"clodronate\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "843a39b1a7e49c4e70e6dd9626997e62e60bc5851ec249d04d7545b94d6a586e",
+    "total": 25,
+    "pmids": [
+      "8573422",
+      "29696624",
+      "12882810",
+      "32579956",
+      "27096953",
+      "38105266",
+      "11525440",
+      "16260585",
+      "34246810",
+      "15895282",
+      "30442252",
+      "30713248",
+      "10913925",
+      "9575962",
+      "17924976"
+    ]
+  },
+  "EFANESOCTOCOG ALFA (BIVV001)": {
+    "name": "EFANESOCTOCOG ALFA (BIVV001)",
+    "engine": "sdk",
+    "id": "B02B-0-follow",
+    "q": "\"efanesoctocog alfa\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "cb0493f77a98eac74376f85663c5b7ae117120c511973d57818564a517827584",
+    "total": 0,
+    "pmids": []
+  },
+  "EPOETIN BETA (GENETICAL RECOMBINANT)": {
+    "name": "EPOETIN BETA (GENETICAL RECOMBINANT)",
+    "engine": "sdk",
+    "id": "B03X-0-follow",
+    "q": "\"epoetin beta\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "29261cc33bfb5262d9465eb77c05199bef4016d4c7e43ba9f58215a52b1aeb22",
+    "total": 1,
+    "pmids": [
+      "37032382"
+    ]
+  },
+  "ERGONOVINE MALEATE": {
+    "name": "ERGONOVINE MALEATE",
+    "engine": "sdk",
+    "id": "G02A-0-follow",
+    "q": "(\"ergonovine maleate\"[tiab] OR \"ergonovine\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "6eb0b39406cdfe18adc94d9023b8e3d68b43c7bc06b8015569f1a743287bd350",
+    "total": 15,
+    "pmids": [
+      "2766515",
+      "15038775",
+      "850135",
+      "19330079",
+      "3944386",
+      "891618",
+      "2744397",
+      "6114172",
+      "11065224",
+      "3664542",
+      "9562319",
+      "7359366",
+      "7284156",
+      "12543053",
+      "5630845"
+    ]
+  },
+  "ETOFENAMATE": {
+    "name": "ETOFENAMATE",
+    "engine": "sdk",
+    "id": "M02A-1-follow",
+    "q": "\"etofenamate\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "647acc4e3434ffed803cefd20a9c20145e9234a44f801afbea7b22167e109659",
+    "total": 0,
+    "pmids": []
+  },
+  "FARICIMAB": {
+    "name": "FARICIMAB",
+    "engine": "sdk",
+    "id": "S01L-1-follow",
+    "q": "\"faricimab\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "e2805011e6f227985af4cba4118db6b7557bab815c442912bc04ca083ea0ca08",
+    "total": 0,
+    "pmids": []
+  },
+  "FLUDIAZEPAM": {
+    "name": "FLUDIAZEPAM",
+    "engine": "sdk",
+    "id": "N05B-2-alternate-follow",
+    "q": "\"fludiazepam\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "741167bcf030a79df8eab420d0b268b1fa95354639872acaf5bd71684a54fc85",
+    "total": 4,
+    "pmids": [
+      "197556",
+      "648585",
+      "24719",
+      "22729"
+    ]
+  },
+  "FUSAFUNGINE": {
+    "name": "FUSAFUNGINE",
+    "engine": "sdk",
+    "id": "R02A-0-follow",
+    "q": "\"fusafungine\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "7088f49de0b2d9d9a6b31b1b5dad54753d00fe734e25aae8f7b8733e2debed12",
+    "total": 0,
+    "pmids": []
+  },
+  "GESTRINONE": {
+    "name": "GESTRINONE",
+    "engine": "sdk",
+    "id": "G03X-2-follow",
+    "q": "\"gestrinone\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "45bb26afa9c2e70c7b13ea04cc0720fdbb7c1fe22a0b66b62419a6ea0b0673c3",
+    "total": 1,
+    "pmids": [
+      "41916685"
+    ]
+  },
+  "HYMECROMONE (=IMECROMONE)": {
+    "name": "HYMECROMONE (=IMECROMONE)",
+    "engine": "sdk",
+    "id": "A05A-1-follow",
+    "q": "(\"hymecromone\"[tiab] OR \"4-methylumbelliferone\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "0ed79c226908f91dbe32bd22f7972640f6c6726154e086a8cba6a405e0ef3e3c",
+    "total": 59,
+    "pmids": [
+      "32367776",
+      "16985062",
+      "26425918",
+      "24400440",
+      "29467215",
+      "25008344",
+      "25903196",
+      "28466663",
+      "30275202",
+      "27223851",
+      "26536846",
+      "30484368",
+      "24829606",
+      "23016456",
+      "25502512"
+    ]
+  },
+  "HYOSCINE BUTYLBROMIDE": {
+    "name": "HYOSCINE BUTYLBROMIDE",
+    "engine": "sdk",
+    "id": "A03B-1-follow",
+    "q": "(\"hyoscine butylbromide\"[tiab] OR \"butylscopolamine\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "5371a7351dc25911e7579d259d094f715d2228e612f84ae7123a384cc029c4d1",
+    "total": 13,
+    "pmids": [
+      "29306307",
+      "23095734",
+      "25402013",
+      "29583040",
+      "25663923",
+      "7195953",
+      "21737479",
+      "166720",
+      "2867956",
+      "17581003",
+      "6860531",
+      "22252547",
+      "4353460"
+    ]
+  },
+  "HYPROMELLOSE (=HYDROXYPROPYLMETHYLCELLULOSE)": {
+    "name": "HYPROMELLOSE (=HYDROXYPROPYLMETHYLCELLULOSE)",
+    "engine": "sdk",
+    "id": "S01X-1-follow",
+    "q": "\"hypromellose\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "04808f598aeada5d62efafff58be15026f9c776cbbd8f9aedcb57be163edb773",
+    "total": 8,
+    "pmids": [
+      "24353023",
+      "21872931",
+      "33278493",
+      "21238588",
+      "39846690",
+      "27988162",
+      "28985960",
+      "18386838"
+    ]
+  },
+  "INACTIVATED RABIES VIRUS": {
+    "name": "INACTIVATED RABIES VIRUS",
+    "engine": "sdk",
+    "id": "J07B-0-follow",
+    "q": "(\"inactivated rabies virus\"[tiab] OR \"rabies vaccine\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "f8ea17ddd7b669a7ff201d4753bd50eff7409b5358de9797be2bd4705839e4c7",
+    "total": 18,
+    "pmids": [
+      "24873986",
+      "38648774",
+      "26875535",
+      "23787558",
+      "33091433",
+      "31173772",
+      "24680943",
+      "34547486",
+      "18048461",
+      "30859618",
+      "18804136",
+      "31549899",
+      "19043320",
+      "4637609",
+      "9707796"
+    ]
+  },
+  "INSULIN ASPART": {
+    "name": "INSULIN ASPART",
+    "engine": "sdk",
+    "id": "A10A-1-follow",
+    "q": "\"insulin aspart\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "92ff8de66bc3f88a7fde2792e5a496abf93c0dcf6fa2b1830be1d50cb9210eee",
+    "total": 4,
+    "pmids": [
+      "27255431",
+      "19427051",
+      "23471710",
+      "42292795"
+    ]
+  },
+  "IRON (HYDROXIDE POLYMALTOSE COMPLEX)": {
+    "name": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)",
+    "engine": "sdk",
+    "id": "B03A-0-follow",
+    "q": "\"iron polymaltose\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "d27381eb19932cc3235c0ac011de450852cab7116790b8a9fa219f5be836fff5",
+    "total": 1,
+    "pmids": [
+      "26968599"
+    ]
+  },
+  "IRON (POLYSACCHARIDE COMPLEX)": {
+    "name": "IRON (POLYSACCHARIDE COMPLEX)",
+    "engine": "sdk",
+    "id": "B03A-1-follow",
+    "q": "\"polysaccharide iron complex\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "8389d1ff1bfda5b706faa2c74213a758542414ac9b5167638cb636d63ac62a61",
+    "total": 1,
+    "pmids": [
+      "17723081"
+    ]
+  },
+  "LACTOBACILLUS CASEI VARIETY RHAMNOSUS": {
+    "name": "LACTOBACILLUS CASEI VARIETY RHAMNOSUS",
+    "engine": "sdk",
+    "id": "A07F-1-follow",
+    "q": "(\"lactobacillus casei variety rhamnosus\"[tiab] OR \"lactobacillus rhamnosus\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "a69e8c0bddce5bd94cc4a08bd90830b61f0e3237e540d5298969524b4b6d3706",
+    "total": 28,
+    "pmids": [
+      "25592987",
+      "29212822",
+      "28978323",
+      "26503737",
+      "26923511",
+      "24483336",
+      "22430833",
+      "22231454",
+      "34600097",
+      "19036564",
+      "42732305",
+      "34027273",
+      "38072489",
+      "41259559",
+      "40333065"
+    ]
+  },
+  "LEUCOVORIN CALCIUM": {
+    "name": "LEUCOVORIN CALCIUM",
+    "engine": "sdk",
+    "id": "V03A-2-follow",
+    "q": "(\"leucovorin calcium\"[tiab] OR \"leucovorin\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "b53a783ccda940f1a6d20b9562b68504bbb84ddfae91e0dc5d19e0de659ab8ca",
+    "total": 228,
+    "pmids": [
+      "16014372",
+      "10466909",
+      "28386133",
+      "26317650",
+      "3872631",
+      "27175995",
+      "12046638",
+      "19622348",
+      "29607891",
+      "30551953",
+      "12448653",
+      "30802430",
+      "1532459",
+      "20976600",
+      "41501979"
+    ]
+  },
+  "LONOCTOCOG ALFA (RVIII-SINGLE CHAIN)": {
+    "name": "LONOCTOCOG ALFA (RVIII-SINGLE CHAIN)",
+    "engine": "sdk",
+    "id": "B02B-1-follow",
+    "q": "\"lonoctocog alfa\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "a6967998ccf1980c6c75666916f0ae5d7edb1dc1ba17b62615aa38f3fbed8565",
+    "total": 0,
+    "pmids": []
+  },
+  "MECOBALAMIN": {
+    "name": "MECOBALAMIN",
+    "engine": "sdk",
+    "id": "B03B-0-follow",
+    "q": "(\"mecobalamin\"[tiab] OR \"methylcobalamin\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "aeb945d990c31e4deedfee205207618babf8d1dc96e3c7cb2396e2121405eb34",
+    "total": 11,
+    "pmids": [
+      "41543266",
+      "29408383",
+      "41087417",
+      "8198428",
+      "4016268",
+      "20430500",
+      "9931288",
+      "40433181",
+      "20508297",
+      "643850",
+      "6892658"
+    ]
+  },
+  "METHSCOPOLAMINE": {
+    "name": "METHSCOPOLAMINE",
+    "engine": "sdk",
+    "id": "A03B-2-follow",
+    "q": "\"methscopolamine\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "e917d86951582f6aa75a904f0c1282868ccd41702916a28f544e4b5233784177",
+    "total": 7,
+    "pmids": [
+      "3826404",
+      "975633",
+      "403551",
+      "15847",
+      "137340",
+      "3993383",
+      "2539201"
+    ]
+  },
+  "METHYLEPHEDRINE": {
+    "name": "METHYLEPHEDRINE",
+    "engine": "sdk",
+    "id": "R03C-1-follow",
+    "q": "\"methylephedrine\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "0096ccbb9614a24179ddd41dd8a752754a072dc45f5c74974cf610a91354b9d4",
+    "total": 7,
+    "pmids": [
+      "25660335",
+      "28809091",
+      "2384857",
+      "1364430",
+      "37369168",
+      "2096403",
+      "1980411"
+    ]
+  },
+  "METHYLERGONOVINE MALEATE": {
+    "name": "METHYLERGONOVINE MALEATE",
+    "engine": "sdk",
+    "id": "G02A-1-follow",
+    "q": "(\"methylergonovine maleate\"[tiab] OR \"methylergonovine\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "702caa49c1dc94ca975e5dadc555df72f27636d2bea8c6c01486275095ace890",
+    "total": 3,
+    "pmids": [
+      "11065224",
+      "6772031",
+      "14264798"
+    ]
+  },
+  "NEOSTIGMINE METHYLSULFATE": {
+    "name": "NEOSTIGMINE METHYLSULFATE",
+    "engine": "sdk",
+    "id": "S01E-2-follow",
+    "q": "(\"neostigmine methylsulfate\"[tiab] OR \"neostigmine\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "2e569423019feeb9aca3e9e49a765534eeb71566aa202a23f164e73cc4f74683",
+    "total": 295,
+    "pmids": [
+      "7553999",
+      "8217176",
+      "9477052",
+      "15778268",
+      "17499313",
+      "5413282",
+      "3622253",
+      "1397007",
+      "8101790",
+      "12753445",
+      "29794481",
+      "6293347",
+      "11775710",
+      "15088685",
+      "9068341"
+    ]
+  },
+  "OTILONIUM BROMIDE": {
+    "name": "OTILONIUM BROMIDE",
+    "engine": "sdk",
+    "id": "A03A-1-follow",
+    "q": "(\"otilonium bromide\"[tiab] OR \"otilonium\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "21c0b5db4c03dc72f9026f41be9389b83046ce0cd4fb9d8ca55277ed78598d62",
+    "total": 3,
+    "pmids": [
+      "35729200",
+      "31569833",
+      "29196484"
+    ]
+  },
+  "PALIVIZUMAB": {
+    "name": "PALIVIZUMAB",
+    "engine": "sdk",
+    "id": "J06B-1-follow",
+    "q": "\"palivizumab\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "0145b936549a16922b044deeafa6481d9e9f37c52e3b6f559b2939d6a8cc5b78",
+    "total": 2,
+    "pmids": [
+      "28413427",
+      "33214672"
+    ]
+  },
+  "PANAZON": {
+    "name": "PANAZON",
+    "engine": "sdk",
+    "id": "A07A-2-follow",
+    "q": "\"panazon\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "87214305aa8aee0e363494447390cc305cf9cb13381c857d47ff2e72d68aa674",
+    "total": 0,
+    "pmids": []
+  },
+  "PHENPROBAMATE": {
+    "name": "PHENPROBAMATE",
+    "engine": "sdk",
+    "id": "M03B-2-follow",
+    "q": "\"phenprobamate\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "d153eb4833c11e58202a9f5ba86cf3549f3b2d304a938db6234e430e4a4c3654",
+    "total": 0,
+    "pmids": []
+  },
+  "PHOSPHOLIPIDIC FRACTION FROM PIG LUNG": {
+    "name": "PHOSPHOLIPIDIC FRACTION FROM PIG LUNG",
+    "engine": "sdk",
+    "id": "R07A-0-alternate-follow",
+    "q": "\"poractant alfa\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "3350ecd2746e12d16fe92349ea32e619cb0c77efdde2912df6238864516e9de4",
+    "total": 1,
+    "pmids": [
+      "32977392"
+    ]
+  },
+  "POLYSTYRENE SULFONATE (CALCIUM) 9 ％": {
+    "name": "POLYSTYRENE SULFONATE (CALCIUM) 9 ％",
+    "engine": "sdk",
+    "id": "V03A-1-follow",
+    "q": "\"calcium polystyrene sulfonate\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "ffa8ecfb440872835444918b2e65893fd514b17a5fbb3b4592b49bf88d64a295",
+    "total": 2,
+    "pmids": [
+      "15863890",
+      "18057793"
+    ]
+  },
+  "POTASSIUM GLUCONATE": {
+    "name": "POTASSIUM GLUCONATE",
+    "engine": "sdk",
+    "id": "A12B-1-follow",
+    "q": "\"potassium gluconate\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "ae6dab5869e55de0370a560cb5458d2271520b81f6db9091378778b92566c87f",
+    "total": 1,
+    "pmids": [
+      "8707379"
+    ]
+  },
+  "PREDNISOLONE ACETATE": {
+    "name": "PREDNISOLONE ACETATE",
+    "engine": "sdk",
+    "id": "S01B-2-follow",
+    "q": "\"prednisolone acetate\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "01c66f6f01831cd4158f27930d694091ade07dd41c34d9fde9ba9b3b28cae25d",
+    "total": 4,
+    "pmids": [
+      "17900233",
+      "8538996",
+      "24266264",
+      "6604931"
+    ]
+  },
+  "RADIUM-223 CHLORIDE": {
+    "name": "RADIUM-223 CHLORIDE",
+    "engine": "sdk",
+    "id": "V10X-0-follow",
+    "q": "(\"radium-223 chloride\"[tiab] OR \"radium-223\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "110695ac803782e8ec40c685811eb8b470aa139ca6e715256445421d522abf68",
+    "total": 4,
+    "pmids": [
+      "40450503",
+      "41763609",
+      "39769434",
+      "30547207"
+    ]
+  },
+  "SEAPROSE S": {
+    "name": "SEAPROSE S",
+    "engine": "sdk",
+    "id": "B06A-0-follow",
+    "q": "\"seaprose s\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "09d74c26e4b412729a2f3de50e05c21373fec9a95571845a2a2376fdcb8f92b1",
+    "total": 0,
+    "pmids": []
+  },
+  "SENNOSIDE A+B(CALCIUM)": {
+    "name": "SENNOSIDE A+B(CALCIUM)",
+    "engine": "sdk",
+    "id": "A06A-0-follow",
+    "q": "\"sennosides\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "e2e37c7bfcaaaec629fe6a37f090ae06536d5c8c6dc8e300657f69b82994a0ab",
+    "total": 5,
+    "pmids": [
+      "32976943",
+      "16204942",
+      "1361561",
+      "17098405",
+      "21803754"
+    ]
+  },
+  "SERRAPEPTASE (=SERRATIOPEPTIDASE)": {
+    "name": "SERRAPEPTASE (=SERRATIOPEPTIDASE)",
+    "engine": "sdk",
+    "id": "B06A-1-follow",
+    "q": "(\"serrapeptase\"[tiab] OR \"serratiopeptidase\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "209ddc4efd14e9ce0d0b5603f361175b4f8b51ccec91cd7ac28d455e287ec5fb",
+    "total": 4,
+    "pmids": [
+      "24067485",
+      "28351512",
+      "28648640",
+      "8109925"
+    ]
+  },
+  "SOMATROPIN": {
+    "name": "SOMATROPIN",
+    "engine": "sdk",
+    "id": "H01A-0-follow",
+    "q": "(\"somatropin\"[tiab] OR \"human growth hormone\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "035cc27ec1c1df37c1019f7f6801c90bba1568ca2bf98aa1f5c4bba2cba22b33",
+    "total": 80,
+    "pmids": [
+      "1152091",
+      "28115288",
+      "2058952",
+      "24553176",
+      "29699852",
+      "3092196",
+      "18506902",
+      "9435550",
+      "1641767",
+      "15001600",
+      "12127300",
+      "28830317",
+      "8764180",
+      "27923197",
+      "16565728"
+    ]
+  },
+  "SULCONAZOLE NITRATE": {
+    "name": "SULCONAZOLE NITRATE",
+    "engine": "sdk",
+    "id": "D01A-2-follow",
+    "q": "(\"sulconazole nitrate\"[tiab] OR \"sulconazole\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "77bb6cb3dcdf6119023e43bcf9eeca61177307339cd70492775de2519c67d5ab",
+    "total": 3,
+    "pmids": [
+      "11854151",
+      "35847500",
+      "41004213"
+    ]
+  },
+  "TERBUTALINE SULFATE": {
+    "name": "TERBUTALINE SULFATE",
+    "engine": "sdk",
+    "id": "R03A-0-follow",
+    "q": "(\"terbutaline sulfate\"[tiab] OR \"terbutaline\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "d1afe0e610f6cb8a67bf072d27f90def2a203a0eb19e1e53556903133d1d7195",
+    "total": 123,
+    "pmids": [
+      "26426856",
+      "30442654",
+      "7065573",
+      "10806139",
+      "3013487",
+      "8934961",
+      "6239672",
+      "3530592",
+      "2823354",
+      "17480040",
+      "20970435",
+      "7913199",
+      "8131528",
+      "2842458",
+      "9373782"
+    ]
+  },
+  "THYROTROPIN ALFA": {
+    "name": "THYROTROPIN ALFA",
+    "engine": "sdk",
+    "id": "H01A-1-follow",
+    "q": "\"thyrotropin alfa\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "653d12ffc2558e9e30a2155d647115495bc368fbde00fd60b66badccf205b720",
+    "total": 0,
+    "pmids": []
+  },
+  "TOCOPHEROL NICOTINATE": {
+    "name": "TOCOPHEROL NICOTINATE",
+    "engine": "sdk",
+    "id": "A11H-1-follow",
+    "q": "\"tocopherol nicotinate\"[tiab] AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "cec137e681cf0c4259f7193fe5a2a042584b6bd2286c3d35557aec227d5cd6fb",
+    "total": 1,
+    "pmids": [
+      "3675687"
+    ]
+  },
+  "TRIHEXYPHENIDYL HCL (=BENZHEXOL HYDROCHLORIDE)": {
+    "name": "TRIHEXYPHENIDYL HCL (=BENZHEXOL HYDROCHLORIDE)",
+    "engine": "sdk",
+    "id": "N04A-0-follow",
+    "q": "(\"trihexyphenidyl hcl\"[tiab] OR \"trihexyphenidyl\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "81106839dd1e58c4ab3ea2d298b846ba5035c07ba27706d2df01a0977ededb3e",
+    "total": 48,
+    "pmids": [
+      "2882538",
+      "23959162",
+      "6632",
+      "9347382",
+      "12907310",
+      "25850380",
+      "8776716",
+      "1855620",
+      "9877318",
+      "6276790",
+      "40450364",
+      "7200248",
+      "3569712",
+      "3088650",
+      "26997732"
+    ]
+  },
+  "UBIDECARENONE": {
+    "name": "UBIDECARENONE",
+    "engine": "sdk",
+    "id": "C01E-0-follow",
+    "q": "(\"ubidecarenone\"[tiab] OR \"coenzyme Q10\"[tiab]) AND (\"Drug Interactions\"[mh] OR \"drug interaction\"[tiab] OR coadministration[tiab] OR coadministered[tiab]) NOT review[pt]",
+    "limit": 15,
+    "observed": "2026-12-31",
+    "sha256": "21feb8780f82432fe1d8bf02ae021fb1d4f837bcfbe8823f0e45a3b44a2d5401",
+    "total": 118,
+    "pmids": [
+      "23901824",
+      "11460879",
+      "23959313",
+      "32546906",
+      "34939895",
+      "19067734",
+      "11885397",
+      "16872244",
+      "14979626",
+      "30848156",
+      "33146779",
+      "15853759",
+      "31557371",
+      "37315215",
+      "21638776"
+    ]
+  }
+}

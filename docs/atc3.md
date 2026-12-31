@@ -69,3 +69,29 @@ Erythromycin 研究中，rosuvastatin 的 AUC 至末次測量下降 20%，atorva
 - 例如 AC470861G0 與衛署藥製字第047086號的 metformin 鹽型文字長度不同，需核對等量記載。Atorvastatin 與 pitavastatin 的含水形式也須分開確認。
 
 使用 Python 執行 `scripts/atc3_identity.py 主檔.csv TFDA目錄 新檔.json`。TFDA 目錄需有 retrieval.json 和四個原始壓縮檔（名稱如 tfda-36.csv）。暫存選測可配合 PHARMACY_ATC3_MASTER 及 PHARMACY_ATC3_TFDA 完整重播。
+
+## 固定分母的文獻調查
+
+[第一輪](architecture/atc3/screen-114.json)依統計名稱去重，436 個名稱均有收件。每個查詢至多 15 筆。主要策略為題名加交互作用、人體與排除綜述，C10A 採特定夥伴查詢。使用 PubMed Search MCP 0.12.0 的 unified_search 與同一套件的 PubMed SDK。保留 PMID、查詢、觀測日與原始檔 SHA-256。12 個不明空結果、4 個自動放寬、1 個深度改寫另查，保留原查詢與原因。不可把搜尋頁總量、關鍵字或 MeSH 標籤直接轉成藥物關係。
+
+[補充清單](architecture/atc3/supplement-114.tsv)另追 10 個高風險議題相關名稱，含抗凝、抗癲癇、移植與代謝探針等。由既有配對和 PMID 指定追查理由，排序外單獨計算。列入清單不代表確立因果或臨床嚴重度。
+
+[前後比較與下一步](architecture/atc3/progress-114.json)以 20261215-azole-statin 為固定對照，同一配對在同一成分只計一次。要求 primary_source 或 supporting_endpoint，且為指定人體 PK、PD 或隨機試驗設計。排除未解差異、模擬、觀察、個案、體外、咖啡因及指定草藥與食物。未解訊號另列 held。沒有顯著改變的直接研究仍提供可追溯資訊，不能推定安全。
+
+- 459 席中至少一個夥伴由 34 增至 38，至少三個由 10 增至 16（2.18% 至 3.49%）。436 個不同名稱中至少三個由 10 增至 15。10 個補充名稱中維持 7 個。
+- 名稱比對只供研究導航。例如 J01F、S01A 的 erythromycin 會連到相同文獻，不可將全身給藥結論套到眼用製劑。正式目標至少 414/459 席，每席確認三個不同夥伴並核對產品、給藥途徑、研究終點與版本。尚未完成產品適用性審核。空缺類、查無文獻與爭議皆保留。
+- 首輪有 371/436 個名稱取得候選，共 3,898 個不重複 PMID。[二輪](architecture/atc3/follow-114.json)對 65 個空結果改查摘要及部分同義詞，放寬人體條件後有 48 個名稱取得候選，合計 419/436、442/459 席。此輪可能含動物或體外結果，不能自動升格。仍有 17 個名稱無線索。16 席三夥伴中只有 10 席的代表品項通過欄位一致性核對，適用性仍待查。
+
+### 重播與增量
+
+在開發環境以 Python 執行下列命令。新檔必須另存。只做離線重播時執行第一行即可。第二行起示範另一輪獨立檢索，需使用裝有 PubMed Search MCP 0.12.0 的環境執行 collect。原 unified_search 排序與 SDK 不保證相同，依查詢與 PMID 集合另做差異稽核。對空結果再次搜尋前，須按新一輪空清單更新查詢。
+
+```sh
+python scripts/atc3_progress.py report docs/architecture/atc3/screen-114.json new-report.json --follow docs/architecture/atc3/follow-114.json --through 20261231-glycemia-review
+python scripts/atc3_progress.py plan docs/architecture/atc3/screen-114.json new-plan.json --sdk
+python scripts/ddi_update.py collect new-plan.json new-cache/hits
+python scripts/atc3_progress.py capture new-plan.json new-screen.json --cache new-cache
+python scripts/atc3_progress.py report new-screen.json new-comparison.json
+```
+
+查詢 id 的數字為零起算的來源列索引，報告 seats 的名次自一開始。同一名稱跨席共用查詢。原始收件保留於本機，PHARMACY_ATC3_CAPTURE_DIR 指向含 pub 及 hits 的目錄時，暫存選測比對查詢與摘要雜湊。無收件時仍可用已提交的 PMID 與證據批次離線重播。

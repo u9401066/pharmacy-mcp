@@ -9,6 +9,7 @@ Updated: 2026-12-31
 C10A 已收 9 篇 10 對，保留 PMID 12099384。依 [批次調查](../docs/atc3.md)續查。
 A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，下一步核對原始表格與峰值單位。
 本機核對來源 .cache/p11/raw。先追 159 席欄位差異、19 席證號問題及仿單版次，不依網址推定正文內容。
+已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個名稱無線索，需取仿單。下一步依每席 evidence.next 核對製劑、途徑及原文。
 
 ## 研究交班
 
