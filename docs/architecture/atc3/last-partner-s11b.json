@@ -1,0 +1,109 @@
+{
+  "inputs": [
+    "d9d9481cafae07016e7cfcf47742fb36e9b5080977bb0040a18e6403dfa01117",
+    "7242d78d305adbb168b3fa1b10439765c20c7cc435da0b0fd9c5eb7557b4307e",
+    "700b39530a30a76a1ac827eef888da039078c93a19a8ea6751380c521c919b1c"
+  ],
+  "records": {
+    "AMILORIDE": {
+      "searches": {
+        "s11-amiloride-pair": [
+          "7249501",
+          "2824540"
+        ]
+      },
+      "reason": "腎及腎外清除方向不同。血鉀比較另有 furosemide。",
+      "next_step": "核對腎功能、合併利尿劑和仿單。",
+      "added": [
+        "digoxin",
+        "enalapril"
+      ]
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s11-clotrimazole-pair": [
+          "26684920"
+        ]
+      },
+      "reason": "含錠與 sirolimus 毒性為移植病例，亦用 tacrolimus。",
+      "next_step": "追查含錠起停前後 sirolimus 濃度的多病例或前瞻研究，核對實際劑型。",
+      "added": []
+    },
+    "CYCLOPHOSPHAMIDE": {
+      "searches": {
+        "s11-cyclophosphamide": [
+          "16104876"
+        ]
+      },
+      "reason": "八名淋巴瘤患者的母藥與活性代謝物研究。",
+      "next_step": "核對前處理順序，不解除 aprepitant 爭議。",
+      "added": [
+        "ciprofloxacin"
+      ]
+    },
+    "FLUTICASONE FUROATE": {
+      "searches": {
+        "s11-fluticasone-furoate": [
+          "23116485"
+        ]
+      },
+      "reason": "雙成分吸入研究分列 fluticasone furoate 暴露。",
+      "next_step": "查核代表品項是否鼻用，另查鼻用相同酯類研究。",
+      "added": [
+        "ketoconazole"
+      ]
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s11-noscapine": [
+          "20233183",
+          "24046330"
+        ]
+      },
+      "reason": "抑制 warfarin 代謝的酵素動力學或模型不能替代人體暴露。",
+      "next_step": "追查合用時 INR 與人類藥動資料，保留既有病例。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s11-pramipexole-renal": [
+          "26360835"
+        ]
+      },
+      "reason": "僅在轉運細胞測定 cimetidine 抑制。",
+      "next_step": "查原廠藥動試驗編號與監管審查表，確認腎功能、清除率及對照。",
+      "added": []
+    },
+    "PSEUDOEPHEDRINE HCL": {
+      "searches": {
+        "s11-pseudoephedrine-hydrochloride": [
+          "11765592"
+        ],
+        "s11-pseudoephedrine-pair": [
+          "20356918"
+        ]
+      },
+      "reason": "鹽酸鹽複方對照另一種鼻藥，另篇混懸液採既有單方報告且摘要未列鹽型。",
+      "next_step": "查相同鹽型與劑型的同試驗單方對照，不以複方效益推論交互作用。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s11-risdiplam": [],
+        "s11-risdiplam-pair": []
+      },
+      "reason": "本次 MATE 或 metformin 等條件未命中。",
+      "next_step": "查試驗登錄、藥政審查與代謝轉運探針，分開人體和兒童模型。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s11-silodosin": [],
+        "s11-silodosin-exposure": []
+      },
+      "reason": "本次抑制劑與 digoxin 暴露等檢索未命中。",
+      "next_step": "查 CYP3A 抑制試驗的監管文件及研究代碼，避免以標示取代原研究。",
+      "added": []
+    }
+  }
+}

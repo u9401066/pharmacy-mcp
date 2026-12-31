@@ -176,6 +176,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("r9", ("r9", "r9b"), 37, 49),
         ("r9c", ("r9c",), 1, 2),
         ("s10", ("s10", "s10b"), 23, 53),
+        ("s11", ("s11", "s11b"), 63, 38),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -535,3 +536,30 @@ def test_s10_preserves_study_comparators_and_holds_inconsistent_pairs():
     assert evidence["AZATHIOPRINE"]["after"] == {}
     assert evidence["CLINDAMYCIN"]["after"]["rifampin"] == ["33915288", "37302771"]
     assert "rifampin" not in evidence["CLINDAMYCIN (PHOSPHATE)"]["after"]
+
+
+def test_s11_partner_threshold_uses_direct_studies_and_withholds_regimen_differences():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-s11b.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for field in ("receipts_sha256", "follow_sha256"):
+        current[field] = prior[field]
+    assert M["delta"](prior, current) == patch
+    seats = current["counts"]["seats"]
+    assert seats["n"] == 459 and seats["field_match_and_3"] == 103
+    assert seats["after"] == {"at_least_1": 180, "at_least_3": 157}
+    evidence = current["evidence"]
+    for name, partner, pmids in (
+        ("FOLIC ACID", "phenytoin", ["6659012", "7860949"]),
+        ("FLUOROURACIL", "oxaliplatin", ["11935216", "15229463"]),
+    ):
+        assert partner not in evidence[name]["after"]
+        assert evidence[name]["held"][partner] == pmids
+    assert "warfarin" not in evidence["TORSEMIDE"]["after"]
+    assert "rifabutin" not in evidence["TENOFOVIR ALAFENAMIDE"]["after"]
+    assert evidence["FOLIC ACID"]["after"]["lamotrigine"] == ["26687300"]
+    assert evidence["CYCLOPHOSPHAMIDE"]["after"]["ciprofloxacin"] == ["16104876"]

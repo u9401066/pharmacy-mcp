@@ -665,3 +665,21 @@ python scripts/atc3_product_evidence.py lookup BC23986100
 python scripts/atc3_product_evidence.py lookup KC009612B5
 python scripts/atc3_product_evidence.py lookup BC27446100
 ```
+
+### s11b 追查第三位夥伴
+
+[63 組 PubMed 查詢](architecture/atc3/s11-receipts.json)取回 586 筆、544 個不同 PMID，四組零命中。每組有回傳上限，未逐篇排除全部命中。[圖譜差異](architecture/audits/ddi-20261231-s11b.json)由 643 增至 680 對，551 增至 589 篇。依原始摘要核讀，尚未確認各研究全文表格。
+
+[同一分母](architecture/atc3/progress-114-s11b.json)至少一位夥伴由 172 增至 180 席，三位由 148 增至 157/459（32.24% → 34.20%），其中 103 席身分欄位相符。補充十名均有三位。[待查](architecture/atc3/triage-114-s11b.json)剩 302 席，距 414 席差 257 席。每位夥伴只算一次，同一研究可有不同藥物分組，並非獨立重複驗證。
+
+[前版僅缺一位的九名](architecture/atc3/last-partner-s11b.json)中，amiloride、cyclophosphamide、fluticasone furoate 達到成分門檻。其餘六名保留病例、體外研究、未確認鹽型或零命中的查詢及下一步。另有活性碳、葉酸、ethambutol、fluorouracil、ipratropium bromide、acetazolamide 達標。重播逐一檢查舊版分母、收件雜湊與新夥伴的直接研究 PMID，不從命中數推定結果。
+
+- [葉酸補充的四人研究](https://pubmed.ncbi.nlm.nih.gov/6659012/)和[六人交叉研究](https://pubmed.ncbi.nlm.nih.gov/7860949/)的 phenytoin 濃度結果不同，須比對基線葉酸狀態及穩態。
+- [同次化療](https://pubmed.ncbi.nlm.nih.gov/15229463/)未見 oxaliplatin 改變 fluorouracil 暴露，[每週追查](https://pubmed.ncbi.nlm.nih.gov/11935216/)見第 8 及 15 天清除率降低。保留兩對[待查差異](architecture/audits/ddi-20261231-actions-s11b.json)，驗算無法補上對照及採樣。
+- [Cimetidine 研究](https://pubmed.ncbi.nlm.nih.gov/6487480/)的靜注 AUC 百分比與摘要所列均值不一致，僅收四週後口服端的量化結果，不以自行重算替代原表。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_progress.py report "$d/screen-114.json" /tmp/progress-s11b.json --through 20261231-s11b --follow "$d/follow-114.json" --prior "$d/progress-114.json"
+python scripts/atc3_triage.py "$d/progress-114-s11b.json" .cache/atc3 /tmp/triage-s11b.json --last-partner "$d/progress-114-s10b.json" "$d/s11-receipts.json" "$d/last-partner-s11b.json"
+```

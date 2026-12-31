@@ -1,0 +1,1631 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s11",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s11-cyclophosphamide": {
+      "query": "\"cyclophosphamide\"[tiab] AND (itraconazole[tiab] OR ketoconazole[tiab] OR phenytoin[tiab] OR phenobarbital[tiab] OR ciprofloxacin[tiab] OR allopurinol[tiab] OR cimetidine[tiab] OR dexamethasone[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR absorption[ti] OR cross-over[tiab] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "8824688",
+        "16104876",
+        "7850794",
+        "22992303",
+        "12621481",
+        "24036158",
+        "24603643",
+        "29092012",
+        "31893943",
+        "33179758",
+        "2589233",
+        "21077648",
+        "22240389",
+        "27589232",
+        "1911460",
+        "9164199"
+      ],
+      "total": 38,
+      "warnings": []
+    },
+    "s11-fluticasone-furoate": {
+      "query": "\"fluticasone furoate\"[tiab] AND (ketoconazole[tiab] OR ritonavir[tiab] OR itraconazole[tiab] OR cobicistat[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR absorption[ti] OR cross-over[tiab] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "23116485"
+      ],
+      "total": 1,
+      "warnings": []
+    },
+    "s11-amiloride-pair": {
+      "query": "\"amiloride\"[ti] AND (digoxin[ti] OR indomethacin[ti] OR enalapril[ti] OR captopril[ti] OR trimethoprim[ti] OR metformin[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "25012174",
+        "12872054",
+        "2525998",
+        "8510007",
+        "7249501",
+        "2824540",
+        "20962899",
+        "10423629",
+        "2831788",
+        "1888694",
+        "18855259",
+        "2391611",
+        "2888942",
+        "8223845"
+      ],
+      "total": 17,
+      "warnings": []
+    },
+    "s11-ethambutol-pair": {
+      "query": "\"ethambutol\"[ti] AND (antacid[ti] OR antacids[ti] OR aluminium[ti] OR aluminum[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "10049268",
+        "619949"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "s11-charcoal": {
+      "query": "\"charcoal\"[tiab] AND (acetaminophen[tiab] OR paracetamol[tiab] OR aspirin[tiab] OR theophylline[tiab] OR carbamazepine[tiab] OR digoxin[tiab] OR phenobarbital[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR absorption[ti] OR cross-over[tiab] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "20712131",
+        "11557913",
+        "8165195",
+        "16787802",
+        "11874395",
+        "6627827",
+        "7624911",
+        "1739372",
+        "3554627",
+        "19701261",
+        "6134626",
+        "20973316",
+        "668776",
+        "6140906",
+        "11714205",
+        "15692141"
+      ],
+      "total": 79,
+      "warnings": []
+    },
+    "s11-dutasteride": {
+      "query": "\"dutasteride\"[tiab] AND (tamsulosin[tiab] OR verapamil[tiab] OR diltiazem[tiab] OR warfarin[tiab] OR digoxin[tiab] OR ketoconazole[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR absorption[ti] OR cross-over[tiab] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "27356530",
+        "24615171",
+        "28800206",
+        "20160156",
+        "28127948",
+        "27137714",
+        "34384000",
+        "41872810"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "s11-alendronate": {
+      "query": "\"alendronate\"[tiab] AND (calcium[tiab] OR ranitidine[tiab] OR omeprazole[tiab] OR aspirin[tiab] OR levothyroxine[tiab] OR vitamin[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR absorption[ti] OR cross-over[tiab] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "28204953",
+        "16294137",
+        "17371886",
+        "21148044",
+        "16995811",
+        "18022226",
+        "31573608",
+        "20458350",
+        "24619763",
+        "9260798",
+        "21448918",
+        "23681426",
+        "39616554",
+        "16095861",
+        "22210034",
+        "7554702"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "s11-folic-acid": {
+      "query": "\"folic acid\"[tiab] AND (methotrexate[tiab] OR phenytoin[tiab] OR pyrimethamine[tiab] OR sulfasalazine[tiab] OR trimethoprim[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR absorption[ti] OR cross-over[tiab] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "6985448",
+        "34954655",
+        "30204449",
+        "30006314",
+        "18808212",
+        "18163165",
+        "16428497",
+        "1628589",
+        "2694113",
+        "7860949",
+        "33044389",
+        "28608677",
+        "1116135",
+        "3619447",
+        "1547769",
+        "6659012"
+      ],
+      "total": 35,
+      "warnings": []
+    },
+    "s11-acetazolamide": {
+      "query": "\"acetazolamide\"[tiab] AND (aspirin[tiab] OR salicylate[tiab] OR phenytoin[tiab] OR lithium[tiab] OR carbamazepine[tiab] OR methotrexate[tiab] OR furosemide[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR absorption[ti] OR cross-over[tiab] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "38739124",
+        "1456569",
+        "3769383",
+        "39853738",
+        "2510078",
+        "14635505",
+        "40660874",
+        "3234635",
+        "21917139",
+        "37072528",
+        "1192766",
+        "29441684",
+        "1981707",
+        "26367377",
+        "31760121",
+        "42149589"
+      ],
+      "total": 23,
+      "warnings": []
+    },
+    "s11-torsemide-pair": {
+      "query": "(torasemide[ti] OR torsemide[ti]) AND (spironolactone[ti] OR probenecid[ti] OR digoxin[ti] OR warfarin[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "23837587",
+        "28523460",
+        "31397368",
+        "19017829",
+        "28664677",
+        "41841258",
+        "42060815",
+        "26454598"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "s11-fu-clearance": {
+      "query": "(fluorouracil[ti] OR 5-FU[ti]) AND (clearance[ti] OR pharmacokinetics[ti] OR pharmacokinetic[ti]) AND (cimetidine[tiab] OR metronidazole[tiab] OR oxaliplatin[tiab] OR methotrexate[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "38810398",
+        "29725440",
+        "1674889",
+        "15229463",
+        "6487480",
+        "12008196",
+        "11935216",
+        "3791559",
+        "8082409",
+        "27393140",
+        "3756938",
+        "3205676",
+        "27807652",
+        "12448653"
+      ],
+      "total": 40,
+      "warnings": []
+    },
+    "s11-folate-trial": {
+      "query": "\"folic acid\"[ti] AND (lamotrigine[ti] OR pyrimethamine[ti] OR sulfadoxine[ti] OR trimethoprim[ti] OR metformin[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "29380373",
+        "28818268",
+        "27475760",
+        "5031701",
+        "14405525",
+        "6642070",
+        "30375699",
+        "28833962",
+        "26687300",
+        "15521233",
+        "16760504",
+        "13600362",
+        "37909618",
+        "38880972"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "s11-pentox-human": {
+      "query": "pentoxifylline[ti] AND (ciprofloxacin[tiab] OR theophylline[tiab]) AND humans[mh] AND (pharmacokinetics[tiab] OR drug interactions[mh]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "1474168",
+        "9466281",
+        "16433868",
+        "2287557",
+        "3042268",
+        "3909811"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "s11-octreotide": {
+      "query": "\"octreotide\"[tiab] AND (cyclosporine[tiab] OR bromocriptine[tiab] OR insulin[tiab] OR glucagon[tiab] OR digoxin[tiab] OR cyclosporin[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR absorption[ti] OR cross-over[tiab] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "30722001",
+        "26583672",
+        "32744385",
+        "1929823",
+        "14557467",
+        "8507446",
+        "7955439",
+        "29188801",
+        "16060911",
+        "26076191",
+        "29699852",
+        "27657985",
+        "26580235",
+        "40353390",
+        "8045964",
+        "8050122"
+      ],
+      "total": 39,
+      "warnings": []
+    },
+    "s11-taf-inducer": {
+      "query": "(\"tenofovir alafenamide\"[tiab] OR TAF[ti]) AND (carbamazepine[tiab] OR rifapentine[tiab] OR rifabutin[tiab] OR rifampicin[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "30815689",
+        "41344350",
+        "32399018",
+        "27736953",
+        "41467354",
+        "40733576",
+        "32979587",
+        "42467063",
+        "36356989",
+        "40518723",
+        "41328799",
+        "34822220",
+        "37890226",
+        "42007964"
+      ],
+      "total": 16,
+      "warnings": []
+    },
+    "s11-atropine-pk": {
+      "query": "atropine[ti] AND (absorption[ti] OR pharmacokinetics[ti] OR bioavailability[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "38465519",
+        "38851947",
+        "4032241",
+        "20159382",
+        "3793298",
+        "39365886",
+        "3740650",
+        "4032240",
+        "22527350",
+        "1585397",
+        "10321537",
+        "3046815",
+        "7324829",
+        "6994791"
+      ],
+      "total": 41,
+      "warnings": []
+    },
+    "s11-ipratropium-bromide": {
+      "query": "\"ipratropium bromide\"[tiab] AND (salbutamol[tiab] OR albuterol[tiab] OR fenoterol[tiab] OR terbutaline[tiab] OR theophylline[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR absorption[ti] OR cross-over[tiab] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "11888949",
+        "17341317",
+        "15725050",
+        "11083963",
+        "17377401",
+        "15500895",
+        "11208630",
+        "9741369",
+        "21960699",
+        "18303097",
+        "2948430",
+        "2534373",
+        "8365299",
+        "9925060",
+        "1534166",
+        "9187166"
+      ],
+      "total": 103,
+      "warnings": []
+    },
+    "s11-ipratropium-pair": {
+      "query": "\"ipratropium\"[ti] AND (fenoterol[ti] OR terbutaline[ti] OR formoterol[ti] OR salmeterol[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "8457025",
+        "8497679",
+        "20094687",
+        "12195835",
+        "19232039",
+        "39333660",
+        "6236095",
+        "10793597",
+        "1535717",
+        "15919004",
+        "30156361",
+        "31128979",
+        "23127342",
+        "18541448"
+      ],
+      "total": 173,
+      "warnings": []
+    },
+    "s11-ipratropium-combo": {
+      "query": "ipratropium[ti] AND fenoterol[ti] AND (combined[tiab] OR combination[tiab]) AND crossover[tiab] AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "6236095",
+        "2951792",
+        "2938194",
+        "1488568",
+        "2951826",
+        "11334124",
+        "6233546",
+        "2530609",
+        "2951827",
+        "6223289",
+        "10867600",
+        "9257362",
+        "2951828",
+        "2942806"
+      ],
+      "total": 18,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "16104876": {
+      "pmid": "16104876",
+      "title": "The effect of ciprofloxacin on cyclophosphamide pharmacokinetics in patients with non-Hodgkin lymphoma.",
+      "year": "2005",
+      "doi": "10.1111/j.1600-0609.2005.00492.x",
+      "abstract_sha256": "881f789124f0de783067c3b6d381b264244a1de2622b1d0d415d25ae5a3d59f0"
+    },
+    "23116485": {
+      "pmid": "23116485",
+      "title": "The effect of ketoconazole on the pharmacokinetics and pharmacodynamics of inhaled fluticasone furoate and vilanterol trifenatate in healthy subjects.",
+      "year": "2013",
+      "doi": "10.1111/bcp.12019",
+      "abstract_sha256": "0999e8d0314dee8d9faee4bc5225eec2344dcf56f136f0ce5f67110e1822c0ff",
+      "pmcid": "PMC3690106"
+    },
+    "7249501": {
+      "pmid": "7249501",
+      "title": "Amiloride-induced changes in digoxin dynamics and kinetics: abolition of digoxin-induced inotropism with amiloride.",
+      "year": "1981",
+      "doi": "10.1038/clpt.1981.144",
+      "abstract_sha256": "73388c3bc55b61c30f4208c3a550ed8fffe9b575542c9e2872be19edeaef2b7e"
+    },
+    "2824540": {
+      "pmid": "2824540",
+      "title": "An evaluation of the potential interaction between enalapril and amiloride.",
+      "year": "1987",
+      "doi": "10.1111/j.1365-2710.1987.tb00543.x",
+      "abstract_sha256": "35b291c4381a620a2506f70aa1a21b05e7d4a1490509df7ad2f311f96a03769b"
+    },
+    "619949": {
+      "pmid": "619949",
+      "title": "Effect of aluminium hydroxide and glycopyrrhonium on the absorption of ethambutol and alcohol in man.",
+      "year": "1978",
+      "doi": "10.1111/j.1365-2125.1978.tb01618.x",
+      "abstract_sha256": "d2c2a726cc012d989da5a2cd69d43bca13cd4c6405f5b9946ec9c159a285aa62",
+      "pmcid": "PMC1429238"
+    },
+    "668776": {
+      "pmid": "668776",
+      "title": "Reduction of absorption of digoxin, phenytoin and aspirin by activated charcoal in man.",
+      "year": "1978",
+      "doi": "10.1007/BF00609985",
+      "abstract_sha256": "aff198b7fa5b9101964ab4cfb73ba0805072ff53bbdacc20bb956dab4e76754d"
+    },
+    "20712131": {
+      "pmid": "20712131",
+      "title": "Effects of charcoal on the absorption and elimination of the antiepileptic drugs lamotrigine and oxcarbazepine.",
+      "year": "2010",
+      "doi": "10.1055/s-0031-1296306",
+      "abstract_sha256": "2e564851dd40a195bede9287a9e54280cb2cf34a8f9f6f640c298898a3e242a5"
+    },
+    "20973316": {
+      "pmid": "20973316",
+      "title": "Effect of activated charcoal in reducing paracetamol absorption at a supra-therapeutic dose.",
+      "year": "2010",
+      "doi": null,
+      "abstract_sha256": "0df448ccf74a4e2e57af8a93c33a1f0ed69c0856a2acd41bf768380fa9c23022"
+    },
+    "6627827": {
+      "pmid": "6627827",
+      "title": "Effects of size and frequency of oral doses of charcoal on theophylline clearance.",
+      "year": "1983",
+      "doi": "10.1038/clpt.1983.229",
+      "abstract_sha256": "45e39491142cfa09054d046b9816e29100c87d49af50a93a197f571f32209998"
+    },
+    "27137714": {
+      "pmid": "27137714",
+      "title": "Effect of tamsulosin on the pharmacokinetics of dutasteride in Chinese male healthy volunteers.",
+      "year": "2015",
+      "doi": "10.1002/cpdd.197",
+      "abstract_sha256": "71f5ae47fadff72dfeb30a2974108fa2905cad17b86ab602eee911792d5e9ffb"
+    },
+    "7554702": {
+      "pmid": "7554702",
+      "title": "Studies of the oral bioavailability of alendronate.",
+      "year": "1995",
+      "doi": "10.1016/0009-9236(95)90245-7",
+      "abstract_sha256": "61610a8447b5c225462add86f95d4582b3bae2125b4736287377d78dbfe59673"
+    },
+    "28204953": {
+      "pmid": "28204953",
+      "title": "Pharmacokinetics of coadministration of levothyroxine sodium and alendronate sodium new effervescent formulation.",
+      "year": "2017",
+      "doi": "10.1007/s00198-017-3941-3",
+      "abstract_sha256": "b6cf06d15c7832f4662164a45ed9df19f7610f57f47c1fae23234193947e3837",
+      "pmcid": "PMC5393287"
+    },
+    "18163165": {
+      "pmid": "18163165",
+      "title": "The effect of folic acid supplementation on the pharmacokinetics and pharmacodynamics of oral methotrexate during the remission-induction period of treatment for moderate-to-severe plaque psoriasis.",
+      "year": "2008",
+      "doi": "10.1007/s00228-007-0442-x",
+      "abstract_sha256": "b4000c9e626fcb8536e378f680a7dbbf4807856d5bc69f86b7f57e109ae481fd"
+    },
+    "7860949": {
+      "pmid": "7860949",
+      "title": "Folic acid improves phenytoin pharmacokinetics.",
+      "year": "1995",
+      "doi": "10.1016/s0002-8223(95)00090-9",
+      "abstract_sha256": "c408d8fa5b4292b8bfc98d490b683003b151909ebe13e70862af5748886ad2b2"
+    },
+    "3769383": {
+      "pmid": "3769383",
+      "title": "Toxic interaction between acetazolamide and salicylate: case reports and a pharmacokinetic explanation.",
+      "year": "1986",
+      "doi": "10.1038/clpt.1986.217",
+      "abstract_sha256": "b1c7db6d62b74022c422bb504b5ffd91bbd337387a2c1272f3617139c6a96a06"
+    },
+    "2510078": {
+      "pmid": "2510078",
+      "title": "Effects of acute administration of acetazolamide and frusemide on lithium clearance in humans.",
+      "year": "1989",
+      "doi": "10.1093/ndt/4.8.707",
+      "abstract_sha256": "11de35631b51c9b72e730dc3a25744fb2927a44f3432dabb26679d49bacca0d2"
+    },
+    "28523460": {
+      "pmid": "28523460",
+      "title": "Evaluation of the effect of torsemide on warfarin dosage requirements.",
+      "year": "2017",
+      "doi": "10.1007/s11096-017-0479-6",
+      "abstract_sha256": "9d2c8d7f8530e8b8d17d0b38fd81c39826f18e44d3afa3f4df9dbb0d03883eff"
+    },
+    "6487480": {
+      "pmid": "6487480",
+      "title": "The influence of cimetidine on the pharmacokinetics of 5-fluorouracil.",
+      "year": "1984",
+      "doi": "10.1111/j.1365-2125.1984.tb02484.x",
+      "abstract_sha256": "595546fbdcc10cca01003fe73fffbff9a43b1aaadc92b137c8897fddcbe01e83",
+      "pmcid": "PMC1463647"
+    },
+    "15229463": {
+      "pmid": "15229463",
+      "title": "Lack of pharmacokinetic interaction between 5-fluorouracil and oxaliplatin.",
+      "year": "2004",
+      "doi": "10.1016/j.clpt.2004.03.008",
+      "abstract_sha256": "742829f170614160dae1c33289ff508654b0a7da2ca03b01ef09ed0cf443929c"
+    },
+    "12448653": {
+      "pmid": "12448653",
+      "title": "Does leucovorin alter the intratumoral pharmacokinetics of 5-fluorouracil (5-FU)? A Southwest Oncology Group study.",
+      "year": "2002",
+      "doi": "10.1023/a:1020651311866",
+      "abstract_sha256": "8c197de17f29dbcb9bbfbda36dc2c08d2b3889f2d10b0ffaa552395428161175"
+    },
+    "6642070": {
+      "pmid": "6642070",
+      "title": "Bioavailability of a combination preparation of trimethoprim and folic acid.",
+      "year": "1983",
+      "doi": "10.1177/030006058301100508",
+      "abstract_sha256": "866ec9d33c9f66c1e589858735be7b58b5e67bbf0ce28037ca33c20cbb62272d"
+    },
+    "26687300": {
+      "pmid": "26687300",
+      "title": "Comparative evaluation of quetiapine plus lamotrigine combination versus quetiapine monotherapy (and folic acid versus placebo) in bipolar depression (CEQUEL): a 2 × 2 factorial randomised trial.",
+      "year": "2016",
+      "doi": "10.1016/S2215-0366(15)00450-2",
+      "abstract_sha256": "ceee90d1537f0da6f501203b641e1acea79ad9d333330a57776442f27e6ce399"
+    },
+    "16760504": {
+      "pmid": "16760504",
+      "title": "Lack of inhibition of the anti-malarial action of sulfadoxine-pyrimethamine by folic acid supplementation when used for intermittent preventive treatment in Gambian primigravidae.",
+      "year": "2006",
+      "doi": null,
+      "abstract_sha256": "1705780b75c6be08401556af2164ccfbbdf3998990cb0ddd0dc2b72935e2a115"
+    },
+    "2287557": {
+      "pmid": "2287557",
+      "title": "Influence of pentoxifylline on steady-state theophylline serum concentrations from sustained-release formulations.",
+      "year": "1990",
+      "doi": null,
+      "abstract_sha256": "83f3115d9943fe5a0ad6eeac347b4dbc67891095151c77ab8b9168498331f4a8"
+    },
+    "8045964": {
+      "pmid": "8045964",
+      "title": "A comparison of octreotide, bromocriptine, or a combination of both drugs in acromegaly.",
+      "year": "1994",
+      "doi": "10.1210/jcem.79.2.8045964",
+      "abstract_sha256": "785c05edae76cf369615dfce7aa71a100c7d60a9ea64994b8fedf60e7ae973da"
+    },
+    "32979587": {
+      "pmid": "32979587",
+      "title": "Tenofovir alafenamide and rifabutin co-administration does not lead to loss of HIV-1 suppression: A retrospective observational study.",
+      "year": "2020",
+      "doi": "10.1016/j.ijid.2020.09.1423",
+      "abstract_sha256": "2896f573b7a30b580ff33e9cf1dc1ae176abe7a05bee8ef5f18881bc52fd54e2",
+      "pmcid": "PMC12080415"
+    },
+    "6994791": {
+      "pmid": "6994791",
+      "title": "The effect of metoclopramide and atropine on the absorption of orally administered mexiletine.",
+      "year": "1980",
+      "doi": null,
+      "abstract_sha256": "c76a35bc0d1a4e124111a0579ef850cd1b0036ad19a9eaa14fa17b4407f1ede1",
+      "pmcid": "PMC1429945"
+    },
+    "9741369": {
+      "pmid": "9741369",
+      "title": "Effects of theophylline and ipratropium bromide on exercise performance in patients with stable chronic obstructive pulmonary disease.",
+      "year": "1998",
+      "doi": "10.1136/thx.53.4.269",
+      "abstract_sha256": "4aad46aa72344f5783580ba196bf8558b6a57c77def92aa7846927a2840af36a",
+      "pmcid": "PMC1745182"
+    },
+    "2948430": {
+      "pmid": "2948430",
+      "title": "Salbutamol and ipratropium bromide solution in the treatment of bronchospasm in asthmatic children.",
+      "year": "1987",
+      "doi": null,
+      "abstract_sha256": "246e056a2fadac7c17df5a3c37b14cea26c37fd52f77d09ea356a7ca10274304"
+    },
+    "1535717": {
+      "pmid": "1535717",
+      "title": "Response to nebulized ipratropium bromide and terbutaline in acute severe asthma.",
+      "year": "1992",
+      "doi": "10.1016/s0954-6111(06)80058-2",
+      "abstract_sha256": "a54c67341bafd2ae5b2f0b3014098837b7be1b2c105db5712677a3a429a1690b"
+    },
+    "2951792": {
+      "pmid": "2951792",
+      "title": "Dose-response relationship: fenoterol, ipratropium bromide and their combination.",
+      "year": "1986",
+      "doi": "10.1159/000195113",
+      "abstract_sha256": "aae38ba3f4010492403e960abe1477329ed3a905af96ec448a20b5068c7dd098"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "ciprofloxacin",
+        "cyclophosphamide"
+      ],
+      "searches": [
+        "s11-cyclophosphamide"
+      ],
+      "findings": [
+        {
+          "pmid": "16104876",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "parent clearance and active metabolite exposure",
+          "direction": "decreased",
+          "observation": "八名非何杰金氏淋巴瘤患者，先給 ciprofloxacin 時 cyclophosphamide 清除率由 5.9 降至 4.7 L/h，分布容積由 48.1 降至 42.3 L。4-羥基活性代謝物 AUC 較低，八人代謝物對母藥的 AUC 比均下降。未於本試驗證實復發風險。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "clearance_alone_l_h": 5.9,
+            "clearance_combined_l_h": 4.7,
+            "metabolic_ratio_p": 0.008
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketoconazole",
+        "fluticasone furoate"
+      ],
+      "searches": [
+        "s11-fluticasone-furoate"
+      ],
+      "findings": [
+        {
+          "pmid": "23116485",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "inhaled fluticasone furoate exposure in combination inhaler",
+          "direction": "increased",
+          "observation": "健康人雙盲隨機交叉試驗二，ketoconazole 每日 400 mg 十一天，末七天吸入 fluticasone furoate/vilanterol 200/25 μg。前者 24 小時 AUC 增 36%（90% CI 16–59），峰值增 33%，血清皮質醇加權均值降 27%。限此雙藥吸入療程。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "ketoconazole_mg": 400.0,
+            "combination_days": 7.0,
+            "auc_increase_pct": 36.0,
+            "cmax_increase_pct": 33.0,
+            "cortisol_ratio": 0.73
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "amiloride",
+        "digoxin"
+      ],
+      "searches": [
+        "s11-amiloride-pair"
+      ],
+      "findings": [
+        {
+          "pmid": "7249501",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "renal versus extrarenal clearance and inotropic response",
+          "direction": "mixed",
+          "observation": "六名健康人合用 amiloride，digoxin 腎清除率由 1.3 增至 2.4，腎外清除率由 2.1 降至 0.2 mL/kg/min。總清除率下降未達顯著，心肌收縮指標的濃度反應關係消失。腎小管分泌與腎外排除方向不同。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "renal_before": 1.3,
+            "renal_after": 2.4,
+            "extrarenal_before": 2.1,
+            "extrarenal_after": 0.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "enalapril",
+        "amiloride"
+      ],
+      "searches": [
+        "s11-amiloride-pair"
+      ],
+      "findings": [
+        {
+          "pmid": "2824540",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum potassium on background furosemide",
+          "direction": "no_significant_change",
+          "observation": "16 名原用 furosemide 及 amiloride 的患者加 enalapril，血鉀未見改變，亦與另 19 名雙藥組相近。均未認定有重度腎損傷，不能外推腎功能不全或撤除袢利尿劑後的風險。",
+          "pathways": [],
+          "measurements": {
+            "n_addition": 16.0,
+            "n_comparison": 19.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aluminum hydroxide",
+        "ethambutol"
+      ],
+      "searches": [
+        "s11-ethambutol-pair"
+      ],
+      "findings": [
+        {
+          "pmid": "619949",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "early serum ethambutol in tuberculosis inpatients",
+          "direction": "decreased",
+          "observation": "13 名結核病住院者接受單次口服 ethambutol 50 mg/kg，併氫氧化鋁時前四小時血清濃度較低。另兩組各六名健康人中，第一組未見一致結果，第二組吸收延遲。不能據此換算總暴露。",
+          "pathways": [],
+          "measurements": {
+            "inpatients": 13.0,
+            "dose_mg_kg": 50.0,
+            "window_h": 4.0,
+            "volunteers_per_group": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "glycopyrronium",
+        "ethambutol"
+      ],
+      "searches": [
+        "s11-ethambutol-pair"
+      ],
+      "findings": [
+        {
+          "pmid": "619949",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "delayed ethambutol absorption in second volunteer experiment",
+          "direction": "increased",
+          "observation": "第二組六名健康人單次口服 ethambutol 50 mg/kg，glycopyrronium 單獨或合併氫氧化鋁均延遲吸收。另共服乙醇，呼氣指標不能確定胃排空時程。僅列延遲增加，未證明總暴露上升。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "dose_mg_kg": 50.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "charcoal",
+        "digoxin"
+      ],
+      "searches": [
+        "s11-charcoal"
+      ],
+      "findings": [
+        {
+          "pmid": "668776",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "inhibition of gastrointestinal absorption with immediate charcoal",
+          "direction": "decreased",
+          "observation": "六名健康人交叉，服 digoxin 後立即給活性碳水懸液 50 g，吸收約減少 98%。延遲一小時給活性碳時抑制較弱。只適用於受試吸附劑、給藥量及時距，不能推算中毒預後。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "charcoal_g": 50.0,
+            "approx_absorption_drop_pct": 98.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "charcoal",
+        "phenytoin"
+      ],
+      "searches": [
+        "s11-charcoal"
+      ],
+      "findings": [
+        {
+          "pmid": "668776",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "inhibition of gastrointestinal absorption with immediate charcoal",
+          "direction": "decreased",
+          "observation": "六名健康人交叉，服 phenytoin 後立即給活性碳水懸液 50 g，吸收約減少 98%。延遲一小時給活性碳時抑制較弱。只適用於受試吸附劑、給藥量及時距，不能推算中毒預後。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "charcoal_g": 50.0,
+            "approx_absorption_drop_pct": 98.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "charcoal",
+        "aspirin"
+      ],
+      "searches": [
+        "s11-charcoal"
+      ],
+      "findings": [
+        {
+          "pmid": "668776",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "aspirin peak and overall absorption after immediate charcoal",
+          "direction": "decreased",
+          "observation": "六名健康人交叉，立即給活性碳水懸液 50 g 使 aspirin 吸收降低 70%，血清峰值降低 95%。延遲吸收及腸內部分釋出使峰值與總量有別。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "charcoal_g": 50.0,
+            "absorption_drop_pct": 70.0,
+            "peak_drop_pct": 95.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "charcoal",
+        "lamotrigine"
+      ],
+      "searches": [
+        "s11-charcoal"
+      ],
+      "findings": [
+        {
+          "pmid": "20712131",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral parent AUC after charcoal at thirty minutes",
+          "direction": "decreased",
+          "observation": "健康人開放隨機交叉，lamotrigine 100 mg 組六人。服藥半小時後單次給活性碳懸液 50 g，母藥 AUC∞ 為未給活性碳的 58%。不混用多次活性碳的消除期數值。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "dose_mg": 100.0,
+            "delay_min": 30.0,
+            "charcoal_g": 50.0,
+            "remaining_pct": 58.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "charcoal",
+        "oxcarbazepine"
+      ],
+      "searches": [
+        "s11-charcoal"
+      ],
+      "findings": [
+        {
+          "pmid": "20712131",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral parent AUC after charcoal at thirty minutes",
+          "direction": "decreased",
+          "observation": "健康人開放隨機交叉，oxcarbazepine 600 mg 組六人。服藥半小時後單次給活性碳懸液 50 g，母藥 AUC∞ 為未給活性碳的 2.8%。不混用多次活性碳的消除期數值。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "dose_mg": 600.0,
+            "delay_min": 30.0,
+            "charcoal_g": 50.0,
+            "remaining_pct": 2.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "charcoal",
+        "acetaminophen"
+      ],
+      "searches": [
+        "s11-charcoal"
+      ],
+      "findings": [
+        {
+          "pmid": "20973316",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "acetaminophen AUC after charcoal at fifteen minutes",
+          "direction": "decreased",
+          "observation": "泰國製劑試驗，12 名健康男性兩期交叉，口服 acetaminophen 60 mg/kg 後 15 分鐘給活性碳 50 g 或等量水，AUC∞ 由 313.7 降至 184.8 mg·h/L。不同來源吸附能力可能有別。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "delay_min": 15.0,
+            "charcoal_g": 50.0,
+            "auc_control": 313.7,
+            "auc_charcoal": 184.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "charcoal",
+        "theophylline"
+      ],
+      "searches": [
+        "s11-charcoal"
+      ],
+      "findings": [
+        {
+          "pmid": "6627827",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "theophylline AUC after intravenous aminophylline",
+          "direction": "decreased",
+          "observation": "六名空腹健康男性先靜脈輸注 aminophylline 6 mg/kg 一小時，再口服活性碳每兩小時 5 或 20 g 共六次。theophylline AUC 自對照 123 降至 79 或 62 mg·h/L。靜脈給藥後觀察到清除加快，不能歸因於抑制初始口服吸收。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "auc_control": 123.0,
+            "auc_5g": 79.0,
+            "auc_20g": 62.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tamsulosin",
+        "dutasteride"
+      ],
+      "searches": [
+        "s11-dutasteride"
+      ],
+      "findings": [
+        {
+          "pmid": "27137714",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single dose dutasteride exposure at steady state tamsulosin",
+          "direction": "no_significant_change",
+          "observation": "24 名健康中國男性開放單序列試驗，tamsulosin 0.2 mg 每日一次七天，第五天加 dutasteride 0.5 mg，與先前單用相比峰值及 AUC 未見明顯改變。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "tamsulosin_mg": 0.2,
+            "dutasteride_mg": 0.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ranitidine",
+        "alendronate"
+      ],
+      "searches": [
+        "s11-alendronate"
+      ],
+      "findings": [
+        {
+          "pmid": "7554702",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral bioavailability with gastric pH elevation",
+          "direction": "increased",
+          "observation": "以短期尿回收評估 alendronate 生體可用率。輸注 ranitidine 提高胃內 pH 時，口服生體可用率約為兩倍。摘要未列此組人數及區間，與進食時距試驗分開。",
+          "pathways": [],
+          "measurements": {
+            "approx_fold": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "levothyroxine",
+        "alendronate"
+      ],
+      "searches": [
+        "s11-alendronate"
+      ],
+      "findings": [
+        {
+          "pmid": "28204953",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "effervescent alendronate peak and eight hour exposure",
+          "direction": "decreased",
+          "observation": "30 名健康成人空腹隨機交叉，發泡製劑 70 mg 合併 levothyroxine 600 μg，alendronate 峰值比 0.912（90% CI 0.773–1.077），八小時 AUC 比 0.927（0.795–1.081）。僅列點估計，區間含 1 且下界低於 0.8，作者評為無臨床重要影響。",
+          "pathways": [],
+          "measurements": {
+            "n": 30.0,
+            "auc_ratio": 0.927,
+            "auc_low": 0.795,
+            "auc_high": 1.081,
+            "cmax_ratio": 0.912,
+            "cmax_low": 0.773,
+            "cmax_high": 1.077
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "folic acid",
+        "methotrexate"
+      ],
+      "searches": [
+        "s11-folic-acid"
+      ],
+      "findings": [
+        {
+          "pmid": "18163165",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "PASI improvement during first sixteen weeks",
+          "direction": "decreased",
+          "observation": "20 名中重度斑塊型乾癬患者隨機交叉，前 16 週低劑量口服 methotrexate 併葉酸每週 20 mg 的 PASI 從 20.1 降至 8.8，單藥從 27.2 降至 5.1，合用改善較少。基線不同，細胞內多麩胺酸代謝物濃度未見組間差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 20.0,
+            "weeks": 16.0,
+            "folic_acid_weekly_mg": 20.0,
+            "combined_baseline": 20.1,
+            "combined_end": 8.8,
+            "alone_baseline": 27.2,
+            "alone_end": 5.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "folic acid",
+        "phenytoin"
+      ],
+      "searches": [
+        "s11-folic-acid"
+      ],
+      "findings": [
+        {
+          "pmid": "7860949",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "serum phenytoin during supplementation in women",
+          "direction": "no_significant_change",
+          "observation": "六名育齡女性隨機交叉，phenytoin sodium 每日 300 mg 加或不加葉酸每日 1 mg，平均濃度 39.04 對 43.92 μmol/L，作者描述相近。達穩態人數四對一，不足以排除個別影響。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "folate_mg": 1.0,
+            "combined_umol_l": 39.04,
+            "alone_umol_l": 43.92
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "salicylate",
+        "acetazolamide"
+      ],
+      "searches": [
+        "s11-acetazolamide"
+      ],
+      "findings": [
+        {
+          "pmid": "3769383",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "plasma protein binding and renal clearance with chronic salicylate",
+          "direction": "decreased",
+          "observation": "四名志願者於長期使用水楊酸鹽時 acetazolamide 蛋白結合及腎清除率顯著降低。競爭結合及抑制腎小管分泌為可能機制。兩名長者 aspirin 病例及體外游離比例不當成志願者結果。",
+          "pathways": [],
+          "measurements": {
+            "n_pk": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "acetazolamide",
+        "lithium"
+      ],
+      "searches": [
+        "s11-acetazolamide"
+      ],
+      "findings": [
+        {
+          "pmid": "2510078",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "acute fractional excretion of lithium",
+          "direction": "increased",
+          "observation": "19 名健康人依預處理分兩組，acetazolamide 使鋰分率排泄增加，變化與碳酸氫鹽分率排泄相關（r=0.61）。腎小管指標研究未驗證長期治療血鋰濃度。",
+          "pathways": [],
+          "measurements": {
+            "n": 19.0,
+            "correlation": 0.61
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "acetazolamide",
+        "furosemide"
+      ],
+      "searches": [
+        "s11-acetazolamide"
+      ],
+      "findings": [
+        {
+          "pmid": "2510078",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "change in lithium fractional excretion with diuretic pretreatment",
+          "direction": "no_significant_change",
+          "observation": "19 名健康人中 11 名接受 acetazolamide 預處理，furosemide 引起鋰分率排泄增加的幅度未見顯著差異（12.8% 與 14.6%）。勿據此推估心衰竭患者的排鈉反應。",
+          "pathways": [],
+          "measurements": {
+            "n_total": 19.0,
+            "n_pretreated": 11.0,
+            "first_pct": 12.8,
+            "second_pct": 14.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "torsemide",
+        "warfarin"
+      ],
+      "searches": [
+        "s11-torsemide-pair"
+      ],
+      "findings": [
+        {
+          "pmid": "28523460",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "weekly warfarin requirement after torsemide initiation",
+          "direction": "no_significant_change",
+          "observation": "18 人回溯分析，從 bumetanide 改用 torsemide 前後平均 warfarin 皆為每週 34 mg。兩人因 INR 上升減量 5.3% 至 18%。平均未達顯著不能排除個別影響。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "weekly_before_mg": 34.0,
+            "weekly_after_mg": 34.0,
+            "dose_reductions": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "fluorouracil"
+      ],
+      "searches": [
+        "s11-fu-clearance"
+      ],
+      "findings": [
+        {
+          "pmid": "6487480",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral fluorouracil AUC after four weeks of cimetidine",
+          "direction": "increased",
+          "observation": "15 名癌症門診患者，cimetidine 單次 400 mg 或每日 1000 mg 一週未見藥動改變，後者延長至四週後口服 fluorouracil 峰值上升 74%、AUC 上升 72%。靜注 AUC 百分比與列載均值不一致，需查原表。代謝及肝血流僅為假說。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "daily_mg": 1000.0,
+            "weeks": 4.0,
+            "oral_peak_rise_pct": 74.0,
+            "oral_auc_rise_pct": 72.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "oxaliplatin",
+        "fluorouracil"
+      ],
+      "searches": [
+        "s11-fu-clearance"
+      ],
+      "findings": [
+        {
+          "pmid": "15229463",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "fluorouracil AUC and steady state during infusion",
+          "direction": "no_significant_change",
+          "observation": "晚期大腸直腸癌，19 人與 12 人兩研究，先給 oxaliplatin 85 mg/m²，再推注及輸注 fluorouracil 22 或 46 小時。早期 AUC、採樣末 AUC 及穩態濃度均未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "n_first": 19.0,
+            "n_second": 12.0,
+            "oxaliplatin_mg_m2": 85.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "leucovorin",
+        "fluorouracil"
+      ],
+      "searches": [
+        "s11-fu-clearance"
+      ],
+      "findings": [
+        {
+          "pmid": "12448653",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "intratumoral half life of fluorouracil",
+          "direction": "no_significant_change",
+          "observation": "23 人中 21 人可評估，氟磁振光譜對照 fluorouracil 600 mg/m² 單用與先給 leucovorin 500 mg/m²。腫瘤內半衰期整體未見改變，兩人下降超過 20%。不能排除細胞代謝層級的藥效調節。",
+          "pathways": [],
+          "measurements": {
+            "n_evaluable": 21.0,
+            "n_decreased": 2.0,
+            "fluorouracil_mg_m2": 600.0,
+            "leucovorin_mg_m2": 500.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "folic acid",
+        "trimethoprim"
+      ],
+      "searches": [
+        "s11-folate-trial"
+      ],
+      "findings": [
+        {
+          "pmid": "6642070",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "trimethoprim AUC with low dose folic acid",
+          "direction": "no_significant_change",
+          "observation": "十名健康人比較 trimethoprim 100 mg 併葉酸 0.25 mg 的口服複方及單方，AUC 分別為 12.42 和 12.77 mg·h/L。試驗前 24 小時肌注葉酸 10 mg，不能推算長期血液毒性。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "auc_combined": 12.42,
+            "auc_alone": 12.77
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "folic acid",
+        "lamotrigine"
+      ],
+      "searches": [
+        "s11-folate-trial"
+      ],
+      "findings": [
+        {
+          "pmid": "26687300",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "week twelve depressive symptom response with background quetiapine",
+          "direction": "decreased",
+          "observation": "CEQUEL 雙盲隨機析因試驗 202 人，雙相憂鬱症接受 quetiapine，12 週時 lamotrigine 對安慰劑的 QIDS-SR16 差值，未併葉酸為 −4.14，併葉酸為 0.12，交互作用 P=0.028。整體主效應未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "n": 202.0,
+            "weeks": 12.0,
+            "difference_without_folate": -4.14,
+            "difference_with_folate": 0.12,
+            "interaction_p": 0.028
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "folic acid",
+        "sulfadoxine and pyrimethamine"
+      ],
+      "searches": [
+        "s11-folate-trial"
+      ],
+      "findings": [
+        {
+          "pmid": "16760504",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "day fourteen parasitemia during combination prophylaxis",
+          "direction": "no_significant_change",
+          "observation": "甘比亞 1035 名初孕婦女接受複方預防及鐵劑，隨機加葉酸每日 500–1500 μg 或僅用鐵劑，14 天後可評估者寄生蟲血症 26/458 與 22/446。風險差 0.74 個百分點（95% CI −2.2 至 3.7）。限當地低抗藥性背景，不拆分複方。",
+          "pathways": [],
+          "measurements": {
+            "n": 1035.0,
+            "days": 14.0,
+            "difference_pp": 0.74,
+            "low95": -2.2,
+            "high95": 3.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pentoxifylline",
+        "theophylline"
+      ],
+      "searches": [
+        "s11-pentox-human"
+      ],
+      "findings": [
+        {
+          "pmid": "2287557",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady state serum theophylline trough",
+          "direction": "increased",
+          "observation": "九名健康人隨機順序，各期七天，緩釋製劑合用時 theophylline 平均谷值升高 30%，個別差異大。單用 pentoxifylline 未偵測出 theophylline，試驗不支持該檢測方法受干擾。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "days": 7.0,
+            "trough_rise_pct": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "octreotide",
+        "bromocriptine"
+      ],
+      "searches": [
+        "s11-octreotide"
+      ],
+      "findings": [
+        {
+          "pmid": "8045964",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "oral bromocriptine bioavailability",
+          "direction": "increased",
+          "observation": "12 名活動性肢端肥大症患者，口服 bromocriptine 5 mg 與皮下注射 octreotide 200 μg 各每日兩次，合用時前者生體可用率約增加 40%，後者藥動未變。合用時生長激素及 IGF-I 下降更多。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "bromocriptine_mg": 5.0,
+            "octreotide_ug": 200.0,
+            "approx_rise_pct": 40.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifabutin",
+        "tenofovir alafenamide"
+      ],
+      "searches": [
+        "s11-taf-inducer"
+      ],
+      "findings": [
+        {
+          "pmid": "32979587",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "viral suppression on rifabutin containing therapy",
+          "direction": "undetermined",
+          "observation": "22 名 HIV 感染者回溯，原已抑制者 4/5 維持、未抑制者 15/17 達到低於 200 copies/mL。排除自行停藥與失訪後 19/19 達標，無 TAF 暴露比較或未併用對照，不排除誘導。",
+          "pathways": [],
+          "measurements": {
+            "n": 22.0,
+            "n_after_exclusions": 19.0,
+            "threshold_copies_ml": 200.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "atropine",
+        "mexiletine"
+      ],
+      "searches": [
+        "s11-atropine-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "6994791",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "time to peak after intravenous pretreatment",
+          "direction": "increased",
+          "observation": "八名空腹健康男性拉丁方試驗，靜注 atropine 0.6 mg 後口服 mexiletine 400 mg。相對生理食鹽水，達峰時間延後，峰值下降，總 AUC 未見改變。兩種預處理藥併用時達峰時間未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "pretreatment_mg": 0.6,
+            "mexiletine_mg": 400.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "metoclopramide",
+        "mexiletine"
+      ],
+      "searches": [
+        "s11-atropine-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "6994791",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "time to peak after intravenous pretreatment",
+          "direction": "decreased",
+          "observation": "八名空腹健康男性拉丁方試驗，靜注 metoclopramide 10 mg 後口服 mexiletine 400 mg。相對生理食鹽水，達峰時間提前，總 AUC 未見改變。兩種預處理藥併用時達峰時間未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "pretreatment_mg": 10.0,
+            "mexiletine_mg": 400.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ipratropium bromide",
+        "theophylline"
+      ],
+      "searches": [
+        "s11-ipratropium-bromide"
+      ],
+      "findings": [
+        {
+          "pmid": "9741369",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "acute exercise capacity and pulmonary function",
+          "direction": "increased",
+          "observation": "21 名穩定期慢性阻塞性肺病男性，隨機雙盲四期交叉，吸入 ipratropium bromide 160 μg 加口服 theophylline 每日 600 或 800 mg。肺功能及運動能力改善大於單用。短期藥效未確認長期效益。",
+          "pathways": [],
+          "measurements": {
+            "n": 21.0,
+            "ipratropium_ug": 160.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ipratropium bromide",
+        "salbutamol"
+      ],
+      "searches": [
+        "s11-ipratropium-bromide"
+      ],
+      "findings": [
+        {
+          "pmid": "2948430",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "acute spirometry versus salbutamol alone",
+          "direction": "no_significant_change",
+          "observation": "48 名氣喘兒童單次雙盲交叉，吸入兩藥相較單用 salbutamol，六小時內未見肺功能額外顯著改善。半量與全量合併反應相近，不推論急診重症住院結果。",
+          "pathways": [],
+          "measurements": {
+            "n": 48.0,
+            "hours": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "terbutaline",
+        "ipratropium bromide"
+      ],
+      "searches": [
+        "s11-ipratropium-pair"
+      ],
+      "findings": [
+        {
+          "pmid": "1535717",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "additional peak expiratory flow response during recovery",
+          "direction": "mixed",
+          "observation": "九名重度氣喘住院者，先霧化 ipratropium bromide 1 mg，一小時後續給 terbutaline 5 mg。15 分鐘後呼氣尖峰流量於基線最差日再升 23 L/min，最佳日僅升 4 L/min 且未達顯著。僅為依序給藥比較。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "interval_min": 60.0,
+            "worst_day_increase_l_min": 23.0,
+            "best_day_increase_l_min": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ipratropium bromide",
+        "fenoterol"
+      ],
+      "searches": [
+        "s11-ipratropium-combo"
+      ],
+      "findings": [
+        {
+          "pmid": "2951792",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "median effective dose for FEV1 response",
+          "direction": "decreased",
+          "observation": "十名穩定可逆性氣流阻塞患者單盲交叉，累積吸入劑量反應曲線的 FEV1 半效劑量，5 比 2 合併組為 109 μg，fenoterol 單用 132 μg。不能替代固定劑量峰值及持續時間。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "ed50_combined_ug": 109.0,
+            "ed50_alone_ug": 132.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

@@ -1,0 +1,485 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s11b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s11-folic-acid": {
+      "query": "\"folic acid\"[tiab] AND (methotrexate[tiab] OR phenytoin[tiab] OR pyrimethamine[tiab] OR sulfasalazine[tiab] OR trimethoprim[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR absorption[ti] OR cross-over[tiab] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "6985448",
+        "34954655",
+        "30204449",
+        "30006314",
+        "18808212",
+        "18163165",
+        "16428497",
+        "1628589",
+        "2694113",
+        "7860949",
+        "33044389",
+        "28608677",
+        "1116135",
+        "3619447",
+        "1547769",
+        "6659012"
+      ],
+      "total": 35,
+      "warnings": []
+    },
+    "s11-fu-clearance": {
+      "query": "(fluorouracil[ti] OR 5-FU[ti]) AND (clearance[ti] OR pharmacokinetics[ti] OR pharmacokinetic[ti]) AND (cimetidine[tiab] OR metronidazole[tiab] OR oxaliplatin[tiab] OR methotrexate[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "38810398",
+        "29725440",
+        "1674889",
+        "15229463",
+        "6487480",
+        "12008196",
+        "11935216",
+        "3791559",
+        "8082409",
+        "27393140",
+        "3756938",
+        "3205676",
+        "27807652",
+        "12448653"
+      ],
+      "total": 40,
+      "warnings": []
+    },
+    "s11-torsemide-pair": {
+      "query": "(torasemide[ti] OR torsemide[ti]) AND (spironolactone[ti] OR probenecid[ti] OR digoxin[ti] OR warfarin[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "23837587",
+        "28523460",
+        "31397368",
+        "19017829",
+        "28664677",
+        "41841258",
+        "42060815",
+        "26454598"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "s11-folate-trial": {
+      "query": "\"folic acid\"[ti] AND (lamotrigine[ti] OR pyrimethamine[ti] OR sulfadoxine[ti] OR trimethoprim[ti] OR metformin[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "29380373",
+        "28818268",
+        "27475760",
+        "5031701",
+        "14405525",
+        "6642070",
+        "30375699",
+        "28833962",
+        "26687300",
+        "15521233",
+        "16760504",
+        "13600362",
+        "37909618",
+        "38880972"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "s11-ipratropium-bromide": {
+      "query": "\"ipratropium bromide\"[tiab] AND (salbutamol[tiab] OR albuterol[tiab] OR fenoterol[tiab] OR terbutaline[tiab] OR theophylline[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR absorption[ti] OR cross-over[tiab] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "11888949",
+        "17341317",
+        "15725050",
+        "11083963",
+        "17377401",
+        "15500895",
+        "11208630",
+        "9741369",
+        "21960699",
+        "18303097",
+        "2948430",
+        "2534373",
+        "8365299",
+        "9925060",
+        "1534166",
+        "9187166"
+      ],
+      "total": 103,
+      "warnings": []
+    },
+    "s11-ipratropium-combo": {
+      "query": "ipratropium[ti] AND fenoterol[ti] AND (combined[tiab] OR combination[tiab]) AND crossover[tiab] AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "6236095",
+        "2951792",
+        "2938194",
+        "1488568",
+        "2951826",
+        "11334124",
+        "6233546",
+        "2530609",
+        "2951827",
+        "6223289",
+        "10867600",
+        "9257362",
+        "2951828",
+        "2942806"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "s11-acetazolamide": {
+      "query": "\"acetazolamide\"[tiab] AND (aspirin[tiab] OR salicylate[tiab] OR phenytoin[tiab] OR lithium[tiab] OR carbamazepine[tiab] OR methotrexate[tiab] OR furosemide[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR absorption[ti] OR cross-over[tiab] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 16,
+      "pmids": [
+        "38739124",
+        "1456569",
+        "3769383",
+        "39853738",
+        "2510078",
+        "14635505",
+        "40660874",
+        "3234635",
+        "21917139",
+        "37072528",
+        "1192766",
+        "29441684",
+        "1981707",
+        "26367377",
+        "31760121",
+        "42149589"
+      ],
+      "total": 23,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "7860949": {
+      "pmid": "7860949",
+      "title": "Folic acid improves phenytoin pharmacokinetics.",
+      "year": "1995",
+      "doi": "10.1016/s0002-8223(95)00090-9",
+      "abstract_sha256": "c408d8fa5b4292b8bfc98d490b683003b151909ebe13e70862af5748886ad2b2"
+    },
+    "6659012": {
+      "pmid": "6659012",
+      "title": "Phenytoin and folic acid interaction: a preliminary report.",
+      "year": "1983",
+      "doi": "10.1097/00007691-198312000-00002",
+      "abstract_sha256": "5141f4f31752234d3d6b90d3d9e477267c6285ee789bb10c3cc074de2cf02933"
+    },
+    "15229463": {
+      "pmid": "15229463",
+      "title": "Lack of pharmacokinetic interaction between 5-fluorouracil and oxaliplatin.",
+      "year": "2004",
+      "doi": "10.1016/j.clpt.2004.03.008",
+      "abstract_sha256": "742829f170614160dae1c33289ff508654b0a7da2ca03b01ef09ed0cf443929c"
+    },
+    "11935216": {
+      "pmid": "11935216",
+      "title": "Influence of oxaliplatin on 5-fluorouracil plasma clearance and clinical consequences.",
+      "year": "2002",
+      "doi": "10.1007/s00280-001-0406-2",
+      "abstract_sha256": "8873ada38dec8ca24d0ae828fc44637fd5fdd31e4e893407a1ceb25c5d987324"
+    },
+    "19017829": {
+      "pmid": "19017829",
+      "title": "Probable interaction between warfarin and torsemide.",
+      "year": "2008",
+      "doi": "10.1345/aph.1L306",
+      "abstract_sha256": "de4a6080c0ee137f6d5835f1d50af10f6e742c813e0df7a840197680e2269c32"
+    },
+    "28833962": {
+      "pmid": "28833962",
+      "title": "Biochemical and genetic predictors and correlates of response to lamotrigine and folic acid in bipolar depression: Analysis of the CEQUEL clinical trial.",
+      "year": "2017",
+      "doi": "10.1111/bdi.12531",
+      "abstract_sha256": "1e9e2a2b0f2bfae920997e59d2084c77008c1d1a10583151bb988bdae37cc0ed",
+      "pmcid": "PMC5697684"
+    },
+    "11083963": {
+      "pmid": "11083963",
+      "title": "[Efficacy of early administration of nebulized ipratropium bromide in children with asthmatic crisis].",
+      "year": "2000",
+      "doi": null,
+      "abstract_sha256": "5fcf63db198fb0af90b38c8e43ff4a58320dc17ef3608725d83b5ae31b646a70"
+    },
+    "6223289": {
+      "pmid": "6223289",
+      "title": "A single dose comparison of a combination of fenoterol and ipratropium aerosols in bronchial asthma.",
+      "year": "1983",
+      "doi": "10.1136/pgmj.59.687.28",
+      "abstract_sha256": "e0aafaf5f483597e79d7130238fc04166734089e87dde316b0e607cdeb510468",
+      "pmcid": "PMC2417346"
+    },
+    "38739124": {
+      "pmid": "38739124",
+      "title": "Diuresis Efficacy in Ambulatory Congested Heart Failure Patients: Intrapatient Comparison of 3 Diuretic Regimens (DEA-HF).",
+      "year": "2024",
+      "doi": "10.1016/j.jchf.2024.04.014",
+      "abstract_sha256": "45b1d402d41973ea8103e5768523e792f88feedee080fe7f5f1bc953cc3fa7cb"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "補充前葉酸狀態、治療期間及達穩態程度未對齊。",
+        "next_step": "核對基線葉酸與劑型，追查穩態總量與游離濃度的個人變化。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "7860949": "育齡女性交叉比較濃度相近，達穩態的人數不同。",
+          "6659012": "葉酸缺乏男性補充後三人濃度降低。"
+        },
+        "variables": [
+          "葉酸缺乏",
+          "性別",
+          "穩態採樣",
+          "游離濃度"
+        ],
+        "uncertainty": "補充前葉酸狀態、治療期間及達穩態程度未對齊。"
+      },
+      "pair": [
+        "folic acid",
+        "phenytoin"
+      ],
+      "searches": [
+        "s11-folic-acid"
+      ],
+      "findings": [
+        {
+          "pmid": "7860949",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "serum phenytoin during supplementation in women",
+          "direction": "no_significant_change",
+          "observation": "六名育齡女性隨機交叉，phenytoin sodium 每日 300 mg 加或不加葉酸每日 1 mg，平均濃度 39.04 對 43.92 μmol/L，作者描述相近。達穩態人數四對一，不足以排除個別影響。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "folate_mg": 1.0,
+            "combined_umol_l": 39.04,
+            "alone_umol_l": 43.92
+          }
+        },
+        {
+          "pmid": "6659012",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "total phenytoin after folate replacement in deficient men",
+          "direction": "decreased",
+          "observation": "四名葉酸缺乏的男性癲癇患者，原單用 phenytoin，每日加入葉酸 1 mg 後 180 或 300 天，三人總濃度下降 7.5% 至 47.6%。尿代謝物與母藥比增加，可能涉及氧化代謝。",
+          "pathways": [],
+          "measurements": {
+            "n": 4.0,
+            "n_lower": 3.0,
+            "min_drop_pct": 7.5,
+            "max_drop_pct": 47.6
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "當次暴露與延後清除率不同，不能由短期觀察排除後效。",
+        "next_step": "查相同週次及固定劑量下的清除率與暴露原表。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "15229463": "85 mg/m² 後推注加輸注 22 或 46 小時，當次暴露未見變化。",
+          "11935216": "130 mg/m² 後以每週八小時輸注追蹤，後兩週清除率較低。"
+        },
+        "variables": [
+          "輸注長度",
+          "oxaliplatin 劑量",
+          "週次",
+          "依藥動調量"
+        ],
+        "uncertainty": "當次暴露與延後清除率不同，不能由短期觀察排除後效。"
+      },
+      "pair": [
+        "oxaliplatin",
+        "fluorouracil"
+      ],
+      "searches": [
+        "s11-fu-clearance"
+      ],
+      "findings": [
+        {
+          "pmid": "15229463",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "fluorouracil AUC and steady state during infusion",
+          "direction": "no_significant_change",
+          "observation": "晚期大腸直腸癌，19 人與 12 人兩研究，先給 oxaliplatin 85 mg/m²，再推注及輸注 fluorouracil 22 或 46 小時。早期 AUC、採樣末 AUC 及穩態濃度均未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "n_first": 19.0,
+            "n_second": 12.0,
+            "oxaliplatin_mg_m2": 85.0
+          }
+        },
+        {
+          "pmid": "11935216",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "delayed fluorouracil clearance during weekly dosing",
+          "direction": "decreased",
+          "observation": "29 名晚期大腸直腸癌患者每週輸注 fluorouracil 八小時併 folinic acid，依藥動調量。加 oxaliplatin 130 mg/m² 後第 8、15 天清除率 2.36、2.31 L/min，低於第 1 天 3.12 及加入前 3.05。研究不支持 DPD 抑制。",
+          "pathways": [],
+          "measurements": {
+            "n": 29.0,
+            "day1_l_min": 3.12,
+            "day8_l_min": 2.36,
+            "day15_l_min": 2.31,
+            "before_l_min": 3.05
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "torsemide",
+        "warfarin"
+      ],
+      "searches": [
+        "s11-torsemide-pair"
+      ],
+      "findings": [
+        {
+          "pmid": "19017829",
+          "design": "case_report",
+          "relation": "case_signal",
+          "endpoint": "INR after starting torsemide",
+          "direction": "increased",
+          "observation": "一名心衰竭患者長期使用 warfarin，加入 torsemide 一週後 INR 升至 6.2。競爭 CYP2C9 或蛋白結合位移屬推測，不據病例估算發生率。",
+          "pathways": [
+            "CYP2C9"
+          ],
+          "measurements": {
+            "n": 1.0,
+            "weeks": 1.0,
+            "inr": 6.2
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "folic acid",
+        "lamotrigine"
+      ],
+      "searches": [
+        "s11-folate-trial"
+      ],
+      "findings": [
+        {
+          "pmid": "28833962",
+          "design": "human_pk_pd",
+          "relation": "different_endpoint",
+          "endpoint": "serum lamotrigine in secondary CEQUEL analysis",
+          "direction": "no_significant_change",
+          "observation": "同一 CEQUEL 試驗次分析，合併葉酸時 lamotrigine 血中濃度未見改變。療效減弱見於 COMT Met 攜帶者，屬探索性分析，未證明機制，不能當成獨立重複試驗。",
+          "pathways": [],
+          "measurements": {
+            "weeks": 12.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "ipratropium bromide",
+        "salbutamol"
+      ],
+      "searches": [
+        "s11-ipratropium-bromide"
+      ],
+      "findings": [
+        {
+          "pmid": "11083963",
+          "design": "randomized_trial",
+          "relation": "different_endpoint",
+          "endpoint": "hospitalization during pediatric acute asthma",
+          "direction": "mixed",
+          "observation": "102 名中重度急性氣喘兒童，重複霧化 salbutamol 及口服類固醇，加 ipratropium 或安慰劑。住院率 35% 對 53%（P=0.07），最重亞組 39% 對 73%。摘要所列 ipratropium 單位待核。非單次肺功能終點。",
+          "pathways": [],
+          "measurements": {
+            "n": 102.0,
+            "combined_admission_pct": 35.0,
+            "control_admission_pct": 53.0,
+            "p": 0.07
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "ipratropium bromide",
+        "fenoterol"
+      ],
+      "searches": [
+        "s11-ipratropium-combo"
+      ],
+      "findings": [
+        {
+          "pmid": "6223289",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "peak and duration at fixed dose",
+          "direction": "no_significant_change",
+          "observation": "九名可逆性阻塞性呼吸道疾病患者雙盲交叉，fenoterol 200 μg 併 ipratropium bromide 80 μg，與 fenoterol 單用 200 或 400 μg 比，FEV1 或 FVC 反應峰值及持續時間未見顯著差異。與累積劑量半效點分列。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "fenoterol_ug": 200.0,
+            "ipratropium_ug": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "acetazolamide",
+        "furosemide"
+      ],
+      "searches": [
+        "s11-acetazolamide"
+      ],
+      "findings": [
+        {
+          "pmid": "38739124",
+          "design": "randomized_trial",
+          "relation": "different_endpoint",
+          "endpoint": "six hour sodium excretion in ambulatory heart failure",
+          "direction": "undetermined",
+          "observation": "42 名慢性心衰竭門診患者隨機交叉，靜注 furosemide 250 mg 加 acetazolamide 500 mg 或單用時，六小時鈉排泄分別為 3584 與 3835 mg。摘要顯著性針對另一 metolazone 組，不作此兩組顯著性推論。",
+          "pathways": [],
+          "measurements": {
+            "n": 42.0,
+            "hours": 6.0,
+            "combined_sodium_mg": 3584.0,
+            "alone_sodium_mg": 3835.0
+          }
+        }
+      ]
+    }
+  ]
+}

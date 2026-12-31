@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Add 37 pairs and 38 papers, hold two more study differences, and replay decisions for all nine ingredients previously one partner short.
 - Reopen previously matched products when new evidence is disputed. Verify 148 Taiwan slots, including a lyophilized injection. Track 17 unresolved differences in 220 comparisons.
 - Add 51 pairs and 52 papers. Separate tenofovir prodrug comparators, preserve three more unresolved study differences, and track 148 of 459 slots with three research partners.
 - Recheck verapamil and doxorubicin and hold both directions. Distinguish reference lists from full-text previews. Replay 140 Taiwan slots and 209 label comparisons.

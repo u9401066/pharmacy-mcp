@@ -12,7 +12,9 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-最新圖譜 20261231-s10b，證據 2026.12.31.16。下輪使用 .cache/atc3/s10bresult.json 與 s10baudit.json，產品前版 s10b，已重播 148 席。新批次先重查舊配對是否轉為待查。第 7 節單一 HTML 收件可追加具舊 PMID 的爭議，其他節次或 PDF 轉爭議須另核。查 PMC3690587 全文與 JP19959、NCT01900028 原表。追查 cyclophosphamide 與 amiloride 各缺一組，clindamycin 不自動延伸至磷酸酯。詳見 [研究差異](../docs/atc3.md)。
+最新圖譜 20261231-s11b，證據 2026.12.31.17。下輪使用 .cache/atc3/s11bresult.json 與 s11baudit.json，產品前版 s10b，回查 s11inspect.log 的 22 席。last-partner-s11b.json 列前版剛好兩位夥伴的九名與六名未解下一步。鼻用與肺部吸入分開。
+
+前期圖譜 20261231-s10b，證據 2026.12.31.16。下輪使用 .cache/atc3/s10bresult.json 與 s10baudit.json，產品前版 s10b，已重播 148 席。新批次先重查舊配對是否轉為待查。第 7 節單一 HTML 收件可追加具舊 PMID 的爭議，其他節次或 PDF 轉爭議須另核。查 PMC3690587 全文與 JP19959、NCT01900028 原表。追查 cyclophosphamide 與 amiloride 各缺一組，clindamycin 不自動延伸至磷酸酯。詳見 [研究差異](../docs/atc3.md)。
 
 前期圖譜 20261231-r9c，證據 2026.12.31.15。下輪使用 .cache/atc3/r9cresult.json 與 r9caudit.json。產品前版 r9c，重播 140 席。兩端暫停 verapamil 與 doxorubicin，PMID 7819028 只有參考文獻，3026675 只收到存取通知，查原文途徑及仿單引用。續查 319 席中的 83 席摘要與 13 席待取摘要。Pseudoephedrine HCl 尚缺一組，勿將未載鹽型、硫酸鹽或複方錠與分開併服的比較直接計入。Vancomycin 目前兩篇回溯研究僅列關聯。
 s10 已使用 .cache/atc3/r10plan.json 的 23 組查詢。

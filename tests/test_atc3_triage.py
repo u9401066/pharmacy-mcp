@@ -179,3 +179,39 @@ def test_s10_keeps_observational_and_disputed_evidence_out_of_threshold():
     assert "PACLITAXEL" not in records
     if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_s11_pending_last_partner_searches_cannot_promote_cell_or_case_data():
+    patch = ROOT / "progress-114-s11b.json"
+    queue = M["read"](ROOT / "triage-114-s11b.json")
+    assert queue["patch_sha256"] == M["sha"](patch)
+    assert queue["names"] == 293 and queue["seats"] == 302
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["queue"](patch, Path(cache)) == queue
+    paths = (ROOT / "progress-114-s10b.json", patch, ROOT / "s11-receipts.json")
+    path = ROOT / "last-partner-s11b.json"
+    notes = M["read"](path)
+    remaining = M["last_partner"](*paths, notes)
+    assert set(remaining) == {
+        "CLOTRIMAZOLE",
+        "PRAMIPEXOLE",
+        "SILODOSIN",
+        "NOSCAPINE",
+        "PSEUDOEPHEDRINE HCL",
+        "RISDIPLAM",
+    }
+    assert all(queue["records"][name]["needed"] == 1 for name in remaining)
+    for name, key, value in (
+        ("PRAMIPEXOLE", "added", ["cimetidine"]),
+        ("CLOTRIMAZOLE", "searches", {"s11-clotrimazole-pair": []}),
+        ("RISDIPLAM", "searches", {"s11-risdiplam": ["26360835"]}),
+        ("AMILORIDE", "searches", {"s11-amiloride-pair": ["7249501"]}),
+        ("NOSCAPINE", "next_step", " "),
+    ):
+        bad = M["read"](path)
+        bad["records"][name][key] = value
+        with pytest.raises(ValueError):
+            M["last_partner"](*paths, bad)
+    del notes["records"]["SILODOSIN"]
+    with pytest.raises(ValueError, match="Incomplete"):
+        M["last_partner"](*paths, notes)

@@ -178,12 +178,71 @@ def queue(patch_path, cache):
     }
 
 
+def last_partner(prior_path, current_path, receipt_path, notes):
+    """Trace every name one partner short at baseline, without scoring leads."""
+    base = ROOT / "progress-114.json"
+    frozen = read(base)
+    prior, current = read(prior_path), read(current_path)
+    receipts = read(receipt_path)
+    paths = (prior_path, current_path, receipt_path)
+    if any(
+        patch["prior_sha256"] != sha(base) or patch["from"] != frozen["snapshot"]
+        for patch in (prior, current)
+    ) or notes["inputs"] != [sha(path) for path in paths]:
+        raise ValueError("Unbound review inputs")
+    before = frozen["evidence"] | prior["evidence"]
+    after = frozen["evidence"] | current["evidence"]
+    names = {seat["name"] for seat in frozen["seats"].values()}
+    targets = {name for name in names if len(before[name]["after"]) == 2}
+    if notes["records"].keys() != targets:
+        raise ValueError("Incomplete last partner review")
+    remaining = {}
+    for name, decision in notes["records"].items():
+        if (
+            not decision["next_step"].strip()
+            or not decision["reason"].strip()
+            or not decision["searches"]
+        ):
+            raise ValueError("Missing rationale or next step")
+        partners = after[name]["after"]
+        added = partners.keys() - before[name]["after"].keys()
+        cited = set()
+        for code, pmids in decision["searches"].items():
+            row = receipts.get(code)
+            if (
+                not row
+                or row["id"] != code
+                or not set(pmids) <= set(row["pmids"])
+                or (not pmids and (row["total"] != 0 or row["pmids"]))
+            ):
+                raise ValueError("Unverified search or false zero")
+            cited.update(pmids)
+        if set(decision["added"]) != added or any(
+            not cited.intersection(partners[p]) for p in added
+        ):
+            raise ValueError("New partners need direct study IDs")
+        if len(partners) < 3:
+            remaining[name] = decision["next_step"]
+    return remaining
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("patch", type=Path)
     parser.add_argument("cache", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--last-partner", nargs=3, type=Path, metavar=("PRIOR", "RECEIPTS", "NOTES")
+    )
     args = parser.parse_args()
+    if args.last_partner:
+        prior, receipts, notes = args.last_partner
+        print(
+            json.dumps(
+                last_partner(prior, args.patch, receipts, read(notes)),
+                ensure_ascii=False,
+            )
+        )
     report = queue(args.patch, args.cache)
     with args.output.open("x", encoding="utf8") as stream:
         print(json.dumps(report, ensure_ascii=False, indent=2), file=stream)
