@@ -277,3 +277,22 @@ python scripts/atc3_product_evidence.py capture 收件目錄 新檔.json --batch
 - `python scripts/atc3_product_evidence.py lookup AB46283100` 的 loperamide AUC 為對照 3.8 倍，另加 gemfibrozil 的三藥臂 12.6 倍不歸入雙藥效果。
 
 本機收件重播沿用 PHARMACY_ATC3_PK_LABELS。缺少原件時可驗證版次、來源索引與逐對 PMID，不宣稱再讀過正文。
+
+## 20261231-r2 研究進度
+
+從 [29 組 PubMed 查詢收件](architecture/atc3/r2-receipts.json)核讀選定摘要，[新增 33 對與 26 篇](architecture/audits/ddi-20261231-r2.json)。圖譜 304 對、260 篇、297 對有研究連結。原有 8 項端點與 10 項訊號持續[追查](architecture/audits/ddi-20261231-actions-r2.json)。
+
+| 固定分母 | r1b | r2 |
+|---|---:|---:|
+| 一個以上直接研究夥伴 / 459 席 | 70 | 77 |
+| 三個以上 / 459 席 | 52 (11.33%) | 61 (13.29%) |
+| 三個以上且代表欄位相符 / 459 席 | 32 | 36 |
+| 三個以上 / 436 名稱 | 49 | 57 |
+| 三個以上 / 10 高風險補充名稱 | 10 | 10 |
+
+[逐席累計差異](architecture/atc3/progress-114-r2.json)採相同基線。重播時指定 `--through 20261231-r2`，以 progress-114.json 作為 --prior。距 414 席仍差 353 席。A01A-2 與 H02A-2 同為 dexamethasone，名稱只計一次。含前驅藥 fosaprepitant 與 aprepitant 兩種給藥實體的研究，另有 itraconazole 及 phenytoin。夥伴計數不代表獨立作用路徑數。
+
+- PMID 6499354 的 metoclopramide 併 digoxin，錠劑 24 小時 AUC 下降，膠囊未見顯著差異。劑量也不同，不能只歸因於劑型。
+- PMID 10741623 的 diltiazem 併 methylprednisolone，總 AUC 比 2.6，12–23 小時 AUC 比 28.2，時窗不可互換。
+- PMID 10935688 的短期 ritonavir 試驗，triazolam 清除率小於對照 4%，zolpidem 為對照 78%。前者為上界，後者為點估計，不能用同類藥替代觀測結果。
+- PMID 29381826 分別觀察 itraconazole 及 rifampin 對 osimertinib 的影響，後者的穩態 AUC 為對照 22%。不同試驗、時間及劑量不疊加推算。

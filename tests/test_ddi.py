@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r1b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r2-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 271 and result["counts"] == {"endpoint": 8, "signal": 10}
+    assert result["pairs"] == 304 and result["counts"] == {"endpoint": 8, "signal": 10}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -1796,3 +1796,23 @@ def test_r1_keeps_prodrug_timing_and_metabolite_specific_observations():
         first["initial_trough_ratio"] == 5
         and first["steady_exposure_reduction_pct"] == 58
     )
+
+
+def test_r2_dosage_forms_windows_and_relative_effect_bounds():
+    def evidence(a, b):
+        return lookup(a, partner=b)["claims"][0]["studies"][0]
+
+    dig = evidence("digoxin", "metoclopramide")
+    assert dig["direction"] == "mixed"
+    assert dig["measurements"]["tablet_combined_auc24_ng_h_ml"] == 9.38
+    assert dig["measurements"]["capsule_combined_auc24_ng_h_ml"] == 13.45
+    methyl = evidence("methylprednisolone", "diltiazem")["measurements"]
+    assert methyl["aucinf_ratio"] == 2.6 and methyl["auc12_23_ratio"] == 28.2
+    triaz = evidence("ritonavir", "triazolam")["measurements"]
+    assert triaz["clearance_pct_control_strict_upper_bound"] == 4
+    assert "clearance_pct_control" not in triaz
+    assert (
+        evidence("ritonavir", "zolpidem")["measurements"]["clearance_pct_control"] == 78
+    )
+    assert evidence("osimertinib", "rifampin")["measurements"]["auc_ratio"] == 0.22
+    assert not lookup("lidocaine", partner="erythromycin")["claims"]

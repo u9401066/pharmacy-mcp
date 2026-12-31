@@ -1,0 +1,1390 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-r2",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "r2-methylprednisolone": {
+      "query": "methylprednisolone[ti] AND (itraconazole[ti] OR ketoconazole[ti] OR diltiazem[ti] OR clarithromycin[ti] OR rifampicin[ti] OR rifampin[ti] OR erythromycin[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "3311551",
+        "9797792",
+        "10426160",
+        "10741623",
+        "8360127",
+        "11422002",
+        "3709030",
+        "1941630",
+        "12386639",
+        "10359882",
+        "6602160"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "r2-dexamethasone": {
+      "query": "dexamethasone[ti] AND (itraconazole[ti] OR rifampicin[ti] OR rifampin[ti] OR phenytoin[ti] OR fosaprepitant[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "21209230",
+        "23419354",
+        "11229654",
+        "7734493",
+        "6696821",
+        "33649727",
+        "33773552",
+        "11864951",
+        "766764",
+        "22339773",
+        "11103751",
+        "4018307",
+        "6502166",
+        "36287279",
+        "1923918",
+        "1619024",
+        "7280966",
+        "8547745"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "r2-prednisolone": {
+      "query": "prednisolone[ti] AND (itraconazole[ti] OR rifampicin[ti] OR rifampin[ti] OR clarithromycin[ti] OR ketoconazole[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "11422002",
+        "11229654",
+        "10853878",
+        "7447424",
+        "8276057",
+        "1738098",
+        "12368623",
+        "1827622",
+        "4018307",
+        "6403136",
+        "2639662",
+        "6878255",
+        "6880856",
+        "2596127",
+        "6740415"
+      ],
+      "total": 15,
+      "warnings": []
+    },
+    "r2-diclofenac": {
+      "query": "diclofenac[ti] AND (fluconazole[ti] OR voriconazole[ti] OR rifampicin[ti] OR rifampin[ti] OR lithium[ti] OR omeprazole[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "16928785",
+        "7273598",
+        "10792115",
+        "36468569",
+        "18034666",
+        "42357043"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "r2-metoclopramide": {
+      "query": "metoclopramide[ti] AND (digoxin[ti] OR cyclosporine[ti] OR levodopa[ti] OR morphine[ti] OR metformin[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "30453344",
+        "21529222",
+        "3063306",
+        "3382595",
+        "656287",
+        "3072016",
+        "6499354",
+        "25984298",
+        "3544377",
+        "3974416",
+        "3582418",
+        "8610862",
+        "3547879",
+        "4120773",
+        "4122784",
+        "4122033",
+        "4119707"
+      ],
+      "total": 17,
+      "warnings": []
+    },
+    "r2-quetiapine": {
+      "query": "quetiapine[ti] AND (carbamazepine[ti] OR ketoconazole[ti] OR phenytoin[ti] OR valproate[ti] OR rifampin[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "41305727",
+        "29369597",
+        "16390352",
+        "32910451",
+        "42520392",
+        "16421458",
+        "30155396",
+        "19401471",
+        "11199955",
+        "12432977",
+        "42885966",
+        "19471186"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "r2-osimertinib": {
+      "query": "osimertinib[ti] AND (itraconazole[ti] OR rifampin[ti] OR rifampicin[ti] OR simvastatin[ti] OR rosuvastatin[ti] OR omeprazole[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "29381826",
+        "30171779",
+        "29178442",
+        "37581117",
+        "29057719",
+        "31498564"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "r2-zolpidem": {
+      "query": "zolpidem[ti] AND (ritonavir[ti] OR rifampin[ti] OR rifampicin[ti] OR fluconazole[ti] OR itraconazole[ti] OR ketoconazole[ti] OR fluoxetine[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "9871431",
+        "9433391",
+        "10935688",
+        "9660843",
+        "9626922",
+        "8861737"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "r2-triazolam": {
+      "query": "triazolam[ti] AND (ritonavir[ti] OR erythromycin[ti] OR rifampin[ti] OR rifampicin[ti] OR itraconazole[ti] OR ketoconazole[ti] OR diltiazem[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "8632299",
+        "12485722",
+        "9757147",
+        "9536021",
+        "7995001",
+        "8841155",
+        "20497744",
+        "10870985",
+        "20025966",
+        "10935688",
+        "15258104",
+        "3771812",
+        "9024169",
+        "8612379",
+        "9146848",
+        "42068797"
+      ],
+      "total": 16,
+      "warnings": []
+    },
+    "r2-lidocaine": {
+      "query": "lidocaine[ti] AND (cimetidine[ti] OR propranolol[ti] OR fluvoxamine[ti] OR ciprofloxacin[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "29654411",
+        "15845683",
+        "12730840",
+        "21864650",
+        "6833493",
+        "10608481",
+        "8403334",
+        "6886994",
+        "2379789",
+        "3172810",
+        "6824249",
+        "3802729",
+        "7393249",
+        "9565778",
+        "3804509",
+        "8471076",
+        "3592861",
+        "6713782"
+      ],
+      "total": 39,
+      "warnings": []
+    },
+    "r2-propranolol": {
+      "query": "propranolol[ti] AND (cimetidine[ti] OR rifampin[ti] OR rifampicin[ti] OR verapamil[ti] OR diltiazem[ti] OR fluvoxamine[ti]) AND (AUC[tiab] OR kinetics[tiab] OR pharmacokinetic*[tiab] OR clearance[tiab] OR volunteers[tiab] OR absorption[tiab] OR concentration*[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "6146339",
+        "6578746",
+        "7742161",
+        "1650135",
+        "2335037",
+        "3228079",
+        "3667024",
+        "4014021",
+        "10022032",
+        "3392231",
+        "2054272",
+        "2525330",
+        "8593255",
+        "2614643",
+        "18251722",
+        "8095211",
+        "7835231",
+        "3349754"
+      ],
+      "total": 68,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "9797792": {
+      "pmid": "9797792",
+      "title": "Plasma concentrations and effects of oral methylprednisolone are considerably increased by itraconazole.",
+      "year": "1998",
+      "doi": "10.1016/S0009-9236(98)90066-2",
+      "abstract_sha256": "3ff0155f3554d02de97cc4b770ce45f59632c95ff3b95b6ed231eb50b19a191a"
+    },
+    "10741623": {
+      "pmid": "10741623",
+      "title": "Diltiazem and mibefradil increase the plasma concentrations and greatly enhance the adrenal-suppressant effect of oral methylprednisolone.",
+      "year": "2000",
+      "doi": "10.1067/mcp.2000.104611",
+      "abstract_sha256": "75a38c5ed63ebb150347ed30a5337120dc3bdc0e5434b6670ceea99cb22094ca"
+    },
+    "11103751": {
+      "pmid": "11103751",
+      "title": "The cytochrome P450 3A4 inhibitor itraconazole markedly increases the plasma concentrations of dexamethasone and enhances its adrenal-suppressant effect.",
+      "year": "2000",
+      "doi": "10.1067/mcp.2000.110772",
+      "abstract_sha256": "f36a50ab549c91c7f4f4b7817b9e6a2b8c3606b29e9e52c63483c1b87c93b52a"
+    },
+    "6502166": {
+      "pmid": "6502166",
+      "title": "Phenytoin impairs the bioavailability of dexamethasone in neurological and neurosurgical patients.",
+      "year": "1984",
+      "doi": "10.1136/jnnp.47.10.1087",
+      "abstract_sha256": "eff75d47b8fd075796394f16290bb7406c71a23300ed7b1abb73382d24ad0a03",
+      "pmcid": "PMC1028038"
+    },
+    "21209230": {
+      "pmid": "21209230",
+      "title": "Pharmacokinetics of oral dexamethasone and midazolam when administered with single-dose intravenous 150 mg fosaprepitant in healthy adult subjects.",
+      "year": "2011",
+      "doi": "10.1177/0091270010387792",
+      "abstract_sha256": "350c32f5b264a525939b36de7374972a41b565973d87889358d557fc90d6282d"
+    },
+    "10853878": {
+      "pmid": "10853878",
+      "title": "The effect of itraconazole on the pharmacokinetics and pharmacodynamics of oral prednisolone.",
+      "year": "2000",
+      "doi": "10.1007/s002280050720",
+      "abstract_sha256": "880a9a159c897c670a41a4bedab29670e9dc0726f69d1977fc93346c072af9ba"
+    },
+    "6403136": {
+      "pmid": "6403136",
+      "title": "Rifampicin reduces effectiveness and bioavailability of prednisolone.",
+      "year": "1983",
+      "doi": "10.1136/bmj.286.6369.923",
+      "abstract_sha256": "221625adc5b3952145ebacdb254d83e231d09de06db92beebe6a3deb822bb113",
+      "pmcid": "PMC1547305"
+    },
+    "1827622": {
+      "pmid": "1827622",
+      "title": "Lack of pharmacokinetic and pharmacodynamic interactions between ketoconazole and prednisolone.",
+      "year": "1991",
+      "doi": "10.1038/clpt.1991.66",
+      "abstract_sha256": "d2c5e958e3216affa0aab14b57cacdb46a85281a50a22482107a0e5a98701b89"
+    },
+    "7273598": {
+      "pmid": "7273598",
+      "title": "Effects of diclofenac on lithium kinetics.",
+      "year": "1981",
+      "doi": "10.1038/clpt.1981.171",
+      "abstract_sha256": "23b8b89bbdff18cb547db837659e5857bd0579e9b7b6cb5019d8df6c217bdae9"
+    },
+    "18034666": {
+      "pmid": "18034666",
+      "title": "Effect of voriconazole on the pharmacokinetics of diclofenac.",
+      "year": "2007",
+      "doi": "10.1111/j.1472-8206.2007.00516.x",
+      "abstract_sha256": "156c57213d4cd149470dbcd6b2a70f464816d68f9830f5541dede9c1b5bc4682"
+    },
+    "6499354": {
+      "pmid": "6499354",
+      "title": "Effect of metoclopramide on digoxin absorption from tablets and capsules.",
+      "year": "1984",
+      "doi": "10.1038/clpt.1984.249",
+      "abstract_sha256": "29eeaa1675df63e2119276c025e92651476e1c00dfacaedc486545277d1a25e9"
+    },
+    "3544377": {
+      "pmid": "3544377",
+      "title": "The effect of oral metoclopramide on the absorption of cyclosporine.",
+      "year": "1987",
+      "doi": "10.1097/00007890-198702000-00009",
+      "abstract_sha256": "ab1ab60a8bf29d6a02c12f55304e54bed5674ecf2218498cc00d3dd31ea05b0e"
+    },
+    "16390352": {
+      "pmid": "16390352",
+      "title": "Effects of cytochrome P450 3A modulators ketoconazole and carbamazepine on quetiapine pharmacokinetics.",
+      "year": "2006",
+      "doi": "10.1111/j.1365-2125.2005.02507.x",
+      "abstract_sha256": "83656b07a31b8abce22a70701eef5110585a143b46412abe46ce5c97a0a9d394",
+      "pmcid": "PMC1884989"
+    },
+    "11199955": {
+      "pmid": "11199955",
+      "title": "The effects of concomitant phenytoin administration on the steady-state pharmacokinetics of quetiapine.",
+      "year": "2001",
+      "doi": "10.1097/00004714-200102000-00016",
+      "abstract_sha256": "df8204f0880edacda15824283cda5e08d0e7b4aa0b6fffee187586c3f43ef0a4"
+    },
+    "29381826": {
+      "pmid": "29381826",
+      "title": "The effect of itraconazole and rifampicin on the pharmacokinetics of osimertinib.",
+      "year": "2018",
+      "doi": "10.1111/bcp.13534",
+      "abstract_sha256": "bf96cb7ac5eb5c87699cfdc711060a4e35d4d7f56ba66607e8b623f8b62b3828",
+      "pmcid": "PMC5980546"
+    },
+    "30171779": {
+      "pmid": "30171779",
+      "title": "Effect of multiple-dose osimertinib on the pharmacokinetics of simvastatin and rosuvastatin.",
+      "year": "2018",
+      "doi": "10.1111/bcp.13753",
+      "abstract_sha256": "aba3d65807bec657d0ebbfb29fb116bf71d0dbb6d49874ccf55205bb866368bd",
+      "pmcid": "PMC6256010"
+    },
+    "29178442": {
+      "pmid": "29178442",
+      "title": "The Effect of Food or Omeprazole on the Pharmacokinetics of Osimertinib in Patients With Non-Small-Cell Lung Cancer and in Healthy Volunteers.",
+      "year": "2018",
+      "doi": "10.1002/jcph.1035",
+      "abstract_sha256": "7268828ce5eb5787a09fdf6d8247e0f89e4ce518dcf2b4695d844ae77cff04c0"
+    },
+    "9433391": {
+      "pmid": "9433391",
+      "title": "Rifampin reduces plasma concentrations and effects of zolpidem.",
+      "year": "1997",
+      "doi": "10.1016/S0009-9236(97)90082-5",
+      "abstract_sha256": "29d358f86c8bc4cc9b42acd3e0a2e2eba69c27237911bb84d1c8d9d8b525e63d"
+    },
+    "9871431": {
+      "pmid": "9871431",
+      "title": "Kinetic and dynamic interaction study of zolpidem with ketoconazole, itraconazole, and fluconazole.",
+      "year": "1998",
+      "doi": "10.1016/S0009-9236(98)90057-1",
+      "abstract_sha256": "84107a6d62c850c2afbb0e7b4ba40eefb91c93e669f08c88bc97705544c24d2d"
+    },
+    "10935688": {
+      "pmid": "10935688",
+      "title": "Differential impairment of triazolam and zolpidem clearance by ritonavir.",
+      "year": "2000",
+      "doi": "10.1097/00126334-200006010-00007",
+      "abstract_sha256": "94f1ac00f09234db47231b7807568e2701eda1a89c8c3b20e3236ff1f6b2ee7e"
+    },
+    "7995001": {
+      "pmid": "7995001",
+      "title": "Oral triazolam is potentially hazardous to patients receiving systemic antimycotics ketoconazole or itraconazole.",
+      "year": "1994",
+      "doi": "10.1038/clpt.1994.184",
+      "abstract_sha256": "244c91dad4991110031c222020ab24b4b1ba60c94eb55fd757fa950c22258773"
+    },
+    "9024169": {
+      "pmid": "9024169",
+      "title": "Triazolam is ineffective in patients taking rifampin.",
+      "year": "1997",
+      "doi": "10.1016/S0009-9236(97)90176-4",
+      "abstract_sha256": "5df5f796d36b755c20b5917d2fab4020ae14acf6cf4a43d1c00740de7b731375"
+    },
+    "8612379": {
+      "pmid": "8612379",
+      "title": "Diltiazem enhances the effects of triazolam by inhibiting its metabolism.",
+      "year": "1996",
+      "doi": "10.1016/S0009-9236(96)90103-4",
+      "abstract_sha256": "9bc09ad573fe423ecfb19baae5f8006536a356e04cc825955fcf6f3ee7958111"
+    },
+    "15845683": {
+      "pmid": "15845683",
+      "title": "The effect of erythromycin and fluvoxamine on the pharmacokinetics of intravenous lidocaine.",
+      "year": "2005",
+      "doi": "10.1213/01.ANE.0000148123.79437.F9",
+      "abstract_sha256": "a5c67e0c8cff9f3d749b5a66676d17d73b7c122973a0039bf2a115a45a1dec1c"
+    },
+    "6824249": {
+      "pmid": "6824249",
+      "title": "The cimetidine-lidocaine interaction.",
+      "year": "1983",
+      "doi": "10.7326/0003-4819-98-2-174",
+      "abstract_sha256": "9f9d3a6336f95303f7f4f9ca6130b4236a781ecd962b46e67d161e58b755d32a"
+    },
+    "3392231": {
+      "pmid": "3392231",
+      "title": "The effect of cimetidine dose timing on oral propranolol kinetics in adults.",
+      "year": "1988",
+      "doi": "10.1002/j.1552-4604.1988.tb03155.x",
+      "abstract_sha256": "8f4d7ddbcc66fac7e282119ce91a58437ef50d0cc8c07c1392c3fb6b636d9a8d"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "itraconazole",
+        "methylprednisolone"
+      ],
+      "searches": [
+        "r2-methylprednisolone"
+      ],
+      "findings": [
+        {
+          "pmid": "9797792",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral methylprednisolone AUC and peak",
+          "direction": "increased",
+          "observation": "10 名健康人隨機雙盲交叉，itraconazole 每日 200 mg 四天，末日口服 methylprednisolone 16 mg。總 AUC 為對照 3.9 倍，峰值 1.9 倍，不能將此數據移至 prednisolone。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 10.0,
+            "auc_ratio": 3.9,
+            "cmax_ratio": 1.9,
+            "half_life_ratio": 2.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "diltiazem",
+        "methylprednisolone"
+      ],
+      "searches": [
+        "r2-methylprednisolone"
+      ],
+      "findings": [
+        {
+          "pmid": "10741623",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral methylprednisolone total versus nighttime AUC",
+          "direction": "increased",
+          "observation": "9 名健康人三期交叉，diltiazem 60 mg 每日三次三天，第三天口服 methylprednisolone 16 mg。總 AUC 為對照 2.6 倍，峰值 1.6 倍，12–23 小時局部 AUC 為 28.2 倍，不能拿夜間數字代表全程。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 9.0,
+            "aucinf_ratio": 2.6,
+            "cmax_ratio": 1.6,
+            "auc12_23_ratio": 28.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "dexamethasone"
+      ],
+      "searches": [
+        "r2-dexamethasone"
+      ],
+      "findings": [
+        {
+          "pmid": "11103751",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "dexamethasone AUCinf by route",
+          "direction": "increased",
+          "observation": "8 名健康人四期雙盲交叉，itraconazole 每日 200 mg 四天，末日口服 dexamethasone 4.5 mg 或靜注 dexamethasone sodium phosphate 5 mg。口服 AUC 為對照 3.7 倍，靜注 3.3 倍且全身清除降 68%。劑量與鹽型不同。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "oral_aucinf_ratio": 3.7,
+            "iv_aucinf_ratio": 3.3,
+            "iv_clearance_reduction_pct": 68.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "phenytoin",
+        "dexamethasone"
+      ],
+      "searches": [
+        "r2-dexamethasone"
+      ],
+      "findings": [
+        {
+          "pmid": "6502166",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral dexamethasone bioavailability in neurology patients",
+          "direction": "decreased",
+          "observation": "接受 phenytoin 者 6 人與未用者 9 人比較口服及靜注 dexamethasone，另有 1 人前後比較。口服生體可用率平均 33% 對 84%，平均血漿清除約三倍。組間差異無法排除混雜。",
+          "pathways": [],
+          "measurements": {
+            "n_treated": 6.0,
+            "n_reference": 9.0,
+            "oral_f_treated_pct": 33.0,
+            "oral_f_reference_pct": 84.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fosaprepitant",
+        "dexamethasone"
+      ],
+      "searches": [
+        "r2-dexamethasone"
+      ],
+      "findings": [
+        {
+          "pmid": "21209230",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral dexamethasone AUC0-24 by day",
+          "direction": "increased",
+          "observation": "第一部分收 13 人，靜注前驅藥 fosaprepitant 150 mg 與口服 dexamethasone 每日 8 mg 三天。前兩日 AUC 約為對照 2 倍，第三日約 1.2 倍。不可直接套用口服 aprepitant 的數據。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 13.0,
+            "day1_auc24_ratio": 2.0,
+            "day2_auc24_ratio": 2.0,
+            "day3_auc24_ratio": 1.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fosaprepitant",
+        "midazolam"
+      ],
+      "searches": [
+        "r2-dexamethasone"
+      ],
+      "findings": [
+        {
+          "pmid": "21209230",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral midazolam AUCinf by day",
+          "direction": "increased",
+          "observation": "第二部分收 10 人，靜注 fosaprepitant 150 mg，第一及第四天口服 midazolam 2 mg。第一天 AUC 約為對照 1.8 倍，第四天未見藥動影響。不能據此推定反覆靜注情境。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 10.0,
+            "day1_aucinf_ratio": 1.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "prednisolone"
+      ],
+      "searches": [
+        "r2-prednisolone"
+      ],
+      "findings": [
+        {
+          "pmid": "10853878",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "oral prednisolone AUC and half-life",
+          "direction": "increased",
+          "observation": "10 名健康人隨機雙盲交叉，itraconazole 每日 200 mg 四天，末日口服 prednisolone 20 mg。總 AUC 增 24%，半衰期增 29%，23 小時時血中 cortisol 為對照 73%。未驗證長期免疫抑制結果。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 10.0,
+            "auc_increase_pct": 24.0,
+            "half_life_increase_pct": 29.0,
+            "cortisol_23h_pct_control": 73.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "prednisolone"
+      ],
+      "searches": [
+        "r2-prednisolone"
+      ],
+      "findings": [
+        {
+          "pmid": "6403136",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "prednisolone AUC during rifampin exposure",
+          "direction": "decreased",
+          "observation": "7 名患者的藥動研究，rifampicin 併用時 prednisolone 血漿清除上升 45%，AUC 下降 66%，符合酵素誘導。文中另外兩個停藥後改善病例不計入藥動樣本。",
+          "pathways": [
+            "hepatic enzyme induction"
+          ],
+          "measurements": {
+            "n_pk": 7.0,
+            "auc_decrease_pct": 66.0,
+            "clearance_increase_pct": 45.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketoconazole",
+        "prednisolone"
+      ],
+      "searches": [
+        "r2-prednisolone"
+      ],
+      "findings": [
+        {
+          "pmid": "1827622",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "intravenous prednisolone clearance and cortisol suppression",
+          "direction": "no_significant_change",
+          "observation": "6 名健康志願者，口服 ketoconazole 200 mg 六天，比較靜注 prednisolone 14.8 mg 清除率、蛋白結合和 cortisol 抑制，均未達顯著差異。不推及口服製劑或其他類固醇。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "iv_prednisolone_mg": 14.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "diclofenac",
+        "lithium"
+      ],
+      "searches": [
+        "r2-diclofenac"
+      ],
+      "findings": [
+        {
+          "pmid": "7273598",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "lithium plasma level and renal clearance",
+          "direction": "mixed",
+          "observation": "5 名健康女性，飲食鈉 150 mEq，使用 diclofenac 時鋰腎清除下降 23%、血中濃度上升 26%。同時測得腎臟前列腺素合成受抑，不能直接估計腎病患者效果。",
+          "pathways": [
+            "renal prostaglandin synthesis"
+          ],
+          "measurements": {
+            "n": 5.0,
+            "renal_clearance_decrease_pct": 23.0,
+            "plasma_increase_pct": 26.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "voriconazole",
+        "diclofenac"
+      ],
+      "searches": [
+        "r2-diclofenac"
+      ],
+      "findings": [
+        {
+          "pmid": "18034666",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single-dose diclofenac AUC and Cmax",
+          "direction": "increased",
+          "observation": "10 名健康男性開放交叉，voriconazole 首日 400 mg 每日兩次，次日 200 mg 每日兩次，末次後一小時口服 diclofenac 50 mg。AUC 為對照 178%（95% CI 143–212%），峰值為 214%，半衰期差異不顯著。",
+          "pathways": [
+            "CYP2C9"
+          ],
+          "measurements": {
+            "n": 10.0,
+            "auc_ratio": 1.78,
+            "auc_low95": 1.43,
+            "auc_high95": 2.12,
+            "cmax_ratio": 2.14
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "metoclopramide",
+        "digoxin"
+      ],
+      "searches": [
+        "r2-metoclopramide"
+      ],
+      "findings": [
+        {
+          "pmid": "6499354",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "digoxin AUC0-24 by dosage form",
+          "direction": "mixed",
+          "observation": "16 名健康男性單次交叉試驗，metoclopramide 併用時 digoxin 錠劑的 AUC0–24 由 12.26 降至 9.38 ng·h/mL，膠囊 12.94 與 13.45 差異未達顯著。兩種劑型峰時均提前。錠與膠囊劑量不同，不能合併或推定可替換。",
+          "pathways": [
+            "gastrointestinal motility"
+          ],
+          "measurements": {
+            "n": 16.0,
+            "tablet_control_auc24_ng_h_ml": 12.26,
+            "tablet_combined_auc24_ng_h_ml": 9.38,
+            "capsule_control_auc24_ng_h_ml": 12.94,
+            "capsule_combined_auc24_ng_h_ml": 13.45
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "metoclopramide",
+        "cyclosporine"
+      ],
+      "searches": [
+        "r2-metoclopramide"
+      ],
+      "findings": [
+        {
+          "pmid": "3544377",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "whole-blood cyclosporine AUC and peak",
+          "direction": "increased",
+          "observation": "14 名腎移植患者共 24 次研究，兩天中隨機一天加口服 metoclopramide 共 20 mg。口服 cyclosporine 全血平均 AUC 由 3370 至 4120 ng·h/mL，作者報平均增幅 29%。勿由組均值直接換算個人增幅。峰時縮短，消除未見顯著變化。",
+          "pathways": [
+            "gastric emptying"
+          ],
+          "measurements": {
+            "n": 14.0,
+            "studies": 24.0,
+            "mean_auc_control_ng_h_ml": 3370.0,
+            "mean_auc_combined_ng_h_ml": 4120.0,
+            "reported_mean_increase_pct": 29.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketoconazole",
+        "quetiapine"
+      ],
+      "searches": [
+        "r2-quetiapine"
+      ],
+      "findings": [
+        {
+          "pmid": "16390352",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single-dose quetiapine Cmax and CL/F",
+          "direction": "mixed",
+          "observation": "12 名健康志願者，口服 quetiapine 25 mg 比較 ketoconazole 每日 200 mg 四天前後。峰值比 3.35（90% CI 2.51–4.47），表觀清除率下降 84%。研究支持抑制代謝，未驗證長期療效。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "cmax_ratio": 3.35,
+            "cmax_low90": 2.51,
+            "cmax_high90": 4.47,
+            "clearance_decrease_pct": 84.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "carbamazepine",
+        "quetiapine"
+      ],
+      "searches": [
+        "r2-quetiapine"
+      ],
+      "findings": [
+        {
+          "pmid": "16390352",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state quetiapine Cmax and CL/F",
+          "direction": "mixed",
+          "observation": "18 名精神科患者，quetiapine 300 mg 每日兩次達穩態後加入 carbamazepine 滴定至每日 600 mg 兩週。峰值降低 80%，表觀清除率為 7.5 倍，符合酵素誘導。不可套用同文健康人單次試驗。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 18.0,
+            "cmax_decrease_pct": 80.0,
+            "clearance_ratio": 7.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "phenytoin",
+        "quetiapine"
+      ],
+      "searches": [
+        "r2-quetiapine"
+      ],
+      "findings": [
+        {
+          "pmid": "11199955",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "quetiapine clearance",
+          "direction": "increased",
+          "observation": "思覺失調症、情感性思覺失調症或雙相障礙患者合併 phenytoin 後 quetiapine 清除率為五倍。支持 CYP3A4 誘導，摘要未明列樣本量及受試劑量，不估計特定患者暴露。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "clearance_ratio": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "osimertinib"
+      ],
+      "searches": [
+        "r2-osimertinib"
+      ],
+      "findings": [
+        {
+          "pmid": "29381826",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single-dose osimertinib AUC and Cmax",
+          "direction": "mixed",
+          "observation": "36 名晚期非小細胞肺癌患者，osimertinib 80 mg 第 1、10 天給藥，第 6–18 天 itraconazole 200 mg 每日兩次。AUC 幾何均值比 124%（90% CI 115–135%），峰值比 80%（73–87%）。研究自訂界值不能外推至其他標的。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 36.0,
+            "auc_ratio": 1.24,
+            "auc_low90": 1.15,
+            "auc_high90": 1.35,
+            "cmax_ratio": 0.8,
+            "cmax_low90": 0.73,
+            "cmax_high90": 0.87
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "osimertinib"
+      ],
+      "searches": [
+        "r2-osimertinib"
+      ],
+      "findings": [
+        {
+          "pmid": "29381826",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state osimertinib AUCtau and Cmax",
+          "direction": "decreased",
+          "observation": "40 名晚期非小細胞肺癌患者，osimertinib 每日 80 mg 共 77 天，第 29–49 天加 rifampin 每日 600 mg。穩態 AUC 比 22%（90% CI 20–24%），峰值比 27%。七天內見誘導，停藥三週內恢復至合併前水平，未直接測療效。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 40.0,
+            "auc_ratio": 0.22,
+            "auc_low90": 0.2,
+            "auc_high90": 0.24,
+            "cmax_ratio": 0.27
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "osimertinib",
+        "simvastatin"
+      ],
+      "searches": [
+        "r2-osimertinib"
+      ],
+      "findings": [
+        {
+          "pmid": "30171779",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "simvastatin AUCinf and Cmax",
+          "direction": "mixed",
+          "observation": "晚期 EGFR 突變肺癌研究 52 人給藥、49 人納入藥動分析。osimertinib 每日 80 mg 第 3–32 天，simvastatin 40 mg 第 1、31 天。AUC 比 91%（90% CI 77–108%）在研究界值內，峰值比 77%（63–94%）未完全落入界值。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "n_pk": 49.0,
+            "auc_ratio": 0.91,
+            "auc_low90": 0.77,
+            "auc_high90": 1.08,
+            "cmax_ratio": 0.77,
+            "cmax_low90": 0.63,
+            "cmax_high90": 0.94
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "osimertinib",
+        "rosuvastatin"
+      ],
+      "searches": [
+        "r2-osimertinib"
+      ],
+      "findings": [
+        {
+          "pmid": "30171779",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "rosuvastatin AUC and Cmax",
+          "direction": "increased",
+          "observation": "44 名晚期 EGFR 突變肺癌患者，osimertinib 每日 80 mg 第 4–34 天，rosuvastatin 20 mg 第 1、32 天。AUC 比 135%（90% CI 115–157%），峰值比 172%（146–203%）。符合弱 BCRP 抑制，未直接比較其他 statin。",
+          "pathways": [
+            "BCRP"
+          ],
+          "measurements": {
+            "n_pk": 44.0,
+            "auc_ratio": 1.35,
+            "auc_low90": 1.15,
+            "auc_high90": 1.57,
+            "cmax_ratio": 1.72,
+            "cmax_low90": 1.46,
+            "cmax_high90": 2.03
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "omeprazole",
+        "osimertinib"
+      ],
+      "searches": [
+        "r2-osimertinib"
+      ],
+      "findings": [
+        {
+          "pmid": "29178442",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "osimertinib exposure after gastric pH modification",
+          "direction": "no_significant_change",
+          "observation": "健康男性胃酸試驗 68 人給藥、47 人完成。先連續四天 omeprazole 40 mg，第五天同服 osimertinib 80 mg，另一期單用 osimertinib。AUC 比 106.66%、峰值比 101.65%，研究判定未影響暴露。不併入同文食物試驗。",
+          "pathways": [
+            "gastric pH"
+          ],
+          "measurements": {
+            "n_treated": 68.0,
+            "n_completed": 47.0,
+            "auc_ratio": 1.0666,
+            "cmax_ratio": 1.0165
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "zolpidem"
+      ],
+      "searches": [
+        "r2-zolpidem"
+      ],
+      "findings": [
+        {
+          "pmid": "9433391",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "zolpidem AUC and psychomotor effects",
+          "direction": "decreased",
+          "observation": "8 名年輕健康女性交叉，rifampin 每日 600 mg 五天，第六天口服 zolpidem 20 mg。AUC 降至對照 27%，峰值下降 58%，六項藥效測驗皆顯示效應減弱。符合代謝誘導，勿套用不同劑量。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "auc_pct_control": 27.0,
+            "cmax_reduction_pct": 58.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketoconazole",
+        "zolpidem"
+      ],
+      "searches": [
+        "r2-zolpidem"
+      ],
+      "findings": [
+        {
+          "pmid": "9871431",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "zolpidem oral clearance and half-life",
+          "direction": "decreased",
+          "observation": "12 名志願者五期雙盲交叉，zolpidem 5 mg 合併 ketoconazole 時表觀清除率由 422 降至 250 mL/min，半衰期由 1.9 至 2.4 小時，前四小時心理動作影響加深。另兩種 azole 不能類推。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "cl_control_ml_min": 422.0,
+            "cl_combined_ml_min": 250.0,
+            "half_life_control_h": 1.9,
+            "half_life_combined_h": 2.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluconazole",
+        "zolpidem"
+      ],
+      "searches": [
+        "r2-zolpidem"
+      ],
+      "findings": [
+        {
+          "pmid": "9871431",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "zolpidem oral clearance with fluconazole",
+          "direction": "no_significant_change",
+          "observation": "12 名志願者五期雙盲交叉，zolpidem 5 mg 合併 fluconazole 時表觀清除率 338 mL/min，安慰劑臂 422 mL/min，差異未達顯著。未見前四小時藥效加深，不能判定無風險。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "cl_control_ml_min": 422.0,
+            "cl_combined_ml_min": 338.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ritonavir",
+        "zolpidem"
+      ],
+      "searches": [
+        "r2-zolpidem"
+      ],
+      "findings": [
+        {
+          "pmid": "10935688",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "short-course ritonavir and zolpidem clearance",
+          "direction": "decreased",
+          "observation": "雙盲志願者試驗，ritonavir 200 mg 共四劑與 zolpidem 5 mg。清除率為對照 78%（摘要只列 p < 0.08），半衰期 2.0 至 2.4 小時差異未達顯著，未見藥效改變。清除率只記點估計方向。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "clearance_pct_control": 78.0,
+            "half_life_control_h": 2.0,
+            "half_life_combined_h": 2.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ritonavir",
+        "triazolam"
+      ],
+      "searches": [
+        "r2-zolpidem"
+      ],
+      "findings": [
+        {
+          "pmid": "10935688",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "short-course ritonavir and triazolam clearance",
+          "direction": "decreased",
+          "observation": "同文另一臂，ritonavir 200 mg 共四劑與 triazolam 0.125 mg。清除率小於對照 4%，半衰期由 3 延至 41 小時，鎮靜和操作表現受損加深。上界不得當成實際均值。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "clearance_pct_control_strict_upper_bound": 4.0,
+            "half_life_control_h": 3.0,
+            "half_life_combined_h": 41.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketoconazole",
+        "triazolam"
+      ],
+      "searches": [
+        "r2-triazolam"
+      ],
+      "findings": [
+        {
+          "pmid": "7995001",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "triazolam AUCinf and Cmax",
+          "direction": "increased",
+          "observation": "9 名健康年輕志願者，口服 ketoconazole 每日 400 mg 四天，末日單次 triazolam 0.25 mg。AUC 為對照 22 倍，峰值 3 倍，半衰期 6 倍。此為特定 CYP3A4 受質及給藥條件，不外推其他安眠藥。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 9.0,
+            "aucinf_ratio": 22.0,
+            "cmax_ratio": 3.0,
+            "half_life_ratio": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "triazolam"
+      ],
+      "searches": [
+        "r2-triazolam"
+      ],
+      "findings": [
+        {
+          "pmid": "7995001",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "triazolam AUCinf and Cmax",
+          "direction": "increased",
+          "observation": "9 名健康年輕志願者，口服 itraconazole 每日 200 mg 四天，末日單次 triazolam 0.25 mg。AUC 為對照 27 倍，峰值 3 倍，半衰期 7 倍。此為特定 CYP3A4 受質及給藥條件，不外推其他安眠藥。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 9.0,
+            "aucinf_ratio": 27.0,
+            "cmax_ratio": 3.0,
+            "half_life_ratio": 7.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "triazolam"
+      ],
+      "searches": [
+        "r2-triazolam"
+      ],
+      "findings": [
+        {
+          "pmid": "9024169",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "triazolam AUC and psychomotor response",
+          "direction": "decreased",
+          "observation": "10 名健康年輕志願者，rifampin 每日 600 mg 五天，第六日口服 triazolam 0.5 mg。AUC 為對照 5.1%，峰值為 12.4%，五項心理動作測驗均顯示藥效下降。符合誘導作用，勿與抑制劑合併推算。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 10.0,
+            "auc_pct_control": 5.1,
+            "cmax_pct_control": 12.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "diltiazem",
+        "triazolam"
+      ],
+      "searches": [
+        "r2-triazolam"
+      ],
+      "findings": [
+        {
+          "pmid": "8612379",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "triazolam AUC and sedative effects",
+          "direction": "increased",
+          "observation": "10 名健康志願者雙盲交叉，diltiazem 60 mg 每日三次兩天，第二日口服 triazolam 0.25 mg。AUC 為對照三倍，峰值兩倍，藥效加強且延長，研究支持首渡與消除期的代謝抑制。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 10.0,
+            "auc_ratio": 3.0,
+            "cmax_ratio": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluvoxamine",
+        "lidocaine"
+      ],
+      "searches": [
+        "r2-lidocaine"
+      ],
+      "findings": [
+        {
+          "pmid": "15845683",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "intravenous lidocaine clearance",
+          "direction": "decreased",
+          "observation": "9 名志願者雙盲交叉，口服 fluvoxamine 每日 100 mg 五天，第六天靜滴 lidocaine 1.5 mg/kg 一小時。清除率降低 41%，半衰期 2.6 至 3.5 小時。再加 erythromycin 的降幅 53% 屬三藥臂。",
+          "pathways": [
+            "CYP1A2"
+          ],
+          "measurements": {
+            "n": 9.0,
+            "clearance_decrease_pct": 41.0,
+            "half_life_control_h": 2.6,
+            "half_life_combined_h": 3.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "lidocaine"
+      ],
+      "searches": [
+        "r2-lidocaine"
+      ],
+      "findings": [
+        {
+          "pmid": "6824249",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "serum lidocaine during infusion",
+          "direction": "increased",
+          "observation": "21 名接受 lidocaine 輸注的患者中 15 名併 cimetidine 300 mg 每六小時，14 名濃度升高，6 名達研究所列毒性範圍，2 名有症狀。另 6 名單用者未見變化。非隨機比較，無法排除病況影響。",
+          "pathways": [],
+          "measurements": {
+            "n_combined": 15.0,
+            "n_control": 6.0,
+            "n_increased": 14.0,
+            "n_toxic_range": 6.0,
+            "n_symptomatic": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "propranolol"
+      ],
+      "searches": [
+        "r2-propranolol"
+      ],
+      "findings": [
+        {
+          "pmid": "3392231",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "propranolol AUC by cimetidine timing",
+          "direction": "increased",
+          "observation": "10 名健康男性每日早上八時口服 propranolol HCl 160 mg 四天。cimetidine HCl 800 mg 於早上同服或晚間十時服用，propranolol AUC 分別增加 26% 及 41%。平均半衰期均為 6.3 小時，錯開時間未消除作用。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "simultaneous_auc_increase_pct": 26.0,
+            "bedtime_auc_increase_pct": 41.0,
+            "half_life_h": 6.3
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}
