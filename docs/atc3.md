@@ -58,3 +58,14 @@ Erythromycin 研究中，rosuvastatin 的 AUC 至末次測量下降 20%，atorva
 | digoxin | nitrendipine 2455147、acarbose 同上，另有既存研究 |
 
 例如以 `PharmacyHarness` 呼叫 `await harness.query("digoxin", sources=["ddi-evidence"], context={"partner": "acarbose"})`，反向亦同。查閱 `uncertainty`、`open_questions` 及 `claims[].studies`。[兩個試驗](../src/pharmacy_mcp/data/ddi_batches/20261231-glycemia-contrast.json)分別在間隔 30、60 分鐘觀察到峰值下降、上升。劑量、預處理與間隔同時變化，不能從中指定最佳間隔。未採用摘要疑似有誤的濃度單位或模擬穩態數值。待取全文，核對採血與單位後再決定是否能在四庫做同條件驗算。[16 筆追查](architecture/audits/ddi-20261231-actions-glycemia.json)保留原有 8 項終點問題與 7 項差異，新增此項差異。
+
+## 代表品項身分核對
+
+[逐席核對結果](architecture/atc3/identity-114.json)以每席申報量最大的品項為查核對象。資料來自健保 23715 與 TFDA [36](https://data.fda.gov.tw/data/opendata/export/36/csv)、[39](https://data.fda.gov.tw/data/opendata/export/39/csv)、[41](https://data.fda.gov.tw/data/opendata/export/41/csv)、[43](https://data.fda.gov.tw/data/opendata/export/43/csv) 的 2026-12-14 觀測值。沿用政府資料開放授權條款第 1 版，結果附原始檔摘要、取得時間與登記異動日期。由藥品代碼超連結的 licId 對照通關簽審文件編號中間八碼，僅取唯一許可證。比較至少一種語言的完整品名、劑型、ATC 集合、單一成分文字與註銷狀態。成分保留鹽型，僅容許後接以數字起首的規格。
+
+- 459 席中 440 席找到唯一證號。281 席欄位相符，159 席需查核。後者包含 120 個成分文字差異、39 個 ATC 差異、15 個註銷標示與 9 個品名問題，類別可重疊。2026 年狀態不能否定 2025 年申報。
+- 其餘 19 席有 13 席缺唯一對照、6 席缺有效連結。保留雙語名稱線索，不能直接升格。
+- 428 席有 TFDA 39 仿單網址，當中 279 席欄位相符。未驗證這些網址的連通、文件版次與內容。數值不代表該席所有品項、強度、途徑或研究條件均已核實。
+- 例如 AC470861G0 與衛署藥製字第047086號的 metformin 鹽型文字長度不同，需核對等量記載。Atorvastatin 與 pitavastatin 的含水形式也須分開確認。
+
+使用 Python 執行 `scripts/atc3_identity.py 主檔.csv TFDA目錄 新檔.json`。TFDA 目錄需有 retrieval.json 和四個原始壓縮檔（名稱如 tfda-36.csv）。暫存選測可配合 PHARMACY_ATC3_MASTER 及 PHARMACY_ATC3_TFDA 完整重播。

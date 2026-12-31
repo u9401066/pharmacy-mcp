@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Cross-check 459 NHI exemplars against TFDA permit, ATC, ingredient and insert files.
 - Add 12 A10B and C01A pairs and retain both directions of the acarbose and digoxin peak signal in development evidence 2026.12.31.2.
 - Link 10 C10A study pairs to nine primary reports in development evidence 2026.12.31.1.
 - Freeze the [Taiwan 2025 claims cohort](docs/atc3.md) and replay product joins, exclusions and annual ranking offline.
