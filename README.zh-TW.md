@@ -16,7 +16,7 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 **先查一個問題。** 例如把 `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}` 交給 `query_pharmacy`。[Plugin 操作表](docs/agent-plugin.md#agent-routes)提供[外觀候選](docs/appearance.md)、身分核對、商品、藥證、抗生素初篩、交互作用、健保碼和 [TW Core 藥品編碼](docs/fhir.md#local-coding)八條本機捷徑。Plugin 只列三個工具，進階查詢指定來源。直接啟動伺服器仍提供 32 個工具。
 
-[證據與模擬交班](docs/simulation-handoff.md)示範如何從原始研究回答交互作用問題，以及何時才需要重播合成模型或引用 Lean 4 定理。跨庫對照為選用的離線測例。
+[證據與模擬交班](docs/simulation-handoff.md)示範如何從原始研究回答交互作用問題，以及何時才需要重播合成模型或引用 Lean 4 定理。宿主已平行執行兩筆合成 PK 查詢，8 個濃度值均在工程容差內。另提供離線重播與反例。
 
 雙面刻印用 `{"intent":"appearance","query":"appearance","context":{"imprint":"C75","reverse":"A100"}}`。可選本機圖片比對。單一候選仍須核對原包裝，不能據此服用。
 

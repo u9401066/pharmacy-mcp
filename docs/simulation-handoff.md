@@ -1,6 +1,6 @@
 # 藥品證據、模擬與 Lean 4 交班
 
-2026-12-31 · 1.1 研究規劃。1.0 的三個 Agent 工具、QueryResponse 與零執行期跨庫相依維持原樣。已實作的是[離線對照測例](https://github.com/u9401066/pharmacy-mcp/blob/8543821d83b32e861d5984149151cd7663f2d8b2/tests/test_simulation_handoff.py)。自動分流、即時跨庫呼叫及證明回寫尚未上線。
+2026-12-31 · 1.1 研究規劃。1.0 的三個 Agent 工具、QueryResponse 與零執行期跨庫相依維持原樣。宿主已完成合成資料即時對照，並保留[離線驗收測例](https://github.com/u9401066/pharmacy-mcp/blob/7c77fd3c851f5a25496e557840ff5fdaa13b7f70/tests/test_simulation_handoff.py)。Plugin 本身不會自動呼叫其他庫或回寫證明。
 
 ## 先判斷問題需要什麼
 
@@ -36,6 +36,19 @@
 
 要求 M、V、CL 為正且時間非負。模型摘要為 `90cf3955f8201421f7249f11f4fbe0a07eb1a884d95d3268c39974e806de53cf`。清冊中 `BolusExport.as_bolus` 對應方程，`solves_bolus` 涵蓋初值與質量平衡。`identify_two_samples` 需要已知質量、起算時間與兩個不同時點的精確絕對濃度。只有一點、相對值或含噪聲量測時，不能據此聲稱參數唯一。
 
+### 即時合成對照 · 2026-12-31
+
+在同一工作區，由宿主重跑單室推導、查詢兩個已審核的 Lean 宣告、平行提交兩筆合成 PK 查詢，再用 Pharmacy 核對。固定質量 100 mg、容積 20 L、時點 0、1、4、8 小時。每筆有獨立的請求和回應摘要。兩組是不同的工程輸入，均無病患資料。
+
+| CL (L/h) | Pharmacy 濃度 (mg/L) | 符合絕對容差 | 最大差 (mg/L) |
+|---|---|---|---|
+| 2 | 5、4.5242、3.3516、2.2466 | 4/4 | 0.00004355 |
+| 4 | 5、4.0937、2.2466、1.0095 | 4/4 | 0.00005014 |
+
+- 允許的絕對差為 0.00006 mg/L，涵蓋本例輸出四位小數和 FP32 差異。兩個時間序列在零時相同，所以核對單一初值無法發現互換。另以舊版合成封存估計重播 36/36 個保留值，分母與即時查詢分開。
+- 推導端的初值與等價檢查通過。形式化輸出仍標記 unchecked。另以 Lean 庫查詢 `BolusExport.as_bolus` 和 `BolusExport.solves_bolus`，比對來源、前提、工具鏈與公理。模擬端鎖定的 Lean 提交較早，指定宣告所在檔案的摘要一致。這次未重編證明或更新鎖檔。
+- 外部工具拒絕零容積、時間倒序、字串型質量及多餘欄位。宿主攔下對調的回應、錯誤輸入摘要、時點和版本。Pharmacy 測例確認交換濃度序列及把 L/h 錯標成 L/min 均會失敗。這些結果只涵蓋指定的單室輸入，無法推論醫藥效能、多藥交互作用或全院併發容量。
+
 ### 案例三 · 既有定理涵蓋到哪裡
 
 Pharmacy 可逆抑制式取 `R = 1 + I / Ki`，整體 AUC 比為 `1 / ((1 - fm) + fm / R)`。要求基線清除率及 Ki 為正、I 非負、fm 在 [0,1]，所有量有限、清除率分母穩定。I 和 Ki 須同單位且濃度基準相容。對應游離濃度定理還須能證明 I 對應 Iu。
@@ -58,6 +71,7 @@ Pharmacy 可逆抑制式取 `R = 1 + I / Ki`，整體 AUC 比為 `1 / ((1 - fm) 
 ```bash
 export PHARMACY_LEAN_ROOT="$PWD/../nsforge-lean4-bridge"
 export PHARMACY_DERIVATION_CONTRACT="$PWD/../nsforge-mcp/agent-contract.json"
+# 即時結果另設 PHARMACY_BOLUS_LIVE 與 PHARMACY_BOLUS_LIVE_SHA256
 # 有授權的模擬器另設 PHARMACY_SIMULATION_CONTRACT 指向 agent-contract.json
 # 重播另設 PHARMACY_BOLUS_REPLAY 及獨立核准的 PHARMACY_BOLUS_SHA256
 git add tests/test_simulation_handoff.py
@@ -65,5 +79,17 @@ git hook run pre-commit
 ```
 
 選用重播檔為本機 JSON。欄位為 `scope` 固定 synthetic、`archive_commit`、`archive_sha256`、`model_sha256`、`columns` 固定 `["mg","L","L/h","h","mg/L"]`、`rows` 為同序數值列。宿主先核實封存檔雜湊、模型、參數、時點與分母，再固定重播檔摘要。逐列代回 Pharmacy，工程絕對容差 0.00006 mg/L，含四位小數捨入與本例 FP32 裕度。其他範圍或精度另訂誤差預算。
+
+即時對照的宿主先驗證各端原生輸入、輸出與版本，再匯出獨立的合成 JSON。將 `PHARMACY_BOLUS_LIVE` 指向該檔，`PHARMACY_BOLUS_LIVE_SHA256` 取自已複核的交班清單，避免在驗收時直接信任待測檔自己產生的摘要。
+
+| 欄位 | 固定對照規格 |
+|---|---|
+| `scope`、`model_sha256` | synthetic、上述單室模型摘要 |
+| `commits` | 推導、定理、模擬三個來源的完整提交識別碼，依序保存 |
+| `units` | `["mg","L","L/h","h","mg/L"]` |
+| `mass`、`volume`、`times` | 100、20、`[0,1,4,8]` |
+| `records` | 依清除率 2、4 排列。每筆含 `clearance`、四個 `values`、`request_sha256`、`result_sha256`。同目錄依序保存 `0.request.json`、`0.reply.json`、`1.request.json`、`1.reply.json` |
+
+本機暫存選測啟用全部選用資料後，11 項通過。測例核對已核准的摘要、四份原始檔及數值。原生資料如何對應到欄位由宿主負責，不能僅以雜湊格式判定內容可信。
 
 若研究產生可重用的數學命題，在 Lean 庫依[查重規則](https://github.com/u9401066/nsforge-lean4-bridge/blob/8eaf908232663b8a7d01dd7ce7dabf8fe056c7e1/docs/reuse-review.md)先查清冊、Mathlib 與現有宣告。能直接引用就只補映射。若確有缺口，建議另開 `research/ddi-fm-bounds`，重用上述定義，列出假設、結論、反例及剩餘義務。由該庫驗證模組、共同 import 及公理，再由宿主審核新 commit、Lean 與 Mathlib 版本、來源雜湊及清冊。未完成前保留舊鎖與 pending 狀態，不把私有輸出送進公開證明庫。

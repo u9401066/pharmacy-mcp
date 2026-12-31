@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Compare two concurrent synthetic PK responses with Pharmacy across eight time points. Check sealed request and response files, unit mismatches and swapped results in optional local tests.
+
 - Document [evidence retrieval and model reuse](docs/simulation-handoff.md). Add offline checks for observed interactions, synthetic PK replay and the assumptions of existing Lean declarations. The frozen plugin and distribution artifacts are unchanged.
 
 ## [Unreleased] · 1.0.0
