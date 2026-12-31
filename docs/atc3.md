@@ -781,3 +781,26 @@ python scripts/atc3_product_evidence.py lookup X000214545
 | denosumab、teriparatide | [25933031](https://pubmed.ncbi.nlm.nih.gov/25933031/) 單次刺激四小時的 CTX 與[27250971](https://pubmed.ncbi.nlm.nih.gov/27250971/) 加藥三個月的方向不同。[23683600](https://pubmed.ncbi.nlm.nih.gov/23683600/) 的骨密度不能代替骨折或 CTX。保留未解訊號，未用模擬推定缺失時程。 |
 
 [九席產品異動](architecture/atc3/product-114-s14b.json)補四份仿單收件和[四項對照](architecture/atc3/product-114-s14b-review.json)，合計 166 份、236 項。用 `python scripts/atc3_product_evidence.py lookup BC27086100` 查 TAF 25 mg。第 11 節表 9 的 cobicistat 參數來自 TAF 8 mg，與 [29649076](https://pubmed.ncbi.nlm.nih.gov/29649076/) 多臂合報範圍分開。rilpivirine 僅列於複方註腳，標記 background_regimen，封存章節雜湊，排除產品對照。用 `lookup KC00787216` 查單次 teriparatide 研究，第 11 節收縮時間未變與第 7 節高血鈣警示並列。
+
+## s15b 成分研究與產品途徑
+
+[64 次檢索](architecture/atc3/s15-receipts.json)在筆數上限內取得 688 筆、676 個不同 PMID。[圖譜](architecture/audits/ddi-20261231-s15b.json)從 761 對、675 篇增至 789 對、705 篇。新增 24 對直接研究，涵蓋未見顯著變化的結果。另 3 對人體機制研究與 1 對聯合療效不計分。病例報告只可登記為病例訊號。[18657132](https://pubmed.ncbi.nlm.nih.gov/18657132/) 的八例全血球減少另存[取得限制及後續](architecture/atc3/s15-access.json)，不能估計發生率。
+
+[固定分母](architecture/atc3/progress-114-s15b.json)至少一組由 204 增至 212 席，至少三組由 169 增至 175 席（38.13%），其中品項欄位一致由 111 增至 116 席。不同名稱達標 161/436，額外名單 10/10。[回查九個只差一組的名稱](architecture/atc3/last-partner-s15b.json)後 bimatoprost 和 minoxidil 達標。另有 isotretinoin、atropine、tropicamide 和 ketotifen 達標。[待查 284 席](architecture/atc3/triage-114-s15b.json)中還需要 239 席才能達到 90%。
+
+[本批產品審核](architecture/atc3/product-114-s15b-review.json)新增六席，逐一以代表成分本身的給藥途徑核對 20 筆研究。以席位和 PMID 去重。七筆相同、九筆不同、四筆未明，僅 bimatoprost、tropicamide 各有三個同途徑夥伴。相同途徑仍須查劑量、劑型、用藥順序和產品。累計 172 份收件、238 項對照、22 項未解來源差異，另有 32 項暫停。排除來源差異後仍僅 31 席有三項對照。
+
+| 健保碼 | 研究及停止條件 |
+|---|---|
+| BC07538100 | [2328551](https://pubmed.ncbi.nlm.nih.gov/2328551/) 研究外用 tretinoin 和外用 minoxidil，不能套用口服錠。 |
+| AC47473421 | 五篇 atropine 研究均為血管內給藥，無法回答點眼液的作用。 |
+| BC14967100 | [15116059](https://pubmed.ncbi.nlm.nih.gov/15116059/) 摘要 26 人，第六天 ethinyl estradiol AUC 下降 9%，第二十天 norethindrone 峰值下降 11%。仿單列 31 人，臨床意義與統計差異分開。[兩項未解](architecture/atc3/source-recheck-s15b.json)同出一篇，尚無法確認分析分母、途徑與試驗是否相同。不能推定避孕效果。 |
+
+開發環境可用下列查詢。最後一行需本機原始收件，驗證查詢與雜湊後只在終端顯示，保留統計不等號及中間數據。缺資料或途徑不明時停止產品轉用，四庫驗算無法補足原始方法與分析人數。
+
+```sh
+python scripts/atc3_product_evidence.py lookup AC47473421
+python scripts/atc3_product_evidence.py lookup BC07538100
+python scripts/atc3_product_evidence.py lookup BC14967100
+python scripts/atc3_progress.py abstract docs/architecture/atc3/s15-receipts.json --cache .cache/atc3 --search s15-isotretinoin --pmid 15116059
+```

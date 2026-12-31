@@ -1132,3 +1132,63 @@ def test_s14_preview_only_and_access_notices_have_separate_receipts():
                     in M["read"](p)["content"]
                     for when in ("before", "after")
                 )
+
+
+def test_s15_check_routes_of_the_representative_and_bind_all_eligible_studies():
+    _, path, review = M["locations"]("s15b")
+    cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
+    if cache:
+        assert M["capture"](Path(cache), "s15b") == M["read"](path)
+    doc = M["read"](review)
+    index, notes = M["extend_review"](doc, Path(cache) if cache else None, "s15b")
+    assert index["snapshot"] == load_graph("20261231-s15b").snapshot
+    assert len(notes["seats"]) == 175
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 238
+    assert sum(len(v["captures"]) for v in index["records"].values()) == 172
+    screens = [
+        v["route_screen"] for v in notes["seats"].values() if "route_screen" in v
+    ]
+    assert len(screens) == 6 and sum(len(v["studies"]) for v in screens) == 20
+    row = M["lookup"]("BC14967100")
+    assert set(row["source_followups"]) == {"ethinyl estradiol", "norethindrone"}
+    assert row["route_screen"]["studies"]["32325076"]["status"] == "unknown"
+    assert not row["clinical_transfer"]
+    atropine = M["lookup"]("AC47473421")["route_screen"]
+    assert atropine["scope"] == "route_only" and all(
+        v["status"] == "different_route" for v in atropine["studies"].values()
+    )
+    assert (
+        M["lookup"]("BC07538100")["route_screen"]["studies"]["2328551"]["status"]
+        == "different_route"
+    )
+    bad = deepcopy(doc)
+    del bad["route_screens"]["C02D-2"]["studies"]["2328551"]
+    with pytest.raises(ValueError, match="Incomplete route"):
+        M["extend_review"](bad, batch="s15b")
+    bad = deepcopy(doc)
+    bad["route_screens"]["S01F-2"]["source_sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="original product"):
+        M["extend_review"](bad, batch="s15b")
+
+
+def test_s15_access_limits_do_not_turn_a_case_series_into_a_trial():
+    path = M["ROOT"] / "s15-receipts.json"
+    log = M["read"](M["ROOT"] / "s15-access.json")
+    assert log["receipts_sha256"] == M["SHA"](path)
+    assert "Case Reports" in log["papers"]["18657132"]["limits"]
+    assert log["papers"]["32325076"]["fulltext_request"]["response"] == "preview_only"
+    for pmid, r in log["papers"].items():
+        assert pmid in M["read"](path)[r["search"]]["pmids"]
+        assert r["next_step"] and r["limits"]
+        if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            p = Path(cache) / "review" / f"full-{pmid}.json"
+            assert M["fulltext_receipt"](p, pmid) == r["fulltext_request"]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        row = M["lookup"]("BC14967100")
+        assert all(
+            v["fulltext_request"]
+            == M["fulltext_receipt"](
+                Path(cache) / "review/full-15116059.json", "15116059"
+            )
+            for v in row["source_followups"].values()
+        )

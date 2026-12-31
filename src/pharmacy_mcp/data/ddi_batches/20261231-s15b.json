@@ -1,0 +1,263 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s15b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s15-ketotifen-joint": {
+      "query": "\"ketotifen\"[ti] AND (histamine[ti] OR methacholine[ti] OR sodium[ti] OR salbutamol[ti] OR terbutaline[ti] OR propranolol[ti] OR isoprenaline[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "31014435",
+        "12431044",
+        "2408455",
+        "1707333",
+        "12696630",
+        "38493",
+        "8101246",
+        "1816135",
+        "6412384",
+        "6214337",
+        "2884081",
+        "1279289",
+        "2421563",
+        "3544935",
+        "3893508"
+      ],
+      "total": 51,
+      "warnings": []
+    },
+    "s15-tropicamide-joint": {
+      "query": "\"tropicamide\"[ti] AND (thymoxamine[ti] OR pilocarpine[ti] OR dapiprazole[ti] OR phentolamine[ti] OR physostigmine[ti] OR brimonidine[ti] OR aceclidine[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "7915025",
+        "7901258",
+        "7901257",
+        "1740374",
+        "2968223",
+        "8524578",
+        "2533678",
+        "36227674",
+        "32875808",
+        "5686912",
+        "145354",
+        "4472908"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "s15-testosterone": {
+      "query": "\"testosterone\"[tiab] AND (rifampin[tiab] OR rifampicin[tiab] OR ketoconazole[tiab] OR ritonavir[tiab] OR finasteride[tiab] OR dutasteride[tiab] OR carbamazepine[tiab] OR erythromycin[tiab] OR clarithromycin[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR coadministration[tiab] OR concomitant[tiab] OR crossover[tiab] OR cross-over[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "32594135",
+        "9698291",
+        "14764753",
+        "29877607",
+        "6309882",
+        "34326139",
+        "2330488",
+        "23723360",
+        "18431572",
+        "15555909",
+        "31300720",
+        "9458091",
+        "3040815",
+        "11102590",
+        "16400081"
+      ],
+      "total": 72,
+      "warnings": []
+    },
+    "s15-clonidine-atropine": {
+      "query": "atropine[ti] AND (clonidine[ti] OR dexmedetomidine[ti] OR propofol[ti] OR remifentanil[ti] OR fentanyl[ti] OR morphine[ti]) AND (bradycardia[tiab] OR haemodynamic*[tiab] OR heart rate[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "12145057",
+        "9637644",
+        "15486003",
+        "2340610",
+        "7741287",
+        "1859009",
+        "16179043",
+        "20101512",
+        "2505642",
+        "16167790",
+        "28403018",
+        "1986659",
+        "3149155",
+        "1433876",
+        "33165918",
+        "2889405"
+      ],
+      "total": 16,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "3544935": {
+      "pmid": "3544935",
+      "title": "Ketotifen and methacholine-induced bronchospasm.",
+      "year": "1986",
+      "doi": "10.1111/j.1398-9995.1986.tb00345.x",
+      "abstract_sha256": "6de56f4c9dcaa85c4b2dd78f8f3c0fe0243430e5d76b14c1e6ca81e5dee407c8"
+    },
+    "2533678": {
+      "pmid": "2533678",
+      "title": "Influence of thymoxamine eye-drops on the mydriatic effect of tropicamide and phenylephrine alone and in combination.",
+      "year": "1989",
+      "doi": "10.1111/j.1475-1313.1989.tb00835.x",
+      "abstract_sha256": "3ab2557279a21b296cb8554efc00eadd0eb380c6c9a565d5a26578a0c357191b"
+    },
+    "29877607": {
+      "pmid": "29877607",
+      "title": "Effect of Dose and 5α-Reductase Inhibition on the Circulating Testosterone Metabolite Profile of Men Administered Oral Testosterone.",
+      "year": "2018",
+      "doi": "10.1111/cts.12569",
+      "abstract_sha256": "3de84994da368865aec137fea2ad6c5f04339aadb3f47a67952fc51c7c2f7678",
+      "pmcid": "PMC6132360"
+    },
+    "7741287": {
+      "pmid": "7741287",
+      "title": "Oral clonidine premedication blunts the heart rate response to intravenous atropine in awake children.",
+      "year": "1995",
+      "doi": "10.1097/00000542-199505000-00006",
+      "abstract_sha256": "1dcaa3a4e88a95befd8174b5da70e9927d2b0a1da3939c15fd5c37cbce592c8c"
+    },
+    "16179043": {
+      "pmid": "16179043",
+      "title": "Effect of remifentanil with and without atropine on heart rate variability and RR interval in children.",
+      "year": "2005",
+      "doi": "10.1111/j.1365-2044.2005.04298.x",
+      "abstract_sha256": "d0b4117c5fd50d948a0551bc044020c5858ddac9613d3859c2cfafd1cf53b6f8"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "ketotifen",
+        "methacholine"
+      ],
+      "searches": [
+        "s15-ketotifen-joint"
+      ],
+      "findings": [
+        {
+          "pmid": "3544935",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "methacholine challenge after repeated ketotifen",
+          "direction": "no_significant_change",
+          "observation": "16 名氣道過度反應年輕患者，雙盲試驗口服 ketotifen 每日 2 mg 十二週。methacholine 支氣管激發閾值未見顯著增加。長期與單次試驗分列。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "daily_mg": 2.0,
+            "weeks": 12.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "thymoxamine",
+        "tropicamide"
+      ],
+      "searches": [
+        "s15-tropicamide-joint"
+      ],
+      "findings": [
+        {
+          "pmid": "2533678",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "mydriasis with additional phenylephrine",
+          "direction": "mixed",
+          "observation": "第二個試驗八名志願者，thymoxamine 0.5% 完全逆轉 tropicamide 0.5% 散瞳，但若另合併 phenylephrine 2.5%，180 分鐘內仍未完全逆轉。三藥反應不能歸因單一配對。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "additional_phenylephrine_pct": 2.5,
+            "minutes": 180.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "dutasteride",
+        "testosterone"
+      ],
+      "searches": [
+        "s15-testosterone"
+      ],
+      "findings": [
+        {
+          "pmid": "29877607",
+          "design": "human_pk",
+          "relation": "different_endpoint",
+          "endpoint": "androsterone and its metabolites after oral testosterone",
+          "direction": "decreased",
+          "observation": "人類口服 testosterone 代謝分析，合併 5α 還原酶抑制劑 dutasteride 後 androsterone 與其代謝物較低。未提供各自變化比，代謝物下降與母藥暴露上升是不同終點。",
+          "pathways": []
+        }
+      ]
+    },
+    {
+      "pair": [
+        "clonidine",
+        "atropine"
+      ],
+      "searches": [
+        "s15-clonidine-atropine"
+      ],
+      "findings": [
+        {
+          "pmid": "7741287",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "heart rate rise in awake children",
+          "direction": "decreased",
+          "observation": "共 96 名 8 至 13 歲兒童。第一段 48 人每組 16 人，口服安慰劑、clonidine 2 或 4 μg/kg 後，累積靜注 atropine 10 μg/kg 的心率增幅依序為 33%、16%、8%。作者結論限較高劑量，百分比與另一研究的每分鐘心跳次數不可混算。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 96.0,
+            "first_part_n": 48.0,
+            "placebo_rise_pct": 33.0,
+            "low_rise_pct": 16.0,
+            "high_rise_pct": 8.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "atropine",
+        "remifentanil"
+      ],
+      "searches": [
+        "s15-clonidine-atropine"
+      ],
+      "findings": [
+        {
+          "pmid": "16179043",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "heart rate variability and RR interval under sevoflurane",
+          "direction": "mixed",
+          "observation": "40 名兒童於 sevoflurane 麻醉下隨機接受 atropine 或乳酸林格液。給 remifentanil 後僅對照組高頻心率變異指標上升，兩組 RR 間隔均延長。副交感抑制未完全阻止心搏減慢，與另篇同規模兒童研究可能重疊，不合計樣本。",
+          "pathways": [],
+          "measurements": {
+            "n": 40.0,
+            "atropine_ug_kg": 20.0
+          }
+        }
+      ]
+    }
+  ]
+}

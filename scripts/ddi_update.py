@@ -545,6 +545,12 @@ def pack(cache: Path, review: Path, output: Path) -> None:
         for f in row["findings"]:
             pmid = f["pmid"]
             item = hits[pmid]
+            if re.search(
+                r"\bcase reports?\b", str(item["publication_types"]), re.I
+            ) and (
+                f.get("design") != "case_report" or f.get("relation") != "case_signal"
+            ):
+                raise ValueError(f"Case report {pmid} requires a case signal")
             if not item["abstract"] or re.search(
                 "review|retract|preprint|meta-analysis|expression of concern",
                 str(item["publication_types"]),

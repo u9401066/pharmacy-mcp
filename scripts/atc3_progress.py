@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/architecture/atc3"
 BEFORE = "20261215-azole-statin"
-AFTER = "20261231-s14b"
+AFTER = "20261231-s15b"
 DIRECT = {
     "human_pk",
     "human_pk_pd",
@@ -349,11 +349,41 @@ def delta(prior, current):
     }
 
 
+def abstract(receipts, cache, search, pmid):
+    """Read one unmodified abstract from a verified local receipt, without exporting it."""
+    rows = {k: v for k, v in receipts.items() if v["id"] == search}
+    if len(rows) != 1 or not re.fullmatch("[1-9][0-9]{0,11}", pmid):
+        raise ValueError("Identify one search and PMID")
+    row = next(iter(rows.values()))
+    if pmid not in row["pmids"] or capture(plan(rows), cache) != rows:
+        raise ValueError("PMID or receipt does not replay")
+    sdk = row["engine"] == "sdk"
+    raw = (cache / ("hits" if sdk else "pub") / (search + ".json")).read_bytes()
+    if hashlib.sha256(raw).hexdigest() != row["sha256"]:
+        raise ValueError("Capture changed during review")
+    items = json.loads(raw)["items" if sdk else "articles"]
+    item = next(i for i in items if i["pmid"] == pmid)
+    body = item.get("abstract")
+    if not isinstance(body, str) or not body.strip():
+        raise ValueError("No abstract in this receipt")
+    # An inequality followed by another can look like a markup tag.
+    return {
+        "search": search,
+        "pmid": pmid,
+        "observed": row["observed"],
+        "publication_types": item.get("publication_types"),
+        "abstract_sha256": hashlib.sha256(body.encode()).hexdigest(),
+        "abstract": body,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("mode", choices=["capture", "plan", "report"])
+    parser.add_argument("mode", choices=["capture", "plan", "report", "abstract"])
     parser.add_argument("input", type=Path)
-    parser.add_argument("output", type=Path)
+    parser.add_argument("output", type=Path, nargs="?")
+    parser.add_argument("--search")
+    parser.add_argument("--pmid")
     parser.add_argument("--cache", type=Path)
     parser.add_argument("--through", default=AFTER)
     parser.add_argument("--follow", type=Path)
@@ -371,6 +401,19 @@ def main():
         parser.error("--prior requires report")
     if a.excluded and a.mode != "capture":
         parser.error("--excluded requires capture")
+    if a.mode == "abstract":
+        if a.output or not (a.search and a.pmid and a.cache) or a.sdk or a.follow:
+            parser.error(
+                "Use abstract RECEIPTS --cache DIR --search ID --pmid PMID without an output file"
+            )
+        print(
+            json.dumps(
+                abstract(read(a.input), a.cache, a.search, a.pmid), ensure_ascii=False
+            )
+        )
+        return
+    if not a.output or a.search or a.pmid:
+        parser.error("Supply an output file. --search and --pmid require abstract")
     source = read(a.input)
     if a.mode == "capture":
         if not a.cache:

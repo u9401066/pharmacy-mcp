@@ -41,8 +41,9 @@ PREVIOUS = {
     "s12": "s11c",
     "s13b": "s12",
     "s14b": "s13b",
+    "s15b": "s14b",
 }
-LATEST = "s14b"
+LATEST = "s15b"
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -452,6 +453,11 @@ def followups(seat, review, through=LATEST):
             *locations("s13b")[::2],
             ROOT / "s13-receipts.json",
         ),
+        (
+            ROOT / "source-recheck-s15b.json",
+            *locations("s15b")[::2],
+            ROOT / "s15-receipts.json",
+        ),
     ):
         if patch not in allowed:
             continue
@@ -518,6 +524,7 @@ def validate_case(key, row, case, identity, cache):
         "膠囊劑",
         "持續性藥效膜衣錠",
         "緩釋錠",
+        "軟膠囊劑",
     }
     injection = case["route"] == "injection" and row["form"] in {"注射劑", "凍晶注射劑"}
     if (
@@ -685,6 +692,56 @@ def verify_current_links(review, evidence):
             raise ValueError("Prior dispute needs renewed review")
 
 
+def screen_routes(row, product_route, partners, screen):
+    """Compare the representative's own route to each study, never the partner's."""
+    forms = {
+        "錠劑": "oral",
+        "軟膠囊劑": "oral",
+        "眼用液劑": "ophthalmic",
+        "點眼液劑": "ophthalmic",
+    }
+    if (
+        not row.get("permit")
+        or forms.get(row["form"]) != product_route
+        or len(row["captures"]) != 1
+        or screen.get("code") != row["code"]
+        or screen.get("source_sha256") != row["captures"][0]["sha256"]
+    ):
+        raise ValueError("Route screen needs the original product and insert")
+    # Index each PMID once even if multiple arms of one study are eligible.
+    expected = {p for ids in partners.values() for p in ids}
+    studies = screen["studies"]
+    if studies.keys() != expected or not expected:
+        raise ValueError("Incomplete route screen")
+    out = {}
+    for pid, item in studies.items():
+        route = item["route"]
+        if (
+            set(item) != {"route", "basis"}
+            or route
+            not in {
+                "oral",
+                "ophthalmic",
+                "cutaneous",
+                "intravenous",
+                "intracoronary",
+                "unknown",
+            }
+            or not item["basis"].strip()
+        ):
+            raise ValueError("Invalid study route")
+        out[pid] = {
+            **item,
+            "partners": sorted(k for k, ids in partners.items() if pid in ids),
+            "status": "unknown"
+            if route == "unknown"
+            else "same_route"
+            if route == product_route
+            else "different_route",
+        }
+    return {"product_route": product_route, "studies": out, "scope": "route_only"}
+
+
 def extend_review(document, cache=None, batch="r2"):
     """Replay the full r2 review and subsequent changed-product deltas."""
     patch, path, _ = locations(batch)
@@ -828,7 +885,10 @@ def extend_review(document, cache=None, batch="r2"):
                 or ((case["route"] == "intranasal") != (row["form"] == "鼻用懸液劑"))
                 or (case["route"] == "intrauterine" and row["form"] != "子宮內避孕器")
                 or (case["route"] == "vaginal" and row["form"] != "栓劑")
-                or (case["route"] == "ophthalmic" and row["form"] != "點眼液劑")
+                or (
+                    case["route"] == "ophthalmic"
+                    and row["form"] not in {"點眼液劑", "眼用液劑"}
+                )
                 or (not row["permit"] and case["route"] != "pending")
             ):
                 raise ValueError("Invalid stop")
@@ -1000,8 +1060,31 @@ def extend_review(document, cache=None, batch="r2"):
             ):
                 raise ValueError("Unbound section or study")
             note["pairs"][p] = link
-    for key in records:
-        verify_current_links(notes["seats"][key], studies[records[key]["name"]])
+    screens = document.get("route_screens", {})
+    if not screens.keys() <= records.keys():
+        raise ValueError("Unknown route screen")
+    if (
+        batch == "s15b"
+        and screens.keys() != records.keys() - previous["records"].keys()
+    ):
+        raise ValueError("Missing new product route screen")
+    for key, row in records.items():
+        review = notes["seats"][key]
+        evidence = studies[row["name"]]
+        verify_current_links(review, evidence)
+        if key in screens:
+            review["route_screen"] = screen_routes(
+                row, review["route"], evidence["after"], screens[key]
+            )
+        elif "route_screen" in review:
+            old_arms = {
+                pid: set(v["partners"])
+                for pid, v in review["route_screen"]["studies"].items()
+            }
+            if {(pid, k) for pid, names in old_arms.items() for k in names} != {
+                (pid, k) for k, ids in evidence["after"].items() for pid in ids
+            }:
+                raise ValueError("Changed studies require renewed route screen")
     return index, {"index_sha256": document["index_sha256"], "seats": notes["seats"]}
 
 

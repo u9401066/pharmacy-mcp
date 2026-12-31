@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-s14b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-s15b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 761 and result["counts"] == {"endpoint": 8, "signal": 33}
+    assert result["pairs"] == 789 and result["counts"] == {"endpoint": 8, "signal": 33}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -1998,3 +1998,40 @@ async def test_add_on_trial_is_visible_but_does_not_assign_an_affected_drug():
     with pytest.raises(ValueError, match="add-on outcome"):
         EvidenceBatch.model_validate(raw)
     assert lookup("flumazenil", partner="flunitrazepam")["resolution"] == "reported"
+
+
+@pytest.mark.parametrize(
+    ("design", "relation"),
+    [
+        ("human_pk", "primary_source"),
+        ("case_report", "primary_source"),
+        ("human_pk", "case_signal"),
+    ],
+)
+def test_pack_cannot_promote_indexed_case_reports(tmp_path, design, relation):
+    raw = {
+        "q": "x",
+        "limit": 15,
+        "observed": "2026-12-31",
+        "items": [
+            {
+                "pmid": "1",
+                "abstract": "Case series",
+                "publication_types": ["Case Reports"],
+            }
+        ],
+        "total": 1,
+        "warnings": [],
+    }
+    (tmp_path / "x.json").write_text(json.dumps(raw))
+    review = tmp_path / "review.jsonl"
+    review.write_text(
+        json.dumps(
+            {
+                "searches": ["x"],
+                "findings": [{"pmid": "1", "relation": relation, "design": design}],
+            }
+        )
+    )
+    with pytest.raises(ValueError, match="requires a case signal"):
+        runpy.run_path(str(SCRIPT))["pack"](tmp_path, review, tmp_path / "output.json")

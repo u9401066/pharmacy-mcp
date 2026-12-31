@@ -1,0 +1,182 @@
+{
+  "index_sha256": "978516120234b54b8c6dd3326992b50187b8a971895167b9157d5b6d8567cd84",
+  "prior_sha256": "a2c70b727e9c4e5cf670519825b1033b167d715f585970357395eb4a47fefcb0",
+  "seats": {
+    "C02D-2": {
+      "route": "oral",
+      "next_step": "第 1 節 minoxidil 10 mg 口服錠，第 7 節與 guanethidine 有嚴重姿勢性低血壓警示，需找原始研究。不可用外用 tretinoin 的吸收效果。",
+      "pairs": {}
+    },
+    "D10B-1": {
+      "code": "BC14967100",
+      "permit": "衛署藥輸字第014967號",
+      "form": "軟膠囊劑",
+      "ingredient": "ISOTRETINOIN 10 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "2a8da1fca12b1b1c38b3fdd48da9f51e58415d9ca7d616eee1f905052b7cbe49",
+      "section_sha256": "7a96d181b89b1bfa9b1259bb32c8348ccfb07cc1fcea7768a564c52d8e1dc66f",
+      "pairs": {
+        "ethinyl estradiol": {
+          "pmid": "15116059",
+          "pmids": [
+            "15116059"
+          ],
+          "status": "source_difference",
+          "limits": "仿單第 7 節 31 人 1 mg/kg/day 稱無臨床相關變化且未排除避孕藥效果降低。研究摘要 26 人第六天 AUC 0 至 24 小時降 9%，統計顯著不代表臨床重要性。須分開人數與試驗。",
+          "locator": "7",
+          "section_sha256": "7a96d181b89b1bfa9b1259bb32c8348ccfb07cc1fcea7768a564c52d8e1dc66f"
+        },
+        "norethindrone": {
+          "pmid": "15116059",
+          "pmids": [
+            "15116059"
+          ],
+          "status": "source_difference",
+          "limits": "仿單第 7 節 31 人 1 mg/kg/day 稱無臨床相關變化且未排除避孕藥效果降低。研究摘要 26 人第二十天峰值降 11%，統計顯著不代表臨床重要性。須分開人數與試驗。",
+          "locator": "7",
+          "section_sha256": "7a96d181b89b1bfa9b1259bb32c8348ccfb07cc1fcea7768a564c52d8e1dc66f"
+        }
+      }
+    },
+    "S01E-2": {
+      "route": "ophthalmic",
+      "next_step": "眼用 bimatoprost 0.3 mg/mL。第 7 節記全身暴露低及併用前列腺素類似物可能削弱降眼壓效果，未指名配對。追查單一成分、給藥時間與製劑。",
+      "pairs": {}
+    },
+    "S01F-1": {
+      "route": "ophthalmic",
+      "next_step": "atropine sulfate 1.25 mg/mL 點眼液，第 7 節未提供資料。五篇為血管內給藥，須查眼用的研究。",
+      "pairs": {}
+    },
+    "S01F-2": {
+      "route": "ophthalmic",
+      "next_step": "第 1、3 節為 tropicamide 5 mg/mL、0.5% 點眼液，第 7 節未提供資訊。查散瞳及逆轉試驗的產品與濃度。",
+      "pairs": {}
+    },
+    "S01G-2": {
+      "route": "ophthalmic",
+      "next_step": "ketotifen 0.25 mg/mL 點眼液，查核品名及 fumarate 鹽基。PDF 僅見一般點眼間隔五分鐘，未具名。另查眼用途徑。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "C02D-2": {
+      "code": "BC07538100",
+      "source_sha256": "f45418f8fd6c7ff09b4dc715d43f7f71a2b4b5acf4f30b4112cdb992b8af29ce",
+      "studies": {
+        "7249499": {
+          "route": "oral",
+          "basis": "口服 clonidine 後加口服 minoxidil 5 至 22.5 mg/日。"
+        },
+        "971700": {
+          "route": "unknown",
+          "basis": "高血壓研究後加 propranolol，需核對 minoxidil 途徑。"
+        },
+        "2328551": {
+          "route": "cutaneous",
+          "basis": "2% 溶液和外用 tretinoin，非口服。"
+        }
+      }
+    },
+    "D10B-1": {
+      "code": "BC14967100",
+      "source_sha256": "2a8da1fca12b1b1c38b3fdd48da9f51e58415d9ca7d616eee1f905052b7cbe49",
+      "studies": {
+        "15116059": {
+          "route": "unknown",
+          "basis": "口服只明列於避孕藥，isotretinoin 途徑未列。"
+        },
+        "32325076": {
+          "route": "unknown",
+          "basis": "植入指 etonogestrel，待確認 isotretinoin 途徑。"
+        }
+      }
+    },
+    "S01E-2": {
+      "code": "BC262604CR",
+      "source_sha256": "c5fe60343bde5f1ea9bde94b9255f066b8bd38ee062388cc213041116bf4d2c5",
+      "studies": {
+        "21223530": {
+          "route": "ophthalmic",
+          "basis": "早晨 bimatoprost 0.03% 眼用後加 dorzolamide hydrochloride。"
+        },
+        "15834081": {
+          "route": "ophthalmic",
+          "basis": "隨機單眼加 bimatoprost 0.03% 於 latanoprost，眼壓升高。"
+        },
+        "19825835": {
+          "route": "ophthalmic",
+          "basis": "單眼先晚間單用後早晚固定複方，未確認相同製劑。"
+        }
+      }
+    },
+    "S01F-1": {
+      "code": "AC47473421",
+      "source_sha256": "c5a28949c7447e10dfd7404f8dcb569ce1a7884642741a05859c930b8ee1452f",
+      "studies": {
+        "6994791": {
+          "route": "intravenous",
+          "basis": "靜脈給藥與口服 mexiletine。"
+        },
+        "1859009": {
+          "route": "intravenous",
+          "basis": "口服 clonidine 後靜脈注射。"
+        },
+        "8281643": {
+          "route": "intracoronary",
+          "basis": "冠狀動脈內給藥與 dobutamine。"
+        },
+        "12145057": {
+          "route": "intravenous",
+          "basis": "propofol 麻醉時靜脈注射。"
+        },
+        "15486003": {
+          "route": "intravenous",
+          "basis": "兒童 remifentanil 及 sevoflurane 麻醉，題名明列靜脈。"
+        }
+      }
+    },
+    "S01F-2": {
+      "code": "AC47291421",
+      "source_sha256": "04750dcd749fc2a128aee8d8239d82d5b80cb7f7f70e796144c095cb62f30667",
+      "studies": {
+        "7901257": {
+          "route": "ophthalmic",
+          "basis": "0.5% 滴眼後兩眼比較 dapiprazole 與安慰劑。"
+        },
+        "22998076": {
+          "route": "ophthalmic",
+          "basis": "0.5% 點眼後用 phenylephrine 5%。"
+        },
+        "2968223": {
+          "route": "ophthalmic",
+          "basis": "thymoxamine 0.5% 完全逆轉 0.5% 滴眼散瞳但未完全逆轉 1%。"
+        }
+      }
+    },
+    "S01G-2": {
+      "code": "AC48927421",
+      "source_sha256": "9d1360a1c3496ecda3eb7abac50bbce97381d11c3ca7f6d65be0d44b6fe9ba4e",
+      "studies": {
+        "3582483": {
+          "route": "oral",
+          "basis": "口服糖漿。"
+        },
+        "3893508": {
+          "route": "oral",
+          "basis": "口服 1 mg 後進行 histamine 及 methacholine 激發。"
+        },
+        "3544935": {
+          "route": "oral",
+          "basis": "口服每日 2 mg 十二週。"
+        },
+        "1279289": {
+          "route": "unknown",
+          "basis": "合用 terbutaline 反應，摘要未明示 ketotifen 途徑。"
+        }
+      }
+    }
+  }
+}

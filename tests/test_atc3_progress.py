@@ -181,6 +181,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s12", ("s12",), 39, 29),
         ("s13", ("s13", "s13b"), 47, 26),
         ("s14", ("s14", "s14b"), 65, 30),
+        ("s15", ("s15", "s15b"), 64, 30),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -681,3 +682,50 @@ def test_s14_combined_symptom_results_and_disputed_ctx_do_not_promote_pairs():
     assert len(e["FLUNITRAZEPAM"]["after"]) == 3
     assert len(e["FLUNITRAZEPAM"]["after"]["flumazenil"]) == 2
     assert "warfarin" not in e["CEFIXIME"]["after"]
+
+
+def test_s15_add_on_and_mechanistic_results_do_not_promote_pairs():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-s15b.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for field in ("receipts_sha256", "follow_sha256"):
+        current[field] = prior[field]
+    assert M["delta"](prior, current) == patch
+    seats = current["counts"]["seats"]
+    assert seats["n"] == 459 and seats["field_match_and_3"] == 116
+    assert seats["after"] == {"at_least_1": 212, "at_least_3": 175}
+    e = current["evidence"]
+    assert "rasagiline" not in e["PRAMIPEXOLE"]["after"]
+    assert not {"neostigmine", "edrophonium"}.intersection(e["ATROPINE"]["after"])
+    assert e["MINOXIDIL"]["after"]["tretinoin"] == ["2328551"]
+    receipts = READ(ROOT / "s15-receipts.json")
+    assert len(receipts) == 64
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["capture"](M["plan"](receipts), Path(cache)) == receipts
+        row = M["abstract"](receipts, Path(cache), "s15-isotretinoin", "15116059")
+        assert "9% decrease" in row["abstract"] and "11% decrease" in row["abstract"]
+
+
+def test_abstract_preserves_inequalities_and_requires_the_original_capture(tmp_path):
+    (tmp_path / "hits").mkdir()
+    path = tmp_path / "hits/x.json"
+    body = "p <.04, 9% decrease and P >.05"
+    row = {"name": "X", "id": "x", "q": "x[ti]", "limit": 15, "engine": "sdk"}
+    raw = {
+        "q": row["q"],
+        "limit": 15,
+        "observed": "2026-12-31",
+        "items": [{"pmid": "1", "abstract": body}],
+        "warnings": [],
+        "total": 1,
+    }
+    path.write_text(json.dumps(raw))
+    receipts = M["capture"]([row], tmp_path)
+    assert M["abstract"](receipts, tmp_path, "x", "1")["abstract"] == body
+    path.write_text(json.dumps(raw).replace("9%", "19%"))
+    with pytest.raises(ValueError, match="replay"):
+        M["abstract"](receipts, tmp_path, "x", "1")

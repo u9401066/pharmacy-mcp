@@ -1,0 +1,111 @@
+{
+  "inputs": [
+    "c29a8ddd5623cd93601348dc6ee6b90b72b8527c35c2a20af66e7f6c0a428b7b",
+    "35ddd1de5f2797d8fbc5c3c1b8c319eaf096ac662421708ea308eb9860495ccc",
+    "b439c8f58edd04176b84f71c855f051a4a1bf3b5780c464697a1f239cbed99d6"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s15-atomoxetine-hcl": [
+          "14610241"
+        ]
+      },
+      "reason": "鹽型明示者仍為既有 desipramine、midazolam。",
+      "next_step": "查 CYP2D6 抑制試驗產品原表及鹽型。",
+      "added": []
+    },
+    "BIMATOPROST": {
+      "searches": {
+        "s15-bimatoprost": [
+          "19825835"
+        ]
+      },
+      "reason": "60 人序列試驗有晚間單藥與晚間固定複方眼壓變化。",
+      "next_step": "核對單眼分析、隨機化時點與同時程比較。",
+      "added": [
+        "timolol"
+      ]
+    },
+    "MINOXIDIL": {
+      "searches": {
+        "s15-minoxidil": [
+          "2328551"
+        ]
+      },
+      "reason": "局部外用 2% 吸收研究，限成分層。",
+      "next_step": "另查口服與 guanethidine 的人體研究。",
+      "added": [
+        "tretinoin"
+      ]
+    },
+    "CEFIXIME": {
+      "searches": {
+        "s15-cefixime": [
+          "25016073",
+          "3395672"
+        ]
+      },
+      "reason": "動物及體外結果或體外蛋白結合，缺可分離的人體比較。",
+      "next_step": "查抗凝治療觀察組原表及人體藥動對照。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s15-clotrimazole": [
+          "31243774"
+        ],
+        "s15-clotrimazole-focus": [
+          "26684920"
+        ]
+      },
+      "reason": "移植後 everolimus 或 sirolimus 及 tacrolimus 病例無獨立對照。",
+      "next_step": "查移植世代及含片途徑的配對濃度。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s15-noscapine": [
+          "18303135",
+          "24046330"
+        ]
+      },
+      "reason": "warfarin 病例系列及機制研究不足以新增直接證據。",
+      "next_step": "尋找不同探針的人體交叉試驗。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s15-pramipexole-focus": [
+          "37886872"
+        ]
+      },
+      "reason": "緩釋複方對各成分為聯合療效試驗，不計分。",
+      "next_step": "查獨立藥動比較與腎清除影響。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s15-risdiplam-focus": [
+          "34347881"
+        ],
+        "s15-risdiplam": []
+      },
+      "reason": "成人 midazolam 已收，兒童預測非新配對。",
+      "next_step": "查轉運探針人體實測資料。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s15-silodosin-focus": [
+          "20080287",
+          "39792210"
+        ],
+        "s15-silodosin": []
+      },
+      "reason": "sildenafil 與 tadalafil 已收，排石合併試驗組別百分比需查核。",
+      "next_step": "查原表各組分母及獨立的 CYP3A4 試驗。",
+      "added": []
+    }
+  }
+}

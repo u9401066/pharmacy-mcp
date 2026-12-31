@@ -1,0 +1,225 @@
+{
+  "patch_sha256": "35ddd1de5f2797d8fbc5c3c1b8c319eaf096ac662421708ea308eb9860495ccc",
+  "snapshot": "d3cfe78aba2b97815b422d3e4dd36c7273713208124692943b53679604ab4801",
+  "records": {
+    "C02D-2": {
+      "name": "MINOXIDIL",
+      "code": "BC07538100",
+      "ingredient": "MINOXIDIL 10 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第007538號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第007538號",
+          "sha256": "f45418f8fd6c7ff09b4dc715d43f7f71a2b4b5acf4f30b4112cdb992b8af29ce",
+          "observed": "2026-12-31T18:41:14.811232+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC007538%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "a934f71e891d30878bcd6d1f0b0963c22d7f05fa11d607fae5cefbb065167bfc",
+            "3": "93a2c4643c8f76430b8fb5162c6e33a0c1fc597a4258166d588811f8b86f9d63",
+            "7": "1fd9f8364645b94939c4b6e5fc49b1aba5ab2d51d54480b766d86e88e4716cbb",
+            "11": "2a222dde7954ee553420a6dcb30598d8e25d8c7edd96efdd414e4ba7d45c8cc1"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "D10B-1": {
+      "name": "ISOTRETINOIN",
+      "code": "BC14967100",
+      "ingredient": "ISOTRETINOIN 10 MG",
+      "form": "軟膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第014967號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第014967號",
+          "sha256": "2a8da1fca12b1b1c38b3fdd48da9f51e58415d9ca7d616eee1f905052b7cbe49",
+          "observed": "2026-12-31T18:41:20.233923+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC014967%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "ethinyl estradiol",
+              "norethindrone"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "bc3a49130e6a54af70b20ddc8479dd9969dbeb6eee30c1d37dc79cd6f5c3daa0",
+            "3": "9cf340ee2b1a3d80fa0935a60111257ff5dabbcf809e034754a77042039e8481",
+            "7": "7a96d181b89b1bfa9b1259bb32c8348ccfb07cc1fcea7768a564c52d8e1dc66f",
+            "11": "3013a347e8fc28c5c23ad322010604258944acf35f96152f68eeddb0d770367c"
+          },
+          "hits": [
+            "ethinyl estradiol",
+            "norethindrone"
+          ]
+        }
+      ]
+    },
+    "N01A-2": {
+      "name": "PROPOFOL",
+      "code": "BC22868238",
+      "ingredient": "PROPOFOL 10 MG/ML",
+      "form": "注射劑",
+      "identity": "permit_not_unique",
+      "permit": null,
+      "captures": []
+    },
+    "R03D-1": {
+      "name": "THEOPHYLLINE",
+      "code": "BC196241G0",
+      "ingredient": "THEOPHYLLINE (ANHYDROUS) 200 MG",
+      "form": "持續性藥效膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第019624號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第019624號",
+          "sha256": "6e254fae721af740f52d2cb2ccc684e17ee0668680cbd5dba46b4e183be9b846",
+          "observed": "2026-12-31T14:57:46.279755+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC019624%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "cimetidine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "9f1c366dfaeb0e953b47f3e2ad9ec65b5b0dddbf82ae5f1b172c509f941ca928",
+            "3": "d7216b238610fdf034db000b4cea0184996cb6a7b937a05a24ae3fab3eccc08e",
+            "7": "0850b8af5c84afef319c73a2fa326530521fd1b2b69f07e529e135c13ccfbedf",
+            "11": "cf8fa88d565decfda6126fe729ea8ad6e9bf8aad6d2d534f91c21d02bc2be407"
+          },
+          "hits": [
+            "cimetidine"
+          ]
+        }
+      ]
+    },
+    "S01E-2": {
+      "name": "BIMATOPROST",
+      "code": "BC262604CR",
+      "ingredient": "BIMATOPROST .3 MG/ML",
+      "form": "眼用液劑",
+      "identity": "concordant_fields",
+      "permit": "衛部藥輸字第026260號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026260號",
+          "sha256": "c5fe60343bde5f1ea9bde94b9255f066b8bd38ee062388cc213041116bf4d2c5",
+          "observed": "2026-12-31T18:41:26.173014+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC026260%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "891e4bfd2f4d11a496f3d37886d4566e990e9030ab704f7f0ec9ea6cf304c597",
+            "3": "bddd4fcb3bea15524f890ff7926bdc3a6d1476b46f08d9a608cdf059a1d25b90",
+            "7": "f96405bd8b181a273d72b46ea481330e6e43aedd7764e23c83052d952421e596",
+            "11": "ddb8666362d1589210d8857c1295625c3229b3eabb19d91ff75b715007dcfaa5"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "S01F-1": {
+      "name": "ATROPINE",
+      "code": "AC47473421",
+      "ingredient": "ATROPINE SULFATE 1.25 MG/ML",
+      "form": "點眼液劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第047473號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047473號",
+          "sha256": "c5a28949c7447e10dfd7404f8dcb569ce1a7884642741a05859c930b8ee1452f",
+          "observed": "2026-12-31T18:41:30.215824+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047473%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "9cf63832a1794b5b7662cc1d71564ec4e080926068a1e0d9b3375df36a5737c1",
+            "3": "8573a22952870e6e1012571ad8c734b7201b2deaaac0d8470686793491bf166a",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "S01F-2": {
+      "name": "TROPICAMIDE",
+      "code": "AC47291421",
+      "ingredient": "TROPICAMIDE 5 MG/ML",
+      "form": "點眼液劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第047291號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047291號",
+          "sha256": "04750dcd749fc2a128aee8d8239d82d5b80cb7f7f70e796144c095cb62f30667",
+          "observed": "2026-12-31T18:41:34.607213+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047291%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "33dd5a7ae5c5c877694671b66b37aad9ffa0e823fc25a15e832c3484f26c0415",
+            "3": "aacbbfa72d63e955cd5a11d74564513dd7bcc4d455621fd629ae3721dbde09b3",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "S01G-2": {
+      "name": "KETOTIFEN",
+      "code": "AC48927421",
+      "ingredient": "KETOTIFEN .25 MG/ML",
+      "form": "點眼液劑",
+      "identity": "review",
+      "permit": "衛署藥製字第048927號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_320e40ae-facb-4bc7-9bdb-af532676db11?c=2",
+          "sha256": "9d1360a1c3496ecda3eb7abac50bbce97381d11c3ca7f6d65be0d44b6fe9ba4e",
+          "observed": "2026-12-31T18:41:38.478645+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_320e40ae-facb-4bc7-9bdb-af532676db11?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_text",
+          "hits": []
+        }
+      ]
+    }
+  }
+}

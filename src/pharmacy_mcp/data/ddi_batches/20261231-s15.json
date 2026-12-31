@@ -1,0 +1,1352 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s15",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s15-minoxidil": {
+      "query": "\"minoxidil\"[tiab] AND (hydralazine[tiab] OR guanethidine[tiab] OR furosemide[tiab] OR spironolactone[tiab] OR tretinoin[tiab] OR retinoic[tiab] OR aspirin[tiab] OR nadolol[tiab] OR captopril[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR coadministration[tiab] OR concomitant[tiab] OR crossover[tiab] OR cross-over[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "41654020",
+        "2328551",
+        "3327673",
+        "2881848",
+        "6336840",
+        "7089494",
+        "7160416",
+        "395502",
+        "7010994",
+        "7343274"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "s15-bimatoprost": {
+      "query": "\"bimatoprost\"[tiab] AND (brimonidine[tiab] OR brinzolamide[tiab] OR timolol[tiab] OR pilocarpine[tiab] OR netarsudil[tiab] OR ripasudil[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR coadministration[tiab] OR concomitant[tiab] OR crossover[tiab] OR cross-over[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "15945001",
+        "26484767",
+        "25527295",
+        "14578408",
+        "12804055",
+        "20688314",
+        "19825835",
+        "15321024",
+        "25579357",
+        "24070367",
+        "18535605",
+        "23686322",
+        "18627340",
+        "17026606"
+      ],
+      "total": 14,
+      "warnings": []
+    },
+    "s15-testosterone": {
+      "query": "\"testosterone\"[tiab] AND (rifampin[tiab] OR rifampicin[tiab] OR ketoconazole[tiab] OR ritonavir[tiab] OR finasteride[tiab] OR dutasteride[tiab] OR carbamazepine[tiab] OR erythromycin[tiab] OR clarithromycin[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR coadministration[tiab] OR concomitant[tiab] OR crossover[tiab] OR cross-over[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "32594135",
+        "9698291",
+        "14764753",
+        "29877607",
+        "6309882",
+        "34326139",
+        "2330488",
+        "23723360",
+        "18431572",
+        "15555909",
+        "31300720",
+        "9458091",
+        "3040815",
+        "11102590",
+        "16400081"
+      ],
+      "total": 72,
+      "warnings": []
+    },
+    "s15-griseofulvin": {
+      "query": "\"griseofulvin\"[tiab] AND (warfarin[tiab] OR dicumarol[tiab] OR phenobarbital[tiab] OR phenobarbitone[tiab] OR rifampicin[tiab] OR antipyrine[tiab] OR erythromycin[tiab] OR theophylline[tiab] OR diazepam[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR coadministration[tiab] OR concomitant[tiab] OR crossover[tiab] OR cross-over[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "3698827",
+        "9029748",
+        "8571051",
+        "5468016"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s15-entecavir": {
+      "query": "\"entecavir\"[tiab] AND (lamivudine[tiab] OR adefovir[tiab] OR tenofovir[tiab] OR tacrolimus[tiab] OR cyclosporine[tiab] OR dolutegravir[tiab] OR metformin[tiab] OR ritonavir[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR coadministration[tiab] OR concomitant[tiab] OR crossover[tiab] OR cross-over[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "27319000",
+        "32649736",
+        "18572757",
+        "19731560",
+        "29408943",
+        "23161301",
+        "32393653",
+        "27332746",
+        "28738449",
+        "22265248",
+        "18453854",
+        "32086988",
+        "29441755",
+        "23301549",
+        "17675455"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "s15-ivermectin": {
+      "query": "\"ivermectin\"[tiab] AND (albendazole[tiab] OR diethylcarbamazine[tiab] OR azithromycin[tiab] OR doxycycline[tiab] OR moxidectin[tiab] OR praziquantel[tiab] OR ritonavir[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR coadministration[tiab] OR concomitant[tiab] OR crossover[tiab] OR cross-over[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "28468637",
+        "26486704",
+        "30885157",
+        "37616301",
+        "31107869",
+        "30956111",
+        "33906234",
+        "12803872",
+        "37638539",
+        "18235853",
+        "28864027",
+        "21572981",
+        "37883529",
+        "27732588",
+        "25070998"
+      ],
+      "total": 60,
+      "warnings": []
+    },
+    "s15-isotretinoin": {
+      "query": "\"isotretinoin\"[tiab] AND (ethinyl[tiab] OR tetracycline[tiab] OR vitamin[tiab] OR doxycycline[tiab] OR norethindrone[tiab] OR phenytoin[tiab] OR midazolam[tiab] OR dextromethorphan[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR coadministration[tiab] OR concomitant[tiab] OR crossover[tiab] OR cross-over[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "11050580",
+        "15116059",
+        "8578951",
+        "9745143",
+        "8889900",
+        "9115052",
+        "7825086",
+        "41348382"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "s15-tropicamide-joint": {
+      "query": "\"tropicamide\"[ti] AND (thymoxamine[ti] OR pilocarpine[ti] OR dapiprazole[ti] OR phentolamine[ti] OR physostigmine[ti] OR brimonidine[ti] OR aceclidine[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "7915025",
+        "7901258",
+        "7901257",
+        "1740374",
+        "2968223",
+        "8524578",
+        "2533678",
+        "36227674",
+        "32875808",
+        "5686912",
+        "145354",
+        "4472908"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "s15-atropine-joint": {
+      "query": "\"atropine\"[ti] AND (pilocarpine[ti] OR carbachol[ti] OR pyridostigmine[ti] OR physostigmine[ti] OR neostigmine[ti] OR ophthalmic[ti] OR acetylcholine[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "2311160",
+        "29681419",
+        "3942464",
+        "26944326",
+        "2758540",
+        "5763961",
+        "7189981",
+        "1832261",
+        "28911287",
+        "30169405",
+        "8100667",
+        "35312968",
+        "31094823",
+        "22833553",
+        "8281643"
+      ],
+      "total": 150,
+      "warnings": []
+    },
+    "s15-atropine-haem-joint": {
+      "query": "\"atropine\"[ti] AND (dobutamine[ti] OR isoproterenol[ti] OR edrophonium[ti] OR propranolol[ti] OR metoprolol[ti] OR clonidine[ti] OR dexmedetomidine[ti] OR glycopyrrolate[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "35088615",
+        "31264737",
+        "19850654",
+        "8356857",
+        "8141086",
+        "3382038",
+        "30222085",
+        "10511646",
+        "17767535",
+        "8772738",
+        "8521567",
+        "12928019",
+        "7469088",
+        "9776264",
+        "16200267"
+      ],
+      "total": 277,
+      "warnings": []
+    },
+    "s15-ketotifen-joint": {
+      "query": "\"ketotifen\"[ti] AND (histamine[ti] OR methacholine[ti] OR sodium[ti] OR salbutamol[ti] OR terbutaline[ti] OR propranolol[ti] OR isoprenaline[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "31014435",
+        "12431044",
+        "2408455",
+        "1707333",
+        "12696630",
+        "38493",
+        "8101246",
+        "1816135",
+        "6412384",
+        "6214337",
+        "2884081",
+        "1279289",
+        "2421563",
+        "3544935",
+        "3893508"
+      ],
+      "total": 51,
+      "warnings": []
+    },
+    "s15-levodopa-joint": {
+      "query": "\"levodopa\"[ti] AND (pyridoxine[ti] OR thiamine[ti] OR iron[ti] OR ferrous[ti] OR antacid[ti] OR magnesium[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "3768869",
+        "5171069",
+        "1167634",
+        "5536356",
+        "2920496",
+        "5467095",
+        "1980293",
+        "5067358",
+        "4827061",
+        "20170",
+        "35712877",
+        "5468209",
+        "33106947",
+        "4709027",
+        "42700267"
+      ],
+      "total": 19,
+      "warnings": []
+    },
+    "s15-calcium-gluconate": {
+      "query": "\"calcium gluconate\"[tiab] AND (levothyroxine[tiab] OR doxycycline[tiab] OR ciprofloxacin[tiab] OR verapamil[tiab] OR diltiazem[tiab] OR nifedipine[tiab] OR magnesium[tiab] OR digoxin[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR coadministration[tiab] OR concomitant[tiab] OR crossover[tiab] OR cross-over[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "30903758",
+        "236210",
+        "26432499",
+        "12417113",
+        "37501199",
+        "758148",
+        "7094540",
+        "3780837",
+        "2591992"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "s15-azathioprine-joint": {
+      "query": "\"azathioprine\"[ti] AND (febuxostat[ti] OR ribavirin[ti] OR warfarin[ti] OR captopril[ti] OR furosemide[ti] OR mesalamine[ti] OR infliximab[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "20393175",
+        "35218814",
+        "39586616",
+        "18505911",
+        "30074533",
+        "16618399",
+        "31147215",
+        "27896276",
+        "21160308",
+        "18270925",
+        "16652418",
+        "31094854",
+        "14616155",
+        "30267864",
+        "27149138"
+      ],
+      "total": 86,
+      "warnings": []
+    },
+    "s15-rivastigmine-joint": {
+      "query": "\"rivastigmine\"[ti] AND (digoxin[ti] OR warfarin[ti] OR fluoxetine[ti] OR diazepam[ti] OR donepezil[ti] OR interaction[ti] OR interactions[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "32443670",
+        "19293130",
+        "30226087",
+        "20088621",
+        "11914613",
+        "31527187",
+        "11290880",
+        "10713582",
+        "16083542",
+        "15654502",
+        "12166537",
+        "12094822",
+        "32848364",
+        "31306136",
+        "12454562"
+      ],
+      "total": 48,
+      "warnings": []
+    },
+    "s15-neomycin-joint": {
+      "query": "\"neomycin\"[ti] AND (cholesterol[ti] OR absorption[ti] OR digoxin[ti] OR thyroxine[ti] OR vitamin[ti] OR levothyroxine[ti] OR warfarin[ti] OR metformin[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "5540170",
+        "950089",
+        "25597008",
+        "4875006",
+        "577287",
+        "1109175",
+        "7151637",
+        "7859805",
+        "14414396",
+        "6691845",
+        "5020271",
+        "2044647",
+        "387820",
+        "7094972",
+        "883468"
+      ],
+      "total": 38,
+      "warnings": []
+    },
+    "s15-isotretinoin-focus": {
+      "query": "isotretinoin[ti] AND (CYP[tiab] OR CYP3A[tiab] OR CYP2D6[tiab] OR metabolism[tiab] OR etonogestrel[tiab] OR tetracycline[tiab] OR doxycycline[tiab]) AND (pharmacokinetic*[tiab] OR interaction*[tiab] OR contraceptive*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "17224928",
+        "25039756",
+        "15116059",
+        "19563582",
+        "1676630",
+        "32325076",
+        "35545255"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s15-pramipexole-focus": {
+      "query": "pramipexole[ti] AND (sulpiride[tiab] OR haloperidol[tiab] OR amisulpride[tiab] OR caffeine[tiab] OR modafinil[tiab] OR rasagiline[tiab] OR entacapone[tiab] OR propranolol[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "15569251",
+        "29477356",
+        "16401653",
+        "16802163",
+        "9088887",
+        "11104221",
+        "11481716",
+        "28370340",
+        "23261131",
+        "19728752",
+        "37886872",
+        "21275441"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "s15-clonidine-atropine": {
+      "query": "atropine[ti] AND (clonidine[ti] OR dexmedetomidine[ti] OR propofol[ti] OR remifentanil[ti] OR fentanyl[ti] OR morphine[ti]) AND (bradycardia[tiab] OR haemodynamic*[tiab] OR heart rate[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "12145057",
+        "9637644",
+        "15486003",
+        "2340610",
+        "7741287",
+        "1859009",
+        "16179043",
+        "20101512",
+        "2505642",
+        "16167790",
+        "28403018",
+        "1986659",
+        "3149155",
+        "1433876",
+        "33165918",
+        "2889405"
+      ],
+      "total": 16,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "2328551": {
+      "pmid": "2328551",
+      "title": "Influence of tretinoin on the percutaneous absorption of minoxidil from an aqueous topical solution.",
+      "year": "1990",
+      "doi": "10.1038/clpt.1990.55",
+      "abstract_sha256": "b43a4a9fcad414886c99a690cb28be843a4f2847b417fdf257f12afbffb99461"
+    },
+    "19825835": {
+      "pmid": "19825835",
+      "title": "Twenty-four-hour intraocular pressure control with bimatoprost and the bimatoprost/timolol fixed combination administered in the morning, or evening in exfoliative glaucoma.",
+      "year": "2010",
+      "doi": "10.1136/bjo.2008.155317",
+      "abstract_sha256": "4e29b0c09e446424b910c8c3afd8ae6c941fa08426c80088b869c6154961953b"
+    },
+    "16400081": {
+      "pmid": "16400081",
+      "title": "Oral testosterone in oil: pharmacokinetic effects of 5alpha reduction by finasteride or dutasteride and food intake in men.",
+      "year": "2006",
+      "doi": "10.2164/jandrol.05058",
+      "abstract_sha256": "0150ad6486bfee8a3b34c26d1e6d1d3bb6f32b4122c863496b50d9f0b548933f"
+    },
+    "9029748": {
+      "pmid": "9029748",
+      "title": "Griseofulvin and fluvoxamine interactions with the metabolism of theophylline.",
+      "year": "1997",
+      "doi": "10.1097/00007691-199702000-00010",
+      "abstract_sha256": "2a62ac521fb92ebe509cf54975e99d758c8539b5bdcaf86baa201404c7c58192"
+    },
+    "17675455": {
+      "pmid": "17675455",
+      "title": "Absence of a pharmacokinetic interaction between entecavir and adefovir.",
+      "year": "2007",
+      "doi": "10.1177/0091270007304780",
+      "abstract_sha256": "ef204f5bcc07e10d3dd775b794420dc39241193f0c453fca474b1ca2f23ec5dd"
+    },
+    "12803872": {
+      "pmid": "12803872",
+      "title": "The co-administration of ivermectin and albendazole--safety, pharmacokinetics and efficacy against Onchocerca volvulus.",
+      "year": "2003",
+      "doi": "10.1179/000349803235001697",
+      "abstract_sha256": "c82246bbc580657ac8b73260db4acbfe94fb84c6d0a6a6a3b636b374a532bcef"
+    },
+    "15116059": {
+      "pmid": "15116059",
+      "title": "The effect of isotretinoin on the pharmacokinetics and pharmacodynamics of ethinyl estradiol and norethindrone.",
+      "year": "2004",
+      "doi": "10.1016/j.clpt.2004.01.003",
+      "abstract_sha256": "a239929e789c13bf692a8d1847263ccf88c768b6caf52765a2ce0b444de40b4b"
+    },
+    "7901257": {
+      "pmid": "7901257",
+      "title": "The effect of dapiprazole on accommodative amplitude in eyes dilated with 0.5 percent tropicamide.",
+      "year": "1993",
+      "doi": null,
+      "abstract_sha256": "3aa579a3588d512b8aec08fd65f2b0ce3c4438aa3edaa4228faac21831472464"
+    },
+    "2968223": {
+      "pmid": "2968223",
+      "title": "Reversal of tropicamide-induced mydriasis by thymoxamine eye drops.",
+      "year": "1988",
+      "doi": "10.1185/03007998809111123",
+      "abstract_sha256": "0ea025d42acd06f69d8868fd8ae26102cd8972010420dc4cc7038c7cf689286d"
+    },
+    "8281643": {
+      "pmid": "8281643",
+      "title": "Effects of intracoronary acetylcholine and atropine on basal and dobutamine-stimulated left ventricular contractility.",
+      "year": "1994",
+      "doi": "10.1161/01.cir.89.1.164",
+      "abstract_sha256": "c22b044df2be0025efad0930c536bcff4369dc630a62011e49f78296cc3d9df2"
+    },
+    "2758540": {
+      "pmid": "2758540",
+      "title": "Atropine-neostigmine mixture: a dose-response study.",
+      "year": "1989",
+      "doi": "10.1007/BF03005340",
+      "abstract_sha256": "49fffb5f66694d8b99cae3ffd2b11ce9736c75a0496f2bf496219c289e6d665e"
+    },
+    "3382038": {
+      "pmid": "3382038",
+      "title": "Atropine-edrophonium mixture: a dose-response study.",
+      "year": "1988",
+      "doi": null,
+      "abstract_sha256": "46828d29664c151616a7def1c158eaa3ff99f72625324209a1ec34c3f855bdde"
+    },
+    "1279289": {
+      "pmid": "1279289",
+      "title": "Terbutaline-induced desensitization of beta 2-adrenoceptor in vivo function in humans: attenuation by ketotifen.",
+      "year": "1992",
+      "doi": "10.1097/00005344-199209000-00014",
+      "abstract_sha256": "75490460f2f4e7fa2c3525da12cb3e1b9ae68bd624d0502f44a1eac8e9f4fcd7"
+    },
+    "3893508": {
+      "pmid": "3893508",
+      "title": "Acute effect of ketotifen on the dose-response curve of histamine and methacholine in asthma.",
+      "year": "1985",
+      "doi": null,
+      "abstract_sha256": "286b15b8ce52adb986c036f8803089307fc7d40a727af5847b2f4b1820189f24"
+    },
+    "20170": {
+      "pmid": "20170",
+      "title": "Dissociation of growth hormone and prolactin response to levodopa during pyridoxine administration.",
+      "year": "1977",
+      "doi": null,
+      "abstract_sha256": "70af8d57189080a4340f44b02618c4f8e0e5557a7df3d67762491c24ad844c39"
+    },
+    "236210": {
+      "pmid": "236210",
+      "title": "Interaction of calcium and magnesium on gastric acid secretion and serum gastrin concentration in man.",
+      "year": "1975",
+      "doi": null,
+      "abstract_sha256": "867a71164de5675092a3b5582242696ff06cacfda2f8a97b5fea95b41a9e17f4"
+    },
+    "14616155": {
+      "pmid": "14616155",
+      "title": "Drug interaction between infliximab and azathioprine in patients with Crohn's disease.",
+      "year": "2003",
+      "doi": "10.1046/j.1365-2036.2003.01778.x",
+      "abstract_sha256": "72d197a711a6c77d0fbf54d8d614e6a34ced99c2b11d1fa95cf808ceb89c30f0"
+    },
+    "30226087": {
+      "pmid": "30226087",
+      "title": "No interaction between rivastigmine and citalopram on memory and novelty processing in healthy human volunteers.",
+      "year": "2019",
+      "doi": "10.1177/0269881118796816",
+      "abstract_sha256": "c77730d2dac300afa436e94ce81cb513d048da41360e55a0ea5fb9878a3b339a",
+      "pmcid": "PMC6381448"
+    },
+    "387820": {
+      "pmid": "387820",
+      "title": "Effects of neomycin alone and in combination with cholestyramine on serum cholesterol and fecal steroids in hypercholesterolemic subjects.",
+      "year": "1979",
+      "doi": "10.1172/JCI109607",
+      "abstract_sha256": "ca5a05ee4156bc289332ad5726204cd7f741165714db5b0f826d1320185bd4b0",
+      "pmcid": "PMC371298"
+    },
+    "7094972": {
+      "pmid": "7094972",
+      "title": "Effect of neomycin sulphate alone and in combination with D-thyroxine on serum lipoproteins in hypercholesterolaemic subjects.",
+      "year": "1982",
+      "doi": "10.1007/BF00606422",
+      "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7"
+    },
+    "32325076": {
+      "pmid": "32325076",
+      "title": "A pilot study on the effect of isotretinoin on serum etonogestrel concentrations in contraceptive implant users.",
+      "year": "2020",
+      "doi": "10.1016/j.contraception.2020.04.011",
+      "abstract_sha256": "75f75da577dcbed377ad57d1a5c61e81a94b707cc0796adf24a20148adb58d60",
+      "pmcid": "PMC7272275"
+    },
+    "37886872": {
+      "pmid": "37886872",
+      "title": "A Randomized Phase 3 Study Comparing P2B001 to its Components (Low-Dose Extended-Release Rasagiline and Pramipexole) and to Optimized Doses of Marketed Extended-Release Pramipexole in Early Parkinson's Disease.",
+      "year": "2024",
+      "doi": "10.1002/mds.29642",
+      "abstract_sha256": "dc312c760edcacb92173afc5cb85385addebb9e794e65fd3f812f3e8901405dd"
+    },
+    "1859009": {
+      "pmid": "1859009",
+      "title": "Oral clonidine blunts the heart rate response to intravenous atropine in humans.",
+      "year": "1991",
+      "doi": "10.1097/00000542-199108000-00008",
+      "abstract_sha256": "42d24fc2a3ca464ad6b218c4a53cfdcfdb72b18c6834638482d370aa678153a3"
+    },
+    "12145057": {
+      "pmid": "12145057",
+      "title": "Heart rate response to intravenous atropine during propofol anesthesia.",
+      "year": "2002",
+      "doi": "10.1097/00000539-200208000-00027",
+      "abstract_sha256": "0f3a8f4bb5512d45b82a62080927e6751f3a2f371b785fc499b01de6cd8f308e"
+    },
+    "15486003": {
+      "pmid": "15486003",
+      "title": "Haemodynamic effects of remifentanil in children with and without intravenous atropine. An echocardiographic study.",
+      "year": "2005",
+      "doi": "10.1093/bja/aeh293",
+      "abstract_sha256": "0f3853b40eb0ebb42e9749b73ffdb73da154cccfb6cf337e145c1819d67c7a72",
+      "pmcid": "PMC4767884"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "tretinoin",
+        "minoxidil"
+      ],
+      "searches": [
+        "s15-minoxidil"
+      ],
+      "findings": [
+        {
+          "pmid": "2328551",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "percutaneous absorption of topical minoxidil",
+          "direction": "increased",
+          "observation": "19 名健康男性完成三期隨機交叉試驗。外用 minoxidil 2% 溶液 1 mL 每日兩次共 20 天，與每日 0.05% tretinoin 乳膏合用吸收接近單用三倍，基劑乳膏約 1.3 倍。經皮水分流失增加，支持角質層通透性改變，不能套用口服製劑。",
+          "pathways": [],
+          "measurements": {
+            "n": 19.0,
+            "days": 20.0,
+            "minoxidil_pct": 2.0,
+            "tretinoin_pct": 0.05,
+            "vehicle_fold": 1.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "timolol",
+        "bimatoprost"
+      ],
+      "searches": [
+        "s15-bimatoprost"
+      ],
+      "findings": [
+        {
+          "pmid": "19825835",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "twenty four hour intraocular pressure reduction with evening dosing",
+          "direction": "increased",
+          "observation": "60 名剝脫性青光眼患者各納一眼。先晚間單用 bimatoprost 六週，後隨機交叉早或晚間固定複方各三個月。作者報告兩時段複方的 24 小時降眼壓效果均較強。單藥在前，無法分離時期與製劑效應。24 小時平均眼壓降幅單用 8.1、早間複方 9.8、晚間複方 10.2 mmHg。早晚比較 p 為 0.005。",
+          "pathways": [],
+          "measurements": {
+            "n": 60.0,
+            "monotherapy_weeks": 6.0,
+            "combination_months_each": 3.0,
+            "single_reduction_mmhg": 8.1,
+            "morning_reduction_mmhg": 9.8,
+            "evening_reduction_mmhg": 10.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "finasteride",
+        "testosterone"
+      ],
+      "searches": [
+        "s15-testosterone"
+      ],
+      "findings": [
+        {
+          "pmid": "16400081",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "fasting testosterone AUC over 24 hours",
+          "direction": "increased",
+          "observation": "七名健康男性先以 acyline 抑制內生性分泌。固定順序比較空腹口服芝麻油中 testosterone 400 mg，預先使用 5α 還原酶抑制劑 finasteride 後血清 24 小時 AUC 由 126 增至 287 nmol·h/L。不外推到注射酯類、進食狀態或未抑制內生性分泌者。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "oral_mg": 400.0,
+            "hours": 24.0,
+            "control_auc": 126.0,
+            "combined_auc": 287.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dutasteride",
+        "testosterone"
+      ],
+      "searches": [
+        "s15-testosterone"
+      ],
+      "findings": [
+        {
+          "pmid": "16400081",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "fasting testosterone AUC over 24 hours",
+          "direction": "increased",
+          "observation": "七名健康男性先以 acyline 抑制內生性分泌。固定順序比較空腹口服芝麻油中 testosterone 400 mg，預先使用 5α 還原酶抑制劑 dutasteride 後血清 24 小時 AUC 由 126 增至 236 nmol·h/L。不外推到注射酯類、進食狀態或未抑制內生性分泌者。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "oral_mg": 400.0,
+            "hours": 24.0,
+            "control_auc": 126.0,
+            "combined_auc": 236.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "griseofulvin",
+        "theophylline"
+      ],
+      "searches": [
+        "s15-griseofulvin"
+      ],
+      "findings": [
+        {
+          "pmid": "9029748",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "theophylline half life and total clearance",
+          "direction": "mixed",
+          "observation": "12 名健康人隨機交叉，griseofulvin 500 mg 九天，第八天口服 theophylline ethylenediamine 300 mg。theophylline 半衰期中位數由 6.6 降至 5.7 小時，總清除率由 80 至 84 mL/min 僅邊緣顯著。四人誘導較強，CYP1A2 誘導差異機制未證實。",
+          "pathways": [
+            "CYP1A2"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "baseline_half_life_h": 6.6,
+            "combined_half_life_h": 5.7,
+            "control_clearance": 80.0,
+            "combined_clearance": 84.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "adefovir",
+        "entecavir"
+      ],
+      "searches": [
+        "s15-entecavir"
+      ],
+      "findings": [
+        {
+          "pmid": "17675455",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "reciprocal steady state pharmacokinetics",
+          "direction": "no_significant_change",
+          "observation": "健康成人依固定順序用 adefovir 10 mg 四天、entecavir 1 mg 十天及合併十天。兩方向各自的投藥間隔 AUC、峰值與 24 小時濃度幾何平均比及 90% 信賴區間均在預設 0.80 至 1.25 內。摘要未列各比值，不由界限推定個人安全。",
+          "pathways": [],
+          "measurements": {
+            "adefovir_mg": 10.0,
+            "entecavir_mg": 1.0,
+            "lower_margin": 0.8,
+            "upper_margin": 1.25,
+            "combined_days": 10.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "albendazole",
+        "ivermectin"
+      ],
+      "searches": [
+        "s15-ivermectin"
+      ],
+      "findings": [
+        {
+          "pmid": "12803872",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ivermectin and albendazole sulphoxide pharmacokinetics",
+          "direction": "no_significant_change",
+          "observation": "42 名男性盤尾絲蟲病患者隨機雙盲，ivermectin 200 μg/kg（摘要作 200 mug/kg）、albendazole 400 mg 或合併。追蹤 ivermectin 和 albendazole sulphoxide 藥動 72 小時，未見顯著交互作用。未提供各臂比值，不推定等效或適用其他族群。",
+          "pathways": [],
+          "measurements": {
+            "n": 42.0,
+            "hours": 72.0,
+            "ivermectin_ug_kg": 200.0,
+            "albendazole_mg": 400.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "isotretinoin",
+        "ethinyl estradiol"
+      ],
+      "searches": [
+        "s15-isotretinoin"
+      ],
+      "findings": [
+        {
+          "pmid": "15116059",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "ethinyl estradiol levels during combined oral contraception",
+          "direction": "decreased",
+          "observation": "26 名女性納入，兩個複方口服避孕週期第六及二十天比較加用 isotretinoin 前後。作者報告 ethinyl estradiol 濃度小幅且不一致下降，藥動變異大。第六天 0 至 24 小時 AUC 降低 9%。兩期各一名疑有排卵，藥效指標未見差異不能排除避孕失敗與致畸風險。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 26.0,
+            "cycles": 2.0,
+            "first_day": 6.0,
+            "second_day": 20.0,
+            "day6_auc_decrease_pct": 9.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "isotretinoin",
+        "norethindrone"
+      ],
+      "searches": [
+        "s15-isotretinoin"
+      ],
+      "findings": [
+        {
+          "pmid": "15116059",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "norethindrone levels during combined oral contraception",
+          "direction": "decreased",
+          "observation": "26 名女性納入，兩個複方口服避孕週期第六及二十天比較加用 isotretinoin 前後。作者報告 norethindrone 濃度小幅且不一致下降，藥動變異大。第二十天峰值濃度降低 11%。兩期各一名疑有排卵，藥效指標未見差異不能排除避孕失敗與致畸風險。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 26.0,
+            "cycles": 2.0,
+            "first_day": 6.0,
+            "second_day": 20.0,
+            "day20_peak_decrease_pct": 11.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dapiprazole",
+        "tropicamide"
+      ],
+      "searches": [
+        "s15-tropicamide-joint"
+      ],
+      "findings": [
+        {
+          "pmid": "7901257",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "recovery of accommodation after topical mydriasis",
+          "direction": "increased",
+          "observation": "48 人單盲隨機對側眼試驗，tropicamide 0.5% 散瞳後一眼使用 dapiprazole、一眼安慰劑。經 3 mm 人工瞳孔測量，15 分鐘起調節幅度較大，AUC 檢定 p 小於 0.001。支持調節恢復加速，未據此推定眼壓變化。",
+          "pathways": [],
+          "measurements": {
+            "n": 48.0,
+            "pupil_mm": 3.0,
+            "first_min": 15.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "thymoxamine",
+        "tropicamide"
+      ],
+      "searches": [
+        "s15-tropicamide-joint"
+      ],
+      "findings": [
+        {
+          "pmid": "2968223",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "reversal of concentration dependent mydriasis",
+          "direction": "decreased",
+          "observation": "12 名健康志願者，局部 thymoxamine 0.5% 對 tropicamide 0.5% 所致散瞳完全逆轉，但對 1% 只部分逆轉。兩種濃度間差異 p 小於 0.025，不能推及合併其他散瞳劑的試驗。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "thymoxamine_pct": 0.5,
+            "complete_reversal_challenge_pct": 0.5,
+            "incomplete_reversal_challenge_pct": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "atropine",
+        "dobutamine"
+      ],
+      "searches": [
+        "s15-atropine-joint"
+      ],
+      "findings": [
+        {
+          "pmid": "8281643",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "positive inotropic response by cardiac innervation",
+          "direction": "mixed",
+          "observation": "六名左心室功能正常者及七名移植後患者接受冠狀動脈內灌注。膽鹼性阻斷劑 atropine 在正常組增強 dobutamine 誘發的左室壓上升速率反應 25%，在移植組未見作用。不能外推其他途徑與神經支配狀態。",
+          "pathways": [],
+          "measurements": {
+            "normal_n": 6.0,
+            "transplant_n": 7.0,
+            "normal_response_increase_pct": 25.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "atropine",
+        "neostigmine"
+      ],
+      "searches": [
+        "s15-atropine-joint"
+      ],
+      "findings": [
+        {
+          "pmid": "2758540",
+          "design": "human_mechanistic",
+          "relation": "primary_source",
+          "endpoint": "dose response for prevention of heart rate reduction",
+          "direction": "reported",
+          "observation": "70 人在逆轉 pancuronium 阻斷時，兩種 neostigmine 劑量各配七種 atropine 劑量研究心率。研究者估計五分鐘防止心率低於基線的 atropine ED50 為 0.031 與 0.033 mg/kg，十分鐘均為 0.037。僅為劑量反應曲線估計，無單藥臂，不作臨床用量建議。",
+          "pathways": [],
+          "measurements": {
+            "n": 70.0,
+            "groups": 2.0,
+            "atropine_levels": 7.0,
+            "estimated_ten_min_ed50_mg_kg": 0.037
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "atropine",
+        "edrophonium"
+      ],
+      "searches": [
+        "s15-atropine-haem-joint"
+      ],
+      "findings": [
+        {
+          "pmid": "3382038",
+          "design": "human_mechanistic",
+          "relation": "primary_source",
+          "endpoint": "dose response for prevention of bradycardia",
+          "direction": "reported",
+          "observation": "72 人於逆轉 pancuronium 阻斷時分別用 edrophonium 0.67 或 1.0 mg/kg，隨機配七種 atropine 劑量。十分鐘防止心搏過緩的 atropine ED50 估計分別為 0.016 及 0.032 mg/kg。僅為曲線估計，無單藥臂，不推定最佳用量。",
+          "pathways": [],
+          "measurements": {
+            "n": 72.0,
+            "atropine_levels": 7.0,
+            "low_arm_ed50_mg_kg": 0.016,
+            "high_arm_ed50_mg_kg": 0.032
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketotifen",
+        "terbutaline"
+      ],
+      "searches": [
+        "s15-ketotifen-joint"
+      ],
+      "findings": [
+        {
+          "pmid": "1279289",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "desensitization of beta two adrenergic responses",
+          "direction": "decreased",
+          "observation": "十名健康志願者雙盲安慰劑對照，terbutaline 5 mg 每日三次十四天，合用 ketotifen 1 mg 每日兩次時，β2 受體反應的脫敏減輕。依 isoprenaline 測試血壓等反應，非直接測定臨床氣喘控制。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "days": 14.0,
+            "ketotifen_mg": 1.0,
+            "terbutaline_mg": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketotifen",
+        "methacholine"
+      ],
+      "searches": [
+        "s15-ketotifen-joint"
+      ],
+      "findings": [
+        {
+          "pmid": "3893508",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "methacholine bronchial dose response",
+          "direction": "no_significant_change",
+          "observation": "15 名氣喘患者雙盲比較口服 ketotifen 1 mg 與安慰劑。methacholine 支氣管激發的劑量反應曲線未觀察到改變。不可外推到不同受體的 histamine 激發。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "ketotifen_mg": 1.0,
+            "fev1_drop_pct": 20.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketotifen",
+        "histamine"
+      ],
+      "searches": [
+        "s15-ketotifen-joint"
+      ],
+      "findings": [
+        {
+          "pmid": "3893508",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "histamine induced bronchoconstriction",
+          "direction": "decreased",
+          "observation": "15 名氣喘患者雙盲比較口服 ketotifen 1 mg 與安慰劑。引發 FEV1 降低 20% 所需 histamine 濃度升高，反應曲線斜率降低。僅指外加 histamine 的診斷激發，未測內生釋放。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "ketotifen_mg": 1.0,
+            "fev1_drop_pct": 20.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pyridoxine",
+        "levodopa"
+      ],
+      "searches": [
+        "s15-levodopa-joint"
+      ],
+      "findings": [
+        {
+          "pmid": "20170",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "growth hormone and prolactin response",
+          "direction": "mixed",
+          "observation": "八名健康人服 levodopa 500 mg。靜脈給予 pyridoxine 後，levodopa 誘發的生長激素釋放受抑制，泌乳素下降更明顯。作者推測與周邊轉化加快有關，未研究合併 carbidopa 的情境。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "levodopa_mg": 500.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "magnesium sulfate",
+        "calcium gluconate"
+      ],
+      "searches": [
+        "s15-calcium-gluconate"
+      ],
+      "findings": [
+        {
+          "pmid": "236210",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "gastric acid output during intravenous calcium challenge",
+          "direction": "decreased",
+          "observation": "健康志願者靜注 calcium gluconate 誘發胃酸分泌，加入 magnesium sulfate 後胃液量、酸度及胃酸輸出下降，gastrin 濃度則未見顯著改變。支持對鈣刺激反應的拮抗，摘要無分母或數值。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "infliximab",
+        "azathioprine"
+      ],
+      "searches": [
+        "s15-azathioprine-joint"
+      ],
+      "findings": [
+        {
+          "pmid": "14616155",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "time course of thioguanine nucleotide concentrations",
+          "direction": "mixed",
+          "observation": "32 名使用 azathioprine 的克隆氏症患者前瞻測定，17 人接受一次 infliximab 輸注，15 人三次。首次後一至三週 6-TGN 上升且白血球下降，三個月與起始相近。僅記短期變化，不能指定個人濃度閾值。",
+          "pathways": [],
+          "measurements": {
+            "n": 32.0,
+            "single_n": 17.0,
+            "multiple_n": 15.0,
+            "late_months": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rivastigmine",
+        "citalopram"
+      ],
+      "searches": [
+        "s15-rivastigmine-joint"
+      ],
+      "findings": [
+        {
+          "pmid": "30226087",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "immediate and delayed verbal recall",
+          "direction": "no_significant_change",
+          "observation": "健康志願者人類記憶試驗，citalopram 下立即和延遲詞語回憶較差，rivastigmine 未能逆轉。摘要未報樣本數、劑量或交互項估計，不排除其他神經認知終點或族群的差異。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "neomycin",
+        "cholestyramine"
+      ],
+      "searches": [
+        "s15-neomycin-joint"
+      ],
+      "findings": [
+        {
+          "pmid": "387820",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum cholesterol during addition of oral neomycin",
+          "direction": "decreased",
+          "observation": "高膽固醇患者以 cholestyramine 單用時血清膽固醇下降 25%，加入 neomycin 後總降幅 38%。糞便類固醇排出另增主要為中性固醇。不能將各時段降幅直接相加，未確定鹽型，不外推到局部製劑。",
+          "pathways": [],
+          "measurements": {
+            "single_drop_pct": 25.0,
+            "overall_drop_pct": 38.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "d-thyroxine",
+        "neomycin (sulfate)"
+      ],
+      "searches": [
+        "s15-neomycin-joint"
+      ],
+      "findings": [
+        {
+          "pmid": "7094972",
+          "design": "human_mechanistic",
+          "relation": "primary_source",
+          "endpoint": "cholesterol reduction after addition of d-thyroxine",
+          "direction": "increased",
+          "observation": "19 名原發高膽固醇患者研究，neomycin sulphate 每日 1.5 g 八週時報告 15 人總膽固醇平均降低 19%，同劑量另併 d-thyroxine 每日 6 mg 八週時報告降低 30%。未報直接組間檢定，不推定協同，不能替換成左旋甲狀腺素。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 19.0,
+            "weeks": 8.0,
+            "single_reduction_pct": 19.0,
+            "combined_reduction_pct": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "isotretinoin",
+        "etonogestrel"
+      ],
+      "searches": [
+        "s15-isotretinoin-focus"
+      ],
+      "findings": [
+        {
+          "pmid": "32325076",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "implanted etonogestrel concentrations",
+          "direction": "no_significant_change",
+          "observation": "八名 etonogestrel 植入劑使用者在開始 isotretinoin 前及合用第四、九週測量濃度。合用期間均高於 90 pg/mL，與基線差異未達顯著。樣本小，濃度閾值不能保證避孕成效或排除致畸風險。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "first_week": 4.0,
+            "last_week": 9.0,
+            "threshold_pg_ml": 90.0,
+            "p": 0.25
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rasagiline",
+        "pramipexole"
+      ],
+      "searches": [
+        "s15-pramipexole-focus"
+      ],
+      "findings": [
+        {
+          "pmid": "37886872",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "combined extended release therapy and UPDRS change",
+          "direction": "decreased",
+          "observation": "544 名未治療巴金森氏症患者隨機雙盲十二週。固定緩釋複方 pramipexole 0.6 mg 和 rasagiline 0.75 mg 的 UPDRS II 加 III 變化，比同劑量各單藥分別低 2.66 及 3.30 分。與滴定劑量組的嗜睡比較另有條件，不作交互作用推論。",
+          "pathways": [],
+          "measurements": {
+            "n": 544.0,
+            "weeks": 12.0,
+            "difference_vs_pramipexole": -2.66,
+            "difference_vs_rasagiline": -3.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clonidine",
+        "atropine"
+      ],
+      "searches": [
+        "s15-clonidine-atropine"
+      ],
+      "findings": [
+        {
+          "pmid": "1859009",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "heart rate rise after intravenous atropine",
+          "direction": "decreased",
+          "observation": "隨機試驗首段 80 人分四組，口服 clonidine 後累積靜注 atropine 10 μg/kg。僅 5 μg/kg 的 clonidine 組心率上升顯著較少，平均每分鐘增加 7 次對未預處理 19 次。未合併另 30 人的試驗，摘要有截斷標記。",
+          "pathways": [],
+          "measurements": {
+            "initial_n": 80.0,
+            "per_group": 20.0,
+            "clonidine_ug_kg": 5.0,
+            "treated_rise_bpm": 7.0,
+            "control_rise_bpm": 19.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "propofol",
+        "atropine"
+      ],
+      "searches": [
+        "s15-clonidine-atropine"
+      ],
+      "findings": [
+        {
+          "pmid": "12145057",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "heart rate rise during propofol anaesthesia",
+          "direction": "decreased",
+          "observation": "61 人比較靜注 atropine 10 μg/kg 的心率反應。未用 propofol 組平均增加每分鐘 28 次，propofol 維持量 5 和 10 mg/kg/h 組分別增加 12 和 9 次。作者推測交感抑制，合併麻醉條件及負荷量不同，無法指定單一機制。",
+          "pathways": [],
+          "measurements": {
+            "n": 61.0,
+            "control_rise_bpm": 28.0,
+            "lower_rate_rise_bpm": 12.0,
+            "higher_rate_rise_bpm": 9.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "atropine",
+        "remifentanil"
+      ],
+      "searches": [
+        "s15-clonidine-atropine"
+      ],
+      "findings": [
+        {
+          "pmid": "15486003",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "heart rate and cardiac index under sevoflurane anaesthesia",
+          "direction": "mixed",
+          "observation": "40 名接受 sevoflurane 麻醉的兒童隨機給 atropine 20 μg/kg 或乳酸林格液，三分鐘後給 remifentanil。atropine 減輕心率下降，仍未完全防止心臟指數下降。給藥前和穩態麻醉基準不同，未推算百分比。",
+          "pathways": [],
+          "measurements": {
+            "n": 40.0,
+            "atropine_ug_kg": 20.0,
+            "interval_min": 3.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

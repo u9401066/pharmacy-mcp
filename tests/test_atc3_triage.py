@@ -266,3 +266,22 @@ def test_s14_unresolved_slots_replay_after_distinguishing_add_on_trials():
     assert "ADAPALENE" in queue["records"] and "CABERGOLINE" not in queue["records"]
     if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_s15_every_two_partner_name_rechecked_including_negative_searches():
+    patch = ROOT / "progress-114-s15b.json"
+    queue = M["read"](ROOT / "triage-114-s15b.json")
+    assert queue["patch_sha256"] == M["sha"](patch)
+    assert (queue["seats"], queue["names"]) == (284, 275)
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["queue"](patch, Path(cache)) == queue
+    paths = (ROOT / "progress-114-s14b.json", patch, ROOT / "s15-receipts.json")
+    doc = M["read"](ROOT / "last-partner-s15b.json")
+    remaining = M["last_partner"](*paths, doc)
+    assert len(remaining) == 7 and doc["records"].keys() - remaining.keys() == {
+        "BIMATOPROST",
+        "MINOXIDIL",
+    }
+    doc["records"]["RISDIPLAM"]["searches"]["s15-risdiplam-focus"] = []
+    with pytest.raises(ValueError, match="false zero"):
+        M["last_partner"](*paths, doc)

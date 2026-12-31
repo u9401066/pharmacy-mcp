@@ -18,12 +18,12 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [台灣用藥量調查](docs/atc3.md)以 2025 全年含包裹支付的申報量排序，保留 188 個 ATC 第三級與 459 個候選席次，缺額另列。 C10A 首批核讀 9 篇 PubMed 摘要，加入 10 組可查詢配對。 A10B 與 C01A 另增 12 對，保留 digoxin 峰值矛盾。
 [代表品項核對](docs/architecture/atc3/identity-114.json)查得 440 個唯一證號對照，428 席有仿單連結，仍須確認版本與適用性。
-[最新文獻追蹤](docs/architecture/atc3/progress-114-s14b.json)新增 31 對與 30 篇文獻。其中 12 組隨機加藥試驗只回答聯合療效，另 1 組骨吸收研究有條件差異，均不計入直接涵蓋率。查 adapalene 與 lymecycline 可見 `add_on_only`。436 個不同名稱中 419 個有檢索線索，155 個有至少三位研究夥伴，對應 459 席中的 169 席。額外 10 個高風險成分也都達到三位研究夥伴。產品適用性待核。僅取給付價大於零時有 19 類排序或名單改變。
-[逐席待查清單](docs/architecture/atc3/triage-114-s14b.json)涵蓋其餘 290 席，另[逐一回查十個只差一位夥伴的成分](docs/architecture/atc3/last-partner-s13b.json)，區分可讀摘要、待取摘要、待查成分名稱及其他來源。候選文獻不計入研究涵蓋率。
+[最新文獻追蹤](docs/architecture/atc3/progress-114-s15b.json)新增 28 對與 30 篇文獻。其中 3 組機制研究和 1 組聯合療效不計入直接涵蓋率。查 pramipexole 與 rasagiline 可見 `add_on_only`。436 個不同名稱中 419 個有檢索線索，161 個有至少三位研究夥伴，對應 459 席中的 175 席。額外 10 個高風險成分也都達到三位研究夥伴。產品適用性待核。僅取給付價大於零時有 19 類排序或名單改變。
+[逐席待查清單](docs/architecture/atc3/triage-114-s15b.json)涵蓋其餘 284 席，另[逐一回查九個只差一位夥伴的成分](docs/architecture/atc3/last-partner-s15b.json)，區分可讀摘要、待取摘要、待查成分名稱及其他來源。候選文獻不計入研究涵蓋率。
 
 [19 席藥證回查](docs/architecture/atc3/registry-114-s13b.json)新增一筆唯一通關對照，合計 441/459。用 `python scripts/atc3_product_evidence.py lookup BR00091223` 查含 R 的識別碼，或 `lookup BC26421100` 查同名 oxycodone 膠囊。候選仿單的 17 組提及不計入產品對照或研究涵蓋率。
 
-開發環境可用 `python scripts/atc3_product_evidence.py lookup BC21914100` 按健保碼[對照台灣仿單及研究](docs/atc3.md)。現有 169 席，166 份仿單收件（其中 11 份 PDF 無文字、4 份證號未核實）、236 項對照。`lookup BC27086100` 可區分複方註腳與獨立藥動試驗。`lookup AC46989100` 可查 cimetidine 和 ketoconazole 的兩組未解差異。`lookup BC248774FK` 可查鼻噴劑暫停採用肺部吸入研究的原因。排除 20 項未解來源差異後，31 席有至少三項對照。`lookup BC23986100` 可查新研究使既有配對重新列為待查的原因。`lookup BC22712221` 可查化療輸注順序與 verapamil 的途徑差異。`lookup AB47516100` 可查兩藥相隔兩小時、先後順序卻相反的實例。`lookup BC25289209` 可查注射劑已核對與暫停的研究，`lookup BB26414100` 可查死亡事件歸因差異。`lookup A024390100` 可查已註銷藥證的停止理由。`lookup BC26536100` 可查跨兩節的五項研究，`lookup BC25021100` 可查製劑未確認的停止理由。`lookup BC23346329` 可見 tacrolimus 軟膏的途徑限制。`lookup BC26968100` 可見只在藥物動力學章節找到的五組對照。另用 `lookup AC373441G0` 可查 aspirin 與 methotrexate 的兩項未解研究，未認定臨床適用性。
+開發環境可用 `python scripts/atc3_product_evidence.py lookup BC21914100` 按健保碼[對照台灣仿單及研究](docs/atc3.md)。現有 175 席，172 份仿單收件（其中 11 份 PDF 無文字、4 份證號未核實）、238 項對照。`lookup AC47473421` 可見五篇血管內給藥研究與 atropine 點眼液的途徑差異。`lookup BC27086100` 可區分複方註腳與獨立藥動試驗。`lookup AC46989100` 可查 cimetidine 和 ketoconazole 的兩組未解差異。`lookup BC248774FK` 可查鼻噴劑暫停採用肺部吸入研究的原因。排除 22 項未解來源差異後，31 席有至少三項對照。`lookup BC23986100` 可查新研究使既有配對重新列為待查的原因。`lookup BC22712221` 可查化療輸注順序與 verapamil 的途徑差異。`lookup AB47516100` 可查兩藥相隔兩小時、先後順序卻相反的實例。`lookup BC25289209` 可查注射劑已核對與暫停的研究，`lookup BB26414100` 可查死亡事件歸因差異。`lookup A024390100` 可查已註銷藥證的停止理由。`lookup BC26536100` 可查跨兩節的五項研究，`lookup BC25021100` 可查製劑未確認的停止理由。`lookup BC23346329` 可見 tacrolimus 軟膏的途徑限制。`lookup BC26968100` 可見只在藥物動力學章節找到的五組對照。另用 `lookup AC373441G0` 可查 aspirin 與 methotrexate 的兩項未解研究，未認定臨床適用性。
 
 [證據與模擬交班](docs/simulation-handoff.md)示範如何從原始研究回答交互作用問題，以及何時才需要重播合成模型或引用 Lean 4 定理。宿主已平行執行兩筆合成 PK 查詢，8 個濃度值均在工程容差內。另提供離線重播與反例。
 
