@@ -1,0 +1,411 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-c10a",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / unified_search + fetch_article_details",
+  "searches": {
+    "rosuvastatin": {
+      "query": "rosuvastatin[ti] AND (rifampin[ti] OR cyclosporine[ti] OR gemfibrozil[ti] OR erythromycin[ti] OR ritonavir[ti] OR itraconazole[ti] OR grapefruit[ti])",
+      "limit": 15,
+      "total": 22,
+      "pmids": [
+        "19773540",
+        "12682802",
+        "15116058",
+        "12709722",
+        "15642550",
+        "23881596",
+        "15289793",
+        "19667285",
+        "23258196",
+        "16838266",
+        "22739396",
+        "18520949",
+        "18176327",
+        "25279606",
+        "18018771"
+      ],
+      "warnings": [],
+      "observed": "2026-12-31"
+    },
+    "atorvastatin": {
+      "query": "atorvastatin[ti] AND (rifampin[ti] OR cyclosporine[ti] OR gemfibrozil[ti] OR erythromycin[ti] OR ritonavir[ti] OR itraconazole[ti] OR grapefruit[ti])",
+      "limit": 15,
+      "total": 45,
+      "pmids": [
+        "18817631",
+        "9695720",
+        "15025743",
+        "10460065",
+        "21501216",
+        "40739799",
+        "12099384",
+        "19238654",
+        "10234598",
+        "20413454",
+        "33263458",
+        "34756985",
+        "9690910",
+        "17470524",
+        "26627126"
+      ],
+      "warnings": [],
+      "observed": "2026-12-31"
+    },
+    "pitavastatin": {
+      "query": "pitavastatin[ti] AND (rifampin[ti] OR cyclosporine[ti] OR gemfibrozil[ti] OR erythromycin[ti] OR ritonavir[ti] OR itraconazole[ti] OR grapefruit[ti])",
+      "limit": 15,
+      "total": 13,
+      "pmids": [
+        "23831870",
+        "27603548",
+        "27121674",
+        "16236039",
+        "37655910",
+        "36849967",
+        "15283301",
+        "22850760",
+        "25202920",
+        "27304841",
+        "24825411",
+        "22121784",
+        "22627182"
+      ],
+      "warnings": [],
+      "observed": "2026-12-31"
+    }
+  },
+  "papers": {
+    "23831870": {
+      "pmid": "23831870",
+      "title": "Effect of a single-dose rifampin on the pharmacokinetics of pitavastatin in healthy volunteers.",
+      "year": "2013",
+      "doi": "10.1007/s00228-013-1554-0",
+      "abstract_sha256": "7797f929d84f4f9616f650af8063b3bcacb49bddb25f2fef7400c95a181bc476"
+    },
+    "27121674": {
+      "pmid": "27121674",
+      "title": "Pitavastatin Concentrations Are Not Increased by CYP3A4 Inhibitor Itraconazole in Healthy Subjects.",
+      "year": "2013",
+      "doi": "10.1002/cpdd.19",
+      "abstract_sha256": "82cf8033460cc80b3d551eb07162b4b20442569dc1bf21915376143086a14956"
+    },
+    "25202920": {
+      "pmid": "25202920",
+      "title": "Lack of pharmacokinetic interactions between pitavastatin and efavirenz or darunavir/ritonavir.",
+      "year": "2014",
+      "doi": "10.1097/QAI.0000000000000333",
+      "abstract_sha256": "79e3adcd563ecaaae8d7fc4dd88cbc502822eec89d01e76cafd39299e1ed3d18"
+    },
+    "12682802": {
+      "pmid": "12682802",
+      "title": "The effect of erythromycin on the pharmacokinetics of rosuvastatin.",
+      "year": "2003",
+      "doi": "10.1007/s00228-003-0573-7",
+      "abstract_sha256": "ad32a7284a21d30cc55595e7784392425f83ea3311c910b9987a28b05100d662"
+    },
+    "15116058": {
+      "pmid": "15116058",
+      "title": "The effect of gemfibrozil on the pharmacokinetics of rosuvastatin.",
+      "year": "2004",
+      "doi": "10.1016/j.clpt.2003.12.014",
+      "abstract_sha256": "8c5a71c94b7350805e22957cdc5e096721d88f2d7269066ddf5b2aab6398f753"
+    },
+    "12709722": {
+      "pmid": "12709722",
+      "title": "Effect of itraconazole on the pharmacokinetics of rosuvastatin.",
+      "year": "2003",
+      "doi": "10.1016/s0009-9236(02)17633-8",
+      "abstract_sha256": "a670cd0bed022e7cc000d6b825e5f7d674e659274e9c59606f1be6344b833b60"
+    },
+    "9695720": {
+      "pmid": "9695720",
+      "title": "Effect of itraconazole on the pharmacokinetics of atorvastatin.",
+      "year": "1998",
+      "doi": "10.1016/S0009-9236(98)90023-6",
+      "abstract_sha256": "749e02732580e737eeb171c77aebd643d67a4b83d827e2f3e4a5320079c02a5c"
+    },
+    "10234598": {
+      "pmid": "10234598",
+      "title": "Erythromycin coadministration increases plasma atorvastatin concentrations.",
+      "year": "1999",
+      "doi": null,
+      "abstract_sha256": "26eee5227fe535edbc8ef8a868235644e648c55df1ebbf5a47dd461a20e10e70"
+    },
+    "20413454": {
+      "pmid": "20413454",
+      "title": "Effect of gemfibrozil and fenofibrate on the pharmacokinetics of atorvastatin.",
+      "year": "2011",
+      "doi": "10.1177/0091270010366446",
+      "abstract_sha256": "6fe0710868cbc86f70f85a57030c874eb2b4d50a7ce12409859dc0f5fbf1298f"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "rifampin",
+        "pitavastatin"
+      ],
+      "new": true,
+      "searches": [
+        "pitavastatin"
+      ],
+      "findings": [
+        {
+          "pmid": "23831870",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "pitavastatin plasma AUC0-48h and Cmax",
+          "direction": "increased",
+          "observation": "12 名中國健康男性兩次分別口服 pitavastatin 4 mg，併用單次 rifampin 600 mg 時 AUC0–48h 增加 573.5%（95% CI 373.3–773.7%），Cmax 增加 819.2%。轉運影響待確認，不能外推至長期誘導或當作增加倍數。",
+          "pathways": [],
+          "measurements": {
+            "n": 12,
+            "auc_0_48h_increase_percent": 573.5,
+            "cmax_increase_percent": 819.2
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "pitavastatin"
+      ],
+      "new": true,
+      "searches": [
+        "pitavastatin"
+      ],
+      "findings": [
+        {
+          "pmid": "27121674",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "pitavastatin AUC0-t and Cmax",
+          "direction": "decreased",
+          "observation": "18 人入組，itraconazole 穩態下單次口服 pitavastatin。單用與併用的 AUC 為 138、106 ng·h/mL。AUC0–t 幾何平均比的 90% CI 為 0.71–0.84，Cmax 比為 0.69–0.88。沒有增加不能解讀為等效或可安全併用。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 18,
+            "auc_0_t_ratio_ci90_low": 0.71,
+            "auc_0_t_ratio_ci90_high": 0.84,
+            "cmax_ratio_ci90_low": 0.69,
+            "cmax_ratio_ci90_high": 0.88
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "efavirenz",
+        "pitavastatin"
+      ],
+      "new": true,
+      "searches": [
+        "pitavastatin"
+      ],
+      "findings": [
+        {
+          "pmid": "25202920",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "pitavastatin AUC0-tau and Cmax",
+          "direction": "no_significant_change",
+          "observation": "健康未感染 HIV 的受試者，僅採 efavirenz 臂 14 人。pitavastatin 2 mg 單用四日與 efavirenz 600 mg 每日十日後併用四日比較，AUC0–τ 比 0.89（90% CI 0.73–1.09），Cmax 比 1.20（0.79–1.83）。不得混入 darunavir/ritonavir 臂或推定等效。",
+          "pathways": [],
+          "measurements": {
+            "n": 14,
+            "auc_0_tau_ratio": 0.89,
+            "auc_ratio_ci90_low": 0.73,
+            "auc_ratio_ci90_high": 1.09,
+            "cmax_ratio": 1.2,
+            "cmax_ratio_ci90_low": 0.79,
+            "cmax_ratio_ci90_high": 1.83
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "erythromycin",
+        "rosuvastatin"
+      ],
+      "new": true,
+      "searches": [
+        "rosuvastatin"
+      ],
+      "findings": [
+        {
+          "pmid": "12682802",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "rosuvastatin AUC0-t and Cmax",
+          "direction": "decreased",
+          "observation": "隨機雙盲安慰劑交叉研究，14 人中 11 人有兩期資料。erythromycin 500 mg 每日四次七日，第 4 日單次 rosuvastatin 80 mg。AUC0–t 與 Cmax 幾何最小平方法平均值分別降低 20%、31%。個別 AUC 比 0.48–1.17，不能保證個人方向。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 14,
+            "paired": 11,
+            "auc_0_t_decrease_percent": 20,
+            "cmax_decrease_percent": 31
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "gemfibrozil",
+        "rosuvastatin"
+      ],
+      "new": true,
+      "searches": [
+        "rosuvastatin"
+      ],
+      "findings": [
+        {
+          "pmid": "15116058",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "rosuvastatin AUC0-t and Cmax",
+          "direction": "increased",
+          "observation": "20 名健康受試者隨機雙盲交叉。gemfibrozil 600 mg 或安慰劑每日兩次七日，第 4 日單次 rosuvastatin 80 mg。AUC0–t 比 1.88（90% CI 1.60–2.21），Cmax 比 2.21（1.81–2.69）。作者提出肝攝取轉運抑制可能參與，未證明個人機制或肌病發生率。",
+          "pathways": [],
+          "measurements": {
+            "n": 20,
+            "auc_0_t_ratio": 1.88,
+            "auc_ratio_ci90_low": 1.6,
+            "auc_ratio_ci90_high": 2.21,
+            "cmax_ratio": 2.21,
+            "cmax_ratio_ci90_low": 1.81,
+            "cmax_ratio_ci90_high": 2.69
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "rosuvastatin"
+      ],
+      "new": true,
+      "searches": [
+        "rosuvastatin"
+      ],
+      "findings": [
+        {
+          "pmid": "12709722",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "rosuvastatin AUC0-ct (A) and AUC0-t (B)",
+          "direction": "increased",
+          "observation": "兩項健康男性雙盲交叉試驗，itraconazole 200 mg 或安慰劑每日五日，第 4 日併用 rosuvastatin。A 組 12 人 10 mg，至個人兩期共同可定量時間 AUC 增加 39%。B 組 14 人 80 mg，至末次可定量時間增加 28%。不得合併為相同終點。",
+          "pathways": [],
+          "measurements": {
+            "trial_a_n": 12,
+            "trial_a_auc_0_ct_increase_percent": 39,
+            "trial_b_n": 14,
+            "trial_b_auc_0_t_increase_percent": 28
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "atorvastatin"
+      ],
+      "new": true,
+      "searches": [
+        "atorvastatin"
+      ],
+      "findings": [
+        {
+          "pmid": "9695720",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "atorvastatin acid and lactone AUC0-72h",
+          "direction": "increased",
+          "observation": "10 名健康受試者雙盲交叉。itraconazole 200 mg 或安慰劑每日四日，第 4 日口服 atorvastatin 40 mg，24 小時後再給一次試驗藥或安慰劑。酸型 AUC0–72h 約為三倍，內酯型約四倍。作者歸因 CYP3A4 抑制，不能以內酯值代表母藥。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 10,
+            "acid_auc_0_72h_approx_ratio": 3,
+            "lactone_auc_0_72h_approx_ratio": 4
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "erythromycin",
+        "atorvastatin"
+      ],
+      "new": true,
+      "searches": [
+        "atorvastatin"
+      ],
+      "findings": [
+        {
+          "pmid": "10234598",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "atorvastatin plus active metabolites by enzyme inhibition assay",
+          "direction": "increased",
+          "observation": "12 名健康受試者，相隔兩週各服 atorvastatin 10 mg。第二次前七日至後四日併用 erythromycin 500 mg 每日四次。酵素抑制法同時計及活性代謝物，平均 AUC0–∞ 增加 32.5%、Cmax 增加 37.7%。首渡代謝及 P-gp 為候選解釋，不能當作單獨母藥濃度。",
+          "pathways": [],
+          "measurements": {
+            "n": 12,
+            "auc_0_inf_increase_percent": 32.5,
+            "cmax_increase_percent": 37.7
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "gemfibrozil",
+        "atorvastatin"
+      ],
+      "new": true,
+      "searches": [
+        "atorvastatin"
+      ],
+      "findings": [
+        {
+          "pmid": "20413454",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "atorvastatin AUC",
+          "direction": "increased",
+          "observation": "多次 gemfibrozil 與單次 atorvastatin 併用，母藥及部分羥化代謝物 AUC 顯著增加。摘要未給可轉錄的倍數，不套用同文 fenofibrate 組。",
+          "pathways": [],
+          "measurements": {}
+        }
+      ]
+    },
+    {
+      "pair": [
+        "fenofibrate",
+        "atorvastatin"
+      ],
+      "new": true,
+      "searches": [
+        "atorvastatin"
+      ],
+      "findings": [
+        {
+          "pmid": "20413454",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "atorvastatin AUC",
+          "direction": "reported",
+          "observation": "多次 fenofibrate 與單次 atorvastatin 併用。作者報告母藥及部分代謝物 AUC 未見具臨床意義的變化。不能當作統計等效、比值為一或無肌肉毒性。",
+          "pathways": [],
+          "measurements": {}
+        }
+      ]
+    }
+  ]
+}

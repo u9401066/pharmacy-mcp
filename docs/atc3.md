@@ -31,3 +31,17 @@
 使用 `scripts/atc3_volume.py 主檔.csv 年申報量.csv 新檔.json`，以 Python 執行，輸出路徑必須不存在。更新時指定 `--year` 及 `--frame-date`，比較資料摘要、分母、品項去留及排序。另存更新批次，勿改寫舊版。暫存選測可透過 PHARMACY_ATC3_MASTER 與 PHARMACY_ATC3_CLAIMS 指向上述兩份凍結 CSV，比對完整內容。只讀取到維護 HTML、欄位缺失、重複代碼、跨年或不足十二個月時停止。
 
 交互作用以三個不同夥伴為目標。查詢命中、機制角色、個案訊號、直接人體研究及模擬估算需分開。不得為了填滿席次推定交互作用或無風險。
+
+## 首批核讀 C10A
+
+[收件摘要](architecture/atc3/c10a-receipts.json)記錄 PubMed Search MCP 檢索與取回摘要的雜湊。[結構化研究](../src/pharmacy_mcp/data/ddi_batches/20261231-c10a.json)逐筆保存查詢、PMID、方向、測量和限制。只核讀摘要，未做全文核驗。
+
+| 統計名稱 | 新增直接研究的夥伴與 PMID |
+|---|---|
+| rosuvastatin | erythromycin 12682802、gemfibrozil 15116058、itraconazole 12709722 |
+| atorvastatin | erythromycin 10234598、itraconazole 9695720、gemfibrozil 與 fenofibrate 20413454 |
+| pitavastatin | rifampin 23831870、itraconazole 27121674、efavirenz 25202920 |
+
+Erythromycin 研究中，rosuvastatin 的 AUC 至末次測量下降 20%，atorvastatin 的抑制活性測定包含活性代謝物，AUC 外推至無窮增加 32.5%。終點不同，不合併。Pitavastatin 併用單次 rifampin 的 AUC 增加 573.5%，不能外推到長期使用。Efavirenz 試驗未見顯著差異也不能推定等效。暫留 PMID 12099384 待拆解雙向終點。
+
+[批次差異](architecture/audits/ddi-20261231-c10a.json)保留原 138 對中的 131 對文獻連結，總計 148 對、159 條主張、137 篇文獻。具 primary_source 關係的配對從 64 增至 74。保留[後續調查](architecture/audits/ddi-20261231-actions-c10a.json)。開發資料版 2026.12.31.1，已發布的 1.0.0 封存不動。原始研究已報告測量值，本批無需推導或四庫模擬。

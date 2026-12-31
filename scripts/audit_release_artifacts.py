@@ -134,6 +134,7 @@ REQUIRED_WHEEL_SUFFIXES = (
     "pharmacy_mcp/data/ddi_batches/20261214-z08-psychomotor.json",
     "pharmacy_mcp/data/ddi_batches/20261214-z09-licorice.json",
     "pharmacy_mcp/data/ddi_batches/20261215-azole-statin.json",
+    "pharmacy_mcp/data/ddi_batches/20261231-c10a.json",
     "pharmacy_mcp/data/ddi_batches/20261214-z07-formulation.json",
     "pharmacy_mcp/data/ddi_batches/20261214-z06-tramadol.json",
     "pharmacy_mcp/data/ddi_batches/20261214-z04-kinetics.json",

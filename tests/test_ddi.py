@@ -914,13 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = (
-        SCRIPT.parents[1]
-        / "docs/architecture/audits/ddi-20261215-azole-statin-queue.json"
-    )
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-c10a-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 138 and result["counts"] == {"endpoint": 8, "signal": 7}
+    assert result["pairs"] == 148 and result["counts"] == {"endpoint": 8, "signal": 7}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -1634,3 +1631,29 @@ def test_human_statin_table_is_independent_of_reported_percentages():
         StatinTable(raw.replace(b"10.502", b"11.502"), batch, prefix.reports)
     with pytest.raises(ValueError, match="Wrong statin source"):
         StatinTable(raw, batch + b" ", prefix.reports)
+
+
+@pytest.mark.asyncio
+async def test_atc3_c10a_original_studies_and_conditions():
+    harness = PharmacyHarness()
+    for drug, partner in (("pitavastatin", "rifampin"), ("rifampin", "pitavastatin")):
+        result = await harness.query(
+            drug, sources=["ddi-evidence"], context={"partner": partner}
+        )
+        claim = result.data["provider_results"]["ddi-evidence"]["claims"][0]
+        assert claim["affected"] == "pitavastatin"
+        finding = claim["studies"][0]
+        assert finding["measurements"]["auc_0_48h_increase_percent"] == 573.5
+        assert "單次" in finding["observation"]
+        assert any(s.uri.endswith("/23831870/") for s in result.sources)
+    for name, direction in [
+        ("rosuvastatin", "decreased"),
+        ("atorvastatin", "increased"),
+    ]:
+        claim = lookup(name, partner="erythromycin")["claims"][0]
+        assert claim["direction"] == direction
+        assert claim["affected"] == name
+    efv = lookup("pitavastatin", partner="efavirenz")["claims"][0]
+    assert efv["direction"] == "no_significant_change"
+    assert efv["studies"][0]["measurements"]["auc_0_tau_ratio"] == 0.89
+    assert not lookup("pitavastatin", partner="ritonavir")["claims"]
