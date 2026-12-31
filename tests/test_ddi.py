@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r5b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r6-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 393 and result["counts"] == {"endpoint": 8, "signal": 13}
+    assert result["pairs"] == 419 and result["counts"] == {"endpoint": 8, "signal": 13}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -1885,3 +1885,26 @@ def test_r5_scopes_parent_drug_exposure_and_nonadditive_diuresis():
         result = lookup(a, partner=b)
         assert result["uncertainty"] == "unresolved"
         assert len(result["claims"][0]["studies"]) == 2
+
+
+def test_r6_separates_early_auc_from_total_and_comparator_from_exposure():
+    def study(a, b):
+        return lookup(a, partner=b)["claims"][0]["studies"][0]
+
+    early = study("magnesium hydroxide", "glipizide")
+    assert early["measurements"]["auc0_30min_increase_pct"] == 180
+    assert "總 AUC 及峰值未變" in early["observation"]
+    assert (
+        study("magnesium hydroxide", "tolbutamide")["measurements"]["auc0_1h_ratio"]
+        == 5
+    )
+    assert (
+        study("magnesium hydroxide", "chlorpropamide")["direction"]
+        == "no_significant_change"
+    )
+    assert study("dicloxacillin", "dabigatran")["direction"] == "undetermined"
+    assert not lookup("dicloxacillin", partner="amoxicillin")["claims"]
+    assert study("dienogest", "rifampin")["measurements"]["auc0_24_ratio"] == 0.17
+    assert study("dienogest", "ketoconazole")["measurements"]["auc0_24_ratio"] == 2.86
+    assert study("chloramphenicol", "phenytoin")["direction"] == "increased"
+    assert study("chloramphenicol", "phenobarbital")["direction"] == "decreased"

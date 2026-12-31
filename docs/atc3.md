@@ -469,3 +469,32 @@ python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/produc
 python scripts/atc3_product_evidence.py lookup BC26536100
 python scripts/atc3_product_evidence.py lookup BC25021100
 ```
+
+### r6 直接研究與代表產品
+
+本輪重用[八份初篩收件](architecture/atc3/r6-receipts.json)，[26 組配對](../src/pharmacy_mcp/data/ddi_batches/20261231-r6.json)來自 19 篇人體研究。[累計](architecture/audits/ddi-20261231-r6.json)419 對、430 條主張、350 篇文獻，412 對附研究連結。[待查清單](architecture/atc3/triage-114-r6.json)尚有 347 個名稱、359 席，含 103 席可讀摘要、29 席待取摘要、210 席待查其他名稱或夥伴、17 席待追其他來源。
+
+| 固定分母與門檻 | r5b | [r6](architecture/atc3/progress-114-r6.json) |
+|---|---:|---:|
+| 至少一位直接研究夥伴 / 459 | 103 | 112 |
+| 至少三位直接研究夥伴 / 459 | 92 | 100 |
+| 同時符合凍結身分欄位 / 459 | 57 | 64 |
+| 至少三位直接研究夥伴的名稱 / 436 | 82 | 89 |
+| 高風險補充 / 10 | 10 | 10 |
+| 至少三項產品對照，排除來源差異 / 459 | 22 | 23 |
+
+[18 席研究變動](architecture/atc3/product-114-r6.json)中新增八席，取得七份仿單。累計 97 份收件、164 項對照、12 項來源差異、15 項暫停。[逐席紀錄](architecture/atc3/product-114-r6-review.json)保留研究條件。資料凍結後的品項狀態另行查核。
+
+- 同名不同產品仍分席。Chloramphenicol 膠囊 A024390100 已註銷且無仿單連結，須核對生效日期。點眼液 AC44483421 沒有特定交互作用資訊，需查成分拼字。兩者均不沿用[兒科靜脈研究](https://pubmed.ncbi.nlm.nih.gov/7177912/)推定產品效應。[另一研究](https://pubmed.ncbi.nlm.nih.gov/3789791/)提及 acetaminophen 相關文獻不一致，待找出原始比較研究，未納入本輪。
+- BC27029100 的三項對照來自[同一篇文章](https://pubmed.ncbi.nlm.nih.gov/22445438/)中的不同併藥組。台灣單方每錠 2 mg，試驗為 dienogest 3 mg 加 estradiol valerate 2 mg。保留分析物及複方限制，無法以算術比例推定單方劑量反應。
+- [Dicloxacillin 研究](https://pubmed.ncbi.nlm.nih.gov/39160000/)中的 amoxicillin 為比較藥，未建立兩者併用的配對。Dabigatran AUC 兩個時間點的區間均跨 1，保留方向未定。[Glipizide 試驗](https://pubmed.ncbi.nlm.nih.gov/1988239/)只有早期暴露升高，不能依此推算全程變化。
+- AB46283100 的第 7 節明列 domperidone 併用禁忌。[人體研究](https://pubmed.ncbi.nlm.nih.gov/22418831/)測量藥物暴露與泌乳激素反應，不能據此估算心律不整事件率。AB339471G0 仿單對全身性 azole 的類別警示不重複計為具名研究對照。
+
+沿用前面程序指定 `--through 20261231-r6`。離線重播及精確健保碼查詢如下。
+
+```sh
+python scripts/atc3_triage.py docs/architecture/atc3/progress-114-r6.json .cache/atc3 /tmp/triage-r6.json
+python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/product-r6.json --batch r6
+python scripts/atc3_product_evidence.py lookup A024390100
+python scripts/atc3_product_evidence.py lookup BC27029100
+```

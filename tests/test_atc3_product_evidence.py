@@ -540,3 +540,46 @@ def test_r5b_preserves_title_flags_and_distinguishes_sections():
     bad["seats"]["H01B-1"]["withheld"]["loperamide"]["pmids"] = ["7228994"]
     with pytest.raises(ValueError, match="product stop"):
         M["extend_review"](bad, batch="r5b")
+
+
+def test_r6_retains_cancelled_exemplar_and_separates_eye_and_systemic_exposure():
+    _, index_path, notes_path = M["locations"]("r6")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "r6") == M["read"](index_path)
+    index, notes = M["extend_review"](M["read"](notes_path), batch="r6")
+    assert index["snapshot"] == load_graph("20261231-r6").snapshot
+    rows = list(notes["seats"].values())
+    assert (
+        len(rows) == 100
+        and sum(len(v["captures"]) for v in index["records"].values()) == 97
+    )
+    assert sum(len(v["pairs"]) for v in rows) == 164
+    assert sum(len(v["pairs"]) >= 3 for v in rows) == 26
+    assert (
+        sum(
+            sum(p["status"] != "source_difference" for p in v["pairs"].values()) >= 3
+            for v in rows
+        )
+        == 23
+    )
+    capsule = M["lookup"]("A024390100")
+    assert capsule["registry_warnings"] == ["已註銷"] and not capsule["sources"]
+    eye = M["lookup"]("AC44483421")
+    assert eye["route"] == "ophthalmic" and not eye["pairs"]
+    assert not eye["clinical_transfer"] and not capsule["clinical_transfer"]
+    assert not M["lookup"]("AC39429345")["pairs"]
+    assert M["lookup"]("A020455100")["sources"][0]["scope"] == "no_interaction_heading"
+    altered = M["read"](notes_path)
+    altered["seats"]["M02A-3"]["route"] = "ophthalmic"
+    with pytest.raises(ValueError, match="Invalid stop"):
+        M["extend_review"](altered, batch="r6")
+
+
+def test_r6_single_product_retains_combination_study_limits():
+    result = M["lookup"]("BC27029100")
+    assert len(result["pairs"]) == 3 and not result["clinical_transfer"]
+    for pair in result["pairs"].values():
+        assert pair["status"] == "different_conditions"
+        assert "複方" in pair["limits"] and pair["pmids"] == ["22445438"]
+    assert "禁忌" in M["lookup"]("AB46283100")["pairs"]["domperidone"]["limits"]
+    assert "itraconazole" not in M["lookup"]("AB339471G0")["pairs"]

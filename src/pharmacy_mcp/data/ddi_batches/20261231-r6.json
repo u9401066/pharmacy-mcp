@@ -1,0 +1,1022 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-r6",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "J01B-1": {
+      "query": "\"chloramphenicol\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "3772676",
+        "727733",
+        "7338642",
+        "3789791",
+        "699481",
+        "7177912",
+        "7079030",
+        "15358222",
+        "3181196",
+        "6662841",
+        "3674933",
+        "3566335",
+        "2264572",
+        "12421465",
+        "476439"
+      ],
+      "total": 91,
+      "warnings": []
+    },
+    "M02A-2": {
+      "query": "\"piroxicam\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "1726487",
+        "21858171",
+        "6493354",
+        "4028961",
+        "3396462",
+        "21858200",
+        "3490574",
+        "6861813",
+        "7788170",
+        "89124",
+        "28411076",
+        "11577945",
+        "3488542",
+        "1982764",
+        "24301077"
+      ],
+      "total": 41,
+      "warnings": []
+    },
+    "G03D-0": {
+      "query": "\"dienogest\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "23116217",
+        "22445438"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "A03F-1": {
+      "query": "\"domperidone\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "1683559",
+        "3327930",
+        "2060557",
+        "25029082",
+        "19575604",
+        "22418831",
+        "19094160",
+        "16309808",
+        "17578485",
+        "10099042",
+        "26098410",
+        "7307290",
+        "24641107",
+        "6529536",
+        "18397438"
+      ],
+      "total": 29,
+      "warnings": []
+    },
+    "J01C-1": {
+      "query": "\"dicloxacillin\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "29105855",
+        "29504695",
+        "6893599",
+        "8968452",
+        "41630535",
+        "15054148",
+        "37021780",
+        "6726610",
+        "3505843",
+        "18576903",
+        "6619039",
+        "28255602",
+        "39160000",
+        "4436958",
+        "248066"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "A05A-0": {
+      "query": "\"ursodeoxycholic acid\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "26505529",
+        "34782703",
+        "15289960",
+        "18157519",
+        "12746684",
+        "15114045",
+        "16432164",
+        "9754904",
+        "25804040",
+        "25138679",
+        "15918519",
+        "8325607",
+        "42562340",
+        "10075964",
+        "7234028"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "A02A-2": {
+      "query": "\"magnesium hydroxide\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "3266151",
+        "1623912",
+        "2610502",
+        "1988239",
+        "14679326",
+        "18355422",
+        "892951",
+        "36943038",
+        "17374735",
+        "6613216",
+        "6692764",
+        "4386689",
+        "10577290"
+      ],
+      "total": 13,
+      "warnings": []
+    },
+    "C02K-0": {
+      "query": "\"riociguat\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "24657506",
+        "31619082",
+        "20801938",
+        "30101825",
+        "31552642",
+        "43235479",
+        "42023995"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "7177912": {
+      "pmid": "7177912",
+      "title": "Pharmacologic interactions among chloramphenicol, phenytoin and phenobarbital.",
+      "year": "1982",
+      "doi": "10.1097/00006454-198207000-00008",
+      "abstract_sha256": "3f6c15bdb4d58433a0952a0550848248c15d6fd90fbe95ff17508d84dd1a4fe0"
+    },
+    "12421465": {
+      "pmid": "12421465",
+      "title": "Interaction of chloramphenicol and the calcineurin inhibitors in renal transplant recipients.",
+      "year": "2002",
+      "doi": "10.1034/j.1399-3062.2002.t01-3-02001.x",
+      "abstract_sha256": "b5610c7045fbe6b9b865a15657b5c7a94090ba5f8c48ac6d7bfdea763a6626f4"
+    },
+    "7788170": {
+      "pmid": "7788170",
+      "title": "Total and free methotrexate pharmacokinetics, with and without piroxicam, in rheumatoid arthritis patients.",
+      "year": "1995",
+      "doi": "10.1093/rheumatology/34.5.421",
+      "abstract_sha256": "e1ccdc736db89a0dee84f2166515b70eebe5af9a9d1abf197c18587c4db5e6ec"
+    },
+    "89124": {
+      "pmid": "89124",
+      "title": "Piroxicam pharmacokinetics in man: aspirin and antacid interaction studies.",
+      "year": "1979",
+      "doi": "10.1002/j.1552-4604.1979.tb02480.x",
+      "abstract_sha256": "d6170a23243e2b4daee87b8c51e0d57de5413c7ca366d01d191a8858001e9f4e"
+    },
+    "3488542": {
+      "pmid": "3488542",
+      "title": "The effect of cimetidine on serum concentrations of piroxicam.",
+      "year": "1986",
+      "doi": "10.1002/j.1875-9114.1986.tb03464.x",
+      "abstract_sha256": "2a7e605fc967e319a543070f97e0acae084a3bb74b9962e030b845f59230b93c"
+    },
+    "22445438": {
+      "pmid": "22445438",
+      "title": "Evaluation of the effects of rifampicin, ketoconazole and erythromycin on the steady-state pharmacokinetics of the components of a novel oral contraceptive containing estradiol valerate and dienogest in healthy postmenopausal women.",
+      "year": "2012",
+      "doi": "10.1016/j.contraception.2012.01.010",
+      "abstract_sha256": "fb762d491c06bfc6a87822ed247ad066af5fda5655d5715d1c5fc112f86de228"
+    },
+    "22418831": {
+      "pmid": "22418831",
+      "title": "Itraconazole and domperidone: a placebo-controlled drug interaction study.",
+      "year": "2012",
+      "doi": "10.1007/s00228-012-1258-x",
+      "abstract_sha256": "41c311c1c9b321f13e19cceb8b91faf274101aa83c51f0bd96d48d8ae9495433"
+    },
+    "17578485": {
+      "pmid": "17578485",
+      "title": "Comparison of pramipexole with and without domperidone co-administration on alertness, autonomic, and endocrine functions in healthy volunteers.",
+      "year": "2007",
+      "doi": "10.1111/j.1365-2125.2007.02938.x",
+      "abstract_sha256": "8076a1f9e34891c2848613e646ddd3ea54300faacd5f44f8c255c166d5ab5025",
+      "pmcid": "PMC2203276"
+    },
+    "10099042": {
+      "pmid": "10099042",
+      "title": "Metoclopramide and domperidone block the antihypertensive effect of bromocriptine in hypertensive patients.",
+      "year": "1998",
+      "doi": "10.1097/00045391-199803000-00005",
+      "abstract_sha256": "d182a85344de17c5758664b825063b28a863504b0f01ac34e4c4f1e012c32576"
+    },
+    "18576903": {
+      "pmid": "18576903",
+      "title": "Lack of effect of P-glycoprotein inhibition on renal clearance of dicloxacillin in patients with cystic fibrosis.",
+      "year": "2008",
+      "doi": "10.1592/phco.28.7.883",
+      "abstract_sha256": "7c9d3185aa8bb5e2803d9f68e2c218b14d4cb9be5d4c3b44acccbd3bbf20d66b"
+    },
+    "6726610": {
+      "pmid": "6726610",
+      "title": "Comparative pharmacokinetics of dicloxacillin and ampicillin between individual and combined doses.",
+      "year": "1984",
+      "doi": "10.1248/bpb1978.7.33",
+      "abstract_sha256": "10b4865bfbe46246bc9547d1b032de94f51018784b1ad317f953f653fe9eeee7"
+    },
+    "39160000": {
+      "pmid": "39160000",
+      "title": "Dicloxacillin is an inducer of intestinal P-glycoprotein but neither dicloxacillin nor flucloxacillin increases the risk of stroke/systemic embolism in direct oral anticoagulant users.",
+      "year": "2024",
+      "doi": "10.1111/bcp.16190",
+      "abstract_sha256": "584b2bc02ded38a7024ff07ab822f43de79291ae87d36d19350a0fd574602758",
+      "pmcid": "PMC11602906"
+    },
+    "18157519": {
+      "pmid": "18157519",
+      "title": "Effects of ursodeoxycholic acid on the pharmacokinetics and pharmacodynamics of intravenous and oral midazolam in healthy volunteers.",
+      "year": "2008",
+      "doi": "10.1007/s00210-007-0217-z",
+      "abstract_sha256": "07afbf7527ebe61e13406b73d74c0896a679bfa6cc3289e5d37e47dd8fe47653"
+    },
+    "25138679": {
+      "pmid": "25138679",
+      "title": "Ursodeoxycholic acid, an inhibitor of hepatocyte nuclear factor 1α, did not increase the systemic exposure of pitavastatin.",
+      "year": "2014",
+      "doi": "10.5414/CP201849",
+      "abstract_sha256": "712abf3b9bcf69867c20cdaa14aafe420ebc2db27e9928f52470f96f7e49da78"
+    },
+    "15289960": {
+      "pmid": "15289960",
+      "title": "Ursodeoxycholic acid does not affect ethinylestradiol bioavailability in women taking oral contraceptives.",
+      "year": "2004",
+      "doi": "10.1007/s00228-004-0796-2",
+      "abstract_sha256": "208be7fc6243e140af0ceec8af65c652b2012bf68a97dc68597d2c18964d6b99"
+    },
+    "1988239": {
+      "pmid": "1988239",
+      "title": "Enhancement of absorption and effect of glipizide by magnesium hydroxide.",
+      "year": "1991",
+      "doi": "10.1038/clpt.1991.7",
+      "abstract_sha256": "ea2be6ed63a442143fce92e59f262e28a619d801e4152906135bdb520c564acf"
+    },
+    "1623912": {
+      "pmid": "1623912",
+      "title": "Effect of magnesium hydroxide on the absorption and efficacy of tolbutamide and chlorpropamide.",
+      "year": "1992",
+      "doi": "10.1007/BF00265936",
+      "abstract_sha256": "7756aa671130d4c6e09328e9173d1688c8b81cdadf9afdf52edabcf49be3b416"
+    },
+    "3266151": {
+      "pmid": "3266151",
+      "title": "Effect of magnesium hydroxide on the absorption of tolfenamic and mefenamic acids.",
+      "year": "1988",
+      "doi": "10.1007/BF00558244",
+      "abstract_sha256": "12ba161383951b541b7d2196d79a8daeae3ba5a18dda0d19a4e4ed6f565402ab"
+    },
+    "20801938": {
+      "pmid": "20801938",
+      "title": "Riociguat (BAY 63-2521) and warfarin: a pharmacodynamic and pharmacokinetic interaction study.",
+      "year": "2011",
+      "doi": "10.1177/0091270010378119",
+      "abstract_sha256": "0abb26bf9d420163d4bd1ef0cb151aff8cfbb09e44b527125cab36d37fe5958e"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "phenytoin",
+        "chloramphenicol"
+      ],
+      "searches": [
+        "J01B-1"
+      ],
+      "findings": [
+        {
+          "pmid": "7177912",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "peak bioactive chloramphenicol",
+          "direction": "increased",
+          "observation": "34 名嬰幼兒及兒童接受靜脈 chloramphenicol succinate 每次 25 mg/kg。併 phenytoin 的六名平均峰值 41.7 µg/mL，單用 17 名為 25.3。另五名半衰期不確定。組間比較不能單獨證明機制或推至外用。",
+          "pathways": [],
+          "measurements": {
+            "combined_n": 6.0,
+            "alone_n": 17.0,
+            "peak_combined_ug_ml": 41.7,
+            "peak_alone_ug_ml": 25.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "phenobarbital",
+        "chloramphenicol"
+      ],
+      "searches": [
+        "J01B-1"
+      ],
+      "findings": [
+        {
+          "pmid": "7177912",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "peak and trough bioactive chloramphenicol",
+          "direction": "decreased",
+          "observation": "同一兒科研究的獨立組別。靜脈 chloramphenicol succinate 每次 25 mg/kg，併 phenobarbital 六名的峰及谷值 16.6、7.5 µg/mL，單用 17 名為 25.3、13.4。未量測酵素誘導。",
+          "pathways": [],
+          "measurements": {
+            "combined_n": 6.0,
+            "alone_n": 17.0,
+            "peak_combined_ug_ml": 16.6,
+            "trough_combined_ug_ml": 7.5,
+            "peak_alone_ug_ml": 25.3,
+            "trough_alone_ug_ml": 13.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "chloramphenicol",
+        "tacrolimus"
+      ],
+      "searches": [
+        "J01B-1"
+      ],
+      "findings": [
+        {
+          "pmid": "12421465",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "daily tacrolimus trough in transplant recipients",
+          "direction": "increased",
+          "observation": "移植受者回溯藥動學紀錄中三人共五療程。相對基線第二天谷濃度增加 99%，第五天增加 191%，整體變異數分析 P=0.001。重複療程非獨立個案，不能由此判定抑制途徑。",
+          "pathways": [],
+          "measurements": {
+            "n": 3.0,
+            "courses": 5.0,
+            "day2_increase_pct": 99.0,
+            "day5_increase_pct": 191.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "chloramphenicol",
+        "cyclosporine"
+      ],
+      "searches": [
+        "J01B-1"
+      ],
+      "findings": [
+        {
+          "pmid": "12421465",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "overall change in cyclosporine trough",
+          "direction": "no_significant_change",
+          "observation": "移植受者回溯藥動學紀錄中另三人共六療程。第四天平均谷濃度最大升幅 41.3%，整體變異數分析未達顯著。小樣本與重複療程不能排除影響，亦未證實代謝途徑。",
+          "pathways": [],
+          "measurements": {
+            "n": 3.0,
+            "courses": 6.0,
+            "day4_increase_pct": 41.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "piroxicam",
+        "methotrexate"
+      ],
+      "searches": [
+        "M02A-2"
+      ],
+      "findings": [
+        {
+          "pmid": "7788170",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "total peak versus total and free clearance",
+          "direction": "mixed",
+          "observation": "20 名類風濕關節炎患者每週 methotrexate 10 mg。合用時總濃度觀測峰值較低，總與游離清除率為 8.0、13.7 L/h，與未合用相比清除及 AUC 均未見顯著差異。不可推至腫瘤高劑量。",
+          "pathways": [],
+          "measurements": {
+            "n": 20.0,
+            "weekly_mg": 10.0,
+            "total_clearance_l_h": 8.0,
+            "free_clearance_l_h": 13.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aspirin",
+        "piroxicam"
+      ],
+      "searches": [
+        "M02A-2"
+      ],
+      "findings": [
+        {
+          "pmid": "89124",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral piroxicam absorption and disposition",
+          "direction": "no_significant_change",
+          "observation": "單次與多次口服研究報告 aspirin 未改變 piroxicam 吸收與處置，水楊酸濃度亦未見影響。摘要只提供整體半衰期約 45 小時，未列組間估值與人數。未檢驗出血或外用途徑。",
+          "pathways": [],
+          "measurements": {
+            "overall_half_life_h_approx": 45.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "piroxicam"
+      ],
+      "searches": [
+        "M02A-2"
+      ],
+      "findings": [
+        {
+          "pmid": "3488542",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral piroxicam AUC",
+          "direction": "increased",
+          "observation": "十名健康男性第 1 及 15 天單次口服 piroxicam 20 mg。第二次前服 cimetidine 300 mg 每日四次七天，平均 AUC 增加 15%，達統計顯著，作者評估幅度小。未證實特定酵素機制。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "auc_increase_pct": 15.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "dienogest"
+      ],
+      "searches": [
+        "G03D-0"
+      ],
+      "findings": [
+        {
+          "pmid": "22445438",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "dienogest peak and AUC0-24 in oral combination",
+          "direction": "decreased",
+          "observation": "16 名健康停經女性口服 estradiol valerate 2 mg 加 dienogest 3 mg。第 12 至 16 天併 rifampin 600 mg，第 17 與 11 天比較。dienogest 峰值比 0.48、AUC0–24 比 0.17，符合 CYP3A4 調節。不能將另一分析物 estradiol 的結果視為單方測試或推定避孕效果。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 16.0,
+            "cmax_ratio": 0.48,
+            "auc0_24_ratio": 0.17
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketoconazole",
+        "dienogest"
+      ],
+      "searches": [
+        "G03D-0"
+      ],
+      "findings": [
+        {
+          "pmid": "22445438",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "dienogest peak and AUC0-24 in oral combination",
+          "direction": "increased",
+          "observation": "12 名健康停經女性口服 estradiol valerate 2 mg 加 dienogest 3 mg。第 8 至 14 天併 ketoconazole 400 mg，對照第 7 天。dienogest 峰值比 1.94、AUC0–24 比 2.86，符合 CYP3A4 調節。不能將另一分析物 estradiol 的結果視為單方測試或推定避孕效果。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "cmax_ratio": 1.94,
+            "auc0_24_ratio": 2.86
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "erythromycin",
+        "dienogest"
+      ],
+      "searches": [
+        "G03D-0"
+      ],
+      "findings": [
+        {
+          "pmid": "22445438",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "dienogest peak and AUC0-24 in oral combination",
+          "direction": "increased",
+          "observation": "12 名健康停經女性口服 estradiol valerate 2 mg 加 dienogest 3 mg。第 8 至 14 天併 erythromycin 500 mg 每日三次，對照第 7 天。dienogest 峰值比 1.33、AUC0–24 比 1.62，符合 CYP3A4 調節。不能將另一分析物 estradiol 的結果視為單方測試或推定避孕效果。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "cmax_ratio": 1.33,
+            "auc0_24_ratio": 1.62
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "domperidone"
+      ],
+      "searches": [
+        "A03F-1"
+      ],
+      "findings": [
+        {
+          "pmid": "22418831",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "domperidone exposure versus prolactin response",
+          "direction": "mixed",
+          "observation": "15 名健康人雙盲交叉。itraconazole 200 mg 每日一次五天，第五天口服 domperidone 20 mg。AUC∞、峰值分別為 3.2、2.7 倍，半衰期、中樞及泌乳激素反應未見顯著變化。可能抑制 CYP3A 或 MDR1 首渡清除，未判定心律風險。",
+          "pathways": [
+            "CYP3A",
+            "MDR1"
+          ],
+          "measurements": {
+            "n": 15.0,
+            "aucinf_ratio": 3.2,
+            "cmax_ratio": 2.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "domperidone",
+        "pramipexole"
+      ],
+      "searches": [
+        "A03F-1"
+      ],
+      "findings": [
+        {
+          "pmid": "17578485",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "pupillary effects and alertness",
+          "direction": "mixed",
+          "observation": "16 名男性四期雙盲研究，pramipexole 0.5 mg 單用及併 domperidone 40 mg 的清醒度相對安慰劑分別低 15.75、11.84 mm。部分瞳孔效應減弱，提示 D2 拮抗。兩個安慰劑差值不能視為直接比較。",
+          "pathways": [
+            "D2"
+          ],
+          "measurements": {
+            "n": 16.0,
+            "alone_vas_vs_placebo_mm": -15.75,
+            "combined_vas_vs_placebo_mm": -11.84
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "domperidone",
+        "bromocriptine"
+      ],
+      "searches": [
+        "A03F-1"
+      ],
+      "findings": [
+        {
+          "pmid": "10099042",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "acute blood pressure response",
+          "direction": "inhibited",
+          "observation": "高血壓患者中八人先用 domperidone 每日 30 mg 一週再口服 bromocriptine 2.5 mg。六小時觀察顯示降壓、醛固酮與腎素活性效應逆轉，支持 D2 拮抗。另組 metoclopramide 非共同暴露。",
+          "pathways": [
+            "D2"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "daily_mg": 30.0,
+            "bromocriptine_mg": 2.5,
+            "hours": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "probenecid",
+        "dicloxacillin"
+      ],
+      "searches": [
+        "J01C-1"
+      ],
+      "findings": [
+        {
+          "pmid": "18576903",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "renal clearance of dicloxacillin",
+          "direction": "decreased",
+          "observation": "11 名囊性纖維化患者與 11 名健康人三期交叉。單次口服 dicloxacillin 500 mg，追蹤六小時，兩群中併 probenecid 1 g 顯著降低腎清除率，支持抑制有機陰離子轉運。",
+          "pathways": [],
+          "measurements": {
+            "cf_n": 11.0,
+            "healthy_n": 11.0,
+            "dicloxacillin_mg": 500.0,
+            "probenecid_g": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cyclosporine",
+        "dicloxacillin"
+      ],
+      "searches": [
+        "J01C-1"
+      ],
+      "findings": [
+        {
+          "pmid": "18576903",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "renal clearance of dicloxacillin",
+          "direction": "no_significant_change",
+          "observation": "11 名囊性纖維化患者與 11 名健康人三期交叉。單次口服 dicloxacillin 500 mg，追蹤六小時，兩群中併 cyclosporine 5 mg/kg 未顯著改變腎清除率，不能認定 P-gp 是限速步驟。",
+          "pathways": [],
+          "measurements": {
+            "cf_n": 11.0,
+            "healthy_n": 11.0,
+            "dicloxacillin_mg": 500.0,
+            "cyclosporine_mg_kg": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dicloxacillin",
+        "ampicillin"
+      ],
+      "searches": [
+        "J01C-1"
+      ],
+      "findings": [
+        {
+          "pmid": "6726610",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "urinary ampicillin metabolite profile",
+          "direction": "mixed",
+          "observation": "人體單用與併用尿液研究顯示 ampicillin 轉為 penicilloic acid 與後續代謝受抑，總排泄比例與平均滯留時間近似。反向 dicloxacillin 排泄無顯著變化。摘要未報人數、劑量與組間數值，需查原表。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dicloxacillin",
+        "dabigatran"
+      ],
+      "searches": [
+        "J01C-1"
+      ],
+      "findings": [
+        {
+          "pmid": "39160000",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral dabigatran exposure point estimates",
+          "direction": "undetermined",
+          "observation": "隨機交叉試驗第 10、28 天 dabigatran AUC 幾何平均比分別 0.67（95% CI 0.42–1.1）、0.72（0.39–1.4）。點估計偏低且兩區間含 1。腸道 P-gp 誘導為候選機制，另組整體 DOAC 使用者登錄結果無法確定單藥事件風險。",
+          "pathways": [
+            "P-gp"
+          ],
+          "measurements": {
+            "day10_ratio": 0.67,
+            "day10_ci95_low": 0.42,
+            "day10_ci95_high": 1.1,
+            "day28_ratio": 0.72,
+            "day28_ci95_low": 0.39,
+            "day28_ci95_high": 1.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ursodeoxycholic acid",
+        "midazolam"
+      ],
+      "searches": [
+        "A05A-0"
+      ],
+      "findings": [
+        {
+          "pmid": "18157519",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "IV and oral midazolam PK and PD",
+          "direction": "no_significant_change",
+          "observation": "14 名健康人交叉研究，ursodeoxycholic acid 每日 300 mg 九天。第八天靜脈 midazolam 5 µg/kg、第九天口服 15 µg/kg，藥動與藥效參數均未見改變。此條件不支持腸或肝 CYP3A 誘導。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "n": 14.0,
+            "days": 9.0,
+            "iv_ug_kg": 5.0,
+            "oral_ug_kg": 15.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ursodeoxycholic acid",
+        "pitavastatin"
+      ],
+      "searches": [
+        "A05A-0"
+      ],
+      "findings": [
+        {
+          "pmid": "25138679",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "pitavastatin pharmacokinetics",
+          "direction": "no_significant_change",
+          "observation": "13 名健康人單次 pitavastatin 2 mg。先用 ursodeoxycholic acid 每日 600 mg 共 14 天後峰值 48.6 ng/mL，對照 42.4，母藥及內酯整體藥動參數無顯著差異。未支持由 HNF1α 抑制及 OATP1B1 表達下降推算暴露上升。",
+          "pathways": [
+            "OATP1B1"
+          ],
+          "measurements": {
+            "n": 13.0,
+            "treated_peak_ng_ml": 48.6,
+            "control_peak_ng_ml": 42.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ursodeoxycholic acid",
+        "ethinylestradiol"
+      ],
+      "searches": [
+        "A05A-0"
+      ],
+      "findings": [
+        {
+          "pmid": "15289960",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ethinylestradiol AUC in combination pill",
+          "direction": "no_significant_change",
+          "observation": "八名健康女性雙盲交叉，口服 ethinylestradiol 30 µg 加 gestodene 75 µg，併 ursodeoxycholic acid 每日 8–10 mg/kg 或安慰劑 21 天。AUC 比 1.1（90% CI 0.8–1.5），峰值比 1.2（1.0–1.4）。作者未見生體可用率改變，區間寬，無法確認等效或避孕成功率。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "auc_ratio": 1.1,
+            "auc_ci90_low": 0.8,
+            "auc_ci90_high": 1.5,
+            "cmax_ratio": 1.2,
+            "cmax_ci90_low": 1.0,
+            "cmax_ci90_high": 1.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "magnesium hydroxide",
+        "glipizide"
+      ],
+      "searches": [
+        "A02A-2"
+      ],
+      "findings": [
+        {
+          "pmid": "1988239",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "early glipizide absorption and insulin response",
+          "direction": "increased",
+          "observation": "八人空腹交叉，glipizide 5 mg 併氫氧化鎂 850 mg，前半小時及首小時 AUC 分別增加 180% 與 69%，前半小時胰島素增量面積增加 85%。吸收加快，但總 AUC 及峰值未變。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "auc0_30min_increase_pct": 180.0,
+            "auc0_1h_increase_pct": 69.0,
+            "insulin_area_increase_pct": 85.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "magnesium hydroxide",
+        "tolbutamide"
+      ],
+      "searches": [
+        "A02A-2"
+      ],
+      "findings": [
+        {
+          "pmid": "1623912",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "early tolbutamide absorption and insulin response",
+          "direction": "increased",
+          "observation": "16 人空腹平行試驗，tolbutamide 500 mg 併氫氧化鎂 850 mg 或水，首小時及前兩小時 AUC 分別為 5、2.5 倍，最大胰島素反應為四倍。早期吸收增加，總 AUC 與峰值無顯著變化。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "auc0_1h_ratio": 5.0,
+            "auc0_2h_ratio": 2.5,
+            "peak_insulin_ratio": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "magnesium hydroxide",
+        "chlorpropamide"
+      ],
+      "searches": [
+        "A02A-2"
+      ],
+      "findings": [
+        {
+          "pmid": "1623912",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "glucose and insulin responses",
+          "direction": "no_significant_change",
+          "observation": "另 16 人空腹平行試驗，chlorpropamide 250 mg 併氫氧化鎂 850 mg 或水，吸收僅有加快趨勢，血糖及胰島素反應未見影響，不能移用同文 tolbutamide 的倍數。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "chlorpropamide_mg": 250.0,
+            "magnesium_hydroxide_mg": 850.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "magnesium hydroxide",
+        "mefenamic acid"
+      ],
+      "searches": [
+        "A02A-2"
+      ],
+      "findings": [
+        {
+          "pmid": "3266151",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "mefenamic acid AUC0-1h",
+          "direction": "increased",
+          "observation": "六人交叉，口服 mefenamic acid 500 mg 後立即用氫氧化鎂 85、425 或 1700 mg 或水。首小時 AUC 最高為 3 倍，總生體可用率僅略升。摘要截斷，需查各劑量原表，不能移至含鋁複方。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "fenamate_mg": 500.0,
+            "max_auc0_1h_ratio": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "magnesium hydroxide",
+        "tolfenamic acid"
+      ],
+      "searches": [
+        "A02A-2"
+      ],
+      "findings": [
+        {
+          "pmid": "3266151",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "tolfenamic acid AUC0-1h",
+          "direction": "increased",
+          "observation": "六人交叉，口服 tolfenamic acid 400 mg 後立即用氫氧化鎂 85、425 或 1700 mg 或水。首小時 AUC 最高為 7 倍，總生體可用率僅略升。摘要截斷，需查各劑量原表，不能移至含鋁複方。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "fenamate_mg": 400.0,
+            "max_auc0_1h_ratio": 7.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "riociguat",
+        "warfarin"
+      ],
+      "searches": [
+        "C02K-0"
+      ],
+      "findings": [
+        {
+          "pmid": "20801938",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "warfarin response versus reverse riociguat peak",
+          "direction": "mixed",
+          "observation": "雙盲交叉研究納入 30 人，22 人可作藥動與藥效分析。riociguat 2.5 mg 每日三次十天，第七天單次 warfarin sodium 25 mg。凝血酶原時間、第七因子活性及 warfarin 藥動未見影響，反向 riociguat 峰值下降 16%。不外推長期出血風險。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 30.0,
+            "analyzed": 22.0,
+            "reverse_peak_decrease_pct": 16.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

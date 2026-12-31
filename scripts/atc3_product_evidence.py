@@ -28,8 +28,8 @@ RECHECK = ROOT / "source-recheck-q3b.json"
 RECEIPTS = ROOT / "q3-receipts.json"
 
 
-PREVIOUS = {"r3": "r2", "r4": "r3", "r5b": "r4"}
-LATEST = "r5b"
+PREVIOUS = {"r3": "r2", "r4": "r3", "r5b": "r4", "r6": "r5b"}
+LATEST = "r6"
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -620,8 +620,17 @@ def extend_review(document, cache=None, batch="r2"):
                 <= case.keys()
                 <= {"pairs", "next_step", "route", "withheld"}
                 or case["route"]
-                not in ("pending", "topical", "oral", "injection", "inhaled", "vaginal")
+                not in (
+                    "pending",
+                    "topical",
+                    "oral",
+                    "injection",
+                    "inhaled",
+                    "vaginal",
+                    "ophthalmic",
+                )
                 or (case["route"] == "vaginal" and row["form"] != "栓劑")
+                or (case["route"] == "ophthalmic" and row["form"] != "點眼液劑")
                 or (not row["permit"] and case["route"] != "pending")
             ):
                 raise ValueError("Invalid stop")
@@ -725,6 +734,9 @@ def lookup(code):
         "ingredient": item["ingredient"],
         "code": code,
         "identity": item["identity"],
+        "registry_warnings": read(ROOT / "identity-114.json")["exemplars"][code].get(
+            "cancelled", []
+        ),
         "study_urls": {
             partner: f"https://pubmed.ncbi.nlm.nih.gov/{link['pmid']}/"
             for partner, link in review["pairs"].items()

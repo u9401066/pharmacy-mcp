@@ -1,0 +1,125 @@
+{
+  "index_sha256": "df4ab5f8a78f2d58081bc52bc13f71a777730fbb9b326de8a87ab3925fe2f397",
+  "prior_sha256": "b8c2db2115ccc800ba998efce87dbe64d8838d72f274b65bfa7075f93e8c8d87",
+  "seats": {
+    "A02A-3": {
+      "route": "oral",
+      "next_step": "此版第 7 節是儲存條件。第 3 節有一般併藥注意事項。查同劑量 300 mg 錠劑的特定夥伴資料，不能直接套用 850 mg 研究。",
+      "pairs": {}
+    },
+    "A03F-2": {
+      "code": "AB339471G0",
+      "permit": "衛署藥製字第033947號",
+      "form": "錠劑",
+      "ingredient": "DOMPERIDONE 10 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、引用版次、研究製劑與給藥條件。",
+      "locator": "7",
+      "sha256": "c5c6ed1a2cb893731f9cf91c9ba11dcdef38b38e4676678d211cea68d7f4241c",
+      "section_sha256": "27d9de3e834090333b0a087cfabd44e606d452e76ebe71955f26fd4d54052e42",
+      "pairs": {
+        "bromocriptine": {
+          "pmid": "10099042",
+          "pmids": [
+            "10099042"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單說明周邊消化道副作用可能受抑，未述高血壓的降壓幅度。研究觀察八人用 domperidone 一週後對 bromocriptine 降壓及腎素效應的影響。終點不同，不能藉此判斷中樞反應。",
+          "locator": "7",
+          "section_sha256": "27d9de3e834090333b0a087cfabd44e606d452e76ebe71955f26fd4d54052e42"
+        }
+      }
+    },
+    "A05A-1": {
+      "route": "oral",
+      "next_step": "第 7 節尚無資訊，查相同口服製劑與途徑的原始資料。",
+      "pairs": {}
+    },
+    "G03D-1": {
+      "code": "BC27029100",
+      "permit": "衛部藥輸字第027029號",
+      "form": "錠劑",
+      "ingredient": "DIENOGEST 2 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、引用版次、研究製劑與給藥條件。",
+      "locator": "7",
+      "sha256": "04b2fa23011418c9e151ca0d3fecc07a211eb877b27359da847aa91361e9defe",
+      "section_sha256": "96d8285e76a31999f6c969afd30a884e1f0ebfffa33e2a5a75dee7fc34004c9b",
+      "pairs": {
+        "rifampin": {
+          "pmid": "22445438",
+          "pmids": [
+            "22445438"
+          ],
+          "status": "different_conditions",
+          "limits": "單方每錠 2 mg 的仿單描述複方試驗中 dienogest AUC 降低 83%。16 人試驗用 estradiol valerate 2 mg 加 dienogest 3 mg，AUC 比 0.17。不能把 estradiol 的降幅或複方劑量移至單方。",
+          "locator": "7",
+          "section_sha256": "96d8285e76a31999f6c969afd30a884e1f0ebfffa33e2a5a75dee7fc34004c9b"
+        },
+        "ketoconazole": {
+          "pmid": "22445438",
+          "pmids": [
+            "22445438"
+          ],
+          "status": "different_conditions",
+          "limits": "單方每錠 2 mg 的仿單記載穩態 AUC 上升，標示 2.9 倍。研究的 12 人組使用 dienogest 3 mg 複方，AUC 比 2.86。保留仿單倍數文字與研究比值，不再加一或推算單方。",
+          "locator": "7",
+          "section_sha256": "96d8285e76a31999f6c969afd30a884e1f0ebfffa33e2a5a75dee7fc34004c9b"
+        },
+        "erythromycin": {
+          "pmid": "22445438",
+          "pmids": [
+            "22445438"
+          ],
+          "status": "different_conditions",
+          "limits": "單方每錠 2 mg 的仿單記載穩態 AUC 上升，標示 1.6 倍。研究的 12 人組使用 dienogest 3 mg 複方，AUC 比 1.62。保留原比值，不推算單方。",
+          "locator": "7",
+          "section_sha256": "96d8285e76a31999f6c969afd30a884e1f0ebfffa33e2a5a75dee7fc34004c9b"
+        }
+      }
+    },
+    "J01B-2": {
+      "route": "pending",
+      "next_step": "TFDA 登記已註銷且沒有仿單連結。保留年度申報代表，查註銷生效日與歷史核准原件，不能推定現售或停產。",
+      "pairs": {}
+    },
+    "J01C-2": {
+      "route": "oral",
+      "next_step": "第 7 節尚無資訊，查口服膠囊同製劑的原始引用。",
+      "pairs": {}
+    },
+    "J02A-1": {
+      "code": "AB46283100",
+      "permit": "衛署藥製字第046283號",
+      "form": "膠囊劑",
+      "ingredient": "ITRACONAZOLE 100 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、引用版次、研究製劑與給藥條件。",
+      "locator": "7",
+      "sha256": "2ca60365f87bb8d7028195bb5f284895f94b232939cd5dd04baf7907b6dc5b58",
+      "section_sha256": "dcf76248394f70f4e342b745a83a43937e83bd33f0afe6bccd7ade4d01b10b53",
+      "pairs": {
+        "domperidone": {
+          "pmid": "22418831",
+          "pmids": [
+            "22418831"
+          ],
+          "status": "direction_only",
+          "limits": "仿單列出 domperidone 峰值與 AUC 上升，以及 itraconazole 治療中和結束後兩週內併用禁忌。15 人試驗峰值 2.7 倍、AUC 3.2 倍。試驗未估計嚴重心律不整或猝死發生率。",
+          "locator": "7",
+          "section_sha256": "dcf76248394f70f4e342b745a83a43937e83bd33f0afe6bccd7ade4d01b10b53"
+        }
+      }
+    },
+    "M02A-3": {
+      "route": "topical",
+      "next_step": "外用凝膠第 7 節尚無資訊。追查皮膚吸收及同途徑暴露，不能從口服研究推定。",
+      "pairs": {}
+    },
+    "S01A-2": {
+      "route": "ophthalmic",
+      "next_step": "點眼液第 7 節尚無資訊。核對第 1 節成分拼字與局部暴露，不沿用靜注兒科或移植患者研究。",
+      "pairs": {}
+    }
+  }
+}
