@@ -1,0 +1,1424 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s14",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s14-flunitrazepam": {
+      "query": "\"flunitrazepam\"[ti] AND (ethanol[ti] OR alcohol[ti] OR midazolam[ti] OR ketoconazole[ti] OR diazepam[ti] OR fluvoxamine[ti] OR amitriptyline[ti] OR propofol[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "8214408",
+        "9161604",
+        "14658",
+        "25076",
+        "37861",
+        "6133412",
+        "8213015",
+        "8822046",
+        "6742538",
+        "3062352",
+        "6108669",
+        "6127040",
+        "6669628",
+        "1632601",
+        "8499208"
+      ],
+      "total": 84,
+      "warnings": []
+    },
+    "s14-cabergoline": {
+      "query": "\"cabergoline\"[ti] AND (clarithromycin[ti] OR erythromycin[ti] OR metoclopramide[ti] OR levodopa[ti] OR domperidone[ti] OR itraconazole[ti] OR ketoconazole[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "12889079",
+        "15197724",
+        "19943118",
+        "3667876",
+        "15730352",
+        "17274039",
+        "20463350",
+        "22525474",
+        "16736238",
+        "16410677",
+        "18704766",
+        "12465083",
+        "8105422",
+        "11261748",
+        "23468128"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "s14-teriparatide": {
+      "query": "\"teriparatide\"[ti] AND (digoxin[ti] OR raloxifene[ti] OR alendronate[ti] OR zoledronic[ti] OR denosumab[ti] OR thiazide[ti] OR hydrochlorothiazide[ti] OR furosemide[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "26144908",
+        "23683600",
+        "24517156",
+        "42133304",
+        "39821342",
+        "41924523",
+        "31419313",
+        "41678248",
+        "27250971",
+        "34849989",
+        "31265071",
+        "18003959",
+        "30146385",
+        "25933031",
+        "12545147"
+      ],
+      "total": 157,
+      "warnings": []
+    },
+    "s14-palonosetron": {
+      "query": "\"palonosetron\"[ti] AND (aprepitant[ti] OR dexamethasone[ti] OR metoclopramide[ti] OR midazolam[ti] OR olanzapine[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "42241642",
+        "37973958",
+        "37276851",
+        "38897969",
+        "40866861",
+        "40876663",
+        "29843509",
+        "27105599",
+        "24317849",
+        "34101934",
+        "17080735",
+        "26087891",
+        "32735029",
+        "22089429",
+        "30022637"
+      ],
+      "total": 114,
+      "warnings": []
+    },
+    "s14-mosapride": {
+      "query": "\"mosapride\"[ti] AND (pantoprazole[ti] OR omeprazole[ti] OR rabeprazole[ti] OR erythromycin[ti] OR lansoprazole[ti] OR esomeprazole[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "12718484",
+        "20653670",
+        "21118395",
+        "23238778",
+        "23053900",
+        "28655420",
+        "15569362",
+        "22548767",
+        "22448810",
+        "19997942",
+        "24957863",
+        "21970660",
+        "29798164",
+        "36149334",
+        "34889556"
+      ],
+      "total": 15,
+      "warnings": []
+    },
+    "s14-taf-pk": {
+      "query": "\"tenofovir alafenamide\"[ti] AND (interaction*[ti] OR effect[ti] OR pharmacokinetics[ti]) AND (healthy[tiab] OR drug-drug[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "34352149",
+        "27216057",
+        "29649076",
+        "30815689",
+        "28369415",
+        "30412360",
+        "28581645",
+        "28971607",
+        "30325567",
+        "37953690",
+        "31031221",
+        "38992893",
+        "37153145",
+        "41328799",
+        "33753329",
+        "30798679",
+        "34992111",
+        "40314683",
+        "37594591",
+        "37890226"
+      ],
+      "total": 21,
+      "warnings": []
+    },
+    "s14-cabergoline-pk": {
+      "query": "cabergoline[tiab] AND (levodopa[ti] OR domperidone[ti] OR octreotide[ti] OR pegvisomant[ti]) AND (add-on[tiab] OR combined[ti] OR adjunct[tiab] OR combination[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "29948930",
+        "22396133",
+        "31274183",
+        "9528195",
+        "22278424",
+        "27448708",
+        "19152032",
+        "20802256",
+        "29361932",
+        "23291436",
+        "28012070",
+        "11261748",
+        "11167922",
+        "21501255",
+        "18445999",
+        "40692146"
+      ],
+      "total": 16,
+      "warnings": []
+    },
+    "s14-azathioprine-pk": {
+      "query": "azathioprine[tiab] AND (mesalamine[tiab] OR mesalazine[tiab] OR sulfasalazine[tiab] OR olsalazine[tiab]) AND (nucleotide*[tiab] OR interaction*[ti] OR metabolite*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "24168842",
+        "23891915",
+        "37418331",
+        "22664938",
+        "33150655",
+        "11856081",
+        "26332308",
+        "24142665",
+        "11600468",
+        "25851563",
+        "17304143",
+        "39753503",
+        "23388543",
+        "18470616"
+      ],
+      "total": 14,
+      "warnings": []
+    },
+    "s14-teriparatide-pk": {
+      "query": "teriparatide[ti] AND (raloxifene[ti] OR zoledronic[ti] OR risedronate[ti] OR estrogen[ti]) AND (combined[tiab] OR combination[tiab] OR concurrent[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "23099796",
+        "20814967",
+        "16234962",
+        "33645201",
+        "33507574",
+        "24619763",
+        "20683883",
+        "36333954"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "s14-flunitrazepam-detail": {
+      "query": "flunitrazepam[ti] AND (flumazenil[ti] OR antagonism[ti] OR reversal[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "2106274",
+        "3565796",
+        "3137026",
+        "2500462",
+        "2510562",
+        "2104987",
+        "1986661",
+        "7637161",
+        "3140561",
+        "3134786",
+        "1837941",
+        "3129969",
+        "2496452",
+        "2512053",
+        "2054692"
+      ],
+      "total": 19,
+      "warnings": []
+    },
+    "s14-octreotide-detail": {
+      "query": "octreotide[ti] AND (glipizide[tiab] OR glibenclamide[tiab] OR glyburide[tiab] OR sulfonylurea[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "8445035",
+        "26025695",
+        "20118140",
+        "42687079",
+        "23827165",
+        "10918104",
+        "23426239",
+        "19712185",
+        "19317242",
+        "11275841",
+        "17229659",
+        "17669721",
+        "17764782",
+        "15139835",
+        "18476935"
+      ],
+      "total": 25,
+      "warnings": []
+    },
+    "s14-octreotide2-detail": {
+      "query": "octreotide[ti] AND (propranolol[ti] OR vasopressin[ti] OR glucagon[ti] OR midodrine[ti]) AND (plus[tiab] OR combination[tiab] OR combined[tiab] OR interaction[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "25644760",
+        "15956066",
+        "15239086",
+        "32243349",
+        "9467537",
+        "17036177",
+        "37622521",
+        "22801062",
+        "19238094",
+        "11246616",
+        "12167118",
+        "18492024",
+        "41472624",
+        "15784036",
+        "11137181"
+      ],
+      "total": 17,
+      "warnings": []
+    },
+    "s14-bimatoprost-detail": {
+      "query": "bimatoprost[ti] AND (combination[ti] OR adjunctive[ti] OR added[ti]) AND (latanoprost[ti] OR brimonidine[ti] OR dorzolamide[ti] OR brinzolamide[ti]) NOT timolol[ti] AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "16709319",
+        "15834081",
+        "21223530"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "s14-tropicamide": {
+      "query": "\"tropicamide\"[ti] AND (phenylephrine[ti] OR atropine[ti] OR cyclopentolate[ti] OR pilocarpine[ti]) AND (placebo[tiab] OR alone[tiab] OR monotherapy[tiab] OR randomized[tiab] OR crossover[tiab] OR efficacy[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "34112149",
+        "38037443",
+        "34146033",
+        "31234691",
+        "15899444",
+        "37797867",
+        "31471864",
+        "34672100",
+        "22998076",
+        "33715382",
+        "9197568",
+        "3777109",
+        "27519933",
+        "3228775",
+        "12580895"
+      ],
+      "total": 30,
+      "warnings": []
+    },
+    "s14-palonosetron-detail": {
+      "query": "palonosetron[ti] AND dexamethasone[ti] AND (alone[tiab] OR monotherapy[tiab]) AND postoperative[ti] AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "21519222"
+      ],
+      "total": 1,
+      "warnings": []
+    },
+    "s14-adapalene-detail": {
+      "query": "adapalene[ti] AND (doxycycline[ti] OR minocycline[ti] OR lymecycline[ti] OR azithromycin[ti] OR nadifloxacin[ti]) AND (alone[tiab] OR monotherapy[tiab] OR vehicle[tiab]) NOT benzoyl[ti] AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "22007904",
+        "23724808",
+        "12963898",
+        "15891249",
+        "17324827"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s14-azelaic-acid": {
+      "query": "\"azelaic acid\"[ti] AND (clindamycin[ti] OR erythromycin[ti] OR benzoyl[ti] OR metronidazole[ti] OR tretinoin[ti]) AND (placebo[tiab] OR alone[tiab] OR monotherapy[tiab] OR randomized[tiab] OR crossover[tiab] OR efficacy[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "20394495",
+        "21612319",
+        "26915831",
+        "32550696",
+        "9737831",
+        "16706244",
+        "10365928",
+        "20645521",
+        "14623704",
+        "40873252"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "s14-clindamycin-detail": {
+      "query": "clindamycin[ti] AND (benzoyl[ti] OR adapalene[ti] OR tretinoin[ti]) AND (monotherapies[tiab] OR monads[tiab] OR alone[ti]) NOT triple[tiab] AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "32020824",
+        "24704684",
+        "22395582",
+        "23377513",
+        "19439881",
+        "11281433",
+        "16384759",
+        "11705253"
+      ],
+      "total": 8,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "8822046": {
+      "pmid": "8822046",
+      "title": "Interaction between erythromycin and the benzodiazepines diazepam and flunitrazepam.",
+      "year": "1996",
+      "doi": "10.1111/j.1600-0773.1996.tb00191.x",
+      "abstract_sha256": "28d04968dd4d752876bed3e15313e325d478a2fffda743698104134a3ab5630c"
+    },
+    "3667876": {
+      "pmid": "3667876",
+      "title": "Inhibition of basal and metoclopramide-induced prolactin release by cabergoline, an extremely long-acting dopaminergic drug.",
+      "year": "1987",
+      "doi": "10.1210/jcem-65-5-1057",
+      "abstract_sha256": "a25508be1d20a3a5e1d62b0b3ebabf651ce428a65ceee22da12a9cb947882733"
+    },
+    "25933031": {
+      "pmid": "25933031",
+      "title": "Comparative Resistance to Teriparatide-Induced Bone Resorption With Denosumab or Alendronate.",
+      "year": "2015",
+      "doi": "10.1210/jc.2015-1541",
+      "abstract_sha256": "531e0dfc0853dcf10cceebf07db78f5906e79b238e566e0e8eca1623aa081c5d",
+      "pmcid": "PMC5393530"
+    },
+    "29843509": {
+      "pmid": "29843509",
+      "title": "Aprepitant in combination with palonosetron for the prevention of postoperative nausea and vomiting in female patients using intravenous patient-controlled analgesia.",
+      "year": "2018",
+      "doi": "10.4097/kja.d.18.00011",
+      "abstract_sha256": "69ecef12f6bfaa4fd63e20ee3f4c650a0fdb87f59e18e98c2bcbf66ae67acd0b",
+      "pmcid": "PMC6283706"
+    },
+    "20653670": {
+      "pmid": "20653670",
+      "title": "Mosapride as an adjunct to lansoprazole for symptom relief of reflux oesophagitis.",
+      "year": "2010",
+      "doi": "10.1111/j.1365-2125.2010.03696.x",
+      "abstract_sha256": "f79426b7f6378cfe31324c64bd8ecfdea0f91471626c42b445f7cfa10f56f47e",
+      "pmcid": "PMC2911547"
+    },
+    "15569362": {
+      "pmid": "15569362",
+      "title": "Comparison of efficacy of pantoprazole alone versus pantoprazole plus mosapride in therapy of gastroesophageal reflux disease: a randomized trial.",
+      "year": "2004",
+      "doi": "10.1111/j.1442-2050.2004.00424.x",
+      "abstract_sha256": "ed3edde9be504aa19786671bd2e4d5ae67f387ab78b76ba2fea0a67c9913aaf9"
+    },
+    "23053900": {
+      "pmid": "23053900",
+      "title": "Effect of mosapride combined with esomeprazole improves esophageal peristaltic function in patients with gastroesophageal reflux disease: a study using high resolution manometry.",
+      "year": "2013",
+      "doi": "10.1007/s10620-012-2430-y",
+      "abstract_sha256": "6fcd36fc6e914bca4ff1733f47b434f3f798bc5ff68e106c665c830ffa56152d"
+    },
+    "24957863": {
+      "pmid": "24957863",
+      "title": "Randomized controlled trial comparing the efficacy of mosapride plus omeprazole combination therapy to omeprazole monotherapy in gastroesophageal reflux disease.",
+      "year": "2014",
+      "doi": "10.1111/1751-2980.12167",
+      "abstract_sha256": "978ead9d108720c7c9ec2a6d5c1131a3b57e92066cbc6d6c123b8bea9f2b153b"
+    },
+    "29649076": {
+      "pmid": "29649076",
+      "title": "Pharmacokinetics of Tenofovir Alafenamide When Coadministered With Other HIV Antiretrovirals.",
+      "year": "2018",
+      "doi": "10.1097/QAI.0000000000001699",
+      "abstract_sha256": "4399551aca667a90421f35c176b386a3cb3897257bb3f9cd3d7f52c47fe15391"
+    },
+    "9528195": {
+      "pmid": "9528195",
+      "title": "Acute effects of octreotide, cabergoline and a combination of both drugs on GH secretion in acromegalic patients.",
+      "year": "1997",
+      "doi": null,
+      "abstract_sha256": "9f9f84182601fcb23b0e79feedbe3a6f48986b3028533e8542fb049833232144"
+    },
+    "22664938": {
+      "pmid": "22664938",
+      "title": "The potential influence of 5-aminosalicylic acid on the induction of myelotoxicity during thiopurine therapy in inflammatory bowel disease patients.",
+      "year": "2012",
+      "doi": "10.1097/MEG.0b013e3283545ae3",
+      "abstract_sha256": "1f6349f4eb9797856aca124cfe48c7eae07b0c542b2d0137c158cab4daee2dda"
+    },
+    "16234962": {
+      "pmid": "16234962",
+      "title": "Combination teriparatide and raloxifene therapy for postmenopausal osteoporosis: results from a 6-month double-blind placebo-controlled trial.",
+      "year": "2005",
+      "doi": "10.1359/JBMR.050714",
+      "abstract_sha256": "4fa8a36e5489cfecd47f117a2a6c22c4c7d517e1b56dd95cefa5e3823390ea3c"
+    },
+    "20814967": {
+      "pmid": "20814967",
+      "title": "Effects of intravenous zoledronic acid plus subcutaneous teriparatide [rhPTH(1-34)] in postmenopausal osteoporosis.",
+      "year": "2011",
+      "doi": "10.1002/jbmr.238",
+      "abstract_sha256": "cc25467ac2f315a1f66cec4fdbb6579ce279ebde55de6794f741f83f0c74e985"
+    },
+    "23099796": {
+      "pmid": "23099796",
+      "title": "Combination therapy with risedronate and teriparatide in male osteoporosis.",
+      "year": "2013",
+      "doi": "10.1007/s12020-012-9819-4",
+      "abstract_sha256": "48456263bed8fc25988583e164c3a941b888f436694f8efa82605329ff779d1a"
+    },
+    "3565796": {
+      "pmid": "3565796",
+      "title": "Aminophylline reversal of flunitrazepam sedation.",
+      "year": "1987",
+      "doi": null,
+      "abstract_sha256": "8caac5a10879b3c965706b32d49fc97f907286034f8e285a493a32c3191c98f6"
+    },
+    "3137026": {
+      "pmid": "3137026",
+      "title": "Reversal of flunitrazepam with flumazenil: duration of antagonist activity.",
+      "year": "1988",
+      "doi": null,
+      "abstract_sha256": "3947bd2398d95ad21c7db43dc0ce8509bba3fb6bb6a57bd2450df2572d52253e"
+    },
+    "8445035": {
+      "pmid": "8445035",
+      "title": "Octreotide reverses hyperinsulinemia and prevents hypoglycemia induced by sulfonylurea overdoses.",
+      "year": "1993",
+      "doi": "10.1210/jcem.76.3.8445035",
+      "abstract_sha256": "fff03669a65469bbbfba13e7e1238b36a3bbe73248644d0cb8fed5ad9c0dd24a"
+    },
+    "9467537": {
+      "pmid": "9467537",
+      "title": "Treatment of orthostatic hypotension with midodrine and octreotide.",
+      "year": "1998",
+      "doi": "10.1210/jcem.83.2.4534",
+      "abstract_sha256": "dddc168baed074602cd2a88d1a80cac44c322c849e13ed6c1e2cb3618b7c5344"
+    },
+    "15834081": {
+      "pmid": "15834081",
+      "title": "Effects of the combination of bimatoprost and latanoprost on intraocular pressure in primary open angle glaucoma: a randomised clinical trial.",
+      "year": "2005",
+      "doi": "10.1136/bjo.2004.053074",
+      "abstract_sha256": "8cf16d40cf3903f09b8a0191645e3a82b9b2564281a5b5c7f15599163f6f1d62",
+      "pmcid": "PMC1772621"
+    },
+    "21223530": {
+      "pmid": "21223530",
+      "title": "Intraocular pressure and ocular hemodynamics in patients with primary open-angle glaucoma treated with the combination of morning dosing of bimatoprost and dorzolamide hydrochloride.",
+      "year": "2011",
+      "doi": "10.1111/j.1755-3768.2010.02036.x",
+      "abstract_sha256": "51c317ff5dad5ab4698e52cbc197d95f9434ec6f5ac94b69a73fcbc10ed90c7d"
+    },
+    "22998076": {
+      "pmid": "22998076",
+      "title": "Phenylephrine 5% added to tropicamide 0.5% eye drops does not influence retinal oxygen saturation values or retinal vessel diameter in glaucoma patients.",
+      "year": "2013",
+      "doi": "10.1111/j.1755-3768.2012.02545.x",
+      "abstract_sha256": "4ce0cdf2c0536754b14435db607cfd6708adab3eb99efb9cfdbb692ce7571667"
+    },
+    "21519222": {
+      "pmid": "21519222",
+      "title": "A randomized double blind study to evaluate efficacy of palonosetron with dexamethasone versus palonosetron alone for prevention of postoperative and postdischarge nausea and vomiting in subjects undergoing laparoscopic surgeries with high emetogenic risk.",
+      "year": "2012",
+      "doi": "10.1097/MJT.0b013e318209dff1",
+      "abstract_sha256": "d328e96253db6ae0fb1fbee85d6730b0a138c05d35440be3afe04d19eb34d3d5"
+    },
+    "22007904": {
+      "pmid": "22007904",
+      "title": "Efficacy of combined topical treatment of acne vulgaris with adapalene and nadifloxacin: a randomized study.",
+      "year": "2011",
+      "doi": "10.1111/j.1346-8138.2011.01280.x",
+      "abstract_sha256": "41a01ba79d9177629838c67b516e93d62908f07da12276220cd9434289910c25"
+    },
+    "15891249": {
+      "pmid": "15891249",
+      "title": "Combination therapy with adapalene gel 0.1% and doxycycline for severe acne vulgaris: a multicenter, investigator-blind, randomized, controlled study.",
+      "year": "2005",
+      "doi": "10.1111/j.1540-9740.2005.04279.x",
+      "abstract_sha256": "b787ecbb7bf59b028212995bac86bd0c3bd7e515c2c10e6aec4c0ae1515cec66"
+    },
+    "12963898": {
+      "pmid": "12963898",
+      "title": "Is combined oral and topical therapy better than oral therapy alone in patients with moderate to moderately severe acne vulgaris? A comparison of the efficacy and safety of lymecycline plus adapalene gel 0.1%, versus lymecycline plus gel vehicle.",
+      "year": "2003",
+      "doi": "10.1067/s0190-9622(03)01153-8",
+      "abstract_sha256": "074f5d4dd08d7495f2982facec72856794594525a19a56b584db0a0b95ecb20d"
+    },
+    "21612319": {
+      "pmid": "21612319",
+      "title": "Combination of azelaic acid 5% and clindamycin 2% for the treatment of acne vulgaris.",
+      "year": "2011",
+      "doi": "10.3109/15569527.2011.581257",
+      "abstract_sha256": "0bd80236c2e22065326911a3e1707ef9f1111b154060e24da1c17d1e1716f8a9"
+    },
+    "11281433": {
+      "pmid": "11281433",
+      "title": "The efficacy and safety of a combination benzoyl peroxide/clindamycin topical gel compared with benzoyl peroxide alone and a benzoyl peroxide/erythromycin combination product.",
+      "year": "2001",
+      "doi": "10.1177/120347540100500109",
+      "abstract_sha256": "19de8839ce3675810af9caa3c5bbf5afeedcad5e1bfbd4a0789f1c08387dc08e"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "erythromycin",
+        "flunitrazepam"
+      ],
+      "searches": [
+        "s14-flunitrazepam"
+      ],
+      "findings": [
+        {
+          "pmid": "8822046",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "flunitrazepam AUC zero to 42 hours",
+          "direction": "increased",
+          "observation": "健康受試者五人雙盲交叉，erythromycin 500 mg 每日三次共一週，第四天單次 flunitrazepam 1 mg。42 小時 AUC 增加 25%，半衰期延長，峰值未變。作者提出代謝清除減少，精神動作測試未見顯著改變。另六人為 diazepam 試驗。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "auc_increase_pct": 25.0,
+            "hours": 42.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cabergoline",
+        "metoclopramide"
+      ],
+      "searches": [
+        "s14-cabergoline"
+      ],
+      "findings": [
+        {
+          "pmid": "3667876",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "metoclopramide stimulated prolactin release",
+          "direction": "decreased",
+          "observation": "七名健康男性口服 cabergoline 600 μg，前後分日以 metoclopramide 5 mg 靜脈刺激。誘發的泌乳素反應第四天最低，至第 28 天仍受抑制。四人另接受安慰劑。限多巴胺作用相關激發試驗，未評估止吐效果。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "challenge_mg": 5.0,
+            "nadir_day": 4.0,
+            "last_day": 28.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "denosumab",
+        "teriparatide"
+      ],
+      "searches": [
+        "s14-teriparatide"
+      ],
+      "findings": [
+        {
+          "pmid": "25933031",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "acute bone resorption after teriparatide challenge",
+          "direction": "decreased",
+          "observation": "25 名停經後女性隨機分兩組，teriparatide 40 μg 皮下注射後四小時測血清 CTX。denosumab 60 mg 單次給藥前後相隔八週，該組刺激後 CTX 平均變化從 +46% 轉為 −7%，與 alendronate 組不同。僅限急性骨吸收指標。",
+          "pathways": [],
+          "measurements": {
+            "trial_n": 25.0,
+            "baseline_response_pct": 46.0,
+            "week_eight_response_pct": -7.0,
+            "hours": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "alendronate",
+        "teriparatide"
+      ],
+      "searches": [
+        "s14-teriparatide"
+      ],
+      "findings": [
+        {
+          "pmid": "25933031",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "acute bone resorption after teriparatide challenge",
+          "direction": "reported",
+          "observation": "25 名停經後女性隨機分兩組，teriparatide 40 μg 皮下注射後四小時測血清 CTX。口服 alendronate 每週 70 mg 八週，該組刺激後 CTX 平均增幅由 47% 變為 43%，仍能誘發骨吸收。組間檢定針對另一組 denosumab，未證實組內前後等效。",
+          "pathways": [],
+          "measurements": {
+            "trial_n": 25.0,
+            "baseline_response_pct": 47.0,
+            "week_eight_response_pct": 43.0,
+            "hours": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aprepitant",
+        "palonosetron"
+      ],
+      "searches": [
+        "s14-palonosetron"
+      ],
+      "findings": [
+        {
+          "pmid": "29843509",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "postoperative nausea and vomiting with fentanyl analgesia",
+          "direction": "no_significant_change",
+          "observation": "100 名女性隨機單盲，均用 fentanyl 術後自控止痛和 palonosetron 0.075 mg。術前一至三小時另加 aprepitant 80 mg，24 小時噁心發生率 54% 對 48%，嘔吐 2% 對 14%，摘要報告均未達顯著。限此加用試驗，不推定等效或藥物濃度改變。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 100.0,
+            "combined_nausea_pct": 54.0,
+            "control_nausea_pct": 48.0,
+            "combined_vomiting_pct": 2.0,
+            "control_vomiting_pct": 14.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mosapride",
+        "lansoprazole"
+      ],
+      "searches": [
+        "s14-mosapride"
+      ],
+      "findings": [
+        {
+          "pmid": "20653670",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "additional symptom score reduction in reflux oesophagitis",
+          "direction": "no_significant_change",
+          "observation": "96 名逆流性食道炎患者隨機試驗，lansoprazole 每日 30 mg 加促動力藥 mosapride 5 mg 每日三次或安慰劑。前四週症狀減分差 2.57，95% 信賴區間 −0.53 至 5.67。較重症狀亞組的差異不能外推整體或解讀為藥動效應。",
+          "pathways": [],
+          "measurements": {
+            "n": 96.0,
+            "difference": 2.57,
+            "ci_low": -0.53,
+            "ci_high": 5.67
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mosapride",
+        "pantoprazole"
+      ],
+      "searches": [
+        "s14-mosapride"
+      ],
+      "findings": [
+        {
+          "pmid": "15569362",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "reflux symptom response and endoscopic healing",
+          "direction": "mixed",
+          "observation": "61 人隨機分派，pantoprazole 每日兩次 40 mg 加或不加 mosapride 每日三次 5 mg 共八週。加藥平均症狀分數較低，1.67 對 3.78，但整體症狀反應率 89.2% 對 69.7% 未達顯著，內視鏡癒合亦未見顯著差異。不能以分數代表癒合或證實協同。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 61.0,
+            "combined_score": 1.67,
+            "control_score": 3.78,
+            "response_p": 0.11
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mosapride",
+        "esomeprazole"
+      ],
+      "searches": [
+        "s14-mosapride"
+      ],
+      "findings": [
+        {
+          "pmid": "23053900",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "oesophageal manometry and symptom response",
+          "direction": "mixed",
+          "observation": "雙盲隨機試驗納入 50 人，43 人完成。esomeprazole 40 mg 加促動力藥 mosapride 30 mg 或安慰劑四週。加藥組團塊內壓由 3.4 降至 1.4 mmHg，臨床反應 79% 對 68% 未見顯著差異。組內壓力變化不能解讀為組間差異。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 50.0,
+            "completed": 43.0,
+            "baseline_pressure_mmhg": 3.4,
+            "final_pressure_mmhg": 1.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mosapride",
+        "omeprazole"
+      ],
+      "searches": [
+        "s14-mosapride"
+      ],
+      "findings": [
+        {
+          "pmid": "24957863",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "reflux related FSSG score change",
+          "direction": "no_significant_change",
+          "observation": "60 名患者隨機分派，omeprazole 10 mg 每日一次加或不加促動力藥 mosapride 5 mg 每日三次。四週 FSSG 逆流症狀分數變化為 −5.86 對 −4.89，組間 p 為 0.49。打嗝等亞組線索不能代替主要終點，也未測藥動。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 60.0,
+            "combined_change": -5.86,
+            "control_change": -4.89,
+            "p": 0.49
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rilpivirine",
+        "tenofovir alafenamide"
+      ],
+      "searches": [
+        "s14-taf-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "29649076",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "tenofovir alafenamide and tenofovir exposure",
+          "direction": "no_significant_change",
+          "observation": "健康人第 1 項試驗，合用 rilpivirine 與單用前驅藥相比，作者報告 TAF 與 tenofovir 暴露未變。三試驗共 98 人接受合用，摘要未列該臂分母及比值。未測得改變不能證明等效。",
+          "pathways": [],
+          "measurements": {
+            "studies": 3.0,
+            "total_coadministered": 98.0,
+            "study_number": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dolutegravir",
+        "tenofovir alafenamide"
+      ],
+      "searches": [
+        "s14-taf-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "29649076",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "tenofovir alafenamide and tenofovir exposure",
+          "direction": "no_significant_change",
+          "observation": "健康人第 2 項試驗，合用 dolutegravir 與單用前驅藥相比，作者報告 TAF 與 tenofovir 暴露未變。三試驗共 98 人接受合用，摘要未列該臂分母及比值。未測得改變不能證明等效。",
+          "pathways": [],
+          "measurements": {
+            "studies": 3.0,
+            "total_coadministered": 98.0,
+            "study_number": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "efavirenz",
+        "tenofovir alafenamide"
+      ],
+      "searches": [
+        "s14-taf-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "29649076",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "tenofovir alafenamide and tenofovir exposure",
+          "direction": "decreased",
+          "observation": "健康人試驗三，作者以 P-gp 誘導解釋合用 efavirenz 時 TAF 與 tenofovir 暴露下降 15% 至 24%。範圍跨分析物，三項試驗共 98 人接受合用，無法分配各端點或推算細胞內活性代謝物。",
+          "pathways": [
+            "P-gp"
+          ],
+          "measurements": {
+            "total_coadministered": 98.0,
+            "decrease_low_pct": 15.0,
+            "decrease_high_pct": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cobicistat",
+        "tenofovir alafenamide"
+      ],
+      "searches": [
+        "s14-taf-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "29649076",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "tenofovir alafenamide exposure with transporter inhibition",
+          "direction": "increased",
+          "observation": "健康人試驗三直接比較單用與合用 cobicistat。作者將此 P-gp 和 BCRP 抑制劑與其他含 ritonavir 療程合報暴露上升範圍。三試驗共 98 人合用，未提供本臂特定增幅，不能把合報上下限當此配對的效應量。",
+          "pathways": [
+            "P-gp",
+            "BCRP"
+          ],
+          "measurements": {
+            "studies": 3.0,
+            "total_coadministered": 98.0,
+            "study_number": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cabergoline",
+        "octreotide"
+      ],
+      "searches": [
+        "s14-cabergoline-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "9528195",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "acute growth hormone suppression",
+          "direction": "increased",
+          "observation": "21 名肢端肥大症患者分別測單藥，14 名抑制不足者再接受口服 cabergoline 0.5 mg 後 24 小時皮下 octreotide 100 μg。比單用 octreotide，第 4、6、8 小時生長激素抑制較強。僅限此篩選後急性試驗，不能判定長期協同。",
+          "pathways": [],
+          "measurements": {
+            "screened": 21.0,
+            "combined_n": 14.0,
+            "interval_hours": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mesalazine",
+        "azathioprine"
+      ],
+      "searches": [
+        "s14-azathioprine-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "22664938",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "thioguanine nucleotide concentrations and myelotoxicity",
+          "direction": "increased",
+          "observation": "前瞻部分 16 人完成。azathioprine 每日 50 mg 四週後再合用 mesalazine 每日 3 g 四週。達摘要 230 閾值者由 3 增至 12 人，達 420 的五人中兩人出現骨髓毒性。摘要紅血球計量指數不清，暫不換算單位。回溯部分混有 mercaptopurine，不能套用其風險比或確定 TPMT 機制。",
+          "pathways": [],
+          "measurements": {
+            "completed": 16.0,
+            "after_ge_230": 12.0,
+            "after_ge_420": 5.0,
+            "myelotoxicity_among_ge_420": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "raloxifene",
+        "teriparatide"
+      ],
+      "searches": [
+        "s14-teriparatide-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "16234962",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "rise in serum CTX during teriparatide therapy",
+          "direction": "decreased",
+          "observation": "停經後骨質疏鬆女性隨機雙盲六個月，teriparatide 併 raloxifene 69 人或安慰劑 68 人。合用組骨吸收指標 CTX 升幅較小，p 為 0.015，骨形成指標 PINP 升幅相似。未驗證骨折終點。",
+          "pathways": [],
+          "measurements": {
+            "combined_n": 69.0,
+            "control_n": 68.0,
+            "months": 6.0,
+            "ctx_p": 0.015
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "zoledronic acid",
+        "teriparatide"
+      ],
+      "searches": [
+        "s14-teriparatide-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "20814967",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "bone turnover markers versus teriparatide alone",
+          "direction": "decreased",
+          "observation": "412 名停經後女性隨機分三組，zoledronic acid 5 mg 單次靜注、teriparatide 每日皮下 20 μg 或合用。合用組 PINP 和 β-CTX 低於單用 teriparatide，骨吸收先減再升。52 週腰椎骨密度分別增加 4.4%、7.0% 和 7.5%，無足夠檢力判定骨折結果。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 412.0,
+            "weeks": 52.0,
+            "combined_bmd_pct": 7.5,
+            "teriparatide_bmd_pct": 7.0,
+            "zoledronic_bmd_pct": 4.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "risedronate",
+        "teriparatide"
+      ],
+      "searches": [
+        "s14-teriparatide-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "23099796",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "site specific bone density response",
+          "direction": "mixed",
+          "observation": "29 名低骨密度男性雙盲隨機比較 risedronate 每週 35 mg、teriparatide 每日皮下 20 μg 與合併。18 個月腰椎骨密度主要終點組間無顯著差異，次要髖部骨密度依序增加 0.82%、0.29%、3.86%。不以次要終點判定骨折風險或協同作用。",
+          "pathways": [],
+          "measurements": {
+            "n": 29.0,
+            "months": 18.0,
+            "risedronate_hip_pct": 0.82,
+            "teriparatide_hip_pct": 0.29,
+            "combined_hip_pct": 3.86
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aminophylline",
+        "flunitrazepam"
+      ],
+      "searches": [
+        "s14-flunitrazepam-detail"
+      ],
+      "findings": [
+        {
+          "pmid": "3565796",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "sedation score after spinal anaesthesia",
+          "direction": "decreased",
+          "observation": "17 名脊椎麻醉手術患者靜注 flunitrazepam 後 30 分鐘，隨機靜注 aminophylline 2 mg/kg 或生理鹽水。15 分鐘鎮靜分數 0.4 對 1.8，45 分鐘 0.2 對 1.0。鎮靜減輕，但失憶效應未見改變，未證實代謝機制。",
+          "pathways": [],
+          "measurements": {
+            "n": 17.0,
+            "treated_at_15min": 0.4,
+            "control_at_15min": 1.8,
+            "treated_at_45min": 0.2,
+            "control_at_45min": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "flumazenil",
+        "flunitrazepam"
+      ],
+      "searches": [
+        "s14-flunitrazepam-detail"
+      ],
+      "findings": [
+        {
+          "pmid": "3137026",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "reversal and recurrence of sedation",
+          "direction": "decreased",
+          "observation": "50 名骨科手術患者隨機雙盲，flunitrazepam 0.03 mg/kg 後 15 分鐘靜注滴定 benzodiazepine 拮抗劑 flumazenil 或安慰劑。鎮靜逆轉維持 30 分鐘，90 分鐘後再見鎮靜，順行性失憶在 60 至 120 分鐘間可再現。不能外推持續清醒。",
+          "pathways": [],
+          "measurements": {
+            "n": 50.0,
+            "antagonist_mean_mg": 0.35,
+            "sedation_reversal_min": 30.0,
+            "resedation_min": 90.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "octreotide",
+        "glipizide"
+      ],
+      "searches": [
+        "s14-octreotide-detail"
+      ],
+      "findings": [
+        {
+          "pmid": "8445035",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "insulin concentrations during glucose rescue of glipizide overdose",
+          "direction": "decreased",
+          "observation": "八名健康人分三次接受 glipizide 過量試驗，先補葡萄糖，後依方案維持血糖。單用葡萄糖或合併 diazoxide 的胰島素濃度為 octreotide 組 4 至 5 倍，符合抑制胰島素分泌。不同救援方式及補糖量不可外推一般用藥。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "comparator_fold_low": 4.0,
+            "comparator_fold_high": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "midodrine",
+        "octreotide"
+      ],
+      "searches": [
+        "s14-octreotide2-detail"
+      ],
+      "findings": [
+        {
+          "pmid": "9467537",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "pressor response after premeal midodrine",
+          "direction": "increased",
+          "observation": "16 名姿勢性低血壓患者，餐前口服 midodrine 5 mg 預處理後皮下 octreotide 0.5 μg/kg。15 分鐘平均血壓合用 115 對單用 octreotide 102 mmHg。限餐後循環試驗，另測站立時間的用量不同。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "combined_mmhg": 115.0,
+            "control_mmhg": 102.0,
+            "minutes": 15.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "bimatoprost",
+        "latanoprost"
+      ],
+      "searches": [
+        "s14-bimatoprost-detail"
+      ],
+      "findings": [
+        {
+          "pmid": "15834081",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "intraocular pressure during concurrent topical treatment",
+          "direction": "increased",
+          "observation": "18 名原發開角型青光眼患者共 36 眼，雙眼用 latanoprost 0.005% 四週後隨機一眼加 bimatoprost 0.03% 四週。加藥眼平均眼壓比基線升高 1.8 mmHg，停加藥後回復，對側未見變化。開放試驗，未確立拮抗機制。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "eyes": 36.0,
+            "combined_weeks": 4.0,
+            "change_mmhg": 1.8,
+            "p": 0.006
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dorzolamide hydrochloride",
+        "bimatoprost"
+      ],
+      "searches": [
+        "s14-bimatoprost-detail"
+      ],
+      "findings": [
+        {
+          "pmid": "21223530",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "diurnal intraocular pressure after add-on eye drops",
+          "direction": "decreased",
+          "observation": "89 名原發開角型青光眼患者前瞻單盲，早晨使用 bimatoprost 0.03% 一個月，後加 dorzolamide hydrochloride 2% 每日兩次共兩個月。平均日間眼壓由 13.6 降至 12.9 mmHg，視網膜微循環未見改變。順序固定，不能證實協同。",
+          "pathways": [],
+          "measurements": {
+            "n": 89.0,
+            "monotherapy_mmhg": 13.6,
+            "combined_mmhg": 12.9,
+            "p": 0.03
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "phenylephrine",
+        "tropicamide"
+      ],
+      "searches": [
+        "s14-tropicamide"
+      ],
+      "findings": [
+        {
+          "pmid": "22998076",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "retinal oxygen saturation after topical mydriasis",
+          "direction": "no_significant_change",
+          "observation": "66 名慢性開角型青光眼患者以 tropicamide 0.5% 散瞳後加 phenylephrine 5%。摘要血氧分析僅列 27 人，動脈飽和度由 97% 至 96%，靜脈由 66% 至 67%，均無顯著差異。高品質影像比例提高，不能推定眼部安全。",
+          "pathways": [],
+          "measurements": {
+            "imaged": 66.0,
+            "oxygen_n": 27.0,
+            "arterial_before_pct": 97.0,
+            "arterial_after_pct": 96.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dexamethasone",
+        "palonosetron"
+      ],
+      "searches": [
+        "s14-palonosetron-detail"
+      ],
+      "findings": [
+        {
+          "pmid": "21519222",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "complete antiemetic response over 72 hours",
+          "direction": "no_significant_change",
+          "observation": "118 名高風險門診手術患者隨機雙盲，palonosetron 0.075 mg 併 dexamethasone 8 mg 或生理鹽水。72 小時無嘔吐且無救援藥的累計成功率為 60.4% 與 60.0%，未見顯著差異。事件少，不能推定等效或外推化療。",
+          "pathways": [],
+          "measurements": {
+            "n": 118.0,
+            "hours": 72.0,
+            "combined_pct": 60.4,
+            "control_pct": 60.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nadifloxacin",
+        "adapalene"
+      ],
+      "searches": [
+        "s14-adapalene-detail"
+      ],
+      "findings": [
+        {
+          "pmid": "22007904",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "reduction in inflammatory acne lesions",
+          "direction": "increased",
+          "observation": "50 人隨機比較外用 adapalene 凝膠單用或加 nadifloxacin 乳膏八週。合併組發炎病灶降幅在第二和第八週較大，摘要未列降幅數值。僅評估療效和耐受。",
+          "pathways": [],
+          "measurements": {
+            "n": 50.0,
+            "week_two_p": 0.047,
+            "week_eight_p": 0.011
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "adapalene",
+        "doxycycline"
+      ],
+      "searches": [
+        "s14-adapalene-detail"
+      ],
+      "findings": [
+        {
+          "pmid": "15891249",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "total lesion count in severe acne",
+          "direction": "decreased",
+          "observation": "重度痤瘡患者隨機比較晨用 doxycycline 晚用 adapalene 0.1% 或基劑。第四週已觀察到總病灶改善差異，第十二週總病灶及發炎病灶改善較多。摘要未報分母與減少量。",
+          "pathways": [],
+          "measurements": {
+            "weeks": 12.0,
+            "week_four_total_p": 0.04,
+            "week_twelve_inflammatory_p": 0.02
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "adapalene",
+        "lymecycline"
+      ],
+      "searches": [
+        "s14-adapalene-detail"
+      ],
+      "findings": [
+        {
+          "pmid": "12963898",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "global acne improvement with topical add-on",
+          "direction": "increased",
+          "observation": "隨機試驗每日口服 lymecycline 300 mg，外用 adapalene 0.1% 118 人或基劑 124 人。十二週明顯改善至清除者 75.5% 對 51.8%，合併組皮膚反應較多。未證實藥物交互作用。",
+          "pathways": [],
+          "measurements": {
+            "combined_n": 118.0,
+            "control_n": 124.0,
+            "combined_pct": 75.5,
+            "control_pct": 51.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "azelaic acid",
+        "clindamycin"
+      ],
+      "searches": [
+        "s14-azelaic-acid"
+      ],
+      "findings": [
+        {
+          "pmid": "21612319",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "acne severity index reduction",
+          "direction": "increased",
+          "observation": "150 名輕中度面部痤瘡患者隨機雙盲，外用 azelaic acid 5%、clindamycin 2% 或兩者合用十二週。嚴重度指數降幅依次為 32.46%、47.73%、64.16%。單藥比較不能確立協同或外推全身用藥。",
+          "pathways": [],
+          "measurements": {
+            "n": 150.0,
+            "combined_pct": 64.16,
+            "azelaic_pct": 32.46,
+            "clindamycin_pct": 47.73
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clindamycin",
+        "benzoyl peroxide"
+      ],
+      "searches": [
+        "s14-clindamycin-detail"
+      ],
+      "findings": [
+        {
+          "pmid": "11281433",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "inflammatory acne lesion count",
+          "direction": "decreased",
+          "observation": "492 名患者參加三組單盲隨機試驗。十週內外用 benzoyl peroxide 5% 加 clindamycin 1% 比單用 benzoyl peroxide 的發炎病灶降幅更大。另一含 erythromycin 的比較組不能用來估計單藥效果。",
+          "pathways": [],
+          "measurements": {
+            "trial_n": 492.0,
+            "weeks": 10.0,
+            "p": 0.04
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

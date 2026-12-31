@@ -40,8 +40,9 @@ PREVIOUS = {
     "s11c": "s10b",
     "s12": "s11c",
     "s13b": "s12",
+    "s14b": "s13b",
 }
-LATEST = "s13b"
+LATEST = "s14b"
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -674,6 +675,10 @@ def verify_current_links(review, evidence):
         if link["pmid"] not in evidence["after"].get(partner, []):
             raise ValueError("Prior product link needs renewed review")
     for partner, stop in review["withheld"].items():
+        if stop["status"] == "background_regimen" and stop["pmids"] != evidence[
+            "after"
+        ].get(partner):
+            raise ValueError("Background regimen needs renewed review")
         if stop["status"] == "unresolved" and stop["pmids"] != evidence["held"].get(
             partner
         ):
@@ -897,6 +902,21 @@ def extend_review(document, cache=None, batch="r2"):
             notes["seats"][k] = {**case, "withheld": stops}
             continue
         for partner, stop in stops.items():
+            if stop.get("status") == "background_regimen":
+                if (
+                    not stop.get("reason")
+                    or not stop.get("next_step")
+                    or not stop.get("pmids")
+                    or stop["pmids"] != studies[row["name"]]["after"].get(partner)
+                    or len(captures) != 1
+                    or stop.get("locator") != "11"
+                    or partner not in captures[0].get("section_hits", {}).get("11", [])
+                    or partner in captures[0].get("section_hits", {}).get("7", [])
+                    or not stop.get("section_sha256")
+                    or stop["section_sha256"] != captures[0]["section_sha256"]["11"]
+                ):
+                    raise ValueError("Unbound background regimen")
+                continue
             if (
                 stop.get("status") != "unresolved"
                 or not stop.get("reason")

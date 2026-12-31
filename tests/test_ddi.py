@@ -914,17 +914,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-s13b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-s14b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 730 and result["counts"] == {"endpoint": 8, "signal": 32}
+    assert result["pairs"] == 761 and result["counts"] == {"endpoint": 8, "signal": 33}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 31,
+        "search_history": 32,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -1970,3 +1970,31 @@ def test_r9_prodrug_and_metabolite_effects_are_not_interchangeable():
     lipid = study("paclitaxel", "doxorubicin", "14749894")
     assert "順序" in infusion["observation"]
     assert lipid["relation"] == "different_regimen" and "脂質體" in lipid["observation"]
+
+
+@pytest.mark.asyncio
+async def test_add_on_trial_is_visible_but_does_not_assign_an_affected_drug():
+    for a, b in [("adapalene", "lymecycline"), ("lymecycline", "adapalene")]:
+        response = await PharmacyHarness().query(
+            a, sources=["ddi-evidence"], context={"partner": b}
+        )
+        data = response.data["provider_results"]["ddi-evidence"]
+        assert data["resolution"] == "add_on_only" and response.status == "partial"
+        assert any("randomized_add_on" in w for w in response.warnings)
+        (claim,) = data["claims"]
+        assert (
+            claim["joint_response"]
+            and "affected" not in claim
+            and "coadministered" not in claim
+        )
+        assert claim["studies"][0]["pmid"] == "12963898"
+    raw = json.loads(read_batch("ddi_batches/20261231-s14.json"))
+    study = next(
+        d["findings"][0]
+        for d in raw["decisions"]
+        if d["findings"][0]["design"] == "randomized_add_on"
+    )
+    study["pathways"] = ["CYP3A4"]
+    with pytest.raises(ValueError, match="add-on outcome"):
+        EvidenceBatch.model_validate(raw)
+    assert lookup("flumazenil", partner="flunitrazepam")["resolution"] == "reported"

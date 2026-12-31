@@ -1083,3 +1083,52 @@ def test_s13_new_discrepancy_keeps_the_original_and_requires_a_unique_permit():
     pending = M["lookup"]("BC26421100")
     assert pending["route"] == "pending" and pending["permit"] is None
     assert not pending["study_urls"] and not pending["clinical_transfer"]
+
+
+def test_s14_formulation_footnotes_cannot_replace_a_partner_comparison():
+    _, path, review = M["locations"]("s14b")
+    cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
+    if cache:
+        assert M["capture"](Path(cache), "s14b") == M["read"](path)
+    doc = M["read"](review)
+    index, notes = M["extend_review"](doc, Path(cache) if cache else None, "s14b")
+    assert index["snapshot"] == load_graph("20261231-s14b").snapshot
+    assert len(notes["seats"]) == 169
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 236
+    assert sum(len(v["captures"]) for v in index["records"].values()) == 166
+    row = M["lookup"]("BC27086100")
+    assert set(row["study_urls"]) == {"cobicistat", "rifampin"}
+    assert row["withheld"]["rilpivirine"]["status"] == "background_regimen"
+    assert row["pairs"]["cobicistat"]["locator"] == "11"
+    assert not row["clinical_transfer"]
+    for change in [
+        {"section_sha256": "0" * 64},
+        {"pmids": ["30815689"]},
+        {"locator": "7"},
+    ]:
+        bad = deepcopy(doc)
+        bad["seats"]["J05A-1"]["withheld"]["rilpivirine"].update(change)
+        with pytest.raises(ValueError, match="background regimen"):
+            M["extend_review"](bad, batch="s14b")
+
+
+def test_s14_preview_only_and_access_notices_have_separate_receipts():
+    root = M["ROOT"]
+    log = M["read"](root / "s14-access.json")
+    assert log["papers"]["31561580"]["fulltext_request"]["response"] == "preview_only"
+    for pmid, r in log["papers"].items():
+        tag = r["search"].split("-")[0]
+        path = root / f"{tag}-receipts.json"
+        assert log["receipts_sha256"][tag] == M["SHA"](path)
+        assert pmid in M["read"](path)[r["search"]]["pmids"]
+        assert r["next_step"] and r["limits"]
+        if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            p = Path(cache) / "review" / f"full-{pmid}.json"
+            assert M["fulltext_receipt"](p, pmid) == r["fulltext_request"]
+            if pmid == "31561580":
+                v = r["measurements"]
+                assert all(
+                    f"{v[f'inr_{when}_mean']} ± {v[f'inr_{when}_sd']}"
+                    in M["read"](p)["content"]
+                    for when in ("before", "after")
+                )

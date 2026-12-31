@@ -1,0 +1,111 @@
+{
+  "index_sha256": "88be0a71bcf4e1f423b345b0c292946725e70a75b557260a8d79291dfd315a71",
+  "prior_sha256": "ab05c4c3365e7d154bd4be22b20f11314f0b3cee9d75756ef163d1f6d0593caf",
+  "seats": {
+    "G02C-2": {
+      "route": "pending",
+      "next_step": "取得 PDF 但無可核文字，另查可檢索的核准版本及藥證。",
+      "pairs": {}
+    },
+    "N05C-3": {
+      "route": "pending",
+      "next_step": "凍結資料無唯一通關對照，須先確認證號、劑型與仿單。鎮靜逆轉試驗不能直接轉用到本錠劑。",
+      "pairs": {}
+    },
+    "H01C-1": {
+      "code": "BC17873209",
+      "permit": "衛署藥輸字第017873號",
+      "form": "注射劑",
+      "ingredient": "OCTREOTIDE .1 MG/ML",
+      "route": "injection",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "1d43bb45723f79b6943031d5d4b4e176136cac06573ed947974a20b4e0442bf2",
+      "section_sha256": "e8d99e69ef11f96bfe60d096f906afc62b67702435fb4eb3a559e478066ffee4",
+      "pairs": {
+        "bromocriptine": {
+          "pmid": "8045964",
+          "pmids": [
+            "8045964"
+          ],
+          "status": "direction_only",
+          "limits": "第 1 節 octreotide acetate 依自由態胜肽 0.1 mg/mL 計，第 3 節有皮下注射。第 7 節記 bromocriptine 生物藥理效用上升。12 人研究用 200 μg 皮下注射合用口服 5 mg，生體可用率增加約 40%，仿單未列同一試驗數值。",
+          "locator": "7",
+          "section_sha256": "e8d99e69ef11f96bfe60d096f906afc62b67702435fb4eb3a559e478066ffee4"
+        }
+      },
+      "administration_sha256": "5eb2bb870cc1cc0a3048d71a96c5831f1e094b299b1bd9759e2bed7c940d1dc3",
+      "composition_sha256": "8394e61bd7c6c40e7384af5f9955c93221302a058cf5d8f08819f389c3d817a6"
+    },
+    "H05A-1": {
+      "code": "KC00787216",
+      "permit": "衛署菌疫輸字第000787號",
+      "form": "注射劑",
+      "ingredient": "TERIPARATIDE 250 MCG/ML",
+      "route": "injection",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "11",
+      "sha256": "a18160e703c85ed0ee06ba12862517086c925452b918c4c2b20fe41fb166daed",
+      "section_sha256": "b15cc1c486421d2036b5b89ec66a329bdb7b15e85da529570f1c9af6144ccad7",
+      "pairs": {
+        "digoxin": {
+          "pmid": "12545147",
+          "pmids": [
+            "12545147"
+          ],
+          "status": "direction_only",
+          "limits": "第 11 節與健康人單次皮下試驗均為 15 人，未見 digoxin 收縮時間間隔改變。第 7 節另警示高血鈣時的毛地黃毒性，不能依試驗排除此風險。",
+          "locator": "11",
+          "section_sha256": "b15cc1c486421d2036b5b89ec66a329bdb7b15e85da529570f1c9af6144ccad7"
+        }
+      },
+      "administration_sha256": "ed0b15482f1a7aa35d296cf6642dbc452322bf6e0dc8322d0ec7858b279459d8",
+      "composition_sha256": "95c9fd7e5a0601334a9349430911718180ac77e47f8e84c32148b539618602c2"
+    },
+    "J05A-1": {
+      "code": "BC27086100",
+      "permit": "衛部藥輸字第027086號",
+      "form": "膜衣錠",
+      "ingredient": "TENOFOVIR ALAFENAMIDE 25 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "b58b70192387cc77f064a8fe95e9914269398710a5e771fa826ca0fd6b058c71",
+      "section_sha256": "43ca1ee86d0017a0168b6d8cb85bc44225eadf2add5aa542b03069e69b48975f",
+      "pairs": {
+        "rifampin": {
+          "pmid": "30815689",
+          "pmids": [
+            "30815689"
+          ],
+          "status": "different_conditions",
+          "limits": "第 7 節提示前驅藥濃度降低。人體研究使用 TAF 與 emtricitabine 複方，不能將其暴露量比或細胞內結果視為此單方的定量值。",
+          "locator": "7",
+          "section_sha256": "43ca1ee86d0017a0168b6d8cb85bc44225eadf2add5aa542b03069e69b48975f"
+        },
+        "cobicistat": {
+          "pmid": "29649076",
+          "pmids": [
+            "29649076"
+          ],
+          "status": "different_conditions",
+          "limits": "第 11 節表 9 的 12 人併 cobicistat 150 mg 和 TAF 8 mg，峰值及 AUC 幾何平均比 2.83 和 2.65。研究摘要合報多個療程的範圍，不能據此認定同一臂或套用本品 25 mg。",
+          "locator": "11",
+          "section_sha256": "5ae8385ee0ae6ccb5b0b2afb11c4d0fe264bc3f930086ca8a6dd1aa4fae9b4c4"
+        }
+      },
+      "withheld": {
+        "rilpivirine": {
+          "status": "background_regimen",
+          "pmids": [
+            "29649076"
+          ],
+          "reason": "第 11 節三處僅列為 emtricitabine、rilpivirine、TAF 複方的成分註腳，沒有單獨加用 rilpivirine 的比較。",
+          "next_step": "查獨立併用試驗的完整報告與對應核准版本。",
+          "locator": "11",
+          "section_sha256": "5ae8385ee0ae6ccb5b0b2afb11c4d0fe264bc3f930086ca8a6dd1aa4fae9b4c4"
+        }
+      }
+    }
+  }
+}

@@ -399,6 +399,15 @@ class DDIEvidenceProvider:
             )
         if data["resolution"] == "unknown":
             warnings.append(UNKNOWN_WARNING)
+        has_add_on = any(
+            study["design"] == "randomized_add_on"
+            for claim in data["claims"]
+            for study in claim.get("studies", [])
+        )
+        if has_add_on:
+            warnings.append(
+                "randomized_add_on 僅比較加藥後的聯合療效，不能據此判定藥物交互作用、協同作用、因果方向或安全性。"
+            )
         if data["resolution"] == "comparison_only":
             warnings.append(
                 "僅列研究比較候選。相同角色不能證明療效相同，個別組內顯著性不能證明藥物間差異。不得據此換藥。"
@@ -413,6 +422,7 @@ class DDIEvidenceProvider:
             provider_id=self.descriptor.id,
             status=ResponseStatus.PARTIAL
             if data["truncated"]
+            or has_add_on
             or data["open_questions"]
             or data["registry_signals"]
             or data["resolution"]

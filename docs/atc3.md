@@ -767,3 +767,17 @@ python scripts/atc3_product_evidence.py lookup BR00091223
 python scripts/atc3_product_evidence.py lookup BC26421100
 python scripts/atc3_product_evidence.py lookup X000214545
 ```
+
+## s14b 聯合療效與交互作用
+
+[65 組檢索](architecture/atc3/s14-receipts.json)共 693 筆、676 個不同 PMID。另排除一組 PubMed 回報 without 詞項未命中的查詢，改由 s14-palonosetron-detail 追查。這是有筆數上限的檢索。[圖譜差異](architecture/audits/ddi-20261231-s14b.json)由 730 對、645 篇增至 761 對、675 篇。新增 31 對含 18 對直接研究、12 對僅有聯合療效、1 對保留研究條件差異。來源為摘要，另存[五次全文請求及限制](architecture/atc3/s14-access.json)。觀察性 cefixime 研究的 INR 數值取自 PMC6843472 結果段預覽，七天內變化未達顯著，不能用來認定替換抗生素安全。ERA 223 的骨折訊號涉及背景療程，保留兩組分母，未歸因單一夥伴。
+
+[固定分母](architecture/atc3/progress-114-s14b.json)中至少一組直接研究由 200 增至 204 席，至少三組由 164 增至 169 席（36.82%）。其中 111 席品項欄位一致，仍須核實製劑與途徑。達標新增 cabergoline、octreotide、teriparatide、tenofovir alafenamide、flunitrazepam。對應 155/436 個不同名稱，額外名單 10/10。[未滿三組的 290 席](architecture/atc3/triage-114-s14b.json)仍需查證。
+
+| 共用查詢的兩個名稱 | 研究範圍與停止條件 |
+|---|---|
+| adapalene、lymecycline | [12963898](https://pubmed.ncbi.nlm.nih.gov/12963898/) 的隨機試驗比較外用加藥與基劑。只有這類研究時回傳 partial、add_on_only 及 joint_response。不得指定受影響藥物或推論協同。 |
+| flumazenil、flunitrazepam | [3137026](https://pubmed.ncbi.nlm.nih.gov/3137026/) 描述短暫逆轉後再鎮靜，[3140561](https://pubmed.ncbi.nlm.nih.gov/3140561/) 另報失憶時間。兩篇只算一個夥伴。 |
+| denosumab、teriparatide | [25933031](https://pubmed.ncbi.nlm.nih.gov/25933031/) 單次刺激四小時的 CTX 與[27250971](https://pubmed.ncbi.nlm.nih.gov/27250971/) 加藥三個月的方向不同。[23683600](https://pubmed.ncbi.nlm.nih.gov/23683600/) 的骨密度不能代替骨折或 CTX。保留未解訊號，未用模擬推定缺失時程。 |
+
+[九席產品異動](architecture/atc3/product-114-s14b.json)補四份仿單收件和[四項對照](architecture/atc3/product-114-s14b-review.json)，合計 166 份、236 項。用 `python scripts/atc3_product_evidence.py lookup BC27086100` 查 TAF 25 mg。第 11 節表 9 的 cobicistat 參數來自 TAF 8 mg，與 [29649076](https://pubmed.ncbi.nlm.nih.gov/29649076/) 多臂合報範圍分開。rilpivirine 僅列於複方註腳，標記 background_regimen，封存章節雜湊，排除產品對照。用 `lookup KC00787216` 查單次 teriparatide 研究，第 11 節收縮時間未變與第 7 節高血鈣警示並列。

@@ -179,6 +179,7 @@ class Finding(StrictRecord):
         "human_pd",
         "observational",
         "randomized_trial",
+        "randomized_add_on",
         "subgroup",
         "in_vitro",
         "in_vitro_model",
@@ -404,6 +405,12 @@ class Finding(StrictRecord):
                 or len({s.result for s in self.oral_auc_strata}) != 2
             ):
                 raise ValueError("Check dose-specific oral AUC observations")
+        if self.design == "randomized_add_on" and (
+            self.pathways or self.relation != "primary_source"
+        ):
+            raise ValueError(
+                "An add-on outcome cannot establish a pathway or confirm a DDI"
+            )
         if (self.relation == "case_signal") != (self.design == "case_report"):
             raise ValueError("Case reports must be identified as case signals")
         if (
@@ -611,7 +618,7 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
             study = d.findings[0]
             roles: Record = (
                 {"joint_response": True}
-                if study.psychomotor_context
+                if study.psychomotor_context or study.design == "randomized_add_on"
                 else {"coadministered": d.pair[0], "affected": d.pair[1]}
             )
             stable = json.dumps([d.pair, study.pmid, study.endpoint])
@@ -622,7 +629,9 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                     "label": None,
                     "sections": [],
                     "type": study.design,
-                    "mechanism": "Study observation. Pathway context does not establish individual mediation.",
+                    "mechanism": "Randomized add-on outcome only. This comparison cannot establish a drug interaction, synergy or causal direction."
+                    if study.design == "randomized_add_on"
+                    else "Study observation. Pathway context does not establish individual mediation.",
                     "pathways": study.pathways,
                     "endpoint": study.endpoint,
                     "direction": study.direction,

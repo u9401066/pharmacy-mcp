@@ -12,7 +12,7 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-最新圖譜 20261231-s13b，證據 2026.12.31.20。下輪使用 .cache/atc3/s13bresult.json 和 s13baudit.json，產品前版 s13b。19 席證號缺口已回查，另存 registry-114-s13b 與 review。PHARMACY_ATC3_REGISTRY_LABELS 指向 .cache/atc3/authority。BR00091223 以 52R00091 唯一通關對應。BC26421100 的兩個候選夥伴仍不晉升。下一步查 5 筆 X 碼的核准專案及 13 筆正式關聯。AC46989100 的兩項來源差異仍未解，PMC1873808 全文重試失敗。回查 AC414881G0 仿單 warfarin 引文和 last-partner-s13b.json 七項停止原因。
+最新圖譜 20261231-s14b，證據 2026.12.31.21。下輪使用 .cache/atc3/s14bresult.json 和 s14baudit.json，產品前版 s14b。169/459 席達三位夥伴，仍差 245 席。維持 randomized_add_on 不計分。先查 bimatoprost 其他同時程的單藥對照，另查 PMC6843472 表六及 radium-223 試驗背景藥，見 s14-access.json。19 席證號缺口已回查，另存 registry-114-s13b 與 review。PHARMACY_ATC3_REGISTRY_LABELS 指向 .cache/atc3/authority。BR00091223 以 52R00091 唯一通關對應。BC26421100 的兩個候選夥伴仍不晉升。下一步查 5 筆 X 碼的核准專案及 13 筆正式關聯。AC46989100 的兩項來源差異仍未解，PMC1873808 全文重試失敗。回查 AC414881G0 仿單 warfarin 引文和 last-partner-s13b.json 七項停止原因。
 
 前期圖譜 20261231-s12，證據 2026.12.31.19。下輪使用 .cache/atc3/s12result.json 與 s12audit.json，產品前版 s12。先追 AC46989100 的 ketoconazole 研究、AC57366100 的 prednisone 引文與 D3 身分，再查兩組夥伴者。追查 PMID 12796075 的同鹽型對照研究。尚缺 253 席至門檻，模型、單例及未核鹽型不計入。
 

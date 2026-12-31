@@ -1,0 +1,77 @@
+{
+  "receipts_sha256": {
+    "s13": "690575e925dc9443f9d5bfa4adfabd431b69be24727c38d9e0f6fe70723a51fc",
+    "s14": "7b314418c4304cf8fcb0a9ba685c12576e21393e62815a2104131db0cf7b56a1"
+  },
+  "papers": {
+    "12412820": {
+      "search": "s13-atomoxetine-cyp",
+      "fulltext_request": {
+        "sha256": "e350758f94821ee488e47df2962f7c917fea10f885e7ec1cfa9d836ca9519e4e",
+        "response": "access_notice"
+      },
+      "locator": "abstract",
+      "measurements": {},
+      "limits": "併用 paroxetine 的 atomoxetine 研究未核實鹽型。",
+      "next_step": "查方法、產品、劑量及 CYP2D6 分型，不由母藥名稱推定 hydrochloride。"
+    },
+    "27518170": {
+      "search": "s13-atomoxetine-cyp",
+      "fulltext_request": {
+        "sha256": "4fc0c0911678add9016c69fe70b0a0da30cd2d027afefec759e87e0b26cef8b0",
+        "response": "unavailable"
+      },
+      "locator": "abstract",
+      "measurements": {},
+      "limits": "併用 bupropion 的 atomoxetine 研究未核實鹽型。",
+      "next_step": "查方法、產品、劑量及 CYP2D6 分型，不由母藥名稱推定 hydrochloride。"
+    },
+    "30738780": {
+      "search": "s14-radium-223",
+      "fulltext_request": {
+        "sha256": "2651e1fa46c70244059295383008e6c80cd119e91f91b53453aef35f8aac0c42",
+        "response": "access_notice"
+      },
+      "locator": "abstract",
+      "measurements": {
+        "any_grade_fractures_added": 112,
+        "added_n": 392,
+        "any_grade_fractures_placebo": 45,
+        "placebo_n": 394
+      },
+      "limits": "ERA 223 以 abiraterone acetate 和 prednisone 或 prednisolone 為背景，加 radium-223 組較多骨折，不能獨立歸因一個夥伴。",
+      "next_step": "取回完整療程、骨保護用藥與核種製劑資料，核對分母。"
+    },
+    "34423501": {
+      "search": "s14-radium-223",
+      "fulltext_request": {
+        "sha256": "834d309a75cd74d4c8b7a386407fc3c39af588e2b00dd9ec3da81eb5ba144fad",
+        "response": "access_notice"
+      },
+      "locator": "abstract",
+      "measurements": {
+        "combined_n": 35,
+        "control_n": 12
+      },
+      "limits": "與 enzalutamide 併用的小型研究未報骨折增加，不能與 ERA 223 合併或推定無風險。",
+      "next_step": "確認核種鹽型、骨保護藥與骨折事件數，追查後續隨機研究。"
+    },
+    "31561580": {
+      "search": "s14-cefixime",
+      "fulltext_request": {
+        "sha256": "3bdd919cfd2024f208c0e28add0ca78dee2fc6eebd50b0deebde6588d99aa8ca",
+        "response": "preview_only"
+      },
+      "locator": "PMC6843472 Results, paragraph referring to Table 6 (MCP preview)",
+      "measurements": {
+        "days_max": 7,
+        "inr_before_mean": 2.58,
+        "inr_before_sd": 0.49,
+        "inr_after_mean": 2.78,
+        "inr_after_sd": 0.5
+      },
+      "limits": "換瓣後持續使用 warfarin，加入 cefixime 的觀察組七天內 INR 升幅未達顯著。摘要欄位不完整，數值來自原文結果段預覽。無隨機單藥對照，不能推定換藥安全。",
+      "next_step": "核對表六、各組實際分母、出血事件與混雜因子，另尋直接對照試驗。"
+    }
+  }
+}

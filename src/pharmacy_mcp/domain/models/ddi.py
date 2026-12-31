@@ -495,6 +495,15 @@ class DDIGraph:
                 "retrieved_on": self.reports["retrieved_on"],
                 "resolution": "comparison_only"
                 if comparisons
+                else "add_on_only"
+                if claims
+                and all(
+                    c.get("studies")
+                    and all(
+                        study["design"] == "randomized_add_on" for study in c["studies"]
+                    )
+                    for c in claims
+                )
                 else "reported"
                 if claims
                 else "case_signal_only"

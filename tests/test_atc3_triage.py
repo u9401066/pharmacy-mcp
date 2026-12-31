@@ -256,3 +256,13 @@ def test_s13_all_ten_shortfalls_include_prior_searches_but_no_unconfirmed_salt()
     del notes["records"]["PENTOXIFYLLINE"]["searches"]["C04A-0"]
     with pytest.raises(ValueError, match="direct study"):
         M["last_partner"](*paths, notes)
+
+
+def test_s14_unresolved_slots_replay_after_distinguishing_add_on_trials():
+    patch = ROOT / "progress-114-s14b.json"
+    queue = M["read"](ROOT / "triage-114-s14b.json")
+    assert queue["patch_sha256"] == M["sha"](patch)
+    assert (queue["seats"], queue["names"]) == (290, 281)
+    assert "ADAPALENE" in queue["records"] and "CABERGOLINE" not in queue["records"]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["queue"](patch, Path(cache)) == queue

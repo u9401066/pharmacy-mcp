@@ -1,0 +1,189 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s14b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s14-teriparatide": {
+      "query": "\"teriparatide\"[ti] AND (digoxin[ti] OR raloxifene[ti] OR alendronate[ti] OR zoledronic[ti] OR denosumab[ti] OR thiazide[ti] OR hydrochlorothiazide[ti] OR furosemide[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "26144908",
+        "23683600",
+        "24517156",
+        "42133304",
+        "39821342",
+        "41924523",
+        "31419313",
+        "41678248",
+        "27250971",
+        "34849989",
+        "31265071",
+        "18003959",
+        "30146385",
+        "25933031",
+        "12545147"
+      ],
+      "total": 157,
+      "warnings": []
+    },
+    "s14-flunitrazepam-detail": {
+      "query": "flunitrazepam[ti] AND (flumazenil[ti] OR antagonism[ti] OR reversal[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "2106274",
+        "3565796",
+        "3137026",
+        "2500462",
+        "2510562",
+        "2104987",
+        "1986661",
+        "7637161",
+        "3140561",
+        "3134786",
+        "1837941",
+        "3129969",
+        "2496452",
+        "2512053",
+        "2054692"
+      ],
+      "total": 19,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "25933031": {
+      "pmid": "25933031",
+      "title": "Comparative Resistance to Teriparatide-Induced Bone Resorption With Denosumab or Alendronate.",
+      "year": "2015",
+      "doi": "10.1210/jc.2015-1541",
+      "abstract_sha256": "531e0dfc0853dcf10cceebf07db78f5906e79b238e566e0e8eca1623aa081c5d",
+      "pmcid": "PMC5393530"
+    },
+    "27250971": {
+      "pmid": "27250971",
+      "title": "Teriparatide and denosumab combination therapy and skeletal metabolism.",
+      "year": "2016",
+      "doi": "10.1007/s00198-016-3647-y",
+      "abstract_sha256": "4421575c2fb32157ada62e3442bd7b3545940a5b3710e6e144c5fab3f49de5fd"
+    },
+    "23683600": {
+      "pmid": "23683600",
+      "title": "Teriparatide and denosumab, alone or combined, in women with postmenopausal osteoporosis: the DATA study randomised trial.",
+      "year": "2013",
+      "doi": "10.1016/S0140-6736(13)60856-9",
+      "abstract_sha256": "d0f016aa204ddf4c7e2a1adf0d303cfd02c8438e34d7804c9f37034dc542700d",
+      "pmcid": "PMC4083737"
+    },
+    "3140561": {
+      "pmid": "3140561",
+      "title": "Reversal of flunitrazepam sedation with flumazenil. A randomized clinical trial.",
+      "year": "1988",
+      "doi": "10.1111/j.1399-6576.1988.tb02761.x",
+      "abstract_sha256": "92afc5773fd2fddfdeba45cd44566608aaace2f4c6b16d6ed8036c2981958042"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "急性刺激與長期加藥的 CTX 方向不同，骨吸收指標不能代替骨折結果。",
+        "next_step": "核對各組分母、抽血距注射時間及劑量，再找相同條件的骨吸收結果。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "25933031": "denosumab 後八週，單次高劑量刺激後四小時 CTX 未上升。",
+          "27250971": "先用 denosumab 三個月再加入 teriparatide，三個月後 CTX 上升。"
+        },
+        "variables": [
+          "起始骨折嚴重度",
+          "先行治療時間",
+          "刺激劑量",
+          "給藥與採樣間隔"
+        ],
+        "uncertainty": "急性刺激與長期加藥的 CTX 方向不同，骨吸收指標不能代替骨折結果。"
+      },
+      "pair": [
+        "denosumab",
+        "teriparatide"
+      ],
+      "searches": [
+        "s14-teriparatide"
+      ],
+      "findings": [
+        {
+          "pmid": "25933031",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "acute bone resorption after teriparatide challenge",
+          "direction": "decreased",
+          "observation": "25 名停經後女性隨機分兩組，teriparatide 40 μg 皮下注射後四小時測血清 CTX。denosumab 60 mg 單次給藥前後相隔八週，該組刺激後 CTX 平均變化從 +46% 轉為 −7%，與 alendronate 組不同。僅限急性骨吸收指標。",
+          "pathways": [],
+          "measurements": {
+            "trial_n": 25.0,
+            "baseline_response_pct": 46.0,
+            "week_eight_response_pct": -7.0,
+            "hours": 4.0
+          }
+        },
+        {
+          "pmid": "27250971",
+          "design": "observational",
+          "relation": "different_regimen",
+          "endpoint": "CTX response after delayed addition of teriparatide",
+          "direction": "increased",
+          "observation": "共 59 名逾 65 歲重度停經後骨質疏鬆女性分三種治療。先用 denosumab 三個月再加入 teriparatide 的一組，加藥後三個月 CTX 和 P1NP 皆上升。摘要無分組人數或劑量，觀察期與單次刺激不同。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 59.0,
+            "lead_months": 3.0,
+            "follow_months": 3.0
+          }
+        },
+        {
+          "pmid": "23683600",
+          "design": "randomized_trial",
+          "relation": "different_endpoint",
+          "endpoint": "lumbar spine bone mineral density at twelve months",
+          "direction": "increased",
+          "observation": "100 人符合資格，94 人至少回診一次。隨機分組用 teriparatide 每日 20 μg、denosumab 每半年 60 mg 或合併。十二個月腰椎骨密度增幅為合併 9.1%、兩單藥分別 6.2% 和 5.5%。不能由此推知骨折風險。",
+          "pathways": [],
+          "measurements": {
+            "assessed": 94.0,
+            "combined_pct": 9.1,
+            "teriparatide_pct": 6.2,
+            "denosumab_pct": 5.5
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "flumazenil",
+        "flunitrazepam"
+      ],
+      "searches": [
+        "s14-flunitrazepam-detail"
+      ],
+      "findings": [
+        {
+          "pmid": "3140561",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "duration of anterograde amnesia",
+          "direction": "decreased",
+          "observation": "59 名男性於脊椎止痛下接受經尿道前列腺手術，flunitrazepam 鎮靜後隨機雙盲比較 flumazenil 與安慰劑。順行性失憶時間中位數為 16 對 75 分鐘，心肺功能未見差異。並未排除再次鎮靜。",
+          "pathways": [],
+          "measurements": {
+            "n": 59.0,
+            "treated_min": 16.0,
+            "control_min": 75.0
+          }
+        }
+      ]
+    }
+  ]
+}

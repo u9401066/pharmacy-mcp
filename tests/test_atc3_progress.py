@@ -180,6 +180,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s11c", ("s11c",), 3, 2),
         ("s12", ("s12",), 39, 29),
         ("s13", ("s13", "s13b"), 47, 26),
+        ("s14", ("s14", "s14b"), 65, 30),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -653,3 +654,30 @@ def test_s13_different_administration_and_intake_are_not_direct_coverage():
     ):
         assert partner not in e[name]["after"]
         assert e[name]["held"][partner] == pmids
+
+
+def test_s14_combined_symptom_results_and_disputed_ctx_do_not_promote_pairs():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-s14b.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for field in ("receipts_sha256", "follow_sha256"):
+        current[field] = prior[field]
+    assert M["delta"](prior, current) == patch
+    seats = current["counts"]["seats"]
+    assert seats["n"] == 459 and seats["field_match_and_3"] == 111
+    assert seats["after"] == {"at_least_1": 204, "at_least_3": 169}
+    e = current["evidence"]
+    assert not e["ADAPALENE"]["after"]
+    assert set(e["MOSAPRIDE"]["after"]) == {"erythromycin"}
+    assert e["TERIPARATIDE"]["held"]["denosumab"] == [
+        "23683600",
+        "25933031",
+        "27250971",
+    ]
+    assert len(e["FLUNITRAZEPAM"]["after"]) == 3
+    assert len(e["FLUNITRAZEPAM"]["after"]["flumazenil"]) == 2
+    assert "warfarin" not in e["CEFIXIME"]["after"]

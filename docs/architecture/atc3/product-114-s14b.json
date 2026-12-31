@@ -1,0 +1,268 @@
+{
+  "patch_sha256": "c29a8ddd5623cd93601348dc6ee6b90b72b8527c35c2a20af66e7f6c0a428b7b",
+  "snapshot": "01b79d661f4f687f5c15d7726736d35c97728a6beb96d66d20f1b1fc76b5e578",
+  "records": {
+    "A03F-3": {
+      "name": "METOCLOPRAMIDE",
+      "code": "AB033181G0",
+      "ingredient": "METOCLOPRAMIDE (2HCL MONOHYDRATE) 3.84 MG",
+      "form": "膜衣錠",
+      "identity": "review",
+      "permit": "衛署藥製字第003318號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第003318號",
+          "sha256": "a8c4450ba8dc6ab0df5b4821f9554ae9e3062a722f834f952ba2a4f8c12f2074",
+          "observed": "2026-12-31T15:39:31.014930+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC003318%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "614d6ad5a9ca26d409c45e7a20552480ba97a5c70348da4dc1882b44acfbabc6",
+            "3": "daf313e7e61a940fdb3b1316943894ab6ca15ce636f2ab5ea5184e3c7fd038af",
+            "7": "5810072840ede068faa91129de58a8cfeccebcad1ba64fbf32299cc71057a25f",
+            "11": "3f116114c7696b82255c32a79aea2aa5737861cad7c883aace24a25264d18fa0"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "G02C-2": {
+      "name": "CABERGOLINE",
+      "code": "BC22658100",
+      "ingredient": "CABERGOLINE .5 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第022658號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_c625b090-1ddb-46f4-aa16-a133f3e43464?c=2",
+          "sha256": "ec78ffce9b4ec8fa191da54a63be74bf5707e63fd78cf1ee6de7f765c5679285",
+          "observed": "2026-12-31T18:28:55.734535+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_c625b090-1ddb-46f4-aa16-a133f3e43464?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        }
+      ]
+    },
+    "H01C-1": {
+      "name": "OCTREOTIDE",
+      "code": "BC17873209",
+      "ingredient": "OCTREOTIDE .1 MG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第017873號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第017873號",
+          "sha256": "1d43bb45723f79b6943031d5d4b4e176136cac06573ed947974a20b4e0442bf2",
+          "observed": "2026-12-31T18:29:01.050041+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC017873%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "bromocriptine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "8394e61bd7c6c40e7384af5f9955c93221302a058cf5d8f08819f389c3d817a6",
+            "3": "5eb2bb870cc1cc0a3048d71a96c5831f1e094b299b1bd9759e2bed7c940d1dc3",
+            "7": "e8d99e69ef11f96bfe60d096f906afc62b67702435fb4eb3a559e478066ffee4",
+            "11": "d39bbcfdf5b3ab97748a48d91803256a2fc44b4162588a06fa6e4fa4c643bb5a"
+          },
+          "hits": [
+            "bromocriptine"
+          ]
+        }
+      ]
+    },
+    "H05A-1": {
+      "name": "TERIPARATIDE",
+      "code": "KC00787216",
+      "ingredient": "TERIPARATIDE 250 MCG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署菌疫輸字第000787號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000787號",
+          "sha256": "a18160e703c85ed0ee06ba12862517086c925452b918c4c2b20fe41fb166daed",
+          "observed": "2026-12-31T18:29:05.675761+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC000787%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "digoxin"
+            ],
+            "11": [
+              "digoxin"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "95c9fd7e5a0601334a9349430911718180ac77e47f8e84c32148b539618602c2",
+            "3": "ed0b15482f1a7aa35d296cf6642dbc452322bf6e0dc8322d0ec7858b279459d8",
+            "7": "3786248019ff2821e8f4d6410be2707aadfdd9b995eedfa8f5e99111e0346e05",
+            "11": "b15cc1c486421d2036b5b89ec66a329bdb7b15e85da529570f1c9af6144ccad7"
+          },
+          "hits": [
+            "digoxin"
+          ]
+        }
+      ]
+    },
+    "J01F-3": {
+      "name": "ERYTHROMYCIN",
+      "code": "AC24789100",
+      "ingredient": "ERYTHROMYCIN (ESTOLATE) 250 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第024789號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第024789號",
+          "sha256": "cabc45626d6a4303238d4f202dd90e9348ec5c9ef63d9d0399b3af0af7f9fea0",
+          "observed": "2026-12-31T14:57:24.189677+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC024789%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b4324b536eff6ae39f4cd0c1c9e70d86bda43d219fb2e98e0aaee429e4eafb1f",
+            "3": "907c1ad5072855ff2802e95d8810b77dc706fbe47dc04b8d08b447c64c517133",
+            "7": "354396e8bd5cfe14cf6579fe7d7f9b089ef069f35e484f2a2a4bc9dd9093ebd0",
+            "11": "698cf52f6ee9c4e969be65b167f6b230d833bef497df2c91d87f81df9e8ca930"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "J05A-1": {
+      "name": "TENOFOVIR ALAFENAMIDE",
+      "code": "BC27086100",
+      "ingredient": "TENOFOVIR ALAFENAMIDE 25 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛部藥輸字第027086號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第027086號",
+          "sha256": "b58b70192387cc77f064a8fe95e9914269398710a5e771fa826ca0fd6b058c71",
+          "observed": "2026-12-31T18:29:10.659939+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC027086%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "rifampin"
+            ],
+            "11": [
+              "cobicistat",
+              "rilpivirine"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b493479f1b9af682336776c3b0c34587fd9f0730993953f5e7ac7e6f3629d232",
+            "3": "75ecf7458427eab29b6e230c6a123ac830431ac205cf9cbeabe829255e0ba457",
+            "7": "43ca1ee86d0017a0168b6d8cb85bc44225eadf2add5aa542b03069e69b48975f",
+            "11": "5ae8385ee0ae6ccb5b0b2afb11c4d0fe264bc3f930086ca8a6dd1aa4fae9b4c4"
+          },
+          "hits": [
+            "cobicistat",
+            "rifampin",
+            "rilpivirine"
+          ]
+        }
+      ]
+    },
+    "M05B-3": {
+      "name": "ALENDRONATE",
+      "code": "AC57366100",
+      "ingredient": "ALENDRONATE SODIUM 91.37 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第057366號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第057366號",
+          "sha256": "840cdd11e67091d5680753349d5cbce13f8098c10e03875f478f1c35dd71ba96",
+          "observed": "2026-12-31T17:57:00.121268+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC057366%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "ranitidine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "92e820aace095d287e0c26e43072383c11aee4715fc07a81ffa6369106dee729",
+            "3": "84a2c1dc5b5b034904299ae145e6937e0f905152d5cbbaa0df21f96de7e771b6",
+            "7": "e8962b1fd3806df223eb7ee717bcf4597474404a7f649a18dd5884f9b50dbd29",
+            "11": "7b7f5c55a64f75c4baa27a81810e663175d7b412dc01f8d369f07a3be186e9d1"
+          },
+          "hits": [
+            "ranitidine"
+          ]
+        }
+      ]
+    },
+    "N05C-3": {
+      "name": "FLUNITRAZEPAM",
+      "code": "AC484721G0",
+      "ingredient": "FLUNITRAZEPAM 2 MG",
+      "form": "錠劑",
+      "identity": "permit_not_unique",
+      "permit": null,
+      "captures": []
+    },
+    "S01A-3": {
+      "name": "ERYTHROMYCIN",
+      "code": "AC47370417",
+      "ingredient": "ERYTHROMYCIN BASE 5 MG/GM",
+      "form": "眼用軟膏劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第047370號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047370號",
+          "sha256": "889c7c4d9fd564ba8ef2b92976f36e4a71f815a792ff13efb906f89ae175db13",
+          "observed": "2026-12-31T14:57:49.551654+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047370%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "aa11bc408b7f78676a8507bd57bcce45dcdbb5357c0d7772ddab4de4e6c3749f",
+            "3": "1e76b0dbdd68363213a07a8d0c1d151aac0959105cc82582d9981baee46d4095",
+            "7": "6b96684613005cd0c1cf858664fd8b694d9add058359018cc6b38a758097090e",
+            "11": "6b96684613005cd0c1cf858664fd8b694d9add058359018cc6b38a758097090e"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}
