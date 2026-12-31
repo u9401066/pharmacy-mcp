@@ -1,0 +1,909 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s17",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s17-ginkgo": {
+      "query": "\"ginkgo\"[tiab] AND (warfarin[tiab] OR midazolam[tiab] OR omeprazole[tiab] OR clopidogrel[tiab] OR tolbutamide[tiab] OR alprazolam[tiab] OR simvastatin[tiab] OR talinolol[tiab] OR digoxin[tiab] OR nifedipine[tiab]) AND (pharmacokinetic*[ti] OR interaction*[ti] OR clearance[ti] OR disposition[ti] OR absorption[ti] OR bioavailability[ti] OR antagonis*[ti] OR pretreatment[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "18420532",
+        "40198642",
+        "16432273",
+        "17010102",
+        "28105513",
+        "17785609",
+        "18205997",
+        "19280523",
+        "15801937",
+        "23451885",
+        "19401473",
+        "17050793",
+        "26958257",
+        "16428919",
+        "12235448",
+        "15577221",
+        "29295118",
+        "15608563"
+      ],
+      "total": 25,
+      "warnings": []
+    },
+    "s17-cetuximab": {
+      "query": "\"cetuximab\"[tiab] AND (irinotecan[tiab] OR fluorouracil[tiab] OR capecitabine[tiab] OR cisplatin[tiab] OR carboplatin[tiab] OR erlotinib[tiab] OR bevacizumab[tiab]) AND (pharmacokinetic*[ti] OR interaction*[ti] OR clearance[ti] OR disposition[ti] OR absorption[ti] OR bioavailability[ti] OR antagonis*[ti] OR pretreatment[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "27630318",
+        "27393140",
+        "22615057",
+        "19770383",
+        "19020749",
+        "30811063",
+        "25103371",
+        "26187737",
+        "31788317",
+        "36345721",
+        "16051481",
+        "28859058",
+        "16619542",
+        "26054596",
+        "20651393",
+        "37853236",
+        "42053579",
+        "35773405"
+      ],
+      "total": 28,
+      "warnings": []
+    },
+    "s17-bevacizumab": {
+      "query": "\"bevacizumab\"[tiab] AND (irinotecan[tiab] OR paclitaxel[tiab] OR capecitabine[tiab] OR carboplatin[tiab] OR oxaliplatin[tiab] OR erlotinib[tiab] OR sorafenib[tiab] OR temsirolimus[tiab]) AND (pharmacokinetic*[ti] OR interaction*[ti] OR clearance[ti] OR disposition[ti] OR absorption[ti] OR bioavailability[ti] OR antagonis*[ti] OR pretreatment[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "21048041",
+        "38810398",
+        "24982385",
+        "25687989",
+        "26124348",
+        "19415281",
+        "29453635",
+        "31455680",
+        "32847973",
+        "25374410",
+        "32502923",
+        "25521357",
+        "21985945",
+        "29798953",
+        "38634204",
+        "28314990",
+        "28992562",
+        "25689738"
+      ],
+      "total": 36,
+      "warnings": []
+    },
+    "s17-sulpiride-endocrine": {
+      "query": "sulpiride[ti] AND (pretreatment[tiab] OR pretreated[tiab] OR suppression[tiab] OR blunted[tiab] OR inhibition[tiab]) AND (naloxone[tiab] OR bromocriptine[tiab] OR apomorphine[tiab] OR metoclopramide[tiab] OR domperidone[tiab] OR cabergoline[tiab] OR clonidine[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "6429896",
+        "1273213",
+        "3021324",
+        "4039669",
+        "3935458",
+        "578618",
+        "7200363",
+        "6773973",
+        "6441952",
+        "1172258"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "s17-bevacizumab-sequence": {
+      "query": "bevacizumab[ti] AND pharmacokinetic*[ti] AND (alone[tiab] OR crossover[tiab] OR baseline[tiab] OR sequential[tiab] OR interaction*[tiab]) AND (chemotherapy[tiab] OR erlotinib[tiab] OR antibody[tiab] OR paclitaxel[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "28314990",
+        "32502923",
+        "24982385",
+        "16840188",
+        "34164713",
+        "33369704",
+        "24705975",
+        "21118974",
+        "34374114",
+        "35361328"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "s17-dutasteride-abi": {
+      "query": "dutasteride[tiab] AND (abiraterone[tiab] OR D4A[tiab]) AND (metabolite*[tiab] OR serum[tiab] OR pharmacokinetic*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "27225130",
+        "28789926",
+        "27683182",
+        "36484758"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s17-rivastigmine-pd": {
+      "query": "rivastigmine[ti] AND (scopolamine[tiab] OR biperiden[tiab] OR haloperidol[tiab] OR risperidone[tiab] OR levodopa[tiab] OR donepezil[tiab] OR anticholinergic*[tiab]) AND (pretreatment[tiab] OR interaction*[tiab] OR challenge[tiab] OR randomized[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "18029952",
+        "31430484",
+        "32443670",
+        "20088621",
+        "19929593",
+        "39454499",
+        "16393430",
+        "34291590",
+        "31315114",
+        "17047484",
+        "12240787",
+        "18095748",
+        "11994888",
+        "19325490"
+      ],
+      "total": 14,
+      "warnings": []
+    },
+    "s17-ginkgo-inr": {
+      "query": "(Ginkgo biloba extract[tiab] OR EGb 761[tiab]) AND (warfarin[tiab] OR aspirin[tiab] OR clopidogrel[tiab] OR dabigatran[tiab] OR phenprocoumon[tiab]) AND (controlled[tiab] OR volunteer*[tiab] OR blind*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "29507779",
+        "17982321",
+        "22097347",
+        "37812205",
+        "39528058"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s17-trazodone": {
+      "query": "(\"trazodone hydrochloride\"[tiab] OR \"trazodone HCl\"[tiab]) AND (interaction*[tiab] OR pharmacokinetic*[tiab] OR coadminist*[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "6380447",
+        "31262398",
+        "1438031",
+        "20173086",
+        "32488885",
+        "36141553",
+        "20581790",
+        "40371913",
+        "32488427",
+        "22122815",
+        "39587861",
+        "31027753",
+        "12723462",
+        "24291719"
+      ],
+      "total": 14,
+      "warnings": []
+    },
+    "s17-tamsulosin": {
+      "query": "(\"tamsulosin hydrochloride\"[tiab] OR \"tamsulosin HCl\"[tiab]) AND (administration[tiab] OR concomitant[tiab]) AND (interaction*[tiab] OR pharmacokinetic*[tiab] OR blood pressure[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "21745239",
+        "24615171",
+        "20642551",
+        "8973992",
+        "17083392",
+        "10492056",
+        "21496064"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "19401473": {
+      "pmid": "19401473",
+      "title": "Effects of Ginkgo biloba extract ingestion on the pharmacokinetics of talinolol in healthy Chinese volunteers.",
+      "year": "2009",
+      "doi": "10.1345/aph.1L656",
+      "abstract_sha256": "13170f1ee8582afb25ed345e1c4f406ccaca904f0a203f21009c639136da37d4"
+    },
+    "23451885": {
+      "pmid": "23451885",
+      "title": "Assessment of a pharmacokinetic and pharmacodynamic interaction between simvastatin and Ginkgo biloba extracts in healthy subjects.",
+      "year": "2013",
+      "doi": "10.3109/00498254.2013.773385",
+      "abstract_sha256": "51c6dc5fed0f4145c91ac740db0a8ed8bcaa3237eda9067e14dbc5ee0dc66c9d"
+    },
+    "18205997": {
+      "pmid": "18205997",
+      "title": "Effect of Ginkgo biloba extract on lopinavir, midazolam and fexofenadine pharmacokinetics in healthy subjects.",
+      "year": "2008",
+      "doi": "10.1185/030079908x260871",
+      "abstract_sha256": "0ad530347dd45b9ef00f89c8d7ace0f3f0a9530945604bd7ce46265ab151efb6"
+    },
+    "31788317": {
+      "pmid": "31788317",
+      "title": "Evaluation of pharmacokinetics and safety of cetuximab with cisplatin/carboplatin in patients with advanced solid tumor: Result from phase II studies.",
+      "year": "2019",
+      "doi": "10.1002/prp2.519",
+      "abstract_sha256": "0cbccbd38da93233d138fb31de491908f5ad4edc59c3146026b6cc44bb18eccd",
+      "pmcid": "PMC6875703",
+      "xml_sha256": "6c7ade7f0589a7644bce7da6d0c34f253ec35a092f44c38d41cf264744a2ad34"
+    },
+    "27630318": {
+      "pmid": "27630318",
+      "title": "Assessment of Pharmacokinetic Interaction Between Capecitabine and Cetuximab in Metastatic Colorectal Cancer Patients.",
+      "year": "2016",
+      "doi": "10.21873/anticanres.11026",
+      "abstract_sha256": "d193c71d6290e4597509fa1310ec8b6bf006cb0ded2bd6fe2b001cab08084e6a"
+    },
+    "16051481": {
+      "pmid": "16051481",
+      "title": "Pharmacokinetic profile of cetuximab (Erbitux) alone and in combination with irinotecan in patients with advanced EGFR-positive adenocarcinoma.",
+      "year": "2005",
+      "doi": "10.1016/j.ejca.2005.04.029",
+      "abstract_sha256": "7310884c1f6b8f5dcfbcc5cddf2020ac1229523a33a216094690a6d1d5068ef4"
+    },
+    "19415281": {
+      "pmid": "19415281",
+      "title": "Pharmacokinetic analysis of irinotecan plus bevacizumab in patients with advanced solid tumors.",
+      "year": "2009",
+      "doi": "10.1007/s00280-009-1008-7",
+      "abstract_sha256": "c4c668bdde89b3e00a09d1fef154f51893c9c25abdb12f26b4b64cf5d317faf2",
+      "pmcid": "PMC2746259"
+    },
+    "24982385": {
+      "pmid": "24982385",
+      "title": "Clinical pharmacokinetics of capecitabine and its metabolites in combination with the monoclonal antibody bevacizumab.",
+      "year": "2014",
+      "doi": null,
+      "abstract_sha256": "607ae30b0e0ad319dc68fc4333dd5fe4539a56d89e9b5d5e74c9171fd22bd0e6"
+    },
+    "28314990": {
+      "pmid": "28314990",
+      "title": "An apparent clinical pharmacokinetic drug-drug interaction between bevacizumab and the anti-placental growth factor monoclonal antibody RO5323441 via a target-trapping mechanism.",
+      "year": "2017",
+      "doi": "10.1007/s00280-017-3242-8",
+      "abstract_sha256": "8d591c6f1b768b784371b30b120db46626a09e1132c2b038cd8c71b4f6f0f1a8"
+    },
+    "3935458": {
+      "pmid": "3935458",
+      "title": "Naloxone inhibits sulpiride-induced hyperprolactinaemia in man.",
+      "year": "1985",
+      "doi": "10.1111/j.1365-2362.1985.tb00183.x",
+      "abstract_sha256": "57381799f487f2cd0fbc11a45e8b10736e9dc864a28763d22b1cb5c95f793e09"
+    },
+    "24705975": {
+      "pmid": "24705975",
+      "title": "Pharmacokinetics of pazopanib administered in combination with bevacizumab.",
+      "year": "2014",
+      "doi": "10.1007/s00280-014-2455-3",
+      "abstract_sha256": "ace52e723bb166289737e6965631b602a73875640c8d7115cc52d5c2fc26d126"
+    },
+    "27225130": {
+      "pmid": "27225130",
+      "title": "Redirecting abiraterone metabolism to fine-tune prostate cancer anti-androgen therapy.",
+      "year": "2016",
+      "doi": "10.1038/nature17954",
+      "abstract_sha256": "ebcfd21a52eeb5655556be25da87c777f49c4e981c13c6de7013551b94293ad2",
+      "pmcid": "PMC5111629",
+      "xml_sha256": "74a31d0d5f1c197779c82b72ca6c5755fed8c2c3e9b5203f710cec443252317a"
+    },
+    "11994888": {
+      "pmid": "11994888",
+      "title": "A pilot, randomized, open-label trial assessing safety and pharmakokinetic parameters of co-administration of rivastigmine with risperidone in dementia patients with behavioral disturbances.",
+      "year": "2002",
+      "doi": "10.1002/gps.599",
+      "abstract_sha256": "85bf05e5648661cacdc7d85acb9f0fe9c6545107ded6b35978fa824dc5f999fd"
+    },
+    "22097347": {
+      "pmid": "22097347",
+      "title": "[Effects of Ginkgo biloba extract on anticoagulation and blood drug level of warfarin in healthy wolunteers].",
+      "year": "2011",
+      "doi": null,
+      "abstract_sha256": "494ba5918aa494c4939a421a5ec12407e1052ad613de5422e3fb576a4fd3fe4c"
+    },
+    "17982321": {
+      "pmid": "17982321",
+      "title": "Effect of Ginkgo biloba (EGb 761) and aspirin on platelet aggregation and platelet function analysis among older adults at risk of cardiovascular disease: a randomized clinical trial.",
+      "year": "2007",
+      "doi": "10.1097/MBC.0b013e3282f102b1",
+      "abstract_sha256": "0cc96552d8f5d07a4fd9243c096a3c2e33246323844a1558bada212012e0fced"
+    },
+    "6380447": {
+      "pmid": "6380447",
+      "title": "Trazodone-oral cocaine interactions.",
+      "year": "1984",
+      "doi": "10.1001/archpsyc.1984.01790200077010",
+      "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465"
+    },
+    "21496064": {
+      "pmid": "21496064",
+      "title": "Effects of strong CYP2D6 and 3A4 inhibitors, paroxetine and ketoconazole, on the pharmacokinetics and cardiovascular safety of tamsulosin.",
+      "year": "2011",
+      "doi": "10.1111/j.1365-2125.2011.03988.x",
+      "abstract_sha256": "a8e17b7364ac70b9d355efe074c6c20ecd9b13a1838547ff403dd83a24d11c02",
+      "pmcid": "PMC3162654"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "ginkgo biloba extract",
+        "talinolol"
+      ],
+      "searches": [
+        "s17-ginkgo"
+      ],
+      "findings": [
+        {
+          "pmid": "19401473",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "talinolol exposure with repeated ginkgo extract",
+          "direction": "increased",
+          "observation": "十名健康男性依序口服 talinolol 100 mg 單用、併單次口服銀杏萃取物 120 mg 及重複 360 mg/日 14 天後比較。單次未見變化，重複後峰值升 36%，AUC 至 24 小時升 26%，至無限期升 22%。可能涉及 P-gp 或其他轉運蛋白，製劑組成與台灣產品未核。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "days": 14.0,
+            "cmax_increase_pct": 36.0,
+            "auc24_increase_pct": 26.0,
+            "auc_increase_pct": 22.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ginkgo biloba extract",
+        "simvastatin"
+      ],
+      "searches": [
+        "s17-ginkgo"
+      ],
+      "findings": [
+        {
+          "pmid": "23451885",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "parent simvastatin exposure after 14 days",
+          "direction": "decreased",
+          "observation": "14 名健康志願者隨機兩期開放交叉，simvastatin 40 mg 每日與安慰劑或銀杏萃取物 120 mg 每日兩次各 14 天，洗脫一個月。母藥 AUC 至 24 小時、至無限期及峰值分別下降 39%、36% 及 32%。酸型藥動與降膽固醇效果未見顯著差異，不能由母藥推定療效或等同其他萃取製劑。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "auc24_decrease_pct": 39.0,
+            "auc_decrease_pct": 36.0,
+            "cmax_decrease_pct": 32.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ginkgo biloba extract",
+        "midazolam"
+      ],
+      "searches": [
+        "s17-ginkgo"
+      ],
+      "findings": [
+        {
+          "pmid": "18205997",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single oral probe exposure following ginkgo extract",
+          "direction": "decreased",
+          "observation": "14 人開放單一順序研究，lopinavir/ritonavir 洗脫後另比較標準化銀杏萃取物四週前後單次口服探針。midazolam AUC 至無限期降低 34%，峰值降低 31%，支持 CYP3A 誘導可能。摘要未列探針分析人數，未核對台灣製劑。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 14.0,
+            "weeks": 4.0,
+            "auc_decrease_pct": 34.0,
+            "cmax_decrease_pct": 31.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ginkgo biloba extract",
+        "fexofenadine"
+      ],
+      "searches": [
+        "s17-ginkgo"
+      ],
+      "findings": [
+        {
+          "pmid": "18205997",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single oral probe exposure following ginkgo extract",
+          "direction": "no_significant_change",
+          "observation": "14 人開放單一順序研究，lopinavir/ritonavir 洗脫後另比較標準化銀杏萃取物四週前後單次口服探針。fexofenadine 暴露未見顯著變化，不能排除對其他轉運探針的作用。摘要未列探針分析人數，未核對台灣製劑。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 14.0,
+            "weeks": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ginkgo biloba extract",
+        "lopinavir"
+      ],
+      "searches": [
+        "s17-ginkgo"
+      ],
+      "findings": [
+        {
+          "pmid": "18205997",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady state exposure of lopinavir in a boosted regimen",
+          "direction": "no_significant_change",
+          "observation": "14 名健康志願者開放單一順序，固定 lopinavir/ritonavir 達穩態後併用標準化銀杏萃取物兩週，lopinavir 暴露未見顯著變化。ritonavir 對 CYP3A 的抑制可能影響結果。無獨立單方比較，不套用其他製劑或無增強劑的療程。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "weeks": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ginkgo biloba extract",
+        "ritonavir"
+      ],
+      "searches": [
+        "s17-ginkgo"
+      ],
+      "findings": [
+        {
+          "pmid": "18205997",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady state exposure of ritonavir in a boosted regimen",
+          "direction": "no_significant_change",
+          "observation": "14 名健康志願者開放單一順序，固定 lopinavir/ritonavir 達穩態後併用標準化銀杏萃取物兩週，ritonavir 暴露未見顯著變化。ritonavir 對 CYP3A 的抑制可能影響結果。無獨立單方比較，不套用其他製劑或無增強劑的療程。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "weeks": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cisplatin",
+        "cetuximab, chimeric antibody"
+      ],
+      "searches": [
+        "s17-cetuximab"
+      ],
+      "findings": [
+        {
+          "pmid": "31788317",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "cetuximab peak and AUC to last measurable time",
+          "direction": "reported",
+          "observation": "進階實體腫瘤第二期開放試驗，表三可評估 14 人，靜脈 cetuximab 單用與合用 cisplatin 的穩態峰值幾何平均 194 對 192 μg/mL，AUC 至最後可測時間 14900 對 16300 μg·h/mL。JXBA 的峰值和 AUC 90% 信賴區間落在 0.80 至 1.25 內。另有 5-FU 背景，不能由藥動結果排除骨髓毒性。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "cmax_alone": 194.0,
+            "cmax_with": 192.0,
+            "auc_last_alone": 14900.0,
+            "auc_last_with": 16300.0
+          },
+          "locator": "Table 3 and Pharmacokinetic evaluation"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "carboplatin",
+        "cetuximab, chimeric antibody"
+      ],
+      "searches": [
+        "s17-cetuximab"
+      ],
+      "findings": [
+        {
+          "pmid": "31788317",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "cetuximab peak and AUC to last measurable time",
+          "direction": "reported",
+          "observation": "進階實體腫瘤第二期開放試驗，表三可評估 5 人，靜脈 cetuximab 單用與合用 carboplatin 的穩態峰值幾何平均 199 對 199 μg/mL，AUC 至最後可測時間 17200 對 16800 μg·h/mL。JXBB 僅五人完成兩期，未正式統計比較 cetuximab，不推論等效。另有 5-FU 背景，不能由藥動結果排除骨髓毒性。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "cmax_alone": 199.0,
+            "cmax_with": 199.0,
+            "auc_last_alone": 17200.0,
+            "auc_last_with": 16800.0
+          },
+          "locator": "Table 3 and Pharmacokinetic evaluation"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cetuximab, chimeric antibody",
+        "capecitabine"
+      ],
+      "searches": [
+        "s17-cetuximab"
+      ],
+      "findings": [
+        {
+          "pmid": "27630318",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "capecitabine exposure and conversion",
+          "direction": "reported",
+          "observation": "24 名未接受化療的 KRAS 野生型結直腸癌患者，隨機兩組各 12 人比較口服 capecitabine 每次 1000 mg/m² 每日兩次，單用與併用靜脈 cetuximab 並反轉順序。未檢出具臨床意義的藥動及代謝轉換變化，摘要未列區間，不推定安全。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "per_arm": 12.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cetuximab, chimeric antibody",
+        "irinotecan"
+      ],
+      "searches": [
+        "s17-cetuximab"
+      ],
+      "findings": [
+        {
+          "pmid": "16051481",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "reciprocal irinotecan and cetuximab AUC",
+          "direction": "no_significant_change",
+          "observation": "14 名患者比較先用 irinotecan 或 cetuximab 再併用的兩個時程。區室模型第 1 與第 4 週兩藥平均 AUC 均未見顯著差異。irinotecan 半衰期 16.02 對 13.99 小時，cetuximab 比較第 3 與第 4 週為 106 對 111 小時。不能據此排除毒性。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "irinotecan_first_h": 16.02,
+            "irinotecan_fourth_h": 13.99
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "bevacizumab",
+        "irinotecan"
+      ],
+      "searches": [
+        "s17-bevacizumab"
+      ],
+      "findings": [
+        {
+          "pmid": "19415281",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "dose normalized irinotecan and SN-38 AUC",
+          "direction": "no_significant_change",
+          "observation": "45 人入組開放固定順序 FOLFIRI 療程，第 1 和第 3 週期比較有無 bevacizumab，irinotecan 與 SN-38 劑量校正後 AUC 至最後時點未見差異。UGT1A1 基因變異及暴露與毒性的探索性關聯另看。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 45.0,
+            "cycle_first": 1.0,
+            "cycle_second": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "bevacizumab",
+        "capecitabine"
+      ],
+      "searches": [
+        "s17-bevacizumab"
+      ],
+      "findings": [
+        {
+          "pmid": "24982385",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "capecitabine and metabolite concentrations",
+          "direction": "no_significant_change",
+          "observation": "九名晚期結直腸癌患者先以 capecitabine 每次 1250 mg/m² 每日兩次治療兩週休一週。第二週期起加 bevacizumab 7.5 mg/kg 短時間輸注，母藥及代謝物平均濃度曲線略低但未達顯著。時序固定，無法排除週期效應與其他毒性。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "bevacizumab_mg_kg": 7.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "bevacizumab",
+        "ro5323441"
+      ],
+      "searches": [
+        "s17-bevacizumab"
+      ],
+      "findings": [
+        {
+          "pmid": "28314990",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "model estimate of RO5323441 clearance",
+          "direction": "decreased",
+          "observation": "四個第一期試驗 61 人跨試驗族群模型。併用組為復發膠質母細胞瘤 22 人，模型估計 RO5323441 清除率減少 53%。不同癌種與試驗，未有相同條件對照。VEGFR-1 相關機制待驗證。",
+          "pathways": [],
+          "measurements": {
+            "n": 61.0,
+            "combined_n": 22.0,
+            "modeled_clearance_decrease_pct": 53.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "naloxone",
+        "sulpiride"
+      ],
+      "searches": [
+        "s17-sulpiride-endocrine"
+      ],
+      "findings": [
+        {
+          "pmid": "3935458",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "prolactin response under opioid antagonism",
+          "direction": "mixed",
+          "observation": "十名健康志願者雙盲隨機交叉，兩組各五人分別固定 sulpiride 或 naloxone，同時靜脈注射，追蹤四小時。naloxone 0.4 mg 抑制 sulpiride 所致泌乳激素上升，0.8 mg 未見顯著改變。提高 sulpiride 劑量可逆轉抑制反應。未報絕對差，不外推到口服或長期。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "arm_n": 5.0,
+            "followup_h": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "bevacizumab",
+        "pazopanib"
+      ],
+      "searches": [
+        "s17-bevacizumab-sequence"
+      ],
+      "findings": [
+        {
+          "pmid": "24705975",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "pazopanib trough before and 24 hours after bevacizumab",
+          "direction": "no_significant_change",
+          "observation": "第一期 25 人口服 pazopanib 400 或 600 mg，第 15 天靜脈 bevacizumab 7.5 mg/kg 輸注前和 24 小時後的谷濃度比較，未見顯著升高。第 1 至 15 天模型估算表觀清除率降 16.4%，固定時序，作者未歸因為併藥交互作用。不能由谷濃度排除安全風險。",
+          "pathways": [],
+          "measurements": {
+            "n": 25.0,
+            "post_infusion_h": 24.0,
+            "modeled_clearance_decrease_pct": 16.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dutasteride",
+        "abiraterone acetate"
+      ],
+      "searches": [
+        "s17-dutasteride-abi"
+      ],
+      "findings": [
+        {
+          "pmid": "27225130",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "formation of 5 alpha and 5 beta reduced abiraterone metabolites",
+          "direction": "mixed",
+          "observation": "轉移去勢抗性前列腺癌第二期 NCT01393730，abiraterone acetate 每日 1000 mg 加 prednisone 5 mg 八週後加入 dutasteride 每日 3.5 mg。17 人三次採血齊全，1 人停藥排除。16 人第 3 至第 4 週期平均 5α-Abi 25.8 降至 2.9 nM，D4A 9.9 升至 18.2 nM。三項 5β 代謝物未下降，符合 5α 還原酶抑制。母藥 191.2 至 372.4 nM 未達顯著（p=0.051），數值照正文，補表三逐列重算母藥為 191.49 至 372.98 nM，D4A 起值 9.96 nM，差異待核，不能推論存活利益。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "excluded": 1.0,
+            "alpha_before_nm": 25.8,
+            "alpha_after_nm": 2.9,
+            "d4a_before_nm": 9.9,
+            "d4a_after_nm": 18.2,
+            "parent_before_nm": 191.2,
+            "parent_after_nm": 372.4,
+            "parent_p": 0.051
+          },
+          "locator": "Extended Data Table 3, Figure 4 and Methods"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "risperidone",
+        "rivastigmine"
+      ],
+      "searches": [
+        "s17-rivastigmine-pd"
+      ],
+      "findings": [
+        {
+          "pmid": "11994888",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "adverse events with coadministration in dementia",
+          "direction": "reported",
+          "observation": "失智患者隨機開放先導試驗 20 週，阿茲海默症 65 人、血管性 10 人、兩者合併 15 人。比較 rivastigmine 每日 3 至 12 mg、risperidone 每日 0.5 至 2 mg 單用或併用。作者未觀察到具臨床相關性的不良交互作用。未列逐組事件數、途徑與藥動數值，不能推定無害或影響方向。",
+          "pathways": [],
+          "measurements": {
+            "weeks": 20.0,
+            "alzheimer_n": 65.0,
+            "vascular_n": 10.0,
+            "mixed_n": 15.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ginkgo biloba extract",
+        "warfarin"
+      ],
+      "searches": [
+        "s17-ginkgo-inr"
+      ],
+      "findings": [
+        {
+          "pmid": "22097347",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "single dose warfarin pharmacokinetics and coagulation",
+          "direction": "mixed",
+          "observation": "12 名健康志願者隨機雙盲安慰劑交叉，銀杏萃取物或安慰劑五週，第 29 天單次 warfarin 5 mg。作者報告峰值、AUC、半衰期上升，表觀清除率下降，凝血指標未見顯著影響。摘要的 AUC 時間單位仍須查原表，未報萃取物每錠含量。不能排除出血或套用台灣製劑。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "warfarin_mg": 5.0,
+            "day": 29.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ginkgo biloba extract",
+        "aspirin"
+      ],
+      "searches": [
+        "s17-ginkgo-inr"
+      ],
+      "findings": [
+        {
+          "pmid": "17982321",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "platelet function during four weeks of EGb 761 and aspirin",
+          "direction": "no_significant_change",
+          "observation": "有周邊動脈疾病或心血管危險因子者已用 aspirin 325 mg/日，隨機雙盲併 EGb 761 每日 300 mg 或安慰劑四週。血小板功能分析各 29 與 26 人，聚集試驗各 23 與 21 人，未見顯著差異。樣本小，不能排除出血或轉用至成分比例不同的製劑。",
+          "pathways": [],
+          "measurements": {
+            "weeks": 4.0,
+            "pfa_active": 29.0,
+            "pfa_control": 26.0,
+            "aggregation_active": 23.0,
+            "aggregation_control": 21.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "trazodone hydrochloride",
+        "cocaine hydrochloride"
+      ],
+      "searches": [
+        "s17-trazodone"
+      ],
+      "findings": [
+        {
+          "pmid": "6380447",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "pressor and subjective responses after oral challenge",
+          "direction": "mixed",
+          "observation": "八名有使用史的健康男性雙盲比較，單次口服 trazodone hydrochloride 100 mg 或安慰劑預處置。血壓與瞳孔反應減弱，正腎上腺素升幅較大，主觀欣快感未變。多終點不同向，不作安全或治療推論。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "paroxetine",
+        "tamsulosin hcl"
+      ],
+      "searches": [
+        "s17-tamsulosin"
+      ],
+      "findings": [
+        {
+          "pmid": "21496064",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "tamsulosin AUC and peak in CYP2D6 extensive metabolizers",
+          "direction": "increased",
+          "observation": "健康男性 CYP2D6 廣泛代謝者開放隨機交叉，paroxetine 每日口服 20 mg 重複給藥加單次 tamsulosin HCl 0.4 mg 膠囊。峰值和 AUC 幾何平均比分別 1.34（90% CI 1.21 至 1.49）和 1.64（1.44 至 1.85），半衰期 11.4 延至 15.3 小時。姿勢試驗未見具臨床意義的變化，不能推定其他表型無風險。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "cmax_ratio": 1.34,
+            "cmax_lo": 1.21,
+            "cmax_hi": 1.49,
+            "auc_ratio": 1.64,
+            "auc_lo": 1.44,
+            "auc_hi": 1.85
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

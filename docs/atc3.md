@@ -834,3 +834,23 @@ python scripts/atc3_product_evidence.py lookup BC27134100
 ```
 
 眼用 atropine 及口服 minoxidil 再查仍未解。[20362846](https://pubmed.ncbi.nlm.nih.gov/20362846/) 的眼部試驗含三種背景散瞳藥，無法指派給個別配對。[1173832](https://pubmed.ncbi.nlm.nih.gov/1173832/) 僅載三人需加 guanethidine，未提供獨立作用比較。保留原警示，不能由限縮檢索零命中推定安全。
+
+## s17b 抗體名稱、銀杏與代謝物
+
+[57 次有效查詢](architecture/atc3/s17-receipts.json)取得 556 筆、544 個不同 PMID，四次零命中。另一次查詢有缺詞警告，替代查詢與 14 篇全文取得狀態見[回查紀錄](architecture/atc3/s17-access.json)。兩篇另取得 Europe PMC XML。僅保留雜湊、定位和結構化結果。
+
+[圖譜](architecture/audits/ddi-20261231-s17b.json)從 824 對、733 篇增至 845 對、752 篇。新增 21 對中的 20 對符合研究設計門檻。排除跨試驗估計的 RO5323441 清除率。另兩篇不同療程未重複計分。原有 8 組終點缺口、33 項訊號仍待查。
+
+[固定分母](architecture/atc3/progress-114-s17b.json)至少一組由 218 增至 221 席，至少三組由 182 增至 188 席（40.96%），對應 174/436 個名稱，126 席同時符合原欄位核對條件。高風險補充清單另計 10/10。距 414 席尚差 226 席。[上輪 11 個僅差一組的成分](architecture/atc3/last-partner-s17b.json)中，dutasteride、sulpiride、rivastigmine 達標。另新增 bevacizumab、cetuximab 和銀杏萃取物。[271 席閱讀清單](architecture/atc3/triage-114-s17b.json)保留待查原因。
+
+[新增仿單對照](architecture/atc3/product-114-s17b-review.json)涵蓋六個新席及既有 capecitabine。全體共 187 份收件、249 項對照，排除 23 項來源差異後有 31 席達三項對照。給藥途徑核對只針對達標所採用的研究，不代表適用於該產品。
+
+- 對 `query_pharmacy` 傳入 `{"intent":"interaction","query":"cetuximab","context":{"partner":"irinotecan"}}`。藥證 KC00877238 第 1 節與 [PMID 31788317](https://pmc.ncbi.nlm.nih.gov/articles/PMC6875703/) 支持短名對照。母藥 AUC、內酯及 SN-38 結合物依時程分讀。含鉑療法感染警示不能由藥動結果排除。
+- [PMC5111629](https://pmc.ncbi.nlm.nih.gov/articles/PMC5111629/) 在 prednisone 背景加入 dutasteride。正文與補表三逐列 16 人重算的母藥濃度分別為 191.2、372.4 和 191.49、372.98 nM，原因未解。第 3 至第 4 週期 5α-Abi 下降、D4A 上升，不能推論存活效益。這次僅依原表重算平均值，無須推算未觀察到的療效。
+- 銀杏 AC406991G0 仿單第 7 節的 acetylsalicylic acid 對應 aspirin，僅限該版。短期血小板試驗不能排除出血。warfarin 暴露、凝血及觀察性出血研究另列，未核製劑者不合併。口服 sulpiride AC365061G0 與三篇注射研究均不同途徑。
+
+```sh
+python scripts/atc3_product_evidence.py lookup KC00877238
+python scripts/atc3_product_evidence.py lookup AC406991G0
+python scripts/atc3_product_evidence.py lookup AC365061G0
+```

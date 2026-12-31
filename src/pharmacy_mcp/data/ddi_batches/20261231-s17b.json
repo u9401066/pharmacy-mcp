@@ -1,0 +1,91 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s17b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s17-cetuximab": {
+      "query": "\"cetuximab\"[tiab] AND (irinotecan[tiab] OR fluorouracil[tiab] OR capecitabine[tiab] OR cisplatin[tiab] OR carboplatin[tiab] OR erlotinib[tiab] OR bevacizumab[tiab]) AND (pharmacokinetic*[ti] OR interaction*[ti] OR clearance[ti] OR disposition[ti] OR absorption[ti] OR bioavailability[ti] OR antagonis*[ti] OR pretreatment[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "27630318",
+        "27393140",
+        "22615057",
+        "19770383",
+        "19020749",
+        "30811063",
+        "25103371",
+        "26187737",
+        "31788317",
+        "36345721",
+        "16051481",
+        "28859058",
+        "16619542",
+        "26054596",
+        "20651393",
+        "37853236",
+        "42053579",
+        "35773405"
+      ],
+      "total": 28,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "20651393": {
+      "pmid": "20651393",
+      "title": "Pharmacokinetics of irinotecan in combination with biweekly cetuximab in patients with advanced colorectal cancer.",
+      "year": "2010",
+      "doi": null,
+      "abstract_sha256": "2a6dda09047b0b4c6fc2cedced85ea3796bc1976dc1597961c36420f7b77ead8"
+    },
+    "16619542": {
+      "pmid": "16619542",
+      "title": "In vivo disposition of irinotecan (CPT-11) and its metabolites in combination with the monoclonal antibody cetuximab.",
+      "year": "2006",
+      "doi": null,
+      "abstract_sha256": "89494f2d508fca1539403b030cb14e92810336628a4a84a5ef8aab5360981195"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "cetuximab, chimeric antibody",
+        "irinotecan"
+      ],
+      "searches": [
+        "s17-cetuximab"
+      ],
+      "findings": [
+        {
+          "pmid": "20651393",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "SN-38 glucuronide AUC through 48 hours in biweekly FOLFIRI",
+          "direction": "decreased",
+          "observation": "11 名晚期結直腸癌患者前瞻配對交叉研究，雙週 irinotecan 180 mg/m²，第 2 天起雙週輸注 cetuximab 500 mg/m²。第 1 與第 3 或 4 週期比較，母藥與活化未見臨床重要影響，合併時 SN-38 葡萄糖醛酸結合物 AUC 至 48 小時低 27%（p < 0.05）。去毒延遲僅為假說，不能外推其他時程。",
+          "pathways": [],
+          "measurements": {
+            "n": 11.0,
+            "auc48_decrease_pct": 27.0
+          }
+        },
+        {
+          "pmid": "16619542",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "active lactone versus overall irinotecan exposure with weekly cetuximab",
+          "direction": "mixed",
+          "observation": "晚期結直腸癌，irinotecan 每三週 350 mg/m²，第 2 天 cetuximab 400 mg/m² 再每週 250 mg/m²。首兩次 irinotecan 輸注比較，整體藥動與代謝物未見顯著改變，但合併時活性內酯峰值較低，單用內酯 AUC 至末次採樣較高（p < 0.02）。摘要未列人數與幅度。",
+          "pathways": [],
+          "measurements": {
+            "irinotecan_mg_m2": 350.0,
+            "cetuximab_loading_mg_m2": 400.0,
+            "maintenance_mg_m2": 250.0
+          }
+        }
+      ]
+    }
+  ]
+}

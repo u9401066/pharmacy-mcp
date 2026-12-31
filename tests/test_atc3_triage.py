@@ -304,3 +304,23 @@ def test_s16_recheck_all_eleven_names_and_keep_search_leads_separate():
     del doc["records"]["DUTASTERIDE"]
     with pytest.raises(ValueError, match="Incomplete"):
         M["last_partner"](*paths, doc)
+
+
+def test_s17_recheck_all_eleven_names_and_keep_search_leads_separate():
+    patch = ROOT / "progress-114-s17b.json"
+    queue = M["read"](ROOT / "triage-114-s17b.json")
+    assert queue["patch_sha256"] == M["sha"](patch)
+    assert (queue["seats"], queue["names"]) == (271, 262)
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["queue"](patch, Path(cache)) == queue
+    paths = (ROOT / "progress-114-s16b.json", patch, ROOT / "s17-receipts.json")
+    doc = M["read"](ROOT / "last-partner-s17b.json")
+    remaining = M["last_partner"](*paths, doc)
+    assert len(remaining) == 8 and doc["records"].keys() - remaining.keys() == {
+        "DUTASTERIDE",
+        "SULPIRIDE",
+        "RIVASTIGMINE",
+    }
+    del doc["records"]["DUTASTERIDE"]
+    with pytest.raises(ValueError, match="Incomplete"):
+        M["last_partner"](*paths, doc)

@@ -183,6 +183,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s14", ("s14", "s14b"), 65, 30),
         ("s15", ("s15", "s15b"), 64, 30),
         ("s16", ("s16", "s16b"), 59, 28),
+        ("s17", ("s17", "s17b"), 57, 19),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -757,3 +758,24 @@ def test_s16_observations_add_on_and_probe_results_do_not_promote_pairs():
     assert "co-trimoxazole" in e["AZATHIOPRINE"]["after"]
     assert "allopurinol" not in e["AZATHIOPRINE"]["after"]
     assert e["IVERMECTIN"]["after"]["praziquantel"] == ["16271272"]
+
+
+def test_s17_direct_pairs_exclude_the_clearance_model_and_unverified_salt():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-s17b.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for field in ("receipts_sha256", "follow_sha256"):
+        current[field] = prior[field]
+    assert M["delta"](prior, current) == patch
+    seats = current["counts"]["seats"]
+    assert seats["n"] == 459 and seats["field_match_and_3"] == 126
+    assert seats["after"] == {"at_least_1": 221, "at_least_3": 188}
+    e = current["evidence"]
+    assert set(e["BEVACIZUMAB"]["after"]) == {"irinotecan", "capecitabine", "pazopanib"}
+    assert "ketoconazole" not in e["TAMSULOSIN HCL"]["after"]
+    assert e["GINKGO BILOBA EXTRACT"]["after"]["warfarin"] == ["22097347"]
+    assert e["CETUXIMAB, CHIMERIC ANTIBODY"]["after"]["irinotecan"] == ["16051481"]

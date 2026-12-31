@@ -43,8 +43,9 @@ PREVIOUS = {
     "s14b": "s13b",
     "s15b": "s14b",
     "s16b": "s15b",
+    "s17b": "s16b",
 }
-LATEST = "s16b"
+LATEST = "s17b"
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -174,6 +175,15 @@ def extract(
     )
     if confirmed:
         hits = sorted(set(hits) | {"co-trimoxazole"})
+    aspirin = (
+        permit == "衛署藥製字第040699號"
+        and hashlib.sha256(sections["7"].encode()).hexdigest()
+        == "7f9dc65debd005d0cff7a8d014432029aee0afe744c61f30ce93a5ba911ebe37"
+        and "aspirin" in partners
+        and "acetylsalicylic acid" in sections["7"]
+    )
+    if aspirin:
+        hits = sorted(set(hits) | {"aspirin"})
     matches = {"7": hits}
     if include_pk and page.sections.get("11") == "藥物動力學特性":
         text = " ".join(page.content.get("11", []))
@@ -186,6 +196,9 @@ def extract(
             {"reviewed_combination": {"co-trimoxazole": combination}}
             if confirmed
             else {}
+        ),
+        **(
+            {"reviewed_synonym": {"aspirin": "acetylsalicylic acid"}} if aspirin else {}
         ),
         **({"reviewed_chinese": names} if names else {}),
         **({"section_hits": matches} if include_pk else {}),
@@ -1326,6 +1339,7 @@ def lookup(code):
                     "section_hits",
                     "reviewed_chinese",
                     "reviewed_combination",
+                    "reviewed_synonym",
                     "section_sha256",
                 )
                 if field in c

@@ -1284,3 +1284,96 @@ def test_s16_preserve_the_combined_antibiotic_and_conflicting_confidence_bounds(
                     a["pmid"] == pmid and "2.35 to -5.71" in a["abstract"]
                     for a in hit["items"]
                 )
+
+
+def test_s17_antibody_identity_and_ginkgo_synonym_bind_to_specific_inserts():
+    from pharmacy_mcp.domain.models.ddi import CETUXIMAB_NAME as name
+
+    _, path, review = M["locations"]("s17b")
+    cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
+    if cache:
+        assert M["capture"](Path(cache), "s17b") == M["read"](path)
+    doc = M["read"](review)
+    index, notes = M["extend_review"](doc, Path(cache) if cache else None, "s17b")
+    graph = load_graph("20261231-s17b")
+    assert index["snapshot"] == graph.snapshot
+    assert (
+        len(notes["seats"]) == 188
+        and sum(len(v["pairs"]) for v in notes["seats"].values()) == 249
+    )
+    assert sum(len(v["captures"]) for v in index["records"].values()) == 187
+    row = index["records"]["L01F-2"]
+    assert row["name"].lower() == name["registered"]
+    assert (row["permit"], row["code"]) == (name["permit"], name["code"])
+    assert (
+        row["captures"][0]["section_sha256"][name["section"]] == name["section_sha256"]
+    )
+    assert graph.reports["research"][name["pmid"]]["xml_sha256"] == name["xml_sha256"]
+    assert M["lookup"]("AC406991G0")["sources"][0]["reviewed_synonym"] == {
+        "aspirin": "acetylsalicylic acid"
+    }
+    assert all(
+        v["status"] == "different_route"
+        for v in notes["seats"]["N05A-2"]["route_screen"]["studies"].values()
+    )
+    bad = deepcopy(doc)
+    del bad["route_screens"]["L01F-2"]["studies"]["31788317"]
+    with pytest.raises(ValueError, match="Incomplete route"):
+        M["extend_review"](bad, batch="s17b")
+    bad = deepcopy(doc)
+    bad["seats"]["L01F-2"]["composition_sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="Unverified injection"):
+        M["extend_review"](bad, batch="s17b")
+
+
+def test_s17_reviewed_sources_replay_table_means_without_replacing_text():
+    import xml.etree.ElementTree as ET
+
+    path = M["ROOT"] / "s17-receipts.json"
+    log = M["read"](M["ROOT"] / "s17-access.json")
+    assert log["receipts_sha256"] == M["SHA"](path)
+    receipts = M["read"](path)
+    excluded = log["excluded"]
+    assert excluded["id"] not in receipts and excluded["replacement"] in receipts
+    papers = log["papers"]
+    assert len(papers) == 14
+    for pid, rec in papers.items():
+        assert pid in receipts[rec["search"]]["pmids"]
+        assert rec["limits"] and rec["next_step"]
+    means = papers["27225130"]["cycle_3_4_nm"]
+    assert means["reported"]["Abi"] == [191.2, 372.4] and means["n"] == 16
+    assert means["table_mean"]["Abi"] == [191.490625, 372.97625]
+    if root := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(root)
+        hit = cache / "hits" / (excluded["id"] + ".json")
+        assert (
+            M["SHA"](hit) == excluded["sha256"]
+            and M["read"](hit)["warnings"] == excluded["warnings"]
+        )
+        for pid, rec in papers.items():
+            assert (
+                M["fulltext_receipt"](cache / "review" / f"full-{pid}.json", pid)
+                == rec["fulltext_request"]
+            )
+            if "pmcid" in rec:
+                assert (
+                    M["SHA"](cache / "review" / (rec["pmcid"] + ".xml"))
+                    == rec["xml_sha256"]
+                )
+        hits = M["read"](cache / "hits/s17-cetuximab.json")["items"]
+        for pid in ["31788317", "27630318", "16051481"]:
+            assert (
+                "Cetuximab" in next(i for i in hits if i["pmid"] == pid)["mesh_terms"]
+            )
+        table = ET.parse(cache / "review/PMC5111629.xml").find(
+            ".//table-wrap[@id='T3']"
+        )
+        assert table is not None and table.findtext("label") == "Extended Data Table 3"
+        rows = table.findall(".//tr")
+        for i, drug in enumerate(["Abi", "D4A", "alpha"]):
+            for j in range(2):
+                cells = [v.text for v in rows[1 + 3 * i + j].findall("td")]
+                assert cells[-17] == f"cycle {3 + j}"
+                assert sum(map(Decimal, cells[-16:])) / 16 == Decimal(
+                    str(means["table_mean"][drug][j])
+                )

@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-s16b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-s17b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 824 and result["counts"] == {"endpoint": 8, "signal": 33}
+    assert result["pairs"] == 845 and result["counts"] == {"endpoint": 8, "signal": 33}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2035,3 +2035,40 @@ def test_pack_cannot_promote_indexed_case_reports(tmp_path, design, relation):
     )
     with pytest.raises(ValueError, match="requires a case signal"):
         runpy.run_path(str(SCRIPT))["pack"](tmp_path, review, tmp_path / "output.json")
+
+
+@pytest.mark.asyncio
+async def test_cetuximab_reviewed_name_is_scoped_and_cannot_form_a_self_pair():
+    from pharmacy_mcp.domain.models.ddi import CETUXIMAB_NAME
+
+    h = PharmacyHarness()
+    for q, partner, field in [
+        ("Cetuximab", "cisplatin", "query"),
+        ("irinotecan", "cetuximab", "partner"),
+    ]:
+        answer = await h.query(
+            q, sources=["ddi-evidence"], context={"partner": partner}
+        )
+        data = answer.data["provider_results"]["ddi-evidence"]
+        assert data["name_match"] == {
+            **CETUXIMAB_NAME,
+            "fields": [field],
+            "clinical_transfer": False,
+        }
+        assert data["claims"] and not data["name_match"]["clinical_transfer"]
+        assert any(
+            s.version == CETUXIMAB_NAME["section_sha256"] for s in answer.sources
+        )
+        if field == "partner":
+            assert set(data["research"]) == {"16051481", "16619542", "20651393"}
+            assert any("PMC6875703" in s.uri for s in answer.sources)
+    with pytest.raises(ValueError, match="Invalid partner"):
+        lookup("cetuximab", partner=CETUXIMAB_NAME["registered"])
+    assert "name_match" not in lookup("cetuximab biosimilar")
+    assert "name_match" not in lookup(CETUXIMAB_NAME["registered"])
+    assert lookup("cetuximab", system="compare", partner="cisplatin")["name_match"][
+        "fields"
+    ] == ["query"]
+    graph = load_graph.__wrapped__("20261231-s17b")
+    graph.reports["research"]["31788317"]["xml_sha256"] = "0" * 64
+    assert "name_match" not in graph.lookup("cetuximab", DDIFilters(), 10)

@@ -299,6 +299,24 @@ class DDIEvidenceProvider:
                 ],
             )
         sources = []
+        if match := data.get("name_match"):
+            sources.append(
+                SourceReference(
+                    provider=self.descriptor.id,
+                    title=f"TFDA · {match['permit']} · 第 1 節成分",
+                    uri="https://mcp.fda.gov.tw/exportpdf/%E8%A1%9B%E7%BD%B2%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC000877%E8%99%9F",
+                    version=match["section_sha256"],
+                )
+            )
+            if match["pmid"] not in data["research"]:
+                sources.append(
+                    SourceReference(
+                        provider=self.descriptor.id,
+                        title="Cetuximab · antibody identity · PMID 31788317",
+                        uri="https://pmc.ncbi.nlm.nih.gov/articles/PMC6875703/",
+                        version=match["xml_sha256"],
+                    )
+                )
         for review in data["regulatory_reviews"]:
             sources.append(
                 SourceReference(

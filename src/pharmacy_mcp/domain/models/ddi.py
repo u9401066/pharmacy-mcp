@@ -29,6 +29,20 @@ def key(value: str) -> str:
 Record = dict[str, Any]
 
 
+# The frozen NHI ingredient includes the antibody description. Keep the
+# connection scoped to the specific reviewed TFDA text and primary study.
+CETUXIMAB_NAME = {
+    "term": "cetuximab",
+    "registered": "cetuximab, chimeric antibody",
+    "code": "KC00877238",
+    "permit": "衛署菌疫輸字第000877號",
+    "section": "1",
+    "section_sha256": "13d433725790249a489b147620678d5bef1334ab2f935d4a2a634e770d3d9c1e",
+    "pmid": "31788317",
+    "xml_sha256": "6c7ade7f0589a7644bce7da6d0c34f253ec35a092f44c38d41cf264744a2ad34",
+}
+
+
 class StudyGroup(BaseModel):
     """Curated co-exposures, not inferred from sharing a PMID."""
 
@@ -271,6 +285,30 @@ class DDIGraph:
     def lookup(self, text: str, filters: DDIFilters, limit: int) -> Record:
         q = key(text)
         partner = key(filters.partner or "")
+        match = CETUXIMAB_NAME
+        term, target = match["term"], match["registered"]
+        alias_fields = []
+        if (
+            filters.system in {"drug", "compare"}
+            and term in (q, partner)
+            and not any(
+                idx.get(("drug", term))
+                for idx in (self.claims, self.roles, self.registry)
+            )
+            and self.reports["research"].get(match["pmid"], {}).get("xml_sha256")
+            == match["xml_sha256"]
+            and any(
+                study["pmid"] == match["pmid"]
+                for row in self.claims.get(("drug", target), [])
+                for study in row.get("studies", [])
+            )
+        ):
+            if q == term:
+                q = target
+                alias_fields.append("query")
+            if partner == term:
+                partner = target
+                alias_fields.append("partner")
         if not q or (
             "partner" in filters.model_fields_set
             and (
@@ -460,6 +498,17 @@ class DDIGraph:
         return deepcopy(
             {
                 "schema": "ddi-evidence/3",
+                **(
+                    {
+                        "name_match": {
+                            **match,
+                            "fields": alias_fields,
+                            "clinical_transfer": False,
+                        }
+                    }
+                    if alias_fields
+                    else {}
+                ),
                 "snapshot": self.snapshot,
                 "regulatory_sha256": self.regulatory_sha256,
                 "pk_sha256": self.pk_sha256,

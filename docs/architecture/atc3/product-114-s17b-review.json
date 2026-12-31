@@ -1,0 +1,315 @@
+{
+  "index_sha256": "6f49b2a69c1299ba88916b8f1e24181f294597edb43e07d430b8eb7580928bf6",
+  "prior_sha256": "3c04e17801957c277bf8fba1699357bf065de2c4866c4e0afce31e25630b69a6",
+  "seats": {
+    "G04C-3": {
+      "code": "BC23952100",
+      "permit": "衛署藥輸字第023952號",
+      "form": "軟膠囊劑",
+      "ingredient": "DUTASTERIDE .5 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "f106613ae370d0c59a66dbdc0a9a90232b03909e219faa77b3ae749ebaab65e8",
+      "section_sha256": "30ccf4f0a4d0832d394d756db0755521c4d7638d9d4164761c2ed68dbfb0cf04",
+      "pairs": {
+        "tamsulosin": {
+          "pmid": "27137714",
+          "pmids": [
+            "27137714"
+          ],
+          "status": "direction_only",
+          "limits": "第 7 節未見臨床重要藥動或藥效交互作用。24 名健康男性以穩態 tamsulosin 0.2 mg 觀察單次 dutasteride 0.5 mg 暴露，不能外推長期安全。",
+          "locator": "7",
+          "section_sha256": "30ccf4f0a4d0832d394d756db0755521c4d7638d9d4164761c2ed68dbfb0cf04"
+        }
+      }
+    },
+    "L01B-1": {
+      "code": "BC22409100",
+      "permit": "衛署藥輸字第022409號",
+      "form": "膜衣錠",
+      "ingredient": "CAPECITABINE 500 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "3be23bc27078c944504546163ee5cc851844a1dac166f52342ecf746c8edc8fd",
+      "section_sha256": "92d04272989c6729e38a2e329919d53c6c733eb585b5b9c6457d2c07f1736fc6",
+      "pairs": {
+        "bevacizumab": {
+          "pmid": "24982385",
+          "pmids": [
+            "24982385"
+          ],
+          "status": "different_conditions",
+          "limits": "第 7 節在 oxaliplatin 背景比較暴露，九人研究未列相同背景，不能直接合併。",
+          "locator": "7",
+          "section_sha256": "92d04272989c6729e38a2e329919d53c6c733eb585b5b9c6457d2c07f1736fc6"
+        }
+      }
+    },
+    "L01F-1": {
+      "code": "KC00807219",
+      "permit": "衛署菌疫輸字第000807號",
+      "form": "注射劑",
+      "ingredient": "BEVACIZUMAB 25 MG/ML",
+      "route": "injection",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "b8aaeac3b056e5f000e1e80f7e03f2d7299c1d24fcb78eb90cdae99e0a037582",
+      "section_sha256": "1353268272753e3515351d7d98db1a597012b1ee07decf3998dd630357c16903",
+      "pairs": {
+        "capecitabine": {
+          "pmid": "24982385",
+          "pmids": [
+            "24982385"
+          ],
+          "status": "direction_only",
+          "limits": "仿單稱未見臨床重要藥動交互作用。九人試驗第二週期加 bevacizumab 後 capecitabine 曲線稍低但未達顯著，不證明等效。",
+          "locator": "7",
+          "section_sha256": "1353268272753e3515351d7d98db1a597012b1ee07decf3998dd630357c16903"
+        },
+        "irinotecan": {
+          "pmid": "19415281",
+          "pmids": [
+            "19415281"
+          ],
+          "status": "direction_only",
+          "limits": "第 7 節關注 irinotecan 與 SN38 的暴露。固定序列 FOLFIRI 研究未見劑量校正 AUC 有差異，不能排除基因與毒性差異。",
+          "locator": "7",
+          "section_sha256": "1353268272753e3515351d7d98db1a597012b1ee07decf3998dd630357c16903"
+        }
+      },
+      "administration_sha256": "d884afc30e9b40657bfe69ab6bbaddbb3ddb6a086b2f8b2c958f73061ec8af27",
+      "composition_sha256": "4a1ad25276fc3dfd11ad50b5ad08e5ab8805bcc860883b29e6f6e6ae9eb1791b"
+    },
+    "L01F-2": {
+      "code": "KC00877238",
+      "permit": "衛署菌疫輸字第000877號",
+      "form": "注射劑",
+      "ingredient": "CETUXIMAB, CHIMERIC ANTIBODY 5 MG/ML",
+      "route": "injection",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "421462e03f2e8ceb1b7b6d467d41c2223fcc4c75574561ba3088c4422a58a46a",
+      "section_sha256": "a55813b82310c9cfc13381865fa6cdd0218dc9a61e2c8ddf62725f7f3691155c",
+      "pairs": {
+        "irinotecan": {
+          "pmid": "16051481",
+          "pmids": [
+            "16051481"
+          ],
+          "status": "direction_only",
+          "limits": "第 7 節兩藥藥動無變化，14 人比較未見平均 AUC 有顯著差異。不同時程下內酯與結合代謝物另有差異。含鉑方案白血球減少及感染警示不能由藥動結果排除，亦不拆分到具名鉑劑。",
+          "locator": "7",
+          "section_sha256": "a55813b82310c9cfc13381865fa6cdd0218dc9a61e2c8ddf62725f7f3691155c"
+        }
+      },
+      "administration_sha256": "eefd76da10bb7c874a1a8d26aad1b8fdcafd045615e27fac99d821933419c3b9",
+      "composition_sha256": "13d433725790249a489b147620678d5bef1334ab2f935d4a2a634e770d3d9c1e"
+    },
+    "N05A-2": {
+      "route": "oral",
+      "next_step": "第 1、3 節為 50 mg 口服錠。第 7 節提及抗膽鹼藥與 digitalis。三篇注射研究均不適用於此途徑，另找口服研究。",
+      "pairs": {}
+    },
+    "N06D-1": {
+      "code": "AC406991G0",
+      "permit": "衛署藥製字第040699號",
+      "form": "膜衣錠",
+      "ingredient": "GINKGO BILOBA EXTRACT 40 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "659d5aa8564b2017bfa45eb8dec5b5d9f5e1e5790beb177e8eefd43ad46924b5",
+      "section_sha256": "7f9dc65debd005d0cff7a8d014432029aee0afe744c61f30ce93a5ba911ebe37",
+      "pairs": {
+        "aspirin": {
+          "pmid": "17982321",
+          "pmids": [
+            "17982321"
+          ],
+          "status": "different_conditions",
+          "limits": "此版本第 7 節具名 acetylsalicylic acid，提示可能影響抗血小板作用。EGb 761 每日 300 mg 併用 aspirin 每日 325 mg 四週未檢出血小板功能差異。製劑與劑量不同，不能排除出血。",
+          "locator": "7",
+          "section_sha256": "7f9dc65debd005d0cff7a8d014432029aee0afe744c61f30ce93a5ba911ebe37"
+        },
+        "warfarin": {
+          "pmid": "22097347",
+          "pmids": [
+            "22097347"
+          ],
+          "status": "different_conditions",
+          "limits": "第 7 節建議更換製劑或改量時監測凝血。12 人單次 warfarin 5 mg 暴露增加，PT、APTT 無顯著變化。沒有長期出血終點，未核同一萃取規格。",
+          "locator": "7",
+          "section_sha256": "7f9dc65debd005d0cff7a8d014432029aee0afe744c61f30ce93a5ba911ebe37"
+        }
+      }
+    },
+    "N06D-3": {
+      "code": "BC22861100",
+      "permit": "衛署藥輸字第022861號",
+      "form": "膠囊劑",
+      "ingredient": "RIVASTIGMINE (HYDROGEN TARTRATE) 1.5 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "d77f1a6547748cdedeed304d8ffed05e1d9d6e82085ddcc3b1ce90434b0d07b5",
+      "section_sha256": "5df3e5607c40af613b3739ca77e28437358cd14314ac72a79d807ec147eba369",
+      "pairs": {
+        "citalopram": {
+          "pmid": "30226087",
+          "pmids": [
+            "30226087"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單第 7 節列 QT 延長風險。健康人認知試驗測字詞回憶，未驗證心電圖安全性，不能解除警示。",
+          "locator": "7",
+          "section_sha256": "5df3e5607c40af613b3739ca77e28437358cd14314ac72a79d807ec147eba369"
+        }
+      },
+      "ingredient_review": {
+        "registered": [
+          "RIVASTIGMINE HYDROGEN TARTRATE"
+        ],
+        "section_sha256": "ae892fc8669eb48a6827411499a019e4773f0b39783d0e11fc59e13a0d92bca0",
+        "administration_sha256": "b1b43661b0a2e4adf51fa6e1d2dd28a0896b95dd54798bced66893fb277c918e",
+        "basis": "第 1 節為 rivastigmine hydrogen tartrate 的主體當量，第 3 節口服膠囊。不得轉用貼片或推定各研究用相同鹽型。"
+      }
+    }
+  },
+  "route_screens": {
+    "G04C-3": {
+      "code": "BC23952100",
+      "source_sha256s": [
+        "f106613ae370d0c59a66dbdc0a9a90232b03909e219faa77b3ae749ebaab65e8"
+      ],
+      "studies": {
+        "16400081": {
+          "route": "unknown",
+          "basis": "口服油劑指 testosterone，未明示 dutasteride 途徑。"
+        },
+        "27137714": {
+          "route": "unknown",
+          "basis": "列單次 0.5 mg，摘要未明示途徑。"
+        },
+        "27225130": {
+          "route": "unknown",
+          "basis": "方法預覽列加用 3.5 mg，未確認途徑。"
+        }
+      }
+    },
+    "L01F-1": {
+      "code": "KC00807219",
+      "source_sha256s": [
+        "b8aaeac3b056e5f000e1e80f7e03f2d7299c1d24fcb78eb90cdae99e0a037582"
+      ],
+      "studies": {
+        "19415281": {
+          "route": "unknown",
+          "basis": "FOLFIRI 併用，未明示 bevacizumab 途徑。"
+        },
+        "24982385": {
+          "route": "unknown",
+          "basis": "只記短輸注，口服指 capecitabine。"
+        },
+        "24705975": {
+          "route": "intravenous",
+          "basis": "第 15 天靜脈給藥，前後 24 小時比較。"
+        }
+      },
+      "injection_route": "intravenous",
+      "administration_sha256": "d884afc30e9b40657bfe69ab6bbaddbb3ddb6a086b2f8b2c958f73061ec8af27"
+    },
+    "L01F-2": {
+      "code": "KC00877238",
+      "source_sha256s": [
+        "421462e03f2e8ceb1b7b6d467d41c2223fcc4c75574561ba3088c4422a58a46a"
+      ],
+      "studies": {
+        "16051481": {
+          "route": "unknown",
+          "basis": "摘要未指明 cetuximab 途徑。"
+        },
+        "27630318": {
+          "route": "intravenous",
+          "basis": "明列靜脈 cetuximab，口服指 capecitabine。"
+        },
+        "31788317": {
+          "route": "intravenous",
+          "basis": "PMC6875703 方法段明列靜脈輸注。"
+        }
+      },
+      "injection_route": "intravenous",
+      "administration_sha256": "eefd76da10bb7c874a1a8d26aad1b8fdcafd045615e27fac99d821933419c3b9"
+    },
+    "N05A-2": {
+      "code": "AC365061G0",
+      "source_sha256s": [
+        "d087b80a85118253476735ec3bfb5a0fca34f7574bf6a8ca3884aae3a0d9d95f"
+      ],
+      "studies": {
+        "3935458": {
+          "route": "intravenous",
+          "basis": "泌乳激素研究同時靜脈注射。"
+        },
+        "111447": {
+          "route": "intramuscular",
+          "basis": "肌注 sulpiride，不能轉用口服。"
+        },
+        "2257856": {
+          "route": "intravenous",
+          "basis": "靜脈給藥的反應試驗。"
+        }
+      }
+    },
+    "N06D-1": {
+      "code": "AC406991G0",
+      "source_sha256s": [
+        "659d5aa8564b2017bfa45eb8dec5b5d9f5e1e5790beb177e8eefd43ad46924b5"
+      ],
+      "studies": {
+        "19401473": {
+          "route": "oral",
+          "basis": "明列口服銀杏萃取物。"
+        },
+        "23451885": {
+          "route": "unknown",
+          "basis": "列每日兩次未載途徑。"
+        },
+        "18205997": {
+          "route": "unknown",
+          "basis": "口服指探針，未明示萃取物途徑。"
+        },
+        "22097347": {
+          "route": "oral",
+          "basis": "每日三次每次三丸，未核對製劑。"
+        },
+        "17982321": {
+          "route": "unknown",
+          "basis": "列 EGb 761 每日 300 mg，未明示途徑。"
+        }
+      }
+    },
+    "N06D-3": {
+      "code": "BC22861100",
+      "source_sha256s": [
+        "d77f1a6547748cdedeed304d8ffed05e1d9d6e82085ddcc3b1ce90434b0d07b5"
+      ],
+      "studies": {
+        "30226087": {
+          "route": "unknown",
+          "basis": "認知試驗未明示途徑。"
+        },
+        "18479178": {
+          "route": "unknown",
+          "basis": "穩態藥動摘要未確認途徑。"
+        },
+        "11994888": {
+          "route": "unknown",
+          "basis": "只列每日劑量範圍，未確認途徑。"
+        }
+      }
+    }
+  }
+}

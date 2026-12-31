@@ -1,0 +1,128 @@
+{
+  "inputs": [
+    "1639cb69d4256818d096cd06f8e34123491e854a909061a3c4cab9ff4bb9b8ee",
+    "679293f1e91822b02a5756ab6573a35b6adc39478c170623aebf5d231521179d",
+    "471a875d29b6472a0444974f84c120d0cadf821e103a5c55b79f79f3cca208a5"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s17-atomoxetine-brand": [
+          "33245517"
+        ]
+      },
+      "reason": "paroxetine 基因型試驗摘要未核實鹽型，全文工具僅提供存取提示。",
+      "next_step": "查原方法商品、成分及鹽型。",
+      "added": []
+    },
+    "CEFIXIME": {
+      "searches": {
+        "s17-cefixime-absorption": [
+          "2530541"
+        ]
+      },
+      "reason": "僅列品牌 Maalox 和 Alka-Seltzer，未能排除與既有複方重疊。",
+      "next_step": "按研究年代和地區查兩品牌含量。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s17-clotrimazole-kinetics": [
+          "20233179"
+        ]
+      },
+      "reason": "口含錠與 midazolam 是已有的配對。",
+      "next_step": "另查不同底物併用口含錠的對照。",
+      "added": []
+    },
+    "DUTASTERIDE": {
+      "searches": {
+        "s17-dutasteride-abi": [
+          "27225130",
+          "36484758"
+        ]
+      },
+      "reason": "原表與方法證實 abiraterone acetate 加 prednisone 後加入 dutasteride。另一篇摘要未核對酯型。",
+      "next_step": "核對補表與正文濃度差及試驗是否重疊。",
+      "added": [
+        "abiraterone acetate"
+      ]
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s17-noscapine-kinetics": [
+          "20233183"
+        ]
+      },
+      "reason": "CYP2C9 與 CYP3A4 體外機制不能證成人體 warfarin 效應。",
+      "next_step": "查受控人體合用量值或逐案原始時序。",
+      "added": []
+    },
+    "OXYTOCIN": {
+      "searches": {
+        "s17-oxytocin-anaesthesia": [
+          "26421702",
+          "19741494"
+        ]
+      },
+      "reason": "phenylephrine 仍屬已有夥伴。",
+      "next_step": "查其他升壓藥劑量及直接比較。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s17-pramipexole-renal": [
+          "20496886",
+          "17578485"
+        ]
+      },
+      "reason": "人體轉運蛋白體外資料與已有 domperidone 研究不增加配對。",
+      "next_step": "查其他腎轉運抑制劑的受試者清除率。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s17-risdiplam-transport": [
+          "34347881"
+        ]
+      },
+      "reason": "成人 midazolam 已收，兒童模型不充作直接研究。",
+      "next_step": "找不同轉運底物的人體併用試驗。",
+      "added": []
+    },
+    "RIVASTIGMINE": {
+      "searches": {
+        "s17-rivastigmine-pd": [
+          "11994888",
+          "31430484"
+        ]
+      },
+      "reason": "加入 risperidone 安全試驗。另一篇刺激物研究稱 40 人但 16、13、12 合計 41，未納入。",
+      "next_step": "查逐組事件、途徑和另一研究分析分母。",
+      "added": [
+        "risperidone"
+      ]
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s17-silodosin-dose": [],
+        "s17-silodosin-hemodynamics": []
+      },
+      "reason": "兩項限定檢索均無命中，不表示無風險。",
+      "next_step": "改用許可審查資料的研究編號查找。",
+      "added": []
+    },
+    "SULPIRIDE": {
+      "searches": {
+        "s17-sulpiride-endocrine": [
+          "3935458"
+        ]
+      },
+      "reason": "靜脈併用 naloxone 比較泌乳激素反應，不適用台灣口服品項。",
+      "next_step": "另追口服、長期與臨床終點。",
+      "added": [
+        "naloxone"
+      ]
+    }
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "patch_sha256": "679293f1e91822b02a5756ab6573a35b6adc39478c170623aebf5d231521179d",
+  "snapshot": "c90cf7526ee2041961d58c7c7a424d9936e55072ec8e10fbed951452dbb0cc35",
+  "records": {
+    "B01A-1": {
+      "name": "ASPIRIN",
+      "code": "AC373441G0",
+      "ingredient": "ASPIRIN 100 MG",
+      "form": "腸溶微粒膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第037344號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第037344號",
+          "sha256": "e14ced864756ae8e2abd2947eeb28c8d607f921bbe1abe7803d28036b0cdc399",
+          "observed": "2026-12-31T15:12:46.364463+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC037344%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "digoxin",
+              "methotrexate",
+              "probenecid"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b34fd16685f7d77777ab164cd71c9fb72763a0b38d84fe514f07729efd5d39b7",
+            "3": "bba280d2251b6955699a6178c138b29dc6cfdedded6cd527e33017356fbf603d",
+            "7": "c9c6b763734ed8bcbb8786a3d8daf13b71e6e0acd0721e79f8a2dc22ace63339",
+            "11": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93"
+          },
+          "hits": [
+            "digoxin",
+            "methotrexate",
+            "probenecid"
+          ]
+        }
+      ]
+    },
+    "G04C-3": {
+      "name": "DUTASTERIDE",
+      "code": "BC23952100",
+      "ingredient": "DUTASTERIDE .5 MG",
+      "form": "軟膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第023952號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023952號",
+          "sha256": "f106613ae370d0c59a66dbdc0a9a90232b03909e219faa77b3ae749ebaab65e8",
+          "observed": "2026-12-31T19:15:43.778497+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC023952%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "tamsulosin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "2e80e55e1c187035d3061c9f066ce71261df0c696fdc167b0ede834ce170e019",
+            "3": "d6f5cef22800de0f5641e08b6a4365eb455e46fa2670b4a4c31724c1861733d5",
+            "7": "30ccf4f0a4d0832d394d756db0755521c4d7638d9d4164761c2ed68dbfb0cf04",
+            "11": "52daa2f4054a5561c040ecba2d2bce5aa15bed7b682adfdbdda2fe0947b43c2d"
+          },
+          "hits": [
+            "tamsulosin"
+          ]
+        }
+      ]
+    },
+    "L01B-1": {
+      "name": "CAPECITABINE",
+      "code": "BC22409100",
+      "ingredient": "CAPECITABINE 500 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第022409號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022409號",
+          "sha256": "3be23bc27078c944504546163ee5cc851844a1dac166f52342ecf746c8edc8fd",
+          "observed": "2026-12-31T16:57:36.475947+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022409%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "bevacizumab",
+              "warfarin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "66500e949a1361fbfaaa58f26406e5081cc5ea12b8170414de113eaac6b3c34f",
+            "3": "ecccee5bfebc408ae47df92c7829bcae9a42724532c0b51257b22c19810b3756",
+            "7": "92d04272989c6729e38a2e329919d53c6c733eb585b5b9c6457d2c07f1736fc6",
+            "11": "72c765963a057421941b0b51b3e4924b51151cbd1b5021bdbf80395dd920cddf"
+          },
+          "hits": [
+            "bevacizumab",
+            "warfarin"
+          ]
+        }
+      ]
+    },
+    "L01F-1": {
+      "name": "BEVACIZUMAB",
+      "code": "KC00807219",
+      "ingredient": "BEVACIZUMAB 25 MG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署菌疫輸字第000807號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000807號",
+          "sha256": "b8aaeac3b056e5f000e1e80f7e03f2d7299c1d24fcb78eb90cdae99e0a037582",
+          "observed": "2026-12-31T19:04:48.983363+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC000807%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "capecitabine",
+              "irinotecan"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "4a1ad25276fc3dfd11ad50b5ad08e5ab8805bcc860883b29e6f6e6ae9eb1791b",
+            "3": "d884afc30e9b40657bfe69ab6bbaddbb3ddb6a086b2f8b2c958f73061ec8af27",
+            "7": "1353268272753e3515351d7d98db1a597012b1ee07decf3998dd630357c16903",
+            "11": "754bf933de1e1234e13983f1ddad02070d37701ae71671b0ea46d7032a1eac58"
+          },
+          "hits": [
+            "capecitabine",
+            "irinotecan"
+          ]
+        }
+      ]
+    },
+    "L01F-2": {
+      "name": "CETUXIMAB, CHIMERIC ANTIBODY",
+      "code": "KC00877238",
+      "ingredient": "CETUXIMAB, CHIMERIC ANTIBODY 5 MG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署菌疫輸字第000877號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000877號",
+          "sha256": "421462e03f2e8ceb1b7b6d467d41c2223fcc4c75574561ba3088c4422a58a46a",
+          "observed": "2026-12-31T19:04:53.876677+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC000877%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "irinotecan"
+            ],
+            "11": [
+              "irinotecan"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "13d433725790249a489b147620678d5bef1334ab2f935d4a2a634e770d3d9c1e",
+            "3": "eefd76da10bb7c874a1a8d26aad1b8fdcafd045615e27fac99d821933419c3b9",
+            "7": "a55813b82310c9cfc13381865fa6cdd0218dc9a61e2c8ddf62725f7f3691155c",
+            "11": "55417448270e533b53ed455122c0d7115de4f6cd8b8415234567906941a0997c"
+          },
+          "hits": [
+            "irinotecan"
+          ]
+        }
+      ]
+    },
+    "N05A-2": {
+      "name": "SULPIRIDE",
+      "code": "AC365061G0",
+      "ingredient": "SULPIRIDE 50 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第036506號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036506號",
+          "sha256": "d087b80a85118253476735ec3bfb5a0fca34f7574bf6a8ca3884aae3a0d9d95f",
+          "observed": "2026-12-31T19:15:48.828214+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC036506%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "d5bc856398da32e3d8d7cf3afe0d0253fb6556101a1722771d8b9311367afc3e",
+            "3": "5d3dbeafe4f087717793a6b9242e098e47563dab7f62bb5bdef1258a31460a61",
+            "7": "3cba5983b4cbfa2c31a5ae4356f3b22188ef1c0ca22bd74b8c2f00a8ae4d273e",
+            "11": "edb6e8c4ab42b52b99331897f8c714ef0ac854266e35d436b0a5104224b47f82"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "N06D-1": {
+      "name": "GINKGO BILOBA EXTRACT",
+      "code": "AC406991G0",
+      "ingredient": "GINKGO BILOBA EXTRACT 40 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第040699號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第040699號",
+          "sha256": "659d5aa8564b2017bfa45eb8dec5b5d9f5e1e5790beb177e8eefd43ad46924b5",
+          "observed": "2026-12-31T19:04:57.519327+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC040699%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "reviewed_synonym": {
+            "aspirin": "acetylsalicylic acid"
+          },
+          "section_hits": {
+            "7": [
+              "aspirin",
+              "warfarin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "7f3234210a4502c355ce7dff7d776f1716650e2eae66fc7cdd83dcf5cc9f315a",
+            "3": "9354d46132aa2f377feef04a026e971d46dc1c500d01d46ab52de75c2806649d",
+            "7": "7f9dc65debd005d0cff7a8d014432029aee0afe744c61f30ce93a5ba911ebe37",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": [
+            "aspirin",
+            "warfarin"
+          ]
+        }
+      ]
+    },
+    "N06D-3": {
+      "name": "RIVASTIGMINE",
+      "code": "BC22861100",
+      "ingredient": "RIVASTIGMINE (HYDROGEN TARTRATE) 1.5 MG",
+      "form": "膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第022861號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022861號",
+          "sha256": "d77f1a6547748cdedeed304d8ffed05e1d9d6e82085ddcc3b1ce90434b0d07b5",
+          "observed": "2026-12-31T19:15:54.762537+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022861%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "citalopram"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "ae892fc8669eb48a6827411499a019e4773f0b39783d0e11fc59e13a0d92bca0",
+            "3": "b1b43661b0a2e4adf51fa6e1d2dd28a0896b95dd54798bced66893fb277c918e",
+            "7": "5df3e5607c40af613b3739ca77e28437358cd14314ac72a79d807ec147eba369",
+            "11": "172d86b002cde804e22f3810c8ca1d5f2f6083b376352b6b6c8c9817e6a80480"
+          },
+          "hits": [
+            "citalopram"
+          ]
+        }
+      ]
+    }
+  }
+}
