@@ -147,3 +147,69 @@ def test_optional_synthetic_bolus_replay():
         assert actual["outputs"]["concentration"] == pytest.approx(
             external, abs=0.00006, rel=0
         )
+
+
+def check_live_series(case):
+    """Compare two independent runs using the fixed engineering protocol."""
+    assert case["scope"] == "synthetic"
+    assert case["model_sha256"] == BOLUS_MODEL
+    assert case["units"] == ["mg", "L", "L/h", "h", "mg/L"]
+    assert (case["mass"], case["volume"]) == (100, 20)
+    assert case["times"] == [0, 1, 4, 8]
+    assert all(type(hour) is int for hour in case["times"])
+    records = case["records"]
+    assert [record["clearance"] for record in records] == [2, 4]
+    service = SimulationService()
+    for record in records:
+        for hour, value in zip(case["times"], record["values"], strict=True):
+            assert type(value) in (int, float) and math.isfinite(value) and value > 0
+            actual = service.simulate_concentration_time(
+                dose=case["mass"],
+                vd=case["volume"],
+                ke=record["clearance"] / case["volume"],
+                time=hour,
+            )
+            assert actual["outputs"]["concentration"] == pytest.approx(
+                value, abs=0.00006, rel=0
+            )
+
+
+def test_optional_parallel_bolus_receipts():
+    """The trusted host binds each native request to its response before export."""
+    path = peer_path("PHARMACY_BOLUS_LIVE")
+    raw = path.read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == os.environ["PHARMACY_BOLUS_LIVE_SHA256"]
+    case = json.loads(raw)
+    assert len(case["commits"]) == 3
+    assert all(re.fullmatch("[0-9a-f]{40}", c) for c in case["commits"])
+    check_live_series(case)
+    for role, suffix in [("request", "request"), ("result", "reply")]:
+        field = f"{role}_sha256"
+        assert len({r[field] for r in case["records"]}) == 2
+        for index, record in enumerate(case["records"]):
+            artifact = path.with_name(f"{index}.{suffix}.json")
+            assert hashlib.sha256(artifact.read_bytes()).hexdigest() == record[field]
+
+
+def test_bolus_handoff_rejects_swapped_results_and_wrong_units():
+    first = [5, 4.5242, 3.3516, 2.2466]
+    second = [5, 4.0937, 2.2466, 1.0095]
+    case = {
+        "scope": "synthetic",
+        "model_sha256": BOLUS_MODEL,
+        "mass": 100,
+        "volume": 20,
+        "units": ["mg", "L", "L/h", "h", "mg/L"],
+        "times": [0, 1, 4, 8],
+        "records": [
+            {"clearance": 2, "values": first},
+            {"clearance": 4, "values": second},
+        ],
+    }
+    check_live_series(case)
+    with pytest.raises(AssertionError):
+        check_live_series({**case, "units": ["mg", "L", "L/min", "h", "mg/L"]})
+    case["records"][0]["values"] = second
+    case["records"][1]["values"] = first
+    with pytest.raises(AssertionError):
+        check_live_series(case)
