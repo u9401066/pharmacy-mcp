@@ -12,7 +12,7 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-最新圖譜 20261231-r8b，證據 2026.12.31.13。下輪使用 .cache/atc3/r8bresult.json 與 r8baudit.json。先核對新達標 17 席及舊席新增夥伴，產品前版 r7c。續查 331 席中的 93 席摘要及 14 席待取摘要。silodosin 僅二位夥伴，eplerenone 與 ritonavir 有多重用藥病例，torsemide 需對照 warfarin 劑量及 INR。C02K-1 的死亡歸因待核對資料截點與個案，全文請求只得到存取通知。L01C-3 與 ketoconazole 暫停，保留七篇研究。前驅藥、子宮內避孕器與輸注劑量分開核對。
+最新圖譜 20261231-r8b，證據 2026.12.31.13。下輪使用 .cache/atc3/r8bresult.json 與 r8baudit.json。產品前版 r8b，已重播 128 席。下批本機 .cache/atc3/r9plan.json 已列 22 組人體研究檢索，對照 r9.log 與 hits/r9-*.json。先核實各頁收件完整，排除僅有製劑比較、共治療而無併用對照、複方無法歸因與同名異鹽。BC19918100 與 lidocaine 須核對統計及臨床意義，AB47516100 與 sucralfate 需相同先後順序的研究。續查 331 席中的 93 席摘要及 14 席待取摘要。silodosin 僅二位夥伴，eplerenone 與 ritonavir 有多重用藥病例，torsemide 需對照 warfarin 劑量及 INR。C02K-1 的死亡歸因待核對資料截點與個案，全文請求只得到存取通知。L01C-3 與 ketoconazole 暫停，保留七篇研究。前驅藥、子宮內避孕器與輸注劑量分開核對。
 
 前期圖譜 20261231-r7b，證據 2026.12.31.11。以 .cache/atc3/r7bresult.json 和 r7baudit.json 為下輪比較起點。16 份檢索收件含四次未納入配對的檢索。r7、r7b 一起使用，另追兩個各含三篇的差異。13 份 TFDA 原件在 pklabels，先核對舊版章節、註銷與注射途徑。
 

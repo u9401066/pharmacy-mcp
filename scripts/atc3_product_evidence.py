@@ -28,8 +28,8 @@ RECHECK = ROOT / "source-recheck-q3b.json"
 RECEIPTS = ROOT / "q3-receipts.json"
 
 
-PREVIOUS = {"r3": "r2", "r4": "r3", "r5b": "r4", "r6": "r5b", "r7c": "r6"}
-LATEST = "r7c"
+PREVIOUS = {"r3": "r2", "r4": "r3", "r5b": "r4", "r6": "r5b", "r7c": "r6", "r8b": "r7c"}
+LATEST = "r8b"
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -407,6 +407,11 @@ def followups(seat, review, through=LATEST):
             *locations("r7c")[::2],
             ROOT / "r7c-receipts.json",
         ),
+        (
+            ROOT / "source-recheck-r8b.json",
+            *locations("r8b")[::2],
+            ROOT / "r8-receipts.json",
+        ),
     ):
         if patch not in allowed:
             continue
@@ -670,10 +675,48 @@ def extend_review(document, cache=None, batch="r2"):
             or case["pairs"].keys() | stops.keys() != hits - known
         ):
             raise ValueError("Missing review")
+        if prior and not case["pairs"]:
+            # Append a newly disputed PDF hit without replacing older links.
+            if (
+                not note
+                or case["route"] != note["route"]
+                or len(captures) != 1
+                or captures[0]["scope"] != "pdf_text"
+                or not stops
+                or set(case) != {"route", "next_step", "pairs", "withheld"}
+            ):
+                raise ValueError("Invalid PDF extension")
+            for p, stop in stops.items():
+                if (
+                    stop.get("status") != "unresolved"
+                    or not stop.get("reason")
+                    or not stop.get("next_step")
+                    or not stop.get("pmids")
+                    or stop["pmids"] != studies[row["name"]]["held"].get(p)
+                    or not stop.get("section_sha256")
+                    or stop["section_sha256"]
+                    not in {
+                        link.get("section_sha256")
+                        for link in note["pairs"].values()
+                        if link.get("locator") == "【藥物交互作用】"
+                    }
+                ):
+                    raise ValueError("Unbound PDF dispute")
+                if cache:
+                    path = cache / f"{k}-1.txt"
+                    section = pdf_interactions(path.read_text(encoding="utf8"))
+                    if (
+                        SHA(path.with_suffix(".raw")) != captures[0]["sha256"]
+                        or hashlib.sha256(section.encode()).hexdigest()
+                        != stop["section_sha256"]
+                        or p not in terms(section, [p])
+                    ):
+                        raise ValueError("Wrong disputed PDF section")
+            note["withheld"].update(stops)
+            continue
         if not case["pairs"]:
             if (
-                prior
-                or not {"pairs", "next_step", "route"}
+                not {"pairs", "next_step", "route"}
                 <= case.keys()
                 <= {"pairs", "next_step", "route", "withheld"}
                 or case["route"]
@@ -771,6 +814,20 @@ def extend_review(document, cache=None, batch="r2"):
                 note["ingredient_review"] = case["ingredient_review"]
             if "title_review" in case:
                 note["title_review"] = case["title_review"]
+        if (
+            note["route"] == "pending"
+            and not note["pairs"]
+            and not note["withheld"]
+            and case["route"] == "oral"
+            and case.get("ingredient_review")
+            and not identities[row["code"]].get("cancelled")
+        ):
+            # validate_case has checked both composition and administration hashes.
+            note.update(
+                route=case["route"],
+                ingredient_review=case["ingredient_review"],
+                next_step=case["next_step"],
+            )
         note["withheld"].update(stops)
         if note["route"] != case["route"]:
             raise ValueError("Changed prior route")

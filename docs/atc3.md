@@ -562,3 +562,21 @@ python scripts/atc3_product_evidence.py lookup BB26414100
 python scripts/atc3_progress.py report docs/architecture/atc3/screen-114.json /tmp/atc3-r8b.json --through 20261231-r8b --follow docs/architecture/atc3/follow-114.json --prior docs/architecture/atc3/progress-114.json
 python scripts/atc3_triage.py docs/architecture/atc3/progress-114-r8b.json .cache/atc3 /tmp/triage-r8b.json
 ```
+
+### r8b 台灣產品、用藥順序與缺資料
+
+[40 席增量](architecture/atc3/product-114-r8b.json)含新達門檻 17 席、既有研究夥伴或差異改變 23 席。[逐席對照](architecture/atc3/product-114-r8b-review.json)由 174 增至 200 項，來源差異 13 → 14 項，另有 23 項暫停。以全體 459 席計算，有三項對照者 27 → 30 席，排除來源差異後 24 → 28 席（6.10%）。仍含研究條件不同的對照。126 件收件中有 23 件交互作用欄無資訊，另有 11 份 PDF 無文字或未核對到證號。
+
+| 健保碼 | 對照結果與停止條件 |
+|---|---|
+| AB47516100 | 半水合物 512.46 mg 相當於 levofloxacin 500 mg。仿單先用 sucralfate，[研究](https://pubmed.ncbi.nlm.nih.gov/9333047/)先用 levofloxacin，相隔兩小時也無法互證。另兩位夥伴保留病例與試驗的條件差異。 |
+| BC09554100、BC19918100 | Digoxin 與 propafenone 的腎清除率差異在兩端均暫停。既有 PDF 的新命中須核對同一交互作用段落。另見 [lidocaine 回查](architecture/atc3/source-recheck-r8b.json)，小幅藥動差異達統計顯著，臨床意義仍待核實。 |
+| AC44061100 | 依第 1、3 節核實 rifampicin 效價及口服膠囊。Isoniazid 的藥動研究不能排除仿單的肝毒性警訊。保留原有名稱旗標。 |
+| NC062711G0、AC44366100 | 前者未提供交互作用資料，後者明列 clarithromycin 與 colchicine 禁止併用。各自保存，不用另一張藥證回填空欄。 |
+| BC26700100、BC030771G0 | 前者的 cimetine 不自動改成 cimetidine，後者未唯一對應藥證。 |
+
+```sh
+python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/product-r8b.json --batch r8b
+python scripts/atc3_product_evidence.py lookup AB47516100
+python scripts/atc3_product_evidence.py lookup BC19918100
+```

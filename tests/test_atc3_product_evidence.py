@@ -687,3 +687,77 @@ def test_later_dispute_cannot_inherit_a_previous_direct_product_link():
     }
     with pytest.raises(ValueError, match="Prior dispute"):
         verify(note, later)
+
+
+def test_r8_replay_preserves_previous_pdf_and_counts_distinct_comparisons():
+    _, path, review = M["locations"]("r8b")
+    cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
+    if cache:
+        assert M["capture"](Path(cache), "r8b") == M["read"](path)
+    index, notes = M["extend_review"](
+        M["read"](review), Path(cache) if cache else None, "r8b"
+    )
+    assert index["snapshot"] == load_graph("20261231-r8b").snapshot
+    assert len(index["records"]) == 128
+    assert sum(len(v["captures"]) for v in index["records"].values()) == 126
+    rows = list(notes["seats"].values())
+    assert sum(len(v["pairs"]) for v in rows) == 200
+    assert sum(len(v["withheld"]) for v in rows) == 23
+    assert sum(len(v["pairs"]) >= 3 for v in rows) == 30
+    assert (
+        sum(
+            sum(p["status"] != "source_difference" for p in v["pairs"].values()) >= 3
+            for v in rows
+        )
+        == 28
+    )
+    digoxin = notes["seats"]["C01A-1"]
+    assert digoxin["pairs"]["spironolactone"]["pmid"] == "679595"
+    assert "acarbose" in digoxin["withheld"]
+    assert digoxin["withheld"]["propafenone"]["pmids"] == [
+        "2708548",
+        "2911842",
+        "3732716",
+    ]
+    assert "propafenone" not in digoxin["pairs"]
+    changed = M["read"](review)
+    changed["seats"]["C01A-1"]["withheld"]["propafenone"]["section_sha256"] = "a" * 64
+    with pytest.raises(ValueError, match="PDF dispute"):
+        M["extend_review"](changed, batch="r8b")
+
+
+def test_r8_no_inferred_name_or_reverse_order_or_transfer_of_missing_information():
+    nebivolol = M["lookup"]("BC26700100")
+    assert set(nebivolol["pairs"]) == {"paroxetine", "ranitidine"}
+    assert "cimetine" in nebivolol["next_step"]
+    levo = M["lookup"]("AB47516100")
+    assert set(levo["withheld"]) == {"warfarin", "theophylline"}
+    assert levo["pairs"]["sucralfate"]["status"] == "different_conditions"
+    assert "順序相反" in levo["pairs"]["sucralfate"]["limits"]
+    colchicine = M["lookup"]("NC062711G0")
+    assert colchicine["sources"][0]["scope"] == "no_information"
+    assert not colchicine["pairs"] and not colchicine["clinical_transfer"]
+    assert "禁止併用" in M["lookup"]("AC44366100")["pairs"]["colchicine"]["limits"]
+    assert M["lookup"]("BC030771G0")["route"] == "pending"
+    propafenone = M["lookup"]("BC19918100")
+    check = propafenone["source_followups"]["lidocaine"]
+    assert check["status"] == "unresolved" and check["original"] == "8422740"
+    assert check["fulltext_request"]["response"] == "access_notice"
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["fulltext_receipt"](Path(cache) / "review/full-8422740.json", "8422740")
+            == check["fulltext_request"]
+        )
+
+
+def test_r8_pending_product_requires_composition_and_route_to_add_a_study():
+    rifampin = M["lookup"]("AC44061100")
+    assert rifampin["route"] == "oral"
+    assert "肝毒性" in rifampin["pairs"]["isoniazid"]["limits"]
+    assert rifampin["identity"] == "review" and not rifampin["clinical_transfer"]
+    original = M["read"](M["locations"]("r8b")[2])
+    for field in ("section_sha256", "administration_sha256"):
+        doc = deepcopy(original)
+        doc["seats"]["J04A-3"]["ingredient_review"][field] = "0" * 64
+        with pytest.raises(ValueError, match="ingredient basis"):
+            M["extend_review"](doc, batch="r8b")

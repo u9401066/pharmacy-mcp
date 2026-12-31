@@ -1,0 +1,526 @@
+{
+  "index_sha256": "29edfe4f1575fb846a00920f073f790b9f6d61d7217f6fbe8af09a4cbb9b2734",
+  "prior_sha256": "09f3cdb36deb784303cf8db8a6276a3a3efb26b392d258f5ace48984939d1609",
+  "seats": {
+    "A02B-1": {
+      "route": "oral",
+      "next_step": "第 7 節列 itraconazole。另查直接人體研究，不能以 apixaban、nilotinib 的結果替代。",
+      "pairs": {}
+    },
+    "B01A-3": {
+      "code": "AC138011G0",
+      "permit": "衛署藥製字第013801號",
+      "form": "糖衣錠",
+      "ingredient": "DIPYRIDAMOLE 25 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "a4d084b18ec850d5ec8f2ce52f14d4978a5f9a73f2d3cd8443ad054d9f1f0698",
+      "section_sha256": "26c016dc93504de77dde3e9c710d4502091b2cc55f98079da6fe334acea0662d",
+      "pairs": {
+        "adenosine": {
+          "pmid": "4076356",
+          "pmids": [
+            "4076356"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單記載血漿濃度與心臟作用增加。研究為靜注 dipyridamole 後的氣道激發，無法證實本口服糖衣錠的心臟反應或調整幅度。",
+          "locator": "7",
+          "section_sha256": "26c016dc93504de77dde3e9c710d4502091b2cc55f98079da6fe334acea0662d"
+        }
+      }
+    },
+    "C01A-1": {
+      "route": "oral",
+      "next_step": "保留既有對照，另核對腎清除率差異。",
+      "pairs": {},
+      "withheld": {
+        "propafenone": {
+          "status": "unresolved",
+          "pmids": [
+            "2708548",
+            "2911842",
+            "3732716"
+          ],
+          "reason": "PDF 列為增強 digoxin 作用。血中濃度上升不能確定腎清除率的變化，研究間結果不一。",
+          "next_step": "查相同途徑與腎功能分層，核對採尿區間。",
+          "section_sha256": "501e99c1dbc7a8e109bcde1a2b6ecb9e4598aa1b3ebbd1dfd2ee1d5a9d9b2f93"
+        }
+      }
+    },
+    "C01B-1": {
+      "code": "BC19918100",
+      "permit": "衛署藥輸字第019918號",
+      "form": "膜衣錠",
+      "ingredient": "PROPAFENONE HYDROCHLORIDE 150 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "9ff6fa96ecd0b911858acaba44752ba712c4f6d69e6bd585d98e267e135bcea8",
+      "section_sha256": "519bfe42a832bb204ee088fe3810c8c749fd8a24d494d94389b36f72ce57a850",
+      "pairs": {
+        "fluoxetine": {
+          "pmid": "10579479",
+          "pmids": [
+            "10579479"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單提示原形藥濃度增加，九人研究兩個對映體暴露均增加。研究單次 400 mg，不能換算成此 150 mg 錠的效果。",
+          "locator": "7",
+          "section_sha256": "519bfe42a832bb204ee088fe3810c8c749fd8a24d494d94389b36f72ce57a850"
+        },
+        "metoprolol": {
+          "pmid": "3620296",
+          "pmids": [
+            "3620296"
+          ],
+          "status": "direction_only",
+          "limits": "仿單列 metoprolol 血中濃度增加。穩態四人為 2 至 5 倍，健康人單次口服 150 mg 試驗另見清除率降低。不可套用個人倍數。",
+          "locator": "7",
+          "section_sha256": "519bfe42a832bb204ee088fe3810c8c749fd8a24d494d94389b36f72ce57a850"
+        },
+        "quinidine": {
+          "pmid": "2719900",
+          "pmids": [
+            "2719900"
+          ],
+          "status": "direction_only",
+          "limits": "仿單列酵素抑制可能提高 propafenone 濃度。研究僅快速代謝者原形藥升高、羥化代謝物下降，慢代謝者僅二人。",
+          "locator": "7",
+          "section_sha256": "519bfe42a832bb204ee088fe3810c8c749fd8a24d494d94389b36f72ce57a850"
+        },
+        "warfarin": {
+          "pmid": "3621785",
+          "pmids": [
+            "3621785"
+          ],
+          "status": "direction_only",
+          "limits": "仿單提示口服抗凝作用增強。健康男性併用一週平均濃度升 38%，凝血酶原時間延長，不能量化長期出血。",
+          "locator": "7",
+          "section_sha256": "519bfe42a832bb204ee088fe3810c8c749fd8a24d494d94389b36f72ce57a850"
+        },
+        "lidocaine": {
+          "pmid": "8422740",
+          "pmids": [
+            "8422740"
+          ],
+          "status": "source_difference",
+          "limits": "仿單稱藥動影響不明顯，亦警示靜注時中樞不良反應。研究快速代謝亞組 lidocaine AUC 由 76.3 升至 81.7 µg·h/mL，清除率略降，兩者均達統計顯著。中樞反應加重。須核對顯著性的定義與原始引用。",
+          "locator": "7",
+          "section_sha256": "519bfe42a832bb204ee088fe3810c8c749fd8a24d494d94389b36f72ce57a850"
+        }
+      },
+      "withheld": {
+        "digoxin": {
+          "status": "unresolved",
+          "pmids": [
+            "2708548",
+            "2911842",
+            "3732716"
+          ],
+          "reason": "仿單提示 digoxin 血中濃度升高，腎清除率是否下降仍有差異。",
+          "next_step": "比對靜注與口服、劑量和腎功能。",
+          "section_sha256": "519bfe42a832bb204ee088fe3810c8c749fd8a24d494d94389b36f72ce57a850"
+        }
+      }
+    },
+    "C02C-1": {
+      "route": "oral",
+      "next_step": "持續性藥效錠 4 mg，第 7 節為 PDE-5 抑制劑類別警語。未以類別擴展至 tadalafil。核對各研究製劑及逐步增量。",
+      "pairs": {}
+    },
+    "C07A-1": {
+      "route": "oral",
+      "next_step": "未找到具名研究夥伴。核對利尿劑等類別警示、鹽型與單用劑量。",
+      "pairs": {}
+    },
+    "C07A-3": {
+      "code": "BC26700100",
+      "permit": "衛部藥輸字第026700號",
+      "form": "錠劑",
+      "ingredient": "NEBIVOLOL 5 MG",
+      "route": "oral",
+      "next_step": "第 7 節另見 cimetine 拼字，未自動改為 cimetidine，查核准原文。",
+      "locator": "7",
+      "sha256": "71aa46be50a27e0877eeb366d5cedc98cec208139809599a8d915c0be008a659",
+      "section_sha256": "973e3658630f8c5c5bb7a6796e2afc53941e31386e56de9136caa17260e69286",
+      "pairs": {
+        "paroxetine": {
+          "pmid": "24845234",
+          "pmids": [
+            "24845234"
+          ],
+          "status": "direction_only",
+          "limits": "仿單提示 CYP2D6 抑制及心搏過慢風險，研究 nebivolol 5 mg 原形藥暴露為 6.1 倍。靜息心率差異未達顯著不能排除風險。",
+          "locator": "7",
+          "section_sha256": "973e3658630f8c5c5bb7a6796e2afc53941e31386e56de9136caa17260e69286"
+        },
+        "ranitidine": {
+          "pmid": "9131955",
+          "pmids": [
+            "9131955"
+          ],
+          "status": "direction_only",
+          "limits": "仿單與十二人交叉研究均未見藥動影響，限 H2 拮抗劑每日兩次及單次 nebivolol 5 mg。",
+          "locator": "7",
+          "section_sha256": "973e3658630f8c5c5bb7a6796e2afc53941e31386e56de9136caa17260e69286"
+        }
+      }
+    },
+    "C08D-2": {
+      "code": "BC19953100",
+      "permit": "衛署藥輸字第019953號",
+      "form": "持續性藥效錠",
+      "ingredient": "VERAPAMIL HCL 240 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "a448acd8ccc992c1f8bcd7b489bb034ef6a5f3666db5b2a7f9fbefe49332538a",
+      "section_sha256": "caf0bf9f6ae31a64cb465cfc1e593b7ca7a9a93cda3910eda2cf582d45b98e4b",
+      "pairs": {
+        "colchicine": {
+          "pmid": "21480191",
+          "pmids": [
+            "21480191"
+          ],
+          "status": "direction_only",
+          "limits": "仿單列 AUC 約兩倍、峰值約 1.3 倍。緩釋 verapamil 研究摘要僅可核實兩個比值均高於 125%，未證實本品確切倍數。",
+          "locator": "7",
+          "section_sha256": "caf0bf9f6ae31a64cb465cfc1e593b7ca7a9a93cda3910eda2cf582d45b98e4b"
+        }
+      }
+    },
+    "C09A-2": {
+      "code": "AC425841G0",
+      "permit": "衛署藥製字第042584號",
+      "form": "錠劑",
+      "ingredient": "ENALAPRIL MALEATE 20 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "5fc45f9c563ed38b2c5dcd2752963e5f7388b5cffce8b0badba5ec795a14ca48",
+      "section_sha256": "c143b5705a99afbf85b5c0ba794e57fece37ff8cfffc6cc20b3cfdb7ab63b9ea",
+      "pairs": {
+        "spironolactone": {
+          "pmid": "16842666",
+          "pmids": [
+            "16842666"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單警示腎功能不全及血鉀上升。研究主要比較一年後血管阻力，未能驗證此血鉀風險或排除高血鉀。",
+          "locator": "7",
+          "section_sha256": "c143b5705a99afbf85b5c0ba794e57fece37ff8cfffc6cc20b3cfdb7ab63b9ea"
+        }
+      }
+    },
+    "C09A-3": {
+      "route": "oral",
+      "next_step": "利尿劑類別警示無法分辨 furosemide 或 hydrochlorothiazide。查具名用藥引文與初次給藥。",
+      "pairs": {}
+    },
+    "J01A-1": {
+      "route": "oral",
+      "next_step": "交互作用欄無資訊。另查同鹽型核准版次及抗癲癇藥的長期暴露。",
+      "pairs": {}
+    },
+    "J01A-3": {
+      "route": "oral",
+      "next_step": "第 7 節提鐵離子補充劑，未明列二價硫酸鐵或三價鐵複合物。查個別鐵製劑和錯開時間，不依類別相配。",
+      "pairs": {}
+    },
+    "J01F-2": {
+      "code": "AC44366100",
+      "permit": "衛署藥製字第044366號",
+      "form": "膜衣錠",
+      "ingredient": "CLARITHROMYCIN 250 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "9ae64a5a6f8176dcf3ee8ac1b826f71826f89c021b18d07645de285146cac8f6",
+      "section_sha256": "06018fac3b7dced85a95185b896ff7560a95b9a76e45e57518df999e0ff5514a",
+      "pairs": {
+        "colchicine": {
+          "pmid": "21480191",
+          "pmids": [
+            "21480191"
+          ],
+          "status": "direction_only",
+          "limits": "仿單禁止併用，指出 CYP3A 與 P-gp 抑制。研究顯示單次 colchicine 0.6 mg 峰值與 AUC 比值均高於 125%。回溯研究 PMID 16007523 另有腎功能風險，勿以暴露門檻推算死亡率。",
+          "locator": "7",
+          "section_sha256": "06018fac3b7dced85a95185b896ff7560a95b9a76e45e57518df999e0ff5514a"
+        }
+      }
+    },
+    "J01M-2": {
+      "code": "AB47516100",
+      "permit": "衛署藥製字第047516號",
+      "form": "膜衣錠",
+      "ingredient": "LEVOFLOXACIN 500 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "3883f3b6b9abb101a7c663eef0e50a7179439edb8dd3d1569e60bee07c072ef3",
+      "section_sha256": "41e720a5efefa1f353e448c649bdf48731bffa2e26ce72d061174cd927de83ce",
+      "pairs": {
+        "sucralfate": {
+          "pmid": "9333047",
+          "pmids": [
+            "9333047"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單警示同服會降低生體可用率，描述先用 sucralfate、兩小時後用 levofloxacin。研究先用 levofloxacin 500 mg、兩小時後用 sucralfate。順序相反，無法驗證仿單的順序或同服。",
+          "locator": "7",
+          "section_sha256": "41e720a5efefa1f353e448c649bdf48731bffa2e26ce72d061174cd927de83ce"
+        }
+      },
+      "ingredient_review": {
+        "registered": [
+          "LEVOFLOXACIN HEMIHYDRATE"
+        ],
+        "section_sha256": "ca46d225899a13dde300cbd9fc22d46f9e79fca997f1e96f8d2f748be3cc9073",
+        "administration_sha256": "d2eef4cb12d5327c1ea4fd8ea16c3d2a6b8ce89da5a7b08c2113f8618f7e897e",
+        "basis": "第 1 節載每錠半水合物 512.46 mg 相當於 levofloxacin 500 mg。第 3 節載錠劑用法。只連結此口服膜衣錠。"
+      },
+      "withheld": {
+        "warfarin": {
+          "status": "unresolved",
+          "pmids": [
+            "12243605",
+            "8973996"
+          ],
+          "reason": "仿單警示凝血參數及出血增加。健康人單次研究和長期治療病例條件不同。",
+          "next_step": "核對感染、飲食與維持劑量下的 INR。",
+          "section_sha256": "41e720a5efefa1f353e448c649bdf48731bffa2e26ce72d061174cd927de83ce"
+        },
+        "theophylline": {
+          "status": "unresolved",
+          "pmids": [
+            "11408986",
+            "9378847"
+          ],
+          "reason": "仿單與健康人試驗未見藥動改變，含 clarithromycin 的病例清除率下降。",
+          "next_step": "另查第三藥分層及口服穩態研究。",
+          "section_sha256": "41e720a5efefa1f353e448c649bdf48731bffa2e26ce72d061174cd927de83ce"
+        }
+      }
+    },
+    "J04A-1": {
+      "route": "oral",
+      "next_step": "交互作用欄無資訊。查肝毒性原始研究，分層乙醯化表型與多藥背景。",
+      "pairs": {}
+    },
+    "J04A-3": {
+      "code": "AC44061100",
+      "permit": "衛署藥製字第044061號",
+      "form": "膠囊劑",
+      "ingredient": "RIFAMPIN (= RIFAMPICIN) (=RIMACTAN) 300 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "d4ffe1fe665690bc686298c7520c1fc11b104d8294a358d295a5ab92b0f24b98",
+      "section_sha256": "4691989b6f17b39023f5b5de962a703be534522072e57a19012d864c1cc3f8d7",
+      "pairs": {
+        "isoniazid": {
+          "pmid": "7447424",
+          "pmids": [
+            "7447424"
+          ],
+          "status": "different_conditions",
+          "limits": "第 7.5 節警示合用可能增加肝毒性。研究血漿及尿藥動無明顯影響，未測此毒性，不能排除警訊。",
+          "locator": "7",
+          "section_sha256": "4691989b6f17b39023f5b5de962a703be534522072e57a19012d864c1cc3f8d7"
+        }
+      },
+      "ingredient_review": {
+        "registered": [
+          "RIFAMPIN (EQ TO RIFAMPICIN) (EQ TO RIMACTAN)"
+        ],
+        "section_sha256": "b8431734f7f0048da699747948d36c875721040addc5508464a3514791efd3f5",
+        "administration_sha256": "ef830b1329d94d1a50d73f908f69e609de98cc625bf0f78a8f4c0e2bb234f606",
+        "basis": "健保成分與登記均並列 rifampin 及 rifampicin，第 1 節每膠囊 rifampicin 效價 300 mg，第 3 節為口服用法。限此膠囊。"
+      }
+    },
+    "L01B-1": {
+      "code": "BC22409100",
+      "permit": "衛署藥輸字第022409號",
+      "form": "膜衣錠",
+      "ingredient": "CAPECITABINE 500 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "3be23bc27078c944504546163ee5cc851844a1dac166f52342ecf746c8edc8fd",
+      "section_sha256": "92d04272989c6729e38a2e329919d53c6c733eb585b5b9c6457d2c07f1736fc6",
+      "pairs": {
+        "warfarin": {
+          "pmid": "16034047",
+          "pmids": [
+            "16034047"
+          ],
+          "status": "direction_only",
+          "limits": "仿單與四人研究同見單次 warfarin 20 mg 後 S 型 AUC 升 57%。仿單 INR 增 91%，摘要列最大值近兩倍及基線校正曲線下面積 2.8 倍，不能混用。",
+          "locator": "7",
+          "section_sha256": "92d04272989c6729e38a2e329919d53c6c733eb585b5b9c6457d2c07f1736fc6"
+        }
+      }
+    },
+    "M04A-3": {
+      "route": "oral",
+      "next_step": "此證號交互作用欄無資訊。另查 clarithromycin 品項 AC44366100 的併用禁忌及研究，不能將空欄視為安全。",
+      "pairs": {}
+    },
+    "N03A-1": {
+      "route": "pending",
+      "next_step": "未唯一對應許可證，先核對 clonazepam 0.5 mg 與健保碼有效期。不得借用另一品項的仿單。",
+      "pairs": {}
+    },
+    "N02B-2": {
+      "code": "BC24995100",
+      "permit": "衛署藥輸字第024995號",
+      "form": "膠囊劑",
+      "ingredient": "PREGABALIN 75 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "a7237c3f629c1527c3b12eb72a996d98959f33beef73d62ae3b720c1ce0f4d88",
+      "section_sha256": "ce720de3fc602586d20cef4bce2716bab8957322867ad06ecc2478d2e5449b48",
+      "pairs": {
+        "carbamazepine": {
+          "pmid": "21314678",
+          "pmids": [
+            "21314678"
+          ],
+          "status": "direction_only",
+          "limits": "仿單未見明顯藥動交互作用。三項試驗的群體藥動分析未見加 pregabalin 後 carbamazepine 穩態濃度改變。未驗證反向影響、鎮靜或此 75 mg 膠囊的獨立效果。",
+          "locator": "7",
+          "section_sha256": "ce720de3fc602586d20cef4bce2716bab8957322867ad06ecc2478d2e5449b48"
+        },
+        "lamotrigine": {
+          "pmid": "21314678",
+          "pmids": [
+            "21314678"
+          ],
+          "status": "direction_only",
+          "limits": "仿單未見明顯藥動交互作用。三項試驗的群體藥動分析未見加 pregabalin 後 lamotrigine 穩態濃度改變。未驗證反向影響、鎮靜或此 75 mg 膠囊的獨立效果。",
+          "locator": "7",
+          "section_sha256": "ce720de3fc602586d20cef4bce2716bab8957322867ad06ecc2478d2e5449b48"
+        },
+        "phenobarbital": {
+          "pmid": "21314678",
+          "pmids": [
+            "21314678"
+          ],
+          "status": "direction_only",
+          "limits": "仿單未見明顯藥動交互作用。三項試驗的群體藥動分析未見加 pregabalin 後 phenobarbital 穩態濃度改變。未驗證反向影響、鎮靜或此 75 mg 膠囊的獨立效果。",
+          "locator": "7",
+          "section_sha256": "ce720de3fc602586d20cef4bce2716bab8957322867ad06ecc2478d2e5449b48"
+        },
+        "phenytoin": {
+          "pmid": "21314678",
+          "pmids": [
+            "21314678"
+          ],
+          "status": "direction_only",
+          "limits": "仿單未見明顯藥動交互作用。三項試驗的群體藥動分析未見加 pregabalin 後 phenytoin 穩態濃度改變。未驗證反向影響、鎮靜或此 75 mg 膠囊的獨立效果。",
+          "locator": "7",
+          "section_sha256": "ce720de3fc602586d20cef4bce2716bab8957322867ad06ecc2478d2e5449b48"
+        },
+        "topiramate": {
+          "pmid": "21314678",
+          "pmids": [
+            "21314678"
+          ],
+          "status": "direction_only",
+          "limits": "仿單未見明顯藥動交互作用。三項試驗的群體藥動分析未見加 pregabalin 後 topiramate 穩態濃度改變。未驗證反向影響、鎮靜或此 75 mg 膠囊的獨立效果。",
+          "locator": "7",
+          "section_sha256": "ce720de3fc602586d20cef4bce2716bab8957322867ad06ecc2478d2e5449b48"
+        }
+      }
+    },
+    "N03A-2": {
+      "code": "BC23889100",
+      "permit": "衛署藥輸字第023889號",
+      "form": "膜衣錠",
+      "ingredient": "LEVETIRACETAM 500 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "3eb71562e120c3ff40972efe56bd07d73138b84af0819d6afaca308ae98d5788",
+      "section_sha256": "9c9a6b2c0918468f90d95a14435a51a4c5af36bf85ccdb56dfad767ac5d76c5b",
+      "pairs": {
+        "carbamazepine": {
+          "pmid": "15823510",
+          "pmids": [
+            "15823510",
+            "17651416"
+          ],
+          "status": "direction_only",
+          "limits": "仿單列 carbamazepine，四項第三期試驗合併分析未見加 levetiracetam 後夥伴穩態濃度改變。僅核對此方向，不能推定反向清除率或藥效。",
+          "locator": "7",
+          "section_sha256": "9c9a6b2c0918468f90d95a14435a51a4c5af36bf85ccdb56dfad767ac5d76c5b"
+        },
+        "gabapentin": {
+          "pmid": "15823510",
+          "pmids": [
+            "15823510"
+          ],
+          "status": "direction_only",
+          "limits": "仿單列 gabapentin，四項第三期試驗合併分析未見加 levetiracetam 後夥伴穩態濃度改變。僅核對此方向，不能推定反向清除率或藥效。",
+          "locator": "7",
+          "section_sha256": "9c9a6b2c0918468f90d95a14435a51a4c5af36bf85ccdb56dfad767ac5d76c5b"
+        },
+        "lamotrigine": {
+          "pmid": "15823510",
+          "pmids": [
+            "15823510",
+            "17651416"
+          ],
+          "status": "direction_only",
+          "limits": "仿單列 lamotrigine，四項第三期試驗合併分析未見加 levetiracetam 後夥伴穩態濃度改變。僅核對此方向，不能推定反向清除率或藥效。",
+          "locator": "7",
+          "section_sha256": "9c9a6b2c0918468f90d95a14435a51a4c5af36bf85ccdb56dfad767ac5d76c5b"
+        },
+        "phenobarbital": {
+          "pmid": "15823510",
+          "pmids": [
+            "15823510"
+          ],
+          "status": "direction_only",
+          "limits": "仿單列 phenobarbital，四項第三期試驗合併分析未見加 levetiracetam 後夥伴穩態濃度改變。僅核對此方向，不能推定反向清除率或藥效。",
+          "locator": "7",
+          "section_sha256": "9c9a6b2c0918468f90d95a14435a51a4c5af36bf85ccdb56dfad767ac5d76c5b"
+        },
+        "phenytoin": {
+          "pmid": "15823510",
+          "pmids": [
+            "15823510"
+          ],
+          "status": "direction_only",
+          "limits": "仿單列 phenytoin，四項第三期試驗合併分析未見加 levetiracetam 後夥伴穩態濃度改變。僅核對此方向，不能推定反向清除率或藥效。",
+          "locator": "7",
+          "section_sha256": "9c9a6b2c0918468f90d95a14435a51a4c5af36bf85ccdb56dfad767ac5d76c5b"
+        },
+        "primidone": {
+          "pmid": "15823510",
+          "pmids": [
+            "15823510"
+          ],
+          "status": "direction_only",
+          "limits": "仿單列 primidone，四項第三期試驗合併分析未見加 levetiracetam 後夥伴穩態濃度改變。僅核對此方向，不能推定反向清除率或藥效。",
+          "locator": "7",
+          "section_sha256": "9c9a6b2c0918468f90d95a14435a51a4c5af36bf85ccdb56dfad767ac5d76c5b"
+        },
+        "valproate": {
+          "pmid": "15823510",
+          "pmids": [
+            "15823510",
+            "17651416"
+          ],
+          "status": "direction_only",
+          "limits": "仿單列 valproate，四項第三期試驗合併分析未見加 levetiracetam 後夥伴穩態濃度改變。僅核對此方向，不能推定反向清除率或藥效。",
+          "locator": "7",
+          "section_sha256": "9c9a6b2c0918468f90d95a14435a51a4c5af36bf85ccdb56dfad767ac5d76c5b"
+        }
+      }
+    }
+  }
+}
