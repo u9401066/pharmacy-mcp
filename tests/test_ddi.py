@@ -914,12 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = (
-        SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-glycemia-queue.json"
-    )
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-pk2-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 160 and result["counts"] == {"endpoint": 8, "signal": 8}
+    assert result["pairs"] == 194 and result["counts"] == {"endpoint": 8, "signal": 8}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -1682,3 +1680,48 @@ def test_atc3_glycemia_conflict_is_bidirectional_and_keeps_measured_endpoints():
     assert trial["measurements"]["microdose_renal_clearance_decrease_percent"] == 23
     assert trial["measurements"]["mg250_renal_clearance_decrease_percent"] == 35
     assert "microdose_auc_percent_of_control" not in trial["measurements"]
+
+
+@pytest.mark.asyncio
+async def test_pk_agent_separates_route_and_metabolite_from_parent():
+    harness = PharmacyHarness()
+    for name, partner in (("losartan", "fluconazole"), ("fluconazole", "losartan")):
+        response = await harness.query(
+            name, sources=["ddi-evidence"], context={"partner": partner}
+        )
+        page = response.data["provider_results"]["ddi-evidence"]
+        (claim,) = page["claims"]
+        assert claim["affected"] == "losartan"
+        one, steady = claim["studies"]
+        assert (
+            one["pmid"] == "9551703"
+            and one["measurements"]["metabolite_auc_percent_of_control"] == 47
+        )
+        assert steady["relation"] == "different_regimen"
+        assert steady["measurements"]["parent_auc_increase_percent"] == 66
+        assert steady["measurements"]["metabolite_auc_decrease_percent"] == 43
+        for PMID in ("9551703", "9357393"):
+            assert any(s.uri.endswith("/" + PMID + "/") for s in response.sources)
+    trial = lookup("clarithromycin", partner="midazolam")["claims"][0]["studies"][0]
+    assert trial["measurements"]["iv_auc_ratio"] == 3.2
+    assert trial["measurements"]["oral_auc_ratio"] == 8.0
+    assert (
+        lookup("tramadol", partner="terbinafine")["claims"][0]["direction"] == "mixed"
+    )
+    metric = lookup("verapamil", partner="metformin")["claims"][0]["studies"][0]
+    assert "OGTT" in metric["endpoint"] and "AUC" not in metric["endpoint"]
+
+
+def test_pk_distinct_partners_and_multi_exposure_exclusion():
+    for drug, pct in [("cimetidine", 25), ("ciprofloxacin", 32)]:
+        claim = lookup("theophylline", partner=drug)["claims"][0]
+        study = next(s for s in claim["studies"] if s["pmid"] == "9114903")
+        assert study["measurements"]["clearance_decrease_percent"] == pct
+        assert "41%" in study["observation"]
+    assert not lookup("cimetidine", partner="ciprofloxacin")["claims"]
+    assert not lookup("verapamil", partner="dabigatran")["claims"]
+    prodrug = lookup("verapamil", partner="dabigatran etexilate")["claims"][0][
+        "studies"
+    ][0]
+    assert prodrug["measurements"]["er_auc_increase_percent"] == 71
+    assert prodrug["measurements"]["ir_prior_1h_auc_increase_percent"] == 143

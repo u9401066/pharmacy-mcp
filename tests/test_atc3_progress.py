@@ -133,3 +133,60 @@ def test_replay_accepted_abstracts_against_local_captures():
                 )
                 promoted.add(pmid)
         assert promoted == articles.keys() - set(receipt["unpromoted"])
+
+
+def test_pk_delta_replays_and_refuses_denominator_drift():
+    path = ROOT / "progress-114.json"
+    previous = READ(path)
+    patch = READ(ROOT / "progress-114-pk2.json")
+    assert patch.pop("prior_sha256") == M["sha"](path)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for field in ("receipts_sha256", "follow_sha256"):
+        current[field] = previous[field]
+    assert M["delta"](previous, current) == patch
+    assert len(patch["reached_three"]) == 13 and not patch["lost_three"]
+    assert patch["counts"]["seats"]["after"]["at_least_3"] == 29
+    assert patch["counts"]["seats"]["field_match_and_3"] == 19
+    reversed_patch = M["delta"](current, previous)
+    assert reversed_patch["lost_three"] == patch["reached_three"]
+    current["seats"]["A02B-3"]["example_code"] = "replaced"
+    with pytest.raises(ValueError, match="Seat"):
+        M["delta"](previous, current)
+    current["seats"].pop("A02B-3")
+    with pytest.raises(ValueError, match="Denominator"):
+        M["delta"](previous, current)
+
+
+def test_pk_batch_receipts_and_optional_abstract_replay():
+    logs = READ(ROOT / "pk-receipts.json")
+    receipts = {r["id"]: r for r in logs.values()}
+    assert len(receipts) == 14 and not receipts["pk-chlorzoxazone"]["pmids"]
+    cache = os.getenv("PHARMACY_ATC3_CAPTURE_DIR")
+    if cache:
+        assert M["capture"](M["plan"](logs), Path(cache)) == logs
+    papers = set()
+    for num in (1, 2):
+        batch = READ(REPO / f"src/pharmacy_mcp/data/ddi_batches/20261231-pk{num}.json")
+        papers.update(batch["papers"])
+        for key, search in batch["searches"].items():
+            row = receipts[key]
+            assert search["query"] == row["q"]
+            assert all(
+                search[k] == row[k] for k in ("pmids", "observed", "limit", "total")
+            )
+        for decision in batch["decisions"]:
+            for study in decision["findings"]:
+                pmid = study["pmid"]
+                key = next(
+                    k for k in decision["searches"] if pmid in receipts[k]["pmids"]
+                )
+                if cache:
+                    items = READ(Path(cache) / "hits" / f"{key}.json")["items"]
+                    item = next(a for a in items if a["pmid"] == pmid)
+                    assert (
+                        hashlib.sha256(item["abstract"].encode()).hexdigest()
+                        == batch["papers"][pmid]["abstract_sha256"]
+                    )
+    assert len(papers) == 27

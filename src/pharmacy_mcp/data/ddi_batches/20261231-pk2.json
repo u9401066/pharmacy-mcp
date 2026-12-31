@@ -1,0 +1,223 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-pk2",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "pk-losartan": {
+      "query": "losartan[ti] AND (rifampicin[ti] OR rifampin[ti] OR fluconazole[ti] OR itraconazole[ti] OR erythromycin[ti]) AND (pharmacokinetics[tiab] OR clearance[tiab] OR AUC[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "9551703",
+        "9542475",
+        "9357393",
+        "26467209"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "pk-nifedipine": {
+      "query": "nifedipine[ti] AND (rifampicin[ti] OR rifampin[ti] OR clarithromycin[ti] OR erythromycin[ti] OR verapamil[ti] OR diltiazem[ti] OR omeprazole[ti]) AND (pharmacokinetics[tiab] OR clearance[tiab] OR AUC[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "3967458",
+        "3905167",
+        "9124858",
+        "11557910",
+        "9226591",
+        "3731687",
+        "20809476",
+        "37669218",
+        "3358901",
+        "3619976",
+        "1577051",
+        "8408735",
+        "1688989",
+        "8675249",
+        "3168396",
+        "33064292",
+        "3255321",
+        "2600195",
+        "3044425",
+        "38130031",
+        "8894514",
+        "2277790",
+        "8463435",
+        "2702114"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "pk-ciprofloxacin": {
+      "query": "ciprofloxacin[ti] AND (magnesium[ti] OR aluminum[ti] OR sucralfate[ti] OR calcium[ti] OR iron[ti] OR theophylline[ti]) AND (pharmacokinetics[tiab] OR clearance[tiab] OR AUC[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "30348012",
+        "8471407",
+        "2598571",
+        "1503446",
+        "2328197",
+        "9114903",
+        "2054264",
+        "1606331",
+        "8286801",
+        "8612386",
+        "1901667",
+        "14655198",
+        "3571046",
+        "3481439",
+        "17499154",
+        "10465124",
+        "26933518",
+        "1877263",
+        "1290977",
+        "8807068",
+        "3207556",
+        "7619673",
+        "2616352",
+        "3348614",
+        "9023273"
+      ],
+      "total": 33,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "9357393": {
+      "pmid": "9357393",
+      "title": "Effect of fluconazole on the pharmacokinetics of eprosartan and losartan in healthy male volunteers.",
+      "year": "1997",
+      "doi": "10.1016/S0009-9236(97)90120-X",
+      "abstract_sha256": "1346ceb8e30aab177b175ba66b2283084ff85d49dde909569edf2809d5ad7dbb"
+    },
+    "1577051": {
+      "pmid": "1577051",
+      "title": "Influence of single- and multiple-dose omeprazole treatment on nifedipine pharmacokinetics and effects in healthy subjects.",
+      "year": "1992",
+      "doi": "10.1007/BF00266355",
+      "abstract_sha256": "e7d1ebc9207500adc93f4f9e819d67b6272890e00610e911f65b52c6b988ddb5"
+    },
+    "9226591": {
+      "pmid": "9226591",
+      "title": "The effect of single does of rifampicin on the pharmacokinetics of oral nifedipine.",
+      "year": "1997",
+      "doi": "10.1016/s0731-7085(97)00044-7",
+      "abstract_sha256": "bce87c7bc9017d5efd12ed9104471c11ef15535b3bc86473aec372493b87c47c"
+    },
+    "3481439": {
+      "pmid": "3481439",
+      "title": "The influence of the 4-quinolones ciprofloxacin, pefloxacin and ofloxacin on the elimination of theophylline.",
+      "year": "1987",
+      "doi": "10.1007/BF02075266",
+      "abstract_sha256": "a4809654f9851b95fd0d2790e9af9a87b7ef591b62cb47d2f4bed6f042fb1435"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "fluconazole",
+        "losartan"
+      ],
+      "searches": [
+        "pk-losartan"
+      ],
+      "findings": [
+        {
+          "pmid": "9357393",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "steady-state parent and E-3174 AUC0-t",
+          "direction": "mixed",
+          "observation": "只取 losartan 臂 16 名健康男性，100 mg 每日一次 20 天，第 11–20 天併 fluconazole 每日 200 mg。比較第 10、20 日，母藥 AUC0–t 增加 66%、峰值增加 30%，活性代謝物 AUC0–t 下降 43%、峰值下降 56%。勿混入 eprosartan 臂，亦與單次給藥的 AUC0–∞ 分開。",
+          "pathways": [],
+          "measurements": {
+            "arm_n": 16.0,
+            "parent_auc_increase_percent": 66.0,
+            "parent_cmax_increase_percent": 30.0,
+            "metabolite_auc_decrease_percent": 43.0,
+            "metabolite_cmax_decrease_percent": 56.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "omeprazole",
+        "nifedipine"
+      ],
+      "searches": [
+        "pk-nifedipine"
+      ],
+      "findings": [
+        {
+          "pmid": "1577051",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "oral nifedipine capsule AUC after single or repeated omeprazole",
+          "direction": "mixed",
+          "observation": "10 名不吸菸健康男性隨機雙盲交叉，口服 nifedipine 10 mg 膠囊。單次 omeprazole 20 mg 未見顯著藥動變化，每日 20 mg 八天則 AUC 增加 26%（95% CI 9–46%），血壓及心率未見差異。與緩釋錠研究分列。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "repeated_auc_increase_percent": 26.0,
+            "repeated_ci95_low_percent": 9.0,
+            "repeated_ci95_high_percent": 46.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "rifampin",
+        "nifedipine"
+      ],
+      "searches": [
+        "pk-nifedipine"
+      ],
+      "findings": [
+        {
+          "pmid": "9226591",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "relative bioavailability after single rifampin pretreatment",
+          "direction": "decreased",
+          "observation": "健康志願者 6 人，單次口服 rifampin 1200 mg 預處理與口服 nifedipine 10 mg 膠囊。相對生體可用率為 35.8%，半衰期從 2.62 到 1.03 小時。不能與七日預處理的絕對生體可用率比較，也未確定首渡或吸收機制。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "relative_bioavailability_percent": 35.8,
+            "half_life_before_h": 2.62,
+            "half_life_after_h": 1.03
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "ciprofloxacin",
+        "theophylline"
+      ],
+      "searches": [
+        "pk-ciprofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "3481439",
+          "design": "human_pk",
+          "relation": "supporting_endpoint",
+          "endpoint": "theophylline total clearance in obstructive lung disease",
+          "direction": "decreased",
+          "observation": "8 名慢性阻塞性肺病患者，ciprofloxacin 500 mg 每日兩次。theophylline 全身清除率下降 30.4%，腎清除未變，提示代謝清除下降。與不吸菸年輕男性試驗分列。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "clearance_decrease_percent": 30.4
+          }
+        }
+      ]
+    }
+  ]
+}

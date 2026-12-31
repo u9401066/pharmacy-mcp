@@ -20,7 +20,7 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 The [Taiwan claims cohort](docs/atc3.md) ranks candidate ingredients by 2025 billed units including bundled payments. It covers 188 ATC level 3 groups, including groups with insufficient data. The first C10A batch adds 10 study pairs from nine PubMed abstracts. The next batch adds 12 pairs and retains discordant digoxin peaks.
 The [exemplar audit](docs/architecture/atc3/identity-114.json) links 440 of 459 products to a unique permit and records 428 products with insert links. Product applicability still needs review.
-The [evidence ledger](docs/architecture/atc3/progress-114.json) tracks 436 distinct names and 10 additional priorities. Study leads require separate product review. A positive payment price filter changes the ranking or selection in 19 of 188 groups.
+The [latest research batch](docs/architecture/atc3/progress-114-pk2.json) adds 34 pairs from 27 papers. Of 459 slots, 29 match at least three study partners by name. Product and route applicability still need review.
 
 The [research handoff](docs/simulation-handoff.md) starts with observed interaction evidence. Two concurrent synthetic PK queries matched all eight reference concentrations. The host checked the scope of existing Lean 4 results and kept the numerical results separate from observed evidence. The plugin does not launch external models.
 

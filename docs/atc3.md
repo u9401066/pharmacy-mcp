@@ -112,3 +112,29 @@ python scripts/atc3_progress.py report new-screen.json new-comparison.json
 敏感度分析保持相同 188 類、年度量欄與統計名稱，僅納入所有重疊價格期支付價皆明確大於零的 12,405 碼。缺價 20 碼排除，未假定為零。共 440 席，152 類的量、成員或排行有變化，其中 19 類名次或入選名稱改變。此處 440 席與上方唯一藥證對照數碰巧相同，分母不同。含包裹支付的實際申報即使沒有個別支付價仍可能有意義，因此保留首版 459 席，不因條件改變回寫分母。
 
 以 Python 執行 `scripts/atc3_inserts.py 主檔.csv 年申報量.csv TFDA目錄 收件目錄 新檔.json`。收件目錄的 labels 保存按席次命名的 raw 與 json，hits 保存指定夥伴查詢。設定上述四個 PHARMACY_ATC3 環境變數可在暫存選測核對。人工判讀綁定來源摘要，附件或版本變更需另作新判讀。
+
+## 藥動學追查批次 20261231-pk2
+
+[14 組檢索](architecture/atc3/pk-receipts.json)取自 PubMed Search MCP 0.12.0 SDK。每組至多 25 筆，僅核讀選定摘要。[34 個新配對](../src/pharmacy_mcp/data/ddi_batches/20261231-pk1.json)與[四個補充研究結果](../src/pharmacy_mcp/data/ddi_batches/20261231-pk2.json)共 27 篇不重複文獻。[圖譜差異](architecture/audits/ddi-20261231-pk2.json)由 160 到 194 對、171 到 205 條主張、149 到 176 篇文獻，primary_source 配對從 86 到 120。保留[16 項未解議題](architecture/audits/ddi-20261231-actions-pk2.json)。開發資料版 2026.12.31.3。
+
+| 固定分母指標 | 初始 | 前一批 | 本批 |
+|---|---:|---:|---:|
+| 459 席至少一位夥伴 | 34 | 38 | 48 |
+| 459 席至少三位夥伴 | 10 | 16 | 29 |
+| 436 個名稱至少三位夥伴 | 10 | 15 | 28 |
+| 10 個補充名稱至少三位夥伴 | 7 | 7 | 7 |
+
+[逐席變更](architecture/atc3/progress-114-pk2.json)記錄跨過三位夥伴門檻的 13 席，沒有跌回門檻以下的席次。29 席中 19 席的代表品項欄位相符。此處按名稱導覽，未認定研究適用於特定製品。單一藥品的陰性研究可供查詢，不保證在其他條件下無交互作用。
+
+- 以 `losartan` 和 `fluconazole` 雙向查詢。PMID 9551703 單次給藥後 E-3174 的 AUC 為對照 47%。PMID 9357393 穩態下母藥 AUC 上升 66%，活性代謝物下降 43%。勿用母藥上升推定降壓效果增加。
+- 以 `verapamil` 和 `dabigatran etexilate` 查 PMID 22946890。給予前驅藥，量測總 dabigatran。速放提前一小時與緩釋併用的 AUC 增幅分別是 143%、71%。劑量、釋放方式與時序不同。
+- PMID 9114903 各自比較 cimetidine、ciprofloxacin 與 theophylline。清除率下降 25%、32%。三藥組下降 41%，不分派給任一兩藥配對，不線性相加。
+- PMID 25060604 的 62.5% 指 metformin 降低最高血糖的效應減弱。血中藥物 AUC 未見顯著變化。沒有可將濃度直接換算為個人血糖的參數，本批不啟動四庫推演。
+- 限題名的 chlorzoxazone 檢索無結果，應另查其他探針、同義詞及引用文獻。PMID 2273084 以預測的 amiodarone 濃度作對照，不計作第二組獨立實測對照。反向機制及時序仍待查。
+
+重播增量會先重建前一份完整報告，檢查同一份申報量、品項、席次、證據起點及搜尋收件。若分母或前一份報告不符即停止。下次批次可先不帶 `--prior` 產生最新完整報告，再將它當成比較起點。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_progress.py report "$d/screen-114.json" pk-delta.json --follow "$d/follow-114.json" --through 20261231-pk2 --prior "$d/progress-114.json"
+```

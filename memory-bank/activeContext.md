@@ -12,6 +12,8 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
+以 20261231-pk2 為最新圖譜。完整重播後再做差異比較。14 份查詢收件在 .cache/atc3/hits/pk-*.json。已收 27 篇 34 對，核對仿單時先確認前驅藥、劑型與給藥途徑。
+
 ## 研究交班
 
 先讀[證據、模擬與 Lean 4](../docs/simulation-handoff.md)。本庫保留原始證據，宿主依問題選用推導、數值及形式化成果。已有單室模型與含 fm 的定義，新增命題先在證明庫查重。已完成兩筆即時查詢與獨立封存重播。下次先讀授權工作區的 `.cache/handoffs/live-20261231.md`。

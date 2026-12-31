@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/architecture/atc3"
 BEFORE = "20261215-azole-statin"
-AFTER = "20261231-glycemia-review"
+AFTER = "20261231-pk2"
 DIRECT = {
     "human_pk",
     "human_pk_pd",
@@ -259,6 +259,62 @@ def report(receipts, through, follow=None):
     }
 
 
+def delta(prior, current):
+    """Keep a compact, reversible patch relative to a complete frozen report."""
+    for key in (
+        "volume_sha256",
+        "identity_sha256",
+        "supplement_sha256",
+        "baseline",
+        "supplement",
+        "classes",
+        "short_classes",
+        "receipts_sha256",
+        "follow_sha256",
+        "retries",
+    ):
+        if prior.get(key) != current.get(key):
+            raise ValueError(f"Different cohort or searches: {key}")
+    changed = {}
+    for table in ("seats", "evidence"):
+        if prior[table].keys() != current[table].keys():
+            raise ValueError("Denominator changed")
+        rows = {}
+        for key, item in current[table].items():
+            old = prior[table][key]
+            if old == item:
+                continue
+            if old["before"] != item["before"] or (
+                table == "seats"
+                and any(
+                    old[k] != item[k]
+                    for k in ("name", "example_code", "identity", "insert_link")
+                )
+            ):
+                raise ValueError("Seat or baseline mismatch")
+            rows[key] = item
+        changed[table] = rows
+    return {
+        "from": prior["snapshot"],
+        "from_batch": prior["through"],
+        "snapshot": current["snapshot"],
+        "through": current["through"],
+        "counts": current["counts"],
+        "previous_counts": prior["counts"],
+        "reached_three": [
+            k
+            for k, row in changed["seats"].items()
+            if prior["seats"][k]["after"] < 3 <= row["after"]
+        ],
+        "lost_three": [
+            k
+            for k, row in changed["seats"].items()
+            if row["after"] < 3 <= prior["seats"][k]["after"]
+        ],
+        **changed,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("mode", choices=["capture", "plan", "report"])
@@ -268,7 +324,12 @@ def main():
     parser.add_argument("--through", default=AFTER)
     parser.add_argument("--follow", type=Path)
     parser.add_argument("--sdk", action="store_true")
+    parser.add_argument(
+        "--prior", type=Path, help="Store only changes from a full report"
+    )
     a = parser.parse_args()
+    if a.prior and a.mode != "report":
+        parser.error("--prior requires report")
     source = read(a.input)
     if a.mode == "capture":
         if not a.cache:
@@ -284,6 +345,18 @@ def main():
         if a.follow:
             result["follow_sha256"] = sha(a.follow)
         result["receipts_sha256"] = sha(a.input)
+        if a.prior:
+            previous = read(a.prior)
+            old = report(
+                source, previous["through"], read(a.follow) if a.follow else None
+            )
+            if a.follow:
+                old["follow_sha256"] = sha(a.follow)
+            old["receipts_sha256"] = sha(a.input)
+            if previous != old:
+                raise ValueError("Prior report does not replay")
+            result = delta(previous, result)
+            result["prior_sha256"] = sha(a.prior)
         print(result["counts"])
     with a.output.open("x", encoding="utf8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)

@@ -1,0 +1,1389 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-pk1",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "pk-losartan": {
+      "query": "losartan[ti] AND (rifampicin[ti] OR rifampin[ti] OR fluconazole[ti] OR itraconazole[ti] OR erythromycin[ti]) AND (pharmacokinetics[tiab] OR clearance[tiab] OR AUC[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "9551703",
+        "9542475",
+        "9357393",
+        "26467209"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "pk-tolvaptan": {
+      "query": "tolvaptan[ti] AND (rifampicin[ti] OR rifampin[ti] OR ketoconazole[ti] OR furosemide[ti] OR hydrochlorothiazide[ti]) AND (pharmacokinetics[tiab] OR clearance[tiab] OR AUC[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "30259172",
+        "29130954",
+        "29665203",
+        "17703139",
+        "29934667",
+        "25997504",
+        "25305049"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "pk-omeprazole": {
+      "query": "omeprazole[ti] AND (clarithromycin[ti] OR rifampin[ti] OR rifampicin[ti] OR fluconazole[ti] OR itraconazole[ti] OR voriconazole[ti] OR diazepam[ti] OR nifedipine[ti] OR cimetidine[ti]) AND (pharmacokinetics[tiab] OR clearance[tiab] OR AUC[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "30297369",
+        "16120067",
+        "41724365",
+        "28686070",
+        "10206083",
+        "30328059",
+        "37669218",
+        "11334262",
+        "8690200",
+        "3932118",
+        "7820333",
+        "1577051",
+        "2104790",
+        "9692688",
+        "10511062",
+        "14616415",
+        "9626921",
+        "11932962",
+        "8791948",
+        "2276389",
+        "7648765",
+        "14998561",
+        "33064292",
+        "1618254",
+        "8150340"
+      ],
+      "total": 29,
+      "warnings": []
+    },
+    "pk-clarithromycin": {
+      "query": "clarithromycin[ti] AND (omeprazole[ti] OR verapamil[ti] OR colchicine[ti] OR midazolam[ti] OR alprazolam[ti]) AND (pharmacokinetics[tiab] OR clearance[tiab] OR AUC[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "30091221",
+        "17635500",
+        "8880291",
+        "16783561",
+        "8791948",
+        "14998561",
+        "8150340",
+        "27822600",
+        "10206083",
+        "9728893",
+        "8690200",
+        "10511062"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "pk-nifedipine": {
+      "query": "nifedipine[ti] AND (rifampicin[ti] OR rifampin[ti] OR clarithromycin[ti] OR erythromycin[ti] OR verapamil[ti] OR diltiazem[ti] OR omeprazole[ti]) AND (pharmacokinetics[tiab] OR clearance[tiab] OR AUC[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "3967458",
+        "3905167",
+        "9124858",
+        "11557910",
+        "9226591",
+        "3731687",
+        "20809476",
+        "37669218",
+        "3358901",
+        "3619976",
+        "1577051",
+        "8408735",
+        "1688989",
+        "8675249",
+        "3168396",
+        "33064292",
+        "3255321",
+        "2600195",
+        "3044425",
+        "38130031",
+        "8894514",
+        "2277790",
+        "8463435",
+        "2702114"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "pk-mirabegron": {
+      "query": "mirabegron[ti] AND (desipramine[ti] OR metoprolol[ti] OR ketoconazole[ti] OR rifampin[ti]) AND (pharmacokinetics[tiab] OR clearance[tiab] OR AUC[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "23728524"
+      ],
+      "total": 1,
+      "warnings": []
+    },
+    "pk-verapamil": {
+      "query": "verapamil[ti] AND (rifampicin[ti] OR rifampin[ti] OR metformin[ti] OR midazolam[ti] OR dabigatran[ti]) AND (pharmacokinetics[tiab] OR clearance[tiab] OR AUC[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "8198928",
+        "3180898",
+        "8855178",
+        "22946890",
+        "25060604",
+        "3974676",
+        "9517368",
+        "32504272",
+        "26739683",
+        "32660818",
+        "38400763",
+        "36636898"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "pk-tramadol": {
+      "query": "tramadol[ti] AND (rifampicin[ti] OR rifampin[ti] OR morphine[ti] OR fluconazole[ti] OR terbinafine[ti] OR itraconazole[ti]) AND (pharmacokinetics[tiab] OR clearance[tiab] OR AUC[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "25560051",
+        "9706948",
+        "23242004",
+        "23099620"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "pk-morphine": {
+      "query": "morphine[ti] AND (rifampin[ti] OR rifampicin[ti] OR quinidine[ti] OR ticagrelor[ti] OR gabapentin[ti]) AND (pharmacokinetics[tiab] OR clearance[tiab] OR AUC[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "26449338",
+        "30646965",
+        "26491112",
+        "25467190",
+        "25925591",
+        "30101278",
+        "10866910",
+        "9272811",
+        "23216174",
+        "30453344",
+        "42779152",
+        "37097605",
+        "32207836",
+        "35762079"
+      ],
+      "total": 14,
+      "warnings": []
+    },
+    "pk-amiodarone": {
+      "query": "amiodarone[ti] AND (simvastatin[ti] OR pravastatin[ti] OR atorvastatin[ti] OR warfarin[ti] OR phenytoin[ti]) AND (pharmacokinetics[tiab] OR clearance[tiab] OR AUC[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "17301736",
+        "2273084",
+        "40798896",
+        "2743707",
+        "2337037",
+        "1563209",
+        "3621782",
+        "4007030",
+        "4092002",
+        "32112562",
+        "12723464",
+        "12693297"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "pk-cimetidine": {
+      "query": "cimetidine[ti] AND (nifedipine[ti] OR verapamil[ti] OR losartan[ti] OR theophylline[ti] OR propranolol[ti] OR ranitidine[ti]) AND (pharmacokinetics[tiab] OR clearance[tiab] OR AUC[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "3593895",
+        "3987177",
+        "6507464",
+        "2935051",
+        "3567045",
+        "2979275",
+        "2029998",
+        "8462230",
+        "8429114",
+        "6578746",
+        "15637527",
+        "3111514",
+        "10606839",
+        "8228077",
+        "3802710",
+        "9114903",
+        "6269789",
+        "2359015",
+        "2933205",
+        "3582481",
+        "6315329",
+        "2893637",
+        "2338114",
+        "8473547",
+        "9401940"
+      ],
+      "total": 129,
+      "warnings": []
+    },
+    "pk-ciprofloxacin": {
+      "query": "ciprofloxacin[ti] AND (magnesium[ti] OR aluminum[ti] OR sucralfate[ti] OR calcium[ti] OR iron[ti] OR theophylline[ti]) AND (pharmacokinetics[tiab] OR clearance[tiab] OR AUC[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "30348012",
+        "8471407",
+        "2598571",
+        "1503446",
+        "2328197",
+        "9114903",
+        "2054264",
+        "1606331",
+        "8286801",
+        "8612386",
+        "1901667",
+        "14655198",
+        "3571046",
+        "3481439",
+        "17499154",
+        "10465124",
+        "26933518",
+        "1877263",
+        "1290977",
+        "8807068",
+        "3207556",
+        "7619673",
+        "2616352",
+        "3348614",
+        "9023273"
+      ],
+      "total": 33,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "9551703": {
+      "pmid": "9551703",
+      "title": "Fluconazole but not itraconazole decreases the metabolism of losartan to E-3174.",
+      "year": "1998",
+      "doi": "10.1007/s002280050405",
+      "abstract_sha256": "fda3248e779fd3a092002d45d1550857f397625573478b269fb99702d52d44d4"
+    },
+    "9542475": {
+      "pmid": "9542475",
+      "title": "Effects of erythromycin or rifampin on losartan pharmacokinetics in healthy volunteers.",
+      "year": "1998",
+      "doi": "10.1016/S0009-9236(98)90163-1",
+      "abstract_sha256": "0ffc8c57715c364837f484bdd4d287989a2e8b885b3e0dfaa5de0ae5d81c65a3"
+    },
+    "17703139": {
+      "pmid": "17703139",
+      "title": "Pharmacokinetic and pharmacodynamic interaction between tolvaptan, a non-peptide AVP antagonist, and furosemide or hydrochlorothiazide.",
+      "year": "2007",
+      "doi": "10.1097/FJC.0b013e318074f934",
+      "abstract_sha256": "dc4dc0570d60119aa15db801937793653b410109074b8630fbd4cb20f38c468d"
+    },
+    "16120067": {
+      "pmid": "16120067",
+      "title": "The effect of cimetidine or omeprazole on the pharmacokinetics of escitalopram in healthy subjects.",
+      "year": "2005",
+      "doi": "10.1111/j.1365-2125.2005.02423.x",
+      "abstract_sha256": "b6666cf1aa48a799bb3ad0404db0237f00f6a4b2ff3a23da5fd1271736138a9c",
+      "pmcid": "PMC1884771"
+    },
+    "10511062": {
+      "pmid": "10511062",
+      "title": "Effects of clarithromycin on the metabolism of omeprazole in relation to CYP2C19 genotype status in humans.",
+      "year": "1999",
+      "doi": "10.1016/S0009-9236(99)70034-2",
+      "abstract_sha256": "cebd80859f445640a9dc547cf2367e7a7632b8510ed6bb70c017024e07687164"
+    },
+    "8894514": {
+      "pmid": "8894514",
+      "title": "The nifedipine-rifampin interaction. Evidence for induction of gut wall metabolism.",
+      "year": "1996",
+      "doi": null,
+      "abstract_sha256": "a44f075520db65b56c95d645264cae1366afcf7ea3498503111b96a94fcf746c"
+    },
+    "1688989": {
+      "pmid": "1688989",
+      "title": "Effects of diltiazem on the pharmacokinetics of nifedipine.",
+      "year": "1990",
+      "doi": "10.1097/00005344-199001000-00015",
+      "abstract_sha256": "942a1dbc4189ff6b8934b90ad8f73188ca6296a212035cd16af31f7e13adfc53"
+    },
+    "37669218": {
+      "pmid": "37669218",
+      "title": "Effect of Omeprazole Administration on the Pharmacokinetics of Oral Extended-Release Nifedipine in Healthy Subjects.",
+      "year": "2023",
+      "doi": "10.1002/cpt.3043",
+      "abstract_sha256": "9c91e6041027551adbca65d1d20075db48d6966f8d40d12a15338f623bc62919"
+    },
+    "23728524": {
+      "pmid": "23728524",
+      "title": "The effect of mirabegron, a potent and selective β3-adrenoceptor agonist, on the pharmacokinetics of CYP2D6 substrates desipramine and metoprolol.",
+      "year": "2014",
+      "doi": "10.1007/s13318-013-0133-1",
+      "abstract_sha256": "f802814f834b3ecf4942ba50aa2dd9f4cefd6f5d37da3d0ab56d0a90bd9a0aea"
+    },
+    "8198928": {
+      "pmid": "8198928",
+      "title": "Dose of midazolam should be reduced during diltiazem and verapamil treatments.",
+      "year": "1994",
+      "doi": "10.1111/j.1365-2125.1994.tb04266.x",
+      "abstract_sha256": "2abf9669ef70373158db68d76f47b953250b4b75704bdabfae192cb275d4dc01",
+      "pmcid": "PMC1364750"
+    },
+    "22946890": {
+      "pmid": "22946890",
+      "title": "Oral bioavailability of dabigatran etexilate (Pradaxa(®) ) after co-medication with verapamil in healthy subjects.",
+      "year": "2013",
+      "doi": "10.1111/j.1365-2125.2012.04453.x",
+      "abstract_sha256": "ea97f84eba5c88806f8aaad1a4175a55775be59bf04c89f63cc60ddcc16feef1",
+      "pmcid": "PMC3612723"
+    },
+    "17635500": {
+      "pmid": "17635500",
+      "title": "Interaction between midazolam and clarithromycin in the elderly.",
+      "year": "2008",
+      "doi": "10.1111/j.1365-2125.2007.02970.x",
+      "abstract_sha256": "67f22b54f09bc82022eb723297c658c91c6e9e9d87c59e7699cc3c4254901f2f",
+      "pmcid": "PMC2291277"
+    },
+    "25560051": {
+      "pmid": "25560051",
+      "title": "Effects of terbinafine and itraconazole on the pharmacokinetics of orally administered tramadol.",
+      "year": "2015",
+      "doi": "10.1007/s00228-014-1799-2",
+      "abstract_sha256": "dd42eee9b61ec34594a8a0df68a55cb3dab04046de4c3129f73ec6b7036cfb27"
+    },
+    "23242004": {
+      "pmid": "23242004",
+      "title": "Rifampicin markedly decreases the exposure to oral and intravenous tramadol.",
+      "year": "2013",
+      "doi": "10.1007/s00228-012-1460-x",
+      "abstract_sha256": "10294e79e4e0e81c051805bd3f2749ab1c00098b346bfc82d7e78755f7366221"
+    },
+    "9272811": {
+      "pmid": "9272811",
+      "title": "Loss of analgesic effect of morphine due to coadministration of rifampin.",
+      "year": "1997",
+      "doi": "10.1016/s0304-3959(97)00044-4",
+      "abstract_sha256": "e8d489611ae5ffdf116f6e0ae2b55777cee433cb13129c13d971dac936402102"
+    },
+    "10866910": {
+      "pmid": "10866910",
+      "title": "Gabapentin enhances the analgesic effect of morphine in healthy volunteers.",
+      "year": "2000",
+      "doi": "10.1097/00000539-200007000-00035",
+      "abstract_sha256": "6a5217d21edbe7f03bdf2d9cb83cd4d2c668e15bb6b541b197e4d01103317dee"
+    },
+    "2337037": {
+      "pmid": "2337037",
+      "title": "Steady-state interaction between amiodarone and phenytoin in normal subjects.",
+      "year": "1990",
+      "doi": "10.1016/0002-9149(90)90983-8",
+      "abstract_sha256": "96c4935c009bee4035f3d7881d8fee7f4557c691a68b0a842915fa127fc9423b"
+    },
+    "1563209": {
+      "pmid": "1563209",
+      "title": "The mechanism of the interaction between amiodarone and warfarin in humans.",
+      "year": "1992",
+      "doi": "10.1038/clpt.1992.39",
+      "abstract_sha256": "34024046c67181779af0be226a309d6a1494cc57f801d8f60b5e30264e55c9f5"
+    },
+    "9114903": {
+      "pmid": "9114903",
+      "title": "Individual and combined effects of cimetidine and ciprofloxacin on theophylline metabolism in male nonsmokers.",
+      "year": "1993",
+      "doi": "10.1111/j.1365-2125.1993.tb04216.x",
+      "abstract_sha256": "720d0834ef70a96f3b0ffc6ae0dafc7a22bdafef9ac3b3e0894b81ac8a58751a",
+      "pmcid": "PMC1364637"
+    },
+    "3481439": {
+      "pmid": "3481439",
+      "title": "The influence of the 4-quinolones ciprofloxacin, pefloxacin and ofloxacin on the elimination of theophylline.",
+      "year": "1987",
+      "doi": "10.1007/BF02075266",
+      "abstract_sha256": "a4809654f9851b95fd0d2790e9af9a87b7ef591b62cb47d2f4bed6f042fb1435"
+    },
+    "1503446": {
+      "pmid": "1503446",
+      "title": "Effects of aluminum hydroxide and calcium carbonate antacids on the bioavailability of ciprofloxacin.",
+      "year": "1992",
+      "doi": "10.1128/AAC.36.4.830",
+      "abstract_sha256": "7759d7c5045c4a47539a7058f1fdc60f7851265ac908a56da2313af92c5e8405",
+      "pmcid": "PMC189440"
+    },
+    "2616352": {
+      "pmid": "2616352",
+      "title": "The effect of sucralfate pretreatment on the pharmacokinetics of ciprofloxacin.",
+      "year": "1989",
+      "doi": "10.1002/j.1875-9114.1989.tb04152.x",
+      "abstract_sha256": "a2282707423143b40940c0ba402ebe51fccb65289d71a224492c8a85e7f08cb1"
+    },
+    "14655198": {
+      "pmid": "14655198",
+      "title": "Effects of sevelamer hydrochloride and calcium acetate on the oral bioavailability of ciprofloxacin.",
+      "year": "2003",
+      "doi": "10.1053/j.ajkd.2003.08.027",
+      "abstract_sha256": "10893f85ac941b692923efdee0697cfc373fd163ad18c193157d943114dd622f"
+    },
+    "25060604": {
+      "pmid": "25060604",
+      "title": "Verapamil decreases the glucose-lowering effect of metformin in healthy volunteers.",
+      "year": "2014",
+      "doi": "10.1111/bcp.12476",
+      "abstract_sha256": "d3fc2c3d6ec2cc3738abd0e034c749ee0a832f4e8563609d4a30e3a15c758425",
+      "pmcid": "PMC4256631"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "fluconazole",
+        "losartan"
+      ],
+      "searches": [
+        "pk-losartan"
+      ],
+      "findings": [
+        {
+          "pmid": "9551703",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "active E-3174 AUC0-infinity and Cmax",
+          "direction": "decreased",
+          "observation": "11 名健康志願者雙盲交叉，fluconazole 首日 400 mg、其後每日 200 mg，第 4 日單次口服 losartan 50 mg。活性代謝物 E-3174 的 AUC 和峰值分別為對照 47% 和 30%。母藥 AUC 上升未達顯著。研究支持抑制活化，不能推定降壓失效。",
+          "pathways": [
+            "CYP2C9"
+          ],
+          "measurements": {
+            "n": 11.0,
+            "metabolite_auc_percent_of_control": 47.0,
+            "metabolite_cmax_percent_of_control": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "losartan"
+      ],
+      "searches": [
+        "pk-losartan"
+      ],
+      "findings": [
+        {
+          "pmid": "9551703",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "losartan and E-3174 pharmacokinetics",
+          "direction": "no_significant_change",
+          "observation": "同一健康受試者交叉試驗之另一臂，itraconazole 每日 200 mg 四天，末日口服 losartan 50 mg，採樣 24 小時。母藥和活性代謝物均未見顯著變化。不能以 CYP3A4 抑制推定和 fluconazole 同向或據此排除風險。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 11.0,
+            "sampling_h": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "losartan"
+      ],
+      "searches": [
+        "pk-losartan"
+      ],
+      "findings": [
+        {
+          "pmid": "9542475",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state losartan and E3174 AUC0-24h",
+          "direction": "decreased",
+          "observation": "健康志願者三期試驗，losartan 每早 50 mg，併用 rifampin 300 mg 每日兩次一週。母藥和活性代謝物的 AUC0–24h 分別下降 35% 和 40%，口服清除率增加 44%。支持誘導消除，未確定個別酵素貢獻。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "parent_auc_decrease_percent": 35.0,
+            "metabolite_auc_decrease_percent": 40.0,
+            "oral_clearance_increase_percent": 44.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "erythromycin",
+        "losartan"
+      ],
+      "searches": [
+        "pk-losartan"
+      ],
+      "findings": [
+        {
+          "pmid": "9542475",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state losartan and E3174 AUC0-24h",
+          "direction": "no_significant_change",
+          "observation": "同篇三期試驗 erythromycin 500 mg 每日四次一週，losartan 每早 50 mg，第 8 日取樣 32 小時。母藥與活性代謝物的 AUC0–24h 和半衰期未見顯著變化。未做等效性推論。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 10.0,
+            "sampling_h": 32.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "furosemide",
+        "tolvaptan"
+      ],
+      "searches": [
+        "pk-tolvaptan"
+      ],
+      "findings": [
+        {
+          "pmid": "17703139",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "tolvaptan aquaretic activity",
+          "direction": "no_significant_change",
+          "observation": "健康男性共 12 名，兩平行臂各 6 名，臂內三期交叉。tolvaptan 30 mg 與 furosemide 80 mg 分別單用及併用，洗脫 48 小時，採樣 24 小時。併用未顯著改變 tolvaptan 排自由水作用。不能外推到心衰竭、長期電解質變化或安全性。",
+          "pathways": [],
+          "measurements": {
+            "arm_n": 6.0,
+            "washout_h": 48.0,
+            "sampling_h": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydrochlorothiazide",
+        "tolvaptan"
+      ],
+      "searches": [
+        "pk-tolvaptan"
+      ],
+      "findings": [
+        {
+          "pmid": "17703139",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "tolvaptan aquaretic activity",
+          "direction": "no_significant_change",
+          "observation": "健康男性共 12 名，兩平行臂各 6 名，臂內三期交叉。tolvaptan 30 mg 與 hydrochlorothiazide 100 mg 分別單用及併用，洗脫 48 小時，採樣 24 小時。併用未顯著改變 tolvaptan 排自由水作用。不能外推到心衰竭、長期電解質變化或安全性。",
+          "pathways": [],
+          "measurements": {
+            "arm_n": 6.0,
+            "washout_h": 48.0,
+            "sampling_h": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "escitalopram"
+      ],
+      "searches": [
+        "pk-omeprazole"
+      ],
+      "findings": [
+        {
+          "pmid": "16120067",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "escitalopram AUC0-infinity",
+          "direction": "increased",
+          "observation": "健康受試者安慰劑對照交叉研究。cimetidine 400 mg 每日兩次五天，第 4 日單次 escitalopram 20 mg。母藥 AUC 幾何平均比 1.72，95% CI 1.34–2.21。去甲基代謝物 S-DCT 的 AUC 差異未達顯著。不可把兩項獨立研究當成共用一個對照組。",
+          "pathways": [],
+          "measurements": {
+            "auc_ratio": 1.72,
+            "auc_ratio_ci95_low": 1.34,
+            "auc_ratio_ci95_high": 2.21
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "omeprazole",
+        "escitalopram"
+      ],
+      "searches": [
+        "pk-omeprazole"
+      ],
+      "findings": [
+        {
+          "pmid": "16120067",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "escitalopram AUC0-infinity",
+          "direction": "increased",
+          "observation": "健康受試者安慰劑對照交叉研究。omeprazole 30 mg 每日一次六天，第 5 日單次 escitalopram 20 mg。母藥 AUC 幾何平均比 1.51，95% CI 1.39–1.64。去甲基代謝物 S-DCT 的 AUC 差異未達顯著。不可把兩項獨立研究當成共用一個對照組。",
+          "pathways": [],
+          "measurements": {
+            "auc_ratio": 1.51,
+            "auc_ratio_ci95_low": 1.39,
+            "auc_ratio_ci95_high": 1.64
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clarithromycin",
+        "omeprazole"
+      ],
+      "searches": [
+        "pk-clarithromycin"
+      ],
+      "findings": [
+        {
+          "pmid": "10511062",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "omeprazole AUC0-24h by CYP2C19 genotype",
+          "direction": "increased",
+          "observation": "健康志願者 21 人，clarithromycin 400 mg 每日兩次三天後與 omeprazole 20 mg 併用。依原研究 CYP2C19 分組，同型廣泛、異型廣泛與慢代謝者的平均 AUC0–24h 分別由 383.9 至 813.1、1001.9 至 2110.4、5589.7 至 13098.6 ng·h/mL。基因型分層不等同確認抑制酵素或根除率。",
+          "pathways": [
+            "CYP2C19",
+            "CYP3A4"
+          ],
+          "measurements": {
+            "homo_em_n": 6.0,
+            "hetero_em_n": 11.0,
+            "poor_n": 4.0,
+            "homo_em_control_auc_ng_h_ml": 383.9,
+            "homo_em_combined_auc_ng_h_ml": 813.1,
+            "hetero_em_control_auc_ng_h_ml": 1001.9,
+            "hetero_em_combined_auc_ng_h_ml": 2110.4,
+            "poor_control_auc_ng_h_ml": 5589.7,
+            "poor_combined_auc_ng_h_ml": 13098.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "nifedipine"
+      ],
+      "searches": [
+        "pk-nifedipine"
+      ],
+      "findings": [
+        {
+          "pmid": "8894514",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral nifedipine bioavailability",
+          "direction": "decreased",
+          "observation": "6 名健康志願者，rifampin 600 mg 每日七天前後分別比較 nifedipine 口服 20 mg 與靜注 20 µg/kg。口服生體可用率由 41.2% 降至 5.3%，靜注藥動學未顯著改變。推測腸壁代謝誘導，不能把口服降幅套到靜注或單次 rifampin。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 6.0,
+            "oral_f_before_percent": 41.2,
+            "oral_f_after_percent": 5.3,
+            "oral_clearance_before_l_min": 1.5,
+            "oral_clearance_after_l_min": 20.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "diltiazem",
+        "nifedipine"
+      ],
+      "searches": [
+        "pk-nifedipine"
+      ],
+      "findings": [
+        {
+          "pmid": "1688989",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral nifedipine AUC",
+          "direction": "increased",
+          "observation": "健康受試者雙盲交叉，diltiazem 60 mg 每日三次三天後口服 nifedipine 20 mg，平均 AUC 增加 140%，半衰期由 2.46 至 3.21 小時。作者推測與肝清除下降及生體可用率增加有關。未核對清除率單位，未採用該數值。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "auc_increase_percent": 140.0,
+            "half_life_before_h": 2.46,
+            "half_life_after_h": 3.21
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "omeprazole",
+        "nifedipine"
+      ],
+      "searches": [
+        "pk-nifedipine"
+      ],
+      "findings": [
+        {
+          "pmid": "37669218",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "fasted nifedipine ER AUC0-t by release design",
+          "direction": "increased",
+          "observation": "健康受試者空腹，omeprazole 預處理七天。口服緩釋錠依賴 pH 的製劑 AUC0–t 為對照 132.6%（90% CI 120.6–145.7%），不依賴 pH 的滲透幫浦製劑為 120.6%（109.7–132.5%）。CYP3A4 抑制仍待驗證。不能推定台灣代表品項採相同釋放設計。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "ph_dependent_auc_percent_of_control": 132.6,
+            "ph_dependent_ci90_low_percent": 120.6,
+            "ph_dependent_ci90_high_percent": 145.7,
+            "osmotic_auc_percent_of_control": 120.6,
+            "osmotic_ci90_low_percent": 109.7,
+            "osmotic_ci90_high_percent": 132.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mirabegron",
+        "metoprolol"
+      ],
+      "searches": [
+        "pk-mirabegron"
+      ],
+      "findings": [
+        {
+          "pmid": "23728524",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "metoprolol AUC0-infinity and Cmax",
+          "direction": "increased",
+          "observation": "CYP2D6 廣泛代謝型健康受試者，開放單序列交叉。mirabegron 每日 160 mg 達穩態時單次 metoprolol 100 mg。AUC 比 3.29（90% CI 2.7–4.0），峰值比 1.9。抑制 CYP2D6 為研究機制，不外推其他劑量與代謝型。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "mirabegron_daily_mg": 160.0,
+            "auc_ratio": 3.29,
+            "auc_ratio_ci90_low": 2.7,
+            "auc_ratio_ci90_high": 4.0,
+            "cmax_ratio": 1.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mirabegron",
+        "desipramine"
+      ],
+      "searches": [
+        "pk-mirabegron"
+      ],
+      "findings": [
+        {
+          "pmid": "23728524",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "desipramine AUC0-infinity and Cmax",
+          "direction": "increased",
+          "observation": "CYP2D6 廣泛代謝型健康受試者，開放單序列交叉。mirabegron 每日 100 mg 達穩態時單次 desipramine 50 mg。AUC 比 3.41（90% CI 3.07–3.8），峰值比 1.79。抑制 CYP2D6 為研究機制，不外推其他劑量與代謝型。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "n": 28.0,
+            "mirabegron_daily_mg": 100.0,
+            "auc_ratio": 3.41,
+            "auc_ratio_ci90_low": 3.07,
+            "auc_ratio_ci90_high": 3.8,
+            "cmax_ratio": 1.79
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "verapamil",
+        "midazolam"
+      ],
+      "searches": [
+        "pk-verapamil"
+      ],
+      "findings": [
+        {
+          "pmid": "8198928",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "oral midazolam AUC and sedation",
+          "direction": "increased",
+          "observation": "9 名健康志願者雙盲三期交叉，口服 verapamil 80 mg 每日三次兩天，第 2 日單次口服 midazolam 15 mg。AUC 由 12 至 35 µg·min/mL，鎮靜加深延長。僅此口服研究條件，不能轉成個人劑量。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "auc_control_ug_min_ml": 12.0,
+            "auc_combined_ug_min_ml": 35.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "diltiazem",
+        "midazolam"
+      ],
+      "searches": [
+        "pk-verapamil"
+      ],
+      "findings": [
+        {
+          "pmid": "8198928",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "oral midazolam AUC and sedation",
+          "direction": "increased",
+          "observation": "9 名健康志願者雙盲三期交叉，口服 diltiazem 60 mg 每日三次兩天，第 2 日單次口服 midazolam 15 mg。AUC 由 12 至 45 µg·min/mL，鎮靜加深延長。僅此口服研究條件，不能轉成個人劑量。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "auc_control_ug_min_ml": 12.0,
+            "auc_combined_ug_min_ml": 45.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "verapamil",
+        "dabigatran etexilate"
+      ],
+      "searches": [
+        "pk-verapamil"
+      ],
+      "findings": [
+        {
+          "pmid": "22946890",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "total dabigatran AUC0-infinity by timing and formulation",
+          "direction": "increased",
+          "observation": "健康受試者多期交叉，前驅藥 dabigatran etexilate 150 mg，量測未經共軛及已共軛 dabigatran 合計。速放 verapamil 120 mg 提前一小時使總 dabigatran AUC 增加 143%（90% CI 91–208%），與緩釋 240 mg 併用增加 71%。先給前驅藥兩小時時增幅小於 20%。可能涉及 P-gp，不能直接指定給藥間隔或推算出血率。",
+          "pathways": [
+            "P-gp"
+          ],
+          "measurements": {
+            "n": 40.0,
+            "ir_prior_1h_auc_increase_percent": 143.0,
+            "ir_ci90_low_percent": 91.0,
+            "ir_ci90_high_percent": 208.0,
+            "er_auc_increase_percent": 71.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clarithromycin",
+        "midazolam"
+      ],
+      "searches": [
+        "pk-clarithromycin"
+      ],
+      "findings": [
+        {
+          "pmid": "17635500",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "midazolam AUC by route in older volunteers",
+          "direction": "increased",
+          "observation": "16 名 65–75 歲志願者，比較 clarithromycin 500 mg 口服每日兩次七天前後。末次後兩小時同時靜注 midazolam 0.05 mg/kg 與口服同位素標記 3.5 mg。AUC 比分別為 3.2 和 8.0，支持肝及腸 CYP3A 抑制。不得混用途徑或外推一般劑量。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "n": 16.0,
+            "age_low_years": 65.0,
+            "age_high_years": 75.0,
+            "iv_auc_ratio": 3.2,
+            "oral_auc_ratio": 8.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "terbinafine",
+        "tramadol"
+      ],
+      "searches": [
+        "pk-tramadol"
+      ],
+      "findings": [
+        {
+          "pmid": "25560051",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral tramadol and active M1 AUC0-infinity",
+          "direction": "mixed",
+          "observation": "隨機交叉，12 名健康受試者含 CYP2D6 廣泛代謝 8 名、超快代謝 4 名。terbinafine 每日 250 mg 第 4 日口服 tramadol 50 mg。母藥 AUC 增加 115%，活性 O-desmethyltramadol（M1）下降 64%。抑制活化與母藥上升並存，不能由母藥濃度推定止痛增強。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "parent_auc_increase_percent": 115.0,
+            "m1_auc_decrease_percent": 64.0,
+            "parent_cmax_increase_percent": 53.0,
+            "m1_cmax_decrease_percent": 79.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "tramadol"
+      ],
+      "searches": [
+        "pk-tramadol"
+      ],
+      "findings": [
+        {
+          "pmid": "23242004",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "tramadol and M1 AUC0-infinity by route",
+          "direction": "decreased",
+          "observation": "12 名健康受試者隨機交叉，rifampin 600 mg 每日五天後，靜注 tramadol 50 mg 的母藥及 M1 AUC 分別下降 43%、58%，口服 100 mg 分別下降 59%、54%。試驗藥理效應未見影響，不代表其他族群無效應。誘導作用無法由摘要歸因至單一酵素。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "iv_parent_auc_decrease_percent": 43.0,
+            "iv_m1_auc_decrease_percent": 58.0,
+            "oral_parent_auc_decrease_percent": 59.0,
+            "oral_m1_auc_decrease_percent": 54.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "morphine"
+      ],
+      "searches": [
+        "pk-morphine"
+      ],
+      "findings": [
+        {
+          "pmid": "9272811",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "oral morphine AUC and cold pressor response",
+          "direction": "decreased",
+          "observation": "健康男性 10 人雙盲對照，於 rifampin 每日 600 mg 的 13 日療程前及近末期分別口服 morphine 10 mg，AUC 降 27.7%，峰值降 40.7%，冷壓測試未再觀察到止痛作用。資料不支持直接歸因於 UGT 誘導，不能外推慢性疼痛。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "auc_decrease_percent": 27.7,
+            "cmax_decrease_percent": 40.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "morphine",
+        "gabapentin"
+      ],
+      "searches": [
+        "pk-morphine"
+      ],
+      "findings": [
+        {
+          "pmid": "10866910",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "gabapentin AUC following controlled-release morphine",
+          "direction": "increased",
+          "observation": "12 名健康男性雙盲試驗，控釋 morphine 60 mg 後兩小時給 gabapentin 600 mg，後者 AUC 由 43.9 至 63.4（原摘要單位待核，未編碼絕對值）。morphine 與其葡萄糖醛酸化代謝物的藥動學未顯著變化。冷壓試驗的痛耐受變化不可外推慢性止痛或呼吸安全。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "interval_h": 2.0,
+            "controlled_release_morphine_mg": 60.0,
+            "gabapentin_mg": 600.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "amiodarone",
+        "phenytoin"
+      ],
+      "searches": [
+        "pk-amiodarone"
+      ],
+      "findings": [
+        {
+          "pmid": "2337037",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state oral phenytoin AUC",
+          "direction": "increased",
+          "observation": "7 名健康男性，口服 phenytoin 2–4 mg/kg/日 14 日達穩態，比較 amiodarone 每日 200 mg 六週前後。AUC 由 208 至 292 mg·h/L，口服清除率由 1.29 至 0.93 L/h，游離比例差異不顯著，支持代謝下降。反向研究 PMID 2273084 使用預測對照，不能當作獨立實測對照。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "auc_control_mg_h_l": 208.0,
+            "auc_combined_mg_h_l": 292.0,
+            "clearance_control_l_h": 1.29,
+            "clearance_combined_l_h": 0.93
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "amiodarone",
+        "warfarin"
+      ],
+      "searches": [
+        "pk-amiodarone"
+      ],
+      "findings": [
+        {
+          "pmid": "1563209",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "R- and S-warfarin systemic clearance",
+          "direction": "decreased",
+          "observation": "人體試驗中兩種對映體的全身清除率均降低，分布容積未變。另有肝微粒體試驗支持 S 型代謝抑制較強及 CYP2C9 參與。摘要未給足效量或劑量，不推算 INR 或出血風險。",
+          "pathways": [
+            "CYP2C9"
+          ]
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "theophylline"
+      ],
+      "searches": [
+        "pk-cimetidine"
+      ],
+      "findings": [
+        {
+          "pmid": "9114903",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "theophylline clearance with one inhibitor",
+          "direction": "decreased",
+          "observation": "6 名不吸菸年輕男性，每 12 小時口服 cimetidine 400 mg 七日，第 5 日測得 theophylline 清除率較基線下降 25%。兩種抑制劑合用時下降 41%，此為三藥結果，不能算入單一抑制劑或相加預測。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "clearance_decrease_percent": 25.0,
+            "assessment_day": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ciprofloxacin",
+        "theophylline"
+      ],
+      "searches": [
+        "pk-ciprofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "9114903",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "theophylline clearance with one inhibitor",
+          "direction": "decreased",
+          "observation": "6 名不吸菸年輕男性，每 12 小時口服 ciprofloxacin 500 mg 七日，第 5 日測得 theophylline 清除率較基線下降 32%。兩種抑制劑合用時下降 41%，此為三藥結果，不能算入單一抑制劑或相加預測。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "clearance_decrease_percent": 32.0,
+            "assessment_day": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pefloxacin",
+        "theophylline"
+      ],
+      "searches": [
+        "pk-ciprofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "3481439",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "theophylline total clearance",
+          "direction": "decreased",
+          "observation": "8 名慢性阻塞性肺病患者，pefloxacin 400 mg 每日兩次。theophylline 全身清除率下降 29.4%，腎清除未變，提示代謝清除下降。不可外推其他 quinolone。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "clearance_decrease_percent": 29.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ofloxacin",
+        "theophylline"
+      ],
+      "searches": [
+        "pk-ciprofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "3481439",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "theophylline pharmacokinetics",
+          "direction": "no_significant_change",
+          "observation": "同篇 8 名慢性阻塞性肺病患者，ofloxacin 400 mg 每日兩次時未觀察到 theophylline 藥動學改變。與 pefloxacin 結果分開，不能宣稱等效或安全。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "ofloxacin_mg_per_dose": 400.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aluminum hydroxide",
+        "ciprofloxacin"
+      ],
+      "searches": [
+        "pk-ciprofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "1503446",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "relative oral ciprofloxacin bioavailability",
+          "direction": "decreased",
+          "observation": "12 名健康志願者隨機三期交叉，aluminum hydroxide 每錠 600 mg 共 3 錠，五分鐘後口服 ciprofloxacin 750 mg。相對生體可用率約為單用的 15%。保留鹽型與時序，不能直接外推至其他含鋁或含鈣製劑。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "interval_min": 5.0,
+            "relative_bioavailability_percent_of_control": 15.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcium carbonate",
+        "ciprofloxacin"
+      ],
+      "searches": [
+        "pk-ciprofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "1503446",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "relative oral ciprofloxacin bioavailability",
+          "direction": "decreased",
+          "observation": "12 名健康志願者隨機三期交叉，calcium carbonate 每錠 850 mg 共 4 錠，五分鐘後口服 ciprofloxacin 750 mg。相對生體可用率約為單用的 60%。保留鹽型與時序，不能直接外推至其他含鋁或含鈣製劑。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "interval_min": 5.0,
+            "relative_bioavailability_percent_of_control": 60.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sucralfate",
+        "ciprofloxacin"
+      ],
+      "searches": [
+        "pk-ciprofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "2616352",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ciprofloxacin bioavailability after two sucralfate doses",
+          "direction": "decreased",
+          "observation": "12 名健康男性隨機交叉，ciprofloxacin 750 mg 前 6 及 2 小時各給 sucralfate 1 g。平均生體可用率下降 30%，其中 4 人 AUC 降幅超過 50%。雙次預處理不能用來推定單一安全間隔。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "bioavailability_decrease_percent": 30.0,
+            "auc_decrease_over_50_percent_n": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcium acetate",
+        "ciprofloxacin"
+      ],
+      "searches": [
+        "pk-ciprofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "14655198",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "relative oral ciprofloxacin bioavailability by AUC0-infinity",
+          "direction": "decreased",
+          "observation": "15 名健康志願者隨機交叉，ciprofloxacin 750 mg 口服併 calcium acetate 每單位 667 mg 共 4 單位，相對生體可用率下降 51%。依 AUC0–∞ 比較，不能將下降量解讀為剩餘量，也不推定臨床治療失敗。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "relative_bioavailability_decrease_percent": 51.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sevelamer hydrochloride",
+        "ciprofloxacin"
+      ],
+      "searches": [
+        "pk-ciprofloxacin"
+      ],
+      "findings": [
+        {
+          "pmid": "14655198",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "relative oral ciprofloxacin bioavailability by AUC0-infinity",
+          "direction": "decreased",
+          "observation": "15 名健康志願者隨機交叉，ciprofloxacin 750 mg 口服併 sevelamer hydrochloride 每單位 403 mg 共 7 單位，相對生體可用率下降 48%。依 AUC0–∞ 比較，不能將下降量解讀為剩餘量，也不推定臨床治療失敗。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "relative_bioavailability_decrease_percent": 48.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "verapamil",
+        "metformin"
+      ],
+      "searches": [
+        "pk-verapamil"
+      ],
+      "findings": [
+        {
+          "pmid": "25060604",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "metformin reduction of maximum glucose during OGTT",
+          "direction": "decreased",
+          "observation": "12 名健康受試者以口服葡萄糖耐受試驗比較併用前後。verapamil 使 metformin 降低最高血糖的效應減弱 62.5%，並非血糖本身下降 62.5%。metformin 峰值、AUC 及腎清除率未顯著改變。OCT1 競爭抑制為推測，不能由血漿暴露直接預測血糖反應。",
+          "pathways": [
+            "OCT1"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "delta_gmax_effect_reduction_percent": 62.5
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}
