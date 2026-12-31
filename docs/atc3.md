@@ -626,3 +626,23 @@ python scripts/atc3_triage.py docs/architecture/atc3/progress-114-r9c.json .cach
 python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/product-r9c.json --batch r9c
 python scripts/atc3_product_evidence.py lookup BC22712221
 ```
+
+### s10b 腫瘤、心血管與呼吸藥物
+
+[23 組查詢](architecture/atc3/s10-receipts.json)取得 309 個不同 PMID。依原始研究摘要核對 53 篇，含一篇前版研究。[圖譜差異](architecture/audits/ddi-20261231-s10b.json)由 592 增至 643 對，499 增至 551 篇。保留研究條件下未見改變的結果，回溯觀察、不同對照或模型外推均不能補足直接證據。
+
+[凍結分母](architecture/atc3/progress-114-s10b.json)中，至少一位研究夥伴 152 → 172 席，至少三位由 140 升至 148/459（30.50% → 32.24%），其中身分欄位相符 90 → 96 席。新增 epinephrine、methyldopa、paclitaxel、trastuzumab、olaparib、letrozole、amantadine 與 salbutamol。高風險補充仍為 10/10。距 414 席尚差 266 席。[未達三位](architecture/atc3/triage-114-s10b.json)共 302 個名稱、311 席，產品層暫沿用 r9c，不將新研究自動套用於品項。
+
+| 配對及 PMID | 解讀限制與下一步 |
+|---|---|
+| paclitaxel 與 gemcitabine [10561275](https://pubmed.ncbi.nlm.nih.gov/10561275/) 和 [12721761](https://pubmed.ncbi.nlm.nih.gov/12721761/) | 肺癌兩試驗分別輸注 gemcitabine 30 與 80 分鐘，血漿結果有別。比對同週次清除率、輸注速率與細胞內活性物。 |
+| aprepitant 與 cyclophosphamide [22245954](https://pubmed.ncbi.nlm.nih.gov/22245954/) 和 [21415280](https://pubmed.ncbi.nlm.nih.gov/21415280/) | 原列直接研究，新增移植前處理試驗後暫停。回查乳癌與移植組的止吐療程、母藥及代謝物區間。 |
+| amiloride 與 lithium [3138131](https://pubmed.ncbi.nlm.nih.gov/3138131/) 和 [3690979](https://pubmed.ncbi.nlm.nih.gov/3690979/) | 低鹽下未見改變與微小變化並存。查鈉攝取、容量和觀測時段，不推定長期鋰治療安全。 |
+| rifampin 與 tenofovir alafenamide [30815689](https://pubmed.ncbi.nlm.nih.gov/30815689/) 和 [41328799](https://pubmed.ncbi.nlm.nih.gov/41328799/) | 相對相同複方，細胞內 TFV-DP 比為 0.64。與 TDF 加 rifampin 比為 5.46，後者不能估計加入 rifampin 的獨立效應。 |
+
+前三對均列入[追查清單](architecture/audits/ddi-20261231-actions-s10b.json)，待原表釐清。四庫驗算無法補足對照組或未知的給藥條件。Risdiplam 與 midazolam 只採 [34347881](https://pubmed.ncbi.nlm.nih.gov/34347881/) 的成人實測 AUC 比 1.11。Azathioprine 與 allopurinol 的[移植回溯研究](https://pubmed.ncbi.nlm.nih.gov/8669118/)保留血球減少警訊，不計入直接配對。
+
+```sh
+python scripts/atc3_progress.py report docs/architecture/atc3/screen-114.json /tmp/atc3-s10b.json --through 20261231-s10b --follow docs/architecture/atc3/follow-114.json --prior docs/architecture/atc3/progress-114.json
+python scripts/atc3_triage.py docs/architecture/atc3/progress-114-s10b.json .cache/atc3 /tmp/triage-s10b.json
+```

@@ -166,3 +166,16 @@ def test_r9c_recheck_keeps_pending_slots_visible():
     assert queue["patch_sha256"] == M["sha"](patch)
     if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_s10_keeps_observational_and_disputed_evidence_out_of_threshold():
+    patch = ROOT / "progress-114-s10b.json"
+    queue = M["read"](ROOT / "triage-114-s10b.json")
+    assert queue["patch_sha256"] == M["sha"](patch)
+    assert queue["names"] == 302 and queue["seats"] == 311
+    records = queue["records"]
+    assert records["AZATHIOPRINE"]["needed"] == 3
+    assert records["CYCLOPHOSPHAMIDE"]["needed"] == records["AMILORIDE"]["needed"] == 1
+    assert "PACLITAXEL" not in records
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["queue"](patch, Path(cache)) == queue

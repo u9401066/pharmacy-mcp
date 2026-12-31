@@ -1,0 +1,600 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s10b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "r10-cyclophosphamide": {
+      "query": "\"cyclophosphamide\"[ti] AND (fluconazole[tiab] OR itraconazole[tiab] OR aprepitant[tiab] OR ondansetron[tiab] OR phenytoin[tiab] OR busulfan[tiab] OR thiotepa[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "9788577",
+        "17580253",
+        "29981849",
+        "18431571",
+        "27040394",
+        "23583825",
+        "7850794",
+        "34403790",
+        "11468938",
+        "22245954",
+        "31893943",
+        "15379382",
+        "3134519",
+        "19155964",
+        "37437765",
+        "21290248",
+        "21415280",
+        "17580264"
+      ],
+      "total": 35,
+      "warnings": []
+    },
+    "r10-paclitaxel": {
+      "query": "\"paclitaxel\"[ti] AND (cisplatin[tiab] OR carboplatin[tiab] OR gemcitabine[tiab] OR cyclosporine[tiab] OR trastuzumab[tiab] OR ketoconazole[tiab] OR clopidogrel[tiab] OR ritonavir[tiab] OR rifampin[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "19424586",
+        "15073098",
+        "25424246",
+        "21537886",
+        "9935183",
+        "9499442",
+        "12123338",
+        "8996159",
+        "12608532",
+        "21978765",
+        "28224612",
+        "10561275",
+        "27316438",
+        "15041708",
+        "12721761",
+        "32889836",
+        "11096346",
+        "11561780"
+      ],
+      "total": 138,
+      "warnings": []
+    },
+    "r10-amiloride": {
+      "query": "\"amiloride\"[ti] AND (hydrochlorothiazide[tiab] OR furosemide[tiab] OR digoxin[tiab] OR lithium[tiab] OR trimethoprim[tiab] OR spironolactone[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "29655877",
+        "1783363",
+        "12381637",
+        "3911735",
+        "3138131",
+        "7002427",
+        "17606839",
+        "2861527",
+        "8485017",
+        "3553482",
+        "3690979",
+        "9210443",
+        "1888694",
+        "23993727",
+        "3582468",
+        "22493073",
+        "22591021",
+        "22966789"
+      ],
+      "total": 34,
+      "warnings": []
+    },
+    "r10-epinephrine": {
+      "query": "\"epinephrine\"[ti] AND (propranolol[tiab] OR atenolol[tiab] OR metoprolol[tiab] OR pindolol[tiab] OR timolol[tiab] OR labetalol[tiab] OR nadolol[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "8488340",
+        "10323111",
+        "6243675",
+        "7085853",
+        "3722513",
+        "11322936",
+        "360846",
+        "2910169",
+        "1842159",
+        "6886184",
+        "8934951",
+        "7014999",
+        "7362504",
+        "1336972",
+        "6867180",
+        "1691392",
+        "7065957",
+        "6108756"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "r10-tenofovir-alafenamide": {
+      "query": "\"tenofovir alafenamide\"[ti] AND (rifampicin[tiab] OR rifampin[tiab] OR efavirenz[tiab] OR carbamazepine[tiab] OR cobicistat[tiab] OR dolutegravir[tiab] OR rilpivirine[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "32385902",
+        "31560741",
+        "38773606",
+        "30412360",
+        "30508308",
+        "34100149",
+        "33252495",
+        "31995556",
+        "28971607",
+        "30815689",
+        "30325567",
+        "36356989",
+        "29334548",
+        "38725258",
+        "28581645",
+        "27765666",
+        "38573477",
+        "41328799"
+      ],
+      "total": 27,
+      "warnings": []
+    },
+    "r10-clindamycin": {
+      "query": "\"clindamycin\"[ti] AND (rifampicin[tiab] OR rifampin[tiab] OR erythromycin[tiab] OR tacrolimus[tiab] OR neuromuscular[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "33915288",
+        "1329616",
+        "25837442",
+        "2719468",
+        "37302771",
+        "37559218",
+        "37883695",
+        "6484553",
+        "42603181",
+        "42732070"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "r10-amantadine": {
+      "query": "\"amantadine\"[ti] AND (quinine[tiab] OR quinidine[tiab] OR trimethoprim[tiab] OR triamterene[tiab] OR hydrochlorothiazide[tiab] OR levodopa[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "4932544",
+        "6671185",
+        "807869",
+        "328244",
+        "16239762",
+        "12873857",
+        "1098359",
+        "8330461",
+        "10555659",
+        "9595981",
+        "10803797",
+        "12221159"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "r10-fluorouracil": {
+      "query": "\"fluorouracil\"[ti] AND (methotrexate[tiab] OR leucovorin[tiab] OR eniluracil[tiab] OR folinate[tiab] OR sorivudine[tiab] OR irinotecan[tiab] OR cisplatin[tiab] OR oxaliplatin[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "12707718",
+        "11106122",
+        "11099325",
+        "9014759",
+        "38810398",
+        "26687170",
+        "16550003",
+        "16968871",
+        "27138786",
+        "8523062",
+        "11896120",
+        "9690942",
+        "8364921",
+        "18451241",
+        "8373234",
+        "7577082",
+        "9815764",
+        "8617578"
+      ],
+      "total": 141,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "22245954": {
+      "pmid": "22245954",
+      "title": "The effect of aprepitant and race on the pharmacokinetics of cyclophosphamide in breast cancer patients.",
+      "year": "2012",
+      "doi": "10.1007/s00280-011-1815-5",
+      "abstract_sha256": "8c0d87ac46cfe3c0b10bdee2ed95ac2df7b6cd78874d96a9976734ce18714c1a"
+    },
+    "21415280": {
+      "pmid": "21415280",
+      "title": "Aprepitant pharmacokinetics and assessing the impact of aprepitant on cyclophosphamide metabolism in cancer patients undergoing hematopoietic stem cell transplantation.",
+      "year": "2012",
+      "doi": "10.1177/0091270011398243",
+      "abstract_sha256": "63608e9490f726377e2e97e7aaf5be7d42d586b1b36971dce11aa6142fe97de1"
+    },
+    "10561275": {
+      "pmid": "10561275",
+      "title": "Gemcitabine and paclitaxel: pharmacokinetic and pharmacodynamic interactions in patients with non-small-cell lung cancer.",
+      "year": "1999",
+      "doi": "10.1200/JCO.1999.17.7.2190",
+      "abstract_sha256": "19a05c4aca3b094570be31552ef967e9c089a46af387fdfbb29414bad50508a4"
+    },
+    "12721761": {
+      "pmid": "12721761",
+      "title": "Gemcitabine pharmacokinetics and interaction with paclitaxel in patients with advanced non-small-cell lung cancer.",
+      "year": "2003",
+      "doi": "10.1007/s00280-002-0560-1",
+      "abstract_sha256": "486607cd90cfda2d33c41a8cf4e4aa6c55e6f9dd07dedf84a7009fa185e58096"
+    },
+    "3138131": {
+      "pmid": "3138131",
+      "title": "Lithium clearance during variations in sodium intake in man: effects of sodium restriction and amiloride.",
+      "year": "1988",
+      "doi": "10.1111/j.1365-2362.1988.tb01259.x",
+      "abstract_sha256": "90098c723cbb6f0b72cc9bade2bc1bb5746fa70ea8c40a7fb49698fe7cfe98d5"
+    },
+    "3690979": {
+      "pmid": "3690979",
+      "title": "Lithium clearance in man: effects of dietary salt intake, acute changes in extracellular fluid volume, amiloride and frusemide.",
+      "year": "1987",
+      "doi": "10.1042/cs0730645",
+      "abstract_sha256": "ada426b16ea0d2d0771315429ddab76f189bb7cad60b3bfaed564de209c3d7bd"
+    },
+    "7065957": {
+      "pmid": "7065957",
+      "title": "Additive effect of epinephrine to timolol therapy in primary open angle glaucoma.",
+      "year": "1982",
+      "doi": "10.1001/archopht.1982.01030030416005",
+      "abstract_sha256": "d45b42d03f4168fa79ebe2105510bf611226e65ccb4c43fcadc72edac325cb9c"
+    },
+    "41328799": {
+      "pmid": "41328799",
+      "title": "The Effect of Rifampicin on the Plasma and Intracellular Pharmacokinetics of Tenofovir Alafenamide Fumarate in HIV-associated Tuberculosis.",
+      "year": "2026",
+      "doi": "10.1097/QAI.0000000000003810",
+      "abstract_sha256": "34353a467cd954db92294593e6b18adbbe5da079c48634b539f13b6ad6d1378c"
+    },
+    "37302771": {
+      "pmid": "37302771",
+      "title": "Pharmacokinetic interaction between rifampicin and clindamycin in staphylococcal osteoarticular infections.",
+      "year": "2023",
+      "doi": "10.1016/j.ijantimicag.2023.106885",
+      "abstract_sha256": "ee72049653508d0be1cedaba12703a5912742ba0ab55282f15420bb45af5aeb0"
+    },
+    "10803797": {
+      "pmid": "10803797",
+      "title": "The effect of amantadine on levodopa-induced dyskinesias in Parkinson's disease: a double-blind, placebo-controlled study.",
+      "year": "2000",
+      "doi": "10.1097/00002826-200003000-00004",
+      "abstract_sha256": "caea714131222c660f1f33b8886e8c453abf50e6f864c5f7e87812dcdcab96cc"
+    },
+    "11099325": {
+      "pmid": "11099325",
+      "title": "Phase I and pharmacokinetic trial of weekly oral fluorouracil given with eniluracil and low-dose leucovorin to patients with solid tumors.",
+      "year": "2000",
+      "doi": "10.1200/JCO.2000.18.23.3952",
+      "abstract_sha256": "97bb7b5b6457750b74d053ce07575ff2f374100736293c5e7c939442ac16a228"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "不同化療與採樣條件下顯著性不同，無法判斷差異是否超過變異範圍。",
+        "next_step": "取得兩組母藥及各代謝物 AUC 區間，核對合併誘導劑及採樣。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "22245954": "乳癌合併 doxorubicin，母藥及 DCE 暴露改變，4-OH 接近不變。",
+          "21415280": "移植前處理止吐療程，母藥與代謝物均未達顯著差異。"
+        },
+        "variables": [
+          "前處理或乳癌療程",
+          "止吐藥暴露與時序",
+          "代謝物與採血區間"
+        ],
+        "uncertainty": "不同化療與採樣條件下顯著性不同，無法判斷差異是否超過變異範圍。"
+      },
+      "pair": [
+        "aprepitant",
+        "cyclophosphamide"
+      ],
+      "searches": [
+        "r10-cyclophosphamide"
+      ],
+      "findings": [
+        {
+          "pmid": "22245954",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "parent and metabolite exposure with aprepitant",
+          "direction": "mixed",
+          "observation": "18 名乳癌患者隨機雙盲交叉，同用 doxorubicin 60 mg/m² 和 cyclophosphamide 600 mg/m²。相對安慰劑，aprepitant 下原形藥、活性 4-OH 與 DCE 代謝物的 AUC₀₋ₜ 比為 1.23、0.98、0.72。勿將原形藥增加解讀成活化增加。",
+          "pathways": [
+            "CYP2B6",
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 18.0,
+            "parent_auc_ratio": 1.23,
+            "active_auc_ratio": 0.98,
+            "dce_auc_ratio": 0.72
+          }
+        },
+        {
+          "pmid": "21415280",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "parent drug and metabolites during transplant conditioning",
+          "direction": "no_significant_change",
+          "observation": "40 名移植患者隨機加 aprepitant 或安慰劑，起始口服 125 mg 後每日 80 mg，共十至十二天，未見 cyclophosphamide 或兩種代謝物藥動顯著改變。摘要未列各比值。",
+          "pathways": [],
+          "measurements": {
+            "n": 40.0,
+            "loading_mg": 125.0,
+            "daily_mg": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "劑量、輸注長度與單用週次不同，細胞內及血漿終點不能互換。",
+        "next_step": "比對兩研究的同週次個人清除率及血漿濃度原表，另查細胞內三磷酸物。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "10561275": "30 分鐘輸注，血漿藥動未見影響，細胞內活性物增加。",
+          "12721761": "80 分鐘輸注，血漿穩態濃度上升，清除率降低。"
+        },
+        "variables": [
+          "輸注速率",
+          "療程先後",
+          "paclitaxel 劑量",
+          "血漿與細胞內濃度"
+        ],
+        "uncertainty": "劑量、輸注長度與單用週次不同，細胞內及血漿終點不能互換。"
+      },
+      "pair": [
+        "paclitaxel",
+        "gemcitabine"
+      ],
+      "searches": [
+        "r10-paclitaxel"
+      ],
+      "findings": [
+        {
+          "pmid": "10561275",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "plasma gemcitabine after 30 minute infusion",
+          "direction": "no_significant_change",
+          "observation": "18 名晚期非小細胞肺癌患者，第一天 paclitaxel 150 或 200 mg/m² 後給 gemcitabine 1000 mg/m² 半小時，第八天單給後者。血漿藥動未見改變，但單核細胞內活性三磷酸代謝物峰值由 55 升至 106 pmol/百萬細胞。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "minutes": 30.0,
+            "gemcitabine_mg_m2": 1000.0,
+            "metabolite_before": 55.0,
+            "metabolite_after": 106.0
+          }
+        },
+        {
+          "pmid": "12721761",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "steady state gemcitabine concentration during fixed rate infusion",
+          "direction": "increased",
+          "observation": "13 名晚期非小細胞肺癌患者納入藥動分析，gemcitabine 800 mg/m² 輸注 80 分鐘，第一週期首日單用。合併 paclitaxel 110 mg/m² 後穩態濃度上升（P=0.009），清除率下降（P=0.012）。",
+          "pathways": [],
+          "measurements": {
+            "n_pk": 13.0,
+            "minutes": 80.0,
+            "gemcitabine_mg_m2": 800.0,
+            "p_css": 0.009,
+            "p_cl": 0.012
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "低鹽條件與容量狀態未對齊，無法確定微小變化的方向或臨床意義。",
+        "next_step": "查兩研究的尿鈉、劑量及清除率區間，另查長期接受鋰治療者。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "3138131": "嚴格限鈉時給 15 mg 未見影響。",
+          "3690979": "低鹽時小幅變化，中高鹽未見影響。"
+        },
+        "variables": [
+          "鹽攝取量",
+          "容量負荷",
+          "觀測時段"
+        ],
+        "uncertainty": "低鹽條件與容量狀態未對齊，無法確定微小變化的方向或臨床意義。"
+      },
+      "pair": [
+        "amiloride",
+        "lithium"
+      ],
+      "searches": [
+        "r10-amiloride"
+      ],
+      "findings": [
+        {
+          "pmid": "3138131",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "renal lithium clearance in severe sodium restriction",
+          "direction": "no_significant_change",
+          "observation": "八名健康人平均鈉分率排泄 0.1% 時，口服 amiloride 15 mg 未見鋰清除率改變。鋰為腎小管指標，不代表長期鋰治療的安全性。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "amiloride_mg": 15.0,
+            "fena_pct": 0.1
+          }
+        },
+        {
+          "pmid": "3690979",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "lithium clearance by sodium intake",
+          "direction": "undetermined",
+          "observation": "健康人鈉攝取及容積變化研究，低鹽時鋰清除率與分率清除有小幅改變，摘要未列方向。中及高鹽時未見影響。",
+          "pathways": [],
+          "measurements": {
+            "salt_levels": 3.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "timolol",
+        "epinephrine"
+      ],
+      "searches": [
+        "r10-epinephrine"
+      ],
+      "findings": [
+        {
+          "pmid": "7065957",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "additional pressure reduction by topical dosing interval",
+          "direction": "increased",
+          "observation": "14 人隨機交叉，0.5% timolol 後五分鐘或三小時加 1% epinephrine borate。初期均進一步降眼壓，交叉後僅間隔三小時仍有顯著加成。比較基準為 timolol。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "short_interval_min": 5.0,
+            "long_interval_min": 180.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "rifampin",
+        "tenofovir alafenamide"
+      ],
+      "searches": [
+        "r10-tenofovir-alafenamide"
+      ],
+      "findings": [
+        {
+          "pmid": "41328799",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "intracellular tenofovir diphosphate relative to TDF regimens",
+          "direction": "increased",
+          "observation": "18 名 HIV 併結核病患者，TAF 25 mg 加 rifampin 相對 TDF 300 mg 加或未加 rifampin 時，細胞內 TFV-DP 24 小時 AUC 比為 5.46（95% CI 4.26–7.00）及 5.23（3.71–7.37）。無 TAF 單用對照，不能用來推論 rifampin 使暴露上升。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "taf_mg": 25.0,
+            "tdf_mg": 300.0,
+            "ratio_vs_tdf_rifampin": 5.46,
+            "ratio_vs_tdf": 5.23
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "rifampin",
+        "clindamycin"
+      ],
+      "searches": [
+        "r10-clindamycin"
+      ],
+      "findings": [
+        {
+          "pmid": "37302771",
+          "design": "human_pk",
+          "relation": "supporting_endpoint",
+          "endpoint": "oral clindamycin trough concentration during enzyme induction",
+          "direction": "decreased",
+          "observation": "19 名葡萄球菌骨關節感染患者，口服 clindamycin 600 或 750 mg 每日三次，36 小時後加 rifampin。谷值中位數由 2.7 降至低於 0.05 mg/L，符合 CYP3A4 誘導假說。千人模擬未列入實測。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 19.0,
+            "delay_h": 36.0,
+            "before_mg_l": 2.7,
+            "combined_upper_bound_mg_l": 0.05
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "amantadine",
+        "levodopa"
+      ],
+      "searches": [
+        "r10-amantadine"
+      ],
+      "findings": [
+        {
+          "pmid": "10803797",
+          "design": "human_pd",
+          "relation": "supporting_endpoint",
+          "endpoint": "total dyskinesia score in Parkinson disease",
+          "direction": "decreased",
+          "observation": "巴金森病雙盲安慰劑交叉，amantadine 使 levodopa 相關異動症總分下降 24%（P=0.004），開期症狀未受影響。分數與靜注研究的嚴重度不直接合併。",
+          "pathways": [],
+          "measurements": {
+            "score_reduction_pct": 24.0,
+            "p": 0.004
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "eniluracil",
+        "fluorouracil"
+      ],
+      "searches": [
+        "r10-fluorouracil"
+      ],
+      "findings": [
+        {
+          "pmid": "11099325",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "clearance on twice daily oral regimen compared with infusion",
+          "direction": "decreased",
+          "observation": "以 24 小時靜注與 leucovorin 為參照，兩週後改為口服 fluorouracil 10–15 mg/m² 每日兩次併 eniluracil 及 leucovorin，清除率約降為 1/35。第 19 天 DPD 活性為基線的 23.6%，未回到基線。",
+          "pathways": [
+            "DPYD"
+          ],
+          "measurements": {
+            "clearance_fold_reduction": 35.0,
+            "day": 19.0,
+            "dpd_pct_baseline": 23.6
+          }
+        }
+      ]
+    }
+  ]
+}

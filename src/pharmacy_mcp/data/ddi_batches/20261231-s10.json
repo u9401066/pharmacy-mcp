@@ -1,0 +1,2214 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s10",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "r10-olaparib": {
+      "query": "\"olaparib\"[ti] AND (itraconazole[tiab] OR rifampicin[tiab] OR rifampin[tiab] OR carboplatin[tiab] OR paclitaxel[tiab] OR cediranib[tiab] OR tamoxifen[tiab] OR anastrozole[tiab] OR letrozole[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "30887180",
+        "30324586",
+        "27663600",
+        "27745744",
+        "31345267",
+        "28577239"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "r10-letrozole": {
+      "query": "\"letrozole\"[ti] AND (tamoxifen[tiab] OR anastrozole[tiab] OR olaparib[tiab] OR palbociclib[tiab] OR lapatinib[tiab] OR ribociclib[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "40680551",
+        "23008110",
+        "18829517",
+        "23075476",
+        "10430063",
+        "33409757",
+        "22018631",
+        "18628463",
+        "11821457",
+        "28008779",
+        "33835229",
+        "15946978",
+        "21321298",
+        "10499602",
+        "12775735",
+        "19528136",
+        "22042967",
+        "18392053"
+      ],
+      "total": 19,
+      "warnings": []
+    },
+    "r10-paclitaxel": {
+      "query": "\"paclitaxel\"[ti] AND (cisplatin[tiab] OR carboplatin[tiab] OR gemcitabine[tiab] OR cyclosporine[tiab] OR trastuzumab[tiab] OR ketoconazole[tiab] OR clopidogrel[tiab] OR ritonavir[tiab] OR rifampin[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "19424586",
+        "15073098",
+        "25424246",
+        "21537886",
+        "9935183",
+        "9499442",
+        "12123338",
+        "8996159",
+        "12608532",
+        "21978765",
+        "28224612",
+        "10561275",
+        "27316438",
+        "15041708",
+        "12721761",
+        "32889836",
+        "11096346",
+        "11561780"
+      ],
+      "total": 138,
+      "warnings": []
+    },
+    "r10-cyclophosphamide": {
+      "query": "\"cyclophosphamide\"[ti] AND (fluconazole[tiab] OR itraconazole[tiab] OR aprepitant[tiab] OR ondansetron[tiab] OR phenytoin[tiab] OR busulfan[tiab] OR thiotepa[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "9788577",
+        "17580253",
+        "29981849",
+        "18431571",
+        "27040394",
+        "23583825",
+        "7850794",
+        "34403790",
+        "11468938",
+        "22245954",
+        "31893943",
+        "15379382",
+        "3134519",
+        "19155964",
+        "37437765",
+        "21290248",
+        "21415280",
+        "17580264"
+      ],
+      "total": 35,
+      "warnings": []
+    },
+    "r10-trastuzumab": {
+      "query": "\"trastuzumab\"[ti] AND (pertuzumab[tiab] OR paclitaxel[tiab] OR carboplatin[tiab] OR docetaxel[tiab] OR vinorelbine[tiab] OR capecitabine[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "32171426",
+        "25693012",
+        "28526536",
+        "34954044",
+        "34147014",
+        "39761503",
+        "28074265",
+        "23225178",
+        "34165503",
+        "34245336",
+        "14507946",
+        "22116464",
+        "31102024",
+        "22475266",
+        "31305270",
+        "31053945",
+        "11236023",
+        "26917603"
+      ],
+      "total": 33,
+      "warnings": []
+    },
+    "r10-palonosetron": {
+      "query": "\"palonosetron\"[ti] AND (aprepitant[tiab] OR netupitant[tiab] OR dexamethasone[tiab] OR fosaprepitant[tiab] OR olanzapine[tiab] OR metoclopramide[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "30412271",
+        "30016902",
+        "40866861",
+        "25822106",
+        "40876663",
+        "24603643",
+        "33386423",
+        "23748441",
+        "29092012",
+        "25533447",
+        "24590375",
+        "27137147",
+        "27294531",
+        "16988202",
+        "30197265",
+        "31404621",
+        "27885469",
+        "27254283"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "r10-clotrimazole": {
+      "query": "\"clotrimazole\"[ti] AND (tacrolimus[tiab] OR cyclosporine[tiab] OR sirolimus[tiab] OR midazolam[tiab] OR everolimus[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "31654150",
+        "11264634",
+        "16175131",
+        "20233179",
+        "26877191",
+        "30251062",
+        "31243774"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "r10-cabergoline": {
+      "query": "\"cabergoline\"[ti] AND (clarithromycin[tiab] OR erythromycin[tiab] OR itraconazole[tiab] OR levodopa[tiab] OR bromocriptine[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "3275684",
+        "16410677"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "r10-rivastigmine": {
+      "query": "\"rivastigmine\"[ti] AND (memantine[tiab] OR digoxin[tiab] OR warfarin[tiab] OR fluoxetine[tiab] OR diazepam[tiab] OR donepezil[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "18479178",
+        "12243604"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "r10-risdiplam": {
+      "query": "\"risdiplam\"[ti] AND (midazolam[tiab] OR itraconazole[tiab] OR rifampin[tiab] OR metformin[tiab] OR interaction[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "34347881",
+        "37148485",
+        "30302786"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "r10-tenofovir-alafenamide": {
+      "query": "\"tenofovir alafenamide\"[ti] AND (rifampicin[tiab] OR rifampin[tiab] OR efavirenz[tiab] OR carbamazepine[tiab] OR cobicistat[tiab] OR dolutegravir[tiab] OR rilpivirine[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "32385902",
+        "31560741",
+        "38773606",
+        "30412360",
+        "30508308",
+        "34100149",
+        "33252495",
+        "31995556",
+        "28971607",
+        "30815689",
+        "30325567",
+        "36356989",
+        "29334548",
+        "38725258",
+        "28581645",
+        "27765666",
+        "38573477",
+        "41328799"
+      ],
+      "total": 27,
+      "warnings": []
+    },
+    "r10-ethambutol": {
+      "query": "\"ethambutol\"[ti] AND (isoniazid[tiab] OR rifampicin[tiab] OR rifampin[tiab] OR antacid[tiab] OR aluminum[tiab] OR pyrazinamide[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "26501782",
+        "23410999",
+        "16267738",
+        "16569826",
+        "25759035",
+        "31712201",
+        "26810651",
+        "21690284",
+        "19432554",
+        "35466379",
+        "31844002",
+        "41770228",
+        "25887748",
+        "27084822",
+        "20075118",
+        "14700343",
+        "12395981",
+        "26518065"
+      ],
+      "total": 26,
+      "warnings": []
+    },
+    "r10-clindamycin": {
+      "query": "\"clindamycin\"[ti] AND (rifampicin[tiab] OR rifampin[tiab] OR erythromycin[tiab] OR tacrolimus[tiab] OR neuromuscular[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "33915288",
+        "1329616",
+        "25837442",
+        "2719468",
+        "37302771",
+        "37559218",
+        "37883695",
+        "6484553",
+        "42603181",
+        "42732070"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "r10-amantadine": {
+      "query": "\"amantadine\"[ti] AND (quinine[tiab] OR quinidine[tiab] OR trimethoprim[tiab] OR triamterene[tiab] OR hydrochlorothiazide[tiab] OR levodopa[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "4932544",
+        "6671185",
+        "807869",
+        "328244",
+        "16239762",
+        "12873857",
+        "1098359",
+        "8330461",
+        "10555659",
+        "9595981",
+        "10803797",
+        "12221159"
+      ],
+      "total": 12,
+      "warnings": []
+    },
+    "r10-baclofen": {
+      "query": "\"baclofen\"[ti] AND (tizanidine[tiab] OR alcohol[tiab] OR gabapentin[tiab] OR morphine[tiab] OR diazepam[tiab] OR pregabalin[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "3906673",
+        "18840257",
+        "21785864",
+        "29091319",
+        "9189045",
+        "3376747",
+        "3345456",
+        "30826461",
+        "22753796",
+        "9929503",
+        "37812512"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "r10-pentoxifylline": {
+      "query": "\"pentoxifylline\"[ti] AND (ciprofloxacin[tiab] OR cimetidine[tiab] OR warfarin[tiab] OR theophylline[tiab] OR aspirin[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "3216031",
+        "16433868",
+        "2054873",
+        "1474168"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "r10-methyldopa": {
+      "query": "\"methyldopa\"[ti] AND (ferrous[tiab] OR iron[tiab] OR propranolol[tiab] OR hydrochlorothiazide[tiab] OR levodopa[tiab] OR lithium[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "3080214",
+        "32416054",
+        "2107581",
+        "16604302",
+        "23229334",
+        "776350",
+        "353458",
+        "3356082",
+        "4573316",
+        "21856105",
+        "12464717",
+        "9795070",
+        "453775",
+        "3697832",
+        "1980293",
+        "6744774",
+        "779588",
+        "872534"
+      ],
+      "total": 21,
+      "warnings": []
+    },
+    "r10-epinephrine": {
+      "query": "\"epinephrine\"[ti] AND (propranolol[tiab] OR atenolol[tiab] OR metoprolol[tiab] OR pindolol[tiab] OR timolol[tiab] OR labetalol[tiab] OR nadolol[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "8488340",
+        "10323111",
+        "6243675",
+        "7085853",
+        "3722513",
+        "11322936",
+        "360846",
+        "2910169",
+        "1842159",
+        "6886184",
+        "8934951",
+        "7014999",
+        "7362504",
+        "1336972",
+        "6867180",
+        "1691392",
+        "7065957",
+        "6108756"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "r10-amiloride": {
+      "query": "\"amiloride\"[ti] AND (hydrochlorothiazide[tiab] OR furosemide[tiab] OR digoxin[tiab] OR lithium[tiab] OR trimethoprim[tiab] OR spironolactone[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "29655877",
+        "1783363",
+        "12381637",
+        "3911735",
+        "3138131",
+        "7002427",
+        "17606839",
+        "2861527",
+        "8485017",
+        "3553482",
+        "3690979",
+        "9210443",
+        "1888694",
+        "23993727",
+        "3582468",
+        "22493073",
+        "22591021",
+        "22966789"
+      ],
+      "total": 34,
+      "warnings": []
+    },
+    "r10-salbutamol": {
+      "query": "\"salbutamol\"[ti] AND (propranolol[tiab] OR atenolol[tiab] OR timolol[tiab] OR metoprolol[tiab] OR ipratropium[tiab] OR furosemide[tiab] OR theophylline[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "17341317",
+        "36812890",
+        "23524017",
+        "11389575",
+        "7213523",
+        "2948430",
+        "22457014",
+        "1729064",
+        "8365299",
+        "2534373",
+        "1534166",
+        "7842186",
+        "14604304",
+        "8819181",
+        "15519264",
+        "11413351",
+        "11348938",
+        "2938194"
+      ],
+      "total": 54,
+      "warnings": []
+    },
+    "r10-fluticasone-furoate": {
+      "query": "\"fluticasone furoate\"[ti] AND (ketoconazole[tiab] OR ritonavir[tiab] OR itraconazole[tiab] OR vilanterol[tiab] OR umeclidinium[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "30427594",
+        "31321713",
+        "26227101",
+        "30795705",
+        "33598874",
+        "26474864",
+        "29762864",
+        "24200619",
+        "39393521",
+        "26902504",
+        "23735179",
+        "25452139",
+        "30001712",
+        "25700806",
+        "22789766",
+        "27127998",
+        "24793536",
+        "23184737"
+      ],
+      "total": 26,
+      "warnings": []
+    },
+    "r10-azathioprine": {
+      "query": "\"azathioprine\"[ti] AND (allopurinol[tiab] OR febuxostat[tiab] OR mesalamine[tiab] OR mesalazine[tiab] OR sulfasalazine[tiab] OR warfarin[tiab] OR aminosalicylate[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "2026995",
+        "11856081",
+        "16633046",
+        "20353749",
+        "11600468",
+        "33150655",
+        "35469571",
+        "8669118",
+        "8487012",
+        "8876853",
+        "39662296",
+        "23274032",
+        "11838865",
+        "6891901",
+        "1543209",
+        "11503788",
+        "8368235",
+        "3908380"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "r10-fluorouracil": {
+      "query": "\"fluorouracil\"[ti] AND (methotrexate[tiab] OR leucovorin[tiab] OR eniluracil[tiab] OR folinate[tiab] OR sorivudine[tiab] OR irinotecan[tiab] OR cisplatin[tiab] OR oxaliplatin[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR clearance[ti] OR bioavailability[ti] OR crossover[tiab] OR coadministration[tiab] OR co-administration[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "12707718",
+        "11106122",
+        "11099325",
+        "9014759",
+        "38810398",
+        "26687170",
+        "16550003",
+        "16968871",
+        "27138786",
+        "8523062",
+        "11896120",
+        "9690942",
+        "8364921",
+        "18451241",
+        "8373234",
+        "7577082",
+        "9815764",
+        "8617578"
+      ],
+      "total": 141,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "27745744": {
+      "pmid": "27745744",
+      "title": "Effect of Itraconazole and Rifampin on the Pharmacokinetics of Olaparib in Patients With Advanced Solid Tumors: Results of Two Phase I Open-label Studies.",
+      "year": "2016",
+      "doi": "10.1016/j.clinthera.2016.08.010",
+      "abstract_sha256": "f646d9adf86cbdadc52af21eb7716cb03c99d7db09e339f7b4e46e446b87155c"
+    },
+    "30324586": {
+      "pmid": "30324586",
+      "title": "Pharmacokinetic Effects and Safety of Olaparib Administered with Endocrine Therapy: A Phase I Study in Patients with Advanced Solid Tumours.",
+      "year": "2018",
+      "doi": "10.1007/s12325-018-0804-z",
+      "abstract_sha256": "6438f52e4af74bc78b56d4ec29f157e550dfcc94ce65b66413ccdd781071c96d"
+    },
+    "27663600": {
+      "pmid": "27663600",
+      "title": "Sequence-Specific Pharmacokinetic and Pharmacodynamic Phase I/Ib Study of Olaparib Tablets and Carboplatin in Women's Cancer.",
+      "year": "2017",
+      "doi": "10.1158/1078-0432.CCR-16-1546",
+      "abstract_sha256": "c567f82692063b9f6624b9432207b6d2ddbb8935502468d239e3a1a60968f610",
+      "pmcid": "PMC5354956"
+    },
+    "10499602": {
+      "pmid": "10499602",
+      "title": "Impact of tamoxifen on the pharmacokinetics and endocrine effects of the aromatase inhibitor letrozole in postmenopausal women with breast cancer.",
+      "year": "1999",
+      "doi": null,
+      "abstract_sha256": "cbedafd4120189eb4ce2e19a2ed2d8853449d90e86de1efbea9f5b2c762552b3"
+    },
+    "18628463": {
+      "pmid": "18628463",
+      "title": "A phase I and pharmacokinetic study of lapatinib in combination with letrozole in patients with advanced cancer.",
+      "year": "2008",
+      "doi": "10.1158/1078-0432.CCR-07-4417",
+      "abstract_sha256": "8cf4b962995dde760731a91573802cf6928f5bf0bdff6ee5e3dace5829f1876c"
+    },
+    "8996159": {
+      "pmid": "8996159",
+      "title": "Pharmacokinetics of paclitaxel and carboplatin in a dose-escalating and dose-sequencing study in patients with non-small-cell lung cancer. The European Cancer Centre.",
+      "year": "1997",
+      "doi": "10.1200/JCO.1997.15.1.317",
+      "abstract_sha256": "4d37a382ba3cbc2b9130ee50e9e7f24082b89702c17034b4ab0030c43efbca36"
+    },
+    "12123338": {
+      "pmid": "12123338",
+      "title": "Gemcitabine, epirubicin and paclitaxel: pharmacokinetic and pharmacodynamic interactions in advanced breast cancer.",
+      "year": "2002",
+      "doi": "10.1093/annonc/mdf164",
+      "abstract_sha256": "b6f26739d2b8c40448e5a64c5d22bdd19a6b430006c95083056ef7b958ccad58"
+    },
+    "28224612": {
+      "pmid": "28224612",
+      "title": "Clopidogrel-Paclitaxel Drug-Drug Interaction: A Pharmacoepidemiologic Study.",
+      "year": "2017",
+      "doi": "10.1002/cpt.674",
+      "abstract_sha256": "a186513184b06130967f6363b581ba94fac7fd2cb22ef0c5efaf63d041636273"
+    },
+    "10561275": {
+      "pmid": "10561275",
+      "title": "Gemcitabine and paclitaxel: pharmacokinetic and pharmacodynamic interactions in patients with non-small-cell lung cancer.",
+      "year": "1999",
+      "doi": "10.1200/JCO.1999.17.7.2190",
+      "abstract_sha256": "19a05c4aca3b094570be31552ef967e9c089a46af387fdfbb29414bad50508a4"
+    },
+    "17580253": {
+      "pmid": "17580253",
+      "title": "Fluconazole coadministration concurrent with cyclophosphamide conditioning may reduce regimen-related toxicity postmyeloablative hematopoietic cell transplantation.",
+      "year": "2007",
+      "doi": "10.1016/j.bbmt.2007.03.005",
+      "abstract_sha256": "6143e7eb7a534035d41fa8cb4e07aa0a1f6ae3e4eb0eca420991eca2e4700c2f",
+      "pmcid": "PMC3690587"
+    },
+    "23583825": {
+      "pmid": "23583825",
+      "title": "Cyclophosphamide followed by intravenous targeted busulfan for allogeneic hematopoietic cell transplantation: pharmacokinetics and clinical outcomes.",
+      "year": "2013",
+      "doi": "10.1016/j.bbmt.2013.04.005",
+      "abstract_sha256": "c92772a8cdcd384118554749b871820e01bfad928ff1dd0a60112b187efded02",
+      "pmcid": "PMC3898851"
+    },
+    "22116464": {
+      "pmid": "22116464",
+      "title": "Pharmacokinetic analysis of capecitabine and cisplatin in combination with trastuzumab in Japanese patients with advanced HER2-positive gastric cancer.",
+      "year": "2012",
+      "doi": "10.1007/s00280-011-1783-9",
+      "abstract_sha256": "46cee294cb239c002d1bbb42e360e25dc96000649a5ab4d1ac3ad0b7d94291b8"
+    },
+    "14507946": {
+      "pmid": "14507946",
+      "title": "Pharmacokinetics, safety, and efficacy of trastuzumab administered every three weeks in combination with paclitaxel.",
+      "year": "2003",
+      "doi": "10.1200/JCO.2003.12.109",
+      "abstract_sha256": "63b78a39e5a34fd26a528515c9f881ee409c22fd5a9cdee39e25a621d69b72cb"
+    },
+    "31305270": {
+      "pmid": "31305270",
+      "title": "Pharmacokinetics of pertuzumab administered concurrently with trastuzumab in Chinese patients with HER2-positive early breast cancer.",
+      "year": "2019",
+      "doi": "10.1097/CAD.0000000000000808",
+      "abstract_sha256": "6c9c9c03aa2ba4b200620f3c56167f1f0a6431078d5d87b4e5e2bb28865eff38"
+    },
+    "23748441": {
+      "pmid": "23748441",
+      "title": "Effect of netupitant, a highly selective NK₁ receptor antagonist, on the pharmacokinetics of palonosetron and impact of the fixed dose combination of netupitant and palonosetron when coadministered with ketoconazole, rifampicin, and oral contraceptives.",
+      "year": "2013",
+      "doi": "10.1007/s00520-013-1857-9",
+      "abstract_sha256": "07151c6f0c3a6fd68543f65b77819b565ce56baa70a77e31ffe4e769c0296bb6"
+    },
+    "16175131": {
+      "pmid": "16175131",
+      "title": "Concomitant clotrimazole therapy more than doubles the relative oral bioavailability of tacrolimus.",
+      "year": "2005",
+      "doi": "10.1097/01.ftd.0000151186.91464.7c",
+      "abstract_sha256": "45c78c7036f6924d4c1d2fa325a351f1b7f9e5d3fecf82df202b81cb73f79201"
+    },
+    "20233179": {
+      "pmid": "20233179",
+      "title": "Effects of oral clotrimazole troches on the pharmacokinetics of oral and intravenous midazolam.",
+      "year": "2010",
+      "doi": "10.1111/j.1365-2125.2009.03559.x",
+      "abstract_sha256": "c81779ece57948b36f5cc8b5fcceecaa6c242c9448f19f1ed0b34c3ffce10403",
+      "pmcid": "PMC2824477"
+    },
+    "16410677": {
+      "pmid": "16410677",
+      "title": "Effect of clarithromycin on the pharmacokinetics of cabergoline in healthy controls and in patients with Parkinson's disease.",
+      "year": "2006",
+      "doi": "10.1254/jphs.fp0050711",
+      "abstract_sha256": "6c57fd48d66d524faa9a14af332b2b5aa2e503572b6c85a0699aead42f514210"
+    },
+    "18479178": {
+      "pmid": "18479178",
+      "title": "Steady-state pharmacokinetics of rivastigmine in patients with mild to moderate Alzheimer's disease not affected by co-administration of memantine: an open-label, crossover, single-centre study.",
+      "year": "2008",
+      "doi": "10.2165/00044011-200828060-00004",
+      "abstract_sha256": "1d8d3b9d63235bb50a3b446520972cf31b03d902f4d0b74e7f6b11866610e084"
+    },
+    "34347881": {
+      "pmid": "34347881",
+      "title": "Model-Based Drug-Drug Interaction Extrapolation Strategy From Adults to Children: Risdiplam in Pediatric Patients With Spinal Muscular Atrophy.",
+      "year": "2021",
+      "doi": "10.1002/cpt.2384",
+      "abstract_sha256": "10755403fbba41552768ca28cc35bb7d324c031ccd5232ab3bdefe07ddfd47ec",
+      "pmcid": "PMC9291816"
+    },
+    "30302786": {
+      "pmid": "30302786",
+      "title": "A phase 1 healthy male volunteer single escalating dose study of the pharmacokinetics and pharmacodynamics of risdiplam (RG7916, RO7034067), a SMN2 splicing modifier.",
+      "year": "2019",
+      "doi": "10.1111/bcp.13786",
+      "abstract_sha256": "e631d0bbf8bcc445e956646f94b0826127cdf443b11f6121033a75a379c3310d",
+      "pmcid": "PMC6303280"
+    },
+    "30815689": {
+      "pmid": "30815689",
+      "title": "Rifampicin effect on intracellular and plasma pharmacokinetics of tenofovir alafenamide.",
+      "year": "2019",
+      "doi": "10.1093/jac/dkz068",
+      "abstract_sha256": "dd5a91a1682a1f621c8ac837aa87fc5f3de0aff2b13f5bb54f9b398e75e99301",
+      "pmcid": "PMC8204702"
+    },
+    "14700343": {
+      "pmid": "14700343",
+      "title": "Bioavailability of rifampicin following concomitant administration of ethambutol or isoniazid or pyrazinamide or a combination of the three drugs.",
+      "year": "2003",
+      "doi": null,
+      "abstract_sha256": "8f2dc6e8b7971c6790c69403003cb2c8f073c67bc795a2171186bbd1314e9949"
+    },
+    "33915288": {
+      "pmid": "33915288",
+      "title": "Influence of the clindamycin administration route on the magnitude of clindamycin-rifampicin interaction: a prospective pharmacokinetic study.",
+      "year": "2021",
+      "doi": "10.1016/j.cmi.2021.04.017",
+      "abstract_sha256": "390cd8188365fefe265dcf8f0a14f5ea06c2a491a78694c95938ec689b14d31c"
+    },
+    "8330461": {
+      "pmid": "8330461",
+      "title": "Gender and age as factors in the inhibition of renal clearance of amantadine by quinine and quinidine.",
+      "year": "1993",
+      "doi": "10.1038/clpt.1993.104",
+      "abstract_sha256": "5dc2905ca96af629bf5dc2788a78e03a383a58997e5e5548869231b3ed714ba2"
+    },
+    "9595981": {
+      "pmid": "9595981",
+      "title": "Amantadine as treatment for dyskinesias and motor fluctuations in Parkinson's disease.",
+      "year": "1998",
+      "doi": "10.1212/wnl.50.5.1323",
+      "abstract_sha256": "780c021403cb3ce73c03957c31ba8a41df8d5145a1b70a5eeadaf900854a93d0"
+    },
+    "9929503": {
+      "pmid": "9929503",
+      "title": "A controlled pharmacokinetic evaluation of tizanidine and baclofen at steady state.",
+      "year": "1999",
+      "doi": null,
+      "abstract_sha256": "ef890e1d1fc0d66047ea76def6a362610eb51846dd090ea48ec7f5bb3f7040a6"
+    },
+    "3216031": {
+      "pmid": "3216031",
+      "title": "Alteration of pentoxifylline pharmacokinetics by cimetidine.",
+      "year": "1988",
+      "doi": "10.1002/j.1552-4604.1988.tb03190.x",
+      "abstract_sha256": "234c6708641d8b2bc40fbe1686d3bb9eae41519431f4aa908e3ba34a34015982"
+    },
+    "3356082": {
+      "pmid": "3356082",
+      "title": "Alteration of methyldopa absorption, metabolism, and blood pressure control caused by ferrous sulfate and ferrous gluconate.",
+      "year": "1988",
+      "doi": "10.1038/clpt.1988.47",
+      "abstract_sha256": "5cd009943210dc75a4e07bc059fc1783c8a611f56ce1b8b176b5d8d11cbf4899"
+    },
+    "4573316": {
+      "pmid": "4573316",
+      "title": "Interaction between levodopa and methyldopa.",
+      "year": "1973",
+      "doi": "10.1136/bmj.2.5858.90",
+      "abstract_sha256": "d1b20c54f02a1740991c5ff0a26c18b3134fc00fe6f553d3b88c49cfab982f38",
+      "pmcid": "PMC1589055"
+    },
+    "776350": {
+      "pmid": "776350",
+      "title": "Methyldopa and propranolol or practolol in moderate hypertension.",
+      "year": "1976",
+      "doi": "10.1136/bmj.2.6028.137",
+      "abstract_sha256": "c6efe2ca1bfeaf4759689f2b74bff5e5c478f9b8992c20b1dce122d964af8900",
+      "pmcid": "PMC1687472"
+    },
+    "1842159": {
+      "pmid": "1842159",
+      "title": "The influence of propranolol on the cardiovascular effects and plasma clearance of epinephrine.",
+      "year": "1991",
+      "doi": null,
+      "abstract_sha256": "f1804a2d56ecc5d749fbed1971847cb27bc33a93cc50d22d3fb693b3c397d01f",
+      "pmcid": "PMC2148693"
+    },
+    "10323111": {
+      "pmid": "10323111",
+      "title": "The interaction between pindolol and epinephrine contained in local anesthetic solution to the left ventricular diastolic filling velocity in normal subjects.",
+      "year": "1996",
+      "doi": null,
+      "abstract_sha256": "d2b5974955fb85f1c55d4237b39adb0005c95d0914d2c56625ef67385a96bcae",
+      "pmcid": "PMC2148763"
+    },
+    "1691392": {
+      "pmid": "1691392",
+      "title": "Epinephrine-induced enhancement of sympathetic activity in humans: inhibition by nonselective as well as beta 1-selective beta-adrenoceptor blockade.",
+      "year": "1990",
+      "doi": "10.1097/00005344-199004000-00014",
+      "abstract_sha256": "2d1a71cad6ba5da89bd67e1225756d76edf55a8122a0cd7125c090b0263afb6d"
+    },
+    "7362504": {
+      "pmid": "7362504",
+      "title": "Timolol and epinephrine: a clinical study of ocular interactions.",
+      "year": "1980",
+      "doi": "10.1001/archopht.1980.01020030480008",
+      "abstract_sha256": "c0b0aae2c82abdb2c1e01a3e7df5177b5abd9c886c1d5f2101bcfdac9f0d200b"
+    },
+    "1783363": {
+      "pmid": "1783363",
+      "title": "Combination of long-acting furosemide and instant-acting amiloride: pharmacokinetics and pharmacodynamics in human subjects.",
+      "year": "1991",
+      "doi": "10.1111/j.1472-8206.1991.tb00762.x",
+      "abstract_sha256": "0d0e27557e0921f85d374565cc5da210ba668ef46c67a26c5b7c3fed4169dca0"
+    },
+    "8485017": {
+      "pmid": "8485017",
+      "title": "A comparison of the potassium and magnesium-sparing properties of amiloride and spironolactone in diuretic-treated normal subjects.",
+      "year": "1993",
+      "doi": "10.1111/j.1365-2125.1993.tb04153.x",
+      "abstract_sha256": "ea9daf82768dbee13ad60581adbf599e6de5a3ff3cc867bd1b152785b28b8e5d",
+      "pmcid": "PMC1381547"
+    },
+    "3138131": {
+      "pmid": "3138131",
+      "title": "Lithium clearance during variations in sodium intake in man: effects of sodium restriction and amiloride.",
+      "year": "1988",
+      "doi": "10.1111/j.1365-2362.1988.tb01259.x",
+      "abstract_sha256": "90098c723cbb6f0b72cc9bade2bc1bb5746fa70ea8c40a7fb49698fe7cfe98d5"
+    },
+    "11413351": {
+      "pmid": "11413351",
+      "title": "Decreased bronchodilating effect of salbutamol in relieving methacholine induced moderate to severe bronchoconstriction during high dose treatment with long acting beta2 agonists.",
+      "year": "2001",
+      "doi": "10.1136/thorax.56.7.529",
+      "abstract_sha256": "d376310d752a90b3d762a9c9fc349d2e9076972a89a7299d7fb52d4143e43228",
+      "pmcid": "PMC1746085"
+    },
+    "7213523": {
+      "pmid": "7213523",
+      "title": "Theophylline-salbutamol interaction: bronchodilator response to salbutamol at maximally effective plasma theophylline concentrations.",
+      "year": "1981",
+      "doi": "10.1111/j.1365-2125.1981.tb01125.x",
+      "abstract_sha256": "08c9962f731a4696ef4ffba1a9a7193ed7a2ea87d43eaa44fd22388c1b0a196d",
+      "pmcid": "PMC1401579"
+    },
+    "25700806": {
+      "pmid": "25700806",
+      "title": "A randomized, crossover study to investigate the pharmacokinetics and safety of inhaled fluticasone furoate and umeclidinium, administered separately and in combination via dry powder inhaler in healthy adult volunteers.",
+      "year": "2015",
+      "doi": "10.1007/s12325-015-0184-6",
+      "abstract_sha256": "a8fc3b03818c34f7eda9fe09443d7ed8e6987498237550298877e52d167280cd"
+    },
+    "23735179": {
+      "pmid": "23735179",
+      "title": "The safety, pharmacokinetics and pharmacodynamics of a combination of fluticasone furoate and vilanterol in healthy Japanese subjects.",
+      "year": "2013",
+      "doi": "10.5414/CP201822",
+      "abstract_sha256": "5c16d8d0ee3b55edd64957ac6b32c6aa77d1dd6c19d455b9fdfc6e01d422d953"
+    },
+    "8669118": {
+      "pmid": "8669118",
+      "title": "Myelosuppression associated with azathioprine-allopurinol interaction after heart and lung transplantation.",
+      "year": "1996",
+      "doi": "10.1097/00007890-199606150-00023",
+      "abstract_sha256": "f216b99b89829729a36ae0c0a8c7b8390ad81c931378f0abb01c479c5eea829b"
+    },
+    "12707718": {
+      "pmid": "12707718",
+      "title": "Pharmacokinetic and pharmacodynamic effects of oral eniluracil, fluorouracil and leucovorin given on a weekly schedule.",
+      "year": "2003",
+      "doi": "10.1007/s00280-003-0613-0",
+      "abstract_sha256": "4247a282c4ab4ded49e5b1b5a6c55d4e087cda1c3181c3d8c46f37394dbafebc"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "itraconazole",
+        "olaparib"
+      ],
+      "searches": [
+        "r10-olaparib"
+      ],
+      "findings": [
+        {
+          "pmid": "27745744",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single tablet olaparib exposure",
+          "direction": "increased",
+          "observation": "晚期實體瘤試驗 7，單次口服錠劑，單用 56 人及合用 53 人納入藥動分析。強效 CYP3A4 抑制時峰值比 1.42，AUC 比 2.70（90% CI 2.44–2.97），表觀清除率由 8.16 降至 3.05 L/h。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n_alone": 56.0,
+            "n_combined": 53.0,
+            "cmax_ratio": 1.42,
+            "auc_ratio": 2.7,
+            "auc_ci90_low": 2.44,
+            "auc_ci90_high": 2.97
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "olaparib"
+      ],
+      "searches": [
+        "r10-olaparib"
+      ],
+      "findings": [
+        {
+          "pmid": "27745744",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single tablet olaparib exposure",
+          "direction": "decreased",
+          "observation": "晚期實體瘤試驗 8，22 人單次口服錠劑。強效 CYP3A4 誘導時峰值比 0.29，AUC 比 0.13（90% CI 0.11–0.16），表觀清除率由 6.36 升至 48.3 L/h。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 22.0,
+            "cmax_ratio": 0.29,
+            "auc_ratio": 0.13,
+            "auc_ci90_low": 0.11,
+            "auc_ci90_high": 0.16
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "anastrozole",
+        "olaparib"
+      ],
+      "searches": [
+        "r10-olaparib"
+      ],
+      "findings": [
+        {
+          "pmid": "30324586",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "reciprocal steady state pharmacokinetics",
+          "direction": "no_significant_change",
+          "observation": "晚期實體瘤第一期試驗分組，A 部分共 79 人接受治療。anastrozole 每日 1 mg 與 olaparib 300 mg 每日兩次合用五天，雙方藥動未見改變。摘要未列本組比值及區間。",
+          "pathways": [],
+          "measurements": {
+            "n_part_a": 79.0,
+            "daily_mg": 1.0,
+            "olaparib_bid_mg": 300.0,
+            "days": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "letrozole",
+        "olaparib"
+      ],
+      "searches": [
+        "r10-olaparib"
+      ],
+      "findings": [
+        {
+          "pmid": "30324586",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "reciprocal steady state pharmacokinetics",
+          "direction": "no_significant_change",
+          "observation": "晚期實體瘤第一期試驗分組，A 部分共 79 人接受治療。letrozole 每日 2.5 mg 與 olaparib 300 mg 每日兩次合用五天，雙方藥動未見改變。摘要未列本組比值及區間。",
+          "pathways": [],
+          "measurements": {
+            "n_part_a": 79.0,
+            "daily_mg": 2.5,
+            "olaparib_bid_mg": 300.0,
+            "days": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tamoxifen",
+        "olaparib"
+      ],
+      "searches": [
+        "r10-olaparib"
+      ],
+      "findings": [
+        {
+          "pmid": "30324586",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "olaparib steady state peak and interval AUC",
+          "direction": "decreased",
+          "observation": "第一期試驗第一組，tamoxifen 每日 60 mg 四天再每日 20 mg，與 olaparib 300 mg 每日兩次合用五天。olaparib 穩態峰值與 AUC 分別下降 20% 與 27%。反向 tamoxifen 上升 13% 與 16%，代謝物暴露未見變化。",
+          "pathways": [],
+          "measurements": {
+            "olaparib_cmax_drop_pct": 20.0,
+            "olaparib_auc_drop_pct": 27.0,
+            "tamoxifen_cmax_rise_pct": 13.0,
+            "tamoxifen_auc_rise_pct": 16.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "carboplatin",
+        "olaparib"
+      ],
+      "searches": [
+        "r10-olaparib"
+      ],
+      "findings": [
+        {
+          "pmid": "27663600",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "olaparib clearance with prior platinum versus reverse order",
+          "direction": "increased",
+          "observation": "77 名卵巢、乳房或子宮癌患者，隨機起始順序並於第二週期對調。carboplatin 提前 24 小時時 olaparib 清除率約高 50%，鉑與 DNA 加合物未見順序差異。細胞攝取增加屬體外解釋。",
+          "pathways": [],
+          "measurements": {
+            "n": 77.0,
+            "lead_h": 24.0,
+            "approx_clearance_rise_pct": 50.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tamoxifen",
+        "letrozole"
+      ],
+      "searches": [
+        "r10-letrozole"
+      ],
+      "findings": [
+        {
+          "pmid": "10499602",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "plasma letrozole concentrations",
+          "direction": "decreased",
+          "observation": "晚期乳癌 17 人中 12 人完成，每日 letrozole 2.5 mg 六週後加 tamoxifen 每日 20 mg 六週，letrozole 濃度下降 37.6%，後續四至八個月仍見下降。誘導為假說，不能換算療效。",
+          "pathways": [],
+          "measurements": {
+            "n_completed": 12.0,
+            "letrozole_mg": 2.5,
+            "tamoxifen_mg": 20.0,
+            "drop_pct": 37.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "lapatinib",
+        "letrozole"
+      ],
+      "searches": [
+        "r10-letrozole"
+      ],
+      "findings": [
+        {
+          "pmid": "18628463",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "reciprocal peak and AUC",
+          "direction": "no_significant_change",
+          "observation": "晚期實體瘤開放第一期試驗 39 人中 20 人接受藥動評估，每日 lapatinib 1500 mg 與 letrozole 2.5 mg 合用，雙方峰值及 AUC 未見顯著改變。",
+          "pathways": [],
+          "measurements": {
+            "n_pk": 20.0,
+            "lapatinib_mg": 1500.0,
+            "letrozole_mg": 2.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "carboplatin",
+        "paclitaxel"
+      ],
+      "searches": [
+        "r10-paclitaxel"
+      ],
+      "findings": [
+        {
+          "pmid": "8996159",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "paclitaxel versus metabolite AUC by infusion order",
+          "direction": "mixed",
+          "observation": "55 名未接受化療的非小細胞肺癌患者隨機起始順序後交換，paclitaxel 100–250 mg/m² 輸注三小時，carboplatin 300–400 mg/m² 輸注半小時。先給 carboplatin 時 6α 羥化物 AUC 較高，原形藥峰值及 AUC 未見順序差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 55.0,
+            "paclitaxel_min": 180.0,
+            "carboplatin_min": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "paclitaxel",
+        "epirubicin"
+      ],
+      "searches": [
+        "r10-paclitaxel"
+      ],
+      "findings": [
+        {
+          "pmid": "12123338",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "epirubicinol AUC and renal clearance",
+          "direction": "increased",
+          "observation": "乳癌患者 epirubicin 90 mg/m² 單用六人或加 paclitaxel 175 mg/m² 六人，代謝物 epirubicinol AUC 由 357 增至 603 ng·h/mL，母藥與代謝物腎清除率分別降低 34.5% 與 53%。溶劑 Cremophor EL 影響無法排除。",
+          "pathways": [],
+          "measurements": {
+            "n_per_arm": 6.0,
+            "auc_alone": 357.0,
+            "auc_combined": 603.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clopidogrel",
+        "paclitaxel"
+      ],
+      "searches": [
+        "r10-paclitaxel"
+      ],
+      "findings": [
+        {
+          "pmid": "28224612",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "severe sensory neuropathy in high dose subgroup",
+          "direction": "increased",
+          "observation": "回溯病歷 48 人對低劑量 aspirin 配對組 88 人，嚴重神經病變整體 HR 1.7（95% CI 0.9–3.0），高劑量 paclitaxel 亞組 2.3（1.1–4.5）。代謝物抑制 CYP2C8 為可能解釋，未實測藥物暴露。",
+          "pathways": [
+            "CYP2C8"
+          ],
+          "measurements": {
+            "n": 48.0,
+            "controls": 88.0,
+            "hr_all": 1.7,
+            "hr_high_dose": 2.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "paclitaxel",
+        "gemcitabine"
+      ],
+      "searches": [
+        "r10-paclitaxel"
+      ],
+      "findings": [
+        {
+          "pmid": "10561275",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "plasma gemcitabine after 30 minute infusion",
+          "direction": "no_significant_change",
+          "observation": "18 名晚期非小細胞肺癌患者，第一天 paclitaxel 150 或 200 mg/m² 後給 gemcitabine 1000 mg/m² 半小時，第八天單給後者。血漿藥動未見改變，但單核細胞內活性三磷酸代謝物峰值由 55 升至 106 pmol/百萬細胞。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "minutes": 30.0,
+            "gemcitabine_mg_m2": 1000.0,
+            "metabolite_before": 55.0,
+            "metabolite_after": 106.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluconazole",
+        "cyclophosphamide"
+      ],
+      "searches": [
+        "r10-cyclophosphamide"
+      ],
+      "findings": [
+        {
+          "pmid": "17580253",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "parent exposure and active metabolite peak during conditioning",
+          "direction": "mixed",
+          "observation": "移植前處理藥動組合用 56 人對未合用 17 人，cyclophosphamide 暴露較高，4-羥基活性代謝物峰值較低。抑制 CYP2C9 為假說，毒性觀察來自另批隨機試驗。",
+          "pathways": [
+            "CYP2C9"
+          ],
+          "measurements": {
+            "n_exposed": 56.0,
+            "n_unexposed": 17.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "busulfan",
+        "cyclophosphamide"
+      ],
+      "searches": [
+        "r10-cyclophosphamide"
+      ],
+      "findings": [
+        {
+          "pmid": "23583825",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "cyclophosphamide and hydroxy metabolite exposure by sequence",
+          "direction": "mixed",
+          "observation": "異體移植前處理，前瞻組 51 人先靜注 cyclophosphamide 每日 60 mg/kg 兩天再靜注 busulfan 四天。相較反向順序，母藥暴露較高、4-羥基代謝物暴露較低（各 P<0.0001）。非隨機比較，不以臨床對照人數代替藥動分母。",
+          "pathways": [],
+          "measurements": {
+            "n_prospective": 51.0,
+            "cyclophosphamide_days": 2.0,
+            "busulfan_days": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "trastuzumab",
+        "capecitabine"
+      ],
+      "searches": [
+        "r10-trastuzumab"
+      ],
+      "findings": [
+        {
+          "pmid": "22116464",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "capecitabine and metabolites in first cycle",
+          "direction": "no_significant_change",
+          "observation": "日本 HER2 陽性晚期胃癌首週期子研究，capecitabine 1000 mg/m² 每日兩次與 cisplatin 80 mg/m²。首日加 trastuzumab 8 mg/kg 八人對未加 14 人，capecitabine and metabolites 藥動未見顯著差異。相同三藥試驗的分項終點。",
+          "pathways": [],
+          "measurements": {
+            "n_added": 8.0,
+            "n_control": 14.0,
+            "trastuzumab_mg_kg": 8.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "trastuzumab",
+        "cisplatin"
+      ],
+      "searches": [
+        "r10-trastuzumab"
+      ],
+      "findings": [
+        {
+          "pmid": "22116464",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "total and unbound platinum in first cycle",
+          "direction": "no_significant_change",
+          "observation": "日本 HER2 陽性晚期胃癌首週期子研究，capecitabine 1000 mg/m² 每日兩次與 cisplatin 80 mg/m²。首日加 trastuzumab 8 mg/kg 八人對未加 14 人，total and unbound platinum 藥動未見顯著差異。相同三藥試驗的分項終點。",
+          "pathways": [],
+          "measurements": {
+            "n_added": 8.0,
+            "n_control": 14.0,
+            "trastuzumab_mg_kg": 8.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "trastuzumab",
+        "paclitaxel"
+      ],
+      "searches": [
+        "r10-trastuzumab"
+      ],
+      "findings": [
+        {
+          "pmid": "14507946",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "paclitaxel exposure on three week schedule",
+          "direction": "no_significant_change",
+          "observation": "32 名 HER2 過度表現轉移乳癌女性，起始 paclitaxel 175 mg/m² 隔天加 trastuzumab 8 mg/kg，後續每三週同日併 6 mg/kg。paclitaxel 暴露未見改變。仍有十人射出分率降低至少 15%，不推定無心臟風險。",
+          "pathways": [],
+          "measurements": {
+            "n": 32.0,
+            "paclitaxel_mg_m2": 175.0,
+            "interval_weeks": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pertuzumab",
+        "trastuzumab"
+      ],
+      "searches": [
+        "r10-trastuzumab"
+      ],
+      "findings": [
+        {
+          "pmid": "31305270",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "trastuzumab peak and trough at steady state",
+          "direction": "no_significant_change",
+          "observation": "APHINITY 中國 HER2 陽性早期乳癌子研究，併 pertuzumab 15 人對未併 17 人。trastuzumab 峰值及谷值幾何平均比分別為 104.6%（90% CI 91.09–120）及 98.23%（84.58–114），未見明顯影響。",
+          "pathways": [],
+          "measurements": {
+            "n_combined": 15.0,
+            "n_control": 17.0,
+            "cmax_ratio_pct": 104.6,
+            "cmin_ratio_pct": 98.23
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "netupitant",
+        "palonosetron"
+      ],
+      "searches": [
+        "r10-palonosetron"
+      ],
+      "findings": [
+        {
+          "pmid": "23748441",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "reciprocal exposure in crossover study one",
+          "direction": "no_significant_change",
+          "observation": "18 名健康人三期交叉，兩藥各單用及合用，雙向藥動未見顯著改變。另兩項固定複方試驗的 netupitant 或避孕藥結果不能歸因於 palonosetron。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "periods": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clotrimazole",
+        "tacrolimus"
+      ],
+      "searches": [
+        "r10-clotrimazole"
+      ],
+      "findings": [
+        {
+          "pmid": "16175131",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "tacrolimus whole blood AUC over twelve hours",
+          "direction": "increased",
+          "observation": "六名成年腎移植患者，併用五天前後 tacrolimus AUC₀₋₁₂ 均值由 188.7 增至 467.0 ng·h/mL，谷值由 11.6 增至 27.7 ng/mL。摘要百分比與均值換算有歧義，保留原均值，未外推皮膚製劑。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "days": 5.0,
+            "auc_before": 188.7,
+            "auc_after": 467.0,
+            "trough_before": 11.6,
+            "trough_after": 27.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clotrimazole",
+        "midazolam"
+      ],
+      "searches": [
+        "r10-clotrimazole"
+      ],
+      "findings": [
+        {
+          "pmid": "20233179",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "apparent oral clearance versus systemic clearance",
+          "direction": "decreased",
+          "observation": "十名健康人隨機四期交叉，含錠 10 mg 每日三次五天，midazolam 口服 2 mg 表觀清除率由 57 降至 36 L/h，靜注 0.025 mg/kg 全身清除率未見顯著差異。摘要另述 AUC 下降，原表待核，不由清除率推算暴露。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "oral_cl_before_l_h": 57.0,
+            "oral_cl_after_l_h": 36.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clarithromycin",
+        "cabergoline"
+      ],
+      "searches": [
+        "r10-cabergoline"
+      ],
+      "findings": [
+        {
+          "pmid": "16410677",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "cabergoline mean plasma concentration",
+          "direction": "increased",
+          "observation": "clarithromycin 每日 400 mg 六天，十名健康男性合用時 cabergoline 十小時平均血漿濃度為原來 2.6 倍，七名固定用藥的巴金森病患者為 1.7 倍。無法區分 CYP3A4 或 P-gp 的貢獻。",
+          "pathways": [
+            "CYP3A4",
+            "ABCB1"
+          ],
+          "measurements": {
+            "n_healthy": 10.0,
+            "n_patients": 7.0,
+            "healthy_fold": 2.6,
+            "patient_fold": 1.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "memantine",
+        "rivastigmine"
+      ],
+      "searches": [
+        "r10-rivastigmine"
+      ],
+      "findings": [
+        {
+          "pmid": "18479178",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "rivastigmine and NAP226-90 steady state exposure",
+          "direction": "no_significant_change",
+          "observation": "16 名輕中度阿茲海默症患者開放交叉，rivastigmine 1.5–6 mg 每日兩次，加 memantine 10 mg 每日兩次，合用期 35 天。母藥及代謝物 AUC 與比值未見改變。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "days": 35.0,
+            "memantine_bid_mg": 10.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "risdiplam",
+        "midazolam"
+      ],
+      "searches": [
+        "r10-risdiplam"
+      ],
+      "findings": [
+        {
+          "pmid": "34347881",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "observed adult midazolam AUC",
+          "direction": "increased",
+          "observation": "健康成人以接近兒童治療暴露的 risdiplam 進行 CYP3A 探針試驗，midazolam AUC 比 1.11。兒童數字為 PBPK 推估，未列為人體實測。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "adult_auc_ratio": 1.11
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "risdiplam"
+      ],
+      "searches": [
+        "r10-risdiplam"
+      ],
+      "findings": [
+        {
+          "pmid": "30302786",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "risdiplam plasma kinetics during CYP3A inhibition",
+          "direction": "undetermined",
+          "observation": "八名健康男性兩期交叉，重複給予強效 CYP3A 抑制劑，摘要只描述影響小，未載方向、區間或等效界值。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "periods": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "tenofovir alafenamide"
+      ],
+      "searches": [
+        "r10-tenofovir-alafenamide"
+      ],
+      "findings": [
+        {
+          "pmid": "30815689",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "plasma prodrug versus intracellular tenofovir diphosphate",
+          "direction": "decreased",
+          "observation": "健康人依序接受 tenofovir alafenamide/emtricitabine 25/200 mg 每日一次及加 rifampin。相對同一複方，前驅藥暴露比 0.45（90% CI 0.33–0.60），細胞內活性二磷酸物比 0.64（0.54–0.75）。改以另一前驅藥 TDF 對照時不能沿用此比值。",
+          "pathways": [],
+          "measurements": {
+            "taf_mg": 25.0,
+            "taf_ratio": 0.45,
+            "intracellular_ratio": 0.64
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "emtricitabine"
+      ],
+      "searches": [
+        "r10-tenofovir-alafenamide"
+      ],
+      "findings": [
+        {
+          "pmid": "30815689",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "emtricitabine pharmacokinetics with tenofovir alafenamide",
+          "direction": "no_significant_change",
+          "observation": "健康人同一複方試驗，tenofovir alafenamide/emtricitabine 25/200 mg 每日一次，加 rifampin 後 emtricitabine 藥動未見影響。與前驅藥暴露下降分列。",
+          "pathways": [],
+          "measurements": {
+            "taf_mg": 25.0,
+            "emtricitabine_mg": 200.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ethambutol",
+        "rifampin"
+      ],
+      "searches": [
+        "r10-ethambutol"
+      ],
+      "findings": [
+        {
+          "pmid": "14700343",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "rifampin relative bioavailability in two drug arm",
+          "direction": "decreased",
+          "observation": "八名健康人參與隨機不完全區集試驗，與單用相比，加 ethambutol 時 rifampin 的血漿 AUC 指數 0.96、前八小時尿排泄指數 0.94。僅列數值方向，摘要未報此比較顯著性。四藥組 0.65 不可歸因於 ethambutol。",
+          "pathways": [],
+          "measurements": {
+            "n_total": 8.0,
+            "auc_index": 0.96,
+            "urine_index": 0.94
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "clindamycin"
+      ],
+      "searches": [
+        "r10-clindamycin"
+      ],
+      "findings": [
+        {
+          "pmid": "33915288",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "route dependent clindamycin exposure",
+          "direction": "decreased",
+          "observation": "骨關節感染單藥 20 人對合用 19 人，先連續靜注二至六週再轉口服。合用時靜注穩態濃度中位數由 8.49 降至 3.82 mg/L，口服兩週後 AUC₀₋₈ 由 37.7 降至 3.1 mg·h/L。口服受誘導影響更大。",
+          "pathways": [],
+          "measurements": {
+            "n_alone": 20.0,
+            "n_combined": 19.0,
+            "iv_alone": 8.49,
+            "iv_combined": 3.82,
+            "oral_auc_alone": 37.7,
+            "oral_auc_combined": 3.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "quinine",
+        "amantadine"
+      ],
+      "searches": [
+        "r10-amantadine"
+      ],
+      "findings": [
+        {
+          "pmid": "8330461",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "amantadine renal clearance in men",
+          "direction": "decreased",
+          "observation": "健康青年及年長成人三期隨機交叉，短期口服 quinine 時 amantadine 腎清除率由 13.2 降至 9.7 L/h。僅男性達顯著，未見年齡關聯。",
+          "pathways": [],
+          "measurements": {
+            "control_l_h": 13.2,
+            "combined_l_h": 9.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "quinidine",
+        "amantadine"
+      ],
+      "searches": [
+        "r10-amantadine"
+      ],
+      "findings": [
+        {
+          "pmid": "8330461",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "amantadine renal clearance in men",
+          "direction": "decreased",
+          "observation": "健康青年及年長成人三期隨機交叉，短期口服 quinidine 時 amantadine 腎清除率由 13.2 降至 8.9 L/h。僅男性達顯著，未見年齡關聯。",
+          "pathways": [],
+          "measurements": {
+            "control_l_h": 13.2,
+            "combined_l_h": 8.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "amantadine",
+        "levodopa"
+      ],
+      "searches": [
+        "r10-amantadine"
+      ],
+      "findings": [
+        {
+          "pmid": "9595981",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "levodopa induced dyskinesia severity",
+          "direction": "decreased",
+          "observation": "晚期巴金森病 18 人中 14 人完成雙盲交叉，每期三週結束時穩態靜注 levodopa，相對安慰劑，amantadine 使異動症嚴重度降低 60%，抗巴金森效果未變。NMDA 機制仍屬假說。",
+          "pathways": [],
+          "measurements": {
+            "n_completed": 14.0,
+            "weeks_per_arm": 3.0,
+            "reduction_pct": 60.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tizanidine",
+        "baclofen"
+      ],
+      "searches": [
+        "r10-baclofen"
+      ],
+      "findings": [
+        {
+          "pmid": "9929503",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "reciprocal steady state pharmacokinetics within prespecified margin",
+          "direction": "no_significant_change",
+          "observation": "15 名健康男性三期隨機交叉，tizanidine 4 mg 及 baclofen 10 mg 每八小時給七次。合用時雙方穩態藥動變化在預設 30% 內，仍有輕微腎清除率差異，未評估鎮靜加成。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "doses": 7.0,
+            "threshold_pct": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "pentoxifylline"
+      ],
+      "searches": [
+        "r10-pentoxifylline"
+      ],
+      "findings": [
+        {
+          "pmid": "3216031",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "controlled release pentoxifylline steady state AUC",
+          "direction": "increased",
+          "observation": "十名健康人隨機交叉，緩釋錠 400 mg 每八小時，加 cimetidine 300 mg 每日四次七天，AUC 由 675 增至 852 ng·h/mL，表觀口服清除率降 21.5%。無法排除吸收變化。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "days": 7.0,
+            "auc_alone": 675.0,
+            "auc_combined": 852.0,
+            "clearance_drop_pct": 21.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ferrous sulfate",
+        "methyldopa"
+      ],
+      "searches": [
+        "r10-methyldopa"
+      ],
+      "findings": [
+        {
+          "pmid": "3356082",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "fraction of methyldopa absorbed",
+          "direction": "decreased",
+          "observation": "12 名健康人隨機交叉，methyldopa 500 mg 加硫酸亞鐵 325 mg 後吸收百分比由 29.1% 降至 7.88%。另五名長期服藥的高血壓患者中四名於兩週併用期間血壓上升。",
+          "pathways": [],
+          "measurements": {
+            "n_pk": 12.0,
+            "n_pd": 5.0,
+            "alone_pct": 29.1,
+            "combined_pct": 7.88
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "levodopa",
+        "methyldopa"
+      ],
+      "searches": [
+        "r10-methyldopa"
+      ],
+      "findings": [
+        {
+          "pmid": "4573316",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "blood pressure with concurrent levodopa",
+          "direction": "decreased",
+          "observation": "18 名巴金森症候群患者，兩藥以單用時無或僅輕度降壓的劑量合併，血壓下降。未見嚴重低血壓，摘要未提供劑量或下降幅度。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "propranolol",
+        "methyldopa"
+      ],
+      "searches": [
+        "r10-methyldopa"
+      ],
+      "findings": [
+        {
+          "pmid": "776350",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "blood pressure in combined treatment arm",
+          "direction": "decreased",
+          "observation": "24 名中度高血壓患者隨機雙盲交叉，每期四週，methyldopa 每日 750 mg 加 propranolol 每日 240 mg 比各自單用降壓更明顯。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "weeks": 4.0,
+            "methyldopa_mg_day": 750.0,
+            "propranolol_mg_day": 240.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "propranolol",
+        "epinephrine"
+      ],
+      "searches": [
+        "r10-epinephrine"
+      ],
+      "findings": [
+        {
+          "pmid": "1842159",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "epinephrine plasma clearance after intravenous blockade",
+          "direction": "decreased",
+          "observation": "六名健康男性以 epinephrine 10 ng/kg/min 輸注模擬牙科局麻暴露。靜注 propranolol 40 μg/kg 後清除率降至對照的 54.7%，β 作用受抑。相對 α 優勢是解釋，未證實心肌缺血。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "propranolol_ug_kg": 40.0,
+            "clearance_pct_control": 54.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pindolol",
+        "epinephrine"
+      ],
+      "searches": [
+        "r10-epinephrine"
+      ],
+      "findings": [
+        {
+          "pmid": "10323111",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "blood pressure and ventricular filling with dental anesthesia",
+          "direction": "mixed",
+          "observation": "七名健康人上顎注射含 epinephrine 45 μg 的 lidocaine，預先給 pindolol 5 mg 時血壓上升、RR 間期延長、早期充盈流速降低，未預用時血壓不變且後兩者反向。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "pindolol_mg": 5.0,
+            "epinephrine_ug": 45.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "atenolol",
+        "epinephrine"
+      ],
+      "searches": [
+        "r10-epinephrine"
+      ],
+      "findings": [
+        {
+          "pmid": "1691392",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "sympathetic response during low dose epinephrine infusion",
+          "direction": "decreased",
+          "observation": "十名邊緣至輕度高血壓受試者，epinephrine 靜注 20 ng/kg/min 在安慰劑期增強靜息動脈 norepinephrine 濃度及前臂產量。每日 atenolol 50 mg 時此增強消失。僅為交感神經指標。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "atenolol_mg": 50.0,
+            "epinephrine_ng_kg_min": 20.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "timolol",
+        "epinephrine"
+      ],
+      "searches": [
+        "r10-epinephrine"
+      ],
+      "findings": [
+        {
+          "pmid": "7362504",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "ocular pressure and mydriasis with topical pretreatment",
+          "direction": "mixed",
+          "observation": "20 人隨機交叉，眼用 timolol 0.5% 預處理一週後，epinephrine 2% 的降眼壓效果由 15.3% 降至 4.6%，散瞳反應由 35.8% 增至 71.9%。不外推全身給藥。",
+          "pathways": [],
+          "measurements": {
+            "n": 20.0,
+            "pressure_before_pct": 15.3,
+            "pressure_after_pct": 4.6,
+            "dilation_before_pct": 35.8,
+            "dilation_after_pct": 71.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "amiloride",
+        "furosemide"
+      ],
+      "searches": [
+        "r10-amiloride"
+      ],
+      "findings": [
+        {
+          "pmid": "1783363",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "sodium and potassium excretion after a single dose",
+          "direction": "mixed",
+          "observation": "12 名健康男性隨機順序單次給藥，amiloride 5 mg 與長效 furosemide 20 mg 合用後二至八小時鈉排泄增加、鉀排泄減少，生體可用率未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "amiloride_mg": 5.0,
+            "furosemide_mg": 20.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "amiloride",
+        "hydrochlorothiazide"
+      ],
+      "searches": [
+        "r10-amiloride"
+      ],
+      "findings": [
+        {
+          "pmid": "8485017",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "attenuation of thiazide induced plasma potassium fall",
+          "direction": "decreased",
+          "observation": "12 名對 hydrochlorothiazide 每日 100 mg 七天後血鉀下降至少 0.5 mmol/L 的健康男性隨機雙盲交叉。amiloride 5 或 20 mg 減弱低鉀效應，血漿鎂隨劑量上升。限篩選族群。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "hydrochlorothiazide_mg_day": 100.0,
+            "threshold_mmol_l": 0.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "amiloride",
+        "lithium"
+      ],
+      "searches": [
+        "r10-amiloride"
+      ],
+      "findings": [
+        {
+          "pmid": "3138131",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "renal lithium clearance in severe sodium restriction",
+          "direction": "no_significant_change",
+          "observation": "八名健康人平均鈉分率排泄 0.1% 時，口服 amiloride 15 mg 未見鋰清除率改變。鋰為腎小管指標，不代表長期鋰治療的安全性。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "amiloride_mg": 15.0,
+            "fena_pct": 0.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "formoterol",
+        "salbutamol"
+      ],
+      "searches": [
+        "r10-salbutamol"
+      ],
+      "findings": [
+        {
+          "pmid": "11413351",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "immediate bronchodilation after methacholine challenge",
+          "direction": "decreased",
+          "observation": "19 名氣喘患者雙盲隨機交叉，formoterol 每次 24 μg 每日兩次兩週後進行 methacholine 挑戰。FEV1 下降至少 30% 後加 salbutamol 50 μg，即時擴張反應較安慰劑期弱。耐受或受體占用未分辨。",
+          "pathways": [],
+          "measurements": {
+            "n": 19.0,
+            "pretreatment_ug": 24.0,
+            "salbutamol_ug": 50.0,
+            "weeks": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "salmeterol",
+        "salbutamol"
+      ],
+      "searches": [
+        "r10-salbutamol"
+      ],
+      "findings": [
+        {
+          "pmid": "11413351",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "immediate bronchodilation after methacholine challenge",
+          "direction": "decreased",
+          "observation": "19 名氣喘患者雙盲隨機交叉，salmeterol 每次 100 μg 每日兩次兩週後進行 methacholine 挑戰。FEV1 下降至少 30% 後加 salbutamol 50 μg，即時擴張反應較安慰劑期弱。耐受或受體占用未分辨。",
+          "pathways": [],
+          "measurements": {
+            "n": 19.0,
+            "pretreatment_ug": 100.0,
+            "salbutamol_ug": 50.0,
+            "weeks": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "salbutamol",
+        "theophylline"
+      ],
+      "searches": [
+        "r10-salbutamol"
+      ],
+      "findings": [
+        {
+          "pmid": "7213523",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "incremental lung function response after theophylline infusion",
+          "direction": "increased",
+          "observation": "12 名慢性支氣管炎患者，theophylline 靜脈輸注達最大反應或濃度 25 mg/L，續吸 salbutamol 400 μg，十人肺功能進一步顯著改善。僅為依序加藥反應。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "responders": 10.0,
+            "salbutamol_ug": 400.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "umeclidinium",
+        "fluticasone furoate"
+      ],
+      "searches": [
+        "r10-fluticasone-furoate"
+      ],
+      "findings": [
+        {
+          "pmid": "25700806",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "reciprocal systemic exposure after dry powder inhalation",
+          "direction": "no_significant_change",
+          "observation": "18 名健康人隨機雙盲交叉，17 人完成三期，吸入 fluticasone furoate 400 μg 及 umeclidinium 500 μg。合用時暴露相近或稍低，兩人吸入操作失誤使事後敏感度分析更接近無差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "n_all_periods": 17.0,
+            "fluticasone_furoate_ug": 400.0,
+            "umeclidinium_ug": 500.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluticasone furoate",
+        "vilanterol"
+      ],
+      "searches": [
+        "r10-fluticasone-furoate"
+      ],
+      "findings": [
+        {
+          "pmid": "23735179",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "early maximum heart rate after single inhalations",
+          "direction": "no_significant_change",
+          "observation": "日本健康男性試驗 C 共 16 人，單吸 vilanterol 50 μg 與加 fluticasone furoate 800 μg 的四小時內最大心率平均分別為 73 及 70 次/分，作者評為相近。不套用重複給藥的皮質醇結果。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "vilanterol_bpm": 73.0,
+            "combined_bpm": 70.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "allopurinol",
+        "azathioprine"
+      ],
+      "searches": [
+        "r10-azathioprine"
+      ],
+      "findings": [
+        {
+          "pmid": "8669118",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "post transplant cytopenias after allopurinol initiation",
+          "direction": "undetermined",
+          "observation": "24 名心或肺移植患者回溯，開始 allopurinol 時 azathioprine 減量中位數 73.3% 且範圍 0–90%。三個月內 11 人白血球低於 4×10⁹/L，無未合用組，不估算相對風險或推算安全劑量。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "leukopenia": 11.0,
+            "months": 3.0,
+            "median_reduction_pct": 73.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "eniluracil",
+        "fluorouracil"
+      ],
+      "searches": [
+        "r10-fluorouracil"
+      ],
+      "findings": [
+        {
+          "pmid": "12707718",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "fluorouracil plasma clearance versus intravenous reference",
+          "direction": "decreased",
+          "observation": "26 人先以靜注 2300 mg/m² 連續 24 小時為參照，改為口服低劑量 fluorouracil 併 leucovorin 及 eniluracil 抑制 DPD。兩種時程血漿清除率降至參照約 1/48 至 1/52，劑量與途徑均改變，不可作換算。",
+          "pathways": [
+            "DPYD"
+          ],
+          "measurements": {
+            "n": 26.0,
+            "reference_h": 24.0,
+            "clearance_fold_reduction_low": 48.0,
+            "clearance_fold_reduction_high": 52.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

@@ -12,8 +12,10 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-最新圖譜 20261231-r9c，證據 2026.12.31.15。下輪使用 .cache/atc3/r9cresult.json 與 r9caudit.json。產品前版 r9c，重播 140 席。兩端暫停 verapamil 與 doxorubicin，PMID 7819028 只有參考文獻，3026675 只收到存取通知，查原文途徑及仿單引用。續查 319 席中的 83 席摘要與 13 席待取摘要。Pseudoephedrine HCl 尚缺一組，勿將未載鹽型、硫酸鹽或複方錠與分開併服的比較直接計入。Vancomycin 目前兩篇回溯研究僅列關聯。
-下一批 .cache/atc3/r10plan.json 列 23 組查詢，依 r10.log 與 hits/r10-*.json 逐組核對再收錄。
+最新圖譜 20261231-s10b，證據 2026.12.31.16。下輪使用 .cache/atc3/s10bresult.json 與 s10baudit.json，產品前版 r9c。依 s10labels.log 回查八席新代表與舊代表新增夥伴。追查 cyclophosphamide 與 amiloride 各缺一組，clindamycin 不自動延伸至磷酸酯。詳見 [研究差異](../docs/atc3.md)。
+
+前期圖譜 20261231-r9c，證據 2026.12.31.15。下輪使用 .cache/atc3/r9cresult.json 與 r9caudit.json。產品前版 r9c，重播 140 席。兩端暫停 verapamil 與 doxorubicin，PMID 7819028 只有參考文獻，3026675 只收到存取通知，查原文途徑及仿單引用。續查 319 席中的 83 席摘要與 13 席待取摘要。Pseudoephedrine HCl 尚缺一組，勿將未載鹽型、硫酸鹽或複方錠與分開併服的比較直接計入。Vancomycin 目前兩篇回溯研究僅列關聯。
+s10 已使用 .cache/atc3/r10plan.json 的 23 組查詢。
 
 前期圖譜 20261231-r8b，證據 2026.12.31.13。下輪使用 .cache/atc3/r8bresult.json 與 r8baudit.json。產品前版 r8b，已重播 128 席。下批本機 .cache/atc3/r9plan.json 已列 22 組人體研究檢索，對照 r9.log 與 hits/r9-*.json。先核實各頁收件完整，排除僅有製劑比較、共治療而無併用對照、複方無法歸因與同名異鹽。BC19918100 與 lidocaine 須核對統計及臨床意義，AB47516100 與 sucralfate 需相同先後順序的研究。續查 331 席中的 93 席摘要及 14 席待取摘要。silodosin 僅二位夥伴，eplerenone 與 ritonavir 有多重用藥病例，torsemide 需對照 warfarin 劑量及 INR。C02K-1 的死亡歸因待核對資料截點與個案，全文請求只得到存取通知。L01C-3 與 ketoconazole 暫停，保留七篇研究。前驅藥、子宮內避孕器與輸注劑量分開核對。
 

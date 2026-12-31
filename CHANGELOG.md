@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Add 51 pairs and 52 papers. Separate tenofovir prodrug comparators, preserve three more unresolved study differences, and track 148 of 459 slots with three research partners.
 - Recheck verapamil and doxorubicin and hold both directions. Distinguish reference lists from full-text previews. Replay 140 Taiwan slots and 209 label comparisons.
 - Add 59 pairs and 46 papers. Separate effects on prodrugs, active metabolites and tissue concentrations. Retain observational renal injury signals outside direct coverage.
 - Compare 128 Taiwan product slots against studies. Keep reversed administration order visible. Append disputed PDF evidence without losing earlier comparisons.

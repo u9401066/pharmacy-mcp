@@ -175,6 +175,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("r8", ("r8", "r8b"), 28, 65),
         ("r9", ("r9", "r9b"), 37, 49),
         ("r9c", ("r9c",), 1, 2),
+        ("s10", ("s10", "s10b"), 23, 53),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -505,3 +506,32 @@ def test_r9c_discards_a_previously_direct_pair_after_the_route_recheck():
         assert old["evidence"][name]["after"][partner] == ["7819028"]
         assert partner not in current["evidence"][name]["after"]
         assert current["evidence"][name]["held"][partner] == ["3026675", "7819028"]
+
+
+def test_s10_preserves_study_comparators_and_holds_inconsistent_pairs():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-s10b.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for field in ("receipts_sha256", "follow_sha256"):
+        current[field] = prior[field]
+    assert M["delta"](prior, current) == patch
+    seats = current["counts"]["seats"]
+    assert seats["n"] == 459 and seats["field_match_and_3"] == 96
+    assert seats["after"] == {"at_least_1": 172, "at_least_3": 148}
+    evidence = current["evidence"]
+    for name, partner, pmids in (
+        ("PACLITAXEL", "gemcitabine", ["10561275", "12721761"]),
+        ("CYCLOPHOSPHAMIDE", "aprepitant", ["21415280", "22245954"]),
+        ("AMILORIDE", "lithium", ["3138131", "3690979"]),
+    ):
+        assert evidence[name]["held"][partner] == pmids
+        assert partner not in evidence[name]["after"]
+    assert "clopidogrel" not in evidence["PACLITAXEL"]["after"]
+    assert evidence["TENOFOVIR ALAFENAMIDE"]["after"] == {"rifampin": ["30815689"]}
+    assert evidence["AZATHIOPRINE"]["after"] == {}
+    assert evidence["CLINDAMYCIN"]["after"]["rifampin"] == ["33915288", "37302771"]
+    assert "rifampin" not in evidence["CLINDAMYCIN (PHOSPHATE)"]["after"]
