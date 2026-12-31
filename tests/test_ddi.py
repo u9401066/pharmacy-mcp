@@ -914,17 +914,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r8b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r9b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 533 and result["counts"] == {"endpoint": 8, "signal": 20}
+    assert result["pairs"] == 592 and result["counts"] == {"endpoint": 8, "signal": 21}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 19,
+        "search_history": 20,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -1950,3 +1950,23 @@ def test_r8_exposure_threshold_and_renal_risk_have_different_denominators():
     assert cohort["measurements"]["renal_rr"] == 9.1
     assert cohort["measurements"]["overlap_n"] == 88
     assert "組內" in cohort["observation"]
+
+
+def test_r9_prodrug_and_metabolite_effects_are_not_interchangeable():
+    def study(a, b, pmid):
+        return next(
+            s for s in lookup(a, partner=b)["claims"][0]["studies"] if s["pmid"] == pmid
+        )
+
+    result = study("olmesartan medoxomil", "colesevelam", "24019110")
+    assert result["measurements"]["olmesartan_exposure_drop_pct"] == 39
+    assert result["measurements"]["prodrug_lead_hours"] == 4
+    assert "相反順序" in result["observation"]
+    cy = study("cyclophosphamide", "aprepitant", "22245954")
+    assert cy["direction"] == "mixed"
+    assert cy["measurements"]["parent_auc_ratio"] == 1.23
+    assert cy["measurements"]["active_auc_ratio"] == 0.98
+    infusion = study("paclitaxel", "doxorubicin", "8874332")
+    lipid = study("paclitaxel", "doxorubicin", "14749894")
+    assert "順序" in infusion["observation"]
+    assert lipid["relation"] == "different_regimen" and "脂質體" in lipid["observation"]

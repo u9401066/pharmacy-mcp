@@ -145,3 +145,15 @@ def test_r8_replay_preserves_incomplete_silodosin_review():
     assert queue["records"]["SILODOSIN"]["needed"] == 1
     if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_r9_ester_and_renal_association_still_need_direct_evidence():
+    patch = ROOT / "progress-114-r9b.json"
+    queue = M["read"](ROOT / "triage-114-r9b.json")
+    assert queue["patch_sha256"] == M["sha"](patch)
+    assert queue["names"] == 310 and queue["seats"] == 319
+    for name in ("ESTRADIOL", "VANCOMYCIN"):
+        assert queue["records"][name]["needed"] == 3
+    assert queue["records"]["PSEUDOEPHEDRINE HCL"]["needed"] == 1
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["queue"](patch, Path(cache)) == queue

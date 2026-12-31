@@ -173,6 +173,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("r7", ("r7", "r7b"), 16, 34),
         ("r7c", ("r7c",), 2, 4),
         ("r8", ("r8", "r8b"), 28, 65),
+        ("r9", ("r9", "r9b"), 37, 49),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -454,3 +455,33 @@ def test_r8_replay_holds_dose_and_case_signals_and_counts_each_partner_once():
     assert evidence["COLCHICINE"]["after"]["clarithromycin"] == ["21480191"]
     assert evidence["LEVETIRACETAM"]["after"]["valproate"] == ["15823510", "17651416"]
     assert len(evidence["SILODOSIN"]["after"]) == 2
+
+
+def test_r9_replay_excludes_esters_surveillance_and_mixed_endpoints():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-r9b.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for field in ("receipts_sha256", "follow_sha256"):
+        current[field] = prior[field]
+    assert M["delta"](prior, current) == patch
+    seats = current["counts"]["seats"]
+    assert seats["after"] == {"at_least_1": 152, "at_least_3": 140}
+    assert seats["field_match_and_3"] == 90
+    assert current["counts"]["names"]["after"]["at_least_3"] == 126
+    evidence = current["evidence"]
+    assert not evidence["ESTRADIOL"]["after"]
+    assert not evidence["VANCOMYCIN"]["after"]
+    assert evidence["SULFAMETHOXAZOLE"]["after"] == {"fluconazole": ["8653996"]}
+    assert len(evidence["PSEUDOEPHEDRINE HCL"]["after"]) == 2
+    assert evidence["AMOXICILLIN"]["held"]["ranitidine"] == [
+        "2610502",
+        "35609024",
+        "8540720",
+    ]
+    assert "ranitidine" not in evidence["AMOXICILLIN"]["after"]
+    assert evidence["ISOSORBIDE MONONITRATE"]["after"]["sildenafil"] == ["10898408"]
+    assert "sildenafil" not in evidence["ISOSORBIDE DINITRATE"]["after"]

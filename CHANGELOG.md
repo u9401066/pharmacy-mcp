@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Add 59 pairs and 46 papers. Separate effects on prodrugs, active metabolites and tissue concentrations. Retain observational renal injury signals outside direct coverage.
 - Compare 128 Taiwan product slots against studies. Keep reversed administration order visible. Append disputed PDF evidence without losing earlier comparisons.
 - Add 81 drug pairs and 64 papers. Hold five more pairs for differences in dose, population or results. Direct evidence for three partners now covers 128 of 459 slots.
 - Recheck docetaxel clearance across four more reports, keep the disputed pair on hold and track riociguat mortality attribution separately. Replay 111 product slots and 174 label comparisons.

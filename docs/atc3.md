@@ -580,3 +580,26 @@ python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/produc
 python scripts/atc3_product_evidence.py lookup AB47516100
 python scripts/atc3_product_evidence.py lookup BC19918100
 ```
+
+## 20261231-r9b 研究終點、時序及製劑
+
+[36 組新檢索與沿用的 r8-doxycycline](architecture/atc3/r9-receipts.json)合計 527 筆、496 個不同 PMID。新檢索中 22 組初查收 311 筆，14 組縮小條件後再取 191 筆。[首次收錄](../src/pharmacy_mcp/data/ddi_batches/20261231-r9.json)及[追查](../src/pharmacy_mcp/data/ddi_batches/20261231-r9b.json)合計引用 49 篇，扣除舊文後增加 46 篇。[圖譜差異](architecture/audits/ddi-20261231-r9b.json)顯示 533 → 592 對、452 → 498 篇，先前有文獻的 526 對均保留。
+
+| [固定分母](architecture/atc3/progress-114-r9b.json) | r8b | r9b |
+|---|---:|---:|
+| 至少一位直接研究夥伴 | 135/459 | 152/459 |
+| 至少三位直接研究夥伴 | 128/459（27.89%） | 140/459（30.50%） |
+| 同時符合代表品項欄位 | 85/459 | 90/459 |
+| 依名稱去重後至少三位 | 115/436 | 126/436 |
+
+每對只計不同夥伴。直接比較可以有無顯著差異或方向未明的結果。例如 [PMID 21130977](https://pubmed.ncbi.nlm.nih.gov/21130977/) 報告單用及合用的安慰劑校正值，沒有提供兩者間的顯著性，不據此宣稱有或無加成。
+
+- [Olmesartan medoxomil 與 colesevelam](https://pubmed.ncbi.nlm.nih.gov/24019110/) 記錄同服時活性 olmesartan 暴露減少 39%，以及前驅藥先服四小時的不同結果。不得推定相反順序。[Cyclophosphamide 與 aprepitant](https://pubmed.ncbi.nlm.nih.gov/22245954/) 的原形與活性代謝物 AUC 比分別為 1.23 及 0.98。
+- [Doxorubicin 輸注順序](https://pubmed.ncbi.nlm.nih.gov/8874332/)和[脂質體單用與合用](https://pubmed.ncbi.nlm.nih.gov/14749894/)各自保存。Estradiol valerate 複方的研究不算入 estradiol 單方。Medroxyprogesterone acetate 的長效注射研究不能直接套用於口服品項。
+- [待核差異](architecture/audits/ddi-20261231-actions-r9b.json)新增 amoxicillin 與 ranitidine。250 mg 研究的血漿峰值、1000 mg 的生體可用率及 500 mg 的胃黏膜結果須追查各自原表。另兩篇 vancomycin 與 piperacillin/tazobactam 的腎損傷研究只列關聯，不拆分歸因。
+- [319 席待查](architecture/atc3/triage-114-r9b.json)仍含 pseudoephedrine HCl。比較複方錠與分開同服的 [PMID 15969876](https://pubmed.ncbi.nlm.nih.gov/15969876/) 沒有單藥組。單方比較的 [PMID 1600261](https://pubmed.ncbi.nlm.nih.gov/1600261/) 沒有合用組。兩者均不能回答加藥前後的差異。
+
+```sh
+python scripts/atc3_progress.py report docs/architecture/atc3/screen-114.json /tmp/atc3-r9b.json --through 20261231-r9b --follow docs/architecture/atc3/follow-114.json --prior docs/architecture/atc3/progress-114.json
+python scripts/atc3_triage.py docs/architecture/atc3/progress-114-r9b.json .cache/atc3 /tmp/triage-r9b.json
+```

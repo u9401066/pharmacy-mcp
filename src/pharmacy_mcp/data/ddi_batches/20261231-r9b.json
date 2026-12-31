@@ -1,0 +1,483 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-r9b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "r8-doxycycline": {
+      "query": "doxycycline[ti] AND (iron[tiab] OR calcium[tiab] OR antacid*[tiab] OR magnesium[tiab] OR aluminum[tiab] OR bismuth[tiab] OR rifampicin[tiab] OR phenytoin[tiab] OR carbamazepine[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "17876778",
+        "27127066",
+        "32041718",
+        "11009140",
+        "23577622",
+        "23253834",
+        "34151761",
+        "37656248",
+        "34547423",
+        "33921053",
+        "10466909",
+        "32802622",
+        "21934693",
+        "8039533",
+        "15665254",
+        "22564841",
+        "24012766",
+        "4600204",
+        "17446287",
+        "35190913",
+        "2610502",
+        "24983832",
+        "40728410",
+        "22799755",
+        "6475671"
+      ],
+      "total": 42,
+      "warnings": []
+    },
+    "r9-amoxicillin": {
+      "query": "\"amoxicillin\"[ti] AND (probenecid[tiab] OR allopurinol[tiab] OR warfarin[tiab] OR methotrexate[tiab] OR clavulanate[tiab] OR omeprazole[tiab] OR carbocisteine[tiab] OR ranitidine[tiab] OR cimetidine[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "9037444",
+        "12658810",
+        "3777911",
+        "8540720",
+        "16507381",
+        "35609024",
+        "21334779",
+        "26138877",
+        "32888018",
+        "8690200",
+        "6739312",
+        "21570397",
+        "15328573",
+        "17189093",
+        "10932486",
+        "38626241",
+        "21888181",
+        "12950601",
+        "16446376",
+        "8927940"
+      ],
+      "total": 66,
+      "warnings": []
+    },
+    "r9-amoxicillin-renal": {
+      "query": "(amoxycillin[tiab] OR amoxicillin[tiab]) AND probenecid[tiab] AND (pharmacokinetic*[tiab] OR clearance[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "6490225",
+        "42467065",
+        "2617209",
+        "2371437",
+        "1978873",
+        "11744606"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "r9-doxo-sequence": {
+      "query": "doxorubicin[ti] AND (paclitaxel[ti] OR cyclosporine[ti] OR ciclosporin[ti] OR verapamil[ti] OR sorafenib[ti]) AND (interaction*[ti] OR sequence[ti] OR pharmacokinetic*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "19080259",
+        "9935183",
+        "1684909",
+        "16168113",
+        "7819028",
+        "18751444",
+        "9164201",
+        "8652267",
+        "17960381",
+        "15367419",
+        "7595726",
+        "14749894",
+        "26005348",
+        "37798909",
+        "8039111",
+        "9863159",
+        "8874332",
+        "33506375"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "r9-propofol": {
+      "query": "\"propofol\"[ti] AND (remifentanil[tiab] OR fentanyl[tiab] OR midazolam[tiab] OR ketamine[tiab] OR alfentanil[tiab] OR dexmedetomidine[tiab] OR lidocaine[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "40388916",
+        "22436955",
+        "8602658",
+        "30406275",
+        "28489797",
+        "32632937",
+        "8969394",
+        "31124948",
+        "30394065",
+        "29315660",
+        "16487218",
+        "36029704",
+        "21688030",
+        "24611449",
+        "30307663",
+        "22956531",
+        "9229987",
+        "30864076",
+        "20299348",
+        "8669668"
+      ],
+      "total": 349,
+      "warnings": []
+    },
+    "r9-medroxyprogesterone": {
+      "query": "\"medroxyprogesterone\"[ti] AND (efavirenz[tiab] OR nevirapine[tiab] OR ritonavir[tiab] OR rifampicin[tiab] OR tenofovir[tiab] OR carbamazepine[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "32568766",
+        "25493602",
+        "31504342",
+        "17192768",
+        "25624326",
+        "18226670",
+        "34151439",
+        "30212395",
+        "34369424",
+        "17880953",
+        "36305827"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "r9-vancomycin": {
+      "query": "\"vancomycin\"[ti] AND (gentamicin[tiab] OR amikacin[tiab] OR piperacillin[tiab] OR cefepime[tiab] OR meropenem[tiab] OR furosemide[tiab] OR rifampin[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "31228434",
+        "27895019",
+        "34918959",
+        "25526750",
+        "22463708",
+        "15980344",
+        "33466764",
+        "30242495",
+        "18955527",
+        "8157038",
+        "9758317",
+        "32199609",
+        "18789586",
+        "30280456",
+        "16433871",
+        "40186104",
+        "35994070",
+        "29262848",
+        "33617641",
+        "26449335"
+      ],
+      "total": 91,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "35609024": {
+      "pmid": "35609024",
+      "title": "Evaluation of pharmacokinetic interactions of amoxicillin with ranitidine in healthy human volunteers of Karachi, Pakistan.",
+      "year": "2022",
+      "doi": "10.1371/journal.pone.0267791",
+      "abstract_sha256": "4429bb623470847283e61e212355ba9192ae9e398c6bc5b9275a92a004ad609c",
+      "pmcid": "PMC9128966"
+    },
+    "2610502": {
+      "pmid": "2610502",
+      "title": "Influence of ranitidine, pirenzepine, and aluminum magnesium hydroxide on the bioavailability of various antibiotics, including amoxicillin, cephalexin, doxycycline, and amoxicillin-clavulanic acid.",
+      "year": "1989",
+      "doi": "10.1128/AAC.33.11.1901",
+      "abstract_sha256": "35f217521c0905667cb93c1c2556c9c4597d0d75985e16ef02f147345784946c",
+      "pmcid": "PMC172785"
+    },
+    "8540720": {
+      "pmid": "8540720",
+      "title": "Reduced amoxicillin uptake into human gastric mucosa when gastric juice pH is high.",
+      "year": "1995",
+      "doi": "10.1128/AAC.39.9.2084",
+      "abstract_sha256": "03d89aed5c2267a5e6bb7d8b472b76edc91baf870a85cb8ffe6238efbe2c873c",
+      "pmcid": "PMC162885"
+    },
+    "8690200": {
+      "pmid": "8690200",
+      "title": "Effect of omeprazole on the distribution of metronidazole, amoxicillin, and clarithromycin in human gastric juice.",
+      "year": "1996",
+      "doi": "10.1053/gast.1996.v111.pm8690200",
+      "abstract_sha256": "3127f4a876e50a5f9ac7ae0986832752f11a6db9a15b805f0acb913bc6b5682a"
+    },
+    "6490225": {
+      "pmid": "6490225",
+      "title": "Parenteral augmentin: pharmacokinetics.",
+      "year": "1984",
+      "doi": null,
+      "abstract_sha256": "ddd0605e3d47a0e05655ffa4097729ac7a80b6da009014c21077cf5a1a562579"
+    },
+    "14749894": {
+      "pmid": "14749894",
+      "title": "Interaction pharmacokinetics of pegylated liposomal doxorubicin (Caelyx) on coadministration with paclitaxel or docetaxel.",
+      "year": "2004",
+      "doi": "10.1007/s00280-003-0750-5",
+      "abstract_sha256": "4693f90283432f140d779d32071584296cd28bc0b06f6cf444e1fcbd4fabcf5d"
+    },
+    "8602658": {
+      "pmid": "8602658",
+      "title": "Pharmacodynamic interaction between propofol and alfentanil when given for induction of anesthesia.",
+      "year": "1996",
+      "doi": "10.1097/00000542-199602000-00006",
+      "abstract_sha256": "58f6b29a861bda6982bc10d236e128899f4bb521f25a2b84b9f760c58be23f69"
+    },
+    "32568766": {
+      "pmid": "32568766",
+      "title": "Pharmacokinetic and Pharmacodynamic Impacts of Depot Medroxyprogesterone Acetate Use on HIV Pre-exposure Prophylaxis in Women.",
+      "year": "2020",
+      "doi": "10.1097/QAI.0000000000002421",
+      "abstract_sha256": "83a418fc28f4672c1513260ac3528d022347ccb29a5b6d1ff142f207e419bbba"
+    },
+    "29262848": {
+      "pmid": "29262848",
+      "title": "Co-administration of vancomycin and piperacillin-tazobactam is associated with increased renal dysfunction in adult and pediatric burn patients.",
+      "year": "2017",
+      "doi": "10.1186/s13054-017-1899-3",
+      "abstract_sha256": "f8b6e7ea008cee8d132e3efebdc83a3e144591efa09ba829a3a4800ba2bdc3e7",
+      "pmcid": "PMC5738705"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "單次低劑量的峰值降低不能推出總暴露或治療失敗。兩研究的劑量、測量方法與終點不同。",
+        "next_step": "查兩篇原表的 Cmax、AUC 與用藥順序，另查感染患者暴露。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "2610502": "1000 mg 搭配三劑 ranitidine，生體可用率未見影響。",
+          "35609024": "250 mg 單次交叉，峰值較低。",
+          "8540720": "內視鏡黏膜採樣與胃液的變化方向不同，不能代替血漿峰值。"
+        },
+        "variables": [
+          "抗生素劑量",
+          "抑酸時序",
+          "峰值、總暴露與取樣區間"
+        ],
+        "uncertainty": "單次低劑量的峰值降低不能推出總暴露或治療失敗。兩研究的劑量、測量方法與終點不同。"
+      },
+      "pair": [
+        "ranitidine",
+        "amoxicillin"
+      ],
+      "searches": [
+        "r8-doxycycline",
+        "r9-amoxicillin"
+      ],
+      "findings": [
+        {
+          "pmid": "35609024",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "amoxicillin peak plasma level",
+          "direction": "decreased",
+          "observation": "健康男性單次兩期交叉，amoxicillin 250 mg 膠囊有無合併 ranitidine，採血十小時。峰值降低，比值 90% CI 0.687 至 0.743。未驗證錯開多久或臨床效果。",
+          "pathways": [],
+          "measurements": {
+            "amoxicillin_mg": 250.0,
+            "lower90": 0.687,
+            "upper90": 0.743,
+            "sampling_h": 10.0
+          }
+        },
+        {
+          "pmid": "2610502",
+          "design": "human_pk",
+          "relation": "different_endpoint",
+          "endpoint": "amoxicillin bioavailability with repeated ranitidine",
+          "direction": "no_significant_change",
+          "observation": "每項交叉試驗十人，ranitidine 150 mg 共三次，amoxicillin 1000 mg 的生體可用率未見影響。與單次 250 mg 研究的血中峰值為不同指標。",
+          "pathways": [],
+          "measurements": {
+            "n_per_study": 10.0,
+            "amoxicillin_mg": 1000.0,
+            "ranitidine_mg": 150.0
+          }
+        },
+        {
+          "pmid": "8540720",
+          "design": "human_pk",
+          "relation": "different_endpoint",
+          "endpoint": "gastric mucosal uptake versus gastric fluid",
+          "direction": "mixed",
+          "observation": "15 名男性隨機交叉，ranitidine 150 或 300 mg 每日兩次兩天，內視鏡前 30 分鐘給 amoxicillin 500 mg。胃竇及十二指腸濃度較低，300 mg 組胃液濃度較高。血清與胃液 pH 未見相關。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "amoxicillin_mg": 500.0,
+            "minutes": 30.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "omeprazole",
+        "amoxicillin"
+      ],
+      "searches": [
+        "r9-amoxicillin"
+      ],
+      "findings": [
+        {
+          "pmid": "8690200",
+          "design": "human_pk",
+          "relation": "different_endpoint",
+          "endpoint": "gastric juice peak after intravenous amoxicillin",
+          "direction": "increased",
+          "observation": "靜注抗生素組各八人，相對安慰劑，併 omeprazole 後胃液 amoxicillin 峰值由 0.13 升至 0.68 mg/L，可能部分因胃液容積下降。與口服後血清及胃黏膜分開。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "placebo_mg_l": 0.13,
+            "combined_mg_l": 0.68
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "probenecid",
+        "amoxicillin"
+      ],
+      "searches": [
+        "r9-amoxicillin-renal"
+      ],
+      "findings": [
+        {
+          "pmid": "6490225",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "amoxicillin concentration after intravenous combination product",
+          "direction": "increased",
+          "observation": "八名健康人交叉，靜注 amoxicillin/clavulanic acid 複方 1.2 g。probenecid 增加血清 amoxicillin 濃度，clavulanic acid 未見改變。複方重量不能當成單方劑量。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "combined_formulation_mg": 1200.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "paclitaxel",
+        "doxorubicin"
+      ],
+      "searches": [
+        "r9-doxo-sequence"
+      ],
+      "findings": [
+        {
+          "pmid": "14749894",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "pegylated liposomal doxorubicin AUC",
+          "direction": "increased",
+          "observation": "另十名患者脂質體 doxorubicin 單用與加 paclitaxel 自身比較，總 doxorubicin AUC∞ 增幅中位數 54%，平均 80%。不可與不同輸注順序的比較合併。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "median_increase_pct": 54.0,
+            "mean_increase_pct": 80.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "alfentanil",
+        "propofol"
+      ],
+      "searches": [
+        "r9-propofol"
+      ],
+      "findings": [
+        {
+          "pmid": "8602658",
+          "design": "human_pk_pd",
+          "relation": "different_endpoint",
+          "endpoint": "hemodynamic and respiratory responses during induction",
+          "direction": "increased",
+          "observation": "20 名 ASA I 患者隨機四組，alfentanil 目標 0、50、200 或 400 ng/mL。較高兩組接受 propofol 誘導時均需輔助通氣，降壓及心率抑制加強。不能因麻醉需求降低推定較安全。",
+          "pathways": [],
+          "measurements": {
+            "n": 20.0,
+            "groups": 4.0,
+            "upper_target_ng_ml": 400.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "medroxyprogesterone acetate",
+        "emtricitabine"
+      ],
+      "searches": [
+        "r9-medroxyprogesterone"
+      ],
+      "findings": [
+        {
+          "pmid": "32568766",
+          "design": "human_pk",
+          "relation": "different_endpoint",
+          "endpoint": "cervical tissue exposure versus systemic measures",
+          "direction": "decreased",
+          "observation": "12 名女性依序接受兩週口服雙藥預防療程及兩週合併長效針劑。子宮頸組織 emtricitabine 濃度較低，其他檢體未見顯著差異。局部與全身分開。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "period_weeks": 2.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "piperacillin and tazobactam",
+        "vancomycin"
+      ],
+      "searches": [
+        "r9-vancomycin"
+      ],
+      "findings": [
+        {
+          "pmid": "29262848",
+          "design": "observational",
+          "relation": "association",
+          "endpoint": "renal dysfunction in burn patients",
+          "direction": "increased",
+          "observation": "成人與兒童燒傷患者回溯分析，基線無腎功能異常，治療至少 48 小時並追蹤肌酸酐七天。與單用 vancomycin 或併 imipenem/cilastatin 相比，併 piperacillin/tazobactam 與較多腎功能異常相關。不能拆分歸因。",
+          "pathways": [],
+          "measurements": {
+            "minimum_h": 48.0,
+            "follow_days": 7.0
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2568 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-r9",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "r9-fexofenadine": {
+      "query": "\"fexofenadine\"[ti] AND (erythromycin[tiab] OR ketoconazole[tiab] OR rifampin[tiab] OR itraconazole[tiab] OR verapamil[tiab] OR diltiazem[tiab] OR cyclosporine[tiab] OR azithromycin[tiab] OR carbamazepine[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "10444240",
+        "25159828",
+        "16669847",
+        "11318079",
+        "16928786",
+        "16084853",
+        "15637527",
+        "17142564",
+        "16796706",
+        "12580990",
+        "26467209",
+        "14586383",
+        "21950458",
+        "11240975",
+        "19552748",
+        "18294330",
+        "19855315"
+      ],
+      "total": 17,
+      "warnings": []
+    },
+    "r9-dextromethorphan-focus": {
+      "query": "\"dextromethorphan\"[tiab] AND (fluoxetine[ti] OR paroxetine[ti] OR sertraline[ti] OR duloxetine[ti] OR terbinafine[ti] OR phenotyping[ti] OR rifampin[ti]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR disposition[ti] OR effect*[ti] OR absorption[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "39982209",
+        "9757149",
+        "11304901",
+        "29178272",
+        "8685072",
+        "10460803",
+        "29115994",
+        "22283559",
+        "11225566",
+        "21885687",
+        "24569517",
+        "27412587",
+        "9109178",
+        "8195463",
+        "22321050",
+        "27009433",
+        "20923249",
+        "1771652"
+      ],
+      "total": 19,
+      "warnings": []
+    },
+    "r9-dextromethorphan": {
+      "query": "\"dextromethorphan\"[ti] AND (quinidine[tiab] OR paroxetine[tiab] OR fluoxetine[tiab] OR bupropion[tiab] OR terbinafine[tiab] OR mirabegron[tiab] OR duloxetine[tiab] OR ritonavir[tiab] OR sertraline[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "35582785",
+        "21768449",
+        "40490784",
+        "22401777",
+        "39592800",
+        "17719518",
+        "28478356",
+        "22283559",
+        "36542346",
+        "12848776",
+        "23340533",
+        "15342614",
+        "27273149",
+        "7593709",
+        "10510150",
+        "22712629",
+        "30152872",
+        "30109474",
+        "9113345",
+        "20041473"
+      ],
+      "total": 30,
+      "warnings": []
+    },
+    "r9-sodium-bicarbonate-focus": {
+      "query": "\"sodium bicarbonate\"[tiab] AND (quinidine[ti] OR methotrexate[ti] OR aspirin[ti] OR iron[ti] OR absorption[ti] OR interaction[ti] OR antacids[ti]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR disposition[ti] OR effect*[ti] OR absorption[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "38499860",
+        "3356120",
+        "7770713",
+        "27383404",
+        "3266151",
+        "10077095",
+        "6470971",
+        "14567693",
+        "17022846",
+        "922417",
+        "14620524",
+        "6326682",
+        "1646724",
+        "955840",
+        "11371877",
+        "29380076",
+        "12508044",
+        "8964705"
+      ],
+      "total": 52,
+      "warnings": []
+    },
+    "r9-minocycline-focus": {
+      "query": "\"minocycline\"[tiab] AND (iron[ti] OR ferrous[ti] OR calcium[ti] OR isotretinoin[ti] OR rifampin[ti] OR absorption[ti]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR disposition[ti] OR effect*[ti] OR absorption[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "25260741",
+        "10470318",
+        "3838321",
+        "416147",
+        "34547423",
+        "26199017",
+        "6698911",
+        "4415946",
+        "6475671",
+        "4942060",
+        "26364070"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "r9-pseudoephedrine": {
+      "query": "\"pseudoephedrine\"[ti] AND (loratadine[tiab] OR cetirizine[tiab] OR fexofenadine[tiab] OR triprolidine[tiab] OR propranolol[tiab] OR atenolol[tiab] OR naproxen[tiab] OR ibuprofen[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "34000435",
+        "19203562",
+        "19926351",
+        "32133778",
+        "15969876",
+        "15953705",
+        "9788685",
+        "11765592",
+        "6180901",
+        "6204666",
+        "35678032",
+        "9385487",
+        "10424315",
+        "16713697",
+        "8930779",
+        "6509877",
+        "1098524",
+        "16086601",
+        "16971194",
+        "9491827"
+      ],
+      "total": 25,
+      "warnings": []
+    },
+    "r9-amoxicillin": {
+      "query": "\"amoxicillin\"[ti] AND (probenecid[tiab] OR allopurinol[tiab] OR warfarin[tiab] OR methotrexate[tiab] OR clavulanate[tiab] OR omeprazole[tiab] OR carbocisteine[tiab] OR ranitidine[tiab] OR cimetidine[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "9037444",
+        "12658810",
+        "3777911",
+        "8540720",
+        "16507381",
+        "35609024",
+        "21334779",
+        "26138877",
+        "32888018",
+        "8690200",
+        "6739312",
+        "21570397",
+        "15328573",
+        "17189093",
+        "10932486",
+        "38626241",
+        "21888181",
+        "12950601",
+        "16446376",
+        "8927940"
+      ],
+      "total": 66,
+      "warnings": []
+    },
+    "r9-amoxicillin-renal": {
+      "query": "(amoxycillin[tiab] OR amoxicillin[tiab]) AND probenecid[tiab] AND (pharmacokinetic*[tiab] OR clearance[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "6490225",
+        "42467065",
+        "2617209",
+        "2371437",
+        "1978873",
+        "11744606"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "r9-pseudoephedrine-hcl": {
+      "query": "(\"pseudoephedrine hydrochloride\"[tiab] OR \"pseudoephedrine HCl\"[tiab]) AND (alone[tiab] OR single-ingredient[tiab] OR interaction*[ti] OR alone[ti] OR monotherapy[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 22,
+      "pmids": [
+        "6509877",
+        "10400846"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "r9-doxo-sequence": {
+      "query": "doxorubicin[ti] AND (paclitaxel[ti] OR cyclosporine[ti] OR ciclosporin[ti] OR verapamil[ti] OR sorafenib[ti]) AND (interaction*[ti] OR sequence[ti] OR pharmacokinetic*[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "19080259",
+        "9935183",
+        "1684909",
+        "16168113",
+        "7819028",
+        "18751444",
+        "9164201",
+        "8652267",
+        "17960381",
+        "15367419",
+        "7595726",
+        "14749894",
+        "26005348",
+        "37798909",
+        "8039111",
+        "9863159",
+        "8874332",
+        "33506375"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "r9-doxorubicin-focus": {
+      "query": "\"doxorubicin\"[tiab] AND (paclitaxel[ti] OR cyclosporine[ti] OR ciclosporin[ti] OR valspodar[ti] OR sorafenib[ti] OR dexrazoxane[ti]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR disposition[ti] OR effect*[ti] OR absorption[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "9935183",
+        "36012610",
+        "18751444",
+        "26340886",
+        "16361558",
+        "15247354",
+        "31166995",
+        "36709670",
+        "8652267",
+        "9164201",
+        "16035077",
+        "15545661",
+        "17960381",
+        "15367419",
+        "20950443",
+        "14749894",
+        "19080259",
+        "7595726"
+      ],
+      "total": 82,
+      "warnings": []
+    },
+    "r9-cyclophosphamide": {
+      "query": "\"cyclophosphamide\"[ti] AND (fluconazole[tiab] OR itraconazole[tiab] OR thiotepa[tiab] OR busulfan[tiab] OR aprepitant[tiab] OR phenytoin[tiab] OR carbamazepine[tiab] OR ondansetron[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "9788577",
+        "29981849",
+        "18431571",
+        "1543948",
+        "27040394",
+        "7850794",
+        "26292764",
+        "15319773",
+        "23583825",
+        "11468938",
+        "34403790",
+        "25528388",
+        "22245954",
+        "31893943",
+        "15379382",
+        "23980086",
+        "8704684",
+        "8722344",
+        "21290248",
+        "18027989"
+      ],
+      "total": 68,
+      "warnings": []
+    },
+    "r9-oxybutynin": {
+      "query": "\"oxybutynin\"[ti] AND (ketoconazole[tiab] OR itraconazole[tiab] OR verapamil[tiab] OR tolterodine[tiab] OR desmopressin[tiab] OR tamsulosin[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "15548447",
+        "9272412",
+        "11394733",
+        "15530134",
+        "19230167",
+        "16027408",
+        "9584328"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "r9-oxybutynin-focus": {
+      "query": "\"oxybutynin\"[tiab] AND (interactions[ti] OR interaction[ti] OR verapamil[ti] OR itraconazole[ti] OR omeprazole[ti] OR combination[ti]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR disposition[ti] OR effect*[ti] OR absorption[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "32006590",
+        "9584328",
+        "36184258",
+        "33780539",
+        "16027408",
+        "2601986",
+        "33965144"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "r9-isonitrate": {
+      "query": "(\"isosorbide dinitrate\"[ti] OR ISDN[ti]) AND (alone[tiab] OR interaction*[tiab] OR synerg*[tiab]) AND (hydralazine[ti] OR sildenafil[ti] OR captopril[ti] OR propranolol[ti] OR atenolol[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 14,
+      "pmids": [
+        "7225252",
+        "17207719",
+        "8359793",
+        "7438384",
+        "1734637",
+        "1755201",
+        "5634742",
+        "2801521",
+        "40888214",
+        "2686258",
+        "18041162",
+        "1297888",
+        "4067121",
+        "7276228"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "r9-isosorbide-dinitrate": {
+      "query": "\"isosorbide dinitrate\"[ti] AND (sildenafil[tiab] OR tadalafil[tiab] OR vardenafil[tiab] OR hydralazine[tiab] OR captopril[tiab] OR nifedipine[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "2190462",
+        "17207719",
+        "2200253",
+        "19198701",
+        "4067121",
+        "3890506",
+        "6141727",
+        "4003286",
+        "17854237",
+        "40888214",
+        "6193353",
+        "2242521",
+        "2076398",
+        "1753598",
+        "9688432",
+        "3926613"
+      ],
+      "total": 16,
+      "warnings": []
+    },
+    "r9-isosorbide-mononitrate-focus": {
+      "query": "\"isosorbide mononitrate\"[tiab] AND (sildenafil[ti] OR tadalafil[ti] OR vardenafil[ti] OR avanafil[ti] OR hydralazine[ti] OR losartan[ti] OR captopril[ti]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR disposition[ti] OR effect*[ti] OR absorption[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "16422873",
+        "8509566",
+        "10898408",
+        "21130977",
+        "1389714",
+        "8055999",
+        "7679583"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "r9-isosorbide-mononitrate": {
+      "query": "\"isosorbide mononitrate\"[ti] AND (sildenafil[tiab] OR tadalafil[tiab] OR vardenafil[tiab] OR hydralazine[tiab] OR captopril[tiab] OR nifedipine[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "1681355",
+        "12574098",
+        "2504673"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "r9-olmesartan": {
+      "query": "\"olmesartan\"[ti] AND (amlodipine[tiab] OR hydrochlorothiazide[tiab] OR colesevelam[tiab] OR warfarin[tiab] OR digoxin[tiab] OR pravastatin[tiab] OR rosuvastatin[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "20174905",
+        "24290413",
+        "21307868",
+        "25537177",
+        "27180444",
+        "35289500",
+        "25017182",
+        "11451211",
+        "23810276",
+        "18490496",
+        "31114155",
+        "24036499",
+        "19659504",
+        "24849193",
+        "24472401",
+        "26082611",
+        "24019110",
+        "23657962",
+        "18974285",
+        "23160920"
+      ],
+      "total": 27,
+      "warnings": []
+    },
+    "r9-medroxyprogesterone": {
+      "query": "\"medroxyprogesterone\"[ti] AND (efavirenz[tiab] OR nevirapine[tiab] OR ritonavir[tiab] OR rifampicin[tiab] OR tenofovir[tiab] OR carbamazepine[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "32568766",
+        "25493602",
+        "31504342",
+        "17192768",
+        "25624326",
+        "18226670",
+        "34151439",
+        "30212395",
+        "34369424",
+        "17880953",
+        "36305827"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "r9-propofol-focus": {
+      "query": "\"propofol\"[tiab] AND (midazolam[ti] OR fentanyl[ti] OR remifentanil[ti] OR lidocaine[ti] OR ketamine[ti]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR disposition[ti] OR effect*[ti] OR absorption[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "27088998",
+        "21824836",
+        "18502357",
+        "29952995",
+        "19672187",
+        "28712185",
+        "8110570",
+        "7976143",
+        "29952641",
+        "9257202",
+        "30864076",
+        "15260082",
+        "30307663",
+        "22117982",
+        "27696490",
+        "32127848",
+        "30021625",
+        "29722285"
+      ],
+      "total": 638,
+      "warnings": []
+    },
+    "r9-propofol": {
+      "query": "\"propofol\"[ti] AND (remifentanil[tiab] OR fentanyl[tiab] OR midazolam[tiab] OR ketamine[tiab] OR alfentanil[tiab] OR dexmedetomidine[tiab] OR lidocaine[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "40388916",
+        "22436955",
+        "8602658",
+        "30406275",
+        "28489797",
+        "32632937",
+        "8969394",
+        "31124948",
+        "30394065",
+        "29315660",
+        "16487218",
+        "36029704",
+        "21688030",
+        "24611449",
+        "30307663",
+        "22956531",
+        "9229987",
+        "30864076",
+        "20299348",
+        "8669668"
+      ],
+      "total": 349,
+      "warnings": []
+    },
+    "r9-estradiol": {
+      "query": "\"estradiol\"[ti] AND (rifampin[tiab] OR carbamazepine[tiab] OR phenytoin[tiab] OR ketoconazole[tiab] OR ritonavir[tiab] OR lamotrigine[tiab] OR efavirenz[tiab] OR nevirapine[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "18672535",
+        "11981363",
+        "30168175",
+        "27273461",
+        "29246152",
+        "22445438",
+        "12736515",
+        "26990825",
+        "21356585",
+        "17284510",
+        "21447864",
+        "24997757",
+        "16146436",
+        "26271371",
+        "12681003",
+        "21447863",
+        "22815312",
+        "15560889",
+        "15516735",
+        "19546240"
+      ],
+      "total": 23,
+      "warnings": []
+    },
+    "r9-sulfamethoxazole": {
+      "query": "\"sulfamethoxazole\"[ti] AND (trimethoprim[tiab] OR methotrexate[tiab] OR phenytoin[tiab] OR warfarin[tiab] OR digoxin[tiab] OR rifampin[tiab] OR fluconazole[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "39148353",
+        "41284296",
+        "6981173",
+        "1039907",
+        "29084742",
+        "33903114",
+        "27067336",
+        "8653996",
+        "3498863",
+        "6335381",
+        "17472824",
+        "1137830",
+        "883811",
+        "30840200",
+        "28417267",
+        "39978372",
+        "32378219",
+        "7051244",
+        "38382007",
+        "33832848"
+      ],
+      "total": 179,
+      "warnings": []
+    },
+    "r9-vancomycin": {
+      "query": "\"vancomycin\"[ti] AND (gentamicin[tiab] OR amikacin[tiab] OR piperacillin[tiab] OR cefepime[tiab] OR meropenem[tiab] OR furosemide[tiab] OR rifampin[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "31228434",
+        "27895019",
+        "34918959",
+        "25526750",
+        "22463708",
+        "15980344",
+        "33466764",
+        "30242495",
+        "18955527",
+        "8157038",
+        "9758317",
+        "32199609",
+        "18789586",
+        "30280456",
+        "16433871",
+        "40186104",
+        "35994070",
+        "29262848",
+        "33617641",
+        "26449335"
+      ],
+      "total": 91,
+      "warnings": []
+    },
+    "r9-doxorubicin": {
+      "query": "\"doxorubicin\"[ti] AND (paclitaxel[tiab] OR docetaxel[tiab] OR cyclosporine[tiab] OR trastuzumab[tiab] OR dexrazoxane[tiab] OR verapamil[tiab] OR valspodar[tiab] OR sorafenib[tiab]) AND (interaction*[tiab] OR clearance[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR crossover[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "40936044",
+        "19204201",
+        "30534690",
+        "9935183",
+        "15942626",
+        "28627436",
+        "31053405",
+        "30243090",
+        "1433357",
+        "29565091",
+        "16419071",
+        "32652877",
+        "8797592",
+        "30551427",
+        "15166622",
+        "26668251",
+        "21811816",
+        "16126736",
+        "7913721",
+        "11350887"
+      ],
+      "total": 148,
+      "warnings": []
+    },
+    "r8-doxycycline": {
+      "query": "doxycycline[ti] AND (iron[tiab] OR calcium[tiab] OR antacid*[tiab] OR magnesium[tiab] OR aluminum[tiab] OR bismuth[tiab] OR rifampicin[tiab] OR phenytoin[tiab] OR carbamazepine[tiab]) AND (interaction*[tiab] OR exposure[tiab] OR pharmacokinetic*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab] OR clearance[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 25,
+      "pmids": [
+        "17876778",
+        "27127066",
+        "32041718",
+        "11009140",
+        "23577622",
+        "23253834",
+        "34151761",
+        "37656248",
+        "34547423",
+        "33921053",
+        "10466909",
+        "32802622",
+        "21934693",
+        "8039533",
+        "15665254",
+        "22564841",
+        "24012766",
+        "4600204",
+        "17446287",
+        "35190913",
+        "2610502",
+        "24983832",
+        "40728410",
+        "22799755",
+        "6475671"
+      ],
+      "total": 42,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "16928786": {
+      "pmid": "16928786",
+      "title": "Lack of dose-dependent effects of itraconazole on the pharmacokinetic interaction with fexofenadine.",
+      "year": "2006",
+      "doi": "10.1124/dmd.106.011023",
+      "abstract_sha256": "27631946f654a09d71f30bd463a4f6de7731bd72c22713fd3614f5d0bd1c0117"
+    },
+    "19855315": {
+      "pmid": "19855315",
+      "title": "Effects of the P-glycoprotein inducer carbamazepine on fexofenadine pharmacokinetics.",
+      "year": "2009",
+      "doi": "10.1097/FTD.0b013e3181bf7db6",
+      "abstract_sha256": "50133ca84d7fa2e05da25e28b9408833dc589c9a69e0048db6ea493c2d461467"
+    },
+    "10444240": {
+      "pmid": "10444240",
+      "title": "Cardiovascular safety of fexofenadine HCl.",
+      "year": "1999",
+      "doi": "10.1046/j.1365-2222.1999.0290s3212.x",
+      "abstract_sha256": "ff78cc9fb3019a24d3dc583c5b2ec298141554fde06abced32e1ce47dbb34f2f"
+    },
+    "11304901": {
+      "pmid": "11304901",
+      "title": "Effect of venlafaxine versus fluoxetine on metabolism of dextromethorphan, a CYP2D6 probe.",
+      "year": "2001",
+      "doi": "10.1177/00912700122010159",
+      "abstract_sha256": "66a717a037fd39f54b4ec0778255a7e847e9228dea52849e298bb0fb9eba110d"
+    },
+    "9757149": {
+      "pmid": "9757149",
+      "title": "Effect of fluvoxamine therapy on the activities of CYP1A2, CYP2D6, and CYP3A as determined by phenotyping.",
+      "year": "1998",
+      "doi": "10.1016/S0009-9236(98)90174-6",
+      "abstract_sha256": "1606987de906267dc869401452b13b315233dd92f9e89762fa9d1876ef141aec"
+    },
+    "7593709": {
+      "pmid": "7593709",
+      "title": "Pharmacokinetics of dextromethorphan and metabolites in humans: influence of the CYP2D6 phenotype and quinidine inhibition.",
+      "year": "1995",
+      "doi": "10.1097/00004714-199508000-00005",
+      "abstract_sha256": "5fe99084ed26aff0b3d2b7b4dff18d6422ac164a71671050049305016d297754"
+    },
+    "1646724": {
+      "pmid": "1646724",
+      "title": "Differential effects of sodium bicarbonate and aluminium hydroxide on the absorption and activity of glipizide.",
+      "year": "1991",
+      "doi": "10.1007/BF00265848",
+      "abstract_sha256": "855f125e2ac7c1583ae55f7d9f3f4e16ac587f54fafeaddeafb057da145dfa5d"
+    },
+    "922417": {
+      "pmid": "922417",
+      "title": "Effect of sodium bicarbonate on aspirin-induced damage and potential difference changes in human gastric mucosa.",
+      "year": "1977",
+      "doi": "10.1136/bmj.2.6094.1052",
+      "abstract_sha256": "abcab93aa692435aedc60c5fbb4c50722b825ee21f50f3f7852d91cad8377d21",
+      "pmcid": "PMC1631808"
+    },
+    "3838321": {
+      "pmid": "3838321",
+      "title": "Absorption of minocycline hydrochloride and tetracycline hydrochloride. Effect of food, milk, and iron.",
+      "year": "1985",
+      "doi": "10.1016/s0190-9622(85)80041-4",
+      "abstract_sha256": "af511b79069ec70558720978f25a52c8b3002bac903850df7058d341f985f28c"
+    },
+    "6509877": {
+      "pmid": "6509877",
+      "title": "Bioavailability of pseudoephedrine and triprolidine from combination and single-ingredient products.",
+      "year": "1984",
+      "doi": null,
+      "abstract_sha256": "03643be2129182a731f7602eb7581ba7c61c1ab47bb728ccce656ac91ac9c1f5"
+    },
+    "35609024": {
+      "pmid": "35609024",
+      "title": "Evaluation of pharmacokinetic interactions of amoxicillin with ranitidine in healthy human volunteers of Karachi, Pakistan.",
+      "year": "2022",
+      "doi": "10.1371/journal.pone.0267791",
+      "abstract_sha256": "4429bb623470847283e61e212355ba9192ae9e398c6bc5b9275a92a004ad609c",
+      "pmcid": "PMC9128966"
+    },
+    "10932486": {
+      "pmid": "10932486",
+      "title": "Effect of omeprazole on gastric mucosa and serum levels of amoxicillin in patients with non-ulcer dyspepsia.",
+      "year": "2000",
+      "doi": null,
+      "abstract_sha256": "46622a98c17417940048174327384f496340c1d15ed722b70d5ce5f2715704b9"
+    },
+    "8690200": {
+      "pmid": "8690200",
+      "title": "Effect of omeprazole on the distribution of metronidazole, amoxicillin, and clarithromycin in human gastric juice.",
+      "year": "1996",
+      "doi": "10.1053/gast.1996.v111.pm8690200",
+      "abstract_sha256": "3127f4a876e50a5f9ac7ae0986832752f11a6db9a15b805f0acb913bc6b5682a"
+    },
+    "2617209": {
+      "pmid": "2617209",
+      "title": "Pharmacokinetic comparison of two models of endocarditis prophylaxis with amoxycillin.",
+      "year": "1989",
+      "doi": "10.3109/00365548909021696",
+      "abstract_sha256": "2fec8ac317c52b4db4c649b99e1e0c8c619c43e43d66a40c00a0fc73796b8c2b"
+    },
+    "10400846": {
+      "pmid": "10400846",
+      "title": "The efficacy and safety of fexofenadine HCl and pseudoephedrine, alone and in combination, in seasonal allergic rhinitis.",
+      "year": "1999",
+      "doi": "10.1016/s0091-6749(99)70120-x",
+      "abstract_sha256": "ad46a840a6548fb5686a8c73c68c51844e18facf490df6e6c7895c11a8abb309"
+    },
+    "7819028": {
+      "pmid": "7819028",
+      "title": "Pharmacokinetics of doxorubicin co-administered with high-dose verapamil.",
+      "year": "1995",
+      "doi": "10.1038/bjc.1995.27",
+      "abstract_sha256": "4300f7fec93c1103afd5b8fde6a2ea6d3af99743d41272583907ad5883fb805c",
+      "pmcid": "PMC2033454"
+    },
+    "8039111": {
+      "pmid": "8039111",
+      "title": "The effects of cyclosporine on the pharmacokinetics of doxorubicin in patients with small cell lung cancer.",
+      "year": "1994",
+      "doi": "10.1002/1097-0142(19940801)74:3<834::aid-cncr2820740308>3.0.co;2-9",
+      "abstract_sha256": "1ccb9d815be06cbe75549a57ca0974bb6ab6a0c9b48d1da541802d53abaceda4"
+    },
+    "8874332": {
+      "pmid": "8874332",
+      "title": "Sequence-dependent alteration of doxorubicin pharmacokinetics by paclitaxel in a phase I study of paclitaxel and doxorubicin in patients with metastatic breast cancer.",
+      "year": "1996",
+      "doi": "10.1200/JCO.1996.14.10.2713",
+      "abstract_sha256": "106ed6be053649723077171ca66438ba15a0a78d30dab516b12c90b92ce97e16"
+    },
+    "15247354": {
+      "pmid": "15247354",
+      "title": "The effect of dexrazoxane on myocardial injury in doxorubicin-treated children with acute lymphoblastic leukemia.",
+      "year": "2004",
+      "doi": "10.1056/NEJMoa035153",
+      "abstract_sha256": "26e058cadf757e46bd0785a216bd77ad8c9b823104173aa68eb7555883d4e0da"
+    },
+    "22245954": {
+      "pmid": "22245954",
+      "title": "The effect of aprepitant and race on the pharmacokinetics of cyclophosphamide in breast cancer patients.",
+      "year": "2012",
+      "doi": "10.1007/s00280-011-1815-5",
+      "abstract_sha256": "8c0d87ac46cfe3c0b10bdee2ed95ac2df7b6cd78874d96a9976734ce18714c1a"
+    },
+    "9788577": {
+      "pmid": "9788577",
+      "title": "Pharmacokinetic interaction between ondansetron and cyclophosphamide during high-dose chemotherapy for breast cancer.",
+      "year": "1998",
+      "doi": "10.1007/s002800050851",
+      "abstract_sha256": "394fcb71beb23b95374f189a3107e3e52461a1a72525687b0f811c08df0217d4"
+    },
+    "9272412": {
+      "pmid": "9272412",
+      "title": "Itraconazole moderately increases serum concentrations of oxybutynin but does not affect those of the active metabolite.",
+      "year": "1997",
+      "doi": "10.1007/s002280050309",
+      "abstract_sha256": "3220cadd5844ac3befafc70133f6017288131ee9c95e528904c7519b7d2c79e5"
+    },
+    "16027408": {
+      "pmid": "16027408",
+      "title": "Effect of the proton pump inhibitor omeprazole on the pharmacokinetics of extended-release formulations of oxybutynin and tolterodine.",
+      "year": "2005",
+      "doi": "10.1177/0091270005278055",
+      "abstract_sha256": "3a5bf7765d3d23b19d9ec742bd6d65cd2641da904a3e6d6cf689b8113b86b934"
+    },
+    "2601986": {
+      "pmid": "2601986",
+      "title": "The effect of verapamil on the treatment of detrusor hyperreflexia in the spinal cord injured population.",
+      "year": "1989",
+      "doi": "10.1038/sc.1989.56",
+      "abstract_sha256": "c87a0e7d770bf5884100e7cb34843b9c1f8df862d0ff6516472c9268bd552f44"
+    },
+    "1734637": {
+      "pmid": "1734637",
+      "title": "Enhancement of the efficacy of isosorbide dinitrate by captopril in stable angina pectoris.",
+      "year": "1992",
+      "doi": "10.1016/0002-9149(92)90222-k",
+      "abstract_sha256": "800cfb8d4a02370a72a3554a80dcd2cacff9cb4237f0049d046a3229d303b17f"
+    },
+    "8359793": {
+      "pmid": "8359793",
+      "title": "Propranolol compared with propranolol plus isosorbide dinitrate in portal-hypertensive patients: long-term hemodynamic and renal effects.",
+      "year": "1993",
+      "doi": null,
+      "abstract_sha256": "37aa7ee59cbebbdd6c8c6cce37b718f834ad6a87c5c01e177dbdbb1c0335ce4c"
+    },
+    "2200253": {
+      "pmid": "2200253",
+      "title": "Nifedipine and isosorbide dinitrate alone and in combination for patients with chronic stable angina: a double-blind crossover study.",
+      "year": "1990",
+      "doi": "10.1016/0002-8703(90)90073-7",
+      "abstract_sha256": "aec2fa6323d4ee1c73a35ea8702e08e0d8586ff082331e66f674c34e9ddf1f36"
+    },
+    "10898408": {
+      "pmid": "10898408",
+      "title": "Sildenafil citrate potentiates the hypotensive effects of nitric oxide donor drugs in male patients with stable angina.",
+      "year": "2000",
+      "doi": "10.1016/s0735-1097(00)00705-1",
+      "abstract_sha256": "124db1bb775573ba5e84656eed00150a87f350be000f1f09dd2af72e9cae6045"
+    },
+    "21130977": {
+      "pmid": "21130977",
+      "title": "Single-dose effects of isosorbide mononitrate alone or in combination with losartan on central blood pressure.",
+      "year": "2010",
+      "doi": "10.1016/j.jash.2010.10.004",
+      "abstract_sha256": "d5c9e49824afa1640e02429dbbf157c0f0d2b07ca6f1e32dc5509f52e0989316"
+    },
+    "1681355": {
+      "pmid": "1681355",
+      "title": "Efficacy of nifedipine and isosorbide mononitrate in combination with atenolol in stable angina.",
+      "year": "1991",
+      "doi": "10.1016/0140-6736(91)91900-f",
+      "abstract_sha256": "b06f586bf426214a4ba0719599c7d3d94646aad06ad88886103dde6f87abe8ee"
+    },
+    "19659504": {
+      "pmid": "19659504",
+      "title": "Pharmacokinetics and safety of olmesartan medoxomil in combination with either amlodipine or atenolol compared to respective monotherapies in healthy subjects.",
+      "year": "2009",
+      "doi": "10.1111/j.1472-8206.2009.00720.x",
+      "abstract_sha256": "8b7a401c6fb83c4632f38506632bd1df3994c4c8b198eb931b2a09ac5bbefa85"
+    },
+    "24472401": {
+      "pmid": "24472401",
+      "title": "Pharmacokinetics and tolerability of olmesartan medoxomil plus hydrochlorothiazide combination in healthy Chinese subjects: drug-drug interaction, bioequivalence, and accumulation.",
+      "year": "2014",
+      "doi": "10.5414/CP202007",
+      "abstract_sha256": "73800fa9cb6a38388fa39c0b7f490272f6700c14392edc9371cc271d5e723d0a"
+    },
+    "24019110": {
+      "pmid": "24019110",
+      "title": "The effects of colesevelam HCl on the single-dose pharmacokinetics of glimepiride, extended-release glipizide, and olmesartan medoxomil.",
+      "year": "2014",
+      "doi": "10.1002/jcph.180",
+      "abstract_sha256": "45a53f762289618083a0e6e5e8cfa7178d9267389e546822e1a127d953f461ae"
+    },
+    "36305827": {
+      "pmid": "36305827",
+      "title": "Interaction of Depot Medroxyprogesterone Acetate and Tenofovir Disoproxil Fumarate/Emtricitabine on Peripheral Blood Mononuclear Cells and Cervical Tissue Susceptibility to HIV Infection and Pharmacokinetics.",
+      "year": "2023",
+      "doi": "10.1097/QAI.0000000000003113",
+      "abstract_sha256": "06c56edb89cf013874f8561c1cffc5e95cb93c9b1d59380efc9233afaaddec7c",
+      "pmcid": "PMC9742287"
+    },
+    "17192768": {
+      "pmid": "17192768",
+      "title": "Depo-medroxyprogesterone in women on antiretroviral therapy: effective contraception and lack of clinically significant interactions.",
+      "year": "2007",
+      "doi": "10.1038/sj.clpt.6100040",
+      "abstract_sha256": "4cce15eba9c69c19afe486d5bad42098c6b3fd1f364624119527987375048503"
+    },
+    "7976143": {
+      "pmid": "7976143",
+      "title": "Effects of fentanyl or alfentanil as supplement to propofol anaesthesia for termination of pregnancy.",
+      "year": "1994",
+      "doi": "10.1111/j.1399-6576.1994.tb03949.x",
+      "abstract_sha256": "5a9cc437b8af39a4aef24cae1bbb753277354a2222942c9bfec36a97b2f65a60"
+    },
+    "28712185": {
+      "pmid": "28712185",
+      "title": "Effect Of Midazolam Premedication On Doses Of Propofol For Laryngeal Mask Airway Insertion In Children.",
+      "year": "2017",
+      "doi": null,
+      "abstract_sha256": "87dd61b2ab31d436ded711261eb66853983713e7e659556d96a4522707d58bed"
+    },
+    "30406275": {
+      "pmid": "30406275",
+      "title": "Propofol-sparing effect of different concentrations of dexmedetomidine : Comparison of gender differences.",
+      "year": "2019",
+      "doi": "10.1007/s00101-018-0506-6",
+      "abstract_sha256": "3e7b36990dfa44983711c9e36bafcb39263489c167f2880ad27ddb5c2b4232ae",
+      "pmcid": "PMC6342900"
+    },
+    "22445438": {
+      "pmid": "22445438",
+      "title": "Evaluation of the effects of rifampicin, ketoconazole and erythromycin on the steady-state pharmacokinetics of the components of a novel oral contraceptive containing estradiol valerate and dienogest in healthy postmenopausal women.",
+      "year": "2012",
+      "doi": "10.1016/j.contraception.2012.01.010",
+      "abstract_sha256": "fb762d491c06bfc6a87822ed247ad066af5fda5655d5715d1c5fc112f86de228"
+    },
+    "8653996": {
+      "pmid": "8653996",
+      "title": "Inhibition of sulfamethoxazole hydroxylamine formation by fluconazole in human liver microsomes and healthy volunteers.",
+      "year": "1996",
+      "doi": "10.1016/S0009-9236(96)80011-7",
+      "abstract_sha256": "3aaf222d154cb771512ec9b39d05ace2b416360ffb982c1eb0025721acdaeaa7"
+    },
+    "27895019": {
+      "pmid": "27895019",
+      "title": "Nephrotoxicity during Vancomycin Therapy in Combination with Piperacillin-Tazobactam or Cefepime.",
+      "year": "2017",
+      "doi": "10.1128/AAC.02089-16",
+      "abstract_sha256": "775d508f6f23aabb1b4d2a57a567a7858511e729620da47fd9ebb290fd17dece",
+      "pmcid": "PMC5278703"
+    },
+    "15942626": {
+      "pmid": "15942626",
+      "title": "Phase I study of pegylated liposomal doxorubicin and the multidrug-resistance modulator, valspodar.",
+      "year": "2005",
+      "doi": "10.1038/sj.bjc.6602653",
+      "abstract_sha256": "dcba0dc86d2f5a4889a25bb510654829bf720eaa817a6e460ec3d5c9dce94372",
+      "pmcid": "PMC2361488"
+    },
+    "14749894": {
+      "pmid": "14749894",
+      "title": "Interaction pharmacokinetics of pegylated liposomal doxorubicin (Caelyx) on coadministration with paclitaxel or docetaxel.",
+      "year": "2004",
+      "doi": "10.1007/s00280-003-0750-5",
+      "abstract_sha256": "4693f90283432f140d779d32071584296cd28bc0b06f6cf444e1fcbd4fabcf5d"
+    },
+    "2610502": {
+      "pmid": "2610502",
+      "title": "Influence of ranitidine, pirenzepine, and aluminum magnesium hydroxide on the bioavailability of various antibiotics, including amoxicillin, cephalexin, doxycycline, and amoxicillin-clavulanic acid.",
+      "year": "1989",
+      "doi": "10.1128/AAC.33.11.1901",
+      "abstract_sha256": "35f217521c0905667cb93c1c2556c9c4597d0d75985e16ef02f147345784946c",
+      "pmcid": "PMC172785"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "itraconazole",
+        "fexofenadine hydrochloride"
+      ],
+      "searches": [
+        "r9-fexofenadine"
+      ],
+      "findings": [
+        {
+          "pmid": "16928786",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "fexofenadine total exposure by simultaneous dose",
+          "direction": "increased",
+          "observation": "11 名健康人隨機四期交叉，鹽酸 fexofenadine 60 mg 同服 itraconazole 50、100 或 200 mg。AUC∞ 由 1701 增至 3554、4308、4107 ng·h/mL。三劑量間差異不顯著，腸道抑制飽和為作者假說。",
+          "pathways": [],
+          "measurements": {
+            "n": 11.0,
+            "auc_alone": 1701.0,
+            "auc_50mg": 3554.0,
+            "auc_100mg": 4308.0,
+            "auc_200mg": 4107.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "carbamazepine",
+        "fexofenadine hydrochloride"
+      ],
+      "searches": [
+        "r9-fexofenadine"
+      ],
+      "findings": [
+        {
+          "pmid": "19855315",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "fexofenadine exposure after induction",
+          "direction": "decreased",
+          "observation": "12 名健康日本人隨機開放兩期。carbamazepine 100 mg 每日三次七天，第七天併鹽酸 fexofenadine 60 mg。峰值 176.6 降至 103.2 ng/mL，AUC 均值 1058.4 降至 604.8。腎清除率未變，可能有腸道 P-gp 誘導。",
+          "pathways": [
+            "ABCB1"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "cmax_before": 176.6,
+            "cmax_after": 103.2,
+            "auc_before": 1058.4,
+            "auc_after": 604.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "erythromycin",
+        "fexofenadine hydrochloride"
+      ],
+      "searches": [
+        "r9-fexofenadine"
+      ],
+      "findings": [
+        {
+          "pmid": "10444240",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "corrected QT interval at steady state",
+          "direction": "no_significant_change",
+          "observation": "健康志願者交互作用研究，鹽酸 fexofenadine 120 mg 每日兩次併 erythromycin 500 mg 每日 3 次。6.5 天至穩態後未見 QTc 顯著增加。限心電圖指標，不能據此排除藥動影響或罕見事件。",
+          "pathways": [],
+          "measurements": {
+            "fexofenadine_mg": 120.0,
+            "partner_mg": 500.0,
+            "partner_times_daily": 3.0,
+            "days": 6.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketoconazole",
+        "fexofenadine hydrochloride"
+      ],
+      "searches": [
+        "r9-fexofenadine"
+      ],
+      "findings": [
+        {
+          "pmid": "10444240",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "corrected QT interval at steady state",
+          "direction": "no_significant_change",
+          "observation": "健康志願者交互作用研究，鹽酸 fexofenadine 120 mg 每日兩次併 ketoconazole 400 mg 每日 1 次。6.5 天至穩態後未見 QTc 顯著增加。限心電圖指標，不能據此排除藥動影響或罕見事件。",
+          "pathways": [],
+          "measurements": {
+            "fexofenadine_mg": 120.0,
+            "partner_mg": 400.0,
+            "partner_times_daily": 1.0,
+            "days": 6.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluoxetine",
+        "dextromethorphan"
+      ],
+      "searches": [
+        "r9-dextromethorphan-focus"
+      ],
+      "findings": [
+        {
+          "pmid": "11304901",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "urinary parent to dextrorphan ratio",
+          "direction": "increased",
+          "observation": "28 名 CYP2D6 快速代謝者分兩組，26 人完成。fluoxetine 每日 20 mg，尿中原形藥與 dextrorphan 比值於第 7、28 天分別為基線 9.1、17.1 倍。停藥兩週仍有抑制，不能換算血中暴露倍數。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "completed_total": 26.0,
+            "day7_ratio_fold": 9.1,
+            "day28_ratio_fold": 17.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "venlafaxine",
+        "dextromethorphan"
+      ],
+      "searches": [
+        "r9-dextromethorphan-focus"
+      ],
+      "findings": [
+        {
+          "pmid": "11304901",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "urinary parent to dextrorphan ratio",
+          "direction": "increased",
+          "observation": "兩組共 26 人完成。venlafaxine 37.5 mg 每日兩次七天後改 75 mg 每日兩次，尿中原形藥與 dextrorphan 比值於第 7、28 天分別為基線 1.2、2.1 倍。對 CYP2D6 的抑制較 fluoxetine 弱。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "completed_total": 26.0,
+            "day7_ratio_fold": 1.2,
+            "day28_ratio_fold": 2.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluvoxamine",
+        "dextromethorphan"
+      ],
+      "searches": [
+        "r9-dextromethorphan-focus"
+      ],
+      "findings": [
+        {
+          "pmid": "9757149",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "urinary CYP2D6 probe ratio",
+          "direction": "increased",
+          "observation": "十男十女重複表型研究。口服 dextromethorphan 30 mg，第四個月或週期合用 fluvoxamine 每日 150 mg，CYP2D6 尿中莫耳比均值 0.00780 升至 0.0153，提示代謝受抑。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "n": 20.0,
+            "before_ratio": 0.0078,
+            "combined_ratio": 0.0153
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "quinidine",
+        "dextromethorphan"
+      ],
+      "searches": [
+        "r9-dextromethorphan"
+      ],
+      "findings": [
+        {
+          "pmid": "7593709",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "parent exposure and dextrorphan formation",
+          "direction": "mixed",
+          "observation": "五名快速代謝者口服 dextromethorphan HBr 30 mg，先用 quinidine 100 mg 後代謝物生成減少，原形藥由測不到轉為可測，半衰期 16.4 小時。另四名慢代謝者的 29.5 小時不可當成併用對照。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "extensive_n": 5.0,
+            "quinidine_mg": 100.0,
+            "combined_half_life_h": 16.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sodium bicarbonate",
+        "glipizide"
+      ],
+      "searches": [
+        "r9-sodium-bicarbonate-focus"
+      ],
+      "findings": [
+        {
+          "pmid": "1646724",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "early glipizide exposure and glucose fall",
+          "direction": "increased",
+          "observation": "健康人空腹交叉，glipizide 5 mg 與碳酸氫鈉 3 g 同服。前半、第一、前兩小時累積 AUC 分別為水對照的 6、4、2 倍，達峰時間 2.5 降至 1 小時，血糖最大降幅增加 50%。總 AUC 未見顯著改變。",
+          "pathways": [],
+          "measurements": {
+            "glipizide_mg": 5.0,
+            "early_30min_fold": 6.0,
+            "early_60min_fold": 4.0,
+            "early_120min_fold": 2.0,
+            "max_glucose_fall_increase_pct": 50.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aluminum hydroxide",
+        "glipizide"
+      ],
+      "searches": [
+        "r9-sodium-bicarbonate-focus"
+      ],
+      "findings": [
+        {
+          "pmid": "1646724",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "glipizide absorption and glucose response",
+          "direction": "no_significant_change",
+          "observation": "另一健康人隨機交叉試驗，空腹 glipizide 5 mg 與水或氫氧化鋁 1 g 同服，未見吸收速率、程度及血糖反應顯著改變。不能外推其他制酸劑。",
+          "pathways": [],
+          "measurements": {
+            "glipizide_mg": 5.0,
+            "aluminum_hydroxide_mg": 1000.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sodium bicarbonate",
+        "aspirin"
+      ],
+      "searches": [
+        "r9-sodium-bicarbonate-focus"
+      ],
+      "findings": [
+        {
+          "pmid": "922417",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "acute microscopic gastric injury",
+          "direction": "decreased",
+          "observation": "15 名健康人胃內灌注 aspirin 600 mg。十分鐘後以生理食鹽水或碳酸氫鈉為介質時，表面細胞受損比例分別為 20% 及 3.4%。僅為短期局部活檢，不能推論長期出血或腸溶劑型。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "minutes": 10.0,
+            "saline_cell_pct": 20.0,
+            "bicarbonate_cell_pct": 3.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ferrous sulfate",
+        "minocycline"
+      ],
+      "searches": [
+        "r9-minocycline-focus"
+      ],
+      "findings": [
+        {
+          "pmid": "3838321",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "absorption with ferrous sulfate",
+          "direction": "decreased",
+          "observation": "兩組各八名志願者比較口服水、牛奶、膳食或硫酸亞鐵 300 mg。鹽酸 minocycline 與鐵鹽同用吸收減少 77%。勿套用同文 tetracycline 的 81%。",
+          "pathways": [],
+          "measurements": {
+            "group_n": 8.0,
+            "ferrous_sulfate_mg": 300.0,
+            "absorption_drop_pct": 77.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "triprolidine",
+        "pseudoephedrine hcl"
+      ],
+      "searches": [
+        "r9-pseudoephedrine"
+      ],
+      "findings": [
+        {
+          "pmid": "6509877",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "pseudoephedrine bioavailability from single and combined formulations",
+          "direction": "no_significant_change",
+          "observation": "健康男性四期隨機交叉，19 人納入分析、16 人資料完整。比較鹽酸 pseudoephedrine 單方與併鹽酸 triprolidine 複方錠或糖漿。峰值、達峰時間、AUC 與表觀清除率均未見顯著差異。劑型無法完全分離。",
+          "pathways": [],
+          "measurements": {
+            "analyzed_n": 19.0,
+            "complete_n": 16.0,
+            "hours": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ranitidine",
+        "amoxicillin"
+      ],
+      "searches": [
+        "r9-amoxicillin"
+      ],
+      "findings": [
+        {
+          "pmid": "35609024",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "amoxicillin peak plasma level",
+          "direction": "decreased",
+          "observation": "健康男性單次兩期交叉，amoxicillin 250 mg 膠囊有無合併 ranitidine，採血十小時。峰值降低，比值 90% CI 0.687 至 0.743。未驗證錯開多久或臨床效果。",
+          "pathways": [],
+          "measurements": {
+            "amoxicillin_mg": 250.0,
+            "lower90": 0.687,
+            "upper90": 0.743,
+            "sampling_h": 10.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "omeprazole",
+        "amoxicillin"
+      ],
+      "searches": [
+        "r9-amoxicillin"
+      ],
+      "findings": [
+        {
+          "pmid": "10932486",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral amoxicillin serum and mucosal concentrations",
+          "direction": "no_significant_change",
+          "observation": "12 名非潰瘍性消化不良患者盲性交叉，安慰劑或 omeprazole 各一週，洗除一週。口服 amoxicillin 後 90 分鐘胃竇黏膜濃度及血清藥動差異未達顯著。AUC₀₋₆ 40.79 對 38.75 µg·h/mL。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "mucosa_min": 90.0,
+            "auc_placebo": 40.79,
+            "auc_combined": 38.75
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "omeprazole",
+        "metronidazole"
+      ],
+      "searches": [
+        "r9-amoxicillin"
+      ],
+      "findings": [
+        {
+          "pmid": "8690200",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "gastric juice peak after intravenous metronidazole",
+          "direction": "decreased",
+          "observation": "24 名男性分三種抗生素，每種八人。靜注 metronidazole 後併 omeprazole 相對安慰劑，胃液峰值由 33.6 降至 8.3 mg/L，唾液濃度反而增加。可能與胃酸分泌降低有關，非全身暴露。",
+          "pathways": [],
+          "measurements": {
+            "arm_n": 8.0,
+            "placebo_mg_l": 33.6,
+            "combined_mg_l": 8.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "probenecid",
+        "amoxicillin"
+      ],
+      "searches": [
+        "r9-amoxicillin-renal"
+      ],
+      "findings": [
+        {
+          "pmid": "2617209",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "amoxicillin total exposure",
+          "direction": "increased",
+          "observation": "12 名健康人單次口服 amoxicillin 1 g，併 probenecid 1 g 時 AUC 為單用 1 g 的兩倍。與另組單用 amoxicillin 3 g 的比較基準不同，不能據此判定預防療效。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "amoxicillin_mg": 1000.0,
+            "probenecid_mg": 1000.0,
+            "auc_ratio": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pseudoephedrine hcl",
+        "fexofenadine hydrochloride"
+      ],
+      "searches": [
+        "r9-pseudoephedrine-hcl"
+      ],
+      "findings": [
+        {
+          "pmid": "10400846",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "symptom relief in seasonal allergic rhinitis",
+          "direction": "increased",
+          "observation": "651 名豚草過敏患者雙盲隨機。兩週每日兩次鹽酸 fexofenadine 60 mg 加緩釋鹽酸 pseudoephedrine 120 mg。合用較前者單用改善鼻塞、較後者單用改善組織胺相關症狀，不證實藥動改變或超相加作用。",
+          "pathways": [],
+          "measurements": {
+            "n": 651.0,
+            "weeks": 2.0,
+            "fexofenadine_hcl_mg": 60.0,
+            "pseudoephedrine_hcl_mg": 120.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "verapamil",
+        "doxorubicin"
+      ],
+      "searches": [
+        "r9-doxo-sequence"
+      ],
+      "findings": [
+        {
+          "pmid": "7819028",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "doxorubicin steady-state concentration and clearance",
+          "direction": "no_significant_change",
+          "observation": "17 名難治晚期腫瘤患者併用不同濃度高劑量 verapamil。與文獻單用 doxorubicin 相較，穩態濃度、全身清除率及尿排出量未見顯著差異，缺同人單藥對照。",
+          "pathways": [],
+          "measurements": {
+            "n": 17.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cyclosporine",
+        "doxorubicin"
+      ],
+      "searches": [
+        "r9-doxo-sequence"
+      ],
+      "findings": [
+        {
+          "pmid": "8039111",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "doxorubicin and doxorubicinol exposure",
+          "direction": "increased",
+          "observation": "八名小細胞肺癌患者先後兩療程皆用 cyclophosphamide 與 vincristine。加入高劑量 cyclosporine 後 doxorubicin 與 doxorubicinol 的 AUC₀₋₃₆ 各增加 48% 與 443%，原形藥清除率降低 37%。P-gp 及代謝抑制為可能原因。",
+          "pathways": [
+            "ABCB1"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "parent_auc_increase_pct": 48.0,
+            "metabolite_auc_increase_pct": 443.0,
+            "clearance_drop_pct": 37.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "paclitaxel",
+        "doxorubicin"
+      ],
+      "searches": [
+        "r9-doxo-sequence"
+      ],
+      "findings": [
+        {
+          "pmid": "8874332",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "doxorubicin peak by infusion sequence",
+          "direction": "increased",
+          "observation": "十名轉移性乳癌患者兩療程互換順序，八人藥動取樣完整。paclitaxel 125 mg/m² 輸注 24 小時在 doxorubicin 48 mg/m² 輸注 48 小時之前，相對相反順序，後者輸注末濃度高 70%，清除率低 32%，黏膜及血液毒性較重。無單藥組。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "pk_n": 8.0,
+            "peak_increase_pct": 70.0,
+            "clearance_drop_pct": 32.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dexrazoxane",
+        "doxorubicin"
+      ],
+      "searches": [
+        "r9-doxorubicin-focus"
+      ],
+      "findings": [
+        {
+          "pmid": "15247354",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "troponin T elevation during pediatric leukemia therapy",
+          "direction": "decreased",
+          "observation": "兒童急性淋巴性白血病隨機試驗，206 人中 158 人有連續檢測。每三週 doxorubicin 30 mg/m² 共十次，事先給 dexrazoxane 300 mg/m² 者心肌肌鈣蛋白 T 高於 0.01 ng/mL 比例由 50% 降至 21%。限生物標記，不推估長期心衰竭。",
+          "pathways": [],
+          "measurements": {
+            "randomized_n": 206.0,
+            "measured_n": 158.0,
+            "alone_pct": 50.0,
+            "combined_pct": 21.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aprepitant",
+        "cyclophosphamide"
+      ],
+      "searches": [
+        "r9-cyclophosphamide"
+      ],
+      "findings": [
+        {
+          "pmid": "22245954",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "parent and metabolite exposure with aprepitant",
+          "direction": "mixed",
+          "observation": "18 名乳癌患者隨機雙盲交叉，同用 doxorubicin 60 mg/m² 和 cyclophosphamide 600 mg/m²。相對安慰劑，aprepitant 下原形藥、活性 4-OH 與 DCE 代謝物的 AUC₀₋ₜ 比為 1.23、0.98、0.72。勿將原形藥增加解讀成活化增加。",
+          "pathways": [
+            "CYP2B6",
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 18.0,
+            "parent_auc_ratio": 1.23,
+            "active_auc_ratio": 0.98,
+            "dce_auc_ratio": 0.72
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ondansetron",
+        "cyclophosphamide"
+      ],
+      "searches": [
+        "r9-cyclophosphamide"
+      ],
+      "findings": [
+        {
+          "pmid": "9788577",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "high-dose cyclophosphamide exposure versus historical controls",
+          "direction": "decreased",
+          "observation": "54 名乳癌患者高劑量多藥療程中用 ondansetron，與 75 名歷史對照比較，cyclophosphamide AUC 中位數 73.6 對 88.3 mg·min/mL。止吐合併藥亦有差異，不能單獨歸因或推算活性代謝物。",
+          "pathways": [],
+          "measurements": {
+            "n": 54.0,
+            "historical_n": 75.0,
+            "auc_treated": 73.6,
+            "auc_historical": 88.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "oxybutynin"
+      ],
+      "searches": [
+        "r9-oxybutynin"
+      ],
+      "findings": [
+        {
+          "pmid": "9272412",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral oxybutynin exposure",
+          "direction": "increased",
+          "observation": "十名健康人雙盲隨機交叉，itraconazole 200 mg 或安慰劑四天，第四天口服 oxybutynin 5 mg。原形藥峰值與 AUC₀₋ₜ 均約兩倍，活性 N-去乙基代謝物未見顯著改變。可能有 CYP3A 抑制。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 10.0,
+            "days": 4.0,
+            "parent_auc_fold": 2.0,
+            "parent_peak_fold": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "omeprazole",
+        "oxybutynin"
+      ],
+      "searches": [
+        "r9-oxybutynin"
+      ],
+      "findings": [
+        {
+          "pmid": "16027408",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "extended-release oxybutynin and active metabolite exposure",
+          "direction": "no_significant_change",
+          "observation": "44 名志願者四期交叉。先用 omeprazole 每日 20 mg 四天，滲透壓控制緩釋 oxybutynin chloride 10 mg 的原形藥與活性代謝物 AUC∞ 及峰值比值落在 80 至 125% 內。抑酸下結果限此劑型。",
+          "pathways": [],
+          "measurements": {
+            "n": 44.0,
+            "pretreatment_days": 4.0,
+            "oxybutynin_mg": 10.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "verapamil",
+        "oxybutynin"
+      ],
+      "searches": [
+        "r9-oxybutynin-focus"
+      ],
+      "findings": [
+        {
+          "pmid": "2601986",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "symptom improvement with add-on therapy",
+          "direction": "increased",
+          "observation": "14 名脊髓損傷合併逼尿肌反射亢進患者，對照 oxybutynin chloride 單用及加 verapamil 後的臨床與膀胱測量。13 人合用時臨床改善，僅六人另有 verapamil 單用階段。無法判定協同機制。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "improved_n": 13.0,
+            "verapamil_only_n": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "captopril",
+        "isosorbide dinitrate"
+      ],
+      "searches": [
+        "r9-isonitrate"
+      ],
+      "findings": [
+        {
+          "pmid": "1734637",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "antianginal response to exercise",
+          "direction": "increased",
+          "observation": "14 名穩定型心絞痛男性重複運動試驗，單次口服 isosorbide dinitrate 10 mg 加 captopril 50 至 100 mg。相較硝酸鹽單用，第 2、3、6 小時抗心絞痛及抗缺血作用增強。摘要有截斷，限短期運動測試。",
+          "pathways": [],
+          "measurements": {
+            "n": 14.0,
+            "isdn_mg": 10.0,
+            "captopril_min_mg": 50.0,
+            "captopril_max_mg": 100.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "isosorbide dinitrate",
+        "propranolol"
+      ],
+      "searches": [
+        "r9-isonitrate"
+      ],
+      "findings": [
+        {
+          "pmid": "8359793",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "portal pressure and sodium handling",
+          "direction": "mixed",
+          "observation": "44 名酒精性肝硬化合併門脈高壓患者，血流動力子組合併治療 14 人門脈壓降低 21.6%，propranolol 單用八人降低 12.5%。有腹水或病史且用硝酸鹽者 14 人中八人鈉代謝受損。終點與分組不同。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 44.0,
+            "combination_drop_pct": 21.6,
+            "propranolol_drop_pct": 12.5,
+            "impaired_n": 8.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nifedipine",
+        "isosorbide dinitrate"
+      ],
+      "searches": [
+        "r9-isosorbide-dinitrate"
+      ],
+      "findings": [
+        {
+          "pmid": "2200253",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "diastolic pressure during combined antianginal treatment",
+          "direction": "decreased",
+          "observation": "12 人完成隨機雙盲交叉，各藥調至最大耐受劑量。相較 isosorbide dinitrate 單用，併 nifedipine 舒張壓較低，收縮壓未見顯著差異。相對 nifedipine 單用未證實額外效益。",
+          "pathways": [],
+          "measurements": {
+            "completed_n": 12.0,
+            "mean_age": 60.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sildenafil",
+        "isosorbide mononitrate"
+      ],
+      "searches": [
+        "r9-isosorbide-mononitrate-focus"
+      ],
+      "findings": [
+        {
+          "pmid": "10898408",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "maximum standing blood pressure fall",
+          "direction": "increased",
+          "observation": "16 名穩定心絞痛男性雙盲交叉，口服 isosorbide mononitrate 20 mg 每日兩次五至七天，單次加 sildenafil 50 mg 相較安慰劑，站姿收縮及舒張壓最大平均降幅為 52/29 對 25/15 mmHg。PDE5 抑制增強硝酸鹽低血壓作用，研究明示不可併用。",
+          "pathways": [
+            "PDE5"
+          ],
+          "measurements": {
+            "n": 16.0,
+            "combined_sbp_drop": 52.0,
+            "combined_dbp_drop": 29.0,
+            "control_sbp_drop": 25.0,
+            "control_dbp_drop": 15.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "losartan",
+        "isosorbide mononitrate"
+      ],
+      "searches": [
+        "r9-isosorbide-mononitrate-focus"
+      ],
+      "findings": [
+        {
+          "pmid": "21130977",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "acute augmentation index during combined treatment",
+          "direction": "undetermined",
+          "observation": "13 名血壓偏高或第一期高血壓者隨機雙盲交叉，單次後十小時觀察。安慰劑校正增強指數降幅，isosorbide mononitrate 60 mg 約 26%，併 losartan 100 mg 約 24%。摘要僅報對安慰劑檢定，兩組間差異未定。",
+          "pathways": [],
+          "measurements": {
+            "n": 13.0,
+            "alone_approx_pct": 26.0,
+            "combined_approx_pct": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "isosorbide mononitrate",
+        "atenolol"
+      ],
+      "searches": [
+        "r9-isosorbide-mononitrate"
+      ],
+      "findings": [
+        {
+          "pmid": "1681355",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "total exercise duration with adjunct nitrate",
+          "direction": "increased",
+          "observation": "18 名穩定心絞痛患者完成隨機雙盲交叉，每期四週。相對 atenolol 單用，加 isosorbide mononitrate 的運動總時間平均多 46 秒（95% CI 18 至 88）。心絞痛發作率與發作前運動時間未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 18.0,
+            "mean_difference_s": 46.0,
+            "lower95_s": 18.0,
+            "upper95_s": 88.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "amlodipine",
+        "olmesartan medoxomil"
+      ],
+      "searches": [
+        "r9-olmesartan"
+      ],
+      "findings": [
+        {
+          "pmid": "19659504",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "olmesartan steady-state exposure after medoxomil",
+          "direction": "no_significant_change",
+          "observation": "以 olmesartan medoxomil 20 mg 每日一次七天，單用與併 amlodipine 5 mg 比較，測量活性 olmesartan 的穩態給藥間隔 AUC 為 2439 對 2388 ng·h/mL，達生體相等標準。未驗證降壓疊加。",
+          "pathways": [],
+          "measurements": {
+            "prodrug_mg": 20.0,
+            "partner_mg": 5.0,
+            "olmesartan_auc_alone": 2439.0,
+            "olmesartan_auc_combined": 2388.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "atenolol",
+        "olmesartan medoxomil"
+      ],
+      "searches": [
+        "r9-olmesartan"
+      ],
+      "findings": [
+        {
+          "pmid": "19659504",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "olmesartan steady-state exposure after medoxomil",
+          "direction": "no_significant_change",
+          "observation": "以 olmesartan medoxomil 20 mg 每日一次七天，單用與併 atenolol 50 mg 比較，測量活性 olmesartan 的穩態給藥間隔 AUC 為 2340 對 2247 ng·h/mL，達生體相等標準。未驗證降壓疊加。",
+          "pathways": [],
+          "measurements": {
+            "prodrug_mg": 20.0,
+            "partner_mg": 50.0,
+            "olmesartan_auc_alone": 2340.0,
+            "olmesartan_auc_combined": 2247.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydrochlorothiazide",
+        "olmesartan medoxomil"
+      ],
+      "searches": [
+        "r9-olmesartan"
+      ],
+      "findings": [
+        {
+          "pmid": "24472401",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "olmesartan exposure after single oral medoxomil",
+          "direction": "no_significant_change",
+          "observation": "28 名健康人第一階段四期隨機交叉，含各單藥、固定複方及分錠併服。單次 olmesartan medoxomil 與 hydrochlorothiazide 合用未見顯著藥動影響。限峰值及 AUC，不以第二階段累積比判定。",
+          "pathways": [],
+          "measurements": {
+            "n": 28.0,
+            "periods": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "colesevelam",
+        "olmesartan medoxomil"
+      ],
+      "searches": [
+        "r9-olmesartan"
+      ],
+      "findings": [
+        {
+          "pmid": "24019110",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "olmesartan exposure after simultaneous medoxomil",
+          "direction": "decreased",
+          "observation": "健康人單次隨機交叉，前驅藥 olmesartan medoxomil 與 colesevelam 每日 3750 mg 同服時，活性 olmesartan 暴露減少 39%。前驅藥先服四小時則影響減弱。可能涉及結合，不能推算降壓幅度或相反順序。",
+          "pathways": [],
+          "measurements": {
+            "colesevelam_mg": 3750.0,
+            "olmesartan_exposure_drop_pct": 39.0,
+            "prodrug_lead_hours": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "colesevelam",
+        "glimepiride"
+      ],
+      "searches": [
+        "r9-olmesartan"
+      ],
+      "findings": [
+        {
+          "pmid": "24019110",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "total exposure with simultaneous intestinal binding agent",
+          "direction": "decreased",
+          "observation": "健康人單次三期交叉，glimepiride 與 colesevelam 每日 3750 mg 同服總暴露降低 18%。降糖藥先服四小時未見相同降幅，未測低血糖事件風險。",
+          "pathways": [],
+          "measurements": {
+            "colesevelam_mg": 3750.0,
+            "drop_pct": 18.0,
+            "drug_lead_hours": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "colesevelam",
+        "glipizide"
+      ],
+      "searches": [
+        "r9-olmesartan"
+      ],
+      "findings": [
+        {
+          "pmid": "24019110",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "total exposure with simultaneous intestinal binding agent",
+          "direction": "decreased",
+          "observation": "健康人單次三期交叉，緩釋 glipizide 與 colesevelam 每日 3750 mg 同服總暴露降低 13%。降糖藥先服四小時未見相同降幅，未測低血糖事件風險。",
+          "pathways": [],
+          "measurements": {
+            "colesevelam_mg": 3750.0,
+            "drop_pct": 13.0,
+            "drug_lead_hours": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "medroxyprogesterone acetate",
+        "emtricitabine"
+      ],
+      "searches": [
+        "r9-medroxyprogesterone"
+      ],
+      "findings": [
+        {
+          "pmid": "36305827",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "emtricitabine clearance during depot contraception",
+          "direction": "no_significant_change",
+          "observation": "12 名健康停經前女性依序四階段，固定 emtricitabine 與 tenofovir disoproxil fumarate 組合穩態時，加入長效注射 medroxyprogesterone acetate 前後，emtricitabine 相關總及腎清除率無顯著差異。不可套用到口服黃體素或局部組織濃度。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "conditions": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "medroxyprogesterone acetate",
+        "tenofovir disoproxil fumarate"
+      ],
+      "searches": [
+        "r9-medroxyprogesterone"
+      ],
+      "findings": [
+        {
+          "pmid": "36305827",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "tenofovir disoproxil fumarate clearance during depot contraception",
+          "direction": "no_significant_change",
+          "observation": "12 名健康停經前女性依序四階段，固定 emtricitabine 與 tenofovir disoproxil fumarate 組合穩態時，加入長效注射 medroxyprogesterone acetate 前後，tenofovir disoproxil fumarate 相關總及腎清除率無顯著差異。不可套用到口服黃體素或局部組織濃度。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "conditions": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nelfinavir",
+        "medroxyprogesterone acetate"
+      ],
+      "searches": [
+        "r9-medroxyprogesterone"
+      ],
+      "findings": [
+        {
+          "pmid": "17192768",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "depot medroxyprogesterone exposure by background therapy",
+          "direction": "no_significant_change",
+          "observation": "開放穩態藥動研究，核苷類加 nelfinavir 組 21 人，相對僅核苷類或無抗病毒治療的 16 人，長效注射 medroxyprogesterone acetate 的 AUC、峰谷濃度與表觀清除率無顯著差異。背景用藥不一，不能分離單藥影響或推定反向不變。",
+          "pathways": [],
+          "measurements": {
+            "group_n": 21.0,
+            "control_n": 16.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "efavirenz",
+        "medroxyprogesterone acetate"
+      ],
+      "searches": [
+        "r9-medroxyprogesterone"
+      ],
+      "findings": [
+        {
+          "pmid": "17192768",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "depot medroxyprogesterone exposure by background therapy",
+          "direction": "no_significant_change",
+          "observation": "開放穩態藥動研究，核苷類加 efavirenz 組 17 人，相對僅核苷類或無抗病毒治療的 16 人，長效注射 medroxyprogesterone acetate 的 AUC、峰谷濃度與表觀清除率無顯著差異。背景用藥不一，不能分離單藥影響或推定反向不變。",
+          "pathways": [],
+          "measurements": {
+            "group_n": 17.0,
+            "control_n": 16.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nevirapine",
+        "medroxyprogesterone acetate"
+      ],
+      "searches": [
+        "r9-medroxyprogesterone"
+      ],
+      "findings": [
+        {
+          "pmid": "17192768",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "depot medroxyprogesterone exposure by background therapy",
+          "direction": "no_significant_change",
+          "observation": "開放穩態藥動研究，核苷類加 nevirapine 組 16 人，相對僅核苷類或無抗病毒治療的 16 人，長效注射 medroxyprogesterone acetate 的 AUC、峰谷濃度與表觀清除率無顯著差異。背景用藥不一，不能分離單藥影響或推定反向不變。",
+          "pathways": [],
+          "measurements": {
+            "group_n": 16.0,
+            "control_n": 16.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "alfentanil",
+        "propofol"
+      ],
+      "searches": [
+        "r9-propofol-focus"
+      ],
+      "findings": [
+        {
+          "pmid": "7976143",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "total propofol requirement in intravenous anesthesia",
+          "direction": "decreased",
+          "observation": "120 名接受妊娠早期婦科手術者隨機三組。相較全靜脈 propofol 單用，補充 alfentanil 15 µg/kg 降低 propofol 總需求及術後疼痛。限受監測手術條件，不推算個別劑量或呼吸安全。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 120.0,
+            "opioid_ug_kg": 15.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fentanyl",
+        "propofol"
+      ],
+      "searches": [
+        "r9-propofol-focus"
+      ],
+      "findings": [
+        {
+          "pmid": "7976143",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "total propofol requirement in intravenous anesthesia",
+          "direction": "decreased",
+          "observation": "120 名接受妊娠早期婦科手術者隨機三組。相較全靜脈 propofol 單用，補充 fentanyl 1.5 µg/kg 降低 propofol 總需求及術後疼痛。限受監測手術條件，不推算個別劑量或呼吸安全。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 120.0,
+            "opioid_ug_kg": 1.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "midazolam",
+        "propofol"
+      ],
+      "searches": [
+        "r9-propofol-focus"
+      ],
+      "findings": [
+        {
+          "pmid": "28712185",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "propofol requirements for laryngeal mask insertion",
+          "direction": "decreased",
+          "observation": "86 名兒童隨機各 43 人，midazolam 0.05 mg/kg 預處理後置入喉罩所需 propofol 較少，咳嗽與肢動較少。摘要有重複子組標籤，無法核實各劑量組成功率。",
+          "pathways": [],
+          "measurements": {
+            "n": 86.0,
+            "per_arm_n": 43.0,
+            "midazolam_mg_kg": 0.05
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dexmedetomidine",
+        "propofol"
+      ],
+      "searches": [
+        "r9-propofol"
+      ],
+      "findings": [
+        {
+          "pmid": "30406275",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "estimated propofol effect-site EC50 for loss of consciousness",
+          "direction": "decreased",
+          "observation": "120 人隨機分組，dexmedetomidine 輸注 15 分鐘後觀察意識消失。目標血漿濃度 0 至 0.8 ng/mL 時，男性 propofol 效應部位 EC50 由 2.43 至 1.50、女性由 2.17 至 1.32 µg/mL。為試驗反應估計值，非直接量測的血漿濃度。",
+          "pathways": [],
+          "measurements": {
+            "n": 120.0,
+            "male_est_control": 2.43,
+            "male_est_high": 1.5,
+            "female_est_control": 2.17,
+            "female_est_high": 1.32
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "estradiol valerate"
+      ],
+      "searches": [
+        "r9-estradiol"
+      ],
+      "findings": [
+        {
+          "pmid": "22445438",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "serum estradiol after oral estradiol valerate",
+          "direction": "decreased",
+          "observation": "16 名健康停經後女性口服 estradiol valerate 2 mg 與 dienogest 3 mg 複方，第 12 至 16 天加 rifampin 600 mg。相對加藥前，血清 estradiol 峰值為 75%，AUC₀₋₂₄ 為 56%。限此酯類複方，不轉列 estradiol 單方。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 16.0,
+            "estradiol_cmax_pct": 75.0,
+            "estradiol_auc_pct": 56.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "erythromycin",
+        "estradiol valerate"
+      ],
+      "searches": [
+        "r9-estradiol"
+      ],
+      "findings": [
+        {
+          "pmid": "22445438",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "serum estradiol after oral estradiol valerate",
+          "direction": "increased",
+          "observation": "12 名健康停經後女性口服 estradiol valerate 2 mg 與 dienogest 3 mg 複方，第 8 至 14 天加 erythromycin 500 mg 每日三次。相對加藥前，血清 estradiol 峰值為 151%，AUC₀₋₂₄ 為 133%。限此酯類複方，不轉列 estradiol 單方。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "estradiol_cmax_pct": 151.0,
+            "estradiol_auc_pct": 133.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketoconazole",
+        "estradiol valerate"
+      ],
+      "searches": [
+        "r9-estradiol"
+      ],
+      "findings": [
+        {
+          "pmid": "22445438",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "serum estradiol after oral estradiol valerate",
+          "direction": "increased",
+          "observation": "12 名健康停經後女性口服 estradiol valerate 2 mg 與 dienogest 3 mg 複方，第 8 至 14 天加 ketoconazole 400 mg。相對加藥前，血清 estradiol 峰值為 165%，AUC₀₋₂₄ 為 157%。限此酯類複方，不轉列 estradiol 單方。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "estradiol_cmax_pct": 165.0,
+            "estradiol_auc_pct": 157.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluconazole",
+        "sulfamethoxazole"
+      ],
+      "searches": [
+        "r9-sulfamethoxazole"
+      ],
+      "findings": [
+        {
+          "pmid": "8653996",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "hydroxylamine metabolite formation and parent clearance",
+          "direction": "decreased",
+          "observation": "六名健康人合用 fluconazole，sulfamethoxazole 羥胺代謝物血漿 AUC 下降 94%、尿回收量下降 60%，原形藥總清除率下降 26%。支持氧化代謝受抑，未驗證毒性改善。同文其他抑制劑僅有體外試驗。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "metabolite_auc_drop_pct": 94.0,
+            "urine_drop_pct": 60.0,
+            "parent_clearance_drop_pct": 26.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "piperacillin and tazobactam",
+        "vancomycin"
+      ],
+      "searches": [
+        "r9-vancomycin"
+      ],
+      "findings": [
+        {
+          "pmid": "27895019",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "acute kidney injury versus cefepime combination",
+          "direction": "increased",
+          "observation": "成人回溯配對，均用 vancomycin 至少 48 小時。併 piperacillin/tazobactam 1633 人對 cefepime 578 人，急性腎損傷 21.4% 對 12.5%，調整 OR 2.18（95% CI 1.64 至 2.94）。無單藥組，不拆分複方或推定因果。",
+          "pathways": [],
+          "measurements": {
+            "treated_n": 1633.0,
+            "comparator_n": 578.0,
+            "adjusted_or": 2.18,
+            "lower95": 1.64,
+            "upper95": 2.94
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "valspodar",
+        "doxorubicin"
+      ],
+      "searches": [
+        "r9-doxorubicin"
+      ],
+      "findings": [
+        {
+          "pmid": "15942626",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "total doxorubicin clearance with pegylated liposomes",
+          "direction": "decreased",
+          "observation": "14 人完成至少兩療程，第一療程靜注聚乙二醇化脂質體 doxorubicin，第二療程加 valspodar 並調整脂質體劑量。總 doxorubicin 平均清除率由 27 降至 18 mL/h/m²。P-gp 調節與劑量影響未分離，不外推一般注射劑。",
+          "pathways": [
+            "ABCB1"
+          ],
+          "measurements": {
+            "n": 14.0,
+            "first_clearance": 27.0,
+            "second_clearance": 18.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "docetaxel",
+        "doxorubicin"
+      ],
+      "searches": [
+        "r9-doxo-sequence"
+      ],
+      "findings": [
+        {
+          "pmid": "14749894",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "liposomal doxorubicin AUC with docetaxel",
+          "direction": "increased",
+          "observation": "19 名癌症患者中九名併 docetaxel，自身比較聚乙二醇化脂質體 doxorubicin 單用及合用。總 doxorubicin AUC∞ 平均增加 12%（P=0.039）。限脂質體與該研究時序。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "mean_increase_pct": 12.0,
+            "p_value": 0.039
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pirenzepine",
+        "amoxicillin"
+      ],
+      "searches": [
+        "r8-doxycycline"
+      ],
+      "findings": [
+        {
+          "pmid": "2610502",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "antibiotic bioavailability during antimuscarinic treatment",
+          "direction": "no_significant_change",
+          "observation": "健康人交叉研究，每項十人。pirenzepine 每次 50 mg 共四次，未見 amoxicillin 1000 mg 的生體可用率改變。摘要未列單獨峰值比，不推論治療成效。",
+          "pathways": [],
+          "measurements": {
+            "n_per_study": 10.0,
+            "antibiotic_mg": 1000.0,
+            "pirenzepine_mg": 50.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pirenzepine",
+        "cephalexin"
+      ],
+      "searches": [
+        "r8-doxycycline"
+      ],
+      "findings": [
+        {
+          "pmid": "2610502",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "antibiotic bioavailability during antimuscarinic treatment",
+          "direction": "no_significant_change",
+          "observation": "健康人交叉研究，每項十人。pirenzepine 每次 50 mg 共四次，未見 cephalexin 1000 mg 的生體可用率改變。摘要未列單獨峰值比，不推論治療成效。",
+          "pathways": [],
+          "measurements": {
+            "n_per_study": 10.0,
+            "antibiotic_mg": 1000.0,
+            "pirenzepine_mg": 50.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ranitidine",
+        "cephalexin"
+      ],
+      "searches": [
+        "r8-doxycycline"
+      ],
+      "findings": [
+        {
+          "pmid": "2610502",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "cephalexin bioavailability during acid suppression",
+          "direction": "no_significant_change",
+          "observation": "健康人交叉研究，每項十人。ranitidine 每次 150 mg 共三次，未見 cephalexin 1000 mg 生體可用率改變。未測臨床療效。",
+          "pathways": [],
+          "measurements": {
+            "n_per_study": 10.0,
+            "cephalexin_mg": 1000.0,
+            "ranitidine_mg": 150.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aluminum and magnesium hydroxide",
+        "doxycycline"
+      ],
+      "searches": [
+        "r8-doxycycline"
+      ],
+      "findings": [
+        {
+          "pmid": "2610502",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "doxycycline exposure with combined antacid",
+          "direction": "decreased",
+          "observation": "健康人交叉研究，每項十人。鋁鎂制酸劑每次 10 mL 共十次，doxycycline 200 mg 的 AUC 由空腹 38.6 降至併用 6.0 mg·h/L。限該合劑，無法拆算兩成分。",
+          "pathways": [],
+          "measurements": {
+            "n_per_study": 10.0,
+            "antacid_ml": 10.0,
+            "auc_fasting": 38.6,
+            "auc_with": 6.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}
