@@ -926,3 +926,77 @@ def test_s10b_lyophilized_and_ingredient_review_are_product_specific():
                 M["fulltext_receipt"](Path(src) / f"review/full-{pmid}.json", pmid)
                 == check["fulltext_request"]
             )
+
+
+def test_s11c_replay_protects_nasal_route_and_two_distinct_section_hits():
+    _, path, review = M["locations"]("s11c")
+    doc = M["read"](review)
+    assert len(M["read"](path)["records"]) == 22
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "s11c") == M["read"](path)
+    index, notes = M["extend_review"](doc, Path(cache) if cache else None, "s11c")
+    assert index["snapshot"] == load_graph("20261231-s11c").snapshot
+    assert sum(len(r["captures"]) for r in index["records"].values()) == 156
+    seats = notes["seats"]
+    assert len(seats) == 157 and sum(len(v["pairs"]) for v in seats.values()) == 225
+    assert sum(len(v["withheld"]) for v in seats.values()) == 31
+    assert sum(len(v["pairs"]) >= 3 for v in seats.values()) == 34
+    assert (
+        sum(
+            sum(p["status"] != "source_difference" for p in v["pairs"].values()) >= 3
+            for v in seats.values()
+        )
+        == 30
+    )
+    assert (
+        sum(len(M["followups"](k, v, through="s11c")) for k, v in seats.items()) == 18
+    )
+    item = M["lookup"]("BC248774FK")
+    assert item["route"] == "intranasal" and not item["clinical_transfer"]
+    assert not item["study_urls"] and not item["pairs"]
+    assert {k: v["locator"] for k, v in item["withheld"].items()} == {
+        "ketoconazole": "7",
+        "vilanterol": "11",
+    }
+    for field, value in (
+        ("locator", "7"),
+        ("section_sha256", "a" * 64),
+        ("administration_sha256", "b" * 64),
+        ("composition_sha256", "c" * 64),
+        ("pmids", ["23116485"]),
+    ):
+        bad = deepcopy(doc)
+        bad["seats"]["R01A-1"]["withheld"]["vilanterol"][field] = value
+        with pytest.raises(ValueError, match="Unbound nasal label"):
+            M["extend_review"](bad, batch="s11c")
+    doc["seats"]["R01A-1"]["route"] = "inhaled"
+    with pytest.raises(ValueError, match="Invalid stop"):
+        M["extend_review"](doc, batch="s11c")
+
+
+def test_s11c_retains_disputes_and_separates_kinetic_comparators():
+    ace = M["lookup"]("AC425841G0")
+    assert "amiloride" not in ace["pairs"]
+    assert ace["withheld"]["amiloride"]["pmids"] == ["2824540", "2831788"]
+    receipt = ace["withheld_access"]["amiloride"]["2824540"][0]
+    assert receipt["response"] == "access_notice"
+    chemo = M["lookup"]("BC12601100")
+    assert "aprepitant" not in chemo["study_urls"]
+    assert set(chemo["withheld_access"]["aprepitant"]) == {"21415280", "22245954"}
+    check = chemo["source_followups"]["busulfan"]
+    assert (
+        check["original"] == "23583825"
+        and check["fulltext_request"]["response"] == "preview_only"
+    )
+    if src := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["fulltext_receipt"](Path(src) / "review/full-23583825.json", "23583825")
+            == check["fulltext_request"]
+        )
+        assert (
+            M["fulltext_receipt"](Path(src) / "review/full-2824540.json", "2824540")[
+                "sha256"
+            ]
+            == receipt["sha256"]
+        )
+    assert M["lookup"]("B0215491CC")["sources"][0]["scope"] == "no_interaction_heading"

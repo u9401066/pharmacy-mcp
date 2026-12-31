@@ -1,0 +1,47 @@
+{
+  "s11-route-nasal": {
+    "id": "s11-route-nasal",
+    "q": "\"fluticasone furoate\"[tiab] AND ketoconazole[tiab] AND (intranasal[tiab] OR nasal[tiab])",
+    "limit": 18,
+    "name": "s11-route-nasal",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "7681f1df2736db1b6ebd22ed274da51d4e5baaec2e0c380455a3cb225e264128",
+    "total": 0,
+    "pmids": []
+  },
+  "s11-route-enalapril": {
+    "id": "s11-route-enalapril",
+    "q": "enalapril[tiab] AND amiloride[tiab] AND (hyperkalemia[tiab] OR hyperkalaemia[tiab] OR potassium[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 18,
+    "name": "s11-route-enalapril",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "01664a3cfa3123d4d3044185acb86598e51146be73a832155da018016b47ec3f",
+    "total": 8,
+    "pmids": [
+      "2874009",
+      "1768577",
+      "3006619",
+      "8918517",
+      "2824540",
+      "2831788",
+      "3039842",
+      "18855259"
+    ]
+  },
+  "s11-route-busulfan": {
+    "id": "s11-route-busulfan",
+    "q": "busulfan[ti] AND cyclophosphamide[ti] AND (sequence[tiab] OR order[tiab]) AND (clearance[tiab] OR pharmacokinetics[tiab]) AND humans[mh] NOT review[pt]",
+    "limit": 18,
+    "name": "s11-route-busulfan",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "bb68bd66e6b723c938956bfe920cd4404da8b619ec5760a9535ace7461ef8887",
+    "total": 2,
+    "pmids": [
+      "23583825",
+      "11071260"
+    ]
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "index_sha256": "938443063c6476c5018cb2a0c1841b8684d987f1be83dc647ce662610d918f41",
+  "prior_sha256": "aac81611ad60109f4a9fecc0554883c0bfbbb9629c0b08b8d195b88bb9a73db0",
+  "seats": {
+    "A07B-2": {
+      "route": "oral",
+      "next_step": "本證號顆粒劑每瓶含活性碳 50 g。仿單沒有獨立交互作用節，第 7 節是儲存條件。核對各試驗的吸附劑來源、服用間隔及給藥途徑。",
+      "pairs": {}
+    },
+    "B03B-2": {
+      "route": "oral",
+      "next_step": "每錠葉酸 5 mg，第 7 節無資訊。保留 phenytoin 研究差異，另查 lamotrigine 共用療程及劑量，不能將營養補充與本品劑量互換。",
+      "pairs": {}
+    },
+    "C03D-3": {
+      "route": "oral",
+      "next_step": "健保列 amiloride 5 mg，仿單載無水鹽酸鹽 5 mg。先核對鹽型與強度的計量基準。",
+      "pairs": {},
+      "withheld": {
+        "lithium": {
+          "status": "unresolved",
+          "pmids": [
+            "3138131",
+            "3690979"
+          ],
+          "reason": "仿單警示利尿劑可能降低鋰清除率並增加中毒風險。健康人限鈉研究有未見影響及小幅變化兩種結果。",
+          "next_step": "查腎功能、尿鈉及長期治療資料，保留原警示。",
+          "section_sha256": "c2a70af7eab1120394f60260c89c3eed6b2890e79575318e37f7f66b1c1a4319"
+        }
+      }
+    },
+    "C09A-2": {
+      "code": "AC425841G0",
+      "permit": "衛署藥製字第042584號",
+      "form": "錠劑",
+      "ingredient": "ENALAPRIL MALEATE 20 MG",
+      "route": "oral",
+      "locator": "7",
+      "sha256": "5fc45f9c563ed38b2c5dcd2752963e5f7388b5cffce8b0badba5ec795a14ca48",
+      "section_sha256": "c143b5705a99afbf85b5c0ba794e57fece37ff8cfffc6cc20b3cfdb7ab63b9ea",
+      "next_step": "查血鉀變化的時間窗、背景利尿劑及腎功能。",
+      "pairs": {},
+      "withheld": {
+        "amiloride": {
+          "status": "unresolved",
+          "pmids": [
+            "2824540",
+            "2831788"
+          ],
+          "reason": "第 7 節有保鉀型利尿劑併用警示。兩研究的背景分別是 furosemide 或 hydrochlorothiazide，後者血鉀平均升高 0.3 mmol/L，未證明無風險。",
+          "next_step": "核對發生率、檢驗時序及腎功能排除條件。",
+          "section_sha256": "c143b5705a99afbf85b5c0ba794e57fece37ff8cfffc6cc20b3cfdb7ab63b9ea"
+        }
+      }
+    },
+    "J04A-2": {
+      "route": "oral",
+      "next_step": "三份 PDF 中兩份無文字，另一份可核對 ethambutol HCl 400 mg 錠。需核准版次與制酸劑時距，不能以單一可讀檔排除其他交互作用。",
+      "pairs": {}
+    },
+    "L01A-1": {
+      "code": "BC12601100",
+      "permit": "衛署藥輸字第012601號",
+      "form": "糖衣錠",
+      "ingredient": "CYCLOPHOSPHAMIDE 50 MG",
+      "route": "oral",
+      "next_step": "第 1 節列每瓶含量但劑型及第 3 節均載糖衣錠，回查原核准標示及移植試驗劑型。",
+      "locator": "7",
+      "sha256": "b695b91da60a870da44dba09b8a06b359cae08711228388eb5f1985f13d6b6eb",
+      "section_sha256": "ce5c23d902e869ff69e9128890cff237c54117413089988973ea1d880b41758f",
+      "pairs": {
+        "ciprofloxacin": {
+          "pmid": "16104876",
+          "pmids": [
+            "16104876"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單提及移植調理前先用 ciprofloxacin 後的復發通報。八人淋巴瘤研究見活性代謝物暴露降低，研究未驗證復發，亦未確認為此口服糖衣錠。",
+          "locator": "7",
+          "section_sha256": "ce5c23d902e869ff69e9128890cff237c54117413089988973ea1d880b41758f"
+        },
+        "fluconazole": {
+          "pmid": "17580253",
+          "pmids": [
+            "17580253"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單列可能延緩活化。移植研究合用組母藥暴露較高、活性代謝物峰值較低。不可直接套用於 50 mg 糖衣錠，毒性結果來自另一族群。",
+          "locator": "7",
+          "section_sha256": "ce5c23d902e869ff69e9128890cff237c54117413089988973ea1d880b41758f"
+        },
+        "busulfan": {
+          "pmid": "23583825",
+          "pmids": [
+            "23583825"
+          ],
+          "status": "source_difference",
+          "limits": "仿單提及高劑量 busulfan 後 24 小時內給 cyclophosphamide 清除率降低。移植研究反向先給 cyclophosphamide 時母藥暴露較高。時距、途徑及歷史對照未對齊，保留差異。",
+          "locator": "7",
+          "section_sha256": "ce5c23d902e869ff69e9128890cff237c54117413089988973ea1d880b41758f"
+        }
+      },
+      "withheld": {
+        "aprepitant": {
+          "status": "unresolved",
+          "pmids": [
+            "21415280",
+            "22245954"
+          ],
+          "reason": "第 7 節列可能延緩活化。乳癌與移植試驗的藥動結論不同，尚無法套用本錠劑。",
+          "next_step": "追查活性代謝物與止吐療程之時序，核對實際給藥途徑。",
+          "section_sha256": "ce5c23d902e869ff69e9128890cff237c54117413089988973ea1d880b41758f"
+        }
+      }
+    },
+    "L01B-2": {
+      "code": "AA58033238",
+      "permit": "衛部藥製字第058033號",
+      "form": "注射劑",
+      "ingredient": "FLUOROURACIL 50 MG/ML",
+      "route": "injection",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "0e2ba8733afd91486f4895e4e9f366e4e13fbd738156cc39a7898fda6d0c04d7",
+      "section_sha256": "77dd5ced4c38ec2d51af463c25ab1477ff1e55ff07c10fd9d69c8d5fd3d17cad",
+      "pairs": {
+        "leucovorin": {
+          "pmid": "12448653",
+          "pmids": [
+            "12448653"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單警示毒性加重。21 人可評估的研究為腫瘤內 fluorouracil 半衰期，整體未見改變，不能用該終點排除細胞代謝作用或毒性。",
+          "locator": "7",
+          "section_sha256": "77dd5ced4c38ec2d51af463c25ab1477ff1e55ff07c10fd9d69c8d5fd3d17cad"
+        }
+      },
+      "administration_sha256": "7c46b4cbfbf75b7b51a0bec6a8a2a4b9e815c11262f5269de90bccc35f6037f4",
+      "composition_sha256": "f2c171aec06ea916335106f3e355e504f795f5322084b61318ab650ceba67c90"
+    },
+    "R01A-1": {
+      "route": "intranasal",
+      "next_step": "每噴 27.5 微克鼻用懸液劑。回查鼻內單方的試驗登錄與原表，未核實前不套用經口吸入試驗。",
+      "pairs": {},
+      "withheld": {
+        "ketoconazole": {
+          "status": "route_mismatch",
+          "pmids": [
+            "23116485"
+          ],
+          "reason": "仿單的鼻內試驗可測得濃度者為 6/20 對 1/20，24 小時皮質醇差異未達顯著。現有研究採肺部吸入複方，皮質醇下降 27%。",
+          "next_step": "查同途徑、同酯類及同終點的原始研究，不以仿單提及推論可轉用。",
+          "locator": "7",
+          "section_sha256": "4378a3980f3fbcff4d6a1f31feec2cde6ce90d55ae2742e6ff78d9f91f0d7aa5",
+          "composition_sha256": "33d058489badc0fd35d9bc41633f8ab61f3d55da052b9758c626450f463cd1c6",
+          "administration_sha256": "232e76a258add1a7c4051cec52a26bcde44b471249a450aa5559029dc7cd0b04"
+        },
+        "vilanterol": {
+          "status": "route_mismatch",
+          "pmids": [
+            "23735179"
+          ],
+          "reason": "仿單以經口吸入複方討論肝功能不全的暴露。健康男性單次吸入試驗測量最大心率，與鼻內單方、研究族群及終點均不同。",
+          "next_step": "查同途徑、同酯類及同終點的原始研究，不以仿單提及推論可轉用。",
+          "locator": "11",
+          "section_sha256": "1ed5af3f98de265291ca1e68a191e8fde1132047aee2156d2b7fd8f2145a67e4",
+          "composition_sha256": "33d058489badc0fd35d9bc41633f8ab61f3d55da052b9758c626450f463cd1c6",
+          "administration_sha256": "232e76a258add1a7c4051cec52a26bcde44b471249a450aa5559029dc7cd0b04"
+        }
+      }
+    },
+    "R03B-1": {
+      "route": "inhaled",
+      "next_step": "吸入用液劑每 mL 含 ipratropium bromide 無水物 0.25 mg，保留成分旗標。無具名命中，應核對吸入裝置、年齡與急性或穩定期。",
+      "pairs": {}
+    },
+    "S01E-1": {
+      "code": "NC07548100",
+      "permit": "內衛藥製字第007548號",
+      "form": "錠劑",
+      "ingredient": "ACETAZOLAMIDE 250 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "bc5bad861ae5b6ccce38a64f6df9d8ba80dfdae4fad050fb668dfd7db1ec7a20",
+      "section_sha256": "28b0056bbc920638ce78a850c005d647836e924c1cba34e24ff4d694230998e8",
+      "pairs": {
+        "salicylate": {
+          "pmid": "3769383",
+          "pmids": [
+            "3769383"
+          ],
+          "status": "different_conditions",
+          "limits": "第 7 節警示酸鹼改變影響水楊酸鹽分布及毒性。研究反向觀察長期水楊酸鹽使 acetazolamide 的蛋白結合及腎清除率下降，不以此驗證中樞毒性。",
+          "locator": "7",
+          "section_sha256": "28b0056bbc920638ce78a850c005d647836e924c1cba34e24ff4d694230998e8"
+        }
+      }
+    }
+  }
+}

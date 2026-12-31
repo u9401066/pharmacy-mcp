@@ -683,3 +683,20 @@ d=docs/architecture/atc3
 python scripts/atc3_progress.py report "$d/screen-114.json" /tmp/progress-s11b.json --through 20261231-s11b --follow "$d/follow-114.json" --prior "$d/progress-114.json"
 python scripts/atc3_triage.py "$d/progress-114-s11b.json" .cache/atc3 /tmp/triage-s11b.json --last-partner "$d/progress-114-s10b.json" "$d/s11-receipts.json" "$d/last-partner-s11b.json"
 ```
+
+### s11c 從仿單回查背景用藥及給藥途徑
+
+[三組查詢](architecture/atc3/s11c-receipts.json)取得十筆。併 amiloride 後加 enalapril 的兩篇研究背景不同。[Furosemide 組](https://pubmed.ncbi.nlm.nih.gov/2824540/)未見血鉀改變，[hydrochlorothiazide 組](https://pubmed.ncbi.nlm.nih.gov/2831788/)平均血鉀升高 0.3 mmol/L。均值與高血鉀風險分開。此對雙向暫停，前版四位夥伴的 amiloride 仍有三位。[680 對、590 篇](architecture/audits/ddi-20261231-s11c.json)，[157 席達標](architecture/atc3/progress-114-s11c.json)，[302 席待查](architecture/atc3/triage-114-s11c.json)。
+
+[22 席仿單異動](architecture/atc3/product-114-s11c.json)含九席新代表。共 156 份收件，九份 PDF 無文字，四份未核實證號，三十份第 7 節未提供資訊。[225 項對照](architecture/atc3/product-114-s11c-review.json)中有 18 項來源差異，另有 31 項暫停。有三項以上對照者 34 席，排除差異後 30/459（6.54%）。
+
+- `BC248774FK` 鼻用懸液劑第 7 節載鼻內試驗血中可測得者為 6/20 對 1/20，未見皮質醇顯著差異。該次鼻用原始文獻檢索零命中，肺部吸入複方的皮質醇結果不得套用。第 11 節的 vilanterol 涉及肝功能與吸入途徑，另列待查。兩筆皆綁定成分、用法及實際節次。
+- `BC12601100` 糖衣錠的 [busulfan 追查](architecture/atc3/source-recheck-s11c.json)依研究預覽區分 75 人藥動歷史對照與 271 人臨床對照。原表單位未核實，保留順序與途徑差異。aprepitant 仍有兩篇待查。
+- `AC425841G0` 保留血鉀警示與[存取通知](architecture/atc3/s11c-access.json)。`B0215491CC` 的第 7 節是儲存條件，不能當成交互作用欄。
+
+```sh
+python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/product-s11c.json --batch s11c
+python scripts/atc3_product_evidence.py lookup BC248774FK
+python scripts/atc3_product_evidence.py lookup BC12601100
+python scripts/atc3_product_evidence.py lookup AC425841G0
+```

@@ -37,8 +37,9 @@ PREVIOUS = {
     "r8b": "r7c",
     "r9c": "r8b",
     "s10b": "r9c",
+    "s11c": "s10b",
 }
-LATEST = "s10b"
+LATEST = "s11c"
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -433,6 +434,11 @@ def followups(seat, review, through=LATEST):
             *locations("s10b")[::2],
             ROOT / "s10-receipts.json",
         ),
+        (
+            ROOT / "source-recheck-s11c.json",
+            *locations("s11c")[::2],
+            ROOT / "s11c-receipts.json",
+        ),
     ):
         if patch not in allowed:
             continue
@@ -800,7 +806,9 @@ def extend_review(document, cache=None, batch="r2"):
                     "vaginal",
                     "ophthalmic",
                     "intrauterine",
+                    "intranasal",
                 )
+                or ((case["route"] == "intranasal") != (row["form"] == "鼻用懸液劑"))
                 or (case["route"] == "intrauterine" and row["form"] != "子宮內避孕器")
                 or (case["route"] == "vaginal" and row["form"] != "栓劑")
                 or (case["route"] == "ophthalmic" and row["form"] != "點眼液劑")
@@ -811,7 +819,29 @@ def extend_review(document, cache=None, batch="r2"):
                 if not stop["pmids"] or not stop["reason"] or not stop["next_step"]:
                     raise ValueError("Incomplete stop")
                 evidence = studies[row["name"]]
-                if stop["status"] == "route_mismatch":
+                if case["route"] == "intranasal":
+                    # An inhaled combination mentioned in a nasal label may
+                    # describe a different route, population and endpoint.
+                    locator = stop.get("locator")
+                    if (
+                        stop["status"] != "route_mismatch"
+                        or len(captures) != 1
+                        or locator not in ("7", "11")
+                        or p not in captures[0].get("section_hits", {}).get(locator, [])
+                        or stop["pmids"] != evidence["after"].get(p)
+                        or any(
+                            not stop.get(field)
+                            or stop[field]
+                            != captures[0].get("section_sha256", {}).get(section)
+                            for field, section in (
+                                ("section_sha256", locator),
+                                ("composition_sha256", "1"),
+                                ("administration_sha256", "3"),
+                            )
+                        )
+                    ):
+                        raise ValueError("Unbound nasal label or study")
+                elif stop["status"] == "route_mismatch":
                     if (
                         case["route"] != "topical"
                         or row["form"] != "軟膏劑"
@@ -946,6 +976,7 @@ def extend_review(document, cache=None, batch="r2"):
 ACCESS_LOGS = (
     ("r9c-access.json", "r9c-receipts.json"),
     ("s10b-access.json", "s10-receipts.json"),
+    ("s11c-access.json", "s11c-receipts.json"),
 )
 
 

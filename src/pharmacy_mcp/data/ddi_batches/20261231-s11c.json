@@ -1,0 +1,99 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-s11c",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s11-route-enalapril": {
+      "query": "enalapril[tiab] AND amiloride[tiab] AND (hyperkalemia[tiab] OR hyperkalaemia[tiab] OR potassium[tiab]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 18,
+      "pmids": [
+        "2874009",
+        "1768577",
+        "3006619",
+        "8918517",
+        "2824540",
+        "2831788",
+        "3039842",
+        "18855259"
+      ],
+      "total": 8,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "2824540": {
+      "pmid": "2824540",
+      "title": "An evaluation of the potential interaction between enalapril and amiloride.",
+      "year": "1987",
+      "doi": "10.1111/j.1365-2710.1987.tb00543.x",
+      "abstract_sha256": "35b291c4381a620a2506f70aa1a21b05e7d4a1490509df7ad2f311f96a03769b"
+    },
+    "2831788": {
+      "pmid": "2831788",
+      "title": "Combined action of enalapril or timolol with hydrochlorothiazide plus amiloride in hypertension.",
+      "year": "1987",
+      "doi": null,
+      "abstract_sha256": "834f5be2b3eaff13c744faa878599b815fa2170c344f9da49d8486f9ea3ef8c8"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "背景利尿劑不同且血鉀平均值變化不能代替嚴重高血鉀發生率。未證實可將兩研究合併。",
+        "next_step": "取得兩研究分組人數、腎功能、飲食與補鉀、追蹤間隔及高血鉀事件定義，保留仿單警示。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "2824540": "併用 furosemide 的 16 人加入 enalapril，未見血鉀改變。",
+          "2831788": "併用 hydrochlorothiazide 時平均血鉀升高 0.3 mmol/L，未見高血鉀。"
+        },
+        "variables": [
+          "背景利尿劑",
+          "腎功能及基線血鉀",
+          "共用藥物及觀測期"
+        ],
+        "uncertainty": "背景利尿劑不同且血鉀平均值變化不能代替嚴重高血鉀發生率。未證實可將兩研究合併。"
+      },
+      "pair": [
+        "enalapril",
+        "amiloride"
+      ],
+      "searches": [
+        "s11-route-enalapril"
+      ],
+      "findings": [
+        {
+          "pmid": "2824540",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum potassium on background furosemide",
+          "direction": "no_significant_change",
+          "observation": "16 名原用 furosemide 及 amiloride 的患者加 enalapril，血鉀未見改變，亦與另 19 名雙藥組相近。均未認定有重度腎損傷，不能外推腎功能不全或撤除袢利尿劑後的風險。",
+          "pathways": [],
+          "measurements": {
+            "n_addition": 16.0,
+            "n_comparison": 19.0
+          }
+        },
+        {
+          "pmid": "2831788",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "mean serum potassium with background hydrochlorothiazide",
+          "direction": "increased",
+          "observation": "59 名輕中度高血壓患者先用 hydrochlorothiazide 50 mg 與 amiloride 5 mg 四週，再分組加 enalapril 或 timolol 十二週。加 enalapril 組平均血鉀升高 0.3 mmol/L，未見高血鉀事件。總樣本不等於該組人數。",
+          "pathways": [],
+          "measurements": {
+            "n_total": 59.0,
+            "weeks": 12.0,
+            "mean_rise_mmol_l": 0.3
+          }
+        }
+      ]
+    }
+  ]
+}

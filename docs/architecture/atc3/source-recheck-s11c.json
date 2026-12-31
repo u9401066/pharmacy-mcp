@@ -1,0 +1,27 @@
+{
+  "review_sha256": "a8fcf6db86f286abc26d12340c5e53b0f3a9b60dba16a27ae3c07e44e6c3a0a4",
+  "receipts_sha256": "3541c1883904f97b75239e381ed155514785613094f77848fbc06751abaf3b51",
+  "snapshot": "4016fb26ce612e9636c698b9de56458552b1e4c47249b1a47329e194ae9685a7",
+  "patch_sha256": "9618e4e56bff9e6bc03624c83dac38ffa9de9652db098dd5dbb0f9fd145c2ae3",
+  "seats": {
+    "L01A-1": {
+      "busulfan": {
+        "original": "23583825",
+        "search": "s11-route-busulfan",
+        "reviewed": {
+          "23583825": "abstract"
+        },
+        "excluded": {
+          "11071260": "比較 busulfan 的給藥途徑及其藥動，未提供兩種順序下的 cyclophosphamide 暴露對照。"
+        },
+        "fulltext_request": {
+          "sha256": "f144bbbe87bde4ea7905a03d56c942cb821e7566bfa535ad2fafa1f98b3624ea",
+          "response": "preview_only"
+        },
+        "status": "unresolved",
+        "limits": "研究預覽的 Cyclophosphamide pharmacokinetics 段落顯示藥動比較採過往 75 人且調整年齡。先用 cyclophosphamide 之母藥 AUC 高於先用 busulfan，活性代謝物較低。預覽單位字元不完整，不匯入數值，臨床對照 271 人亦不能代替藥動組。",
+        "next_step": "核對 PMC3898851 表三原表、既有 75 人的用藥順序與間隔，及仿單所指高劑量研究。"
+      }
+    }
+  }
+}

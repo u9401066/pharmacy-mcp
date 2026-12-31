@@ -177,6 +177,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("r9c", ("r9c",), 1, 2),
         ("s10", ("s10", "s10b"), 23, 53),
         ("s11", ("s11", "s11b"), 63, 38),
+        ("s11c", ("s11c",), 3, 2),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -563,3 +564,23 @@ def test_s11_partner_threshold_uses_direct_studies_and_withholds_regimen_differe
     assert "rifabutin" not in evidence["TENOFOVIR ALAFENAMIDE"]["after"]
     assert evidence["FOLIC ACID"]["after"]["lamotrigine"] == ["26687300"]
     assert evidence["CYCLOPHOSPHAMIDE"]["after"]["ciprofloxacin"] == ["16104876"]
+
+
+def test_s11c_labels_trigger_bidirectional_hold_with_different_background_diuretics():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-s11c.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for field in ("receipts_sha256", "follow_sha256"):
+        current[field] = prior[field]
+    assert M["delta"](prior, current) == patch
+    old = READ(ROOT / "progress-114-s11b.json")
+    assert old["counts"] == patch["counts"]
+    for name, partner in (("AMILORIDE", "enalapril"), ("ENALAPRIL", "amiloride")):
+        assert old["evidence"][name]["after"][partner] == ["2824540"]
+        assert partner not in current["evidence"][name]["after"]
+        assert current["evidence"][name]["held"][partner] == ["2824540", "2831788"]
+    assert READ(ROOT / "s11c-receipts.json")["s11-route-nasal"]["total"] == 0

@@ -215,3 +215,12 @@ def test_s11_pending_last_partner_searches_cannot_promote_cell_or_case_data():
     del notes["records"]["SILODOSIN"]
     with pytest.raises(ValueError, match="Incomplete"):
         M["last_partner"](*paths, notes)
+
+
+def test_s11c_new_hold_does_not_change_pending_denominator():
+    patch = ROOT / "progress-114-s11c.json"
+    queue = M["read"](ROOT / "triage-114-s11c.json")
+    assert queue["patch_sha256"] == M["sha"](patch)
+    assert queue["records"] == M["read"](ROOT / "triage-114-s11b.json")["records"]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["queue"](patch, Path(cache)) == queue

@@ -1,0 +1,738 @@
+{
+  "patch_sha256": "9618e4e56bff9e6bc03624c83dac38ffa9de9652db098dd5dbb0f9fd145c2ae3",
+  "snapshot": "4016fb26ce612e9636c698b9de56458552b1e4c47249b1a47329e194ae9685a7",
+  "records": {
+    "A02B-2": {
+      "name": "CIMETIDINE",
+      "code": "AC36892100",
+      "ingredient": "CIMETIDINE 200 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第036892號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036892號",
+          "sha256": "3bdf077e49f2a4257fbd4bf36a029fe6cef6375c8ff6b62189e773c598f86338",
+          "observed": "2026-12-31T14:56:15.711383+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC036892%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "propranolol",
+              "theophylline"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "5f9ea12e0fd7169ab5b47a09e3ed74b02fbaa418146678212b3c7fc7655106e4",
+            "3": "75b555b0a4fda0db848277ad59e32bcb21fc4a58d64d0b9622035973104569c7",
+            "7": "1945b73c2e1fffd77f1602d912f7297e8d3ade4aefe7c2d42f5c3a85393db000",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": [
+            "propranolol",
+            "theophylline"
+          ]
+        }
+      ]
+    },
+    "A03F-3": {
+      "name": "METOCLOPRAMIDE",
+      "code": "AB033181G0",
+      "ingredient": "METOCLOPRAMIDE (2HCL MONOHYDRATE) 3.84 MG",
+      "form": "膜衣錠",
+      "identity": "review",
+      "permit": "衛署藥製字第003318號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第003318號",
+          "sha256": "a8c4450ba8dc6ab0df5b4821f9554ae9e3062a722f834f952ba2a4f8c12f2074",
+          "observed": "2026-12-31T15:39:31.014930+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC003318%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "614d6ad5a9ca26d409c45e7a20552480ba97a5c70348da4dc1882b44acfbabc6",
+            "3": "daf313e7e61a940fdb3b1316943894ab6ca15ce636f2ab5ea5184e3c7fd038af",
+            "7": "5810072840ede068faa91129de58a8cfeccebcad1ba64fbf32299cc71057a25f",
+            "11": "3f116114c7696b82255c32a79aea2aa5737861cad7c883aace24a25264d18fa0"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "A07B-2": {
+      "name": "CHARCOAL",
+      "code": "B0215491CC",
+      "ingredient": "CHARCOAL 813 MG/GM",
+      "form": "顆粒劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第021549號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第021549號",
+          "sha256": "6f56f89b31e6b23456a6c05a2a37a5261ada34bfbddf9070c4af101261d40bab",
+          "observed": "2026-12-31T17:38:22.887727+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC021549%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "no_interaction_heading",
+          "hits": []
+        }
+      ]
+    },
+    "B01A-1": {
+      "name": "ASPIRIN",
+      "code": "AC373441G0",
+      "ingredient": "ASPIRIN 100 MG",
+      "form": "腸溶微粒膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第037344號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第037344號",
+          "sha256": "e14ced864756ae8e2abd2947eeb28c8d607f921bbe1abe7803d28036b0cdc399",
+          "observed": "2026-12-31T15:12:46.364463+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC037344%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "digoxin",
+              "methotrexate",
+              "probenecid"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b34fd16685f7d77777ab164cd71c9fb72763a0b38d84fe514f07729efd5d39b7",
+            "3": "bba280d2251b6955699a6178c138b29dc6cfdedded6cd527e33017356fbf603d",
+            "7": "c9c6b763734ed8bcbb8786a3d8daf13b71e6e0acd0721e79f8a2dc22ace63339",
+            "11": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93"
+          },
+          "hits": [
+            "digoxin",
+            "methotrexate",
+            "probenecid"
+          ]
+        }
+      ]
+    },
+    "B03B-2": {
+      "name": "FOLIC ACID",
+      "code": "AC346701G0",
+      "ingredient": "FOLIC ACID 5 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第034670號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第034670號",
+          "sha256": "425674e3254163628a5c9867f08aff77b0c4b26ca062dcc321bc24ce0154764b",
+          "observed": "2026-12-31T17:43:31.178319+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC034670%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "1129d7fcb8733f030fceae79dcdb26dfd350f88545a3f6976de20acebb42c3a0",
+            "3": "d55adc6a6d65a88a3480ceb79564eb24366f61618ba4581ea33e7f18c19a3101",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "C01A-1": {
+      "name": "DIGOXIN",
+      "code": "BC09554100",
+      "ingredient": "DIGOXIN .25 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第009554號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6eee4992-4736-4d16-acda-a9e727477f92?c=2",
+          "sha256": "cb1abe12731f9292a0a49937fb33ba1fe79e1e775883af4be74741c5eaf978ce",
+          "observed": "2026-12-31T14:56:36.580485+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6eee4992-4736-4d16-acda-a9e727477f92?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_text",
+          "hits": [
+            "acarbose",
+            "amiodarone",
+            "atorvastatin",
+            "carvedilol",
+            "diltiazem",
+            "erythromycin",
+            "gentamicin",
+            "indomethacin",
+            "itraconazole",
+            "metoclopramide",
+            "mirabegron",
+            "nefazodone",
+            "nifedipine",
+            "propafenone",
+            "quinidine",
+            "ritonavir",
+            "spironolactone",
+            "telmisartan",
+            "tolvaptan",
+            "trimethoprim",
+            "vandetanib",
+            "verapamil"
+          ]
+        }
+      ]
+    },
+    "C03C-1": {
+      "name": "FUROSEMIDE",
+      "code": "AC010471G0",
+      "ingredient": "FUROSEMIDE 40 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第001047號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第001047號",
+          "sha256": "877e4086006ced42d388f58d454f697b50890dbb1062a823972ba21bce5279fc",
+          "observed": "2026-12-31T15:12:51.039266+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC001047%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "96a7c96c0f723890b27eca7addf585822f6b6a4ff2b8d463e203a3b65491a862",
+            "3": "e7e908f8b61a02e97af85f060106df13570fcc2d583a99e2a5ce23042273c03f",
+            "7": "bbff83aa9085feda77305e5384791b5709e154efe58603af422680f10e2d6925",
+            "11": "44b2f526b5a042e57828db491f0a781b81c40eb61485541e3af4916330526522"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "C03D-3": {
+      "name": "AMILORIDE",
+      "code": "AC60156100",
+      "ingredient": "AMILORIDE 5 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛部藥製字第060156號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第060156號",
+          "sha256": "c30b55193f003f6691a47ea817c2b140249accc2282b1371d1102da670ba8e56",
+          "observed": "2026-12-31T17:43:35.132406+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC060156%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "lithium"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "e0326e5c94c53a4e9e7e6024a8ed5efa4d8f4b5c7c7dfb4a0f2754ac812d6674",
+            "3": "a0e0e37ec6ae74ee806e735c70463156e7e9da21e84b2fee372d05f0aa77304b",
+            "7": "c2a70af7eab1120394f60260c89c3eed6b2890e79575318e37f7f66b1c1a4319",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": [
+            "lithium"
+          ]
+        }
+      ]
+    },
+    "C09A-2": {
+      "name": "ENALAPRIL",
+      "code": "AC425841G0",
+      "ingredient": "ENALAPRIL MALEATE 20 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第042584號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第042584號",
+          "sha256": "5fc45f9c563ed38b2c5dcd2752963e5f7388b5cffce8b0badba5ec795a14ca48",
+          "observed": "2026-12-31T16:57:12.052111+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC042584%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "amiloride",
+              "spironolactone"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b7bf5eac8ff0242fcf42a349a774cb706ff4410e1cb1336d73fc19978578370e",
+            "3": "ff4c13c32110748158da0b423f23861cc1df816c1be6f3dd7c7d37e17577b8db",
+            "7": "c143b5705a99afbf85b5c0ba794e57fece37ff8cfffc6cc20b3cfdb7ab63b9ea",
+            "11": "3703549c2707a6c935dc39ef3b572550c8b48d9ef9886b4dc7f27621fb3bd62d"
+          },
+          "hits": [
+            "amiloride",
+            "spironolactone"
+          ]
+        }
+      ]
+    },
+    "H03A-1": {
+      "name": "LEVOTHYROXINE",
+      "code": "BC25533100",
+      "ingredient": "LEVOTHYROXINE SODIUM .05 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第025533號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025533號",
+          "sha256": "46aeb2abbd434119d01306933313185b3e2fed4af009562dc59cba147a424d4a",
+          "observed": "2026-12-31T15:12:54.883058+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC025533%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "ciprofloxacin",
+              "rifampin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "5db1a7a9f13ebd14e6aadc08215a53d1a5a0b9fd66f695acb9971a322b4b3ef0",
+            "3": "e17e6fa148f19047836c303f9d77d2b369d4610d5c394cae46a613d7394a4fd4",
+            "7": "7e7bbc83334ef57905c1773f750bdc73f1ff49e2b5eefb0219d50fc10798efbc",
+            "11": "6b15799b3d93d84dcdc31cba1100d7f21067584afec2b0fd21b4b89718d1f5de"
+          },
+          "hits": [
+            "ciprofloxacin",
+            "rifampin"
+          ]
+        }
+      ]
+    },
+    "J01E-1": {
+      "name": "TRIMETHOPRIM",
+      "code": "AC36422100",
+      "ingredient": "TRIMETHOPRIM 100 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第036422號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036422號",
+          "sha256": "f773d8bf8d9443ad1a490dd6f3f5c9566cbc33b8029fa2a08933ab9ea975ad38",
+          "observed": "2026-12-31T14:57:16.295772+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC036422%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "49c91c98fa93ebe0a00af4b6f2b58df3e0eb8b194539101c6fafdc0ba3ef7a7f",
+            "3": "62a415fb9422f4844ce9767f9c9cf3c2fbe76521ebf621431e7183ae8845d9cf",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "J01M-1": {
+      "name": "CIPROFLOXACIN",
+      "code": "AC38747100",
+      "ingredient": "CIPROFLOXACIN (HCL) 250 MG",
+      "form": "膜衣錠",
+      "identity": "review",
+      "permit": "衛署藥製字第038747號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第038747號",
+          "sha256": "7d1b639509a8eff99e0561df7d02214ac02a4f369cc7b6aa1a091b7fbba478b4",
+          "observed": "2026-12-31T14:57:28.242787+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC038747%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "sucralfate",
+              "theophylline"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "d79875fcd98c274f11fffb3f328c68fdec53679401a0d8c1686479f89975db08",
+            "3": "dbb8ac9a0cac2d73040d4ef9901faa1c795504e42dcbf6387b68145b3e84a07a",
+            "7": "822945e510125abd2230cad16f1550fe09e2bd45350cd33efa578dd13942a3c6",
+            "11": "7231c8ab600581d896def981ad20fe6424fc58bbb1a92e59c94d3295bd6f0b8c"
+          },
+          "hits": [
+            "sucralfate",
+            "theophylline"
+          ]
+        }
+      ]
+    },
+    "J04A-2": {
+      "name": "ETHAMBUTOL",
+      "code": "AC24894100",
+      "ingredient": "ETHAMBUTOL HCL 400 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第024894號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/5741a6fc-b565-4f9f-b9d1-005215882c3b?c=2",
+          "sha256": "85d91d6ef5ecba90132d8a191ad421a040043edf967564dd845a83a516808a49",
+          "observed": "2026-12-31T17:43:40.308682+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/5741a6fc-b565-4f9f-b9d1-005215882c3b?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_d736322f-4f66-4f19-8ca0-0cfcb81f3587?c=2",
+          "sha256": "964018e2a9b6b3d1c853aa4299f203cffe1e3d387ebf4a890d22d694bd8fa5a5",
+          "observed": "2026-12-31T17:43:43.553423+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_d736322f-4f66-4f19-8ca0-0cfcb81f3587?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_text",
+          "hits": []
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f45b43ca-b5c4-4364-b41d-c58839ce66b1?c=2",
+          "sha256": "2d5ca481f768f0285fbfd0a05107bebe1032eb754c2cb98719ee6631200fe709",
+          "observed": "2026-12-31T17:43:47.353265+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f45b43ca-b5c4-4364-b41d-c58839ce66b1?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        }
+      ]
+    },
+    "L01A-1": {
+      "name": "CYCLOPHOSPHAMIDE",
+      "code": "BC12601100",
+      "ingredient": "CYCLOPHOSPHAMIDE 50 MG",
+      "form": "糖衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第012601號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第012601號",
+          "sha256": "b695b91da60a870da44dba09b8a06b359cae08711228388eb5f1985f13d6b6eb",
+          "observed": "2026-12-31T17:43:51.677046+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC012601%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "aprepitant",
+              "busulfan",
+              "ciprofloxacin",
+              "fluconazole"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "1c5f1f5620d8b62bb7a7a35ac1a4910d13ff980301c51f52487271ecd069b449",
+            "3": "0c23e443e04ddd63278c359a898882aee4e1327778a7db03d9d1ef042cec7ee2",
+            "7": "ce5c23d902e869ff69e9128890cff237c54117413089988973ea1d880b41758f",
+            "11": "a09887b18e4d617b26a671ec9bc5847d579221828c4d64e15a36596c3876d48a"
+          },
+          "hits": [
+            "aprepitant",
+            "busulfan",
+            "ciprofloxacin",
+            "fluconazole"
+          ]
+        }
+      ]
+    },
+    "L01B-2": {
+      "name": "FLUOROURACIL",
+      "code": "AA58033238",
+      "ingredient": "FLUOROURACIL 50 MG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛部藥製字第058033號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第058033號",
+          "sha256": "0e2ba8733afd91486f4895e4e9f366e4e13fbd738156cc39a7898fda6d0c04d7",
+          "observed": "2026-12-31T17:43:55.122456+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC058033%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "leucovorin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "f2c171aec06ea916335106f3e355e504f795f5322084b61318ab650ceba67c90",
+            "3": "7c46b4cbfbf75b7b51a0bec6a8a2a4b9e815c11262f5269de90bccc35f6037f4",
+            "7": "77dd5ced4c38ec2d51af463c25ab1477ff1e55ff07c10fd9d69c8d5fd3d17cad",
+            "11": "ca59c7d34682d28e0bea77e617159d24dc0c70a0c84396b204fc95631acb5624"
+          },
+          "hits": [
+            "leucovorin"
+          ]
+        }
+      ]
+    },
+    "L04A-2": {
+      "name": "METHOTREXATE",
+      "code": "BC22726100",
+      "ingredient": "METHOTREXATE (SODIUM) 2.5 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第022726號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022726號",
+          "sha256": "c76056f7f427f8d98c7b2cd1a1b03513f491990262a5fd4cf15b080292278c6b",
+          "observed": "2026-12-31T15:51:25.703667+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022726%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "aspirin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "7d2d21434d1256dd615a6a4c85acb43529a544161dbf1dbebd061c53f89a49ce",
+            "3": "acef2dcf877d1c942c2b86289e8d1e754eba44b39e015494cbaeeecba34cb79a",
+            "7": "40b02349471c088bb7eb5afcfa23fb0ac208404a0a7cf03a3969bbcf4364647a",
+            "11": "333145ddb7de72a7464a2fe6aa3d764e09fb6b9af91157b1d45df449add837c9"
+          },
+          "hits": [
+            "aspirin"
+          ]
+        }
+      ]
+    },
+    "N02B-1": {
+      "name": "ACETAMINOPHEN",
+      "code": "A032320100",
+      "ingredient": "ACETAMINOPHEN (=PARACETAMOL) 500 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第032320號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032320號",
+          "sha256": "9f34b2fffda9076fd6df28e7c6ea46784927e4265e0025333dad6d5778fd114e",
+          "observed": "2026-12-31T15:25:22.251278+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC032320%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "no_interaction_heading",
+          "hits": []
+        }
+      ]
+    },
+    "R01A-1": {
+      "name": "FLUTICASONE FUROATE",
+      "code": "BC248774FK",
+      "ingredient": "FLUTICASONE FUROATE 27.5 MCG/DOSE",
+      "form": "鼻用懸液劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第024877號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024877號",
+          "sha256": "de131f7029fbfd23f697ac620423481b08ad290375fa0ba51b0f44545b6a7619",
+          "observed": "2026-12-31T17:44:00.198359+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC024877%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "ketoconazole"
+            ],
+            "11": [
+              "vilanterol"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "33d058489badc0fd35d9bc41633f8ab61f3d55da052b9758c626450f463cd1c6",
+            "3": "232e76a258add1a7c4051cec52a26bcde44b471249a450aa5559029dc7cd0b04",
+            "7": "4378a3980f3fbcff4d6a1f31feec2cde6ce90d55ae2742e6ff78d9f91f0d7aa5",
+            "11": "1ed5af3f98de265291ca1e68a191e8fde1132047aee2156d2b7fd8f2145a67e4"
+          },
+          "hits": [
+            "ketoconazole",
+            "vilanterol"
+          ]
+        }
+      ]
+    },
+    "R03A-2": {
+      "name": "SALBUTAMOL",
+      "code": "AC43572414",
+      "ingredient": "SALBUTAMOL (SULFATE) 2 MG/ML",
+      "form": "吸入用液劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第043572號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043572號",
+          "sha256": "b87b9d6b8b5b8d8ebde81a8bcd53be4bfec92fab008893ca033a89dcf32db88f",
+          "observed": "2026-12-31T17:29:45.019784+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC043572%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "edc6362d50fd0b835d18eedb640a97d2256971101c17ed3b2a293c5615798cb4",
+            "3": "9d47f819bb5b68d0dff2be6d6a9361c13d5711cc41641bb3c41db5d30d1fecba",
+            "7": "fc8f7b83f3530d576714787ba878a3324522f07d56a720b370496c9a7875e6cc",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "R03B-1": {
+      "name": "IPRATROPIUM BROMIDE",
+      "code": "AB43943412",
+      "ingredient": "IPRATROPIUM BROMIDE .25 MG/ML",
+      "form": "吸入用液劑",
+      "identity": "review",
+      "permit": "衛署藥製字第043943號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043943號",
+          "sha256": "a80af6982f0329cbed1d0462c8f4afe2296e5647dd29fb5872c7f87d580090f8",
+          "observed": "2026-12-31T17:44:04.437887+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC043943%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "94c26e1d3ea5098ff4fed8d67f95f42c7fb958e575d6ef43948834fc64ec4bb4",
+            "3": "4ac89bec5a7914c208ffce2f3429210e71cd0324cb477f4582ce5e15936c4bc6",
+            "7": "43135ca56a269479e67360c0e5780b13e3d7a88d33fe8de84bf2e575792c22f0",
+            "11": "5a5556e1b6671e404cdae33f5b6d7f63b708c4bfcc3f25b1cbf576693b0667f3"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "R03D-1": {
+      "name": "THEOPHYLLINE",
+      "code": "BC196241G0",
+      "ingredient": "THEOPHYLLINE (ANHYDROUS) 200 MG",
+      "form": "持續性藥效膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第019624號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第019624號",
+          "sha256": "6e254fae721af740f52d2cb2ccc684e17ee0668680cbd5dba46b4e183be9b846",
+          "observed": "2026-12-31T14:57:46.279755+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC019624%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "cimetidine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "9f1c366dfaeb0e953b47f3e2ad9ec65b5b0dddbf82ae5f1b172c509f941ca928",
+            "3": "d7216b238610fdf034db000b4cea0184996cb6a7b937a05a24ae3fab3eccc08e",
+            "7": "0850b8af5c84afef319c73a2fa326530521fd1b2b69f07e529e135c13ccfbedf",
+            "11": "cf8fa88d565decfda6126fe729ea8ad6e9bf8aad6d2d534f91c21d02bc2be407"
+          },
+          "hits": [
+            "cimetidine"
+          ]
+        }
+      ]
+    },
+    "S01E-1": {
+      "name": "ACETAZOLAMIDE",
+      "code": "NC07548100",
+      "ingredient": "ACETAZOLAMIDE 250 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "內衛藥製字第007548號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/內衛藥製字第007548號",
+          "sha256": "bc5bad861ae5b6ccce38a64f6df9d8ba80dfdae4fad050fb668dfd7db1ec7a20",
+          "observed": "2026-12-31T17:44:09.137962+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E5%85%A7%E8%A1%9B%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC007548%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "salicylate"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "9d1e4871dd2cca86979a7fd49f59bfb911fb2525944903e66e67903162228291",
+            "3": "c815107b78b7dc7f86c4ce8cdf04d9e9d640b7047c4fa0f7bd792733f4b03a7a",
+            "7": "28b0056bbc920638ce78a850c005d647836e924c1cba34e24ff4d694230998e8",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": [
+            "salicylate"
+          ]
+        }
+      ]
+    }
+  }
+}
