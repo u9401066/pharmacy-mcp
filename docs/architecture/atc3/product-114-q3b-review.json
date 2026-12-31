@@ -1,0 +1,67 @@
+{
+  "index_sha256": "7c024a557aa447ffd026e7a07fffba45c328720141a2706ad1156864d89e4f86",
+  "seats": {
+    "A07D-1": {
+      "next_step": "第 7 節列目前尚無資訊。追同證號核准版，保留三藥與雙藥暴露差異。",
+      "route": "oral",
+      "pairs": {}
+    },
+    "A12A-2": {
+      "next_step": "品項欄位待核，第 7 節為儲存條件，無獨立交互作用標題。先核主成分基準及注意事項。",
+      "route": "unverified",
+      "pairs": {}
+    },
+    "B01A-1": {
+      "next_step": "未逐字對上現有四個夥伴。另追第 7 節 methotrexate 劑量分層、probenecid 和 digoxin。核對腸溶劑型與服用次序。",
+      "route": "oral",
+      "pairs": {}
+    },
+    "B03A-3": {
+      "next_step": "有證號、無本批仿單連結。另追原標示、元素鐵含量與途徑。",
+      "route": "unverified",
+      "pairs": {}
+    },
+    "C03C-1": {
+      "next_step": "未逐字對上目前四個夥伴。先回查同成分類別及腎小管排泄，勿直接套用靜注試驗。",
+      "route": "oral",
+      "pairs": {}
+    },
+    "H03A-1": {
+      "next_step": "查給藥間隔、長期 TSH 和劑量變更。鈣製劑未逐鹽列名。",
+      "route": "oral",
+      "pairs": {
+        "ciprofloxacin": {
+          "pmid": "23647409",
+          "status": "direction_only",
+          "limits": "第 7 節列吸收下降。單次 1000 μg 與 ciprofloxacin 750 mg 的六小時總 T4 AUC 下降 39%。不能推估每錠 50 μg 的效果。"
+        },
+        "rifampin": {
+          "pmid": "23647409",
+          "status": "different_conditions",
+          "limits": "第 7 節列誘導代謝和排除。單次六小時 T4 AUC 上升 25%，另有 PMID 28081173 治療中 TSH 上升。測量時間與端點不同，無法用單次吸收推定長期影響。"
+        }
+      }
+    },
+    "J01M-3": {
+      "next_step": "第 7 節列目前尚無資訊。回查口服 200 mg 與研究 400 mg 的給藥間隔及製劑差異。",
+      "route": "oral",
+      "pairs": {}
+    },
+    "N02B-3": {
+      "next_step": "查原始單位、鎮靜與呼吸風險。制酸劑複方不換算成氧化鎂單方。",
+      "route": "oral",
+      "pairs": {
+        "morphine": {
+          "pmid": "10866910",
+          "status": "direction_only",
+          "limits": "第 7 節記載 12 人先服緩釋 morphine 再隔兩小時 gabapentin 600 mg，AUC 增加 44%。原摘要 43.9 至 63.4 的比值近似，絕對單位待核，不能推及本品 100 mg 單顆或呼吸安全。"
+        }
+      }
+    },
+    "S02A-1": {
+      "next_step": "第 7 節列目前尚無資訊。只追點耳製劑、鼓膜狀態與全身暴露，口服吸收研究不可轉用。",
+      "route": "otic",
+      "pairs": {}
+    }
+  }
+}

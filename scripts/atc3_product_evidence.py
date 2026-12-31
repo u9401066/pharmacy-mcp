@@ -21,6 +21,13 @@ INDEX = ROOT / "product-114-pk2.json"
 NOTES = ROOT / "product-114-pk2-review.json"
 
 
+NEXT_PATCH = ROOT / "progress-114-q3b.json"
+NEXT_INDEX = ROOT / "product-114-q3b.json"
+NEXT_NOTES = ROOT / "product-114-q3b-review.json"
+RECHECK = ROOT / "source-recheck-q3b.json"
+RECEIPTS = ROOT / "q3-receipts.json"
+
+
 class Page(_Anchors):
     def __init__(self):
         super().__init__()
@@ -42,7 +49,7 @@ def terms(text, partners):
     )
 
 
-def extract(path, permit, url, partners):
+def extract(path, permit, url, partners, *, legacy_scope=False):
     receipt = read(path.with_suffix(".json"))
     raw = path.with_suffix(".raw").read_bytes()
     if (
@@ -67,14 +74,24 @@ def extract(path, permit, url, partners):
     page = Page()
     page.feed(raw.decode("utf-8-sig"))
     page.close()
-    if page.permits != [permit] or page.inner or page.sections.get("7") != "交互作用":
+    if page.permits != [permit] or page.inner:
+        raise ValueError("Unverified permit")
+    if (
+        page.sections.get("7") == "儲存條件"
+        and page.sections.get("3") == "使用上注意事項"
+        and "交互作用" not in page.sections.values()
+    ):
+        return {**receipt, "scope": "no_interaction_heading", "hits": []}
+    if page.sections.get("7") != "交互作用":
         raise ValueError("Unverified label or section")
     sections = {k: " ".join(page.content.get(k, [])) for k in ("1", "3", "7")}
     if not all(sections.values()):
         raise ValueError("Missing product, administration or interaction text")
     return {
         **receipt,
-        "scope": "html_section_7",
+        "scope": "no_information"
+        if not legacy_scope and sections["7"].strip() == "目前尚無資訊。"
+        else "html_section_7",
         "section_sha256": {
             k: hashlib.sha256(v.encode()).hexdigest() for k, v in sections.items()
         },
@@ -82,14 +99,15 @@ def extract(path, permit, url, partners):
     }
 
 
-def cohort():
+def cohort(extension=False):
     base = ROOT / "progress-114.json"
     prior = read(base)
-    patch = read(PATCH)
+    patch_path = NEXT_PATCH if extension else PATCH
+    patch = read(patch_path)
     if (
         patch["from"] != prior["snapshot"]
         or patch["prior_sha256"] != SHA(base)
-        or patch["through"] != PREFIX
+        or patch["through"] != ("20261231-q3b" if extension else PREFIX)
         or prior["identity_sha256"] != SHA(ROOT / "identity-114.json")
         or prior["volume_sha256"] != SHA(ROOT / "volume-114.json")
     ):
@@ -101,13 +119,21 @@ def cohort():
     )
 
 
-def capture(cache):
-    seats, studies, snapshot = cohort()
+def targets(seats, extension):
+    ids = {k for k, v in seats.items() if v["after"] >= 3}
+    if extension:
+        ids -= read(INDEX)["records"].keys()
+    return ids
+
+
+def capture(cache, extension=False):
+    seats, studies, snapshot = cohort(extension)
+    selected = targets(seats, extension)
     volume = read(ROOT / "volume-114.json")["groups"]
     ids = read(ROOT / "identity-114.json")["exemplars"]
     records = {}
     for key, seat in seats.items():
-        if seat["after"] < 3:
+        if key not in selected:
             continue
         code = seat["example_code"]
         product = ids[code]
@@ -120,7 +146,13 @@ def capture(cache):
         ):
             raise ValueError("Exemplar mismatch")
         captures = [
-            extract(cache / f"{key}-{n}", product["permit"], url, partners)
+            extract(
+                cache / f"{key}-{n}",
+                product["permit"],
+                url,
+                partners,
+                legacy_scope=not extension,
+            )
             for n, url in enumerate(ATC["links"](product.get("inserts", [])), 1)
         ]
         records[key] = {
@@ -132,21 +164,26 @@ def capture(cache):
             "permit": product.get("permit"),
             "captures": captures,
         }
-    return {"patch_sha256": SHA(PATCH), "snapshot": snapshot, "records": records}
+    return {
+        "patch_sha256": SHA(NEXT_PATCH if extension else PATCH),
+        "snapshot": snapshot,
+        "records": records,
+    }
 
 
-def checked(index, notes):
-    seats, studies, snapshot = cohort()
+def checked(index, notes, extension=False):
+    seats, studies, snapshot = cohort(extension)
+    path = NEXT_INDEX if extension else INDEX
     if (
-        index["patch_sha256"] != SHA(PATCH)
+        index["patch_sha256"] != SHA(NEXT_PATCH if extension else PATCH)
         or index["snapshot"] != snapshot
-        or notes["index_sha256"] != SHA(INDEX)
-        or index != read(INDEX)
+        or notes["index_sha256"] != SHA(path)
+        or index != read(path)
     ):
         raise ValueError("Stale review or index")
     records = index["records"]
     if (
-        records.keys() != {k for k, v in seats.items() if v["after"] >= 3}
+        records.keys() != targets(seats, extension)
         or notes["seats"].keys() != records.keys()
     ):
         raise ValueError("Incomplete review")
@@ -160,7 +197,9 @@ def checked(index, notes):
         if pairs and (
             entry["identity"] != "concordant_fields"
             or len(entry["captures"]) != 1
+            or entry["captures"][0]["scope"] not in ("html_section_7", "pdf_text")
             or decision["route"] != "oral"
+            or entry["form"] in ("點耳液劑", "點眼液劑")
             or not entry["permit"]
         ):
             raise ValueError("Unresolved product")
@@ -178,9 +217,68 @@ def checked(index, notes):
     return records
 
 
+def fulltext_receipt(path, pmid):
+    """Summarize an MCP response without crediting an access notice as text."""
+    response = read(path)
+    if (
+        response.get("tool") != "get_fulltext"
+        or response.get("identifiers", {}).get("pmid") != pmid
+    ):
+        raise ValueError("Wrong full text response")
+    body = (response.get("content") or "").strip()
+    status = "unavailable"
+    if body.casefold().startswith("not available for public api users"):
+        status = "access_notice"
+    elif body and any(
+        (s.get("content") or "").strip()
+        for s in response.get("content_sections", []) or []
+    ):
+        status = "preview_only"
+    return {"sha256": SHA(path), "response": status}
+
+
+def followups(seat, review):
+    document = read(RECHECK)
+    patch = read(NEXT_PATCH)
+    if (
+        document["review_sha256"] != SHA(NOTES)
+        or document["receipts_sha256"] != SHA(RECEIPTS)
+        or document["snapshot"] != patch["snapshot"]
+        or document["patch_sha256"] != SHA(NEXT_PATCH)
+    ):
+        raise ValueError("Stale follow-up")
+    receipts = read(RECEIPTS)
+    checks = document["seats"][seat]
+    if checks.keys() != {
+        k for k, v in review["pairs"].items() if v["status"] == "source_difference"
+    }:
+        raise ValueError("Missing source difference")
+    for key, check in checks.items():
+        search = receipts[check["search"]]
+        if (
+            check["original"] != review["pairs"][key]["pmid"]
+            or not {check["original"], *check["reviewed"]} <= set(search["pmids"])
+            or check["status"] != "unresolved"
+            or not check["limits"]
+            or not check["next_step"]
+        ):
+            raise ValueError("Unbound follow-up")
+    return {
+        k: {
+            **v,
+            "snapshot": document["snapshot"],
+            "observed": receipts[v["search"]]["observed"],
+        }
+        for k, v in checks.items()
+    }
+
+
 def lookup(code):
     index, notes = read(INDEX), read(NOTES)
     records = checked(index, notes)
+    if not any(item["code"] == code for item in records.values()):
+        index, notes = read(NEXT_INDEX), read(NEXT_NOTES)
+        records = checked(index, notes, True)
     matches = [k for k, v in records.items() if v["code"] == code]
     if len(matches) != 1:
         raise ValueError("Expected one exact NHI exemplar code in this review")
@@ -199,6 +297,9 @@ def lookup(code):
             partner: f"https://pubmed.ncbi.nlm.nih.gov/{link['pmid']}/"
             for partner, link in review["pairs"].items()
         },
+        "source_followups": followups(k, review)
+        if any(v["status"] == "source_difference" for v in review["pairs"].values())
+        else {},
         "evidence_scope": "research_only",
         "clinical_transfer": False,
         "approved_label_version": None,
@@ -216,6 +317,11 @@ if __name__ == "__main__":
     build = sub.add_parser("capture")
     build.add_argument("cache", type=Path)
     build.add_argument("output", type=Path)
+    build.add_argument(
+        "--extension",
+        action="store_true",
+        help="Only seats newly reaching three partners in q3b",
+    )
     query = sub.add_parser("lookup")
     query.add_argument("code")
     args = parser.parse_args()
@@ -225,7 +331,7 @@ if __name__ == "__main__":
         except ValueError as exc:
             parser.error(str(exc))
     else:
-        report = capture(args.cache)
+        report = capture(args.cache, args.extension)
         with args.output.open("x", encoding="utf8") as f:
             json.dump(report, f, indent=2, ensure_ascii=False)
             f.write("\n")

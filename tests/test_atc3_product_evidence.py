@@ -85,3 +85,81 @@ def test_optional_replay_of_each_label_and_checked_section():
     if not (cache := os.getenv("PHARMACY_ATC3_PK_LABELS")):
         pytest.skip("Optional TFDA label receipts")
     assert M["capture"](Path(cache)) == INDEX
+
+
+def test_extension_is_disjoint_and_does_not_promote_absence():
+    new = M["read"](M["NEXT_INDEX"])
+    notes = M["read"](M["NEXT_NOTES"])
+    records = M["checked"](new, notes, True)
+    assert len(records) == 9 and not records.keys() & INDEX["records"].keys()
+    assert sum(len(r["captures"]) for r in records.values()) == 8
+    assert sum(len(r["pairs"]) for r in notes["seats"].values()) == 3
+    assert M["lookup"]("A033686100")["sources"][0]["scope"] == "no_interaction_heading"
+    assert not M["lookup"]("N013475100")["sources"]
+    for code in ("AC222891G0", "AB38213100", "AC47116421"):
+        result = M["lookup"](code)
+        assert result["sources"][0]["scope"] == "no_information"
+        assert not result["pairs"] and not result["clinical_transfer"]
+    assert M["lookup"]("AC47116421")["route"] == "otic"
+    other = deepcopy(notes)
+    other["seats"]["S02A-1"].update(
+        route="oral", pairs=notes["seats"]["H03A-1"]["pairs"]
+    )
+    with pytest.raises(ValueError, match="Unresolved product"):
+        M["checked"](new, other, True)
+    result = M["lookup"]("BC25533100")
+    assert result["pairs"]["rifampin"]["status"] == "different_conditions"
+    assert result["pairs"]["ciprofloxacin"]["pmid"] == "23647409"
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), True) == new
+
+
+def test_followups_cover_each_difference_and_preserve_pmid_scope():
+    follow = M["read"](M["RECHECK"])
+    graph = load_graph("20261231-q3b")
+    assert graph.snapshot == follow["snapshot"]
+    studies = {
+        (frozenset(c["pair"]), s["pmid"])
+        for c in graph.reports["claims"]
+        for s in c.get("studies", [])
+    }
+    expected = {
+        (k, p)
+        for k, d in NOTES["seats"].items()
+        for p, v in d["pairs"].items()
+        if v["status"] == "source_difference"
+    }
+    assert len(expected) == 5 and expected == {
+        (k, p) for k, items in follow["seats"].items() for p in items
+    }
+    for k, p in expected:
+        entry = INDEX["records"][k]
+        result = M["lookup"](entry["code"])
+        check = result["source_followups"][p]
+        assert (
+            result["pairs"][p]["status"] == "source_difference"
+            and check["status"] == "unresolved"
+        )
+        assert result["snapshot"] == INDEX["snapshot"] != check["snapshot"]
+        assert all(
+            (frozenset((entry["name"].lower(), p)), pid) in studies
+            for pid in check["reviewed"]
+        )
+        if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            pmid = check["original"]
+            path = Path(cache) / "review" / f"full-{pmid}.json"
+            assert M["fulltext_receipt"](path, pmid) == check["fulltext_request"]
+    altered = deepcopy(NOTES["seats"]["G04B-1"])
+    altered["pairs"]["digoxin"]["pmid"] = "1"
+    with pytest.raises(ValueError, match="Unbound follow-up"):
+        M["followups"]("G04B-1", altered)
+
+
+def test_successful_access_notice_is_not_fulltext(tmp_path):
+    path = tmp_path / "notice.json"
+    path.write_text(
+        '{"tool":"get_fulltext","identifiers":{"pmid":"1"},"status":"complete","fulltext_available":true,"content":"Not available for public API users.","content_sections":[]}'
+    )
+    assert M["fulltext_receipt"](path, "1")["response"] == "access_notice"
+    with pytest.raises(ValueError, match="Wrong full text"):
+        M["fulltext_receipt"](path, "2")

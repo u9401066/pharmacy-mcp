@@ -1,0 +1,86 @@
+{
+  "review_sha256": "b3bcf55a3c1244df4ac0a507d6022beaa5e68df1bd05b17a421ed8bc1e5c74db",
+  "receipts_sha256": "675b42be7cc961f0cc628053f25f5716d3cf1fff10c882351208574ad511729b",
+  "snapshot": "9f47d1ea0553b43c49bc33fc2c094fb4e50a9e2e5dc0d1f8c5bf6d9d18ffe9b4",
+  "patch_sha256": "b18c3104744a45519b4b81b3560a3a2c7a3863137ce4c99368e4946e28942fc1",
+  "seats": {
+    "C10A-1": {
+      "ticagrelor": {
+        "original": "37786998",
+        "fulltext_request": {
+          "sha256": "df60042a4d729c286d0dca09d08cb4d1984c97aa01cd2a4eaf31dcb7bbb46216",
+          "response": "access_notice"
+        },
+        "search": "contrast-statins",
+        "reviewed": {
+          "43189242": "TABLE 2, PMC13871064"
+        },
+        "status": "unresolved",
+        "limits": "原研究 9 人 AUC 為對照 2.6 倍。新研究隨機 28 人，各劑量單用 14、併用 13 人，10 及 20 mg 的 AUCinf 比為 2.26 和 2.35。接近標示 2.3 倍，無法確認引用同一研究。",
+        "next_step": "核對 TFDA 核准版本、試驗編號 NCT06554821 與 AUC 時窗。"
+      },
+      "fostamatinib": {
+        "original": "26748647",
+        "fulltext_request": {
+          "sha256": "03abd190283da6297a89b186883b1dcf0962e75896180b7364c79d27d74ebf85",
+          "response": "preview_only"
+        },
+        "search": "contrast-statins",
+        "reviewed": {
+          "26748647": "Table 4, PMC4767723"
+        },
+        "status": "unresolved",
+        "limits": "原文 AUCinf 比值 195.6% 即增加 95.6%，90% CI 177.6–215.3%。點估計未達兩倍，區間上限超過兩倍不能證實標示所指的暴露量。",
+        "next_step": "追原廠報告的估計方法、暴露端點與受試者分析集。"
+      }
+    },
+    "G04B-1": {
+      "digoxin": {
+        "original": "27350625",
+        "fulltext_request": {
+          "sha256": "2bb21d92ec4bac56a90d461cd4f00fcd07b03ce7ada6227c77cdf2980c67f802",
+          "response": "access_notice"
+        },
+        "search": "contrast-beta3",
+        "reviewed": {
+          "27350625": "abstract"
+        },
+        "status": "unresolved",
+        "limits": "取得摘要，全文請求只回傳存取限制。25 人試驗報 AUC 增加 27%、峰值增加 29%。仿單兩個 AUC 值直接算得增加 15.6%，仍無法重建估計方法。",
+        "next_step": "取得原始 AUC 表和分析集，核對均值種類與個體內比值。"
+      }
+    },
+    "J01F-2": {
+      "midazolam": {
+        "original": "17635500",
+        "fulltext_request": {
+          "sha256": "4c14906a006ad9223cbe6de032d5bb354b2bacf4c303f3fce589b8537166e050",
+          "response": "unavailable"
+        },
+        "search": "contrast-macrolide",
+        "reviewed": {
+          "9728893": "abstract"
+        },
+        "status": "unresolved",
+        "limits": "另 16 名 20–40 歲志願者全身清除率由 28 降至 10 L/h，口服可用率 0.31 升至 0.75。不能倒算靜脈 AUC 去取代仿單 2.7 倍或高齡試驗 3.2 倍。",
+        "next_step": "重取 PMC2291277 並追仿單靜脈試驗之年齡與配對 AUC。"
+      }
+    },
+    "J02A-1": {
+      "digoxin": {
+        "original": "9421099",
+        "fulltext_request": {
+          "sha256": "ef501f04156dfc1091485f8113d1b3465428bf904636ba46acfba090cd1825d3",
+          "response": "access_notice"
+        },
+        "search": "contrast-anti",
+        "reviewed": {
+          "8936563": "abstract"
+        },
+        "status": "unresolved",
+        "limits": "另 10 人交叉研究各期第十天給藥後 12 小時濃度 1.0 至 1.8 nmol/L。不能解釋峰值顯著性或仿單引用。",
+        "next_step": "追含採血時點、Cmax 和信賴區間的原表，區分單劑與多劑。"
+      }
+    }
+  }
+}

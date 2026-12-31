@@ -149,7 +149,7 @@ python scripts/atc3_progress.py report "$d/screen-114.json" pk-delta.json --foll
 - [Mirabegron 50 mg 持續錠](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026216號)仿單第 7 節記載併用 100 mg 時，digoxin AUC 由 16.7 至 19.3 ng·h/mL。兩數直接相除的增幅約 15.6%，同段與 [PMID 27350625](https://pubmed.ncbi.nlm.nih.gov/27350625/) 均報 27%。平均數、估計量及對照是否一致待查。此處僅重算比值，未以模擬選定某一數字。
 - Rosuvastatin 併用 ticagrelor 或 fostamatinib、clarithromycin 併用靜脈 midazolam、itraconazole 併用 digoxin 也保留差異。不同試驗、族群、劑量與終點可能導致不同結果，需取得原表及仿單引用文獻。
 
-在 repo 開發環境用下列維護腳本查詢精確健保碼。此功能限本次覆核的 29 席，未擴大已凍結的 MCP 工具介面。輸出的 study_urls 連回 PubMed，sources 連回 TFDA。回傳 clinical_transfer 為 false，缺配對表示未完成對照。上游網址內容日後可能變化。
+在 repo 開發環境用下列維護腳本查詢精確健保碼。下列為首批 29 席的示例，後續擴充至 38 席，未擴大已凍結的 MCP 工具介面。輸出的 study_urls 連回 PubMed，sources 連回 TFDA。回傳 clinical_transfer 為 false，缺配對表示未完成對照。上游網址內容日後可能變化。
 
 ```sh
 python scripts/atc3_product_evidence.py lookup BC21914100
@@ -183,3 +183,28 @@ python scripts/atc3_progress.py report "$d/screen-114.json" q3b-delta.json --fol
 ```
 
 拿掉最後的 `--prior` 及其參數並換新輸出檔即可重建完整逐席未解清單。後續以完整報告作為比較輸入。
+
+## 品項增量與來源差異回查
+
+保留 pk2 版 29 席，另外[核對新達門檻的九席](architecture/atc3/product-114-q3b-review.json)。兩批共 38 席，35 份仿單收件，40 項仿單與研究對照。仍只有 8 席有三項以上對照，扣除來源差異後 5 席。這些數量不能代表已核准版本或個案適用性。
+
+[新增八份收件](architecture/atc3/product-114-q3b.json)中，三份第七節明列目前尚無資訊，一份第七節是儲存條件，另四份可定位交互作用內容。硫酸亞鐵有證號，查無本批仿單連結。未逐字命中、未取得、未列資訊、途徑不合分別保留。舊版 pk2 仍用原收件範圍重播，J01E-1 缺少具體資訊記於逐席判讀。
+
+| 查詢代碼 | 研究對照或停止條件 |
+|---|---|
+| BC25533100 | Levothyroxine 併 ciprofloxacin 的吸收下降。Rifampin 的單次結果、治療中 TSH 與仿單酵素誘導描述分列。 |
+| BC22823100 | 先給緩釋 morphine，兩小時後 gabapentin 600 mg，不能外推單顆 100 mg。 |
+| AC47116421 | Ofloxacin 點耳液，不套用口服研究。 |
+| BC26216100 | Mirabegron 的 digoxin AUC 差異保留於 source_followups。 |
+
+```sh
+python scripts/atc3_product_evidence.py lookup BC25533100
+python scripts/atc3_product_evidence.py lookup AC47116421
+python scripts/atc3_product_evidence.py capture 收件目錄 增量.json --extension
+```
+
+[五項來源差異](architecture/atc3/source-recheck-q3b.json)均再查，全部保持未解。原判讀與追加證據各有圖譜快照。原五篇的全文工具回傳三筆存取提示、一筆缺正文及一筆預覽，均不直接升級為原表。另按 PMID、PMC、表名及 XML 雜湊核對下列兩份原表。
+
+- [PMID 43189242 表 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC13871064/) 的 rosuvastatin 10 和 20 mg 併 ticagrelor，AUCinf 比為 2.26 和 2.35。不能依四捨五入認定仿單引用。
+- [PMID 26748647 表 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC4767723/) 的 rosuvastatin 併 fostamatinib，AUCinf 比 195.6%，即增加 95.6%。信賴區間跨過兩倍，無從確認仿單「超過兩倍」的來源。
+- PMID 9728893 提供清除率，PMID 8936563 提供給藥後 12 小時濃度。兩者分別無法替代靜脈 AUC 比和峰值。PMID 27350625 尚缺原始統計表。
