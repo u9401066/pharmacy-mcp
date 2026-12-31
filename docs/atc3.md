@@ -45,3 +45,16 @@
 Erythromycin 研究中，rosuvastatin 的 AUC 至末次測量下降 20%，atorvastatin 的抑制活性測定包含活性代謝物，AUC 外推至無窮增加 32.5%。終點不同，不合併。Pitavastatin 併用單次 rifampin 的 AUC 增加 573.5%，不能外推到長期使用。Efavirenz 試驗未見顯著差異也不能推定等效。暫留 PMID 12099384 待拆解雙向終點。
 
 [批次差異](architecture/audits/ddi-20261231-c10a.json)保留原 138 對中的 131 對文獻連結，總計 148 對、159 條主張、137 篇文獻。具 primary_source 關係的配對從 64 增至 74。保留[後續調查](architecture/audits/ddi-20261231-actions-c10a.json)。開發資料版 2026.12.31.1，已發布的 1.0.0 封存不動。原始研究已報告測量值，本批無需推導或四庫模擬。
+
+## A10B、C01A 與研究衝突
+
+[檢索收件](architecture/atc3/glycemia-receipts.json)與[原始資料](../src/pharmacy_mcp/data/ddi_batches/20261231-glycemia-base.json)可由 PMID 回查。以 2026.12.31.2 的開發資料重播，[新增 12 對](architecture/audits/ddi-20261231-glycemia.json)，總計 160 對、171 條主張、149 篇文獻。直接關係 86 對。相同配對跨席或同文獻多臂各自去重。
+
+| 名稱 | 研究夥伴與 PMID |
+|---|---|
+| metformin | trimethoprim 23305245、pyrimethamine 21544077、cephalexin 12222753、acarbose 7818725 |
+| glimepiride | rifampin 11136298、fluconazole 與 fluvoxamine 11309547、gemfibrozil 11719730 |
+| acarbose | metformin 7818725、glibenclamide 6437842、rosiglitazone 11417440、digoxin 9702852 與 12389338 |
+| digoxin | nitrendipine 2455147、acarbose 同上，另有既存研究 |
+
+例如以 `PharmacyHarness` 呼叫 `await harness.query("digoxin", sources=["ddi-evidence"], context={"partner": "acarbose"})`，反向亦同。查閱 `uncertainty`、`open_questions` 及 `claims[].studies`。[兩個試驗](../src/pharmacy_mcp/data/ddi_batches/20261231-glycemia-contrast.json)分別在間隔 30、60 分鐘觀察到峰值下降、上升。劑量、預處理與間隔同時變化，不能從中指定最佳間隔。未採用摘要疑似有誤的濃度單位或模擬穩態數值。待取全文，核對採血與單位後再決定是否能在四庫做同條件驗算。[16 筆追查](architecture/audits/ddi-20261231-actions-glycemia.json)保留原有 8 項終點問題與 7 項差異，新增此項差異。

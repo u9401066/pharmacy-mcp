@@ -914,17 +914,19 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-c10a-queue.json"
+    path = (
+        SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-glycemia-queue.json"
+    )
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 148 and result["counts"] == {"endpoint": 8, "signal": 7}
+    assert result["pairs"] == 160 and result["counts"] == {"endpoint": 8, "signal": 8}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 6,
+        "search_history": 7,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -1657,3 +1659,26 @@ async def test_atc3_c10a_original_studies_and_conditions():
     assert efv["direction"] == "no_significant_change"
     assert efv["studies"][0]["measurements"]["auc_0_tau_ratio"] == 0.89
     assert not lookup("pitavastatin", partner="ritonavir")["claims"]
+
+
+def test_atc3_glycemia_conflict_is_bidirectional_and_keeps_measured_endpoints():
+    for name, partner in (("acarbose", "digoxin"), ("digoxin", "acarbose")):
+        page = lookup(name, partner=partner)
+        assert page["uncertainty"] == "unresolved"
+        assert page["open_questions"][0]["scope"] == "signal"
+        (claim,) = page["claims"]
+        assert claim["affected"] == "digoxin"
+        assert claim["signals"][0]["kind"] == "discordant_results"
+        assert [
+            (s["pmid"], s["direction"], s["measurements"]["spacing_min"])
+            for s in claim["studies"]
+        ] == [("9702852", "decreased", 30), ("12389338", "increased", 60)]
+        assert "模擬" in claim["studies"][1]["observation"]
+    for drug, direction in [("fluconazole", "increased"), ("fluvoxamine", "mixed")]:
+        claim = lookup("glimepiride", partner=drug)["claims"][0]
+        assert claim["direction"] == direction
+        assert claim["studies"][0]["pmid"] == "11309547"
+    trial = lookup("metformin", partner="pyrimethamine")["claims"][0]["studies"][0]
+    assert trial["measurements"]["microdose_renal_clearance_decrease_percent"] == 23
+    assert trial["measurements"]["mg250_renal_clearance_decrease_percent"] == 35
+    assert "microdose_auc_percent_of_control" not in trial["measurements"]

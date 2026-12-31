@@ -1,0 +1,75 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-glycemia-review",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / unified_search + fetch_article_details",
+  "searches": {
+    "A10B-2": {
+      "query": "\"acarbose\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "limit": 15,
+      "total": 27,
+      "pmids": [
+        "10594485",
+        "11417440",
+        "12389338",
+        "9702852",
+        "9217947",
+        "24051476",
+        "10332701",
+        "28185012",
+        "28875706",
+        "8559114",
+        "17163286",
+        "28056420",
+        "8717785",
+        "9862881",
+        "25523370"
+      ],
+      "warnings": [],
+      "observed": "2026-12-31"
+    },
+    "acarbose-pk": {
+      "query": "acarbose[ti] AND (interaction[tiab] OR pharmacokinetics[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "limit": 15,
+      "total": 26,
+      "pmids": [
+        "28010166",
+        "10594485",
+        "17381499",
+        "11417440",
+        "12389338",
+        "33044102",
+        "10933749",
+        "32641379",
+        "9702852",
+        "36154601",
+        "24051476",
+        "2610717",
+        "10332701",
+        "8941033",
+        "9653595"
+      ],
+      "warnings": [],
+      "observed": "2026-12-31"
+    }
+  },
+  "papers": {},
+  "decisions": [
+    {
+      "pair": [
+        "acarbose",
+        "digoxin"
+      ],
+      "searches": [
+        "A10B-2",
+        "acarbose-pk"
+      ],
+      "findings": [],
+      "follow_up": {
+        "scope": "signal",
+        "reason": "峰值方向不同，摘要濃度單位與模擬穩態需分開核對。",
+        "next_step": "取兩篇全文的原始採血表及單位，依預處理、劑量與間隔分層。未取得前不可合併峰值或外推穩態。"
+      }
+    }
+  ]
+}

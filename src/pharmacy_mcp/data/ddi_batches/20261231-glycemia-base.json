@@ -1,0 +1,570 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-glycemia-base",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / unified_search + fetch_article_details",
+  "searches": {
+    "metformin-pk": {
+      "query": "metformin[ti] AND (dolutegravir[ti] OR trimethoprim[ti] OR cimetidine[ti] OR pyrimethamine[ti]) AND humans[mh] AND (clearance[tiab] OR pharmacokinetics[tiab])",
+      "limit": 15,
+      "total": 14,
+      "pmids": [
+        "26974526",
+        "28971610",
+        "40468972",
+        "23305245",
+        "25552403",
+        "40098288",
+        "38951433",
+        "20040339",
+        "21544077",
+        "26381793",
+        "32449077",
+        "29975542",
+        "3593625",
+        "18551044"
+      ],
+      "warnings": [],
+      "observed": "2026-12-31"
+    },
+    "metformin-other": {
+      "query": "metformin[ti] AND (bictegravir[ti] OR abemaciclib[ti] OR tucatinib[ti] OR cephalexin[ti] OR vandetanib[ti]) AND humans[mh]",
+      "limit": 15,
+      "total": 4,
+      "pmids": [
+        "41339350",
+        "12222753",
+        "25117183",
+        "33729482"
+      ],
+      "warnings": [],
+      "observed": "2026-12-31"
+    },
+    "acarbose-other": {
+      "query": "acarbose[tiab] AND (metformin[tiab] OR glibenclamide[tiab] OR warfarin[tiab] OR propranolol[tiab]) AND (pharmacokinetics[tiab] OR bioavailability[tiab]) NOT review[pt]",
+      "limit": 15,
+      "total": 12,
+      "pmids": [
+        "10594485",
+        "6437842",
+        "31497263",
+        "24806030",
+        "7818725",
+        "21251178",
+        "42241423",
+        "11951812",
+        "34890431",
+        "38903985",
+        "43130905"
+      ],
+      "warnings": [],
+      "observed": "2026-12-31"
+    },
+    "A10B-1": {
+      "query": "\"glimepiride\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "limit": 15,
+      "total": 24,
+      "pmids": [
+        "29786959",
+        "38001474",
+        "28260863",
+        "31094010",
+        "24986093",
+        "20393255",
+        "24962635",
+        "22587345",
+        "26749407",
+        "11136298",
+        "11160869",
+        "11309547",
+        "11719730",
+        "17261966",
+        "17711996"
+      ],
+      "warnings": [],
+      "observed": "2026-12-31"
+    },
+    "A10B-2": {
+      "query": "\"acarbose\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "limit": 15,
+      "total": 27,
+      "pmids": [
+        "10594485",
+        "11417440",
+        "12389338",
+        "9702852",
+        "9217947",
+        "24051476",
+        "10332701",
+        "28185012",
+        "28875706",
+        "8559114",
+        "17163286",
+        "28056420",
+        "8717785",
+        "9862881",
+        "25523370"
+      ],
+      "warnings": [],
+      "observed": "2026-12-31"
+    },
+    "C01A-0": {
+      "query": "\"digoxin\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "limit": 15,
+      "total": 630,
+      "pmids": [
+        "2455147",
+        "8264497",
+        "6720603",
+        "8330464",
+        "3976715",
+        "2888792",
+        "7383080",
+        "2487521",
+        "7212516",
+        "6734052",
+        "6575127",
+        "6734026",
+        "6706051",
+        "7273594",
+        "4013832"
+      ],
+      "warnings": [],
+      "observed": "2026-12-31"
+    },
+    "acarbose-pk": {
+      "query": "acarbose[ti] AND (interaction[tiab] OR pharmacokinetics[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "limit": 15,
+      "total": 26,
+      "pmids": [
+        "28010166",
+        "10594485",
+        "17381499",
+        "11417440",
+        "12389338",
+        "33044102",
+        "10933749",
+        "32641379",
+        "9702852",
+        "36154601",
+        "24051476",
+        "2610717",
+        "10332701",
+        "8941033",
+        "9653595"
+      ],
+      "warnings": [],
+      "observed": "2026-12-31"
+    }
+  },
+  "papers": {
+    "11136298": {
+      "pmid": "11136298",
+      "title": "Effect of rifampicin on the pharmacokinetics and pharmacodynamics of glimepiride.",
+      "year": "2000",
+      "doi": "10.1046/j.1365-2125.2000.00295.x",
+      "abstract_sha256": "9fdbe7f8febafb9a30e37571cd7bbda3b3f8a309dfa9a704021f6404c7388fbc"
+    },
+    "11309547": {
+      "pmid": "11309547",
+      "title": "Effects of fluconazole and fluvoxamine on the pharmacokinetics and pharmacodynamics of glimepiride.",
+      "year": "2001",
+      "doi": "10.1067/mcp.2001.114229",
+      "abstract_sha256": "90e8c523db8b67d2a6b020bf131354282d1cdf0f4839ef28856d9dc49bd80a6b"
+    },
+    "11719730": {
+      "pmid": "11719730",
+      "title": "Effect of gemfibrozil on the pharmacokinetics and pharmacodynamics of glimepiride.",
+      "year": "2001",
+      "doi": "10.1067/mcp.2001.119723",
+      "abstract_sha256": "2db4179f73cdaf07cbe9003c7754a6b27a4eebb73deb5110b724e4333790c65d"
+    },
+    "23305245": {
+      "pmid": "23305245",
+      "title": "Trimethoprim-metformin interaction and its genetic modulation by OCT2 and MATE1 transporters.",
+      "year": "2013",
+      "doi": "10.1111/bcp.12079",
+      "abstract_sha256": "4dbef9aad5485dccc22669abd40781b22ef69bc01adee1744f3f6956530b1f14"
+    },
+    "21544077": {
+      "pmid": "21544077",
+      "title": "Effects of a MATE protein inhibitor, pyrimethamine, on the renal elimination of metformin at oral microdose and at therapeutic dose in healthy subjects.",
+      "year": "2011",
+      "doi": "10.1038/clpt.2011.36",
+      "abstract_sha256": "fbb67ea6da17e8ce0817efdf859ef1d094cee366e73f6609a81e2aa71c381e81"
+    },
+    "12222753": {
+      "pmid": "12222753",
+      "title": "Effect of cephalexin on the pharmacokinetics of metformin in healthy human volunteers.",
+      "year": "2002",
+      "doi": "10.1515/dmdi.2002.19.1.41",
+      "abstract_sha256": "6ec17834bdd047ee3c57c797bc0562865e18c32b00cf1b7d7fde5620026bbbed"
+    },
+    "7818725": {
+      "pmid": "7818725",
+      "title": "Reduction of the acute bioavailability of metformin by the alpha-glucosidase inhibitor acarbose in normal man.",
+      "year": "1994",
+      "doi": "10.1111/j.1365-2362.1994.tb02257.x",
+      "abstract_sha256": "8dc8046719c3fc6944c7d5edb129b3a061d78079b9ee911de2a52c7434b8c28a"
+    },
+    "6437842": {
+      "pmid": "6437842",
+      "title": "Glibenclamide pharmacokinetics in acarbose-treated type 2 diabetics.",
+      "year": "1984",
+      "doi": "10.1007/BF00544051",
+      "abstract_sha256": "312f177fec6c64ae994a3c96d14f55aed78f9be7d592c24c2ef58ad5de05be89"
+    },
+    "11417440": {
+      "pmid": "11417440",
+      "title": "The effect of acarbose on the pharmacokinetics of rosiglitazone.",
+      "year": "2001",
+      "doi": "10.1007/s002280100275",
+      "abstract_sha256": "1f6f4f976d961371034451f383534afa510962df2976f531d2b03aa909c07cf2"
+    },
+    "2455147": {
+      "pmid": "2455147",
+      "title": "Nitrendipine/digoxin interaction.",
+      "year": "1987",
+      "doi": null,
+      "abstract_sha256": "75f6b3e676b4399b11696bc9ccc8ed585dffc0bf0c7d274902c51acb3864aa59"
+    },
+    "9702852": {
+      "pmid": "9702852",
+      "title": "Impairment of absorption of digoxin by acarbose.",
+      "year": "1998",
+      "doi": "10.1002/j.1552-4604.1998.tb04474.x",
+      "abstract_sha256": "260e6094e7fa902816310185b49c6becac3cf457d453358fd54b34995255945d"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "rifampin",
+        "glimepiride"
+      ],
+      "new": true,
+      "searches": [
+        "A10B-1"
+      ],
+      "findings": [
+        {
+          "pmid": "11136298",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "glimepiride plasma AUC",
+          "direction": "decreased",
+          "observation": "健康志願者隨機交叉。rifampin 每日 600 mg 五日後，次日單次口服 glimepiride 1 mg。平均 AUC 減少 34%，半衰期縮短 25%。血糖反應未見顯著差異。可能誘導 CYP2C9，不外推至單次 rifampin。",
+          "pathways": [
+            "CYP2C9"
+          ],
+          "measurements": {
+            "n": 10,
+            "auc_decrease_percent": 34,
+            "half_life_decrease_percent": 25
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "fluconazole",
+        "glimepiride"
+      ],
+      "new": true,
+      "searches": [
+        "A10B-1"
+      ],
+      "findings": [
+        {
+          "pmid": "11309547",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "glimepiride total AUC and peak",
+          "direction": "increased",
+          "observation": "健康志願者雙盲交叉，fluconazole 首日 400 mg 後每日 200 mg，第 4 日單次 glimepiride 0.5 mg。AUC 為對照的 238%，峰值為 151%。可能抑制 CYP2C9，血糖變化未達顯著。不能把對照百分比當作增加百分比。",
+          "pathways": [
+            "CYP2C9"
+          ],
+          "measurements": {
+            "n": 12,
+            "auc_percent_of_control": 238,
+            "cmax_percent_of_control": 151
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "fluvoxamine",
+        "glimepiride"
+      ],
+      "new": true,
+      "searches": [
+        "A10B-1"
+      ],
+      "findings": [
+        {
+          "pmid": "11309547",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "glimepiride peak and total AUC",
+          "direction": "mixed",
+          "observation": "同篇雙盲交叉的另一臂。健康志願者 fluvoxamine 每日 100 mg 四日，第 4 日單次 glimepiride 0.5 mg。峰值為對照的 143%，半衰期由 2.0 延至 2.3 小時。AUC 和血糖反應差異不顯著，與 fluconazole 臂分開。",
+          "pathways": [],
+          "measurements": {
+            "n": 12,
+            "cmax_percent_of_control": 143,
+            "half_life_control_h": 2,
+            "half_life_combined_h": 2.3
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "gemfibrozil",
+        "glimepiride"
+      ],
+      "new": true,
+      "searches": [
+        "A10B-1"
+      ],
+      "findings": [
+        {
+          "pmid": "11719730",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "glimepiride total AUC",
+          "direction": "increased",
+          "observation": "健康志願者隨機交叉，gemfibrozil 600 mg 每日兩次共兩天，第三日再給一次，一小時後口服 glimepiride 0.5 mg。AUC 增加 23%（個體範圍 6–56%），胰島素與血糖未見顯著變化。作者推測抑制 CYP2C9。",
+          "pathways": [
+            "CYP2C9"
+          ],
+          "measurements": {
+            "n": 10,
+            "auc_increase_percent": 23
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "trimethoprim",
+        "metformin"
+      ],
+      "new": true,
+      "searches": [
+        "metformin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "23305245",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state metformin AUC and Cmax",
+          "direction": "increased",
+          "observation": "健康志願者 metformin 500 mg 每日三次十天，第 5–10 天加 trimethoprim 200 mg 每日兩次。整體腎清除率由 31 降至 21 L/h，AUC、峰值增加 37%、38%。OCT2 與 MATE1 均具研究多型性的組別未見相同抑制，勿外推腎功能不全族群。",
+          "pathways": [
+            "OCT2",
+            "MATE1"
+          ],
+          "measurements": {
+            "n": 24,
+            "auc_increase_percent": 37,
+            "cmax_increase_percent": 38,
+            "renal_clearance_control_l_h": 31,
+            "renal_clearance_combined_l_h": 21
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "pyrimethamine",
+        "metformin"
+      ],
+      "new": true,
+      "searches": [
+        "metformin-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "21544077",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "metformin renal clearance by dose",
+          "direction": "decreased",
+          "observation": "健康受試者口服交叉研究，pyrimethamine 50 mg 併用 metformin 100 微克或 250 mg，腎清除率分別下降 23% 和 35%。只有 250 mg 組的 AUC 與峰值顯著上升，分別為對照 139%、142%。MATE 抑制為研究脈絡，血清肌酸酐改變不能直接推定腎損傷。",
+          "pathways": [
+            "MATE"
+          ],
+          "measurements": {
+            "microdose_renal_clearance_decrease_percent": 23,
+            "mg250_renal_clearance_decrease_percent": 35,
+            "mg250_auc_percent_of_control": 139,
+            "mg250_cmax_percent_of_control": 142
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "cephalexin",
+        "metformin"
+      ],
+      "new": true,
+      "searches": [
+        "metformin-other"
+      ],
+      "findings": [
+        {
+          "pmid": "12222753",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "metformin single-dose AUC and Cmax",
+          "direction": "increased",
+          "observation": "健康志願者隨機雙盲交叉，口服兩藥各 500 mg。metformin 峰值增加 34%，AUC 增加 24%。研究提出腎小管分泌抑制，摘要中腎清除率的 14% 需核實分母，未採用該效量。",
+          "pathways": [],
+          "measurements": {
+            "n": 12,
+            "cmax_increase_percent": 34,
+            "auc_increase_percent": 24
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "acarbose",
+        "metformin"
+      ],
+      "new": true,
+      "searches": [
+        "acarbose-other"
+      ],
+      "findings": [
+        {
+          "pmid": "7818725",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "metformin AUC0-540min and Cmax",
+          "direction": "decreased",
+          "observation": "健康年輕男性雙盲交叉，acarbose 七天由每次 50 mg 至 100 mg，每日三次。標準早餐首口併 metformin 1000 mg，AUC0–540 分鐘為 423 對 652 mg·min/L，峰值為 1.22 對 1.87 mg/L。24 小時尿排泄量未下降，不能外推長期血糖控制。",
+          "pathways": [],
+          "measurements": {
+            "n": 6,
+            "auc_0_540min_combined_mg_min_l": 423,
+            "auc_0_540min_control_mg_min_l": 652,
+            "cmax_combined_mg_l": 1.22,
+            "cmax_control_mg_l": 1.87
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "acarbose",
+        "glyburide"
+      ],
+      "new": true,
+      "searches": [
+        "acarbose-other"
+      ],
+      "findings": [
+        {
+          "pmid": "6437842",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "glibenclamide peak and bioavailability",
+          "direction": "no_significant_change",
+          "observation": "第二型糖尿病受試者接受 acarbose 100 mg 每日三次或安慰劑七天，單次 glibenclamide（glyburide）5 mg，測十小時。峰值與生體可用率差異未達顯著，血漿胰島素顯著下降。樣本小，不能推定等效。",
+          "pathways": [],
+          "measurements": {
+            "n": 6,
+            "sampling_h": 10
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "acarbose",
+        "rosiglitazone"
+      ],
+      "new": true,
+      "searches": [
+        "A10B-2",
+        "acarbose-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "11417440",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "rosiglitazone AUC0-infinity",
+          "direction": "decreased",
+          "observation": "健康志願者單次 rosiglitazone 8 mg，比較七日餐時 acarbose 100 mg 每日三次前後。外推 AUC 平均下降 12%（95% CI 下降 2–21%），峰值及達峰時間未見改變。不能推論療效。",
+          "pathways": [],
+          "measurements": {
+            "n": 16,
+            "auc_decrease_percent": 12,
+            "auc_change_ci95_low_percent": -21,
+            "auc_change_ci95_high_percent": -2
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "nitrendipine",
+        "digoxin"
+      ],
+      "new": true,
+      "searches": [
+        "C01A-0"
+      ],
+      "findings": [
+        {
+          "pmid": "2455147",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "digoxin AUC0-12h with nitrendipine 20 mg daily",
+          "direction": "increased",
+          "observation": "健康志願者口服 digoxin 0.25 mg 每日兩次，分期併用 nitrendipine 每日 10 或 20 mg，各一週。20 mg 時 AUC0–12h 由 9.7 至 11.2 ng·h/mL，10 mg 僅見不顯著上升趨勢，不能合併。",
+          "pathways": [],
+          "measurements": {
+            "n": 8,
+            "auc_control_ng_h_ml": 9.7,
+            "auc_combined_20mg_ng_h_ml": 11.2
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "acarbose",
+        "digoxin"
+      ],
+      "new": true,
+      "searches": [
+        "A10B-2",
+        "acarbose-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "9702852",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "digoxin AUC0-48h and Cmax at 30 min spacing",
+          "direction": "decreased",
+          "observation": "健康男性三期交叉，digoxin 0.5 mg 於單次 acarbose 200 mg 或多次 100 mg 之後半小時給予。兩期 AUC0–48h、峰值均顯著下降，達峰延後。吸收減少為作者解釋。不同間隔研究 PMID 12389338 的峰值方向相反，未解。",
+          "pathways": [],
+          "measurements": {
+            "spacing_min": 30,
+            "digoxin_mg": 0.5
+          }
+        }
+      ]
+    }
+  ]
+}

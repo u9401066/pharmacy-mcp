@@ -7,6 +7,7 @@ Updated: 2026-12-31
 先讀[分母與排除](../docs/atc3.md)。本機主檔 /tmp/pharm-nhi-full.csv，年度申報量 .cache/atc3/114.csv，統計名稱對照不能當成藥品身分證明。按不同成分及給藥途徑回查文獻。
 
 C10A 已收 9 篇 10 對，保留 PMID 12099384。依 [批次調查](../docs/atc3.md)續查。
+A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，下一步核對原始表格與峰值單位。
 
 ## 研究交班
 

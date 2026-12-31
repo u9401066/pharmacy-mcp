@@ -1,0 +1,129 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-glycemia-contrast",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / unified_search + fetch_article_details",
+  "searches": {
+    "A10B-2": {
+      "query": "\"acarbose\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "limit": 15,
+      "total": 27,
+      "pmids": [
+        "10594485",
+        "11417440",
+        "12389338",
+        "9702852",
+        "9217947",
+        "24051476",
+        "10332701",
+        "28185012",
+        "28875706",
+        "8559114",
+        "17163286",
+        "28056420",
+        "8717785",
+        "9862881",
+        "25523370"
+      ],
+      "warnings": [],
+      "observed": "2026-12-31"
+    },
+    "acarbose-pk": {
+      "query": "acarbose[ti] AND (interaction[tiab] OR pharmacokinetics[tiab] OR bioavailability[tiab]) AND humans[mh] NOT review[pt]",
+      "limit": 15,
+      "total": 26,
+      "pmids": [
+        "28010166",
+        "10594485",
+        "17381499",
+        "11417440",
+        "12389338",
+        "33044102",
+        "10933749",
+        "32641379",
+        "9702852",
+        "36154601",
+        "24051476",
+        "2610717",
+        "10332701",
+        "8941033",
+        "9653595"
+      ],
+      "warnings": [],
+      "observed": "2026-12-31"
+    }
+  },
+  "papers": {
+    "9702852": {
+      "pmid": "9702852",
+      "title": "Impairment of absorption of digoxin by acarbose.",
+      "year": "1998",
+      "doi": "10.1002/j.1552-4604.1998.tb04474.x",
+      "abstract_sha256": "260e6094e7fa902816310185b49c6becac3cf457d453358fd54b34995255945d"
+    },
+    "12389338": {
+      "pmid": "12389338",
+      "title": "Do therapeutic doses of acarbose alter the pharmacokinetics of digoxin?",
+      "year": "2002",
+      "doi": null,
+      "abstract_sha256": "afc22fd3d156bf47203e5deb92392769b10e89f82e62ae88eee4ccdc4513fc8c"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "acarbose",
+        "digoxin"
+      ],
+      "new": false,
+      "searches": [
+        "A10B-2",
+        "acarbose-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "9702852",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "digoxin AUC0-48h and Cmax at 30 min spacing",
+          "direction": "decreased",
+          "observation": "健康男性三期交叉，digoxin 0.5 mg 於單次 acarbose 200 mg 或多次 100 mg 之後半小時給予。兩期 AUC0–48h、峰值均顯著下降，達峰延後。吸收減少為作者解釋。不同間隔研究 PMID 12389338 的峰值方向相反，未解。",
+          "pathways": [],
+          "measurements": {
+            "spacing_min": 30,
+            "digoxin_mg": 0.5
+          }
+        },
+        {
+          "pmid": "12389338",
+          "design": "human_pk",
+          "relation": "contrasting_result",
+          "endpoint": "digoxin Cmax at 60 min spacing",
+          "direction": "increased",
+          "observation": "11 名健康受試者隨機交叉，acarbose 50 mg 每日三次 12 天，第 8 天給藥後一小時口服 digoxin 0.75 mg，單次實測峰值上升（P=0.02），其他 PK 參數未見差異。摘要濃度單位待核，排除模擬穩態值。不可據整體結論忽略峰值。",
+          "pathways": [],
+          "measurements": {
+            "n": 11,
+            "spacing_min": 60,
+            "digoxin_mg": 0.75,
+            "cmax_p": 0.02
+          }
+        }
+      ],
+      "signal": {
+        "kind": "discordant_results",
+        "contexts": {
+          "9702852": "單次或多次較高劑量，間隔半小時，峰值下降。",
+          "12389338": "50 mg 每日三次，間隔一小時，峰值上升。"
+        },
+        "variables": [
+          "acarbose 劑量與預處理天數",
+          "給藥間隔",
+          "digoxin 劑量",
+          "採血與濃度單位"
+        ],
+        "uncertainty": "單次峰值方向相反，不同試驗條件無法分離劑量與間隔的影響。"
+      }
+    }
+  ]
+}
