@@ -1,0 +1,6385 @@
+{
+  "year": "114",
+  "frame_date": 1151214,
+  "metric": "含包裹支付的醫令量_合計",
+  "source_hashes": {
+    "23715": "96563e0e892c123a954703fbe7c605e46440981b479591e9eed2dc433dd60680",
+    "22131": "f972bd203056302a6b8caac3f1baa976240e7378c557b2a1f6ef4cd594d9b6be",
+    "mapping": "5e87c5e35ae8d3a1a35f6ff0bc71823b011f3a6442e73e37e1270771850c6b73"
+  },
+  "total": "21596975537.5",
+  "products": {
+    "identity_review": 3,
+    "not_single": 2923,
+    "outside_frame": 289,
+    "ranked_pool": 14518
+  },
+  "quantity_by_status": {
+    "identity_review": "18415810.2",
+    "not_single": "3572939086.6",
+    "outside_frame": "452676941.2",
+    "ranked_pool": "17552943699.5"
+  },
+  "groups": {
+    "A01A": {
+      "atc_count": 6,
+      "candidate_count": 6,
+      "top": [
+        {
+          "name": "TRIAMCINOLONE ACETONIDE",
+          "quantity": "1014026.6",
+          "atc": [
+            "A01AC01"
+          ],
+          "products": 72,
+          "example_code": "AC21981423",
+          "example_ingredient": "TRIAMCINOLONE (ACETONIDE) 1 MG/GM",
+          "members_sha256": "4c9eb1575f9e9ec03558679d8b0dab10d0f3e15b477593755d80cdcbc0d35460"
+        },
+        {
+          "name": "DEXAMETHASONE",
+          "quantity": "688803.9",
+          "atc": [
+            "A01AC02"
+          ],
+          "products": 44,
+          "example_code": "AC42271421",
+          "example_ingredient": "DEXAMETHASONE 1 MG/GM",
+          "members_sha256": "609626eb18e8c6179102fddbf4235f3e58369d1afe98887104ee411a82d0d484"
+        },
+        {
+          "name": "CHOLINE SALICYLATE",
+          "quantity": "20913",
+          "atc": [
+            "A01AD11"
+          ],
+          "products": 1,
+          "example_code": "B021417329",
+          "example_ingredient": "CHOLINE SALICYLATE 87.1 MG/GM",
+          "members_sha256": "627b8c1073b977df242382a15775077487ce19c262268fd629b8ef903512f2fb"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A02A": {
+      "atc_count": 12,
+      "candidate_count": 10,
+      "top": [
+        {
+          "name": "MAGNESIUM OXIDE",
+          "quantity": "149698361.7",
+          "atc": [
+            "A02AA02"
+          ],
+          "products": 5,
+          "example_code": "A013382100",
+          "example_ingredient": "MAGNESIUM OXIDE 250 MG",
+          "members_sha256": "7a4be1d39ca67d118b11efa962cdb9ba5ee4d73499f2b31af5bcd0114d190168"
+        },
+        {
+          "name": "ALUMINUM DIHYDROXYALLANTOINATE (=ALDIOXA)",
+          "quantity": "12148395.5",
+          "atc": [
+            "A02AB92"
+          ],
+          "products": 12,
+          "example_code": "BC160661G0",
+          "example_ingredient": "ALUMINUM DIHYDROXYALLANTOINATE (=ALDIOXA) 100 MG",
+          "members_sha256": "a29b16d1be02ff747a396ee3e357bdae1f5079d50395aace44bf91f750818fb1"
+        },
+        {
+          "name": "MAGNESIUM HYDROXIDE",
+          "quantity": "1178868.2",
+          "atc": [
+            "A02AA04"
+          ],
+          "products": 3,
+          "example_code": "A020455100",
+          "example_ingredient": "MAGNESIUM HYDROXIDE 300 MG",
+          "members_sha256": "2a0f6742f788682c8525f3f1a205a815a24fcf5f7932645892f2b64d8b8bd085"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A02B": {
+      "atc_count": 26,
+      "candidate_count": 24,
+      "top": [
+        {
+          "name": "FAMOTIDINE",
+          "quantity": "439690521.4",
+          "atc": [
+            "A02BA03"
+          ],
+          "products": 70,
+          "example_code": "AC577911G0",
+          "example_ingredient": "FAMOTIDINE 20 MG",
+          "members_sha256": "f08bab6b0b489cec2639f52b1d96bc93ec6171d27decd54720ea90a0454bb71c"
+        },
+        {
+          "name": "CIMETIDINE",
+          "quantity": "82506565.7",
+          "atc": [
+            "A02BA01"
+          ],
+          "products": 218,
+          "example_code": "AC36892100",
+          "example_ingredient": "CIMETIDINE 200 MG",
+          "members_sha256": "e576c7fa052ef7afdabffb3a3e2373f4f87e92398677bc3832d0e9c5fce9a79b"
+        },
+        {
+          "name": "OMEPRAZOLE",
+          "quantity": "52151194.0",
+          "atc": [
+            "A02BC01"
+          ],
+          "products": 14,
+          "example_code": "AB45016100",
+          "example_ingredient": "OMEPRAZOLE 20 MG",
+          "members_sha256": "7a15849675f901ceddfe4ae2024fc119147a22cb0325f77e36d80c6584aea9ee"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A03A": {
+      "atc_count": 28,
+      "candidate_count": 23,
+      "top": [
+        {
+          "name": "DIMETHICONE (=DIMETHYLPOLYSILOXANE=POLYMETHYL SILOXANE)",
+          "quantity": "308535106.8",
+          "atc": [
+            "A03AX13"
+          ],
+          "products": 24,
+          "example_code": "A029828100",
+          "example_ingredient": "DIMETHICONE (=DIMETHYLPOLYSILOXANE=POLYMETHYL SILOXANE) 40 MG",
+          "members_sha256": "c8da95a68df4c32f63a9f139a03f023b58e34d3341d52dacfe631d258332026d"
+        },
+        {
+          "name": "OTILONIUM BROMIDE",
+          "quantity": "27465806.9",
+          "atc": [
+            "A03AB06"
+          ],
+          "products": 2,
+          "example_code": "AC49193100",
+          "example_ingredient": "OTILONIUM BROMIDE 40 MG",
+          "members_sha256": "dd35983b2fcde65663f86cf680cd9b4239db4e2f4c8a74bed2e193d76bed9e55"
+        },
+        {
+          "name": "DICYCLOMINE",
+          "quantity": "18524529.7",
+          "atc": [
+            "A03AA07"
+          ],
+          "products": 32,
+          "example_code": "AC16972100",
+          "example_ingredient": "DICYCLOMINE HCL 10 MG",
+          "members_sha256": "ce4c3e1ed08d23f774007949a3ee0f9dc7f66c1d223589cd1c0c99d8aa8bc8bb"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A03B": {
+      "atc_count": 8,
+      "candidate_count": 7,
+      "top": [
+        {
+          "name": "HYOSCYAMINE",
+          "quantity": "17424354.9",
+          "atc": [
+            "A03BA03"
+          ],
+          "products": 17,
+          "example_code": "AC44317100",
+          "example_ingredient": "HYOSCYAMINE SULFATE .12 MG",
+          "members_sha256": "36bd18ca852de7eaa860257c6e51bfb5962441c9956640a8ba030241cad481b7"
+        },
+        {
+          "name": "HYOSCINE BUTYLBROMIDE",
+          "quantity": "16650758.6",
+          "atc": [
+            "A03BB01"
+          ],
+          "products": 77,
+          "example_code": "BC257091G0",
+          "example_ingredient": "BUTYLSCOPOLAMINE BROMIDE (=HYOSCINE BUTYLBROMIDE) 10 MG",
+          "members_sha256": "40101e1b8d34efde529051ad3e48f0f2658e3c6bab9964029a9784811b75c209"
+        },
+        {
+          "name": "METHSCOPOLAMINE",
+          "quantity": "7169481.6",
+          "atc": [
+            "A03BB03"
+          ],
+          "products": 19,
+          "example_code": "AC19263100",
+          "example_ingredient": "METHSCOPOLAMINE METHYLSULFATE 1 MG",
+          "members_sha256": "49f4424c800afb487682eef7b42fa784e9f5c59922865c9c76a1b270a92d113b"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A03F": {
+      "atc_count": 6,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "MOSAPRIDE",
+          "quantity": "216784301.9",
+          "atc": [
+            "A03FA09"
+          ],
+          "products": 36,
+          "example_code": "AC476561G0",
+          "example_ingredient": "MOSAPRIDE  （CITRATE DIHYDRATE） 5 MG",
+          "members_sha256": "101aaf66ef7df495e73e2995aebbb92674a60043f8cb6d0a0b616001a07ad4b3"
+        },
+        {
+          "name": "DOMPERIDONE",
+          "quantity": "143948859.8",
+          "atc": [
+            "A03FA03"
+          ],
+          "products": 102,
+          "example_code": "AB339471G0",
+          "example_ingredient": "DOMPERIDONE 10 MG",
+          "members_sha256": "875e999a8329a617905c031400d39ee160d7c3a536b3e57d128a37ff1616c199"
+        },
+        {
+          "name": "METOCLOPRAMIDE",
+          "quantity": "71757580.3",
+          "atc": [
+            "A03FA01"
+          ],
+          "products": 100,
+          "example_code": "AB033181G0",
+          "example_ingredient": "METOCLOPRAMIDE (2HCL MONOHYDRATE) 3.84 MG",
+          "members_sha256": "de6b58e392861c7a23837c79a80385e254fab5283e46c8d60a1ebc9c5901cb6a"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A04A": {
+      "atc_count": 6,
+      "candidate_count": 6,
+      "top": [
+        {
+          "name": "GRANISETRON",
+          "quantity": "339789.2",
+          "atc": [
+            "A04AA02"
+          ],
+          "products": 11,
+          "example_code": "AC60159100",
+          "example_ingredient": "GRANISETRON HYDROCHLORIDE 2 MG",
+          "members_sha256": "1bd8f6e7edc22a5c646794f11de040194b6e304e1b3159663cf1f4ddd4a5bf24"
+        },
+        {
+          "name": "PALONOSETRON",
+          "quantity": "270125",
+          "atc": [
+            "A04AA05"
+          ],
+          "products": 4,
+          "example_code": "BC24785221",
+          "example_ingredient": "PALONOSETRON (AS HYDROCHLORIDE) .05 MG/ML",
+          "members_sha256": "65a1b8980c289c16334a9ef3a36b05f25a4b7fc528f30ebad79269354be435d1"
+        },
+        {
+          "name": "APREPITANT",
+          "quantity": "133573",
+          "atc": [
+            "A04AD12"
+          ],
+          "products": 7,
+          "example_code": "BC23986100",
+          "example_ingredient": "APREPITANT 125 MG",
+          "members_sha256": "aa1037431da82d031c1cbeeeaf888f4e7e1d7c1ed17730b6a63a9bfb78c3136b"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A05A": {
+      "atc_count": 11,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "URSODEOXYCHOLIC ACID",
+          "quantity": "43519308.7",
+          "atc": [
+            "A05AA02"
+          ],
+          "products": 20,
+          "example_code": "AC422101G0",
+          "example_ingredient": "URSODEOXYCHOLIC ACID 100 MG",
+          "members_sha256": "5fe9d7acf475ad0839e7b27c12a8fa50cf2e61b413b0ef22d2d1674f0cc4ea16"
+        },
+        {
+          "name": "HYMECROMONE (=IMECROMONE)",
+          "quantity": "434896.5",
+          "atc": [
+            "A05AX02"
+          ],
+          "products": 3,
+          "example_code": "AC55889100",
+          "example_ingredient": "HYMECROMONE (=IMECROMONE) 200 MG",
+          "members_sha256": "98b100aa8b2a58335157e545f4155e266dfedf7dbd69cf655dc2aaa8a7725790"
+        },
+        {
+          "name": "CHENODEOXYCHOLIC ACID",
+          "quantity": "7015",
+          "atc": [
+            "A05AA01"
+          ],
+          "products": 1,
+          "example_code": "X000231100",
+          "example_ingredient": "CHENODEOXYCHOLIC ACID 250 MG",
+          "members_sha256": "8633efe8580d81aacf4af90189dfe5f450944fbf3c4b4513254ed48f5e5b2e77"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A05B": {
+      "atc_count": 7,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "SILYMARIN",
+          "quantity": "100397975.5",
+          "atc": [
+            "A05BA03"
+          ],
+          "products": 68,
+          "example_code": "AC419521G0",
+          "example_ingredient": "SILYMARIN (FRUCTUS CARDUI MARIAE EXTRACT) 150 MG",
+          "members_sha256": "7f263c6a223b72c6d9f51286643b2da01d7d4c805ee09ceadf9fd7b7a67e91df"
+        },
+        {
+          "name": "DIISOPROPYLAMINE DICHLORACETATE",
+          "quantity": "2641.5",
+          "atc": [
+            "A05BA92"
+          ],
+          "products": 1,
+          "example_code": "A018281100",
+          "example_ingredient": "DIISOPROPYLAMINE DICHLORACETATE 20 MG",
+          "members_sha256": "5d1bbf7d28ce207b39a2ca31bfc3e1dbe071fe00510242d1be96c342c7ce15ab"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A06A": {
+      "atc_count": 12,
+      "candidate_count": 10,
+      "top": [
+        {
+          "name": "SENNOSIDE A+B(CALCIUM)",
+          "quantity": "353254556.9",
+          "atc": [
+            "A06AB06"
+          ],
+          "products": 5,
+          "example_code": "A037697100",
+          "example_ingredient": "SENNOSIDE A+B(CALCIUM) 12 MG",
+          "members_sha256": "c1c774b8773e29172668aafe15c62ef877a60ff235bfa789d5e22b48582c6c77"
+        },
+        {
+          "name": "MAGNESIUM OXIDE",
+          "quantity": "114599727.8",
+          "atc": [
+            "A06AD02"
+          ],
+          "products": 2,
+          "example_code": "A023521100",
+          "example_ingredient": "MAGNESIUM OXIDE 250 MG",
+          "members_sha256": "5d387589e61ccd12dce776531568bd9e06e90a803d88c6f6ce6d3c1d0b7772f7"
+        },
+        {
+          "name": "BISACODYL",
+          "quantity": "63180381.1",
+          "atc": [
+            "A06AB02"
+          ],
+          "products": 37,
+          "example_code": "BC256961G0",
+          "example_ingredient": "BISACODYL 5 MG",
+          "members_sha256": "9d915ca34113123ea1423c98fdaadf6d78e521898e172cb59d6269107382b24a"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A07A": {
+      "atc_count": 9,
+      "candidate_count": 8,
+      "top": [
+        {
+          "name": "NYSTATIN",
+          "quantity": "4832959.4",
+          "atc": [
+            "A07AA02"
+          ],
+          "products": 8,
+          "example_code": "AC18895100",
+          "example_ingredient": "NYSTATIN 500000 U (UNIT)",
+          "members_sha256": "0ad6d928aaa896b8794a1eb1214b9a7cbc158e4da69e7c1c7467388081892348"
+        },
+        {
+          "name": "NIFUROXAZIDE",
+          "quantity": "504229.9",
+          "atc": [
+            "A07AX03"
+          ],
+          "products": 12,
+          "example_code": "AC41022100",
+          "example_ingredient": "NIFUROXAZIDE 200 MG",
+          "members_sha256": "e2845b8f416f39b08a13753bc4f19f79855154fbf4c5c8edb44a59dc549c2e71"
+        },
+        {
+          "name": "PANAZON",
+          "quantity": "476432.1",
+          "atc": [
+            "A07AX92"
+          ],
+          "products": 1,
+          "example_code": "AC21539100",
+          "example_ingredient": "PANAZON 250 MG",
+          "members_sha256": "702956c03dfd31c321c07dd7cbb7d1192ce07aa4bd2895e816634669fef60031"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A07B": {
+      "atc_count": 2,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "DIOCTAHEDRAL SMECTITE (=DIOSMECTITE)",
+          "quantity": "15501818.8",
+          "atc": [
+            "A07BC05"
+          ],
+          "products": 6,
+          "example_code": "BC23349116",
+          "example_ingredient": "DIOCTAHEDRAL SMECTITE (=DIOSMECTITE) 3 GM",
+          "members_sha256": "cff1142140b53ee0f2d2c1fe40360030995630fb4d5d64395427bac35506fefc"
+        },
+        {
+          "name": "CHARCOAL",
+          "quantity": "4195.5",
+          "atc": [
+            "A07BA01"
+          ],
+          "products": 1,
+          "example_code": "B0215491CC",
+          "example_ingredient": "CHARCOAL 813 MG/GM",
+          "members_sha256": "e59c4c30fb2988c87766a56985d3fbda86ce34635e1137eed8cf5f5edb469d93"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A07D": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "LOPERAMIDE",
+          "quantity": "25518194.5",
+          "atc": [
+            "A07DA03"
+          ],
+          "products": 105,
+          "example_code": "AC222891G0",
+          "example_ingredient": "LOPERAMIDE HCL 2 MG",
+          "members_sha256": "6afbd67c029a0a88f0dc12fc901184a593f3325615f39edd11208ff4cd473132"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A07E": {
+      "atc_count": 5,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "SULFASALAZINE (=SALAZOSULPHAPYRIDINE)",
+          "quantity": "40648624.3",
+          "atc": [
+            "A07EC01"
+          ],
+          "products": 3,
+          "example_code": "AB43929100",
+          "example_ingredient": "SULFASALAZINE (=SALAZOSULPHAPYRIDINE) 500 MG",
+          "members_sha256": "997982aa70e3f075d61aa1514f605f4094b85e2699cf7d0cc23ce1436648234e"
+        },
+        {
+          "name": "MESALAZINE （＝AMINOSALICYLIC ACID META-)",
+          "quantity": "7300533.3",
+          "atc": [
+            "A07EC02"
+          ],
+          "products": 12,
+          "example_code": "BC24962112",
+          "example_ingredient": "MESALAZINE （＝AMINOSALICYLIC ACID META-) 2 GM",
+          "members_sha256": "dece86c65809831ac523a1cb987927d37fc67cd8d9023441d71ca83faaf6a5f5"
+        },
+        {
+          "name": "BUDESONIDE",
+          "quantity": "55010",
+          "atc": [
+            "A07EA06"
+          ],
+          "products": 1,
+          "example_code": "BC27006100",
+          "example_ingredient": "BUDESONIDE 9 MG",
+          "members_sha256": "5a47a53560f8069941f50fa36cabfb4b262bd0879ce8d9232ccd9a4212875f9d"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A07F": {
+      "atc_count": 2,
+      "candidate_count": 6,
+      "top": [
+        {
+          "name": "ANTIBIOTICS-RESISTANT LACTIC ACID BACTERIAE",
+          "quantity": "39416.1",
+          "atc": [
+            "A07FA01"
+          ],
+          "products": 2,
+          "example_code": "B020043109",
+          "example_ingredient": "ANTIBIOTICS-RESISTANT LACTIC ACID BACTERIAE 6 MG/GM",
+          "members_sha256": "718ce38a4f74788080b18014c9c5154db2a851ab5ecb05f2df826a09fac264ea"
+        },
+        {
+          "name": "LACTOBACILLUS CASEI VARIETY RHAMNOSUS",
+          "quantity": "32383.6",
+          "atc": [
+            "A07FA51"
+          ],
+          "products": 1,
+          "example_code": "B015456100",
+          "example_ingredient": "LACTOBACILLUS CASEI VARIETY RHAMNOSUS 250 MG",
+          "members_sha256": "d34a2e7a5b5c3d318be0f7a584ce4e34193c474fa0a0fec4a6dbd0b50136db0f"
+        },
+        {
+          "name": "LACTOBACILLI",
+          "quantity": "15108.6",
+          "atc": [
+            "A07FA01"
+          ],
+          "products": 1,
+          "example_code": "N004462100",
+          "example_ingredient": "LACTOBACILLI 10000 MG",
+          "members_sha256": "f361d508f48e0f1ea1748e9c007b232482b65977c614a6ffad90f69b5bd57749"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A07X": {
+      "atc_count": 2,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "RACECADOTRIL",
+          "quantity": "1443675.3",
+          "atc": [
+            "A07XA04"
+          ],
+          "products": 2,
+          "example_code": "BC26651109",
+          "example_ingredient": "RACECADOTRIL 10 MG/GM",
+          "members_sha256": "2d1fc8479bda46c56ecfb0b8e4619b5a01dda6aa5b4b08a80e020e8e6e92b569"
+        },
+        {
+          "name": "ALBUMIN TANNATE (=TANNALBIN)",
+          "quantity": "79981.4",
+          "atc": [
+            "A07XA01"
+          ],
+          "products": 1,
+          "example_code": "A026711100",
+          "example_ingredient": "ALBUMIN TANNATE (=TANNALBIN) 500 MG",
+          "members_sha256": "755887a95fa978700633499506d99670eb0d4289b0a207e8398dd95d07590fbd"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A08A": {
+      "atc_count": 1,
+      "candidate_count": 0,
+      "top": [],
+      "tie_at_cutoff": false
+    },
+    "A09A": {
+      "atc_count": 3,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "PANCREATIN (PANCREAS POWDER)",
+          "quantity": "11027798.3",
+          "atc": [
+            "A09AA02"
+          ],
+          "products": 2,
+          "example_code": "BC27421100",
+          "example_ingredient": "PANCREATIN (PANCREAS POWDER) 300 MG",
+          "members_sha256": "6236be165bc70540abdbe480271528d1ea05cdfed865c2d53ab24351b8657496"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A10A": {
+      "atc_count": 15,
+      "candidate_count": 9,
+      "top": [
+        {
+          "name": "HUMAN INSULIN",
+          "quantity": "23313840.3",
+          "atc": [
+            "A10AB01",
+            "A10AC01"
+          ],
+          "products": 11,
+          "example_code": "K000739299",
+          "example_ingredient": "INSULIN MONOCOMPONENT， HUMAN 100 IU/ML",
+          "members_sha256": "d2503213e1439b82582f3a38fcaba2836ba6732f3ce0d872f9a775c0f06e2773"
+        },
+        {
+          "name": "INSULIN ASPART",
+          "quantity": "2869052.5",
+          "atc": [
+            "A10AB05",
+            "A10AD05"
+          ],
+          "products": 5,
+          "example_code": "KC00823266",
+          "example_ingredient": "INSULIN ASPART 100 U/ML (UNIT",
+          "members_sha256": "2195dd1559c40e5b9f30fda98bab7db48cd25786ac2bf5b05a1bd1d01c60711f"
+        },
+        {
+          "name": "INSULIN GLARGINE",
+          "quantity": "2263498.5",
+          "atc": [
+            "A10AE04"
+          ],
+          "products": 3,
+          "example_code": "KC01011272",
+          "example_ingredient": "INSULIN GLARGINE 300 IU/ML",
+          "members_sha256": "950b158daf473a4b065b594422cee39636a2f6e0aefa8b06b8d5d459c159183e"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A10B": {
+      "atc_count": 34,
+      "candidate_count": 26,
+      "top": [
+        {
+          "name": "METFORMIN",
+          "quantity": "663228528.5",
+          "atc": [
+            "A10BA02"
+          ],
+          "products": 149,
+          "example_code": "AC470861G0",
+          "example_ingredient": "METFORMIN HCL 500 MG",
+          "members_sha256": "580724bb9082761482f094c36465e2d98054fb50b76d06e09c4c58bace4a964a"
+        },
+        {
+          "name": "GLIMEPIRIDE",
+          "quantity": "157679395.4",
+          "atc": [
+            "A10BB12"
+          ],
+          "products": 37,
+          "example_code": "BC226711G0",
+          "example_ingredient": "GLIMEPIRIDE 2 MG",
+          "members_sha256": "0498c0daadecd8a28137817f95eb6f2ca9fef2bb6c1119d4dc7256973190b3cf"
+        },
+        {
+          "name": "ACARBOSE",
+          "quantity": "103919184.8",
+          "atc": [
+            "A10BF01"
+          ],
+          "products": 34,
+          "example_code": "AC48855100",
+          "example_ingredient": "ACARBOSE 100 MG",
+          "members_sha256": "78d8d8c142973d269124120ef5bf53eaaff127d410fc881b831dd101796c73aa"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A11C": {
+      "atc_count": 3,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "CALCITRIOL (=DIHYDROXYCHOLECALCIFEROL 1-ALPHA， 25-)",
+          "quantity": "19188345.1",
+          "atc": [
+            "A11CC04"
+          ],
+          "products": 10,
+          "example_code": "AC40864100",
+          "example_ingredient": "CALCITRIOL (=DIHYDROXYCHOLECALCIFEROL 1-ALPHA， 25-) .25 MCG",
+          "members_sha256": "74f88fa03d1ab20ad89f342a55f5093a433543ecda6651aaa00c59d7805aa49b"
+        },
+        {
+          "name": "ALFACALCIDOL",
+          "quantity": "2397062.9",
+          "atc": [
+            "A11CC03"
+          ],
+          "products": 3,
+          "example_code": "BC21175100",
+          "example_ingredient": "ALFACALCIDOL .5 MCG",
+          "members_sha256": "919c7f1b90575a717272f0f178fb805f6b6e36253538bfc5aeb781661b756cac"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A11D": {
+      "atc_count": 4,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "THIAMINE",
+          "quantity": "451308.5",
+          "atc": [
+            "A11DA01"
+          ],
+          "products": 19,
+          "example_code": "NC10004212",
+          "example_ingredient": "THIAMINE HCL (=THIAMINE CHLORIDE HYDROCHLORIDE) 50 MG/ML",
+          "members_sha256": "89cd459b75310c4a325d6dc308b875e172edfd8069f5df0690d0158991818241"
+        },
+        {
+          "name": "DICETHIAMINE HCL",
+          "quantity": "17724",
+          "atc": [
+            "A11DA91"
+          ],
+          "products": 1,
+          "example_code": "NC00230100",
+          "example_ingredient": "DICETHIAMINE HCL 50 MG",
+          "members_sha256": "be824d7952635dace0f25eb0dcca88bc7b83ab9b6e2ff2a35d52c3796c25f48b"
+        },
+        {
+          "name": "COCARBOXYLASE (=THIAMINE PYROPHOSPHATE)",
+          "quantity": "575",
+          "atc": [
+            "A11DA01"
+          ],
+          "products": 3,
+          "example_code": "A015396100",
+          "example_ingredient": "COCARBOXYLASE (=THIAMINE PYROPHOSPHATE) 25 MG",
+          "members_sha256": "b5a728ca20bcd585e31c6c2ea723310f74aaaf120c03c57779d778e26eae2b72"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A11G": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "ASCORBIC ACID (=VIT C)",
+          "quantity": "889682.8",
+          "atc": [
+            "A11GA01"
+          ],
+          "products": 39,
+          "example_code": "NC06513212",
+          "example_ingredient": "ASCORBIC ACID (=VIT C) 50 MG/ML",
+          "members_sha256": "38124c3aa0d7886c98f42bfeb3dbc36aa0fa5e4095d128a9faafeff15d532703"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A11H": {
+      "atc_count": 9,
+      "candidate_count": 11,
+      "top": [
+        {
+          "name": "PYRIDOXINE",
+          "quantity": "11331984.9",
+          "atc": [
+            "A11HA02"
+          ],
+          "products": 29,
+          "example_code": "AC27940100",
+          "example_ingredient": "PYRIDOXINE HCL 50 MG",
+          "members_sha256": "8f8e7927797de7b83b8c16b9e9add0f2487679a0c2e08ba4083dc18b517344b2"
+        },
+        {
+          "name": "TOCOPHEROL NICOTINATE",
+          "quantity": "7207952.5",
+          "atc": [
+            "A11HA03"
+          ],
+          "products": 2,
+          "example_code": "BC16973100",
+          "example_ingredient": "TOCOPHEROL NICOTINATE 200 MG",
+          "members_sha256": "19723376a01f0665d04794190dc9a61157b8de9d9d202dacda39ee0cc1dbeda1"
+        },
+        {
+          "name": "RIBOFLAVIN (=VIT B2)",
+          "quantity": "136636.9",
+          "atc": [
+            "A11HA04"
+          ],
+          "products": 15,
+          "example_code": "N016796100",
+          "example_ingredient": "RIBOFLAVIN (=VIT B2) 10 MG",
+          "members_sha256": "c98ac5de4f3d41978d1921bfd10154eaae7dee42fd13abdcdf5daa0ce959f309"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A12A": {
+      "atc_count": 7,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "ASPARTATE CALCIUM",
+          "quantity": "3939883.9",
+          "atc": [
+            "A12AA91"
+          ],
+          "products": 1,
+          "example_code": "AC01741100",
+          "example_ingredient": "ASPARTATE CALCIUM 200 MG",
+          "members_sha256": "c47cdce18c45fea16e2a8007715e02f16088fc39a0af163abf56a7735a147c91"
+        },
+        {
+          "name": "CALCIUM CARBONATE",
+          "quantity": "2293397.2",
+          "atc": [
+            "A12AA04"
+          ],
+          "products": 9,
+          "example_code": "A033686100",
+          "example_ingredient": "CALCIUM CARBONATE 500 MG",
+          "members_sha256": "9a2494a787b85590ac597f384ba06d7666b5c7f7e22df3c27d128d761fc1f543"
+        },
+        {
+          "name": "CALCIUM GLUCONATE",
+          "quantity": "214732.5",
+          "atc": [
+            "A12AA03",
+            "A12AA20"
+          ],
+          "products": 6,
+          "example_code": "AC58006229",
+          "example_ingredient": "CALCIUM GLUCONATE 100 MG/ML",
+          "members_sha256": "abd2679ed0f5c5c01f25bc6598cce725f6d5adede56e84c9b88ff2f1b13fa93a"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A12B": {
+      "atc_count": 3,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "POTASSIUM CHLORIDE",
+          "quantity": "8600799.8",
+          "atc": [
+            "A12BA01"
+          ],
+          "products": 4,
+          "example_code": "AC60560100",
+          "example_ingredient": "POTASSIUM CHLORIDE 750 MG",
+          "members_sha256": "9b101f9725e731e4a51704510a2fbba45930454ebee7cd1f900c11fdae99fe3d"
+        },
+        {
+          "name": "POTASSIUM GLUCONATE",
+          "quantity": "2220032.6",
+          "atc": [
+            "A12BA05"
+          ],
+          "products": 4,
+          "example_code": "AC58956135",
+          "example_ingredient": "POTASSIUM GLUCONATE 312 MG/ML",
+          "members_sha256": "ff5b870c4eeacbf0c064ed71d2b6c76e43bd56f87d8658133a7caf82a11ae52b"
+        },
+        {
+          "name": "ASPARTATE POTASSIUM L-",
+          "quantity": "498",
+          "atc": [
+            "A12BA91"
+          ],
+          "products": 1,
+          "example_code": "A008472100",
+          "example_ingredient": "ASPARTATE POTASSIUM L- 300 MG",
+          "members_sha256": "99d77c531f703f1d1ac129a811e7dc8ed50a75072a76b9dfb90406d1980f62c0"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A12C": {
+      "atc_count": 3,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "ZINC GLUCONATE",
+          "quantity": "7728372.2",
+          "atc": [
+            "A12CB02"
+          ],
+          "products": 7,
+          "example_code": "AC22960100",
+          "example_ingredient": "ZINC (GLUCONATE TRIHYDRATE) 10 MG",
+          "members_sha256": "82bacf4ab21fb603472603d30bdae55ce81f0732fa6d1d29f526eac6c246f01a"
+        },
+        {
+          "name": "ZINC SULFATE",
+          "quantity": "3802.5",
+          "atc": [
+            "A12CB01"
+          ],
+          "products": 3,
+          "example_code": "A025124100",
+          "example_ingredient": "ZINC SULFATE 15 MG",
+          "members_sha256": "12ec1b5191adf052f993f4b566a39a5f26c366cb86d8d0a0462e5d81d8dcb5d8"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A14A": {
+      "atc_count": 4,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "STANOZOLOL",
+          "quantity": "9",
+          "atc": [
+            "A14AA02"
+          ],
+          "products": 1,
+          "example_code": "AC19127100",
+          "example_ingredient": "STANOZOLOL 2 MG",
+          "members_sha256": "437bee6d0c5cc9c4949f97014849759f26b80ab0fce9969b6b75af3574ece7e1"
+        },
+        {
+          "name": "NANDROLONE 19-PHENYLPROPIONATE",
+          "quantity": "7",
+          "atc": [
+            "A14AB01"
+          ],
+          "products": 1,
+          "example_code": "A034527212",
+          "example_ingredient": "NANDROLONE 19-PHENYLPROPIONATE 25 MG/ML",
+          "members_sha256": "f5abecdcfd78a5cf80c430de23acbfbef526a622dc7e21b0c4c9c691faaaa4aa"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "A16A": {
+      "atc_count": 35,
+      "candidate_count": 29,
+      "top": [
+        {
+          "name": "CARNITINE L-",
+          "quantity": "453706.2",
+          "atc": [
+            "A16AA01"
+          ],
+          "products": 4,
+          "example_code": "VC00006100",
+          "example_ingredient": "CARNITINE L- 1 GM",
+          "members_sha256": "b1fad8fecd1b5ba7524108c834f9be6f496b3f5b31da7f9d904d41d3b524a18b"
+        },
+        {
+          "name": "ZINC (ACETATE DIHYDRATE)",
+          "quantity": "350924",
+          "atc": [
+            "A16AX05"
+          ],
+          "products": 4,
+          "example_code": "W000009100",
+          "example_ingredient": "ZINC (ACETATE DIHYDRATE) 50 MG",
+          "members_sha256": "03ff01d7abb80452c92f5d7008b9cc66df8649e2ef34902cc7fd9cb612d895d0"
+        },
+        {
+          "name": "TRIENTINE HCL",
+          "quantity": "234279",
+          "atc": [
+            "A16AX12"
+          ],
+          "products": 1,
+          "example_code": "WC00019100",
+          "example_ingredient": "TRIENTINE HCL 300 MG",
+          "members_sha256": "713216fbe5c3e7cf12d9ba7b855396826b0d06fe5f534f5e8303710a3b725f9c"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "B01A": {
+      "atc_count": 32,
+      "candidate_count": 24,
+      "top": [
+        {
+          "name": "ASPIRIN",
+          "quantity": "328434148.7",
+          "atc": [
+            "B01AC06"
+          ],
+          "products": 44,
+          "example_code": "AC373441G0",
+          "example_ingredient": "ASPIRIN 100 MG",
+          "members_sha256": "adca564920a252f8058e6ec8c83e7f86f00a0f016faab8ce04b718c39d8cf34d"
+        },
+        {
+          "name": "CLOPIDOGREL",
+          "quantity": "106450611.6",
+          "atc": [
+            "B01AC04"
+          ],
+          "products": 21,
+          "example_code": "BC22932100",
+          "example_ingredient": "CLOPIDOGREL 75 MG",
+          "members_sha256": "31c1a64b300d50947800c6d0b5bdfada2b5fddc672fc19a3a6b8c51e1e6c30c9"
+        },
+        {
+          "name": "DIPYRIDAMOLE",
+          "quantity": "91147672.6",
+          "atc": [
+            "B01AC07"
+          ],
+          "products": 74,
+          "example_code": "AC138011G0",
+          "example_ingredient": "DIPYRIDAMOLE 25 MG",
+          "members_sha256": "99ff63445c0da0675e17968341618ebcfa73755337850c16767633efbaf45d96"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "B02A": {
+      "atc_count": 5,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "TRANEXAMIC ACID",
+          "quantity": "46745402.2",
+          "atc": [
+            "B02AA02"
+          ],
+          "products": 80,
+          "example_code": "NC15392100",
+          "example_ingredient": "TRANEXAMIC ACID 250 MG",
+          "members_sha256": "30959f8a227279688626179cf35cbf4c0f823327a75bc6bcb706b7f8089f64ad"
+        },
+        {
+          "name": "GABEXATE MESILATE",
+          "quantity": "137138",
+          "atc": [
+            "B02AB91"
+          ],
+          "products": 1,
+          "example_code": "BC18669255",
+          "example_ingredient": "GABEXATE MESILATE 100 MG",
+          "members_sha256": "64344e17331541e077afc70bfc8e4840160f78630d60478e573407c4a460cf41"
+        },
+        {
+          "name": "AMINOCAPROIC ACID EPSILON-",
+          "quantity": "36782.5",
+          "atc": [
+            "B02AA01"
+          ],
+          "products": 1,
+          "example_code": "A007679100",
+          "example_ingredient": "AMINOCAPROIC ACID EPSILON- 500 MG",
+          "members_sha256": "5be69055c5be445068f8ccf8d3ad919a98c223cdff7db0baf222a8eac7cc1a5e"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "B02B": {
+      "atc_count": 15,
+      "candidate_count": 22,
+      "top": [
+        {
+          "name": "EFANESOCTOCOG ALFA (BIVV001)",
+          "quantity": "33801519",
+          "atc": [
+            "B02BD02"
+          ],
+          "products": 4,
+          "example_code": "KC01237299",
+          "example_ingredient": "EFANESOCTOCOG ALFA (BIVV001) 2000 IU",
+          "members_sha256": "e06510e5294367052551e56cecd8b164e827df977a74a14cfa64a5f12ab96ce7"
+        },
+        {
+          "name": "LONOCTOCOG ALFA (RVIII-SINGLE CHAIN)",
+          "quantity": "13932800",
+          "atc": [
+            "B02BD02"
+          ],
+          "products": 2,
+          "example_code": "KC01104299",
+          "example_ingredient": "LONOCTOCOG ALFA (RVIII-SINGLE CHAIN) 400 IU/ML",
+          "members_sha256": "29e2ffa7d78b04d06aa389c263b2c54a3ab98d88ed93cc03b735d8da9238f91e"
+        },
+        {
+          "name": "ANTIHEMOPHILIC FACTOR (RECOMBINANT) PEGYLATED",
+          "quantity": "11593500",
+          "atc": [
+            "B02BD02"
+          ],
+          "products": 3,
+          "example_code": "KC01072299",
+          "example_ingredient": "ANTIHEMOPHILIC FACTOR (RECOMBINANT) PEGYLATED 1 IU",
+          "members_sha256": "77d9475502c23e08616500d44364b95dfa3795e87cede759878747c4c427eacd"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "B03A": {
+      "atc_count": 6,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)",
+          "quantity": "22265730.9",
+          "atc": [
+            "B03AB04",
+            "B03AB05"
+          ],
+          "products": 11,
+          "example_code": "AC46166100",
+          "example_ingredient": "IRON (HYDROXIDE POLYMALTOSE COMPLEX) 100 MG",
+          "members_sha256": "66155c655fc279088847fa718a41d4822f147b606dec30a3c31601d129a1a36e"
+        },
+        {
+          "name": "IRON (POLYSACCHARIDE COMPLEX)",
+          "quantity": "88319.5",
+          "atc": [
+            "B03AB02"
+          ],
+          "products": 4,
+          "example_code": "AC45855100",
+          "example_ingredient": "IRON (POLYSACCHARIDE COMPLEX) 150 MG",
+          "members_sha256": "19d51ad4bbe2d59d21d912e3a719d3c65b4b7c23be05d3de7c6d66af6ec5baf8"
+        },
+        {
+          "name": "FERROUS SULFATE",
+          "quantity": "40",
+          "atc": [
+            "B03AA07"
+          ],
+          "products": 1,
+          "example_code": "N013475100",
+          "example_ingredient": "FERROUS SULFATE .32 GM",
+          "members_sha256": "5b87c7cc1236c92d4462e3cbacb663b169f78e51a92d9ec98106ee6cedba7758"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "B03B": {
+      "atc_count": 5,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "MECOBALAMIN",
+          "quantity": "175989736.2",
+          "atc": [
+            "B03BA05"
+          ],
+          "products": 65,
+          "example_code": "AC296301G0",
+          "example_ingredient": "MECOBALAMIN 500 MCG",
+          "members_sha256": "d5b41ce4f769603b7a04807afea4a3baccd26975345c759b0e413d57e877e36b"
+        },
+        {
+          "name": "FOLIC ACID",
+          "quantity": "50200028.3",
+          "atc": [
+            "B03BB01"
+          ],
+          "products": 23,
+          "example_code": "AC346701G0",
+          "example_ingredient": "FOLIC ACID 5 MG",
+          "members_sha256": "6b6595a27f98d1d4aab0ddd07d050a0595830170c94412945cbc68fe53111f71"
+        },
+        {
+          "name": "COBAMAMIDE",
+          "quantity": "21038685.1",
+          "atc": [
+            "B03BA04"
+          ],
+          "products": 21,
+          "example_code": "AC199841G0",
+          "example_ingredient": "COBAMAMIDE .5 MG",
+          "members_sha256": "62cddd04f3dae59dfd1e728329d88248608aa4890b2fac839e54580727d2539e"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "B03X": {
+      "atc_count": 5,
+      "candidate_count": 6,
+      "top": [
+        {
+          "name": "EPOETIN BETA (GENETICAL RECOMBINANT)",
+          "quantity": "10629825.0",
+          "atc": [
+            "B03XA01"
+          ],
+          "products": 15,
+          "example_code": "KC00876212",
+          "example_ingredient": "EPOETIN BETA (GENETICAL RECOMBINANT) 2 KIU",
+          "members_sha256": "43ee958135ee8d90752da8fce91287e002b154237f564ad00aba21efa71532ad"
+        },
+        {
+          "name": "DARBEPOETIN ALFA",
+          "quantity": "1503031.2",
+          "atc": [
+            "B03XA02"
+          ],
+          "products": 14,
+          "example_code": "KC00955206",
+          "example_ingredient": "DARBEPOETIN ALFA 40 MCG/ML",
+          "members_sha256": "3ad681ec1b7c838ffd3d7c9703a6f3880f03d7b5bed3475abc72559e240fb29a"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "quantity": "1351807.1",
+          "atc": [
+            "B03XA01"
+          ],
+          "products": 16,
+          "example_code": "KC00582212",
+          "example_ingredient": "EPOETIN ALFA 4000 IU/ML",
+          "members_sha256": "46a79f4529b30dbdd0709e4441499b3620994c85bea7692f54208affd7443b61"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "B05A": {
+      "atc_count": 3,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "quantity": "539821.5",
+          "atc": [
+            "B05AA01"
+          ],
+          "products": 17,
+          "example_code": "KC00197248",
+          "example_ingredient": "ALBUMIN HUMAN 250 MG/ML",
+          "members_sha256": "bdc9d0a1a9c24d9655037fff8c36513cefc0515c22806e38f192a6e877520be9"
+        },
+        {
+          "name": "PLASMA PROTEIN",
+          "quantity": "6599",
+          "atc": [
+            "B05AA01"
+          ],
+          "products": 1,
+          "example_code": "KC00842248",
+          "example_ingredient": "PLASMA PROTEIN 200 MG/ML",
+          "members_sha256": "3f1c94c97d9e164c6f06ba6cada0031cc4682ef1e8f6ca798bf3e67b5e481398"
+        },
+        {
+          "name": "HYDROXYETHYL STARCH 70000",
+          "quantity": "1022.5",
+          "atc": [
+            "B05AA07"
+          ],
+          "products": 1,
+          "example_code": "AC42623277",
+          "example_ingredient": "HYDROXYETHYL STARCH 70000 60 MG/ML",
+          "members_sha256": "0a6f34780b80678d286297dcfe394586cb94445e5aac703963ab3143b1b46f40"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "B05B": {
+      "atc_count": 5,
+      "candidate_count": 4,
+      "top": [
+        {
+          "name": "DEXTROSE",
+          "quantity": "4892912.1",
+          "atc": [
+            "B05BA03"
+          ],
+          "products": 65,
+          "example_code": "NC06067238",
+          "example_ingredient": "GLUCOSE 500 MG/ML",
+          "members_sha256": "5eb81eff887e912c14eb05e26dde117a8706e4d09052230f2148850eb1155643"
+        },
+        {
+          "name": "SODIUM CHLORIDE",
+          "quantity": "963134",
+          "atc": [
+            "B05BB01"
+          ],
+          "products": 2,
+          "example_code": "NA15737209",
+          "example_ingredient": "SODIUM CHLORIDE 9 MG/ML",
+          "members_sha256": "e42625130503d03b8df63253ade850a3f7e642566526a4c0fd0a033d3a797402"
+        },
+        {
+          "name": "MANNITOL",
+          "quantity": "420377.9",
+          "atc": [
+            "B05BC01"
+          ],
+          "products": 12,
+          "example_code": "AC09633255",
+          "example_ingredient": "MANNITOL 200 MG/ML",
+          "members_sha256": "5a5f54ebf2e4c8430eef63df63202b95f57a3cc681e8bee4766bbdf3c22fc477"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "B05C": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "SODIUM CHLORIDE",
+          "quantity": "827060.1",
+          "atc": [
+            "B05CB01"
+          ],
+          "products": 22,
+          "example_code": "AC35639312",
+          "example_ingredient": "SODIUM CHLORIDE 9 MG/ML",
+          "members_sha256": "07f7ee9bd5df6a3d2a541192ee8f1bff858066c94ddad78cf03f60b492dee012"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "B05X": {
+      "atc_count": 9,
+      "candidate_count": 8,
+      "top": [
+        {
+          "name": "SODIUM CHLORIDE",
+          "quantity": "38019097.5",
+          "atc": [
+            "B05XA03"
+          ],
+          "products": 90,
+          "example_code": "AA10654277",
+          "example_ingredient": "SODIUM CHLORIDE 9 MG/ML",
+          "members_sha256": "715898388b47bd61093374db69abf00e1e2fa5c93137daff54057f571d210314"
+        },
+        {
+          "name": "SODIUM BICARBONATE",
+          "quantity": "1822891.9",
+          "atc": [
+            "B05XA02"
+          ],
+          "products": 7,
+          "example_code": "AC27456238",
+          "example_ingredient": "SODIUM BICARBONATE 70 MG/ML",
+          "members_sha256": "c1e81c1ea71a7f17aed595d46891784e5cf1e346ee06decb85109aef887b23a8"
+        },
+        {
+          "name": "POTASSIUM CHLORIDE",
+          "quantity": "1097711.8",
+          "atc": [
+            "B05XA01"
+          ],
+          "products": 8,
+          "example_code": "AC24751221",
+          "example_ingredient": "POTASSIUM CHLORIDE 150 MG/ML",
+          "members_sha256": "0be937741fdd0d33d7eef78e86606763b79fedbcd3fabe1279b1ddeef05f968f"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "B06A": {
+      "atc_count": 9,
+      "candidate_count": 7,
+      "top": [
+        {
+          "name": "SEAPROSE S",
+          "quantity": "1196615.6",
+          "atc": [
+            "B06AA93"
+          ],
+          "products": 4,
+          "example_code": "AB26442100",
+          "example_ingredient": "SEAPROSE S 15 MG",
+          "members_sha256": "150819047c5530e4d09c8753a74ea4604808b25de49e5d3e558c58fcb2b731cf"
+        },
+        {
+          "name": "SERRAPEPTASE (=SERRATIOPEPTIDASE)",
+          "quantity": "477808.9",
+          "atc": [
+            "B06AA91"
+          ],
+          "products": 46,
+          "example_code": "AC39719100",
+          "example_ingredient": "SERRAPEPTASE (=SERRATIOPEPTIDASE) 10 MG",
+          "members_sha256": "7638165db44f6e042e9ae853d284f3ae7f9e76829bb632814f36aa1d9b0c730b"
+        },
+        {
+          "name": "CHYMOTRYPSIN",
+          "quantity": "89581.5",
+          "atc": [
+            "B06AA04"
+          ],
+          "products": 4,
+          "example_code": "AC16500100",
+          "example_ingredient": "CHYMOTRYPSIN 40 MG",
+          "members_sha256": "35c555ad4b3b30459f1c921b36a128c73c569ad9e60967c8ddcd87334f893f7e"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C01A": {
+      "atc_count": 6,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "DIGOXIN",
+          "quantity": "4275831.5",
+          "atc": [
+            "C01AA05"
+          ],
+          "products": 5,
+          "example_code": "BC09554100",
+          "example_ingredient": "DIGOXIN .25 MG",
+          "members_sha256": "d19107a1e5e13ba74c4a7ec9d27816c0d326a9b1f3895164fd9d480d4ef71f09"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C01B": {
+      "atc_count": 11,
+      "candidate_count": 9,
+      "top": [
+        {
+          "name": "PROPAFENONE",
+          "quantity": "32250182.7",
+          "atc": [
+            "C01BC03"
+          ],
+          "products": 4,
+          "example_code": "BC19918100",
+          "example_ingredient": "PROPAFENONE HYDROCHLORIDE 150 MG",
+          "members_sha256": "b8ccd678d06ed6719e041ee03ae14faea27ba7b94e853be39abdb5b183c8ca96"
+        },
+        {
+          "name": "AMIODARONE",
+          "quantity": "19725883.5",
+          "atc": [
+            "C01BD01"
+          ],
+          "products": 6,
+          "example_code": "BC14822100",
+          "example_ingredient": "AMIODARONE HCL 200 MG",
+          "members_sha256": "08f35be9bfb5d6a1095b7532c28200e269d0e70528375e37450859fc4795938b"
+        },
+        {
+          "name": "MEXILETINE HCL",
+          "quantity": "17980335",
+          "atc": [
+            "C01BB02"
+          ],
+          "products": 4,
+          "example_code": "AC43632100",
+          "example_ingredient": "MEXILETINE HCL 100 MG",
+          "members_sha256": "9cf5c50528d31fc606fa458ee1d0e0540fbe1f74bc311b10bf854f60090517f9"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C01C": {
+      "atc_count": 10,
+      "candidate_count": 8,
+      "top": [
+        {
+          "name": "MIDODRINE HCL",
+          "quantity": "11362185.7",
+          "atc": [
+            "C01CA17"
+          ],
+          "products": 4,
+          "example_code": "AC45334100",
+          "example_ingredient": "MIDODRINE HCL 2.5 MG",
+          "members_sha256": "e44593fd02c0c1acaecb6999bc9a08032d54e091cf1d5b09f9f62bab1dad63a7"
+        },
+        {
+          "name": "NOREPINEPHRINE (AS BITARTRATE)",
+          "quantity": "1813340",
+          "atc": [
+            "C01CA03"
+          ],
+          "products": 6,
+          "example_code": "AC59737219",
+          "example_ingredient": "NOREPINEPHRINE (AS BITARTRATE) 1 MG/ML",
+          "members_sha256": "8f8b6c8907dc25789646f3e87107f2068c129efd09cfe68045ffc04b0ef01ad4"
+        },
+        {
+          "name": "EPINEPHRINE",
+          "quantity": "1434752.4",
+          "atc": [
+            "C01CA24"
+          ],
+          "products": 6,
+          "example_code": "AC00480209",
+          "example_ingredient": "EPINEPHRINE (=ADRENALIN=EPIRENAMINE) 1 MG/ML",
+          "members_sha256": "f0d9a212c144f55b013d61bf54f50766d8a2777049a4be720041d07277a0cf51"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C01D": {
+      "atc_count": 6,
+      "candidate_count": 4,
+      "top": [
+        {
+          "name": "NICORANDIL",
+          "quantity": "66414909.8",
+          "atc": [
+            "C01DX16"
+          ],
+          "products": 9,
+          "example_code": "BC20991100",
+          "example_ingredient": "NICORANDIL 5 MG",
+          "members_sha256": "48ed9a75a8ce248104bae9f0e9b9fa3e01a274cf78b7158ec4c022f614d89b71"
+        },
+        {
+          "name": "ISOSORBIDE MONONITRATE",
+          "quantity": "54583824.6",
+          "atc": [
+            "C01DA14"
+          ],
+          "products": 15,
+          "example_code": "AC433641G0",
+          "example_ingredient": "ISOSORBIDE 5-MONONITRTATE 20 MG",
+          "members_sha256": "65f841f2da2551e2c3de10c843cfef5fc4d09df70e5fe4a920f28263f02ab108"
+        },
+        {
+          "name": "ISOSORBIDE DINITRATE",
+          "quantity": "14325482.9",
+          "atc": [
+            "C01DA08"
+          ],
+          "products": 6,
+          "example_code": "AC274381G0",
+          "example_ingredient": "ISOSORBIDE DINITRATE 10 MG",
+          "members_sha256": "3913f191fd1cc8e1464ea3bd7348e12d0dfc791a426577ee9750503f1d442d12"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C01E": {
+      "atc_count": 5,
+      "candidate_count": 4,
+      "top": [
+        {
+          "name": "UBIDECARENONE",
+          "quantity": "18442533.5",
+          "atc": [
+            "C01EB09"
+          ],
+          "products": 7,
+          "example_code": "AC40042100",
+          "example_ingredient": "UBIDECARENONE 10 MG",
+          "members_sha256": "f0d71ebf13c8043684b0181106b2891a459af5cff98f6217641ace90bcc1fc75"
+        },
+        {
+          "name": "IVABRADINE HYDROCHLORIDE",
+          "quantity": "7036701.8",
+          "atc": [
+            "C01EB17"
+          ],
+          "products": 3,
+          "example_code": "BC26097100",
+          "example_ingredient": "IVABRADINE HYDROCHLORIDE 5 MG",
+          "members_sha256": "69721c5f4b5565af0162b70a10d241336ed61016979d66a252893946146f5dff"
+        },
+        {
+          "name": "ALPROSTADIL",
+          "quantity": "204230",
+          "atc": [
+            "C01EA01"
+          ],
+          "products": 3,
+          "example_code": "BC18720238",
+          "example_ingredient": "ALPROSTADIL ALPHA-CYCLODEXTRIN CLATHRATE 20 MCG",
+          "members_sha256": "28221904452fe3abb4f59c382a6d1e261799ae1a6561b68ae480229c6f79298e"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C02A": {
+      "atc_count": 6,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "CLONIDINE HCL",
+          "quantity": "3017287.5",
+          "atc": [
+            "C02AC01"
+          ],
+          "products": 9,
+          "example_code": "BC25391100",
+          "example_ingredient": "CLONIDINE HCL 75 MCG",
+          "members_sha256": "a32e4689d7594c9ccf1e3f5b27f819d2c39c88a065f5d32492aeae090b22ce4d"
+        },
+        {
+          "name": "METHYLDOPA",
+          "quantity": "1893391.5",
+          "atc": [
+            "C02AB02"
+          ],
+          "products": 3,
+          "example_code": "AC19461100",
+          "example_ingredient": "METHYLDOPA ANHYDROUS 250 MG",
+          "members_sha256": "796e194d8a42b3b1e8f870b63a26f9b5b0013a0c4efc0b324e09859a5f9f8d64"
+        },
+        {
+          "name": "RESERPINE",
+          "quantity": "150",
+          "atc": [
+            "C02AA02"
+          ],
+          "products": 1,
+          "example_code": "A012836100",
+          "example_ingredient": "RESERPINE .25 MG",
+          "members_sha256": "51e8a8b597a5ae74d0f3eef4e7158da331815a670d927726387c539df5ce1d3d"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C02C": {
+      "atc_count": 3,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "DOXAZOSIN",
+          "quantity": "83249899.6",
+          "atc": [
+            "C02CA04"
+          ],
+          "products": 30,
+          "example_code": "BC23711100",
+          "example_ingredient": "DOXAZOSIN (METHANESULFONATE) 4 MG",
+          "members_sha256": "c79062119edb330ba13a670b19d42be72f5c898caf6cbf5ef2af117ad8250a80"
+        },
+        {
+          "name": "PRAZOSIN (HCL)",
+          "quantity": "5957",
+          "atc": [
+            "C02CA01"
+          ],
+          "products": 3,
+          "example_code": "AC39962100",
+          "example_ingredient": "PRAZOSIN (HCL) 2 MG",
+          "members_sha256": "3a6cc3a6cb041b1004bd1841f3a3ca4aa2426b665b814374d32d0c349af3898f"
+        },
+        {
+          "name": "GUANETHIDINE SULFATE",
+          "quantity": "375",
+          "atc": [
+            "C02CC02"
+          ],
+          "products": 1,
+          "example_code": "N000242100",
+          "example_ingredient": "GUANETHIDINE SULFATE 10 MG",
+          "members_sha256": "fda05dba13abae2facedd228b7e91081c8f078af1034238fe2f9dbea37863606"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C02D": {
+      "atc_count": 4,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "HYDRALAZINE HCL",
+          "quantity": "22966435.3",
+          "atc": [
+            "C02DB02"
+          ],
+          "products": 21,
+          "example_code": "AC315341G0",
+          "example_ingredient": "HYDRALAZINE HCL 25 MG",
+          "members_sha256": "b67d685b6df2c49ee7377150625b18db4cfd94aa326e55cbf772e11671f62e21"
+        },
+        {
+          "name": "MINOXIDIL",
+          "quantity": "1564375.3",
+          "atc": [
+            "C02DC01"
+          ],
+          "products": 3,
+          "example_code": "BC07538100",
+          "example_ingredient": "MINOXIDIL 10 MG",
+          "members_sha256": "1e49abafdec27a78b26321d5df18011778c253eb64319ee0ce024fe458017242"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C02K": {
+      "atc_count": 5,
+      "candidate_count": 4,
+      "top": [
+        {
+          "name": "RIOCIGUAT",
+          "quantity": "467353.5",
+          "atc": [
+            "C02KX05"
+          ],
+          "products": 3,
+          "example_code": "BB26414100",
+          "example_ingredient": "RIOCIGUAT 2.5 MG",
+          "members_sha256": "4f2b097de444406d30d4b552e77fe00b45434129e286240a0808408555a92930"
+        },
+        {
+          "name": "MACITENTAN",
+          "quantity": "203119",
+          "atc": [
+            "C02KX04"
+          ],
+          "products": 2,
+          "example_code": "BC26536100",
+          "example_ingredient": "MACITENTAN 10 MG",
+          "members_sha256": "1b577939c5b2f56108fb7183dc28b0cc9c7b4ff13d51c2b727fa2f228e595522"
+        },
+        {
+          "name": "BOSENTAN",
+          "quantity": "151357.2",
+          "atc": [
+            "C02KX01"
+          ],
+          "products": 3,
+          "example_code": "BC26174100",
+          "example_ingredient": "BOSENTAN 125 MG",
+          "members_sha256": "b56ec335561b9e3b192731389cfd1bbb87019681b8b361692ee2da58f7dc6418"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C03A": {
+      "atc_count": 4,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "TRICHLORMETHIAZIDE",
+          "quantity": "10533976.9",
+          "atc": [
+            "C03AA06"
+          ],
+          "products": 11,
+          "example_code": "AC460281G0",
+          "example_ingredient": "TRICHLORMETHIAZIDE 2 MG",
+          "members_sha256": "3ff1e2c47cf42d96b73d396e8d9b5eaed0348c1b6a8afde98e80aa3015928f6c"
+        },
+        {
+          "name": "HYDROCHLOROTHIAZIDE",
+          "quantity": "2618939.9",
+          "atc": [
+            "C03AA03"
+          ],
+          "products": 23,
+          "example_code": "AB033881G0",
+          "example_ingredient": "HYDROCHLOROTHIAZIDE 50 MG",
+          "members_sha256": "b053aabfd5ef226641a3a341faa59df7cc309392f902b3e7a4859afc2d5320a0"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C03B": {
+      "atc_count": 3,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "INDAPAMIDE",
+          "quantity": "25447468.7",
+          "atc": [
+            "C03BA11"
+          ],
+          "products": 29,
+          "example_code": "BC223871G0",
+          "example_ingredient": "INDAPAMIDE 1.5 MG",
+          "members_sha256": "ffbf1a9ea804241f08dc0b4214be5b9164b7cc510e682cc4a7db66fdb7fbef5e"
+        },
+        {
+          "name": "METOLAZONE",
+          "quantity": "1989578",
+          "atc": [
+            "C03BA08"
+          ],
+          "products": 4,
+          "example_code": "AC50254100",
+          "example_ingredient": "METOLAZONE .5 MG",
+          "members_sha256": "d656a2b951e5a963e5f8d33e3eeb2c7358d6dfea5a7cdc4f034394f047f89817"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C03C": {
+      "atc_count": 4,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "FUROSEMIDE",
+          "quantity": "49685101.8",
+          "atc": [
+            "C03CA01"
+          ],
+          "products": 62,
+          "example_code": "AC010471G0",
+          "example_ingredient": "FUROSEMIDE 40 MG",
+          "members_sha256": "7e4115c4424204ced00f00fcc437c1b1609a96330329ef6aaae5990e21fd99f5"
+        },
+        {
+          "name": "BUMETANIDE",
+          "quantity": "5036324.0",
+          "atc": [
+            "C03CA02"
+          ],
+          "products": 13,
+          "example_code": "AC28079100",
+          "example_ingredient": "BUMETANIDE 1 MG",
+          "members_sha256": "52573e58a23384fc479c2bc8bfb4b49b5a1759ba6d47fc9d9588ad2ed63d02d5"
+        },
+        {
+          "name": "TORSEMIDE",
+          "quantity": "3049526.2",
+          "atc": [
+            "C03CA04"
+          ],
+          "products": 4,
+          "example_code": "AC49816100",
+          "example_ingredient": "TORSEMIDE 5 MG",
+          "members_sha256": "7f4bf738326a44375f649652644c1cc3fc709244fb54feed2c1a0e1ae60af4a5"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C03D": {
+      "atc_count": 4,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "SPIRONOLACTONE",
+          "quantity": "58203858.4",
+          "atc": [
+            "C03DA01"
+          ],
+          "products": 30,
+          "example_code": "AC415451G0",
+          "example_ingredient": "SPIRONOLACTONE 25 MG",
+          "members_sha256": "f4b685706bf9ffae8971f66521b07aa167df0b4c1c12ab7212438e2cb94ce042"
+        },
+        {
+          "name": "EPLERENONE",
+          "quantity": "2903350.0",
+          "atc": [
+            "C03DA04"
+          ],
+          "products": 3,
+          "example_code": "BC24306100",
+          "example_ingredient": "EPLERENONE 50 MG",
+          "members_sha256": "b3fc13d0536588c05d62d897bdc4c154869d65b5569d16babf028ade864aad05"
+        },
+        {
+          "name": "AMILORIDE",
+          "quantity": "824",
+          "atc": [
+            "C03DB01"
+          ],
+          "products": 2,
+          "example_code": "AC60156100",
+          "example_ingredient": "AMILORIDE 5 MG",
+          "members_sha256": "6156b42afc36415075f4d5256b2f72eb6cf22221b252a68455826a6ea1755714"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C03X": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "TOLVAPTAN",
+          "quantity": "308199.5",
+          "atc": [
+            "C03XA01"
+          ],
+          "products": 6,
+          "example_code": "BC27342100",
+          "example_ingredient": "TOLVAPTAN 30 MG",
+          "members_sha256": "734af60a1d15cbd6337aa62ea2083c3ef1bde656d112139a53ed9a7da7532bd1"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C04A": {
+      "atc_count": 16,
+      "candidate_count": 9,
+      "top": [
+        {
+          "name": "PENTOXIFYLLINE",
+          "quantity": "155590927.9",
+          "atc": [
+            "C04AD03"
+          ],
+          "products": 48,
+          "example_code": "AC414881G0",
+          "example_ingredient": "PENTOXIFYLLINE 400 MG",
+          "members_sha256": "4d29104769d910c62b237c3788823905f83f7d3ce9ae3bade409d34bc036da3e"
+        },
+        {
+          "name": "DIHYDROERGOTOXINE",
+          "quantity": "22475589.5",
+          "atc": [
+            "C04AE01"
+          ],
+          "products": 22,
+          "example_code": "AC261051G0",
+          "example_ingredient": "DIHYDROERGOTOXINE METHANESULFONATE 1.5 MG",
+          "members_sha256": "d3f7cee11a2270dce1d4e9a2651d7b239c751cdfbce3591a12b616430ff796df"
+        },
+        {
+          "name": "NICERGOLINE",
+          "quantity": "19381101.8",
+          "atc": [
+            "C04AE02"
+          ],
+          "products": 16,
+          "example_code": "BC15290100",
+          "example_ingredient": "NICERGOLINE 10 MG",
+          "members_sha256": "e0f48e5af7104b0b2bdd975203215d4669c3669802ee4b42a50d651f70254dab"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C05B": {
+      "atc_count": 3,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "HEPARINOID (=SODIUM POLYANHYDROMANNURONIC ACID SULFATE)",
+          "quantity": "544767.1",
+          "atc": [
+            "C05BA01"
+          ],
+          "products": 15,
+          "example_code": "A023231338",
+          "example_ingredient": "HEPARINOID (=SODIUM POLYANHYDROMANNURONIC ACID SULFATE) 250 IU/GM",
+          "members_sha256": "6d74579b7266b233bfc36ac7535011714d2f66b0dbb50dfd224e75178a80b989"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C05C": {
+      "atc_count": 4,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "AESCULUS HIPPOCASTANUM L EXTRACT",
+          "quantity": "4828052.2",
+          "atc": [
+            "C05CX91"
+          ],
+          "products": 3,
+          "example_code": "AC20857100",
+          "example_ingredient": "AESCULUS HIPPOCASTANUM L EXTRACT 20 MG",
+          "members_sha256": "7ae9b019674d5bbdfa83b31c243d1c92091cc5c1e2ae953bbcce7dabac56d1f4"
+        },
+        {
+          "name": "ESCIN",
+          "quantity": "1765518.1",
+          "atc": [
+            "C05CX93"
+          ],
+          "products": 14,
+          "example_code": "AC23683100",
+          "example_ingredient": "ESCIN 20 MG",
+          "members_sha256": "2d2d66f60e2fb8932d52150483945b5517c6ea3d16754147c79f45da841f26d9"
+        },
+        {
+          "name": "BENZARONE",
+          "quantity": "1293392.7",
+          "atc": [
+            "C05CX92"
+          ],
+          "products": 11,
+          "example_code": "AC58984100",
+          "example_ingredient": "BENZARONE 100 MG",
+          "members_sha256": "aea96915986446c3fc2dd9a092d50c810c37090bef4e1610986ddd27c70272c4"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C07A": {
+      "atc_count": 18,
+      "candidate_count": 10,
+      "top": [
+        {
+          "name": "BISOPROLOL",
+          "quantity": "354378091.9",
+          "atc": [
+            "C07AB07"
+          ],
+          "products": 45,
+          "example_code": "BC171251G0",
+          "example_ingredient": "BISOPROLOL FUMARATE 5 MG",
+          "members_sha256": "99a649fa1786e55032abae916e18470bdd2dc331fa5fced3a884ceab570cec60"
+        },
+        {
+          "name": "PROPRANOLOL",
+          "quantity": "255825726.2",
+          "atc": [
+            "C07AA05"
+          ],
+          "products": 67,
+          "example_code": "AB091021G0",
+          "example_ingredient": "PROPRANOLOL HCL 10 MG",
+          "members_sha256": "1c53fc8e7ffdd36c60125b63dc009e2de4ddb89b6bb6b833c808a81cff6f8be3"
+        },
+        {
+          "name": "NEBIVOLOL",
+          "quantity": "78813904.5",
+          "atc": [
+            "C07AB12"
+          ],
+          "products": 3,
+          "example_code": "BC26700100",
+          "example_ingredient": "NEBIVOLOL 5 MG",
+          "members_sha256": "ed734338f0c177671c1d805b2d6220258fcde651c81ebfc0d6257e2ea24fb7be"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C08C": {
+      "atc_count": 12,
+      "candidate_count": 9,
+      "top": [
+        {
+          "name": "AMLODIPINE",
+          "quantity": "333068960.6",
+          "atc": [
+            "C08CA01"
+          ],
+          "products": 45,
+          "example_code": "BC21571100",
+          "example_ingredient": "AMLODIPINE (BESYLATE) 5 MG",
+          "members_sha256": "2a1460022b7b6c6d3f74abac369bca67baff1456940890826eb560c39a82265f"
+        },
+        {
+          "name": "NIFEDIPINE",
+          "quantity": "46903746.5",
+          "atc": [
+            "C08CA05"
+          ],
+          "products": 45,
+          "example_code": "AC57219100",
+          "example_ingredient": "NIFEDIPINE 30 MG",
+          "members_sha256": "476dea3e081bab3e8f3c4187c000d6178d189578abe8ac31890098c66bec2598"
+        },
+        {
+          "name": "LERCANIDIPINE HYDROCHLORIDE",
+          "quantity": "39415572.9",
+          "atc": [
+            "C08CA13"
+          ],
+          "products": 6,
+          "example_code": "BC23293100",
+          "example_ingredient": "LERCANIDIPINE HYDROCHLORIDE 10 MG",
+          "members_sha256": "cdd78bc5f4da59400c9590af0a12f9e77a16e15ce6e2abe9046e8e5812ecb9de"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C08D": {
+      "atc_count": 2,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "DILTIAZEM",
+          "quantity": "74225477.0",
+          "atc": [
+            "C08DB01"
+          ],
+          "products": 31,
+          "example_code": "AC103581G0",
+          "example_ingredient": "DILTIAZEM (HCL) 30 MG",
+          "members_sha256": "df871f5ae78a8d9acdf4488a8e8f0ad747fe03340430f5ba87fb276eb497495b"
+        },
+        {
+          "name": "VERAPAMIL",
+          "quantity": "9668550.2",
+          "atc": [
+            "C08DA01"
+          ],
+          "products": 18,
+          "example_code": "BC19953100",
+          "example_ingredient": "VERAPAMIL HCL 240 MG",
+          "members_sha256": "a5b85f06622b9d079411f8e43f4d91d423ee6a89e574d4ecf812f8f89a532ce6"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C09A": {
+      "atc_count": 10,
+      "candidate_count": 7,
+      "top": [
+        {
+          "name": "RAMIPRIL",
+          "quantity": "4879370.4",
+          "atc": [
+            "C09AA05"
+          ],
+          "products": 9,
+          "example_code": "BC23518100",
+          "example_ingredient": "RAMIPRIL 2.5 MG",
+          "members_sha256": "add928445a4b7a1119a46f1f1db42f426918caed27d96141ef05a7fc52bbc2a8"
+        },
+        {
+          "name": "ENALAPRIL",
+          "quantity": "4790153.8",
+          "atc": [
+            "C09AA02"
+          ],
+          "products": 26,
+          "example_code": "AC425841G0",
+          "example_ingredient": "ENALAPRIL MALEATE 20 MG",
+          "members_sha256": "aaa9fe5a6d0daca62e4fb30205b1fa6993f9f7f6a68862d84e6d344b6eafda1b"
+        },
+        {
+          "name": "CAPTOPRIL",
+          "quantity": "4594685.2",
+          "atc": [
+            "C09AA01"
+          ],
+          "products": 25,
+          "example_code": "AC382041G0",
+          "example_ingredient": "CAPTOPRIL 25 MG",
+          "members_sha256": "b24ca75554e013793b8ad7df25320d54385a5b5a42cac4913b81b2b3f84513f5"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C09C": {
+      "atc_count": 8,
+      "candidate_count": 7,
+      "top": [
+        {
+          "name": "VALSARTAN",
+          "quantity": "215561569.3",
+          "atc": [
+            "C09CA03"
+          ],
+          "products": 34,
+          "example_code": "BC23374100",
+          "example_ingredient": "VALSARTAN 160 MG",
+          "members_sha256": "f3ca02d9c1405cc64fe1366dfbe676a7eb3288bb723ebe0b9bfd917d4069bf9c"
+        },
+        {
+          "name": "OLMESARTAN MEDOXOMIL",
+          "quantity": "80527872.4",
+          "atc": [
+            "C09CA08"
+          ],
+          "products": 19,
+          "example_code": "BC25005100",
+          "example_ingredient": "OLMESARTAN MEDOXOMIL 40 MG",
+          "members_sha256": "7cdbd7b1fb8b78645b620a1b7a53eb8ea4df05d4712a2d1b4a2d247da4ef0ee5"
+        },
+        {
+          "name": "LOSARTAN",
+          "quantity": "78347651.1",
+          "atc": [
+            "C09CA01"
+          ],
+          "products": 29,
+          "example_code": "BC21914100",
+          "example_ingredient": "LOSARTAN POTASSIUM 50 MG",
+          "members_sha256": "40894ea17974374e2bccf44c391d39ebac5dbd2ecde360b2711315e4ab28f2fb"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "C09D": {
+      "atc_count": 1,
+      "candidate_count": 0,
+      "top": [],
+      "tie_at_cutoff": false
+    },
+    "C09X": {
+      "atc_count": 1,
+      "candidate_count": 0,
+      "top": [],
+      "tie_at_cutoff": false
+    },
+    "C10A": {
+      "atc_count": 26,
+      "candidate_count": 17,
+      "top": [
+        {
+          "name": "ROSUVASTATIN",
+          "quantity": "333213201.3",
+          "atc": [
+            "C10AA07"
+          ],
+          "products": 47,
+          "example_code": "BC24131100",
+          "example_ingredient": "ROSUVASTATIN CALCIUM 10 MG",
+          "members_sha256": "6c595ced1957dc0be104f1598022ae08a3397c65fccca90a64025ac8598a5b08"
+        },
+        {
+          "name": "ATORVASTATIN",
+          "quantity": "322126206.3",
+          "atc": [
+            "C10AA05"
+          ],
+          "products": 56,
+          "example_code": "BC22890100",
+          "example_ingredient": "ATORVASTATIN (CALCIUM) 20 MG",
+          "members_sha256": "3e152f1932dfec362592a9fd66e52479220ea5a46b5e2c10216b4bc27418f673"
+        },
+        {
+          "name": "PITAVASTATIN",
+          "quantity": "245351577.2",
+          "atc": [
+            "C10AA08"
+          ],
+          "products": 21,
+          "example_code": "BC25350100",
+          "example_ingredient": "PITAVASTATIN CALCIUM 2 MG",
+          "members_sha256": "f801ba7b543592789ee8ca5ed03d989fd1a072195ee4f092bb5c8d278a8bddb8"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "D01A": {
+      "atc_count": 23,
+      "candidate_count": 16,
+      "top": [
+        {
+          "name": "BIFONAZOLE",
+          "quantity": "560409.6",
+          "atc": [
+            "D01AC10"
+          ],
+          "products": 33,
+          "example_code": "AC42339321",
+          "example_ingredient": "BIFONAZOLE 10 MG/GM",
+          "members_sha256": "5837b4c3ec4f5c5129376a5f49d9df50abdeb52933522d77b95339114e8c11c5"
+        },
+        {
+          "name": "BUTENAFINE HCL",
+          "quantity": "504360.4",
+          "atc": [
+            "D01AE23"
+          ],
+          "products": 29,
+          "example_code": "AC44012329",
+          "example_ingredient": "BUTENAFINE HCL 10 MG/GM",
+          "members_sha256": "c77346a7c703fe274ed7893a8be0495b306f3f31cd56b282c2a591ef29748380"
+        },
+        {
+          "name": "SULCONAZOLE NITRATE",
+          "quantity": "492815.9",
+          "atc": [
+            "D01AC09"
+          ],
+          "products": 6,
+          "example_code": "AC29790329",
+          "example_ingredient": "SULCONAZOLE NITRATE 10 MG/ML",
+          "members_sha256": "7f05c8476959560646f1167b1e3846786d5f1b788b5d62ca2a5e76eefb7f5fab"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "D01B": {
+      "atc_count": 2,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "TERBINAFINE",
+          "quantity": "3845693.9",
+          "atc": [
+            "D01BA02"
+          ],
+          "products": 9,
+          "example_code": "AC45950100",
+          "example_ingredient": "TERBINAFINE 250 MG",
+          "members_sha256": "13abeb9218da330e646c5ad254428f293481c7e57e33b40c390c42afb604f872"
+        },
+        {
+          "name": "GRISEOFULVIN",
+          "quantity": "3174999.4",
+          "atc": [
+            "D01BA01"
+          ],
+          "products": 15,
+          "example_code": "AC28054100",
+          "example_ingredient": "GRISEOFULVIN 125 MG",
+          "members_sha256": "126f4ed54dbecbc50464e5d185ff1d83ff461e7329ef478ea3996479bd88b103"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "D02A": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "UREA",
+          "quantity": "790432.4",
+          "atc": [
+            "D02AE01"
+          ],
+          "products": 15,
+          "example_code": "A020892343",
+          "example_ingredient": "UREA 100 MG/GM",
+          "members_sha256": "60c336669099c1761bb09e9af55427d151d7da4423e9f729017464f3c6322ec0"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "D03A": {
+      "atc_count": 3,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "CENTELLA ASIATICA",
+          "quantity": "39667.1",
+          "atc": [
+            "D03AX14"
+          ],
+          "products": 12,
+          "example_code": "AC38540329",
+          "example_ingredient": "CENTELLA ASIATICA TITRATED EXTRACT 10 MG/GM",
+          "members_sha256": "dae7d9bdb03d35568925e17b4b54f64b7d7762b72b62ab3bf417c738c06f6700"
+        },
+        {
+          "name": "CENTELLA",
+          "quantity": "39457.7",
+          "atc": [
+            "D03AX14"
+          ],
+          "products": 4,
+          "example_code": "AC41934329",
+          "example_ingredient": "CENTELLA ASIATICA 10 MG/GM",
+          "members_sha256": "34cff02e8084f45908d49611d833baf9e9ef805f9c3f187f5b6c24581852bce7"
+        },
+        {
+          "name": "CADEXOMER IODINE",
+          "quantity": "25893.3",
+          "atc": [
+            "D03AX01"
+          ],
+          "products": 1,
+          "example_code": "BC17039316",
+          "example_ingredient": "CADEXOMER IODINE 1 GM",
+          "members_sha256": "9c398fc6d8db8e8e23e1c769658ef97f20edf93e8d7f6d0b36279edfb0023cbf"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "D04A": {
+      "atc_count": 6,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "DOXEPIN (HCL)",
+          "quantity": "413828.7",
+          "atc": [
+            "D04AX91"
+          ],
+          "products": 6,
+          "example_code": "AC42214335",
+          "example_ingredient": "DOXEPIN (HCL) 50 MG/GM",
+          "members_sha256": "59d3f4686accb7beb9a00f4b0727b31a13d16c35fa60533ef632972ef41b94ca"
+        },
+        {
+          "name": "LIDOCAINE",
+          "quantity": "307127.8",
+          "atc": [
+            "D04AB01"
+          ],
+          "products": 4,
+          "example_code": "AC49320382",
+          "example_ingredient": "LIDOCAINE 700 MG",
+          "members_sha256": "cf8e838bcda91376fbd07ae07a0fea91be9284ea0c48f05a71c90601caf22b3e"
+        },
+        {
+          "name": "CHLORPHENIRAMINE MALEATE",
+          "quantity": "18",
+          "atc": [
+            "D04AA91"
+          ],
+          "products": 1,
+          "example_code": "N004564321",
+          "example_ingredient": "CHLORPHENIRAMINE MALEATE 5 MG/GM",
+          "members_sha256": "879507d2efe3fb5c60ddc96a472072c4dcabbbfa999fe711dfe66eba72e40a64"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "D05A": {
+      "atc_count": 3,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "CALCIPOTRIOL",
+          "quantity": "31897.9",
+          "atc": [
+            "D05AX02"
+          ],
+          "products": 4,
+          "example_code": "BC20230343",
+          "example_ingredient": "CALCIPOTRIOL .05 MG/GM",
+          "members_sha256": "feb6cf3ce93cfca51c18a1d324e278c7520c73ddf55304a40589f361d878feb1"
+        },
+        {
+          "name": "CALCITRIOL (=DIHYDROXYCHOLECALCIFEROL 1-ALPHA， 25-)",
+          "quantity": "7263",
+          "atc": [
+            "D05AX03"
+          ],
+          "products": 1,
+          "example_code": "BC23403343",
+          "example_ingredient": "CALCITRIOL (=DIHYDROXYCHOLECALCIFEROL 1-ALPHA， 25-) 3 MCG/GM (=U",
+          "members_sha256": "00d9ae471ba53a2081c0e335bf5d78d3d724c1be39c0b334c06686c838c3e02f"
+        },
+        {
+          "name": "TAZAROTENE",
+          "quantity": "2533.7",
+          "atc": [
+            "D05AX05"
+          ],
+          "products": 3,
+          "example_code": "AC49670343",
+          "example_ingredient": "TAZAROTENE 1 MG/GM",
+          "members_sha256": "10c5cc962d0dc5c7a0c1727a92395e40b34f053a161c59aa1525ed73a4a93545"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "D05B": {
+      "atc_count": 3,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "ACITRETIN",
+          "quantity": "1346360",
+          "atc": [
+            "D05BB02"
+          ],
+          "products": 2,
+          "example_code": "BC22118100",
+          "example_ingredient": "ACITRETIN 10 MG",
+          "members_sha256": "b02bf6b71e91ee1ccfd91186db1804c6292152083c210cf487358c14bf7389e2"
+        },
+        {
+          "name": "METHOXSALEN",
+          "quantity": "10059",
+          "atc": [
+            "D05BA02"
+          ],
+          "products": 1,
+          "example_code": "AC40787100",
+          "example_ingredient": "METHOXSALEN 10 MG",
+          "members_sha256": "a6a80ebaf7dee704ad96de8b420b57b3b07112245d623783242d86bed6ab829a"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "D06A": {
+      "atc_count": 5,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "FUSIDIC ACID",
+          "quantity": "2187829.6",
+          "atc": [
+            "D06AX01"
+          ],
+          "products": 58,
+          "example_code": "AC49339321",
+          "example_ingredient": "FUSIDIC ACID 20 MG/GM",
+          "members_sha256": "62d65e3b3fbf4568021e277cd3a2fcf95498078dbade0ca638a98986d034ce91"
+        },
+        {
+          "name": "GENTAMICIN",
+          "quantity": "2008894.9",
+          "atc": [
+            "D06AX07"
+          ],
+          "products": 32,
+          "example_code": "AC34124321",
+          "example_ingredient": "GENTAMICIN (SULFATE) 1 MG/GM",
+          "members_sha256": "7109381d4f2ec0762cd57737fdb2f409f540f0b6ca743537054e2364029690e5"
+        },
+        {
+          "name": "NEOMYCIN",
+          "quantity": "768991.5",
+          "atc": [
+            "D06AX04"
+          ],
+          "products": 6,
+          "example_code": "N011122342",
+          "example_ingredient": "NEOMYCIN SULFATE 5 MG/GM",
+          "members_sha256": "3298970e2a8c77473b36e33728c50da72fc2a5a514e321d955a0995d3dfd52a5"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "D06B": {
+      "atc_count": 9,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "SULFADIAZINE SILVER",
+          "quantity": "542043.6",
+          "atc": [
+            "D06BA01"
+          ],
+          "products": 46,
+          "example_code": "AC32571338",
+          "example_ingredient": "SULFADIAZINE SILVER 10 MG/GM",
+          "members_sha256": "3bcb656137138a095d5f2544b2a2f439f0d00d2190478ead81c7d7cfc33fc73e"
+        },
+        {
+          "name": "METRONIDAZOLE",
+          "quantity": "453785.5",
+          "atc": [
+            "D06BX01"
+          ],
+          "products": 14,
+          "example_code": "AC35869335",
+          "example_ingredient": "METRONIDAZOLE 7.5 MG/GM",
+          "members_sha256": "cbda197b2ce56f11bada550323a0d024bbe83c19564e0d73278c287694bf1e58"
+        },
+        {
+          "name": "ACYCLOVIR",
+          "quantity": "379142.4",
+          "atc": [
+            "D06BB03"
+          ],
+          "products": 77,
+          "example_code": "AC35391321",
+          "example_ingredient": "ACYCLOVIR 50 MG/GM",
+          "members_sha256": "029f643d1300c7223dce297fe57f6b6cdc43e0dc8a5702ca203571c93ae57158"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "D07A": {
+      "atc_count": 18,
+      "candidate_count": 20,
+      "top": [
+        {
+          "name": "CLOBETASOL PROPIONATE",
+          "quantity": "5532806.9",
+          "atc": [
+            "D07AD01"
+          ],
+          "products": 161,
+          "example_code": "AC29279329",
+          "example_ingredient": "CLOBETASOL 17-PROPIONATE .5 MG/GM",
+          "members_sha256": "cb25e2d8e9b5315cb8d154a8d83262a85b93c935dcb366c170c30ecd82449aac"
+        },
+        {
+          "name": "BETAMETHASONE (DIPROPIONATE)",
+          "quantity": "1929464.6",
+          "atc": [
+            "D07AC01"
+          ],
+          "products": 38,
+          "example_code": "AC19616321",
+          "example_ingredient": "BETAMETHASONE (DIPROPIONATE) .5 MG/GM",
+          "members_sha256": "781568f338981df27b457abbce16181d729fe80f8b9f668847c70df9180f826d"
+        },
+        {
+          "name": "FLUOCINONIDE",
+          "quantity": "1456916.4",
+          "atc": [
+            "D07AC08"
+          ],
+          "products": 24,
+          "example_code": "AC18063329",
+          "example_ingredient": "FLUOCINONIDE .5 MG/GM",
+          "members_sha256": "55235e62414f7292509406520e8532f05e98b4aad0a3d6dbffbb88caab0f3f05"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "D07C": {
+      "atc_count": 1,
+      "candidate_count": 0,
+      "top": [],
+      "tie_at_cutoff": false
+    },
+    "D07X": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "MOMETASONE FUROATE",
+          "quantity": "439792.3",
+          "atc": [
+            "D07XC03"
+          ],
+          "products": 16,
+          "example_code": "AC48391321",
+          "example_ingredient": "MOMETASONE FUROATE 1 MG/GM",
+          "members_sha256": "8d1be17563febc8226f0895795b6f53b0948195723f397aa346e4e5111108900"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "D08A": {
+      "atc_count": 4,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "IODINE (POVIDONE)",
+          "quantity": "214399.1",
+          "atc": [
+            "D08AG02"
+          ],
+          "products": 6,
+          "example_code": "A029286329",
+          "example_ingredient": "IODINE (POVIDONE) 10 MG/GM",
+          "members_sha256": "e816c2d67f59c619a57acaaaabd919e99a2420c3176f6c6376fd5eb8fdbcf4a4"
+        },
+        {
+          "name": "NITROFURAZONE",
+          "quantity": "1296.5",
+          "atc": [
+            "D08AF01"
+          ],
+          "products": 3,
+          "example_code": "A019961342",
+          "example_ingredient": "NITROFURAZONE 2 MG/GM",
+          "members_sha256": "ec584a6da7f541f8404e485e6607e591b3d0941880c87b2e482a2ea4f31d609d"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "D10A": {
+      "atc_count": 10,
+      "candidate_count": 8,
+      "top": [
+        {
+          "name": "CLINDAMYCIN (PHOSPHATE)",
+          "quantity": "1909095.9",
+          "atc": [
+            "D10AF01"
+          ],
+          "products": 90,
+          "example_code": "AC37622323",
+          "example_ingredient": "CLINDAMYCIN (PHOSPHATE) 10 MG/GM",
+          "members_sha256": "0a8e76cea3a87907a1635507d66cbc7cadbe10a257dfbef7bb31c7b3808edec1"
+        },
+        {
+          "name": "ADAPALENE",
+          "quantity": "1016670.7",
+          "atc": [
+            "D10AD03"
+          ],
+          "products": 45,
+          "example_code": "AC46314321",
+          "example_ingredient": "ADAPALENE 1 MG/GM",
+          "members_sha256": "5f53f355225958dbed63ed8eb447a0e6ba02ced8948452cb76469a31607dd761"
+        },
+        {
+          "name": "AZELAIC ACID",
+          "quantity": "570693.0",
+          "atc": [
+            "D10AX03"
+          ],
+          "products": 20,
+          "example_code": "AC44649321",
+          "example_ingredient": "AZELAIC ACID 200 MG/GM",
+          "members_sha256": "eb094bf9f5fae4650401baa5fa7af5cb9ad9d69094f7d9d2878e05b3b5f34350"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "D10B": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "ISOTRETINOIN",
+          "quantity": "35169.5",
+          "atc": [
+            "D10BA01"
+          ],
+          "products": 3,
+          "example_code": "BC14967100",
+          "example_ingredient": "ISOTRETINOIN 10 MG",
+          "members_sha256": "f07b0b6765f90d8d99839ecabf4d27cc4a6b30c4cafe664dcd1778bdf9559a33"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "D11A": {
+      "atc_count": 6,
+      "candidate_count": 4,
+      "top": [
+        {
+          "name": "PIMECROLIMUS",
+          "quantity": "135889.1",
+          "atc": [
+            "D11AH02"
+          ],
+          "products": 3,
+          "example_code": "BC23645335",
+          "example_ingredient": "PIMECROLIMUS 10 MG/GM",
+          "members_sha256": "a2ecbeba48d6aac141c8bfd7b7081f33f63f3e4f616eca85b5f66a7bb51671e9"
+        },
+        {
+          "name": "TACROLIMUS",
+          "quantity": "63975.5",
+          "atc": [
+            "D11AH01"
+          ],
+          "products": 7,
+          "example_code": "BC23346329",
+          "example_ingredient": "TACROLIMUS 1 MG/GM",
+          "members_sha256": "d0638e97fcb2512f0d1e019f046948195f6fd266c944c8061fc01d9c064ddbd7"
+        },
+        {
+          "name": "ABROCITINIB",
+          "quantity": "56150",
+          "atc": [
+            "D11AH08"
+          ],
+          "products": 2,
+          "example_code": "BC28235100",
+          "example_ingredient": "ABROCITINIB 200 MG",
+          "members_sha256": "b819f210770f1606e3fc3d9bd67d28b8bca831d2b54b7d169c0353cea1b2a5f5"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "G01A": {
+      "atc_count": 20,
+      "candidate_count": 13,
+      "top": [
+        {
+          "name": "NYSTATIN",
+          "quantity": "2306871.0",
+          "atc": [
+            "G01AA01"
+          ],
+          "products": 5,
+          "example_code": "AC14596500",
+          "example_ingredient": "NYSTATIN 100000 U (UNIT)",
+          "members_sha256": "166d260bc5635857e5dbfdba5ac29169626ce1b858e2619c2f0fd77551e04b07"
+        },
+        {
+          "name": "CLOTRIMAZOLE",
+          "quantity": "2108337.4",
+          "atc": [
+            "G01AF02"
+          ],
+          "products": 19,
+          "example_code": "AC26563500",
+          "example_ingredient": "CLOTRIMAZOLE 200 MG",
+          "members_sha256": "3736591debb3a0a1a3421de03b1a24bf2869003ee9ec87503244179b5337f530"
+        },
+        {
+          "name": "METRONIDAZOLE",
+          "quantity": "1196535.8",
+          "atc": [
+            "G01AF01"
+          ],
+          "products": 10,
+          "example_code": "NC00847500",
+          "example_ingredient": "METRONIDAZOLE 250 MG",
+          "members_sha256": "e672b830d9405eaa9cd99d0bbf41619aa9e74fa62328a2ec13205edd8492f2ef"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "G02A": {
+      "atc_count": 5,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "ERGONOVINE MALEATE",
+          "quantity": "4176172.7",
+          "atc": [
+            "G02AB03"
+          ],
+          "products": 17,
+          "example_code": "AC29784100",
+          "example_ingredient": "ERGONOVINE MALEATE .2 MG",
+          "members_sha256": "417a925495847e4283cd7dba61026be2db27a388c177f1c14edb254c97720555"
+        },
+        {
+          "name": "METHYLERGONOVINE MALEATE",
+          "quantity": "42317.5",
+          "atc": [
+            "G02AB01"
+          ],
+          "products": 5,
+          "example_code": "AC21893209",
+          "example_ingredient": "METHYLERGONOVINE MALEATE .2 MG/ML",
+          "members_sha256": "d0b419af009d737527d103a9a3b710fb927dd3b4c4432216d6e2c8f2e3aee44f"
+        },
+        {
+          "name": "DINOPROSTONE",
+          "quantity": "25099.8",
+          "atc": [
+            "G02AD02"
+          ],
+          "products": 1,
+          "example_code": "BC18215500",
+          "example_ingredient": "DINOPROSTONE 3 MG",
+          "members_sha256": "7713d79da25cdb2335fb691488ec8dd0abb8b3b53751834b93ff01745c41e158"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "G02C": {
+      "atc_count": 7,
+      "candidate_count": 4,
+      "top": [
+        {
+          "name": "RITODRINE HCL",
+          "quantity": "716604.4",
+          "atc": [
+            "G02CA01"
+          ],
+          "products": 8,
+          "example_code": "AB37196100",
+          "example_ingredient": "RITODRINE HCL 10 MG",
+          "members_sha256": "2e7b10e9ea327491df9e1d9d266e4e4556665f399e77744325419ab9170a5164"
+        },
+        {
+          "name": "CABERGOLINE",
+          "quantity": "591879.3",
+          "atc": [
+            "G02CB03"
+          ],
+          "products": 1,
+          "example_code": "BC22658100",
+          "example_ingredient": "CABERGOLINE .5 MG",
+          "members_sha256": "4eec71db2c2eec9076f30e152a8f6dc8e52ca0762894d69eeb5457e0a4f1725c"
+        },
+        {
+          "name": "BROMOCRIPTINE (MESYLATE)",
+          "quantity": "158047.6",
+          "atc": [
+            "G02CB01"
+          ],
+          "products": 9,
+          "example_code": "AC32942100",
+          "example_ingredient": "BROMOCRIPTINE (MESYLATE) 2.5 MG",
+          "members_sha256": "fbed64a90b4e4d66dc53b0d45ebda478c445e15295b0a0217c35d31b2cd3f7d0"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "G03A": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "LEVONORGESTREL",
+          "quantity": "1827",
+          "atc": [
+            "G03AC03"
+          ],
+          "products": 1,
+          "example_code": "BC225015FR",
+          "example_ingredient": "LEVONORGESTREL 52 MG",
+          "members_sha256": "5973db9768c00a0ff4940e7123eca794958c1f8650c4cb9087f34272b4b57855"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "G03B": {
+      "atc_count": 5,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "TESTOSTERONE",
+          "quantity": "46906.4",
+          "atc": [
+            "G03BA03"
+          ],
+          "products": 8,
+          "example_code": "AC13985209",
+          "example_ingredient": "TESTOSTERONE CYPIONATE ( CYCLOPENTYLPROPIONATE) 200 MG/ML",
+          "members_sha256": "0952c61bbeba83782f089f5c4cfce1eb911f98bbcbaa2782b6defbd43832105c"
+        },
+        {
+          "name": "METHYLTESTOSTERONE",
+          "quantity": "5543.5",
+          "atc": [
+            "G03BA02"
+          ],
+          "products": 7,
+          "example_code": "NC01796100",
+          "example_ingredient": "METHYLTESTOSTERONE 10 MG",
+          "members_sha256": "e3f0f458be043e2d3d2c2b003b28687f86a2d7279333cb246bc1dd740d70ce20"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "G03C": {
+      "atc_count": 4,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "ESTRADIOL",
+          "quantity": "8429988.7",
+          "atc": [
+            "G03CA03"
+          ],
+          "products": 22,
+          "example_code": "AC39822100",
+          "example_ingredient": "ESTRADIOL VALERATE 2 MG",
+          "members_sha256": "379e132a08d213c941884904d0370c983379b6c6158dfc2eb3b0e3d6fc248ad5"
+        },
+        {
+          "name": "ESTROGEN CONJUGATED",
+          "quantity": "5539565.4",
+          "atc": [
+            "G03CA57"
+          ],
+          "products": 17,
+          "example_code": "AC39304100",
+          "example_ingredient": "ESTROGEN CONJUGATED .62 MG",
+          "members_sha256": "6413487b5c4fbd24636a0dd915c507741ff939727ba9dbe8deb6834da2e7430a"
+        },
+        {
+          "name": "ESTRIOL",
+          "quantity": "2147752.4",
+          "atc": [
+            "G03CA04"
+          ],
+          "products": 2,
+          "example_code": "AC59868500",
+          "example_ingredient": "ESTRIOL .5 MG",
+          "members_sha256": "65584925f15da5557d8b85abf6c7dd484a95e86baea9d41e2cee9e8296401f5c"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "G03D": {
+      "atc_count": 9,
+      "candidate_count": 8,
+      "top": [
+        {
+          "name": "DIENOGEST",
+          "quantity": "10996911.7",
+          "atc": [
+            "G03DB08"
+          ],
+          "products": 4,
+          "example_code": "BC27029100",
+          "example_ingredient": "DIENOGEST 2 MG",
+          "members_sha256": "2420cf4e269d893f2423847577aa5380c6aa1ccdf0425fd6342fd4d627461d9e"
+        },
+        {
+          "name": "PROGESTERONE",
+          "quantity": "5530291.3",
+          "atc": [
+            "G03DA04"
+          ],
+          "products": 28,
+          "example_code": "BC25923100",
+          "example_ingredient": "PROGESTERONE 100 MG",
+          "members_sha256": "ab03733b1acf380af1ec1fb0f2b775849cc35b84447d4bbf10882a021bae5ef9"
+        },
+        {
+          "name": "MEDROXYPROGESTERONE ACETATE",
+          "quantity": "5269910.9",
+          "atc": [
+            "G03DA02"
+          ],
+          "products": 12,
+          "example_code": "AC455521G0",
+          "example_ingredient": "MEDROXYPROGESTERONE ACETATE 5 MG",
+          "members_sha256": "b1b79d1ac919ae4c7959ed6b1b43b1a7018d391db16c24b5c6a0519a985c9036"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "G03G": {
+      "atc_count": 4,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "CLOMIPHENE CITRATE",
+          "quantity": "1095093.3",
+          "atc": [
+            "G03GB02"
+          ],
+          "products": 12,
+          "example_code": "AC27338100",
+          "example_ingredient": "CLOMIPHENE CITRATE 50 MG",
+          "members_sha256": "a90ea478895e550a0a4a9e8038a6b8ea712af24e05dccd117fdb9783be525f77"
+        },
+        {
+          "name": "GONADOTROPIN CHORIONIC",
+          "quantity": "1",
+          "atc": [
+            "G03GA01"
+          ],
+          "products": 1,
+          "example_code": "B015458221",
+          "example_ingredient": "GONADOTROPIN CHORIONIC 5000 IU",
+          "members_sha256": "55a6469328577476bb946a3d78dbfa286706d83e3a122ce71bbd39825cac778c"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "G03H": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "CYPROTERONE ACETATE",
+          "quantity": "920050.5",
+          "atc": [
+            "G03HA01"
+          ],
+          "products": 3,
+          "example_code": "BC12554100",
+          "example_ingredient": "CYPROTERONE ACETATE 50 MG",
+          "members_sha256": "19b70c3c6dc14a49c0e1415a25c9ce0b31c5174fee5ad28554fa4a39fac529c4"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "G03X": {
+      "atc_count": 4,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "RALOXIFENE HYDROCHLORIDE",
+          "quantity": "5597425.5",
+          "atc": [
+            "G03XC01"
+          ],
+          "products": 6,
+          "example_code": "BB24023100",
+          "example_ingredient": "RALOXIFENE HYDROCHLORIDE 60 MG",
+          "members_sha256": "dcc76a0ef5e29e1514c43f32f11e4f91002bbed4f81f2fbb252b0947df30575a"
+        },
+        {
+          "name": "DANAZOL (=CYCLOMEN)",
+          "quantity": "433276",
+          "atc": [
+            "G03XA01"
+          ],
+          "products": 5,
+          "example_code": "AC31280100",
+          "example_ingredient": "DANAZOL (=CYCLOMEN) 200 MG",
+          "members_sha256": "ca2ed6f565ebce08c9d0477f3a0cda8049b8479d91d8c4ffe235e8178f7b224e"
+        },
+        {
+          "name": "GESTRINONE",
+          "quantity": "299531.4",
+          "atc": [
+            "G03XA02"
+          ],
+          "products": 1,
+          "example_code": "AC47913100",
+          "example_ingredient": "GESTRINONE 2.5 MG",
+          "members_sha256": "5deba0b81694ef1acfe9ad0a2e53ec3493bc632f8645ead20c41a5e473acf83d"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "G04B": {
+      "atc_count": 13,
+      "candidate_count": 13,
+      "top": [
+        {
+          "name": "MIRABEGRON",
+          "quantity": "37086495.5",
+          "atc": [
+            "G04BD12"
+          ],
+          "products": 2,
+          "example_code": "BC26216100",
+          "example_ingredient": "MIRABEGRON 50 MG",
+          "members_sha256": "f66daebe3825783fc84906348c33fcb5c7962342abf5ea4c1b973c345cbae284"
+        },
+        {
+          "name": "OXYBUTYNIN",
+          "quantity": "25101341.1",
+          "atc": [
+            "G04BD04"
+          ],
+          "products": 21,
+          "example_code": "AC49153100",
+          "example_ingredient": "OXYBUTYNIN CHLORIDE (=OXIBUTININA HCL=OXYBUTYNIN H 5 MG",
+          "members_sha256": "038d55b843f69bff5bb362c013cd9fa22ab48755a357467dfcf07c881d86ff93"
+        },
+        {
+          "name": "PHENAZOPYRIDINE HCL",
+          "quantity": "18478668.1",
+          "atc": [
+            "G04BX06"
+          ],
+          "products": 25,
+          "example_code": "NC00102100",
+          "example_ingredient": "PHENAZOPYRIDINE HCL 100 MG",
+          "members_sha256": "30bb99f9572b8b9c156090b3456fe02a19b75a9b9465b621c23aaa8053a43cef"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "G04C": {
+      "atc_count": 6,
+      "candidate_count": 6,
+      "top": [
+        {
+          "name": "TAMSULOSIN HCL",
+          "quantity": "146934312.1",
+          "atc": [
+            "G04CA02"
+          ],
+          "products": 23,
+          "example_code": "BC25413100",
+          "example_ingredient": "TAMSULOSIN HCL .4 MG",
+          "members_sha256": "4347d024e925dacd00088c04fe411ad331f998ec226ae465da6d4f9008ffb3b9"
+        },
+        {
+          "name": "SILODOSIN",
+          "quantity": "60330287.8",
+          "atc": [
+            "G04CA04"
+          ],
+          "products": 8,
+          "example_code": "AC58393100",
+          "example_ingredient": "SILODOSIN 8 MG",
+          "members_sha256": "644fd1721e6337f6f096d526b3baf9646bbb8da68268279c3e534a372558bac5"
+        },
+        {
+          "name": "DUTASTERIDE",
+          "quantity": "22433951.2",
+          "atc": [
+            "G04CB02"
+          ],
+          "products": 7,
+          "example_code": "BC23952100",
+          "example_ingredient": "DUTASTERIDE .5 MG",
+          "members_sha256": "b1058241ccb96b387488e7d8f0ca12107790d0755d60fca54c5ca4396d2d83aa"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "H01A": {
+      "atc_count": 4,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "SOMATROPIN",
+          "quantity": "27419.9",
+          "atc": [
+            "H01AC01"
+          ],
+          "products": 5,
+          "example_code": "KC00932244",
+          "example_ingredient": "SOMATOTROPIN HUMAN 12 MG",
+          "members_sha256": "82e43cee28afda111c064ad9aa0099c3e08314472b43833e44e673f6d04665ea"
+        },
+        {
+          "name": "THYROTROPIN ALFA",
+          "quantity": "15",
+          "atc": [
+            "H01AB01"
+          ],
+          "products": 1,
+          "example_code": "X0000262D2",
+          "example_ingredient": "THYROTROPIN ALFA 1.1 MG",
+          "members_sha256": "6455cec4d8c037a2f8c7a41c5805de11fbf78ff3dd3fc5e9988be2932286465c"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "H01B": {
+      "atc_count": 4,
+      "candidate_count": 4,
+      "top": [
+        {
+          "name": "DESMOPRESSIN",
+          "quantity": "19012970.7",
+          "atc": [
+            "H01BA02"
+          ],
+          "products": 9,
+          "example_code": "BC25021100",
+          "example_ingredient": "DESMOPRESSIN ACETATE (TRIHYDRATE) 60 MCG",
+          "members_sha256": "c6a9967eeb8cf559ef2856284e4f559daa5251e67f2c86687c2351b62ae5d3e0"
+        },
+        {
+          "name": "OXYTOCIN",
+          "quantity": "306547.4",
+          "atc": [
+            "H01BB02"
+          ],
+          "products": 7,
+          "example_code": "AC33873229",
+          "example_ingredient": "OXYTOCIN 10 IU/ML",
+          "members_sha256": "8cd8b058ca3d004fcad360425dd4d8335931933b625e1274eb8033b6613c28ca"
+        },
+        {
+          "name": "TERLIPRESSIN-ACETATE (=GLYPRESSIN)",
+          "quantity": "134437.5",
+          "atc": [
+            "H01BA04"
+          ],
+          "products": 4,
+          "example_code": "BC25557229",
+          "example_ingredient": "TERLIPRESSIN-ACETATE (=GLYPRESSIN) .1 MG/ML",
+          "members_sha256": "e0a32532e792838340ab064b97bc8544c7909df01deb779a4c9c0a901f911cb4"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "H01C": {
+      "atc_count": 6,
+      "candidate_count": 4,
+      "top": [
+        {
+          "name": "OCTREOTIDE",
+          "quantity": "75467",
+          "atc": [
+            "H01CB02"
+          ],
+          "products": 3,
+          "example_code": "BC17873209",
+          "example_ingredient": "OCTREOTIDE .1 MG/ML",
+          "members_sha256": "5ce71727efb093a5097cf550da70ddf59f15a1589e47c00f01bd2109c23d7472"
+        },
+        {
+          "name": "SOMATOSTATIN (ACETATE)",
+          "quantity": "43995",
+          "atc": [
+            "H01CB01"
+          ],
+          "products": 1,
+          "example_code": "BC21333216",
+          "example_ingredient": "SOMATOSTATIN (ACETATE) 3 MG",
+          "members_sha256": "46499bc1a863188e71327dc555f63cfd60417a1ea328ce3304b44429bcb67ff4"
+        },
+        {
+          "name": "PASIREOTIDE DIASPARTATE",
+          "quantity": "6894",
+          "atc": [
+            "H01CB05"
+          ],
+          "products": 2,
+          "example_code": "BC26095208",
+          "example_ingredient": "PASIREOTIDE DIASPARTATE .9 MG",
+          "members_sha256": "1efbe55b1a41e6459aaa0b2a9ed3506277b6d04a4cbff6ac3b62fd6a0f7e74d2"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "H02A": {
+      "atc_count": 9,
+      "candidate_count": 13,
+      "top": [
+        {
+          "name": "PREDNISOLONE",
+          "quantity": "136067949.1",
+          "atc": [
+            "H02AB06"
+          ],
+          "products": 122,
+          "example_code": "AC316761G0",
+          "example_ingredient": "PREDNISOLONE 5 MG",
+          "members_sha256": "90bacf48a3d41bb84e59e52534145e195983d366d2d2dc42c838b5b0e633dee2"
+        },
+        {
+          "name": "DEXAMETHASONE",
+          "quantity": "32755918.3",
+          "atc": [
+            "H02AB02"
+          ],
+          "products": 173,
+          "example_code": "AC10168100",
+          "example_ingredient": "DEXAMETHASONE .75 MG",
+          "members_sha256": "41abf4b7eb5f1be64703bedec5c8aa659d270b483ccbe14bc2587a55b3d96c22"
+        },
+        {
+          "name": "METHYLPREDNISOLONE",
+          "quantity": "25408182.3",
+          "atc": [
+            "H02AB04"
+          ],
+          "products": 45,
+          "example_code": "AC45923100",
+          "example_ingredient": "METHYLPREDNISOLONE 4 MG",
+          "members_sha256": "fc76c1a09c63a2fba93959dac3d38bdfa94d9a1ce1077ca62f3f76bc59a3abfd"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "H03A": {
+      "atc_count": 3,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "LEVOTHYROXINE",
+          "quantity": "134210570.2",
+          "atc": [
+            "H03AA01"
+          ],
+          "products": 13,
+          "example_code": "BC25533100",
+          "example_ingredient": "LEVOTHYROXINE SODIUM .05 MG",
+          "members_sha256": "649023bf906ba6961f1d3527f12b6e88eae7091bd4fe4182273c6637ef32c017"
+        },
+        {
+          "name": "THYROID",
+          "quantity": "28338.3",
+          "atc": [
+            "H03AA05"
+          ],
+          "products": 3,
+          "example_code": "NC01109100",
+          "example_ingredient": "THYROID 64 MG",
+          "members_sha256": "f66df7f301b36b051fb6d6a3cfb022e911b3a730b62521071c3ebc05e22fb080"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "H03B": {
+      "atc_count": 3,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "METHIMAZOLE",
+          "quantity": "29354182.0",
+          "atc": [
+            "H03BB02"
+          ],
+          "products": 12,
+          "example_code": "AC042211G0",
+          "example_ingredient": "METHIMAZOLE 5 MG",
+          "members_sha256": "3aa55510abbca6e66f3bcd616b424204fe364a013684d4eb839e7ae340d0b70b"
+        },
+        {
+          "name": "PROPYLTHIOURACIL",
+          "quantity": "12277971.5",
+          "atc": [
+            "H03BA02"
+          ],
+          "products": 4,
+          "example_code": "AC433351G0",
+          "example_ingredient": "PROPYLTHIOURACIL 50 MG",
+          "members_sha256": "29d116428ae681ba57fa77451d0ce9d6af4fd8ecb7864c60987e95c23c6400f5"
+        },
+        {
+          "name": "CARBIMAZOLE",
+          "quantity": "11234079.2",
+          "atc": [
+            "H03BB01"
+          ],
+          "products": 3,
+          "example_code": "AC33933100",
+          "example_ingredient": "CARBIMAZOLE 10 MG",
+          "members_sha256": "b6b8b236c37050bc6776cbc21d05efc2302516697dc74135159210b10c9a49c7"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "H03C": {
+      "atc_count": 1,
+      "candidate_count": 0,
+      "top": [],
+      "tie_at_cutoff": false
+    },
+    "H04A": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "GLUCAGON",
+          "quantity": "4547.9",
+          "atc": [
+            "H04AA01"
+          ],
+          "products": 1,
+          "example_code": "KC00735209",
+          "example_ingredient": "GLUCAGON 1 MG/ML",
+          "members_sha256": "737553fae5e79df664d7781afcc63cddf20201a4e18cb30e711d0421947d6061"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "H05A": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "TERIPARATIDE",
+          "quantity": "41346",
+          "atc": [
+            "H05AA02"
+          ],
+          "products": 2,
+          "example_code": "KC00787216",
+          "example_ingredient": "TERIPARATIDE 250 MCG/ML",
+          "members_sha256": "2c4241c91ab28dad60a3c4168461bc700d75e8cfdf0370f3215102d9d028f3bf"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "H05B": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "CALCITONIN SALMON",
+          "quantity": "48698",
+          "atc": [
+            "H05BA01"
+          ],
+          "products": 5,
+          "example_code": "BC16704248",
+          "example_ingredient": "CALCITONIN SALMON 50 IU/ML",
+          "members_sha256": "7d56eda99b3af2e63cb5b13570265a400292de1829ec2bbf6467b7a4f8aa2ab0"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "J01A": {
+      "atc_count": 9,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "DOXYCYCLINE",
+          "quantity": "29884444.8",
+          "atc": [
+            "J01AA02"
+          ],
+          "products": 43,
+          "example_code": "AC35692100",
+          "example_ingredient": "DOXYCYCLINE (HCL) 100 MG",
+          "members_sha256": "3c775063766f45a2c881b0715c538edfee5e2d4ce9ed24a9ce287690f775fd34"
+        },
+        {
+          "name": "MINOCYCLINE",
+          "quantity": "4729552.6",
+          "atc": [
+            "J01AA08"
+          ],
+          "products": 23,
+          "example_code": "AC36815100",
+          "example_ingredient": "MINOCYCLINE (HCL) 100 MG",
+          "members_sha256": "469a570e213fb83b3d14e902e6393ddfcd9ca1febf262e8fa017fb4b67129b5c"
+        },
+        {
+          "name": "TETRACYCLINE",
+          "quantity": "2070737.4",
+          "atc": [
+            "J01AA07"
+          ],
+          "products": 46,
+          "example_code": "AC15791100",
+          "example_ingredient": "TETRACYCLINE HCL 250 MG",
+          "members_sha256": "c75dbdf9892bb5d4a0db542cbcfc4e1050ce2b92df4a73aa94d185c2fae32fb5"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "J01B": {
+      "atc_count": 2,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "THIAMPHENICOL",
+          "quantity": "2490423.8",
+          "atc": [
+            "J01BA02"
+          ],
+          "products": 17,
+          "example_code": "AC33591100",
+          "example_ingredient": "THIAMPHENICOL 250 MG",
+          "members_sha256": "fc052a429e22f530998a46d869f038b63687a4aabe6f37d2e5b2ab40c1d23ac8"
+        },
+        {
+          "name": "CHLORAMPHENICOL",
+          "quantity": "545.8",
+          "atc": [
+            "J01BA01"
+          ],
+          "products": 11,
+          "example_code": "A024390100",
+          "example_ingredient": "CHLORAMPHENICOL 250 MG",
+          "members_sha256": "09a118a1bb916d2138a86e9d0a8c889daf3eb8702eaad4b97d524766846b79b9"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "J01C": {
+      "atc_count": 25,
+      "candidate_count": 13,
+      "top": [
+        {
+          "name": "AMOXICILLIN",
+          "quantity": "124986995.1",
+          "atc": [
+            "J01CA04"
+          ],
+          "products": 87,
+          "example_code": "AC25866100",
+          "example_ingredient": "AMOXYCILLIN (TRIHYDRATE) 500 MG",
+          "members_sha256": "2b38933187dbf998f9a1ac165c0dd934053f9c26ebbb7c7900eea46703e92d1a"
+        },
+        {
+          "name": "DICLOXACILLIN",
+          "quantity": "2784818.3",
+          "atc": [
+            "J01CF01"
+          ],
+          "products": 5,
+          "example_code": "AC29079100",
+          "example_ingredient": "DICLOXACILLIN (SODIUM) 250 MG",
+          "members_sha256": "efa4fdd31b95f57ac1cdc2db495771b9d812097363cba5273a5b0db6ce6f4a78"
+        },
+        {
+          "name": "AMPICILLIN",
+          "quantity": "2466726.4",
+          "atc": [
+            "J01CA01"
+          ],
+          "products": 46,
+          "example_code": "AC16378100",
+          "example_ingredient": "AMPICILLIN 500 MG",
+          "members_sha256": "fe77b8f13614b6cb77995f753cd346a0af20583e2191bf2c7892406eadaf8e4a"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "J01D": {
+      "atc_count": 35,
+      "candidate_count": 27,
+      "top": [
+        {
+          "name": "CEPHALEXIN",
+          "quantity": "78014675.7",
+          "atc": [
+            "J01DB01"
+          ],
+          "products": 105,
+          "example_code": "AC15660100",
+          "example_ingredient": "CEPHALEXIN (MONOHYDRATE) 500 MG",
+          "members_sha256": "68c4205ed07c9dfbab046c71ee976c2a8d3889878e47869a75863e1d87202516"
+        },
+        {
+          "name": "CEFIXIME",
+          "quantity": "19455918.4",
+          "atc": [
+            "J01DD08"
+          ],
+          "products": 8,
+          "example_code": "AC48892100",
+          "example_ingredient": "CEFIXIME 100 MG",
+          "members_sha256": "0ec229a2068a1bf93f16d4873d14f38226904bc26bd7afbf0f6a4c22cbcfac3a"
+        },
+        {
+          "name": "CEFADROXIL (MONOHYDRATE)",
+          "quantity": "14588620.6",
+          "atc": [
+            "J01DB05"
+          ],
+          "products": 18,
+          "example_code": "AC25659100",
+          "example_ingredient": "CEFADROXIL (MONOHYDRATE) 500 MG",
+          "members_sha256": "1072d869abd0621933183fcebd35d49621e262955459fc8b9e515b110671ceee"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "J01E": {
+      "atc_count": 9,
+      "candidate_count": 4,
+      "top": [
+        {
+          "name": "TRIMETHOPRIM",
+          "quantity": "808186.1",
+          "atc": [
+            "J01EA01"
+          ],
+          "products": 14,
+          "example_code": "AC36422100",
+          "example_ingredient": "TRIMETHOPRIM 100 MG",
+          "members_sha256": "fdb64d50e09fe2785c9c0ad9b277c0e900da878ea8ea9722724d8f98e2f5ff4a"
+        },
+        {
+          "name": "SULFAMETHOXAZOLE",
+          "quantity": "2371.5",
+          "atc": [
+            "J01EC01"
+          ],
+          "products": 2,
+          "example_code": "AC26205100",
+          "example_ingredient": "SULFAMETHOXAZOLE 500 MG",
+          "members_sha256": "6bb3c2725f10d727290fddcf49e53fd06c607d3b808feccb9b60acf4eb1f6d6d"
+        },
+        {
+          "name": "SULFADIAZINE",
+          "quantity": "8.1",
+          "atc": [
+            "J01EC02"
+          ],
+          "products": 1,
+          "example_code": "NC09236100",
+          "example_ingredient": "SULFADIAZINE 500 MG",
+          "members_sha256": "ba1ba7659de4ac8a2cafb613e033073cd484e49ac5d33d6601b38126e8b3dea5"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "J01F": {
+      "atc_count": 12,
+      "candidate_count": 6,
+      "top": [
+        {
+          "name": "CLINDAMYCIN",
+          "quantity": "19872967.2",
+          "atc": [
+            "J01FF01"
+          ],
+          "products": 59,
+          "example_code": "AC439911G0",
+          "example_ingredient": "CLINDAMYCIN (HCL HYDRATE) 150 MG",
+          "members_sha256": "1f745981a1940bdca6e941340b505658e356c176910862229cfe31ca48152a41"
+        },
+        {
+          "name": "CLARITHROMYCIN",
+          "quantity": "10887397.6",
+          "atc": [
+            "J01FA09"
+          ],
+          "products": 23,
+          "example_code": "AC44366100",
+          "example_ingredient": "CLARITHROMYCIN 250 MG",
+          "members_sha256": "5010a3741d387fc298cdd405d9f3e519e4e7be5123b5c2c75851e6981f34c3d4"
+        },
+        {
+          "name": "ERYTHROMYCIN",
+          "quantity": "7134978.6",
+          "atc": [
+            "J01FA01"
+          ],
+          "products": 68,
+          "example_code": "AC24789100",
+          "example_ingredient": "ERYTHROMYCIN (ESTOLATE) 250 MG",
+          "members_sha256": "494f37d51c3f89c4b669bb845c59c4771ac0ad0b68c5e34f4e47e9d1bbd0e6f0"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "J01G": {
+      "atc_count": 10,
+      "candidate_count": 6,
+      "top": [
+        {
+          "name": "GENTAMICIN",
+          "quantity": "1002633.9",
+          "atc": [
+            "J01GB03"
+          ],
+          "products": 74,
+          "example_code": "AC08956212",
+          "example_ingredient": "GENTAMICIN (SULFATE) 40 MG/ML",
+          "members_sha256": "8b0180131d2100c79298fd49bab83852a904d9b549e7171505eb73956faf8140"
+        },
+        {
+          "name": "AMIKACIN",
+          "quantity": "434293.1",
+          "atc": [
+            "J01GB06"
+          ],
+          "products": 19,
+          "example_code": "AC37550212",
+          "example_ingredient": "AMIKACIN (SULFATE) 125 MG/ML",
+          "members_sha256": "5c03b968ec2f89bc2eed8a663eaba8514276fef7408a7471a771afcd588dd02e"
+        },
+        {
+          "name": "NEOMYCIN (SULFATE)",
+          "quantity": "238555.1",
+          "atc": [
+            "J01GB05"
+          ],
+          "products": 2,
+          "example_code": "AC11518100",
+          "example_ingredient": "NEOMYCIN (SULFATE) 250 MG",
+          "members_sha256": "4a44e33c39e97b7601d1aea24f241dabca3ca21ecfaa08f4a96c19c65c1bf559"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "J01M": {
+      "atc_count": 15,
+      "candidate_count": 9,
+      "top": [
+        {
+          "name": "CIPROFLOXACIN",
+          "quantity": "9206097.9",
+          "atc": [
+            "J01MA02"
+          ],
+          "products": 28,
+          "example_code": "AC38747100",
+          "example_ingredient": "CIPROFLOXACIN (HCL) 250 MG",
+          "members_sha256": "989316e7e9fb30f5f485e31b0208935a66471431fd7b40a36c3fb11542a0db3e"
+        },
+        {
+          "name": "LEVOFLOXACIN",
+          "quantity": "6130328.9",
+          "atc": [
+            "J01MA12"
+          ],
+          "products": 41,
+          "example_code": "AB47516100",
+          "example_ingredient": "LEVOFLOXACIN 500 MG",
+          "members_sha256": "20b67a7a9ed1808b57ba917c2c8169d835e185af768e0ad26ede51e686ba0aa6"
+        },
+        {
+          "name": "OFLOXACIN",
+          "quantity": "3554778.7",
+          "atc": [
+            "J01MA01"
+          ],
+          "products": 21,
+          "example_code": "AB38213100",
+          "example_ingredient": "OFLOXACIN 200 MG",
+          "members_sha256": "dfe757cdd209264f1c58433ad78dab09310b23f31e8c52678bd1a21c96b512f6"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "J01X": {
+      "atc_count": 17,
+      "candidate_count": 11,
+      "top": [
+        {
+          "name": "TEICOPLANIN",
+          "quantity": "1316872.1",
+          "atc": [
+            "J01XA02"
+          ],
+          "products": 10,
+          "example_code": "BC21848263",
+          "example_ingredient": "TEICOPLANIN 200 MG",
+          "members_sha256": "d149753721b6c6ac86c1c6aec432c5dff4404d0708bf369fb7ee7ef1506eb7d7"
+        },
+        {
+          "name": "METRONIDAZOLE",
+          "quantity": "1020432.3",
+          "atc": [
+            "J01XD01"
+          ],
+          "products": 8,
+          "example_code": "AC26817255",
+          "example_ingredient": "METRONIDAZOLE 5 MG/ML",
+          "members_sha256": "f6874d3250f1416351948ba11aaba4b0656ad0ffcffb95da3b81c1c16312112a"
+        },
+        {
+          "name": "VANCOMYCIN",
+          "quantity": "1019618.8",
+          "atc": [
+            "J01XA01"
+          ],
+          "products": 11,
+          "example_code": "AC51533277",
+          "example_ingredient": "VANCOMYCIN (HCL) 500 MG",
+          "members_sha256": "952b049d3f784862c4ca43e7d74bcd4f7dbfdbb3fe64f5993fc25c42fdbb27e8"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "J02A": {
+      "atc_count": 12,
+      "candidate_count": 11,
+      "top": [
+        {
+          "name": "ITRACONAZOLE",
+          "quantity": "4323726.7",
+          "atc": [
+            "J02AC02"
+          ],
+          "products": 6,
+          "example_code": "AB46283100",
+          "example_ingredient": "ITRACONAZOLE 100 MG",
+          "members_sha256": "1e06dc7917e3486cf2f5b39327fbedaeea59710980ba796b32fa20d6f4aa3a76"
+        },
+        {
+          "name": "FLUCONAZOLE",
+          "quantity": "2773923.2",
+          "atc": [
+            "J02AC01"
+          ],
+          "products": 21,
+          "example_code": "BC21779100",
+          "example_ingredient": "FLUCONAZOLE 50 MG",
+          "members_sha256": "71509c8aa35e82a7a664934a26a52fbdbbb77b6457c162b9f30f63e7130dec95"
+        },
+        {
+          "name": "VORICONAZOLE",
+          "quantity": "479925.7",
+          "atc": [
+            "J02AC03"
+          ],
+          "products": 7,
+          "example_code": "BC23646100",
+          "example_ingredient": "VORICONAZOLE 200 MG",
+          "members_sha256": "92f55194d73e5eb2cff0fd92bbc18c30ff80986a1e2fac9867b46d58b11e8d54"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "J04A": {
+      "atc_count": 11,
+      "candidate_count": 8,
+      "top": [
+        {
+          "name": "ISONIAZID",
+          "quantity": "2516862.1",
+          "atc": [
+            "J04AC01"
+          ],
+          "products": 9,
+          "example_code": "NC001641G0",
+          "example_ingredient": "ISONIAZID 100 MG",
+          "members_sha256": "31c5741ca2d658f59e4ddb282a283518227fe4a247ea75d939ac220b53842a8d"
+        },
+        {
+          "name": "ETHAMBUTOL",
+          "quantity": "1175415.6",
+          "atc": [
+            "J04AK02"
+          ],
+          "products": 4,
+          "example_code": "AC24894100",
+          "example_ingredient": "ETHAMBUTOL HCL 400 MG",
+          "members_sha256": "e785bd588b549d80a4d0d83cf2c65ca180996b921a42bb6c51d030b51607c490"
+        },
+        {
+          "name": "RIFAMPIN",
+          "quantity": "1082960.8",
+          "atc": [
+            "J04AB02"
+          ],
+          "products": 17,
+          "example_code": "AC44061100",
+          "example_ingredient": "RIFAMPIN (= RIFAMPICIN) (=RIMACTAN) 300 MG",
+          "members_sha256": "38a4e36214742d40458456c205582ce57cca67c034b825964d3c96be49527783"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "J04B": {
+      "atc_count": 2,
+      "candidate_count": 0,
+      "top": [],
+      "tie_at_cutoff": false
+    },
+    "J05A": {
+      "atc_count": 39,
+      "candidate_count": 24,
+      "top": [
+        {
+          "name": "TENOFOVIR ALAFENAMIDE",
+          "quantity": "24724282.3",
+          "atc": [
+            "J05AF13"
+          ],
+          "products": 1,
+          "example_code": "BC27086100",
+          "example_ingredient": "TENOFOVIR ALAFENAMIDE 25 MG",
+          "members_sha256": "2b5d3d7ac52f5b0f52b5f3b18caaee50e4b5ec228dacef3b18b68c2ff8bf688f"
+        },
+        {
+          "name": "ENTECAVIR",
+          "quantity": "18734025.1",
+          "atc": [
+            "J05AF10"
+          ],
+          "products": 17,
+          "example_code": "BA24469100",
+          "example_ingredient": "ENTECAVIR .5 MG",
+          "members_sha256": "90ae6822166a1537c4fa1e6d40a2de43f370be7130f4172a4032e093429c6804"
+        },
+        {
+          "name": "ACYCLOVIR",
+          "quantity": "11309111.6",
+          "atc": [
+            "J05AB01"
+          ],
+          "products": 29,
+          "example_code": "AC39315100",
+          "example_ingredient": "ACYCLOVIR 400 MG",
+          "members_sha256": "ab4e5f88bc30be544e8bbf6197728cdabc952e09cda5afc4324a5658c90826fc"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "J06A": {
+      "atc_count": 1,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "ANTIVENIN OF D.RUSSELLII",
+          "quantity": "9",
+          "atc": [
+            "J06AA03"
+          ],
+          "products": 1,
+          "example_code": "ZC00001209",
+          "example_ingredient": "ANTIVENIN OF D.RUSSELLII 1000 IU",
+          "members_sha256": "1b657fb2f10834e91a7717b33e0f9493b8a9f28464e15b5753aaf977244921b8"
+        },
+        {
+          "name": "A. ACUTUS ANTIVENIN 1000 TYROSINE U",
+          "quantity": "8",
+          "atc": [
+            "J06AA03"
+          ],
+          "products": 1,
+          "example_code": "JC00010209",
+          "example_ingredient": "A. ACUTUS ANTIVENIN 1000 TYROSINE U",
+          "members_sha256": "9ffdf6556897dc875015bd1a762e3bbb1d2e20d24ef16c2c21482414bb414ce8"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "J06B": {
+      "atc_count": 8,
+      "candidate_count": 7,
+      "top": [
+        {
+          "name": "HUMAN IMMUNOGLOBULIN",
+          "quantity": "71002",
+          "atc": [
+            "J06BA02"
+          ],
+          "products": 5,
+          "example_code": "KC00965248",
+          "example_ingredient": "IMMUNOGLOBULIN HUMAN 100 MG/ML",
+          "members_sha256": "d75fd8173e052e638995f553d2477ba10b443b7d2aeaa12ed03b815a0f8ba544"
+        },
+        {
+          "name": "PALIVIZUMAB",
+          "quantity": "36166.1",
+          "atc": [
+            "J06BD01"
+          ],
+          "products": 1,
+          "example_code": "KC01010206",
+          "example_ingredient": "PALIVIZUMAB 100 MG/ML",
+          "members_sha256": "8e764c9890fe50745896c09b3f2e3230a0feedf328ed7c9558daa343c2b3e3a0"
+        },
+        {
+          "name": "HUMAN PLASMA PROTEIN THEREOF IMMUNOGLOBULIN G≧96％ W",
+          "quantity": "18753",
+          "atc": [
+            "J06BB04"
+          ],
+          "products": 2,
+          "example_code": "KC00274229",
+          "example_ingredient": "HUMAN PLASMA PROTEIN THEREOF IMMUNOGLOBULIN G≧96％ W 50 MG/ML",
+          "members_sha256": "dad0c4385954e1d76ad9c8af08fc081fb2dbd77d370bfae5862c87bc0a56c64d"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "J07A": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "TETANUS TOXOID",
+          "quantity": "850811.6",
+          "atc": [
+            "J07AM01"
+          ],
+          "products": 11,
+          "example_code": "KC01218206",
+          "example_ingredient": "TETANUS TOXOID 5 LF(UNITS)/",
+          "members_sha256": "7cec99c53f3d5d8ba8cc7d13c58c8a408fcc5a280000f5adbc095137d426966b"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "J07B": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "INACTIVATED RABIES VIRUS",
+          "quantity": "805",
+          "atc": [
+            "J07BG01"
+          ],
+          "products": 1,
+          "example_code": "KC00969214",
+          "example_ingredient": "INACTIVATED RABIES VIRUS 5 IU/ML",
+          "members_sha256": "ee17f34225308f13a4e10d453867ad0b1244df3da35842d349db309748a58bad"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "L01A": {
+      "atc_count": 13,
+      "candidate_count": 9,
+      "top": [
+        {
+          "name": "CYCLOPHOSPHAMIDE",
+          "quantity": "831983.9",
+          "atc": [
+            "L01AA01"
+          ],
+          "products": 4,
+          "example_code": "BC12601100",
+          "example_ingredient": "CYCLOPHOSPHAMIDE 50 MG",
+          "members_sha256": "4233da07c7d2b38ba5c59b03e48eef40321dc6cefcee806ae3226f8d8f6ca999"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "quantity": "144721",
+          "atc": [
+            "L01AA02"
+          ],
+          "products": 1,
+          "example_code": "BC09146100",
+          "example_ingredient": "CHLORAMBUCIL 2 MG",
+          "members_sha256": "b7f8515de958418199dffb96bfd5d4aec35cfc7df26c386d3fdff32446d1ca1c"
+        },
+        {
+          "name": "TEMOZOLOMIDE",
+          "quantity": "144104",
+          "atc": [
+            "L01AX03"
+          ],
+          "products": 4,
+          "example_code": "AC56316100",
+          "example_ingredient": "TEMOZOLOMIDE 100 MG",
+          "members_sha256": "2012ec3c6081328e05bce96f2a47d2c1c37ee6f873c45b2092216599d639a22d"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "L01B": {
+      "atc_count": 15,
+      "candidate_count": 14,
+      "top": [
+        {
+          "name": "CAPECITABINE",
+          "quantity": "5168172",
+          "atc": [
+            "L01BC06"
+          ],
+          "products": 3,
+          "example_code": "BC22409100",
+          "example_ingredient": "CAPECITABINE 500 MG",
+          "members_sha256": "e85941f1571f4027f90734a2c6b252450893639a36d095c4156789c057b9bc12"
+        },
+        {
+          "name": "FLUOROURACIL",
+          "quantity": "724480.9",
+          "atc": [
+            "L01BC02"
+          ],
+          "products": 1,
+          "example_code": "AA58033238",
+          "example_ingredient": "FLUOROURACIL 50 MG/ML",
+          "members_sha256": "2aa995f5a554bae2d1955176221b22f33d00cd9b1ee073439b5f644ada34becb"
+        },
+        {
+          "name": "GEMCITABINE HYDROCHLORIDE",
+          "quantity": "535094.5",
+          "atc": [
+            "L01BC05"
+          ],
+          "products": 9,
+          "example_code": "AB47872223",
+          "example_ingredient": "GEMCITABINE HYDROCHLORIDE 38 MG/ML",
+          "members_sha256": "90a7f13e073bd148d5b9d1c4b112261a09d2b2486f02e401a1ec019bc3fdf37f"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "L01C": {
+      "atc_count": 9,
+      "candidate_count": 8,
+      "top": [
+        {
+          "name": "VINORELBINE TARTRATE",
+          "quantity": "365897",
+          "atc": [
+            "L01CA04"
+          ],
+          "products": 7,
+          "example_code": "BC24269100",
+          "example_ingredient": "VINORELBINE TARTRATE 20 MG",
+          "members_sha256": "9930d872264cc23c3fe7fbd1850d3a50696788a44318e4e9d96d6864bc676a90"
+        },
+        {
+          "name": "PACLITAXEL",
+          "quantity": "243766.9",
+          "atc": [
+            "L01CD01"
+          ],
+          "products": 14,
+          "example_code": "AB44466221",
+          "example_ingredient": "PACLITAXEL 6 MG/ML",
+          "members_sha256": "5140e6825289bad1f0d8bc7d8765e5a1f5800e69072a0d5642847d1461c4f9cf"
+        },
+        {
+          "name": "DOCETAXEL",
+          "quantity": "224260.2",
+          "atc": [
+            "L01CD02"
+          ],
+          "products": 12,
+          "example_code": "BC25289209",
+          "example_ingredient": "DOCETAXEL 20 MG/ML",
+          "members_sha256": "917ea24ef17366d3b2b2975797274dd79c6f4f918c3243420145093b80a2a8c2"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "L01D": {
+      "atc_count": 10,
+      "candidate_count": 9,
+      "top": [
+        {
+          "name": "DOXORUBICIN",
+          "quantity": "180963.5",
+          "atc": [
+            "L01DB01"
+          ],
+          "products": 5,
+          "example_code": "BC22712221",
+          "example_ingredient": "DOXORUBICIN HCL 2 MG/ML",
+          "members_sha256": "a44684c858eba822ed6bab242bf32c1cd570d80d98745695852d4e2555fd07b6"
+        },
+        {
+          "name": "EPIRUBICIN HCL",
+          "quantity": "107410.2",
+          "atc": [
+            "L01DB03"
+          ],
+          "products": 8,
+          "example_code": "AB47003221",
+          "example_ingredient": "EPIRUBICIN HCL 2 MG/ML",
+          "members_sha256": "be11d8c05771f6c61d2b511b0a3a5d5729cd5193761a8d815d25de918303758e"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "quantity": "66822.1",
+          "atc": [
+            "L01DC03"
+          ],
+          "products": 3,
+          "example_code": "BC28315229",
+          "example_ingredient": "MITOMYCIN C 10 MG",
+          "members_sha256": "ab4013360310e14be126290f5ccff6676d155e523a926471ada6f6da530f2824"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "L01E": {
+      "atc_count": 58,
+      "candidate_count": 48,
+      "top": [
+        {
+          "name": "IMATINIB MESYLATE",
+          "quantity": "3276882",
+          "atc": [
+            "L01EA01"
+          ],
+          "products": 5,
+          "example_code": "BC24027100",
+          "example_ingredient": "IMATINIB MESYLATE 100 MG",
+          "members_sha256": "6624261d658791b7508a4b51cb1393b0bf794f52fd078afb9880655957967ff1"
+        },
+        {
+          "name": "ALECTINIB HCL",
+          "quantity": "1932499",
+          "atc": [
+            "L01ED03"
+          ],
+          "products": 1,
+          "example_code": "BC27028100",
+          "example_ingredient": "ALECTINIB HCL 150 MG",
+          "members_sha256": "4fc71910c775ceaaaf20405b592242aabb964415e10d29d6d9c9ced728769c64"
+        },
+        {
+          "name": "OSIMERTINIB",
+          "quantity": "1790108",
+          "atc": [
+            "L01EB04"
+          ],
+          "products": 1,
+          "example_code": "BC26968100",
+          "example_ingredient": "OSIMERTINIB 80 MG",
+          "members_sha256": "b97f09f4aaed557ba72a216095b3416a46b2e9824752cecf968cfc6f360f316d"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "L01F": {
+      "atc_count": 40,
+      "candidate_count": 34,
+      "top": [
+        {
+          "name": "BEVACIZUMAB",
+          "quantity": "349178.3",
+          "atc": [
+            "L01FG01"
+          ],
+          "products": 5,
+          "example_code": "KC00807219",
+          "example_ingredient": "BEVACIZUMAB 25 MG/ML",
+          "members_sha256": "62b7fff8f70fde7099af7e90d8e68dab07cb71f311531154ae35944a6cfd4632"
+        },
+        {
+          "name": "CETUXIMAB, CHIMERIC ANTIBODY",
+          "quantity": "162538.9",
+          "atc": [
+            "L01FE01"
+          ],
+          "products": 1,
+          "example_code": "KC00877238",
+          "example_ingredient": "CETUXIMAB, CHIMERIC ANTIBODY 5 MG/ML",
+          "members_sha256": "7a939dc59986427cf240061e331bcf5193cf459244de732756be0119f95b0b4d"
+        },
+        {
+          "name": "TRASTUZUMAB",
+          "quantity": "47714.5",
+          "atc": [
+            "L01FD01"
+          ],
+          "products": 5,
+          "example_code": "KC009612B5",
+          "example_ingredient": "TRASTUZUMAB 440 MG",
+          "members_sha256": "0d39f05d3fac31198f10562c52d0c5cefe07692fc978ebe96be15dd231a6ce55"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "L01X": {
+      "atc_count": 23,
+      "candidate_count": 19,
+      "top": [
+        {
+          "name": "HYDROXYUREA",
+          "quantity": "2804269",
+          "atc": [
+            "L01XX05"
+          ],
+          "products": 2,
+          "example_code": "BC23135100",
+          "example_ingredient": "HYDROXYUREA 500 MG",
+          "members_sha256": "820e77f9486457ffb3a3e9fc921f33d3a6681d820355bc1e7cbb8257ecd7fadf"
+        },
+        {
+          "name": "ANAGRELIDE HCL",
+          "quantity": "2318847",
+          "atc": [
+            "L01XX35"
+          ],
+          "products": 3,
+          "example_code": "VC00007100",
+          "example_ingredient": "ANAGRELIDE HCL .5 MG",
+          "members_sha256": "8c88807c94da4fd4e390e1d2df38ebe1e1b94239a91bd228495a6b08c303b88a"
+        },
+        {
+          "name": "OLAPARIB",
+          "quantity": "395984",
+          "atc": [
+            "L01XK01"
+          ],
+          "products": 1,
+          "example_code": "BC27446100",
+          "example_ingredient": "OLAPARIB 150 MG",
+          "members_sha256": "ddef2aac7eed3b001940de39757eeb0b9eebea100bc3e713791ccb6e19de759e"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "L02A": {
+      "atc_count": 8,
+      "candidate_count": 6,
+      "top": [
+        {
+          "name": "MEGESTROL ACETATE",
+          "quantity": "828385.9",
+          "atc": [
+            "L02AB01"
+          ],
+          "products": 11,
+          "example_code": "AC34727100",
+          "example_ingredient": "MEGESTROL ACETATE 40 MG",
+          "members_sha256": "6350b974708eab636b8dfed31f4db683dfa319e80da029f4056ff61c7be5c346"
+        },
+        {
+          "name": "MEDROXYPROGESTERONE ACETATE",
+          "quantity": "319112.5",
+          "atc": [
+            "L02AB02"
+          ],
+          "products": 3,
+          "example_code": "AC47788100",
+          "example_ingredient": "MEDROXYPROGESTERONE ACETATE 500 MG",
+          "members_sha256": "ff9bffca1924d127ed1b8f2e61494263e1b0a87afea366e1e19ac33caf722e12"
+        },
+        {
+          "name": "LEUPRORELIN ACETATE",
+          "quantity": "86555",
+          "atc": [
+            "L02AE02"
+          ],
+          "products": 6,
+          "example_code": "BC259342AA",
+          "example_ingredient": "LEUPRORELIN ACETATE 3.75 MG",
+          "members_sha256": "64caf544aa4d5010c87b70ba733a19f96ae996b5eccad1ed821436efd9328f02"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "L02B": {
+      "atc_count": 14,
+      "candidate_count": 12,
+      "top": [
+        {
+          "name": "TAMOXIFEN",
+          "quantity": "27250353.2",
+          "atc": [
+            "L02BA01"
+          ],
+          "products": 2,
+          "example_code": "BC22154100",
+          "example_ingredient": "TAMOXIFEN CITRATE 15.2 MG",
+          "members_sha256": "41319a4d6db54dfa5ac5a23a2a7ae0fdac2fcebb8feb5902978da9243f4e3314"
+        },
+        {
+          "name": "LETROZOLE",
+          "quantity": "18075036.8",
+          "atc": [
+            "L02BG04"
+          ],
+          "products": 6,
+          "example_code": "BC22462100",
+          "example_ingredient": "LETROZOLE 2.5 MG",
+          "members_sha256": "cc27bd53d9174236cbc400a4a14b87d5490923f75a2e4a01ee7e1a44a828daa2"
+        },
+        {
+          "name": "ENZALUTAMIDE",
+          "quantity": "3086671",
+          "atc": [
+            "L02BB04"
+          ],
+          "products": 4,
+          "example_code": "BC28434100",
+          "example_ingredient": "ENZALUTAMIDE 40 MG",
+          "members_sha256": "57081cf5c308ea4318e7e5bde0f899b14b5fb423aecf7e79ad08595a78a59485"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "L03A": {
+      "atc_count": 20,
+      "candidate_count": 12,
+      "top": [
+        {
+          "name": "FILGRASTIM",
+          "quantity": "248498.5",
+          "atc": [
+            "L03AA02"
+          ],
+          "products": 4,
+          "example_code": "KC00670282",
+          "example_ingredient": "FILGRASTIM 300 MCG",
+          "members_sha256": "43710ff5f6238bab8a984840e15f1fe3d09a3d30885122c2079784fd54a66e54"
+        },
+        {
+          "name": "LENOGRASTIM(GENETICAL RECOMBINATION)",
+          "quantity": "104351",
+          "atc": [
+            "L03AA10"
+          ],
+          "products": 2,
+          "example_code": "KC00756265",
+          "example_ingredient": "LENOGRASTIM(GENETICAL RECOMBINATION) 250 MCG",
+          "members_sha256": "ca5e1d0b39ca21b10ad63d8805e2cda9dedbb043820b8c46b42616f610075dc4"
+        },
+        {
+          "name": "BACILLUS CALMETTE-GUERIN",
+          "quantity": "27235",
+          "atc": [
+            "L03AX03"
+          ],
+          "products": 2,
+          "example_code": "X000214545",
+          "example_ingredient": "BACILLUS CALMETTE-GUERIN 40 MG",
+          "members_sha256": "4c32013a3bd9579914c1cd35beadcb4d7232eac24933e91934c7692b64ced888"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "L04A": {
+      "atc_count": 59,
+      "candidate_count": 52,
+      "top": [
+        {
+          "name": "TACROLIMUS",
+          "quantity": "13266419",
+          "atc": [
+            "L04AD02"
+          ],
+          "products": 6,
+          "example_code": "BC22043100",
+          "example_ingredient": "TACROLIMUS 1 MG",
+          "members_sha256": "fe99025f63f35cd8a66897ed0a47ef798d902246123ffb66da2e113444af9c7c"
+        },
+        {
+          "name": "METHOTREXATE",
+          "quantity": "12108401.5",
+          "atc": [
+            "L04AX03"
+          ],
+          "products": 4,
+          "example_code": "BC22726100",
+          "example_ingredient": "METHOTREXATE (SODIUM) 2.5 MG",
+          "members_sha256": "8027398bc0b47ccdf7ee176e277966abac8d30061ddeef2ba65bd792c760a921"
+        },
+        {
+          "name": "AZATHIOPRINE",
+          "quantity": "11852282.0",
+          "atc": [
+            "L04AX01"
+          ],
+          "products": 5,
+          "example_code": "BC09147100",
+          "example_ingredient": "AZATHIOPRINE 50 MG",
+          "members_sha256": "ce5ecb04ba029a3ce54f7737abf5252f4d46c35939a10d2b85038951c34d7b53"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "M01A": {
+      "atc_count": 35,
+      "candidate_count": 31,
+      "top": [
+        {
+          "name": "DICLOFENAC",
+          "quantity": "237157264.7",
+          "atc": [
+            "M01AB05"
+          ],
+          "products": 284,
+          "example_code": "BC201571G0",
+          "example_ingredient": "DICLOFENAC POTASSIUM 25 MG",
+          "members_sha256": "9584b3afaf2ed766a2d2c84b1a262a3d0943298aa31ccb36600099e90ee458e5"
+        },
+        {
+          "name": "IBUPROFEN",
+          "quantity": "119587766.6",
+          "atc": [
+            "M01AE01"
+          ],
+          "products": 213,
+          "example_code": "AC30466100",
+          "example_ingredient": "IBUPROFEN 400 MG",
+          "members_sha256": "9af4a4f0d77395aa31d2f6787a8f09facd7ce053f383c6f9f305da7f4f04f847"
+        },
+        {
+          "name": "CELECOXIB",
+          "quantity": "101791445.9",
+          "atc": [
+            "M01AH01"
+          ],
+          "products": 17,
+          "example_code": "BC23177100",
+          "example_ingredient": "CELECOXIB 200 MG",
+          "members_sha256": "d7e85764d5e0c651b84174c90a445012999f0c6c695213b49c9a08eb021251c8"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "M01C": {
+      "atc_count": 3,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "PENICILLAMINE D-",
+          "quantity": "266244",
+          "atc": [
+            "M01CC01"
+          ],
+          "products": 3,
+          "example_code": "X000210100",
+          "example_ingredient": "PENICILLAMINE D- 300 MG",
+          "members_sha256": "33dc3e6ccdb82da18036f1fd73be0bfd3519ee66dede29bce44593004b166239"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "M02A": {
+      "atc_count": 7,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "FLURBIPROFEN",
+          "quantity": "35965528.5",
+          "atc": [
+            "M02AA19"
+          ],
+          "products": 17,
+          "example_code": "AC40358345",
+          "example_ingredient": "FLURBIPROFEN 40 MG",
+          "members_sha256": "360aa3f1b9ae1bcc601691ed765f94c347231f28834b9e5b92a58b9df347231b"
+        },
+        {
+          "name": "ETOFENAMATE",
+          "quantity": "891171.9",
+          "atc": [
+            "M02AA06"
+          ],
+          "products": 12,
+          "example_code": "AA36015345",
+          "example_ingredient": "ETOFENAMATE 100 MG/GM",
+          "members_sha256": "c6648a1c49376d58dd1aac5bdcd43cd9b743910bf761e1d5a189328856bab77d"
+        },
+        {
+          "name": "PIROXICAM",
+          "quantity": "671415.4",
+          "atc": [
+            "M02AA07"
+          ],
+          "products": 57,
+          "example_code": "AC39429345",
+          "example_ingredient": "PIROXICAM 10 MG/GM",
+          "members_sha256": "90e8428e37734fe441015b5e37686009ecc1ee97662eeecb7752b9f7731bbce2"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "M03A": {
+      "atc_count": 8,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "BOTULINUM TOXIN TYPE A",
+          "quantity": "6361237",
+          "atc": [
+            "M03AX01"
+          ],
+          "products": 2,
+          "example_code": "KC00525299",
+          "example_ingredient": "BOTULINUM TOXIN TYPE A 100 U (UNIT)",
+          "members_sha256": "8658eaa2bfbb9490a03d08621ec909a78bffe46b104ab3007954be6e0c49a2cc"
+        },
+        {
+          "name": "CISATRACURIUM BESYLATE",
+          "quantity": "820104.5",
+          "atc": [
+            "M03AC11"
+          ],
+          "products": 7,
+          "example_code": "BC22770221",
+          "example_ingredient": "CISATRACURIUM BESYLATE 2 MG/ML",
+          "members_sha256": "c905276f570ae604ee25527e9cb2859607d1ec8b7a8e3bd533dad292b89438fd"
+        },
+        {
+          "name": "ATRACURIUM BESYLATE",
+          "quantity": "628767",
+          "atc": [
+            "M03AC04"
+          ],
+          "products": 3,
+          "example_code": "AC42879214",
+          "example_ingredient": "ATRACURIUM BESYLATE 10 MG/ML",
+          "members_sha256": "52064c7470983e0cfbb4bfe2b168ecc3e54e70935d75b2e2ffc6c3787dacc600"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "M03B": {
+      "atc_count": 12,
+      "candidate_count": 11,
+      "top": [
+        {
+          "name": "CHLORZOXAZONE",
+          "quantity": "123834460.4",
+          "atc": [
+            "M03BB03"
+          ],
+          "products": 65,
+          "example_code": "AC058131G0",
+          "example_ingredient": "CHLORZOXAZONE 200 MG",
+          "members_sha256": "66660b0cfb34eed51b1df7c30c27b84bd3c32ff28a01bad2eb926f4a90183282"
+        },
+        {
+          "name": "BACLOFEN",
+          "quantity": "40497177.4",
+          "atc": [
+            "M03BX01"
+          ],
+          "products": 38,
+          "example_code": "AC37141100",
+          "example_ingredient": "BACLOFEN 5 MG",
+          "members_sha256": "8fb78c6f4cc549d6983f52c4e00006e215edd2e0994d37d845e0e01c5075cad3"
+        },
+        {
+          "name": "PHENPROBAMATE",
+          "quantity": "13957434.5",
+          "atc": [
+            "M03BA01"
+          ],
+          "products": 6,
+          "example_code": "AC58589100",
+          "example_ingredient": "PHENPROBAMATE 400 MG",
+          "members_sha256": "15f33bd5112aceb94ad61f3c02cb96afbc7d007c113dab5cbcfcf27a79886688"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "M03C": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "DANTROLENE",
+          "quantity": "15",
+          "atc": [
+            "M03CA01"
+          ],
+          "products": 1,
+          "example_code": "X000014238",
+          "example_ingredient": "DANTROLENE 20 MG",
+          "members_sha256": "7aa22e7a06aa565da417c35f42160a5a68a03151bd6a606b5672b12ad514544b"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "M04A": {
+      "atc_count": 6,
+      "candidate_count": 6,
+      "top": [
+        {
+          "name": "BENZBROMARONE",
+          "quantity": "102522365.3",
+          "atc": [
+            "M04AB03"
+          ],
+          "products": 87,
+          "example_code": "AC427541G0",
+          "example_ingredient": "BENZBROMARONE 50 MG",
+          "members_sha256": "dab3588376e99b6e5c4fd42afdb6c1333611f779ffdf4d3ef7ffcffb3b4e4e3c"
+        },
+        {
+          "name": "FEBUXOSTAT",
+          "quantity": "59693501.9",
+          "atc": [
+            "M04AA03"
+          ],
+          "products": 13,
+          "example_code": "BC25427100",
+          "example_ingredient": "FEBUXOSTAT 80 MG",
+          "members_sha256": "b70a14efacc63c87b16a88e32010a667c343a36c798245fe0dcfce58d6b27296"
+        },
+        {
+          "name": "COLCHICINE",
+          "quantity": "43174003.0",
+          "atc": [
+            "M04AC01"
+          ],
+          "products": 33,
+          "example_code": "NC062711G0",
+          "example_ingredient": "COLCHICINE .5 MG",
+          "members_sha256": "30f915eee2a27df546b411921c6ad4c390287a83b74dfb81919bf9c940acb231"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "M05B": {
+      "atc_count": 11,
+      "candidate_count": 10,
+      "top": [
+        {
+          "name": "DENOSUMAB",
+          "quantity": "397488.7",
+          "atc": [
+            "M05BX04"
+          ],
+          "products": 4,
+          "example_code": "KC00918209",
+          "example_ingredient": "DENOSUMAB 60 MG/ML",
+          "members_sha256": "8a510778aa4beea5bb0676617363bd5cc4005d21e51f95c2305a807a4f4529c7"
+        },
+        {
+          "name": "DISODIUM CLODRONATE (TETRAHYDRATE)",
+          "quantity": "301172",
+          "atc": [
+            "M05BA02"
+          ],
+          "products": 1,
+          "example_code": "AC47874100",
+          "example_ingredient": "DISODIUM CLODRONATE (TETRAHYDRATE) 400 MG",
+          "members_sha256": "ce9962609b775b3ee8dcbebc1e337e0059169b6380303f660070303c0e17f761"
+        },
+        {
+          "name": "ALENDRONATE",
+          "quantity": "190741.7",
+          "atc": [
+            "M05BA04"
+          ],
+          "products": 6,
+          "example_code": "AC57366100",
+          "example_ingredient": "ALENDRONATE SODIUM 91.37 MG",
+          "members_sha256": "fb39329de0dfc19a482cd33d2425ff54bbdd78683a8716b815ccb30be3efae6e"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "M09A": {
+      "atc_count": 4,
+      "candidate_count": 4,
+      "top": [
+        {
+          "name": "BROMELAIN",
+          "quantity": "23822579.4",
+          "atc": [
+            "M09AB03"
+          ],
+          "products": 25,
+          "example_code": "AC19987100",
+          "example_ingredient": "BROMELAIN 100 MG",
+          "members_sha256": "de05cd7360fcb0549664ce0c9a6742f54ff83625d4698a7f1d2f35fb2254d917"
+        },
+        {
+          "name": "RISDIPLAM",
+          "quantity": "4433",
+          "atc": [
+            "M09AX10"
+          ],
+          "products": 1,
+          "example_code": "VC00075153",
+          "example_ingredient": "RISDIPLAM .75 MG/ML",
+          "members_sha256": "d74d3f3c0e4351110c63cf2d156bf0192d5f98278bdb9e049167ec41b550fc43"
+        },
+        {
+          "name": "NUSINERSEN",
+          "quantity": "538",
+          "atc": [
+            "M09AX07"
+          ],
+          "products": 1,
+          "example_code": "VC00057221",
+          "example_ingredient": "NUSINERSEN 2.4 MG/ML",
+          "members_sha256": "a802b53bd559c3bf7f57db62c2d443bc673392195b6dcf99f66b3030be9a8172"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N01A": {
+      "atc_count": 4,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "FENTANYL",
+          "quantity": "1431497.0",
+          "atc": [
+            "N01AH01"
+          ],
+          "products": 5,
+          "example_code": "AC44332229",
+          "example_ingredient": "FENTANYL (CITRATE) .05 MG/ML",
+          "members_sha256": "801b1c3b54c44304c3158fc3482bf7358351b5878f653a9863c07aa1c163fa23"
+        },
+        {
+          "name": "PROPOFOL",
+          "quantity": "713163.2",
+          "atc": [
+            "N01AX10"
+          ],
+          "products": 14,
+          "example_code": "BC22868238",
+          "example_ingredient": "PROPOFOL 10 MG/ML",
+          "members_sha256": "8323db55b29dd038600491cdb5238f76a88baae84e50a5c0a4d0a841007cbad3"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N01B": {
+      "atc_count": 4,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "LIDOCAINE",
+          "quantity": "1867.7",
+          "atc": [
+            "N01BB02"
+          ],
+          "products": 11,
+          "example_code": "A038279238",
+          "example_ingredient": "LIDOCAINE 20 MG/ML",
+          "members_sha256": "23fbce391eac26fc6f6711712fdae1a9a23dfb3d53f334b213e1c9c0b3e3bff3"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N02A": {
+      "atc_count": 11,
+      "candidate_count": 7,
+      "top": [
+        {
+          "name": "TRAMADOL",
+          "quantity": "9420370.3",
+          "atc": [
+            "N02AX02"
+          ],
+          "products": 18,
+          "example_code": "AC42770100",
+          "example_ingredient": "TRAMADOL HCL 100 MG",
+          "members_sha256": "a87306818684094624a459a33542e2304d3db270382a1be601cd3e813499e9d3"
+        },
+        {
+          "name": "MORPHINE",
+          "quantity": "8341801.0",
+          "atc": [
+            "N02AA01"
+          ],
+          "products": 5,
+          "example_code": "AC56306100",
+          "example_ingredient": "MORPHINE SULFATE 15 MG",
+          "members_sha256": "c77600df34a49c42ec4eba57eb66e35e289d1545f318b641ea7eb5164fbe1b85"
+        },
+        {
+          "name": "OXYCODONE HCL",
+          "quantity": "4808093",
+          "atc": [
+            "N02AA05"
+          ],
+          "products": 4,
+          "example_code": "BC26421100",
+          "example_ingredient": "OXYCODONE HCL 5 MG",
+          "members_sha256": "801d075657ce6f2c056e1ab2883c1e2dc30e726984413a96e06e570e1ebe5fc7"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N02B": {
+      "atc_count": 12,
+      "candidate_count": 8,
+      "top": [
+        {
+          "name": "ACETAMINOPHEN",
+          "quantity": "565777700.6",
+          "atc": [
+            "N02BE01"
+          ],
+          "products": 112,
+          "example_code": "A032320100",
+          "example_ingredient": "ACETAMINOPHEN (=PARACETAMOL) 500 MG",
+          "members_sha256": "0521aceb9e213e69a0c6c4b937ec48a7e7ea35417b4e16c3a10d233bf923ed1e"
+        },
+        {
+          "name": "PREGABALIN",
+          "quantity": "41965968.2",
+          "atc": [
+            "N02BF02"
+          ],
+          "products": 19,
+          "example_code": "BC24995100",
+          "example_ingredient": "PREGABALIN 75 MG",
+          "members_sha256": "20e60de6f20736ab5421a89a8fbbd86ef2d6813e4cd3304831dd65516f0e496d"
+        },
+        {
+          "name": "GABAPENTIN",
+          "quantity": "32648747.0",
+          "atc": [
+            "N02BF01"
+          ],
+          "products": 19,
+          "example_code": "BC22823100",
+          "example_ingredient": "GABAPENTIN 100 MG",
+          "members_sha256": "ad9fc485f57ab28f92fe6082beaaf290e0ce96db90797d4dc957adf2f40d5c02"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N02C": {
+      "atc_count": 7,
+      "candidate_count": 7,
+      "top": [
+        {
+          "name": "DIHYDROERGOTAMINE METHANESULPHONATE",
+          "quantity": "1626525.2",
+          "atc": [
+            "N02CA01"
+          ],
+          "products": 6,
+          "example_code": "AC57356100",
+          "example_ingredient": "DIHYDROERGOTAMINE METHANESULPHONATE 5 MG",
+          "members_sha256": "cc01bab1740191019df4c55c5e9e998ca1adb8fa8173996002578b2ed3a82947"
+        },
+        {
+          "name": "RIZATRIPTAN (BENZOATE)",
+          "quantity": "522294.4",
+          "atc": [
+            "N02CC04"
+          ],
+          "products": 1,
+          "example_code": "AC52537100",
+          "example_ingredient": "RIZATRIPTAN (BENZOATE) 5 MG",
+          "members_sha256": "f3cea182c818e5b487b0972b661b0bb5f0221783b6d0e9c24e0d893ae9a329d8"
+        },
+        {
+          "name": "SUMATRIPTAN",
+          "quantity": "480788.5",
+          "atc": [
+            "N02CC01"
+          ],
+          "products": 2,
+          "example_code": "BC24380100",
+          "example_ingredient": "SUMATRIPTAN (SUCCINATE) 50 MG",
+          "members_sha256": "e8306b1182494cabdb8e94aa821f9c1670c1d56eaf9af9a0a57be1b6adb78648"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N03A": {
+      "atc_count": 20,
+      "candidate_count": 20,
+      "top": [
+        {
+          "name": "CLONAZEPAM",
+          "quantity": "220241246.6",
+          "atc": [
+            "N03AE01"
+          ],
+          "products": 25,
+          "example_code": "BC030771G0",
+          "example_ingredient": "CLONAZEPAM .5 MG",
+          "members_sha256": "cea4041fa20cb21a2bddab7bf62febb15cbf6c11af485d5a76abd73d0cbc5136"
+        },
+        {
+          "name": "LEVETIRACETAM",
+          "quantity": "50616637.0",
+          "atc": [
+            "N03AX14"
+          ],
+          "products": 22,
+          "example_code": "BC23889100",
+          "example_ingredient": "LEVETIRACETAM 500 MG",
+          "members_sha256": "dcf928078fef9c65652cad4b885d2fc54f45cfda8533fb80c5bc5d621a5fb5e5"
+        },
+        {
+          "name": "TOPIRAMATE",
+          "quantity": "19930180.4",
+          "atc": [
+            "N03AX11"
+          ],
+          "products": 26,
+          "example_code": "BC22509100",
+          "example_ingredient": "TOPIRAMATE 25 MG",
+          "members_sha256": "c09a5dd07624b22d8bef8b663c7ddd5adbc67ec3fd6e14c25353f57d65e18ac5"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N04A": {
+      "atc_count": 4,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "TRIHEXYPHENIDYL HCL (=BENZHEXOL HYDROCHLORIDE)",
+          "quantity": "30701767.1",
+          "atc": [
+            "N04AA01"
+          ],
+          "products": 19,
+          "example_code": "AC395971G0",
+          "example_ingredient": "TRIHEXYPHENIDYL HCL (=BENZHEXOL HYDROCHLORIDE) 2 MG",
+          "members_sha256": "33a81e753fe5fd5cef3835ad9d8d48254e10f00f8b5e4e4969a069b15ce34e94"
+        },
+        {
+          "name": "BIPERIDEN",
+          "quantity": "28431842.9",
+          "atc": [
+            "N04AA02"
+          ],
+          "products": 15,
+          "example_code": "AC470441G0",
+          "example_ingredient": "BIPERIDEN HCL 2 MG",
+          "members_sha256": "e301e9439226cce5edd6fcded0873b6e8aa4e3c8ac742854f67786caf1823594"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N04B": {
+      "atc_count": 12,
+      "candidate_count": 11,
+      "top": [
+        {
+          "name": "PRAMIPEXOLE",
+          "quantity": "19550131.7",
+          "atc": [
+            "N04BC05"
+          ],
+          "products": 11,
+          "example_code": "BC25258100",
+          "example_ingredient": "PRAMIPEXOLE ( PRAMIPEXOLE DIHYDROCHLORIDE MONOHYDRATE) .38 MG",
+          "members_sha256": "7dbf39ee96329a2d6fd2199273dc1701cde259b6223417b1db83f84abd6a9772"
+        },
+        {
+          "name": "AMANTADINE",
+          "quantity": "17217408.7",
+          "atc": [
+            "N04BB01"
+          ],
+          "products": 28,
+          "example_code": "AC30257100",
+          "example_ingredient": "AMANTADINE SULFATE 100 MG",
+          "members_sha256": "54172d0076d838ebe4418a69f5c5e55b77c48d1f8640c1712cec0869329157aa"
+        },
+        {
+          "name": "ROPINIROLE HYDROCHLORIDE",
+          "quantity": "5605173.5",
+          "atc": [
+            "N04BC04"
+          ],
+          "products": 5,
+          "example_code": "BC22882100",
+          "example_ingredient": "ROPINIROLE HYDROCHLORIDE .25 MG",
+          "members_sha256": "36ad6ec8eb79c3c41b337f505bc1d6c28966801c0a005ac5de3885ba2f3b500c"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N05A": {
+      "atc_count": 33,
+      "candidate_count": 27,
+      "top": [
+        {
+          "name": "QUETIAPINE",
+          "quantity": "132711771.0",
+          "atc": [
+            "N05AH04"
+          ],
+          "products": 65,
+          "example_code": "BC22543100",
+          "example_ingredient": "QUETIAPINE (AS FUMARATE) 25 MG",
+          "members_sha256": "78f439787a079daae709d41e1a80475c66af7fc2fd5d9de977c5d03ca58046e7"
+        },
+        {
+          "name": "SULPIRIDE",
+          "quantity": "49353038.9",
+          "atc": [
+            "N05AL01"
+          ],
+          "products": 75,
+          "example_code": "AC365061G0",
+          "example_ingredient": "SULPIRIDE 50 MG",
+          "members_sha256": "08a613847f8085860192a4dc8fb7d7a43b10c44e1caf941e3e576edc482cc808"
+        },
+        {
+          "name": "ARIPIPRAZOLE",
+          "quantity": "24486790.4",
+          "atc": [
+            "N05AX12"
+          ],
+          "products": 33,
+          "example_code": "BC24046100",
+          "example_ingredient": "ARIPIPRAZOLE 5 MG",
+          "members_sha256": "0ae2213fcbcb9acfaa40db0184f9550b240e99c7f4631342eaa4250239cbb17d"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N05B": {
+      "atc_count": 18,
+      "candidate_count": 15,
+      "top": [
+        {
+          "name": "ALPRAZOLAM",
+          "quantity": "359916505.4",
+          "atc": [
+            "N05BA12"
+          ],
+          "products": 47,
+          "example_code": "BC211401G0",
+          "example_ingredient": "ALPRAZOLAM .5 MG",
+          "members_sha256": "8f940760853df25f8c101fc9a1dc435b4bd8e5b9629cfcd7489d5f3851f0d4b9"
+        },
+        {
+          "name": "LORAZEPAM",
+          "quantity": "167602150.0",
+          "atc": [
+            "N05BA06"
+          ],
+          "products": 69,
+          "example_code": "BC187411G0",
+          "example_ingredient": "LORAZEPAM .5 MG",
+          "members_sha256": "2473f508678ef78f62dfc5d7f591200ea1e672326b3b0ae8ed958cfa528316d4"
+        },
+        {
+          "name": "FLUDIAZEPAM",
+          "quantity": "69207587.9",
+          "atc": [
+            "N05BA17"
+          ],
+          "products": 9,
+          "example_code": "AC467291G0",
+          "example_ingredient": "FLUDIAZEPAM .25 MG",
+          "members_sha256": "d1adce4f37b06f8580bd6fe1b4c027b98ecd3e1653e08ea06a22bf810f568d57"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N05C": {
+      "atc_count": 19,
+      "candidate_count": 12,
+      "top": [
+        {
+          "name": "ZOLPIDEM",
+          "quantity": "167597538.0",
+          "atc": [
+            "N05CF02"
+          ],
+          "products": 41,
+          "example_code": "BC215311G0",
+          "example_ingredient": "ZOLPIDEM TARTRATE 10 MG",
+          "members_sha256": "1bf27888345546349dde8ff13d70ff6d5811a213d09945bb6ab903f83e02385d"
+        },
+        {
+          "name": "ESTAZOLAM",
+          "quantity": "147971343.1",
+          "atc": [
+            "N05CD04"
+          ],
+          "products": 17,
+          "example_code": "AC124581G0",
+          "example_ingredient": "ESTAZOLAM 2 MG",
+          "members_sha256": "5005fc9c876b7eff06e0ddcabb8cdbdb84fbf443c2d57eff4c44a751f0d97f99"
+        },
+        {
+          "name": "FLUNITRAZEPAM",
+          "quantity": "40869027.0",
+          "atc": [
+            "N05CD03"
+          ],
+          "products": 18,
+          "example_code": "AC484721G0",
+          "example_ingredient": "FLUNITRAZEPAM 2 MG",
+          "members_sha256": "dc8acf02c929008fa831557d575447173673371026bc494dd68287782c394053"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N06A": {
+      "atc_count": 24,
+      "candidate_count": 22,
+      "top": [
+        {
+          "name": "TRAZODONE HYDROCHLORIDE",
+          "quantity": "84827822.7",
+          "atc": [
+            "N06AX05"
+          ],
+          "products": 17,
+          "example_code": "AC336641G0",
+          "example_ingredient": "TRAZODONE HYDROCHLORIDE 50 MG",
+          "members_sha256": "49d5a8a1be81f0bacaa39c21f1a5b36ef2ff7a62da09aa7705747a5ab12e4f73"
+        },
+        {
+          "name": "ESCITALOPRAM (AS OXALATE)",
+          "quantity": "79605708.5",
+          "atc": [
+            "N06AB10"
+          ],
+          "products": 22,
+          "example_code": "AA49629100",
+          "example_ingredient": "ESCITALOPRAM (AS OXALATE) 10 MG",
+          "members_sha256": "bb8f74f093dc59fb804c143a117bf6f2c3b1cdff47a9701be5ee48722b4274aa"
+        },
+        {
+          "name": "DULOXETINE( HYDROCHLORIDE)",
+          "quantity": "41908964.2",
+          "atc": [
+            "N06AX21"
+          ],
+          "products": 21,
+          "example_code": "AA56776100",
+          "example_ingredient": "DULOXETINE( HYDROCHLORIDE) 30 MG",
+          "members_sha256": "e134dcd329ff9f6174d1eb38f079e4197c97f9a721966b1cbf19deb2d82545f9"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N06B": {
+      "atc_count": 8,
+      "candidate_count": 6,
+      "top": [
+        {
+          "name": "PIRACETAM",
+          "quantity": "73241124.7",
+          "atc": [
+            "N06BX03"
+          ],
+          "products": 76,
+          "example_code": "AC466811G0",
+          "example_ingredient": "PIRACETAM 1200 MG",
+          "members_sha256": "b8d5506db009bb3080270721a9b134a324dc014abe467b994dff652105c1df71"
+        },
+        {
+          "name": "METHYLPHENIDATE HCL",
+          "quantity": "46695354.9",
+          "atc": [
+            "N06BA04"
+          ],
+          "products": 19,
+          "example_code": "BC27080100",
+          "example_ingredient": "METHYLPHENIDATE HCL 10 MG",
+          "members_sha256": "f964beec6e74876e094b74180726ddacf4cb9b00e54f759efc706c63270581a9"
+        },
+        {
+          "name": "ATOMOXETINE (HYDROCHLORIDE)",
+          "quantity": "2219975.4",
+          "atc": [
+            "N06BA09"
+          ],
+          "products": 14,
+          "example_code": "AC56738100",
+          "example_ingredient": "ATOMOXETINE (HYDROCHLORIDE) 25 MG",
+          "members_sha256": "0854e601f2ed06bc406edc194463ed7b2f722d52fe936dc91f3db80d9fb900bd"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N06D": {
+      "atc_count": 5,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "GINKGO BILOBA EXTRACT",
+          "quantity": "56400363.3",
+          "atc": [
+            "N06DX02"
+          ],
+          "products": 66,
+          "example_code": "AC406991G0",
+          "example_ingredient": "GINKGO BILOBA EXTRACT 40 MG",
+          "members_sha256": "ab2e378893855fbd6b2ff78aec664bce6805e8f3ad740aeb3431f7b1667aeac0"
+        },
+        {
+          "name": "DONEPEZIL HCL",
+          "quantity": "22463906.0",
+          "atc": [
+            "N06DA02"
+          ],
+          "products": 20,
+          "example_code": "AC46989100",
+          "example_ingredient": "DONEPEZIL HCL 10 MG",
+          "members_sha256": "2232f4ee5eda8679fba84688c42c4405e20662afc5cbf04b3329f9eb2161f651"
+        },
+        {
+          "name": "RIVASTIGMINE",
+          "quantity": "17018975.1",
+          "atc": [
+            "N06DA03"
+          ],
+          "products": 11,
+          "example_code": "BC22861100",
+          "example_ingredient": "RIVASTIGMINE (HYDROGEN TARTRATE) 1.5 MG",
+          "members_sha256": "1fb2912313851ef4e35618fb64ecfc98645a46cf572e279561f9d9576314e3db"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N07A": {
+      "atc_count": 5,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "BETHANECHOL CHLORIDE",
+          "quantity": "67728682.7",
+          "atc": [
+            "N07AB02"
+          ],
+          "products": 19,
+          "example_code": "AC372251G0",
+          "example_ingredient": "BETHANECHOL CHLORIDE 25 MG",
+          "members_sha256": "88130f957f64da159be8d3becfa760c9d3c2e7cacd76cc9707b51fc2bfb1358b"
+        },
+        {
+          "name": "PILOCARPINE HCL",
+          "quantity": "10463579.0",
+          "atc": [
+            "N07AX01"
+          ],
+          "products": 3,
+          "example_code": "BC23548100",
+          "example_ingredient": "PILOCARPINE HCL 5 MG",
+          "members_sha256": "82cee8a79014676023b059ee0429415856c14d6ff78bf31cccdf6a50f0a733a9"
+        },
+        {
+          "name": "PYRIDOSTIGMINE BROMIDE",
+          "quantity": "9272630.4",
+          "atc": [
+            "N07AA02"
+          ],
+          "products": 2,
+          "example_code": "AC36008100",
+          "example_ingredient": "PYRIDOSTIGMINE BROMIDE 60 MG",
+          "members_sha256": "b4367a6d6f21e2135a3b7d8f9e7449ec4ffd524597e60ffe892fcd9f1d266c8a"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N07C": {
+      "atc_count": 3,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "BETAHISTINE",
+          "quantity": "54572822.4",
+          "atc": [
+            "N07CA01"
+          ],
+          "products": 53,
+          "example_code": "AC47232100",
+          "example_ingredient": "BETAHISTINE DIHYDROCHLORIDE 24 MG",
+          "members_sha256": "ea2f4a9aed0d8c88aa2fb4245fb30d7aad0c0ba2fcc6b8840ea1cb9c72d22b9d"
+        },
+        {
+          "name": "FLUNARIZINE",
+          "quantity": "51432821.2",
+          "atc": [
+            "N07CA03"
+          ],
+          "products": 27,
+          "example_code": "AC295721G0",
+          "example_ingredient": "FLUNARIZINE (HCL) 5 MG",
+          "members_sha256": "af751dedbaafe906607e163d1d54d25f937d9a135fed1ad8b03dcb08a071b545"
+        },
+        {
+          "name": "CINNARIZINE",
+          "quantity": "14599474.1",
+          "atc": [
+            "N07CA02"
+          ],
+          "products": 39,
+          "example_code": "AB016731G0",
+          "example_ingredient": "CINNARIZINE 25 MG",
+          "members_sha256": "fb4e84263b14ce85c9b703a25fc73f1f86ea5eb71414d75013a78f206d5d3f68"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "N07X": {
+      "atc_count": 6,
+      "candidate_count": 6,
+      "top": [
+        {
+          "name": "RILUZOLE",
+          "quantity": "363020",
+          "atc": [
+            "N07XX02"
+          ],
+          "products": 3,
+          "example_code": "BC21905100",
+          "example_ingredient": "RILUZOLE 50 MG",
+          "members_sha256": "c34fe364a35c8c31c9554978118861279a10d2b47cb6ecdb155a32be1a6b58de"
+        },
+        {
+          "name": "TETRABENAZINE",
+          "quantity": "136668",
+          "atc": [
+            "N07XX06"
+          ],
+          "products": 1,
+          "example_code": "VC00026100",
+          "example_ingredient": "TETRABENAZINE 25 MG",
+          "members_sha256": "c9e4770387ec905e11720d6e5f7ed38c0f4f8c0291f7f2c590d0e4709e39ff82"
+        },
+        {
+          "name": "PITOLISANT HYDROCHLORIDE",
+          "quantity": "48417",
+          "atc": [
+            "N07XX11"
+          ],
+          "products": 2,
+          "example_code": "BC28104100",
+          "example_ingredient": "PITOLISANT HYDROCHLORIDE 18 MG",
+          "members_sha256": "25d1c0f15647637bda4cd8972f7e379c1585ebe6d300c99a33bd278c2abbf2ee"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "P01A": {
+      "atc_count": 9,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "METRONIDAZOLE",
+          "quantity": "12406298.2",
+          "atc": [
+            "P01AB01"
+          ],
+          "products": 47,
+          "example_code": "AC09587100",
+          "example_ingredient": "METRONIDAZOLE 250 MG",
+          "members_sha256": "4725c89ac2535ad4c4a027146f732e5fe990d610974d25fd96406d00091ced0c"
+        },
+        {
+          "name": "TINIDAZOLE",
+          "quantity": "24107",
+          "atc": [
+            "P01AB02"
+          ],
+          "products": 7,
+          "example_code": "AC29627100",
+          "example_ingredient": "TINIDAZOLE 500 MG",
+          "members_sha256": "ef222b5ff7e140c3d693f708870594fa30d4b878d7844f4d442dac94c04d399a"
+        },
+        {
+          "name": "QUINACRINE (HCL)",
+          "quantity": "219",
+          "atc": [
+            "P01AX05"
+          ],
+          "products": 1,
+          "example_code": "B006690100",
+          "example_ingredient": "QUINACRINE (HCL) 150 MG",
+          "members_sha256": "626f77a785febdad397bd064a694fdae1d759daa1721b89e5f230400d4925ec4"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "P01B": {
+      "atc_count": 3,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "HYDROXYCHLOROQUINE SULFATE",
+          "quantity": "55927503.4",
+          "atc": [
+            "P01BA02"
+          ],
+          "products": 11,
+          "example_code": "BC223761G0",
+          "example_ingredient": "HYDROXYCHLOROQUINE SULFATE 200 MG",
+          "members_sha256": "947b4b6914d7623daad34e727b7675c61957a37197f53a45c21423aa32037103"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "P01C": {
+      "atc_count": 2,
+      "candidate_count": 0,
+      "top": [],
+      "tie_at_cutoff": false
+    },
+    "P02B": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "PRAZIQUANTEL",
+          "quantity": "428.5",
+          "atc": [
+            "P02BA01"
+          ],
+          "products": 1,
+          "example_code": "AC29833100",
+          "example_ingredient": "PRAZIQUANTEL 600 MG",
+          "members_sha256": "9b834d122f3580b1701750e9028a9d89659d55b5c27cfcde407c941432a7c95f"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "P02C": {
+      "atc_count": 4,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "IVERMECTIN",
+          "quantity": "70545",
+          "atc": [
+            "P02CF01"
+          ],
+          "products": 1,
+          "example_code": "BC27134100",
+          "example_ingredient": "IVERMECTIN 3 MG",
+          "members_sha256": "453966b60373e33c1029460dddce44a0cf92c85b609cc56ec0252515b2b187e0"
+        },
+        {
+          "name": "LEVAMISOLE",
+          "quantity": "64850.7",
+          "atc": [
+            "P02CE01"
+          ],
+          "products": 5,
+          "example_code": "AC25466100",
+          "example_ingredient": "LEVAMISOLE (HCL) 40 MG",
+          "members_sha256": "0cef93ed53c2e227bf463ab6f22768f7d8f88492f34a0e8a36cc29704c663b43"
+        },
+        {
+          "name": "MEBENDAZOLE",
+          "quantity": "33597.4",
+          "atc": [
+            "P02CA01"
+          ],
+          "products": 48,
+          "example_code": "AC324951G0",
+          "example_ingredient": "MEBENDAZOLE 100 MG",
+          "members_sha256": "1c043a7be4deff5bbe6e2cf3f6e756d5dd6adeb16d2135d06e35f55876216677"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "P03A": {
+      "atc_count": 4,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "PERMETHRIN",
+          "quantity": "31509.8",
+          "atc": [
+            "P03AC04"
+          ],
+          "products": 6,
+          "example_code": "BC28575351",
+          "example_ingredient": "PERMETHRIN 50 MG/GM",
+          "members_sha256": "e39c29d6c5cd5238a051df53ced36091c8dd8982c91e9d30bd5a219d6b0c07e2"
+        },
+        {
+          "name": "LINDANE",
+          "quantity": "4561.5",
+          "atc": [
+            "P03AB02"
+          ],
+          "products": 3,
+          "example_code": "AC20964329",
+          "example_ingredient": "LINDANE 10 MG/GM",
+          "members_sha256": "c9e922a4dfa14c1d2043178cf59e819fb13d12c27d6b2a9d83da74e40fe48541"
+        },
+        {
+          "name": "CROTAMITON",
+          "quantity": "16",
+          "atc": [
+            "P03AX91"
+          ],
+          "products": 1,
+          "example_code": "A012901321",
+          "example_ingredient": "CROTAMITON 100 MG/GM",
+          "members_sha256": "aa57c29b6d213a0684b7125ca0e8375ce660a56f15e1a8a037b44947c3f0f347"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "R01A": {
+      "atc_count": 13,
+      "candidate_count": 10,
+      "top": [
+        {
+          "name": "FLUTICASONE FUROATE",
+          "quantity": "1738445.6",
+          "atc": [
+            "R01AD12"
+          ],
+          "products": 3,
+          "example_code": "BC248774FK",
+          "example_ingredient": "FLUTICASONE FUROATE 27.5 MCG/DOSE",
+          "members_sha256": "46caf91064ede49d7c8113dd95bc0b9842b70b734d19bc7b011c3854d0d1ed1b"
+        },
+        {
+          "name": "MOMETASONE FUROATE",
+          "quantity": "757314.0",
+          "atc": [
+            "R01AD09"
+          ],
+          "products": 3,
+          "example_code": "AC58777424",
+          "example_ingredient": "MOMETASONE FUROATE 50 MCG/DOSE",
+          "members_sha256": "dc9c00ef8de57d6a1f3504274a608520f8f61b40502a71861e838ec515c9e510"
+        },
+        {
+          "name": "TRIAMCINOLONE ACETONIDE",
+          "quantity": "286775.8",
+          "atc": [
+            "R01AD11"
+          ],
+          "products": 4,
+          "example_code": "AA579194E5",
+          "example_ingredient": "TRIAMCINOLONE ACETONIDE .55 MG/GM",
+          "members_sha256": "ada2292143ac0f76beb8d8556adc0cd6f9e18b9cf8f2eda7520aa2a6ec816c5f"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "R01B": {
+      "atc_count": 2,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "PSEUDOEPHEDRINE HCL",
+          "quantity": "47621208.3",
+          "atc": [
+            "R01BA02"
+          ],
+          "products": 32,
+          "example_code": "AC169321G0",
+          "example_ingredient": "PSEUDOEPHEDRINE HCL 30 MG",
+          "members_sha256": "9969aacdfd2049b158ec98ed4f9d1a2a2eed0e5e6762ddfa48b7f870833e0a9c"
+        },
+        {
+          "name": "PHENYLPROPANOLAMINE HCL (=DL-NOREPHEDRINE HCL)",
+          "quantity": "15",
+          "atc": [
+            "R01BA01"
+          ],
+          "products": 1,
+          "example_code": "A012754140",
+          "example_ingredient": "PHENYLPROPANOLAMINE HCL (=DL-NOREPHEDRINE HCL) 25 MG/GM",
+          "members_sha256": "2e5fdbe0071b95b965a9d217cc74c6cb17ce1d482f10aa7d4421a06c50ec4cd8"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "R02A": {
+      "atc_count": 2,
+      "candidate_count": 2,
+      "top": [
+        {
+          "name": "FUSAFUNGINE",
+          "quantity": "6",
+          "atc": [
+            "R02AB03"
+          ],
+          "products": 1,
+          "example_code": "B022091448",
+          "example_ingredient": "FUSAFUNGINE .5 MG/DOSE",
+          "members_sha256": "8e4962cac79795c61ac6511ccc834d2d37f7fa9e53bc09b87084df1438fdd028"
+        },
+        {
+          "name": "IODINE (POVIDONE)",
+          "quantity": "3",
+          "atc": [
+            "R02AA15"
+          ],
+          "products": 1,
+          "example_code": "A019686309",
+          "example_ingredient": "IODINE (POVIDONE) 1 MG/ML",
+          "members_sha256": "0cbffc269714d9add520070f11727333044bd20a52147cc63f0c021908721cab"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "R03A": {
+      "atc_count": 12,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "TERBUTALINE SULFATE",
+          "quantity": "2672671.5",
+          "atc": [
+            "R03AC03"
+          ],
+          "products": 3,
+          "example_code": "AB43735112",
+          "example_ingredient": "TERBUTALINE SULFATE 2.5 MG/ML",
+          "members_sha256": "bc128fdc55349936646f2c27a6a9d4311d93e7d23aad81bd1f3128cbe9f90f35"
+        },
+        {
+          "name": "SALBUTAMOL",
+          "quantity": "1063913.4",
+          "atc": [
+            "R03AC02"
+          ],
+          "products": 12,
+          "example_code": "AC43572414",
+          "example_ingredient": "SALBUTAMOL (SULFATE) 2 MG/ML",
+          "members_sha256": "f70a2b83aa6015ece818ca340b118c688262933535de0b1dce8edcc97b6908ec"
+        },
+        {
+          "name": "FENOTEROL HBR",
+          "quantity": "336931.6",
+          "atc": [
+            "R03AC04"
+          ],
+          "products": 5,
+          "example_code": "BC23074163",
+          "example_ingredient": "FENOTEROL HBR 100 MCG/DOSE",
+          "members_sha256": "09f34b24b3f8aea260287e850aa28c94b5bd643d2ef7c83d6b77d6344f6bf6d5"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "R03B": {
+      "atc_count": 9,
+      "candidate_count": 8,
+      "top": [
+        {
+          "name": "IPRATROPIUM BROMIDE",
+          "quantity": "3996741.1",
+          "atc": [
+            "R03BB01"
+          ],
+          "products": 3,
+          "example_code": "AB43943412",
+          "example_ingredient": "IPRATROPIUM BROMIDE .25 MG/ML",
+          "members_sha256": "a674489f77a5e9eee2479ae827831beb0a6318d22a18a41a75f23427076b8714"
+        },
+        {
+          "name": "BUDESONIDE",
+          "quantity": "413380.2",
+          "atc": [
+            "R03BA02"
+          ],
+          "products": 5,
+          "example_code": "BC22049109",
+          "example_ingredient": "BUDESONIDE .5 MG/ML",
+          "members_sha256": "e7227e918797ef375bde074b57824811d2bae922825e25b484ca8a7f8c792273"
+        },
+        {
+          "name": "TIOTROPIUM",
+          "quantity": "274030.5",
+          "atc": [
+            "R03BB04"
+          ],
+          "products": 1,
+          "example_code": "BC25033161",
+          "example_ingredient": "TIOTROPIUM 5 MCG/DOSE",
+          "members_sha256": "98dbb0f0889935cf10bc2812d7963f7b4d3a5d8129c7f1e72b6c04019dcba70d"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "R03C": {
+      "atc_count": 13,
+      "candidate_count": 12,
+      "top": [
+        {
+          "name": "PROCATEROL HYDROCHLORIDE HEMIHYDRATE",
+          "quantity": "38523383.0",
+          "atc": [
+            "R03CC08"
+          ],
+          "products": 37,
+          "example_code": "AB437001G0",
+          "example_ingredient": "PROCATEROL HYDROCHLORIDE HEMIHYDRATE 25 MCG",
+          "members_sha256": "1fda966f85c2fc8bba4311cfabebbb0d334cfe6d3e77e8c530271319c9a2ea30"
+        },
+        {
+          "name": "METHYLEPHEDRINE",
+          "quantity": "38277242.2",
+          "atc": [
+            "R03CA91"
+          ],
+          "products": 23,
+          "example_code": "NC16650100",
+          "example_ingredient": "METHYLEPHEDRINE DL- HCL 25 MG",
+          "members_sha256": "78d02c4a9dc8ece7b31a77e6a20424e0c2129f1d09e32fdb91ac6d58cb2ae325"
+        },
+        {
+          "name": "TRIMETOQUINOL HCL",
+          "quantity": "29280509.1",
+          "atc": [
+            "R03CC09"
+          ],
+          "products": 11,
+          "example_code": "AC37378100",
+          "example_ingredient": "TRIMETOQUINOL HCL 3 MG",
+          "members_sha256": "c2c6c8e69b03f07f398e158f4e1ad12640242448ad10a87afd3de4dbe3e35e9a"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "R03D": {
+      "atc_count": 12,
+      "candidate_count": 11,
+      "top": [
+        {
+          "name": "THEOPHYLLINE",
+          "quantity": "58822924.3",
+          "atc": [
+            "R03DA04"
+          ],
+          "products": 36,
+          "example_code": "BC196241G0",
+          "example_ingredient": "THEOPHYLLINE (ANHYDROUS) 200 MG",
+          "members_sha256": "be0199b5c197f27476567b48c5767bd7ab3e10af724750dde527bbddaa28fc03"
+        },
+        {
+          "name": "MONTELUKAST (SODIUM)",
+          "quantity": "37020117.2",
+          "atc": [
+            "R03DC03"
+          ],
+          "products": 33,
+          "example_code": "BC22778100",
+          "example_ingredient": "MONTELUKAST (SODIUM) 10 MG",
+          "members_sha256": "65c2a50240c739adc37fca154cc01c1d5866c1f2e3d3c6ec515b7dea9c669e64"
+        },
+        {
+          "name": "DYPHYLLINE",
+          "quantity": "23910037.1",
+          "atc": [
+            "R03DA01"
+          ],
+          "products": 20,
+          "example_code": "NC01580100",
+          "example_ingredient": "DYPHYLLINE(=DIHYDROXYPROPYL-THEOPHYLLINE) 100 MG",
+          "members_sha256": "5f03bd9d03ab956f35c1ff2c2baf418da3bfdd72d0d6185f54477b8ef4fda9a7"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "R05C": {
+      "atc_count": 13,
+      "candidate_count": 9,
+      "top": [
+        {
+          "name": "ACETYLCYSTEINE",
+          "quantity": "266860295.3",
+          "atc": [
+            "R05CB01"
+          ],
+          "products": 51,
+          "example_code": "A037598116",
+          "example_ingredient": "ACETYLCYSTEINE 66.7 MG/GM",
+          "members_sha256": "1d65980d6c6712fd30cbfe1383b8609a9c60db2abd81f45c3a28eb1b53d3f69b"
+        },
+        {
+          "name": "AMBROXOL HYDROCHLORIDE",
+          "quantity": "174900666.3",
+          "atc": [
+            "R05CB06"
+          ],
+          "products": 83,
+          "example_code": "AB318961G0",
+          "example_ingredient": "AMBROXOL HYDROCHLORIDE 30 MG",
+          "members_sha256": "f021329a6cccab28576c41d16dae8d9cd457a852d8eb3684c154bf8fec79848d"
+        },
+        {
+          "name": "BROMHEXINE HCL",
+          "quantity": "41024273.4",
+          "atc": [
+            "R05CB02"
+          ],
+          "products": 40,
+          "example_code": "A009038100",
+          "example_ingredient": "BROMHEXINE HCL 8 MG",
+          "members_sha256": "464ed64edc0af9df40fb6ef79207571c5a8c6ec18d075efdbf5dfd9d4d6552c4"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "R05D": {
+      "atc_count": 16,
+      "candidate_count": 15,
+      "top": [
+        {
+          "name": "DEXTROMETHORPHAN",
+          "quantity": "104631971.7",
+          "atc": [
+            "R05DA09"
+          ],
+          "products": 96,
+          "example_code": "AC27528100",
+          "example_ingredient": "DEXTROMETHORPHAN HBR 30 MG",
+          "members_sha256": "6077c162ed214420de744f562108e2970127ff34c6b19769e0e5af497ca7f3e8"
+        },
+        {
+          "name": "NOSCAPINE",
+          "quantity": "68075827.4",
+          "atc": [
+            "R05DA07"
+          ],
+          "products": 37,
+          "example_code": "AC46403100",
+          "example_ingredient": "NOSCAPINE 20 MG",
+          "members_sha256": "6ece0d7e5ad404e047c89495720894061558a787b505a089f033c8cb7046b4f5"
+        },
+        {
+          "name": "BENZONATATE",
+          "quantity": "48094062.6",
+          "atc": [
+            "R05DB01"
+          ],
+          "products": 5,
+          "example_code": "AC58202100",
+          "example_ingredient": "BENZONATATE 100 MG",
+          "members_sha256": "cb1aad00c26408deeecf912003fcecdf7d0840806c5afab73c2032d8068fb9e0"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "R06A": {
+      "atc_count": 38,
+      "candidate_count": 28,
+      "top": [
+        {
+          "name": "FEXOFENADINE HYDROCHLORIDE",
+          "quantity": "165344462.0",
+          "atc": [
+            "R06AX26"
+          ],
+          "products": 33,
+          "example_code": "BC230161G0",
+          "example_ingredient": "FEXOFENADINE HYDROCHLORIDE 60 MG",
+          "members_sha256": "65d07e8af56b1f7c2e96c21ba0e4e92eca90c9b1bb8f2d8c23be3ab8c8c1c4d1"
+        },
+        {
+          "name": "LEVOCETIRIZINE DIHYDROCHLORIDE",
+          "quantity": "142758571.1",
+          "atc": [
+            "R06AE09"
+          ],
+          "products": 22,
+          "example_code": "BC23792100",
+          "example_ingredient": "LEVOCETIRIZINE DIHYDROCHLORIDE 5 MG",
+          "members_sha256": "2b30f41db85397e19c62e92760f0e77850e1290785b71cddd2512aebbbd6d528"
+        },
+        {
+          "name": "DEXCHLORPHENIRAMINE MALEATE",
+          "quantity": "77810226.6",
+          "atc": [
+            "R06AB02"
+          ],
+          "products": 11,
+          "example_code": "A027040100",
+          "example_ingredient": "DEXCHLORPHENIRAMINE MALEATE 2 MG",
+          "members_sha256": "4a63cac11e34f4e55899c709b8cf1aa51b9a431a648dde3ea26c11971ef24770"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "R07A": {
+      "atc_count": 5,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "PHOSPHOLIPIDIC FRACTION FROM PIG LUNG",
+          "quantity": "489",
+          "atc": [
+            "R07AA02"
+          ],
+          "products": 1,
+          "example_code": "BC24768410",
+          "example_ingredient": "PHOSPHOLIPIDIC FRACTION FROM PIG LUNG 80 MG/ML",
+          "members_sha256": "d9927a3584cfb120cd35075da56f11edafbbf124e9357ef02274228034caf5cd"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "S01A": {
+      "atc_count": 22,
+      "candidate_count": 14,
+      "top": [
+        {
+          "name": "SULFAMETHOXAZOLE",
+          "quantity": "3316739.6",
+          "atc": [
+            "S01AB91"
+          ],
+          "products": 26,
+          "example_code": "AC45960435",
+          "example_ingredient": "SULFAMETHOXAZOLE 40 MG/ML",
+          "members_sha256": "5b32b248e8dce1d6974db473000d1b8eff4db2a5cc2b75a4c533d021bac77a8f"
+        },
+        {
+          "name": "CHLORAMPHENICOL",
+          "quantity": "1348787.5",
+          "atc": [
+            "S01AA01"
+          ],
+          "products": 14,
+          "example_code": "AC44483421",
+          "example_ingredient": "CHLORAMPHENICOL 2.5 MG/ML",
+          "members_sha256": "0acc7f23ca5c26f874891278c2d20565586b0f033cb7363c637ec56d88f9e906"
+        },
+        {
+          "name": "ERYTHROMYCIN",
+          "quantity": "1011876.6",
+          "atc": [
+            "S01AA17"
+          ],
+          "products": 5,
+          "example_code": "AC47370417",
+          "example_ingredient": "ERYTHROMYCIN BASE 5 MG/GM",
+          "members_sha256": "4bf46d725a17aade282197b6f33ae733236beb4ee1c473c3cb3d8d0a6e30196f"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "S01B": {
+      "atc_count": 9,
+      "candidate_count": 9,
+      "top": [
+        {
+          "name": "FLUOROMETHOLONE",
+          "quantity": "4015330.5",
+          "atc": [
+            "S01BA07"
+          ],
+          "products": 34,
+          "example_code": "AC44167421",
+          "example_ingredient": "FLUOROMETHOLONE 1 MG/ML",
+          "members_sha256": "b38e1958683b2a36c1e72ae09917bb5b5fcb3248211d9e359d4475fd906a3fe1"
+        },
+        {
+          "name": "BETAMETHASONE SODIUM PHOSPHATE",
+          "quantity": "1557895.1",
+          "atc": [
+            "S01BA06"
+          ],
+          "products": 5,
+          "example_code": "AC36654477",
+          "example_ingredient": "BETAMETHASONE DISODIUM PHOSPHATE 1 MG/ML",
+          "members_sha256": "8ca2ac6e2ac143d7cad7b350f5865b87142ec4d9a4dfede7d19836ff7aebdb7e"
+        },
+        {
+          "name": "PREDNISOLONE ACETATE",
+          "quantity": "459250.8",
+          "atc": [
+            "S01BA04"
+          ],
+          "products": 6,
+          "example_code": "BC18654421",
+          "example_ingredient": "PREDNISOLONE ACETATE 10 MG/ML",
+          "members_sha256": "c54340497b3c7f326eae131b695cebdbd8136e815ecb56394aeddbfdc6c63af4"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "S01E": {
+      "atc_count": 23,
+      "candidate_count": 18,
+      "top": [
+        {
+          "name": "ACETAZOLAMIDE",
+          "quantity": "4212634.3",
+          "atc": [
+            "S01EC01"
+          ],
+          "products": 10,
+          "example_code": "NC07548100",
+          "example_ingredient": "ACETAZOLAMIDE 250 MG",
+          "members_sha256": "deb67e2a77ad2b771e1403a8e6edee5c8766720d96e51dfc24168c8002e184eb"
+        },
+        {
+          "name": "BIMATOPROST",
+          "quantity": "3703858.9",
+          "atc": [
+            "S01EE03"
+          ],
+          "products": 3,
+          "example_code": "BC262604CR",
+          "example_ingredient": "BIMATOPROST .3 MG/ML",
+          "members_sha256": "6ebb9bccbd984f1af1a4fb07ac92c706f0c7afb403e5675f77cdb9618ec8d0b3"
+        },
+        {
+          "name": "NEOSTIGMINE METHYLSULFATE",
+          "quantity": "3547557.0",
+          "atc": [
+            "S01EB06"
+          ],
+          "products": 21,
+          "example_code": "AC29343429",
+          "example_ingredient": "NEOSTIGMINE METHYLSULFATE .1 MG/ML",
+          "members_sha256": "d4ee94889075b5a06821ef91ff241a84b7fbe8328cb0804ebb3a80d7b1b0d47d"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "S01F": {
+      "atc_count": 4,
+      "candidate_count": 3,
+      "top": [
+        {
+          "name": "ATROPINE",
+          "quantity": "2921516.7",
+          "atc": [
+            "S01FA01"
+          ],
+          "products": 46,
+          "example_code": "AC47473421",
+          "example_ingredient": "ATROPINE SULFATE 1.25 MG/ML",
+          "members_sha256": "ad8a4bd35aefa324c6acaf3b6ef17fd23a75aa92303ab35f239546ccd20cf8c7"
+        },
+        {
+          "name": "TROPICAMIDE",
+          "quantity": "620071.0",
+          "atc": [
+            "S01FA06"
+          ],
+          "products": 13,
+          "example_code": "AC47291421",
+          "example_ingredient": "TROPICAMIDE 5 MG/ML",
+          "members_sha256": "f73c63a074ccef981b3fd21d5d52a140cf31866f4031270daad3e61cce44f79e"
+        },
+        {
+          "name": "PHENYLEPHRINE HCL",
+          "quantity": "3134",
+          "atc": [
+            "S01FB01"
+          ],
+          "products": 2,
+          "example_code": "AC30859421",
+          "example_ingredient": "PHENYLEPHRINE HCL 100 MG/ML",
+          "members_sha256": "8a0536913bee7e8ae65a99bc10dba933ea90f359057c8ac1e9f2b0360ddad18e"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "S01G": {
+      "atc_count": 6,
+      "candidate_count": 5,
+      "top": [
+        {
+          "name": "CROMOLYN SODIUM(=SODIUM CROMOGLYCATE)",
+          "quantity": "1025333.2",
+          "atc": [
+            "S01GX01"
+          ],
+          "products": 13,
+          "example_code": "AC39964477",
+          "example_ingredient": "CROMOLYN SODIUM(=SODIUM CROMOGLYCATE) 20 MG/ML",
+          "members_sha256": "4aab55d1507158577ab71018cb1b550f2c3b1b5b29fefea89f0e6b3634ceaaea"
+        },
+        {
+          "name": "KETOTIFEN",
+          "quantity": "829441.6",
+          "atc": [
+            "S01GX08"
+          ],
+          "products": 6,
+          "example_code": "AC48927421",
+          "example_ingredient": "KETOTIFEN .25 MG/ML",
+          "members_sha256": "e5f4e85d4ca0b6f5f54e098dbe9f695cbfbc4cee2d225343efc6f9f0e4bea93e"
+        },
+        {
+          "name": "EMEDASTINE (AS DIFUMARATE)",
+          "quantity": "524190",
+          "atc": [
+            "S01GX06"
+          ],
+          "products": 3,
+          "example_code": "AC57881421",
+          "example_ingredient": "EMEDASTINE (AS DIFUMARATE) .5 MG/ML",
+          "members_sha256": "856df61e000b5db570590e3300ff95dc0e021ee1d7e14f80a46b603e388b55b1"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "S01H": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "BENOXINATE",
+          "quantity": "116705.5",
+          "atc": [
+            "S01HA02"
+          ],
+          "products": 3,
+          "example_code": "BC04405421",
+          "example_ingredient": "BENOXINATE HCL .5 MG/ML",
+          "members_sha256": "4fc23edce83a1a9a4ffcabd5ff7fef7c4d274d73c5eafe003b4fdec3277b8fa0"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "S01K": {
+      "atc_count": 3,
+      "candidate_count": 0,
+      "top": [],
+      "tie_at_cutoff": false
+    },
+    "S01L": {
+      "atc_count": 4,
+      "candidate_count": 4,
+      "top": [
+        {
+          "name": "AFLIBERCEPT",
+          "quantity": "62514.2",
+          "atc": [
+            "S01LA05"
+          ],
+          "products": 3,
+          "example_code": "KC00936248",
+          "example_ingredient": "AFLIBERCEPT 40 MG/ML",
+          "members_sha256": "eca88688fd194be245d544ba520fcb63aa31771b383e2fae9d94c854b4674302"
+        },
+        {
+          "name": "FARICIMAB",
+          "quantity": "26524",
+          "atc": [
+            "S01LA09"
+          ],
+          "products": 1,
+          "example_code": "KC01214248",
+          "example_ingredient": "FARICIMAB 6 MG",
+          "members_sha256": "5d5f4a2255b9204bd91c32b3958bafd89317650d26f30ffbc84cc5e09c0bc46e"
+        },
+        {
+          "name": "RANIBIZUMAB",
+          "quantity": "6848",
+          "atc": [
+            "S01LA04"
+          ],
+          "products": 2,
+          "example_code": "KC00990288",
+          "example_ingredient": "RANIBIZUMAB 10 MG/ML",
+          "members_sha256": "3f14377c5bc813b97b6dc0e115b1ec0c49bd061f7584e9cae9657f51cc0abe23"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "S01X": {
+      "atc_count": 12,
+      "candidate_count": 8,
+      "top": [
+        {
+          "name": "CARBOMER (=CARBOPOL=CARBOXYPOLYMETHYLENE)",
+          "quantity": "2257701.3",
+          "atc": [
+            "S01XA20",
+            "S01XA93"
+          ],
+          "products": 14,
+          "example_code": "BC21277429",
+          "example_ingredient": "CARBOMER (=CARBOPOL=CARBOXYPOLYMETHYLENE) 2 MG/GM",
+          "members_sha256": "a21e4782a52edfdf43fed876a98c66d8ba69d76388e6f5a79d68302134ebdbae"
+        },
+        {
+          "name": "HYPROMELLOSE (=HYDROXYPROPYLMETHYLCELLULOSE)",
+          "quantity": "1928772.5",
+          "atc": [
+            "S01XA20"
+          ],
+          "products": 2,
+          "example_code": "B020735429",
+          "example_ingredient": "HYPROMELLOSE (=HYDROXYPROPYLMETHYLCELLULOSE) 3.2 MG/ML",
+          "members_sha256": "586cfc5da1a88351d57c166484ef2acd8dbfe56dae9f4d083b35f056e7e1ae2c"
+        },
+        {
+          "name": "CYANOCOBALAMIN (=VIT B12)",
+          "quantity": "1628149.2",
+          "atc": [
+            "S01XA98"
+          ],
+          "products": 3,
+          "example_code": "B001973421",
+          "example_ingredient": "CYANOCOBALAMIN (=VIT B12) .2 MG/ML",
+          "members_sha256": "845dd88a14f32e5e7e1ab49dc27a91aeb9e5eede65dbdfeda02f704581d73989"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "S02A": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "OFLOXACIN",
+          "quantity": "380270.0",
+          "atc": [
+            "S02AA16"
+          ],
+          "products": 4,
+          "example_code": "AC47116421",
+          "example_ingredient": "OFLOXACIN 3 MG/ML",
+          "members_sha256": "51111f7464c244a18400466b9cd3a872bf5576f001fab4ef8b8ebdae6ca23e2a"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "V01A": {
+      "atc_count": 2,
+      "candidate_count": 0,
+      "top": [],
+      "tie_at_cutoff": false
+    },
+    "V03A": {
+      "atc_count": 21,
+      "candidate_count": 21,
+      "top": [
+        {
+          "name": "CALCIUM ACETATE",
+          "quantity": "37155771.0",
+          "atc": [
+            "V03AE07"
+          ],
+          "products": 17,
+          "example_code": "AC367941G0",
+          "example_ingredient": "CALCIUM ACETATE 667 MG",
+          "members_sha256": "a1c1415132c8bf3a2366b0664d8ee654005e686478a72371a919043db23b4619"
+        },
+        {
+          "name": "POLYSTYRENE SULFONATE (CALCIUM) 9 ％",
+          "quantity": "8627967.6",
+          "atc": [
+            "V03AE01"
+          ],
+          "products": 2,
+          "example_code": "BC13086121",
+          "example_ingredient": "POLYSTYRENE SULFONATE (CALCIUM) 9 ％",
+          "members_sha256": "e841ef312b5bf9141c4472433c164423d35eb88ca7ad49d6ab340377d6a6ac4f"
+        },
+        {
+          "name": "LEUCOVORIN CALCIUM",
+          "quantity": "5837083.4",
+          "atc": [
+            "V03AF03"
+          ],
+          "products": 7,
+          "example_code": "AC44248100",
+          "example_ingredient": "FOLINATE (CALCIUM)=LEUCOVORIN(CALCIUM) 15 MG",
+          "members_sha256": "0f78456b295a45103ac136f09fe301e8aaa97a28bd48207a75cf9e01dee25417"
+        }
+      ],
+      "tie_at_cutoff": false
+    },
+    "V04C": {
+      "atc_count": 1,
+      "candidate_count": 0,
+      "top": [],
+      "tie_at_cutoff": false
+    },
+    "V10X": {
+      "atc_count": 1,
+      "candidate_count": 1,
+      "top": [
+        {
+          "name": "RADIUM-223 CHLORIDE",
+          "quantity": "2244",
+          "atc": [
+            "V10XX03"
+          ],
+          "products": 1,
+          "example_code": "BR00091223",
+          "example_ingredient": "RADIUM-223 CHLORIDE 1100 KBQ/ML",
+          "members_sha256": "046f4a4760ed6cd59af7abd74a6a5fc45f74567ceaf780174c79d1ac7a4453f1"
+        }
+      ],
+      "tie_at_cutoff": false
+    }
+  }
+}
