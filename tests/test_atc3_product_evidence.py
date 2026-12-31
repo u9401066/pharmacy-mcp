@@ -1454,3 +1454,62 @@ def test_s19_glucagon_routes_are_indication_specific():
         studies = row["route_screen"]["studies"]
         assert studies["24868146"]["status"] == status
         assert studies["15470330"]["status"] == "unknown"
+
+
+def test_s20_separate_visual_inspection_from_approved_label_and_product_claims():
+    _, path, review = M["locations"]("s20b")
+    cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
+    if cache:
+        assert M["capture"](Path(cache), "s20b") == M["read"](path)
+    doc = M["read"](review)
+    index, notes = M["extend_review"](doc, Path(cache) if cache else None, "s20b")
+    assert index["snapshot"] == load_graph("20261231-s20b").snapshot
+    assert len(notes["seats"]) == 198
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 257
+    assert sum(len(v["captures"]) for v in index["records"].values()) == 198
+    product = M["lookup"]("BC24027100")
+    assert product["source_followups"].keys() == {"acetaminophen", "rifampin"}
+    for follow in product["source_followups"].values():
+        assert (
+            follow["status"] == "unresolved"
+            and follow["fulltext_request"]["response"] == "access_notice"
+        )
+        if directory := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            pid = follow["original"]
+            assert (
+                M["fulltext_receipt"](
+                    Path(directory) / "review" / f"full-{pid}.json", pid
+                )
+                == follow["fulltext_request"]
+            )
+    assert product["pairs"]["acetaminophen"]["status"] == "source_difference"
+    assert product["pairs"]["rifampin"]["status"] == "source_difference"
+    assert product["withheld"]["simvastatin"]["pmids"] == ["14612892"]
+    assert (
+        product["withheld_access"]["simvastatin"]["14612892"][0]["pmcid"]
+        == "PMC2394453"
+    )
+    assert product["route_screen"]["studies"]["21219400"]["status"] == "unknown"
+    assert (
+        notes["seats"]["G04C-1"]["pairs"]["paroxetine"]["status"]
+        == "different_conditions"
+    )
+    ox = M["lookup"]("AC33873229")
+    assert (
+        ox["approved_label_version"] is None
+        and not ox["clinical_transfer"]
+        and not ox["pairs"]
+    )
+    assert len(ox["route_screen"]["visual_pages"]) == 2
+    assert ox["route_screen"]["studies"]["19741494"]["status"] == "unknown"
+    row = index["records"]["H01B-2"]
+    partners = {
+        "calcium chloride": ["25935422"],
+        "phenylephrine": ["19741494"],
+        "dexmedetomidine": ["35524415"],
+    }
+    for field in ["visual_pages", "source_sha256s"]:
+        screen = deepcopy(doc["route_screens"]["H01B-2"])
+        screen[field].pop()
+        with pytest.raises(ValueError):
+            M["screen_routes"](row, "injection", partners, screen)

@@ -1,0 +1,181 @@
+{
+  "index_sha256": "c93895d616c3831b9a4b832c68b021ca1890e18efe052c6658d8c3d225fd297f",
+  "prior_sha256": "38027c621d10c1fc2e7e5c1a64e52937fc15eac7004d655534812bae1364ce3c",
+  "seats": {
+    "G04C-1": {
+      "code": "BC25413100",
+      "permit": "衛署藥輸字第025413號",
+      "form": "持續性藥效膜衣錠",
+      "ingredient": "TAMSULOSIN HCL .4 MG",
+      "route": "oral",
+      "next_step": "查第二組 ketoconazole 的試驗製劑鹽型及本品膜衣錠原始引文。",
+      "locator": "7",
+      "sha256": "f224c513b978ac2f9dc028c88994b5e37aef250e392be99aa417d51b813f7d8f",
+      "section_sha256": "dcb9896a4c771e4cb2e00ea2e8149bf0331dda246127064ec672f642929083c4",
+      "pairs": {
+        "paroxetine": {
+          "pmid": "21496064",
+          "pmids": [
+            "21496064"
+          ],
+          "status": "different_conditions",
+          "limits": "第 7 節的峰值及 AUC 分別增為 1.3、1.6 倍。摘要明載 0.4 mg 鹽酸鹽膠囊，對應 1.34、1.64 倍。限 CYP2D6 廣泛代謝男性，不確認膜衣錠有同樣變化。",
+          "locator": "7",
+          "section_sha256": "dcb9896a4c771e4cb2e00ea2e8149bf0331dda246127064ec672f642929083c4"
+        }
+      },
+      "ingredient_review": {
+        "registered": [
+          "TAMSULOSIN HYDROCHLORIDE"
+        ],
+        "section_sha256": "955f385f122e26533f456076ffcb39021892239d48ce0c01bff40bf6e9c01351",
+        "administration_sha256": "90b1af719891b7fdab155af6995a5c765fbc0e8a56a73b5b79d131fe7fb60315",
+        "basis": "第 1、3 節明載每粒持續性藥效膜衣錠含 tamsulosin hydrochloride 0.4 mg，對應健保 HCL .4 MG。維持登記欄位差異。"
+      }
+    },
+    "L01E-1": {
+      "code": "BC24027100",
+      "permit": "衛署藥輸字第024027號",
+      "form": "膜衣錠",
+      "ingredient": "IMATINIB MESYLATE 100 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "0012f0fcc48f462a312a106121cb5b3c5ec6555b3c1a59a18de0eeee7b4c81da",
+      "section_sha256": "cd7ca12075eaf1746aba919beef3bc4d78aa16f20822d609813614ef61924b3a",
+      "pairs": {
+        "acetaminophen": {
+          "pmid": "21219400",
+          "pmids": [
+            "21219400"
+          ],
+          "status": "source_difference",
+          "limits": "仿單第 7 節記載 imatinib 400 mg 連續八天。原摘要為第 2 至 8 天每日給藥，兩處均於第 8 天給 acetaminophen 1000 mg。未明確核對同一試驗，保留日數差異，不推論長期肝臟安全。",
+          "locator": "7",
+          "section_sha256": "cd7ca12075eaf1746aba919beef3bc4d78aa16f20822d609813614ef61924b3a"
+        },
+        "rifampin": {
+          "pmid": "14605865",
+          "pmids": [
+            "14605865"
+          ],
+          "status": "source_difference",
+          "limits": "母藥峰值、24 小時及外推 AUC 各降 54%、68%、74%。仿單口服清除率記作增加 3.8 倍，摘要為增加 385%。不自行改寫為最終比值。CGP74588 終點另列。",
+          "locator": "7",
+          "section_sha256": "cd7ca12075eaf1746aba919beef3bc4d78aa16f20822d609813614ef61924b3a"
+        },
+        "ketoconazole": {
+          "pmid": "15138710",
+          "pmids": [
+            "15138710"
+          ],
+          "status": "direction_only",
+          "limits": "仿單與健康人單次低劑量研究同列母藥峰值升 26%、AUC 升 40%。代謝物變化不可套用母藥。",
+          "locator": "7",
+          "section_sha256": "cd7ca12075eaf1746aba919beef3bc4d78aa16f20822d609813614ef61924b3a"
+        }
+      },
+      "withheld": {
+        "simvastatin": {
+          "status": "unresolved",
+          "pmids": [
+            "14612892"
+          ],
+          "reason": "仿單與摘要結果為 AUC 3.5 倍，正文討論約 3 倍。表 2 的兩組平均不能取代個別比值。",
+          "next_step": "查原分析的彙總方法與勘誤。",
+          "section_sha256": "cd7ca12075eaf1746aba919beef3bc4d78aa16f20822d609813614ef61924b3a"
+        }
+      }
+    },
+    "H01B-2": {
+      "route": "injection",
+      "next_step": "兩份 PDF 第 1 頁可見相同證號與 10 IU/mL，第一份列 0.5、1 mL，第二份列 1 mL。文字層不足，未確認核准版次，查用法、速率及併藥原始引文。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "G04C-1": {
+      "code": "BC25413100",
+      "source_sha256s": [
+        "f224c513b978ac2f9dc028c88994b5e37aef250e392be99aa417d51b813f7d8f"
+      ],
+      "studies": {
+        "21496064": {
+          "route": "oral",
+          "basis": "paroxetine 組明載口服 0.4 mg 膠囊。"
+        },
+        "24755125": {
+          "route": "oral",
+          "basis": "口服調釋膠囊 0.4 mg，兩臂分開。"
+        },
+        "25465944": {
+          "route": "oral",
+          "basis": "緩釋膠囊 0.2 mg，與本品規格不同。"
+        }
+      }
+    },
+    "L01E-1": {
+      "code": "BC24027100",
+      "source_sha256s": [
+        "0012f0fcc48f462a312a106121cb5b3c5ec6555b3c1a59a18de0eeee7b4c81da"
+      ],
+      "studies": {
+        "14605865": {
+          "route": "oral",
+          "basis": "兩期口服 imatinib 400 mg。"
+        },
+        "15138710": {
+          "route": "oral",
+          "basis": "單次口服 imatinib 200 mg。"
+        },
+        "21219400": {
+          "route": "unknown",
+          "basis": "摘要明載口服 acetaminophen，未明載 imatinib 途徑。"
+        }
+      }
+    },
+    "H01B-2": {
+      "code": "AC33873229",
+      "source_sha256s": [
+        "d868efa08f19156913d68a81a91c57ab2eee13a77df2f35c101d3b50706d2cd3",
+        "2c259c59d14dff127e6e031470cd4cf162f0fd9a944964ad75801172df02103e"
+      ],
+      "studies": {
+        "35524415": {
+          "route": "intravenous",
+          "basis": "娩出後快速靜脈輸注。"
+        },
+        "19741494": {
+          "route": "unknown",
+          "basis": "20 人亞組未明示 oxytocin 給藥途徑。"
+        },
+        "25935422": {
+          "route": "intravenous",
+          "basis": "臍帶夾閉後立即靜脈給藥。"
+        }
+      },
+      "visual_pages": [
+        {
+          "page": 1,
+          "locator": "用法用量 2、3 及注意事項 2",
+          "sha256": "d868efa08f19156913d68a81a91c57ab2eee13a77df2f35c101d3b50706d2cd3"
+        },
+        {
+          "page": 1,
+          "locator": "用法用量 2、3 及注意事項 2",
+          "sha256": "2c259c59d14dff127e6e031470cd4cf162f0fd9a944964ad75801172df02103e"
+        }
+      ],
+      "indication_routes": {
+        "general_administration": [
+          "subcutaneous",
+          "intramuscular",
+          "intravenous"
+        ],
+        "labor_induction_or_augmentation": [
+          "intravenous"
+        ]
+      }
+    }
+  }
+}

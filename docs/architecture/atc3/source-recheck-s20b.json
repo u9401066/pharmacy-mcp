@@ -1,0 +1,38 @@
+{
+  "review_sha256": "e11cfb27d671a185768ea675518bd22a0d0a693f9d432aa2c282faf7ab59ab25",
+  "receipts_sha256": "aa50111fea94a1234b13318d2ab70bf9186a3e71efd779a6a81f4db7f30499a4",
+  "snapshot": "70d297c846098c816515d3636e821217fabc3b7a1963435b36f5d16da789d699",
+  "patch_sha256": "57f0b0ee513b3dcdda60030dd54c97cd32747c58847245b02c6178bbb160788e",
+  "seats": {
+    "L01E-1": {
+      "rifampin": {
+        "original": "14605865",
+        "search": "s20-imatinib-mesylate",
+        "reviewed": {
+          "14605865": "abstract"
+        },
+        "fulltext_request": {
+          "sha256": "365ed7d648659fc3727231d470c718dcb3e6f931866dac58f7fc8faf122a3398",
+          "response": "access_notice"
+        },
+        "status": "unresolved",
+        "limits": "母藥峰值、24 小時及外推 AUC 各降 54%、68%、74%。仿單口服清除率記作增加 3.8 倍，摘要為增加 385%。不自行改寫為最終比值。CGP74588 終點另列。",
+        "next_step": "核對清除率增加量、相對基準與 90% 信賴區間，查仿單引用原表。"
+      },
+      "acetaminophen": {
+        "original": "21219400",
+        "search": "s20-imatinib-mesylate",
+        "reviewed": {
+          "21219400": "abstract"
+        },
+        "fulltext_request": {
+          "sha256": "1cea3c31fe282db6a8d2973857e67a484ba0059ec5a88800198fa2ccdb7aae7f",
+          "response": "access_notice"
+        },
+        "status": "unresolved",
+        "limits": "仿單第 7 節記載 imatinib 400 mg 連續八天。原摘要為第 2 至 8 天每日給藥，兩處均於第 8 天給 acetaminophen 1000 mg。未明確核對同一試驗，保留日數差異，不推論長期肝臟安全。",
+        "next_step": "核對研究日與給藥日數、仿單引用版本及各分析區間。"
+      }
+    }
+  }
+}

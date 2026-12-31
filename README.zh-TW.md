@@ -18,14 +18,14 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 [台灣用藥量調查](docs/atc3.md)以 2025 全年含包裹支付的申報量排序，保留 188 個 ATC 第三級與 459 個候選席次，缺額另列。 C10A 首批核讀 9 篇 PubMed 摘要，加入 10 組可查詢配對。 A10B 與 C01A 另增 12 對，保留 digoxin 峰值矛盾。
 [代表品項核對](docs/architecture/atc3/identity-114.json)查得 440 個唯一證號對照，428 席有仿單連結，仍須確認版本與適用性。
-[最新文獻追蹤](docs/architecture/atc3/progress-114-s19b.json)新增 14 對與 12 篇文獻，另補兩組既有配對。查 sulfamethoxazole 與 fluconazole，`study_condition` 分列母藥與代謝物，標示研究明載的背景用藥。436 個不同名稱中 419 個有檢索線索，180 個有至少三位研究夥伴，對應 459 席中的 195 席。額外 10 個高風險成分也都達到三位研究夥伴。產品適用性待核。僅取給付價大於零時有 19 類排序或名單改變。
-[逐席待查清單](docs/architecture/atc3/triage-114-s19b.json)涵蓋其餘 264 席，另[逐一回查十一個只差一位夥伴的成分](docs/architecture/atc3/last-partner-s19b.json)，區分可讀摘要、待取摘要、待查成分名稱及其他來源。候選文獻不計入研究涵蓋率。
+[最新文獻追蹤](docs/architecture/atc3/progress-114-s20b.json)新增 6 對與 6 篇文獻。Imatinib mesylate、tamsulosin HCl、oxytocin 各有三位研究夥伴。另查 imatinib mesylate 與 simvastatin 可見同篇摘要與正文 AUC 倍數差異，這一對暫不計分。436 個不同名稱中 419 個有檢索線索，183 個有至少三位研究夥伴，對應 459 席中的 198 席。額外 10 個高風險成分也都達到三位研究夥伴。產品適用性待核。僅取給付價大於零時有 19 類排序或名單改變。
+[逐席待查清單](docs/architecture/atc3/triage-114-s20b.json)涵蓋其餘 261 席，另[逐一回查十個只差一位夥伴的成分](docs/architecture/atc3/last-partner-s20b.json)，區分可讀摘要、待取摘要、待查成分名稱及其他來源。[跨批閱讀清單](docs/architecture/atc3/sweep-114-s20b.json)以 PMID 去重，隔離收件內容差異。候選文獻不計入研究涵蓋率。
 
 執行 `python scripts/atc3_product_evidence.py names` 可重播 [459 席名稱稽核](docs/architecture/atc3/name-audit-114.json)。用 `lookup AC13985209` 可查 testosterone 與肌注酯型的差異。成分文字相同也無法證明臨床可替代。
 
 [19 席藥證回查](docs/architecture/atc3/registry-114-s13b.json)新增一筆唯一通關對照，合計 441/459。用 `python scripts/atc3_product_evidence.py lookup BR00091223` 查含 R 的識別碼，或 `lookup BC26421100` 查同名 oxycodone 膠囊。候選仿單的 17 組提及不計入產品對照或研究涵蓋率。
 
-開發環境可用 `python scripts/atc3_product_evidence.py lookup BC21914100` 按健保碼[對照台灣仿單及研究](docs/atc3.md)。現有 195 席，194 份仿單收件（其中 14 份 PDF 無文字、4 份證號未核實）、253 項對照。`lookup KC00735209` 可依用途分辨 glucagon 的注射途徑。`lookup AC47473421` 可見五篇血管內給藥研究與 atropine 點眼液的途徑差異。`lookup BC27086100` 可區分複方註腳與獨立藥動試驗。`lookup AC46989100` 可查 cimetidine 和 ketoconazole 的兩組未解差異。`lookup BC248774FK` 可查鼻噴劑暫停採用肺部吸入研究的原因。排除 23 項未解來源差異後，31 席有至少三項對照。`lookup BC23986100` 可查新研究使既有配對重新列為待查的原因。`lookup BC22712221` 可查化療輸注順序與 verapamil 的途徑差異。`lookup AB47516100` 可查兩藥相隔兩小時、先後順序卻相反的實例。`lookup BC25289209` 可查注射劑已核對與暫停的研究，`lookup BB26414100` 可查死亡事件歸因差異。`lookup A024390100` 可查已註銷藥證的停止理由。`lookup BC26536100` 可查跨兩節的五項研究，`lookup BC25021100` 可查製劑未確認的停止理由。`lookup BC23346329` 可見 tacrolimus 軟膏的途徑限制。`lookup BC26968100` 可見只在藥物動力學章節找到的五組對照。另用 `lookup AC373441G0` 可查 aspirin 與 methotrexate 的兩項未解研究，未認定臨床適用性。
+開發環境可用 `python scripts/atc3_product_evidence.py lookup BC21914100` 按健保碼[對照台灣仿單及研究](docs/atc3.md)。現有 198 席，198 份仿單收件（其中 15 份 PDF 無文字、5 份未能從文字核實證號）、257 項對照。`lookup KC00735209` 可依用途分辨 glucagon 的注射途徑。`lookup AC47473421` 可見五篇血管內給藥研究與 atropine 點眼液的途徑差異。`lookup BC27086100` 可區分複方註腳與獨立藥動試驗。`lookup AC46989100` 可查 cimetidine 和 ketoconazole 的兩組未解差異。`lookup BC248774FK` 可查鼻噴劑暫停採用肺部吸入研究的原因。排除 25 項未解來源差異後，31 席有至少三項對照。`lookup BC23986100` 可查新研究使既有配對重新列為待查的原因。`lookup BC22712221` 可查化療輸注順序與 verapamil 的途徑差異。`lookup AB47516100` 可查兩藥相隔兩小時、先後順序卻相反的實例。`lookup BC25289209` 可查注射劑已核對與暫停的研究，`lookup BB26414100` 可查死亡事件歸因差異。`lookup A024390100` 可查已註銷藥證的停止理由。`lookup BC26536100` 可查跨兩節的五項研究，`lookup BC25021100` 可查製劑未確認的停止理由。`lookup BC23346329` 可見 tacrolimus 軟膏的途徑限制。`lookup BC26968100` 可見只在藥物動力學章節找到的五組對照。另用 `lookup AC373441G0` 可查 aspirin 與 methotrexate 的兩項未解研究，未認定臨床適用性。
 
 [證據與模擬交班](docs/simulation-handoff.md)示範如何從原始研究回答交互作用問題，以及何時才需要重播合成模型或引用 Lean 4 定理。宿主已平行執行兩筆合成 PK 查詢，8 個濃度值均在工程容差內。另提供離線重播與反例。
 

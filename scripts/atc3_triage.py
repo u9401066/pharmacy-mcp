@@ -1,6 +1,7 @@
 """Queue co-mentions from verified PubMed receipts without changing DDI evidence."""
 
 import argparse
+import hashlib
 import json
 import re
 import runpy
@@ -93,7 +94,7 @@ def verified_articles(receipt, cache):
     return items
 
 
-def queue(patch_path, cache):
+def verified_cohort(patch_path):
     base = ROOT / "progress-114.json"
     screen = ROOT / "screen-114.json"
     follow = ROOT / "follow-114.json"
@@ -126,6 +127,13 @@ def queue(patch_path, cache):
         or len(seats) != patch["counts"]["seats"]["n"]
     ):
         raise ValueError("Changed denominator")
+    return patch, evidence, names
+
+
+def queue(patch_path, cache):
+    patch, evidence, names = verified_cohort(patch_path)
+    receipts = read(ROOT / "screen-114.json")
+    retries = read(ROOT / "follow-114.json")
     pattern = matcher(evidence)
     records = {}
     totals = Counter()
@@ -164,7 +172,10 @@ def queue(patch_path, cache):
             "candidates": dict(sorted(found.items())),
         }
     pending = sum(totals.values())
-    if pending + patch["counts"]["seats"]["after"]["at_least_3"] != len(seats):
+    if (
+        pending + patch["counts"]["seats"]["after"]["at_least_3"]
+        != patch["counts"]["seats"]["n"]
+    ):
         raise ValueError("Incomplete queue")
     return {
         "scope": "reading_leads_only",
@@ -175,6 +186,104 @@ def queue(patch_path, cache):
         "names": len(records),
         "seats_by_action": dict(sorted(totals.items())),
         "records": records,
+    }
+
+
+def pooled_articles(paths, cache):
+    """Read each distinct search after verifying its capture hash. Never merge different versions of a PMID."""
+    articles = {}
+    sources = defaultdict(lambda: defaultdict(list))
+    seen = {}
+    count = 0
+    for path in sorted(paths):
+        for receipt in read(path).values():
+            code = receipt["id"]
+            if code in seen:
+                if receipt != {**seen[code], "name": receipt["name"]}:
+                    raise ValueError("Changed receipt for the same search")
+                continue
+            seen[code] = receipt
+            for article in verified_articles(receipt, cache):
+                count += 1
+                pid = article["pmid"]
+                material = [
+                    article.get(k)
+                    for k in ("title", "abstract", "publication_types", "mesh_terms")
+                ]
+                digest = hashlib.sha256(
+                    json.dumps(material, sort_keys=True).encode()
+                ).hexdigest()
+                sources[pid][digest].append(code)
+                articles.setdefault(pid, article)
+    conflicts = {
+        p: dict(versions)
+        for p, versions in sorted(sources.items())
+        if len(versions) > 1
+    }
+    return (
+        articles,
+        sources,
+        conflicts,
+        {
+            "searches": len(seen),
+            "hits": count,
+            "pmids": len(articles),
+            "version_conflicts": len(conflicts),
+        },
+    )
+
+
+def sweep(patch_path, cache, paths):
+    """Look across searches for unreviewed pairs. A candidate never changes the denominator."""
+    patch, evidence, names = verified_cohort(patch_path)
+    files = {path.name: sha(path) for path in paths}
+    if not files or len(files) != len(paths):
+        raise ValueError("Need distinct receipt files")
+    articles, sources, conflicts, counts = pooled_articles(paths, cache)
+    pending = {
+        name.casefold(): name for name in names if len(evidence[name]["after"]) < 3
+    }
+    focus = (
+        matcher({n: {"after": {}, "held": {}} for n in pending}) if pending else None
+    )
+    pattern = matcher(evidence)
+    candidates = []
+    for pid, article in articles.items():
+        if pid in conflicts or not focus:
+            continue
+        fields = [(article.get(k) or "").casefold() for k in ("title", "abstract")]
+        possible = {word for field in fields for word in focus.findall(field)}
+        if not possible:
+            continue
+        pairs = {}
+        for term in sorted(possible):
+            name = pending[term]
+            row = evidence[name]
+            for partner, kind in leads(term, row, article, pattern).items():
+                pairs.setdefault(name, {})[partner] = kind
+        if pairs:
+            candidates.append(
+                {
+                    "pmid": pid,
+                    "searches": sorted(next(iter(sources[pid].values()))),
+                    "needed": min(3 - len(evidence[name]["after"]) for name in pairs),
+                    "pairs": {n: dict(sorted(d.items())) for n, d in pairs.items()},
+                }
+            )
+    candidates.sort(key=lambda x: (x["needed"], -len(x["pairs"]), x["pmid"]))
+    return {
+        "scope": "reading_leads_only",
+        "through": patch["through"],
+        "snapshot": patch["snapshot"],
+        "patch_sha256": sha(patch_path),
+        "receipts": dict(sorted(files.items())),
+        "counts": {
+            **counts,
+            "candidate_pmids": len(candidates),
+            "candidate_names": len({n for c in candidates for n in c["pairs"]}),
+        },
+        "conflicts": conflicts,
+        "candidates": candidates,
     }
 
 
@@ -234,6 +343,13 @@ if __name__ == "__main__":
     parser.add_argument(
         "--last-partner", nargs=3, type=Path, metavar=("PRIOR", "RECEIPTS", "NOTES")
     )
+    parser.add_argument(
+        "--sweep",
+        nargs="+",
+        type=Path,
+        metavar="RECEIPTS",
+        help="Pool verified receipts across all still-open names",
+    )
     args = parser.parse_args()
     if args.last_partner:
         prior, receipts, notes = args.last_partner
@@ -243,7 +359,11 @@ if __name__ == "__main__":
                 ensure_ascii=False,
             )
         )
-    report = queue(args.patch, args.cache)
+    report = (
+        sweep(args.patch, args.cache, args.sweep)
+        if args.sweep
+        else queue(args.patch, args.cache)
+    )
     with args.output.open("x", encoding="utf8") as stream:
         print(json.dumps(report, ensure_ascii=False, indent=2), file=stream)
-    print(report["seats_by_action"])
+    print(report["counts"] if args.sweep else report["seats_by_action"])

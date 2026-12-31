@@ -358,3 +358,65 @@ def test_s19_recheck_eleven_names_and_leave_ten_open():
     doc["records"]["SULFAMETHOXAZOLE"]["added"] = ["rifabutin"]
     with pytest.raises(ValueError):
         M["last_partner"](*paths, doc)
+
+
+def test_s20_pool_across_queries_without_promoting_mentions():
+    patch = ROOT / "progress-114-s20b.json"
+    report = M["read"](ROOT / "sweep-114-s20b.json")
+    paths = [ROOT / file for file in report["receipts"]]
+    assert report["patch_sha256"] == M["sha"](patch)
+    assert report["scope"] == "reading_leads_only"
+    assert report["counts"] == {
+        "searches": 1337,
+        "hits": 14142,
+        "pmids": 11359,
+        "version_conflicts": 223,
+        "candidate_pmids": 709,
+        "candidate_names": 98,
+    }
+    pmids = [c["pmid"] for c in report["candidates"]]
+    assert len(set(pmids)) == len(pmids) and not set(pmids) & report["conflicts"].keys()
+    assert all(M["sha"](p) == report["receipts"][p.name] for p in paths)
+    triage = M["read"](ROOT / "triage-114-s20b.json")
+    assert (triage["seats"], triage["names"]) == (261, 253)
+    assert {n for c in report["candidates"] for n in c["pairs"]} <= triage[
+        "records"
+    ].keys()
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["sweep"](patch, Path(cache), list(reversed(paths))) == report
+        assert M["queue"](patch, Path(cache)) == triage
+    notes = M["read"](ROOT / "last-partner-s20b.json")
+    remaining = M["last_partner"](
+        ROOT / "progress-114-s19b.json", patch, ROOT / "s20-receipts.json", notes
+    )
+    assert len(remaining) == 8 and notes["records"].keys() - remaining.keys() == {
+        "OXYTOCIN",
+        "TAMSULOSIN HCL",
+    }
+
+
+def test_sweep_quarantines_changed_pmid_and_rejects_changed_search(tmp_path):
+    (tmp_path / "hits").mkdir()
+    receipts = {}
+    for key, abstract in [("a", "alpha"), ("b", "beta")]:
+        source = tmp_path / "hits" / (key + ".json")
+        source.write_text(json.dumps({"items": [{"pmid": "1", "abstract": abstract}]}))
+        receipts[key] = {
+            "id": key,
+            "name": key,
+            "sha256": M["sha"](source),
+            "pmids": ["1"],
+            "engine": "sdk",
+        }
+    first = tmp_path / "first.json"
+    second = tmp_path / "second.json"
+    first.write_text(json.dumps(receipts))
+    second.write_text(json.dumps({"c": {**receipts["a"], "name": "alias"}}))
+    _, _, conflicts, counts = M["pooled_articles"]([first, second], tmp_path)
+    assert counts["searches"] == 2 and len(conflicts["1"]) == 2
+    second.write_text(json.dumps({"c": {**receipts["a"], "sha256": "0" * 64}}))
+    with pytest.raises(ValueError, match="Changed receipt"):
+        M["pooled_articles"]([first, second], tmp_path)
+    source.write_text("{}")
+    with pytest.raises(ValueError, match="Changed PubMed capture"):
+        M["pooled_articles"]([first], tmp_path)

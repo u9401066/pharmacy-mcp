@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Add six study pairs for imatinib mesylate, tamsulosin HCl and oxytocin. Withhold the simvastatin signal and preserve both original tables. Pool verified searches by PMID and separate changed records before review.
 - Add 14 pairs from 12 papers. Bind ten study conditions to specific endpoints and source hashes. Distinguish glucagon routes by indication and separate sulfamethoxazole parent and metabolite results.
 - Add 18 study pairs and 14 papers. Bind three exact NHI ingredient names to TFDA sections and primary studies. Preserve all three injection routes for the vitamin C exemplar and keep conflicting urate results on hold.
 - Add 21 pairs and 19 papers. Recognize the reviewed Taiwan cetuximab name in either query position. Retain different metabolite endpoints, the abiraterone table discrepancy and six new product route screens.

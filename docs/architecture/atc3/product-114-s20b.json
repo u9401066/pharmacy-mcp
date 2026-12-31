@@ -1,0 +1,211 @@
+{
+  "patch_sha256": "57f0b0ee513b3dcdda60030dd54c97cd32747c58847245b02c6178bbb160788e",
+  "snapshot": "70d297c846098c816515d3636e821217fabc3b7a1963435b36f5d16da789d699",
+  "records": {
+    "G04B-1": {
+      "name": "MIRABEGRON",
+      "code": "BC26216100",
+      "ingredient": "MIRABEGRON 50 MG",
+      "form": "持續性藥效錠",
+      "identity": "concordant_fields",
+      "permit": "衛部藥輸字第026216號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026216號",
+          "sha256": "21c188b065bcdd2dc71c926b738ad3a8314a8c4b41eca317fab71ef53841519d",
+          "observed": "2026-12-31T14:57:12.799679+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC026216%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "desipramine",
+              "digoxin",
+              "metoprolol",
+              "warfarin"
+            ],
+            "11": [
+              "desipramine",
+              "digoxin",
+              "metformin",
+              "metoprolol",
+              "warfarin"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "8c436f45beebd615c962d4ff111d3075c632e375e0d1fd2a5ca996f4bfbf8b70",
+            "3": "6970156e93026875095b4431b8b2b210dde5649ad78aea7e060b1f53af72f64b",
+            "7": "2fe75553bf6116f0221695b73b56a3256e0b4e098ae1f7abd8cf25d96a234671",
+            "11": "34664b00b60c797201ecc1275f12dbf53ccfc3b2dc9f6d4dd0dcf376f283ce12"
+          },
+          "hits": [
+            "desipramine",
+            "digoxin",
+            "metformin",
+            "metoprolol",
+            "warfarin"
+          ]
+        }
+      ]
+    },
+    "G04C-1": {
+      "name": "TAMSULOSIN HCL",
+      "code": "BC25413100",
+      "ingredient": "TAMSULOSIN HCL .4 MG",
+      "form": "持續性藥效膜衣錠",
+      "identity": "review",
+      "permit": "衛署藥輸字第025413號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025413號",
+          "sha256": "f224c513b978ac2f9dc028c88994b5e37aef250e392be99aa417d51b813f7d8f",
+          "observed": "2026-12-31T19:52:15.393976+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC025413%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "paroxetine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "955f385f122e26533f456076ffcb39021892239d48ce0c01bff40bf6e9c01351",
+            "3": "90b1af719891b7fdab155af6995a5c765fbc0e8a56a73b5b79d131fe7fb60315",
+            "7": "dcb9896a4c771e4cb2e00ea2e8149bf0331dda246127064ec672f642929083c4",
+            "11": "5e84430b27d4f18d777c8f4f9f87604dbbbc3564c3b6ab349444484b6360601a"
+          },
+          "hits": [
+            "paroxetine"
+          ]
+        }
+      ]
+    },
+    "H01B-2": {
+      "name": "OXYTOCIN",
+      "code": "AC33873229",
+      "ingredient": "OXYTOCIN 10 IU/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第033873號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_cab4fd5c-15d8-4c16-8a1c-0720fda28ab6?c=2",
+          "sha256": "d868efa08f19156913d68a81a91c57ab2eee13a77df2f35c101d3b50706d2cd3",
+          "observed": "2026-12-31T19:52:49.164075+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_cab4fd5c-15d8-4c16-8a1c-0720fda28ab6?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f35d00bc-1d49-44a6-83c5-a4619fa04810?c=2",
+          "sha256": "2c259c59d14dff127e6e031470cd4cf162f0fd9a944964ad75801172df02103e",
+          "observed": "2026-12-31T19:52:53.042703+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f35d00bc-1d49-44a6-83c5-a4619fa04810?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_permit_unverified",
+          "hits": []
+        }
+      ]
+    },
+    "J04A-3": {
+      "name": "RIFAMPIN",
+      "code": "AC44061100",
+      "ingredient": "RIFAMPIN (= RIFAMPICIN) (=RIMACTAN) 300 MG",
+      "form": "膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥製字第044061號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044061號",
+          "sha256": "d4ffe1fe665690bc686298c7520c1fc11b104d8294a358d295a5ab92b0f24b98",
+          "observed": "2026-12-31T14:57:43.285530+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC044061%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "isoniazid"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b8431734f7f0048da699747948d36c875721040addc5508464a3514791efd3f5",
+            "3": "ef830b1329d94d1a50d73f908f69e609de98cc625bf0f78a8f4c0e2bb234f606",
+            "7": "4691989b6f17b39023f5b5de962a703be534522072e57a19012d864c1cc3f8d7",
+            "11": "ee783c0d7256e64be3223ac9ba4f81815f84755de5c89a7a2f46d21d6825f656"
+          },
+          "hits": [
+            "isoniazid"
+          ]
+        }
+      ]
+    },
+    "L01E-1": {
+      "name": "IMATINIB MESYLATE",
+      "code": "BC24027100",
+      "ingredient": "IMATINIB MESYLATE 100 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第024027號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024027號",
+          "sha256": "0012f0fcc48f462a312a106121cb5b3c5ec6555b3c1a59a18de0eeee7b4c81da",
+          "observed": "2026-12-31T19:52:23.826001+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC024027%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "acetaminophen",
+              "ketoconazole",
+              "rifampin",
+              "simvastatin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "ef824506d424cbb2a7343696ac5b52422f68568a214badb1a5e714f4f0b30fd1",
+            "3": "530547175c354b36ab64cff7f5e0a44ee064f9b27af86d9c0900766ff674204b",
+            "7": "cd7ca12075eaf1746aba919beef3bc4d78aa16f20822d609813614ef61924b3a",
+            "11": "e61e5c841878334bec49d60196ee5c24ce8ed585dc94eaaf9d23235b841887de"
+          },
+          "hits": [
+            "acetaminophen",
+            "ketoconazole",
+            "rifampin",
+            "simvastatin"
+          ]
+        }
+      ]
+    },
+    "N02B-1": {
+      "name": "ACETAMINOPHEN",
+      "code": "A032320100",
+      "ingredient": "ACETAMINOPHEN (=PARACETAMOL) 500 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第032320號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032320號",
+          "sha256": "9f34b2fffda9076fd6df28e7c6ea46784927e4265e0025333dad6d5778fd114e",
+          "observed": "2026-12-31T15:25:22.251278+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC032320%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "no_interaction_heading",
+          "hits": []
+        }
+      ]
+    }
+  }
+}

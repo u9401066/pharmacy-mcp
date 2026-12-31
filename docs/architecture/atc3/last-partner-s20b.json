@@ -1,0 +1,118 @@
+{
+  "inputs": [
+    "4cf124824c5bebe78aba7a75b4b2e14c57226a60f0837cb73f07038ff308760f",
+    "57f0b0ee513b3dcdda60030dd54c97cd32747c58847245b02c6178bbb160788e",
+    "aa50111fea94a1234b13318d2ab70bf9186a3e71efd779a6a81f4db7f30499a4"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s20-atomoxetine": [
+          "17982511",
+          "16621411"
+        ]
+      },
+      "reason": "找到試驗彙整與原料藥品質評估，缺可獨立歸因的併藥數據。",
+      "next_step": "追查 pyridostigmine 試驗用製劑及鹽型。",
+      "added": []
+    },
+    "CEFIXIME": {
+      "searches": {
+        "s20-cefixime": [
+          "31561580",
+          "2530541"
+        ]
+      },
+      "reason": "warfarin 為觀察資料。八人交叉試驗列兩種商品及不同間隔，未明示各制酸劑成分。",
+      "next_step": "核對原年代 Alka-Seltzer 與 Maalox 處方，查 INR 原表。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s20-clotrimazole": [
+          "31654150"
+        ]
+      },
+      "reason": "口含錠與 tacrolimus 已有夥伴。",
+      "next_step": "找能區分 sirolimus 的對照。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s20-noscapine": [
+          "20536185"
+        ]
+      },
+      "reason": "擴散係數與結合試驗不提供人體併藥結果。",
+      "next_step": "追查抗凝病例原始比較。",
+      "added": []
+    },
+    "OXYTOCIN": {
+      "searches": {
+        "s20-oxytocin": [
+          "25935422"
+        ]
+      },
+      "reason": "臍帶夾閉後兩種氯化鈣劑量和單給 oxytocin 隨機比較，無顯著組間血壓差。",
+      "next_step": "查兩版仿單核准日及靜脈給藥速率。",
+      "added": [
+        "calcium chloride"
+      ]
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s20-pramipexole": [
+          "32090332",
+          "20628041"
+        ]
+      },
+      "reason": "模型和 levodopa 營養交互作用病例無法新增人體直接證據。",
+      "next_step": "查腎小管分泌受質的臨床研究。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s20-risdiplam": [
+          "30302786",
+          "34347881"
+        ]
+      },
+      "reason": "既有 itraconazole 及 midazolam 研究，兒童模型推算不增加配對。",
+      "next_step": "追查轉運蛋白與人體試驗。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s20-silodosin": [
+          "23257391"
+        ]
+      },
+      "reason": "單次給藥的代謝基因多型試驗未比較併用藥物。",
+      "next_step": "查 CYP3A 抑制劑的審查原表。",
+      "added": []
+    },
+    "TAMSULOSIN HCL": {
+      "searches": {
+        "s20-tamsulosin": [
+          "24755125",
+          "21496064"
+        ]
+      },
+      "reason": "mirabegron 試驗明列鹽酸鹽膠囊。另一篇 ketoconazole 組仍未確認鹽型。",
+      "next_step": "查第二組原方法，核實調釋膠囊與本品膜衣錠的差別。",
+      "added": [
+        "mirabegron"
+      ]
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "searches": {
+        "s20-trazodone": [
+          "6380447"
+        ]
+      },
+      "reason": "已收 cocaine hydrochloride 研究。",
+      "next_step": "查 carbamazepine 試驗鹽型及代謝物。",
+      "added": []
+    }
+  }
+}

@@ -187,6 +187,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s17", ("s17", "s17b"), 57, 19),
         ("s18", ("s18", "s18b"), 51, 14),
         ("s19", ("s19", "s19b"), 61, 12),
+        ("s20", ("s20", "s20b"), 50, 6),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -894,3 +895,46 @@ def test_s19_salt_requests_leave_unverified_formulations_open():
                     M["sha"](Path(cache) / "review" / (d["pmcid"] + ".xml"))
                     == d["xml_sha256"]
                 )
+
+
+def test_s20_hold_simvastatin_and_replay_two_original_tables():
+    import xml.etree.ElementTree as ET
+
+    patch = READ(ROOT / "progress-114-s20b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 231, "at_least_3": 198}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 131
+    e = patch["evidence"]
+    im = e["IMATINIB MESYLATE"]
+    assert set(im["after"]) == {"acetaminophen", "ketoconazole", "rifampin"}
+    assert im["held"] == {"simvastatin": ["14612892"]}
+    assert e["TAMSULOSIN HCL"]["after"]["mirabegron"] == ["24755125"]
+    assert e["OXYTOCIN"]["after"]["calcium chloride"] == ["25935422"]
+    receipt = ROOT / "s20-receipts.json"
+    log = READ(ROOT / "s20-access.json")
+    assert M["sha"](receipt) == log["receipts_sha256"]
+    for pid, row in log["unavailable"].items():
+        assert (
+            pid in READ(receipt)[row["search"]]["pmids"]
+            and row["reason"]
+            and row["next_step"]
+        )
+    batch = READ(REPO / "src/pharmacy_mcp/data/ddi_batches/20261231-s20b.json")
+    digest = batch["papers"]["14612892"]["xml_sha256"]
+    assert digest == log["papers"]["14612892"]["xml_sha256"]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        path = Path(cache) / "review/PMC2394453.xml"
+        assert M["sha"](path) == digest
+        root = ET.parse(path)
+        for number, study in enumerate(batch["decisions"][0]["findings"], 2):
+            table = root.find(f".//table-wrap[@id='tbl{number}']")
+            assert table is not None and study["locator"].startswith(
+                table.findtext("label")
+            )
+            values = study["measurements"]
+            for key in [
+                "cmax_with_ng_ml",
+                "cmax_alone_ng_ml",
+                "auc_inf_with_ng_h_ml",
+                "auc_inf_alone_ng_h_ml",
+            ]:
+                assert str(values[key]) + "±" in "".join(table.itertext())

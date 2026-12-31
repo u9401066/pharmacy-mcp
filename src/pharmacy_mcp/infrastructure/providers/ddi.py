@@ -165,6 +165,20 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
             "低甘草酸萃取物與 glycyrrhizin 分開查核。四種探針出自同一組 14 人。不可將研究用製劑套用於只登記甘草萃取物的產品，亦不能從萃取物重量換算甘草酸暴露。"
         )
     conditions = [s["study_condition"] for s in findings if "study_condition" in s]
+    if any(s.get("pmid") == "14612892" and s.get("study_condition") for s in findings):
+        warnings.append(
+            "同一篇研究摘要與討論段的 simvastatin AUC 倍數不同。表 2 母藥與表 3 羥酸分開，不可用兩組平均之比取代原分析或推算劑量。"
+        )
+    if any(c["index_drug"] == "imatinib mesylate" for c in conditions):
+        warnings.append("請分開 imatinib 與 CGP74588，核對 24 小時及外推 AUC 的方向。")
+    if any(c["index_drug"] == "tamsulosin hcl" for c in conditions):
+        warnings.append(
+            "研究使用膠囊，須核對劑型、劑量及代謝表型。不同試驗臂的單次與穩態暴露不可合併。"
+        )
+    if any(c["index_drug"] == "oxytocin" for c in conditions):
+        warnings.append(
+            "限剖腹產的母體血流動力觀察。不可外推到引產或由未見顯著差異推論安全。"
+        )
     if any(c["index_drug"] == "sulfamethoxazole" for c in conditions):
         warnings.append(
             "請分開母藥與羥胺代謝物，逐項核對 trimethoprim 背景。複方結果不可套用單方或眼用製劑，代謝物變化不能推定毒性。"

@@ -1,0 +1,33 @@
+{
+  "pair": [
+    "imatinib mesylate",
+    "simvastatin"
+  ],
+  "receipts_sha256": "aa50111fea94a1234b13318d2ab70bf9186a3e71efd779a6a81f4db7f30499a4",
+  "search": "s20-imatinib-mesylate",
+  "papers": {
+    "14612892": {
+      "pmcid": "PMC2394453",
+      "xml_sha256": "c64c449d653bfe36ad7270a91222c126e864948e0b72ac9cab61380922da70a4",
+      "locator": "Table 2, Table 3, Discussion",
+      "limits": "同一篇的摘要結果與正文討論分別為 3.5 與約 3 倍，不明確採用同一統計量。",
+      "next_step": "查原分析與勘誤。"
+    }
+  },
+  "unavailable": {
+    "21496064": {
+      "pmcid": "PMC3162654",
+      "search": "s20-tamsulosin",
+      "observed": "2026-12-31",
+      "reason": "Europe PMC XML HTTP 500 after retries",
+      "next_step": "第二組 ketoconazole 的鹽型待確認。"
+    },
+    "21219400": {
+      "pmcid": "PMC3040540",
+      "search": "s20-imatinib-mesylate",
+      "observed": "2026-12-31",
+      "reason": "Europe PMC XML HTTP 500 after retries",
+      "next_step": "確認 imatinib 天數、給藥途徑及各分析區間。"
+    }
+  }
+}

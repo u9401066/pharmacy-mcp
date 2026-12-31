@@ -897,3 +897,33 @@ python scripts/atc3_product_evidence.py lookup AC427541G0
 | KC00735209 | 第 3 節按用途分列昇糖素途徑。靜脈給藥僅與診斷途徑相符。第 7 節保留 beta-blocker 類警示。[負荷試驗](https://pubmed.ncbi.nlm.nih.gov/11079278/)與[健康人試驗](https://pubmed.ncbi.nlm.nih.gov/33103603/)皆用靜脈途徑。 | 嚴重低血糖段落靜脈給的是葡萄糖。[透析後輸注研究](https://pubmed.ncbi.nlm.nih.gov/3019152/)摘要途徑未明。不能據此推論急救成效。 |
 
 執行 `python scripts/atc3_product_evidence.py lookup KC00735209` 查看 `route_status_by_indication`。[產品核對](architecture/atc3/product-114-s19b-review.json)累計 194 份收件、253 項對照。BC21779100 新增 azithromycin 雙向藥動對照，未確認仿單與摘要來自同一試驗。排除 23 項來源差異後 31 席達三項產品對照。[鹽型追溯](architecture/atc3/s19-access.json)的 13 篇有兩篇取得 XML，均缺明示鹽型，另 11 篇需重試。8 個終點缺口、33 項訊號續列。未以模型補證，本輪無新增需四庫驗算的公式。
+
+<a id="s20b"></a>
+
+## s20b 三種優先藥物與跨批閱讀清單
+
+[50 次檢索](architecture/atc3/s20-receipts.json)取得 561 筆，553 個不同 PMID，3 次零命中。[圖譜差異](architecture/audits/ddi-20261231-s20b.json)由 877 對、778 篇增至 883 對、784 篇。[固定分母](architecture/atc3/progress-114-s20b.json)至少一組由 230 增至 231 席，至少三組由 195 增至 198 席（43.14%），183/436 名稱。131 席同時符合原欄位核對。補充清單 10/10。距 414 席差 216 席。
+
+| 健保品項 | 三組原始研究 | 產品與研究限制 |
+|---|---|---|
+| BC24027100 imatinib mesylate | [rifampin](https://pubmed.ncbi.nlm.nih.gov/14605865/) 使母藥外推 AUC 降 74%，CGP74588 的 24 小時及外推 AUC 方向不同。[ketoconazole](https://pubmed.ncbi.nlm.nih.gov/15138710/) 使母藥外推 AUC 增 40%。[acetaminophen](https://pubmed.ncbi.nlm.nih.gov/21219400/) 限每期單次給藥。 | 仿單與研究對清除率變化的表述、imatinib 給藥天數有差異。保留各自的數字。 |
+| BC25413100 tamsulosin HCl | [finasteride](https://pubmed.ncbi.nlm.nih.gov/25465944/)、[paroxetine](https://pubmed.ncbi.nlm.nih.gov/21496064/)、[mirabegron](https://pubmed.ncbi.nlm.nih.gov/24755125/)。最後一篇的兩臂各 24 人，單次 tamsulosin 與單次 mirabegron 的外推 AUC 比各為 1.61 和 0.84。 | 研究膠囊與本品持續性藥效膜衣錠分開。另篇 ketoconazole 組缺鹽型核對。 |
+| AC33873229 oxytocin | [dexmedetomidine](https://pubmed.ncbi.nlm.nih.gov/35524415/)、[phenylephrine](https://pubmed.ncbi.nlm.nih.gov/19741494/) 的 20 人亞組、[calcium chloride](https://pubmed.ncbi.nlm.nih.gov/25935422/) 剖腹產試驗。 | 兩份掃描 PDF 第 1 頁可見同一藥證與 10 IU/mL，包裝記載不同。保留文字擷取限制。判讀途徑需分清一般用法與誘發或刺激分娩，核准版次仍待查。 |
+
+以 `query_pharmacy` 查詢 `{"intent":"interaction","query":"imatinib mesylate","context":{"partner":"simvastatin"}}`。[同一篇研究](https://pmc.ncbi.nlm.nih.gov/articles/PMC2394453/)摘要報告母藥外推 AUC 3.5 倍，正文討論約 3 倍。表 2 合用與單用的平均 AUC 分別為 137.7 與 47.2 ng·h/mL，表 3 量測羥酸代謝物。彙總方法待查。這一對暫不計入，保留[全文追溯與兩份 XML 取件失敗](architecture/atc3/s20-access.json)。[另兩項仿單差異](architecture/atc3/source-recheck-s20b.json)的全文查詢僅回傳存取提示，保留摘要限制。無法用模型決定作者的統計方法，本輪未用四庫推算替代原文。
+
+執行 `python scripts/atc3_product_evidence.py lookup AC33873229` 可見兩份文件雜湊與頁碼。[產品核對](architecture/atc3/product-114-s20b-review.json)累計 198 份收件、257 項對照，排除 25 項來源差異後 31 席達三項產品對照。[待查終點與訊號](architecture/audits/ddi-20261231-s20b-queue.json)分別為 8 與 34 項。
+
+### 重播跨批閱讀清單
+
+在開發環境以 Bash 執行下列命令。輸出須為新路徑，原始 PubMed Search MCP 收件留在本機。固定重播使用本批清單的檔名，新增批次則另傳新版進度及收件清單。
+
+```bash
+a=docs/architecture/atc3
+python scripts/atc3_triage.py "$a/progress-114-s20b.json" .cache/atc3 .cache/atc3/s20-replay.json --sweep \
+  "$a"/{follow-114,pk-receipts,q3-receipts,r1-receipts,r2-receipts,r2-recheck-receipts,r3-receipts,r4-receipts,r4-recheck-receipts,r5-receipts,r6-receipts,r7-receipts,r7c-receipts,r8-receipts,r9-receipts,r9c-receipts,s10-receipts,s11-receipts,s11c-receipts,s12-receipts,s13-receipts,s14-receipts,s15-receipts,s16-receipts,s17-receipts,s18-receipts,s19-receipts,s20-receipts,screen-114}.json
+```
+
+[跨批清單](architecture/atc3/sweep-114-s20b.json)重用 29 份清單的 1,337 次檢索，14,142 筆命中對應 11,359 個 PMID。先核對檔案雜湊及 PMID 順序。相同 PMID 若標題、摘要、文章類型或 MeSH 不一致，另列收件差異（223 個），不直接判為臨床矛盾。其餘以未滿三組的代表名稱交叉搜尋，排除已有或暫停的夥伴。709 篇候選涉及 98 個名稱，優先核讀僅差一位夥伴的 43 篇。相互比較、安慰劑及背景用藥也可能同時出現。只有核對實際併用、終點及人體證據後才可收錄。
+
+[逐一追查](architecture/atc3/last-partner-s20b.json)十個原本只有兩位夥伴的名稱後，八個仍未補足。其餘工作依[逐席清單](architecture/atc3/triage-114-s20b.json)持續。

@@ -46,8 +46,9 @@ PREVIOUS = {
     "s17b": "s16b",
     "s18b": "s17b",
     "s19b": "s18b",
+    "s20b": "s19b",
 }
-LATEST = "s19b"
+LATEST = "s20b"
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -495,6 +496,11 @@ def followups(seat, review, through=LATEST):
             *locations("s16b")[::2],
             ROOT / "s16-receipts.json",
         ),
+        (
+            ROOT / "source-recheck-s20b.json",
+            *locations("s20b")[::2],
+            ROOT / "s20-receipts.json",
+        ),
     ):
         if patch not in allowed:
             continue
@@ -750,11 +756,20 @@ REVIEWED_INJECTION_ROUTES = {
 }
 
 
+# Visual page review is bound to BOTH inserts. It does not change text extraction
+# results, establish which version is approved, or attest to an interaction.
+OXYTOCIN_PAGES = (
+    "d868efa08f19156913d68a81a91c57ab2eee13a77df2f35c101d3b50706d2cd3",
+    "2c259c59d14dff127e6e031470cd4cf162f0fd9a944964ad75801172df02103e",
+)
+
+
 def screen_routes(row, product_route, partners, screen):
     """Compare the representative's own route to each study, never the partner's."""
     forms = {
         "錠劑": "oral",
         "膜衣錠": "oral",
+        "持續性藥效膜衣錠": "oral",
         "膠囊劑": "oral",
         "注射劑": "injection",
         "乾粉注射劑": "injection",
@@ -778,7 +793,35 @@ def screen_routes(row, product_route, partners, screen):
         raise ValueError("Route screen needs the original product and insert")
     allowed = {product_route}
     by_use = None
-    if product_route == "injection":
+    visual = screen.get("visual_pages")
+    if visual is not None:
+        if (
+            product_route != "injection"
+            or row["code"] != "AC33873229"
+            or row["permit"] != "衛署藥製字第033873號"
+            or row["ingredient"] != "OXYTOCIN 10 IU/ML"
+            or tuple(hashes) != OXYTOCIN_PAGES
+            or visual
+            != [
+                {"sha256": digest, "page": 1, "locator": "用法用量 2、3 及注意事項 2"}
+                for digest in OXYTOCIN_PAGES
+            ]
+            or set(screen)
+            != {
+                "code",
+                "source_sha256s",
+                "studies",
+                "visual_pages",
+                "indication_routes",
+            }
+        ):
+            raise ValueError("Unbound visual injection review")
+        by_use = {
+            "general_administration": ["subcutaneous", "intramuscular", "intravenous"],
+            "labor_induction_or_augmentation": ["intravenous"],
+        }
+        allowed = set(by_use["general_administration"])
+    elif product_route == "injection":
         detail = screen.get("injection_route")
         multi = screen.get("injection_routes")
         key = (row["permit"], screen.get("administration_sha256"))
@@ -861,6 +904,14 @@ def screen_routes(row, product_route, partners, screen):
                 out[pid]["status"] = "depends_on_indication"
     return {
         **({"indication_routes": by_use, "clinical_transfer": False} if by_use else {}),
+        **(
+            {
+                "visual_pages": visual,
+                "limits": "兩版均為 10 IU/mL，包裝記載不同。誘發或刺激分娩限靜脈輸液。未確定核准版次或產後試驗的劑量及速率適用性。",
+            }
+            if visual
+            else {}
+        ),
         "product_route": product_route,
         "studies": out,
         "scope": "route_only",
@@ -1236,6 +1287,7 @@ ACCESS_LOGS = (
     ("r9c-access.json", "r9c-receipts.json"),
     ("s10b-access.json", "s10-receipts.json"),
     ("s11c-access.json", "s11c-receipts.json"),
+    ("s20-access.json", "s20-receipts.json"),
 )
 
 

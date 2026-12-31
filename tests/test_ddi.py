@@ -914,17 +914,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-s19b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-s20b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 877 and result["counts"] == {"endpoint": 8, "signal": 33}
+    assert result["pairs"] == 883 and result["counts"] == {"endpoint": 8, "signal": 34}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 32,
+        "search_history": 33,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -2155,3 +2155,31 @@ def test_study_conditions_bind_source_endpoint_and_review_version():
             type(first).model_validate(first.model_dump() | change)
     with pytest.raises(ValueError, match="unannotated"):
         first.attach(load_graph().reports, batch.batch_id)
+
+
+def test_s20_reciprocal_study_and_withheld_article_are_not_merged():
+    from pharmacy_mcp.infrastructure.providers.ddi import kinetic_warnings
+
+    for drug, partner in [
+        ("imatinib mesylate", "simvastatin"),
+        ("simvastatin", "imatinib mesylate"),
+    ]:
+        page = lookup(drug, partner=partner)
+        assert page["uncertainty"] == "unresolved"
+        assert len(page["open_questions"]) == 1
+        studies = page["claims"][0]["studies"]
+        assert {s["pmid"] for s in studies} == {"14612892"}
+        assert {s["locator"] for s in studies} == {
+            "abstract",
+            "Table 2 and Discussion",
+            "Table 3",
+        }
+        assert "羥酸" in kinetic_warnings(page)[0]
+    t = lookup("tamsulosin hcl", partner="mirabegron")
+    values = t["claims"][0]["studies"][0]["measurements"]
+    assert (
+        values["tamsulosin_auc_ratio"] == 1.61
+        and values["mirabegron_auc_ratio"] == 0.84
+    )
+    assert "膠囊" in kinetic_warnings(t)[0]
+    assert "引產" in kinetic_warnings(lookup("oxytocin", partner="calcium chloride"))[0]
