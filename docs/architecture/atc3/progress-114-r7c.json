@@ -1,0 +1,4330 @@
+{
+  "from": "d1160ddd0b292475be84361157d1dd8eb8053487d0e3c651146e8f3cea3c9d9c",
+  "from_batch": "20261231-glycemia-review",
+  "snapshot": "5a0cdd4594fdaf9c369381db349dafcd15f90dcafebced47e61415a1027e42fb",
+  "through": "20261231-r7c",
+  "counts": {
+    "seats": {
+      "n": 459,
+      "with_leads": 394,
+      "including_follow_up": 442,
+      "before": {
+        "at_least_1": 34,
+        "at_least_3": 10
+      },
+      "after": {
+        "at_least_1": 119,
+        "at_least_3": 111
+      },
+      "field_match_and_3": 72
+    },
+    "names": {
+      "n": 436,
+      "with_leads": 371,
+      "including_follow_up": 419,
+      "before": {
+        "at_least_1": 32,
+        "at_least_3": 10
+      },
+      "after": {
+        "at_least_1": 106,
+        "at_least_3": 98
+      }
+    },
+    "supplement": {
+      "n": 10,
+      "with_leads": 10,
+      "including_follow_up": 10,
+      "before": {
+        "at_least_1": 9,
+        "at_least_3": 7
+      },
+      "after": {
+        "at_least_1": 10,
+        "at_least_3": 10
+      }
+    }
+  },
+  "previous_counts": {
+    "seats": {
+      "n": 459,
+      "with_leads": 394,
+      "including_follow_up": 442,
+      "before": {
+        "at_least_1": 34,
+        "at_least_3": 10
+      },
+      "after": {
+        "at_least_1": 38,
+        "at_least_3": 16
+      },
+      "field_match_and_3": 10
+    },
+    "names": {
+      "n": 436,
+      "with_leads": 371,
+      "including_follow_up": 419,
+      "before": {
+        "at_least_1": 32,
+        "at_least_3": 10
+      },
+      "after": {
+        "at_least_1": 36,
+        "at_least_3": 15
+      }
+    },
+    "supplement": {
+      "n": 10,
+      "with_leads": 10,
+      "including_follow_up": 10,
+      "before": {
+        "at_least_1": 9,
+        "at_least_3": 7
+      },
+      "after": {
+        "at_least_1": 9,
+        "at_least_3": 7
+      }
+    }
+  },
+  "reached_three": [
+    "A01A-2",
+    "A02A-1",
+    "A02A-3",
+    "A02B-2",
+    "A02B-3",
+    "A03F-2",
+    "A03F-3",
+    "A04A-1",
+    "A04A-3",
+    "A05A-1",
+    "A06A-2",
+    "A07D-1",
+    "A07E-3",
+    "A12A-2",
+    "A12C-2",
+    "B01A-1",
+    "B03A-3",
+    "C01B-2",
+    "C02K-1",
+    "C02K-2",
+    "C02K-3",
+    "C03A-2",
+    "C03B-2",
+    "C03C-1",
+    "C03C-2",
+    "C03D-1",
+    "C03X-1",
+    "C07A-2",
+    "C08C-1",
+    "C08C-2",
+    "C08D-2",
+    "C09A-1",
+    "C09C-1",
+    "C09C-3",
+    "D01B-1",
+    "D04A-2",
+    "D06A-2",
+    "D06B-2",
+    "D06B-3",
+    "D11A-2",
+    "D11A-3",
+    "G01A-3",
+    "G03A-1",
+    "G03D-1",
+    "G04B-1",
+    "H01B-1",
+    "H02A-1",
+    "H02A-2",
+    "H02A-3",
+    "H03A-1",
+    "J01B-2",
+    "J01C-2",
+    "J01C-3",
+    "J01D-1",
+    "J01F-2",
+    "J01G-1",
+    "J01G-2",
+    "J01M-1",
+    "J01M-3",
+    "J01X-2",
+    "J05A-3",
+    "L01C-3",
+    "L01E-3",
+    "L02B-1",
+    "L02B-3",
+    "L04A-1",
+    "L04A-2",
+    "M01A-1",
+    "M01A-2",
+    "M01A-3",
+    "M02A-1",
+    "M02A-3",
+    "M03B-1",
+    "M04A-2",
+    "N01A-1",
+    "N01B-1",
+    "N02A-1",
+    "N02A-2",
+    "N02B-1",
+    "N02B-3",
+    "N02C-3",
+    "N03A-3",
+    "N05A-1",
+    "N05A-3",
+    "N05B-1",
+    "N05B-2",
+    "N05C-1",
+    "P01A-1",
+    "P02B-1",
+    "P02C-3",
+    "R03B-2",
+    "R03D-1",
+    "S01A-2",
+    "S02A-1",
+    "V03A-1"
+  ],
+  "lost_three": [],
+  "seats": {
+    "A01A-2": {
+      "name": "DEXAMETHASONE",
+      "example_code": "AC42271421",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "A02A-1": {
+      "name": "MAGNESIUM OXIDE",
+      "example_code": "A013382100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "A02A-3": {
+      "name": "MAGNESIUM HYDROXIDE",
+      "example_code": "A020455100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 1,
+      "after": 6
+    },
+    "A02B-2": {
+      "name": "CIMETIDINE",
+      "example_code": "AC36892100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 1,
+      "after": 10
+    },
+    "A02B-3": {
+      "name": "OMEPRAZOLE",
+      "example_code": "AB45016100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 2,
+      "after": 10
+    },
+    "A03F-2": {
+      "name": "DOMPERIDONE",
+      "example_code": "AB339471G0",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "A03F-3": {
+      "name": "METOCLOPRAMIDE",
+      "example_code": "AB033181G0",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "A04A-1": {
+      "name": "GRANISETRON",
+      "example_code": "AC60159100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "A04A-3": {
+      "name": "APREPITANT",
+      "example_code": "BC23986100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "A05A-1": {
+      "name": "URSODEOXYCHOLIC ACID",
+      "example_code": "AC422101G0",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "A06A-2": {
+      "name": "MAGNESIUM OXIDE",
+      "example_code": "A023521100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "A07D-1": {
+      "name": "LOPERAMIDE",
+      "example_code": "AC222891G0",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "A07E-3": {
+      "name": "BUDESONIDE",
+      "example_code": "BC27006100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "A10B-1": {
+      "name": "METFORMIN",
+      "example_code": "AC470861G0",
+      "identity": "review",
+      "insert_link": true,
+      "before": 4,
+      "after": 11
+    },
+    "A12A-2": {
+      "name": "CALCIUM CARBONATE",
+      "example_code": "A033686100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "A12C-2": {
+      "name": "ZINC SULFATE",
+      "example_code": "A025124100",
+      "identity": "review",
+      "insert_link": false,
+      "before": 0,
+      "after": 3
+    },
+    "B01A-1": {
+      "name": "ASPIRIN",
+      "example_code": "AC373441G0",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 1,
+      "after": 8
+    },
+    "B03A-3": {
+      "name": "FERROUS SULFATE",
+      "example_code": "N013475100",
+      "identity": "concordant_fields",
+      "insert_link": false,
+      "before": 0,
+      "after": 3
+    },
+    "C01A-1": {
+      "name": "DIGOXIN",
+      "example_code": "BC09554100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 19,
+      "after": 24
+    },
+    "C01B-2": {
+      "name": "AMIODARONE",
+      "example_code": "BC14822100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 1,
+      "after": 3
+    },
+    "C02K-1": {
+      "name": "RIOCIGUAT",
+      "example_code": "BB26414100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 11
+    },
+    "C02K-2": {
+      "name": "MACITENTAN",
+      "example_code": "BC26536100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 7
+    },
+    "C02K-3": {
+      "name": "BOSENTAN",
+      "example_code": "BC26174100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "C03A-1": {
+      "name": "TRICHLORMETHIAZIDE",
+      "example_code": "AC460281G0",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 1
+    },
+    "C03A-2": {
+      "name": "HYDROCHLOROTHIAZIDE",
+      "example_code": "AB033881G0",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 6
+    },
+    "C03B-2": {
+      "name": "METOLAZONE",
+      "example_code": "AC50254100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "C03C-1": {
+      "name": "FUROSEMIDE",
+      "example_code": "AC010471G0",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 8
+    },
+    "C03C-2": {
+      "name": "BUMETANIDE",
+      "example_code": "AC28079100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "C03D-1": {
+      "name": "SPIRONOLACTONE",
+      "example_code": "AC415451G0",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "C03X-1": {
+      "name": "TOLVAPTAN",
+      "example_code": "BC27342100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 1,
+      "after": 3
+    },
+    "C07A-2": {
+      "name": "PROPRANOLOL",
+      "example_code": "AB091021G0",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 5
+    },
+    "C08C-1": {
+      "name": "AMLODIPINE",
+      "example_code": "BC21571100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "C08C-2": {
+      "name": "NIFEDIPINE",
+      "example_code": "AC57219100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 1,
+      "after": 4
+    },
+    "C08D-1": {
+      "name": "DILTIAZEM",
+      "example_code": "AC103581G0",
+      "identity": "review",
+      "insert_link": true,
+      "before": 3,
+      "after": 7
+    },
+    "C08D-2": {
+      "name": "VERAPAMIL",
+      "example_code": "BC19953100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 1,
+      "after": 5
+    },
+    "C09A-1": {
+      "name": "RAMIPRIL",
+      "example_code": "BC23518100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 1,
+      "after": 5
+    },
+    "C09A-2": {
+      "name": "ENALAPRIL",
+      "example_code": "AC425841G0",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 1
+    },
+    "C09C-1": {
+      "name": "VALSARTAN",
+      "example_code": "BC23374100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "C09C-3": {
+      "name": "LOSARTAN",
+      "example_code": "BC21914100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 1,
+      "after": 5
+    },
+    "C10A-1": {
+      "name": "ROSUVASTATIN",
+      "example_code": "BC24131100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 5,
+      "after": 10
+    },
+    "C10A-3": {
+      "name": "PITAVASTATIN",
+      "example_code": "BC25350100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "D01B-1": {
+      "name": "TERBINAFINE",
+      "example_code": "AC45950100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "D04A-2": {
+      "name": "LIDOCAINE",
+      "example_code": "AC49320382",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 6
+    },
+    "D06A-2": {
+      "name": "GENTAMICIN",
+      "example_code": "AC34124321",
+      "identity": "review",
+      "insert_link": true,
+      "before": 1,
+      "after": 4
+    },
+    "D06B-2": {
+      "name": "METRONIDAZOLE",
+      "example_code": "AC35869335",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "D06B-3": {
+      "name": "ACYCLOVIR",
+      "example_code": "AC35391321",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "D11A-2": {
+      "name": "TACROLIMUS",
+      "example_code": "BC23346329",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 6
+    },
+    "D11A-3": {
+      "name": "ABROCITINIB",
+      "example_code": "BC28235100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "G01A-3": {
+      "name": "METRONIDAZOLE",
+      "example_code": "NC00847500",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "G03A-1": {
+      "name": "LEVONORGESTREL",
+      "example_code": "BC225015FR",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "G03D-1": {
+      "name": "DIENOGEST",
+      "example_code": "BC27029100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "G04B-1": {
+      "name": "MIRABEGRON",
+      "example_code": "BC26216100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 1,
+      "after": 5
+    },
+    "H01B-1": {
+      "name": "DESMOPRESSIN",
+      "example_code": "BC25021100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "H02A-1": {
+      "name": "PREDNISOLONE",
+      "example_code": "AC316761G0",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "H02A-2": {
+      "name": "DEXAMETHASONE",
+      "example_code": "AC10168100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "H02A-3": {
+      "name": "METHYLPREDNISOLONE",
+      "example_code": "AC45923100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "H03A-1": {
+      "name": "LEVOTHYROXINE",
+      "example_code": "BC25533100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 5
+    },
+    "J01A-1": {
+      "name": "DOXYCYCLINE",
+      "example_code": "AC35692100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 1
+    },
+    "J01A-3": {
+      "name": "TETRACYCLINE",
+      "example_code": "AC15791100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 1
+    },
+    "J01B-2": {
+      "name": "CHLORAMPHENICOL",
+      "example_code": "A024390100",
+      "identity": "review",
+      "insert_link": false,
+      "before": 0,
+      "after": 4
+    },
+    "J01C-2": {
+      "name": "DICLOXACILLIN",
+      "example_code": "AC29079100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "J01C-3": {
+      "name": "AMPICILLIN",
+      "example_code": "AC16378100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "J01D-1": {
+      "name": "CEPHALEXIN",
+      "example_code": "AC15660100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "J01F-2": {
+      "name": "CLARITHROMYCIN",
+      "example_code": "AC44366100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 1,
+      "after": 5
+    },
+    "J01F-3": {
+      "name": "ERYTHROMYCIN",
+      "example_code": "AC24789100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 1,
+      "after": 6
+    },
+    "J01G-1": {
+      "name": "GENTAMICIN",
+      "example_code": "AC08956212",
+      "identity": "review",
+      "insert_link": true,
+      "before": 1,
+      "after": 4
+    },
+    "J01G-2": {
+      "name": "AMIKACIN",
+      "example_code": "AC37550212",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "J01M-1": {
+      "name": "CIPROFLOXACIN",
+      "example_code": "AC38747100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 8
+    },
+    "J01M-3": {
+      "name": "OFLOXACIN",
+      "example_code": "AB38213100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "J01X-2": {
+      "name": "METRONIDAZOLE",
+      "example_code": "AC26817255",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "J02A-1": {
+      "name": "ITRACONAZOLE",
+      "example_code": "AB46283100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 4,
+      "after": 18
+    },
+    "J02A-2": {
+      "name": "FLUCONAZOLE",
+      "example_code": "BC21779100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 6,
+      "after": 15
+    },
+    "J02A-3": {
+      "name": "VORICONAZOLE",
+      "example_code": "BC23646100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 4,
+      "after": 11
+    },
+    "J04A-3": {
+      "name": "RIFAMPIN",
+      "example_code": "AC44061100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 4,
+      "after": 24
+    },
+    "J05A-3": {
+      "name": "ACYCLOVIR",
+      "example_code": "AC39315100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "L01C-3": {
+      "name": "DOCETAXEL",
+      "example_code": "BC25289209",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 5
+    },
+    "L01E-3": {
+      "name": "OSIMERTINIB",
+      "example_code": "BC26968100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 5
+    },
+    "L02B-1": {
+      "name": "TAMOXIFEN",
+      "example_code": "BC22154100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "L02B-3": {
+      "name": "ENZALUTAMIDE",
+      "example_code": "BC28434100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 5
+    },
+    "L04A-1": {
+      "name": "TACROLIMUS",
+      "example_code": "BC22043100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 6
+    },
+    "L04A-2": {
+      "name": "METHOTREXATE",
+      "example_code": "BC22726100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 6
+    },
+    "M01A-1": {
+      "name": "DICLOFENAC",
+      "example_code": "BC201571G0",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "M01A-2": {
+      "name": "IBUPROFEN",
+      "example_code": "AC30466100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 7
+    },
+    "M01A-3": {
+      "name": "CELECOXIB",
+      "example_code": "BC23177100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "M02A-1": {
+      "name": "FLURBIPROFEN",
+      "example_code": "AC40358345",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "M02A-3": {
+      "name": "PIROXICAM",
+      "example_code": "AC39429345",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "M03B-1": {
+      "name": "CHLORZOXAZONE",
+      "example_code": "AC058131G0",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 2,
+      "after": 3
+    },
+    "M04A-2": {
+      "name": "FEBUXOSTAT",
+      "example_code": "BC25427100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "N01A-1": {
+      "name": "FENTANYL",
+      "example_code": "AC44332229",
+      "identity": "permit_not_unique",
+      "insert_link": false,
+      "before": 0,
+      "after": 4
+    },
+    "N01B-1": {
+      "name": "LIDOCAINE",
+      "example_code": "A038279238",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 6
+    },
+    "N02A-1": {
+      "name": "TRAMADOL",
+      "example_code": "AC42770100",
+      "identity": "permit_not_unique",
+      "insert_link": false,
+      "before": 2,
+      "after": 4
+    },
+    "N02A-2": {
+      "name": "MORPHINE",
+      "example_code": "AC56306100",
+      "identity": "permit_not_unique",
+      "insert_link": false,
+      "before": 1,
+      "after": 3
+    },
+    "N02B-1": {
+      "name": "ACETAMINOPHEN",
+      "example_code": "A032320100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 1,
+      "after": 3
+    },
+    "N02B-3": {
+      "name": "GABAPENTIN",
+      "example_code": "BC22823100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "N02C-3": {
+      "name": "SUMATRIPTAN",
+      "example_code": "BC24380100",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "N03A-3": {
+      "name": "TOPIRAMATE",
+      "example_code": "BC22509100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 5
+    },
+    "N04B-1": {
+      "name": "PRAMIPEXOLE",
+      "example_code": "BC25258100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 2
+    },
+    "N05A-1": {
+      "name": "QUETIAPINE",
+      "example_code": "BC22543100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "N05A-3": {
+      "name": "ARIPIPRAZOLE",
+      "example_code": "BC24046100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "N05B-1": {
+      "name": "ALPRAZOLAM",
+      "example_code": "BC211401G0",
+      "identity": "permit_not_unique",
+      "insert_link": false,
+      "before": 0,
+      "after": 4
+    },
+    "N05B-2": {
+      "name": "LORAZEPAM",
+      "example_code": "BC187411G0",
+      "identity": "permit_not_unique",
+      "insert_link": false,
+      "before": 0,
+      "after": 5
+    },
+    "N05C-1": {
+      "name": "ZOLPIDEM",
+      "example_code": "BC215311G0",
+      "identity": "permit_not_unique",
+      "insert_link": false,
+      "before": 0,
+      "after": 4
+    },
+    "P01A-1": {
+      "name": "METRONIDAZOLE",
+      "example_code": "AC09587100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "P02B-1": {
+      "name": "PRAZIQUANTEL",
+      "example_code": "AC29833100",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "P02C-3": {
+      "name": "MEBENDAZOLE",
+      "example_code": "AC324951G0",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "R03B-2": {
+      "name": "BUDESONIDE",
+      "example_code": "BC22049109",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    },
+    "R03D-1": {
+      "name": "THEOPHYLLINE",
+      "example_code": "BC196241G0",
+      "identity": "review",
+      "insert_link": true,
+      "before": 0,
+      "after": 7
+    },
+    "S01A-2": {
+      "name": "CHLORAMPHENICOL",
+      "example_code": "AC44483421",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "S01A-3": {
+      "name": "ERYTHROMYCIN",
+      "example_code": "AC47370417",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 1,
+      "after": 6
+    },
+    "S02A-1": {
+      "name": "OFLOXACIN",
+      "example_code": "AC47116421",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 4
+    },
+    "V03A-1": {
+      "name": "CALCIUM ACETATE",
+      "example_code": "AC367941G0",
+      "identity": "concordant_fields",
+      "insert_link": true,
+      "before": 0,
+      "after": 3
+    }
+  },
+  "evidence": {
+    "ABROCITINIB": {
+      "before": {},
+      "after": {
+        "fluconazole": [
+          "35226304"
+        ],
+        "fluvoxamine": [
+          "35226304"
+        ],
+        "probenecid": [
+          "35226304"
+        ],
+        "rifampin": [
+          "35226304"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "ACETAMINOPHEN": {
+      "before": {
+        "warfarin": [
+          "15752384",
+          "17145598",
+          "17461702",
+          "21191575"
+        ]
+      },
+      "after": {
+        "metoclopramide": [
+          "3197094"
+        ],
+        "probenecid": [
+          "4020675"
+        ],
+        "warfarin": [
+          "15752384",
+          "17145598",
+          "17461702",
+          "21191575"
+        ]
+      },
+      "held": {
+        "chloramphenicol": [
+          "2713219",
+          "3789791",
+          "4009329"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "screen_title_hits"
+      ]
+    },
+    "ACYCLOVIR": {
+      "before": {},
+      "after": {
+        "mycophenolate mofetil": [
+          "15244498"
+        ],
+        "probenecid": [
+          "7103460"
+        ],
+        "theophylline": [
+          "8996645"
+        ],
+        "zidovudine": [
+          "1803995"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "ALPRAZOLAM": {
+      "before": {},
+      "after": {
+        "fluvoxamine": [
+          "8005185"
+        ],
+        "itraconazole": [
+          "9784084"
+        ],
+        "metronidazole": [
+          "3360972"
+        ],
+        "ritonavir": [
+          "10801241"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "AMIKACIN": {
+      "before": {},
+      "after": {
+        "cefepime": [
+          "1510431"
+        ],
+        "ceftazidime": [
+          "15013039"
+        ],
+        "imipenem": [
+          "15013039"
+        ],
+        "lidocaine": [
+          "29561515"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "AMIODARONE": {
+      "before": {
+        "digoxin": [
+          "2438499"
+        ]
+      },
+      "after": {
+        "digoxin": [
+          "2438499"
+        ],
+        "phenytoin": [
+          "2337037"
+        ],
+        "warfarin": [
+          "1563209"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "AMLODIPINE": {
+      "before": {},
+      "after": {
+        "aliskiren": [
+          "17073832"
+        ],
+        "digoxin": [
+          "2459525"
+        ],
+        "tacrolimus": [
+          "23438946"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "AMPICILLIN": {
+      "before": {},
+      "after": {
+        "atenolol": [
+          "6825385"
+        ],
+        "dicloxacillin": [
+          "6726610"
+        ],
+        "sulbactam": [
+          "41519407"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "APREPITANT": {
+      "before": {},
+      "after": {
+        "dexamethasone": [
+          "12844131"
+        ],
+        "dinaciclib": [
+          "23053255"
+        ],
+        "methylprednisolone": [
+          "12844131"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "ARIPIPRAZOLE": {
+      "before": {},
+      "after": {
+        "carbamazepine": [
+          "17502775"
+        ],
+        "fluvoxamine": [
+          "21739267"
+        ],
+        "paroxetine": [
+          "21739267"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "ASPIRIN": {
+      "before": {
+        "chlorzoxazone": [
+          "16397290"
+        ]
+      },
+      "after": {
+        "celecoxib": [
+          "12211219"
+        ],
+        "chlorzoxazone": [
+          "16397290"
+        ],
+        "digoxin": [
+          "7116757"
+        ],
+        "furosemide": [
+          "547103"
+        ],
+        "ibuprofen": [
+          "16952493"
+        ],
+        "piroxicam": [
+          "89124"
+        ],
+        "probenecid": [
+          "7409302"
+        ],
+        "riociguat": [
+          "27162625"
+        ]
+      },
+      "held": {
+        "methotrexate": [
+          "1747136",
+          "2273459"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "screen_title_hits"
+      ]
+    },
+    "BOSENTAN": {
+      "before": {},
+      "after": {
+        "rifampin": [
+          "17251982"
+        ],
+        "sildenafil": [
+          "18040672"
+        ],
+        "warfarin": [
+          "10434238"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "BUDESONIDE": {
+      "before": {},
+      "after": {
+        "itraconazole": [
+          "12386638"
+        ],
+        "ketoconazole": [
+          "10945311"
+        ],
+        "voriconazole": [
+          "31953533"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "BUMETANIDE": {
+      "before": {},
+      "after": {
+        "dapagliflozin": [
+          "29440005"
+        ],
+        "indomethacin": [
+          "7338575"
+        ],
+        "warfarin": [
+          "624779"
+        ]
+      },
+      "held": {
+        "metolazone": [
+          "3981464",
+          "4031114"
+        ],
+        "probenecid": [
+          "6641097",
+          "7338575"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "screen_title_hits"
+      ]
+    },
+    "CALCIUM ACETATE": {
+      "before": {},
+      "after": {
+        "ciprofloxacin": [
+          "14655198"
+        ],
+        "levothyroxine": [
+          "21595516"
+        ],
+        "roxadustat": [
+          "33962762"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "CALCIUM CARBONATE": {
+      "before": {},
+      "after": {
+        "ciprofloxacin": [
+          "1503446"
+        ],
+        "levothyroxine": [
+          "21595516"
+        ],
+        "ofloxacin": [
+          "2088202"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "CARBAMAZEPINE": {
+      "before": {
+        "apixaban": [
+          "40290437"
+        ],
+        "edoxaban": [
+          "40290437"
+        ],
+        "rivaroxaban": [
+          "40290437"
+        ]
+      },
+      "after": {
+        "apixaban": [
+          "40290437"
+        ],
+        "aripiprazole": [
+          "17502775"
+        ],
+        "edoxaban": [
+          "40290437"
+        ],
+        "quetiapine": [
+          "16390352"
+        ],
+        "rivaroxaban": [
+          "40290437"
+        ],
+        "topiramate": [
+          "8764818"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "CELECOXIB": {
+      "before": {},
+      "after": {
+        "aspirin": [
+          "12211219"
+        ],
+        "fluconazole": [
+          "39730940"
+        ],
+        "methotrexate": [
+          "10606360"
+        ],
+        "warfarin": [
+          "10868317"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "CEPHALEXIN": {
+      "before": {},
+      "after": {
+        "metformin": [
+          "12222753"
+        ],
+        "probenecid": [
+          "34081957"
+        ],
+        "zinc sulfate": [
+          "22023069"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "CHLORAMPHENICOL": {
+      "before": {},
+      "after": {
+        "cyclosporine": [
+          "12421465"
+        ],
+        "phenobarbital": [
+          "7177912"
+        ],
+        "phenytoin": [
+          "7177912"
+        ],
+        "tacrolimus": [
+          "12421465"
+        ]
+      },
+      "held": {
+        "acetaminophen": [
+          "2713219",
+          "3789791",
+          "4009329"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "screen_title_hits"
+      ]
+    },
+    "CHLORZOXAZONE": {
+      "before": {
+        "aspirin": [
+          "16397290"
+        ],
+        "disulfiram": [
+          "8513656"
+        ]
+      },
+      "after": {
+        "aspirin": [
+          "16397290"
+        ],
+        "chlormethiazole": [
+          "9695719"
+        ],
+        "disulfiram": [
+          "8513656"
+        ]
+      },
+      "held": {
+        "midazolam": [
+          "11736864",
+          "31222796"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "screen_title_hits"
+      ]
+    },
+    "CIMETIDINE": {
+      "before": {
+        "metformin": [
+          "3593625"
+        ]
+      },
+      "after": {
+        "escitalopram": [
+          "16120067"
+        ],
+        "gabapentin enacarbil": [
+          "20573085"
+        ],
+        "granisetron": [
+          "15005875"
+        ],
+        "lidocaine": [
+          "6824249"
+        ],
+        "mebendazole": [
+          "3663452"
+        ],
+        "metformin": [
+          "3593625"
+        ],
+        "piroxicam": [
+          "3488542"
+        ],
+        "praziquantel": [
+          "7779153"
+        ],
+        "propranolol": [
+          "3392231"
+        ],
+        "theophylline": [
+          "9114903"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "CIPROFLOXACIN": {
+      "before": {},
+      "after": {
+        "aluminum hydroxide": [
+          "1503446"
+        ],
+        "calcium acetate": [
+          "14655198"
+        ],
+        "calcium carbonate": [
+          "1503446"
+        ],
+        "ferrous sulfate": [
+          "8148225"
+        ],
+        "levothyroxine": [
+          "23647409"
+        ],
+        "sevelamer hydrochloride": [
+          "14655198"
+        ],
+        "sucralfate": [
+          "2616352"
+        ],
+        "theophylline": [
+          "3481439",
+          "9114903"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "CLARITHROMYCIN": {
+      "before": {
+        "simvastatin": [
+          "29716858"
+        ]
+      },
+      "after": {
+        "midazolam": [
+          "17635500"
+        ],
+        "omeprazole": [
+          "10511062"
+        ],
+        "riociguat": [
+          "27162627"
+        ],
+        "simvastatin": [
+          "29716858"
+        ],
+        "sumatriptan": [
+          "12017403"
+        ]
+      },
+      "held": {
+        "digoxin": [
+          "12362931",
+          "12848773",
+          "20724802",
+          "9296239"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "screen_title_hits"
+      ]
+    },
+    "CYCLOSPORINE": {
+      "before": {
+        "rosuvastatin": [
+          "15289793"
+        ]
+      },
+      "after": {
+        "chloramphenicol": [
+          "12421465"
+        ],
+        "dicloxacillin": [
+          "18576903"
+        ],
+        "ketoconazole": [
+          "7628178"
+        ],
+        "macitentan": [
+          "22189899"
+        ],
+        "metoclopramide": [
+          "3544377"
+        ],
+        "rifampin": [
+          "1424418"
+        ],
+        "rosuvastatin": [
+          "15289793"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "DESMOPRESSIN": {
+      "before": {},
+      "after": {
+        "erythromycin": [
+          "10424324"
+        ],
+        "indomethacin": [
+          "7228994"
+        ],
+        "loperamide": [
+          "10424324"
+        ],
+        "ticagrelor": [
+          "24444280"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "DEXAMETHASONE": {
+      "before": {},
+      "after": {
+        "aprepitant": [
+          "12844131"
+        ],
+        "fosaprepitant": [
+          "21209230"
+        ],
+        "itraconazole": [
+          "11103751"
+        ],
+        "phenytoin": [
+          "6502166"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "DICLOFENAC": {
+      "before": {},
+      "after": {
+        "hydrochlorothiazide": [
+          "3549320"
+        ],
+        "lithium": [
+          "7273598"
+        ],
+        "voriconazole": [
+          "18034666"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "DICLOXACILLIN": {
+      "before": {},
+      "after": {
+        "ampicillin": [
+          "6726610"
+        ],
+        "cyclosporine": [
+          "18576903"
+        ],
+        "dabigatran": [
+          "39160000"
+        ],
+        "probenecid": [
+          "18576903"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "DIENOGEST": {
+      "before": {},
+      "after": {
+        "erythromycin": [
+          "22445438"
+        ],
+        "ketoconazole": [
+          "22445438"
+        ],
+        "rifampin": [
+          "22445438"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "DIGOXIN": {
+      "before": {
+        "amiodarone": [
+          "2438499"
+        ],
+        "atorvastatin": [
+          "10631627"
+        ],
+        "carvedilol": [
+          "1970265"
+        ],
+        "diltiazem": [
+          "6744777"
+        ],
+        "gentamicin": [
+          "15085946"
+        ],
+        "indomethacin": [
+          "2015162"
+        ],
+        "itraconazole": [
+          "9421099"
+        ],
+        "mirabegron": [
+          "27350625"
+        ],
+        "nefazodone": [
+          "8852392"
+        ],
+        "nifedipine": [
+          "3943268"
+        ],
+        "quinidine": [
+          "460341"
+        ],
+        "ramipril": [
+          "3034035"
+        ],
+        "ritonavir": [
+          "15229466"
+        ],
+        "telaprevir": [
+          "22162542"
+        ],
+        "telmisartan": [
+          "11185636"
+        ],
+        "tolvaptan": [
+          "20679500"
+        ],
+        "trimethoprim": [
+          "4013832"
+        ],
+        "vandetanib": [
+          "25117183"
+        ],
+        "verapamil": [
+          "2007320"
+        ]
+      },
+      "after": {
+        "amiodarone": [
+          "2438499"
+        ],
+        "amlodipine": [
+          "2459525"
+        ],
+        "aspirin": [
+          "7116757"
+        ],
+        "atorvastatin": [
+          "10631627"
+        ],
+        "carvedilol": [
+          "1970265"
+        ],
+        "diltiazem": [
+          "6744777"
+        ],
+        "gentamicin": [
+          "15085946"
+        ],
+        "indomethacin": [
+          "2015162"
+        ],
+        "itraconazole": [
+          "9421099"
+        ],
+        "metoclopramide": [
+          "6499354"
+        ],
+        "mirabegron": [
+          "27350625"
+        ],
+        "nefazodone": [
+          "8852392"
+        ],
+        "nifedipine": [
+          "3943268"
+        ],
+        "nitrendipine": [
+          "2455147"
+        ],
+        "quinidine": [
+          "460341"
+        ],
+        "ramipril": [
+          "3034035"
+        ],
+        "ritonavir": [
+          "15229466"
+        ],
+        "spironolactone": [
+          "679595"
+        ],
+        "telaprevir": [
+          "22162542"
+        ],
+        "telmisartan": [
+          "11185636"
+        ],
+        "tolvaptan": [
+          "20679500"
+        ],
+        "trimethoprim": [
+          "4013832"
+        ],
+        "vandetanib": [
+          "25117183"
+        ],
+        "verapamil": [
+          "2007320"
+        ]
+      },
+      "held": {
+        "acarbose": [
+          "12389338",
+          "9702852"
+        ],
+        "captopril": [
+          "11471775",
+          "1711623",
+          "2562844",
+          "3524169",
+          "7971502"
+        ],
+        "clarithromycin": [
+          "12362931",
+          "12848773",
+          "20724802",
+          "9296239"
+        ],
+        "erythromycin": [
+          "12362931",
+          "20724802",
+          "2800579",
+          "7266632"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "screen_title_hits"
+      ]
+    },
+    "DILTIAZEM": {
+      "before": {
+        "apixaban": [
+          "25377242"
+        ],
+        "digoxin": [
+          "6744777"
+        ],
+        "ranolazine": [
+          "15778423"
+        ]
+      },
+      "after": {
+        "apixaban": [
+          "25377242"
+        ],
+        "digoxin": [
+          "6744777"
+        ],
+        "methylprednisolone": [
+          "10741623"
+        ],
+        "midazolam": [
+          "8198928"
+        ],
+        "nifedipine": [
+          "1688989"
+        ],
+        "ranolazine": [
+          "15778423"
+        ],
+        "triazolam": [
+          "8612379"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "DOCETAXEL": {
+      "before": {},
+      "after": {
+        "carboplatin": [
+          "15856233"
+        ],
+        "gemcitabine": [
+          "11561784"
+        ],
+        "granisetron": [
+          "16613665"
+        ],
+        "pegylated liposomal doxorubicin": [
+          "14749894"
+        ],
+        "prednisone": [
+          "30737835"
+        ]
+      },
+      "held": {
+        "ketoconazole": [
+          "14584067",
+          "15116057",
+          "16775418",
+          "17256132",
+          "17909805",
+          "20399458",
+          "20430905"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "screen_title_hits"
+      ]
+    },
+    "DOMPERIDONE": {
+      "before": {},
+      "after": {
+        "bromocriptine": [
+          "10099042"
+        ],
+        "itraconazole": [
+          "22418831"
+        ],
+        "pramipexole": [
+          "17578485"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "DOXYCYCLINE": {
+      "before": {},
+      "after": {
+        "zinc sulfate": [
+          "786686"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ]
+    },
+    "ENALAPRIL": {
+      "before": {},
+      "after": {
+        "spironolactone": [
+          "16842666"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ]
+    },
+    "ENZALUTAMIDE": {
+      "before": {},
+      "after": {
+        "gemfibrozil": [
+          "25929560"
+        ],
+        "itraconazole": [
+          "25929560"
+        ],
+        "midazolam": [
+          "25929560"
+        ],
+        "omeprazole": [
+          "25929560"
+        ],
+        "warfarin": [
+          "25929560"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "ERYTHROMYCIN": {
+      "before": {
+        "simvastatin": [
+          "9728898"
+        ]
+      },
+      "after": {
+        "atorvastatin": [
+          "10234598"
+        ],
+        "desmopressin": [
+          "10424324"
+        ],
+        "dienogest": [
+          "22445438"
+        ],
+        "losartan": [
+          "9542475"
+        ],
+        "rosuvastatin": [
+          "12682802"
+        ],
+        "simvastatin": [
+          "9728898"
+        ]
+      },
+      "held": {
+        "digoxin": [
+          "12362931",
+          "20724802",
+          "2800579",
+          "7266632"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "screen_title_hits"
+      ]
+    },
+    "FEBUXOSTAT": {
+      "before": {},
+      "after": {
+        "indomethacin": [
+          "16855070"
+        ],
+        "naproxen": [
+          "16855070"
+        ],
+        "theophylline": [
+          "22541837"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "FENTANYL": {
+      "before": {},
+      "after": {
+        "fluconazole": [
+          "17987285"
+        ],
+        "ketoconazole": [
+          "25651378"
+        ],
+        "ritonavir": [
+          "10485779"
+        ],
+        "voriconazole": [
+          "17987285"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "FERROUS SULFATE": {
+      "before": {},
+      "after": {
+        "ciprofloxacin": [
+          "8148225"
+        ],
+        "norfloxacin": [
+          "8148225"
+        ],
+        "ofloxacin": [
+          "8148225"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "FLUCONAZOLE": {
+      "before": {
+        "apixaban": [
+          "34273071"
+        ],
+        "edoxaban": [
+          "34273071"
+        ],
+        "fluvastatin": [
+          "10952477"
+        ],
+        "pravastatin": [
+          "10952477"
+        ],
+        "rivaroxaban": [
+          "34273071"
+        ],
+        "rosuvastatin": [
+          "12451430"
+        ]
+      },
+      "after": {
+        "abrocitinib": [
+          "35226304"
+        ],
+        "apixaban": [
+          "34273071"
+        ],
+        "celecoxib": [
+          "39730940"
+        ],
+        "edoxaban": [
+          "34273071"
+        ],
+        "fentanyl": [
+          "17987285"
+        ],
+        "fluvastatin": [
+          "10952477"
+        ],
+        "glimepiride": [
+          "11309547"
+        ],
+        "ibuprofen": [
+          "16723553"
+        ],
+        "losartan": [
+          "9551703"
+        ],
+        "phenytoin": [
+          "2015731"
+        ],
+        "pravastatin": [
+          "10952477"
+        ],
+        "rivaroxaban": [
+          "34273071"
+        ],
+        "rosuvastatin": [
+          "12451430"
+        ],
+        "tacrolimus": [
+          "17044457"
+        ],
+        "zolpidem": [
+          "9871431"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "FLURBIPROFEN": {
+      "before": {},
+      "after": {
+        "atenolol": [
+          "6529525"
+        ],
+        "lithium": [
+          "9017771"
+        ],
+        "methotrexate": [
+          "2213774"
+        ],
+        "propranolol": [
+          "6529525"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "FUROSEMIDE": {
+      "before": {},
+      "after": {
+        "aspirin": [
+          "547103"
+        ],
+        "gentamicin": [
+          "902451"
+        ],
+        "metolazone": [
+          "3935455"
+        ],
+        "probenecid": [
+          "902453"
+        ],
+        "spironolactone": [
+          "902453"
+        ],
+        "tolvaptan": [
+          "17703139"
+        ],
+        "valsartan": [
+          "9272406"
+        ],
+        "warfarin": [
+          "624779"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "GABAPENTIN": {
+      "before": {},
+      "after": {
+        "magnesium oxide": [
+          "22240839"
+        ],
+        "morphine": [
+          "10866910"
+        ],
+        "omeprazole": [
+          "22240839"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "GENTAMICIN": {
+      "before": {
+        "digoxin": [
+          "15085946"
+        ]
+      },
+      "after": {
+        "carbenicillin": [
+          "6462107"
+        ],
+        "digoxin": [
+          "15085946"
+        ],
+        "furosemide": [
+          "902451"
+        ],
+        "piperacillin": [
+          "6462107"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "GRANISETRON": {
+      "before": {},
+      "after": {
+        "cimetidine": [
+          "15005875"
+        ],
+        "docetaxel": [
+          "16613665"
+        ],
+        "lorazepam": [
+          "1849732"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "HYDROCHLOROTHIAZIDE": {
+      "before": {},
+      "after": {
+        "diclofenac": [
+          "3549320"
+        ],
+        "ibuprofen": [
+          "3549320"
+        ],
+        "ramipril": [
+          "8385183"
+        ],
+        "sulindac": [
+          "3549320"
+        ],
+        "tolvaptan": [
+          "17703139"
+        ],
+        "valsartan": [
+          "23795576"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "IBUPROFEN": {
+      "before": {},
+      "after": {
+        "aspirin": [
+          "16952493"
+        ],
+        "fluconazole": [
+          "16723553"
+        ],
+        "hydrochlorothiazide": [
+          "3549320"
+        ],
+        "lithium": [
+          "3948485"
+        ],
+        "methotrexate": [
+          "2213774"
+        ],
+        "probenecid": [
+          "7409302"
+        ],
+        "voriconazole": [
+          "16723553"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "ITRACONAZOLE": {
+      "before": {
+        "apixaban": [
+          "34273071"
+        ],
+        "digoxin": [
+          "9421099"
+        ],
+        "rivaroxaban": [
+          "34273071"
+        ],
+        "simvastatin": [
+          "9542477"
+        ]
+      },
+      "after": {
+        "alprazolam": [
+          "9784084"
+        ],
+        "apixaban": [
+          "34273071"
+        ],
+        "atorvastatin": [
+          "9695720"
+        ],
+        "budesonide": [
+          "12386638"
+        ],
+        "dexamethasone": [
+          "11103751"
+        ],
+        "digoxin": [
+          "9421099"
+        ],
+        "domperidone": [
+          "22418831"
+        ],
+        "enzalutamide": [
+          "25929560"
+        ],
+        "loperamide": [
+          "16758263"
+        ],
+        "losartan": [
+          "9551703"
+        ],
+        "methylprednisolone": [
+          "9797792"
+        ],
+        "osimertinib": [
+          "29381826"
+        ],
+        "pitavastatin": [
+          "27121674"
+        ],
+        "prednisolone": [
+          "10853878"
+        ],
+        "rivaroxaban": [
+          "34273071"
+        ],
+        "rosuvastatin": [
+          "12709722"
+        ],
+        "simvastatin": [
+          "9542477"
+        ],
+        "triazolam": [
+          "7995001"
+        ]
+      },
+      "held": {
+        "edoxaban": [
+          "34273071"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "screen_title_hits"
+      ]
+    },
+    "LEVONORGESTREL": {
+      "before": {},
+      "after": {
+        "efavirenz": [
+          "36641094"
+        ],
+        "nevirapine": [
+          "26646680"
+        ],
+        "riociguat": [
+          "27162633"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "LEVOTHYROXINE": {
+      "before": {},
+      "after": {
+        "calcium acetate": [
+          "21595516"
+        ],
+        "calcium carbonate": [
+          "21595516"
+        ],
+        "calcium citrate": [
+          "21595516"
+        ],
+        "ciprofloxacin": [
+          "23647409"
+        ],
+        "rifampin": [
+          "23647409"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "LIDOCAINE": {
+      "before": {},
+      "after": {
+        "amikacin": [
+          "29561515"
+        ],
+        "cimetidine": [
+          "6824249"
+        ],
+        "fluvoxamine": [
+          "15845683"
+        ],
+        "metoprolol": [
+          "6822025"
+        ],
+        "nadolol": [
+          "6488678"
+        ],
+        "propranolol": [
+          "6488678"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "LOPERAMIDE": {
+      "before": {},
+      "after": {
+        "desmopressin": [
+          "10424324"
+        ],
+        "gemfibrozil": [
+          "16758263"
+        ],
+        "itraconazole": [
+          "16758263"
+        ],
+        "ritonavir": [
+          "11719726"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "LORAZEPAM": {
+      "before": {},
+      "after": {
+        "granisetron": [
+          "1849732"
+        ],
+        "metronidazole": [
+          "3360972"
+        ],
+        "probenecid": [
+          "4020675"
+        ],
+        "rifampin": [
+          "15961980"
+        ],
+        "valproate": [
+          "15961980"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "LOSARTAN": {
+      "before": {
+        "noscapine": [
+          "20668444"
+        ]
+      },
+      "after": {
+        "erythromycin": [
+          "9542475"
+        ],
+        "fluconazole": [
+          "9551703"
+        ],
+        "itraconazole": [
+          "9551703"
+        ],
+        "noscapine": [
+          "20668444"
+        ],
+        "rifampin": [
+          "9542475"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "MACITENTAN": {
+      "before": {},
+      "after": {
+        "cyclosporine": [
+          "22189899"
+        ],
+        "ketoconazole": [
+          "23568224"
+        ],
+        "rifampin": [
+          "22189899"
+        ],
+        "riociguat": [
+          "31552642"
+        ],
+        "rivaroxaban": [
+          "30192025"
+        ],
+        "rosuvastatin": [
+          "31552642"
+        ],
+        "sildenafil": [
+          "24962473"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "MAGNESIUM HYDROXIDE": {
+      "before": {
+        "glyburide": [
+          "1931470"
+        ]
+      },
+      "after": {
+        "chlorpropamide": [
+          "1623912"
+        ],
+        "glipizide": [
+          "1988239"
+        ],
+        "glyburide": [
+          "1931470"
+        ],
+        "mefenamic acid": [
+          "3266151"
+        ],
+        "tolbutamide": [
+          "1623912"
+        ],
+        "tolfenamic acid": [
+          "3266151"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "MAGNESIUM OXIDE": {
+      "before": {},
+      "after": {
+        "carbidopa": [
+          "30382297"
+        ],
+        "gabapentin": [
+          "22240839"
+        ],
+        "levodopa": [
+          "30382297"
+        ],
+        "trichlormethiazide": [
+          "4032271"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "MEBENDAZOLE": {
+      "before": {},
+      "after": {
+        "cimetidine": [
+          "3663452"
+        ],
+        "ritonavir": [
+          "19562329"
+        ],
+        "theophylline": [
+          "2979257"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "METFORMIN": {
+      "before": {
+        "cimetidine": [
+          "3593625"
+        ],
+        "dolutegravir": [
+          "26974526"
+        ],
+        "ranolazine": [
+          "27128216"
+        ],
+        "vandetanib": [
+          "25117183"
+        ]
+      },
+      "after": {
+        "acarbose": [
+          "7818725"
+        ],
+        "cephalexin": [
+          "12222753"
+        ],
+        "cimetidine": [
+          "3593625"
+        ],
+        "dolutegravir": [
+          "26974526"
+        ],
+        "mirabegron": [
+          "27350625"
+        ],
+        "pyrimethamine": [
+          "21544077"
+        ],
+        "ranolazine": [
+          "27128216"
+        ],
+        "topiramate": [
+          "25219351"
+        ],
+        "trimethoprim": [
+          "23305245"
+        ],
+        "vandetanib": [
+          "25117183"
+        ],
+        "verapamil": [
+          "25060604"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "METHOTREXATE": {
+      "before": {},
+      "after": {
+        "celecoxib": [
+          "10606360"
+        ],
+        "flurbiprofen": [
+          "2213774"
+        ],
+        "ibuprofen": [
+          "2213774"
+        ],
+        "meloxicam": [
+          "9150070"
+        ],
+        "naproxen": [
+          "2328562"
+        ],
+        "piroxicam": [
+          "7788170"
+        ]
+      },
+      "held": {
+        "aspirin": [
+          "1747136",
+          "2273459"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "check_synonyms_and_label",
+        "screen_title_hits"
+      ]
+    },
+    "METHYLPREDNISOLONE": {
+      "before": {},
+      "after": {
+        "aprepitant": [
+          "12844131"
+        ],
+        "diltiazem": [
+          "10741623"
+        ],
+        "itraconazole": [
+          "9797792"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "METOCLOPRAMIDE": {
+      "before": {},
+      "after": {
+        "acetaminophen": [
+          "3197094"
+        ],
+        "cyclosporine": [
+          "3544377"
+        ],
+        "digoxin": [
+          "6499354"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "METOLAZONE": {
+      "before": {},
+      "after": {
+        "furosemide": [
+          "3935455"
+        ],
+        "indomethacin": [
+          "8199745"
+        ],
+        "spironolactone": [
+          "319937"
+        ],
+        "sulindac": [
+          "8199745"
+        ]
+      },
+      "held": {
+        "bumetanide": [
+          "3981464",
+          "4031114"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "screen_title_hits"
+      ]
+    },
+    "METRONIDAZOLE": {
+      "before": {},
+      "after": {
+        "alprazolam": [
+          "3360972"
+        ],
+        "diazepam": [
+          "3979002"
+        ],
+        "lorazepam": [
+          "3360972"
+        ],
+        "warfarin": [
+          "934223"
+        ]
+      },
+      "held": {
+        "phenytoin": [
+          "3360972",
+          "3979002"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "screen_title_hits"
+      ]
+    },
+    "MIDAZOLAM": {
+      "before": {
+        "rifampin": [
+          "16580903"
+        ],
+        "telaprevir": [
+          "22162542"
+        ],
+        "vandetanib": [
+          "25117183"
+        ]
+      },
+      "after": {
+        "clarithromycin": [
+          "17635500"
+        ],
+        "diltiazem": [
+          "8198928"
+        ],
+        "enzalutamide": [
+          "25929560"
+        ],
+        "fosaprepitant": [
+          "21209230"
+        ],
+        "rifampin": [
+          "16580903"
+        ],
+        "riociguat": [
+          "27162627"
+        ],
+        "telaprevir": [
+          "22162542"
+        ],
+        "ursodeoxycholic acid": [
+          "18157519"
+        ],
+        "vandetanib": [
+          "25117183"
+        ],
+        "verapamil": [
+          "8198928"
+        ]
+      },
+      "held": {
+        "chlorzoxazone": [
+          "11736864",
+          "31222796"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "screen_title_hits"
+      ]
+    },
+    "MIRABEGRON": {
+      "before": {
+        "digoxin": [
+          "27350625"
+        ]
+      },
+      "after": {
+        "desipramine": [
+          "23728524"
+        ],
+        "digoxin": [
+          "27350625"
+        ],
+        "metformin": [
+          "27350625"
+        ],
+        "metoprolol": [
+          "23728524"
+        ],
+        "warfarin": [
+          "27350625"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "MORPHINE": {
+      "before": {
+        "clopidogrel": [
+          "24315907"
+        ]
+      },
+      "after": {
+        "clopidogrel": [
+          "24315907"
+        ],
+        "gabapentin": [
+          "10866910"
+        ],
+        "rifampin": [
+          "9272811"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "NIFEDIPINE": {
+      "before": {
+        "digoxin": [
+          "3943268"
+        ]
+      },
+      "after": {
+        "digoxin": [
+          "3943268"
+        ],
+        "diltiazem": [
+          "1688989"
+        ],
+        "omeprazole": [
+          "37669218"
+        ],
+        "rifampin": [
+          "8894514"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "OFLOXACIN": {
+      "before": {},
+      "after": {
+        "calcium carbonate": [
+          "2088202"
+        ],
+        "ferrous sulfate": [
+          "8148225"
+        ],
+        "sucralfate": [
+          "8192452"
+        ],
+        "theophylline": [
+          "3481439"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "OMEPRAZOLE": {
+      "before": {
+        "clopidogrel": [
+          "18206732"
+        ],
+        "noscapine": [
+          "20668444"
+        ]
+      },
+      "after": {
+        "clarithromycin": [
+          "10511062"
+        ],
+        "clopidogrel": [
+          "18206732"
+        ],
+        "enzalutamide": [
+          "25929560"
+        ],
+        "escitalopram": [
+          "16120067"
+        ],
+        "gabapentin": [
+          "22240839"
+        ],
+        "nifedipine": [
+          "37669218"
+        ],
+        "noscapine": [
+          "20668444"
+        ],
+        "osimertinib": [
+          "29178442"
+        ],
+        "phenytoin": [
+          "2396305"
+        ],
+        "riociguat": [
+          "27162626"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "OSIMERTINIB": {
+      "before": {},
+      "after": {
+        "itraconazole": [
+          "29381826"
+        ],
+        "omeprazole": [
+          "29178442"
+        ],
+        "rifampin": [
+          "29381826"
+        ],
+        "rosuvastatin": [
+          "30171779"
+        ],
+        "simvastatin": [
+          "30171779"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "PHENYTOIN": {
+      "before": {},
+      "after": {
+        "amiodarone": [
+          "2337037"
+        ],
+        "chloramphenicol": [
+          "7177912"
+        ],
+        "dexamethasone": [
+          "6502166"
+        ],
+        "fluconazole": [
+          "2015731"
+        ],
+        "omeprazole": [
+          "2396305"
+        ],
+        "quetiapine": [
+          "11199955"
+        ],
+        "topiramate": [
+          "12102670"
+        ],
+        "voriconazole": [
+          "14616412"
+        ]
+      },
+      "held": {
+        "metronidazole": [
+          "3360972",
+          "3979002"
+        ],
+        "sucralfate": [
+          "2489199",
+          "3755676",
+          "3840029"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "screen_title_hits"
+      ]
+    },
+    "PIROXICAM": {
+      "before": {},
+      "after": {
+        "aspirin": [
+          "89124"
+        ],
+        "cimetidine": [
+          "3488542"
+        ],
+        "methotrexate": [
+          "7788170"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "PITAVASTATIN": {
+      "before": {},
+      "after": {
+        "efavirenz": [
+          "25202920"
+        ],
+        "itraconazole": [
+          "27121674"
+        ],
+        "rifampin": [
+          "23831870"
+        ],
+        "ursodeoxycholic acid": [
+          "25138679"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "PRAMIPEXOLE": {
+      "before": {},
+      "after": {
+        "domperidone": [
+          "17578485"
+        ],
+        "levodopa": [
+          "12011296"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ]
+    },
+    "PRAZIQUANTEL": {
+      "before": {},
+      "after": {
+        "cimetidine": [
+          "7779153"
+        ],
+        "ketoconazole": [
+          "18021336"
+        ],
+        "rifampin": [
+          "12426514"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "PREDNISOLONE": {
+      "before": {},
+      "after": {
+        "itraconazole": [
+          "10853878"
+        ],
+        "ketoconazole": [
+          "1827622"
+        ],
+        "rifampin": [
+          "6403136"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "PROPRANOLOL": {
+      "before": {},
+      "after": {
+        "cimetidine": [
+          "3392231"
+        ],
+        "flurbiprofen": [
+          "6529525"
+        ],
+        "lidocaine": [
+          "6488678"
+        ],
+        "sumatriptan": [
+          "1659437"
+        ],
+        "verapamil": [
+          "2054272"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "QUETIAPINE": {
+      "before": {},
+      "after": {
+        "carbamazepine": [
+          "16390352"
+        ],
+        "ketoconazole": [
+          "16390352"
+        ],
+        "phenytoin": [
+          "11199955"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "RAMIPRIL": {
+      "before": {
+        "digoxin": [
+          "3034035"
+        ]
+      },
+      "after": {
+        "aliskiren": [
+          "17073832"
+        ],
+        "digoxin": [
+          "3034035"
+        ],
+        "hydrochlorothiazide": [
+          "8385183"
+        ],
+        "indomethacin": [
+          "12164885"
+        ],
+        "telmisartan": [
+          "18378520"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "RIFAMPIN": {
+      "before": {
+        "apixaban": [
+          "26749408"
+        ],
+        "clopidogrel": [
+          "20492465"
+        ],
+        "midazolam": [
+          "16580903"
+        ],
+        "simvastatin": [
+          "16580903"
+        ]
+      },
+      "after": {
+        "abrocitinib": [
+          "35226304"
+        ],
+        "apixaban": [
+          "26749408"
+        ],
+        "bosentan": [
+          "17251982"
+        ],
+        "clopidogrel": [
+          "20492465"
+        ],
+        "cyclosporine": [
+          "1424418"
+        ],
+        "dienogest": [
+          "22445438"
+        ],
+        "glimepiride": [
+          "11136298"
+        ],
+        "levothyroxine": [
+          "23647409"
+        ],
+        "lorazepam": [
+          "15961980"
+        ],
+        "losartan": [
+          "9542475"
+        ],
+        "macitentan": [
+          "22189899"
+        ],
+        "midazolam": [
+          "16580903"
+        ],
+        "morphine": [
+          "9272811"
+        ],
+        "nifedipine": [
+          "8894514"
+        ],
+        "osimertinib": [
+          "29381826"
+        ],
+        "pitavastatin": [
+          "23831870"
+        ],
+        "praziquantel": [
+          "12426514"
+        ],
+        "prednisolone": [
+          "6403136"
+        ],
+        "simvastatin": [
+          "16580903"
+        ],
+        "tacrolimus": [
+          "9987705"
+        ],
+        "tamoxifen": [
+          "9871429"
+        ],
+        "tramadol": [
+          "23242004"
+        ],
+        "triazolam": [
+          "9024169"
+        ],
+        "zolpidem": [
+          "9433391"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "RIOCIGUAT": {
+      "before": {},
+      "after": {
+        "aluminum and magnesium hydroxide": [
+          "27162626"
+        ],
+        "aspirin": [
+          "27162625"
+        ],
+        "clarithromycin": [
+          "27162627"
+        ],
+        "ethinylestradiol": [
+          "27162633"
+        ],
+        "ketoconazole": [
+          "27162627"
+        ],
+        "levonorgestrel": [
+          "27162633"
+        ],
+        "macitentan": [
+          "31552642"
+        ],
+        "midazolam": [
+          "27162627"
+        ],
+        "omeprazole": [
+          "27162626"
+        ],
+        "sildenafil": [
+          "25657022"
+        ],
+        "warfarin": [
+          "20801938"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "RITONAVIR": {
+      "before": {
+        "apixaban": [
+          "38393578"
+        ],
+        "digoxin": [
+          "15229466"
+        ],
+        "edoxaban": [
+          "38393578"
+        ],
+        "rivaroxaban": [
+          "38393578"
+        ]
+      },
+      "after": {
+        "alprazolam": [
+          "10801241"
+        ],
+        "apixaban": [
+          "38393578"
+        ],
+        "digoxin": [
+          "15229466"
+        ],
+        "edoxaban": [
+          "38393578"
+        ],
+        "fentanyl": [
+          "10485779"
+        ],
+        "loperamide": [
+          "11719726"
+        ],
+        "mebendazole": [
+          "19562329"
+        ],
+        "rivaroxaban": [
+          "38393578"
+        ],
+        "sildenafil": [
+          "10930961"
+        ],
+        "triazolam": [
+          "10935688"
+        ],
+        "zolpidem": [
+          "10935688"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "RIVAROXABAN": {
+      "before": {
+        "carbamazepine": [
+          "40290437"
+        ],
+        "fluconazole": [
+          "34273071"
+        ],
+        "isavuconazole": [
+          "34273071"
+        ],
+        "itraconazole": [
+          "34273071"
+        ],
+        "ketoconazole": [
+          "34273071"
+        ],
+        "posaconazole": [
+          "34273071"
+        ],
+        "ritonavir": [
+          "38393578"
+        ],
+        "voriconazole": [
+          "34273071"
+        ]
+      },
+      "after": {
+        "carbamazepine": [
+          "40290437"
+        ],
+        "fluconazole": [
+          "34273071"
+        ],
+        "isavuconazole": [
+          "34273071"
+        ],
+        "itraconazole": [
+          "34273071"
+        ],
+        "ketoconazole": [
+          "34273071"
+        ],
+        "macitentan": [
+          "30192025"
+        ],
+        "posaconazole": [
+          "34273071"
+        ],
+        "ritonavir": [
+          "38393578"
+        ],
+        "voriconazole": [
+          "34273071"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "ROSUVASTATIN": {
+      "before": {
+        "aluminum and magnesium hydroxide": [
+          "18355422"
+        ],
+        "cyclosporine": [
+          "15289793"
+        ],
+        "fluconazole": [
+          "12451430"
+        ],
+        "fostamatinib": [
+          "26748647"
+        ],
+        "ticagrelor": [
+          "37786998"
+        ]
+      },
+      "after": {
+        "aluminum and magnesium hydroxide": [
+          "18355422"
+        ],
+        "cyclosporine": [
+          "15289793"
+        ],
+        "erythromycin": [
+          "12682802"
+        ],
+        "fluconazole": [
+          "12451430"
+        ],
+        "fostamatinib": [
+          "26748647"
+        ],
+        "gemfibrozil": [
+          "15116058"
+        ],
+        "itraconazole": [
+          "12709722"
+        ],
+        "macitentan": [
+          "31552642"
+        ],
+        "osimertinib": [
+          "30171779"
+        ],
+        "ticagrelor": [
+          "37786998"
+        ]
+      },
+      "held": {
+        "warfarin": [
+          "16027403",
+          "16133549",
+          "22149769",
+          "32533893"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "screen_title_hits"
+      ]
+    },
+    "SIMVASTATIN": {
+      "before": {
+        "clarithromycin": [
+          "29716858"
+        ],
+        "erythromycin": [
+          "9728898"
+        ],
+        "fostamatinib": [
+          "26748647"
+        ],
+        "itraconazole": [
+          "9542477"
+        ],
+        "ketoconazole": [
+          "16580903"
+        ],
+        "nelfinavir": [
+          "11709322"
+        ],
+        "posaconazole": [
+          "22176629"
+        ],
+        "rifampin": [
+          "16580903"
+        ]
+      },
+      "after": {
+        "clarithromycin": [
+          "29716858"
+        ],
+        "erythromycin": [
+          "9728898"
+        ],
+        "fostamatinib": [
+          "26748647"
+        ],
+        "itraconazole": [
+          "9542477"
+        ],
+        "ketoconazole": [
+          "16580903"
+        ],
+        "nelfinavir": [
+          "11709322"
+        ],
+        "osimertinib": [
+          "30171779"
+        ],
+        "posaconazole": [
+          "22176629"
+        ],
+        "rifampin": [
+          "16580903"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "SPIRONOLACTONE": {
+      "before": {},
+      "after": {
+        "digoxin": [
+          "679595"
+        ],
+        "enalapril": [
+          "16842666"
+        ],
+        "furosemide": [
+          "902453"
+        ],
+        "metolazone": [
+          "319937"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "SUMATRIPTAN": {
+      "before": {},
+      "after": {
+        "clarithromycin": [
+          "12017403"
+        ],
+        "naproxen": [
+          "10631628"
+        ],
+        "propranolol": [
+          "1659437"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "TACROLIMUS": {
+      "before": {},
+      "after": {
+        "amlodipine": [
+          "23438946"
+        ],
+        "chloramphenicol": [
+          "12421465"
+        ],
+        "fluconazole": [
+          "17044457"
+        ],
+        "ketoconazole": [
+          "9246018"
+        ],
+        "rifampin": [
+          "9987705"
+        ],
+        "voriconazole": [
+          "31152598"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "TAMOXIFEN": {
+      "before": {},
+      "after": {
+        "exemestane": [
+          "16361559"
+        ],
+        "paroxetine": [
+          "14652237"
+        ],
+        "rifampin": [
+          "9871429"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "TERBINAFINE": {
+      "before": {},
+      "after": {
+        "desipramine": [
+          "12412819"
+        ],
+        "paroxetine": [
+          "17124578"
+        ],
+        "tramadol": [
+          "25560051"
+        ],
+        "venlafaxine": [
+          "17687273"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "TETRACYCLINE": {
+      "before": {},
+      "after": {
+        "zinc sulfate": [
+          "786686"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ]
+    },
+    "THEOPHYLLINE": {
+      "before": {},
+      "after": {
+        "acyclovir": [
+          "8996645"
+        ],
+        "cimetidine": [
+          "9114903"
+        ],
+        "ciprofloxacin": [
+          "3481439",
+          "9114903"
+        ],
+        "febuxostat": [
+          "22541837"
+        ],
+        "mebendazole": [
+          "2979257"
+        ],
+        "ofloxacin": [
+          "3481439"
+        ],
+        "pefloxacin": [
+          "3481439"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "TOLVAPTAN": {
+      "before": {
+        "digoxin": [
+          "20679500"
+        ]
+      },
+      "after": {
+        "digoxin": [
+          "20679500"
+        ],
+        "furosemide": [
+          "17703139"
+        ],
+        "hydrochlorothiazide": [
+          "17703139"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "TOPIRAMATE": {
+      "before": {},
+      "after": {
+        "carbamazepine": [
+          "8764818"
+        ],
+        "metformin": [
+          "25219351"
+        ],
+        "phenytoin": [
+          "12102670"
+        ],
+        "pioglitazone": [
+          "25219351"
+        ],
+        "valproate": [
+          "9070595"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "TRAMADOL": {
+      "before": {
+        "escitalopram": [
+          "19710642"
+        ],
+        "paroxetine": [
+          "15903129"
+        ]
+      },
+      "after": {
+        "escitalopram": [
+          "19710642"
+        ],
+        "paroxetine": [
+          "15903129"
+        ],
+        "rifampin": [
+          "23242004"
+        ],
+        "terbinafine": [
+          "25560051"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "TRICHLORMETHIAZIDE": {
+      "before": {},
+      "after": {
+        "magnesium oxide": [
+          "4032271"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "seek_partner_studies",
+        "screen_title_hits"
+      ]
+    },
+    "URSODEOXYCHOLIC ACID": {
+      "before": {},
+      "after": {
+        "ethinylestradiol": [
+          "15289960"
+        ],
+        "midazolam": [
+          "18157519"
+        ],
+        "pitavastatin": [
+          "25138679"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "VALSARTAN": {
+      "before": {},
+      "after": {
+        "aliskiren": [
+          "17073832"
+        ],
+        "dapagliflozin": [
+          "22271159"
+        ],
+        "furosemide": [
+          "9272406"
+        ],
+        "hydrochlorothiazide": [
+          "23795576"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "VERAPAMIL": {
+      "before": {
+        "digoxin": [
+          "2007320"
+        ]
+      },
+      "after": {
+        "dabigatran etexilate": [
+          "22946890"
+        ],
+        "digoxin": [
+          "2007320"
+        ],
+        "metformin": [
+          "25060604"
+        ],
+        "midazolam": [
+          "8198928"
+        ],
+        "propranolol": [
+          "2054272"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "VORICONAZOLE": {
+      "before": {
+        "apixaban": [
+          "34273071"
+        ],
+        "atorvastatin": [
+          "37251310"
+        ],
+        "edoxaban": [
+          "34273071"
+        ],
+        "rivaroxaban": [
+          "34273071"
+        ]
+      },
+      "after": {
+        "apixaban": [
+          "34273071"
+        ],
+        "atorvastatin": [
+          "37251310"
+        ],
+        "budesonide": [
+          "31953533"
+        ],
+        "diclofenac": [
+          "18034666"
+        ],
+        "edoxaban": [
+          "34273071"
+        ],
+        "fentanyl": [
+          "17987285"
+        ],
+        "ibuprofen": [
+          "16723553"
+        ],
+        "phenytoin": [
+          "14616412"
+        ],
+        "rivaroxaban": [
+          "34273071"
+        ],
+        "tacrolimus": [
+          "31152598"
+        ],
+        "venlafaxine": [
+          "17687273"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "WARFARIN": {
+      "before": {
+        "acetaminophen": [
+          "15752384",
+          "17145598",
+          "17461702",
+          "21191575"
+        ]
+      },
+      "after": {
+        "acetaminophen": [
+          "15752384",
+          "17145598",
+          "17461702",
+          "21191575"
+        ],
+        "amiodarone": [
+          "1563209"
+        ],
+        "bosentan": [
+          "10434238"
+        ],
+        "bumetanide": [
+          "624779"
+        ],
+        "celecoxib": [
+          "10868317"
+        ],
+        "enzalutamide": [
+          "25929560"
+        ],
+        "furosemide": [
+          "624779"
+        ],
+        "metronidazole": [
+          "934223"
+        ],
+        "mirabegron": [
+          "27350625"
+        ],
+        "riociguat": [
+          "20801938"
+        ]
+      },
+      "held": {
+        "rosuvastatin": [
+          "16027403",
+          "16133549",
+          "22149769",
+          "32533893"
+        ]
+      },
+      "next": [
+        "check_product_version_route",
+        "compare_discordant_endpoints",
+        "screen_title_hits"
+      ]
+    },
+    "ZINC SULFATE": {
+      "before": {},
+      "after": {
+        "cephalexin": [
+          "22023069"
+        ],
+        "doxycycline": [
+          "786686"
+        ],
+        "tetracycline": [
+          "786686"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    },
+    "ZOLPIDEM": {
+      "before": {},
+      "after": {
+        "fluconazole": [
+          "9871431"
+        ],
+        "ketoconazole": [
+          "9871431"
+        ],
+        "rifampin": [
+          "9433391"
+        ],
+        "ritonavir": [
+          "10935688"
+        ]
+      },
+      "held": {},
+      "next": [
+        "check_product_version_route",
+        "screen_title_hits"
+      ]
+    }
+  },
+  "prior_sha256": "1c1e9e313fcb438aec5a577cbb16e937a540969b2d36e3aa27369b662eb0c4a6"
+}

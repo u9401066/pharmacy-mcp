@@ -1,0 +1,625 @@
+{
+  "patch_sha256": "f6f8617bfde967fe241794834c577d0730e4b2ed087ef0d9c2cf97903e8771da",
+  "snapshot": "5a0cdd4594fdaf9c369381db349dafcd15f90dcafebced47e61415a1027e42fb",
+  "records": {
+    "A02A-1": {
+      "name": "MAGNESIUM OXIDE",
+      "code": "A013382100",
+      "ingredient": "MAGNESIUM OXIDE 250 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第013382號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第013382號",
+          "sha256": "ae2349f48e2b55422675f67b47470331003de654b5d29a2a6a79e85a203255c1",
+          "observed": "2026-12-31T16:33:18.675559+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC013382%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "no_interaction_heading",
+          "hits": []
+        }
+      ]
+    },
+    "A02B-3": {
+      "name": "OMEPRAZOLE",
+      "code": "AB45016100",
+      "ingredient": "OMEPRAZOLE 20 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第045016號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第045016號",
+          "sha256": "e5b558ce58c0dfa17ebc9141c803e2f70eede8ef664a48b8fd6b3d3961b1e461",
+          "observed": "2026-12-31T14:56:18.835450+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC045016%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "clarithromycin",
+              "clopidogrel",
+              "phenytoin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "80ad0d8c8e9ebd282f9de01d114d1ac7945012d630fbb6b33424b217bdc3496b",
+            "3": "ba4e3ed1f06945046443af6bedcbad9eebb1dbcd0564ad86844cdc433e4f29b7",
+            "7": "919580e864ba8426d0e989f243c4a41fcf813e4174c879914b3746ef446ab19c",
+            "11": "864f7e6ef70e991e633572bc6481a33634171b3b3a76964d6a638e6741403a07"
+          },
+          "hits": [
+            "clarithromycin",
+            "clopidogrel",
+            "phenytoin"
+          ]
+        }
+      ]
+    },
+    "A06A-2": {
+      "name": "MAGNESIUM OXIDE",
+      "code": "A023521100",
+      "ingredient": "MAGNESIUM OXIDE 250 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第023521號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第023521號",
+          "sha256": "72b753679d830d4152db3fa9cabfd294bf0c3ced1c05a77cc07b5d328c577460",
+          "observed": "2026-12-31T16:33:22.752819+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC023521%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "no_interaction_heading",
+          "hits": []
+        }
+      ]
+    },
+    "A12C-2": {
+      "name": "ZINC SULFATE",
+      "code": "A025124100",
+      "ingredient": "ZINC SULFATE 15 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第025124號",
+      "captures": []
+    },
+    "B01A-1": {
+      "name": "ASPIRIN",
+      "code": "AC373441G0",
+      "ingredient": "ASPIRIN 100 MG",
+      "form": "腸溶微粒膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第037344號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第037344號",
+          "sha256": "e14ced864756ae8e2abd2947eeb28c8d607f921bbe1abe7803d28036b0cdc399",
+          "observed": "2026-12-31T15:12:46.364463+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC037344%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "digoxin",
+              "methotrexate",
+              "probenecid"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b34fd16685f7d77777ab164cd71c9fb72763a0b38d84fe514f07729efd5d39b7",
+            "3": "bba280d2251b6955699a6178c138b29dc6cfdedded6cd527e33017356fbf603d",
+            "7": "c9c6b763734ed8bcbb8786a3d8daf13b71e6e0acd0721e79f8a2dc22ace63339",
+            "11": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93"
+          },
+          "hits": [
+            "digoxin",
+            "methotrexate",
+            "probenecid"
+          ]
+        }
+      ]
+    },
+    "C01A-1": {
+      "name": "DIGOXIN",
+      "code": "BC09554100",
+      "ingredient": "DIGOXIN .25 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第009554號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6eee4992-4736-4d16-acda-a9e727477f92?c=2",
+          "sha256": "cb1abe12731f9292a0a49937fb33ba1fe79e1e775883af4be74741c5eaf978ce",
+          "observed": "2026-12-31T14:56:36.580485+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6eee4992-4736-4d16-acda-a9e727477f92?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_text",
+          "hits": [
+            "acarbose",
+            "amiodarone",
+            "atorvastatin",
+            "carvedilol",
+            "diltiazem",
+            "erythromycin",
+            "gentamicin",
+            "indomethacin",
+            "itraconazole",
+            "metoclopramide",
+            "mirabegron",
+            "nefazodone",
+            "nifedipine",
+            "quinidine",
+            "ritonavir",
+            "spironolactone",
+            "telmisartan",
+            "tolvaptan",
+            "trimethoprim",
+            "vandetanib",
+            "verapamil"
+          ]
+        }
+      ]
+    },
+    "C02K-1": {
+      "name": "RIOCIGUAT",
+      "code": "BB26414100",
+      "ingredient": "RIOCIGUAT 2.5 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛部藥輸字第026414號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026414號",
+          "sha256": "894771106cfde01073e51ed0d79f1c868fab7a22130d0d7c09dce72d03d1f9df",
+          "observed": "2026-12-31T16:33:27.694059+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC026414%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "reviewed_chinese": {
+            "aspirin": [
+              "乙醯水楊酸",
+              "阿斯匹靈"
+            ],
+            "aluminum and magnesium hydroxide": [
+              "氫氧化鋁/氫氧化鎂"
+            ]
+          },
+          "section_hits": {
+            "7": [
+              "aluminum and magnesium hydroxide",
+              "aspirin",
+              "ketoconazole",
+              "sildenafil",
+              "warfarin"
+            ],
+            "11": [
+              "ketoconazole",
+              "midazolam",
+              "sildenafil",
+              "warfarin"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "5fd4552a642901df0625a6ce1f6fe97f778576c7f0877fb9bb4cc675c007a4c8",
+            "3": "4a6842da3cbb5e725ede9d91363b45d96cd7a69cc137261e82e006cb91e81ae4",
+            "7": "3bb03080c72653ca08742e853e2c2e354c778623a3211ac84c65fae6d94c4baf",
+            "11": "311edee0a5ce3f00e9a4685564d0d9c39b03785e00df673faa4248c2374f0f94"
+          },
+          "hits": [
+            "aluminum and magnesium hydroxide",
+            "aspirin",
+            "ketoconazole",
+            "midazolam",
+            "sildenafil",
+            "warfarin"
+          ]
+        }
+      ]
+    },
+    "C03A-2": {
+      "name": "HYDROCHLOROTHIAZIDE",
+      "code": "AB033881G0",
+      "ingredient": "HYDROCHLOROTHIAZIDE 50 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第003388號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第003388號",
+          "sha256": "905029486782444a69e1f8cea9240889a96686d52ef55b02067e940ab42721aa",
+          "observed": "2026-12-31T15:24:50.616499+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC003388%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "6e91ea907bbe8a7f8416618d56bd3ae68d1fd4f089fed339911268249112bf5c",
+            "3": "783fb03ac696abd6e40e97d8c6a81ca903f5b16350978aaa20559592a744e789",
+            "7": "d951e619670a07be5cd84cd2296c2750c479e1f1b7a5cc82af50582ff2ff39cf",
+            "11": "01e038143c660488be4081aaa461c33a3dc4edcaaf160bec7e1df5ca9bbc328e"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "C03D-1": {
+      "name": "SPIRONOLACTONE",
+      "code": "AC415451G0",
+      "ingredient": "SPIRONOLACTONE 25 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第041545號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_482d20f6-ad16-4e91-b9f8-697523e58cc5?c=2",
+          "sha256": "fa50255bd3d84a44a554c937f632b5c8018631a67648c5537516eb0b76f1cb6a",
+          "observed": "2026-12-31T16:33:30.418345+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_482d20f6-ad16-4e91-b9f8-697523e58cc5?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_text",
+          "hits": [
+            "digoxin"
+          ]
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_666105a6-eb1a-4a4c-999e-6b5b2a5d199f?c=2",
+          "sha256": "1f73a2176386136af6c16ad89a69404d491af02e7e52be5a0912aeb4219de0e4",
+          "observed": "2026-12-31T16:33:40.694717+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_666105a6-eb1a-4a4c-999e-6b5b2a5d199f?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_96e0c386-cf1a-4d40-9673-5d535462f993?c=2",
+          "sha256": "39950757d647e322135c50771302983cdf0c4037930df386d994a2f3912fb636",
+          "observed": "2026-12-31T16:33:54.609668+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_96e0c386-cf1a-4d40-9673-5d535462f993?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        }
+      ]
+    },
+    "C09A-1": {
+      "name": "RAMIPRIL",
+      "code": "BC23518100",
+      "ingredient": "RAMIPRIL 2.5 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第023518號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_65476b22-cd56-4469-827d-3fbc249ab776?c=2",
+          "sha256": "e50674654feaadc2076fb380a12f7a8ca773608ce0aa11f23f8206e644aa8b16",
+          "observed": "2026-12-31T16:33:58.770299+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_65476b22-cd56-4469-827d-3fbc249ab776?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_text",
+          "hits": [
+            "aliskiren",
+            "indomethacin"
+          ]
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_d0c88c66-160f-49f3-b59b-78e7bd27ede3?c=2",
+          "sha256": "aa468a1afb1826e9ce9ad8dc6093d434214c06e656bcd4e3e52665fe8d268744",
+          "observed": "2026-12-31T16:34:23.230233+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_d0c88c66-160f-49f3-b59b-78e7bd27ede3?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_permit_unverified",
+          "hits": []
+        }
+      ]
+    },
+    "D06B-3": {
+      "name": "ACYCLOVIR",
+      "code": "AC35391321",
+      "ingredient": "ACYCLOVIR 50 MG/GM",
+      "form": "乳膏劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第035391號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第035391號",
+          "sha256": "2eed23cca25ec8d87bdc052a1e4cf5c1c7fa5592b5fce2f74d486fc6a8cf3efb",
+          "observed": "2026-12-31T16:34:27.695512+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC035391%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "4ec82da29ef2e8821eeb81ada111dfa6cabfd7f4565865689c7f8330aec5bd28",
+            "3": "5ad553a124c5469294cda07cbfdb76f54fa7594168144afa317d75fc335e33e7",
+            "7": "362a202e0948ec97149327e85dcda0518164a6b84d2e3ee1e6be868f7874012f",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "G03A-1": {
+      "name": "LEVONORGESTREL",
+      "code": "BC225015FR",
+      "ingredient": "LEVONORGESTREL 52 MG",
+      "form": "子宮內避孕器",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第022501號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022501號",
+          "sha256": "1a09a3426c80c9204856f953af11ae5a0037d5b27b31f7f7961a529f8915aa23",
+          "observed": "2026-12-31T16:34:31.076303+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022501%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "0785d912622d8998698ccd496823f9334ecc30c7c1aec9a37af7dabc1ee49b3c",
+            "3": "7da9920260df6cc06cc243e1145a0519ea808655c4927a640d9659f417aeece0",
+            "7": "05251b1eb1d61ac104f3359c6cfaa0ad6d17634bf9806a80d829c777c4959322",
+            "11": "67e70e8910e8a661acec2fd1eb2a0a8a31919ca0547ee68bc47de8f2d7a4f856"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "J01B-2": {
+      "name": "CHLORAMPHENICOL",
+      "code": "A024390100",
+      "ingredient": "CHLORAMPHENICOL 250 MG",
+      "form": "膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥製字第024390號",
+      "captures": []
+    },
+    "J01C-3": {
+      "name": "AMPICILLIN",
+      "code": "AC16378100",
+      "ingredient": "AMPICILLIN 500 MG",
+      "form": "膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥製字第016378號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_ac8fccf5-ae2e-4532-90db-89b7d0b35a21?c=2",
+          "sha256": "eb8d3d9f9758220c334199184f16038b35178aa17927bc1b1b524fb67bb9fe2d",
+          "observed": "2026-12-31T16:34:34.721736+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_ac8fccf5-ae2e-4532-90db-89b7d0b35a21?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        }
+      ]
+    },
+    "J01F-2": {
+      "name": "CLARITHROMYCIN",
+      "code": "AC44366100",
+      "ingredient": "CLARITHROMYCIN 250 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第044366號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044366號",
+          "sha256": "9ae64a5a6f8176dcf3ee8ac1b826f71826f89c021b18d07645de285146cac8f6",
+          "observed": "2026-12-31T14:57:20.334535+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC044366%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "digoxin",
+              "midazolam",
+              "omeprazole",
+              "simvastatin"
+            ],
+            "11": [
+              "omeprazole"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "eaecfa33f058d4aab28f4b557a5d4958067afade4ca340d6005a6e1de3cbe679",
+            "3": "c5816bc52898cbc74b916212618f56ee59b58757e2c920e940c8b9eb2bbf2177",
+            "7": "06018fac3b7dced85a95185b896ff7560a95b9a76e45e57518df999e0ff5514a",
+            "11": "c4deaffddb8f7f14c39441d660461b3ec2c57b80dfaa356799fb3245f8f1bea8"
+          },
+          "hits": [
+            "digoxin",
+            "midazolam",
+            "omeprazole",
+            "simvastatin"
+          ]
+        }
+      ]
+    },
+    "J05A-3": {
+      "name": "ACYCLOVIR",
+      "code": "AC39315100",
+      "ingredient": "ACYCLOVIR 400 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第039315號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第039315號",
+          "sha256": "9545b58e23e1880c2a88ea2edf87b9e14c881700ef961bca43e0738c524864d1",
+          "observed": "2026-12-31T16:34:39.003304+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC039315%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "probenecid"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "59d71f6fc05c6784be6ed2462d082e41184af081059a8e8ef3a2f16507d44f19",
+            "3": "9c60e12d087eb1faea3b1a7ded999deb046a5195fba0e82b8a1fcf17da5d4219",
+            "7": "b7ccbf637e65721c2b502ce1464187ff8a6386005e3f93c000413490ae6f2246",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": [
+            "probenecid"
+          ]
+        }
+      ]
+    },
+    "L01C-3": {
+      "name": "DOCETAXEL",
+      "code": "BC25289209",
+      "ingredient": "DOCETAXEL 20 MG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第025289號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025289號",
+          "sha256": "de77e7a9712ee198435418f20ce1c490bac3e3cad62995d8fe4d7e38452bfca3",
+          "observed": "2026-12-31T16:34:44.169957+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC025289%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "carboplatin",
+              "ketoconazole",
+              "prednisone"
+            ],
+            "11": [
+              "carboplatin",
+              "prednisone"
+            ]
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "46aa9137ccc7caee9dba85182ac47609cd9f762ea82379e633c8e8775ed23869",
+            "3": "cab2eb6d0c238ec10ebd0e81cc3e1f60048a5bf1409bdffa316ce575ccd78e9a",
+            "7": "45ed39913b934af0dbc06f2716dbe84db3e6833ffeb7736dc8800209bf1a04e5",
+            "11": "bb498dc7d0dd372db49c8ae9ef3eb08e3f96563a09247f0896af85d3b2f0dbb8"
+          },
+          "hits": [
+            "carboplatin",
+            "ketoconazole",
+            "prednisone"
+          ]
+        }
+      ]
+    },
+    "N02B-1": {
+      "name": "ACETAMINOPHEN",
+      "code": "A032320100",
+      "ingredient": "ACETAMINOPHEN (=PARACETAMOL) 500 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第032320號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第032320號",
+          "sha256": "9f34b2fffda9076fd6df28e7c6ea46784927e4265e0025333dad6d5778fd114e",
+          "observed": "2026-12-31T15:25:22.251278+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC032320%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "no_interaction_heading",
+          "hits": []
+        }
+      ]
+    },
+    "R03D-1": {
+      "name": "THEOPHYLLINE",
+      "code": "BC196241G0",
+      "ingredient": "THEOPHYLLINE (ANHYDROUS) 200 MG",
+      "form": "持續性藥效膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第019624號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第019624號",
+          "sha256": "6e254fae721af740f52d2cb2ccc684e17ee0668680cbd5dba46b4e183be9b846",
+          "observed": "2026-12-31T14:57:46.279755+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC019624%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "cimetidine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "9f1c366dfaeb0e953b47f3e2ad9ec65b5b0dddbf82ae5f1b172c509f941ca928",
+            "3": "d7216b238610fdf034db000b4cea0184996cb6a7b937a05a24ae3fab3eccc08e",
+            "7": "0850b8af5c84afef319c73a2fa326530521fd1b2b69f07e529e135c13ccfbedf",
+            "11": "cf8fa88d565decfda6126fe729ea8ad6e9bf8aad6d2d534f91c21d02bc2be407"
+          },
+          "hits": [
+            "cimetidine"
+          ]
+        }
+      ]
+    },
+    "S01A-2": {
+      "name": "CHLORAMPHENICOL",
+      "code": "AC44483421",
+      "ingredient": "CHLORAMPHENICOL 2.5 MG/ML",
+      "form": "點眼液劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第044483號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044483號",
+          "sha256": "180c7a707e17065f5a7db72b8e826b663eca05cbbea82d1c50035d46d1ea6a6a",
+          "observed": "2026-12-31T16:27:37.333055+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC044483%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "37e47484babf50ab5c354bc98be89e66e568d52af37b9aa7c5369e5557a81635",
+            "3": "5f73336668e1fa692e84c56d47c5af37d5596ec97e8880acc3834c1fc56f56ac",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

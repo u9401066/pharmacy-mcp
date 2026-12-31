@@ -914,7 +914,7 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r7b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r7c-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
     assert result["pairs"] == 452 and result["counts"] == {"endpoint": 8, "signal": 15}
@@ -1936,4 +1936,4 @@ def test_r7b_clinical_endpoints_are_not_assays_or_simulations():
     assert dig["679595"]["relation"] == "supporting_endpoint"
     for a, b in (("docetaxel", "ketoconazole"), ("chloramphenicol", "acetaminophen")):
         assert lookup(a, partner=b)["uncertainty"] == "unresolved"
-        assert len(studies(a, b)) == 3
+        assert len(studies(a, b)) == (7 if a == "docetaxel" else 3)

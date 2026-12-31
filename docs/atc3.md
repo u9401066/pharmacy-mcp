@@ -520,3 +520,23 @@ python scripts/atc3_product_evidence.py lookup BC27029100
 ```sh
 python scripts/atc3_triage.py docs/architecture/atc3/progress-114-r7b.json .cache/atc3 /tmp/triage-r7b.json
 ```
+
+### r7c 核查注射劑、中文夥伴與死亡歸因
+
+本輪[兩份檢索收件](architecture/atc3/r7c-receipts.json)補上[四篇研究](../src/pharmacy_mcp/data/ddi_batches/20261231-r7c.json)。[累計 388 篇、452 對](architecture/audits/ddi-20261231-r7c.json)。七篇 docetaxel 與 ketoconazole 研究仍有條件差異，[直接證據](architecture/atc3/progress-114-r7c.json)維持 111/459，[待查名單](architecture/atc3/triage-114-r7c.json)維持 348 席。重播請指定 `--through 20261231-r7c`。
+
+[20 席異動](architecture/atc3/product-114-r7c.json)涵蓋 11 席新代表及九席舊代表。[逐席審查](architecture/atc3/product-114-r7c-review.json)使仿單收件 97 → 110 份，對照 164 → 174 項，來源差異 12 → 13 項，另有 19 項暫停。至少三項對照 26 → 27 席，排除來源差異後 23 → 24 席。七份 PDF 無可讀文字，另四份未核實證號。重播會重新核對過往採用的 PMID，研究被撤出直接證據或差異清單改變時須重新審查。
+
+| 健保碼 | 可重播的查核結果 | 停止條件 |
+|---|---|---|
+| BC25289209 | 注射劑以第 1、3、7 節核對。台灣仿單記載七人清除率降 49%，與 [200 mg 抑制劑組研究](https://pubmed.ncbi.nlm.nih.gov/15116057/)相符。[另七人試驗](https://pubmed.ncbi.nlm.nih.gov/16775418/)以較高劑量得到 50%。 | 未證實原始引用。另有[歷史對照](https://pubmed.ncbi.nlm.nih.gov/17909805/)及[每週療程](https://pubmed.ncbi.nlm.nih.gov/20399458/)，不可合併為固定劑量調整。保留 prednisone、carboplatin 的獨立結果。 |
+| BB26414100 | 第 7 節同時有乙醯水楊酸和阿斯匹靈，兩名稱只算一項。氫氧化鋁與氫氧化鎂合劑也只算一項。中文對應限定許可證及該節雜湊。 | [死亡事件追查](architecture/atc3/source-recheck-r7c.json)保留仿單一例可能相關、延長期三例研究者未歸因。無逐例對照，不能加總。全文請求只得到存取通知。兩邊均保留 sildenafil 併用禁忌。 |
+| AC415451G0、BC23518100 | 前者三份 PDF 僅一份可讀，後者已註銷且第二份 PDF 未核實證號。 | 不選擇性採用可讀檔案當成現行仿單。 |
+| BC225015FR | 52 mg 子宮內避孕器與口服或皮下植入的暴露條件不同。 | 不換算其他途徑的濃度或避孕效果。 |
+
+```sh
+python scripts/atc3_triage.py docs/architecture/atc3/progress-114-r7c.json .cache/atc3 /tmp/triage-r7c.json
+python scripts/atc3_product_evidence.py capture .cache/atc3/pklabels /tmp/product-r7c.json --batch r7c
+python scripts/atc3_product_evidence.py lookup BC25289209
+python scripts/atc3_product_evidence.py lookup BB26414100
+```

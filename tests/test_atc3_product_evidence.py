@@ -583,3 +583,107 @@ def test_r6_single_product_retains_combination_study_limits():
         assert "複方" in pair["limits"] and pair["pmids"] == ["22445438"]
     assert "禁忌" in M["lookup"]("AB46283100")["pairs"]["domperidone"]["limits"]
     assert "itraconazole" not in M["lookup"]("AB339471G0")["pairs"]
+
+
+def test_r7c_verified_sections_and_pdf_holds():
+    _, path, review = M["locations"]("r7c")
+    cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
+    if cache:
+        assert M["capture"](Path(cache), "r7c") == M["read"](path)
+    index, notes = M["extend_review"](
+        M["read"](review), Path(cache) if cache else None, "r7c"
+    )
+    assert index["snapshot"] == load_graph("20261231-r7c").snapshot
+    rows = list(notes["seats"].values())
+    assert (
+        len(rows) == 111
+        and sum(len(v["captures"]) for v in index["records"].values()) == 110
+    )
+    assert sum(len(v["pairs"]) for v in rows) == 174
+    assert sum(len(v["withheld"]) for v in rows) == 19
+    assert sum(len(v["pairs"]) >= 3 for v in rows) == 27
+    assert (
+        sum(
+            sum(p["status"] != "source_difference" for p in v["pairs"].values()) >= 3
+            for v in rows
+        )
+        == 24
+    )
+    assert M["lookup"]("A023521100")["sources"][0]["scope"] == "no_interaction_heading"
+    assert (
+        M["lookup"]("AC415451G0")["withheld"]["digoxin"]["status"]
+        == "multiple_versions"
+    )
+    assert M["lookup"]("BC09554100")["pairs"]["spironolactone"]["pmids"] == ["679595"]
+    cancelled = M["lookup"]("BC23518100")
+    assert cancelled["registry_warnings"] == ["已註銷"] and not cancelled["pairs"]
+    assert M["lookup"]("BC225015FR")["route"] == "intrauterine"
+    assert M["lookup"]("AC35391321")["route"] == "topical"
+
+
+def test_r7c_chinese_labels_do_not_split_the_antacid_or_merge_deaths():
+    names = M["reviewed_terms"]
+    partners = ["aspirin", "aluminum and magnesium hydroxide", "magnesium hydroxide"]
+    assert (
+        names(
+            "衛部藥輸字第026414號", "乙醯水楊酸、阿斯匹靈、氫氧化鋁/氫氧化鎂", partners
+        )
+        == {}
+    )
+    r = M["lookup"]("BB26414100")
+    assert set(r["sources"][0]["reviewed_chinese"]) == set(partners[:2])
+    assert partners[-1] not in r["pairs"] and not r["clinical_transfer"]
+    assert r["pairs"]["midazolam"]["locator"] == "11"
+    diff = r["source_followups"]["sildenafil"]
+    assert diff["status"] == "unresolved" and diff["original"] == "25657022"
+    assert diff["fulltext_request"]["response"] == "access_notice"
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["fulltext_receipt"](Path(cache) / "review/full-25657022.json", "25657022")
+            == diff["fulltext_request"]
+        )
+    with pytest.raises(ValueError, match="Missing source difference"):
+        M["followups"]("C02K-1", r, through="r6")
+
+
+def test_r7c_injection_allows_distinct_verified_and_disputed_partners():
+    result = M["lookup"]("BC25289209")
+    assert result["route"] == "injection" and not result["clinical_transfer"]
+    assert set(result["study_urls"]) == {"carboplatin", "prednisone"}
+    held = result["withheld"]["ketoconazole"]
+    assert len(held["pmids"]) == 7 and "15116057" in held["pmids"]
+    assert held["status"] == "unresolved"
+    original = M["read"](M["locations"]("r7c")[2])
+    for field in (
+        "route",
+        "administration_sha256",
+        "composition_sha256",
+        "withheld.ketoconazole.pmids",
+        "withheld.ketoconazole.section_sha256",
+    ):
+        case = deepcopy(original)
+        row = case["seats"]["L01C-3"]
+        *parents, key = field.split(".")
+        for parent in parents:
+            row = row[parent]
+        row[key] = "oral"
+        with pytest.raises(ValueError):
+            M["extend_review"](case, batch="r7c")
+    changed = deepcopy(original)
+    changed["seats"]["C09A-1"]["withheld"]["aliskiren"]["status"] = "multiple_versions"
+    with pytest.raises(ValueError, match="PDF stop"):
+        M["extend_review"](changed, batch="r7c")
+
+
+def test_later_dispute_cannot_inherit_a_previous_direct_product_link():
+    verify = M["verify_current_links"]
+    note = {"pairs": {"drug": {"pmid": "101"}}, "withheld": {}}
+    later = {"after": {}, "held": {"drug": ["101", "202"]}}
+    with pytest.raises(ValueError, match="Prior product link"):
+        verify(note, later)
+    note = {
+        "pairs": {},
+        "withheld": {"drug": {"pmids": ["101"], "status": "unresolved"}},
+    }
+    with pytest.raises(ValueError, match="Prior dispute"):
+        verify(note, later)

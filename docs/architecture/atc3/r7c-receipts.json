@@ -1,0 +1,48 @@
+{
+  "r7-recheck-doc": {
+    "id": "r7-recheck-doc",
+    "q": "docetaxel[ti] AND (ketoconazole[tiab] OR CYP3A[ti]) AND (clearance[tiab] OR pharmacokinetic*[tiab]) NOT review[pt]",
+    "limit": 55,
+    "name": "r7-recheck-doc",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "3cade5e04b9391c81b2098a2341449583a25766ba54fd7ad698fe6436d473b07",
+    "total": 18,
+    "pmids": [
+      "17256132",
+      "24488374",
+      "16765145",
+      "15116057",
+      "22426195",
+      "17020985",
+      "37789682",
+      "8640817",
+      "14584067",
+      "20430905",
+      "17310470",
+      "20798939",
+      "16775418",
+      "21351274",
+      "17909805",
+      "35174070",
+      "20663044",
+      "20399458"
+    ]
+  },
+  "r7-sildenafil": {
+    "id": "r7-sildenafil",
+    "q": "riociguat[ti] AND sildenafil[tiab] AND (hypotension[tiab] OR death*[tiab] OR extension[tiab]) NOT review[pt]",
+    "limit": 30,
+    "name": "r7-sildenafil",
+    "engine": "sdk",
+    "observed": "2026-12-31",
+    "sha256": "f8a4d75cd4b500f7d3175e7687ab1c2ba58e90590d567766916728fb9c470426",
+    "total": 4,
+    "pmids": [
+      "33773120",
+      "26688897",
+      "27887774",
+      "25657022"
+    ]
+  }
+}

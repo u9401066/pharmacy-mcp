@@ -125,3 +125,12 @@ def test_r7b_replay_excludes_newly_reviewed_names():
     assert queue["records"]["PRAMIPEXOLE"]["needed"] == 1
     if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_recheck_leaves_all_pending_representatives_visible():
+    queue = M["read"](ROOT / "triage-114-r7c.json")
+    assert queue["records"] == M["read"](ROOT / "triage-114-r7b.json")["records"]
+    patch = ROOT / "progress-114-r7c.json"
+    assert queue["patch_sha256"] == M["sha"](patch)
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["queue"](patch, Path(cache)) == queue

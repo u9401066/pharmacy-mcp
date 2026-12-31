@@ -1,0 +1,245 @@
+{
+  "index_sha256": "385eebfe7e54960128a71f4405f62d8ace4a8137bef6d0cec4cafea5560a0a00",
+  "prior_sha256": "e16492b4103f61547330f510308bb4cea81efe10f3dc239e55d2127035181f06",
+  "seats": {
+    "A02A-1": {
+      "route": "oral",
+      "next_step": "第 7 節為儲存說明，未見交互作用專節。查 250 mg 錠劑的併藥警語及原始引用。",
+      "pairs": {}
+    },
+    "A06A-2": {
+      "route": "oral",
+      "next_step": "舊式仿單第 7 節為類別，第 8 節為儲存方式。查同劑量 250 mg 錠劑核准版本，不沿用同成分其他證號。",
+      "pairs": {}
+    },
+    "A12C-2": {
+      "route": "pending",
+      "next_step": "無仿單連結，須確認 15 mg 的硫酸鋅與元素鋅標示基準，另查歷史核准原件。",
+      "pairs": {}
+    },
+    "C01A-1": {
+      "code": "BC09554100",
+      "permit": "衛署藥輸字第009554號",
+      "form": "錠劑",
+      "ingredient": "DIGOXIN .25 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "【藥物交互作用】",
+      "sha256": "cb1abe12731f9292a0a49937fb33ba1fe79e1e775883af4be74741c5eaf978ce",
+      "section_sha256": "501e99c1dbc7a8e109bcde1a2b6ecb9e4598aa1b3ebbd1dfd2ee1d5a9d9b2f93",
+      "pairs": {
+        "spironolactone": {
+          "pmid": "679595",
+          "pmids": [
+            "679595"
+          ],
+          "status": "different_conditions",
+          "limits": "PDF 交互作用段落列為可能增強 digoxin 作用。八人研究靜注 digoxin，觀察血漿濃度上升，不能驗證口服錠特定升幅或臨床效應。另須排除檢測平台偏差。",
+          "locator": "【藥物交互作用】",
+          "section_sha256": "501e99c1dbc7a8e109bcde1a2b6ecb9e4598aa1b3ebbd1dfd2ee1d5a9d9b2f93"
+        }
+      }
+    },
+    "C02K-1": {
+      "code": "BB26414100",
+      "permit": "衛部藥輸字第026414號",
+      "form": "膜衣錠",
+      "ingredient": "RIOCIGUAT 2.5 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "894771106cfde01073e51ed0d79f1c868fab7a22130d0d7c09dce72d03d1f9df",
+      "section_sha256": "3bb03080c72653ca08742e853e2c2e354c778623a3211ac84c65fae6d94c4baf",
+      "pairs": {
+        "ketoconazole": {
+          "pmid": "27162627",
+          "pmids": [
+            "27162627"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單記載每日 400 mg 使平均 AUC 增加 150%。研究摘要顯示併 0.5 mg riociguat 暴露升高，未報增幅。仿單含多個強度，不能轉為此 2.5 mg 錠的實測數據。",
+          "locator": "7",
+          "section_sha256": "3bb03080c72653ca08742e853e2c2e354c778623a3211ac84c65fae6d94c4baf"
+        },
+        "warfarin": {
+          "pmid": "20801938",
+          "pmids": [
+            "20801938"
+          ],
+          "status": "direction_only",
+          "limits": "仿單與研究均未見凝血酶原時間改變。22 人可分析，riociguat 2.5 mg 每日三次，warfarin 單次。反向 riociguat 峰值降低 16%，不推論長期出血風險。",
+          "locator": "7",
+          "section_sha256": "3bb03080c72653ca08742e853e2c2e354c778623a3211ac84c65fae6d94c4baf"
+        },
+        "aspirin": {
+          "pmid": "27162625",
+          "pmids": [
+            "27162625"
+          ],
+          "status": "direction_only",
+          "limits": "第 7 節以乙醯水楊酸及阿斯匹靈兩個名稱記載。15 人可分析，aspirin 500 mg 兩天、第二天併單次 riociguat 2.5 mg。未見影響出血時間與血小板聚集，不能外推長期風險。",
+          "locator": "7",
+          "section_sha256": "3bb03080c72653ca08742e853e2c2e354c778623a3211ac84c65fae6d94c4baf"
+        },
+        "aluminum and magnesium hydroxide": {
+          "pmid": "27162626",
+          "pmids": [
+            "27162626"
+          ],
+          "status": "direction_only",
+          "limits": "仿單氫氧化鋁與氫氧化鎂合併記載。12 人試驗併 10 mL 複方和 riociguat 2.5 mg，AUC 降 34%、峰值降 56%，與仿單幅度一致。只計一項複方暴露。",
+          "locator": "7",
+          "section_sha256": "3bb03080c72653ca08742e853e2c2e354c778623a3211ac84c65fae6d94c4baf"
+        },
+        "sildenafil": {
+          "pmid": "25657022",
+          "pmids": [
+            "25657022"
+          ],
+          "status": "source_difference",
+          "limits": "仿單列一例死亡可能與合併用藥有關。PATENT PLUS 延長期三人死亡，研究者未歸因於研究用藥。未確認是否同批事件。兩來源均提示低血壓停藥風險及併用禁忌。",
+          "locator": "7",
+          "section_sha256": "3bb03080c72653ca08742e853e2c2e354c778623a3211ac84c65fae6d94c4baf"
+        },
+        "midazolam": {
+          "pmid": "27162627",
+          "pmids": [
+            "27162627"
+          ],
+          "status": "direction_only",
+          "limits": "第 11 節記載 riociguat 對 midazolam 藥動無影響。研究先給 riociguat 2.5 mg 每日三次三天，再併 midazolam 7.5 mg。僅核對此方向。",
+          "locator": "11",
+          "section_sha256": "311edee0a5ce3f00e9a4685564d0d9c39b03785e00df673faa4248c2374f0f94"
+        }
+      }
+    },
+    "C03D-1": {
+      "route": "oral",
+      "next_step": "三份原件有兩份未抽得文字。查證號、版本與完整章節，僅保留有文字的一份為待查線索。",
+      "pairs": {},
+      "withheld": {
+        "digoxin": {
+          "status": "multiple_versions",
+          "pmids": [
+            "679595"
+          ],
+          "reason": "一份 PDF 提示可能延長 digoxin 半衰期，另兩份無可讀內文。研究觀察血漿濃度與清除率，尚未驗證仿單所指半衰期。",
+          "next_step": "核對三份版本順序及檢測法。"
+        }
+      }
+    },
+    "C09A-1": {
+      "route": "pending",
+      "next_step": "許可證已註銷，第二份 PDF 未核實證號。核對註銷日期及歷史版本，不推定現售或停產。",
+      "pairs": {},
+      "withheld": {
+        "aliskiren": {
+          "status": "registry_warning",
+          "pmids": [
+            "17073832"
+          ],
+          "reason": "一份 PDF 提及雙重 RAAS 阻斷風險及特定族群限制，另一份證號未確認。",
+          "next_step": "核對原仿單生效日與研究族群，藥動結果不能解除禁忌。"
+        },
+        "indomethacin": {
+          "status": "registry_warning",
+          "pmids": [
+            "12164885"
+          ],
+          "reason": "可讀 PDF 提及降壓減弱與腎功能及血鉀風險。非糖尿病腎病研究無法確認本品核准版本。",
+          "next_step": "查歷史原件、核准期間及腎病納入標準。"
+        }
+      }
+    },
+    "D06B-3": {
+      "route": "topical",
+      "next_step": "乳膏第 7 節記載交互作用未知。查局部吸收及外用研究，不移用輸注或口服結果。",
+      "pairs": {}
+    },
+    "G03A-1": {
+      "route": "intrauterine",
+      "next_step": "仿單有酵素調節警語。三項研究分別涉及口服複方、口服緊急避孕與皮下植入，不外推至 52 mg 子宮內避孕器。",
+      "pairs": {}
+    },
+    "J01C-3": {
+      "route": "oral",
+      "next_step": "PDF 無可讀文字。核對證號與三水合物含量，查膠囊試驗，不能從靜脈給藥推定。",
+      "pairs": {}
+    },
+    "J05A-3": {
+      "code": "AC39315100",
+      "permit": "衛署藥製字第039315號",
+      "form": "錠劑",
+      "ingredient": "ACYCLOVIR 400 MG",
+      "route": "oral",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "9545b58e23e1880c2a88ea2edf87b9e14c881700ef961bca43e0738c524864d1",
+      "section_sha256": "b7ccbf637e65721c2b502ce1464187ff8a6386005e3f93c000413490ae6f2246",
+      "pairs": {
+        "probenecid": {
+          "pmid": "7103460",
+          "pmids": [
+            "7103460"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單提示半衰期與 AUC 上升。三名健康人實驗是輸注 acyclovir 5 mg/kg，不能將 AUC 增加 40% 直接套至口服 400 mg 錠。",
+          "locator": "7",
+          "section_sha256": "b7ccbf637e65721c2b502ce1464187ff8a6386005e3f93c000413490ae6f2246"
+        }
+      }
+    },
+    "L01C-3": {
+      "code": "BC25289209",
+      "permit": "衛署藥輸字第025289號",
+      "form": "注射劑",
+      "ingredient": "DOCETAXEL 20 MG/ML",
+      "route": "injection",
+      "next_step": "追查核准原件、仿單引文、研究途徑與劑量。",
+      "locator": "7",
+      "sha256": "de77e7a9712ee198435418f20ce1c490bac3e3cad62995d8fe4d7e38452bfca3",
+      "section_sha256": "45ed39913b934af0dbc06f2716dbe84db3e6833ffeb7736dc8800209bf1a04e5",
+      "pairs": {
+        "prednisone": {
+          "pmid": "30737835",
+          "pmids": [
+            "30737835"
+          ],
+          "status": "direction_only",
+          "limits": "仿單與 18 名可評估的轉移性前列腺癌患者交叉研究均未見 docetaxel 暴露顯著改變。試驗用 75 mg/m²，不能由注射劑每毫升含量推算體表面積劑量。",
+          "locator": "7",
+          "section_sha256": "45ed39913b934af0dbc06f2716dbe84db3e6833ffeb7736dc8800209bf1a04e5"
+        },
+        "carboplatin": {
+          "pmid": "15856233",
+          "pmids": [
+            "15856233"
+          ],
+          "status": "different_conditions",
+          "limits": "仿單引用無對照試驗，記載與單藥相比 carboplatin 清除率約高 50%。46 人試驗僅比較兩種先後順序，未見清除率顯著差異。缺單藥組，不能驗證仿單幅度。",
+          "locator": "7",
+          "section_sha256": "45ed39913b934af0dbc06f2716dbe84db3e6833ffeb7736dc8800209bf1a04e5"
+        }
+      },
+      "administration_sha256": "cab2eb6d0c238ec10ebd0e81cc3e1f60048a5bf1409bdffa316ce575ccd78e9a",
+      "composition_sha256": "46aa9137ccc7caee9dba85182ac47609cd9f762ea82379e633c8e8775ed23869",
+      "withheld": {
+        "ketoconazole": {
+          "status": "unresolved",
+          "pmids": [
+            "14584067",
+            "15116057",
+            "16775418",
+            "17256132",
+            "17909805",
+            "20399458",
+            "20430905"
+          ],
+          "reason": "仿單記載七人研究清除率降低 49%。PMID 15116057 的人數、幅度相符。另篇七人研究抑制劑劑量較高，降幅 50%。遞增研究方向不一致，維持暫停。",
+          "next_step": "核對原始引用與個體清除率。固定劑量、依體表面積劑量及每週療程分開，不能推算個別調整。",
+          "section_sha256": "45ed39913b934af0dbc06f2716dbe84db3e6833ffeb7736dc8800209bf1a04e5"
+        }
+      }
+    }
+  }
+}

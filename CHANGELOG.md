@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Recheck docetaxel clearance across four more reports, keep the disputed pair on hold and track riociguat mortality attribution separately. Replay 111 product slots and 174 label comparisons.
 - Add 33 pairs and 34 papers. Preserve conflicting chloramphenicol and docetaxel studies outside direct coverage. Distinguish digoxin assay interference from measured exposure.
 - Add 26 study pairs from 19 papers and replay 100 product slots. Expose registry cancellation warnings and retain the distinction between single products and combination trials. Exclude named comparators from direct evidence.
 - Recheck nine bilingual title mismatches, bind six new comparisons to individual TFDA sections, and withhold three additional matches pending study or formulation review. Preserve all original identity flags.

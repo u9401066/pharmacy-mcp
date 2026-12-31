@@ -171,6 +171,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("r5", ("r5", "r5b"), 10, 34),
         ("r6", ("r6",), 8, 19),
         ("r7", ("r7", "r7b"), 16, 34),
+        ("r7c", ("r7c",), 2, 4),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -405,3 +406,20 @@ def test_r7b_replay_excludes_conflicts_and_unmeasured_combinations():
     assert "magnesium hydroxide" not in evidence["RIOCIGUAT"]["after"]
     assert "amisulpride" not in evidence["PRAMIPEXOLE"]["after"]
     assert "chloramphenicol" not in evidence["ACETAMINOPHEN"]["after"]
+
+
+def test_docetaxel_recheck_adds_studies_without_inflating_direct_counts():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    old = READ(ROOT / "progress-114-r7b.json")
+    new = READ(ROOT / "progress-114-r7c.json")
+    assert new.pop("prior_sha256") == M["sha"](base)
+    current = M["report"](
+        READ(ROOT / "screen-114.json"), new["through"], READ(ROOT / "follow-114.json")
+    )
+    for k in ("receipts_sha256", "follow_sha256"):
+        current[k] = prior[k]
+    assert M["delta"](prior, current) == new
+    assert old["counts"] == new["counts"]
+    assert len(new["evidence"]["DOCETAXEL"]["held"]["ketoconazole"]) == 7
+    assert "ketoconazole" not in new["evidence"]["DOCETAXEL"]["after"]

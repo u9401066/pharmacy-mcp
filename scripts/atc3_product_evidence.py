@@ -28,8 +28,8 @@ RECHECK = ROOT / "source-recheck-q3b.json"
 RECEIPTS = ROOT / "q3-receipts.json"
 
 
-PREVIOUS = {"r3": "r2", "r4": "r3", "r5b": "r4", "r6": "r5b"}
-LATEST = "r6"
+PREVIOUS = {"r3": "r2", "r4": "r3", "r5b": "r4", "r6": "r5b", "r7c": "r6"}
+LATEST = "r7c"
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -63,6 +63,25 @@ def terms(text, partners):
         for p in partners
         if re.search(r"(?<![a-z])" + re.escape(p) + r"(?![a-z])", normalized)
     )
+
+
+def reviewed_terms(permit, text, partners):
+    if (permit, hashlib.sha256(text.encode()).hexdigest()) != (
+        "衛部藥輸字第026414號",
+        "3bb03080c72653ca08742e853e2c2e354c778623a3211ac84c65fae6d94c4baf",
+    ):
+        return {}
+    # Only the exact Chinese names reviewed in the frozen interaction section.
+    # The antacid is one combined exposure. Never infer either single ingredient.
+    aliases = {
+        "aspirin": ("乙醯水楊酸", "阿斯匹靈"),
+        "aluminum and magnesium hydroxide": ("氫氧化鋁/氫氧化鎂",),
+    }
+    return {
+        name: list(tokens)
+        for name, tokens in aliases.items()
+        if name in partners and all(t in text for t in tokens)
+    }
 
 
 def extract(
@@ -108,7 +127,14 @@ def extract(
     if page.permits != [permit] or page.inner:
         raise ValueError("Unverified permit")
     if (
-        page.sections.get("7") in ("儲存條件", "儲存方式")
+        (
+            page.sections.get("7") in ("儲存條件", "儲存方式")
+            or (
+                page.sections.get("7") == "類別"
+                and page.sections.get("8") == "儲存方式"
+                and page.sections.get("4") == "用法用量"
+            )
+        )
         and page.sections.get("3") == "使用上注意事項"
         and "交互作用" not in page.sections.values()
     ):
@@ -119,6 +145,9 @@ def extract(
     if not all(sections.values()):
         raise ValueError("Missing product, administration or interaction text")
     hits = terms(sections["7"], partners)
+    names = reviewed_terms(permit, sections["7"], partners)
+    if names:
+        hits = sorted(set(hits) | names.keys())
     matches = {"7": hits}
     if include_pk and page.sections.get("11") == "藥物動力學特性":
         text = " ".join(page.content.get("11", []))
@@ -127,6 +156,7 @@ def extract(
             matches["11"] = terms(text, partners)
     return {
         **receipt,
+        **({"reviewed_chinese": names} if names else {}),
         **({"section_hits": matches} if include_pk else {}),
         "scope": "no_information"
         if not legacy_scope
@@ -372,6 +402,11 @@ def followups(seat, review, through=LATEST):
             *locations("r4")[::2],
             ROOT / "r4-recheck-receipts.json",
         ),
+        (
+            ROOT / "source-recheck-r7c.json",
+            *locations("r7c")[::2],
+            ROOT / "r7c-receipts.json",
+        ),
     ):
         if patch not in allowed:
             continue
@@ -428,22 +463,22 @@ def pdf_interactions(text):
 
 
 def validate_case(key, row, case, identity, cache):
+    oral = case["route"] == "oral" and row["form"] in {
+        "膜衣錠",
+        "錠劑",
+        "糖衣錠",
+        "腸溶膜衣錠",
+        "持續性藥效膠囊劑",
+        "持續性藥效錠",
+        "膠囊劑",
+        "持續性藥效膜衣錠",
+    }
+    injection = case["route"] == "injection" and row["form"] == "注射劑"
     if (
         any(case.get(f) != row[f] for f in ("code", "permit", "ingredient", "form"))
         or not row["permit"]
         or identity.get("permit") != row["permit"]
-        or case["route"] != "oral"
-        or row["form"]
-        not in {
-            "膜衣錠",
-            "錠劑",
-            "糖衣錠",
-            "腸溶膜衣錠",
-            "持續性藥效膠囊劑",
-            "持續性藥效錠",
-            "膠囊劑",
-            "持續性藥效膜衣錠",
-        }
+        or not (oral or injection)
         or len(row["captures"]) != 1
         or not case["next_step"]
     ):
@@ -469,6 +504,16 @@ def validate_case(key, row, case, identity, cache):
                 raise ValueError("Wrong PDF section")
     else:
         raise ValueError("No interaction section")
+    if injection and (
+        source["scope"] != "html_section_7"
+        or not case.get("administration_sha256")
+        or case["administration_sha256"] != source["section_sha256"].get("3")
+        or not case.get("composition_sha256")
+        or case.get("composition_sha256") != source["section_sha256"].get("1")
+        or identity.get("cancelled")
+        or identity.get("ingredients") != [row["name"]]
+    ):
+        raise ValueError("Unverified injection")
     if "title_review" in case:
         title = case["title_review"]
         document = read(TITLES)
@@ -556,6 +601,18 @@ def adjudicate(document, cache=None):
     return index, notes
 
 
+def verify_current_links(review, evidence):
+    """Stop inherited links if later research changes their evidence status."""
+    for partner, link in review["pairs"].items():
+        if link["pmid"] not in evidence["after"].get(partner, []):
+            raise ValueError("Prior product link needs renewed review")
+    for partner, stop in review["withheld"].items():
+        if stop["status"] == "unresolved" and stop["pmids"] != evidence["held"].get(
+            partner
+        ):
+            raise ValueError("Prior dispute needs renewed review")
+
+
 def extend_review(document, cache=None, batch="r2"):
     """Replay the full r2 review and subsequent changed-product deltas."""
     patch, path, _ = locations(batch)
@@ -628,7 +685,9 @@ def extend_review(document, cache=None, batch="r2"):
                     "inhaled",
                     "vaginal",
                     "ophthalmic",
+                    "intrauterine",
                 )
+                or (case["route"] == "intrauterine" and row["form"] != "子宮內避孕器")
                 or (case["route"] == "vaginal" and row["form"] != "栓劑")
                 or (case["route"] == "ophthalmic" and row["form"] != "點眼液劑")
                 or (not row["permit"] and case["route"] != "pending")
@@ -647,6 +706,22 @@ def extend_review(document, cache=None, batch="r2"):
                         or stop["pmids"] != evidence["after"].get(p)
                     ):
                         raise ValueError("Unbound route mismatch")
+                elif stop["status"] in {"multiple_versions", "registry_warning"}:
+                    cancelled = bool(identities[row["code"]].get("cancelled"))
+                    if (
+                        len(captures) < 2
+                        or cancelled != (stop["status"] == "registry_warning")
+                        or not any(
+                            c["scope"] == "pdf_text" and p in c["hits"]
+                            for c in captures
+                        )
+                        or not any(
+                            c["scope"] in {"pdf_no_text", "pdf_permit_unverified"}
+                            for c in captures
+                        )
+                        or stop["pmids"] != evidence["after"].get(p)
+                    ):
+                        raise ValueError("Unbound PDF stop")
                 elif stop["status"] == "product_unverified":
                     if (
                         row["identity"] != "review"
@@ -665,8 +740,20 @@ def extend_review(document, cache=None, batch="r2"):
                     raise ValueError("Unbound unresolved study")
             notes["seats"][k] = {**case, "withheld": stops}
             continue
-        if stops:
-            raise ValueError("Mixed addition requires separate review")
+        for partner, stop in stops.items():
+            if (
+                stop.get("status") != "unresolved"
+                or not stop.get("reason")
+                or not stop.get("next_step")
+                or not stop.get("pmids")
+                or stop["pmids"] != studies[row["name"]]["held"].get(partner)
+                or len(captures) != 1
+                or partner not in captures[0].get("section_hits", {}).get("7", [])
+                or not stop.get("section_sha256")
+                or stop["section_sha256"] != captures[0]["section_sha256"]["7"]
+            ):
+                raise ValueError("Unbound mixed review")
+
         if note and note.get("ingredient_review"):
             case = {**case, "ingredient_review": note["ingredient_review"]}
         if note and note.get("title_review"):
@@ -684,13 +771,20 @@ def extend_review(document, cache=None, batch="r2"):
                 note["ingredient_review"] = case["ingredient_review"]
             if "title_review" in case:
                 note["title_review"] = case["title_review"]
+        note["withheld"].update(stops)
         if note["route"] != case["route"]:
             raise ValueError("Changed prior route")
         if note.get("label_locator") and note["label_locator"] != case["locator"]:
             del note["label_locator"]
         for p, link in case["pairs"].items():
             ids = studies[row["name"]]["after"].get(p)
-            if batch not in ("r2", "r3", "r4"):
+            if captures[0]["scope"] == "pdf_text":
+                if link["locator"] != case["locator"] or (
+                    batch not in ("r2", "r3", "r4")
+                    and link.get("section_sha256") != case["section_sha256"]
+                ):
+                    raise ValueError("Unbound PDF section")
+            elif batch not in ("r2", "r3", "r4"):
                 if (
                     link["locator"] not in ("7", "11")
                     or not link.get("section_sha256")
@@ -714,6 +808,8 @@ def extend_review(document, cache=None, batch="r2"):
             ):
                 raise ValueError("Unbound section or study")
             note["pairs"][p] = link
+    for key in records:
+        verify_current_links(notes["seats"][key], studies[records[key]["name"]])
     return index, {"index_sha256": document["index_sha256"], "seats": notes["seats"]}
 
 
@@ -754,6 +850,7 @@ def lookup(code):
                     "sha256",
                     "scope",
                     "section_hits",
+                    "reviewed_chinese",
                     "section_sha256",
                 )
                 if field in c
