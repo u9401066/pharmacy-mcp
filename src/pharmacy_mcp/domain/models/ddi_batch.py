@@ -631,8 +631,12 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                 }
             )
         trace = status.setdefault(pair, {"history": [], "findings": [], "signals": []})
-        if d.follow_up and d.follow_up.scope == "signal" and not trace["signals"]:
-            raise ValueError("No prior signal to follow up")
+        if (
+            d.follow_up
+            and d.follow_up.scope == "signal"
+            and not (trace["signals"] or d.signal)
+        ):
+            raise ValueError("No supported signal to follow up")
         if (
             trace["history"]
             and (prior := trace["history"][-1].get("follow_up"))

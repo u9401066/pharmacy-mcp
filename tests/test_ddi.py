@@ -914,17 +914,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-q3b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20261231-r1b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 217 and result["counts"] == {"endpoint": 8, "signal": 8}
+    assert result["pairs"] == 271 and result["counts"] == {"endpoint": 8, "signal": 10}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 7,
+        "search_history": 9,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -1747,4 +1747,52 @@ def test_q3_endpoints_exposure_arms_and_table_ratios():
             "aucinf_ratio"
         ]
         == 1.956
+    )
+
+
+def test_signal_and_its_first_question_can_be_added_atomically():
+    from copy import deepcopy
+
+    from pharmacy_mcp.domain.models.ddi_batch import apply_batch
+
+    batch = EvidenceBatch.model_validate_json(
+        read_batch("ddi_batches/20261231-r1b.json")
+    )
+    reports = load_graph("20261231-r1").reports
+    malformed = batch.model_copy(deep=True)
+    malformed.decisions[0].signal = None
+    with pytest.raises(ValueError, match="No supported signal"):
+        apply_batch(deepcopy(reports), malformed)
+    for a, b, ids in (
+        ("aspirin", "methotrexate", {"1747136", "2273459"}),
+        ("phenytoin", "sucralfate", {"3840029", "3755676", "2489199"}),
+    ):
+        for left, right in ((a, b), (b, a)):
+            page = lookup(left, partner=right)
+            assert page["uncertainty"] == "unresolved"
+            assert page["open_questions"][0]["scope"] == "signal"
+            assert {s["pmid"] for s in page["claims"][0]["studies"]} == ids
+
+
+def test_r1_keeps_prodrug_timing_and_metabolite_specific_observations():
+    assert not lookup("gabapentin", partner="cimetidine")["claims"]
+    prodrug = lookup("gabapentin enacarbil", partner="cimetidine")["claims"][0]
+    assert prodrug["affected"] == "gabapentin enacarbil"
+    assert prodrug["studies"][0]["measurements"]["gabapentin_auc_increase_pct"] == 24
+    zinc = lookup("cephalexin", partner="zinc sulfate")["claims"][0]["studies"][0]
+    assert zinc["measurements"]["zinc_first_auc_decrease_pct"] == 18.12
+    assert zinc["measurements"]["simultaneous_auc_decrease_pct"] == 27.4
+    assert "鋅後服" in zinc["observation"]
+    ven = lookup("terbinafine", partner="venlafaxine")["claims"][0]
+    assert ven["direction"] == "mixed"
+    obs = ven["studies"][0]["measurements"]
+    assert (
+        obs["parent_auc_pct_control"] == 490 and obs["metabolite_auc_pct_control"] == 57
+    )
+    first = lookup("rifampin", partner="bosentan")["claims"][0]["studies"][0][
+        "measurements"
+    ]
+    assert (
+        first["initial_trough_ratio"] == 5
+        and first["steady_exposure_reduction_pct"] == 58
     )

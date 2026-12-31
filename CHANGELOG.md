@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Add 54 study pairs and 41 papers. Track two new discrepancies at first review and withhold them from direct coverage. All ten supplemental names now have three studied partners.
 - Extend exact NHI lookup by nine exemplars. Keep all five source differences open after checking additional studies and distinguish access notices from full text.
 - Add 23 research pairs, check two full-text tables and separate predicted platelet responses from patient observations. The fixed cohort reaches 38 of 459 slots with three studied partners.
 - Bind 29 Taiwan product exemplars to an offline label review. Keep 37 product-to-study links and five unresolved source comparisons.

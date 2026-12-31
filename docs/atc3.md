@@ -208,3 +208,29 @@ python scripts/atc3_product_evidence.py capture 收件目錄 增量.json --exten
 - [PMID 43189242 表 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC13871064/) 的 rosuvastatin 10 和 20 mg 併 ticagrelor，AUCinf 比為 2.26 和 2.35。不能依四捨五入認定仿單引用。
 - [PMID 26748647 表 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC4767723/) 的 rosuvastatin 併 fostamatinib，AUCinf 比 195.6%，即增加 95.6%。信賴區間跨過兩倍，無從確認仿單「超過兩倍」的來源。
 - PMID 9728893 提供清除率，PMID 8936563 提供給藥後 12 小時濃度。兩者分別無法替代靜脈 AUC 比和峰值。PMID 27350625 尚缺原始統計表。
+
+## 20261231-r1b 直接研究與追查
+
+[45 份查詢收件](architecture/atc3/r1-receipts.json)由 PubMed Search MCP 0.12.0 保留實際查詢、頁面上限、PMID 及雜湊。選讀原始摘要，非系統性綜述。r1 新建 54 對，r1b 補上兩組異質結果。兩批合計新增 41 篇文獻，[圖譜](architecture/audits/ddi-20261231-r1b.json)共 271 對、234 篇，264 對有研究連結。
+
+| 固定分母 | q3b | r1b |
+|---|---:|---:|
+| 一個以上直接研究夥伴 / 459 席 | 56 | 70 |
+| 三個以上 / 459 席 | 38 (8.28%) | 52 (11.33%) |
+| 三個以上且品項欄位相符 / 459 席 | 27 | 32 |
+| 三個以上 / 436 個名稱 | 36 | 49 |
+| 三個以上 / 額外 10 個高風險名稱 | 8 | 10 |
+
+額外名單本期補上 cyclosporine 與 phenytoin，獨立於 459 席。主名單新增 14 席、13 個不同名稱，距 414 席仍差 362 席。Gentamicin 的局部與全身製劑分開處理。PMID 6462107 研究限末期腎病患者非透析日靜注條件，不轉用於外用產品。Gabapentin 的動物試驗 PMID 29551575 未納入。PMID 20573085 兩臂使用 gabapentin enacarbil，分屬前驅藥的配對。
+
+本批兩組未解差異在同一次判讀加入來源及待辦。只有本次附有查核過的差異或已有差異紀錄才可開立訊號追查。兩組均列於 held，[未解清單](architecture/audits/ddi-20261231-actions-r1b.json)共 8 項端點、10 項訊號。
+
+- Aspirin 與 methotrexate。PMID 1747136 觀察到清除率降低。PMID 2273459 全體比較未見差異，排除一名患者才達顯著。需查 ASA 製劑、腎功能及分析集。
+- Sucralfate 與 phenytoin。PMID 3840029、3755676 單次給藥的 AUC 下降，PMID 2489199 穩態血中濃度無顯著差異。需核對時距和穩態 AUC。
+
+[固定分母累計差異](architecture/atc3/progress-114-r1b.json)可離線重建。去掉最後的 --prior 與路徑並另選輸出檔可取得全名單。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_progress.py report "$d/screen-114.json" r1b-delta.json --follow "$d/follow-114.json" --through 20261231-r1b --prior "$d/progress-114.json"
+```

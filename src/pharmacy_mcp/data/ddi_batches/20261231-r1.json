@@ -1,0 +1,2279 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-r1",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "r1-aspirin": {
+      "query": "aspirin[ti] AND (methotrexate[ti] OR probenecid[ti] OR digoxin[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "2273459",
+        "3204049",
+        "23799623",
+        "3668846",
+        "2242059",
+        "8215627",
+        "7116757",
+        "625708",
+        "28705331",
+        "1747136",
+        "24692216",
+        "19940604",
+        "7409302",
+        "668776",
+        "8230008"
+      ],
+      "total": 22,
+      "warnings": []
+    },
+    "r1-methotrexate": {
+      "query": "methotrexate[tiab] AND (ibuprofen[tiab] OR naproxen[tiab] OR diclofenac[tiab] OR celecoxib[tiab] OR aspirin[tiab] OR acetaminophen[tiab]) AND (pharmacokinetic*[ti] OR absorption[ti] OR clearance[ti] OR bioavailability[ti] OR interaction*[ti] OR plasma[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "3342097",
+        "28705331",
+        "23729801",
+        "2273459",
+        "17005917",
+        "20478302",
+        "18789319",
+        "40319556",
+        "2576330",
+        "2213774",
+        "16172183",
+        "12130730",
+        "38303016",
+        "16428497",
+        "7469622"
+      ],
+      "total": 25,
+      "warnings": []
+    },
+    "r1-gabapentin": {
+      "query": "gabapentin[ti] AND (probenecid[ti] OR cimetidine[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "29551575",
+        "20573085"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "r1-cephalexin": {
+      "query": "cephalexin[ti] AND (probenecid[ti] OR zinc[ti] OR iron[ti] OR food[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "34081957",
+        "10385207",
+        "29914924",
+        "16551765",
+        "28443364",
+        "29397004",
+        "33123892",
+        "22023069",
+        "9811445",
+        "540339"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "r1-ibuprofen": {
+      "query": "ibuprofen[tiab] AND (fluconazole[tiab] OR voriconazole[tiab] OR lithium[tiab] OR hydrochlorothiazide[tiab]) AND (pharmacokinetic*[ti] OR absorption[ti] OR clearance[ti] OR bioavailability[ti] OR interaction*[ti] OR plasma[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "30375950",
+        "29700011",
+        "20504263",
+        "18159128",
+        "7440513",
+        "16723553",
+        "3948485",
+        "21919114",
+        "27275608",
+        "18953082",
+        "42521716"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "r1-celecoxib": {
+      "query": "celecoxib[tiab] AND (fluconazole[tiab] OR rifampin[tiab] OR warfarin[tiab] OR lithium[tiab] OR voriconazole[tiab]) AND (pharmacokinetic*[ti] OR absorption[ti] OR clearance[ti] OR bioavailability[ti] OR interaction*[ti] OR plasma[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "30375950",
+        "27105861",
+        "27040602",
+        "31274208",
+        "10868317",
+        "19082874",
+        "10917378",
+        "12901032",
+        "38423992",
+        "14970301",
+        "39730940",
+        "40199158",
+        "10852097",
+        "15187206",
+        "12680891"
+      ],
+      "total": 16,
+      "warnings": []
+    },
+    "r1-acetaminophen": {
+      "query": "acetaminophen[tiab] AND (metoclopramide[tiab] OR propantheline[tiab] OR probenecid[tiab] OR codeine[tiab] OR morphine[tiab]) AND (pharmacokinetic*[ti] OR absorption[ti] OR clearance[ti] OR bioavailability[ti] OR interaction*[ti] OR plasma[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "9357096",
+        "25181557",
+        "657721",
+        "26095480",
+        "4020675",
+        "18484786",
+        "8193419",
+        "37021661",
+        "16984214",
+        "6706275",
+        "29214506",
+        "3220092",
+        "36167416",
+        "21561794",
+        "10952476"
+      ],
+      "total": 26,
+      "warnings": []
+    },
+    "r1-paracetamol": {
+      "query": "paracetamol[tiab] AND (metoclopramide[tiab] OR propantheline[tiab] OR probenecid[tiab] OR rifampicin[tiab] OR codeine[tiab] OR morphine[tiab]) AND (pharmacokinetic*[ti] OR absorption[ti] OR clearance[ti] OR bioavailability[ti] OR interaction*[ti] OR plasma[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "24157897",
+        "16044107",
+        "28556303",
+        "33122543",
+        "18484786",
+        "9458091",
+        "16984214",
+        "24014904",
+        "14607015",
+        "3197094",
+        "29214506",
+        "18380412",
+        "6706275",
+        "1804656",
+        "85872"
+      ],
+      "total": 36,
+      "warnings": []
+    },
+    "r1-terbinafine": {
+      "query": "terbinafine[ti] AND (caffeine[ti] OR desipramine[ti] OR paroxetine[ti] OR dextromethorphan[ti] OR amitriptyline[ti] OR venlafaxine[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "17687273",
+        "16175144",
+        "10383919",
+        "17124578",
+        "11870022",
+        "2612543",
+        "11167673",
+        "28674244",
+        "12412819"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "r1-hydrochlorothiazide": {
+      "query": "hydrochlorothiazide[ti] AND (ibuprofen[ti] OR naproxen[ti] OR sulindac[ti] OR indomethacin[ti] OR lithium[ti] OR digoxin[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "7091443",
+        "24352504",
+        "7061724",
+        "6723207",
+        "3891188",
+        "1853956",
+        "9101586",
+        "8086732",
+        "18475886",
+        "7267481",
+        "7205619",
+        "282043",
+        "3549320",
+        "3599650",
+        "2391611"
+      ],
+      "total": 33,
+      "warnings": []
+    },
+    "r1-cyclosporine": {
+      "query": "cyclosporine[tiab] AND (voriconazole[tiab] OR fluconazole[tiab] OR diltiazem[tiab] OR ketoconazole[tiab] OR verapamil[tiab] OR rifampin[tiab]) AND (pharmacokinetic*[ti] OR absorption[ti] OR clearance[ti] OR bioavailability[ti] OR interaction*[ti] OR plasma[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "29412463",
+        "28296193",
+        "9346617",
+        "1424418",
+        "28394976",
+        "30925820",
+        "11397967",
+        "16374637",
+        "23294039",
+        "15204695",
+        "33045114",
+        "32797767",
+        "40646684",
+        "7628178",
+        "12033380"
+      ],
+      "total": 125,
+      "warnings": []
+    },
+    "r1-gentamicin": {
+      "query": "gentamicin[tiab] AND (penicillin[tiab] OR carbenicillin[tiab] OR piperacillin[tiab] OR furosemide[tiab] OR indomethacin[tiab]) AND (pharmacokinetic*[ti] OR absorption[ti] OR clearance[ti] OR bioavailability[ti] OR interaction*[ti] OR plasma[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "24938850",
+        "7294770",
+        "38587823",
+        "23097003",
+        "34320020",
+        "3882658",
+        "30449456",
+        "17182236",
+        "24741184",
+        "23587780",
+        "25153621",
+        "4008387",
+        "902451",
+        "7103453",
+        "7451652"
+      ],
+      "total": 40,
+      "warnings": []
+    },
+    "r1-phenytoin": {
+      "query": "phenytoin[tiab] AND (fluconazole[tiab] OR voriconazole[tiab] OR omeprazole[tiab] OR cimetidine[tiab] OR valproate[tiab] OR sucralfate[tiab]) AND (pharmacokinetic*[ti] OR absorption[ti] OR clearance[ti] OR bioavailability[ti] OR interaction*[ti] OR plasma[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "7573757",
+        "26116278",
+        "1315160",
+        "3082590",
+        "6133904",
+        "23850985",
+        "10996503",
+        "16417526",
+        "34107241",
+        "26751267",
+        "2396305",
+        "11802095",
+        "27704404",
+        "6777108",
+        "8848816"
+      ],
+      "total": 119,
+      "warnings": []
+    },
+    "r1-lorazepam": {
+      "query": "lorazepam[tiab] AND (valproate[tiab] OR probenecid[tiab] OR rifampin[tiab]) AND (pharmacokinetic*[ti] OR absorption[ti] OR clearance[ti] OR bioavailability[ti] OR interaction*[ti] OR plasma[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "4020675",
+        "9156377",
+        "8112251",
+        "8498093",
+        "17687269",
+        "23225129",
+        "11945099",
+        "38648661",
+        "15961980",
+        "40319121"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "r1-aprepitant": {
+      "query": "aprepitant[tiab] AND (midazolam[tiab] OR dexamethasone[tiab] OR warfarin[tiab] OR methylprednisolone[tiab] OR rifampin[tiab]) AND (pharmacokinetic*[ti] OR absorption[ti] OR clearance[ti] OR bioavailability[ti] OR interaction*[ti] OR plasma[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "23053255",
+        "12844131",
+        "25288146",
+        "37223851",
+        "30607545",
+        "18317761",
+        "38584476",
+        "21209230",
+        "37258187",
+        "26948084",
+        "35403851",
+        "33756449",
+        "25307552",
+        "21125277",
+        "30900392"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "r1-abrocitinib": {
+      "query": "abrocitinib[tiab] AND (fluconazole[tiab] OR fluvoxamine[tiab] OR rifampin[tiab] OR dabigatran[tiab] OR digoxin[tiab]) AND (pharmacokinetic*[ti] OR absorption[ti] OR clearance[ti] OR bioavailability[ti] OR interaction*[ti] OR plasma[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "35061234",
+        "35226304"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "r1-aripiprazole": {
+      "query": "aripiprazole[tiab] AND (carbamazepine[tiab] OR paroxetine[tiab] OR fluvoxamine[tiab] OR itraconazole[tiab]) AND (pharmacokinetic*[ti] OR absorption[ti] OR clearance[ti] OR bioavailability[ti] OR interaction*[ti] OR plasma[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "15770075",
+        "17978491",
+        "17164689",
+        "19701114",
+        "26384040",
+        "17502775",
+        "24764200",
+        "22377745",
+        "40738618",
+        "21739267",
+        "18832427",
+        "41083916",
+        "23012855"
+      ],
+      "total": 13,
+      "warnings": []
+    },
+    "r1-alprazolam": {
+      "query": "alprazolam[tiab] AND (ritonavir[tiab] OR fluvoxamine[tiab] OR carbamazepine[tiab] OR itraconazole[tiab] OR erythromycin[tiab] OR fluoxetine[tiab]) AND (pharmacokinetic*[ti] OR absorption[ti] OR clearance[ti] OR bioavailability[ti] OR interaction*[ti] OR plasma[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "17639026",
+        "28345929",
+        "17655375",
+        "25300043",
+        "12920410",
+        "19479982",
+        "21143503",
+        "31192335",
+        "8005185",
+        "12698310",
+        "9784084",
+        "10801241",
+        "25646891",
+        "26315684",
+        "19648689"
+      ],
+      "total": 27,
+      "warnings": []
+    },
+    "r1-sildenafil": {
+      "query": "sildenafil[tiab] AND (ritonavir[tiab] OR saquinavir[tiab] OR erythromycin[tiab] OR cimetidine[tiab] OR bosentan[tiab]) AND (pharmacokinetic*[ti] OR absorption[ti] OR clearance[ti] OR bioavailability[ti] OR interaction*[ti] OR plasma[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "21383523",
+        "15963102",
+        "28494463",
+        "24309556",
+        "25581063",
+        "22329523",
+        "26756977",
+        "10930961",
+        "11879257",
+        "11879258",
+        "26385839",
+        "20078609",
+        "17496208",
+        "32539916",
+        "18040672"
+      ],
+      "total": 25,
+      "warnings": []
+    },
+    "r1-bosentan": {
+      "query": "bosentan[tiab] AND (sildenafil[tiab] OR cyclosporine[tiab] OR rifampin[tiab] OR ketoconazole[tiab] OR tadalafil[tiab] OR warfarin[tiab]) AND (pharmacokinetic*[ti] OR absorption[ti] OR clearance[ti] OR bioavailability[ti] OR interaction*[ti] OR plasma[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "34379314",
+        "21383523",
+        "18783297",
+        "15963102",
+        "28494463",
+        "24309556",
+        "25581063",
+        "17251982",
+        "26756977",
+        "32987693",
+        "27038140",
+        "12841813",
+        "20171411",
+        "10434238",
+        "34800000"
+      ],
+      "total": 32,
+      "warnings": []
+    },
+    "r1-gentamicin2": {
+      "query": "gentamicin[ti] AND (indomethacin[ti] OR carbenicillin[ti] OR piperacillin[ti]) AND (clearance[tiab] OR concentrations[tiab] OR elimination[tiab]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "6462107",
+        "7458498",
+        "9044028",
+        "4791492",
+        "7137981",
+        "4313764",
+        "4157342",
+        "6455916",
+        "6386876",
+        "825026",
+        "823279",
+        "806263",
+        "795373",
+        "4622981",
+        "9408514",
+        "6818157",
+        "24672125",
+        "361665",
+        "2510592",
+        "464591"
+      ],
+      "total": 38,
+      "warnings": []
+    },
+    "r1-phenytoin2": {
+      "query": "phenytoin[ti] AND (fluconazole[ti] OR voriconazole[ti] OR sucralfate[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "14616412",
+        "1633070",
+        "39714727",
+        "2544241",
+        "2015731",
+        "2556633",
+        "3755676",
+        "3840029",
+        "20405111",
+        "14580893",
+        "2489199",
+        "19740405",
+        "20565462",
+        "10069438"
+      ],
+      "total": 14,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "1747136": {
+      "pmid": "1747136",
+      "title": "Aspirin alters methotrexate disposition in rheumatoid arthritis patients.",
+      "year": "1991",
+      "doi": "10.1002/art.1780341207",
+      "abstract_sha256": "02de59a30b9ebbbf5b4a439ab3878ce50051c73ecd0030d2bd3cd1f5ffaaae83"
+    },
+    "7116757": {
+      "pmid": "7116757",
+      "title": "Kinetics of the digoxin-aspirin combination.",
+      "year": "1982",
+      "doi": "10.1038/clpt.1982.184",
+      "abstract_sha256": "6d100acb01c499010601caa4aa1094402ab20d7d5dcc7cb3c7c034d59de48890"
+    },
+    "7409302": {
+      "pmid": "7409302",
+      "title": "Effect of ibuprofen or aspirin on probenecid-induced uricosuria.",
+      "year": "1980",
+      "doi": "10.1177/030006058000800407",
+      "abstract_sha256": "3f54f647a33fbb1d5067e7256a00e7b897d39f211c25aa7238d40e8bbb2aa0c8"
+    },
+    "2213774": {
+      "pmid": "2213774",
+      "title": "Lack of significant interaction between low dose methotrexate and ibuprofen or flurbiprofen in patients with arthritis.",
+      "year": "1990",
+      "doi": null,
+      "abstract_sha256": "d77db5fc239e8982e549609c4efbe838d5a54ec1ce29b148bbb9d24ec55dc288"
+    },
+    "20573085": {
+      "pmid": "20573085",
+      "title": "Clinical pharmacokinetic drug interaction studies of gabapentin enacarbil, a novel transported prodrug of gabapentin, with naproxen and cimetidine.",
+      "year": "2010",
+      "doi": "10.1111/j.1365-2125.2010.03616.x",
+      "abstract_sha256": "5d84285bd0210297b5075e3a02607943e4bfda32e66b62ef2706f07648622d97",
+      "pmcid": "PMC2856050"
+    },
+    "34081957": {
+      "pmid": "34081957",
+      "title": "Probenecid effects on cephalexin pharmacokinetics and pharmacodynamics in healthy volunteers.",
+      "year": "2021",
+      "doi": "10.1016/j.jinf.2021.05.037",
+      "abstract_sha256": "6e30f3116c6a86af73729530524f77508ada4b003520b6d9e7b106e4a9e93d7a"
+    },
+    "22023069": {
+      "pmid": "22023069",
+      "title": "The effect of staggered administration of zinc sulfate on the pharmacokinetics of oral cephalexin.",
+      "year": "2012",
+      "doi": "10.1111/j.1365-2125.2011.04098.x",
+      "abstract_sha256": "36b44c95233e1abe9ca9b26a4a5d560c209fb3eb91fac0ea7cfed758d763a14a",
+      "pmcid": "PMC3370346"
+    },
+    "16723553": {
+      "pmid": "16723553",
+      "title": "Effects of the antifungals voriconazole and fluconazole on the pharmacokinetics of s-(+)- and R-(-)-Ibuprofen.",
+      "year": "2006",
+      "doi": "10.1128/AAC.01483-05",
+      "abstract_sha256": "df0638ae08a073e3eaae1b1ad9ae01ff23cf924ee63852d4ee68b9c8d356300f",
+      "pmcid": "PMC1479148"
+    },
+    "3948485": {
+      "pmid": "3948485",
+      "title": "Effect of ibuprofen on lithium plasma and red blood cell concentrations.",
+      "year": "1986",
+      "doi": null,
+      "abstract_sha256": "fe3dbab738800f7e3db77ce35218f2971d18a294408935758e84f3f1e766dee8"
+    },
+    "39730940": {
+      "pmid": "39730940",
+      "title": "Effects of fluconazole on the pharmacokinetics of celecoxib and its carboxylic acid metabolite in different CYP2C9 genotypes.",
+      "year": "2025",
+      "doi": "10.1007/s12272-024-01531-z",
+      "abstract_sha256": "741a39454538694961200dc51b19ad8251380e7cd56c85728c9b9121acedfb8f"
+    },
+    "10868317": {
+      "pmid": "10868317",
+      "title": "Celecoxib does not significantly alter the pharmacokinetics or hypoprothrombinemic effect of warfarin in healthy subjects.",
+      "year": "2000",
+      "doi": null,
+      "abstract_sha256": "319d457b6b48e5e9dbd2b6106e5ff975922cbdbedf7373c5380c816971bd48ad"
+    },
+    "4020675": {
+      "pmid": "4020675",
+      "title": "Probenecid impairment of acetaminophen and lorazepam clearance: direct inhibition of ether glucuronide formation.",
+      "year": "1985",
+      "doi": null,
+      "abstract_sha256": "d167d54194bed00dc82c08cfea49c9c6f42f69da7c86c5f90a7fc1340525ef86"
+    },
+    "3197094": {
+      "pmid": "3197094",
+      "title": "The effect of metoclopramide and prochlorperazine on the absorption of effervescent paracetamol in migraine.",
+      "year": "1988",
+      "doi": "10.1046/j.1468-2982.1988.0803113.x",
+      "abstract_sha256": "2aea605e7f7afff5453557d90aedb856c679a8e8708429dd741936c34b702417"
+    },
+    "17687273": {
+      "pmid": "17687273",
+      "title": "Effect of terbinafine and voriconazole on the pharmacokinetics of the antidepressant venlafaxine.",
+      "year": "2008",
+      "doi": "10.1038/sj.clpt.6100311",
+      "abstract_sha256": "ef63cc0a9c93acde92216152a5e7ff765f6546caa746cddbcc765a604608998f"
+    },
+    "17124578": {
+      "pmid": "17124578",
+      "title": "Terbinafine increases the plasma concentration of paroxetine after a single oral administration of paroxetine in healthy subjects.",
+      "year": "2007",
+      "doi": "10.1007/s00228-006-0217-9",
+      "abstract_sha256": "32d845eec28d8d954c10f52f4f6c4bef50e23ad6a338dc5b7630562957e3be97"
+    },
+    "12412819": {
+      "pmid": "12412819",
+      "title": "Effect of terbinafine on the pharmacokinetics and pharmacodynamics of desipramine in healthy volunteers identified as cytochrome P450 2D6 (CYP2D6) extensive metabolizers.",
+      "year": "2002",
+      "doi": "10.1177/009127002762491299",
+      "abstract_sha256": "3ad410034d6548421600712df3ed33ad861b48746b43abe919ca2c6269383d37"
+    },
+    "3549320": {
+      "pmid": "3549320",
+      "title": "The influence of ibuprofen, diclofenac and sulindac on the blood pressure lowering effect of hydrochlorothiazide.",
+      "year": "1987",
+      "doi": "10.1007/BF00606629",
+      "abstract_sha256": "9330f8602797342f11707e7a94724312d499fe4ae000ce3b1e8bec6656f533bc"
+    },
+    "1424418": {
+      "pmid": "1424418",
+      "title": "Bioavailability of cyclosporine with concomitant rifampin administration is markedly less than predicted by hepatic enzyme induction.",
+      "year": "1992",
+      "doi": "10.1038/clpt.1992.171",
+      "abstract_sha256": "f83ddb17dbeff30e8999add6ae1525c3479d4b97e5204fd0e59064ddc286039b"
+    },
+    "7628178": {
+      "pmid": "7628178",
+      "title": "The effects of ketoconazole on the intestinal metabolism and bioavailability of cyclosporine.",
+      "year": "1995",
+      "doi": "10.1016/0009-9236(95)90067-5",
+      "abstract_sha256": "cbb33d89e3f04a2d71d9c0eaba9a9be54e14d7a732f7ef0d408aba4a8879db66"
+    },
+    "902451": {
+      "pmid": "902451",
+      "title": "Effects of furosemide on glomerular filtration rate and clearance of practolol, digoxin, cephaloridine, and gentamicin.",
+      "year": "1977",
+      "doi": "10.1002/cpt1977224389",
+      "abstract_sha256": "ac0d93960d94741d43e466a35b10e642084c587a2be19f2bed6d1f37da1b7f30"
+    },
+    "2396305": {
+      "pmid": "2396305",
+      "title": "A study of the interaction between omeprazole and phenytoin in epileptic patients.",
+      "year": "1990",
+      "doi": "10.1097/00007691-199007000-00005",
+      "abstract_sha256": "a3bd275b02ae59810c01ea66cbeaa130ada292600144d3fab3d051f5c4e37049"
+    },
+    "15961980": {
+      "pmid": "15961980",
+      "title": "Effect of the UGT2B15 genotype on the pharmacokinetics, pharmacodynamics, and drug interactions of intravenous lorazepam in healthy volunteers.",
+      "year": "2005",
+      "doi": "10.1016/j.clpt.2005.02.006",
+      "abstract_sha256": "a67c36f55f901623b5dbfbefa9ec8f44ae987a18f6f169af90589030239e7713"
+    },
+    "12844131": {
+      "pmid": "12844131",
+      "title": "Effects of the neurokinin1 receptor antagonist aprepitant on the pharmacokinetics of dexamethasone and methylprednisolone.",
+      "year": "2003",
+      "doi": "10.1016/S0009-9236(03)00066-3",
+      "abstract_sha256": "0e2169b6ce3f91e4bbf0970bff5961c81cab1db6268a5732103c34b59375beaf"
+    },
+    "23053255": {
+      "pmid": "23053255",
+      "title": "Effect of aprepitant on the pharmacokinetics of the cyclin-dependent kinase inhibitor dinaciclib in patients with advanced malignancies.",
+      "year": "2012",
+      "doi": "10.1007/s00280-012-1967-y",
+      "abstract_sha256": "89e898ba793a1291ad547cc8e46ccfe25ce57954ca888661b8100df90f9fc581"
+    },
+    "35226304": {
+      "pmid": "35226304",
+      "title": "Assessment of the Effects of Inhibition or Induction of CYP2C19 and CYP2C9 Enzymes, or Inhibition of OAT3, on the Pharmacokinetics of Abrocitinib and Its Metabolites in Healthy Individuals.",
+      "year": "2022",
+      "doi": "10.1007/s13318-021-00745-6",
+      "abstract_sha256": "67d963f77f7ad0f04ae416feb29c7336023d1588fccb1e887d0cc31febcacbbc",
+      "pmcid": "PMC9050788"
+    },
+    "17502775": {
+      "pmid": "17502775",
+      "title": "Pharmacokinetics of aripiprazole and concomitant carbamazepine.",
+      "year": "2007",
+      "doi": "10.1097/jcp.0b013e318056f309",
+      "abstract_sha256": "0e333f2accd3be1d78b3d62c27541c60edde777f88629bd34a05f6062b6eec0c"
+    },
+    "21739267": {
+      "pmid": "21739267",
+      "title": "The relationship between clinical pharmacokinetics of aripiprazole and CYP2D6 genetic polymorphism: effects of CYP enzyme inhibition by coadministration of paroxetine or fluvoxamine.",
+      "year": "2012",
+      "doi": "10.1007/s00228-011-1094-4",
+      "abstract_sha256": "2a252cc3ad2f642d04f0749607db1e4223dc9052b36f8670ebe2b092528c5ba8",
+      "pmcid": "PMC3249179"
+    },
+    "10801241": {
+      "pmid": "10801241",
+      "title": "Alprazolam-ritonavir interaction: implications for product labeling.",
+      "year": "2000",
+      "doi": "10.1067/mcp.2000.105757",
+      "abstract_sha256": "a5e8d0c80a4a9025b841190a28bed0365207ce2549c7e5c9199dc58555177d3d"
+    },
+    "9784084": {
+      "pmid": "9784084",
+      "title": "Effect of itraconazole on the single oral dose pharmacokinetics and pharmacodynamics of alprazolam.",
+      "year": "1998",
+      "doi": "10.1007/s002130050715",
+      "abstract_sha256": "a7c176c30c1db4eff8cc006edbc198adcc364523ff46441951d3192c13df770c"
+    },
+    "8005185": {
+      "pmid": "8005185",
+      "title": "A pharmacokinetic and pharmacodynamic evaluation of the combined administration of alprazolam and fluvoxamine.",
+      "year": "1994",
+      "doi": "10.1007/BF00195913",
+      "abstract_sha256": "2ea9a23cb65ad6422b9d93eed6b89dc29968bc4cd3fc749f17356db3d3cfe150"
+    },
+    "18040672": {
+      "pmid": "18040672",
+      "title": "Mutual pharmacokinetic interactions between steady-state bosentan and sildenafil.",
+      "year": "2008",
+      "doi": "10.1007/s00228-007-0408-z",
+      "abstract_sha256": "63dd564fcb8e35054f1badf4c6c6be15ebe7c9d4391dd3dc78239c3b7a9e0493"
+    },
+    "17251982": {
+      "pmid": "17251982",
+      "title": "Inhibitory and inductive effects of rifampin on the pharmacokinetics of bosentan in healthy subjects.",
+      "year": "2007",
+      "doi": "10.1038/sj.clpt.6100075",
+      "abstract_sha256": "f689dcceb69e91d76e8bfa6ac3fab282755619a84f6978d9e5cda91705114c26"
+    },
+    "10434238": {
+      "pmid": "10434238",
+      "title": "Effect of the endothelin-receptor antagonist bosentan on the pharmacokinetics and pharmacodynamics of warfarin.",
+      "year": "1999",
+      "doi": "10.1177/00912709922008380",
+      "abstract_sha256": "45c5e30b1bfb0f6c7127e1741f107025ee543f16f74273c27b563b6edcb501b4"
+    },
+    "10930961": {
+      "pmid": "10930961",
+      "title": "Pharmacokinetic interactions between sildenafil and saquinavir/ritonavir.",
+      "year": "2000",
+      "doi": "10.1046/j.1365-2125.2000.00245.x",
+      "abstract_sha256": "06cd9cd3fb7075e0385f59b2fb07308d0ef8e77a1238019ae78a3b01e2bb1b12",
+      "pmcid": "PMC2014393"
+    },
+    "6462107": {
+      "pmid": "6462107",
+      "title": "Gentamicin inactivation by piperacillin or carbenicillin in patients with end-stage renal disease.",
+      "year": "1982",
+      "doi": "10.1128/AAC.21.2.268",
+      "abstract_sha256": "9a61b24017233c6d39467a49c3dfdf5b1d9815c9c97dd254878241444afd7af4",
+      "pmcid": "PMC181871"
+    },
+    "2015731": {
+      "pmid": "2015731",
+      "title": "Effect of fluconazole on the disposition of phenytoin.",
+      "year": "1991",
+      "doi": "10.1038/clpt.1991.49",
+      "abstract_sha256": "2842875056a9d689272ed3891c0efd91ade92f4c414817113464cc0bcea0f4bf"
+    },
+    "14616412": {
+      "pmid": "14616412",
+      "title": "Coadministration of voriconazole and phenytoin: pharmacokinetic interaction, safety, and toleration.",
+      "year": "2003",
+      "doi": "10.1046/j.1365-2125.2003.01997.x",
+      "abstract_sha256": "39f30dd914092ea91e6ba40d692c2731e7dbd9171bc4b0d41529ffd05ad52221",
+      "pmcid": "PMC1884312"
+    },
+    "3840029": {
+      "pmid": "3840029",
+      "title": "The effects of sucralfate upon phenytoin absorption in man.",
+      "year": "1985",
+      "doi": "10.1111/j.1365-2125.1985.tb05067.x",
+      "abstract_sha256": "e4a27427d93a40f7a30c0c6afe71018504693f448a307120dcab538693e626cc",
+      "pmcid": "PMC1400695"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "aspirin",
+        "methotrexate"
+      ],
+      "searches": [
+        "r1-aspirin"
+      ],
+      "findings": [
+        {
+          "pmid": "1747136",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "systemic and renal methotrexate clearance",
+          "direction": "decreased",
+          "observation": "15 名類風濕性關節炎患者，靜注 methotrexate 10 mg 合併口服 aspirin 每日 3900 mg，全身及腎清除下降，游離比例上升。未見急性血液、腎或肝毒性，不能外推長期毒性或每日 100 mg 劑量。",
+          "pathways": [
+            "renal elimination",
+            "protein binding"
+          ],
+          "measurements": {
+            "n": 15.0,
+            "aspirin_daily_mg": 3900.0,
+            "iv_methotrexate_mg": 10.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aspirin",
+        "digoxin"
+      ],
+      "searches": [
+        "r1-aspirin"
+      ],
+      "findings": [
+        {
+          "pmid": "7116757",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single-dose digoxin clearance and half-life",
+          "direction": "no_significant_change",
+          "observation": "8 名健康成人，salicylate 谷濃度 93–163 μg/mL，單次 digoxin 的全身及腎清除、分布容積和半衰期均未見變化。無法確認患者長期血中濃度及毒性。",
+          "pathways": [
+            "renal elimination"
+          ],
+          "measurements": {
+            "n": 8.0,
+            "salicylate_trough_min_ug_ml": 93.0,
+            "salicylate_trough_max_ug_ml": 163.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aspirin",
+        "probenecid"
+      ],
+      "searches": [
+        "r1-aspirin"
+      ],
+      "findings": [
+        {
+          "pmid": "7409302",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "probenecid-induced increase in urinary urate clearance",
+          "direction": "decreased",
+          "observation": "8 名健康志願者，單次 probenecid 提高尿酸清除，合併 aspirin 部分抑制此效應。摘要未列劑量或降幅，勿套用特定劑量。",
+          "pathways": [
+            "renal urate handling"
+          ],
+          "measurements": {
+            "n": 8.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ibuprofen",
+        "probenecid"
+      ],
+      "searches": [
+        "r1-aspirin"
+      ],
+      "findings": [
+        {
+          "pmid": "7409302",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "probenecid-induced increase in urinary urate clearance",
+          "direction": "no_significant_change",
+          "observation": "同一 8 人研究，單次 probenecid 與 ibuprofen 併用未見促尿酸排泄效應受抑制。摘要未提供精確估計或慢性暴露。",
+          "pathways": [
+            "renal urate handling"
+          ],
+          "measurements": {
+            "n": 8.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ibuprofen",
+        "methotrexate"
+      ],
+      "searches": [
+        "r1-methotrexate"
+      ],
+      "findings": [
+        {
+          "pmid": "2213774",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "low-dose methotrexate AUC per dose and Cmax",
+          "direction": "no_significant_change",
+          "observation": "6 名患者，methotrexate 每次 10–25 mg，研究含口服與非口服及六次每週給藥。與 ibuprofen 每日 2400 mg 併用，未觀察到劑量校正 AUC、峰值或半衰期差異。無法推及高劑量療程或排除罕見毒性。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "nsaid_daily_mg": 2400.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "flurbiprofen",
+        "methotrexate"
+      ],
+      "searches": [
+        "r1-methotrexate"
+      ],
+      "findings": [
+        {
+          "pmid": "2213774",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "low-dose methotrexate AUC per dose and Cmax",
+          "direction": "no_significant_change",
+          "observation": "6 名患者，methotrexate 每次 10–25 mg，研究含口服與非口服及六次每週給藥。與 flurbiprofen 每日 300 mg 併用，未觀察到劑量校正 AUC、峰值或半衰期差異。無法推及高劑量療程或排除罕見毒性。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "nsaid_daily_mg": 300.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "naproxen",
+        "gabapentin enacarbil"
+      ],
+      "searches": [
+        "r1-gabapentin"
+      ],
+      "findings": [
+        {
+          "pmid": "20573085",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "gabapentin AUC after enacarbil",
+          "direction": "increased",
+          "observation": "每試驗 12 名健康成人，前驅藥 gabapentin enacarbil 每日 1200 mg 至穩態。naproxen 500 mg 每日兩次，gabapentin 穩態峰值升 8%，AUC 升 13%。反方向併用藥暴露未變，不能算為直接給予 gabapentin 的結果。",
+          "pathways": [
+            "MCT-1"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "prodrug_daily_mg": 1200.0,
+            "gabapentin_auc_increase_pct": 13.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "gabapentin enacarbil"
+      ],
+      "searches": [
+        "r1-gabapentin"
+      ],
+      "findings": [
+        {
+          "pmid": "20573085",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "gabapentin steady-state AUC after enacarbil",
+          "direction": "increased",
+          "observation": "每試驗 12 名健康成人，前驅藥 gabapentin enacarbil 每日 1200 mg 至穩態。cimetidine 400 mg 每日四次，gabapentin 穩態 AUC 升 24%，腎清除下降。反方向併用藥暴露未變，不能算為直接給予 gabapentin 的結果。",
+          "pathways": [
+            "OCT2"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "prodrug_daily_mg": 1200.0,
+            "gabapentin_auc_increase_pct": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "probenecid",
+        "cephalexin"
+      ],
+      "searches": [
+        "r1-cephalexin"
+      ],
+      "findings": [
+        {
+          "pmid": "34081957",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral cephalexin AUCinf and Cmax",
+          "direction": "increased",
+          "observation": "11 名健康志願者標準餐後口服 cephalexin 1000 mg，隔週比較有無口服 probenecid 500 mg。AUC 為 1.73 倍（95% CI 1.61–1.85），峰值 1.37 倍，半衰期 1.33 倍。研究中的達標機率不能當成治癒率。",
+          "pathways": [],
+          "measurements": {
+            "n": 11.0,
+            "aucinf_ratio": 1.73,
+            "aucinf_low95": 1.61,
+            "aucinf_high95": 1.85,
+            "cmax_ratio": 1.37,
+            "half_life_ratio": 1.33
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "zinc sulfate",
+        "cephalexin"
+      ],
+      "searches": [
+        "r1-cephalexin"
+      ],
+      "findings": [
+        {
+          "pmid": "22023069",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "cephalexin AUCinf by order and interval",
+          "direction": "decreased",
+          "observation": "12 名健康志願者隨機四期試驗，cephalexin 500 mg 與鋅製劑同服，AUC 下降 27.40%，峰值下降 31.05%。鋅先服三小時 AUC 仍降 18.12%，鋅後服三小時則藥動差異不顯著。摘要 250 mg 不逕當元素鋅量。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "simultaneous_auc_decrease_pct": 27.4,
+            "simultaneous_cmax_decrease_pct": 31.05,
+            "zinc_first_auc_decrease_pct": 18.12,
+            "interval_h": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "voriconazole",
+        "ibuprofen"
+      ],
+      "searches": [
+        "r1-ibuprofen"
+      ],
+      "findings": [
+        {
+          "pmid": "16723553",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "S-(+)-ibuprofen AUC by enantiomer",
+          "direction": "increased",
+          "observation": "12 名健康男性隨機試驗，voriconazole 首日 400 mg、次日 200 mg，均每日兩次，末劑一小時後口服消旋 ibuprofen 400 mg。S 型 AUC 幾何均值比 2.01（90% CI 1.8–2.22），平均 AUC 為對照 205%。推測抑制 CYP2C9，R 型影響較小。",
+          "pathways": [
+            "CYP2C9"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "s_auc_gmr": 2.01,
+            "s_auc_low90": 1.8,
+            "s_auc_high90": 2.22,
+            "s_mean_auc_pct_control": 205.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluconazole",
+        "ibuprofen"
+      ],
+      "searches": [
+        "r1-ibuprofen"
+      ],
+      "findings": [
+        {
+          "pmid": "16723553",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "S-(+)-ibuprofen AUC by enantiomer",
+          "direction": "increased",
+          "observation": "12 名健康男性隨機試驗，fluconazole 首日 400 mg、次日 200 mg，末劑一小時後口服消旋 ibuprofen 400 mg。S 型 AUC 幾何均值比 1.82（90% CI 1.72–1.91），平均 AUC 為對照 183%。推測抑制 CYP2C9，R 型影響較小。",
+          "pathways": [
+            "CYP2C9"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "s_auc_gmr": 1.82,
+            "s_auc_low90": 1.72,
+            "s_auc_high90": 1.91,
+            "s_mean_auc_pct_control": 183.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ibuprofen",
+        "lithium"
+      ],
+      "searches": [
+        "r1-ibuprofen"
+      ],
+      "findings": [
+        {
+          "pmid": "3948485",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state minimum lithium concentration",
+          "direction": "increased",
+          "observation": "11 名健康志願者每 12 小時服緩釋碳酸鋰 450 mg，加入 ibuprofen 400 mg 每日四次，鋰平均谷濃度增加 15%，全身和腎清除降低。僅 6 人採尿，不推論個別毒性。",
+          "pathways": [
+            "renal elimination"
+          ],
+          "measurements": {
+            "n": 11.0,
+            "urine_n": 6.0,
+            "trough_increase_pct": 15.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluconazole",
+        "celecoxib"
+      ],
+      "searches": [
+        "r1-celecoxib"
+      ],
+      "findings": [
+        {
+          "pmid": "39730940",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "celecoxib AUCinf by CYP2C9 genotype",
+          "direction": "increased",
+          "observation": "39 名韓國健康男性參加單用、併用或兩者。fluconazole 首日 300 mg，其後每日 150 mg，第六日合併 celecoxib 200 mg。CYP2C9 *1/*1、*1/*3、*3/*3 的 AUC 比為 2.61、2.44、2.23。末組為單人結果，不能推定基因型間差異。",
+          "pathways": [
+            "CYP2C9",
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n_total": 39.0,
+            "auc_star1_star1_ratio": 2.61,
+            "auc_star1_star3_ratio": 2.44,
+            "auc_star3_star3_ratio": 2.23
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "celecoxib",
+        "warfarin"
+      ],
+      "searches": [
+        "r1-celecoxib"
+      ],
+      "findings": [
+        {
+          "pmid": "10868317",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "steady-state warfarin enantiomer PK and PT",
+          "direction": "no_significant_change",
+          "observation": "24 名健康成人，warfarin 每日 2–5 mg 穩定後隨機合併 celecoxib 200 mg 每日兩次或安慰劑七天。S 和 R 型 AUC 及峰值差距 2–8%，PT 未見顯著差異。不能排除患者出血風險。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "days": 7.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "probenecid",
+        "acetaminophen"
+      ],
+      "searches": [
+        "r1-acetaminophen"
+      ],
+      "findings": [
+        {
+          "pmid": "4020675",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "acetaminophen clearance and half-life",
+          "direction": "decreased",
+          "observation": "11 人比較靜注 acetaminophen 650 mg 有無併用 probenecid，清除率由 329 降至 178 mL/min，半衰期由 2.51 延至 4.3 小時，支持葡萄糖醛酸結合受抑制。摘要截短，未外推口服。",
+          "pathways": [
+            "glucuronidation"
+          ],
+          "measurements": {
+            "n": 11.0,
+            "clearance_control_ml_min": 329.0,
+            "clearance_combined_ml_min": 178.0,
+            "half_life_control_h": 2.51,
+            "half_life_combined_h": 4.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "probenecid",
+        "lorazepam"
+      ],
+      "searches": [
+        "r1-acetaminophen"
+      ],
+      "findings": [
+        {
+          "pmid": "4020675",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "lorazepam clearance and half-life",
+          "direction": "decreased",
+          "observation": "9 人比較靜注 lorazepam 2 mg 有無併用 probenecid，清除率由 80.3 降至 44.7 mL/min，半衰期由 14.3 延至 33 小時，支持葡萄糖醛酸結合受抑制。摘要截短，未外推口服。",
+          "pathways": [
+            "glucuronidation"
+          ],
+          "measurements": {
+            "n": 9.0,
+            "clearance_control_ml_min": 80.3,
+            "clearance_combined_ml_min": 44.7,
+            "half_life_control_h": 14.3,
+            "half_life_combined_h": 33.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "metoclopramide",
+        "acetaminophen"
+      ],
+      "searches": [
+        "r1-paracetamol"
+      ],
+      "findings": [
+        {
+          "pmid": "3197094",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "effervescent acetaminophen Cmax, Tmax and AUC0-6",
+          "direction": "no_significant_change",
+          "observation": "偏頭痛發作女性三組各 10 人，先直腸給 metoclopramide、prochlorperazine 或安慰劑，30 分鐘後口服發泡 paracetamol 水溶液。三組峰值、峰時及六小時 AUC 相似。不能推及一般錠劑或其他胃排空狀態。",
+          "pathways": [
+            "gastric emptying"
+          ],
+          "measurements": {
+            "n_per_group": 10.0,
+            "interval_min": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "terbinafine",
+        "venlafaxine"
+      ],
+      "searches": [
+        "r1-terbinafine"
+      ],
+      "findings": [
+        {
+          "pmid": "17687273",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "venlafaxine and O-desmethylvenlafaxine AUCinf",
+          "direction": "mixed",
+          "observation": "健康志願者在 terbinafine 前處理後服用 venlafaxine 75 mg。母藥 AUC 為對照 490%，活性代謝物為 57%，代謝物對母藥的 AUC 比降低 82%。可能抑制 O 去甲基化，勿把母藥增幅當總活性。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "parent_auc_pct_control": 490.0,
+            "metabolite_auc_pct_control": 57.0,
+            "metabolite_parent_reduction_pct": 82.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "voriconazole",
+        "venlafaxine"
+      ],
+      "searches": [
+        "r1-terbinafine"
+      ],
+      "findings": [
+        {
+          "pmid": "17687273",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "combined venlafaxine plus O-desmethylvenlafaxine AUCinf",
+          "direction": "increased",
+          "observation": "同研究另一臂，健康志願者在 voriconazole 前處理後服用 venlafaxine 75 mg。母藥及活性代謝物 AUC 總和升 31%，未分解各酵素貢獻。",
+          "pathways": [
+            "CYP3A4",
+            "CYP2C9",
+            "CYP2C19"
+          ],
+          "measurements": {
+            "combined_active_auc_increase_pct": 31.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "terbinafine",
+        "paroxetine"
+      ],
+      "searches": [
+        "r1-terbinafine"
+      ],
+      "findings": [
+        {
+          "pmid": "17124578",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "paroxetine AUC0-48 and peak",
+          "direction": "increased",
+          "observation": "12 名志願者，terbinafine 每日 150 mg 或安慰劑共六天，末日單次口服 paroxetine 20 mg。48 小時 AUC 為對照 2.5 倍，峰值 1.9 倍。可能抑制 CYP2D6，尚待穩態驗證。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "auc48_ratio": 2.5,
+            "cmax_ratio": 1.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "terbinafine",
+        "desipramine"
+      ],
+      "searches": [
+        "r1-terbinafine"
+      ],
+      "findings": [
+        {
+          "pmid": "12412819",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "desipramine AUCinf and peak in extensive metabolizers",
+          "direction": "increased",
+          "observation": "12 名 CYP2D6 廣泛代謝型健康人，口服 desipramine 50 mg，比較口服 terbinafine 250 mg 共 21 天前後。AUC 由 482 升至 2383 ng·h/mL，峰值由 19 至 36 ng/mL。停藥四週仍有升高，勿外推其他代謝型。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "auc_before_ng_h_ml": 482.0,
+            "auc_after_ng_h_ml": 2383.0,
+            "cmax_before_ng_ml": 19.0,
+            "cmax_after_ng_ml": 36.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ibuprofen",
+        "hydrochlorothiazide"
+      ],
+      "searches": [
+        "r1-hydrochlorothiazide"
+      ],
+      "findings": [
+        {
+          "pmid": "3549320",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "systolic blood pressure on hydrochlorothiazide at week four",
+          "direction": "increased",
+          "observation": "8 名原發性高血壓患者開放交叉試驗，hydrochlorothiazide 每日 50 mg 併 ibuprofen 400 mg 每日 3 次四週。第四週收縮壓顯著升高，體重也增加。個人反應差異大，並未量測藥物濃度。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "weeks": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "diclofenac",
+        "hydrochlorothiazide"
+      ],
+      "searches": [
+        "r1-hydrochlorothiazide"
+      ],
+      "findings": [
+        {
+          "pmid": "3549320",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "systolic blood pressure on hydrochlorothiazide at week four",
+          "direction": "no_significant_change",
+          "observation": "8 名原發性高血壓患者開放交叉試驗，hydrochlorothiazide 每日 50 mg 併 diclofenac 25 mg 每日 3 次四週。血壓改變未達顯著，但體重顯著增加。個人反應差異大，並未量測藥物濃度。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "weeks": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sulindac",
+        "hydrochlorothiazide"
+      ],
+      "searches": [
+        "r1-hydrochlorothiazide"
+      ],
+      "findings": [
+        {
+          "pmid": "3549320",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "systolic blood pressure on hydrochlorothiazide at week four",
+          "direction": "no_significant_change",
+          "observation": "8 名原發性高血壓患者開放交叉試驗，hydrochlorothiazide 每日 50 mg 併 sulindac 200 mg 每日 2 次四週。血壓改變未達顯著，體重短暫上升。個人反應差異大，並未量測藥物濃度。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "weeks": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "cyclosporine"
+      ],
+      "searches": [
+        "r1-cyclosporine"
+      ],
+      "findings": [
+        {
+          "pmid": "1424418",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral bioavailability by whole blood and plasma",
+          "direction": "decreased",
+          "observation": "6 名健康志願者口服 10 mg/kg 和靜注 3 mg/kg cyclosporine，rifampin 前後以血液估計生體可用率由 27% 降至 10%，血漿估計由 33% 至 9%。清除增加，推測腸肝酵素誘導，不能混用檢體。",
+          "pathways": [
+            "cytochrome P450"
+          ],
+          "measurements": {
+            "n": 6.0,
+            "blood_f_before_pct": 27.0,
+            "blood_f_after_pct": 10.0,
+            "plasma_f_before_pct": 33.0,
+            "plasma_f_after_pct": 9.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketoconazole",
+        "cyclosporine"
+      ],
+      "searches": [
+        "r1-cyclosporine"
+      ],
+      "findings": [
+        {
+          "pmid": "7628178",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral bioavailability and intravenous clearance",
+          "direction": "mixed",
+          "observation": "5 名健康志願者，併用口服 ketoconazole 時 cyclosporine 口服生體可用率由 22.4% 至 56.4%，靜注清除率由 0.32 至 0.18 L/kg/h。研究推測腸道酵素抑制，未驗證移植患者。",
+          "pathways": [
+            "cytochrome P450"
+          ],
+          "measurements": {
+            "n": 5.0,
+            "oral_f_before_pct": 22.4,
+            "oral_f_after_pct": 56.4,
+            "iv_cl_before_l_kg_h": 0.32,
+            "iv_cl_after_l_kg_h": 0.18
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "furosemide",
+        "gentamicin"
+      ],
+      "searches": [
+        "r1-gentamicin"
+      ],
+      "findings": [
+        {
+          "pmid": "902451",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "mean gentamicin total plasma clearance over six hours",
+          "direction": "decreased",
+          "observation": "健康人研究中 furosemide 後六小時 gentamicin 平均血漿清除下降。另觀察到菊糖清除下降，摘要未分列 gentamicin 子組人數與最大濃度增幅，不能把兩種抗生素合列的上限歸給單一成分。",
+          "pathways": [
+            "glomerular filtration"
+          ],
+          "measurements": {
+            "window_h": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "omeprazole",
+        "phenytoin"
+      ],
+      "searches": [
+        "r1-phenytoin"
+      ],
+      "findings": [
+        {
+          "pmid": "2396305",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "steady-state plasma phenytoin concentration",
+          "direction": "no_significant_change",
+          "observation": "8 名癲癇患者每週量測，口服 omeprazole 每日 20 mg 共三週，phenytoin 穩態血中濃度和尿中母藥、主要代謝物排泄未變。勿推及更高劑量。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "weeks": 3.0,
+            "omeprazole_mg_day": 20.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "valproate",
+        "lorazepam"
+      ],
+      "searches": [
+        "r1-lorazepam"
+      ],
+      "findings": [
+        {
+          "pmid": "15961980",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "intravenous lorazepam systemic clearance",
+          "direction": "decreased",
+          "observation": "24 名健康志願者依 UGT2B15 基因型分組，valproate 每日 600 mg 共 4 天後靜注 lorazepam，平均清除率相對基線變化 -20%。不同基因型絕對清除不同，相對變化差異未達顯著。",
+          "pathways": [
+            "UGT2B15"
+          ],
+          "measurements": {
+            "n": 24.0,
+            "days": 4.0,
+            "clearance_change_pct": -20.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "lorazepam"
+      ],
+      "searches": [
+        "r1-lorazepam"
+      ],
+      "findings": [
+        {
+          "pmid": "15961980",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "intravenous lorazepam systemic clearance",
+          "direction": "increased",
+          "observation": "24 名健康志願者依 UGT2B15 基因型分組，rifampin 每日 600 mg 共 10 天後靜注 lorazepam，平均清除率相對基線變化 140%。不同基因型絕對清除不同，相對變化差異未達顯著。",
+          "pathways": [
+            "UGT2B15"
+          ],
+          "measurements": {
+            "n": 24.0,
+            "days": 10.0,
+            "clearance_change_pct": 140.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aprepitant",
+        "dexamethasone"
+      ],
+      "searches": [
+        "r1-aprepitant"
+      ],
+      "findings": [
+        {
+          "pmid": "12844131",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral dexamethasone AUC0-24 on days one and five",
+          "direction": "increased",
+          "observation": "20 人隨機交叉，均首日靜注 ondansetron 32 mg。標準口服 dexamethasone 首日 20 mg、其後每日 8 mg，合併 aprepitant 首日 125 mg、其後每日 80 mg，第一及第五日 AUC 為對照 2.2 倍。減量組另計，不能推及 fosaprepitant。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 20.0,
+            "auc24_ratio": 2.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aprepitant",
+        "methylprednisolone"
+      ],
+      "searches": [
+        "r1-aprepitant"
+      ],
+      "findings": [
+        {
+          "pmid": "12844131",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "methylprednisolone AUC0-24 by route and day",
+          "direction": "increased",
+          "observation": "10 人雙盲交叉，aprepitant 首日 125 mg 其後每日 80 mg。methylprednisolone 首日靜注 125 mg，AUC 為 1.3 倍，第二三日口服 40 mg，第三日 AUC 為 2.5 倍。給藥日與途徑同時改變。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 10.0,
+            "iv_day1_auc24_ratio": 1.3,
+            "oral_day3_auc24_ratio": 2.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "aprepitant",
+        "dinaciclib"
+      ],
+      "searches": [
+        "r1-aprepitant"
+      ],
+      "findings": [
+        {
+          "pmid": "23053255",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "dinaciclib AUC and peak during infusion study",
+          "direction": "no_significant_change",
+          "observation": "12 名晚期癌症患者完成交叉試驗，dinaciclib 29.6 mg/m² 靜滴兩小時，aprepitant 首日 125 mg，次兩日各 80 mg，另有 ondansetron 與 dexamethasone。作者未見臨床顯著藥動影響。AUC 比 111%（90% CI 93–132%），未證明等效。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n_completed": 12.0,
+            "auc_ratio": 1.11,
+            "auc_low90": 0.93,
+            "auc_high90": 1.32,
+            "cmax_ratio": 1.06
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluvoxamine",
+        "abrocitinib"
+      ],
+      "searches": [
+        "r1-abrocitinib"
+      ],
+      "findings": [
+        {
+          "pmid": "35226304",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "potency-adjusted unbound active moiety AUCinf",
+          "direction": "increased",
+          "observation": "健康成人第一期固定順序研究，口服 abrocitinib 合併 fluvoxamine，以效價調整後之游離母藥及兩個活性代謝物計算總暴露，AUC 變化 91%。研究探討酵素抑制，摘要未分列各臂人數和劑量，不能視為單獨母藥數值。",
+          "pathways": [
+            "CYP2C19",
+            "CYP2C9"
+          ],
+          "measurements": {
+            "unbound_active_moiety_auc_change_pct": 91.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluconazole",
+        "abrocitinib"
+      ],
+      "searches": [
+        "r1-abrocitinib"
+      ],
+      "findings": [
+        {
+          "pmid": "35226304",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "potency-adjusted unbound active moiety AUCinf",
+          "direction": "increased",
+          "observation": "健康成人第一期固定順序研究，口服 abrocitinib 合併 fluconazole，以效價調整後之游離母藥及兩個活性代謝物計算總暴露，AUC 變化 155%。研究探討酵素抑制，摘要未分列各臂人數和劑量，不能視為單獨母藥數值。",
+          "pathways": [
+            "CYP2C19",
+            "CYP2C9"
+          ],
+          "measurements": {
+            "unbound_active_moiety_auc_change_pct": 155.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "abrocitinib"
+      ],
+      "searches": [
+        "r1-abrocitinib"
+      ],
+      "findings": [
+        {
+          "pmid": "35226304",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "potency-adjusted unbound active moiety AUCinf",
+          "direction": "decreased",
+          "observation": "健康成人第一期固定順序研究，口服 abrocitinib 合併 rifampin，以效價調整後之游離母藥及兩個活性代謝物計算總暴露，AUC 變化 -56%。研究探討酵素誘導，摘要未分列各臂人數和劑量，不能視為單獨母藥數值。",
+          "pathways": [
+            "CYP2C19",
+            "CYP2C9"
+          ],
+          "measurements": {
+            "unbound_active_moiety_auc_change_pct": -56.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "probenecid",
+        "abrocitinib"
+      ],
+      "searches": [
+        "r1-abrocitinib"
+      ],
+      "findings": [
+        {
+          "pmid": "35226304",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "potency-adjusted unbound active moiety AUCinf",
+          "direction": "increased",
+          "observation": "健康成人第一期固定順序研究，口服 abrocitinib 合併 probenecid，以效價調整後之游離母藥及兩個活性代謝物計算總暴露，AUC 變化 66%。研究探討抑制代謝物運輸，摘要未分列各臂人數和劑量，不能視為單獨母藥數值。",
+          "pathways": [
+            "OAT3"
+          ],
+          "measurements": {
+            "unbound_active_moiety_auc_change_pct": 66.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "carbamazepine",
+        "aripiprazole"
+      ],
+      "searches": [
+        "r1-aripiprazole"
+      ],
+      "findings": [
+        {
+          "pmid": "17502775",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "aripiprazole and dehydroaripiprazole AUC",
+          "direction": "decreased",
+          "observation": "9 名男性患者中 6 名完成。aripiprazole 30 mg 每日一次十四天，再合併 carbamazepine 四至六週，谷濃度目標 8–12 mg/L。母藥和活性代謝物 AUC 分別降低 71%、69%，符合 CYP3A4 誘導，樣本小。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n_enrolled": 9.0,
+            "n_completed": 6.0,
+            "parent_auc_reduction_pct": 71.0,
+            "metabolite_auc_reduction_pct": 69.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "paroxetine",
+        "aripiprazole"
+      ],
+      "searches": [
+        "r1-aripiprazole"
+      ],
+      "findings": [
+        {
+          "pmid": "21739267",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "aripiprazole CL/F by CYP2D6 phenotype",
+          "direction": "decreased",
+          "observation": "日本健康成人試驗，CYP2D6 廣泛代謝型和中間代謝型各 14 人，paroxetine 每日 20 mg 六至七天達穩態後口服 aripiprazole 3 mg。兩型表觀清除率依序降低 58%、23%。不可當作每個抑制劑各有 28 人。",
+          "pathways": [
+            "CYP2D6"
+          ],
+          "measurements": {
+            "n_total": 28.0,
+            "em_clearance_reduction_pct": 58.0,
+            "im_clearance_reduction_pct": 23.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluvoxamine",
+        "aripiprazole"
+      ],
+      "searches": [
+        "r1-aripiprazole"
+      ],
+      "findings": [
+        {
+          "pmid": "21739267",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "aripiprazole CL/F by CYP2D6 phenotype",
+          "direction": "decreased",
+          "observation": "日本健康成人試驗，CYP2D6 廣泛代謝型和中間代謝型各 14 人，fluvoxamine 每日 100 mg 六至七天達穩態後口服 aripiprazole 3 mg。兩型表觀清除率依序降低 39%、40%。不可當作每個抑制劑各有 28 人。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n_total": 28.0,
+            "em_clearance_reduction_pct": 39.0,
+            "im_clearance_reduction_pct": 40.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ritonavir",
+        "alprazolam"
+      ],
+      "searches": [
+        "r1-alprazolam"
+      ],
+      "findings": [
+        {
+          "pmid": "10801241",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "alprazolam clearance after short ritonavir exposure",
+          "direction": "decreased",
+          "observation": "雙盲試驗，alprazolam 1 mg 併短期 ritonavir 200 mg 共四劑，清除率為對照 41%，半衰期由 13 至 30 小時，鎮靜及操作表現受損加重。CYP3A 抑制可能隨誘導而改變，不能套用長期暴露。",
+          "pathways": [
+            "CYP3A"
+          ],
+          "measurements": {
+            "clearance_pct_control": 41.0,
+            "half_life_control_h": 13.0,
+            "half_life_combined_h": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "itraconazole",
+        "alprazolam"
+      ],
+      "searches": [
+        "r1-alprazolam"
+      ],
+      "findings": [
+        {
+          "pmid": "9784084",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "single-dose alprazolam AUCinf and psychomotor function",
+          "direction": "increased",
+          "observation": "10 名健康男性雙盲交叉，itraconazole 每日 200 mg 六天，第四天口服 alprazolam 0.8 mg。AUC 由 252 升至 671 ng·h/mL，半衰期由 15.7 延長至 40.3 小時。心理動作表現較差，推測抑制代謝。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n": 10.0,
+            "auc_before_ng_h_ml": 252.0,
+            "auc_after_ng_h_ml": 671.0,
+            "half_life_before_h": 15.7,
+            "half_life_after_h": 40.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluvoxamine",
+        "alprazolam"
+      ],
+      "searches": [
+        "r1-alprazolam"
+      ],
+      "findings": [
+        {
+          "pmid": "8005185",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "alprazolam plasma concentrations and psychomotor performance",
+          "direction": "increased",
+          "observation": "健康男性平行三組各 20 人，fluvoxamine 每日前三天 50 mg，第四至十天 100 mg，alprazolam 第七至十天每次 1 mg 每日四次。併用組 alprazolam 濃度增加 100%，平均半衰期由 20 至 34 小時，第十天心理動作表現較差。無法由組間差異推定反向作用。",
+          "pathways": [],
+          "measurements": {
+            "n_per_group": 20.0,
+            "concentration_increase_pct": 100.0,
+            "half_life_alone_h": 20.0,
+            "half_life_combined_h": 34.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "bosentan",
+        "sildenafil"
+      ],
+      "searches": [
+        "r1-sildenafil"
+      ],
+      "findings": [
+        {
+          "pmid": "18040672",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "sildenafil AUCtau and reciprocal bosentan exposure",
+          "direction": "mixed",
+          "observation": "55 名健康男性隨機三臂，51 名完成。sildenafil 每日三次由 20 至 80 mg，bosentan 125 mg 每日兩次。第十六天 sildenafil AUC 降 62.6%、峰值降 55.4%，反向 bosentan AUC 升 49.8%、峰值升 42%。雙向變化不能直接推定肺高壓患者療效。",
+          "pathways": [],
+          "measurements": {
+            "n_completed": 51.0,
+            "sildenafil_auc_reduction_pct": 62.6,
+            "sildenafil_cmax_reduction_pct": 55.4,
+            "bosentan_auc_increase_pct": 49.8,
+            "bosentan_cmax_increase_pct": 42.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "rifampin",
+        "bosentan"
+      ],
+      "searches": [
+        "r1-bosentan"
+      ],
+      "findings": [
+        {
+          "pmid": "17251982",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "first co-dose trough versus steady-state exposure",
+          "direction": "mixed",
+          "observation": "健康男性，bosentan 125 mg 每日兩次共 6.5 天，rifampin 每日 600 mg。首次合併給藥後谷濃度為五倍，穩態暴露反降 58%。體外支持早期肝攝取抑制，後期符合代謝誘導，兩端點不同。",
+          "pathways": [
+            "OATP1B1",
+            "OATP1B3",
+            "cytochrome P450"
+          ],
+          "measurements": {
+            "initial_trough_ratio": 5.0,
+            "steady_exposure_reduction_pct": 58.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "bosentan",
+        "warfarin"
+      ],
+      "searches": [
+        "r1-bosentan"
+      ],
+      "findings": [
+        {
+          "pmid": "10434238",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "single-dose warfarin enantiomer AUCinf and PT",
+          "direction": "decreased",
+          "observation": "12 名健康男性雙盲交叉，bosentan 500 mg 每日兩次十天，第六日口服消旋 warfarin 26 mg。S 和 R 型 AUC 分別下降 29%、38%，最大凝血酶原時間降低。不能推定其他劑量的慢性抗凝效果。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "s_auc_decrease_pct": 29.0,
+            "r_auc_decrease_pct": 38.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ritonavir",
+        "sildenafil"
+      ],
+      "searches": [
+        "r1-sildenafil"
+      ],
+      "findings": [
+        {
+          "pmid": "10930961",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single-dose sildenafil AUC and peak",
+          "direction": "increased",
+          "observation": "獨立隨機試驗各 28 名健康男性，ritonavir 500 mg 每日兩次 七天，併用 sildenafil 單次給藥時 AUC 為 11 倍（95% CI 9–12），峰值為 3.9 倍。反向抑制劑穩態藥動未變，勿推及其他療程。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n_per_study": 28.0,
+            "auc_ratio": 11.0,
+            "auc_low95": 9.0,
+            "auc_high95": 12.0,
+            "cmax_ratio": 3.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "saquinavir",
+        "sildenafil"
+      ],
+      "searches": [
+        "r1-sildenafil"
+      ],
+      "findings": [
+        {
+          "pmid": "10930961",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single-dose sildenafil AUC and peak",
+          "direction": "increased",
+          "observation": "獨立隨機試驗各 28 名健康男性，saquinavir 1200 mg 每日三次軟膠囊 七天，併用 sildenafil 單次給藥時 AUC 為 3.1 倍（95% CI 2.5–4），峰值為 2.4 倍。反向抑制劑穩態藥動未變，勿推及其他療程。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n_per_study": 28.0,
+            "auc_ratio": 3.1,
+            "auc_low95": 2.5,
+            "auc_high95": 4.0,
+            "cmax_ratio": 2.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "piperacillin",
+        "gentamicin"
+      ],
+      "searches": [
+        "r1-gentamicin2"
+      ],
+      "findings": [
+        {
+          "pmid": "6462107",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "gentamicin terminal half-life on non-dialysis days",
+          "direction": "decreased",
+          "observation": "末期腎病每週透析三次患者，非透析日交叉研究。此組 6 人，靜注 gentamicin 2 mg/kg，合併靜注 piperacillin 4 g 每十二小時四劑 時，末端半衰期由 53.9 至 37.7 小時。支持體內失活，勿外推腎功能正常者或點眼液。",
+          "pathways": [
+            "inactivation"
+          ],
+          "measurements": {
+            "n_arm": 6.0,
+            "half_life_control_h": 53.9,
+            "half_life_combined_h": 37.7,
+            "inactivation_rate_per_h": 0.0064
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "carbenicillin",
+        "gentamicin"
+      ],
+      "searches": [
+        "r1-gentamicin2"
+      ],
+      "findings": [
+        {
+          "pmid": "6462107",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "gentamicin terminal half-life on non-dialysis days",
+          "direction": "decreased",
+          "observation": "末期腎病每週透析三次患者，非透析日交叉研究。此組 6 人，靜注 gentamicin 2 mg/kg，合併靜注 carbenicillin 2 g 每八小時六劑 時，末端半衰期由 61.6 至 19.4 小時。支持體內失活，勿外推腎功能正常者或點眼液。",
+          "pathways": [
+            "inactivation"
+          ],
+          "measurements": {
+            "n_arm": 6.0,
+            "half_life_control_h": 61.6,
+            "half_life_combined_h": 19.4,
+            "inactivation_rate_per_h": 0.0251
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluconazole",
+        "phenytoin"
+      ],
+      "searches": [
+        "r1-phenytoin2"
+      ],
+      "findings": [
+        {
+          "pmid": "2015731",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "phenytoin AUC0-24 and minimum concentration",
+          "direction": "increased",
+          "observation": "20 名健康男性隨機各十人，phenytoin 口服後靜注 250 mg 比較。fluconazole 每日 200 mg 十四天後 phenytoin AUC0–24 和谷濃度分別上升 75% 和 128%，安慰劑組上升 5% 和 11.6%。支持代謝抑制，非兩組直接比值。",
+          "pathways": [],
+          "measurements": {
+            "n": 20.0,
+            "treated_auc_increase_pct": 75.0,
+            "placebo_auc_increase_pct": 5.0,
+            "treated_trough_increase_pct": 128.0,
+            "placebo_trough_increase_pct": 11.6
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "phenytoin",
+        "voriconazole"
+      ],
+      "searches": [
+        "r1-phenytoin2"
+      ],
+      "findings": [
+        {
+          "pmid": "14616412",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "reciprocal steady-state AUCtau in separate trials",
+          "direction": "mixed",
+          "observation": "健康男性兩個獨立試驗。A 可分析 21 人，phenytoin 每日 300 mg 併 voriconazole 200 mg 每日兩次，後者第 21 對第 7 天 AUC 比經安慰劑校正為 30.6%。B 可分析 15 人，voriconazole 400 mg 每日兩次，phenytoin 校正 AUC 比為 181%。兩方向劑量不同。",
+          "pathways": [
+            "CYP2C9",
+            "CYP2C19",
+            "CYP3A4"
+          ],
+          "measurements": {
+            "n_a": 21.0,
+            "n_b": 15.0,
+            "adjusted_voriconazole_auc_ratio": 0.306,
+            "adjusted_phenytoin_auc_ratio": 1.81
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sucralfate",
+        "phenytoin"
+      ],
+      "searches": [
+        "r1-phenytoin2"
+      ],
+      "findings": [
+        {
+          "pmid": "3840029",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single-dose phenytoin AUC0-48",
+          "direction": "decreased",
+          "observation": "雙盲安慰劑試驗，sucralfate 1 g 與 phenytoin 膠囊 300 mg 同服，48 小時 AUC 降低 20%。不可由單次 AUC 推估穩態濃度。",
+          "pathways": [
+            "intestinal absorption"
+          ],
+          "measurements": {
+            "auc48_reduction_pct": 20.0,
+            "phenytoin_mg": 300.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

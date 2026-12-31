@@ -1,0 +1,237 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20261231-r1b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "r1-aspirin": {
+      "query": "aspirin[ti] AND (methotrexate[ti] OR probenecid[ti] OR digoxin[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "2273459",
+        "3204049",
+        "23799623",
+        "3668846",
+        "2242059",
+        "8215627",
+        "7116757",
+        "625708",
+        "28705331",
+        "1747136",
+        "24692216",
+        "19940604",
+        "7409302",
+        "668776",
+        "8230008"
+      ],
+      "total": 22,
+      "warnings": []
+    },
+    "r1-phenytoin2": {
+      "query": "phenytoin[ti] AND (fluconazole[ti] OR voriconazole[ti] OR sucralfate[ti]) NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 20,
+      "pmids": [
+        "14616412",
+        "1633070",
+        "39714727",
+        "2544241",
+        "2015731",
+        "2556633",
+        "3755676",
+        "3840029",
+        "20405111",
+        "14580893",
+        "2489199",
+        "19740405",
+        "20565462",
+        "10069438"
+      ],
+      "total": 14,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "1747136": {
+      "pmid": "1747136",
+      "title": "Aspirin alters methotrexate disposition in rheumatoid arthritis patients.",
+      "year": "1991",
+      "doi": "10.1002/art.1780341207",
+      "abstract_sha256": "02de59a30b9ebbbf5b4a439ab3878ce50051c73ecd0030d2bd3cd1f5ffaaae83"
+    },
+    "2273459": {
+      "pmid": "2273459",
+      "title": "Effect of aspirin and sulindac on methotrexate clearance.",
+      "year": "1990",
+      "doi": "10.1002/jps.2600790907",
+      "abstract_sha256": "ebd28148a20b0868b9be94c1e079fd877bffdd4b973604c72f0162c07db42501"
+    },
+    "3840029": {
+      "pmid": "3840029",
+      "title": "The effects of sucralfate upon phenytoin absorption in man.",
+      "year": "1985",
+      "doi": "10.1111/j.1365-2125.1985.tb05067.x",
+      "abstract_sha256": "e4a27427d93a40f7a30c0c6afe71018504693f448a307120dcab538693e626cc",
+      "pmcid": "PMC1400695"
+    },
+    "3755676": {
+      "pmid": "3755676",
+      "title": "Effect of sucralfate on phenytoin bioavailability.",
+      "year": "1986",
+      "doi": "10.1177/106002808602000726",
+      "abstract_sha256": "038158e1d47701f10d3674f225bdc0f523453c579cae8abe3b9cb01bf0bfb465"
+    },
+    "2489199": {
+      "pmid": "2489199",
+      "title": "The effect of sucralfate on the steady-state serum concentrations of phenytoin.",
+      "year": "1989",
+      "doi": null,
+      "abstract_sha256": "2ce0e0aa05b9f837990a0639644236ac35eab8e0d66a29e8a11649360709ef39"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "低劑量 methotrexate 清除率的全體結果不一致，排除一名患者後顯著性改變。",
+        "next_step": "取得兩篇原表，確認 ASA 實際製劑、清除率估計、排除規則與腎功能。分開母藥及代謝物，勿推定低劑量 aspirin 的風險。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "discordant_results",
+        "contexts": {
+          "1747136": "15 人，10 mg 靜注，清除下降。",
+          "2273459": "12 人，全體清除未見差異，排除一人後下降。"
+        },
+        "variables": [
+          "ASA 製劑與劑量",
+          "methotrexate 體表面積劑量",
+          "單用時的清除率離群值",
+          "7-OH-MTX 暴露"
+        ],
+        "uncertainty": "不同分析集的清除率結論不一致，不能從單一亞組推定毒性。"
+      },
+      "pair": [
+        "aspirin",
+        "methotrexate"
+      ],
+      "searches": [
+        "r1-aspirin"
+      ],
+      "findings": [
+        {
+          "pmid": "1747136",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "systemic and renal methotrexate clearance",
+          "direction": "decreased",
+          "observation": "15 名類風濕性關節炎患者，靜注 methotrexate 10 mg 合併口服 aspirin 每日 3900 mg，全身及腎清除下降，游離比例上升。未見急性血液、腎或肝毒性，不能外推長期毒性或每日 100 mg 劑量。",
+          "pathways": [
+            "renal elimination",
+            "protein binding"
+          ],
+          "measurements": {
+            "n": 15.0,
+            "aspirin_daily_mg": 3900.0,
+            "iv_methotrexate_mg": 10.0
+          }
+        },
+        {
+          "pmid": "2273459",
+          "design": "human_pk",
+          "relation": "contrasting_result",
+          "endpoint": "methotrexate clearance with and without outlier",
+          "direction": "mixed",
+          "observation": "12 名類風濕性關節炎患者拉丁方試驗，靜注 methotrexate 10 mg/m²（平均 17.8 mg），ASA 平均每日 3.4 g。全體比較未見清除率差異，排除一位單用清除率極低者才見顯著降低。7-OH-MTX 暴露增加。標題寫 aspirin，摘要用 salicylic acid，需核對實際製劑。",
+          "pathways": [
+            "renal elimination"
+          ],
+          "measurements": {
+            "n": 12.0,
+            "asa_daily_g": 3.4,
+            "mean_mtx_mg": 17.8
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "兩項單次 AUC 下降與穩態血中濃度未見顯著差異並存。",
+        "next_step": "核對三份原文的製劑、服藥間隔及採血時點，另查穩態 AUC。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "3840029": "同服 300 mg 單次 AUC 下降。",
+          "3755676": "單次 500 mg 兩個時間窗 AUC 均較低。",
+          "2489199": "睡前用藥達穩態後的濃度未見顯著差異。"
+        },
+        "variables": [
+          "給藥先後與間隔",
+          "單次與穩態",
+          "採樣時間",
+          "非線性消除"
+        ],
+        "uncertainty": "暴露量與特定時間濃度無法直接對比，尚無相同條件的重播。"
+      },
+      "pair": [
+        "sucralfate",
+        "phenytoin"
+      ],
+      "searches": [
+        "r1-phenytoin2"
+      ],
+      "findings": [
+        {
+          "pmid": "3840029",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single-dose phenytoin AUC0-48",
+          "direction": "decreased",
+          "observation": "雙盲安慰劑試驗，sucralfate 1 g 與 phenytoin 膠囊 300 mg 同服，48 小時 AUC 降低 20%。不可由單次 AUC 推估穩態濃度。",
+          "pathways": [
+            "intestinal absorption"
+          ],
+          "measurements": {
+            "auc48_reduction_pct": 20.0,
+            "phenytoin_mg": 300.0
+          }
+        },
+        {
+          "pmid": "3755676",
+          "design": "human_pk",
+          "relation": "supporting_endpoint",
+          "endpoint": "phenytoin AUC at 48 and 120 hours",
+          "direction": "decreased",
+          "observation": "9 名健康人單次口服 phenytoin 500 mg，合併 sucralfate 時 48 小時 AUC 由 173.6 降至 157.1 mg·h/L，120 小時 AUC 由 200.5 至 185.0。非線性消除，不能直接當吸收分率。",
+          "pathways": [
+            "intestinal absorption"
+          ],
+          "measurements": {
+            "n": 9.0,
+            "auc48_before": 173.6,
+            "auc48_after": 157.1,
+            "auc120_before": 200.5,
+            "auc120_after": 185.0
+          }
+        },
+        {
+          "pmid": "2489199",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "steady-state phenytoin concentrations on days one, three and seven",
+          "direction": "no_significant_change",
+          "observation": "6 名健康人睡前服 phenytoin 達穩態後加入 sucralfate 1 g 每日四次七天。第 1、3、7 日血中濃度無顯著改變。兩藥相隔時間及採血時點待核，不能否定單次同服的 AUC 降低。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "day1_ug_ml": 10.8,
+            "day3_ug_ml": 11.4,
+            "day7_ug_ml": 11.1
+          }
+        }
+      ]
+    }
+  ]
+}

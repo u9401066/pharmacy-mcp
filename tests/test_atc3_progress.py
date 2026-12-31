@@ -161,7 +161,11 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
 
 @pytest.mark.parametrize(
     "tag,batches,count,n_papers",
-    [("pk", ("pk1", "pk2"), 14, 27), ("q3", ("q3", "q3b"), 46, 19)],
+    [
+        ("pk", ("pk1", "pk2"), 14, 27),
+        ("q3", ("q3", "q3b"), 46, 19),
+        ("r1", ("r1", "r1b"), 45, 41),
+    ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
     logs = READ(ROOT / f"{tag}-receipts.json")
@@ -220,3 +224,22 @@ def test_q3_fixed_cohort_counts_include_null_results_but_exclude_model():
     assert current["counts"]["supplement"]["after"]["at_least_3"] == 8
     assert current["evidence"]["ASPIRIN"]["after"]["celecoxib"] == ["12211219"]
     assert current["evidence"]["GABAPENTIN"]["after"]["omeprazole"] == ["22240839"]
+
+
+def test_r1_replay_separates_supplement_and_withholds_disputes():
+    base = ROOT / "progress-114.json"
+    prior = READ(base)
+    patch = READ(ROOT / "progress-114-r1b.json")
+    assert patch.pop("prior_sha256") == M["sha"](base)
+    cur = M["report"](
+        READ(ROOT / "screen-114.json"), patch["through"], READ(ROOT / "follow-114.json")
+    )
+    for key in ("receipts_sha256", "follow_sha256"):
+        cur[key] = prior[key]
+    assert M["delta"](prior, cur) == patch
+    assert cur["counts"]["seats"]["after"] == {"at_least_1": 70, "at_least_3": 52}
+    assert cur["counts"]["supplement"]["after"]["at_least_3"] == 10
+    for drug, partner in (("PHENYTOIN", "sucralfate"), ("METHOTREXATE", "aspirin")):
+        ref = cur["evidence"][drug]
+        assert partner not in ref["after"] and len(ref["held"][partner]) >= 2
+    assert cur["seats"]["D06A-2"]["name"] == cur["seats"]["J01G-1"]["name"]
