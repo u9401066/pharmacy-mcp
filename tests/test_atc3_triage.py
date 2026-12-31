@@ -1,0 +1,89 @@
+"""Only index unverified reading leads. Never upgrade an endpoint."""
+
+import json
+import os
+import runpy
+from pathlib import Path
+
+import pytest
+
+M = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts/atc3_triage.py"))
+ROOT = M["ROOT"]
+
+
+def test_frozen_queue_replays_all_missing_seats():
+    report = M["read"](ROOT / "triage-114-r4.json")
+    path = ROOT / "progress-114-r4.json"
+    patch = M["read"](path)
+    assert report["scope"] == "reading_leads_only"
+    assert report["patch_sha256"] == M["sha"](path)
+    assert report["snapshot"] == patch["snapshot"]
+    base = M["read"](ROOT / "progress-114.json")
+    seats = base["seats"] | patch["seats"]
+    evidence = base["evidence"] | patch["evidence"]
+    missing = {k for k, row in seats.items() if row["after"] < 3}
+    records = report["records"]
+    selected = [k for row in records.values() for k in row["seats"]]
+    assert (
+        set(selected) == missing
+        and len(selected) == len(missing) == report["seats"] == 380
+    )
+    assert report["names"] == len(records) == 364
+    assert sum(report["seats_by_action"].values()) == 380
+    receipts = M["read"](ROOT / "screen-114.json") | M["read"](ROOT / "follow-114.json")
+    for name, entry in records.items():
+        source = receipts[name]
+        assert entry["search"] == source["id"]
+        assert entry["needed"] == 3 - len(evidence[name]["after"])
+        assert all(seats[k]["name"] == name for k in entry["seats"])
+        for partner, pmids in entry["candidates"].items():
+            assert partner not in evidence[name]["after"] | evidence[name]["held"]
+            assert pmids and pmids.keys() <= set(source["pmids"])
+    assert "22189899" in records["MACITENTAN"]["candidates"]["rifampin"]
+    assert "warfarin" not in records["NOSCAPINE"]["candidates"]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["queue"](path, Path(cache)) == report
+
+
+def test_partial_names_conflicts_and_snippets_never_create_full_abstract_leads():
+    row = {"after": {"aspirin": []}, "held": {"digoxin": []}}
+    pattern = M["matcher"](
+        {"GABAPENTIN": row, "GABAPENTIN ENACARBIL": row, "RIFAMPIN": row}
+    )
+
+    def result(**data):
+        return M["leads"]("gabapentin", row, data, pattern)
+
+    assert result(title="Gabapentin enacarbil and rifampin", abstract="AUC") == {}
+    assert (
+        result(title="Gabapentin and aspirin", abstract="Effect on digoxin exposure")
+        == {}
+    )
+    assert result(title="Gabapentin", abstract_snippet="rifampin AUC") == {}
+    assert result(title="Gabapentin and rifampin", abstract_snippet="AUC") == {
+        "rifampin": "retrieve_abstract"
+    }
+    for metadata in (
+        {"publication_types": ["Case Reports"]},
+        {"mesh_terms": ["Humans", "Microsomes, Liver"]},
+        {"publication_types": ["Review"]},
+    ):
+        assert result(title="Gabapentin and rifampin", abstract="AUC", **metadata) == {}
+    assert result(
+        title="Gabapentin",
+        abstract="Rifampin clearance",
+        mesh_terms=["Animals", "Humans"],
+        publication_types=["Clinical Trial, Phase I"],
+    ) == {"rifampin": "read_abstract_pair"}
+
+
+def test_wrong_receipt_and_pmid_are_rejected(tmp_path):
+    (tmp_path / "hits").mkdir()
+    file = tmp_path / "hits" / "id.json"
+    file.write_text(json.dumps({"items": [{"pmid": "123"}]}))
+    receipt = {"engine": "sdk", "id": "id", "pmids": ["321"], "sha256": M["sha"](file)}
+    with pytest.raises(ValueError, match="PMID"):
+        M["verified_articles"](receipt, tmp_path)
+    file.write_text("{}")
+    with pytest.raises(ValueError, match="capture"):
+        M["verified_articles"](receipt, tmp_path)

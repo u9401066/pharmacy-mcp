@@ -1,0 +1,190 @@
+"""Queue co-mentions from verified PubMed receipts without changing DDI evidence."""
+
+import argparse
+import json
+import re
+import runpy
+from collections import Counter, defaultdict
+from pathlib import Path
+
+PROGRESS = runpy.run_path(str(Path(__file__).with_name("atc3_progress.py")))
+ROOT = PROGRESS["ROOT"]
+read = PROGRESS["read"]
+sha = PROGRESS["sha"]
+EXCLUDE = re.compile(
+    "review|retract|preprint|meta-analysis|expression of concern|case reports?", re.I
+)
+EXPERIMENT = re.compile(
+    r"\b(?:in vitro|microsomes?|rats?|dogs?|mice|mouse|rabbits?|beagles?|in silico|physiologically[ -]based|pbpk|simulation|xenografts?)\b",
+    re.I,
+)
+ENDPOINT = re.compile(
+    r"\b(?:auc\w*|cmax|clearance|bioavailability|exposure|plasma concentrations?|pharmacokinetic\w*|pharmacodynamic\w*)\b",
+    re.I,
+)
+
+
+def matcher(evidence):
+    terms = {t.casefold() for t in evidence}
+    for row in evidence.values():
+        terms.update(row["after"])
+        terms.update(row["held"])
+    # Prefer the entire expression, e.g. gabapentin enacarbil over gabapentin.
+    pattern = "|".join(re.escape(t) for t in sorted(terms, key=lambda t: (-len(t), t)))
+    return re.compile(r"(?<![\w-])(?:" + pattern + r")(?![\w-])")
+
+
+def leads(name, row, article, pattern):
+    """An explicit pair is a reading lead only. A snippet is never an abstract."""
+    title = (article.get("title") or "").casefold()
+    if EXCLUDE.search(str(article.get("publication_types"))) or EXPERIMENT.search(
+        title
+    ):
+        return {}
+    abstract = (article.get("abstract") or "").casefold()
+    types = " ".join(article.get("publication_types") or [])
+    mesh = article.get("mesh_terms") or []
+    # Human tissue is indexed under Humans. Route model-only results away
+    # from the first reading queue, but retain trials with mixed experiments.
+    if not re.search(r"clinical trial|controlled trial", types, re.I) and (
+        EXPERIMENT.search(abstract)
+        or any(
+            t.startswith(("Cell Line", "Microsomes", "Xenograft", "Animals"))
+            for t in mesh
+        )
+    ):
+        return {}
+    title_names = set(pattern.findall(title))
+    names = title_names | set(pattern.findall(abstract))
+    if name not in names:
+        return {}
+    eligible = names - {name} - row["after"].keys() - row["held"].keys()
+    out = {}
+    for partner in eligible:
+        both = {name, partner} <= title_names
+        if not abstract:
+            if not both:
+                continue
+            kind = "retrieve_abstract"
+        elif both:
+            kind = "read_title_pair"
+        elif ENDPOINT.search(abstract):
+            kind = "read_abstract_pair"
+        else:
+            continue
+        out[partner] = kind
+    return out
+
+
+def verified_articles(receipt, cache):
+    code = receipt["id"]
+    sdk = receipt["engine"] == "sdk"
+    if not re.fullmatch("[a-zA-Z0-9_-]{1,80}", code) or receipt["engine"] not in (
+        "sdk",
+        "unified_search",
+    ):
+        raise ValueError("Unknown receipt")
+    path = cache / ("hits" if sdk else "pub") / (code + ".json")
+    if sha(path) != receipt["sha256"]:
+        raise ValueError("Changed PubMed capture")
+    items = read(path)["items" if sdk else "articles"]
+    if [a["pmid"] for a in items] != receipt["pmids"]:
+        raise ValueError("Changed PMID order")
+    return items
+
+
+def queue(patch_path, cache):
+    base = ROOT / "progress-114.json"
+    screen = ROOT / "screen-114.json"
+    follow = ROOT / "follow-114.json"
+    frozen, patch = read(base), read(patch_path)
+    if (
+        patch["prior_sha256"] != sha(base)
+        or patch["from"] != frozen["snapshot"]
+        or frozen["receipts_sha256"] != sha(screen)
+        or frozen["follow_sha256"] != sha(follow)
+    ):
+        raise ValueError("Broken receipt or baseline chain")
+    receipts = read(screen)
+    retries = read(follow)
+    if retries.keys() != {n for n, r in receipts.items() if not r["pmids"]}:
+        raise ValueError("Wrong second pass")
+    current = PROGRESS["report"](receipts, patch["through"], retries)
+    current.update(receipts_sha256=sha(screen), follow_sha256=sha(follow))
+    if PROGRESS["delta"](frozen, current) != {
+        key: value for key, value in patch.items() if key != "prior_sha256"
+    }:
+        raise ValueError("Evidence does not match the frozen graph")
+    evidence = current["evidence"]
+    seats = current["seats"]
+    names = defaultdict(list)
+    for seat, row in seats.items():
+        names[row["name"]].append(seat)
+    if (
+        receipts.keys() != evidence.keys()
+        or names.keys() != receipts.keys() - frozen["supplement"].keys()
+        or len(seats) != patch["counts"]["seats"]["n"]
+    ):
+        raise ValueError("Changed denominator")
+    pattern = matcher(evidence)
+    records = {}
+    totals = Counter()
+    for name, keys in sorted(names.items()):
+        row = evidence[name]
+        needed = 3 - len(row["after"])
+        if needed <= 0:
+            continue
+        receipt = retries.get(name, receipts[name])
+        if receipt["name"] != name:
+            raise ValueError("Wrong search name")
+        items = verified_articles(receipt, cache)
+        found = defaultdict(dict)
+        for item in items:
+            for partner, kind in leads(name.casefold(), row, item, pattern).items():
+                found[partner][item["pmid"]] = kind
+        readable = {
+            p
+            for p, ids in found.items()
+            if any(k != "retrieve_abstract" for k in ids.values())
+        }
+        if readable:
+            action = "read_abstracts"
+        elif found:
+            action = "retrieve_abstracts"
+        elif items:
+            action = "inspect_names_and_other_partners"
+        else:
+            action = "seek_other_sources"
+        totals[action] += len(keys)
+        records[name] = {
+            "seats": sorted(keys),
+            "needed": needed,
+            "search": receipt["id"],
+            "action": action,
+            "candidates": dict(sorted(found.items())),
+        }
+    pending = sum(totals.values())
+    if pending + patch["counts"]["seats"]["after"]["at_least_3"] != len(seats):
+        raise ValueError("Incomplete queue")
+    return {
+        "scope": "reading_leads_only",
+        "snapshot": patch["snapshot"],
+        "through": patch["through"],
+        "patch_sha256": sha(patch_path),
+        "seats": pending,
+        "names": len(records),
+        "seats_by_action": dict(sorted(totals.items())),
+        "records": records,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("patch", type=Path)
+    parser.add_argument("cache", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    report = queue(args.patch, args.cache)
+    with args.output.open("x", encoding="utf8") as stream:
+        print(json.dumps(report, ensure_ascii=False, indent=2), file=stream)
+    print(report["seats_by_action"])
