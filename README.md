@@ -18,6 +18,8 @@ The plugin uses the MCP SDK. CLI, Python and MCP share the same evidence rules.
 
 **Start with one lookup.** Call `query_pharmacy` with `{"intent":"interaction","query":"clopidogrel","context":{"partner":"warfarin"}}`. The [plugin](docs/agent-plugin.md#agent-routes) exposes three tools. Eight local intents cover [appearance candidates](docs/appearance.md), permit identification, Taiwan products, permits, antibiotic screening, interaction evidence, NHI codes and [TW Core medication codings](docs/fhir.md#local-coding). Supply explicit sources for advanced queries. Direct server launches retain all 32 tools.
 
+The [research handoff](docs/simulation-handoff.md) starts with observed interaction evidence. Optional offline checks compare synthetic concentrations and review the scope of existing Lean 4 results. The plugin does not launch external models.
+
 Match public Taiwan imprints with `{"intent":"appearance","query":"appearance","context":{"imprint":"C75","reverse":"A100"}}`. Photo features are optional and local. Never identify a pill or recommend its use from appearance.
 
 [Taiwan r12 image coverage](docs/appearance.md#large-results) rose from 6,656 to 6,734 of 6,878 eligible links (97.91%). Of 222 oversized images, 78 yielded verified local features and 144 transfers remained incomplete. Only audit metadata is public. The index requires separate setup.

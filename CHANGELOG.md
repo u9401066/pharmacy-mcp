@@ -5,6 +5,10 @@ All notable changes to this project are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Research after the 1.0.0 freeze
+
+- Document [evidence retrieval and model reuse](docs/simulation-handoff.md). Add offline checks for observed interactions, synthetic PK replay and the assumptions of existing Lean declarations. The frozen plugin and distribution artifacts are unchanged.
+
 ## [Unreleased] · 1.0.0
 
 - Freeze the three-tool agent contract. Gate permit-only automation on the verified input, complete response and exact proposed permit. All image proposals stop.

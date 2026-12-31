@@ -1,4 +1,8 @@
-# Progress (Updated: 2026-12-30)
+# Progress (Updated: 2026-12-31)
+
+## 證據與模擬分流
+
+[離線交班](../docs/simulation-handoff.md)以暫存 tests/test_simulation_handoff.py 選測，啟用四項選用檢查後共 9 項通過。封存的 6 組合成估計各 6 個保留時點均在 0.00006 mg/L 容差內。讀取清冊與合約，未重新編譯 Lean、執行外部引擎或驗證臨床預測。1.0.0 原件未變更。
 
 ## Agent 效益與長期維護
 

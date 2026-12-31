@@ -4,6 +4,8 @@ Pharmacy MCP 隨附一份版本化、唯讀的公式 catalog，用於可重現�
 藥品交互作用 screening。模擬結果仍使用 `QueryResponse` v1.0，並保留公式
 ID、輸入、輸出、假設、限制與免責聲明。
 
+先查[研究證據與跨庫交班](simulation-handoff.md)。以下工具由完整伺服器提供，1.0 Agent Plugin 預設僅列三個核心工具。
+
 ## MCP tools
 
 | Tool | 用途 |
