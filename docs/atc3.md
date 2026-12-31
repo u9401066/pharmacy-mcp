@@ -258,3 +258,22 @@ python scripts/atc3_product_evidence.py capture 收件目錄 新檔.json --batch
 ```
 
 第一例可查 aspirin 與 probenecid、digoxin 的對照，以及 methotrexate 的兩篇未解研究。第二例 gabapentin 仿單列有 cimetidine 和 probenecid，僅收為待查。第三例 abrocitinib 以游離母藥及兩種活性代謝物的效價調整後總暴露比較四個夥伴。既有研究足以查核端點，無需用合成模型裁定。維護工具的 capture 支援 pk2、q3b 和 r1b，預設 r1b。lookup 採最新完整快照。
+
+## r1b 的 38 項待核對照
+
+[追加判讀](architecture/atc3/product-114-r1b-adjudicated.json)綁定既有索引、原判讀、品項對照與仿單雜湊。lookup 先檢查原始 109 筆分類，再套用本次對照。38 項 pending 已逐一檢視。每項保留所有命中 PMID，首次引用由 pmid 顯示，多篇時查看 pmids。產品層與成分研究層分開計算。
+
+| 產品對照 | 原判讀 | 追加後 |
+|---|---:|---:|
+| 有研究對照的命中 / 109 | 61 | 99 |
+| 有三項對照的品項 / 52 | 12 | 16 |
+| 排除來源差異後仍有三項 / 52 | 9 | 14 |
+| 未解研究差異及缺證 | 8 + 2 | 8 + 2 |
+
+99 項包括 47 項方向對照、46 項不同條件或端點、6 項來源差異。沒有因此增加研究配對、核准版次或臨床適用性。保留原始「review」欄位，另以 ingredient_review 列出 7 個只在成分文字出現差異的健保碼之登記成分、劑型、鹽型或含量基準。對應僅限特定證號、品項與核對段落。缺證號、劑型不合、其他警示或未列強度均不得沿用。
+
+- `python scripts/atc3_product_evidence.py lookup AC38747100` 可見 ciprofloxacin 水合鹽 291 mg 和成分 250 mg 的標示基準，以及與 theophylline 併用時兩個不同族群的 PMID。
+- `python scripts/atc3_product_evidence.py lookup BC09554100` 可見 digoxin 的 14 項新增對照。重播只核對 PDF 藥物交互作用標題至下一個標題的文字與雜湊。既有 acarbose、erythromycin 差異仍在 withheld。
+- `python scripts/atc3_product_evidence.py lookup AB46283100` 的 loperamide AUC 為對照 3.8 倍，另加 gemfibrozil 的三藥臂 12.6 倍不歸入雙藥效果。
+
+本機收件重播沿用 PHARMACY_ATC3_PK_LABELS。缺少原件時可驗證版次、來源索引與逐對 PMID，不宣稱再讀過正文。

@@ -222,3 +222,54 @@ def test_r1_product_lookup_separates_source_disagreement_and_missing_studies():
     assert M["lookup"]("AC34124321")["route"] == "topical"
     assert not M["lookup"]("AC08956212")["pairs"]
     assert len(M["lookup"]("BC28235100")["pairs"]) == 4
+
+
+def test_replay_manual_pending_checks_preserves_freeze_and_all_pmids():
+    cache = os.getenv("PHARMACY_ATC3_PK_LABELS")
+    document = M["read"](M["ADJUDICATION"])
+    idx, d = M["adjudicate"](document, Path(cache) if cache else None)
+    assert sum(len(c["pairs"]) for c in document["seats"].values()) == 38
+    assert (
+        sum(bool(c.get("ingredient_review")) for c in document["seats"].values()) == 7
+    )
+    assert sum(len(c["pairs"]) for c in d["seats"].values()) == 99
+    assert sum(len(c["withheld"]) for c in d["seats"].values()) == 10
+    assert sum(len(c["pairs"]) >= 3 for c in d["seats"].values()) == 16
+    assert idx["records"]["J01M-1"]["identity"] == "review"
+    cipro = M["lookup"]("AC38747100")
+    assert cipro["identity"] == "review" and not cipro["clinical_transfer"]
+    assert "291 mg" in cipro["ingredient_review"]["basis"]
+    assert set(cipro["pairs"]["theophylline"]["pmids"]) == {"3481439", "9114903"}
+    digoxin = M["lookup"]("BC09554100")
+    assert digoxin["label_locator"] == "【藥物交互作用】"
+    assert "80 mg" in digoxin["pairs"]["atorvastatin"]["limits"]
+    assert "acarbose" in digoxin["withheld"]
+    assert M["lookup"]("AB46283100")["pairs"]["loperamide"]["pmid"] == "16758263"
+
+
+def test_adjudication_rejects_cross_salt_scope_and_missing_endpoints():
+    doc = M["read"](M["ADJUDICATION"])
+    for key, change, reason in (
+        (
+            "C10A-3",
+            {"ingredient_review": doc["seats"]["C10A-2"]["ingredient_review"]},
+            "ingredient basis",
+        ),
+        ("C02K-3", {"route": "topical"}, "route"),
+        ("B01A-2", {"section_sha256": "0" * 64}, "label section"),
+        ("C01A-1", {"permit": None}, "product"),
+    ):
+        altered = deepcopy(doc)
+        altered["seats"][key].update(change)
+        with pytest.raises(ValueError, match=reason):
+            M["adjudicate"](altered)
+    other = deepcopy(doc)
+    other["seats"]["J01M-1"]["pairs"]["theophylline"]["pmids"].pop()
+    with pytest.raises(ValueError, match="Unbound comparison"):
+        M["adjudicate"](other)
+    section = M["pdf_interactions"](
+        "digoxin【藥物交互作用】 diltiazem 【其他】quinidine"
+    )
+    assert section == "diltiazem"
+    with pytest.raises(ValueError, match="PDF boundaries"):
+        M["pdf_interactions"]("【藥物交互作用】 digoxin")

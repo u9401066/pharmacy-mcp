@@ -354,10 +354,122 @@ def followups(seat, review):
     return result
 
 
+ADJUDICATION = ROOT / "product-114-r1b-adjudicated.json"
+
+
+def pdf_interactions(text):
+    """Read only the printed interaction section in the reviewed Taiwan insert."""
+    parts = text.split("【藥物交互作用】")
+    if len(parts) != 2 or "【" not in parts[1]:
+        raise ValueError("Missing or ambiguous PDF boundaries")
+    return parts[1].split("【", 1)[0].strip()
+
+
+def validate_case(key, row, case, identity, cache):
+    if (
+        any(case.get(f) != row[f] for f in ("code", "permit", "ingredient", "form"))
+        or not row["permit"]
+        or identity.get("permit") != row["permit"]
+        or case["route"] != "oral"
+        or row["form"]
+        not in {
+            "膜衣錠",
+            "錠劑",
+            "持續性藥效膠囊劑",
+            "持續性藥效錠",
+            "膠囊劑",
+            "持續性藥效膜衣錠",
+        }
+        or len(row["captures"]) != 1
+        or not case["next_step"]
+    ):
+        raise ValueError("Wrong product or route")
+    source = row["captures"][0]
+    if source["sha256"] != case["sha256"]:
+        raise ValueError("Mismatched insert")
+    if source["scope"] == "html_section_7":
+        if (
+            case["locator"] != "7"
+            or case["section_sha256"] != source["section_sha256"]["7"]
+        ):
+            raise ValueError("Mismatched label section")
+    elif source["scope"] == "pdf_text" and case["locator"] == "【藥物交互作用】":
+        if cache:
+            path = cache / f"{key}-1.txt"
+            section = pdf_interactions(path.read_text(encoding="utf8"))
+            if (
+                SHA(path.with_suffix(".raw")) != source["sha256"]
+                or hashlib.sha256(section.encode()).hexdigest()
+                != case["section_sha256"]
+                or set(terms(section, case["pairs"])) != case["pairs"].keys()
+            ):
+                raise ValueError("Wrong PDF section")
+    else:
+        raise ValueError("No interaction section")
+    match = case.get("ingredient_review")
+    if row["identity"] == "concordant_fields" and not match:
+        return
+    if (
+        row["identity"] != "review"
+        or identity["flags"] != ["ingredient"]
+        or not match
+        or source["scope"] != "html_section_7"
+        or match["registered"] != identity["ingredients"]
+        or not match["basis"]
+        or match["section_sha256"] != source["section_sha256"]["1"]
+        or match["administration_sha256"] != source["section_sha256"]["3"]
+    ):
+        raise ValueError("Unverified ingredient basis")
+
+
+def adjudicate(document, cache=None):
+    """Resolve only the pending label/PMID checks, keeping the source ledger intact."""
+    _, idx, review = locations("r1b")
+    identity = ROOT / "identity-114.json"
+    if (
+        document["index_sha256"] != SHA(idx)
+        or document["notes_sha256"] != SHA(review)
+        or document["identity_sha256"] != SHA(identity)
+    ):
+        raise ValueError("Stale adjudication")
+    index, notes = read(idx), read(review)
+    records = checked(index, notes, "r1b")
+    entries = read(identity)["exemplars"]
+    pending = {
+        k: {p: v["pmids"] for p, v in d["withheld"].items() if v["status"] == "pending"}
+        for k, d in notes["seats"].items()
+    }
+    if document["seats"].keys() != {k for k, v in pending.items() if v}:
+        raise ValueError("Changed pending seats")
+    for key, case in document["seats"].items():
+        row = records[key]
+        validate_case(key, row, case, entries[row["code"]], cache)
+        note = notes["seats"][key]
+        if (
+            note["route"] not in ("pending", "oral")
+            or case["pairs"].keys() != pending[key].keys()
+        ):
+            raise ValueError("Changed pending scope")
+        for partner, link in case["pairs"].items():
+            if (
+                link["pmids"] != pending[key][partner]
+                or not link["limits"]
+                or link["status"] not in ("direction_only", "different_conditions")
+            ):
+                raise ValueError("Unbound comparison")
+            del note["withheld"][partner]
+            note["pairs"][partner] = {**link, "pmid": link["pmids"][0]}
+        note["route"] = case["route"]
+        note["next_step"] = case["next_step"]
+        note["label_locator"] = case["locator"]
+        if "ingredient_review" in case:
+            note["ingredient_review"] = case["ingredient_review"]
+    return index, notes
+
+
 def lookup(code):
-    _, path, review_path = locations(LATEST)
-    index, notes = read(path), read(review_path)
-    records = checked(index, notes, LATEST)
+    index, notes = adjudicate(read(ADJUDICATION))
+    records = index["records"]
     matches = [k for k, v in records.items() if v["code"] == code]
     if len(matches) != 1:
         raise ValueError("Expected one exact NHI exemplar code in this review")

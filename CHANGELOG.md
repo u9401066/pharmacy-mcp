@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Review all 38 pending r1b comparisons. Bind seven ingredient discrepancies to individual permits and keep ten disputed or unmatched label leads separate.
 - Replay 52 Taiwan exemplars and classify 109 candidate hits. Expose 61 study comparisons and explicitly withhold 48 leads. Retain the sixth label discrepancy for aspirin with digoxin.
 - Add 54 study pairs and 41 papers. Track two new discrepancies at first review and withhold them from direct coverage. All ten supplemental names now have three studied partners.
 - Extend exact NHI lookup by nine exemplars. Keep all five source differences open after checking additional studies and distinguish access notices from full text.

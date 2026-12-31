@@ -19,7 +19,7 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 [台灣用藥量調查](docs/atc3.md)以 2025 全年含包裹支付的申報量排序，保留 188 個 ATC 第三級與 459 個候選席次，缺額另列。 C10A 首批核讀 9 篇 PubMed 摘要，加入 10 組可查詢配對。 A10B 與 C01A 另增 12 對，保留 digoxin 峰值矛盾。
 [代表品項核對](docs/architecture/atc3/identity-114.json)查得 440 個唯一證號對照，428 席有仿單連結，仍須確認版本與適用性。
 [最新文獻追蹤](docs/architecture/atc3/progress-114-r1b.json)新增 54 對與 41 篇文獻。436 個不同名稱中 419 個有檢索線索，49 個有至少三位研究夥伴，對應 459 席中的 52 席。額外 10 個高風險成分也都達到三位研究夥伴。產品適用性待核。僅取給付價大於零時有 19 類排序或名單改變。
-開發環境可用 `python scripts/atc3_product_evidence.py lookup BC21914100` 按健保碼[對照台灣仿單及研究](docs/atc3.md)。目前限 52 席，47 份仿單、61 項對照，6 項來源差異仍未解。另用 `lookup AC373441G0` 可查 aspirin 與 methotrexate 的兩項未解研究，未認定臨床適用性。
+開發環境可用 `python scripts/atc3_product_evidence.py lookup BC21914100` 按健保碼[對照台灣仿單及研究](docs/atc3.md)。目前限 52 席，47 份仿單、99 項對照，6 項來源差異仍未解。另用 `lookup AC373441G0` 可查 aspirin 與 methotrexate 的兩項未解研究，未認定臨床適用性。
 
 [證據與模擬交班](docs/simulation-handoff.md)示範如何從原始研究回答交互作用問題，以及何時才需要重播合成模型或引用 Lean 4 定理。宿主已平行執行兩筆合成 PK 查詢，8 個濃度值均在工程容差內。另提供離線重播與反例。
 

@@ -1,0 +1,486 @@
+{
+  "index_sha256": "ab26cb99abbece32cf2a82a28e76262780e8f2571c5258841e55ab08a4fc194f",
+  "notes_sha256": "c999c091edc3b268b3f0966b43cb7241f29bff1ad98d91a601ddd1db481ef839",
+  "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+  "seats": {
+    "B01A-2": {
+      "permit": "衛署藥輸字第022932號",
+      "code": "BC22932100",
+      "ingredient": "CLOPIDOGREL 75 MG",
+      "form": "錠劑",
+      "sha256": "7a4f810ff15f119e3a4eb12668bfec6e7d7468486d4e890d94566049ae36043d",
+      "route": "oral",
+      "pairs": {
+        "omeprazole": {
+          "pmids": [
+            "18206732"
+          ],
+          "limits": "仿單提示 CYP2C19 抑制。支架患者同時使用 aspirin，第七天平均血小板反應性指數 51.4%，安慰劑組 39.8%。不能推定臨床缺血事件。",
+          "status": "different_conditions"
+        },
+        "repaglinide": {
+          "pmids": [
+            "24971633"
+          ],
+          "limits": "仿單列濃度升高及代謝物抑制 CYP2C8。健康人 AUC 在 clopidogrel 負荷和維持期為 5.1 及 3.9 倍。持續抑制的模型估計另計。",
+          "status": "direction_only"
+        },
+        "rifampin": {
+          "pmids": [
+            "20492465"
+          ],
+          "limits": "仿單列活性代謝物及血小板抑制增加。人體試驗亦見活性代謝物 AUC 及 P2Y12 阻斷增加，未單獨辨識酵素或證明出血。",
+          "status": "direction_only"
+        }
+      },
+      "locator": "7",
+      "section_sha256": "eaca0c29434b17077c22395ff07e840e7652ad4bac05e4a987cb6c8528717d8a",
+      "ingredient_review": {
+        "registered": [
+          "CLOPIDOGREL HYDROGEN SULFATE"
+        ],
+        "basis": "Clopidogrel 75 mg 標示為 hydrogen sulphate，登記為 hydrogen sulfate。限本錠劑。",
+        "section_sha256": "6e756585fcdc55a9533826731480a2fa13efdf79b1d26049baf8de1357535d25",
+        "administration_sha256": "e0fd34e41e557e6c4aefaba2058efb57af0b115793e19d01e2168e69040fc7c2"
+      },
+      "next_step": "核對核准版次、仿單引用的原研究、劑量和製劑。保留同品項的其他未解差異。"
+    },
+    "C01A-1": {
+      "permit": "衛署藥輸字第009554號",
+      "code": "BC09554100",
+      "ingredient": "DIGOXIN .25 MG",
+      "form": "錠劑",
+      "sha256": "cb1abe12731f9292a0a49937fb33ba1fe79e1e775883af4be74741c5eaf978ce",
+      "route": "oral",
+      "pairs": {
+        "atorvastatin": {
+          "pmids": [
+            "10631627"
+          ],
+          "limits": "仿單列作用增強。研究 80 mg 時 digoxin AUC 增 15%、峰值增 20%，10 mg 時平均穩態濃度未變。勿套用所有劑量。",
+          "status": "different_conditions"
+        },
+        "diltiazem": {
+          "pmids": [
+            "6744777"
+          ],
+          "limits": "仿單列濃度可增加或不變。試驗中穩態濃度和 AUC 增 22.4%，總清除下降，單獨腎清除下降未能重現。",
+          "status": "different_conditions"
+        },
+        "gentamicin": {
+          "pmids": [
+            "15085946"
+          ],
+          "limits": "仿單列作用增強。糖尿病及心衰竭患者中血中濃度增加，腎功能變化影響歸因，勿外推至外用製劑。",
+          "status": "different_conditions"
+        },
+        "indomethacin": {
+          "pmids": [
+            "2015162"
+          ],
+          "limits": "仿單列作用增強，研究濃度由 0.73 至 1.02 nmol/L。另臂 ibuprofen 未見相同改變。",
+          "status": "direction_only"
+        },
+        "itraconazole": {
+          "pmids": [
+            "9421099"
+          ],
+          "limits": "仿單列作用增強。健康人 AUC 約增 50%，腎清除下降，峰值差異未達顯著。另一產品 J02A-1 對峰值的差異仍待查。",
+          "status": "different_conditions"
+        },
+        "mirabegron": {
+          "pmids": [
+            "27350625"
+          ],
+          "limits": "仿單列作用增強。摘要報 AUC 增 27%、峰值增 29%。另一產品 G04B-1 的 AUC 均值與增幅仍待釐清。",
+          "status": "different_conditions"
+        },
+        "nefazodone": {
+          "pmids": [
+            "8852392"
+          ],
+          "limits": "仿單列作用增強。穩態研究 AUC、峰值及谷值分別增 15%、29% 及 27%，不可將濃度當作毒性率。",
+          "status": "direction_only"
+        },
+        "nifedipine": {
+          "pmids": [
+            "3943268"
+          ],
+          "limits": "仿單列濃度可能增加或不變。研究分三種 nifedipine 劑量，濃度及 AUC 增 15%，不能推定所有劑量皆相同。",
+          "status": "different_conditions"
+        },
+        "quinidine": {
+          "pmids": [
+            "460341"
+          ],
+          "limits": "仿單列作用增強。固定維持劑量的亞組平均濃度為 2.5 倍，不能推及全部患者。",
+          "status": "different_conditions"
+        },
+        "ritonavir": {
+          "pmids": [
+            "15229466"
+          ],
+          "limits": "仿單列作用增強。多次 ritonavir 試驗中 AUC 增 86%，腎及非腎清除均下降。不能把總效應全歸於 P-gp。",
+          "status": "direction_only"
+        },
+        "telmisartan": {
+          "pmids": [
+            "11185636"
+          ],
+          "limits": "仿單列作用增強。AUC 增 22%、峰值增 50%，谷值增 13% 但其信賴區間仍處於研究預設範圍。",
+          "status": "different_conditions"
+        },
+        "tolvaptan": {
+          "pmids": [
+            "20679500"
+          ],
+          "limits": "仿單列作用增強。比較第 16 與 11 天，AUC 比 1.18、峰值比 1.27。體外 IC50 不換算成人體劑量。",
+          "status": "direction_only"
+        },
+        "trimethoprim": {
+          "pmids": [
+            "4013832"
+          ],
+          "limits": "仿單列作用增強。血中濃度增加 22%，清除率屬另一項試驗。未由此證明複方的相同效果。",
+          "status": "direction_only"
+        },
+        "vandetanib": {
+          "pmids": [
+            "25117183"
+          ],
+          "limits": "仿單列作用增強。健康志願者口服探針試驗 digoxin AUC0–last 增 23%，不混用同文 metformin 數據。",
+          "status": "direction_only"
+        }
+      },
+      "locator": "【藥物交互作用】",
+      "section_sha256": "501e99c1dbc7a8e109bcde1a2b6ecb9e4598aa1b3ebbd1dfd2ee1d5a9d9b2f93",
+      "next_step": "核對核准版次、仿單引用的原研究、劑量和製劑。保留同品項的其他未解差異。"
+    },
+    "C02K-3": {
+      "permit": "衛部藥輸字第026174號",
+      "code": "BC26174100",
+      "ingredient": "BOSENTAN 125 MG",
+      "form": "膜衣錠",
+      "sha256": "6637c4505ba7e047e768d6a3de8aafe02eaece98f05a66ef396ecd31185df66f",
+      "route": "oral",
+      "pairs": {
+        "rifampin": {
+          "pmids": [
+            "17251982"
+          ],
+          "limits": "仿單的 58% 降幅接近穩態暴露結果。首次合併時谷濃度反為五倍，需區分轉運抑制及誘導的時間差。",
+          "status": "different_conditions"
+        },
+        "sildenafil": {
+          "pmids": [
+            "18040672"
+          ],
+          "limits": "仿單列 sildenafil 暴露減少 63%、bosentan 增加 50%。試驗相應為減少 62.6% 及增加 49.8%，未驗證患者療效。",
+          "status": "direction_only"
+        },
+        "warfarin": {
+          "pmids": [
+            "10434238"
+          ],
+          "limits": "仿單列 S 與 R 型濃度降低 29%、38%。試驗為 bosentan 500 mg 每日兩次合併單次 warfarin，兩型 AUC 降幅相符。不可直接推及長期 INR。",
+          "status": "different_conditions"
+        }
+      },
+      "locator": "7",
+      "section_sha256": "7e05b2c82a914e8ee42fe8e5fc4bc23f4eab718bc14af09281e722a1c713cfd3",
+      "ingredient_review": {
+        "registered": [
+          "BOSENTAN MONOHYDRATE"
+        ],
+        "basis": "Bosentan monohydrate。共用仿單列 62.5 與 125 mg，以本健保碼選 bosentan 125 mg。",
+        "section_sha256": "ac2c703d996953110431617212c08c5a26d6443ab496e22add38f1e53b1a47ab",
+        "administration_sha256": "48e3788efa0aeba83bef2f3ac0327f3e56f625355de72911fd6c403d7d7df6d5"
+      },
+      "next_step": "核對核准版次、仿單引用的原研究、劑量和製劑。保留同品項的其他未解差異。"
+    },
+    "C08C-2": {
+      "permit": "衛署藥製字第057219號",
+      "code": "AC57219100",
+      "ingredient": "NIFEDIPINE 30 MG",
+      "form": "膜衣錠",
+      "sha256": "9e03a1b57446af84d1afcc5ea2f3f680d041dcef655d9c2069bdd4f9be435d63",
+      "route": "oral",
+      "pairs": {
+        "digoxin": {
+          "pmids": [
+            "3943268"
+          ],
+          "limits": "仿單列清除減少及濃度提高。試驗濃度與 AUC 增 15%，不確認本持續劑型的個別清除幅度。",
+          "status": "different_conditions"
+        }
+      },
+      "locator": "7",
+      "section_sha256": "d69903cd24eaed236720b31af41df49abf6c3b47ebba14d56649b027a81efd51",
+      "next_step": "核對核准版次、仿單引用的原研究、劑量和製劑。保留同品項的其他未解差異。"
+    },
+    "C08D-1": {
+      "permit": "衛署藥製字第010358號",
+      "code": "AC103581G0",
+      "ingredient": "DILTIAZEM (HCL) 30 MG",
+      "form": "錠劑",
+      "sha256": "406000e3f083c1d75eaccdcc4685fb3deba4ee9cfa00f82dbbcae3fb086fc933",
+      "route": "oral",
+      "pairs": {
+        "apixaban": {
+          "pmids": [
+            "25377242"
+          ],
+          "limits": "仿單提示 apixaban 效果增強。研究 AUC 增 40%、峰值增 31%，不能代替出血事件。",
+          "status": "different_conditions"
+        },
+        "digoxin": {
+          "pmids": [
+            "6744777"
+          ],
+          "limits": "仿單提及緩脈及傳導阻滯。試驗中穩態濃度增加 22.4%，不估算傳導事件或單獨腎清除影響。",
+          "status": "different_conditions"
+        },
+        "midazolam": {
+          "pmids": [
+            "8198928"
+          ],
+          "limits": "仿單列血中濃度及鎮靜增加。口服 diltiazem 60 mg 每日三次與口服 midazolam 15 mg 的試驗見 AUC 增加及鎮靜延長，不轉至靜注。",
+          "status": "direction_only"
+        },
+        "nifedipine": {
+          "pmids": [
+            "1688989"
+          ],
+          "limits": "仿單列同類藥物濃度增加。健康成人口服 diltiazem 60 mg 每日三次三天後服用 nifedipine 20 mg，AUC 增 140%。",
+          "status": "direction_only"
+        }
+      },
+      "locator": "7",
+      "section_sha256": "1e1029b4048e4467d4af7df7a59817bc60c2aef5ea92d38a1319077d9fdbd154",
+      "ingredient_review": {
+        "registered": [
+          "DILTIAZEM HYDROCHLORIDE"
+        ],
+        "basis": "Diltiazem HCl 30 mg 對應登記 hydrochloride。本頁另列 60 mg，不能併入。",
+        "section_sha256": "d669c28197f799153d8e68ef8086bf916cd50390f329e4c85692839419e55960",
+        "administration_sha256": "a4a92d6b6b3a6ae9f40b368be5fd85015343d1acbd481b26c3ae66a7cf569383"
+      },
+      "next_step": "核對核准版次、仿單引用的原研究、劑量和製劑。保留同品項的其他未解差異。"
+    },
+    "C10A-2": {
+      "permit": "衛署藥輸字第022890號",
+      "code": "BC22890100",
+      "ingredient": "ATORVASTATIN (CALCIUM) 20 MG",
+      "form": "膜衣錠",
+      "sha256": "c8670d3001aa94f905c13f90d584e78a6c60ee5e052e99db883473142fc8304e",
+      "route": "oral",
+      "pairs": {
+        "digoxin": {
+          "pmids": [
+            "10631627"
+          ],
+          "limits": "仿單列穩態濃度增加。80 mg 研究期 AUC 增 15%，10 mg 時平均穩態濃度未變，不推算本品 20 mg 效果。",
+          "status": "different_conditions"
+        },
+        "erythromycin": {
+          "pmids": [
+            "10234598"
+          ],
+          "limits": "仿單列為巨環內酯併用風險。10 mg 研究的酵素抑制法同時計入活性代謝物，AUC 增 32.5%，不能視作母藥單獨估計。",
+          "status": "different_conditions"
+        },
+        "gemfibrozil": {
+          "pmids": [
+            "20413454"
+          ],
+          "limits": "仿單涉及肌病風險。研究顯示單次 atorvastatin 與多次 gemfibrozil 下的暴露變化，不能從藥動學計算肌病風險。",
+          "status": "different_conditions"
+        },
+        "itraconazole": {
+          "pmids": [
+            "9695720"
+          ],
+          "limits": "仿單列併用劑量限制。研究以 atorvastatin 40 mg 觀察酸型 AUC 約三倍，內酯型約四倍。不得當成仿單劑量下的效應。",
+          "status": "different_conditions"
+        },
+        "nelfinavir": {
+          "pmids": [
+            "11709322"
+          ],
+          "limits": "仿單列劑量限制。試驗 atorvastatin AUC 增 74%、峰值增 122%，不可使用同文 simvastatin 的數值。",
+          "status": "different_conditions"
+        },
+        "voriconazole": {
+          "pmids": [
+            "37251310"
+          ],
+          "limits": "仿單列為 azole 類併用風險。人體結果為三名重症患者加靜注 voriconazole 前後的濃度，排除大鼠 AUC。",
+          "status": "different_conditions"
+        }
+      },
+      "locator": "7",
+      "section_sha256": "a98505615865e653b20f2bd03c4ec7026349fa8570facd87a5b89726fa0d87d6",
+      "ingredient_review": {
+        "registered": [
+          "ATORVASTATIN CALCIUM (2:1) TRIHYDRATE"
+        ],
+        "basis": "Atorvastatin 鈣鹽 2:1 三水合物。標示量為相當於 atorvastatin 20 mg，另有 10 及 40 mg。",
+        "section_sha256": "a35593fb32135391e4bba4e3fac25eca2f714d3e39ab5b47c076f7966b55e2e0",
+        "administration_sha256": "23761aa84752e42f14f4f062231d54618c316af5c0731b43c99fb6b9e7e7dfe4"
+      },
+      "next_step": "核對核准版次、仿單引用的原研究、劑量和製劑。保留同品項的其他未解差異。"
+    },
+    "C10A-3": {
+      "permit": "衛署藥輸字第025350號",
+      "code": "BC25350100",
+      "ingredient": "PITAVASTATIN CALCIUM 2 MG",
+      "form": "膜衣錠",
+      "sha256": "ec3ca434285ab4581f4241d195adf655a1e50d6ec36ef7c32d9fed362632a49f",
+      "route": "oral",
+      "pairs": {
+        "rifampin": {
+          "pmids": [
+            "23831870"
+          ],
+          "limits": "仿單列暴露增加。健康男性單次 rifampin 600 mg 與 pitavastatin 4 mg 合併時 AUC 增 573.5%，不可套用於長期誘導。",
+          "status": "different_conditions"
+        }
+      },
+      "locator": "7",
+      "section_sha256": "bdb26ea9cc5c5c6864d50ca93b04709273a8901454bf05629e73ace8bc317650",
+      "ingredient_review": {
+        "registered": [
+          "PITAVASTATIN CALCIUM HYDRATE"
+        ],
+        "basis": "每錠含 pitavastatin calcium hydrate 2.2 mg，相當於 pitavastatin calcium 2.0 mg，不能直接改寫為游離酸重量。",
+        "section_sha256": "12ccb4d2fa607bd04da6aad2bfc971221540ae5a3a0b07d0ea71bdee4c5742ab",
+        "administration_sha256": "85f9439d8afd57ab6a9ff0d41640d3e19136c01db1a39be6f13e9cd753848768"
+      },
+      "next_step": "核對核准版次、仿單引用的原研究、劑量和製劑。保留同品項的其他未解差異。"
+    },
+    "G04B-1": {
+      "permit": "衛部藥輸字第026216號",
+      "code": "BC26216100",
+      "ingredient": "MIRABEGRON 50 MG",
+      "form": "持續性藥效錠",
+      "sha256": "21c188b065bcdd2dc71c926b738ad3a8314a8c4b41eca317fab71ef53841519d",
+      "route": "oral",
+      "pairs": {
+        "warfarin": {
+          "pmids": [
+            "27350625"
+          ],
+          "limits": "仿單記載單次 warfarin 25 mg 平均峰值約增 4%、AUC 約增 9%，INR 未受影響。研究按預設界值判讀，不能外推長期抗凝。",
+          "status": "different_conditions"
+        }
+      },
+      "locator": "7",
+      "section_sha256": "2fe75553bf6116f0221695b73b56a3256e0b4e098ae1f7abd8cf25d96a234671",
+      "next_step": "核對核准版次、仿單引用的原研究、劑量和製劑。保留同品項的其他未解差異。"
+    },
+    "J01M-1": {
+      "permit": "衛署藥製字第038747號",
+      "code": "AC38747100",
+      "ingredient": "CIPROFLOXACIN (HCL) 250 MG",
+      "form": "膜衣錠",
+      "sha256": "7d1b639509a8eff99e0561df7d02214ac02a4f369cc7b6aa1a091b7fbba478b4",
+      "route": "oral",
+      "pairs": {
+        "sucralfate": {
+          "pmids": [
+            "2616352"
+          ],
+          "limits": "仿單提示吸收下降。研究在 ciprofloxacin 750 mg 前六與二小時各給 sucralfate 1 g，平均生體可用率降 30%。不能據此訂單次安全間隔。",
+          "status": "direction_only"
+        },
+        "theophylline": {
+          "pmids": [
+            "3481439",
+            "9114903"
+          ],
+          "limits": "仿單提示濃度增加。慢性阻塞性肺病患者與年輕不吸菸男性研究分別見清除率降低 30.4% 及 32%。三藥臂另計。",
+          "status": "direction_only"
+        }
+      },
+      "locator": "7",
+      "section_sha256": "822945e510125abd2230cad16f1550fe09e2bd45350cd33efa578dd13942a3c6",
+      "ingredient_review": {
+        "registered": [
+          "CIPROFLOXACIN HYDROCHLORIDE MONOHYDRATE( EQ TO CIPROFLOXACIN HYDROCHLORIDE H2O)"
+        ],
+        "basis": "每膜衣錠 ciprofloxacin hydrochloride monohydrate 291 mg 相當於 ciprofloxacin 250 mg。保留原健保欄的 HCl 表示，不能把 250 mg 當成水合鹽重量。",
+        "section_sha256": "d79875fcd98c274f11fffb3f328c68fdec53679401a0d8c1686479f89975db08",
+        "administration_sha256": "dbb8ac9a0cac2d73040d4ef9901faa1c795504e42dcbf6387b68145b3e84a07a"
+      },
+      "next_step": "核對核准版次、仿單引用的原研究、劑量和製劑。保留同品項的其他未解差異。"
+    },
+    "J02A-1": {
+      "permit": "衛署藥製字第046283號",
+      "code": "AB46283100",
+      "ingredient": "ITRACONAZOLE 100 MG",
+      "form": "膠囊劑",
+      "sha256": "2ca60365f87bb8d7028195bb5f284895f94b232939cd5dd04baf7907b6dc5b58",
+      "route": "oral",
+      "pairs": {
+        "loperamide": {
+          "pmids": [
+            "16758263"
+          ],
+          "limits": "仿單列峰值及 AUC 增加。12 名健康人單一抑制劑臂分別為 2.9 和 3.8 倍。另加 gemfibrozil 的 12.6 倍不能歸於此配對。",
+          "status": "direction_only"
+        }
+      },
+      "locator": "7",
+      "section_sha256": "dcf76248394f70f4e342b745a83a43937e83bd33f0afe6bccd7ade4d01b10b53",
+      "next_step": "核對核准版次、仿單引用的原研究、劑量和製劑。保留同品項的其他未解差異。"
+    },
+    "J02A-2": {
+      "permit": "衛署藥輸字第021779號",
+      "code": "BC21779100",
+      "ingredient": "FLUCONAZOLE 50 MG",
+      "form": "膠囊劑",
+      "sha256": "53620500a120e636cb4624c83c48d204b191002abc9cb673d89d813d05cf0c5d",
+      "route": "oral",
+      "pairs": {
+        "fluvastatin": {
+          "pmids": [
+            "10952477"
+          ],
+          "limits": "仿單列 CYP2C9 與肌病風險。試驗 I 的 AUC 增加 84%，峰值增 44%，未直接測量肌病風險。",
+          "status": "different_conditions"
+        }
+      },
+      "locator": "7",
+      "section_sha256": "dd754036512237b5ab1486531eb21f9872d16d4f5f59ec0cca0c74047998ee99",
+      "next_step": "核對核准版次、仿單引用的原研究、劑量和製劑。保留同品項的其他未解差異。"
+    },
+    "R03D-1": {
+      "permit": "衛署藥輸字第019624號",
+      "code": "BC196241G0",
+      "ingredient": "THEOPHYLLINE (ANHYDROUS) 200 MG",
+      "form": "持續性藥效膠囊劑",
+      "sha256": "6e254fae721af740f52d2cb2ccc684e17ee0668680cbd5dba46b4e183be9b846",
+      "route": "oral",
+      "pairs": {
+        "cimetidine": {
+          "pmids": [
+            "9114903"
+          ],
+          "limits": "仿單列代謝下降。6 名不吸菸年輕男性使用 cimetidine 每十二小時 400 mg，第五日 theophylline 清除率降 25%。未確認持續劑型相同。",
+          "status": "different_conditions"
+        }
+      },
+      "locator": "7",
+      "section_sha256": "0850b8af5c84afef319c73a2fa326530521fd1b2b69f07e529e135c13ccfbedf",
+      "ingredient_review": {
+        "registered": [
+          "THEOPHYLLINE MONOHYDRATE"
+        ],
+        "basis": "Theophylline monohydrate 以 anhydrous 200 mg 標示。另列 400 mg，只對照本持續性藥效膠囊。",
+        "section_sha256": "9f1c366dfaeb0e953b47f3e2ad9ec65b5b0dddbf82ae5f1b172c509f941ca928",
+        "administration_sha256": "d7216b238610fdf034db000b4cea0184996cb6a7b937a05a24ae3fab3eccc08e"
+      },
+      "next_step": "核對核准版次、仿單引用的原研究、劑量和製劑。保留同品項的其他未解差異。"
+    }
+  }
+}
