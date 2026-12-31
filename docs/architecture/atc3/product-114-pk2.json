@@ -1,0 +1,780 @@
+{
+  "patch_sha256": "4a5cbf936ee1a0f6d835a2002f506a88ae98499ae7849ea9930542c9bbee0e53",
+  "snapshot": "e2acacbf3971673eafa32b814df9ae3c7d97d58c1c50b171ac6f0daf147edcaa",
+  "records": {
+    "A02B-2": {
+      "name": "CIMETIDINE",
+      "code": "AC36892100",
+      "ingredient": "CIMETIDINE 200 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第036892號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036892號",
+          "sha256": "3bdf077e49f2a4257fbd4bf36a029fe6cef6375c8ff6b62189e773c598f86338",
+          "observed": "2026-12-31T14:56:15.711383+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC036892%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "5f9ea12e0fd7169ab5b47a09e3ed74b02fbaa418146678212b3c7fc7655106e4",
+            "3": "75b555b0a4fda0db848277ad59e32bcb21fc4a58d64d0b9622035973104569c7",
+            "7": "1945b73c2e1fffd77f1602d912f7297e8d3ade4aefe7c2d42f5c3a85393db000"
+          },
+          "hits": [
+            "theophylline"
+          ]
+        }
+      ]
+    },
+    "A02B-3": {
+      "name": "OMEPRAZOLE",
+      "code": "AB45016100",
+      "ingredient": "OMEPRAZOLE 20 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第045016號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第045016號",
+          "sha256": "e5b558ce58c0dfa17ebc9141c803e2f70eede8ef664a48b8fd6b3d3961b1e461",
+          "observed": "2026-12-31T14:56:18.835450+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC045016%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "80ad0d8c8e9ebd282f9de01d114d1ac7945012d630fbb6b33424b217bdc3496b",
+            "3": "ba4e3ed1f06945046443af6bedcbad9eebb1dbcd0564ad86844cdc433e4f29b7",
+            "7": "919580e864ba8426d0e989f243c4a41fcf813e4174c879914b3746ef446ab19c"
+          },
+          "hits": [
+            "clarithromycin",
+            "clopidogrel"
+          ]
+        }
+      ]
+    },
+    "A10B-1": {
+      "name": "METFORMIN",
+      "code": "AC470861G0",
+      "ingredient": "METFORMIN HCL 500 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第047086號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047086號",
+          "sha256": "f9a7259dbec418d532f0f552c93fbcbea5f118feff72a081a2ae6c25b0cb41ef",
+          "observed": "2026-12-31T14:56:22.575686+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047086%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "d00c5246d25c5bd8a7cb55e0b3ca96a03b1902f62fddc440a0cfaaa02d36e47b",
+            "3": "9f0868e3bafce1ce4680038dcf5ecdb208340d45c50ed5772b47b85cf820aade",
+            "7": "db16a9bf203d1cbaed5d9e69aa7059a1b99efb1c1c57fddf304383aed153a383"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "A10B-2": {
+      "name": "GLIMEPIRIDE",
+      "code": "BC226711G0",
+      "ingredient": "GLIMEPIRIDE 2 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第022671號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022671號",
+          "sha256": "9ebd9a06bb83dd033de7a371ed515b843d51da7a835e059496410793b6b684d5",
+          "observed": "2026-12-31T14:56:25.798142+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022671%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "a193e2db140af51fce6fe7fdeea284feb08d70e304f6149cff9353109397f394",
+            "3": "3d4780291589f2c270d1a8ca4bbbcd1a3f664a2fafc0f3eab27f7b4cf54e7bca",
+            "7": "f25e17f5b0e46027abcc1d666aea520e04d8bfea4eca375a36f9457f7ba28ffb"
+          },
+          "hits": [
+            "fluconazole",
+            "rifampin"
+          ]
+        }
+      ]
+    },
+    "A10B-3": {
+      "name": "ACARBOSE",
+      "code": "AC48855100",
+      "ingredient": "ACARBOSE 100 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第048855號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第048855號",
+          "sha256": "bb7b928c8282d75c083e818dee64b49f8d5e4827543a10938ab5c65a1e899a51",
+          "observed": "2026-12-31T14:56:29.371025+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC048855%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "d59c3d94a20a7ef1407f4b667d4a587a384d866a9b41e136e1fddeaf7f0960fb",
+            "3": "5667b34deef61100b904e2ba26e804bc6366e99c6f7c87006caccdffa8b91b59",
+            "7": "1684353bb987a714a56f0301b6e0581642db9b0999a170d2bf2c1d47c3588445"
+          },
+          "hits": [
+            "metformin"
+          ]
+        }
+      ]
+    },
+    "B01A-2": {
+      "name": "CLOPIDOGREL",
+      "code": "BC22932100",
+      "ingredient": "CLOPIDOGREL 75 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第022932號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022932號",
+          "sha256": "7a4f810ff15f119e3a4eb12668bfec6e7d7468486d4e890d94566049ae36043d",
+          "observed": "2026-12-31T14:56:33.205525+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022932%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "6e756585fcdc55a9533826731480a2fa13efdf79b1d26049baf8de1357535d25",
+            "3": "e0fd34e41e557e6c4aefaba2058efb57af0b115793e19d01e2168e69040fc7c2",
+            "7": "eaca0c29434b17077c22395ff07e840e7652ad4bac05e4a987cb6c8528717d8a"
+          },
+          "hits": [
+            "omeprazole",
+            "repaglinide",
+            "rifampin"
+          ]
+        }
+      ]
+    },
+    "C01A-1": {
+      "name": "DIGOXIN",
+      "code": "BC09554100",
+      "ingredient": "DIGOXIN .25 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第009554號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6eee4992-4736-4d16-acda-a9e727477f92?c=2",
+          "sha256": "cb1abe12731f9292a0a49937fb33ba1fe79e1e775883af4be74741c5eaf978ce",
+          "observed": "2026-12-31T14:56:36.580485+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_6eee4992-4736-4d16-acda-a9e727477f92?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_text",
+          "hits": [
+            "amiodarone",
+            "atorvastatin",
+            "carvedilol",
+            "diltiazem",
+            "gentamicin",
+            "indomethacin",
+            "itraconazole",
+            "mirabegron",
+            "nefazodone",
+            "nifedipine",
+            "quinidine",
+            "ritonavir",
+            "telmisartan",
+            "tolvaptan",
+            "trimethoprim",
+            "vandetanib",
+            "verapamil"
+          ]
+        }
+      ]
+    },
+    "C01B-2": {
+      "name": "AMIODARONE",
+      "code": "BC14822100",
+      "ingredient": "AMIODARONE HCL 200 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第014822號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_7cbdce48-fbc0-49e7-9886-f5b1d4a4a2c1?c=2",
+          "sha256": "c29cb9a473bb5c9d63659306683bdc172e509e1e5cf269e3b476735a52358b1f",
+          "observed": "2026-12-31T14:56:39.431280+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_7cbdce48-fbc0-49e7-9886-f5b1d4a4a2c1?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_text",
+          "hits": [
+            "digoxin",
+            "phenytoin",
+            "warfarin"
+          ]
+        }
+      ]
+    },
+    "C03X-1": {
+      "name": "TOLVAPTAN",
+      "code": "BC27342100",
+      "ingredient": "TOLVAPTAN 30 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛部藥輸字第027342號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第027342號",
+          "sha256": "03707862a178569aed9b6addcdf7bac63d6be119a014a6007832b80febbe0033",
+          "observed": "2026-12-31T14:56:42.527989+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC027342%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "05836bb63e790e58151d0243252cdfa5463e5fe294c2779a724390accfc44baf",
+            "3": "95045fb66083ee0c87687b4778c90942d38fa257d9b5a74f5174752c9c024258",
+            "7": "0876f9c796a1456161ca311e72fc1bf2a5bb1ea0eb95ccb3aa557e7cbbe9f74e"
+          },
+          "hits": [
+            "digoxin",
+            "furosemide"
+          ]
+        }
+      ]
+    },
+    "C08C-2": {
+      "name": "NIFEDIPINE",
+      "code": "AC57219100",
+      "ingredient": "NIFEDIPINE 30 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第057219號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第057219號",
+          "sha256": "9e03a1b57446af84d1afcc5ea2f3f680d041dcef655d9c2069bdd4f9be435d63",
+          "observed": "2026-12-31T14:56:46.445021+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC057219%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "968ebbf2f543efe471825383c1cb7687a3a55f49edb2d3d8e8895948920a45a6",
+            "3": "08f72f8260376508156a363ac6a7d58c848d3907c906a2aa392c6f1935db14ed",
+            "7": "d69903cd24eaed236720b31af41df49abf6c3b47ebba14d56649b027a81efd51"
+          },
+          "hits": [
+            "digoxin",
+            "rifampin"
+          ]
+        }
+      ]
+    },
+    "C08D-1": {
+      "name": "DILTIAZEM",
+      "code": "AC103581G0",
+      "ingredient": "DILTIAZEM (HCL) 30 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第010358號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第010358號",
+          "sha256": "406000e3f083c1d75eaccdcc4685fb3deba4ee9cfa00f82dbbcae3fb086fc933",
+          "observed": "2026-12-31T14:56:49.964886+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC010358%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "d669c28197f799153d8e68ef8086bf916cd50390f329e4c85692839419e55960",
+            "3": "a4a92d6b6b3a6ae9f40b368be5fd85015343d1acbd481b26c3ae66a7cf569383",
+            "7": "1e1029b4048e4467d4af7df7a59817bc60c2aef5ea92d38a1319077d9fdbd154"
+          },
+          "hits": [
+            "apixaban",
+            "digoxin",
+            "midazolam",
+            "nifedipine"
+          ]
+        }
+      ]
+    },
+    "C08D-2": {
+      "name": "VERAPAMIL",
+      "code": "BC19953100",
+      "ingredient": "VERAPAMIL HCL 240 MG",
+      "form": "持續性藥效錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第019953號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第019953號",
+          "sha256": "a448acd8ccc992c1f8bcd7b489bb034ef6a5f3666db5b2a7f9fbefe49332538a",
+          "observed": "2026-12-31T14:56:53.619001+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC019953%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "e0524021922afb42cd26c799b99f3a3c41b45e7a271d122208f368efc0443ad2",
+            "3": "eee8011897786fd9fad8f9a844b8a0b7581e1a9c0e91e856b786f1ff54fdf152",
+            "7": "caf0bf9f6ae31a64cb465cfc1e593b7ca7a9a93cda3910eda2cf582d45b98e4b"
+          },
+          "hits": [
+            "digoxin",
+            "metformin",
+            "midazolam"
+          ]
+        }
+      ]
+    },
+    "C09C-3": {
+      "name": "LOSARTAN",
+      "code": "BC21914100",
+      "ingredient": "LOSARTAN POTASSIUM 50 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第021914號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第021914號",
+          "sha256": "480e39c2237aedb1b8338f3b17018f3b39ce07f6017d9946d980f00007f3f784",
+          "observed": "2026-12-31T14:56:57.022366+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC021914%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "61d5674101bee27b02d9653424c7511c097a0acf6b2efa409db12b57ba116cdf",
+            "3": "2f096616e21c9c0fde7511de45e116cd301323b69b27a4d476f471e6f64c6de9",
+            "7": "e35a19552f579254dd79954258c029869bd4b24ae96c1b5374d765b19e4e10cc"
+          },
+          "hits": [
+            "erythromycin",
+            "fluconazole",
+            "rifampin"
+          ]
+        }
+      ]
+    },
+    "C10A-1": {
+      "name": "ROSUVASTATIN",
+      "code": "BC24131100",
+      "ingredient": "ROSUVASTATIN CALCIUM 10 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第024131號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第024131號",
+          "sha256": "0427c47379e6cebdafdc4a71a0fee1697806f31aeaaad2ced3ed71dd26e8bfc5",
+          "observed": "2026-12-31T14:57:00.797625+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC024131%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "2670ab9a9e538f1cf1127d6399534d6e57b47a00b0d2c7e10a57e65d7675fdbe",
+            "3": "00995a450895c9c1e6b5d26b39908a22a2ab973d2f69c79599c7aed92406ed07",
+            "7": "c9ee3075e3cf2bcb0eddaff035a6c1e7bd4a84ab9aec15684a5d26cfa8f91026"
+          },
+          "hits": [
+            "cyclosporine",
+            "fostamatinib",
+            "gemfibrozil",
+            "ticagrelor"
+          ]
+        }
+      ]
+    },
+    "C10A-2": {
+      "name": "ATORVASTATIN",
+      "code": "BC22890100",
+      "ingredient": "ATORVASTATIN (CALCIUM) 20 MG",
+      "form": "膜衣錠",
+      "identity": "review",
+      "permit": "衛署藥輸字第022890號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022890號",
+          "sha256": "c8670d3001aa94f905c13f90d584e78a6c60ee5e052e99db883473142fc8304e",
+          "observed": "2026-12-31T14:57:05.165898+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022890%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "a35593fb32135391e4bba4e3fac25eca2f714d3e39ab5b47c076f7966b55e2e0",
+            "3": "23761aa84752e42f14f4f062231d54618c316af5c0731b43c99fb6b9e7e7dfe4",
+            "7": "a98505615865e653b20f2bd03c4ec7026349fa8570facd87a5b89726fa0d87d6"
+          },
+          "hits": [
+            "digoxin",
+            "erythromycin",
+            "gemfibrozil",
+            "itraconazole",
+            "nelfinavir",
+            "voriconazole"
+          ]
+        }
+      ]
+    },
+    "C10A-3": {
+      "name": "PITAVASTATIN",
+      "code": "BC25350100",
+      "ingredient": "PITAVASTATIN CALCIUM 2 MG",
+      "form": "膜衣錠",
+      "identity": "review",
+      "permit": "衛署藥輸字第025350號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025350號",
+          "sha256": "ec3ca434285ab4581f4241d195adf655a1e50d6ec36ef7c32d9fed362632a49f",
+          "observed": "2026-12-31T14:57:09.063944+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC025350%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "12ccb4d2fa607bd04da6aad2bfc971221540ae5a3a0b07d0ea71bdee4c5742ab",
+            "3": "85f9439d8afd57ab6a9ff0d41640d3e19136c01db1a39be6f13e9cd753848768",
+            "7": "bdb26ea9cc5c5c6864d50ca93b04709273a8901454bf05629e73ace8bc317650"
+          },
+          "hits": [
+            "rifampin"
+          ]
+        }
+      ]
+    },
+    "G04B-1": {
+      "name": "MIRABEGRON",
+      "code": "BC26216100",
+      "ingredient": "MIRABEGRON 50 MG",
+      "form": "持續性藥效錠",
+      "identity": "concordant_fields",
+      "permit": "衛部藥輸字第026216號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026216號",
+          "sha256": "21c188b065bcdd2dc71c926b738ad3a8314a8c4b41eca317fab71ef53841519d",
+          "observed": "2026-12-31T14:57:12.799679+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC026216%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "8c436f45beebd615c962d4ff111d3075c632e375e0d1fd2a5ca996f4bfbf8b70",
+            "3": "6970156e93026875095b4431b8b2b210dde5649ad78aea7e060b1f53af72f64b",
+            "7": "2fe75553bf6116f0221695b73b56a3256e0b4e098ae1f7abd8cf25d96a234671"
+          },
+          "hits": [
+            "desipramine",
+            "digoxin",
+            "metoprolol"
+          ]
+        }
+      ]
+    },
+    "J01E-1": {
+      "name": "TRIMETHOPRIM",
+      "code": "AC36422100",
+      "ingredient": "TRIMETHOPRIM 100 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第036422號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036422號",
+          "sha256": "f773d8bf8d9443ad1a490dd6f3f5c9566cbc33b8029fa2a08933ab9ea975ad38",
+          "observed": "2026-12-31T14:57:16.295772+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC036422%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "49c91c98fa93ebe0a00af4b6f2b58df3e0eb8b194539101c6fafdc0ba3ef7a7f",
+            "3": "62a415fb9422f4844ce9767f9c9cf3c2fbe76521ebf621431e7183ae8845d9cf",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "J01F-2": {
+      "name": "CLARITHROMYCIN",
+      "code": "AC44366100",
+      "ingredient": "CLARITHROMYCIN 250 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第044366號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044366號",
+          "sha256": "9ae64a5a6f8176dcf3ee8ac1b826f71826f89c021b18d07645de285146cac8f6",
+          "observed": "2026-12-31T14:57:20.334535+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC044366%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "eaecfa33f058d4aab28f4b557a5d4958067afade4ca340d6005a6e1de3cbe679",
+            "3": "c5816bc52898cbc74b916212618f56ee59b58757e2c920e940c8b9eb2bbf2177",
+            "7": "06018fac3b7dced85a95185b896ff7560a95b9a76e45e57518df999e0ff5514a"
+          },
+          "hits": [
+            "midazolam",
+            "omeprazole",
+            "simvastatin"
+          ]
+        }
+      ]
+    },
+    "J01F-3": {
+      "name": "ERYTHROMYCIN",
+      "code": "AC24789100",
+      "ingredient": "ERYTHROMYCIN (ESTOLATE) 250 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第024789號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第024789號",
+          "sha256": "cabc45626d6a4303238d4f202dd90e9348ec5c9ef63d9d0399b3af0af7f9fea0",
+          "observed": "2026-12-31T14:57:24.189677+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC024789%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b4324b536eff6ae39f4cd0c1c9e70d86bda43d219fb2e98e0aaee429e4eafb1f",
+            "3": "907c1ad5072855ff2802e95d8810b77dc706fbe47dc04b8d08b447c64c517133",
+            "7": "354396e8bd5cfe14cf6579fe7d7f9b089ef069f35e484f2a2a4bc9dd9093ebd0"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "J01M-1": {
+      "name": "CIPROFLOXACIN",
+      "code": "AC38747100",
+      "ingredient": "CIPROFLOXACIN (HCL) 250 MG",
+      "form": "膜衣錠",
+      "identity": "review",
+      "permit": "衛署藥製字第038747號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第038747號",
+          "sha256": "7d1b639509a8eff99e0561df7d02214ac02a4f369cc7b6aa1a091b7fbba478b4",
+          "observed": "2026-12-31T14:57:28.242787+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC038747%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "d79875fcd98c274f11fffb3f328c68fdec53679401a0d8c1686479f89975db08",
+            "3": "dbb8ac9a0cac2d73040d4ef9901faa1c795504e42dcbf6387b68145b3e84a07a",
+            "7": "822945e510125abd2230cad16f1550fe09e2bd45350cd33efa578dd13942a3c6"
+          },
+          "hits": [
+            "sucralfate",
+            "theophylline"
+          ]
+        }
+      ]
+    },
+    "J02A-1": {
+      "name": "ITRACONAZOLE",
+      "code": "AB46283100",
+      "ingredient": "ITRACONAZOLE 100 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第046283號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第046283號",
+          "sha256": "2ca60365f87bb8d7028195bb5f284895f94b232939cd5dd04baf7907b6dc5b58",
+          "observed": "2026-12-31T14:57:31.913457+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC046283%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "0505e8c474a423d73e900dcc91c6070a16c91fc5c9e125cc438614ee876d9ccf",
+            "3": "2861961b818cdc90755535495174e11792f09ec9aaffba85302e664f0fea74e7",
+            "7": "dcf76248394f70f4e342b745a83a43937e83bd33f0afe6bccd7ade4d01b10b53"
+          },
+          "hits": [
+            "apixaban",
+            "atorvastatin",
+            "digoxin",
+            "rivaroxaban",
+            "simvastatin"
+          ]
+        }
+      ]
+    },
+    "J02A-2": {
+      "name": "FLUCONAZOLE",
+      "code": "BC21779100",
+      "ingredient": "FLUCONAZOLE 50 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第021779號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第021779號",
+          "sha256": "53620500a120e636cb4624c83c48d204b191002abc9cb673d89d813d05cf0c5d",
+          "observed": "2026-12-31T14:57:35.633491+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC021779%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "edb846fc1e932ffae0ddf76dcab258f38708970a9fdba804c4df04fb7b258dc8",
+            "3": "6c89920606ad0f30ceb65be8a525332f30915a2996935cd5aff06a4ef7fc1408",
+            "7": "dd754036512237b5ab1486531eb21f9872d16d4f5f59ec0cca0c74047998ee99"
+          },
+          "hits": [
+            "fluvastatin",
+            "losartan"
+          ]
+        }
+      ]
+    },
+    "J02A-3": {
+      "name": "VORICONAZOLE",
+      "code": "BC23646100",
+      "ingredient": "VORICONAZOLE 200 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第023646號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023646號",
+          "sha256": "c38112469e4f8c130bc80a6987d426b7b5b64e7230a05075a2e8630337e1ac62",
+          "observed": "2026-12-31T14:57:39.554447+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC023646%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "efb294332a2241d3f4b766eb9dea41950d6d31ce669dc0b81ac34c6965bb8bc0",
+            "3": "77f24e28f7adb1bf6285cfe5e8d84b81f587676b8dfc9aba5bd11625aaecfce3",
+            "7": "9358b1bd2deee775263c1c70fede650e7a3164279fbb8c3ec13da0fe76a7d36d"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "J04A-3": {
+      "name": "RIFAMPIN",
+      "code": "AC44061100",
+      "ingredient": "RIFAMPIN (= RIFAMPICIN) (=RIMACTAN) 300 MG",
+      "form": "膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥製字第044061號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044061號",
+          "sha256": "d4ffe1fe665690bc686298c7520c1fc11b104d8294a358d295a5ab92b0f24b98",
+          "observed": "2026-12-31T14:57:43.285530+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC044061%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b8431734f7f0048da699747948d36c875721040addc5508464a3514791efd3f5",
+            "3": "ef830b1329d94d1a50d73f908f69e609de98cc625bf0f78a8f4c0e2bb234f606",
+            "7": "4691989b6f17b39023f5b5de962a703be534522072e57a19012d864c1cc3f8d7"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "N02A-1": {
+      "name": "TRAMADOL",
+      "code": "AC42770100",
+      "ingredient": "TRAMADOL HCL 100 MG",
+      "form": "持續性藥效錠",
+      "identity": "permit_not_unique",
+      "permit": null,
+      "captures": []
+    },
+    "N02A-2": {
+      "name": "MORPHINE",
+      "code": "AC56306100",
+      "ingredient": "MORPHINE SULFATE 15 MG",
+      "form": "錠劑",
+      "identity": "permit_not_unique",
+      "permit": null,
+      "captures": []
+    },
+    "R03D-1": {
+      "name": "THEOPHYLLINE",
+      "code": "BC196241G0",
+      "ingredient": "THEOPHYLLINE (ANHYDROUS) 200 MG",
+      "form": "持續性藥效膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第019624號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第019624號",
+          "sha256": "6e254fae721af740f52d2cb2ccc684e17ee0668680cbd5dba46b4e183be9b846",
+          "observed": "2026-12-31T14:57:46.279755+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC019624%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "9f1c366dfaeb0e953b47f3e2ad9ec65b5b0dddbf82ae5f1b172c509f941ca928",
+            "3": "d7216b238610fdf034db000b4cea0184996cb6a7b937a05a24ae3fab3eccc08e",
+            "7": "0850b8af5c84afef319c73a2fa326530521fd1b2b69f07e529e135c13ccfbedf"
+          },
+          "hits": [
+            "cimetidine"
+          ]
+        }
+      ]
+    },
+    "S01A-3": {
+      "name": "ERYTHROMYCIN",
+      "code": "AC47370417",
+      "ingredient": "ERYTHROMYCIN BASE 5 MG/GM",
+      "form": "眼用軟膏劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第047370號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047370號",
+          "sha256": "889c7c4d9fd564ba8ef2b92976f36e4a71f815a792ff13efb906f89ae175db13",
+          "observed": "2026-12-31T14:57:49.551654+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047370%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "aa11bc408b7f78676a8507bd57bcce45dcdbb5357c0d7772ddab4de4e6c3749f",
+            "3": "1e76b0dbdd68363213a07a8d0c1d151aac0959105cc82582d9981baee46d4095",
+            "7": "6b96684613005cd0c1cf858664fd8b694d9add058359018cc6b38a758097090e"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

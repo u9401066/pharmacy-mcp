@@ -1,0 +1,357 @@
+{
+  "index_sha256": "9f6d104ffcce9d1ce0a151c96940b9352bba4999c120357475f86ec999d10494",
+  "seats": {
+    "A02B-2": {
+      "next_step": "追查其他抑制劑與不同吸菸狀態。",
+      "route": "oral",
+      "pairs": {
+        "theophylline": {
+          "pmid": "9114903",
+          "status": "direction_only",
+          "limits": "仿單指肝代謝減慢。健康男性試驗清除率下降 25%，三藥臂另計。"
+        }
+      }
+    },
+    "A02B-3": {
+      "next_step": "核實 CYP2C19 分層與血小板終點，臨床事件證據須另列。",
+      "route": "oral",
+      "pairs": {
+        "clarithromycin": {
+          "pmid": "10511062",
+          "status": "direction_only",
+          "limits": "仿單提示濃度上升。試驗以 CYP2C19 基因型拆分，勿合併效量。"
+        },
+        "clopidogrel": {
+          "pmid": "18206732",
+          "status": "different_conditions",
+          "limits": "仿單有活性代謝物與血小板效應。研究只支持血小板替代終點，不能轉成事件率。"
+        }
+      }
+    },
+    "A10B-1": {
+      "next_step": "比對 HCl 全名及等量標示後另查腎轉運交互作用。",
+      "route": "pending",
+      "pairs": {}
+    },
+    "A10B-2": {
+      "next_step": "回查精確劑量、重複給藥與血糖事件。",
+      "route": "oral",
+      "pairs": {
+        "fluconazole": {
+          "pmid": "11309547",
+          "status": "different_conditions",
+          "limits": "仿單概述約兩倍，研究單次 glimepiride 0.5 mg 的 AUC 為對照 238%，不可套用為整錠效量。"
+        },
+        "rifampin": {
+          "pmid": "11136298",
+          "status": "direction_only",
+          "limits": "仿單使用 rifampicin，提及酵素誘導。人體研究平均 AUC 下降 34%，未見顯著血糖差異。"
+        }
+      }
+    },
+    "A10B-3": {
+      "next_step": "保留與 digoxin 的相反峰值結果，待核對採樣時間及原始表格。",
+      "route": "oral",
+      "pairs": {
+        "metformin": {
+          "pmid": "7818725",
+          "status": "different_conditions",
+          "limits": "仿單討論低血糖，試驗主要量測早餐後吸收。不可由暴露量降幅推算低血糖事件。"
+        }
+      }
+    },
+    "B01A-2": {
+      "next_step": "核對硫酸氫鹽及活性部分換算，再核實前驅藥與活性代謝物。",
+      "route": "pending",
+      "pairs": {}
+    },
+    "C01A-1": {
+      "next_step": "PDF 藥物交互作用節，核對各試驗的劑型與版次。僅對照口服錠使用脈絡。",
+      "route": "oral",
+      "pairs": {
+        "amiodarone": {
+          "pmid": "2438499",
+          "status": "direction_only",
+          "limits": "仿單列可能增強作用。研究口服 digoxin 峰值及 AUC 增加，靜脈 AUC 變化未達顯著。"
+        },
+        "carvedilol": {
+          "pmid": "1970265",
+          "status": "direction_only",
+          "limits": "仿單列可能增強作用。研究支持口服 digoxin 暴露上升，勿混合靜注。"
+        },
+        "verapamil": {
+          "pmid": "2007320",
+          "status": "direction_only",
+          "limits": "仿單列血清濃度上升。研究穩態濃度增加 44%，排泄途徑須分辨。"
+        }
+      }
+    },
+    "C01B-2": {
+      "next_step": "PDF 交互作用節，分開暴露、監測終點與臨床事件。",
+      "route": "oral",
+      "pairs": {
+        "digoxin": {
+          "pmid": "2438499",
+          "status": "different_conditions",
+          "limits": "仿單指濃度上升，研究支持口服 digoxin 暴露增加。清除率與生體可用率假說不能合併。"
+        },
+        "phenytoin": {
+          "pmid": "2337037",
+          "status": "direction_only",
+          "limits": "仿單指代謝減少。口服穩態試驗中 phenytoin AUC 增加，反向研究使用預測對照。"
+        },
+        "warfarin": {
+          "pmid": "1563209",
+          "status": "direction_only",
+          "limits": "仿單指抗凝作用可能增強。研究支持兩種對映體的清除率下降，未定量個別出血風險。"
+        }
+      }
+    },
+    "C03X-1": {
+      "next_step": "核對多次併用時劑量與利尿終點。",
+      "route": "oral",
+      "pairs": {
+        "digoxin": {
+          "pmid": "20679500",
+          "status": "different_conditions",
+          "limits": "仿單列 tolvaptan 每日 60 mg 時 digoxin 暴露上升。代表品項每錠 30 mg，不能據單錠規格換算效果。"
+        },
+        "furosemide": {
+          "pmid": "17703139",
+          "status": "different_conditions",
+          "limits": "仿單討論轉運受質暴露，試驗另有排自由水及排鈉終點，不能互換。"
+        }
+      }
+    },
+    "C08C-2": {
+      "next_step": "仿單第 1 節明示持續性藥效，須另核實釋放設計，不能由膜衣錠推定。",
+      "route": "oral",
+      "pairs": {
+        "rifampin": {
+          "pmid": "8894514",
+          "status": "different_conditions",
+          "limits": "仿單稱 rifampicin 降低生體可用率。研究區分口服和靜注，口服試驗不代表本品的釋放設計。"
+        }
+      }
+    },
+    "C08D-1": {
+      "next_step": "確認 HCl 標示、30 與 60 mg 各品項及給藥途徑。",
+      "route": "pending",
+      "pairs": {}
+    },
+    "C08D-2": {
+      "next_step": "緩釋錠不可套用速放試驗的峰值。另查 dabigatran 與前驅藥的標示差異。",
+      "route": "oral",
+      "pairs": {
+        "digoxin": {
+          "pmid": "2007320",
+          "status": "direction_only",
+          "limits": "仿單列 digoxin 穩態濃度增加約 44%，研究觀察同向。緩釋規格仍需另核。"
+        },
+        "metformin": {
+          "pmid": "25060604",
+          "status": "direction_only",
+          "limits": "仿單提示療效可能降低，人體試驗為葡萄糖耐受測驗。血漿 PK 未顯著改變，不能據此推論長期血糖。"
+        },
+        "midazolam": {
+          "pmid": "8198928",
+          "status": "different_conditions",
+          "limits": "仿單 AUC 約三倍，試驗為 verapamil 80 mg 每日三次與口服 midazolam。代表品項為持續性藥效錠 240 mg，不能視為同一方案。"
+        }
+      }
+    },
+    "C09C-3": {
+      "next_step": "核對 50 mg 單次與 100 mg 穩態臂、活性代謝物及臨床血壓。",
+      "route": "oral",
+      "pairs": {
+        "erythromycin": {
+          "pmid": "9542475",
+          "status": "direction_only",
+          "limits": "仿單未確認具臨床意義的交互作用。研究未見母藥與活性代謝物 AUC 顯著改變，非安全保證。"
+        },
+        "fluconazole": {
+          "pmid": "9551703",
+          "status": "direction_only",
+          "limits": "仿單指活性代謝物降低。單次 50 mg 試驗 E-3174 暴露下降。穩態 100 mg 另見 PMID 9357393。"
+        },
+        "rifampin": {
+          "pmid": "9542475",
+          "status": "direction_only",
+          "limits": "仿單指活性代謝物降低。研究穩態 E3174 暴露下降 40%，勿轉成降壓效應。"
+        }
+      }
+    },
+    "C10A-1": {
+      "next_step": "追查 ticagrelor、fostamatinib 的引用原表、計算方法與核准版次。",
+      "route": "oral",
+      "pairs": {
+        "cyclosporine": {
+          "pmid": "15289793",
+          "status": "different_conditions",
+          "limits": "仿單約七倍，研究為心臟移植用藥族群與對照組比較，不能分離所有併用因素。"
+        },
+        "gemfibrozil": {
+          "pmid": "15116058",
+          "status": "direction_only",
+          "limits": "仿單及研究均見 rosuvastatin 暴露上升，不能推算個人肌病風險。"
+        },
+        "fostamatinib": {
+          "pmid": "26748647",
+          "status": "source_difference",
+          "limits": "仿單稱暴露量超過兩倍。研究 AUC 增加 96%、峰值增加 88%。終點及來源臂未確定相同。"
+        },
+        "ticagrelor": {
+          "pmid": "37786998",
+          "status": "source_difference",
+          "limits": "仿單 AUC 記載 2.3 倍，已收研究為 2.6 倍，兩數均保留，未確定引用同一研究。"
+        }
+      }
+    },
+    "C10A-2": {
+      "next_step": "核實三水合鈣鹽與標示效價。核對酸型和內酯型終點。",
+      "route": "pending",
+      "pairs": {}
+    },
+    "C10A-3": {
+      "next_step": "核實含水形式、單次與長期 rifampin 暴露。",
+      "route": "pending",
+      "pairs": {}
+    },
+    "G04B-1": {
+      "next_step": "回查 digoxin AUC 統計估計量、原始表格與單位。",
+      "route": "oral",
+      "pairs": {
+        "metoprolol": {
+          "pmid": "23728524",
+          "status": "different_conditions",
+          "limits": "仿單及研究均見暴露增加。研究 mirabegron 160 mg 每日，不能由 50 mg 持續錠推算。"
+        },
+        "desipramine": {
+          "pmid": "23728524",
+          "status": "different_conditions",
+          "limits": "仿單及研究均見暴露增加。研究 mirabegron 100 mg 每日，與 metoprolol 臂不同。"
+        },
+        "digoxin": {
+          "pmid": "27350625",
+          "status": "source_difference",
+          "limits": "仿單列 AUC 由 16.7 至 19.3 ng·h/mL 且稱增加 27%，摘要亦報 27%。直接比值約增加 15.6%，算術與幾何統計方法待核，不選邊。",
+          "auc": {
+            "control": 16.7,
+            "combination": 19.3,
+            "label_increase_percent": 27,
+            "paper_increase_percent": 27,
+            "unit": "ng h/mL"
+          }
+        }
+      }
+    },
+    "J01E-1": {
+      "next_step": "第 7 節無具體資訊，回查 trimethoprim 單方研究，勿套用複方。",
+      "route": "pending",
+      "pairs": {}
+    },
+    "J01F-2": {
+      "next_step": "核對 midazolam 的年齡層、途徑及仿單引用試驗。",
+      "route": "oral",
+      "pairs": {
+        "omeprazole": {
+          "pmid": "10511062",
+          "status": "different_conditions",
+          "limits": "仿單涉及 500 mg 每八小時與 omeprazole 40 mg。研究依基因型分層，採不同劑量，方向相同不合併。"
+        },
+        "simvastatin": {
+          "pmid": "29716858",
+          "status": "direction_only",
+          "limits": "仿單列禁忌並指出濃度可升高。研究觀察峰值上升，不由此推算不良事件率。"
+        },
+        "midazolam": {
+          "pmid": "17635500",
+          "status": "source_difference",
+          "limits": "仿單靜脈途徑 AUC 2.7 倍。65–75 歲試驗靜脈 3.2 倍、口服 8 倍。須核對原研究與族群。"
+        }
+      }
+    },
+    "J01F-3": {
+      "next_step": "核對 estolate 製劑與同名眼用製品。第 7 節提及 theophylline，可另查。",
+      "route": "oral",
+      "pairs": {}
+    },
+    "J01M-1": {
+      "next_step": "核對鹽酸鹽一水合物與有效含量，依金屬離子來源分開吸收研究。",
+      "route": "pending",
+      "pairs": {}
+    },
+    "J02A-1": {
+      "next_step": "核對膠囊、口服液與餐食。微劑量試驗不得套用治療劑量。",
+      "route": "oral",
+      "pairs": {
+        "atorvastatin": {
+          "pmid": "9695720",
+          "status": "direction_only",
+          "limits": "仿單列 AUC 上升。研究分開酸型與內酯型，保留各自終點。"
+        },
+        "simvastatin": {
+          "pmid": "9542477",
+          "status": "direction_only",
+          "limits": "仿單列禁忌及暴露上升。研究測母藥與活性酸，水解後總酸另計。"
+        },
+        "apixaban": {
+          "pmid": "34273071",
+          "status": "different_conditions",
+          "limits": "仿單提示暴露上升。研究為微劑量，不能套用治療濃度或推論出血。"
+        },
+        "rivaroxaban": {
+          "pmid": "34273071",
+          "status": "different_conditions",
+          "limits": "仿單提示暴露上升。微劑量研究 AUC 比 1.47，勿推算個人劑量。"
+        },
+        "digoxin": {
+          "pmid": "9421099",
+          "status": "source_difference",
+          "limits": "仿單標示峰值及 AUC 上升。研究中 AUC 上升，但峰值變化未達顯著。待查來源與終點。"
+        }
+      }
+    },
+    "J02A-2": {
+      "next_step": "核對 losartan 單次與穩態終點。",
+      "route": "oral",
+      "pairs": {
+        "losartan": {
+          "pmid": "9551703",
+          "status": "direction_only",
+          "limits": "仿單及研究均指向活性代謝物形成減少，母藥走向須分開查。"
+        }
+      }
+    },
+    "J02A-3": {
+      "next_step": "查核第 7 節之中文名稱、藥物類別及表格，未見精確夥伴詞不能推定無作用。",
+      "route": "pending",
+      "pairs": {}
+    },
+    "J04A-3": {
+      "next_step": "核對 rifampicin 別名、劑型、單次與持續給藥。",
+      "route": "pending",
+      "pairs": {}
+    },
+    "N02A-1": {
+      "next_step": "需先由唯一證號確認緩釋品項，雙語名稱線索不足。",
+      "route": "pending",
+      "pairs": {}
+    },
+    "N02A-2": {
+      "next_step": "核對藥證及硫酸鹽與控釋劑型，禁止按英文品名歸戶。",
+      "route": "pending",
+      "pairs": {}
+    },
+    "R03D-1": {
+      "next_step": "無水物與一水合物標示不同。須核實有效量與製劑。",
+      "route": "pending",
+      "pairs": {}
+    },
+    "S01A-3": {
+      "next_step": "眼用軟膏，禁止套用全身性 erythromycin 的研究。第 7 節無具體資訊。",
+      "route": "ophthalmic",
+      "pairs": {}
+    }
+  }
+}

@@ -138,3 +138,23 @@ python scripts/atc3_progress.py report new-screen.json new-comparison.json
 d=docs/architecture/atc3
 python scripts/atc3_progress.py report "$d/screen-114.json" pk-delta.json --follow "$d/follow-114.json" --through 20261231-pk2 --prior "$d/progress-114.json"
 ```
+
+## 逐品項對照 TFDA 仿單與人體研究
+
+2026-12-31 針對上述 29 席，以 20261231-pk2 圖譜逐一核對。[收件索引](architecture/atc3/product-114-pk2.json)綁定申報品項、藥證、劑型、原始網址、觀測時間與 SHA-256。[逐席判讀](architecture/atc3/product-114-pk2-review.json)記錄來源差異與下一步。
+
+- 25 份 HTML 核對唯一證號、第 1、3、7 節及「交互作用」標題。2 份 PDF 核對文字中的字號，另讀藥物交互作用段落。PDF 文字命中可能出自其他章節。Tramadol 與 morphine 兩席欠缺唯一藥證，停止歸戶。
+- 精確比對英文完整詞，僅明列 rifampicin 與 rifampin 的同義關係。關鍵字只供定位。例如 esomeprazole 不能算作 omeprazole。判讀另核對藥物方向、試驗終點及限制。
+- 37 筆品項與夥伴對照，涉及 33 個不重複配對。其中 18 筆僅支持方向，14 筆需區分試驗條件或終點，5 筆另有數值或來源差異。8 席有至少三筆對照，排除來源差異後為 5 席。這些是研究導航數量，尚未確認全部歷史核准版次及試驗製劑。產品適用性驗收仍開放。新發現的 5 筆差異在品項層另列，未改寫既有 16 項圖譜追查。
+- [Mirabegron 50 mg 持續錠](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026216號)仿單第 7 節記載併用 100 mg 時，digoxin AUC 由 16.7 至 19.3 ng·h/mL。兩數直接相除的增幅約 15.6%，同段與 [PMID 27350625](https://pubmed.ncbi.nlm.nih.gov/27350625/) 均報 27%。平均數、估計量及對照是否一致待查。此處僅重算比值，未以模擬選定某一數字。
+- Rosuvastatin 併用 ticagrelor 或 fostamatinib、clarithromycin 併用靜脈 midazolam、itraconazole 併用 digoxin 也保留差異。不同試驗、族群、劑量與終點可能導致不同結果，需取得原表及仿單引用文獻。
+
+在 repo 開發環境用下列維護腳本查詢精確健保碼。此功能限本次覆核的 29 席，未擴大已凍結的 MCP 工具介面。輸出的 study_urls 連回 PubMed，sources 連回 TFDA。回傳 clinical_transfer 為 false，缺配對表示未完成對照。上游網址內容日後可能變化。
+
+```sh
+python scripts/atc3_product_evidence.py lookup BC21914100
+python scripts/atc3_product_evidence.py lookup BC26216100
+python scripts/atc3_product_evidence.py lookup AC47370417
+```
+
+第一例可查 losartan 的三項研究對照。第二例保留 AUC 差異。第三例為眼用 erythromycin，停止套用全身性藥品的研究。只給成分或部分代碼時回報錯誤。重播使用 `python scripts/atc3_product_evidence.py capture 收件目錄 新檔.json`。本機收件包括按席次和附件序號命名的 json、raw，PDF 另附 pdftotext 文字。設定 PHARMACY_ATC3_PK_LABELS 可在暫存選測重播。每次更新必須另存並重新核對，禁止單憑詞彙命中發表結論。

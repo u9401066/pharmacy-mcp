@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Bind 29 Taiwan product exemplars to an offline label review. Keep 37 product-to-study links and five unresolved source comparisons.
 - Add 34 pharmacokinetic and pharmacodynamic pairs from 27 papers, keep regimen differences and replay changes against a fixed cohort.
 - Split TFDA attachment fields, audit 17 literature gaps and replay a positive-price sensitivity analysis without replacing the baseline.
 - Record two PubMed screening passes and compare distinct human study partners against the fixed ATC3 cohort.

@@ -14,6 +14,8 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 
 以 20261231-pk2 為最新圖譜。完整重播後再做差異比較。14 份查詢收件在 .cache/atc3/hits/pk-*.json。已收 27 篇 34 對，核對仿單時先確認前驅藥、劑型與給藥途徑。
 
+本機仿單收件 .cache/atc3/pklabels，暫存測試使用 PHARMACY_ATC3_PK_LABELS。先讀 product-114-pk2-review.json 的 source_difference，核對 PMID 27350625 的統計量和 TFDA 第 7 節。另追 37786998、26748647、17635500、9421099。29 席的回查採獨立快照，後續新增批次不得改寫。
+
 ## 研究交班
 
 先讀[證據、模擬與 Lean 4](../docs/simulation-handoff.md)。本庫保留原始證據，宿主依問題選用推導、數值及形式化成果。已有單室模型與含 fm 的定義，新增命題先在證明庫查重。已完成兩筆即時查詢與獨立封存重播。下次先讀授權工作區的 `.cache/handoffs/live-20261231.md`。
