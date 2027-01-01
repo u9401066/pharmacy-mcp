@@ -1,0 +1,145 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "31204e48664e998c653d143d978c3383faf0522e855ac2889ada81ca34dbae6a",
+  "studies": {
+    "29532287": {
+      "searches": [
+        "s50-bet",
+        "s50-bet-sele2"
+      ],
+      "basis": "Betahistine 與 selegiline 觀察研究已標 Retracted Publication，DOI 10.1007/s00415-018-8809-8。",
+      "next_step": "排除眩暈療效計分。保留 32189109 撤稿公告，不以其他試驗代換。",
+      "response_sha256": "a618372ae1dec4cde7b0d4ea99c1baebb27e17202b6d1e57133c04e9bccc7259",
+      "observed": "2027-01-01T06:59:24.258253+00:00",
+      "access": "notice"
+    },
+    "32189109": {
+      "searches": [
+        "s50-bet-sele2"
+      ],
+      "basis": "撤稿公告，DOI 10.1007/s00415-020-09791-7，題名對應 29532287。",
+      "next_step": "公告不作原始研究。若需撤稿原因須另查出版者原文。",
+      "response_sha256": "ff58b7237a09d4653e71448ec37f14ab8886fd80280e414336ccb0b72440fa02",
+      "observed": "2027-01-01T06:59:18.858858+00:00",
+      "access": "notice"
+    },
+    "17339748": {
+      "searches": [
+        "s50-gluc"
+      ],
+      "basis": "生長激素研究已標 Retracted Publication。",
+      "next_step": "隔離該篇。另查撤稿公告及未受影響的獨立人體研究。",
+      "response_sha256": "0e506818c16778baa6ffbf05912752370f1c61220ea171a2f7d539d4999a5b6c",
+      "observed": "2027-01-01T07:01:31.538282+00:00",
+      "access": "unavailable"
+    },
+    "35482910": {
+      "searches": [
+        "s50-trie"
+      ],
+      "basis": "題名 withdrawn from therapy 指患者停止 D-penicillamine，改用 trientine 的回溯追蹤。",
+      "next_step": "不能據此判論文撤稿或二藥同用。另查同時暴露的研究。",
+      "response_sha256": "116b8e8f8e90df61ecfd0513b99606ee46514c2ae8d6c3586b9092d59d003df5",
+      "observed": "2027-01-01T07:02:04.539694+00:00",
+      "access": "unavailable"
+    },
+    "37920833": {
+      "searches": [
+        "s50-bet-effect",
+        "s50-bet-sele2"
+      ],
+      "basis": "一期 15 位健康人、非隨機固定時序。口服 betahistine 48 mg 的 AUC 0–240 分鐘平均值從 0.64 增至合用 selegiline 的 53.28 h·ng/mL，摘要與預覽數值一致。",
+      "next_step": "核對三個劑量及各期樣本、EudraCT 2019-002610-39、製劑及殘留效應。只支持暴露變化，不挪用撤稿研究的療效。",
+      "response_sha256": "dd2e2ebde47dcb786f72b745eec98fe72a99b9a7987e43938a2d068850230219",
+      "observed": "2027-01-01T06:59:10.088531+00:00",
+      "access": "preview"
+    },
+    "26839321": {
+      "searches": [
+        "s50-bet",
+        "s50-bet-ola",
+        "s50-bet-effect"
+      ],
+      "basis": "48 名健康女性隨機分派。Olanzapine 使用期間 betahistine 組與安慰劑組平均增重 1.24 和 1.93 kg，P＝0.049。",
+      "next_step": "查分組完成數、給藥時序和睡意分數。不可外推精神疾病患者。",
+      "response_sha256": "fd2006e4714eefeddbea35a9edfa1337ae2c647b57ae625fdee1b85086269efb",
+      "observed": "2027-01-01T06:59:36.219759+00:00",
+      "access": "unavailable"
+    },
+    "30382354": {
+      "searches": [
+        "s50-bet",
+        "s50-bet-ola"
+      ],
+      "basis": "51 名患者。Olanzapine 或 clozapine 子群 26 人，體重結果未分開兩藥。",
+      "next_step": "要求逐藥分層估計，不能拆成兩個夥伴。",
+      "response_sha256": "9de12fab71e84db24151629a94b73c6987da865e9e3d4b93a2200f0fbce18251",
+      "observed": "2027-01-01T06:59:43.448677+00:00",
+      "access": "notice"
+    },
+    "23239133": {
+      "searches": [
+        "s50-bet",
+        "s50-bet-ola"
+      ],
+      "basis": "Olanzapine 背景下同時給予 reboxetine 與 betahistine，對照安慰劑。",
+      "next_step": "不能分離兩藥各自效果。另查單一變項研究。",
+      "response_sha256": "41be02058dbf6e004217d5db4835bb72dc975ac9afe9a1d8837f6a405fedebd7",
+      "observed": "2027-01-01T06:59:55.549562+00:00",
+      "access": "unavailable"
+    },
+    "15729086": {
+      "searches": [
+        "s50-bet",
+        "s50-bet-ola",
+        "s50-bet-effect"
+      ],
+      "basis": "初次發病三人合用 betahistine 和 olanzapine 六週後皆增重，缺對照。",
+      "next_step": "絕對增重不等於相對安慰劑差值，與 26839321 分開。",
+      "response_sha256": "8a533390ddc2c8dc8acb784ebb30fdde398f80ece411d9ecc9cbfd54cffea5f8",
+      "observed": "2027-01-01T07:00:01.975870+00:00",
+      "access": "notice"
+    },
+    "28674307": {
+      "searches": [
+        "s50-teic-int",
+        "s50-teic-inr"
+      ],
+      "basis": "回溯 49 人，warfarin 合用 teicoplanin 18 人，合用 vancomycin 31 人。PT-INR 升幅分別 80.9% 和 30.6%。",
+      "next_step": "查 9407741 反向標題。追抗凝劑調量與感染嚴重度，白蛋白置換僅為機制假說。",
+      "response_sha256": "7884c54f9d880716ef88c2e9d8bdada83062ee3640e554d5f0386410b855e076",
+      "observed": "2027-01-01T07:00:09.610860+00:00",
+      "access": "notice"
+    },
+    "9407741": {
+      "searches": [
+        "s50-teic-inr"
+      ],
+      "basis": "Teicoplanin 引起 warfarin 抗性的病例來函，缺摘要。",
+      "next_step": "與 28674307 的方向疑有差異。需取得原始時序、停藥及 INR 變化，不能由題名判定衝突已確認。",
+      "response_sha256": "b41791c098a82395440f8ed4712c3aafc45e9b6bfcc6d4f6618cd1b549bdf63e",
+      "observed": "2027-01-01T07:00:11.067389+00:00",
+      "access": "unavailable"
+    },
+    "1833514": {
+      "searches": [
+        "s50-teic-inr"
+      ],
+      "basis": "Teicoplanin 與口服降糖藥或 warfarin 試驗為大鼠研究。",
+      "next_step": "不外推人體，與 8459261 核對是否為同一批動物。",
+      "response_sha256": "31d8b468853f1236340ea6f9e16ac49323d733829efcd2ad381ee46f426d3e7c",
+      "observed": "2027-01-01T07:00:37.339492+00:00",
+      "access": "unavailable"
+    },
+    "8459261": {
+      "searches": [
+        "s50-teic-inr"
+      ],
+      "basis": "降糖藥及 warfarin 部分使用大鼠，aminophylline 部分使用兔。",
+      "next_step": "不可列為人體無影響研究。另追人體藥動或藥效。",
+      "response_sha256": "145d9700aa57bb85ab65bcdfd0dd6174283c014563fd975bb0c832b4f60df502",
+      "observed": "2027-01-01T07:01:20.038745+00:00",
+      "access": "unavailable"
+    }
+  }
+}

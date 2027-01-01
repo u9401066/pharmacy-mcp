@@ -1823,3 +1823,22 @@ d=docs/architecture/atc3
 python scripts/atc3_reading_batch.py "$d/sweep-114-s48b.json" "$d/sweep-114-s49b.json" "$d/reading-changes-s49b.json" .cache/atc3 --review "$d/s49-reading-review.json" > reading-replay.json
 diff "$d/s49-reading-review.json" reading-replay.json
 ```
+
+<a id="s50-status"></a>
+## s50 出版狀態與精確 PMID 補查
+
+[66 組收件](architecture/atc3/s50-receipts.json)包含 1,081 筆結果、1,006 個 PMID。三組零命中。[隔離三次收件](architecture/atc3/s50-intake.json)包括一次查詢警告和兩次不完整頁，帶警告的一組另有有效替代。[本批三筆標記](architecture/atc3/s50-status.json)先逐筆暫停。
+
+- [29532287](https://pubmed.ncbi.nlm.nih.gov/29532287/) 已撤稿，保留 [32189109](https://pubmed.ncbi.nlm.nih.gov/32189109/) 公告。獨立的 [37920833](https://pubmed.ncbi.nlm.nih.gov/37920833/) 只描述人體暴露變化，不沿用撤稿論文的眩暈療效。
+- 生長激素研究 [17339748](https://pubmed.ncbi.nlm.nih.gov/17339748/) 亦標撤稿。另篇 [35482910](https://pubmed.ncbi.nlm.nih.gov/35482910/) 題名描述患者停藥，沒有因此標成撤稿。
+- [13 篇核讀紀錄](architecture/atc3/s50-access.json)含一篇預覽、五份提示與七份未取得。Teicoplanin 與 warfarin 的 49 人回溯研究和一封只有題名的病例來函方向可能不同。先追個案數值，不由題名判定衝突。兩篇動物資料均不計入人體研究。
+
+併入歷次收件後，[954/1,049](architecture/atc3/s50-status-history.json) 篇圖譜研究可回查。把缺少的 95 個 PMID 分成[五次精確查詢](architecture/atc3/s50index-receipts.json)，[摘要雜湊全部一致](architecture/atc3/s50index-intake.json)。[補查後](architecture/atc3/s50-status-complete.json)共 2,506 次不同檢索、21,063 個 PMID。31 篇撤稿、1 份撤稿公告、2 份勘誤、5 個題名待核。圖譜 1,049 篇均有收件，沒有直接命中這 39 個 PMID。不同收件時間的標記取聯集，沒有展開所有公告和原文的關係，亦不能排除後續異動。出版狀態核對不增加研究夥伴。
+
+```sh
+c=.cache/atc3
+d=docs/architecture/atc3
+python scripts/atc3_publication_status.py "$c" "$d/s50-receipts.json" --sweep "$d/sweep-114-s49b.json" --plan-missing s50 > missing-plan.json
+python scripts/atc3_publication_status.py "$c" "$d/s50-receipts.json" "$d/s50index-receipts.json" --sweep "$d/sweep-114-s49b.json" > status-replay.json
+diff "$d/s50-status-complete.json" status-replay.json
+```

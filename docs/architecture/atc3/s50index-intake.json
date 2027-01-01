@@ -1,0 +1,2070 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s50-index-1": "1079a73a3bddcf8713fcea2bc0b41a163b86a1b8d5828e582f854bd458a9dc61",
+    "s50-index-2": "56d0362563a70613b08449b5097441dd2daf7828130eecd094e6dacceab8ba0d",
+    "s50-index-3": "2a78fe3dbc91b349934be86bd63617d4b387b663597e9b6815c708c97a2336e8",
+    "s50-index-4": "3665aa3661fc89726dbb2a7f5fe3fb3ca14db87bc1f36f1cd1e0e903449e9374",
+    "s50-index-5": "0993b689d08db3afface0109f211c9b1077de6d2405bb9ef9888b99f8abbf289"
+  },
+  "excluded": {},
+  "prior_studies": {
+    "through": "20270101-s49b",
+    "snapshot": "4e0d56def5c44571dd16f38176691641d4399b5928e9c52545c862ed251647fd",
+    "matches": {
+      "11873000": {
+        "abstract_sha256": "dfc3db49647b076a703fd4b338badf2a0fae0056b7741147fe79c05c26350ebd",
+        "arms": [
+          {
+            "pair": [
+              "ritonavir",
+              "simvastatin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "dfc3db49647b076a703fd4b338badf2a0fae0056b7741147fe79c05c26350ebd",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "12362931": {
+        "abstract_sha256": "41cccd47d059e7a9e3907447795a9f93cdcccc6d3b601048368a4883649e74e8",
+        "arms": [
+          {
+            "pair": [
+              "clarithromycin",
+              "digoxin"
+            ],
+            "signals": [
+              "context_difference"
+            ]
+          },
+          {
+            "pair": [
+              "digoxin",
+              "erythromycin"
+            ],
+            "signals": [
+              "context_difference"
+            ]
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "41cccd47d059e7a9e3907447795a9f93cdcccc6d3b601048368a4883649e74e8",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "11185636": {
+        "abstract_sha256": "fff27d11b73f31a213fe8c0fd5f5012bdc5808c6ac00a3cb49dddbdf82fa7229",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "telmisartan"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "fff27d11b73f31a213fe8c0fd5f5012bdc5808c6ac00a3cb49dddbdf82fa7229",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "12848773": {
+        "abstract_sha256": "ab2855e2ed320d2a0b8c087194d2299c4a8f3e1bd86f9193ddc9d516b3237c44",
+        "arms": [
+          {
+            "pair": [
+              "clarithromycin",
+              "digoxin"
+            ],
+            "signals": [
+              "context_difference"
+            ]
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "ab2855e2ed320d2a0b8c087194d2299c4a8f3e1bd86f9193ddc9d516b3237c44",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "16397290": {
+        "abstract_sha256": "69757d0a04bebf5e7864a18aa60c0604cee8ad23ef2944b8ce2909948958eafc",
+        "arms": [
+          {
+            "pair": [
+              "aspirin",
+              "chlorzoxazone"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "69757d0a04bebf5e7864a18aa60c0604cee8ad23ef2944b8ce2909948958eafc",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "10741630": {
+        "abstract_sha256": "a469d890368e9c00243bda6ad5c969ab556298128c522fbfb5c2e552450f6e5e",
+        "arms": [
+          {
+            "pair": [
+              "diltiazem",
+              "simvastatin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "a469d890368e9c00243bda6ad5c969ab556298128c522fbfb5c2e552450f6e5e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "12719782": {
+        "abstract_sha256": "007b640c9a5e759acd9a05b5223f01f2427acf86e78b7c10566582499f1aec68",
+        "arms": [
+          {
+            "pair": [
+              "clopidogrel",
+              "warfarin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "007b640c9a5e759acd9a05b5223f01f2427acf86e78b7c10566582499f1aec68",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "12908854": {
+        "abstract_sha256": "2f2ad4247580f57fe75eb8b23cfb2f606e8e050e30a40ef481128c9e28cdb022",
+        "arms": [
+          {
+            "pair": [
+              "caffeine",
+              "ciprofloxacin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "2f2ad4247580f57fe75eb8b23cfb2f606e8e050e30a40ef481128c9e28cdb022",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "10631627": {
+        "abstract_sha256": "537cc9158d5b81f79d4b62e97f6f44c22887c274ffd5323cd2a41624180453d1",
+        "arms": [
+          {
+            "pair": [
+              "atorvastatin",
+              "digoxin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "537cc9158d5b81f79d4b62e97f6f44c22887c274ffd5323cd2a41624180453d1",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "15778423": {
+        "abstract_sha256": "9c96597552ea5431959189f1214b2232198b0747891042e3cd9ab17babeb9394",
+        "arms": [
+          {
+            "pair": [
+              "diltiazem",
+              "ranolazine"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "ketoconazole",
+              "ranolazine"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "ranolazine",
+              "simvastatin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "9c96597552ea5431959189f1214b2232198b0747891042e3cd9ab17babeb9394",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "11709322": {
+        "abstract_sha256": "a313bcd92bb80f3c1231e63f344fa1d4ff0d10a5c023caa1e34f762dd2417fc4",
+        "arms": [
+          {
+            "pair": [
+              "atorvastatin",
+              "nelfinavir"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "nelfinavir",
+              "simvastatin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "a313bcd92bb80f3c1231e63f344fa1d4ff0d10a5c023caa1e34f762dd2417fc4",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "11465417": {
+        "abstract_sha256": "f27c83a6a821e691ac7bc1adf8292c7c860ae3e468f2b84e5d4a756fd6bf4b03",
+        "arms": [
+          {
+            "pair": [
+              "itraconazole",
+              "simvastatin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "f27c83a6a821e691ac7bc1adf8292c7c860ae3e468f2b84e5d4a756fd6bf4b03",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "10952477": {
+        "abstract_sha256": "9b7ae67da08b165fc35aeb55de0aa42e5cdb9c2df5618c12e4df90989536a7d0",
+        "arms": [
+          {
+            "pair": [
+              "fluconazole",
+              "fluvastatin"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "fluconazole",
+              "pravastatin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "9b7ae67da08b165fc35aeb55de0aa42e5cdb9c2df5618c12e4df90989536a7d0",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "15752384": {
+        "abstract_sha256": "6a5e46f1eadb36e41f1e0ae618b24eedb837c119620bd6eaa418598a817e8b06",
+        "arms": [
+          {
+            "pair": [
+              "acetaminophen",
+              "warfarin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "6a5e46f1eadb36e41f1e0ae618b24eedb837c119620bd6eaa418598a817e8b06",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "16133549": {
+        "abstract_sha256": "7515558e36c5e6783a1c1a6fc7ec53da36493b543d93610f63f3aaf0f9b2b4d2",
+        "arms": [
+          {
+            "pair": [
+              "rosuvastatin",
+              "warfarin"
+            ],
+            "signals": [
+              "discordant_results"
+            ]
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "7515558e36c5e6783a1c1a6fc7ec53da36493b543d93610f63f3aaf0f9b2b4d2",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "10976543": {
+        "abstract_sha256": "53a389919558256fa174dd656d0a22d691f8edc90d999d4834c2402c2e0c7fec",
+        "arms": [
+          {
+            "pair": [
+              "gemfibrozil",
+              "simvastatin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "53a389919558256fa174dd656d0a22d691f8edc90d999d4834c2402c2e0c7fec",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "15229466": {
+        "abstract_sha256": "a283b01851454b52433ee7e425e7d6ad8879cdde38928303d1115a0de75ad7b2",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "ritonavir"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "a283b01851454b52433ee7e425e7d6ad8879cdde38928303d1115a0de75ad7b2",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "16027403": {
+        "abstract_sha256": "f90ea5478a51943fc200fdb1d8d4e483449cfa4533986d3b7e2be4d457c9634b",
+        "arms": [
+          {
+            "pair": [
+              "rosuvastatin",
+              "warfarin"
+            ],
+            "signals": [
+              "discordant_results"
+            ]
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "f90ea5478a51943fc200fdb1d8d4e483449cfa4533986d3b7e2be4d457c9634b",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "1319876": {
+        "abstract_sha256": "588ceba8c3e4acd25cc0b1e330a1c7204129f9c98fc9c8d319b819a5ca5b339e",
+        "arms": [
+          {
+            "pair": [
+              "caffeine",
+              "ciprofloxacin"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "caffeine",
+              "temafloxacin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "588ceba8c3e4acd25cc0b1e330a1c7204129f9c98fc9c8d319b819a5ca5b339e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "10516882": {
+        "abstract_sha256": "e6e15bbf4305544048fa619efb28426a28361c6410afb8a1ff97a919a7193420",
+        "arms": [
+          {
+            "pair": [
+              "ketoconazole",
+              "simvastatin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-1": {
+            "abstract_sha256": "e6e15bbf4305544048fa619efb28426a28361c6410afb8a1ff97a919a7193420",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "17461702": {
+        "abstract_sha256": "9e2038bd156837b20a65c0a3b53cbbd8534a636c3586faf56953d36072ef8c8f",
+        "arms": [
+          {
+            "pair": [
+              "acetaminophen",
+              "warfarin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "9e2038bd156837b20a65c0a3b53cbbd8534a636c3586faf56953d36072ef8c8f",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20350051": {
+        "abstract_sha256": "09a116698aec1580049c2963deda6d7a1d4fab78a5a21c7081ceb0bb167648d4",
+        "arms": [
+          {
+            "pair": [
+              "glycyrrhizin",
+              "omeprazole"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "09a116698aec1580049c2963deda6d7a1d4fab78a5a21c7081ceb0bb167648d4",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20724802": {
+        "abstract_sha256": "cb5c1a21855756b68cf6c382f45d0dcc92df9bf3bdcdbbfcaab95fa914bac736",
+        "arms": [
+          {
+            "pair": [
+              "clarithromycin",
+              "digoxin"
+            ],
+            "signals": [
+              "context_difference"
+            ]
+          },
+          {
+            "pair": [
+              "digoxin",
+              "erythromycin"
+            ],
+            "signals": [
+              "context_difference"
+            ]
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "cb5c1a21855756b68cf6c382f45d0dcc92df9bf3bdcdbbfcaab95fa914bac736",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "21840651": {
+        "abstract_sha256": "4638d55244f1f15a068506d8a52d1fc4dc507b6887054964a2886bfd77282d65",
+        "arms": [
+          {
+            "pair": [
+              "carisoprodol",
+              "oxycodone"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "4638d55244f1f15a068506d8a52d1fc4dc507b6887054964a2886bfd77282d65",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "21544077": {
+        "abstract_sha256": "fbb67ea6da17e8ce0817efdf859ef1d094cee366e73f6609a81e2aa71c381e81",
+        "arms": [
+          {
+            "pair": [
+              "metformin",
+              "pyrimethamine"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "fbb67ea6da17e8ce0817efdf859ef1d094cee366e73f6609a81e2aa71c381e81",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20837828": {
+        "abstract_sha256": "46ae0bb3775a35aa0b2c4114f26aae2a2fad684bfe9ee888352ff2f720ad8107",
+        "arms": [
+          {
+            "pair": [
+              "clopidogrel",
+              "warfarin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "46ae0bb3775a35aa0b2c4114f26aae2a2fad684bfe9ee888352ff2f720ad8107",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "21696537": {
+        "abstract_sha256": "c1201b878cfd3010d0a3694c3b97c3830e72ab3b603a281949a2be6b9c172966",
+        "arms": [
+          {
+            "pair": [
+              "clopidogrel",
+              "esomeprazole"
+            ],
+            "signals": [
+              "discordant_results"
+            ]
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "c1201b878cfd3010d0a3694c3b97c3830e72ab3b603a281949a2be6b9c172966",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "22093203": {
+        "abstract_sha256": "be080ce5be13910492890f366f961806c8efeb775d9e5001902d15e74ce66cd5",
+        "arms": [
+          {
+            "pair": [
+              "clopidogrel",
+              "esomeprazole"
+            ],
+            "signals": [
+              "discordant_results"
+            ]
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "be080ce5be13910492890f366f961806c8efeb775d9e5001902d15e74ce66cd5",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "2007320": {
+        "abstract_sha256": "506235896f323ef0f469788495eccf685d7d78a7c83010a81ff96a0bdc043e77",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "verapamil"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "506235896f323ef0f469788495eccf685d7d78a7c83010a81ff96a0bdc043e77",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20197013": {
+        "abstract_sha256": "e19fe4a5cfc8265560e21db205e30b08774c9f6077cb01c36a3bf10966db0008",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "saquinavir"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "e19fe4a5cfc8265560e21db205e30b08774c9f6077cb01c36a3bf10966db0008",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20492465": {
+        "abstract_sha256": "6b6f76152bd4c9a510e2449a42544dafdfd0ac377701ef3098ba302a90ea5366",
+        "arms": [
+          {
+            "pair": [
+              "clopidogrel",
+              "rifampin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "6b6f76152bd4c9a510e2449a42544dafdfd0ac377701ef3098ba302a90ea5366",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "21191575": {
+        "abstract_sha256": "33eb1890f0013fa319898e4c918af78959d74c855dfb748da4fadc9e9362c19d",
+        "arms": [
+          {
+            "pair": [
+              "acetaminophen",
+              "warfarin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "33eb1890f0013fa319898e4c918af78959d74c855dfb748da4fadc9e9362c19d",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "18206732": {
+        "abstract_sha256": "df3b4307ac662c83f7f0e72720efde2c19c637b6a9906ff99322ec80bd65c639",
+        "arms": [
+          {
+            "pair": [
+              "clopidogrel",
+              "omeprazole"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "df3b4307ac662c83f7f0e72720efde2c19c637b6a9906ff99322ec80bd65c639",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "1711623": {
+        "abstract_sha256": "ab728a7344fa243120bd99f069607726d3bd1606a75492007e7bf0005dd71294",
+        "arms": [
+          {
+            "pair": [
+              "captopril",
+              "digoxin"
+            ],
+            "signals": [
+              "discordant_results"
+            ]
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "ab728a7344fa243120bd99f069607726d3bd1606a75492007e7bf0005dd71294",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "2015162": {
+        "abstract_sha256": "ff7dc25095c51c246b8f61b1816c50397533356016c670aa74938e0c71a23e84",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "indomethacin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "ff7dc25095c51c246b8f61b1816c50397533356016c670aa74938e0c71a23e84",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "1970265": {
+        "abstract_sha256": "ebaea7f4a720fc8a026ab2da25a7421cb95e2abc1c089f10992b3adcf976e0f0",
+        "arms": [
+          {
+            "pair": [
+              "carvedilol",
+              "digoxin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "ebaea7f4a720fc8a026ab2da25a7421cb95e2abc1c089f10992b3adcf976e0f0",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20393696": {
+        "abstract_sha256": "70963dac8586a48ff4301cde4f1497ecb2b0c3a9975b728cc5c491513d1c79e9",
+        "arms": [
+          {
+            "pair": [
+              "glycyrrhizin",
+              "midazolam"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "70963dac8586a48ff4301cde4f1497ecb2b0c3a9975b728cc5c491513d1c79e9",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "16580903": {
+        "abstract_sha256": "12c88f05648f4f6bc5a9dad73665879d9120e4787d9b86d200e338a8cedf82a1",
+        "arms": [
+          {
+            "pair": [
+              "ketoconazole",
+              "simvastatin"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "midazolam",
+              "rifampin"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "rifampin",
+              "simvastatin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "12c88f05648f4f6bc5a9dad73665879d9120e4787d9b86d200e338a8cedf82a1",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "16537817": {
+        "abstract_sha256": "51004a12036ddd89bc8d2fb9ae6b229d65ff5f239e0f71891d11946b6ef8c9cb",
+        "arms": [
+          {
+            "pair": [
+              "amiodarone",
+              "simvastatin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "51004a12036ddd89bc8d2fb9ae6b229d65ff5f239e0f71891d11946b6ef8c9cb",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "20966146": {
+        "abstract_sha256": "60ee7e216ab8b90efdbb2a28bc94a639a1c4436b20288dedc22dfb5e425c53b6",
+        "arms": [
+          {
+            "pair": [
+              "ranolazine",
+              "simvastatin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-2": {
+            "abstract_sha256": "60ee7e216ab8b90efdbb2a28bc94a639a1c4436b20288dedc22dfb5e425c53b6",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26974526": {
+        "abstract_sha256": "1df62239cb6348f4d98c0102ec8102622d3f58895ce6f9b291c8feb08aca4c64",
+        "arms": [
+          {
+            "pair": [
+              "dolutegravir",
+              "metformin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "1df62239cb6348f4d98c0102ec8102622d3f58895ce6f9b291c8feb08aca4c64",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "22176629": {
+        "abstract_sha256": "ba5c2b25dbc01ffc56b5744ccae6aeca9fc7c1714d6865f6e911cd36606b69f0",
+        "arms": [
+          {
+            "pair": [
+              "posaconazole",
+              "simvastatin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "ba5c2b25dbc01ffc56b5744ccae6aeca9fc7c1714d6865f6e911cd36606b69f0",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "25883814": {
+        "abstract_sha256": "54c4e7ce6da31e3d169aed635bf5cbb7a46133fb1645c38cc30e9adc7bb265b5",
+        "arms": [
+          {
+            "pair": [
+              "amlodipine",
+              "simvastatin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "54c4e7ce6da31e3d169aed635bf5cbb7a46133fb1645c38cc30e9adc7bb265b5",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "26549402": {
+        "abstract_sha256": "99a08515bb586a660552def44a880cc8c8dd4e4c8dc5ed19fa3148b97470e25e",
+        "arms": [
+          {
+            "pair": [
+              "clopidogrel",
+              "esomeprazole"
+            ],
+            "signals": [
+              "discordant_results"
+            ]
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "99a08515bb586a660552def44a880cc8c8dd4e4c8dc5ed19fa3148b97470e25e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "22149769": {
+        "abstract_sha256": "2efd16afe80810ede2145aab9a60d2ba6c3ba0fe5044ef4e1e2f73768fbc071e",
+        "arms": [
+          {
+            "pair": [
+              "rosuvastatin",
+              "warfarin"
+            ],
+            "signals": [
+              "discordant_results"
+            ]
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "2efd16afe80810ede2145aab9a60d2ba6c3ba0fe5044ef4e1e2f73768fbc071e",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "25117183": {
+        "abstract_sha256": "bb21adce9e66eb24862eae8ca8256db044b2b508d2b8220ccbd5164ae42d62a9",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "vandetanib"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "metformin",
+              "vandetanib"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "midazolam",
+              "vandetanib"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "bb21adce9e66eb24862eae8ca8256db044b2b508d2b8220ccbd5164ae42d62a9",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "24144788": {
+        "abstract_sha256": "a58a78004fce14e82e7193bd212048f9276236ba3c3f7000c6e530f88f4f6729",
+        "arms": [
+          {
+            "pair": [
+              "apixaban",
+              "aspirin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "a58a78004fce14e82e7193bd212048f9276236ba3c3f7000c6e530f88f4f6729",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "22398784": {
+        "abstract_sha256": "6b0810e92945b6a8a4e22aa29cd995289e1e6402dc3a76a57b495fa3d80b402f",
+        "arms": [
+          {
+            "pair": [
+              "apixaban",
+              "enoxaparin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "6b0810e92945b6a8a4e22aa29cd995289e1e6402dc3a76a57b495fa3d80b402f",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "23474843": {
+        "abstract_sha256": "fc194265dae0d06a385ec5f02dbb704594701a01f57eb64eddfdecee1ef24550",
+        "arms": [
+          {
+            "pair": [
+              "clopidogrel",
+              "esomeprazole"
+            ],
+            "signals": [
+              "discordant_results"
+            ]
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "fc194265dae0d06a385ec5f02dbb704594701a01f57eb64eddfdecee1ef24550",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "24971633": {
+        "abstract_sha256": "dc79d389a7ea3f6954ec822815d387597e7349cd0a5d88a12efea48f5348b9a5",
+        "arms": [
+          {
+            "pair": [
+              "clopidogrel",
+              "repaglinide"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "dc79d389a7ea3f6954ec822815d387597e7349cd0a5d88a12efea48f5348b9a5",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "2438499": {
+        "abstract_sha256": "0f324a8348d33ade370d2e0db00001e837490937acb1b3695902831a3e29763b",
+        "arms": [
+          {
+            "pair": [
+              "amiodarone",
+              "digoxin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "0f324a8348d33ade370d2e0db00001e837490937acb1b3695902831a3e29763b",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "23529734": {
+        "abstract_sha256": "e9045974134ab4463be7fff78d554e051c99d7f247e595eeecd0085b122f0579",
+        "arms": [
+          {
+            "pair": [
+              "atorvastatin",
+              "boceprevir"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "boceprevir",
+              "pravastatin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "e9045974134ab4463be7fff78d554e051c99d7f247e595eeecd0085b122f0579",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "24026623": {
+        "abstract_sha256": "306232fbf68f06798cff96f9e6312b67d6640aaa56017e9cf04fe0dcbac9b947",
+        "arms": [
+          {
+            "pair": [
+              "metformin",
+              "vandetanib"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "306232fbf68f06798cff96f9e6312b67d6640aaa56017e9cf04fe0dcbac9b947",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "25891840": {
+        "abstract_sha256": "05ff288af28a62f606da1eae48f381a21d42f41f610066fd6329724d64403a24",
+        "arms": [
+          {
+            "pair": [
+              "clopidogrel",
+              "esomeprazole"
+            ],
+            "signals": [
+              "discordant_results"
+            ]
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "05ff288af28a62f606da1eae48f381a21d42f41f610066fd6329724d64403a24",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "2562844": {
+        "abstract_sha256": "7e6bcc598fd926261b36e950cddc5449510fe0fa2f969769601ceff9d582ad02",
+        "arms": [
+          {
+            "pair": [
+              "captopril",
+              "digoxin"
+            ],
+            "signals": [
+              "discordant_results"
+            ]
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "7e6bcc598fd926261b36e950cddc5449510fe0fa2f969769601ceff9d582ad02",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "24927617": {
+        "abstract_sha256": "e44ea8b66fdaf60cf4ea246daebf6d4e1eb32f112c998aa1a1816d9177a5a9da",
+        "arms": [
+          {
+            "pair": [
+              "simvastatin",
+              "telaprevir"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "e44ea8b66fdaf60cf4ea246daebf6d4e1eb32f112c998aa1a1816d9177a5a9da",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "22162542": {
+        "abstract_sha256": "3098b03fd0fc77098b69173322d5109d4855feac8ffda66a3b435b707980680d",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "telaprevir"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "midazolam",
+              "telaprevir"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "3098b03fd0fc77098b69173322d5109d4855feac8ffda66a3b435b707980680d",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "23305245": {
+        "abstract_sha256": "4dbef9aad5485dccc22669abd40781b22ef69bc01adee1744f3f6956530b1f14",
+        "arms": [
+          {
+            "pair": [
+              "metformin",
+              "trimethoprim"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "4dbef9aad5485dccc22669abd40781b22ef69bc01adee1744f3f6956530b1f14",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "25378467": {
+        "abstract_sha256": "852b0d864ba6db5483c24d28cbb7944139553e59a367384862bc13fce12462d4",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "dronedarone"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "852b0d864ba6db5483c24d28cbb7944139553e59a367384862bc13fce12462d4",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "24315907": {
+        "abstract_sha256": "ed16f9ee89a108dcddbaf94bb1dc6a0e1ce62e602dcf1edd62c0847b50af5817",
+        "arms": [
+          {
+            "pair": [
+              "clopidogrel",
+              "morphine"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-3": {
+            "abstract_sha256": "ed16f9ee89a108dcddbaf94bb1dc6a0e1ce62e602dcf1edd62c0847b50af5817",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "31660706": {
+        "abstract_sha256": "4636015ebe6991a736674be0bd069f02e2dde99d3aea9f1ce504c2e6ef1f123a",
+        "arms": [
+          {
+            "pair": [
+              "clopidogrel",
+              "esomeprazole"
+            ],
+            "signals": [
+              "discordant_results"
+            ]
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "4636015ebe6991a736674be0bd069f02e2dde99d3aea9f1ce504c2e6ef1f123a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "27128216": {
+        "abstract_sha256": "b0873e0a02cff4f9d10a0617018bcf3b53cecdce9d96e8e92870d586bd6a4713",
+        "arms": [
+          {
+            "pair": [
+              "metformin",
+              "ranolazine"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "b0873e0a02cff4f9d10a0617018bcf3b53cecdce9d96e8e92870d586bd6a4713",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "31104262": {
+        "abstract_sha256": "9cca77e8cc6efb837c866c22d90d79d3c5543b5d8fa47f0ddd817d1e7f1bcc20",
+        "arms": [
+          {
+            "pair": [
+              "apixaban",
+              "heparin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "9cca77e8cc6efb837c866c22d90d79d3c5543b5d8fa47f0ddd817d1e7f1bcc20",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "36328482": {
+        "abstract_sha256": "c74eae627b2de893b80b548fb5082e7ae6529c85190350dd20debfdd6b97fcd6",
+        "arms": [
+          {
+            "pair": [
+              "alprazolam",
+              "glycyrrhiza glabra extract (low glycyrrhizic acid)"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "caffeine",
+              "glycyrrhiza glabra extract (low glycyrrhizic acid)"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "dextromethorphan",
+              "glycyrrhiza glabra extract (low glycyrrhizic acid)"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "glycyrrhiza glabra extract (low glycyrrhizic acid)",
+              "tolbutamide"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "c74eae627b2de893b80b548fb5082e7ae6529c85190350dd20debfdd6b97fcd6",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "29716858": {
+        "abstract_sha256": "127a08b72e774bb14ec8f0d1d968cb414f491870a257f40d6d480e8332b400d6",
+        "arms": [
+          {
+            "pair": [
+              "clarithromycin",
+              "simvastatin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "127a08b72e774bb14ec8f0d1d968cb414f491870a257f40d6d480e8332b400d6",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "35224414": {
+        "abstract_sha256": "60294b31962c314acd03748a84522a9ff9a13867f788df846bc0e5ac2816a713",
+        "arms": [
+          {
+            "pair": [
+              "apixaban",
+              "phenytoin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "60294b31962c314acd03748a84522a9ff9a13867f788df846bc0e5ac2816a713",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "32959922": {
+        "abstract_sha256": "b15ce675ec1180b95c03213dde99f8ab41093aec2aab1d80d0f7a3e1609575b7",
+        "arms": [
+          {
+            "pair": [
+              "rivaroxaban",
+              "st. john's wort"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "b15ce675ec1180b95c03213dde99f8ab41093aec2aab1d80d0f7a3e1609575b7",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "28735423": {
+        "abstract_sha256": "100165e00d8464611e8cd53208967e53f311d49323fc5dc2849f6a0fe891b97f",
+        "arms": [
+          {
+            "pair": [
+              "apixaban",
+              "heparin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "100165e00d8464611e8cd53208967e53f311d49323fc5dc2849f6a0fe891b97f",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "32528566": {
+        "abstract_sha256": "095bb55af1710685f7ed86967092956feb921259a8104fab411d6fd2517b2340",
+        "arms": [
+          {
+            "pair": [
+              "apixaban",
+              "heparin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "095bb55af1710685f7ed86967092956feb921259a8104fab411d6fd2517b2340",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "34273071": {
+        "abstract_sha256": "49b7b14c82c05986398bfaa0e288380cc596fe324d25b6b94d49147b0dda868c",
+        "arms": [
+          {
+            "pair": [
+              "apixaban",
+              "fluconazole"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "apixaban",
+              "isavuconazole"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "apixaban",
+              "itraconazole"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "apixaban",
+              "ketoconazole"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "apixaban",
+              "posaconazole"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "apixaban",
+              "voriconazole"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "edoxaban",
+              "fluconazole"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "edoxaban",
+              "isavuconazole"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "edoxaban",
+              "itraconazole"
+            ],
+            "signals": [
+              "source_discrepancy"
+            ]
+          },
+          {
+            "pair": [
+              "edoxaban",
+              "ketoconazole"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "edoxaban",
+              "posaconazole"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "edoxaban",
+              "voriconazole"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "fluconazole",
+              "rivaroxaban"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "isavuconazole",
+              "rivaroxaban"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "itraconazole",
+              "rivaroxaban"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "ketoconazole",
+              "rivaroxaban"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "posaconazole",
+              "rivaroxaban"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "rivaroxaban",
+              "voriconazole"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "49b7b14c82c05986398bfaa0e288380cc596fe324d25b6b94d49147b0dda868c",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "2800579": {
+        "abstract_sha256": "b14891d87518b44e0db4521e60a913aa6ffcd850d1bf47a5e03b61ddb94250be",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "erythromycin"
+            ],
+            "signals": [
+              "context_difference"
+            ]
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "b14891d87518b44e0db4521e60a913aa6ffcd850d1bf47a5e03b61ddb94250be",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "28971610": {
+        "abstract_sha256": "c32a053230454bc4b6d01316e97e00db4c07c3c83e8a764ee50ab4802bbdf99c",
+        "arms": [
+          {
+            "pair": [
+              "cimetidine",
+              "metformin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "c32a053230454bc4b6d01316e97e00db4c07c3c83e8a764ee50ab4802bbdf99c",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "32995729": {
+        "abstract_sha256": "6e27976fee54bcd72b9261e717d7f0f8c52978f50fe2d68d75e197503fc1ed26",
+        "arms": [
+          {
+            "pair": [
+              "apixaban",
+              "carbamazepine"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "6e27976fee54bcd72b9261e717d7f0f8c52978f50fe2d68d75e197503fc1ed26",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "29579168": {
+        "abstract_sha256": "34b421a55dccee7b38bf3b23bfd79572f629e6f1987c56fd5999800bec21d9e1",
+        "arms": [
+          {
+            "pair": [
+              "apixaban",
+              "heparin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "34b421a55dccee7b38bf3b23bfd79572f629e6f1987c56fd5999800bec21d9e1",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "36983237": {
+        "abstract_sha256": "9dcd9734f39b29c1432f353b94a6277e85a11b7b27ebe4e68312f62c88ada2b1",
+        "arms": [
+          {
+            "pair": [
+              "apixaban",
+              "heparin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "9dcd9734f39b29c1432f353b94a6277e85a11b7b27ebe4e68312f62c88ada2b1",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "3593625": {
+        "abstract_sha256": "b247a5970950d899f9430ff45dec0a73b532318896c466dadc73eca0d14d01b7",
+        "arms": [
+          {
+            "pair": [
+              "cimetidine",
+              "metformin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "b247a5970950d899f9430ff45dec0a73b532318896c466dadc73eca0d14d01b7",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "32533893": {
+        "abstract_sha256": "c155160d5f74f51126254854db60799346d122a83e221b6c6272726eac86fdc9",
+        "arms": [
+          {
+            "pair": [
+              "atorvastatin",
+              "warfarin"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "rosuvastatin",
+              "warfarin"
+            ],
+            "signals": [
+              "discordant_results"
+            ]
+          },
+          {
+            "pair": [
+              "simvastatin",
+              "warfarin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "c155160d5f74f51126254854db60799346d122a83e221b6c6272726eac86fdc9",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "27137717": {
+        "abstract_sha256": "e0585a9fdb12339dc6e858e39823c6f7194f80667ec011815b65000f29abe763",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "lapatinib"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "e0585a9fdb12339dc6e858e39823c6f7194f80667ec011815b65000f29abe763",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "2729942": {
+        "abstract_sha256": "050f7979341f66c9b3e9719eef629c9ac9e345643f1b59e5c6ff2270e6771145",
+        "arms": [
+          {
+            "pair": [
+              "caffeine",
+              "ciprofloxacin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "050f7979341f66c9b3e9719eef629c9ac9e345643f1b59e5c6ff2270e6771145",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "3480885": {
+        "abstract_sha256": "45847f47274619163f34509d80aac271192efb54f22ec81dc5c6499dfaed23d8",
+        "arms": [
+          {
+            "pair": [
+              "caffeine",
+              "ciprofloxacin"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "caffeine",
+              "enoxacin"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "caffeine",
+              "ofloxacin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-4": {
+            "abstract_sha256": "45847f47274619163f34509d80aac271192efb54f22ec81dc5c6499dfaed23d8",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "9542477": {
+        "abstract_sha256": "e3679f255e6db401c7bc868148a43e3aefdf7835194ddc9096e2b12e1fe3ed2b",
+        "arms": [
+          {
+            "pair": [
+              "itraconazole",
+              "simvastatin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-5": {
+            "abstract_sha256": "e3679f255e6db401c7bc868148a43e3aefdf7835194ddc9096e2b12e1fe3ed2b",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "3943268": {
+        "abstract_sha256": "c721b91d76d2547e5ed632abf46c8bd4c18012f904c990fd105b3303e4c217a9",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "nifedipine"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-5": {
+            "abstract_sha256": "c721b91d76d2547e5ed632abf46c8bd4c18012f904c990fd105b3303e4c217a9",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7408402": {
+        "abstract_sha256": "045cb781931984d9ca0d10d848f5919f2c9c8d189625f7ea56d8b8ccfb0f7507",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "quinine"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-5": {
+            "abstract_sha256": "045cb781931984d9ca0d10d848f5919f2c9c8d189625f7ea56d8b8ccfb0f7507",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "38803134": {
+        "abstract_sha256": "c9d23e38d80988d54725d66d721f78e008012bbae796522d784e25d73225b17a",
+        "arms": [
+          {
+            "pair": [
+              "apixaban",
+              "heparin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-5": {
+            "abstract_sha256": "c9d23e38d80988d54725d66d721f78e008012bbae796522d784e25d73225b17a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7818725": {
+        "abstract_sha256": "8dc8046719c3fc6944c7d5edb129b3a061d78079b9ee911de2a52c7434b8c28a",
+        "arms": [
+          {
+            "pair": [
+              "acarbose",
+              "metformin"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-5": {
+            "abstract_sha256": "8dc8046719c3fc6944c7d5edb129b3a061d78079b9ee911de2a52c7434b8c28a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "8852392": {
+        "abstract_sha256": "699d6d3775c61f615be5629d415f9fb1b30835bdec1dea619161308052fecac9",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "nefazodone"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-5": {
+            "abstract_sha256": "699d6d3775c61f615be5629d415f9fb1b30835bdec1dea619161308052fecac9",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "4031112": {
+        "abstract_sha256": "0fc20897c7463cc9b0d5f82899d5ee2da3ee3b1d327e1509863c46dabd4b27c9",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "propantheline"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-5": {
+            "abstract_sha256": "0fc20897c7463cc9b0d5f82899d5ee2da3ee3b1d327e1509863c46dabd4b27c9",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "38393578": {
+        "abstract_sha256": "c4d69bb2cb0cc139d9a55850da8d292108a8334d8b0f559c69b5509444a889a4",
+        "arms": [
+          {
+            "pair": [
+              "apixaban",
+              "ritonavir"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "edoxaban",
+              "ritonavir"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "ritonavir",
+              "rivaroxaban"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-5": {
+            "abstract_sha256": "c4d69bb2cb0cc139d9a55850da8d292108a8334d8b0f559c69b5509444a889a4",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "37251310": {
+        "abstract_sha256": "e57b891e9593d2d31fde15a9e705f94c54bea125548f11760782ad157bf38c47",
+        "arms": [
+          {
+            "pair": [
+              "atorvastatin",
+              "voriconazole"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-5": {
+            "abstract_sha256": "e57b891e9593d2d31fde15a9e705f94c54bea125548f11760782ad157bf38c47",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "40290437": {
+        "abstract_sha256": "8d714a39955bbcd0073d68d2660cb88d4449d16770ef4a8df3eaddeea285036a",
+        "arms": [
+          {
+            "pair": [
+              "apixaban",
+              "carbamazepine"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "carbamazepine",
+              "edoxaban"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "carbamazepine",
+              "rivaroxaban"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-5": {
+            "abstract_sha256": "8d714a39955bbcd0073d68d2660cb88d4449d16770ef4a8df3eaddeea285036a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7971502": {
+        "abstract_sha256": "8d8f137dcdc1469c82b2a569879f6ae87fbebc4f2885d0cb47aad4f8972e0a28",
+        "arms": [
+          {
+            "pair": [
+              "captopril",
+              "digoxin"
+            ],
+            "signals": [
+              "discordant_results"
+            ]
+          }
+        ],
+        "captures": {
+          "s50-index-5": {
+            "abstract_sha256": "8d8f137dcdc1469c82b2a569879f6ae87fbebc4f2885d0cb47aad4f8972e0a28",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "6437842": {
+        "abstract_sha256": "312f177fec6c64ae994a3c96d14f55aed78f9be7d592c24c2ef58ad5de05be89",
+        "arms": [
+          {
+            "pair": [
+              "acarbose",
+              "glyburide"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-5": {
+            "abstract_sha256": "312f177fec6c64ae994a3c96d14f55aed78f9be7d592c24c2ef58ad5de05be89",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "9728898": {
+        "abstract_sha256": "39417c8cbdabc12421b95fed4568c4546b1b460522e9210a9266869050235bcc",
+        "arms": [
+          {
+            "pair": [
+              "erythromycin",
+              "simvastatin"
+            ],
+            "signals": []
+          },
+          {
+            "pair": [
+              "simvastatin",
+              "verapamil"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-5": {
+            "abstract_sha256": "39417c8cbdabc12421b95fed4568c4546b1b460522e9210a9266869050235bcc",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7266632": {
+        "abstract_sha256": "d8d59355fc024799e7086441e4953fb4f9f9030432ea0e08295116e76d8348cb",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "erythromycin"
+            ],
+            "signals": [
+              "context_difference"
+            ]
+          },
+          {
+            "pair": [
+              "digoxin",
+              "tetracycline"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-5": {
+            "abstract_sha256": "d8d59355fc024799e7086441e4953fb4f9f9030432ea0e08295116e76d8348cb",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "460341": {
+        "abstract_sha256": "f79ad7771c918ba64d10f03c3a1126379aab9788227d8e216c84e560740486c0",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "quinidine"
+            ],
+            "signals": []
+          }
+        ],
+        "captures": {
+          "s50-index-5": {
+            "abstract_sha256": "f79ad7771c918ba64d10f03c3a1126379aab9788227d8e216c84e560740486c0",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

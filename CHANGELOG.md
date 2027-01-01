@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Scan publication status](docs/atc3.md#s50-status) across frozen searches and request only missing graph PMIDs. Preserve notices, corrections and discrepancies.
 - Group [changed reading leads by PMID](docs/atc3.md#s49-reading) and invalidate old review notes on source or pair changes.
 - Link [two torsemide study arms and a tranexamic acid reversal trial](docs/atc3.md#s49b). Keep a surgical add-on separate. Coverage reaches 272/459 with three study partners.
 - Compare [registration and analysis populations](docs/atc3.md#s49-enrollment) against hashed PubMed and ClinicalTrials.gov records. Flag actual differences separately from planning figures.

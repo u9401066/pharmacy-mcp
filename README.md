@@ -26,6 +26,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 [Review candidate methods once per PMID](docs/atc3.md#s45-methods). Use [abstract overlap checks](docs/atc3.md#s46-overlap) to flag possible repeat reports across different PMIDs before counting independent studies. The offline queue checks cached responses and flags conflicting identifiers. Drug names in a search plan do not establish ingredient identity.
 
+[Check publication status](docs/atc3.md#s50-status) against archived PubMed metadata. All 1,049 graph PMIDs have captures. None matched a warning at capture time. Later notices and linked corrections still need review.
+
 [Group changed leads by publication](docs/atc3.md#s49-reading) before reviewing them. This batch has 41 directed leads from 22 publications, including one without an abstract.
 
 Compare [registered, enrolled and analyzed counts](docs/atc3.md#s49-enrollment) before reusing a trial denominator. The two reviewed trials lack posted arm results.
