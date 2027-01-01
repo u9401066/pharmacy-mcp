@@ -782,3 +782,57 @@ def test_t46_tracer_and_add_on_trials_replay_distinct_arms():
             )["records"]["38088886"]
             == source
         )
+
+
+def test_t70_blinded_comparators_and_background_medications():
+    read = M["read"]
+    research = read(D / "t70-methods.json")
+    sweep = D / "sweep-114-t66b.json"
+    assert research["sweep_sha256"] == M["sha"](sweep)
+    assert len(research["records"]) == 176
+    assert (
+        sum(r["action"] == "collect_pubmed" for r in research["records"].values())
+        == 119
+    )
+    checked = read(D / "t70-checked.json")
+    new = read(D / "t70-sources.json")
+    old = read(D / "t70-archive-sources.json")
+    assert len(new["records"]) == 13 and len(old["records"]) == 5
+    assert new["records"].keys() == checked["records"].keys()
+    assert not new["records"].keys() & old["records"].keys()
+    assert all(
+        not r["credit"] and not r["clinical_transfer"] for r in (new, old, checked)
+    )
+    assert "安慰劑" in old["records"]["40229541"]["limit"]
+    assert "Table 2[3]" in new["records"]["35568822"]["text_sha256"]
+    assert "Table 3[5]" in new["records"]["35568822"]["text_sha256"]
+    assert "Table VII[3]" in new["records"]["37732030"]["text_sha256"]
+    fisher = runpy.run_path(str(ROOT / "scripts/atc3_response_audit.py"))["fisher"]
+    assert fisher(8, 50, 17, 50) == pytest.approx(0.063422, abs=1e-6)
+    assert fisher(8, 50, 20, 50) == pytest.approx(0.013482, abs=1e-6)
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        c = Path(folder)
+        assert (
+            M["join"](c, sweep, [c / name for name in research["queries"]]) == research
+        )
+        assert (
+            M["reconcile"](
+                c,
+                research,
+                read(D / "t70-selection.json"),
+                read(D / "t70-receipts.json"),
+                read(D / "t70-receipts-preflight.json"),
+            )
+            == checked
+        )
+        assert M["trace_sources"](c, checked, read(D / "t70-notes.json")) == new
+        assert (
+            M["trace_archive"](
+                c,
+                sweep,
+                research,
+                read(D / "t70-archive-preflight.json"),
+                read(D / "t70-old-notes.json"),
+            )
+            == old
+        )

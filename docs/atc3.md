@@ -4291,3 +4291,22 @@ PYTHONPATH=src python scripts/atc3_gap_recheck.py .cache/atc3 "$d/t67-one-short.
 ```
 
 整批只記錄檢索與待查理由。頁面遺漏、研究換置、查詢重疊導致重計、收件雜湊改變或複核未覆蓋 11 席時停止。
+
+## t70
+
+[七組 Europe PMC 方法與結果檢索](architecture/atc3/t70-methods.json)共 176 篇，57 篇已有收件、119 篇待查。從中[選出 13 篇](architecture/atc3/t70-selection.json)取得 [PubMed 收件](architecture/atc3/t70-receipts.json)，核對[版本](architecture/atc3/t70-receipts-preflight.json)及[雙重識別碼](architecture/atc3/t70-checked.json)。另[重用五頁](architecture/atc3/t70-archive.json)，[驗證歷史來源](architecture/atc3/t70-archive-preflight.json)。合計核對 18 篇全文，保留 [13 篇新收件](architecture/atc3/t70-sources.json)及[五篇歷史收件](architecture/atc3/t70-archive-sources.json)的 XML、段落與表格列指紋。
+
+[35568822 表二](https://pmc.ncbi.nlm.nih.gov/articles/PMC9107121/) 每組 50 人。術後兩小時咽痛，鹽水 22 人、dexmedetomidine 20 人、ropivacaine 17 人、合併 8 人。作者對合併與兩單方標 P<0.01。只用發生人數，按[雙側 Fisher](#t43)重算合併對兩單方分別約 0.01348 和 0.06342。原表也列嚴重度，二元檢定不能還原作者的統計方法。追原分析計畫、分級、時點及校正，暫不推定協同或計入直接夥伴。
+
+- [37732030 表七](https://pmc.ncbi.nlm.nih.gov/articles/PMC10507749/) 兩臂各 60 人，dexmedetomidine 或鹽水下 cisatracurium 平均用量 29.8、33.2 mg。需核視需要追加的依據、表列 P=0.000 與其他藥物單位。[40415064 表一](https://pmc.ncbi.nlm.nih.gov/articles/PMC12104370/) 原手術時間欄列 1146.50、1122.00 分鐘，不自行改寫或回推輸注速率。
+- [40229541](https://pmc.ncbi.nlm.nih.gov/articles/PMC12170893/) 的 GHB 與 trazodone HCl 是不同試驗期的活性對照。[42495190](https://pmc.ncbi.nlm.nih.gov/articles/PMC13392507/) 術後可按需使用兩種止痛藥，不能推定每人都用過。[40545597](https://pmc.ncbi.nlm.nih.gov/articles/PMC12183111/) 的救援藥計分段落列兩種及三種，保留原文差異。
+
+用本機快取重播[新頁筆記](architecture/atc3/t70-notes.json)與[舊頁筆記](architecture/atc3/t70-old-notes.json)。
+
+```sh
+d=docs/architecture/atc3
+c=.cache/atc3
+set -- "$c" "$d/sweep-114-t66b.json" "$c"/t70epmc-*.json
+PYTHONPATH=src python scripts/atc3_method_leads.py "$@" --selection "$d/t70-selection.json" --receipts "$d/t70-receipts.json" --preflight "$d/t70-receipts-preflight.json" --source-notes "$d/t70-notes.json"
+PYTHONPATH=src python scripts/atc3_method_leads.py "$@" --archive-preflight "$d/t70-archive-preflight.json" --source-notes "$d/t70-old-notes.json"
+```

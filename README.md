@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Trace 18 full-text reviews](docs/atc3.md#t70) down to individual rows. The four-arm anaesthesia study separates sore throat incidence, severity and background medication use.
+
 [Recheck the 11 closest NHI slots](docs/atc3.md#t69). Two publication windows recovered 17 records missing from the first dantrolene page. Duplicate and held records remain identifiable.
 
 [Replay eight mixed abstracts](docs/atc3.md#t68) from archived pages without a second read of the selected studies. The records identify which arms still need formulation checks.
