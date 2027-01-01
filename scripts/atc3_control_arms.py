@@ -28,7 +28,18 @@ TRIAL = re.compile(
 )
 
 
-def select(evidence, names, articles, sources, omit, prior, reviewed):
+# Lists may have no explicit arm count or "alone". Only flag them for reading.
+LISTED = re.compile(
+    r"\b(?:one of (?:these|the following) (?:treatments|regimens|groups|arms)"
+    r"[^.\n]{0,180}\bcombination of (?:them|both)|"
+    r"(?:or|and) (?:their combination|a combination of (?:both|the two)|both drugs)|"
+    r"(?:third|fourth) (?:group|arm) (?:received|was given|took) "
+    r"(?:a |the )?(?:combination|both))\b",
+    re.I,
+)
+
+
+def select(evidence, names, articles, sources, omit, prior, reviewed, *, listed=False):
     terms = defaultdict(set)
     for name in names:
         if len(evidence[name]["after"]) >= 3:
@@ -61,6 +72,8 @@ def select(evidence, names, articles, sources, omit, prior, reviewed):
             for label, pattern in (("multiple_arms", MANY), ("single_agent", SINGLE))
             if pattern.search(body)
         ]
+        if listed and LISTED.search(body):
+            cues.append("listed_combination")
         if not cues:
             continue
         matched = defaultdict(list)
@@ -116,7 +129,8 @@ def arm_delta(previous, papers, articles):
             names = [
                 name
                 for name, item in row["names"].items()
-                if name not in old["names"]
+                if row["cues"] != old["cues"]
+                or name not in old["names"]
                 or any(
                     item[k] != old["names"][name][k]
                     for k in ("terms", "existing_leads", "reviewed_partners")
@@ -132,7 +146,7 @@ def arm_delta(previous, papers, articles):
             "action": "check_simulation"
             if SIMULATION.search(body)
             else "check_components"
-            if BOTH_CONTROLS.search(body)
+            if BOTH_CONTROLS.search(body) or "listed_combination" in row["cues"]
             else "inspect_arms",
             "verify_comparator": bool(COMPARATOR.search(body)),
         }
@@ -143,7 +157,7 @@ def arm_delta(previous, papers, articles):
     }
 
 
-def report(patch, sweep, status, cache, extra=(), previous=None):
+def report(patch, sweep, status, cache, extra=(), previous=None, listed=False):
     from pharmacy_mcp.infrastructure.providers.ddi import load_graph
 
     frozen, evidence, names, articles, sources, omit, prior = V["archive"](
@@ -155,7 +169,9 @@ def report(patch, sweep, status, cache, extra=(), previous=None):
     ):
         reviewed[pid, left].add(right)
         reviewed[pid, right].add(left)
-    papers = select(evidence, names, articles, sources, omit, prior, reviewed)
+    papers = select(
+        evidence, names, articles, sources, omit, prior, reviewed, listed=listed
+    )
     coverage = Counter()
     for row in papers.values():
         for fields in row["names"].values():
@@ -179,6 +195,8 @@ def report(patch, sweep, status, cache, extra=(), previous=None):
         },
         "papers": papers,
     }
+    if listed:
+        result["listed_combinations"] = True
     if previous:
         old = M["read"](previous)
         if (
@@ -197,6 +215,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("patch", "sweep", "status", "cache"):
         parser.add_argument(field, type=Path)
+    parser.add_argument(
+        "--listed",
+        action="store_true",
+        help="Include enumerated combination arms in the reading queue",
+    )
     parser.add_argument("--previous", type=Path)
     parser.add_argument("--extra", type=Path, nargs="*", default=[])
     print(json.dumps(report(**vars(parser.parse_args())), indent=2, ensure_ascii=False))

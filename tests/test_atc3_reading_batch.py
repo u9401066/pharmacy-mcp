@@ -593,3 +593,26 @@ def test_s95_quarantine_does_not_abort_the_remaining_reports():
             )
             == report
         )
+
+
+def test_s97_merges_multiple_leads_with_shared_abstract():
+    report = M["M"]["read"](DATA / "s97-assays.json")
+    assert report["counts"] == {
+        "reports": 40,
+        "pairs": 51,
+        "missing_abstract": 2,
+        "assay_reports": 0,
+    }
+    assert len(report["records"]["9513907"]["pairs"]) == 2
+    assert report["records"]["13425383"]["source"]["abstract_sha256"] is None
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["batch"](
+                DATA / "sweep-114-s94b.json",
+                DATA / "sweep-114-s96b.json",
+                DATA / "reading-changes-s96b.json",
+                Path(folder),
+                assay_preflight=DATA / "s97-plan-preflight.json",
+            )
+            == report
+        )

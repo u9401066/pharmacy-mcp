@@ -177,3 +177,52 @@ def test_s87_simulation_and_comparator_cues_replay():
             )
             == record
         )
+
+
+def test_listed_treatments_require_trial_context_and_reopen_a_changed_cue():
+    name = "AZELAIC ACID"
+    body = "Agents including azelaic acid were assigned to one of these treatments: A, B, and combination of them."
+    articles = {"1": {"abstract": body}}
+    args = (
+        {name: {"after": {}}},
+        {name: ["D10A-3"]},
+        articles,
+        {"1": {"hash": ["page"]}},
+        set(),
+        {},
+        {},
+    )
+    assert not A["select"](*args, listed=True)
+    articles["1"]["publication_types"] = ["Randomized Controlled Trial"]
+    assert not A["select"](*args)
+    current = A["select"](*args, listed=True)
+    assert current["1"]["cues"] == ["listed_combination"]
+    prior = {"1": {**current["1"], "cues": ["multiple_arms"]}}
+    assert A["arm_delta"](prior, current, articles)["counts"] == {"check_components": 1}
+    args[4].add("1")
+    assert not A["select"](*args, listed=True)
+
+
+def test_s97_listed_combination_reading_delta():
+    record = read(D / "s97-arms.json")
+    assert record["credit"] is False and record["clinical_transfer"] is False
+    assert record["listed_combinations"] is True
+    assert record["counts"]["papers"] == 449
+    assert record["delta"]["counts"] == {"check_components": 21, "inspect_arms": 217}
+    assert record["delta"]["changed"]["3899033"]["action"] == "check_components"
+    assert record["papers"]["24074291"]["cues"] == ["listed_combination"]
+    for filename, digest in record["inputs"].items():
+        assert sha(D / filename) == digest
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            A["report"](
+                D / "progress-114-s96b.json",
+                D / "sweep-114-s96b.json",
+                D / "s96b-status.json",
+                Path(folder),
+                [D / "s50index-receipts.json"],
+                D / "s87-arms.json",
+                listed=True,
+            )
+            == record
+        )

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Screen trials listing A, B and their combination](docs/atc3.md#s97) with `--listed`. Check which drugs were actually assigned and whether both single-agent arms existed before counting a partner.
+
 Query `azelaic acid` and `clindamycin` for [two outcomes from one trial](docs/atc3.md#s96b). Both control arms are recorded. Count participants once and keep the 5% trial product separate from the Taiwan 20% cream.
 
 [Replay a batch with a publication hold](docs/atc3.md#s95). The reader checks every capture and keeps the flagged citation visible without emitting assay hints from its abstract.

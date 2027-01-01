@@ -2935,3 +2935,18 @@ python scripts/atc3_product_evidence.py study-delta --batch s96b
 ```
 
 [閱讀增量](architecture/atc3/reading-changes-s96b.json)新增 51 筆、移出 90 筆。[157 個未達標席次](architecture/atc3/triage-114-s96b.json)按 155 個名稱追查，10 席差一位、10 席差兩位、137 席仍缺三位。
+
+## s97
+
+[15 頁舊檢索](architecture/atc3/s97-plan.json)的 51 筆新增線索依 PMID 合併成 [40 篇](architecture/atc3/s97-assays.json)。加入尚差一位的十個名稱後，[共回查 50 篇](architecture/atc3/s97-screen.json)，46 篇有摘要判讀、15481 保持隔離、三篇缺摘要。[六個既有筆記](architecture/atc3/s97-carry.json)可按雜湊核對，另重看 chlorambucil、dantrolene、nicergoline 和 noscapine。移出本輪的 90 筆仍留在歷史資料。
+
+- 3899033、13248943、34930660 回傳存取提示，13425383 回應不完整。未取得這四篇正文。34930660 的疼痛分數在兩組均列治療後低於治療前，文字卻稱升高。需查時間欄、量尺與勘誤。對照為另一療法，缺兩個單方組。
+- 3899033 是 80 位長者的 28 週四組研究，摘要稱 piracetam 與 pentoxifylline 合用組改善最明顯。缺組間估計，尚不能判定協同。3510944 的首次進展與最終進展要分開讀。
+- 選用 `--listed` 可檢出文中直接列舉 A、B 與合用的試驗。保留原有出版警示、成分、試驗及共同用藥篩選，提示改變時重開判讀。[對照 s87 的閱讀清單](architecture/atc3/s97-arms.json)共 449 篇、63 個名稱，211 篇無須重讀，238 篇有變化，其中 21 篇優先查單方，另 63 篇移出。此清單與上述 50 篇可能重疊。11489570 的 fluorometholone 是先前用藥，實際比較 timolol maleate、dorzolamide 及兩者合用。24074291 用兩種合併療法和對側眼安慰劑，不能當作雙單方對照。任何提示均不直接計入 302/459。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_reading_batch.py "$d/sweep-114-s94b.json" "$d/sweep-114-s96b.json" "$d/reading-changes-s96b.json" .cache/atc3 --assay-roles "$d/s97-plan-preflight.json"
+python scripts/atc3_reading_review.py "$d/triage-114-s96b.json" --cache .cache/atc3 --changes "$d/reading-changes-s96b.json" --preflight "$d/s97-follow-preflight.json" --notes "$d/s97-notes.json"
+python scripts/atc3_control_arms.py "$d/progress-114-s96b.json" "$d/sweep-114-s96b.json" "$d/s96b-status.json" .cache/atc3 --extra "$d/s50index-receipts.json" --previous "$d/s87-arms.json" --listed
+```
