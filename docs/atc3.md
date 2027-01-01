@@ -2822,3 +2822,17 @@ python scripts/atc3_reading_review.py "$d/triage-114-s90b.json" --cache .cache/a
 ```
 
 [24624274](https://pubmed.ncbi.nlm.nih.gov/24624274/) 的摘要提到末劑 rocuronium 後 40 分鐘內 TOF 比值恢復至 0.9 以上。[PMC3948443](https://pmc.ncbi.nlm.nih.gov/articles/PMC3948443/) 同一病例兩次手術中，第一次用了逆轉藥，約 55 分鐘時維持在 0.9 以上，第二次是 22 分 30 秒。首次達標與維持不能互換，缺獨立對照。不能從這一病例推定口服 dantrolene 對肌鬆時間沒有影響。另四篇 reserpine 文獻 1142626、4628678、603983、6493145 缺摘要，回查未取得正文，保留題名和追查步驟。
+
+## s92b
+
+[固定分母](architecture/atc3/progress-114-s92b.json)有一位以上夥伴由 321 至 322 席，三位以上仍為 **300/459（65.36%）**，距 414 差 114。去重名稱為 301 與 279 個（共 436 個）。[未滿三位](architecture/atc3/triage-114-s92b.json)分別有 12、10、137 席差一、二、三位。高風險補充名單仍為 10/10。三位以上且原欄位一致 192 席。已達標席次的產品審核範圍不變。
+
+[71 組查詢](architecture/atc3/s92-receipts.json)共 1,973 筆、1,881 篇，383 篇曾出現。兩次未取得收件，兩頁不完整，另有一組詞警示，均未併入。[預檢](architecture/atc3/s92-preflight.json)隔離撤稿 10553822、16790652、30740297。[七項配對](../src/pharmacy_mcp/data/ddi_batches/20270101-s92b.json)有六篇新增原始研究，累計 1,249 對和 1,167 篇。55 項訊號及 9 項終點問題仍開放。[新增 143 筆線索](architecture/atc3/reading-changes-s92b.json)共 89 篇，須逐一核對。
+
+[六個代表品項](architecture/atc3/s92-follow-up.json)各附 TFDA 收件、證號、章節或無文字原因。只保存結構化紀錄，不重複加入達標席次的仿單數。
+
+- [Fusidic acid 與 oxytetracycline](https://pubmed.ncbi.nlm.nih.gov/7880791/) 的慢性眼瞼炎部分交叉試驗，伴酒糟者兩單方及合用症狀改善率依序為 75%、50%、35%。其他病因者的方向不同，缺各層分母和組間檢定。D06A-1 是 20 mg/g 乳膏，不能代入眼部凝膠。保留與 rifampicin 的模型差異，見 [s69](#s69)。
+- 查 `{"query":"tenapanor","intent":"interaction","context":{"partner":"cefadroxil"}}`。[28 人交叉試驗](https://pubmed.ncbi.nlm.nih.gov/28432691/) 的 AUC 比值 90% CI 0.906–0.960 不含 1，不能據此斷言臨床重要性。Cmax 上限按摘要保留 103%，[正文](https://pmc.ncbi.nlm.nih.gov/articles/PMC5582369/) 列 102.5%。未能核對一水合型，J01D-3 仿單 PDF 無文字。
+- [11361053](https://pubmed.ncbi.nlm.nih.gov/11361053/) 的 linezolid 研究分開 pseudoephedrine HCl 及 phenylpropanolamine HCl。[2653555](https://pubmed.ncbi.nlm.nih.gov/2653555/) 的後者與 oxybutynin chloride 研究有雙單方及合用，但未列各臂變化值。R01B-2 的 DL 標記未核，例品已註銷，PDF 無文字。未指明鹽型的 [10716040](https://pubmed.ncbi.nlm.nih.gov/10716040/) 仍保留在原成分名下。
+- [胃酸試驗](https://pubmed.ncbi.nlm.nih.gov/395627/) 的 methscopolamine bromide 與 A03B-3 登記的甲基硫酸鹽分開。[冠脈刺激研究](https://pubmed.ncbi.nlm.nih.gov/16412806/) 依原題收為 methylergometrine maleate，待核異名與途徑。G02A-2 與 oxytocin 的出血指標差異仍未解。
+- [牙科加藥](https://pubmed.ncbi.nlm.nih.gov/26325640/) 比較局部 hydralazine HCl 與假注射，麻醉背景含 lidocaine 與 epinephrine。C02D-1 的 031534 證號對應 25 mg 錠，同頁 10 mg 另有證號。第 7.2 節點名 diazoxide，須另查共同暴露，不能將牙科結果用於降壓。

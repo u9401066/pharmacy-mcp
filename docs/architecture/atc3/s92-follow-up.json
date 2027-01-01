@@ -1,0 +1,259 @@
+{
+  "scope": "interim_insert_and_study_follow_up",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s92b",
+  "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+  "seats": {
+    "A03B-3": {
+      "code": "AC19263100",
+      "permit": "衛署藥製字第019263號",
+      "form": "膜衣錠",
+      "pmids": [
+        "395627"
+      ],
+      "partners": [
+        "15(r)-15-methyl pge2"
+      ],
+      "path": "s92tw/A03B-3-1.raw",
+      "capture": {
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第019263號",
+        "sha256": "05deb51a67a9b296361459114ebdbf197ab8cd91a62cf6ea7f51adf899e3d107",
+        "observed": "2027-01-01T13:32:32.669190+00:00",
+        "code": "200",
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC019263%E8%99%9F?export=opendata",
+        "mime": "text/html; charset=utf-8",
+        "section_hits": {
+          "7": [],
+          "11": []
+        },
+        "scope": "html_section_7",
+        "section_sha256": {
+          "1": "44f6b7d59a1ee2c6b23839b3d6f1863daf68d468770b7af50a534e4271c3ec86",
+          "3": "1796a029da556118976b14e9d294a812430d17ddbf0d45384fdb45c5a6dd6d6b",
+          "7": "e9f5bc52fefa2b4513abfb2d60d15586f57d993b497516c7a82154374093c5ad",
+          "11": "e9f5bc52fefa2b4513abfb2d60d15586f57d993b497516c7a82154374093c5ad"
+        },
+        "hits": []
+      },
+      "basis": "仿單第 1 節為 N-methylscopolamine methylsulfate 1 mg，第 7 節無資訊。試驗為 methscopolamine bromide。",
+      "next_step": "不得合併鹽型，找甲基硫酸鹽的單獨資料。"
+    },
+    "J01D-3": {
+      "code": "AC25659100",
+      "permit": "衛署藥製字第025659號",
+      "form": "膠囊劑",
+      "pmids": [
+        "28432691"
+      ],
+      "partners": [
+        "tenapanor"
+      ],
+      "path": "s92tw/J01D-3-1.raw",
+      "capture": {
+        "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_50d45712-eb6b-4399-9505-97ea178fe28b?c=2",
+        "sha256": "5b4c7cbc685f674061a2ad2545ec9596eb6a40ae27ab9916bb30e5d1eb8a6723",
+        "observed": "2027-01-01T13:32:45.720184+00:00",
+        "code": "200",
+        "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_50d45712-eb6b-4399-9505-97ea178fe28b?c=2",
+        "mime": "application/pdf",
+        "scope": "pdf_no_text",
+        "hits": []
+      },
+      "basis": "登記為一水合物，PDF 無文字。PMC5582369 列口服 500 mg，未核實水合型。Cmax 比值區間上限正文 102.5%，摘要 103%。",
+      "next_step": "核原產品、試驗登錄及證號。依原處保留顯示精度。"
+    },
+    "R01B-2": {
+      "code": "A012754140",
+      "permit": "衛署藥製字第012754號",
+      "form": "內服顆粒劑",
+      "pmids": [
+        "11361053",
+        "2653555"
+      ],
+      "partners": [
+        "linezolid",
+        "oxybutynin chloride"
+      ],
+      "path": "s92tw/R01B-2-1.raw",
+      "capture": {
+        "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_ad30e489-dbf3-4c1a-a4fe-1d97f47b22b2?c=2",
+        "sha256": "6ba37b0299a42147abc2ed00f518dd2f29ad17dea9a2ba68cfa8b2a1c763a016",
+        "observed": "2027-01-01T13:32:37.208775+00:00",
+        "code": "200",
+        "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_ad30e489-dbf3-4c1a-a4fe-1d97f47b22b2?c=2",
+        "mime": "application/pdf",
+        "scope": "pdf_no_text",
+        "hits": []
+      },
+      "basis": "登記顆粒已註銷，PDF 無文字。研究提鹽酸鹽，未見 DL 比例。",
+      "next_step": "查原件與立體化學，不能從品名推定仍有供應。"
+    },
+    "C02D-1": {
+      "code": "AC315341G0",
+      "permit": "衛署藥製字第031534號",
+      "form": "錠劑",
+      "pmids": [
+        "26325640"
+      ],
+      "partners": [
+        "lidocaine",
+        "epinephrine",
+        "diazoxide"
+      ],
+      "path": "s92tw/C02D-1-1.raw",
+      "capture": {
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第031534號",
+        "sha256": "aa43a71305463f4d8b2c8b7123ff14b2f650a4aabf121aa885ef5464d8102ee8",
+        "observed": "2027-01-01T13:32:49.291232+00:00",
+        "code": "200",
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC031534%E8%99%9F?export=opendata",
+        "mime": "text/html; charset=utf-8",
+        "section_hits": {
+          "7": [
+            "diazoxide"
+          ],
+          "11": []
+        },
+        "scope": "html_section_7",
+        "section_sha256": {
+          "1": "c37ddec389de1860707033ee2a4cb9d6a34b15f18fbdac7056c8ce9896ce4863",
+          "3": "3ed4754267819ea31f075c834020505f830d2f09332bfb97c3bee82fd0532ed3",
+          "7": "aeb8212de925ae2808dc8f2ee44d7061290bfb0bb3410e1d373d22f067d5c528",
+          "11": "ff261a133ab0b02cd8c284b540867feb51efa6d67ed185a080366c1fdacfd79d"
+        },
+        "hits": [
+          "diazoxide"
+        ]
+      },
+      "basis": "第 1 節含兩個規格，031534 為 25 mg 錠。第 7.2 節列 diazoxide 的相加低血壓警示。牙科試驗為黏膜下注射，背景麻醉配方不可拆分。",
+      "next_step": "查 diazoxide 具名比較的原始試驗，不把仿單警示當成研究。"
+    },
+    "G02A-2": {
+      "code": "AC21893209",
+      "permit": "衛署藥製字第021893號",
+      "form": "注射劑",
+      "pmids": [
+        "16412806"
+      ],
+      "partners": [
+        "estradiol 17beta"
+      ],
+      "path": "s78tw/G02A-2-1.raw",
+      "capture": {
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第021893號",
+        "sha256": "2b80430363890300097ad819a6eee7c86700c50fe38443d24cd7205ab88c3aed",
+        "observed": "2027-01-01T11:42:18.722435+00:00",
+        "code": "200",
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC021893%E8%99%9F?export=opendata",
+        "mime": "text/html; charset=utf-8",
+        "section_hits": {
+          "7": [],
+          "11": []
+        },
+        "scope": "html_section_7",
+        "section_sha256": {
+          "1": "69cdf33b6d5e8ab482211a665c4f2075c0a48548d051656b43e67a174c467280",
+          "3": "76e8500792bc8aa67a08111ddec26bd49c5904c47e667a9ba3fa86fcd73c6a55",
+          "7": "92ae7299a6cba76d3ddb1be47163b80e2bf80c05c9e20b44456a81a2bddc9590",
+          "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+        },
+        "hits": []
+      },
+      "basis": "每毫升 0.2 mg，第 3 節皮下、肌肉、靜脈注射。研究為冠脈內刺激。",
+      "next_step": "核對兩種英文命名與適應症。保留 oxytocin 爭議。"
+    },
+    "D06A-1": {
+      "code": "AC49339321",
+      "permit": "衛署藥製字第049339號",
+      "form": "乳膏劑",
+      "pmids": [
+        "7880791"
+      ],
+      "partners": [
+        "oxytetracycline"
+      ],
+      "path": "s80tw/D06A-1-1.raw",
+      "capture": {
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第049339號",
+        "sha256": "ee23e02533545d67955ef31d5468b5a2507b723b4d142102717d8270bba6dfaa",
+        "observed": "2027-01-01T11:58:21.697509+00:00",
+        "code": "200",
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC049339%E8%99%9F?export=opendata",
+        "mime": "text/html; charset=utf-8",
+        "section_hits": {
+          "7": [],
+          "11": []
+        },
+        "scope": "no_information",
+        "section_sha256": {
+          "1": "b6b9089027776f887a87c80312e0c3e72e9e4b6a9b10984128d53824b1d76460",
+          "3": "1f2c0408b1032fcea3754e3ce39873d2fa44af8ef537eb592afb637c387dde8d",
+          "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+          "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+        },
+        "hits": []
+      },
+      "basis": "每公克 20 mg 外用乳膏，第 7 節無資訊。研究是眼部凝膠，不能移用。",
+      "next_step": "查眼部試驗的交叉順序、酒糟分層分母及不同劑型。"
+    }
+  },
+  "captures": {
+    "14706012": [
+      {
+        "file": "s92-full-14706012.json",
+        "sha256": "9bb4dcbad32997bf3f8f952cec766e0734e99c32701077477e1258784e17b45b",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "1901649": [
+      {
+        "file": "s92-full-1901649.json",
+        "sha256": "ff93efea09d132f17595f305d64a72cddd22c09b8e26468b0e28ab2c90be7724",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "1981126": [
+      {
+        "file": "s92-full-1981126.json",
+        "sha256": "3be24d14e97ec755e8c14285462f64e07e6538d8719b08e1a225f783d1a05801",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "26325640": [
+      {
+        "file": "s92-full-26325640.json",
+        "sha256": "9358913b3a4e195a7bb5617f9a4860fe2d9d9980db2e2ba0258d5e4e5f056aad",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "28432691": [
+      {
+        "file": "s92-full-28432691.json",
+        "sha256": "04afcf51200d125fc6d91a7a6d8b6e69209fc5d7de42f8fab6d90e6aee9efc55",
+        "state": "preview",
+        "pmc": "PMC5582369"
+      }
+    ],
+    "6616600": [
+      {
+        "file": "s92-full-6616600.json",
+        "sha256": "8fa93eea27a4804fa5e2c5dd0827749425eb8719c9b83fbfc345ec3c76dce5ae",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "7509244": [
+      {
+        "file": "s92-full-7509244.json",
+        "sha256": "eb4c94fbf87b64f286c064fb1bccf2b0008820aae3f2251ab030a62a7a93bb94",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ]
+  }
+}

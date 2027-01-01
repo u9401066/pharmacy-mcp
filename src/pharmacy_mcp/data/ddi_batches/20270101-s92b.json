@@ -1,0 +1,651 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s92b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s92-fus": {
+      "query": "(fusidic-acid[tiab]) AND (monotherap*[tiab] OR alone[tiab] OR individually[tiab] OR groups[tiab] OR arms[tiab] OR three[tiab] OR four[tiab] OR placebo[tiab] OR factorial[tiab] OR component*[tiab]) AND (coadminist*[tiab] OR co-administ*[tiab] OR combination*[tiab] OR concomitant*[tiab] OR concurrent*[tiab] OR combined[tiab] OR plus[tiab] OR additi*[tiab] OR interaction*[tiab] OR adjunct*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "32183790",
+        "16842566",
+        "30927399",
+        "12950351",
+        "32600253",
+        "29246634",
+        "17140452",
+        "26547372",
+        "25805730",
+        "7515367",
+        "36359886",
+        "15379145",
+        "28679522",
+        "25078407",
+        "8475816",
+        "34824229",
+        "16875502",
+        "10092968",
+        "36622214",
+        "28289111",
+        "12006193",
+        "18836416",
+        "29668723",
+        "10482511",
+        "15980353",
+        "3654944",
+        "21067251",
+        "31133049",
+        "23147725",
+        "36979857",
+        "39002192",
+        "21604820",
+        "38519524",
+        "34362428",
+        "26379051",
+        "15770094",
+        "17258342",
+        "36677324",
+        "38192154",
+        "27813241",
+        "7880791",
+        "35625264",
+        "22258931",
+        "35251600",
+        "40709751",
+        "36015264",
+        "29300156",
+        "8368308",
+        "17951265",
+        "25987639",
+        "8990570",
+        "23706641",
+        "138681",
+        "26856837",
+        "9890370"
+      ],
+      "total": 253,
+      "warnings": []
+    },
+    "s92-cef": {
+      "query": "(cefadroxil[tiab] OR cefadroxil-monohydrate[tiab]) AND (absorption[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR AUC[tiab] OR interaction*[tiab] OR clearance[tiab] OR disposition[tiab] OR metabolism[tiab] OR synergis*[tiab] OR potentiat*[tiab] OR block*[tiab] OR inhib*[tiab] OR antagon*[tiab] OR attenuat*[tiab]) AND (clinical[tiab] OR trial[tiab] OR patients[tiab] OR volunteers[tiab] OR random*[tiab] OR crossover[tiab] OR blind[tiab] OR subjects[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "357229",
+        "6401833",
+        "27087092",
+        "42577802",
+        "33292516",
+        "28455333",
+        "8828545",
+        "456077",
+        "7253191",
+        "541265",
+        "7241807",
+        "3243093",
+        "7241809",
+        "29403829",
+        "3125047",
+        "9842977",
+        "11304723",
+        "2562789",
+        "39394664",
+        "15984605",
+        "27121338",
+        "18505790",
+        "35730963",
+        "15236630",
+        "23961224",
+        "28432691",
+        "36830246",
+        "8743403",
+        "24047808",
+        "2681864",
+        "35002687",
+        "33830084",
+        "666305",
+        "3878415",
+        "3488425",
+        "8588960",
+        "8243035",
+        "3660122",
+        "9686684",
+        "1743250",
+        "1506330",
+        "38597672",
+        "2664817",
+        "26979860",
+        "7061182",
+        "9817512",
+        "3803249",
+        "37016170",
+        "6685518",
+        "2261923",
+        "1805138",
+        "848940",
+        "29913468",
+        "12935434",
+        "8619576"
+      ],
+      "total": 96,
+      "warnings": []
+    },
+    "s92-prop": {
+      "query": "(phenylpropanolamine-hydrochloride[tiab] OR phenylpropanolamine-HCl[tiab]) AND (absorption[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR AUC[tiab] OR interaction*[tiab] OR clearance[tiab] OR disposition[tiab] OR metabolism[tiab] OR synergis*[tiab] OR potentiat*[tiab] OR block*[tiab] OR inhib*[tiab] OR antagon*[tiab] OR attenuat*[tiab]) AND (clinical[tiab] OR trial[tiab] OR patients[tiab] OR volunteers[tiab] OR random*[tiab] OR crossover[tiab] OR blind[tiab] OR subjects[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "2265237",
+        "11361053",
+        "2653555",
+        "2748514",
+        "1820895",
+        "7057363"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "s92-hyos": {
+      "query": "(hyoscyamine[tiab] OR methscopolamine[tiab]) AND (absorption[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR AUC[tiab] OR interaction*[tiab] OR clearance[tiab] OR disposition[tiab] OR metabolism[tiab] OR synergis*[tiab] OR potentiat*[tiab] OR block*[tiab] OR inhib*[tiab] OR antagon*[tiab] OR attenuat*[tiab]) AND (clinical[tiab] OR trial[tiab] OR patients[tiab] OR volunteers[tiab] OR random*[tiab] OR crossover[tiab] OR blind[tiab] OR subjects[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "659621",
+        "40360535",
+        "11096567",
+        "7733281",
+        "10205193",
+        "9283863",
+        "3391341",
+        "12028256",
+        "25876163",
+        "17905018",
+        "35386926",
+        "30213190",
+        "29766401",
+        "35099543",
+        "12570326",
+        "2606156",
+        "10321537",
+        "3841410",
+        "6119766",
+        "21771644",
+        "9453690",
+        "30587015",
+        "38764898",
+        "28589042",
+        "227024",
+        "39365886",
+        "2813282",
+        "7629956",
+        "3018822",
+        "24046803",
+        "403551",
+        "41953551",
+        "9052903",
+        "395627",
+        "2228327",
+        "605356",
+        "16836950",
+        "351808",
+        "7174856",
+        "6425892",
+        "1988776",
+        "17711430",
+        "7446137",
+        "6468478",
+        "7402075"
+      ],
+      "total": 45,
+      "warnings": []
+    },
+    "s92-mm": {
+      "query": "(methylergometrine-maleate[tiab] OR methylergonovine-maleate[tiab]) AND (vasoconstrict*[tiab] OR antagon*[tiab] OR effect*[tiab] OR inhibit*[tiab] OR verapamil[tiab]) AND (patients[tiab] OR subjects[tiab] OR women[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "33075332",
+        "30197543",
+        "26449959",
+        "10759904",
+        "8376101",
+        "12738151",
+        "25166464",
+        "19574962",
+        "32904472",
+        "25643433",
+        "16412806",
+        "29806",
+        "21252786",
+        "17436360",
+        "9060882",
+        "18831911",
+        "25644278",
+        "12943174",
+        "15072404",
+        "11350093",
+        "1033698",
+        "1080266"
+      ],
+      "total": 22,
+      "warnings": []
+    },
+    "s92-hydra": {
+      "query": "(hydralazine-hydrochloride[tiab] OR hydralazine-HCl[tiab]) AND (absorption[tiab] OR bioavailability[tiab] OR pharmacokinetic*[tiab] OR AUC[tiab] OR interaction*[tiab] OR clearance[tiab] OR disposition[tiab] OR metabolism[tiab] OR synergis*[tiab] OR potentiat*[tiab] OR block*[tiab] OR inhib*[tiab] OR antagon*[tiab] OR attenuat*[tiab]) AND (clinical[tiab] OR trial[tiab] OR patients[tiab] OR volunteers[tiab] OR random*[tiab] OR crossover[tiab] OR blind[tiab] OR subjects[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "22945249",
+        "31289785",
+        "17372175",
+        "3286914",
+        "26325640",
+        "17854237",
+        "6414793",
+        "8185426",
+        "6263204",
+        "129008",
+        "3240965"
+      ],
+      "total": 11,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "7880791": {
+      "pmid": "7880791",
+      "title": "Placebo controlled trial of fusidic acid gel and oxytetracycline for recurrent blepharitis and rosacea.",
+      "year": "1995",
+      "doi": "10.1136/bjo.79.1.42",
+      "abstract_sha256": "4c9b406436a5ef249ef12bf9def3b94bf7ffc8d511883669005b7cd8755d8a70",
+      "pmcid": "PMC505018"
+    },
+    "28432691": {
+      "pmid": "28432691",
+      "title": "Tenapanor administration and the activity of the H<sup>+</sup> -coupled transporter PepT1 in healthy volunteers.",
+      "year": "2017",
+      "doi": "10.1111/bcp.13313",
+      "abstract_sha256": "6cf877ea27c4bf36400372d44c842ae556a15306660858e836b9c87b0323e59c",
+      "pmcid": "PMC5582369"
+    },
+    "11361053": {
+      "pmid": "11361053",
+      "title": "Linezolid: pharmacokinetic and pharmacodynamic evaluation of coadministration with pseudoephedrine HCl, phenylpropanolamine HCl, and dextromethorpan HBr.",
+      "year": "2001",
+      "doi": "10.1177/00912700122010302",
+      "abstract_sha256": "cb9ff0f793b87700db68ef3352f276205f214ad9afd4343ddb5f91bcbcb74c11"
+    },
+    "2653555": {
+      "pmid": "2653555",
+      "title": "Lack of effect of cholinergic blocking and alpha-adrenergic stimulation on nocturnal incontinence after ileocaecal bladder replacement. A controlled randomised study.",
+      "year": "1989",
+      "doi": "10.1111/j.1464-410x.1989.tb05222.x",
+      "abstract_sha256": "44d9444eb6f52f236d21eeb84507208573eeb05a9215d6a501c14e42526bb90d"
+    },
+    "395627": {
+      "pmid": "395627",
+      "title": "Effect of orally administered 15(R)-15-methyl prostaglandin E2 and/or an anticholinergic drug on meal-induced gastric acid secretion and serum gastrin level in patients with duodenal ulcers.",
+      "year": "1979",
+      "doi": "10.3109/00365527909181409",
+      "abstract_sha256": "bf14cb74c224b32bb4d09b41b7b72b8f88106952e2e2c9f44892c8eb002c4a4e"
+    },
+    "16412806": {
+      "pmid": "16412806",
+      "title": "Effect of estradiol 17beta upon coronary artery vasoconstrictor response to methylergometrine maleate in female menopausal patients.",
+      "year": "2006",
+      "doi": "10.1016/j.ijcard.2005.03.030",
+      "abstract_sha256": "b53214e1020255961b61929477201a35ade1e6c0588dfe3cde74ee6c4db65446"
+    },
+    "26325640": {
+      "pmid": "26325640",
+      "title": "Effect of hydralazine on duration of soft tissue local anesthesia following dental treatment: a randomized clinical trial.",
+      "year": "2015",
+      "doi": null,
+      "abstract_sha256": "1a4954a1a04fb5e9c3182eb9d7aa57178fe1b00f191a915c318ab06e769d9f7e"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "oxytetracycline",
+        "fusidic acid"
+      ],
+      "searches": [
+        "s92-fus"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "oxytetracycline": "口服 oxytetracycline",
+              "fusidic acid": "眼部外用 fusidic acid 凝膠 Fucithalmic"
+            },
+            "combination": "合用兩藥，強度和給藥期待核",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "7880791",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "symptomatic blepharitis improvement by rosacea status in partial crossover",
+          "direction": "mixed",
+          "observation": "伴酒糟者症狀改善率，fusidic acid 75%、oxytetracycline 50%、合用 35%。其他病因者前者未見反應、後者 25%、合用 30%。",
+          "pathways": [],
+          "measurements": {
+            "rosacea_fusidic_pct": 75.0,
+            "rosacea_oxytetracycline_pct": 50.0,
+            "rosacea_combination_pct": 35.0,
+            "other_oxytetracycline_pct": 25.0,
+            "other_combination_pct": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tenapanor",
+        "cefadroxil"
+      ],
+      "searches": [
+        "s92-cef"
+      ],
+      "findings": [
+        {
+          "ratio_intervals": {
+            "auc": {
+              "level": 90,
+              "estimate": 0.933,
+              "lower": 0.906,
+              "upper": 0.96,
+              "includes_unity": false,
+              "claimed_significant": false
+            },
+            "cmax": {
+              "level": 90,
+              "estimate": 0.959,
+              "lower": 0.898,
+              "upper": 1.03,
+              "includes_unity": true,
+              "claimed_significant": false
+            }
+          },
+          "pmid": "28432691",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "combination vs single dose cefadroxil plasma AUC and Cmax geometric least squares mean ratios",
+          "direction": "reported",
+          "observation": "AUC 比值 0.933（90% CI 0.906–0.960）、Cmax 比值 0.959（0.898–1.03，摘要精度）。作者判讀暴露相近，未認為在此條件下有臨床重要的 PepT1 影響。",
+          "pathways": [],
+          "measurements": {
+            "n": 28.0,
+            "cefadroxil_mg": 500.0,
+            "tenapanor_mg": 15.0,
+            "twice_daily_days": 4.0,
+            "combined_day": 5.0,
+            "washout_days": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "linezolid",
+        "phenylpropanolamine hcl"
+      ],
+      "searches": [
+        "s92-prop"
+      ],
+      "findings": [
+        {
+          "pmid": "11361053",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "phenylpropanolamine concentration and blood pressure with oral linezolid",
+          "direction": "increased",
+          "observation": "原題明列 phenylpropanolamine HCl。合用後其血漿濃度小幅顯著上升，血壓上升。反向未見 linezolid 藥動參數顯著改變。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "oxybutynin chloride",
+        "phenylpropanolamine hcl"
+      ],
+      "searches": [
+        "s92-prop"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "oxybutynin chloride": "Ditropan 5 mg 每日三次",
+              "phenylpropanolamine hcl": "Kontexin 50 mg 每日兩次"
+            },
+            "combination": "合用，摘要未另列合用強度",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "2653555",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "nocturnal leakage and reservoir contractions during randomized crossover",
+          "direction": "mixed",
+          "observation": "夜間漏尿約 600 mL 未改善，最大尿道閉合壓約 16 cmH₂O 不變，儲尿時蠕動收縮幅度下降約 10，降至約 45 cmH₂O。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "periods": 4.0,
+            "weeks_per_period": 2.0,
+            "approx_leak_ml": 600.0,
+            "approx_max_closure_cmh2o": 16.0,
+            "approx_contraction_drop_cmh2o": 10.0,
+            "approx_final_amplitude_cmh2o": 45.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "15(r)-15-methyl pge2",
+        "methscopolamine bromide"
+      ],
+      "searches": [
+        "s92-hyos"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "15(r)-15-methyl pge2": "口服 50 或 100 微克",
+              "methscopolamine bromide": "Pamine 2.5 mg 口服"
+            },
+            "combination": "兩種前列腺素劑量分別合併 2.5 mg Pamine",
+            "dose_basis": "variable_dose"
+          },
+          "pmid": "395627",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "inhibition of meal-stimulated gastric acid at two prostaglandin doses",
+          "direction": "reported",
+          "observation": "餐後胃酸抑制率，前列腺素 50 與 100 微克單用約 43% 和 55%，Pamine 單用約 29%。低劑量合用約 48%，較任一單藥未達顯著增強。高劑量合用未改變前列腺素單用的抑制。",
+          "pathways": [],
+          "measurements": {
+            "n": 11.0,
+            "low_pg_ug": 50.0,
+            "high_pg_ug": 100.0,
+            "pamine_mg": 2.5,
+            "low_pg_pct": 43.0,
+            "high_pg_pct": 55.0,
+            "pamine_pct": 29.0,
+            "low_combined_pct": 48.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "estradiol 17beta",
+        "methylergometrine maleate"
+      ],
+      "searches": [
+        "s92-mm"
+      ],
+      "findings": [
+        {
+          "pmid": "16412806",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "intracoronary challenge at maximal versus submaximal doses",
+          "direction": "mixed",
+          "observation": "最大刺激時，estradiol 對載體的冠脈直徑變化 −0.9±4.5% 對 −19±6%，面積 −3.2±9% 對 −32.2±10%，均 P<0.001。較低刺激劑量未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "per_group": 8.0,
+            "challenge_max_ug": 30.0,
+            "infusion_min": 20.0,
+            "diameter_estradiol_pct": -0.9,
+            "diameter_vehicle_pct": -19.0,
+            "area_estradiol_pct": -3.2,
+            "area_vehicle_pct": -32.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydralazine hcl",
+        "lidocaine with epinephrine"
+      ],
+      "searches": [
+        "s92-hydra"
+      ],
+      "findings": [
+        {
+          "pmid": "26325640",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "soft tissue sensation recovery with local hydralazine versus sham after dental block",
+          "direction": "decreased",
+          "observation": "恢復正常感覺時間原文摘要列中位數 81.4 對 221.8 分鐘，並附 SD 3.6 與 6.3，組間存活分析 P<0.0001。一小時時恢復比例 76% 對 0%。",
+          "pathways": [],
+          "measurements": {
+            "n": 50.0,
+            "hydralazine_median_min": 81.4,
+            "sham_median_min": 221.8,
+            "hydralazine_1h_pct": 76.0,
+            "sham_1h_pct": 0.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "fusidic acid",
+        "oxytetracycline"
+      ],
+      "pmid": "7880791",
+      "endpoint": "symptomatic blepharitis improvement by rosacea status in partial crossover",
+      "locator": "abstract",
+      "source_sha256": "4c9b406436a5ef249ef12bf9def3b94bf7ffc8d511883669005b7cd8755d8a70",
+      "index_drug": "fusidic acid",
+      "measured_entity": "physiologic_response",
+      "population": "慢性症狀性眼瞼炎，前瞻隨機雙盲安慰劑對照，部分交叉。依是否合併酒糟分層。",
+      "limits": "未列各層分母、期序效應和組間檢定。追原表與症狀定義，不推定拮抗、優效或外推皮膚製劑。"
+    },
+    {
+      "pair": [
+        "cefadroxil",
+        "tenapanor"
+      ],
+      "pmid": "28432691",
+      "endpoint": "combination vs single dose cefadroxil plasma AUC and Cmax geometric least squares mean ratios",
+      "locator": "abstract",
+      "source_sha256": "6cf877ea27c4bf36400372d44c842ae556a15306660858e836b9c87b0323e59c",
+      "index_drug": "cefadroxil",
+      "measured_entity": "parent",
+      "population": "NCT02140281，28 名健康志願者隨機開放兩期交叉。單用 cefadroxil 500 mg，或先給 tenapanor 15 mg 每日兩次四日，第五日各給一劑。",
+      "limits": "AUC 區間未含 1 與作者對臨床重要性的判讀分開。腸道 NHE3、質子梯度和 PepT1 為假說，未證明個別機制或等效。未核實一水合物，不對應台灣膠囊。"
+    },
+    {
+      "pair": [
+        "linezolid",
+        "phenylpropanolamine hcl"
+      ],
+      "pmid": "11361053",
+      "endpoint": "phenylpropanolamine concentration and blood pressure with oral linezolid",
+      "locator": "abstract",
+      "source_sha256": "cb9ff0f793b87700db68ef3352f276205f214ad9afd4343ddb5f91bcbcb74c11",
+      "index_drug": "phenylpropanolamine hcl",
+      "measured_entity": "parent",
+      "population": "口服 linezolid 的人體藥動及藥效研究，分開同篇 pseudoephedrine 和 dextromethorphan 比較。",
+      "limits": "摘要未列各臂人數、升壓幅度及易感人群分層。可逆 MAO 抑制是可能解釋。未確定 DL 異構體比例，不認定與台灣已註銷顆粒同品。"
+    },
+    {
+      "pair": [
+        "oxybutynin chloride",
+        "phenylpropanolamine hcl"
+      ],
+      "pmid": "2653555",
+      "endpoint": "nocturnal leakage and reservoir contractions during randomized crossover",
+      "locator": "abstract",
+      "source_sha256": "44d9444eb6f52f236d21eeb84507208573eeb05a9215d6a501c14e42526bb90d",
+      "index_drug": "phenylpropanolamine hcl",
+      "measured_entity": "physiologic_response",
+      "population": "迴盲腸膀胱替代術後 9 人，先單盲安慰劑期，再三個雙盲期，每期兩週。",
+      "limits": "摘要未列各單藥與合用的個別差值、洗脫時間或異構體。不能將整體結果當成合用的獨立效果，不能把收縮幅度變化解作改善漏尿。"
+    },
+    {
+      "pair": [
+        "15(r)-15-methyl pge2",
+        "methscopolamine bromide"
+      ],
+      "pmid": "395627",
+      "endpoint": "inhibition of meal-stimulated gastric acid at two prostaglandin doses",
+      "locator": "abstract",
+      "source_sha256": "bf14cb74c224b32bb4d09b41b7b72b8f88106952e2e2c9f44892c8eb002c4a4e",
+      "index_drug": "methscopolamine bromide",
+      "measured_entity": "physiologic_response",
+      "population": "十二指腸潰瘍 11 人，隨機雙盲試驗，餐後測胃酸反應。",
+      "limits": "未列各條件分母、差值區間及完整順序，不認定等效。甲基硫酸鹽與此溴鹽須分開，不能外推台灣登記製劑。"
+    },
+    {
+      "pair": [
+        "estradiol 17beta",
+        "methylergometrine maleate"
+      ],
+      "pmid": "16412806",
+      "endpoint": "intracoronary challenge at maximal versus submaximal doses",
+      "locator": "abstract",
+      "source_sha256": "b53214e1020255961b61929477201a35ade1e6c0588dfe3cde74ee6c4db65446",
+      "index_drug": "methylergometrine maleate",
+      "measured_entity": "physiologic_response",
+      "population": "停經且有冠心病，兩組各八人。冠脈內使用 estradiol 17β 或葡萄糖載體前後，分級冠脈刺激。原題明列 methylergometrine maleate。",
+      "limits": "未核分派與完整劑量曲線。鈣拮抗為假說。保留研究拼法，待核台灣藥名與途徑，勿移植至產科或口服雌激素。"
+    },
+    {
+      "pair": [
+        "hydralazine hcl",
+        "lidocaine with epinephrine"
+      ],
+      "pmid": "26325640",
+      "endpoint": "soft tissue sensation recovery with local hydralazine versus sham after dental block",
+      "locator": "abstract",
+      "source_sha256": "1a4954a1a04fb5e9c3182eb9d7aa57178fe1b00f191a915c318ab06e769d9f7e",
+      "index_drug": "lidocaine with epinephrine",
+      "measured_entity": "physiologic_response",
+      "population": "50 人隨機單盲。先用含 epinephrine 1:100000 的 2% lidocaine 進行牙科神經阻斷，治療後同部位黏膜下注射 hydralazine HCl 或假注射。",
+      "limits": "整體麻醉配方背景的加藥研究，不能拆分對各成分的作用。核對原表中位數和 SD 的表示方式，不能套入口服錠。"
+    }
+  ]
+}

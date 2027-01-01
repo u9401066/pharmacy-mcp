@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s90b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s92b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1242 and result["counts"] == {"endpoint": 9, "signal": 55}
+    assert result["pairs"] == 1249 and result["counts"] == {"endpoint": 9, "signal": 55}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -4563,3 +4563,23 @@ async def test_s90_agent_surfaces_interval_discrepancy_and_joint_controls():
         )
     assert lookup("permethrin", partner="fusidic acid")["resolution"] == "add_on_only"
     assert lookup("permethrin", partner="ivermectin")["claims"][0]["joint_response"]
+
+
+def test_s92_abstract_precision_and_phenylpropanolamine_arms():
+    (study,) = lookup("tenapanor", partner="cefadroxil")["claims"][0]["studies"]
+    values = study["ratio_intervals"]
+    assert values["cmax"]["upper"] == 1.03 and values["cmax"]["includes_unity"]
+    assert (
+        not values["auc"]["includes_unity"] and not values["auc"]["claimed_significant"]
+    )
+    assert study["direction"] == "reported"
+    for drug in ("pseudoephedrine hcl", "phenylpropanolamine hcl"):
+        report = lookup("linezolid", partner=drug)
+        assert set(report["research"]) == {"11361053"}
+        assert report["claims"][0]["affected"] == drug
+    pair = lookup("phenylpropanolamine hcl", partner="oxybutynin chloride")
+    assert pair["claims"][0]["joint_response"]
+    assert (
+        lookup("hydralazine hcl", partner="lidocaine with epinephrine")["resolution"]
+        == "add_on_only"
+    )

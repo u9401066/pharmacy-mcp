@@ -98,6 +98,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s86b", "s84b", 316, 298, 190, 1145),
         ("s88b", "s86b", 321, 299, 191, 1155),
         ("s90b", "s88b", 321, 300, 192, 1161),
+        ("s92b", "s90b", 322, 300, 192, 1167),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -794,3 +795,70 @@ def test_s90_product_limits_and_disputed_denominators():
             gate["check_selection"](read(path), decision)
         if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
             gate["replay"](Path(folder), path)
+
+
+def test_s92_unverified_forms_do_not_inherit_an_ingredient_study():
+    d = M["DATA"]
+    p = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    read = p["read"]
+    patch, index, review = p["locations"]("s92b")
+    base = d / "progress-114.json"
+    delta = read(patch)
+    assert delta["prior_sha256"] == p["SHA"](base)
+    frozen = read(base)
+    evidence = frozen["evidence"] | delta["evidence"]
+    current = frozen["seats"] | delta["seats"]
+    assert evidence["FUSIDIC ACID"]["after"] == {"oxytetracycline": ["7880791"]}
+    assert read(index)["records"] == {} and read(review)["seats"] == {}
+    trail = read(d / "s92-follow-up.json")
+    assert not trail["credit"] and not trail["clinical_transfer"]
+    assert trail["identity_sha256"] == p["SHA"](d / "identity-114.json")
+    seats = trail["seats"]
+    assert seats["C02D-1"]["capture"]["hits"] == ["diazoxide"]
+    assert {k for k, v in seats.items() if v["capture"]["scope"] == "pdf_no_text"} == {
+        "J01D-3",
+        "R01B-2",
+    }
+    assert trail["captures"]["28432691"][0]["pmc"] == "PMC5582369"
+    preflight = d / "s92-preflight.json"
+    report = read(preflight)
+    packet = read(ROOT / "src/pharmacy_mcp/data/ddi_batches/20270101-s92b.json")
+    for decision in packet["decisions"]:
+        gate["check_selection"](report, decision)
+    for pid in ("10553822", "16790652", "30740297"):
+        assert "retracted" in report["records"][pid]["holds"]
+        assert pid not in packet["papers"]
+    assert {pid for r in seats.values() for pid in r["pmids"]} == packet[
+        "papers"
+    ].keys()
+    identity = read(d / "identity-114.json")["exemplars"]
+    for key, row in seats.items():
+        actual = current[key]
+        assert actual["example_code"] == row["code"]
+        if key != "D06A-1":
+            assert not evidence[actual["name"]]["after"]
+        item = identity[row["code"]]
+        assert (item["permit"], item["form"]) == (row["permit"], row["form"])
+        if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            assert (
+                p["extract"](
+                    Path(folder) / row["path"],
+                    item["permit"],
+                    p["ATC"]["links"](item["inserts"])[0],
+                    row["partners"],
+                    include_pk=True,
+                    record_stops=True,
+                )
+                == row["capture"]
+            )
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        gate["replay"](Path(folder), preflight)
+        methods = runpy.run_path(str(ROOT / "scripts/atc3_methods.py"))
+        files = [
+            r["file"] for responses in trail["captures"].values() for r in responses
+        ]
+        assert (
+            methods["cached_responses"](Path(folder) / "review", files)
+            == trail["captures"]
+        )

@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s92b
+
+[300/459，差 114 席](../docs/atc3.md#s92b)。續用 s92b 的 progress、triage、sweep、status、product 與本機 s92bresult.json、s92baudit.json。s93 依 s91-screen 重查 143 筆及十二項只差一位的名稱。s94plan 已查 diazoxide 等，先排除兩個詞警示及一頁不完整。查 17627681 的分組，回查 42708226 時保留 s69 的模型與輸注差異。
+
 ## 2027-01-01 s91
 
 [完成 88 筆新增線索](../docs/atc3.md#s91)，覆核十二個差一位的名稱。進度仍為 s90b 的 300/459，差 114 席。下批沿用 s90b 的 sweep、status、triage 與本機 s90bresult.json、s90baudit.json，s91-screen 供差異重播。優先找 138 個零夥伴席次中的具名對照，查鹽型與劑型、手術逆轉藥和交替療程。
