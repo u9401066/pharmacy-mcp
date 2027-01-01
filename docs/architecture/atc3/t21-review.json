@@ -1,0 +1,123 @@
+{
+  "scope": "reading_only",
+  "through": "20270101-t19b",
+  "credit": false,
+  "clinical_transfer": false,
+  "preflight_sha256": "b3a0c95ca3c15ac8db88c960611b2af0727a0f35c8b93e7c0e998d0d44b18078",
+  "records": {
+    "2335275": {
+      "abstract_sha256": "811d2899ba99f060e7ceb1b312703fca444026ae113b51af4ffd29c0528e57b3",
+      "searches": [
+        "s34-bisacodyl-colon",
+        "s39-bisa-rectal"
+      ],
+      "captures": [
+        {
+          "file": "t21-full-2335275.json",
+          "sha256": "da2c45f7cefbf3c28f95929e66d79ad56f02dd745dff06060b9be0f332fc01f4",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "basis": "30 人灌腸研究中預處理未防止深部損傷，另有預試及四人時程。",
+      "next_step": "取各臂深部病灶事件數及分析分母。"
+    },
+    "7766747": {
+      "abstract_sha256": "fd3e581a2de7b1ee969728fd58160931e251fe9e239bc1bcf29a0470004e2b82",
+      "searches": [
+        "s34-bisacodyl-motility"
+      ],
+      "captures": [
+        {
+          "file": "t21-full-7766747.json",
+          "sha256": "40612c5115062fe4f8d1f9c5e4628d03276dc1f107f79e282113753266ecf906",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "basis": "兩階段不同的通過時間基準。",
+      "next_step": "追試驗臂分母、loperamide 劑量與絕對時間。"
+    },
+    "41413756": {
+      "abstract_sha256": "da5010f71be28f9ee9333b88dcb9801e483acaef30d0c86fb01250227981abf6",
+      "searches": [
+        "s31-bisacodyl-challenge",
+        "s34-bisacodyl-motility"
+      ],
+      "captures": [
+        {
+          "file": "t21-full-41413756.json",
+          "sha256": "cac65fdadc52bec3da7b8ab2c8f2622f0fd8c06162d4ab625c222658f5870843",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "basis": "本試驗比較 linaclotide 與安慰劑，bisacodyl 是過去研究。",
+      "next_step": "回查先前的原始臂，分清背景及本次給藥。"
+    },
+    "39438126": {
+      "abstract_sha256": "f2f5be76c494144bd8910db572f817a1d6c317a922d1d24a2746f246146d7f4e",
+      "searches": [
+        "s39-bisa-rectal"
+      ],
+      "captures": [
+        {
+          "file": "t21-full-39438126.json",
+          "sha256": "4e02cff2b1cc640039beab6868d667d82ea48faa4d5a1b9db9a37b44e68ad94c",
+          "state": "preview",
+          "pmc": "PMC11671975"
+        }
+      ],
+      "basis": "第二部分為 bisacodyl 與 hyoscine 的交叉比較，非共同給藥。",
+      "next_step": "查療程、洗脫期及 macrogol 的試驗階段。"
+    },
+    "17300303": {
+      "abstract_sha256": "df0642e128e0c94b7596bd36cb33b2c2ebd4d222c6bf15c5fcc00646a597ea35",
+      "searches": [
+        "s36-albumin-iv"
+      ],
+      "captures": [
+        {
+          "file": "t21-full-17300303.json",
+          "sha256": "b895ff1f1c584ca972a96df27f8a65582f7aeeab66950dedf37da921eb819325",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "basis": "13 人輸注白蛋白，另 15 人併用 furosemide。非隨機且先後收案。",
+      "next_step": "查基線差異及四小時組間對照，不能由組內顯著性推組間差異。"
+    },
+    "9523740": {
+      "abstract_sha256": "c779797103487097a9626d7ba21e464f1d3bccf32c78b836f7b6d9bda692df52",
+      "searches": [
+        "s20-filgrastim"
+      ],
+      "captures": [
+        {
+          "file": "s38-full-9523740.json",
+          "sha256": "d1d1c8d67aabf38ad98e129cc1ee7a762a61cad3bf08ce2b8af241173f76ce77",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "basis": "MX2 後 24 小時起給 filgrastim，25 人對 27 人歷史對照。兩組劑量範圍不同，代謝物敘述先列 M4 後列 M2。",
+      "next_step": "核對原表及採樣時間，勿將首劑前分布變化歸因於後續給藥。"
+    },
+    "9626219": {
+      "abstract_sha256": "5b63684cebd460bdf75529cc7b17ac44cf5b9e339ef00ece0739382595132ce4",
+      "searches": [
+        "s53-filg"
+      ],
+      "captures": [
+        {
+          "file": "t21-full-9626219.json",
+          "sha256": "f21a8b9fb03315d2dfa65236518c073f4f8a3cb47b47d0df0d7bf1ae60905e10",
+          "state": "notice",
+          "pmc": null
+        }
+      ],
+      "basis": "56 名可評估者，KRN8602 劑量遞增後加 filgrastim 支持，兩階段建議劑量不同。",
+      "next_step": "核實與 9523740 的重疊、同劑量比較及採樣時序。"
+    }
+  }
+}

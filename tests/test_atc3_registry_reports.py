@@ -149,3 +149,53 @@ def test_lyophilized_mitomycin_routes_require_the_product_and_indication():
         product["screen_routes"](
             row, "injection", partners, {**screen, "indication_routes": {}}
         )
+
+
+def test_bisacodyl_rectal_challenge_does_not_transfer_to_enteric_tablet():
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    source = D / "t21-archive-preflight.json"
+    checked = read(source)
+    notes = read(D / "t21-review.json")
+    assert not notes["credit"] and not notes["clinical_transfer"]
+    assert notes["preflight_sha256"] == M["sha"](source)
+    assert len(notes["records"]) == 7
+    for pid, item in notes["records"].items():
+        record = checked["records"][pid]
+        assert item["searches"] == record["current"]
+        assert item["abstract_sha256"] == record["abstract_sha256"]
+        assert item["basis"] and item["next_step"]
+    batch = read(ROOT / "src/pharmacy_mcp/data/ddi_batches/20270101-t21b.json")
+    for decision in batch["decisions"]:
+        gate["check_selection"](checked, decision)
+    for condition in batch["conditions"]:
+        assert (
+            condition["source_sha256"]
+            == notes["records"][condition["pmid"]]["abstract_sha256"]
+        )
+    seat = "A06A-3"
+    result = read(D / "progress-114-t21b.json")
+    assert result["counts"]["seats"]["after"]["at_least_3"] == 310
+    assert result["seats"][seat]["after"] == 3
+    partners = result["evidence"]["BISACODYL"]["after"]
+    assert partners == {
+        "digoxin": ["1981783"],
+        "misoprostol": ["2335275"],
+        "loperamide": ["7766747"],
+    }
+    row = read(D / "product-114-t21b.json")["records"][seat]
+    review = read(D / "product-114-t21b-review.json")
+    screen = review["route_screens"][seat]
+    routes = product["screen_routes"](row, "oral", partners, screen)["studies"]
+    assert routes["2335275"]["status"] == "different_route"
+    assert routes["7766747"]["status"] == "unknown"
+    with pytest.raises(ValueError, match="original product"):
+        product["screen_routes"](row, "rectal", partners, screen)
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        gate["replay"](cache, source)
+        methods = runpy.run_path(str(ROOT / "scripts/atc3_methods.py"))
+        captures = {pid: r["captures"] for pid, r in notes["records"].items()}
+        files = [item["file"] for group in captures.values() for item in group]
+        assert methods["cached_responses"](cache / "review", files) == captures
+        product["extend_review"](review, cache / "pklabels", "t21b")

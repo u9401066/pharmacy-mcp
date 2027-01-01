@@ -3474,3 +3474,24 @@ python scripts/atc3_reading_review.py "$@" --notes "$d/t20-notes.json" --missing
 
 - [1843801](https://pubmed.ncbi.nlm.nih.gov/1843801/) 的 20 人中 dantrolene 與 bromocriptine 各單用兩人、合用四人。摘要未列各組獨立結果，須核對起始嚴重度及事件原表。[36721808](https://pubmed.ncbi.nlm.nih.gov/36721808/) 的皮膚穿透試驗使用大鼠。[43088807](https://pubmed.ncbi.nlm.nih.gov/43088807/) 對照帕金森病背景治療，無法確認合併藥物隨時間變化及依從性。
 - [缺口重算](architecture/atc3/t20-gaps.json)顯示，即使採用所有未核實的名稱，也至少還要為 36 席找出 81 個新的席次與夥伴組合，才能到 414。這是樂觀下界。對缺三個新名稱的 63 席另行[查找名稱](architecture/atc3/t20-terms.json)，23 席查到線索。182 篇中 181 篇的來源及候選配對不變。[唯一新增的 26900268](architecture/atc3/t20-review.json) 將 terlipressin 和 dopamine 加 furosemide 分置兩臂，albumin 兩臂均用，不能將不同臂藥物配對。
+
+## t21b
+
+[固定分母](architecture/atc3/progress-114-t21b.json)由基線 10/459、上批 309/459 增至 **310/459（67.54%）**，其中 198 席登錄欄位相符。至少一位夥伴 332 席，額外高風險 10/10 分列。[餘下 149 席](architecture/atc3/triage-114-t21b.json)中 11 席差一位、11 席差兩位、127 席差三位。離 414 席仍差 104 席。
+
+重讀[七頁既有檢索](architecture/atc3/t21-archive.json)，從摘要中的預處理及有無合用條件找出兩篇原始人體試驗。兩篇全文取得結果都是存取提示，以下依摘要判讀。[追查紀錄](architecture/atc3/t21-review.json)列出另外五篇未增計原因，包括分屬不同臂、歷史對照、劑量與時序不一致。
+
+| A06A-3 研究 | 可重播的結果 | 停止條件 |
+| --- | --- | --- |
+| [loperamide，7766747](https://pubmed.ncbi.nlm.nih.gov/7766747/) | 30 名健康受試者的研究。10 mg bisacodyl 在一般及 loperamide 減慢通過的兩階段，結腸通過時間縮短至各自對照的 23% 及 31%。 | 分母基準不同。未核實兩階段差異檢定、各臂人數或途徑。 |
+| [misoprostol，2335275](https://pubmed.ncbi.nlm.nih.gov/2335275/) | 平行試驗 30 人接受 10 mg bisacodyl 灌腸。事先以 400 μg misoprostol 灌腸未防止深部隱窩損傷。 | 未取得深部損傷分組數。四人時程子組不能加到總人數，不推論口服作用。 |
+| [digoxin，1981783](https://pubmed.ncbi.nlm.nih.gov/1981783/) | 既有研究，11 人同時給藥與先給 digoxin 兩小時的結果不同。 | 摘要未核實台灣品項。仿單強心配醣體警示涉及電解質狀態，不能代替血中濃度比較。 |
+
+[台灣 BC256961G0](architecture/atc3/product-114-t21b-review.json) 為 5 mg 腸溶糖衣錠，第 7 節沒有逐一列出上述三個名稱。產品層仍有 285 項對照，其中 27 項來源差異，排除後 38 席達三項。[閱讀清單異動](architecture/atc3/reading-changes-t21b.json)移出 11 筆、未變 1,549 筆，未刪除歷史紀錄。[出版標記回查](architecture/atc3/t21b-status.json)涵蓋 1,260 篇收件，後續更正仍需追蹤。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_preflight.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/sweep-114-t19b.json" "$d/t19b-status.json" "$d/t21-archive.json"
+python scripts/atc3_product_evidence.py lookup BC256961G0
+python scripts/atc3_product_evidence.py study-delta --batch t21b
+```

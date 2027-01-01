@@ -1,0 +1,33 @@
+{
+  "index_sha256": "1dbe3b9343899294669987518f81d3ba1d2e0f1ff4d5a67f958a44c753d29a3f",
+  "prior_sha256": "1ec4bcaa261f8503f08829579c8495b293da204923088e57b3b67ccd2d82a8f9",
+  "seats": {
+    "A06A-3": {
+      "route": "oral",
+      "next_step": "本品為 5 mg 腸溶糖衣錠。第 7 節警示過量且併用利尿劑或腎上腺皮質類固醇時的電解質風險、強心配醣體敏感性與合用其他瀉劑的胃腸反應。未具名確認這三對。核實給藥途徑、時序及原製劑，不從灌腸試驗推論口服反應。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "A06A-3": {
+      "code": "BC256961G0",
+      "source_sha256s": [
+        "c0b883e0460500e3db5906cdcf2015cdcb90c0b51a08658b34ad24b873b5d2cf"
+      ],
+      "studies": {
+        "1981783": {
+          "route": "unknown",
+          "basis": "摘要提及 Dulcolax，未明列 bisacodyl 的給藥途徑與劑型。"
+        },
+        "7766747": {
+          "route": "unknown",
+          "basis": "10 mg 的腸道通過試驗未明列給藥途徑。"
+        },
+        "2335275": {
+          "route": "rectal",
+          "basis": "健康受試者使用 10 mg bisacodyl 灌腸，直腸活檢。"
+        }
+      }
+    }
+  }
+}

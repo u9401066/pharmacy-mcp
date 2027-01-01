@@ -1,0 +1,154 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t21b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s34-bisacodyl-motility": {
+      "query": "bisacodyl[tiab] AND (atropine[tiab] OR codeine[tiab] OR morphine[tiab] OR loperamide[tiab] OR neostigmine[tiab] OR prucalopride[tiab] OR ondansetron[tiab] OR naloxone[tiab] OR clonidine[tiab] OR somatostatin[tiab] OR octreotide[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "32068445",
+        "36773732",
+        "38126560",
+        "3979227",
+        "31416107",
+        "33301221",
+        "31170120",
+        "32135532",
+        "4419566",
+        "1195655",
+        "16803421",
+        "40295795",
+        "40859739",
+        "7766747",
+        "27750301",
+        "41413756",
+        "23455626",
+        "37155248",
+        "31124873",
+        "43254805"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "s34-bisacodyl-colon": {
+      "query": "bisacodyl[tiab] AND (colonic[tiab] OR colon[tiab] OR rectal[tiab]) AND (stimulat*[tiab] OR induced[tiab] OR response*[tiab]) AND (inhibit*[tiab] OR block*[tiab] OR antagonist*[tiab] OR pretreatment[tiab] OR cholinergic[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "34231391",
+        "19126187",
+        "2335275"
+      ],
+      "total": 3,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "7766747": {
+      "pmid": "7766747",
+      "title": "Effect of lactose, lactulose and bisacodyl on gastrointestinal transit studied by metal detector.",
+      "year": "1995",
+      "doi": "10.1111/j.1365-2036.1995.tb00354.x",
+      "abstract_sha256": "fd3e581a2de7b1ee969728fd58160931e251fe9e239bc1bcf29a0470004e2b82"
+    },
+    "2335275": {
+      "pmid": "2335275",
+      "title": "Morphological consequences of bisacodyl on normal human rectal mucosa: effect of a prostaglandin E1 analog on mucosal injury.",
+      "year": "1990",
+      "doi": "10.1016/s0016-5107(90)70960-1",
+      "abstract_sha256": "811d2899ba99f060e7ceb1b312703fca444026ae113b51af4ffd29c0528e57b3"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "loperamide",
+        "bisacodyl"
+      ],
+      "searches": [
+        "s34-bisacodyl-motility"
+      ],
+      "findings": [
+        {
+          "pmid": "7766747",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "colonic transit relative to control with and without loperamide",
+          "direction": "reported",
+          "observation": "給予 10 mg bisacodyl 後，未使用與使用 loperamide 兩階段的結腸通過時間分別縮短至各自對照的 23% 和 31%。兩種量測方法相關係數 0.75。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 30.0,
+            "bisacodyl_mg": 10.0,
+            "percent_of_control_without_loperamide": 23.0,
+            "percent_of_control_with_loperamide": 31.0,
+            "method_correlation": 0.75
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "misoprostol",
+        "bisacodyl"
+      ],
+      "searches": [
+        "s34-bisacodyl-colon"
+      ],
+      "findings": [
+        {
+          "pmid": "2335275",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "rectal crypt injury following bisacodyl enema",
+          "direction": "reported",
+          "observation": "30 人平行試驗中，10 mg bisacodyl 灌腸後 30 分鐘內皆有表面上皮及隱窩上三分之一損傷。先用 misoprostol 400 μg 灌腸也未能防止隱窩下三分之一損傷。",
+          "pathways": [],
+          "measurements": {
+            "parallel_n": 30.0,
+            "bisacodyl_mg": 10.0,
+            "misoprostol_ug": 400.0,
+            "minutes": 30.0,
+            "biopsy_cm_from_anus": 10.0,
+            "subset_n": 4.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "bisacodyl",
+        "loperamide"
+      ],
+      "pmid": "7766747",
+      "endpoint": "colonic transit relative to control with and without loperamide",
+      "locator": "abstract",
+      "source_sha256": "fd3e581a2de7b1ee969728fd58160931e251fe9e239bc1bcf29a0470004e2b82",
+      "index_drug": "bisacodyl",
+      "measured_entity": "physiologic_response",
+      "population": "30 名健康受試者，第一階段為一般條件，第二階段用 loperamide 使通過時間加倍以模擬便秘。",
+      "limits": "未明示 bisacodyl 組分母或兩階段交互項檢定。不同對照基準，不能用百分比相減推算絕對時間或推定拮抗。乳糖與乳果糖為其他試驗條件。"
+    },
+    {
+      "pair": [
+        "bisacodyl",
+        "misoprostol"
+      ],
+      "pmid": "2335275",
+      "endpoint": "rectal crypt injury following bisacodyl enema",
+      "locator": "abstract",
+      "source_sha256": "811d2899ba99f060e7ceb1b312703fca444026ae113b51af4ffd29c0528e57b3",
+      "index_drug": "bisacodyl",
+      "measured_entity": "physiologic_response",
+      "population": "正常受試者，距肛門 10 cm 處取直腸活檢，盲判組織切片。",
+      "limits": "未報深部損傷各組人數或差異檢定。預試各六人未用 bisacodyl，另四人時程子組不能加到平行組。不可推論口服腸溶錠效應。"
+    }
+  ]
+}

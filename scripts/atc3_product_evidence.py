@@ -112,8 +112,9 @@ PREVIOUS = {
     "t15b": "t13b",
     "t17b": "t15b",
     "t19b": "t17b",
+    "t21b": "t19b",
 }
-LATEST = "t19b"
+LATEST = "t21b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -178,6 +179,7 @@ CAPTURE_DATES = {
     "t15b": "20270101",
     "t17b": "20270101",
     "t19b": "20270101",
+    "t21b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1047,6 +1049,7 @@ def validate_case(key, row, case, identity, cache):
         "膜衣錠",
         "錠劑",
         "糖衣錠",
+        "腸溶糖衣錠",
         "腸溶膜衣錠",
         "持續性藥效膠囊劑",
         "持續性藥效錠",
@@ -1349,6 +1352,7 @@ def screen_routes(row, product_route, partners, screen):
         "錠劑": "oral",
         "膜衣錠": "oral",
         "糖衣錠": "oral",
+        "腸溶糖衣錠": "oral",
         "持續性藥效膜衣錠": "oral",
         "持續性藥效錠": "oral",
         "膠囊劑": "oral",
@@ -1600,6 +1604,7 @@ def screen_routes(row, product_route, partners, screen):
                 "cutaneous",
                 "transdermal",
                 "vaginal",
+                "rectal",
                 "intramuscular",
                 "oral_and_intravenous",
                 "oromucosal",

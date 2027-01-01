@@ -1,0 +1,67 @@
+{
+  "patch_sha256": "d65ce3778cebd6448e29dce361c42410d88592bce322086023df92328bf77367",
+  "snapshot": "dbb71f8bb92fc4a5fc03c826264e903fdfbff35b1646c68ad4c3324ffb5fcaca",
+  "records": {
+    "A06A-3": {
+      "name": "BISACODYL",
+      "code": "BC256961G0",
+      "ingredient": "BISACODYL 5 MG",
+      "form": "腸溶糖衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第025696號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025696號",
+          "sha256": "c0b883e0460500e3db5906cdcf2015cdcb90c0b51a08658b34ad24b873b5d2cf",
+          "observed": "2027-01-01T09:01:03.273287+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC025696%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "exit": 0,
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "91f107192b155951a7b5c3ab2fb20608f63bd81b55c0ba3ea0d92a8c634327da",
+            "3": "a2830b9cab33e0fb363ca91cf940cb682f371b1998639204714e911282c6c190",
+            "7": "4b097bcbce782b18f624398d87826b7a37d8f6756891a12892862cd5a76f6d97",
+            "11": "58d2a1da780298fd54c613e22c3859e4a5d70f741afeb69508ef07f5971c7232"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "A07D-1": {
+      "name": "LOPERAMIDE",
+      "code": "AC222891G0",
+      "ingredient": "LOPERAMIDE HCL 2 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第022289號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第022289號",
+          "sha256": "0a4b064dee875590a20d7a9166cabd0caf3080719c8b75217f2ba25776a3d691",
+          "observed": "2026-12-31T15:12:39.445775+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC022289%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "93d53dad275277b9c135e827a91dfe2e378c245ae752811c85803fee9e6a89ae",
+            "3": "a980279a6446f8053d9b9d079966c54d5c59287f416c187a28b23a3601e73a1c",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

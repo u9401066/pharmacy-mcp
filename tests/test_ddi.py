@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t19b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t21b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1336 and result["counts"] == {"endpoint": 9, "signal": 71}
+    assert result["pairs"] == 1338 and result["counts"] == {"endpoint": 9, "signal": 71}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -5136,3 +5136,25 @@ async def test_reserpine_challenges_and_unresolved_add_on_contexts():
     assert lookup("urea", partner="capecitabine")["uncertainty"] == "unresolved"
     pk = lookup("sunitinib", partner="urea")["claims"][0]["studies"][0]
     assert pk["study_condition"]["metabolite"] == "N-desethyl sunitinib"
+
+
+@pytest.mark.asyncio
+async def test_bisacodyl_keeps_phase_controls_and_distinct_challenge_denominators():
+    h = PharmacyHarness()
+    for partner in ("loperamide", "misoprostol"):
+        for left, right in (("bisacodyl", partner), (partner, "bisacodyl")):
+            reply = await h.query(
+                left, intent="interaction", context={"partner": right}
+            )
+            (claim,) = reply.data["provider_results"]["ddi-evidence"]["claims"]
+            (study,) = claim["studies"]
+            values = study["measurements"]
+            assert study["direction"] == "reported"
+            assert not study["study_condition"]["clinical_transfer"]
+            if partner == "loperamide":
+                assert values["percent_of_control_without_loperamide"] == 23
+                assert values["percent_of_control_with_loperamide"] == 31
+            else:
+                assert values["parallel_n"] == 30 and values["subset_n"] == 4
+                assert "灌腸" in study["observation"]
+    assert not lookup("bisacodyl", partner="hyoscine")["claims"]

@@ -1,0 +1,1545 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t19b",
+  "inputs": {
+    "sweep-114-t19b.json": "df82ba481fbce1816a3c168919e08c3af082476bfe19be3ffe4ca399d49a5166",
+    "t19b-status.json": "b8107284a5c56e2a51e1be19c712387bc184dc4c6150aeb40a260b6d3cfe96a5",
+    "t21-archive.json": "85cbd0ab7997fd12c4c295e0d63db7070632c4a0e4ef50965c9f60b5c4588e5d"
+  },
+  "current_sha256": {
+    "s20-filgrastim": "2c775e5ab13c85e3f4e5f681874f57746b03c208b3627efac6e8e2d67bf50019",
+    "s31-bisacodyl-challenge": "43ae7eb7b52615778aee49d2612f4d33e07c85fe4eee8f652011215bb65dc436",
+    "s34-bisacodyl-colon": "f6b82cc16cdb348feff6245a0113f65017a68eb674c9117ef783c60d0d3bbfec",
+    "s34-bisacodyl-motility": "4aa9ea45c7aa8e40469b8c77103d5ba45cec8c5dc19c54c33d14a079f0412c56",
+    "s36-albumin-iv": "7f5e51675cb676f0590325f133d0847a9ea5da104c1b570d1df40763224a9002",
+    "s39-bisa-rectal": "13b428d695613518ff9cca3c8e57c935b7a91b9e67d905916bf630ac09206143",
+    "s53-filg": "f3de7579150d41274e7a4820480ba29320d3bb97b37c1ea8245e8f128bc2515e"
+  },
+  "counts": {
+    "new_searches": 0,
+    "reused_searches": 7,
+    "historical_searches": 3500,
+    "historical_pages_read": 54,
+    "pmids": 120,
+    "repeated": 120
+  },
+  "actions": {
+    "check_species": 7,
+    "inspect_control_and_endpoint": 18,
+    "read_other": 92,
+    "retrieve_abstract": 3
+  },
+  "records": {
+    "10080614": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [
+        "s38-fil-chem",
+        "s38-fil-kin",
+        "s88-fil",
+        "s92-feb",
+        "t15-coli2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "066bdd126a7b33cf4357ae6ff33d4f51759cc8b1d4a2e15b000aad89fca15d36"
+    },
+    "10641590": {
+      "current": [
+        "s20-filgrastim",
+        "s53-filg"
+      ],
+      "previous": [
+        "s92-feb"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f3adf443d5309fefb88b1aacbafe49598b63dd0c0d220551cb383294811d5e5b"
+    },
+    "10893282": {
+      "current": [
+        "s20-filgrastim"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "756cb948982122a14999cee8cc209749773ca787be0dd78bc2b4e2b9dab86e19"
+    },
+    "10986062": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [
+        "s92-feb",
+        "t15-coli2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9c7a736e87c81edd38a8d6cb32d83fd6f0abe62e292d1b0ea697addf97d7c0ec"
+    },
+    "11157037": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [
+        "s38-fil-kin",
+        "s92-feb",
+        "t15-coli2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d978c2359176a3abf85a0caf6f55676cd88d79f54af2ac69a4ab78b7e2db52ae"
+    },
+    "11334057": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [
+        "s92-feb",
+        "t15-coli2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "371dd134f8343b1e6104e00d3c14ec3fcf883309679a35ebf6acc6b042a190e4"
+    },
+    "11489805": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "817f5b766da741f856fc713c304ed56f15816878a0f29551a09d16f69afa8db2"
+    },
+    "11511790": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s28-albumin-diuretic",
+        "s28-albumin-pk",
+        "s37-albumin-rx",
+        "s41-albumin-pk",
+        "s47-albumin-ant",
+        "s48-ald-clinical",
+        "s48-ald-pk",
+        "t17-hsa2",
+        "t19-albp3",
+        "t19-albv"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "37e475c9a012fbb5d4b5895c069827f20d0b168e98b7bf4bb2f4990401acfe34"
+    },
+    "11897546": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s90-alb",
+        "t17-alp"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e2085d96c76db229411413aa8b3bf4c4bfe7dbe33f0f8050b68f19a275316631"
+    },
+    "1195655": {
+      "current": [
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [
+        "A06A-2",
+        "s39-bisa-mano",
+        "s49-bis-rev",
+        "t19-bisa2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "68f3fc402273f0f982bf81afed6527bb2629e09526f4d6b6b92e530e15dad260"
+    },
+    "12123336": {
+      "current": [
+        "s20-filgrastim",
+        "s53-filg"
+      ],
+      "previous": [
+        "s38-fil-chem",
+        "s92-feb",
+        "s96-fil"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a486bf720f11faf9d8771b57b340bf77bfecf9878441f1dfda96f13bbf9f9eda"
+    },
+    "12543890": {
+      "current": [
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "s90-bis",
+        "t01-bis",
+        "t15-sub"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7b328d567d7db88f72d166a13754a7452b44c9adffc64bff407f3a2907f43c4f"
+    },
+    "12560443": {
+      "current": [
+        "s20-filgrastim"
+      ],
+      "previous": [
+        "s38-fil-chem",
+        "s98-fil"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "20618ba953f6e03e19d1c8a36f91bff03f8766705cb4ae335bc36f30a9479269"
+    },
+    "12795532": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [
+        "s38-fil-chem",
+        "t15-coli2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6d7cf740dd7d622d13aa207fe0cc00618f3c13d142094dc7d05c2c1fbc7f1630"
+    },
+    "12855624": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "640ec5fc8596bca4f318568352e856c466410343979555ed5df4baac3171984e"
+    },
+    "12870774": {
+      "current": [
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "s98-bisa",
+        "t01-bis"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "133e5f5591b8875d4ae22f77ba2c7c6bc7b6688251cf317a4340a22017043635"
+    },
+    "12900776": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d88e1a734a67138dbd1a2f6b0883d7b630d2150155fb5f4e0d29919a3680c4b2"
+    },
+    "1300971": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "75c80cc042dbc7c8ac9478a09262cb4dee0b88323b7d9a0adb1eca6e0293eed9"
+    },
+    "14565651": {
+      "current": [
+        "s20-filgrastim"
+      ],
+      "previous": [
+        "s38-fil-chem",
+        "s92-feb"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5e90cfec9937c7b0bad1eec531e058bcaa2683c6d4b4e05507f8cfce41e4e276"
+    },
+    "16622259": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [
+        "s88-fil",
+        "t15-coli2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4c535a7a84d8bf5680fa2890b478a3eb81a0fb6e0e041957afc06e7f519711a0"
+    },
+    "16803421": {
+      "current": [
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6fadfd69d146246d3fb2fa708e46feab7c339581031d940a94673c8f2513a9d3"
+    },
+    "17134488": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s47-albumin-ant",
+        "s48-ald-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5a81e51e6d16a117cff29c8b73a722372a2d56c8cb375fc3fbc568d72fe6f696"
+    },
+    "17136691": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s28-albumin-diuretic",
+        "s47-albumin-ant",
+        "s48-ald-pk",
+        "t17-alp",
+        "t19-albv"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e39b2cb313b4c043e74e3720c7ddcaa193b72637fba04a2710bf3dfdac144535"
+    },
+    "17300303": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "t17-hsa2",
+        "t19-albp3"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "df0642e128e0c94b7596bd36cb33b2c2ebd4d222c6bf15c5fcc00646a597ea35"
+    },
+    "17637690": {
+      "current": [
+        "s20-filgrastim",
+        "s53-filg"
+      ],
+      "previous": [
+        "s92-feb",
+        "t15-col",
+        "t15-coli2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b69c4c9f66f36e13ebb25b4c60ded28f02ce2bfec97d0c62dfbbe0b8b41ca13c"
+    },
+    "1825077": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "91d5da70c5351d46a6b97509c397b46519b2326f8760921f66fb652dc299d521"
+    },
+    "1832746": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b96f4dc23d8dc4f221c7e27d76ab8f005ab6adb07977663c1018a478209c529d"
+    },
+    "1879250": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s47-albumin-ant",
+        "s48-ald-pk",
+        "t01-probe2two"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3b05a24c63d31a2769486163a3107dd7f8279791cf1635a5265871c99d688399"
+    },
+    "18945246": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "t19-albp3"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0236540d0208cb577bb728ae7d83ccfa8659bc35cfa9ac6afcc60df9cfd288ed"
+    },
+    "19126187": {
+      "current": [
+        "s34-bisacodyl-colon",
+        "s39-bisa-rectal"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "338ab58ab1aec8483a0435cb471c4e9d9704afeb385a64245440e12309a767ed"
+    },
+    "19395467": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "35dfe5d79c38b075f8a5a436035e272b7e7e9091abf0a4d5e092a32a7878006d"
+    },
+    "1965738": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s28-albumin-diuretic",
+        "s36-albumin-volume",
+        "s41-albumin-pk",
+        "s41-albumin-vaso",
+        "s48-ald-pk",
+        "s82-alb",
+        "t01-album",
+        "t19-albv"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "67035ee1b3d085274f451ebd6f8806b458ec419900da5c07b86bd75766516fbf"
+    },
+    "19689472": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e77b764193c8958abdf971eae92e3b0717dfc0600797bbcc5fdf24fa32469d87"
+    },
+    "1986555": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "693461fe656e170bf9af772f3437d993e3721e4bf0aa37e256610ac7f49741ac"
+    },
+    "19920107": {
+      "current": [
+        "s20-filgrastim",
+        "s53-filg"
+      ],
+      "previous": [
+        "s38-fil-chem",
+        "s92-feb",
+        "s96-fil",
+        "s98-fil"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ea014c2ff5a6eb6a1c5bbb70cff193ea8b38fc2f613cb7ca742d84c920098cf1"
+    },
+    "20019087": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [
+        "s38-fil-chem"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "265c038789fad2d5ef6575193f56ce2fe7a3ebb3af91cb7cbc63004794da4486"
+    },
+    "20142595": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [
+        "s38-fil-chem"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "13046eb21bfd44bd34ad279da30ff807b546ff1b74e0e07044af283561b617f6"
+    },
+    "20881223": {
+      "current": [
+        "s20-filgrastim"
+      ],
+      "previous": [
+        "s92-feb",
+        "s96-fil"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f487ef566fee5f4225f08b849c7b6699447420d0578f49c7d927c4075d7adf11"
+    },
+    "2123913": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8a2fcb02ef0e04808fee354fc52f60202b58f16175382c26952c06611e96765b"
+    },
+    "21455322": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s36-albumin-volume",
+        "s48-ald-clinical",
+        "s48-ald-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "93fe5d989d2e2907b753394f99f30fae162f24a47d9509af22cdf0e3676f4b45"
+    },
+    "21566302": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "C03C-0",
+        "t17-hsa2",
+        "t19-albp3"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7015aa0aad761d32bfabdc92b0e5b62868e04f3dd41a5467c711360cfe5c4614"
+    },
+    "22757618": {
+      "current": [
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "s53-ch-29",
+        "s82-bis2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f8131c056eccca8fc1b3c458d38a8262ac99f335ec2da169c5151db5a19bb002"
+    },
+    "22991919": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6100c5e3a6c6a13c6e6b3c31accbe1558e82d665571e1b9569e5335effed4456"
+    },
+    "23030503": {
+      "current": [
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "s53-ch-29",
+        "s82-bis2",
+        "t01-bis"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fe49b2ad4fb5e7fe457b4efc64d28fd1ad20296e56e016dc82155870d9e1948b"
+    },
+    "2335275": {
+      "current": [
+        "s34-bisacodyl-colon",
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "t17-bisap"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "811d2899ba99f060e7ceb1b312703fca444026ae113b51af4ffd29c0528e57b3"
+    },
+    "23455626": {
+      "current": [
+        "s31-bisacodyl-challenge",
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a15fa490ce161b909b07ed870094014ab6b0ceba12eb55dcb108ccab208e682c"
+    },
+    "235396": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s47-albumin-ant",
+        "s48-ald-pk",
+        "t01-probe2two"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "db3b022801c36458aac0a50dbe449e79f385a127310a476ed38bc7030b729c1e"
+    },
+    "25056504": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ea4bf9a7dd40bd5dd06b77b4bb47fb616a1d5c4a2007a8e02ed5c4ec667b4824"
+    },
+    "2533297": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5005420d78d1fb997b93fe8dac7ce622c83c4d5fe47c309af6789f23592212ed"
+    },
+    "26867952": {
+      "current": [
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "s53-ch-29",
+        "s82-bis2",
+        "t01-bis"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "32d44c7a3433606b30e25959a8237dfe18aa059cf6009d335b16d5f4f4d5fded"
+    },
+    "27138868": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5941c03750390e7126e00f04d808a75e9cd4d52366af4dac763dcbc3eac3c3be"
+    },
+    "27612462": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [
+        "s92-feb"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "70c5c481260bfe384eb5f7044edaf6e61370d1201da5d6d335d845c23c8380d5"
+    },
+    "27750301": {
+      "current": [
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "2776703": {
+      "current": [
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "t17-bisap"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f24e113da20be31fce837c71ef6f26758000e7a4d04e5aef2747be42e61d13c9"
+    },
+    "27917793": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "905ff73c5604b12e358f78a34f56bb1f1cf91c23eccebc18c1961d866a1cba8c"
+    },
+    "28209267": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s48-ald-clinical"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "102723b9285d17a38eb878bfdfb77a71dcbaf4adbef492dfab76d93a5ecf9ff8"
+    },
+    "28423917": {
+      "current": [
+        "s31-bisacodyl-challenge"
+      ],
+      "previous": [
+        "s90-bis"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "809d2074b3eca165032d2e87fec4e6f1605081d9136b667a36eb7468dbb11bb9"
+    },
+    "28443947": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b339a731ff0f1c61c7dcb455517559cb248d3df97094b997c821d586baefaecc"
+    },
+    "29318653": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [
+        "s98-fil"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1d1c8c906aeb1dd3e61827e063a1ea163579c2d07ae16cd802ef0a2e1cc5649d"
+    },
+    "29535105": {
+      "current": [
+        "s20-filgrastim"
+      ],
+      "previous": [
+        "s38-fil-kin",
+        "s92-feb",
+        "s98-fil"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8d22029a60db500f2a4f2e6eb31a6dcddfa6c2229ca6c491ab2eedaf1a36ab06"
+    },
+    "2970621": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s36-albumin-volume",
+        "s48-ald-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1f1413c1f7fc2fbd099712a7193fd0a296055a8e5f1c601dc89e2cc5210fb258"
+    },
+    "29861076": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "t09-album"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "617d698c3e10fe207187920a72baf160a616c8e72d01c5dceeb90752c64e3d95"
+    },
+    "29879013": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s48-ald-clinical"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b13e16cfe7f47cbb557ef604a9283ef56f8fbc9acb31f03898f8d5254f785ff0"
+    },
+    "31124873": {
+      "current": [
+        "s31-bisacodyl-challenge",
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [
+        "s49-bis-rev",
+        "s53-ch-29",
+        "t01-bis",
+        "t15-sub"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fe94b1c4502581fa4668b2bdba38911312d42edbf6498418c42246ffa3812e3d"
+    },
+    "31170120": {
+      "current": [
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "3121349": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "31624d6d4bf02cc29fe89c40d58c222fcdb10627754985026a921ea41251105c"
+    },
+    "31416107": {
+      "current": [
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [
+        "s90-bis"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "92bde105da746ee760f44350c682ede97111b6e07fbecaf0a8d9c6893a09ef38"
+    },
+    "31417680": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [
+        "s38-fil-g"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "94b3a03bca75a74a65f3f607e9abcdffd20734527ec519020dce1a6d9032324b"
+    },
+    "31443924": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a831d46d054cdf56303fedf0d3bd5d225955d79aa0e897d7947ed790a719c929"
+    },
+    "32068445": {
+      "current": [
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [
+        "s39-bisa-mano",
+        "s53-ch-30",
+        "s82-bis2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2c06f58725516d0b97c2b6f221acb3ba230bb8968ad9ce9595b6970f54b2e3d8"
+    },
+    "32135532": {
+      "current": [
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [
+        "t15-sub"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3b1d14a2acdce57ae086568e79327b572eed1349fa1a45881b25caf7d0166341"
+    },
+    "32281199": {
+      "current": [
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "s53-ch-29",
+        "s82-bis2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d5ce508a381a2557053e73eeb11c214b8c12ecc39319c5e5dcaa960baef33cf9"
+    },
+    "3297907": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s36-albumin-volume",
+        "s47-albumin-vaso",
+        "s48-ald-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b9263e2624b6e2812ae7966ef36213cd76a5fd894f56e301ffea542a18688a2b"
+    },
+    "33301221": {
+      "current": [
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [
+        "s39-bisa-mano",
+        "s53-ch-30",
+        "s80-bisa",
+        "s82-bis2",
+        "s90-bis",
+        "t11-bis",
+        "t17-bisap",
+        "t19-bisa2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0ea06f886050cadb40aeb52ab30c2ea2c0378970d43247f9823898e2ba07a146"
+    },
+    "33793091": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [
+        "s38-fil-chem",
+        "s92-feb"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "59e1e93b27a589b19b11e4134a88ea80448fd46d65ab0f7f1ef25cdc829a3c6d"
+    },
+    "33904139": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s28-albumin-pressor",
+        "s36-albumin-volume",
+        "s41-albumin-vaso",
+        "s48-ald-pk",
+        "s82-alb",
+        "t01-album"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5be6330539dc58224ada5d39e2980ab79193a25d61e9b8bb7c475df120a1f7ff"
+    },
+    "34231391": {
+      "current": [
+        "s34-bisacodyl-colon",
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "s53-ch-29",
+        "s82-bis2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e3af6d896c848e314c3fdd59272ac67b3c1d32f05adb4ea1b4c5e1bac8c3104f"
+    },
+    "34767652": {
+      "current": [
+        "s20-filgrastim"
+      ],
+      "previous": [
+        "s92-feb",
+        "s96-fil"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "91d53bee37c59ff69eb3c3dc5fd9ce1154bbe7482a10cddf9af4507ad925bef6"
+    },
+    "35027593": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [
+        "s92-feb",
+        "t19-albp"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1072065e94f1e5c7f7e6b78e7a472e6c4efe680934b2bfaf3a45c3892952104a"
+    },
+    "35929962": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9435a8c97cbbd3747a03b57773ac201f44cdeb6e49edacdee9c5a319ce9311b8"
+    },
+    "36773732": {
+      "current": [
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4573e444d5cb5b30795298b519513016d2ce867a5d4acbd7d230af18d7f05bac"
+    },
+    "36866603": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "baf0531282d7b32d0803ba4b40c8e5fb712b8a9dc1df132b70eacc847b460cb2"
+    },
+    "37096634": {
+      "current": [
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "s53-ch-29",
+        "s82-bis2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "492ce42cd588bb37e2ee019189eeee3fbb5c9f85358c29fff51a3a4d3fadfa08"
+    },
+    "37155248": {
+      "current": [
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "37266627": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f28bc434057a84dc7361aebc39078a6bbf165001dd9e8d8bda015aedd1a9e3d5"
+    },
+    "37989140": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3594ee1f7beaaa15d6d62c392a0c6ac989a9195573fd5ad244c570c2db30df6e"
+    },
+    "38126560": {
+      "current": [
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a1a5e871384672138b8b8f597f9889dd43347cf16859921a49363c4961e53240"
+    },
+    "39438126": {
+      "current": [
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "s82-bis2",
+        "s90-bis",
+        "s98-bisa",
+        "t01-bis",
+        "t11-bis",
+        "t19-bisa2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f2f5be76c494144bd8910db572f817a1d6c317a922d1d24a2746f246146d7f4e"
+    },
+    "3979227": {
+      "current": [
+        "s34-bisacodyl-motility",
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "s39-bisa-mano"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3bd74f84d92c892b4d6004da71f833b2810c8a8715e8e49723b4878cfda81577"
+    },
+    "40028668": {
+      "current": [
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "s53-ch-29",
+        "s82-bis2",
+        "t01-bis",
+        "t15-sub"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4308e50d54d683acccd9394594da23a2742e0cb000f89a9783a2f36047bdb0c9"
+    },
+    "40295795": {
+      "current": [
+        "s31-bisacodyl-challenge",
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [
+        "s39-bisa-mano",
+        "s49-bis-rev",
+        "s53-ch-30",
+        "s82-bis2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "262fc1f5fec7a45f53194dfc7e8e10aae3d8e6e6c1860c23d8420d28f2b3a31f"
+    },
+    "40311834": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s48-ald-clinical",
+        "t17-hsa2",
+        "t19-albp3"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "126cdb422bcc8c425cf4be49dcbc6f3d00b37e9e4e2750f82fc8a7ba10d70a01"
+    },
+    "40859739": {
+      "current": [
+        "s31-bisacodyl-challenge",
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [
+        "s49-bis-rev"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c9db0565ac1de700c36a5a81c33288b19c3de76ef4d1946655bf206258ffa6b7"
+    },
+    "40922353": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s36-albumin-volume"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "95e36727a85109c05f357255d1173cd53adb140028ea024ddd203c2ad152a3ce"
+    },
+    "40962914": {
+      "current": [
+        "s39-bisa-rectal"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "36720dab88b2b0292e67f1a43b9e54f1b2c4777bec31ce5bc1afd664d950031d"
+    },
+    "41218615": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "837936464ad225915631e078e419a66e4198b49c4f1135f81066c4d5610ba196"
+    },
+    "41413756": {
+      "current": [
+        "s31-bisacodyl-challenge",
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [
+        "s39-bisa-mano",
+        "s53-ch-29",
+        "s53-ch-30",
+        "s82-bis2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "da5010f71be28f9ee9333b88dcb9801e483acaef30d0c86fb01250227981abf6"
+    },
+    "42112958": {
+      "current": [
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "s53-ch-29",
+        "s82-bis2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b4a8c5b0d05fd02564d3c62b971b9b56bfcee5e0cfe00122b50c84192fdb2535"
+    },
+    "42413681": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s48-ald-clinical",
+        "s86-albumin",
+        "t17-alp",
+        "t17-hsa2",
+        "t19-albp3"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "61f6b3ec9e5399a9e6f1cefb955f1473adf9ebc8fb7612c6a55aeecaa68bb132"
+    },
+    "42498069": {
+      "current": [
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "s53-ch-29",
+        "s82-bis2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6cdedd7210f9f19da6c5f93e6c48ecc2ef7db5d997b805e6e7646edef62d7125"
+    },
+    "42500327": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [
+        "s92-feb",
+        "t15-coli2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b2d015e4a75eb31fc3f8e09f5888b0f238afdd18a18438c563640f5c7b621a9f"
+    },
+    "43254805": {
+      "current": [
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [
+        "s82-bis2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "593146935bac68f6c5ce5b53bc0435081fcf2b2fccd28692211a39ea941d40b9"
+    },
+    "4419566": {
+      "current": [
+        "s31-bisacodyl-challenge",
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [
+        "s39-bisa-mano"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "27ebb7cf2972407b63de95754ff4f677c2ebf5972a409ee145904a1db3728614"
+    },
+    "653303": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fb84d88c3cec9de7710af445125b7823225d915a65ac18e774b1da1ffd31f462"
+    },
+    "6727137": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s36-albumin-volume"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "33f1cc15fefe7f944f41cea303223b014be0f52f7f119ee2d12a1c929c147505"
+    },
+    "6845168": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7c19aed9d1711189c055be45429db7dcd929151087804e0e25f163acb8c49ba4"
+    },
+    "7374099": {
+      "current": [
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "s39-bisa-absorb",
+        "t01-bis",
+        "t15-sub"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8d317e67372ed69999009026c60cc17fbdbb1718829ddf6886e9730608e75bc3"
+    },
+    "7514030": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [
+        "t15-coli2"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "41f2243e10fbd8f0dc07f0c959e55e9c86c5068745a73c8ae8482021ee69ac9e"
+    },
+    "7525055": {
+      "current": [
+        "s20-filgrastim"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d6a68c5a015c3c6eeed4fc8783780f1997a498ea43b38d78acc9f6317753209c"
+    },
+    "7766747": {
+      "current": [
+        "s34-bisacodyl-motility"
+      ],
+      "previous": [
+        "s39-bisa-absorb",
+        "s98-bisa",
+        "t01-bis",
+        "t11-bis",
+        "t15-sub"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fd3e581a2de7b1ee969728fd58160931e251fe9e239bc1bcf29a0470004e2b82"
+    },
+    "7863230": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [
+        "s36-albumin-volume",
+        "s48-ald-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e9846b0929605744a6afe5b2071f8f96e2eb02bf3c657cb516f960b4f95e9dd6"
+    },
+    "8395457": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9ae4f4e2c504d431ff0ec4203858c02b4dcd612296ddde5674663e86c2650e63"
+    },
+    "9124202": {
+      "current": [
+        "s20-filgrastim"
+      ],
+      "previous": [
+        "s88-fil",
+        "s96-fil"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "daa96627ad843bf644951c5ddb3f75926fe0f53a63caa99861d44d362fdd2af5"
+    },
+    "9286238": {
+      "current": [
+        "s36-albumin-iv"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "644962ff7ac90ec94641eec4f18c6889e258fc1a2eca028f026b6b9fe1a15824"
+    },
+    "9523740": {
+      "current": [
+        "s20-filgrastim"
+      ],
+      "previous": [
+        "s38-fil-kin",
+        "s88-fil",
+        "s92-feb",
+        "s96-fil",
+        "s98-fil",
+        "t15-coli2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c779797103487097a9626d7ba21e464f1d3bccf32c78b836f7b6d9bda692df52"
+    },
+    "9626219": {
+      "current": [
+        "s53-filg"
+      ],
+      "previous": [
+        "s96-fil",
+        "s98-fil",
+        "t15-coli2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5b63684cebd460bdf75529cc7b17ac44cf5b9e339ef00ece0739382595132ce4"
+    },
+    "9773805": {
+      "current": [
+        "s20-filgrastim"
+      ],
+      "previous": [
+        "s92-feb",
+        "s96-fil"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1187038a3c0ad2f4456cf4e35115cb9317dcafbaa2381e058f0f1983f54019a5"
+    },
+    "9779966": {
+      "current": [
+        "s39-bisa-rectal"
+      ],
+      "previous": [
+        "s53-ch-29",
+        "s82-bis2",
+        "t11-bis"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5407ce935765a174485d3effc8e45c3d1aff37278700c0b3ed7dd6771060d7b8"
+    },
+    "9815739": {
+      "current": [
+        "s20-filgrastim",
+        "s53-filg"
+      ],
+      "previous": [
+        "s38-fil-kin",
+        "s92-feb"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f51a234c9610ae69a788309f074d7bfda1f5a95b7ff2219405afb7a1e6fa2eca"
+    },
+    "9849460": {
+      "current": [
+        "s39-bisa-rectal"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2dfd223026f1d97d302436b1fae68c8de94c3c34a955c4eaed1ef8d84fb3b44c"
+    }
+  }
+}
