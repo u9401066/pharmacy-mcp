@@ -2422,3 +2422,18 @@ uv run python scripts/atc3_reading_batch.py "$d/sweep-114-s68b.json" "$d/sweep-1
 |P14-07 I、II，27–29|sodium oxybate 與 modafinil 各有兩個測量方向，不能累加人數。前者正文列 40 mg 鹽重，圖 10 列 20 mg，待查原始給藥紀錄。|
 
 [PubMed 再查](architecture/atc3/s72-literature.json)沿用 s57 五篇的收件。另以藥名、試驗編號和研究設計補查，兩個編號有查詢警告，保存原收件後縮小範圍。三次有效查詢的六篇仍無法核實期刊對應。回傳 `partial`、`regulatory_only`、`pmid=null`，禁止以未見影響推定安全。原始論文涵蓋率維持 289/459。重播時以 PHARMACY_ATC3_CAPTURE_DIR 指向保有 s57 原件及 hits 的工作區，暫存 DDI 測例會比對檔案和收件。表格由 agent 逐欄讀取，雜湊只能驗證原件一致。
+
+## s73
+
+[歷史搜尋選單](architecture/atc3/s73-selection.json)只列 `reuse_searches`。從既有凍結收件取回搜尋內容，拒收未知、空白及重複編號。遇到相同 PMID 時回查重疊頁面，沿用撤稿與版本隔離。新搜尋仍走原流程，不能把舊編號複製成新收件。這次五個編號涵蓋 79 個 PMID，實際讀取 2,802 頁中的 25 頁，包括原來五頁。[預檢](architecture/atc3/s73-preflight.json)不表示已審完 79 篇。使用本機原件重播，再將同一預檢檔傳給 `ddi_update.py pack --preflight`。
+
+```bash
+d=docs/architecture/atc3
+uv run python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-s70b.json" "$d/s70b-status.json" "$d/s73-selection.json"
+```
+
+### Ivabradine 的產品與試驗限制
+
+[C01E-2 核對紀錄](architecture/atc3/s73-ivabradine.json)保留三地文件與三次擴展取文結果。[台灣第 1、7 節](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026097號)列 5 mg 對應 5.390 mg 鹽酸鹽。[EMA 科學審查](https://www.ema.europa.eu/en/documents/scientific-discussion/procoralan-epar-scientific-discussion_en.pdf)第 5 頁說明研發期間使用多種配方。三篇研究都還缺試驗製劑證明，不能從成分或相似結果補推鹽型。
+
+[美國審查 PDF](https://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/206143Orig1s000ClinPharmR.pdf)第 30–33 頁與核准函申請號一致，目錄回傳 404。Ketoconazole 合用時母藥 AUC 至無窮為 7.7 倍，峰值 3.6 倍。不可移用到 josamycin。Diltiazem 的母藥峰值比為 2.5，EMA 第 18 頁合述兩種中度抑制劑的健康組範圍為 1.9–2.4，另列病人組約三倍。保留族群、點估計與範圍差異，未確認相同試驗或同一分析集。台灣仿單對四種抑制劑均列禁止併用，不能用研究均值自行推算劑量。

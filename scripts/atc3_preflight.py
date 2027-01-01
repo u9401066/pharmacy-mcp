@@ -31,11 +31,16 @@ def collect(cache, prior, status, fresh):
         or fresh.name in queue["receipts"]
     ):
         raise ValueError("Mixed history")
-    current = read(fresh)
-    keys = {r["id"] for r in current.values()}
-    if not keys or len(keys) != len(current):
+    selection = read(fresh)
+    reuse = set(selection) == {"reuse_searches"}
+    current = {} if reuse else selection
+    ids = selection["reuse_searches"] if reuse else [r["id"] for r in current.values()]
+    if not isinstance(ids, list) or not all(isinstance(k, str) and k for k in ids):
+        raise ValueError("Invalid search selection")
+    keys = set(ids)
+    if not keys or len(keys) != len(ids):
         raise ValueError("Empty or repeated receipt")
-    wanted = {p for r in current.values() for p in r["pmids"]}
+    # Select only from the locked history. Never trust a caller's copy of a receipt.
     historical = []
     for name, digest in queue["receipts"].items():
         path = prior.parent / name
@@ -43,9 +48,16 @@ def collect(cache, prior, status, fresh):
             raise ValueError("Changed receipt")
         for r in read(path).values():
             if r["id"] in keys:
-                raise ValueError("Previously used search")
-            if not wanted.isdisjoint(r["pmids"]):
+                if not reuse:
+                    raise ValueError("Previously used search")
+                if current.setdefault(r["id"], r) != r:
+                    raise ValueError("Ambiguous archived search")
+            else:
                 historical.append(r)
+    if reuse and current.keys() != keys:
+        raise ValueError("Unknown archived search")
+    wanted = {p for r in current.values() for p in r["pmids"]}
+    historical = [r for r in historical if not wanted.isdisjoint(r["pmids"])]
     papers = {}
     versions = defaultdict(lambda: defaultdict(set))
     flagged = defaultdict(set)
@@ -108,11 +120,14 @@ def collect(cache, prior, status, fresh):
         "inputs": {p.name: sha(p) for p in (prior, status, fresh)},
         "current_sha256": {key: hashes[key] for key in sorted(keys)},
         "counts": {
-            "new_searches": len(keys),
+            "new_searches": 0 if reuse else len(keys),
+            **({"reused_searches": len(keys)} if reuse else {}),
             "historical_searches": queue["counts"]["searches"],
-            "historical_pages_read": len(seen - keys),
+            "historical_pages_read": len(seen if reuse else seen - keys),
             "pmids": len(rows),
-            "repeated": sum(bool(r["previous"]) for r in rows.values()),
+            "repeated": len(rows)
+            if reuse
+            else sum(bool(r["previous"]) for r in rows.values()),
         },
         "actions": dict(sorted(Counter(r["action"] for r in rows.values()).items())),
         "records": rows,

@@ -96,3 +96,73 @@ def test_screened_pack_and_captures(tmp_path):
     report["records"]["35845580"]["holds"] = []
     with pytest.raises(ValueError, match="quarantined"):
         M["check_selection"](report, read(cmd))
+
+
+def test_reuse_rejects_unknown_duplicate_or_previously_held_sources(tmp_path):
+    sweep = D / "sweep-114-s70b.json"
+    status = D / "s70b-status.json"
+    pick = tmp_path / "selection.json"
+    for ids in ([], ["unused-id"], ["s55-ivr-1"] * 2, "s55-ivr-1"):
+        pick.write_text(json.dumps({"reuse_searches": ids}))
+        with pytest.raises(ValueError, match="selection|archived|repeated"):
+            M["collect"](tmp_path, sweep, status, pick)
+    # A hand-edited receipt is not an archived-search selector.
+    pick.write_text(json.dumps({"x": {"id": "s55-ivr-1", "pmids": []}}))
+    with pytest.raises(ValueError, match="Previously used"):
+        M["collect"](tmp_path, sweep, status, pick)
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        pick.write_text(json.dumps({"reuse_searches": ["s70-as-fix", "s70-as-notice"]}))
+        gate = M["collect"](Path(base), sweep, status, pick)
+        for pid in ("35845580", "37387906"):
+            assert "prior_alert" in gate["records"][pid]["holds"]
+            assert gate["records"][pid]["abstract_sha256"] is None
+
+
+def test_s73_replay_does_not_transfer_group_values_or_assign_a_trial_product():
+    gate = read(D / "s73-preflight.json")
+    review = read(D / "s73-ivabradine.json")
+    for file, digest in {**gate["inputs"], **review["inputs"]}.items():
+        assert M["sha"](D / file) == digest
+    assert gate["counts"] == {
+        "new_searches": 0,
+        "reused_searches": 5,
+        "historical_searches": 2802,
+        "historical_pages_read": 25,
+        "pmids": 79,
+        "repeated": 79,
+    }
+    assert (
+        review["status"] == "unresolved"
+        and not review["credit"]
+        and not review["clinical_transfer"]
+    )
+    assert review["sources"]["toc"]["http"] == 404
+    pairs = {r["partner"]: r for r in review["comparisons"]}
+    assert pairs["josamycin"]["us_parent_auc_inf_ratio"] is None
+    assert pairs["ketoconazole"]["us_parent_auc_inf_ratio"] == 7.7
+    assert pairs["diltiazem"]["us_parent_cmax_ratio"] == 2.5
+    assert review["ema_group_ranges"]["moderate"]["parent_cmax"] == [1.9, 2.4]
+    for pid, item in review["publication_links"].items():
+        assert item["abstract_sha256"] == gate["records"][pid]["abstract_sha256"]
+        assert item["extended_access"]["state"] in {"notice", "unavailable"}
+    if not (base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR")):
+        return
+    cache = Path(base)
+    assert M["replay"](cache, D / "s73-preflight.json") == gate
+    for src in review["sources"].values():
+        path = cache / src["file"]
+        assert M["sha"](path) == src["sha256"]
+        if (
+            src["file"].endswith(".raw")
+            and src["http"] == 200
+            and src["locator"].startswith("PDF")
+        ):
+            assert path.read_bytes().startswith(b"%PDF")
+    methods = runpy.run_path(str(ROOT / "scripts/atc3_methods.py"))
+    saved = {k: [v["extended_access"]] for k, v in review["publication_links"].items()}
+    assert (
+        methods["cached_responses"](
+            cache / "review", [r[0]["file"] for r in saved.values()]
+        )
+        == saved
+    )

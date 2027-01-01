@@ -1,0 +1,221 @@
+{
+  "scope": "review_only",
+  "clinical_transfer": false,
+  "credit": false,
+  "seat": "C01E-2",
+  "product": "BC26097100",
+  "inputs": {
+    "s58-labels.json": "9b9953c0132a5d2f5fbf75e9fdecd3bd7659dda4bf7b78432e1f05cf4c997d30",
+    "s73-preflight.json": "a4bb2eb0be6aa6df7a62ebc0cd4c8c82629350d721b92057bbaf77a24ef3a8bb",
+    "s55-access.json": "4843f46d54a154269af41a6a3266f51d4cfd41f1ffdfec740baf7a0c2c5d87ae",
+    "s58-access.json": "598fa414e06a3a5d455d383f283def9827f72b0e73b64a3b18c4e7aa844df784"
+  },
+  "sources": {
+    "agency": {
+      "jurisdiction": "US",
+      "version": "NDA206143",
+      "effective_on": null,
+      "locator": "ORIG 1, 2015-04-15",
+      "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA206143",
+      "http": 200,
+      "sha256": "040d3ace568d3cc7cc00f4be07718f90a3a9820451291b12477732e5c6cb799e",
+      "file": "s58-corlanor.raw",
+      "observed": "2027-01-01T08:54:32.997687+00:00"
+    },
+    "toc": {
+      "jurisdiction": "US",
+      "version": "NDA206143",
+      "effective_on": null,
+      "locator": "unavailable",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/206143Orig1s000TOC.html",
+      "http": 404,
+      "sha256": "e49125b35874947bf03fcee5bfc055000b543c7c38d17077056582e3e8d336c6",
+      "file": "s73-corlanor-toc.raw",
+      "observed": "2027-01-01T10:46:03.545303+00:00"
+    },
+    "approval": {
+      "jurisdiction": "US",
+      "version": "NDA206143",
+      "effective_on": null,
+      "locator": "PDF 1",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2015/206143Orig1s000ltr.pdf",
+      "http": 200,
+      "sha256": "e2ec49d4d650326554b5165ebe5e44d0df2c9c78aca173c75153916a7e7f5623",
+      "file": "s73-corlanor-letter.raw",
+      "observed": "2027-01-01T10:46:04.449754+00:00"
+    },
+    "review": {
+      "jurisdiction": "US",
+      "version": "3664819",
+      "effective_on": null,
+      "locator": "PDF 8,30–33",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/206143Orig1s000ClinPharmR.pdf",
+      "http": 200,
+      "sha256": "bae987b199f5e95c1d33c3eaf916876bc026d92de22004be1ceac96260d05a12",
+      "file": "s58-corlanor-review.raw",
+      "observed": "2027-01-01T08:55:18.169240+00:00"
+    },
+    "epar": {
+      "jurisdiction": "EU",
+      "version": "EMEA 2005",
+      "effective_on": null,
+      "locator": "PDF 3,5,18–19",
+      "url": "https://www.ema.europa.eu/en/documents/scientific-discussion/procoralan-epar-scientific-discussion_en.pdf",
+      "http": 200,
+      "sha256": "cd5521a92e8eccb05dc5c32f52903d64d5557835a782b9b3f4dc41b7c306dc36",
+      "file": "s73-procoralan.raw",
+      "observed": "2027-01-01T10:46:07.347493+00:00"
+    },
+    "smpc": {
+      "jurisdiction": "EU",
+      "version": null,
+      "effective_on": null,
+      "locator": "PDF 2,7",
+      "url": "https://www.ema.europa.eu/en/documents/product-information/procoralan-epar-product-information_en.pdf",
+      "http": 200,
+      "sha256": "603a04f5264f2cd02119b9fdddd8869a5b599fbe491c4482b048613e56f12c88",
+      "file": "s73-procoralan-info.raw",
+      "observed": "2027-01-01T10:46:09.357359+00:00"
+    },
+    "insert": {
+      "jurisdiction": "TW",
+      "version": "衛部藥輸字第026097號",
+      "effective_on": null,
+      "locator": "1,7",
+      "url": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026097號",
+      "http": 200,
+      "sha256": "2d9c6ee8419f2f9fd8f601b876e8124e289072e1397bc0a6e5695b7286ec6280",
+      "file": "pklabels/C01E-2-1.raw",
+      "observed": "2027-01-01T08:58:01.459249+00:00"
+    }
+  },
+  "identity": "台灣每錠 5 mg 相當於鹽酸鹽 5.390 mg。EMA 第 5 頁列開發期間多種配方。FDA 核准函可核申請號及強度，目錄 404，未確認目錄至審查文件連結。",
+  "publication_links": {
+    "16988209": {
+      "partners": [
+        "omeprazole",
+        "lansoprazole"
+      ],
+      "abstract_sha256": "a69405f02cc66aa1d73c5ab144e438b1a2e4e2697564ebef39afd7ff76ed24de",
+      "doi": "10.1177/0091270006291624",
+      "extended_access": {
+        "file": "s73-full-16988209.json",
+        "sha256": "9d938fcdb086a92e1556cfecc0b518cc91fd76a757726e055dee761ce730d7cb",
+        "state": "notice",
+        "pmc": null
+      },
+      "response_saved": "2027-01-01T10:46:11.015084+00:00",
+      "limits": "EMA 第 19 頁及台灣第 7 節方向相容。原摘要 AUC 單位缺時間維度或省略，未核兩者為同批試驗。"
+    },
+    "22765768": {
+      "partners": [
+        "phenytoin"
+      ],
+      "abstract_sha256": "91996adee30bd519b937148ab92e99d78aeb9bfa759ed55893867aed09322c67",
+      "doi": "10.1007/bf03261904",
+      "extended_access": {
+        "file": "s73-full-22765768.json",
+        "sha256": "f875fd5c7134fcfcd9be8bcb6f5e1fed118f0c0e0488f602aff8f573cb5fe580",
+        "state": "unavailable",
+        "pmc": null
+      },
+      "response_saved": "2027-01-01T10:46:42.488589+00:00",
+      "limits": "台灣仿單列誘導劑，缺研究錠劑及品牌。"
+    },
+    "21366652": {
+      "partners": [
+        "carbamazepine"
+      ],
+      "abstract_sha256": "682e1ea3deb5f0fcecfcc54c6327f38752b9442eb50693a2f1e0a6400d314bdf",
+      "doi": "10.1111/j.1365-2710.2010.01170.x",
+      "extended_access": {
+        "file": "s73-full-21366652.json",
+        "sha256": "502422b2bda946a96b27d7ea7830f378b8b14d1087f0c4709fcbc5ad3f6c87af",
+        "state": "notice",
+        "pmc": null
+      },
+      "response_saved": "2027-01-01T10:46:30.071079+00:00",
+      "limits": "保留 15 天前處理，未以另一誘導劑的資訊替代。"
+    }
+  },
+  "ema_group_ranges": {
+    "strong": {
+      "parent_auc": [
+        7,
+        8
+      ],
+      "parent_cmax": [
+        3,
+        4
+      ],
+      "days": 4
+    },
+    "moderate": {
+      "parent_auc": [
+        2.1,
+        3.1
+      ],
+      "parent_cmax": [
+        1.9,
+        2.4
+      ],
+      "population": "healthy volunteers"
+    }
+  },
+  "comparisons": [
+    {
+      "partner": "ketoconazole",
+      "mechanism": "CYP3A4 inhibition",
+      "affected": "ivabradine",
+      "tw_section_7": "禁止併用",
+      "ema_group": "strong",
+      "ema_partner_mg": 200,
+      "ema_per_day": 1,
+      "us_parent_auc_inf_ratio": 7.7,
+      "us_parent_cmax_ratio": 3.6,
+      "us_s18982_auc_inf_ratio": 1.3,
+      "limits": "FDA 母藥峰值上升，S18982 峰值約降為一半。"
+    },
+    {
+      "partner": "josamycin",
+      "mechanism": "CYP3A4 inhibition",
+      "affected": "ivabradine",
+      "tw_section_7": "禁止併用",
+      "ema_group": "strong",
+      "ema_partner_mg": 1000,
+      "ema_per_day": 2,
+      "us_parent_auc_inf_ratio": null,
+      "us_parent_cmax_ratio": null,
+      "us_s18982_auc_inf_ratio": null,
+      "limits": "FDA 將兩藥結果描述為相似，未將 ketoconazole 的數字移用。"
+    },
+    {
+      "partner": "verapamil",
+      "mechanism": "CYP3A4 inhibition",
+      "affected": "ivabradine",
+      "tw_section_7": "禁止併用",
+      "ema_group": "moderate",
+      "ema_partner_mg": 120,
+      "ema_per_day": 2,
+      "us_parent_auc_inf_ratio": 2,
+      "us_parent_cmax_ratio": 1.9,
+      "us_s18982_auc_inf_ratio": 1.5,
+      "limits": "FDA 報告健康人監測到心室早搏增加及一位出現交界性逸搏心律。"
+    },
+    {
+      "partner": "diltiazem",
+      "mechanism": "CYP3A4 inhibition",
+      "affected": "ivabradine",
+      "tw_section_7": "禁止併用",
+      "ema_group": "moderate",
+      "ema_partner_mg": 120,
+      "ema_per_day": 2,
+      "us_parent_auc_inf_ratio": 3,
+      "us_parent_cmax_ratio": 2.5,
+      "us_s18982_auc_inf_ratio": 1.2,
+      "limits": "EMA 健康人峰值範圍上限 2.4，FDA 列 2.5。EMA 病人組另列約三倍，不能併算。"
+    }
+  ],
+  "status": "unresolved",
+  "next_step": "查試驗計畫號、領藥紀錄與原始報告。群組範圍、點估計與台灣仿單用語分列，不作跨研究換算。"
+}
