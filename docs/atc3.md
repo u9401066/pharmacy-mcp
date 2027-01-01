@@ -2603,3 +2603,9 @@ uv run python scripts/atc3_recovery.py .cache/atc3/s76tw .cache/atc3/s77retry-fa
 - 換查 `methylergonovine maleate`。26449959 摘要術後血紅素降幅較大與出血減少結論有疑義。1033698 為給藥後高血壓個案，不能確定歸因。兩組爭議均不計分。查[未決問題](architecture/audits/ddi-20270101-actions-s78b.json)追輸液、組別及原始數值。沒有足夠同條件資料供四庫驗算。
 
 重跑可用上節的批次流程，輸入 s78-receipts、s76b 的 sweep 和 status，再以 `study-delta --batch s78b` 查藥證異動。保留 `--batch s76b` 重播原逾時清單。兩份麥角產品第 7 節皆有 CYP3A4 類別警語且提及直接研究不足，不能指定某個抑制劑為已證實夥伴。
+
+## s79
+
+[原頁核讀](architecture/atc3/s79-pages.json)附在 [s77 收件](architecture/atc3/s77-recovery.json)之上。重取的 14 份直接 PDF 有 1 份夾帶網頁仍隔離。其餘 13 份加上附件索引連出的 1 份不重複 PDF，共 9 個品項、14 份紀錄。逐份記錄可見證號、頁碼、標示成分、途徑、版面識別和判讀限制。版面編號或日期不能證明核准效期，原始檔只留本機。先前 233 份基線與這批分開。
+
+執行 `python scripts/atc3_product_evidence.py lookup-many BC18215500 B001973421 AC42214335 AC30859421`。查看 `download_follow_up.printed_sections.by_sha256`，以雜湊對照同一收件的檔案或附件。兩個連結指向同一份點眼液，只核讀一次。陰道錠第 7 節保留催產素間隔警示。乳膏的包裝稿不可作為完整仿單。最後一個代碼沒有可用頁面，仍須取得不含異常尾段的原檔。早期文字解析結果保持原狀，印刷頁面也不會自動變成研究證據或有效版本。分母及涵蓋率沿用 s78b。

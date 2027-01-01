@@ -2170,6 +2170,69 @@ RECOVERY = ROOT / "s77-recovery.json"
 RECOVERY_SHA256 = "78ac33f6a1d3e66a87b50857a6d6d39c7e04d34c4b99399ab58cc3e83977beb9"
 
 
+PRINTED = ROOT / "s79-pages.json"
+PRINTED_SHA256 = "9f48f1b55c5f1271f419ef8afccc421a4e0366bdcf732ab95c35d2306361fa72"
+
+
+def printed_readings(rows, document):
+    """Bind readings to original PDF bytes. Keep the extraction state unchanged."""
+    if (
+        document["recovery_sha256"] != RECOVERY_SHA256
+        or document["scope"] != "printed_sections_only"
+        or document["clinical_transfer"] is not False
+        or document["credit"] is not False
+        or document["approved_label_version"] is not None
+    ):
+        raise ValueError("Invalid printed reading scope")
+    expected = {}
+    for key, row in rows.items():
+        hashes = set()
+        for part in row["files"]:
+            if part["action"] == "quarantine_response":
+                continue
+            if part["scope"] in {"pdf_no_text", "pdf_permit_unverified", "pdf_text"}:
+                hashes.add(part["capture"]["sha256"])
+            if part["scope"] == "attachment_index":
+                for digest, group in part["attachments_by_sha256"].items():
+                    if not group["copies"] or any(
+                        copy["sha256"] != digest for copy in group["copies"]
+                    ):
+                        raise ValueError("Changed PDF attachment")
+                    hashes.add(digest)
+        if hashes:
+            expected[key] = hashes
+    if document["records"].keys() != expected.keys():
+        raise ValueError("Unexpected printed products")
+    readings = {}
+    for key, hashes in expected.items():
+        entry = document["records"][key]
+        if (
+            any(entry[k] != rows[key][k] for k in ("code", "permit"))
+            or entry["readings"].keys() != hashes
+        ):
+            raise ValueError("Changed printed product or version")
+        for reading in entry["readings"].values():
+            if (
+                not reading["pages"]
+                or any(type(p) is not int or p < 1 for p in reading["pages"])
+                or not all(
+                    reading[field].strip()
+                    for field in (
+                        "ingredient",
+                        "route",
+                        "locator",
+                        "assessment",
+                        "limits",
+                    )
+                )
+            ):
+                raise ValueError("Missing printed page or limits")
+        readings[key] = {k: v for k, v in document.items() if k != "records"} | {
+            "by_sha256": entry["readings"]
+        }
+    return readings
+
+
 def recovered_rows():
     if SHA(RECOVERY) != RECOVERY_SHA256:
         raise ValueError("Changed TFDA recovery")
@@ -2198,6 +2261,10 @@ def recovered_rows():
         if row["code"] != note["code"]:
             raise ValueError("Wrong TFDA product")
         row["reading"] = note
+    if SHA(PRINTED) != PRINTED_SHA256:
+        raise ValueError("Changed printed readings")
+    for key, sections in printed_readings(data["records"], read(PRINTED)).items():
+        data["records"][key]["printed_sections"] = sections
     return data["records"]
 
 
@@ -2241,6 +2308,11 @@ def apply_recovery(result, rows):
         "scope": "awaiting_route_review",
     }
     result["prior_next_step"] = result["next_step"]
+    if "printed_sections" in row:
+        result["next_step"] = (
+            "依原頁紀錄追核准版次及研究條件，勿把下列印刷欄位當作已核准的產品配對。"
+        )
+        return result
     result["next_step"] = (
         "核實每份附件的證號、成分、版次、給藥途徑與研究條件。未核前不得將詞彙命中當作產品交互作用。"
     )

@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Link 14 distinct PDF readings](docs/atc3.md#s79) to nine product lookups. Keep the quarantined download separate and identify a packaging proof.
+
 - [Trace ten original reports](docs/atc3.md#s78b) on uterotonics and coronary challenge. Preserve two unresolved oxytocin comparisons and a Taiwan ingredient discrepancy. Evidence 2027.1.1.43.
 
 - [Recover 61 TFDA responses](docs/atc3.md#s77) for 56 products. Preserve timeouts and distinguish downloaded, quarantined and manually compared material in product lookups.

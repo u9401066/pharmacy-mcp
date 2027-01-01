@@ -107,3 +107,71 @@ def test_pdf_with_trailing_html_is_quarantined(tmp_path):
     assert not result["sources"]
     assert row["files"][0]["action"] == "quarantine_response"
     assert not row["files"][0]["capture"]["hits"]
+
+
+def test_printed_attachments_are_bound_once_and_cannot_override_quarantine():
+    rows = P["read"](D / "s77-recovery.json")["records"]
+    notes = P["read"](D / "s79-pages.json")
+    checked = P["printed_readings"](rows, notes)
+    assert len(checked) == 9
+    assert sum(len(r["by_sha256"]) for r in checked.values()) == 14
+    assert "S01F-3" not in checked
+    assert len(checked["S01X-3"]["by_sha256"]) == 1
+    assert len(checked["B05X-1"]["by_sha256"]) == 3
+    codes = ["BC18215500", "B001973421", "AC42214335", "AC30859421"]
+    result = P["lookup_many"](codes)
+    for code, item in result.items():
+        assert not item["pairs"] and not item["clinical_transfer"]
+        assert item["approved_label_version"] is None
+        follow = item["download_follow_up"]
+        if code == "AC30859421":
+            assert "printed_sections" not in follow and not item["sources"]
+            continue
+        direct = follow["printed_sections"]
+        assert not direct["credit"] and not direct["clinical_transfer"]
+        assert direct == checked[item["seat"]]
+        if code == "BC18215500":
+            assert "六小時" in next(iter(direct["by_sha256"].values()))["assessment"]
+        if code == "B001973421":
+            assert next(iter(direct["by_sha256"].values()))["route"] == "ophthalmic"
+            assert follow["files"][0]["scope"] == "attachment_index"
+        if code == "AC42214335":
+            assert any(
+                "包裝稿" in s["assessment"] for s in direct["by_sha256"].values()
+            )
+    for wrong in (
+        {"credit": True},
+        {"clinical_transfer": True},
+        {"approved_label_version": "latest"},
+    ):
+        with pytest.raises(ValueError):
+            P["printed_readings"](rows, notes | wrong)
+    for wrong in ({"permit": "different"}, {"code": "other"}, {"readings": {}}):
+        with pytest.raises(ValueError):
+            P["printed_readings"](
+                rows,
+                notes
+                | {
+                    "records": notes["records"]
+                    | {"S01X-3": notes["records"]["S01X-3"] | wrong}
+                },
+            )
+    notes["records"]["S01F-3"] = notes["records"]["S01X-3"]
+    with pytest.raises(ValueError):
+        P["printed_readings"](rows, notes)
+
+
+def test_missing_locator_and_mismatched_attachment_block_reading():
+    rows = P["read"](D / "s77-recovery.json")["records"]
+    notes = P["read"](D / "s79-pages.json")
+    page = next(iter(notes["records"]["S01X-3"]["readings"].values()))
+    pages = page["pages"]
+    for bad in ([], [0], [True]):
+        page["pages"] = bad
+        with pytest.raises(ValueError, match="Missing printed page"):
+            P["printed_readings"](rows, notes)
+    page["pages"] = pages
+    groups = rows["S01X-3"]["files"][0]["attachments_by_sha256"]
+    next(iter(groups.values()))["copies"][1]["sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="Changed PDF attachment"):
+        P["printed_readings"](rows, notes)
