@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t04
+
+[核讀、版本分類與重播](../docs/atc3.md#t04)。沿用 t03b progress、triage、product、sweep、status 和本機 t03bresult、t03baudit，下一版證據由 2027.1.1.56 接續。305/459、差 109。後續用 t04-screen 續追 11 個差一位的名稱，補查 17914310 封管對照與 1962651 透析分母。t05plan 擴查精確製劑、合用及藥動學，保留無法確認的鹽型、對照和配方。
+
 ## 2027-01-01 t03b
 
 [305/459，差 109](../docs/atc3.md#t03b)。由 t03b progress、triage、product、sweep、status、t03bresult、t03baudit 接續。下輪比較 t01b 與 t03b，從 t02-screen 續查，新增缺一位的鐵劑需帶入 t03-iron。優先分開 227 篇的版本問題與藥效衝突，核 29 筆新增線索。

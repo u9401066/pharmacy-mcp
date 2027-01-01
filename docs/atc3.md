@@ -3050,3 +3050,26 @@ python scripts/atc3_reading_batch.py "$d/sweep-114-s99b.json" "$d/sweep-114-t01b
 [50 次檢索](architecture/atc3/t03all-receipts.json)有 44 頁通過[預查](architecture/atc3/t03all-preflight.json)，排除四頁不全及兩頁警告。1,104 筆中有 992 個 PMID，448 個有舊收件，四個隔離。[跨批](architecture/atc3/sweep-114-t03b.json)共 3,228 頁、45,260 筆、30,203 個 PMID，保留 227 筆版本衝突。[線索](architecture/atc3/reading-changes-t03b.json)增 29、移出兩筆。[圖譜](architecture/audits/ddi-20270101-actions-t03b.json)增七對至 1,289 對，增九篇至 1,208 篇。保留 59 組未決訊號與九組終點。[出版狀態](architecture/atc3/t03b-status.json)在收件時均無直接警示。用 `python scripts/atc3_product_evidence.py study-delta --batch t03b` 查差異。
 
 [15 次全文回應](architecture/atc3/t03-access.json)有四次權利提示、十次不可得，僅 [30618488](https://pmc.ncbi.nlm.nih.gov/articles/PMC6299330/) 可核正文。47 例對 3,871 對照，摘要稱獨立因子，但對照組無 fusidic acid 暴露，原多變項模型無法估計。另算的 OR 1,002（95% CI 54.55 至 18,410）仍有 clindamycin 共用問題，不能套到單一 statin 或台灣乳膏。21918658 與 21931583 仍缺正文。缺分組與混雜資料時停止，模擬無法填補。
+
+## t04
+
+[版本差異](architecture/atc3/t04-conflicts.json)追溯[跨批清單](architecture/atc3/sweep-114-t03b.json)和[出版狀態](architecture/atc3/t03b-status.json)。按收件識別碼回查原頁，核對每個 PMID 的題名、摘要、出版類型和 MeSH 指紋。只讀涉及衝突的頁面，來源清單或雜湊改變即停止。227 篇均保持隔離。
+
+- 179 篇先核收件格式。其中 176 篇的截短片段與完整摘要開頭逐字相符，三篇片段等於摘要。以 [6897933](https://pubmed.ncbi.nlm.nih.gov/6897933/) 為例，N02B-0 和 t01-pharm-r 的題名及出版類型相符，前次只有片段，後次有摘要及 MeSH。不能由相符的開頭推定後文內容。
+- 八篇需統一空白字元才符合前段。保留原文指紋，任何數字、大小寫或符號改變均不視為空白差異。另 40 篇缺可比文字，需重新取文。若出現出版警示，先核警示，再查身分、正文與索引。
+- 原始版本差異獨立於臨床研究的結果衝突。這份清單不變更圖譜、夥伴數或可適用產品。
+
+[11 頁](architecture/atc3/t04-plan.json)涵蓋[20 篇、29 筆新增候選](architecture/atc3/t04-assays.json)。[追查](architecture/atc3/t04-follow.json)另帶入仍差一位的舊來源，並用 `--extra-page t03-iron` 補入 IPC 的 [17691589](https://pubmed.ncbi.nlm.nih.gov/17691589/)。新增頁只能從凍結清單選取，重複指定或未知識別碼即停止。[五個名稱可比對舊筆記，六個須重查](architecture/atc3/t04-carry.json)。[逐篇判讀](architecture/atc3/t04-screen.json)共 31 篇，29 篇已核讀，30809820 缺摘要，15481 題名警示仍隔離。三夥伴維持 305/459。
+
+[17914310](https://pubmed.ncbi.nlm.nih.gov/17914310/) 的 103 名新生兒分為 50 與 53 人，封管感染相對風險 0.28，摘要未列對照液，無法歸因到單一成分。[1962651](https://pubmed.ncbi.nlm.nih.gov/1962651/) 的尿素為透析指標，另查 epoetin beta 與 heparin 需求的分母。[38540986](https://pubmed.ncbi.nlm.nih.gov/38540986/) 只確認序貫用藥。[27901310](https://pubmed.ncbi.nlm.nih.gov/27901310/) 分開分析兩種抗黴菌藥各自與 warfarin 的關係，無法由此認定兩者合用。詳見[逐篇下一步](architecture/atc3/t04-notes.json)。
+
+在有原收件的環境重播。先對照 [預查](architecture/atc3/t04-plan-preflight.json) 與 [追查預檢](architecture/atc3/t04-follow-preflight.json)，原始文字只存放在本機。
+
+```sh
+d=docs/architecture/atc3
+c=.cache/atc3
+python scripts/atc3_conflict_review.py "$c" "$d/sweep-114-t03b.json" "$d/t03b-status.json"
+python scripts/atc3_reading_review.py "$d/sweep-114-t03b.json" --changes-from "$d/sweep-114-t01b.json" --follow-pages "$d/t02-screen.json" "$d/triage-114-t03b.json" --extra-page t03-iron
+python scripts/atc3_preflight.py "$c" "$d/sweep-114-t03b.json" "$d/t03b-status.json" "$d/t04-follow.json"
+python scripts/atc3_reading_review.py "$d/triage-114-t03b.json" --cache "$c" --changes "$d/reading-changes-t03b.json" --preflight "$d/t04-follow-preflight.json" --notes "$d/t04-notes.json"
+```

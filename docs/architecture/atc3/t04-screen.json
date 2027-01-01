@@ -1,0 +1,677 @@
+{
+  "scope": "follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t03b",
+  "counts": {
+    "added_pairs": 29,
+    "papers": 31,
+    "one_short": 11,
+    "states": {
+      "hold": 1,
+      "missing_abstract": 1,
+      "reviewed": 29
+    }
+  },
+  "records": {
+    "15481": {
+      "abstract_sha256": null,
+      "basis": "題名以 Correction of 開頭，可能指藥理拮抗。七例 metaraminol 持續輸注後靜注 nicergoline 10 mg，阻力下降，心輸出量不變。未取得原文，不解除警示。",
+      "captures": [
+        {
+          "file": "s81-full-15481.json",
+          "pmc": null,
+          "sha256": "f18c745f579cf9be14d7d656a85e32c9daa79ce0e545c1ca2153c4fea13dae11",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查 1976 年法文原刊第 17 卷 1255–1259 頁及勘誤關聯。",
+      "pages": {
+        "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f",
+        "s94-nic2": "be94fa63afb0e1cdfd7031fbf7cd1c69e493f2b1b93049d14932e44ad19037ef"
+      },
+      "state": "hold",
+      "target": "NICERGOLINE",
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ]
+    },
+    "15762795": {
+      "abstract_sha256": "4991e3b583bce7b9bf026615f58e82bf422a37640c25cd9d2e8d138d9ec2e111",
+      "basis": "侵襲性麴菌感染治療概述，藥物並列。",
+      "captures": [],
+      "leads": [
+        [
+          "NYSTATIN",
+          "itraconazole",
+          "read_abstract_pair"
+        ],
+        [
+          "NYSTATIN",
+          "posaconazole",
+          "read_abstract_pair"
+        ],
+        [
+          "NYSTATIN",
+          "voriconazole",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "回查個別治療研究，確認是否實際合用及有單方對照。",
+      "pages": {
+        "t03-nystpk": "77c31425c54543284fc9f9b928566059087999b1da14a7d637bca9c3dd4e6bf6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17184455": {
+      "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d",
+      "basis": "外耳炎與乳突腔感染研究在醋酸上同加 dexamethasone 和 neomycin sulfate，無法分離單藥效應。",
+      "captures": [
+        {
+          "file": "s81-full-17184455.json",
+          "pmc": null,
+          "sha256": "8f6220143211fd8a7b3e02f243d85551f1e46a654de6dc68a5e65ac24e59fd4d",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "找組成僅差 neomycin 的試驗或直接吸收測量。",
+      "pages": {
+        "s80-neo": "31819f3269a4d4ae64dbe8b526bdaca0007bdd0bc0b45f73bf2938213e5f6536"
+      },
+      "state": "reviewed",
+      "target": "NEOMYCIN (SULFATE)",
+      "holds": []
+    },
+    "17691589": {
+      "abstract_sha256": "6c3ee0fe689b75dd00f12ab54e852d1bdc7a9e2a9b5b4944db50be2f7d28b944",
+      "basis": "氫氧化鋁與 IPC 的鐵吸收研究已列入。另一位夥伴 tetracycline 的雙向終點只計一個。",
+      "captures": [],
+      "leads": [],
+      "next_step": "查相同 IPC 製劑的第三個獨立人體夥伴，不併入硫酸亞鐵或多醣鐵複合物。",
+      "pages": {
+        "t03-iron": "fc580850adcdcddfa45e66b5995c4978f2d3c7eb728b91aeb9e7e7be228e0a04"
+      },
+      "state": "reviewed",
+      "target": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)",
+      "holds": []
+    },
+    "17914310": {
+      "abstract_sha256": "555eb586a38394e69bbfc8d367083de0f3b94ab658b5d6d1876781fafe79eb8b",
+      "basis": "新生兒 50 人用 fusidic acid 和 heparin 封管，53 人對照。感染率每千導管日 6.6 與 24.9，RR 0.28，95% CI 0.13 至 0.60。摘要未說明對照液成分。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "heparin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查封管對照及兩藥各自貢獻，不推及全身或外用製劑。",
+      "pages": {
+        "t03-fuc": "875d29c0d1a6923630d6ec34d682863c0d994e6c4edcba725ab24ed436a0eaf4"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1855277": {
+      "abstract_sha256": "87f2fc268fddc2dc11866d881cc2d1ec71de4b8fa7de8cb9fc97356c3119b88d",
+      "basis": "12 人交叉，prednimustine 200 mg 與 prednisolone 20 mg 加 chlorambucil 20 mg 比較。母藥、代謝物及酯劑有別。",
+      "captures": [
+        {
+          "file": "s89-full-1855277.json",
+          "pmc": null,
+          "sha256": "6d227a7245687146bb6a1fc0b82ee6cd8140172231bf5f31b9e19d7754b47e83",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "核實是否另有各單方暴露。不能將酯劑比較當成兩成分交互作用。",
+      "pages": {
+        "s88-chl-arms": "0d26db3f03370ca3d3f36ec0668a5e7335dd36596c33e031c59e645f312dbf98",
+        "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85",
+        "s96-chlor": "296ad4a9d4f3881975f1a2ce22a5377b0d1ac388be1e91b3b00fd82c4216723f",
+        "s96-chlor2": "cd362167dd28f84e9b0e98ea27f533ff648f4a209763895188f25f06d4f86f2f",
+        "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e",
+        "t01-chl": "4c78c720eb6c526d052f55ae7e8012600819412b18ff37c608ee52b69e6efbb5"
+      },
+      "state": "reviewed",
+      "target": "CHLORAMBUCIL",
+      "holds": []
+    },
+    "18651544": {
+      "abstract_sha256": "50ae4c316b485ab73e9635c258a7a33d86f00af4332e684815aaae38312556a9",
+      "basis": "依紅血球生成刺激劑分組比較，未證實同時暴露。",
+      "captures": [],
+      "leads": [
+        [
+          "DARBEPOETIN ALFA",
+          "epoetin alfa",
+          "read_title_pair"
+        ],
+        [
+          "EPOETIN ALFA",
+          "darbepoetin alfa",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "追受試者層級換藥、重疊與共同用藥記錄。",
+      "pages": {
+        "t03-darbpk": "ffc289db091bb57e87c023c0b1979d9fa085c95a84eafe8619458ab7fe084858"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1962651": {
+      "abstract_sha256": "1b5439bb17a78f0c2092d9e649468b18468cec79821887d8867351c62ffb14be",
+      "basis": "Urea 是透析清除指標。另有 epoetin beta 治療者的 heparin 需求，九人中七人增加，報告 +24.3%，與清除研究重疊四人。",
+      "captures": [],
+      "leads": [
+        [
+          "UREA",
+          "heparin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "補截短摘要後段與原表，核百分比的分母、透析方式與對照，不能算作外加尿素。",
+      "pages": {
+        "t03-betapk": "0f9a484d4df63aacac4cd6e4c4cd5a213d25f1f23d6a0752f4cc147790a9886d"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1977931": {
+      "abstract_sha256": "a9f811b860e7562dc85da0e650cd0cac6066cdb3b691b3320b5c0c9db53579c3",
+      "basis": "海綿體給藥實驗混有動物與人體資料，papaverine 作比較，未確認與 trazodone 聯用。",
+      "captures": [
+        {
+          "file": "s81-full-1977931.json",
+          "pmc": null,
+          "sha256": "5dde867a8084ce8564dc6105c3a95bc097386c8840fe9c45b9d3a451000d1fe4",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "逐臂查人體劑量與時序，排除動物逆轉結果。",
+      "pages": {
+        "s80-traz": "45ccc24e367f71fc46e5eb584710b07e3f603ae4b981af1990cbafe9564c6be7"
+      },
+      "state": "reviewed",
+      "target": "TRAZODONE HYDROCHLORIDE",
+      "holds": []
+    },
+    "21046285": {
+      "abstract_sha256": "a34a5010ef8bf9e71c65a5080916f1887df703418430c7a629d5d968004ea336",
+      "basis": "人體試驗是 AMG 114 與安慰劑，epoetin alfa 和 darbepoetin alfa 在前臨床比較中出現。",
+      "captures": [],
+      "leads": [
+        [
+          "DARBEPOETIN ALFA",
+          "epoetin alfa",
+          "read_abstract_pair"
+        ],
+        [
+          "EPOETIN ALFA",
+          "darbepoetin alfa",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查兩種成分實際共同給藥的研究。",
+      "pages": {
+        "t03-darbpk": "ffc289db091bb57e87c023c0b1979d9fa085c95a84eafe8619458ab7fe084858"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "21273182": {
+      "abstract_sha256": "60085d9745b3a2767c779b4e9c33e4ea7dd3392f280a35c10ac17bbcf5b92f7a",
+      "basis": "74 人隨機試驗，在 carboplatin、etoposide 和 pegfilgrastim 基礎上加 darbepoetin alfa。",
+      "captures": [],
+      "leads": [
+        [
+          "DARBEPOETIN ALFA",
+          "carboplatin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核能否獨立分離 carboplatin 的作用，保留多藥療程背景。",
+      "pages": {
+        "t03-darbcomb": "32297d06c0e1f945a0a071fe23c3cc27f78ef420f320657c79ae63b4aa404df3"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "21918658": {
+      "abstract_sha256": "a6a585fb7977d5d9e10b90215394f49b68f785dac036c0e443c79841c1ffa62b",
+      "basis": "48 歲男性，atorvastatin 40 mg 每日一次，另用 fusidic acid 500 mg 每日三次及 linezolid 兩週，先有 CPK 759 IU/L，停 statin 後五日再就診有橫紋肌溶解與急性肝炎。",
+      "captures": [
+        {
+          "file": "t02-full-21918658.json",
+          "pmc": "PMC3029458",
+          "sha256": "dd549048967c311ecf1d5c6d8c2aa15f3d62505b47193cf9912faa298e56d0f8",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "核對病程、其餘共用藥及停用時間，不從單例推算發生率。",
+      "pages": {
+        "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+      },
+      "state": "reviewed",
+      "target": "FUSIDIC ACID",
+      "holds": []
+    },
+    "21923567": {
+      "abstract_sha256": "773aae3cfde8d66a31813478d660ba9aa1439936d36d9a404e823e29f1b298e1",
+      "basis": "Fusidic acid 與其他抗生素分組比較。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "clarithromycin",
+          "read_title_pair"
+        ],
+        [
+          "FUSIDIC ACID",
+          "erythromycin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "回查各組給藥紀錄，不能由比較試驗推定同時暴露。",
+      "pages": {
+        "t03-fuc": "875d29c0d1a6923630d6ec34d682863c0d994e6c4edcba725ab24ed436a0eaf4"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "21930831": {
+      "abstract_sha256": "67974de06191fe5455027205607eb02b21dab4f2aea541775f76cd012c6e78da",
+      "basis": "紅血球生成刺激劑概述，未確認同時使用兩種製劑。",
+      "captures": [],
+      "leads": [
+        [
+          "DARBEPOETIN ALFA",
+          "epoetin alfa",
+          "read_abstract_pair"
+        ],
+        [
+          "EPOETIN ALFA",
+          "darbepoetin alfa",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "追引文中的人體對照及實際製劑。",
+      "pages": {
+        "t03-betapk": "0f9a484d4df63aacac4cd6e4c4cd5a213d25f1f23d6a0752f4cc147790a9886d",
+        "t03-darbpk": "ffc289db091bb57e87c023c0b1979d9fa085c95a84eafe8619458ab7fe084858"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "23847411": {
+      "abstract_sha256": "144c26bdbc2f332c61e4d90064ce98c1dad1c1a0f312aeb77f7532107873db4e",
+      "basis": "紅血球生成刺激劑概述，未確認同時使用兩種製劑。",
+      "captures": [],
+      "leads": [
+        [
+          "DARBEPOETIN ALFA",
+          "epoetin alfa",
+          "read_abstract_pair"
+        ],
+        [
+          "EPOETIN ALFA",
+          "darbepoetin alfa",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "追引文中的人體對照及實際製劑。",
+      "pages": {
+        "t03-betapk": "0f9a484d4df63aacac4cd6e4c4cd5a213d25f1f23d6a0752f4cc147790a9886d"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "24757084": {
+      "abstract_sha256": "9cad839975f096d83cdc5def35dd2e79ac22ec993f5257a91093ca0046c1441a",
+      "basis": "Ivabradine 與 atenolol 的非劣性比較。",
+      "captures": [],
+      "leads": [
+        [
+          "IVABRADINE HYDROCHLORIDE",
+          "atenolol",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "另查共同給藥及心率終點，不作可替代性判斷。",
+      "pages": {
+        "t03-ivab": "c206d189d94a2ee5c442a77c05dbe802976a7ab7e35d26be3bc50bf9e468fcac"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "26706627": {
+      "abstract_sha256": "142a3d39cfaa5c1a3f9cad29ee19815ef51d71200d1d4a2c0c1bb72788d4fe46",
+      "basis": "9 位唾液腺功能低下者舌下給藥，先濕潤和先給 pilocarpine HCl 的指標類似，無確切效應量。",
+      "captures": [
+        {
+          "file": "s90-full-26706627.json",
+          "pmc": null,
+          "sha256": "e840ee1b3f818b3b84d6d6a436ccf19f2dc6fd07f1a7bde907afb28255fa5459",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "已收 s90a，核分期劑量、途徑及順序效應，尋第三位獨立夥伴。",
+      "pages": {
+        "s90-pil-3": "519166b64099e9fa09b53389878ecb3ddc05b9e4a2bfa4868bb50a59897b368b"
+      },
+      "state": "reviewed",
+      "target": "PILOCARPINE HCL",
+      "holds": []
+    },
+    "27901310": {
+      "abstract_sha256": "38da4596d26d186c18b68754f39acfe8d879be027de837b6f19eb10a133229f9",
+      "basis": "Warfarin 使用者分別開始 miconazole 或 nystatin，後者 INR 已列入衝突。",
+      "captures": [],
+      "leads": [
+        [
+          "NYSTATIN",
+          "miconazole",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核是否有兩種抗黴菌藥重疊的獨立組，不重算同一篇。",
+      "pages": {
+        "t03-inr": "fa2acb5c6868bbd109d1a4a88dfebcbead03e30c24bb65807f5f5b2fcb6f4556"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "2803775": {
+      "abstract_sha256": "83826b95d7c8d412f65b856da5bcd7a9d889ce8c277e7d336b81b8bd688fc066",
+      "basis": "眼用抗生素比較，共同接受 cephazolin。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "chloramphenicol",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核分組與共同預防用藥，不能算成 fusidic acid 與 chloramphenicol 併用。",
+      "pages": {
+        "t03-fuc": "875d29c0d1a6923630d6ec34d682863c0d994e6c4edcba725ab24ed436a0eaf4"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "30809820": {
+      "abstract_sha256": null,
+      "basis": "Noscapine 與 acenocoumarol 的通信缺摘要，已存的原文回應只有權限通知。",
+      "captures": [
+        {
+          "file": "full-30809820.json",
+          "pmc": "PMC6475677",
+          "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "取通信及所引原始病例，核對 INR、共同藥物及停用經過。",
+      "pages": {
+        "R05D-1": "a1de136f37233fc0c6a935d21057bc6ec7877851b4c883ddc9637b5fbe0daa03"
+      },
+      "state": "missing_abstract",
+      "target": "NOSCAPINE",
+      "holds": []
+    },
+    "32493693": {
+      "abstract_sha256": "f6673a7de0271143cffc5dd5f625e34be3820b3ecf42bde647c4d03e19892966",
+      "basis": "Roxadustat 與 darbepoetin alfa 為不同治療組。",
+      "captures": [],
+      "leads": [
+        [
+          "DARBEPOETIN ALFA",
+          "roxadustat",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查轉換時間與共同暴露。",
+      "pages": {
+        "t03-epi": "dbe18ef9b18c2aef2bc4f198c48daa81f246c1e9866aab5243318dce222392f3"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "33279153": {
+      "abstract_sha256": "4f7e074e2a8d104299a0413e25d0897fdaa40d61cad4a14ebe079d8a1a85eed0",
+      "basis": "真菌相關實驗，未見人體同用藥物的藥效比較。",
+      "captures": [],
+      "leads": [
+        [
+          "NYSTATIN",
+          "fluconazole",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查人體對照研究。",
+      "pages": {
+        "t03-nys": "2897fe96d554ef6900252ea10e3e62109d0a209f48ccae6a29649dc64438e5af"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "3554881": {
+      "abstract_sha256": "510af8444d900eca6dfbac54d682539ac3f17f5e9a19cac1c9940c9142a5f6e1",
+      "basis": "Fusidic acid 與其他抗生素分組比較。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "chloramphenicol",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "回查各組給藥紀錄，不能由比較試驗推定同時暴露。",
+      "pages": {
+        "t03-fuc": "875d29c0d1a6923630d6ec34d682863c0d994e6c4edcba725ab24ed436a0eaf4"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "35797300": {
+      "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+      "basis": "膿痂化疥瘡兩組各 20 人，缺單用 fusidic acid。",
+      "captures": [
+        {
+          "file": "s90-full-35797300.json",
+          "pmc": null,
+          "sha256": "98d14c22a7431696ce64482e2cb451005de65f153df4e576c0d93e61030dbbdd",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "已收 s90a 加藥結果，另查有兩單方對照的療程。",
+      "pages": {
+        "s90-perc": "cdc1c2b098ed0648e67469430a3367036f43533eb40a6a9ce42d010934057003",
+        "t03-fuc": "875d29c0d1a6923630d6ec34d682863c0d994e6c4edcba725ab24ed436a0eaf4"
+      },
+      "state": "reviewed",
+      "target": "PERMETHRIN",
+      "holds": []
+    },
+    "35909615": {
+      "abstract_sha256": "8fa059665e6ea161e795196dc908b65a2a843683006e50814c8aa293daf4f396",
+      "basis": "真菌相關實驗，未見人體同用藥物的藥效比較。",
+      "captures": [],
+      "leads": [
+        [
+          "NYSTATIN",
+          "terbinafine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查人體對照研究。",
+      "pages": {
+        "t03-nys": "2897fe96d554ef6900252ea10e3e62109d0a209f48ccae6a29649dc64438e5af",
+        "t03-nystpk": "77c31425c54543284fc9f9b928566059087999b1da14a7d637bca9c3dd4e6bf6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "38540986": {
+      "abstract_sha256": "6bf2859f2727f97d91ba8d22ca6e98542c1012e1b78e5d6e792e1f49800afb87",
+      "basis": "克羅埃西亞 SMA 病人由 nusinersen 轉用 risdiplam，無明顯停頓仍屬序貫。",
+      "captures": [],
+      "leads": [
+        [
+          "NUSINERSEN",
+          "risdiplam",
+          "read_title_pair"
+        ],
+        [
+          "RISDIPLAM",
+          "nusinersen",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核末次注射、首劑口服、重疊期與單用對照，勿雙向計分。",
+      "pages": {
+        "t03-riz": "f03f0c108a626d1a694825b68c8790dac644b2f69380e176cb142aa43fac3094"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "40725554": {
+      "abstract_sha256": "08887a57dccd44a070e49a26b7342f791ffc9314c1e0d415958459697cee4aa1",
+      "basis": "依紅血球生成刺激劑分組比較，未證實同時暴露。",
+      "captures": [],
+      "leads": [
+        [
+          "DARBEPOETIN ALFA",
+          "epoetin alfa",
+          "read_abstract_pair"
+        ],
+        [
+          "EPOETIN ALFA",
+          "darbepoetin alfa",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "追受試者層級換藥、重疊與共同用藥記錄。",
+      "pages": {
+        "t03-betapk": "0f9a484d4df63aacac4cd6e4c4cd5a213d25f1f23d6a0752f4cc147790a9886d",
+        "t03-darbpk": "ffc289db091bb57e87c023c0b1979d9fa085c95a84eafe8619458ab7fe084858"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "40818473": {
+      "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+      "basis": "SAPPHIRE 中 apitegromab 的背景療法含 risdiplam 或 nusinersen，摘要合併結果無法分辨。",
+      "captures": [
+        {
+          "file": "s81-full-40818473.json",
+          "pmc": null,
+          "sha256": "d9cd9dc1c19b9cf7519edd36e77bca0b312e20ebb48814a36b2f2786874f530a",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查依背景治療分層的運動功能變化與交互項。",
+      "pages": {
+        "s80-ris": "31f08f37b92c1f65219c5f4e386d5d99113833b2db4f7b161a53e249654f3b8c",
+        "t03-riz": "f03f0c108a626d1a694825b68c8790dac644b2f69380e176cb142aa43fac3094"
+      },
+      "state": "reviewed",
+      "target": "RISDIPLAM",
+      "holds": []
+    },
+    "7901438": {
+      "abstract_sha256": "5d776dd2ce1b62038776506ad5009f510a768311e8f0550e1683c48472e02f39",
+      "basis": "兩例長期口服 dantrolene 後使用 vecuronium，作者未見阻斷延長，缺獨立對照。",
+      "captures": [
+        {
+          "file": "s49-full-7901438.json",
+          "pmc": null,
+          "sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查同麻醉條件下的肌鬆監測，保留個案限制。",
+      "pages": {
+        "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801",
+        "s90-dant-3": "ab3edb318de9627190d01cb1f6be9329d0817cfb77571b566185478ac0218576"
+      },
+      "state": "reviewed",
+      "target": "DANTROLENE",
+      "holds": []
+    },
+    "8687215": {
+      "abstract_sha256": "f6f1f05bfc23fac2e231c846c7188913dc17cedd1c7ca47f34a77edbe0739e7c",
+      "basis": "Gemcitabine hydrochloride 的單藥研究，商品研究代號及成分名稱指向同一用藥。",
+      "captures": [],
+      "leads": [
+        [
+          "GEMCITABINE HYDROCHLORIDE",
+          "gemcitabine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "另查不同夥伴，不計自身配對。",
+      "pages": {
+        "t03-vin": "94243a76d9b05fa80d35b0c31cb05ec5cac74149554e3add75a0afdc92022999"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "8997576": {
+      "abstract_sha256": "43abf41d32b5f2519bfc5517fa2b80bb9e2c76d285ea012cb47eef0b9767fb9e",
+      "basis": "Fusidic acid 與其他抗生素分組比較。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "ciprofloxacin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "回查各組給藥紀錄，不能由比較試驗推定同時暴露。",
+      "pages": {
+        "t03-fuc": "875d29c0d1a6923630d6ec34d682863c0d994e6c4edcba725ab24ed436a0eaf4"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    }
+  },
+  "inputs": {
+    "reading-changes-t03b.json": "c6a872a236ede00174c08d910b280d377ecfa03e3a7380a32bf70a82a757fa72",
+    "triage-114-t03b.json": "70c43a65f6b8dda4f5e9cc40b9b61254a52c86c86cfea506fce17fde82d74716",
+    "t04-follow-preflight.json": "b85d477634ff7ce3940f338062bb946eab043a49c27b874c4f7fd18112773922",
+    "t04-notes.json": "2f1c1e6e17d9d27bff90a394d25b8437111a63897558750dc4d7c833441b86bb"
+  }
+}

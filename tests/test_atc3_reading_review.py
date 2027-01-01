@@ -624,3 +624,70 @@ def test_t02_skip_batch_without_skipping_review_of_changed_rows():
         M["follow_up"](read(recent), read(q), read(follow), read(notes), captures)
         == report
     )
+
+
+def test_t04_include_new_one_short_target_from_locked_history():
+    previous = D / "t02-screen.json"
+    prior = D / "sweep-114-t01b.json"
+    current = D / "sweep-114-t03b.json"
+    queue = D / "triage-114-t03b.json"
+    changes = D / "reading-changes-t03b.json"
+    preflight = D / "t04-follow-preflight.json"
+    notes = D / "t04-notes.json"
+    args = prior, read(current), read(previous), read(queue)
+    assert M["changed_pages"](prior, args[1]) == read(D / "t04-plan.json")
+    assert "t03-iron" not in M["follow_pages"](*args)["reuse_searches"]
+    assert M["follow_pages"](*args, extra_pages=["t03-iron"]) == read(
+        D / "t04-follow.json"
+    )
+    with pytest.raises(ValueError, match="Unknown supplemental"):
+        M["follow_pages"](*args, extra_pages=["not-received"])
+    with pytest.raises(ValueError, match="Repeated supplemental"):
+        M["follow_pages"](*args, extra_pages=["t03-iron"] * 2)
+    carry = read(D / "t04-carry.json")
+    assert carry.pop("inputs") == {
+        p.name: M["sha"](p) for p in (previous, changes, queue, preflight)
+    }
+    assert (
+        M["carry_candidates"](
+            read(previous), read(changes), read(queue), read(preflight)
+        )
+        == carry
+    )
+    result = read(D / "t04-screen.json")
+    assert result["counts"] == {
+        "added_pairs": 29,
+        "one_short": 11,
+        "papers": 31,
+        "states": {"hold": 1, "missing_abstract": 1, "reviewed": 29},
+    }
+    assert not result["credit"] and not result["clinical_transfer"]
+    assert "IPC" in result["records"]["17691589"]["basis"]
+    assert "透析清除" in result["records"]["1962651"]["basis"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        batch = runpy.run_path(str(ROOT / "scripts/atc3_reading_batch.py"))
+        assert batch["batch"](
+            prior,
+            current,
+            changes,
+            Path(folder),
+            assay_preflight=D / "t04-plan-preflight.json",
+            viability_markers=True,
+            progress=[D / f"progress-114-{tag}.json" for tag in ("t01b", "t03b")],
+        ) == read(D / "t04-assays.json")
+        assert (
+            M["replay_follow_up"](Path(folder), changes, queue, preflight, notes)
+            == result
+        )
+    assert result.pop("inputs") == {
+        p.name: M["sha"](p) for p in (changes, queue, preflight, notes)
+    }
+    captures = {
+        pid: r["captures"] for pid, r in result["records"].items() if r["captures"]
+    }
+    assert (
+        M["follow_up"](
+            read(changes), read(queue), read(preflight), read(notes), captures
+        )
+        == result
+    )

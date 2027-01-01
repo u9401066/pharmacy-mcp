@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Triage 227 PubMed capture differences](docs/atc3.md#t04) and include archived search pages for new one-partner gaps. Review 29 leads across 20 studies without assigning clinical credit.
+
 - [Separate iron absorption endpoints and preserve discordant INR observations](docs/atc3.md#t03b). Evidence 2027.1.1.56 adds nine studies and seven pairs. Coverage at one partner rises from 326 to 329 of 459 slots. Three-partner coverage stays at 305.
 
 - [Select prior pages for one-partner gaps across updates](docs/atc3.md#t02) and identify ex vivo viability markers. All 103 new leads retain a disposition. No new coverage from case reports or assays.

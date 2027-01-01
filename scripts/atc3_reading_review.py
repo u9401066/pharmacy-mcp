@@ -180,7 +180,7 @@ def changed_pages(previous, current):
     return {"reuse_searches": sorted(selection)}
 
 
-def follow_pages(previous, current, screen, queue):
+def follow_pages(previous, current, screen, queue, *, extra_pages=()):
     """Include pages for targets still one short, retaining their source versions."""
     if (
         screen["scope"] != "follow_up_only"
@@ -198,6 +198,18 @@ def follow_pages(previous, current, screen, queue):
     for row in screen["records"].values():
         if row["target"] in targets:
             pages.update(row["pages"])
+    if extra_pages:
+        if len(set(extra_pages)) != len(extra_pages):
+            raise ValueError("Repeated supplemental search")
+        available = set()
+        for name, digest in current["receipts"].items():
+            path = previous.parent / name
+            if name != path.name or sha(path) != digest:
+                raise ValueError("Changed receipt")
+            available.update(r["id"] for r in read(path).values())
+        if not set(extra_pages) <= available:
+            raise ValueError("Unknown supplemental search")
+        pages.update(extra_pages)
     return {"reuse_searches": sorted(pages)}
 
 
@@ -382,7 +394,16 @@ if __name__ == "__main__":
         metavar=("SCREEN", "TRIAGE"),
         help="Also select prior pages for names still one partner short",
     )
+    parser.add_argument(
+        "--extra-page",
+        action="append",
+        default=[],
+        metavar="SEARCH",
+        help="Also replay a frozen page for a newly one-short target",
+    )
     args = parser.parse_args()
+    if args.extra_page and not args.follow_pages:
+        parser.error("--extra-page requires --follow-pages")
     if (args.delta_only or args.follow_pages) and not args.changes_from:
         parser.error("Sweep output options require --changes-from")
     q = read(args.queue)
@@ -413,7 +434,9 @@ if __name__ == "__main__":
             result = P["T"]["reading_changes"](args.changes_from, q)
         elif args.follow_pages:
             screen, triage = map(read, args.follow_pages)
-            result = follow_pages(args.changes_from, q, screen, triage)
+            result = follow_pages(
+                args.changes_from, q, screen, triage, extra_pages=args.extra_page
+            )
         else:
             result = changed_pages(args.changes_from, q)
     elif args.changes or args.notes:

@@ -1,0 +1,465 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t03b",
+  "sweep_sha256": "2fd2e00372dbde2d611e47b265461d658e242a6e19017213e9346dde12f18808",
+  "delta_sha256": "c6a872a236ede00174c08d910b280d377ecfa03e3a7380a32bf70a82a757fa72",
+  "counts": {
+    "reports": 20,
+    "pairs": 29,
+    "missing_abstract": 0,
+    "assay_reports": 0
+  },
+  "records": {
+    "15762795": {
+      "searches": [
+        "t03-nystpk"
+      ],
+      "pairs": [
+        {
+          "name": "NYSTATIN",
+          "partner": "itraconazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "NYSTATIN",
+          "partner": "posaconazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "NYSTATIN",
+          "partner": "voriconazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b8e51e5e076c9be978aa64b0a0bf4fccb0029045ad8c25f0817b5f8c67740b3e",
+        "abstract_sha256": "4991e3b583bce7b9bf026615f58e82bf422a37640c25cd9d2e8d138d9ec2e111"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "17914310": {
+      "searches": [
+        "t03-fuc"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "heparin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "cfa12cb65d47b78c0271781631bcee23bca507824f7854dbe2f51ea3dd55ba42",
+        "abstract_sha256": "555eb586a38394e69bbfc8d367083de0f3b94ab658b5d6d1876781fafe79eb8b"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "18651544": {
+      "searches": [
+        "t03-darbpk"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0547ee820a3b197855965dcb9c5be45de18f82d5c64f600dbaa4442a92ad8e3a",
+        "abstract_sha256": "50ae4c316b485ab73e9635c258a7a33d86f00af4332e684815aaae38312556a9"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "1962651": {
+      "searches": [
+        "t03-betapk"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "heparin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "66cdcb69daca5a035249a7072113862e54a9ef3956e2e19851c34fdfb8f3d8ed",
+        "abstract_sha256": "1b5439bb17a78f0c2092d9e649468b18468cec79821887d8867351c62ffb14be"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "21046285": {
+      "searches": [
+        "t03-darbpk"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "5bc05be56896b2069aecfe173c1654298a2cc2f4816bd33072f9a31817d1416c",
+        "abstract_sha256": "a34a5010ef8bf9e71c65a5080916f1887df703418430c7a629d5d968004ea336"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "21273182": {
+      "searches": [
+        "t03-darbcomb"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "carboplatin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "952e8b8d4127c01354c331a444be884832f793456538d841614571270b9ac06c",
+        "abstract_sha256": "60085d9745b3a2767c779b4e9c33e4ea7dd3392f280a35c10ac17bbcf5b92f7a"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "21923567": {
+      "searches": [
+        "t03-fuc"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "clarithromycin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "erythromycin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1a1b0b68d14db14e5ea447297d574660338603da34c2677bd35c6b07dcd708cf",
+        "abstract_sha256": "773aae3cfde8d66a31813478d660ba9aa1439936d36d9a404e823e29f1b298e1"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "21930831": {
+      "searches": [
+        "t03-betapk",
+        "t03-darbpk"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d9041043a08d3531d0cf8214d8121a72e96e4e5c8f1e0369cc2acaf8e6c3844c",
+        "abstract_sha256": "67974de06191fe5455027205607eb02b21dab4f2aea541775f76cd012c6e78da"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "23847411": {
+      "searches": [
+        "t03-betapk"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "fab8ae655594cb117dbd568e832376475d3dc0bdc11edad70c85d3728f27164c",
+        "abstract_sha256": "144c26bdbc2f332c61e4d90064ce98c1dad1c1a0f312aeb77f7532107873db4e"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "24757084": {
+      "searches": [
+        "t03-ivab"
+      ],
+      "pairs": [
+        {
+          "name": "IVABRADINE HYDROCHLORIDE",
+          "partner": "atenolol",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "e6873ad76fc226b12b1328c5c5a3ea4fa59d87a6cb979322c5ecfed22ec30621",
+        "abstract_sha256": "9cad839975f096d83cdc5def35dd2e79ac22ec993f5257a91093ca0046c1441a"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "27901310": {
+      "searches": [
+        "t03-inr"
+      ],
+      "pairs": [
+        {
+          "name": "NYSTATIN",
+          "partner": "miconazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "61b203f8534011de667c4214dc854398765fd9ab54a24741b41392efd04453e6",
+        "abstract_sha256": "38da4596d26d186c18b68754f39acfe8d879be027de837b6f19eb10a133229f9"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "2803775": {
+      "searches": [
+        "t03-fuc"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "chloramphenicol",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "2b6f162f3457ec9aae74672abb498e8bc4371d2bfae869954bb637e69867eae2",
+        "abstract_sha256": "83826b95d7c8d412f65b856da5bcd7a9d889ce8c277e7d336b81b8bd688fc066"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "32493693": {
+      "searches": [
+        "t03-epi"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "roxadustat",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b00364abb0c015a1a88d4624cc81c932253d02677ac0cc4d92e4a1ef7f7aa80c",
+        "abstract_sha256": "f6673a7de0271143cffc5dd5f625e34be3820b3ecf42bde647c4d03e19892966"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "33279153": {
+      "searches": [
+        "t03-nys"
+      ],
+      "pairs": [
+        {
+          "name": "NYSTATIN",
+          "partner": "fluconazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ed8dac6da46bb6f878d6b0d1ce78e597bab3851fc0b427259cf7e4eca5fc8e54",
+        "abstract_sha256": "4f7e074e2a8d104299a0413e25d0897fdaa40d61cad4a14ebe079d8a1a85eed0"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "3554881": {
+      "searches": [
+        "t03-fuc"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "chloramphenicol",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "511bbefc7f3cb250dbb0048dd61516ff54d4b102de2895b2edce3ca2abf68d43",
+        "abstract_sha256": "510af8444d900eca6dfbac54d682539ac3f17f5e9a19cac1c9940c9142a5f6e1"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "35909615": {
+      "searches": [
+        "t03-nys",
+        "t03-nystpk"
+      ],
+      "pairs": [
+        {
+          "name": "NYSTATIN",
+          "partner": "terbinafine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "fb0653676724059440cc0c8818f20b922fda265eb63413cfc1da94c9104c29f7",
+        "abstract_sha256": "8fa059665e6ea161e795196dc908b65a2a843683006e50814c8aa293daf4f396"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "38540986": {
+      "searches": [
+        "t03-riz"
+      ],
+      "pairs": [
+        {
+          "name": "NUSINERSEN",
+          "partner": "risdiplam",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "RISDIPLAM",
+          "partner": "nusinersen",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f4330472be0ebc8fa7401ad07b82bde4bd5a6d0f7d22ae4a3f8f5ccd5bfaf5f4",
+        "abstract_sha256": "6bf2859f2727f97d91ba8d22ca6e98542c1012e1b78e5d6e792e1f49800afb87"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "40725554": {
+      "searches": [
+        "t03-betapk",
+        "t03-darbpk"
+      ],
+      "pairs": [
+        {
+          "name": "DARBEPOETIN ALFA",
+          "partner": "epoetin alfa",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "darbepoetin alfa",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "4b9d75cf9d791826278aeebf0a70ba2ba43dc5a189b677c7f817d9721bfd916b",
+        "abstract_sha256": "08887a57dccd44a070e49a26b7342f791ffc9314c1e0d415958459697cee4aa1"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "8687215": {
+      "searches": [
+        "t03-vin"
+      ],
+      "pairs": [
+        {
+          "name": "GEMCITABINE HYDROCHLORIDE",
+          "partner": "gemcitabine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "4a3f792b3ab7fee5fdee04e4c386a61944adbefed89952b84d2ae070269bdf72",
+        "abstract_sha256": "f6f1f05bfc23fac2e231c846c7188913dc17cedd1c7ca47f34a77edbe0739e7c"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "8997576": {
+      "searches": [
+        "t03-fuc"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "ciprofloxacin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "58acbedf674f98a7edcc60c58c7839e42fc9cc8dd153bcb698b9252c9c2ebca1",
+        "abstract_sha256": "43abf41d32b5f2519bfc5517fa2b80bb9e2c76d285ea012cb47eef0b9767fb9e"
+      },
+      "assay_hints": [],
+      "holds": []
+    }
+  },
+  "viability_markers": true,
+  "preflight_sha256": "bb24fe6f3272adb169b6f1d2d774ea8d4b3f537a1f73149359c93dfce59924c8",
+  "vocabulary_delta": {
+    "credit": false,
+    "prior_sha256": "7d49b7348865606bb496994157a759cf5842b57e73fdc90ed0e5debf2fa92ac0",
+    "progress_sha256": [
+      "208f63eb8f6dc7505f714f421ce3476e8a5c584c5d21802a8da47a86b7651747",
+      "462439e4322e859dce254847649779afe1b8da54184781f330bdf7ce35b9656b"
+    ],
+    "new_terms": [],
+    "records": {}
+  }
+}
