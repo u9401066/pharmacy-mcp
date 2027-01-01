@@ -2609,3 +2609,21 @@ uv run python scripts/atc3_recovery.py .cache/atc3/s76tw .cache/atc3/s77retry-fa
 [原頁核讀](architecture/atc3/s79-pages.json)附在 [s77 收件](architecture/atc3/s77-recovery.json)之上。重取的 14 份直接 PDF 有 1 份夾帶網頁仍隔離。其餘 13 份加上附件索引連出的 1 份不重複 PDF，共 9 個品項、14 份紀錄。逐份記錄可見證號、頁碼、標示成分、途徑、版面識別和判讀限制。版面編號或日期不能證明核准效期，原始檔只留本機。先前 233 份基線與這批分開。
 
 執行 `python scripts/atc3_product_evidence.py lookup-many BC18215500 B001973421 AC42214335 AC30859421`。查看 `download_follow_up.printed_sections.by_sha256`，以雜湊對照同一收件的檔案或附件。兩個連結指向同一份點眼液，只核讀一次。陰道錠第 7 節保留催產素間隔警示。乳膏的包裝稿不可作為完整仿單。最後一個代碼沒有可用頁面，仍須取得不含異常尾段的原檔。早期文字解析結果保持原狀，印刷頁面也不會自動變成研究證據或有效版本。分母及涵蓋率沿用 s78b。
+
+## s80
+
+2027-01-01。重用 [22 個歷史搜尋](architecture/atc3/s80-archive.json)，[預檢 259 篇](architecture/atc3/s80-archive-preflight.json)。s78b 的 23 席可讀摘要涵蓋 22 名稱，nystatin 跨兩席。[逐篇核讀 38 篇](architecture/atc3/s80-reading.json)以名稱、席次、夥伴集合、PMID、原收件與摘要雜湊綁定。13 篇非臨床，10 篇命中詞不代表實際給藥。三篇進一步核對直接研究，勿直接計分。其餘保留分組、未控制變因、先後及衝突。原始清單維持不變。
+
+例如 21332566 回溯資料中使用 nystatin 溶液的 8 人有 4 人出血，27416928 再評估未找到足夠支持資料，不能將 miconazole 的風險直接套用。28674307 的兩種抗生素分屬不同組，均併用 warfarin。7054022 的尿素為內源指標。上述判讀不保證安全。
+
+用以下指令列出新增、移出、變更或暫停的項目。重播同版應得到 38 筆未變。換新版本時同步換掉 q、sweep 與 status。只追蹤單輪閱讀工作的差異，跨批探索仍看完整 sweep。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+q=$d/triage-114-s78b.json
+python scripts/atc3_reading_review.py "$q"
+python scripts/atc3_reading_review.py "$q" --cache "$c" --preflight "$d/s80-archive-preflight.json" --previous "$d/s80-reading.json"
+```
+
+新的搜尋選單存為新檔。將它作為 `scripts/atc3_preflight.py` 第四個輸入，和來源清單放在同一資料夾。重用前比對新版本、候選及狀態，找不到相符收件或出現警示就暫停。移出清單不代表已取得證據。

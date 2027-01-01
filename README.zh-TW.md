@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[重用 23 席的 38 篇摘要核讀](docs/atc3.md#s80)。換夥伴、換版本或收到出版警示時重新查核。
+
 用 `python scripts/atc3_product_evidence.py lookup-many BC18215500 B001973421` 依雜湊查看[仿單原頁核讀](docs/atc3.md#s79)，包含催產素警示與點眼液途徑。
 
 查 `oxytocin` 與 `dinoprostone` 比較[三篇隨機研究及台灣仿單警示](docs/atc3.md#s78b)。用 `lookup AC29784100` 追查甲基化差異，該席只計成分研究。

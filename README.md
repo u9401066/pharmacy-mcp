@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Reuse 38 reviewed abstracts](docs/atc3.md#s80) across 23 slots. Reopen a decision when a partner, source page or abstract changes. Publication alerts stop reuse.
+
 Use `python scripts/atc3_product_evidence.py lookup-many BC18215500 B001973421` to inspect [printed sections by PDF hash](docs/atc3.md#s79), including the Taiwan warning for dinoprostone and oxytocin.
 
 Compare `oxytocin` and `dinoprostone` across [three randomized trials](docs/atc3.md#s78b). Use `lookup AC29784100` to see why the new ingredient evidence cannot be assigned to this product.

@@ -1,0 +1,615 @@
+{
+  "scope": "reading_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s78b",
+  "counts": {
+    "background": 1,
+    "conflicting_sources": 2,
+    "confounded": 2,
+    "different_arm": 3,
+    "direct_review": 3,
+    "no_control": 1,
+    "nonclinical": 13,
+    "not_exposure": 10,
+    "observational": 1,
+    "sequential": 2
+  },
+  "records": {
+    "ALFACALCIDOL": {
+      "20406615": {
+        "seats": [
+          "A11C-2"
+        ],
+        "search": "A11C-1",
+        "partners": [
+          "alendronate",
+          "prednisone"
+        ],
+        "abstract_sha256": "1e43db9301350422d94e2e17feb2316ccd0375376e6ca57b2140f9d6817f022f",
+        "reason": "different_arm",
+        "basis": "原試驗 alendronate 和 alfacalcidol 分組，延伸為骨折追蹤。",
+        "next_step": "查糖皮質激素種類和固定背景對照。",
+        "receipt_sha256": "e4a07d3ce4b8a777a1c5bb9de3fc8aa7dcdf8be9c5697421d0be25f501bf7709"
+      }
+    },
+    "BACILLUS CALMETTE-GUERIN": {
+      "18485394": {
+        "seats": [
+          "L03A-3"
+        ],
+        "search": "L03A-2",
+        "partners": [
+          "epirubicin"
+        ],
+        "abstract_sha256": "e620ab91705b1007417ae42e3f5ca900d30621e1687d2176e06545b3d2e39340",
+        "reason": "sequential",
+        "basis": "術期 epirubicin 後才延遲灌注，非同時給藥。",
+        "next_step": "查復發分析集和給藥間隔。",
+        "receipt_sha256": "bcdddb84fef63efda0eed8ef4662da7d36ebb441b32ca5234e37fb94ef5db544"
+      }
+    },
+    "BISACODYL": {
+      "1981783": {
+        "seats": [
+          "A06A-3"
+        ],
+        "search": "A06A-2",
+        "partners": [
+          "digoxin"
+        ],
+        "abstract_sha256": "5d993eee1aaa51a15c1f7afca6ced8c2335b104c1d4b29ec85c1792b52da63fa",
+        "reason": "direct_review",
+        "basis": "同服與錯開兩小時各有單藥期，血清 digoxin 方向不同，摘要截斷。",
+        "next_step": "分期建檔，追採血時點與順序效應。",
+        "receipt_sha256": "c305381e36cacaacdc252197cf740f7b786398dcc9b6d5f91402387655b0e7a4"
+      }
+    },
+    "CENTELLA ASIATICA": {
+      "41576612": {
+        "seats": [
+          "D03A-1"
+        ],
+        "search": "D03A-0",
+        "partners": [
+          "isoniazid"
+        ],
+        "abstract_sha256": "3430d694c35348b084b06c7b4ec775646c1b43289fe92f221e63f0b0d4218f26",
+        "reason": "nonclinical",
+        "basis": "標的研究不含病人合用對照。",
+        "next_step": "查人體藥物暴露資料。",
+        "receipt_sha256": "999bdb81f3a45a9292c35d581c320f6c2e57d9f9ea4f8cb35ea147956cdec673"
+      }
+    },
+    "CHENODEOXYCHOLIC ACID": {
+      "352139": {
+        "seats": [
+          "A05A-3"
+        ],
+        "search": "A05A-2",
+        "partners": [
+          "phenobarbital"
+        ],
+        "abstract_sha256": "b1a85b862d32bb22e4e86d0d06673b2c6478d2ec83109e9683928f1ebaadc3ac",
+        "reason": "direct_review",
+        "basis": "透射性結石合用及單用兩組溶解率不同，鈣化結石另列。",
+        "next_step": "查組別分母、時間和酵素研究是否同一群。",
+        "receipt_sha256": "93ace9bf3b0babb9cc73bb93e6d7ee134ca202cded861b9d29569d47b641d24a"
+      }
+    },
+    "CHLORAMBUCIL": {
+      "8822937": {
+        "seats": [
+          "L01A-2"
+        ],
+        "search": "L01A-1",
+        "partners": [
+          "theophylline"
+        ],
+        "abstract_sha256": "ec4059bf25cf4edcb3e00135707662a45ee25f4d99ff5f207dabd15b3c155e7a",
+        "reason": "nonclinical",
+        "basis": "終點為白血病細胞凋亡。",
+        "next_step": "查人體藥動及臨床結果。",
+        "receipt_sha256": "c93a13619662744d3b9e3449abcce7fdd8f1182875c3b4364a2fe6bbec446fc0"
+      }
+    },
+    "CHYMOTRYPSIN": {
+      "1909634": {
+        "seats": [
+          "B06A-3"
+        ],
+        "search": "B06A-2",
+        "partners": [
+          "heparin"
+        ],
+        "abstract_sha256": "4a6d3c88b3326bb01c1f1e88f62fbe2d61728030c43c1268860e6ab56e2b55b6",
+        "reason": "not_exposure",
+        "basis": "heparin 命中輔因子名稱，不能確認肝素給藥。",
+        "next_step": "查獨立肝素給藥紀錄。",
+        "receipt_sha256": "05899744294ec4fb18bef52ac700d1c9201f3902fa3b291b5361753457839d8d"
+      }
+    },
+    "DANTROLENE": {
+      "28630284": {
+        "seats": [
+          "M03C-1"
+        ],
+        "search": "M03C-0",
+        "partners": [
+          "prazosin"
+        ],
+        "abstract_sha256": "717f31e2d0a0fd5800997b26a23a8695f8ea4d51e6aa67cc45e74880e3e48466",
+        "reason": "nonclinical",
+        "basis": "有機陰離子轉運研究，不能當作人體同時給藥。",
+        "next_step": "查人體劑量與對照。",
+        "receipt_sha256": "8c8b05c60feac58d9bffd41f73b9a53e1b0f62f936b733ac2c8004df08f3938e"
+      }
+    },
+    "DYPHYLLINE": {
+      "6851414": {
+        "seats": [
+          "R03D-3"
+        ],
+        "search": "R03D-2",
+        "partners": [
+          "theophylline"
+        ],
+        "abstract_sha256": "5c1253714ae8c7c77390bc6cfd955d1d8bf5bc16ee57175cb8217ec223b2f474",
+        "reason": "not_exposure",
+        "basis": "實際測試 probenecid，theophylline 是討論的替代藥。",
+        "next_step": "保留原夥伴，不重計。",
+        "receipt_sha256": "40b8bcbb9233ef0e086fbfa12b115d678705634e0ec308fca696b9cd9c725fc5"
+      }
+    },
+    "GRISEOFULVIN": {
+      "9029748": {
+        "seats": [
+          "D01B-2"
+        ],
+        "search": "D01B-1",
+        "partners": [
+          "fluvoxamine"
+        ],
+        "abstract_sha256": "2a62ac521fb92ebe509cf54975e99d758c8539b5bdcaf86baa201404c7c58192",
+        "reason": "different_arm",
+        "basis": "fluvoxamine 為另期對照，兩者分別與 theophylline 研究。",
+        "next_step": "查直接合用試驗。",
+        "receipt_sha256": "1ef5347d223192b55723f4768bf50ed2290f6c9679158ca6f7663de5a62002bf"
+      }
+    },
+    "HUMAN ALBUMIN": {
+      "2890734": {
+        "seats": [
+          "B05A-1"
+        ],
+        "search": "B05A-0",
+        "partners": [
+          "cisplatin"
+        ],
+        "abstract_sha256": "241163ca2d2441acf073d13cfc1f43212662cdb101d5eff0b32472bb46909d7c",
+        "reason": "nonclinical",
+        "basis": "體外 cisplatin 結合受時間和氯離子影響。",
+        "next_step": "查輸注試驗。",
+        "receipt_sha256": "d97e0775f0ebcf408917ef4e0e3241af0af9484195d55b26f4395d74ea5e3939"
+      },
+      "35367785": {
+        "seats": [
+          "B05A-1"
+        ],
+        "search": "B05A-0",
+        "partners": [
+          "esomeprazole",
+          "insulin detemir"
+        ],
+        "abstract_sha256": "4e24a0df3a5a30276bf07fb0dae46f21dffb84ecbf59ab2d11e20fef86a60f85",
+        "reason": "nonclinical",
+        "basis": "蛋白結合機制無病人給予白蛋白對照。",
+        "next_step": "查實際輸注與血糖。",
+        "receipt_sha256": "d97e0775f0ebcf408917ef4e0e3241af0af9484195d55b26f4395d74ea5e3939"
+      },
+      "6628166": {
+        "seats": [
+          "B05A-1"
+        ],
+        "search": "B05A-0",
+        "partners": [
+          "indomethacin"
+        ],
+        "abstract_sha256": "dc4db21d641bc4ec10c1fca4e980ff28c3e9ef0711a1a3df14e8023230f6702a",
+        "reason": "not_exposure",
+        "basis": "白蛋白作結合測試材料。",
+        "next_step": "查輸注製劑與暴露。",
+        "receipt_sha256": "d97e0775f0ebcf408917ef4e0e3241af0af9484195d55b26f4395d74ea5e3939"
+      },
+      "2268372": {
+        "seats": [
+          "B05A-1"
+        ],
+        "search": "B05A-0",
+        "partners": [
+          "plasma protein"
+        ],
+        "abstract_sha256": "a8acfa1b8764c6c64956fa3f99c3bb97ca981d3dfb5a6ffa56234c8efffe6327",
+        "reason": "not_exposure",
+        "basis": "尿毒性配體與白蛋白結合，未見白蛋白治療。",
+        "next_step": "查製劑與劑量。",
+        "receipt_sha256": "d97e0775f0ebcf408917ef4e0e3241af0af9484195d55b26f4395d74ea5e3939"
+      },
+      "2886597": {
+        "seats": [
+          "B05A-1"
+        ],
+        "search": "B05A-0",
+        "partners": [
+          "warfarin"
+        ],
+        "abstract_sha256": "ddf64b8b9277bd5c50e0d44334a9abdf3705d44b31706bca0fc88ba64d2daed3",
+        "reason": "not_exposure",
+        "basis": "比較兩種結合蛋白，沒有白蛋白用藥。",
+        "next_step": "查給藥後游離濃度。",
+        "receipt_sha256": "d97e0775f0ebcf408917ef4e0e3241af0af9484195d55b26f4395d74ea5e3939"
+      }
+    },
+    "LACTOBACILLI": {
+      "25838136": {
+        "seats": [
+          "A07F-3"
+        ],
+        "search": "A07F-2",
+        "partners": [
+          "arginine",
+          "clindamycin",
+          "metronidazole"
+        ],
+        "abstract_sha256": "603ad2af60ec0487adb96dda68cee4cacad83f25f905a4793483fd6e9794ac47",
+        "reason": "not_exposure",
+        "basis": "乳酸菌為評估對象，未指認給藥菌株。",
+        "next_step": "查人體與製劑身分。",
+        "receipt_sha256": "216bbbebb348fc628fc70313692f46d73b2eebcc0b032724fbd4e2f239c33ae1"
+      }
+    },
+    "MITOMYCIN C": {
+      "42675137": {
+        "seats": [
+          "L01D-3"
+        ],
+        "search": "L01D-2",
+        "partners": [
+          "epirubicin",
+          "gemcitabine"
+        ],
+        "abstract_sha256": "a109470d5cd7e86957c23a0e496d54b3872b18686c660e7bee49d48776217347",
+        "reason": "nonclinical",
+        "basis": "病人衍生模型不等於病人接受合用。",
+        "next_step": "查人體比較。",
+        "receipt_sha256": "22816e2fd795bf424fe5b856352f044f6f809b68344fd59906cffacb13dcc6a4"
+      },
+      "8260241": {
+        "seats": [
+          "L01D-3"
+        ],
+        "search": "L01D-2",
+        "partners": [
+          "tamoxifen"
+        ],
+        "abstract_sha256": "13ffb8fdf8dea8884097758022ae8222183c76f47947176d425cdaa244c4631f",
+        "reason": "confounded",
+        "basis": "加入 tamoxifen 的三藥化療 94 人中 9 人有血液與腎臟異常，無法歸因單一藥對。",
+        "next_step": "追 3M 各組累積劑量及分母。",
+        "receipt_sha256": "22816e2fd795bf424fe5b856352f044f6f809b68344fd59906cffacb13dcc6a4"
+      }
+    },
+    "NICERGOLINE": {
+      "6876944": {
+        "seats": [
+          "C04A-3"
+        ],
+        "search": "C04A-2",
+        "partners": [
+          "propranolol"
+        ],
+        "abstract_sha256": "497ffe4ca27ca34191b85886578d980930894067cdd5825b7cf4846a8c0f0267",
+        "reason": "direct_review",
+        "basis": "十位受試者的心臟反應增強，propranolol 濃度未變。",
+        "next_step": "分開記錄藥動和心臟終點。",
+        "receipt_sha256": "f9e8e25251f065964a71153d8cc0013ba28338692237e12d050ffe78b7c44b91"
+      }
+    },
+    "NYSTATIN": {
+      "27638348": {
+        "seats": [
+          "A07A-1",
+          "G01A-1"
+        ],
+        "search": "A07A-0",
+        "partners": [
+          "fluconazole"
+        ],
+        "abstract_sha256": "3b9c8fd0fdf840813dd0a6dadd2650c6c869d935c492ce647df26bca06d1db9b",
+        "reason": "nonclinical",
+        "basis": "體外測試未見人體合用結果。",
+        "next_step": "查人體試驗。",
+        "receipt_sha256": "e1c1e9413138cc283d5ea8b1d479533ceed1d42dfe168675c8e24fd7da6e1704"
+      },
+      "28431915": {
+        "seats": [
+          "A07A-1",
+          "G01A-1"
+        ],
+        "search": "A07A-0",
+        "partners": [
+          "itraconazole"
+        ],
+        "abstract_sha256": "5a401e2f375044ff573d70a211c24cbc715293489c71a623603715aeff72469c",
+        "reason": "nonclinical",
+        "basis": "抗真菌活性試驗並非人體配對。",
+        "next_step": "查分臂人體資料。",
+        "receipt_sha256": "e1c1e9413138cc283d5ea8b1d479533ceed1d42dfe168675c8e24fd7da6e1704"
+      },
+      "27416928": {
+        "seats": [
+          "A07A-1",
+          "G01A-1"
+        ],
+        "search": "A07A-0",
+        "partners": [
+          "miconazole",
+          "warfarin"
+        ],
+        "abstract_sha256": "b97ed60e4e2bc5c654681df0256a81084d20000b80e36a8faa80a817d09f66b3",
+        "reason": "conflicting_sources",
+        "basis": "再評估支持 miconazole 影響 warfarin，但認為 nystatin 證據不足。",
+        "next_step": "與 21332566 對讀，查感染和共藥。",
+        "receipt_sha256": "e1c1e9413138cc283d5ea8b1d479533ceed1d42dfe168675c8e24fd7da6e1704"
+      },
+      "21332566": {
+        "seats": [
+          "A07A-1",
+          "G01A-1"
+        ],
+        "search": "A07A-0",
+        "partners": [
+          "miconazole",
+          "warfarin"
+        ],
+        "abstract_sha256": "03c6419a4b9639a7dd66be999ef248b1992063f09d08945a5400b968dc2d55d9",
+        "reason": "conflicting_sources",
+        "basis": "回溯組中 nystatin 溶液 8 人有 4 人出血，和 miconazole 分組給藥。",
+        "next_step": "追個人 INR、共藥與 27416928 反證。",
+        "receipt_sha256": "e1c1e9413138cc283d5ea8b1d479533ceed1d42dfe168675c8e24fd7da6e1704"
+      }
+    },
+    "PIRACETAM": {
+      "26248695": {
+        "seats": [
+          "N06B-1"
+        ],
+        "search": "N06B-0",
+        "partners": [
+          "l-carnitine"
+        ],
+        "abstract_sha256": "0c04d1f986f60e2ec96b3b23d487a085a25632cfe888e100988c1b59e1bd48db",
+        "reason": "confounded",
+        "basis": "配方及 piracetam 劑量同時變動，即使除以劑量仍無法單獨歸因。",
+        "next_step": "找相同劑量和相同製劑的對照。",
+        "receipt_sha256": "d394d53de4a6b60cad61980eed84eafc6407d8e993549fd87ea565dfeda38546"
+      }
+    },
+    "PLASMA PROTEIN": {
+      "22571257": {
+        "seats": [
+          "B05A-2"
+        ],
+        "search": "B05A-1",
+        "partners": [
+          "mexiletine"
+        ],
+        "abstract_sha256": "f31fee624c54c4afd1da0abb650223ee9cfccf3bb95ef772d10da5a393125388",
+        "reason": "not_exposure",
+        "basis": "血漿蛋白結合未見製劑輸注。",
+        "next_step": "查輸注組。",
+        "receipt_sha256": "93f6a25a0bedfc977aad81da427a3b4deecc255815d717aabd9b2e0c70f0c2b2"
+      },
+      "6777108": {
+        "seats": [
+          "B05A-2"
+        ],
+        "search": "B05A-1",
+        "partners": [
+          "phenytoin",
+          "valproate"
+        ],
+        "abstract_sha256": "b63b15d59770cc06d0743bdb05cb30f10eb7ff4a4a81d820967ecef70f632c4f",
+        "reason": "not_exposure",
+        "basis": "實際為 valproate 與 phenytoin，血漿蛋白是結合位置。",
+        "next_step": "查血漿製劑給藥。",
+        "receipt_sha256": "93f6a25a0bedfc977aad81da427a3b4deecc255815d717aabd9b2e0c70f0c2b2"
+      },
+      "6493354": {
+        "seats": [
+          "B05A-2"
+        ],
+        "search": "B05A-1",
+        "partners": [
+          "piroxicam"
+        ],
+        "abstract_sha256": "d000e1612dcdbcbb8bf0fd4160f4253b641ed24ebd7303321d8d3d1e15a1f166",
+        "reason": "not_exposure",
+        "basis": "蛋白結合位置不是另一個給藥成分。",
+        "next_step": "查實際用藥。",
+        "receipt_sha256": "93f6a25a0bedfc977aad81da427a3b4deecc255815d717aabd9b2e0c70f0c2b2"
+      }
+    },
+    "SOMATROPIN": {
+      "29699852": {
+        "seats": [
+          "H01A-1"
+        ],
+        "search": "H01A-0-follow",
+        "partners": [
+          "octreotide"
+        ],
+        "abstract_sha256": "14bc7b500fbcb3acc24e8a168f84054e4536e0b99b57d7518747c275824e6393",
+        "reason": "background",
+        "basis": "兩組均以 octreotide 抑制內源生長激素，變動項是裝置。",
+        "next_step": "查無 octreotide 的同裝置試驗。",
+        "receipt_sha256": "035cc27ec1c1df37c1019f7f6801c90bba1568ca2bf98aa1f5c4bba2cba22b33"
+      }
+    },
+    "SULFADIAZINE": {
+      "31286354": {
+        "seats": [
+          "J01E-3"
+        ],
+        "search": "J01E-2",
+        "partners": [
+          "pravastatin",
+          "pyrimethamine",
+          "simvastatin"
+        ],
+        "abstract_sha256": "0e3de92f22555879eef842ec0fa1ea2d3de2ebb713b002537ac7491d7297edcd",
+        "reason": "nonclinical",
+        "basis": "非人體合用試驗。",
+        "next_step": "查人體對照。",
+        "receipt_sha256": "f3bd9af3a7a05345d52ceda627b7ea5cd66db1ff9f15f50e5d8287b440fce355"
+      },
+      "6990859": {
+        "seats": [
+          "J01E-3"
+        ],
+        "search": "J01E-2",
+        "partners": [
+          "sulfamethoxazole",
+          "trimethoprim"
+        ],
+        "abstract_sha256": "8f62ba049a57055ce576c5061a0d646d099dfe21b45d3a4fbe2c8dc4bdaee4ad",
+        "reason": "different_arm",
+        "basis": "兩種磺胺藥各配 trimethoprim，劑量不同。",
+        "next_step": "查單藥對照。",
+        "receipt_sha256": "f3bd9af3a7a05345d52ceda627b7ea5cd66db1ff9f15f50e5d8287b440fce355"
+      },
+      "7377748": {
+        "seats": [
+          "J01E-3"
+        ],
+        "search": "J01E-2",
+        "partners": [
+          "sulfamethoxazole",
+          "trimethoprim"
+        ],
+        "abstract_sha256": "6443d9db7f372d05d12717859c6dcf0128023831e5fd9a26d3f6e22795cc25f6",
+        "reason": "no_control",
+        "basis": "八人合用藥動未提供單用基準，人體尿液試驗另列。",
+        "next_step": "查單藥暴露。",
+        "receipt_sha256": "f3bd9af3a7a05345d52ceda627b7ea5cd66db1ff9f15f50e5d8287b440fce355"
+      }
+    },
+    "TEICOPLANIN": {
+      "28139739": {
+        "seats": [
+          "J01X-1"
+        ],
+        "search": "J01X-0",
+        "partners": [
+          "cefepime",
+          "vancomycin"
+        ],
+        "abstract_sha256": "213b557f1d8ff426d60fe1bd68d70b6567b3ee85109d98a9b25f65fe6fb8c8c2",
+        "reason": "nonclinical",
+        "basis": "菌株試驗未提供人體臨床結果。",
+        "next_step": "查人體比較。",
+        "receipt_sha256": "efc41f893379ec96a9d705edd34817ea3af288ac47d2a9526fde933020448634"
+      },
+      "9368084": {
+        "seats": [
+          "J01X-1"
+        ],
+        "search": "J01X-0",
+        "partners": [
+          "ofloxacin"
+        ],
+        "abstract_sha256": "6dc68c85729920bd4aad04c2f84e88f0bbfcffe731eac7806b2d41c2b966cb94",
+        "reason": "nonclinical",
+        "basis": "體外藥效未提供人體配對。",
+        "next_step": "查人體結果。",
+        "receipt_sha256": "efc41f893379ec96a9d705edd34817ea3af288ac47d2a9526fde933020448634"
+      },
+      "28674307": {
+        "seats": [
+          "J01X-1"
+        ],
+        "search": "J01X-0",
+        "partners": [
+          "vancomycin",
+          "warfarin"
+        ],
+        "abstract_sha256": "a6fef9cd5703ea7d566397aeb44ba444005504c2352448377e878cd1cd4bb8d0",
+        "reason": "observational",
+        "basis": "病歷回溯 teicoplanin 與 vancomycin 分組，各合用 warfarin，PT-INR 升幅不同。",
+        "next_step": "追白蛋白、感染及游離 warfarin，勿把兩抗生素當同時給藥。",
+        "receipt_sha256": "efc41f893379ec96a9d705edd34817ea3af288ac47d2a9526fde933020448634"
+      },
+      "22017186": {
+        "seats": [
+          "J01X-1"
+        ],
+        "search": "J01X-0",
+        "partners": [
+          "vancomycin"
+        ],
+        "abstract_sha256": "bc0f4a2bc5d0a1e76098416d6cebd7ac0ffd68504218ef32b6fe4d64560d6de9",
+        "reason": "sequential",
+        "basis": "接續治療的交叉反應，不能證明合用效應。",
+        "next_step": "追兩藥停用時間。",
+        "receipt_sha256": "efc41f893379ec96a9d705edd34817ea3af288ac47d2a9526fde933020448634"
+      }
+    },
+    "THIAMINE": {
+      "33649974": {
+        "seats": [
+          "A11D-1"
+        ],
+        "search": "A11D-0",
+        "partners": [
+          "erythromycin"
+        ],
+        "abstract_sha256": "b854b78aee92f2ace4aa1cbc7fa0d93278f119fe36ceb5fbed92f8b0a915c2cd",
+        "reason": "nonclinical",
+        "basis": "轉運活性不代表臨床病人合用。",
+        "next_step": "查人體營養與暴露。",
+        "receipt_sha256": "80cffcd06ec534c448581b19a160726505054873fdf018471336e6288149b372"
+      },
+      "9263236": {
+        "seats": [
+          "A11D-1"
+        ],
+        "search": "A11D-0",
+        "partners": [
+          "ranitidine"
+        ],
+        "abstract_sha256": "8abeba1d8a296f70f5bb951af4a19ecb27531263226eb9f37223ee5681f53355",
+        "reason": "nonclinical",
+        "basis": "營養液中的穩定性不等於體內藥動。",
+        "next_step": "另列配伍研究。",
+        "receipt_sha256": "80cffcd06ec534c448581b19a160726505054873fdf018471336e6288149b372"
+      }
+    },
+    "UREA": {
+      "7054022": {
+        "seats": [
+          "D02A-1"
+        ],
+        "search": "D02A-0",
+        "partners": [
+          "lactulose",
+          "neomycin"
+        ],
+        "abstract_sha256": "1398e9a01649baee20fb82a66a7640ed7d8ff5c5890c8f04f91758081cb255e8",
+        "reason": "not_exposure",
+        "basis": "肝硬化者測量內源尿素，給藥為 lactulose 與 neomycin。",
+        "next_step": "查 neomycin 鹽型和分期條件。",
+        "receipt_sha256": "709e3f9022981b3e3969ff2948cb0dc7f9cddcbb3babb82b56a9b58029be3e66"
+      }
+    }
+  }
+}
