@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t52b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t55b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1366 and result["counts"] == {"endpoint": 9, "signal": 84}
+    assert result["pairs"] == 1374 and result["counts"] == {"endpoint": 9, "signal": 84}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -5673,3 +5673,58 @@ async def test_t52_hydrate_labels_never_inherit_unqualified_zinc_evidence():
             assert "label_stops" not in page
             assert page["claims"][0]["studies"][0]["direction"] == "undetermined"
             assert any("未核鋅鹽" in w for w in r.warnings)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("left", "right", "pid", "metric", "value", "warning"),
+    [
+        ("penicillamine", "chloroquine", "2664169", "increase_pct", 34, "對映體"),
+        ("penicillamine", "indomethacin", "2664169", "increase_pct", 26, "對映體"),
+        ("prazosin", "verapamil", "6499353", "combined_4h_mmhg", 89, "站姿"),
+        ("prazosin", "ethanol", "10777036", "during_dbp", -17.8, "舒張壓"),
+        ("riboflavin", "triethanolamine myristate", "9098843", "lead_min", 30, "時序"),
+        ("gemcitabine", "oxaliplatin", "17075318", "peak_p", 0.28, "mg/m"),
+        ("gemcitabine", "bortezomib", "19383850", "change_pct", -82.2, "總磷酸化物"),
+        ("fluorouracil", "gemcitabine", "12855261", None, None, "folinic acid"),
+        ("fluorouracil", "leucovorin", "10483607", "patients", 16, "口服錠"),
+    ],
+)
+async def test_t55_original_measurements_and_limits_both_ways(
+    left, right, pid, metric, value, warning
+):
+    h = PharmacyHarness()
+    for query, partner in ((left, right), (right, left)):
+        r = await h.query(query, intent="interaction", context={"partner": partner})
+        page = r.data["provider_results"]["ddi-evidence"]
+        assert r.status == "partial" and any(warning in w for w in r.warnings)
+        (study,) = (
+            s for claim in page["claims"] for s in claim["studies"] if s["pmid"] == pid
+        )
+        if metric:
+            assert study["measurements"][metric] == value
+        else:
+            assert not study.get("measurements") and study["direction"] == "increased"
+        if pid in ("10483607", "6499353"):
+            item = "L01B-2" if pid == "10483607" else "C08D-2"
+            source = json.loads(
+                (
+                    SCRIPT.parents[1] / "docs/architecture/atc3/product-114-t55b.json"
+                ).read_bytes()
+            )["records"][item]["captures"][0]
+            assert source["sha256"] in {s.version for s in r.sources}
+        if pid == "6499353":
+            assert any("40%" in w for w in r.warnings)
+            assert 40 not in study["measurements"].values()
+        if pid == "10483607":
+            assert study["relation"] == "different_regimen"
+
+
+def test_t55_no_unverified_transfer_to_salts_enantiomer_or_registration():
+    for drug, partner, pid in [
+        ("prazosin (hcl)", "verapamil", "6499353"),
+        ("d-penicillamine", "chloroquine", "2664169"),
+        ("gemcitabine hydrochloride", "bortezomib", "19383850"),
+        ("riboflavin (=vit b2)", "triethanolamine myristate", "9098843"),
+    ]:
+        assert pid not in lookup(drug, partner=partner)["research"]

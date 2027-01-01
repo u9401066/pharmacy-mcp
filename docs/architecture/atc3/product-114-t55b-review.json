@@ -1,0 +1,30 @@
+{
+  "index_sha256": "39c2f4891bc64399a5b28eae027c9e9dce789a3335a2c40c089d5079a0d13b7b",
+  "prior_sha256": "e320d83731c27646d13f134bd5cd6a6e57151e4dee007539fa02379a2b61ae3c",
+  "seats": {
+    "C08D-2": {
+      "code": "BC19953100",
+      "permit": "衛署藥輸字第019953號",
+      "form": "持續性藥效錠",
+      "ingredient": "VERAPAMIL HCL 240 MG",
+      "route": "oral",
+      "next_step": "查原表峰值、半衰期及第 7 節引文，核 verapamil 釋放形式及 prazosin 鹽型。",
+      "locator": "7",
+      "sha256": "a448acd8ccc992c1f8bcd7b489bb034ef6a5f3666db5b2a7f9fbefe49332538a",
+      "section_sha256": "caf0bf9f6ae31a64cb465cfc1e593b7ca7a9a93cda3910eda2cf582d45b98e4b",
+      "pairs": {
+        "prazosin": {
+          "pmid": "6499353",
+          "pmids": [
+            "6499353"
+          ],
+          "status": "different_conditions",
+          "limits": "第 7 節列 prazosin 峰值約增 40%、半衰期不受影響、降壓作用增加。八人急性口服試驗同向，但只說峰值與 AUC 上升，未報幅度，verapamil 為 160 mg，不能確認與 240 mg 持續性藥效錠相同。",
+          "locator": "7",
+          "section_sha256": "caf0bf9f6ae31a64cb465cfc1e593b7ca7a9a93cda3910eda2cf582d45b98e4b"
+        }
+      }
+    }
+  },
+  "route_screens": {}
+}

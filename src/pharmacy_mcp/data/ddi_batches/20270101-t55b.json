@@ -1,0 +1,687 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t55b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t53-human-29": {
+      "query": "\"penicillamine\"[nm] AND (drug interactions[mh] OR drug antagonism[mh] OR drug potentiation[mh]) AND humans[mh] AND (pharmacokinetics[sh] OR blood[sh] OR clinical trial[pt] OR cross-over studies[mh]) NOT (review[pt] OR case reports[pt] OR animals[mh:noexp])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "4267284",
+        "2206093",
+        "67410",
+        "4619474",
+        "90821",
+        "5695072",
+        "8440814",
+        "11011027",
+        "55038",
+        "2664169"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "t53-human-31": {
+      "query": "\"prazosin\"[nm] AND (drug interactions[mh] OR drug antagonism[mh] OR drug potentiation[mh]) AND humans[mh] AND (pharmacokinetics[sh] OR blood[sh] OR clinical trial[pt] OR cross-over studies[mh]) NOT (review[pt] OR case reports[pt] OR animals[mh:noexp])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "6104226",
+        "1687874",
+        "9110062",
+        "8435889",
+        "6994759",
+        "15155119",
+        "28904007",
+        "3371837",
+        "10999497",
+        "9013375",
+        "9824790",
+        "15476675",
+        "8864324",
+        "10777036",
+        "6840172",
+        "2870984",
+        "1378144",
+        "1405327",
+        "21402712",
+        "6104255",
+        "10073742",
+        "2487537",
+        "1611809",
+        "6499353",
+        "64803",
+        "2455106"
+      ],
+      "total": 26,
+      "warnings": []
+    },
+    "t53-human-32": {
+      "query": "\"riboflavin\"[nm] AND (drug interactions[mh] OR drug antagonism[mh] OR drug potentiation[mh]) AND humans[mh] AND (pharmacokinetics[sh] OR blood[sh] OR clinical trial[pt] OR cross-over studies[mh]) NOT (review[pt] OR case reports[pt] OR animals[mh:noexp])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "4239428",
+        "4608000",
+        "4769338",
+        "16332666",
+        "15447897",
+        "16391577",
+        "6668226",
+        "39039844",
+        "39688426",
+        "9098843",
+        "7219896"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "t53-human-18": {
+      "query": "\"gemcitabine\"[nm] AND (drug interactions[mh] OR drug antagonism[mh] OR drug potentiation[mh]) AND humans[mh] AND (pharmacokinetics[sh] OR blood[sh] OR clinical trial[pt] OR cross-over studies[mh]) NOT (review[pt] OR case reports[pt] OR animals[mh:noexp])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "10854134",
+        "9598132",
+        "30837503",
+        "12123338",
+        "15446782",
+        "12721761",
+        "10561275",
+        "23064954",
+        "18766965",
+        "17908977",
+        "20697775",
+        "23748804",
+        "33301843",
+        "28366930",
+        "18538834",
+        "24562589",
+        "29696360",
+        "15117993",
+        "16397036",
+        "17961191",
+        "17075318",
+        "28424962",
+        "12504621",
+        "12439592",
+        "24736579",
+        "16721358",
+        "29788155",
+        "8632676",
+        "16523337",
+        "19415279",
+        "21532882",
+        "20859741",
+        "11561768",
+        "17345085",
+        "16309212",
+        "16868547",
+        "22205203",
+        "20107799",
+        "11099327",
+        "19383850",
+        "17855012",
+        "16728485",
+        "12172503",
+        "17851637",
+        "20150632",
+        "23965902",
+        "12855261",
+        "20574789",
+        "15726370",
+        "16317274",
+        "22796462",
+        "18217204",
+        "14581347",
+        "14679126",
+        "20163987",
+        "18166843",
+        "15111354",
+        "11720823"
+      ],
+      "total": 58,
+      "warnings": []
+    },
+    "t53-human-24": {
+      "query": "\"leucovorin\"[nm] AND (drug interactions[mh] OR drug antagonism[mh] OR drug potentiation[mh]) AND humans[mh] AND (pharmacokinetics[sh] OR blood[sh] OR clinical trial[pt] OR cross-over studies[mh]) NOT (review[pt] OR case reports[pt] OR animals[mh:noexp])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "19734172",
+        "2674329",
+        "2193999",
+        "11758850",
+        "8879384",
+        "302143",
+        "11100823",
+        "2384304",
+        "1606077",
+        "3291406",
+        "4541737",
+        "2216954",
+        "3525771",
+        "1453060",
+        "27507037",
+        "8353099",
+        "7923016",
+        "1643698",
+        "32679021",
+        "1568210",
+        "11896100",
+        "19415281",
+        "12448653",
+        "10483607",
+        "9669806",
+        "9816135",
+        "7917927",
+        "3310605",
+        "11953866",
+        "15248210",
+        "1557656",
+        "9653495",
+        "10955877",
+        "9241112",
+        "15170151",
+        "7683884",
+        "9220293",
+        "12046638",
+        "10506630",
+        "7833131",
+        "11988109",
+        "1893377",
+        "7642690",
+        "12926132",
+        "19554330",
+        "10334547",
+        "8809658",
+        "2973527",
+        "9635523",
+        "8353102",
+        "42101491",
+        "8126062",
+        "10448286",
+        "1738182",
+        "8562173",
+        "8983280",
+        "6966221",
+        "8630685",
+        "10847467",
+        "10663632",
+        "9552059",
+        "15368080",
+        "8173194",
+        "8983929",
+        "2245494",
+        "12439333",
+        "7023649",
+        "2789272",
+        "24382596",
+        "6175406",
+        "2787408",
+        "7917928",
+        "11032598",
+        "7775128",
+        "12552966",
+        "9552051",
+        "22232731",
+        "8996525",
+        "8217238",
+        "1999715",
+        "11157039",
+        "32949265",
+        "1991292",
+        "9626798",
+        "7579383",
+        "9840721",
+        "8617578",
+        "1524916",
+        "11032934",
+        "7805178",
+        "15870719",
+        "2674331",
+        "8448752",
+        "12855261",
+        "9865909",
+        "11321663",
+        "8032956",
+        "1532470",
+        "9669807",
+        "6136695"
+      ],
+      "total": 109,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "2664169": {
+      "pmid": "2664169",
+      "title": "Pharmacokinetic interactions of penicillamine in rheumatoid arthritis.",
+      "year": "1989",
+      "doi": null,
+      "abstract_sha256": "8247c85b1b09a408a7884b6be70be00dc241ea4197f9e6b80d928a0cd09afacf"
+    },
+    "6499353": {
+      "pmid": "6499353",
+      "title": "Combined alpha adrenoceptor antagonism and calcium channel blockade in normal subjects.",
+      "year": "1984",
+      "doi": "10.1038/clpt.1984.247",
+      "abstract_sha256": "dc7acd0dfb91323ab0ba24e968c0cc46ef5d5b3e5f52bb83ad0a5f539bb8c407"
+    },
+    "10777036": {
+      "pmid": "10777036",
+      "title": "Interaction of alcohol and an alpha1-blocker on ambulatory blood pressure in patients with essential hypertension.",
+      "year": "2000",
+      "doi": "10.1016/s0895-7061(99)00188-0",
+      "abstract_sha256": "feaabf527f28e591a04a27bcc05c4d56135e913e3d62863ed79e32c171486094"
+    },
+    "9098843": {
+      "pmid": "9098843",
+      "title": "The effects of triethanolamine myristate, a fatty acid salt, on the availability of riboflavin in humans.",
+      "year": "1997",
+      "doi": null,
+      "abstract_sha256": "f1855378af395b7035c694dbf049ee1af08dc0625c2a2a5f0c979ecb26902d66"
+    },
+    "17075318": {
+      "pmid": "17075318",
+      "title": "Coadministration of oxaliplatin does not influence the pharmacokinetics of gemcitabine.",
+      "year": "2006",
+      "doi": "10.1097/01.cad.0000236303.97467.49",
+      "abstract_sha256": "5e8ea5859e190c797ac3c592b11765b304643e965eedb54570c1300626ebcd86"
+    },
+    "19383850": {
+      "pmid": "19383850",
+      "title": "Bortezomib induces schedule-dependent modulation of gemcitabine pharmacokinetics and pharmacodynamics in non-small cell lung cancer and blood mononuclear cells.",
+      "year": "2009",
+      "doi": "10.1158/1535-7163.MCT-08-0700",
+      "abstract_sha256": "2fcc2341f774673ee6b7aa336c49e450eaf2d340fa2a2d01d291adfb0b911c04"
+    },
+    "12855261": {
+      "pmid": "12855261",
+      "title": "Gemcitabine increases systemic 5-fluorouracil exposure in advanced cancer patients.",
+      "year": "2003",
+      "doi": "10.1016/s0959-8049(03)00361-7",
+      "abstract_sha256": "33cce9a29fc85f80ca9d42692dec2a4f2b8c360c848a1a1ee724e18ffaccebbb"
+    },
+    "10483607": {
+      "pmid": "10483607",
+      "title": "Pharmacokinetic and pharmacodynamic comparison of two doses of calcium folinate combined with continuous fluorouracil infusion in patients with advanced colorectal cancer.",
+      "year": "1999",
+      "doi": "10.1023/a:1008671129128",
+      "abstract_sha256": "d30b31d77c91cddeb86a06046b5806af39a06ac260d95ba4560b5e1e0577d5be"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "penicillamine",
+        "indomethacin"
+      ],
+      "searches": [
+        "t53-human-29"
+      ],
+      "findings": [
+        {
+          "pmid": "2664169",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "mean plasma penicillamine concentration during indomethacin treatment",
+          "direction": "increased",
+          "observation": "合用 indomethacin 期間平均血漿 penicillamine 濃度增加 26%。未報精度，未確認機制。",
+          "pathways": [],
+          "measurements": {
+            "increase_pct": 26.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "penicillamine",
+        "chloroquine"
+      ],
+      "searches": [
+        "t53-human-29"
+      ],
+      "findings": [
+        {
+          "pmid": "2664169",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "mean plasma penicillamine concentration during chloroquine treatment",
+          "direction": "increased",
+          "observation": "合用 chloroquine 期間平均血漿 penicillamine 濃度增加 34%。未報精度，未確認機制。",
+          "pathways": [],
+          "measurements": {
+            "increase_pct": 34.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "prazosin",
+        "verapamil"
+      ],
+      "searches": [
+        "t53-human-31"
+      ],
+      "findings": [
+        {
+          "pmid": "6499353",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "standing systolic blood pressure during oral prazosin with verapamil",
+          "direction": "decreased",
+          "observation": "prazosin 單用最低站姿收縮壓 98 mmHg，合用降壓較早且較久，四小時最大時為 89 mmHg。最高心率 112 比 102 次/分。合用時 prazosin 峰值及 AUC 上升，verapamil 藥動學未見差異。",
+          "pathways": [],
+          "measurements": {
+            "subjects": 8.0,
+            "prazosin_mg": 1.0,
+            "verapamil_mg": 160.0,
+            "prazosin_low_mmhg": 98.0,
+            "combined_4h_mmhg": 89.0,
+            "max_hr_alone": 112.0,
+            "max_hr_combined": 102.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "prazosin",
+        "ethanol"
+      ],
+      "searches": [
+        "t53-human-31"
+      ],
+      "findings": [
+        {
+          "pmid": "10777036",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "diastolic response to alcohol at two to four hours during prazosin treatment",
+          "direction": "decreased",
+          "observation": "飲酒後二至四小時舒張壓變化由 −11.8±2.7 至 −17.8±2.8 mmHg（P<0.05），收縮壓由 −18.0±3.7 至 −24.4±4.9 mmHg。與交感代償受抑制相符。",
+          "pathways": [],
+          "measurements": {
+            "subjects": 10.0,
+            "before_dbp": -11.8,
+            "during_dbp": -17.8,
+            "before_sbp": -18.0,
+            "during_sbp": -24.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "riboflavin",
+        "triethanolamine myristate"
+      ],
+      "searches": [
+        "t53-human-32"
+      ],
+      "findings": [
+        {
+          "pmid": "9098843",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "urinary riboflavin excretion by tablet release and relative administration time",
+          "direction": "no_significant_change",
+          "observation": "提前 30 分鐘或同時給予 triethanolamine myristate，比較速放與緩放 riboflavin 錠，處理間未見顯著差異。緩放錠尿排泄量數值較大。",
+          "pathways": [],
+          "measurements": {
+            "lead_min": 30.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "gemcitabine",
+        "oxaliplatin"
+      ],
+      "searches": [
+        "t53-human-18"
+      ],
+      "findings": [
+        {
+          "pmid": "17075318",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "peak plasma gemcitabine before and during oxaliplatin treatment in cycle one",
+          "direction": "no_significant_change",
+          "observation": "第一天與第八天平均峰值 13.57±7.42 和 10.23±5.21 mg/L（P=0.28），半衰期 0.32 和 0.44 小時（P=0.40）。24 小時 AUC 與清除率 P=0.61、0.30。",
+          "pathways": [],
+          "measurements": {
+            "patients": 10.0,
+            "day1_mg_l": 13.57,
+            "day8_mg_l": 10.23,
+            "peak_p": 0.28,
+            "day1_half_life_h": 0.32,
+            "day8_half_life_h": 0.44,
+            "half_life_p": 0.4,
+            "auc_p": 0.61,
+            "clearance_p": 0.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "gemcitabine",
+        "bortezomib"
+      ],
+      "searches": [
+        "t53-human-18"
+      ],
+      "findings": [
+        {
+          "pmid": "19383850",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "total intracellular gemcitabine phosphates in patient PBMC at 90 minutes",
+          "direction": "decreased",
+          "observation": "與 gemcitabine 及 cisplatin 組相比，加 bortezomib 組病人的周邊血單核細胞內 gemcitabine 總磷酸化物在 90 分鐘低 82.2%，降低現象持續至四小時。",
+          "pathways": [],
+          "measurements": {
+            "at_min": 90.0,
+            "change_pct": -82.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluorouracil",
+        "gemcitabine"
+      ],
+      "searches": [
+        "t53-human-18"
+      ],
+      "findings": [
+        {
+          "pmid": "12855261",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "systemic fluorouracil exposure on a folinic acid background with added gemcitabine",
+          "direction": "increased",
+          "observation": "相同 fluorouracil 與 folinic acid 療程，合用 gemcitabine 組 fluorouracil 全身暴露及毒性顯著較高。未列效應量或 P 值。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fluorouracil",
+        "leucovorin"
+      ],
+      "searches": [
+        "t53-human-24"
+      ],
+      "findings": [
+        {
+          "pmid": "10483607",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "fluorouracil pharmacokinetics at two calcium folinate doses",
+          "direction": "no_significant_change",
+          "observation": "兩個 calcium folinate 劑量之間未見 fluorouracil 藥動學改變。較高劑量組 6S 異構物總清除率較低，6S 暴露與黏膜炎相關。",
+          "pathways": [],
+          "measurements": {
+            "patients": 16.0,
+            "low_mg_m2": 20.0,
+            "high_mg_m2": 100.0,
+            "infusion_days": 5.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "indomethacin",
+        "penicillamine"
+      ],
+      "pmid": "2664169",
+      "endpoint": "mean plasma penicillamine concentration during indomethacin treatment",
+      "locator": "abstract",
+      "source_sha256": "8247c85b1b09a408a7884b6be70be00dc241ea4197f9e6b80d928a0cd09afacf",
+      "index_drug": "penicillamine",
+      "measured_entity": "parent",
+      "population": "類風濕性關節炎病人，同一摘要依併用藥物分報濃度變化。",
+      "limits": "摘要未列各組人數、比較期間、劑量、途徑、同時用藥及對映體。不能當成 D 型或藥物曲線下面積。"
+    },
+    {
+      "pair": [
+        "chloroquine",
+        "penicillamine"
+      ],
+      "pmid": "2664169",
+      "endpoint": "mean plasma penicillamine concentration during chloroquine treatment",
+      "locator": "abstract",
+      "source_sha256": "8247c85b1b09a408a7884b6be70be00dc241ea4197f9e6b80d928a0cd09afacf",
+      "index_drug": "penicillamine",
+      "measured_entity": "parent",
+      "population": "類風濕性關節炎病人，同一摘要依併用藥物分報濃度變化。",
+      "limits": "摘要未列各組人數、比較期間、劑量、途徑、同時用藥及對映體。不能當成 D 型或藥物曲線下面積。"
+    },
+    {
+      "pair": [
+        "prazosin",
+        "verapamil"
+      ],
+      "pmid": "6499353",
+      "endpoint": "standing systolic blood pressure during oral prazosin with verapamil",
+      "locator": "abstract",
+      "source_sha256": "dc7acd0dfb91323ab0ba24e968c0cc46ef5d5b3e5f52bb83ad0a5f539bb8c407",
+      "index_drug": "prazosin",
+      "measured_entity": "physiologic_response",
+      "population": "八名血壓正常男性，口服 prazosin 1 mg、verapamil 160 mg 及合用的急性比較。",
+      "limits": "峰值及 AUC 增幅未載。無法區分生體可用率與血管反應的相對貢獻。未核兩藥鹽型與釋放形式。"
+    },
+    {
+      "pair": [
+        "ethanol",
+        "prazosin"
+      ],
+      "pmid": "10777036",
+      "endpoint": "diastolic response to alcohol at two to four hours during prazosin treatment",
+      "locator": "abstract",
+      "source_sha256": "feaabf527f28e591a04a27bcc05c4d56135e913e3d62863ed79e32c171486094",
+      "index_drug": "ethanol",
+      "measured_entity": "physiologic_response",
+      "population": "十名輕度高血壓日本男性，晚餐配酒精或等熱量對照飲料，prazosin 1 mg 每日三次治療前及治療五至七天後比較。",
+      "limits": "P 值僅指舒張壓。未證實鹽型，飲酒挑戰不可當作藥品夥伴或臨床劑量依據。"
+    },
+    {
+      "pair": [
+        "riboflavin",
+        "triethanolamine myristate"
+      ],
+      "pmid": "9098843",
+      "endpoint": "urinary riboflavin excretion by tablet release and relative administration time",
+      "locator": "abstract",
+      "source_sha256": "f1855378af395b7035c694dbf049ee1af08dc0625c2a2a5f0c979ecb26902d66",
+      "index_drug": "riboflavin",
+      "measured_entity": "parent",
+      "population": "人體錠劑時序比較，試圖以脂肪酸鹽延後胃排空。",
+      "limits": "摘要未載單用對照、劑量、人數與排泄量。不能推定胃排空、吸收等效或適用已註銷的台灣藥證。"
+    },
+    {
+      "pair": [
+        "gemcitabine",
+        "oxaliplatin"
+      ],
+      "pmid": "17075318",
+      "endpoint": "peak plasma gemcitabine before and during oxaliplatin treatment in cycle one",
+      "locator": "abstract",
+      "source_sha256": "5e8ea5859e190c797ac3c592b11765b304643e965eedb54570c1300626ebcd86",
+      "index_drug": "gemcitabine",
+      "measured_entity": "parent",
+      "population": "十名晚期實體腫瘤病人，首週期第 1、8 天靜滴 gemcitabine，第 8 天另接 oxaliplatin，採樣 24 小時。",
+      "limits": "固定先後，未見顯著差異不等於等效。原摘要的兩個劑量單位皆寫 mg/m，待核原表。未核 gemcitabine 鹽型。"
+    },
+    {
+      "pair": [
+        "bortezomib",
+        "gemcitabine"
+      ],
+      "pmid": "19383850",
+      "endpoint": "total intracellular gemcitabine phosphates in patient PBMC at 90 minutes",
+      "locator": "abstract",
+      "source_sha256": "2fcc2341f774673ee6b7aa336c49e450eaf2d340fa2a2d01d291adfb0b911c04",
+      "index_drug": "gemcitabine",
+      "measured_entity": "metabolite",
+      "metabolite": "total gemcitabine phosphates",
+      "documented_background": [
+        "cisplatin"
+      ],
+      "population": "晚期腫瘤病人，兩組均接受 gemcitabine 與 cisplatin。",
+      "limits": "總磷酸化物非單一活性代謝物。未核鹽型、人數及個別給藥次序。離體與細胞株結果不作病人療效。"
+    },
+    {
+      "pair": [
+        "fluorouracil",
+        "gemcitabine"
+      ],
+      "pmid": "12855261",
+      "endpoint": "systemic fluorouracil exposure on a folinic acid background with added gemcitabine",
+      "locator": "abstract",
+      "source_sha256": "33cce9a29fc85f80ca9d42692dec2a4f2b8c360c848a1a1ee724e18ffaccebbb",
+      "index_drug": "fluorouracil",
+      "measured_entity": "parent",
+      "documented_background": [
+        "folinic acid"
+      ],
+      "population": "多種癌別兩組病人，固定 fluorouracil 加 folinic acid 療程，比較是否另加 gemcitabine。",
+      "limits": "未載樣本數、給藥途徑、劑量、毒性分級及鹽型。不將共同背景另計藥對，不把暴露指定為特定 AUC。"
+    },
+    {
+      "pair": [
+        "fluorouracil",
+        "leucovorin"
+      ],
+      "pmid": "10483607",
+      "endpoint": "fluorouracil pharmacokinetics at two calcium folinate doses",
+      "locator": "abstract",
+      "source_sha256": "d30b31d77c91cddeb86a06046b5806af39a06ac260d95ba4560b5e1e0577d5be",
+      "index_drug": "fluorouracil",
+      "measured_entity": "parent",
+      "population": "16 名晚期大腸直腸癌病人，fluorouracil 連續輸注五天，隨機接受 calcium folinate 20 或 100 mg/m² 每日兩次短時間輸注。",
+      "limits": "兩劑量均合用，無未加 folinate 對照。未報效應量，不可推論靜脈外途徑、特定異構物或口服產品。"
+    }
+  ]
+}

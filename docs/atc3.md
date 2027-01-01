@@ -4044,3 +4044,21 @@ python scripts/atc3_members.py "$PHARMACY_ATC3_MASTER" "$PHARMACY_ATC3_CLAIMS" "
 ```
 
 三個環境變數依序指向原始健保主檔、申報量 CSV 及含 retrieval.json 的 TFDA 原始檔目錄。重播使用新的輸出檔。
+
+## t55b
+
+[圖譜差異](architecture/audits/ddi-20270101-t55b.json)新增八對並補一對的比較條件，原始報告新增八篇。[1,299 篇](architecture/atc3/t55b-status.json)皆有 PubMed 收件，15481 的舊警示仍在。[跨批差異](architecture/atc3/reading-changes-t55b.json)新增四筆閱讀工作，版本衝突維持 228 筆。
+
+用 `query_pharmacy` 傳入 `{"intent":"interaction","query":"verapamil","context":{"partner":"prazosin"}}`。對調也可查。用 `python scripts/atc3_product_evidence.py lookup BC19953100` 比較[台灣代表品項](architecture/atc3/product-114-t55b-review.json)。第 7 節列 prazosin 峰值約增 40%、半衰期不變及降壓作用增強。[八人急性研究](https://pubmed.ncbi.nlm.nih.gov/6499353/) 的摘要只說峰值與 AUC 上升，單用 prazosin 最低站姿收縮壓 98 mmHg，合用後四小時為 89。未確認 160 mg 研究製劑與台灣 240 mg 持續性藥效錠相同。[1611809](https://pubmed.ncbi.nlm.nih.gov/1611809/) 的臥姿舒張壓模型斜率另留待查，不合併量測。
+
+| 原始研究 | 可核實的內容與限制 |
+|---|---|
+| [2664169](https://pubmed.ncbi.nlm.nih.gov/2664169/) | Indomethacin、chloroquine 期間 penicillamine 平均血漿濃度分別增加 26%、34%。對映體未確認。 |
+| [10777036](https://pubmed.ncbi.nlm.nih.gov/10777036/) | 十名男性的飲酒挑戰，prazosin 治療前後兩到四小時舒張壓降幅 11.8、17.8 mmHg。P<0.05 不套用到收縮壓。 |
+| [9098843](https://pubmed.ncbi.nlm.nih.gov/9098843/) | 核黃素速放與緩放錠合用 triethanolamine myristate，間隔 30 分鐘與同服未見顯著差異。未確認單用對照，未連回已註銷的 A11H-3。 |
+| [17075318](https://pubmed.ncbi.nlm.nih.gov/17075318/) | Gemcitabine 第一與第八天比較，後者另接 oxaliplatin，平均峰值 13.57 與 10.23 mg/L，P=0.28。保留固定順序與摘要劑量單位疑點。 |
+| [19383850](https://pubmed.ncbi.nlm.nih.gov/19383850/) | 兩組均有 cisplatin，加 bortezomib 後 90 分鐘病人周邊血單核細胞內 gemcitabine 總磷酸化物低 82.2%。未當作單一代謝物。 |
+| [12855261](https://pubmed.ncbi.nlm.nih.gov/12855261/) | 在 folinic acid 背景加 gemcitabine，fluorouracil 全身暴露與毒性較高，摘要未報增幅。 |
+| [10483607](https://pubmed.ncbi.nlm.nih.gov/10483607/) | 兩組皆合用 calcium folinate，劑量不同。未見 fluorouracil 藥動學改變，6S 暴露與黏膜炎相關。不能據此解除 AA58033238 第 7 節的毒性警語。 |
+
+[固定分母](architecture/atc3/progress-114-t55b.json)維持 314/459。Imatinib mesylate、tamsulosin HCl、oxytocin 分別有 3、3、4 位計分夥伴。Simvastatin、dinoprostone、methylergonovine maleate 的未解差異分開保留。[未滿三位的 145 席](architecture/atc3/triage-114-t55b.json)仍有 100 席需達門檻。新資料不能推定產品適用性或合用安全。

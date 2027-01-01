@@ -1,0 +1,47 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "4229e9cb4ad9a8344005b2d501aa031c479b174774c073bd330b398ee177c302",
+  "from": "20270101-t52b",
+  "through": "20270101-t55b",
+  "patch_sha256": "76b967b7ace5a366fd06f1752f8d822f2466a321c54955c8bd1c396287ad278e",
+  "sources_added": [
+    "t53-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 4,
+    "removed": 0,
+    "reclassified": 0,
+    "unchanged": 1489
+  },
+  "changes": [
+    {
+      "pmid": "1839490",
+      "name": "TEICOPLANIN",
+      "partner": "piperacillin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "1839490",
+      "name": "TEICOPLANIN",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "28424962",
+      "name": "THYROID",
+      "partner": "gemcitabine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "8858277",
+      "name": "CHYMOTRYPSIN",
+      "partner": "aprotinin",
+      "before": null,
+      "after": "read_abstract_pair"
+    }
+  ]
+}

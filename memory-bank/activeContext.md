@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t55b
+
+[新基線與交班](../docs/atc3.md#t55b)。用 t55b progress、triage、sweep、product、status、t55baudit，已含 t53-receipts。t54-members 對 t52b 的 145 席，名單相同。不要轉給已註銷的核黃素錠。核實 6499353 鹽型、1611809 是否重疊、2664169 對映體、17075318 劑量單位及 10483607 原表。下一輪可從 t53-index 依物質及實際給藥拆分剩餘線索，補 t53-human-24 及 t52-wz-1 尾頁。
+
 ## 2027-01-01 t54
 
 [成員與藥證](../docs/atc3.md#t54)。t54-members 依 t52b 缺口產出，逐碼收錄原成分、證號與註銷狀態。原始檔用 .cache/p68/raw/nhi.csv、.cache/atc3/114.csv、.cache/p11/raw。t54-access 對應 t53 收件。八篇只有摘要可讀，未取得原表。下次 sweep 加 t53-receipts，勿加 t53-intake。

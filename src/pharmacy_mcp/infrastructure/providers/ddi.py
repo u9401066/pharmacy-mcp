@@ -192,6 +192,19 @@ UNKNOWN_WARNING = (
 CONFLICT_WARNING = "FDA 試驗與 Aciphex 仿單所列 digoxin 維持量不一致。兩個網站呈現同一份仿單。禁止用這些研究數值推定用藥劑量或採樣時點。"
 
 
+# A direct measurement can still have unresolved study-specific limits.
+STUDY_LIMITS = {
+    "2664169": "平均濃度變化，未確認 penicillamine 對映體與比較期間，不能套用至 D 型。",
+    "6499353": "八人急性站姿血壓，未核兩藥鹽型與釋放特性。不可外推至持續性藥效錠。",
+    "10777036": "飲酒挑戰的舒張壓有顯著差異。不可套用該 P 值至收縮壓或推論安全飲酒量。",
+    "9098843": "只比較時序與釋放形式，未確認單用對照，不能推定等效或套用至註銷藥證。",
+    "17075318": "固定順序，摘要劑量單位寫 mg/m。不能自行補成體表面積劑量。未核 gemcitabine 鹽型。",
+    "19383850": "共同背景為 cisplatin。人體單核細胞總磷酸化物並非單一活性代謝物，未核製劑。",
+    "12855261": "兩組都有 folinic acid，未報暴露增幅和毒性分級，未核 gemcitabine 鹽型。",
+    "10483607": "兩組均輸注 calcium folinate，僅劑量不同。未設無 folinate 組，不能外推至口服錠。",
+}
+
+
 def kinetic_warnings(page: dict[str, Any]) -> list[str]:
     findings = [s for c in page["claims"] for s in c.get("studies", [])]
     findings.extend(
@@ -201,8 +214,9 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         for k in ("anchor", "candidate")
     )
     arms = [s["kinetic_arm"] for s in findings if s.get("kinetic_arm")]
-    warnings = []
+    warnings: list[str] = []
     pmids = {s.get("pmid") for s in findings}
+    warnings.extend(STUDY_LIMITS[pid] for pid in sorted(STUDY_LIMITS.keys() & pmids))
     if any(
         (page.get(k) or {}).get("abstract_term")
         for k in ("name_match", "partner_name_match")
@@ -1034,6 +1048,24 @@ def trial_sources(
                 "https://mcp.fda.gov.tw/exportpdf/" + stop["permit"],
                 stop["source_sha256"],
             )
+    if "6499353" in papers:
+        warnings.append(
+            "台灣 verapamil 仿單列 prazosin 峰值約增 40%，八人原始摘要只報上升，未提供增幅。"
+        )
+        yield (
+            "TFDA · 衛署藥輸字第019953號 · 第 7 節",
+            "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第019953號",
+            "a448acd8ccc992c1f8bcd7b489bb034ef6a5f3666db5b2a7f9fbefe49332538a",
+        )
+    if "10483607" in papers:
+        warnings.append(
+            "台灣 fluorouracil 仿單提示葉酸鈣衍生物加重毒性，不能由兩劑量間的藥動學結果解除。"
+        )
+        yield (
+            "TFDA · 衛部藥製字第058033號 · 第 7 節",
+            "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第058033號",
+            "0e2ba8733afd91486f4895e4e9f366e4e13fbd738156cc39a7898fda6d0c04d7",
+        )
     if "8440814" in papers:
         warnings.append(
             "原研究只寫 zinc，銅平衡相近不能排除排泄途徑的差異，未核鋅鹽與台灣製劑。"
@@ -1856,6 +1888,7 @@ class DDIEvidenceProvider:
             if data["truncated"]
             or phosphate
             or data.get("label_stops")
+            or STUDY_LIMITS.keys() & data["research"].keys()
             or {
                 "30571543",
                 "28807037",

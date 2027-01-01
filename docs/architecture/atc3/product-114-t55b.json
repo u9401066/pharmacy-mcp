@@ -1,0 +1,86 @@
+{
+  "patch_sha256": "76b967b7ace5a366fd06f1752f8d822f2466a321c54955c8bd1c396287ad278e",
+  "snapshot": "605206a333e9ce8b3a7b376309bfa9e75c9f8c72b77105c291c10109721ee13b",
+  "records": {
+    "C08D-2": {
+      "name": "VERAPAMIL",
+      "code": "BC19953100",
+      "ingredient": "VERAPAMIL HCL 240 MG",
+      "form": "持續性藥效錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第019953號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第019953號",
+          "sha256": "a448acd8ccc992c1f8bcd7b489bb034ef6a5f3666db5b2a7f9fbefe49332538a",
+          "observed": "2026-12-31T14:56:53.619001+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC019953%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "colchicine",
+              "digoxin",
+              "doxorubicin",
+              "metformin",
+              "midazolam",
+              "prazosin",
+              "propranolol"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "e0524021922afb42cd26c799b99f3a3c41b45e7a271d122208f368efc0443ad2",
+            "3": "eee8011897786fd9fad8f9a844b8a0b7581e1a9c0e91e856b786f1ff54fdf152",
+            "7": "caf0bf9f6ae31a64cb465cfc1e593b7ca7a9a93cda3910eda2cf582d45b98e4b",
+            "11": "51709c4189e53293a26b49e4d134d3196070290318f99efbf24fe6f01b3d0894"
+          },
+          "hits": [
+            "colchicine",
+            "digoxin",
+            "doxorubicin",
+            "metformin",
+            "midazolam",
+            "prazosin",
+            "propranolol"
+          ]
+        }
+      ]
+    },
+    "L01B-2": {
+      "name": "FLUOROURACIL",
+      "code": "AA58033238",
+      "ingredient": "FLUOROURACIL 50 MG/ML",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛部藥製字第058033號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥製字第058033號",
+          "sha256": "0e2ba8733afd91486f4895e4e9f366e4e13fbd738156cc39a7898fda6d0c04d7",
+          "observed": "2026-12-31T17:43:55.122456+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC058033%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "leucovorin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "f2c171aec06ea916335106f3e355e504f795f5322084b61318ab650ceba67c90",
+            "3": "7c46b4cbfbf75b7b51a0bec6a8a2a4b9e815c11262f5269de90bccc35f6037f4",
+            "7": "77dd5ced4c38ec2d51af463c25ab1477ff1e55ff07c10fd9d69c8d5fd3d17cad",
+            "11": "ca59c7d34682d28e0bea77e617159d24dc0c70a0c84396b204fc95631acb5624"
+          },
+          "hits": [
+            "leucovorin"
+          ]
+        }
+      ]
+    }
+  }
+}
