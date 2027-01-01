@@ -1,5 +1,9 @@
 # Progress (Updated: 2027-01-01)
 
+## 2027-01-01 s91
+
+[19 頁涵蓋 68 篇](../docs/atc3.md#s91)，另擴及 86 篇，75 篇有判讀、6 篇暫停、5 篇缺摘要。五筆內標定位不增分。24624274 同一病例兩次手術 TOF 時間與摘要差異待釐清。
+
 ## 2027-01-01 s90b
 
 [1,242 對、1,161 篇](../docs/atc3.md#s90b)。Prednisolone acetate 達三位，pilocarpine HCl、permethrin 各兩位。加藥與兩個新疑點未補席。補入點眼懸液及口服 ivermectin 途徑，fentanyl 例品仍無唯一藥證。

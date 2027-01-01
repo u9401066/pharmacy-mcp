@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s91
+
+[完成 88 筆新增線索](../docs/atc3.md#s91)，覆核十二個差一位的名稱。進度仍為 s90b 的 300/459，差 114 席。下批沿用 s90b 的 sweep、status、triage 與本機 s90bresult.json、s90baudit.json，s91-screen 供差異重播。優先找 138 個零夥伴席次中的具名對照，查鹽型與劑型、手術逆轉藥和交替療程。
+
 ## 2027-01-01 s90b
 
 [300/459，仍差 114 席](../docs/atc3.md#s90b)。接續 s90b 的 progress、triage、sweep、status、product、本機 s90bresult.json 及 s90baudit.json。回查 88 筆閱讀增量和十二個僅差一位的名稱。用 s89-screen 核對異動，優先 24624274 的給藥、1142626 的試驗組、29552066 的檢定與 11230611 的複治分母。

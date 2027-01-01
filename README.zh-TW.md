@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[定位分析內標](docs/atc3.md#s91)後再查給藥組。批次工具保留每項線索及疑點，標出需複核的藥名與摘要位置。
+
 查 `tinidazole` 和 `norfloxacin`，可見[兩項暴露量比值及未解原因](docs/atc3.md#s90b)。作者稱顯著增加，兩項 90% 信賴區間都包含 1，查詢保留 partial。
 
 [比對跨批閱讀筆記](docs/atc3.md#s89)。摘要、收件、警示或夥伴線索改變都需重查。Tinidazole 與 norfloxacin 的暴露量差異仍待查。

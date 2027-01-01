@@ -335,3 +335,45 @@ def test_carry_is_only_a_reading_hint_and_reopens_changed_sources():
     old["through"] = "other"
     with pytest.raises(ValueError, match="Mixed carry"):
         carry()
+
+
+def test_s91_preserves_missing_reports_and_rechecks_two_recovery_times():
+    q = D / "triage-114-s90b.json"
+    changes = D / "reading-changes-s90b.json"
+    follow = D / "s91-follow-preflight.json"
+    notes = D / "s91-notes.json"
+    previous = D / "s89-screen.json"
+    assert M["changed_pages"](
+        D / "sweep-114-s88b.json", read(D / "sweep-114-s90b.json")
+    ) == read(D / "s91-plan.json")
+    report = read(D / "s91-screen.json")
+    carry = read(D / "s91-carry.json")
+    assert len(carry["verify_notes"]) == 4 and len(carry["revisit_targets"]) == 8
+    assert carry.pop("inputs") == {
+        p.name: M["sha"](p) for p in (previous, changes, q, follow)
+    }
+    assert (
+        M["carry_candidates"](read(previous), read(changes), read(q), read(follow))
+        == carry
+    )
+    assert report["counts"] == {
+        "added_pairs": 88,
+        "papers": 86,
+        "one_short": 12,
+        "states": {"reviewed": 75, "hold": 6, "missing_abstract": 5},
+    }
+    rows = report["records"]
+    assert rows["1142626"]["state"] == "missing_abstract"
+    assert rows["24624274"]["captures"][0]["pmc"] == "PMC3948443"
+    assert all(t in rows["24624274"]["basis"] for t in ("55 分鐘", "22 分 30 秒"))
+    assert all("retracted" in rows[k]["holds"] for k in ("36034961", "36628511"))
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["replay_follow_up"](Path(folder), changes, q, follow, notes) == report
+    assert report.pop("inputs") == {
+        p.name: M["sha"](p) for p in (changes, q, follow, notes)
+    }
+    captures = {k: r["captures"] for k, r in rows.items() if r["captures"]}
+    assert (
+        M["follow_up"](read(changes), read(q), read(follow), read(notes), captures)
+        == report
+    )

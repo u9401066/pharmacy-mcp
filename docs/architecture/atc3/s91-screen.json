@@ -1,0 +1,1820 @@
+{
+  "scope": "follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s90b",
+  "counts": {
+    "added_pairs": 88,
+    "papers": 86,
+    "one_short": 12,
+    "states": {
+      "hold": 6,
+      "missing_abstract": 5,
+      "reviewed": 75
+    }
+  },
+  "records": {
+    "1142626": {
+      "abstract_sha256": null,
+      "basis": "題名提及reserpine 與 propranolol 合用的心肌收縮，缺摘要，未取到正文。",
+      "captures": [
+        {
+          "file": "s91-full-1142626.json",
+          "pmc": null,
+          "sha256": "4a2b8365f5db9fa2888aa8469c97a609b4aff86064e66f5168cf530a54045bf5",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "RESERPINE",
+          "propranolol",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "追期刊原文、各自用藥組與比較數據，不能從題名推論藥對。",
+      "pages": {
+        "s90-res-human": "1fc4a995d7dff3d853cf40cd36d3dbb41c1342086386d48b762e4689d89d2676"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "11479410": {
+      "abstract_sha256": "9846ef3bf1e280ccea1b0db88cbee34c05cffcea89978c72857981b741833f01",
+      "basis": "16 位早產兒不同營養時期的維生素指標。",
+      "captures": [],
+      "leads": [
+        [
+          "THIAMINE",
+          "pyridoxine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查營養製劑與個別補充對照。",
+      "pages": {
+        "s90-th-human": "e4a114f766f83da91ff77b28cf60375da3265eebb239f7b71ac5942dbb6ca98d"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "11742623": {
+      "abstract_sha256": null,
+      "basis": "收件頁面間版本差異。",
+      "captures": [],
+      "leads": [],
+      "next_step": "核對版本與摘要差異，不選取單一頁計分。",
+      "pages": {
+        "s90-pir": "b2e74fdba3aabeefad78fbc941d16577a619f26fcc8845f993f7591a0e9f0605"
+      },
+      "state": "hold",
+      "target": null,
+      "holds": [
+        "version_conflict"
+      ]
+    },
+    "12227192": {
+      "abstract_sha256": "4a04eaf0b4f028c0088990c8c8656e4309901883686f3b5f8a8815f479bc2d01",
+      "basis": "metronidazole 是分析內標。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "metronidazole",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "排除檢體加標，另尋實際給藥。",
+      "pages": {
+        "s90-tin-pk": "119843664d7f2246b14802dc52347a204186c54acdb976aa112404f46ff282e5"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "12602792": {
+      "abstract_sha256": "f7edf83224cd8192c795905f51f8fe9cd0283eb110ffc8bc8103fb3678573e1d",
+      "basis": "tinidazole 是分析內標。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "metronidazole",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "排除檢體加標，另尋實際給藥。",
+      "pages": {
+        "s90-tin-pk": "119843664d7f2246b14802dc52347a204186c54acdb976aa112404f46ff282e5"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "14609909": {
+      "abstract_sha256": "f3f092ab500669b774ec1552ce65963cbdf8dcea32bc4a1e1ed3c2e0923b7bc1",
+      "basis": "眼壓最高升幅、退出與反應者分母不同。原文回應僅授權提示。",
+      "captures": [
+        {
+          "file": "s90-full-14609909.json",
+          "pmc": null,
+          "sha256": "16d2fa39323418e6a6e677d729589e1eec151aad4d12ed80f2d166aba0a878e0",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "回查 ISV-205 載體、0.1% 對照值及反應者排除理由。",
+      "pages": {
+        "s90-pred": "86dbcec32323e6554e290e5b3b730e67ef776bf873cf83ff1a56cb7e51cd23f9"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "15322325": {
+      "abstract_sha256": null,
+      "basis": "題名有出版警示。",
+      "captures": [],
+      "leads": [],
+      "next_step": "核對題名、原文與另刊公告，勿自動解除。",
+      "pages": {
+        "s90-res-human": "1fc4a995d7dff3d853cf40cd36d3dbb41c1342086386d48b762e4689d89d2676"
+      },
+      "state": "hold",
+      "target": null,
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ]
+    },
+    "15481": {
+      "abstract_sha256": null,
+      "basis": "題名以 Correction of 開頭，可能指藥理拮抗。七例 metaraminol 持續輸注後靜注 nicergoline 10 mg，阻力下降，心輸出量不變。未取得原文，不解除警示。",
+      "captures": [
+        {
+          "file": "s81-full-15481.json",
+          "pmc": null,
+          "sha256": "f18c745f579cf9be14d7d656a85e32c9daa79ce0e545c1ca2153c4fea13dae11",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查 1976 年法文原刊第 17 卷 1255–1259 頁及勘誤關聯。",
+      "pages": {
+        "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f"
+      },
+      "state": "hold",
+      "target": "NICERGOLINE",
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ]
+    },
+    "16308940": {
+      "abstract_sha256": "2d4f6467e4608e5dde6911ea32bfcde0fdeff344d0ea1de541ee34ca2c4c7631",
+      "basis": "40 人皮膚軟組織感染，固定複方 Cifran ST 加外科處置。",
+      "captures": [
+        {
+          "file": "s91-full-16308940.json",
+          "pmc": null,
+          "sha256": "372cfa3073d4232aa224a9f901edbe3b0ae4c7ebbfb5382a82c9f8a35a6e7616",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "ciprofloxacin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "追單方比較及處置差異，不拆方歸因。",
+      "pages": {
+        "s90-tin-3": "5eea45a4b893cff378c373d94a8e5f05b8a0217afa4f6382f5fd79d939a75eb0"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17184455": {
+      "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d",
+      "basis": "外耳炎與乳突腔感染研究在醋酸上同加 dexamethasone 和 neomycin sulfate，無法分離單藥效應。",
+      "captures": [
+        {
+          "file": "s81-full-17184455.json",
+          "pmc": null,
+          "sha256": "8f6220143211fd8a7b3e02f243d85551f1e46a654de6dc68a5e65ac24e59fd4d",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "找組成僅差 neomycin 的試驗或直接吸收測量。",
+      "pages": {
+        "s80-neo": "31819f3269a4d4ae64dbe8b526bdaca0007bdd0bc0b45f73bf2938213e5f6536"
+      },
+      "state": "reviewed",
+      "target": "NEOMYCIN (SULFATE)",
+      "holds": []
+    },
+    "1739629": {
+      "abstract_sha256": "8feb9f19f470594eca006a5f0cc383e8a050d2dc8a5946be7e6b68c35f5757e2",
+      "basis": "161 人術後，carboplatin 單藥 400 對 300 mg/m² 加 chlorambucil，後續調劑量。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "carboplatin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "分離劑量、血球最低點與病程，無 chlorambucil 單藥。",
+      "pages": {
+        "s90-chl-3": "d68242af0353039317b08dfc1718e74804807f4fa2348602913b4f11748773c5"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17520832": {
+      "abstract_sha256": "0ccb142195619e3b2b1a80a6b59e230cd2e894cda71c58d6a6c6dbf5068fab3c",
+      "basis": "diphenhydramine 是分析內標。",
+      "captures": [],
+      "leads": [
+        [
+          "AMBROXOL HYDROCHLORIDE",
+          "diphenhydramine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "排除檢體加標，另尋實際給藥。",
+      "pages": {
+        "s90-amb": "ab232833365bdf09396734d171360c2fa1f75029a818512c53a2249bb9ce998f"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17708711": {
+      "abstract_sha256": "2be29aec779515ffe8522e6906edeb81d3a018427a9aec01aa13b162177a30e2",
+      "basis": "Denosumab 與 alendronate 屬不同治療臂，骨骼終點不能證明同時暴露。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "alendronate",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查各原試驗編號與共享受試者，不合併當成多組配對。",
+      "pages": {
+        "s90-deno-human": "1397896e4be26ac6128bbfc1c8b2a8a7bb1a10574bf0a1878da1379e557e88ab"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17855186": {
+      "abstract_sha256": "10e2447fd3bb9acfb89731ed473155e6a141d02cffcad8a3319b4c5d2c3f3c40",
+      "basis": "門診注射與口服抗生素使用統計。",
+      "captures": [],
+      "leads": [
+        [
+          "TEICOPLANIN",
+          "ciprofloxacin",
+          "read_abstract_pair"
+        ],
+        [
+          "TEICOPLANIN",
+          "levofloxacin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "追同一人、相同時窗及具名配對比較。",
+      "pages": {
+        "s90-teico-pk": "1b31c0f988af487ce68c8e7f84673c2f875b6bf06686693631f8014e9cd54649"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17995584": {
+      "abstract_sha256": "6a19d0a57fbe849d57cebd5c853719af5e28620ff5dfa0d3618b05863963334a",
+      "basis": "MMF 與 prednisolone 對改良 Ponticelli 方案。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "mycophenolate mofetil",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核各月輪替藥，不從整套治療拆出藥對。",
+      "pages": {
+        "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "18495508": {
+      "abstract_sha256": "f31a4d1fc1c75e60be69d3865cd37f8ced1e60fdbd2d1d8ef1d9874164c8b86e",
+      "basis": "Denosumab 與 alendronate 屬不同治療臂，骨骼終點不能證明同時暴露。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "alendronate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查各原試驗編號與共享受試者，不合併當成多組配對。",
+      "pages": {
+        "s90-deno-human": "1397896e4be26ac6128bbfc1c8b2a8a7bb1a10574bf0a1878da1379e557e88ab"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1855277": {
+      "abstract_sha256": "87f2fc268fddc2dc11866d881cc2d1ec71de4b8fa7de8cb9fc97356c3119b88d",
+      "basis": "12 人交叉，prednimustine 200 mg 與 prednisolone 20 mg 加 chlorambucil 20 mg 比較。母藥、代謝物及酯劑有別。",
+      "captures": [
+        {
+          "file": "s89-full-1855277.json",
+          "pmc": null,
+          "sha256": "6d227a7245687146bb6a1fc0b82ee6cd8140172231bf5f31b9e19d7754b47e83",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "核實是否另有各單方暴露。不能將酯劑比較當成兩成分交互作用。",
+      "pages": {
+        "s88-chl-arms": "0d26db3f03370ca3d3f36ec0668a5e7335dd36596c33e031c59e645f312dbf98",
+        "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85"
+      },
+      "state": "reviewed",
+      "target": "CHLORAMBUCIL",
+      "holds": []
+    },
+    "18767928": {
+      "abstract_sha256": "4959de9310b47c2c830342d6fd4454950011288e5268f6c65167cea14d271f01",
+      "basis": "Denosumab 與 alendronate 屬不同治療臂，骨骼終點不能證明同時暴露。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "alendronate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查各原試驗編號與共享受試者，不合併當成多組配對。",
+      "pages": {
+        "s90-deno-human": "1397896e4be26ac6128bbfc1c8b2a8a7bb1a10574bf0a1878da1379e557e88ab"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "18993009": {
+      "abstract_sha256": "0a41284ab9ca66543690039702ec1aba1c7687137b774a2a7efd0efb9b09934c",
+      "basis": "Ambroxol HCl 和 azithromycin 錠劑的分析方法。",
+      "captures": [],
+      "leads": [
+        [
+          "AMBROXOL HYDROCHLORIDE",
+          "azithromycin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查人體合用與各自對照。",
+      "pages": {
+        "s90-amb": "ab232833365bdf09396734d171360c2fa1f75029a818512c53a2249bb9ce998f"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "19048585": {
+      "abstract_sha256": "c7810c8595db15e8b39a83d1bac0b303ac9700485db90abf936a84cbee5ae852",
+      "basis": "腎病免疫抑制治療證據概述。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "azathioprine",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "cyclophosphamide",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "mycophenolate mofetil",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "循引文分開隨機試驗與非隨機報告。",
+      "pages": {
+        "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1977931": {
+      "abstract_sha256": "a9f811b860e7562dc85da0e650cd0cac6066cdb3b691b3320b5c0c9db53579c3",
+      "basis": "海綿體給藥實驗混有動物與人體資料，papaverine 作比較，未確認與 trazodone 聯用。",
+      "captures": [
+        {
+          "file": "s81-full-1977931.json",
+          "pmc": null,
+          "sha256": "5dde867a8084ce8564dc6105c3a95bc097386c8840fe9c45b9d3a451000d1fe4",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "逐臂查人體劑量與時序，排除動物逆轉結果。",
+      "pages": {
+        "s80-traz": "45ccc24e367f71fc46e5eb584710b07e3f603ae4b981af1990cbafe9564c6be7"
+      },
+      "state": "reviewed",
+      "target": "TRAZODONE HYDROCHLORIDE",
+      "holds": []
+    },
+    "20166437": {
+      "abstract_sha256": "859c0b300b6cf534c83ff6d24066cd4cc3fa3c9b60a3f65a9c8b8b4bdbae50ba",
+      "basis": "tinidazole 是分析內標。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "tramadol",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "排除檢體加標，另尋實際給藥。",
+      "pages": {
+        "s90-tin-pk": "119843664d7f2246b14802dc52347a204186c54acdb976aa112404f46ff282e5"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "20222106": {
+      "abstract_sha256": "ebdb0451f22f84acf1421098e2d11d14b84a69087e6b98c48cdd6bba6bbd82ed",
+      "basis": "Denosumab 與 alendronate 屬不同治療臂，骨骼終點不能證明同時暴露。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "alendronate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查各原試驗編號與共享受試者，不合併當成多組配對。",
+      "pages": {
+        "s90-deno-human": "1397896e4be26ac6128bbfc1c8b2a8a7bb1a10574bf0a1878da1379e557e88ab"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "22103435": {
+      "abstract_sha256": "8ef7eb6ff5ff7851e9e5edbf10d837aca2d626444bbc413ce7eeb5d9b6a4426d",
+      "basis": "四種外用品各與 nadifloxacin 合用，僅有共同耐受性結論，同一夥伴已列入。",
+      "captures": [
+        {
+          "file": "s86-full-22103435.json",
+          "pmc": null,
+          "sha256": "102bcc93e1efa28042a6aaf282642731a46aa0299af5389a8ba3f5649dad4c67",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "查各測試區分數，追第三位具單方對照的夥伴。",
+      "pages": {
+        "s86-azelaic": "ae16fca2355c94c1c4ff5553caf21834edd9075334b7de3c221dcb8c592f4173",
+        "s90-az-peel": "c98c3ad6f70c87c9f5521019dbbcf173c451730cfbd49dfed47aecbb166698c0"
+      },
+      "state": "reviewed",
+      "target": "AZELAIC ACID",
+      "holds": []
+    },
+    "2287773": {
+      "abstract_sha256": "faf9789523ba38c6b2bacc820894d919e3cbee817ead4ddc801e012eca6806cd",
+      "basis": "四組都有 ampicillin 及 tinidazole，改變 aminoglycoside 與給藥時程。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "amikacin",
+          "read_abstract_pair"
+        ],
+        [
+          "TINIDAZOLE",
+          "ampicillin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核固定背景以外的對照，不能分離 tinidazole 效應。",
+      "pages": {
+        "s90-tin-pk": "119843664d7f2246b14802dc52347a204186c54acdb976aa112404f46ff282e5"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "23027506": {
+      "abstract_sha256": "f1ad1ede88da2391b5aa66e083da15d4b436cc96bc9cb1e304a8c311c2c2db41",
+      "basis": "同測 amoxicillin 和 ambroxol，方法評估含檢體穩定性。",
+      "captures": [],
+      "leads": [
+        [
+          "AMBROXOL HYDROCHLORIDE",
+          "amoxicillin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查實際合用相對單用的藥動參數。",
+      "pages": {
+        "s90-amb": "ab232833365bdf09396734d171360c2fa1f75029a818512c53a2249bb9ce998f"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "23238195": {
+      "abstract_sha256": "5a1c9dad1860bf6ef892402d68207a02a7c7a7fe93e58e4ce1f4e916b090c3d9",
+      "basis": "營養狀態或代謝物觀察，不能由血中濃度反推兩成分受控暴露。",
+      "captures": [],
+      "leads": [
+        [
+          "THIAMINE",
+          "pyridoxine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查補充時程、原有缺乏和可能混雜。",
+      "pages": {
+        "s90-th-human": "e4a114f766f83da91ff77b28cf60375da3265eebb239f7b71ac5942dbb6ca98d"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "23338133": {
+      "abstract_sha256": "61c2aaebe409b59611a5538169b8db5b400e9d24839b964fc84b05c2aa0b59c9",
+      "basis": "Levetiracetam 與 piracetam 的結構關係。",
+      "captures": [],
+      "leads": [
+        [
+          "PIRACETAM",
+          "levetiracetam",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核對實際共同暴露。",
+      "pages": {
+        "s90-pir": "b2e74fdba3aabeefad78fbc941d16577a619f26fcc8845f993f7591a0e9f0605"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "23392542": {
+      "abstract_sha256": "1fcfaae588bda8ae13597716f287ab220296b4916a471bb6c369c71f18c5fc8a",
+      "basis": "腎病 27 人中 12 人 B6，15 人 B1+B6，兩組 C-peptide 都上升。",
+      "captures": [],
+      "leads": [
+        [
+          "THIAMINE",
+          "pyridoxine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查分派與組間差異，缺 B1 單藥。",
+      "pages": {
+        "s90-th-human": "e4a114f766f83da91ff77b28cf60375da3265eebb239f7b71ac5942dbb6ca98d"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "24275677": {
+      "abstract_sha256": "d30b7bdc346c16cd030466649006562fdffe5d491194d29bfcfd6fa82fa71d40",
+      "basis": "Denosumab 與 alendronate 屬不同治療臂，骨骼終點不能證明同時暴露。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "alendronate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查各原試驗編號與共享受試者，不合併當成多組配對。",
+      "pages": {
+        "s90-deno-human": "1397896e4be26ac6128bbfc1c8b2a8a7bb1a10574bf0a1878da1379e557e88ab"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "24624274": {
+      "abstract_sha256": "37336c239b461d4dfe0ee64c4d18dc2249a82c4d5b0328c1128c883f129801e5",
+      "basis": "單一病例兩次手術。摘要列末劑 rocuronium 後 40 分鐘內 TOF 比值恢復至 0.9 以上，PMC3948443 首次有逆轉藥且約 55 分鐘維持在 0.9 以上，第二次為 22 分 30 秒。",
+      "captures": [
+        {
+          "file": "s91-full-24624274.json",
+          "pmc": "PMC3948443",
+          "sha256": "efcf34542306ae4fca8e519dcf9f5556fe539157a85a92f5f07dc55b0057573e",
+          "state": "preview"
+        }
+      ],
+      "leads": [
+        [
+          "DANTROLENE",
+          "rocuronium",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核首次達標與維持時間、逆轉藥及 dantrolene 間隔。無獨立對照，不能推定不延長。",
+      "pages": {
+        "s90-dant-3": "ab3edb318de9627190d01cb1f6be9329d0817cfb77571b566185478ac0218576"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "2472976": {
+      "abstract_sha256": "82cbed240ce15b2324e23dc334c696e22660dce941cd307e08e493a7defb5c85",
+      "basis": "疥瘡外用品分組比較，lindane 有兩個濃度。",
+      "captures": [],
+      "leads": [
+        [
+          "LINDANE",
+          "permethrin",
+          "read_title_pair"
+        ],
+        [
+          "PERMETHRIN",
+          "lindane",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實是否同時給藥及重治規則。",
+      "pages": {
+        "s90-perc-2": "69f0285d2f81f58e1d03d100e964381f6fba82f7b5263c98afde5cd154ef044f"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "25062336": {
+      "abstract_sha256": "360753eddc82f5614f31b2cbda53cb8687c202c5c88b26257b86deb7fb44dee5",
+      "basis": "兩種眼用類固醇平行比較。",
+      "captures": [],
+      "leads": [
+        [
+          "FLUOROMETHOLONE",
+          "prednisolone acetate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核術後同用與換藥時間。",
+      "pages": {
+        "s90-ester-io": "ae5deb1a27c15c54817595fed9554732167ae52021ebf4e85bf978075661073d"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "25458341": {
+      "abstract_sha256": "ab45907b254def8add6c689bb51813f35f36e930df3c2d9e56eaf12bd330877a",
+      "basis": "營養狀態或代謝物觀察，不能由血中濃度反推兩成分受控暴露。",
+      "captures": [],
+      "leads": [
+        [
+          "THIAMINE",
+          "pyridoxine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查補充時程、原有缺乏和可能混雜。",
+      "pages": {
+        "s90-th-human": "e4a114f766f83da91ff77b28cf60375da3265eebb239f7b71ac5942dbb6ca98d"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "25862428": {
+      "abstract_sha256": "2bd8d7071fe88134f8ecc49630538ed1a1f092b71d75be98be8dd4f25cc8e5ea",
+      "basis": "低量 PEG 加維生素 C 對 PEG 加 bisacodyl。",
+      "captures": [],
+      "leads": [
+        [
+          "BISACODYL",
+          "ascorbic acid",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "不同組分開，不當作兩者同用。",
+      "pages": {
+        "s90-bis": "998e4281436b787f4271254c642d9d03655b5015e9fcef1a5f12b18baebeb803"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "26577375": {
+      "abstract_sha256": "27a90d98167b1c338b052f5428e03faa272d76b6b542582c80136b15741931c7",
+      "basis": "tinidazole 是分析內標。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "fexofenadine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "排除檢體加標，另尋實際給藥。",
+      "pages": {
+        "s90-tin-pk": "119843664d7f2246b14802dc52347a204186c54acdb976aa112404f46ff282e5"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "26706627": {
+      "abstract_sha256": "142a3d39cfaa5c1a3f9cad29ee19815ef51d71200d1d4a2c0c1bb72788d4fe46",
+      "basis": "9 位唾液腺功能低下者舌下給藥，先濕潤和先給 pilocarpine HCl 的指標類似，無確切效應量。",
+      "captures": [
+        {
+          "file": "s90-full-26706627.json",
+          "pmc": null,
+          "sha256": "e840ee1b3f818b3b84d6d6a436ccf19f2dc6fd07f1a7bde907afb28255fa5459",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "已收 s90a，核分期劑量、途徑及順序效應，尋第三位獨立夥伴。",
+      "pages": {
+        "s90-pil-3": "519166b64099e9fa09b53389878ecb3ddc05b9e4a2bfa4868bb50a59897b368b"
+      },
+      "state": "reviewed",
+      "target": "PILOCARPINE HCL",
+      "holds": []
+    },
+    "27588943": {
+      "abstract_sha256": "a61539dc7bed956b9863cc0e60c768ae96e1252ac864dc2656087f0193bc2fd7",
+      "basis": "PEG 加維生素 C 的清腸配方同時改變液量與 bisacodyl 使用。",
+      "captures": [],
+      "leads": [
+        [
+          "BISACODYL",
+          "ascorbic acid",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核藥物途徑和液量匹配對照。",
+      "pages": {
+        "s90-bis": "998e4281436b787f4271254c642d9d03655b5015e9fcef1a5f12b18baebeb803"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "28652697": {
+      "abstract_sha256": "1f96ddc045b32484a3ad8ee3c011c697cddda0a0c742cc9f6f08d98cf63f2204",
+      "basis": "PRK 後 prednisolone acetate 接續 fluorometholone。",
+      "captures": [],
+      "leads": [
+        [
+          "FLUOROMETHOLONE",
+          "prednisolone acetate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "區分序貫和同時給藥。",
+      "pages": {
+        "s90-ester-io": "ae5deb1a27c15c54817595fed9554732167ae52021ebf4e85bf978075661073d"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "28764284": {
+      "abstract_sha256": "d859396fd90e22fbdb72d239ca3f7a66bfe823f1e6eb4571a992d5cb25a100f4",
+      "basis": "酵素混合物合用 diclofenac sodium，含 bromelain、trypsin、rutoside。",
+      "captures": [],
+      "leads": [
+        [
+          "BROMELAIN",
+          "diclofenac sodium",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查單一酵素臂。",
+      "pages": {
+        "s88-brom": "06456ea4c44801c130f41dc937e090b1df4990a725b020ee9443a2c4bcc4a9fb"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "2902317": {
+      "abstract_sha256": "2917d55f75d78ff942aa8552ade72814c28a6aa58cb0a1f11355c9e802646755",
+      "basis": "類固醇與 chlorambucil 交替療程。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查是否有重疊及各期結果。",
+      "pages": {
+        "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "305808": {
+      "abstract_sha256": "69b67e71c1ff1047608040f1f30f61eefda8d7acf7e38558352fe388ff68fd38",
+      "basis": "Secnidazole 與 tinidazole 藥動比較，含療效回顧。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "metronidazole",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "追各藥同用設計與原始試驗。",
+      "pages": {
+        "s90-tin-pk": "119843664d7f2246b14802dc52347a204186c54acdb976aa112404f46ff282e5"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "30809820": {
+      "abstract_sha256": null,
+      "basis": "Noscapine 與 acenocoumarol 的通信缺摘要，已存的原文回應只有權限通知。",
+      "captures": [
+        {
+          "file": "full-30809820.json",
+          "pmc": "PMC6475677",
+          "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "取通信及所引原始病例，核對 INR、共同藥物及停用經過。",
+      "pages": {
+        "R05D-1": "a1de136f37233fc0c6a935d21057bc6ec7877851b4c883ddc9637b5fbe0daa03"
+      },
+      "state": "missing_abstract",
+      "target": "NOSCAPINE",
+      "holds": []
+    },
+    "31133144": {
+      "abstract_sha256": "b98faf63747239efbfd72a462649c3a6f890d07096ad3b08ee010bc5cb808acb",
+      "basis": "口服 tranexamic acid 作背景，外用 azelaic acid 與另一外用療法比較。",
+      "captures": [],
+      "leads": [
+        [
+          "AZELAIC ACID",
+          "tranexamic acid",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查口服單藥及外用單藥兩個對照。",
+      "pages": {
+        "s90-az-arms": "4d383b6447e36ae6aef0b12aff62870cdafe3e5c79c3d8dd97f05e90c3d11ae6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "31320976": {
+      "abstract_sha256": "cbf24cc31bb3c2996434ff8021c150593846799bbc419200d155f5bb8fc51bc8",
+      "basis": "2013-MCN-333 多成分局部配方。",
+      "captures": [],
+      "leads": [
+        [
+          "AZELAIC ACID",
+          "tacrolimus",
+          "read_title_pair"
+        ],
+        [
+          "AZELAIC ACID",
+          "tazarotene",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "需各成分獨立比較，不能拆成 tacrolimus 和 tazarotene 兩個效果。",
+      "pages": {
+        "s90-az-peel": "c98c3ad6f70c87c9f5521019dbbcf173c451730cfbd49dfed47aecbb166698c0"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "31574170": {
+      "abstract_sha256": "19ead0c4e1255e4ddb94547dca3ebe6efe9c55d2809845996de49999c53059a6",
+      "basis": "PEG 加維生素 C 的清腸配方同時改變液量與 bisacodyl 使用。",
+      "captures": [],
+      "leads": [
+        [
+          "BISACODYL",
+          "ascorbic acid",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核藥物途徑和液量匹配對照。",
+      "pages": {
+        "s90-bis": "998e4281436b787f4271254c642d9d03655b5015e9fcef1a5f12b18baebeb803"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "31915511": {
+      "abstract_sha256": "14c7d11cf7ed9f4997e800148e6b5be8fa92a86b3df093b9b6cbe78e05338944",
+      "basis": "30 人隨機比較天然或合成 B 群。",
+      "captures": [],
+      "leads": [
+        [
+          "THIAMINE",
+          "folic acid",
+          "read_abstract_pair"
+        ],
+        [
+          "THIAMINE",
+          "pyridoxine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "多成分方案未分離 thiamine。追單方對照。",
+      "pages": {
+        "s90-th-human": "e4a114f766f83da91ff77b28cf60375da3265eebb239f7b71ac5942dbb6ca98d"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "33174440": {
+      "abstract_sha256": "c90f3fedc034bfc9e26d6f0e54bd2d2de107ce7e7977c4947a756cd10e7247d1",
+      "basis": "Deutetrabenazine 研究涉及多巴胺受體阻斷劑。",
+      "captures": [],
+      "leads": [
+        [
+          "TETRABENAZINE",
+          "dopamine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "分開衍生物、受體和實際給藥。",
+      "pages": {
+        "s90-tetr": "3a995279650983de6828a7c36e0587ff478074e2cb75540576e2f23ce16f61b1"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "33823725": {
+      "abstract_sha256": "a8e412a895910e14b48d9fb40563ae4e594dea01dda1dbad9818d6cc7c4bb75a",
+      "basis": "口服 tranexamic acid 作背景，外用 azelaic acid 與另一外用療法比較。",
+      "captures": [],
+      "leads": [
+        [
+          "AZELAIC ACID",
+          "tranexamic acid",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查口服單藥及外用單藥兩個對照。",
+      "pages": {
+        "s90-az-arms": "4d383b6447e36ae6aef0b12aff62870cdafe3e5c79c3d8dd97f05e90c3d11ae6",
+        "s90-az-peel": "c98c3ad6f70c87c9f5521019dbbcf173c451730cfbd49dfed47aecbb166698c0"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "34006901": {
+      "abstract_sha256": "662df0972e1c647fb40ac96b6d4a0405b2287d585d6bf76c1aa064315c554cab",
+      "basis": "營養狀態或代謝物觀察，不能由血中濃度反推兩成分受控暴露。",
+      "captures": [],
+      "leads": [
+        [
+          "THIAMINE",
+          "acetaminophen",
+          "read_abstract_pair"
+        ],
+        [
+          "THIAMINE",
+          "pyridoxine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查補充時程、原有缺乏和可能混雜。",
+      "pages": {
+        "s90-th-human": "e4a114f766f83da91ff77b28cf60375da3265eebb239f7b71ac5942dbb6ca98d"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "34530172": {
+      "abstract_sha256": "87170d91baabeafc65f38b434ffb21b33c98e7310007c0ddfc56e9c5211e113b",
+      "basis": "Denosumab 與 alendronate 屬不同治療臂，骨骼終點不能證明同時暴露。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "alendronate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查各原試驗編號與共享受試者，不合併當成多組配對。",
+      "pages": {
+        "s90-deno-human": "1397896e4be26ac6128bbfc1c8b2a8a7bb1a10574bf0a1878da1379e557e88ab"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "35127574": {
+      "abstract_sha256": "188001dae9a8e27655a2833c1d57abc17cab31c112fa7eff02f074107546193e",
+      "basis": "Levetiracetam 與 piracetam 比較治療。",
+      "captures": [],
+      "leads": [
+        [
+          "PIRACETAM",
+          "levetiracetam",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核對同時暴露組。",
+      "pages": {
+        "s90-pir": "b2e74fdba3aabeefad78fbc941d16577a619f26fcc8845f993f7591a0e9f0605"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "35797300": {
+      "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+      "basis": "膿痂化疥瘡兩組各 20 人，缺單用 fusidic acid。",
+      "captures": [
+        {
+          "file": "s90-full-35797300.json",
+          "pmc": null,
+          "sha256": "98d14c22a7431696ce64482e2cb451005de65f153df4e576c0d93e61030dbbdd",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "已收 s90a 加藥結果，另查有兩單方對照的療程。",
+      "pages": {
+        "s90-perc": "cdc1c2b098ed0648e67469430a3367036f43533eb40a6a9ce42d010934057003"
+      },
+      "state": "reviewed",
+      "target": "PERMETHRIN",
+      "holds": []
+    },
+    "35861908": {
+      "abstract_sha256": "dcacdef92332cd6aeff8258afefcfc330d59d9885c354150f2d1698a30c6f1cb",
+      "basis": "過氧化苯和 isotretinoin 屬治療選項，試驗為多成分產品。",
+      "captures": [],
+      "leads": [
+        [
+          "AZELAIC ACID",
+          "benzoyl peroxide",
+          "read_abstract_pair"
+        ],
+        [
+          "AZELAIC ACID",
+          "isotretinoin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查實際配方、濃度及單方組。",
+      "pages": {
+        "s90-az-arms": "4d383b6447e36ae6aef0b12aff62870cdafe3e5c79c3d8dd97f05e90c3d11ae6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "36034961": {
+      "abstract_sha256": null,
+      "basis": "出版狀態標記撤稿。",
+      "captures": [],
+      "leads": [],
+      "next_step": "隔離並追撤稿公告及替代研究。",
+      "pages": {
+        "s90-amb": "ab232833365bdf09396734d171360c2fa1f75029a818512c53a2249bb9ce998f"
+      },
+      "state": "hold",
+      "target": null,
+      "holds": [
+        "retracted",
+        "prior_alert",
+        "check_related_notice"
+      ]
+    },
+    "36056753": {
+      "abstract_sha256": "ce33d99809114c61b0859a116812a9013afe7b71a4ff55d965c4ed61632ffca5",
+      "basis": "胎盤灌流與轉運研究以 valproate 作對照。",
+      "captures": [],
+      "leads": [
+        [
+          "THIAMINE",
+          "valproate",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "保留機制層，查人體藥動結果。",
+      "pages": {
+        "s90-th-human": "e4a114f766f83da91ff77b28cf60375da3265eebb239f7b71ac5942dbb6ca98d"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "36145329": {
+      "abstract_sha256": "a3475435bee44f5b7a8fc729ab7408769760776d2a7c129bbd064b454b0841c2",
+      "basis": "Memantine 衍生物和細胞模型。",
+      "captures": [],
+      "leads": [
+        [
+          "PIRACETAM",
+          "memantine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "不拆衍生物為獨立暴露。",
+      "pages": {
+        "s90-pir": "b2e74fdba3aabeefad78fbc941d16577a619f26fcc8845f993f7591a0e9f0605"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "36204393": {
+      "abstract_sha256": "6780abe6a210c957ff9fecf198ed30992e5cd3f2402eb85c3aeb77bd94e77126",
+      "basis": "原文方法預覽載明兩單方及合用，147 人中分析 86 人。該配對已計入 s88b。",
+      "captures": [
+        {
+          "file": "s87-full-36204393.json",
+          "pmc": "PMC9531617",
+          "sha256": "cd45c8d007b1aaa0cf2554a94d8b5bee5675468d06badd90b98df6531353a8ad",
+          "state": "preview"
+        }
+      ],
+      "leads": [],
+      "next_step": "補組間比較與缺失者處理，再追不同的第三位夥伴。",
+      "pages": {
+        "s86-thiam": "69fa1d88d92aeddcae29d106edc7413d94f04c7777dfc98fedd0f62fe140dfe2"
+      },
+      "state": "reviewed",
+      "target": "THIAMINE",
+      "holds": []
+    },
+    "36316649": {
+      "abstract_sha256": "b9e9a6c408d1b27346788df51c76be0324260f3290a71a23b0c00e6b7b29f30a",
+      "basis": "個人化腫瘤治療列出多種標靶藥。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "aflibercept",
+          "read_abstract_pair"
+        ],
+        [
+          "DENOSUMAB",
+          "bevacizumab",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "需受試者層級的給藥重疊與對照。",
+      "pages": {
+        "s90-deno-human": "1397896e4be26ac6128bbfc1c8b2a8a7bb1a10574bf0a1878da1379e557e88ab"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "36628511": {
+      "abstract_sha256": null,
+      "basis": "出版狀態標記撤稿。",
+      "captures": [],
+      "leads": [],
+      "next_step": "隔離並追撤稿公告及替代研究。",
+      "pages": {
+        "s90-deno-human": "1397896e4be26ac6128bbfc1c8b2a8a7bb1a10574bf0a1878da1379e557e88ab"
+      },
+      "state": "hold",
+      "target": null,
+      "holds": [
+        "retracted",
+        "prior_alert"
+      ]
+    },
+    "37213446": {
+      "abstract_sha256": "cd5efc343c6bdd91760aa07fb67554638467fdcb4e679eee09dc26d1526d6ca9",
+      "basis": "外用 tranexamic acid 與 azelaic acid 對照。",
+      "captures": [],
+      "leads": [
+        [
+          "AZELAIC ACID",
+          "tranexamic acid",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查實際合用組。",
+      "pages": {
+        "s90-az-arms": "4d383b6447e36ae6aef0b12aff62870cdafe3e5c79c3d8dd97f05e90c3d11ae6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "37387894": {
+      "abstract_sha256": null,
+      "basis": "出版通知，另有關聯公告。",
+      "captures": [],
+      "leads": [],
+      "next_step": "核對原研究、處分與通知對象。",
+      "pages": {
+        "s90-amb": "ab232833365bdf09396734d171360c2fa1f75029a818512c53a2249bb9ce998f"
+      },
+      "state": "hold",
+      "target": null,
+      "holds": [
+        "notice",
+        "prior_alert",
+        "check_related_notice"
+      ]
+    },
+    "37496546": {
+      "abstract_sha256": "8cbd126c0fd7d3c31be48f9d876c4754a8cfe0263ce0215af22b8e0ca477854e",
+      "basis": "口服 tranexamic acid 作背景，外用 azelaic acid 與另一外用療法比較。",
+      "captures": [],
+      "leads": [
+        [
+          "AZELAIC ACID",
+          "tranexamic acid",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查口服單藥及外用單藥兩個對照。",
+      "pages": {
+        "s90-az-arms": "4d383b6447e36ae6aef0b12aff62870cdafe3e5c79c3d8dd97f05e90c3d11ae6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "38477808": {
+      "abstract_sha256": "6eaac251fac519ecef2d9467c0a2d4c615c6391273b5c59551b523b0d74f8bd2",
+      "basis": "FRAME、ARCH 的次序治療與影像分析。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "alendronate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "分開試驗、給藥期及終點。",
+      "pages": {
+        "s90-deno-human": "1397896e4be26ac6128bbfc1c8b2a8a7bb1a10574bf0a1878da1379e557e88ab"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "38564400": {
+      "abstract_sha256": "ab46ae4ad4b72f5c056978de2c77f699bf6a74dd161040467e7629c9cf339be5",
+      "basis": "護膚流程列舉可選成分，非單一配對試驗。",
+      "captures": [],
+      "leads": [
+        [
+          "AZELAIC ACID",
+          "tranexamic acid",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核重複發表及原始引文。",
+      "pages": {
+        "s90-az-peel": "c98c3ad6f70c87c9f5521019dbbcf173c451730cfbd49dfed47aecbb166698c0"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "38709701": {
+      "abstract_sha256": "ae9bc074c8dd7e8b58ceceba0c0549f64159027dfc01b61f97e0d8a76562387d",
+      "basis": "護膚流程列舉可選成分，非單一配對試驗。",
+      "captures": [],
+      "leads": [
+        [
+          "AZELAIC ACID",
+          "tranexamic acid",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核重複發表及原始引文。",
+      "pages": {
+        "s90-az-peel": "c98c3ad6f70c87c9f5521019dbbcf173c451730cfbd49dfed47aecbb166698c0"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "39182049": {
+      "abstract_sha256": "7602a473a570af6122c7253b38fd493f378b28adb214dfa5d7c7285d693403d1",
+      "basis": "摘要靜注描述與方法段睡前口服有差異。與 39912572 的 remimazolam 為同一夥伴。",
+      "captures": [
+        {
+          "file": "s83-full-39182049.json",
+          "pmc": "PMC11344320",
+          "sha256": "bc35ec545061c634f4a93b5eff6e69f0ca7524ac494a0ece2eb4cc86ebefd540",
+          "state": "preview"
+        }
+      ],
+      "leads": [],
+      "next_step": "查原始給藥紀錄並找另一位具對照的夥伴。",
+      "pages": {
+        "s82-est": "20fb25e390b057ba5a77d40179f2998a0858312e971050bfb0904d11c5cada33"
+      },
+      "state": "reviewed",
+      "target": "ESTAZOLAM",
+      "holds": []
+    },
+    "39444646": {
+      "abstract_sha256": "57e1706b23d47bb5a0a281198f3640658355ba834aa6fd2fdfa2e46d4f0ea943",
+      "basis": "外用 azelaic acid 15% 和 spironolactone 100 mg 每日分組。",
+      "captures": [],
+      "leads": [
+        [
+          "AZELAIC ACID",
+          "spironolactone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "平行比較，須另找合用組。",
+      "pages": {
+        "s90-az-arms": "4d383b6447e36ae6aef0b12aff62870cdafe3e5c79c3d8dd97f05e90c3d11ae6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "40818473": {
+      "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+      "basis": "SAPPHIRE 中 apitegromab 的背景療法含 risdiplam 或 nusinersen，摘要合併結果無法分辨。",
+      "captures": [
+        {
+          "file": "s81-full-40818473.json",
+          "pmc": null,
+          "sha256": "d9cd9dc1c19b9cf7519edd36e77bca0b312e20ebb48814a36b2f2786874f530a",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查依背景治療分層的運動功能變化與交互項。",
+      "pages": {
+        "s80-ris": "31f08f37b92c1f65219c5f4e386d5d99113833b2db4f7b161a53e249654f3b8c"
+      },
+      "state": "reviewed",
+      "target": "RISDIPLAM",
+      "holds": []
+    },
+    "41365815": {
+      "abstract_sha256": "2a3f5645dadc8686063074b72b6afb68c30f7beb520d521cfc01efb26aba3614",
+      "basis": "孕期外用 retinoid 暴露風險研究。",
+      "captures": [],
+      "leads": [
+        [
+          "AZELAIC ACID",
+          "clindamycin",
+          "read_abstract_pair"
+        ],
+        [
+          "AZELAIC ACID",
+          "isotretinoin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查比較藥、同期處方與存活偏差，不從背景提及推定合用。",
+      "pages": {
+        "s90-az-arms": "4d383b6447e36ae6aef0b12aff62870cdafe3e5c79c3d8dd97f05e90c3d11ae6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "41502969": {
+      "abstract_sha256": "c16223f30e0b40d666c366f3d3e7756a93ab80f93f9d44f407cd31862477144a",
+      "basis": "草本製劑對既有疥瘡療法的多篇彙整。",
+      "captures": [],
+      "leads": [
+        [
+          "CROTAMITON",
+          "ivermectin",
+          "read_abstract_pair"
+        ],
+        [
+          "CROTAMITON",
+          "permethrin",
+          "read_abstract_pair"
+        ],
+        [
+          "PERMETHRIN",
+          "crotamiton",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "回查各篇原始分組。",
+      "pages": {
+        "s90-perc-2": "69f0285d2f81f58e1d03d100e964381f6fba82f7b5263c98afde5cd154ef044f"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "42437851": {
+      "abstract_sha256": "3bce91f43e0f03e4ab58b0c91dfe27fe44620a2b4126b9877c4d856d84e217ef",
+      "basis": "依次使用 denosumab、romosozumab 與 zoledronic acid。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "zoledronic acid",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核時窗、停藥和顎骨事件，非單純共同給藥。",
+      "pages": {
+        "s90-deno-human": "1397896e4be26ac6128bbfc1c8b2a8a7bb1a10574bf0a1878da1379e557e88ab"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "42609515": {
+      "abstract_sha256": "6959c4b162e8c83c37d075d13de16176b900761dbbe558719b73f46828150ece",
+      "basis": "兒童回溯 103 人，montelukast 加 azithromycin 背景，53 人加 ambroxol HCl，50 人未加。",
+      "captures": [],
+      "leads": [
+        [
+          "AMBROXOL HYDROCHLORIDE",
+          "azithromycin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "保留選擇偏差及寬區間，不能分離任一藥對。",
+      "pages": {
+        "s90-amb": "ab232833365bdf09396734d171360c2fa1f75029a818512c53a2249bb9ce998f"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "42973340": {
+      "abstract_sha256": "37e0fb44bd1559e1f96f79cc8fc73b49358d5789ee8b2b421040836f0ba40fea",
+      "basis": "Racetam 結構和活性比較。",
+      "captures": [],
+      "leads": [
+        [
+          "PIRACETAM",
+          "levetiracetam",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查具名兩藥的人體共同暴露。",
+      "pages": {
+        "s90-pir": "b2e74fdba3aabeefad78fbc941d16577a619f26fcc8845f993f7591a0e9f0605"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "4628678": {
+      "abstract_sha256": null,
+      "basis": "題名提及reserpine、hydralazine 和 hydrochlorothiazide 三藥，缺摘要，未取到正文。",
+      "captures": [
+        {
+          "file": "s91-full-4628678.json",
+          "pmc": null,
+          "sha256": "3359c65d6ee6c83a4b5a18584da0baa81d4c7ffd9efb65876c9519d77aaa3474",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "RESERPINE",
+          "hydrochlorothiazide",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "追期刊原文、各自用藥組與比較數據，不能從題名推論藥對。",
+      "pages": {
+        "s90-res-human": "1fc4a995d7dff3d853cf40cd36d3dbb41c1342086386d48b762e4689d89d2676"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "541526": {
+      "abstract_sha256": "571c23f35eda7e07578520fc5a38d6a24f651b8600745b0f6b919f0f2820ded7",
+      "basis": "Giardia 治療不同療程比較。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "metronidazole",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查實際合用及重治。",
+      "pages": {
+        "s90-tin-pk": "119843664d7f2246b14802dc52347a204186c54acdb976aa112404f46ff282e5"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "603983": {
+      "abstract_sha256": null,
+      "basis": "題名提及DL 150 IT 分別配 reserpine 或 propranolol，缺摘要，未取到正文。",
+      "captures": [
+        {
+          "file": "s91-full-603983.json",
+          "pmc": null,
+          "sha256": "8e2e0838becee9f2bf6aca834e0bd6de326b8ccb5303193cd313f9b806167115",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "RESERPINE",
+          "propranolol",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "追期刊原文、各自用藥組與比較數據，不能從題名推論藥對。",
+      "pages": {
+        "s90-res-human": "1fc4a995d7dff3d853cf40cd36d3dbb41c1342086386d48b762e4689d89d2676"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "6366560": {
+      "abstract_sha256": "d3ab30360b2825443b261eb3cb7b0a7f29cb3c369ea921dd60888abf641dbba3",
+      "basis": "類固醇與 chlorambucil 交替療程。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "methylprednisolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查是否有重疊及各期結果。",
+      "pages": {
+        "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "6493145": {
+      "abstract_sha256": null,
+      "basis": "題名提及dihydroergotoxine、reserpine 和 hydrochlorothiazide 三藥，缺摘要，未取到正文。",
+      "captures": [
+        {
+          "file": "s91-full-6493145.json",
+          "pmc": null,
+          "sha256": "d9b816f0700f023c4ff4621761fcdf85e63b49403a08128e01be4dc53b785997",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "DIHYDROERGOTOXINE",
+          "hydrochlorothiazide",
+          "retrieve_abstract"
+        ],
+        [
+          "DIHYDROERGOTOXINE",
+          "reserpine",
+          "retrieve_abstract"
+        ],
+        [
+          "RESERPINE",
+          "dihydroergotoxine",
+          "retrieve_abstract"
+        ],
+        [
+          "RESERPINE",
+          "hydrochlorothiazide",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "追期刊原文、各自用藥組與比較數據，不能從題名推論藥對。",
+      "pages": {
+        "s90-res-human": "1fc4a995d7dff3d853cf40cd36d3dbb41c1342086386d48b762e4689d89d2676"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "6871072": {
+      "abstract_sha256": "75e8f7973d8422d40961738989d9bb99953e8f93bb7311ed753e92178830fc1b",
+      "basis": "腎功能不全與透析的 tinidazole 藥動研究。",
+      "captures": [],
+      "leads": [
+        [
+          "PLASMA PROTEIN",
+          "tinidazole",
+          "read_abstract_pair"
+        ],
+        [
+          "TINIDAZOLE",
+          "plasma protein",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "不可把血漿蛋白當成已給予的蛋白製劑。",
+      "pages": {
+        "s90-tin-pk": "119843664d7f2246b14802dc52347a204186c54acdb976aa112404f46ff282e5"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7294765": {
+      "abstract_sha256": "f58944c6debcce3f0188d08b91827a1072bf41cc297d20b495150059d810b96f",
+      "basis": "四人兩種硝基咪唑靜注的分析與半衰期。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "metronidazole",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核對給藥時序與單用臂。",
+      "pages": {
+        "s90-tin-pk": "119843664d7f2246b14802dc52347a204186c54acdb976aa112404f46ff282e5"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7301281": {
+      "abstract_sha256": "6a7a2af8a2de9915039c4667237198adfac2a709872ed12b531af421efed7eb6",
+      "basis": "Prednimustine 後測 prednisolone 濃度與暴露量。",
+      "captures": [
+        {
+          "file": "s91-full-7301281.json",
+          "pmc": null,
+          "sha256": "e48061a7958666dbb771a1e5f2e0e11c0dd0bd3d4fee9e1924a7ece437ba8d03",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "區分酯的代謝及兩個獨立藥物合用。",
+      "pages": {
+        "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7901438": {
+      "abstract_sha256": "5d776dd2ce1b62038776506ad5009f510a768311e8f0550e1683c48472e02f39",
+      "basis": "兩例長期口服 dantrolene 後使用 vecuronium，作者未見阻斷延長，缺獨立對照。",
+      "captures": [
+        {
+          "file": "s49-full-7901438.json",
+          "pmc": null,
+          "sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查同麻醉條件下的肌鬆監測，保留個案限制。",
+      "pages": {
+        "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801",
+        "s90-dant-3": "ab3edb318de9627190d01cb1f6be9329d0817cfb77571b566185478ac0218576"
+      },
+      "state": "reviewed",
+      "target": "DANTROLENE",
+      "holds": []
+    },
+    "8042384": {
+      "abstract_sha256": "0c8413c99660ac3683c33918fd293fcb985eaddc611a5c211b5ce1a53aac46fa",
+      "basis": "56 人 pentoxifylline 對 nicergoline。",
+      "captures": [],
+      "leads": [
+        [
+          "NICERGOLINE",
+          "pentoxifylline",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查合用臂，不能從分組血流變化推定。",
+      "pages": {
+        "s90-nicer": "197c166b852ab62f825ab5d5a58feeb74de7618d8b0f8cd94c36870282f9fae3"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "8587257": {
+      "abstract_sha256": "3fa4e851403d4801b1d01de39534bfd4e6fd2c8d360d29118c084b23a4ba0b7d",
+      "basis": "第一組 22 人含 prednisolone 單藥、加 chlorambucil 或加 cyclophosphamide 三種療程。",
+      "captures": [
+        {
+          "file": "s91-full-8587257.json",
+          "pmc": null,
+          "sha256": "10d2f83ec0d37bae387398ab14581d963293cb8c6e26175fbb5541320f298d8f",
+          "state": "notice"
+        }
+      ],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "cyclophosphamide",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "追分組數值，兩種加藥不能視為同用。",
+      "pages": {
+        "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "9756756": {
+      "abstract_sha256": "97c58dd2409dd1c8d2032b9b299a78c9319023bb56634ffdc1dc1b6b47b01f65",
+      "basis": "藥敏與殺菌活性試驗。",
+      "captures": [],
+      "leads": [
+        [
+          "TEICOPLANIN",
+          "ampicillin",
+          "read_abstract_pair"
+        ],
+        [
+          "TEICOPLANIN",
+          "gentamicin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "不把體外結果當人體受控比較。",
+      "pages": {
+        "s90-teico-pk": "1b31c0f988af487ce68c8e7f84673c2f875b6bf06686693631f8014e9cd54649"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    }
+  },
+  "inputs": {
+    "reading-changes-s90b.json": "49a5741ec39b171735c416cdc0fb6844b45089dd806f6e17fb2fd1a0fc6fdb18",
+    "triage-114-s90b.json": "2f9f36a818eb614882fbb7b59f2ec917f7eda5b18b2b83fec1df111e18a3cb73",
+    "s91-follow-preflight.json": "d2be6f2efe92d33382ea48d50c8002658c93197af62ef1b9bcb6e9adec6f15c4",
+    "s91-notes.json": "a7dc1d3e893c5361b06d4ea2c554a6048a2c30c4c31350edf108e0d5c2dd991b"
+  }
+}

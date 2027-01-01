@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 import runpy
 from pathlib import Path
 
@@ -29,7 +30,24 @@ def group(prior, current, changes):
     return result
 
 
-def bind(records, receipts, cache):
+# Exact role cues only. A drug might also have been administered in another arm.
+# "standared" is retained for PMID 26577375. Bare "is" is not an assay cue.
+STANDARD = r"(?:internal|analytical)\s+stand(?:ard|ared)s?"
+
+
+def assay_roles(abstract, pairs):
+    """Return source offsets and names for inspection, never a negative finding."""
+    hints = []
+    for name in sorted({p[k].casefold() for p in pairs for k in ("name", "partner")}):
+        term = rf"(?<!\w){re.escape(name)}(?!\w)"
+        role = rf"(?:\s+(?:(?:was|is)(?:\s+used)?\s+)?as\s+(?:an?\s+|the\s+)?{STANDARD}\b|\s*\(I\.S\.\))"
+        pattern = rf"{term}{role}|\b{STANDARD}\s*\(\s*{term}\s*\)"
+        for match in re.finditer(pattern, abstract, re.I):
+            hints.append({"term": name, "start": match.start(), "end": match.end()})
+    return hints
+
+
+def bind(records, receipts, cache, *, mark_assays=False):
     """Load only captures behind the changed PMIDs. Preserve multiple sources."""
     pending = {}
     for pid, record in records.items():
@@ -60,6 +78,8 @@ def bind(records, receipts, cache):
                 }
                 if row.setdefault("source", source) != source:
                     raise ValueError("Publication version changed")
+                if mark_assays and "assay_hints" not in row:
+                    row["assay_hints"] = assay_roles(abstract, row["pairs"])
             if wanted:
                 raise ValueError("Missing PMID")
     if pending:
@@ -87,12 +107,12 @@ def review(records, notes):
         record.update(stop=note["stop"], next_step=note["next_step"])
 
 
-def batch(prior, current, changes, cache, notes=None):
+def batch(prior, current, changes, cache, notes=None, *, assay_preflight=None):
     sweep = M["read"](current)
     records = group(prior, sweep, M["read"](changes))
-    bind(records, sweep["receipts"], cache)
+    bind(records, sweep["receipts"], cache, mark_assays=assay_preflight is not None)
     review(records, notes)
-    return {
+    result = {
         "scope": "reading_only",
         "credit": False,
         "clinical_transfer": False,
@@ -108,6 +128,29 @@ def batch(prior, current, changes, cache, notes=None):
         },
         "records": records,
     }
+
+    if assay_preflight is not None:
+        gate = runpy.run_path(str(Path(__file__).with_name("atc3_preflight.py")))
+        report = gate["replay"](cache, assay_preflight)
+        if (
+            report["through"] != sweep["through"]
+            or report["inputs"].get(current.name) != result["sweep_sha256"]
+        ):
+            raise ValueError("Unbound preflight")
+        result["preflight_sha256"] = M["sha"](assay_preflight)
+        for pid, row in records.items():
+            source = report["records"].get(pid)
+            if (
+                not source
+                or not set(row["searches"]).intersection(source["current"])
+                or row["source"]["abstract_sha256"] != source["abstract_sha256"]
+            ):
+                raise ValueError("Unbound assay source")
+            row["holds"] = source["holds"]
+        result["counts"]["assay_reports"] = sum(
+            bool(r["assay_hints"]) for r in records.values()
+        )
+    return result
 
 
 def crosscheck(work, receipts, access, status, cache):
@@ -175,9 +218,24 @@ if __name__ == "__main__":
         metavar=("RECEIPTS", "ACCESS", "STATUS"),
         help="Match fresh review notes against the changed reading list by PMID and text digests",
     )
+    parser.add_argument(
+        "--assay-roles",
+        type=Path,
+        metavar="PREFLIGHT",
+        help="Locate named internal standards in changed abstracts and retain every lead and hold",
+    )
     args = parser.parse_args()
+    if args.assay_roles and (args.review or args.crosscheck):
+        parser.error("--assay-roles produces reading hints only")
     notes = M["read"](args.review)["records"] if args.review else None
-    work = batch(args.prior, args.current, args.changes, args.cache, notes)
+    work = batch(
+        args.prior,
+        args.current,
+        args.changes,
+        args.cache,
+        notes,
+        assay_preflight=args.assay_roles,
+    )
     if args.crosscheck:
         work = crosscheck(work, *args.crosscheck, args.cache)
     print(

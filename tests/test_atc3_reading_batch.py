@@ -428,3 +428,74 @@ def test_s71_compare_reported_values_with_original_table():
         for label, paragraph in (("abstract", abstract), ("results", result)):
             assert str(row[label + "_mean"]) in paragraph
             assert "P" + row[label + "_p"] in paragraph
+
+
+def test_assay_cues_identify_the_term_not_the_pair():
+    roles = M["assay_roles"]
+    pairs = [{"name": "TINIDAZOLE", "partner": "metronidazole"}]
+    for body in (
+        "Tinidazole is effective.",
+        "Tinidazole (is effective)",
+        "Antitinidazole as internal standard",
+        "Other drug as internal standard",
+        "",
+    ):
+        assert roles(body, pairs) == []
+    body = "Metronidazole was used as an internal standard. Tinidazole was given."
+    (hint,) = roles(body, pairs * 2)
+    assert hint["term"] == "metronidazole"
+    assert body[hint["start"] : hint["end"]] == body.split(".")[0]
+    assert (
+        len(roles("Tinidazole (I.S.) and internal standard (metronidazole)", pairs))
+        == 2
+    )
+
+
+def test_s91_assay_roles_retain_all_pairs_and_sources():
+    prior, current, changes, preflight, saved = [
+        DATA / name
+        for name in (
+            "sweep-114-s88b.json",
+            "sweep-114-s90b.json",
+            "reading-changes-s90b.json",
+            "s91-plan-preflight.json",
+            "s91-assays.json",
+        )
+    ]
+    report = M["M"]["read"](saved)
+    assert report["counts"] == {
+        "pairs": 88,
+        "reports": 68,
+        "missing_abstract": 4,
+        "assay_reports": 5,
+    }
+    assert not report["credit"] and not report["clinical_transfer"]
+    records = report["records"]
+    assert {
+        k: r["assay_hints"][0]["term"] for k, r in records.items() if r["assay_hints"]
+    } == {
+        "12227192": "metronidazole",
+        "12602792": "tinidazole",
+        "17520832": "diphenhydramine",
+        "20166437": "tinidazole",
+        "26577375": "tinidazole",
+    }
+    sources = M["M"]["read"](preflight)["records"]
+    assert all(
+        row["holds"] == sources[k]["holds"]
+        and row["source"]["abstract_sha256"] == sources[k]["abstract_sha256"]
+        for k, row in records.items()
+    )
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["batch"](prior, current, changes, Path(folder), assay_preflight=preflight)
+            == report
+        )
+        with pytest.raises(ValueError, match="Unbound preflight"):
+            M["batch"](
+                prior,
+                current,
+                changes,
+                Path(folder),
+                assay_preflight=DATA / "s89-plan-preflight.json",
+            )

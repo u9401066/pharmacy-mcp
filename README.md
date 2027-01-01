@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Check assay roles](docs/atc3.md#s91) before inferring coadministration. The reading batch highlights the named internal standard and keeps both directions for review.
+
 Query `tinidazole` with `norfloxacin` to inspect [two exposure ratios](docs/atc3.md#s90b). The authors report significant increases, but both 90% intervals include 1. The agent returns a partial result with the open question.
 
 [Recheck unchanged notes](docs/atc3.md#s89) against the current archive. A changed abstract, receipt, publication warning or partner lead triggers fresh review. Norfloxacin exposure with tinidazole remains unresolved.

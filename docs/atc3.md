@@ -2808,3 +2808,17 @@ python scripts/atc3_reading_review.py "$d/triage-114-s88b.json" --cache .cache/a
 python scripts/atc3_product_evidence.py lookup BC18654421
 python scripts/atc3_product_evidence.py study-delta --batch s90b
 ```
+
+## s91
+
+用[19 頁歷史收件](architecture/atc3/s91-plan.json)重播 88 筆新增線索，按 PMID 合併成 68 篇，少開 20 次重複報告。四篇缺摘要。加入十二個只差一位的名稱及出版警示後，[共回查 86 篇](architecture/atc3/s91-screen.json)，75 篇有判讀、6 篇暫停、5 篇缺摘要。[四個既有筆記](architecture/atc3/s91-carry.json)來源不變，其餘八個名稱須重讀。仍為 300/459。
+
+[分析內標提示](architecture/atc3/s91-assays.json)按每篇各個藥名查找直接相連的角色詞，保留原摘要 SHA-256 和字元起訖位置（從零起算，不含結尾）。[12227192](https://pubmed.ncbi.nlm.nih.gov/12227192/) 以 metronidazole 為內標，[12602792](https://pubmed.ncbi.nlm.nih.gov/12602792/) 則反向。另三篇為 17520832、20166437、26577375。辨認 I.S. 與原文拼字 standared，單獨的 is 不觸發。沒有提示仍須查實給藥，有提示時也須檢查是否另有給藥組。保留所有線索及出版狀態。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_reading_batch.py "$d/sweep-114-s88b.json" "$d/sweep-114-s90b.json" "$d/reading-changes-s90b.json" .cache/atc3 --assay-roles "$d/s91-plan-preflight.json"
+python scripts/atc3_reading_review.py "$d/triage-114-s90b.json" --cache .cache/atc3 --changes "$d/reading-changes-s90b.json" --preflight "$d/s91-follow-preflight.json" --notes "$d/s91-notes.json"
+```
+
+[24624274](https://pubmed.ncbi.nlm.nih.gov/24624274/) 的摘要提到末劑 rocuronium 後 40 分鐘內 TOF 比值恢復至 0.9 以上。[PMC3948443](https://pmc.ncbi.nlm.nih.gov/articles/PMC3948443/) 同一病例兩次手術中，第一次用了逆轉藥，約 55 分鐘時維持在 0.9 以上，第二次是 22 分 30 秒。首次達標與維持不能互換，缺獨立對照。不能從這一病例推定口服 dantrolene 對肌鬆時間沒有影響。另四篇 reserpine 文獻 1142626、4628678、603983、6493145 缺摘要，回查未取得正文，保留題名和追查步驟。
