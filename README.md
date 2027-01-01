@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Audit all 283 papers](docs/atc3.md#t87). Full-text checks, preliminary screens and a retraction are tracked separately. The three-partner threshold remains at 316/459.
+
 [Find studies without a trial tag](docs/atc3.md#t86). Reconcile every new PMID, then record full-text reviews, abstract screens, holds and remaining work separately.
 
 [Read the four-arm somatropin and pioglitazone trial](docs/atc3.md#t85b). Keep the week 40 CT result separate from testing after washout. Of 459 slots, 337 have at least one partner and 316 have three or more.

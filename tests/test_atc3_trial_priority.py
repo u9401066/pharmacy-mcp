@@ -317,3 +317,44 @@ def test_t86_stale_and_held_abstracts_cannot_be_marked_screened():
     path = D / "t86-notes.json"
     with pytest.raises(ValueError, match="overlapping"):
         M["merge_reviews"]([path, path])
+
+
+def test_t87_screen_accounts_for_each_remaining_paper_without_credit():
+    remaining = set(read(D / "t86-screen.json")["abstract_progress"]["pending"])
+    full = read(D / "t87-sources.json")
+    papers = set(full["records"])
+    abstracts = read(D / "t87-notes.json")
+    assert papers.isdisjoint(abstracts)
+    assert papers | abstracts.keys() == remaining
+    assert len(papers) == 7 and "41195213" in papers
+    assert "Orgalutran" in full["records"]["36292058"]["limit"]
+    assert not full["credit"] and not full["clinical_transfer"]
+    final = read(D / "t87-screen.json")
+    progress = final["abstract_progress"]
+    assert not progress["pending"] and not progress["credit"]
+    assert len(progress["screened"]) == 261
+    assert len(final["groups"]["fulltext_review"]) == 21
+    assert final["groups"]["hold"] == ["33732976"]
+    assert set(progress["screened"]).isdisjoint(final["groups"]["fulltext_review"])
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["report"](
+                Path(base),
+                D / "sweep-114-t82b.json",
+                D / "t82b-status.json",
+                D / "t84-receipts.json",
+                D / "t86-methods.json",
+                "t84",
+                D / "t84-notes.json",
+                additional_notes=[D / "t85-notes.json", D / "t87-full.json"],
+                additional_receipt=[D / "t83-receipts.json"],
+                all_novel=True,
+                check_registrations=True,
+                abstract_notes=[
+                    D / "t86-notes.json",
+                    D / "t86-species.json",
+                    D / "t87-notes.json",
+                ],
+            )
+            == final
+        )

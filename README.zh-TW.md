@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[核對 283 篇去向](docs/atc3.md#t87)。可追台灣 Turner 症候群用藥及製劑疑點。三位夥伴達標率維持 316/459。
+
 [補查沒有試驗標籤的研究](docs/atc3.md#t86)。逐一核對新 PMID，分開全文核讀、摘要初篩、隔離與待查。
 
 [查 somatropin 與 pioglitazone 四組試驗](docs/atc3.md#t85b)。第 40 週 CT 結果與停藥洗除後檢測分開呈現。459 席有 337 席至少一位夥伴，316 席至少三位。

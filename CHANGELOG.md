@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Reconcile 197 pending records](docs/atc3.md#t87) with seven source checks and 190 preliminary screens. Preserve mixed exposures and uncertain product names without adding graph edges.
+
 - [Extend abstract prioritization beyond trial tags](docs/atc3.md#t86). Check incremental screening against PMCID and abstract hashes. Retain missing tags and quarantine retractions.
 
 - [Bind two single-agent arms, combination and placebo to the CT outcome](docs/atc3.md#t85b) in evidence 2027.1.1.89. Verify nested XML headings and US product identifiers.

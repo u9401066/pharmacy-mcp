@@ -4665,3 +4665,16 @@ c=.cache/atc3
 d=docs/architecture/atc3
 python scripts/atc3_trial_priority.py "$c" "$d/sweep-114-t82b.json" "$d/t82b-status.json" "$d/t84-receipts.json" "$d/t86-methods.json" "$d/t84-notes.json" --prefix t84 --additional-receipt "$d/t83-receipts.json" --all-novel --check-registrations --additional-notes "$d/t85-notes.json" --abstract-notes "$d/t86-notes.json" --abstract-notes "$d/t86-species.json"
 ```
+
+## t87
+
+[逐篇對帳](architecture/atc3/t87-screen.json)涵蓋 t86 待查的 197 篇。新增 [7 篇全文相關段落](architecture/atc3/t87-sources.json)及 [190 篇題名及摘要線索初篩](architecture/atc3/t87-notes.json)。總計 21 篇核讀正文、261 篇初篩、1 篇撤稿隔離。待初篩清零只表示已分流。仍須依各篇下一步調查，不能推論無交互作用。無新增計分，仍為 [316/459](architecture/atc3/progress-114-t85b.json)。
+
+| 原始研究 | 本次查證 | 停止條件 |
+|---|---|---|
+| [台灣 Turner 症候群](https://pmc.ncbi.nlm.nih.gov/articles/PMC12582916/) | 第 21、22、79 段列三種 rhGH 品牌及口服 estradiol valerate，平均 15.1 歲開始雌激素治療。 | 分組依染色體，調量紀錄不完整。不可併入 ethinyl estradiol 研究。 |
+| [兒童生長回顧](https://pmc.ncbi.nlm.nih.gov/articles/PMC5348856/) | 第 17 段單用 GH 和加 triptorelin 身高增加 4.21 與 3.55 cm，P＝0.16。 | 缺 triptorelin 單用臂，無法排除療程與青春期混雜。 |
+| [卵巢刺激](https://pmc.ncbi.nlm.nih.gov/articles/PMC9600645/) | 第 11 段在同一成分下列出 Cetrotide 與 Orgalutran。 | 需查各品牌對應成分及實際用藥，不自行改正文。 |
+| [透析患者](https://pmc.ncbi.nlm.nih.gov/articles/PMC13602310/) | 不同 ESA 均換成 Mircera 等效量，起用 GLP-1RA 者也不只一種藥。 | 不可用換算單位認定產品，亦不能用最常見的成分代表全組。 |
+
+重播時以 [t84b](#t84b) 的正文命令改用 `--source-notes "$d/t87-full.json"`，移除 `--reading-pages` 及其參數。再於 [t86](#t86) 的指令尾端加上 `--additional-notes "$d/t87-full.json" --abstract-notes "$d/t87-notes.json"`。核對完整來源雜湊和互斥分組。無相同快取時只可離線查檔，不宣稱重取相符。
