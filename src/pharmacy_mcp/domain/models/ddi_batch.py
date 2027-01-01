@@ -238,7 +238,29 @@ class ComponentControls(StrictRecord):
     ]
 
 
+class RatioInterval(StrictRecord):
+    """Reported combination / control geometric mean ratio. No equivalence inference."""
+
+    level: Literal[90, 95]
+    estimate: float = Field(strict=True, gt=0)
+    lower: float = Field(strict=True, gt=0)
+    upper: float = Field(strict=True, gt=0)
+    includes_unity: bool = Field(strict=True)
+    claimed_significant: bool = Field(strict=True)
+
+    @model_validator(mode="after")
+    def check_bounds(self) -> Self:
+        if not self.lower <= self.estimate <= self.upper or (
+            self.includes_unity != (self.lower <= 1 <= self.upper)
+        ):
+            raise ValueError("Check ratio interval and null value")
+        return self
+
+
 class Finding(StrictRecord):
+    ratio_intervals: dict[Literal["auc", "cmax"], RatioInterval] | None = Field(
+        default=None, min_length=1
+    )
     component_controls: ComponentControls | None = None
     isobole: Literal["additive", "synergistic"] | None = None
     matched_monotherapy_mg: (
@@ -731,6 +753,43 @@ class EvidenceBatch(StrictRecord):
                 paper = self.papers.get(f.pmid)
                 if f.pmid not in hits or not paper or paper.pmid != f.pmid:
                     raise ValueError("Finding has no retrieved article")
+                if f.pmid == "29552066" and (
+                    decision.pair != ("tinidazole", "norfloxacin")
+                    or paper.abstract_sha256
+                    != "6d57bd14e1cc895ba49632c3bc1b3d08c68cc271e0136899e1e7c4d917f6357b"
+                    or f.locator != "abstract"
+                    or {
+                        k: (
+                            v.level,
+                            v.estimate,
+                            v.lower,
+                            v.upper,
+                            v.claimed_significant,
+                        )
+                        for k, v in (f.ratio_intervals or {}).items()
+                    }
+                    != {
+                        "auc": (90, 1.197, 0.941, 1.522, True),
+                        "cmax": (90, 1.087, 0.807, 1.463, True),
+                    }
+                ):
+                    raise ValueError("Check norfloxacin source ratios")
+                if f.ratio_intervals:
+                    if f.design not in {"human_pk", "human_pk_pd"}:
+                        raise ValueError("PK ratio requires a human PK study")
+                    if any(
+                        v.includes_unity and v.claimed_significant
+                        for v in f.ratio_intervals.values()
+                    ) and (
+                        f.direction != "reported"
+                        or f.pathways
+                        or not decision.signal
+                        or decision.signal.kind != "source_discrepancy"
+                        or f.pmid not in decision.signal.contexts
+                        or not decision.follow_up
+                        or decision.follow_up.scope != "signal"
+                    ):
+                        raise ValueError("Review significance claim and ratio interval")
                 if f.isobole or f.pmid == "9849281":
                     expected = {
                         "mivacurium": "synergistic",

@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add six original studies](docs/atc3.md#s90b) and check reported PK intervals against the authors’ interpretation. Hold two more pairs and separate eye suspensions from injectable products. Evidence 2027.1.1.49.
+
 - [Flag unchanged source notes for verification](docs/atc3.md#s89). Recheck 57 new leads and eleven one-partner gaps. Keep the norfloxacin exposure intervals and the authors’ interpretation together for follow-up.
 
 - [Add ten studies and nine pairs](docs/atc3.md#s88b), reaching 299 of 459 ranked slots. Keep trial allocation, safety follow-up, infection episodes and survivor analyses separate. Exclude two retracted reports. Evidence 2027.1.1.48.

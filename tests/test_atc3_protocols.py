@@ -97,6 +97,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s84b", "s82b", 314, 297, 190, 1138),
         ("s86b", "s84b", 316, 298, 190, 1145),
         ("s88b", "s86b", 321, 299, 191, 1155),
+        ("s90b", "s88b", 321, 300, 192, 1161),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -758,3 +759,38 @@ def test_s88_alfacalcidol_no_product_transfer_and_retractions_are_blocked():
             gate["check_selection"](
                 report, {"searches": item["current"], "findings": [{"pmid": pid}]}
             )
+
+
+def test_s90_product_limits_and_disputed_denominators():
+    p = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    read = p["read"]
+    d = M["DATA"]
+    patch, index, review = p["locations"]("s90b")
+    evidence = read(patch)["evidence"]
+    assert evidence["PREDNISOLONE ACETATE"]["after"] == {
+        "bromfenac": ["32590482"],
+        "nepafenac": ["31801388"],
+        "diclofenac sodium": ["14609909"],
+    }
+    assert evidence["TINIDAZOLE"]["held"] == {"norfloxacin": ["29552066"]}
+    assert evidence["PERMETHRIN"]["held"] == {"co-trimoxazole": ["11230611"]}
+    assert set(evidence["PERMETHRIN"]["after"]) == {"albendazole", "ivermectin"}
+    assert evidence["PILOCARPINE HCL"]["after"]["fentanyl"] == ["26706627"]
+    eye = read(index)["records"]["S01B-3"]
+    assert eye["form"] == "點眼懸液劑"
+    assert (
+        eye["captures"][0]["sha256"]
+        == read(d / "s84-follow-up.json")["capture"]["sha256"]
+    )
+    assert read(review)["seats"]["S01B-3"]["pairs"] == {}
+    assert read(index)["records"]["N01A-1"]["permit"] is None
+    for path, tag in (
+        (d / "s90-preflight.json", "s90a"),
+        (d / "s90-archive-preflight.json", "s90b"),
+    ):
+        packet = read(ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-{tag}.json")
+        for decision in packet["decisions"]:
+            gate["check_selection"](read(path), decision)
+        if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+            gate["replay"](Path(folder), path)

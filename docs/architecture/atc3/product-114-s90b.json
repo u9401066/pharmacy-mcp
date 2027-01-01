@@ -1,0 +1,75 @@
+{
+  "patch_sha256": "76c8e7f0f06de2b214ffb386b382bb0118434010d39898d734074f6ce445c5b4",
+  "snapshot": "75efa9f5090273f98a63e6df1435b1a686795e0847915bb5fd4d5501145f7696",
+  "records": {
+    "N01A-1": {
+      "name": "FENTANYL",
+      "code": "AC44332229",
+      "ingredient": "FENTANYL (CITRATE) .05 MG/ML",
+      "form": "注射劑",
+      "identity": "permit_not_unique",
+      "permit": null,
+      "captures": []
+    },
+    "P02C-1": {
+      "name": "IVERMECTIN",
+      "code": "BC27134100",
+      "ingredient": "IVERMECTIN 3 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛部藥輸字第027134號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第027134號",
+          "sha256": "e6117f09772d92026b37f4f80be17ae9adf472c39bdf5ea87950e9ffb6e0d2be",
+          "observed": "2026-12-31T18:58:12.801937+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E9%83%A8%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC027134%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "3049ad89bdebc5b6c31fea99371d0423e3ea3df5be29dccaf77b46693ad44fb6",
+            "3": "8c0e78c01e202a6db041a48d66bf4ed2687f1dc1484fea017d476a059349cf05",
+            "7": "6c55edeee1685e6e1c6224938eedf34138203d8db80eefac9933408b08418406",
+            "11": "ce3b136f2d6b1ddfe8bf0a0a8fdd32b1dfe4b81c6222c15d614144a145dfc22e"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "S01B-3": {
+      "name": "PREDNISOLONE ACETATE",
+      "code": "BC18654421",
+      "ingredient": "PREDNISOLONE ACETATE 10 MG/ML",
+      "form": "點眼懸液劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第018654號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第018654號",
+          "sha256": "52dca003c9047cc9912bb6c06f2ef2bc9f2c6f441130b572231ae817dce674e6",
+          "observed": "2027-01-01T12:28:25.711304+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC018654%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "120662b99da14b5ecfd17338b12084a5ec9714ac135ce8b9a7ec319dc796ad5d",
+            "3": "75b7b68d991839d3310bdcad15b5d9441774a8ad49c283c504144da73ef154c5",
+            "7": "fdf940d834ec549f971afaab6307a5c074cd8c8c0006b9e38f93ee34de862e03",
+            "11": "0e926b9ad9c0547c281dfa8a9b304090235fce272a92662562e2492851a0400e"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

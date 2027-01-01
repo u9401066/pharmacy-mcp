@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s88b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s90b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1236 and result["counts"] == {"endpoint": 9, "signal": 53}
+    assert result["pairs"] == 1242 and result["counts"] == {"endpoint": 9, "signal": 55}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 53,
+        "search_history": 55,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -4517,3 +4517,49 @@ def test_s88_preserves_trial_denominators_and_separate_monotherapy_cohorts():
         == values["analyzed"]
         == 86
     )
+
+
+@pytest.mark.parametrize(
+    "error",
+    ["bounds", "null", "endpoint", "significance", "direction", "signal", "follow_up"],
+)
+def test_s90_unresolved_ratios_cannot_be_promoted(error):
+    raw = json.loads(read_batch("ddi_batches/20270101-s90b.json"))
+    decision = next(d for d in raw["decisions"] if "norfloxacin" in d["pair"])
+    finding = decision["findings"][0]
+    values = finding["ratio_intervals"]
+    if error == "bounds":
+        values["auc"]["lower"] = 1.5
+    elif error == "null":
+        values["cmax"]["includes_unity"] = False
+    elif error == "endpoint":
+        del values["cmax"]
+    elif error == "significance":
+        values["auc"]["claimed_significant"] = False
+    elif error == "direction":
+        finding["direction"] = "increased"
+    else:
+        del decision[error]
+    with pytest.raises(ValueError, match="ratio"):
+        EvidenceBatch.model_validate(raw)
+
+
+@pytest.mark.asyncio
+async def test_s90_agent_surfaces_interval_discrepancy_and_joint_controls():
+    harness = PharmacyHarness()
+    for name, partner in (("tinidazole", "norfloxacin"), ("norfloxacin", "tinidazole")):
+        reply = await harness.query(
+            name, intent="interaction", context={"partner": partner}
+        )
+        data = reply.data["provider_results"]["ddi-evidence"]
+        assert reply.status == "partial" and data["uncertainty"] == "unresolved"
+        (claim,) = data["claims"]
+        assert claim["signals"][0]["kind"] == "source_discrepancy"
+        (study,) = claim["studies"]
+        assert study["direction"] == "reported" and study["pmid"] == "29552066"
+        assert all(
+            r["includes_unity"] and r["claimed_significant"]
+            for r in study["ratio_intervals"].values()
+        )
+    assert lookup("permethrin", partner="fusidic acid")["resolution"] == "add_on_only"
+    assert lookup("permethrin", partner="ivermectin")["claims"][0]["joint_response"]

@@ -1,0 +1,365 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s90a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s90-pred": {
+      "query": "(prednisolone-acetate[tiab]) AND (combination[tiab] OR combined[tiab] OR additi*[tiab] OR concomitant*[tiab] OR plus[tiab]) AND (placebo[tiab] OR arms[tiab] OR CCT[tiab] OR corneal[tiab] OR edema[tiab] OR thickness[tiab] OR hyperemia[tiab] OR irritation[tiab] OR pain[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "31801388",
+        "38582155",
+        "24917273",
+        "31517723",
+        "32764861",
+        "32590482",
+        "35692541",
+        "36573765",
+        "18599019",
+        "39089352",
+        "18820657",
+        "11054327",
+        "21386913",
+        "19845100",
+        "41239063",
+        "32318400",
+        "31276821",
+        "34085024",
+        "28115874",
+        "12810426",
+        "14689873",
+        "37769173",
+        "35128163",
+        "12663005",
+        "8575188",
+        "23536419",
+        "16633040",
+        "15180141",
+        "12777034",
+        "8375037",
+        "40630265",
+        "18939344",
+        "33344188",
+        "26215551",
+        "33149542",
+        "18408839",
+        "40678735",
+        "40852560",
+        "31191042",
+        "23778476",
+        "7950119",
+        "36490380",
+        "40248181",
+        "17039302",
+        "30620140",
+        "18165210",
+        "32865037",
+        "21772987",
+        "40103696",
+        "14609909",
+        "25279778",
+        "39183446",
+        "16083539",
+        "19730097",
+        "32352250"
+      ],
+      "total": 94,
+      "warnings": []
+    },
+    "s90-pil-3": {
+      "query": "(pilocarpine-hcl[tiab] OR pilocarpine-hydrochloride[tiab]) AND (antagonis*[tiab] OR reversal[tiab] OR prevention[tiab] OR effect[tiab] OR sweat[tiab] OR salivary[tiab] OR response[tiab] OR block*[tiab]) AND (normal[tiab] OR patients[tiab] OR subjects[tiab] OR volunteers[tiab] OR trial[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "8326972",
+        "35238902",
+        "17000452",
+        "25211300",
+        "17256309",
+        "15122121",
+        "20517630",
+        "27347646",
+        "9467349",
+        "820317",
+        "2043017",
+        "16564804",
+        "16007285",
+        "19902243",
+        "31758508",
+        "26706627",
+        "7852133",
+        "9646502",
+        "18265941",
+        "9086444",
+        "8524578",
+        "17310130",
+        "1342582",
+        "27767109",
+        "32581160",
+        "3476633",
+        "10509848",
+        "11041775",
+        "10981801",
+        "30611598",
+        "8109215",
+        "8808224",
+        "16700739",
+        "10388393",
+        "9927101",
+        "17334001",
+        "8699911",
+        "8501499",
+        "8936515",
+        "367431",
+        "6527506",
+        "678176",
+        "7916025",
+        "40880143",
+        "12742840",
+        "7352857",
+        "3242574",
+        "40882919",
+        "9120802",
+        "7825420",
+        "29507747",
+        "39606177",
+        "7049133",
+        "37775445",
+        "23937662"
+      ],
+      "total": 68,
+      "warnings": []
+    },
+    "s90-perc": {
+      "query": "(permethrin[tiab]) AND (scabies[tiab] OR pediculosis[tiab] OR capitis[tiab]) AND (coadminist*[tiab] OR co-administ*[tiab] OR combination*[tiab] OR concomitant*[tiab] OR concurrent*[tiab] OR combined[tiab] OR plus[tiab] OR additi*[tiab] OR interaction*[tiab] OR adjunct*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "33118775",
+        "41219692",
+        "42090793",
+        "35436399",
+        "36097258",
+        "35176310",
+        "32578330",
+        "28472570",
+        "30819115",
+        "19309428",
+        "14680109",
+        "36879685",
+        "17483659",
+        "22336283",
+        "37823855",
+        "19936297",
+        "32920581",
+        "40731034",
+        "35797300",
+        "10194754",
+        "34430105",
+        "43244615",
+        "34758017",
+        "32383305",
+        "36142878",
+        "12378748",
+        "42200388",
+        "25526004",
+        "9475695",
+        "36936186",
+        "32351804",
+        "42802265",
+        "30223985",
+        "31208292",
+        "32546206",
+        "41808596",
+        "40401877",
+        "42520822",
+        "18947873",
+        "21750308",
+        "11220236",
+        "31251702",
+        "37356045",
+        "26404913",
+        "19580574",
+        "36444410",
+        "41901640",
+        "34263086",
+        "10583180",
+        "2430269",
+        "39770375",
+        "30677831",
+        "34856913",
+        "39269769",
+        "2519687"
+      ],
+      "total": 114,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "14609909": {
+      "pmid": "14609909",
+      "title": "Prevention of corticosteroid-induced intraocular pressure elevation using ISV-205.",
+      "year": "2003",
+      "doi": "10.1001/archopht.121.11.1543",
+      "abstract_sha256": "f3f092ab500669b774ec1552ce65963cbdf8dcea32bc4a1e1ed3c2e0923b7bc1"
+    },
+    "26706627": {
+      "pmid": "26706627",
+      "title": "The Influence of Low Salivary Flow Rates on the Absorption of a Sublingual Fentanyl Citrate Formulation for Breakthrough Cancer Pain.",
+      "year": "2016",
+      "doi": "10.1016/j.jpainsymman.2015.11.018",
+      "abstract_sha256": "142a3d39cfaa5c1a3f9cad29ee19815ef51d71200d1d4a2c0c1bb72788d4fe46"
+    },
+    "35797300": {
+      "pmid": "35797300",
+      "title": "Efficacy of 5% permethrin-2% fusidic acid cream compared to 5% permethrin-placebo in the treatment of impetiginized scabies.",
+      "year": "2022",
+      "doi": "10.3855/jidc.15205",
+      "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "diclofenac sodium",
+        "prednisolone acetate"
+      ],
+      "searches": [
+        "s90-pred"
+      ],
+      "findings": [
+        {
+          "pmid": "14609909",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "maximum corticosteroid-induced intraocular pressure rise with 0.06% ISV-205 vs vehicle",
+          "direction": "decreased",
+          "observation": "眼壓最高增幅平均值與標準差，載體 7.3±6.5、0.06% ISV-205 4.9±4.6、0.1% 5.9±4.9 mmHg。僅 0.06% 對載體報 P=0.02。因高眼壓退出依序 8/46、1/45、3/45。升幅至少 10 mmHg 另報載體 12/43 對低濃度 3/42。",
+          "pathways": [],
+          "measurements": {
+            "n": 136.0,
+            "weeks": 6.0,
+            "steroid_pct": 1.0,
+            "vehicle_peak_rise_mmhg": 7.3,
+            "low_peak_rise_mmhg": 4.9,
+            "high_peak_rise_mmhg": 5.9,
+            "low_vs_vehicle_p": 0.02,
+            "vehicle_withdrawal": 8.0,
+            "vehicle_n": 46.0,
+            "low_withdrawal": 1.0,
+            "low_n": 45.0,
+            "high_withdrawal": 3.0,
+            "high_n": 45.0,
+            "threshold_mmhg": 10.0,
+            "vehicle_responders": 12.0,
+            "vehicle_assessed": 43.0,
+            "low_responders": 3.0,
+            "low_assessed": 42.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pilocarpine hcl",
+        "fentanyl"
+      ],
+      "searches": [
+        "s90-pil-3"
+      ],
+      "findings": [
+        {
+          "pmid": "26706627",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "sublingual fentanyl Tmax Cmax early and last AUC with salivary stimulation vs no pretreatment",
+          "direction": "mixed",
+          "observation": "9 人三期。未預處理時 Tmax 較長、Cmax、AUC0–30 與 AUClast 較低。給 pilocarpine hydrochloride 與先濕潤口腔兩期的指標相似。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "periods": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fusidic acid",
+        "permethrin"
+      ],
+      "searches": [
+        "s90-perc"
+      ],
+      "findings": [
+        {
+          "pmid": "35797300",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "reported treatment efficacy at days seven and fourteen with topical antibiotic added",
+          "direction": "increased",
+          "observation": "合用對加安慰劑，第七天 80% 對 35%，第十四天 95% 對 35%（RR 2.714，P≤0.001）。另有搔癢與痛覺量表，短暫癢或熱。",
+          "pathways": [],
+          "measurements": {
+            "n": 40.0,
+            "per_arm": 20.0,
+            "day7_combined_pct": 80.0,
+            "day7_control_pct": 35.0,
+            "day14_combined_pct": 95.0,
+            "day14_control_pct": 35.0,
+            "day14_rr": 2.714
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "diclofenac sodium",
+        "prednisolone acetate"
+      ],
+      "pmid": "14609909",
+      "endpoint": "maximum corticosteroid-induced intraocular pressure rise with 0.06% ISV-205 vs vehicle",
+      "locator": "abstract",
+      "source_sha256": "f3f092ab500669b774ec1552ce65963cbdf8dcea32bc4a1e1ed3c2e0923b7bc1",
+      "index_drug": "prednisolone acetate",
+      "measured_entity": "physiologic_response",
+      "population": "原發性開角型青光眼患者的一等親，隨機雙盲，眼用 prednisolone acetate 1% 合併載體或含 diclofenac sodium 的專用聚合物配方六週。",
+      "limits": "限定 0.06% 配方與此刺激反應。分母隨終點不同，未說明排除原因。查原表、劑量與載體，勿外推其他製劑、高濃度、治療青光眼或分子機制。"
+    },
+    {
+      "pair": [
+        "fentanyl",
+        "pilocarpine hcl"
+      ],
+      "pmid": "26706627",
+      "endpoint": "sublingual fentanyl Tmax Cmax early and last AUC with salivary stimulation vs no pretreatment",
+      "locator": "abstract",
+      "source_sha256": "142a3d39cfaa5c1a3f9cad29ee19815ef51d71200d1d4a2c0c1bb72788d4fe46",
+      "index_drug": "fentanyl",
+      "measured_entity": "parent",
+      "population": "唾液腺功能低下的癌症患者。依次未預處理、濕潤口腔、給促唾液藥，再給舌下 Abstral，以液相串聯質譜測 fentanyl。",
+      "limits": "摘要未列預處理途徑、劑量、效應值或檢定，固定期序可能混雜。查原表與唾液流量。不能確立等效、代謝機制、鎮痛效果或外推注射劑。"
+    },
+    {
+      "pair": [
+        "fusidic acid",
+        "permethrin"
+      ],
+      "pmid": "35797300",
+      "endpoint": "reported treatment efficacy at days seven and fourteen with topical antibiotic added",
+      "locator": "abstract",
+      "source_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+      "index_drug": "permethrin",
+      "measured_entity": "physiologic_response",
+      "population": "印尼兩間寄宿學校，合併膿痂化的疥瘡。雙盲隨機，兩組各 20 人外用 5% permethrin，加 2% fusidic acid 或安慰劑。",
+      "limits": "欠抗生素單用臂，須核療效判準與細菌培養。不能解釋為兩藥協同或一般疥瘡的結果。"
+    }
+  ]
+}

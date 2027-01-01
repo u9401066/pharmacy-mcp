@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s90b
+
+[300/459，仍差 114 席](../docs/atc3.md#s90b)。接續 s90b 的 progress、triage、sweep、status、product、本機 s90bresult.json 及 s90baudit.json。回查 88 筆閱讀增量和十二個僅差一位的名稱。用 s89-screen 核對異動，優先 24624274 的給藥、1142626 的試驗組、29552066 的檢定與 11230611 的複治分母。
+
 ## 2027-01-01 s89
 
 [完成 57 筆新增線索及十一項只差一位的複查](../docs/atc3.md#s89)。接續 s88b 圖譜、進度、sweep、status、triage、產品及 s89-screen。299/459，距 414 差 115。次批用 s87-arms 比對 s88b 收件，本機 .cache/atc3/s90-arms.json。先核對 permethrin 與 ivermectin（35686900）及複方 co-trimoxazole（11230611，定義疑義），29552066 做未解訊號，不計分。另追 1855277 酯型對照、19894330 單位及三組未取完的收件。

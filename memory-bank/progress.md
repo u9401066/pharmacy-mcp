@@ -1,5 +1,9 @@
 # Progress (Updated: 2027-01-01)
 
+## 2027-01-01 s90b
+
+[1,242 對、1,161 篇](../docs/atc3.md#s90b)。Prednisolone acetate 達三位，pilocarpine HCl、permethrin 各兩位。加藥與兩個新疑點未補席。補入點眼懸液及口服 ivermectin 途徑，fentanyl 例品仍無唯一藥證。
+
 ## 2027-01-01 s89
 
 [15 頁涵蓋 43 篇、57 筆新配對線索](../docs/atc3.md#s89)。含其他覆查共 67 篇，其中 63 篇有判讀、三篇保留警示、一篇缺摘要。新工具標出七筆可核對舊筆記及四個必須重讀的成分。未增加分子。

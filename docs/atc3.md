@@ -2790,3 +2790,21 @@ python scripts/atc3_reading_review.py "$d/triage-114-s88b.json" --cache .cache/a
 - [Norfloxacin 與 tinidazole](https://pmc.ncbi.nlm.nih.gov/articles/PMC5843319/) 的十二人交叉試驗，AUC 幾何平均比 1.197（90% CI 0.941–1.522）、Cmax 1.087（0.807–1.463）。作者稱兩者顯著增加，但兩區間都包含 1。原文預覽結果段確認區間，統計方法中段缺頁。待核原表、轉換尺度、檢定與預設等效界線，不能推論有顯著差異、等效或無風險。
 - [Permethrin 與 TMP/SMX](https://pubmed.ncbi.nlm.nih.gov/11230611/) 的兒童頭蝨研究對僅餘蟲卵的治療成功定義待查。兩項複方成分不可分別計數。另有[疥瘡四組試驗](https://pubmed.ncbi.nlm.nih.gov/35686900/)及[家庭自選療程](https://pubmed.ncbi.nlm.nih.gov/41219692/)，分開濃度、疾病與研究設計。
 - [Prednimustine](https://pubmed.ncbi.nlm.nih.gov/1855277/) 的酯劑與兩藥合用比較不足以建立 prednisolone 及 chlorambucil 的獨立交互作用。[另一篇動物研究](https://pubmed.ncbi.nlm.nih.gov/37873519/) 的 tinidazole 僅為分析內標，排除共同暴露。
+
+## s90b
+
+[健保固定名單](architecture/atc3/progress-114-s90b.json)由初始 10 經 299 到 **300/459（65.36%）** 有至少三位研究夥伴，距 414 差 114。至少一位仍為 321 席。原欄位一致且達三位 192 席。去重後 279/436 個名稱達三位，另列高風險 10/10。[剩餘 159 席](architecture/atc3/triage-114-s90b.json)有 12 席差一位、9 席差兩位、138 席尚無合格夥伴。241 份仿單收件，284 項對照中的 27 項來源差異仍未解。
+
+[42 組檢索](architecture/atc3/s90-receipts.json)共 1,492 筆、1,378 篇，550 篇曾出現。排除 thiamine 一頁未滿及 denosumab、reserpine 各一組搜尋詞警示，另擬查詢收件。[兩頁舊收件](architecture/atc3/s90-archive-preflight.json)重播 31 篇。兩批合計新增六對六篇。[閱讀差異](architecture/atc3/reading-changes-s90b.json)新增 88、移出 10，移出不代表核准或安全。全圖譜 1,242 對、1,161 篇，[待查](architecture/audits/ddi-20270101-actions-s90b.json)有 55 項訊號及 9 項終點問題。
+
+- [14609909](https://pubmed.ncbi.nlm.nih.gov/14609909/) 的 136 人眼壓刺激試驗讓 prednisolone acetate 達三位。只在 0.06% ISV-205 對載體報眼壓最高增幅差異。退出與反應者用不同分母。台灣 BC18654421 為 10 mg/mL 點眼懸液，仿單第七節 CYP3A 警示不足以支持該專用載體配對。Ketorolac 前批 16 與 18 的差異仍保留。
+- [26706627](https://pubmed.ncbi.nlm.nih.gov/26706627/) 是九人舌下 fentanyl 藥動研究。先濕潤口腔與先給 pilocarpine HCl 的數值相似，不能推定等效。AC44332229 為注射劑且藥證未唯一對應。
+- [35686900](https://pubmed.ncbi.nlm.nih.gov/35686900/) 的外用 permethrin 和口服 ivermectin 具雙單方對照，作者偏好合用，但檢定對象及分母待核。[35797300](https://pubmed.ncbi.nlm.nih.gov/35797300/) 加 fusidic acid 僅是加藥結果。[11230611](https://pubmed.ncbi.nlm.nih.gov/11230611/) 的頭蝨判準待核，TMP/SMX 整體暫停。
+- [29552066](https://pubmed.ncbi.nlm.nih.gov/29552066/) 的兩項比值用 `ratio_intervals` 保留區間、信賴水準、是否包含 1 和作者判讀。收錄時檢查正值、界限與點估計。宣稱顯著但區間含 1 時須保留原述、來源疑點及追查步驟，不自動判定論文有誤。兩個新增訊號不計入涵蓋。
+
+以 `{"query":"norfloxacin","intent":"interaction","context":{"partner":"tinidazole"}}` 或反向查詢核對未解原因。在開發環境重播產品與增量可用下列指令。
+
+```sh
+python scripts/atc3_product_evidence.py lookup BC18654421
+python scripts/atc3_product_evidence.py study-delta --batch s90b
+```

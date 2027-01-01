@@ -96,8 +96,9 @@ PREVIOUS = {
     "s84b": "s82b",
     "s86b": "s84b",
     "s88b": "s86b",
+    "s90b": "s88b",
 }
-LATEST = "s88b"
+LATEST = "s90b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -146,6 +147,7 @@ CAPTURE_DATES = {
     "s84b": "20270101",
     "s86b": "20270101",
     "s88b": "20270101",
+    "s90b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1305,6 +1307,7 @@ def screen_routes(row, product_route, partners, screen):
         "顆粒劑": "oral",
         "眼用液劑": "ophthalmic",
         "點眼液劑": "ophthalmic",
+        "點眼懸液劑": "ophthalmic",
         "軟膏劑": "topical",
         "乳膏劑": "topical",
         "外用凝膠劑": "topical",
@@ -1759,7 +1762,7 @@ def _extend_review(document, cache, batch, replay):
                 )
                 or (
                     case["route"] == "ophthalmic"
-                    and row["form"] not in {"點眼液劑", "眼用液劑"}
+                    and row["form"] not in {"點眼液劑", "眼用液劑", "點眼懸液劑"}
                 )
                 or (
                     not row["permit"]

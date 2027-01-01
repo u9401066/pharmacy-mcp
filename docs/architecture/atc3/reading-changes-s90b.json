@@ -1,0 +1,705 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "6748938d11906478f8199e8140e84019474ed592f040f9f4bc30ec67e399cdd2",
+  "from": "20270101-s88b",
+  "through": "20270101-s90b",
+  "patch_sha256": "76c8e7f0f06de2b214ffb386b382bb0118434010d39898d734074f6ce445c5b4",
+  "sources_added": [
+    "s90-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 88,
+    "removed": 10,
+    "reclassified": 0,
+    "unchanged": 1071
+  },
+  "changes": [
+    {
+      "pmid": "1142626",
+      "name": "RESERPINE",
+      "partner": "propranolol",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "11479410",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "12227192",
+      "name": "TINIDAZOLE",
+      "partner": "metronidazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "12602792",
+      "name": "TINIDAZOLE",
+      "partner": "metronidazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "12678152",
+      "name": "PREDNISOLONE ACETATE",
+      "partner": "fluorometholone",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "16308940",
+      "name": "TINIDAZOLE",
+      "partner": "ciprofloxacin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "1739629",
+      "name": "CHLORAMBUCIL",
+      "partner": "carboplatin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17520832",
+      "name": "AMBROXOL HYDROCHLORIDE",
+      "partner": "diphenhydramine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "17708711",
+      "name": "DENOSUMAB",
+      "partner": "alendronate",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "17855186",
+      "name": "TEICOPLANIN",
+      "partner": "ciprofloxacin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "17855186",
+      "name": "TEICOPLANIN",
+      "partner": "levofloxacin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "17995584",
+      "name": "CHLORAMBUCIL",
+      "partner": "mycophenolate mofetil",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "17995584",
+      "name": "CHLORAMBUCIL",
+      "partner": "prednisolone",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "18495508",
+      "name": "DENOSUMAB",
+      "partner": "alendronate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "18767928",
+      "name": "DENOSUMAB",
+      "partner": "alendronate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "18993009",
+      "name": "AMBROXOL HYDROCHLORIDE",
+      "partner": "azithromycin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "19048585",
+      "name": "CHLORAMBUCIL",
+      "partner": "azathioprine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "19048585",
+      "name": "CHLORAMBUCIL",
+      "partner": "cyclophosphamide",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "19048585",
+      "name": "CHLORAMBUCIL",
+      "partner": "mycophenolate mofetil",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "20166437",
+      "name": "TINIDAZOLE",
+      "partner": "tramadol",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "20222106",
+      "name": "DENOSUMAB",
+      "partner": "alendronate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "20639824",
+      "name": "PREDNISOLONE ACETATE",
+      "partner": "diclofenac",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "2207868",
+      "name": "PREDNISOLONE ACETATE",
+      "partner": "indomethacin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "2287773",
+      "name": "TINIDAZOLE",
+      "partner": "amikacin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "2287773",
+      "name": "TINIDAZOLE",
+      "partner": "ampicillin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23027506",
+      "name": "AMBROXOL HYDROCHLORIDE",
+      "partner": "amoxicillin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23238195",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "2328525",
+      "name": "PREDNISOLONE ACETATE",
+      "partner": "prednisolone",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "23338133",
+      "name": "PIRACETAM",
+      "partner": "levetiracetam",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "23392542",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "24061442",
+      "name": "TINIDAZOLE",
+      "partner": "norfloxacin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "24275677",
+      "name": "DENOSUMAB",
+      "partner": "alendronate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "24624274",
+      "name": "DANTROLENE",
+      "partner": "rocuronium",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "2472976",
+      "name": "LINDANE",
+      "partner": "permethrin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "2472976",
+      "name": "PERMETHRIN",
+      "partner": "lindane",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "25062336",
+      "name": "FLUOROMETHOLONE",
+      "partner": "prednisolone acetate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "25458341",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "25862428",
+      "name": "BISACODYL",
+      "partner": "ascorbic acid",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "26577375",
+      "name": "TINIDAZOLE",
+      "partner": "fexofenadine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "27588943",
+      "name": "BISACODYL",
+      "partner": "ascorbic acid",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "28652697",
+      "name": "FLUOROMETHOLONE",
+      "partner": "prednisolone acetate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "28764284",
+      "name": "BROMELAIN",
+      "partner": "diclofenac",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "28764284",
+      "name": "BROMELAIN",
+      "partner": "diclofenac sodium",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "2902317",
+      "name": "CHLORAMBUCIL",
+      "partner": "prednisolone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "29552066",
+      "name": "TINIDAZOLE",
+      "partner": "norfloxacin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "305808",
+      "name": "TINIDAZOLE",
+      "partner": "metronidazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31133144",
+      "name": "AZELAIC ACID",
+      "partner": "tranexamic acid",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "31320976",
+      "name": "AZELAIC ACID",
+      "partner": "tacrolimus",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "31320976",
+      "name": "AZELAIC ACID",
+      "partner": "tazarotene",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "31574170",
+      "name": "BISACODYL",
+      "partner": "ascorbic acid",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "31915511",
+      "name": "THIAMINE",
+      "partner": "folic acid",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "31915511",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "33174440",
+      "name": "TETRABENAZINE",
+      "partner": "dopamine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "33823725",
+      "name": "AZELAIC ACID",
+      "partner": "tranexamic acid",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "34006901",
+      "name": "THIAMINE",
+      "partner": "acetaminophen",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "34006901",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "34530172",
+      "name": "DENOSUMAB",
+      "partner": "alendronate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "35067660",
+      "name": "PREDNISOLONE ACETATE",
+      "partner": "dexamethasone",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "35127574",
+      "name": "PIRACETAM",
+      "partner": "levetiracetam",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "35686900",
+      "name": "PERMETHRIN",
+      "partner": "ivermectin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "35861908",
+      "name": "AZELAIC ACID",
+      "partner": "benzoyl peroxide",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "35861908",
+      "name": "AZELAIC ACID",
+      "partner": "isotretinoin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "36056753",
+      "name": "THIAMINE",
+      "partner": "valproate",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "36145329",
+      "name": "PIRACETAM",
+      "partner": "memantine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "36316649",
+      "name": "DENOSUMAB",
+      "partner": "aflibercept",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "36316649",
+      "name": "DENOSUMAB",
+      "partner": "bevacizumab",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "37213446",
+      "name": "AZELAIC ACID",
+      "partner": "tranexamic acid",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "37496546",
+      "name": "AZELAIC ACID",
+      "partner": "tranexamic acid",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "38477808",
+      "name": "DENOSUMAB",
+      "partner": "alendronate",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "38564400",
+      "name": "AZELAIC ACID",
+      "partner": "tranexamic acid",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "38709701",
+      "name": "AZELAIC ACID",
+      "partner": "tranexamic acid",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "39444646",
+      "name": "AZELAIC ACID",
+      "partner": "spironolactone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "41219692",
+      "name": "PERMETHRIN",
+      "partner": "ivermectin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "41365815",
+      "name": "AZELAIC ACID",
+      "partner": "clindamycin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "41365815",
+      "name": "AZELAIC ACID",
+      "partner": "isotretinoin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "41502969",
+      "name": "CROTAMITON",
+      "partner": "ivermectin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "41502969",
+      "name": "CROTAMITON",
+      "partner": "permethrin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "41502969",
+      "name": "PERMETHRIN",
+      "partner": "crotamiton",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42437851",
+      "name": "DENOSUMAB",
+      "partner": "zoledronic acid",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42609515",
+      "name": "AMBROXOL HYDROCHLORIDE",
+      "partner": "azithromycin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "42973340",
+      "name": "PIRACETAM",
+      "partner": "levetiracetam",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "4628678",
+      "name": "RESERPINE",
+      "partner": "hydrochlorothiazide",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "541526",
+      "name": "TINIDAZOLE",
+      "partner": "metronidazole",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "603983",
+      "name": "RESERPINE",
+      "partner": "propranolol",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "6366560",
+      "name": "CHLORAMBUCIL",
+      "partner": "methylprednisolone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "6493145",
+      "name": "DIHYDROERGOTOXINE",
+      "partner": "hydrochlorothiazide",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "6493145",
+      "name": "DIHYDROERGOTOXINE",
+      "partner": "reserpine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "6493145",
+      "name": "RESERPINE",
+      "partner": "dihydroergotoxine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "6493145",
+      "name": "RESERPINE",
+      "partner": "hydrochlorothiazide",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "6871072",
+      "name": "PLASMA PROTEIN",
+      "partner": "tinidazole",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "6871072",
+      "name": "TINIDAZOLE",
+      "partner": "plasma protein",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "7294765",
+      "name": "TINIDAZOLE",
+      "partner": "metronidazole",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "7301281",
+      "name": "CHLORAMBUCIL",
+      "partner": "prednisolone",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "8042384",
+      "name": "NICERGOLINE",
+      "partner": "pentoxifylline",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "8587257",
+      "name": "CHLORAMBUCIL",
+      "partner": "cyclophosphamide",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "8587257",
+      "name": "CHLORAMBUCIL",
+      "partner": "prednisolone",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "9756756",
+      "name": "TEICOPLANIN",
+      "partner": "ampicillin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "9756756",
+      "name": "TEICOPLANIN",
+      "partner": "gentamicin",
+      "before": null,
+      "after": "read_abstract_pair"
+    }
+  ]
+}

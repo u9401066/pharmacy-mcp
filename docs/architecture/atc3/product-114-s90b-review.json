@@ -1,0 +1,57 @@
+{
+  "index_sha256": "611fcc0f629539b4abfaf5d14fff979a69b73c6e5f2514e4a45a7d0253256388",
+  "prior_sha256": "815793bdf47f0a2c1bbe316d5ad3f0cc795284a3476401545405f216e9133827",
+  "seats": {
+    "S01B-3": {
+      "route": "ophthalmic",
+      "next_step": "仿單第 1、3 節為每毫升 10 mg 點眼懸液劑，結膜囊局部使用。第 7 節 CYP3A 抑制劑警示不能套入這些 NSAID。查研究用懸液、聚合物載體與劑量，另追 ketorolac 反應者分母。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "S01B-3": {
+      "code": "BC18654421",
+      "source_sha256s": [
+        "52dca003c9047cc9912bb6c06f2ef2bc9f2c6f441130b572231ae817dce674e6"
+      ],
+      "studies": {
+        "31801388": {
+          "route": "ophthalmic",
+          "basis": "白內障術後局部眼用 prednisolone acetate 10 mg/mL。"
+        },
+        "32590482": {
+          "route": "ophthalmic",
+          "basis": "術後 1% 點眼懸液，單用與合用的療程不同。"
+        },
+        "14609909": {
+          "route": "ophthalmic",
+          "basis": "眼用類固醇刺激試驗，合用眼用聚合物製劑或載體。"
+        }
+      }
+    },
+    "P02C-1": {
+      "code": "BC27134100",
+      "source_sha256s": [
+        "e6117f09772d92026b37f4f80be17ae9adf472c39bdf5ea87950e9ffb6e0d2be"
+      ],
+      "studies": {
+        "12803872": {
+          "route": "unknown",
+          "basis": "列 200 μg/kg，摘要未明示途徑。"
+        },
+        "17556628": {
+          "route": "unknown",
+          "basis": "三期單次交叉，摘要未明示途徑。"
+        },
+        "16271272": {
+          "route": "oral",
+          "basis": "固定口服 ivermectin 和 albendazole 背景另加 praziquantel。"
+        },
+        "35686900": {
+          "route": "oral",
+          "basis": "摘要合用組列口服 ivermectin 及外用 permethrin，未列口服製劑強度。"
+        }
+      }
+    }
+  }
+}
