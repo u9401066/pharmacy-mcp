@@ -1,0 +1,258 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t15b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t15-cis2": {
+      "query": "(cisatracurium[tiab]) AND (combination[tiab] OR pharmacodynam*[tiab] OR dose-response[tiab] OR pharmacokinetics[tiab] OR coadminist*[tiab] OR pretreatment[tiab]) AND (humans[tiab] OR volunteers[tiab] OR subjects[tiab] OR patients[tiab] OR healthy[tiab] OR children[tiab] OR adults[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh])) AND (free full text[sb])",
+      "observed": "2027-01-01",
+      "limit": 95,
+      "pmids": [
+        "31969113",
+        "41384106",
+        "27582302",
+        "31153360",
+        "22114771",
+        "41239230",
+        "22778886",
+        "36138726",
+        "32938386",
+        "32936790",
+        "10655927",
+        "31470813",
+        "20718983",
+        "25097735",
+        "29517695",
+        "8688259",
+        "33738034",
+        "27482310",
+        "32311965",
+        "31455295",
+        "23467941",
+        "36061400",
+        "35065599",
+        "9849281",
+        "17426802",
+        "34835518",
+        "21205623",
+        "35890192",
+        "28101342",
+        "8785138",
+        "10624642",
+        "22977750",
+        "17156221",
+        "23115682",
+        "24573971",
+        "9349062",
+        "17227819",
+        "37694022",
+        "40295922",
+        "37627844",
+        "24521394",
+        "23683446",
+        "36428361",
+        "17665078",
+        "28261559",
+        "19193948",
+        "41120139",
+        "32206357",
+        "42054415",
+        "40820133"
+      ],
+      "total": 50,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "40295922": {
+      "pmid": "40295922",
+      "title": "Effect of pretreatment with low-dose Esketamine on the Propofol requirements and the onset time of cisatracurium during the induction of general anesthesia: a prospective, randomized, double-blinded trial.",
+      "year": "2025",
+      "doi": "10.1186/s12871-025-03058-2",
+      "abstract_sha256": "bd85b554c423a819d4a91c4caa42eac628cf221bd7f0e08416b0c2d765912c64",
+      "pmcid": "PMC12036167",
+      "xml_sha256": "f02c72e7070006745c9b546e1d4a136a29c98e278395ab2da3701f3a8b5f547b"
+    },
+    "22977750": {
+      "pmid": "22977750",
+      "title": "Effects on Intubating Conditions of Pretreatment with Remifentanil before Administration of Cisatracurium.",
+      "year": "2012",
+      "doi": "10.4068/cmj.2012.48.2.96",
+      "abstract_sha256": "9a2d6bdef7af30c859cb1c68ac5e9fb4b51cd56d1524c156f65e2831a4722543",
+      "pmcid": "PMC3434798",
+      "xml_sha256": "903aa4bb6a0aab70e325588df906f352da3bc59743879f38465363f0ea0f01a1"
+    },
+    "24573971": {
+      "pmid": "24573971",
+      "title": "Cisatracurium pretreatment with tourniquet reduces propofol injection pain: a double-blind randomized controlled trial.",
+      "year": "2014",
+      "doi": "10.1177/0300060514522602",
+      "abstract_sha256": "b0860e18d3f20776b7db8df2019fe924d0afa9926fcf5e3ad5f38e04c2d16883"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "文字缺組別標示。",
+        "next_step": "核對圖三 B、正式試驗數據和組別順序。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "40295922": "結果列四個均值而僅列三個組名，且前導試驗均值不同。"
+        },
+        "variables": [
+          "group_assignment",
+          "onset_time",
+          "pilot_sample"
+        ],
+        "uncertainty": "可保留整體 P 值，無法可靠對應所有時間和組名。"
+      },
+      "pair": [
+        "esketamine",
+        "cisatracurium"
+      ],
+      "searches": [
+        "t15-cis2"
+      ],
+      "findings": [
+        {
+          "pmid": "40295922",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "onset time during index of consciousness guided propofol induction",
+          "direction": "no_significant_change",
+          "observation": "四組肌鬆起效時間整體差異未達顯著（P＝0.068）。摘要所述 propofol 需求變化取決於睫毛反射消失或 IoC 60 終點。",
+          "pathways": [],
+          "measurements": {
+            "n": 140.0,
+            "per_group": 35.0,
+            "onset_p": 0.068
+          },
+          "locator": "Results / Primary outcome / p[3]"
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "背景麻醉劑單位不同。",
+        "next_step": "查原始方案與勘誤，不換算給藥建議。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "22977750": "摘要中 propofol 為 2.0 μg/kg，正文方法段為 2.0 mg/kg。"
+        },
+        "variables": [
+          "unit",
+          "background_anesthesia",
+          "induction_dose"
+        ],
+        "uncertainty": "保留單位歧異，不據此選定劑量。"
+      },
+      "pair": [
+        "remifentanil",
+        "cisatracurium"
+      ],
+      "searches": [
+        "t15-cis2"
+      ],
+      "findings": [
+        {
+          "pmid": "22977750",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "intubating conditions at ninety seconds and neuromuscular onset",
+          "direction": "mixed",
+          "observation": "兩個預處理組插管評分均較低（P＜0.005，分數較低表示較佳），但三組肌鬆起效時間無顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 60.0,
+            "per_group": 20.0,
+            "assessment_s": 90.0,
+            "low_ug_kg": 0.5,
+            "high_ug_kg": 1.0
+          },
+          "locator": "RESULTS / 2. Intubating responses / p[1]"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "propofol"
+      ],
+      "searches": [
+        "t15-cis2"
+      ],
+      "findings": [
+        {
+          "pmid": "24573971",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "injection pain incidence and severity with venous occlusion",
+          "direction": "decreased",
+          "observation": "Cisatracurium 0.15 mg/kg 預處理後，注射疼痛發生率和嚴重度低於食鹽水或 0.03 mg/kg 組，和 lidocaine 組未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "per_group": 50.0,
+            "occlusion_s": 30.0,
+            "propofol_mg_kg": 0.5,
+            "high_mg_kg": 0.15,
+            "low_mg_kg": 0.03
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "cisatracurium",
+        "esketamine"
+      ],
+      "pmid": "40295922",
+      "endpoint": "onset time during index of consciousness guided propofol induction",
+      "locator": "Results / Primary outcome / p[3]",
+      "source_sha256": "f02c72e7070006745c9b546e1d4a136a29c98e278395ab2da3701f3a8b5f547b",
+      "index_drug": "cisatracurium",
+      "measured_entity": "physiologic_response",
+      "population": "140 人接受 propofol 誘導手術麻醉，每組 35 人。比較食鹽水與三個靜注 esketamine 劑量（0.1、0.3、0.5 mg/kg）。",
+      "limits": "結果段依序列 181±34、187±31、188±32、200±27 秒，但文字僅列三個劑量組，未指派各均值。不同麻醉深度指標與肌鬆起效時間不可互換。鹽型未核。"
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "remifentanil"
+      ],
+      "pmid": "22977750",
+      "endpoint": "intubating conditions at ninety seconds and neuromuscular onset",
+      "locator": "RESULTS / 2. Intubating responses / p[1]",
+      "source_sha256": "903aa4bb6a0aab70e325588df906f352da3bc59743879f38465363f0ea0f01a1",
+      "index_drug": "cisatracurium",
+      "measured_entity": "physiologic_response",
+      "population": "60 人隨機三組，每組 20 人，propofol 誘導後預給食鹽水或 remifentanil 0.5、1.0 μg/kg，給 cisatracurium 後 90 秒評估插管。",
+      "limits": "插管條件與神經肌肉阻斷起效為不同終點。摘要與方法的背景 propofol 劑量單位不一致，未核鹽型。"
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "propofol"
+      ],
+      "pmid": "24573971",
+      "endpoint": "injection pain incidence and severity with venous occlusion",
+      "locator": "abstract",
+      "source_sha256": "b0860e18d3f20776b7db8df2019fe924d0afa9926fcf5e3ad5f38e04c2d16883",
+      "index_drug": "propofol",
+      "measured_entity": "physiologic_response",
+      "population": "隨機四組，各 50 人。手背靜脈預處理並阻斷 30 秒後給 propofol，採四級疼痛評分。",
+      "limits": "未列各組絕對發生率，非肌鬆起效或藥物濃度終點。Lidocaine 是另一組，非共同用藥。未核鹽型及台灣產品。"
+    }
+  ]
+}

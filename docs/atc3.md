@@ -3297,3 +3297,20 @@ python scripts/atc3_reading_review.py "$d/triage-114-t13b.json" \
 ```
 
 七篇未取得正文。14048552、14345228、4595634 回傳存取提示，不能用成功狀態當全文。[35381679 的全文](https://pmc.ncbi.nlm.nih.gov/articles/PMC8980652/)可從病例與方法第 2 項及結果第 1 項核對。74 人回溯研究中，20 人單用 cyclosporine A，40 人加 stanozolol，14 人加 danazol。兩種雄性素分屬不同組，不能列為彼此的併用夥伴。保留首次缺摘要狀態和後續 XML 雜湊。其餘 11 篇仍待原刊，未增加涵蓋率。
+
+## t15b
+
+[37 頁收件](architecture/atc3/t15all-receipts.json)包含移除未辨識詞後的四頁重查。[比對](architecture/atc3/t15all-preflight.json)共 1,476 個 PMID，489 個曾收件，3 個隔離。[九頁缺筆或警示](architecture/atc3/t15-incomplete.json)未用於計分。[十項取文結果](architecture/atc3/t15-access.json)中，六項加入[研究圖譜](architecture/audits/ddi-20270101-t15b.json)。五項綁定 XML 結果段落，24573971 僅核摘要。
+
+| PMID | 研究條件與觀察 | 保留限制 |
+|---|---|---|
+| 25097735 | ephedrine 預處理後 cisatracurium 平均起效 151.2–155.4 秒，對照 224.6 秒 | 摘要另稱 70 秒，待核是否指時間差 |
+| 23115682 | ketamine 預處理組 84.9 秒，對照 112.7 秒 | 另兩組有分次給予肌鬆劑，須分開解讀 |
+| 40295922 | esketamine 試驗四組起效時間整體 P＝0.068 | 四個數值僅列三個組名，不依序分配 |
+| 22977750 | remifentanil 組插管條件改善，肌鬆起效差異未顯著 | 背景 propofol 單位在摘要與方法分別為 μg/kg 和 mg/kg |
+| 24573971 | 特定預處理條件下 propofol 注射疼痛較少 | 無絕對發生率，lidocaine 為另一組 |
+| 25729623 | 鼻噴 ciclesonide 加 levocetirizine 未見額外療效 | 方法同列三臂與四組，實列三組。一人用藥分派錯誤，分開療效與安全分析 |
+
+核對 [t15a](../src/pharmacy_mcp/data/ddi_batches/20270101-t15a.json)、[t15b](../src/pharmacy_mcp/data/ddi_batches/20270101-t15b.json) 及[逐項後續查核](architecture/audits/ddi-20270101-actions-t15b.json)。查 `cisatracurium besylate` 與 `remifentanil` 時，`formulation_lead.source_disputed` 為真，`resolution` 維持 `unknown`。查 `levocetirizine dihydrochloride` 與 `ciclesonide` 也保留此界線。研究提及 Xyzal，仍需核實相同地區和期間的製劑。四個新疑義均不能以模擬或常見劑量代替原始紀錄。
+
+[固定分母](architecture/atc3/progress-114-t15b.json)維持 307/459，距 414 差 107。N01A-2 有七位夥伴，BC22868238 仍缺唯一藥證。M03A-2、R06A-2 未增加指定鹽型夥伴。[閱讀差異](architecture/atc3/reading-changes-t15b.json)新增 32 筆。[1,238 篇圖譜文獻](architecture/atc3/t15b-status.json)均有收件，當次無出版標記。全圖譜 1,319 對保留 66 組未決訊號和九項待查終點。

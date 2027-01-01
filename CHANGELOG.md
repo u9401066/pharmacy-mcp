@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add six reports and six salt-specific reading leads](docs/atc3.md#t15b). Evidence 2027.1.1.62 preserves four additional discrepancies and separates injection pain, intubating conditions and onset time.
+
 - [Generate PubMed Search MCP requests from verified follow-up](docs/atc3.md#t14-access) while excluding prior attempts and holds. Retain a separate source record for each response.
 
 - [Locate ambiguous mentions in verified titles and abstracts](docs/atc3.md#t14). The optional reading hints retain both directions and all prior holds.

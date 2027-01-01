@@ -1,0 +1,360 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t15a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t15-cis2": {
+      "query": "(cisatracurium[tiab]) AND (combination[tiab] OR pharmacodynam*[tiab] OR dose-response[tiab] OR pharmacokinetics[tiab] OR coadminist*[tiab] OR pretreatment[tiab]) AND (humans[tiab] OR volunteers[tiab] OR subjects[tiab] OR patients[tiab] OR healthy[tiab] OR children[tiab] OR adults[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh])) AND (free full text[sb])",
+      "observed": "2027-01-01",
+      "limit": 95,
+      "pmids": [
+        "31969113",
+        "41384106",
+        "27582302",
+        "31153360",
+        "22114771",
+        "41239230",
+        "22778886",
+        "36138726",
+        "32938386",
+        "32936790",
+        "10655927",
+        "31470813",
+        "20718983",
+        "25097735",
+        "29517695",
+        "8688259",
+        "33738034",
+        "27482310",
+        "32311965",
+        "31455295",
+        "23467941",
+        "36061400",
+        "35065599",
+        "9849281",
+        "17426802",
+        "34835518",
+        "21205623",
+        "35890192",
+        "28101342",
+        "8785138",
+        "10624642",
+        "22977750",
+        "17156221",
+        "23115682",
+        "24573971",
+        "9349062",
+        "17227819",
+        "37694022",
+        "40295922",
+        "37627844",
+        "24521394",
+        "23683446",
+        "36428361",
+        "17665078",
+        "28261559",
+        "19193948",
+        "41120139",
+        "32206357",
+        "42054415",
+        "40820133"
+      ],
+      "total": 50,
+      "warnings": []
+    },
+    "t15-lep2": {
+      "query": "(levocetirizine[tiab]) AND (pharmacokinetic*[tiab] OR efficacy[tiab] OR pharmacodynamic*[tiab] OR combination[tiab] OR alone[tiab] OR monotherapy[tiab] OR interaction*[tiab] OR oral[tiab]) AND (humans[tiab] OR volunteers[tiab] OR subjects[tiab] OR patients[tiab] OR healthy[tiab] OR children[tiab] OR adults[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh])) AND (free full text[sb])",
+      "observed": "2027-01-01",
+      "limit": 95,
+      "pmids": [
+        "32419859",
+        "32196954",
+        "23282332",
+        "41209771",
+        "30658660",
+        "31490841",
+        "31439599",
+        "25785934",
+        "42182608",
+        "40601920",
+        "27298500",
+        "15963090",
+        "38276516",
+        "25729623",
+        "37628300",
+        "29507561",
+        "36947656",
+        "30745975",
+        "27779432",
+        "24307924",
+        "29723372",
+        "34195024",
+        "29532516",
+        "20606830",
+        "28752724",
+        "31342821",
+        "28656910",
+        "31360254",
+        "40961985",
+        "28511488",
+        "27536443",
+        "15606437",
+        "19761700",
+        "32502023",
+        "24427672",
+        "23282334",
+        "37928871",
+        "26379426",
+        "18360569",
+        "29945738",
+        "17614812",
+        "21346367",
+        "28066101",
+        "38482455",
+        "29395965",
+        "31695330",
+        "39569670",
+        "25126304",
+        "27536452",
+        "37942368",
+        "39622689",
+        "42436900",
+        "39119328",
+        "35221703",
+        "24281730",
+        "36212973",
+        "17365263",
+        "37067147",
+        "18973097",
+        "34942461",
+        "28979013",
+        "23441762",
+        "36452711",
+        "41724883",
+        "20066054",
+        "31183190",
+        "31763222",
+        "30376706",
+        "40486632",
+        "41909360",
+        "35283531",
+        "42457545",
+        "42495190",
+        "24472058",
+        "23001088",
+        "38572197",
+        "31806934",
+        "26120307"
+      ],
+      "total": 78,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "25097735": {
+      "pmid": "25097735",
+      "title": "The dose effect of ephedrine on the onset time and intubating conditions after cisatracurium administration.",
+      "year": "2014",
+      "doi": "10.4097/kjae.2014.67.1.26",
+      "abstract_sha256": "8bb053672906a1b8425d9fca678aa986be28be64aa95af525d7c03a95d98e6d3",
+      "pmcid": "PMC4121490",
+      "xml_sha256": "ef3652d8d304758efd8c661da0117d93883c1f78506ce8d5a85cdb44854e15ef"
+    },
+    "23115682": {
+      "pmid": "23115682",
+      "title": "The effect of low dose ketamine and priming of cisatracurium on the intubating condition and onset time of cisatracurium.",
+      "year": "2012",
+      "doi": "10.4097/kjae.2012.63.4.308",
+      "abstract_sha256": "f88c3c39424a0205619196993979391071980300be15c1a4092ee79a0ea59896",
+      "pmcid": "PMC3483488",
+      "xml_sha256": "51f10acf1d776bf5503dc0a19922bd41ce6e9884cc70dc671d915ae9eca1cc89"
+    },
+    "25729623": {
+      "pmid": "25729623",
+      "title": "Comparison of intranasal ciclesonide, oral levocetirizine, and combination treatment for allergic rhinitis.",
+      "year": "2015",
+      "doi": "10.4168/aair.2015.7.2.158",
+      "abstract_sha256": "db9952c538756f1f0957082b5ea42d7461f15947a08d70a7c95228b7cfc14237",
+      "pmcid": "PMC4341337",
+      "xml_sha256": "4e3cf1217003503ccc6ac1ccbe226b8840c1bbdb8c6a8a1d08f3ec15b217f73a"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "絕對時間與時間差的文字歧義。",
+        "next_step": "核實圖二、原始計時及作者更正，保留組別均值。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "25097735": "摘要另寫起效時間 70 秒，摘要及結果逐組列 151.2 至 155.4 秒，對照 224.6 秒。"
+        },
+        "variables": [
+          "onset_definition",
+          "absolute_time",
+          "time_difference"
+        ],
+        "uncertainty": "70 秒可能指縮短幅度，未核實。"
+      },
+      "pair": [
+        "ephedrine",
+        "cisatracurium"
+      ],
+      "searches": [
+        "t15-cis2"
+      ],
+      "findings": [
+        {
+          "pmid": "25097735",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "onset time by ephedrine pretreatment dose",
+          "direction": "decreased",
+          "observation": "預給 30、70、110 μg/kg 後的平均起效時間依序 155.4、152.6、151.2 秒，安慰劑 224.6 秒（P＜0.001）。高兩劑量組的插管條件另有改善。",
+          "pathways": [],
+          "measurements": {
+            "n": 140.0,
+            "per_group": 35.0,
+            "control_s": 224.6,
+            "ephedrine_30_s": 155.4,
+            "ephedrine_70_s": 152.6,
+            "ephedrine_110_s": 151.2
+          },
+          "locator": "Results / p[1]"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketamine",
+        "cisatracurium"
+      ],
+      "searches": [
+        "t15-cis2"
+      ],
+      "findings": [
+        {
+          "pmid": "23115682",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "single twitch onset time with and without cisatracurium priming",
+          "direction": "decreased",
+          "observation": "對照、預給部分肌鬆劑、ketamine、兩項並用的平均起效時間依序 112.7、91.4、84.9 和 76.4 秒。單用 ketamine 預處理比對照快，摘要報告 P＜0.008。",
+          "pathways": [],
+          "measurements": {
+            "n": 120.0,
+            "lead_min": 3.0,
+            "control_s": 112.7,
+            "priming_s": 91.4,
+            "ketamine_s": 84.9,
+            "both_s": 76.4
+          },
+          "locator": "Results / p[1-3]"
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "方法段列組數不一致。",
+        "next_step": "比對 NCT01430260、分派紀錄與分析集。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "25729623": "方法段稱三臂，又寫四組，實列 88、89、83 人。安全性分析依實際用藥為 89、88、83 人。"
+        },
+        "variables": [
+          "arm_count",
+          "allocation_error",
+          "analysis_set"
+        ],
+        "uncertainty": "分派人數和實際給藥人數須區分，第四組未核。"
+      },
+      "pair": [
+        "levocetirizine",
+        "ciclesonide"
+      ],
+      "searches": [
+        "t15-lep2"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "levocetirizine": "5 mg 每日",
+              "ciclesonide": "鼻噴 200 μg 每日"
+            },
+            "combination": "相同兩劑量共同給予",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "25729623",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "added benefit on nasal symptoms after two weeks versus ciclesonide alone",
+          "direction": "reported",
+          "observation": "作者報告合用相較單用 ciclesonide 未見額外療效。單用 ciclesonide 較單用 levocetirizine 的鼻症狀改善不等於兩藥交互作用。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 260.0,
+            "efficacy_n": 258.0,
+            "weeks": 2.0,
+            "levocetirizine_mg": 5.0,
+            "ciclesonide_ug": 200.0
+          },
+          "locator": "RESULTS / Efficacy / p[1]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "cisatracurium",
+        "ephedrine"
+      ],
+      "pmid": "25097735",
+      "endpoint": "onset time by ephedrine pretreatment dose",
+      "locator": "Results / p[1]",
+      "source_sha256": "ef3652d8d304758efd8c661da0117d93883c1f78506ce8d5a85cdb44854e15ef",
+      "index_drug": "cisatracurium",
+      "measured_entity": "physiologic_response",
+      "population": "140 名成人，隨機雙盲，每組 35 人。麻醉誘導前 30 秒預給 ephedrine 或生理食鹽水，cisatracurium 0.15 mg/kg。",
+      "limits": "摘要另有 70 秒的起效時間敘述，和逐組均值不符。未核實鹽型。不同劑量組共用對照，不換算成建議劑量。"
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "ketamine"
+      ],
+      "pmid": "23115682",
+      "endpoint": "single twitch onset time with and without cisatracurium priming",
+      "locator": "Results / p[1-3]",
+      "source_sha256": "51f10acf1d776bf5503dc0a19922bd41ce6e9884cc70dc671d915ae9eca1cc89",
+      "index_drug": "cisatracurium",
+      "measured_entity": "physiologic_response",
+      "population": "120 人四組隨機。Ketamine 0.5 mg/kg 或食鹽水，三分鐘後 cisatracurium 0.15 mg/kg。另兩組先給 cisatracurium 0.01 再給 0.14 mg/kg。",
+      "limits": "分次預給與一次給藥的時序不同，不能把合併兩項處置的組別全歸因於 ketamine。起效與插管評分分開，鹽型未核。"
+    },
+    {
+      "pair": [
+        "ciclesonide",
+        "levocetirizine"
+      ],
+      "pmid": "25729623",
+      "endpoint": "added benefit on nasal symptoms after two weeks versus ciclesonide alone",
+      "locator": "RESULTS / Efficacy / p[1]",
+      "source_sha256": "4e3cf1217003503ccc6ac1ccbe226b8840c1bbdb8c6a8a1d08f3ec15b217f73a",
+      "index_drug": "ciclesonide",
+      "measured_entity": "physiologic_response",
+      "population": "過敏性鼻炎，開放隨機平行試驗 NCT01430260，兩週。分派 260 人，療效分析 258 人。",
+      "limits": "方法寫三臂又稱四組，實列三種方案。一人分派後用藥有誤。未核正式交互項、等效界值、Xyzal 對應鹽型與台灣品項。"
+    }
+  ]
+}

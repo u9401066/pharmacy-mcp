@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t15b
+
+[六組待核製劑](../docs/atc3.md#t15b)。從 t15b 的 progress、triage、product、sweep、status、t15bresult、t15baudit 接續。下一版 2027.1.1.63。t14-screen 對 t13b 與 t15b 閱讀差異共有 32 筆新方向。保留 66 組訊號、九項終點及 27 項產品差異。
+
 ## 2027-01-01 t14 access
 
 [11 篇補取結果](../docs/atc3.md#t14-access)。t14-screen 維持凍結，取文結果在 t14-recovery，遇相同 PMID 先核對既有收件。35381679 排除兩種雄性素合用。14048552、4595634 只有存取提示。交互作用基線仍為 t13b。

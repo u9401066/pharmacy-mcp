@@ -65,6 +65,7 @@ def test_nine_reviewed_registration_groups():
     ("tag", "total", "seats"),
     [
         ("t11", 306, [("M03A-2", 1), ("N06A-1", 2), ("N07A-2", 2)]),
+        ("t15", 307, [("N01A-2", 7)]),
         ("t13", 307, [("A12C-1", 4), ("G03B-2", 1)]),
     ],
 )
@@ -92,18 +93,24 @@ def test_clinical_reports_and_unverified_salts(tag, total, seats):
                 == row["response_sha256"]
             )
         update = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))
-        packet = read(ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-{tag}a.json")
-        for c in packet["conditions"]:
-            if c["locator"] == "abstract":
+        for suffix in ("a", "b"):
+            packet = read(
+                ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-{tag}{suffix}.json"
+            )
+            for c in packet["conditions"]:
+                if c["locator"] == "abstract":
+                    assert (
+                        read(preflight)["records"][c["pmid"]]["abstract_sha256"]
+                        == c["source_sha256"]
+                    )
+                    continue
+                path = (
+                    cache / "review" / (packet["papers"][c["pmid"]]["pmcid"] + ".xml")
+                )
                 assert (
-                    read(preflight)["records"][c["pmid"]]["abstract_sha256"]
+                    update["xml_hash"](path, c["pmid"], c["locator"])
                     == c["source_sha256"]
                 )
-                continue
-            path = cache / "review" / (packet["papers"][c["pmid"]]["pmcid"] + ".xml")
-            assert (
-                update["xml_hash"](path, c["pmid"], c["locator"]) == c["source_sha256"]
-            )
         product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
         product["extend_review"](
             read(D / f"product-114-{tag}b-review.json"), cache / "pklabels", f"{tag}b"

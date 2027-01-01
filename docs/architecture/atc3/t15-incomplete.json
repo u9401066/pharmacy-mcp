@@ -1,0 +1,127 @@
+[
+  {
+    "id": "t15-coli",
+    "name": "t15-coli",
+    "q": "(filgrastim[tiab] OR lenograstim[tiab]) AND (clearance[tiab] OR pharmacokinetic*[tiab] OR disposition[tiab] OR drug-interaction*[tiab] OR half-life[tiab] OR AUC[tiab]) AND (humans[tiab] OR volunteers[tiab] OR subjects[tiab] OR patients[tiab] OR healthy[tiab] OR children[tiab] OR adults[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+    "engine": "sdk",
+    "limit": 55,
+    "returned": 54,
+    "total": 136,
+    "sha256": "d7e8a3b1775170070e745298377d65d6d3dfb0cc16a9aa8b88f0edb5ee1beef3",
+    "warnings": [],
+    "reason": "incomplete_page",
+    "next_step": "逐項核對修正查詢的筆數與警示。若仍缺頁，依夥伴或試驗類型拆分。"
+  },
+  {
+    "id": "t15-epoi",
+    "name": "t15-epoi",
+    "q": "(darbepoetin-alfa[tiab] OR epoetin-alfa[tiab] OR epoetin-beta[tiab]) AND (pharmacokinetic*[tiab] OR drug-interaction*[tiab] OR bioavailability[tiab] OR pharmacodynamic*[tiab]) AND (humans[tiab] OR volunteers[tiab] OR subjects[tiab] OR patients[tiab] OR healthy[tiab] OR children[tiab] OR adults[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+    "engine": "sdk",
+    "limit": 55,
+    "returned": 54,
+    "total": 82,
+    "sha256": "82ca9dd19f54582bc8d068e6298d56ab2bcccd128aefdf6c4da4bd1e5ae2b18c",
+    "warnings": [],
+    "reason": "incomplete_page",
+    "next_step": "逐項核對修正查詢的筆數與警示。若仍缺頁，依夥伴或試驗類型拆分。"
+  },
+  {
+    "id": "t15-chan",
+    "name": "t15-chan",
+    "q": "(tinidazole[tiab] OR thiamphenicol[tiab] OR sulfadiazine[tiab]) AND (pharmacokinetic*[tiab] OR disposition[tiab] OR excretion[tiab] OR plasma-levels[tiab] OR half-life[tiab] OR absorption[tiab] OR clearance[tiab]) AND (humans[tiab] OR volunteers[tiab] OR subjects[tiab] OR patients[tiab] OR healthy[tiab] OR children[tiab] OR adults[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+    "engine": "sdk",
+    "limit": 55,
+    "returned": 54,
+    "total": 136,
+    "sha256": "613aa7e34d8543d008bf8318c0f74165349d80607b21037961d1bca63fc96ad8",
+    "warnings": [],
+    "reason": "incomplete_page",
+    "next_step": "逐項核對修正查詢的筆數與警示。若仍缺頁，依夥伴或試驗類型拆分。"
+  },
+  {
+    "id": "t15-tr",
+    "name": "t15-tr",
+    "q": "(trazodone[tiab]) AND (pharmacokinetic*[tiab] OR CYP3A4[tiab] OR Cmax[tiab] OR AUC[tiab] OR metabolism[tiab] OR concentrations[tiab] OR interactions[tiab]) AND (humans[tiab] OR volunteers[tiab] OR subjects[tiab] OR patients[tiab] OR healthy[tiab] OR children[tiab] OR adults[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh])) AND (pmc[sb] OR free full text[sb])",
+    "engine": "sdk",
+    "limit": 55,
+    "returned": 45,
+    "total": 46,
+    "sha256": "b1813014722b247399f0378031b8e5515b0d17380c1a86c09d4a59df942bee95",
+    "warnings": [
+      "PubMed did not find term 'pmc'; that clause matched nothing."
+    ],
+    "reason": "query_warning",
+    "next_step": "逐項核對修正查詢的筆數與警示。若仍缺頁，依夥伴或試驗類型拆分。"
+  },
+  {
+    "id": "t15-lep",
+    "name": "t15-lep",
+    "q": "(levocetirizine[tiab]) AND (pharmacokinetic*[tiab] OR efficacy[tiab] OR pharmacodynamic*[tiab] OR combination[tiab] OR alone[tiab] OR monotherapy[tiab] OR interaction*[tiab] OR oral[tiab]) AND (humans[tiab] OR volunteers[tiab] OR subjects[tiab] OR patients[tiab] OR healthy[tiab] OR children[tiab] OR adults[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh])) AND (pmc[sb] OR free full text[sb])",
+    "engine": "sdk",
+    "limit": 55,
+    "returned": 55,
+    "total": 78,
+    "sha256": "af9711125ca46fcb3610e456386a885e51d7f8297cf951df978a3b85cfe73a3b",
+    "warnings": [
+      "PubMed did not find term 'pmc'; that clause matched nothing."
+    ],
+    "reason": "query_warning",
+    "next_step": "逐項核對修正查詢的筆數與警示。若仍缺頁，依夥伴或試驗類型拆分。"
+  },
+  {
+    "id": "t15-praz",
+    "name": "t15-praz",
+    "q": "(prazosin[tiab]) AND (crossover[tiab] OR response*[tiab] OR blockade[tiab] OR interaction*[tiab] OR haemodynamic[tiab] OR antihypertensive[tiab] OR potentiation[tiab]) AND (humans[tiab] OR volunteers[tiab] OR subjects[tiab] OR patients[tiab] OR healthy[tiab] OR children[tiab] OR adults[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh])) AND (pmc[sb] OR free full text[sb])",
+    "engine": "sdk",
+    "limit": 55,
+    "returned": 55,
+    "total": 159,
+    "sha256": "0ca5b88e01dfb1ab4eae29f68de47dd949283d0e6cf1a2ed7cd87ddd79c357e9",
+    "warnings": [
+      "PubMed did not find term 'pmc'; that clause matched nothing."
+    ],
+    "reason": "query_warning",
+    "next_step": "逐項核對修正查詢的筆數與警示。若仍缺頁，依夥伴或試驗類型拆分。"
+  },
+  {
+    "id": "t15-cis",
+    "name": "t15-cis",
+    "q": "(cisatracurium[tiab]) AND (combination[tiab] OR pharmacodynam*[tiab] OR dose-response[tiab] OR pharmacokinetics[tiab] OR coadminist*[tiab] OR pretreatment[tiab]) AND (humans[tiab] OR volunteers[tiab] OR subjects[tiab] OR patients[tiab] OR healthy[tiab] OR children[tiab] OR adults[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh])) AND (pmc[sb] OR free full text[sb])",
+    "engine": "sdk",
+    "limit": 55,
+    "returned": 50,
+    "total": 50,
+    "sha256": "7ba3bcf864efad0ac9cfbca3bf2616db6b78a915832ab9f2a4067e8592d53e78",
+    "warnings": [
+      "PubMed did not find term 'pmc'; that clause matched nothing."
+    ],
+    "reason": "query_warning",
+    "next_step": "逐項核對修正查詢的筆數與警示。若仍缺頁，依夥伴或試驗類型拆分。"
+  },
+  {
+    "id": "t15-chan2",
+    "name": "t15-chan2",
+    "q": "(tinidazole[tiab] OR thiamphenicol[tiab] OR sulfadiazine[tiab]) AND (pharmacokinetic*[tiab] OR disposition[tiab] OR excretion[tiab] OR plasma-levels[tiab] OR half-life[tiab] OR absorption[tiab] OR clearance[tiab]) AND (humans[tiab] OR volunteers[tiab] OR subjects[tiab] OR patients[tiab] OR healthy[tiab] OR children[tiab] OR adults[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh])) AND (interaction*[tiab] OR coadminist*[tiab] OR pretreat*[tiab] OR concomitant*[tiab] OR alone[tiab])",
+    "engine": "sdk",
+    "limit": 95,
+    "returned": 16,
+    "total": 17,
+    "sha256": "8ffc257b5a2c8db2508f8b4c829ff9ea5a0f4eee0741624f0dd2507af6717076",
+    "warnings": [],
+    "reason": "incomplete_page",
+    "next_step": "逐項核對修正查詢的筆數與警示。若仍缺頁，依夥伴或試驗類型拆分。"
+  },
+  {
+    "id": "t15-tr2",
+    "name": "t15-tr2",
+    "q": "(trazodone[tiab]) AND (pharmacokinetic*[tiab] OR CYP3A4[tiab] OR Cmax[tiab] OR AUC[tiab] OR metabolism[tiab] OR concentrations[tiab] OR interactions[tiab]) AND (humans[tiab] OR volunteers[tiab] OR subjects[tiab] OR patients[tiab] OR healthy[tiab] OR children[tiab] OR adults[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh])) AND (free full text[sb])",
+    "engine": "sdk",
+    "limit": 95,
+    "returned": 45,
+    "total": 46,
+    "sha256": "4b5e78defc461d021688951a3cee45c15853e48866d4357ef042cd72c13d22ed",
+    "warnings": [],
+    "reason": "incomplete_page",
+    "next_step": "逐項核對修正查詢的筆數與警示。若仍缺頁，依夥伴或試驗類型拆分。"
+  }
+]

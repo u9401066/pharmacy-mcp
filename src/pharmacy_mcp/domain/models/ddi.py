@@ -830,6 +830,15 @@ class DDIGraph:
         # These exact combinations have studies of the named drug with no verified
         # salt. Do not derive keys by trimming words from user input.
         candidates = {
+            ("cisatracurium besylate", "ephedrine"): ("cisatracurium", "25097735"),
+            ("cisatracurium besylate", "ketamine"): ("cisatracurium", "23115682"),
+            ("cisatracurium besylate", "esketamine"): ("cisatracurium", "40295922"),
+            ("cisatracurium besylate", "remifentanil"): ("cisatracurium", "22977750"),
+            ("cisatracurium besylate", "propofol"): ("cisatracurium", "24573971"),
+            ("levocetirizine dihydrochloride", "ciclesonide"): (
+                "levocetirizine",
+                "25729623",
+            ),
             ("cisatracurium besylate", "nitrous oxide"): ("cisatracurium", "20718983"),
             ("cisatracurium besylate", "dexamethasone"): ("cisatracurium", "28367286"),
             ("pilocarpine hcl", "dapiprazole"): ("pilocarpine", "7557512"),

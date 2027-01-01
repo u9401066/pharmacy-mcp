@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t13b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t15b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1313 and result["counts"] == {"endpoint": 9, "signal": 62}
+    assert result["pairs"] == 1319 and result["counts"] == {"endpoint": 9, "signal": 66}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 62,
+        "search_history": 66,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -4972,9 +4972,15 @@ async def test_zinc_factorial_main_effects_are_not_an_interaction_estimate():
 
 
 @pytest.mark.asyncio
-async def test_t11_unverified_salts_offer_reading_only_without_resolving_the_pair():
+async def test_unverified_salts_offer_reading_only_without_resolving_the_pair():
     h = PharmacyHarness()
     for salt, partner, pid in [
+        ("cisatracurium besylate", "ephedrine", "25097735"),
+        ("cisatracurium besylate", "ketamine", "23115682"),
+        ("cisatracurium besylate", "esketamine", "40295922"),
+        ("cisatracurium besylate", "remifentanil", "22977750"),
+        ("cisatracurium besylate", "propofol", "24573971"),
+        ("levocetirizine dihydrochloride", "ciclesonide", "25729623"),
         ("cisatracurium besylate", "nitrous oxide", "20718983"),
         ("cisatracurium besylate", "dexamethasone", "28367286"),
         ("pilocarpine hcl", "dapiprazole", "7557512"),
@@ -4993,7 +4999,9 @@ async def test_t11_unverified_salts_offer_reading_only_without_resolving_the_pai
             lead = data["formulation_lead"]
             assert lead["requested"] == salt and lead["partner"] == partner
             assert lead["pmid"] == pid and not lead["clinical_transfer"]
-            assert lead["source_disputed"] == (pid == "28367286")
+            assert lead["source_disputed"] == (
+                pid in {"28367286", "25097735", "40295922", "22977750", "25729623"}
+            )
             assert lead["add_on_only"] == (pid == "40360261")
             assert any(pid in source.title for source in reply.sources)
             assert any("指定鹽型" in w for w in reply.warnings)
