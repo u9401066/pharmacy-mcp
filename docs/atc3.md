@@ -3933,3 +3933,16 @@ PYTHONPATH=src python scripts/atc3_citation_queue.py .cache/atc3 "$d/sweep-114-t
   --receipts "$d/t47-receipts.json" --preflight "$d/t47-receipts-preflight.json" \
   --archive-preflight "$d/t47-archive-preflight.json" --review-plan "$d/t47-notes.json"
 ```
+
+## t48
+
+從 [t46b 出版警示](architecture/atc3/t46b-status.json)選出全部 86 個 PMID，透過 PubMed Search MCP 0.12.0 取得 NLM XML 解析紀錄與 Europe PMC 的 MED 核心欄位。[公告關聯](architecture/atc3/t48-links.json)保留方向、缺號、版本、題名指紋與原警示。兩處 MED 關聯的種類與 PMID 一致，均源自 MEDLINE，不當成兩個獨立試驗。
+
+- 67 條 RetractionIn 從文章指向撤稿公告，5 條 RetractionOf 反向。例如 29532287 及 32189109。另有勘誤、關切聲明及評論，關聯數不可相加為文章數。
+- 9 篇只命中題名，9678430 另有 9832655 評論。其餘 8 篇可回頭讀題意，另 78 篇保持暫停。沒有公告關聯不能單獨證明研究可信，狀態查核不計入藥對或解除歷史警示。
+
+用原有本機收件重播。更新時在獨立的 PubMed Search MCP 環境加上 `--fetch` 並指定新收件檔，原始內容僅留本機。缺件、重複、快照不合或錯誤識別碼即停。
+
+```sh
+python scripts/atc3_notice_links.py docs/architecture/atc3/t46b-status.json .cache/atc3/t48-index.json
+```

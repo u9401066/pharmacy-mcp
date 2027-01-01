@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Follow the direction of a publication notice](docs/atc3.md#t48). A retraction points to an article, while a translated title can describe reversal of a drug effect. Both retain their original alerts.
+
 [Trace a citation to the original table](docs/atc3.md#t47). The zinc acetate abstract and Table 2 differ for the once-daily group. Preserve both values until clarified.
 
 [Check a reported response rate](docs/atc3.md#t46b). Query `nifuroxazide` with `mesalamine`. The counts and reported P value need reconciliation. The remission row is a separate endpoint.
