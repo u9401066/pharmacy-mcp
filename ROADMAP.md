@@ -13,6 +13,8 @@ Updated: 2027-01-01
 
 [追溯 Requip 和 Lexapro](docs/atc3.md#s60b) 共四篇。續查 levodopa 峰值估計量、theophylline 單位及 escitalopram 鹽型。
 
+[已核對同證號 18 份檔案](docs/atc3.md#s67)。待查主管機關更正紀錄與各版核定依據。
+
 [外用藥終點核對](docs/atc3.md#s66b)後，D10A-1 達三名研究夥伴，另查原版含量。D07A-2 仍須兩個不同夥伴。
 
 [外用藥初篩](docs/atc3.md#s66)完成，追 22 篇方法及 4 篇比較終點。保留第三藥、濃度差異與不同基劑。

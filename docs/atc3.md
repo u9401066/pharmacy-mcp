@@ -2271,3 +2271,23 @@ uv run python scripts/atc3_arm_review.py "$d/s65-terms.json" "$d/s66-arms.json" 
 | D07A-2 betamethasone (dipropionate) 與 calcipotriol | [12444337](https://pubmed.ncbi.nlm.nih.gov/12444337/) 1603 人，四週軟膏局部反應率合劑 6.0%、類固醇 4.9%、calcipotriol 11.4%、基劑 13.6% | 不能套用 PASI 檢定。[27306589](https://pubmed.ncbi.nlm.nih.gov/27306589/) 為泡沫褪色終點。同一夥伴只計一次 |
 
 用 `query_pharmacy` 查 `{"intent":"interaction","query":"clindamycin (phosphate)","context":{"partner":"benzoyl peroxide"}}`。看 `strength_conflicts` 的台灣代表品項與兩份官方來源。[含量衝突](#s65)未解，保留部分結果，禁止換算。用 `python scripts/atc3_product_evidence.py lookup AC37622323` 追查皮膚途徑。第七節沒有可比對內容。達標限研究名稱層級，不表示個別產品可併用或互換。
+
+## s67
+
+### AC37622323 的含量差異能用包裝圖檔釐清嗎？
+
+[同證號 18 份文件](architecture/atc3/s67-history.json)提供了差異的位置。兩個電子頁的 1.1 節都列每克 clindamycin phosphate 120 mg，兩頁成分表「含量描述」卻是 12.000000 MG，「含量」欄為空。另列的 10 mg 是 clindamycin 當量。
+
+| 廠商上傳檔案 | 每克磷酸酯 | 可重播位置 |
+| --- | ---: | --- |
+| [檔名民國 104 年](https://mcp.fda.gov.tw/insert/pdfcasefile/i_1c58d2df-79f1-46d2-8304-3b177a3f01eb) | 120 mg | 第 1 頁 DP236A01IN |
+| [檔名 2020 年](https://mcp.fda.gov.tw/insert/pdfcasefile/i_e98898d4-8bd0-463a-a082-30982fa121f0) | 12.0 mg | 第 1 頁 DP236A01IN02 |
+| 14 份包裝，含 [6 g](https://mcp.fda.gov.tw/insert/lablefiles/0a5424c4-efc1-47be-abc8-5f887f57b0f5_3?c=2) | 12.0 mg | 6 g 第 1 頁 DP236A06AT00 |
+
+查上節藥對可從 `strength_conflicts[0].history` 取得三個稿號，從 `sources` 回查檔案、雜湊與觀測時間。各檔名和上傳時間不能證明核定生效日期。須追主管機關核定本、版次與更正公告，不能據此推定配方異動、逕改小數點或換算劑量。維持 288/459。
+
+附檔依凍結電子頁連結順序存於本機 `.cache/atc3/s67history/{0..17}.raw`，同序號 JSON 保存取得紀錄。核對 TFDA 39 外盒清單、[逐頁判讀](architecture/atc3/s67-pages.json)及原檔 SHA-256。兩份 2 lb 圖檔的文字辨識漏掉小數點，放大原頁可讀 12.0，保留遭排除的讀值。缺檔、換版或表格欄位改變時停止套用舊記錄。離線重建時將輸出另存新檔。
+
+```sh
+uv run python scripts/atc3_strength_history.py .cache/atc3 .cache/p11/raw
+```

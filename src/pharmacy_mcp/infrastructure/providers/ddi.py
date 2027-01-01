@@ -1397,12 +1397,22 @@ class DDIEvidenceProvider:
                     "tfda43_mg_per_g": 12,
                     "insert_mg_per_g": 120,
                     "insert_clindamycin_base_equivalent_mg_per_g": 10,
+                    "history": {
+                        "status": "source_difference",
+                        "effective_date": None,
+                        "insert_pdf_phosphate_mg_per_g": {
+                            "DP236A01IN": 120,
+                            "DP236A01IN02": 12,
+                        },
+                        "label_pdf_phosphate_mg_per_g": {"DP236A06AT00": 12},
+                        "electronic_table_description_mg_per_g": 12,
+                    },
                     "allow_conversion": False,
                     "clinical_transfer": False,
                 }
             ]
             warnings.append(
-                "僅限 AC37622323。TFDA 成分表每克磷酸酯 12 mg，仿單 1.1 列 120 mg，另列相當於 clindamycin 10 mg。含量衝突待核，禁止換算或由研究推定產品劑量。"
+                "僅限 AC37622323。TFDA 成分表每克磷酸酯 12 mg，仿單 1.1 列 120 mg，另列相當於 clindamycin 10 mg。廠商上傳的兩版仿單也有差異，6 g 外盒列 12.0 mg。核定版待查，禁止換算或由研究推定產品劑量。"
             )
             for title, url, digest, observed in [
                 (
@@ -1417,6 +1427,24 @@ class DDIEvidenceProvider:
                     + quote("衛署藥製字第037622號", safe=""),
                     "12b539630c918407dc621ba7af455d29459e50af27349499d7692209100796e8",
                     "2027-01-01T05:13:52.980314+00:00",
+                ),
+                (
+                    "TFDA · 衛署藥製字第037622號 · 廠商上傳仿單 DP236A01IN p.1",
+                    "https://mcp.fda.gov.tw/insert/pdfcasefile/i_1c58d2df-79f1-46d2-8304-3b177a3f01eb",
+                    "5cfd999c3c29ef622513a57aaa4de231cfe8e91eb79d10ee31a51a509d11cb6e",
+                    "2027-01-01T10:02:08.959687+00:00",
+                ),
+                (
+                    "TFDA · 衛署藥製字第037622號 · 廠商上傳仿單 DP236A01IN02 p.1",
+                    "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e98898d4-8bd0-463a-a082-30982fa121f0",
+                    "5d5b3b19d935d9abbcf59bbe5a8a7a71e5faa22dfb21357e209e3eef597fbb44",
+                    "2027-01-01T10:02:06.689207+00:00",
+                ),
+                (
+                    "TFDA · 衛署藥製字第037622號 · 廠商上傳外盒 6 g DP236A06AT00 p.1",
+                    "https://mcp.fda.gov.tw/insert/lablefiles/0a5424c4-efc1-47be-abc8-5f887f57b0f5_3?c=2",
+                    "be1738b75fd97c81e221c1757aeedbb7e7a95c6424265fcf34a3ac2235aca557",
+                    "2027-01-01T10:02:31.822206+00:00",
                 ),
             ]:
                 sources.append(

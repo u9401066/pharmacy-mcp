@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+用 `strength_conflicts[].history` 的稿號[回查兩版仿單與 6 g 外盒](docs/atc3.md#s67)。核定含量及生效日仍待確認。
+
 查 `clindamycin (phosphate)` 與 `benzoyl peroxide` 可見[十六週外用試驗](docs/atc3.md#s66b)隨機分組 79 人與分析 70 人。查 AC37622323 的含量衝突時看 `strength_conflicts`，禁止換算。
 
 [依試驗組別篩查 83 篇外用藥研究](docs/atc3.md#s66)，補查重現 56 篇相同題名與摘要，含 4 篇待核對終點。

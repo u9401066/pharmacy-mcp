@@ -4074,6 +4074,19 @@ async def test_s66_topical_endpoints_do_not_clear_the_local_strength_conflict():
                 item["insert"]["mg_per_g"]["clindamycin_phosphate"]
             )
             assert conflict["insert_clindamycin_base_equivalent_mg_per_g"] == 10
+            history = conflict["history"]
+            docs = json.loads((base / "s67-history.json").read_bytes())["documents"]
+            assert history["effective_date"] is None
+            assert history["status"] == "source_difference"
+            for i in (2, 3, 7):
+                doc = docs[i]
+                assert history[doc["kind"] + "_pdf_phosphate_mg_per_g"][
+                    doc["artwork"]
+                ] == float(doc["phosphate_mg_per_g"])
+                assert (doc["url"], doc["sha256"], doc["observed"]) in {
+                    (str(source.uri), source.version, source.retrieved_at)
+                    for source in result.sources
+                }
             assert (
                 not conflict["allow_conversion"] and not conflict["clinical_transfer"]
             )

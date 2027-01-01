@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Trace the conflicting strengths](docs/atc3.md#s67) to two insert PDFs and the 6 g label using the artwork identifiers in `strength_conflicts[].history`. The effective date remains unknown.
+
 Query `clindamycin (phosphate)` with `benzoyl peroxide` for [the 16-week skin study](docs/atc3.md#s66b). The result keeps the 79 randomized and 70 analyzed participants separate. Check `strength_conflicts` for AC37622323 before interpreting the product.
 
 [Screen 83 topical studies](docs/atc3.md#s66) by trial arm. A repeat search reproduced 56 titles and abstracts, including four with endpoints to review.
