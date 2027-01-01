@@ -214,6 +214,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s45", ("s45b",), 18, 1),
         ("s46", ("s46b",), 20, 1),
         ("s47", ("s47b",), 41, 6),
+        ("s48", ("s48b",), 48, 7),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1887,3 +1888,13 @@ def test_s47_shared_report_does_not_double_count_trials_or_add_on():
     assert len(batch["papers"]) == 6 and len(batch["decisions"]) == 7
     assert set(batch["papers"]) <= READ(ROOT / "s47-access.json")["studies"].keys()
     assert "28640990" not in batch["papers"]
+
+
+def test_s48_conflicted_third_partner_stays_out():
+    doc = READ(ROOT / "progress-114-s48b.json")
+    assert doc["counts"]["seats"]["after"] == {"at_least_1": 293, "at_least_3": 270}
+    assert doc["counts"]["seats"]["field_match_and_3"] == 173
+    assert doc["counts"]["supplement"]["after"]["at_least_3"] == 10
+    batch = READ(REPO / "src/pharmacy_mcp/data/ddi_batches/20270101-s48b.json")
+    assert len(batch["papers"]) == 7 and len(batch["decisions"]) == 5
+    assert set(batch["papers"]) <= READ(ROOT / "s48-access.json")["studies"].keys()

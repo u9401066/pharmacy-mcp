@@ -956,8 +956,56 @@ def verify_psychomotor(path, context):
         raise ValueError("Wrong psychomotor source or observation window")
 
 
+def check_warning_receipts(decisions, receipts: Path | None) -> None:
+    """Bind human-reviewed warnings to a single product and captured sections."""
+    notes = [
+        row.signal.taiwan_warning
+        for row in decisions
+        if row.signal and row.signal.taiwan_warning
+    ]
+    if not notes and receipts is None:
+        return
+    if not notes or receipts is None:
+        raise ValueError("Expected both TFDA warning and receipt")
+    log = json.loads(receipts.read_bytes())
+    if (
+        log["scope"] != "mentions_only"
+        or log["credit"] is not False
+        or log["clinical_transfer"] is not False
+    ):
+        raise ValueError("Expected TFDA screening records")
+    for note in notes:
+        drug, partner = note.pair
+        matching = [
+            v
+            for v in log["records"].values()
+            if v["code"] == note.code
+            and v["permit"] == note.permit
+            and v["name"].casefold() == drug
+        ]
+        if len(matching) != 1:
+            raise ValueError("Unverified TFDA warning product")
+        item = matching[0]
+        source = item["source"]
+        if (
+            source["sha256"] != note.sha256
+            or source["observed"] != note.observed
+            or source["source"] != f"https://mcp.fda.gov.tw/exportpdf/{note.permit}"
+            or any(
+                item["sections"][k]["sha256"] != digest
+                or partner not in item["sections"][k]["mentions"]
+                for k, digest in note.section_sha256.items()
+            )
+        ):
+            raise ValueError("Unverified TFDA warning section")
+
+
 def pack(
-    cache: Path, review: Path, output: Path, conditions: Path | None = None
+    cache: Path,
+    review: Path,
+    output: Path,
+    conditions: Path | None = None,
+    warning_receipts: Path | None = None,
 ) -> None:
     from pharmacy_mcp.domain.models.ddi_batch import EvidenceBatch, apply_batch
     from pharmacy_mcp.infrastructure.providers.ddi import load_graph
@@ -1075,6 +1123,7 @@ def pack(
     ):
         raise ValueError("Batch filename must sort after existing batches")
     graph = load_graph()
+    check_warning_receipts(batch.decisions, warning_receipts)
     candidate = deepcopy(graph.reports)
     apply_batch(candidate, batch)
     DDIGraph.index_crossovers(candidate)
@@ -1177,6 +1226,11 @@ def main() -> None:
         type=Path,
         help="Reviewed study conditions bound to original source hashes",
     )
+    b.add_argument(
+        "--warning-receipts",
+        type=Path,
+        help="Frozen TFDA section scan for manually reviewed warnings",
+    )
     b.add_argument("output", type=Path)
     args = parser.parse_args()
     if args.command == "review-queue":
@@ -1256,7 +1310,9 @@ def main() -> None:
     elif args.command == "collect":
         asyncio.run(collect(json.loads(args.plan.read_text()), args.cache))
     else:
-        pack(args.cache, args.review, args.output, args.conditions)
+        pack(
+            args.cache, args.review, args.output, args.conditions, args.warning_receipts
+        )
 
 
 if __name__ == "__main__":

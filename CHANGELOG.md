@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Return [a pair-specific TFDA warning and conflicting original studies](docs/atc3.md#s48b) together. Check the insert and section hashes during ingestion and distinguish gastric instillation from oral capsules.
 - Screen [Taiwan label warnings and adverse reactions](docs/atc3.md#s48-warnings) for terms missed in sections 7 and 11. Keep the two pancreatitis studies separate pending review.
 - Add [seven study pairs](docs/atc3.md#s47b) from six original reports. Separate intravenous observations from ophthalmic products and retain postoperative add-on evidence outside direct partner counts.
 - Share one retrieval record per PMID across explicitly selected search batches. [Match trial groups by ID](docs/atc3.md#s47-arms) and withhold the reversed safety means in NCT01673594.

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import date
+from datetime import date, datetime
 from typing import Annotated, Any, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -501,7 +501,27 @@ class Search(StrictRecord):
 SignalKind = Literal["discordant_results", "context_difference", "source_discrepancy"]
 
 
+class TaiwanWarning(StrictRecord):
+    """A reviewed TFDA insert accompanies a signal, never a new counted pair."""
+
+    pair: tuple[Text, Text]
+    permit: str = Field(pattern=r"^衛[署部]藥[製輸]字第[0-9]{6}號$")
+    code: str = Field(pattern=r"^[A-Z0-9]{10}$")
+    observed: Text
+    sha256: Hash
+    section_sha256: dict[Literal["5", "8"], Hash] = Field(min_length=1)
+    summary: Text
+    clinical_transfer: Literal[False]
+
+    @model_validator(mode="after")
+    def check_capture(self) -> Self:
+        if datetime.fromisoformat(self.observed).tzinfo is None:
+            raise ValueError("Missing TFDA observation timezone")
+        return self
+
+
 class Signal(StrictRecord):
+    taiwan_warning: TaiwanWarning | None = None
     kind: SignalKind
     status: Literal["unresolved"] = "unresolved"
     contexts: dict[PMID, Text] = Field(min_length=1)
@@ -629,6 +649,12 @@ class EvidenceBatch(StrictRecord):
                 raise ValueError("A new graph edge requires its own original study")
             if decision.signal:
                 signal = decision.signal
+                if (warning := signal.taiwan_warning) and (
+                    sorted(warning.pair) != sorted(decision.pair)
+                    or not decision.follow_up
+                    or decision.follow_up.scope != "signal"
+                ):
+                    raise ValueError("Unbound Taiwan warning")
                 if not signal.contexts.keys() <= {f.pmid for f in decision.findings}:
                     raise ValueError("Every signal needs checked evidence")
                 if signal.kind != "source_discrepancy" and len(signal.contexts) < 2:
@@ -800,8 +826,10 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                 "searches": d.searches,
             }
         )
-        if d.signal and d.signal.model_dump() not in trace["signals"]:
-            trace["signals"].append(d.signal.model_dump())
+        if d.signal:
+            signal = d.signal.model_dump(mode="json", exclude_none=True)
+            if signal not in trace["signals"]:
+                trace["signals"].append(signal)
         for finding in d.findings:
             obj = finding.model_dump(mode="json", exclude_none=True)
             if finding.silodosin_safety:

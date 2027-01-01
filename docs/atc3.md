@@ -1763,3 +1763,17 @@ python scripts/atc3_product_evidence.py lookup-many AC42879214 AC29343429 AC4747
 ```sh
 python scripts/atc3_warning_sections.py .cache/atc3/pklabels docs/architecture/atc3/s48-warning-plan.json warning-replay.json
 ```
+
+<a id="s48b"></a>
+## s48b 查詢台灣警語及研究差異
+
+以共用介面呼叫 `query_pharmacy`，輸入 `{"query":"hydroxyurea","intent":"interaction","context":{"partner":"didanosine"}}`。反向也回傳 partial、unresolved，五篇研究和一份台灣仿單。研究配對有資料，安全性仍未釐清。
+
+- [11322264](https://pubmed.ncbi.nlm.nih.gov/11322264/) 五組共 29 人。病毒量結果不能抵銷[兩項胰臟炎分析的差異](#s48-warnings)。改查 zidovudine，保留合用組兩人有骨髓毒性的觀察，該組分母未知。這一組不繼承 didanosine 警語。
+- [10716503](https://pubmed.ncbi.nlm.nih.gov/10716503/) 感覺神經病變的雙藥調整 RR 為 2.35（95% CI 0.69–8.07），三藥另加 stavudine 為 7.80（3.92–15.5）。不得把三藥風險歸給一對。單查 hydroxyurea 與 stavudine 回傳 unknown。
+- [11707669](https://pubmed.ncbi.nlm.nih.gov/11707669/) 以歷史單藥組比較 tenofovir disoproxil fumarate 的 28 日反應，P＝0.90 不代表等效。
+- Tranexamic acid 與 aspirin 的[一年臨床終點](https://pubmed.ncbi.nlm.nih.gov/30459103/)交互項 P＝0.073，和術後 16 小時出血是不同研究。另篇 [clopidogrel 分層研究](https://pubmed.ncbi.nlm.nih.gov/23426385/)有 570 人隨機、552 人分析。依術前暴露分層，不能移用整體效果。未計入先後使用 rivaroxaban 的組間結果。
+
+收錄時 `scripts/ddi_update.py pack` 的人工審查項目可在 signal 內附 taiwan_warning，須同時提供 `--warning-receipts docs/architecture/atc3/s48-warnings.json`。輸入順序為仿單成分、夥伴。核對健保碼、藥證、時間、來源及章節雜湊與夥伴命中。只綁定該未解配對，人工核讀的摘要與追查步驟須另附。章節提及不能自動產生結論。
+
+[研究變動](architecture/audits/ddi-20270101-s48b.json)含七篇、三個新配對及兩個既有配對，累積 1,126 對、1,046 篇。[8 個終點缺口與 46 項訊號](architecture/audits/ddi-20270101-s48b-queue.json)仍待查。[固定 459 席](architecture/atc3/progress-114-s48b.json)至少一位夥伴由 291 增至 293，至少三位維持 270（58.8%），其中 173 席欄位一致。高風險 10／10。兩份[產品途徑核對](architecture/atc3/product-114-s48b-review.json)共 20 筆，兩筆途徑相同、一筆胃內灌注與口服腸溶膠囊不同、17 筆未知。[閱讀清單變動](architecture/atc3/reading-changes-s48b.json)新增 120 組、移出 10 組，保留跨批 225 個版本差異。

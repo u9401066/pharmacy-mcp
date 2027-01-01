@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s47b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s48b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1123 and result["counts"] == {"endpoint": 8, "signal": 45}
+    assert result["pairs"] == 1126 and result["counts"] == {"endpoint": 8, "signal": 46}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 44,
+        "search_history": 45,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -3519,3 +3519,74 @@ def test_s47_preserves_salt_background_and_comparator():
     assert (
         lookup("fluorometholone", partner="latanoprost")["resolution"] == "add_on_only"
     )
+
+
+@pytest.mark.asyncio
+async def test_s48_hydroxyurea_warning_is_pair_bound_even_for_shared_pmid():
+    h = PharmacyHarness()
+    hu, ddi = "hydroxyurea", "didanosine"
+    ledger = json.loads(
+        (SCRIPT.parents[1] / "docs/architecture/atc3/s48-warnings.json").read_bytes()
+    )
+    source = ledger["records"]["L01X-1"]["source"]
+    for a, b in [(hu, ddi), (ddi, hu), (hu, "zidovudine"), (hu, "stavudine")]:
+        result = await h.query(a, intent="interaction", context={"partner": b})
+        data = result.data["provider_results"]["ddi-evidence"]
+        refs = [s for s in result.sources if s.version == source["sha256"]]
+        warning = [w for w in result.warnings if "HYDREA" in w]
+        if ddi not in (a, b):
+            assert not refs and not warning
+            if b == "zidovudine":
+                assert set(data["research"]) == {"11322264"}
+            else:
+                assert data["resolution"] == "unknown"
+            continue
+        assert result.status == "partial" and data["uncertainty"] == "unresolved"
+        assert len(refs) == len(warning) == 1 and "胰臟炎" in warning[0]
+        assert "023135" in refs[0].title
+        claim = data["claims"][0]
+        assert set(claim["signals"][0]["contexts"]) == {"11316999", "15905731"}
+        assert data["open_questions"][0]["scope"] == "signal"
+        studies = {s["pmid"]: s for s in claim["studies"]}
+        assert set(studies) == {
+            "18184078",
+            "11322264",
+            "11316999",
+            "15905731",
+            "10716503",
+        }
+        assert studies["11316999"]["measurements"]["dual_adjusted_rr"] == 8.56
+        assert studies["10716503"]["measurements"]["triple_adjusted_rr"] == 7.8
+        assert studies["15905731"]["direction"] == "no_significant_change"
+
+
+def test_s48_rejects_unbound_warning_receipts():
+    raw = read_batch("ddi_batches/20270101-s48b.json")
+    check = runpy.run_path(str(SCRIPT))["check_warning_receipts"]
+    ledger = SCRIPT.parents[1] / "docs/architecture/atc3/s48-warnings.json"
+    valid = EvidenceBatch.model_validate_json(raw)
+    check(valid.decisions, ledger)
+    with pytest.raises(ValueError):
+        check(valid.decisions, None)
+    for field, value in [
+        ("code", "AC00000000"),
+        ("observed", "2027-01-02T00:00:00Z"),
+        ("sha256", "0" * 64),
+        ("section_sha256", {"5": "0" * 64}),
+        ("clinical_transfer", True),
+        ("pair", ["hydroxyurea", "stavudine"]),
+    ]:
+        doc = json.loads(raw)
+        signal = next(r["signal"] for r in doc["decisions"] if r.get("signal"))
+        signal["taiwan_warning"][field] = value
+        with pytest.raises(ValueError):
+            check(EvidenceBatch.model_validate(doc).decisions, ledger)
+
+
+def test_s48_aspirin_add_on_and_factorial_endpoints_stay_separate():
+    data = lookup("aspirin", partner="tranexamic acid")
+    assert data["resolution"] == "reported"
+    studies = {s["pmid"]: s for s in data["claims"][0]["studies"]}
+    assert studies["12651635"]["design"] == "randomized_add_on"
+    assert studies["30459103"]["measurements"]["interaction_p"] == 0.073
+    assert lookup("tranexamic acid", partner="rivaroxaban")["resolution"] == "unknown"

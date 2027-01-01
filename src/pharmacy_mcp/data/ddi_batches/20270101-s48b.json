@@ -1,0 +1,518 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s48b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s48-hy-tox": {
+      "query": "(hydroxyurea[tiab] OR hydroxycarbamide[tiab]) AND (didanosine[tiab] OR stavudine[tiab] OR zidovudine[tiab] OR lamivudine[tiab]) AND (risk[tiab] OR adjusted[tiab] OR cohort[tiab] OR association[tiab] OR hazard[tiab] OR incidence[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "16688094",
+        "15905731",
+        "11316999",
+        "16640817",
+        "11322264",
+        "10438378",
+        "9430255",
+        "11399956",
+        "11061656",
+        "10723515",
+        "10716503",
+        "9631134",
+        "10997508",
+        "11740193",
+        "15990570",
+        "11774839"
+      ],
+      "total": 16,
+      "warnings": []
+    },
+    "s48-hy-pk": {
+      "query": "(hydroxyurea[tiab] OR hydroxycarbamide[tiab]) AND (didanosine[tiab] OR stavudine[tiab] OR zidovudine[tiab] OR lamivudine[tiab] OR tenofovir[tiab] OR ribavirin[tiab] OR interferon[tiab] OR deferasirox[tiab] OR decitabine[tiab] OR voxelotor[tiab]) AND (interaction*[tiab] OR pharmacokinetic*[tiab] OR absorption[tiab] OR exposure[tiab] OR clearance[tiab] OR distribution[tiab] OR bioavailability[tiab] OR metabolism[tiab] OR concentration*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "31982039",
+        "31142846",
+        "33838113",
+        "10582877",
+        "35924546",
+        "35597252",
+        "29396713",
+        "11328293",
+        "30252953",
+        "10764425",
+        "36455187",
+        "20860662",
+        "22120913",
+        "22660209",
+        "39552261",
+        "15905731",
+        "11707669",
+        "9305602",
+        "26178350",
+        "6199106",
+        "36183610",
+        "9858239",
+        "10860135",
+        "41803403"
+      ],
+      "total": 83,
+      "warnings": []
+    },
+    "s48-txa-pk": {
+      "query": "(tranexamic-acid[tiab]) AND (rivaroxaban[tiab] OR apixaban[tiab] OR dabigatran[tiab] OR aspirin[tiab] OR warfarin[tiab] OR alteplase[tiab] OR thrombolysis[tiab] OR clopidogrel[tiab] OR desmopressin[tiab]) AND (interaction*[tiab] OR pharmacokinetic*[tiab] OR absorption[tiab] OR exposure[tiab] OR clearance[tiab] OR distribution[tiab] OR bioavailability[tiab] OR metabolism[tiab] OR concentration*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "11729574",
+        "16675258",
+        "25048833",
+        "23426385",
+        "21264446",
+        "31369408",
+        "10815367",
+        "2060126",
+        "30459103",
+        "30401528",
+        "18160584",
+        "31570210",
+        "11704449",
+        "23360261",
+        "22102202",
+        "31236704",
+        "24091268",
+        "23439003",
+        "7694554",
+        "35906122",
+        "1901629",
+        "40298276",
+        "23114797",
+        "41975035"
+      ],
+      "total": 25,
+      "warnings": []
+    },
+    "s48-txa-clinical": {
+      "query": "(tranexamic-acid[tiab]) AND (rivaroxaban[tiab] OR apixaban[tiab] OR dabigatran[tiab] OR aspirin[tiab] OR warfarin[tiab] OR alteplase[tiab] OR thrombolysis[tiab] OR clopidogrel[tiab] OR desmopressin[tiab]) AND (coadministration[tiab] OR co-administration[tiab] OR receiving[tiab] OR concurrent[tiab] OR concomitant[tiab] OR combined[tiab] OR combination[tiab] OR crossover[tiab] OR cross-over[tiab] OR pretreatment[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "28768548",
+        "29088960",
+        "32676780",
+        "26972159",
+        "10775029",
+        "9449701",
+        "27062352",
+        "27026644",
+        "1362675",
+        "29410968",
+        "30343500",
+        "30221330",
+        "30700116",
+        "21658146",
+        "33289927",
+        "33319536",
+        "36600227",
+        "38466825",
+        "23426385",
+        "20946205",
+        "20471874",
+        "30876382",
+        "31369408",
+        "32610148"
+      ],
+      "total": 82,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "11322264": {
+      "pmid": "11322264",
+      "title": "Hydroxyurea and didanosine is a more potent combination than hydroxyurea and zidovudine.",
+      "year": "1997",
+      "doi": null,
+      "abstract_sha256": "0da7c4dec016f9e6fb1e7dd587f764045ba7c458176e8531944c68f81e8070e1"
+    },
+    "11707669": {
+      "pmid": "11707669",
+      "title": "Hydroxyurea does not enhance the anti-HIV activity of low-dose tenofovir disoproxil fumarate.",
+      "year": "2001",
+      "doi": "10.1097/00126334-200112010-00005",
+      "abstract_sha256": "e181a8ac007b85608a91cdef2f85b454f7a81024abfe9a16c15158b9e8664ace"
+    },
+    "30459103": {
+      "pmid": "30459103",
+      "title": "Tranexamic acid in coronary artery surgery: One-year results of the Aspirin and Tranexamic Acid for Coronary Artery Surgery (ATACAS) trial.",
+      "year": "2019",
+      "doi": "10.1016/j.jtcvs.2018.09.113",
+      "abstract_sha256": "4d1f7b077dddf229adbe2c7fe28b77d51d5e0016c5429629ca62ffd0bcdb0222"
+    },
+    "23426385": {
+      "pmid": "23426385",
+      "title": "Protective effects of tranexamic acid on clopidogrel before coronary artery bypass grafting: a multicenter randomized trial.",
+      "year": "2013",
+      "doi": "10.1001/jamasurg.2013.1560",
+      "abstract_sha256": "11169c6e4ddb52d4a482348664404549a2dc02257b3e9c3ed280b5ccfe5deb14"
+    },
+    "11316999": {
+      "pmid": "11316999",
+      "title": "Incidence of pancreatitis in HIV-infected patients receiving nucleoside reverse transcriptase inhibitor drugs.",
+      "year": "2001",
+      "doi": "10.1097/00002030-200103300-00011",
+      "abstract_sha256": "a994b0d35d22f4a329d39803f927da861c584e4ca41d7e7feda7557bb94dd532"
+    },
+    "15905731": {
+      "pmid": "15905731",
+      "title": "Incidence of pancreatitis in HIV-1-infected individuals enrolled in 20 adult AIDS clinical trials group studies: lessons learned.",
+      "year": "2005",
+      "doi": null,
+      "abstract_sha256": "7ff9106a8e97e0b6deab4be55144515893c0b498c60aae7ac5d066a64037039f",
+      "pmcid": "PMC1373674"
+    },
+    "10716503": {
+      "pmid": "10716503",
+      "title": "Incidence of neuropathy in HIV-infected patients on monotherapy versus those on combination therapy with didanosine, stavudine and hydroxyurea.",
+      "year": "2000",
+      "doi": "10.1097/00002030-200002180-00009",
+      "abstract_sha256": "d6031673729f506de66cb255af39a47e27d727bbf984d47551af6cbb201a85e5"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "hydroxyurea",
+        "zidovudine"
+      ],
+      "searches": [
+        "s48-hy-tox"
+      ],
+      "findings": [
+        {
+          "pmid": "11322264",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "plasma viraemia and observed bone marrow toxicity",
+          "direction": "reported",
+          "observation": "五組人體試驗未顯示合用優於單用 zidovudine 或 didanosine。合用 zidovudine 與 hydroxyurea 有 2 人報告骨髓毒性，未列該組分母。不能以全試驗人數計算發生率。",
+          "pathways": [],
+          "measurements": {
+            "total_patients": 29.0,
+            "arms": 5.0,
+            "combination_marrow_toxicity_cases": 2.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydroxyurea",
+        "tenofovir disoproxil fumarate"
+      ],
+      "searches": [
+        "s48-hy-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "11707669",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "28-day change in plasma HIV RNA versus historical control",
+          "direction": "no_significant_change",
+          "observation": "合用與先前單藥組第 28 天血漿 HIV RNA 變化中位數為 −0.22 與 −0.33 log10 copies/mL，P＝0.90。歷史比較僅限研究條件，未證明等效或安全。",
+          "pathways": [],
+          "measurements": {
+            "days": 28.0,
+            "combined_n": 8.0,
+            "historical_monotherapy_n": 8.0,
+            "combined_change_log10": -0.22,
+            "monotherapy_change_log10": -0.33,
+            "comparison_p": 0.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tranexamic acid",
+        "aspirin"
+      ],
+      "searches": [
+        "s48-txa-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "30459103",
+          "design": "randomized_trial",
+          "relation": "supporting_endpoint",
+          "endpoint": "interaction with aspirin exposure for one-year death or severe disability",
+          "direction": "no_significant_change",
+          "observation": "冠狀動脈手術因子試驗，一年死亡或重度失能終點未見 tranexamic acid 效果隨手術時 aspirin 暴露顯著改變，交互項 P＝0.073。不能推論同等療效或安全。",
+          "pathways": [],
+          "measurements": {
+            "interaction_p": 0.073,
+            "follow_up_years": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "clopidogrel",
+        "tranexamic acid"
+      ],
+      "searches": [
+        "s48-txa-clinical"
+      ],
+      "findings": [
+        {
+          "pmid": "23426385",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "bleeding and transfusion response by preoperative clopidogrel exposure",
+          "direction": "reported",
+          "observation": "依術前暴露分層，隨機分派 tranexamic acid 或安慰劑。研究報告術前七日內持續暴露者額外獲益，未提供該層交互項數字。不能套用整體出血量差值。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 570.0,
+            "analyzed": 552.0,
+            "exposure_window_days": 7.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "兩來源結論不同，分組暴露與定義待核。",
+        "next_step": "追查各組人年、病例定義、劑量與基線風險，保留台灣警語和多藥原組別。",
+        "scope": "signal"
+      },
+      "signal": {
+        "taiwan_warning": {
+          "pair": [
+            "hydroxyurea",
+            "didanosine"
+          ],
+          "permit": "衛署藥輸字第023135號",
+          "code": "BC23135100",
+          "observed": "2027-01-01T06:21:47.618153+00:00",
+          "sha256": "e0096c430cd3e876ec44d6672d5f5fcf2d03d044f90b89f85178e821d3bee496",
+          "section_sha256": {
+            "5": "cc840109059e633bf5a9ed5513d0b79a0ff31781dcb66dc04942f80320dee20c",
+            "8": "86c11c3825c38840c8e87b99800d6d9de07ae71e525ee1114ae3113b2884fea4"
+          },
+          "summary": "台灣 HYDREA 膠囊仿單第 5、8 節記載與 didanosine 合用的致命及非致命胰臟炎，含有或未使用 stavudine 的情境。三藥的肝毒性與神經病變警訊需另看，不得由病毒量變化推論安全。",
+          "clinical_transfer": false
+        },
+        "kind": "discordant_results",
+        "contexts": {
+          "11316999": "單一門診縱向觀察，雙藥較單用 didanosine 胰臟炎調整風險較高。",
+          "15905731": "ACTG 試驗分組彙整，胰臟炎發生率未見顯著差異。"
+        },
+        "variables": [
+          "didanosine 劑量",
+          "共用藥",
+          "臨床事件及檢驗標準",
+          "CD4 和既往胰臟炎",
+          "人年與調整因子"
+        ],
+        "uncertainty": "兩種研究設計與估計量不同。未能確認差異的原因，仿單仍列致命及非致命事件。"
+      },
+      "pair": [
+        "hydroxyurea",
+        "didanosine"
+      ],
+      "searches": [
+        "s48-hy-tox"
+      ],
+      "findings": [
+        {
+          "pmid": "11322264",
+          "design": "randomized_trial",
+          "relation": "supporting_endpoint",
+          "endpoint": "24-week plasma viraemia in the human randomized arms",
+          "direction": "decreased",
+          "observation": "29 人五組探索性隨機研究，兩藥合用組血漿病毒量下降 1.1 log，維持至第 24 週。限人體研究段落，不把試驗中的病毒學變化當作現行處方依據。另有胰臟炎及神經病變資料。",
+          "pathways": [],
+          "measurements": {
+            "total_patients": 29.0,
+            "arms": 5.0,
+            "log_reduction": 1.1,
+            "weeks": 24.0
+          }
+        },
+        {
+          "pmid": "11316999",
+          "design": "observational",
+          "relation": "association",
+          "endpoint": "adjusted pancreatitis risk versus didanosine alone",
+          "direction": "increased",
+          "observation": "觀察資料 2613 人共 33 例。相對於單用 didanosine，雙藥組調整 RR 8.56（95% CI 1.85–35.59），另加 stavudine 的三藥組 RR 2.35（0.46–11.89）。兩種暴露不能混併。",
+          "pathways": [],
+          "measurements": {
+            "patients": 2613.0,
+            "cases": 33.0,
+            "dual_adjusted_rr": 8.56,
+            "dual_ci_low": 1.85,
+            "dual_ci_high": 35.59,
+            "triple_adjusted_rr": 2.35,
+            "triple_ci_low": 0.46,
+            "triple_ci_high": 11.89
+          }
+        },
+        {
+          "pmid": "15905731",
+          "design": "observational",
+          "relation": "contrasting_result",
+          "endpoint": "pancreatitis incidence in pooled ACTG trial arms",
+          "direction": "no_significant_change",
+          "observation": "20 項 ACTG 試驗彙整，合用與 didanosine 單用組胰臟炎發生率未見顯著差異。臨床事件與合併檢驗定義的分母及分組事件數均待核。不能推定安全。",
+          "pathways": [],
+          "measurements": {
+            "total_subjects": 8451.0,
+            "trials": 20.0
+          }
+        },
+        {
+          "pmid": "10716503",
+          "design": "observational",
+          "relation": "association",
+          "endpoint": "adjusted sensory neuropathy risk versus didanosine alone",
+          "direction": "reported",
+          "observation": "1116 名患者有 117 例。相對於單用 didanosine，雙藥組調整 RR 2.35（95% CI 0.69–8.07），另加 stavudine 的三藥組 RR 7.80（3.92–15.5）。不可用三藥估計值替代雙藥。",
+          "pathways": [],
+          "measurements": {
+            "patients": 1116.0,
+            "cases": 117.0,
+            "dual_adjusted_rr": 2.35,
+            "dual_ci_low": 0.69,
+            "dual_ci_high": 8.07,
+            "triple_adjusted_rr": 7.8,
+            "triple_ci_low": 3.92,
+            "triple_ci_high": 15.5
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "hydroxyurea",
+        "zidovudine"
+      ],
+      "pmid": "11322264",
+      "endpoint": "plasma viraemia and observed bone marrow toxicity",
+      "locator": "abstract",
+      "source_sha256": "0da7c4dec016f9e6fb1e7dd587f764045ba7c458176e8531944c68f81e8070e1",
+      "index_drug": "zidovudine",
+      "measured_entity": "physiologic_response",
+      "population": "29 人五組探索性隨機試驗，無症狀 HIV 感染者",
+      "limits": "合用組兩人骨髓毒性。分母不明，不換算比率。與 didanosine 比較共用同一試驗。"
+    },
+    {
+      "pair": [
+        "didanosine",
+        "hydroxyurea"
+      ],
+      "pmid": "11322264",
+      "endpoint": "24-week plasma viraemia in the human randomized arms",
+      "locator": "abstract",
+      "source_sha256": "0da7c4dec016f9e6fb1e7dd587f764045ba7c458176e8531944c68f81e8070e1",
+      "index_drug": "didanosine",
+      "measured_entity": "physiologic_response",
+      "population": "同一 29 人試驗的 didanosine 組與其他治療組",
+      "limits": "病毒量降低屬特定條件的反應。另有胰臟炎風險差異，不能推論安全或建議合用。"
+    },
+    {
+      "pair": [
+        "hydroxyurea",
+        "tenofovir disoproxil fumarate"
+      ],
+      "pmid": "11707669",
+      "endpoint": "28-day change in plasma HIV RNA versus historical control",
+      "locator": "abstract",
+      "source_sha256": "e181a8ac007b85608a91cdef2f85b454f7a81024abfe9a16c15158b9e8664ace",
+      "index_drug": "tenofovir disoproxil fumarate",
+      "measured_entity": "physiologic_response",
+      "population": "研究合用組八人，對照取自先前研究",
+      "limits": "觀察期 28 天。未在同期隨機分派，不等同其他 tenofovir 製劑。"
+    },
+    {
+      "pair": [
+        "didanosine",
+        "hydroxyurea"
+      ],
+      "pmid": "11316999",
+      "endpoint": "adjusted pancreatitis risk versus didanosine alone",
+      "locator": "abstract",
+      "source_sha256": "a994b0d35d22f4a329d39803f927da861c584e4ca41d7e7feda7557bb94dd532",
+      "index_drug": "didanosine",
+      "measured_entity": "physiologic_response",
+      "population": "Johns Hopkins 門診追蹤的 2613 位使用含核苷類藥物方案的患者",
+      "limits": "CD4 等因子經調整，仍可能有混雜。33 例屬整個研究，三藥組另含 stavudine，不能拆分或合併。"
+    },
+    {
+      "pair": [
+        "didanosine",
+        "hydroxyurea"
+      ],
+      "pmid": "15905731",
+      "endpoint": "pancreatitis incidence in pooled ACTG trial arms",
+      "locator": "abstract",
+      "source_sha256": "7ff9106a8e97e0b6deab4be55144515893c0b498c60aae7ac5d066a64037039f",
+      "index_drug": "didanosine",
+      "measured_entity": "physiologic_response",
+      "population": "1989 至 1999 年參與 20 項 ACTG 試驗的 8451 名受試者",
+      "limits": "合併臨床或實驗室定義會改變發生率。未釐清雙藥組與單用者的分組人年，未見差異不能推定無風險。"
+    },
+    {
+      "pair": [
+        "didanosine",
+        "hydroxyurea"
+      ],
+      "pmid": "10716503",
+      "endpoint": "adjusted sensory neuropathy risk versus didanosine alone",
+      "locator": "abstract",
+      "source_sha256": "d6031673729f506de66cb255af39a47e27d727bbf984d47551af6cbb201a85e5",
+      "index_drug": "didanosine",
+      "measured_entity": "physiologic_response",
+      "population": "Johns Hopkins 追蹤 1116 位接受五種方案之一的患者",
+      "limits": "117 例為全研究神經病變總數。三藥組另有 stavudine。與胰臟炎分析可能有受試者重疊，終點不同。"
+    },
+    {
+      "pair": [
+        "aspirin",
+        "tranexamic acid"
+      ],
+      "pmid": "30459103",
+      "endpoint": "interaction with aspirin exposure for one-year death or severe disability",
+      "locator": "abstract",
+      "source_sha256": "4d1f7b077dddf229adbe2c7fe28b77d51d5e0016c5429629ca62ffd0bcdb0222",
+      "index_drug": "tranexamic acid",
+      "measured_entity": "physiologic_response",
+      "population": "冠狀動脈手術因子設計，按手術時 aspirin 暴露比較",
+      "limits": "一年死亡或重度失能的交互項不能套用到術後出血。原摘要未交代各組實際給藥途徑。"
+    },
+    {
+      "pair": [
+        "clopidogrel",
+        "tranexamic acid"
+      ],
+      "pmid": "23426385",
+      "endpoint": "bleeding and transfusion response by preoperative clopidogrel exposure",
+      "locator": "abstract",
+      "source_sha256": "11169c6e4ddb52d4a482348664404549a2dc02257b3e9c3ed280b5ccfe5deb14",
+      "index_drug": "tranexamic acid",
+      "measured_entity": "physiologic_response",
+      "population": "中國七中心接受體外循環冠狀動脈繞道手術的成人",
+      "limits": "術前 clopidogrel 暴露未隨機，隨機化限 tranexamic acid 與安慰劑。不可用整體差值推論分層效應。"
+    }
+  ]
+}

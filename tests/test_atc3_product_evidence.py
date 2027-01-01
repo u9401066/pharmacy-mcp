@@ -2377,3 +2377,24 @@ def test_s47_iv_is_not_ophthalmic_even_for_mydriasis():
     del missing["route_screens"]["S01E-3"]["studies"]["484693"]
     with pytest.raises(ValueError, match="Incomplete route"):
         M["extend_review"](missing, batch="s47b")
+
+
+def test_s48_gastric_instillation_is_not_an_oral_capsule():
+    _, index, _ = M["locations"]("s48b")
+    if folder := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(folder), "s48b") == M["read"](index)
+    asa = M["lookup"]("AC373441G0")["route_screen"]["studies"]
+    assert asa["922417"]["status"] == "different_route"
+    assert asa["547103"]["status"] == "same_route"
+    assert asa["30459103"]["status"] == "unknown"
+    clop = M["lookup"]("BC22932100")["route_screen"]["studies"]
+    assert clop["23426385"]["status"] == "same_route"
+    assert clop["24315907"]["status"] == "unknown"
+    changes = M["study_delta"]("s48b")["changes"]
+    assert {i["pmid"] for i in changes if i["after"] == "held"} == {
+        "11322264",
+        "11316999",
+        "10716503",
+        "15905731",
+        "18184078",
+    }

@@ -250,7 +250,7 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
             "僅引用截斷前的尿鈣與吸收分率結果，未列途徑。不可外推外用軟膏。"
         )
     if "18184078" in pmids:
-        warnings.append("僅細胞內核苷酸的機制觀察，不推論臨床效益。")
+        warnings.append("PMID 18184078 僅觀察細胞內核苷酸，不能據此推論臨床效益。")
     if "16446328" in pmids:
         warnings.append(
             "僅限兒童口服研究的分隊列耐受量，不同劑量下的 SN-38 AUC 不能解讀為等劑量交互作用。不可據此調整劑量。"
@@ -618,6 +618,31 @@ def case_sources(
         for name in ("html", "pdf", "metadata"):
             source = report[name]
             yield report["title"] + " · " + name, source["url"], source["sha256"]
+
+
+def taiwan_warning_sources(
+    data: dict[str, Any], warnings: list[str]
+) -> Iterator[tuple[str, str, str]]:
+    """Only attach warnings reviewed for this pair, including shared-study views."""
+    members = [*data["claims"]]
+    for row in data["comparisons"]:
+        if row["basis"] == "same_study":
+            members.extend((row["anchor"], row["candidate"]))
+    seen = set()
+    for member in members:
+        for signal in member.get("signals", []):
+            if not (note := signal.get("taiwan_warning")):
+                continue
+            if note["summary"] not in warnings:
+                warnings.append(note["summary"])
+            if note["sha256"] not in seen:
+                seen.add(note["sha256"])
+                sections = "、".join(sorted(note["section_sha256"]))
+                yield (
+                    f"台灣 TFDA · {note['permit']} · 第 {sections} 節 · {note['observed'][:10]} 收件",
+                    f"https://mcp.fda.gov.tw/exportpdf/{note['permit']}",
+                    note["sha256"],
+                )
 
 
 def trial_sources(
@@ -1101,6 +1126,7 @@ class DDIEvidenceProvider:
             "未經專業覆核。美國仿單有版本及地區限制。查核範圍以各筆摘要或全文定位為準，無資料不能推論安全。"
         ]
         for title, url, version in (
+            *taiwan_warning_sources(data, warnings),
             *pk_sources(data, warnings),
             *trial_sources(data, warnings),
             *case_sources(data, warnings),

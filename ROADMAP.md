@@ -9,6 +9,8 @@ Updated: 2027-01-01
 
 [19 席藥證回查](docs/architecture/atc3/registry-114-s13b-review.json)已對應一筆放射性藥品通關編號，仍需補 11 筆同名證號關聯、2 筆包裝或強度差異與 5 筆六位來源碼。保留原分母，候選仿單不晉升。
 
+[研究與警語整合](docs/atc3.md#s48b)已把 hydroxyurea 與 didanosine 留在未解清單。另找不同的第三位直接夥伴，tranexamic acid 優先核對正式交互項。
+
 [跨章節比對](docs/atc3.md#s48-warnings)先查 HYDREA 的胰臟炎警語和兩份研究的事件定義、人年及共用藥。保留雙藥、三藥與四藥原始分組。
 
 [靜脈和點眼途徑](docs/atc3.md#s47b)已分開。續核 atracurium 第 7 節連寫的藥名和 neostigmine 眼用研究。
@@ -43,7 +45,7 @@ Updated: 2027-01-01
 
 [FDA 審評補查](docs/atc3.md#s35-fda)已有六組可查。先找 HFBL 試驗號及末次給藥紀錄、KMD-307-UK 的安慰劑人數及 MIRAPEX 未遮蔽試驗表。
 
-[閱讀清單](docs/architecture/atc3/triage-114-s47b.json)按 187 個名稱列出未滿三個直接夥伴的 189 席，28 席有待核讀的摘要，6 席須先取摘要，138 席須擴充名稱與夥伴，17 席須追其他來源。先做[檢索收件檢查](docs/atc3.md#s27b)，隔離警告與不完整頁，辨識已收研究的爭議配對，再重播固定分母差異。以[跨批去重清單](docs/architecture/atc3/sweep-114-s47b.json)優先查十個僅差一組的成分，包含 neomycin sulfate、insulin aspart 與 trazodone hydrochloride。另查眼用 atropine、口服 minoxidil 與 guanethidine、cefixime 觀察組原表。延伸逐篇途徑核對，先核實[名稱稽核](docs/architecture/atc3/name-audit-114.json)中原欄位一致但文字不同的 44 席，分開酯、鹽、含量與製劑，不更改凍結排名。
+[閱讀清單](docs/architecture/atc3/triage-114-s48b.json)按 187 個名稱列出未滿三個直接夥伴的 189 席，28 席有待核讀的摘要，6 席須先取摘要，138 席須擴充名稱與夥伴，17 席須追其他來源。先做[檢索收件檢查](docs/atc3.md#s27b)，隔離警告與不完整頁，辨識已收研究的爭議配對，再重播固定分母差異。以[跨批去重清單](docs/architecture/atc3/sweep-114-s48b.json)優先查十二個僅差一組的成分，包含 neomycin sulfate、insulin aspart 與 trazodone hydrochloride。另查眼用 atropine、口服 minoxidil 與 guanethidine、cefixime 觀察組原表。延伸逐篇途徑核對，先核實[名稱稽核](docs/architecture/atc3/name-audit-114.json)中原欄位一致但文字不同的 44 席，分開酯、鹽、含量與製劑，不更改凍結排名。
 
 ## 1.1 研究交班
 

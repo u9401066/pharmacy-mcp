@@ -74,8 +74,9 @@ PREVIOUS = {
     "s45b": "s44b",
     "s46b": "s45b",
     "s47b": "s46b",
+    "s48b": "s47b",
 }
-LATEST = "s47b"
+LATEST = "s48b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -102,6 +103,7 @@ CAPTURE_DATES = {
     "s45b": "20270101",
     "s46b": "20270101",
     "s47b": "20270101",
+    "s48b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1185,6 +1187,7 @@ def screen_routes(row, product_route, partners, screen):
         "持續性藥效膜衣錠": "oral",
         "持續性藥效錠": "oral",
         "膠囊劑": "oral",
+        "腸溶微粒膠囊劑": "oral",
         "注射劑": "injection",
         "乾粉注射劑": "injection",
         "注射液劑": "injection",
@@ -1339,6 +1342,7 @@ def screen_routes(row, product_route, partners, screen):
                 "intravenous",
                 "intravitreal",
                 "intracoronary",
+                "intragastric",
                 "intraarterial",
                 "inhaled",
                 "intranasal",

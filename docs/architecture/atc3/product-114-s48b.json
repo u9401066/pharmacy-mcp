@@ -1,0 +1,84 @@
+{
+  "patch_sha256": "39db1b2c977c983991640522788cba782d0c8770eb2744d160506983c00b60c4",
+  "snapshot": "9bd990ebf61453863a345c6dbc7dd26be648dc316df0d353d50a1ec363d8807b",
+  "records": {
+    "B01A-1": {
+      "name": "ASPIRIN",
+      "code": "AC373441G0",
+      "ingredient": "ASPIRIN 100 MG",
+      "form": "腸溶微粒膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第037344號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第037344號",
+          "sha256": "e14ced864756ae8e2abd2947eeb28c8d607f921bbe1abe7803d28036b0cdc399",
+          "observed": "2026-12-31T15:12:46.364463+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC037344%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "digoxin",
+              "methotrexate",
+              "probenecid"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b34fd16685f7d77777ab164cd71c9fb72763a0b38d84fe514f07729efd5d39b7",
+            "3": "bba280d2251b6955699a6178c138b29dc6cfdedded6cd527e33017356fbf603d",
+            "7": "c9c6b763734ed8bcbb8786a3d8daf13b71e6e0acd0721e79f8a2dc22ace63339",
+            "11": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93"
+          },
+          "hits": [
+            "digoxin",
+            "methotrexate",
+            "probenecid"
+          ]
+        }
+      ]
+    },
+    "B01A-2": {
+      "name": "CLOPIDOGREL",
+      "code": "BC22932100",
+      "ingredient": "CLOPIDOGREL 75 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第022932號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第022932號",
+          "sha256": "7a4f810ff15f119e3a4eb12668bfec6e7d7468486d4e890d94566049ae36043d",
+          "observed": "2026-12-31T14:56:33.205525+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC022932%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "esomeprazole",
+              "omeprazole",
+              "repaglinide",
+              "rifampin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "6e756585fcdc55a9533826731480a2fa13efdf79b1d26049baf8de1357535d25",
+            "3": "e0fd34e41e557e6c4aefaba2058efb57af0b115793e19d01e2168e69040fc7c2",
+            "7": "eaca0c29434b17077c22395ff07e840e7652ad4bac05e4a987cb6c8528717d8a",
+            "11": "328d2d7a8ba387e62e656b618981482c6f44efc8b30289de41d23d090beb5989"
+          },
+          "hits": [
+            "esomeprazole",
+            "omeprazole",
+            "repaglinide",
+            "rifampin"
+          ]
+        }
+      ]
+    }
+  }
+}
