@@ -4135,3 +4135,23 @@ python scripts/atc3_challenges.py "$c" "$d/sweep-114-t55b.json" "$d/t55b-status.
 - [15105208](https://pubmed.ncbi.nlm.nih.gov/15105208/) 的冷乳酸林格液用於降溫。未分離液溫與成分效果。[39106541](https://pubmed.ncbi.nlm.nih.gov/39106541/) 允許三種背景抗痙攣藥，不能把整組結果歸於 dantrolene。
 - [9360530](https://pubmed.ncbi.nlm.nih.gov/9360530/) 第一方案五人，第二方案從中選三人給 stanozolol。未確認三人均接受 GRF 刺激與個別反應，不計第三位。[9371526](https://pubmed.ncbi.nlm.nih.gov/9371526/) 的胰島素是血中檢驗值。
 - 用 PubMed Search MCP 取[四篇前批試驗](architecture/atc3/t61-t59-access.json)與[四篇新一輪追查](architecture/atc3/t61-t61-access.json)全文，五份僅回存取通知、三份無可讀內容。分列雜湊及下一步，保留既有摘要判讀。無法以模型推回缺失的對照資料。
+
+## t62
+
+[逐篇判讀 calcium](architecture/atc3/t62-roles.json)。55 項新增閱讀方向共 54 篇。17 篇涉及鈣離子或通道，11 篇是量測，15 篇合併維生素 D，4 篇為建議或一般給藥背景，3 篇缺摘要。另 4 篇各有不同角色。
+
+| 原始來源 | 原候選應如何處理 |
+|---|---|
+| [19269903](https://pubmed.ncbi.nlm.nih.gov/19269903/) | teicoplanin 是層析柱。calcium 在 leucovorin 鹽名。兩個方向共用一次閱讀。 |
+| [11716045](https://pubmed.ncbi.nlm.nih.gov/11716045/) | thyroid 是疾病用語。核對的是 levothyroxine 與碳酸鈣。 |
+| [33742787 表四](https://pmc.ncbi.nlm.nih.gov/articles/PMC8301576/) | calcium 是 rosuvastatin 的鹽名。plasma protein binding 為結合率。不同段落將代謝物寫為 DM-4013 與 DM-4103，暫停代謝物歸因。 |
+| [37959369 第 3.2 節](https://pmc.ncbi.nlm.nih.gov/articles/PMC10649665/) | 189 人分三組，補鈣兩組維生素 D 每日給，未補鈣組每週給。回溯比較不作直接交互作用。 |
+
+[沿用四組檢索](architecture/atc3/t62-reuse.json)，[重新預檢](architecture/atc3/t62-preflight.json)後回讀[三篇原文](architecture/atc3/t62-tables.json)。[41444308](https://pmc.ncbi.nlm.nih.gov/articles/PMC12738674/) 表一 344 人中有 328 位女性，表四以 92 對 252 人分析兩年腰椎骨密度變化。不得將兩種補充劑拆成兩個藥對。
+
+重播使用先前的兩份 sweep、後一份的出版狀態與人工決定。新增、遺漏、重複及有版本警示的 PMID 都要重新核對，未改變原閱讀清單或藥對分數。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_partner_roles.py .cache/atc3 "$d/sweep-114-t55b.json" "$d/sweep-114-t60b.json" "$d/t60b-status.json" "$d/t62-roles.json"
+```

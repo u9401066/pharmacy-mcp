@@ -1,0 +1,1653 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t60b",
+  "inputs": {
+    "sweep-114-t60b.json": "f95a71109fe3978328cc887aaa752d704ed94fdb1d171b3ba33e6f60644bc3ee",
+    "t60b-status.json": "c5a82f49ea0f6983231b74b21a2c531f41c0974186307ad45d83d3364ec533e6",
+    "t62-reuse.json": "a8f08ffe9c4e0f7dac3c061e39c2f05aaae3edc686ee59a6f0e7a346a698198c"
+  },
+  "current_sha256": {
+    "C03X-0": "a774b83b5c5498709034c6c557db675a40c0d6c18091b45adc8d33e4e1bc1814",
+    "q3-levothyroxine": "c4a0a6c9dc8c2e06190d2b71b36b275fee87761c6c533b3b01ee0652b6d0133e",
+    "s96-den": "23f3f1fc01806ab59b3b89ac08c2538b212098351464938fb896c29b6dccd833",
+    "t15-bone": "4970fcb71a318bf66528efc67851ec2458a03d8f10bf13783292f8df17cb6834"
+  },
+  "counts": {
+    "new_searches": 0,
+    "reused_searches": 4,
+    "historical_searches": 3728,
+    "historical_pages_read": 41,
+    "pmids": 142,
+    "repeated": 142
+  },
+  "actions": {
+    "check_species": 10,
+    "inspect_control_and_endpoint": 11,
+    "read_other": 116,
+    "retrieve_abstract": 5
+  },
+  "records": {
+    "10811290": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7f9a2d71fcc89afdfaf0b9755ae92d415eb7035d07c1968c1a9e6c3b9c7c622e"
+    },
+    "10838651": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [
+        "A12A-1",
+        "H03A-0",
+        "q3-title-levothyroxine",
+        "s11-calcium-supplement"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3ddb65a885afd90997f6fcc4f1be669173f108733a807e4ae3621a3280e22862"
+    },
+    "11716045": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [
+        "q3-calcium",
+        "q3-title-levothyroxine",
+        "s11-calcium-supplement"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fec8f8089c02729bdb1c6ee21d33d2db7abc253fd4271b9bfea209b5edebde17"
+    },
+    "16211205": {
+      "current": [
+        "C03X-0"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0e996ccaf4ae0b9f771d3e31d06ac2eefb3f4b9a30a26d3dd140f91d74dc72f4"
+    },
+    "16322336": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [
+        "q3-calcium"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8da683e855fb6aeb5a6a796f2ce52a4cae14b4e2ec0046dc6261ed7db81b83fa"
+    },
+    "17216296": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [
+        "r3-calcium-acetate"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b6a89301a11cb50885081625dc0be61f039352246c14b131401b7818eb88fa70"
+    },
+    "17703139": {
+      "current": [
+        "C03X-0"
+      ],
+      "previous": [
+        "pk-tolvaptan"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dc4dc0570d60119aa15db801937793653b410109074b8630fbd4cb20f38c468d"
+    },
+    "18208953": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [
+        "A12A-1",
+        "q3-title-levothyroxine",
+        "s11-calcium-supplement"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "19052491": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4b2585e404a70b2d1426535247f8b772b06e20149e8c1e440b4449c6039a656b"
+    },
+    "19119983": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "20399288": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "66dc9c2cd703183facf9b1419e394731f885e4e269cc394224101d6b96dce98a"
+    },
+    "20554088": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [
+        "B03A-2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b6b192e274c25d9f031f0bedb9a6c83b114717d0823bca8da0f978aafded8dd7"
+    },
+    "20679500": {
+      "current": [
+        "C03X-0"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7419f40bfd5e42cd20afdcd2dd821c6cbac228cd6b83b27103b09662613fe8d8"
+    },
+    "21595516": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [
+        "H03A-0",
+        "q3-title-levothyroxine",
+        "r3-calcium-acetate"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a84c49b6cc111bb36cdeb8bbac0d892b4fc35a6f68cc26a721ff6b5b39811c14"
+    },
+    "21853290": {
+      "current": [
+        "C03X-0"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "05507ec953ca23eae7d7581c082a882d5d8d1ec775d7098f0a022f85ee56396d"
+    },
+    "21988334": {
+      "current": [
+        "C03X-0"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "155dee21ab27ab8b899e8ab88b3285a99bb5fc0b6954e527275060fea64dd2a9"
+    },
+    "22120090": {
+      "current": [
+        "C03X-0"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "75bc0cbb8e01d6175e7a134a414bfb6389f266ed66ecd7b7f0bdcb3b6c57d772"
+    },
+    "22585285": {
+      "current": [
+        "C03X-0"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dd98a0b49864636aea97b54e1b678b60a2bd8f5fd8149614e180eec5ec3cc26d"
+    },
+    "22859921": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dbb5d88e212260dc2941fd9b4c497d4e50a3d4e5f1c61a724adf1fb5b3d111eb"
+    },
+    "23647409": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [
+        "q3-title-levothyroxine"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "557787ec8880223d1657423d954d22260428fe84e1e39fdfdfe997d4a26ee766"
+    },
+    "23961251": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "80cbe6bd3ef23497d3b344d40b84a97f36ce028d453643f76f8ddedeb6cd89a3"
+    },
+    "24517156": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [
+        "s14-denosumab",
+        "s14-teriparatide",
+        "s33-denosumab-anabolic",
+        "s47-deno-kin",
+        "s47-deno-safety",
+        "s53-deno-1",
+        "s82-den",
+        "t01-den",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0bd1bccac43b30463d7576939b8080ed8d2d7d9784eef96af22a0a21460c0c30"
+    },
+    "24615021": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "650f3536a4723429493e95f3feead528f9741c39b3c9a17f76ae1b0d602e47a2"
+    },
+    "25183496": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "120597669a7304c083b93341ff720c7cc9ea4f7d27d71f7de0373498aff1c644"
+    },
+    "25328865": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fb5217ba859afa6140a919e1b15f25f6f4db2c172483d5ae55658a0f3df64dd9"
+    },
+    "25997504": {
+      "current": [
+        "C03X-0"
+      ],
+      "previous": [
+        "pk-tolvaptan"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "18237d2decfcf3a89d3e17054888d569c5f352d0335f1baccde906fb7369d12f"
+    },
+    "26308229": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b0dc7247a8fc54574c51ea9e6649c0d30b28a5cb31a8f54f0c1f2eba8dac0155"
+    },
+    "26605043": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8c077b34971bf1e44df6c441666b8288534932b9bddbadd170acfc329ec296d7"
+    },
+    "26666998": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s33-denosumab-ca2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "90a162379cc1521b545cf35e011a2b5648389ae4d37b60e4975b994bd50757fa"
+    },
+    "26861701": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "26881176": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aa61eaa2a3f3f7246c654243c42bee0b549aee2bc6d87dfff68184c4a375abd0"
+    },
+    "26947314": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s23-denosumab-pth",
+        "s25-denosumab-combo",
+        "s28-calcitriol-therapy",
+        "s33-denosumab-ca",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "61e38bc319262011f39cf8b769e545b6edf281cc2ad3410816e8e0f27ed1def7"
+    },
+    "27172934": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e9722585734b30f1f9118ca8cf8718e6e019e8c71f4803467f4de92bb5673be4"
+    },
+    "27250971": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s14-denosumab",
+        "s14-teriparatide",
+        "s21-denosumab",
+        "s22-denosumab",
+        "s33-denosumab-anabolic",
+        "s53-deno-1",
+        "s82-den",
+        "t01-den",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4421575c2fb32157ada62e3442bd7b3545940a5b3710e6e144c5fab3f49de5fd"
+    },
+    "27613490": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [
+        "s94-rad"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "96c8c07d4f01c49bacce2678b13375e2c8d40f2c4522f78329970596f6a3ee4b"
+    },
+    "27666299": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a0204b25dfac12dbb63cd1583ba1ab617c04926b18f3a0179e15d84c718d35cf"
+    },
+    "27679503": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s33-denosumab-anti"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3497feaec51235708c18ebd31fa26d7d2d8c13d0b0d760ed56dac0baef3324cb"
+    },
+    "27766589": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "200aa66e3293e70f4bcb8da771c3edeaa076b1ae492d396cb8f2b4e2e002b916"
+    },
+    "27798510": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s33-denosumab-ca2",
+        "s53-deno-2"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c4fc30b7ba31de6a02344614d78c413436551e748bef149b2b5df61ef6221b3c"
+    },
+    "27830384": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s82-den",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "80cc85af85afd367f7829612dc595031bd6d7b379ba726d37b5e5ce1a9f5ca16"
+    },
+    "28220258": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8106f59c8762b5a87cfba1b5d6a379b615043f7ea2bf4bc66cf318969d9ffd74"
+    },
+    "28289268": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "53d675bb689c6bfc4af8aa2a3d09300aa872c31754d9ce42d627beb0b7ef259d"
+    },
+    "28382583": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3fa218ce4824d071eaa262fa7262ca3c8ba52419b880d862d712332272b7ae4e"
+    },
+    "28397581": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a3e63a6474020f201f8367eae81019010e158b62bf3a4678e8147952ab41635a"
+    },
+    "28445420": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s33-denosumab-ca2",
+        "s33-denosumab-comb",
+        "s90-deno-human"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "001694204ca8ba4b562c0272ab8350b5aaa1574b933db3ec3d7f74bbcbeda362"
+    },
+    "28839438": {
+      "current": [
+        "C03X-0"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5476a1cd774c181769e47d267a0e55eac68a5263d888c72b52843ed3ddcd5ada"
+    },
+    "29021920": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s90-deno-human"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "193f22197bf76b4061e2542a1aad2252d1e79488a96bf0e8ed246e2aea83127f"
+    },
+    "29123990": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f5cd8d63ef0ffa2fb34056a4ef7403809a5c1e8d826c431eb26a212f256f26c4"
+    },
+    "29221983": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "63c2a68e1c03cb3dd3907809b3655f3357eabcb81f9de2efabccc9c7c231c8e8"
+    },
+    "29495518": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo",
+        "s33-denosumab-ca2",
+        "s33-denosumab-comb",
+        "s90-deno-human"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ffd3ba00a905da6432b5be93bed4fdc70ee7a70a3aec295a4ace75bb9bed043e"
+    },
+    "29589994": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "45e4932a77c3fb4a77f2a9324bd95a932f653a685cc95f5b3eddb59dd545e932"
+    },
+    "29662314": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "564a43ab1518b211050f2ab222e8fd0971a2ca354cb6b6603ba0f1c1ee98dfc1"
+    },
+    "29721807": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo",
+        "s82-den",
+        "t01-den",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a92f943815f48c54ca527fd731c0e6da824039c198b30b27f800b51f51dc7aee"
+    },
+    "29760305": {
+      "current": [
+        "C03X-0"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1629d5af89f6609cc9601910962ee9dc7afacb8b7d0c92cb1ea421858806022c"
+    },
+    "30292818": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [
+        "t22-s47-deno-kin",
+        "t58-relaxant"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "35b8b2554f2c56e59cdf73b9054dd5a0e4bcb1de2bf88f8a1951e56f802ddbd0"
+    },
+    "30370940": {
+      "current": [
+        "C03X-0"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "42811d7027574dbfb574a1236d23f47cd28ede16bccab33f6d76075e928e2b02"
+    },
+    "30519493": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f5404bf39ea58e885c82b13a2496293ce0ae9d09f3598c0038dd419c513045a1"
+    },
+    "30588001": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s90-deno-human"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7bd16a369c8b7712030f695bd37eb1b1f037801cf95095fbc07eb4759657491a"
+    },
+    "30618176": {
+      "current": [
+        "s96-den",
+        "t15-bone"
+      ],
+      "previous": [
+        "s33-denosumab-ca",
+        "s50-cal-binder",
+        "s88-alf-4"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3abd2de1e46916d8fcbc5037dfdaaf9554c9b6d0ec69458685abe2d5096f4f88"
+    },
+    "30711330": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [
+        "s14-radium-223"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8d0e4345b933dbf711bf34b91111e8cdbe71b772cd34f2149eaaa5841c116667"
+    },
+    "31002319": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b76a7d205f4a6c1f33b039abf6704f1d2331880d1ad0609823ac8f0de92d47ba"
+    },
+    "31003599": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [
+        "s98-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "71a7f680df8522733fade2dffd844b7b27ee9b9580a4a59d2cfe3fdc3761e00e"
+    },
+    "31282013": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s33-denosumab-anti",
+        "s53-deno-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eca2ca4caf9faeb4bc925ffce29f2de0cfd0ee036c7686ca287f197a26214e82"
+    },
+    "31533771": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aa0323e18a49ef1a617bf7b88f534ee7180ae588c03cad8c7cd17379a99c1426"
+    },
+    "31546017": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [
+        "s53-deno-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "562eb6efd718b0f97ff5c5886e39ecdc899c163cbae1ac944c3e4222dea0278a"
+    },
+    "31614356": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s33-denosumab-ca2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0782ff6ba743ae07100fd24445ed197f603164eb9a229a8f2650038259b1a742"
+    },
+    "31715340": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1f99d43c3735ee946c68a253bdae700dae472cb5a48e56ef24c7318b8adec8dc"
+    },
+    "31779595": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2d2d782c645ccc77301cc6d708c3eb2b9cbe6cff1caf127c26320762e7d2a337"
+    },
+    "32009426": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "75e52a34906e81e2fb414a894405e315182c6e018901b8062bed246b47e028e5"
+    },
+    "32241780": {
+      "current": [
+        "C03X-0"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "525f43f6f6be6c4928f69368d8fb078dc6dfb422c339d2656fdba6dcd0859f0e"
+    },
+    "32272825": {
+      "current": [
+        "C03X-0"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "32333877": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo",
+        "s47-deno-safety",
+        "s82-den",
+        "s90-deno-human"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7792ed894ae9bae9cce1a7c2dc31db7dd7a741c0f8912c00f0294dd7c4b9a5b5"
+    },
+    "32855233": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "55085898b2e885e88cbcdabfd58e75bb63d15eab55485e0a0a8cf49d58e9c078"
+    },
+    "32964674": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4fc74d10a0e7dd46c4794d0794d5fabbd8a07ea723d41038ab6513816dcee185"
+    },
+    "33099916": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s53-deno-2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "239b59e763ed1077e3ae440d5ac050c1bf0cea9951cadf1a56f524b529472fca"
+    },
+    "33387064": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s20-denosumab",
+        "s98-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c83a0cdc1474c2c6eac622212f0a82692d7158b85a9a635a94827df8a4212f5b"
+    },
+    "33441770": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s33-denosumab-ppi"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "583209993b24de9f0f7a2237fc1d01f04e1745521f9974801ca912c2a012db48"
+    },
+    "33579002": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "42d2da885df5ce487143aef3dfc8e2a7a92937ccc2769c7c16ef2573d7b97090"
+    },
+    "33742787": {
+      "current": [
+        "C03X-0"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ad178723203e4df12eb40763a64b09a9297cdb586ede38ee9bb76b7a475a18eb"
+    },
+    "33821302": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s33-denosumab-anti",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4e8a32f8248bbc0dac80d08f60a4fba91cbeb67457cfe74c99cbaa73c725b441"
+    },
+    "34009703": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "12d5e5c670c05acdccfd4573e38208156b1e6ce885fd848de54b5810fc6a2c2d"
+    },
+    "34113694": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dc03896b409f2e376eb6198f97721b91e18d9572612f82877a56766615023563"
+    },
+    "34532612": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e063d30389d2922d85fb83f69ce6c38b48f67c6406ebd934e76f24213dffc295"
+    },
+    "34738836": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s33-denosumab-anti"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ca4848c0df63e2dba85c6eff5d0b0d289db08cd0e0a1e150df9be1ca3ae88568"
+    },
+    "34853264": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6004fa85b851bcc8da456f2586c7e86a3c62571270127f4cb5a0ed6ab0707b02"
+    },
+    "34977081": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "54a0cca4db2dd9b105e9ab16670ee8a9f5afb077450dddf0937d4cfca7a06f75"
+    },
+    "35249242": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "371a7d59b7259d4d885501072d389dd51065bcdf94f8e768fdbdeffb72c97bc4"
+    },
+    "35262727": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fbbbdc1731800aae498a0eb9289eb4447e28d7c783be792cca2aa065ae3ff636"
+    },
+    "35383950": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s23-denosumab-pth",
+        "s25-denosumab-combo",
+        "s33-denosumab-anti",
+        "s33-denosumab-ca"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2c3818b1dfa52af7205615a5f07d7499d2d431bc63f8dc386b5726560a221a82"
+    },
+    "35604424": {
+      "current": [
+        "C03X-0"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "68cecc905e9201a53a566a80703736a0fc8b3f021740f3b7bfa40969ab8ee76e"
+    },
+    "35751664": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s33-denosumab-ca2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d8da207c2f021ab8ad795e2169d26b631168b411d932c9f91023d241e7b8b90b"
+    },
+    "35875967": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "577e9013fc0d95bb2e2a18a348afd5b7eafa6e305193733a1f1ce788580462d2"
+    },
+    "36065588": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d6c5610f53e2d158b2a5d60e0f14f5fd88632409db9b26ba0ea16df908eebc0f"
+    },
+    "36105807": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "18d145559f02fa309f5f978cb1d751aa90521236053ee153676d7679f9b6f3f2"
+    },
+    "36158710": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a740786e8f8b236c34542897bf3996b51bc22689203ff437b78e549136af897c"
+    },
+    "36316649": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [
+        "s90-deno-human"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b9e9a6c408d1b27346788df51c76be0324260f3290a71a23b0c00e6b7b29f30a"
+    },
+    "36596529": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s33-denosumab-ca"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5a8b99f0ad5d9617e6a932bede00ea604287eb01a78043296bccb566fcbd3dbc"
+    },
+    "37808402": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "38fce6e21a08e13600a1839caafb58761fe325b851de4331b762f85293ba0672"
+    },
+    "37959369": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6a30be86e5677afbce7e7277b93864d033c7df29ef379658d454928459db4cad"
+    },
+    "38235310": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e43d1129430016a3b8dfe0fd038de3496ff2ead120fcd1a7788253e697abcdd4"
+    },
+    "38324176": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "70aa689fb43d7d023d7e58d6ebef9a288208bf1518171349f4a588a86c724c9a"
+    },
+    "38360579": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [
+        "s20-denosumab",
+        "s98-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "87a74587a798cb54569d35c673e84d103bb630c8eaaac6d9ae6080ed46750e90"
+    },
+    "38544922": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s82-den",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "97e158d967a9691db699edb565d572ae2979386f43bf76c102b3a77b98dfd7d8"
+    },
+    "38554774": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "577b7f3d443d6dbe4bd25b17f692e341f836c5b69d02b43369c652e417362da7"
+    },
+    "38942353": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo",
+        "s82-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4171189da07c0597adb0821a4fc52f7130c84418554b24cd19fe9f4bf193a9b7"
+    },
+    "39041711": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s90-deno-human"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ec4ef1d1153cfb3a8430cafb3ada2311147cc125939f8dccbaf4898532a14d20"
+    },
+    "39074987": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "722462764168c486674fd0612346925bc775f3718ec768333c553efcf7b6ef4e"
+    },
+    "39112628": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s14-denosumab",
+        "s33-denosumab-ca2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "502fd4af23cda5658819975225e1def10fa01494522fa7c6d3ffb2269b91d16c"
+    },
+    "39206788": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e7ac59bab33ee0fbcbfbfc37ca3dbf5575fbf2a677594578da6f791289c3315d"
+    },
+    "39289209": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo",
+        "s33-denosumab-anabolic",
+        "s82-den",
+        "s90-deno-human"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e803f8c2bdff04975c4fca0c9b40402335fffc186cdeb56f436847b9fa3e6f85"
+    },
+    "39334301": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bbae648d6e0a5247ca08f9cff7981bcd785abf48a9c6eea95a7388455a694aeb"
+    },
+    "39543530": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "46b5dfedbeca6934f25ccd05db52ba407da329ae4faac0ccb6ae891d8e07bd5b"
+    },
+    "39680076": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4003df550440374a76572c8074ec051457a57ed0a843d700e42d6358e7c63261"
+    },
+    "39933434": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s33-denosumab-anti",
+        "s33-denosumab-ca2",
+        "s33-denosumab-comb",
+        "s47-deno-safety",
+        "s92-deno2",
+        "s98-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2fdd64ab87e80fb81ee7da44d9c1db5ab12d534f7023ba95e8ac346d02921f29"
+    },
+    "39949916": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2f53a658bcd678de8c6def4ecf88bfceaf3afe88c55b07ece830a2516003f866"
+    },
+    "39951226": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo",
+        "s82-den"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b769c9cb62c7324c28aaf0aa07ab3ad625bb8cf392be58df794a245d370a364d"
+    },
+    "40746103": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9e1d66dd21eec536d675e7b17ba4058c1da83223bffe905981f6663c206f0584"
+    },
+    "40943851": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4d3e4e51ce363b8a78f64c4fa2950f88103a37a27528a5834fe4f1c45f56800c"
+    },
+    "41106713": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [
+        "s53-deno-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d5cc67ba14a7bcbc06f76b02d3a6254718ce11a78990eb1865ab27607d0f52dc"
+    },
+    "41313045": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "41313969": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7dbc86111df71b6181f24b917c92dab3de7c8322e1a92cd5a5a54bd28af5d9a8"
+    },
+    "41327832": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s22-denosumab",
+        "s23-denosumab-pth",
+        "s25-denosumab-combo",
+        "s82-den",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "90698ef655591a32754d16edb2f14236c53fbc99fa36bb62371c5289dfca2a89"
+    },
+    "41399766": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2de6211a351a77cbcae35652d8450e729ac874df595242d734da7ecf3e089ff4"
+    },
+    "41444308": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo",
+        "s33-denosumab-ca2",
+        "s33-denosumab-comb"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d11cb0b8d996849a864cf4ebb543cafa5db1a9aeb30674132fa0ab0dad3287f7"
+    },
+    "41498097": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s82-den",
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f916f2435c30c4f182b5ce93c17f2a43df406bb1e456bc620189e5918f474469"
+    },
+    "41876722": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [
+        "s98-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6a4824034c945d76fbd4248d10bae91bb9ae1a43e093771852797d9e68c4a614"
+    },
+    "41949681": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s22-denosumab",
+        "s82-den",
+        "t01-den",
+        "t22-s47-deno-kin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "27439533d026f769e7ef6b71d1074a64cebeeac3091399fa3efa423da269a25d"
+    },
+    "42096654": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2e02caa53333c6057e5c4e86634098a9bc510734ab5686382264ef0c1698f701"
+    },
+    "42159645": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0679e1f23f1bfc77ec868b62a7ee149ffabb70d4e20a5d120b4954fa98fca0b0"
+    },
+    "42212302": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "62994c9a12aec2193453b3f4cea633a813af172d55aa80d10b7daf07faaef305"
+    },
+    "42289221": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [
+        "t01-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7b326ba81e832302f36af0c849ecc0a1afe6d0b3a53f6aba2854ffe73c5eedc4"
+    },
+    "42301302": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s90-deno-human"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "302f53b05f05c9881af78131e413ae02d1ee2d754d266e76389f0bc6f5076f0d"
+    },
+    "42419924": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s33-denosumab-ca2",
+        "s33-denosumab-comb"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4a0dc2080c3ce9d71f338d656f9fe454d175d79664b2f65877e747f0fcb4d4e4"
+    },
+    "42513484": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "t01-den"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f3fae36e6c0573af66bfa37b4c5989f606ae783ebf353a90e68e34685f40e2f3"
+    },
+    "42591318": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b6629add56f27926b63b31269c18f5e9457ab94115c5f76e2c52af94fec58684"
+    },
+    "42725242": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3d3838ecf85bba6c3d4156c17a6b1d54b41dedba41b991df5bca1ca38bb3e828"
+    },
+    "42728370": {
+      "current": [
+        "t15-bone"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "89f6e8142606b0f77dd6f51c60d1a380674e6c636c9a577e6f440c79db027c5f"
+    },
+    "42761068": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [
+        "s23-denosumab-pth",
+        "s25-denosumab-combo",
+        "s82-den"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5b1e55bd5417fe33f83a9a48625bd8c69e79e0489e22eaae954e332bd543d28b"
+    },
+    "42890451": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fb94173d7000a4c2bd7e299ee67fd5a3616200eed674bdd4bd55031b767e274f"
+    },
+    "43140950": {
+      "current": [
+        "s96-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e6dd1aba03c869d20e8bed931e7b04143adeffe24238ba6a6199215dca98772d"
+    },
+    "9288700": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6ef3b4b7bda9b1f30901361d0b0b68a81b93059aaae5d6d68d510692612164ad"
+    },
+    "9737361": {
+      "current": [
+        "q3-levothyroxine"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "15366dd51ba092d2367f1898d2e4260ae40dbb3e52cfe8d752dda2cf5a206eff"
+    }
+  }
+}

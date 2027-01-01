@@ -1,0 +1,754 @@
+{
+  "scope": "partner_role_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t60b",
+  "sweep_sha256": "f95a71109fe3978328cc887aaa752d704ed94fdb1d171b3ba33e6f60644bc3ee",
+  "inputs": {
+    "sweep-114-t55b.json": "86c8a614fbd770850d35054b7fd66c4c847a45e61456efbdbd1fadd423d03680",
+    "sweep-114-t60b.json": "f95a71109fe3978328cc887aaa752d704ed94fdb1d171b3ba33e6f60644bc3ee",
+    "t60b-status.json": "c5a82f49ea0f6983231b74b21a2c531f41c0974186307ad45d83d3364ec533e6"
+  },
+  "partner": "calcium",
+  "directions": 55,
+  "role_counts": {
+    "assay_and_salt": 1,
+    "cell_or_channel": 17,
+    "combined_supplements": 15,
+    "different_substance": 1,
+    "measurement": 11,
+    "observational_dose": 1,
+    "probe_salt": 1,
+    "recommendation": 4,
+    "title_only": 3
+  },
+  "groups": {
+    "cell_or_channel": {
+      "pmids": [
+        "10780986",
+        "11750901",
+        "11911839",
+        "16826409",
+        "17972624",
+        "1928768",
+        "1943084",
+        "19912801",
+        "30655298",
+        "30798905",
+        "31525786",
+        "33090434",
+        "8119663",
+        "8913363",
+        "9073558",
+        "26303606",
+        "41766283"
+      ],
+      "basis": "鈣離子、通道或生理機制，沒有確認獨立的補鈣暴露。",
+      "next_step": "核對實際給藥、劑量與人體比較組，不以通道或細胞實驗立案。"
+    },
+    "title_only": {
+      "pmids": [
+        "18934385",
+        "2449774",
+        "13595588"
+      ],
+      "basis": "僅題名可見鈣代謝、保留或細胞膜。",
+      "next_step": "追正文確認是否給藥及是否有對照。"
+    },
+    "measurement": {
+      "pmids": [
+        "21491487",
+        "29721807",
+        "29933364",
+        "33132906",
+        "38360579",
+        "39008783",
+        "40650741",
+        "43259480",
+        "28828345",
+        "34959951",
+        "41634836"
+      ],
+      "basis": "血液或尿液鈣、鈣平衡等量測不是補鈣療程的證據。",
+      "next_step": "查方法、暴露及時序，分開基線、終點和補充劑。"
+    },
+    "recommendation": {
+      "pmids": [
+        "21060033",
+        "21353695",
+        "23265605",
+        "24162260"
+      ],
+      "basis": "建議或一般給藥背景，未分離補鈣比較。",
+      "next_step": "查各臂實際暴露與依從性。"
+    },
+    "combined_supplements": {
+      "pmids": [
+        "22461041",
+        "28445420",
+        "29021920",
+        "29495518",
+        "30588001",
+        "33387064",
+        "33975993",
+        "34738836",
+        "34853264",
+        "35383950",
+        "37873516",
+        "38205220",
+        "41444308",
+        "41760038",
+        "43106968"
+      ],
+      "basis": "涉及維生素 D 和鈣的共同背景、方案或聯合比較，無法單歸因於鈣。",
+      "next_step": "核對補充時點、基線與分臂，協定不作已完成試驗。"
+    },
+    "observational_dose": {
+      "pmids": [
+        "37959369"
+      ],
+      "basis": "回溯三組各 63 人，B、C 維生素 D 時程相同但鈣量不同。",
+      "next_step": "查分派、實際飲食和腎功能。未見差異不能推論不必補鈣。"
+    },
+    "assay_and_salt": {
+      "pmids": [
+        "19269903"
+      ],
+      "basis": "teicoplanin 為層析柱，calcium 為 leucovorin 鹽名。兩個方向同篇判讀。",
+      "next_step": "追人體合用試驗，不以分析材料建邊。"
+    },
+    "different_substance": {
+      "pmids": [
+        "11716045"
+      ],
+      "basis": "實際比較 levothyroxine 加或不加碳酸鈣，thyroid 是疾病詞。",
+      "next_step": "核對原藥動數據，不轉給 THYROID。"
+    },
+    "probe_salt": {
+      "pmids": [
+        "33742787"
+      ],
+      "basis": "rosuvastatin calcium 為探針，plasma protein binding 為結合率。",
+      "next_step": "重核表四、代謝物編號與各分母，不能當作補鈣或血漿製品。"
+    }
+  },
+  "records": {
+    "10780986": {
+      "names": [
+        "DANTROLENE"
+      ],
+      "searches": [
+        "t01-probe2one",
+        "t22-s50-dant",
+        "t25-s49-dant-test-2",
+        "t25-t09-dant-1",
+        "t58-response-3"
+      ],
+      "material_sha256": "510218e29f540f7b7a146aaec6a9219d59112b507e496cbdeeb1fad8fcd5b71c",
+      "role": "cell_or_channel"
+    },
+    "11716045": {
+      "names": [
+        "THYROID"
+      ],
+      "searches": [
+        "q3-calcium",
+        "q3-levothyroxine",
+        "q3-title-levothyroxine",
+        "s11-calcium-supplement"
+      ],
+      "material_sha256": "a40a2c62f03b9a959c1b3654dcb976aeac3290a6b3105452351f897b240197a9",
+      "role": "different_substance"
+    },
+    "11750901": {
+      "names": [
+        "DANTROLENE"
+      ],
+      "searches": [
+        "t22-s50-dant-int",
+        "t25-s49-dant-test-2"
+      ],
+      "material_sha256": "78f8e2f193e35169fffafd0c02c1374b61e9d39f854ec2da80b9451ab2626197",
+      "role": "cell_or_channel"
+    },
+    "11911839": {
+      "names": [
+        "DANTROLENE"
+      ],
+      "searches": [
+        "t25-s49-dant-test-2",
+        "t59-dant"
+      ],
+      "material_sha256": "d8456b1e4f33546193ecf114b7f1b9e9cdd91d60dfdd24d7f2bd1e03f82600d2",
+      "role": "cell_or_channel"
+    },
+    "13595588": {
+      "names": [
+        "THYROID"
+      ],
+      "searches": [
+        "t22-s34-somatropin-probe"
+      ],
+      "material_sha256": "4ca9b89fd6bc19b852c2e6dc199fe9d143b5ef06ae1a31cff9bf7169b0787fe8",
+      "role": "title_only"
+    },
+    "16826409": {
+      "names": [
+        "DANTROLENE"
+      ],
+      "searches": [
+        "s49-dant-test",
+        "t05-dant",
+        "t09-dant",
+        "t22-s50-dant",
+        "t22-s50-dant-int",
+        "t25-s49-dant-test-2",
+        "t25-t09-dant-2"
+      ],
+      "material_sha256": "360cfec9674da4c58bde5457b4f206eef09fb42e6aadc35419390f8d5ae661ac",
+      "role": "cell_or_channel"
+    },
+    "17972624": {
+      "names": [
+        "DANTROLENE"
+      ],
+      "searches": [
+        "t25-s49-dant-test-2"
+      ],
+      "material_sha256": "3c63c38b0c6a3e439d508718396c52b8e5c1a0fb91662ca92da6c66ec4f081a2",
+      "role": "cell_or_channel"
+    },
+    "18934385": {
+      "names": [
+        "METHYLTESTOSTERONE"
+      ],
+      "searches": [
+        "t17-methyl"
+      ],
+      "material_sha256": "09ad67dd85a0522934e700c311354218333c8e863d807886c3089c394c2bebb3",
+      "role": "title_only"
+    },
+    "19269903": {
+      "names": [
+        "LEUCOVORIN CALCIUM",
+        "TEICOPLANIN"
+      ],
+      "searches": [
+        "s34-teicoplanin-arms"
+      ],
+      "material_sha256": "f40e7814556e5182e10204f0721c64642ac800a830be02e5a621707ac7508cd0",
+      "role": "assay_and_salt"
+    },
+    "1928768": {
+      "names": [
+        "DANTROLENE"
+      ],
+      "searches": [
+        "s96-dan2",
+        "s96-dant",
+        "s98-dan",
+        "t03-dant2",
+        "t09-dant",
+        "t19-dant",
+        "t22-s96-dant",
+        "t25-t09-dant-1"
+      ],
+      "material_sha256": "23cda7cf885b1f42d8c72c4c7855080d79115c8a50098fe24e74bd1165f00f6a",
+      "role": "cell_or_channel"
+    },
+    "1943084": {
+      "names": [
+        "DANTROLENE"
+      ],
+      "searches": [
+        "t22-s50-dant",
+        "t22-s50-dant-int",
+        "t25-s49-dant-test-1",
+        "t25-t09-dant-1"
+      ],
+      "material_sha256": "7594e49b4bb952f13b137111f738cc44efe9c1a6ce9eca51531677024adfbe92",
+      "role": "cell_or_channel"
+    },
+    "19912801": {
+      "names": [
+        "DANTROLENE"
+      ],
+      "searches": [
+        "t25-t09-dant-1"
+      ],
+      "material_sha256": "2538a97281ed59fde050c3b49768609ab27b97414cb356ad4a918527177cdd2f",
+      "role": "cell_or_channel"
+    },
+    "21060033": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s20-denosumab",
+        "s53-deno-2",
+        "s92-deno2",
+        "s98-den"
+      ],
+      "material_sha256": "3fb6293c4e924ae7efc4518e4ddb9b625c27204f66b581460b91ebece1a273c6",
+      "role": "recommendation"
+    },
+    "21353695": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s53-deno-2",
+        "s92-deno2"
+      ],
+      "material_sha256": "f09c503f0b84f47d0d9d6214a6f9de62307701b253b4fa2eb6c54120c67be73e",
+      "role": "recommendation"
+    },
+    "21491487": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s20-denosumab"
+      ],
+      "material_sha256": "9b0e0b0d6ff436f509039352a3ac9d239fbcd120edca944b8b3a710263782443",
+      "role": "measurement"
+    },
+    "22461041": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s20-denosumab"
+      ],
+      "material_sha256": "d6dbd0b266c1f9b979139783f017b92236996e8c494a4d845a10dba87565d04d",
+      "role": "combined_supplements"
+    },
+    "23265605": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s14-denosumab",
+        "s20-denosumab",
+        "s33-denosumab-ca",
+        "s47-deno-safety",
+        "s53-deno-2",
+        "s98-den"
+      ],
+      "material_sha256": "02f2a71dab4832c16857315fce0177712313b93b0d7e447864ed274bf1a98c25",
+      "role": "recommendation"
+    },
+    "24162260": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s20-denosumab"
+      ],
+      "material_sha256": "a51b58dff0c357c826828177aa7c77a72df4d05ff33e1887e7ec655ae09e04bb",
+      "role": "recommendation"
+    },
+    "2449774": {
+      "names": [
+        "DANTROLENE"
+      ],
+      "searches": [
+        "M03C-0"
+      ],
+      "material_sha256": "fd14954a0e5b7555758b5aeefecc7d456dd1d00df8adf0a54d993eeff9a78a0e",
+      "role": "title_only"
+    },
+    "26303606": {
+      "names": [
+        "OTILONIUM BROMIDE"
+      ],
+      "searches": [
+        "t58-response-0",
+        "t59-ach-b"
+      ],
+      "material_sha256": "657083b09c016991b159b1c756e64c19bed47fe2cf433c559daf607811540108",
+      "role": "cell_or_channel"
+    },
+    "28445420": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s33-denosumab-ca2",
+        "s33-denosumab-comb",
+        "s90-deno-human",
+        "s96-den"
+      ],
+      "material_sha256": "4bd5fc542e508ab12153bc4583d92c8ac5cbe40b55209598c097a997d4d44082",
+      "role": "combined_supplements"
+    },
+    "28828345": {
+      "names": [
+        "THYROID"
+      ],
+      "searches": [
+        "q3-title-levothyroxine"
+      ],
+      "material_sha256": "700046c6ba4ab0fbb04e8f59f413035cc44e28ecb3413b76efbfca259b876f87",
+      "role": "measurement"
+    },
+    "29021920": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s90-deno-human",
+        "s96-den"
+      ],
+      "material_sha256": "901e95a85a148c8f1f80caec8b3b4de62141d256af1ae1ef8c2b84e0c26ca2a4",
+      "role": "combined_supplements"
+    },
+    "29495518": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s25-denosumab-combo",
+        "s33-denosumab-ca2",
+        "s33-denosumab-comb",
+        "s90-deno-human",
+        "s96-den"
+      ],
+      "material_sha256": "c17ef9bc74bf43270bcda286319de3c521895535d76beb42f058f27073f25a2c",
+      "role": "combined_supplements"
+    },
+    "29721807": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s25-denosumab-combo",
+        "s82-den",
+        "s96-den",
+        "t01-den",
+        "t22-s47-deno-kin"
+      ],
+      "material_sha256": "405e6373f7c45767ec5f8df109f3fdda231e7cee8080ce6a9afc67a4a0e1f286",
+      "role": "measurement"
+    },
+    "29933364": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s20-denosumab"
+      ],
+      "material_sha256": "16e522603768f325bcf408c03e6c8b895a44874bec6bd7b8c3af7b9fc474ed69",
+      "role": "measurement"
+    },
+    "30588001": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s90-deno-human",
+        "s96-den"
+      ],
+      "material_sha256": "1e91cfbd0453fcb4950596fc9d783713b0ef61f8e5151b706415af31f0cd27b1",
+      "role": "combined_supplements"
+    },
+    "30655298": {
+      "names": [
+        "DANTROLENE"
+      ],
+      "searches": [
+        "t58-response-3"
+      ],
+      "material_sha256": "388c08054322ca2636a81fb7d65073150f1763832f1b10acdad787de23ba7ecd",
+      "role": "cell_or_channel"
+    },
+    "30798905": {
+      "names": [
+        "DANTROLENE"
+      ],
+      "searches": [
+        "s16-dantrolene",
+        "s49-dant-act",
+        "s49-dant-vol",
+        "s50-dant",
+        "t22-s50-dant",
+        "t25-s49-dant-test-3"
+      ],
+      "material_sha256": "2c4ea50b02209a2b6a56af1196c8b1123f2a24fa593c74257ee69a980cd07164",
+      "role": "cell_or_channel"
+    },
+    "31525786": {
+      "names": [
+        "DANTROLENE"
+      ],
+      "searches": [
+        "t09-dant",
+        "t22-s50-dant",
+        "t25-s49-dant-test-3",
+        "t25-t09-dant-2"
+      ],
+      "material_sha256": "d97d73950195d30ee74789f76dd192d1e69b0a9902a3920f43a41e5f73435658",
+      "role": "cell_or_channel"
+    },
+    "33090434": {
+      "names": [
+        "DANTROLENE"
+      ],
+      "searches": [
+        "s96-dant",
+        "t19-dant",
+        "t22-s96-dant"
+      ],
+      "material_sha256": "e847935021ece747dd8f3b6a98b48953d89e92e057b9761363d8cc5ca7c318d2",
+      "role": "cell_or_channel"
+    },
+    "33132906": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "t33-new-6"
+      ],
+      "material_sha256": "ae6964a15b4032198bd9407becd037edbd0b0c848ddaedb398f13c2b220eab04",
+      "role": "measurement"
+    },
+    "33387064": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s20-denosumab",
+        "s96-den",
+        "s98-den"
+      ],
+      "material_sha256": "6fb9aef4af8d4dd228490778e58383522317fda9d509d0ffe100573777a10f38",
+      "role": "combined_supplements"
+    },
+    "33742787": {
+      "names": [
+        "PLASMA PROTEIN"
+      ],
+      "searches": [
+        "C03X-0"
+      ],
+      "material_sha256": "b108d5ce23effd66bed35d6fff13f2e088b8b90de8922617d5e6661b48f9a5f1",
+      "role": "probe_salt"
+    },
+    "33975993": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s20-denosumab"
+      ],
+      "material_sha256": "95928abd3226829298ae652532a37266e23a5b03aa23b60bbdc701248b459ca4",
+      "role": "combined_supplements"
+    },
+    "34738836": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s33-denosumab-anti",
+        "s96-den"
+      ],
+      "material_sha256": "23b3858eaf594c16cf35fa87a057a5f459026a8bdd3608a7f63c7f923bfeb5c4",
+      "role": "combined_supplements"
+    },
+    "34853264": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s96-den"
+      ],
+      "material_sha256": "9e8068b30f20277000942d3c49e736f54da091b5146755be3e2ceaffd1b62234",
+      "role": "combined_supplements"
+    },
+    "34959951": {
+      "names": [
+        "POTASSIUM GLUCONATE"
+      ],
+      "searches": [
+        "t45-focus-1"
+      ],
+      "material_sha256": "d4d34f0ff0ea746596eef1282e55c0d313c1da2e5138fb58ac5973b29fc8158d",
+      "role": "measurement"
+    },
+    "35383950": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s23-denosumab-pth",
+        "s25-denosumab-combo",
+        "s33-denosumab-anti",
+        "s33-denosumab-ca",
+        "s96-den"
+      ],
+      "material_sha256": "a1e9cdc8bfa4e246eb8a99f401976036b2ecb268f8c9283aade8abdca5f7d756",
+      "role": "combined_supplements"
+    },
+    "37873516": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "t29-new-3"
+      ],
+      "material_sha256": "417ac3f4256920b3eabd2b8576e2f2d7565b23f6aeefe12d302eee8ef6922f5f",
+      "role": "combined_supplements"
+    },
+    "37959369": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "t15-bone"
+      ],
+      "material_sha256": "bb7f4c8b76912fad56f16f6dd73f32f749dabb18aafb05d3ee9daaffbc07e4cf",
+      "role": "observational_dose"
+    },
+    "38205220": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "t33-new-12"
+      ],
+      "material_sha256": "74865511baa36121a546342ef6ea374ca7536a84b930eb0e601d3565675cee66",
+      "role": "combined_supplements"
+    },
+    "38360579": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s20-denosumab",
+        "s98-den",
+        "t15-bone"
+      ],
+      "material_sha256": "04194043774ee3d3111f2db97e9b29a2d285b9bd7f480c1ee91cf646161311f7",
+      "role": "measurement"
+    },
+    "39008783": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "t33-new-13"
+      ],
+      "material_sha256": "4143167ebf446c348f4018e6351a5752c7ad7e866abf5485d860627c1619a839",
+      "role": "measurement"
+    },
+    "40650741": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s53-deno-2"
+      ],
+      "material_sha256": "38c6598f9ecf92da8e04e77f476f7e62c54d6eebe49c4a83ded921acb4439783",
+      "role": "measurement"
+    },
+    "41444308": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s25-denosumab-combo",
+        "s33-denosumab-ca2",
+        "s33-denosumab-comb",
+        "s96-den"
+      ],
+      "material_sha256": "f823d994d4cfd38b3e0820f62e7238814930584d20950ef28092952b58ad9d45",
+      "role": "combined_supplements"
+    },
+    "41634836": {
+      "names": [
+        "THYROID"
+      ],
+      "searches": [
+        "t33-new-17"
+      ],
+      "material_sha256": "04afb1d4be4a869621738be20315022fdd30827ec45562a3d2c2d2ac0bb6616c",
+      "role": "measurement"
+    },
+    "41760038": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s25-denosumab-combo",
+        "s33-denosumab-ca2",
+        "s33-denosumab-comb"
+      ],
+      "material_sha256": "e353f27efec9e0425db32d7b5e259dbbf9e9dea0db1753eb485370fb0ba8287c",
+      "role": "combined_supplements"
+    },
+    "41766283": {
+      "names": [
+        "LERCANIDIPINE HYDROCHLORIDE"
+      ],
+      "searches": [
+        "s92-lero",
+        "s94-ler"
+      ],
+      "material_sha256": "a3872bf479b1d8fe0b90a1140c051458d57d23916f047b844be4fe8b3f580c9d",
+      "role": "cell_or_channel"
+    },
+    "43106968": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "t33-new-21"
+      ],
+      "material_sha256": "d51d2a39fe2868d6a26422070c1877e15d4425ea7749794593ca63e37061cfc7",
+      "role": "combined_supplements"
+    },
+    "43259480": {
+      "names": [
+        "DENOSUMAB"
+      ],
+      "searches": [
+        "s33-denosumab-ca2"
+      ],
+      "material_sha256": "f3f1920690679be68a3ed7d4f160c958c47bb594e7e306ea6c90eed39ce9c1ff",
+      "role": "measurement"
+    },
+    "8119663": {
+      "names": [
+        "DANTROLENE"
+      ],
+      "searches": [
+        "t22-s50-dant-int",
+        "t25-s49-dant-test-1"
+      ],
+      "material_sha256": "fcb387da2247dec6d531b90e345b46c3b39977f71398b40eb71dabe8975603ac",
+      "role": "cell_or_channel"
+    },
+    "8913363": {
+      "names": [
+        "DANTROLENE"
+      ],
+      "searches": [
+        "s50-dant",
+        "t22-s50-dant"
+      ],
+      "material_sha256": "280a9d75c0cdc05844ef19b9fdccabdc61c96d7a55429ee65e297d4a8da9a09d",
+      "role": "cell_or_channel"
+    },
+    "9073558": {
+      "names": [
+        "DANTROLENE"
+      ],
+      "searches": [
+        "t25-s49-dant-test-2",
+        "t25-t09-dant-1"
+      ],
+      "material_sha256": "f4135c52e8b89696900566c5cd43853331f3b84dbad1a9e356353bf59ee309a7",
+      "role": "cell_or_channel"
+    }
+  }
+}

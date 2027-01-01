@@ -1,0 +1,68 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "preflight_sha256": "a39fe9e27f8cc46e511ce4c241f83fe0c4553fb862d820aa449ba287519d87d4",
+  "studies": {
+    "33742787": {
+      "pmc": "PMC8301576",
+      "locator": "TABLE 4",
+      "sha256": "b4454c4bd74e4dc776c419f8b2110c4dd975593203b3d8ed8be68fcf8a241e3d",
+      "basis": "表四代謝物寫 DM−4103，摘要及討論部分段落寫 DM‐4013。第二試驗以 40 mg furosemide 作探針，七天 300 mg tolvaptan 之後隔兩天再測。",
+      "next_step": "核對原試驗物質編號、分析標準品及勘誤。序貫試驗不併入原藥同步合用研究，未轉給 PLASMA PROTEIN。",
+      "measurements": {
+        "furosemide_n": 14,
+        "cmax_ratio": 0.907,
+        "cmax_ci90": [
+          0.794,
+          1.035
+        ],
+        "auc_t_ratio": 1.04,
+        "auc_t_ci90": [
+          0.938,
+          1.152
+        ],
+        "auc_inf_n": 12
+      }
+    },
+    "37959369": {
+      "pmc": "PMC10649665",
+      "locator": "3. Results / 3.2. Changes in BMD during Denosumab Treatment / p[1]",
+      "sha256": "1b4465fb23c4fe2cb5ed56238014935379780d603184a47497ca02c90ceff26b",
+      "basis": "三組各 63 人，第一組每週補維生素 D，另兩組每日補充並給不同量的鈣。腰椎骨密度變化組間未見顯著差異。",
+      "next_step": "核對飲食、鈣劑型、分組依據與腎功能，不推論等效。",
+      "measurements": {
+        "arm_n": [
+          63,
+          63,
+          63
+        ],
+        "months": 12,
+        "lumbar_change_pct": [
+          6.4,
+          7,
+          6.7
+        ]
+      }
+    },
+    "41444308": {
+      "pmc": "PMC12738674",
+      "locator": "Table 4",
+      "sha256": "8aca2e386ebfd1d975385b3b20742c1767496b294dcb8d24d1f17f9b726ab8c1",
+      "basis": "回溯比較 denosumab 和另加鈣及維生素 D，兩年腰椎骨密度變化組間 P=0.989。表一共 344 人，328 是女性人數。",
+      "next_step": "追基線差異與補充劑依從性，兩種補充劑不能拆成單一夥伴。",
+      "measurements": {
+        "arm_n": [
+          92,
+          252
+        ],
+        "months": 24,
+        "lumbar_change_pct": [
+          6.89,
+          6.9
+        ],
+        "p": 0.989
+      }
+    }
+  }
+}
