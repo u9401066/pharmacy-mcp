@@ -4238,3 +4238,22 @@ PYTHONPATH=src python scripts/atc3_challenges.py .cache/atc3 "$d/sweep-114-t63b.
 [五篇研究與試驗條件](../src/pharmacy_mcp/data/ddi_batches/20270101-t66b.json)帶來[八組增量](architecture/audits/ddi-20270101-t66b.json)，共 1,390 對、1,314 篇，[出版標記](architecture/atc3/t66b-status.json)仍需核對 15481。[研究進度](architecture/atc3/progress-114-t66b.json)固定 459 席，至少一位夥伴 333 → 335，至少三位 314 → 314，尚差 100 席。R06A-2、R06A-3 各增一位。[品項](architecture/atc3/product-114-t66b.json)及[複核](architecture/atc3/product-114-t66b-review.json)維持三位門檻，欄位相符且達三位的有 202 席。未推定台灣製劑相同。
 
 [檢索](architecture/atc3/sweep-114-t66b.json)3,743 頁、39,618 篇，保留 228 篇版本差異。[閱讀方向](architecture/atc3/reading-changes-t66b.json)增加一筆，1,570 筆不變。[逐席下一步](architecture/atc3/triage-114-t66b.json)分別有 11、10、124 席差一、二、三位。[未解項目](architecture/audits/ddi-20270101-actions-t66b.json)另外追查。此批採用原始觀測值，沒有用模擬補缺少的比較組。
+
+## t67
+
+`lookup` 和 `lookup-many` 是開發環境的稽核工具，限[凍結名單](architecture/atc3/progress-114.json)中完整、精確的代表碼。原本 BC23792100、A027040100 都會因尚無產品複核而報錯。現在批次讀取同一份快照，區分 314 席產品紀錄及 145 席成分缺口。後者有 140 席只有名稱層級結果，另 5 席保留登記追查。未知代碼、空白變體、截短碼及無法唯一定位時仍停止。
+
+```sh
+python scripts/atc3_product_evidence.py lookup-many BC23792100 A027040100 KC00918209
+python scripts/atc3_product_evidence.py ranked-gaps --batch t66b --needed 1
+```
+
+| 代表碼 | 成分層級的 `ranked_gap` | 停止條件 |
+|---|---|---|
+| BC23792100 | R06A-2，AMP 刺激 12589354 | 登記另附 EQ TO LEVOCETIRIZINE 2HCL，文字有別，保留 review。 |
+| A027040100 | R06A-3，histamine 刺激 2972549 | 登記與排行字串相符，仍未核實研究製劑與台灣產品一致。 |
+| KC00918209 | M05B-1，midazolam 25505582 | teriparatide 的四篇研究列於 held_by_name，仍缺兩位。 |
+
+`direct_by_name` 與 `held_by_name` 各列夥伴和 PMID，`partners_needed` 僅扣直接研究。三例皆不代表已查核特定仿單版本。不可因缺證認定安全、同藥或可替代。未達三位的代表碼不自動新增仿單配對。
+
+[差一位的 11 席](architecture/atc3/t67-one-short.json)與[原佇列](architecture/atc3/triage-114-t66b.json)綁定。把 `--needed` 改成 2 或 3 分別輸出 10 席、124 席。三組須互斥且合計 145 席。換批次時核對快照、進度檔雜湊、席次、缺口數和衝突，異常時停止。每次正式查詢重新讀取來源。離線測例只對固定的正例共用一次批次讀取，逐例複製，另驗證單碼查詢、無效輸入與變更過的優先順序。

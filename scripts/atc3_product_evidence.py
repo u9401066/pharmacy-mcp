@@ -1766,9 +1766,9 @@ def screen_routes(row, product_route, partners, screen):
     }
 
 
-def extend_review(document, cache=None, batch="r2"):
+def extend_review(document, cache=None, batch="r2", *, replay=None):
     """Replay the full r2 review and subsequent changed-product deltas."""
-    return _extend_review(document, cache, batch, _CohortReplay())
+    return _extend_review(document, cache, batch, replay or _CohortReplay())
 
 
 def _extend_review(document, cache, batch, replay):
@@ -2557,27 +2557,125 @@ def lookup_many(codes):
     requested = dict.fromkeys(codes)
     if not requested:
         raise ValueError("Expected at least one NHI code")
-    index, notes = extend_review(read(locations(LATEST)[2]), batch=LATEST)
-    exemplars = read(ROOT / "identity-114.json")["exemplars"]
+    replay = _CohortReplay()
+    index, notes = extend_review(
+        read(locations(LATEST)[2]), batch=LATEST, replay=replay
+    )
+    seats, studies, snapshot = replay.load(LATEST)
     registry = _registry_review()
-    matches = {code: [] for code in requested}
-    for seat, row in index["records"].items():
-        if row["code"] in matches:
-            matches[row["code"]].append(seat)
+    by_code = {}
+    for key, seat in seats.items():
+        code = seat["example_code"]
+        if code in by_code:
+            raise ValueError("Expected one exact NHI exemplar code in this review")
+        by_code[code] = key
     recovered = recovered_rows()
+    output = {}
+    for code in requested:
+        key = by_code.get(code)
+        if key is None:
+            raise ValueError("Expected one exact NHI exemplar code in this review")
+        follow = _registry_follow_up(code, *registry)
+        reviewed = key in index["records"]
+        if reviewed and index["records"][key]["code"] != code:
+            raise ValueError("Changed NHI code in product review")
+        if reviewed or follow or code == "KC00197248":
+            result = _product_result(
+                code, [key] if reviewed else [], index, notes, replay.exemplars, follow
+            )
+        else:
+            result = {
+                "code": code,
+                "evidence_scope": "ranked_name_only",
+                "clinical_transfer": False,
+                "approved_label_version": None,
+            }
+        if not reviewed:
+            seat = seats[key]
+            result["ranked_gap"] = _ranked_gap(
+                key, seat, studies[seat["name"]], replay.exemplars[code], snapshot
+            )
+        output[code] = apply_recovery(result, recovered)
+    return output
+
+
+def _ranked_gap(key, seat, study, identity, snapshot):
+    """Report name-level evidence, never a product claim or a verified insert."""
+    direct = study["after"]
+    held = study["held"]
+    if (
+        len(direct) != seat["after"]
+        or len(direct) >= 3
+        or direct.keys() & held.keys()
+        or identity["status"] != seat["identity"]
+        or not all(direct.values())
+    ):
+        raise ValueError("Inconsistent ranked evidence gap")
     return {
-        code: apply_recovery(
-            _product_result(
-                code,
-                seats,
-                index,
-                notes,
-                exemplars,
-                _registry_follow_up(code, *registry),
-            ),
-            recovered,
+        "seat": key,
+        "snapshot": snapshot,
+        "identity": compare_names(seat, identity),
+        "direct_by_name": direct,
+        "held_by_name": held,
+        "partners_needed": 3 - len(direct),
+        "next": study["next"],
+        "product_review": "below_three_partners",
+        "clinical_transfer": False,
+    }
+
+
+def ranked_gaps(batch, needed):
+    """Export an exact-code worklist without repeatedly opening the product chain."""
+    replay = _CohortReplay()
+    seats, studies, snapshot = replay.load(batch)
+    patch = locations(batch)[0]
+    path = ROOT / f"triage-114-{batch}.json"
+    queue = read(path)
+    if (
+        queue["scope"] != "reading_leads_only"
+        or queue["snapshot"] != snapshot
+        or queue["patch_sha256"] != SHA(patch)
+        or queue["through"] != read(patch)["through"]
+        or needed not in (1, 2, 3)
+    ):
+        raise ValueError("Mismatched reading queue")
+    records = {}
+    remaining = {key: row for key, row in seats.items() if row["after"] < 3}
+    pending = {key for row in queue["records"].values() for key in row["seats"]}
+    if (
+        set(remaining) != pending
+        or len(remaining) != queue["seats"]
+        or sum(len(row["seats"]) for row in queue["records"].values()) != len(remaining)
+    ):
+        raise ValueError("Incomplete reading queue")
+    for key, seat in remaining.items():
+        code = seat["example_code"]
+        gap = _ranked_gap(
+            key, seat, studies[seat["name"]], replay.exemplars[code], snapshot
         )
-        for code, seats in matches.items()
+        group = queue["records"].get(seat["name"], {})
+        if (
+            key not in group.get("seats", [])
+            or group["needed"] != gap["partners_needed"]
+        ):
+            raise ValueError("Changed reading priority")
+        if needed == gap["partners_needed"]:
+            if code in records:
+                raise ValueError("Duplicate NHI representative")
+            records[code] = gap
+    return {
+        "scope": "ranked_names_only",
+        "clinical_transfer": False,
+        "credit": False,
+        "through": queue["through"],
+        "snapshot": snapshot,
+        "inputs": {
+            "identity-114.json": replay.identity_sha,
+            "progress-114.json": replay.base_sha,
+            patch.name: SHA(patch),
+            path.name: SHA(path),
+        },
+        "records": records,
     }
 
 
@@ -2757,6 +2855,11 @@ if __name__ == "__main__":
     sub.add_parser(
         "lookup-many", help="Review exact NHI codes in one snapshot"
     ).add_argument("codes", nargs="+")
+    gaps = sub.add_parser(
+        "ranked-gaps", help="Group unresolved ranked codes by missing partner count"
+    )
+    gaps.add_argument("--batch", choices=BATCHES, default=LATEST)
+    gaps.add_argument("--needed", type=int, choices=(1, 2, 3), required=True)
     sub.add_parser("names")
     sub.add_parser(
         "study-delta", help="List changed study arms and their NHI representatives"
@@ -2773,6 +2876,15 @@ if __name__ == "__main__":
             json.dump(report, f, indent=2, ensure_ascii=False)
             f.write("\n")
         print(SHA(args.output))
+    elif args.mode == "ranked-gaps":
+        try:
+            print(
+                json.dumps(
+                    ranked_gaps(args.batch, args.needed), ensure_ascii=False, indent=2
+                )
+            )
+        except (FileNotFoundError, ValueError) as exc:
+            parser.error(str(exc))
     elif args.mode == "names":
         print(json.dumps(name_audit(), ensure_ascii=False, indent=2))
     elif args.mode == "study-delta":

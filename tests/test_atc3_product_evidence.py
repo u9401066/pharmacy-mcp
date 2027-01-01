@@ -4,6 +4,7 @@ import os
 import runpy
 from copy import deepcopy
 from decimal import Decimal
+from functools import cache
 from pathlib import Path
 
 import pytest
@@ -15,6 +16,18 @@ M = runpy.run_path(
 )
 INDEX = M["read"](M["INDEX"])
 NOTES = M["read"](M["NOTES"])
+
+
+@cache
+def _static_products():
+    # Immutable examples share one replay. Invalid codes and fresh reads still
+    # exercise the public single-code entry point below.
+    seats, _, _ = M["cohort"](M["LATEST"])
+    return M["lookup_many"]([v["example_code"] for v in seats.values()])
+
+
+def _frozen_product(code):
+    return deepcopy(_static_products()[code])
 
 
 def test_all_reviewed_pairs_are_bound_to_a_permit_and_original_study():
@@ -41,14 +54,14 @@ def test_all_reviewed_pairs_are_bound_to_a_permit_and_original_study():
 
 
 def test_no_inheritance_from_oral_to_eye_or_unmapped_product():
-    eye = M["lookup"]("AC47370417")
+    eye = _frozen_product("AC47370417")
     assert (
         eye["route"] == "ophthalmic"
         and not eye["pairs"]
         and not eye["clinical_transfer"]
     )
-    assert M["lookup"]("AC24789100")["route"] == "oral"
-    assert M["lookup"]("AC42770100")["permit"] is None
+    assert _frozen_product("AC24789100")["route"] == "oral"
+    assert _frozen_product("AC42770100")["permit"] is None
     for text in ("erythromycin", "AC47370417 ", "AC4737"):
         with pytest.raises(ValueError, match="exact NHI"):
             M["lookup"](text)
@@ -66,7 +79,7 @@ def test_no_inheritance_from_oral_to_eye_or_unmapped_product():
 
 
 def test_digoxin_auc_discrepancy_retains_label_and_study():
-    response = M["lookup"]("BC26216100")
+    response = _frozen_product("BC26216100")
     link = response["pairs"]["digoxin"]
     assert (
         response["approved_label_version"] is None and not response["clinical_transfer"]
@@ -78,7 +91,7 @@ def test_digoxin_auc_discrepancy_retains_label_and_study():
     assert pct.quantize(Decimal("0.1")) == Decimal("15.6")
     assert auc["label_increase_percent"] == auc["paper_increase_percent"] == 27
     assert "15.6%" in link["limits"]
-    assert len(M["lookup"]("BC21914100")["pairs"]) == 3
+    assert len(_frozen_product("BC21914100")["pairs"]) == 3
 
 
 def test_optional_replay_of_each_label_and_checked_section():
@@ -94,20 +107,22 @@ def test_extension_is_disjoint_and_does_not_promote_absence():
     assert len(records) == 9 and not records.keys() & INDEX["records"].keys()
     assert sum(len(r["captures"]) for r in records.values()) == 8
     assert sum(len(r["pairs"]) for r in notes["seats"].values()) == 3
-    assert M["lookup"]("A033686100")["sources"][0]["scope"] == "no_interaction_heading"
-    assert not M["lookup"]("N013475100")["sources"]
+    assert (
+        _frozen_product("A033686100")["sources"][0]["scope"] == "no_interaction_heading"
+    )
+    assert not _frozen_product("N013475100")["sources"]
     for code in ("AC222891G0", "AB38213100", "AC47116421"):
-        result = M["lookup"](code)
+        result = _frozen_product(code)
         assert result["sources"][0]["scope"] == "no_information"
         assert not result["pairs"] and not result["clinical_transfer"]
-    assert M["lookup"]("AC47116421")["route"] == "otic"
+    assert _frozen_product("AC47116421")["route"] == "otic"
     other = deepcopy(notes)
     other["seats"]["S02A-1"].update(
         route="oral", pairs=notes["seats"]["H03A-1"]["pairs"]
     )
     with pytest.raises(ValueError, match="Unresolved product"):
         M["checked"](new, other, "q3b")
-    result = M["lookup"]("BC25533100")
+    result = _frozen_product("BC25533100")
     assert result["pairs"]["rifampin"]["status"] == "different_conditions"
     assert result["pairs"]["ciprofloxacin"]["pmid"] == "23647409"
     if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
@@ -134,7 +149,7 @@ def test_followups_cover_each_difference_and_preserve_pmid_scope():
     }
     for k, p in expected:
         entry = INDEX["records"][k]
-        result = M["lookup"](entry["code"])
+        result = _frozen_product(entry["code"])
         check = result["source_followups"][p]
         assert (
             result["pairs"][p]["status"] == "source_difference"
@@ -207,21 +222,23 @@ def test_r1_replays_prior_captures_and_classifies_all_label_hits():
 
 
 def test_r1_product_lookup_separates_source_disagreement_and_missing_studies():
-    aspirin = M["lookup"]("AC373441G0")
+    aspirin = _frozen_product("AC373441G0")
     assert aspirin["pairs"]["digoxin"]["status"] == "source_difference"
     check = aspirin["source_followups"]["digoxin"]
     assert check["status"] == "unresolved" and "3204049" in check["excluded"]
     assert aspirin["withheld"]["methotrexate"]["pmids"] == ["1747136", "2273459"]
     assert set(aspirin["study_urls"]) == {"digoxin", "probenecid"}
-    gab = M["lookup"]("BC22823100")
+    gab = _frozen_product("BC22823100")
     assert set(gab["pairs"]) == {"morphine"}
     assert set(gab["withheld"]) == {"cimetidine", "probenecid"}
     assert "前驅藥" in gab["withheld"]["cimetidine"]["reason"]
-    assert M["lookup"]("AC30466100")["sources"][0]["scope"] == "no_information"
-    assert M["lookup"]("A032320100")["sources"][0]["scope"] == "no_interaction_heading"
-    assert M["lookup"]("AC34124321")["route"] == "topical"
-    assert not M["lookup"]("AC08956212")["pairs"]
-    assert len(M["lookup"]("BC28235100")["pairs"]) == 4
+    assert _frozen_product("AC30466100")["sources"][0]["scope"] == "no_information"
+    assert (
+        _frozen_product("A032320100")["sources"][0]["scope"] == "no_interaction_heading"
+    )
+    assert _frozen_product("AC34124321")["route"] == "topical"
+    assert not _frozen_product("AC08956212")["pairs"]
+    assert len(_frozen_product("BC28235100")["pairs"]) == 4
 
 
 def test_replay_manual_pending_checks_preserves_freeze_and_all_pmids():
@@ -236,15 +253,15 @@ def test_replay_manual_pending_checks_preserves_freeze_and_all_pmids():
     assert sum(len(c["withheld"]) for c in d["seats"].values()) == 10
     assert sum(len(c["pairs"]) >= 3 for c in d["seats"].values()) == 16
     assert idx["records"]["J01M-1"]["identity"] == "review"
-    cipro = M["lookup"]("AC38747100")
+    cipro = _frozen_product("AC38747100")
     assert cipro["identity"] == "review" and not cipro["clinical_transfer"]
     assert "291 mg" in cipro["ingredient_review"]["basis"]
     assert set(cipro["pairs"]["theophylline"]["pmids"]) == {"3481439", "9114903"}
-    digoxin = M["lookup"]("BC09554100")
+    digoxin = _frozen_product("BC09554100")
     assert digoxin["label_locator"] == "【藥物交互作用】"
     assert "80 mg" in digoxin["pairs"]["atorvastatin"]["limits"]
     assert "acarbose" in digoxin["withheld"]
-    assert M["lookup"]("AB46283100")["pairs"]["loperamide"]["pmid"] == "16758263"
+    assert _frozen_product("AB46283100")["pairs"]["loperamide"]["pmid"] == "16758263"
 
 
 def test_adjudication_rejects_cross_salt_scope_and_missing_endpoints():
@@ -298,19 +315,19 @@ def test_r2_replays_distinct_partners_and_keeps_stops_separate():
         "AB033181G0",
         "BC215311G0",
     ):
-        result = M["lookup"](code)
+        result = _frozen_product(code)
         assert (
             result["next_step"]
             and not result["pairs"]
             and not result["clinical_transfer"]
         )
-    assert M["lookup"]("AC42271421")["route"] == "topical"
-    assert M["lookup"]("BC215311G0")["route"] == "pending"
-    assert M["lookup"]("BC09554100")["pairs"]["metoclopramide"]["pmid"] == "6499354"
+    assert _frozen_product("AC42271421")["route"] == "topical"
+    assert _frozen_product("BC215311G0")["route"] == "pending"
+    assert _frozen_product("BC09554100")["pairs"]["metoclopramide"]["pmid"] == "6499354"
 
 
 def test_r2_pk_sections_and_discrepancies_keep_their_own_scope():
-    osimertinib = M["lookup"]("BC26968100")
+    osimertinib = _frozen_product("BC26968100")
     assert (
         len(osimertinib["pairs"]) == 5
         and not osimertinib["sources"][0]["section_hits"]["7"]
@@ -321,7 +338,7 @@ def test_r2_pk_sections_and_discrepancies_keep_their_own_scope():
         ("BC25350100", "itraconazole", "27121674", "11"),
         ("BC22543100", "ketoconazole", "16390352", "7"),
     ):
-        item = M["lookup"](code)
+        item = _frozen_product(code)
         check = item["source_followups"][p]
         assert check["original"] == pmid and check["status"] == "unresolved"
         assert check["fulltext_request"]["response"] == "access_notice"
@@ -340,9 +357,9 @@ def test_r2_rejects_wrong_chapter_and_inherited_study():
     changed = deepcopy(document)
     case = changed["seats"]["L01E-3"]
     case["locator"] = "7"
-    case["section_sha256"] = M["lookup"]("BC26968100")["sources"][0]["section_sha256"][
-        "7"
-    ]
+    case["section_sha256"] = _frozen_product("BC26968100")["sources"][0][
+        "section_sha256"
+    ]["7"]
     for link in case["pairs"].values():
         link["locator"] = "7"
     with pytest.raises(ValueError, match="Unbound section"):
@@ -371,8 +388,8 @@ def test_r3_product_delta_includes_changed_partners_and_failed_permit_checks():
     assert sum(len(row["captures"]) for row in index["records"].values()) == 62
     assert sum(len(row["pairs"]) for row in notes["seats"].values()) == 124
     assert sum(len(row["withheld"]) for row in notes["seats"].values()) == 11
-    assert M["lookup"]("BC23177100")["pairs"]["methotrexate"]["pmid"] == "10606360"
-    assert M["lookup"]("BC22726100")["withheld"]["aspirin"]["pmids"] == [
+    assert _frozen_product("BC23177100")["pairs"]["methotrexate"]["pmid"] == "10606360"
+    assert _frozen_product("BC22726100")["withheld"]["aspirin"]["pmids"] == [
         "1747136",
         "2273459",
     ]
@@ -382,11 +399,11 @@ def test_r3_product_delta_includes_changed_partners_and_failed_permit_checks():
         ("A038279238", "pdf_no_text"),
         ("AC367941G0", "html_section_7"),
     ):
-        result = M["lookup"](code)
+        result = _frozen_product(code)
         assert not result["pairs"] and not result["clinical_transfer"]
         assert {item["scope"] for item in result["sources"]} == {scope}
-    assert M["lookup"]("AC49320382")["route"] == "topical"
-    assert M["lookup"]("A038279238")["route"] == "injection"
+    assert _frozen_product("AC49320382")["route"] == "topical"
+    assert _frozen_product("A038279238")["route"] == "injection"
     bad = M["read"](review)
     bad["seats"]["L04A-2"]["withheld"]["aspirin"]["pmids"].pop()
     with pytest.raises(ValueError, match="unresolved study"):
@@ -421,17 +438,19 @@ def test_r4_product_review_chain_covers_all_new_names_and_failed_reads():
         == 21
     )
     assert sum(len(M["followups"](k, v, through="r4")) for k, v in rows.items()) == 12
-    assert M["lookup"]("AC29833100")["sources"][0]["scope"] == "no_information"
-    assert M["lookup"]("BC22049109")["sources"][0]["scope"] == "pdf_permit_unverified"
-    assert M["lookup"]("AC44332229")["route"] == "pending"
-    assert "5 毫克" in M["lookup"]("BC21571100")["ingredient_review"]["basis"]
+    assert _frozen_product("AC29833100")["sources"][0]["scope"] == "no_information"
+    assert (
+        _frozen_product("BC22049109")["sources"][0]["scope"] == "pdf_permit_unverified"
+    )
+    assert _frozen_product("AC44332229")["route"] == "pending"
+    assert "5 毫克" in _frozen_product("BC21571100")["ingredient_review"]["basis"]
 
 
 def test_r4_no_transplant_oral_extrapolation_to_ointment():
-    topical = M["lookup"]("BC23346329")
+    topical = _frozen_product("BC23346329")
     assert topical["withheld"]["ketoconazole"]["status"] == "route_mismatch"
     assert not topical["study_urls"] and not topical["clinical_transfer"]
-    oral = M["lookup"]("BC22043100")
+    oral = _frozen_product("BC22043100")
     assert oral["pairs"]["voriconazole"]["pmid"] == "31152598"
     assert "ketoconazole" not in oral["pairs"]
     review = M["read"](M["locations"]("r4")[2])
@@ -458,7 +477,7 @@ def test_r4_discrepancies_bind_original_reports_and_fulltext_receipts():
         ("BC25427100", "theophylline", "22541837"),
         ("BC22509100", "metformin", "25219351"),
     ):
-        item = M["lookup"](code)
+        item = _frozen_product(code)
         check = item["source_followups"][partner]
         assert item["pairs"][partner]["status"] == "source_difference"
         assert check["original"] == pid and check["status"] == "unresolved"
@@ -494,19 +513,19 @@ def test_r5b_replay_and_no_inference_from_multiple_label_versions():
         )
         == 22
     )
-    melt = M["lookup"]("BC25021100")
+    melt = _frozen_product("BC25021100")
     assert not melt["study_urls"] and len(melt["sources"]) == 2
     assert melt["withheld"]["loperamide"]["status"] == "product_unverified"
-    assert M["lookup"]("NC00847500")["route"] == "vaginal"
+    assert _frozen_product("NC00847500")["route"] == "vaginal"
     for code in ("AC26817255", "AC09587100"):
-        assert M["lookup"](code)["withheld"]["phenytoin"]["pmids"] == [
+        assert _frozen_product(code)["withheld"]["phenytoin"]["pmids"] == [
             "3360972",
             "3979002",
         ]
 
 
 def test_r5b_preserves_title_flags_and_distinguishes_sections():
-    info = M["lookup"]("BC26536100")
+    info = _frozen_product("BC26536100")
     assert info["identity"] == "review" and not info["clinical_transfer"]
     assert info["title_review"]["status"] == "reviewed_mark"
     assert {p: r["locator"] for p, r in info["pairs"].items()} == {
@@ -516,7 +535,7 @@ def test_r5b_preserves_title_flags_and_distinguishes_sections():
         "riociguat": "11",
         "sildenafil": "11",
     }
-    assert M["lookup"]("AC50254100")["title_review"]["status"] == "quotes"
+    assert _frozen_product("AC50254100")["title_review"]["status"] == "quotes"
     original = M["read"](M["locations"]("r5b")[2])
     for field in (
         "permit",
@@ -562,13 +581,15 @@ def test_r6_retains_cancelled_exemplar_and_separates_eye_and_systemic_exposure()
         )
         == 23
     )
-    capsule = M["lookup"]("A024390100")
+    capsule = _frozen_product("A024390100")
     assert capsule["registry_warnings"] == ["已註銷"] and not capsule["sources"]
-    eye = M["lookup"]("AC44483421")
+    eye = _frozen_product("AC44483421")
     assert eye["route"] == "ophthalmic" and not eye["pairs"]
     assert not eye["clinical_transfer"] and not capsule["clinical_transfer"]
-    assert not M["lookup"]("AC39429345")["pairs"]
-    assert M["lookup"]("A020455100")["sources"][0]["scope"] == "no_interaction_heading"
+    assert not _frozen_product("AC39429345")["pairs"]
+    assert (
+        _frozen_product("A020455100")["sources"][0]["scope"] == "no_interaction_heading"
+    )
     altered = M["read"](notes_path)
     altered["seats"]["M02A-3"]["route"] = "ophthalmic"
     with pytest.raises(ValueError, match="Invalid stop"):
@@ -576,13 +597,13 @@ def test_r6_retains_cancelled_exemplar_and_separates_eye_and_systemic_exposure()
 
 
 def test_r6_single_product_retains_combination_study_limits():
-    result = M["lookup"]("BC27029100")
+    result = _frozen_product("BC27029100")
     assert len(result["pairs"]) == 3 and not result["clinical_transfer"]
     for pair in result["pairs"].values():
         assert pair["status"] == "different_conditions"
         assert "複方" in pair["limits"] and pair["pmids"] == ["22445438"]
-    assert "禁忌" in M["lookup"]("AB46283100")["pairs"]["domperidone"]["limits"]
-    assert "itraconazole" not in M["lookup"]("AB339471G0")["pairs"]
+    assert "禁忌" in _frozen_product("AB46283100")["pairs"]["domperidone"]["limits"]
+    assert "itraconazole" not in _frozen_product("AB339471G0")["pairs"]
 
 
 def test_r7c_verified_sections_and_pdf_holds():
@@ -609,16 +630,20 @@ def test_r7c_verified_sections_and_pdf_holds():
         )
         == 24
     )
-    assert M["lookup"]("A023521100")["sources"][0]["scope"] == "no_interaction_heading"
     assert (
-        M["lookup"]("AC415451G0")["withheld"]["digoxin"]["status"]
+        _frozen_product("A023521100")["sources"][0]["scope"] == "no_interaction_heading"
+    )
+    assert (
+        _frozen_product("AC415451G0")["withheld"]["digoxin"]["status"]
         == "multiple_versions"
     )
-    assert M["lookup"]("BC09554100")["pairs"]["spironolactone"]["pmids"] == ["679595"]
-    cancelled = M["lookup"]("BC23518100")
+    assert _frozen_product("BC09554100")["pairs"]["spironolactone"]["pmids"] == [
+        "679595"
+    ]
+    cancelled = _frozen_product("BC23518100")
     assert cancelled["registry_warnings"] == ["已註銷"] and not cancelled["pairs"]
-    assert M["lookup"]("BC225015FR")["route"] == "intrauterine"
-    assert M["lookup"]("AC35391321")["route"] == "topical"
+    assert _frozen_product("BC225015FR")["route"] == "intrauterine"
+    assert _frozen_product("AC35391321")["route"] == "topical"
 
 
 def test_r7c_chinese_labels_do_not_split_the_antacid_or_merge_deaths():
@@ -630,7 +655,7 @@ def test_r7c_chinese_labels_do_not_split_the_antacid_or_merge_deaths():
         )
         == {}
     )
-    r = M["lookup"]("BB26414100")
+    r = _frozen_product("BB26414100")
     assert set(r["sources"][0]["reviewed_chinese"]) == set(partners[:2])
     assert partners[-1] not in r["pairs"] and not r["clinical_transfer"]
     assert r["pairs"]["midazolam"]["locator"] == "11"
@@ -647,7 +672,7 @@ def test_r7c_chinese_labels_do_not_split_the_antacid_or_merge_deaths():
 
 
 def test_r7c_injection_allows_distinct_verified_and_disputed_partners():
-    result = M["lookup"]("BC25289209")
+    result = _frozen_product("BC25289209")
     assert result["route"] == "injection" and not result["clinical_transfer"]
     _, previous = M["extend_review"](M["read"](M["locations"]("r7c")[2]), batch="r7c")
     assert set(previous["seats"]["L01C-3"]["pairs"]) == {"carboplatin", "prednisone"}
@@ -731,19 +756,19 @@ def test_r8_replay_preserves_previous_pdf_and_counts_distinct_comparisons():
 
 
 def test_r8_no_inferred_name_or_reverse_order_or_transfer_of_missing_information():
-    nebivolol = M["lookup"]("BC26700100")
+    nebivolol = _frozen_product("BC26700100")
     assert set(nebivolol["pairs"]) == {"paroxetine", "ranitidine"}
     assert "cimetine" in nebivolol["next_step"]
-    levo = M["lookup"]("AB47516100")
+    levo = _frozen_product("AB47516100")
     assert set(levo["withheld"]) == {"warfarin", "theophylline"}
     assert levo["pairs"]["sucralfate"]["status"] == "different_conditions"
     assert "順序相反" in levo["pairs"]["sucralfate"]["limits"]
-    colchicine = M["lookup"]("NC062711G0")
+    colchicine = _frozen_product("NC062711G0")
     assert colchicine["sources"][0]["scope"] == "no_information"
     assert not colchicine["pairs"] and not colchicine["clinical_transfer"]
-    assert "禁止併用" in M["lookup"]("AC44366100")["pairs"]["colchicine"]["limits"]
-    assert M["lookup"]("BC030771G0")["route"] == "pending"
-    propafenone = M["lookup"]("BC19918100")
+    assert "禁止併用" in _frozen_product("AC44366100")["pairs"]["colchicine"]["limits"]
+    assert _frozen_product("BC030771G0")["route"] == "pending"
+    propafenone = _frozen_product("BC19918100")
     check = propafenone["source_followups"]["lidocaine"]
     assert check["status"] == "unresolved" and check["original"] == "8422740"
     assert check["fulltext_request"]["response"] == "access_notice"
@@ -755,7 +780,7 @@ def test_r8_no_inferred_name_or_reverse_order_or_transfer_of_missing_information
 
 
 def test_r8_pending_product_requires_composition_and_route_to_add_a_study():
-    rifampin = M["lookup"]("AC44061100")
+    rifampin = _frozen_product("AC44061100")
     assert rifampin["route"] == "oral"
     assert "肝毒性" in rifampin["pairs"]["isoniazid"]["limits"]
     assert rifampin["identity"] == "review" and not rifampin["clinical_transfer"]
@@ -790,7 +815,7 @@ def test_r9c_replay_keeps_route_dispute_on_both_products():
         == 31
     )
     for code, partner in (("BC19953100", "doxorubicin"), ("BC22712221", "verapamil")):
-        item = M["lookup"](code)
+        item = _frozen_product(code)
         assert partner not in item["pairs"]
         assert item["withheld"][partner]["pmids"] == ["3026675", "7819028"]
         access = item["withheld_access"][partner]
@@ -802,8 +827,8 @@ def test_r9c_replay_keeps_route_dispute_on_both_products():
                     Path(src) / f"review/full-{pmid}.json", pmid
                 )
                 assert receipt.items() <= access[pmid][0].items()
-    assert "colchicine" in M["lookup"]("BC19953100")["pairs"]
-    assert not M["lookup"]("AB47516100")["withheld_access"]
+    assert "colchicine" in _frozen_product("BC19953100")["pairs"]
+    assert not _frozen_product("AB47516100")["withheld_access"]
     assert not M["withheld_access"]("unrelated", item)
     bad = M["read"](review)
     bad["seats"]["C08D-2"]["withheld"]["doxorubicin"]["section_sha256"] = "a" * 64
@@ -818,14 +843,14 @@ def test_r9c_salt_and_formulation_must_be_reviewed_even_with_matching_dose():
         del bad["seats"][key]["ingredient_review"]
         with pytest.raises(ValueError, match="injection|ingredient basis"):
             M["extend_review"](bad, batch="r9c")
-    oxy = M["lookup"]("AC49153100")
+    oxy = _frozen_product("AC49153100")
     assert (
         oxy["form"] == "緩釋錠" and "未核實" in oxy["pairs"]["itraconazole"]["limits"]
     )
-    assert M["lookup"]("BC22712221")["pairs"]["paclitaxel"]["pmid"] == "8874332"
-    assert M["lookup"]("BC22868238")["route"] == "pending"
+    assert _frozen_product("BC22712221")["pairs"]["paclitaxel"]["pmid"] == "8874332"
+    assert _frozen_product("BC22868238")["route"] == "pending"
     for code in ("AC455521G0", "AC47788100"):
-        item = M["lookup"](code)
+        item = _frozen_product(code)
         assert item["route"] == "oral" and not item["pairs"]
         assert "長效注射" in item["next_step"]
 
@@ -867,7 +892,7 @@ def test_s10b_inherited_match_moves_to_dispute_only_with_bound_recheck():
     partner = "cyclophosphamide"
     old = M["read"](M["locations"]("r9c")[2])["seats"]["A04A-3"]
     assert old["pairs"][partner]["pmid"] == "22245954"
-    item = M["lookup"]("BC23986100")
+    item = _frozen_product("BC23986100")
     assert partner not in item["study_urls"] and partner not in item["pairs"]
     assert item["withheld"][partner]["pmids"] == ["21415280", "22245954"]
     assert set(item["pairs"]) == {"dexamethasone", "methylprednisolone"}
@@ -892,14 +917,14 @@ def test_s10b_inherited_match_moves_to_dispute_only_with_bound_recheck():
 
 
 def test_s10b_lyophilized_and_ingredient_review_are_product_specific():
-    item = M["lookup"]("KC009612B5")
+    item = _frozen_product("KC009612B5")
     assert item["form"] == "凍晶注射劑" and item["route"] == "injection"
     assert item["pairs"]["paclitaxel"]["locator"] == "11"
     assert item["source_followups"]["capecitabine"]["original"] == "22116464"
     assert item["pairs"]["cisplatin"]["status"] == "direction_only"
     assert not item["clinical_transfer"]
-    assert M["lookup"]("AC43572414")["route"] == "inhaled"
-    assert M["lookup"]("AC00480209")["identity"] == "review"
+    assert _frozen_product("AC43572414")["route"] == "inhaled"
+    assert _frozen_product("AC00480209")["identity"] == "review"
     _, index, review = M["locations"]("s10b")
     document = M["read"](review)
     for seat, field in (
@@ -916,7 +941,7 @@ def test_s10b_lyophilized_and_ingredient_review_are_product_specific():
         ("L01X-3", "itraconazole"),
         ("J02A-2", "cyclophosphamide"),
     ):
-        check = M["lookup"](M["read"](index)["records"][seat]["code"])[
+        check = _frozen_product(M["read"](index)["records"][seat]["code"])[
             "source_followups"
         ][partner]
         assert check["status"] == "unresolved"
@@ -951,7 +976,7 @@ def test_s11c_replay_protects_nasal_route_and_two_distinct_section_hits():
     assert (
         sum(len(M["followups"](k, v, through="s11c")) for k, v in seats.items()) == 18
     )
-    item = M["lookup"]("BC248774FK")
+    item = _frozen_product("BC248774FK")
     assert item["route"] == "intranasal" and not item["clinical_transfer"]
     assert not item["study_urls"] and not item["pairs"]
     assert {k: v["locator"] for k, v in item["withheld"].items()} == {
@@ -975,12 +1000,12 @@ def test_s11c_replay_protects_nasal_route_and_two_distinct_section_hits():
 
 
 def test_s11c_retains_disputes_and_separates_kinetic_comparators():
-    ace = M["lookup"]("AC425841G0")
+    ace = _frozen_product("AC425841G0")
     assert "amiloride" not in ace["pairs"]
     assert ace["withheld"]["amiloride"]["pmids"] == ["2824540", "2831788"]
     receipt = ace["withheld_access"]["amiloride"]["2824540"][0]
     assert receipt["response"] == "access_notice"
-    chemo = M["lookup"]("BC12601100")
+    chemo = _frozen_product("BC12601100")
     assert "aprepitant" not in chemo["study_urls"]
     assert set(chemo["withheld_access"]["aprepitant"]) == {"21415280", "22245954"}
     check = chemo["source_followups"]["busulfan"]
@@ -999,7 +1024,9 @@ def test_s11c_retains_disputes_and_separates_kinetic_comparators():
             ]
             == receipt["sha256"]
         )
-    assert M["lookup"]("B0215491CC")["sources"][0]["scope"] == "no_interaction_heading"
+    assert (
+        _frozen_product("B0215491CC")["sources"][0]["scope"] == "no_interaction_heading"
+    )
 
 
 def test_s12_direction_and_day_are_preserved_without_relaxing_salt_checks():
@@ -1022,7 +1049,7 @@ def test_s12_direction_and_day_are_preserved_without_relaxing_salt_checks():
         )
         == 31
     )
-    row = M["lookup"]("AC46989100")
+    row = _frozen_product("AC46989100")
     link = row["source_followups"]["cimetidine"]
     assert link["original"] == "9839762" and link["status"] == "unresolved"
     assert row["identity"] == "review" and not row["clinical_transfer"]
@@ -1031,8 +1058,8 @@ def test_s12_direction_and_day_are_preserved_without_relaxing_salt_checks():
             M["fulltext_receipt"](Path(src) / "review/full-9839762.json", "9839762")
             == link["fulltext_request"]
         )
-    assert M["lookup"]("AC43632100")["route"] == "pending"
-    assert M["lookup"]("AC169321G0")["sources"][0]["scope"] == "no_information"
+    assert _frozen_product("AC43632100")["route"] == "pending"
+    assert _frozen_product("AC169321G0")["sources"][0]["scope"] == "no_information"
     bad = deepcopy(doc)
     bad["seats"]["N06D-2"]["ingredient_review"]["registered"] = ["DONEPEZIL"]
     with pytest.raises(ValueError, match="ingredient basis"):
@@ -1070,7 +1097,7 @@ def test_s13_new_discrepancy_keeps_the_original_and_requires_a_unique_permit():
     assert (
         sum(len(M["followups"](k, v, through="s13b")) for k, v in seats.items()) == 20
     )
-    row = M["lookup"]("AC46989100")
+    row = _frozen_product("AC46989100")
     assert {k: v["original"] for k, v in row["source_followups"].items()} == {
         "cimetidine": "9839762",
         "ketoconazole": "9839763",
@@ -1080,7 +1107,7 @@ def test_s13_new_discrepancy_keeps_the_original_and_requires_a_unique_permit():
             M["fulltext_receipt"](Path(src) / "review/full-9839763.json", "9839763")
             == row["source_followups"]["ketoconazole"]["fulltext_request"]
         )
-    pending = M["lookup"]("BC26421100")
+    pending = _frozen_product("BC26421100")
     assert pending["route"] == "pending" and pending["permit"] is None
     assert not pending["study_urls"] and not pending["clinical_transfer"]
 
@@ -1096,7 +1123,7 @@ def test_s14_formulation_footnotes_cannot_replace_a_partner_comparison():
     assert len(notes["seats"]) == 169
     assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 236
     assert sum(len(v["captures"]) for v in index["records"].values()) == 166
-    row = M["lookup"]("BC27086100")
+    row = _frozen_product("BC27086100")
     assert set(row["study_urls"]) == {"cobicistat", "rifampin"}
     assert row["withheld"]["rilpivirine"]["status"] == "background_regimen"
     assert row["pairs"]["cobicistat"]["locator"] == "11"
@@ -1149,16 +1176,16 @@ def test_s15_check_routes_of_the_representative_and_bind_all_eligible_studies():
         v["route_screen"] for v in notes["seats"].values() if "route_screen" in v
     ]
     assert len(screens) == 6 and sum(len(v["studies"]) for v in screens) == 20
-    row = M["lookup"]("BC14967100")
+    row = _frozen_product("BC14967100")
     assert set(row["source_followups"]) == {"ethinyl estradiol", "norethindrone"}
     assert row["route_screen"]["studies"]["32325076"]["status"] == "unknown"
     assert not row["clinical_transfer"]
-    atropine = M["lookup"]("AC47473421")["route_screen"]
+    atropine = _frozen_product("AC47473421")["route_screen"]
     assert atropine["scope"] == "route_only" and all(
         v["status"] == "different_route" for v in atropine["studies"].values()
     )
     assert (
-        M["lookup"]("BC07538100")["route_screen"]["studies"]["2328551"]["status"]
+        _frozen_product("BC07538100")["route_screen"]["studies"]["2328551"]["status"]
         == "different_route"
     )
     bad = deepcopy(doc)
@@ -1184,7 +1211,7 @@ def test_s15_access_limits_do_not_turn_a_case_series_into_a_trial():
             p = Path(cache) / "review" / f"full-{pmid}.json"
             assert M["fulltext_receipt"](p, pmid) == r["fulltext_request"]
     if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
-        row = M["lookup"]("BC14967100")
+        row = _frozen_product("BC14967100")
         assert all(
             v["fulltext_request"]
             == M["fulltext_receipt"](
@@ -1228,7 +1255,7 @@ def test_s16_injectable_ester_cannot_borrow_oral_or_transdermal_results():
     assert len(notes["seats"]) == 182
     assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 241
     assert sum(len(v["captures"]) for v in index["records"].values()) == 181
-    row = M["lookup"]("AC13985209")
+    row = _frozen_product("AC13985209")
     assert row["identity"] == "concordant_fields"
     assert (
         row["name_screen"]["status"] == "different_text"
@@ -1240,7 +1267,7 @@ def test_s16_injectable_ester_cannot_borrow_oral_or_transdermal_results():
         for s in row["route_screen"]["studies"].values()
     )
     assert (
-        M["lookup"]("AC439911G0")["route_screen"]["studies"]["33915288"]["status"]
+        _frozen_product("AC439911G0")["route_screen"]["studies"]["33915288"]["status"]
         == "mixed_routes"
     )
     bad = deepcopy(doc)
@@ -1254,7 +1281,7 @@ def test_s16_injectable_ester_cannot_borrow_oral_or_transdermal_results():
 
 
 def test_s16_preserve_the_combined_antibiotic_and_conflicting_confidence_bounds():
-    row = M["lookup"]("BC09147100")
+    row = _frozen_product("BC09147100")
     assert row["sources"][0]["reviewed_combination"] == {
         "co-trimoxazole": "trimethoprim/sulfamethoxazole"
     }
@@ -1309,7 +1336,7 @@ def test_s17_antibody_identity_and_ginkgo_synonym_bind_to_specific_inserts():
         row["captures"][0]["section_sha256"][name["section"]] == name["section_sha256"]
     )
     assert graph.reports["research"][name["pmid"]]["xml_sha256"] == name["xml_sha256"]
-    assert M["lookup"]("AC406991G0")["sources"][0]["reviewed_synonym"] == {
+    assert _frozen_product("AC406991G0")["sources"][0]["reviewed_synonym"] == {
         "aspirin": "acetylsalicylic acid"
     }
     assert all(
@@ -1395,13 +1422,13 @@ def test_s18_aliases_require_composition_and_all_three_injection_routes():
         link = notes["seats"][seat]["name_match"]
         assert link["section_sha256"] == row["captures"][0]["section_sha256"]["1"]
         assert not link["clinical_transfer"]
-    mesalazine = M["lookup"]("BC24962112")
+    mesalazine = _frozen_product("BC24962112")
     assert mesalazine["form"] == "顆粒劑" and set(mesalazine["pairs"]) == {
         "azathioprine",
         "mercaptopurine",
     }
     assert len(mesalazine["route_screen"]["studies"]["24868146"]["partners"]) == 4
-    screen = M["lookup"]("NC06513212")["route_screen"]
+    screen = _frozen_product("NC06513212")["route_screen"]
     assert set(screen["product_routes"]) == {
         "subcutaneous",
         "intramuscular",
@@ -1432,7 +1459,7 @@ def test_s19_glucagon_routes_are_indication_specific():
     assert len(notes["seats"]) == 195
     assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 253
     assert sum(len(v["captures"]) for v in index["records"].values()) == 194
-    screen = M["lookup"]("KC00735209")["route_screen"]
+    screen = _frozen_product("KC00735209")["route_screen"]
     assert not screen["clinical_transfer"]
     assert screen["studies"]["3019152"]["status"] == "unknown"
     for pid in ["11079278", "33103603"]:
@@ -1467,7 +1494,7 @@ def test_s20_separate_visual_inspection_from_approved_label_and_product_claims()
     assert len(notes["seats"]) == 198
     assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 257
     assert sum(len(v["captures"]) for v in index["records"].values()) == 198
-    product = M["lookup"]("BC24027100")
+    product = _frozen_product("BC24027100")
     assert product["source_followups"].keys() == {"acetaminophen", "rifampin"}
     for follow in product["source_followups"].values():
         assert (
@@ -1494,7 +1521,7 @@ def test_s20_separate_visual_inspection_from_approved_label_and_product_claims()
         notes["seats"]["G04C-1"]["pairs"]["paroxetine"]["status"]
         == "different_conditions"
     )
-    ox = M["lookup"]("AC33873229")
+    ox = _frozen_product("AC33873229")
     assert (
         ox["approved_label_version"] is None
         and not ox["clinical_transfer"]
@@ -1533,7 +1560,7 @@ def test_s21_failed_download_is_bound_to_one_attempt_and_cannot_match_route():
         assert {s["status"] for s in view["route_screen"]["studies"].values()} == {
             "unknown"
         }
-    info = M["lookup"]("AC56316100")
+    info = _frozen_product("AC56316100")
     assert info["sources"] and not info["clinical_transfer"]
     assert info["prior_timeout"]["exit_code"] == 28
     assert info["approved_label_version"] is None
@@ -2343,7 +2370,7 @@ def test_s46_preserves_unresolved_silodosin_denominators():
     _, index, _ = M["locations"]("s46b")
     if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
         assert M["capture"](Path(cache), "s46b") == M["read"](index)
-    item = M["lookup"]("AC58393100")
+    item = _frozen_product("AC58393100")
     assert not item["clinical_transfer"]
     assert set(item["source_followups"]) == {"sildenafil", "tadalafil"}
     for follow in item["source_followups"].values():
@@ -2364,13 +2391,13 @@ def test_s47_iv_is_not_ophthalmic_even_for_mydriasis():
     _, index, review = M["locations"]("s47b")
     if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
         assert M["capture"](Path(cache), "s47b") == M["read"](index)
-    neo = M["lookup"]("AC29343429")
+    neo = _frozen_product("AC29343429")
     assert not neo["pairs"] and not neo["clinical_transfer"]
     studies = neo["route_screen"]["studies"]
     assert studies["484693"]["status"] == "different_route"
     assert studies["484693"]["partners"] == ["atropine", "glycopyrrolate"]
     assert studies["2537588"]["status"] == "unknown"
-    assert not M["lookup"]("AC42879214")["pairs"]
+    assert not _frozen_product("AC42879214")["pairs"]
     assert "FLUOROMETHOLONE" not in {
         v["name"] for v in M["study_delta"]("s47b")["changes"]
     }
@@ -2384,11 +2411,11 @@ def test_s48_gastric_instillation_is_not_an_oral_capsule():
     _, index, _ = M["locations"]("s48b")
     if folder := os.getenv("PHARMACY_ATC3_PK_LABELS"):
         assert M["capture"](Path(folder), "s48b") == M["read"](index)
-    asa = M["lookup"]("AC373441G0")["route_screen"]["studies"]
+    asa = _frozen_product("AC373441G0")["route_screen"]["studies"]
     assert asa["922417"]["status"] == "different_route"
     assert asa["547103"]["status"] == "same_route"
     assert asa["30459103"]["status"] == "unknown"
-    clop = M["lookup"]("BC22932100")["route_screen"]["studies"]
+    clop = _frozen_product("BC22932100")["route_screen"]["studies"]
     assert clop["23426385"]["status"] == "same_route"
     assert clop["24315907"]["status"] == "unknown"
     changes = M["study_delta"]("s48b")["changes"]
@@ -2405,13 +2432,13 @@ def test_s49_torsemide_arms_and_tranexamic_acid_routes():
     _, index, _ = M["locations"]("s49b")
     if folder := os.getenv("PHARMACY_ATC3_PK_LABELS"):
         assert M["capture"](Path(folder), "s49b") == M["read"](index)
-    loop = M["lookup"]("AC49816100")
+    loop = _frozen_product("AC49816100")
     assert not loop["clinical_transfer"]
     assert loop["withheld"]["indomethacin"]["status"] == "unresolved"
     assert loop["pairs"]["losartan"]["status"] == "different_conditions"
     arb = loop["route_screen"]["studies"]["18399713"]
     assert arb["partners"] == ["irbesartan", "losartan"] and arb["status"] == "unknown"
-    capsule = M["lookup"]("NC15392100")
+    capsule = _frozen_product("NC15392100")
     assert not capsule["pairs"] and capsule["route"] == "oral"
     studies = capsule["route_screen"]["studies"]
     assert studies["29106076"]["status"] == "different_route"
@@ -2423,7 +2450,7 @@ def test_s51_product_route_and_no_transfer_of_class_warning():
     _, index, _ = M["locations"]("s51b")
     if folder := os.getenv("PHARMACY_ATC3_PK_LABELS"):
         assert M["capture"](Path(folder), "s51b") == M["read"](index)
-    data = M["lookup"]("AC460281G0")
+    data = _frozen_product("AC460281G0")
     assert data["seat"] == "C03A-1" and not data["clinical_transfer"]
     assert not data["pairs"] and "ACE" in data["next_step"]
     studies = data["route_screen"]["studies"]
@@ -2440,7 +2467,7 @@ def test_s52_dose_form_and_challenge_routes_stay_separate():
     _, index, _ = M["locations"]("s52b")
     if folder := os.getenv("PHARMACY_ATC3_PK_LABELS"):
         assert M["capture"](Path(folder), "s52b") == M["read"](index)
-    data = M["lookup"]("AB016731G0")
+    data = _frozen_product("AB016731G0")
     assert not data["pairs"] and not data["clinical_transfer"]
     studies = data["route_screen"]["studies"]
     assert studies["3236940"]["status"] == "same_route"
@@ -2457,7 +2484,7 @@ def test_s53_intravitreal_product_cannot_inherit_iv_cancer_studies():
     delta, index, review = M["locations"]("s53b")
     if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
         assert M["capture"](Path(cache), "s53b") == M["read"](index)
-    data = M["lookup"]("KC00936248")
+    data = _frozen_product("KC00936248")
     assert not data["pairs"] and not data["clinical_transfer"]
     assert "25930164" in data["next_step"]
     screen = data["route_screen"]
@@ -2481,7 +2508,7 @@ def test_unresolved_exemplar_never_inherits_a_study_route():
     delta, index, review = M["locations"]("s54b")
     if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
         assert M["capture"](Path(cache), "s54b") == M["read"](index)
-    item = M["lookup"]("BC27080100")
+    item = _frozen_product("BC27080100")
     assert not item["pairs"] and not item["clinical_transfer"]
     assert not item["sources"] and item["permit"] is None
     assert item["route_screen"]["scope"] == "identity_unresolved"
@@ -2502,3 +2529,73 @@ def test_unresolved_exemplar_never_inherits_a_study_route():
             )
     with pytest.raises(ValueError):
         M["screen_routes"](product, "oral", partners, screen)
+
+
+def test_every_ranked_code_has_a_review_or_an_explicit_name_level_gap():
+    seats, studies, snapshot = M["cohort"](M["LATEST"])
+    codes = [row["example_code"] for row in seats.values()]
+    results = _static_products()
+    assert set(results) == set(codes)
+    assert len(results) == len(seats) == 459
+    for key, seat in seats.items():
+        result = results[seat["example_code"]]
+        assert result["clinical_transfer"] is False
+        if seat["after"] >= 3:
+            assert "ranked_gap" not in result
+            continue
+        gap = result["ranked_gap"]
+        assert gap["seat"] == key and gap["snapshot"] == snapshot
+        assert gap["partners_needed"] == 3 - seat["after"]
+        assert gap["clinical_transfer"] is False
+        assert gap["direct_by_name"] == studies[seat["name"]]["after"]
+        assert gap["held_by_name"] == studies[seat["name"]]["held"]
+        if result.get("evidence_scope") == "ranked_name_only":
+            assert result["approved_label_version"] is None
+            assert not any(
+                result.get(k) for k in ("permit", "pairs", "sources", "study_urls")
+            )
+    lev = results["BC23792100"]["ranked_gap"]
+    assert lev["identity"]["status"] == "different_text"
+    assert lev["direct_by_name"]["adenosine monophosphate"] == ["12589354"]
+    assert results["A027040100"]["ranked_gap"]["identity"]["status"] == "literal_match"
+    den = results["KC00918209"]["ranked_gap"]
+    assert (
+        "teriparatide" in den["held_by_name"]
+        and "teriparatide" not in den["direct_by_name"]
+    )
+
+
+def test_ranked_gaps_reject_inconsistent_counts_and_disputed_credits():
+    seat = {"after": 1, "identity": "review"}
+    for direct, held in [({}, {}), ({"a": []}, {}), ({"a": ["1"]}, {"a": ["2"]})]:
+        with pytest.raises(ValueError, match="Inconsistent ranked"):
+            M["_ranked_gap"](
+                "s",
+                seat,
+                {"after": direct, "held": held},
+                {"status": "review"},
+                "frozen",
+            )
+
+
+def test_t67_gap_export_exact_set_and_held_pairs(monkeypatch):
+    export = M["ranked_gaps"]
+    first = export("t66b", 1)
+    assert first == M["read"](M["ROOT"] / "t67-one-short.json")
+    assert not first["credit"] and not first["clinical_transfer"]
+    assert set(first["records"]["AC49339321"]["held_by_name"]) == {
+        "diltiazem",
+        "rifampin",
+    }
+    groups = [set(export("t66b", count)["records"]) for count in (1, 2, 3)]
+    assert list(map(len, groups)) == [11, 10, 124] and len(set.union(*groups)) == 145
+
+    def changed(path):
+        report = M["read"](path)
+        if path.name == "triage-114-t66b.json":
+            report["records"]["STANOZOLOL"]["needed"] = 2
+        return report
+
+    monkeypatch.setitem(export.__globals__, "read", changed)
+    with pytest.raises(ValueError, match="Changed reading priority"):
+        export("t66b", 1)

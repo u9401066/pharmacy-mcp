@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Return ranked evidence gaps for valid NHI codes below the product review threshold](docs/atc3.md#t67). Batch export checks the frozen cohort, snapshot and missing partner counts.
+
 - [Add eight study pairs from five papers](docs/atc3.md#t66b) in evidence 2027.1.1.82 with shared denominators, active comparators and topical treatment order.
 
 - [Locate human challenge trials alongside laboratory terms](docs/atc3.md#t65) without relaxing species, publication or conflict checks.

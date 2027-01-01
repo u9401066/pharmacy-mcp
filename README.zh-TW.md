@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[批次查 459 個凍結健保代表碼](docs/atc3.md#t67)。未達標的 145 席可查 `ranked_gap`，分開顯示直接夥伴與未解差異。用 `python scripts/atc3_product_evidence.py ranked-gaps --batch t66b --needed 1` 匯出差一位的 11 席。
+
 [比較三種抗組織胺的 AMP 激發試驗](docs/atc3.md#t66b)。三臂共用 16 人。眼科研究另分人數、預計注射數與實際注射數。
 
 [回查摘要中的人體試驗臂](docs/atc3.md#t65)。同時提到體外實驗時，保留警示與試驗句的位置，供讀者核對。
