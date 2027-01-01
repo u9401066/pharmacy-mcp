@@ -3786,3 +3786,18 @@ PYTHONPATH=src python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t28b.json"
 576 筆收件中 19 篇已有全文判讀、撤稿 34707666 保留停查、31138247 [逾時待重取](architecture/atc3/t38-retry.json)。另有 405 加 150 篇摘要待審。依首個排序後的檢索式分頁，每頁至多 20 篇，同批只排一次，12 篇跨檢索式命中的紀錄保留所有來源。查詢序號不代表證據品質。已讀、撤稿或識別碼不符不得改列逾時。另兩篇逾時 40606931、35065599 已見於 [舊收件](architecture/atc3/t37-archive-preflight.json)，不重複加入新批。
 
 讀完後以新的 notes 和剩餘 retry 清單重播，待所有摘要都有判讀後再用 `--screen-plan` 結案。分頁本身不給涵蓋率分數。先查 PMID 36241872 的 ivabradine 製劑和挑戰終點，以及 42374267 單臂研究是否能分辨 darbepoetin 用量與時序。
+
+## t39
+
+t38 的 [31138247](architecture/atc3/t39-t37-sources.json) 已重取。表一 norepinephrine 人數 3 與 1 是基線狀態，研究比較白蛋白輸注速度。另 [42374267](architecture/atc3/t39-t33-sources.json) 的 30 人單臂試驗僅 22 人使用 darbepoetin alfa。每週 18 µg 為分層界值，兩組 7 和 15 人，各自四週血紅素變化不能直接相減推論交互作用。36241872 兩次取得 XML 逾時，仍待查。
+
+[五篇舊收件](architecture/atc3/t39-archive-sources.json)中 40606931、35065599 均已取回，分別為統合分析與負荷劑量研究。32166286 兩臂皆補充白蛋白。26945358 為輸液比較。36894877 在同一臂改變凝血管理並使用 5% 白蛋白，不能將最高升壓劑用量差單獨歸因於白蛋白。均不增加直接夥伴。每篇[原文定位及下一步](architecture/atc3/t39-archive-notes.json)保留收件代碼。
+
+```bash
+d=docs/architecture/atc3
+c=.cache/atc3
+PYTHONPATH=src python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t35b.json" "$c"/t37epmc-*.json \
+  --archive-preflight "$d/t37-archive-preflight.json" --source-notes "$d/t39-archive-notes.json"
+```
+
+依歷史收件核對頁面、摘要與 XML 及段落雜湊。缺誌、來源變更、識別碼不符或已有警示即停止。t38 原始清單不回寫，續讀時把補取的全文註記併入並移除對應重試。t33 原 405 篇待讀摘要中 42374267 已核，t37 的 150 篇待讀摘要不變。

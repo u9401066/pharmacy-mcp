@@ -510,3 +510,47 @@ def test_t38_holds_and_changed_pmcids_cannot_be_queued_as_timeouts(tmp_path):
     result = M["reading_pages"](*args, read(D / "t38-retry.json"))
     assert result["records"]["34707666"]["action"] == "hold"
     assert result["records"]["31138247"]["action"] == "retry_xml"
+
+
+def test_t39_archive_cannot_override_a_hold_or_claim_an_unrelated_receipt(tmp_path):
+    read = M["read"]
+    sweep = D / "sweep-114-t35b.json"
+    report = read(D / "t37-methods.json")
+    gate = read(D / "t37-archive-preflight.json")
+    notes = read(D / "t39-archive-notes.json")
+    pid = "35065599"
+    gate["records"][pid]["holds"] = ["version_conflict"]
+    with pytest.raises(ValueError, match="archived identity"):
+        M["trace_archive"](tmp_path, sweep, report, gate, notes)
+    gate["records"][pid]["holds"] = []
+    notes[pid]["receipt"] = "t01-album"
+    with pytest.raises(ValueError, match="archived identity"):
+        M["trace_archive"](tmp_path, sweep, report, gate, notes)
+
+
+def test_t39_reused_and_recovered_sources_have_no_direct_credit():
+    read = M["read"]
+    archive = read(D / "t39-archive-sources.json")
+    assert len(archive["records"]) == 5 and not archive["credit"]
+    retry = read(D / "t38-retry.json")["31138247"]
+    assert (
+        read(D / "t39-t37-sources.json")["records"]["31138247"]["pmc"] == retry["pmc"]
+    )
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        assert (
+            M["trace_archive"](
+                cache,
+                D / "sweep-114-t35b.json",
+                read(D / "t37-methods.json"),
+                read(D / "t37-archive-preflight.json"),
+                read(D / "t39-archive-notes.json"),
+            )
+            == archive
+        )
+        for tag in ("t33", "t37"):
+            assert M["trace_sources"](
+                cache,
+                read(D / f"{tag}-selected.json"),
+                read(D / f"t39-{tag}-notes.json"),
+            ) == read(D / f"t39-{tag}-sources.json")

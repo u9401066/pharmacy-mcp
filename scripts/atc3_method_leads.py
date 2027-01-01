@@ -221,6 +221,64 @@ def reconcile(cache, report, selection, receipts, preflight):
     }
 
 
+def trace_archive(cache, sweep, report, preflight, notes):
+    """Recheck selected historical pages without manufacturing new receipts."""
+    if (
+        preflight["through"] != report["through"]
+        or preflight["inputs"].get(sweep.name) != report["sweep_sha256"]
+        or sha(sweep) != report["sweep_sha256"]
+        or preflight["counts"]["new_searches"]
+    ):
+        raise ValueError("Changed archive history")
+    records = {}
+    for pid, note in notes.items():
+        key = note["receipt"]
+        candidate = report["records"].get(pid, {})
+        source = preflight["records"].get(pid, {})
+        if (
+            candidate.get("action") != "run_preflight"
+            or not candidate["receipts"].get(key)
+            or source.get("holds") != []
+            or key not in source["current"]
+            or not source["abstract_sha256"]
+        ):
+            raise ValueError("Unverified archived identity")
+        records[pid] = {
+            "pmc": candidate["receipts"][key],
+            "receipt": key,
+            "action": "inspect_source",
+            "holds": [],
+        }
+    pending = {v["receipt"] for v in records.values()}
+    for name, digest in read(sweep)["receipts"].items():
+        path = sweep.parent / name
+        if path.name != name or sha(path) != digest:
+            raise ValueError("Changed archive manifest")
+        for page in read(path).values():
+            key = page["id"]
+            if key not in pending:
+                continue
+            if page["sha256"] != preflight["current_sha256"].get(key):
+                raise ValueError("Changed archive receipt")
+            articles = {a["pmid"]: a for a in T["verified_articles"](page, cache)}
+            for pid, entry in records.items():
+                if key != entry["receipt"]:
+                    continue
+                item = articles.get(pid, {})
+                if (
+                    entry["pmc"] != item.get("pmc_id")
+                    or hashlib.sha256((item.get("abstract") or "").encode()).hexdigest()
+                    != preflight["records"][pid]["abstract_sha256"]
+                ):
+                    raise ValueError("Changed archived article")
+            pending.remove(key)
+    if pending:
+        raise ValueError("Missing archived receipt")
+    return trace_sources(
+        cache, {"scope": "selected_methods_only", "records": records}, notes
+    )
+
+
 def trace_sources(cache, checked, notes):
     """Bind non-credit review notes to exact XML paragraphs and numbered rows."""
     if checked.get("scope") != "selected_methods_only" or not notes:
@@ -447,7 +505,21 @@ if __name__ == "__main__":
     parser.add_argument(
         "--retry-notes", type=Path, help="Document XML failures by PMID and PMCID"
     )
+    source.add_argument(
+        "--archive-preflight",
+        type=Path,
+        help="Verify source notes directly against reused PubMed pages in the frozen sweep",
+    )
     args = parser.parse_args()
+    if args.archive_preflight and (
+        not args.source_notes
+        or args.receipts
+        or args.preflight
+        or args.additional_receipt
+    ):
+        parser.error(
+            "Archive replay requires source notes and only historical receipts"
+        )
     if args.retry_notes and not args.reading_pages:
         parser.error("Retry notes require --reading-pages")
     if args.reading_pages and (
@@ -460,14 +532,24 @@ if __name__ == "__main__":
         parser.error(
             "Screen plan requires reconciliation without a separate notes file"
         )
-    if args.source_notes and not (args.selection and args.receipts and args.preflight):
+    if args.source_notes and not (
+        args.archive_preflight or (args.selection and args.receipts and args.preflight)
+    ):
         parser.error("Source notes require reconciliation")
     if args.capture_plan and (not args.selection or args.receipts or args.preflight):
         parser.error("--capture-plan needs a selection without reconciliation options")
     result = join(
         args.cache, args.sweep, args.files, additional=args.additional_receipt
     )
-    if args.receipts or args.preflight:
+    if args.archive_preflight:
+        result = trace_archive(
+            args.cache,
+            args.sweep,
+            result,
+            read(args.archive_preflight),
+            read(args.source_notes),
+        )
+    elif args.receipts or args.preflight:
         if not (args.receipts and args.preflight and args.selection):
             parser.error("Reconciliation needs selection, receipts and preflight")
         report = result

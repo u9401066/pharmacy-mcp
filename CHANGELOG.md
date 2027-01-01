@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Verify historical XML by receipt, article ID and abstract hash](docs/atc3.md#t39). Recover three timeouts and record seven source reviews.
+
 - [Page 555 pending abstracts by original query](docs/atc3.md#t38). Reject mismatched retry identifiers and preserve held articles.
 
 - [Trace a 20% albumin infusion study and five excluded comparisons](docs/atc3.md#t37b). Count the combination once. Preserve the 25% product limit and two context-only arms. Evidence 2027.1.1.71 includes 1,279 publications.
