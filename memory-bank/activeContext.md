@@ -4,7 +4,7 @@ Updated: 2027-01-01
 
 ## 2027-01-01 審評交班
 
-見 [FDA 補查](../docs/atc3.md#s35-fda)。此層不改文獻計數。HFBL 已確定鹽型，未能把鹽型轉給 PMID 12412820。追加研究要先核對第 17 日及研究編號。N06B-3 AC56738100 的兩個仿單網址逾時，保留待取。下一批使用 intake 分開原收件和替代查詢，重播 study-delta。
+見 [FDA 補查](../docs/atc3.md#s35-fda)。此層不改文獻計數。HFBL 已確定鹽型，未能把鹽型轉給 PMID 12412820。追加研究要先核對第 17 日及研究編號。N06B-3 AC56738100 的兩個仿單網址後續已於 s45b 取得。下一批使用 intake 分開原收件和替代查詢，重播 study-delta。
 
 ## 目前的主流用藥調查
 
@@ -16,9 +16,9 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-[s45 方法查核](../docs/atc3.md#s45-methods)已凍結 s45-intake、s45-receipts、s45-access、s45-identity 與 methods-s45。尚未新增圖譜計數。沿用 .cache/atc3/s45x-*、review/s45-full-*、review/s45-021411s029s030lbl.pdf、agency35/NDA021411.json 及 pklabels/N06B-3-1.*、N06B-3-2.*。下一批 sweep 加入 s45 收據。PMID 20014909 的商品名有方法段支持，保留兩種劑量寫法，核對兩份台灣 PDF 及 PMID 14610241。不得套用到其他只寫藥廠的試驗。
+最新圖譜 20270101-s45b，證據 2027.1.1.23。接續 .cache/atc3/s45bresult.json、s45baudit.json、s45delta.json 與產品 s45b。267/459，距 414 差 147。先讀 [s45b](../docs/atc3.md#s45b)。保留 .cache/atc3/s45x-*、review/s45-full-*、review/s45-021411s029s030lbl.pdf、agency35/NDA021411.json、pklabels/N06B-3-{1,2}.*。兩份 PDF 可讀但成分欄、核准版本與研究編號待查。維持劑量歧異與產品停止條件。新收件用 intake --through 20270101-s45b --study-details --receipts、study-access、--split-reviewed --challenges 及 study-delta。以 methods 新計畫回查 11 個已有兩個夥伴的成分，優先看 insulin aspart 新增線索是否真有第三藥、trazodone 鹽型和 silodosin 試驗分組。
 
-最新圖譜 20270101-s44b，證據 2027.1.1.22。接續 .cache/atc3/s44bresult.json、s44baudit.json 與產品 s44b。266/459，距 414 差 148。用 intake --through 20270101-s44b --study-details --receipts 及 --split-reviewed --challenges，study-access 核對同篇多次命中。[待讀增量](../docs/architecture/atc3/reading-changes-s44b.json)新增 33 組。保留 s44x-*、review/s44-full-*、D10A-1、D10A-2、D05B-1、H01A-1 收件。禁忌以 D05B-1 第 4、7 節為準，病例系列不覆蓋警示。追查生長激素製劑與探針分組，勿拆開複方或套用不同時程。
+前期圖譜 20270101-s44b，證據 2027.1.1.22。接續 .cache/atc3/s44bresult.json、s44baudit.json 與產品 s44b。266/459，距 414 差 148。用 intake --through 20270101-s44b --study-details --receipts 及 --split-reviewed --challenges，study-access 核對同篇多次命中。[待讀增量](../docs/architecture/atc3/reading-changes-s44b.json)新增 33 組。保留 s44x-*、review/s44-full-*、D10A-1、D10A-2、D05B-1、H01A-1 收件。禁忌以 D05B-1 第 4、7 節為準，病例系列不覆蓋警示。追查生長激素製劑與探針分組，勿拆開複方或套用不同時程。
 
 前期圖譜 20270101-s43b，證據 2027.1.1.21。接續 .cache/atc3/s43bresult.json、s43baudit.json 與產品 s43b。265/459，距 414 差 149。用 intake --through 20270101-s43b --study-details --receipts 及 --split-reviewed --challenges。先查[新增候選](../docs/architecture/atc3/reading-changes-s43b.json)、[十二個仍缺一位的成分](../docs/architecture/atc3/last-partner-s42b.json)及[研究條件](../docs/atc3.md#s43b)。保留 s43x-*、review/s43-full-*、review/PMC5108427.xml 與 pklabels 下 D05A-1、D05A-3、S01H-1 三席。核對 PMID 12920367 濃度及兩份 PDF 證號。不得合併不同酯、拆分固定複方或以口服研究推論外用。
 

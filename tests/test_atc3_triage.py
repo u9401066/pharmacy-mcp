@@ -971,3 +971,20 @@ def test_s44_reading_changes_are_replayable():
         assert M["queue"](patch, Path(cache)) == M["read"](
             ROOT / "triage-114-s44b.json"
         )
+
+
+def test_s45_reading_changes_are_replayable():
+    patch = ROOT / "progress-114-s45b.json"
+    sweep = M["read"](ROOT / "sweep-114-s45b.json")
+    changes = M["read"](ROOT / "reading-changes-s45b.json")
+    assert M["reading_changes"](ROOT / "sweep-114-s44b.json", sweep) == changes
+    assert changes["sources_added"] == ["s45-receipts.json"]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        files = [ROOT / file for file in sweep["receipts"]]
+        assert (
+            M["sweep"](patch, Path(cache), files, split_reviewed=True, challenges=True)
+            == sweep
+        )
+        assert M["queue"](patch, Path(cache)) == M["read"](
+            ROOT / "triage-114-s45b.json"
+        )

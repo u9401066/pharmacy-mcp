@@ -1618,3 +1618,26 @@ python scripts/atc3_methods.py "$d/sweep-114-s44b.json" "$d/methods-s45-plan.jso
 另有 [18 次檢索](architecture/atc3/s45-receipts.json)，211 筆命中，207 篇不同 PMID，[兩次零命中、七篇已入圖](architecture/atc3/s45-intake.json)。[四篇存取核對](architecture/atc3/s45-access.json)中兩篇有預覽，兩篇未取得內文。
 
 [身分與歧異](architecture/atc3/s45-identity.json)記錄七次 Europe PMC XML 回應 500，不能解讀為研究不存在。[PMID 20014909](https://pmc.ncbi.nlm.nih.gov/articles/PMC2796580/) 方法段 Drugs 明列 Eli Lilly 的 Strattera。依 Drugs@FDA 索引核對 [2009 年仿單](https://www.accessdata.fda.gov/drugsatfda_docs/label/2009/021411s029s030lbl.pdf)第 3、11 節，40 mg 以 atomoxetine 計，膠囊含鹽酸鹽。此資料無法確認實際批號。研究設計段列 dextroamphetamine 20 mg，摘要及 Drugs 列 20 mg/70 kg，不能推定每位參與者實際用量。另篇 PMID 22311903 只確認廠名，不能移用本篇商品名。查核階段不新增研究計數。
+
+<a id="s45b"></a>
+
+## s45b 核實 atomoxetine 鹽型與研究限制
+
+[固定分母](architecture/atc3/progress-114-s45b.json)中至少一個研究夥伴維持 289 席，至少三個由 266 增至 267／459（58.2%），距 414 差 147。不同名稱為 246／436，額外高風險清單 10／10。欄位一致且有三位夥伴仍為 170 席。[圖譜差異](architecture/audits/ddi-20270101-s45b.json)新增一對一篇，共 1,115 對、1,032 篇，仍有 8 個終點缺口與 45 項未解差異。[跨批閱讀差異](architecture/atc3/reading-changes-s45b.json)另有 14 項新線索。
+
+[PMID 20014909](https://pubmed.ncbi.nlm.nih.gov/20014909/) 以 [方法段與當年美國仿單](#s45-methods)核實 Strattera。10 位健康受試者完成交叉試驗，另 3 人未完成。各期四天，atomoxetine 40 mg／日或安慰劑，第四天合用 dextroamphetamine。前者血壓升幅及 cortisol 反應較小。研究中另有壓力刺激，無法從此結果推估一般治療的風險、因果機制或安全劑量。20 mg 與 20 mg/70 kg 並存。查詢時保留原文記法，不能回推個人給藥量。鹽型證明只適用本篇研究。
+
+[台灣產品 AC56738100](architecture/atc3/product-114-s45b.json) 的兩份 PDF 可讀，累計 211 份收件。兩項[暫停對照](architecture/atc3/product-114-s45b-review.json)均保留來源，未加入 261 項產品對照。兩份均記載 midazolam AUC 增加 15%，[PMID 14610241](https://pubmed.ncbi.nlm.nih.gov/14610241/) 的 CYP2D6 緩慢代謝者血漿藥動學約變動 16%，摘要未明指方向和指標。desipramine 的研究在廣泛代謝者未見藥動學改變。需查試驗編號、參數原表和核准版本，不能假定兩份仿單引自同一試驗。
+
+```python
+from pharmacy_mcp.application.harness import PharmacyHarness
+import asyncio
+
+result = asyncio.run(PharmacyHarness().query(
+    "atomoxetine (hydrochloride)", intent="interaction",
+    context={"partner": "dextroamphetamine"},
+))
+print(result.warnings, [source.title for source in result.sources])
+```
+
+正反向均列三份依據。查 atomoxetine 未指定鹽型或將夥伴改為 amphetamine 時維持未知。以 `python scripts/atc3_product_evidence.py study-delta --batch s45b` 重播單一增量，另用 `lookup AC56738100` 查兩項暫停。下一步見[未達標的 192 席](architecture/atc3/triage-114-s45b.json)。

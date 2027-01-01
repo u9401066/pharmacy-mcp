@@ -1,0 +1,75 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s45b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s45-atom-stim": {
+      "query": "(atomoxetine[tiab] OR strattera[tiab]) AND (dextroamphetamine[tiab] OR d-amphetamine[tiab] OR dexamphetamine[tiab] OR methamphetamine[tiab]) AND (cortisol[tiab] OR pressure[tiab] OR challenge*[tiab] OR pretreatment[tiab] OR attenuation[tiab] OR subjective[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "20520602",
+        "20014909",
+        "25369623",
+        "17719727",
+        "21802442"
+      ],
+      "total": 5,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "20014909": {
+      "pmid": "20014909",
+      "title": "Atomoxetine attenuates dextroamphetamine effects in humans.",
+      "year": "2009",
+      "doi": "10.3109/00952990903383961",
+      "abstract_sha256": "53d6d66a4311e9093e9dc0f5ef1dde1c7f541bd4f267fbacdecc89696ec4fede",
+      "pmcid": "PMC2796580"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "atomoxetine (hydrochloride)",
+        "dextroamphetamine"
+      ],
+      "searches": [
+        "s45-atom-stim"
+      ],
+      "findings": [
+        {
+          "pmid": "20014909",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "acute blood pressure and cortisol response to dextroamphetamine following atomoxetine versus placebo",
+          "direction": "decreased",
+          "observation": "10 位健康志願者完成交叉試驗，各期四天。與安慰劑相比，使用 atomoxetine 後的 dextroamphetamine 血壓升幅及 cortisol 反應較小。摘要和 Drugs 列 20 mg/70 kg，Design and Procedure 列 20 mg，不能回推個人實際劑量。",
+          "pathways": [],
+          "measurements": {
+            "completed_n": 10.0,
+            "period_days": 4.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "atomoxetine (hydrochloride)",
+        "dextroamphetamine"
+      ],
+      "pmid": "20014909",
+      "endpoint": "acute blood pressure and cortisol response to dextroamphetamine following atomoxetine versus placebo",
+      "locator": "abstract",
+      "source_sha256": "53d6d66a4311e9093e9dc0f5ef1dde1c7f541bd4f267fbacdecc89696ec4fede",
+      "index_drug": "dextroamphetamine",
+      "measured_entity": "physiologic_response",
+      "population": "10 位完成兩期試驗的健康志願者，另三人未完成",
+      "limits": "Drugs 明列 Eli Lilly Strattera，鹽型依美國 2009 年仿單，未核實發藥批號。兩種劑量寫法並存，僅比較反應方向，不推論合用安全。"
+    }
+  ]
+}

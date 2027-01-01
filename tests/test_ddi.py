@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s44b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s45b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1114 and result["counts"] == {"endpoint": 8, "signal": 45}
+    assert result["pairs"] == 1115 and result["counts"] == {"endpoint": 8, "signal": 45}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -3404,3 +3404,34 @@ async def test_s44_insert_stop_and_concurrent_use_boundaries():
     ]:
         r = await h.query(drug, intent="interaction", context={"partner": partner})
         assert any(warning in w for w in r.warnings)
+
+
+@pytest.mark.asyncio
+async def test_s45_brand_and_dose_evidence_is_confined_to_the_trial():
+    doc = json.loads(
+        (
+            Path(__file__).resolve().parents[1]
+            / "docs/architecture/atc3/s45-identity.json"
+        ).read_text()
+    )
+    h = PharmacyHarness()
+    a = "atomoxetine (hydrochloride)"
+    b = "dextroamphetamine"
+    for drug, partner in ((a, b), (b, a)):
+        r = await h.query(drug, intent="interaction", context={"partner": partner})
+        assert set(r.data["provider_results"]["ddi-evidence"]["research"]) == {
+            doc["pmid"]
+        }
+        assert len(r.sources) == 3
+        assert {doc["preview_sha256"], doc["label"]["sha256"]} <= {
+            s.version for s in r.sources
+        }
+        assert any(
+            all(item["value"] in w for item in doc["discrepancies"]) and "不明" in w
+            for w in r.warnings
+        )
+    for drug, partner in (("atomoxetine", b), (a, "amphetamine")):
+        assert not lookup(drug, partner=partner)["research"]
+    r = await h.query(a, intent="interaction", context={"partner": "midazolam"})
+    assert any("未指明指標及方向" in w for w in r.warnings)
+    assert len(r.sources) == 1 and all("Strattera" not in w for w in r.warnings)

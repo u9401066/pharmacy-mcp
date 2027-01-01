@@ -211,6 +211,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s42", ("s42b",), 53, 8),
         ("s43", ("s43b",), 49, 9),
         ("s44", ("s44b",), 40, 6),
+        ("s45", ("s45b",), 18, 1),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1841,3 +1842,26 @@ def test_s44_tolerability_and_observational_boundaries():
         )
         <= READ(ROOT / "s44-access.json")["studies"].keys()
     )
+
+
+def test_s45_one_new_partner_two_additional_provenance_records():
+    doc = READ(ROOT / "progress-114-s45b.json")
+    assert doc["counts"]["seats"]["after"] == {"at_least_1": 289, "at_least_3": 267}
+    assert doc["counts"]["seats"]["field_match_and_3"] == 170
+    identity = READ(ROOT / "s45-identity.json")
+    batch = READ(REPO / "src/pharmacy_mcp/data/ddi_batches/20270101-s45b.json")
+    paper = batch["papers"][identity["pmid"]]
+    assert all(paper[k] == identity[k] for k in ("pmcid", "doi"))
+    assert identity["prescription_lot"] is None and not identity["clinical_transfer"]
+    assert len(identity["discrepancies"]) == 2
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        for filename, digest in [
+            ("s45-full-20014909.json", identity["preview_sha256"]),
+            ("s45-021411s029s030lbl.pdf", identity["label"]["sha256"]),
+        ]:
+            assert (
+                hashlib.sha256(
+                    (Path(cache) / "review" / filename).read_bytes()
+                ).hexdigest()
+                == digest
+            )

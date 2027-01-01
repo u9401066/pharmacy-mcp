@@ -1,0 +1,42 @@
+{
+  "patch_sha256": "b2fd64afbc14aedfbfe8b4d433e4f19d8c4c68c1a3dd49a7ee99125052cefb5e",
+  "snapshot": "d8f42214022662eed5bd569ebeb1134c33f474e0cd6d399e6a30adfc0d82ef94",
+  "records": {
+    "N06B-3": {
+      "name": "ATOMOXETINE (HYDROCHLORIDE)",
+      "code": "AC56738100",
+      "ingredient": "ATOMOXETINE (HYDROCHLORIDE) 25 MG",
+      "form": "膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥製字第056738號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/5880e772-9478-471c-befc-aa04c4579482?c=2",
+          "sha256": "61e4b9a81e029af2fb6a9676267c71e4a35d83a18dd525b766b8514ac4cc865b",
+          "observed": "2027-01-01T05:30:36.050420+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/5880e772-9478-471c-befc-aa04c4579482?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_text",
+          "hits": [
+            "desipramine",
+            "midazolam"
+          ]
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_74fed648-548b-4393-a4f5-6a4bf011fee4?c=2",
+          "sha256": "bcd94d1b6fa87fb05d9317d783f6a06525b4628c49cfe10a44a89cd32e9348dc",
+          "observed": "2027-01-01T05:30:40.223468+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_74fed648-548b-4393-a4f5-6a4bf011fee4?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_text",
+          "hits": [
+            "desipramine",
+            "midazolam"
+          ]
+        }
+      ]
+    }
+  }
+}

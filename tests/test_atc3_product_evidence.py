@@ -2303,3 +2303,36 @@ def test_s44_separate_ingredient_timing_and_gel_identity():
         M["validate_case"](
             name, row, doc["seats"][name], identity | {"cancelled": True}, None
         )
+
+
+def test_s45_two_legible_inserts_still_require_product_review():
+    _, index, review = M["locations"]("s45b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "s45b") == M["read"](index)
+    doc = M["read"](review)
+    ix, notes = M["extend_review"](doc, batch="s45b")
+    k = "N06B-3"
+    case = notes["seats"][k]
+    assert not case["pairs"] and set(case["withheld"]) == {"midazolam", "desipramine"}
+    assert all(
+        stop["status"] == "product_unverified" for stop in case["withheld"].values()
+    )
+    assert all(
+        item["status"] == "unknown" for item in case["route_screen"]["studies"].values()
+    )
+    row = ix["records"][k]
+    screen = doc["route_screens"][k]
+    hashes = screen["source_sha256s"]
+    assert len(set(hashes)) == 2
+    for altered in (hashes[::-1], hashes[:1]):
+        with pytest.raises(ValueError):
+            M["screen_routes"](
+                row,
+                "oral",
+                {
+                    "midazolam": ["14610241"],
+                    "desipramine": ["14610241"],
+                    "dextroamphetamine": ["20014909"],
+                },
+                screen | {"source_sha256s": altered},
+            )

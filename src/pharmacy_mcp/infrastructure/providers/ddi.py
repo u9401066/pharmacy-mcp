@@ -632,6 +632,25 @@ def trial_sources(
             "https://mcp.fda.gov.tw/exportpdf/" + stop["permit"],
             stop["source_sha256"],
         )
+    if "20014909" in papers:
+        warnings.append(
+            "僅 10 人完成交叉試驗。方法段明列 Strattera，鹽型依美國仿單，未核實批號。"
+            "dextroamphetamine 分列 20 mg 與 20 mg/70 kg，實際個人劑量不明。反應減弱不能推定合用安全。"
+        )
+        yield (
+            "PMC2796580 · Design and Procedure / Drugs · 方法段預覽",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC2796580/",
+            "5da91910130f1e29998770da69fca71ad97d90533be676a4ba3b3004bd9bbf2f",
+        )
+        yield (
+            "FDA · Strattera NDA021411 · 2009 · 第 3、11 節",
+            "https://www.accessdata.fda.gov/drugsatfda_docs/label/2009/021411s029s030lbl.pdf",
+            "d30c08e661c0ba5394d538d38501dd330932f3b224b9a78c3045a0f8c375e433",
+        )
+    if "14610241" in papers:
+        warnings.append(
+            "desipramine 與 midazolam 分屬不同 CYP2D6 代謝族群。摘要約 16% 指 midazolam 血漿藥動學變化，未指明指標及方向，不能當作 AUC 增幅。"
+        )
     if "11122016" in papers:
         warnings.append(
             "酒精分組依問卷，測量的是 etretinate。觀察關聯不能提供安全飲酒量或推定妊娠安全。"

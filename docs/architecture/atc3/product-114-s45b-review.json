@@ -1,0 +1,48 @@
+{
+  "index_sha256": "134327bef4c53d336b27df4af8dcdb9bc1f06e97d1dafdfc6f1b365a66ec2e3c",
+  "prior_sha256": "290c01d9e442c20d647d3c2bd6af4adcfda8b5ccba5163558e7764e8e229528f",
+  "seats": {
+    "N06B-3": {
+      "route": "oral",
+      "next_step": "兩份 PDF 皆可讀，登記成分與申報名稱格式仍待核。核對核准版次及試驗編號。未見 dextroamphetamine 字面命中，不推定安全。",
+      "pairs": {},
+      "withheld": {
+        "midazolam": {
+          "status": "product_unverified",
+          "pmids": [
+            "14610241"
+          ],
+          "reason": "兩份仿單記載 AUC 增加 15%。PMID 14610241 摘要為 CYP2D6 緩慢代謝者血漿藥動學變化約 16%，未指明指標或方向。",
+          "next_step": "查 AUC 原表與仿單試驗編號，不合併數字或推定同一研究。"
+        },
+        "desipramine": {
+          "status": "product_unverified",
+          "pmids": [
+            "14610241"
+          ],
+          "reason": "兩份仿單及 PMID 14610241 均描述藥動學不變，研究限 CYP2D6 正常代謝者。版本及產品未核定。",
+          "next_step": "核對仿單引文及受試者分型，不外推其他族群。"
+        }
+      }
+    }
+  },
+  "route_screens": {
+    "N06B-3": {
+      "code": "AC56738100",
+      "source_sha256s": [
+        "61e4b9a81e029af2fb6a9676267c71e4a35d83a18dd525b766b8514ac4cc865b",
+        "bcd94d1b6fa87fb05d9317d783f6a06525b4628c49cfe10a44a89cd32e9348dc"
+      ],
+      "studies": {
+        "14610241": {
+          "route": "unknown",
+          "basis": "摘要未明列 atomoxetine 給藥途徑。"
+        },
+        "20014909": {
+          "route": "unknown",
+          "basis": "Drugs 指明口服 dextroamphetamine，atomoxetine 描述一般口服吸收，未明列本試驗途徑。"
+        }
+      }
+    }
+  }
+}
