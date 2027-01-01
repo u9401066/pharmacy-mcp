@@ -3977,3 +3977,18 @@ python scripts/atc3_index_terms.py "$d/t50-preflight.json" .cache/atc3/t50-index
 ```
 
 新查詢在 PubMed Search MCP 0.12.0 環境加 `--fetch` 並用新檔名。既有收件只在本機重播。缺頁、重複識別碼、預檢雜湊改變即停。
+
+## t51b
+
+[三組新配對](architecture/audits/ddi-20270101-t51b.json)，用 `query_pharmacy` 傳入 `{"intent":"interaction","query":"trazodone","context":{"partner":"haloperidol"}}`。兩方向均回傳 `partial`。[PMID 9029745](https://pubmed.ncbi.nlm.nih.gov/9029745/) 九名憂鬱症住院病人加藥一週。原藥平均血漿濃度 810±382 至 856±357 ng/mL，未顯著增加。活性代謝物 m-CPP 由 78±31 至 92±34 ng/mL，P<0.01。CYP2D6 抑制是研究假說，未直接測酵素。鹽型、抽血時點與個別變化待核。
+
+另查 `copper-64 chloride` 與 `zinc acetate` 或 `zinc gluconate`。[PMID 36038585](https://pmc.ncbi.nlm.nih.gov/articles/PMC9424214/) 的健康成人 40 人隨機、38 人完成、37 人分析。治療四週前後比較口服示蹤後約十三小時肝活度占給入量的百分比。表二的平均值與摘要差異如下。
+
+| 研究組 | 分析人數 | 表二，治療前 → 後 | 需核對處 |
+|---|---:|---|---|
+| 醋酸鋅 50 mg 每日三次 | 10 | 26.9 → 13.3 | 方法註明 Wilzin。未證實台灣品項。 |
+| 醋酸鋅 150 mg 每日一次 | 9 | 33.1 → 17.8 | 基線標準差摘要 9.9、表二 9.0。末值摘要 17.4±7.5、表二 17.8±10.3。 |
+| 葡萄糖酸鋅 50 mg 每日三次 | 9 | 35.8 → 17.4 | 基線標準差摘要 9.0、表二 4.4。 |
+| 葡萄糖酸鋅 150 mg 每日一次 | 9 | 28.1 → 22.0 | 另一指標為基線的 85%（95% CI 54–116），未顯著低於 100%。 |
+
+不可從平均值變小推定各組顯著或臨床療效。兩種鹽都保留[待查訊號](architecture/audits/ddi-20270101-actions-t51b.json)，需調原始統計與勘誤。[跨批重播](architecture/atc3/sweep-114-t51b.json)累計 3,654 次檢索、38,644 篇，228 個版本衝突保留。[固定分母](architecture/atc3/progress-114-t51b.json)維持 314/459，未將未明鹽型或示蹤差異計入代表品項。

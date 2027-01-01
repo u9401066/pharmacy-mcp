@@ -930,17 +930,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t49b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t51b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1360 and result["counts"] == {"endpoint": 9, "signal": 82}
+    assert result["pairs"] == 1363 and result["counts"] == {"endpoint": 9, "signal": 84}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 82,
+        "search_history": 84,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -5543,3 +5543,63 @@ async def test_t49_preserves_title_warning_and_route_limit_both_ways():
         (claim,) = page["claims"]
         (study,) = claim["studies"]
         assert study["measurements"] == {"patients": 7, "nicergoline_iv_mg": 10}
+
+
+@pytest.mark.asyncio
+async def test_t51_parent_and_metabolite_scope_without_salt_transfer():
+    harness = PharmacyHarness()
+    for drug, partner in [("haloperidol", "trazodone"), ("trazodone", "haloperidol")]:
+        result = await harness.query(
+            drug, intent="interaction", context={"partner": partner}
+        )
+        assert result.status == "partial" and any("m-CPP" in w for w in result.warnings)
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == {"9029745"}
+        (claim,) = page["claims"]
+        parent, metabolite = claim["studies"]
+        assert parent["direction"] == "no_significant_change"
+        assert metabolite["direction"] == "increased"
+        assert [r["measurements"]["after_ng_ml"] for r in (parent, metabolite)] == [
+            856,
+            92,
+        ]
+    assert (
+        "9029745"
+        not in lookup("trazodone hydrochloride", partner="haloperidol")["research"]
+    )
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("salt", "key", "value"),
+    [
+        ("zinc acetate", "once_table_post_sd", 10.3),
+        ("zinc gluconate", "tid_table_pre_sd", 4.4),
+    ],
+)
+async def test_t51_distinct_tracer_arms_both_hold_reporting_discrepancies(
+    salt, key, value
+):
+    harness = PharmacyHarness()
+    tracer = "copper-64 chloride"
+    for left, right in [(salt, tracer), (tracer, salt)]:
+        result = await harness.query(
+            left, intent="interaction", context={"partner": right}
+        )
+        assert result.status == "partial" and any(
+            "十三小時" in w for w in result.warnings
+        )
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == {"36038585"}
+        (claim,) = page["claims"]
+        (study,) = claim["studies"]
+        assert claim["signals"] and study["measurements"][key] == value
+        assert study["measurements"]["analyzed"] == 37
+        if salt == "zinc acetate":
+            assert study["measurements"]["once_post"] == 17.8
+            assert study["measurements"]["once_abstract_post"] == 17.4
+        else:
+            assert study["measurements"]["once_upper95"] == 116
+    assert (
+        "36038585" not in lookup("zinc (acetate dihydrate)", partner=tracer)["research"]
+    )

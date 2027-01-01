@@ -1,0 +1,220 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t51a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t09-zinc2": {
+      "query": "(zinc-gluconate[tiab]) AND (factorial[tiab] OR four-groups[tiab] OR four-arms[tiab] OR individually[tiab] OR alone[tiab] OR combination[tiab] OR monotherap*[tiab] OR combined[tiab] OR randomized-controlled[tiab]) AND (patient*[tiab] OR adult*[tiab] OR crossover[tiab] OR placebo[tiab] OR randomized[tiab] OR randomised[tiab] OR double-blind[tiab] OR trials[tiab] OR volunteer*[tiab] OR subject*[tiab] OR humans[tiab] OR men[tiab] OR women[tiab] OR children[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "39781581",
+        "2820298",
+        "27554338",
+        "3630857",
+        "29245301",
+        "9643859",
+        "42162021",
+        "41286897",
+        "27366238",
+        "23661841",
+        "36038172",
+        "29804469",
+        "35451678",
+        "40206275",
+        "21157395",
+        "22532945",
+        "16732449",
+        "9401251",
+        "31837640",
+        "32744704",
+        "42842008",
+        "3298301",
+        "25754430",
+        "21762153",
+        "31178967",
+        "16549451",
+        "24475083",
+        "29915504",
+        "36038585",
+        "26869586",
+        "25758370",
+        "25246239",
+        "24259556",
+        "10099942",
+        "33222961",
+        "17615904",
+        "33934472",
+        "33987139",
+        "15367699",
+        "33576820",
+        "35631257",
+        "37513551",
+        "15957842",
+        "43005414",
+        "36987822",
+        "39916615",
+        "19902797",
+        "8951265",
+        "40385774",
+        "17185927",
+        "33934478",
+        "15988362"
+      ],
+      "total": 52,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "36038585": {
+      "pmid": "36038585",
+      "title": "Effect of oral zinc regimens on human hepatic copper content: a randomized intervention study.",
+      "year": "2022",
+      "doi": "10.1038/s41598-022-18872-8",
+      "abstract_sha256": "18063d6ef446031a718f93bfcf94b59813cd28543ca11dd6ee523a9d65731850",
+      "pmcid": "PMC9424214",
+      "xml_sha256": "415c8a3a68fcff88800c66dcdea527590074b6e71ebeaa98a428821de7aa5ac7"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "每日一次組摘要與表二的基線標準差 9.9 與 9.0，治療後平均與標準差 17.4±7.5 與 17.8±10.3。",
+        "next_step": "查原始各組 PET 讀數、統計輸出與勘誤，分開追溯給藥頻次。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "36038585": "每日一次組摘要與表二的基線標準差 9.9 與 9.0，治療後平均與標準差 17.4±7.5 與 17.8±10.3。"
+        },
+        "variables": [
+          "reported_dispersion",
+          "dose_schedule"
+        ],
+        "uncertainty": "摘要與表格的數值未對齊，無個人層級資料可判定。"
+      },
+      "pair": [
+        "zinc acetate",
+        "copper-64 chloride"
+      ],
+      "searches": [
+        "t09-zinc2"
+      ],
+      "findings": [
+        {
+          "pmid": "36038585",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "hepatic percentage of administered activity 13 hours after oral copper-64 chloride tracer",
+          "direction": "decreased",
+          "observation": "四週前後肝活度占給入量的平均百分比，表二 50 mg 每日三次由 26.9 至 13.3%，150 mg 每日一次由 33.1 至 17.8%。每日一次組摘要末值 17.4±7.5%，表二 17.8±10.3%。兩種頻次的肝攝取量相對基線均為 56%。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 40.0,
+            "completed": 38.0,
+            "analyzed": 37.0,
+            "tid_n": 10.0,
+            "once_n": 9.0,
+            "tid_pre": 26.9,
+            "tid_post": 13.3,
+            "once_pre": 33.1,
+            "once_post": 17.8,
+            "once_abstract_post": 17.4,
+            "once_abstract_post_sd": 7.5,
+            "once_table_post_sd": 10.3,
+            "once_abstract_pre_sd": 9.9,
+            "once_table_pre_sd": 9.0
+          },
+          "locator": "Table 2"
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "每日三次組基線標準差在摘要為 9.0，表二為 4.4。",
+        "next_step": "查原始各組 PET 讀數、統計輸出與勘誤，分開追溯給藥頻次。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "36038585": "每日三次組基線標準差在摘要為 9.0，表二為 4.4。"
+        },
+        "variables": [
+          "reported_dispersion",
+          "dose_schedule"
+        ],
+        "uncertainty": "摘要與表格的數值未對齊，無個人層級資料可判定。"
+      },
+      "pair": [
+        "zinc gluconate",
+        "copper-64 chloride"
+      ],
+      "searches": [
+        "t09-zinc2"
+      ],
+      "findings": [
+        {
+          "pmid": "36038585",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "hepatic percentage of administered activity 13 hours after oral copper-64 chloride tracer",
+          "direction": "mixed",
+          "observation": "四週前後肝活度占給入量的平均百分比，表二 50 mg 每日三次由 35.8 至 17.4%，150 mg 每日一次由 28.1 至 22.0%。每日三次組肝攝取量為基線的 49%（95% CI 33–65），每日一次為 85%（54–116），後者與 100% 未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 40.0,
+            "completed": 38.0,
+            "analyzed": 37.0,
+            "tid_n": 9.0,
+            "once_n": 9.0,
+            "tid_pre": 35.8,
+            "tid_post": 17.4,
+            "once_pre": 28.1,
+            "once_post": 22.0,
+            "tid_abstract_pre_sd": 9.0,
+            "tid_table_pre_sd": 4.4,
+            "once_relative_pct": 85.0,
+            "once_lower95": 54.0,
+            "once_upper95": 116.0
+          },
+          "locator": "Table 2"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "copper-64 chloride",
+        "zinc acetate"
+      ],
+      "pmid": "36038585",
+      "endpoint": "hepatic percentage of administered activity 13 hours after oral copper-64 chloride tracer",
+      "locator": "Table 2",
+      "source_sha256": "415c8a3a68fcff88800c66dcdea527590074b6e71ebeaa98a428821de7aa5ac7",
+      "index_drug": "copper-64 chloride",
+      "measured_entity": "physiologic_response",
+      "population": "健康人隨機分四組，40 人隨機、38 人完成、37 人分析。zinc acetate 兩組分別每日三次或一次。療程前後口服氯化銅-64 示蹤，約十三小時後肝 PET。",
+      "limits": "間接反映腸道吸收，非血中濃度。相對基線與占給入量百分比不同，不能外推至疾病療效、治療劑量或台灣特定水合物。"
+    },
+    {
+      "pair": [
+        "copper-64 chloride",
+        "zinc gluconate"
+      ],
+      "pmid": "36038585",
+      "endpoint": "hepatic percentage of administered activity 13 hours after oral copper-64 chloride tracer",
+      "locator": "Table 2",
+      "source_sha256": "415c8a3a68fcff88800c66dcdea527590074b6e71ebeaa98a428821de7aa5ac7",
+      "index_drug": "copper-64 chloride",
+      "measured_entity": "physiologic_response",
+      "population": "健康人隨機分四組，40 人隨機、38 人完成、37 人分析。zinc gluconate 兩組分別每日三次或一次。療程前後口服氯化銅-64 示蹤，約十三小時後肝 PET。",
+      "limits": "間接反映腸道吸收，非血中濃度。相對基線與占給入量百分比不同，不能外推至疾病療效、治療劑量或台灣特定水合物。"
+    }
+  ]
+}

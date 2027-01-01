@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t51b
+
+[新圖譜與差異](../docs/atc3.md#t51b)。基線 t51b sweep、progress、triage、product、status、t51baudit 已含 t50-receipts。下一步核 A16A-2 威爾鋅膠囊、EMA Wilzin 和 8440814，勿由一般鋅或不同產品轉給台灣二水合物。追原刊 9029745 的鹽型。
+
 ## 2027-01-01 t50
 
 [新增物質索引](../docs/atc3.md#t50)。下一批加入 t50-receipts，核 9029745 原藥與 m-CPP 各自方向。回查 376211 的 tyramine、norepinephrine。不要把 1589410 的吸收促進劑或 2743706、7836548 的合併處置併入單方。

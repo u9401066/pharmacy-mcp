@@ -1,0 +1,105 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t51ab",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t50-mh-traz": {
+      "query": "(\"Trazodone\"[nm] OR \"Trazodone\"[mh:noexp]) AND (drug interactions[mh] OR drug synergism[mh] OR drug antagonism[mh] OR drug potentiation[mh]) AND humans[mh] NOT (review[pt] OR case reports[pt])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "22777275",
+        "6380447",
+        "17131134",
+        "22251024",
+        "31262398",
+        "11452702",
+        "39587861",
+        "7199735",
+        "3725002",
+        "15307931",
+        "6487494",
+        "22122815",
+        "15180173",
+        "37115687",
+        "10745059",
+        "2087328",
+        "9029664",
+        "31808613",
+        "33040841",
+        "12723462",
+        "9315986",
+        "6962824",
+        "3145473",
+        "9029745",
+        "580751",
+        "11758001",
+        "9690705",
+        "6427838",
+        "7181639",
+        "9067003",
+        "563087",
+        "376211",
+        "2728713"
+      ],
+      "total": 33,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "9029745": {
+      "pmid": "9029745",
+      "title": "Increases in plasma concentration of m-chlorophenylpiperazine, but not trazodone, with low-dose haloperidol.",
+      "year": "1997",
+      "doi": "10.1097/00007691-199702000-00007",
+      "abstract_sha256": "5d07c62370c939be9ac7711958bc5b676a4246dff6744e23947702857d444030"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "trazodone",
+        "haloperidol"
+      ],
+      "searches": [
+        "t50-mh-traz"
+      ],
+      "findings": [
+        {
+          "pmid": "9029745",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "mean plasma trazodone after one week of haloperidol",
+          "direction": "no_significant_change",
+          "observation": "加藥前後平均血漿 trazodone 810±382 至 856±357 ng/mL，未見顯著增加。不可據此排除代謝物改變。",
+          "pathways": [],
+          "measurements": {
+            "patients": 9.0,
+            "before_ng_ml": 810.0,
+            "before_sd": 382.0,
+            "after_ng_ml": 856.0,
+            "after_sd": 357.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "haloperidol",
+        "trazodone"
+      ],
+      "pmid": "9029745",
+      "endpoint": "mean plasma trazodone after one week of haloperidol",
+      "locator": "abstract",
+      "source_sha256": "5d07c62370c939be9ac7711958bc5b676a4246dff6744e23947702857d444030",
+      "index_drug": "trazodone",
+      "measured_entity": "parent",
+      "population": "九名憂鬱症住院病人，睡前 trazodone 150 mg 七人、300 mg 兩人，共 2–19 週。加 haloperidol 4 mg 每日一週，比較加藥前後。",
+      "limits": "摘要未註明 trazodone 鹽型、抽血相對末劑時間及個人變化。未測 CYP2D6 活性，不能據代謝物推定症狀、安全或台灣鹽酸鹽製品。"
+    }
+  ]
+}

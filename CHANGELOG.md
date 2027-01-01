@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add three study pairs](docs/atc3.md#t51b) in evidence 2027.1.1.77. Preserve two zinc reporting discrepancies and separate trazodone from its metabolite.
+
 - [Batch new MeSH substance lookups](docs/atc3.md#t50). Retain failed queries and distinguish drug exposure from human indexing.
 
 - [Add the nicergoline and metaraminol study](docs/atc3.md#t49b) in evidence 2027.1.1.76. Keep the original title flag, the seven-patient design and the route mismatch in both query directions.
