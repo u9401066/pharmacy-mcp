@@ -1,0 +1,668 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s43b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s43-oxy-pupil": {
+      "query": "(benoxinate[tiab] OR oxybuprocaine[tiab]) AND (phenylephrine[tiab] OR tropicamide[tiab] OR cyclopentolate[tiab] OR atropine[tiab] OR pilocarpine[tiab] OR epinephrine[tiab] OR mydriasis[tiab] OR dilation[tiab] OR mydriatic*[tiab]) AND (pupil*[tiab] OR dilation[tiab] OR dilatation*[tiab] OR response[tiab] OR effect*[tiab] OR pretreatment[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "40359303",
+        "11576046",
+        "21751743",
+        "10235546",
+        "17177665",
+        "10672874",
+        "2205544",
+        "900246"
+      ],
+      "total": 8,
+      "warnings": []
+    },
+    "s43-oxy-tissue": {
+      "query": "(benoxinate[tiab] OR oxybuprocaine[tiab]) AND (penetration[tiab] OR absorption[tiab] OR bioavailability[tiab] OR permeability[tiab] OR concentration*[tiab]) AND (aqueous-humor[tiab] OR aqueous-humour[tiab] OR tear-film[tiab] OR cornea[tiab] OR conjunctiva[tiab] OR fluorescein[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "34810099",
+        "27590991",
+        "9800654",
+        "2318583",
+        "20166621",
+        "9788303"
+      ],
+      "total": 6,
+      "warnings": []
+    },
+    "s43-taz-steroid": {
+      "query": "(tazarotene[tiab]) AND (atrophy[tiab] OR thinning[tiab] OR skin-thickness[tiab] OR dermal-thickness[tiab] OR corticosteroid-induced[tiab] OR skin-atrophy[tiab]) AND (topical-steroid*[tiab] OR corticosteroid*[tiab] OR betamethasone[tiab] OR halobetasol[tiab] OR clobetasol[tiab] OR mometasone[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "28301614",
+        "11679006",
+        "9777766"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "s43-taz-pk": {
+      "query": "(tazarotene[tiab]) AND (pharmacokinetic*[tiab] OR plasma-concentrations[tiab] OR systemic-exposure[tiab]) AND (contraceptives[tiab] OR ethinylestradiol[tiab] OR norethindrone[tiab] OR combination[tiab] OR halobetasol[tiab] OR concurrent[tiab] OR concomitant[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "32210332",
+        "15244497"
+      ],
+      "total": 2,
+      "warnings": []
+    },
+    "s43-taz-irrit": {
+      "query": "(tazarotene[tiab]) AND (irritation[tiab] OR irritancy[tiab] OR tolerability[tiab] OR erythema[tiab] OR burning[tiab]) AND (pretreatment[tiab] OR adjunct*[tiab] OR hydrocortisone[tiab] OR betamethasone[tiab] OR desonide[tiab] OR mometasone[tiab] OR fluocinonide[tiab] OR halobetasol[tiab] OR clobetasol[tiab] OR fluticasone[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 40,
+      "pmids": [
+        "32272516",
+        "32484629",
+        "30586261",
+        "34232005",
+        "31584780",
+        "23545935",
+        "32346959",
+        "37577786",
+        "9591815",
+        "40465506",
+        "31424713",
+        "38306148",
+        "29614243",
+        "18328195",
+        "33428282",
+        "30124724",
+        "30909333",
+        "28301614",
+        "16971360",
+        "30909352",
+        "30005093",
+        "31522563",
+        "11050587",
+        "12063489",
+        "11992180",
+        "16573259",
+        "34130581",
+        "12060479",
+        "33352561",
+        "30124725",
+        "15776784",
+        "21968662",
+        "11147088",
+        "9951595",
+        "11110233",
+        "18093206",
+        "17319037",
+        "9787990",
+        "10570375"
+      ],
+      "total": 39,
+      "warnings": []
+    },
+    "s43-calc-mix": {
+      "query": "(calcipotriol[tiab]) AND (hydrocortisone[tiab] OR clobetasone[tiab] OR clobetasol-propionate[tiab] OR mometasone-furoate[tiab] OR betamethasone-17-valerate[tiab]) AND (vehicle[tiab] OR randomized[tiab] OR irritation[tiab] OR concurrent[tiab] OR psoriasis[tiab] OR controlled[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 24,
+      "pmids": [
+        "9892908",
+        "10086858",
+        "12060479",
+        "22845045",
+        "9731961",
+        "12948920",
+        "7976093",
+        "12804986",
+        "9158266",
+        "8949429",
+        "7999600",
+        "10026395",
+        "1583173",
+        "30582717",
+        "29419896",
+        "30253049",
+        "27306589",
+        "27995521",
+        "9039301",
+        "36054319",
+        "20732849",
+        "15897165",
+        "19951644",
+        "7904413"
+      ],
+      "total": 27,
+      "warnings": []
+    },
+    "s43-calci-irrit": {
+      "query": "(calcipotriol[tiab] OR calcipotriene[tiab]) AND (irritation[tiab] OR tolerability[tiab] OR adverse-effects[tiab] OR atrophy[tiab] OR dermal-thickness[tiab]) AND (hydrocortisone[tiab] OR betamethasone[tiab] OR desonide[tiab] OR mometasone[tiab] OR fluocinonide[tiab] OR halobetasol[tiab] OR clobetasol[tiab] OR fluticasone[tiab] OR topical-corticosteroid*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 42,
+      "pmids": [
+        "11314240",
+        "36651791",
+        "33619777",
+        "18727812",
+        "22845045",
+        "25027750",
+        "35363352",
+        "23986173",
+        "23437972",
+        "29476878",
+        "25078031",
+        "16503885",
+        "30582717",
+        "12060479",
+        "31419323",
+        "12948920",
+        "35848089",
+        "9892908",
+        "26444907",
+        "12814339",
+        "31070845",
+        "1670840",
+        "32965655",
+        "35921076",
+        "27531752",
+        "12920367",
+        "23135000",
+        "12063489",
+        "31381545",
+        "24256460",
+        "41950051",
+        "10863225",
+        "15897165",
+        "16983001",
+        "9892909",
+        "7999600",
+        "21564540",
+        "25052161",
+        "29419896",
+        "9255481",
+        "36877880",
+        "24684739"
+      ],
+      "total": 79,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "900246": {
+      "pmid": "900246",
+      "title": "Effects of topical anesthetics on phenylephrine-induced mydriasis.",
+      "year": "1977",
+      "doi": "10.1097/00006324-197705000-00002",
+      "abstract_sha256": "11510f0952373a714337b9c1766bda9c07244a5e1bb8cd5816a15271d4d1114d"
+    },
+    "10672874": {
+      "pmid": "10672874",
+      "title": "Prior topical anesthesia reduces time to full cycloplegia in Chinese.",
+      "year": "1999",
+      "doi": "10.1016/s0021-5155(99)00113-6",
+      "abstract_sha256": "f4c371dfc20f93cd0b24ab6d8545ce61a4b9bcc389678d0f0e865003c67f38cd"
+    },
+    "2318583": {
+      "pmid": "2318583",
+      "title": "Corneal epithelial barrier function after oxybuprocaine provocation in diabetics.",
+      "year": "1990",
+      "doi": null,
+      "abstract_sha256": "1c9d2a1c41c754ecc5a6ee72bc555be966e3f12a9b0b454d982e5182f80f9244"
+    },
+    "11679006": {
+      "pmid": "11679006",
+      "title": "A pilot study to determine the effect of tazarotene gel 0.1% on steroid-induced epidermal atrophy.",
+      "year": "2001",
+      "doi": "10.1046/j.1365-4362.2001.01234.x",
+      "abstract_sha256": "4c4932f42561acaca62d3cacde747a39bd53fcc64e8825fab71d67c25e79778a"
+    },
+    "15244497": {
+      "pmid": "15244497",
+      "title": "Tazarotene does not affect the pharmacokinetics and efficacy of a norethindrone/ethinylestradiol oral contraceptive.",
+      "year": "2004",
+      "doi": "10.2165/00003088-200443100-00003",
+      "abstract_sha256": "89d78fdbdb89f8cf3038e02f8860b59c3f448006b837454ddafb62d8fb4fbe13"
+    },
+    "30909333": {
+      "pmid": "30909333",
+      "title": "Assessing the Synergistic Effect of a Fixed Combination Halobetasol Propionate 0.01% and Tazarotene 0.045% Lotion in Moderate-to-Severe Plaque Psoriasis.",
+      "year": "2019",
+      "doi": null,
+      "abstract_sha256": "5cc17796c71addbdb0fd668f52e7031982a5c89b2ae1aca15bbdff832d85973e"
+    },
+    "20732849": {
+      "pmid": "20732849",
+      "title": "Comparison of two different dose combinations of calcipotriol/hydrocortisone ointment used once daily for the treatment of psoriasis vulgaris on the face and body.",
+      "year": "2010",
+      "doi": "10.1684/ejd.2010.1013",
+      "abstract_sha256": "aac8c36e6ef302cc778471d8879b736ad0968b75377389e3d2c0f859848d9648"
+    },
+    "27306589": {
+      "pmid": "27306589",
+      "title": "Enhanced vasoconstrictor potency of the fixed combination calcipotriol plus betamethasone dipropionate in an innovative aerosol foam formulation vs. other corticosteroid psoriasis treatments.",
+      "year": "2016",
+      "doi": "10.1111/jdv.13714",
+      "abstract_sha256": "8e1f0152619b4e0ba21aef5a0ce36569988f4a21ceb309991e152b003f78d951",
+      "pmcid": "PMC5108427"
+    },
+    "9892908": {
+      "pmid": "9892908",
+      "title": "Calcipotriol cream with or without concurrent topical corticosteroid in psoriasis: tolerability and efficacy.",
+      "year": "1998",
+      "doi": "10.1046/j.1365-2133.1998.02461.x",
+      "abstract_sha256": "f31f98362803581dd2ad2cb56877fc3ca609f5e6e12222649d0fb1915c71dba2"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "benoxinate",
+        "phenylephrine"
+      ],
+      "searches": [
+        "s43-oxy-pupil"
+      ],
+      "findings": [
+        {
+          "pmid": "900246",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "phenylephrine mydriasis following topical corneal anesthesia",
+          "direction": "increased",
+          "observation": "相對單用 phenylephrine，先用局部麻醉藥後瞳孔擴大較多。benoxinate、proparacaine 和 tetracaine 增強幅度近似。虹膜色素與反應有關，摘要未列各藥效量。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "benoxinate",
+        "cyclopentolate hydrochloride"
+      ],
+      "searches": [
+        "s43-oxy-pupil"
+      ],
+      "findings": [
+        {
+          "pmid": "10672874",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "time to 95 percent cycloplegia after benoxinate pretreatment",
+          "direction": "decreased",
+          "observation": "年輕華人受試者，摘要明載 benoxinate（oxybuprocaine）。相對生理食鹽水，先用局部麻醉後再用 cyclopentolate hydrochloride，達到 95% 睫狀肌麻痺時間從 35.28±16.51 分鐘縮至 26.43±10.22 分鐘（p<0.0001）。",
+          "pathways": [],
+          "measurements": {
+            "t95_min": 26.43,
+            "control_t95_min": 35.28
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "benoxinate",
+        "fluorescein"
+      ],
+      "searches": [
+        "s43-oxy-tissue"
+      ],
+      "findings": [
+        {
+          "pmid": "2318583",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "corneal epithelial permeability ratio for fluorescein following oxybuprocaine",
+          "direction": "mixed",
+          "observation": "單眼用 oxybuprocaine，對側眼用生理食鹽水。螢光素角膜上皮通透性眼間比值在原文 NIDDM、IDDM 與健康對照各為 2.6、1.9、1.0，糖尿病與健康組不同（p<0.002）。僅診斷探針反應，未證實同一鹽型。",
+          "pathways": [],
+          "measurements": {
+            "niddm_n": 18.0,
+            "iddm_n": 23.0,
+            "control_n": 22.0,
+            "niddm_ratio": 2.6,
+            "iddm_ratio": 1.9,
+            "control_ratio": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tazarotene",
+        "diflorasone diacetate"
+      ],
+      "searches": [
+        "s43-taz-steroid"
+      ],
+      "findings": [
+        {
+          "pmid": "11679006",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "epidermal atrophy relative to steroid monotherapy",
+          "direction": "decreased",
+          "observation": "24 位健康志願者各六個前臂部位隨機分配，四週後單用 diflorasone diacetate 表皮厚度平均下降 43%。併用外用 tazarotene 後，類固醇引起的萎縮相對改善 37%，未完全防止萎縮。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "weeks": 4.0,
+            "thinning_pct": 43.0,
+            "atrophy_amelioration_pct": 37.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tazarotene",
+        "norethindrone and ethinylestradiol"
+      ],
+      "searches": [
+        "s43-taz-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "15244497",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "oral contraceptive component AUC24 and peak concentrations during oral tazarotene",
+          "direction": "reported",
+          "observation": "兩項開放試驗各有 27 與 29 位健康女性完成。口服 tazarotene 前後，週期第六天兩成分 AUC24 與峰濃度的 90% CI 均在 80–125% 界內。部分 LH 或 FSH 結果在界外。不拆分複方，也不轉用外用製劑。",
+          "pathways": [],
+          "measurements": {
+            "study1_completed": 27.0,
+            "study2_completed": 29.0,
+            "cycle_day": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "tazarotene",
+        "halobetasol propionate"
+      ],
+      "searches": [
+        "s43-taz-irrit"
+      ],
+      "findings": [
+        {
+          "pmid": "30909333",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "vehicle-adjusted treatment success compared with the sum of the two individual treatment effects",
+          "direction": "increased",
+          "observation": "212 位中重度斑塊型乾癬患者四臂隨機試驗的事後分析。第八週扣除載體後複方治療成功率 42.8%，單方效應加總 32.5%，作者報告比值 1.3。僅限研究定義的協同指標，未確認正式交互項。",
+          "pathways": [],
+          "measurements": {
+            "n": 212.0,
+            "week8_combination_pct": 42.8,
+            "week8_sum_pct": 32.5,
+            "reported_ratio": 1.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcipotriol",
+        "hydrocortisone"
+      ],
+      "searches": [
+        "s43-calc-mix"
+      ],
+      "findings": [
+        {
+          "pmid": "20732849",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "adverse drug reactions on the body and face under matched calcipotriol concentrations",
+          "direction": "decreased",
+          "observation": "相同軟膏基劑，兩個 calcipotriol 濃度各比較單用與加 hydrocortisone。八週合用組不良反應發生情況改善（臉及身體 p=0.006，臉部 p<0.001）。臉部療效與全體療效比較結果不同。",
+          "pathways": [],
+          "measurements": {
+            "weeks": 8.0,
+            "body_and_face_adr_p": 0.006
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcipotriol",
+        "betamethasone dipropionate"
+      ],
+      "searches": [
+        "s43-calc-mix"
+      ],
+      "findings": [
+        {
+          "pmid": "27306589",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "visual skin blanching AUC with combination foam versus steroid foam",
+          "direction": "no_significant_change",
+          "observation": "35 位健康志願者，固定複方泡沫與單用 betamethasone dipropionate 泡沫的目測皮膚蒼白 AUC 0–32 分別為 2560 與 2595，差值 -35（95% CI -362 至 292，p=0.83）。換用複方軟膏結果不同，不能推論劑型等效。",
+          "pathways": [],
+          "measurements": {
+            "n": 35.0,
+            "foam_auc": 2560.0,
+            "steroid_foam_auc": 2595.0,
+            "ci95_low": -362.0,
+            "ci95_high": 292.0,
+            "p": 0.83
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcipotriol",
+        "clobetasone 17-butyrate"
+      ],
+      "searches": [
+        "s43-calci-irrit"
+      ],
+      "findings": [
+        {
+          "pmid": "9892908",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "reported skin irritation under morning calcipotriol and evening clobetasone 17-butyrate",
+          "direction": "decreased",
+          "observation": "同一雙盲四臂試驗。早上使用 calcipotriol，晚上合用 clobetasone 17-butyrate 組 175 人皮膚刺激比例 23.8%，晚用載體組 174 人為 31.2%。兩個類固醇組共用對照，摘要的 p=0.001 不重複指定給單臂。",
+          "pathways": [],
+          "measurements": {
+            "active_n": 175.0,
+            "active_irritation_pct": 23.8,
+            "vehicle_n": 174.0,
+            "vehicle_irritation_pct": 31.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcipotriol",
+        "betamethasone 17-valerate"
+      ],
+      "searches": [
+        "s43-calci-irrit"
+      ],
+      "findings": [
+        {
+          "pmid": "9892908",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "reported skin irritation under morning calcipotriol and evening betamethasone 17-valerate",
+          "direction": "decreased",
+          "observation": "同一雙盲四臂試驗。早上使用 calcipotriol，晚上合用 betamethasone 17-valerate 組 176 人皮膚刺激比例 17.1%，晚用載體組 174 人為 31.2%。兩個類固醇組共用對照，摘要的 p=0.001 不重複指定給單臂。",
+          "pathways": [],
+          "measurements": {
+            "active_n": 176.0,
+            "active_irritation_pct": 17.1,
+            "vehicle_n": 174.0,
+            "vehicle_irritation_pct": 31.2
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "benoxinate",
+        "phenylephrine"
+      ],
+      "pmid": "900246",
+      "endpoint": "phenylephrine mydriasis following topical corneal anesthesia",
+      "locator": "abstract",
+      "source_sha256": "11510f0952373a714337b9c1766bda9c07244a5e1bb8cd5816a15271d4d1114d",
+      "index_drug": "phenylephrine",
+      "measured_entity": "physiologic_response",
+      "population": "不同虹膜色素受試者",
+      "limits": "比較先行局部麻醉與單用散瞳劑。不可把其他麻醉藥的結果移植至本品。"
+    },
+    {
+      "pair": [
+        "benoxinate",
+        "cyclopentolate hydrochloride"
+      ],
+      "pmid": "10672874",
+      "endpoint": "time to 95 percent cycloplegia after benoxinate pretreatment",
+      "locator": "abstract",
+      "source_sha256": "f4c371dfc20f93cd0b24ab6d8545ce61a4b9bcc389678d0f0e865003c67f38cd",
+      "index_drug": "cyclopentolate hydrochloride",
+      "measured_entity": "physiologic_response",
+      "population": "深色虹膜年輕華人",
+      "limits": "限局部麻醉先行的順序，原文並列 benoxinate 與 oxybuprocaine，不確認鹽型。"
+    },
+    {
+      "pair": [
+        "benoxinate",
+        "fluorescein"
+      ],
+      "pmid": "2318583",
+      "endpoint": "corneal epithelial permeability ratio for fluorescein following oxybuprocaine",
+      "locator": "abstract",
+      "source_sha256": "1c9d2a1c41c754ecc5a6ee72bc555be966e3f12a9b0b454d982e5182f80f9244",
+      "index_drug": "fluorescein",
+      "measured_entity": "physiologic_response",
+      "population": "原文兩組糖尿病患者與健康對照，共 63 人",
+      "limits": "局部麻醉後螢光素眼間通透性比值，僅限診斷探針，非全身暴露。"
+    },
+    {
+      "pair": [
+        "diflorasone diacetate",
+        "tazarotene"
+      ],
+      "pmid": "11679006",
+      "endpoint": "epidermal atrophy relative to steroid monotherapy",
+      "locator": "abstract",
+      "source_sha256": "4c4932f42561acaca62d3cacde747a39bd53fcc64e8825fab71d67c25e79778a",
+      "index_drug": "diflorasone diacetate",
+      "measured_entity": "physiologic_response",
+      "population": "24 人前臂各六部位的隨機試驗",
+      "limits": "限制於四週健康皮膚及指定外用製劑。"
+    },
+    {
+      "pair": [
+        "norethindrone and ethinylestradiol",
+        "tazarotene"
+      ],
+      "pmid": "15244497",
+      "endpoint": "oral contraceptive component AUC24 and peak concentrations during oral tazarotene",
+      "locator": "abstract",
+      "source_sha256": "89d78fdbdb89f8cf3038e02f8860b59c3f448006b837454ddafb62d8fb4fbe13",
+      "index_drug": "norethindrone and ethinylestradiol",
+      "measured_entity": "parent",
+      "population": "兩項開放試驗各 27 與 29 位健康女性完成",
+      "limits": "僅口服併用複方。內分泌替代終點部分在界外，不能保證避孕或妊娠安全。"
+    },
+    {
+      "pair": [
+        "halobetasol propionate",
+        "tazarotene"
+      ],
+      "pmid": "30909333",
+      "endpoint": "vehicle-adjusted treatment success compared with the sum of the two individual treatment effects",
+      "locator": "abstract",
+      "source_sha256": "5cc17796c71addbdb0fd668f52e7031982a5c89b2ae1aca15bbdff832d85973e",
+      "index_drug": "tazarotene",
+      "measured_entity": "physiologic_response",
+      "population": "212 位中重度斑塊型乾癬患者",
+      "limits": "四臂研究事後估計，分母為單方扣除載體的效應和，不能當作正式交互項。"
+    },
+    {
+      "pair": [
+        "calcipotriol",
+        "hydrocortisone"
+      ],
+      "pmid": "20732849",
+      "endpoint": "adverse drug reactions on the body and face under matched calcipotriol concentrations",
+      "locator": "abstract",
+      "source_sha256": "aac8c36e6ef302cc778471d8879b736ad0968b75377389e3d2c0f859848d9648",
+      "index_drug": "calcipotriol",
+      "measured_entity": "physiologic_response",
+      "population": "臉部和身體乾癬患者",
+      "limits": "相同軟膏基劑試驗，單獨臉部及整體結果不同。"
+    },
+    {
+      "pair": [
+        "betamethasone dipropionate",
+        "calcipotriol"
+      ],
+      "pmid": "27306589",
+      "endpoint": "visual skin blanching AUC with combination foam versus steroid foam",
+      "locator": "abstract",
+      "source_sha256": "8e1f0152619b4e0ba21aef5a0ce36569988f4a21ceb309991e152b003f78d951",
+      "index_drug": "betamethasone dipropionate",
+      "measured_entity": "physiologic_response",
+      "population": "35 位健康志願者",
+      "limits": "限相同泡沫劑比較，皮膚蒼白 AUC 非血中濃度。"
+    },
+    {
+      "pair": [
+        "calcipotriol",
+        "clobetasone 17-butyrate"
+      ],
+      "pmid": "9892908",
+      "endpoint": "reported skin irritation under morning calcipotriol and evening clobetasone 17-butyrate",
+      "locator": "abstract",
+      "source_sha256": "f31f98362803581dd2ad2cb56877fc3ca609f5e6e12222649d0fb1915c71dba2",
+      "index_drug": "calcipotriol",
+      "measured_entity": "physiologic_response",
+      "population": "乾癬患者四組雙盲平行比較",
+      "limits": "兩個活性組共用早用 calcipotriol、晚用載體對照。刺激發生率不能當作獨立重複試驗。"
+    },
+    {
+      "pair": [
+        "betamethasone 17-valerate",
+        "calcipotriol"
+      ],
+      "pmid": "9892908",
+      "endpoint": "reported skin irritation under morning calcipotriol and evening betamethasone 17-valerate",
+      "locator": "abstract",
+      "source_sha256": "f31f98362803581dd2ad2cb56877fc3ca609f5e6e12222649d0fb1915c71dba2",
+      "index_drug": "calcipotriol",
+      "measured_entity": "physiologic_response",
+      "population": "乾癬患者四組雙盲平行比較",
+      "limits": "兩個活性組共用早用 calcipotriol、晚用載體對照。刺激發生率不能當作獨立重複試驗。"
+    }
+  ]
+}

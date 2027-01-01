@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s42b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s43b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1099 and result["counts"] == {"endpoint": 8, "signal": 45}
+    assert result["pairs"] == 1109 and result["counts"] == {"endpoint": 8, "signal": 45}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -3294,3 +3294,43 @@ async def test_s42_measurement_timing_and_combination_boundaries():
     for single in ("brimonidine", "timolol", "apraclonidine"):
         assert not lookup("ranibizumab", partner=single)["research"]
     assert not lookup("riluzole", partner="ciprofloxacin")["research"]
+
+
+@pytest.mark.asyncio
+async def test_s43_ingredient_only_names_and_distinct_arms():
+    h = PharmacyHarness()
+    for drug, partner, pmid, warn in [
+        ("oxybuprocaine", "fluorescein", "2318583", "鹽型"),
+        ("fluorescein", "oxybuprocaine", "2318583", "鹽型"),
+        ("calcipotriol", "betamethasone dipropionate", "27306589", "紅度"),
+        ("calcipotriol", "betamethasone 17-valerate", "9892908", "共用"),
+        ("clobetasone 17-butyrate", "calcipotriol", "9892908", "共用"),
+        ("tazarotene", "norethindrone and ethinylestradiol", "15244497", "口服"),
+        ("tazarotene", "halobetasol propionate", "30909333", "事後分析"),
+    ]:
+        r = await h.query(drug, intent="interaction", context={"partner": partner})
+        page = r.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == {pmid}
+        assert any(warn in w for w in r.warnings)
+        if pmid == "2318583":
+            assert not page["name_match"]["clinical_transfer"]
+            assert any(s.uri.endswith("/10672874/") for s in r.sources)
+        if pmid == "27306589":
+            ledger = json.loads(
+                (
+                    SCRIPT.parents[1] / "docs/architecture/atc3/s43-access.json"
+                ).read_bytes()
+            )
+            assert ledger["studies"][pmid]["xml_sha256"] in {
+                s.version for s in r.sources
+            }
+    for name, partner in [
+        ("fluorescein", "oxybuprocaine hydrochloride"),
+        ("calcipotriol", "betamethasone"),
+        ("tazarotene", "norethindrone"),
+        ("tazarotene", "ethinylestradiol"),
+    ]:
+        assert lookup(name, partner=partner)["resolution"] == "unknown"
+    graph = load_graph.__wrapped__("20270101-s43b")
+    graph.reports["research"]["10672874"]["abstract_sha256"] = "0" * 64
+    assert graph.reviewed_name("oxybuprocaine") is None

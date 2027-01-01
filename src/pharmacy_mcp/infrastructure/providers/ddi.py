@@ -660,6 +660,34 @@ def trial_sources(
             "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第021905號",
             "92da630359085c86ab614d7f009e5bf2ce0924dc9c5ec9d7d1a246b5aa0d84e5",
         )
+    if papers & {"2318583", "10672874", "900246"}:
+        warnings.append(
+            "PMID 10672874 並列 benoxinate 與 oxybuprocaine，限研究成分名稱，未核實同一鹽型、產品或濃度。"
+        )
+        yield (
+            "PubMed · PMID 10672874 · 研究用名",
+            "https://pubmed.ncbi.nlm.nih.gov/10672874/",
+            "f4c371dfc20f93cd0b24ab6d8545ce61a4b9bcc389678d0f0e865003c67f38cd",
+        )
+    if "15244497" in papers:
+        warnings.append(
+            "僅限口服 tazarotene 與固定複方。部分內分泌指標在界外，不能推論外用乳膏、避孕效果或妊娠安全。"
+        )
+    if "30909333" in papers:
+        warnings.append("事後分析比值非正式交互作用檢定，乳液與乳膏不可互推。")
+    if "9892908" in papers:
+        warnings.append(
+            "同一研究的兩組共用 174 人載體對照，不可重複計入分母或套用共同 p 值。"
+        )
+    if "27306589" in papers:
+        warnings.append(
+            "AUC 衡量皮膚蒼白，非血中濃度。目測主終點未達顯著，次終點紅度 a* 差 469（95% CI 74 至 863，p=0.020），亮度 L* 差 -336（p=0.12）。不可推定製劑等效。"
+        )
+        yield (
+            "PMC5108427 · Results · Skin blanching",
+            "https://pmc.ncbi.nlm.nih.gov/articles/PMC5108427/",
+            "851c476a1e808157bfdbf9c08082647380048e379b53316ef385be1fee27d07d",
+        )
     if "35697332" in papers:
         warnings.append(
             "NCT03577171 第 24 週 entecavir 谷濃度平均 0.411 與 0.408 ng/mL（13 與 12 人），第 12 週為 12 與 11 人。峰值樣本不足，未計算谷峰比。病毒量下降不能證明藥動等效。"

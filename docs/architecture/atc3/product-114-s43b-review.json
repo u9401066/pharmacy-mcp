@@ -1,0 +1,83 @@
+{
+  "index_sha256": "0dfc061acb08fae503ae6fb2d9cbeac476aaabfd2f07677ba7dfd86135fc3d9b",
+  "prior_sha256": "27038937a458d79eda400105f3856dac20b17e9aaf48eb62ab70900d5dd524ab",
+  "seats": {
+    "D05A-1": {
+      "route": "topical",
+      "next_step": "軟膏仿單記載未進行交互作用試驗。查同一製劑與基劑，泡沫劑或不同酯類不得互推。",
+      "pairs": {}
+    },
+    "D05A-3": {
+      "route": "topical",
+      "next_step": "乳膏文件僅可讀局部使用、不得用於眼口或陰道等片段，未核對完整證號。追完整仿單，禁止外推口服研究。",
+      "pairs": {}
+    },
+    "S01H-1": {
+      "route": "ophthalmic",
+      "next_step": "點眼液仿單未核對完整證號。登記為 oxybuprocaine hydrochloride，追原文鹽型與點眼濃度，不以同義詞確認產品。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "D05A-1": {
+      "code": "BC20230343",
+      "source_sha256s": [
+        "b798c4e644aad919e5579d368712f89a602b4e6e0dc4d874d929d861ed615f01"
+      ],
+      "studies": {
+        "9892908": {
+          "route": "cutaneous",
+          "basis": "皮膚外用，兩組共用晚間載體對照。"
+        },
+        "20732849": {
+          "route": "cutaneous",
+          "basis": "臉部與身體外用軟膏。"
+        },
+        "27306589": {
+          "route": "cutaneous",
+          "basis": "外用泡沫的皮膚蒼白評分，非軟膏。"
+        }
+      }
+    },
+    "D05A-3": {
+      "code": "AC49670343",
+      "source_sha256s": [
+        "204eafd431f8802d2ad7ee7d9fd11ea7639833f2cba998ff59f9abded0825797"
+      ],
+      "studies": {
+        "11679006": {
+          "route": "cutaneous",
+          "basis": "前臂皮膚局部試驗。"
+        },
+        "30909333": {
+          "route": "cutaneous",
+          "basis": "斑塊型乾癬外用乳液，非本品乳膏。"
+        },
+        "15244497": {
+          "route": "oral",
+          "basis": "兩研究均使用口服 tazarotene，與外用乳膏不同。"
+        }
+      }
+    },
+    "S01H-1": {
+      "code": "BC04405421",
+      "source_sha256s": [
+        "686e58c9e2e3003c8a33bb82e06701d04733423df602065010c848c04eccc05b"
+      ],
+      "studies": {
+        "900246": {
+          "route": "ophthalmic",
+          "basis": "角膜表面麻醉後散瞳。"
+        },
+        "10672874": {
+          "route": "ophthalmic",
+          "basis": "眼部表面麻醉後測睫狀肌麻痺。"
+        },
+        "2318583": {
+          "route": "ophthalmic",
+          "basis": "單眼局部麻醉，對側眼給生理食鹽水。"
+        }
+      }
+    }
+  }
+}

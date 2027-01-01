@@ -209,6 +209,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s39", ("s39", "s39b"), 40, 18),
         ("s41", ("s41b",), 33, 4),
         ("s42", ("s42b",), 53, 8),
+        ("s43", ("s43b",), 49, 9),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1768,6 +1769,52 @@ def test_s42_separate_protocols_cohorts_and_observations():
             if "response_sha256" in r:
                 assert (
                     M["sha"](cache / "review" / f"s42-full-{pid}.json")
+                    == r["response_sha256"]
+                )
+            if "xml_sha256" in r:
+                assert (
+                    M["sha"](cache / "review" / (r["pmc"] + ".xml")) == r["xml_sha256"]
+                )
+
+
+def test_s43_shared_controls_and_fulltext_provenance():
+    patch = READ(ROOT / "progress-114-s43b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 287, "at_least_3": 265}
+    arms = patch["evidence"]["CALCIPOTRIOL"]["after"]
+    assert len(arms) == 4 and len({p for refs in arms.values() for p in refs}) == 3
+    assert (
+        arms["clobetasone 17-butyrate"]
+        == arms["betamethasone 17-valerate"]
+        == ["9892908"]
+    )
+    assert len(patch["evidence"]["TAZAROTENE"]["after"]) == 3
+    assert len(patch["evidence"]["BENOXINATE"]["after"]) == 3
+    access = READ(ROOT / "s43-access.json")
+    receipts = READ(ROOT / "s43-receipts.json")
+    assert M["sha"](ROOT / "s43-receipts.json") == access["receipts_sha256"]
+    assert {"10672874", "12920367", "27306589"} <= access["studies"].keys()
+    for pid, r in access["studies"].items():
+        assert (
+            r["next_step"]
+            and r["searches"]
+            and all(pid in receipts[key]["pmids"] for key in r["searches"])
+        )
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(base)
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        assert cli["replay_intake"](
+            cache / "hits", READ(ROOT / "s43-intake.json"), receipts
+        ) == {
+            "ready": 49,
+            "excluded": 2,
+            "replaced": 2,
+            "zero_hits": 2,
+            "prior_pmids": 0,
+        }
+        for pid, r in access["studies"].items():
+            if "response_sha256" in r:
+                assert (
+                    M["sha"](cache / "review" / f"s43-full-{pid}.json")
                     == r["response_sha256"]
                 )
             if "xml_sha256" in r:

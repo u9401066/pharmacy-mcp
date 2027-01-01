@@ -2229,3 +2229,33 @@ def test_s42_intravitreal_route_is_bound_to_section_three():
     wrong["studies"]["27905340"]["route"] = "ophthalmic"
     result = M["screen_routes"](row, "injection", partners, wrong)
     assert result["studies"]["27905340"]["status"] == "different_route"
+
+
+def test_s43_skin_route_requires_reviewed_product_and_no_oral_transfer():
+    patch, index, review = M["locations"]("s43b")
+    doc = M["read"](review)
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert M["capture"](Path(cache), "s43b") == M["read"](index)
+    ix, notes = M["extend_review"](doc, batch="s43b")
+    for seat in ("D05A-1", "D05A-3", "S01H-1"):
+        case = notes["seats"][seat]
+        assert not case["pairs"] and case["route_screen"]["scope"] == "route_only"
+    arms = notes["seats"]["D05A-1"]["route_screen"]["studies"]["9892908"]
+    assert len(arms["partners"]) == 2
+    screen = notes["seats"]["D05A-3"]["route_screen"]
+    assert screen["product_route"] == "cutaneous"
+    assert screen["studies"]["15244497"]["status"] == "different_route"
+    assert screen["studies"]["30909333"]["status"] == "same_route"
+    row = ix["records"]["D05A-3"]
+    original = doc["route_screens"]["D05A-3"]
+    partners = M["read"](patch)["evidence"]["TAZAROTENE"]["after"]
+    for changes in ({"form": "軟膏劑"}, {"permit": "衛署藥輸字第020230號"}):
+        with pytest.raises(ValueError, match="Unreviewed skin"):
+            M["screen_routes"](row | changes, "topical", partners, original)
+    with pytest.raises(ValueError, match="Unreviewed skin"):
+        M["screen_routes"](
+            row | {"captures": [{"sha256": "0" * 64}]},
+            "topical",
+            partners,
+            original | {"source_sha256s": ["0" * 64]},
+        )

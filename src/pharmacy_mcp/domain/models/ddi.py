@@ -47,6 +47,15 @@ CETUXIMAB_NAME = {
 # Never remove salts or punctuation from an arbitrary query.
 STUDY_SPELLINGS = [
     {
+        "term": "oxybuprocaine",
+        "target": "benoxinate",
+        "basis": "study_spelling",
+        "pmid": "2318583",
+        "abstract_sha256": "1c9d2a1c41c754ecc5a6ee72bc555be966e3f12a9b0b454d982e5182f80f9244",
+        "synonym_pmid": "10672874",
+        "synonym_sha256": "f4c371dfc20f93cd0b24ab6d8545ce61a4b9bcc389678d0f0e865003c67f38cd",
+    },
+    {
         "term": "pge2",
         "target": "dinoprostone",
         "basis": "study_spelling",
@@ -489,6 +498,14 @@ class DDIGraph:
                 return None
         if match.get("basis") == "study_spelling" and term not in key(
             self.reports["research"].get(pid, {}).get("title", "")
+        ):
+            return None
+        if (
+            "synonym_pmid" in match
+            and self.reports["research"]
+            .get(match["synonym_pmid"], {})
+            .get("abstract_sha256")
+            != match["synonym_sha256"]
         ):
             return None
         digest = "xml_sha256" if "xml_sha256" in match else "abstract_sha256"

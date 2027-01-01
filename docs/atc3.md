@@ -1526,3 +1526,24 @@ python scripts/ddi_update.py replay-intake .cache/atc3/hits "$a/s42-intake.json"
 python scripts/atc3_product_evidence.py lookup-many BC21905100 KC00990288 NC07548100
 python scripts/atc3_product_evidence.py study-delta --batch s42b
 ```
+
+<a id="s43b"></a>
+
+## s43b 眼部探針與皮膚反應
+
+[固定分母](architecture/atc3/progress-114-s43b.json)從 262 增至 **265/459（57.7%）**，距 414 差 149。至少一位研究夥伴從 284 增至 287 席，至少三位由 241 增至 244/436 個名稱，登記欄位一致且達標 169 席。高風險 10/10 另列。[圖譜](architecture/audits/ddi-20270101-s43b.json)新增十對九篇，共 1,109 對、1,025 篇。[八組終點缺證及 45 組未解差異](architecture/audits/ddi-20270101-actions-s43b.json)均保留。計數包含探針及人體反應比較，不表示有臨床危害或可轉用至特定產品。
+
+| 成分 | 直接比較及限制 |
+| --- | --- |
+| Benoxinate | [散瞳](https://pubmed.ncbi.nlm.nih.gov/900246/)、[睫狀肌麻痺](https://pubmed.ncbi.nlm.nih.gov/10672874/)與[螢光素通透性](https://pubmed.ncbi.nlm.nih.gov/2318583/)。後兩篇分別核對同義詞及標題。查 oxybuprocaine 與 fluorescein 可見糖尿病分組差異，加 hydrochloride 則停止。 |
+| Tazarotene | [皮膚萎縮](https://pubmed.ncbi.nlm.nih.gov/11679006/)只見減緩。[療效比值](https://pubmed.ncbi.nlm.nih.gov/30909333/)來自事後分析。[口服複方](https://pubmed.ncbi.nlm.nih.gov/15244497/)計一位，部分內分泌指標在界外，不推定外用效果、避孕或妊娠安全。 |
+| Calcipotriol | [兩個類固醇組](https://pubmed.ncbi.nlm.nih.gov/9892908/)共用 174 人載體對照，單篇兩對。[Hydrocortisone](https://pubmed.ncbi.nlm.nih.gov/20732849/)分臉部與整體。[泡沫劑](https://pmc.ncbi.nlm.nih.gov/articles/PMC5108427/)的皮膚蒼白目測 AUC 差 −35，p=0.83，色度 a* 差 469，p=0.020。不可解讀為血中濃度或等效。保留不同酯類，另追 PMID 12920367 所列 0.05 與 0.5 mg/g。 |
+
+[產品核對](architecture/atc3/product-114-s43b-review.json)共 208 份收件。BC20230343 仿單列未進行交互作用試驗。AC49670343、BC04405421 的 PDF 文字不足以確認完整證號。途徑只比對研究條件，無新增產品對照。仍有 259 項，排除 25 項來源差異後 32 席至少三項。
+
+[收件](architecture/atc3/s43-intake.json)通過 49 組檢索、507 個不同 PMID，兩組警告已另查。[核讀紀錄](architecture/atc3/s43-access.json)保留 17 篇取得狀態與下一步。[跨批](architecture/atc3/sweep-114-s43b.json)共 2,202 組檢索、18,286 個 PMID、225 個版本差異、797 篇候選。[待讀差異](architecture/atc3/reading-changes-s43b.json)新增 51 組、移出 15 組、1,241 組未變。開發環境可重播下列查詢。
+
+```sh
+python scripts/atc3_product_evidence.py lookup-many BC20230343 AC49670343 BC04405421
+python scripts/atc3_product_evidence.py study-delta --batch s43b
+```

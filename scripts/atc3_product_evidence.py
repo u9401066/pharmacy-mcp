@@ -69,8 +69,9 @@ PREVIOUS = {
     "s39b": "s38b",
     "s41b": "s39b",
     "s42b": "s41b",
+    "s43b": "s42b",
 }
-LATEST = "s42b"
+LATEST = "s43b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -92,6 +93,7 @@ CAPTURE_DATES = {
     "s39b": "20270101",
     "s41b": "20270101",
     "s42b": "20270101",
+    "s43b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1153,6 +1155,8 @@ def screen_routes(row, product_route, partners, screen):
         "顆粒劑": "oral",
         "眼用液劑": "ophthalmic",
         "點眼液劑": "ophthalmic",
+        "軟膏劑": "topical",
+        "乳膏劑": "topical",
     }
     captures = row["captures"]
     hashes = [c["sha256"] for c in captures]
@@ -1194,6 +1198,25 @@ def screen_routes(row, product_route, partners, screen):
     ):
         raise ValueError("Route screen needs the original product and insert")
     allowed = {product_route}
+    if product_route == "topical":
+        # Only reviewed skin preparations. The form alone does not rule out mucosal use.
+        reviewed = {
+            (
+                "BC20230343",
+                "衛署藥輸字第020230號",
+                "軟膏劑",
+            ): "b798c4e644aad919e5579d368712f89a602b4e6e0dc4d874d929d861ed615f01",
+            (
+                "AC49670343",
+                "衛署藥製字第049670號",
+                "乳膏劑",
+            ): "204eafd431f8802d2ad7ee7d9fd11ea7639833f2cba998ff59f9abded0825797",
+        }
+        digest = reviewed.get((row["code"], row["permit"], row["form"]))
+        if not digest or hashes != [digest]:
+            raise ValueError("Unreviewed skin preparation")
+        allowed = {"cutaneous"}
+        product_route = "cutaneous"
     by_use = None
     visual = screen.get("visual_pages")
     if visual is not None:

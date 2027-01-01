@@ -937,3 +937,20 @@ def test_s42_follow_ups_preserve_all_shortfalls():
         assert M["queue"](patch, Path(cache)) == M["read"](
             ROOT / "triage-114-s42b.json"
         )
+
+
+def test_s43_reading_changes_are_replayable():
+    patch = ROOT / "progress-114-s43b.json"
+    sweep = M["read"](ROOT / "sweep-114-s43b.json")
+    changes = M["read"](ROOT / "reading-changes-s43b.json")
+    assert M["reading_changes"](ROOT / "sweep-114-s42b.json", sweep) == changes
+    assert changes["sources_added"] == ["s43-receipts.json"]
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        files = [ROOT / file for file in sweep["receipts"]]
+        assert (
+            M["sweep"](patch, Path(cache), files, split_reviewed=True, challenges=True)
+            == sweep
+        )
+        assert M["queue"](patch, Path(cache)) == M["read"](
+            ROOT / "triage-114-s43b.json"
+        )
