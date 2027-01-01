@@ -519,3 +519,52 @@ def test_s97_replays_notices_and_keeps_conflicting_results():
         M["follow_up"](read(changes), read(q), read(follow), read(notes), captures)
         == report
     )
+
+
+def test_s99_reopened_probe_and_review_stops():
+    changes, q, follow, notes, previous = [
+        D / n
+        for n in (
+            "reading-changes-s98b.json",
+            "triage-114-s98b.json",
+            "s99-follow-preflight.json",
+            "s99-notes.json",
+            "s97-screen.json",
+        )
+    ]
+    report = read(D / "s99-screen.json")
+    assert report["counts"] == {
+        "added_pairs": 68,
+        "one_short": 10,
+        "papers": 71,
+        "states": {"reviewed": 69, "hold": 1, "missing_abstract": 1},
+    }
+    assert M["changed_pages"](
+        D / "sweep-114-s96b.json", read(D / "sweep-114-s98b.json")
+    ) == read(D / "s99-plan.json")
+    carry = read(D / "s99-carry.json")
+    assert carry.pop("inputs") == {
+        p.name: M["sha"](p) for p in (previous, changes, q, follow)
+    }
+    assert (
+        M["carry_candidates"](read(previous), read(changes), read(q), read(follow))
+        == carry
+    )
+    rows = report["records"]
+    assert rows["15481"]["state"] == "hold"
+    assert rows["10584978"]["captures"][0]["state"] == "unavailable"
+    assert rows["43552"]["captures"][0]["state"] == "notice"
+    assert "標記" in rows["31408460"]["basis"]
+    assert len(carry["verify_notes"]) == 6
+    assert len(carry["revisit_targets"]) == 4
+    assert report["credit"] is False
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["replay_follow_up"](Path(folder), changes, q, follow, notes) == report
+    assert report.pop("inputs") == {
+        p.name: M["sha"](p) for p in (changes, q, follow, notes)
+    }
+    captures = {k: r["captures"] for k, r in rows.items() if r["captures"]}
+    assert (
+        M["follow_up"](read(changes), read(q), read(follow), read(notes), captures)
+        == report
+    )

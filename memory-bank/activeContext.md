@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s99
+
+[71 篇回查](../docs/atc3.md#s99)後仍為 303/459。使用 s98b 的進度與產品基準及 s99-screen。續用 s99-follow-preflight 的既有 s50-est、s98-fus 收件，不重搜。43552、10584978 需結構化，11910567 為移植肝功能評估，31408460 為實驗標記。
+
 ## 2027-01-01 s98b
 
 [303/459，距 414 差 111](../docs/atc3.md#s98b)。使用 s98b 的 progress、triage、sweep、status、product 與本機 s98bresult、s98baudit，s97-screen 為閱讀前版。新 antipyrine 名稱帶回舊收件 43552、10584978、11910567，分開探針動力學、肝功能和合併治療。AC124581G0 缺唯一藥證，勿由雙語線索推定品項。保留第 3 組 CGI 待核。

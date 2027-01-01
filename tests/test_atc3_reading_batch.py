@@ -616,3 +616,58 @@ def test_s97_merges_multiple_leads_with_shared_abstract():
             )
             == report
         )
+
+
+def test_s99_only_flags_new_partners_from_existing_captures():
+    read = M["M"]["read"]
+    batch = read(DATA / "s99-assays.json")
+    old = DATA / "sweep-114-s96b.json"
+    current = DATA / "sweep-114-s98b.json"
+    changes = DATA / "reading-changes-s98b.json"
+    patches = [DATA / f"progress-114-{batch_id}.json" for batch_id in ("s96b", "s98b")]
+    expected = read(DATA / "s99-vocabulary.json")
+    assert expected["credit"] is False
+    assert expected["new_terms"] == ["antipyrine", "phosphatidylcholine"]
+    assert set(expected["records"]) == {
+        "10584978",
+        "11910567",
+        "31408460",
+        "43552",
+        "6489432",
+    }
+    assert expected["records"]["10584978"]["additional_pages"] == ["s98-fus"]
+    assert not expected["records"]["43552"]["additional_pages"]
+    assert batch["counts"]["pairs"] == 68 and batch["counts"]["reports"] == 61
+    assert (
+        M["vocabulary_delta"](old, read(current), batch["records"], patches) == expected
+    )
+    with pytest.raises(ValueError, match="Progress"):
+        M["partner_vocabulary"](read(current), patches[0])
+    with pytest.raises(ValueError, match="verified assay"):
+        M["batch"](old, current, changes, None, progress=patches)
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["batch"](
+            old,
+            current,
+            changes,
+            Path(folder),
+            assay_preflight=DATA / "s99-plan-preflight.json",
+            progress=patches,
+        ) == {**batch, "vocabulary_delta": expected}
+
+
+def test_old_page_does_not_clear_a_hold_or_reopen_unchanged_partners():
+    row = M["M"]["read"](DATA / "s99-assays.json")["records"]["43552"]
+    fn = M["rediscovered"]
+    pages = set(row["searches"])
+    terms = {"antipyrine"}
+    assert not fn({"1": row}, terms, {"new"})
+    assert not fn({"1": row}, {"other"}, pages)
+    for change, action in [
+        ({"holds": ["prior_alert"]}, "hold"),
+        ({"source": {"abstract_sha256": None}}, "retrieve_abstract"),
+        ({"assay_hints": [{}]}, "verify_assay_role"),
+    ]:
+        assert fn({"1": {**row, **change}}, terms, pages)["1"]["action"] == action
+    row["pairs"][0]["before"] = "read_title_pair"
+    assert not fn({"1": row}, terms, pages)

@@ -1,0 +1,97 @@
+{
+  "credit": false,
+  "prior_sha256": "7e0f7d0ec73c718c795ace378271df9d6556af4b05024516b0e7f36dadc5da33",
+  "progress_sha256": [
+    "3ebdf44d2c5a6dcde9d9ddab87518a4f53762a3e378bbb4586027ded947a6530",
+    "1b027d8146e5379d877b30af25be792a3f7798d5e0c20187802febeb9fa6edc9"
+  ],
+  "new_terms": [
+    "antipyrine",
+    "phosphatidylcholine"
+  ],
+  "records": {
+    "10584978": {
+      "earlier_pages": [
+        "D06A-0",
+        "s34-fusidic-arms",
+        "s82-fus"
+      ],
+      "additional_pages": [
+        "s98-fus"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "antipyrine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "action": "verify_exposure"
+    },
+    "11910567": {
+      "earlier_pages": [
+        "s37-albumin-drug"
+      ],
+      "additional_pages": [],
+      "pairs": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "antipyrine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "action": "verify_exposure"
+    },
+    "31408460": {
+      "earlier_pages": [
+        "s36-albumin-pk"
+      ],
+      "additional_pages": [],
+      "pairs": [
+        {
+          "name": "HUMAN ALBUMIN",
+          "partner": "antipyrine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "action": "verify_exposure"
+    },
+    "43552": {
+      "earlier_pages": [
+        "s50-est",
+        "s82-est",
+        "s96-est",
+        "s96-eta"
+      ],
+      "additional_pages": [],
+      "pairs": [
+        {
+          "name": "ESTAZOLAM",
+          "partner": "antipyrine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "action": "verify_exposure"
+    },
+    "6489432": {
+      "earlier_pages": [
+        "s17-carbimazole",
+        "s30-carbimazole-pk"
+      ],
+      "additional_pages": [],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "antipyrine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "action": "verify_exposure"
+    }
+  }
+}

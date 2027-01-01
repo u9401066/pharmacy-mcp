@@ -47,11 +47,16 @@ def challenge_pair(abstract, name, partner, pattern):
     return False
 
 
-def matcher(evidence):
+def vocabulary(evidence):
     terms = {t.casefold() for t in evidence}
     for row in evidence.values():
         terms.update(row["after"])
         terms.update(row["held"])
+    return terms
+
+
+def matcher(evidence):
+    terms = vocabulary(evidence)
     # Prefer the entire expression, e.g. gabapentin enacarbil over gabapentin.
     # Dispatch on the first character before trying long lists of drug names.
     # Sort suffixes within each bucket so nested names keep longest-first precedence.

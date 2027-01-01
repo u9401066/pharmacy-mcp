@@ -2966,3 +2966,25 @@ python scripts/atc3_control_arms.py "$d/progress-114-s96b.json" "$d/sweep-114-s9
 - [6468473](https://pubmed.ncbi.nlm.nih.gov/6468473/) 九位健康男性的 stanozolol 療程，作者報告 antipyrine 動力學未變，缺區間，限人體部分。[16382002](https://pubmed.ncbi.nlm.nih.gov/16382002/) 和 [16645534](https://pubmed.ncbi.nlm.nih.gov/16645534/) 為加藥研究，不計分。後者第 3 組 CGI 列 44.45% 及 P=0.08，但稱顯著，須追回原表、退出者與檢定門檻。[保留 58 組訊號及 9 組終點](architecture/audits/ddi-20270101-actions-s98b.json)。
 - [27 頁](architecture/atc3/s98-receipts.json)共 899 筆，[去重 891 篇，454 篇曾見](architecture/atc3/s98-preflight.json)。[1,192 篇圖譜文獻](architecture/atc3/s98b-status.json)在收件時無直接出版警示，不能排除另刊更正。[閱讀增量](architecture/atc3/reading-changes-s98b.json)新增 68 筆、移出 33 筆。新夥伴促使舊收件重新進入清單。
 - [原文回查](architecture/atc3/s98-access.json)只收到兩篇存取提示及三篇不完整回應，未將其當作原文。另見 [s97](#s97) 的 3899033。282/436 個名稱有至少三個夥伴。245 份仿單收件形成 284 項比較，27 項來源差異未解，仍僅 38 席在排除差異後有三項比較。
+
+## s99
+
+[16 頁](architecture/atc3/s99-plan.json)合併 68 筆為 [61 篇](architecture/atc3/s99-assays.json)。加上只差一位的十個名稱後，[共核 71 篇](architecture/atc3/s99-screen.json)，69 篇有判讀，15481 保持隔離，30809820 缺摘要。未改變 303/459。
+
+[新舊詞表差異](architecture/atc3/s99-vocabulary.json)使用和配對搜尋相同的名稱集合。先驗證兩次的圖譜、進度與頁面雜湊，再從新增配對找出已在先前收件、夥伴名稱才進入詞表的 PMID。保留兼有新頁與舊頁的文章，不把待核或內標提示算入直接證據。兩個新增名稱為 antipyrine 和 phosphatidylcholine。前者找回五篇。
+
+| PMID | 研究中的角色與下一步 |
+|---|---|
+| 43552 | 多次 estazolam 後的單次探針。勿把 estazolam 半衰期當成探針數據 |
+| 10584978 | Fusidic acid 的 14 天、28 天及對照組，分開探針清除率與代謝物 |
+| 11910567 | 肝移植後第七天測肝代謝，四組接受不同液體與免疫抑制劑。未查清分層前不歸因白蛋白 |
+| 31408460 | 離體研究的檢測標記，未證明人體合用 |
+| 6489432 | Thyroid 描述甲狀腺功能，不能視為甲狀腺製劑 |
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_reading_batch.py "$d/sweep-114-s96b.json" "$d/sweep-114-s98b.json" "$d/reading-changes-s98b.json" .cache/atc3 --assay-roles "$d/s99-plan-preflight.json" --progress "$d/progress-114-s96b.json" "$d/progress-114-s98b.json"
+python scripts/atc3_reading_review.py "$d/triage-114-s98b.json" --cache .cache/atc3 --changes "$d/reading-changes-s98b.json" --preflight "$d/s99-follow-preflight.json" --notes "$d/s99-notes.json"
+```
+
+第一個命令的 `vocabulary_delta` 另存為 s99-vocabulary，其餘欄位為 s99-assays。輸出只決定閱讀次序。未提供兩份進度時，歷史重播保持原格式。

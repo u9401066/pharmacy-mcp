@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[新增藥名後重查舊收件](docs/atc3.md#s99)。同一個 antipyrine 可能是受試者用藥，也可能只用於實驗檢測，需按原文核對角色。
+
 查 `piracetam` 與 `l-carnitine` 可見[劑量校正後的比值](docs/atc3.md#s98b)。試驗用錠劑強度不同，無法單獨估計 L-carnitine 的影響，也不能直接換算為台灣的 1200 mg 錠。
 
 用 `--listed` [篩出列舉單方與合用的試驗](docs/atc3.md#s97)。先查清楚哪兩個成分真的在同組給藥、各自有無單方對照，候選不計分。

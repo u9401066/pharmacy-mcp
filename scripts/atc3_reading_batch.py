@@ -133,7 +133,64 @@ def bind_assay_source(row, source):
     row["holds"] = source["holds"]
 
 
-def batch(prior, current, changes, cache, notes=None, *, assay_preflight=None):
+def partner_vocabulary(sweep, patch_path):
+    """Use the exact name pool behind the sweep, including disputed terms."""
+    if M["sha"](patch_path) != sweep["patch_sha256"]:
+        raise ValueError("Progress does not match the sweep")
+    patch, evidence, _ = M["verified_cohort"](patch_path)
+    if patch["through"] != sweep["through"] or patch["snapshot"] != sweep["snapshot"]:
+        raise ValueError("Changed graph version")
+    return M["vocabulary"](evidence)
+
+
+def rediscovered(records, new_terms, earlier_pages):
+    """Find old captures reopened by new vocabulary. Keep both old and fresh pages."""
+    result = {}
+    for pid, row in records.items():
+        earlier = sorted(earlier_pages.intersection(row["searches"]))
+        pairs = [
+            p for p in row["pairs"] if p["before"] is None and p["partner"] in new_terms
+        ]
+        if earlier and pairs:
+            result[pid] = {
+                "earlier_pages": earlier,
+                "additional_pages": sorted(set(row["searches"]) - earlier_pages),
+                "pairs": pairs,
+                "action": "hold"
+                if row["holds"]
+                else "retrieve_abstract"
+                if not row["source"]["abstract_sha256"]
+                else "verify_assay_role"
+                if row["assay_hints"]
+                else "verify_exposure",
+            }
+    return result
+
+
+def vocabulary_delta(prior, sweep, records, patches):
+    old = M["read"](prior)
+    before, after = patches
+    terms = partner_vocabulary(sweep, after) - partner_vocabulary(old, before)
+    pages = set()
+    for filename, expected in old["receipts"].items():
+        path = DATA / filename
+        if path.name != filename or M["sha"](path) != expected:
+            raise ValueError("Changed receipt")
+        pages.update(receipt["id"] for receipt in M["read"](path).values())
+    return {
+        "credit": False,
+        "prior_sha256": M["sha"](prior),
+        "progress_sha256": [M["sha"](p) for p in patches],
+        "new_terms": sorted(terms),
+        "records": rediscovered(records, terms, pages),
+    }
+
+
+def batch(
+    prior, current, changes, cache, notes=None, *, assay_preflight=None, progress=None
+):
+    if progress and not assay_preflight:
+        raise ValueError("Partner vocabulary requires verified assay sources")
     sweep = M["read"](current)
     records = group(prior, sweep, M["read"](changes))
     bind(records, sweep["receipts"], cache, mark_assays=assay_preflight is not None)
@@ -172,6 +229,8 @@ def batch(prior, current, changes, cache, notes=None, *, assay_preflight=None):
         result["counts"]["assay_reports"] = sum(
             bool(r["assay_hints"]) for r in records.values()
         )
+    if progress:
+        result["vocabulary_delta"] = vocabulary_delta(prior, sweep, records, progress)
     return result
 
 
@@ -246,6 +305,13 @@ if __name__ == "__main__":
         metavar="PREFLIGHT",
         help="Locate named internal standards in changed abstracts and retain every lead and hold",
     )
+    parser.add_argument(
+        "--progress",
+        type=Path,
+        nargs=2,
+        metavar=("OLD_PROGRESS", "NEW_PROGRESS"),
+        help="Use with --assay-roles to flag new partner names in previously captured pages",
+    )
     args = parser.parse_args()
     if args.assay_roles and (args.review or args.crosscheck):
         parser.error("--assay-roles produces reading hints only")
@@ -257,6 +323,7 @@ if __name__ == "__main__":
         args.cache,
         notes,
         assay_preflight=args.assay_roles,
+        progress=args.progress,
     )
     if args.crosscheck:
         work = crosscheck(work, *args.crosscheck, args.cache)

@@ -1,0 +1,1354 @@
+{
+  "10584978": {
+    "abstract_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36",
+    "basis": "30 人分三組，fusidic acid 14 天組未見 antipyrine 動力學變化，28 天組總清除率由 43 增至 51 mL/min。未取得原文。",
+    "captures": [
+      {
+        "file": "s99-full-10584978.json",
+        "pmc": null,
+        "sha256": "02d1888debb36dfa65f3cfc75c3e4ae4f7f4cd52a8b2da7a1b36defa76f66c73",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [
+      [
+        "FUSIDIC ACID",
+        "antipyrine",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核實探針劑量與各期分母，不能外推到外用產品。",
+    "pages": {
+      "s98-fus": "ba73099ce6d677deb8bb4d3247d24d3751655b7bdff90fa982cd70dee3bf0eab"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "10615231": {
+    "abstract_sha256": "5cb7f8cd34301c12be3220eede3f675481b8ab76d5d2702ae04d2f0fd3f4d9ef",
+    "basis": "Nystatin 和 fluconazole 為比較組。",
+    "captures": [],
+    "leads": [
+      [
+        "NYSTATIN",
+        "fluconazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查是否另有同時給藥組。",
+    "pages": {
+      "s98-nys": "be04fd917cba9894f63595d41fb312e55e2f30d3cee2a811f3d0773924621d14"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "11418517": {
+    "abstract_sha256": "e47820021c07e931ab84cb7ac2b2f5f3d5828e78ec0103df6c807d1d0ba5c10d",
+    "basis": "Itraconazole 對另一組 amphotericin B 加 nystatin。",
+    "captures": [],
+    "leads": [
+      [
+        "NYSTATIN",
+        "itraconazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "確認同臂給藥，不能將兩組當作共同暴露。",
+    "pages": {
+      "s98-nys": "be04fd917cba9894f63595d41fb312e55e2f30d3cee2a811f3d0773924621d14"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "11910567": {
+    "abstract_sha256": "8555c125760916a0340ce0be7d87d17c9517120c3c4d32df53e16a1f6e7bf62c",
+    "basis": "69 人肝移植後隨機分成四組。人白蛋白溶液或明膠配 tacrolimus 或 cyclosporine，第七天 antipyrine 清除率各組相近。僅取到存取提示。",
+    "captures": [
+      {
+        "file": "s99-full-11910567.json",
+        "pmc": null,
+        "sha256": "4a09ff0156b7f15ace2cfe687f2baf8269b65e433843ed36cece306c316641e0",
+        "state": "notice"
+      }
+    ],
+    "leads": [
+      [
+        "HUMAN ALBUMIN",
+        "antipyrine",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核對探針及兩種免疫抑制劑的分層結果，避免由共同終點歸因。",
+    "pages": {
+      "s37-albumin-drug": "c036a59159f95c7ecae2eb4c9042c450dd90bd4bbbad8645192c956af9116805"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "12040435": {
+    "abstract_sha256": "f1a11287c222974f90591862cc7bf33a2e356b9d68efa529dd98029d225edb9c",
+    "basis": "細胞藥物敏感性與 Bax 表現。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "cyclophosphamide",
+        "read_title_pair"
+      ],
+      [
+        "CHLORAMBUCIL",
+        "doxorubicin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核人體合用而非各藥體外試驗。",
+    "pages": {
+      "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "12224986": {
+    "abstract_sha256": "3a5e98f8c4aff87e0b282085d9caf2f32619e0769f1479384ea59fa566e0eb61",
+    "basis": "比較抗瘧藥的皮膚反應，未證明同時合用。",
+    "captures": [],
+    "leads": [
+      [
+        "HYDROXYCHLOROQUINE SULFATE",
+        "chloroquine",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核停用、換藥及再次暴露。",
+    "pages": {
+      "s98-hydro": "83e77574ef4acb3b6567433f5d6771d5645673aeea380eb02bb4855f5d80646e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "14712422": {
+    "abstract_sha256": "d9af60c0ec3d9c9e7b2e04c7fc9110cd454f140523505be5e75e634a5a8980b3",
+    "basis": "57 人隨機分組，使用類固醇配 cyclosporine 或 chlorambucil。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "cyclosporine",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查同組用藥，不能視兩藥為夥伴。",
+    "pages": {
+      "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "15163651": {
+    "abstract_sha256": "b04de20c38c2d0c31f675af52213afbcf527448e9b183aacef85718c459c6d1e",
+    "basis": "雙盲比較 fusidic acid 與 metronidazole。",
+    "captures": [],
+    "leads": [
+      [
+        "FUSIDIC ACID",
+        "metronidazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核另有合用組與否。",
+    "pages": {
+      "s98-fus": "ba73099ce6d677deb8bb4d3247d24d3751655b7bdff90fa982cd70dee3bf0eab"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "15481": {
+    "abstract_sha256": null,
+    "basis": "題名以 Correction of 開頭，可能指藥理拮抗。七例 metaraminol 持續輸注後靜注 nicergoline 10 mg，阻力下降，心輸出量不變。未取得原文，不解除警示。",
+    "captures": [
+      {
+        "file": "s81-full-15481.json",
+        "pmc": null,
+        "sha256": "f18c745f579cf9be14d7d656a85e32c9daa79ce0e545c1ca2153c4fea13dae11",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "查 1976 年法文原刊第 17 卷 1255–1259 頁及勘誤關聯。",
+    "pages": {
+      "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f",
+      "s94-nic2": "be94fa63afb0e1cdfd7031fbf7cd1c69e493f2b1b93049d14932e44ad19037ef"
+    },
+    "state": "hold",
+    "target": "NICERGOLINE"
+  },
+  "1567268": {
+    "abstract_sha256": "63296690df70830f1ceffdd39bd6ab720e8345affd2f87426af03ff942c47a4a",
+    "basis": "Nystatin 與 ketoconazole 為比較療法。",
+    "captures": [],
+    "leads": [
+      [
+        "NYSTATIN",
+        "ketoconazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "追同臂暴露和單方對照。",
+    "pages": {
+      "s98-nys": "be04fd917cba9894f63595d41fb312e55e2f30d3cee2a811f3d0773924621d14"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "16518606": {
+    "abstract_sha256": "bd82da047fe17961a78e8af8e5f3f3091460ccd50481efe963c14bf0e8dec529",
+    "basis": "含 pentostatin 的三藥療程。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "theophylline",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "追 theophylline 獨立對照。",
+    "pages": {
+      "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "16776928": {
+    "abstract_sha256": "1a3cdb97578d2cb08e60ddea7827b5a58e8620db6a257efe91686c20e738ac88",
+    "basis": "217 人隨機分別用 midazolam 或 estazolam。",
+    "captures": [],
+    "leads": [
+      [
+        "ESTAZOLAM",
+        "midazolam",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "追合用及同時給藥。",
+    "pages": {
+      "s98-est": "57372c6c699feeb34983bbff2fb0e129f67f66a3c9cc72455d53d0c93037d95e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "17184455": {
+    "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d",
+    "basis": "外耳炎與乳突腔感染研究在醋酸上同加 dexamethasone 和 neomycin sulfate，無法分離單藥效應。",
+    "captures": [
+      {
+        "file": "s81-full-17184455.json",
+        "pmc": null,
+        "sha256": "8f6220143211fd8a7b3e02f243d85551f1e46a654de6dc68a5e65ac24e59fd4d",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "找組成僅差 neomycin 的試驗或直接吸收測量。",
+    "pages": {
+      "s80-neo": "31819f3269a4d4ae64dbe8b526bdaca0007bdd0bc0b45f73bf2938213e5f6536"
+    },
+    "state": "reviewed",
+    "target": "NEOMYCIN (SULFATE)"
+  },
+  "1855277": {
+    "abstract_sha256": "87f2fc268fddc2dc11866d881cc2d1ec71de4b8fa7de8cb9fc97356c3119b88d",
+    "basis": "12 人交叉，prednimustine 200 mg 與 prednisolone 20 mg 加 chlorambucil 20 mg 比較。母藥、代謝物及酯劑有別。",
+    "captures": [
+      {
+        "file": "s89-full-1855277.json",
+        "pmc": null,
+        "sha256": "6d227a7245687146bb6a1fc0b82ee6cd8140172231bf5f31b9e19d7754b47e83",
+        "state": "notice"
+      }
+    ],
+    "leads": [],
+    "next_step": "核實是否另有各單方暴露。不能將酯劑比較當成兩成分交互作用。",
+    "pages": {
+      "s88-chl-arms": "0d26db3f03370ca3d3f36ec0668a5e7335dd36596c33e031c59e645f312dbf98",
+      "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85",
+      "s96-chlor": "296ad4a9d4f3881975f1a2ce22a5377b0d1ac388be1e91b3b00fd82c4216723f",
+      "s96-chlor2": "cd362167dd28f84e9b0e98ea27f533ff648f4a209763895188f25f06d4f86f2f",
+      "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e"
+    },
+    "state": "reviewed",
+    "target": "CHLORAMBUCIL"
+  },
+  "1891177": {
+    "abstract_sha256": "c060f6df08b1e7e255e758efde6b73713c966d73c33040b4eba1df0dd2cea080",
+    "basis": "比較游離兩藥合用與酯化 prednimustine，非單用各藥。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "prednisolone",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "追游離單方，分開等莫耳校正及實際給藥。",
+    "pages": {
+      "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "19381278": {
+    "abstract_sha256": "5bfa11e95f0c2dc671ef5f02574a8bcd6d656f16da3fb71e671705b9957c5db5",
+    "basis": "摘要自述文獻回顧，索引未充分提示。",
+    "captures": [],
+    "leads": [
+      [
+        "RESERPINE",
+        "tetrabenazine",
+        "read_abstract_pair"
+      ],
+      [
+        "TETRABENAZINE",
+        "reserpine",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "追各篇原始研究，保留原索引。",
+    "pages": {
+      "s98-teta": "1d48ed8c6c3c62e2bcaceb8d04e7819098ed0abd755c56e536982df50f90f5d0"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "19434587": {
+    "abstract_sha256": "c26b7429658d04bdf7066ae4cc63c9aa2f1f12a71ddb00cd0c651d642eb86996",
+    "basis": "摘要自述文獻回顧，索引未充分提示。",
+    "captures": [],
+    "leads": [
+      [
+        "TETRABENAZINE",
+        "dopamine",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "追各篇原始研究，保留原索引。",
+    "pages": {
+      "s98-teta": "1d48ed8c6c3c62e2bcaceb8d04e7819098ed0abd755c56e536982df50f90f5d0"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "19504425": {
+    "abstract_sha256": "bc2199a7f33a7119a4e818a5dfad0706db96e3823b9b78789b6580c09bc9a8e8",
+    "basis": "Nystatin 和 fluconazole 為比較組。",
+    "captures": [],
+    "leads": [
+      [
+        "NYSTATIN",
+        "fluconazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查是否另有同時給藥組。",
+    "pages": {
+      "s98-nys": "be04fd917cba9894f63595d41fb312e55e2f30d3cee2a811f3d0773924621d14"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "1977931": {
+    "abstract_sha256": "a9f811b860e7562dc85da0e650cd0cac6066cdb3b691b3320b5c0c9db53579c3",
+    "basis": "海綿體給藥實驗混有動物與人體資料，papaverine 作比較，未確認與 trazodone 聯用。",
+    "captures": [
+      {
+        "file": "s81-full-1977931.json",
+        "pmc": null,
+        "sha256": "5dde867a8084ce8564dc6105c3a95bc097386c8840fe9c45b9d3a451000d1fe4",
+        "state": "notice"
+      }
+    ],
+    "leads": [],
+    "next_step": "逐臂查人體劑量與時序，排除動物逆轉結果。",
+    "pages": {
+      "s80-traz": "45ccc24e367f71fc46e5eb584710b07e3f603ae4b981af1990cbafe9564c6be7"
+    },
+    "state": "reviewed",
+    "target": "TRAZODONE HYDROCHLORIDE"
+  },
+  "22068977": {
+    "abstract_sha256": "bb395dcc84630446a0242e1905f9b277d91b8338abfa326986485e92222c5405",
+    "basis": "回溯性三藥合用。",
+    "captures": [],
+    "leads": [
+      [
+        "TETRABENAZINE",
+        "clonazepam",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "追 clonazepam 配對的獨立對照。",
+    "pages": {
+      "s98-teta": "1d48ed8c6c3c62e2bcaceb8d04e7819098ed0abd755c56e536982df50f90f5d0"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "22767005": {
+    "abstract_sha256": "bcfdac558ba8c3c538927adbee1dd393a9551b293e5ff9228d737ca7fa69336e",
+    "basis": "Mannitol 及 PEG 組都有 bisacodyl，劑量與時間不同。",
+    "captures": [],
+    "leads": [
+      [
+        "BISACODYL",
+        "mannitol",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核對同劑量單方組。",
+    "pages": {
+      "s98-bisa": "c191b1a99bcd437ccd93f82b7a7cbe341de6aeedd481f4b4df3f276fd3887839"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "24141036": {
+    "abstract_sha256": "97b621e49e411b693e5d76bd5bfaee668f71133de3563387952c76f2835326f6",
+    "basis": "曾用 alendronate，後比較 denosumab 與 risedronate。",
+    "captures": [],
+    "leads": [
+      [
+        "DENOSUMAB",
+        "alendronate",
+        "read_title_pair"
+      ],
+      [
+        "DENOSUMAB",
+        "risedronate",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分開既往治療、對照和同時用藥。",
+    "pages": {
+      "s98-den": "951e1aad5b9803ff8216c392a5725f2f69b5e8897f26ae29678be72ce1a674de"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "24610668": {
+    "abstract_sha256": "9a2c05965da6352980dd5df71afecb4814c4fd8e8bf054bc747e06ef215b0a6e",
+    "basis": "Vancomycin 和 teicoplanin 為替代組。",
+    "captures": [],
+    "leads": [
+      [
+        "TEICOPLANIN",
+        "vancomycin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "追兩藥同時暴露與單方對照。",
+    "pages": {
+      "s98-teico": "8c1b1ffd9e89f63d89b9a30cc4ec5de279799a25c5e2df35c40ed5f99c82e380"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "25416649": {
+    "abstract_sha256": "e73fafdc444e009945bbf67b5720d320a9b62dfae7fc7c43fc8224328ba2b8c6",
+    "basis": "Nystatin 和 fluconazole 為比較組。",
+    "captures": [],
+    "leads": [
+      [
+        "NYSTATIN",
+        "fluconazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查是否另有同時給藥組。",
+    "pages": {
+      "s98-nys": "be04fd917cba9894f63595d41fb312e55e2f30d3cee2a811f3d0773924621d14"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "2642605": {
+    "abstract_sha256": "aba4c10c7d1ff3e9415a7e8dc1bf60a0b8cd75181fd7f3475f212ca1e90dd53e",
+    "basis": "81 人試驗的延長追蹤，對照為支持療法，無單獨成分對照。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "methylprednisolone",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核隊列重疊及交替月份，不重複累加樣本。",
+    "pages": {
+      "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "26706627": {
+    "abstract_sha256": "142a3d39cfaa5c1a3f9cad29ee19815ef51d71200d1d4a2c0c1bb72788d4fe46",
+    "basis": "9 位唾液腺功能低下者舌下給藥，先濕潤和先給 pilocarpine HCl 的指標類似，無確切效應量。",
+    "captures": [
+      {
+        "file": "s90-full-26706627.json",
+        "pmc": null,
+        "sha256": "e840ee1b3f818b3b84d6d6a436ccf19f2dc6fd07f1a7bde907afb28255fa5459",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "已收 s90a，核分期劑量、途徑及順序效應，尋第三位獨立夥伴。",
+    "pages": {
+      "s90-pil-3": "519166b64099e9fa09b53389878ecb3ddc05b9e4a2bfa4868bb50a59897b368b"
+    },
+    "state": "reviewed",
+    "target": "PILOCARPINE HCL"
+  },
+  "27402103": {
+    "abstract_sha256": "7f95c9a6ad390ac0ee7fadd2d194f3f779b220160b3000c222c5896585e80b6f",
+    "basis": "更換骨修飾治療。",
+    "captures": [],
+    "leads": [
+      [
+        "DENOSUMAB",
+        "zoledronic acid",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核停藥間隔與殘留作用。",
+    "pages": {
+      "s98-den": "951e1aad5b9803ff8216c392a5725f2f69b5e8897f26ae29678be72ce1a674de"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "27889546": {
+    "abstract_sha256": "fe317608fda8b1d0f1dc825864ebe5f9928352d896a2586db441bff4ad924b4e",
+    "basis": "1 L PEG-Asc 加 bisacodyl 與 2 L PEG-Asc 比較。",
+    "captures": [],
+    "leads": [
+      [
+        "BISACODYL",
+        "ascorbic acid",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "劑量容積不同，不能分離 ascorbic acid。",
+    "pages": {
+      "s98-bisa": "c191b1a99bcd437ccd93f82b7a7cbe341de6aeedd481f4b4df3f276fd3887839"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "2947099": {
+    "abstract_sha256": "09575a78846c9b35ffa0f9da6b4179bf531767412d4ba5c00236528ce18e0fdb",
+    "basis": "Nicergoline 與銀杏萃取物的比較。",
+    "captures": [],
+    "leads": [
+      [
+        "NICERGOLINE",
+        "ginkgo biloba extract",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核是否同臂。",
+    "pages": {
+      "s98-nic": "cf72d10cb84d615975dc656244c770de4d5b8c80349fa31e0e99972d4a218c4a"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "30809820": {
+    "abstract_sha256": null,
+    "basis": "Noscapine 與 acenocoumarol 的通信缺摘要，已存的原文回應只有權限通知。",
+    "captures": [
+      {
+        "file": "full-30809820.json",
+        "pmc": "PMC6475677",
+        "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+        "state": "notice"
+      }
+    ],
+    "leads": [],
+    "next_step": "取通信及所引原始病例，核對 INR、共同藥物及停用經過。",
+    "pages": {
+      "R05D-1": "a1de136f37233fc0c6a935d21057bc6ec7877851b4c883ddc9637b5fbe0daa03"
+    },
+    "state": "missing_abstract",
+    "target": "NOSCAPINE"
+  },
+  "30895611": {
+    "abstract_sha256": "2463a19c2c7caca0f5e1d3f90492e1db7fa3b38eb297a074e6c12d58f9d8f0af",
+    "basis": "陰道三藥複方與口服 metronidazole 各一組。",
+    "captures": [],
+    "leads": [
+      [
+        "NYSTATIN",
+        "metronidazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "勿跨組拆成配對。",
+    "pages": {
+      "s98-nys": "be04fd917cba9894f63595d41fb312e55e2f30d3cee2a811f3d0773924621d14"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "31373043": {
+    "abstract_sha256": "a8b1d35a3979c81f62ba4b9a20aa886db556f894c27dcaf70ab70b5b02a3a970",
+    "basis": "Vancomycin 和 teicoplanin 為替代組。",
+    "captures": [],
+    "leads": [
+      [
+        "TEICOPLANIN",
+        "vancomycin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "追兩藥同時暴露與單方對照。",
+    "pages": {
+      "s98-teico": "8c1b1ffd9e89f63d89b9a30cc4ec5de279799a25c5e2df35c40ed5f99c82e380"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "31408460": {
+    "abstract_sha256": "12d77633124c9f1fcd1915f9da8e287ab15366712d753336f4268216b5e0261b",
+    "basis": "離體胎盤灌流中 antipyrine 為標記，白蛋白在介質內。",
+    "captures": [],
+    "leads": [
+      [
+        "HUMAN ALBUMIN",
+        "antipyrine",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "查人體同時給藥。",
+    "pages": {
+      "s36-albumin-pk": "3361cf9c64923982eed5f578d1e5a5ab733b127c01be91320c376147b8f5a8ba"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "3157547": {
+    "abstract_sha256": "17038ad36438c2e169a9fe2ad050e3c6fb30a85f3af38dd6d154efad6e69a791",
+    "basis": "23 人共 15 個月，合併不同劑量，未見雙單方。",
+    "captures": [],
+    "leads": [
+      [
+        "METHYLTESTOSTERONE",
+        "medroxyprogesterone acetate",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核兩篇受試者是否重疊、分開問卷與生理結果。",
+    "pages": {
+      "s98-meth": "01c4c20019ad30f8c4598ff05b4b4682b4f00c52a83b3dc121933b84e08c6032"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "31969236": {
+    "abstract_sha256": "204b1aa9404bdf59e7ed0279a8334c39ebae847ab55d3259db7786e362c8ee2b",
+    "basis": "Geonistin 陰道複方錠量測 oxytetracycline 暴露。",
+    "captures": [],
+    "leads": [
+      [
+        "NYSTATIN",
+        "oxytetracycline",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "查單方暴露基準與途徑，不能歸因 nystatin。",
+    "pages": {
+      "s98-nys": "be04fd917cba9894f63595d41fb312e55e2f30d3cee2a811f3d0773924621d14"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "32827162": {
+    "abstract_sha256": "5153ebe5b20c6c436545304193229989ea2eb4b4c3279ef23927108cdc2634ae",
+    "basis": "免疫球蛋白 G4 Fc 是藥物結構的一部分。",
+    "captures": [],
+    "leads": [
+      [
+        "HUMAN IMMUNOGLOBULIN",
+        "cyclophosphamide",
+        "read_abstract_pair"
+      ],
+      [
+        "HUMAN IMMUNOGLOBULIN",
+        "docetaxel",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "不視為另用人免疫球蛋白。",
+    "pages": {
+      "s98-fil": "d9f4c2959d0c72c3c4f89bed942a405942825cb2e2f9ea8a97ef1871f5a7588d"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "33141477": {
+    "abstract_sha256": "c256d9277349b693a86ecfcaa24692d32d179784fe85d89798127f20c3b4f4b1",
+    "basis": "兩組各使用 triamcinolone acetonide 複方或 nystatin。",
+    "captures": [],
+    "leads": [
+      [
+        "NYSTATIN",
+        "triamcinolone acetonide",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "追雙藥同時給藥對照。",
+    "pages": {
+      "s98-nys": "be04fd917cba9894f63595d41fb312e55e2f30d3cee2a811f3d0773924621d14"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "33560384": {
+    "abstract_sha256": "f8cfa4d827f32fa954a617a8e7debd00eecc61262e82c848cfe86ff3c5c64736",
+    "basis": "Denosumab 與另一抗骨吸收藥物為比較組。",
+    "captures": [],
+    "leads": [
+      [
+        "DENOSUMAB",
+        "zoledronic acid",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核是否有共同暴露，另查既往療程及治療間隔。",
+    "pages": {
+      "s98-den": "951e1aad5b9803ff8216c392a5725f2f69b5e8897f26ae29678be72ce1a674de"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "33631355": {
+    "abstract_sha256": "c335c90d9a56d432cb7c7e68b7b57b5f5cfbb485dc7a0485adb945a3fa049fb7",
+    "basis": "Denosumab 與另一抗骨吸收藥物為比較組。",
+    "captures": [],
+    "leads": [
+      [
+        "DENOSUMAB",
+        "alendronate",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核是否有共同暴露，另查既往療程及治療間隔。",
+    "pages": {
+      "s98-den": "951e1aad5b9803ff8216c392a5725f2f69b5e8897f26ae29678be72ce1a674de"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "35004986": {
+    "abstract_sha256": "ffea1a47f7648e70e6f65dc479e64482ec981036bf4d68f8baa84d4ee841572a",
+    "basis": "86 人隨機分 vancomycin 單用或加上 teicoplanin。",
+    "captures": [],
+    "leads": [
+      [
+        "TEICOPLANIN",
+        "vancomycin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "缺單用 teicoplanin 臂，核出版狀態與終點。",
+    "pages": {
+      "s98-teico": "8c1b1ffd9e89f63d89b9a30cc4ec5de279799a25c5e2df35c40ed5f99c82e380"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "35797300": {
+    "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+    "basis": "膿痂化疥瘡兩組各 20 人，缺單用 fusidic acid。",
+    "captures": [
+      {
+        "file": "s90-full-35797300.json",
+        "pmc": null,
+        "sha256": "98d14c22a7431696ce64482e2cb451005de65f153df4e576c0d93e61030dbbdd",
+        "state": "notice"
+      }
+    ],
+    "leads": [],
+    "next_step": "已收 s90a 加藥結果，另查有兩單方對照的療程。",
+    "pages": {
+      "s90-perc": "cdc1c2b098ed0648e67469430a3367036f43533eb40a6a9ce42d010934057003"
+    },
+    "state": "reviewed",
+    "target": "PERMETHRIN"
+  },
+  "36474610": {
+    "abstract_sha256": "1ae37c8f90cfd42e61afb540679f423dfc19a3044ef5feb11c6974189280fdeb",
+    "basis": "單例重症，體外膜氧合和併藥均會混淆濃度變化。",
+    "captures": [],
+    "leads": [
+      [
+        "TEICOPLANIN",
+        "methylprednisolone",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核時序，不推定 methylprednisolone 的效應。",
+    "pages": {
+      "s98-teico": "8c1b1ffd9e89f63d89b9a30cc4ec5de279799a25c5e2df35c40ed5f99c82e380"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "37798320": {
+    "abstract_sha256": "fdf70c01df6770d41a5a0dffe6433cd726f00b411918cd3e948f67d54d4ca93b",
+    "basis": "Denosumab 之後比較 alendronate 或 raloxifene。",
+    "captures": [],
+    "leads": [
+      [
+        "DENOSUMAB",
+        "alendronate",
+        "read_title_pair"
+      ],
+      [
+        "DENOSUMAB",
+        "raloxifene",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "分開序貫與同時用藥。",
+    "pages": {
+      "s98-den": "951e1aad5b9803ff8216c392a5725f2f69b5e8897f26ae29678be72ce1a674de"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "39182049": {
+    "abstract_sha256": "7602a473a570af6122c7253b38fd493f378b28adb214dfa5d7c7285d693403d1",
+    "basis": "摘要靜注描述與方法段睡前口服有差異。與 39912572 的 remimazolam 為同一夥伴。",
+    "captures": [
+      {
+        "file": "s83-full-39182049.json",
+        "pmc": "PMC11344320",
+        "sha256": "bc35ec545061c634f4a93b5eff6e69f0ca7524ac494a0ece2eb4cc86ebefd540",
+        "state": "preview"
+      }
+    ],
+    "leads": [],
+    "next_step": "查原始給藥紀錄並找另一位具對照的夥伴。",
+    "pages": {
+      "s82-est": "20fb25e390b057ba5a77d40179f2998a0858312e971050bfb0904d11c5cada33",
+      "s98-est": "57372c6c699feeb34983bbff2fb0e129f67f66a3c9cc72455d53d0c93037d95e"
+    },
+    "state": "reviewed",
+    "target": "ESTAZOLAM"
+  },
+  "40818473": {
+    "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+    "basis": "SAPPHIRE 中 apitegromab 的背景療法含 risdiplam 或 nusinersen，摘要合併結果無法分辨。",
+    "captures": [
+      {
+        "file": "s81-full-40818473.json",
+        "pmc": null,
+        "sha256": "d9cd9dc1c19b9cf7519edd36e77bca0b312e20ebb48814a36b2f2786874f530a",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "查依背景治療分層的運動功能變化與交互項。",
+    "pages": {
+      "s80-ris": "31f08f37b92c1f65219c5f4e386d5d99113833b2db4f7b161a53e249654f3b8c"
+    },
+    "state": "reviewed",
+    "target": "RISDIPLAM"
+  },
+  "41225545": {
+    "abstract_sha256": "beb8fbbf95d594f232d592e22dfff77842edb987cdfb6eea09843106865ea744",
+    "basis": "Denosumab 與另一抗骨吸收藥物為比較組。",
+    "captures": [],
+    "leads": [
+      [
+        "DENOSUMAB",
+        "alendronate",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核是否有共同暴露，另查既往療程及治療間隔。",
+    "pages": {
+      "s98-den": "951e1aad5b9803ff8216c392a5725f2f69b5e8897f26ae29678be72ce1a674de"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "41258429": {
+    "abstract_sha256": "22376a2c4d612ca9f1f7fa9c8a8f90d4d48d42501dbfb75ae706dbc1e67fc378",
+    "basis": "Denosumab 與另一抗骨吸收藥物為比較組。",
+    "captures": [],
+    "leads": [
+      [
+        "DENOSUMAB",
+        "alendronate",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核是否有共同暴露，另查既往療程及治療間隔。",
+    "pages": {
+      "s98-den": "951e1aad5b9803ff8216c392a5725f2f69b5e8897f26ae29678be72ce1a674de"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "41281932": {
+    "abstract_sha256": "2b6bb55dfc96b41ce0edafcef3cf46ed47516411be0e3c75ac6c51a126d05e1c",
+    "basis": "Denosumab 與另一抗骨吸收藥物為比較組。",
+    "captures": [],
+    "leads": [
+      [
+        "DENOSUMAB",
+        "alendronate",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核是否有共同暴露，另查既往療程及治療間隔。",
+    "pages": {
+      "s98-den": "951e1aad5b9803ff8216c392a5725f2f69b5e8897f26ae29678be72ce1a674de"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "42056270": {
+    "abstract_sha256": "862302fdf6a84e691a2ab9a9cfbdeec78c55a6210bd755e744488ec3bde50b9e",
+    "basis": "Denosumab 與另一抗骨吸收藥物為比較組。",
+    "captures": [],
+    "leads": [
+      [
+        "DENOSUMAB",
+        "alendronate",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "核是否有共同暴露，另查既往療程及治療間隔。",
+    "pages": {
+      "s98-den": "951e1aad5b9803ff8216c392a5725f2f69b5e8897f26ae29678be72ce1a674de"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "42307760": {
+    "abstract_sha256": "ab46604459d7276ef689a49c901556712a56117d8f43d9883fafce5e480585b8",
+    "basis": "Denosumab 與另一抗骨吸收藥物為比較組。",
+    "captures": [],
+    "leads": [
+      [
+        "DENOSUMAB",
+        "alendronate",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核是否有共同暴露，另查既往療程及治療間隔。",
+    "pages": {
+      "s98-den": "951e1aad5b9803ff8216c392a5725f2f69b5e8897f26ae29678be72ce1a674de"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "43231689": {
+    "abstract_sha256": "45890c6dea0a6a7e168b4f59c7858809813e6db756da36f82dc3e1610b5e83bb",
+    "basis": "製劑穩定性研究。",
+    "captures": [],
+    "leads": [
+      [
+        "HYDROXYCHLOROQUINE SULFATE",
+        "hydrocortisone",
+        "read_title_pair"
+      ],
+      [
+        "HYDROXYCHLOROQUINE SULFATE",
+        "sildenafil",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查人體同臂資料。",
+    "pages": {
+      "s98-hydro": "83e77574ef4acb3b6567433f5d6771d5645673aeea380eb02bb4855f5d80646e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "43552": {
+    "abstract_sha256": "f0b5527ab49ebe716a93f722f621ea2c844a5a0d5cc2422d53cc95a74f82d411",
+    "basis": "健康志願者多次 estazolam 後，單次 antipyrine 動力學未見顯著影響。正文只回存取提示。",
+    "captures": [
+      {
+        "file": "s99-full-43552.json",
+        "pmc": null,
+        "sha256": "ec877679b65c3f6acb56bf44273c897fd40bf5adb30398bb3a5b241869728ca3",
+        "state": "notice"
+      }
+    ],
+    "leads": [
+      [
+        "ESTAZOLAM",
+        "antipyrine",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "分開 estazolam 自身半衰期及探針數據，追各期分母與信賴區間。",
+    "pages": {
+      "s50-est": "0161493b83fc4e4d1bc6fcfed4a1a07039ca4b1acfbd870dbb385d70e01932c8",
+      "s82-est": "20fb25e390b057ba5a77d40179f2998a0858312e971050bfb0904d11c5cada33"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "6322710": {
+    "abstract_sha256": "eaf514eff77e8f0a1f32d717939186347068843049ac0ac225965cb9665e9ca7",
+    "basis": "Nystatin 與 ketoconazole 為比較療法。",
+    "captures": [],
+    "leads": [
+      [
+        "NYSTATIN",
+        "ketoconazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "追同臂暴露和單方對照。",
+    "pages": {
+      "s98-nys": "be04fd917cba9894f63595d41fb312e55e2f30d3cee2a811f3d0773924621d14"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "6489432": {
+    "abstract_sha256": "6fa5a65e2183ef7f201674f0ee4688f00e4226dccec22d6e9d92e86a069dc829",
+    "basis": "Thyroid 指甲狀腺功能，非另給甲狀腺製劑。",
+    "captures": [],
+    "leads": [
+      [
+        "THYROID",
+        "antipyrine",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核甲狀腺狀態及文中治療名稱，不新增配對。",
+    "pages": {
+      "s17-carbimazole": "184f870c97c7d26fb836c0a4887cdfce20278bd97113f152c46790ed5f60173b"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "6771093": {
+    "abstract_sha256": "65ccdcc39ff21a6b26e9cc1fc91449eb9186225994fbcb231a505c8fa5f60b4c",
+    "basis": "23 人共 15 個月，合併不同劑量，未見雙單方。",
+    "captures": [],
+    "leads": [
+      [
+        "METHYLTESTOSTERONE",
+        "medroxyprogesterone acetate",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核兩篇受試者是否重疊、分開問卷與生理結果。",
+    "pages": {
+      "s98-meth": "01c4c20019ad30f8c4598ff05b4b4682b4f00c52a83b3dc121933b84e08c6032"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "6840176": {
+    "abstract_sha256": "75920210e2146ba7fb5a84e799421cbe05cd4fa77d64778049bf4790a2ac8c18",
+    "basis": "比較 chlorambucil 與 prednimustine 酯劑。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "prednisolone",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "不能由酯化結構推論游離 prednisolone 同時暴露。",
+    "pages": {
+      "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "6849759": {
+    "abstract_sha256": "874773bc99adfb055d730d513bc09516837e0486ff56c41a5808cf8c747e60c0",
+    "basis": "比較 chlorambucil 與 prednimustine 酯劑。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "prednisolone",
+        "read_abstract_pair"
+      ]
+    ],
+    "next_step": "不能由酯化結構推論游離 prednisolone 同時暴露。",
+    "pages": {
+      "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "7015669": {
+    "abstract_sha256": "24caa9f2936cfa97048644dfe2256343ffcdf5ab1baa074e0373503757f5756d",
+    "basis": "合用組 11 人對既往酯劑組 23 人。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "prednisolone",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查同期單方對照及選樣差異。",
+    "pages": {
+      "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "7636666": {
+    "abstract_sha256": "54f49436e87b75ce341ffba5fbd6cf1f218c57862c9bd1944b2a7ca0746c97bc",
+    "basis": "Nystatin 和 fluconazole 為比較組。",
+    "captures": [],
+    "leads": [
+      [
+        "NYSTATIN",
+        "fluconazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查是否另有同時給藥組。",
+    "pages": {
+      "s98-nys": "be04fd917cba9894f63595d41fb312e55e2f30d3cee2a811f3d0773924621d14"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "7811016": {
+    "abstract_sha256": "9d655f8cdf8b23c399526bd03fc679100f223f04a04717a1dfdcb9dd0a75caca",
+    "basis": "Vancomycin 和 teicoplanin 為替代組。",
+    "captures": [],
+    "leads": [
+      [
+        "TEICOPLANIN",
+        "vancomycin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "追兩藥同時暴露與單方對照。",
+    "pages": {
+      "s98-teico": "8c1b1ffd9e89f63d89b9a30cc4ec5de279799a25c5e2df35c40ed5f99c82e380"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "787858": {
+    "abstract_sha256": "e2cf1376b769c39562c601264d711ceeee4f4ce120390bb924ad2ef9619a8c3a",
+    "basis": "Miconazole 或 nystatin 比較療法。",
+    "captures": [],
+    "leads": [
+      [
+        "NYSTATIN",
+        "miconazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "追同時給藥方案。",
+    "pages": {
+      "s98-nys": "be04fd917cba9894f63595d41fb312e55e2f30d3cee2a811f3d0773924621d14"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "7901438": {
+    "abstract_sha256": "5d776dd2ce1b62038776506ad5009f510a768311e8f0550e1683c48472e02f39",
+    "basis": "兩例長期口服 dantrolene 後使用 vecuronium，作者未見阻斷延長，缺獨立對照。",
+    "captures": [
+      {
+        "file": "s49-full-7901438.json",
+        "pmc": null,
+        "sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+        "state": "unavailable"
+      }
+    ],
+    "leads": [],
+    "next_step": "查同麻醉條件下的肌鬆監測，保留個案限制。",
+    "pages": {
+      "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801",
+      "s90-dant-3": "ab3edb318de9627190d01cb1f6be9329d0817cfb77571b566185478ac0218576"
+    },
+    "state": "reviewed",
+    "target": "DANTROLENE"
+  },
+  "8042821": {
+    "abstract_sha256": "9ffc248e2508f9b60b7c1663307b54851d4cbc483d716e77ce7e0a814cacb0dd",
+    "basis": "Cyclophosphamide 和 chlorambucil 分屬不同療程，另有類固醇。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "cyclophosphamide",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核交替月份及每臂共同用藥。",
+    "pages": {
+      "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "8544420": {
+    "abstract_sha256": "3bb59bd6837f1870daa50bd4a756b7ed2dc593206f3204ab1e41cea32d993240",
+    "basis": "81 人試驗的延長追蹤，對照為支持療法，無單獨成分對照。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "methylprednisolone",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核隊列重疊及交替月份，不重複累加樣本。",
+    "pages": {
+      "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "9076817": {
+    "abstract_sha256": "5988314e378631a6a257d4b92b0a496d8af69c63bf8eac57bbf4e481c6c2b106",
+    "basis": "Miconazole 或 nystatin 比較療法。",
+    "captures": [],
+    "leads": [
+      [
+        "NYSTATIN",
+        "miconazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "追同時給藥方案。",
+    "pages": {
+      "s98-nys": "be04fd917cba9894f63595d41fb312e55e2f30d3cee2a811f3d0773924621d14"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "9137379": {
+    "abstract_sha256": "eefe9d3987dee7e77fa96213c070615d6f3a21717aaf15afcb6310bed5f50551",
+    "basis": "回溯併用 vancomycin，另有不同抗生素組。",
+    "captures": [],
+    "leads": [
+      [
+        "FUSIDIC ACID",
+        "vancomycin",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查血中濃度時間、治療選擇及單方對照。",
+    "pages": {
+      "s98-fus": "ba73099ce6d677deb8bb4d3247d24d3751655b7bdff90fa982cd70dee3bf0eab"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "9198827": {
+    "abstract_sha256": "3bc5ee3c6e29d34c855b740e683b3016193d7df9486be57fd19d3711ece2b301",
+    "basis": "121 人中 nicergoline 與 pentoxifylline 分屬不同組。",
+    "captures": [],
+    "leads": [
+      [
+        "NICERGOLINE",
+        "pentoxifylline",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核共同暴露，未達顯著不代表等效。",
+    "pages": {
+      "s98-nic": "cf72d10cb84d615975dc656244c770de4d5b8c80349fa31e0e99972d4a218c4a"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "9462438": {
+    "abstract_sha256": "b6102603c31181b5b797deb03bdad271d82c923f904a55a9751ebda30550174e",
+    "basis": "Nystatin 和 fluconazole 為比較組。",
+    "captures": [],
+    "leads": [
+      [
+        "NYSTATIN",
+        "fluconazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查是否另有同時給藥組。",
+    "pages": {
+      "s98-nys": "be04fd917cba9894f63595d41fb312e55e2f30d3cee2a811f3d0773924621d14"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "9617020": {
+    "abstract_sha256": "3ad95a9ab8001e42e2722511c0cf90ab7a69f2b33ff718a7c2e6d69797dfcd11",
+    "basis": "口服 itraconazole 複方與陰道三成分療法比較。",
+    "captures": [],
+    "leads": [
+      [
+        "NYSTATIN",
+        "itraconazole",
+        "read_title_pair"
+      ],
+      [
+        "NYSTATIN",
+        "metronidazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "Metronidazole 在多藥組，缺獨立雙藥對照。",
+    "pages": {
+      "s98-nys": "be04fd917cba9894f63595d41fb312e55e2f30d3cee2a811f3d0773924621d14"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "9709470": {
+    "abstract_sha256": "e60d5ac091c5bd2355db2685034196e55cca8ded8cc8ad760cdbb7c4a2eaa73a",
+    "basis": "Cyclophosphamide 和 chlorambucil 分屬不同療程，另有類固醇。",
+    "captures": [],
+    "leads": [
+      [
+        "CHLORAMBUCIL",
+        "cyclophosphamide",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "核交替月份及每臂共同用藥。",
+    "pages": {
+      "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e"
+    },
+    "state": "reviewed",
+    "target": null
+  },
+  "9765010": {
+    "abstract_sha256": "2a336bd189c630261059b6673232da03a37f92ae1dd19a7595940bc2ccc9c7dd",
+    "basis": "Nystatin 和 fluconazole 為比較組。",
+    "captures": [],
+    "leads": [
+      [
+        "NYSTATIN",
+        "fluconazole",
+        "read_title_pair"
+      ]
+    ],
+    "next_step": "查是否另有同時給藥組。",
+    "pages": {
+      "s98-nys": "be04fd917cba9894f63595d41fb312e55e2f30d3cee2a811f3d0773924621d14"
+    },
+    "state": "reviewed",
+    "target": null
+  }
+}

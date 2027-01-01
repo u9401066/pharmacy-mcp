@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Recheck old PubMed pages when new drug names enter the graph](docs/atc3.md#s99). The reading queue distinguishes an administered probe from an assay marker only after review.
+
 Query `piracetam` with `l-carnitine` for [dose-normalized ratios](docs/atc3.md#s98b). The formulations differ in strength. Only the study comparison is supported, with no estimate of the independent effect of L-carnitine.
 
 [Screen trials listing A, B and their combination](docs/atc3.md#s97) with `--listed`. Check which drugs were actually assigned and whether both single-agent arms existed before counting a partner.
