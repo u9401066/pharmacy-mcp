@@ -13,6 +13,8 @@ Updated: 2027-01-01
 
 [追溯 Requip 和 Lexapro](docs/atc3.md#s60b) 共四篇。續查 levodopa 峰值估計量、theophylline 單位及 escitalopram 鹽型。
 
+[WAKIX 七個夥伴已可查](docs/atc3.md#s72)。續查 P15-15 與 P14-07 I 的實際劑量及四份計畫對應期刊。
+
 [核讀新增的 14 篇線索](docs/atc3.md#s71)後，待追 PMID 34104249 勘誤及 3074152 原文。轉查仍缺至少兩個夥伴的成分。
 
 [丹麥試驗兩組加藥結果已收](docs/atc3.md#s70b)，追低血糖分析分母及固定劑量人體研究。

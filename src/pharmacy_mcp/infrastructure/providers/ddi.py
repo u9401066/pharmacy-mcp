@@ -131,6 +131,17 @@ def load_graph(through: str | None = None, *, with_layers: bool = False) -> DDIG
         ):
             raise ValueError("Changed FDA trial reviews")
         trials = TrialReviews.model_validate_json(content).index()
+        supplement = read_batch("ddi_regulatory_20270101_wakix.json")
+        if (
+            hashlib.sha256(supplement).hexdigest()
+            != "2a4fdf18a18c0567528ca6284ac1de8d53418198bf4e474b6ab0185247558255"
+        ):
+            raise ValueError("Changed WAKIX trial reviews")
+        added = TrialReviews.model_validate_json(supplement).index()
+        if trials.keys() & added.keys():
+            raise ValueError("Overlapping FDA trial batches")
+        trials.update(added)
+        trial_sha256 = hashlib.sha256(content + supplement).hexdigest()
     return DDIGraph(
         merged,
         json.loads(table),
@@ -1196,8 +1207,14 @@ def trial_sources(
                 "https://pubmed.ncbi.nlm.nih.gov/" + check["candidate_pmid"] + "/",
                 check["abstract_sha256"],
             )
-        if item["conflict"]:
-            warnings.append("安慰劑組人數有衝突，不可推算總數。")
+        if conflict := item["conflict"]:
+            warning = (
+                "FDA 審查文件的給藥量有衝突，不可推定實際劑量或自行換算。"
+                if conflict["field"] == "dose_mg"
+                else "安慰劑組人數有衝突，不可推算總數。"
+            )
+            if warning not in warnings:
+                warnings.append(warning)
 
 
 def pk_sources(

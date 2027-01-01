@@ -1,0 +1,370 @@
+{
+  "schema_version": "ddi-trial-reviews/1",
+  "documents": {
+    "NDA211150": {
+      "jurisdiction": "US",
+      "brand": "WAKIX",
+      "approved": "2019-08-14",
+      "effective_on": null,
+      "application": {
+        "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA211150",
+        "observed": "2027-01-01T08:33:45.398296+00:00",
+        "bytes": 5249,
+        "sha256": "36f1f93d708d93771f97d953c7833e0706b0676afa0a0b26f6086c83027f7d1e"
+      },
+      "index": {
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/211150Orig1s000TOC.html",
+        "observed": "2027-01-01T08:34:31.937949+00:00",
+        "bytes": 15001,
+        "sha256": "fece88e09f8ae74111de928803d89057d6bab21133a7e1e54cfababbe1a1e601"
+      },
+      "pdf": {
+        "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/211150Orig1s000ClinPharmR.pdf",
+        "observed": "2027-01-01T08:34:49.556421+00:00",
+        "bytes": 4979552,
+        "sha256": "7a69afdc407b68024e69d92d38ed84bb15237db95e33d8fbec24b7f64d6fd0f5"
+      }
+    }
+  },
+  "observations": [
+    {
+      "nda": "NDA211150",
+      "kind": "review_table",
+      "coadministered": "paroxetine",
+      "affected": "pitolisant hydrochloride",
+      "trial_id": "P11-03 III",
+      "n": 18,
+      "pdf_pages": [
+        24,
+        67,
+        69
+      ],
+      "locator": "圖 7、PK 表 BF2.649、審查結論",
+      "design": "健康成人單序列交叉，pitolisant 單次 17.8 mg，圖說列 20 mg。男性，paroxetine 20 mg 每日一次共七日，CYP2D6 抑制。",
+      "direction": "increased",
+      "measurements": [
+        {
+          "endpoint": "Cmax",
+          "estimate": 1.5,
+          "ci90": null,
+          "scale": "ratio"
+        },
+        {
+          "endpoint": "AUC",
+          "estimate": 2.2,
+          "ci90": null,
+          "scale": "ratio"
+        }
+      ],
+      "limits": "僅列母藥 BF2.649，算術均值與審查摘要估計分列，摘要未指明 AUC 時窗。",
+      "next_step": "追原試驗報告、鹽與游離鹼標記、分析集及區間。",
+      "conflict": null,
+      "arm_means": [
+        {
+          "endpoint": "Cmax",
+          "unit": "ng/mL",
+          "alone": 28.4,
+          "combined": 40.99
+        },
+        {
+          "endpoint": "AUC0-inf",
+          "unit": "ng·h/mL",
+          "alone": 396,
+          "combined": 802
+        }
+      ]
+    },
+    {
+      "nda": "NDA211150",
+      "kind": "review_table",
+      "coadministered": "rifampin",
+      "affected": "pitolisant hydrochloride",
+      "trial_id": "P11-10",
+      "n": 18,
+      "pdf_pages": [
+        10,
+        25,
+        75,
+        77
+      ],
+      "locator": "圖 8、PK 表 BF2.649、審查結論",
+      "design": "健康成人單序列交叉，pitolisant 單次 17.8 mg，圖說列 20 mg。rifampicin 600 mg 每日一次共八日，CYP3A4 誘導。",
+      "direction": "decreased",
+      "measurements": [
+        {
+          "endpoint": "Cmax",
+          "estimate": 39,
+          "ci90": null,
+          "scale": "decrease_percent"
+        },
+        {
+          "endpoint": "AUC",
+          "estimate": 48,
+          "ci90": null,
+          "scale": "decrease_percent"
+        }
+      ],
+      "limits": "僅列母藥 BF2.649，算術均值與審查摘要估計分列，摘要未指明 AUC 時窗。",
+      "next_step": "追原試驗報告、鹽與游離鹼標記、分析集及區間。",
+      "conflict": null,
+      "arm_means": [
+        {
+          "endpoint": "Cmax",
+          "unit": "ng/mL",
+          "alone": 24.93,
+          "combined": 14.74
+        },
+        {
+          "endpoint": "AUC0-inf",
+          "unit": "ng·h/mL",
+          "alone": 303,
+          "combined": 156
+        }
+      ]
+    },
+    {
+      "nda": "NDA211150",
+      "kind": "review_table",
+      "coadministered": "itraconazole",
+      "affected": "pitolisant hydrochloride",
+      "trial_id": "P11-03 II",
+      "n": 18,
+      "pdf_pages": [
+        26,
+        94,
+        96
+      ],
+      "locator": "圖 9、PK 表 BF2.649、審查結論",
+      "design": "健康成人單序列交叉，pitolisant 單次 17.8 mg，圖說列 20 mg。itraconazole 200 mg 每日一次共七日，CYP3A4 抑制。",
+      "direction": "reported",
+      "measurements": [],
+      "limits": "審查者認為影響輕微。母藥兩項均值變化方向不同，不能由均值推算等效。",
+      "next_step": "追原試驗報告、鹽與游離鹼標記、分析集及區間。",
+      "conflict": null,
+      "arm_means": [
+        {
+          "endpoint": "Cmax",
+          "unit": "ng/mL",
+          "alone": 23.2,
+          "combined": 21.79
+        },
+        {
+          "endpoint": "AUC0-inf",
+          "unit": "ng·h/mL",
+          "alone": 289,
+          "combined": 329
+        }
+      ]
+    },
+    {
+      "nda": "NDA211150",
+      "kind": "review_table",
+      "coadministered": "pitolisant hydrochloride",
+      "affected": "midazolam",
+      "trial_id": "P15-15",
+      "n": 19,
+      "pdf_pages": [
+        29,
+        79,
+        80,
+        85,
+        86
+      ],
+      "locator": "表 9，第 13 日對第 1 日",
+      "design": "健康男性單序列交叉，納入及 PK 分析 19 人，完成 18 人。口服 midazolam 2.5 mg，CYP3A4 探針。",
+      "direction": "decreased",
+      "measurements": [
+        {
+          "endpoint": "Cmax",
+          "estimate": 0.7855,
+          "ci90": [
+            0.6837,
+            0.9025
+          ],
+          "scale": "ratio"
+        },
+        {
+          "endpoint": "AUC0-t",
+          "estimate": 0.8405,
+          "ci90": [
+            0.7515,
+            0.9401
+          ],
+          "scale": "ratio"
+        },
+        {
+          "endpoint": "AUC0-inf",
+          "estimate": 0.833,
+          "ci90": [
+            0.7412,
+            0.9362
+          ],
+          "scale": "ratio"
+        }
+      ],
+      "limits": "兩日表列均為 19 人。保留給藥表與審查結論衝突，不可推及其他受質。",
+      "next_step": "追 P15-15 試驗計畫、給藥及批號紀錄。劑量未決，不得換算或外推。",
+      "conflict": {
+        "field": "dose_mg",
+        "drug": "pitolisant hydrochloride",
+        "status": "unresolved",
+        "values": [
+          {
+            "pdf_page": 29,
+            "locator": "P15-15 審查摘要，每日一次七日",
+            "value": 17.8
+          },
+          {
+            "pdf_page": 80,
+            "locator": "Dosage regimen，第 7–18 日每日一次，20 mg 錠批號 5008",
+            "value": 40
+          }
+        ]
+      }
+    },
+    {
+      "nda": "NDA211150",
+      "kind": "review_summary",
+      "coadministered": "pitolisant hydrochloride",
+      "affected": "bupropion",
+      "trial_id": "P15-15",
+      "n": 19,
+      "pdf_pages": [
+        29,
+        79,
+        80
+      ],
+      "locator": "審查摘要及給藥表，第 15 日對第 3 日",
+      "design": "健康男性單序列交叉，納入及 PK 分析 19 人，完成 18 人。口服 bupropion 150 mg，CYP2B6 探針。",
+      "direction": "reported",
+      "measurements": [],
+      "limits": "審查摘要稱未見影響，19 為試驗 PK 集，缺此探針完整配對分母與區間。",
+      "next_step": "追 P15-15 試驗計畫、給藥及批號紀錄。劑量未決，不得換算或外推。",
+      "conflict": {
+        "field": "dose_mg",
+        "drug": "pitolisant hydrochloride",
+        "status": "unresolved",
+        "values": [
+          {
+            "pdf_page": 29,
+            "locator": "P15-15 審查摘要，每日一次七日",
+            "value": 17.8
+          },
+          {
+            "pdf_page": 80,
+            "locator": "Dosage regimen，第 7–18 日每日一次，20 mg 錠批號 5008",
+            "value": 40
+          }
+        ]
+      }
+    },
+    {
+      "nda": "NDA211150",
+      "kind": "review_summary",
+      "coadministered": "sodium oxybate",
+      "affected": "pitolisant hydrochloride",
+      "trial_id": "P14-07 I",
+      "n": 16,
+      "pdf_pages": [
+        27,
+        29
+      ],
+      "locator": "圖 10 與雙向審查摘要",
+      "design": "健康男性開放試驗。兩向交叉，sodium oxybate 2.25 g 兩次，相隔三小時。受影響藥為 pitolisant 的段落列 40 mg 鹽重，反向摘要列 35.6 mg 每日一次。",
+      "direction": "reported",
+      "measurements": [],
+      "limits": "審查稱對 pitolisant 影響輕微。同一試驗雙向分列，未列效應區間，不能推定等效或安全。",
+      "next_step": "追各期給藥、劑量基準及雙向估計區間。",
+      "conflict": {
+        "field": "dose_mg",
+        "drug": "pitolisant hydrochloride",
+        "status": "unresolved",
+        "values": [
+          {
+            "pdf_page": 27,
+            "locator": "P14-07 I 正文，鹽重",
+            "value": 40
+          },
+          {
+            "pdf_page": 27,
+            "locator": "圖 10 說明，未指明基準",
+            "value": 20
+          }
+        ]
+      }
+    },
+    {
+      "nda": "NDA211150",
+      "kind": "review_summary",
+      "coadministered": "pitolisant hydrochloride",
+      "affected": "sodium oxybate",
+      "trial_id": "P14-07 I",
+      "n": 16,
+      "pdf_pages": [
+        27,
+        29
+      ],
+      "locator": "圖 10 與雙向審查摘要",
+      "design": "健康男性開放試驗。兩向交叉，sodium oxybate 2.25 g 兩次，相隔三小時。受影響藥為 pitolisant 的段落列 40 mg 鹽重，反向摘要列 35.6 mg 每日一次。",
+      "direction": "reported",
+      "measurements": [],
+      "limits": "審查稱對探針暴露未見影響。同一試驗雙向分列，未列效應區間，不能推定等效或安全。",
+      "next_step": "追各期給藥、劑量基準及雙向估計區間。",
+      "conflict": {
+        "field": "dose_mg",
+        "drug": "pitolisant hydrochloride",
+        "status": "unresolved",
+        "values": [
+          {
+            "pdf_page": 27,
+            "locator": "P14-07 I 正文，鹽重",
+            "value": 40
+          },
+          {
+            "pdf_page": 27,
+            "locator": "圖 10 說明，未指明基準",
+            "value": 20
+          }
+        ]
+      }
+    },
+    {
+      "nda": "NDA211150",
+      "kind": "review_summary",
+      "coadministered": "modafinil",
+      "affected": "pitolisant hydrochloride",
+      "trial_id": "P14-07 II",
+      "n": 16,
+      "pdf_pages": [
+        28,
+        29
+      ],
+      "locator": "圖 11 與雙向審查摘要",
+      "design": "健康男性開放試驗。單序列交叉，modafinil 200 mg 每日一次共 22 日。受影響藥為 pitolisant 的段落列 40 mg 鹽重，反向摘要列 35.6 mg 每日一次。",
+      "direction": "reported",
+      "measurements": [],
+      "limits": "審查稱對 pitolisant 影響輕微。同一試驗雙向分列，未列效應區間，不能推定等效或安全。",
+      "next_step": "追各期給藥、劑量基準及雙向估計區間。",
+      "conflict": null
+    },
+    {
+      "nda": "NDA211150",
+      "kind": "review_summary",
+      "coadministered": "pitolisant hydrochloride",
+      "affected": "modafinil",
+      "trial_id": "P14-07 II",
+      "n": 16,
+      "pdf_pages": [
+        28,
+        29
+      ],
+      "locator": "圖 11 與雙向審查摘要",
+      "design": "健康男性開放試驗。單序列交叉，modafinil 200 mg 每日一次共 22 日。受影響藥為 pitolisant 的段落列 40 mg 鹽重，反向摘要列 35.6 mg 每日一次。",
+      "direction": "reported",
+      "measurements": [],
+      "limits": "審查稱對探針暴露未見影響。同一試驗雙向分列，未列效應區間，不能推定等效或安全。",
+      "next_step": "追各期給藥、劑量基準及雙向估計區間。",
+      "conflict": null
+    }
+  ]
+}

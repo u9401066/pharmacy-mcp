@@ -4100,3 +4100,139 @@ async def test_s66_topical_endpoints_do_not_clear_the_local_strength_conflict():
         )
         page = result.data["provider_results"]["ddi-evidence"]
         assert "12182256" not in page["research"] and "strength_conflicts" not in page
+
+
+@pytest.mark.asyncio
+async def test_wakix_trial_directions_do_not_establish_a_publication_or_dose():
+    pit = "pitolisant hydrochloride"
+    for partner in (
+        "paroxetine",
+        "rifampin",
+        "itraconazole",
+        "midazolam",
+        "bupropion",
+        "sodium oxybate",
+        "modafinil",
+    ):
+        response = await PharmacyHarness().query(
+            partner, intent="interaction", context={"partner": pit}
+        )
+        assert response.status == "partial"
+        page = response.data["provider_results"]["ddi-evidence"]
+        assert page["resolution"] == "regulatory_only"
+        assert not page["research"] and not page["claims"]
+        rows = page["trial_reviews"]
+        assert rows == lookup(pit, partner=partner)["trial_reviews"]
+        assert all(r["pmid"] is None and not r["clinical_transfer"] for r in rows)
+        assert len(response.sources) == 1
+        conflict = partner in {"midazolam", "bupropion", "sodium oxybate"}
+        assert (page["uncertainty"] == "unresolved") == conflict
+        assert any("給藥量有衝突" in w for w in response.warnings) == conflict
+        assert not any("安慰劑組人數" in w for w in response.warnings)
+        if partner in {"sodium oxybate", "modafinil"}:
+            assert [(r["coadministered"], r["affected"]) for r in rows] == [
+                (partner, pit),
+                (pit, partner),
+            ]
+            first = lookup(pit, partner=partner, limit=1)
+            second = lookup(pit, partner=partner, limit=1, cursor=first["next_cursor"])
+            assert first["trial_reviews"] + second["trial_reviews"] == rows
+        else:
+            (row,) = rows
+            assert row["affected"] == (
+                partner if partner in {"midazolam", "bupropion"} else pit
+            )
+    mid = lookup(pit, partner="midazolam")["trial_reviews"][0]
+    assert mid["n"] == 19 and mid["measurements"][2]["ci90"] == [0.7412, 0.9362]
+    assert [v["value"] for v in mid["conflict"]["values"]] == [17.8, 40]
+    assert mid["measurements"][1]["endpoint"] == "AUC0-t"
+    assert (
+        lookup(pit, partner="rifampin")["trial_reviews"][0]["measurements"][1][
+            "estimate"
+        ]
+        == 48
+    )
+    par = lookup(pit, partner="paroxetine")["trial_reviews"][0]
+    assert par["measurements"][1]["estimate"] == 2.2
+    assert par["arm_means"][1]["combined"] == 802
+    assert not lookup(pit, partner="itraconazole")["trial_reviews"][0]["measurements"]
+    assert "trial_reviews" not in lookup("pitolisant", partner="paroxetine")
+    assert "trial_reviews" not in lookup(pit, role="substrate")
+    assert "trial_reviews" not in load_graph("20270101-s70b").lookup(
+        pit, DDIFilters(), 10
+    )
+
+
+def test_wakix_rejects_wrong_scale_unit_or_unbound_conflict():
+    raw = read_batch("ddi_regulatory_20270101_wakix.json")
+    for i in range(5):
+        data = json.loads(raw)
+        rows = data["observations"]
+        if i == 0:
+            rows[1]["measurements"][0]["scale"] = "increase_percent"
+        elif i == 1:
+            rows[0]["arm_means"][0]["unit"] = "ng·h/mL"
+        elif i == 2:
+            rows[3]["conflict"]["drug"] = "paroxetine"
+        elif i == 3:
+            rows[3]["conflict"]["values"][0]["pdf_page"] = 9
+        else:
+            rows.append(rows[-1])
+        with pytest.raises(ValueError):
+            TrialReviews.model_validate(data).index()
+
+
+def test_wakix_nda_orig1_and_publication_replay():
+    raw = read_batch("ddi_regulatory_20270101_wakix.json")
+    reviews = TrialReviews.model_validate_json(raw)
+    assert len(reviews.index()) == 7 and len(reviews.observations) == 9
+    d = SCRIPT.parents[1] / "docs/architecture/atc3"
+    ledger = json.loads((d / "s72-literature.json").read_bytes())
+    assert ledger["credit"] is False
+    assert ledger["trial_sha256"] == hashlib.sha256(raw).hexdigest()
+    assert (
+        ledger["baseline_sha256"]
+        == hashlib.sha256((d / "s57-receipts.json").read_bytes()).hexdigest()
+    )
+    assert set(ledger["unlinked"]) == {
+        p for receipt in ledger["receipts"].values() for p in receipt["pmids"]
+    }
+    if not (base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR")):
+        return
+    root = Path(base)
+    doc = reviews.documents["NDA211150"]
+    for suffix, receipt in [
+        ("", doc.application),
+        ("5", doc.index),
+        ("5211150Orig1s000ClinPharmR", doc.pdf),
+    ]:
+        payload = (root / ("s57-wakix" + suffix + ".raw")).read_bytes()
+        assert (
+            len(payload) == receipt.bytes
+            and hashlib.sha256(payload).hexdigest() == receipt.sha256
+        )
+    (app,) = json.loads((root / "s57-wakix.raw").read_bytes())["results"]
+    assert app["application_number"] == "NDA211150"
+    assert (
+        app["products"][0]["active_ingredients"][0]["name"]
+        == "PITOLISANT HYDROCHLORIDE"
+    )
+    (first,) = [
+        s
+        for s in app["submissions"]
+        if s["submission_type"] == "ORIG"
+        and s["submission_number"] == "1"
+        and s["submission_status"] == "AP"
+    ]
+    assert first["submission_status_date"] == doc.approved.strftime("%Y%m%d")
+    assert doc.index.url in {
+        a["url"].replace("http://", "https://") for a in first["application_docs"]
+    }
+    assert doc.pdf.url.split("/")[-1] in (root / "s57-wakix5.raw").read_text()
+    capture = runpy.run_path(str(SCRIPT.with_name("atc3_progress.py")))["capture"]
+    assert capture(list(ledger["receipts"].values()), root) == ledger["receipts"]
+    excluded = ledger["excluded"]
+    page = (root / "hits" / (excluded["id"] + ".json")).read_bytes()
+    assert hashlib.sha256(page).hexdigest() == excluded["sha256"]
+    assert json.loads(page)["warnings"] == excluded["warnings"] and excluded["warnings"]
+    assert excluded["replacement"] in ledger["receipts"]

@@ -1,0 +1,77 @@
+{
+  "scope": "publication_link_only",
+  "credit": false,
+  "trial_file": "ddi_regulatory_20270101_wakix.json",
+  "trial_sha256": "2a4fdf18a18c0567528ca6284ac1de8d53418198bf4e474b6ab0185247558255",
+  "baseline_sha256": "bd13f7de582cb903c4a4f507253fff37b510b583b5e26583dd8733ca64d98c35",
+  "prior": [
+    "s57-pit-protocol",
+    "s57-pit-other"
+  ],
+  "prior_limits": "36799460 為顱咽管瘤族群。31626696 為濫用潛力研究。36297622、27568232、26467607 為配體或動物研究。",
+  "excluded": {
+    "id": "s72-pit-id",
+    "q": "(pitolisant[tiab] OR BF2.649[tiab] OR wakix[tiab] OR tiprolisant[tiab]) AND (P11-03[tiab] OR P11-10[tiab] OR P15-15[tiab] OR P14-07[tiab] OR itraconazole[tiab] OR midazolam[tiab] OR paroxetine[tiab] OR rifampicin[tiab] OR rifampin[tiab])",
+    "limit": 40,
+    "sha256": "29c21d90f63936ce80907f466221514674e367372834ae34c5301a2317f990ff",
+    "observed": "2027-01-01",
+    "warnings": [
+      "PubMed did not find term 'P11-03'; that clause matched nothing.",
+      "PubMed did not find term 'P14-07'; that clause matched nothing."
+    ],
+    "replacement": "s72-pit-drug"
+  },
+  "receipts": {
+    "s72-pit-ddi": {
+      "id": "s72-pit-ddi",
+      "q": "(pitolisant[tiab] OR BF2.649[tiab] OR wakix[tiab] OR tiprolisant[tiab]) AND (interaction*[ti] OR pharmacokinetic*[ti] OR disposition[ti] OR crossover[ti] OR healthy-volunteers[ti]) NOT review[pt]",
+      "limit": 45,
+      "name": "s72-pit-ddi",
+      "engine": "sdk",
+      "observed": "2027-01-01",
+      "sha256": "0ac96d95be364edbd895f1fde77584c63c58684ff8cd8bf2cc21b9bba3fe64b2",
+      "total": 4,
+      "pmids": [
+        "31978866",
+        "23760876",
+        "42542010",
+        "42608211"
+      ]
+    },
+    "s72-pit-oxy": {
+      "id": "s72-pit-oxy",
+      "q": "(pitolisant[tiab] OR BF2.649[tiab] OR wakix[tiab]) AND (modafinil[tiab] OR oxybate[tiab] OR bupropion[tiab]) AND (coadministration[tiab] OR co-administration[tiab] OR concomitant[tiab] OR concentration*[tiab] OR bioavailability[tiab] OR AUC[tiab] OR crossover[tiab]) NOT review[pt]",
+      "limit": 40,
+      "name": "s72-pit-oxy",
+      "engine": "sdk",
+      "observed": "2027-01-01",
+      "sha256": "9810b68cef5fe757bbe2cf58b4be61c6cab4ac83762b71beb7d72a1ebac54b12",
+      "total": 1,
+      "pmids": [
+        "42388395"
+      ]
+    },
+    "s72-pit-drug": {
+      "id": "s72-pit-drug",
+      "q": "(pitolisant[tiab] OR BF2.649[tiab] OR wakix[tiab] OR tiprolisant[tiab]) AND (P11-10[tiab] OR P15-15[tiab] OR itraconazole[tiab] OR midazolam[tiab] OR paroxetine[tiab] OR rifampicin[tiab] OR rifampin[tiab])",
+      "limit": 40,
+      "name": "s72-pit-drug",
+      "engine": "sdk",
+      "observed": "2027-01-01",
+      "sha256": "304b539957619e3fdcc18e0682848d642e019beb5e2a41cc12c6ef146940eceb",
+      "total": 1,
+      "pmids": [
+        "42759347"
+      ]
+    }
+  },
+  "unlinked": {
+    "42759347": "睡眠障礙個案，非健康成人交叉試驗。",
+    "42388395": "猝睡症與癲癇的診斷與治療，未核實為 P14-07。",
+    "31978866": "兒少單次藥動研究，族群與給藥不同。",
+    "23760876": "大鼠的分析方法與藥動。",
+    "42542010": "類似物篩選，非這批人體合用研究。",
+    "42608211": "類似物研究的勘誤，未取得摘要。"
+  },
+  "next_step": "循試驗編號查申辦者報告與登錄。PubMed 警告的兩個試驗編號不能視為零命中。"
+}

@@ -2406,3 +2406,19 @@ uv run python scripts/atc3_preflight.py "$c" "$d/sweep-114-s68b.json" "$d/s68b-s
 d=docs/architecture/atc3
 uv run python scripts/atc3_reading_batch.py "$d/sweep-114-s68b.json" "$d/sweep-114-s70b.json" "$d/reading-changes-s70b.json" .cache/atc3 --review "$d/s71-reading-review.json"
 ```
+
+## s72
+
+在共用查詢以 `await PharmacyHarness().query("pitolisant hydrochloride", intent="interaction", context={"partner":"midazolam"})` 取得回應，檢視 `data["provider_results"]["ddi-evidence"]["trial_reviews"]`。反查仍以 `affected` 指明測量對象。單查藥名可分頁。鹽型不可省略。
+
+來源是 [FDA NDA 211150 Orig 1](https://www.accessdata.fda.gov/drugsatfda_docs/nda/2019/211150Orig1s000ClinPharmR.pdf)，Reference ID 4465684，依 PDF 頁序定位。[給藥組與方向](../src/pharmacy_mcp/data/ddi_regulatory_20270101_wakix.json)保存 2019 年首件核准、審查目錄及報告雜湊，與 2020 年另一核准案分開。美國試驗不能指認台灣產品。
+
+|試驗及 PDF 頁碼|觀察與限制|
+|---|---|
+|P11-03 III，24、67、69|paroxetine 合用時 pitolisant 峰值和 AUC 分別為單用的 1.5、2.2 倍。母藥 AUC 至無窮的算術均值 396、802 ng·h/mL 不用來回推審查摘要的估計值。|
+|P11-10，25、75、77|以 `rifampin` 查詢，原表也寫 rifampicin。pitolisant 峰值下降 39%，AUC 下降 48%。|
+|P11-03 II，26、94、96|合用 itraconazole，母藥峰值平均 23.20 變 21.79 ng/mL，AUC 至無窮平均 289 變 329 ng·h/mL，未據此推定等效。|
+|P15-15，29、79–80、85–86|midazolam 第 13 日對第 1 日 AUC 至無窮比值 0.8330，90% CI 0.7412–0.9362。表九兩日各 19 人，試驗完成 18 人。另有 bupropion 第 15 日對第 3 日，未核配對分母。摘要列 pitolisant 17.8 mg 七天，給藥表列 40 mg 第 7–18 日，兩筆均停止劑量推論。|
+|P14-07 I、II，27–29|sodium oxybate 與 modafinil 各有兩個測量方向，不能累加人數。前者正文列 40 mg 鹽重，圖 10 列 20 mg，待查原始給藥紀錄。|
+
+[PubMed 再查](architecture/atc3/s72-literature.json)沿用 s57 五篇的收件。另以藥名、試驗編號和研究設計補查，兩個編號有查詢警告，保存原收件後縮小範圍。三次有效查詢的六篇仍無法核實期刊對應。回傳 `partial`、`regulatory_only`、`pmid=null`，禁止以未見影響推定安全。原始論文涵蓋率維持 289/459。重播時以 PHARMACY_ATC3_CAPTURE_DIR 指向保有 s57 原件及 hits 的工作區，暫存 DDI 測例會比對檔案和收件。表格由 agent 逐欄讀取，雜湊只能驗證原件一致。

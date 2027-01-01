@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+Query `pitolisant hydrochloride` with `midazolam` to [inspect the FDA trial table](docs/atc3.md#s72). The dosing schedule and review disagree. All seven partners remain separate from published-study coverage.
+
 [Check conflicting values in a trial](docs/atc3.md#s71). The single agents and the combination were studied in three different diagnoses.
 
 [Inspect the insulin aspart trial](docs/atc3.md#s70b) with `metformin` or `rosiglitazone`. Both responses share one placebo arm. The doses were titrated, so the result remains `add_on_only`.

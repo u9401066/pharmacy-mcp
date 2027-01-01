@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Expose seven WAKIX partners](docs/atc3.md#s72) with nine directed observations, arm means, intervals and two dosing discrepancies. Keep FDA reviews outside the publication count.
 - [Replay 17 directional leads from 14 papers](docs/atc3.md#s71) and keep conflicting satisfaction scores separate from interaction outcomes.
 - [Separate two titrated insulin aspart arms](docs/atc3.md#s70b) from direct interaction evidence. Replay each arm against the original table headings.
 - [Check overlapping PubMed pages before packing](docs/atc3.md#s70). Quarantine an insulin aspart trial and its retraction notice. Preserve missing subgroup results for SAPPHIRE.
