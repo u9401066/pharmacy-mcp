@@ -1246,3 +1246,24 @@ python scripts/ddi_update.py replay-intake .cache/atc3/hits docs/architecture/at
 python scripts/atc3_product_evidence.py lookup AC36008100
 python scripts/atc3_product_evidence.py lookup BC257091G0
 ```
+
+<a id="s32b"></a>
+
+## s32b 藥動峰值、局部激發及缺仿單連結
+
+2027-01-01。[固定分母重播](architecture/atc3/progress-114-s32b.json)從 246 增至 247/459（53.8%），距 414 差 167 席。達三位研究夥伴的名稱由 225 增至 226/436，登記欄位相符且達三位者維持 157 席，額外高風險清單為 10/10。[增量](architecture/audits/ddi-20270101-s32b.json)新增 9 對及 10 篇，累計 1,024 對與 931 篇。
+
+本輪只有 D04A-3 新達三位夥伴。A10A-3 及 D07A-1 各有兩位直接研究夥伴，另兩組隨機加藥比較只回傳 `add_on_only`，不指定受影響藥物。合計十一個名稱仍差一位夥伴。
+
+- A10A-3 insulin glargine 和 insulin lispro 混合注射相對分開注射，[血清峰值降低](https://pubmed.ncbi.nlm.nih.gov/22564116/)，另篇[血糖鉗夾](https://pubmed.ncbi.nlm.nih.gov/20150302/)顯示早晚時窗方向不同。長期血糖指標無明顯改變不能證明相容，不可據此混合注射。加用 exenatide 的[每日兩次](https://pubmed.ncbi.nlm.nih.gov/21138825/)及[每週一次](https://pubmed.ncbi.nlm.nih.gov/29473704/)試驗均有基礎胰島素劑量變動。
+- D04A-3 chlorpheniramine maleate 在[鼻內試驗](https://pubmed.ncbi.nlm.nih.gov/6179976/)有 H1 單用及合併 H2 阻斷比較。[支氣管激發](https://pubmed.ncbi.nlm.nih.gov/6354023/)的 histamine 及 methacholine PC20 分別為 14.2 和 1.85 倍。另篇 [149804](https://pubmed.ncbi.nlm.nih.gov/149804/)同列預防收縮及曲線無顯著變化，全文工具只取得 DOI，未採入。須核對原表、斜率與激發濃度。[吸收速率](https://pubmed.ncbi.nlm.nih.gov/10716040/)有鐘點差異，未明 phenylpropanolamine 鹽型。
+- D07A-1 clobetasol propionate 的[前臂激發](https://pubmed.ncbi.nlm.nih.gov/11156588/)區分風團與紅暈。[封包研究](https://pubmed.ncbi.nlm.nih.gov/8884147/)的風團體積在第 12 或 14 天回到對照，保留皮膚狀態與時程差異。[交替洗髮](https://pubmed.ncbi.nlm.nih.gov/21707573/)限與 ketoconazole 單用的療程比較，不能推論混用或協同。
+
+[收件](architecture/atc3/s32-intake.json)隔離 1 組警告並另查，40 組可重播，10 組零命中，284 次命中共 265 個 PMID，4 篇已建檔。另查[九個只差一位的名稱](architecture/atc3/last-partner-s32b.json)，仍未補齊。[仿單](architecture/atc3/product-114-s32b-review.json)重試清單維持 46 席 51 個網址。另有兩個未滿三位夥伴的候選品項下載逾時，另存[原始嘗試](architecture/atc3/insert-retry-s32b.json)。已註銷複方軟膏 N004564321 的凍結登記無網址，保留登記雜湊及研究途徑，產品適用性未知，不加入重試。200 份仿單、258 項對照、25 項來源差異、33 項暫停。38 席至少三項對照，排除差異後 32 席。
+
+首行需要本機原始收件，產品查詢可離線重播。多碼查詢只驗證一次歷次資料，依首次出現順序按健保碼去重。任何代碼不符或不唯一時整批停止。AC29279329 的登記成分寫作 CLOBETASOL-17-PROPIONATE，須核對劑型與原版本。
+
+```sh
+python scripts/ddi_update.py replay-intake .cache/atc3/hits docs/architecture/atc3/s32-intake.json docs/architecture/atc3/s32-receipts.json
+python scripts/atc3_product_evidence.py lookup-many N004564321 AC56316100 BC21914100
+```

@@ -199,6 +199,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s29", ("s29", "s29b"), 37, 15),
         ("s30", ("s30", "s30b"), 33, 8),
         ("s31", ("s31", "s31b"), 33, 9),
+        ("s32", ("s32", "s32b"), 40, 10),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1317,3 +1318,36 @@ def test_s31_shared_renal_study_has_two_arms_and_only_one_publication():
     assert row["growth hormone-releasing hormone"] == ["3093909"]
     assert len(row) == 4
     assert "fentanyl" not in patch["evidence"]["HYOSCINE BUTYLBROMIDE"]["after"]
+
+
+def test_s32_histamine_challenges_distinguish_partners_and_arms():
+    report = READ(ROOT / "s32-intake.json")
+    receipts = READ(ROOT / "s32-receipts.json")
+    assert report["prior_studies"]["through"] == "20270101-s31b"
+    assert report["ready"] == {k: r["sha256"] for k, r in receipts.items()}
+    assert "s32-clobetasol-comb" not in receipts
+    assert "s32-clobetasol-regimen" in receipts
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        assert cli["replay_intake"](Path(cache) / "hits", report, receipts) == {
+            "ready": 40,
+            "zero_hits": 10,
+            "excluded": 1,
+            "replaced": 1,
+            "prior_pmids": 4,
+        }
+    patch = READ(ROOT / "progress-114-s32b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 270, "at_least_3": 247}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 157
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 226
+    assert patch["counts"]["supplement"]["after"]["at_least_3"] == 10
+    for name, partner in [
+        ("INSULIN GLARGINE", "exenatide"),
+        ("CLOBETASOL PROPIONATE", "ketoconazole"),
+    ]:
+        partners = patch["evidence"][name]["after"]
+        assert len(partners) == 2 and partner not in partners
+    row = patch["evidence"]["CHLORPHENIRAMINE MALEATE"]["after"]
+    assert row["methacholine"] == ["6354023"]
+    assert row["histamine"] == row["ranitidine hydrochloride"] == ["6179976"]
+    assert "phenylpropanolamine" in row and len(row) == 4

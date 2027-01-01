@@ -1,0 +1,32 @@
+{
+  "index_sha256": "4d9933554958b7d510748ed6dc14c2ca70da7abd16c30c19bf261005f8327143",
+  "prior_sha256": "1fdace97791c2a665f7ab61ed3f05c34df869741d8e8cca0a51ea9157501d2c3",
+  "seats": {
+    "D04A-3": {
+      "route": "unavailable",
+      "next_step": "凍結登記為已註銷 benzocaine 複方軟膏，缺仿單連結。核對原版本、註銷資訊及成分。不得套用鼻內、吸入或途徑未明的單方研究。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "D04A-3": {
+      "code": "N004564321",
+      "source_sha256s": [],
+      "studies": {
+        "6179976": {
+          "route": "intranasal",
+          "basis": "鼻內局部預處理。"
+        },
+        "6354023": {
+          "route": "inhaled",
+          "basis": "吸入後支氣管激發。"
+        },
+        "10716040": {
+          "route": "unknown",
+          "basis": "摘要未明確給藥途徑。"
+        }
+      },
+      "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb"
+    }
+  }
+}

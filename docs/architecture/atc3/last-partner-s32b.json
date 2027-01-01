@@ -1,0 +1,98 @@
+{
+  "inputs": [
+    "dc88b1ddea5405c34897f9f3476cb77d7d60432b648159f57d67c5978b4949bf",
+    "327a38557bf6d04fe4b10fffeda2905d732298ec9e167a69271a59e55c3b5a32",
+    "21a3351c4dd2eca313a9fbeb6a19543259de1d756b5de61e356aaaa719c68cb7"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s32-atomoxetine": []
+      },
+      "reason": "依鹽型查激發與拮抗交集零命中。",
+      "next_step": "追升壓試驗註冊及鹽型。",
+      "added": []
+    },
+    "CEFIXIME": {
+      "searches": {
+        "s32-cefixime": [
+          "25532741"
+        ]
+      },
+      "reason": "雙重抗生素體外協同試驗，沒有人體合用比較。",
+      "next_step": "追口服吸收干擾的對照試驗。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s32-clotrimazole": [
+          "11826162",
+          "15241346"
+        ]
+      },
+      "reason": "細胞離子通道及肥大細胞反應，不能推成受試者合用。",
+      "next_step": "追口含錠與受質的人體藥動。",
+      "added": []
+    },
+    "NEOMYCIN (SULFATE)": {
+      "searches": {
+        "s32-neomycin": [
+          "16728719",
+          "21633077"
+        ]
+      },
+      "reason": "兩篇研究細胞鈣離子訊號，沒有人體臨床終點。",
+      "next_step": "追腸道吸收及口服製劑。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s32-noscapine": [
+          "35780642",
+          "25036266"
+        ]
+      },
+      "reason": "受體與組織反應，未見可歸因的受試者合用比較。",
+      "next_step": "追咳嗽激發研究原始劑量表。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s32-pramipexole": [
+          "17578485",
+          "25663170"
+        ]
+      },
+      "reason": "domperidone 已收，L-Dopa 已有夥伴，沒有新增第三種藥。",
+      "next_step": "追 cimetidine 人體試驗原文。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s32-risdiplam": []
+      },
+      "reason": "指定激發及拮抗條件零命中。",
+      "next_step": "追受質併用藥動的臨床試驗登錄。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s32-silodosin": [
+          "21917021",
+          "21109344"
+        ]
+      },
+      "reason": "前者兩藥比較，後者對照安慰劑及 tamsulosin，未找到直接合用對照。",
+      "next_step": "追血壓、站立反應與代謝抑制。",
+      "added": []
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "searches": {
+        "s32-trazodone": []
+      },
+      "reason": "指定鹽型及拮抗反應零命中。",
+      "next_step": "追完整鹽型與合用鎮靜反應的交叉研究。",
+      "added": []
+    }
+  }
+}

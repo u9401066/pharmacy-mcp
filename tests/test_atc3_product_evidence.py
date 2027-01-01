@@ -1884,3 +1884,69 @@ def test_s31_pending_routes_require_fresh_insert():
         "severe_hypoglycemia": "different_route",
         "diagnostic_gastrointestinal_motility": "same_route",
     }
+
+
+def test_s32_pending_routes_require_fresh_insert():
+    _, index, review = M["locations"]("s32b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        raw = Path(cache).parent / "s32retry-fail.jsonl"
+        if raw.exists():
+            assert M["timeout_ledger"](raw, "s32b") == M["read"](
+                M["ROOT"] / "insert-retry-s32b.json"
+            )
+        assert M["capture"](Path(cache), "s32b") == M["read"](index)
+    ix, notes = M["extend_review"](M["read"](review), batch="s32b")
+    plan = M["retry_plan"]("s32b")
+    assert len(notes["seats"]) == 247 and len(plan) == 46
+    assert sum(len(v["captures"]) for v in ix["records"].values()) == 200
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 258
+    ledger = M["read"](M["ROOT"] / "insert-retry-s32b.json")
+    assert set(ledger["candidates"]) == {"D07A-1", "A10A-3"}
+    assert not set(ledger["candidates"]).intersection(plan)
+    key = "D04A-3"
+    row = ix["records"][key]
+    case = notes["seats"][key]
+    assert key not in plan and not case["pairs"] and not row["captures"]
+    screen = case["route_screen"]
+    assert (
+        screen["scope"] == "missing_insert_link"
+        and screen["clinical_transfer"] is False
+    )
+    assert screen["studies"]["6179976"]["route"] == "intranasal"
+    assert all(s["status"] == "unknown" for s in screen["studies"].values())
+    raw = M["read"](review)["route_screens"][key]
+    partners = M["cohort"]("s32b")[1][row["name"]]["after"]
+    for changed, receipt in [
+        (row, dict(raw, identity_sha256="0" * 64)),
+        (dict(row, permit=""), raw),
+        (dict(row, captures=[{"sha256": "x"}]), raw),
+        (dict(row, retrieval_pending={"receipt_sha256": "x"}), raw),
+    ]:
+        with pytest.raises(ValueError, match="Unbound missing insert"):
+            M["screen_routes"](changed, "unavailable", partners, receipt)
+
+
+def test_batch_lookup_replays_once_and_does_not_hide_missing_links(monkeypatch):
+    codes = ["N004564321", "AC56316100", "BC21914100"]
+    snapshots = []
+    original = M["extend_review"]
+
+    def record(*args, **kwargs):
+        if kwargs.get("batch") == M["LATEST"]:
+            snapshots.append(kwargs["batch"])
+        return original(*args, **kwargs)
+
+    monkeypatch.setitem(M["lookup_many"].__globals__, "extend_review", record)
+    rows = M["lookup_many"]([*codes, codes[0]])
+    assert snapshots == [M["LATEST"]]
+    assert list(rows) == codes
+    assert rows[codes[0]]["registry_warnings"] == ["已註銷"]
+    assert "retrieval_pending" not in rows[codes[0]]
+    assert rows[codes[1]]["route_screen"]["scope"] == "retrieval_pending"
+    assert rows[codes[2]]["sources"]
+    assert all(row["clinical_transfer"] is False for row in rows.values())
+    assert rows[codes[0]] == M["lookup"](codes[0])
+    with pytest.raises(ValueError, match="one exact"):
+        M["lookup_many"]([codes[0], "N00456432"])
+    with pytest.raises(ValueError, match="at least one"):
+        M["lookup_many"]([])

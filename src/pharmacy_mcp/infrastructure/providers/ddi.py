@@ -166,6 +166,28 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         for k in ("name_match", "partner_name_match")
     ):
         warnings.append("名稱僅依藥證成分登記與研究題名對照，仿單與產品適用性待核實。")
+    if "10716040" in pmids:
+        warnings.append("吸收速率依給藥鐘點不同，總暴露與受質鹽型待核。")
+    if "6179976" in pmids:
+        warnings.append("鼻阻力和感覺症狀分開，鼻內結果不可套用已註銷的複方軟膏。")
+    if "6354023" in pmids:
+        warnings.append(
+            "PC20 為支氣管激發終點，舊研究 PMID 149804 的 methacholine 曲線與預防收縮描述需回查。"
+        )
+    if "11156588" in pmids:
+        warnings.append(
+            "限前臂局部激發，區分風團與紅暈。封包、時程和刺激物不同不能合併。"
+        )
+    if "21707573" in pmids:
+        warnings.append("限交替使用洗髮劑的療程比較，不推論可混合或藥動改變。")
+    if pmids & {"22564116", "20150302"}:
+        warnings.append(
+            "混合注射研究顯示早期峰值受影響，血糖追蹤不足以證明相容。不可據此混合注射。"
+        )
+    if pmids & {"21138825", "29473704"}:
+        warnings.append(
+            "加藥後基礎胰島素劑量也有變動，須分開每日兩次與每週療程，不能排除低血糖。"
+        )
     if "8310710" in pmids:
         warnings.append(
             "同篇分別比較兩種合用藥。全體的腎清除率不能當成個別合用效應，未見顯著差異不能推定安全。"

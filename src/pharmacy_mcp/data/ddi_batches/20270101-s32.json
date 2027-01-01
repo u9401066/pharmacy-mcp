@@ -1,0 +1,438 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s32",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s32-chlor-cns": {
+      "query": "\"chlorpheniramine maleate\"[tiab] AND (alcohol[tiab] OR ethanol[tiab] OR sedation[tiab] OR psychomotor[tiab] OR interaction*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 25,
+      "pmids": [
+        "15315625",
+        "7911402",
+        "8765696",
+        "2879736",
+        "2945499",
+        "15673874",
+        "15845691",
+        "16845265",
+        "1977268",
+        "6129869",
+        "10716040",
+        "6102442",
+        "16671554",
+        "26361",
+        "21772100"
+      ],
+      "total": 15,
+      "warnings": []
+    },
+    "s32-chlorpheniramine": {
+      "query": "\"chlorpheniramine maleate\"[tiab] AND (histamine[tiab] OR capsaicin[tiab] OR methacholine[tiab] OR leukotriene[tiab] OR bradykinin[tiab] OR prostaglandin[tiab] OR acetylcholine[tiab] OR serotonin[tiab] OR codeine[tiab] OR nickel[tiab] OR cantharidin[tiab]) AND (induced[tiab] OR challenge[tiab] OR provocation[tiab] OR injection[tiab] OR wheal[tiab] OR flare[tiab] OR intradermal[tiab] OR itching[tiab] OR pretreatment[tiab]) AND (healthy[tiab] OR volunteer*[tiab] OR patients[tiab] OR subjects[tiab] OR placebo[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "2945499",
+        "6347231",
+        "32610841",
+        "1773908",
+        "6179976",
+        "27397",
+        "6127966",
+        "2480970",
+        "149804",
+        "2879736",
+        "6354023",
+        "8104966",
+        "2570799"
+      ],
+      "total": 13,
+      "warnings": []
+    },
+    "s32-clobetasol": {
+      "query": "\"clobetasol propionate\"[tiab] AND (histamine[tiab] OR capsaicin[tiab] OR methacholine[tiab] OR leukotriene[tiab] OR bradykinin[tiab] OR prostaglandin[tiab] OR acetylcholine[tiab] OR serotonin[tiab] OR codeine[tiab] OR nickel[tiab] OR cantharidin[tiab]) AND (induced[tiab] OR challenge[tiab] OR provocation[tiab] OR injection[tiab] OR wheal[tiab] OR flare[tiab] OR intradermal[tiab] OR itching[tiab] OR pretreatment[tiab]) AND (healthy[tiab] OR volunteer*[tiab] OR patients[tiab] OR subjects[tiab] OR placebo[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "9209888",
+        "26144851",
+        "17303041",
+        "8352953",
+        "3288268",
+        "8990503",
+        "8884147",
+        "2597634",
+        "11156588",
+        "15869544"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "s32-clobetasol-add": {
+      "query": "\"clobetasol propionate\"[tiab] AND (salicylic[tiab] OR calcipotriol[tiab] OR calcipotriene[tiab] OR tretinoin[tiab] OR tazarotene[tiab] OR tacrolimus[tiab] OR miconazole[tiab] OR antifungal*[tiab]) AND (combined[tiab] OR combination[tiab] OR adjunct*[tiab] OR monotherapy[tiab] OR alone[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 25,
+      "pmids": [
+        "36054319",
+        "12948920",
+        "28260894",
+        "36324078",
+        "9731961",
+        "12804986",
+        "17010744",
+        "18154221",
+        "30582717",
+        "19549244",
+        "17062302",
+        "37940861",
+        "29419896",
+        "27502313",
+        "21707573",
+        "10218041",
+        "12171681",
+        "19426622",
+        "27306589",
+        "12125946",
+        "25059818",
+        "9297078",
+        "38417884",
+        "24635073"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "s32-glargine-hyal": {
+      "query": "\"insulin glargine\"[tiab] AND (hyaluronidase[tiab] OR mixing[tiab] OR admixing[tiab] OR rHuPH20[tiab] OR mixed together[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "16647408",
+        "24840317",
+        "22564116"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "s32-glargine-exenatide": {
+      "query": "glargine[tiab] AND exenatide[tiab] AND (placebo[tiab] OR alone[tiab]) AND (30 weeks[tiab] OR primary[tiab] OR postprandial[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "16060703",
+        "29862621",
+        "21138825",
+        "29473704",
+        "24731672"
+      ],
+      "total": 5,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "10716040": {
+      "pmid": "10716040",
+      "title": "Time dependent pharmacokinetic interaction between phenylpropanolamine and chlorpheniramine maleate in human subjects.",
+      "year": "1999",
+      "doi": "10.1515/dmdi.1999.15.4.259",
+      "abstract_sha256": "8a187ede7e35d15daabcf5c111e3946cd40c73a0f82d9cf634f46cbd4b21db71"
+    },
+    "6179976": {
+      "pmid": "6179976",
+      "title": "Significance of H1 and H2 receptors in the human nose: rationale for topical use of combined antihistamine preparations.",
+      "year": "1982",
+      "doi": "10.1016/0091-6749(82)90044-6",
+      "abstract_sha256": "aa1501d325ef4e7c76b38d9a7ee7d844cdb4cc6b39011f27b640379d88ef1332"
+    },
+    "6354023": {
+      "pmid": "6354023",
+      "title": "The protective effect of inhaled chlorpheniramine and atropine on bronchoconstriction stimulated by airway cooling.",
+      "year": "1983",
+      "doi": "10.1164/arrd.1983.128.4.611",
+      "abstract_sha256": "9f506084384be373d44f7ac79ead3e1fba36fea7d46b6aa67fc831cb2d49e6ea"
+    },
+    "11156588": {
+      "pmid": "11156588",
+      "title": "Inhibition by glucocorticoids of the mast cell-dependent weal and flare response in human skin in vivo.",
+      "year": "2001",
+      "doi": "10.1038/sj.bjp.0703789",
+      "abstract_sha256": "57abaef1466136967810c4cf936321dba7066e56fd0f50d09cf68c70f1ae1516",
+      "pmcid": "PMC1572547"
+    },
+    "21707573": {
+      "pmid": "21707573",
+      "title": "Efficacious and safe management of moderate to severe scalp seborrhoeic dermatitis using clobetasol propionate shampoo 0·05% combined with ketoconazole shampoo 2%: a randomized, controlled study.",
+      "year": "2011",
+      "doi": "10.1111/j.1365-2133.2011.10269.x",
+      "abstract_sha256": "3d8a550c2809ac27df9debb496293878745e6fa522c6ac12c88dc6e98b71c24d"
+    },
+    "22564116": {
+      "pmid": "22564116",
+      "title": "A 12-wk follow-up study to evaluate the effects of mixing insulin lispro and insulin glargine in young individuals with type 1 diabetes.",
+      "year": "2012",
+      "doi": "10.1111/j.1399-5448.2012.00867.x",
+      "abstract_sha256": "e72cdc269b44853aaf31c05c0a659467769a9f4e33f0a512799ecff22b073236"
+    },
+    "21138825": {
+      "pmid": "21138825",
+      "title": "Use of twice-daily exenatide in Basal insulin-treated patients with type 2 diabetes: a randomized, controlled trial.",
+      "year": "2011",
+      "doi": "10.7326/0003-4819-154-2-201101180-00300",
+      "abstract_sha256": "e54e4819d4aca51a82a79a435bd2ea90f50ae311090e76b291611d6f22513318"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "chlorpheniramine maleate",
+        "phenylpropanolamine"
+      ],
+      "searches": [
+        "s32-chlor-cns"
+      ],
+      "findings": [
+        {
+          "pmid": "10716040",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "time-dependent change in phenylpropanolamine absorption rate",
+          "direction": "mixed",
+          "observation": "健康志願者隨機 4×4 拉丁方交叉，洗除期十天。血清原形藥測定顯示 22 時合用吸收速率較單用低（P<0.05），10 時未見相同改變。胃腸作用的晝夜差異僅屬假說。未明樣本數、鹽型及效應量，不能推論整體暴露下降。",
+          "pathways": [],
+          "measurements": {
+            "washout_days": 10.0,
+            "night_hour": 22.0,
+            "morning_hour": 10.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "chlorpheniramine maleate",
+        "histamine"
+      ],
+      "searches": [
+        "s32-chlorpheniramine"
+      ],
+      "findings": [
+        {
+          "pmid": "6179976",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "histamine provoked rise in nasal resistance after local H1 blockade",
+          "direction": "decreased",
+          "observation": "25 名健康者鼻腔局部預處理，chlorpheniramine maleate 單用抑制 histamine 引起的鼻阻力上升 22%（P<0.05）。H1 阻斷也減少搔癢感、噴嚏與分泌，這些症狀不能套用鼻阻力的百分比。",
+          "pathways": [],
+          "measurements": {
+            "n": 25.0,
+            "h1_inhibition_pct": 22.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ranitidine hydrochloride",
+        "chlorpheniramine maleate"
+      ],
+      "searches": [
+        "s32-chlorpheniramine"
+      ],
+      "findings": [
+        {
+          "pmid": "6179976",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "nasal resistance inhibition with combined H1 and H2 sprays during histamine provocation",
+          "direction": "increased",
+          "observation": "25 名健康者以 histamine 鼻腔激發，兩種噴劑合用抑制鼻阻力增幅 52%，高於 chlorpheniramine maleate 單用 22%（合用對 H1 單用 P<0.05）。ranitidine hydrochloride 單用 29%，未改善搔癢感、噴嚏及分泌，不能推定其他症狀也有加成。",
+          "pathways": [],
+          "measurements": {
+            "n": 25.0,
+            "combined_pct": 52.0,
+            "h1_pct": 22.0,
+            "h2_pct": 29.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "chlorpheniramine maleate",
+        "methacholine"
+      ],
+      "searches": [
+        "s32-chlorpheniramine"
+      ],
+      "findings": [
+        {
+          "pmid": "6354023",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "methacholine provocation concentration for a twenty percent fall in FEV1",
+          "direction": "increased",
+          "observation": "8 名氣喘受試者研究，chlorpheniramine maleate 吸入方案 18 mg。另行支氣管激發時平均 methacholine PC20 升至 1.85 倍。摘要截短，未分列激發試驗劑量或顯著性。PMID 149804 對預防收縮及曲線未顯著改變並列，須核原表。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 8.0,
+            "protocol_mg": 18.0,
+            "pc20_fold": 1.85
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clobetasol propionate",
+        "codeine"
+      ],
+      "searches": [
+        "s32-clobetasol"
+      ],
+      "findings": [
+        {
+          "pmid": "11156588",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "weal and flare area after intradermal codeine on treated forearm",
+          "direction": "decreased",
+          "observation": "健康志願者以對側前臂為對照，0.05% clobetasol propionate 後皮內注射 codeine 20 μL（0.3 mM）。24 小時組 6 人無顯著效果，每日處理 21 天組 10 人風團與紅暈面積分別減少 59% 和 58%（均 P=0.006），肥大細胞數降 47%。僅局部激發，不能推論口服鎮痛。",
+          "pathways": [],
+          "measurements": {
+            "short_n": 6.0,
+            "long_n": 10.0,
+            "long_days": 21.0,
+            "codeine_ul": 20.0,
+            "codeine_mm": 0.3,
+            "weal_reduction_pct": 59.0,
+            "flare_reduction_pct": 58.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clobetasol propionate",
+        "histamine"
+      ],
+      "searches": [
+        "s32-clobetasol"
+      ],
+      "findings": [
+        {
+          "pmid": "11156588",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "weal and flare after intradermal histamine on treated forearm",
+          "direction": "mixed",
+          "observation": "健康者前臂對側比較，皮內 histamine 20 μL（1 μM）測血管反應。0.05% clobetasol propionate 每日處理 21 天組 10 人風團受抑制（P=0.019），紅暈未顯著受抑制。24 小時組 6 人未見顯著效果。不能沿用同篇 codeine 的反應百分比。",
+          "pathways": [],
+          "measurements": {
+            "short_n": 6.0,
+            "long_n": 10.0,
+            "long_days": 21.0,
+            "histamine_ul": 20.0,
+            "histamine_um": 1.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clobetasol propionate",
+        "ketoconazole"
+      ],
+      "searches": [
+        "s32-clobetasol-add"
+      ],
+      "findings": [
+        {
+          "pmid": "21707573",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "change in disease severity during alternating shampoo treatment versus ketoconazole alone",
+          "direction": "decreased",
+          "observation": "中重度頭皮脂漏性皮膚炎隨機試驗，評估者盲法。每週兩次 2% ketoconazole 洗髮劑加上交替使用每週兩次或四次 0.05% clobetasol propionate，四週時各徵象較單用 ketoconazole 改善（P<0.05）。摘要未列人數及幅度。限交替療程，不能推論混用、藥動或協同。",
+          "pathways": [],
+          "measurements": {
+            "weeks": 4.0,
+            "ketoconazole_pct": 2.0,
+            "ketoconazole_weekly": 2.0,
+            "clobetasol_pct": 0.05,
+            "low_weekly": 2.0,
+            "high_weekly": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "insulin glargine",
+        "insulin lispro"
+      ],
+      "searches": [
+        "s32-glargine-hyal"
+      ],
+      "findings": [
+        {
+          "pmid": "22564116",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "serum lispro peak with mixed versus separate subcutaneous injections",
+          "direction": "decreased",
+          "observation": "10 名第一型糖尿病受試者比較分開皮下注射與混合注射。混合後 insulin lispro Cmax 由 29.4 降至 13.7 μU/mL（P=0.03），Tmax 和 0–240 分鐘 AUC 未見改變。12 週血糖指標與基線相似，不能推定混合相容、安全或可操作。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "separate_peak": 29.4,
+            "mixed_peak": 13.7,
+            "auc_end_min": 240.0,
+            "followup_weeks": 12.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "exenatide",
+        "insulin glargine"
+      ],
+      "searches": [
+        "s32-glargine-exenatide"
+      ],
+      "findings": [
+        {
+          "pmid": "21138825",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "HbA1c and insulin dose changes with twice daily exenatide on basal glargine versus placebo",
+          "direction": "decreased",
+          "observation": "第二型糖尿病多中心隨機盲法試驗，基礎 insulin glargine 治療可伴 metformin 或 pioglitazone。每日兩次加用 exenatide 138 人對安慰劑 123 人，30 週 HbA1c 變化組間差 −0.69 個百分點（95% CI −0.93 至 −0.46，P<0.001）。胰島素平均日劑量分別增加 13 和 20 U，不良事件停藥 13 對 1 人。背景藥、劑量變動與退出差異限制歸因。",
+          "pathways": [],
+          "measurements": {
+            "active_n": 138.0,
+            "control_n": 123.0,
+            "weeks": 30.0,
+            "difference_pp": -0.69,
+            "ci_low": -0.93,
+            "ci_high": -0.46,
+            "active_increase_u": 13.0,
+            "control_increase_u": 20.0,
+            "active_ae_exit": 13.0,
+            "control_ae_exit": 1.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

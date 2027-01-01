@@ -12,7 +12,9 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-最新圖譜 20270101-s31b，證據 2027.1.1.9。由 .cache/atc3/s31bresult.json、s31baudit.json 與產品 s31b 接續。246/459，距 414 差 168 席。使用 intake --through 20270101-s31b --study-details，已提交的收件用 replay-intake。九個差一位的名稱仍待查。追 pramipexole 與 cimetidine 的人體原始資料，勿引用轉運細胞研究作臨床試驗。46 席 51 個網址待重試。詳見[交班與重播](../docs/atc3.md#s31b)。
+最新圖譜 20270101-s32b，證據 2027.1.1.10。由 .cache/atc3/s32bresult.json、s32baudit.json 與產品 s32b 接續。247/459，距 414 差 167 席。使用 intake --through 20270101-s32b --study-details 及 replay-intake。追九個差一名稱、PMID 149804 激發曲線、23043164 各胰島素分臂數值與 20504899 分開注射對照。46 席 51 個網址待重試。可用 lookup-many 共用一輪重播。N004564321 無仿單連結，留在缺證清單，勿作逾時重試。詳見[交班與重播](../docs/atc3.md#s32b)。
+
+前期圖譜 20270101-s31b，證據 2027.1.1.9。由 .cache/atc3/s31bresult.json、s31baudit.json 與產品 s31b 接續。246/459，距 414 差 168 席。使用 intake --through 20270101-s31b --study-details，已提交的收件用 replay-intake。九個差一位的名稱仍待查。追 pramipexole 與 cimetidine 的人體原始資料，勿引用轉運細胞研究作臨床試驗。46 席 51 個網址待重試。詳見[交班與重播](../docs/atc3.md#s31b)。
 
 前期圖譜 20270101-s30b，證據 2027.1.1.8。由 .cache/atc3/s30bresult.json、s30baudit.json 與產品 s30b 接續。244/459，距 414 差 170 席。使用 intake --through 20270101-s30b --study-details，已提交的收件用 replay-intake。九個差一位的名稱仍待查。激發試驗須區分刺激前後、疾病恢復與治療。44 席 48 個網址待重試。詳見[交班與重播](../docs/atc3.md#s30b)。
 

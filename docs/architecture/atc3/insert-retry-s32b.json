@@ -1,0 +1,31 @@
+{
+  "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+  "attempts": {
+    "D07A-1": {
+      "key": "D07A-1",
+      "code": "AC29279329",
+      "permit": "衛署藥製字第029279號",
+      "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第029279號",
+      "observed": "2027-01-01T02:21:27.097258+00:00",
+      "exit_code": 28,
+      "bytes": 0,
+      "reason": "timeout_no_response",
+      "receipt_sha256": "15e6671b949c88d1d520bf5222f1485622d6626444e6bd974d674c8b898011ca"
+    },
+    "A10A-3": {
+      "key": "A10A-3",
+      "code": "KC01011272",
+      "permit": "衛部菌疫輸字第001011號",
+      "source": "https://mcp.fda.gov.tw/exportpdf/衛部菌疫輸字第001011號",
+      "observed": "2027-01-01T02:23:03.587740+00:00",
+      "exit_code": 28,
+      "bytes": 0,
+      "reason": "timeout_no_response",
+      "receipt_sha256": "f0271d10be8ab3e69bda56e79c33a9d472e8170b08a998a7cdb681efa86809ed"
+    }
+  },
+  "candidates": [
+    "A10A-3",
+    "D07A-1"
+  ]
+}

@@ -37,14 +37,16 @@ def test_gap_replay_preserves_the_original_and_label_denominators():
 
 
 def test_radionuclide_letter_required_and_six_digit_keys_are_not_padded():
-    row = PRODUCT["lookup"]("BR00091223")
+    batch = PRODUCT["lookup_many"](["BR00091223", "X000214545"])
+    row = batch["BR00091223"]
+    assert row["registry_follow_up"] == PRODUCT["registry_follow_up"]("BR00091223")
     assert row["registry_follow_up"]["direct_permits"] == ["衛部藥輸字第R00091號"]
     assert row["registry_follow_up"]["status"] == "unique_customs"
     assert row["clinical_transfer"] is False and row["approved_label_version"] is None
     assert M["CUSTOMS"].fullmatch("DHA052R0009101")[1] == "52R00091"
     for value in ["DHA052R0009101X", "DHA052r0009101", "DHA000021401"]:
         assert not M["CUSTOMS"].fullmatch(value)
-    uid = PRODUCT["lookup"]("X000214545")["registry_follow_up"]
+    uid = batch["X000214545"]["registry_follow_up"]
     assert uid["status"] == "no_match" and uid["locator"] is None
     assert not uid["label_review"]
     for direct, titles, flags, status in [

@@ -1,0 +1,342 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s32b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s32-chlorpheniramine": {
+      "query": "\"chlorpheniramine maleate\"[tiab] AND (histamine[tiab] OR capsaicin[tiab] OR methacholine[tiab] OR leukotriene[tiab] OR bradykinin[tiab] OR prostaglandin[tiab] OR acetylcholine[tiab] OR serotonin[tiab] OR codeine[tiab] OR nickel[tiab] OR cantharidin[tiab]) AND (induced[tiab] OR challenge[tiab] OR provocation[tiab] OR injection[tiab] OR wheal[tiab] OR flare[tiab] OR intradermal[tiab] OR itching[tiab] OR pretreatment[tiab]) AND (healthy[tiab] OR volunteer*[tiab] OR patients[tiab] OR subjects[tiab] OR placebo[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "2945499",
+        "6347231",
+        "32610841",
+        "1773908",
+        "6179976",
+        "27397",
+        "6127966",
+        "2480970",
+        "149804",
+        "2879736",
+        "6354023",
+        "8104966",
+        "2570799"
+      ],
+      "total": 13,
+      "warnings": []
+    },
+    "s32-clobetasol": {
+      "query": "\"clobetasol propionate\"[tiab] AND (histamine[tiab] OR capsaicin[tiab] OR methacholine[tiab] OR leukotriene[tiab] OR bradykinin[tiab] OR prostaglandin[tiab] OR acetylcholine[tiab] OR serotonin[tiab] OR codeine[tiab] OR nickel[tiab] OR cantharidin[tiab]) AND (induced[tiab] OR challenge[tiab] OR provocation[tiab] OR injection[tiab] OR wheal[tiab] OR flare[tiab] OR intradermal[tiab] OR itching[tiab] OR pretreatment[tiab]) AND (healthy[tiab] OR volunteer*[tiab] OR patients[tiab] OR subjects[tiab] OR placebo[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 20,
+      "pmids": [
+        "9209888",
+        "26144851",
+        "17303041",
+        "8352953",
+        "3288268",
+        "8990503",
+        "8884147",
+        "2597634",
+        "11156588",
+        "15869544"
+      ],
+      "total": 10,
+      "warnings": []
+    },
+    "s32-glargine-mix": {
+      "query": "glargine[tiab] AND (lispro[tiab] OR aspart[tiab]) AND (mixing[tiab] OR admixture[tiab] OR admixed[tiab] OR simultaneous[tiab] OR separate injections[tiab] OR attenuation[tiab] OR pharmacokinetics[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "38379002",
+        "28394405",
+        "19761358",
+        "37011023",
+        "21951784",
+        "23256473",
+        "19487640",
+        "30298989",
+        "37735841",
+        "38420944",
+        "39665530",
+        "20150302",
+        "30828929",
+        "16596358",
+        "22564116",
+        "11118018",
+        "35390172",
+        "16915795",
+        "39930590",
+        "39982761",
+        "22250030",
+        "33277949",
+        "40211481"
+      ],
+      "total": 23,
+      "warnings": []
+    },
+    "s32-glargine-exenatide": {
+      "query": "glargine[tiab] AND exenatide[tiab] AND (placebo[tiab] OR alone[tiab]) AND (30 weeks[tiab] OR primary[tiab] OR postprandial[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "16060703",
+        "29862621",
+        "21138825",
+        "29473704",
+        "24731672"
+      ],
+      "total": 5,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "6354023": {
+      "pmid": "6354023",
+      "title": "The protective effect of inhaled chlorpheniramine and atropine on bronchoconstriction stimulated by airway cooling.",
+      "year": "1983",
+      "doi": "10.1164/arrd.1983.128.4.611",
+      "abstract_sha256": "9f506084384be373d44f7ac79ead3e1fba36fea7d46b6aa67fc831cb2d49e6ea"
+    },
+    "8884147": {
+      "pmid": "8884147",
+      "title": "Tachyphylaxis to histamine-induced wheal suppression by topical 0.05% clobetasol propionate in normal versus croton oil-induced dermatitic skin.",
+      "year": "1996",
+      "doi": "10.1159/000246225",
+      "abstract_sha256": "2c446eaee65325d5e75df4a8daaa7093005bb97c4b7c0649a54418603e4ff8e2"
+    },
+    "20150302": {
+      "pmid": "20150302",
+      "title": "Early pharmacokinetic and pharmacodynamic effects of mixing lispro with glargine insulin: results of glucose clamp studies in youth with type 1 diabetes.",
+      "year": "2010",
+      "doi": "10.2337/dc09-2118",
+      "abstract_sha256": "516788ca0a76911b943075af20a03143103f68b342a5259c506d80670417220c",
+      "pmcid": "PMC2858163"
+    },
+    "29473704": {
+      "pmid": "29473704",
+      "title": "Effect of exenatide QW or placebo, both added to titrated insulin glargine, in uncontrolled type 2 diabetes: The DURATION-7 randomized study.",
+      "year": "2018",
+      "doi": "10.1111/dom.13266",
+      "abstract_sha256": "73bcaccfc73afb5ce9623e04ff52a16510cbc24fbd33eb64c39cb7b49d679afe",
+      "pmcid": "PMC6032936"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "chlorpheniramine maleate",
+        "histamine"
+      ],
+      "searches": [
+        "s32-chlorpheniramine"
+      ],
+      "findings": [
+        {
+          "pmid": "6354023",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "histamine PC20 after inhaled antihistamine in asthma",
+          "direction": "increased",
+          "observation": "8 名氣喘受試者研究，吸入 chlorpheniramine maleate，另行激發的 histamine 平均 PC20 升至 14.2 倍。限 FEV1 下降 20% 的濃度，不能換算鼻阻力。摘要截短，未明激發分組人數。",
+          "pathways": [],
+          "measurements": {
+            "study_n": 8.0,
+            "pc20_fold": 14.2
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "clobetasol propionate",
+        "histamine"
+      ],
+      "searches": [
+        "s32-clobetasol"
+      ],
+      "findings": [
+        {
+          "pmid": "8884147",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "time course of histamine weal volume under daily topical occlusion",
+          "direction": "mixed",
+          "observation": "10 人比較每日封包 0.05% clobetasol propionate 與載劑。組織胺風團體積抑制從第 2 天出現，誘發皮膚炎處與正常皮膚分別在第 4、6 天最強，第 12、14 天回到對照。封包、皮膚狀態與體積測量不同，保留和第 21 天研究的差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "onset_day": 2.0,
+            "dermatitis_peak_day": 4.0,
+            "normal_peak_day": 6.0,
+            "dermatitis_return_day": 12.0,
+            "normal_return_day": 14.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "insulin glargine",
+        "insulin lispro"
+      ],
+      "searches": [
+        "s32-glargine-mix"
+      ],
+      "findings": [
+        {
+          "pmid": "20150302",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "glucose infusion rate during euglycemic clamp with mixed versus separate injections",
+          "direction": "mixed",
+          "observation": "11 名第一型糖尿病青少年以隨機次序做兩次正常血糖鉗夾。混合相對分開注射的葡萄糖輸注率在 60–190 分較低、270–300 分較高，峰值 3.9 對 7.1（P=0.03，摘要未標單位），達峰 209 對 116 分（P=0.004）。不同時窗不可互抵，研究記載廠商警告，不能作為混合給藥依據。",
+          "pathways": [],
+          "measurements": {
+            "n": 11.0,
+            "mixed_peak": 3.9,
+            "separate_peak": 7.1,
+            "mixed_min": 209.0,
+            "separate_min": 116.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "exenatide",
+        "insulin glargine"
+      ],
+      "searches": [
+        "s32-glargine-exenatide"
+      ],
+      "findings": [
+        {
+          "pmid": "29473704",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "HbA1c and daily basal insulin changes with weekly exenatide versus placebo",
+          "direction": "decreased",
+          "observation": "第二型糖尿病 464 人隨機試驗，每週加用 exenatide 對安慰劑，28 週 HbA1c 最小平方法平均變化組間差 −0.73 個百分點（95% CI −0.93 至 −0.53，P<0.001）。每日 insulin glargine 增量 2 對 4 單位，低血糖 29.7% 對 29.0%。不合併每日兩次試驗，不推論無低血糖風險。",
+          "pathways": [],
+          "measurements": {
+            "n": 464.0,
+            "weeks": 28.0,
+            "difference_pp": -0.73,
+            "ci_low": -0.93,
+            "ci_high": -0.53,
+            "active_increase_u": 2.0,
+            "control_increase_u": 4.0,
+            "active_hypo_pct": 29.7,
+            "control_hypo_pct": 29.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "chlorpheniramine maleate",
+        "phenylpropanolamine"
+      ],
+      "pmid": "10716040",
+      "endpoint": "time-dependent change in phenylpropanolamine absorption rate",
+      "locator": "abstract",
+      "source_sha256": "8a187ede7e35d15daabcf5c111e3946cd40c73a0f82d9cf634f46cbd4b21db71",
+      "index_drug": "phenylpropanolamine",
+      "measured_entity": "parent",
+      "population": "健康志願者交叉試驗",
+      "limits": "原形藥的吸收速率，分開兩個給藥鐘點。未明受質鹽型及總暴露。"
+    },
+    {
+      "pair": [
+        "chlorpheniramine maleate",
+        "histamine"
+      ],
+      "pmid": "6179976",
+      "endpoint": "histamine provoked rise in nasal resistance after local H1 blockade",
+      "locator": "abstract",
+      "source_sha256": "aa1501d325ef4e7c76b38d9a7ee7d844cdb4cc6b39011f27b640379d88ef1332",
+      "index_drug": "histamine",
+      "measured_entity": "physiologic_response",
+      "population": "25 名健康者",
+      "limits": "限鼻腔激發的鼻阻力反應，不能用在外用軟膏。"
+    },
+    {
+      "pair": [
+        "chlorpheniramine maleate",
+        "ranitidine hydrochloride"
+      ],
+      "pmid": "6179976",
+      "endpoint": "nasal resistance inhibition with combined H1 and H2 sprays during histamine provocation",
+      "locator": "abstract",
+      "source_sha256": "aa1501d325ef4e7c76b38d9a7ee7d844cdb4cc6b39011f27b640379d88ef1332",
+      "index_drug": "chlorpheniramine maleate",
+      "measured_entity": "physiologic_response",
+      "documented_background": [
+        "histamine"
+      ],
+      "population": "25 名健康者",
+      "limits": "比較兩噴劑和 H1 噴劑單用，限鼻阻力反應。"
+    },
+    {
+      "pair": [
+        "chlorpheniramine maleate",
+        "methacholine"
+      ],
+      "pmid": "6354023",
+      "endpoint": "methacholine provocation concentration for a twenty percent fall in FEV1",
+      "locator": "abstract",
+      "source_sha256": "9f506084384be373d44f7ac79ead3e1fba36fea7d46b6aa67fc831cb2d49e6ea",
+      "index_drug": "methacholine",
+      "measured_entity": "physiologic_response",
+      "population": "氣喘受試者研究 8 人",
+      "limits": "摘要截短，未明顯著性，舊研究是否同一終點待核。"
+    },
+    {
+      "pair": [
+        "clobetasol propionate",
+        "codeine"
+      ],
+      "pmid": "11156588",
+      "endpoint": "weal and flare area after intradermal codeine on treated forearm",
+      "locator": "abstract",
+      "source_sha256": "57abaef1466136967810c4cf936321dba7066e56fd0f50d09cf68c70f1ae1516",
+      "index_drug": "codeine",
+      "measured_entity": "physiologic_response",
+      "population": "健康志願者 24 小時組 6 人及 21 天組 10 人",
+      "limits": "限前臂皮內刺激，分開風團與紅暈。"
+    },
+    {
+      "pair": [
+        "clobetasol propionate",
+        "histamine"
+      ],
+      "pmid": "11156588",
+      "endpoint": "weal and flare after intradermal histamine on treated forearm",
+      "locator": "abstract",
+      "source_sha256": "57abaef1466136967810c4cf936321dba7066e56fd0f50d09cf68c70f1ae1516",
+      "index_drug": "histamine",
+      "measured_entity": "physiologic_response",
+      "population": "健康志願者 24 小時組 6 人及 21 天組 10 人",
+      "limits": "分開風團與紅暈，不能套用同一篇 codeine 的降幅。"
+    },
+    {
+      "pair": [
+        "insulin glargine",
+        "insulin lispro"
+      ],
+      "pmid": "22564116",
+      "endpoint": "serum lispro peak with mixed versus separate subcutaneous injections",
+      "locator": "abstract",
+      "source_sha256": "e72cdc269b44853aaf31c05c0a659467769a9f4e33f0a512799ecff22b073236",
+      "index_drug": "insulin lispro",
+      "measured_entity": "parent",
+      "population": "第一型糖尿病 10 人",
+      "limits": "實驗性混合與分開注射比較，限 lispro 血清峰值。不可解讀為相容或建議混合。"
+    }
+  ]
+}

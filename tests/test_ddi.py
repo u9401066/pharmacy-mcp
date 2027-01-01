@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s31b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s32b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1015 and result["counts"] == {"endpoint": 8, "signal": 36}
+    assert result["pairs"] == 1024 and result["counts"] == {"endpoint": 8, "signal": 36}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2650,4 +2650,45 @@ async def test_s31_probe_number_and_renal_arms_remain_separate():
     assert lookup("hyoscine", partner="esmolol")["resolution"] == "unknown"
     assert (
         lookup("hyoscine butylbromide", partner="fentanyl")["resolution"] == "unknown"
+    )
+
+
+@pytest.mark.asyncio
+async def test_s32_endpoints_keep_study_route_and_formulation_limits():
+    h = PharmacyHarness()
+    for q, p, pmids, warning in [
+        (
+            "insulin glargine",
+            "insulin lispro",
+            {"22564116", "20150302"},
+            "不可據此混合注射",
+        ),
+        ("insulin glargine", "exenatide", {"21138825", "29473704"}, "基礎胰島素劑量"),
+        ("chlorpheniramine maleate", "methacholine", {"6354023"}, "149804"),
+        ("histamine", "chlorpheniramine maleate", {"6179976", "6354023"}, "鼻阻力"),
+        ("clobetasol propionate", "histamine", {"11156588", "8884147"}, "風團"),
+        ("clobetasol propionate", "ketoconazole", {"21707573"}, "交替"),
+    ]:
+        result = await h.query(q, intent="interaction", context={"partner": p})
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == pmids
+        assert any(warning in w for w in result.warnings)
+        if p in {"exenatide", "ketoconazole"}:
+            assert page["resolution"] == "add_on_only"
+            assert all(
+                c.get("joint_response") and "affected" not in c for c in page["claims"]
+            )
+        if "6354023" in pmids:
+            study = next(
+                x for x in page["claims"][0]["studies"] if x["pmid"] == "6354023"
+            )
+            assert study["measurements"]["pc20_fold"] == (
+                1.85 if p == "methacholine" else 14.2
+            )
+    assert lookup("clobetasol", partner="codeine")["resolution"] == "unknown"
+    assert (
+        lookup("chlorpheniramine maleate", partner="phenylpropanolamine hcl")[
+            "resolution"
+        ]
+        == "unknown"
     )

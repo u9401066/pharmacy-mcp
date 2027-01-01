@@ -59,8 +59,9 @@ PREVIOUS = {
     "s29b": "s28b",
     "s30b": "s29b",
     "s31b": "s30b",
+    "s32b": "s31b",
 }
-LATEST = "s31b"
+LATEST = "s32b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -72,6 +73,7 @@ CAPTURE_DATES = {
     "s29b": "20270101",
     "s30b": "20270101",
     "s31b": "20270101",
+    "s32b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -289,6 +291,7 @@ def changed_products(seats, studies, batch):
 # A timeout is an observation about transport only. Replay the original
 # attempt even if a later batch has retrieved the same permit successfully.
 RETRY_LOGS = {
+    "s32b": "4866246890ce81e6f04e96a43960a87acef21a183921cbf40e1f360f3e7c2322",
     "s31b": "309f3c01f9c4ac959560bf1f93da171e65063004a4574508d2c75975b8347733",
     "s30b": "cd986470887fb7c0c3b16bc1b24abc781dac45f1f9330083664d36952e33ed51",
     "s29b": "004ec908eac9d25e5e268e06eaa03f5e1add3f1ea18c67d93ca8e2eb187138cf",
@@ -1023,6 +1026,21 @@ def screen_routes(row, product_route, partners, screen):
     # Earlier screens bound a single insert. Bind every version for multi-file products.
     bound = screen.get("source_sha256s", [screen.get("source_sha256")])
     pending = row.get("retrieval_pending")
+    missing = product_route == "unavailable"
+    if missing:
+        identity = ROOT / "identity-114.json"
+        exemplar = read(identity)["exemplars"][row["code"]]
+        if (
+            pending
+            or captures
+            or exemplar.get("inserts") != []
+            or (row["permit"], row["form"]) != (exemplar["permit"], exemplar["form"])
+            or set(screen) != {"code", "studies", "source_sha256s", "identity_sha256"}
+            or screen["identity_sha256"] != SHA(identity)
+        ):
+            raise ValueError("Unbound missing insert")
+    elif "identity_sha256" in screen:
+        raise ValueError("Unexpected missing insert evidence")
     if pending and (
         captures
         or product_route != "pending"
@@ -1032,7 +1050,11 @@ def screen_routes(row, product_route, partners, screen):
         raise ValueError("Invalid pending route screen")
     if (
         not row.get("permit")
-        or (not pending and (forms.get(row["form"]) != product_route or not captures))
+        or (
+            not pending
+            and not missing
+            and (forms.get(row["form"]) != product_route or not captures)
+        )
         or screen.get("code") != row["code"]
         or hashes != bound
         or ("source_sha256" in screen and "source_sha256s" in screen)
@@ -1132,7 +1154,7 @@ def screen_routes(row, product_route, partners, screen):
             **item,
             "partners": sorted(k for k, ids in partners.items() if pid in ids),
             "status": "unknown"
-            if pending or route == "unknown"
+            if pending or missing or route == "unknown"
             else "mixed_routes"
             if route == "oral_and_intravenous"
             and allowed.intersection({"oral", "intravenous"})
@@ -1166,7 +1188,16 @@ def screen_routes(row, product_route, partners, screen):
         ),
         "product_route": product_route,
         "studies": out,
-        "scope": "retrieval_pending" if pending else "route_only",
+        "scope": "missing_insert_link"
+        if missing
+        else "retrieval_pending"
+        if pending
+        else "route_only",
+        **(
+            {"clinical_transfer": False, "identity_sha256": screen["identity_sha256"]}
+            if missing
+            else {}
+        ),
         **({"product_routes": sorted(allowed)} if len(allowed) > 1 else {}),
     }
 
@@ -1331,6 +1362,7 @@ def extend_review(document, cache=None, batch="r2"):
                 or case["route"]
                 not in (
                     "pending",
+                    "unavailable",
                     "topical",
                     "oral",
                     "injection",
@@ -1624,7 +1656,7 @@ def withheld_access(name, review):
     return result
 
 
-def registry_follow_up(code):
+def _registry_review():
     """Return only a separate, version-bound authority review for a frozen gap."""
     path = ROOT / "registry-114-s13b.json"
     document = read(path)
@@ -1641,6 +1673,15 @@ def registry_follow_up(code):
         or labels["records"].keys() != notes["notes"].keys()
     ):
         raise ValueError("Unbound registry follow-up")
+    return document, notes
+
+
+def registry_follow_up(code):
+    return _registry_follow_up(code, *_registry_review())
+
+
+def _registry_follow_up(code, document, notes):
+    labels = document["labels"]
     row = document["records"].get(code)
     if not row:
         return None
@@ -1736,10 +1777,31 @@ def retry_plan(batch=LATEST):
 
 
 def lookup(code):
+    return lookup_many([code])[code]
+
+
+def lookup_many(codes):
+    """Validate the frozen chain once per request. Never reuse a previous run."""
+    requested = dict.fromkeys(codes)
+    if not requested:
+        raise ValueError("Expected at least one NHI code")
     index, notes = extend_review(read(locations(LATEST)[2]), batch=LATEST)
+    exemplars = read(ROOT / "identity-114.json")["exemplars"]
+    registry = _registry_review()
+    matches = {code: [] for code in requested}
+    for seat, row in index["records"].items():
+        if row["code"] in matches:
+            matches[row["code"]].append(seat)
+    return {
+        code: _product_result(
+            code, seats, index, notes, exemplars, _registry_follow_up(code, *registry)
+        )
+        for code, seats in matches.items()
+    }
+
+
+def _product_result(code, matches, index, notes, exemplars, registry):
     records = index["records"]
-    matches = [k for k, v in records.items() if v["code"] == code]
-    registry = registry_follow_up(code)
     if not matches and registry:
         return {
             "code": code,
@@ -1763,11 +1825,9 @@ def lookup(code):
         "identity": item["identity"],
         "name_screen": compare_names(
             {"name": item["name"], "example_code": code},
-            read(ROOT / "identity-114.json")["exemplars"][code],
+            exemplars[code],
         ),
-        "registry_warnings": read(ROOT / "identity-114.json")["exemplars"][code].get(
-            "cancelled", []
-        ),
+        "registry_warnings": exemplars[code].get("cancelled", []),
         "study_urls": {
             partner: f"https://pubmed.ncbi.nlm.nih.gov/{link['pmid']}/"
             for partner, link in review["pairs"].items()
@@ -1824,6 +1884,9 @@ if __name__ == "__main__":
     ledger.add_argument("--batch", choices=PREVIOUS.keys(), required=True)
     query = sub.add_parser("lookup")
     query.add_argument("code")
+    sub.add_parser(
+        "lookup-many", help="Review exact NHI codes in one snapshot"
+    ).add_argument("codes", nargs="+")
     sub.add_parser("names")
     sub.add_parser("retry-plan").add_argument(
         "--batch", choices=BATCHES, default=LATEST
@@ -1839,9 +1902,12 @@ if __name__ == "__main__":
         print(json.dumps(name_audit(), ensure_ascii=False, indent=2))
     elif args.mode == "retry-plan":
         print(json.dumps(retry_plan(args.batch), ensure_ascii=False, indent=2))
-    elif args.mode == "lookup":
+    elif args.mode in {"lookup", "lookup-many"}:
         try:
-            print(json.dumps(lookup(args.code), ensure_ascii=False))
+            result = (
+                lookup(args.code) if args.mode == "lookup" else lookup_many(args.codes)
+            )
+            print(json.dumps(result, ensure_ascii=False))
         except ValueError as exc:
             parser.error(str(exc))
     else:
