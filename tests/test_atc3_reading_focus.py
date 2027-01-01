@@ -160,3 +160,48 @@ def test_s53_focus_and_stops_are_bound_to_archived_versions():
                 row.pop("observed")
                 row.pop("xml_observed", None)
         assert replay == linked
+
+
+def test_s93_candidate_ceiling_counts_slots_not_reports():
+    saved = read("s93-focus.json")
+    assert not saved["credit"] and not saved["clinical_transfer"]
+    assert saved["gap"] == {
+        "seats": 459,
+        "covered": 300,
+        "threshold": 414,
+        "still_needed": 114,
+        "by_shortfall": {
+            "1": {"slots": 12, "no_candidate": 2},
+            "2": {"slots": 10, "no_candidate": 1},
+            "3": {"slots": 137, "no_candidate": 85},
+        },
+        "no_candidate": 88,
+        "minimum_new_seat_leads": 43,
+    }
+    groups = list(saved["groups"].values())
+    assert (
+        len(set().union(*(g["reports"] for g in groups)))
+        == saved["unique_pmids"]
+        == 782
+    )
+    empty = {
+        s
+        for g in groups
+        for n in g["names"].values()
+        if not n["pmids"]
+        for s in n["seats"]
+    }
+    assert len(empty) == 88 and 414 - (459 - len(empty)) == 43
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["focus"](
+                DATA / "progress-114-s92b.json",
+                DATA / "sweep-114-s92b.json",
+                DATA / "s92b-status.json",
+                Path(folder),
+                [],
+                None,
+                [DATA / "s50index-receipts.json"],
+            )
+            == saved
+        )

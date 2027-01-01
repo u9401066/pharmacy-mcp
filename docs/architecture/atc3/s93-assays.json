@@ -1,0 +1,2064 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s92b",
+  "sweep_sha256": "aefc00129a40402df181b1cdaf4b30c8709b535c515cfbeeb6df92027b32d121",
+  "delta_sha256": "022c995fc9fbce94c719cc2b27bc5834126f64fcd6630c5151bb672e1be4438c",
+  "counts": {
+    "reports": 89,
+    "pairs": 143,
+    "missing_abstract": 1,
+    "assay_reports": 4
+  },
+  "records": {
+    "10499652": {
+      "searches": [
+        "s92-gaba"
+      ],
+      "pairs": [
+        {
+          "name": "GABEXATE MESILATE",
+          "partner": "heparin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "825d29a844fe890bc91f92164af67cabfdcda82e16045b64dc999b2902a35528",
+        "abstract_sha256": "2921e777dfe148e604c84e9d2091c2bec43d0ecd336dbdc1cef923216bfc1ba6"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "10646048": {
+      "searches": [
+        "s92-rac"
+      ],
+      "pairs": [
+        {
+          "name": "RACECADOTRIL",
+          "partner": "loperamide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ae7089f83c8d49edd73d4a9dedd42ad1b29a42bb102ecc3060289feb86e609ce",
+        "abstract_sha256": "b28172f2a1e1ec3abd0aa9af2c3cf33d9f9eee9914fcd9088534af16600836e3"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "10646049": {
+      "searches": [
+        "s92-qb"
+      ],
+      "pairs": [
+        {
+          "name": "RACECADOTRIL",
+          "partner": "loperamide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "4966cd3dea537aa056247ce35fd9b587b746f46138813cd6a7246788ffed3ae6",
+        "abstract_sha256": "77fadd225ff648b4030b790772cd15a3bbb47c4c7f8f01fd3bf48d058252aff5"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "11280830": {
+      "searches": [
+        "s92-gab"
+      ],
+      "pairs": [
+        {
+          "name": "GABEXATE MESILATE",
+          "partner": "octreotide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7873ff0ea4e7b5ab0fa13268639d581e3feaead16024b6f777b07c4c4c494a20",
+        "abstract_sha256": "f70116cd751b48c110727386e95c59370a01785d14386723e081bd518cbdea1a"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "11822765": {
+      "searches": [
+        "s92-feb"
+      ],
+      "pairs": [
+        {
+          "name": "FILGRASTIM",
+          "partner": "irinotecan",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3875218af2f9847dd0c4111970ed2b0a93749c6c8228d810adf3031fb733a2b1",
+        "abstract_sha256": "4b3cfee728f3eb053a75fbc917c41d23aa307acc36e7a5ff264d954f087f2c27"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "12028256": {
+      "searches": [
+        "s92-hyos"
+      ],
+      "pairs": [
+        {
+          "name": "HYOSCYAMINE",
+          "partner": "oxybutynin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d6eef9a00ecb2a69c0d6355f1a4baad119ca2aa72d99fab2528f3f8321abd257",
+        "abstract_sha256": "a38f8b80b3bcc35f63f4d2841af3f2c4d1a23fba0fd2fead6b343f92e3aa199e"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "12055112": {
+      "searches": [
+        "s92-esc"
+      ],
+      "pairs": [
+        {
+          "name": "ESCIN",
+          "partner": "heparin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "ESCIN",
+          "partner": "salicylate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "62d448256b8c1f88dfed1436b34361bc93663de02df70cfdc9d60a062adb3563",
+        "abstract_sha256": "a210e9832edbde4ab2ff6ce20fd9c157434efa843f35c7867bfb067f2364f16e"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "12126242": {
+      "searches": [
+        "s92-rac"
+      ],
+      "pairs": [
+        {
+          "name": "RACECADOTRIL",
+          "partner": "loperamide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "777227294f69b4982933f4d3f6b60bb21c65062f192a298535c9f92e735e8f26",
+        "abstract_sha256": "293d46896be2fea5122aa6941e5f48193b8cb4f4f87d5629de1c1b312d846e1e"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "121458": {
+      "searches": [
+        "s92-gaba"
+      ],
+      "pairs": [
+        {
+          "name": "GABEXATE MESILATE",
+          "partner": "heparin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3ea6824f485407f2cadb9b760ea3d081b840b2bd029cac01973c7a9b5876edb0",
+        "abstract_sha256": "aaa23bb9cff2917e59caaddf51e585e9969029d2edb394b8e5e06b01bbae13df"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "1225212": {
+      "searches": [
+        "s92-th2"
+      ],
+      "pairs": [
+        {
+          "name": "THIAMINE",
+          "partner": "erythromycin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "THIAMINE",
+          "partner": "tetracycline",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "306b51e661f1a2779aa0b51f6afddfdcff1c9f6bc5b31ae12f21e8eef55c57cd",
+        "abstract_sha256": "79c87617918dae99fada6f6a06c635784fe4b2abe925905c349d42a910bc2784"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "12721265": {
+      "searches": [
+        "s92-feb"
+      ],
+      "pairs": [
+        {
+          "name": "FILGRASTIM",
+          "partner": "docetaxel",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FILGRASTIM",
+          "partner": "paclitaxel",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0305a1dadac49be0c3845c38c1686a91c0049fc11059271a40d69d3f4bf2b491",
+        "abstract_sha256": "5ec0b6d97a88c9c9acae4943b150f14c4a2e20ecb9bc0d34292145eb73123345"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "12860502": {
+      "searches": [
+        "s92-teko2"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "linezolid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "34552aa05e04f904050fce48e5c26ac6f3d0a67a8666ad41af01a0c0b2490352",
+        "abstract_sha256": "55b416348d491c529957707a97d08695df18f3d28eb30478750aee8e1d55ff12"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "1384423": {
+      "searches": [
+        "s92-teko2"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "histamine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "5149765bbb53ca06cec6d60205e3322a92fc2cee45f4ac0c0ca96da2c5fbd45b",
+        "abstract_sha256": "239cb0368531a4cbde5d517cdd5629f1fd8a4d436aba3b00a5a1d293265723bd"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "14711840": {
+      "searches": [
+        "s92-teko2"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "linezolid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b20ccade0ad60e11dc92df036f27247eafa7a9fe7a13d5083a76abf6a9dc6172",
+        "abstract_sha256": "14badaec075c7c4e691170eb1f13880ff757a7e4fd708249d05ec3560e878ba7"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "14729745": {
+      "searches": [
+        "s92-teko2"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "linezolid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "70075f5f139f85622f8e065da0cb5c176b8dae77cd6cc21aa733c628459dc4e3",
+        "abstract_sha256": "c1a9d9f4c73c60afd05771f50a1360182c8692995666d6fa2e9a90f03f9ea2b6"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "14976449": {
+      "searches": [
+        "s92-gab",
+        "s92-gaba"
+      ],
+      "pairs": [
+        {
+          "name": "GABEXATE MESILATE",
+          "partner": "heparin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "4ebf152b6d4ba77849ae50256683c0a6fad96bb6739507c551ece295bc8434bc",
+        "abstract_sha256": "6eeab8a3b7cf201004f2ff085404c58c3521b2cd30a9c94fa700732d76e835da"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "1532948": {
+      "searches": [
+        "s92-buta",
+        "s92-cic"
+      ],
+      "pairs": [
+        {
+          "name": "BIFONAZOLE",
+          "partner": "urea",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "bifonazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "fa356f7f5c5d63f1082b837ee9cd79dd161af3b5d88d899711de430753001eb5",
+        "abstract_sha256": "0a3a3be931b0d4180f4b8dd18dfb9fbab4dd3fe7b9b52948c4fb7a1200615378"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "15770734": {
+      "searches": [
+        "s92-rac"
+      ],
+      "pairs": [
+        {
+          "name": "RACECADOTRIL",
+          "partner": "loperamide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "efe38c628382668397c1ef4be817925fa14b60861816ed52c7e3b18781ce9198",
+        "abstract_sha256": "3bb55703bdbbd7ab2bb07f627ea0776ce649ad16346e3a42590b5e633cee18f4"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "15823768": {
+      "searches": [
+        "s92-esc"
+      ],
+      "pairs": [
+        {
+          "name": "ESCIN",
+          "partner": "indinavir",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "eb0c28b7e41d42c8b74b2cc87e225869e418a89313b69297a27809bc2408f4f3",
+        "abstract_sha256": "29e8c6e08bc9bcc61aade84f95de0aa93cfa6549efe66b3f6eb847f5c388811a"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "15858471": {
+      "searches": [
+        "s92-pim"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "2605082132a0fa5fd5275f028953311b699f3e3272aaaabceb7ebb81f5538b18",
+        "abstract_sha256": "8d8476019e03b2bd79eb19c8fb17b8776c933eea90c83dd929a036ecea83e840"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "17241825": {
+      "searches": [
+        "s92-rac"
+      ],
+      "pairs": [
+        {
+          "name": "RACECADOTRIL",
+          "partner": "lisinopril",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "5d841a8d2a56aa8f71676c5ad5b46be30796438d927b37e9e1f2cb8f5f758b17",
+        "abstract_sha256": "36bef7b63c59841f38c45741ca7a198ef5e600b69002ce9c393e41a80bc4f80d"
+      },
+      "assay_hints": [
+        {
+          "term": "lisinopril",
+          "start": 268,
+          "end": 303
+        }
+      ],
+      "holds": []
+    },
+    "17506601": {
+      "searches": [
+        "s92-pim"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "274ad32d7188d29f2f4f06f13be9f910a771ee608d33e4ca01a0232506f0c98c",
+        "abstract_sha256": "972803164ccee7847750eb34aefa458f2103bbf3f69ec33618a732a5980cc06e"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "17855184": {
+      "searches": [
+        "s92-teko2"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "linezolid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "e9ef0a084cacfa7fddaf382c7f9aac1738d5068f0b1c394482d63f140cb1d0de",
+        "abstract_sha256": "d1e586d0d28bdf4d66fdca4f28bcdb18c699d4ec7e73c691b2124f4c11fa8460"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "17929164": {
+      "searches": [
+        "s92-piri"
+      ],
+      "pairs": [
+        {
+          "name": "PIRACETAM",
+          "partner": "risperidone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0eac414866a73ba3bdf05f2b78ca10987b857eb95fb9a8f571f4944cc8729778",
+        "abstract_sha256": "58c283ba5dd3f5b11725ab6007af66e3afd6779d4be58691ef4bab5e6e58f47d"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "18524871": {
+      "searches": [
+        "s92-pim"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "plasma protein",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "PLASMA PROTEIN",
+          "partner": "pimecrolimus",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "PLASMA PROTEIN",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0f63875a8ff1e3723e57368237dacab458a049f53c3ab40854ba9b8de970728f",
+        "abstract_sha256": "428b105c2a1b90791055c24123b564165d2bd5b350b8b7a0de6313ab16891737"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "19289751": {
+      "searches": [
+        "s92-xy"
+      ],
+      "pairs": [
+        {
+          "name": "HYDROXYCHLOROQUINE SULFATE",
+          "partner": "chloroquine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "36f6b1591eb5b061ee6fa84fa66c6eda45d72ac7141d14481b79f4fd14151dd8",
+        "abstract_sha256": "d16c94b9ddedb8f822e67a7d4f39ff5990ee262c8bfe3cd5d7cdfbca9e711f73"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "19348602": {
+      "searches": [
+        "s92-flu",
+        "s92-flu2"
+      ],
+      "pairs": [
+        {
+          "name": "FLUOROMETHOLONE",
+          "partner": "bromfenac",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c63e39691805c57108db1678fd49bc4f59aee5e0a14dfc05b3820d3c68f36c3b",
+        "abstract_sha256": "791ded43effc709b8aa64d012a425678c2540aaba8b1141865f8b00917127c6d"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "19456797": {
+      "searches": [
+        "s92-pim"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "betamethasone 17-valerate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "08902e9fdcec9c193e7ff2b03993c8a8d4c9c7c93964f3f46d50837470d86f7a",
+        "abstract_sha256": "30a28eb83cca7c680d292475ee969977ca4d236da56abf6f838795ec90013145"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "19902197": {
+      "searches": [
+        "s92-qb",
+        "s92-rac"
+      ],
+      "pairs": [
+        {
+          "name": "RACECADOTRIL",
+          "partner": "loperamide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f055ffeb99534dc74005f610c321f701d310dca4c2847a36377964782cdb8eaa",
+        "abstract_sha256": "e3f7ac93a94fa207a89151ded34957453f0c6a9f695608a71231f3f4f28b8255"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "20185376": {
+      "searches": [
+        "s92-esc"
+      ],
+      "pairs": [
+        {
+          "name": "ESCIN",
+          "partner": "telmisartan",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3e1f571c480625cc8eb63dd431f95bc8769837cc651620a6a6acad58fbb831db",
+        "abstract_sha256": "1515e7f8cfae98923e599a821e79188624b14e21663ded9e8660bca8299f2fc6"
+      },
+      "assay_hints": [
+        {
+          "term": "telmisartan",
+          "start": 312,
+          "end": 344
+        }
+      ],
+      "holds": []
+    },
+    "2149920": {
+      "searches": [
+        "s92-teko2"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "32265b923986267080e8274d5de523b9c6bf4359d2d1149a4d3071556f3a4499",
+        "abstract_sha256": "89d44881eea2419ae780f318785f275d4fb802be8f296e419281777c274ad2fa"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "22281851": {
+      "searches": [
+        "s92-piri"
+      ],
+      "pairs": [
+        {
+          "name": "PIRACETAM",
+          "partner": "scopolamine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f1d6bd425aa29109bbb0e257d2f219274989f5b67d466fffabf883e6b86c2fc1",
+        "abstract_sha256": "d6321b1e2998af8bbc69707a8e47851589b197a33beb9896a46361207342d3b9"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "2228823": {
+      "searches": [
+        "s92-thia"
+      ],
+      "pairs": [
+        {
+          "name": "THIAMPHENICOL",
+          "partner": "chloramphenicol",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ce7f208767cfd3ca05ab64e02574977e2dd35b69c121b74992251373b85501b9",
+        "abstract_sha256": "94160c3fcc2c6b2fb64f6ba73bdfc19beeb7fd2a21a7055bed8585bb4953f6c5"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "22548052": {
+      "searches": [
+        "s92-mit"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "doxorubicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b2954865195f38fd98efbeef9d724b7d0fe667f66c93281b77f69fbde6f66390",
+        "abstract_sha256": "1da9e34a1a05da0a0667c78aae42c1437ba5672b5ecb3d57761d302ed70627a6"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "22661949": {
+      "searches": [
+        "s92-qb",
+        "s92-rac"
+      ],
+      "pairs": [
+        {
+          "name": "RACECADOTRIL",
+          "partner": "loperamide",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a0318c1df4a381baa84cfe1fb040d3e31e8110fe676702cafe1d92c822aaf7b3",
+        "abstract_sha256": "839b582b2faf612af616278f58ae92c4f764d0e23beff27a71d94237e475ea52"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "22870908": {
+      "searches": [
+        "s92-deno2"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "60b8f33ab4b35f28ec4442ce7e6cced5be2828cc489659381b40e02b3a9a7d68",
+        "abstract_sha256": "03500306c1b6ffa1f1b8edef43e78940549d383d02649f89f6a996dcd627be13"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "25129408": {
+      "searches": [
+        "s92-thia"
+      ],
+      "pairs": [
+        {
+          "name": "PLASMA PROTEIN",
+          "partner": "chlorzoxazone",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "PLASMA PROTEIN",
+          "partner": "thiamphenicol",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "THIAMPHENICOL",
+          "partner": "chlorzoxazone",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "THIAMPHENICOL",
+          "partner": "plasma protein",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d797db46dc840b11080bfb579ae842bec6bb273c0c6e90747ed3ea3b9a9938ed",
+        "abstract_sha256": "5612cad9fef631fe3e375a271d13f109b1fab3e28e9f1cc8283e862c44ccbb65"
+      },
+      "assay_hints": [
+        {
+          "term": "chlorzoxazone",
+          "start": 176,
+          "end": 214
+        }
+      ],
+      "holds": []
+    },
+    "26278017": {
+      "searches": [
+        "s92-mit"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "cisplatin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ce9e1fc765fa2a501809e71210cb93a6a078f5341c34dbf23e13966e9a8c19e3",
+        "abstract_sha256": "816fbfd5f5f0ace2bae278fa7810e9076f09232a5ca6e64870ad4f983d36fbc2"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "26322818": {
+      "searches": [
+        "s92-flu2"
+      ],
+      "pairs": [
+        {
+          "name": "FLUOROMETHOLONE",
+          "partner": "diclofenac sodium",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "aae3e8b14e901f20d3081fbbf2e98a1b7ebb238a266f10888c0eecfb575f6fbd",
+        "abstract_sha256": "432059828fe49d5fb7ed763ff653da6a2a3707fc997fbe74f014319d2cd67905"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "26761092": {
+      "searches": [
+        "s92-teko2"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b2d2a4d886b819646175f464beda5350895c76998b4180853d7e8de1727d1a0a",
+        "abstract_sha256": "24e239d51e095cdbd559d749350ff828dfa18c18e9e01a5293e89feb9319687d"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "27187793": {
+      "searches": [
+        "s92-crot"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "thyroid",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "THYROID",
+          "partner": "lindane",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "70c6bc209d28fafecd76406b3a03368d4297715503d6968978d36a08652594cd",
+        "abstract_sha256": "2abde2c70f1f2a433d4749030aae2b046ab7f852282f13b751984d919b62f110"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "27270237": {
+      "searches": [
+        "s92-deno2"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "10be6b8d88130d48a599a80df33070b590f503b37375e6a9c181d07d85fbd659",
+        "abstract_sha256": "061934f99b62d475458dbb34d328ddc4ab54b75cd102084276005b1342540696"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "27695531": {
+      "searches": [
+        "s92-betam"
+      ],
+      "pairs": [
+        {
+          "name": "BETAMETHASONE SODIUM PHOSPHATE",
+          "partner": "betamethasone dipropionate",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "BETAMETHASONE SODIUM PHOSPHATE",
+          "partner": "prednisolone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "549afff86448653fabda768220e245848fd2c26c677d9a1acfe6b85990542b9c",
+        "abstract_sha256": "3900526e637d6627d3574856881ae3494cbe5b8a0cf669f85768d2afdd7497f0"
+      },
+      "assay_hints": [
+        {
+          "term": "prednisolone",
+          "start": 946,
+          "end": 964
+        }
+      ],
+      "holds": []
+    },
+    "27711089": {
+      "searches": [
+        "s92-bro"
+      ],
+      "pairs": [
+        {
+          "name": "BROMELAIN",
+          "partner": "levofloxacin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "9702dbed3e70f16d4bd4477fe5e9f69ad01b1478cf1c92da80326199093f80b2",
+        "abstract_sha256": "0d4274923ea47b6d595c377b291fdbe3678baccb403e43a78c02c9f047ec9b9b"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "27990365": {
+      "searches": [
+        "s92-flu",
+        "s92-flu2"
+      ],
+      "pairs": [
+        {
+          "name": "FLUOROMETHOLONE",
+          "partner": "dexamethasone",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "FLUOROMETHOLONE",
+          "partner": "levofloxacin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d8d5582c8c16ffd2965fccbe01187f33fc07aea2b906ff691357f5fe35c08271",
+        "abstract_sha256": "12b28305580f012dde22dd85041a2aae3636a9084a7f428bdaaace8729679182"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "28087216": {
+      "searches": [
+        "s92-deno2"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "alendronate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "4cefa4ad21e2888df4f509240ebf2c07b72dcc1744d393e84e5066ca76fd2dd3",
+        "abstract_sha256": "2d3546e57a4b1099fbd2be0c94bd7db8a6f473b40709bbeaf2dfcf053f0c4b51"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "28485692": {
+      "searches": [
+        "s92-deno2"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "978ffd8fee8a1bca4c6fde5c4a9c045fc5e21111dd155b06faff696fecac1c50",
+        "abstract_sha256": "f0bf8c32144c49a9fb64595d1d476f7eb2f34ab806d1d8f51f69884b3ac452fe"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "29429912": {
+      "searches": [
+        "s92-deno2"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0840d5082f7c7f6756691c187ade3a44555fb0ed2e744625e549ec7b412dad25",
+        "abstract_sha256": "2c82ff1d987db62b9034d5886a683e22261fc744f73f7c27f669b12adde297d7"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "3018822": {
+      "searches": [
+        "s92-hyos"
+      ],
+      "pairs": [
+        {
+          "name": "METHSCOPOLAMINE",
+          "partner": "dopamine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "METHSCOPOLAMINE",
+          "partner": "epinephrine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "METHSCOPOLAMINE",
+          "partner": "neostigmine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "METHSCOPOLAMINE",
+          "partner": "norepinephrine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "METHSCOPOLAMINE",
+          "partner": "scopolamine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "4eed4dbba9444acf4a72c8ee141d6dc4c498f8de0bbe14b42c61b333bc52737d",
+        "abstract_sha256": "eb5f39c0044ba86d26cf916e411d4ea99f8e2e5db0e45e7f57b5e3542feb010a"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "30213190": {
+      "searches": [
+        "s92-hyos"
+      ],
+      "pairs": [
+        {
+          "name": "HYOSCYAMINE",
+          "partner": "atropine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "HYOSCYAMINE",
+          "partner": "olanzapine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "HYOSCYAMINE",
+          "partner": "quetiapine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "HYOSCYAMINE",
+          "partner": "scopolamine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0e9a601c79b981badf93102e23031f9a491c8d71d756489e00a8a89ffb7dfc9a",
+        "abstract_sha256": "c3f346d2eddad53b219b9e1c36c231ebaa9a580c626b53312924d14689dbe553"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "30256155": {
+      "searches": [
+        "s92-crot"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "permethrin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "LINDANE",
+          "partner": "thyroid",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "lindane",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "thyroid",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "THYROID",
+          "partner": "lindane",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "THYROID",
+          "partner": "permethrin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "2d5c6753f6967d113731bec0d7de1bfc02eb8c570539c31161552640079bbd58",
+        "abstract_sha256": "76bfc1b7708d48a5275850bf4cfc7a256d361fde78a4e30ef6c8716008e44ec9"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "30579954": {
+      "searches": [
+        "s92-buta"
+      ],
+      "pairs": [
+        {
+          "name": "BIFONAZOLE",
+          "partner": "clotrimazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "595c53a28e6ffba8cb6921eddafe62d28b7d7a32ed2c5bff539e98c8d9e1dcaa",
+        "abstract_sha256": "04633de7502e767b45853cf60098018ac5c69faa6228b206fa8510a40f52a751"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "30587015": {
+      "searches": [
+        "s92-hyos"
+      ],
+      "pairs": [
+        {
+          "name": "HYOSCYAMINE",
+          "partner": "scopolamine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "HYOSCYAMINE",
+          "partner": "sodium nitroprusside",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b49236772ce8cd57dc044a9c719261ece505234fcc6d7a1a21bd88feaa372d0d",
+        "abstract_sha256": "c61863e76a2e5aec2466791f5084bc1ae4ed42eb7b8bc19c8f565bb336362c3a"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "30690785": {
+      "searches": [
+        "s92-deno2"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "alendronate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8191db15052400d8e0cbaebdd98da4998fa828e44eb4c437879d17f944f6aa31",
+        "abstract_sha256": "4bc9458c90f7f0ba16e57be742f0bcf03483e657c75425107629ea21dc0ec26d"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "30836952": {
+      "searches": [
+        "s92-piri"
+      ],
+      "pairs": [
+        {
+          "name": "PIRACETAM",
+          "partner": "digoxin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "PIRACETAM",
+          "partner": "hydrochlorothiazide",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "PIRACETAM",
+          "partner": "metformin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "PIRACETAM",
+          "partner": "spironolactone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "388c3d21ce8a5207c5d8b5446ac188fd4feec960e8ca5ba22e52f3bec829ea54",
+        "abstract_sha256": "e35aa84d0e5b345cf4f28f020a927a52a0b9e793d8fe02dac770c45dd3965f88"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "3107462": {
+      "searches": [
+        "s92-thia"
+      ],
+      "pairs": [
+        {
+          "name": "THIAMPHENICOL",
+          "partner": "norfloxacin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "93707dfaf622817b8d4c221fe4f548030efe7257b38a097ff26df62c3ada474e",
+        "abstract_sha256": "3f14587f992d8ccbd568d758cd558d8c51ff0a617007a0086063ddd443f918a6"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "31128553": {
+      "searches": [
+        "s92-cad"
+      ],
+      "pairs": [
+        {
+          "name": "NITROFURAZONE",
+          "partner": "amoxicillin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "NITROFURAZONE",
+          "partner": "chloramphenicol",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "NITROFURAZONE",
+          "partner": "ciprofloxacin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "NITROFURAZONE",
+          "partner": "dexamethasone",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "NITROFURAZONE",
+          "partner": "diclofenac",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "NITROFURAZONE",
+          "partner": "sulfamethoxazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "2cc29b64d27c4729c02c0ad07097c1662c1f70f099216596d3a72fc420039c39",
+        "abstract_sha256": "79ba8f1f8efdbe8a6476d82f34b14cc1cb618773cc8d15ffff3d272e92b42513"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "31251331": {
+      "searches": [
+        "s34-tinidazole-arms",
+        "s90-tin-pk"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "oxytetracycline",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "e7071383e56bc0d5c404ad3fe614d78d5608303a62fa732da2132182835b4ca3",
+        "abstract_sha256": "efd9661ccfeea3fa9fdc6fcceefbe5891c525a2bf7e20a6c258a463afa19d391"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "31522334": {
+      "searches": [
+        "s92-pim"
+      ],
+      "pairs": [
+        {
+          "name": "PIMECROLIMUS",
+          "partner": "tacrolimus",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "85d148f16863df0bacf2cc8d5d5d96b2d96df1dca3ba51a9769117044c059d54",
+        "abstract_sha256": "12c79fbe52d1e9fae38c005bec945107563480f629fce96fb620ab7d598a652d"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "32224200": {
+      "searches": [
+        "s92-thia"
+      ],
+      "pairs": [
+        {
+          "name": "THIAMPHENICOL",
+          "partner": "amikacin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "THIAMPHENICOL",
+          "partner": "cefepime",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "THIAMPHENICOL",
+          "partner": "chloramphenicol",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "THIAMPHENICOL",
+          "partner": "ciprofloxacin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "THIAMPHENICOL",
+          "partner": "linezolid",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "THIAMPHENICOL",
+          "partner": "minocycline",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "THIAMPHENICOL",
+          "partner": "trimethoprim",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7701eef9ee46184f37faa4e537ca56be73f7d5e07f5e0e8959de885483070b88",
+        "abstract_sha256": "62103d4fc98a22e028c1522f9316b13e3bbc281861f18061c637c14de34a82f0"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "32493494": {
+      "searches": [
+        "s92-xy"
+      ],
+      "pairs": [
+        {
+          "name": "HYDROXYCHLOROQUINE SULFATE",
+          "partner": "chloroquine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "HYDROXYCHLOROQUINE SULFATE",
+          "partner": "raloxifene",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "HYDROXYCHLOROQUINE SULFATE",
+          "partner": "tamoxifen",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "58d1dc11a2cccfc0f6a7f016d0b2bfc78307a05d24ff907869afa1fc9bbcc3f5",
+        "abstract_sha256": "c99cdb97ecf1f21c974f73ffb3922ec765091a83c0205a33c339b19520c28a05"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "34194873": {
+      "searches": [
+        "s92-teko2"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "54ae41b4222aad67953d9b54fdcf55dd48dfbb26696f9afb31a1c32e729976c4",
+        "abstract_sha256": "0099574473bc4593d61a022b192bd1bba9c549530d8c6d069d06bdf8b2d77515"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "34949936": {
+      "searches": [
+        "s92-betam"
+      ],
+      "pairs": [
+        {
+          "name": "BETAMETHASONE SODIUM PHOSPHATE",
+          "partner": "betamethasone dipropionate",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "BETAMETHASONE SODIUM PHOSPHATE",
+          "partner": "dexamethasone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "df14c33efdedb0812dc8fc0d00f4c124a00cb0f2591d6be47d2aaeb723429085",
+        "abstract_sha256": "de02fcde2a72c0f2cad7754e71f11920c03f9f08ff46681eba3a37b287658740"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "35884799": {
+      "searches": [
+        "s92-deno2"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "raloxifene",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "240ce38e2e0b5ade7168b0a964773960719315558839ad72e8ac532864f029ce",
+        "abstract_sha256": "365e424c23c6f9c0b11189efe67bf1f4f0f2ea4edb46614f5ab58b3f80f51df7"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "38918684": {
+      "searches": [
+        "s92-ure"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "capecitabine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "26ccaf1492d6ea8724b9ac7cbf83ce7d4ef01adacc1267d70caa22079b7d82b1",
+        "abstract_sha256": "3ba4ff78481f186745f85b36e8a22eb103e84d69ce2cd2dbc227f3aacb8ac7e4"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "39604906": {
+      "searches": [
+        "s92-flu",
+        "s92-flu2"
+      ],
+      "pairs": [
+        {
+          "name": "FLUOROMETHOLONE",
+          "partner": "cyclosporine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "cf60ab72f80f2aaefa0838dad3d8854689d20d027eb46990f0d387d26bfdf029",
+        "abstract_sha256": "c9ad6fdb03f5f1a0b257e016f78ebc6a32b47af299c1ad63f4f6ee610a535cdf"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "39611895": {
+      "searches": [
+        "s92-ure"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "capecitabine",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "e18a06530222149598b4bd3fdc6b483b83b3b3d966a54cec436b2fc380708721",
+        "abstract_sha256": null
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "39922223": {
+      "searches": [
+        "s92-deno2"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "bevacizumab",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "DENOSUMAB",
+          "partner": "lapatinib",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "DENOSUMAB",
+          "partner": "pertuzumab",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "DENOSUMAB",
+          "partner": "trastuzumab",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b7a72ad61e13912684b84b2a91aaf299543a2a1ac17c6d41f3f0105116fc3806",
+        "abstract_sha256": "51a120953977246cddc5cc2362ecbf7fb79512d70edf6744d524892100b2bda6"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "3998150": {
+      "searches": [
+        "s92-ny"
+      ],
+      "pairs": [
+        {
+          "name": "NYSTATIN",
+          "partner": "acetazolamide",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "NYSTATIN",
+          "partner": "bumetanide",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "5c1f90d4d621e037a72b99d72637ee856180050db1df83594d5c86e028f89965",
+        "abstract_sha256": "1b661adbe1f6ec4f118ea4187ed8f11c3a37d12112a8c14732285d07f15e0e5a"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "40926008": {
+      "searches": [
+        "s92-fab"
+      ],
+      "pairs": [
+        {
+          "name": "FARICIMAB",
+          "partner": "aflibercept",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "dc3b61f4867612220a2b38a0794e9f2c73391747815fd86dcd9e8e9ea4e973c8",
+        "abstract_sha256": "4f14ac5cdba32adcdfb0a235276096fbf4b1162067de46db0100366edaaaf482"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "41056494": {
+      "searches": [
+        "s92-deno2"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b8f5df97d0d802f8b360e0ea3c56a7a3a85aa7ee8c1ffd6149cf9d65215b323e",
+        "abstract_sha256": "a04955b2d0c0a5d972a58f4de692e635d5c355301426d220fbcef2370bd7ea70"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "41110337": {
+      "searches": [
+        "s92-deno2"
+      ],
+      "pairs": [
+        {
+          "name": "DENOSUMAB",
+          "partner": "zoledronic acid",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "84df0ed5047e0bfc9472916898d6b98240b6b3a6013716140dc771e0ba164812",
+        "abstract_sha256": "8ba628f1295c10c6db0eaa623fd0c935d5cec68e598f723236a0bb244b94fae5"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "41156127": {
+      "searches": [
+        "s92-fab"
+      ],
+      "pairs": [
+        {
+          "name": "FARICIMAB",
+          "partner": "ranibizumab",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "dfafc2de559b617d37c8af78a36e2336e93da11139c740abab282adb7423691d",
+        "abstract_sha256": "2d465dc17c4538d54d876e48dcbff43cf2431e66e9fc59b4410214db749cd4e8"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "41173332": {
+      "searches": [
+        "s92-bot"
+      ],
+      "pairs": [
+        {
+          "name": "BOTULINUM TOXIN TYPE A",
+          "partner": "liraglutide",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b611fd71c1c058a46d1b673eaad3ae0ad950e40f625ea2191a6d9e7f3eae4dc3",
+        "abstract_sha256": "12266ccf93840759bc12e86d225083a6c8f47af604c276e6b711a2a1847f98c6"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "41666379": {
+      "searches": [
+        "s92-fab"
+      ],
+      "pairs": [
+        {
+          "name": "FARICIMAB",
+          "partner": "aflibercept",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "FARICIMAB",
+          "partner": "ranibizumab",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "a899c31827891982034693d036c225e011fb71986fcda5632d74246b0cb9de19",
+        "abstract_sha256": "4b3c69ee11300aaf7cf61b432201f551055de5bf4fda06d043246e005347f3b3"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "41849902": {
+      "searches": [
+        "s92-cad"
+      ],
+      "pairs": [
+        {
+          "name": "NITROFURAZONE",
+          "partner": "fluorescein",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "971c2f2588b462b9581b79783b8b185eba0a0223e57974f4ad09ace6f8752f92",
+        "abstract_sha256": "7bfa299ea25916e5b602ab6f5500052adde5a9c447e668a26f1fdb1ca08c6aaa"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "41947789": {
+      "searches": [
+        "s92-esc"
+      ],
+      "pairs": [
+        {
+          "name": "ETOFENAMATE",
+          "partner": "anastrozole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "258b626e6f6054eceb48b0996a04269bf36dbce00efde9db22eebd05338ec590",
+        "abstract_sha256": "c3b80c5cc58114d7d56c05f1263a432f5549072b911cc7e650cdd7b07f3fa32a"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "42192522": {
+      "searches": [
+        "s92-xy"
+      ],
+      "pairs": [
+        {
+          "name": "HYDROXYCHLOROQUINE SULFATE",
+          "partner": "aspirin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "HYDROXYCHLOROQUINE SULFATE",
+          "partner": "enoxaparin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b45632d82c99fcba9c1da38122a1c1f40028c68966476f2240c61df4756df451",
+        "abstract_sha256": "e768c2cb25ce2b0ea311e6beb5a4cb6a99b8a5dd064714b9ba42c1f0e7839513"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "42484679": {
+      "searches": [
+        "s92-fab"
+      ],
+      "pairs": [
+        {
+          "name": "FARICIMAB",
+          "partner": "aflibercept",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ab381fa953f4e13de1724e206e32abcf3bf3e3d0d5fab3adeeacd385f83c7ac8",
+        "abstract_sha256": "2611a358d0f3b2c1280c705143f5e62a359290effc49fb7f07079c450617c597"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "42518711": {
+      "searches": [
+        "s92-fab"
+      ],
+      "pairs": [
+        {
+          "name": "FARICIMAB",
+          "partner": "aflibercept",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7283c277ea7a0fb8af97e4460cf8d4cb7900b424bd84ca17e9b1739771f8dca6",
+        "abstract_sha256": "15cd0f171181b9fa9c2afed9c33324b3849ff0671c428bb36fb888ed5ba6c7b5"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "42518796": {
+      "searches": [
+        "s92-fab"
+      ],
+      "pairs": [
+        {
+          "name": "FARICIMAB",
+          "partner": "aflibercept",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "866e13eb7cb5bc9c2803f597f3bd0f256c190c7ecc1c48dd03ecdc2bb550efb3",
+        "abstract_sha256": "bf385789fec5746212aa87b806222c2f786d47b0de33d41d3770a50619911440"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "42847627": {
+      "searches": [
+        "s92-mit"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "ciprofloxacin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "gentamicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1c257694fd63c245e9b7f2e3d991b7644c579dbb303e5f66c9b26ad3d6f48fc8",
+        "abstract_sha256": "3f1aa8d0a856ca0549aaf105520e3bdba641626f8734e251b4e308d27bfb99e9"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "43001148": {
+      "searches": [
+        "s92-fab"
+      ],
+      "pairs": [
+        {
+          "name": "FARICIMAB",
+          "partner": "aflibercept",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "bad34e2206b3249c8115f7d049f2d282328779a6ca49fd6d65e8dbfd47e67367",
+        "abstract_sha256": "1dadfa863f628c55bd921ed25f5383dae37fd28a1c23bec9730f75139dfb1238"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "43167913": {
+      "searches": [
+        "s92-fab"
+      ],
+      "pairs": [
+        {
+          "name": "FARICIMAB",
+          "partner": "aflibercept",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "cc357a07a317d04447cc0cf95148192c0bb95148f1dbaf76bf031cf9c9ff82ec",
+        "abstract_sha256": "00c1bb0f4b549237791a1a76ccc32c41975bf5b4918d5ce64b4b1b53f76e7c15"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "6523312": {
+      "searches": [
+        "s92-thia"
+      ],
+      "pairs": [
+        {
+          "name": "THIAMPHENICOL",
+          "partner": "chloramphenicol",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "af7edcca0e84b5850cf606ccf3fe0ed1b707483f3f6467f49e871e15a98c7609",
+        "abstract_sha256": "df29e323e908a0f2de691b3791f85fb2d227a9cf1f7b86950863c8bc8d3115a5"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "7506742": {
+      "searches": [
+        "s92-gab"
+      ],
+      "pairs": [
+        {
+          "name": "GABEXATE MESILATE",
+          "partner": "aprotinin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "fe79b790c4a57c0255c2ca75a2a16003c798b5466b8b0f1339fca0a4509c8f75",
+        "abstract_sha256": "9eeaa732bb220aebb62530c4d8d6d2cf9dc75dff88a1c2a7b702d4ea81ad0598"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "8534741": {
+      "searches": [
+        "s92-bet"
+      ],
+      "pairs": [
+        {
+          "name": "BETHANECHOL CHLORIDE",
+          "partner": "acetylcholine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "BETHANECHOL CHLORIDE",
+          "partner": "urea",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "acetylcholine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "bethanechol chloride",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "da5c7426f2d64a474b377618e48a1c3b4fadfe86138fc79341f50c5acd8e1c07",
+        "abstract_sha256": "460d667bb09a142c955c863826421d2a5157ce9e1fb22002825e95ca5e8b036e"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "9377614": {
+      "searches": [
+        "s92-fluo"
+      ],
+      "pairs": [
+        {
+          "name": "FLUOCINONIDE",
+          "partner": "mometasone furoate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "e80686b813ca834018b9b869cf148f8fc9b3c8791f4b09656a4cd1dc19c50a75",
+        "abstract_sha256": "eb2e7b635546097469b7ac40b3229a192a7429c1085c00afa9f6b184d7b4fdc4"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "9453690": {
+      "searches": [
+        "s92-hyos"
+      ],
+      "pairs": [
+        {
+          "name": "HYOSCYAMINE",
+          "partner": "doxazosin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "77a98364dd3ab3e6df25c3f7eb70f1d8b9c6ef4863856d8a744136327efde2cf",
+        "abstract_sha256": "a9d19df1203737591bae7746cb0b69e327acbb55397fc826344edb4a7de990a8"
+      },
+      "assay_hints": [],
+      "holds": []
+    }
+  },
+  "preflight_sha256": "51eda08096632a63011730568ec8508105b684e3c8217b41a5776ee19dc0423b"
+}

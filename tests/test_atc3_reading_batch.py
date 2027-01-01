@@ -499,3 +499,44 @@ def test_s91_assay_roles_retain_all_pairs_and_sources():
                 Path(folder),
                 assay_preflight=DATA / "s89-plan-preflight.json",
             )
+
+
+def test_s93_standard_abbreviation_requires_prior_expansion():
+    roles = M["assay_roles"]
+    pairs = [{"name": "prednisolone", "partner": "betamethasone dipropionate"}]
+    intro = "Using another drug as internal standard (IS), "
+    for body in (
+        "prednisolone as IS",
+        intro + "prednisolone as is",
+        "prednisolone as IS. " + intro,
+        "Other outcome (IS), prednisolone as IS",
+    ):
+        assert not roles(body, pairs)
+    body = intro + "prednisolone as IS."
+    (cue,) = roles(body, pairs)
+    assert body[cue["start"] : cue["end"]] == "prednisolone as IS"
+    prior, current, changes, preflight, saved = [
+        DATA / n
+        for n in (
+            "sweep-114-s90b.json",
+            "sweep-114-s92b.json",
+            "reading-changes-s92b.json",
+            "s93-plan-preflight.json",
+            "s93-assays.json",
+        )
+    ]
+    batch = json.loads(saved.read_bytes())
+    assert not batch["credit"] and not batch["clinical_transfer"]
+    assert batch["counts"] == {
+        "pairs": 143,
+        "reports": 89,
+        "missing_abstract": 1,
+        "assay_reports": 4,
+    }
+    row = batch["records"]["27695531"]
+    assert row["assay_hints"][0]["term"] == "prednisolone" and len(row["pairs"]) == 2
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["batch"](prior, current, changes, Path(folder), assay_preflight=preflight)
+            == batch
+        )

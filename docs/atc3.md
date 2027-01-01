@@ -2836,3 +2836,27 @@ python scripts/atc3_reading_review.py "$d/triage-114-s90b.json" --cache .cache/a
 - [11361053](https://pubmed.ncbi.nlm.nih.gov/11361053/) 的 linezolid 研究分開 pseudoephedrine HCl 及 phenylpropanolamine HCl。[2653555](https://pubmed.ncbi.nlm.nih.gov/2653555/) 的後者與 oxybutynin chloride 研究有雙單方及合用，但未列各臂變化值。R01B-2 的 DL 標記未核，例品已註銷，PDF 無文字。未指明鹽型的 [10716040](https://pubmed.ncbi.nlm.nih.gov/10716040/) 仍保留在原成分名下。
 - [胃酸試驗](https://pubmed.ncbi.nlm.nih.gov/395627/) 的 methscopolamine bromide 與 A03B-3 登記的甲基硫酸鹽分開。[冠脈刺激研究](https://pubmed.ncbi.nlm.nih.gov/16412806/) 依原題收為 methylergometrine maleate，待核異名與途徑。G02A-2 與 oxytocin 的出血指標差異仍未解。
 - [牙科加藥](https://pubmed.ncbi.nlm.nih.gov/26325640/) 比較局部 hydralazine HCl 與假注射，麻醉背景含 lidocaine 與 epinephrine。C02D-1 的 031534 證號對應 25 mg 錠，同頁 10 mg 另有證號。第 7.2 節點名 diazoxide，須另查共同暴露，不能將牙科結果用於降壓。
+
+## s93
+
+[依缺少的夥伴數盤點](architecture/atc3/s93-focus.json)，候選指目前檢索規則留下的待判讀篇目。782 篇只涉及 71 個未達標席次。即使這些席次全都補足，也只到 371 席。要達到 414，至少另有 43 席需要新線索。既有候選可能全部不適用，這只是下限。無候選也不能解讀為沒有研究或沒有交互作用。
+
+| 還缺幾位夥伴 | 席次 | 其中沒有待判篇目 |
+|---|---:|---:|
+| 一 | 12 | 2 |
+| 二 | 10 | 1 |
+| 三 | 137 | 85 |
+
+[28 頁](architecture/atc3/s93-plan.json)帶來 143 筆新增線索，按 PMID 合併成 89 篇，減少重複開啟 54 次。[十二個差一位的名稱](architecture/atc3/s93-carry.json)有八個可重用原筆記。擴及出版警示後[共回查 103 篇](architecture/atc3/s93-screen.json)，99 篇判讀，15481 與撤稿 30740297 暫停，30809820、39611895 缺摘要。後者為對 38918684 的來函，保留未盲化和主觀終點疑點。[四筆內標](architecture/atc3/s93-assays.json)保留原文位置，僅原文先定義縮寫才辨認「as IS」，避免將動詞當成試驗角色。
+
+- [15823768](https://pubmed.ncbi.nlm.nih.gov/15823768/) 觀察 indinavir 使用者的離體尿液結晶時間。14.7 與 9.9 分鐘相差 4.8 分鐘，摘要報 5.5 分鐘（95% CI 1.5 至 9.5）。須查估計方法、退出者與 escin 製劑，不外推至臨床結石。
+- [14976449](https://pubmed.ncbi.nlm.nih.gov/14976449/) 需查 gabexate 介入前後達 ACT 480 秒的 heparin 290 與 260 IU/kg 是儀器估計或實際給藥。[10499652](https://pubmed.ncbi.nlm.nih.gov/10499652/) 同時改變 heparin 方案。兩篇均保留為追查線索。
+
+使用本機留存頁面重播。每次盤點均不改動配對分數。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_reading_focus.py "$d/progress-114-s92b.json" "$d/sweep-114-s92b.json" "$d/s92b-status.json" .cache/atc3 --extra "$d/s50index-receipts.json"
+python scripts/atc3_reading_batch.py "$d/sweep-114-s90b.json" "$d/sweep-114-s92b.json" "$d/reading-changes-s92b.json" .cache/atc3 --assay-roles "$d/s93-plan-preflight.json"
+python scripts/atc3_reading_review.py "$d/triage-114-s92b.json" --cache .cache/atc3 --changes "$d/reading-changes-s92b.json" --preflight "$d/s93-follow-preflight.json" --notes "$d/s93-notes.json"
+```

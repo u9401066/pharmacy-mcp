@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[重播 143 筆新增線索](docs/atc3.md#s93)。原文先定義內標縮寫後，才會標記「as IS」，仍需核對實際給藥。
+
 查 `tenapanor` 與 `cefadroxil` 可見[暴露量與峰值的不同區間](docs/atc3.md#s92b)。尚未核實研究使用台灣名單所列的一水合物。
 
 [定位分析內標](docs/atc3.md#s91)後再查給藥組。批次工具保留每項線索及疑點，標出需複核的藥名與摘要位置。

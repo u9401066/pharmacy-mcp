@@ -38,12 +38,19 @@ STANDARD = r"(?:internal|analytical)\s+stand(?:ard|ared)s?"
 def assay_roles(abstract, pairs):
     """Return source offsets and names for inspection, never a negative finding."""
     hints = []
+    definition = re.search(rf"\b{STANDARD}\s*\((?-i:IS)\)", abstract, re.I)
     for name in sorted({p[k].casefold() for p in pairs for k in ("name", "partner")}):
         term = rf"(?<!\w){re.escape(name)}(?!\w)"
         role = rf"(?:\s+(?:(?:was|is)(?:\s+used)?\s+)?as\s+(?:an?\s+|the\s+)?{STANDARD}\b|\s*\(I\.S\.\))"
         pattern = rf"{term}{role}|\b{STANDARD}\s*\(\s*{term}\s*\)"
         for match in re.finditer(pattern, abstract, re.I):
             hints.append({"term": name, "start": match.start(), "end": match.end()})
+        if definition:
+            # Only a previously expanded uppercase IS can mark a named standard.
+            for match in re.compile(rf"{term}\s+as\s+(?-i:IS)\b", re.I).finditer(
+                abstract, definition.end()
+            ):
+                hints.append({"term": name, "start": match.start(), "end": match.end()})
     return hints
 
 

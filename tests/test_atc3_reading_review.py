@@ -377,3 +377,49 @@ def test_s91_preserves_missing_reports_and_rechecks_two_recovery_times():
         M["follow_up"](read(changes), read(q), read(follow), read(notes), captures)
         == report
     )
+
+
+def test_s93_assay_terms_and_correspondence_do_not_resolve_studies():
+    changes, q, follow, notes, previous = [
+        D / n
+        for n in (
+            "reading-changes-s92b.json",
+            "triage-114-s92b.json",
+            "s93-follow-preflight.json",
+            "s93-notes.json",
+            "s91-screen.json",
+        )
+    ]
+    report = read(D / "s93-screen.json")
+    assert report["counts"] == {
+        "added_pairs": 143,
+        "one_short": 12,
+        "papers": 103,
+        "states": {"reviewed": 99, "hold": 2, "missing_abstract": 2},
+    }
+    assert M["changed_pages"](
+        D / "sweep-114-s90b.json", read(D / "sweep-114-s92b.json")
+    ) == read(D / "s93-plan.json")
+    carry = read(D / "s93-carry.json")
+    assert carry.pop("inputs") == {
+        p.name: M["sha"](p) for p in (previous, changes, q, follow)
+    }
+    assert (
+        M["carry_candidates"](read(previous), read(changes), read(q), read(follow))
+        == carry
+    )
+    rows = report["records"]
+    assert rows["39611895"]["state"] == "missing_abstract"
+    assert rows["39611895"]["captures"][0]["pmc"] == "PMC11996118"
+    assert "retracted" in rows["30740297"]["holds"]
+    assert all(v in rows["15823768"]["basis"] for v in ("5.5", "4.8"))
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["replay_follow_up"](Path(folder), changes, q, follow, notes) == report
+    assert report.pop("inputs") == {
+        p.name: M["sha"](p) for p in (changes, q, follow, notes)
+    }
+    captures = {k: r["captures"] for k, r in rows.items() if r["captures"]}
+    assert (
+        M["follow_up"](read(changes), read(q), read(follow), read(notes), captures)
+        == report
+    )
