@@ -4218,3 +4218,23 @@ PYTHONPATH=src python scripts/atc3_missing_text.py "$@" --captures "$d/t64-after
 d=docs/architecture/atc3
 PYTHONPATH=src python scripts/atc3_challenges.py .cache/atc3 "$d/sweep-114-t63b.json" "$d/t63b-status.json" "$d/t65all-receipts.json" "$d/t65all-preflight.json" --mixed
 ```
+
+## t66b
+
+用共用 `query_pharmacy` 介面，將第一組的成分換成 desloratadine 或 fexofenadine hydrochloride 可比較同一試驗的三個臂。回應均為 partial。
+
+```json
+{"intent":"interaction","query":"levocetirizine dihydrochloride","context":{"partner":"adenosine monophosphate"}}
+```
+
+| 研究 | 觀察 | 查詢限制 |
+|---|---|---|
+| [12589354](https://pubmed.ncbi.nlm.nih.gov/12589354/) | 同一組 16 人。給藥 12 小時後 AMP PC20 幾何平均值 ± SEM，安慰劑 86 ± 29、levocetirizine dihydrochloride 163 ± 48、desloratadine 189 ± 54、fexofenadine hydrochloride 176 ± 57 mg/mL。 | 相對安慰劑均升高，代表達相同反應所需刺激濃度較高。未見藥物間顯著差異。不表示合用或等效。 |
+| [2972549](https://pubmed.ncbi.nlm.nih.gov/2972549/) | 同一組 12 名女性，給藥後 2–24 小時 cetirizine di-HCl 對組織胺誘發風疹塊的抑制較緩釋 dexchlorpheniramine maleate 強。 | 只有活性對照的相對結果。待查風疹塊原值及刺激劑量。 |
+| [19501409](https://pubmed.ncbi.nlm.nih.gov/19501409/) | 129 人預計注射 273 次。先用 gatifloxacin 與未預處置者的培養陽性率在消毒前為 21% 與 48%，用 povidone-iodine 後為 8% 與 4%。 | 兩時點分開比較，未見交互作用檢定。 |
+| [19969216](https://pubmed.ncbi.nlm.nih.gov/19969216/) | 兩組均用 povidone-iodine。加 moxifloxacin 或生理食鹽水後培養陽性 10/237 與 6/227。 | 組間差未達顯著。兩篇加藥研究均不計直接夥伴。 |
+| [37642415](https://pubmed.ncbi.nlm.nih.gov/37642415/) | lidocaine gel 先用時眼內炎 59/65,307 次，改為 povidone-iodine 先用後 13/37,601 次。 | 回溯研究以注射為分母。時期和流程同變，不證明因果。 |
+
+[五篇研究與試驗條件](../src/pharmacy_mcp/data/ddi_batches/20270101-t66b.json)帶來[八組增量](architecture/audits/ddi-20270101-t66b.json)，共 1,390 對、1,314 篇，[出版標記](architecture/atc3/t66b-status.json)仍需核對 15481。[研究進度](architecture/atc3/progress-114-t66b.json)固定 459 席，至少一位夥伴 333 → 335，至少三位 314 → 314，尚差 100 席。R06A-2、R06A-3 各增一位。[品項](architecture/atc3/product-114-t66b.json)及[複核](architecture/atc3/product-114-t66b-review.json)維持三位門檻，欄位相符且達三位的有 202 席。未推定台灣製劑相同。
+
+[檢索](architecture/atc3/sweep-114-t66b.json)3,743 頁、39,618 篇，保留 228 篇版本差異。[閱讀方向](architecture/atc3/reading-changes-t66b.json)增加一筆，1,570 筆不變。[逐席下一步](architecture/atc3/triage-114-t66b.json)分別有 11、10、124 席差一、二、三位。[未解項目](architecture/audits/ddi-20270101-actions-t66b.json)另外追查。此批採用原始觀測值，沒有用模擬補缺少的比較組。

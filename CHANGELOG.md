@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Add eight study pairs from five papers](docs/atc3.md#t66b) in evidence 2027.1.1.82 with shared denominators, active comparators and topical treatment order.
+
 - [Locate human challenge trials alongside laboratory terms](docs/atc3.md#t65) without relaxing species, publication or conflict checks.
 
 - [Reuse prior retrievals by PMID](docs/atc3.md#t64) and separate access notices, corrections and previews from new study text.

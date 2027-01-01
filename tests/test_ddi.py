@@ -930,10 +930,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t63b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-t66b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1382 and result["counts"] == {"endpoint": 9, "signal": 85}
+    assert result["pairs"] == 1390 and result["counts"] == {"endpoint": 9, "signal": 85}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -5837,3 +5837,55 @@ def test_t63_taiwan_label_agreement_does_not_resolve_the_metabolite():
     for key in ("cmax_ratio", "auc_t_ratio"):
         ratio = finding["measurements"][key]
         assert f"{round((ratio - 1) * 100)}%" in held["reason"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    ("a", "b", "pid", "cue", "key", "value"),
+    [
+        *[
+            (drug, "adenosine monophosphate", "12589354", "PC20", "pc20_mg_ml", pc)
+            for drug, pc in [
+                ("levocetirizine dihydrochloride", 163),
+                ("desloratadine", 189),
+                ("fexofenadine hydrochloride", 176),
+            ]
+        ],
+        ("dexchlorpheniramine maleate", "histamine", "2972549", "安慰劑", "dose_mg", 6),
+        ("cetirizine dihydrochloride", "histamine", "2972549", "安慰劑", "dose_mg", 10),
+        ("gatifloxacin", "povidone-iodine", "19501409", "培養陽性", "patients", 129),
+        ("moxifloxacin", "povidone-iodine", "19969216", "兩組術前", "completed", 464),
+        ("lidocaine", "povidone-iodine", "37642415", "注射次數", "injections", 102908),
+    ],
+)
+async def test_t66_arms_and_denominators_in_both_orders(a, b, pid, cue, key, value):
+    harness = PharmacyHarness()
+    for left, right in [(a, b), (b, a)]:
+        result = await harness.query(
+            left, intent="interaction", context={"partner": right}
+        )
+        assert result.status == "partial" and any(cue in msg for msg in result.warnings)
+        page = result.data["provider_results"]["ddi-evidence"]
+        study = next(
+            v for c in page["claims"] for v in c["studies"] if v["pmid"] == pid
+        )
+        m = study["measurements"]
+        assert m[key] == value
+        if pid == "12589354":
+            assert m["shared_n"] == 16 and m["placebo_pc20_mg_ml"] == 86
+        if pid == "37642415":
+            assert study["design"] == "observational"
+            assert (
+                m["gel_first_injections"] + m["pvi_first_injections"] == m["injections"]
+            )
+        if pid in ("19501409", "19969216"):
+            assert study["design"] == "randomized_add_on"
+
+
+def test_t66_separate_comparator_arms_do_not_imply_joint_use():
+    for a, b, pid in [
+        ("levocetirizine dihydrochloride", "desloratadine", "12589354"),
+        ("cetirizine dihydrochloride", "dexchlorpheniramine maleate", "2972549"),
+        ("levocetirizine", "adenosine monophosphate", "12589354"),
+    ]:
+        assert pid not in lookup(a, partner=b)["research"]

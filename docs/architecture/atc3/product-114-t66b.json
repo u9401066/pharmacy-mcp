@@ -1,0 +1,42 @@
+{
+  "patch_sha256": "d8ba1a79722e1f2ca585daa3640b9dde3365b70fd7e20903e80651c296e533f4",
+  "snapshot": "ce13e12ec2d6bb8076c284cda4bf8fdc47a5fe420e56e7afe26ee29cf4307624",
+  "records": {
+    "R06A-1": {
+      "name": "FEXOFENADINE HYDROCHLORIDE",
+      "code": "BC230161G0",
+      "ingredient": "FEXOFENADINE HYDROCHLORIDE 60 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第023016號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023016號",
+          "sha256": "9da82eda60d3ce63422ca1df69d92a57602b94289391dab58f7e240bf8e069c5",
+          "observed": "2026-12-31T17:12:57.051506+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC023016%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "erythromycin",
+              "ketoconazole"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "26c12ae0740d5051da47b9f9041209d5f980042039eaf42fa1749817b10da8c4",
+            "3": "5abe4f2f2e1fddf3123951c56409f12b94b5a8f1f2eebef9cdc343cd6f4d5667",
+            "7": "8cc9687edce2999b4d3aadfb8a7882999d858d3ca0fb24ee56873c3b8f74066d",
+            "11": "d2989ca1c1c0a6e29380586c63a98b3cace02b8df7a3d5cc5852294714084646"
+          },
+          "hits": [
+            "erythromycin",
+            "ketoconazole"
+          ]
+        }
+      ]
+    }
+  }
+}

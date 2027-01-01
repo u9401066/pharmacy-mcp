@@ -1,0 +1,522 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t66b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t65x-prov": {
+      "query": "(levocetirizine-dihydrochloride[tiab] OR dexchlorpheniramine-maleate[tiab] OR emedastine-difumarate[tiab] OR dextrochlorpheniramine-maleate[tiab]) AND (histamine[tiab] OR methacholine[tiab] OR flare[tiab] OR wheal[tiab] OR provocation[tiab] OR psychomotor[tiab] OR ethanol[tiab] OR alcohol[tiab] OR driving[tiab] OR allergen[tiab] OR attention[tiab] OR drowsiness[tiab] OR challenge[tiab]) NOT review[pt]",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "10326962",
+        "15553106",
+        "28593645",
+        "2889217",
+        "6139040",
+        "11011046",
+        "27751876",
+        "12219994",
+        "11916128",
+        "30393257",
+        "17535045",
+        "11952024",
+        "11124289",
+        "18714531",
+        "36709387",
+        "7690432",
+        "43247215",
+        "36839640",
+        "14499249",
+        "12589354",
+        "10601725",
+        "10230864",
+        "2873107",
+        "8933171",
+        "23071928",
+        "2972549",
+        "36693486",
+        "5854652",
+        "36581104",
+        "39803"
+      ],
+      "total": 30,
+      "warnings": []
+    },
+    "t65-pi-ant": {
+      "query": "(povidone-iodine[ti] OR povidone-iodine[tiab]) AND (ofloxacin[tiab] OR levofloxacin[tiab] OR gatifloxacin[tiab] OR moxifloxacin[tiab] OR tobramycin[tiab] OR ciprofloxacin[tiab]) AND (flora[tiab] OR conjunctival[tiab] OR bacterial-load[tiab]) NOT review[pt]",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "32377412",
+        "28161927",
+        "16491231",
+        "12414411",
+        "36497871",
+        "19492956",
+        "15948791",
+        "18516418",
+        "30652764",
+        "31776820",
+        "21911665",
+        "25896749",
+        "25302013",
+        "23389553",
+        "22740305",
+        "19501409",
+        "37644955",
+        "18661264",
+        "36387728",
+        "34686120",
+        "17932841",
+        "20137430",
+        "19969216",
+        "15747646",
+        "22488148",
+        "21834670",
+        "35924017",
+        "17996212",
+        "23680628",
+        "39464754",
+        "37067932",
+        "39240403",
+        "26005550",
+        "14522770",
+        "32947383",
+        "38337066",
+        "18025652",
+        "16705504",
+        "26287981",
+        "29141384",
+        "15710810",
+        "22913866",
+        "19187664",
+        "26065447",
+        "22218245",
+        "35601846",
+        "9065940",
+        "23988041",
+        "42087126",
+        "33901100",
+        "26850150",
+        "33901101"
+      ],
+      "total": 52,
+      "warnings": []
+    },
+    "t65-pi-gel": {
+      "query": "(povidone-iodine[tiab] OR betadine[tiab] OR antisepsis[tiab]) AND (lidocaine-gel[tiab] OR lignocaine-gel[tiab] OR anesthetic-gel[tiab] OR anaesthetic-gel[tiab]) AND (intravitreal[tiab] OR endophthalmitis[tiab] OR conjunctiva*[tiab] OR antimicrobial[tiab] OR bacteri*[tiab]) NOT review[pt]",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "32427643",
+        "39675138",
+        "38782819",
+        "35255227",
+        "34310240",
+        "37009185",
+        "21366185",
+        "37642415",
+        "24862772",
+        "22283227"
+      ],
+      "total": 10,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "12589354": {
+      "pmid": "12589354",
+      "title": "Comparative in vivo bioactivity of modern H1-antihistamines on AMP challenge in atopic asthma.",
+      "year": "2003",
+      "doi": "10.1067/mai.2003.32",
+      "abstract_sha256": "c9f4341adca466a159cbf0298d6f593a6ab95d37f8a3e08ab25a69ae210add30"
+    },
+    "2972549": {
+      "pmid": "2972549",
+      "title": "Attenuation of cutaneous reactivity to histamine by cetirizine and dexchlorpheniramine.",
+      "year": "1988",
+      "doi": "10.1007/BF00558272",
+      "abstract_sha256": "79d03c7d5909d0db0388211f4ba17c57ec1827a92555c6133d0b1c099048c02f"
+    },
+    "19501409": {
+      "pmid": "19501409",
+      "title": "A prospective randomized evaluation of topical gatifloxacin on conjunctival flora in patients undergoing intravitreal injections.",
+      "year": "2009",
+      "doi": "10.1016/j.ophtha.2009.02.024",
+      "abstract_sha256": "0e4c34bf60401e37d5c6e08574be0b6a131cdf5288979fec372681534505f27a"
+    },
+    "19969216": {
+      "pmid": "19969216",
+      "title": "Preoperative topical moxifloxacin 0.5% and povidone-iodine 5.0% versus povidone-iodine 5.0% alone to reduce bacterial colonization in the conjunctival sac.",
+      "year": "2009",
+      "doi": "10.1016/j.jcrs.2009.06.038",
+      "abstract_sha256": "ab0004107d3417f4ed4e7be42af2ed3d9de84f3ed259617f53bbbfb781eb92ec"
+    },
+    "37642415": {
+      "pmid": "37642415",
+      "title": "Lowering the Incidence of Endophthalmitis Following Intravitreal Anti-VEGF Injection: An Analysis of Aseptic Protocol Adjustment.",
+      "year": "2023",
+      "doi": "10.3928/23258160-20230808-01",
+      "abstract_sha256": "a8dfd5f7134776cc1c18e18408722ed3883d48cf464e9ae7eef2c2f30de941b7"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "levocetirizine dihydrochloride",
+        "adenosine monophosphate"
+      ],
+      "searches": [
+        "t65x-prov"
+      ],
+      "findings": [
+        {
+          "pmid": "12589354",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "AMP PC20 twelve hours after single H1 antihistamine dose",
+          "direction": "increased",
+          "observation": "levocetirizine dihydrochloride 5 mg 後，AMP PC20 幾何平均值 ± SEM 為 163 ± 48 mg/mL，安慰劑 86 ± 29 mg/mL（P<0.05）。達到相同反應需較高刺激濃度，與氣道高反應性降低相符。",
+          "pathways": [],
+          "measurements": {
+            "shared_n": 16.0,
+            "inhaled_steroid_n": 10.0,
+            "dose_mg": 5.0,
+            "interval_h": 12.0,
+            "pc20_mg_ml": 163.0,
+            "pc20_sem": 48.0,
+            "placebo_pc20_mg_ml": 86.0,
+            "placebo_sem": 29.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "desloratadine",
+        "adenosine monophosphate"
+      ],
+      "searches": [
+        "t65x-prov"
+      ],
+      "findings": [
+        {
+          "pmid": "12589354",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "AMP PC20 twelve hours after single H1 antihistamine dose",
+          "direction": "increased",
+          "observation": "desloratadine 5 mg 後，AMP PC20 幾何平均值 ± SEM 為 189 ± 54 mg/mL，安慰劑 86 ± 29 mg/mL（P<0.05）。達到相同反應需較高刺激濃度，與氣道高反應性降低相符。",
+          "pathways": [],
+          "measurements": {
+            "shared_n": 16.0,
+            "inhaled_steroid_n": 10.0,
+            "dose_mg": 5.0,
+            "interval_h": 12.0,
+            "pc20_mg_ml": 189.0,
+            "pc20_sem": 54.0,
+            "placebo_pc20_mg_ml": 86.0,
+            "placebo_sem": 29.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "fexofenadine hydrochloride",
+        "adenosine monophosphate"
+      ],
+      "searches": [
+        "t65x-prov"
+      ],
+      "findings": [
+        {
+          "pmid": "12589354",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "AMP PC20 twelve hours after single H1 antihistamine dose",
+          "direction": "increased",
+          "observation": "fexofenadine hydrochloride 180 mg 後，AMP PC20 幾何平均值 ± SEM 為 176 ± 57 mg/mL，安慰劑 86 ± 29 mg/mL（P<0.05）。達到相同反應需較高刺激濃度，與氣道高反應性降低相符。",
+          "pathways": [],
+          "measurements": {
+            "shared_n": 16.0,
+            "inhaled_steroid_n": 10.0,
+            "dose_mg": 180.0,
+            "interval_h": 12.0,
+            "pc20_mg_ml": 176.0,
+            "pc20_sem": 57.0,
+            "placebo_pc20_mg_ml": 86.0,
+            "placebo_sem": 29.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "dexchlorpheniramine maleate",
+        "histamine"
+      ],
+      "searches": [
+        "t65x-prov"
+      ],
+      "findings": [
+        {
+          "pmid": "2972549",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "histamine-induced cutaneous wheal size under active H1 antihistamine comparison",
+          "direction": "reported",
+          "observation": "緩釋 dexchlorpheniramine maleate 6 mg 相較 cetirizine di-HCl 10 mg 對組織胺風疹塊的抑制較弱。比較時段為給藥後 2 至 24 小時。",
+          "pathways": [],
+          "measurements": {
+            "shared_n": 12.0,
+            "dose_mg": 6.0,
+            "start_h": 2.0,
+            "end_h": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cetirizine dihydrochloride",
+        "histamine"
+      ],
+      "searches": [
+        "t65x-prov"
+      ],
+      "findings": [
+        {
+          "pmid": "2972549",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "histamine-induced cutaneous wheal size under active H1 antihistamine comparison",
+          "direction": "decreased",
+          "observation": "cetirizine di-HCl 10 mg 相較緩釋 dexchlorpheniramine maleate 6 mg 更顯著抑制組織胺風疹塊。比較時段為給藥後 2 至 24 小時。",
+          "pathways": [],
+          "measurements": {
+            "shared_n": 12.0,
+            "dose_mg": 10.0,
+            "start_h": 2.0,
+            "end_h": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "gatifloxacin",
+        "povidone-iodine"
+      ],
+      "searches": [
+        "t65-pi-ant"
+      ],
+      "findings": [
+        {
+          "pmid": "19501409",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "conjunctival culture positivity before and after topical antisepsis by gatifloxacin pretreatment",
+          "direction": "mixed",
+          "observation": "先用 gatifloxacin 三日與未預處置相比，消毒前陽性率 21% 對 48%（P=0.005），使用 povidone-iodine 後為 8% 對 4%（P=0.324）。",
+          "pathways": [],
+          "measurements": {
+            "patients": 129.0,
+            "planned_injections": 273.0,
+            "days": 3.0,
+            "before_pct": 21.0,
+            "control_before_pct": 48.0,
+            "before_p": 0.005,
+            "after_pct": 8.0,
+            "control_after_pct": 4.0,
+            "after_p": 0.324
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "moxifloxacin",
+        "povidone-iodine"
+      ],
+      "searches": [
+        "t65-pi-ant"
+      ],
+      "findings": [
+        {
+          "pmid": "19969216",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "preoperative conjunctival culture after moxifloxacin or saline followed by antisepsis",
+          "direction": "no_significant_change",
+          "observation": "手術前加 moxifloxacin 組培養陽性 10/237，生理食鹽水組 6/227，作者報告未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "completed": 464.0,
+            "moxifloxacin_pct": 0.5,
+            "pvi_pct": 5.0,
+            "pvi_min": 3.0,
+            "treated_n": 237.0,
+            "control_n": 227.0,
+            "treated_positive": 10.0,
+            "control_positive": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "lidocaine",
+        "povidone-iodine"
+      ],
+      "searches": [
+        "t65-pi-gel"
+      ],
+      "findings": [
+        {
+          "pmid": "37642415",
+          "design": "observational",
+          "relation": "primary_source",
+          "endpoint": "endophthalmitis after intravitreal injections by antisepsis and anaesthesia order",
+          "direction": "reported",
+          "observation": "先用 lidocaine gel 時有 59/65307 次眼內炎，改先用 povidone-iodine 後為 13/37601 次（P=0.001）。兩組最佳矯正視力未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "sites": 9.0,
+            "injections": 102908.0,
+            "pvi_pct": 10.0,
+            "lidocaine_pct": 2.0,
+            "gel_first_injections": 65307.0,
+            "gel_first_cases": 59.0,
+            "pvi_first_injections": 37601.0,
+            "pvi_first_cases": 13.0,
+            "p": 0.001
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "adenosine monophosphate",
+        "levocetirizine dihydrochloride"
+      ],
+      "pmid": "12589354",
+      "endpoint": "AMP PC20 twelve hours after single H1 antihistamine dose",
+      "locator": "abstract",
+      "source_sha256": "c9f4341adca466a159cbf0298d6f593a6ab95d37f8a3e08ab25a69ae210add30",
+      "index_drug": "adenosine monophosphate",
+      "measured_entity": "physiologic_response",
+      "population": "16 名輕至中度異位性氣喘患者，10 名使用吸入型類固醇。隨機雙盲交叉，各臂單次用一種 H1 抗組織胺或安慰劑，12 小時後 AMP 激發。",
+      "limits": "三個藥物臂共用同一群人，未見藥物間顯著差異。體外結合力不是此人體終點。不能推定三藥合用、等效或外推至台灣特定製劑。"
+    },
+    {
+      "pair": [
+        "adenosine monophosphate",
+        "desloratadine"
+      ],
+      "pmid": "12589354",
+      "endpoint": "AMP PC20 twelve hours after single H1 antihistamine dose",
+      "locator": "abstract",
+      "source_sha256": "c9f4341adca466a159cbf0298d6f593a6ab95d37f8a3e08ab25a69ae210add30",
+      "index_drug": "adenosine monophosphate",
+      "measured_entity": "physiologic_response",
+      "population": "16 名輕至中度異位性氣喘患者，10 名使用吸入型類固醇。隨機雙盲交叉，各臂單次用一種 H1 抗組織胺或安慰劑，12 小時後 AMP 激發。",
+      "limits": "三個藥物臂共用同一群人，未見藥物間顯著差異。體外結合力不是此人體終點。不能推定三藥合用、等效或外推至台灣特定製劑。"
+    },
+    {
+      "pair": [
+        "adenosine monophosphate",
+        "fexofenadine hydrochloride"
+      ],
+      "pmid": "12589354",
+      "endpoint": "AMP PC20 twelve hours after single H1 antihistamine dose",
+      "locator": "abstract",
+      "source_sha256": "c9f4341adca466a159cbf0298d6f593a6ab95d37f8a3e08ab25a69ae210add30",
+      "index_drug": "adenosine monophosphate",
+      "measured_entity": "physiologic_response",
+      "population": "16 名輕至中度異位性氣喘患者，10 名使用吸入型類固醇。隨機雙盲交叉，各臂單次用一種 H1 抗組織胺或安慰劑，12 小時後 AMP 激發。",
+      "limits": "三個藥物臂共用同一群人，未見藥物間顯著差異。體外結合力不是此人體終點。不能推定三藥合用、等效或外推至台灣特定製劑。"
+    },
+    {
+      "pair": [
+        "dexchlorpheniramine maleate",
+        "histamine"
+      ],
+      "pmid": "2972549",
+      "endpoint": "histamine-induced cutaneous wheal size under active H1 antihistamine comparison",
+      "locator": "abstract",
+      "source_sha256": "79d03c7d5909d0db0388211f4ba17c57ec1827a92555c6133d0b1c099048c02f",
+      "index_drug": "histamine",
+      "measured_entity": "physiologic_response",
+      "population": "12 名健康女性雙盲交叉比較兩種抗組織胺對組織胺誘發風疹塊的反應。",
+      "limits": "同一交叉研究的相對比較，摘要未列安慰劑差、風疹塊絕對值、組織胺劑量或鹽型。不能拆成兩項獨立試驗或推定兩種抗組織胺同服。"
+    },
+    {
+      "pair": [
+        "cetirizine dihydrochloride",
+        "histamine"
+      ],
+      "pmid": "2972549",
+      "endpoint": "histamine-induced cutaneous wheal size under active H1 antihistamine comparison",
+      "locator": "abstract",
+      "source_sha256": "79d03c7d5909d0db0388211f4ba17c57ec1827a92555c6133d0b1c099048c02f",
+      "index_drug": "histamine",
+      "measured_entity": "physiologic_response",
+      "population": "12 名健康女性雙盲交叉比較兩種抗組織胺對組織胺誘發風疹塊的反應。",
+      "limits": "同一交叉研究的相對比較，摘要未列安慰劑差、風疹塊絕對值、組織胺劑量或鹽型。不能拆成兩項獨立試驗或推定兩種抗組織胺同服。"
+    },
+    {
+      "pair": [
+        "gatifloxacin",
+        "povidone-iodine"
+      ],
+      "pmid": "19501409",
+      "endpoint": "conjunctival culture positivity before and after topical antisepsis by gatifloxacin pretreatment",
+      "locator": "abstract",
+      "source_sha256": "0e4c34bf60401e37d5c6e08574be0b6a131cdf5288979fec372681534505f27a",
+      "index_drug": "povidone-iodine",
+      "measured_entity": "physiologic_response",
+      "population": "129 人預計接受 273 次玻璃體內注射。隨機單盲比較局部 gatifloxacin 預處置或無抗生素，兩組均使用 povidone-iodine。",
+      "limits": "兩階段各自比較，未列交互作用檢定或各階段分母。培養陽性不是眼內炎，不能將注射數當人數或推定拮抗。"
+    },
+    {
+      "pair": [
+        "moxifloxacin",
+        "povidone-iodine"
+      ],
+      "pmid": "19969216",
+      "endpoint": "preoperative conjunctival culture after moxifloxacin or saline followed by antisepsis",
+      "locator": "abstract",
+      "source_sha256": "ab0004107d3417f4ed4e7be42af2ed3d9de84f3ed259617f53bbbfb781eb92ec",
+      "index_drug": "povidone-iodine",
+      "measured_entity": "physiologic_response",
+      "population": "成人眼內手術前兩小時隨機分派局部 moxifloxacin 0.5% 或生理食鹽水。兩組術前均以 povidone-iodine 5% 處置三分鐘。",
+      "limits": "無單用抗生素組，不能由加藥比較判定交互作用、等效或術後感染風險。"
+    },
+    {
+      "pair": [
+        "lidocaine",
+        "povidone-iodine"
+      ],
+      "pmid": "37642415",
+      "endpoint": "endophthalmitis after intravitreal injections by antisepsis and anaesthesia order",
+      "locator": "abstract",
+      "source_sha256": "a8dfd5f7134776cc1c18e18408722ed3883d48cf464e9ae7eef2c2f30de941b7",
+      "index_drug": "povidone-iodine",
+      "measured_entity": "physiologic_response",
+      "population": "九處院所玻璃體內注射回溯研究。2020 年 3 月 1 日更換流程，局部 lidocaine gel 2% 由先於 povidone-iodine 10% 改為後用。",
+      "limits": "分母為注射次數。時期、院所及重複注射可能混雜，未證實凝膠屏障機制或因果關係，不直接外推其他濃度或部位。"
+    }
+  ]
+}
