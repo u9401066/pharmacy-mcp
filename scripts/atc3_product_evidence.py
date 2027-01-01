@@ -99,8 +99,9 @@ PREVIOUS = {
     "s90b": "s88b",
     "s92b": "s90b",
     "s94b": "s92b",
+    "s96b": "s94b",
 }
-LATEST = "s94b"
+LATEST = "s96b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -152,6 +153,7 @@ CAPTURE_DATES = {
     "s90b": "20270101",
     "s92b": "20270101",
     "s94b": "20270101",
+    "s96b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1287,6 +1289,10 @@ REVIEWED_INJECTION_ROUTES = {
 
 # Visual page review is bound to BOTH inserts. It does not change text extraction
 # results, establish which version is approved, or attest to an interaction.
+THIAMINE_PAGES = (
+    "e3045e4361366ba008ed9c97cabefc97758a7abbf16b2612b2b756a3d533b36f",
+    "b831af566224452f1911294288c545bc653e6ea435222ed3221062f6403497d7",
+)
 OXYTOCIN_PAGES = (
     "d868efa08f19156913d68a81a91c57ab2eee13a77df2f35c101d3b50706d2cd3",
     "2c259c59d14dff127e6e031470cd4cf162f0fd9a944964ad75801172df02103e",
@@ -1388,6 +1394,11 @@ def screen_routes(row, product_route, partners, screen):
         reviewed = {
             ADAPALENE_GEL: ADAPALENE_GEL_HASH,
             (
+                "AC44649321",
+                "衛署藥製字第044649號",
+                "乳膏劑",
+            ): "42e22c30732269be1a60893001711f9298907717f1e7cbbf551bcba46d56b3a1",
+            (
                 "AC19616321",
                 "衛署藥製字第019616號",
                 "軟膏劑",
@@ -1415,7 +1426,45 @@ def screen_routes(row, product_route, partners, screen):
         product_route = "cutaneous"
     by_use = None
     visual = screen.get("visual_pages")
-    if visual is not None:
+    if visual is not None and row["code"] == "NC10004212":
+        if (
+            product_route != "injection"
+            or row["form"] != "注射劑"
+            or row["permit"] != "內衛藥製字第010004號"
+            or row["ingredient"]
+            != "THIAMINE HCL (=THIAMINE CHLORIDE HYDROCHLORIDE) 50 MG/ML"
+            or tuple(hashes) != THIAMINE_PAGES
+            or any(c["scope"] != "pdf_permit_unverified" for c in captures)
+            or visual
+            != [
+                {"sha256": digest, "page": 1, "locator": locator}
+                for digest, locator in zip(
+                    THIAMINE_PAGES,
+                    ("組成、用法用量、包裝及證號", "成分、用法用量、包裝及證號"),
+                    strict=True,
+                )
+            ]
+            or set(screen)
+            != {
+                "code",
+                "source_sha256s",
+                "studies",
+                "visual_pages",
+                "indication_routes",
+            }
+        ):
+            raise ValueError("Unbound thiamine visual review")
+        by_use = {
+            "historical_label_only": [
+                "subcutaneous",
+                "intramuscular",
+                "intravenous",
+                "intrathecal",
+            ]
+        }
+        allowed = set(by_use["historical_label_only"])
+        visual_limits = "兩份原圖同列 010004 號。第一份標示 100 mg/2 mL，第二份明列鹽酸鹽 50 mg/mL。保留歷史文字，不確認現行核准途徑、製劑等同或安全性。"
+    elif visual is not None:
         if (
             product_route != "injection"
             or row["code"] != "AC33873229"
@@ -1442,6 +1491,7 @@ def screen_routes(row, product_route, partners, screen):
             "labor_induction_or_augmentation": ["intravenous"],
         }
         allowed = set(by_use["general_administration"])
+        visual_limits = "兩版均為 10 IU/mL，包裝記載不同。誘發或刺激分娩限靜脈輸液。未確定核准版次或產後試驗的劑量及速率適用性。"
     elif product_route == "injection":
         detail = screen.get("injection_route")
         multi = screen.get("injection_routes")
@@ -1561,7 +1611,7 @@ def screen_routes(row, product_route, partners, screen):
         **(
             {
                 "visual_pages": visual,
-                "limits": "兩版均為 10 IU/mL，包裝記載不同。誘發或刺激分娩限靜脈輸液。未確定核准版次或產後試驗的劑量及速率適用性。",
+                "limits": visual_limits,
             }
             if visual
             else {}

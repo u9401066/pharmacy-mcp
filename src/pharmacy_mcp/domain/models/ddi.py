@@ -881,6 +881,19 @@ class DDIGraph:
             # Generated claims inherit pair order. When it disagrees with the
             # indexed study drug, report the endpoint without guessing causal roles.
             first = findings[0] if findings else {}
+            # A later review may document both single-agent arms for another
+            # endpoint in the original trial. Keep the initial coding in studies.
+            if first.get("design") == "randomized_add_on" and any(
+                f.get("component_controls")
+                and f["pmid"] == first["pmid"]
+                and f["endpoint"] != first["endpoint"]
+                for f in findings
+            ):
+                c = {
+                    **c,
+                    "shared_control_pmid": first["pmid"],
+                    "mechanism": "Same report, distinct endpoints. Both monotherapy arms documented on follow-up. Do not double count participants or infer synergy.",
+                }
             condition = first.get("study_condition")
             if (
                 condition

@@ -1566,7 +1566,16 @@ class DDIEvidenceProvider:
             warnings.append(
                 "研究含兩個單方對照，成分劑量可能不同。不得據此推定協同、因果方向、等效或產品適用性。"
             )
-        if has_add_on:
+        if any(c.get("shared_control_pmid") for c in data["claims"]):
+            warnings.append(
+                "同篇研究另有兩個單方對照的終點。保留初次 randomized_add_on 分類，不重複計算受試者，也不能推論協同。"
+            )
+        if any(
+            study["design"] == "randomized_add_on"
+            and study["pmid"] != claim.get("shared_control_pmid")
+            for claim in data["claims"]
+            for study in claim.get("studies", [])
+        ):
             warnings.append(
                 "randomized_add_on 僅比較加藥後的聯合療效，不能據此判定藥物交互作用、協同作用、因果方向或安全性。"
             )

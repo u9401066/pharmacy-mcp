@@ -2909,3 +2909,29 @@ d=docs/architecture/atc3
 python scripts/atc3_reading_batch.py "$d/sweep-114-s92b.json" "$d/sweep-114-s94b.json" "$d/reading-changes-s94b.json" .cache/atc3 --assay-roles "$d/s95-plan-preflight.json"
 python scripts/atc3_reading_review.py "$d/triage-114-s94b.json" --cache .cache/atc3 --changes "$d/reading-changes-s94b.json" --preflight "$d/s95-follow-preflight.json" --notes "$d/s95-notes.json"
 ```
+
+## s96b
+
+[26 頁以藥名限定標題的完整收件](architecture/atc3/s96-receipts.json)有 1,009 筆，[去重 951 篇](architecture/atc3/s96-preflight.json)，其中 498 篇曾出現。另有四頁詞警示或筆數不全，未採用。[新增四組配對、四篇文獻及一個同篇終點](../src/pharmacy_mcp/data/ddi_batches/20270101-s96b.json)。[圖譜 1,186 篇](architecture/atc3/s96b-status.json)全有收件，當次未命中出版狀態警示。全文回查 21612319 僅取得存取提示，7318177、27500896、26472098 未取得正文。下列結果以 PubMed 摘要為限。
+
+| 固定分母 | 凍結對照 | s94b | [s96b](architecture/atc3/progress-114-s96b.json) |
+|---|---:|---:|---:|
+| 459 席至少一位 | 34 | 322 | 322 |
+| 459 席至少三位 | 10 | 300 | 302 |
+| 436 名稱至少三位 | 10 | 279 | 281 |
+| 10 個額外高風險名稱至少三位 | 7 | 10 | 10 |
+
+302/459 為 65.80%，距 414 席差 112 席。其中 193 席品項欄位一致。[產品差異](architecture/atc3/product-114-s96b-review.json)包含兩個新增席次和一種原有膠囊的途徑複核。累計 244 份仿單收件，16 份 PDF 無文字，9 份未能由文字核實證號。能逐節比對至少三位夥伴的仍有 44 席，排除未解來源差異後 38 席。
+
+- [21612319](https://pubmed.ncbi.nlm.nih.gov/21612319/) 的 150 人隨機雙盲試驗同時有 azelaic acid 5%、clindamycin 2% 與合用組。舊批保留痤瘡嚴重度指數的初次分類。這次補入十二週總病灶數對兩個單方的比較。兩個方向均回傳同一個 `shared_control_pmid`，不重複計算人數，也無法據此判定協同。七人有不良反應，所報 22% 的分母待查。[27500896](https://pubmed.ncbi.nlm.nih.gov/27500896/) 缺單用 glycolic acid 組，僅列加藥結果。
+- [7318177](https://pubmed.ncbi.nlm.nih.gov/7318177/) 共 20 人，研究分別合用多種維生素。作者報告 thiamine 同時給予時未見血漿 vitamin E 變化。未確認該臂人數、途徑、劑量、鹽型及 vitamin E 形式。不能推論反向影響、無交互作用或可安全合用。
+- [33161105](https://pubmed.ncbi.nlm.nih.gov/33161105/) 和 [20430500](https://pubmed.ncbi.nlm.nih.gov/20430500/) 只有單一背景治療上加藥的比較。保留原文命名、給藥途徑和比較組，不增加直接夥伴。
+
+在開發環境重播下列查詢。D10A-3 為 200 mg/g 乳膏，仿單第 7 節無資訊。J01F-1 是口服膠囊，不能套用外用研究。A11D-1 兩份 PDF 第一頁均目視確認證號及用法位置，第一份為 100 mg/2 mL，第二份列 thiamine hydrochloride 50 mg/mL。綁定兩份雜湊及頁碼，保留文字抽取的停止狀態。歷史標示不能作為現行用藥指示。
+
+```sh
+python scripts/atc3_product_evidence.py lookup-many AC44649321 AC439911G0 NC10004212
+python scripts/atc3_product_evidence.py study-delta --batch s96b
+```
+
+[閱讀增量](architecture/atc3/reading-changes-s96b.json)新增 51 筆、移出 90 筆。[157 個未達標席次](architecture/atc3/triage-114-s96b.json)按 155 個名稱追查，10 席差一位、10 席差兩位、137 席仍缺三位。

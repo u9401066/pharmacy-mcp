@@ -1,0 +1,87 @@
+{
+  "patch_sha256": "3ebdf44d2c5a6dcde9d9ddab87518a4f53762a3e378bbb4586027ded947a6530",
+  "snapshot": "a6e9a07a583612305ed0faef201214e8c9c4b9481f14cfe6d403d2e87138d098",
+  "records": {
+    "A11D-1": {
+      "name": "THIAMINE",
+      "code": "NC10004212",
+      "ingredient": "THIAMINE HCL (=THIAMINE CHLORIDE HYDROCHLORIDE) 50 MG/ML",
+      "form": "注射劑",
+      "identity": "review",
+      "permit": "內衛藥製字第010004號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_0c6448af-fb90-4212-a575-ba859f2984b1?c=2",
+          "sha256": "e3045e4361366ba008ed9c97cabefc97758a7abbf16b2612b2b756a3d533b36f",
+          "observed": "2027-01-01T06:21:49.841937+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_0c6448af-fb90-4212-a575-ba859f2984b1?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_permit_unverified",
+          "hits": []
+        },
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_61eef262-9ec4-4aa2-9b8c-8dced8e22bdc?c=2",
+          "sha256": "b831af566224452f1911294288c545bc653e6ea435222ed3221062f6403497d7",
+          "observed": "2027-01-01T06:21:52.508273+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_61eef262-9ec4-4aa2-9b8c-8dced8e22bdc?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_permit_unverified",
+          "hits": []
+        }
+      ]
+    },
+    "D10A-3": {
+      "name": "AZELAIC ACID",
+      "code": "AC44649321",
+      "ingredient": "AZELAIC ACID 200 MG/GM",
+      "form": "乳膏劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第044649號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第044649號",
+          "sha256": "42e22c30732269be1a60893001711f9298907717f1e7cbbf551bcba46d56b3a1",
+          "observed": "2027-01-01T09:05:09.391623+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC044649%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "exit": 0,
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "3e644b48c31005951b00883a1203674b4ce8c142894a8d443f717213ebfa226c",
+            "3": "689b16baee31b0522bcafc29e0b3aebb95dbb9be8c2953ce62272ed781edb7de",
+            "7": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "J01F-1": {
+      "name": "CLINDAMYCIN",
+      "code": "AC439911G0",
+      "ingredient": "CLINDAMYCIN (HCL HYDRATE) 150 MG",
+      "form": "膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥製字第043991號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_24ea12f5-ce70-461c-bcc6-3d1a2172829b?c=2",
+          "sha256": "e0234d32970faab3d17bf92a3ff4797b8caadbb08b030359483946a53d36f81b",
+          "observed": "2026-12-31T18:57:55.799522+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_24ea12f5-ce70-461c-bcc6-3d1a2172829b?c=2",
+          "mime": "application/pdf",
+          "scope": "pdf_no_text",
+          "hits": []
+        }
+      ]
+    }
+  }
+}

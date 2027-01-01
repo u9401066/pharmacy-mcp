@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s96b
+
+[302/459，尚差 112 席](../docs/atc3.md#s96b)。s97 以 s96b 的 progress、status、triage、sweep、product 及本機 s96bresult.json、s96baudit.json 為基準，對照 s95-screen 查新增 51 筆，移出 90 筆不抹除舊資料。優先追十個差一位的名稱與無候選席次。注意同篇多終點與製劑分析，勿將兩份紙本仿單當作同一版。
+
 ## 2027-01-01 s95
 
 [28 篇分流](../docs/atc3.md#s95)。s94b 仍為 300/459。沿用 s94b 的各項基線及 s95-screen。s96plan 題名檢索有 26 頁可驗，查 21612319 的總病灶數及兩個單方臂、7318177 的外源 thiamine 合用條件。不修改 s14 歷史分類。

@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s94b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s96b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1264 and result["counts"] == {"endpoint": 9, "signal": 57}
+    assert result["pairs"] == 1268 and result["counts"] == {"endpoint": 9, "signal": 57}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -4606,3 +4606,34 @@ async def test_s94_comparator_and_specimen_differences_are_bidirectional():
     for drug in ("molsidomine", "nifedipine"):
         assert set(lookup("methylergometrine", partner=drug)["research"]) == {"2035442"}
     assert lookup("prazosin", partner="nifedipine")["claims"][0]["joint_response"]
+
+
+@pytest.mark.asyncio
+async def test_s96_distinct_outcomes_share_a_trial_and_preserve_prior_coding():
+    for term, partner in [
+        ("azelaic acid", "clindamycin"),
+        ("clindamycin", "azelaic acid"),
+    ]:
+        result = await PharmacyHarness().query(
+            term, intent="interaction", context={"partner": partner}
+        )
+        data = result.data["provider_results"]["ddi-evidence"]
+        assert result.status == "partial" and data["resolution"] == "reported"
+        assert set(data["research"]) == {"21612319"}
+        (claim,) = data["claims"]
+        assert claim["shared_control_pmid"] == "21612319" and claim["joint_response"]
+        assert "affected" not in claim and "coadministered" not in claim
+        old, new = claim["studies"]
+        assert old["design"] == "randomized_add_on" and "severity" in old["endpoint"]
+        assert (
+            new["relation"] == "supporting_endpoint"
+            and "total lesion count" in new["endpoint"]
+        )
+        assert set(new["component_controls"]["monotherapy"]) == {term, partner}
+        assert any("不重複計算" in w for w in result.warnings)
+    assert (
+        lookup("azelaic acid", partner="glycolic acid")["resolution"] == "add_on_only"
+    )
+    (finding,) = lookup("thiamine", partner="vitamin e")["claims"][0]["studies"]
+    assert finding["pmid"] == "7318177" and finding["direction"] == "reported"
+    assert finding["study_condition"]["index_drug"] == "vitamin e"

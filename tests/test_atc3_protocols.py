@@ -100,6 +100,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s90b", "s88b", 321, 300, 192, 1161),
         ("s92b", "s90b", 322, 300, 192, 1167),
         ("s94b", "s92b", 322, 300, 192, 1182),
+        ("s96b", "s94b", 322, 302, 193, 1186),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -922,3 +923,48 @@ def test_s94_do_not_borrow_salts_or_add_on_arms():
             methods["cached_responses"](Path(folder) / "review", files)
             == trail["captures"]
         )
+
+
+def test_s96_bound_visual_review_preserves_text_failure_and_unknown_routes():
+    p = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    read = p["read"]
+    d = M["DATA"]
+    patch, index, review = map(read, p["locations"]("s96b"))
+    row = index["records"]["A11D-1"]
+    assert all(c["scope"] == "pdf_permit_unverified" for c in row["captures"])
+    screen = review["route_screens"]["A11D-1"]
+    partners = patch["evidence"]["THIAMINE"]["after"]
+    result = p["screen_routes"](row, "injection", partners, screen)
+    assert result["clinical_transfer"] is False
+    assert result["studies"]["7318177"]["status"] == "unknown"
+    assert result["studies"]["37151050"]["status"] == "different_route"
+    for changes in (
+        {"visual_pages": screen["visual_pages"][:1]},
+        {"indication_routes": {"historical_label_only": ["intravenous"]}},
+    ):
+        with pytest.raises(ValueError):
+            p["screen_routes"](row, "injection", partners, {**screen, **changes})
+    with pytest.raises(ValueError):
+        p["screen_routes"]({**row, "permit": "another"}, "injection", partners, screen)
+    aza = index["records"]["D10A-3"]
+    controls = review["route_screens"]["D10A-3"]
+    arms = patch["evidence"]["AZELAIC ACID"]["after"]
+    assert arms["clindamycin"] == ["21612319"]
+    assert (
+        p["screen_routes"](aza, "topical", arms, controls)["studies"]["21612319"][
+            "status"
+        ]
+        == "same_route"
+    )
+    with pytest.raises(ValueError):
+        p["screen_routes"](
+            {**aza, "code": "another"}, "topical", arms, {**controls, "code": "another"}
+        )
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    preflight = d / "s96-preflight.json"
+    packet = read(ROOT / "src/pharmacy_mcp/data/ddi_batches/20270101-s96b.json")
+    for decision in packet["decisions"]:
+        gate["check_selection"](read(preflight), decision)
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        gate["replay"](Path(folder), preflight)
+        p["extend_review"](review, Path(folder) / "pklabels", "s96b")

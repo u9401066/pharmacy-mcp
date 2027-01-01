@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Track distinct endpoints under one PMID](docs/atc3.md#s96b) and verify the Taiwan azelaic acid and thiamine presentations. Evidence 2027.1.1.52 reaches 302/459 slots with three partners.
+
 - [Isolate held abstracts](docs/atc3.md#s95) during assay review without discarding the other leads or bypassing capture checks.
 
 - [Add 15 research pairs](docs/atc3.md#s94b) and retain two unresolved comparisons across formulations and specimen types. Keep seven Taiwan product reviews separate from ingredient-level findings. Evidence 2027.1.1.51.

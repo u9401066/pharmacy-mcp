@@ -1,0 +1,421 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s96b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s96-aza": {
+      "query": "(azelaic-acid[ti]) AND (gel[tiab] OR foam[tiab] OR treatment[tiab] OR cream[tiab] OR combination[tiab] OR responses[tiab] OR effect[tiab] OR comparative[tiab]) AND (alone[tiab] OR monotherapy[tiab] OR versus[tiab] OR randomized[tiab] OR double-blind[tiab] OR combinations[tiab] OR gel-plus[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "38734843",
+        "20684146",
+        "24416747",
+        "40256059",
+        "18561584",
+        "31013011",
+        "9829446",
+        "20804622",
+        "21612319",
+        "24280645",
+        "11701404",
+        "20394495",
+        "17456913",
+        "26472098",
+        "9125756",
+        "26915831",
+        "32257457",
+        "10598760",
+        "16343028",
+        "9829447",
+        "2938615",
+        "33923739",
+        "2528260",
+        "32995324",
+        "9737831",
+        "2438874",
+        "3207614",
+        "12399672",
+        "12789172",
+        "30484113",
+        "42572367",
+        "26244354",
+        "27500896",
+        "25607798",
+        "2534552",
+        "29862871",
+        "21916272",
+        "25814702",
+        "28299301",
+        "2528257",
+        "10365928",
+        "31133144",
+        "27874885",
+        "29484094",
+        "27814413",
+        "3073279",
+        "19588640",
+        "39444646",
+        "25399481",
+        "23378709",
+        "14623704",
+        "16281587",
+        "20645521",
+        "37213446",
+        "37496546"
+      ],
+      "total": 65,
+      "warnings": []
+    },
+    "s96-th": {
+      "query": "(thiamine[ti] OR thiamin[ti] OR vitamin-b1[ti]) AND (pharmacokinetic*[tiab] OR bioavailability[tiab] OR absorption[tiab] OR volunteers[tiab] OR peak-concentration[tiab] OR AUC[tiab] OR clearance[tiab] OR co-administration[tiab]) AND (interaction*[tiab] OR coadminist*[tiab] OR concomitant*[tiab] OR drug*[tiab] OR medication*[tiab] OR simultaneous*[tiab] OR metformin[tiab] OR trimethoprim[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "26528626",
+        "25063672",
+        "1476555",
+        "32869036",
+        "19155578",
+        "28296385",
+        "24282057",
+        "33037045",
+        "28763984",
+        "7318177",
+        "12054756",
+        "31593619",
+        "26828122",
+        "39302148",
+        "2280348",
+        "41711070",
+        "16840290",
+        "910744",
+        "23285265",
+        "1317136",
+        "35484175",
+        "36840013",
+        "41454778",
+        "18990522",
+        "8429493",
+        "37197459",
+        "33737877",
+        "41301709",
+        "26616989",
+        "37892265",
+        "37151050",
+        "36919646",
+        "8913987",
+        "39967150",
+        "20575793",
+        "7731897",
+        "16837121",
+        "29872626",
+        "18083562",
+        "8946985",
+        "42864503",
+        "9279296",
+        "6500755",
+        "22994427",
+        "928957"
+      ],
+      "total": 45,
+      "warnings": []
+    },
+    "s96-meco": {
+      "query": "(mecobalamin[ti] OR methylcobalamin[ti]) AND (combination[tiab] OR coadministration[tiab] OR concomitant[tiab] OR simultaneously[tiab] OR combination-therapy[tiab]) AND (monotherapy[tiab] OR alone[tiab] OR placebo[tiab] OR groups[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "34930660",
+        "33161105",
+        "32372561",
+        "27916242",
+        "31081330",
+        "20430500",
+        "21206429",
+        "21769070",
+        "8749227",
+        "42486517",
+        "42411524",
+        "24753654",
+        "42255658",
+        "26200815",
+        "17425871",
+        "34124841",
+        "22159928",
+        "41580678",
+        "25052901",
+        "38892484",
+        "25506182",
+        "24602352",
+        "42028450",
+        "25027297",
+        "42393386"
+      ],
+      "total": 25,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "21612319": {
+      "pmid": "21612319",
+      "title": "Combination of azelaic acid 5% and clindamycin 2% for the treatment of acne vulgaris.",
+      "year": "2011",
+      "doi": "10.3109/15569527.2011.581257",
+      "abstract_sha256": "0bd80236c2e22065326911a3e1707ef9f1111b154060e24da1c17d1e1716f8a9"
+    },
+    "7318177": {
+      "pmid": "7318177",
+      "title": "Studies on interactions of vitamin E with thiamine, niacin and vitamin B12.",
+      "year": "1981",
+      "doi": "10.1016/0009-8981(81)90163-7",
+      "abstract_sha256": "e5fdbc490d88ab6d117fc6963a564a13c5f643f63a945d8b7030fcda44baf254"
+    },
+    "27500896": {
+      "pmid": "27500896",
+      "title": "Combination of glycolic acid peel and topical 20% azelaic acid cream in melasma patients: efficacy and improvement in quality of life.",
+      "year": "2017",
+      "doi": "10.1111/jocd.12260",
+      "abstract_sha256": "ee4531aa30bf512833889f60f021b6f863d61b0412171d385a89864a367247bb"
+    },
+    "33161105": {
+      "pmid": "33161105",
+      "title": "Analysis of the effect of probucol-mecobalamin tablets combination on oxidative stress in patients with diabetic peripheral neuropathy.",
+      "year": "2021",
+      "doi": "10.1016/j.neulet.2020.135484",
+      "abstract_sha256": "78ebd1aeab20df5948f6da4e9276fea8dfeed86a233d29ed4038098a66a8f283"
+    },
+    "20430500": {
+      "pmid": "20430500",
+      "title": "Randomized controlled trial of the effect of short-term coadministration of methylcobalamin and folate on serum ADMA concentration in patients receiving long-term hemodialysis.",
+      "year": "2010",
+      "doi": "10.1053/j.ajkd.2009.12.035",
+      "abstract_sha256": "ce5459aa837228f91f4cefbaf2a923d6372fd218cfa6265647aba21945e714ab"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "azelaic acid",
+        "clindamycin"
+      ],
+      "searches": [
+        "s96-aza"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "azelaic acid": "外用 5%",
+              "clindamycin": "外用 2%"
+            },
+            "combination": "兩藥合用凝膠，基劑及用量待核",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "21612319",
+          "design": "randomized_trial",
+          "relation": "supporting_endpoint",
+          "endpoint": "total lesion count after twelve weeks compared with each topical monotherapy",
+          "direction": "decreased",
+          "observation": "合用組總病灶數相對基線下降（P<0.01），相對兩單方亦報告降幅較大（摘要列 P<0.05 或 P<0.01，未逐項指派）。此為同篇另一終點，未重複計入樣本。",
+          "pathways": [],
+          "measurements": {
+            "n": 150.0,
+            "male": 88.0,
+            "female": 62.0,
+            "weeks": 12.0,
+            "assessment_interval_weeks": 4.0,
+            "azelaic_acid_pct": 5.0,
+            "clindamycin_pct": 2.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "thiamine",
+        "vitamin e"
+      ],
+      "searches": [
+        "s96-th"
+      ],
+      "findings": [
+        {
+          "pmid": "7318177",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "plasma vitamin E levels during simultaneous thiamine administration",
+          "direction": "reported",
+          "observation": "作者報告同時給予 thiamine 時未觀察到血漿維生素 E 濃度變化，未列效應量、區間或顯著性。",
+          "pathways": [],
+          "measurements": {
+            "total_volunteers": 20.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "glycolic acid",
+        "azelaic acid"
+      ],
+      "searches": [
+        "s96-aza"
+      ],
+      "findings": [
+        {
+          "pmid": "27500896",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "melasma severity after adding serial peels to topical cream",
+          "direction": "reported",
+          "observation": "作者報告合用組自第十二週起 MASI 改善與降幅相對單用乳膏達顯著，治療後生活品質量表分數亦較低。",
+          "pathways": [],
+          "measurements": {
+            "n": 60.0,
+            "weeks": 24.0,
+            "azelaic_acid_pct": 20.0,
+            "peel_interval_weeks": 3.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "probucol",
+        "mecobalamin"
+      ],
+      "searches": [
+        "s96-meco"
+      ],
+      "findings": [
+        {
+          "pmid": "33161105",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "response rate after adding probucol to mecobalamin in peripheral neuropathy",
+          "direction": "reported",
+          "observation": "作者報告合用組與對照組臨床有效率 94.23% 與 78.85%（P<0.05）。不良反應 3.85% 與 5.77%（P>0.05）。",
+          "pathways": [],
+          "measurements": {
+            "n": 104.0,
+            "per_group": 52.0,
+            "months": 3.0,
+            "combined_pct": 94.23,
+            "control_pct": 78.85,
+            "combined_ae_pct": 3.85,
+            "control_ae_pct": 5.77
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "methylcobalamin",
+        "folate"
+      ],
+      "searches": [
+        "s96-meco"
+      ],
+      "findings": [
+        {
+          "pmid": "20430500",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "plasma homocysteine normalization and ADMA reduction in maintenance hemodialysis",
+          "direction": "reported",
+          "observation": "血漿同半胱胺酸恢復正常，合用 18/20、單用 folate 6/20。ADMA 下降 25.4±10.2% 與 13.2±11.2%，兩項比較均 P<0.001。",
+          "pathways": [],
+          "measurements": {
+            "n": 40.0,
+            "per_group": 20.0,
+            "combined_normalized": 18.0,
+            "control_normalized": 6.0,
+            "combined_adma_drop_pct": 25.4,
+            "control_adma_drop_pct": 13.2,
+            "weeks": 3.0,
+            "folate_mg_day": 15.0,
+            "methylcobalamin_ug": 500.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "thiamine",
+        "vitamin e"
+      ],
+      "pmid": "7318177",
+      "endpoint": "plasma vitamin E levels during simultaneous thiamine administration",
+      "locator": "abstract",
+      "source_sha256": "e5fdbc490d88ab6d117fc6963a564a13c5f643f63a945d8b7030fcda44baf254",
+      "index_drug": "vitamin e",
+      "measured_entity": "parent",
+      "population": "共 20 位成年男性志願者，研究分別考察 thiamine、niacin 或 vitamin B12 與 vitamin E 同時給予的影響。",
+      "limits": "各臂人數、劑量、途徑、維生素 E 形式及 thiamine 鹽型未確認。限此方向的血漿濃度，不能推論反向營養狀態、安全、等效或台灣注射品項。"
+    },
+    {
+      "pair": [
+        "azelaic acid",
+        "glycolic acid"
+      ],
+      "pmid": "27500896",
+      "endpoint": "melasma severity after adding serial peels to topical cream",
+      "locator": "abstract",
+      "source_sha256": "ee4531aa30bf512833889f60f021b6f863d61b0412171d385a89864a367247bb",
+      "index_drug": "azelaic acid",
+      "measured_entity": "physiologic_response",
+      "population": "60 人表皮型肝斑，兩組均每日兩次外用 20% azelaic acid，介入組另每三週以 glycolic acid 換膚。PubMed 列隨機試驗。",
+      "limits": "缺單用換膚組，摘要未交代分派細節、濃度梯度與量表差值，無法分離各成分效果。"
+    },
+    {
+      "pair": [
+        "mecobalamin",
+        "probucol"
+      ],
+      "pmid": "33161105",
+      "endpoint": "response rate after adding probucol to mecobalamin in peripheral neuropathy",
+      "locator": "abstract",
+      "source_sha256": "78ebd1aeab20df5948f6da4e9276fea8dfeed86a233d29ed4038098a66a8f283",
+      "index_drug": "mecobalamin",
+      "measured_entity": "physiologic_response",
+      "population": "糖尿病周邊神經病變，依亂數表分組，均用 mecobalamin 錠三個月，其中一組另加 probucol。",
+      "limits": "缺單用 probucol 對照，須核有效定義、錠劑強度與盲化。未達顯著不證明安全。"
+    },
+    {
+      "pair": [
+        "folate",
+        "methylcobalamin"
+      ],
+      "pmid": "20430500",
+      "endpoint": "plasma homocysteine normalization and ADMA reduction in maintenance hemodialysis",
+      "locator": "abstract",
+      "source_sha256": "ce5459aa837228f91f4cefbaf2a923d6372fd218cfa6265647aba21945e714ab",
+      "index_drug": "folate",
+      "measured_entity": "physiologic_response",
+      "population": "開放隨機，兩組均口服 folate 每日 15 mg，合用組每週三次透析後另靜注 methylcobalamin 500 微克，共三週。",
+      "limits": "無單用 methylcobalamin 組。未評估長期臨床終點，不能推論心血管風險降低或等同不同給藥途徑。"
+    },
+    {
+      "pair": [
+        "azelaic acid",
+        "clindamycin"
+      ],
+      "pmid": "21612319",
+      "endpoint": "total lesion count after twelve weeks compared with each topical monotherapy",
+      "locator": "abstract",
+      "source_sha256": "0bd80236c2e22065326911a3e1707ef9f1111b154060e24da1c17d1e1716f8a9",
+      "index_drug": "clindamycin",
+      "measured_entity": "physiologic_response",
+      "population": "輕至中度面部痤瘡，多中心隨機雙盲，分別使用兩個單方或合用，四週一次評估。",
+      "limits": "新終點與舊嚴重度指數共用同一批受試者。摘要未列病灶絕對數，各單方對應的顯著性順序須核原表。副作用七人及 22% 的分母不明。不能推論協同、其他強度或全身用藥。"
+    }
+  ]
+}

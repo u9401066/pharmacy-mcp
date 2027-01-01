@@ -1,0 +1,107 @@
+{
+  "index_sha256": "a39a6b5167786daa7783d7e943cbf2138e6923ef6a6a11eb37400abd93aef2e6",
+  "prior_sha256": "ce9e3c8738d761eedace77c033ab68b4a250f6b26912e9751a5a773fbcf56727",
+  "seats": {
+    "A11D-1": {
+      "route": "injection",
+      "next_step": "兩份 PDF 文字抽取未驗證證號，原圖第一頁可見內衛藥製字第010004號。無交互作用小節可供逐項對照。查核准版、鹽型和給藥途徑。",
+      "pairs": {}
+    },
+    "D10A-3": {
+      "route": "topical",
+      "next_step": "原件第 1 節每公克 200 mg，塗於皮膚，第 7 節尚無資訊。查試驗強度、劑型與基劑，不能由同為外用推定可替代。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "A11D-1": {
+      "code": "NC10004212",
+      "source_sha256s": [
+        "e3045e4361366ba008ed9c97cabefc97758a7abbf16b2612b2b756a3d533b36f",
+        "b831af566224452f1911294288c545bc653e6ea435222ed3221062f6403497d7"
+      ],
+      "studies": {
+        "37151050": {
+          "route": "oral",
+          "basis": "摘要為單次口服 thiamine。"
+        },
+        "36204393": {
+          "route": "unknown",
+          "basis": "敗血症四組，不能從生理食鹽水對照推定 thiamine 注射途徑。"
+        },
+        "7318177": {
+          "route": "unknown",
+          "basis": "摘要未列同時給予維生素 E 時的 thiamine 途徑。"
+        }
+      },
+      "visual_pages": [
+        {
+          "sha256": "e3045e4361366ba008ed9c97cabefc97758a7abbf16b2612b2b756a3d533b36f",
+          "page": 1,
+          "locator": "組成、用法用量、包裝及證號"
+        },
+        {
+          "sha256": "b831af566224452f1911294288c545bc653e6ea435222ed3221062f6403497d7",
+          "page": 1,
+          "locator": "成分、用法用量、包裝及證號"
+        }
+      ],
+      "indication_routes": {
+        "historical_label_only": [
+          "subcutaneous",
+          "intramuscular",
+          "intravenous",
+          "intrathecal"
+        ]
+      }
+    },
+    "D10A-3": {
+      "code": "AC44649321",
+      "source_sha256s": [
+        "42e22c30732269be1a60893001711f9298907717f1e7cbbf551bcba46d56b3a1"
+      ],
+      "studies": {
+        "20394495": {
+          "route": "cutaneous",
+          "basis": "臉部痤瘡外用療程。"
+        },
+        "22103435": {
+          "route": "cutaneous",
+          "basis": "外用藥與 nadifloxacin 的局部刺激觀察。"
+        },
+        "21612319": {
+          "route": "cutaneous",
+          "basis": "臉部痤瘡三臂試驗，azelaic acid 5% 與台灣 20% 乳膏不同。"
+        }
+      }
+    },
+    "J01F-1": {
+      "code": "AC439911G0",
+      "source_sha256s": [
+        "e0234d32970faab3d17bf92a3ff4797b8caadbb08b030359483946a53d36f81b"
+      ],
+      "studies": {
+        "33915288": {
+          "route": "oral_and_intravenous",
+          "basis": "先連續靜脈輸注，後口服，須分開評估。"
+        },
+        "37302771": {
+          "route": "oral",
+          "basis": "起始靜脈療程後轉口服 clindamycin，再加 rifampicin。"
+        },
+        "28783867": {
+          "route": "vaginal",
+          "basis": "陰道用 clindamycin 100 mg 加雙成分陰道環。"
+        },
+        "16362296": {
+          "route": "unknown",
+          "basis": "化療期間併用兩個劑量，摘要未列 clindamycin 途徑。"
+        },
+        "21612319": {
+          "route": "cutaneous",
+          "basis": "臉部痤瘡外用 2% clindamycin，非口服膠囊。"
+        }
+      }
+    }
+  }
+}
