@@ -92,8 +92,9 @@ PREVIOUS = {
     "s76b": "s75b",
     "s78b": "s76b",
     "s80b": "s78b",
+    "s82b": "s80b",
 }
-LATEST = "s80b"
+LATEST = "s82b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -138,6 +139,7 @@ CAPTURE_DATES = {
     "s76b": "20270101",
     "s78b": "20270101",
     "s80b": "20270101",
+    "s82b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1362,6 +1364,11 @@ def screen_routes(row, product_route, partners, screen):
         # Only reviewed skin preparations. The form alone does not rule out mucosal use.
         reviewed = {
             ADAPALENE_GEL: ADAPALENE_GEL_HASH,
+            (
+                "AC19616321",
+                "衛署藥製字第019616號",
+                "軟膏劑",
+            ): "bad4f5147bbbed22abdf90ee4f4bfe456512323132ac12859164ff1173471243",
             (
                 "AC37622323",
                 "衛署藥製字第037622號",

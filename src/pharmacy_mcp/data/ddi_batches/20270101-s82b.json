@@ -1,0 +1,535 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s82b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s82-beta": {
+      "query": "(\"betamethasone dipropionate\"[tiab] OR diprosalic[tiab]) AND (salicylic[tiab] OR gentamicin[tiab] OR antibiotic[tiab] OR neomycin[tiab] OR tazarotene[tiab] OR antifungal[tiab]) AND (versus[tiab] OR alone[tiab] OR comparative[tiab] OR compared[tiab]) NOT (review[pt] OR meta-analysis[pt] OR animals[mh] NOT humans[mh])",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "6227542",
+        "36919396",
+        "32346959",
+        "6383734",
+        "9876622",
+        "23440816",
+        "15109271",
+        "31985301",
+        "36223060",
+        "38240827",
+        "2960577",
+        "12365612",
+        "11992180",
+        "28775598",
+        "25484388",
+        "6339292",
+        "33040633",
+        "33040632",
+        "3453353",
+        "25814714",
+        "8073835"
+      ],
+      "total": 21,
+      "warnings": []
+    },
+    "s82-acit": {
+      "query": "(acitretin[ti]) AND (cyclosporine[tiab] OR ciclosporin[tiab] OR calcipotriol[tiab] OR calcitriol[tiab] OR etanercept[tiab] OR hydroxyurea[tiab] OR methotrexate[tiab]) AND (combination[tiab] OR combined[tiab]) AND (monotherap*[tiab] OR alone[tiab]) NOT (review[pt] OR meta-analysis[pt] OR animals[mh] NOT humans[mh])",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "42849024",
+        "28414177",
+        "12814339",
+        "34093007",
+        "18410408",
+        "40542385",
+        "20673152",
+        "41080965",
+        "27455955",
+        "19998529",
+        "23891453"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "s82-aze": {
+      "query": "(\"azelaic acid\"[ti]) AND (combination[tiab] OR combined[tiab]) AND (alone[tiab] OR monotherap*[tiab] OR placebo[tiab]) NOT (review[pt] OR meta-analysis[pt] OR animals[mh] NOT humans[mh])",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "32730109",
+        "10898830",
+        "20394495",
+        "20804622",
+        "11701404",
+        "32995324",
+        "1712709",
+        "3207614",
+        "27500896",
+        "8654129",
+        "18246693",
+        "16281587",
+        "25607798",
+        "19588640",
+        "39487327",
+        "23378709",
+        "8654128",
+        "21916272",
+        "12399672",
+        "38656631",
+        "36873659"
+      ],
+      "total": 21,
+      "warnings": []
+    },
+    "s82-bot": {
+      "query": "(\"botulinum toxin type A\"[tiab] OR \"botulinum toxin A\"[tiab] OR onabotulinumtoxinA[tiab]) AND (lidocaine[tiab] OR prilocaine[tiab] OR bupivacaine[tiab] OR ropivacaine[tiab] OR tetracaine[tiab] OR epinephrine[tiab] OR adrenaline[tiab]) AND (pain[tiab] OR duration[tiab] OR onset[tiab]) AND (placebo[tiab] OR saline[tiab] OR random*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR animals[mh] NOT humans[mh])",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "25575710",
+        "36533637",
+        "32276788",
+        "31151330",
+        "27737513",
+        "36611554",
+        "31299327",
+        "33374687",
+        "32010269",
+        "17430381",
+        "19375681",
+        "35580634",
+        "17296397",
+        "24308152",
+        "21794325",
+        "23931787",
+        "15372199",
+        "35017698",
+        "16202527",
+        "33103931",
+        "39797697",
+        "25075176",
+        "21492253",
+        "10692608",
+        "26272202",
+        "20807448",
+        "36668831",
+        "20219585",
+        "16336883",
+        "21750460",
+        "17636629",
+        "17286630",
+        "21134121",
+        "18281786",
+        "37183235",
+        "37991564",
+        "37453106",
+        "40413139",
+        "40989142",
+        "12447093",
+        "38678773",
+        "38251244",
+        "19780001",
+        "42164973",
+        "40025238",
+        "43226383"
+      ],
+      "total": 46,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "32346959": {
+      "pmid": "32346959",
+      "title": "Fixed combination of tazarotene and betamethasone dipropionate for treatment of psoriasis vulgaris: The result of a phase 3, multicenter, randomized controlled trial.",
+      "year": "2020",
+      "doi": "10.1111/1346-8138.15349",
+      "abstract_sha256": "08ef362de5e805dddc6d2b78f67dfdd496055ae4790a114e519c9c35810739fb"
+    },
+    "27455955": {
+      "pmid": "27455955",
+      "title": "A multicenter, randomized, open-label pilot trial assessing the efficacy and safety of etanercept 50 mg twice weekly followed by etanercept 25 mg twice weekly, the combination of etanercept 25 mg twice weekly and acitretin, and acitretin alone in patients with moderate to severe psoriasis.",
+      "year": "2016",
+      "doi": "10.1186/s12895-016-0048-z",
+      "abstract_sha256": "0167301118b61f92677edc077018f4beb1a2910cf2f51da4a308904866173fd8",
+      "pmcid": "PMC4960797"
+    },
+    "41080965": {
+      "pmid": "41080965",
+      "title": "Efficacy and safety of cyclosporine a combined with acitretin in moderate-to-severe plaque psoriasis: a randomized controlled trial.",
+      "year": "2025",
+      "doi": "10.3389/fmed.2025.1667058",
+      "abstract_sha256": "a746e332998af2c665ee9f7816aabfcdaeb2b2108b628161ea4346d14040c774",
+      "pmcid": "PMC12511042"
+    },
+    "20394495": {
+      "pmid": "20394495",
+      "title": "Combination of azelaic acid 5% and erythromycin 2% in the treatment of acne vulgaris.",
+      "year": "2010",
+      "doi": "10.3109/09546630903440064",
+      "abstract_sha256": "526855c4a74e8c836243691bc3d4e0f92cff3d20fbddb74fea734b37140559c5"
+    },
+    "17286630": {
+      "pmid": "17286630",
+      "title": "Treatment of axillary hyperhidrosis with botulinum toxin type A reconstituted in lidocaine or in normal saline: a randomized, side-by-side, double-blind study.",
+      "year": "2007",
+      "doi": "10.1111/j.1365-2133.2007.07760.x",
+      "abstract_sha256": "1d73b4e74c59f8e983f26091b559222fd7bc2196f462d607c06e921a9af4986f"
+    },
+    "18281786": {
+      "pmid": "18281786",
+      "title": "Bupivacaine-induced myotoxicity and its effect on botulinum toxin paresis.",
+      "year": "2008",
+      "doi": "10.1097/SAP.0b013e318045a083",
+      "abstract_sha256": "a4f4b420f4a64e8a06503209e28b53e037c4325562ebc832b8f362defcea66fa"
+    },
+    "12814339": {
+      "pmid": "12814339",
+      "title": "The efficacy of calcipotriol + acitretin combination therapy for psoriasis: comparison with acitretin monotherapy.",
+      "year": "2003",
+      "doi": "10.2165/00128071-200304070-00006",
+      "abstract_sha256": "0e7d7083d831b043ad778e782c7426327d7db8aa32025f8af0488b3c5f5be022"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "tazarotene",
+        "betamethasone dipropionate"
+      ],
+      "searches": [
+        "s82-beta"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "tazarotene": "tazarotene 凝膠",
+              "betamethasone dipropionate": "betamethasone dipropionate 乳膏"
+            },
+            "combination": "兩者各 0.05% 固定複方乳膏",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "32346959",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "week six PASI 75 and relapse during eight weeks of follow-up",
+          "direction": "mixed",
+          "observation": "600 人，單盲三組，六週 PASI 75 合用 44.94%、單用 tazarotene 19.17%、單用 betamethasone dipropionate 35.00%。後續八週復發率依序 10.62%、10.00%、29.63%，合用對類固醇單用 P=0.0269。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 600.0,
+            "week": 6.0,
+            "combined_pasi75_pct": 44.94,
+            "tazarotene_pasi75_pct": 19.17,
+            "betamethasone_pasi75_pct": 35.0,
+            "followup_weeks": 8.0,
+            "combined_relapse_pct": 10.62,
+            "tazarotene_relapse_pct": 10.0,
+            "betamethasone_relapse_pct": 29.63,
+            "relapse_vs_steroid_p": 0.0269
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "etanercept",
+        "acitretin"
+      ],
+      "searches": [
+        "s82-acit"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "etanercept": "每週兩次，前 12 週每次 50 mg，後 12 週每次 25 mg",
+              "acitretin": "10 mg 每日兩次，24 週"
+            },
+            "combination": "etanercept 25 mg 每週兩次及 acitretin 10 mg 每日兩次，24 週",
+            "dose_basis": "different_schedule"
+          },
+          "pmid": "27455955",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "week twenty-four PASI 75 with different etanercept schedules",
+          "direction": "reported",
+          "observation": "60 人隨機分組，24 週 PASI 75 合用 57.9%、etanercept 單用 52.4%、acitretin 單用 22.2%。合用組前 12 週 etanercept 劑量低於單用組。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 60.0,
+            "week": 24.0,
+            "combined_pasi75_pct": 57.9,
+            "etanercept_pasi75_pct": 52.4,
+            "acitretin_pasi75_pct": 22.2
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cyclosporine",
+        "acitretin"
+      ],
+      "searches": [
+        "s82-acit"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "cyclosporine": "cyclosporine A 單用",
+              "acitretin": "acitretin 單用"
+            },
+            "combination": "兩藥合用，兩者平均用量皆低於單用",
+            "dose_basis": "variable_dose"
+          },
+          "pmid": "41080965",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "week four PASI 75 in patients receiving titrated therapy",
+          "direction": "increased",
+          "observation": "345 人隨機分組，305 人完成。第四週 PASI 75 合用超過 60%，兩單方均低於 25%（P<0.001）。合用組平均劑量較低，肝功能異常數值較高但差異未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "screened": 351.0,
+            "randomized": 345.0,
+            "completed": 305.0,
+            "week": 4.0,
+            "combined_pct_gt": 60.0,
+            "each_monotherapy_pct_lt": 25.0,
+            "p_lt": 0.001
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "erythromycin",
+        "azelaic acid"
+      ],
+      "searches": [
+        "s82-aze"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "erythromycin": "2% 凝膠",
+              "azelaic acid": "20% 凝膠"
+            },
+            "combination": "erythromycin 2% 及 azelaic acid 5% 凝膠",
+            "dose_basis": "different_strength"
+          },
+          "pmid": "20394495",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "facial acne lesion counts and adverse event proportions",
+          "direction": "decreased",
+          "observation": "147 人隨機雙盲，合用組丘疹、膿皰及粉刺數低於 erythromycin（P<0.01）與 azelaic acid（P<0.05）單用組。不良反應率依序 27%、54%、45%。",
+          "pathways": [],
+          "measurements": {
+            "randomized": 147.0,
+            "weeks": 12.0,
+            "combined_adverse_pct": 27.0,
+            "erythromycin_adverse_pct": 54.0,
+            "azelaic_adverse_pct": 45.0,
+            "p_vs_erythromycin_lt": 0.01,
+            "p_vs_azelaic_lt": 0.05
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "lidocaine",
+        "botulinum toxin type a"
+      ],
+      "searches": [
+        "s82-bot"
+      ],
+      "findings": [
+        {
+          "pmid": "17286630",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "axillary procedural pain on paired 100 mm visual analogue scales",
+          "direction": "decreased",
+          "observation": "29 人雙盲左右腋下對照。操作疼痛平均 29.3 對 47.5 mm（P=0.0027），出汗控制未見明顯差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 29.0,
+            "with_lidocaine_mm": 29.3,
+            "control_mm": 47.5,
+            "p": 0.0027
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "bupivacaine",
+        "botulinum toxin type a"
+      ],
+      "searches": [
+        "s82-bot"
+      ],
+      "findings": [
+        {
+          "pmid": "18281786",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "patient reported side of greater procedure-associated pain",
+          "direction": "reported",
+          "observation": "16 人雙盲左右側試驗，問卷中 56% 指對照側較痛，31% 指 bupivacaine 側較痛，13% 兩側相同。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "control_more_pain_pct": 56.0,
+            "bupivacaine_more_pain_pct": 31.0,
+            "equal_pct": 13.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "calcipotriol",
+        "acitretin"
+      ],
+      "searches": [
+        "s82-acit"
+      ],
+      "findings": [
+        {
+          "pmid": "12814339",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "complete clearance after adding calcipotriol at weeks twelve and fifty-two",
+          "direction": "increased",
+          "observation": "隨機研究，十二週完全清除合用 16/40 對單用 acitretin 3/20（P<0.05），五十二週 24/40 對 8/20。達清除所需療程與總劑量差異未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "combined_n": 40.0,
+            "control_n": 20.0,
+            "combined_week12": 16.0,
+            "control_week12": 3.0,
+            "combined_week52": 24.0,
+            "control_week52": 8.0,
+            "week12_p_lt": 0.05
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "betamethasone dipropionate",
+        "tazarotene"
+      ],
+      "pmid": "32346959",
+      "endpoint": "week six PASI 75 and relapse during eight weeks of follow-up",
+      "locator": "abstract",
+      "source_sha256": "08ef362de5e805dddc6d2b78f67dfdd496055ae4790a114e519c9c35810739fb",
+      "index_drug": "betamethasone dipropionate",
+      "measured_entity": "physiologic_response",
+      "population": "中國尋常型乾癬，多中心三期，3:1:1 隨機分派。",
+      "limits": "未列復發率分母，六週反應率不可套用復發的 P 值。基劑不同，不能推定協同或台灣單方等效。"
+    },
+    {
+      "pair": [
+        "acitretin",
+        "etanercept"
+      ],
+      "pmid": "27455955",
+      "endpoint": "week twenty-four PASI 75 with different etanercept schedules",
+      "locator": "abstract",
+      "source_sha256": "0167301118b61f92677edc077018f4beb1a2910cf2f51da4a308904866173fd8",
+      "index_drug": "acitretin",
+      "measured_entity": "physiologic_response",
+      "population": "韓國中重度斑塊型乾癬，多中心開放先導試驗 NCT00936065。",
+      "limits": "各臂百分比不以總隨機人數回推，未建立等效性或獨立交互項。摘要未明列 acitretin 途徑。"
+    },
+    {
+      "pair": [
+        "acitretin",
+        "cyclosporine"
+      ],
+      "pmid": "41080965",
+      "endpoint": "week four PASI 75 in patients receiving titrated therapy",
+      "locator": "abstract",
+      "source_sha256": "a746e332998af2c665ee9f7816aabfcdaeb2b2108b628161ea4346d14040c774",
+      "index_drug": "acitretin",
+      "measured_entity": "physiologic_response",
+      "population": "中重度斑塊型乾癬，治療 12 至 16 週並追蹤至第 24 週，ChiCTR-OPN-17013383。",
+      "limits": "摘要只給第四週門檻，無法作精確比值或固定劑量估算。未達顯著不能排除風險。"
+    },
+    {
+      "pair": [
+        "azelaic acid",
+        "erythromycin"
+      ],
+      "pmid": "20394495",
+      "endpoint": "facial acne lesion counts and adverse event proportions",
+      "locator": "abstract",
+      "source_sha256": "526855c4a74e8c836243691bc3d4e0f92cff3d20fbddb74fea734b37140559c5",
+      "index_drug": "azelaic acid",
+      "measured_entity": "physiologic_response",
+      "population": "輕中度面部痤瘡，多中心四組，追蹤 12 週。安慰劑組第四週後改一般治療。",
+      "limits": "複方中 azelaic acid 濃度較低，未提供不良反應率差異檢定。不可由此估算個別藥物的安全性。"
+    },
+    {
+      "pair": [
+        "botulinum toxin type a",
+        "lidocaine"
+      ],
+      "pmid": "17286630",
+      "endpoint": "axillary procedural pain on paired 100 mm visual analogue scales",
+      "locator": "abstract",
+      "source_sha256": "1d73b4e74c59f8e983f26091b559222fd7bc2196f462d607c06e921a9af4986f",
+      "index_drug": "botulinum toxin type a",
+      "measured_entity": "physiologic_response",
+      "population": "腋下多汗症，同一人兩側隨機分派，對照為生理食鹽水。",
+      "limits": "限程序疼痛，未確認藥理交互作用。不能外推製劑相容性、調製方式或劑量。"
+    },
+    {
+      "pair": [
+        "botulinum toxin type a",
+        "bupivacaine"
+      ],
+      "pmid": "18281786",
+      "endpoint": "patient reported side of greater procedure-associated pain",
+      "locator": "abstract",
+      "source_sha256": "a4f4b420f4a64e8a06503209e28b53e037c4325562ebc832b8f362defcea66fa",
+      "index_drug": "botulinum toxin type a",
+      "measured_entity": "physiologic_response",
+      "population": "眉間紋，同人兩側隨機比較，對照為生理食鹽水。",
+      "limits": "疼痛為次要主觀結果，摘要未報此比較的顯著性。不能推論相容性、藥物交互作用或臨床用法。"
+    },
+    {
+      "pair": [
+        "acitretin",
+        "calcipotriol"
+      ],
+      "pmid": "12814339",
+      "endpoint": "complete clearance after adding calcipotriol at weeks twelve and fifty-two",
+      "locator": "abstract",
+      "source_sha256": "0e7d7083d831b043ad778e782c7426327d7db8aa32025f8af0488b3c5f5be022",
+      "index_drug": "acitretin",
+      "measured_entity": "physiologic_response",
+      "population": "韓國乾癬患者，依反應與副作用調整 acitretin。",
+      "limits": "未提供單用 calcipotriol 組。十二週的 P 值不適用於五十二週。缺獨立交互項。"
+    }
+  ]
+}

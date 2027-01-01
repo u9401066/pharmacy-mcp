@@ -1,0 +1,495 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "75d68528d269f3e5eca5c3adb748203e6b6fc6420136c8f4b6c160dd37388215",
+  "from": "20270101-s80b",
+  "through": "20270101-s82b",
+  "patch_sha256": "321cbd497efc0ab689b992633980a90ba86c6a380d58558670a2c1b3799fbb78",
+  "sources_added": [
+    "s82-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 40,
+    "removed": 28,
+    "reclassified": 0,
+    "unchanged": 975
+  },
+  "changes": [
+    {
+      "pmid": "10692608",
+      "name": "BOTULINUM TOXIN TYPE A",
+      "partner": "methylprednisolone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "12638310",
+      "name": "NYSTATIN",
+      "partner": "metronidazole",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "12684109",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "12814339",
+      "name": "ACITRETIN",
+      "partner": "calcipotriol",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "12814339",
+      "name": "ACITRETIN",
+      "partner": "cyclosporine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "13008447",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "13425381",
+      "name": "NYSTATIN",
+      "partner": "tetracycline",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "14522037",
+      "name": "DYPHYLLINE",
+      "partner": "theophylline",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "15348987",
+      "name": "ACITRETIN",
+      "partner": "tretinoin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "16336883",
+      "name": "BOTULINUM TOXIN TYPE A",
+      "partner": "lidocaine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16567267",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16622259",
+      "name": "FILGRASTIM",
+      "partner": "etanercept",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "1755703",
+      "name": "THIAMINE",
+      "partner": "tetracycline",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17721663",
+      "name": "ACITRETIN",
+      "partner": "calcitriol",
+      "before": "retrieve_abstract",
+      "after": null
+    },
+    {
+      "pmid": "18676227",
+      "name": "FUSIDIC ACID",
+      "partner": "cefepime",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "18968959",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "19588640",
+      "name": "AZELAIC ACID",
+      "partner": "doxycycline",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "20394495",
+      "name": "AZELAIC ACID",
+      "partner": "erythromycin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "21750460",
+      "name": "BOTULINUM TOXIN TYPE A",
+      "partner": "lidocaine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "22211799",
+      "name": "ACITRETIN",
+      "partner": "dutasteride",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22211799",
+      "name": "ACITRETIN",
+      "partner": "finasteride",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22211799",
+      "name": "ACITRETIN",
+      "partner": "isotretinoin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "22231921",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "22784292",
+      "name": "PIMECROLIMUS",
+      "partner": "triamcinolone acetonide",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "22816281",
+      "name": "THIAMINE",
+      "partner": "lidocaine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "22816281",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "24308152",
+      "name": "BOTULINUM TOXIN TYPE A",
+      "partner": "epinephrine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "24308152",
+      "name": "BOTULINUM TOXIN TYPE A",
+      "partner": "lidocaine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "24841586",
+      "name": "ACITRETIN",
+      "partner": "cyclophosphamide",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "24841586",
+      "name": "ACITRETIN",
+      "partner": "doxorubicin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "25070745",
+      "name": "ACITRETIN",
+      "partner": "cyclophosphamide",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "25070745",
+      "name": "ACITRETIN",
+      "partner": "methotrexate",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "26839841",
+      "name": "RESERPINE",
+      "partner": "hydrochlorothiazide",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "27876365",
+      "name": "FILGRASTIM",
+      "partner": "etanercept",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "27876365",
+      "name": "SOMATROPIN",
+      "partner": "etanercept",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "28038888",
+      "name": "ACITRETIN",
+      "partner": "cyclosporine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "28038888",
+      "name": "ACITRETIN",
+      "partner": "infliximab",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "28038888",
+      "name": "ACITRETIN",
+      "partner": "methotrexate",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "30472749",
+      "name": "ACITRETIN",
+      "partner": "betamethasone dipropionate",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "30472749",
+      "name": "ACITRETIN",
+      "partner": "calcipotriol",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "30472749",
+      "name": "ACITRETIN",
+      "partner": "methotrexate",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "32691938",
+      "name": "BOTULINUM TOXIN TYPE A",
+      "partner": "oxybutynin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "33245790",
+      "name": "DENOSUMAB",
+      "partner": "etanercept",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "33368934",
+      "name": "ACITRETIN",
+      "partner": "methotrexate",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "33532161",
+      "name": "THIAMINE",
+      "partner": "ascorbic acid",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "33532161",
+      "name": "THIAMINE",
+      "partner": "heparin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "33532161",
+      "name": "THIAMINE",
+      "partner": "ivermectin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "33532161",
+      "name": "THIAMINE",
+      "partner": "methylprednisolone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "33773258",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "34018629",
+      "name": "ACITRETIN",
+      "partner": "methotrexate",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "34907051",
+      "name": "THIAMINE",
+      "partner": "folic acid",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "35726506",
+      "name": "ACITRETIN",
+      "partner": "isotretinoin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "36763783",
+      "name": "ACITRETIN",
+      "partner": "methotrexate",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "38842764",
+      "name": "THIAMINE",
+      "partner": "cyanocobalamin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "38842764",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "39154106",
+      "name": "BOTULINUM TOXIN TYPE A",
+      "partner": "minoxidil",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "40485370",
+      "name": "ACITRETIN",
+      "partner": "cyclosporine",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "40485370",
+      "name": "ACITRETIN",
+      "partner": "methotrexate",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "40873252",
+      "name": "AZELAIC ACID",
+      "partner": "erythromycin",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "41604864",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "5014738",
+      "name": "RESERPINE",
+      "partner": "hydrochlorothiazide",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "5906160",
+      "name": "NYSTATIN",
+      "partner": "chloramphenicol",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "8244194",
+      "name": "NYSTATIN",
+      "partner": "metronidazole",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "9536227",
+      "name": "ACITRETIN",
+      "partner": "calcipotriol",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "9557427",
+      "name": "THIAMINE",
+      "partner": "pyridoxine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "9571542",
+      "name": "CISATRACURIUM BESYLATE",
+      "partner": "propofol",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "9875199",
+      "name": "ACITRETIN",
+      "partner": "cyclosporine",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "9875199",
+      "name": "ACITRETIN",
+      "partner": "methotrexate",
+      "before": "read_abstract_pair",
+      "after": null
+    }
+  ]
+}

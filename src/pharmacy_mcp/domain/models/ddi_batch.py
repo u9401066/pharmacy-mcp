@@ -229,7 +229,13 @@ class ComponentControls(StrictRecord):
 
     monotherapy: dict[Text, Text] = Field(min_length=2, max_length=2)
     combination: Text
-    dose_basis: Literal["redistributed", "not_verified"]
+    dose_basis: Literal[
+        "redistributed",
+        "not_verified",
+        "different_schedule",
+        "variable_dose",
+        "different_strength",
+    ]
 
 
 class Finding(StrictRecord):

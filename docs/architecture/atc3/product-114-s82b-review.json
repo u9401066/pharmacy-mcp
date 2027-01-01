@@ -1,0 +1,86 @@
+{
+  "index_sha256": "eb11efe6abe1c4558d280d045c76938e5d9d69639dfe0852622ee8cf6cb7e25c",
+  "prior_sha256": "517bea84a81691a5c9cb71be2404e42f3f38cc788b5f80d60727a1d7abe1e84d",
+  "seats": {
+    "D05B-1": {
+      "route": "oral",
+      "next_step": "第 1 節同列 10 與 25 mg 膠囊。第 7 節保留其他 retinoids 等警示。三篇摘要的 acitretin 途徑與品項未核實，追各臂製劑與療程。",
+      "pairs": {}
+    },
+    "D07A-2": {
+      "route": "topical",
+      "next_step": "第 1 節每克相當於 betamethasone 0.5 mg。第 7 節尚無資訊。先分清酯與基質及折算方式，不能把固定複方反應移至單方軟膏。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "D05B-1": {
+      "code": "BC22118100",
+      "source_sha256s": [
+        "8c6667371df3ddc7e43a83f658f54c48aea2805edcfee51b4f694d3ce6a117ce"
+      ],
+      "studies": {
+        "8615057": {
+          "route": "unknown",
+          "basis": "描述三酸甘油酯反應，未由劑型推定途徑。"
+        },
+        "41080965": {
+          "route": "unknown",
+          "basis": "描述變動劑量與反應，摘要未明載途徑。"
+        },
+        "27455955": {
+          "route": "unknown",
+          "basis": "每日兩次，摘要未列 acitretin 途徑。"
+        }
+      }
+    },
+    "D07A-2": {
+      "code": "AC19616321",
+      "source_sha256s": [
+        "bad4f5147bbbed22abdf90ee4f4bfe456512323132ac12859164ff1173471243"
+      ],
+      "studies": {
+        "12444337": {
+          "route": "cutaneous",
+          "basis": "外用乾癬軟膏研究。"
+        },
+        "27306589": {
+          "route": "cutaneous",
+          "basis": "皮膚血管收縮試驗。"
+        },
+        "6383734": {
+          "route": "cutaneous",
+          "basis": "股癬與體癬外用乳膏。"
+        },
+        "32346959": {
+          "route": "cutaneous",
+          "basis": "尋常型乾癬固定複方乳膏與單方比較。"
+        }
+      }
+    },
+    "D05A-3": {
+      "code": "AC49670343",
+      "source_sha256s": [
+        "204eafd431f8802d2ad7ee7d9fd11ea7639833f2cba998ff59f9abded0825797"
+      ],
+      "studies": {
+        "11679006": {
+          "route": "cutaneous",
+          "basis": "前臂皮膚局部試驗。"
+        },
+        "30909333": {
+          "route": "cutaneous",
+          "basis": "斑塊型乾癬外用乳液，非本品乳膏。"
+        },
+        "15244497": {
+          "route": "oral",
+          "basis": "兩研究均使用口服 tazarotene，與外用乳膏不同。"
+        },
+        "32346959": {
+          "route": "cutaneous",
+          "basis": "尋常型乾癬研究比較複方乳膏與單方凝膠。台灣乳膏證號仍未從 PDF 核實。"
+        }
+      }
+    }
+  }
+}

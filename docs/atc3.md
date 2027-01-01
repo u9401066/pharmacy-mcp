@@ -2639,7 +2639,7 @@ python scripts/atc3_reading_review.py "$q" --cache "$c" --preflight "$d/s80-arch
 - L03A-3 膀胱灌注 BCG 與 levofloxacin、ofloxacin、mirabegron（35717522、16890660、34547193）有耐受性或症狀研究，不推定腫瘤效果或疫苗適用性。
 - Nicergoline 與 propranolol、acenocoumarol（6876944、395954）仍差一組。Digoxin 與 bisacodyl 同服濃度 0.58 對 0.66 ng/mL，間隔兩小時的比較未達顯著（1981783），不據此建議通用間隔。
 
-用 `python scripts/atc3_product_evidence.py lookup-many AC26563500 AC28054100 X000214545 X000231100` 查[產品核對](architecture/atc3/product-114-s80b-review.json)。陰道錠第 7 節缺資訊，口腔與皮膚研究不能套用。掃描件第 1 頁 028054 為 125 mg，第 2 頁 028055 為 500 mg，按證號區分。末兩碼缺藥證定位，停止產品推論。用 `study-delta --batch s80b` 追變動的試驗組，[閱讀差異](architecture/atc3/reading-changes-s80b.json)保留新增線索。
+用 `python scripts/atc3_product_evidence.py lookup-many AC26563500 AC28054100 X000214545 X000231100` 查[產品核對](architecture/atc3/product-114-s80b-review.json)。陰道錠第 7 節缺資訊，口腔與皮膚研究不能套用。掃描件第 1 頁並列 028054（125 mg）與 028055（500 mg），第 2 頁列交互作用，按證號區分。末兩碼缺藥證定位，停止產品推論。用 `study-delta --batch s80b` 追變動的試驗組，[閱讀差異](architecture/atc3/reading-changes-s80b.json)保留新增線索。
 
 ## s81
 
@@ -2656,3 +2656,18 @@ d=docs/architecture/atc3
 python scripts/atc3_reading_review.py "$d/triage-114-s80b.json" --cache .cache/atc3 --preflight "$d/s81-archive-preflight.json" --previous "$d/s80-reading.json"
 python scripts/atc3_reading_review.py "$d/triage-114-s80b.json" --cache .cache/atc3 --preflight "$d/s81-follow-preflight.json" --changes "$d/reading-changes-s80b.json" --notes "$d/s81-notes.json"
 ```
+
+## s82b
+
+[23 組可重播檢索](architecture/atc3/s82-receipts.json)新增 629 筆命中，625 個 PMID 中有 244 篇先前已取。[預檢](architecture/atc3/s82-preflight.json)比對 207 頁相關收件。原 dyphylline 查詢有未辨認詞 diprofillina，另以 dyphylline 和 diprophylline 完成檢索。保留這次查詢的範圍限制。
+
+[七對七篇](../src/pharmacy_mcp/data/ddi_batches/20270101-s82b.json)按摘要建檔，累計 1,216 對、[1,132 篇](architecture/atc3/s82b-status.json)。[固定分母](architecture/atc3/progress-114-s82b.json)達三位研究夥伴從 10 經 295 到 **297/459（64.71%）**，差 117 席。至少一位 312 席，欄位相符且達三位仍為 190 席。按名稱達三位 276/436。另 10/10 高風險名稱分列。[未滿三位的 162 席](architecture/atc3/triage-114-s82b.json)涵蓋 160 個名稱。[40 筆新增線索](architecture/atc3/reading-changes-s82b.json)只供閱讀。[未解爭議](architecture/audits/ddi-20270101-actions-s82b.json)仍有 52 組。
+
+用共用查詢 `{"query":"acitretin","intent":"interaction","context":{"partner":"etanercept"}}`，再更換下列藥對。兩個單方都有對照時，回傳 `joint_response` 與 `component_controls.dose_basis`。沒有獨立交互項，不能由組間百分比外推協同作用或臨床可替代性。
+
+- D05B-1 的 acitretin 已有 gemfibrozil。另有 [etanercept](https://pubmed.ncbi.nlm.nih.gov/27455955/) 前十二週單用與合用劑量不同，第 24 週 PASI 75 依序 52.4% 與 57.9%，單用 acitretin 22.2%。另一篇 [cyclosporine](https://pubmed.ncbi.nlm.nih.gov/41080965/) 試驗 345 人隨機、305 人完成，合用平均劑量較低。第四週只記原文門檻，未取界值當點估計。
+- D07A-2 的 betamethasone dipropionate 新增 [tazarotene](https://pubmed.ncbi.nlm.nih.gov/32346959/)，另有 clotrimazole 和 calcipotriol。六週 PASI 75 和追蹤復發率分開，P=0.0269 只適用於合用與類固醇單用的復發比較。
+- D10A-3 的 [azelaic acid 與 erythromycin](https://pubmed.ncbi.nlm.nih.gov/20394495/) 為面部痤瘡外用試驗，前者由單方 20% 改為複方 5%。不能套用 erythromycin 口服膠囊或眼用軟膏。
+- [12814339](https://pubmed.ncbi.nlm.nih.gov/12814339/) 只追加 calcipotriol。另兩組操作疼痛比較（17286630、18281786）同樣回傳 `add_on_only`。三者均不計分。42164973 的摘要稱隨機試驗，PubMed 另標病例報告，暫不收錄。
+
+用 `python scripts/atc3_product_evidence.py lookup-many BC22118100 AC19616321 AC49670343` 查[途徑對照](architecture/atc3/product-114-s82b-review.json)。膠囊第 1 節同列兩個含量，三篇摘要均未確認 acitretin 途徑。軟膏第 1 節列每克相當於 betamethasone 0.5 mg，第 7 節尚無資訊。Tazarotene 舊口服試驗仍標記途徑不符。用 `study-delta --batch s82b` 查五個代表品項。沒有新增核准版次或同條件驗算依據。

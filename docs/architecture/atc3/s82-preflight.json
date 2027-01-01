@@ -1,0 +1,7336 @@
+{
+  "scope": "preflight_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s80b",
+  "inputs": {
+    "sweep-114-s80b.json": "75d68528d269f3e5eca5c3adb748203e6b6fc6420136c8f4b6c160dd37388215",
+    "s80b-status.json": "530b74d5033f8e86cbdba4423df548026f504c91f4ad3fa7de8380a4c16537cd",
+    "s82-receipts.json": "2b24f7e5ec6b43a0eb7baccfa911d5949dde4d97a03f5fca6ff326209ea01543"
+  },
+  "current_sha256": {
+    "s82-acit": "278729ad4c9f76bda0aebed1944b8a0e43e938f116ec618d641e3c701f119fa5",
+    "s82-alb": "c0061284c7585b9aaca87df2f8c4c895ef5692752a68058d0806f91c65b9a8a5",
+    "s82-aze": "8fc3568a34944f5a5a8a9ef800f607ab7fe6039be8c844a4fe30b91a7bc4306d",
+    "s82-beta": "9246d67c159b0943b600fb0af57d459759b6e944d635f5137dff836522655ef0",
+    "s82-bif": "a819118cc46ccc2cb3200808bbefe491e19b3b1e4d36f92b9f3adf65d1af67d0",
+    "s82-bis": "a4dec34e20efed1398b6b0a204cbbf3fd87969e2c0532e258bd92d6a418345ad",
+    "s82-bis2": "8eb5958497a8ca26e31abd860380cae22bed94bd9927c8a8a77c927cd9d87cd1",
+    "s82-bot": "d78be5397e38f644a065e21be62502ed19e03c61eb8ecfda1068af9390637729",
+    "s82-cis": "f3d555244ecf54008d80de5bdcc2eed0bdf0eceff4ffaa7cf2ef6dc44b94ad8f",
+    "s82-clod": "3f7e9cf8521a2d6d22fda091cd72b59fedccb20dd797f1e6ed9d99cb9cbbe322",
+    "s82-den": "b3d483043b837fa833ee972c058ee1e982210279d7361001a908e262ac737abd",
+    "s82-dyp-ok": "4265e44e3efabc2d1ece57467bd29bb24c61bd26c2e9c840f688b70c5652beba",
+    "s82-epi": "2f4f565b7ffe29a2ce905ca68dc3a894750ddfe476fd431c5d8ca153f99d582a",
+    "s82-esc": "c9d710fba03361ad5be0b2989bb7b1229ea59a1fd60ecbd4ebdf6dda451296fb",
+    "s82-est": "20fb25e390b057ba5a77d40179f2998a0858312e971050bfb0904d11c5cada33",
+    "s82-fus": "417cc7b4e1e52d5eed3fb4e46d1a0919b73f5b15e8521bbc48c7944cdd227cad",
+    "s82-hyd": "1ab3cd347af34749c03a31b2411d8958e22f26df613dfde33993afb7c3c72ef0",
+    "s82-neo": "b34f2c0aa756fb0b7f9da92653d1b7234fe48ab91855ac4ba55d911aabee3c5d",
+    "s82-nys": "04a467c7acd5447c59f27d6e908cfe26904a2a3d50aaf8c56217d2df6510f5c4",
+    "s82-pim": "2ce91095b0a4bbfada57dd37bdd2530fd5cc40d1bcae4608732206eee910a750",
+    "s82-thia": "1dcf5bf4fc2703d24438dd439618ce473c57f5f48e31120e89f7ef13c58f1fe5",
+    "s82-thia2": "1ec1ea3ce097984f35eceb42b91a03adf6a8da197832dc5d4e890b7837ba178d",
+    "s82-tim": "d373497b2ee9de696126a50c2ae3546071ca9cd4b61915463811498cc1ed82c7"
+  },
+  "counts": {
+    "new_searches": 23,
+    "historical_searches": 2832,
+    "historical_pages_read": 207,
+    "pmids": 625,
+    "repeated": 244
+  },
+  "actions": {
+    "check_species": 64,
+    "inspect_control_and_endpoint": 85,
+    "read_other": 444,
+    "retrieve_abstract": 32
+  },
+  "records": {
+    "10024614": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f0f9c2e9ad0180332ef89a14c66895e39f2f7404f1f8ab6b35ce0b3834fd202f"
+    },
+    "10193822": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6a77b8127861e7b31ee3b047cebb08a2fb6868ba23388a5cd3d32b988a3ad15d"
+    },
+    "10212134": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cea1d17d25c9666918202ca8051452c8ef2f45d94eef7b5a60bc4f3e6f9c2630"
+    },
+    "10347109": {
+      "current": [
+        "s82-alb"
+      ],
+      "previous": [
+        "s36-albumin-volume",
+        "s41-albumin-vaso",
+        "s47-albumin-vaso"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bef689d490cdb450455b5b0e253e1f4a806763f292fbe6909f5494bdd32c4db6"
+    },
+    "10365721": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "372efd5316b630a87c5a2a1d4df693a0dc76e6bdfcd5fdd4abed0b5eb09f839f"
+    },
+    "10395121": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2445ae59f59fb9e2ff0a51614c52eb722103ba3be50cd7066ef57634caf6d555"
+    },
+    "10418024": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c1e5ee16b21b7c7a3ad0e60e171bde1f74547f46ebb425b6766dc27113cc6c49"
+    },
+    "10482307": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "r7-thiamine",
+        "s15-thiamine-joint",
+        "s18-thiamine-renal",
+        "s21-thiamine",
+        "s23-thiamine",
+        "s25-thiamine-renal",
+        "s27-thiamine",
+        "s41-thia-drug",
+        "s41-thia-renal",
+        "s48-th-loss",
+        "s50-b12",
+        "s53-thia"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d0916c3f087de189b338e9a69c6630fb5136ee44c268d639a5a4fb003ed4e112"
+    },
+    "10482308": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "r7-thiamine",
+        "s15-thiamine-joint",
+        "s18-thiamine-renal",
+        "s21-thiamine",
+        "s23-thiamine",
+        "s25-thiamine-renal",
+        "s41-thia-drug",
+        "s41-thia-renal",
+        "s48-th-loss",
+        "s53-thia"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "72aa0d4faca1952716f37ce1390b06fe2a9aebbd544424d27dfb86f53d12e7ec"
+    },
+    "10509848": {
+      "current": [
+        "s82-tim"
+      ],
+      "previous": [
+        "s25-pilocarpine-drug",
+        "s25-pilocarpine-hcl",
+        "s53-ch-3",
+        "s58-pilocarp-salt"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a5352b32478d31615ff9cedcc82420b6350ca673126bb4276432f09196a35add"
+    },
+    "10528784": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bd84bcab7a0544e7397da3e706168017a2c991b1fd20be802dc43a87603f2b66"
+    },
+    "10584978": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [
+        "D06A-0",
+        "s34-fusidic-arms"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "536da851ba8a2b36a0341a5af8651ba6c66d5d4313dcb4355ceb19ff9af3ec36"
+    },
+    "10585214": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6d38fa81e357c148be1af655c106b72fc1ce522a25e7edc8c0dcb7b7cedc3e4a"
+    },
+    "10680107": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s12-cisatracurium",
+        "s23-cisatracurium",
+        "s25-cisatracurium",
+        "s31-cisatracurium",
+        "s47-cis-br",
+        "s47x-cis-pretreat",
+        "s50-cisa",
+        "s50-cisa-volatile",
+        "s58-atr-fom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a3f602747786a29f49d84ffb35b664cac58c263224b6c5c8f4ff2be0deba8b9a"
+    },
+    "10692608": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2a72e9b967827196b01b4c124237085934ffc61e8b31c30a83a8d5c8623eda69"
+    },
+    "10717560": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "61770ed0686f6bb0d60b4a4ce371045a3430c21c8e8bf16b7c0b19e257712041"
+    },
+    "10737282": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s26-prazosin",
+        "s49-pra-cu",
+        "s49-pra-press",
+        "s50-praz",
+        "s53-ch-4",
+        "s55-pra-2",
+        "s58-praz-diur",
+        "s60-praz-form"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "29eebd875bad0d65b73e3ec947f9097de41976c0ad9a97ce35af5f30b324ef6f"
+    },
+    "10771942": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "342fe40a63b93f3df6cd25b2a257ec35e73cb6ff7402096d31da201ea638b8c1"
+    },
+    "10842416": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "r7-thiamine",
+        "s18-thiamine-renal",
+        "s21-thiamine",
+        "s23-thiamine",
+        "s25-thiamine-renal",
+        "s48-th-loss",
+        "s53-thia"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d187375bce63a69c22660ee68d4ebe7a10bbcd8ceb0029525262edbf6c45c45d"
+    },
+    "10898830": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1cc3a5a12050e7a941dbc2524cf1a0804f8fbd2fe9c813a236146b7f01bcefe3"
+    },
+    "10907343": {
+      "current": [
+        "s82-bif"
+      ],
+      "previous": [
+        "s43-urea-antif"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e9794ad2f09182cedbc41873c2d506cd1b6e1dc992fc7d10d6bd6704e3abe087"
+    },
+    "10913925": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [
+        "M05B-1-follow"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "72437a66da456336a62dccdb2266c76dc26ffe4b992dda3de06ae81eee8f10bb"
+    },
+    "10919966": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "231a644cfb89f263d1be1a974404379663758fcdd8e64d201ca65c5f31ec1949"
+    },
+    "10952481": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [
+        "s37-thiamine-dose"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bb57de0bc33231f63bb2cc3be6b361ca818669b2c01daa5bf0187fea96890ed9"
+    },
+    "10955341": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2137c538d4b34e3866dc4db063e8f6841907623546ca22e4ec53d45cf2e55d93"
+    },
+    "10964259": {
+      "current": [
+        "s82-thia",
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6357ee2cc9ce7ebfaed71850a72ac26f6728f91775390cc70aca80a864fbc0bb"
+    },
+    "11165101": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "12926461681abc6f4afbc3913b4a24a53ce3c0077fc9a1f79e5dd7c2fba0db28"
+    },
+    "11176759": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a9c577c673e195857146804c7296c4bd0b0ac02bbf9338807f4d24cce14f172e"
+    },
+    "11233083": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s49-pra-press",
+        "s50-praz"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7b99b4b14928ea955a8fc88724da3e8fe8ec2027d3970fbb7cfb4b448546896b"
+    },
+    "11315282": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s25-cisatracurium",
+        "s31-cisatracurium",
+        "s47-cis-br",
+        "s50-cisa",
+        "s50-cisa-int",
+        "s50-cisa-volatile",
+        "s58-atr-fom",
+        "s60-cis-anes",
+        "s60-cis-cyp"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "48facbe7ac0f0d3aa3e2076aa5682312330b34f94c0cfdbd601b51695d410f8b"
+    },
+    "11382140": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d4600b17d773da1a587de05e057c0173919f85ef06e030fc3eccacc91ae3b15b"
+    },
+    "11502555": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f231c5d840134df53e9bea4d3e4a9047dea442fac7c50f58ff78ef3027374d23"
+    },
+    "11701404": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [
+        "s14-minocycline"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "28b1fd3cbb9f6066dea018260dd46ab962b93135eea7d3828aa52a8b69f9ea22"
+    },
+    "11952288": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "11731f0db7d4eff86691e5a4879514dc16255e84e982354862b956b32a065539"
+    },
+    "11992180": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [
+        "s43-taz-form",
+        "s43-taz-irrit",
+        "s43-taz-other-redo",
+        "s66-bd-irrit",
+        "s66-bd-other2",
+        "s66-bd-taz"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c8a56e806a36c41dadaab8d1f5f1332a2142c092b3737fc9f4ccdb730511cfef"
+    },
+    "12000506": {
+      "current": [
+        "s82-bif"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a622c492a44f4fe43c6c5f55dd312d1bb2c37609185192254128f151302e6dbd"
+    },
+    "12021628": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "N05C-1",
+        "s13-estazolam",
+        "s19-estazolam",
+        "s34-estazolam-drug",
+        "s36-estaz-sed",
+        "s41-estaz-trial",
+        "s48-es-clinical",
+        "s48-es-pk",
+        "s50-est-int"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "32bc1b3e933881f34849b184b6e9e76d68102e3090f8628ce764ff36d3bec540"
+    },
+    "1209397": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "12123409": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s49-hydra-cu"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "28887630e3c4aa7f0e001b6d7b848c33356c4e000736b898683cda6bef89be48"
+    },
+    "12141406": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d5408e2e3a1d28bbf1328402cb9324d988ecaed4632bc00577289a0df670e019"
+    },
+    "12231416": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "898d775891f00f6b076833b20051fc5aa117f7b9f9a557b1554a57c19f964727"
+    },
+    "12365612": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "afb05dd74e298323405804a24d719808506264949ed4265ddc51b5169c0ffe26"
+    },
+    "12387707": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dc8d25e6b9b8aa36b376ca7b3a510bf8e43402b02abf70208a6a7639b5356af3"
+    },
+    "12399672": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [
+        "s32-clobetasol-regimen",
+        "s35-clob-challenge",
+        "s35-clob-dermal"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "73272990051a20030fe9a67bf47bdbe470463ea971edd504d00158b014bf2d16"
+    },
+    "12447093": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "53b2037bdea36146ee98968f1eb8cdbdc6ebdcbc09bf9730c30085c3446f5f52"
+    },
+    "12561247": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [
+        "s30-neomycin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "df42ce2391bd33a3853ce18cc088229c5b4f2f75b5d115fe708f61107db732a4"
+    },
+    "12579961": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s14-estazolam"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "010679935cc8a84ca785776b985852e4cd505f88e3dca6221bc5e5863a99011a"
+    },
+    "12638310": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a5e3199aacac233497d79dccd85f01008e514c749e24abf32bcc9960b1dc5afe"
+    },
+    "12684109": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d518731750189b1add7b6f1392c0eefc9d9d74e11157cefe44dc76b31031f8c0"
+    },
+    "12691790": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s34-estazolam-drug",
+        "s35-estazolam-psych",
+        "s36-estaz-sed"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8217a3e201b3db306b16ebefe0f9226eafed8e762252484c5f84eb42f1d5f127"
+    },
+    "12814339": {
+      "current": [
+        "s82-acit"
+      ],
+      "previous": [
+        "s43-calc-dith",
+        "s43-calc-system",
+        "s43-calci-irrit"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0e7d7083d831b043ad778e782c7426327d7db8aa32025f8af0488b3c5f5be022"
+    },
+    "12878401": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1d512eff61da35f0967ff929aabfb64686f41440ef969990891c483867a4d0e3"
+    },
+    "12967733": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "54ae9306392277d380fe11c6a953e8476855b7c3bd86ac7bdef44754bd38bdf0"
+    },
+    "13008447": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13064258": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "s18-thiamine-renal",
+        "s23-thiamine",
+        "s25-thiamine-renal",
+        "s41-thia-renal"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "13230": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s49-pra-press",
+        "s58-praz-diur",
+        "s60-praz-form"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d5d6731b6801bcce6dc9e1339699ed0c6e2eaf18aca4fb6e402b6096ab6ec2bb"
+    },
+    "13425381": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "1342582": {
+      "current": [
+        "s82-tim"
+      ],
+      "previous": [
+        "s25-pilocarpine-hcl",
+        "s50-pilo",
+        "s53-ch-3",
+        "s58-pilocarp-salt"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aa49e5c382077ff4d0c56f82c3ad3194706de9cf94fec052b4ca3464da942648"
+    },
+    "1346539": {
+      "current": [
+        "s82-tim"
+      ],
+      "previous": [
+        "s25-pilocarpine-drug",
+        "s53-ch-3",
+        "s58-pilocarp-salt"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7bd996df093838529b4b932bbfb0eb7fd0a37fe4c6d766f449596fb2bca43a05"
+    },
+    "13712296": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "137218": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5585910ead538a5be37629b86f02c3ff11486ea22718463b7c6346a2c63f0a04"
+    },
+    "1372220": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "de298604efece4185b5a7df807668522ba2204689725d0eaa78e786eb35a7786"
+    },
+    "13772869": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [
+        "s37-thiamine-dose"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14473547": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "14522037": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ae609c2bd1924c2f28820af546337a6d7501ce6014eced8ebf1519e1e64469dc"
+    },
+    "14659445": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bfdc10ec1282a1987ede9658e4d75c51427d04338ec9004fa88e2c49bb7f31d5"
+    },
+    "14851037": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "s21-thiamine",
+        "s27-thiamine-ethanol"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "1490487": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "r7-dyphylline"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d80770bd01778e108b8617ce94f9f0a649e6c7a5ce4b926fd9c879c57d989c92"
+    },
+    "1501354": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "af963cc26cbdae9c004965790581e13f9d534de4dce064559e16159abc61c80f"
+    },
+    "15109271": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b869ebacadcf9528b35e8e3d8718726806ecb71912db5f164d78ee872e02f78b"
+    },
+    "15130639": {
+      "current": [
+        "s82-tim"
+      ],
+      "previous": [
+        "s25-pilocarpine-anesthesia"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bae0ffd0171c03952b21da8e9fd14c0edd66a4fe1d2863553546fca5f00a2c25"
+    },
+    "15153904": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [
+        "s23-neomycin-sulphate",
+        "s24-neomycin",
+        "s30-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0f0d288ae25a9548aa429c3f7ca89be2d0ffa3fddb29eb714501a1749b748d39"
+    },
+    "15230343": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a13ffd023fd5f26dd26e8a5b7aae4c8f4f95ff65a0494a43dbabb03a6f23d43a"
+    },
+    "1525489": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "01d4710e0eff264427a0dca3f841022d3546af9d36fb54a435c9ca6d9ad3bec1"
+    },
+    "15303623": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "86c1a742c796bc3cd3cf8a92cf5f5254c57a8d1a5ebeb08a1e1d5a82af1d7a17"
+    },
+    "15372199": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "338f421fc1238fd8b9c10febd61a6c0f83b5ff95114643efbbfcd48c3e57e948"
+    },
+    "1548829": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dcc5d6fa29ffa475ab3a82e7e2052162548d18e058f1b2ac59e8d6759a59e787"
+    },
+    "15731121": {
+      "current": [
+        "s82-pim"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a63554a8cab38dbc29c7afed65d16cbf806f06149039768cd4406e7aa189f9e2"
+    },
+    "15853504": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ef87b43e7aec3703cf33feb2984ee1398b0e33b15392ba020e137670811ba198"
+    },
+    "15932135": {
+      "current": [
+        "s82-pim"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a7162c955b98c7b33a45af563553dbdbadc61ae9f308674d8e2e78a26fbbdd9a"
+    },
+    "16012077": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s35-estazolam-psych",
+        "s48-es-pk",
+        "s49-estr",
+        "s50-est"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "26e277ed7e993b915c287bfbb222b9dd738b0a01b159836e8b3cc4437c513b0f"
+    },
+    "16023119": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "r7-dyphylline"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "67bb8d6abe0484d5cb0aaabe60e3b030fcddd3043fabe74e5aa84140055a427c"
+    },
+    "16076036": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s47x-cis-pretreat",
+        "s58-atr-fom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b24772952f8519d0eea2fc9e64a6b85f7e1fb37d4cd45f1dd7bf85966d7118f7"
+    },
+    "1610710": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f9fba7738af01831073be80ae858d165a35d18d93c253f8895c4c72816fb69ee"
+    },
+    "16117048": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5610a6927459ed078aa1b2b4f598b42c8afe59703b74ace8934f5947d1d5da1e"
+    },
+    "16202527": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a697b3519729c69f59ba028a466e4c1cd06837067f060ce5c3714c566a111774"
+    },
+    "16281587": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3cb3b8c0a3df4391da0fe7d035b72e558ed78076b79bc5350d3d624ccec07fae"
+    },
+    "16292990": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6c31f8f6ba312519135746c58492361b4f2d20b683643cdad5aeab0186762a8f"
+    },
+    "16312548": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "16336883": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fe9fd70dda8f537b39c126384049ded2917f0c189eb335debad2f88ab7747dcb"
+    },
+    "16463683": {
+      "current": [
+        "s82-bif"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6bbe789f481aa4070bf5648329c0eaead7a30c2e02b0bdbb78ec7958aa629bd6"
+    },
+    "16492821": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s47x-cis-pretreat",
+        "s50-cisa",
+        "s58-atr-fom",
+        "s60-cis-cyp",
+        "s60-cis-mag"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2057be3fe9b93e13b265280e96b8daef64d4f129003f99cd2aad8b0b7df5305c"
+    },
+    "16567185": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7e66b17882d7244837055062eaa9c9f189517af5dc7e05a290b0f96af3aa057a"
+    },
+    "16567267": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6be97a604e87e99f3143f9a5a224f0bbe4a712082458b8eb7445adba613ed280"
+    },
+    "16570035": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s58-atr-fom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0201f213a5c9cc056e7d4dec3442d6a56a3987a5465b141910d768503748c494"
+    },
+    "16585987": {
+      "current": [
+        "s82-pim"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "500615305439959eff39ac0726cb95cf55b47a633efdf057d5720f1bb02c9c72"
+    },
+    "16596047": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "16792734": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e0973950afe6fa4ebf294ce096a98327d0bea3d965b464bdd189fb685db24d9a"
+    },
+    "17003851": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4eda026d29439e2b5f4ec308188f09a17b6c66589c1395a4124f176d76102b2d"
+    },
+    "17057763": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4da36fe8535fc3987506e0cd98d1bc699882d6159553078a59d69f5e2819ae4d"
+    },
+    "17062320": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [
+        "s19-escitalopram-salt"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "87e8fa6b0c29674c7a0a54dc2a8ec5338cdc9173c186e0c8990e0b058eb268b4"
+    },
+    "17063788": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "823f6d1d23801c2343934493ccf4119c50dc564aa00b6dd1237808669cabcf85"
+    },
+    "1712709": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8d258362a981e5888b1d0fbf77776426fa1b038fd92c72d1690456ae17ee5101"
+    },
+    "17200222": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s26-hydralazine"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "960da27e318470676d8aed0f04f8a23ca133a59fd52ca35d4323e7d975898502"
+    },
+    "17200223": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c40cb7be4364c8b443b242e08fe8c7b3a54b6df9d5de36c82be16e93d69e173e"
+    },
+    "17223500": {
+      "current": [
+        "s82-alb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "22d8549b0fc0c039553d9dacf113bf5463ab9eae5d789d34c2fa7c18d17abbaa"
+    },
+    "17286630": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1d73b4e74c59f8e983f26091b559222fd7bc2196f462d607c06e921a9af4986f"
+    },
+    "17296397": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4c7051630ef88cabd1afe39e29a9d01c2dd5eeaa9b3b07e617c174f838dd292e"
+    },
+    "17372175": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "688a49c473e8629b43bc8c779444860ae88b934db8e9e549bc7a31d995d92bb4"
+    },
+    "17377388": {
+      "current": [
+        "s82-pim"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "99a9d2c90599e927745e4a09077ff2656a2f748a40aa0a29757993e88742476f"
+    },
+    "17430381": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0ca3e215f868d55470e106175984ac3407fc5a3f5036eca0f396a80420fe7891"
+    },
+    "1755703": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e5fb90970067aabee9883c32dcf8739b336a5f0bc10772224f73f95a76d56eee"
+    },
+    "17634626": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [
+        "s15-thiamine-joint",
+        "s37-thiamine-dose"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "037d5a0d3906a8ddd32f69235011ddf56602a9d087de8a63212f45d932393181"
+    },
+    "1763537": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "837e9fef57d6d2292e5574e89631394b51874d6560aa857a536c53bb9680cb84"
+    },
+    "17636629": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d03a436a381f62a27008deea06770ca2e7a0a22edc0f542e6b96aa9918b87dc1"
+    },
+    "17673878": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c723cb23c5edfad27afd0ebb09aacc226c9091a0c8043efa5d3cb7efd2622d55"
+    },
+    "17680193": {
+      "current": [
+        "s82-alb"
+      ],
+      "previous": [
+        "s36-albumin-volume"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "29e7735a2d08c03318fe402d6a6611531b2fd8513ec6e44474c28cb3e44baf13"
+    },
+    "1779659": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s35-estazolam-psych",
+        "s36-estaz-sed"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4d15f26aae2bcb7cde8038dc69e719b13f3c01899516bd7d3428ba688be0aef0"
+    },
+    "17854237": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "r9-isosorbide-dinitrate",
+        "s26-hydralazine"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "62e7dd40f1520e42dbccf5646afa3af770e73c57ee82cf2db4b4a229cce5135d"
+    },
+    "1810687": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s50-praz-int"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4139ac3fc18888fdab8c260802d19307a5b050f3b32f39e778d9c5169bcfbad3"
+    },
+    "18246693": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6dcc436e06f7a3583a5ba78ca1a7d258bb27bab52133e7597ba0cd8b5a30c06a"
+    },
+    "18281786": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a4f4b420f4a64e8a06503209e28b53e037c4325562ebc832b8f362defcea66fa"
+    },
+    "1834287": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e70d19a03252223df02a3931b1bb9a7eb56edd26d0940e26b058ce721db1ebcc"
+    },
+    "18389098": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s20-atomoxetine",
+        "s42-follow-atom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d9e2cf4400ad838dc3e6ebf0322a001cf07513e635a4cf90f8478bacf818d68f"
+    },
+    "18410408": {
+      "current": [
+        "s82-acit"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ef5c5eaf037fbc4ab6aef1f809ca87b8fafc98619c874a169eb4f3a593565683"
+    },
+    "18458207": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [
+        "s19-escitalopram-salt"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aedf3f271609fde0c9351d08fc002b813d4bae7df3b2ece1a9d59aed3d17d7ae"
+    },
+    "18608735": {
+      "current": [
+        "s82-pim"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d49491cfd24293f0a8cefd17125a0e1a7fefa8327e224bfb981f11b64b964b00"
+    },
+    "18644925": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [
+        "D06A-0",
+        "s13-fusidic-acid",
+        "s34-fusidic-arms"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6d9be55d37a2305161b405df5d6274106c2d9e47ad9a8543bbf0d05dea63127e"
+    },
+    "1867241": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "s18-thiamine-renal",
+        "s21-thiamine",
+        "s23-thiamine",
+        "s25-thiamine-renal",
+        "s27-thiamine",
+        "s37-thiamine-dose",
+        "s41-thia-drug",
+        "s41-thia-renal",
+        "s48-th-clinical",
+        "s48-th-loss"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8e86b6d76235b6db5b61304a702b48c63e71d239219c3b99f623189eb24faa49"
+    },
+    "18676227": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a468acededc68945f0df12e0347b86d1323663b0074f277342412cf6b0b44a4e"
+    },
+    "18840235": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s26-hydralazine"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a41aeda533d1db41697c47e31ccd37e2d3a9a0d4edbdabce38f0406215217f2e"
+    },
+    "18968959": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dd0de803e5c1e29f48273e8c2c6be167470f33231f0ebd4a55a92f27f9a92f29"
+    },
+    "19002369": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "affcdf682f0658420f5d6d55486037f279f308bd941ce51477af5d73c2aded00"
+    },
+    "19025059": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s35-estazolam-psych",
+        "s50-est-int"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "659d22a3cbc870bdcd09b036c30b6dde2ba91221c8d516628916dcf81917f117"
+    },
+    "19147797": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e5c81fa9aeebcc7b8d08954fa7aca9a7735e50f17c109b2a7406e470dfafe5bf"
+    },
+    "1918423": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s34-estazolam-arms"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a14ca93a2ff47680ee7ec6e1198bc6aebadeab0d3eb5962e618fc6dc0d61bc9a"
+    },
+    "19265185": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0fd8059c40d0990c92d4ac123881c2d71d46b63b25546bdc64d82755c256ec8b"
+    },
+    "19266825": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s12-cisatracurium",
+        "s20-cisatracurium-besylate",
+        "s23-cisatracurium",
+        "s25-cisatracurium",
+        "s31-cisatracurium",
+        "s47-cis-br",
+        "s47x-cis-pretreat",
+        "s50-cisa",
+        "s50-cisa-volatile",
+        "s58-atr-fom",
+        "s58-atr-roc"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2c712eb1f863ad5551efb323e081d5e93898098a5bb0d5bec5f97074c6b3a25d"
+    },
+    "19375681": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3ab580051d1cfa294a88a2f19bc7d58d3bf2108200152abe8a3e0fb74ecd7ddf"
+    },
+    "19404565": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7e582379ee076b177b3e76b1706e2c0c3fd308ddb598530b592ccb6ee5b71f53"
+    },
+    "19436939": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d2c91f601d95fb94891513483c70acd106a6b2064d5d3d603d3827b111d6c319"
+    },
+    "19588640": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4cbdaf11efbe2fef6da6bd83d415847fc47b6b06b51d9a3ae26e8d6b3a4f5396"
+    },
+    "1965738": {
+      "current": [
+        "s82-alb"
+      ],
+      "previous": [
+        "s28-albumin-diuretic",
+        "s36-albumin-iv",
+        "s36-albumin-volume",
+        "s41-albumin-pk",
+        "s41-albumin-vaso",
+        "s48-ald-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "67035ee1b3d085274f451ebd6f8806b458ec419900da5c07b86bd75766516fbf"
+    },
+    "1968715": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7af7848d9479f23c7d8ae632fee80ecb2d071c79c62aeede67c85fc5a0c8d77f"
+    },
+    "19706068": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s53-ch-29"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "af6365a8ba3379e4626f4955063f6203ffc7d1bdacf618d4f660112d44ec3b36"
+    },
+    "19706089": {
+      "current": [
+        "s82-pim"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "252d318edc15b80636779fe9be52114d9239a681305952a8a84e3162600199f3"
+    },
+    "19780001": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "94d14f32e8d6f03760c09d886788db9d36ca4cb21187abf34f1fb055b82a56f5"
+    },
+    "19907722": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s16-dutasteride",
+        "s20-atomoxetine",
+        "s42-follow-atom",
+        "s60-lev-isomer"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fe95a9f2ea3dfa0ca05bde4a5f82256b6dc87e0fde27082ad82782dd8a390bd7"
+    },
+    "19998529": {
+      "current": [
+        "s82-acit"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a369ead79d5155a031ab9b20dc120edba09d55e931092a9e11dc5de1f01096b3"
+    },
+    "2014108": {
+      "current": [
+        "s82-tim"
+      ],
+      "previous": [
+        "s25-pilocarpine-drug",
+        "s53-ch-3",
+        "s58-pilocarp-salt"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d230fd94919f13442ac35872994092356a489c2468bff6e7b2b06dccd7911b89"
+    },
+    "20151304": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b8ac60edd4ad7564c5f0662eccdb0eb83b6cd3cadf5ffca3576623c2ec56ad29"
+    },
+    "20219585": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e189e97329764f7da30bfa0fcc92c2b35a4a97230bf8465e1ea6b3a5bc0de757"
+    },
+    "20394491": {
+      "current": [
+        "s82-pim"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "83700447a747ae9eda91aa680d70fcbe072a1130f971c9f804e538a3bafe769c"
+    },
+    "20394495": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [
+        "s14-azelaic-acid"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "526855c4a74e8c836243691bc3d4e0f92cff3d20fbddb74fea734b37140559c5"
+    },
+    "20673152": {
+      "current": [
+        "s82-acit"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9a1ef2b0f11b4469acce8301fc0abaa525db496c5f9098c49e3b5a91628a1b38"
+    },
+    "20714946": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "455a66410b1694a645ee65f9028d02605e1fb9723232151ea498dda5e822b8da"
+    },
+    "20804622": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "00dae37db11c9bfff3cbec3b829f26ec1a4514bc95933f1b7e34b909acbf5d2d"
+    },
+    "20806989": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "729c95765611a67e35df713328b951bf2988af669ab3f1a0d6b330bf654c6cb2"
+    },
+    "20807448": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "54fd7580e8991c3955f11ef086eda5aa1e29aefc6f2d53f9622da9d1da9580c8"
+    },
+    "20888103": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [
+        "D06A-0",
+        "s13-fusidic-acid",
+        "s34-fusidic-arms",
+        "s48-fus-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b64fa7fa19a613c26264ddb90abd9a552ba31681dbd930ed6c15dcd4c960bfee"
+    },
+    "20890219": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "730dec44253d840fe8efad8d4df56193653e540d5ba2209aadf75833f6b5507c"
+    },
+    "21066673": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "s18-thiamine-renal",
+        "s23-thiamine",
+        "s25-thiamine-renal"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "21134121": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "de60e6ee38a5393b20202d39f92f64cf6ee39769ef068dd6299600071ac5b704"
+    },
+    "21177067": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "23a33f65161bef6019b1a5984053d844db137629e2c5fc7a3aeb629c5c7f82ae"
+    },
+    "21255529": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a44aeeb8e334971c2a6866d4c3871239b25a0410f91d946a7159e86d2db3f2f9"
+    },
+    "21342411": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "95c01d1100263aa1ea6dd6d3ca1ca3a93eb1db0a7846aab37febcaf22dda917e"
+    },
+    "2136759": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "da73da290a9cf1ef9d3f354938596f33a6c4eb08e5364799a55678388c805860"
+    },
+    "21367973": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9e6d53c5ed3f2a04a8deeeacf20d526dda5f893f9cde65cecc91683b208c4804"
+    },
+    "21492253": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "709afe639c89c127361928f07a7b572610c3905b53a04855c732ba39c34868b6"
+    },
+    "21513848": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fd4491d2dd9c291d0604562962be839d242e01305bf0b14ff60f8f71f0f3df1f"
+    },
+    "21546627": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "87ecd13d19b9620a7e3e311282f22b8b645132332688fb36e1f2848f99d18e2d"
+    },
+    "21546628": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2d58e2ba8f48680fc94428aee7e8a5699ca34f7f7016271ac8d90c0d3cb13409"
+    },
+    "21589831": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e54cf8d8b4516e55f6dd76a7cd3a8aaa51d037f6b6a15cb198073c1a2e31ae39"
+    },
+    "21750460": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "788411bbb51461341b0b851a90679109469564f33268eafeac943ce9c9b804c0"
+    },
+    "21794325": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "77429e31015891f9e9c95a493243d14e509b5fbf4d62c91576dad43676ff699d"
+    },
+    "21916272": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6027989e1a99c03429bb5f1a3cf82107e23f367b901314a4af6a09d8fc6ed345"
+    },
+    "22057652": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "s18-thiamine-renal",
+        "s21-thiamine",
+        "s25-thiamine-renal",
+        "s41-thia-renal",
+        "s48-th-loss"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "afef813b81fc7327210fd928b7dcfcc841f54825851f6448a3c1e1515539d829"
+    },
+    "22068445": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s49-hyd-press"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1e5192ef1dbfc1be6e92fc2e2bf0309f9a91f9ea8c51ffd982bcb96e2fac286c"
+    },
+    "22094092": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s31-cisatracurium",
+        "s47x-cis-ant",
+        "s47x-cis-pretreat",
+        "s50-cisa",
+        "s58-atr-fom",
+        "s60-cis-anes"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "39f187155c1836aa5e877f79b7a8b036f773c32748985a59ebc6247847449128"
+    },
+    "22231921": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ebfaa2a2377c297d2a8fbb0e425db85a5f012b6068ce6c1f38abc446014fdcfd"
+    },
+    "22258291": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "24b6a793080d3b8ee5b7e7c472ceff2b47c9dd8948b6e17256376b5d9612c429"
+    },
+    "22276915": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f9e7a4541f5433ee52f20e405589c1289ba74266c45187539c2f9bcb36a7f04a"
+    },
+    "22445727": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "85061cb6c1b534d271e2958de82a074652e712143919fd80caa147edc49da860"
+    },
+    "22465932": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d20a245ce5ec68bddeb39536c3a207054e5466546676ac04516e28101a3552cf"
+    },
+    "22519381": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [
+        "r9-thiamine",
+        "s48-th-clinical"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "88d98888bac0b7cb477acca4f510dfa8dc9b22e5bb8afc1f5d5d87710e32b124"
+    },
+    "2273080": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s49-pra-press",
+        "s55-pra-2"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0c5a0d3a9b1dca2ff9b3a3646ccacd712e6077771c746dd885a3f1bc10bb74ed"
+    },
+    "22757618": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s39-bisa-rectal",
+        "s53-ch-29"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f8131c056eccca8fc1b3c458d38a8262ac99f335ec2da169c5151db5a19bb002"
+    },
+    "22784292": {
+      "current": [
+        "s82-pim"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b213a8e49d81a12531785e106a662ca4172c028ddd9473324bb3dec1050aa00b"
+    },
+    "22816281": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "25d6731d9b67a1bd2307ad942385a2b736c5faefb6138c392f41239da3f5d9e1"
+    },
+    "2297899": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "43a1579ec7d745cbee0f5f22d97f144d5ab05aa97c9930e42482e0e48153429f"
+    },
+    "23030503": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s39-bisa-rectal",
+        "s53-ch-29"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fe49b2ad4fb5e7fe457b4efc64d28fd1ad20296e56e016dc82155870d9e1948b"
+    },
+    "23035840": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s53-ch-29"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dbb14c39700fd759ee76e3e6de0c705f460c7bd6fe38c23f027e457cf1cdcfa6"
+    },
+    "23057554": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c3b0cb5be75be749c3f534e839adab2c515d1d8ac8ba3d38d1a06dd958c2e7e4"
+    },
+    "2312443": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2eb8922c093f69038548f75b00b6941e0c2895797b651a4ddfac95fbd0d1d0a3"
+    },
+    "23147726": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "19dd72ea660e1792ade60ae66cfb63581a74c57b2621d9932fa7392f423169ee"
+    },
+    "2316353": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "s41-dyphylline",
+        "s48-dy-pk"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "23271894": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bcdb595e0f47d3214ff019ae8949e1b46c98db959168d325c586efe66bf1fe0c"
+    },
+    "23285265": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "s15-thiamine",
+        "s34-thiamine-arms"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d21e970918815faa04bcafcc352e967c72ec99d9e20f3f8939abdb4d3d70d2ce"
+    },
+    "23357844": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "61a99882c4a459408eadb9db5b7fdc4a46e93d0e1f57e6a4d58f0862e1dbc9f6"
+    },
+    "23378709": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d304d7c7358eed682d8dfbfbd60c11cd91b6e679e079d9ff7fdf624bbf0d5c67"
+    },
+    "23440816": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "45d644f456a30ff5eb585a981d2e244f260c6f9f0e933bd2f5a04cd6122ca4f6"
+    },
+    "23506878": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1083c479e326000840e872e922e02059766e949b5c1cb1db30ba1df687351cf2"
+    },
+    "23659825": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s23-cisatracurium",
+        "s25-cisatracurium",
+        "s31-cisatracurium",
+        "s47-cis-br",
+        "s47x-cis-pretreat",
+        "s50-cisa",
+        "s50-cisa-volatile",
+        "s58-atr-fom",
+        "s60-cis-mag"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "238b89a2e5065ee643e5287a06da76d4f90836b7bc13c37b4e87eb1da08f0e78"
+    },
+    "23683600": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s14-denosumab",
+        "s14-teriparatide",
+        "s33-denosumab-anabolic",
+        "s47-deno-safety",
+        "s53-deno-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d0f016aa204ddf4c7e2a1adf0d303cfd02c8438e34d7804c9f37034dc542700d"
+    },
+    "23773119": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [
+        "A07A-0",
+        "s28-nystatin",
+        "s28-nystatin-oral"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2627401ca385e81dc9043642d45106d6a0024b95b2a256876579a41567fcaa8b"
+    },
+    "23786567": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1ffbeb8a4a11f8cfe6272c3bdfeab6cfc56deaa2a30f984a4aee3530719bc9de"
+    },
+    "23891453": {
+      "current": [
+        "s82-acit"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cc27f9ec509445cf0591968a5cc6fb64ed7749716076ce35d9ebef45f2b59088"
+    },
+    "23914634": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c4d85237bee1a212165ca489292cc3e91c44f8df2720a512fcf6eab730a40e59"
+    },
+    "23931787": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f3b3501371dd783ce6c526937743d6a6ceab41547b3e40b2575b903722fb9d8e"
+    },
+    "24043646": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "35977ed6cada742c244f2237c6c49c034279ae91a85d8879f5979960e920f232"
+    },
+    "24308152": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "da54c0e5d685747f5a01d94a75e4f49dbb7fad1e63cce5994d2bb258283f8586"
+    },
+    "24399744": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [
+        "s21-thiamine",
+        "s37-thiamine-dose"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0b0caa3331bfc0c9cc211a41ffc8ba91ad5361f84a5c9df3bcfc0376e6a9bc8b"
+    },
+    "24517156": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s14-denosumab",
+        "s14-teriparatide",
+        "s33-denosumab-anabolic",
+        "s47-deno-kin",
+        "s47-deno-safety",
+        "s53-deno-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0bd1bccac43b30463d7576939b8080ed8d2d7d9784eef96af22a0a21460c0c30"
+    },
+    "24659864": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4c31742f2e462c4d0e87ccc92d96d3d271006331906498f8312430108ae33997"
+    },
+    "24840515": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "01ca0388c9467afeb7dd70f250bb360b747392c0701f6fcecb0b63981d780e24"
+    },
+    "24991371": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "072e3a67e457b9a19a138b5f67cc8983907bdd8d769ba6436a3143a8897737bc"
+    },
+    "25043459": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s33-denosumab-anabolic"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bc53cd18e172dd39f275c428ded9c809830d3e66283d2255b74585bb5bb6d9ea"
+    },
+    "25068235": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3e60d141a050601a688c35ca91c0867303f772afb2af3d5c413a75984a30a12b"
+    },
+    "25075176": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "da7e4860e72a90967aceb0949a05a6363d247712e0b6e61fc245390e21022b4c"
+    },
+    "25194348": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "98d18fd9e1db3b6afc94abc0c35b4fbe8ae5b6453e4f6d8229144498fe986a7a"
+    },
+    "2525532": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4fb7c10353268b721d3159c8dd8b94f0f97ea3fab5e5ed87c83b7cc6b93980a2"
+    },
+    "2533182": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1a5095828e5216b717b444695e0de3ee8c53da4ab14080faf9c2123f8d397fae"
+    },
+    "25445517": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "r7-dyphylline"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e7792627b9bf63e669f70afb1287c8fe136d3bcc7bb9cde8187dbc2264b73ed1"
+    },
+    "25484388": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [
+        "s66-bd-other",
+        "s66-bd-other2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "05cd09542491e6772201e678e99719bc2318e1c8bab8826c3732b39ed3385946"
+    },
+    "25534104": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s47x-cis-pretreat",
+        "s50-cisa",
+        "s58-atr-fom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "12ac6ffa3f1a75586c7970d2e7270a19f7f4c480c184efc3dd3475bafcc85642"
+    },
+    "25575710": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8d92917c4ae47790a11857d82ec86c5149a74a1fd005efae8bf769bac738886a"
+    },
+    "25607798": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d7a0d13ad7139a9b30bb740e883ee30648d37681cd0dc2a16c0b30791650bf84"
+    },
+    "25639922": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "69543225590eac003db17b2ba1dc4ce0cfd8cfef3cf7ae3a5da67668d9183e77"
+    },
+    "25693730": {
+      "current": [
+        "s82-thia",
+        "s82-thia2"
+      ],
+      "previous": [
+        "s21-thiamine",
+        "s37-thiamine-dose"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a264e4f555d7ee27da7ff71a4d6639a4a7184e884635a40f48be2c7c8d2221b5"
+    },
+    "25814714": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [
+        "s66-bd-other"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "2588128": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s26-prazosin",
+        "s50-praz",
+        "s55-pra-2",
+        "s58-praz-diur",
+        "s60-praz-form"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6c6782a8f12ac7a9fe87bc50b456754df93096ba4789827beef61d35e247a443"
+    },
+    "25933031": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s14-teriparatide",
+        "s25-denosumab-challenge",
+        "s25-denosumab-combo",
+        "s53-deno-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "531e0dfc0853dcf10cceebf07db78f5906e79b238e566e0e8eca1623aa081c5d"
+    },
+    "25981119": {
+      "current": [
+        "s82-tim"
+      ],
+      "previous": [
+        "s25-pilocarpine-anesthesia",
+        "s31-pilocarpine"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "57160d6914bb48a97ff0492c2117e85a3a9d9ed15ee3ebeb9cb93af9734148ee"
+    },
+    "25987639": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [
+        "D06A-0"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d736535345994d751e1de1555148a1979ce85f5512cfa336cef5b2ca8aaaed4c"
+    },
+    "26049873": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9c36cd83a6e27e262d34fafe3804def84fd7aa246ce77d893a55ebe0710bcc22"
+    },
+    "2608092": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2986a80af2fe700d3e28f6d6aac012f56d2c022fe7af80d0fe38ded5a3639f70"
+    },
+    "26144908": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s14-denosumab",
+        "s14-teriparatide",
+        "s33-denosumab-anabolic",
+        "s47-deno-kin",
+        "s47-deno-safety",
+        "s53-deno-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "178d2bc50cc0ca4957649c7e35cf34ba40bad81d9b257a9aa9983eee8b3c2024"
+    },
+    "2615532": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "26698359c561d7fb72d522e8e14cf552c8f6a95cf9c0a404a78fbed31975d511"
+    },
+    "2617659": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s55-pra-2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ab1988ef2786013f7a128c01740f66deff67a386ec56cb2060f8d9b87c06468d"
+    },
+    "26272202": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "10822582011b6bbead56e6443e8141478ab7168c760289740adb15bcd3976dd9"
+    },
+    "2631068": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "s27-dyphylline"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "26408527": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "59f6bd1d04988a219a73af39fe6aa0d64d8cedf8970396e357501b52ffebba26"
+    },
+    "26446504": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cbd75a6835c8ac7d349fdcddb03cf08582ec71d98f80b38dd3b4ffe01b4caa74"
+    },
+    "2648241": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [
+        "A07A-0",
+        "s28-nystatin-oral"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "572aba6952f321529b16688b813c21c4823b6a8f03ba19c51194616a9aab8f95"
+    },
+    "26497757": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a163a4f76258bbfe11ef2409f3eebd909279338190ad8d033591a9c83169b0a4"
+    },
+    "26528626": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "A11D-0",
+        "r7-thiamine",
+        "r9-thiamine",
+        "s15-thiamine-joint",
+        "s27-thiamine-pk",
+        "s48-th-pk"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "67707c1e73b51b8db54bf2ffdfbb07210b877ce242d62840836f3e546dd4c6a9"
+    },
+    "2670516": {
+      "current": [
+        "s82-bif"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "089353ca8b970a18b15d221ccbcbca36995f786e4f6080c6da1266a9adb1168e"
+    },
+    "26710947": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s31-cisatracurium",
+        "s50-cisa",
+        "s60-cis-anes",
+        "s60-cis-mag"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "abd6709568dcb8b2d0d9921dd1ca4915b4289f715431fa15302cf12d33e6c0f6"
+    },
+    "2675860": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2716cb4f9895f6ea3938be7556aae2e5425b9e4ec3f9be87e3b3d80228590a5c"
+    },
+    "26774158": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [
+        "s13-fusidic-acid"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1dfe6712dcba0a440ed27763e945b06b6d52202724b07b16290213dbea3ba59b"
+    },
+    "26839841": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7b6bcb7b147c96f67c606c04523e9fa05893aa6bbe2cc2aa2b9a70b7404505e9"
+    },
+    "26867952": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s39-bisa-rectal",
+        "s53-ch-29"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "32d44c7a3433606b30e25959a8237dfe18aa059cf6009d335b16d5f4f4d5fded"
+    },
+    "2688413": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "017e89387c78ca759b8f3159e46585565d8b2c3e8eb999bdfd3a785592638e12"
+    },
+    "26900146": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s33-denosumab-anabolic"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9e405590f1f212c0fd5ae7b3a8aca66e168624ab28b59a138d14b32bae1c0e26"
+    },
+    "26905690": {
+      "current": [
+        "s82-tim"
+      ],
+      "previous": [
+        "s25-pilocarpine-anesthesia",
+        "s31-pilocarpine"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7ff7cfee4e00fc0310d9daeeee2347029a2c6f74d7849c7e5e534b06e62febb5"
+    },
+    "26964731": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s33-denosumab-anabolic",
+        "s47-deno-safety"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "621b09576423cb8ad595077e2084a28da624981a1b43a41d36dfdfcb56bd3d80"
+    },
+    "26971083": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bc75c96759611f295f15eb3df8dbd287ae49113dbecb5cda348393e217d774b7"
+    },
+    "26974195": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6608ae6293674f22af929131001a86ae45f49f062e6826ab452074045e5c4120"
+    },
+    "27042008": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dc0e78143449d9f846f25a390cd68a93583869499d56f3a99971717ea1778e44"
+    },
+    "27066070": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f17d75bfff0ab61c2e280437e164a5812ffef04a1f4e3155d51f7530aaf5ec63"
+    },
+    "27176755": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "41a3a9db90f1b294fe19d87db8cfc10b47feabf591ce72a87f82b2c1259f7811"
+    },
+    "27250971": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s14-denosumab",
+        "s14-teriparatide",
+        "s21-denosumab",
+        "s22-denosumab",
+        "s33-denosumab-anabolic",
+        "s53-deno-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4421575c2fb32157ada62e3442bd7b3545940a5b3710e6e144c5fab3f49de5fd"
+    },
+    "2732122": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "12cd037cb47c6f000f90db63f087ec300023e34823db7955468cfa3e0791911d"
+    },
+    "27335210": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a477494a47dc986762aed84e31a42f9fdb9d41ec3892f34ac1f5a463c4d21373"
+    },
+    "27455955": {
+      "current": [
+        "s82-acit"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0167301118b61f92677edc077018f4beb1a2910cf2f51da4a308904866173fd8"
+    },
+    "27486947": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "27500896": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [
+        "s14-azelaic-detail"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ee4531aa30bf512833889f60f021b6f863d61b0412171d385a89864a367247bb"
+    },
+    "2764615": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [
+        "s23-neomycin-sulphate",
+        "s24-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s42-follow-neomycin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8f4e2ae9c28502e5a593e4926e883fc444a97f7308f4bd66ca8fc79daaa024c6"
+    },
+    "2765439": {
+      "current": [
+        "s82-tim"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "266eb6db706507fe11b8cab19a51013602293b326b03d1c8fcb1df5697b44d13"
+    },
+    "27667660": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "82bd53bbf25b075626763cfc24e8dbdeac372f05278b6259ac06beb95dafc9e6"
+    },
+    "27682068": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [
+        "s13-fusidic-acid",
+        "s34-fusidic-arms",
+        "s48-fus-pk"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6f64510b61155fa8e3113744c322f11a4d6e5a815405cc18216b8aafc88b5fd0"
+    },
+    "27707509": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [
+        "s21-thiamine",
+        "s37-thiamine-dose",
+        "s50-b12-int"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "46c68296d2b5063bb06591a86a59fccf2435f81cbe7aac91e732ac98e9ae6f7e"
+    },
+    "27737513": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "93f2bfdbef69edacd7a3d9587f6dcd1364f1ba27aa5d8020f91e079fc0dabbef"
+    },
+    "27803021": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "A11D-0",
+        "J01E-0",
+        "s23-thiamine-transport",
+        "s27-thiamine-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9264858e2f619a8f910295114b762725373de5883b54ee54b1ed99f3f341b71b"
+    },
+    "27813241": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [
+        "D06A-0",
+        "s13-fusidic-acid",
+        "s34-fusidic-arms"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9b5d736204fae370daf416375dcc0e17aad56d4b35ff92773d263ec2a2cb3831"
+    },
+    "27830384": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "80cc85af85afd367f7829612dc595031bd6d7b379ba726d37b5e5ce1a9f5ca16"
+    },
+    "27840301": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "31ebef4f1b6c76f7b95b07abe7ef4ae9987b9215dc0f3fe44433fa30f607f9e4"
+    },
+    "28025616": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "28115938": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b570bf953aea7c2989246b6ad201b62d499f73d5bccf425b5c87801f0eb7e298"
+    },
+    "28224875": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b28e352b7b5abac63da20275b35927e232de137d5ee843fa29f489340c694b5c"
+    },
+    "28228331": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d20463fb3203ad7748a745dc438097d31928d9d68044dde6824e597f1ab9093a"
+    },
+    "28286299": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s33-denosumab-anabolic",
+        "s33-denosumab-anti"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9a2726f4d6cd5650dabb4ce0ea4b7a0850cb1060209c1f329dcd8ed3b98dfd8b"
+    },
+    "28317231": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1b2386a401245cae5d54e20004c24af785b0f4218eea71346b3bcf225b914e3f"
+    },
+    "28414177": {
+      "current": [
+        "s82-acit"
+      ],
+      "previous": [
+        "s44-acit-mtx",
+        "s44-acit-pk",
+        "s44-acit-pre"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3bb261252eeea3a2f9d2695fff91901ee6b371363fdc1b93b419c42d4016cce4"
+    },
+    "28485777": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s31-atracurium-inhaled",
+        "s31-atracurium-kinetic",
+        "s47x-atra-other",
+        "s47x-cis-pretreat",
+        "s50-cisa",
+        "s58-atr-fom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a80b7611823b9005b6651ade5e1f0bc28753c1afe5672bc0d3197fef413e5e34"
+    },
+    "28608571": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s33-denosumab-anabolic"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bfe73a25cbb0aa0e3720e199234eb10aa21ad889ac1edeaa88c7d41759d4b699"
+    },
+    "28624340": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s33-denosumab-anabolic"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0e351697de7b26db23f69fc8a00043d99a999749d83dbff1b6d80fe306e407e6"
+    },
+    "28690911": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2be0c96d7bf035b43782f63f9163654e9231977b14159762e47813fb0d1d5b69"
+    },
+    "28707284": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a35787f472630707381e983bde71e29367edeb619ce9615519551cad258a4120"
+    },
+    "28763984": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [
+        "s21-thiamine"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c23a6c41934b2cb481d35c2686359c40a8b94f114271ee4c36b6a86f982fd3e4"
+    },
+    "28775598": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [
+        "s66-bd-other2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "41385381a092246debba015420f26e6a76fac784ec83a6395e7f62345a5fa938"
+    },
+    "28825921": {
+      "current": [
+        "s82-tim"
+      ],
+      "previous": [
+        "s25-pilocarpine-drug",
+        "s50-pilo",
+        "s53-ch-3",
+        "s58-pilocarp-salt"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0d62718b2c813c52364845a75de85e15f5b31df263f0f77afe4351835e3f52e5"
+    },
+    "2886200": {
+      "current": [
+        "s82-tim"
+      ],
+      "previous": [
+        "s25-pilocarpine-drug",
+        "s50-pilo",
+        "s53-ch-3",
+        "s58-pilocarp-salt"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3cf48e51d20c2daeadb5555447c12561fa12ee5fcd14e0ab4b3f3088ef5f1750"
+    },
+    "2886621": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "r7-dyphylline",
+        "r9-dyphylline",
+        "s18-dyphylline",
+        "s27-dyphylline",
+        "s34-dyphylline-arms",
+        "s41-dyphylline",
+        "s48-dy-pk",
+        "s53-dyp"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eb6ad45439cb4c21c06994e07249822a453c64a59aebb975bf087c20c6d86244"
+    },
+    "28946076": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [
+        "s30-neomycin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1e8b59964e3d7a69982ec579fbbd278f5d594395ebbdf360820782815b44e5f5"
+    },
+    "29186868": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c9d487514073a4298e13c56047524c89bf3d66aeb91d6120b625e67a7b98977c"
+    },
+    "29484568": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s53-ch-29"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a6768c1bfa54071e655eb2f2a6715c91ff2ddc4047dd9b8b3a3cb7b803a95e4f"
+    },
+    "2956451": {
+      "current": [
+        "s82-alb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d560194edabfeaa84f6ed33a81a1d99e5ab7fea044a51e59f737a99b1cfb16e5"
+    },
+    "2960577": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [
+        "s41-clot-inflammation",
+        "s46-clot-cs",
+        "s66-bd-antifungal",
+        "s66-bd-clot",
+        "s66-bd-irrit",
+        "s66-bd-other",
+        "s66-bd-other2",
+        "s70-cl-derm"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6bbea37c166b32ebc2fb8d285078dd83798f9af9bbcd799d69ca8317883026b4"
+    },
+    "29605986": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s53-ch-29"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eab9b8add6802924b732bdd2c0ac06e47f2efdb1a9c2fd95956ee1f91a513852"
+    },
+    "29691303": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4e26dbf01b01e42f761470c6e5839591f247c9d06b9fddf6af1860e2b3d7021f"
+    },
+    "29721807": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a92f943815f48c54ca527fd731c0e6da824039c198b30b27f800b51f51dc7aee"
+    },
+    "29788596": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c8cfb8576f3aa7526216ca8e2949dfc0928509724ef5f6cc957c3d74707b0a83"
+    },
+    "30146080": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "82350fee9b21b4bb88b3bbf8242e69a506c7564908bd1d240d3e1f67a5d0fd84"
+    },
+    "30173687": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "36fdf702a1597ed252cb60be10bffb943c0886f71f0e6cee1f81b706e1a84410"
+    },
+    "30179720": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s33-denosumab-anabolic",
+        "s47-deno-safety",
+        "s53-deno-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3e7e6e79b4d4c1f48e9407693fb290a5c793c4190790c80611add06546178383"
+    },
+    "30217118": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s33-denosumab-anabolic",
+        "s47-deno-safety"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7ec784809d923eff6823236e4b896ca6544eb3f1338a1faa11bd1a57bb395654"
+    },
+    "30255040": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c00c3698feca6f0840a99e323cda19741ced1b897bfd0c5f5be06c837ff189f8"
+    },
+    "30294277": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0009843468b48a479ddd1d81d1df9c7a321558116c821dd38902d864208fcf79"
+    },
+    "30351163": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f0ab4ae9dc9ae2bf609e34de201adc80fdba081f5d49d8bc8affb96f6ae1e14b"
+    },
+    "30585459": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s31-cisatracurium",
+        "s47x-cis-pretreat",
+        "s50-cisa",
+        "s58-atr-fom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dec8221dbbafe30a0494c9ea4cf6e2e3e87ec619da3ab6aec68cf02a0c31893b"
+    },
+    "30624656": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [
+        "D06A-0"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f549b323ee7b17948eeea4ec32ce3530209fddbb428917ddf0e5f7263d97d4b6"
+    },
+    "30691739": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "31c7179ae07aa6603e2ef1793aa949edb46c9aa96778c4b12f23150427b3081b"
+    },
+    "30792037": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [
+        "s28-nystatin-oral"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a9f57460d15ab1d670877c94e274003167668767ffebffc4ffee488484b56749"
+    },
+    "30860637": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b7eeebd191a7a5335c1138acd0e55cbc61c44991839716988fecbbc4960b670b"
+    },
+    "31151330": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "86681561392a07b43c2ea61fa0d360247600ab0f96888d4e5b7281eaaa4c9e84"
+    },
+    "31185323": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [
+        "s28-nystatin-oral"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "930e62f1755d8ea2e99215ec384b3ddae317e915e36c85a532f2cc13817907f3"
+    },
+    "31289785": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "648607287ac890dd5f64d678a174afd8809e4880ad04c70423d6f44cd7fa14cb"
+    },
+    "31299327": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c5ed291c20767ce569f7ccb21b97f3439c95aaaca91593620f5fb7b09f977023"
+    },
+    "31301615": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c28de19f0cc54896a35d64eae5f4e6a04f2c3e520bdae89d8fd129dc0f70d166"
+    },
+    "31304828": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "65a750873e8719d4aff218c96b9246bafcc2b14cc8beb01e2ed0887e9502ca4b"
+    },
+    "31447409": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s22-denosumab",
+        "s33-denosumab-anabolic",
+        "s47-deno-safety"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "09bcfd9a336ad2938143eca983f9f5a66ca11e43e4a551326be62007be8667bc"
+    },
+    "31474542": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e8b5c480b94b6d98ae9ebecf3b59e162f0c8c9c2c27112664c6fc4855fb05779"
+    },
+    "31490017": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "044e8bd39007d112c059a98dcb35c42439f672e2befa7f9f5852cd4ec71aa178"
+    },
+    "31522667": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9d6e51f12f819cde2044c31b098b9f6a10c53597fe1e9ee329ac837ef27f8e2d"
+    },
+    "31529101": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b81278da4e341d081269192fa88b44003780c500630793960c334c06c655cc6a"
+    },
+    "31674641": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s47-deno-safety"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6c945aae2e823240a4339a2a63984fd8605647ceafe0ebde27de15aa760efdef"
+    },
+    "31746124": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s50-cisa"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dacff6509151c463eee7e53c67586b6d4a9a38ecc1882708a27d15a6c25d1af5"
+    },
+    "31810880": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ce3ab5abd3d8e18bd7af73c604ced4ded1224820e3569b1f568f652b01829468"
+    },
+    "31853608": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8eb24fae708906a65737bdd33c5207e4baed152779f3c8ada60857ca7a951531"
+    },
+    "31874805": {
+      "current": [
+        "s82-alb"
+      ],
+      "previous": [
+        "s36-albumin-volume"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "14569f84ce08a7a438f18907013774b6209c96c8ddafb83a4f73dbe210f08d42"
+    },
+    "31985301": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [
+        "s14-tazarotene",
+        "s43-taz-form",
+        "s66-bd-other2"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7e8005933a5abfc64e010fc6a45512c3f830ec40f1a5b028f0ac87c7468eaa9f"
+    },
+    "32010269": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "81b865c102b935427744350e1fd5dfb3178cfa48c088fee976c8b9261a3e503d"
+    },
+    "32038145": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "54a67e3a6c3e16ed9b8f353266983b60d2a6b2de373dfb47e38147e8ba7c49f1"
+    },
+    "32068445": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s34-bisacodyl-motility",
+        "s39-bisa-mano",
+        "s53-ch-30"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2c06f58725516d0b97c2b6f221acb3ba230bb8968ad9ce9595b6970f54b2e3d8"
+    },
+    "3207614": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [
+        "D10A-2"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "574e5453e983c51c1b37aedff4310aaa5eff25c957f9a605b2f62cbed7d48539"
+    },
+    "32124528": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s31-bisacodyl-absorb",
+        "s53-ch-29"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b4119925f179de47b5bd9b111b0c8d2a47033deca5d0d794a4bd21dc7f9e29c9"
+    },
+    "32127988": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f77763e9234c02a99ef1063068707f2fcfd345ab99af5ca3ea3f095242af2684"
+    },
+    "32276788": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5632cb9ccdd7337ff102b7882f295d75326a2c7bdd91c19b1e4ad5b1a59d5037"
+    },
+    "32281199": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s39-bisa-rectal",
+        "s53-ch-29"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d5ce508a381a2557053e73eeb11c214b8c12ecc39319c5e5dcaa960baef33cf9"
+    },
+    "32333877": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo",
+        "s47-deno-safety"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7792ed894ae9bae9cce1a7c2dc31db7dd7a741c0f8912c00f0294dd7c4b9a5b5"
+    },
+    "32346959": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [
+        "s43-taz-form",
+        "s43-taz-irrit",
+        "s66-bd-irrit",
+        "s66-bd-other2",
+        "s66-bd-taz"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "08ef362de5e805dddc6d2b78f67dfdd496055ae4790a114e519c9c35810739fb"
+    },
+    "32371329": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s49-pra-press"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ee99e33ba51e80e035c43c3ebf8384ccd03574a29781b97b3a70116d0e9f8c73"
+    },
+    "32392426": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9ea7d7f0c0faf35b0d6270eacd4f1587fb7134ec9a4a747c42a006915597b86d"
+    },
+    "32401746": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ac7b65388b3fc2bef85127f425df06bda5f5cd9700a5dd0b5f7b7de86f7ae48b"
+    },
+    "3242574": {
+      "current": [
+        "s82-tim"
+      ],
+      "previous": [
+        "s25-pilocarpine-hcl",
+        "s31-pilocarpine"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7ece808304dc985c22e3eeae1cad7d24daae832ecf1ee55ba907455c2bd583c3"
+    },
+    "32583467": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "604a0a2051c888f66e62711a4e1190af41a2996845da2aff9d243385bdfb6fe6"
+    },
+    "32588816": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "08a7ed4cd6e6c2b04c5904682855a96e7b16c1c2d6647d80cc50cb5fd4837cf5"
+    },
+    "32691938": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e96cf1c39b9ade3a31c962921d0493478cd5c9e9aadc78d8753f43cd0f21c05e"
+    },
+    "32724346": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s58-atr-fom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c9eaf3b09746dc0bd5192170cc420124fd18dd003a26c09751aac382b591ff4d"
+    },
+    "32730109": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0c1f04ec9946960852db77d5922aeb2d29bcb9669b78732169bae4cb2d484904"
+    },
+    "32790196": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s47-deno-safety"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9af84363ad678507fdf639a9f17ef81e115e62151451a4ddb4d69d7f23dd7504"
+    },
+    "32802833": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b86bfd54d1e80aac4ffff4cc0181fffe64d68286f5ba51fdf1531daada660f85"
+    },
+    "32830332": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2e52683c1f5aa86722f8c55ba9b8697150caabf6168d00bab6f591ecf6fccb23"
+    },
+    "3286914": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s49-hyd-press"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9cd85282b1d559581178828bc26b71cc30dbd48ab570991adce94327b0e1e1e4"
+    },
+    "32944019": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [
+        "s30-neomycin",
+        "s51-neo-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2cd68960544b77d503babcc200ba537a20ad99e81563281c3e33139bbc959cbf"
+    },
+    "32987117": {
+      "current": [
+        "s82-thia",
+        "s82-thia2"
+      ],
+      "previous": [
+        "s21-thiamine",
+        "s37-thiamine-dose"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "89e321582ef578c4a0d3d9e59d7ae6c9370c9f81387d7eb96e5533768375971b"
+    },
+    "32995324": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2744d1f51ff2d4396b7e5cc953ea50660905a1d1ad31662fbfe611c089e3aa19"
+    },
+    "33037045": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "r9-thiamine",
+        "s15-thiamine-joint",
+        "s23-thiamine",
+        "s25-thiamine-oct",
+        "s27-thiamine-pk",
+        "s34-thiamine-arms",
+        "s48-th-pk",
+        "s53-thia"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e6681905cf1ecf05155508b7b3660f497bc1738e052577835eb89949c6e51f10"
+    },
+    "33040632": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "33040633": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "3306110": {
+      "current": [
+        "s82-alb"
+      ],
+      "previous": [
+        "s36-albumin-volume",
+        "s47-albumin-vaso"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bec8d5a5b07038f83574785bf2f2ab9d55f6fd1762333389c9295c63fbec01df"
+    },
+    "33103931": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7838a4072eac573377ee976f50925d9f04768fc878b20b0eee4e0611604ed624"
+    },
+    "3316149": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "33301221": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s34-bisacodyl-motility",
+        "s39-bisa-mano",
+        "s53-ch-30",
+        "s80-bisa"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0ea06f886050cadb40aeb52ab30c2ea2c0378970d43247f9823898e2ba07a146"
+    },
+    "33374687": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "419d565d360ce5605e84f6b4764c9f6259e45f0f0302e29e198be87ad0e64462"
+    },
+    "33402296": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0f468a64bb423008100d10ff71e657a265daf45804c11a83036486e82744d6f3"
+    },
+    "33462747": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "529aa2032f8b118298b54933483d0a3e3b7a0c4c9347d2ccc1741f45b616af88"
+    },
+    "33507574": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s14-teriparatide-pk",
+        "s25-denosumab-combo",
+        "s33-denosumab-anti"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6dc51c435da20a82b9abfef464f48b61090969e6b1767dbc4096abce4add7512"
+    },
+    "33532161": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c1b31fcdbe0096d6560d842c76b42c7af136eb6caacfe25e5489b445bb70864c"
+    },
+    "33541775": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fbd9c29ef2a7b2c4d0f6b80ff0d45d3bed4059d6fb81e325b8eb38ccf85586b3"
+    },
+    "33565002": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e86849b435ba5d1e29e7ad83f226b781c0abe25339b733b297c3520457d14787"
+    },
+    "3361424": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "s41-dyphylline",
+        "s48-dy-pk",
+        "s53-dyp"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "86d683e2563ca69b31ff227a2b59aff948e695e9fe211924134cbf47ad7c14f3"
+    },
+    "33751780": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "37ab17c037464307b9b0c154d39e6899f617a0238bd6e7b2a15b416ad920042f"
+    },
+    "33773258": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5010bed0476bd9c1fe6dcf0167bec8d10ef33aacfba07193278f313bc1f663a0"
+    },
+    "33779577": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "86b35d504f548b5bf6b4f0865947f6052c52e1a9a161619d056de58d94cf6a50"
+    },
+    "33812058": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "s37-thiamine-dose"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "db5f35c6c48f5b6486c950703d15c73d6bea694b95691f5514ad4cffd6d96822"
+    },
+    "33847670": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fcc873b424616d123564c5bf6f99aa7e15e57e26b020834fdd2d812b46ccdb88"
+    },
+    "33865694": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b8e1350b5c82b191b2e740f277b38f7a6ee9d5ff6406e964f0b67d2cdefce2d2"
+    },
+    "33904139": {
+      "current": [
+        "s82-alb"
+      ],
+      "previous": [
+        "s28-albumin-pressor",
+        "s36-albumin-iv",
+        "s36-albumin-volume",
+        "s41-albumin-vaso",
+        "s48-ald-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5be6330539dc58224ada5d39e2980ab79193a25d61e9b8bb7c475df120a1f7ff"
+    },
+    "34003166": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "70df75f3258dd192e023f9762f3279a5b5984ac836619679c5857d56dc895877"
+    },
+    "34050969": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s47x-cis-pretreat",
+        "s50-cisa",
+        "s58-atr-fom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "427e04d93031ede4d7a65d39588aed271adafd11387aa64b0d818460ee0b3e08"
+    },
+    "34091762": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ebb11b04dbc95731b8a3b2db4ff52038dd853ef7fd89826cba90050e22a4edf4"
+    },
+    "34093007": {
+      "current": [
+        "s82-acit"
+      ],
+      "previous": [
+        "s44-acit-mtx",
+        "s44-acit-pre"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ef49518b0d12e312c404cc6aead76a8befad30951ea970ad14725d298252f881"
+    },
+    "34160701": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [
+        "s28-nystatin",
+        "s28-nystatin-oral"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "70d0498ff5e1ea2cc77d2feabbf965ab2acfd876c2abea015d4fd72017b69986"
+    },
+    "34184094": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c11a1b2a0d95babd9ac8ed0d032b27b11cfc0d635e155bc2aac0450bf75bf174"
+    },
+    "34231391": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s34-bisacodyl-colon",
+        "s39-bisa-rectal",
+        "s53-ch-29"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e3af6d896c848e314c3fdd59272ac67b3c1d32f05adb4ea1b4c5e1bac8c3104f"
+    },
+    "34267670": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ae3e478e64c3bd5ca64b2b69e9b32a13f511fe4c1ffaae1890456b0f51e5fb66"
+    },
+    "3436345": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "07ee4cd647f9137fda5014c5b023c7047f256acbf0d87572316bf6a082ca551a"
+    },
+    "34379221": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8e577c2469a5b24386aeb871366a65ec86b4dc401d6b949d63d9d1d2c44ad299"
+    },
+    "3452810": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "s27-dyphylline"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "3453353": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "34704707": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "56402280a4a260c60c6cefbca1f2473a21e9b3abb37c23af78d189a96e2df87c"
+    },
+    "34907051": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a495b94e8c545ca5253af06dae29665fe0c9ffb9776effbcdd8116f43b84e6cc"
+    },
+    "34993886": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2612e33f98dc630b353b58c13fe6703ef40b6b43646af95d8916d6b32da2b079"
+    },
+    "35017698": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "82300ace1d2afa506cc17fbd57ecf1df8178d82e21e4655979846b603d6c0aea"
+    },
+    "35118611": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "eb9e061b41fce108be7111ee620cfd45088c2a6fffd85a5875c36afa46970006"
+    },
+    "3514084": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "86cb05dacdaf26a72bc34fc1ee4f34b45359ab782640ac6828e0ae194b961dd6"
+    },
+    "35252075": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d4af222d3a6efe9366acfec4ea397495c7001b86163b78cfaad3d8c453791238"
+    },
+    "35253564": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s23-cisatracurium",
+        "s25-cisatracurium",
+        "s47-cis-br",
+        "s47x-cis-pretreat",
+        "s58-atr-fom",
+        "s58-atr-mag"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dac03eaf5bea968e88883e1ffda6e33bdd24fa0df7e939c0f89fb38251649887"
+    },
+    "35370235": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s33-denosumab-anti"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "212d799f5567f694b55500a91519d67eec878218efe0c5126a2b9617e986bc95"
+    },
+    "35428992": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2e2d02e51e3720e5b1a633e16ea9086506e7d23d3ea07133dd2e1d9417ec051d"
+    },
+    "35480770": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3b5da5849d12a2f8e2d81c13cc3323578098d3422d22e13b36535f4cd6bed749"
+    },
+    "35484175": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [
+        "s15-thiamine",
+        "s48-th-clinical"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d7b7822cafa86b4b91825cc7633c278853ab68db8ff4bcb623425c4b318b5d1e"
+    },
+    "35534778": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c0bde461a3ef2b053335581eadc022e45898c252d5acc4c47ee1dfe5fb738669"
+    },
+    "35580634": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "26ac3cbb6c4d17f38b6b2620cfdbdead4b5b9f9988681d9780552588bb297532"
+    },
+    "35638041": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8cfde39f101c0ffe5279840d870d786c048652ece77df8b20db21c10d4aeb198"
+    },
+    "35866548": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4c0479a201028e2071ed044149f100b0036ced6ee7b7a5c124a3f3da8950e46e"
+    },
+    "3597645": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "s18-dyphylline",
+        "s53-dyp"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cdd40d88383444e808b7d3841201e5e4447c807584c5d2963983cc95241d99fa"
+    },
+    "36047917": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7c1bedceb6985c4548725cc3c95e6206630dd2651e34f4a7f7294f5e7f34b111"
+    },
+    "360832": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ad1e734206d1906f9d79fe3d8dc36e4b76afa3d1e1c3cfd61ddc4164446d599c"
+    },
+    "36164988": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7a9ca6d15fbe61ca7b62fdec3cd3a9d630f8fba818a1d97e8d5d531674cd8d82"
+    },
+    "361988": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s25-clonidine-antagonism",
+        "s26-prazosin",
+        "s28-prazosin-block",
+        "s49-pra-cu",
+        "s49-pra-press",
+        "s53-ch-4",
+        "s58-praz-diur",
+        "s60-praz-form"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3c192770f395ea6594f83ed21d8e69967b2c291feeb0757a366136b24fe1248a"
+    },
+    "36223060": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [
+        "s66-bd-other2",
+        "s66-bd-taz"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1f620170f7d4f30d7b7f1c0edb4def721b6385b1c76827a93a94371cf50c703f"
+    },
+    "36325715": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "66d347605ee35c8dcf3ad557642d1ac20b179864b6846984dfec6e14d29e17cf"
+    },
+    "36333954": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s14-teriparatide-pk",
+        "s33-denosumab-anti"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a32b5814642370b6df7a374f5e74191a57d38dbdba956dab0aeed192299016b0"
+    },
+    "36397217": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "94cf4c7869ededa0c2fda44d4f66fd35d40fbe35ce46b2133dfbf2afb17de5e2"
+    },
+    "36404771": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [
+        "s30-neomycin",
+        "s70-neo-contact"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ff27e912c16d265d1f2d8189ab65767afc2fb19d31adc73134af2e70754ed6b0"
+    },
+    "36428361": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s58-atr-fom",
+        "s60-cis-mag"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cc9511a9405e38d1980234e289545601f90f50a494e7ffd403f4e5754721b51d"
+    },
+    "36437201": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "r7-thiamine",
+        "s15-thiamine-joint",
+        "s18-thiamine-renal",
+        "s21-thiamine",
+        "s23-thiamine",
+        "s25-thiamine-renal",
+        "s41-thia-drug",
+        "s48-th-clinical",
+        "s48-th-loss",
+        "s48-th-pk",
+        "s53-thia"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1573df0e5134ae27214b8d72f4dd69f3d0950bbd2cf3c3887db9cc6256a55a57"
+    },
+    "36480913": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s50-cisa-volatile",
+        "s58-atr-fom"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "981a0075d021ae62d22049645319d79b52366d8487773268752a932a01760eb4"
+    },
+    "36533637": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d9cef90313977f4309fe25319811adc423017f67b89268d9986af9a588528e24"
+    },
+    "36574000": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "89258b81816be1f869e59664c543aa3e5c5f2545216b8807758f70133d9ae474"
+    },
+    "36611554": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "23fa4c6c3cd889b5c52e490f4bb99adec87e38804ebf74ce4ef2165aa4c2442a"
+    },
+    "36668831": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a5a230ceeedf50a04a3bdf8e95527e24792edc8529f9d79de7ea91ec980a165f"
+    },
+    "36798083": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b802ef972a5148794ad4b3d6d88d2ef82e6889875959cd1adc591595c4c34f72"
+    },
+    "36873659": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a4fca84778d7508b8b3d2288d6135a646f7c0184893ae0bd34d5120d00157593"
+    },
+    "36919396": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [
+        "s43-betasal",
+        "s66-bd-skin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bc636c7cedfd545bcb8b56739ddbfdcd9c1e5586d95db6120dfd981699f09a38"
+    },
+    "37013893": {
+      "current": [
+        "s82-alb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5bee5335b08d7c873d14fd3d6fc85b477a4f6fb24f601f722469f6263c9aa422"
+    },
+    "37096634": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s39-bisa-rectal",
+        "s53-ch-29"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "492ce42cd588bb37e2ee019189eeee3fbb5c9f85358c29fff51a3a4d3fadfa08"
+    },
+    "37096635": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "016076dd55f64dfbbdf29be55e6cf0254e86c8e9eb8d09105cf3ff1369d068af"
+    },
+    "37151050": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "A11D-0",
+        "s23-thiamine-transport",
+        "s25-thiamine-oct",
+        "s27-thiamine-pk",
+        "s34-thiamine-arms",
+        "s37-thiamine-dose",
+        "s41-thia-renal"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "57339bed550707fe919643d2e19aebe9c9b80c0a53a23b477b6afc0841377816"
+    },
+    "37183235": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c97639b91b513fa89c3c090e4543841e72c7ccdabf2c70139346c19d8392b8b2"
+    },
+    "373108": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "s27-dyphylline"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "665e8263de5b4caede1787a4561ca1a070d3d7e7ccc6e8d8006a3a26f88fb9d3"
+    },
+    "37440947": {
+      "current": [
+        "s82-alb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a5abcddcee5a3ac7b0da5875492d2d79fc8f4b210b2d9642936a15953ccea2f4"
+    },
+    "37453106": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2e71923f21e0c19a075428f6f63950e9234b4ab16512fa47570aeeb32b7bb5bf"
+    },
+    "37880581": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "770497b3789e5624a0530573c7c5c9b6876221ddb63b50861a724dabc9809dec"
+    },
+    "37907036": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "591b6ffba99dcf63ea6b28d4392e5e2889f71466348616c67b15f2ccc61b410c"
+    },
+    "37944971": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9327dc703fb7d40da561611d291ff0ed0662ae5281057b1ab37cc959272e00e5"
+    },
+    "37957909": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9c5c552b36f62af9fbd9d773d8f13c9e7c154c255e7e499852a51ba8c06ef63b"
+    },
+    "37991564": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a36505f2c145d472cc0c44cd78c5810469dceb0fc4bbbc62697a527a1451e23c"
+    },
+    "38062162": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s22-denosumab"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2baad3141e9877658c3810f1ba98a1f1e4551c6925061125923924641a51623a"
+    },
+    "38107811": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7a762e979860f1fb5bdecb56ac25188dce0d105d8f22f3eb76c25bd2ed946712"
+    },
+    "38191161": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s47x-cis-pretreat",
+        "s58-atr-fom"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c404320e9fd87fcf7a5d430d71f0e111536263323ea8cce6757f944a47624210"
+    },
+    "38240827": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b549b9f06ee6204d912285f3f224a9233f90ad37a01e48135f686448cee4cdb3"
+    },
+    "38251244": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8d2a893f6772b2c8bf32eb761864463629def45138eb1908d4d34ac214f6c894"
+    },
+    "38370556": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d8c99f6506ce41d60eed869275cd67d2d2357386636c30d24c302b06666ed507"
+    },
+    "38452708": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e32f2a93cd6878a20b60e0c81da888a17bf5f64a885fabdc16826066e49c2dfa"
+    },
+    "38532184": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e1b3634a9188486a5aaacb8e67ee4949c26b84e9d6272b37c2677cf81fdda60b"
+    },
+    "38544922": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "97e158d967a9691db699edb565d572ae2979386f43bf76c102b3a77b98dfd7d8"
+    },
+    "38605312": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bd8804063c0b9d6c687d5300f16089c7f25b024de6225f03305c171941aef8a4"
+    },
+    "38656631": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "61b7a70d8ed230d1f7ce88fe80585744540aeee391754e897815db301086cda9"
+    },
+    "38678773": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ae546a2b25cb0f780d491221ad7b5836c22f7497e2684f7786c545bfc8a0f660"
+    },
+    "386789": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2104917696fa71f4ff01fdcd9923f9c5493ba8c186fb30947882fd1ba17825d8"
+    },
+    "38842764": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1de0e4e4961172e9146eccd41a2edb12da8c9f1e287ec656eca5b0bc0c590a20"
+    },
+    "38942353": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4171189da07c0597adb0821a4fc52f7130c84418554b24cd19fe9f4bf193a9b7"
+    },
+    "39154106": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "555d72306f34988d10b0c00b3cf599c92847ffa579c6e899ae636ea1ab050158"
+    },
+    "39182049": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s34-estazolam-drug"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7602a473a570af6122c7253b38fd493f378b28adb214dfa5d7c7285d693403d1"
+    },
+    "39289209": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo",
+        "s33-denosumab-anabolic"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e803f8c2bdff04975c4fca0c9b40402335fffc186cdeb56f436847b9fa3e6f85"
+    },
+    "39327657": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s12-tamsulosin",
+        "s50-praz-int"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7cd871837166a9da0db20eaa662f5ab2ad86e5d6f48ae6955c8c2cebbd019ce1"
+    },
+    "39364430": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7f2027fb4f6b6678bc1621cf574af56b0d964bb1afde8e9257cc4a814463cafa"
+    },
+    "39438126": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s39-bisa-rectal"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f2f5be76c494144bd8910db572f817a1d6c317a922d1d24a2746f246146d7f4e"
+    },
+    "39487327": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "634fc95ba2a9e8368725d75b94e07d80c4dd073db421f98ce9cdf0465875933f"
+    },
+    "39563565": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4582666367e4e52186d05e7e320224cf05a71c065b68271b4b6fb889144e8faa"
+    },
+    "39700364": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9d8f53f38bb15290dbaff0765faccff569869ff6828f66cfc0d1f32d4584c785"
+    },
+    "39738067": {
+      "current": [
+        "s82-thia",
+        "s82-thia2"
+      ],
+      "previous": [
+        "A11D-0",
+        "r7-thiamine",
+        "r9-thiamine",
+        "s15-thiamine",
+        "s17-thiamine",
+        "s23-thiamine-transport",
+        "s27-thiamine-pk",
+        "s34-thiamine-t",
+        "s48-th-clinical",
+        "s48-th-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e419fa226384d05640df7d7690ecab54bf775830ee9a5667027fc46f13c6dd2b"
+    },
+    "3975213": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "s41-dyphylline",
+        "s48-dy-clinical",
+        "s48-dy-pk"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "3975622": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3c4624bb44f5cdd8e144b24c2fa100f9eb622b9d171059d3f81ac0500c4cf252"
+    },
+    "39789837": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1e3fbb3c982436ef086a26e3cd1b1c14edc177f2763167dbc84e13d0f53e8845"
+    },
+    "39797697": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c19d97d2f50baf59d41e338fdfc9560b2fc32f72d011ac2b74eee80b75f7688c"
+    },
+    "39912572": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0828a5b1e46ba339e59c7beca807ab94840824926d429d95017005c4171ca17f"
+    },
+    "39914002": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b8bc8acddaa99a3538d52376cbe305172aa23ba3492cc821649a92dfd3be9f02"
+    },
+    "39951226": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s25-denosumab-combo"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b769c9cb62c7324c28aaf0aa07ab3ad625bb8cf392be58df794a245d370a364d"
+    },
+    "39968517": {
+      "current": [
+        "s82-pim"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "574325e2b1ee441e90c35a9e5cadc5b0577a7e6c05dbf84989398523fd9dacc6"
+    },
+    "39972371": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s34-estazolam-drug",
+        "s35-estazolam-psych"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "64163a68e9a2704cccd0d71692ae20a66b5d7db27d111f9caf823477af890578"
+    },
+    "40025238": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "617d331811af754efd2e172df8682dc9575784aaa8be10b1b9bfcbd5a0f24efb"
+    },
+    "40028668": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s39-bisa-rectal",
+        "s53-ch-29"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4308e50d54d683acccd9394594da23a2742e0cb000f89a9783a2f36047bdb0c9"
+    },
+    "4009445": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "s41-dyphylline"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3a5b50259c66da4b478850a0fef591e931c93240c36e8dc4b8b2e4236bd66fb9"
+    },
+    "40250764": {
+      "current": [
+        "s82-alb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d3988894729c287a65e520241fa92953789511b3d0994325a908a30cb905599a"
+    },
+    "40283966": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0eaf83d40aa9944cd8db22f37b3e54bb73510cb885a77691565e2c80857309ec"
+    },
+    "40295795": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s31-bisacodyl-challenge",
+        "s34-bisacodyl-motility",
+        "s39-bisa-mano",
+        "s49-bis-rev",
+        "s53-ch-30"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "262fc1f5fec7a45f53194dfc7e8e10aae3d8e6e6c1860c23d8420d28f2b3a31f"
+    },
+    "40309441": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6cb5f04bac9a080d185f2b7b9b7ca72b75bbe8b6e80421e105c16487c64035be"
+    },
+    "40345152": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "85c1e8f25b0f32457487fc868e6d38626bdc99012d50910dcdcd0cef84cffa93"
+    },
+    "40413139": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bc1737e60817c24d46fecc43470ffe20cedc336898d6289e47a13694c11f445f"
+    },
+    "40542385": {
+      "current": [
+        "s82-acit"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "31b366c271674a529bed726f95bf92f6d165ccdda0e9915b699febdaacf86a45"
+    },
+    "40581702": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "fcae84d51d382b973220b1a4cb784bec3173851e986347485fe028cdef1b3b21"
+    },
+    "40926928": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b24ff2046d9aa796fef554b7f15aa4cf9575e49181dc129c1bf0b97dd71c48c2"
+    },
+    "40989142": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a507103a2fb9c3c6a1f5ec79ee08b8ac50bbb785bb240aae0be33ec178fa4143"
+    },
+    "40997929": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c1df353474bab2a0a8ec1063954469e69b1398f7725933f4ed7cd724bbfa41ed"
+    },
+    "41080965": {
+      "current": [
+        "s82-acit"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a746e332998af2c665ee9f7816aabfcdaeb2b2108b628161ea4346d14040c774"
+    },
+    "41128757": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s33-denosumab-anabolic"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6746f4e9941c39265e6e180c3e1697fa45fe7ddcde0a19c5ea9eeda962fe4cef"
+    },
+    "41146582": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "624d9940623f5526d7b6d9b6c244de2e45dd33427564f226bce29048a460b499"
+    },
+    "41161449": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "s27-dyphylline"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "238cb6da0ae98a18374f8588c423d44251deba165a9756049cd77a69c8b13eb8"
+    },
+    "41205393": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3beec75811ecd0c27fe0adbe8431514ddd926d6910d33553cacdc7363cb008aa"
+    },
+    "41311842": {
+      "current": [
+        "s82-pim"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4f7706370c7211246b4ffee9b0b762e908c99b17068321e56a559f27dd08fda0"
+    },
+    "41327832": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s22-denosumab",
+        "s23-denosumab-pth",
+        "s25-denosumab-combo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "90698ef655591a32754d16edb2f14236c53fbc99fa36bb62371c5289dfca2a89"
+    },
+    "41340777": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d0bc3a5b31f9f6144ae3573a324ef275b025d34255dcc5e548461bfd4fa27190"
+    },
+    "41368574": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "84f4dc7f626da8a7c38117c2fbdc40ba64c20127e89648ffb7748c2cea429aab"
+    },
+    "41413756": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s31-bisacodyl-challenge",
+        "s34-bisacodyl-motility",
+        "s39-bisa-mano",
+        "s53-ch-29",
+        "s53-ch-30"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "da5010f71be28f9ee9333b88dcb9801e483acaef30d0c86fb01250227981abf6"
+    },
+    "41473254": {
+      "current": [
+        "s82-alb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b3f5b4ee50bccc5330f4750e1f363fdf4e2c1a35ae78b89bf68dad5647b6651c"
+    },
+    "41498097": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f916f2435c30c4f182b5ce93c17f2a43df406bb1e456bc620189e5918f474469"
+    },
+    "41546592": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "0fe76fd6e26e9b0c0680fb431620c552032cb4c2fe36ae74c3f6f093de61103b"
+    },
+    "41604864": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ef024bae21dddc084e6bafdf9a868bb0ac1a7dd0c29814038faae29bffddcefb"
+    },
+    "41728202": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "12b449c038367decc66c86861059704e1a7700d0ec3a5b5174bb2ddf532fc6f3"
+    },
+    "41788165": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "559da94a5d687efafb03eb00facd541d40d0dc8ee168e47d63d4d6ce7fbb859c"
+    },
+    "41864862": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "r7-thiamine",
+        "r9-thiamine",
+        "s32-torsemide",
+        "s35-tora-renal",
+        "s37-follow-tora",
+        "s41-thia-drug",
+        "s48-th-loss",
+        "s48-th-pk"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ba7150c3b0e5953650d35882634efc5fa4ddf400a8fedcc04298194397ebca45"
+    },
+    "41870883": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "057b9acef8c4b30cb795ed0dcb51b4a4792917c08f96404e327ce646fb824d5c"
+    },
+    "41924523": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s14-denosumab",
+        "s14-teriparatide",
+        "s22-denosumab",
+        "s47-deno-kin",
+        "s53-deno-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b9ce08c63577a5b58e8dad8c6945f08b55600ce30bc007461efc263e7f8e6507"
+    },
+    "41949681": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s22-denosumab"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "27439533d026f769e7ef6b71d1074a64cebeeac3091399fa3efa423da269a25d"
+    },
+    "42030351": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "57e333c6ed1016067db938414c107c1e5b3701cc68993546729f7e60cbb3eeec"
+    },
+    "42077497": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "33fddbb02a700a2493c4fe063a529bcc44f1a31a763c09d73c357f54cdc6f228"
+    },
+    "42112958": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s39-bisa-rectal",
+        "s53-ch-29"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b4a8c5b0d05fd02564d3c62b971b9b56bfcee5e0cfe00122b50c84192fdb2535"
+    },
+    "42164973": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b37b48c57e48600b3f397489eff1d891f58505b14374eca5dd82b75cc38ac8ce"
+    },
+    "42235813": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s22-denosumab",
+        "s53-deno-1"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bf23c5b0eeb889bdd037ec1e423547dda5b28d908a09ba9a8f71f00d0cbc52fa"
+    },
+    "42261419": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s22-denosumab"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f0162fb2390bf57b81db386f44c03ac4f9567510efd3ab99ab22f34067bba095"
+    },
+    "42459082": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "280596147a5f5527c56f3a25c9e9994f60a7e23e49f76967644cce727632bb51"
+    },
+    "42498069": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s39-bisa-rectal",
+        "s53-ch-29"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6cdedd7210f9f19da6c5f93e6c48ecc2ef7db5d997b805e6e7646edef62d7125"
+    },
+    "42633269": {
+      "current": [
+        "s82-bif"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5fd23029ffa1fa086ec5357909a6124dbc1f6ca6b50b352d5f1258c9dbb4028d"
+    },
+    "42684515": {
+      "current": [
+        "s82-epi"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9105b5874dea5afd1a411ae8a732c5343b64595228cfd11ebcc6cca318a0c289"
+    },
+    "42708226": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [
+        "s34-fusidic-arms"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "91230ec782cecef9690ac4242978c25c1b62ff4c1551bd84127fa7d7be84079e"
+    },
+    "42747746": {
+      "current": [
+        "s82-esc"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6bc184b2302030b9822cfc670e3342843281159991b6c8003b374c7b3ce3a1bc"
+    },
+    "42761068": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s23-denosumab-pth",
+        "s25-denosumab-combo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5b1e55bd5417fe33f83a9a48625bd8c69e79e0489e22eaae954e332bd543d28b"
+    },
+    "42778417": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "35dc8fec9dbc62b231cc2fcc10e9643b0e9c94a67901e51fb92c2e932f5528dd"
+    },
+    "42823542": {
+      "current": [
+        "s82-den"
+      ],
+      "previous": [
+        "s21-denosumab",
+        "s22-denosumab",
+        "s33-denosumab-anabolic"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d9280546cd9f8811af387e5d9dec0cae31487db2f74bc67b21d331dc3858fef6"
+    },
+    "42849024": {
+      "current": [
+        "s82-acit"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "88871299cb1602844cba013bac154ccaabbb9095a4bc98521b2b77ab19765540"
+    },
+    "42870298": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s47x-cis-pretreat",
+        "s50-cisa",
+        "s50-cisa-volatile"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "61ea3151e7e15ef61cd4739790b7046c52cc8d19e5db820ccb8c3aa4afa82928"
+    },
+    "42942809": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5442a18e568a372bca2454098337e8dd3ba663a05140fb069efe044fccb2dd30"
+    },
+    "43093295": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [
+        "s58-atr-fom"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "90f4439b32025b806039331df3e95882d87ac46c2350877705c7b136e75ac65a"
+    },
+    "43226383": {
+      "current": [
+        "s82-bot"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9974895d136f96d9c5fe3ee52c245aeacef8cde8b19dfafb0585547d72208eb4"
+    },
+    "43254805": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s34-bisacodyl-motility"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "593146935bac68f6c5ce5b53bc0435081fcf2b2fccd28692211a39ea941d40b9"
+    },
+    "43552": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s50-est"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f0b5527ab49ebe716a93f722f621ea2c844a5a0d5cc2422d53cc95a74f82d411"
+    },
+    "461973": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4eb03caf9acfa4de7eecb76dab81fadfc6bc8532df9322e0ba33ce4772e14517"
+    },
+    "4950640": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "495617": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "5014738": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "512873": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "r7-dyphylline",
+        "r9-dyphylline",
+        "s18-dyphylline",
+        "s27-dyphylline",
+        "s41-dyphylline",
+        "s48-dy-pk",
+        "s53-dyp"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1798df10fb983291e8449c64b518afce4588c10c47c81851996bfd35a7b25055"
+    },
+    "525647": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [
+        "D06A-2",
+        "J01G-2",
+        "s22-neomycin",
+        "s23-neomycin-sulphate",
+        "s30-neomycin",
+        "s31-neomycin",
+        "s33-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s42-follow-neomycin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92"
+    },
+    "528456": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "1ebeb35e8ae8878e18213349877fbcf52d9aec43741bac476e807fbe6b306dd8"
+    },
+    "540108": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "49be074f614dfb3d4e05d07084618ea888b6e2d2cae6004e49adcaccafc5a269"
+    },
+    "5540170": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [
+        "s15-neomycin-joint",
+        "s17-neomycin",
+        "s21-neomycin",
+        "s23-neomycin-sulphate",
+        "s24-neomycin",
+        "s30-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s42-follow-neomycin",
+        "s46-neo-sulf",
+        "s49-neo-int",
+        "s51-neo-pk",
+        "s53-neo"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "847f87b03a6cc4ecceda2564f930224957c59e779ea4af2d080e2eef50c8a021"
+    },
+    "5715896": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "577287": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [
+        "s15-neomycin-joint",
+        "s21-neomycin",
+        "s23-neomycin-sulphate",
+        "s24-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s70-neo-contact"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d752a5a1b5e1674d751a7ce2c2a825a6203d209c33d23bb109917bc156a59f86"
+    },
+    "580400": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "41a5d9cc181446943cf572de39ba025330a80caa16fbeb6ac8ac237488d43a5b"
+    },
+    "5806823": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "5906160": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "591202": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "645964f61b800a267a06b2d8ac96cd17eb5234d892411ffff1b8bfb6a9df0aa2"
+    },
+    "6080935": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "6112725": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s55-pra-2",
+        "s60-praz-form"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cd8c612e57ad02f96ea59642a277ec210eacd2479fa3f83ca1524950046d7237"
+    },
+    "6125155": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5338174cb34cb4c93879eefbda624753a1dfa95879625923f62c49bd0d630be3"
+    },
+    "6125176": {
+      "current": [
+        "s82-alb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "7e909aed020993e8737c657237db22efeefb1c2e6d4388300574a8638003b746"
+    },
+    "6126067": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s35-estazolam-psych",
+        "s41-estaz-trial",
+        "s50-est-int"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5d9dc41aabbfd9527e8ea3faf4f3026f4c558cea9680e630d84224171a75b10b"
+    },
+    "6227542": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [
+        "s43-betasal",
+        "s66-bd-other2",
+        "s66-bd-skin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cc7ce7309369ea974013b016a51f1acef85df1af42505f449dad6781231b754b"
+    },
+    "6263204": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s26-hydralazine",
+        "s49-hyd-press",
+        "s49-hydra-cu"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5604f1c2e2a3b72584c49d96be30fce7aaa6cb89a80c124fece2c8e766c305fa"
+    },
+    "6339292": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [
+        "s66-bd-other"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b09105d7ac125760ac328bb65d0ada54cb064b4af092316d8631d252d88bc036"
+    },
+    "6368100": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ab0e067bdce7c59583ab2ec89dbf108e6c44cccef94ae43edc38011cb8eefd67"
+    },
+    "6383734": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [
+        "s46-clot-cs",
+        "s66-bd-antifungal",
+        "s66-bd-clot",
+        "s66-bd-other2",
+        "s80-clot"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5ce23bb3ec621439b59b505eaffd493d2e2c5c918ba75098fd6fa71b37085a40"
+    },
+    "6414793": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "16e1d0f75f07a7c8dffad52e131591bfd1d1c1735e2e7ecb2c657167dae762fe"
+    },
+    "6453676": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "61d8d2d311c84be0fc5d5222f3dd47cd1671ae9a83d2ecfd9c0455f4b4c841a9"
+    },
+    "6460586": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "09bbb6f3969c1734f124598468f33b704758d231260dbbc8e90837da1285c1ee"
+    },
+    "646547": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3ce3f96973c6f4fc11f35bf0d51276dac098b47a8b56dd95decaaafe3cfc55cd"
+    },
+    "6628514": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "r7-dyphylline",
+        "s41-dyphylline"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ebad8e66ef44907ecc0287006915113474e572cc61788131978da6e9f91484d1"
+    },
+    "6630383": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "s34-dyphylline-arms",
+        "s41-dyphylline",
+        "s48-dy-clinical",
+        "s48-dy-pk",
+        "s53-dyp"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5a08f36179df25227d900050e31edc4336ac200858c06c99f07830cf8fa8ea56"
+    },
+    "6695763": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s26-prazosin",
+        "s28-prazosin-block",
+        "s50-praz",
+        "s53-ch-4",
+        "s55-pra-2",
+        "s60-praz-form"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "edb4589501f8b5e5e47aa6e4d02a0986e564eb9dd39e0683c04d50ddc89e7e35"
+    },
+    "6732410": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s28-prazosin-block",
+        "s55-pra-2",
+        "s58-praz-diur",
+        "s60-praz-form"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "23bbac0bd4e94eb803ec63ddfb6bd13721071c7e75d4419e99076193c5806e9a"
+    },
+    "7094972": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [
+        "s15-neomycin-joint",
+        "s25-neomycin",
+        "s27-neomycin",
+        "s30-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s36-follow-neo",
+        "s37-follow-neomycin",
+        "s42-follow-neomycin",
+        "s51-neo-pk",
+        "s70-neo-gut",
+        "s70-neo-lipids"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7"
+    },
+    "7151637": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [
+        "s15-neomycin-joint",
+        "s21-neomycin",
+        "s23-neomycin-sulphate",
+        "s24-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s42-follow-neomycin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4afd6b7b0acb4de53e34fde4923c6a95a31148bd87960dc49e2c54aa8d4c9d42"
+    },
+    "7189114": {
+      "current": [
+        "s82-tim"
+      ],
+      "previous": [
+        "s25-pilocarpine-hcl",
+        "s58-pilocarp-salt"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a40b3f5edf7a47b57443ac1e83434330804f94ef71b4accb36e0bdecd7dcc3a5"
+    },
+    "7189310": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "s27-thiamine-ethanol",
+        "s34-thiamine-arms",
+        "s53-thia-final"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2229a771d045c052ebdb5dc19e3c340d219960054b73ffe7974ffc68568d56d0"
+    },
+    "7198477": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [
+        "s19-neomycin",
+        "s23-neomycin-sulphate",
+        "s30-neomycin",
+        "s31-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s42-follow-neomycin",
+        "s51-neo-gi",
+        "s70-neo-vit"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aed5ee0711abeb0273e3f4c4cd1a553e54ea5d3d12b55e5d0cd7fbeab54cc0c9"
+    },
+    "7229976": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "r7-dyphylline",
+        "s41-dyphylline"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6acb3db10df856e972f2a449acc838afcd2f581ea66245fd5472df707c379ccf"
+    },
+    "7294780": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [
+        "s34-neomycin"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9ad45cf0b48a59ba6e0ada006cf52ade088c1d99cfb9d78ed29e3a109a679dbf"
+    },
+    "7309903": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "r7-dyphylline",
+        "r9-dyphylline",
+        "s18-dyphylline",
+        "s41-dyphylline",
+        "s48-dy-pk",
+        "s53-dyp"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "4f7fc0bcd3455fec96fa866698a748a996a302a39b2f8e93973e8e3c4990e2e4"
+    },
+    "7318177": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [
+        "A11D-0",
+        "r9-thiamine"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e5fdbc490d88ab6d117fc6963a564a13c5f643f63a945d8b7030fcda44baf254"
+    },
+    "7329480": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3e5e9f84a8655128517d4be91c985a647ec6174129120c58bc424dfc6ca9e65d"
+    },
+    "7372953": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "r9-dyphylline",
+        "s18-dyphylline",
+        "s41-dyphylline",
+        "s48-dy-pk",
+        "s53-dyp"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "b5b891d8912bf21b297e198eac5dc5b41703014c36179672c20a970cebdbf48e"
+    },
+    "7386557": {
+      "current": [
+        "s82-tim"
+      ],
+      "previous": [
+        "s31-pilocarpine"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c3687bd4ccc5b9cbd1e902b820ae1f2b4cbfd9af424492a43edb8ab669df82e4"
+    },
+    "7451620": {
+      "current": [
+        "s82-dyp-ok"
+      ],
+      "previous": [
+        "s41-dyphylline"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7486039": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e3e98d5852b15d60e18da14f8c4c5d4e89245ab382ab8d0d11d5a8f4e4765f00"
+    },
+    "7639104": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d32dd1ff25934765f568fa06b6c6de3d0f601bce46d59a71d12fb29eb6f8b7ed"
+    },
+    "7654109": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s25-clonidine-antagonism",
+        "s26-prazosin",
+        "s49-pra-cu",
+        "s50-praz",
+        "s53-ch-4",
+        "s55-pra-2",
+        "s58-praz-diur",
+        "s60-praz-form"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "163c7b1f9825abc9649ac0629273fe04b3d9d16529ecb3559a63245ae3332247"
+    },
+    "7658039": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s49-hyd-press",
+        "s49-hydra-cu"
+      ],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "7733128": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "s15-thiamine-joint",
+        "s18-thiamine-renal",
+        "s21-thiamine",
+        "s23-thiamine",
+        "s25-thiamine-renal",
+        "s27-thiamine",
+        "s48-th-clinical",
+        "s48-th-loss"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "543d691b2f79e4013f946f88cb79efdcbde84b0f7d461ffdcaa7e7f014c0d0d9"
+    },
+    "7737235": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "aeed04e4cf0d0d45178952423e17b71844d604cdda04b8193cfb41fa16ef52df"
+    },
+    "7825420": {
+      "current": [
+        "s82-tim"
+      ],
+      "previous": [
+        "s25-pilocarpine-hcl",
+        "s31-pilocarpine-oral"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "19fdf92ea1336f3e8509267b88b471b0052f4e3af6bc6b1a3a12e2e341b004f3"
+    },
+    "7872061": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "9f77b5ed2ac9bb2284537f73f1ee8288f792bcf2c0599972f75228c583ddaf6f"
+    },
+    "7933398": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d49b317a9dd832ed9d599da2115027b3599420be1426b6ccb525bc76d10b2135"
+    },
+    "8073835": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [],
+      "action": "retrieve_abstract",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": null
+    },
+    "8076": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "3f2dd630d7da415121fcda38007b4eb1afb099b1847ef8d97302df25de3138d4"
+    },
+    "8086237": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "228b37f68f5b21f6cefb336b4e7b48c1d2eeb9c2f780007f99f0b71229de103e"
+    },
+    "8109215": {
+      "current": [
+        "s82-tim"
+      ],
+      "previous": [
+        "s25-pilocarpine-drug",
+        "s25-pilocarpine-hcl",
+        "s53-ch-3",
+        "s58-pilocarp-salt"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2e02250e47c70996153d8e131b72260c497796219b05fcdc6f6dcd3bceb6bcff"
+    },
+    "8185426": {
+      "current": [
+        "s82-hyd"
+      ],
+      "previous": [
+        "s49-hyd-press",
+        "s49-hydra-cu"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5d50e814948eff76466934f9da9bc61bd3ca58f87149ecc68afe764bf8a800e2"
+    },
+    "8244194": {
+      "current": [
+        "s82-nys"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c1c9b22fe0024870f33e799e24ebf963f8ba75100530db05dda7ac7f00aebbee"
+    },
+    "8345001": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "ebfdb26178557deb884f2ff289820c79cc75b93382320f02552300e2e05eefcc"
+    },
+    "8460918": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "29e0a357e20c1772aef98554b152ee940ecf9157e0ae606040519906203e0cbe"
+    },
+    "8475816": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d1adb82bce8fcd93024f7a55e223be28361823300602be86816fe7429dbcfd65"
+    },
+    "8482460": {
+      "current": [
+        "s82-alb"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6c8382d6b74da9d55875cdb11e34f9d5c40f59c3fd522f3f9da422a89f27b90c"
+    },
+    "8524578": {
+      "current": [
+        "s82-tim"
+      ],
+      "previous": [
+        "s15-tropicamide-joint",
+        "s25-pilocarpine-anesthesia",
+        "s31-pilocarpine"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5bf0c8f23ed6784160e7160f4ad155927fdccda7a08fcd227493fe582c421889"
+    },
+    "8654128": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c93b86dbb70f570c26fca2ed7965022fbde3da5e6b5cf8045a1c393f1e2d6f52"
+    },
+    "8654129": {
+      "current": [
+        "s82-aze"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d87017cccbea10ca265de984cac9ad481fcee677c1d3d95dda752ae6f3c1935e"
+    },
+    "8789129": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f7225135bd939eae2ef9636147ba505255e0cf51511eefe050ab1638faa5aa67"
+    },
+    "8808223": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a18e8812f366c9c69f434bc85a9088d661017e408bfcc2b16b496764cc3fccc6"
+    },
+    "8879704": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "a297088b421a038a45b16a092c950c61805d9acc29a12da8e2b4ca02610a940d"
+    },
+    "8884875": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "000b8b722a1d7e3171280819b7615ed31de3dadff4ab55e6711a991758b982ed"
+    },
+    "8913987": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [
+        "s17-thiamine",
+        "s21-thiamine",
+        "s27-thiamine-ethanol",
+        "s37-thiamine-dose",
+        "s41-thia-renal",
+        "s53-thia-final"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "bc70b7664bc6d9162b0c13ebd829b6eded1cf9b433fca594c9f11f7f7f1fa8d3"
+    },
+    "9071624": {
+      "current": [
+        "s82-bif"
+      ],
+      "previous": [
+        "s43-urea-antif",
+        "s80-gris"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2dd74c9df64526b4c602fbab8280e982d8f2c3966af97defe166b9e3150ca27a"
+    },
+    "9101188": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "8a4e068d40386bcc947ac8ad214509cd9fa0c875bf194debdaca0c693c868641"
+    },
+    "911608": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "41039ff9265a581065989be97a999bbc2d6ec7a99c8b3e1824409148157ea813"
+    },
+    "9147856": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "dbdecb7c29f378fead6bffda74520a85cec847f53b6f937a218f7d3d9532f956"
+    },
+    "9204651": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "2f21cdbacfae55ca9feae8b2240fe01520d646afe23a14ba70a92003243002ae"
+    },
+    "9222051": {
+      "current": [
+        "s82-fus"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c78d1d6a8ab98d5083f942e8375c49123910bd9659ac215e71ccce3aaeddf2ca"
+    },
+    "9240727": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "cc7f6d1e515372af74790f9c23e90462acbe76e255997a963ad2a2f9ef52b25d"
+    },
+    "9264050": {
+      "current": [
+        "s82-est"
+      ],
+      "previous": [
+        "s35-estazolam-psych",
+        "s50-est-int"
+      ],
+      "action": "inspect_control_and_endpoint",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c679f24cc81ae2b427fd431d21f170d099dd8f4f25da9a244723718758d081b5"
+    },
+    "9297379": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "afd2966b931600319c7344a5eb0de4cb4232278aab93ddf705a73f1a0e8efd79"
+    },
+    "9334202": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [
+        "s25-neomycin"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "d5609f004ecc5d858a16dad7664959dc6a7ed437f86af5b8652b3d843b18b6e1"
+    },
+    "9476493": {
+      "current": [
+        "s82-bif"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "db800cfdd8d40a6cd93ef26e14647600cf0cdc9eceee06cbed6a58b5d36e2bda"
+    },
+    "950089": {
+      "current": [
+        "s82-neo"
+      ],
+      "previous": [
+        "s12-neomycin",
+        "s15-neomycin",
+        "s15-neomycin-joint",
+        "s17-neomycin",
+        "s18-neomycin",
+        "s19-neomycin",
+        "s21-neomycin",
+        "s21-neomycin-absorption",
+        "s22-neomycin",
+        "s23-neomycin-sulphate",
+        "s25-neomycin",
+        "s30-neomycin",
+        "s31-neomycin",
+        "s34-neomycin",
+        "s35-neomycin-salts",
+        "s37-follow-neomycin",
+        "s40-follow-neomycin",
+        "s42-follow-neomycin"
+      ],
+      "action": "check_species",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a"
+    },
+    "9548765": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6d014abf673a454d276435eeb3a8260b210dd6726dbb266135c6047cb9602cad"
+    },
+    "9557427": {
+      "current": [
+        "s82-thia"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "36a8c606a4967e555c45d4aa6340d42a115a87b45909edcb236f1c75d1adfae7"
+    },
+    "9571542": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "6ca27f078c1ec6b7947c6be27aec7f965f412ce8fc715f82e967891bc4b55e62"
+    },
+    "9576370": {
+      "current": [
+        "s82-clod"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f14adce20b7ec66fe4e5ead65ac050650b481b31417d2ad4d3ff079b38fc3bee"
+    },
+    "970836": {
+      "current": [
+        "s82-thia2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "c1c371a1a460df68dc331f4e50027fc1642e7c7de4696e2c8b79f1672ec8f62f"
+    },
+    "9779966": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [
+        "s39-bisa-rectal",
+        "s53-ch-29"
+      ],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "5407ce935765a174485d3effc8e45c3d1aff37278700c0b3ed7dd6771060d7b8"
+    },
+    "9793671": {
+      "current": [
+        "s82-cis"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "de5b6e5a92ebb4fef45393b22f83f6736d6c3ea1037e0d989843a61337431117"
+    },
+    "9876622": {
+      "current": [
+        "s82-beta"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "f9664ef4e08db121c83f6532403cc668b277ba8432b3495bc7d37c8d6d2362fe"
+    },
+    "9892801": {
+      "current": [
+        "s82-bis2"
+      ],
+      "previous": [],
+      "action": "read_other",
+      "holds": [],
+      "title_matches": [],
+      "abstract_sha256": "869390da88a1c77637f1e7c46ea1c296476fa27570788044bade26463c126d8a"
+    }
+  }
+}

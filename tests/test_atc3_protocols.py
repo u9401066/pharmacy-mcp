@@ -93,6 +93,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s76b", "s75b", 306, 290, 188, 1101),
         ("s78b", "s76b", 307, 291, 188, 1111),
         ("s80b", "s78b", 311, 295, 190, 1125),
+        ("s82b", "s80b", 312, 297, 190, 1132),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -562,3 +563,58 @@ def test_s80_routes_and_missing_permits_do_not_authorize_product_transfer():
         assert p["capture"](Path(folder), "s80b") == load(index)
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         gate["replay"](Path(folder), M["DATA"] / "s80-preflight.json")
+
+
+def test_s82_different_schedules_and_procedural_limits():
+    p = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    load = p["read"]
+    patch, index, review = p["locations"]("s82b")
+    evidence = load(patch)["evidence"]
+    assert set(evidence["ACITRETIN"]["after"]) == {
+        "gemfibrozil",
+        "cyclosporine",
+        "etanercept",
+    }
+    assert set(evidence["BETAMETHASONE (DIPROPIONATE)"]["after"]) == {
+        "clotrimazole",
+        "calcipotriol",
+        "tazarotene",
+    }
+    assert "BOTULINUM TOXIN TYPE A" not in evidence
+    remaining = load(M["DATA"] / "triage-114-s82b.json")["records"]
+    assert remaining["BOTULINUM TOXIN TYPE A"]["needed"] == 3
+    packet = load(ROOT / "src/pharmacy_mcp/data/ddi_batches/20270101-s82b.json")
+    preflight = M["DATA"] / "s82-preflight.json"
+    for decision in packet["decisions"]:
+        gate["check_selection"](load(preflight), decision)
+    assert "42164973" not in packet["papers"]
+    rows = p["lookup_many"](["BC22118100", "AC49670343", "AC19616321"])
+    for row in rows.values():
+        assert not row["clinical_transfer"] and not row["approved_label_version"]
+    assert all(
+        s["status"] == "unknown"
+        for s in rows["BC22118100"]["route_screen"]["studies"].values()
+    )
+    for code in ("AC49670343", "AC19616321"):
+        assert (
+            rows[code]["route_screen"]["studies"]["32346959"]["status"] == "same_route"
+        )
+    assert (
+        rows["AC49670343"]["route_screen"]["studies"]["15244497"]["status"]
+        == "different_route"
+    )
+    key = "D07A-2"
+    row = load(index)["records"][key]
+    row["permit"] = "衛署藥製字第000000號"
+    with pytest.raises(ValueError, match="skin preparation"):
+        p["screen_routes"](
+            row,
+            "topical",
+            evidence[row["name"]]["after"],
+            load(review)["route_screens"][key],
+        )
+    if folder := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert p["capture"](Path(folder), "s82b") == load(index)
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        gate["replay"](Path(folder), preflight)

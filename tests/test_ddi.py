@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s80b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s82b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1209 and result["counts"] == {"endpoint": 9, "signal": 52}
+    assert result["pairs"] == 1216 and result["counts"] == {"endpoint": 9, "signal": 52}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -4382,6 +4382,11 @@ async def test_component_controls_report_joint_response_without_matched_doses():
     harness = PharmacyHarness()
     for left, right, pmid, basis in (
         ("griseofulvin", "clotrimazole", "688767", "not_verified"),
+        ("tazarotene", "betamethasone dipropionate", "32346959", "not_verified"),
+        ("acitretin", "etanercept", "27455955", "different_schedule"),
+        ("etanercept", "acitretin", "27455955", "different_schedule"),
+        ("cyclosporine", "acitretin", "41080965", "variable_dose"),
+        ("erythromycin", "azelaic acid", "20394495", "different_strength"),
         ("clotrimazole", "griseofulvin", "688767", "not_verified"),
         ("ursodeoxycholic acid", "chenodeoxycholic acid", "7076116", "redistributed"),
     ):
@@ -4405,6 +4410,12 @@ async def test_component_controls_report_joint_response_without_matched_doses():
         }
         assert not study.get("matched_monotherapy_mg")
     assert lookup("griseofulvin", partner="prednisolone")["resolution"] == "add_on_only"
+    for drug, partner in (
+        ("acitretin", "calcipotriol"),
+        ("botulinum toxin type a", "lidocaine"),
+        ("bupivacaine", "botulinum toxin type a"),
+    ):
+        assert lookup(drug, partner=partner)["resolution"] == "add_on_only"
 
 
 @pytest.mark.parametrize("error", ["missing", "wrong", "assumed", "pathway", "design"])
