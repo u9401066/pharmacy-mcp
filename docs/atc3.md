@@ -3579,3 +3579,18 @@ python scripts/atc3_product_evidence.py study-delta --batch t24b
 - [2021473](https://pubmed.ncbi.nlm.nih.gov/2021473/) 60 人以兩耳比較四成分滴劑和對照。[6703529](https://pubmed.ncbi.nlm.nih.gov/6703529/) 用歷史系列對照。兩者皆未分離 neomycin sulfate 與另一成分的交互作用，續查固定背景及單成分對照。
 
 [新舊閱讀差異](architecture/atc3/reading-changes-t24b.json)新增五個方向，共四篇。除了 39828116 的兩個結合測量，[15810908](https://pubmed.ncbi.nlm.nih.gov/15810908/) 的重組凝血因子配方明示不含人白蛋白，氯化鈉用於復溶。[3353875](https://pubmed.ncbi.nlm.nih.gov/3353875/) 用放射標記人白蛋白微粒追蹤清除。[39597850](https://pubmed.ncbi.nlm.nih.gov/39597850/) 取十名志願者血液後才加藥及稀釋。這些命中各自缺少人體共同治療暴露。後續可把「不含成分、示蹤物、離體加入、蛋白結合」作為人工審讀提示，保留原文指紋，不自動刪除。
+
+## t25
+
+[15 組跨年檢索](architecture/atc3/t25-windows.json)覆蓋 t24-alb 截頁與另外 14 個超過 100 筆的查詢。出版年份的起始年包含在內，末端年不包含在內。以 50 段取得 2,260 筆，組內去除 19 筆跨年重複後共 2,241 筆，跨組去重後 1,898 篇。比對原有 3,548 次查詢，有 722 個新 PMID。[預檢](architecture/atc3/t25-preflight.json)保留八篇隔離項目及 113 篇缺摘要。所有收件均無臨床計分。
+
+將下列輸出計畫交給既有 PubMed Search MCP 收件程序。已有原始收件時，直接加上快取路徑重播，另用 `--receipts` 產生供預檢的收件清單。
+
+```sh
+d=docs/architecture/atc3
+python -c 'import json,sys; print(json.dumps(json.load(open(sys.argv[1]))["boundaries"]))' "$d/t25-windows.json" > /tmp/t25-years.json
+python scripts/atc3_page_extension.py "$d/sweep-114-t24b.json" t25 --windows /tmp/t25-years.json
+python scripts/atc3_page_extension.py "$d/sweep-114-t24b.json" t25 --windows /tmp/t25-years.json --cache "$PHARMACY_ATC3_CAPTURE_DIR" --receipts
+```
+
+每一組必須核回原有 PMID、去重總數及重見的題名與摘要。若有漏頁、子頁再次截斷或同一 PMID 版本不同，保留該組收件指紋與待辦，其他組可以先審。原始收件遭更換或使用不同的查詢字串時停止整批。重複的 PMID 仍可對應不同研究終點，不能直接相加受試者。

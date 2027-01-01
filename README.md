@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Recover oversized searches by publication year](docs/atc3.md#t25). Reconcile each query against its original results before passing any of its pages to review.
+
 [Trace human albumin across trials](docs/atc3.md#t24b). Compare `tacrolimus`, `furosemide` and `terlipressin` separately. Check the post hoc population and the Taiwanese 25% product before interpreting any result.
 
 [Replay the review queue](docs/atc3.md#t23). Check why a combination study can remain unresolved even when its authors report synergy.

@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[分年補查超過 100 筆的文獻檢索](docs/atc3.md#t25)。逐組重播原收件、比對跨年重複與摘要差異，保留未通過的整組頁面。
+
 [追查人白蛋白的三組研究](docs/atc3.md#t24b)。以 `human albumin` 分別查 `tacrolimus`、`furosemide` 與 `terlipressin`，核對輸注時序、事後次群與台灣 25% 製劑的限制。
 
 [重播增量審讀](docs/atc3.md#t23)。從 cefadroxil 與 dicloxacillin 聯用研究看作者報告協同後，仍須查哪些對照與製劑資料。

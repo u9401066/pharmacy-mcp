@@ -1,4 +1,4 @@
-"""Reopen capped PubMed queries that fit one larger SDK page. No clinical credit."""
+"""Reopen capped PubMed queries using larger pages or verified date windows. No clinical credit."""
 
 import argparse
 import json
@@ -106,11 +106,100 @@ def report(source, parents, tag, cache):
     }
 
 
+def windows(pages, boundaries, tag):
+    """Build one queue while keeping each original query indivisible at review."""
+    tasks = {}
+    queries = set()
+    if not isinstance(boundaries, dict) or not boundaries:
+        raise ValueError("Expected a nonempty date plan")
+    for key, years in boundaries.items():
+        row = pages[key]
+        if (
+            not isinstance(years, list)
+            or any(type(n) is not int for n in years)
+            or row["q"] in queries
+            or row["total"] <= 100
+        ):
+            raise ValueError(f"Invalid or repeated oversized query {key}")
+        queries.add(row["q"])
+        jobs = Y["plan"](row, f"{tag}-{key}-", years)
+        if any(job["id"] in pages for job in jobs):
+            raise ValueError("Date plan would reuse an archived page")
+        tasks[key] = jobs
+    return tasks
+
+
+def window_report(source, boundaries, tag, cache):
+    pages = archive(source)
+    tasks = windows(pages, boundaries, tag)
+    known = {pid for page in pages.values() for pid in page["pmids"]}
+    additions = set()
+    receipts, details, held = {}, {}, {}
+    for key, jobs in tasks.items():
+        original = pages[key]
+        if P["capture"](P["plan"]({key: original}), cache) != {key: original}:
+            raise ValueError(f"Changed original page {key}")
+        paths = {job["id"]: cache / "hits" / (job["id"] + ".json") for job in jobs}
+        missing = [name for name, path in paths.items() if not path.is_file()]
+        attempts = {}
+        for job in jobs:
+            code = job["id"]
+            if code in missing:
+                continue
+            hit = read(paths[code])
+            if (hit["q"], hit["limit"]) != (job["q"], job["limit"]):
+                raise ValueError(f"Wrong date window {code}")
+            attempts[code] = {
+                "returned": len(hit["items"]),
+                "total": hit["total"],
+                "warnings": hit["warnings"],
+                "sha256": sha(paths[code]),
+            }
+        try:
+            if missing:
+                raise ValueError("Missing date windows")
+            extended = P["capture"](jobs, cache)
+            rows = {
+                k: read(cache / "hits" / (k + ".json"))["items"]
+                for k in [key, *extended]
+            }
+            change = Y["merge"](original, extended, rows)
+        except ValueError as exc:
+            held[key] = {
+                "reason": str(exc),
+                "missing": missing,
+                "attempts": attempts,
+                "next_step": "補取缺頁，拆分截頁並核對版本。原查詢完整重播後再納入。",
+            }
+            continue
+        details[key] = {"pages": list(extended), **change}
+        receipts.update(extended)
+        additions.update(change["additional_pmids"])
+    return {
+        "scope": "date_window_batch_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "sweep_sha256": sha(source),
+        "tag": tag,
+        "boundaries": boundaries,
+        "reconciled": details,
+        "held": held,
+        "receipts": receipts,
+        "unique_additional_pmids": len(additions),
+        "new_to_archive": sorted(additions - known),
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sweep", type=Path)
     parser.add_argument("tag")
-    parser.add_argument("parents", nargs="+")
+    parser.add_argument("parents", nargs="*")
+    parser.add_argument(
+        "--windows",
+        type=Path,
+        help="JSON mapping of oversized query IDs to publication year boundaries",
+    )
     parser.add_argument("--cache", type=Path)
     parser.add_argument(
         "--receipts",
@@ -118,12 +207,21 @@ if __name__ == "__main__":
         help="Emit only reconciled pages for preflight",
     )
     args = parser.parse_args()
+    if bool(args.windows) == bool(args.parents):
+        parser.error("Specify parent IDs or --windows")
     if args.cache:
-        result = report(args.sweep, args.parents, args.tag, args.cache)
+        result = (
+            window_report(args.sweep, read(args.windows), args.tag, args.cache)
+            if args.windows
+            else report(args.sweep, args.parents, args.tag, args.cache)
+        )
         if args.receipts:
             result = result["receipts"]
     elif args.receipts:
         parser.error("--receipts requires --cache")
+    elif args.windows:
+        groups = windows(archive(args.sweep), read(args.windows), args.tag)
+        result = [job for jobs in groups.values() for job in jobs]
     else:
         result = plan(archive(args.sweep), args.parents, args.tag)
     print(json.dumps(result, ensure_ascii=False, indent=2))

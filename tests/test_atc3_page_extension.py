@@ -95,3 +95,90 @@ def test_extension_rejects_unbounded_queries_reuse_and_duplicate_work():
         M["plan"]({"a": row, "b": row}, ["a", "b"], "new")
     with pytest.raises(ValueError):
         M["plan"]({"a": row, "new-a": row}, ["a"], "new")
+
+
+def test_oversized_queries_reconcile_per_parent_and_keep_year_overlap():
+    source = D / "sweep-114-t24b.json"
+    frozen = M["read"](D / "t25-windows.json")
+    assert not frozen["credit"] and not frozen["clinical_transfer"]
+    assert frozen["sweep_sha256"] == M["sha"](source)
+    groups = M["windows"](M["archive"](source), frozen["boundaries"], "t25")
+    tasks = [job for jobs in groups.values() for job in jobs]
+    assert len(groups) == 15 and len(tasks) == 50 and not frozen["held"]
+    assert M["P"]["plan"](frozen["receipts"]) == tasks
+    assert M["read"](D / "t25-receipts.json") == frozen["receipts"]
+    assert frozen["unique_additional_pmids"] == 1309
+    assert len(frozen["new_to_archive"]) == 722
+    assert sum(len(r["overlap"]) for r in frozen["reconciled"].values()) == 19
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        assert M["window_report"](source, frozen["boundaries"], "t25", cache) == frozen
+        gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+        gate["replay"](cache, D / "t25-preflight.json")
+
+
+@pytest.mark.parametrize(
+    "fault", ["missing", "capped", "changed", "wrong_window", "different_query"]
+)
+def test_bad_window_stops_only_its_query_and_cannot_claim_other_pages(tmp_path, fault):
+    hits = tmp_path / "hits"
+    hits.mkdir()
+
+    def save(key, q, ids, total):
+        row = {
+            "q": q,
+            "limit": 100,
+            "items": [
+                {"pmid": str(i), "title": str(i), "abstract": "text"} for i in ids
+            ],
+            "total": total,
+            "observed": "2027-01-01",
+            "warnings": [],
+        }
+        (hits / (key + ".json")).write_text(json.dumps(row))
+
+    old = []
+    for key in ("a", "b"):
+        save(key, key, range(1, 101), 101)
+        old.append({"id": key, "name": key, "q": key, "limit": 100, "engine": "sdk"})
+    pages = M["P"]["capture"](old, tmp_path)
+    inputs = tmp_path / "input.json"
+    inputs.write_text(json.dumps(pages))
+    sweep = tmp_path / "sweep.json"
+    sweep.write_text(
+        json.dumps(
+            {"scope": "reading_leads_only", "receipts": {inputs.name: M["sha"](inputs)}}
+        )
+    )
+    dates = {"a": [1900, 2000, 2028], "b": [1900, 2000, 2028]}
+    for name, jobs in M["windows"](pages, dates, "batch").items():
+        left, right = jobs
+        save(left["id"], left["q"], range(1, 61), 60)
+        if name == "a" and fault == "missing":
+            continue
+        save(right["id"], right["q"], range(60, 102), 42)
+    path = hits / "batch-a-1.json"
+    if path.exists():
+        row = M["read"](path)
+        if fault == "capped":
+            save("batch-a-1", row["q"], range(60, 160), 101)
+        else:
+            if fault == "changed":
+                row["items"][0]["title"] = "another version"
+            elif fault == "wrong_window":
+                row["items"][1]["pmid"] = "304"
+            else:
+                row["q"] = "wrong"
+            path.write_text(json.dumps(row))
+    if fault == "different_query":
+        with pytest.raises(ValueError, match="Wrong date"):
+            M["window_report"](sweep, dates, "batch", tmp_path)
+        return
+    result = M["window_report"](sweep, dates, "batch", tmp_path)
+    assert set(result["held"]) == {"a"}
+    assert set(result["receipts"]) == {"batch-b-0", "batch-b-1"}
+    assert result["new_to_archive"] == ["101"]
+    assert result["held"]["a"]["missing"] == (
+        ["batch-a-1"] if fault == "missing" else []
+    )
+    assert not result["credit"]
