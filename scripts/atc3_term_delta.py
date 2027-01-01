@@ -57,6 +57,34 @@ def compare(prior, current):
     }
 
 
+def select_pages(delta):
+    """Prefer pages covering the most unread reports. Preflight still checks overlap."""
+    if (
+        delta["scope"] != "term_reading_delta_only"
+        or delta["credit"]
+        or delta["clinical_transfer"]
+    ):
+        raise ValueError("Expected an uncredited reading delta")
+    remaining = set(delta["records"])
+    pages = {}
+    for pid, lead in delta["records"].items():
+        names = lead["searches"]
+        if (
+            not isinstance(names, list)
+            or not names
+            or not all(isinstance(k, str) and k.strip() for k in names)
+        ):
+            raise ValueError(f"No traceable search for {pid}")
+        for name in names:
+            pages.setdefault(name, set()).add(pid)
+    selected = []
+    while remaining:
+        best = min(pages, key=lambda k: (-len(pages[k] & remaining), k))
+        remaining -= pages.pop(best)
+        selected.append(best)
+    return {"reuse_searches": selected}
+
+
 def report(prior, current):
     before, after = prior.read_bytes(), current.read_bytes()
     return {
@@ -70,5 +98,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("prior", type=Path)
     parser.add_argument("current", type=Path)
+    parser.add_argument(
+        "--pages", action="store_true", help="Select archived pages for preflight"
+    )
     args = parser.parse_args()
-    print(json.dumps(report(args.prior, args.current), indent=2, ensure_ascii=False))
+    result = report(args.prior, args.current)
+    print(
+        json.dumps(
+            select_pages(result) if args.pages else result, indent=2, ensure_ascii=False
+        )
+    )

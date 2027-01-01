@@ -772,6 +772,7 @@ def test_standard_concentration_requires_explicit_units_and_one_named_role():
         ("t09b", "t11b", "t10", "t12", [], 53, 12, 53),
         ("t11b", "t13b", "t12", "t14", [], 31, 11, 36),
         ("t13b", "t15b", "t14", "t16", [], 32, 11, 35),
+        ("t15b", "t17b", "t16", "t18", [], 38, 11, 37),
     ],
 )
 def test_incremental_batch_and_follow_up(
@@ -821,8 +822,8 @@ def test_incremental_batch_and_follow_up(
                 progress=[DATA / f"progress-114-{tag}.json" for tag in (start, end)],
                 viability_markers=True,
                 split_aliases=True,
-                flag_salt_overlap=screen in {"t12", "t14", "t16"},
-                flag_mentions=screen in {"t14", "t16"},
+                flag_salt_overlap=screen in {"t12", "t14", "t16", "t18"},
+                flag_mentions=screen in {"t14", "t16", "t18"},
             )
             == batch
         )

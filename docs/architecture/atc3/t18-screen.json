@@ -1,0 +1,873 @@
+{
+  "scope": "follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t17b",
+  "counts": {
+    "added_pairs": 38,
+    "papers": 37,
+    "one_short": 11,
+    "states": {
+      "hold": 1,
+      "missing_abstract": 7,
+      "reviewed": 29
+    }
+  },
+  "records": {
+    "1111464": {
+      "abstract_sha256": "bcb606115180aa31edc6a32ded1e3c15a0d9069dbbc29ccf496e3060a8adfca6",
+      "basis": "骨髓瘤三個替代療程，86 人入組、73 人可評估。Prednisone 和 fluoxymesterone 為共同背景。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "azathioprine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核查各組給藥表，不把 chlorambucil 與另一組 azathioprine 當合用。",
+      "pages": {
+        "t17-chlor": "ed23270a173962887cec7de4b63d7d57cbb79f0afe9db419cfda36dbdabe5ae6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "12518931": {
+      "abstract_sha256": "c03653acd9ac2bf2c3894280eed483fc2e3f2bed56f3bd482843fef259dbb7f3",
+      "basis": "比較 lisinopril 與 lacidipine。尿白蛋白排泄是腎功能指標。",
+      "captures": [],
+      "leads": [
+        [
+          "UREA",
+          "furosemide",
+          "read_abstract_pair"
+        ],
+        [
+          "UREA",
+          "lisinopril",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "另找實際輸注人白蛋白且有對照的研究。",
+      "pages": {
+        "t17-hsa2": "bde6ae733703fab68f7468bcf31c32766f0ddaebb41f854fb1b704edbf3d47be"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "13448054": {
+      "abstract_sha256": null,
+      "basis": "缺摘要，題名同見 testosterone 及 methyltestosterone，無法確定是分組比較還是合用。",
+      "captures": [
+        {
+          "file": "t18-full-13448054.json",
+          "pmc": null,
+          "sha256": "d1e87bd9e5525d26441530c21aeb107eba8b02f71b020584810e89fb28d6894d",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "METHYLTESTOSTERONE",
+          "testosterone",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "循原刊核實製劑、給藥順序、洗脫及單藥對照。",
+      "pages": {
+        "t17-methyl": "09400648b1027ccab49cf18cfad9b5e4d5dbf26b5666e6d8f5025ef1ef28307b"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "15481": {
+      "abstract_sha256": null,
+      "basis": "題名以 Correction of 開頭，可能指藥理拮抗。七例 metaraminol 持續輸注後靜注 nicergoline 10 mg，阻力下降，心輸出量不變。未取得原文，不解除警示。",
+      "captures": [
+        {
+          "file": "s81-full-15481.json",
+          "pmc": null,
+          "sha256": "f18c745f579cf9be14d7d656a85e32c9daa79ce0e545c1ca2153c4fea13dae11",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查 1976 年法文原刊第 17 卷 1255–1259 頁及勘誤關聯。",
+      "pages": {
+        "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f",
+        "s94-nic2": "be94fa63afb0e1cdfd7031fbf7cd1c69e493f2b1b93049d14932e44ad19037ef",
+        "t09-nic": "a7e927b4fafff41201f480c080089530c8af7391ba42f66054a6d8bf39347554"
+      },
+      "state": "hold",
+      "target": "NICERGOLINE",
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ]
+    },
+    "16481707": {
+      "abstract_sha256": "197392dc606024d421d8ae2514d373187d9340a9922e767b454e6a2d31f604d9",
+      "basis": "疥瘡或頭蝨試驗比較 permethrin 與 lindane，分屬不同處置。",
+      "captures": [],
+      "leads": [
+        [
+          "LINDANE",
+          "permethrin",
+          "read_title_pair"
+        ],
+        [
+          "PERMETHRIN",
+          "lindane",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "另查同組合用與兩個單方對照，分開濃度、劑型和疾病。",
+      "pages": {
+        "t17-perm": "5a2440726b4ca8bb77b2bea4519bee2c011a4820f70f881d13b3739275c8a729"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1689135": {
+      "abstract_sha256": "e3f7f74f08b9de48f58abec085732cb1c84bf7d00a5680ee482e2f572a1d0fea",
+      "basis": "疥瘡或頭蝨試驗比較 permethrin 與 lindane，分屬不同處置。",
+      "captures": [],
+      "leads": [
+        [
+          "LINDANE",
+          "permethrin",
+          "read_title_pair"
+        ],
+        [
+          "PERMETHRIN",
+          "lindane",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "另查同組合用與兩個單方對照，分開濃度、劑型和疾病。",
+      "pages": {
+        "t17-perm": "5a2440726b4ca8bb77b2bea4519bee2c011a4820f70f881d13b3739275c8a729"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1710121": {
+      "abstract_sha256": "a6dd940095e6446bebf8dd47a5cb6b9c8d2326809b5630af0f01de5079125b87",
+      "basis": "人類細胞株試驗，不是患者給藥的效應。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "cisplatin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "追人體原始研究及各單藥組。",
+      "pages": {
+        "t17-chlor": "ed23270a173962887cec7de4b63d7d57cbb79f0afe9db419cfda36dbdabe5ae6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17184455": {
+      "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d",
+      "basis": "外耳炎與乳突腔感染研究在醋酸上同加 dexamethasone 和 neomycin sulfate，無法分離單藥效應。",
+      "captures": [
+        {
+          "file": "s81-full-17184455.json",
+          "pmc": null,
+          "sha256": "8f6220143211fd8a7b3e02f243d85551f1e46a654de6dc68a5e65ac24e59fd4d",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "找組成僅差 neomycin 的試驗或直接吸收測量。",
+      "pages": {
+        "s80-neo": "31819f3269a4d4ae64dbe8b526bdaca0007bdd0bc0b45f73bf2938213e5f6536"
+      },
+      "state": "reviewed",
+      "target": "NEOMYCIN (SULFATE)",
+      "holds": []
+    },
+    "17691589": {
+      "abstract_sha256": "6c3ee0fe689b75dd00f12ab54e852d1bdc7a9e2a9b5b4944db50be2f7d28b944",
+      "basis": "氫氧化鋁與 IPC 的鐵吸收研究已列入。另一位夥伴 tetracycline 的雙向終點只計一個。",
+      "captures": [],
+      "leads": [],
+      "next_step": "查相同 IPC 製劑的第三個獨立人體夥伴，不併入硫酸亞鐵或多醣鐵複合物。",
+      "pages": {
+        "t03-iron": "fc580850adcdcddfa45e66b5995c4978f2d3c7eb728b91aeb9e7e7be228e0a04"
+      },
+      "state": "reviewed",
+      "target": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)",
+      "holds": []
+    },
+    "1855277": {
+      "abstract_sha256": "87f2fc268fddc2dc11866d881cc2d1ec71de4b8fa7de8cb9fc97356c3119b88d",
+      "basis": "12 人交叉，prednimustine 200 mg 與 prednisolone 20 mg 加 chlorambucil 20 mg 比較。母藥、代謝物及酯劑有別。",
+      "captures": [
+        {
+          "file": "s89-full-1855277.json",
+          "pmc": null,
+          "sha256": "6d227a7245687146bb6a1fc0b82ee6cd8140172231bf5f31b9e19d7754b47e83",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "核實是否另有各單方暴露。不能將酯劑比較當成兩成分交互作用。",
+      "pages": {
+        "s88-chl-arms": "0d26db3f03370ca3d3f36ec0668a5e7335dd36596c33e031c59e645f312dbf98",
+        "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85",
+        "s96-chlor": "296ad4a9d4f3881975f1a2ce22a5377b0d1ac388be1e91b3b00fd82c4216723f",
+        "s96-chlor2": "cd362167dd28f84e9b0e98ea27f533ff648f4a209763895188f25f06d4f86f2f",
+        "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e",
+        "t01-chl": "4c78c720eb6c526d052f55ae7e8012600819412b18ff37c608ee52b69e6efbb5"
+      },
+      "state": "reviewed",
+      "target": "CHLORAMBUCIL",
+      "holds": []
+    },
+    "18886173": {
+      "abstract_sha256": null,
+      "basis": "缺摘要，題名同見 testosterone 及 methyltestosterone，無法確定是分組比較還是合用。",
+      "captures": [
+        {
+          "file": "t18-full-18886173.json",
+          "pmc": null,
+          "sha256": "76b503bf1764580bb12026ef7eac23fa70abdf4e66bdc1ef6061d76989e7ab81",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "METHYLTESTOSTERONE",
+          "testosterone",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "循原刊核實製劑、給藥順序、洗脫及單藥對照。",
+      "pages": {
+        "t17-methyl": "09400648b1027ccab49cf18cfad9b5e4d5dbf26b5666e6d8f5025ef1ef28307b"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "1977931": {
+      "abstract_sha256": "a9f811b860e7562dc85da0e650cd0cac6066cdb3b691b3320b5c0c9db53579c3",
+      "basis": "海綿體給藥實驗混有動物與人體資料，papaverine 作比較，未確認與 trazodone 聯用。",
+      "captures": [
+        {
+          "file": "s81-full-1977931.json",
+          "pmc": null,
+          "sha256": "5dde867a8084ce8564dc6105c3a95bc097386c8840fe9c45b9d3a451000d1fe4",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "逐臂查人體劑量與時序，排除動物逆轉結果。",
+      "pages": {
+        "s80-traz": "45ccc24e367f71fc46e5eb584710b07e3f603ae4b981af1990cbafe9564c6be7"
+      },
+      "state": "reviewed",
+      "target": "TRAZODONE HYDROCHLORIDE",
+      "holds": []
+    },
+    "21918658": {
+      "abstract_sha256": "a6a585fb7977d5d9e10b90215394f49b68f785dac036c0e443c79841c1ffa62b",
+      "basis": "48 歲男性，atorvastatin 40 mg 每日一次，另用 fusidic acid 500 mg 每日三次及 linezolid 兩週，先有 CPK 759 IU/L，停 statin 後五日再就診有橫紋肌溶解與急性肝炎。",
+      "captures": [
+        {
+          "file": "t02-full-21918658.json",
+          "pmc": "PMC3029458",
+          "sha256": "dd549048967c311ecf1d5c6d8c2aa15f3d62505b47193cf9912faa298e56d0f8",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "核對病程、其餘共用藥及停用時間，不從單例推算發生率。",
+      "pages": {
+        "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+      },
+      "state": "reviewed",
+      "target": "FUSIDIC ACID",
+      "holds": []
+    },
+    "2426940": {
+      "abstract_sha256": "8261899038841c16725a905651b0b5a4be7ee88d88d4f670cada90044bebee5b",
+      "basis": "疥瘡或頭蝨試驗比較 permethrin 與 lindane，分屬不同處置。",
+      "captures": [],
+      "leads": [
+        [
+          "LINDANE",
+          "permethrin",
+          "read_title_pair"
+        ],
+        [
+          "PERMETHRIN",
+          "lindane",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "另查同組合用與兩個單方對照，分開濃度、劑型和疾病。",
+      "pages": {
+        "t17-perm": "5a2440726b4ca8bb77b2bea4519bee2c011a4820f70f881d13b3739275c8a729"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "2437521": {
+      "abstract_sha256": "687cc98cea52e2cd1aed98771e23114f2946ebbf496ca7ef3ab4941644c29ccd",
+      "basis": "疥瘡或頭蝨試驗比較 permethrin 與 lindane，分屬不同處置。",
+      "captures": [],
+      "leads": [
+        [
+          "LINDANE",
+          "permethrin",
+          "read_title_pair"
+        ],
+        [
+          "PERMETHRIN",
+          "lindane",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "另查同組合用與兩個單方對照，分開濃度、劑型和疾病。",
+      "pages": {
+        "t17-perm": "5a2440726b4ca8bb77b2bea4519bee2c011a4820f70f881d13b3739275c8a729"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "24881286": {
+      "abstract_sha256": "79b64a668ef42835a839a5e8a887befcdbf67deceb2bb7f2fc9f8efdb76ed031",
+      "basis": "兩種外用疥瘡療法 permethrin 5% 對 crotamiton 10%。",
+      "captures": [],
+      "leads": [
+        [
+          "CROTAMITON",
+          "permethrin",
+          "read_title_pair"
+        ],
+        [
+          "PERMETHRIN",
+          "crotamiton",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "確認是否有同時合用及各單方，不能靠相對療效計分。",
+      "pages": {
+        "t17-perm": "5a2440726b4ca8bb77b2bea4519bee2c011a4820f70f881d13b3739275c8a729"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "26706627": {
+      "abstract_sha256": "142a3d39cfaa5c1a3f9cad29ee19815ef51d71200d1d4a2c0c1bb72788d4fe46",
+      "basis": "9 位唾液腺功能低下者舌下給藥，先濕潤和先給 pilocarpine HCl 的指標類似，無確切效應量。",
+      "captures": [
+        {
+          "file": "s90-full-26706627.json",
+          "pmc": null,
+          "sha256": "e840ee1b3f818b3b84d6d6a436ccf19f2dc6fd07f1a7bde907afb28255fa5459",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "已收 s90a，核分期劑量、途徑及順序效應，尋第三位獨立夥伴。",
+      "pages": {
+        "s90-pil-3": "519166b64099e9fa09b53389878ecb3ddc05b9e4a2bfa4868bb50a59897b368b"
+      },
+      "state": "reviewed",
+      "target": "PILOCARPINE HCL",
+      "holds": []
+    },
+    "2688711": {
+      "abstract_sha256": "b98120aa924d076cdbe4ce9a2a53e353ee7bdff6fab333c5e974c8e873830109",
+      "basis": "20 人使用重組 EPO 九個月，隨機的是高通量或常規透析。Heparin 需求分別增 10% 及 16%，未核 EPO 亞型。",
+      "captures": [
+        {
+          "file": "t18-full-2688711.json",
+          "pmc": null,
+          "sha256": "668e5114ce142e7f12aa11603491268ac35d4e0129f40e5003302acaa5275d48",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "UREA",
+          "heparin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核實亞型、透析膜、基線 heparin 劑量及分母。不得借用 1962651 的 beta 名稱。",
+      "pages": {
+        "t17-epo2": "eb7e089de37064d700ffeadca08a74e76e6cd5fdf03e9a7c8298cc79d540eb05"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "27876365": {
+      "abstract_sha256": "58e12be7b2b82806192e900bcfe0b66dbe8ff66bc0d685d769e75484f21ca80c",
+      "basis": "生物製劑及給藥技術評論，並非合用原始研究。",
+      "captures": [],
+      "leads": [
+        [
+          "FILGRASTIM",
+          "hyaluronidase",
+          "read_abstract_pair"
+        ],
+        [
+          "SOMATROPIN",
+          "hyaluronidase",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "逐藥追溯原始人體試驗。",
+      "pages": {
+        "s38-fil-kin": "4d598e235e922b6cad2bbc9a1ee7fa9d514b9ad0cba31c948b72c305318cfed8"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "28655177": {
+      "abstract_sha256": "41049a5ea0a16ea0334ca0d9a6369b6cffc8f2f1c86d1b58efce70c6d43f0536",
+      "basis": "化學測定或光反應，未建立人體共同用藥。",
+      "captures": [],
+      "leads": [
+        [
+          "METHYLTESTOSTERONE",
+          "testosterone",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "排除分析試劑和衍生物後另找臨床研究。",
+      "pages": {
+        "t17-methyl": "09400648b1027ccab49cf18cfad9b5e4d5dbf26b5666e6d8f5025ef1ef28307b"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "30809820": {
+      "abstract_sha256": null,
+      "basis": "Noscapine 與 acenocoumarol 的通信缺摘要，已存的原文回應只有權限通知。此次重取仍是權限通知，NCBI PMC 亦未取得可核正文。",
+      "captures": [
+        {
+          "file": "full-30809820.json",
+          "pmc": "PMC6475677",
+          "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+          "state": "notice"
+        },
+        {
+          "file": "t12-full-30809820.json",
+          "pmc": "PMC6475677",
+          "sha256": "9974549174075a368cc48d2733b9ac7749b4fec06fc1f2e70b94df8666a2b83b",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "取通信及所引原始病例，核對 INR、共同藥物及停用經過。",
+      "pages": {
+        "R05D-1": "a1de136f37233fc0c6a935d21057bc6ec7877851b4c883ddc9637b5fbe0daa03"
+      },
+      "state": "missing_abstract",
+      "target": "NOSCAPINE",
+      "holds": []
+    },
+    "35231758": {
+      "abstract_sha256": "fcc1e1a5277c50d92fc39e15ee978083e5e6e788a4dff1892b47fba3ac7dea03",
+      "basis": "化學測定或光反應，未建立人體共同用藥。",
+      "captures": [],
+      "leads": [
+        [
+          "NOSCAPINE",
+          "riboflavin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "排除分析試劑和衍生物後另找臨床研究。",
+      "pages": {
+        "s37-follow-nosca": "e3b14f62658ef89f34eac8bbb2ed85adf09393fac9cbe477aaa862c30c510679"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "3555827": {
+      "abstract_sha256": null,
+      "basis": "缺摘要，題名同見 testosterone 及 methyltestosterone，無法確定是分組比較還是合用。",
+      "captures": [
+        {
+          "file": "t18-full-3555827.json",
+          "pmc": null,
+          "sha256": "98f6ca04c5bb07cdd07bcffe58ca61eddb38c402fb4d080b401b7ddbdaea874d",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "METHYLTESTOSTERONE",
+          "testosterone",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "循原刊核實製劑、給藥順序、洗脫及單藥對照。",
+      "pages": {
+        "t17-methyl": "09400648b1027ccab49cf18cfad9b5e4d5dbf26b5666e6d8f5025ef1ef28307b"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "35797300": {
+      "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+      "basis": "膿痂化疥瘡兩組各 20 人，缺單用 fusidic acid。",
+      "captures": [
+        {
+          "file": "s90-full-35797300.json",
+          "pmc": null,
+          "sha256": "98d14c22a7431696ce64482e2cb451005de65f153df4e576c0d93e61030dbbdd",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "已收 s90a 加藥結果，另查有兩單方對照的療程。",
+      "pages": {
+        "s90-perc": "cdc1c2b098ed0648e67469430a3367036f43533eb40a6a9ce42d010934057003",
+        "t03-fuc": "875d29c0d1a6923630d6ec34d682863c0d994e6c4edcba725ab24ed436a0eaf4"
+      },
+      "state": "reviewed",
+      "target": "PERMETHRIN",
+      "holds": []
+    },
+    "3839443": {
+      "abstract_sha256": "77b8d25aab529b17d68dee5da0e43dab8b2f45bd4d632882bac5d19bc2db8f1e",
+      "basis": "先前 chlorambucil 治療失敗後改其他化療，無法確認同時暴露。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "cisplatin",
+          "read_title_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "cyclophosphamide",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查前次療程停止日期與後續用藥。",
+      "pages": {
+        "t17-chlor": "ed23270a173962887cec7de4b63d7d57cbb79f0afe9db419cfda36dbdabe5ae6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "3886497": {
+      "abstract_sha256": "34dda954f508939a17af6fd744c25631be1098210dce967d113cdefa7fd836d0",
+      "basis": "先前 chlorambucil 治療失敗後改其他化療，無法確認同時暴露。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "cyclophosphamide",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查前次療程停止日期與後續用藥。",
+      "pages": {
+        "t17-chlor": "ed23270a173962887cec7de4b63d7d57cbb79f0afe9db419cfda36dbdabe5ae6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "39953344": {
+      "abstract_sha256": "4d63ef4a109a35e4f79623d4b73c4a1bef81d3aedad27aa7ba3b58f84e0960e5",
+      "basis": "三組均用脈衝染料雷射，兩種注射分屬不同組。",
+      "captures": [],
+      "leads": [
+        [
+          "BOTULINUM TOXIN TYPE A",
+          "triamcinolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實同組用藥，勿把共用介入誤讀成雙藥合用。",
+      "pages": {
+        "s88-btx": "ee4706ceeebe55f5e8b2eede272147e2cbbc3577c2fd10397643b92d34271e8b"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "40818473": {
+      "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+      "basis": "SAPPHIRE 中 apitegromab 的背景療法含 risdiplam 或 nusinersen，摘要合併結果無法分辨。",
+      "captures": [
+        {
+          "file": "s81-full-40818473.json",
+          "pmc": null,
+          "sha256": "d9cd9dc1c19b9cf7519edd36e77bca0b312e20ebb48814a36b2f2786874f530a",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查依背景治療分層的運動功能變化與交互項。",
+      "pages": {
+        "s80-ris": "31f08f37b92c1f65219c5f4e386d5d99113833b2db4f7b161a53e249654f3b8c",
+        "t03-riz": "f03f0c108a626d1a694825b68c8790dac644b2f69380e176cb142aa43fac3094"
+      },
+      "state": "reviewed",
+      "target": "RISDIPLAM",
+      "holds": []
+    },
+    "5032438": {
+      "abstract_sha256": null,
+      "basis": "題名為五例 chlorambucil 合併 prednisolone，缺摘要。",
+      "captures": [
+        {
+          "file": "t18-full-5032438.json",
+          "pmc": null,
+          "sha256": "61e36c30345e8f4c65e840188ec404e7fca515120c7007e58bcfc180dd87eb81",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "取原刊核實是否有單方對照、個案時序與共病。",
+      "pages": {
+        "t17-chlor": "ed23270a173962887cec7de4b63d7d57cbb79f0afe9db419cfda36dbdabe5ae6"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "7052040": {
+      "abstract_sha256": "1e5c7c6d1b438f1310fd40d70eff78687dd92bf4859d04c142a8a3f62be2ac36",
+      "basis": "Chlorambucil 與多藥療程為不同治療臂。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "cyclophosphamide",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核給藥日程，不以多藥療程成分補足單藥臂。",
+      "pages": {
+        "t17-chlor": "ed23270a173962887cec7de4b63d7d57cbb79f0afe9db419cfda36dbdabe5ae6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7293304": {
+      "abstract_sha256": "8d2b00288a54ef6017d5a35ee038ff6e59580853e481051e13df2f08373c7548",
+      "basis": "0.1% dithranol 配 17% urea 與外用類固醇或其他配方比較，紫外線為另一處置。",
+      "captures": [
+        {
+          "file": "t18-full-7293304.json",
+          "pmc": null,
+          "sha256": "4ebe21a788fa719c6495e69e6581adf199e12b9d07ae1fa6c0f14e45f988caa8",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "UREA",
+          "triamcinolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "補查尿素與 dithranol 各自單用及基劑相同的對照。",
+      "pages": {
+        "s43-urea-hydra": "51a59b36166f84592024931ad8817fa2d8ee39003e2bed6a983b23b573f3e8f3"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7366965": {
+      "abstract_sha256": null,
+      "basis": "題名為多藥合用，缺摘要，無法隔離 chlorambucil 配對。",
+      "captures": [
+        {
+          "file": "t18-full-7366965.json",
+          "pmc": null,
+          "sha256": "effb9ed4667397dec3375a087e225dfd7b6584a0d4d50a35a2ed229cb50787f6",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "取原刊及分組，分離相同背景上的配對效應。",
+      "pages": {
+        "t17-chlor": "ed23270a173962887cec7de4b63d7d57cbb79f0afe9db419cfda36dbdabe5ae6"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "7730233": {
+      "abstract_sha256": "6ebd14d910d41a756d4bd3471ab01f7dfa5c716543cdc6349eedea4b54081ee3",
+      "basis": "Fusidic acid 體外試驗，沒有人體比較。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "ciprofloxacin",
+          "read_abstract_pair"
+        ],
+        [
+          "FUSIDIC ACID",
+          "gentamicin",
+          "read_abstract_pair"
+        ],
+        [
+          "FUSIDIC ACID",
+          "vancomycin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "追查人體藥動或藥效驗證。",
+      "pages": {
+        "t17-fus": "7a3d3913bc9bf5eb535b18163acc878c813c78fc8027f3aaddba314b50942850"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7901438": {
+      "abstract_sha256": "5d776dd2ce1b62038776506ad5009f510a768311e8f0550e1683c48472e02f39",
+      "basis": "兩例長期口服 dantrolene 後使用 vecuronium，作者未見阻斷延長，缺獨立對照。",
+      "captures": [
+        {
+          "file": "s49-full-7901438.json",
+          "pmc": null,
+          "sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查同麻醉條件下的肌鬆監測，保留個案限制。",
+      "pages": {
+        "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801",
+        "s90-dant-3": "ab3edb318de9627190d01cb1f6be9329d0817cfb77571b566185478ac0218576"
+      },
+      "state": "reviewed",
+      "target": "DANTROLENE",
+      "holds": []
+    },
+    "8285198": {
+      "abstract_sha256": "bfad0a1699b3b65b1a06996827d8813f1dd706757e1f4679d04acdf779d132ae",
+      "basis": "24 人使用 EPO 前後，重複使用透析器 14 人，heparin 由 6693±419 至 7659±566 IU/次。首次使用 10 人，5538±594 至 6918±649 IU/次。未指明 EPO 亞型，urea 為指標。",
+      "captures": [
+        {
+          "file": "t18-full-8285198.json",
+          "pmc": null,
+          "sha256": "14d333b87afa35176efbdabe4a4e8887c4f8138fc319379bfda3bffa1699e7a8",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "UREA",
+          "heparin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實亞型與抗凝目標。分開透析器使用史，勿與 1962651 合併分母。",
+      "pages": {
+        "t17-epo2": "eb7e089de37064d700ffeadca08a74e76e6cd5fdf03e9a7c8298cc79d540eb05"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "8438908": {
+      "abstract_sha256": null,
+      "basis": "題名為多藥合用，缺摘要，無法隔離 chlorambucil 配對。",
+      "captures": [
+        {
+          "file": "t18-full-8438908.json",
+          "pmc": null,
+          "sha256": "a67950ff2f7b3693966f91721a73b3e26f1888c11287fcc667552ab82836f845",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "retrieve_abstract"
+        ]
+      ],
+      "next_step": "取原刊及分組，分離相同背景上的配對效應。",
+      "pages": {
+        "t17-chlor": "ed23270a173962887cec7de4b63d7d57cbb79f0afe9db419cfda36dbdabe5ae6"
+      },
+      "state": "missing_abstract",
+      "target": null,
+      "holds": []
+    },
+    "9215818": {
+      "abstract_sha256": "2e5c83f75dfd8f2c1d13cbe5c2f735a14303fc359ec1fbe1f1da1ef5296366c6",
+      "basis": "比較 CMF 與 LMF，methotrexate 和 fluorouracil 為共同背景，chlorambucil 替換 cyclophosphamide。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "cyclophosphamide",
+          "read_title_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "fluorouracil",
+          "read_title_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "methotrexate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實單用對照，不能把兩療程的藥視為同時暴露。",
+      "pages": {
+        "t17-chlor": "ed23270a173962887cec7de4b63d7d57cbb79f0afe9db419cfda36dbdabe5ae6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    }
+  },
+  "inputs": {
+    "reading-changes-t17b.json": "7b3b1cd80d9bad39c556a34988bb9dcc0cefb1378b61bec000f339c134dfcf06",
+    "triage-114-t17b.json": "2ba86add0c19588be38e7315d223dc8f3d19914bf94b12c61a9a2b21c625021f",
+    "t18-follow-preflight.json": "e9b2dd9483e35f6af6ec8df1378981de7fe4c1820aa1fe21c63148cd0e4b7211",
+    "t18-notes.json": "ad633fedaa09824b2e7db87c5db609d61f5d74d7f6dbe87a656547c2b89a221c"
+  }
+}

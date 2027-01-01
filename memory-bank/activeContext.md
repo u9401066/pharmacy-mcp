@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t18
+
+[缺口與來源重播](../docs/atc3.md#t18)。t17b 基線，下一批 t19a/b，2027.1.1.64。用 t18-screen 及 t18-terms 比對下輪增量。先按藥名與對照拆分 t17-incomplete 五頁，另找 36 席以上新的夥伴方向。不要以 epoetin 未分型或量測項替代具名研究。
+
 ## 2027-01-01 t17b
 
 [308/459，尚差 106 席](../docs/atc3.md#t17b)。下一輪讀 t17b 的 reading-changes、status、sweep、progress、triage、product、t17bresult 和 t17baudit。38 筆新方向，另五頁收件不齊。優先查 11 席的第三位夥伴，保留 PMC5707085 表四與 38721511 分派問題。下一證據版 2027.1.1.64。

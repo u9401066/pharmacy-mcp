@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[自動選取增量文獻的檢索頁](docs/atc3.md#t18)。這次回查有 181 篇，其中 160 篇的來源及候選配對未變，三頁舊檢索已涵蓋新增 21 篇。
+
 [按途徑查 mitomycin C](docs/atc3.md#t17b)。查 `mitomycin c` 與 `sodium bicarbonate` 可看到正文和表四對 pH 的分組差異，尿中濃度與降解比例各有獨立結果。用 `lookup BC28315229` 對照台灣仿單。
 
 [重播 97 篇初篩](docs/atc3.md#t17-review)。分開追蹤跨組用藥、缺摘要及全文取得狀態，兩篇進入證據判讀。

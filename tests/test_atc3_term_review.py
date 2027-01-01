@@ -67,3 +67,43 @@ def test_cannot_silently_skip_or_reuse_notes(issue):
         notes[pid]["next_step"] = " "
     with pytest.raises(ValueError):
         M["bind"](M["read"](DELTA), gate, notes)
+
+
+def test_select_pages_keeps_overlap_deterministic_and_does_not_grant_credit():
+    tool = runpy.run_path(str(ROOT / "scripts/atc3_term_delta.py"))
+    choose = tool["select_pages"]
+    sample = {
+        "scope": "term_reading_delta_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "records": {
+            "123": {"searches": ["a", "b"]},
+            "456": {"searches": ["b"]},
+            "789": {"searches": ["z", "c"]},
+        },
+    }
+    assert choose(sample) == {"reuse_searches": ["b", "c"]}
+    assert choose({**sample, "records": {}}) == {"reuse_searches": []}
+    with pytest.raises(ValueError):
+        choose({**sample, "credit": True})
+    sample["records"]["123"]["searches"] = []
+    with pytest.raises(ValueError):
+        choose(sample)
+
+
+def test_t18_archived_triage_reopens_only_new_papers():
+    tool = runpy.run_path(str(ROOT / "scripts/atc3_term_delta.py"))
+    delta = D / "t18-term-delta.json"
+    gate = D / "t18-archive-preflight.json"
+    frozen = M["read"](D / "t18-review.json")
+    notes, files = M["decisions"](frozen)
+    changes = tool["report"](D / "t16-terms.json", D / "t18-terms.json")
+    assert changes == M["read"](delta)
+    assert changes["counts"] == {"unchanged": 160, "new_to_recovery": 21, "removed": 0}
+    assert tool["select_pages"](changes) == M["read"](D / "t18-archive.json")
+    assert len(notes) == 21 and len(files) == 2
+    assert notes["25944557"]["action"] == "separate"
+    assert notes["12881464"]["action"] == "retrieve"
+    assert M["bind"](changes, M["read"](gate), notes) == frozen["records"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert M["review"](delta, gate, notes, Path(folder), files) == frozen

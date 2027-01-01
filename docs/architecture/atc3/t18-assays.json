@@ -1,0 +1,1014 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t17b",
+  "sweep_sha256": "dc2d56246cfa9d2beb1d72875221945916de3af56d5add55222c0bec128c406a",
+  "delta_sha256": "7b3b1cd80d9bad39c556a34988bb9dcc0cefb1378b61bec000f339c134dfcf06",
+  "counts": {
+    "reports": 26,
+    "pairs": 38,
+    "missing_abstract": 6,
+    "reports_with_mention_hints": 0,
+    "assay_reports": 0
+  },
+  "records": {
+    "1111464": {
+      "searches": [
+        "t17-chlor"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "azathioprine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "217bac8f1e323231dbd15a356ebb6f6daf0c266674b1f0182c072faeb677d2c9",
+        "abstract_sha256": "bcb606115180aa31edc6a32ded1e3c15a0d9069dbbc29ccf496e3060a8adfca6"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "12518931": {
+      "searches": [
+        "t17-hsa2"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "furosemide",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "UREA",
+          "partner": "lisinopril",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "5d55c77a5e077da8d555ea33971e67f1146edbd4ef6a8a48511ff8556d6c1f70",
+        "abstract_sha256": "c03653acd9ac2bf2c3894280eed483fc2e3f2bed56f3bd482843fef259dbb7f3"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "13448054": {
+      "searches": [
+        "t17-methyl"
+      ],
+      "pairs": [
+        {
+          "name": "METHYLTESTOSTERONE",
+          "partner": "testosterone",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "032d66203545eb6d3ac9c7f181147592a5135528bd5665088e4f74021db68821",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "16481707": {
+      "searches": [
+        "t17-perm"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "permethrin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "lindane",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8c6dc354b9ed1cea1711e9b7af67f73cfcfe51b4dfdf0b6bdabf0d8da11ea2c6",
+        "abstract_sha256": "197392dc606024d421d8ae2514d373187d9340a9922e767b454e6a2d31f604d9"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "1689135": {
+      "searches": [
+        "t17-perm"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "permethrin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "lindane",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "51f91b688c115772613c7f3b897e14685457b1a233461d8992d9bfc7c38693bb",
+        "abstract_sha256": "e3f7f74f08b9de48f58abec085732cb1c84bf7d00a5680ee482e2f572a1d0fea"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "1710121": {
+      "searches": [
+        "t17-chlor"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cisplatin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "bff663538f445aaf78ff3ca6997da16d1f2baa46ac68189328d1c249e8501af1",
+        "abstract_sha256": "a6dd940095e6446bebf8dd47a5cb6b9c8d2326809b5630af0f01de5079125b87"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "18886173": {
+      "searches": [
+        "t17-methyl"
+      ],
+      "pairs": [
+        {
+          "name": "METHYLTESTOSTERONE",
+          "partner": "testosterone",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "14af2dd2da9dc2c3a3b9c8857e96803ccf8c9e46f716985166c6c3e4822f39a4",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "2426940": {
+      "searches": [
+        "t17-perm"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "permethrin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "lindane",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "216ab891b37f5c3009809f98d4478afc09125cf2ded9f366b0fe2216400bc9bb",
+        "abstract_sha256": "8261899038841c16725a905651b0b5a4be7ee88d88d4f670cada90044bebee5b"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "2437521": {
+      "searches": [
+        "t17-perm"
+      ],
+      "pairs": [
+        {
+          "name": "LINDANE",
+          "partner": "permethrin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "lindane",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "d923f2dc6b33bb6558f1e46675d73bee2558ab7b96fe67755ab02ece152c34a3",
+        "abstract_sha256": "687cc98cea52e2cd1aed98771e23114f2946ebbf496ca7ef3ab4941644c29ccd"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "24881286": {
+      "searches": [
+        "t17-perm"
+      ],
+      "pairs": [
+        {
+          "name": "CROTAMITON",
+          "partner": "permethrin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "PERMETHRIN",
+          "partner": "crotamiton",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b0c18a91d3734fdbf7e60d4111423e088f68b0fa5f5499e9a7609ef51b84fd17",
+        "abstract_sha256": "79b64a668ef42835a839a5e8a887befcdbf67deceb2bb7f2fc9f8efdb76ed031"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "2688711": {
+      "searches": [
+        "t17-epo2"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "heparin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "596615f67e78ffc3cf928797d515f5e2fedb4cfd5c18abb4ba26a3a9a8591cdc",
+        "abstract_sha256": "b98120aa924d076cdbe4ce9a2a53e353ee7bdff6fab333c5e974c8e873830109"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "27876365": {
+      "searches": [
+        "s38-fil-kin",
+        "s42-gh"
+      ],
+      "pairs": [
+        {
+          "name": "FILGRASTIM",
+          "partner": "hyaluronidase",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "SOMATROPIN",
+          "partner": "hyaluronidase",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "047170bf8029fe526459f75dbb04d4ee9822fba7fde1ac89ebe3a18cedeada79",
+        "abstract_sha256": "58e12be7b2b82806192e900bcfe0b66dbe8ff66bc0d685d769e75484f21ca80c"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "28655177": {
+      "searches": [
+        "t17-methyl"
+      ],
+      "pairs": [
+        {
+          "name": "METHYLTESTOSTERONE",
+          "partner": "testosterone",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "bc33743893416443d6eb6e5aa8db0e4c716432d37323e021dacbcc548622ece9",
+        "abstract_sha256": "41049a5ea0a16ea0334ca0d9a6369b6cffc8f2f1c86d1b58efce70c6d43f0536"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "35231758": {
+      "searches": [
+        "s37-follow-nosca",
+        "t05-ribob",
+        "t17-nos"
+      ],
+      "pairs": [
+        {
+          "name": "NOSCAPINE",
+          "partner": "riboflavin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "713cdf487389e52b393dd1a20d0c367f2f5cee1ec284e6942bc9145bfaca08a5",
+        "abstract_sha256": "fcc1e1a5277c50d92fc39e15ee978083e5e6e788a4dff1892b47fba3ac7dea03"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "3555827": {
+      "searches": [
+        "t17-methyl"
+      ],
+      "pairs": [
+        {
+          "name": "METHYLTESTOSTERONE",
+          "partner": "testosterone",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "38f8e7ffa0e88928031039a1859af72f01c0cc6f6381e88074463721c8659bdc",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "3839443": {
+      "searches": [
+        "t17-chlor"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cisplatin",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "2a14fca18ef7a903ad7dab5cdc22ebd3a1e47969ceafc9d88421bc4de3adca18",
+        "abstract_sha256": "77b8d25aab529b17d68dee5da0e43dab8b2f45bd4d632882bac5d19bc2db8f1e"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "3886497": {
+      "searches": [
+        "t17-chlor"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "19be04c6d1d9c19fd09b303e21ee9e365f306ea76bdd0b2d39656ff6044c5ad1",
+        "abstract_sha256": "34dda954f508939a17af6fd744c25631be1098210dce967d113cdefa7fd836d0"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "39953344": {
+      "searches": [
+        "s88-btx"
+      ],
+      "pairs": [
+        {
+          "name": "BOTULINUM TOXIN TYPE A",
+          "partner": "triamcinolone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "69602ce8d29aacf2ad394527366f0027decb3c694fda05db379914725b9d9c2a",
+        "abstract_sha256": "4d63ef4a109a35e4f79623d4b73c4a1bef81d3aedad27aa7ba3b58f84e0960e5"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "5032438": {
+      "searches": [
+        "t17-chlor"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "prednisolone",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "c2366e6509b023e86042743fec872fb0ab97f6a4fa66aacc1f6b596768abaf2d",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "7052040": {
+      "searches": [
+        "t17-chlor"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "746fb47193c1218d3f354ad1034aeab16531c707cf0512bdaed24d7c0b220906",
+        "abstract_sha256": "1e5c7c6d1b438f1310fd40d70eff78687dd92bf4859d04c142a8a3f62be2ac36"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "7293304": {
+      "searches": [
+        "s43-urea-hydra"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "triamcinolone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "16f20d5a3cd1b955c2ccf97990fd3856cab106967a0855f0299888819d906f21",
+        "abstract_sha256": "8d2b00288a54ef6017d5a35ee038ff6e59580853e481051e13df2f08373c7548"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "7366965": {
+      "searches": [
+        "t17-chlor"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "prednisolone",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "775e0b7c92ca5e0bb10bafa10aa79828228d0f20028d4ecf342ce300f9395f9a",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "7730233": {
+      "searches": [
+        "t17-fus"
+      ],
+      "pairs": [
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "ciprofloxacin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "gentamicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "FUSIDIC ACID",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "8dea1a15590a1e3b89ef4250ae0b7bce4d6ae8926841ad52c2e20bff3021e880",
+        "abstract_sha256": "6ebd14d910d41a756d4bd3471ab01f7dfa5c716543cdc6349eedea4b54081ee3"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "8285198": {
+      "searches": [
+        "t17-epo2"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "heparin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "b566b8af3b13ce99926b9bcd9e110df9beba21bc76b9c6b8b32010e465bcc9ce",
+        "abstract_sha256": "bfad0a1699b3b65b1a06996827d8813f1dd706757e1f4679d04acdf779d132ae"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "8438908": {
+      "searches": [
+        "t17-chlor"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "prednisone",
+          "before": null,
+          "after": "retrieve_abstract"
+        }
+      ],
+      "source": {
+        "title_sha256": "3e10d28fff565824fa229a703e863ecf0656e4c2721c4b6325fae8df3ba9dc2d",
+        "abstract_sha256": null
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    },
+    "9215818": {
+      "searches": [
+        "t17-chlor"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "cyclophosphamide",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "fluorouracil",
+          "before": null,
+          "after": "read_title_pair"
+        },
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "methotrexate",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "506f9632c884eb2e4e8086c446f5d8682409a52603cebb3e5e6e4c9644978d36",
+        "abstract_sha256": "2e5c83f75dfd8f2c1d13cbe5c2f735a14303fc359ec1fbe1f1da1ef5296366c6"
+      },
+      "mention_hints": [],
+      "assay_hints": [],
+      "holds": []
+    }
+  },
+  "viability_markers": true,
+  "preflight_sha256": "435bfe063676aea3533ed65138fae6213304c7e3e9be5b8af1cdeb61430ae96f",
+  "vocabulary_delta": {
+    "credit": false,
+    "prior_sha256": "e636b57833182a9ea996a6f9862da99969c588472578b412e7fbd112c9bef0c9",
+    "progress_sha256": [
+      "84905e9e7ecc1b696947c10419707f1b1bb5c31116264721e2f626dbf8f59298",
+      "ff91e962312f2a7c8aa129f58d1116f58a3f7f4d7a93d34ef90c607b49aecacc"
+    ],
+    "new_terms": [
+      "disodium clodronate",
+      "futraful",
+      "glycylpressine",
+      "hyaluronidase",
+      "riboflavin",
+      "triamcinolone"
+    ],
+    "records": {
+      "27876365": {
+        "earlier_pages": [
+          "s38-fil-kin",
+          "s42-gh"
+        ],
+        "additional_pages": [],
+        "pairs": [
+          {
+            "name": "FILGRASTIM",
+            "partner": "hyaluronidase",
+            "before": null,
+            "after": "read_abstract_pair"
+          },
+          {
+            "name": "SOMATROPIN",
+            "partner": "hyaluronidase",
+            "before": null,
+            "after": "read_abstract_pair"
+          }
+        ],
+        "action": "verify_exposure"
+      },
+      "35231758": {
+        "earlier_pages": [
+          "s37-follow-nosca",
+          "t05-ribob"
+        ],
+        "additional_pages": [
+          "t17-nos"
+        ],
+        "pairs": [
+          {
+            "name": "NOSCAPINE",
+            "partner": "riboflavin",
+            "before": null,
+            "after": "read_title_pair"
+          }
+        ],
+        "action": "verify_exposure"
+      },
+      "39953344": {
+        "earlier_pages": [
+          "s88-btx"
+        ],
+        "additional_pages": [],
+        "pairs": [
+          {
+            "name": "BOTULINUM TOXIN TYPE A",
+            "partner": "triamcinolone",
+            "before": null,
+            "after": "read_title_pair"
+          }
+        ],
+        "action": "verify_exposure"
+      },
+      "7293304": {
+        "earlier_pages": [
+          "s43-urea-hydra"
+        ],
+        "additional_pages": [],
+        "pairs": [
+          {
+            "name": "UREA",
+            "partner": "triamcinolone",
+            "before": null,
+            "after": "read_title_pair"
+          }
+        ],
+        "action": "verify_exposure"
+      }
+    }
+  },
+  "alias_review": {
+    "credit": false,
+    "clinical_transfer": false,
+    "check_formulation": [],
+    "check_salt_overlap": [],
+    "other_leads": [
+      {
+        "pmid": "1111464",
+        "name": "CHLORAMBUCIL",
+        "partner": "azathioprine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "12518931",
+        "name": "UREA",
+        "partner": "furosemide",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "12518931",
+        "name": "UREA",
+        "partner": "lisinopril",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "13448054",
+        "name": "METHYLTESTOSTERONE",
+        "partner": "testosterone",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "16481707",
+        "name": "LINDANE",
+        "partner": "permethrin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "16481707",
+        "name": "PERMETHRIN",
+        "partner": "lindane",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "1689135",
+        "name": "LINDANE",
+        "partner": "permethrin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "1689135",
+        "name": "PERMETHRIN",
+        "partner": "lindane",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "1710121",
+        "name": "CHLORAMBUCIL",
+        "partner": "cisplatin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "18886173",
+        "name": "METHYLTESTOSTERONE",
+        "partner": "testosterone",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "2426940",
+        "name": "LINDANE",
+        "partner": "permethrin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2426940",
+        "name": "PERMETHRIN",
+        "partner": "lindane",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2437521",
+        "name": "LINDANE",
+        "partner": "permethrin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2437521",
+        "name": "PERMETHRIN",
+        "partner": "lindane",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "24881286",
+        "name": "CROTAMITON",
+        "partner": "permethrin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "24881286",
+        "name": "PERMETHRIN",
+        "partner": "crotamiton",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2688711",
+        "name": "UREA",
+        "partner": "heparin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "27876365",
+        "name": "FILGRASTIM",
+        "partner": "hyaluronidase",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "27876365",
+        "name": "SOMATROPIN",
+        "partner": "hyaluronidase",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "28655177",
+        "name": "METHYLTESTOSTERONE",
+        "partner": "testosterone",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "35231758",
+        "name": "NOSCAPINE",
+        "partner": "riboflavin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "3555827",
+        "name": "METHYLTESTOSTERONE",
+        "partner": "testosterone",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "3839443",
+        "name": "CHLORAMBUCIL",
+        "partner": "cisplatin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "3839443",
+        "name": "CHLORAMBUCIL",
+        "partner": "cyclophosphamide",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "3886497",
+        "name": "CHLORAMBUCIL",
+        "partner": "cyclophosphamide",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "39953344",
+        "name": "BOTULINUM TOXIN TYPE A",
+        "partner": "triamcinolone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "5032438",
+        "name": "CHLORAMBUCIL",
+        "partner": "prednisolone",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "7052040",
+        "name": "CHLORAMBUCIL",
+        "partner": "cyclophosphamide",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "7293304",
+        "name": "UREA",
+        "partner": "triamcinolone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "7366965",
+        "name": "CHLORAMBUCIL",
+        "partner": "prednisolone",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "7730233",
+        "name": "FUSIDIC ACID",
+        "partner": "ciprofloxacin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "7730233",
+        "name": "FUSIDIC ACID",
+        "partner": "gentamicin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "7730233",
+        "name": "FUSIDIC ACID",
+        "partner": "vancomycin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8285198",
+        "name": "UREA",
+        "partner": "heparin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "8438908",
+        "name": "CHLORAMBUCIL",
+        "partner": "prednisone",
+        "before": null,
+        "after": "retrieve_abstract",
+        "holds": []
+      },
+      {
+        "pmid": "9215818",
+        "name": "CHLORAMBUCIL",
+        "partner": "cyclophosphamide",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9215818",
+        "name": "CHLORAMBUCIL",
+        "partner": "fluorouracil",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9215818",
+        "name": "CHLORAMBUCIL",
+        "partner": "methotrexate",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      }
+    ]
+  }
+}

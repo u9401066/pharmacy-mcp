@@ -1,0 +1,182 @@
+{
+  "scope": "term_review_only",
+  "through": "20270101-t17b",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "t18-term-delta.json": "45a680413d4134609681aa9c6706f989800ae168979ba4afdb826609d4121fef",
+    "t18-archive-preflight.json": "d3f7972543f4afe38f002f75bac46b8eed2b2a1b90a9a20b1b0c22e52a30b266"
+  },
+  "counts": {
+    "context": 12,
+    "retrieve": 2,
+    "separate": 7
+  },
+  "access": {
+    "12881464": [
+      {
+        "file": "t18-full-12881464.json",
+        "sha256": "92cd6afff255a10c828f9eae15bad14cc039d392d5183530d7642cdb5e2ff215",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "13172238": [
+      {
+        "file": "t18-full-13172238.json",
+        "sha256": "d91d5406a041ad4d6d2f271143cc9ca45582a67cfa0735450d653b15edd67f11",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ]
+  },
+  "records": {
+    "11987310": {
+      "action": "context",
+      "reason": "彙述 epoetin alfa 及 beta 化療貧血適應症及試驗，非單一試驗。",
+      "next_step": "回到個別研究，核對各製劑與對照。",
+      "search": "t17-epo3",
+      "abstract_sha256": "931dd243adc123b30d04c2c553efefd7532424573a5dea3da207c88ccf0986c9"
+    },
+    "12881464": {
+      "action": "retrieve",
+      "reason": "題名提到葉酸補充和核黃素狀態，缺摘要。",
+      "next_step": "核對是否實際給予核黃素及是否為評論。",
+      "search": "t17-bh",
+      "abstract_sha256": null
+    },
+    "13172238": {
+      "action": "retrieve",
+      "reason": "題名涉及維生素分析測定，缺摘要。",
+      "next_step": "查共測是否對應實際共同給藥，未核實前停用。",
+      "search": "t17-bh",
+      "abstract_sha256": null
+    },
+    "15705599": {
+      "action": "context",
+      "reason": "飲食攝取、營養狀態或血中指標，未確認兩項藥物共同暴露。",
+      "next_step": "核實處方和背景攝取，再找單項與合用比較。",
+      "search": "t17-bh",
+      "abstract_sha256": "56a8bb28643021f7b7cfcc18cf0d6e1bbfd24e16450f28626b8616e1551dadf9"
+    },
+    "21401367": {
+      "action": "separate",
+      "reason": "比較 epoetin alfa 與 beta 療效，無法建立兩藥合用效應。",
+      "next_step": "另查同一亞型合用具名夥伴的研究。",
+      "search": "t17-epo3",
+      "abstract_sha256": "23008e95754bb80ff20103c40f58eaa7f85a7f8260afc16a461858c3d4e39382"
+    },
+    "22077283": {
+      "action": "context",
+      "reason": "分析化學、製劑穩定性或非人體資料，未為患者建立直接配對效應。",
+      "next_step": "區分體外配伍與人體藥動學，核實化學形式及實際暴露。",
+      "search": "t17-bh",
+      "abstract_sha256": "4dddaa4e391b5f8a801b0f83cbd1be98db910558e4b6d0c8ddc1b0fcf09d82c2"
+    },
+    "2387675": {
+      "action": "separate",
+      "reason": "113 名少年，安慰劑、pyridoxine 或 riboflavin 分組補充，缺合用組。",
+      "next_step": "追查雙補充組與個別補充的直接比較。",
+      "search": "t17-bh",
+      "abstract_sha256": "0c3aeafc3c13585970080e6945db3ebc392e941fd59abc5625e6eaf8173b5634"
+    },
+    "25797871": {
+      "action": "separate",
+      "reason": "Darbepoetin alfa 和 epoetin beta pegol 比較或轉換，不能視為未修飾 epoetin beta。",
+      "next_step": "核實聚乙二醇修飾、換藥期和產品身分。",
+      "search": "t17-epo3",
+      "abstract_sha256": "61392dc9c5b3d72de6b0f1bee9e8dfe25efc31715e7121e039cf1d5b27536530"
+    },
+    "25944557": {
+      "action": "separate",
+      "reason": "Darbepoetin alfa 和 epoetin beta pegol 比較或轉換，不能視為未修飾 epoetin beta。",
+      "next_step": "核實聚乙二醇修飾、換藥期和產品身分。",
+      "search": "t17-epo3",
+      "abstract_sha256": "8940f643e6879e9ae7dc93ab349a89e3c4ed02f13e7c51f0daa965ca8d034603"
+    },
+    "30253403": {
+      "action": "separate",
+      "reason": "比較 epoetin alfa 與 beta 療效，無法建立兩藥合用效應。",
+      "next_step": "另查同一亞型合用具名夥伴的研究。",
+      "search": "t17-epo3",
+      "abstract_sha256": "5a04fb0ba8ec193a6b7b3791e4c2b85e39c2a3fe9c83b41dfc45814256cd1077"
+    },
+    "3570863": {
+      "action": "separate",
+      "reason": "60 名兒童，安慰劑、riboflavin 或 ascorbic acid 三組。",
+      "next_step": "未提供雙補充臂，另查共同給藥試驗。",
+      "search": "t17-bh",
+      "abstract_sha256": "06cf7f169221f3e77b5ee041a84f76ab750c29966c4b04213fad481dfc231f6b"
+    },
+    "36745841": {
+      "action": "context",
+      "reason": "飲食攝取、營養狀態或血中指標，未確認兩項藥物共同暴露。",
+      "next_step": "核實處方和背景攝取，再找單項與合用比較。",
+      "search": "t17-bh",
+      "abstract_sha256": "6ad34fdfce84decd88a0907eee4098ef47674c4456f02ca8dd15cda0dcd58e05"
+    },
+    "36811572": {
+      "action": "context",
+      "reason": "飲食攝取、營養狀態或血中指標，未確認兩項藥物共同暴露。",
+      "next_step": "核實處方和背景攝取，再找單項與合用比較。",
+      "search": "t17-bh",
+      "abstract_sha256": "c5cad9bcd937cd446af05b21d725d5f668c844125bee857b3069097cdb617e11"
+    },
+    "3774855": {
+      "action": "context",
+      "reason": "分析化學、製劑穩定性或非人體資料，未為患者建立直接配對效應。",
+      "next_step": "區分體外配伍與人體藥動學，核實化學形式及實際暴露。",
+      "search": "t17-bh",
+      "abstract_sha256": "8d08da6d4b792e902952cfddccb642ca5f9656640cbeb790bcfacbdddcf73c8a"
+    },
+    "38909560": {
+      "action": "context",
+      "reason": "分析化學、製劑穩定性或非人體資料，未為患者建立直接配對效應。",
+      "next_step": "區分體外配伍與人體藥動學，核實化學形式及實際暴露。",
+      "search": "t17-bh",
+      "abstract_sha256": "b090d5817235afc5e5ebcc9e5a2198a8d6f48a85f4281be5f795855d54b3ccb1"
+    },
+    "40258084": {
+      "action": "context",
+      "reason": "分析化學、製劑穩定性或非人體資料，未為患者建立直接配對效應。",
+      "next_step": "區分體外配伍與人體藥動學，核實化學形式及實際暴露。",
+      "search": "t17-bh",
+      "abstract_sha256": "2c4d20d48835be5a70becede9b64f112527baf64ba06454e3e22e18bcff63a7a"
+    },
+    "42480517": {
+      "action": "separate",
+      "reason": "泰國頭蝨試驗，dimethicone、permethrin 和 ivermectin 屬不同療法。",
+      "next_step": "核對 NCT06332872 的試驗登記與各組處方，避免跨組推論。",
+      "search": "t17-perm",
+      "abstract_sha256": "381dda0cc548740cc118381bd7df01feba14ef89cbd1a9ddd4a8721f2dd92c04"
+    },
+    "42967759": {
+      "action": "context",
+      "reason": "分析化學、製劑穩定性或非人體資料，未為患者建立直接配對效應。",
+      "next_step": "區分體外配伍與人體藥動學，核實化學形式及實際暴露。",
+      "search": "t17-bh",
+      "abstract_sha256": "3419d7388884bb26f01b1cee0ab9cadcfff1ec0ebc5c5c8d8012c43252afd1a3"
+    },
+    "6612529": {
+      "action": "context",
+      "reason": "評估玉米粉多營養素強化後的接受度。",
+      "next_step": "另查劑量可比及有人體藥效終點的拆方研究。",
+      "search": "t17-bh",
+      "abstract_sha256": "dc2517464bb930717100aa8919294474ce6a5565bbc32d2c69fecd721a7a6bdb"
+    },
+    "8480684": {
+      "action": "context",
+      "reason": "飲食攝取、營養狀態或血中指標，未確認兩項藥物共同暴露。",
+      "next_step": "核實處方和背景攝取，再找單項與合用比較。",
+      "search": "t17-bh",
+      "abstract_sha256": "9ee0a741a125b237b5ccfcbd7a186a0ad35e15d4c274ce9ecf56dfcd1ec7635b"
+    },
+    "9585005": {
+      "action": "context",
+      "reason": "分析化學、製劑穩定性或非人體資料，未為患者建立直接配對效應。",
+      "next_step": "區分體外配伍與人體藥動學，核實化學形式及實際暴露。",
+      "search": "t17-bh",
+      "abstract_sha256": "77d77c6176031748d90df5097b35900c46aeafeeccb46d4980cbe7c010f0be0b"
+    }
+  }
+}

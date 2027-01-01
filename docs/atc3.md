@@ -3386,3 +3386,23 @@ python scripts/atc3_product_evidence.py study-delta --batch t17b
 - [15230343](https://pubmed.ncbi.nlm.nih.gov/15230343/) 的注射疼痛改善不能取代 48 小時尿排泄結果。四水合物身分待核。[18806105](https://pubmed.ncbi.nlm.nih.gov/18806105/) 的 retinol 和 riboflavin 合用組只報相對共同背景的血紅素增幅，不能由此證明協同。[16391577](https://pubmed.ncbi.nlm.nih.gov/16391577/) 的葉酸單用及合用之間未見顯著差異，保留作者對減弱效果的假說。
 
 [32 頁合格檢索](architecture/atc3/t17all-receipts.json)及[五頁不完整紀錄](architecture/atc3/t17-incomplete.json)分開保存。[17 次取全文](architecture/atc3/t17-access.json)中十次不可得、六次存取提示，一篇取得可核 XML。[跨批差異](architecture/atc3/reading-changes-t17b.json)新增 38、移出 96、未變 1,463 筆閱讀方向。[出版狀態](architecture/atc3/t17b-status.json)可追至 1,248/1,248 篇的收件，僅代表當時版本。[待查清單](architecture/audits/ddi-20270101-actions-t17b.json)保留 68 組訊號及九項終點。
+
+## t18
+
+[151 席缺口](architecture/atc3/t18-gaps.json)中，即使原名的候選都能通過，仍至少 55 席需要其他線索。加上未核實名稱的樂觀情境，仍需為至少 36 席找到合計 81 個新的席次與夥伴組合。此為檢索缺口的下限，尚未驗證的名稱不計分。實際仍為 308/459，距 414 席差 106。
+
+[38 筆新方向](architecture/atc3/t18-assays.json)去重為 26 篇，另核對 11 席僅差一位的既有研究。[合計 37 篇](architecture/atc3/t18-screen.json)中，29 篇有摘要判讀、七篇缺摘要，一篇保留攔截。[檢索詞回查](architecture/atc3/t18-terms.json)的 181 篇有 160 篇與前批同版且同候選，減少 88.4% 的本輪待讀篇數。[新增 21 篇](architecture/atc3/t18-review.json)分為 12 篇背景、七篇不同組別或治療時段、兩篇缺摘要。兩條查詢路徑各自去重。這次 11 次全文請求均未取得可用正文。
+
+- [8285198](https://pubmed.ncbi.nlm.nih.gov/8285198/) 依透析器使用史分 14 人及 10 人，使用 EPO 前後的 heparin 平均需求分別從 6,693 到 7,659 和 5,538 到 6,918 IU/次。
+- [2688711](https://pubmed.ncbi.nlm.nih.gov/2688711/) 的 20 人以透析方式隨機分派，九個月後高通量及一般組的 heparin 需求分別增加 10% 和 16%。兩篇都未確認 EPO 亞型，不能拿來補 [1962651](https://pubmed.ncbi.nlm.nih.gov/1962651/) 的分母，亦不能據此推定抗凝調整量。
+
+從根目錄重播。每一步先選可涵蓋最多剩餘篇目的歷史頁，並列時依頁面代碼排序，不保證最少頁數。產生空清單時略過前置檢查。前置檢查仍會查重疊收件的版本差異，本次[三頁](architecture/atc3/t18-archive.json)覆蓋全部 21 篇。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_term_delta.py "$d/t16-terms.json" "$d/t18-terms.json" --pages
+python scripts/atc3_preflight.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/sweep-114-t17b.json" \
+  "$d/t17b-status.json" "$d/t18-archive.json"
+python scripts/atc3_term_review.py "$d/t18-term-delta.json" "$d/t18-archive-preflight.json" \
+  "$d/t18-review.json" "$PHARMACY_ATC3_CAPTURE_DIR"
+```

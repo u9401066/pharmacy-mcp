@@ -134,29 +134,35 @@ def test_one_short_rechecks_and_dose_discrepancy():
             assert sha(cache / (k + ".raw")) == row["sha256"]
 
 
-def test_t16_slot_shortfall_uses_distinct_terms_without_granting_evidence():
+@pytest.mark.parametrize(
+    ("tag", "base_tag", "remaining", "papers"),
+    [("t16", "t15b", 152, 160), ("t18", "t17b", 151, 181)],
+)
+def test_slot_shortfall_uses_distinct_terms_without_granting_evidence(
+    tag, base_tag, remaining, papers
+):
     paths = [
         D / name
         for name in (
-            "progress-114-t15b.json",
-            "sweep-114-t15b.json",
-            "t15b-status.json",
-            "t16-focus.json",
-            "t16-variants.json",
+            f"progress-114-{base_tag}.json",
+            f"sweep-114-{base_tag}.json",
+            f"{base_tag}-status.json",
+            f"{tag}-focus.json",
+            f"{tag}-variants.json",
         )
     ]
-    snapshot = D / "t16-gaps.json"
+    snapshot = D / f"{tag}-gaps.json"
     gaps = G["report"](*paths)
     assert gaps == read(snapshot)
-    assert (gaps["threshold"], gaps["remaining"]) == (414, 152)
+    assert (gaps["threshold"], gaps["remaining"]) == (414, remaining)
     assert gaps["literal_only"]["slots_requiring_new_terms_for_target"] == 55
     scenario = gaps["including_unverified_names"]
     assert scenario["slots_requiring_new_terms_for_target"] == 36
     assert scenario["additional_slot_partner_terms_for_target"] == 81
-    recovered = read(D / "t16-terms.json")
+    recovered = read(D / f"{tag}-terms.json")
     assert recovered["gaps_sha256"] == sha(snapshot)
     assert recovered["seats"] == scenario["slots_by_missing_terms"]["3"] == 63
-    assert recovered["seats_with_leads"] == 23 and recovered["pmids"] == 160
+    assert recovered["seats_with_leads"] == 23 and recovered["pmids"] == papers
     assert not recovered["credit"] and not recovered["clinical_transfer"]
     if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         cache = Path(base)

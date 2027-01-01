@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Select archived pages for a new reading batch](docs/atc3.md#t18). The latest term search returned 181 papers. The 21 newly identified reports were on three archived pages. The other 160 had unchanged sources and candidate pairs.
+
 [Check mitomycin C by route](docs/atc3.md#t17b). Query `mitomycin c` with `sodium bicarbonate` for a discrepancy between the text and Table 4. The urinary concentration and the degradation ratio have separate results. Use `lookup BC28315229` for the Taiwan insert.
 
 [Replay 97 screening decisions](docs/atc3.md#t17-review). Track separate treatment arms, missing abstracts and full-text access separately. Two reports advanced to evidence review.
