@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Bind 97 screening decisions to archived PubMed searches](docs/atc3.md#t17-review) and distinguish 14 full-text requests from usable content.
+
 - [Separate added reports, changed sources and changed pair leads](docs/atc3.md#t16-delta) across search-term recoveries. Repeated searches alone do not reopen a report.
 
 - [Replay the remaining partner gaps and recover 160 candidate reports](docs/atc3.md#t16) from archived search terms. Record 32 new reading leads across 24 papers without changing coverage.

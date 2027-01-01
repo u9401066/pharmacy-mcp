@@ -1,0 +1,813 @@
+{
+  "scope": "term_review_only",
+  "through": "20270101-t15b",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "t16-term-delta.json": "137c5509d6bdefae9f4c7dd22fc847fb3bad54595f11e7c36fa0d997234f8ef0",
+    "t17-archive-preflight.json": "882ceeac9bdb2c03ec5dd6fe24afe8fd2a20539b7415671224ae6b372709c40d"
+  },
+  "counts": {
+    "separate": 24,
+    "methods": 18,
+    "context": 42,
+    "retrieve": 10,
+    "indexed": 1,
+    "evaluate": 2
+  },
+  "access": {
+    "11302598": [
+      {
+        "file": "t17-full-11302598.json",
+        "sha256": "4c92130424d8c1e5d10a65eeabe2c3734dcd86011aa9b4d7f22293b31c7d057f",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "12538457": [
+      {
+        "file": "t17-full-12538457.json",
+        "sha256": "5a2f10d1e448ce033798fb83fa4eb25d5e1a187f6f5a9283106a988c867cd2b6",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "14469991": [
+      {
+        "file": "t17-full-14469991.json",
+        "sha256": "dcb7390b587999b0cb9f814db78c11ff24f93de03261f31d2db281db468f8b83",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "14473547": [
+      {
+        "file": "t17-full-14473547.json",
+        "sha256": "bed097a1cb7d0d019416111586e050a735321e9b6b79b93961f818b8f4b4fcff",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "15230343": [
+      {
+        "file": "t17-full-15230343.json",
+        "sha256": "5cacf450abc8ce5d4d3327121ade5561b85147ae0236e6cdf4cb66f391247c01",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "16479177": [
+      {
+        "file": "t17-full-16479177.json",
+        "sha256": "edef7d5c4da19cff7cbc95e6303692df8d35eeb3a129f43121c131a204073490",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "18806105": [
+      {
+        "file": "t17-full-18806105.json",
+        "sha256": "89e82e97c135a054bd7c81df787d229b090e26e990b7aea41e813dbec37aadf2",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "1962651": [
+      {
+        "file": "t17-full-1962651.json",
+        "sha256": "c79eee11ee2ac9befb351e4b4b76723eb5353b9891ce40eae351e5d7b933e74f",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "2344882": [
+      {
+        "file": "t17-full-2344882.json",
+        "sha256": "832c85bdfc9b028e4fa0cfe2153d9f0dd92ec131ae7031b2a309a750ab32feb3",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "25582578": [
+      {
+        "file": "t17-full-25582578.json",
+        "sha256": "fffe1ca9d9f4e767dce7c332d3e4eb8c18ac502f46e1a5e86bb8c0c7bb1b008e",
+        "state": "preview",
+        "pmc": "PMC4301466"
+      }
+    ],
+    "3300834": [
+      {
+        "file": "t17-full-3300834.json",
+        "sha256": "98b3350746e383fb5b3e3f3eaf60a6c8c079e5bd36f4d639006b5f6d10e3e542",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "5715896": [
+      {
+        "file": "t17-full-5715896.json",
+        "sha256": "b16336a0d4832cf7fee14b93e1633539ee2ddfcdaf139335f6b1480b503a7110",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "9726738": [
+      {
+        "file": "t17-full-9726738.json",
+        "sha256": "464dc9ff5363d613b62f487a5b5ca70b3f89e18b950adb823eae020168bccabd",
+        "state": "notice",
+        "pmc": null
+      }
+    ],
+    "9949235": [
+      {
+        "file": "t17-full-9949235.json",
+        "sha256": "ae7f43bab86de34c1b124961c6c9d88d5ffe03df5b1a2d1938efa474885c997c",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ]
+  },
+  "records": {
+    "10609787": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "s92-filgr2",
+      "abstract_sha256": "915bdcc73dc6c526b09ab4a2179d159b487905249966581b0b15c752ccb5f24f"
+    },
+    "10955341": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "s82-clod",
+      "abstract_sha256": "2137c538d4b34e3866dc4db063e8f6841907623546ca22e4ec53d45cf2e55d93"
+    },
+    "11073753": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "t13-znabs",
+      "abstract_sha256": "ae3bd54478fc53c6667c289a9ec057b3bb0f08e6bfb9249bd4b6f373aa34efc7"
+    },
+    "11096148": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "t03-betapk",
+      "abstract_sha256": "aa0fe9c90b0dc031efea71fd5ebcdea0c502bfc722e3e3501b5ee36d56666fe8"
+    },
+    "11302598": {
+      "action": "methods",
+      "reason": "燒傷止痛試驗每組兩人，無法分離兩項成分的個別貢獻。",
+      "next_step": "查安慰劑組基質及額外止痛藥。",
+      "search": "t13-sulfa",
+      "abstract_sha256": "56b43c85e54cc44154b5c1abfda4e9683adad64c7527c45b27ebc0e2916bc61f"
+    },
+    "11479410": {
+      "action": "context",
+      "reason": "生物標記、營養狀態、攝取或分布，未證實命中詞代表兩項治療。",
+      "next_step": "區分檢測物及給藥，核實實際合用紀錄。",
+      "search": "s90-th-human",
+      "abstract_sha256": "9846ef3bf1e280ccea1b0db88cbee34c05cffcea89978c72857981b741833f01"
+    },
+    "1225212": {
+      "action": "context",
+      "reason": "非人體療效比較，或著重分析方法、製劑性質，不能據此指派人體配對效應。",
+      "next_step": "另查人體合用前後的暴露或反應。",
+      "search": "s92-th2",
+      "abstract_sha256": "79c87617918dae99fada6f6a06c635784fe4b2abe925905c349d42a910bc2784"
+    },
+    "12538457": {
+      "action": "methods",
+      "reason": "Docetaxel 劑量遞增併生長因子，缺可分離 lenograstim 效應的單藥對照。",
+      "next_step": "找相同 docetaxel 劑量的撤加研究。",
+      "search": "s94-len2",
+      "abstract_sha256": "566eb0ab638cc7e11e35c3d6a54234dc6ef29ed8211c0fc3a0791fbf8c5c09e9"
+    },
+    "12935434": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "s92-cef",
+      "abstract_sha256": "303b8e9ab318498571f9ca4070863ac8915025822538b9b990b41f7fff6e500b"
+    },
+    "13211813": {
+      "action": "retrieve",
+      "reason": "原檢索沒有摘要，題名不足以確認共同暴露或人體對照。",
+      "next_step": "查原刊方法、藥物身分、組別及時間軸。",
+      "search": "s92-co",
+      "abstract_sha256": null
+    },
+    "13902774": {
+      "action": "retrieve",
+      "reason": "原檢索沒有摘要，題名不足以確認共同暴露或人體對照。",
+      "next_step": "查原刊方法、藥物身分、組別及時間軸。",
+      "search": "t05-calb",
+      "abstract_sha256": null
+    },
+    "1403385": {
+      "action": "context",
+      "reason": "生物標記、營養狀態、攝取或分布，未證實命中詞代表兩項治療。",
+      "next_step": "區分檢測物及給藥，核實實際合用紀錄。",
+      "search": "t15-vi",
+      "abstract_sha256": "aea28101345058ab49b0dc412bc875e06610a799ef87b4251646f25dcfcdcd8e"
+    },
+    "14263760": {
+      "action": "context",
+      "reason": "生物標記、營養狀態、攝取或分布，未證實命中詞代表兩項治療。",
+      "next_step": "區分檢測物及給藥，核實實際合用紀錄。",
+      "search": "t13-dpen",
+      "abstract_sha256": "81dd43d8a511583b7b1a90e69ae9190890c6938a900617fb4a85265ad0ad2838"
+    },
+    "1426824": {
+      "action": "indexed",
+      "reason": "Terlipressin 與 nitroglycerin 已收載。",
+      "next_step": "僅在出現更正或新終點時重開。",
+      "search": "s86-gly",
+      "abstract_sha256": "9f22e18d1897af88b9816e9f3c248363c854dc9632c441de39241cfe94331964"
+    },
+    "1437767": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "t05-znp",
+      "abstract_sha256": "94765a954fedc890d2971fe3f72b68af4378ad3917bff76f3ffddabbadafab1c"
+    },
+    "14469991": {
+      "action": "retrieve",
+      "reason": "原檢索沒有摘要，題名不足以確認共同暴露或人體對照。",
+      "next_step": "查原刊方法、藥物身分、組別及時間軸。",
+      "search": "t11-neo",
+      "abstract_sha256": null
+    },
+    "14473547": {
+      "action": "retrieve",
+      "reason": "原檢索沒有摘要，題名不足以確認共同暴露或人體對照。",
+      "next_step": "查原刊方法、藥物身分、組別及時間軸。",
+      "search": "s82-thia",
+      "abstract_sha256": null
+    },
+    "1492579": {
+      "action": "context",
+      "reason": "鼻用 progesterone 的載體比較，dimethicone 和杏仁油同步更換。",
+      "next_step": "核實載體及是否有相同基質的對照。",
+      "search": "t05-dimb",
+      "abstract_sha256": "2be1575fe3deaf2e3ad49c6097b19e6a87e1fc22a1cbe751648cc77ccfe6a8b3"
+    },
+    "1501354": {
+      "action": "context",
+      "reason": "生物標記、營養狀態、攝取或分布，未證實命中詞代表兩項治療。",
+      "next_step": "區分檢測物及給藥，核實實際合用紀錄。",
+      "search": "s82-thia",
+      "abstract_sha256": "af963cc26cbdae9c004965790581e13f9d534de4dce064559e16159abc61c80f"
+    },
+    "15230343": {
+      "action": "evaluate",
+      "reason": "30 人三期交叉，clodronate 加或不加 lidocaine 與另一製劑比較，尿排泄和疼痛方向不同。",
+      "next_step": "分開核對 48 小時尿排泄與局部疼痛，保留製劑條件。",
+      "search": "s82-clod",
+      "abstract_sha256": "a13ffd023fd5f26dd26e8a5b7aae4c8f4f95ff65a0494a43dbabb03a6f23d43a"
+    },
+    "15583936": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "s94-len2",
+      "abstract_sha256": "82e0af76a370d7791e0a244db62bba0216ed35fc6676e350821a18245f7d7dc3"
+    },
+    "16414601": {
+      "action": "context",
+      "reason": "非人體療效比較，或著重分析方法、製劑性質，不能據此指派人體配對效應。",
+      "next_step": "另查人體合用前後的暴露或反應。",
+      "search": "t05-riboa",
+      "abstract_sha256": "6ab77458f3f7abb41a14d5a85b3cba514f142cfb8a930dc3aea1378f085ecaa5"
+    },
+    "16479177": {
+      "action": "methods",
+      "reason": "兩組各 17 人，先單項後兩項，各三週，順序和期間效應未分開。",
+      "next_step": "核更正內容、同期對照及個別期 homocysteine。",
+      "search": "t13-vit",
+      "abstract_sha256": "4db0a6556e4b862f6982d58109ddccb9e9e80606dee4831444fe26718af2aab3"
+    },
+    "16854755": {
+      "action": "methods",
+      "reason": "Clindamycin 的 Cmax 與 AUC 低 30–50%，同時改變基劑及鋅，水合型未核實。",
+      "next_step": "核對相同基劑和鋅鹽，勿直接映射二水合物。",
+      "search": "s44-clinda-abs",
+      "abstract_sha256": "994c6591b5ca91c60e736e4f9b10cc876571ab4fb34a2cdc0440557dd29d802c"
+    },
+    "16951690": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "s96-fil",
+      "abstract_sha256": "3922cf8075ed38c59e9129d8d66a0d8f81e7c09b4b51ac395fa447b966d5abae"
+    },
+    "17309451": {
+      "action": "separate",
+      "reason": "73 人組 clindamycin phosphate 加 benzoyl peroxide，75 人組 erythromycin 加 zinc acetate。新詞配對跨組。",
+      "next_step": "另查 clindamycin 與該鋅鹽同組暴露，核水合型。",
+      "search": "s44-clinda-bpo",
+      "abstract_sha256": "304a618a9e3312ebf811fb739df82ce16c3329050093e0d033f4a52f4c4b9b55"
+    },
+    "17425952": {
+      "action": "context",
+      "reason": "多營養素配方或飲食差異，未分離 riboflavin 與單一夥伴的作用。",
+      "next_step": "尋找其餘成分相同的拆方比較。",
+      "search": "t13-vit",
+      "abstract_sha256": "34e5da6c2c6cf05166145d4d3b2de80d459e42fe55abe270db43ae6a6a748ef2"
+    },
+    "1752115": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "t03-betapk",
+      "abstract_sha256": "e2144473e69eff9f02fc8bf9f61e5ef171c53da349d4bae8eb2ec2ea410251a1"
+    },
+    "1755703": {
+      "action": "context",
+      "reason": "非人體療效比較，或著重分析方法、製劑性質，不能據此指派人體配對效應。",
+      "next_step": "另查人體合用前後的暴露或反應。",
+      "search": "s82-thia",
+      "abstract_sha256": "e5fb90970067aabee9883c32dcf8739b336a5f0bc10772224f73f95a76d56eee"
+    },
+    "1805138": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "s92-cef",
+      "abstract_sha256": "2c68d85de1191dcefd6cd5dcfdfd55122ead7783371e888c98e17c082c8b6dfd"
+    },
+    "18112126": {
+      "action": "retrieve",
+      "reason": "原檢索沒有摘要，題名不足以確認共同暴露或人體對照。",
+      "next_step": "查原刊方法、藥物身分、組別及時間軸。",
+      "search": "s94-quin2",
+      "abstract_sha256": null
+    },
+    "18377693": {
+      "action": "context",
+      "reason": "多營養素配方或飲食差異，未分離 riboflavin 與單一夥伴的作用。",
+      "next_step": "尋找其餘成分相同的拆方比較。",
+      "search": "t13-vit",
+      "abstract_sha256": "7b2757dadba066ee26e0569251c4d5d5285085c912839eb14014a3edaff8c427"
+    },
+    "18806105": {
+      "action": "evaluate",
+      "reason": "366 名孕婦同用鐵與葉酸，隨機分四組評估 retinol 和 riboflavin。",
+      "next_step": "核實各組 Hb，區分相對背景的效果和交互作用檢定。",
+      "search": "t13-vit",
+      "abstract_sha256": "ea898e4fd575d5e79768e7658f59ffc2e2b2fdeaac1058903fe6e14709739b91"
+    },
+    "19473601": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "t03-betapk",
+      "abstract_sha256": "d7abecc0717f1744c7a2feade8b1f4191928ffd640e1fe54759c3a2e6162a709"
+    },
+    "1962651": {
+      "action": "methods",
+      "reason": "透析清除及 heparin 需求各九人，四人重疊。七人需求增加，平均 24.3% 的分母不清，urea 為測量項。",
+      "next_step": "核原表及抗凝調整規則，不合併人數或推算機制。",
+      "search": "t03-betapk",
+      "abstract_sha256": "1b5439bb17a78f0c2092d9e649468b18468cec79821887d8867351c62ffb14be"
+    },
+    "2109729": {
+      "action": "methods",
+      "reason": "合用 nitroglycerin 的療程與其他治療策略比較，缺各單方共同對照。",
+      "next_step": "核實給藥途徑與時間，避免從整體止血策略推導藥理作用。",
+      "search": "s94-gly3",
+      "abstract_sha256": "90f27476b5f885ed6acd4cecc55e958b05dc5ad664ae886cee0644dc414c2f1d"
+    },
+    "2175662": {
+      "action": "methods",
+      "reason": "療程追蹤或非隨機資料，未核實兩個單方加合用的隨機比較。",
+      "next_step": "查分派方式、共用背景、停換藥時間和各組分母。",
+      "search": "t13-dpen",
+      "abstract_sha256": "2636d9726bee33963438ae8f317573a158c0d94c6b435acc629f028b66b0a392"
+    },
+    "21930831": {
+      "action": "context",
+      "reason": "綜述、意見或總體治療資料未隔離候選夥伴。",
+      "next_step": "回溯各試驗原文及暴露組。",
+      "search": "t03-betapk",
+      "abstract_sha256": "67974de06191fe5455027205607eb02b21dab4f2aea541775f76cd012c6e78da"
+    },
+    "22012825": {
+      "action": "context",
+      "reason": "生物標記、營養狀態、攝取或分布，未證實命中詞代表兩項治療。",
+      "next_step": "區分檢測物及給藥，核實實際合用紀錄。",
+      "search": "t03-betapk",
+      "abstract_sha256": "e6a98929df53d6b1a5b276330a4f86637f07abda2ec7bf0e598be14181a40d9c"
+    },
+    "23348859": {
+      "action": "context",
+      "reason": "非人體療效比較，或著重分析方法、製劑性質，不能據此指派人體配對效應。",
+      "next_step": "另查人體合用前後的暴露或反應。",
+      "search": "s94-proq",
+      "abstract_sha256": "e0c6b8cf1fa37b5344ee15277d04f5db6b9856905526f568a989528bf1fb51a3"
+    },
+    "23357844": {
+      "action": "context",
+      "reason": "兩種劑量都含 1% lidocaine，沒有撤除局麻藥。",
+      "next_step": "回查 15230343 的對照。",
+      "search": "s82-clod",
+      "abstract_sha256": "61a99882c4a459408eadb9db5b7fdc4a46e93d0e1f57e6a4d58f0862e1dbc9f6"
+    },
+    "2344882": {
+      "action": "methods",
+      "reason": "未見單用 ascorbic acid 的比較臂。",
+      "next_step": "核實營養背景與各分組反應。",
+      "search": "t13-vit",
+      "abstract_sha256": "ef9da531c4d8c4dab69b4960374efa1a519352b003f604a5ecd9b4202137f5fa"
+    },
+    "23611684": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "s92-filgr2",
+      "abstract_sha256": "59a2f9864d097c0fc509c2e61ee5f3e1cffb948fe9ddb99501456d411d424cfe"
+    },
+    "23847411": {
+      "action": "context",
+      "reason": "綜述、意見或總體治療資料未隔離候選夥伴。",
+      "next_step": "回溯各試驗原文及暴露組。",
+      "search": "t03-betapk",
+      "abstract_sha256": "144c26bdbc2f332c61e4d90064ce98c1dad1c1a0f312aeb77f7532107873db4e"
+    },
+    "24722996": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "s96-fil",
+      "abstract_sha256": "458add95cdfbe7e1173285c2d3d09d940e740ae7882de9dd33c8fc6c182c814f"
+    },
+    "25371286": {
+      "action": "retrieve",
+      "reason": "原檢索沒有摘要，題名不足以確認共同暴露或人體對照。",
+      "next_step": "查原刊方法、藥物身分、組別及時間軸。",
+      "search": "s96-fil",
+      "abstract_sha256": null
+    },
+    "25439694": {
+      "action": "context",
+      "reason": "綜述、意見或總體治療資料未隔離候選夥伴。",
+      "next_step": "回溯各試驗原文及暴露組。",
+      "search": "s94-rad",
+      "abstract_sha256": "8f4819c204c9dc3c4b329e88f39a2c0dcfafeb7e9d3f0975d482fc9602f56eb2"
+    },
+    "25582578": {
+      "action": "methods",
+      "reason": "120 人隨機加用 diosmectite 或安慰劑，均使用 mesalazine，沒有單用吸附劑臂。PMC4301466 結果段八週緩解 41 對 30 人，26 週 38 對 26 人，不能視為藥動學研究。",
+      "next_step": "核查分時給藥和各期緩解率，另找單用雙方或直接吸收試驗。",
+      "search": "s92-dio",
+      "abstract_sha256": "9316938aed9a91268532bea4ac33943b02c282c42aa3b91002f7acc6c239dfe3"
+    },
+    "2562789": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "s92-cef",
+      "abstract_sha256": "52a176fdf0a0e79016f0e20495c3477964822540a2a33437a15c640d8cfc0e32"
+    },
+    "26022669": {
+      "action": "context",
+      "reason": "綜述、意見或總體治療資料未隔離候選夥伴。",
+      "next_step": "回溯各試驗原文及暴露組。",
+      "search": "s94-rad",
+      "abstract_sha256": "75a73c80dac7b5c5278b8a3d91d8e67b10c0bbf2d8c1ad75819e900c147f4fde"
+    },
+    "27889883": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "t15-bh",
+      "abstract_sha256": "bfb638dbcd17fcdb3edacc03f0a6bd51f7dc8aa1b47137db27b855435474fb1d"
+    },
+    "28445845": {
+      "action": "context",
+      "reason": "非人體療效比較，或著重分析方法、製劑性質，不能據此指派人體配對效應。",
+      "next_step": "另查人體合用前後的暴露或反應。",
+      "search": "s94-sme",
+      "abstract_sha256": "908cee2d4ff418dd4a93205fd3ca5d33c7ad42de8a99fb4541f893a013955923"
+    },
+    "29196208": {
+      "action": "methods",
+      "reason": "療程追蹤或非隨機資料，未核實兩個單方加合用的隨機比較。",
+      "next_step": "查分派方式、共用背景、停換藥時間和各組分母。",
+      "search": "s94-rad",
+      "abstract_sha256": "aeeffce4a37618df3cd217a8e336834d8052833387b01f25fabd4e04bc120747"
+    },
+    "2930611": {
+      "action": "context",
+      "reason": "多營養素配方或飲食差異，未分離 riboflavin 與單一夥伴的作用。",
+      "next_step": "尋找其餘成分相同的拆方比較。",
+      "search": "t05-riboa",
+      "abstract_sha256": "fd6469308bda8fc35ebb8c23f29fb3b3b595a18a8ef31dc8f1b5d140e3b32bc9"
+    },
+    "29951455": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "s94-sul3",
+      "abstract_sha256": "32aadbd941de15c81137eced20ad66978f34146f7ad13b2911a74be4cc260ffb"
+    },
+    "31915511": {
+      "action": "context",
+      "reason": "多營養素配方或飲食差異，未分離 riboflavin 與單一夥伴的作用。",
+      "next_step": "尋找其餘成分相同的拆方比較。",
+      "search": "s90-th-human",
+      "abstract_sha256": "14c7d11cf7ed9f4997e800148e6b5be8fa92a86b3df093b9b6cbe78e05338944"
+    },
+    "32308515": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "t15-col",
+      "abstract_sha256": "aaa5b983019b60a194c1f585f46d12f335cf39145e1e6a6270bcb79b8c718254"
+    },
+    "32531925": {
+      "action": "context",
+      "reason": "非人體療效比較，或著重分析方法、製劑性質，不能據此指派人體配對效應。",
+      "next_step": "另查人體合用前後的暴露或反應。",
+      "search": "t05-ribob",
+      "abstract_sha256": "65234f456e6333d7ebf7f5749d311cbea78d4b32845d863565ab667d50778436"
+    },
+    "32830416": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "t05-cara",
+      "abstract_sha256": "07be6ee7c9d71d020fc48668586388e0f7661bb6e5bb2fcfd5b06e0ddb2c4edc"
+    },
+    "3300834": {
+      "action": "methods",
+      "reason": "72 人類風濕關節炎追蹤一年，兩藥及合用皆有，未核實隨機分派。",
+      "next_step": "核對 chloroquine sulphate 及 D-penicillamine 的分派與退出。",
+      "search": "s88-pen",
+      "abstract_sha256": "debc8b3c1449e51cb212338ad0bd4114ae36953946a2707ce9d76ef09a15bf7b"
+    },
+    "3337169": {
+      "action": "context",
+      "reason": "生物標記、營養狀態、攝取或分布，未證實命中詞代表兩項治療。",
+      "next_step": "區分檢測物及給藥，核實實際合用紀錄。",
+      "search": "t01-antother",
+      "abstract_sha256": "eb2b3ab41da2bee69e33074fd81c8c4cb5aa05600f9444705e793c3f999160d3"
+    },
+    "33773258": {
+      "action": "context",
+      "reason": "非人體療效比較，或著重分析方法、製劑性質，不能據此指派人體配對效應。",
+      "next_step": "另查人體合用前後的暴露或反應。",
+      "search": "s82-thia",
+      "abstract_sha256": "5010bed0476bd9c1fe6dcf0167bec8d10ef33aacfba07193278f313bc1f663a0"
+    },
+    "34006901": {
+      "action": "context",
+      "reason": "生物標記、營養狀態、攝取或分布，未證實命中詞代表兩項治療。",
+      "next_step": "區分檢測物及給藥，核實實際合用紀錄。",
+      "search": "s90-th-human",
+      "abstract_sha256": "662df0972e1c647fb40ac96b6d4a0405b2287d585d6bf76c1aa064315c554cab"
+    },
+    "35534778": {
+      "action": "context",
+      "reason": "多營養素配方或飲食差異，未分離 riboflavin 與單一夥伴的作用。",
+      "next_step": "尋找其餘成分相同的拆方比較。",
+      "search": "s82-thia",
+      "abstract_sha256": "c0bde461a3ef2b053335581eadc022e45898c252d5acc4c47ee1dfe5fb738669"
+    },
+    "36047917": {
+      "action": "context",
+      "reason": "生物標記、營養狀態、攝取或分布，未證實命中詞代表兩項治療。",
+      "next_step": "區分檢測物及給藥，核實實際合用紀錄。",
+      "search": "s82-thia",
+      "abstract_sha256": "7c1bedceb6985c4548725cc3c95e6206630dd2651e34f4a7f7294f5e7f34b111"
+    },
+    "37880581": {
+      "action": "context",
+      "reason": "生物標記、營養狀態、攝取或分布，未證實命中詞代表兩項治療。",
+      "next_step": "區分檢測物及給藥，核實實際合用紀錄。",
+      "search": "s82-thia",
+      "abstract_sha256": "770497b3789e5624a0530573c7c5c9b6876221ddb63b50861a724dabc9809dec"
+    },
+    "38090449": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "t05-broma",
+      "abstract_sha256": "b1f69f4d1e60340754bfc2011da77f77a015fe1f0b458a922b7304368a437062"
+    },
+    "38597672": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "s92-cef",
+      "abstract_sha256": "a6e06beef622f045b011b94adb15e58474fedad4d7e3d2722410ca1208624021"
+    },
+    "38757240": {
+      "action": "context",
+      "reason": "非人體療效比較，或著重分析方法、製劑性質，不能據此指派人體配對效應。",
+      "next_step": "另查人體合用前後的暴露或反應。",
+      "search": "t13-dpen",
+      "abstract_sha256": "80def5a5bf5e3eacc4d272055132843bfd7972ee1e173db39697fb06f12eb186"
+    },
+    "38841803": {
+      "action": "context",
+      "reason": "非人體療效比較，或著重分析方法、製劑性質，不能據此指派人體配對效應。",
+      "next_step": "另查人體合用前後的暴露或反應。",
+      "search": "t05-riboa",
+      "abstract_sha256": "070e7435d511cd7580ebe24805734b9052e536c3a43b9963fad8704d53421904"
+    },
+    "39830519": {
+      "action": "context",
+      "reason": "非人體療效比較，或著重分析方法、製劑性質，不能據此指派人體配對效應。",
+      "next_step": "另查人體合用前後的暴露或反應。",
+      "search": "s94-fus",
+      "abstract_sha256": "d1fb5b4fefe7d32dd2231c1e9e0f20b6fdf02dc672d33d9423796e4dc3a04b53"
+    },
+    "39997722": {
+      "action": "context",
+      "reason": "非人體療效比較，或著重分析方法、製劑性質，不能據此指派人體配對效應。",
+      "next_step": "另查人體合用前後的暴露或反應。",
+      "search": "t05-ribob",
+      "abstract_sha256": "2aec0da9e4f993c592f359e0ee9c6570948d7c86b2ba0e09889f11b2eded0ca5"
+    },
+    "40276553": {
+      "action": "context",
+      "reason": "生物標記、營養狀態、攝取或分布，未證實命中詞代表兩項治療。",
+      "next_step": "區分檢測物及給藥，核實實際合用紀錄。",
+      "search": "t05-riboa",
+      "abstract_sha256": "0505dcb62d44dae4dd24bc7b205b7a4a2253edf1ac8a5abf33e57086ee0bc00a"
+    },
+    "41094697": {
+      "action": "context",
+      "reason": "生物標記、營養狀態、攝取或分布，未證實命中詞代表兩項治療。",
+      "next_step": "區分檢測物及給藥，核實實際合用紀錄。",
+      "search": "s92-th2",
+      "abstract_sha256": "b6aa1b48cf27b7f0d7f2a7de48febf399cbd24827d38bc0a643f4be0cc49057c"
+    },
+    "41218393": {
+      "action": "context",
+      "reason": "非人體療效比較，或著重分析方法、製劑性質，不能據此指派人體配對效應。",
+      "next_step": "另查人體合用前後的暴露或反應。",
+      "search": "t05-ribob",
+      "abstract_sha256": "c0992ab11b6fd499b71503448e1e20ac4e71840c7a1def24d5a24bb75544cd89"
+    },
+    "41313045": {
+      "action": "retrieve",
+      "reason": "無摘要，題名為 PEACE-3 通俗摘要。",
+      "next_step": "回到試驗原報告比對組別，排除重複分析。",
+      "search": "t15-bone",
+      "abstract_sha256": null
+    },
+    "42016079": {
+      "action": "context",
+      "reason": "綜述、意見或總體治療資料未隔離候選夥伴。",
+      "next_step": "回溯各試驗原文及暴露組。",
+      "search": "t05-riboa",
+      "abstract_sha256": "c30288817f17d53697cdf8d108ffb075cefeb1a09eb5e012aeffefdff18b9212"
+    },
+    "42030351": {
+      "action": "context",
+      "reason": "生物標記、營養狀態、攝取或分布，未證實命中詞代表兩項治療。",
+      "next_step": "區分檢測物及給藥，核實實際合用紀錄。",
+      "search": "s82-thia",
+      "abstract_sha256": "57e333c6ed1016067db938414c107c1e5b3701cc68993546729f7e60cbb3eeec"
+    },
+    "42544862": {
+      "action": "methods",
+      "reason": "療程追蹤或非隨機資料，未核實兩個單方加合用的隨機比較。",
+      "next_step": "查分派方式、共用背景、停換藥時間和各組分母。",
+      "search": "s94-rad",
+      "abstract_sha256": "f701ba5ff9378106eb838a429363d8c67e050a0e3fb610799793af3df38864df"
+    },
+    "42555489": {
+      "action": "methods",
+      "reason": "療程追蹤或非隨機資料，未核實兩個單方加合用的隨機比較。",
+      "next_step": "查分派方式、共用背景、停換藥時間和各組分母。",
+      "search": "s94-rad",
+      "abstract_sha256": "ca8cb554502748d7055defa1541e6e16fcd9e22a015ee0bb1c67b3d3d40aaeff"
+    },
+    "42572117": {
+      "action": "context",
+      "reason": "非人體療效比較，或著重分析方法、製劑性質，不能據此指派人體配對效應。",
+      "next_step": "另查人體合用前後的暴露或反應。",
+      "search": "s94-cef",
+      "abstract_sha256": "5720ae10889a9c45f50141fcf3aea23933ad87c9885f8a9644698a9f5f23dbad"
+    },
+    "43192167": {
+      "action": "context",
+      "reason": "非人體療效比較，或著重分析方法、製劑性質，不能據此指派人體配對效應。",
+      "next_step": "另查人體合用前後的暴露或反應。",
+      "search": "s94-clod",
+      "abstract_sha256": "472f7bdc205768eecfe673cf3987fbdf007d32249a2d9cdda87d9e2fb3a60500"
+    },
+    "4479696": {
+      "action": "retrieve",
+      "reason": "原檢索沒有摘要，題名不足以確認共同暴露或人體對照。",
+      "next_step": "查原刊方法、藥物身分、組別及時間軸。",
+      "search": "s92-co",
+      "abstract_sha256": null
+    },
+    "461366": {
+      "action": "methods",
+      "reason": "療程追蹤或非隨機資料，未核實兩個單方加合用的隨機比較。",
+      "next_step": "查分派方式、共用背景、停換藥時間和各組分母。",
+      "search": "s88-pen",
+      "abstract_sha256": "aa21c2d0c96c6a426b28d2bdc1361171da10c4bd7eb3ceaacfebde053f793d5c"
+    },
+    "476073": {
+      "action": "context",
+      "reason": "非人體療效比較，或著重分析方法、製劑性質，不能據此指派人體配對效應。",
+      "next_step": "另查人體合用前後的暴露或反應。",
+      "search": "t05-riboa",
+      "abstract_sha256": "432265f9a974437dc5e06bc0bc60b62db702ef57468cd18b876a17d10f8e8130"
+    },
+    "5460772": {
+      "action": "retrieve",
+      "reason": "原檢索沒有摘要，題名不足以確認共同暴露或人體對照。",
+      "next_step": "查原刊方法、藥物身分、組別及時間軸。",
+      "search": "t13-pen2",
+      "abstract_sha256": null
+    },
+    "5715896": {
+      "action": "retrieve",
+      "reason": "原檢索沒有摘要，題名不足以確認共同暴露或人體對照。",
+      "next_step": "查原刊方法、藥物身分、組別及時間軸。",
+      "search": "s82-thia",
+      "abstract_sha256": null
+    },
+    "7424809": {
+      "action": "context",
+      "reason": "多營養素配方或飲食差異，未分離 riboflavin 與單一夥伴的作用。",
+      "next_step": "尋找其餘成分相同的拆方比較。",
+      "search": "t13-vit",
+      "abstract_sha256": "0b4544024ab53b8387f0f563b6d41eef1bacbc723040bd5eb3fa6df1ed466656"
+    },
+    "8006401": {
+      "action": "methods",
+      "reason": "合用 nitroglycerin 的療程與其他治療策略比較，缺各單方共同對照。",
+      "next_step": "核實給藥途徑與時間，避免從整體止血策略推導藥理作用。",
+      "search": "s94-gly3",
+      "abstract_sha256": "63ff27a7811bf6ae0b49e8959cff7bb1c247151e123357220a62e5f1162b89dd"
+    },
+    "8076": {
+      "action": "context",
+      "reason": "非人體療效比較，或著重分析方法、製劑性質，不能據此指派人體配對效應。",
+      "next_step": "另查人體合用前後的暴露或反應。",
+      "search": "s82-thia",
+      "abstract_sha256": "3f2dd630d7da415121fcda38007b4eb1afb099b1847ef8d97302df25de3138d4"
+    },
+    "8111604": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "s94-proq",
+      "abstract_sha256": "7a71eb2bf7c8171acda4d566c5fc0187cca8d030ae7ab7bb1328e78db2e792e4"
+    },
+    "8325622": {
+      "action": "methods",
+      "reason": "合用 nitroglycerin 的療程與其他治療策略比較，缺各單方共同對照。",
+      "next_step": "核實給藥途徑與時間，避免從整體止血策略推導藥理作用。",
+      "search": "s94-gly3",
+      "abstract_sha256": "5e11a1d51d45721e6242710613447117b61a008c1dd1e6961e73dc61c899bad1"
+    },
+    "848940": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "s92-cef",
+      "abstract_sha256": "36dd32aafd6ce0786df389926f783fdc73a987ae6b6b95e10ed7e79d9b608984"
+    },
+    "8708883": {
+      "action": "context",
+      "reason": "生物標記、營養狀態、攝取或分布，未證實命中詞代表兩項治療。",
+      "next_step": "區分檢測物及給藥，核實實際合用紀錄。",
+      "search": "s90-th-human",
+      "abstract_sha256": "476c4668b03dc2e2524b5328354fce45cab02a0d3f4a4b26094a11b1b307b3e0"
+    },
+    "8743403": {
+      "action": "separate",
+      "reason": "比較製劑、頻次或不同治療，未核實目標配對合用與可歸因的對照。",
+      "next_step": "重查用藥表，區分同一時段合用、換藥及平行組。",
+      "search": "s92-cef",
+      "abstract_sha256": "ce7cfe0762d031b1316971146399c8e2ea682fe8a9fc4b738cd5c1c940d93089"
+    },
+    "9726738": {
+      "action": "methods",
+      "reason": "療程追蹤或非隨機資料，未核實兩個單方加合用的隨機比較。",
+      "next_step": "查分派方式、共用背景、停換藥時間和各組分母。",
+      "search": "s88-pen",
+      "abstract_sha256": "4abb721eea6cff70dfd06f8b9bc248aaeb0fb02e607d720314668f468f64164e"
+    },
+    "9949235": {
+      "action": "methods",
+      "reason": "療程追蹤或非隨機資料，未核實兩個單方加合用的隨機比較。",
+      "next_step": "查分派方式、共用背景、停換藥時間和各組分母。",
+      "search": "t13-pen2",
+      "abstract_sha256": "8e4a6a917ebae5bc3d85ff1bd9c59b2c4e034191d28884d0db7f6fa2a546daa8"
+    }
+  }
+}

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Replay 97 screening decisions](docs/atc3.md#t17-review). Track separate treatment arms, missing abstracts and full-text access separately. Two reports advanced to evidence review.
+
 [Compare archived search-term recoveries](docs/atc3.md#t16-delta). Prioritize 97 of 160 reports for another look. One unchanged abstract acquired a new candidate partner when the vocabulary changed.
 
 [Review the remaining 152 slots](docs/atc3.md#t16). The current set of literal partner terms falls short even if every lead qualifies. A separate pass over archived search terms returns 160 reports for 23 slots. All require review.

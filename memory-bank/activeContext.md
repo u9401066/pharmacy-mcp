@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t17 review
+
+[接續 97 篇初篩](../docs/atc3.md#t17-review)。t15b 仍為計分基線，優先核實 clodronate 水合型及 riboflavin 代表品。另查 1962651 的 heparin 分母，urea 是量測項。
+
 ## 2027-01-01 t16 delta
 
 [160 篇中先看 97 篇](../docs/atc3.md#t16-delta)。下一批由 t16-term-delta 取回 searches，先核對 1962651 的 heparin 需求及 34 篇 riboflavin 線索。17309451 是分組比較。由 t16-screen 及 t15b 接續，證據下一版 2027.1.1.63。307/459，仍差 107 席。

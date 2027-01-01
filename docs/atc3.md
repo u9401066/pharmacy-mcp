@@ -3351,3 +3351,15 @@ python scripts/atc3_term_delta.py "$d/s65-terms.json" "$d/t16-terms.json"
 160 篇中有 96 篇新進這份回查清單，一篇既有文獻因配對改變而重開。其餘 63 篇的題名、摘要雜湊及候選相同，即使命中不同檢索頁也不重排，減少 39.4% 的本輪待讀筆數。這個比例只衡量候選量，未量測工時或 token。待讀的 97 篇含 34 篇 riboflavin 線索。前批另有 144 篇移出此範圍，不能推定已解決。若原文版本與候選同時改變，先核實來源。
 
 [17309451](https://pubmed.ncbi.nlm.nih.gov/17309451/) 新出現 clindamycin 與 zinc acetate 的詞彙配對。摘要的 73 人組用 clindamycin phosphate 加 benzoyl peroxide，75 人組用 erythromycin 加 zinc acetate。即使摘要未改，也必須重新判讀新配對，不能把這兩組合併為共同給藥。
+
+## t17-review
+
+[逐篇判讀](architecture/atc3/t17-review.json)將 97 篇增量連回[原檢索頁](architecture/atc3/t17-archive.json)。兩篇進入證據判讀，18 篇需查方法，十篇缺摘要，24 篇須區分治療組或時序，42 篇屬背景資料，一篇已收錄。這些是人工初篩決定，不計入 459 席。從根目錄用本機收件重播，缺判讀、來源異動、前置攔截或不同基線都會停止。重播確認資料對應，醫學解讀仍須覆核。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_term_review.py "$d/t16-term-delta.json" "$d/t17-archive-preflight.json" \
+  "$d/t17-review.json" "$PHARMACY_ATC3_CAPTURE_DIR"
+```
+
+14 次全文請求中七次只有存取提示，六次無正文。唯一可讀片段為 [25582578](https://pubmed.ncbi.nlm.nih.gov/25582578/)，兩組各 60 人均用 mesalazine。另給 diosmectite 或安慰劑，八週緩解人數 41 對 30，26 週為 38 對 26。這個設計缺少單用 diosmectite 組，無法由緩解人數判定吸收機制。另見 [1962651](https://pubmed.ncbi.nlm.nih.gov/1962651/)，兩組各九人有四人重疊，七人 heparin 需求上升，平均增幅 24.3% 的分母待查。
