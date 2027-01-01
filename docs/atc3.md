@@ -2437,3 +2437,17 @@ uv run python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-s70b.json" "$d
 [C01E-2 核對紀錄](architecture/atc3/s73-ivabradine.json)保留三地文件與三次擴展取文結果。[台灣第 1、7 節](https://mcp.fda.gov.tw/exportpdf/衛部藥輸字第026097號)列 5 mg 對應 5.390 mg 鹽酸鹽。[EMA 科學審查](https://www.ema.europa.eu/en/documents/scientific-discussion/procoralan-epar-scientific-discussion_en.pdf)第 5 頁說明研發期間使用多種配方。三篇研究都還缺試驗製劑證明，不能從成分或相似結果補推鹽型。
 
 [美國審查 PDF](https://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/206143Orig1s000ClinPharmR.pdf)第 30–33 頁與核准函申請號一致，目錄回傳 404。Ketoconazole 合用時母藥 AUC 至無窮為 7.7 倍，峰值 3.6 倍。不可移用到 josamycin。Diltiazem 的母藥峰值比為 2.5，EMA 第 18 頁合述兩種中度抑制劑的健康組範圍為 1.9–2.4，另列病人組約三倍。保留族群、點估計與範圍差異，未確認相同試驗或同一分析集。台灣仿單對四種抑制劑均列禁止併用，不能用研究均值自行推算劑量。
+
+## s73b
+
+沿用 s73 預檢的公開研究收件。[新藥對](../src/pharmacy_mcp/data/ddi_batches/20270101-s73a.json)及[另一給藥順序](../src/pharmacy_mcp/data/ddi_batches/20270101-s73b.json)共六篇、九對、十筆觀察。於共用查詢指定 `intent="interaction"`，以第一欄的藥名和夥伴查詢。每對可反查。這些原始研究支持成分層觀察，還不能確認 C01E-2 或 M03A-2 的鹽型。
+
+|成分與夥伴|原始研究|可核對的差異與限制|
+|---|---|---|
+|ivabradine 與 omeprazole、lansoprazole|[16988209](https://pubmed.ncbi.nlm.nih.gov/16988209/)|交叉試驗共用單藥參照，未見顯著差異。保留 AUC 原數字，不修補摘要單位。|
+|ivabradine 與 carbamazepine、phenytoin|[21366652](https://pubmed.ncbi.nlm.nih.gov/21366652/)、[22765768](https://pubmed.ncbi.nlm.nih.gov/22765768/)|前處理分別為 15、5 日。AUC 至無窮分別從 52.49 降至 10.33、62.3 降至 19.2 ng·h/mL。|
+|cisatracurium 與 atracurium、mivacurium、vecuronium、rocuronium|[9849281](https://pubmed.ncbi.nlm.nih.gov/9849281/)|180 人為整體研究人數。等效線分析對第一種為相加，其餘三種為協同。以 `joint_response` 表示共同效應，`isobole` 記錄判讀。單藥 ED50 與 ED95 不可當作合用劑量。|
+|cisatracurium 與 rocuronium|[14693597](https://pubmed.ncbi.nlm.nih.gov/14693597/)|另一試驗 60 人，先用 rocuronium，再用 cisatracurium。前兩次維持阻斷時間延長，分列為 `different_regimen`。|
+|cisatracurium 與 magnesium sulfate|[22778886 原文](https://pmc.ncbi.nlm.nih.gov/articles/PMC3384788/)|Results 第 1–3 段列 48 人，起效中位數 101.5 對 150 秒。摘要列 0.15 mg/kg，方法段列 1.5 mg/kg。兩者差十倍，依未解訊號停止劑量推論。|
+
+[前後差異](architecture/audits/ddi-20270101-s73b.json)與[後續查核](architecture/audits/ddi-20270101-actions-s73b.json)保留劑量衝突。[出版狀態](architecture/atc3/s73b-status.json)涵蓋 1,093 篇。未增加搜尋或[新閱讀方向](architecture/atc3/reading-changes-s73b.json)。[原分母](architecture/atc3/progress-114-s73b.json)仍有 306 席至少一個直接夥伴，289 席至少三個，高風險清單另計 10/10。[170 席仍待補](architecture/atc3/triage-114-s73b.json)。

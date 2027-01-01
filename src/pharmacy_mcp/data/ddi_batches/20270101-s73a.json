@@ -1,0 +1,582 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s73a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s58-iva-antacids": {
+      "query": "(ivabradine[tiab] OR S16257[tiab] OR S-16257[tiab]) AND (lansoprazole[tiab] OR antacids[tiab] OR phenytoin[tiab] OR ranitidine[tiab] OR sildenafil[tiab] OR lacidipine[tiab] OR nimodipine[tiab]) AND (AUC[tiab] OR CYP3A4[tiab] OR pharmacokinetic[tiab] OR pharmacokinetics[tiab] OR exposure[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "28083847",
+        "33648939",
+        "22765768",
+        "16988209"
+      ],
+      "total": 4,
+      "warnings": []
+    },
+    "s55-ivr-1": {
+      "query": "(ivabradine[tiab] OR Procoralan[tiab] OR Corlanor[tiab]) AND (diltiazem[tiab] OR verapamil[tiab] OR rifampicin[tiab] OR ketoconazole[tiab] OR carbamazepine[tiab]) AND (volunteers[tiab] OR exposure[tiab] OR pharmacokinetics[tiab] OR plasma[tiab] OR healthy[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "23647933",
+        "38415356",
+        "33033962",
+        "21366652",
+        "33283268"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s58-atr-roc": {
+      "query": "(cisatracurium[tiab]) AND (rocuronium[tiab] OR vecuronium[tiab] OR atracurium[tiab]) AND (sequence[tiab] OR sequential[tiab] OR synergism[tiab] OR synergistic[tiab] OR synergistically[tiab] OR isobolographic[tiab] OR isobologram[tiab] OR interaction[tiab] OR interactions[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "32855560",
+        "31974268",
+        "36138726",
+        "18633030",
+        "32192431",
+        "17525594",
+        "16931985",
+        "26648135",
+        "29517695",
+        "27482310",
+        "20045405",
+        "19417616",
+        "36093029",
+        "9849281",
+        "9706946",
+        "29121289",
+        "41112377",
+        "23372884",
+        "16752087",
+        "24785941",
+        "14693597",
+        "11605931",
+        "17413914",
+        "9821999",
+        "40959451",
+        "19266825",
+        "19466364",
+        "20880403",
+        "21802891",
+        "40156177"
+      ],
+      "total": 30,
+      "warnings": []
+    },
+    "s58-atr-mag": {
+      "query": "(cisatracurium[tiab]) AND (magnesium[tiab] OR lidocaine[tiab] OR dexmedetomidine[tiab] OR remifentanil[tiab] OR ketamine[tiab]) AND (randomized[tiab] OR onset[tiab] OR recovery[tiab] OR duration[tiab] OR placebo[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "41384106",
+        "18385265",
+        "33165879",
+        "31775418",
+        "32547872",
+        "32178568",
+        "34706302",
+        "31974268",
+        "26022912",
+        "29652752",
+        "31652351",
+        "32950829",
+        "22732720",
+        "31455295",
+        "10442969",
+        "31497524",
+        "32634642",
+        "30125948",
+        "36344924",
+        "16672093",
+        "16415310",
+        "36339775",
+        "35253564",
+        "31091576",
+        "24985057",
+        "16381256",
+        "22778886",
+        "36028870",
+        "31153360",
+        "22110882"
+      ],
+      "total": 121,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "16988209": {
+      "pmid": "16988209",
+      "title": "Lack of pharmacokinetic interaction between omeprazole or lansoprazole and ivabradine in healthy volunteers: an open-label, randomized, crossover, pharmacokinetic interaction clinical trial.",
+      "year": "2006",
+      "doi": "10.1177/0091270006291624",
+      "abstract_sha256": "a69405f02cc66aa1d73c5ab144e438b1a2e4e2697564ebef39afd7ff76ed24de"
+    },
+    "21366652": {
+      "pmid": "21366652",
+      "title": "Pharmacokinetic interaction between ivabradine and carbamazepine in healthy volunteers.",
+      "year": "2011",
+      "doi": "10.1111/j.1365-2710.2010.01170.x",
+      "abstract_sha256": "682e1ea3deb5f0fcecfcc54c6327f38752b9442eb50693a2f1e0a6400d314bdf"
+    },
+    "22765768": {
+      "pmid": "22765768",
+      "title": "Pharmacokinetic interaction between ivabradine and phenytoin in healthy subjects.",
+      "year": "2012",
+      "doi": "10.1007/BF03261904",
+      "abstract_sha256": "91996adee30bd519b937148ab92e99d78aeb9bfa759ed55893867aed09322c67"
+    },
+    "9849281": {
+      "pmid": "9849281",
+      "title": "Neuromuscular interaction between cisatracurium and mivacurium, atracurium, vecuronium or rocuronium administered in combination.",
+      "year": "1998",
+      "doi": "10.1046/j.1365-2044.1998.00492.x",
+      "abstract_sha256": "a9a69d14d7785418e5571b3d9e0aed619ce488386b9b29ecb08d972a60e8d311"
+    },
+    "22778886": {
+      "pmid": "22778886",
+      "title": "Effect of magnesium sulfate pretreatment on onset and recovery characteristics of cisatracurium.",
+      "year": "2012",
+      "doi": "10.4097/kjae.2012.62.6.518",
+      "abstract_sha256": "5d987d1dfc3f2fff746a9f8482b9856c8788a98093003155e4c392613c510f47",
+      "pmcid": "PMC3384788",
+      "xml_sha256": "75fb99e894bed955a691b834bac551d26f3625cb5e14773fa3eecb1abbd62f3b"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "omeprazole",
+        "ivabradine"
+      ],
+      "searches": [
+        "s58-iva-antacids"
+      ],
+      "findings": [
+        {
+          "pmid": "16988209",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ivabradine peak and AUC after five days of omeprazole",
+          "direction": "no_significant_change",
+          "observation": "健康志願者隨機交叉。單次 ivabradine 10 mg，比較單用與 omeprazole 40 mg 五日後再給藥。峰值 45.0 ± 36.6 對 42.7 ± 27.6 ng/mL（P＝0.98），AUC 128 ± 87 對 126 ± 63（P＝0.82）。原藥與 S18982 未見顯著差異。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "ivabradine_mg": 10.0,
+            "pretreatment_days": 5.0,
+            "partner_mg": 40.0,
+            "cmax_alone_ng_ml": 45.0,
+            "cmax_with_ng_ml": 42.7,
+            "cmax_p": 0.98,
+            "auc_alone_reported": 128.0,
+            "auc_with_reported": 126.0,
+            "auc_p": 0.82
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "lansoprazole",
+        "ivabradine"
+      ],
+      "searches": [
+        "s58-iva-antacids"
+      ],
+      "findings": [
+        {
+          "pmid": "16988209",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ivabradine peak and AUC after five days of lansoprazole",
+          "direction": "no_significant_change",
+          "observation": "健康志願者隨機交叉。單次 ivabradine 10 mg，比較單用與 lansoprazole 60 mg 五日後再給藥。峰值 45.0 ± 36.6 對 41.3 ± 29.4 ng/mL（P＝0.7），AUC 128 ± 87 對 123 ± 50（P＝0.73）。原藥與 S18982 未見顯著差異。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "ivabradine_mg": 10.0,
+            "pretreatment_days": 5.0,
+            "partner_mg": 60.0,
+            "cmax_alone_ng_ml": 45.0,
+            "cmax_with_ng_ml": 41.3,
+            "cmax_p": 0.7,
+            "auc_alone_reported": 128.0,
+            "auc_with_reported": 123.0,
+            "auc_p": 0.73
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "carbamazepine",
+        "ivabradine"
+      ],
+      "searches": [
+        "s55-ivr-1"
+      ],
+      "findings": [
+        {
+          "pmid": "21366652",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ivabradine peak and AUC to infinity after carbamazepine pretreatment",
+          "direction": "decreased",
+          "observation": "健康志願者兩期研究。單用 ivabradine 10 mg 與經 carbamazepine 400 mg 每日 1 次前處理 15 日後合用比較。峰值由 16.25 降至 3.69 ng/mL，AUC 至無窮由 52.49 降至 10.33 ng·h/mL，均達顯著差異。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "ivabradine_mg": 10.0,
+            "partner_mg": 400.0,
+            "per_day": 1.0,
+            "days": 15.0,
+            "sampling_hours": 12.0,
+            "cmax_alone_ng_ml": 16.25,
+            "cmax_with_ng_ml": 3.69,
+            "auc_inf_alone_ng_h_ml": 52.49,
+            "auc_inf_with_ng_h_ml": 10.33
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "phenytoin",
+        "ivabradine"
+      ],
+      "searches": [
+        "s58-iva-antacids"
+      ],
+      "findings": [
+        {
+          "pmid": "22765768",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "ivabradine peak and AUC to infinity after phenytoin pretreatment",
+          "direction": "decreased",
+          "observation": "健康志願者兩期研究。單用 ivabradine 10 mg 與經 phenytoin 150 mg 每日 2 次前處理 5 日後合用比較。峰值由 18.6 降至 6.5 ng/mL，AUC 至無窮由 62.3 降至 19.2 ng·h/mL，均達顯著差異。",
+          "pathways": [
+            "CYP3A4"
+          ],
+          "measurements": {
+            "ivabradine_mg": 10.0,
+            "partner_mg": 150.0,
+            "per_day": 2.0,
+            "days": 5.0,
+            "sampling_hours": 12.0,
+            "cmax_alone_ng_ml": 18.6,
+            "cmax_with_ng_ml": 6.5,
+            "auc_inf_alone_ng_h_ml": 62.3,
+            "auc_inf_with_ng_h_ml": 19.2,
+            "n": 18.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "mivacurium"
+      ],
+      "searches": [
+        "s58-atr-roc"
+      ],
+      "findings": [
+        {
+          "isobole": "synergistic",
+          "pmid": "9849281",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "neuromuscular block by isobolographic and fractional analyses with mivacurium",
+          "direction": "reported",
+          "observation": "研究共 180 位成人，依尺神經刺激的肌肉收縮反應建立劑量反應曲線。等效線與分數分析報告 cisatracurium 與 mivacurium 呈協同效應。單藥 ED50 依序為 40.9 與 49.8 μg/kg，單藥 ED95 為 57.6 與 91.8 μg/kg。",
+          "pathways": [],
+          "measurements": {
+            "trial_n": 180.0,
+            "cisatracurium_ed50_ug_kg": 40.9,
+            "partner_ed50_ug_kg": 49.8,
+            "cisatracurium_ed95_ug_kg": 57.6,
+            "partner_ed95_ug_kg": 91.8
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "atracurium"
+      ],
+      "searches": [
+        "s58-atr-roc"
+      ],
+      "findings": [
+        {
+          "isobole": "additive",
+          "pmid": "9849281",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "neuromuscular block by isobolographic and fractional analyses with atracurium",
+          "direction": "reported",
+          "observation": "研究共 180 位成人，依尺神經刺激的肌肉收縮反應建立劑量反應曲線。等效線與分數分析報告 cisatracurium 與 atracurium 呈相加效應。單藥 ED50 依序為 40.9 與 187.2 μg/kg，單藥 ED95 為 57.6 與 253.1 μg/kg。",
+          "pathways": [],
+          "measurements": {
+            "trial_n": 180.0,
+            "cisatracurium_ed50_ug_kg": 40.9,
+            "partner_ed50_ug_kg": 187.2,
+            "cisatracurium_ed95_ug_kg": 57.6,
+            "partner_ed95_ug_kg": 253.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "vecuronium"
+      ],
+      "searches": [
+        "s58-atr-roc"
+      ],
+      "findings": [
+        {
+          "isobole": "synergistic",
+          "pmid": "9849281",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "neuromuscular block by isobolographic and fractional analyses with vecuronium",
+          "direction": "reported",
+          "observation": "研究共 180 位成人，依尺神經刺激的肌肉收縮反應建立劑量反應曲線。等效線與分數分析報告 cisatracurium 與 vecuronium 呈協同效應。單藥 ED50 依序為 40.9 與 36.6 μg/kg，單藥 ED95 為 57.6 與 52.9 μg/kg。",
+          "pathways": [],
+          "measurements": {
+            "trial_n": 180.0,
+            "cisatracurium_ed50_ug_kg": 40.9,
+            "partner_ed50_ug_kg": 36.6,
+            "cisatracurium_ed95_ug_kg": 57.6,
+            "partner_ed95_ug_kg": 52.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "rocuronium"
+      ],
+      "searches": [
+        "s58-atr-roc"
+      ],
+      "findings": [
+        {
+          "isobole": "synergistic",
+          "pmid": "9849281",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "neuromuscular block by isobolographic and fractional analyses with rocuronium",
+          "direction": "reported",
+          "observation": "研究共 180 位成人，依尺神經刺激的肌肉收縮反應建立劑量反應曲線。等效線與分數分析報告 cisatracurium 與 rocuronium 呈協同效應。單藥 ED50 依序為 40.9 與 136.4 μg/kg，單藥 ED95 為 57.6 與 288.7 μg/kg。",
+          "pathways": [],
+          "measurements": {
+            "trial_n": 180.0,
+            "cisatracurium_ed50_ug_kg": 40.9,
+            "partner_ed50_ug_kg": 136.4,
+            "cisatracurium_ed95_ug_kg": 57.6,
+            "partner_ed95_ug_kg": 288.7
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "follow_up": {
+        "reason": "原文摘要與方法段不符。",
+        "next_step": "追勘誤、表一原圖及研究給藥紀錄。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "22778886": "摘要列 0.15 mg/kg，Materials and Methods 第 4、5 段列 1.5 mg/kg。"
+        },
+        "variables": [
+          "cisatracurium_dose",
+          "source_section"
+        ],
+        "uncertainty": "兩處劑量相差十倍。停止劑量推論，不能自行更改小數點。"
+      },
+      "pair": [
+        "magnesium sulfate",
+        "cisatracurium"
+      ],
+      "searches": [
+        "s58-atr-mag"
+      ],
+      "findings": [
+        {
+          "pmid": "22778886",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "onset and recovery after magnesium sulfate versus saline",
+          "direction": "mixed",
+          "observation": "48 人接受試驗處理。硫酸鎂組與生理食鹽水組起效時間中位數 101.5 與 150 秒，延遲時間 43.7 與 68.5 秒（P＜0.05）。恢復指標及臨床持續時間未見顯著差異。摘要與方法段的 cisatracurium 劑量相差十倍，未決。",
+          "pathways": [],
+          "measurements": {
+            "treated_n": 48.0,
+            "onset_median_seconds": 101.5,
+            "control_onset_median_seconds": 150.0,
+            "lag_median_seconds": 43.7,
+            "control_lag_median_seconds": 68.5
+          },
+          "locator": "Results / p[1-3]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "ivabradine",
+        "omeprazole"
+      ],
+      "pmid": "16988209",
+      "endpoint": "ivabradine peak and AUC after five days of omeprazole",
+      "locator": "abstract",
+      "source_sha256": "a69405f02cc66aa1d73c5ab144e438b1a2e4e2697564ebef39afd7ff76ed24de",
+      "index_drug": "ivabradine",
+      "measured_entity": "parent_and_metabolite",
+      "metabolite": "S18982",
+      "population": "開放第一期交叉試驗，兩個抑酸劑比較共用單藥參照。",
+      "limits": "摘要 AUC 單位缺時間維度或未列，僅保留原數字。未確認鹽型、研究錠劑或長期安全性。"
+    },
+    {
+      "pair": [
+        "ivabradine",
+        "lansoprazole"
+      ],
+      "pmid": "16988209",
+      "endpoint": "ivabradine peak and AUC after five days of lansoprazole",
+      "locator": "abstract",
+      "source_sha256": "a69405f02cc66aa1d73c5ab144e438b1a2e4e2697564ebef39afd7ff76ed24de",
+      "index_drug": "ivabradine",
+      "measured_entity": "parent_and_metabolite",
+      "metabolite": "S18982",
+      "population": "開放第一期交叉試驗，兩個抑酸劑比較共用單藥參照。",
+      "limits": "摘要 AUC 單位缺時間維度或未列，僅保留原數字。未確認鹽型、研究錠劑或長期安全性。"
+    },
+    {
+      "pair": [
+        "carbamazepine",
+        "ivabradine"
+      ],
+      "pmid": "21366652",
+      "endpoint": "ivabradine peak and AUC to infinity after carbamazepine pretreatment",
+      "locator": "abstract",
+      "source_sha256": "682e1ea3deb5f0fcecfcc54c6327f38752b9442eb50693a2f1e0a6400d314bdf",
+      "index_drug": "ivabradine",
+      "measured_entity": "parent",
+      "population": "健康受試者，前處理後合用。兩期分別採樣 12 小時。",
+      "limits": "達峰時間與半衰期未見顯著差異。可能涉及酵素誘導，未確認個人機制、鹽型或試驗製劑。"
+    },
+    {
+      "pair": [
+        "ivabradine",
+        "phenytoin"
+      ],
+      "pmid": "22765768",
+      "endpoint": "ivabradine peak and AUC to infinity after phenytoin pretreatment",
+      "locator": "abstract",
+      "source_sha256": "91996adee30bd519b937148ab92e99d78aeb9bfa759ed55893867aed09322c67",
+      "index_drug": "ivabradine",
+      "measured_entity": "parent",
+      "population": "健康受試者，前處理後合用。兩期分別採樣 12 小時。",
+      "limits": "達峰時間與半衰期未見顯著差異。可能涉及酵素誘導，未確認個人機制、鹽型或試驗製劑。"
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "mivacurium"
+      ],
+      "pmid": "9849281",
+      "endpoint": "neuromuscular block by isobolographic and fractional analyses with mivacurium",
+      "locator": "abstract",
+      "source_sha256": "a9a69d14d7785418e5571b3d9e0aed619ce488386b9b29ecb08d972a60e8d311",
+      "index_drug": "cisatracurium",
+      "measured_entity": "physiologic_response",
+      "population": "笑氣、fentanyl、propofol 麻醉。四個比較共用試驗，180 人為總數。",
+      "limits": "有效劑量數字僅為各單藥估計，不能推算合用量。無單向施受關係，不外推到先後給藥或特定鹽型。"
+    },
+    {
+      "pair": [
+        "atracurium",
+        "cisatracurium"
+      ],
+      "pmid": "9849281",
+      "endpoint": "neuromuscular block by isobolographic and fractional analyses with atracurium",
+      "locator": "abstract",
+      "source_sha256": "a9a69d14d7785418e5571b3d9e0aed619ce488386b9b29ecb08d972a60e8d311",
+      "index_drug": "cisatracurium",
+      "measured_entity": "physiologic_response",
+      "population": "笑氣、fentanyl、propofol 麻醉。四個比較共用試驗，180 人為總數。",
+      "limits": "有效劑量數字僅為各單藥估計，不能推算合用量。無單向施受關係，不外推到先後給藥或特定鹽型。"
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "vecuronium"
+      ],
+      "pmid": "9849281",
+      "endpoint": "neuromuscular block by isobolographic and fractional analyses with vecuronium",
+      "locator": "abstract",
+      "source_sha256": "a9a69d14d7785418e5571b3d9e0aed619ce488386b9b29ecb08d972a60e8d311",
+      "index_drug": "cisatracurium",
+      "measured_entity": "physiologic_response",
+      "population": "笑氣、fentanyl、propofol 麻醉。四個比較共用試驗，180 人為總數。",
+      "limits": "有效劑量數字僅為各單藥估計，不能推算合用量。無單向施受關係，不外推到先後給藥或特定鹽型。"
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "rocuronium"
+      ],
+      "pmid": "9849281",
+      "endpoint": "neuromuscular block by isobolographic and fractional analyses with rocuronium",
+      "locator": "abstract",
+      "source_sha256": "a9a69d14d7785418e5571b3d9e0aed619ce488386b9b29ecb08d972a60e8d311",
+      "index_drug": "cisatracurium",
+      "measured_entity": "physiologic_response",
+      "population": "笑氣、fentanyl、propofol 麻醉。四個比較共用試驗，180 人為總數。",
+      "limits": "有效劑量數字僅為各單藥估計，不能推算合用量。無單向施受關係，不外推到先後給藥或特定鹽型。"
+    },
+    {
+      "pair": [
+        "cisatracurium",
+        "magnesium sulfate"
+      ],
+      "pmid": "22778886",
+      "endpoint": "onset and recovery after magnesium sulfate versus saline",
+      "locator": "Results / p[1-3]",
+      "source_sha256": "75fb99e894bed955a691b834bac551d26f3625cb5e14773fa3eecb1abbd62f3b",
+      "index_drug": "cisatracurium",
+      "measured_entity": "physiologic_response",
+      "population": "隨機試驗。麻醉誘導前硫酸鎂 30 mg/kg 靜注 15 分鐘或相同體積食鹽水。",
+      "limits": "不確定實際 cisatracurium 劑量與鹽型。原文摘要約 29% 不能直接當成兩組中位數的相對差。"
+    }
+  ]
+}

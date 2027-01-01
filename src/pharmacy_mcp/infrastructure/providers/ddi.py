@@ -875,6 +875,12 @@ def trial_sources(
             "https://mcp.fda.gov.tw/exportpdf/" + stop["permit"],
             stop["source_sha256"],
         )
+    if "22778886" in papers:
+        warnings.append(
+            "Cisatracurium 劑量在摘要與方法段相差十倍，未確認實際給藥量。不可換算或推定劑量。"
+        )
+    if papers & {"9849281", "14693597", "22778886", "16988209", "22765768", "21366652"}:
+        warnings.append("僅核對研究成分，鹽型及試驗製劑待查，不能套用到特定台灣產品。")
     if "38041752" in papers:
         warnings.append(
             "無射精限男性。合用對 silodosin 的 p＝0.435，對 mirabegron 的 p＝0.001。姿勢性低血壓前一比較未列 p 值，不能推定等效或安全。圖 1 隨機 110 人、分析 105 人，討論段一處藥名不一致。"

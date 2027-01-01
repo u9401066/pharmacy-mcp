@@ -88,6 +88,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s66b", "s62b", 306, 288, 186, 1085),
         ("s68b", "s66b", 306, 289, 187, 1086),
         ("s70b", "s68b", 306, 289, 187, 1087),
+        ("s73b", "s70b", 306, 289, 187, 1093),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -282,3 +283,50 @@ def test_factorial_arms_never_advance_the_product_queue():
         "insulin detemir",
         "recombinant human hyaluronidase",
     }
+
+
+def test_reused_studies_and_cisatracurium_dose_difference():
+    import xml.etree.ElementTree as ET
+
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    _, index, review = product["locations"]("s73b")
+    read = product["read"]
+    assert set(read(index)["records"]) == {"A02B-3"}
+    _, notes = product["extend_review"](read(review), batch="s73b")
+    assert "C01E-2" not in notes["seats"] and "M03A-2" not in notes["seats"]
+    if folder := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert product["capture"](Path(folder), "s73b") == read(index)
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    report = read(M["DATA"] / "s73-preflight.json")
+    for tag in ("s73a", "s73b"):
+        batch = read(ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-{tag}.json")
+        for row in batch["decisions"]:
+            gate["check_selection"](report, row)
+        for pid, paper in batch["papers"].items():
+            assert report["records"][pid]["abstract_sha256"] == paper["abstract_sha256"]
+    if not (base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR")):
+        return
+    path = Path(base) / "review/PMC3384788.xml"
+    source = ET.parse(path)
+    sections = {
+        s.findtext("title"): s.findall("p") for s in source.findall("./body/sec")
+    }
+    assert "0.15 mg/kg" in "".join(
+        source.find("./front/article-meta/abstract").itertext()
+    )
+    for i in (3, 4):
+        assert "cisatracurium 1.5 mg/kg" in "".join(
+            sections["Materials and Methods"][i].itertext()
+        )
+    assert "101.5 (75-225) vs. 150 (93-240)" in "".join(
+        sections["Results"][2].itertext()
+    )
+    xml_hash = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))["xml_hash"]
+    record = read(ROOT / "src/pharmacy_mcp/data/ddi_batches/20270101-s73a.json")
+    assert (
+        xml_hash(path, "22778886", "Results / p[1-3]")
+        == record["papers"]["22778886"]["xml_sha256"]
+    )
+    for locator in ("RESULTS / p[1-3]", "Results / p[1-5]", "Discussion / p[1]"):
+        with pytest.raises(ValueError):
+            xml_hash(path, "22778886", locator)

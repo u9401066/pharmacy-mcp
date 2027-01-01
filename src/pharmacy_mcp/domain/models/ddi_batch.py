@@ -225,6 +225,7 @@ MATCHED_MONOTHERAPY_MG = {
 
 
 class Finding(StrictRecord):
+    isobole: Literal["additive", "synergistic"] | None = None
     matched_monotherapy_mg: (
         dict[Text, Annotated[int, Field(strict=True, gt=0)]] | None
     ) = None
@@ -715,6 +716,25 @@ class EvidenceBatch(StrictRecord):
                 paper = self.papers.get(f.pmid)
                 if f.pmid not in hits or not paper or paper.pmid != f.pmid:
                     raise ValueError("Finding has no retrieved article")
+                if f.isobole or f.pmid == "9849281":
+                    expected = {
+                        "mivacurium": "synergistic",
+                        "atracurium": "additive",
+                        "vecuronium": "synergistic",
+                        "rocuronium": "synergistic",
+                    }
+                    other = set(decision.pair) - {"cisatracurium"}
+                    if (
+                        f.pmid != "9849281"
+                        or len(other) != 1
+                        or not f.isobole
+                        or f.isobole != expected.get(next(iter(other)))
+                        or f.design != "human_pd"
+                        or f.direction != "reported"
+                        or f.pathways
+                        or f.relation != "primary_source"
+                    ):
+                        raise ValueError("Unbound isobolographic comparison")
                 matched = MATCHED_MONOTHERAPY_MG.get(f.pmid)
                 if f.matched_monotherapy_mg != matched or (
                     matched
@@ -818,6 +838,7 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
             roles: Record = (
                 {"joint_response": True}
                 if study.matched_monotherapy_mg
+                or study.isobole
                 or study.silodosin_safety
                 or study.psychomotor_context
                 or study.design == "randomized_add_on"
@@ -831,7 +852,9 @@ def apply_batch(reports: Record, batch: EvidenceBatch) -> None:
                     "label": None,
                     "sections": [],
                     "type": study.design,
-                    "mechanism": "Combination compared with both matched monotherapies. No interaction contrast, causal direction or synergy established."
+                    "mechanism": "Joint neuromuscular response by isobolographic analysis. Individual ED values do not specify combination doses."
+                    if study.isobole
+                    else "Combination compared with both matched monotherapies. No interaction contrast, causal direction or synergy established."
                     if study.matched_monotherapy_mg
                     else "Randomized add-on outcome only. This comparison cannot establish a drug interaction, synergy or causal direction."
                     if study.design == "randomized_add_on"

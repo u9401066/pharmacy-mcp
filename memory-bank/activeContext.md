@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s73b
+
+最新圖譜 20270101-s73b，證據 2027.1.1.40。[六篇原始研究](../docs/atc3.md#s73b)未跨鹽型。保留 .cache/atc3/s73bresult.json、s73baudit.json。預檢基線改為 s73b 的 sweep 與 status。共 289/459，差 125。續查 22778886 勘誤、C01E-2 和 M03A-2 研究製劑，另查非鹽型缺口的人體試驗。
+
 ## 2027-01-01 s73
 
 [重播流程](../docs/atc3.md#s73)使用 s73-preflight.json 和 s70b 基線。三篇 ivabradine 擴展來源未取得正文，可據摘要保留成分層結果，不可計入鹽酸鹽席次。FDA 目錄仍缺，EMA 已取回。

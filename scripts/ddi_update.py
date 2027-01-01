@@ -857,14 +857,14 @@ def xml_hash(path: Path, pmid: str, locator: str) -> str:
         # Some outcomes are reported only in prose. Accept an exact, unique
         # section path with a nonempty direct paragraph, never a substring.
         if span := re.fullmatch(
-            r"RESULTS / p\[([1-9][0-9]*)(?:-([1-9][0-9]*))?\]", locator
+            r"(?:RESULTS|Results) / p\[([1-9][0-9]*)(?:-([1-9][0-9]*))?\]", locator
         ):
             first = int(span[1])
             last = int(span[2] or span[1])
             direct = [
                 section
                 for section in article.findall("./body/sec")
-                if section.findtext("title") == "RESULTS"
+                if section.findtext("title") == locator.split(" / ")[0]
             ]
             if len(direct) == 1:
                 paragraphs = direct[0].findall("p")

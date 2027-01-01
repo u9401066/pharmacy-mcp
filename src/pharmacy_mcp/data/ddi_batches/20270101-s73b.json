@@ -1,0 +1,101 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s73b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s58-atr-roc": {
+      "query": "(cisatracurium[tiab]) AND (rocuronium[tiab] OR vecuronium[tiab] OR atracurium[tiab]) AND (sequence[tiab] OR sequential[tiab] OR synergism[tiab] OR synergistic[tiab] OR synergistically[tiab] OR isobolographic[tiab] OR isobologram[tiab] OR interaction[tiab] OR interactions[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 30,
+      "pmids": [
+        "32855560",
+        "31974268",
+        "36138726",
+        "18633030",
+        "32192431",
+        "17525594",
+        "16931985",
+        "26648135",
+        "29517695",
+        "27482310",
+        "20045405",
+        "19417616",
+        "36093029",
+        "9849281",
+        "9706946",
+        "29121289",
+        "41112377",
+        "23372884",
+        "16752087",
+        "24785941",
+        "14693597",
+        "11605931",
+        "17413914",
+        "9821999",
+        "40959451",
+        "19266825",
+        "19466364",
+        "20880403",
+        "21802891",
+        "40156177"
+      ],
+      "total": 30,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "14693597": {
+      "pmid": "14693597",
+      "title": "Pharmacodynamic interactions between cisatracurium and rocuronium.",
+      "year": "2004",
+      "doi": "10.1213/01.ANE.0000093387.15263.48",
+      "abstract_sha256": "20102b27673aaa60650cc7ca3cdd5059a25d6bece7ec4a8244facd6ac3d524a3"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "rocuronium",
+        "cisatracurium"
+      ],
+      "searches": [
+        "s58-atr-roc"
+      ],
+      "findings": [
+        {
+          "pmid": "14693597",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "duration of the first two maintenance doses after rocuronium versus cisatracurium induction",
+          "direction": "increased",
+          "observation": "60 人隨機三組。比較先用 rocuronium 或先用 cisatracurium，之後兩組都以 cisatracurium 維持。前兩次維持阻斷時間分別為 41 ± 10 對 31 ± 7 分鐘、39 ± 11 對 30 ± 6 分鐘。未混入持續使用 rocuronium 的第三組。",
+          "pathways": [],
+          "measurements": {
+            "total_n": 60.0,
+            "first_min": 41.0,
+            "control_first_min": 31.0,
+            "second_min": 39.0,
+            "control_second_min": 30.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "cisatracurium",
+        "rocuronium"
+      ],
+      "pmid": "14693597",
+      "endpoint": "duration of the first two maintenance doses after rocuronium versus cisatracurium induction",
+      "locator": "abstract",
+      "source_sha256": "20102b27673aaa60650cc7ca3cdd5059a25d6bece7ec4a8244facd6ac3d524a3",
+      "index_drug": "cisatracurium",
+      "measured_entity": "physiologic_response",
+      "population": "成人 isoflurane、笑氣及氧氣麻醉。第一組待四連刺激首個反應恢復至 25% 後給予維持劑量。",
+      "limits": "限先後用藥的維持作用時間，不能換算為同時合用的等效線，未核對鹽型。"
+    }
+  ]
+}

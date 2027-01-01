@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s70b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s73b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1177 and result["counts"] == {"endpoint": 9, "signal": 47}
+    assert result["pairs"] == 1186 and result["counts"] == {"endpoint": 9, "signal": 48}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 47,
+        "search_history": 48,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -1231,7 +1231,18 @@ async def test_registry_signal_separates_publication_from_quantitative_pair():
     assert signal["discrepancy"]["table"]["days"] == 5
     assert signal["discrepancy"]["narrative"]["days"] == 6
     assert lookup("17875192", system="pmid")["registry_signals"] == [signal]
-    assert lookup("source_discrepancy", system="signal")["registry_signals"] == [signal]
+    results = []
+    seen = set()
+    page = lookup("source_discrepancy", system="signal", limit=3)
+    while True:
+        results.extend(page["registry_signals"])
+        cursor = page["next_cursor"]
+        if not cursor:
+            break
+        assert cursor not in seen
+        seen.add(cursor)
+        page = lookup("source_discrepancy", system="signal", limit=3, cursor=cursor)
+    assert seen and results == [signal]
     assert not lookup("noscapine", partner="losartan")["registry_signals"]
     assert not lookup("noscapine", role="inhibitor")["registry_signals"]
     old = load_graph("20261214-z03-probes").lookup(
@@ -4236,3 +4247,68 @@ def test_wakix_nda_orig1_and_publication_replay():
     assert hashlib.sha256(page).hexdigest() == excluded["sha256"]
     assert json.loads(page)["warnings"] == excluded["warnings"] and excluded["warnings"]
     assert excluded["replacement"] in ledger["receipts"]
+
+
+@pytest.mark.asyncio
+async def test_unverified_trial_formulations_and_conflicting_doses():
+    h = PharmacyHarness()
+    response = await h.query(
+        "magnesium sulfate", intent="interaction", context={"partner": "cisatracurium"}
+    )
+    data = response.data["provider_results"]["ddi-evidence"]
+    assert response.status == "partial" and data["uncertainty"] == "unresolved"
+    assert any("十倍" in w for w in response.warnings)
+    (claim,) = data["claims"]
+    (signal,) = claim["signals"]
+    assert signal["kind"] == "source_discrepancy" and signal["status"] == "unresolved"
+    assert claim["studies"][0]["measurements"]["onset_median_seconds"] == 101.5
+    assert (
+        "22778886"
+        not in lookup("cisatracurium besylate", partner="magnesium sulfate")["research"]
+    )
+    for partner, pid in [
+        ("omeprazole", "16988209"),
+        ("lansoprazole", "16988209"),
+        ("phenytoin", "22765768"),
+        ("carbamazepine", "21366652"),
+    ]:
+        result = await h.query(
+            "ivabradine", intent="interaction", context={"partner": partner}
+        )
+        assert any("鹽型" in w for w in result.warnings)
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert pid in page["research"]
+        assert page["claims"] == lookup(partner, partner="ivabradine")["claims"]
+        assert (
+            pid not in lookup("ivabradine hydrochloride", partner=partner)["research"]
+        )
+        assert page["claims"][0]["affected"] == "ivabradine"
+        assert not page["claims"][0]["studies"][0]["study_condition"][
+            "clinical_transfer"
+        ]
+
+
+def test_isobole_is_joint_and_distinct_from_sequential_maintenance():
+    for partner in ("atracurium", "rocuronium", "vecuronium", "mivacurium"):
+        (row,) = lookup(partner, partner="cisatracurium")["claims"]
+        assert (
+            row["joint_response"]
+            and "affected" not in row
+            and "coadministered" not in row
+        )
+        first, *rest = row["studies"]
+        assert first["isobole"] == (
+            "additive" if partner == "atracurium" else "synergistic"
+        )
+        assert first["measurements"]["trial_n"] == 180
+        if partner == "rocuronium":
+            (other,) = rest
+            assert "isobole" not in other and other["relation"] == "different_regimen"
+            assert other["measurements"]["total_n"] == 60
+        else:
+            assert not rest
+    raw = json.loads(read_batch("ddi_batches/20270101-s73a.json"))
+    decision = next(d for d in raw["decisions"] if "atracurium" in d["pair"])
+    decision["findings"][0]["isobole"] = "synergistic"
+    with pytest.raises(ValueError, match="isobolographic"):
+        EvidenceBatch.model_validate(raw)
