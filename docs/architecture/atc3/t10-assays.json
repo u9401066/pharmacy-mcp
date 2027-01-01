@@ -1,0 +1,969 @@
+{
+  "scope": "reading_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t09b",
+  "sweep_sha256": "43e1dfe4acd0bda548221dd3927ca8087e887f927e4de2aa18c29c7690a6a9df",
+  "delta_sha256": "174710d791aca7aee7853a08cd6c91d8535d737d3d6ab6ca08c77fc86040e011",
+  "counts": {
+    "reports": 24,
+    "pairs": 44,
+    "missing_abstract": 0,
+    "assay_reports": 1
+  },
+  "records": {
+    "183554": {
+      "searches": [
+        "t09-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "22a7bda8f39409f54148bbbc266b641c9adb318ffd9caca3cca476808809ee42",
+        "abstract_sha256": "34a9a016ada2e6652d02ee4a931b7a97cd03a4ece3fff500b15bb1395078e291"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "18476347": {
+      "searches": [
+        "t09-nic"
+      ],
+      "pairs": [
+        {
+          "name": "NICERGOLINE",
+          "partner": "cinnarizine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "9a4972c2af080701d263c4242a6c773bca453eb29650a7815ddd4257bcec922d",
+        "abstract_sha256": "faf8a26078ebe7c2c4d45d7eb7c88ba7030efca6ffa00d98575d3ae2cbd5c226"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "20818603": {
+      "searches": [
+        "t09-tet"
+      ],
+      "pairs": [
+        {
+          "name": "TETRABENAZINE",
+          "partner": "aripiprazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TETRABENAZINE",
+          "partner": "dopamine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "0c056266eb4483e71726c33c749e5cc159fec624bc58dcc61787889b41f370d7",
+        "abstract_sha256": "924dbb6257a4450c6a5dca9cf2a8282aa67fb332d9c61c88d6eb51c2764d4543"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "23009311": {
+      "searches": [
+        "t09-urea"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "arginine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "67b7cac2cddf598c6d0214ec2644dc16561d5ba8fad222e2fb0103a48883fada",
+        "abstract_sha256": "a177a1ec251ae0f7b3efe2f8af4563c0b4eac35007de25428b29c94fb53046c9"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "24457996": {
+      "searches": [
+        "t09-tet"
+      ],
+      "pairs": [
+        {
+          "name": "TETRABENAZINE",
+          "partner": "dopamine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "18768392d45192fef28d1d745411e0ddc2e2cf33024e6fe04dfae2447c1ca214",
+        "abstract_sha256": "20ea63fe737cec56831e5d6feabeeff7bb19a327145cdab8ca8f94b84e9b8ba8"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "26461290": {
+      "searches": [
+        "t09-zform"
+      ],
+      "pairs": [
+        {
+          "name": "ZINC GLUCONATE",
+          "partner": "vitamin e",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "59e30b61a106eee6aa4df98130684f6a59293ce767f341a244fc084e0209b1a2",
+        "abstract_sha256": "02865df8d5a1b39e710b53db2abc0931284829a3eaf6d1d8b5641891867819e0"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "2904118": {
+      "searches": [
+        "t09-tet"
+      ],
+      "pairs": [
+        {
+          "name": "RESERPINE",
+          "partner": "dopamine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "RESERPINE",
+          "partner": "tetrabenazine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TETRABENAZINE",
+          "partner": "dopamine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TETRABENAZINE",
+          "partner": "reserpine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7dec781c99d034587eb6b06b19be5fd47d4db2c7863200d936c8594a11347f7d",
+        "abstract_sha256": "8d9c495ad406d05116a6dd20e7173a66b1fd19205a8585b92ce065645b1a924c"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "30042075": {
+      "searches": [
+        "t09-mit"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "epirubicin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "3a900e75884c8eba8c358196164a0694a55761ecea341a8eec0a245f8c031b7e",
+        "abstract_sha256": "47299252ed7859a968577c9cef850506347a3f2344bc9148b1bd153467793bce"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "30789955": {
+      "searches": [
+        "t09-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "7e76740d9221f95fd1425ac0ef054a058b52a1ed1fc4009a4565c93d8634b90e",
+        "abstract_sha256": "3a6235774a683f52a111219225fe01168c21a5a54119536697db8bdc2b77b006"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "31868565": {
+      "searches": [
+        "t09-urea"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "tretinoin",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "c8749dbe3eba538319608a6354c4a625b5b603d486cc1dd64583f71a7156f629",
+        "abstract_sha256": "86eafb555ac070b99b00adad26035f2ecdab0c7d0a1856fb5cb35d3f435585e4"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "34566660": {
+      "searches": [
+        "t09-dant"
+      ],
+      "pairs": [
+        {
+          "name": "DANTROLENE",
+          "partner": "netupitant",
+          "before": null,
+          "after": "read_challenge_pair"
+        },
+        {
+          "name": "DANTROLENE",
+          "partner": "nifedipine",
+          "before": null,
+          "after": "read_challenge_pair"
+        },
+        {
+          "name": "DANTROLENE",
+          "partner": "palonosetron",
+          "before": null,
+          "after": "read_challenge_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ac8e114218a0839756cd58fd6741ff4e2ebf6de58bc8267fc55affe57d6b4e3d",
+        "abstract_sha256": "f21f415c1d3981eb81c80eb21936841fde17120d2e70b58b70c5b92412023a7f"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "3582724": {
+      "searches": [
+        "t09-urea"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "hydrocortisone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "da6c518be79af50bdc185f9b3bdd5b90862dd17ada59dc9b8162d367bfc2a0e3",
+        "abstract_sha256": "7ad87034ca0c169d2452a1bab214b51c31799738d589a708a53dd3461ceb4747"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "37326959": {
+      "searches": [
+        "t09-mit"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "mitomycin c",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "MITOMYCIN C",
+          "partner": "chlorambucil",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "ec74128b83b3b140155965c92e23bfeb90a59c510d61de186933fa62abb0cf76",
+        "abstract_sha256": "057034cca0589d5252b07c3e97f525c3889389c83e66b385fd7e6d5740e2b2cd"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "39582498": {
+      "searches": [
+        "t09-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "dd8ee51fe27a6865cd8d874221f07c6b567334bb150aab85c92786f8629e9d72",
+        "abstract_sha256": "32cf6b273c5f5e24b564fb1592d727b443804396190fdcba5bd3a2b594201c3d"
+      },
+      "assay_hints": [
+        {
+          "term": "tinidazole",
+          "start": 632,
+          "end": 671
+        }
+      ],
+      "holds": []
+    },
+    "39972534": {
+      "searches": [
+        "t09-tet"
+      ],
+      "pairs": [
+        {
+          "name": "TETRABENAZINE",
+          "partner": "baclofen",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TETRABENAZINE",
+          "partner": "clonazepam",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TETRABENAZINE",
+          "partner": "clonidine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TETRABENAZINE",
+          "partner": "diazepam",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TETRABENAZINE",
+          "partner": "gabapentin",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TETRABENAZINE",
+          "partner": "lorazepam",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TETRABENAZINE",
+          "partner": "midazolam",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "9a1feea9191752b62f1b71162e75af22f82de154e51e20013f41bdffb353dbb7",
+        "abstract_sha256": "5aefafdaab8a6db20af2e627cca1624013e9c9a098c9f10e50e5a798f1d93d0e"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "40078865": {
+      "searches": [
+        "t09-urea"
+      ],
+      "pairs": [
+        {
+          "name": "UREA",
+          "partner": "triamcinolone acetonide",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "f7ade20e7582751071afc7669f6d9d86e8d1d6ae07a79a188b8db61548dcdf3f",
+        "abstract_sha256": "1c2f037a2f3b02aad9b1120c138fc4ead23ed8c8b690f4c34c9284a396e4621a"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "41216726": {
+      "searches": [
+        "t09-mit"
+      ],
+      "pairs": [
+        {
+          "name": "MITOMYCIN C",
+          "partner": "gemcitabine",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "63e1ef123a5184d5e9dc46e4a42f89f07bab2ace0ee9f3effc3e360593acaf5b",
+        "abstract_sha256": "1368fcd92433033df5f2c874f0f7e4e39c3fe6cb42bc5c0894a2cfe2b6090895"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "41970746": {
+      "searches": [
+        "t09-teico"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "linezolid",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TEICOPLANIN",
+          "partner": "vancomycin",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "1f616ab8d1db2e82794a0bf9ef0b4c8d763de2a114a4a3bbdb4da86a90fef126",
+        "abstract_sha256": "99e28af96ba581ce3be756a10c33c8d3021d35668e1be3698a1a7428c6feaef2"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "42682735": {
+      "searches": [
+        "t09-ery"
+      ],
+      "pairs": [
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "amlodipine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "calcium carbonate",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "clopidogrel",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "furosemide",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "EPOETIN ALFA",
+          "partner": "losartan",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "667f0d271004435e098ea4105831e3f601cbcf2d53d75177373e101a53dbc832",
+        "abstract_sha256": "fa9f1d81fe5ebda4f8373d6aadb39c61e24ea1c61136789a4c0f631a85d34635"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "6487467": {
+      "searches": [
+        "t09-tini"
+      ],
+      "pairs": [
+        {
+          "name": "TINIDAZOLE",
+          "partner": "metronidazole",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "defd44e4221b230d2d12f900af90b7393ecd9fe32b5bc5b2f30c1508ce444d10",
+        "abstract_sha256": "8fa09cead99165ea1de22cfe88c25f54c428960aff369a32f85b63c4d86280a0"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "6987521": {
+      "searches": [
+        "t09-chl"
+      ],
+      "pairs": [
+        {
+          "name": "CHLORAMBUCIL",
+          "partner": "prednisone",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "cbe05d8da8d23a718facbbf50435ab5f80acc85394169c4ba7de10c8ce85ae2f",
+        "abstract_sha256": "51a15a3a7a6fb8a0ce3abc851d378046a4620f90d3f436856e35e39ec40a0251"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "7489070": {
+      "searches": [
+        "t09-pov"
+      ],
+      "pairs": [
+        {
+          "name": "THYROID",
+          "partner": "dexamethasone",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "THYROID",
+          "partner": "dopamine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "73e3c167ee6a196e58c97a6ac5a900dede74b39afbc0175b725a49acf332bf53",
+        "abstract_sha256": "efe802afb2e905d7cc51c8e2eff2264c19f611cf04a6a1ecedd4d32646b3115c"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "9372267": {
+      "searches": [
+        "t09-tet"
+      ],
+      "pairs": [
+        {
+          "name": "TETRABENAZINE",
+          "partner": "dopamine",
+          "before": null,
+          "after": "read_abstract_pair"
+        },
+        {
+          "name": "TETRABENAZINE",
+          "partner": "norepinephrine",
+          "before": null,
+          "after": "read_abstract_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "705c43e60b9ce0e92da0d57b750e3b7d315f985653773a6f9166563072bf96eb",
+        "abstract_sha256": "519f5ed96d892849694ed935a671abdf7ab704a29c04e4b5f69957e4b5a89bde"
+      },
+      "assay_hints": [],
+      "holds": []
+    },
+    "9506285": {
+      "searches": [
+        "t09-teico"
+      ],
+      "pairs": [
+        {
+          "name": "TEICOPLANIN",
+          "partner": "charcoal",
+          "before": null,
+          "after": "read_title_pair"
+        }
+      ],
+      "source": {
+        "title_sha256": "75083f4b4178bd3845153cc0a2f65dfa5bc4f73f42cf53135acef92876e50a64",
+        "abstract_sha256": "219efc2c2de1549895c5886fad6fd2fb451c4e2089b47abcc3fb94dc78a78f44"
+      },
+      "assay_hints": [],
+      "holds": []
+    }
+  },
+  "viability_markers": true,
+  "preflight_sha256": "53ac166f6ae1e3ea6aaba3f836f8f2cba9392cb0543680934f2d868095167262",
+  "vocabulary_delta": {
+    "credit": false,
+    "prior_sha256": "e4c4deae3f5951fa5af32c92c3afa89cfa7f7343e1708c3b1b7df65e44de875b",
+    "progress_sha256": [
+      "cd32757afdc8607eee6320bb2e66d00b693724ba7bb2085ede50f4723f987098",
+      "513c879d93582de824bcd1313e3020b43e5dac0a50b64034fade8cbdc0bccf9d"
+    ],
+    "new_terms": [],
+    "records": {}
+  },
+  "alias_review": {
+    "credit": false,
+    "clinical_transfer": false,
+    "check_formulation": [],
+    "other_leads": [
+      {
+        "pmid": "183554",
+        "name": "TINIDAZOLE",
+        "partner": "metronidazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "18476347",
+        "name": "NICERGOLINE",
+        "partner": "cinnarizine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "20818603",
+        "name": "TETRABENAZINE",
+        "partner": "aripiprazole",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "20818603",
+        "name": "TETRABENAZINE",
+        "partner": "dopamine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "23009311",
+        "name": "UREA",
+        "partner": "arginine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "24457996",
+        "name": "TETRABENAZINE",
+        "partner": "dopamine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "26461290",
+        "name": "ZINC GLUCONATE",
+        "partner": "vitamin e",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2904118",
+        "name": "RESERPINE",
+        "partner": "dopamine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2904118",
+        "name": "RESERPINE",
+        "partner": "tetrabenazine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2904118",
+        "name": "TETRABENAZINE",
+        "partner": "dopamine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "2904118",
+        "name": "TETRABENAZINE",
+        "partner": "reserpine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "30042075",
+        "name": "MITOMYCIN C",
+        "partner": "epirubicin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "30789955",
+        "name": "TINIDAZOLE",
+        "partner": "metronidazole",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "31868565",
+        "name": "UREA",
+        "partner": "tretinoin",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "34566660",
+        "name": "DANTROLENE",
+        "partner": "netupitant",
+        "before": null,
+        "after": "read_challenge_pair",
+        "holds": []
+      },
+      {
+        "pmid": "34566660",
+        "name": "DANTROLENE",
+        "partner": "nifedipine",
+        "before": null,
+        "after": "read_challenge_pair",
+        "holds": []
+      },
+      {
+        "pmid": "34566660",
+        "name": "DANTROLENE",
+        "partner": "palonosetron",
+        "before": null,
+        "after": "read_challenge_pair",
+        "holds": []
+      },
+      {
+        "pmid": "3582724",
+        "name": "UREA",
+        "partner": "hydrocortisone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "37326959",
+        "name": "CHLORAMBUCIL",
+        "partner": "mitomycin c",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "37326959",
+        "name": "MITOMYCIN C",
+        "partner": "chlorambucil",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "39582498",
+        "name": "TINIDAZOLE",
+        "partner": "metronidazole",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "39972534",
+        "name": "TETRABENAZINE",
+        "partner": "baclofen",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "39972534",
+        "name": "TETRABENAZINE",
+        "partner": "clonazepam",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "39972534",
+        "name": "TETRABENAZINE",
+        "partner": "clonidine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "39972534",
+        "name": "TETRABENAZINE",
+        "partner": "diazepam",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "39972534",
+        "name": "TETRABENAZINE",
+        "partner": "gabapentin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "39972534",
+        "name": "TETRABENAZINE",
+        "partner": "lorazepam",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "39972534",
+        "name": "TETRABENAZINE",
+        "partner": "midazolam",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "40078865",
+        "name": "UREA",
+        "partner": "triamcinolone acetonide",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "41216726",
+        "name": "MITOMYCIN C",
+        "partner": "gemcitabine",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "41970746",
+        "name": "TEICOPLANIN",
+        "partner": "linezolid",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "41970746",
+        "name": "TEICOPLANIN",
+        "partner": "vancomycin",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "42682735",
+        "name": "EPOETIN ALFA",
+        "partner": "amlodipine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "42682735",
+        "name": "EPOETIN ALFA",
+        "partner": "calcium carbonate",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "42682735",
+        "name": "EPOETIN ALFA",
+        "partner": "clopidogrel",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "42682735",
+        "name": "EPOETIN ALFA",
+        "partner": "furosemide",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "42682735",
+        "name": "EPOETIN ALFA",
+        "partner": "losartan",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "6487467",
+        "name": "TINIDAZOLE",
+        "partner": "metronidazole",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "6987521",
+        "name": "CHLORAMBUCIL",
+        "partner": "prednisone",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      },
+      {
+        "pmid": "7489070",
+        "name": "THYROID",
+        "partner": "dexamethasone",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "7489070",
+        "name": "THYROID",
+        "partner": "dopamine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9372267",
+        "name": "TETRABENAZINE",
+        "partner": "dopamine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9372267",
+        "name": "TETRABENAZINE",
+        "partner": "norepinephrine",
+        "before": null,
+        "after": "read_abstract_pair",
+        "holds": []
+      },
+      {
+        "pmid": "9506285",
+        "name": "TEICOPLANIN",
+        "partner": "charcoal",
+        "before": null,
+        "after": "read_title_pair",
+        "holds": []
+      }
+    ]
+  }
+}

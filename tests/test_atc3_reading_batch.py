@@ -745,20 +745,54 @@ def test_t06_replay_both_alias_rows_and_all_other_directions():
     assert [p["pmid"] for p in review["check_formulation"]] == ["19281730", "42278649"]
     assert {p["source_pmid"] for p in review["check_formulation"]} == {"9621803"}
     assert batch["counts"]["pairs"] == 15
+
+
+def test_standard_concentration_requires_explicit_units_and_one_named_role():
+    pairs = [{"name": "TINIDAZOLE", "partner": "metronidazole"}]
+    roles = M["assay_roles"]
+    text = "internal standard (tinidazole, 2 ng/mL)"
+    assert roles(text, pairs) == [{"term": "tinidazole", "start": 0, "end": len(text)}]
+    for other in ["metronidazole", "2 mg per day", "2 mg/mL plus another drug"]:
+        assert not roles(f"internal standard (tinidazole, {other})", pairs)
+    assert not roles("tinidazole, 2 ng/mL", pairs)
+    batch = M["M"]["read"](DATA / "t10-assays.json")
+    assert batch["counts"]["assay_reports"] == 1
+    assert batch["records"]["39582498"]["assay_hints"] == [
+        {"term": "tinidazole", "start": 632, "end": 671}
+    ]
+    assert not batch["credit"] and not batch["clinical_transfer"]
+
+
+@pytest.mark.parametrize(
+    ("start", "end", "previous_screen", "screen", "extra", "pairs", "short", "papers"),
+    [
+        ("t03b", "t05b", "t04", "t06", ["t05-war"], 15, 12, 22),
+        ("t05b", "t07b", "t06", "t08", [], 3, 11, 14),
+        ("t07b", "t09b", "t08", "t10", ["t09-nct"], 44, 12, 36),
+    ],
+)
+def test_incremental_batch_and_follow_up(
+    start, end, previous_screen, screen, extra, pairs, short, papers
+):
+    read = M["M"]["read"]
+    batch = read(DATA / f"{screen}-assays.json")
+    assert batch["counts"]["pairs"] == pairs
     follow = runpy.run_path(
         str(Path(__file__).resolve().parents[1] / "scripts/atc3_reading_review.py")
     )
-    prior = DATA / "sweep-114-t03b.json"
-    current = DATA / "sweep-114-t05b.json"
-    changes = DATA / "reading-changes-t05b.json"
-    triage = DATA / "triage-114-t05b.json"
-    previous = DATA / "t04-screen.json"
-    gate = DATA / "t06-follow-preflight.json"
+    prior = DATA / f"sweep-114-{start}.json"
+    current = DATA / f"sweep-114-{end}.json"
+    changes = DATA / f"reading-changes-{end}.json"
+    triage = DATA / f"triage-114-{end}.json"
+    previous = DATA / f"{previous_screen}-screen.json"
+    gate = DATA / f"{screen}-follow-preflight.json"
     assert follow["follow_pages"](
-        prior, read(current), read(previous), read(triage), extra_pages=["t05-war"]
-    ) == read(DATA / "t06-follow.json")
-    assert follow["changed_pages"](prior, read(current)) == read(DATA / "t06-plan.json")
-    carry = read(DATA / "t06-carry.json")
+        prior, read(current), read(previous), read(triage), extra_pages=extra
+    ) == read(DATA / f"{screen}-follow.json")
+    assert follow["changed_pages"](prior, read(current)) == read(
+        DATA / f"{screen}-plan.json"
+    )
+    carry = read(DATA / f"{screen}-carry.json")
     assert carry.pop("inputs") == {
         p.name: follow["sha"](p) for p in (previous, changes, triage, gate)
     }
@@ -768,8 +802,10 @@ def test_t06_replay_both_alias_rows_and_all_other_directions():
         )
         == carry
     )
-    result = read(DATA / "t06-screen.json")
-    assert result["counts"]["one_short"] == 12 and result["counts"]["papers"] == 22
+    result = read(DATA / f"{screen}-screen.json")
+    assert (
+        result["counts"]["one_short"] == short and result["counts"]["papers"] == papers
+    )
     assert result["records"]["15481"]["state"] == "hold"
     if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
         assert (
@@ -778,10 +814,8 @@ def test_t06_replay_both_alias_rows_and_all_other_directions():
                 current,
                 changes,
                 Path(folder),
-                assay_preflight=DATA / "t06-plan-preflight.json",
-                progress=[
-                    DATA / f"progress-114-{tag}.json" for tag in ("t03b", "t05b")
-                ],
+                assay_preflight=DATA / f"{screen}-plan-preflight.json",
+                progress=[DATA / f"progress-114-{tag}.json" for tag in (start, end)],
                 viability_markers=True,
                 split_aliases=True,
             )
@@ -789,7 +823,7 @@ def test_t06_replay_both_alias_rows_and_all_other_directions():
         )
         assert (
             follow["replay_follow_up"](
-                Path(folder), changes, triage, gate, DATA / "t06-notes.json"
+                Path(folder), changes, triage, gate, DATA / f"{screen}-notes.json"
             )
             == result
         )

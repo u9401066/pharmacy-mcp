@@ -3183,3 +3183,14 @@ PYTHONPATH=src python scripts/atc3_registration_links.py .cache/atc3 "$d/t09all-
 [圖譜差異](architecture/audits/ddi-20270101-t09b.json)新增兩對和兩篇，累計 1,303 對、1,223 篇。[出版狀態](architecture/atc3/t09b-status.json)當次均有收件且未直接命中警示。保留 61 組訊號與九組待核終點。[台灣仿單差異](architecture/atc3/product-114-t09b-review.json)無新增核定對照，原 27 項差異保留。
 
 [固定 459 席](architecture/atc3/progress-114-t09b.json)中至少一位 330，至少三位 306（66.67%），其中原欄位一致 195。A12C-1 從一位至兩位，不外推至 A12C-2 硫酸鋅。[153 席未達](architecture/atc3/triage-114-t09b.json)中差一位與差兩位各 12 席，129 席尚無夥伴。距 414 席差 108。[跨批合併](architecture/atc3/sweep-114-t09b.json)共 3,310 頁、48,219 筆、31,885 個 PMID，227 篇有版本差異。[增量](architecture/atc3/reading-changes-t09b.json)44 筆候選不計分。
+
+## t10
+
+[本次 44 筆新候選](architecture/atc3/t10-assays.json)按 PMID 合併為 24 篇，少讀 20 次，仍保留每組方向。[前批筆記](architecture/atc3/t10-carry.json)中七筆可逐一對照摘要雜湊，五個名稱需重看。[全部判讀](architecture/atc3/t10-notes.json)涵蓋 12 個缺一位的名稱及新增線索，共 36 篇。34 篇有摘要判讀，15481 暫緩，30809820 缺摘要。[追查清單](architecture/atc3/t10-screen.json)不改變 306/459。
+
+- [39582498](https://pubmed.ncbi.nlm.nih.gov/39582498/) 以 tinidazole 作分析內標。加上辨識括號內單一藥名、逗號和質量濃度的條件後，從漏判變為標出原摘要字元區間 [632, 671)。單有藥名及濃度、並列第二藥名或每日用量都不觸發。標記只供核讀，仍要查是否另有臨床暴露。
+- [6987521](https://pubmed.ncbi.nlm.nih.gov/6987521/) 的 59 名兒童有 65 個合用療程。既往 prednisone 治療與後續合用無法直接視為同期獨立對照。
+- [42682735](https://pubmed.ncbi.nlm.nih.gov/42682735/) 中 epoetin alfa 與碳酸鈣出現十筆潛在交互作用。尚缺病人實際結果及各藥對原始研究，不能當成十件傷害事件。
+- [28343659](https://pubmed.ncbi.nlm.nih.gov/28343659/) 的 NCT02346188 為氧化鋅及富馬酸亞鐵四組試驗。即使有兩個單方和合用組，鹽型不同，不能補 A12C-1。
+
+使用 `scripts/atc3_reading_batch.py` 的 `--assay-roles` 加上 [t10-plan-preflight](architecture/atc3/t10-plan-preflight.json)、`--viability-markers --split-aliases` 和 t07b、t09b 兩份進度。以 `t08-screen.json` 生成後續追查時附 `--extra-page t09-nct`，用於追蹤已核對的葡萄糖酸鋅試驗。

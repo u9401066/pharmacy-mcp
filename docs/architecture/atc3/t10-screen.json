@@ -1,0 +1,826 @@
+{
+  "scope": "follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-t09b",
+  "counts": {
+    "added_pairs": 44,
+    "papers": 36,
+    "one_short": 12,
+    "states": {
+      "hold": 1,
+      "missing_abstract": 1,
+      "reviewed": 34
+    }
+  },
+  "records": {
+    "15481": {
+      "abstract_sha256": null,
+      "basis": "題名以 Correction of 開頭，可能指藥理拮抗。七例 metaraminol 持續輸注後靜注 nicergoline 10 mg，阻力下降，心輸出量不變。未取得原文，不解除警示。",
+      "captures": [
+        {
+          "file": "s81-full-15481.json",
+          "pmc": null,
+          "sha256": "f18c745f579cf9be14d7d656a85e32c9daa79ce0e545c1ca2153c4fea13dae11",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查 1976 年法文原刊第 17 卷 1255–1259 頁及勘誤關聯。",
+      "pages": {
+        "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f",
+        "s94-nic2": "be94fa63afb0e1cdfd7031fbf7cd1c69e493f2b1b93049d14932e44ad19037ef",
+        "t09-nic": "a7e927b4fafff41201f480c080089530c8af7391ba42f66054a6d8bf39347554"
+      },
+      "state": "hold",
+      "target": "NICERGOLINE",
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ]
+    },
+    "17184455": {
+      "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d",
+      "basis": "外耳炎與乳突腔感染研究在醋酸上同加 dexamethasone 和 neomycin sulfate，無法分離單藥效應。",
+      "captures": [
+        {
+          "file": "s81-full-17184455.json",
+          "pmc": null,
+          "sha256": "8f6220143211fd8a7b3e02f243d85551f1e46a654de6dc68a5e65ac24e59fd4d",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "找組成僅差 neomycin 的試驗或直接吸收測量。",
+      "pages": {
+        "s80-neo": "31819f3269a4d4ae64dbe8b526bdaca0007bdd0bc0b45f73bf2938213e5f6536"
+      },
+      "state": "reviewed",
+      "target": "NEOMYCIN (SULFATE)",
+      "holds": []
+    },
+    "17691589": {
+      "abstract_sha256": "6c3ee0fe689b75dd00f12ab54e852d1bdc7a9e2a9b5b4944db50be2f7d28b944",
+      "basis": "氫氧化鋁與 IPC 的鐵吸收研究已列入。另一位夥伴 tetracycline 的雙向終點只計一個。",
+      "captures": [],
+      "leads": [],
+      "next_step": "查相同 IPC 製劑的第三個獨立人體夥伴，不併入硫酸亞鐵或多醣鐵複合物。",
+      "pages": {
+        "t03-iron": "fc580850adcdcddfa45e66b5995c4978f2d3c7eb728b91aeb9e7e7be228e0a04"
+      },
+      "state": "reviewed",
+      "target": "IRON (HYDROXIDE POLYMALTOSE COMPLEX)",
+      "holds": []
+    },
+    "183554": {
+      "abstract_sha256": "34a9a016ada2e6652d02ee4a931b7a97cd03a4ece3fff500b15bb1395078e291",
+      "basis": "分別使用 metronidazole 或 tinidazole，未建立共同給藥。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "metronidazole",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查同一受試者的合用時間及與單用對照。",
+      "pages": {
+        "t09-tini": "03741fd8301f155ffbdca8ea7a79a73c51dd6033bbb83b7d56f80476032b9e01"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "18476347": {
+      "abstract_sha256": "faf8a26078ebe7c2c4d45d7eb7c88ba7030efca6ffa00d98575d3ae2cbd5c226",
+      "basis": "合成混合物和錠劑的分析方法，無人體共同暴露結果。",
+      "captures": [],
+      "leads": [
+        [
+          "NICERGOLINE",
+          "cinnarizine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "追查含各單方對照或直接暴露測量的研究。",
+      "pages": {
+        "t09-nic": "a7e927b4fafff41201f480c080089530c8af7391ba42f66054a6d8bf39347554"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1855277": {
+      "abstract_sha256": "87f2fc268fddc2dc11866d881cc2d1ec71de4b8fa7de8cb9fc97356c3119b88d",
+      "basis": "12 人交叉，prednimustine 200 mg 與 prednisolone 20 mg 加 chlorambucil 20 mg 比較。母藥、代謝物及酯劑有別。",
+      "captures": [
+        {
+          "file": "s89-full-1855277.json",
+          "pmc": null,
+          "sha256": "6d227a7245687146bb6a1fc0b82ee6cd8140172231bf5f31b9e19d7754b47e83",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "核實是否另有各單方暴露。不能將酯劑比較當成兩成分交互作用。",
+      "pages": {
+        "s88-chl-arms": "0d26db3f03370ca3d3f36ec0668a5e7335dd36596c33e031c59e645f312dbf98",
+        "s90-chl": "39f924ae95354da6ad6560ea7bf4651db5bdb114defa25e9e8d32e087e7ccd85",
+        "s96-chlor": "296ad4a9d4f3881975f1a2ce22a5377b0d1ac388be1e91b3b00fd82c4216723f",
+        "s96-chlor2": "cd362167dd28f84e9b0e98ea27f533ff648f4a209763895188f25f06d4f86f2f",
+        "s98-chl": "eb2dbee5fae758c7d28f59264e3549f54a9d296a62e59f5e788f66d4f70e837e",
+        "t01-chl": "4c78c720eb6c526d052f55ae7e8012600819412b18ff37c608ee52b69e6efbb5"
+      },
+      "state": "reviewed",
+      "target": "CHLORAMBUCIL",
+      "holds": []
+    },
+    "1977931": {
+      "abstract_sha256": "a9f811b860e7562dc85da0e650cd0cac6066cdb3b691b3320b5c0c9db53579c3",
+      "basis": "海綿體給藥實驗混有動物與人體資料，papaverine 作比較，未確認與 trazodone 聯用。",
+      "captures": [
+        {
+          "file": "s81-full-1977931.json",
+          "pmc": null,
+          "sha256": "5dde867a8084ce8564dc6105c3a95bc097386c8840fe9c45b9d3a451000d1fe4",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "逐臂查人體劑量與時序，排除動物逆轉結果。",
+      "pages": {
+        "s80-traz": "45ccc24e367f71fc46e5eb584710b07e3f603ae4b981af1990cbafe9564c6be7"
+      },
+      "state": "reviewed",
+      "target": "TRAZODONE HYDROCHLORIDE",
+      "holds": []
+    },
+    "20818603": {
+      "abstract_sha256": "924dbb6257a4450c6a5dca9cf2a8282aa67fb332d9c61c88d6eb51c2764d4543",
+      "basis": "aripiprazole 停藥後的遲發性運動障礙，五人使用 tetrabenazine。dopamine 是受體機制描述。",
+      "captures": [],
+      "leads": [
+        [
+          "TETRABENAZINE",
+          "aripiprazole",
+          "read_abstract_pair"
+        ],
+        [
+          "TETRABENAZINE",
+          "dopamine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核兩藥使用是否重疊，勿從後續處置推定交互作用。",
+      "pages": {
+        "t09-tet": "e777816a630e2e0155c15801f1d4590fafb37befb6147a3bc85799c06f6f6409"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "21918658": {
+      "abstract_sha256": "a6a585fb7977d5d9e10b90215394f49b68f785dac036c0e443c79841c1ffa62b",
+      "basis": "48 歲男性，atorvastatin 40 mg 每日一次，另用 fusidic acid 500 mg 每日三次及 linezolid 兩週，先有 CPK 759 IU/L，停 statin 後五日再就診有橫紋肌溶解與急性肝炎。",
+      "captures": [
+        {
+          "file": "t02-full-21918658.json",
+          "pmc": "PMC3029458",
+          "sha256": "dd549048967c311ecf1d5c6d8c2aa15f3d62505b47193cf9912faa298e56d0f8",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "核對病程、其餘共用藥及停用時間，不從單例推算發生率。",
+      "pages": {
+        "t01-fus": "9020010bf22266469ba756b711dd2150788d14d77dfa70eeb9a3011cd085a15e"
+      },
+      "state": "reviewed",
+      "target": "FUSIDIC ACID",
+      "holds": []
+    },
+    "23009311": {
+      "abstract_sha256": "a177a1ec251ae0f7b3efe2f8af4563c0b4eac35007de25428b29c94fb53046c9",
+      "basis": "尿素、arginine 及 carnosine 複方對甘油類產品，對照差多種成分。",
+      "captures": [],
+      "leads": [
+        [
+          "UREA",
+          "arginine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查各成分獨立對照。",
+      "pages": {
+        "t09-urea": "0cf746978055049bf5b999ddace9f9dfcb85e7276f541e2144306b399641c3df"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "24457996": {
+      "abstract_sha256": "20ea63fe737cec56831e5d6feabeeff7bb19a327145cdab8ca8f94b84e9b8ba8",
+      "basis": "製劑光分解研究，dopamine 屬作用描述。",
+      "captures": [],
+      "leads": [
+        [
+          "TETRABENAZINE",
+          "dopamine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核有無實際共同給藥。",
+      "pages": {
+        "t09-tet": "e777816a630e2e0155c15801f1d4590fafb37befb6147a3bc85799c06f6f6409"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "26461290": {
+      "abstract_sha256": "02865df8d5a1b39e710b53db2abc0931284829a3eaf6d1d8b5641891867819e0",
+      "basis": "多種抗氧化補充品合用，另有維生素 C 與 selenomethionine。",
+      "captures": [],
+      "leads": [
+        [
+          "ZINC GLUCONATE",
+          "vitamin e",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查葡萄糖酸鋅與維生素 E 的獨立對照及重疊報告。",
+      "pages": {
+        "t09-zform": "fcfef2b93033f96ff4cd21d6751ec107aac350b78afbf2fa1a58271c64286678"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "26706627": {
+      "abstract_sha256": "142a3d39cfaa5c1a3f9cad29ee19815ef51d71200d1d4a2c0c1bb72788d4fe46",
+      "basis": "9 位唾液腺功能低下者舌下給藥，先濕潤和先給 pilocarpine HCl 的指標類似，無確切效應量。",
+      "captures": [
+        {
+          "file": "s90-full-26706627.json",
+          "pmc": null,
+          "sha256": "e840ee1b3f818b3b84d6d6a436ccf19f2dc6fd07f1a7bde907afb28255fa5459",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "已收 s90a，核分期劑量、途徑及順序效應，尋第三位獨立夥伴。",
+      "pages": {
+        "s90-pil-3": "519166b64099e9fa09b53389878ecb3ddc05b9e4a2bfa4868bb50a59897b368b"
+      },
+      "state": "reviewed",
+      "target": "PILOCARPINE HCL",
+      "holds": []
+    },
+    "2904118": {
+      "abstract_sha256": "8d9c495ad406d05116a6dd20e7173a66b1fd19205a8585b92ce065645b1a924c",
+      "basis": "67 人回溯比較多種遲發性肌張力不全治療。未核實 reserpine 和 tetrabenazine 同時投予，亦未確認外源 dopamine。",
+      "captures": [],
+      "leads": [
+        [
+          "RESERPINE",
+          "dopamine",
+          "read_abstract_pair"
+        ],
+        [
+          "RESERPINE",
+          "tetrabenazine",
+          "read_abstract_pair"
+        ],
+        [
+          "TETRABENAZINE",
+          "dopamine",
+          "read_abstract_pair"
+        ],
+        [
+          "TETRABENAZINE",
+          "reserpine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查逐人用藥期及直接對照，兩個方向都保留。",
+      "pages": {
+        "t09-tet": "e777816a630e2e0155c15801f1d4590fafb37befb6147a3bc85799c06f6f6409"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "30042075": {
+      "abstract_sha256": "47299252ed7859a968577c9cef850506347a3f2344bc9148b1bd153467793bce",
+      "basis": "812 人比較兩種乳劑穩定性，兩組均涉及多種藥及不同溶劑。",
+      "captures": [],
+      "leads": [
+        [
+          "MITOMYCIN C",
+          "epirubicin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "須有可分離 epirubicin 和 mitomycin C 的比較。",
+      "pages": {
+        "t09-mit": "89d43d9766479f68528561ccfa700254860e81aefe6350a83cc31f8d26edd309"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "30789955": {
+      "abstract_sha256": "3a6235774a683f52a111219225fe01168c21a5a54119536697db8bdc2b77b006",
+      "basis": "分別使用 metronidazole 或 tinidazole，未建立共同給藥。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "metronidazole",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查同一受試者的合用時間及與單用對照。",
+      "pages": {
+        "t09-tini": "03741fd8301f155ffbdca8ea7a79a73c51dd6033bbb83b7d56f80476032b9e01"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "30809820": {
+      "abstract_sha256": null,
+      "basis": "Noscapine 與 acenocoumarol 的通信缺摘要，已存的原文回應只有權限通知。",
+      "captures": [
+        {
+          "file": "full-30809820.json",
+          "pmc": "PMC6475677",
+          "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "取通信及所引原始病例，核對 INR、共同藥物及停用經過。",
+      "pages": {
+        "R05D-1": "a1de136f37233fc0c6a935d21057bc6ec7877851b4c883ddc9637b5fbe0daa03"
+      },
+      "state": "missing_abstract",
+      "target": "NOSCAPINE",
+      "holds": []
+    },
+    "31868565": {
+      "abstract_sha256": "86eafb555ac070b99b00adad26035f2ecdab0c7d0a1856fb5cb35d3f435585e4",
+      "basis": "尿素 10% 與 tretinoin 0.025% 分組比較。",
+      "captures": [],
+      "leads": [
+        [
+          "UREA",
+          "tretinoin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核有無合用組。",
+      "pages": {
+        "t09-urea": "0cf746978055049bf5b999ddace9f9dfcb85e7276f541e2144306b399641c3df"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "34566660": {
+      "abstract_sha256": "f21f415c1d3981eb81c80eb21936841fde17120d2e70b58b70c5b92412023a7f",
+      "basis": "動物研究，未取得人體比較。",
+      "captures": [],
+      "leads": [
+        [
+          "DANTROLENE",
+          "netupitant",
+          "read_challenge_pair"
+        ],
+        [
+          "DANTROLENE",
+          "nifedipine",
+          "read_challenge_pair"
+        ],
+        [
+          "DANTROLENE",
+          "palonosetron",
+          "read_challenge_pair"
+        ]
+      ],
+      "next_step": "只追查具人體共同給藥的原始研究。",
+      "pages": {
+        "t09-dant": "836c878a61f9fc308e368ada1b5408169d077e5d2c12a21ba017c0e675c354c9"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "35797300": {
+      "abstract_sha256": "aad4c4cf59cdbb9f4ca8e81c58075da742cb32327e13fdf3455e8d55cda7d4f6",
+      "basis": "膿痂化疥瘡兩組各 20 人，缺單用 fusidic acid。",
+      "captures": [
+        {
+          "file": "s90-full-35797300.json",
+          "pmc": null,
+          "sha256": "98d14c22a7431696ce64482e2cb451005de65f153df4e576c0d93e61030dbbdd",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "已收 s90a 加藥結果，另查有兩單方對照的療程。",
+      "pages": {
+        "s90-perc": "cdc1c2b098ed0648e67469430a3367036f43533eb40a6a9ce42d010934057003",
+        "t03-fuc": "875d29c0d1a6923630d6ec34d682863c0d994e6c4edcba725ab24ed436a0eaf4"
+      },
+      "state": "reviewed",
+      "target": "PERMETHRIN",
+      "holds": []
+    },
+    "3582724": {
+      "abstract_sha256": "7ad87034ca0c169d2452a1bab214b51c31799738d589a708a53dd3461ceb4747",
+      "basis": "hydrocortisone 與尿素乳膏對 betamethasone valerate，缺各單方。",
+      "captures": [],
+      "leads": [
+        [
+          "UREA",
+          "hydrocortisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查相同基質且有單方及合用的試驗。",
+      "pages": {
+        "t09-urea": "0cf746978055049bf5b999ddace9f9dfcb85e7276f541e2144306b399641c3df"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "37326959": {
+      "abstract_sha256": "057034cca0589d5252b07c3e97f525c3889389c83e66b385fd7e6d5740e2b2cd",
+      "basis": "離體研究，未確認人體共同暴露。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "mitomycin c",
+          "read_abstract_pair"
+        ],
+        [
+          "MITOMYCIN C",
+          "chlorambucil",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "分開核實兩方向的人體研究。",
+      "pages": {
+        "t09-mit": "89d43d9766479f68528561ccfa700254860e81aefe6350a83cc31f8d26edd309"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "37560461": {
+      "abstract_sha256": "2d5c7516f5c6b12a0daa83928c67133df91cbbd756909835d4749e47c92490a7",
+      "basis": "NCT04641195 結果已納入，計畫與登錄均標示葡萄糖酸鋅。",
+      "captures": [
+        {
+          "file": "t09-full-37560461.json",
+          "pmc": "PMC10407567",
+          "sha256": "58c4ab2ac35adb2739ef0e864732d6f86a7e2f35ee0f6055777078ca5f2fbee5",
+          "state": "preview"
+        }
+      ],
+      "leads": [],
+      "next_step": "補交互項和元素鋅基準，續找第三個獨立夥伴。",
+      "pages": {
+        "t09-nct": "6a62f002014a9ccc66c48ae42c3053bfc9c38452c05694158c7850c955cb44e1"
+      },
+      "state": "reviewed",
+      "target": "ZINC GLUCONATE",
+      "holds": []
+    },
+    "39582498": {
+      "abstract_sha256": "32cf6b273c5f5e24b564fb1592d727b443804396190fdcba5bd3a2b594201c3d",
+      "basis": "tinidazole 是測量 metronidazole 所用的分析內標。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "metronidazole",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查臨床共同給藥，不從分析材料推定。",
+      "pages": {
+        "t09-tini": "03741fd8301f155ffbdca8ea7a79a73c51dd6033bbb83b7d56f80476032b9e01"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "39972534": {
+      "abstract_sha256": "5aefafdaab8a6db20af2e627cca1624013e9c9a098c9f10e50e5a798f1d93d0e",
+      "basis": "兒童處方頻率與劑量調查，藥物列表未證明同一人同時使用及合用結果。",
+      "captures": [],
+      "leads": [
+        [
+          "TETRABENAZINE",
+          "baclofen",
+          "read_abstract_pair"
+        ],
+        [
+          "TETRABENAZINE",
+          "clonazepam",
+          "read_abstract_pair"
+        ],
+        [
+          "TETRABENAZINE",
+          "clonidine",
+          "read_abstract_pair"
+        ],
+        [
+          "TETRABENAZINE",
+          "diazepam",
+          "read_abstract_pair"
+        ],
+        [
+          "TETRABENAZINE",
+          "gabapentin",
+          "read_abstract_pair"
+        ],
+        [
+          "TETRABENAZINE",
+          "lorazepam",
+          "read_abstract_pair"
+        ],
+        [
+          "TETRABENAZINE",
+          "midazolam",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查處方重疊期間與比較組。",
+      "pages": {
+        "t09-tet": "e777816a630e2e0155c15801f1d4590fafb37befb6147a3bc85799c06f6f6409"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "40078865": {
+      "abstract_sha256": "1c2f037a2f3b02aad9b1120c138fc4ead23ed8c8b690f4c34c9284a396e4621a",
+      "basis": "26 人分手比較含 triamcinolone acetonide 的尿素霜和另一軟膏。",
+      "captures": [],
+      "leads": [
+        [
+          "UREA",
+          "triamcinolone acetonide",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查同一基質下兩成分單方對照。",
+      "pages": {
+        "t09-urea": "0cf746978055049bf5b999ddace9f9dfcb85e7276f541e2144306b399641c3df"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "40818473": {
+      "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+      "basis": "SAPPHIRE 中 apitegromab 的背景療法含 risdiplam 或 nusinersen，摘要合併結果無法分辨。",
+      "captures": [
+        {
+          "file": "s81-full-40818473.json",
+          "pmc": null,
+          "sha256": "d9cd9dc1c19b9cf7519edd36e77bca0b312e20ebb48814a36b2f2786874f530a",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查依背景治療分層的運動功能變化與交互項。",
+      "pages": {
+        "s80-ris": "31f08f37b92c1f65219c5f4e386d5d99113833b2db4f7b161a53e249654f3b8c",
+        "t03-riz": "f03f0c108a626d1a694825b68c8790dac644b2f69380e176cb142aa43fac3094"
+      },
+      "state": "reviewed",
+      "target": "RISDIPLAM",
+      "holds": []
+    },
+    "41216726": {
+      "abstract_sha256": "1368fcd92433033df5f2c874f0f7e4e39c3fe6cb42bc5c0894a2cfe2b6090895",
+      "basis": "100 人分配至 gemcitabine、熱灌注化療與 BCG 三組。",
+      "captures": [],
+      "leads": [
+        [
+          "MITOMYCIN C",
+          "gemcitabine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查真正的共同給藥組，不跨組配對。",
+      "pages": {
+        "t09-mit": "89d43d9766479f68528561ccfa700254860e81aefe6350a83cc31f8d26edd309"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "41970746": {
+      "abstract_sha256": "99e28af96ba581ce3be756a10c33c8d3021d35668e1be3698a1a7428c6feaef2",
+      "basis": "levonadifloxacin 治療研究列舉其他藥物作比較背景。",
+      "captures": [],
+      "leads": [
+        [
+          "TEICOPLANIN",
+          "linezolid",
+          "read_abstract_pair"
+        ],
+        [
+          "TEICOPLANIN",
+          "vancomycin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "需核有無同時使用 teicoplanin 和各夥伴及其效果。",
+      "pages": {
+        "t09-teico": "cbd4afccd58f63d2948f6552702d443b6b28988e4ae6c0949b1e5389b32e90a6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "42682735": {
+      "abstract_sha256": "fa9f1d81fe5ebda4f8373d6aadb39c61e24ea1c61136789a4c0f631a85d34635",
+      "basis": "透析病人潛在交互作用調查。epoetin alfa 與碳酸鈣列十筆潛在訊號，不能當作實際傷害事件。",
+      "captures": [],
+      "leads": [
+        [
+          "EPOETIN ALFA",
+          "amlodipine",
+          "read_abstract_pair"
+        ],
+        [
+          "EPOETIN ALFA",
+          "calcium carbonate",
+          "read_abstract_pair"
+        ],
+        [
+          "EPOETIN ALFA",
+          "clopidogrel",
+          "read_abstract_pair"
+        ],
+        [
+          "EPOETIN ALFA",
+          "furosemide",
+          "read_abstract_pair"
+        ],
+        [
+          "EPOETIN ALFA",
+          "losartan",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "核每一配對的原始來源、劑量、時間與實測終點。",
+      "pages": {
+        "t09-ery": "4860c2f39d00b179429c1235ebb81815005ab5fbc548efb6b5431982b37f2d56"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "6487467": {
+      "abstract_sha256": "8fa09cead99165ea1de22cfe88c25f54c428960aff369a32f85b63c4d86280a0",
+      "basis": "分別使用 metronidazole 或 tinidazole，未建立共同給藥。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "metronidazole",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查同一受試者的合用時間及與單用對照。",
+      "pages": {
+        "t09-tini": "03741fd8301f155ffbdca8ea7a79a73c51dd6033bbb83b7d56f80476032b9e01"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "6987521": {
+      "abstract_sha256": "51a15a3a7a6fb8a0ce3abc851d378046a4620f90d3f436856e35e39ec40a0251",
+      "basis": "59 名兒童先用 prednisone 後有 65 個合用療程，追蹤長短不同。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核對個體重複、時序及單方對照，不能把療程數當成人數。",
+      "pages": {
+        "t09-chl": "c72d01ddab2bd8b77a79cdfd6e030af4acd466897c24a9d5f7508a07db66976a"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7489070": {
+      "abstract_sha256": "efe802afb2e905d7cc51c8e2eff2264c19f611cf04a6a1ecedd4d32646b3115c",
+      "basis": "新生兒皮膚接觸碘後的甲狀腺功能研究。thyroid 指器官。",
+      "captures": [],
+      "leads": [
+        [
+          "THYROID",
+          "dexamethasone",
+          "read_abstract_pair"
+        ],
+        [
+          "THYROID",
+          "dopamine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "需確認是否外源投予甲狀腺製劑。",
+      "pages": {
+        "t09-pov": "71052c406146b65f95e02a74b372f6bd0052d1c26b53e29bb47332410dbe8e8f"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7901438": {
+      "abstract_sha256": "5d776dd2ce1b62038776506ad5009f510a768311e8f0550e1683c48472e02f39",
+      "basis": "兩例長期口服 dantrolene 後使用 vecuronium，作者未見阻斷延長，缺獨立對照。",
+      "captures": [
+        {
+          "file": "s49-full-7901438.json",
+          "pmc": null,
+          "sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查同麻醉條件下的肌鬆監測，保留個案限制。",
+      "pages": {
+        "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801",
+        "s90-dant-3": "ab3edb318de9627190d01cb1f6be9329d0817cfb77571b566185478ac0218576"
+      },
+      "state": "reviewed",
+      "target": "DANTROLENE",
+      "holds": []
+    },
+    "9372267": {
+      "abstract_sha256": "519f5ed96d892849694ed935a671abdf7ab704a29c04e4b5f69957e4b5a89bde",
+      "basis": "離體細胞內 catecholamines 的測量，無臨床共同給藥結果。",
+      "captures": [],
+      "leads": [
+        [
+          "TETRABENAZINE",
+          "dopamine",
+          "read_abstract_pair"
+        ],
+        [
+          "TETRABENAZINE",
+          "norepinephrine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "追有實際共同用藥的比較。",
+      "pages": {
+        "t09-tet": "e777816a630e2e0155c15801f1d4590fafb37befb6147a3bc85799c06f6f6409"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "9506285": {
+      "abstract_sha256": "219efc2c2de1549895c5886fad6fd2fb451c4e2089b47abcc3fb94dc78a78f44",
+      "basis": "非臨床檢測材料比較，未確認病人合用。",
+      "captures": [],
+      "leads": [
+        [
+          "TEICOPLANIN",
+          "charcoal",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "僅查人體臨床資料。",
+      "pages": {
+        "t09-teico": "cbd4afccd58f63d2948f6552702d443b6b28988e4ae6c0949b1e5389b32e90a6"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    }
+  },
+  "inputs": {
+    "reading-changes-t09b.json": "174710d791aca7aee7853a08cd6c91d8535d737d3d6ab6ca08c77fc86040e011",
+    "triage-114-t09b.json": "58b156321984bcd2c2d64b2740284d3538f5d11fde698867cac7ed22eb1e9071",
+    "t10-follow-preflight.json": "fda68f463980f6459d668af91e6783fb2395a5e3fa73cb89737b2c515c3bb3c9",
+    "t10-notes.json": "dc3fd251e78e6b35e50a499266b7f3f7db02824e9eb016c00c70803f1ccd2c2e"
+  }
+}

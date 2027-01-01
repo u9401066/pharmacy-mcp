@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t10
+
+[最新閱讀清單](../docs/atc3.md#t10) t10-screen。接 t09b 的 progress、triage、product、sweep、status、t09bresult 和 t09baudit。下一批 t11a/b，下一版 2027.1.1.60，306/459 距 414 差 108。12 個名稱差一位。可從 t09-links 繼續核對同一試驗報告，留意 NCT02913482 可能追蹤相同病人。另查 6987521 是否有相應的 chlorambucil、prednisone 兩個單方及合用比較。PMID 28343659 使用氧化鋅，不能轉給葡萄糖酸鋅。
+
 ## 2027-01-01 t09b
 
 [接 t09b](../docs/atc3.md#t09b) 的 progress、triage、product、sweep、status、t09bresult、t09baudit。306/459，距 414 差 108，下一版 2027.1.1.60。從 t08-screen 比較 t07b 與 t09b，追蹤時加 t09-nct。12 個名稱差一位，葡萄糖酸鋅列 37560461。補鐵加鋅只計加藥。

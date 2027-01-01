@@ -48,7 +48,10 @@ def assay_roles(abstract, pairs, *, viability_markers=False):
             role = (
                 rf"(?:{role}|,\s+a marker to validate the cotyledon['’]s viability\b)"
             )
-        pattern = rf"{term}{role}|\b{STANDARD}\s*\(\s*{term}\s*\)"
+        # Some abstracts include the standard concentration inside the same
+        # parentheses. A list of other drugs must never match as a unit.
+        concentration = r"(?:\s*,\s*\d+(?:\.\d+)?\s*(?:[pnumμµ]g|g)\s*/\s*(?:mL|L))?"
+        pattern = rf"{term}{role}|\b{STANDARD}\s*\(\s*{term}{concentration}\s*\)"
         for match in re.finditer(pattern, abstract, re.I):
             hints.append({"term": name, "start": match.start(), "end": match.end()})
         if definition:
