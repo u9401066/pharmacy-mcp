@@ -256,3 +256,64 @@ def test_t77_sisters_is_one_reading_lead_while_trap_ms_needs_a_review():
                 )
                 == frozen
             )
+
+
+def test_t86_untagged_four_arm_paper_reaches_review_and_cannot_be_counted_twice():
+    before = read(D / "t86-before.json")
+    after = read(D / "t86-after.json")
+    final = read(D / "t86-screen.json")
+    pid = "17479164"
+    assert pid in before["publication_types"]["other_or_missing"]
+    assert pid in before["groups"]["compare_arms"]
+    assert pid in after["groups"]["fulltext_review"]
+    assert pid not in after["first_mentions"]
+    progress = final["abstract_progress"]
+    assert not progress["credit"] and not progress["clinical_transfer"]
+    assert len(progress["screened"]) == 71 and len(progress["pending"]) == 197
+    states = [
+        progress["screened"],
+        progress["pending"],
+        final["groups"]["fulltext_review"],
+        final["groups"]["hold"],
+    ]
+    assert states[-1] == ["33732976"]
+    assert len(set().union(*states)) == sum(map(len, states)) == 283
+    assert "36542478" in states[-2]
+    assert "32073221" in progress["screened"]
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        options = {
+            "all_novel": True,
+            "additional_receipt": [D / "t83-receipts.json"],
+            "check_registrations": True,
+        }
+        args = (
+            Path(base),
+            D / "sweep-114-t82b.json",
+            D / "t82b-status.json",
+            D / "t84-receipts.json",
+            D / "t86-methods.json",
+            "t84",
+            D / "t84-notes.json",
+        )
+        assert M["report"](*args, **options) == before
+        options["additional_notes"] = [D / "t85-notes.json"]
+        assert M["report"](*args, **options) == after
+        options["abstract_notes"] = [D / "t86-notes.json"]
+        assert M["report"](*args, **options) == read(D / "t86-progress.json")
+        options["abstract_notes"].append(D / "t86-species.json")
+        assert M["report"](*args, **options) == final
+
+
+def test_t86_stale_and_held_abstracts_cannot_be_marked_screened():
+    pid = "32073221"
+    note = read(D / "t86-species.json")[pid]
+    reading = read(D / "t84-reading.json")
+    for key in ("pmc", "abstract_sha256", "basis", "next_step"):
+        with pytest.raises(ValueError):
+            M["screen_progress"](reading, {pid: {**note, key: ""}})
+    for bad in ("33732976", "36542478", "99999999"):
+        with pytest.raises(ValueError, match="Not an open abstract"):
+            M["screen_progress"](reading, {bad: note})
+    path = D / "t86-notes.json"
+    with pytest.raises(ValueError, match="overlapping"):
+        M["merge_reviews"]([path, path])

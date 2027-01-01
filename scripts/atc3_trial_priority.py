@@ -40,7 +40,7 @@ def classify(item, tag):
     return {"priority": order[0] if order else "read_remaining", "cues": markers}
 
 
-def partition(articles, trials, reading):
+def partition(articles, trials, reading, *, all_novel=False):
     expected = {pid for ids in trials["pages"].values() for pid in ids}
     if expected != articles.keys() or expected != reading["records"].keys():
         raise ValueError("Different trial selection")
@@ -67,7 +67,12 @@ def partition(articles, trials, reading):
         ):
             raise ValueError("Unverified abstract")
         tag = by_pid[pid]
-        if tag not in {"protocol", "veterinary", "check_population_and_arms"}:
+        if all_novel and tag == "conflicting_types":
+            groups["check_publication_types"].append(pid)
+            continue
+        if tag not in {"protocol", "veterinary", "check_population_and_arms"} and not (
+            all_novel and tag == "other_or_missing"
+        ):
             raise ValueError("Unknown trial metadata")
         mark = classify(item, tag)
         groups[mark["priority"]].append(pid)
@@ -155,6 +160,31 @@ def registration_check(cache, reading, articles):
     }
 
 
+def screen_progress(reading, notes):
+    """Keep abstract screening, verified full texts and pending work disjoint."""
+    records = reading["records"]
+    pending = {k for k, v in records.items() if v["action"] == "read_abstract"}
+    for pid, note in notes.items():
+        if pid not in pending or records[pid]["holds"]:
+            raise ValueError("Not an open abstract")
+        row = records[pid]
+        if (
+            not row["abstract_sha256"]
+            or note["abstract_sha256"] != row["abstract_sha256"]
+            or note["pmc"] != row["pmc"]
+        ):
+            raise ValueError("Changed abstract or PMCID")
+        if not note["basis"].strip() or not note["next_step"].strip():
+            raise ValueError("Missing screening rationale or follow-up")
+    return {
+        "scope": "abstract_screen_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "screened": sorted(notes, key=int),
+        "pending": sorted(pending - notes.keys(), key=int),
+    }
+
+
 def report(
     cache,
     sweep,
@@ -166,16 +196,38 @@ def report(
     *,
     additional_notes=(),
     check_registrations=False,
+    all_novel=False,
+    additional_receipt=(),
+    abstract_notes=(),
 ):
-    inputs = (sweep, status, receipts, methods, notes, *additional_notes)
+    inputs = (
+        sweep,
+        status,
+        receipts,
+        methods,
+        notes,
+        *additional_notes,
+        *additional_receipt,
+        *abstract_notes,
+    )
     if len({path.name for path in inputs}) != len(inputs):
         raise ValueError("Repeated source filename")
     reviewed = merge_reviews((notes, *additional_notes))
     source = read(methods)
     files = [cache / name for name in source["queries"] if Path(name).name == name]
-    if source != M["join"](cache, sweep, files):
+    if source != M["join"](cache, sweep, files, additional=additional_receipt):
         raise ValueError("Changed method search")
     trials = M["trial_queue"](source, files, prefix)
+    metadata = {}
+    if all_novel:
+        # A journal-article tag may hide a factorial trial. Retain the tags,
+        # but route the complete selection through the same receipt checks.
+        pages = M["novel_pages"](source, prefix)
+        metadata = {
+            "selection": "all_novel",
+            "publication_types": trials["groups"],
+        }
+        trials = {**trials, "pages": pages}
     gate, articles = G["collect_with_articles"](cache, sweep, status, receipts)
     checked = M["reconcile"](cache, source, trials["pages"], read(receipts), gate)
     reading = M["reading_pages"](cache, source, checked, gate, reviewed, {})
@@ -183,7 +235,17 @@ def report(
         "inputs": {p.name: sha(p) for p in inputs},
         "through": source["through"],
         "prefix": prefix,
-        **partition(articles, trials, reading),
+        **metadata,
+        **(
+            {
+                "abstract_progress": screen_progress(
+                    reading, merge_reviews(abstract_notes)
+                )
+            }
+            if abstract_notes
+            else {}
+        ),
+        **partition(articles, trials, reading, all_novel=all_novel),
         **(
             {"registrations": registration_check(cache, reading, articles)}
             if check_registrations
@@ -197,6 +259,25 @@ if __name__ == "__main__":
     for name in ("cache", "sweep", "status", "receipts", "methods", "notes"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--prefix", required=True)
+    parser.add_argument(
+        "--abstract-notes",
+        type=Path,
+        action="append",
+        default=[],
+        help="Validate incremental abstract decisions and report remaining PMIDs separately",
+    )
+    parser.add_argument(
+        "--all-novel",
+        action="store_true",
+        help="Screen every new PMID including reports without a trial tag",
+    )
+    parser.add_argument(
+        "--additional-receipt",
+        type=Path,
+        action="append",
+        default=[],
+        help="Exclude already captured pages since the last sweep",
+    )
     parser.add_argument(
         "--check-registrations",
         action="store_true",

@@ -4650,3 +4650,18 @@ python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t82b.json" "$c"/t82epmc-*
 - [美國製劑核對](architecture/atc3/t85-identity.json)依方法段第六段的廠牌，對照 [Nutropin AQ](https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:%22NUTROPIN%20AQ%22&limit=5) 的 BLA020522 產品 001 及 [Actos](https://api.fda.gov/drug/drugsfda.json?search=products.brand_name:ACTOS&limit=2) 的 NDA021073 產品 002。前者登錄 Discontinued 僅限該美國品項，後者以 pioglitazone 鹼基當量標示。未據此認定實際批號、其他規格或台灣產品狀態。
 - 重播 [t84b](#t84b) 的方法段命令，將筆記改為 [t85-notes.json](architecture/atc3/t85-notes.json) 並去掉 `--reading-pages`，可比對[正文位置及雜湊](architecture/atc3/t85-sources.json)。巢狀結果標題逐層唯一才接受。
 - [差異](architecture/audits/ddi-20270101-t85b.json)新增一對一篇。[覆蓋](architecture/atc3/progress-114-t85b.json)至少一位 336 → 337，至少三位維持 316/459，仍差 98 席。t84b 的加藥更正不變。
+
+## t86
+
+[283 篇](architecture/atc3/t86-methods.json)中 240 篇在方法段檢索缺明確試驗標籤。[17479164](#t85b) 在三頁均標為 research-article 及 journal article，題名的 factorial 讓它進入[比較組待查](architecture/atc3/t86-before.json)。核讀原文後從 12 個提示移去一個，留 [11 個](architecture/atc3/t86-after.json)。標籤只決定閱讀順序。
+
+[初篩 29 篇](architecture/atc3/t86-notes.json)涵蓋比較組、暴露、其他角色和研究方案。另看[物種提示 42 篇](architecture/atc3/t86-species.json)。例如 32073221 同時有人體和小鼠資料。不能以動物關鍵字直接排除整篇。[進度](architecture/atc3/t86-screen.json)分四類，14 篇核讀全文、71 篇摘要初篩、1 篇撤稿隔離、197 篇待讀。初篩只記判讀依據和下一步，不代表無交互作用。
+
+以相同快取及原始收件重播。先排除 t83 已收九篇。新筆記需綁定 PMCID 與摘要雜湊，重複、變更、已核全文或隔離的 PMID 均停止。追加其他摘要判讀可重複使用 `--abstract-notes`。依 `abstract_progress.pending` 續讀。初篩結果保留原來的閱讀提示。
+
+```sh
+export PYTHONPATH=src
+c=.cache/atc3
+d=docs/architecture/atc3
+python scripts/atc3_trial_priority.py "$c" "$d/sweep-114-t82b.json" "$d/t82b-status.json" "$d/t84-receipts.json" "$d/t86-methods.json" "$d/t84-notes.json" --prefix t84 --additional-receipt "$d/t83-receipts.json" --all-novel --check-registrations --additional-notes "$d/t85-notes.json" --abstract-notes "$d/t86-notes.json" --abstract-notes "$d/t86-species.json"
+```

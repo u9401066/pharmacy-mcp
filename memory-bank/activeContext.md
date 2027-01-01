@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t86
+
+[進度與重播](../docs/atc3.md#t86)。計分維持 t85b。以 t86-screen 的 abstract_progress.pending 續查 197 篇，另看初篩步驟。新判讀分檔加 --abstract-notes，不覆寫前檔。保留 33732976 隔離。
+
 ## 2027-01-01 t85b
 
 [接手位置](../docs/atc3.md#t85b)。H01A-1 只有 pioglitazone 計入，leuprorelin 仍只屬加藥比較，human insulin 仍有鉗夾條件差異。以 t85b 計分，sweep 已含 t83 與 t84。下一輪合併 t84-notes 及 t85-notes 排程，勿重讀 17479164。
