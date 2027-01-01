@@ -1,0 +1,101 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t26ab",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s88-fus": {
+      "query": "(\"fusidic acid\"[tiab]) AND (alone[tiab] OR monotherap*[tiab] OR factorial[tiab] OR \"three groups\"[tiab] OR \"four groups\"[tiab]) AND (combination[tiab] OR combined[tiab] OR coadministration[tiab] OR plus[tiab]) AND (random*[tiab] OR crossover[tiab] OR clinical trial[pt]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 45,
+      "pmids": [
+        "22258931",
+        "11809642",
+        "32728814",
+        "15901972",
+        "30650266",
+        "35972834",
+        "8521744",
+        "3903779",
+        "43150982"
+      ],
+      "total": 9,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "43150982": {
+      "pmid": "43150982",
+      "title": "Comparative effects of topical diltiazem combined with fusidic acid versus fusidic acid monotherapy on episiotomy wound healing, pain reduction, and resumption of sexual activity: a randomized controlled study.",
+      "year": "2026",
+      "doi": "10.1016/j.xagr.2026.100718",
+      "abstract_sha256": "445ce255568d1d012cb65f9b622189ac8336f0a4839f19bd8bc1fe48de405055",
+      "pmcid": "PMC13841373",
+      "xml_sha256": "0aee01d886d7db13f32d209f922b6ed98b5a272f5f6e260aa2f93735087983b1"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "原文與公開紀錄的時序有差異。",
+        "next_step": "向原刊追原始登錄、計畫與修訂歷程，另查單藥對照。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "43150982": "論文稱 2025 年四月登錄，NCT07545187 的首次提交為 2026-04-15，晚於 2025-06-01 開始收案。"
+        },
+        "variables": [
+          "registration_date",
+          "enrollment_start",
+          "comparator"
+        ],
+        "uncertainty": "是否在收案前登錄有待釐清。"
+      },
+      "pair": [
+        "diltiazem",
+        "fusidic acid"
+      ],
+      "searches": [
+        "s88-fus"
+      ],
+      "findings": [
+        {
+          "pmid": "43150982",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "day three REEDA wound healing score after sequential topical treatment",
+          "direction": "decreased",
+          "observation": "100 人隨機比較外用 diltiazem 2% 凝膠後約 15 分鐘再用 fusidic acid 2% 乳膏與單用乳膏。第三日 REEDA 平均分數 3.2±1.0 對 4.5±1.1，P<0.001。",
+          "pathways": [],
+          "measurements": {
+            "n": 100.0,
+            "per_arm": 50.0,
+            "day": 3.0,
+            "combined_mean": 3.2,
+            "control_mean": 4.5
+          },
+          "locator": "Results / REEDA wound-healing scores / p[1]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "diltiazem",
+        "fusidic acid"
+      ],
+      "pmid": "43150982",
+      "endpoint": "day three REEDA wound healing score after sequential topical treatment",
+      "locator": "Results / REEDA wound-healing scores / p[1]",
+      "source_sha256": "0aee01d886d7db13f32d209f922b6ed98b5a272f5f6e260aa2f93735087983b1",
+      "index_drug": "fusidic acid",
+      "measured_entity": "physiologic_response",
+      "population": "產後會陰切開傷口，兩組均使用 fusidic acid。",
+      "limits": "僅有加藥比較。無獨立 diltiazem 組，不能推定交互作用或協同。登錄日期不一致。"
+    }
+  ]
+}

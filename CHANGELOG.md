@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Check trial timing against archived articles and registry records](docs/atc3.md#t26b). Surface three unresolved comparisons in agent queries and retain four additional publications.
+
 - [Reconcile 15 oversized searches in 50 date windows](docs/atc3.md#t25). Keep 722 new PubMed records separate from confirmed interactions.
 
 - [Link four ATTIRE reports by paired registry IDs](docs/atc3.md#t24b). Add five studies covering human albumin, retain different sodium endpoints and separate product compatibility from clinical outcomes.

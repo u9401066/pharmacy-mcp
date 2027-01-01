@@ -1,0 +1,103 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t26b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t25-method": {
+      "query": "41814182[pmid] OR 32965691[pmid] OR 41721238[pmid] OR 27423899[pmid] OR 39867782[pmid] OR 23087011[pmid] OR 40604030[pmid]",
+      "observed": "2027-01-01",
+      "limit": 7,
+      "pmids": [
+        "40604030",
+        "27423899",
+        "32965691",
+        "23087011",
+        "41814182",
+        "39867782",
+        "41721238"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "41814182": {
+      "pmid": "41814182",
+      "title": "Transthoracic echocardiographic evaluation of maternal cardiac output: colloid preload versus crystalloid coload during cesarean delivery under spinal anesthesia: randomized clinical trial.",
+      "year": "2026",
+      "doi": "10.1186/s12871-026-03702-5",
+      "abstract_sha256": "87deaf317e8545d2a21ca8274c9e847e13d350c2f820981e7328dd3661a7d9f3",
+      "pmcid": "PMC13094117",
+      "xml_sha256": "7e5ac975bd15a2273f633b285cc71d6494fffa3ac3daa853f1144c38468bef6c"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "保留總量原值，不能從兩種策略分離人白蛋白效果。",
+        "next_step": "查修訂版計畫、晶體液給藥記錄及總劑量原始單位，勿自動換算。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "source_discrepancy",
+        "contexts": {
+          "41814182": "登錄兩組晶體液輸注均為 15 分鐘，論文方法均為 5 分鐘。登錄總量欄位為 mg，論文以 mcg 報告。"
+        },
+        "variables": [
+          "fluid_timing",
+          "titration",
+          "measurement_unit",
+          "comparator"
+        ],
+        "uncertainty": "登錄無結果表，無從核實實際輸注時序及單位。"
+      },
+      "pair": [
+        "human albumin",
+        "phenylephrine"
+      ],
+      "searches": [
+        "t25-method"
+      ],
+      "findings": [
+        {
+          "pmid": "41814182",
+          "design": "randomized_trial",
+          "relation": "primary_source",
+          "endpoint": "total titrated phenylephrine dose through delivery by randomized fluid strategy",
+          "direction": "no_significant_change",
+          "observation": "兩組預防性輸注並依血壓調整 phenylephrine。晶體液組與白蛋白組至生產的總量中位數為 666（454–1200）及 600（424–1150）µg，正文 P=0.142，表二 P=0.14。主要心輸出量的組別與時間交互作用 P=0.067。",
+          "pathways": [],
+          "measurements": {
+            "n": 162.0,
+            "per_arm": 81.0,
+            "albumin_pct": 5.0,
+            "albumin_ml": 250.0,
+            "control_mcg": 666.0,
+            "combination_mcg": 600.0,
+            "dose_p": 0.142,
+            "cardiac_output_interaction_p": 0.067
+          },
+          "locator": "Table 2"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "human albumin",
+        "phenylephrine"
+      ],
+      "pmid": "41814182",
+      "endpoint": "total titrated phenylephrine dose through delivery by randomized fluid strategy",
+      "locator": "Table 2",
+      "source_sha256": "7e5ac975bd15a2273f633b285cc71d6494fffa3ac3daa853f1144c38468bef6c",
+      "index_drug": "phenylephrine",
+      "measured_entity": "physiologic_response",
+      "population": "NCT06654687，全期單胎 ASA II 擇期剖腹產。5% 人白蛋白預輸 250 mL 後給乳酸林格液 750 mL，對照僅用乳酸林格液 1000 mL。",
+      "limits": "次要終點。輸液組成與時序一起改變。登錄及論文的晶體液輸注時間與總量欄位單位不同。不推定等效或轉用台灣 25% 製劑。"
+    }
+  ]
+}

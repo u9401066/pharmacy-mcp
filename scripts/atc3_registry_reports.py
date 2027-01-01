@@ -4,7 +4,9 @@ import argparse
 import json
 import re
 import runpy
+from datetime import date
 from pathlib import Path
+from xml.etree import ElementTree
 
 LINKS = runpy.run_path(str(Path(__file__).with_name("atc3_registration_links.py")))
 read, sha = LINKS["read"], LINKS["sha"]
@@ -70,6 +72,111 @@ def inspect_trial(trial, nct, pmids):
     }
 
 
+def chronology(status):
+    """A submission, public posting and study start can be three distinct dates."""
+    start = status.get("startDateStruct", {})
+    posted = status.get("studyFirstPostDateStruct", {})
+    submitted = status.get("studyFirstSubmitDate")
+
+    def full(value):
+        if not isinstance(value, str) or not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value
+        ):
+            return None
+        return date.fromisoformat(value)
+
+    first = full(submitted)
+    actual = full(start.get("date")) if start.get("type") == "ACTUAL" else None
+    public = full(posted.get("date")) if posted.get("type") == "ACTUAL" else None
+    if first and public and public < first:
+        raise ValueError("Posting precedes submission")
+
+    def compare(value):
+        if not value or not actual:
+            return "unknown"
+        return "before" if value < actual else "after" if value > actual else "same_day"
+
+    return {
+        "start": start,
+        "submitted": submitted,
+        "posted": posted,
+        "submission_vs_start": compare(first),
+        "posting_vs_start": compare(public),
+    }
+
+
+def audit_dates(cache, receipts, preflight, plan):
+    """Bind the reviewed paper to a registry snapshot. Never establish efficacy."""
+    gate = runpy.run_path(str(Path(__file__).with_name("atc3_preflight.py")))["replay"](
+        cache, preflight
+    )
+    if gate["inputs"].get(receipts.name) != sha(receipts):
+        raise ValueError("Changed search selection")
+    result = {}
+    for pid, note in read(plan).items():
+        nct, pmc, tag = note["nct"], note["pmc"], note["tag"]
+        if (
+            not re.fullmatch("NCT[0-9]{8}", nct)
+            or not re.fullmatch("PMC[1-9][0-9]*", pmc)
+            or not re.fullmatch("[a-z0-9]+", tag)
+            or not note["next_step"].strip()
+            or not note["basis"].strip()
+        ):
+            raise ValueError("Invalid registration review")
+        record = gate["records"][pid]
+        article = cache / "review" / (pmc + ".xml")
+        if (
+            record["holds"]
+            or not record["abstract_sha256"]
+            or sha(article) != note["xml_sha256"]
+        ):
+            raise ValueError("Unverified paper")
+        root = ElementTree.parse(article)
+        section_body = root.find("./body")
+        body = " ".join(section_body.itertext()) if section_body is not None else ""
+        if (
+            root.findtext("./front/article-meta/article-id[@pub-id-type='pmid']") != pid
+            or root.findtext("./front/article-meta/article-id[@pub-id-type='pmcid']")
+            != pmc
+            or set(re.findall(r"\bNCT[0-9]{8}\b", body)) != {nct}
+        ):
+            raise ValueError("Changed trial identity")
+        path = cache / "review" / f"{tag}-{nct}.raw"
+        log = read(path.with_suffix(".log"))
+        url = f"https://clinicaltrials.gov/api/v2/studies/{nct}"
+        if (
+            sha(path) != log["sha256"]
+            or sha(path) != note["registry_sha256"]
+            or log["request"] != url
+            or log["response"] != f"200 {url} application/json"
+            or path.stat().st_size != log["size"]
+        ):
+            raise ValueError("Changed registry capture")
+        trial = read(path)
+        section = trial["protocolSection"]
+        if section["identificationModule"]["nctId"] != nct:
+            raise ValueError("Changed trial registry")
+        result[pid] = {
+            **note,
+            "abstract_sha256": record["abstract_sha256"],
+            "url": url,
+            "observed": log["observed"],
+            "dates": chronology(section["statusModule"]),
+            "last_update": section["statusModule"]["lastUpdatePostDateStruct"],
+            "enrollment": section["designModule"]["enrollmentInfo"],
+            "has_results": trial["hasResults"],
+        }
+    if not result:
+        raise ValueError("Missing registration review")
+    return {
+        "scope": "registry_timing_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "inputs": {p.name: sha(p) for p in (receipts, preflight, plan)},
+        "records": result,
+    }
+
+
 def audit(cache, receipts, preflight, plan):
     batch = LINKS["links"](cache, receipts, preflight)
     studies = batch["review"]
@@ -117,10 +224,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("cache", "receipts", "preflight", "plan"):
         parser.add_argument(name, type=Path)
+    parser.add_argument(
+        "--dates",
+        action="store_true",
+        help="Check trial dates against full-text identifiers",
+    )
     args = parser.parse_args()
+    build = audit_dates if args.dates else audit
     print(
         json.dumps(
-            audit(args.cache, args.receipts, args.preflight, args.plan),
+            build(args.cache, args.receipts, args.preflight, args.plan),
             ensure_ascii=False,
             indent=2,
         )

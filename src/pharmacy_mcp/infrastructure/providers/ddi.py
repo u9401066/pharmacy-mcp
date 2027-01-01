@@ -294,6 +294,18 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         )
     if "4079381" in pmids:
         warnings.append("用藥前後組內顯著性不同，不能推定組間變化顯著。")
+    if "41814182" in pmids:
+        warnings.append(
+            "5% 白蛋白研究的輸注時間及計量欄位與登錄不同。次要終點不能推定單藥效果、等效或 25% 製劑的反應。"
+        )
+    if "43150982" in pmids:
+        warnings.append(
+            "論文登錄日期與公開首次提交日期不同。僅有加藥對照，不能判定協同或直接交互作用。"
+        )
+    if "42708226" in pmids:
+        warnings.append(
+            "區分首日基準、預期暴露及相反方向的清除率。文獻模型估值非實測組間比，口服研究不能外推皮膚乳膏。"
+        )
     if "40609902" in pmids:
         warnings.append(
             "ATTIRE 事後次群。隨機分派的是白蛋白策略，對照亦可能給白蛋白，不能推定死亡單項或因果交互作用。"

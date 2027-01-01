@@ -154,3 +154,27 @@ def test_selected_new_pmids_check_actual_pmcid_and_count():
     methods = runpy.run_path(str(ROOT / "scripts/atc3_methods.py"))
     files = [f["file"] for responses in notes["access"].values() for f in responses]
     assert methods["cached_responses"](cache / "review", files) == notes["access"]
+
+
+def test_t26_method_search_preserves_the_full_selection():
+    read = M["read"]
+    report = read(D / "t26-methods.json")
+    chosen = read(D / "t26-selection.json")
+    gate = read(D / "t26-preflight.json")
+    receipts = read(D / "t26-receipts.json")
+    checked = read(D / "t26-selected.json")
+    assert len(report["records"]) == 105 and len(checked["records"]) == 7
+    assert (
+        not checked["credit"] and checked["records"]["41814182"]["pmc"] == "PMC13094117"
+    )
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        assert (
+            M["join"](
+                cache,
+                D / "sweep-114-t24b.json",
+                [cache / name for name in report["queries"]],
+            )
+            == report
+        )
+        assert M["reconcile"](cache, report, chosen, receipts, gate) == checked

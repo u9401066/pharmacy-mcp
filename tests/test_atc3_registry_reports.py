@@ -399,3 +399,125 @@ def test_albumin_routes_and_post_hoc_population_are_bounded_by_sources():
         ]
         assert f"≥{protocol['target_g_l']} g/L" in para
         assert f"below {protocol['intervention_below_g_l']} g/L" in para
+
+
+def test_registration_dates_do_not_impute_order_or_conflate_posting():
+    status = {
+        "startDateStruct": {"type": "ACTUAL", "date": "2025-04-10"},
+        "studyFirstSubmitDate": "2025-04-09",
+        "studyFirstPostDateStruct": {"type": "ACTUAL", "date": "2025-04-15"},
+    }
+    dates = M["chronology"](status)
+    assert (
+        dates["submission_vs_start"] == "before"
+        and dates["posting_vs_start"] == "after"
+    )
+    for change in [
+        {"type": "ESTIMATED", "date": "2025-04-10"},
+        {"type": "ACTUAL", "date": "2025-04"},
+    ]:
+        assert (
+            M["chronology"]({**status, "startDateStruct": change})[
+                "submission_vs_start"
+            ]
+            == "unknown"
+        )
+    assert (
+        M["chronology"]({**status, "studyFirstSubmitDate": "2025-04-10"})[
+            "submission_vs_start"
+        ]
+        == "same_day"
+    )
+    with pytest.raises(ValueError, match="precedes"):
+        M["chronology"]({**status, "studyFirstSubmitDate": "2025-04-16"})
+
+
+@pytest.mark.parametrize(
+    ("tag", "pid", "timing", "total"),
+    [("", "41814182", "before", 162), ("archive-", "43150982", "after", 100)],
+)
+def test_t26_trial_timing_is_separate_from_confirmed_partners(tag, pid, timing, total):
+    report = read(D / f"t26-{tag}timing.json")
+    assert not report["credit"] and not report["clinical_transfer"]
+    for filename, digest in report["inputs"].items():
+        assert M["sha"](D / filename) == digest
+    row = report["records"][pid]
+    assert (
+        row["dates"]["submission_vs_start"]
+        == row["dates"]["posting_vs_start"]
+        == timing
+    )
+    assert row["enrollment"] == {"count": total, "type": "ACTUAL"}
+    assert not row["has_results"]
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        assert (
+            M["audit_dates"](
+                Path(folder),
+                D / ("t26-archive.json" if tag else "t26-receipts.json"),
+                D / f"t26-{tag}preflight.json",
+                D / f"t26-{tag}timing-plan.json",
+            )
+            == report
+        )
+
+
+def test_t26_conflicts_are_bound_to_full_text_and_quarantined():
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    update = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))
+    pre = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    folder = os.getenv("PHARMACY_ATC3_CAPTURE_DIR")
+    for suffix, gate in [
+        ("a", "t25-preflight.json"),
+        ("ab", "t26-archive-preflight.json"),
+        ("b", "t26-preflight.json"),
+    ]:
+        packet = read(
+            ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-t26{suffix}.json"
+        )
+        (decision,) = packet["decisions"]
+        pre["check_selection"](read(D / gate), decision)
+        assert decision["follow_up"]["scope"] == "signal"
+        for item in packet["conditions"]:
+            pid = item["pmid"]
+            if item["locator"] == "abstract":
+                assert (
+                    item["source_sha256"]
+                    == read(D / gate)["records"][pid]["abstract_sha256"]
+                )
+            else:
+                pmc = {
+                    "42708226": "PMC13550937",
+                    "41814182": "PMC13094117",
+                    "43150982": "PMC13841373",
+                }[pid]
+                if folder:
+                    assert (
+                        update["xml_hash"](
+                            Path(folder) / "review" / (pmc + ".xml"),
+                            pid,
+                            item["locator"],
+                        )
+                        == item["source_sha256"]
+                    )
+    progress = read(D / "progress-114-t26b.json")
+    assert progress["counts"]["seats"]["after"]["at_least_3"] == 312
+    assert progress["evidence"]["FUSIDIC ACID"]["held"] == {
+        "diltiazem": ["43150982"],
+        "rifampin": ["27682068", "27813241", "42708226"],
+    }
+    exemplar = read(D / "identity-114.json")["exemplars"]["KC00197248"]
+    detail = product["albumin_route_review"](
+        exemplar, Path(folder) / "pklabels" if folder else None, batch="t26b"
+    )
+    assert detail["context_only"] == {
+        "terlipressin": ["40609902"],
+        "phenylephrine": ["41814182"],
+    }
+    assert (
+        detail["snapshot"] == progress["snapshot"] and not detail["clinical_transfer"]
+    )
+    assert len(detail["direct_partners"]) == 2
+    if folder:
+        product["extend_review"](
+            read(D / "product-114-t26b-review.json"), Path(folder) / "pklabels", "t26b"
+        )

@@ -115,8 +115,9 @@ PREVIOUS = {
     "t21b": "t19b",
     "t22b": "t21b",
     "t24b": "t22b",
+    "t26b": "t24b",
 }
-LATEST = "t24b"
+LATEST = "t26b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -184,6 +185,7 @@ CAPTURE_DATES = {
     "t21b": "20270101",
     "t22b": "20270101",
     "t24b": "20270101",
+    "t26b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -2551,7 +2553,7 @@ def lookup_many(codes):
     }
 
 
-def albumin_route_review(exemplar, cache=None):
+def albumin_route_review(exemplar, cache=None, *, batch="t24b"):
     """Keep the post hoc arm visible outside the three-partner cohort."""
     source = ROOT / "t24-albumin.json"
     if (
@@ -2561,7 +2563,21 @@ def albumin_route_review(exemplar, cache=None):
         raise ValueError("Changed supplemental route review")
     note = read(source)
     row = note["product"]
-    progress = read(ROOT / "progress-114-t24b.json")
+    if batch not in {"t24b", "t26b"}:
+        raise ValueError("Unreviewed supplemental snapshot")
+    progress = read(ROOT / f"progress-114-{batch}.json")
+    if batch == "t26b":
+        held = progress["evidence"][row["name"]]["held"]
+        if held != {"phenylephrine": ["41814182"]}:
+            raise ValueError("Changed albumin trial")
+        note["context_only"].update(held)
+        note["screen"]["studies"]["41814182"] = {
+            "route": "intravenous",
+            "basis": "5% 人白蛋白預輸後給乳酸林格液。登錄與試驗方法的晶體液時程不符，不能套用 25% 製劑。",
+        }
+        note["review"]["next_step"] = (
+            "依第 7 節核配伍限制。研究包含 5% 和 20% 製劑，未核台灣 25% 製劑的臨床效果。另追 NCT06654687 的時序與計量單位差異。"
+        )
     seat = progress["seats"][note["seat"]]
     if (seat["example_code"], seat["name"], exemplar["permit"], exemplar["form"]) != (
         row["code"],
@@ -2606,7 +2622,7 @@ def albumin_route_review(exemplar, cache=None):
 
 def _product_result(code, matches, index, notes, exemplars, registry):
     if not matches and code == "KC00197248":
-        return albumin_route_review(exemplars[code])
+        return albumin_route_review(exemplars[code], batch="t26b")
     records = index["records"]
     if not matches and registry:
         return {

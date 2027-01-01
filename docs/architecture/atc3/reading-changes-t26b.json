@@ -1,0 +1,419 @@
+{
+  "scope": "reading_changes_only",
+  "prior_sha256": "53fbd7fe9cb55b2ee37ea2f1b4e45b19d462fe7c048599bd6ca078cddce67a35",
+  "from": "20270101-t24b",
+  "through": "20270101-t26b",
+  "patch_sha256": "557571d1fb9d11497f3f6cf3c0126aaacf2b90a068beb684b06634e3a073b234",
+  "sources_added": [
+    "t25-receipts.json",
+    "t26-receipts.json"
+  ],
+  "new_conflicts": [],
+  "counts": {
+    "added": 53,
+    "removed": 4,
+    "reclassified": 0,
+    "unchanged": 1457
+  },
+  "changes": [
+    {
+      "pmid": "10451066",
+      "name": "CHLORAMBUCIL",
+      "partner": "azathioprine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "10451066",
+      "name": "CHLORAMBUCIL",
+      "partner": "cyclophosphamide",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "10451066",
+      "name": "CHLORAMBUCIL",
+      "partner": "methotrexate",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "10606896",
+      "name": "CHLORAMBUCIL",
+      "partner": "dexamethasone",
+      "before": null,
+      "after": "read_challenge_pair"
+    },
+    {
+      "pmid": "11911839",
+      "name": "DANTROLENE",
+      "partner": "adenosine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "1194383",
+      "name": "DANTROLENE",
+      "partner": "baclofen",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "1226625",
+      "name": "DANTROLENE",
+      "partner": "diazepam",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "13522409",
+      "name": "NYSTATIN",
+      "partner": "neomycin",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "13545590",
+      "name": "NOSCAPINE",
+      "partner": "codeine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "1361798",
+      "name": "FUSIDIC ACID",
+      "partner": "rifampin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "16570701",
+      "name": "FUSIDIC ACID",
+      "partner": "levofloxacin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "16898486",
+      "name": "CHLORAMBUCIL",
+      "partner": "cyclophosphamide",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "16898486",
+      "name": "CHLORAMBUCIL",
+      "partner": "cyclosporine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "16898486",
+      "name": "CHLORAMBUCIL",
+      "partner": "methylprednisolone",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "16898486",
+      "name": "CHLORAMBUCIL",
+      "partner": "mycophenolate mofetil",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "16898486",
+      "name": "CHLORAMBUCIL",
+      "partner": "prednisone",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "17021843",
+      "name": "CHLORAMBUCIL",
+      "partner": "cyclophosphamide",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "17021843",
+      "name": "CHLORAMBUCIL",
+      "partner": "gemcitabine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "17021843",
+      "name": "CHLORAMBUCIL",
+      "partner": "methotrexate",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "17108137",
+      "name": "CHLORAMBUCIL",
+      "partner": "cisplatin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "17595541",
+      "name": "FUSIDIC ACID",
+      "partner": "metronidazole",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "17595541",
+      "name": "FUSIDIC ACID",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "18371637",
+      "name": "NOSCAPINE",
+      "partner": "morphine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "18970639",
+      "name": "NOSCAPINE",
+      "partner": "morphine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "19912801",
+      "name": "DANTROLENE",
+      "partner": "nifedipine",
+      "before": null,
+      "after": "read_challenge_pair"
+    },
+    {
+      "pmid": "21149626",
+      "name": "FUSIDIC ACID",
+      "partner": "vancomycin",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "22079300",
+      "name": "NOSCAPINE",
+      "partner": "morphine",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "23571532",
+      "name": "FUSIDIC ACID",
+      "partner": "rifampin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "27270283",
+      "name": "FUSIDIC ACID",
+      "partner": "rifampin",
+      "before": "read_abstract_pair",
+      "after": null
+    },
+    {
+      "pmid": "3245016",
+      "name": "CHLORAMBUCIL",
+      "partner": "methylprednisolone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "34359458",
+      "name": "NOSCAPINE",
+      "partner": "codeine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "34359458",
+      "name": "NOSCAPINE",
+      "partner": "morphine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "36087660",
+      "name": "CHLORAMBUCIL",
+      "partner": "cyclophosphamide",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "36087660",
+      "name": "CHLORAMBUCIL",
+      "partner": "flutamide",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "36087660",
+      "name": "CHLORAMBUCIL",
+      "partner": "mycophenolate mofetil",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "36087660",
+      "name": "CHLORAMBUCIL",
+      "partner": "tamoxifen",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "41918525",
+      "name": "FUSIDIC ACID",
+      "partner": "amoxicillin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "41918525",
+      "name": "FUSIDIC ACID",
+      "partner": "ciprofloxacin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "41918525",
+      "name": "FUSIDIC ACID",
+      "partner": "doxycycline",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "41918525",
+      "name": "FUSIDIC ACID",
+      "partner": "levofloxacin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42948604",
+      "name": "FUSIDIC ACID",
+      "partner": "doxycycline",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42948604",
+      "name": "FUSIDIC ACID",
+      "partner": "gentamicin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "42948604",
+      "name": "FUSIDIC ACID",
+      "partner": "linezolid",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "43150982",
+      "name": "FUSIDIC ACID",
+      "partner": "diltiazem",
+      "before": "read_title_pair",
+      "after": null
+    },
+    {
+      "pmid": "43253581",
+      "name": "THYROID",
+      "partner": "cisatracurium",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "4616209",
+      "name": "DANTROLENE",
+      "partner": "diazepam",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "5601703",
+      "name": "NOSCAPINE",
+      "partner": "morphine",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "6399928",
+      "name": "DANTROLENE",
+      "partner": "verapamil",
+      "before": null,
+      "after": "retrieve_abstract"
+    },
+    {
+      "pmid": "7434066",
+      "name": "CHLORAMBUCIL",
+      "partner": "prednisone",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "7903202",
+      "name": "CHLORAMBUCIL",
+      "partner": "doxorubicin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "8089863",
+      "name": "CHLORAMBUCIL",
+      "partner": "cyclophosphamide",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "8208913",
+      "name": "CHLORAMBUCIL",
+      "partner": "prednisolone",
+      "before": null,
+      "after": "read_title_pair"
+    },
+    {
+      "pmid": "8462231",
+      "name": "HUMAN ALBUMIN",
+      "partner": "chloroquine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "8663001",
+      "name": "CHLORAMBUCIL",
+      "partner": "cisplatin",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "8761185",
+      "name": "CHLORAMBUCIL",
+      "partner": "azathioprine",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "8761185",
+      "name": "CHLORAMBUCIL",
+      "partner": "cyclophosphamide",
+      "before": null,
+      "after": "read_abstract_pair"
+    },
+    {
+      "pmid": "9073558",
+      "name": "DANTROLENE",
+      "partner": "nifedipine",
+      "before": null,
+      "after": "read_abstract_pair"
+    }
+  ]
+}

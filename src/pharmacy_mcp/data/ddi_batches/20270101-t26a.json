@@ -1,0 +1,192 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-t26a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "t25-t07-fus-3": {
+      "query": "((fusidic-acid[tiab] OR fusidate[tiab] OR fucidin[tiab]) AND (pharmacokinetic*[tiab] OR pharmacodynamic*[tiab] OR kinetics[tiab] OR plasma[tiab] OR bioavailability[tiab] OR clearance[tiab] OR concentration*[tiab] OR serum[tiab]) AND (rifampin[tiab] OR ritonavir[tiab] OR flucloxacillin[tiab] OR rifampicin[tiab] OR antiretrovirals[tiab] OR cyclosporine[tiab] OR tacrolimus[tiab] OR lopinavir[tiab] OR voriconazole[tiab] OR vancomycin[tiab] OR erythromycin[tiab] OR azithromycin[tiab] OR penicillin[tiab] OR fluconazole[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))) AND (2015:2027[dp])",
+      "observed": "2027-01-01",
+      "limit": 100,
+      "pmids": [
+        "27228193",
+        "36359886",
+        "28746830",
+        "29333608",
+        "32131456",
+        "29375518",
+        "27599662",
+        "32063947",
+        "31538294",
+        "25950954",
+        "26453147",
+        "32330996",
+        "27813241",
+        "34215177",
+        "31131213",
+        "25059818",
+        "36622214",
+        "35171906",
+        "31333599",
+        "27316688",
+        "36510590",
+        "35326780",
+        "27270283",
+        "27458225",
+        "27896620",
+        "35691172",
+        "39508053",
+        "42948604",
+        "37181147",
+        "28735049",
+        "41918525",
+        "29712650",
+        "36869962",
+        "27682068",
+        "39955481",
+        "39086653",
+        "26774158",
+        "43207719",
+        "40287901",
+        "38341568",
+        "25253536",
+        "39788229",
+        "34475719",
+        "26895605",
+        "39627111",
+        "37125211",
+        "39830519",
+        "38823276",
+        "42708226",
+        "38532184",
+        "29171572",
+        "40936363",
+        "26297246",
+        "42800844",
+        "31032795",
+        "41892459"
+      ],
+      "total": 56,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "42708226": {
+      "pmid": "42708226",
+      "title": "A prospective pharmacokinetic interaction study between rifampicin and fusidic acid for the treatment of staphylococcal infections.",
+      "year": "2026",
+      "doi": "10.1093/jac/dkag293",
+      "abstract_sha256": "91230ec782cecef9690ac4242978c25c1b62ff4c1551bd84127fa7d7be84079e",
+      "pmcid": "PMC13550937",
+      "xml_sha256": "4a28686cfc69a392f589b35fb602d90641d1ab227ceb82bc9e5ae11789baa551"
+    },
+    "27813241": {
+      "pmid": "27813241",
+      "title": "Population pharmacokinetics of rifampicin in adult patients with osteoarticular infections: interaction with fusidic acid.",
+      "year": "2017",
+      "doi": "10.1111/bcp.13178",
+      "abstract_sha256": "9b5d736204fae370daf416375dcc0e17aad56d4b35ff92773d263ec2a2cb3831",
+      "pmcid": "PMC5401979"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "三篇的分析物、用藥時序、背景及參照不一致。",
+        "next_step": "追預期暴露來源、清除率單位及原藥與代謝物分組資料，核實時間相依性。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "42708226": "首日對穩態的模型估計，清除率自我抑制與誘導可能並存，rifampicin 每日兩次。",
+          "27813241": "分析相反方向，回溯共變數模型，rifampicin 每日三次。"
+        },
+        "variables": [
+          "analyte",
+          "administration_frequency",
+          "reference",
+          "autoinhibition",
+          "study_design"
+        ],
+        "uncertainty": "不同方向和對照無法合併。27682068 第六週相對預期值，沒有隨機單藥藥動組。"
+      },
+      "pair": [
+        "rifampin",
+        "fusidic acid"
+      ],
+      "searches": [
+        "t25-t07-fus-3"
+      ],
+      "findings": [
+        {
+          "pmid": "42708226",
+          "design": "human_pk",
+          "relation": "supporting_endpoint",
+          "endpoint": "modeled fusidic acid AUC over the dose interval versus day one",
+          "direction": "reported",
+          "observation": "十人前瞻試驗。研究模型估計 fusidic acid 第二天對首日 AUCτ 比為 4.09，95% CI 1.026–25.641。穩態比 1.76，95% CI 0.049–34.918。早期自我抑制可能抵銷後期誘導，穩態方向未確定。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "fa_first_n": 4.0,
+            "rif_first_n": 6.0,
+            "day2_modeled_ratio": 4.09,
+            "day2_low": 1.026,
+            "day2_high": 25.641,
+            "steady_modeled_ratio": 1.76,
+            "steady_low": 0.049,
+            "steady_high": 34.918
+          },
+          "locator": "Results / Population pharmacokinetic model for fusidic acid / p[4]"
+        },
+        {
+          "pmid": "27813241",
+          "design": "observational",
+          "relation": "association",
+          "endpoint": "modeled apparent clearance of rifampicin with fusidic acid as covariate",
+          "direction": "decreased",
+          "observation": "62 人回溯研究，口服 rifampicin 300 mg 每日三次。模型估計合併與未合併 fusidic acid 的 rifampicin 表觀清除率為 5.1 與 13.7。摘要單位待核。",
+          "pathways": [],
+          "measurements": {
+            "n": 62.0,
+            "rifampicin_mg": 300.0,
+            "daily": 3.0,
+            "with_fa_reported": 5.1,
+            "without_fa_reported": 13.7
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "fusidic acid",
+        "rifampin"
+      ],
+      "pmid": "42708226",
+      "endpoint": "modeled fusidic acid AUC over the dose interval versus day one",
+      "locator": "Results / Population pharmacokinetic model for fusidic acid / p[4]",
+      "source_sha256": "4a28686cfc69a392f589b35fb602d90641d1ab227ceb82bc9e5ae11789baa551",
+      "index_drug": "fusidic acid",
+      "measured_entity": "parent",
+      "population": "隨機先給一種研究藥，首日另有靜脈 β-內醯胺，24 小時後停靜脈並加入另一研究藥。口服 fusidic acid 500 mg 每日三次，rifampicin 300 mg 每日兩次。",
+      "limits": "研究作者以觀測濃度建模，並非直接測得的組間比。首日背景、非線性自我抑制及時序難分離。不可推定台灣外用製劑。"
+    },
+    {
+      "pair": [
+        "fusidic acid",
+        "rifampin"
+      ],
+      "pmid": "27813241",
+      "endpoint": "modeled apparent clearance of rifampicin with fusidic acid as covariate",
+      "locator": "abstract",
+      "source_sha256": "9b5d736204fae370daf416375dcc0e17aad56d4b35ff92773d263ec2a2cb3831",
+      "index_drug": "rifampin",
+      "measured_entity": "parent",
+      "population": "回溯骨關節感染患者，fusidic acid 為共變數。",
+      "limits": "模型參數與原藥暴露不可互換，勿套用於代謝物或推算劑量。"
+    }
+  ]
+}

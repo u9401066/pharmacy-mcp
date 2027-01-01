@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t26b
+
+[仍為 312/459](../docs/atc3.md#t26b)。下批以 t26b sweep、status、triage、progress、product、t26baudit 為基準，對 t23-screen 時從 t22b 跨批重算。先讀 53 個新增方向。不可合併 27682068 的預期值與 42708226 的首日參照。
+
 ## 2027-01-01 t25 windows
 
 [15 組均補齊](../docs/atc3.md#t25)。沿用 t24b 基線，下批加入 t25-receipts。先確認 41814182 介入方法與表二，另查 42708226，勿用預測比值代替臨床測量。

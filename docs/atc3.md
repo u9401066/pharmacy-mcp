@@ -3594,3 +3594,22 @@ python scripts/atc3_page_extension.py "$d/sweep-114-t24b.json" t25 --windows /tm
 ```
 
 每一組必須核回原有 PMID、去重總數及重見的題名與摘要。若有漏頁、子頁再次截斷或同一 PMID 版本不同，保留該組收件指紋與待辦，其他組可以先審。原始收件遭更換或使用不同的查詢字串時停止整批。重複的 PMID 仍可對應不同研究終點，不能直接相加受試者。
+
+## t26b
+
+[固定 459 席](architecture/atc3/progress-114-t26b.json)有 312 席達三位直接夥伴（67.97%），離 414 席還差 102 席。兩個新配對與一對舊資料均有待核事項，未增加達標席次。圖譜共 1,346 對、[1,272 個 PMID](architecture/atc3/t26b-status.json)。[75 組訊號與九項終點](architecture/audits/ddi-20270101-t26b-queue.json)仍待釐清。
+
+| 供 agent 重播的藥對 | 研究資料與停止原因 |
+| --- | --- |
+| human albumin + phenylephrine | [41814182 表二](https://pmc.ncbi.nlm.nih.gov/articles/PMC13094117/) 兩臂各 81 人。對照與白蛋白組的 phenylephrine 總量中位數為 666、600 µg，正文 P=0.142。兩組晶體液輸注時間在[登錄](https://clinicaltrials.gov/study/NCT06654687)為 15 分鐘，論文方法為 5 分鐘。登錄總量欄標 mg，未張貼結果。保留原單位，勿換算臆補。不能由改變液體組成與時序的次要終點推定 5% 白蛋白的獨立效果，亦不能移用至台灣 KC00197248 的 25% 製劑。 |
+| fusidic acid + diltiazem | [43150982](https://pmc.ncbi.nlm.nih.gov/articles/PMC13841373/) 外用加藥與單用乳膏共 100 人，第三天傷口 REEDA 分數為 3.2 與 4.5。缺獨立 diltiazem 組。論文稱 2025 年四月登錄，[登錄站](https://clinicaltrials.gov/study/NCT07545187)首次提交日 2026-04-15，晚於 2025-06-01 開始收案。須追原計畫及登錄歷程。 |
+| fusidic acid + rifampin | [42708226](https://pmc.ncbi.nlm.nih.gov/articles/PMC13550937/) 十人前瞻研究。模型估計穩態對首日 AUCτ 比 1.76，95% 區間 0.049–34.918。與 [27682068](https://pubmed.ncbi.nlm.nih.gov/27682068/) 六人子集相對預期值、[27813241](https://pubmed.ncbi.nlm.nih.gov/27813241/) 62 人回溯分析另一種原藥的表觀清除率分列。後者 XML 重取未成功，仍待確認單位。自我抑制與誘導的時間差可能影響結果。不能對不同參照值取平均或外推至皮膚乳膏。 |
+
+[方法段檢索](architecture/atc3/t26-methods.json)共 105 篇，42 篇已有頁面，63 篇列為可回查。選七篇核對 PubMed 與 PMC 識別碼。用下列指令核回登錄的提交、公開與收案日。原文身分、登錄檔雜湊或論文版本不符時停止。只有實際且精確到日的日期可做先後比較，同日不推論先後。登錄日期本身不能證明研究品質。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_registry_reports.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/t26-receipts.json" "$d/t26-preflight.json" "$d/t26-timing-plan.json" --dates
+python scripts/atc3_registry_reports.py "$PHARMACY_ATC3_CAPTURE_DIR" "$d/t26-archive.json" "$d/t26-archive-preflight.json" "$d/t26-archive-timing-plan.json" --dates
+python scripts/atc3_product_evidence.py lookup KC00197248
+```

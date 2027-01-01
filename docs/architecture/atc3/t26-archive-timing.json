@@ -1,0 +1,46 @@
+{
+  "scope": "registry_timing_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "t26-archive.json": "aec3fefcaea84f70b6aa5676df774de9fd6c0c39e1b7f3750f1595586a8cd26b",
+    "t26-archive-preflight.json": "73a66177dd8dda71af43b1627841a66ffde536427a429f7ed3af035caef0fb0b",
+    "t26-archive-timing-plan.json": "450be769a7553454518a05e20037c7e28da51f458d94448484873d39cddf78ff"
+  },
+  "records": {
+    "43150982": {
+      "tag": "t26",
+      "pmc": "PMC13841373",
+      "nct": "NCT07545187",
+      "basis": "原文寫 2025 年四月登錄，登錄站首次提交為 2026 年四月。",
+      "next_step": "追登錄歷程及先前版本，不推定前瞻登錄或單一成分療效。",
+      "xml_sha256": "0aee01d886d7db13f32d209f922b6ed98b5a272f5f6e260aa2f93735087983b1",
+      "registry_sha256": "f79d88e016675f3331029cf4d3b085334cf25c05fc8ece4a433eeb5c5f669000",
+      "abstract_sha256": "445ce255568d1d012cb65f9b622189ac8336f0a4839f19bd8bc1fe48de405055",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT07545187",
+      "observed": "2027-01-01T18:23:04.635659+00:00",
+      "dates": {
+        "start": {
+          "date": "2025-06-01",
+          "type": "ACTUAL"
+        },
+        "submitted": "2026-04-15",
+        "posted": {
+          "date": "2026-04-22",
+          "type": "ACTUAL"
+        },
+        "submission_vs_start": "after",
+        "posting_vs_start": "after"
+      },
+      "last_update": {
+        "date": "2026-04-28",
+        "type": "ACTUAL"
+      },
+      "enrollment": {
+        "count": 100,
+        "type": "ACTUAL"
+      },
+      "has_results": false
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "scope": "registry_timing_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "t26-receipts.json": "fc7869d8414f074359695052508653a6f581559a2bd1c2882a913aa432f9b2a6",
+    "t26-preflight.json": "2ebc1500a7b19e27a1568b9e86c65306a7b0877521868d379638a4773f62a559",
+    "t26-timing-plan.json": "9c94e530797dc878dad1a076f45a80ca15bbe2adced035e6abadacb1f5bb2c21"
+  },
+  "records": {
+    "41814182": {
+      "tag": "t26",
+      "pmc": "PMC13094117",
+      "nct": "NCT06654687",
+      "basis": "兩組乳酸林格液的登錄時程均為 15 分鐘，論文方法均為 5 分鐘。登錄升壓劑總量欄位標 mg，論文表二為 mcg。",
+      "next_step": "核對執行計畫、次要終點單位與暴露。不由總量中位數推算個別需求。",
+      "xml_sha256": "7e5ac975bd15a2273f633b285cc71d6494fffa3ac3daa853f1144c38468bef6c",
+      "registry_sha256": "4847bade75db33bcfc3246f708649d0b7fbfad2bc93aecd659f4e66e93013401",
+      "abstract_sha256": "87deaf317e8545d2a21ca8274c9e847e13d350c2f820981e7328dd3661a7d9f3",
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT06654687",
+      "observed": "2027-01-01T18:23:04.434062+00:00",
+      "dates": {
+        "start": {
+          "date": "2024-10-27",
+          "type": "ACTUAL"
+        },
+        "submitted": "2024-10-22",
+        "posted": {
+          "date": "2024-10-23",
+          "type": "ACTUAL"
+        },
+        "submission_vs_start": "before",
+        "posting_vs_start": "before"
+      },
+      "last_update": {
+        "date": "2025-05-21",
+        "type": "ACTUAL"
+      },
+      "enrollment": {
+        "count": 162,
+        "type": "ACTUAL"
+      },
+      "has_results": false
+    }
+  }
+}
