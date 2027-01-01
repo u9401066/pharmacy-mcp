@@ -3338,3 +3338,16 @@ python scripts/atc3_term_recovery.py "$d/progress-114-t15b.json" "$d/sweep-114-t
   "$d/t15b-status.json" "$d/t16-focus.json" "$d/t16-variants.json" "$d/t16-gaps.json" \
   "$PHARMACY_ATC3_CAPTURE_DIR" --extra "$d/s50index-receipts.json"
 ```
+
+## t16-delta
+
+從 repo 根目錄執行下列指令，利用已凍結的兩次回查結果產生[逐篇差異](architecture/atc3/t16-term-delta.json)，無須重取摘要。兩次的代表品項身分基線不同時停止。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_term_delta.py "$d/s65-terms.json" "$d/t16-terms.json"
+```
+
+160 篇中有 96 篇新進這份回查清單，一篇既有文獻因配對改變而重開。其餘 63 篇的題名、摘要雜湊及候選相同，即使命中不同檢索頁也不重排，減少 39.4% 的本輪待讀筆數。這個比例只衡量候選量，未量測工時或 token。待讀的 97 篇含 34 篇 riboflavin 線索。前批另有 144 篇移出此範圍，不能推定已解決。若原文版本與候選同時改變，先核實來源。
+
+[17309451](https://pubmed.ncbi.nlm.nih.gov/17309451/) 新出現 clindamycin 與 zinc acetate 的詞彙配對。摘要的 73 人組用 clindamycin phosphate 加 benzoyl peroxide，75 人組用 erythromycin 加 zinc acetate。即使摘要未改，也必須重新判讀新配對，不能把這兩組合併為共同給藥。

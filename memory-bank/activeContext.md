@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 t16 delta
+
+[160 篇中先看 97 篇](../docs/atc3.md#t16-delta)。下一批由 t16-term-delta 取回 searches，先核對 1962651 的 heparin 需求及 34 篇 riboflavin 線索。17309451 是分組比較。由 t16-screen 及 t15b 接續，證據下一版 2027.1.1.63。307/459，仍差 107 席。
+
 ## 2027-01-01 t16
 
 [閱讀與夥伴缺口](../docs/atc3.md#t16)。接 t15b 的 progress、triage、product、sweep、status、t15bresult、t15baudit 及 t16-screen。下一資料批 t17a/b，2027.1.1.63。307/459，差 107。查 t16-terms 的 160 篇與 s65 比對，優先查 B03X-1 的 1962651，t04-notes 已排除 urea，另核 heparin 的分母與比較組。保留鹽型及授權缺口。
