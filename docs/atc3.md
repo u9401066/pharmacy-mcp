@@ -3710,3 +3710,23 @@ d=docs/architecture/atc3
 c="${PHARMACY_ATC3_CAPTURE_DIR:?}"
 python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t28b.json" "$c"/t33epmc-*.json --additional-receipt "$d/t29-receipts.json" --selection "$d/t33-selection.json" --receipts "$d/t33-receipts.json" --preflight "$d/t33-preflight.json"
 ```
+
+## t34
+
+從 [13 篇原文](architecture/atc3/t34-sources.json)中挑選[十篇的 27 筆引用](architecture/atc3/t34-refs.json)。只讀一份參考文獻清單，位置從 1 起算。核對 XML 雜湊、PMID、PMCID，從 pub-id 或 ext-link 的識別碼欄位取值，忽略正文和搜尋網址。只接受明確的來源關係，不能沿引用傳遞臨床結論。
+
+[識別碼合併](architecture/atc3/t34-citations.json)留下一筆缺 PMID 的引用（17551496 第一筆）。其餘 26 筆對應 24 篇，其中五篇已有收件。[新查 19 篇](architecture/atc3/t34-checked.json)有 18 篇 DOI 相符，18974579 的來源和回傳均缺 DOI，待從原刊核對。引用頁衝突、一個 DOI 對多個 PMID 或成分不符時停止。此批不增加直接夥伴。
+
+- [37374275](https://pmc.ncbi.nlm.nih.gov/articles/PMC10305135/) 實際使用 epoetin zeta，文中以 epoetin alfa 說明參照藥。不同製劑的效果不能合併。[23098625](https://pmc.ncbi.nlm.nih.gov/articles/PMC3495895/) 允許兩種 G-CSF 製劑，無法分離各自效果。
+- [19500405](https://pmc.ncbi.nlm.nih.gov/articles/PMC2708129/) 的細胞研究第 17 筆引用回到已收錄的[患者藥動研究 12721761](https://pubmed.ncbi.nlm.nih.gov/12721761/)。保留兩者的證據層次。
+
+有既有快取時以 Bash 重播。另加 `--prefix t34-ref` 可重建選單。僅給 `--pages` 產生 SDK 計畫，另給收件及版本檢查則核對回傳。
+
+```bash
+c="${PHARMACY_ATC3_CAPTURE_DIR:?}"
+d=docs/architecture/atc3
+python scripts/atc3_method_leads.py "$c" "$d/sweep-114-t28b.json" "$c"/t33epmc-*.json --additional-receipt "$d/t29-receipts.json" --selection "$d/t33-selection.json" --receipts "$d/t33-receipts.json" --preflight "$d/t33-preflight.json" --source-notes "$d/t34-notes.json"
+refs=("$c" "$d/sweep-114-t28b.json" "$d/t34-sources.json" "$d/t34-refs.json" "$d"/t{29,33}-receipts.json)
+python scripts/atc3_citation_queue.py "${refs[@]}"
+python scripts/atc3_citation_queue.py "${refs[@]}" --pages "$d/t34-selection.json" --receipts "$d/t34-receipts.json" --preflight "$d/t34-preflight.json"
+```

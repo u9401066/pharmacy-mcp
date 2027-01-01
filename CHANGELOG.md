@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Trace 27 selected references from verified XML to PubMed](docs/atc3.md#t34). Keep missing IDs, published comparisons and laboratory evidence separate.
+
 - [Include verified supplemental receipts in candidate selection](docs/atc3.md#t33). Reconcile 418 new records after skipping eight recent matches.
 
 - [Reconcile every article in the 85-report batch](docs/atc3.md#t32). Reject duplicate and missing dispositions and retain discrepant escitalopram estimates.
