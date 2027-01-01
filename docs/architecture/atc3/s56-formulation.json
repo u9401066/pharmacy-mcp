@@ -1,0 +1,117 @@
+{
+  "scope": "formulation_comparison_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "pmid": "40456820",
+  "doi": "10.1038/s41598-025-04573-5",
+  "pmcid": "PMC12130181",
+  "source": "https://pubmed.ncbi.nlm.nih.gov/40456820/",
+  "access_sha256": "e53a75bd30de0428fb7dc941ef7fadf7ea6144250908b20f502d9abf4c9beadd",
+  "locator": "Table 9",
+  "row_block_sha256": "fa9c5fbd6ee3d0f82bc2ce2f5f840c0c6dc2f3e0039624d9f70c759928bb892e",
+  "study": "ACTRN12622000289718",
+  "completed": 36,
+  "formulation": "IHL-675 A",
+  "dose_mg": {
+    "hydroxychloroquine sulfate": 200,
+    "cannabidiol": 150
+  },
+  "contrast": "IHL-675 A / reference, geometric least squares means, percent",
+  "estimates": [
+    {
+      "analyte": "hydroxychloroquine sulfate",
+      "reference": "Plaquenil",
+      "endpoint": "Cmax",
+      "unit": "ng/mL",
+      "combination_n": 12,
+      "combination_glsm": 49.2,
+      "reference_n": 12,
+      "reference_glsm": 51.0,
+      "ratio_pct": 96.5,
+      "ci90_pct": [
+        69.83,
+        133.43
+      ]
+    },
+    {
+      "analyte": "hydroxychloroquine sulfate",
+      "reference": "Plaquenil",
+      "endpoint": "AUC0-last",
+      "unit": "h*ng/mL",
+      "combination_n": 12,
+      "combination_glsm": 2088.4,
+      "reference_n": 12,
+      "reference_glsm": 2476.7,
+      "ratio_pct": 84.3,
+      "ci90_pct": [
+        59.41,
+        119.68
+      ]
+    },
+    {
+      "analyte": "hydroxychloroquine sulfate",
+      "reference": "Plaquenil",
+      "endpoint": "AUC0-inf",
+      "unit": "h*ng/mL",
+      "combination_n": 5,
+      "combination_glsm": 2582.8,
+      "reference_n": 10,
+      "reference_glsm": 3270.3,
+      "ratio_pct": 79.0,
+      "ci90_pct": [
+        50.27,
+        124.07
+      ]
+    },
+    {
+      "analyte": "cannabidiol",
+      "reference": "Epidiolex",
+      "endpoint": "Cmax",
+      "unit": "ng/mL",
+      "combination_n": 12,
+      "combination_glsm": 176.2,
+      "reference_n": 12,
+      "reference_glsm": 116.0,
+      "ratio_pct": 152.0,
+      "ci90_pct": [
+        101.44,
+        227.75
+      ]
+    },
+    {
+      "analyte": "cannabidiol",
+      "reference": "Epidiolex",
+      "endpoint": "AUC0-last",
+      "unit": "h*ng/mL",
+      "combination_n": 12,
+      "combination_glsm": 738.6,
+      "reference_n": 12,
+      "reference_glsm": 672.0,
+      "ratio_pct": 109.9,
+      "ci90_pct": [
+        82.91,
+        145.72
+      ]
+    },
+    {
+      "analyte": "cannabidiol",
+      "reference": "Epidiolex",
+      "endpoint": "AUC0-inf",
+      "unit": "h*ng/mL",
+      "combination_n": 12,
+      "combination_glsm": 770.8,
+      "reference_n": 10,
+      "reference_glsm": 685.3,
+      "ratio_pct": 112.5,
+      "ci90_pct": [
+        83.09,
+        152.28
+      ]
+    }
+  ],
+  "hold": [
+    "複方與各自參照產品的劑型及組成同時改變，作者提出配方差異可能影響暴露，未單獨識別藥物代謝交互作用。",
+    "複方組 hydroxychloroquine 半衰期只在 12 人中 5 人可估。AUC∞ 不可靠。各 90% 區間均未完整落在 80% 到 125%。"
+  ],
+  "next_step": "追同配方下有無另一成分的給藥對照及可估終末相的樣本。不推論等效或共用安全。"
+}

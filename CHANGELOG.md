@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Recover saved papers once](docs/atc3.md#s56) and verify the complete file against the MCP receipt. Keep six formulation comparisons outside direct interaction counts.
 - [Return two rabies vaccine comparisons](docs/atc3.md#s55b) with registry sources. Keep the two earlier unresolved antimalarial comparisons on hold.
 - [Recover a previously held vaccine comparison](docs/atc3.md#s55) by verifying the formulation, trial arms and visit-specific denominators.
 - [Screen alternate spellings](docs/atc3.md#s54-variants) across 22,173 archived abstracts and citations. Track changes by PMID, registered name and partner.

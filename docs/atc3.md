@@ -2050,3 +2050,16 @@ python scripts/atc3_variants.py "$d/progress-114-s54b.json" "$d/sweep-114-s54b.j
 用 `python scripts/atc3_product_evidence.py lookup KC00969214` 重播[代表品項](architecture/atc3/product-114-s55b-review.json)。衛部菌疫輸字第000969號 Verorab 的第 3 節列肌肉及皮內注射。第 7 節警示狂犬病免疫球蛋白的干擾及不得混合或同部位注射，但未指明人源。仍須核對製劑及版次。不能把研究 PVRV-NG2 直接套入該品項。
 
 [待查 179 席](architecture/atc3/triage-114-s55b.json)中 24 席待讀摘要、5 席待取摘要、133 席擴查名稱與夥伴、17 席追其他來源。[原名佇列](architecture/atc3/reading-changes-s55b.json)新增 4 條、維持 1,510 條。[鹽型擴查差異](architecture/atc3/s55-variant-changes.json)新增 167 條、維持 750 條。兩份清單可能重疊，按 PMID 合併核讀，均不計分。
+
+## s56
+
+2027-01-01。PubMed Search MCP 的 `get_fulltext` 可能在對話只顯示前段。[28 份截短回應](architecture/atc3/s56-artifacts.json)對應 27 份不同的本機存檔。用 `read_session` 一次讀取每份保存的 JSON。核對位移、截短標記、檔名、位元組數、雜湊、標題及文獻識別碼，再對應 s55b 收件。完整檔案只表示收到工具保存的內容，不能保證附錄、表格或原始版面均已取得。庫內不提交原文、工作階段代碼及存取憑證。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_artifacts.py .cache/atc3/review "$d/sweep-114-s55b.json" --existing "$d/s56-artifacts.json"
+```
+
+重播需要同批本機封存檔。受權使用原 MCP 工作階段且尚有原回應時，可於具 MCP SDK 的環境加 `--retrieve`，只讀缺少的檔案。下一批省略 `--existing` 後另存新清單。工作階段失效、內容仍截短、PMID 多版本或雜湊不合即停止。讀取時間取自首次本機檔案時間，複製後重播保留原紀錄。
+
+[PMID 40456820](https://doi.org/10.1038/s41598-025-04573-5) 是三組平行試驗，36 人完成。[表 9 的六個原藥估計](architecture/atc3/s56-formulation.json)以 IHL-675 A 比各自單方參照，保留每個終點的分析人數及 90% 區間。Hydroxychloroquine 的 Cmax 比為 96.5%，但區間為 69.83% 至 133.43%。AUC∞ 僅能用複方組 5 人及參照組 10 人估計，不能代入原先每組 12 人。作者在討論提出配方差異的可能性。因產品組成及劑型同時改變，維持未計分，續尋同配方有無另一成分的比較。
