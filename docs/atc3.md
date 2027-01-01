@@ -2774,3 +2774,19 @@ python scripts/atc3_reading_review.py "$d/triage-114-s86b.json" --cache .cache/a
 - [Reserpine 和 clopamid](https://pubmed.ncbi.nlm.nih.gov/9040452/) 分開六週固定量與其後調量，排除獨立對照 nitrendipine。[Pilocarpine HCl 和 metipranolol HCl](https://pubmed.ncbi.nlm.nih.gov/7916025/) 的兩單方來自另外兩群受試者。
 - [Permethrin 和 albendazole](https://pubmed.ncbi.nlm.nih.gov/16650232/) 是兒童頭蝨試驗，不能轉至疥瘡乳膏。[Zinc gluconate 和 ascorbic acid](https://pubmed.ncbi.nlm.nih.gov/33576820/) 的四組整體檢定不能證明等效。[Thiamine 和 ascorbic acid](https://pubmed.ncbi.nlm.nih.gov/36204393/) 僅 86 人進入生物標記分析。兩篇均未核實可套用台灣 NC06513212 注射途徑。
 - 未計分的 [31837640](https://pubmed.ncbi.nlm.nih.gov/31837640/) 僅列 vitamin D，待查 D₂ 或 D₃。[25758370](https://pubmed.ncbi.nlm.nih.gov/25758370/) 為富硒酵母，待查硒形態。[19894330](https://pubmed.ncbi.nlm.nih.gov/19894330/) 的鈣與 alfacalcidol 單位可疑，查原刊與勘誤，禁止自行修正。
+
+## s89
+
+[十五頁歷史收件](architecture/atc3/s89-plan.json)涵蓋 s88b 新增 57 筆配對線索的 43 篇文獻。[擴充回查](architecture/atc3/s89-screen.json)包含全部十一個只差一位夥伴的成分及相關研究，共 67 篇，63 篇有判讀、一篇缺摘要、三篇有警示。保留相關原文回應雜湊、取不到的原因及下一步。仍為 299/459。
+
+[跨批比對](architecture/atc3/s89-carry.json)只標出七份來源未變的筆記供人工核對。四個名稱須重讀，包含新進的 chlorambucil、thiamine，以及有出版警示的 nicergoline 和缺摘要的 noscapine。比對排除批次不符、摘要或收件雜湊改變、出現警示、藥對或 PMID 有變動的情況。仍須另外重播原文回應及本批完整筆記，不能直接晉升為研究證據。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_reading_review.py "$d/triage-114-s88b.json" --cache .cache/atc3 --changes "$d/reading-changes-s88b.json" --preflight "$d/s89-follow-preflight.json" --carry-from "$d/s87-screen.json"
+python scripts/atc3_reading_review.py "$d/triage-114-s88b.json" --cache .cache/atc3 --changes "$d/reading-changes-s88b.json" --preflight "$d/s89-follow-preflight.json" --notes "$d/s89-notes.json"
+```
+
+- [Norfloxacin 與 tinidazole](https://pmc.ncbi.nlm.nih.gov/articles/PMC5843319/) 的十二人交叉試驗，AUC 幾何平均比 1.197（90% CI 0.941–1.522）、Cmax 1.087（0.807–1.463）。作者稱兩者顯著增加，但兩區間都包含 1。原文預覽結果段確認區間，統計方法中段缺頁。待核原表、轉換尺度、檢定與預設等效界線，不能推論有顯著差異、等效或無風險。
+- [Permethrin 與 TMP/SMX](https://pubmed.ncbi.nlm.nih.gov/11230611/) 的兒童頭蝨研究對僅餘蟲卵的治療成功定義待查。兩項複方成分不可分別計數。另有[疥瘡四組試驗](https://pubmed.ncbi.nlm.nih.gov/35686900/)及[家庭自選療程](https://pubmed.ncbi.nlm.nih.gov/41219692/)，分開濃度、疾病與研究設計。
+- [Prednimustine](https://pubmed.ncbi.nlm.nih.gov/1855277/) 的酯劑與兩藥合用比較不足以建立 prednisolone 及 chlorambucil 的獨立交互作用。[另一篇動物研究](https://pubmed.ncbi.nlm.nih.gov/37873519/) 的 tinidazole 僅為分析內標，排除共同暴露。

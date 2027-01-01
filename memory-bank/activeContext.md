@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s89
+
+[完成 57 筆新增線索及十一項只差一位的複查](../docs/atc3.md#s89)。接續 s88b 圖譜、進度、sweep、status、triage、產品及 s89-screen。299/459，距 414 差 115。次批用 s87-arms 比對 s88b 收件，本機 .cache/atc3/s90-arms.json。先核對 permethrin 與 ivermectin（35686900）及複方 co-trimoxazole（11230611，定義疑義），29552066 做未解訊號，不計分。另追 1855277 酯型對照、19894330 單位及三組未取完的收件。
+
 ## 2027-01-01 s88b
 
 [299/459，差 115 席](../docs/atc3.md#s88b)。接續 s88b 進度、sweep、status、triage、product 與本機 .cache/atc3/s88bresult.json、s88baudit.json。下一步以 s87-arms 差異回查 57 筆新增線索（43 篇）及十一個差一位的成分。本機 s89-plan.json 指向十五頁。查 29552066 的口服 norfloxacin 暴露、2959197 的志願者血清試驗及 1855277 的 prednimustine 對照組。不得混入撤稿、不同製劑或整組療法。

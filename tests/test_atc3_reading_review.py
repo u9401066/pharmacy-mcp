@@ -246,3 +246,92 @@ def test_s87_all_new_pairs_retain_missing_abstract_and_suspect_units():
         M["follow_up"](read(changes), read(queue), read(follow), rows, captures)
         == screen
     )
+
+
+def test_s89_rechecks_changed_leads_and_keeps_ci_problem_visible():
+    old = D / "sweep-114-s86b.json"
+    sweep = read(D / "sweep-114-s88b.json")
+    plan = read(D / "s89-plan.json")
+    assert M["changed_pages"](old, sweep) == plan
+    assert len(plan["reuse_searches"]) == 15
+    batch = D / "s89-plan-preflight.json"
+    changes = D / "reading-changes-s88b.json"
+    q = D / "triage-114-s88b.json"
+    follow = D / "s89-follow-preflight.json"
+    notes = D / "s89-notes.json"
+    screen = read(D / "s89-screen.json")
+    rows = read(notes)
+    assert screen["counts"] == {
+        "added_pairs": 57,
+        "one_short": 11,
+        "papers": 67,
+        "states": {"hold": 3, "missing_abstract": 1, "reviewed": 63},
+    }
+    assert set(read(batch)["current_sha256"]) == set(plan["reuse_searches"])
+    assert set(read(follow)["current_sha256"]) == set(
+        read(D / "s89-follow.json")["reuse_searches"]
+    )
+    new = {v["pmid"] for v in read(changes)["changes"] if v["after"]}
+    assert len(new) == 43
+    for pid in new:
+        assert (
+            read(batch)["records"][pid]["abstract_sha256"]
+            == rows[pid]["abstract_sha256"]
+        )
+    assert "0.941–1.522" in rows["29552066"]["basis"]
+    assert rows["29552066"]["captures"][0]["state"] == "preview"
+    assert rows["11230611"]["captures"][0]["state"] == "unavailable"
+    assert all(rows[p]["state"] == "hold" for p in ("15465502", "19718394"))
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        M["P"]["replay"](Path(folder), batch)
+        assert M["replay_follow_up"](Path(folder), changes, q, follow, notes) == screen
+    assert screen.pop("inputs") == {
+        p.name: M["sha"](p) for p in (changes, q, follow, notes)
+    }
+    captures = {pid: r["captures"] for pid, r in rows.items() if r["captures"]}
+    assert (
+        M["follow_up"](read(changes), read(q), read(follow), rows, captures) == screen
+    )
+
+
+def test_carry_is_only_a_reading_hint_and_reopens_changed_sources():
+    prior = D / "s87-screen.json"
+    changes = D / "reading-changes-s88b.json"
+    queue = D / "triage-114-s88b.json"
+    preflight = D / "s89-follow-preflight.json"
+    report = read(D / "s89-carry.json")
+    assert report.pop("inputs") == {
+        p.name: M["sha"](p) for p in (prior, changes, queue, preflight)
+    }
+    old, delta, q, source = map(read, (prior, changes, queue, preflight))
+
+    def carry():
+        return M["carry_candidates"](old, delta, q, source)
+
+    assert carry() == report
+    assert not report["credit"] and not report["clinical_transfer"]
+    assert len(report["verify_notes"]) == 7
+    assert report["revisit_targets"] == [
+        "CHLORAMBUCIL",
+        "NICERGOLINE",
+        "NOSCAPINE",
+        "THIAMINE",
+    ]
+    rows = read(D / "s89-notes.json")
+    for pid in report["verify_notes"]:
+        assert {**rows[pid], "holds": []} == old["records"][pid]
+    pid = "11054327"
+    source["records"][pid]["holds"] = ["prior_alert"]
+    assert pid not in carry()["verify_notes"]
+    source = read(preflight)
+    source["records"][pid]["abstract_sha256"] = "0" * 64
+    assert pid not in carry()["verify_notes"]
+    source = read(preflight)
+    source["current_sha256"]["s84-pa-ket"] = "0" * 64
+    assert pid not in carry()["verify_notes"]
+    source = read(preflight)
+    delta["changes"].append({"name": "PREDNISOLONE ACETATE", "pmid": "1"})
+    assert pid not in carry()["verify_notes"]
+    old["through"] = "other"
+    with pytest.raises(ValueError, match="Mixed carry"):
+        carry()

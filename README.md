@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Recheck unchanged notes](docs/atc3.md#s89) against the current archive. A changed abstract, receipt, publication warning or partner lead triggers fresh review. Norfloxacin exposure with tinidazole remains unresolved.
+
 Query `alfacalcidol` with `raloxifene` for [changes in parathyroid hormone and bone density](docs/atc3.md#s88b). Query `chlorambucil` with `fludarabine` for a toxicity stop and infection counts with different denominators.
 
 [Review changed trial arms](docs/atc3.md#s87) before adding evidence. The latest pass flags 97 of 282 papers for rereading, including one simulation. In PMID 9040452 nitrendipine was a separate comparator.

@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Flag unchanged source notes for verification](docs/atc3.md#s89). Recheck 57 new leads and eleven one-partner gaps. Keep the norfloxacin exposure intervals and the authors’ interpretation together for follow-up.
+
 - [Add ten studies and nine pairs](docs/atc3.md#s88b), reaching 299 of 459 ranked slots. Keep trial allocation, safety follow-up, infection episodes and survivor analyses separate. Exclude two retracted reports. Evidence 2027.1.1.48.
 
 - [Compare archived trial arms](docs/atc3.md#s87) by PMID, abstract and component context. Flag simulations and possible comparator arms. Preserve missing abstracts, implausible units and unresolved publications.

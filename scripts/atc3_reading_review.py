@@ -262,6 +262,60 @@ def follow_up(changes, queue, preflight, notes, captures):
     }
 
 
+def carry_candidates(previous, changes, queue, preflight):
+    """Identify unchanged source notes. Never approve evidence or close an alert."""
+    if (
+        previous["scope"] != "follow_up_only"
+        or changes["scope"] != "reading_changes_only"
+        or queue["scope"] != "reading_leads_only"
+        or preflight["scope"] != "preflight_only"
+        or any(
+            row.get("credit") or row.get("clinical_transfer")
+            for row in (previous, changes, queue, preflight)
+        )
+        or previous["through"] != changes["from"]
+        or changes["patch_sha256"] != queue["patch_sha256"]
+        or not changes["through"] == queue["through"] == preflight["through"]
+    ):
+        raise ValueError("Mixed carry snapshots")
+    targets = {name for name, r in queue["records"].items() if r["needed"] == 1}
+    touched = {r["name"] for r in changes["changes"]}
+    changed_pmids = {r["pmid"] for r in changes["changes"]}
+    candidates = {}
+    for pid, row in previous["records"].items():
+        name = row["target"]
+        if (
+            name not in targets
+            or name in touched
+            or pid in changed_pmids
+            or row["leads"]
+            or row["holds"]
+            or row["state"] != "reviewed"
+        ):
+            continue
+        source = preflight["records"].get(pid)
+        if (
+            not source
+            or source["holds"]
+            or not source["current"]
+            or not source["abstract_sha256"]
+            or source["abstract_sha256"] != row["abstract_sha256"]
+            or row["pages"]
+            != {k: preflight["current_sha256"][k] for k in source["current"]}
+        ):
+            continue
+        candidates[pid] = name
+    return {
+        "scope": "carry_candidates_only",
+        "credit": False,
+        "clinical_transfer": False,
+        "through": queue["through"],
+        "verify_notes": candidates,
+        "revisit_targets": sorted(targets - set(candidates.values())),
+        "changed_pmids": sorted(changed_pmids),
+    }
+
+
 def replay_follow_up(cache, changes, queue, preflight, notes):
     methods = runpy.run_path(str(Path(__file__).with_name("atc3_methods.py")))
     rows = read(notes)
@@ -285,13 +339,36 @@ if __name__ == "__main__":
     parser.add_argument("--changes", type=Path)
     parser.add_argument("--notes", type=Path)
     parser.add_argument(
+        "--carry-from",
+        type=Path,
+        help="Flag unchanged one-partner notes for verification against a prior screen",
+    )
+    parser.add_argument(
         "--changes-from",
         type=Path,
         help="Select archived search pages from two sweep files",
     )
     args = parser.parse_args()
     q = read(args.queue)
-    if args.changes_from:
+    if args.carry_from:
+        if (
+            args.changes_from
+            or args.notes
+            or args.previous
+            or not all((args.changes, args.cache, args.preflight))
+        ):
+            parser.error("--carry-from requires --changes --cache --preflight")
+        result = carry_candidates(
+            read(args.carry_from),
+            read(args.changes),
+            q,
+            P["replay"](args.cache, args.preflight),
+        )
+        result["inputs"] = {
+            p.name: sha(p)
+            for p in (args.carry_from, args.changes, args.queue, args.preflight)
+        }
+    elif args.changes_from:
         if any((args.previous, args.changes, args.notes, args.preflight, args.cache)):
             parser.error("--changes-from expects just the current and previous sweeps")
         result = changed_pages(args.changes_from, q)

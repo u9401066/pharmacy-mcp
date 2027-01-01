@@ -1,0 +1,1396 @@
+{
+  "scope": "follow_up_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s88b",
+  "counts": {
+    "added_pairs": 57,
+    "papers": 67,
+    "one_short": 11,
+    "states": {
+      "hold": 3,
+      "missing_abstract": 1,
+      "reviewed": 63
+    }
+  },
+  "records": {
+    "10333196": {
+      "abstract_sha256": "5e56fbf0c7dc191105589c91f778e354453c2426a5edac02ce5c2804c6247279",
+      "basis": "兩種胃酸抑制劑擇一搭配 azithromycin、tinidazole 的三藥療程。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "azithromycin",
+          "read_title_pair"
+        ],
+        [
+          "TINIDAZOLE",
+          "pantoprazole",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核對可分離胃酸抑制劑及抗菌藥效應的分組。",
+      "pages": {
+        "s88-tin": "4f5be48188f7737e022590b7dc96c6f5679a049620f0a3f94114d1fd89ce70d8"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "10630486": {
+      "abstract_sha256": "415b13969d696a5e2e7950d20026a138b7ce70600aedb2c954a67f0a59c9a935",
+      "basis": "Ranitidine bismuth citrate、clarithromycin、tinidazole 比較不同療程長度。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "clarithromycin",
+          "read_title_pair"
+        ],
+        [
+          "TINIDAZOLE",
+          "ranitidine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "不可簡化成 ranitidine 或拆成兩個獨立配對。",
+      "pages": {
+        "s88-tin": "4f5be48188f7737e022590b7dc96c6f5679a049620f0a3f94114d1fd89ce70d8"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "10672782": {
+      "abstract_sha256": "2d690005dcce55494872f2a02e7969446d8efdd50bb850ebade18410b9f43114",
+      "basis": "肺癌第二期術前化療合用 carboplatin 及 paclitaxel，filgrastim 為支持療法。",
+      "captures": [],
+      "leads": [
+        [
+          "FILGRASTIM",
+          "carboplatin",
+          "read_abstract_pair"
+        ],
+        [
+          "FILGRASTIM",
+          "paclitaxel",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "查有無分離支持療法的對照組。",
+      "pages": {
+        "s88-fil": "162496d663040696e03355066e9743b9ac6502cb37541761bea3930758435c24"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "11020908": {
+      "abstract_sha256": "b939b7d7c5a87921e9b386b3ebed597177b9d471dcc40142e192580c76f0a453",
+      "basis": "六日三藥方案，含 ranitidine bismuth citrate 及低量 clarithromycin。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "clarithromycin",
+          "read_title_pair"
+        ],
+        [
+          "TINIDAZOLE",
+          "ranitidine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核對獨立組別與鹽型，勿將整體清除率歸因兩藥。",
+      "pages": {
+        "s88-tin": "4f5be48188f7737e022590b7dc96c6f5679a049620f0a3f94114d1fd89ce70d8"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "11054327": {
+      "abstract_sha256": "47f24e6ed097b9d2503d0cbe86a8b5707a6aecc211c8f007f8a55dee281296db",
+      "basis": "原始摘要總數 16/26，分組相加 18/26。已列圖譜 source_discrepancy，未計入第三位夥伴。",
+      "captures": [
+        {
+          "file": "s84-full-11054327.json",
+          "pmc": null,
+          "sha256": "e52f65f01a9c58c8e994abee14bd443b7016cb4a6a4d80d3c1cf68750c3215cd",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "查各訪視與更正，另找同條件獨立試驗。",
+      "pages": {
+        "s47-pred-acet": "41cb62dcb14e2cfefcf3864b496d61ba916feed88910952804188b35af1b8415",
+        "s84-pa-ket": "62fd4ae00bbf27cab71f56808ff9fa128c20b29cec3073b59149f18a5a89d6ef"
+      },
+      "state": "reviewed",
+      "target": "PREDNISOLONE ACETATE",
+      "holds": []
+    },
+    "11114313": {
+      "abstract_sha256": "4f93c66bb0f124518107226b6a6478ab9983348a7e40748ede6111d338db10f4",
+      "basis": "合用組因過高毒性及反應率未優於 fludarabine 而停止分派。509 人隨機。",
+      "captures": [
+        {
+          "file": "s88-full-11114313.json",
+          "pmc": null,
+          "sha256": "1be3899a35df588c3c0bdf408b294f5ea8b5bddeb43231e28d1ad11a379c5eda",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "不與感染追蹤重複計入。需查原始試驗編號及納排差異。",
+      "pages": {
+        "s84-chl": "2a30798603d644c9846138dd5128557abb78ae121aaef2b7c4813fc5b98ad66a"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "11230611": {
+      "abstract_sha256": "96e2cbc1e2ba1eba87db2ae769327ac7af86e65e08c32fa8adbebdc076169f38",
+      "basis": "兒童頭蝨，39 人 permethrin、36 人 TMP/SMX、40 人兩者合用。第二週仍有頭蝨者可重治。成功定義提及卵，又稱單有卵不算失敗。",
+      "captures": [
+        {
+          "file": "s89-full-11230611.json",
+          "pmc": null,
+          "sha256": "961380f73a5a0baec1c249532052b98ed686add9968ad348b66bd67f8251b851",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "PERMETHRIN",
+          "sulfamethoxazole",
+          "read_title_pair"
+        ],
+        [
+          "PERMETHRIN",
+          "trimethoprim",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查定義、重治分母與追蹤方式。TMP/SMX 只能視為整體，不能各計一人。",
+      "pages": {
+        "s88-perc": "46ca2e454271889495f40542a617312dfb64a6afac761dfbe58c8d658b13a967"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "11504743": {
+      "abstract_sha256": "a3bca2705cc2c6b143d2a3de47500f9e4bb08af29c7d4311007ce63df90ab121",
+      "basis": "554 人收案，518 人有感染資訊，感染共 1107 次。",
+      "captures": [
+        {
+          "file": "s88-full-11504743.json",
+          "pmc": null,
+          "sha256": "df6e3d2633a0db6e618dedc6d0b7fe1afe0df1270f7d02ccb4d13f528979aad0",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "不把事件當人數，需查與停組報告重疊程度。",
+      "pages": {
+        "s84-chl": "2a30798603d644c9846138dd5128557abb78ae121aaef2b7c4813fc5b98ad66a"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "11531036": {
+      "abstract_sha256": "f2ef2de896e1a9df97d22681148a762182eafad51ac8d43512800b6ef9fd0627",
+      "basis": "外用三款不同配方及安慰劑。題名為 diethylamine salicylate，不能縮成 salicylate。",
+      "captures": [],
+      "leads": [
+        [
+          "ESCIN",
+          "salicylate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查各配方活性成分、濃度與單方對照。",
+      "pages": {
+        "s88-escin": "ae6fbd748f53c52c4496b2a598336a74250111c2d15b4c27c554fb438b15d812"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "12818447": {
+      "abstract_sha256": "2170c381100855840ee8768b4588e46d5c682cdee4a7dfe3fb12697caa9c3500",
+      "basis": "Clindamycin 為獨立陰道治療對照，口服 tinidazole 搭配酸性凝膠。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "clindamycin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "另查是否有兩藥同時治療試驗。",
+      "pages": {
+        "s88-tin": "4f5be48188f7737e022590b7dc96c6f5679a049620f0a3f94114d1fd89ce70d8"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "14712427": {
+      "abstract_sha256": "099b49c7602ec7262ed47399155a0852f0831cb5a4ebae0724f3d74df5496d38",
+      "basis": "原始摘要已建檔，未明載 alfacalcidol 途徑，全文回應只有存取通知。",
+      "captures": [
+        {
+          "file": "s88-full-14712427.json",
+          "pmc": null,
+          "sha256": "4a7110f4f3e56f8766c5b1628d2050203004bf1dd0d4e9957dfe4312cce13be8",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "查原刊方法、製劑及組間效應，保留產品轉用限制。",
+      "pages": {
+        "s88-alfa": "32436bc7d8cd83e9248b070828a8163efaee5379a626422c46eee99c0d7ee423"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "15465502": {
+      "abstract_sha256": null,
+      "basis": "出版狀態有撤稿警示。",
+      "captures": [],
+      "leads": [],
+      "next_step": "隔離，追查撤稿公告及獨立研究。",
+      "pages": {
+        "s88-alf-3": "a538cbe0e1fee8a9c430554d3d3f379dd9c5d320b78ef4eb4b273ce3e4d7d62b"
+      },
+      "state": "hold",
+      "target": null,
+      "holds": [
+        "retracted",
+        "prior_alert"
+      ]
+    },
+    "15481": {
+      "abstract_sha256": null,
+      "basis": "題名以 Correction of 開頭，可能指藥理拮抗。七例 metaraminol 持續輸注後靜注 nicergoline 10 mg，阻力下降，心輸出量不變。未取得原文，不解除警示。",
+      "captures": [
+        {
+          "file": "s81-full-15481.json",
+          "pmc": null,
+          "sha256": "f18c745f579cf9be14d7d656a85e32c9daa79ce0e545c1ca2153c4fea13dae11",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查 1976 年法文原刊第 17 卷 1255–1259 頁及勘誤關聯。",
+      "pages": {
+        "s80-nicer": "3246205df0777eb47b23e7a787b2b19ef55d25609b145566d29a24c9f5ed825f"
+      },
+      "state": "hold",
+      "target": "NICERGOLINE",
+      "holds": [
+        "check_title",
+        "prior_alert"
+      ]
+    },
+    "15901972": {
+      "abstract_sha256": "62a327ba6f584003e247ae0772ce134afc10e25424b5ffb194da84a78a055ed1",
+      "basis": "小兒腎病症候群，prednisolone 加用 fusidic acid 與否，缺後者單方。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "prednisolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "限加藥比較，查復發次數及追蹤分母。",
+      "pages": {
+        "s88-fus": "ec389886757751c03fba2657c8dc2548675a999b610c5189c0a5951557a808fb"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "16129844": {
+      "abstract_sha256": "88a82afe97cb89a20ee32ebd1f01592dabff1b97fca23be8bcfe88fb19e49611",
+      "basis": "化療背景同時含 cyclophosphamide 及 epirubicin，研究比較 filgrastim 時程。",
+      "captures": [],
+      "leads": [
+        [
+          "FILGRASTIM",
+          "cyclophosphamide",
+          "read_title_pair"
+        ],
+        [
+          "FILGRASTIM",
+          "epirubicin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "分開時程及成分，不重複計入單藥。",
+      "pages": {
+        "s88-fil": "162496d663040696e03355066e9743b9ac6502cb37541761bea3930758435c24"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "16883311": {
+      "abstract_sha256": "978da0e4654075aeb8c623d50fa14e6f14d0083fba9bb418869f97da6ae6eb35",
+      "basis": "兩研究均在 cyclophosphamide 後比較 G-CSF 與 G-CSF 加 GM-CSF。",
+      "captures": [],
+      "leads": [
+        [
+          "FILGRASTIM",
+          "cyclophosphamide",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核對造血因子與時序，不把預處理當直接比較。",
+      "pages": {
+        "s88-fil": "162496d663040696e03355066e9743b9ac6502cb37541761bea3930758435c24"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17041001": {
+      "abstract_sha256": "f5f8ff7b8c1e400e70b121722ec2e94cb00138d3806b2e10631cf25f3354bd01",
+      "basis": "原始摘要已建檔，未明載 alfacalcidol 途徑，全文回應只有存取通知。",
+      "captures": [
+        {
+          "file": "s88-full-17041001.json",
+          "pmc": null,
+          "sha256": "593f46bb3c22bb205fe5520f44d231413d8d36af8488ebb94ecacc39946224c1",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "查原刊方法、製劑及組間效應，保留產品轉用限制。",
+      "pages": {
+        "s88-alfa": "32436bc7d8cd83e9248b070828a8163efaee5379a626422c46eee99c0d7ee423"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "17184455": {
+      "abstract_sha256": "893f414c9b9a08e3ea691397e7af517327c7e1b53b0fabc336c010287095984d",
+      "basis": "外耳炎與乳突腔感染研究在醋酸上同加 dexamethasone 和 neomycin sulfate，無法分離單藥效應。",
+      "captures": [
+        {
+          "file": "s81-full-17184455.json",
+          "pmc": null,
+          "sha256": "8f6220143211fd8a7b3e02f243d85551f1e46a654de6dc68a5e65ac24e59fd4d",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "找組成僅差 neomycin 的試驗或直接吸收測量。",
+      "pages": {
+        "s80-neo": "31819f3269a4d4ae64dbe8b526bdaca0007bdd0bc0b45f73bf2938213e5f6536"
+      },
+      "state": "reviewed",
+      "target": "NEOMYCIN (SULFATE)",
+      "holds": []
+    },
+    "1829879": {
+      "abstract_sha256": "6be229663bf256ada4e02af247e952f159525f72345bf6a197f73d82a878ba05",
+      "basis": "120 名發熱病人比較 ceftazidime 加或不加 teicoplanin，無 teicoplanin 單方對照。",
+      "captures": [],
+      "leads": [
+        [
+          "TEICOPLANIN",
+          "ceftazidime",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "分清收案及可評估感染事件數，限加藥研究。",
+      "pages": {
+        "s88-teico": "2841e2e1168e73e453d9d9e3bf174c287c7a5c00987b77f595f212177a366b8e"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "1855277": {
+      "abstract_sha256": "87f2fc268fddc2dc11866d881cc2d1ec71de4b8fa7de8cb9fc97356c3119b88d",
+      "basis": "12 人交叉，prednimustine 200 mg 與 prednisolone 20 mg 加 chlorambucil 20 mg 比較。母藥、代謝物及酯劑有別。",
+      "captures": [
+        {
+          "file": "s89-full-1855277.json",
+          "pmc": null,
+          "sha256": "6d227a7245687146bb6a1fc0b82ee6cd8140172231bf5f31b9e19d7754b47e83",
+          "state": "notice"
+        }
+      ],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核實是否另有各單方暴露。不能將酯劑比較當成兩成分交互作用。",
+      "pages": {
+        "s88-chl-arms": "0d26db3f03370ca3d3f36ec0668a5e7335dd36596c33e031c59e645f312dbf98"
+      },
+      "state": "reviewed",
+      "target": "CHLORAMBUCIL",
+      "holds": []
+    },
+    "18987661": {
+      "abstract_sha256": "4552c05c4ee55eaeb784f3598a5d5312bdb056936671c71a9302f48c089b1644",
+      "basis": "Fludarabine 為先前暴露，評估後續幹細胞動員。",
+      "captures": [],
+      "leads": [
+        [
+          "FILGRASTIM",
+          "fludarabine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查先前療程、間隔及動員背景用藥。",
+      "pages": {
+        "s38-fil-mot": "60677070838f38d7f55ce463ed100c4d1209b1612ee5a1c0595d70c88ccf9d4e"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "19718394": {
+      "abstract_sha256": null,
+      "basis": "出版狀態有撤稿警示。",
+      "captures": [],
+      "leads": [],
+      "next_step": "隔離，追查撤稿公告及獨立研究。",
+      "pages": {
+        "s88-alf-3": "a538cbe0e1fee8a9c430554d3d3f379dd9c5d320b78ef4eb4b273ce3e4d7d62b"
+      },
+      "state": "hold",
+      "target": null,
+      "holds": [
+        "retracted",
+        "prior_alert"
+      ]
+    },
+    "1977931": {
+      "abstract_sha256": "a9f811b860e7562dc85da0e650cd0cac6066cdb3b691b3320b5c0c9db53579c3",
+      "basis": "海綿體給藥實驗混有動物與人體資料，papaverine 作比較，未確認與 trazodone 聯用。",
+      "captures": [
+        {
+          "file": "s81-full-1977931.json",
+          "pmc": null,
+          "sha256": "5dde867a8084ce8564dc6105c3a95bc097386c8840fe9c45b9d3a451000d1fe4",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "逐臂查人體劑量與時序，排除動物逆轉結果。",
+      "pages": {
+        "s80-traz": "45ccc24e367f71fc46e5eb584710b07e3f603ae4b981af1990cbafe9564c6be7"
+      },
+      "state": "reviewed",
+      "target": "TRAZODONE HYDROCHLORIDE",
+      "holds": []
+    },
+    "19894330": {
+      "abstract_sha256": "9f2bd4c6591302fcc1f0f7d712d8b2548b10ce47afc4fc0b56ba38ee2b21998c",
+      "basis": "摘要列鈣 1500 g/day 及 alfacalcidol 0.5 mg/day，計量可疑。",
+      "captures": [
+        {
+          "file": "s89-full-19894330.json",
+          "pmc": null,
+          "sha256": "9c9953d0bf97b8db50736300fb0ff875a0974599498432f6bec4e53a4e5d4334",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查訂正、原刊及研究登錄，在確認前不可用於劑量推算。",
+      "pages": {
+        "s88-alfa": "32436bc7d8cd83e9248b070828a8163efaee5379a626422c46eee99c0d7ee423"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "21288838": {
+      "abstract_sha256": "f41dff6a84bcd33e75e6f797e1e6fbc51d74f645c513a5ce259f83b44ac9dd51",
+      "basis": "非淋菌性尿道炎，doxycycline 或 azithromycin 各分有無加 tinidazole。缺 tinidazole 單方。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "azithromycin",
+          "read_abstract_pair"
+        ],
+        [
+          "TINIDAZOLE",
+          "doxycycline",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "保留加藥設計，分開臨床治癒與特定病原清除。",
+      "pages": {
+        "s88-tin": "4f5be48188f7737e022590b7dc96c6f5679a049620f0a3f94114d1fd89ce70d8"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "2149047": {
+      "abstract_sha256": "3ff27bf2c4a6d7ebd4e736e73278cb56a1344a5ecc9a965ef97a22dc1e9a830e",
+      "basis": "置管起預防與發熱後治療時點不同，改藥及加藥涉及多項成分。",
+      "captures": [],
+      "leads": [
+        [
+          "TEICOPLANIN",
+          "fluconazole",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "追獨立的 teicoplanin、fluconazole 比較。",
+      "pages": {
+        "s88-teico": "2841e2e1168e73e453d9d9e3bf174c287c7a5c00987b77f595f212177a366b8e"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "2149050": {
+      "abstract_sha256": "0728bba958f6e86429518a478da187d5e119d49e73a604b3ae2f96309f1bfcf5",
+      "basis": "Vancomycin 和 teicoplanin 分在不同組合併 ceftazidime。",
+      "captures": [],
+      "leads": [
+        [
+          "TEICOPLANIN",
+          "vancomycin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "排除兩藥同組的錯配。",
+      "pages": {
+        "s88-teico": "2841e2e1168e73e453d9d9e3bf174c287c7a5c00987b77f595f212177a366b8e"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "22103435": {
+      "abstract_sha256": "8ef7eb6ff5ff7851e9e5edbf10d837aca2d626444bbc413ce7eeb5d9b6a4426d",
+      "basis": "四種外用品各與 nadifloxacin 合用，僅有共同耐受性結論，同一夥伴已列入。",
+      "captures": [
+        {
+          "file": "s86-full-22103435.json",
+          "pmc": null,
+          "sha256": "102bcc93e1efa28042a6aaf282642731a46aa0299af5389a8ba3f5649dad4c67",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "查各測試區分數，追第三位具單方對照的夥伴。",
+      "pages": {
+        "s86-azelaic": "ae16fca2355c94c1c4ff5553caf21834edd9075334b7de3c221dcb8c592f4173"
+      },
+      "state": "reviewed",
+      "target": "AZELAIC ACID",
+      "holds": []
+    },
+    "22130786": {
+      "abstract_sha256": "0c7a67a0ff76f666869e0d460149ad2ce131dab866abe735abb381e9b93c0741",
+      "basis": "原始摘要已建檔，未明載 alfacalcidol 途徑，全文回應只有存取通知。",
+      "captures": [
+        {
+          "file": "s88-full-22130786.json",
+          "pmc": null,
+          "sha256": "89c4457da0bd75769089050f4674517d1078f3144848153fd7a7094b12a1455d",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "查原刊方法、製劑及組間效應，保留產品轉用限制。",
+      "pages": {
+        "s88-alf-3": "a538cbe0e1fee8a9c430554d3d3f379dd9c5d320b78ef4eb4b273ce3e4d7d62b",
+        "s88-alfa": "32436bc7d8cd83e9248b070828a8163efaee5379a626422c46eee99c0d7ee423"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "22857859": {
+      "abstract_sha256": "21ec719c264258bc0a7aaac1fc3945d0195c32e2ed185e62e59f27b12b9ecd4f",
+      "basis": "放射治療背景另有 5-FU、mitomycin C 與 cisplatin。",
+      "captures": [],
+      "leads": [
+        [
+          "MITOMYCIN C",
+          "cisplatin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查可分離放射治療及 5-FU 的配對對照。",
+      "pages": {
+        "s88-mito": "7332bc423fce45e66990087696c642f1451efb2c8677c4ed9bcfc959f3b07a6c"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "25726417": {
+      "abstract_sha256": "86c261d415c213e878ab7a7905ae63a50a23978943d145b78c9e502949734272",
+      "basis": "機構骨質疏鬆治療調查，列舉 denosumab、risedronate 等選項。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "risedronate",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "需個人層級共暴露和時間資料。",
+      "pages": {
+        "s13-denosumab": "8625bc05a04571910b79ca2fd0868dc73fd0accc04e9ba9e39915decdc9b2004"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "25742472": {
+      "abstract_sha256": "d72e07287fabc709b5c0d44d717b0de3dc69256cc305852132169f3bc606f98d",
+      "basis": "腫瘤基因變異次分析，capecitabine 背景有無 bevacizumab 與 mitomycin C。",
+      "captures": [],
+      "leads": [
+        [
+          "MITOMYCIN C",
+          "bevacizumab",
+          "read_title_pair"
+        ],
+        [
+          "MITOMYCIN C",
+          "capecitabine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核對原試驗是否有相應單方及分層療效。",
+      "pages": {
+        "s88-mito": "7332bc423fce45e66990087696c642f1451efb2c8677c4ed9bcfc959f3b07a6c"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "25758370": {
+      "abstract_sha256": "5ed6d9495464688aa6db7448f637c1fdd568ab00f494aa813375b18832cd4187",
+      "basis": "補充高硒酵母，未列確切硒形態。",
+      "captures": [
+        {
+          "file": "s88-full-25758370.json",
+          "pmc": null,
+          "sha256": "49fb47668b0066129108a350a45157a37b8bc8a6d205599aae9e4c94683816ee",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查酵母製劑、有效成分與元素鋅量。",
+      "pages": {
+        "s88-zinc": "d39f5da7fd6ec33b2f2ae188c3b24d6174d55da397f89eb8dfa44e3cc2cc5d3a"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "26980471": {
+      "abstract_sha256": "226e0af1867ba36cee71917b29e29f363d71192179eba326d25e556574ed45fc",
+      "basis": "Necitumumab 為特定抗體，研究另有 gemcitabine 和 cisplatin。",
+      "captures": [],
+      "leads": [
+        [
+          "HUMAN IMMUNOGLOBULIN",
+          "cisplatin",
+          "read_abstract_pair"
+        ],
+        [
+          "HUMAN IMMUNOGLOBULIN",
+          "gemcitabine",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "不得由抗體類別當成一般 human immunoglobulin。",
+      "pages": {
+        "s88-hyal": "1cd9cad5a03d5aee8f54ffa5b062b867dca59779767dd061978104ed15457adb"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "27206493": {
+      "abstract_sha256": "b7d6e750886d17aa76c61ce23d915344a9071d1afa2ff914d533a0ae180732ae",
+      "basis": "三藥奈米製劑同含 chlorambucil、gemcitabine 與 irinotecan。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "gemcitabine",
+          "read_abstract_pair"
+        ],
+        [
+          "CHLORAMBUCIL",
+          "irinotecan",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "追有人體各單方、合用及相同製劑的研究。",
+      "pages": {
+        "s88-chl-arms": "0d26db3f03370ca3d3f36ec0668a5e7335dd36596c33e031c59e645f312dbf98"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "28764284": {
+      "abstract_sha256": "d859396fd90e22fbdb72d239ca3f7a66bfe823f1e6eb4571a992d5cb25a100f4",
+      "basis": "顳顎關節炎，複合酵素含 bromelain、trypsin 及 rutoside trihydrate，另有 diclofenac。",
+      "captures": [],
+      "leads": [
+        [
+          "BROMELAIN",
+          "diclofenac",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "不可把酵素複方結果單獨歸給 bromelain。",
+      "pages": {
+        "s88-brom": "06456ea4c44801c130f41dc937e090b1df4990a725b020ee9443a2c4bcc4a9fb"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "29057334": {
+      "abstract_sha256": "429ed28c5a02479edfdc736972f25c1e4e542e2ddf66f524a4405c5aae7b75ff",
+      "basis": "動物試驗，testosterone 是量測值。",
+      "captures": [],
+      "leads": [
+        [
+          "PERMETHRIN",
+          "testosterone",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "排除非人體及非給藥命中。",
+      "pages": {
+        "s88-perc": "46ca2e454271889495f40542a617312dfb64a6afac761dfbe58c8d658b13a967"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "29552066": {
+      "abstract_sha256": "6d57bd14e1cc895ba49632c3bc1b3d08c68cc271e0136899e1e7c4d917f6357b",
+      "basis": "十二名健康者交叉，norfloxacin 單用與含 tinidazole 的固定合方。摘要稱暴露顯著增加，但 AUC 和 Cmax 的比值 90% 區間分別為 0.941–1.522 及 0.807–1.463，均跨 1。 PMC5843319 結果段預覽重見相同區間，方法中段截斷。",
+      "captures": [
+        {
+          "file": "s89-full-29552066.json",
+          "pmc": "PMC5843319",
+          "sha256": "e2402e832d9505975c9c6d51b984ca8d6f67b7e1a2484f5b2eeedcfd24430a62",
+          "state": "preview"
+        }
+      ],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "norfloxacin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核對統計尺度、區間、預設等效界線及原表，不由未證等效推成顯著差異。",
+      "pages": {
+        "s88-tin": "4f5be48188f7737e022590b7dc96c6f5679a049620f0a3f94114d1fd89ce70d8"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "2959197": {
+      "abstract_sha256": "226da791c93e1d25e57b1ce4458fb3aabc92fe3ba0138a12cceba2fbf38572f6",
+      "basis": "十名志願者採血後的血清活性為離體終點，兩組給藥途徑和劑量不同。",
+      "captures": [],
+      "leads": [
+        [
+          "TEICOPLANIN",
+          "rifampin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查合用和單用分列的血中藥動數值，勿把離體活性當成臨床結局。",
+      "pages": {
+        "s88-teico": "2841e2e1168e73e453d9d9e3bf174c287c7a5c00987b77f595f212177a366b8e"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "29631782": {
+      "abstract_sha256": "f9b1b5e0284e21cb8b6df2a025e9874f15114cd5063806063d0d1aa1f90c6f87",
+      "basis": "Denosumab 與 risedronate 分組比較，另有安慰劑。",
+      "captures": [],
+      "leads": [
+        [
+          "DENOSUMAB",
+          "risedronate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "排除不同組別。",
+      "pages": {
+        "s33-denosumab-onco": "609b98b59663d3dd79f58fe12c4ec12d763d94d7b2bdfa5ecf1e7d1ab69228de"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "30809820": {
+      "abstract_sha256": null,
+      "basis": "Noscapine 與 acenocoumarol 的通信缺摘要，已存的原文回應只有權限通知。",
+      "captures": [
+        {
+          "file": "full-30809820.json",
+          "pmc": "PMC6475677",
+          "sha256": "dda8652788274df7100f46b025629eb49f5fcd044561cf7777f7ce2d48c6f655",
+          "state": "notice"
+        }
+      ],
+      "leads": [],
+      "next_step": "取通信及所引原始病例，核對 INR、共同藥物及停用經過。",
+      "pages": {
+        "R05D-1": "a1de136f37233fc0c6a935d21057bc6ec7877851b4c883ddc9637b5fbe0daa03"
+      },
+      "state": "missing_abstract",
+      "target": "NOSCAPINE",
+      "holds": []
+    },
+    "31837640": {
+      "abstract_sha256": "5cdb5898099cb6e2015dbe8079cda5ace7a53cda09eaf9f0281a0b9118e4acf9",
+      "basis": "140 人隨機、125 人分析。摘要僅列 vitamin D，未核實 D₂ 或 D₃。",
+      "captures": [
+        {
+          "file": "s88-full-31837640.json",
+          "pmc": null,
+          "sha256": "f49f438085eb48d8cc1ce7d6bebd5bec22b576b3c9b2df537e1dff0ecbb49898",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查介入品規格及鋅含量標示。",
+      "pages": {
+        "s88-zinc": "d39f5da7fd6ec33b2f2ae188c3b24d6174d55da397f89eb8dfa44e3cc2cc5d3a"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "32078124": {
+      "abstract_sha256": "ceb83dbfe81c625376d2def58f49fe4de84a54e727648248e17f674aab8bab0f",
+      "basis": "研究對象為 daratumumab 的首次給藥及多藥背景。",
+      "captures": [],
+      "leads": [
+        [
+          "HUMAN IMMUNOGLOBULIN",
+          "dexamethasone",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "不可將特定抗體擴大為一般 human immunoglobulin。",
+      "pages": {
+        "s88-hyal": "1cd9cad5a03d5aee8f54ffa5b062b867dca59779767dd061978104ed15457adb"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "33576820": {
+      "abstract_sha256": "252edf73352dbe1a5c5f4f01150b5dfd0249af22ad8de2304d6668b5d86efc2c",
+      "basis": "門診補充劑於隨餐及睡前使用，方法預覽未明載確切途徑。",
+      "captures": [
+        {
+          "file": "s88-full-33576820.json",
+          "pmc": "PMC7881357",
+          "sha256": "77ffa44d942e964e0f5e1591e79eb72471061d3fa3d7aca39da09709caf5c378",
+          "state": "preview"
+        }
+      ],
+      "leads": [],
+      "next_step": "不推至台灣注射劑，追原方案。",
+      "pages": {
+        "s88-zinc": "d39f5da7fd6ec33b2f2ae188c3b24d6174d55da397f89eb8dfa44e3cc2cc5d3a"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "34034961": {
+      "abstract_sha256": "38012397ecb7fd99b6fa4ee947dc4a6c7e5d5bdf86610116aa767aaf5ce74873",
+      "basis": "幹細胞動員比較 filgrastim 與加 cyclophosphamide，未見兩個單方。",
+      "captures": [],
+      "leads": [
+        [
+          "FILGRASTIM",
+          "cyclophosphamide",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查分派機制及單獨用藥條件。",
+      "pages": {
+        "s88-fil": "162496d663040696e03355066e9743b9ac6502cb37541761bea3930758435c24"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "34150571": {
+      "abstract_sha256": "d9e17524837c9be905b3f79334fd3df2d8ceebc8a54e6d00f4a0fc1c1ab2cc04",
+      "basis": "Dextrose 和 somatropin 為基礎療法，比較加入臭氧。",
+      "captures": [],
+      "leads": [
+        [
+          "SOMATROPIN",
+          "dextrose",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "另查兩成分各自的單方。",
+      "pages": {
+        "s88-soma": "cdd36c080be8902e7b097439a1c3a8b2c0a52cecf7877e4171b923a32e0502e2"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "35686900": {
+      "abstract_sha256": "6c8831a91396ed1b73b6ac3cba099ada2f3142f3a21fe137ee2e690fed050448",
+      "basis": "疥瘡四組中有外用 permethrin 及口服 ivermectin 各單方與合用，第 28 日病灶改善分別 97%、91%、97%。",
+      "captures": [
+        {
+          "file": "s89-full-35686900.json",
+          "pmc": null,
+          "sha256": "0ab8ba011257b5093ff7318f1ae463ae3af28b3224d1c0346b0ca2c03f8304d7",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [
+        [
+          "PERMETHRIN",
+          "ivermectin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "追原表分母與療程，另核台灣外用產品。勿併入頭蝨或觀察研究。",
+      "pages": {
+        "s88-perc": "46ca2e454271889495f40542a617312dfb64a6afac761dfbe58c8d658b13a967"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "36204393": {
+      "abstract_sha256": "6780abe6a210c957ff9fecf198ed30992e5cd3f2402eb85c3aeb77bd94e77126",
+      "basis": "原文方法預覽載明兩單方及合用，147 人中分析 86 人。該配對已計入 s88b。",
+      "captures": [
+        {
+          "file": "s87-full-36204393.json",
+          "pmc": "PMC9531617",
+          "sha256": "cd45c8d007b1aaa0cf2554a94d8b5bee5675468d06badd90b98df6531353a8ad",
+          "state": "preview"
+        }
+      ],
+      "leads": [],
+      "next_step": "補組間比較與缺失者處理，再追不同的第三位夥伴。",
+      "pages": {
+        "s86-thiam": "69fa1d88d92aeddcae29d106edc7413d94f04c7777dfc98fedd0f62fe140dfe2"
+      },
+      "state": "reviewed",
+      "target": "THIAMINE",
+      "holds": []
+    },
+    "36544851": {
+      "abstract_sha256": "9fc0b71480384d6abfd424dcf75b7397eebb31ce60bd9918292d024471d6d2dd",
+      "basis": "Bromelain 和 escin 複合萃取物搭配震波，兩方向為同一研究。",
+      "captures": [],
+      "leads": [
+        [
+          "BROMELAIN",
+          "escin",
+          "read_title_pair"
+        ],
+        [
+          "ESCIN",
+          "bromelain",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "追各成分獨立對照及萃取規格。",
+      "pages": {
+        "s88-brom": "06456ea4c44801c130f41dc937e090b1df4990a725b020ee9443a2c4bcc4a9fb",
+        "s88-escin": "ae6fbd748f53c52c4496b2a598336a74250111c2d15b4c27c554fb438b15d812"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "37873519": {
+      "abstract_sha256": "e7eecf55287e163562acb8eaa074d0d6f11c60f9e3c3e38b1932363138885d7e",
+      "basis": "Tinidazole 在動物研究中為分析內標。",
+      "captures": [],
+      "leads": [],
+      "next_step": "排除非人研究及非共同暴露。",
+      "pages": {
+        "s88-tin": "4f5be48188f7737e022590b7dc96c6f5679a049620f0a3f94114d1fd89ce70d8"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "39182049": {
+      "abstract_sha256": "7602a473a570af6122c7253b38fd493f378b28adb214dfa5d7c7285d693403d1",
+      "basis": "摘要靜注描述與方法段睡前口服有差異。與 39912572 的 remimazolam 為同一夥伴。",
+      "captures": [
+        {
+          "file": "s83-full-39182049.json",
+          "pmc": "PMC11344320",
+          "sha256": "bc35ec545061c634f4a93b5eff6e69f0ca7524ac494a0ece2eb4cc86ebefd540",
+          "state": "preview"
+        }
+      ],
+      "leads": [],
+      "next_step": "查原始給藥紀錄並找另一位具對照的夥伴。",
+      "pages": {
+        "s82-est": "20fb25e390b057ba5a77d40179f2998a0858312e971050bfb0904d11c5cada33"
+      },
+      "state": "reviewed",
+      "target": "ESTAZOLAM",
+      "holds": []
+    },
+    "40355915": {
+      "abstract_sha256": "f21f47285ca24a4a7234332d11071bc283ca50515affc97961fa119aec7fce03",
+      "basis": "18 人三組，含 ambroxol hydrochloride 的一組與兩個干擾素單用劑量。絕大部分血中濃度低於偵測限。",
+      "captures": [],
+      "leads": [],
+      "next_step": "核對定量下限、分組數值與吸入製劑。不可把未檢出解作無交互作用。",
+      "pages": {
+        "s86-ambro": "015ffb56ec1cd307789afa0b6884b74086edc25f9b8777a617d20ef6b5330de7"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "40754174": {
+      "abstract_sha256": "487cd9b08d4294661b1924124289c9bab3e639e6ff787c740ba0d2049163f7c8",
+      "basis": "Doxycycline 單用對 levofloxacin 加 tinidazole。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "doxycycline",
+          "read_title_pair"
+        ],
+        [
+          "TINIDAZOLE",
+          "levofloxacin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "對照藥不同，缺合用成分單方。",
+      "pages": {
+        "s88-tin": "4f5be48188f7737e022590b7dc96c6f5679a049620f0a3f94114d1fd89ce70d8"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "40818473": {
+      "abstract_sha256": "ff8d8b229d92c95b0b46900a39feb4e84bf3777a925282a1fbc6a7a25fce3c10",
+      "basis": "SAPPHIRE 中 apitegromab 的背景療法含 risdiplam 或 nusinersen，摘要合併結果無法分辨。",
+      "captures": [
+        {
+          "file": "s81-full-40818473.json",
+          "pmc": null,
+          "sha256": "d9cd9dc1c19b9cf7519edd36e77bca0b312e20ebb48814a36b2f2786874f530a",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查依背景治療分層的運動功能變化與交互項。",
+      "pages": {
+        "s80-ris": "31f08f37b92c1f65219c5f4e386d5d99113833b2db4f7b161a53e249654f3b8c"
+      },
+      "state": "reviewed",
+      "target": "RISDIPLAM",
+      "holds": []
+    },
+    "40939013": {
+      "abstract_sha256": "81f67665ae77257e7d29e38345fa4db75a3ab12080832dd7a344ccd29ca20f46",
+      "basis": "Gabapentin 使用頻率為 BTX-A 療效預測模型的因子。",
+      "captures": [],
+      "leads": [
+        [
+          "BOTULINUM TOXIN TYPE A",
+          "gabapentin",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "另查可界定實際共同暴露與對照的試驗。",
+      "pages": {
+        "s88-btx": "ee4706ceeebe55f5e8b2eede272147e2cbbc3577c2fd10397643b92d34271e8b"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "41219692": {
+      "abstract_sha256": "31f2afcecf9eb9f5256094bef4c0f2e57879cb7ac11b29aa91611b3a3a830fd3",
+      "basis": "疥瘡家庭自選口服 ivermectin 加外用 permethrin 或維持單方，採傾向分數。",
+      "captures": [],
+      "leads": [
+        [
+          "PERMETHRIN",
+          "ivermectin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "保留觀察研究選擇偏差，與 35686900 分開。",
+      "pages": {
+        "s88-perc": "46ca2e454271889495f40542a617312dfb64a6afac761dfbe58c8d658b13a967"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "43150982": {
+      "abstract_sha256": "445ce255568d1d012cb65f9b622189ac8336f0a4839f19bd8bc1fe48de405055",
+      "basis": "會陰切開傷口試驗，外用 fusidic acid 有無加 diltiazem。",
+      "captures": [],
+      "leads": [
+        [
+          "FUSIDIC ACID",
+          "diltiazem",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "缺 diltiazem 單方，核對加藥效果。",
+      "pages": {
+        "s88-fus": "ec389886757751c03fba2657c8dc2548675a999b610c5189c0a5951557a808fb"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "6352005": {
+      "abstract_sha256": "0ada0448481c7bd65420a45c3a4a399c15dd81c007af8552de6d74fa1252f8dd",
+      "basis": "Prednimustine 酯與 chlorambucil 加 prednisolone 比較。",
+      "captures": [],
+      "leads": [
+        [
+          "CHLORAMBUCIL",
+          "prednisolone",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查是否另有兩單方，保留酯劑身分。",
+      "pages": {
+        "s88-chl-arms": "0d26db3f03370ca3d3f36ec0668a5e7335dd36596c33e031c59e645f312dbf98"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7094972": {
+      "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7",
+      "basis": "Neomycin sulphate 單用及加 d-thyroxine，缺後者獨立單方，19 人中 15 人反應的基準待確認。",
+      "captures": [],
+      "leads": [],
+      "next_step": "查給藥順序及對照，不能映射成 levothyroxine。",
+      "pages": {
+        "s88-nega": "6144db86398b5f5e4d0b71aadbdca68617147e114e03f67412e2a881b84bd3ef"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7524607": {
+      "abstract_sha256": "0e317b56c69efb9374430b0665b3cedfe026a3274b05a8a7f0fd5bae65203f5b",
+      "basis": "三藥化療含 methotrexate，另加造血因子。",
+      "captures": [],
+      "leads": [
+        [
+          "FILGRASTIM",
+          "methotrexate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "查支持用藥時序與分成分條件。",
+      "pages": {
+        "s88-fil": "162496d663040696e03355066e9743b9ac6502cb37541761bea3930758435c24"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7661161": {
+      "abstract_sha256": "83e44845684ea7bc2570104c78d59f2e91eef1d6740e8ef9cf77bc53e9b07241",
+      "basis": "幽門螺旋桿菌多藥療程，含 omeprazole 的組別與三合一療法有別。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "omeprazole",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "追原表各組實際共同用藥。",
+      "pages": {
+        "s88-tin": "4f5be48188f7737e022590b7dc96c6f5679a049620f0a3f94114d1fd89ce70d8"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "7901438": {
+      "abstract_sha256": "5d776dd2ce1b62038776506ad5009f510a768311e8f0550e1683c48472e02f39",
+      "basis": "兩例長期口服 dantrolene 後使用 vecuronium，作者未見阻斷延長，缺獨立對照。",
+      "captures": [
+        {
+          "file": "s49-full-7901438.json",
+          "pmc": null,
+          "sha256": "b2870d3f73aa69444421235410f49d10d624a3a6d4352778e68d6ce3e731ac2c",
+          "state": "unavailable"
+        }
+      ],
+      "leads": [],
+      "next_step": "查同麻醉條件下的肌鬆監測，保留個案限制。",
+      "pages": {
+        "s80-dant": "70bf2dce8730b998fb804f000ac53e1aba5da3c81a485e953fac0872c86c3801"
+      },
+      "state": "reviewed",
+      "target": "DANTROLENE",
+      "holds": []
+    },
+    "8638531": {
+      "abstract_sha256": "ad9573dc15d0a1d6a0e5ae46099b549261bb89b03a474d4261aa6a0cadd5f41d",
+      "basis": "MMM 化療加或不加 filgrastim，背景同時含三種抗癌藥。",
+      "captures": [],
+      "leads": [
+        [
+          "FILGRASTIM",
+          "methotrexate",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "不可單獨歸因 methotrexate。",
+      "pages": {
+        "s88-fil": "162496d663040696e03355066e9743b9ac6502cb37541761bea3930758435c24"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "9193331": {
+      "abstract_sha256": "5f93e970c9be932cb1dd093907f147ee990321d94973df978d30b4adffab5483",
+      "basis": "Paclitaxel 為先前治療，動員期以 vinorelbine 和造血因子為主。",
+      "captures": [],
+      "leads": [
+        [
+          "FILGRASTIM",
+          "paclitaxel",
+          "read_abstract_pair"
+        ]
+      ],
+      "next_step": "排除前治療混入。",
+      "pages": {
+        "s88-fil": "162496d663040696e03355066e9743b9ac6502cb37541761bea3930758435c24"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "9499185": {
+      "abstract_sha256": "0c88434b714f3f24a341eff86ae7ff359d4c9766a4bb931f66c5907dbaa5d5a2",
+      "basis": "三藥 MEP 與 mitomycin C 比較，同時增加 cisplatin、epirubicin。",
+      "captures": [],
+      "leads": [
+        [
+          "MITOMYCIN C",
+          "cisplatin",
+          "read_title_pair"
+        ],
+        [
+          "MITOMYCIN C",
+          "epirubicin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "缺單獨增減其中一項的試驗。",
+      "pages": {
+        "s88-mito": "7332bc423fce45e66990087696c642f1451efb2c8677c4ed9bcfc959f3b07a6c"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "9552049": {
+      "abstract_sha256": "77dfa432d3c2bcd692d7277512ac82cb33915f421d739aea9f01976ec36de278",
+      "basis": "同用 epirubicin 和 ifosfamide，另加造血因子。",
+      "captures": [],
+      "leads": [
+        [
+          "FILGRASTIM",
+          "epirubicin",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "核對各臂支持治療，不分拆單藥效果。",
+      "pages": {
+        "s88-fil": "162496d663040696e03355066e9743b9ac6502cb37541761bea3930758435c24"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    },
+    "9678813": {
+      "abstract_sha256": "735b1ca7d262e29001a8d6a719e0042f0e6c60aebd6771405d8432102502fcba",
+      "basis": "Ranitidine bismuth citrate 多藥療程。",
+      "captures": [],
+      "leads": [
+        [
+          "TINIDAZOLE",
+          "clarithromycin",
+          "read_title_pair"
+        ],
+        [
+          "TINIDAZOLE",
+          "ranitidine",
+          "read_title_pair"
+        ]
+      ],
+      "next_step": "不可縮成 ranitidine 或單獨歸因 clarithromycin。",
+      "pages": {
+        "s88-tin": "4f5be48188f7737e022590b7dc96c6f5679a049620f0a3f94114d1fd89ce70d8"
+      },
+      "state": "reviewed",
+      "target": null,
+      "holds": []
+    }
+  },
+  "inputs": {
+    "reading-changes-s88b.json": "d9ead420e1a0433131414f29f885fc49c40aa7d9f126f3196c336ba8d326343c",
+    "triage-114-s88b.json": "f9c3e89533251aec33ba75fc3ed949c82c826d78d88012f08c5647a393fab87a",
+    "s89-follow-preflight.json": "e79c038369e6f49a7a6477f5624274c4c0ff51ee2fecbbe90643d1fefaf11481",
+    "s89-notes.json": "f6e1b80e5d1b859fa91ef2d4e4ec81cf521ee43bc2d1dfe1144ce512688f80e5"
+  }
+}

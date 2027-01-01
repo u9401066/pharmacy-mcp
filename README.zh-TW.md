@@ -26,6 +26,8 @@ Pharmacy 協助 Agent 從台灣商品與藥證找到實際成分，沿著作用�
 
 查 `pasireotide` 與 `metformin` 可核對[血糖升高效應與 FDA 第 21 表的組間比值](docs/atc3.md#s62b)。用 `lookup AB47003221` 區別靜脈化療和膀胱內灌注。
 
+[比對跨批閱讀筆記](docs/atc3.md#s89)。摘要、收件、警示或夥伴線索改變都需重查。Tinidazole 與 norfloxacin 的暴露量差異仍待查。
+
 查 `alfacalcidol` 與 `raloxifene`，對照[副甲狀腺素和骨密度變化](docs/atc3.md#s88b)。查 `chlorambucil` 與 `fludarabine`，可見停止分派與感染事件的不同分母。
 
 [只重讀有變動的試驗分組](docs/atc3.md#s87)。282 篇中標出 97 篇，含一篇模擬。PMID 9040452 的 nitrendipine 是獨立對照。
