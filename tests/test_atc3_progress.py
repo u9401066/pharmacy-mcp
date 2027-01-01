@@ -196,6 +196,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s26", ("s26", "s26b"), 47, 10),
         ("s27", ("s27", "s27b"), 46, 15),
         ("s28", ("s28", "s28b"), 50, 13),
+        ("s29", ("s29", "s29b"), 37, 15),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1189,6 +1190,7 @@ def test_s28_reuse_and_replacements_do_not_duplicate_binders():
 
 
 def test_calcitriol_name_requires_both_unchanged_exemplars():
+    from pharmacy_mcp.domain.models.ddi import CALCITRIOL_EXEMPLARS, CALCITRIOL_NAME
     from pharmacy_mcp.infrastructure.providers.ddi import load_graph
 
     graph = load_graph("20270101-s28b")
@@ -1204,5 +1206,47 @@ def test_calcitriol_name_requires_both_unchanged_exemplars():
         changed = {"exemplars": products | {code: products[code] | changes}}
         after = {"CALCITRIOL": {"sevelamer carbonate": ["20921291"]}}
         with pytest.raises(ValueError, match="calcitriol exemplar"):
-            M["align_calcitriol"](graph, groups, changed, after, {})
+            M["align_registration"](
+                graph, groups, changed, after, {}, CALCITRIOL_NAME, CALCITRIOL_EXEMPLARS
+            )
         assert list(after) == ["CALCITRIOL"]
+
+
+def test_s29_new_comparisons_and_prior_study_arms():
+    report = READ(ROOT / "s29-intake.json")
+    receipts = READ(ROOT / "s29-receipts.json")
+    prior = report["prior_studies"]
+    assert prior["through"] == "20270101-s28b" and len(prior["matches"]) == 14
+    assert len(prior["matches"]["20080287"]["arms"]) == 2
+    assert not report["excluded"] and len(receipts) == 37
+    assert report["ready"] == {k: r["sha256"] for k, r in receipts.items()}
+    assert sum(not r["pmids"] for r in receipts.values()) == 3
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        replay, plan = cli["intake"](
+            list(receipts.values()),
+            Path(cache) / "hits",
+            [],
+            through=prior["through"],
+            study_details=True,
+        )
+        assert replay == report
+        assert M["capture"](plan, Path(cache)) == receipts
+    patch = READ(ROOT / "progress-114-s29b.json")
+    assert patch["counts"]["seats"]["after"] == {"at_least_1": 264, "at_least_3": 241}
+    assert patch["counts"]["seats"]["field_match_and_3"] == 154
+    assert patch["counts"]["names"]["after"]["at_least_3"] == 220
+    assert patch["counts"]["supplement"]["after"]["at_least_3"] == 10
+    for name, partner, held in [
+        ("MOSAPRIDE", "morphine", "omeprazole"),
+        ("CALCIUM GLUCONATE", "succinylcholine", "verapamil"),
+    ]:
+        row = patch["evidence"][name]
+        assert (
+            partner in row["after"] and held in row["held"] and held not in row["after"]
+        )
+    entry = patch["evidence"][patch["seats"]["S01G-1"]["name"]]
+    assert entry["after"]["mannitol"] == ["20528598"]
+    assert entry["after"]["histamine"] == ["1576060"]
+    entry = patch["evidence"][patch["seats"]["G03X-2"]["name"]]
+    assert entry["after"]["carbamazepine"] == ["3107168"]

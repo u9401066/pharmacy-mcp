@@ -165,8 +165,26 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         (page.get(k) or {}).get("basis") == "registry_spelling"
         for k in ("name_match", "partner_name_match")
     ):
+        warnings.append("名稱僅依藥證成分登記與研究題名對照，仿單與產品適用性待核實。")
+    if pmids & {"8273984", "8853757", "6768534", "38901951"}:
         warnings.append(
-            "名稱僅依兩張藥證成分登記與研究題名對照。軟膠囊和軟膏的仿單均待核實。"
+            "蛋白結合型、游離型與口服示蹤結果須分開，不能推論點眼液或長期缺乏。"
+        )
+    if pmids & {"20528598", "2455927", "2547408", "1576060", "6421918", "3105472"}:
+        warnings.append("氣道激發研究須區分預處理順序與測量終點，不能推論點眼液。")
+    if pmids & {"3107168", "3824425"}:
+        warnings.append(
+            "濃度上升有毒性疑慮。同位素個案與六人研究可能重疊，不能加總或據此調整劑量。"
+        )
+    if pmids & {"2515206", "9478307"}:
+        warnings.append("限 danazol 治療中的刺激試驗，不適用於特定產品。")
+    if "16153398" in pmids:
+        warnings.append(
+            "未見 mosapride 解除 morphine 呼吸抑制。後續 naloxone 與動物結果分開，不能推定安全。"
+        )
+    if "6849511" in pmids:
+        warnings.append(
+            "限 thiopental 誘導與插管後肌痛，不能外推氯化鈣或其他誘導方案。"
         )
     if pmids & {"20921291", "3131152", "3150956"}:
         warnings.append("口服 calcitriol 的人體研究不能轉用至軟膏。")

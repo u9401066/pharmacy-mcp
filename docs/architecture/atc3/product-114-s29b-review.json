@@ -1,0 +1,136 @@
+{
+  "index_sha256": "1c29b139f6de960c5d9fe015f46afa91845d83a3b87f6447358f2003f753a293",
+  "prior_sha256": "809a1376c4955f57e92f4475c6e128f8f9481f82bcbbf50c1db783ecdc470fb5",
+  "seats": {
+    "A12A-3": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對注射劑濃度與時間，保留 verapamil 爭議。",
+      "pairs": {}
+    },
+    "A03F-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對鹽型及製劑，不解除 omeprazole 衝突。",
+      "pairs": {}
+    },
+    "S01G-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。氣道激發不得轉用點眼。",
+      "pairs": {}
+    },
+    "S01X-3": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。口服示蹤與蛋白結合型試驗均不得推論點眼效果。",
+      "pairs": {}
+    },
+    "G03X-2": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。查原文給藥途徑、製劑與重複隊列。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "A12A-3": {
+      "code": "AC58006229",
+      "source_sha256s": [],
+      "studies": {
+        "236210": {
+          "route": "intravenous",
+          "basis": "靜脈輸注葡萄糖酸鈣。"
+        },
+        "33781234": {
+          "route": "unknown",
+          "basis": "摘要未明列葡萄糖酸鈣的給藥途徑。"
+        },
+        "6849511": {
+          "route": "intravenous",
+          "basis": "誘導前靜脈預處理。"
+        }
+      },
+      "attempt_sha256": "d1b4c1b212856f77a2fc895fefd2f68c44c5e8f224af44881a3b0dcbde51fc19"
+    },
+    "A03F-1": {
+      "code": "AC476561G0",
+      "source_sha256s": [],
+      "studies": {
+        "12718484": {
+          "route": "unknown",
+          "basis": "連續給藥，摘要未指明途徑。"
+        },
+        "28655978": {
+          "route": "oral",
+          "basis": "口服交叉試驗。"
+        },
+        "16153398": {
+          "route": "unknown",
+          "basis": "摘要明列 morphine 靜脈，未指明人體 mosapride 途徑。"
+        }
+      },
+      "attempt_sha256": "3eb8434e7e6fcfb541b50096be3a6af81c7808e8661d4119ee3a807b4e29c78e"
+    },
+    "S01G-1": {
+      "code": "AC39964477",
+      "source_sha256s": [],
+      "studies": {
+        "20528598": {
+          "route": "unknown",
+          "basis": "明示 mannitol 吸入，須查預處理原文。"
+        },
+        "2455927": {
+          "route": "unknown",
+          "basis": "明示霧化 adenosine，摘要截短。"
+        },
+        "2547408": {
+          "route": "inhaled",
+          "basis": "吸入 10 mg。"
+        },
+        "1576060": {
+          "route": "inhaled",
+          "basis": "吸入氣霧劑。"
+        },
+        "3105472": {
+          "route": "inhaled",
+          "basis": "霧化後激發。"
+        }
+      },
+      "attempt_sha256": "318f072eedb6833ee43f63ca7ef7fe3e5f2ee403f8b7368f58f033837b7d49b0"
+    },
+    "S01X-3": {
+      "code": "B001973421",
+      "source_sha256s": [],
+      "studies": {
+        "8273984": {
+          "route": "unknown",
+          "basis": "改良 Schilling 試驗，摘要未列實際給藥途徑。"
+        },
+        "6768534": {
+          "route": "unknown",
+          "basis": "比較蛋白結合和游離型，摘要未明示途徑。"
+        },
+        "38901951": {
+          "route": "oral",
+          "basis": "明列口服穩定同位素示蹤劑。"
+        }
+      },
+      "attempt_sha256": "1efb5987ea9e714770640d2402711f5dfbf7e1977419686a2ebec89ab372d7fc"
+    },
+    "G03X-2": {
+      "code": "AC31280100",
+      "source_sha256s": [],
+      "studies": {
+        "3107168": {
+          "route": "unknown",
+          "basis": "僅列治療前中後抽血。"
+        },
+        "2515206": {
+          "route": "unknown",
+          "basis": "列日劑量，未載途徑。"
+        },
+        "9478307": {
+          "route": "unknown",
+          "basis": "列療程，未載途徑。"
+        }
+      },
+      "attempt_sha256": "32144d7e049ba377f122dbe22ca947b4e3dfb4f6e17878fae346a742666ac147"
+    }
+  }
+}

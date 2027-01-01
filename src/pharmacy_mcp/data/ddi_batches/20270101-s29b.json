@@ -1,0 +1,357 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s29b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s29-cyano": {
+      "query": "cyanocobalamin[tiab] AND (neomycin[tiab] OR cimetidine[tiab] OR metformin[tiab] OR ranitidine[tiab] OR omeprazole[tiab] OR colchicine[tiab]) AND (absorption[tiab] OR urinary[tiab] OR radiolabel*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "8853757",
+        "8273984",
+        "38901951",
+        "4035294",
+        "6768534"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s29-crom-agonist": {
+      "query": "(\"sodium cromoglycate\"[tiab] OR \"cromolyn sodium\"[tiab]) AND (methacholine[tiab] OR histamine[tiab] OR carbachol[tiab]) AND (inhalation[tiab] OR provocation[tiab]) AND placebo[tiab] AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "2005326",
+        "6421918",
+        "8510708",
+        "3276257",
+        "3105472",
+        "3541715",
+        "3112720",
+        "2543596",
+        "1576060",
+        "3105242",
+        "2866059",
+        "6429878",
+        "2932989",
+        "3919076",
+        "2107242",
+        "3110248",
+        "3117084",
+        "11591185"
+      ],
+      "total": 27,
+      "warnings": []
+    },
+    "s29-danazol-pk": {
+      "query": "danazol[tiab] AND (warfarin[tiab] OR cyclosporine[tiab] OR ciclosporin[tiab] OR tacrolimus[tiab] OR carbamazepine[tiab] OR statin*[tiab]) AND (interaction*[tiab] OR concentration*[tiab] OR pharmacokinetic*[tiab] OR levels[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "1745195",
+        "27934534",
+        "25964103",
+        "9306621",
+        "23893021",
+        "20698569",
+        "38945852",
+        "3107168",
+        "15493589",
+        "20117197",
+        "20685498",
+        "42888561",
+        "3824425",
+        "3942133",
+        "31232923",
+        "14712320",
+        "1591422",
+        "3369576"
+      ],
+      "total": 22,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "8853757": {
+      "pmid": "8853757",
+      "title": "Effect of short- and long-term treatment with omeprazole on the absorption and serum levels of cobalamin.",
+      "year": "1996",
+      "doi": "10.1046/j.1365-2036.1996.27169000.x",
+      "abstract_sha256": "2920e5aad9b88cf5461f97c6ba23da2065a595208fca7544603bba5dbeb54629"
+    },
+    "6421918": {
+      "pmid": "6421918",
+      "title": "Effect of sodium cromoglycate on histamine inhalation tests.",
+      "year": "1984",
+      "doi": "10.1016/s0091-6749(84)80013-5",
+      "abstract_sha256": "b263ac5a8e1fb9bacbbaffb99513ad429104e97fd95080168a91e288d3b7d110"
+    },
+    "3824425": {
+      "pmid": "3824425",
+      "title": "Carbamazepine-danazol drug interaction: its mechanism examined by a stable isotope technique.",
+      "year": "1986",
+      "doi": null,
+      "abstract_sha256": "97542168ac3c782901749639a275206a3b13d37d228d2de9f2f719a329998c35"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "omeprazole",
+        "cyanocobalamin"
+      ],
+      "searches": [
+        "s29-cyano"
+      ],
+      "findings": [
+        {
+          "pmid": "8853757",
+          "design": "human_pk",
+          "relation": "different_endpoint",
+          "endpoint": "24-hour urinary recovery by binding state after nine days and separate serum follow-up",
+          "direction": "mixed",
+          "observation": "8 名曾有十二指腸潰瘍者。每日 20 或 40 mg omeprazole 九天，蛋白結合型標記物 24 小時尿排泄率由 1.31% 降至 0.54% 與 1.25% 降至 0.29%（均 P<0.02），游離型未改變。另 25 名胃食道逆流患者平均追蹤 56 月，血清濃度差異不顯著。短期回收率不能代替長期血清終點。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "days": 9.0,
+            "low_before_pct": 1.31,
+            "low_after_pct": 0.54,
+            "high_before_pct": 1.25,
+            "high_after_pct": 0.29,
+            "followup_n": 25.0,
+            "mean_months": 56.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "sodium cromoglycate",
+        "histamine"
+      ],
+      "searches": [
+        "s29-crom-agonist"
+      ],
+      "findings": [
+        {
+          "pmid": "6421918",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "histamine PC20 after sodium cromoglycate pretreatment in the reverse sequence",
+          "direction": "no_significant_change",
+          "observation": "16 名穩定期氣喘成人雙盲隨機交叉，霧化 40 mg sodium cromoglycate 或乳糖安慰劑後 10 分鐘重測肺功能再激發。histamine PC20 幾何平均為 0.50 對 0.52 mg/mL，無顯著差異。給藥順序反向，不能否定前置組織胺影響肺部吸收。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "dose_mg": 40.0,
+            "control_pc20": 0.52,
+            "treated_pc20": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "danazol",
+        "carbamazepine"
+      ],
+      "searches": [
+        "s29-danazol-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "3824425",
+          "design": "case_report",
+          "relation": "case_signal",
+          "endpoint": "stable isotope carbamazepine clearance and epoxide to trans-diol metabolism in a single patient",
+          "direction": "decreased",
+          "observation": "一名癲癇患者的 15N 標記藥動研究。合用後清除率由 57.7 降至 23.2 mL/h/kg，半衰期由 11 增至 24.3 小時。血漿與尿中代謝物分析支持環氧化物至二醇途徑受抑。另述五名女性，與其他報告是否重疊未明，不合併人數。",
+          "pathways": [],
+          "measurements": {
+            "tracer_n": 1.0,
+            "before_ml_h_kg": 57.7,
+            "during_ml_h_kg": 23.2,
+            "before_h": 11.0,
+            "during_h": 24.3
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "calcium gluconate",
+        "succinylcholine"
+      ],
+      "pmid": "6849511",
+      "endpoint": "postoperative myalgia incidence after succinylcholine intubation with thiopental induction",
+      "locator": "abstract",
+      "source_sha256": "6e8847bcce8e9c66d98f09a8d155841c74b04efe58f1e279cca263f86b20b283",
+      "index_drug": "succinylcholine",
+      "measured_entity": "physiologic_response",
+      "documented_background": [
+        "thiopental"
+      ],
+      "population": "80 名擇期手術患者",
+      "limits": "限插管後肌痛，與不同鈣鹽或不同誘導劑分開。"
+    },
+    {
+      "pair": [
+        "morphine",
+        "mosapride"
+      ],
+      "pmid": "16153398",
+      "endpoint": "ventilatory response slope at end of intravenous morphine infusion before naloxone",
+      "locator": "abstract",
+      "source_sha256": "7237a08794e10e32879eff7e5d10af3bcbd0d4f91fca6a43689f05093c859c3f",
+      "index_drug": "morphine",
+      "measured_entity": "physiologic_response",
+      "population": "12 名健康成人",
+      "limits": "限 naloxone 前靜脈 morphine 的呼吸抑制，未見逆轉。"
+    },
+    {
+      "pair": [
+        "cyanocobalamin",
+        "omeprazole"
+      ],
+      "pmid": "8273984",
+      "endpoint": "protein-bound cyanocobalamin absorption by modified Schilling test after two weeks",
+      "locator": "abstract",
+      "source_sha256": "60e56a53b80bd54df8a7da1c002c9538a5bcc42453ae22a3be7da6dfb87a30ca",
+      "index_drug": "cyanocobalamin",
+      "measured_entity": "parent",
+      "population": "10 名健康男性",
+      "limits": "限蛋白結合型口服改良 Schilling 試驗，不外推點眼製劑。"
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "cyanocobalamin"
+      ],
+      "pmid": "6768534",
+      "endpoint": "absorption of protein-bound and free radiolabelled cyanocobalamin during cimetidine therapy",
+      "locator": "abstract",
+      "source_sha256": "d12ecfb3f8ad59502a4614ffae5a8dbffc7d9a6e47d55a86b93bfb516baa974d",
+      "index_drug": "cyanocobalamin",
+      "measured_entity": "parent",
+      "population": "12 名十二指腸潰瘍患者",
+      "limits": "分開蛋白結合與游離型示蹤，不以其推定臨床缺乏。"
+    },
+    {
+      "pair": [
+        "cyanocobalamin",
+        "metformin"
+      ],
+      "pmid": "38901951",
+      "endpoint": "oral labelled cyanocobalamin bioavailability with metformin compared with tracer alone",
+      "locator": "abstract",
+      "source_sha256": "3018d86adde3f3e4e8702adadc87551c695a74d78dff1bbc2cbb12a2840ce376",
+      "index_drug": "cyanocobalamin",
+      "measured_entity": "parent",
+      "population": "7 名完成口服示蹤的健康者",
+      "limits": "限單次比較，另加鈣一臂不能確認鈣鹽。"
+    },
+    {
+      "pair": [
+        "adenosine",
+        "sodium cromoglycate"
+      ],
+      "pmid": "2455927",
+      "endpoint": "fall in FEV1 after nebulized adenosine challenge",
+      "locator": "abstract",
+      "source_sha256": "87e6d5e248e9e171635899746e877d8e7725cc17f415a2a10f72c11ad9776d83",
+      "index_drug": "adenosine",
+      "measured_entity": "physiologic_response",
+      "population": "7 名無症狀期氣喘者",
+      "limits": "限霧化激發，摘要截短，與靜脈注射及眼用分開。"
+    },
+    {
+      "pair": [
+        "bradykinin",
+        "sodium cromoglycate"
+      ],
+      "pmid": "2547408",
+      "endpoint": "inhaled bradykinin cumulative PD40 for partial expiratory flow",
+      "locator": "abstract",
+      "source_sha256": "8f890ef5675b6e253469d781bb7265fbec4f479066714c680332faf53d751b7a",
+      "index_drug": "bradykinin",
+      "measured_entity": "physiologic_response",
+      "population": "8 名輕症氣喘者",
+      "limits": "限吸入激發的累積劑量，未證實神經機轉。"
+    },
+    {
+      "pair": [
+        "histamine",
+        "sodium cromoglycate"
+      ],
+      "pmid": "1576060",
+      "endpoint": "initial pulmonary absorption of inhaled sodium cromoglycate after histamine challenge",
+      "locator": "abstract",
+      "source_sha256": "33013fb8cbe536efdae1587c72472acb233f71269a04398b4e6ba3e472606e2f",
+      "index_drug": "sodium cromoglycate",
+      "measured_entity": "parent",
+      "population": "7 名輕症氣喘者及 8 名健康者",
+      "limits": "限吸入後初期吸收速率，總量與相反順序的氣道激發另列。"
+    },
+    {
+      "pair": [
+        "methacholine",
+        "sodium cromoglycate"
+      ],
+      "pmid": "3105472",
+      "endpoint": "methacholine PD20 following nebulized sodium cromoglycate in childhood asthma",
+      "locator": "abstract",
+      "source_sha256": "6de1384e305dab34772490514f4ffbf549b08104540a6d86de776b75375aef54",
+      "index_drug": "methacholine",
+      "measured_entity": "physiologic_response",
+      "population": "15 名氣喘兒童",
+      "limits": "限不同日霧化後的激發，個人反應不能代表組間差異。"
+    },
+    {
+      "pair": [
+        "carbamazepine",
+        "danazol"
+      ],
+      "pmid": "3107168",
+      "endpoint": "serum carbamazepine concentration during danazol therapy",
+      "locator": "abstract",
+      "source_sha256": "452b1354d7b943ca3c9150065c8331e235bbee767836953ac225c53c16a9fbe3",
+      "index_drug": "carbamazepine",
+      "measured_entity": "parent",
+      "population": "6 名癲癇合併乳房纖維囊性疾病患者",
+      "limits": "限治療前中後濃度，與同位素個案分列，可能有重疊。"
+    },
+    {
+      "pair": [
+        "danazol",
+        "thyrotropin-releasing hormone"
+      ],
+      "pmid": "2515206",
+      "endpoint": "TSH response to TRH challenge at month six of danazol therapy",
+      "locator": "abstract",
+      "source_sha256": "ae509b7cc7c62cb5c7f147c18a71e2362fc5e7ac53de0ff07724976ba8ab6bfc",
+      "index_drug": "thyrotropin-releasing hormone",
+      "measured_entity": "physiologic_response",
+      "population": "10 名子宮內膜異位患者",
+      "limits": "限刺激後 TSH，基礎 TSH 分開。"
+    },
+    {
+      "pair": [
+        "danazol",
+        "insulin"
+      ],
+      "pmid": "9478307",
+      "endpoint": "total glucose response to insulin challenge during the last fifteen days of danazol",
+      "locator": "abstract",
+      "source_sha256": "896159ad37b2580f07d034d6ae83c5c2a5dba02a02fd34bbfc00281c272098e7",
+      "index_drug": "insulin",
+      "measured_entity": "physiologic_response",
+      "population": "9 名子宮內膜異位患者與 9 名健康女性",
+      "limits": "限激發試驗，摘要未明 insulin 品種，不能外推特定製劑。"
+    }
+  ]
+}

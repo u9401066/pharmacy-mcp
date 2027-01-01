@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s28b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s29b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 985 and result["counts"] == {"endpoint": 8, "signal": 36}
+    assert result["pairs"] == 997 and result["counts"] == {"endpoint": 8, "signal": 36}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2522,3 +2522,26 @@ async def test_s28_study_forms_and_routes_remain_distinct():
         assert any(warning in w for w in result.warnings)
     assert lookup("doxepin", partner="capsaicin")["resolution"] == "unknown"
     assert lookup("triamcinolone", partner="methacholine")["resolution"] == "unknown"
+
+
+@pytest.mark.asyncio
+async def test_s29_binding_state_challenge_order_and_form_limits():
+    from pharmacy_mcp.domain.models.ddi import REGISTRY_NAMES
+
+    h = PharmacyHarness()
+    for _, link, _ in REGISTRY_NAMES[1:]:
+        partner, pmids, warning = {
+            "sodium cromoglycate": ("histamine", {"1576060", "6421918"}, "預處理順序"),
+            "cyanocobalamin": ("omeprazole", {"8273984", "8853757"}, "蛋白結合型"),
+            "danazol": ("carbamazepine", {"3107168", "3824425"}, "可能重疊"),
+        }[link["target"]]
+        for q, p in [(link["term"], partner), (partner, link["registered"])]:
+            result = await h.query(q, intent="interaction", context={"partner": p})
+            page = result.data["provider_results"]["ddi-evidence"]
+            assert not page["name_match"]["clinical_transfer"]
+            assert set(page["research"]) == pmids
+            assert any(warning in w for w in result.warnings)
+            assert not any("軟膏" in w for w in result.warnings)
+        assert load_graph("20270101-s28b").reviewed_name(link["term"]) is None
+    assert lookup("vitamin b12", partner="omeprazole")["resolution"] == "unknown"
+    assert lookup("cromolyn", partner="histamine")["resolution"] == "unknown"

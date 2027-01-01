@@ -1172,3 +1172,32 @@ python scripts/atc3_product_evidence.py lookup BC23403343
 ```
 
 共用查詢的主藥與夥伴欄位均保留 calcitriol 兩個完整登記寫法中定位數字間的逗號。附加成分、逗號分隔的清單或未核實的名稱都不能藉此擴充配對。
+
+<a id="s29b"></a>
+
+## s29b 前置用藥、刺激試驗與結合狀態
+
+2027-01-01。[固定名單重播](architecture/atc3/progress-114-s29b.json)由 236 增至 241/459 席（52.5%），距 414 席差 173 席。達標名稱由 215 增至 220/436。登記欄位一致且達三位仍為 154 席，高風險補充清單維持 10/10。[增量](architecture/audits/ddi-20270101-s29b.json)增加 12 對及 15 篇，累計 997 對與 904 篇。個案與同一對的其他終點不另加夥伴。
+
+### 先查臨床問題
+
+- A12A-3 [calcium gluconate 與 succinylcholine](https://pubmed.ncbi.nlm.nih.gov/6849511/) 在相同 thiopental 誘導背景比較插管後肌痛。80 名手術患者，預處理組 5%，對照組 45%。[另一研究](https://pubmed.ncbi.nlm.nih.gov/1566986/)的氯化鈣不能合併，與 verapamil 的四篇爭議仍保留。
+- A03F-1 [mosapride 與 morphine](https://pubmed.ncbi.nlm.nih.gov/16153398/) 的直接比較在 naloxone 前。12 名健康成人未見解除呼吸抑制，不能推論安全。與 omeprazole 的兩項研究仍有差異，台灣產品登記為枸櫞酸鹽二水合物，須核對製劑。
+- S01G-1 [先用 histamine](https://pubmed.ncbi.nlm.nih.gov/1576060/)後吸入 sodium cromoglycate，初期吸收加快但總量未變。[先用 sodium cromoglycate](https://pubmed.ncbi.nlm.nih.gov/6421918/) 後做 histamine 激發，PC20 未見顯著差異。重用 [mannitol](https://pubmed.ncbi.nlm.nih.gov/20528598/) 原研究，另收 [adenosine](https://pubmed.ncbi.nlm.nih.gov/2455927/)、[bradykinin](https://pubmed.ncbi.nlm.nih.gov/2547408/) 和 [methacholine](https://pubmed.ncbi.nlm.nih.gov/3105472/) 激發。終點、次序與族群各自保留。
+- S01X-3 [omeprazole 兩週](https://pubmed.ncbi.nlm.nih.gov/8273984/)及[九天](https://pubmed.ncbi.nlm.nih.gov/8853757/)研究分開吸收與尿回收率。[cimetidine](https://pubmed.ncbi.nlm.nih.gov/6768534/) 也需區分蛋白結合型及游離型。[metformin](https://pubmed.ncbi.nlm.nih.gov/38901951/) 的口服示蹤試驗只有七人完成，另加鈣一臂未標明鈣鹽。兩張眼用藥證都不能從口服或氣道研究認定產品效果。
+- G03X-2 [danazol 期間六人血中 carbamazepine 濃度接近兩倍](https://pubmed.ncbi.nlm.nih.gov/3107168/)。[同位素個案](https://pubmed.ncbi.nlm.nih.gov/3824425/)提示代謝受抑，人員可能重疊。另有 [TRH](https://pubmed.ncbi.nlm.nih.gov/2515206/) 與 [insulin](https://pubmed.ncbi.nlm.nih.gov/9478307/) 刺激研究，不推定臨床劑量或類似物反應。
+
+### 批次收件與重播
+
+[十一項差一位的成分](architecture/atc3/last-partner-s29b.json)用共同的前置、同用及反應詞回查。兩項獲得新夥伴，再查不同鹽型、動物與後續解救藥，九項保留下一步。[收件](architecture/atc3/s29-intake.json)核對 14 個已知 PMID，逐臂保留舊結果。[37 組檢索](architecture/atc3/s29-receipts.json)有 307 筆、298 個 PMID，3 組零命中。後續由[去重清單](architecture/atc3/sweep-114-s29b.json)找新配對。跨批累計 1,684 組檢索、12,982 個 PMID。224 個版本差異仍保留，513 個候選待讀。
+
+[五張藥證皆逾時](architecture/atc3/insert-retry-s29b.json)。[產品審查](architecture/atc3/product-114-s29b-review.json)共 41 席 45 個網址待重試，200 份仿單、258 項對照、25 項來源差異與 33 項暫停。38 席至少三項對照，排除差異後 32 席。登記全名只在凍結代表、證號、劑型、單成分、未註銷狀態及研究來源核實後用於導航。
+
+前兩項需本機原始收件及未占用的輸出路徑，第三項可讀已提交紀錄。
+
+```sh
+c=.cache/atc3
+python scripts/ddi_update.py intake "$c/hits" "$c/replay29.json" "$c/s29plan.json" "$c/s29more.json" "$c/s29last.json" "$c/s29check.json" --through 20270101-s28b --study-details
+python scripts/atc3_product_evidence.py timeout-ledger "$c/s29retry-fail.jsonl" "$c/retry29.json" --batch s29b
+python scripts/atc3_product_evidence.py lookup B001973421
+```

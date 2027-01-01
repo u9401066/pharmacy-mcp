@@ -1,0 +1,219 @@
+{
+  "patch_sha256": "b8074c81582a1b0e33517a2622fde38c958fe79b85434282ebf79c57e25f8787",
+  "snapshot": "ba50cfce3d7c437abea1c4214ece4cb0edb70aae71d77930d3572664fe5d9dd8",
+  "records": {
+    "A02B-2": {
+      "name": "CIMETIDINE",
+      "code": "AC36892100",
+      "ingredient": "CIMETIDINE 200 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第036892號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第036892號",
+          "sha256": "3bdf077e49f2a4257fbd4bf36a029fe6cef6375c8ff6b62189e773c598f86338",
+          "observed": "2026-12-31T14:56:15.711383+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC036892%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "propranolol",
+              "theophylline"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "5f9ea12e0fd7169ab5b47a09e3ed74b02fbaa418146678212b3c7fc7655106e4",
+            "3": "75b555b0a4fda0db848277ad59e32bcb21fc4a58d64d0b9622035973104569c7",
+            "7": "1945b73c2e1fffd77f1602d912f7297e8d3ade4aefe7c2d42f5c3a85393db000",
+            "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+          },
+          "hits": [
+            "propranolol",
+            "theophylline"
+          ]
+        }
+      ]
+    },
+    "A02B-3": {
+      "name": "OMEPRAZOLE",
+      "code": "AB45016100",
+      "ingredient": "OMEPRAZOLE 20 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第045016號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第045016號",
+          "sha256": "e5b558ce58c0dfa17ebc9141c803e2f70eede8ef664a48b8fd6b3d3961b1e461",
+          "observed": "2026-12-31T14:56:18.835450+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC045016%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "clarithromycin",
+              "clopidogrel",
+              "phenytoin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "80ad0d8c8e9ebd282f9de01d114d1ac7945012d630fbb6b33424b217bdc3496b",
+            "3": "ba4e3ed1f06945046443af6bedcbad9eebb1dbcd0564ad86844cdc433e4f29b7",
+            "7": "919580e864ba8426d0e989f243c4a41fcf813e4174c879914b3746ef446ab19c",
+            "11": "864f7e6ef70e991e633572bc6481a33634171b3b3a76964d6a638e6741403a07"
+          },
+          "hits": [
+            "clarithromycin",
+            "clopidogrel",
+            "phenytoin"
+          ]
+        }
+      ]
+    },
+    "A03F-1": {
+      "name": "MOSAPRIDE",
+      "code": "AC476561G0",
+      "ingredient": "MOSAPRIDE  （CITRATE DIHYDRATE） 5 MG",
+      "form": "膜衣錠",
+      "identity": "review",
+      "permit": "衛署藥製字第047656號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "A03F-1",
+        "code": "AC476561G0",
+        "permit": "衛署藥製字第047656號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047656號",
+        "observed": "2027-01-01T01:45:10.107307+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "3eb8434e7e6fcfb541b50096be3a6af81c7808e8661d4119ee3a807b4e29c78e"
+      }
+    },
+    "A10B-1": {
+      "name": "METFORMIN",
+      "code": "AC470861G0",
+      "ingredient": "METFORMIN HCL 500 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第047086號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047086號",
+          "sha256": "f9a7259dbec418d532f0f552c93fbcbea5f118feff72a081a2ae6c25b0cb41ef",
+          "observed": "2026-12-31T14:56:22.575686+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047086%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "d00c5246d25c5bd8a7cb55e0b3ca96a03b1902f62fddc440a0cfaaa02d36e47b",
+            "3": "9f0868e3bafce1ce4680038dcf5ecdb208340d45c50ed5772b47b85cf820aade",
+            "7": "db16a9bf203d1cbaed5d9e69aa7059a1b99efb1c1c57fddf304383aed153a383",
+            "11": "ef046c27d1b445343ce880a606371d18fd00834c79d77ea63430ca5d1daba7ca"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "A12A-3": {
+      "name": "CALCIUM GLUCONATE",
+      "code": "AC58006229",
+      "ingredient": "CALCIUM GLUCONATE 100 MG/ML",
+      "form": "注射劑",
+      "identity": "review",
+      "permit": "衛署藥製字第058006號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "A12A-3",
+        "code": "AC58006229",
+        "permit": "衛署藥製字第058006號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第058006號",
+        "observed": "2027-01-01T01:44:38.063248+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "d1b4c1b212856f77a2fc895fefd2f68c44c5e8f224af44881a3b0dcbde51fc19"
+      }
+    },
+    "G03X-2": {
+      "name": "DANAZOL (=CYCLOMEN)",
+      "code": "AC31280100",
+      "ingredient": "DANAZOL (=CYCLOMEN) 200 MG",
+      "form": "膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥製字第031280號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "G03X-2",
+        "code": "AC31280100",
+        "permit": "衛署藥製字第031280號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第031280號",
+        "observed": "2027-01-01T01:43:53.424818+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "32144d7e049ba377f122dbe22ca947b4e3dfb4f6e17878fae346a742666ac147"
+      }
+    },
+    "N02A-2": {
+      "name": "MORPHINE",
+      "code": "AC56306100",
+      "ingredient": "MORPHINE SULFATE 15 MG",
+      "form": "錠劑",
+      "identity": "permit_not_unique",
+      "permit": null,
+      "captures": []
+    },
+    "S01G-1": {
+      "name": "CROMOLYN SODIUM(=SODIUM CROMOGLYCATE)",
+      "code": "AC39964477",
+      "ingredient": "CROMOLYN SODIUM(=SODIUM CROMOGLYCATE) 20 MG/ML",
+      "form": "點眼液劑",
+      "identity": "review",
+      "permit": "衛署藥製字第039964號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "S01G-1",
+        "code": "AC39964477",
+        "permit": "衛署藥製字第039964號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第039964號",
+        "observed": "2027-01-01T01:42:49.376809+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "318f072eedb6833ee43f63ca7ef7fe3e5f2ee403f8b7368f58f033837b7d49b0"
+      }
+    },
+    "S01X-3": {
+      "name": "CYANOCOBALAMIN (=VIT B12)",
+      "code": "B001973421",
+      "ingredient": "CYANOCOBALAMIN (=VIT B12) .2 MG/ML",
+      "form": "點眼液劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第001973號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "S01X-3",
+        "code": "B001973421",
+        "permit": "衛署藥輸字第001973號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第001973號",
+        "observed": "2027-01-01T01:43:21.403188+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "1efb5987ea9e714770640d2402711f5dfbf7e1977419686a2ebec89ab372d7fc"
+      }
+    }
+  }
+}

@@ -87,6 +87,51 @@ CALCITRIOL_EXEMPLARS = {
 }
 
 
+# Require the exact frozen name, every representative product and the named study.
+REGISTRY_NAMES: list[tuple[str, dict[str, str], dict[str, tuple[str, str, str]]]] = [
+    ("20270101-s28", CALCITRIOL_NAME, CALCITRIOL_EXEMPLARS),
+    (
+        "20270101-s29",
+        {
+            "basis": "registry_spelling",
+            "term": "cromolyn sodium(=sodium cromoglycate)",
+            "registered": "CROMOLYN SODIUM (EQ TO SODIUM CROMOGLICATE)(EQ TO SODIUM CROMOGLYCATE)",
+            "target": "sodium cromoglycate",
+            "pmid": "2455927",
+            "abstract_sha256": "87e6d5e248e9e171635899746e877d8e7725cc17f415a2a10f72c11ad9776d83",
+            "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+        },
+        {"S01G-1": ("AC39964477", "衛署藥製字第039964號", "點眼液劑")},
+    ),
+    (
+        "20270101-s29",
+        {
+            "basis": "registry_spelling",
+            "term": "cyanocobalamin (=vit b12)",
+            "registered": "CYANOCOBALAMIN (VIT B12)",
+            "target": "cyanocobalamin",
+            "pmid": "8273984",
+            "abstract_sha256": "60e56a53b80bd54df8a7da1c002c9538a5bcc42453ae22a3be7da6dfb87a30ca",
+            "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+        },
+        {"S01X-3": ("B001973421", "衛署藥輸字第001973號", "點眼液劑")},
+    ),
+    (
+        "20270101-s29",
+        {
+            "basis": "registry_spelling",
+            "term": "danazol (=cyclomen)",
+            "registered": "DANAZOL ( EQ TO CYCLOMEN )",
+            "target": "danazol",
+            "pmid": "3107168",
+            "abstract_sha256": "452b1354d7b943ca3c9150065c8331e235bbee767836953ac225c53c16a9fbe3",
+            "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+        },
+        {"G03X-2": ("AC31280100", "衛署藥製字第031280號", "膠囊劑")},
+    ),
+]
+
+
 # Reviewed ingredient identities. A salt, release form or dose must never be
 # removed by a general string transformation. The evidence ledger validates
 # the same entries against the frozen NHI exemplar and TFDA section.
@@ -380,7 +425,7 @@ class DDIGraph:
             row
             for row in (
                 CETUXIMAB_NAME,
-                CALCITRIOL_NAME,
+                *(link for _, link, _ in REGISTRY_NAMES),
                 *NHI_STUDY_NAMES,
                 *STUDY_SPELLINGS,
             )
@@ -391,11 +436,13 @@ class DDIGraph:
             return None
         match = matches[0]
         pid = match["pmid"]
-        if match.get("basis") == "registry_spelling" and (
-            "(calcitriol)"
-            not in key(self.reports["research"].get(pid, {}).get("title", ""))
-        ):
-            return None
+        if match.get("basis") == "registry_spelling":
+            title = key(self.reports["research"].get(pid, {}).get("title", ""))
+            target = match["target"]
+            if not re.search(r"(?<!\w)" + re.escape(target) + r"(?!\w)", title):
+                return None
+            if target == "calcitriol" and "(calcitriol)" not in title:
+                return None
         if match.get("basis") == "study_spelling" and term not in key(
             self.reports["research"].get(pid, {}).get("title", "")
         ):

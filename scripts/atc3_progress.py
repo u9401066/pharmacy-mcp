@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "docs/architecture/atc3"
 BEFORE = "20261215-azole-statin"
-AFTER = "20270101-s28b"
+AFTER = "20270101-s29b"
 DIRECT = {
     "human_pk",
     "human_pk_pd",
@@ -170,11 +170,8 @@ def pairs(claims):
     return selected, withheld
 
 
-def align_calcitriol(graph, groups, ident, after, held):
-    """Require both reviewed formulations before linking this single ranked name."""
-    from pharmacy_mcp.domain.models.ddi import CALCITRIOL_EXEMPLARS, CALCITRIOL_NAME
-
-    link = CALCITRIOL_NAME
+def align_registration(graph, groups, ident, after, held, link, exemplars):
+    """Require every reviewed presentation before linking one ranked name."""
     name = link["term"].upper()
     target = link["target"].upper()
     found = {
@@ -185,14 +182,14 @@ def align_calcitriol(graph, groups, ident, after, held):
     }
     if (
         sha(ROOT / "identity-114.json") != link["identity_sha256"]
-        or found.keys() != CALCITRIOL_EXEMPLARS.keys()
+        or found.keys() != exemplars.keys()
         or graph.reviewed_name(link["term"]) != link
         or after.get(name)
         or held.get(name)
         or not after.get(target)
     ):
-        raise ValueError("Unverified calcitriol name")
-    for seat, (code, permit, form) in CALCITRIOL_EXEMPLARS.items():
+        raise ValueError(f"Unverified {target.lower()} name")
+    for seat, (code, permit, form) in exemplars.items():
         product = ident["exemplars"].get(code, {})
         if (
             found[seat] != code
@@ -201,7 +198,7 @@ def align_calcitriol(graph, groups, ident, after, held):
             or product.get("form") != form
             or product.get("ingredients") != [link["registered"]]
         ):
-            raise ValueError("Changed calcitriol exemplar")
+            raise ValueError(f"Changed {target.lower()} exemplar")
     after[name] = after[target]
     held[name] = held.get(target, {})
     return {name: link}
@@ -254,8 +251,13 @@ def report(receipts, through, follow=None):
         if through >= "20261231-s18"
         else {}
     )
-    if through >= "20270101-s28":
-        aliases.update(align_calcitriol(latest, groups, ident, after, held))
+    from pharmacy_mcp.domain.models.ddi import REGISTRY_NAMES
+
+    for start, link, exemplars in REGISTRY_NAMES:
+        if through >= start:
+            aliases.update(
+                align_registration(latest, groups, ident, after, held, link, exemplars)
+            )
     names = {x["name"] for v in groups.values() for x in v["top"]}
     supp = {}
     with (ROOT / "supplement-114.tsv").open(encoding="utf8", newline="") as f:

@@ -1,0 +1,596 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s29",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s29-calcium-gluconate": {
+      "query": "\"calcium gluconate\"[tiab] AND (pretreat*[tiab] OR premedication[tiab] OR coadminist*[tiab] OR co-administ*[tiab] OR interaction*[ti]) AND (attenuat*[tiab] OR potentiated[tiab] OR prevent*[tiab] OR block*[tiab] OR altered[tiab] OR change*[tiab]) AND (patient*[tiab] OR volunteer*[tiab] OR placebo[tiab] OR crossover[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 15,
+      "pmids": [
+        "27885969",
+        "236210",
+        "6642762",
+        "7162387",
+        "29486615",
+        "33781234",
+        "3662276",
+        "20604148",
+        "6849511",
+        "36741660",
+        "23285419"
+      ],
+      "total": 11,
+      "warnings": []
+    },
+    "s29-mosapride": {
+      "query": "mosapride[tiab] AND (pretreat*[tiab] OR premedication[tiab] OR coadminist*[tiab] OR co-administ*[tiab] OR interaction*[ti]) AND (attenuat*[tiab] OR potentiated[tiab] OR prevent*[tiab] OR block*[tiab] OR altered[tiab] OR change*[tiab]) AND (patient*[tiab] OR volunteer*[tiab] OR placebo[tiab] OR crossover[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 15,
+      "pmids": [
+        "34630123",
+        "26129900",
+        "18948689",
+        "12718484",
+        "16633098",
+        "21611896",
+        "16153398"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s29-cyano": {
+      "query": "cyanocobalamin[tiab] AND (neomycin[tiab] OR cimetidine[tiab] OR metformin[tiab] OR ranitidine[tiab] OR omeprazole[tiab] OR colchicine[tiab]) AND (absorption[tiab] OR urinary[tiab] OR radiolabel*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "8853757",
+        "8273984",
+        "38901951",
+        "4035294",
+        "6768534"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s29-crom-amp": {
+      "query": "(\"sodium cromoglycate\"[tiab] OR \"cromolyn sodium\"[tiab]) AND (adenosine[tiab] OR AMP[tiab] OR bradykinin[tiab]) AND (inhaled[tiab] OR challenge[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "2981912",
+        "3541715",
+        "2455927",
+        "3021497",
+        "2547408",
+        "2544248",
+        "2543596",
+        "3147196",
+        "2843305"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "s29-crom-agonist": {
+      "query": "(\"sodium cromoglycate\"[tiab] OR \"cromolyn sodium\"[tiab]) AND (methacholine[tiab] OR histamine[tiab] OR carbachol[tiab]) AND (inhalation[tiab] OR provocation[tiab]) AND placebo[tiab] AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "2005326",
+        "6421918",
+        "8510708",
+        "3276257",
+        "3105472",
+        "3541715",
+        "3112720",
+        "2543596",
+        "1576060",
+        "3105242",
+        "2866059",
+        "6429878",
+        "2932989",
+        "3919076",
+        "2107242",
+        "3110248",
+        "3117084",
+        "11591185"
+      ],
+      "total": 27,
+      "warnings": []
+    },
+    "s29-danazol-pk": {
+      "query": "danazol[tiab] AND (warfarin[tiab] OR cyclosporine[tiab] OR ciclosporin[tiab] OR tacrolimus[tiab] OR carbamazepine[tiab] OR statin*[tiab]) AND (interaction*[tiab] OR concentration*[tiab] OR pharmacokinetic*[tiab] OR levels[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "1745195",
+        "27934534",
+        "25964103",
+        "9306621",
+        "23893021",
+        "20698569",
+        "38945852",
+        "3107168",
+        "15493589",
+        "20117197",
+        "20685498",
+        "42888561",
+        "3824425",
+        "3942133",
+        "31232923",
+        "14712320",
+        "1591422",
+        "3369576"
+      ],
+      "total": 22,
+      "warnings": []
+    },
+    "s29-danazol-pd": {
+      "query": "danazol[ti] AND (TRH[tiab] OR GnRH[tiab] OR LHRH[tiab] OR ACTH[tiab] OR clomiphene[tiab] OR \"LH-RH\"[tiab] OR thyrotropin-releasing[tiab]) AND (response*[tiab] OR stimulation[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "2515206",
+        "6437127",
+        "6818119",
+        "537948",
+        "2651165",
+        "8938471",
+        "15656211",
+        "9696224",
+        "321001",
+        "8137962",
+        "407104",
+        "1900094",
+        "6802676",
+        "6428735",
+        "7926243",
+        "1580163",
+        "2701752",
+        "6421963"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "s29-danazol-stim": {
+      "query": "danazol[ti] AND (insulin[tiab] OR metoclopramide[tiab] OR dexamethasone[tiab] OR glucose[tiab] OR arginine[tiab] OR bromocriptine[tiab]) AND (test[tiab] OR response[tiab] OR infusion[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 18,
+      "pmids": [
+        "6489545",
+        "8719935",
+        "1311660",
+        "9478307",
+        "3084301",
+        "1580163",
+        "2701752",
+        "3931833"
+      ],
+      "total": 8,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "6849511": {
+      "pmid": "6849511",
+      "title": "Calcium gluconate pretreatment for prevention of succinylcholine-induced myalgia.",
+      "year": "1983",
+      "doi": null,
+      "abstract_sha256": "6e8847bcce8e9c66d98f09a8d155841c74b04efe58f1e279cca263f86b20b283"
+    },
+    "16153398": {
+      "pmid": "16153398",
+      "title": "The 5-hydroxytryptamine 4 receptor agonist mosapride does not antagonize morphine-induced respiratory depression.",
+      "year": "2005",
+      "doi": "10.1016/j.clpt.2005.05.010",
+      "abstract_sha256": "7237a08794e10e32879eff7e5d10af3bcbd0d4f91fca6a43689f05093c859c3f"
+    },
+    "8273984": {
+      "pmid": "8273984",
+      "title": "Omeprazole therapy causes malabsorption of cyanocobalamin (vitamin B12).",
+      "year": "1994",
+      "doi": "10.7326/0003-4819-120-3-199402010-00006",
+      "abstract_sha256": "60e56a53b80bd54df8a7da1c002c9538a5bcc42453ae22a3be7da6dfb87a30ca"
+    },
+    "6768534": {
+      "pmid": "6768534",
+      "title": "Malabsorption of protein-bound cobalamin but not unbound cobalamin during cimetidine administration.",
+      "year": "1980",
+      "doi": "10.1007/BF01308137",
+      "abstract_sha256": "d12ecfb3f8ad59502a4614ffae5a8dbffc7d9a6e47d55a86b93bfb516baa974d"
+    },
+    "38901951": {
+      "pmid": "38901951",
+      "title": "Effect of calcium supplementation on reversing metformin-based inhibition of vitamin B<sub>12</sub> bioavailability in healthy adults using a [<sup>13</sup>C] cyanocobalamin tracer - A pilot study.",
+      "year": "2024",
+      "doi": "10.1016/j.clnesp.2024.04.024",
+      "abstract_sha256": "3018d86adde3f3e4e8702adadc87551c695a74d78dff1bbc2cbb12a2840ce376"
+    },
+    "2455927": {
+      "pmid": "2455927",
+      "title": "Effect of sodium cromoglycate and nifedipine on adenosine-induced bronchoconstriction.",
+      "year": "1988",
+      "doi": "10.1159/000195400",
+      "abstract_sha256": "87e6d5e248e9e171635899746e877d8e7725cc17f415a2a10f72c11ad9776d83"
+    },
+    "2547408": {
+      "pmid": "2547408",
+      "title": "Bradykinin-induced bronchoconstriction: inhibition by nedocromil sodium and sodium cromoglycate.",
+      "year": "1989",
+      "doi": "10.1111/j.1365-2125.1989.tb03446.x",
+      "abstract_sha256": "8f890ef5675b6e253469d781bb7265fbec4f479066714c680332faf53d751b7a",
+      "pmcid": "PMC1379811"
+    },
+    "1576060": {
+      "pmid": "1576060",
+      "title": "Inhaled histamine increases the rate of absorption of sodium cromoglycate from the lung.",
+      "year": "1992",
+      "doi": "10.1111/j.1365-2125.1992.tb04048.x",
+      "abstract_sha256": "33013fb8cbe536efdae1587c72472acb233f71269a04398b4e6ba3e472606e2f",
+      "pmcid": "PMC1381288"
+    },
+    "3105472": {
+      "pmid": "3105472",
+      "title": "Nebulised sodium cromoglycate and verapamil in methacholine induced asthma.",
+      "year": "1987",
+      "doi": "10.1136/adc.62.3.264",
+      "abstract_sha256": "6de1384e305dab34772490514f4ffbf549b08104540a6d86de776b75375aef54",
+      "pmcid": "PMC1778310"
+    },
+    "3107168": {
+      "pmid": "3107168",
+      "title": "Clinically significant danazol-carbamazepine interaction.",
+      "year": "1987",
+      "doi": "10.1097/00007691-198703000-00005",
+      "abstract_sha256": "452b1354d7b943ca3c9150065c8331e235bbee767836953ac225c53c16a9fbe3"
+    },
+    "2515206": {
+      "pmid": "2515206",
+      "title": "TRH test before, during, and after long-term danazol treatment in patients with endometriosis.",
+      "year": "1989",
+      "doi": "10.1093/oxfordjournals.humrep.a137008",
+      "abstract_sha256": "ae509b7cc7c62cb5c7f147c18a71e2362fc5e7ac53de0ff07724976ba8ab6bfc"
+    },
+    "9478307": {
+      "pmid": "9478307",
+      "title": "Decreased sensitivity to insulin during treatment with danazol in women with endometriosis.",
+      "year": "1997",
+      "doi": null,
+      "abstract_sha256": "896159ad37b2580f07d034d6ae83c5c2a5dba02a02fd34bbfc00281c272098e7"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "calcium gluconate",
+        "succinylcholine"
+      ],
+      "searches": [
+        "s29-calcium-gluconate"
+      ],
+      "findings": [
+        {
+          "pmid": "6849511",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "postoperative myalgia incidence after succinylcholine intubation with thiopental induction",
+          "direction": "decreased",
+          "observation": "80 名擇期手術患者，兩組各 40 人均經 thiopental 誘導及 succinylcholine 插管。誘導前靜脈預處理 10% 葡萄糖酸鈣 10 mL 與無預處理相比，術後肌痛由 45% 降至 5%，差異顯著。對照組電解質變動依是否肌痛而異，未證明中介機轉，不能換算成氯化鈣。",
+          "pathways": [],
+          "measurements": {
+            "n": 80.0,
+            "arm_n": 40.0,
+            "concentration_pct": 10.0,
+            "volume_ml": 10.0,
+            "control_pct": 45.0,
+            "pretreated_pct": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "mosapride",
+        "morphine"
+      ],
+      "searches": [
+        "s29-mosapride"
+      ],
+      "findings": [
+        {
+          "pmid": "16153398",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "ventilatory response slope at end of intravenous morphine infusion before naloxone",
+          "direction": "no_significant_change",
+          "observation": "12 名健康成人安慰劑對照。mosapride 5 mg 每日三次五天，實驗日另給 15 mg。靜脈 morphine 30 mg/70 kg 兩小時內給完，呼吸量對吸入 CO₂ 斜率在安慰劑由 1.11 降至 0.39，同用組亦為 0.39 L/mmHg（P>0.7）。未見解除呼吸抑制，不能推論安全。後續 naloxone 逆轉與動物試驗分開。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "days": 5.0,
+            "extra_mg": 15.0,
+            "baseline": 1.11,
+            "control_slope": 0.39,
+            "combined_slope": 0.39
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "omeprazole",
+        "cyanocobalamin"
+      ],
+      "searches": [
+        "s29-cyano"
+      ],
+      "findings": [
+        {
+          "pmid": "8273984",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "protein-bound cyanocobalamin absorption by modified Schilling test after two weeks",
+          "direction": "decreased",
+          "observation": "10 名健康男性自身前後比較，隨機分每日 20 或 40 mg omeprazole。兩週後蛋白結合型吸收率在低劑量組由 3.2% 降至 0.9%（P=0.031），高劑量組由 3.4% 降至 0.4%（P<0.05）。限改良 Schilling 試驗，不推定游離型、長期缺乏或點眼液。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "weeks": 2.0,
+            "low_mg": 20.0,
+            "high_mg": 40.0,
+            "low_before_pct": 3.2,
+            "low_after_pct": 0.9,
+            "high_before_pct": 3.4,
+            "high_after_pct": 0.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "cimetidine",
+        "cyanocobalamin"
+      ],
+      "searches": [
+        "s29-cyano"
+      ],
+      "findings": [
+        {
+          "pmid": "6768534",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "absorption of protein-bound and free radiolabelled cyanocobalamin during cimetidine therapy",
+          "direction": "mixed",
+          "observation": "12 名十二指腸潰瘍患者用藥期間與停藥後測試。蛋白結合型 57Co 示蹤吸收不良（0.22% 對對照 2.3%，P<0.01），停藥可逆，游離型未見吸收不良。摘要未詳列對照來源、劑量與停藥間隔。不可推定所有 B12 製劑。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "bound_pct": 0.22,
+            "control_pct": 2.3
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "metformin",
+        "cyanocobalamin"
+      ],
+      "searches": [
+        "s29-cyano"
+      ],
+      "findings": [
+        {
+          "pmid": "38901951",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral labelled cyanocobalamin bioavailability with metformin compared with tracer alone",
+          "direction": "decreased",
+          "observation": "健康者交叉先導研究，7 人完成三次試驗，間隔一個月。口服穩定同位素示蹤劑單用平均生體可用率 42.6%，合用 metformin 850 mg 為 30.8%（P=0.010）。另加鈣 500 mg 為 46.4%（對未加鈣 P=0.003）。未明鈣鹽，不另建配對，不推論糖尿病長期預防。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "metformin_mg": 850.0,
+            "control_pct": 42.6,
+            "combined_pct": 30.8,
+            "calcium_mg": 500.0,
+            "triple_pct": 46.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sodium cromoglycate",
+        "adenosine"
+      ],
+      "searches": [
+        "s29-crom-amp"
+      ],
+      "findings": [
+        {
+          "pmid": "2455927",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "fall in FEV1 after nebulized adenosine challenge",
+          "direction": "decreased",
+          "observation": "7 名無症狀期氣喘患者隨機雙盲，以 0.03 至 2 mg 霧化 adenosine 遞增激發。預處理後 FEV1 平均降幅由安慰劑的 26.02% 降至 6.44%（P<0.05）。nifedipine 為另一比較臂，未同時使用。摘要截短，不能推定靜脈給藥或點眼效果。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "max_mg": 2.0,
+            "control_fall_pct": 26.02,
+            "treated_fall_pct": 6.44
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sodium cromoglycate",
+        "bradykinin"
+      ],
+      "searches": [
+        "s29-crom-amp"
+      ],
+      "findings": [
+        {
+          "pmid": "2547408",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "inhaled bradykinin cumulative PD40 for partial expiratory flow",
+          "direction": "increased",
+          "observation": "8 名輕症氣喘者雙盲安慰劑對照，吸入 sodium cromoglycate 10 mg 後 15 分鐘激發。使 Vp30 下降 40% 的 bradykinin 累積劑量幾何平均由 0.035 升至 0.22 μmol（P<0.05），反應減弱。神經路徑僅為假說，另臂 nedocromil 不併入。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "pretreatment_mg": 10.0,
+            "interval_min": 15.0,
+            "control_umol": 0.035,
+            "treated_umol": 0.22
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "histamine",
+        "sodium cromoglycate"
+      ],
+      "searches": [
+        "s29-crom-agonist"
+      ],
+      "findings": [
+        {
+          "pmid": "1576060",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "initial pulmonary absorption of inhaled sodium cromoglycate after histamine challenge",
+          "direction": "increased",
+          "observation": "7 名輕症氣喘患者和 8 名健康者，分次吸入組織胺或生理鹽水，5 分鐘後吸入 sodium cromoglycate，採血三小時。兩組初期吸收加快而總吸收量未變。氣喘組 FEV1 下降 24% 是激發反應，非吸收增幅。不能推論點眼吸收。",
+          "pathways": [],
+          "measurements": {
+            "asthma_n": 7.0,
+            "control_n": 8.0,
+            "interval_min": 5.0,
+            "sampling_h": 3.0,
+            "asthma_fev1_fall_pct": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sodium cromoglycate",
+        "methacholine"
+      ],
+      "searches": [
+        "s29-crom-agonist"
+      ],
+      "findings": [
+        {
+          "pmid": "3105472",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "methacholine PD20 following nebulized sodium cromoglycate in childhood asthma",
+          "direction": "no_significant_change",
+          "observation": "15 名氣喘兒童不同日雙盲霧化 20 mg sodium cromoglycate、生理鹽水或另臂 verapamil 後激發。53% 兒童的 PD20 增加，但相對安慰劑保護未達顯著。未提供組間效應量，不推定等效。",
+          "pathways": [],
+          "measurements": {
+            "n": 15.0,
+            "dose_mg": 20.0,
+            "individual_increase_pct": 53.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "danazol",
+        "carbamazepine"
+      ],
+      "searches": [
+        "s29-danazol-pk"
+      ],
+      "findings": [
+        {
+          "pmid": "3107168",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "serum carbamazepine concentration during danazol therapy",
+          "direction": "increased",
+          "observation": "6 名癲癇合併乳房纖維囊性疾病患者於 danazol 治療前、中、後測量抗癲癇藥濃度。合用時 carbamazepine 血清濃度接近兩倍，有急性毒性疑慮。摘要未列個別劑量、精確比值及信賴區間，不能換算劑量。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "danazol",
+        "thyrotropin-releasing hormone"
+      ],
+      "searches": [
+        "s29-danazol-pd"
+      ],
+      "findings": [
+        {
+          "pmid": "2515206",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "TSH response to TRH challenge at month six of danazol therapy",
+          "direction": "increased",
+          "observation": "10 名子宮內膜異位患者服 danazol 200 mg 每日三次六個月。第六月 TRH 激發的 TSH 反應顯著高於治療前及第二次月經恢復後，基礎 TSH 未顯著變化。未報增幅，不能直接判定下視丘分泌。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "mg_per_dose": 200.0,
+            "doses_per_day": 3.0,
+            "months": 6.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "danazol",
+        "insulin"
+      ],
+      "searches": [
+        "s29-danazol-stim"
+      ],
+      "findings": [
+        {
+          "pmid": "9478307",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "total glucose response to insulin challenge during the last fifteen days of danazol",
+          "direction": "decreased",
+          "observation": "9 名子宮內膜異位女性於 danazol 前及六個月療程末 15 天接受 insulin 試驗，另 9 名健康女性作比較。用藥期間葡萄糖總反應顯著低於用藥前與健康組。摘要未列 insulin 製劑、反應量或途徑，不能外推特定類似物。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "healthy_n": 9.0,
+            "months": 6.0,
+            "window_days": 15.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

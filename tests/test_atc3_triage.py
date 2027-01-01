@@ -603,3 +603,24 @@ def test_s28_reusing_a_prior_search_keeps_all_remaining_gaps():
         files = [ROOT / file for file in sweep["receipts"]]
         assert M["sweep"](patch, Path(cache), files, split_reviewed=True) == sweep
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_s29_new_partners_need_attributable_comparisons():
+    patch = ROOT / "progress-114-s29b.json"
+    notes = M["read"](ROOT / "last-partner-s29b.json")
+    remaining = M["last_partner"](
+        ROOT / "progress-114-s28b.json", patch, ROOT / "s29-receipts.json", notes
+    )
+    assert len(remaining) == 9 and notes["records"].keys() - remaining.keys() == {
+        "CALCIUM GLUCONATE",
+        "MOSAPRIDE",
+    }
+    queue = M["read"](ROOT / "triage-114-s29b.json")
+    assert (queue["seats"], queue["names"]) == (218, 216)
+    sweep = M["read"](ROOT / "sweep-114-s29b.json")
+    assert sweep["counts"]["candidate_pmids"] == 513
+    assert sweep["counts"]["searches"] == 1684
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        files = [ROOT / file for file in sweep["receipts"]]
+        assert M["sweep"](patch, Path(cache), files, split_reviewed=True) == sweep
+        assert M["queue"](patch, Path(cache)) == queue

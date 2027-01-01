@@ -1,0 +1,130 @@
+{
+  "inputs": [
+    "b584e4b778c0129297ca6ad50ca867cb312d39a6984f1144fe0c0a50cce70abc",
+    "b8074c81582a1b0e33517a2622fde38c958fe79b85434282ebf79c57e25f8787",
+    "161cd8cd4630048b32a4029790d71aabc92e8949d4e606039fc51dd6c8170650"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s29-atomoxetine": [
+          "32952672"
+        ]
+      },
+      "reason": "苦味預測與矯味，沒有合用藥比較。",
+      "next_step": "追同鹽型臨床暴露與代謝。",
+      "added": []
+    },
+    "CALCIUM GLUCONATE": {
+      "searches": {
+        "s29-calcium-gluconate": [
+          "6849511",
+          "33781234"
+        ],
+        "s29-calcium-myal": [
+          "6849511",
+          "1566986",
+          "6476500"
+        ]
+      },
+      "reason": "術前給藥的直接比較。另兩項用氯化鈣，不能併入。",
+      "next_step": "分開誘導劑與鈣鹽，仍需解釋 verapamil 差異。",
+      "added": [
+        "succinylcholine"
+      ]
+    },
+    "CEFIXIME": {
+      "searches": {
+        "s29-cefixime": []
+      },
+      "reason": "前置或共同給藥與反應的交集零命中。",
+      "next_step": "回查早期制酸劑原文與品牌複方。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s29-clotrimazole": [
+          "26877191"
+        ]
+      },
+      "reason": "含片停用與 tacrolimus 谷濃度的回溯性研究，既有夥伴。",
+      "next_step": "追其他受質的人體研究。",
+      "added": []
+    },
+    "MOSAPRIDE": {
+      "searches": {
+        "s29-mosapride": [
+          "16153398",
+          "12718484"
+        ],
+        "s29-mosapride-morphine": [
+          "16153398"
+        ]
+      },
+      "reason": "健康者安慰劑對照，僅計 naloxone 前 morphine 直接比較，未見解除呼吸抑制。",
+      "next_step": "追製劑與鹽型，不解除 omeprazole 差異。",
+      "added": [
+        "morphine"
+      ]
+    },
+    "NEOMYCIN (SULFATE)": {
+      "searches": {
+        "s29-neomycin": [
+          "18560873"
+        ]
+      },
+      "reason": "外耳炎類固醇加抗生素試驗，症狀改變中位數無顯著差異但惡化人數不同。無法分離藥物交互作用。",
+      "next_step": "追單藥與合用皆有的藥動或激發比較。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s29-noscapine": []
+      },
+      "reason": "共同給藥及反應檢索零命中。",
+      "next_step": "追原始咳嗽激發試驗各臂資料。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s29-pramipexole": [
+          "17578485",
+          "20628041"
+        ]
+      },
+      "reason": "仍為 domperidone 與 levodopa 腸道營養線索。",
+      "next_step": "核對其他多巴胺拮抗劑是否實際合用。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s29-risdiplam": [
+          "38162454"
+        ]
+      },
+      "reason": "將曾接受 nusinersen 或 risdiplam 的患者合併描述，缺單一成分直接比較。",
+      "next_step": "追分組結果和給藥時序。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s29-silodosin": [
+          "20080287"
+        ]
+      },
+      "reason": "交叉試驗為已收的兩個 PDE5 抑制劑。",
+      "next_step": "追非 PDE5 降壓藥的配對估計。",
+      "added": []
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "searches": {
+        "s29-trazodone": [
+          "6380447"
+        ]
+      },
+      "reason": "既有口服 cocaine hydrochloride 的雙盲激發研究。",
+      "next_step": "追其他口服激發試驗，保留完整鹽名。",
+      "added": []
+    }
+  }
+}
