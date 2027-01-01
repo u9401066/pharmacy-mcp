@@ -2468,3 +2468,36 @@ uv run python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-s70b.json" "$d
 d=docs/architecture/atc3
 uv run python scripts/atc3_xml_terms.py .cache/atc3 "$d/s74-preflight.json" "$d/s74-xml-plan.json"
 ```
+
+## s75b
+
+[固定分母](architecture/atc3/progress-114-s75b.json)達三個直接夥伴從凍結基線 10 席、上批 289 席增至 **290/459（63.18%）**。距 414 差 124。至少一個夥伴仍為 306 席，登錄欄位相符且達三位者由 187 增至 188。額外高風險 10/10 另計。[169 席待查](architecture/atc3/triage-114-s75b.json)，涉及 167 個名稱。
+
+### 從方法段回到原始試驗
+
+透過 PubMed Search SDK 的 Europe PMC 來源，用 METHODS 查成分或品牌，TITLE_ABS 限制研究問題。2027-01-01 [三份公開全文檢索與精確查詢式](architecture/atc3/s75-methods.json)分別回傳 4、36、22 筆。這次只對原始的 62 筆線索做識別碼比對，未通讀全部原文。對照已有收件，6 筆有 PMID 及 PMCID 可進入版本檢查，56 筆須先查 PubMed。未匹配不代表無研究。若頁面不完整或識別碼重複則停止，跨來源 PMCID 不一致須隔離。另取 PMID 30582774 並重試 40828947 時達到來源重試上限，待重取方法與分層結果。
+
+[原始研究 34338413](https://pmc.ncbi.nlm.nih.gov/articles/PMC9292159/) 已在 s74-all-sglt 收件，先前選讀的 12 篇未含此篇。Study procedure 第 3 段明列靜脈 insulin aspart 60 mU/m²/min。第一型糖尿病且低血糖察覺受損者交叉接受 dapagliflozin 或安慰劑各八週，洗脫兩週。Results 首段說明 15 人完成研究，其中 14 人完成成對鉗夾。Hypoglycaemic glucose clamps 第 1、2 段報告下列結果，誤差為平均值標準誤。
+
+| 終點 | Dapagliflozin | 安慰劑 | P |
+|---|---:|---:|---:|
+| 症狀評分較正常血糖期變化，主要終點 | 8.0 ± 3.4 | 5.2 ± 1.6 | 0.31 |
+| 正常血糖期葡萄糖輸注率 mg/kg/min | 3.0 ± 0.4 | 3.6 ± 0.4 | 0.14 |
+| 低血糖期葡萄糖輸注率 mg/kg/min | 3.2 ± 0.3 | 4.1 ± 0.4 | 0.022 |
+
+鉗夾前血糖與最低點有差異，胰島素濃度相近，反調節荷爾蒙反應未見顯著差異。只記錄固定胰島素刺激下的生理反應。不能由葡萄糖輸注率反推胰島素劑量或宣稱察覺改善。平日處方可調量，未歸因至特定製劑。
+
+[台灣代表品項 KC00823266](architecture/atc3/product-114-s75b-review.json) 第 3 節明列皮下注射、連續皮下輸注及必要時由醫護人員靜脈給藥。幫浦禁止混合其他胰島素。PMID 20504899 混合與分開注射未核實途徑，23043164 為皮下，34338413 為靜脈。三項研究僅增加成分涵蓋，未新增仿單夥伴對照。
+
+[原始研究 8932545](https://pubmed.ncbi.nlm.nih.gov/8932545/) 由 [M03C-0 重新核對](architecture/atc3/s75-preflight.json)。脊髓損傷組 13 人依序單用口服 dantrolene 與併靜脈 metoclopramide，AUC 增幅中位數 57%，平均滯留時間未變。六名神經功能正常受試者未接受合用。吸收增加是可能解釋，固定順序與疾病限制外推。M03C-1 仍缺一個夥伴，無台灣仿單定位，不得套用到口服 metoclopramide。
+
+[增量](architecture/audits/ddi-20270101-s75b.json)兩對兩篇，累計 1,188 對。[出版狀態](architecture/atc3/s75b-status.json)涵蓋 1,095 篇，當次未命中出版警告。[閱讀清單變動](architecture/atc3/reading-changes-s75b.json)中 255 項離開待補清單，不等於取得 255 項證據。2,809 份查詢共 23,721 個不同 PMID，保留 226 個版本衝突及[待查訊號](architecture/audits/ddi-20270101-actions-s75b.json)。
+
+下列為保有當次 SDK 正規化回應的工作區重播方式。新查詢另存新檔。對照時只讀相交的原始頁，僅產生閱讀清單。打包 s75a 使用 s74-preflight.json，s75b 使用 s75-preflight.json。
+
+```bash
+c=.cache/atc3
+d=docs/architecture/atc3
+uv run python scripts/atc3_method_leads.py "$c" "$d/sweep-114-s75b.json" "$c"/s75epmc-*.json
+uv run python scripts/atc3_product_evidence.py lookup KC00823266
+```

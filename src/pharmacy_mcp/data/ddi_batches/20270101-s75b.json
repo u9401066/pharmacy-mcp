@@ -1,0 +1,88 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s75b",
+  "observed": "2026-12-31",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "M03C-0": {
+      "query": "\"dantrolene\"[ti] AND (\"Drug Interactions\"[mh] OR interaction[ti] OR coadministration[ti]) AND humans[mh] NOT review[pt]",
+      "observed": "2026-12-31",
+      "limit": 15,
+      "pmids": [
+        "8932545",
+        "23241744",
+        "1605782",
+        "16912244",
+        "7901438",
+        "28630284",
+        "3813090",
+        "6704779",
+        "15685264",
+        "932973",
+        "2858994",
+        "17171874",
+        "375768",
+        "2449774",
+        "497072"
+      ],
+      "total": 15,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "8932545": {
+      "pmid": "8932545",
+      "title": "Metoclopramide increases the bioavailability of dantrolene in spinal cord injury.",
+      "year": "1996",
+      "doi": "10.1002/j.1552-4604.1996.tb04153.x",
+      "abstract_sha256": "0187d72b1d9772967312bf2372fa4010cbdc150a40989f98960501dcd053fa67"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "metoclopramide",
+        "dantrolene"
+      ],
+      "searches": [
+        "M03C-0"
+      ],
+      "findings": [
+        {
+          "pmid": "8932545",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "oral dantrolene AUC and mean residence time after metoclopramide in spinal cord injury",
+          "direction": "mixed",
+          "observation": "13 位脊髓損傷患者先單次口服 dantrolene 100 mg，洗脫後併靜脈 metoclopramide 10 mg。Dantrolene AUC 增幅中位數 57%，平均滯留時間未變。",
+          "pathways": [],
+          "measurements": {
+            "spinal_injury_n": 13.0,
+            "paraplegia_n": 7.0,
+            "quadriplegia_n": 6.0,
+            "dantrolene_oral_mg": 100.0,
+            "metoclopramide_iv_mg": 10.0,
+            "auc_median_increase_pct": 57.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "dantrolene",
+        "metoclopramide"
+      ],
+      "pmid": "8932545",
+      "endpoint": "oral dantrolene AUC and mean residence time after metoclopramide in spinal cord injury",
+      "locator": "abstract",
+      "source_sha256": "0187d72b1d9772967312bf2372fa4010cbdc150a40989f98960501dcd053fa67",
+      "index_drug": "dantrolene",
+      "measured_entity": "parent",
+      "population": "脊髓損傷，開放固定順序自身比較。6 位神經功能正常者僅單用，不列入合用比較。",
+      "limits": "可能與吸收增加有關，未直接證實機制。無法排除順序效應，摘要未分列亞組效果或實測毒性。"
+    }
+  ]
+}

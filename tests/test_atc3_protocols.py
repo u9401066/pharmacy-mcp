@@ -89,6 +89,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s68b", "s66b", 306, 289, 187, 1086),
         ("s70b", "s68b", 306, 289, 187, 1087),
         ("s73b", "s70b", 306, 289, 187, 1093),
+        ("s75b", "s73b", 306, 290, 188, 1095),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -330,3 +331,56 @@ def test_reused_studies_and_cisatracurium_dose_difference():
     for locator in ("RESULTS / p[1-3]", "Results / p[1-5]", "Discussion / p[1]"):
         with pytest.raises(ValueError):
             xml_hash(path, "22778886", locator)
+
+
+def test_aspart_clamp_is_not_a_subcutaneous_dose():
+    import xml.etree.ElementTree as ET
+
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    gate = runpy.run_path(str(ROOT / "scripts/atc3_preflight.py"))
+    _, index, review = product["locations"]("s75b")
+    read = product["read"]
+    doc = read(review)
+    row = doc["route_screens"]["A10A-2"]
+    assert {pid: x["route"] for pid, x in row["studies"].items()} == {
+        "20504899": "unknown",
+        "23043164": "subcutaneous",
+        "34338413": "intravenous",
+    }
+    product["extend_review"](doc, batch="s75b")
+    row["injection_routes"] = ["subcutaneous"]
+    with pytest.raises(ValueError):
+        product["extend_review"](doc, batch="s75b")
+    if folder := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert product["capture"](Path(folder), "s75b") == read(index)
+    base = os.getenv("PHARMACY_ATC3_CAPTURE_DIR")
+    for batch, pre in (("s75a", "s74"), ("s75b", "s75")):
+        path = M["DATA"] / f"{pre}-preflight.json"
+        report = read(path)
+        data = read(ROOT / f"src/pharmacy_mcp/data/ddi_batches/20270101-{batch}.json")
+        for decision in data["decisions"]:
+            gate["check_selection"](report, decision)
+        if base:
+            assert gate["replay"](Path(base), path) == report
+    if not base:
+        return
+    file = Path(base) / "review/PMC9292159.xml"
+    xml_hash = runpy.run_path(str(ROOT / "scripts/ddi_update.py"))["xml_hash"]
+    record = read(ROOT / "src/pharmacy_mcp/data/ddi_batches/20270101-s75a.json")
+    locator = record["decisions"][0]["findings"][0]["locator"]
+    assert (
+        xml_hash(file, "34338413", locator)
+        == record["papers"]["34338413"]["xml_sha256"]
+    )
+    for invalid in ("2-1", "1-3", "0-1"):
+        with pytest.raises(ValueError):
+            xml_hash(file, "34338413", locator.replace("1-2", invalid))
+    source = ET.parse(file)
+    sec = {s.findtext("title"): s for s in source.findall("./body/sec")}
+    procedure = sec["MATERIALS AND METHODS"].findall("sec")[2]
+    assert procedure.findtext("title") == "Study procedure"
+    assert "insulin aspart" in "".join(procedure.findall("p")[2].itertext())
+    assert "based on 14 patients" in "".join(sec["RESULTS"].find("p").itertext())
+    p1, p2 = sec["RESULTS"].find("sec").findall("p")
+    assert "8.0 ± 3.4 vs. 5.2 ± 1.6" in " ".join("".join(p1.itertext()).split())
+    assert "3.2 ± 0.3 vs. 4.1 ± 0.4" in " ".join("".join(p2.itertext()).split())

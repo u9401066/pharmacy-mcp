@@ -875,6 +875,14 @@ def trial_sources(
             "https://mcp.fda.gov.tw/exportpdf/" + stop["permit"],
             stop["source_sha256"],
         )
+    if "34338413" in papers:
+        warnings.append(
+            "限靜脈 insulin aspart 鉗夾配對 14 人。葡萄糖輸注率不能換算胰島素劑量，不能推論皮下注射風險或混合相容性。"
+        )
+    if "8932545" in papers:
+        warnings.append(
+            "僅脊髓損傷組有合用比較，metoclopramide 為靜脈給藥，不外推口服製劑。"
+        )
     if "22778886" in papers:
         warnings.append(
             "Cisatracurium 劑量在摘要與方法段相差十倍，未確認實際給藥量。不可換算或推定劑量。"

@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s75b
+
+[兩個新藥對](../docs/atc3.md#s75b)已納入 s74 收件，圖譜 20270101-s75b，證據 2027.1.1.41。290/459，距 414 差 124。接續 .cache/atc3/s75bresult.json、s75baudit.json、s75b 的 sweep 及 status。s75a 取 s74-preflight，s75b 取 s75-preflight。優先找 dantrolene 第三個夥伴，篩 s75-methods 的 clotrimazole、griseofulvin 候選。未匹配的 56 筆先取 PubMed 收件再核對，切勿直接計分。
+
 ## 2027-01-01 s74
 
 [全文分流](../docs/atc3.md#s74)保留 s74-receipts.json，下一份 sweep 要納入 s74，勿重複搜尋。圖譜仍 s73b，289/459，差 125。續追 40828947 及未能取文的試驗，按實際胰島素製劑拆組。下一輪轉查名稱本身已明確的未滿席成分。

@@ -1,0 +1,66 @@
+{
+  "patch_sha256": "6dfbc50fffa04190ebd69e3b7ddfedd18c0e8d05b4303c903121b35d90886705",
+  "snapshot": "96bfd02a9b380f47c2c92a6ebbd4f31ad524cdd9e1b32281311ddfdef07ee145",
+  "records": {
+    "A03F-3": {
+      "name": "METOCLOPRAMIDE",
+      "code": "AB033181G0",
+      "ingredient": "METOCLOPRAMIDE (2HCL MONOHYDRATE) 3.84 MG",
+      "form": "膜衣錠",
+      "identity": "review",
+      "permit": "衛署藥製字第003318號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第003318號",
+          "sha256": "a8c4450ba8dc6ab0df5b4821f9554ae9e3062a722f834f952ba2a4f8c12f2074",
+          "observed": "2026-12-31T15:39:31.014930+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC003318%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "614d6ad5a9ca26d409c45e7a20552480ba97a5c70348da4dc1882b44acfbabc6",
+            "3": "daf313e7e61a940fdb3b1316943894ab6ca15ce636f2ab5ea5184e3c7fd038af",
+            "7": "5810072840ede068faa91129de58a8cfeccebcad1ba64fbf32299cc71057a25f",
+            "11": "3f116114c7696b82255c32a79aea2aa5737861cad7c883aace24a25264d18fa0"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "A10A-2": {
+      "name": "INSULIN ASPART",
+      "code": "KC00823266",
+      "ingredient": "INSULIN ASPART 100 U/ML (UNIT",
+      "form": "注射劑",
+      "identity": "concordant_fields",
+      "permit": "衛署菌疫輸字第000823號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署菌疫輸字第000823號",
+          "sha256": "5a60deebdf6928b91ff1e696daa19ad9cda3e83d11e1993691ca6d446d4f5586",
+          "observed": "2027-01-01T05:46:38.286454+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%8F%8C%E7%96%AB%E8%BC%B8%E5%AD%97%E7%AC%AC000823%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "7e0f4f4a92095bd20cd5c095622f9adcac1063be62d7b0799b52cd8268316b75",
+            "3": "561d4d57634109a7e98871756fe71beac3fc7a79b7fa3d9cfc30c38d666783ab",
+            "7": "424d9de8516a1b93d119883c7165433f46be2a8d4f2454bb53c399bd3851670b",
+            "11": "15a3bbf8897c79e1b3088eb018b5e416d6209564cbcbcfb6ceafc76194523412"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

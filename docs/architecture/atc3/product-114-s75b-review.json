@@ -1,0 +1,38 @@
+{
+  "index_sha256": "b163533f1645dfefb1efefc13651af29b0651930220fcde2ea48b0c349dbc499",
+  "prior_sha256": "a66a9bccc067de0e2e5dff120fb8e5abc81d65f5ca5caad6bd5d4459e44ef1ea",
+  "seats": {
+    "A10A-2": {
+      "route": "injection",
+      "next_step": "查第 7 節類別用語及精確夥伴引文。第 3 節分開皮下注射、幫浦與醫護人員執行的靜脈途徑，幫浦禁止混合其他胰島素。不能推定混合相容性。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "A10A-2": {
+      "code": "KC00823266",
+      "source_sha256s": [
+        "5a60deebdf6928b91ff1e696daa19ad9cda3e83d11e1993691ca6d446d4f5586"
+      ],
+      "studies": {
+        "20504899": {
+          "route": "unknown",
+          "basis": "研究為分開或混合注射，未核實途徑。不能據此主張幫浦相容。"
+        },
+        "23043164": {
+          "route": "subcutaneous",
+          "basis": "原文列皮下 0.15 U/kg，有無 rHuPH20。"
+        },
+        "34338413": {
+          "route": "intravenous",
+          "basis": "方法 Study procedure 第三段，靜脈輸注 insulin aspart 鉗夾，不套用日常皮下餐時劑量。"
+        }
+      },
+      "injection_routes": [
+        "subcutaneous",
+        "intravenous"
+      ],
+      "administration_sha256": "561d4d57634109a7e98871756fe71beac3fc7a79b7fa3d9cfc30c38d666783ab"
+    }
+  }
+}

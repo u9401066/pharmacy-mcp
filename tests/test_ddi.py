@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s73b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s75b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1186 and result["counts"] == {"endpoint": 9, "signal": 48}
+    assert result["pairs"] == 1188 and result["counts"] == {"endpoint": 9, "signal": 48}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -4312,3 +4312,31 @@ def test_isobole_is_joint_and_distinct_from_sequential_maintenance():
     decision["findings"][0]["isobole"] = "synergistic"
     with pytest.raises(ValueError, match="isobolographic"):
         EvidenceBatch.model_validate(raw)
+
+
+@pytest.mark.asyncio
+async def test_clamp_and_spinal_injury_exclude_nonparticipants():
+    h = PharmacyHarness()
+    for partner, drug, pid in [
+        ("dapagliflozin", "insulin aspart", "34338413"),
+        ("metoclopramide", "dantrolene", "8932545"),
+    ]:
+        result = await h.query(drug, intent="interaction", context={"partner": partner})
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert pid in page["research"]
+        assert page["claims"] == lookup(partner, partner=drug)["claims"]
+        (claim,) = page["claims"]
+        assert claim["affected"] == drug
+        (study,) = claim["studies"]
+        assert not study["study_condition"]["clinical_transfer"]
+        assert study["direction"] == "mixed"
+        values = study["measurements"]
+        if pid == "34338413":
+            assert values["paired_clamps_n"] == 14 and values["completed_n"] == 15
+            assert values["hypo_gir_p"] == 0.022 and values["symptom_p"] == 0.31
+            assert any("鉗夾" in warning for warning in result.warnings)
+        else:
+            assert (
+                values["spinal_injury_n"] == 13
+                and values["auc_median_increase_pct"] == 57
+            )

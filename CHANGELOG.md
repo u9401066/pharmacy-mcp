@@ -7,6 +7,8 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Trace insulin aspart during a controlled clamp and oral dantrolene in spinal cord injury](docs/atc3.md#s75b). Match methods hits to saved receipts and check nested results paragraphs. Evidence 2027.1.1.41 covers 290 of 459 slots with three partners.
+
 - [Locate literal drug names in archived JATS](docs/atc3.md#s74) with PMID and PMCID checks. Keep nested tables separate from methods and preserve inaccessible studies.
 - [Add nine ingredient pairs](docs/atc3.md#s73b) from archived studies. Separate isobolographic findings from sequential administration and flag a tenfold discrepancy in one paper.
 - [Select historical searches by ID](docs/atc3.md#s73) with frozen receipt and alert checks. Keep ivabradine group ranges separate from individual estimates.

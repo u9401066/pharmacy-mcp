@@ -1,0 +1,127 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s75a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s74-all-sglt": {
+      "query": "(dapagliflozin[ti] OR empagliflozin[ti] OR sotagliflozin[ti]) AND (type-1-diabetes[tiab] OR bolus[tiab]) AND (meal-test[tiab] OR bolus[tiab] OR postprandial[tiab] OR crossover[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 60,
+      "pmids": [
+        "42155411",
+        "40629004",
+        "34124604",
+        "34348729",
+        "28887847",
+        "28899222",
+        "32641376",
+        "26049551",
+        "29937430",
+        "31264767",
+        "34441835",
+        "34843628",
+        "29937431",
+        "32640846",
+        "35571091",
+        "37954838",
+        "30833371",
+        "30967434",
+        "29923299",
+        "37226831",
+        "31602601",
+        "37380728",
+        "35551290",
+        "26457255",
+        "27929674",
+        "33856655",
+        "40828947",
+        "28417527",
+        "34338413",
+        "38456487",
+        "33528904",
+        "33217117",
+        "34386735",
+        "36331522",
+        "37703527",
+        "40041732",
+        "38960044",
+        "37385968",
+        "40083075",
+        "40328646",
+        "43130621",
+        "42248360"
+      ],
+      "total": 42,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "34338413": {
+      "pmid": "34338413",
+      "title": "Effect of short-term use of dapagliflozin on impaired awareness of hypoglycaemia in people with type 1 diabetes.",
+      "year": "2021",
+      "doi": "10.1111/dom.14505",
+      "abstract_sha256": "f1a66d1a6c32902dd0cbfffcb4b7356c2c6627513cb7306242646ab6a9333845",
+      "pmcid": "PMC9292159",
+      "xml_sha256": "c4155c9318aac83ef499a1bb7dbebe4da43c29a1f0a36870ab659aca26e4ac03"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "dapagliflozin",
+        "insulin aspart"
+      ],
+      "searches": [
+        "s74-all-sglt"
+      ],
+      "findings": [
+        {
+          "pmid": "34338413",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "glucose infusion rates and symptom response during intravenous insulin aspart clamp",
+          "direction": "mixed",
+          "observation": "雙盲隨機交叉，15 人完成研究，14 人完成兩次鉗夾。Dapagliflozin 相對安慰劑，低血糖期葡萄糖輸注率 3.2 ± 0.3 對 4.1 ± 0.4 mg/kg/min（P＝0.022），正常血糖期 3.0 ± 0.4 對 3.6 ± 0.4（P＝0.14）。主要終點症狀評分較正常期變化 8.0 ± 3.4 對 5.2 ± 1.6（P＝0.31）。數值為平均 ± SEM。",
+          "pathways": [],
+          "measurements": {
+            "completed_n": 15.0,
+            "paired_clamps_n": 14.0,
+            "dapagliflozin_mg_daily": 10.0,
+            "weeks_per_period": 8.0,
+            "washout_weeks": 2.0,
+            "insulin_aspart_mu_m2_min": 60.0,
+            "hypo_gir_mg_kg_min": 3.2,
+            "control_hypo_gir_mg_kg_min": 4.1,
+            "hypo_gir_p": 0.022,
+            "eu_gir_mg_kg_min": 3.0,
+            "control_eu_gir_mg_kg_min": 3.6,
+            "eu_gir_p": 0.14,
+            "symptom_delta": 8.0,
+            "control_symptom_delta": 5.2,
+            "symptom_p": 0.31
+          },
+          "locator": "RESULTS / Hypoglycaemic glucose clamps / p[1-2]"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "dapagliflozin",
+        "insulin aspart"
+      ],
+      "pmid": "34338413",
+      "endpoint": "glucose infusion rates and symptom response during intravenous insulin aspart clamp",
+      "locator": "RESULTS / Hypoglycaemic glucose clamps / p[1-2]",
+      "source_sha256": "c4155c9318aac83ef499a1bb7dbebe4da43c29a1f0a36870ab659aca26e4ac03",
+      "index_drug": "insulin aspart",
+      "measured_entity": "physiologic_response",
+      "population": "第一型糖尿病且低血糖察覺受損。各期 8 週每日 10 mg 或安慰劑，洗脫 2 週。期末靜脈 insulin aspart 60 mU/m²/min 鉗夾。",
+      "limits": "兩期起始血糖與最低點不同，平日胰島素可調量。反調節荷爾蒙未見顯著差異，機制未定。葡萄糖需求非胰島素劑量，不推論日常皮下注射、低血糖風險或安全性。"
+    }
+  ]
+}

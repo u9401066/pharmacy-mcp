@@ -88,8 +88,9 @@ PREVIOUS = {
     "s68b": "s66b",
     "s70b": "s68b",
     "s73b": "s70b",
+    "s75b": "s73b",
 }
-LATEST = "s73b"
+LATEST = "s75b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -130,6 +131,7 @@ CAPTURE_DATES = {
     "s68b": "20270101",
     "s70b": "20270101",
     "s73b": "20270101",
+    "s75b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -1216,7 +1218,12 @@ GLARGINE_INSERT = (
     "衛部菌疫輸字第001011號",
     "a8ff2630e5e691f6841956b8e7daac587bcb9de708d9e19fefc6fd71a16a6c6f",
 )
+ASPART_INSERT = (
+    "衛署菌疫輸字第000823號",
+    "561d4d57634109a7e98871756fe71beac3fc7a79b7fa3d9cfc30c38d666783ab",
+)
 REVIEWED_INJECTION_ROUTES = {
+    ASPART_INSERT: ["subcutaneous", "intravenous"],
     GLARGINE_INSERT: ["subcutaneous"],
     EPIRUBICIN_INSERT: ["intravenous", "intravesical"],
     PASIREOTIDE_INSERT: ["subcutaneous"],

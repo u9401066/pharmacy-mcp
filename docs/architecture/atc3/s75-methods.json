@@ -1,0 +1,363 @@
+{
+  "scope": "methods_search_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s75b",
+  "sweep_sha256": "0237526836f3d3abfd095ee4bab4c09ac259555451a02998ad0ee53913c24f92",
+  "queries": {
+    "s75epmc-aspart.json": {
+      "sha256": "70e8ad69d849297f13d665afcd94b3ed1ca8d3efc103b047dc8c332643454aa0",
+      "query": "(METHODS:\"insulin aspart\" OR METHODS:novorapid OR METHODS:fiasp) AND (TITLE_ABS:pramlintide OR TITLE_ABS:exenatide OR TITLE_ABS:lixisenatide OR TITLE_ABS:dapagliflozin OR TITLE_ABS:empagliflozin OR TITLE_ABS:acarbose OR TITLE_ABS:dasiglucagon OR TITLE_ABS:octreotide) AND (TITLE_ABS:crossover OR TITLE_ABS:\"cross-over\" OR TITLE_ABS:clamp OR TITLE_ABS:postprandial)",
+      "open_access": true,
+      "limit": 80,
+      "pmids": {
+        "34338413": "PMC9292159",
+        "32393892": "PMC7274092",
+        "35642463": "PMC9543477",
+        "30582774": "PMC6626995"
+      }
+    },
+    "s75epmc-clot.json": {
+      "sha256": "d439e885018de33a2748583874f475651d7235e44412c5ca7d17b851f4474fb3",
+      "query": "(METHODS:clotrimazole OR METHODS:mycelex) AND (TITLE_ABS:pharmacokinetics OR TITLE_ABS:trough OR TITLE_ABS:bioavailability) NOT TITLE_ABS:tacrolimus",
+      "open_access": true,
+      "limit": 80,
+      "pmids": {
+        "42500376": "PMC13397224",
+        "41898312": "PMC13024199",
+        "41943392": "PMC13242732",
+        "41822131": "PMC12975566",
+        "41848883": "PMC12999649",
+        "41054241": "PMC12532088",
+        "42502496": "PMC13400673",
+        "41226935": "PMC12609022",
+        "40579405": "PMC12205050",
+        "39771540": "PMC11676127",
+        "41471020": "PMC12735968",
+        "40931324": "PMC12423362",
+        "40917837": "PMC12408293",
+        "41255859": "PMC12621546",
+        "41912563": "PMC13039439",
+        "40136882": "PMC11941801",
+        "41413133": "PMC12717270",
+        "38773150": "PMC11109205",
+        "36361769": "PMC9657685",
+        "35998304": "PMC9449982",
+        "41645265": "PMC12964871",
+        "40144236": "PMC11935520",
+        "36060421": "PMC9432385",
+        "37868643": "PMC10585311",
+        "31470517": "PMC6749186",
+        "39032655": "PMC11382314",
+        "39294735": "PMC11409709",
+        "38579182": "PMC11040572",
+        "31263251": "PMC6602958",
+        "35866032": "PMC9294233",
+        "34084146": "PMC8167032",
+        "32050731": "PMC7073639",
+        "29535328": "PMC5849680",
+        "32104444": "PMC7042486",
+        "33232579": "PMC7983974",
+        "19888337": "PMC2765639"
+      }
+    },
+    "s75epmc-gris.json": {
+      "sha256": "fca36021bbbb1497102c320a4349e57a23a0bffd13782d17abdce885be700270",
+      "query": "METHODS:griseofulvin AND (TITLE_ABS:volunteers OR TITLE_ABS:interaction OR TITLE_ABS:crossover)",
+      "open_access": true,
+      "limit": 80,
+      "pmids": {
+        "40430862": "PMC12114800",
+        "41802010": "PMC13008248",
+        "38935605": "PMC11210812",
+        "41002290": "PMC12587440",
+        "36903629": "PMC10005519",
+        "39572012": "PMC11647895",
+        "39753604": "PMC11698915",
+        "39991637": "PMC11844272",
+        "38139992": "PMC10747291",
+        "37162620": "PMC10338391",
+        "35223436": "PMC8820348",
+        "34439875": "PMC8391865",
+        "32033174": "PMC7036887",
+        "32357389": "PMC7284449",
+        "28749696": "PMC5717620",
+        "30079002": "PMC6040171",
+        "32153523": "PMC7044415",
+        "34041224": "PMC8141565",
+        "36686899": "PMC9827111",
+        "23621352": "PMC3656398",
+        "22345771": "PMC3276897",
+        "24885714": "PMC4051371"
+      }
+    }
+  },
+  "records": {
+    "19888337": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "22345771": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "23621352": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "24885714": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "28749696": {
+      "action": "run_preflight",
+      "receipts": {
+        "s35-griseo-oral": "PMC5717620",
+        "s51-gris-food": "PMC5717620"
+      }
+    },
+    "29535328": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "30079002": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "30582774": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "31263251": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "31470517": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "32033174": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "32050731": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "32104444": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "32153523": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "32357389": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "32393892": {
+      "action": "run_preflight",
+      "receipts": {
+        "s74-all-pram": "PMC7274092",
+        "s74-all-gluc": "PMC7274092",
+        "s74-all-amylin": "PMC7274092"
+      }
+    },
+    "33232579": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "34041224": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "34084146": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "34338413": {
+      "action": "run_preflight",
+      "receipts": {
+        "s74-all-sglt": "PMC9292159"
+      }
+    },
+    "34439875": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35223436": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35642463": {
+      "action": "run_preflight",
+      "receipts": {
+        "s20-insulin-aspart": "PMC9543477",
+        "s32-aspart": "PMC9543477",
+        "s35-prandial-clean": "PMC9543477"
+      }
+    },
+    "35866032": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "35998304": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36060421": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36361769": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36686899": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "36903629": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "37162620": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "37868643": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "38139992": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "38579182": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "38773150": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "38935605": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39032655": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39294735": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39572012": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39753604": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39771540": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "39991637": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40136882": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40144236": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40430862": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40579405": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40917837": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "40931324": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41002290": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41054241": {
+      "action": "run_preflight",
+      "receipts": {
+        "s33-clotrimazole": "PMC12532088"
+      }
+    },
+    "41226935": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41255859": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41413133": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41471020": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41645265": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41802010": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41822131": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41848883": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41898312": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41912563": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "41943392": {
+      "action": "run_preflight",
+      "receipts": {
+        "s35-clotr-transplant": "PMC13242732",
+        "s41-clot-vaginal": "PMC13242732"
+      }
+    },
+    "42500376": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    },
+    "42502496": {
+      "action": "collect_pubmed",
+      "receipts": {}
+    }
+  }
+}
