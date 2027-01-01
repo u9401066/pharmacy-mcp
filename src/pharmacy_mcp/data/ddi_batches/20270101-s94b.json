@@ -1,0 +1,1119 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s94b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s94-hyd2": {
+      "query": "(hydralazine[tiab]) AND (atenolol[tiab] OR propranolol[tiab] OR prazosin[tiab] OR minoxidil[tiab] OR guanethidine[tiab] OR metoprolol[tiab] OR captopril[tiab] OR hydrochlorothiazide[tiab]) AND (combination[tiab] OR pharmacokinetic-interaction[tiab] OR bioavailability[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "7594064",
+        "8409070",
+        "2862098",
+        "3215126",
+        "685992",
+        "22068445",
+        "2893692",
+        "3520315",
+        "3921338",
+        "2620475",
+        "7089494",
+        "6148885",
+        "37840953",
+        "3789464",
+        "39938967",
+        "6151343",
+        "8387538",
+        "6844371",
+        "26839841",
+        "3424177",
+        "7783654",
+        "9931112",
+        "7224599",
+        "6761057",
+        "6849740",
+        "21495829",
+        "2843341",
+        "8500241",
+        "7757311",
+        "9880204",
+        "6345633",
+        "7018363",
+        "3524637",
+        "6137387",
+        "635611",
+        "420108",
+        "6419809",
+        "4025172",
+        "7025191",
+        "7379440",
+        "6135521",
+        "24958497",
+        "6743474",
+        "1389714",
+        "6357257",
+        "6400110",
+        "12090907",
+        "6467277",
+        "7755939",
+        "7042373",
+        "6117042",
+        "6117309",
+        "6137327",
+        "6352036",
+        "7010854"
+      ],
+      "total": 98,
+      "warnings": []
+    },
+    "s94-brom3": {
+      "query": "(bromhexine[tiab]) AND (amoxicillin[tiab] OR doxycycline[tiab] OR ampicillin[tiab] OR erythromycin[tiab] OR oxytetracycline[tiab] OR cefuroxime[tiab] OR penetration[tiab] OR sputum-levels[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "36222094",
+        "34131945",
+        "35103059",
+        "35521985",
+        "39363339",
+        "9821399",
+        "7741782",
+        "6981522",
+        "7049878",
+        "4066084",
+        "1095307",
+        "4617590",
+        "27342694",
+        "9289671",
+        "4649365",
+        "6746476",
+        "5082178",
+        "4566551",
+        "4645025",
+        "547444"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "s94-praz3": {
+      "query": "(prazosin[tiab]) AND (interaction*[tiab] OR bioavailability[tiab] OR hypotension[tiab] OR first-dose[tiab]) AND (propranolol[tiab] OR atenolol[tiab] OR nifedipine[tiab] OR verapamil[tiab] OR metoprolol[tiab] OR diuretic[tiab] OR timolol[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "2805462",
+        "33517440",
+        "32583783",
+        "3284690",
+        "9777817",
+        "2643349",
+        "6728865",
+        "22004608",
+        "24642394",
+        "8898356",
+        "26566905",
+        "36918128",
+        "9649466",
+        "7617143",
+        "6297831",
+        "21484807",
+        "27475308",
+        "6110503",
+        "7902993",
+        "22913740",
+        "6102839",
+        "34756927",
+        "25093677",
+        "3022750",
+        "26105410",
+        "6354936",
+        "29944835",
+        "21340",
+        "2888026",
+        "39327657",
+        "2862237",
+        "7015988",
+        "20004448",
+        "11437380",
+        "14670744",
+        "34238184",
+        "2968346",
+        "2828798",
+        "7397054",
+        "811312",
+        "28405241",
+        "7094503",
+        "3292105",
+        "27795624",
+        "34951373",
+        "2870173",
+        "6276192",
+        "41550979",
+        "17244943",
+        "6695766",
+        "2455106",
+        "6840172",
+        "7449634",
+        "41321661",
+        "2487537"
+      ],
+      "total": 77,
+      "warnings": []
+    },
+    "s94-gly": {
+      "query": "(glypressin[tiab]) AND (nitroglycerin[tiab] OR glyceryl-trinitrate[tiab] OR nitroprusside[tiab] OR propranolol[tiab] OR nitrates[tiab] OR albumin[tiab] OR response[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "11981339",
+        "8794785",
+        "2961054",
+        "1426824",
+        "2695860",
+        "300062",
+        "488751",
+        "1983574",
+        "6139772"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "s94-methyl": {
+      "query": "(methylergonovine[tiab] OR methylergometrine[tiab] OR methergine[tiab]) AND (erythromycin[tiab] OR clarithromycin[tiab] OR verapamil[tiab] OR nifedipine[tiab] OR beta-blocker[tiab] OR nitroglycerin[tiab] OR ritonavir[tiab] OR diltiazem[tiab] OR triptan[tiab] OR propranolol[tiab] OR bromocriptine[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "2035442",
+        "10920313",
+        "10759904",
+        "37069508",
+        "20816442",
+        "31124960",
+        "2494972",
+        "8561443",
+        "21564412",
+        "6782980",
+        "7193168",
+        "3563163",
+        "3929733",
+        "2292263",
+        "7015819",
+        "18209697",
+        "12613153",
+        "7465358",
+        "7124864",
+        "3102072",
+        "2228677",
+        "7457402",
+        "21876778",
+        "1200082"
+      ],
+      "total": 24,
+      "warnings": []
+    },
+    "s94-drug-hyd": {
+      "query": "(methylergometrine[tiab] OR methylergonovine[tiab]) AND (maleate[tiab] OR methergine[tiab]) AND (vasospasm[tiab] OR vasoconstriction[tiab] OR spasm[tiab] OR angiography[tiab] OR coronary[tiab] OR ischemia[tiab] OR blood-pressure[tiab] OR inhibition[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "26760224",
+        "23850529",
+        "10626082",
+        "16412806",
+        "9603597",
+        "30392649",
+        "15199757",
+        "18831911",
+        "25643433",
+        "19574962",
+        "19486791",
+        "11350093",
+        "7161567",
+        "9060882",
+        "8363319",
+        "15087660",
+        "23924938",
+        "23972960",
+        "7465358",
+        "3563163",
+        "15298283",
+        "1742912",
+        "107881"
+      ],
+      "total": 23,
+      "warnings": []
+    },
+    "s94-th": {
+      "query": "(thiamine[tiab]) AND (diuretic*[tiab] OR furosemide[tiab] OR thiazide[tiab] OR hydrochlorothiazide[tiab] OR renal-clearance[tiab]) AND (administration[tiab] OR supplementation[tiab] OR trial[tiab] OR placebo[tiab] OR volunteer*[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "10816808",
+        "32236922",
+        "41864862",
+        "11425281",
+        "31534090",
+        "10482307",
+        "17676306",
+        "18004099",
+        "22057652",
+        "7733128",
+        "16808367",
+        "30182293",
+        "36859659",
+        "11076262",
+        "2280348",
+        "7960489",
+        "10842416",
+        "10809999",
+        "15195837",
+        "23907530",
+        "33817670",
+        "26697247",
+        "39314581",
+        "25105030",
+        "34248548",
+        "26923517",
+        "10482308",
+        "17269213",
+        "1867241",
+        "1943932",
+        "35296632",
+        "42642096",
+        "7114522"
+      ],
+      "total": 33,
+      "warnings": []
+    },
+    "s94-pilo3": {
+      "query": "(pilocarpine[tiab]) AND (combination*[tiab] OR with-and-without[tiab] OR interaction*[tiab] OR concomitant*[tiab] OR before-and-after[tiab] OR reversal[tiab]) AND (pilocarpine-hydrochloride[tiab] OR pilocarpine-hcl[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "8524578",
+        "9112455",
+        "15122121",
+        "15516745",
+        "36246939",
+        "27347646",
+        "1342582",
+        "22968653",
+        "7825420",
+        "19870438",
+        "28825921",
+        "10388393",
+        "2916980",
+        "28390828",
+        "15130639",
+        "7916025",
+        "10200720",
+        "39606177",
+        "9715688",
+        "37702453",
+        "3725852",
+        "15125589",
+        "31077057",
+        "19920527",
+        "39795"
+      ],
+      "total": 25,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "7379440": {
+      "pmid": "7379440",
+      "title": "Interaction between oral propranolol and hydralazine.",
+      "year": "1980",
+      "doi": "10.1038/clpt.1980.103",
+      "abstract_sha256": "7da8720a89a6f0f0f8c7256ac7c3aeb5f71cf478552cf8d10a21531e5a315210"
+    },
+    "6743474": {
+      "pmid": "6743474",
+      "title": "Stable oral availability of sustained release propranolol when co-administered with hydralazine or food: evidence implicating substrate delivery rate as a determinant of presystemic drug interactions.",
+      "year": "1984",
+      "doi": "10.1111/j.1365-2125.1984.tb02427.x",
+      "abstract_sha256": "19785129a53ebbf251370c98ac857f2fbd3d9fee174a83c98041038ad21fcbce",
+      "pmcid": "PMC1463259"
+    },
+    "4066084": {
+      "pmid": "4066084",
+      "title": "Influence of a fluidifying agent (bromhexine) on the penetration of antibiotics into respiratory secretions.",
+      "year": "1985",
+      "doi": null,
+      "abstract_sha256": "629c5275d4640e790797bd382c5a452b9e5274d290b886f806da4052fbc34403"
+    },
+    "6981522": {
+      "pmid": "6981522",
+      "title": "Erythromycin and bromhexine in acute exacerbations of chronic bronchitis. A study on sputum penetration and clinical effectiveness.",
+      "year": "1982",
+      "doi": null,
+      "abstract_sha256": "11f40e846aade88af490aae3bf905ede39e1ebc817cd18e1dd0c253171e13756"
+    },
+    "6849740": {
+      "pmid": "6849740",
+      "title": "Cardiovascular effects of alinidine and propranolol alone and in combination with hydralazine in normal man.",
+      "year": "1983",
+      "doi": "10.1111/j.1365-2125.1983.tb01458.x",
+      "abstract_sha256": "2668b1f071a12bf7bee12e526202fc929d8b0a72f4524737f851d983b191fa1c",
+      "pmcid": "PMC1427818"
+    },
+    "7397054": {
+      "pmid": "7397054",
+      "title": "Studies on the clinical pharmacology of prazosin. II: The influence of indomethacin and of propranolol on the action and disposition of prazosin.",
+      "year": "1980",
+      "doi": "10.1111/j.1365-2125.1980.tb00499.x",
+      "abstract_sha256": "4a92564ef995b541edce308fc355b9258f822c78c55e13b03587a68da4b6f24c",
+      "pmcid": "PMC1430018"
+    },
+    "2487537": {
+      "pmid": "2487537",
+      "title": "Nifedipine-prazosin interaction in patients with essential hypertension.",
+      "year": "1989",
+      "doi": "10.1007/BF01858112",
+      "abstract_sha256": "2f22ee310ecc2a6948623d7a311a73a4019c498bac459ed07c18bab191d046c5"
+    },
+    "6840172": {
+      "pmid": "6840172",
+      "title": "Pharmacokinetic interactions of timolol with vasodilating drugs, food and phenobarbitone in healthy human volunteers.",
+      "year": "1983",
+      "doi": "10.1007/BF00613822",
+      "abstract_sha256": "6d4a8244734cd5748047dace02d074f9eace8c24350c0a274eaec44351c0b7fa"
+    },
+    "1426824": {
+      "pmid": "1426824",
+      "title": "[Hemodynamic effects of the administration of terlipressin alone or combined with nitroglycerin in patients with cirrhosis].",
+      "year": "1992",
+      "doi": null,
+      "abstract_sha256": "9f22e18d1897af88b9816e9f3c248363c854dc9632c441de39241cfe94331964"
+    },
+    "2035442": {
+      "pmid": "2035442",
+      "title": "Comparative effects of oral molsidomine and nifedipine on methylergometrine-induced coronary artery spasm.",
+      "year": "1991",
+      "doi": "10.1016/0002-9149(91)90928-e",
+      "abstract_sha256": "19fd101ca9edc36d9c7cacf73c3d645719ffbd033e10a5f03d34788d5257cc8e"
+    },
+    "8561443": {
+      "pmid": "8561443",
+      "title": "[Comparison of the antispastic effect of Bi-Tildiem 120 mg and Tildiem 60mg].",
+      "year": "1995",
+      "doi": null,
+      "abstract_sha256": "eb14b4b6d1fe711d2a379c08698b75c1052ed7287f49fe00cd9396f8881cbf12"
+    },
+    "107881": {
+      "pmid": "107881",
+      "title": "[Methyl-ergometrin maleate test during coronary arteriography in spontaneous chest pain].",
+      "year": "1979",
+      "doi": null,
+      "abstract_sha256": "5a49bdbe587c192bf2c5b52f5986dfe53d668a1116015d0fda7ae62a93a3f921"
+    },
+    "7733128": {
+      "pmid": "7733128",
+      "title": "Improved left ventricular function after thiamine supplementation in patients with congestive heart failure receiving long-term furosemide therapy.",
+      "year": "1995",
+      "doi": "10.1016/s0002-9343(99)80349-0",
+      "abstract_sha256": "543d691b2f79e4013f946f88cb79efdcbde84b0f7d461ffdcaa7e7f014c0d0d9"
+    },
+    "36246939": {
+      "pmid": "36246939",
+      "title": "Combinations of Pilocarpine and Oxymetazoline for the Pharmacological Treatment of Presbyopia: Two Randomized Phase 2 Studies.",
+      "year": "2021",
+      "doi": "10.1016/j.xops.2021.100065",
+      "abstract_sha256": "c5202d16c139ff91740912c37be06278606151fafb4c41414c6531e5fe32bb9f",
+      "pmcid": "PMC9562347"
+    }
+  },
+  "decisions": [
+    {
+      "follow_up": {
+        "reason": "未釐清劑型和劑量各自影響，心率反應與藥動終點亦不同。",
+        "next_step": "核對一般製劑、各期劑量、受試者編號與個別暴露。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "7379440": "七人峰值和總暴露上升。",
+          "6743474": "六人緩釋配方未見改變，三人一般劑型另見交互作用。"
+        },
+        "variables": [
+          "釋放型式",
+          "首渡清除",
+          "併用劑量",
+          "受試者重疊"
+        ],
+        "uncertainty": "未釐清劑型和劑量各自影響，心率反應與藥動終點亦不同。"
+      },
+      "pair": [
+        "hydralazine",
+        "propranolol"
+      ],
+      "searches": [
+        "s94-hyd2"
+      ],
+      "findings": [
+        {
+          "pmid": "7379440",
+          "design": "human_pk",
+          "relation": "supporting_endpoint",
+          "endpoint": "oral propranolol peak and area under the concentration curve",
+          "direction": "increased",
+          "observation": "合用後 propranolol 峰濃度及曲線下面積上升，個體間幅度不一（P<0.05 及 P<0.02），全身清除率及尿中放射性回收未變。",
+          "pathways": [],
+          "measurements": {
+            "n": 7.0,
+            "propranolol_mg_kg": 1.0,
+            "hydralazine_low_mg": 25.0,
+            "hydralazine_middle_mg": 50.0,
+            "hydralazine_high_mg": 100.0
+          }
+        },
+        {
+          "pmid": "6743474",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "sustained release propranolol Cmax Tmax and AUC with hydralazine",
+          "direction": "mixed",
+          "observation": "六人使用緩釋 Inderal LA 後 Cmax、Tmax 與 AUC 未見改變。另三名原受試者改用一般劑型時，作者報告有交互作用，其中一人有代謝物變化。",
+          "pathways": [],
+          "measurements": {
+            "n": 6.0,
+            "propranolol_sr_mg": 160.0,
+            "hydralazine_mg": 25.0,
+            "hours": 34.0,
+            "conventional_subset": 3.0,
+            "metabolites_subset": 1.0
+          }
+        }
+      ]
+    },
+    {
+      "follow_up": {
+        "reason": "不同檢體及分母不能直接比較，不能確定通用方向。",
+        "next_step": "核分泌物與血中原始濃度、採樣時間、抗生素製劑與受試者重疊。",
+        "scope": "signal"
+      },
+      "signal": {
+        "kind": "context_difference",
+        "contexts": {
+          "4066084": "支氣管鏡分泌物與血清濃度比上升。",
+          "6981522": "痰液與血中各自濃度未見明顯組間差異。"
+        },
+        "variables": [
+          "採樣部位",
+          "濃度比與絕對值",
+          "酯型",
+          "療程"
+        ],
+        "uncertainty": "不同檢體及分母不能直接比較，不能確定通用方向。"
+      },
+      "pair": [
+        "bromhexine",
+        "erythromycin"
+      ],
+      "searches": [
+        "s94-brom3"
+      ],
+      "findings": [
+        {
+          "pmid": "4066084",
+          "design": "human_pk",
+          "relation": "supporting_endpoint",
+          "endpoint": "bronchoscopy secretion serum concentration ratio at hour two",
+          "direction": "increased",
+          "observation": "erythromycin 組 22 人。合用時支氣管分泌物與同步血清濃度比顯著增加，未報各組比值。",
+          "pathways": [],
+          "measurements": {
+            "group_n": 22.0,
+            "erythromycin_g": 0.5,
+            "per_day": 2.0,
+            "days": 3.0,
+            "sampling_h": 2.0
+          }
+        },
+        {
+          "pmid": "6981522",
+          "design": "human_pk",
+          "relation": "different_regimen",
+          "endpoint": "sputum and blood concentrations after first erythromycin ethyl succinate dose",
+          "direction": "reported",
+          "observation": "作者描述兩組血中及痰中 erythromycin 濃度差異不大，兩組臨床反應皆欠佳。",
+          "pathways": [],
+          "measurements": {
+            "n": 22.0,
+            "per_group": 11.0,
+            "erythromycin_ethyl_succinate_g": 1.0,
+            "per_day": 2.0,
+            "days": 10.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "bromhexine",
+        "amoxicillin"
+      ],
+      "searches": [
+        "s94-brom3"
+      ],
+      "findings": [
+        {
+          "pmid": "4066084",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "amoxicillin ratio of bronchial secretion to simultaneous serum levels at hour two",
+          "direction": "increased",
+          "observation": "合用後濃度比顯著升高。bromhexine 每日 96 mg 與 48 mg 對應比值 7.5% 及 4.3%。",
+          "pathways": [],
+          "measurements": {
+            "group_n": 26.0,
+            "amoxicillin_g": 1.0,
+            "per_day": 2.0,
+            "days": 7.0,
+            "sampling_h": 2.0,
+            "low_mg_day": 48.0,
+            "low_n": 10.0,
+            "low_pct": 4.3,
+            "high_mg_day": 96.0,
+            "high_n": 8.0,
+            "high_pct": 7.5
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "hydralazine",
+        "alinidine"
+      ],
+      "searches": [
+        "s94-hyd2"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "hydralazine": "50 mg",
+              "alinidine": "80 mg"
+            },
+            "combination": "50 mg 與 80 mg",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "6849740",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "standing systolic pressure and tachycardia vs hydralazine alone",
+          "direction": "mixed",
+          "observation": "合用後站立收縮壓降幅比單用 hydralazine 大，給藥後 2、3、4、6 小時 P<0.05。站立心率增幅的差異未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "alinidine_mg": 80.0,
+            "hydralazine_mg": 50.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "prazosin"
+      ],
+      "searches": [
+        "s94-praz3"
+      ],
+      "findings": [
+        {
+          "pmid": "7397054",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "hypotensive response to prazosin and plasma renin activity",
+          "direction": "mixed",
+          "observation": "九人中四人低血壓反應明顯減弱，其餘五人未受影響。作者報告合用阻止單用 prazosin 後的血漿腎素活性上升。",
+          "pathways": [],
+          "measurements": {
+            "n": 9.0,
+            "attenuated": 4.0,
+            "unaffected": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "propranolol",
+        "prazosin"
+      ],
+      "searches": [
+        "s94-praz3"
+      ],
+      "findings": [
+        {
+          "pmid": "7397054",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "first dose syncope and prazosin absorption and elimination",
+          "direction": "reported",
+          "observation": "未防止 prazosin 首劑相關暈厥，未見其吸收及消除改變。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nifedipine",
+        "prazosin"
+      ],
+      "searches": [
+        "s94-praz3"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "nifedipine": "與安慰劑",
+              "prazosin": "與安慰劑"
+            },
+            "combination": "兩種先後順序",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "2487537",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "order dependent supine antihypertensive response",
+          "direction": "mixed",
+          "observation": "合用的降壓效果較任一單藥加安慰劑大。先用 nifedipine 時 prazosin 效果延遲，反序未見 nifedipine 效果受影響。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "prazosin",
+        "timolol maleate"
+      ],
+      "searches": [
+        "s94-praz3"
+      ],
+      "findings": [
+        {
+          "pmid": "6840172",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "single oral timolol disposition during prazosin coadministration",
+          "direction": "no_significant_change",
+          "observation": "合用 prazosin 未見 timolol 藥動顯著改變。空腹參考峰濃度 29.1±3.2 ng/mL、AUC 154.4±33.8 ng·h/mL。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "prazosin_mg": 1.0,
+            "timolol_mg": 10.0,
+            "fasting_cmax_ng_ml": 29.1,
+            "fasting_auc_ng_h_ml": 154.4
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nitroglycerin",
+        "terlipressin"
+      ],
+      "searches": [
+        "s94-gly"
+      ],
+      "findings": [
+        {
+          "pmid": "1426824",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "systemic and portal hemodynamics one hour after terlipressin",
+          "direction": "mixed",
+          "observation": "單用動脈壓升 21%、全身血管阻力升 60%、心輸出量下降 23%。合用心輸出量下降 20%。肝靜脈楔壓與肝靜脈壓力梯度變化的組間差異未達顯著。",
+          "pathways": [],
+          "measurements": {
+            "alone_n": 10.0,
+            "combined_n": 9.0,
+            "terlipressin_low_mg": 1.0,
+            "terlipressin_high_mg": 2.0,
+            "nitroglycerin_ug_min": 25.0,
+            "minutes": 60.0,
+            "alone_arterial_pct": 21.0,
+            "alone_resistance_pct": 60.0,
+            "alone_output_pct": -23.0,
+            "combined_output_pct": -20.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "molsidomine",
+        "methylergometrine"
+      ],
+      "searches": [
+        "s94-methyl"
+      ],
+      "findings": [
+        {
+          "pmid": "2035442",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "negative bedside provocation tests after oral molsidomine",
+          "direction": "inhibited",
+          "observation": "基線均曾誘發冠脈痙攣。口服 molsidomine 後 12 人中 10 人再挑戰轉陰，2 人仍陽性。兩藥後均陽性者一人。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "negative": 10.0,
+            "positive": 2.0,
+            "oral_mg": 4.0,
+            "challenge_min": 90.0,
+            "period_interval_h": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nifedipine",
+        "methylergometrine"
+      ],
+      "searches": [
+        "s94-methyl"
+      ],
+      "findings": [
+        {
+          "pmid": "2035442",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "negative bedside provocation tests after oral nifedipine",
+          "direction": "inhibited",
+          "observation": "基線均曾誘發冠脈痙攣。口服 nifedipine 後 12 人中 9 人再挑戰轉陰，3 人仍陽性。兩藥後均陽性者一人。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "negative": 9.0,
+            "positive": 3.0,
+            "oral_mg": 10.0,
+            "challenge_min": 90.0,
+            "period_interval_h": 24.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "diltiazem",
+        "methylergonovine"
+      ],
+      "searches": [
+        "s94-methyl"
+      ],
+      "findings": [
+        {
+          "pmid": "8561443",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "change in methylergonovine provocation response versus placebo test",
+          "direction": "inhibited",
+          "observation": "相對安慰劑試驗，Tildiem 與 Bi-Tildiem 分別 11/12 和 10/12 改善（P=0.001、0.002）。兩種製劑間未見顯著差異。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "standard_improved": 11.0,
+            "sustained_improved": 10.0,
+            "standard_p": 0.001,
+            "sustained_p": 0.002
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nitroglycerin",
+        "methylergometrine maleate"
+      ],
+      "searches": [
+        "s94-drug-hyd"
+      ],
+      "findings": [
+        {
+          "pmid": "107881",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "reversal of provoked coronary spasm after intravenous glyceryl trinitrate",
+          "direction": "reported",
+          "observation": "47 人中誘發痙攣 16 人，其中 11 人再現胸痛、15 人有心電變化。作者描述靜注 glyceryl trinitrate 後痙攣易逆轉。",
+          "pathways": [],
+          "measurements": {
+            "n": 47.0,
+            "provoked": 16.0,
+            "pain": 11.0,
+            "ecg_changes": 15.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "furosemide",
+        "thiamine"
+      ],
+      "searches": [
+        "s94-th"
+      ],
+      "findings": [
+        {
+          "pmid": "7733128",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "one week IV thiamine add-on in patients already treated with furosemide",
+          "direction": "reported",
+          "observation": "靜脈 thiamine 組左室射出分率由 0.28 增至 0.32（P<0.05），每日尿量由 1731 增至 2389 mL（P<0.02）。安慰劑組未見改變。",
+          "pathways": [],
+          "measurements": {
+            "n": 30.0,
+            "per_group": 15.0,
+            "iv_mg_day": 200.0,
+            "days": 7.0,
+            "background_min_mg_day": 80.0,
+            "min_months": 3.0,
+            "treated_lvef_before": 0.28,
+            "treated_lvef_after": 0.32,
+            "treated_urine_before_ml_day": 1731.0,
+            "treated_urine_after_ml_day": 2389.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "oxymetazoline",
+        "pilocarpine"
+      ],
+      "searches": [
+        "s94-pilo3"
+      ],
+      "findings": [
+        {
+          "pmid": "36246939",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "uncorrected near visual acuity letter gain by concentration in the short study",
+          "direction": "no_significant_change",
+          "observation": "短期試驗 pilocarpine 有濃度反應（P<0.001），oxymetazoline 的影響未達顯著（P=0.4797）。相對單用 pilocarpine，添加或提高 oxymetazoline 未減少頭痛發生或嚴重度。",
+          "pathways": [],
+          "measurements": {
+            "oxy_p": 0.4797,
+            "pilo_max_pct": 1.5,
+            "oxy_max_pct": 0.125
+          }
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "amoxicillin",
+        "bromhexine"
+      ],
+      "pmid": "4066084",
+      "endpoint": "amoxicillin ratio of bronchial secretion to simultaneous serum levels at hour two",
+      "locator": "abstract",
+      "source_sha256": "629c5275d4640e790797bd382c5a452b9e5274d290b886f806da4052fbc34403",
+      "index_drug": "amoxicillin",
+      "measured_entity": "parent",
+      "population": "雙盲，26 人口服 amoxicillin 1 g 每日兩次七天。合用兩種 bromhexine 劑量或安慰劑，第二小時支氣管鏡採樣。",
+      "limits": "未列安慰劑比值與兩劑量間的檢定。黏液變化是可能解釋，不能推論臨床療效、劑量建議或台灣鹽型。"
+    },
+    {
+      "pair": [
+        "alinidine",
+        "hydralazine"
+      ],
+      "pmid": "6849740",
+      "endpoint": "standing systolic pressure and tachycardia vs hydralazine alone",
+      "locator": "abstract",
+      "source_sha256": "2668b1f071a12bf7bee12e526202fc929d8b0a72f4524737f851d983b191fa1c",
+      "index_drug": "alinidine",
+      "measured_entity": "physiologic_response",
+      "population": "五名健康志願者，單次口服。臥位、站立與運動前後觀察至六小時。",
+      "limits": "一人單用 alinidine 時暈厥。未提供血壓絕對差值或合用不良反應分母，不能外推其他減慢心率藥物。"
+    },
+    {
+      "pair": [
+        "indomethacin",
+        "prazosin"
+      ],
+      "pmid": "7397054",
+      "endpoint": "hypotensive response to prazosin and plasma renin activity",
+      "locator": "abstract",
+      "source_sha256": "4a92564ef995b541edce308fc355b9258f822c78c55e13b03587a68da4b6f24c",
+      "index_drug": "prazosin",
+      "measured_entity": "physiologic_response",
+      "population": "健康人 prazosin 單用及合用 indomethacin。",
+      "limits": "受體敏感性改變是推測。摘要未列血壓降幅、時程、途徑和鹽型，不推論普遍反應。"
+    },
+    {
+      "pair": [
+        "prazosin",
+        "propranolol"
+      ],
+      "pmid": "7397054",
+      "endpoint": "first dose syncope and prazosin absorption and elimination",
+      "locator": "abstract",
+      "source_sha256": "4a92564ef995b541edce308fc355b9258f822c78c55e13b03587a68da4b6f24c",
+      "index_drug": "prazosin",
+      "measured_entity": "physiologic_response",
+      "population": "健康人 prazosin 與 propranolol 的藥動與藥效比較。",
+      "limits": "未載此臂人數、鹽型、暈厥發生率或藥動區間。不能沿用同篇 indomethacin 臂分母或推定安全。"
+    },
+    {
+      "pair": [
+        "nifedipine",
+        "prazosin"
+      ],
+      "pmid": "2487537",
+      "endpoint": "order dependent supine antihypertensive response",
+      "locator": "abstract",
+      "source_sha256": "2f22ee310ecc2a6948623d7a311a73a4019c498bac459ed07c18bab191d046c5",
+      "index_drug": "prazosin",
+      "measured_entity": "physiologic_response",
+      "population": "原發性高血壓 12 人，急性雙盲交叉，臥位觀察不同給藥順序。",
+      "limits": "摘要未列劑量、時距、數值差、洗脫與鹽型，不能推定站立反應或建議先後順序。"
+    },
+    {
+      "pair": [
+        "prazosin",
+        "timolol maleate"
+      ],
+      "pmid": "6840172",
+      "endpoint": "single oral timolol disposition during prazosin coadministration",
+      "locator": "abstract",
+      "source_sha256": "6d4a8244734cd5748047dace02d074f9eace8c24350c0a274eaec44351c0b7fa",
+      "index_drug": "timolol maleate",
+      "measured_entity": "parent",
+      "population": "12 名健康人隨機交叉，單次口服 timolol maleate 10 mg 與 prazosin 1 mg。",
+      "limits": "未列合用組數值和等效界值。食物、dihydralazine、phenobarbitone 為其他比較，非共同給藥。不可套用點眼途徑。"
+    },
+    {
+      "pair": [
+        "nitroglycerin",
+        "terlipressin"
+      ],
+      "pmid": "1426824",
+      "endpoint": "systemic and portal hemodynamics one hour after terlipressin",
+      "locator": "abstract",
+      "source_sha256": "9f22e18d1897af88b9816e9f3c248363c854dc9632c441de39241cfe94331964",
+      "index_drug": "terlipressin",
+      "measured_entity": "physiologic_response",
+      "population": "肝硬化病人，Glypressin 靜脈推注 1 至 2 mg，單用十人、合併 nitroglycerin 輸注每分鐘 25 微克九人。",
+      "limits": "作者推測減弱血管收縮，未列動脈壓組間差值與分派方法。摘要截斷，未核實醋酸鹽的標示基準。不能由組內顯著性差異推論組間差異。"
+    },
+    {
+      "pair": [
+        "methylergometrine",
+        "molsidomine"
+      ],
+      "pmid": "2035442",
+      "endpoint": "negative bedside provocation tests after oral molsidomine",
+      "locator": "abstract",
+      "source_sha256": "19fd101ca9edc36d9c7cacf73c3d645719ffbd033e10a5f03d34788d5257cc8e",
+      "index_drug": "methylergometrine",
+      "measured_entity": "physiologic_response",
+      "population": "冠脈造影正常但刺激試驗陽性者，隨機雙盲交叉，兩期相隔 24 小時。各期口服一種藥後 90 分鐘再刺激。",
+      "limits": "基線六人造影、六人床邊測試。未見同期安慰劑、誘發藥鹽型或等效界值。兩期是同一批人，並未同用兩種預處理藥。"
+    },
+    {
+      "pair": [
+        "methylergometrine",
+        "nifedipine"
+      ],
+      "pmid": "2035442",
+      "endpoint": "negative bedside provocation tests after oral nifedipine",
+      "locator": "abstract",
+      "source_sha256": "19fd101ca9edc36d9c7cacf73c3d645719ffbd033e10a5f03d34788d5257cc8e",
+      "index_drug": "methylergometrine",
+      "measured_entity": "physiologic_response",
+      "population": "冠脈造影正常但刺激試驗陽性者，隨機雙盲交叉，兩期相隔 24 小時。各期口服一種藥後 90 分鐘再刺激。",
+      "limits": "基線六人造影、六人床邊測試。未見同期安慰劑、誘發藥鹽型或等效界值。兩期是同一批人，並未同用兩種預處理藥。"
+    },
+    {
+      "pair": [
+        "diltiazem",
+        "methylergonovine"
+      ],
+      "pmid": "8561443",
+      "endpoint": "change in methylergonovine provocation response versus placebo test",
+      "locator": "abstract",
+      "source_sha256": "eb14b4b6d1fe711d2a379c08698b75c1052ed7287f49fe00cd9396f8881cbf12",
+      "index_drug": "methylergonovine",
+      "measured_entity": "physiologic_response",
+      "population": "單中心隨機雙盲交叉，兩種 diltiazem 製劑各六人先用，曾有 Methergin 誘發陽性。",
+      "limits": "摘要對一般錠強度、每日分次與總量關係未充分說明。改善不等於挑戰轉陰，無法核對試驗誘發劑鹽型或產科用途。"
+    },
+    {
+      "pair": [
+        "methylergometrine maleate",
+        "nitroglycerin"
+      ],
+      "pmid": "107881",
+      "endpoint": "reversal of provoked coronary spasm after intravenous glyceryl trinitrate",
+      "locator": "abstract",
+      "source_sha256": "5a49bdbe587c192bf2c5b52f5986dfe53d668a1116015d0fda7ae62a93a3f921",
+      "index_drug": "methylergometrine maleate",
+      "measured_entity": "physiologic_response",
+      "population": "自發胸痛者於冠脈造影時接受 methyl-ergometrine maleate 刺激，之後靜脈救援。",
+      "limits": "未列接受救援人數、反應分母、時間和劑量，不能視為 16 人均逆轉，勿外推預防效果或當作 oxytocin 爭議的解答。"
+    },
+    {
+      "pair": [
+        "furosemide",
+        "thiamine"
+      ],
+      "pmid": "7733128",
+      "endpoint": "one week IV thiamine add-on in patients already treated with furosemide",
+      "locator": "abstract",
+      "source_sha256": "543d691b2f79e4013f946f88cb79efdcbde84b0f7d461ffdcaa7e7f014c0d0d9",
+      "index_drug": "thiamine",
+      "measured_entity": "physiologic_response",
+      "population": "中重度心衰竭，先前至少三個月每日 furosemide 至少 80 mg，其他藥持續使用。首週隨機雙盲加靜脈 thiamine 或安慰劑。",
+      "limits": "報告的是組內變化，缺無利尿劑單藥對照。後六週所有人改用口服補充，不能判定利尿劑特異效應。"
+    },
+    {
+      "pair": [
+        "oxymetazoline",
+        "pilocarpine"
+      ],
+      "pmid": "36246939",
+      "endpoint": "uncorrected near visual acuity letter gain by concentration in the short study",
+      "locator": "abstract",
+      "source_sha256": "c5202d16c139ff91740912c37be06278606151fafb4c41414c6531e5fe32bb9f",
+      "index_drug": "pilocarpine",
+      "measured_entity": "physiologic_response",
+      "population": "正視老花眼，兩項隨機雙盲載體對照第二期點眼試驗。P 值來自短期研究。",
+      "limits": "未核實前期用藥鹽型，後續 1.25% pilocarpine HCl 配方不可移植。單一成分濃度效果不等於交互項或等效檢定。"
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "scope": "interim_insert_and_study_follow_up",
+  "credit": false,
+  "clinical_transfer": false,
+  "through": "20270101-s94b",
+  "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+  "seats": {
+    "C02C-2": {
+      "code": "AC39962100",
+      "permit": "衛署藥製字第039962號",
+      "form": "膠囊劑",
+      "pmids": [
+        "7397054",
+        "2487537",
+        "6840172"
+      ],
+      "partners": [
+        "propranolol",
+        "indomethacin",
+        "nifedipine",
+        "timolol maleate"
+      ],
+      "path": "s59labels/C02C-2-1.raw",
+      "capture": {
+        "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f4785b46-134c-41ce-807b-e16c96fa399e?c=2",
+        "sha256": "1c1fde519b72ada188ad9fd5cdb1e7f20d77b63f16d49e088c24e2f1bbba092c",
+        "observed": "2027-01-01T09:04:04.359212+00:00",
+        "code": "200",
+        "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_f4785b46-134c-41ce-807b-e16c96fa399e?c=2",
+        "mime": "application/pdf",
+        "exit": 0,
+        "scope": "pdf_no_text",
+        "hits": []
+      },
+      "basis": "PDF 無可讀文字。研究僅確認 prazosin 名稱，未確認 HCl。",
+      "next_step": "找試驗用藥製劑、分析方法與許可證原件。"
+    },
+    "C02D-1": {
+      "code": "AC315341G0",
+      "permit": "衛署藥製字第031534號",
+      "form": "錠劑",
+      "pmids": [
+        "7379440",
+        "6743474",
+        "6849740"
+      ],
+      "partners": [
+        "propranolol",
+        "alinidine",
+        "diazoxide"
+      ],
+      "path": "s92tw/C02D-1-1.raw",
+      "capture": {
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第031534號",
+        "sha256": "aa43a71305463f4d8b2c8b7123ff14b2f650a4aabf121aa885ef5464d8102ee8",
+        "observed": "2027-01-01T13:32:49.291232+00:00",
+        "code": "200",
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC031534%E8%99%9F?export=opendata",
+        "mime": "text/html; charset=utf-8",
+        "section_hits": {
+          "7": [
+            "diazoxide"
+          ],
+          "11": []
+        },
+        "scope": "html_section_7",
+        "section_sha256": {
+          "1": "c37ddec389de1860707033ee2a4cb9d6a34b15f18fbdac7056c8ce9896ce4863",
+          "3": "3ed4754267819ea31f075c834020505f830d2f09332bfb97c3bee82fd0532ed3",
+          "7": "aeb8212de925ae2808dc8f2ee44d7061290bfb0bb3410e1d373d22f067d5c528",
+          "11": "ff261a133ab0b02cd8c284b540867feb51efa6d67ed185a080366c1fdacfd79d"
+        },
+        "hits": [
+          "diazoxide"
+        ]
+      },
+      "basis": "25 mg 錠有 diazoxide 警示，未將試驗未核鹽型的 hydralazine 移入。",
+      "next_step": "查兩種 propranolol 劑型的試驗批號與受試者重疊。"
+    },
+    "G02A-2": {
+      "code": "AC21893209",
+      "permit": "衛署藥製字第021893號",
+      "form": "注射劑",
+      "pmids": [
+        "2035442",
+        "8561443",
+        "107881"
+      ],
+      "partners": [
+        "molsidomine",
+        "nifedipine",
+        "diltiazem",
+        "nitroglycerin"
+      ],
+      "path": "s78tw/G02A-2-1.raw",
+      "capture": {
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第021893號",
+        "sha256": "2b80430363890300097ad819a6eee7c86700c50fe38443d24cd7205ab88c3aed",
+        "observed": "2027-01-01T11:42:18.722435+00:00",
+        "code": "200",
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC021893%E8%99%9F?export=opendata",
+        "mime": "text/html; charset=utf-8",
+        "section_hits": {
+          "7": [],
+          "11": []
+        },
+        "scope": "html_section_7",
+        "section_sha256": {
+          "1": "69cdf33b6d5e8ab482211a665c4f2075c0a48548d051656b43e67a174c467280",
+          "3": "76e8500792bc8aa67a08111ddec26bd49c5904c47e667a9ba3fa86fcd73c6a55",
+          "7": "92ae7299a6cba76d3ddb1be47163b80e2bf80c05c9e20b44456a81a2bddc9590",
+          "11": "19866aed3548adfd071806d7a26a091d5bcb8f753a855c1963c197c91bf45644"
+        },
+        "hits": []
+      },
+      "basis": "0.2 mg/mL 注射劑，研究為冠脈刺激。僅 107881 確認 methyl-ergometrine maleate，另兩篇未核實鹽型。",
+      "next_step": "核同義名、誘發藥與救援分母，不改動 oxytocin 爭議。"
+    },
+    "H01B-3": {
+      "code": "BC25557229",
+      "permit": "衛署藥輸字第025557號",
+      "form": "注射劑",
+      "pmids": [
+        "1426824"
+      ],
+      "partners": [
+        "nitroglycerin"
+      ],
+      "path": "s59labels/H01B-3-1.raw",
+      "capture": {
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025557號",
+        "sha256": "67a9d782e50a17d9058fb06a84f849c759a454e4ed07e243555f9468b9c1dd34",
+        "observed": "2027-01-01T09:05:48.742471+00:00",
+        "code": "200",
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC025557%E8%99%9F?export=opendata",
+        "mime": "text/html; charset=utf-8",
+        "exit": 0,
+        "section_hits": {
+          "7": [],
+          "11": []
+        },
+        "scope": "html_section_7",
+        "section_sha256": {
+          "1": "5ac9994c4df27bc4f5b8e418586d6795afeef8cfedb52dd5f1c908236a92fb1c",
+          "3": "bcb58a009902dc361ca1004f0c0b0debfbadd065140a8e6809f3fca83e55461c",
+          "7": "9735c1c83f355dbdcc3aac6d7211f14649910c5b3297e37099a64106aa121159",
+          "11": "a4c2747eac7e562dcdcb6e5268e02ff8ef931925325c3676aafd2d0b88df33b5"
+        },
+        "hits": []
+      },
+      "basis": "仿單第 1 節每安瓿含 terlipressin acetate 1 mg。研究記載 Glypressin，未列醋酸鹽換算基準。",
+      "next_step": "追研究藥品版本及劑量標示。"
+    },
+    "N07A-2": {
+      "code": "BC23548100",
+      "permit": "衛署藥輸字第023548號",
+      "form": "錠劑",
+      "pmids": [
+        "36246939"
+      ],
+      "partners": [
+        "oxymetazoline"
+      ],
+      "path": "pklabels/N07A-2-1.raw",
+      "capture": {
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023548號",
+        "sha256": "62a16bbb8f6a2363c9e361ce5af8db91411c31befd307fde2e8f2feb6bc724fa",
+        "observed": "2027-01-01T08:58:19.584499+00:00",
+        "code": "200",
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC023548%E8%99%9F?export=opendata",
+        "mime": "text/html; charset=utf-8",
+        "section_hits": {
+          "7": [],
+          "11": []
+        },
+        "scope": "html_section_7",
+        "section_sha256": {
+          "1": "93e3a3737234c3141bbbb08f7bef6cba7333df660f05f2f5223e9b6ce4e406a7",
+          "3": "b351698a5671a7131ceff6c0e4c3ae8adf66c5cf4a8394a5160c3e232c9051a9",
+          "7": "d51d8d280dcd99b4cbffe4ebe1003f15ad28e988f05ae5b6f5c66efb995c97fe",
+          "11": "1add14edbbc661936ca9eab25e6f036741a6bccc1ffcca01e74b5ec4eb5220f9"
+        },
+        "hits": []
+      },
+      "basis": "仿單口服 Salagen 每錠 5 mg pilocarpine hydrochloride。前期眼用研究尚未核實鹽型。",
+      "next_step": "追研究用藥方案，另見 s94-review 的雙重索引。"
+    },
+    "R05C-3": {
+      "code": "A009038100",
+      "permit": "衛署藥製字第009038號",
+      "form": "錠劑",
+      "pmids": [
+        "4066084",
+        "7049878",
+        "6981522"
+      ],
+      "partners": [
+        "erythromycin",
+        "amoxicillin"
+      ],
+      "path": "pklabels/R05C-3-1.raw",
+      "capture": {
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第009038號",
+        "sha256": "e0b246d8dd38d76270e5e7b051bde01ec9702528feb22672ed1f89f801283403",
+        "observed": "2027-01-01T08:58:27.199046+00:00",
+        "code": "200",
+        "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC009038%E8%99%9F?export=opendata",
+        "mime": "text/html; charset=utf-8",
+        "scope": "no_interaction_heading",
+        "hits": []
+      },
+      "basis": "仿單第 1 節為每錠 8 mg bromhexine hydrochloride，研究未核實鹽型。",
+      "next_step": "核對採樣基質、兩篇研究是否共用受試者與試驗製劑。"
+    },
+    "A11D-1": {
+      "code": "NC10004212",
+      "permit": "內衛藥製字第010004號",
+      "form": "注射劑",
+      "pmids": [
+        "7733128"
+      ],
+      "partners": [
+        "furosemide"
+      ],
+      "path": "pklabels/A11D-1-1.raw",
+      "capture": {
+        "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_0c6448af-fb90-4212-a575-ba859f2984b1?c=2",
+        "sha256": "e3045e4361366ba008ed9c97cabefc97758a7abbf16b2612b2b756a3d533b36f",
+        "observed": "2027-01-01T06:21:49.841937+00:00",
+        "code": "200",
+        "url": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_0c6448af-fb90-4212-a575-ba859f2984b1?c=2",
+        "mime": "application/pdf",
+        "scope": "pdf_permit_unverified",
+        "hits": []
+      },
+      "basis": "第一份 PDF 無法由文字確認證號。背景均用 furosemide，無獨立交互作用對照。",
+      "next_step": "追原件和第二份附件，分開利尿量、左室射出分率及內源性維生素排泄。"
+    }
+  },
+  "captures": {
+    "2487537": [
+      {
+        "file": "s94-full-2487537.json",
+        "sha256": "e8139eb12c4586d7304b8da9ad3a3c57eadf284bd1fec18c55b48402dfeab012",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "31856425": [
+      {
+        "file": "s94-full-31856425.json",
+        "sha256": "9cb8b124cba4685e5551ff16f4a7f616ca19ed8b1a7b54adc714bffebd890130",
+        "state": "preview",
+        "pmc": "PMC6952305"
+      }
+    ],
+    "4066084": [
+      {
+        "file": "s94-full-4066084.json",
+        "sha256": "02dcece1373b6538ef0c107f91be9191f1e37edfcc2180ff41643694a9433db3",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "6743474": [
+      {
+        "file": "s94-full-6743474.json",
+        "sha256": "794b1b89ec6cc0823bf6ae5c08422de6918028bd34d7fe611b33e09a81da6562",
+        "state": "unavailable",
+        "pmc": "PMC1463259"
+      }
+    ],
+    "6840172": [
+      {
+        "file": "s94-full-6840172.json",
+        "sha256": "8b28a50fbe94155f5a3a0b2047a19eb1bc8d735cad3599e7210577200e722497",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "6849740": [
+      {
+        "file": "s94-full-6849740.json",
+        "sha256": "54d85a88dfeac77b2d925336e830cae0172cbab83db12cb312500aa061c4af35",
+        "state": "unavailable",
+        "pmc": "PMC1427818"
+      }
+    ],
+    "6981522": [
+      {
+        "file": "s94-full-6981522.json",
+        "sha256": "5f367f09765ddd3c315fbce283a8e12d41d8c0647e22d451ca7b903be8cc3c93",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "7049878": [
+      {
+        "file": "s94-full-7049878.json",
+        "sha256": "23bf934ffc6175778d31211d4b7b5e3874962db77ce1cf3d3847dd2733402aa7",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "7379440": [
+      {
+        "file": "s94-full-7379440.json",
+        "sha256": "8cff34de74484fec7973f049cd84ff1ee4aacd7825ae0a774c60a5c7f33f270a",
+        "state": "unavailable",
+        "pmc": null
+      }
+    ],
+    "7397054": [
+      {
+        "file": "s94-full-7397054.json",
+        "sha256": "b99c3f8ec82809d56f62007fee8860cb314203bd01b2f8b70befe897bf5f4d54",
+        "state": "unavailable",
+        "pmc": "PMC1430018"
+      }
+    ]
+  }
+}

@@ -917,17 +917,17 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s92b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s94b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1249 and result["counts"] == {"endpoint": 9, "signal": 55}
+    assert result["pairs"] == 1264 and result["counts"] == {"endpoint": 9, "signal": 57}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
         "case_report": 1,
         "endpoint_scope": 2,
         "pk_table": 2,
-        "search_history": 55,
+        "search_history": 57,
     }
     for row, old in zip(result["pending"], prior["pending"], strict=True):
         assert all(
@@ -4583,3 +4583,26 @@ def test_s92_abstract_precision_and_phenylpropanolamine_arms():
         lookup("hydralazine hcl", partner="lidocaine with epinephrine")["resolution"]
         == "add_on_only"
     )
+
+
+@pytest.mark.asyncio
+async def test_s94_comparator_and_specimen_differences_are_bidirectional():
+    harness = PharmacyHarness()
+    for left, right, pmids in [
+        ("hydralazine", "propranolol", {"7379440", "6743474", "6849740"}),
+        ("bromhexine", "erythromycin", {"4066084", "6981522", "7049878"}),
+    ]:
+        for drug, partner in ((left, right), (right, left)):
+            reply = await harness.query(
+                drug, intent="interaction", context={"partner": partner}
+            )
+            data = reply.data["provider_results"]["ddi-evidence"]
+            assert reply.status == "partial" and data["uncertainty"] == "unresolved"
+            assert set(data["research"]) == pmids
+            assert {s["kind"] for c in data["claims"] for s in c["signals"]} == {
+                "context_difference"
+            }
+    assert lookup("furosemide", partner="thiamine")["resolution"] == "add_on_only"
+    for drug in ("molsidomine", "nifedipine"):
+        assert set(lookup("methylergometrine", partner=drug)["research"]) == {"2035442"}
+    assert lookup("prazosin", partner="nifedipine")["claims"][0]["joint_response"]

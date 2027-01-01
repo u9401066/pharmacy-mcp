@@ -1,0 +1,208 @@
+{
+  "patch_sha256": "bc51a78aadbff4f03647d640a4b5faeeb742acd7d74a58d69cda1e4c3dba2a17",
+  "snapshot": "c849bc70a334d3012c1d938e4bef4acebbd16d0fa3469a02c120cc95b7d6a235",
+  "records": {
+    "C07A-2": {
+      "name": "PROPRANOLOL",
+      "code": "AB091021G0",
+      "ingredient": "PROPRANOLOL HCL 10 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第009102號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第009102號",
+          "sha256": "719a11d81a4872c58c9dc6aeb1910b30e75cfc1b32da809728005f526494624c",
+          "observed": "2026-12-31T15:58:31.615397+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC009102%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "epinephrine"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "da871c217bdb52f3156eb93a916451640087907bc754d6134d7c25bc9d772a05",
+            "3": "2c0c688cf5501a698a3defe2049f0f2eeddba43bd59ab5329761fb285f3970c5",
+            "7": "93f8ae1494b72c9494a2f566b9206dc0925403675bc26ccb3af3558e8c3f6b7a",
+            "11": "6460dbb0357e210130795c8e8408e7a786593c4208ad9fbf490e6aab2b2b155a"
+          },
+          "hits": [
+            "epinephrine"
+          ]
+        }
+      ]
+    },
+    "C08C-2": {
+      "name": "NIFEDIPINE",
+      "code": "AC57219100",
+      "ingredient": "NIFEDIPINE 30 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第057219號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第057219號",
+          "sha256": "9e03a1b57446af84d1afcc5ea2f3f680d041dcef655d9c2069bdd4f9be435d63",
+          "observed": "2026-12-31T14:56:46.445021+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC057219%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "digoxin",
+              "rifampin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "968ebbf2f543efe471825383c1cb7687a3a55f49edb2d3d8e8895948920a45a6",
+            "3": "08f72f8260376508156a363ac6a7d58c848d3907c906a2aa392c6f1935db14ed",
+            "7": "d69903cd24eaed236720b31af41df49abf6c3b47ebba14d56649b027a81efd51",
+            "11": "a00e430de0379756b47eed365e60c30b6af8c40c98c1316b0dc0168b390988f5"
+          },
+          "hits": [
+            "digoxin",
+            "rifampin"
+          ]
+        }
+      ]
+    },
+    "C08D-1": {
+      "name": "DILTIAZEM",
+      "code": "AC103581G0",
+      "ingredient": "DILTIAZEM (HCL) 30 MG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥製字第010358號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第010358號",
+          "sha256": "406000e3f083c1d75eaccdcc4685fb3deba4ee9cfa00f82dbbcae3fb086fc933",
+          "observed": "2026-12-31T14:56:49.964886+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC010358%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "apixaban",
+              "digoxin",
+              "midazolam",
+              "nifedipine",
+              "triazolam"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "d669c28197f799153d8e68ef8086bf916cd50390f329e4c85692839419e55960",
+            "3": "a4a92d6b6b3a6ae9f40b368be5fd85015343d1acbd481b26c3ae66a7cf569383",
+            "7": "1e1029b4048e4467d4af7df7a59817bc60c2aef5ea92d38a1319077d9fdbd154",
+            "11": "c116822c72d851294a153120efc53a5a2b1ce0a627ec6c018f3d1d57a1ab8221"
+          },
+          "hits": [
+            "apixaban",
+            "digoxin",
+            "midazolam",
+            "nifedipine",
+            "triazolam"
+          ]
+        }
+      ]
+    },
+    "J01C-1": {
+      "name": "AMOXICILLIN",
+      "code": "AC25866100",
+      "ingredient": "AMOXYCILLIN (TRIHYDRATE) 500 MG",
+      "form": "膠囊劑",
+      "identity": "review",
+      "permit": "衛署藥製字第025866號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第025866號",
+          "sha256": "e1c11a9e8875af4ba4f22875946c2a98b6290876bae39153f5114343e200f9ee",
+          "observed": "2026-12-31T17:12:41.147686+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC025866%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "no_information",
+          "section_sha256": {
+            "1": "c94abc30d1106e658d0fb99ec4aabf8fafdcc61a8ce83186aec7849dcd6968e9",
+            "3": "71988db4ac81df31ec324148c143a4d307c922bd1442c4652f6133dfa15903ad",
+            "7": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93",
+            "11": "e2709fe1f8488d06ce52645f7ffc0c6cc06f088729506ff4dce0f2296f82ce93"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "J01F-3": {
+      "name": "ERYTHROMYCIN",
+      "code": "AC24789100",
+      "ingredient": "ERYTHROMYCIN (ESTOLATE) 250 MG",
+      "form": "膠囊劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第024789號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第024789號",
+          "sha256": "cabc45626d6a4303238d4f202dd90e9348ec5c9ef63d9d0399b3af0af7f9fea0",
+          "observed": "2026-12-31T14:57:24.189677+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC024789%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "b4324b536eff6ae39f4cd0c1c9e70d86bda43d219fb2e98e0aaee429e4eafb1f",
+            "3": "907c1ad5072855ff2802e95d8810b77dc706fbe47dc04b8d08b447c64c517133",
+            "7": "354396e8bd5cfe14cf6579fe7d7f9b089ef069f35e484f2a2a4bc9dd9093ebd0",
+            "11": "698cf52f6ee9c4e969be65b167f6b230d833bef497df2c91d87f81df9e8ca930"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "S01A-3": {
+      "name": "ERYTHROMYCIN",
+      "code": "AC47370417",
+      "ingredient": "ERYTHROMYCIN BASE 5 MG/GM",
+      "form": "眼用軟膏劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第047370號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第047370號",
+          "sha256": "889c7c4d9fd564ba8ef2b92976f36e4a71f815a792ff13efb906f89ae175db13",
+          "observed": "2026-12-31T14:57:49.551654+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%A3%BD%E5%AD%97%E7%AC%AC047370%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "aa11bc408b7f78676a8507bd57bcce45dcdbb5357c0d7772ddab4de4e6c3749f",
+            "3": "1e76b0dbdd68363213a07a8d0c1d151aac0959105cc82582d9981baee46d4095",
+            "7": "6b96684613005cd0c1cf858664fd8b694d9add058359018cc6b38a758097090e",
+            "11": "6b96684613005cd0c1cf858664fd8b694d9add058359018cc6b38a758097090e"
+          },
+          "hits": []
+        }
+      ]
+    }
+  }
+}

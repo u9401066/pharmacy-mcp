@@ -2,6 +2,10 @@
 
 Updated: 2027-01-01
 
+## 2027-01-01 s94b
+
+[1,264 對、1,182 篇](../docs/atc3.md#s94b)。固定 300/459，尚差 114 席。續用 s94b 的 sweep、triage、status、product、progress 與本機 s94bresult.json、s94baudit.json。s95 對 s93-screen 重查 17 筆新線索。追 propranolol 釋放型式、bromhexine 研究分泌物比值與痰中濃度，勿將未核鹽型移入代表品。
+
 ## 2027-01-01 s94
 
 [53 頁預查與試驗分母](../docs/atc3.md#s94)，固定 s92b 300/459，仍差 114 席。下一批 s94b 從 s92b sweep、status、progress、product 和本機 s92bresult.json、s92baudit.json 開始，納入已提交 s94-receipts 和 s94-preflight，不重抓，閱讀增量對 s93-screen。查 1426824、2035442、8561443、107881 及 bromhexine 的分泌物濃度。不要從對照組間的兩個 P 值推算合用增益。

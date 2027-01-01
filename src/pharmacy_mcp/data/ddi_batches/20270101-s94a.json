@@ -1,0 +1,207 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s94a",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s94-hyd2": {
+      "query": "(hydralazine[tiab]) AND (atenolol[tiab] OR propranolol[tiab] OR prazosin[tiab] OR minoxidil[tiab] OR guanethidine[tiab] OR metoprolol[tiab] OR captopril[tiab] OR hydrochlorothiazide[tiab]) AND (combination[tiab] OR pharmacokinetic-interaction[tiab] OR bioavailability[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "7594064",
+        "8409070",
+        "2862098",
+        "3215126",
+        "685992",
+        "22068445",
+        "2893692",
+        "3520315",
+        "3921338",
+        "2620475",
+        "7089494",
+        "6148885",
+        "37840953",
+        "3789464",
+        "39938967",
+        "6151343",
+        "8387538",
+        "6844371",
+        "26839841",
+        "3424177",
+        "7783654",
+        "9931112",
+        "7224599",
+        "6761057",
+        "6849740",
+        "21495829",
+        "2843341",
+        "8500241",
+        "7757311",
+        "9880204",
+        "6345633",
+        "7018363",
+        "3524637",
+        "6137387",
+        "635611",
+        "420108",
+        "6419809",
+        "4025172",
+        "7025191",
+        "7379440",
+        "6135521",
+        "24958497",
+        "6743474",
+        "1389714",
+        "6357257",
+        "6400110",
+        "12090907",
+        "6467277",
+        "7755939",
+        "7042373",
+        "6117042",
+        "6117309",
+        "6137327",
+        "6352036",
+        "7010854"
+      ],
+      "total": 98,
+      "warnings": []
+    },
+    "s94-brom3": {
+      "query": "(bromhexine[tiab]) AND (amoxicillin[tiab] OR doxycycline[tiab] OR ampicillin[tiab] OR erythromycin[tiab] OR oxytetracycline[tiab] OR cefuroxime[tiab] OR penetration[tiab] OR sputum-levels[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 55,
+      "pmids": [
+        "36222094",
+        "34131945",
+        "35103059",
+        "35521985",
+        "39363339",
+        "9821399",
+        "7741782",
+        "6981522",
+        "7049878",
+        "4066084",
+        "1095307",
+        "4617590",
+        "27342694",
+        "9289671",
+        "4649365",
+        "6746476",
+        "5082178",
+        "4566551",
+        "4645025",
+        "547444"
+      ],
+      "total": 20,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "6849740": {
+      "pmid": "6849740",
+      "title": "Cardiovascular effects of alinidine and propranolol alone and in combination with hydralazine in normal man.",
+      "year": "1983",
+      "doi": "10.1111/j.1365-2125.1983.tb01458.x",
+      "abstract_sha256": "2668b1f071a12bf7bee12e526202fc929d8b0a72f4524737f851d983b191fa1c",
+      "pmcid": "PMC1427818"
+    },
+    "7049878": {
+      "pmid": "7049878",
+      "title": "[Effect of a secretolytic agent (bromhexine) on the penetration of erythromycin into bronchial secretions].",
+      "year": "1982",
+      "doi": null,
+      "abstract_sha256": "70b63e29c0b95715c1b5019fed26c8bcb9431477f60f177fb89d6d7fdf7b2a65"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "hydralazine",
+        "propranolol"
+      ],
+      "searches": [
+        "s94-hyd2"
+      ],
+      "findings": [
+        {
+          "component_controls": {
+            "monotherapy": {
+              "hydralazine": "50 mg",
+              "propranolol": "40 mg"
+            },
+            "combination": "50 mg 與 40 mg",
+            "dose_basis": "not_verified"
+          },
+          "pmid": "6849740",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "tachycardia after hydralazine with and without propranolol by posture",
+          "direction": "decreased",
+          "observation": "單用 hydralazine 的站立心率從每分鐘 71.4±6.5 增到 90.0±7.0，與安慰劑比較 P<0.05。propranolol 減弱站立與臥位的心率上升。",
+          "pathways": [],
+          "measurements": {
+            "n": 5.0,
+            "hydralazine_mg": 50.0,
+            "propranolol_mg": 40.0,
+            "standing_pre_bpm": 71.4,
+            "standing_post_bpm": 90.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "bromhexine",
+        "erythromycin"
+      ],
+      "searches": [
+        "s94-brom3"
+      ],
+      "findings": [
+        {
+          "pmid": "7049878",
+          "design": "human_pk",
+          "relation": "primary_source",
+          "endpoint": "bronchial secretion to simultaneous serum concentration ratio",
+          "direction": "increased",
+          "observation": "作者報告合用後支氣管分泌物對同步血清 erythromycin 濃度比顯著升高。",
+          "pathways": []
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "hydralazine",
+        "propranolol"
+      ],
+      "pmid": "6849740",
+      "endpoint": "tachycardia after hydralazine with and without propranolol by posture",
+      "locator": "abstract",
+      "source_sha256": "2668b1f071a12bf7bee12e526202fc929d8b0a72f4524737f851d983b191fa1c",
+      "index_drug": "propranolol",
+      "measured_entity": "physiologic_response",
+      "population": "五名健康志願者，單次口服。臥位、站立與運動前後觀察至六小時。",
+      "limits": "數值來自 hydralazine 單用期，未列合用後心率差值。臥位增加相對基線顯著、相對安慰劑不顯著。未核實鹽型或長期效果。"
+    },
+    {
+      "pair": [
+        "bromhexine",
+        "erythromycin"
+      ],
+      "pmid": "7049878",
+      "endpoint": "bronchial secretion to simultaneous serum concentration ratio",
+      "locator": "abstract",
+      "source_sha256": "70b63e29c0b95715c1b5019fed26c8bcb9431477f60f177fb89d6d7fdf7b2a65",
+      "index_drug": "erythromycin",
+      "measured_entity": "parent",
+      "population": "支氣管分泌過多病人，雙盲，支氣管鏡採樣，以微生物擴散法測量。",
+      "limits": "摘要未載各組分母和絕對差值。初步研究可能與 4066084 重疊。不可從分泌物比值推算血清暴露、痰中濃度或療效，未核實 bromhexine HCl。"
+    }
+  ]
+}

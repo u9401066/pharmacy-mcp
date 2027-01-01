@@ -2884,3 +2884,16 @@ python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-s92b.json" "$d/s92b-s
 ```
 
 試驗重播讀取本機保存的 ClinicalTrials.gov v2 登錄結果。將單一時點的 outcome 交給 `scripts.atc3_preflight.participant_counts`，只接受已公布、單一分層和類別的參與者人數。分母缺漏、重複代碼、事件人數超出分母、未知或相同的比較組別均停止。原始登錄、論文及摘要留在本機。
+
+## s94b
+
+[兩筆初始配對](../src/pharmacy_mcp/data/ddi_batches/20270101-s94a.json)及[同批其餘研究](../src/pharmacy_mcp/data/ddi_batches/20270101-s94b.json)共新增 15 對、15 篇。有些論文含多個研究臂，有些配對含多篇研究。圖譜共 1,264 對，[出版狀態](architecture/atc3/s94b-status.json)可回查 1,182/1,182 篇，未直接命中警示。[待查清單](architecture/audits/ddi-20270101-actions-s94b.json)含 57 組未解訊號與 9 項終點問題。[席次](architecture/atc3/progress-114-s94b.json)至少一位夥伴 322/459，至少三位 300/459，較 s92b 無增減。另有 10/10 個補充名稱至少三位。能逐節對照台灣仿單的三夥伴席次仍為 44，排除來源差異後為 38。
+
+### 兩個雙向查詢都應停止合併結論
+
+- 查 `hydralazine` 與 `propranolol`。[七人研究](https://pubmed.ncbi.nlm.nih.gov/7379440/)的峰值和曲線下面積上升。[六人研究](https://pubmed.ncbi.nlm.nih.gov/6743474/)使用緩釋劑型未見改變，其中三人另試一般劑型時曾觀察到交互作用。須追查劑量、首渡代謝及受試者重疊。[五人試驗](https://pubmed.ncbi.nlm.nih.gov/6849740/)的站立心率反應屬藥效終點。
+- 查 `bromhexine` 與 `erythromycin`。[支氣管鏡研究](https://pubmed.ncbi.nlm.nih.gov/4066084/)量得分泌物對血清濃度比上升，[另一研究](https://pubmed.ncbi.nlm.nih.gov/6981522/)的痰液和血中濃度則未見明顯差別。採樣部位、分母和酯型不同。另查[初步報告](https://pubmed.ncbi.nlm.nih.gov/7049878/)是否共用收案。不可由濃度比推論抗生素的臨床療效。
+
+[七項代表品](architecture/atc3/s94-follow-up.json)分開記錄證號、製劑和待查步驟。Prazosin 的四位夥伴仍欠研究用藥鹽型，不能移至 C02C-2。H01B-3 每安瓿含 terlipressin acetate 1 mg，[研究](https://pubmed.ncbi.nlm.nih.gov/1426824/)提及 Glypressin，但劑量標示基準待核。[兩種預處理](https://pubmed.ncbi.nlm.nih.gov/2035442/)在同一批十二人分期使用，不能視作兩藥互相合用。[Thiamine 試驗](https://pubmed.ncbi.nlm.nih.gov/7733128/)的 30 人均在既有 furosemide 治療上隨機加藥，查詢僅回傳 `add_on_only`。另兩篇 [10482308](https://pubmed.ncbi.nlm.nih.gov/10482308/) 與 [23907530](https://pubmed.ncbi.nlm.nih.gov/23907530/)觀察內生性 thiamine 排泄，缺外源合用對照。
+
+[閱讀差異](architecture/atc3/reading-changes-s94b.json)新增 17 筆、移出 1 筆、保留 1,301 筆。重播時以 s92b 為前版，對照 s94b 的 sweep 和 status。兩包研究共用 [s94 預查](architecture/atc3/s94-preflight.json)，依 a、b 順序載入。用 `python scripts/atc3_product_evidence.py study-delta --batch s94b` 核對已達標代表品受影響的研究臂。
