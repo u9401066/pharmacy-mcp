@@ -1,0 +1,174 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s70b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s70-as-fix": {
+      "query": "(insulin-aspart[tiab] OR novorapid[tiab] OR novolog[tiab]) AND (SGLT2[tiab] OR empagliflozin[tiab] OR dapagliflozin[tiab] OR canagliflozin[tiab] OR sitagliptin[tiab] OR metformin[tiab] OR voglibose[tiab] OR acarbose[tiab]) AND (fixed[tiab] OR unchanged[tiab] OR bolus[tiab] OR dose-reduction[tiab] OR crossover[tiab] OR standard-meal[tiab] OR hypoglycemia[tiab]) NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 42,
+      "pmids": [
+        "38922731",
+        "30972995",
+        "32130661",
+        "27255431",
+        "30466191",
+        "29483185",
+        "18158078",
+        "30621663",
+        "23235191",
+        "36352762",
+        "28345792",
+        "33602996",
+        "34062583",
+        "21362322",
+        "28483786",
+        "29780415",
+        "19850703",
+        "32209647",
+        "15677776",
+        "20929990",
+        "30572448",
+        "19821654",
+        "30924578",
+        "27059529",
+        "32856226",
+        "31856636",
+        "31385425",
+        "29215299",
+        "17445933",
+        "25345953",
+        "14633813",
+        "30550344",
+        "28912879",
+        "29129018",
+        "26179360",
+        "26816605",
+        "26916685",
+        "35845580",
+        "25387855",
+        "17890232",
+        "21285388",
+        "21285389"
+      ],
+      "total": 51,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "20929990": {
+      "pmid": "20929990",
+      "title": "Pharmacological treatment of the pathogenetic defects in type 2 diabetes: the randomized multicenter South Danish Diabetes Study.",
+      "year": "2011",
+      "doi": "10.2337/dc10-0531",
+      "abstract_sha256": "0515663c067dcb928f6ec99345a480e6c33be236cb46dcd3c2c9bba5d7d810dc",
+      "pmcid": "PMC3005476",
+      "xml_sha256": "34938e83912fb7b12e295890f1711285de396e1bfae4d1ee35f6ec8f9fdac92c"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "insulin aspart",
+        "metformin"
+      ],
+      "searches": [
+        "s70-as-fix"
+      ],
+      "findings": [
+        {
+          "pmid": "20929990",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "observed insulin dose after two years of titration with metformin versus shared placebo in the insulin aspart arms",
+          "direction": "reported",
+          "observation": "八組隨機試驗。僅列 insulin aspart 調量後的描述值。兩年時加 metformin 組與共用安慰劑組的胰島素劑量平均值及標準差為 61.2 ± 38.6 與 89.6 ± 58.9 IU。低血糖至少一次為 36 人（82%）與 43 人（91%）。未報此兩組獨立檢定。",
+          "pathways": [],
+          "measurements": {
+            "randomized_total_n": 371.0,
+            "aspart_baseline_n": 188.0,
+            "add_on_baseline_n": 45.0,
+            "shared_control_baseline_n": 48.0,
+            "add_on_insulin_mean_iu": 61.2,
+            "add_on_insulin_sd_iu": 38.6,
+            "shared_control_insulin_mean_iu": 89.6,
+            "shared_control_insulin_sd_iu": 58.9,
+            "add_on_any_hypoglycemia_n": 36.0,
+            "add_on_any_hypoglycemia_pct": 82.0,
+            "shared_control_any_hypoglycemia_n": 43.0,
+            "shared_control_any_hypoglycemia_pct": 91.0
+          },
+          "locator": "Table 2, ASP + metformin and ASP + placebo; baseline counts in Table 1"
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "insulin aspart",
+        "rosiglitazone"
+      ],
+      "searches": [
+        "s70-as-fix"
+      ],
+      "findings": [
+        {
+          "pmid": "20929990",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "observed insulin dose after two years of titration with rosiglitazone versus shared placebo in the insulin aspart arms",
+          "direction": "reported",
+          "observation": "八組隨機試驗。僅列 insulin aspart 調量後的描述值。兩年時加 rosiglitazone 組與共用安慰劑組的胰島素劑量平均值及標準差為 53.6 ± 41.3 與 89.6 ± 58.9 IU。低血糖至少一次為 39 人（85%）與 43 人（91%）。未報此兩組獨立檢定。",
+          "pathways": [],
+          "measurements": {
+            "randomized_total_n": 371.0,
+            "aspart_baseline_n": 188.0,
+            "add_on_baseline_n": 47.0,
+            "shared_control_baseline_n": 48.0,
+            "add_on_insulin_mean_iu": 53.6,
+            "add_on_insulin_sd_iu": 41.3,
+            "shared_control_insulin_mean_iu": 89.6,
+            "shared_control_insulin_sd_iu": 58.9,
+            "add_on_any_hypoglycemia_n": 39.0,
+            "add_on_any_hypoglycemia_pct": 85.0,
+            "shared_control_any_hypoglycemia_n": 43.0,
+            "shared_control_any_hypoglycemia_pct": 91.0
+          },
+          "locator": "Table 2, ASP + rosiglitazone and ASP + placebo; baseline counts in Table 1"
+        }
+      ],
+      "new": true
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "insulin aspart",
+        "metformin"
+      ],
+      "pmid": "20929990",
+      "endpoint": "observed insulin dose after two years of titration with metformin versus shared placebo in the insulin aspart arms",
+      "locator": "Table 2, ASP + metformin and ASP + placebo; baseline counts in Table 1",
+      "source_sha256": "34938e83912fb7b12e295890f1711285de396e1bfae4d1ee35f6ec8f9fdac92c",
+      "index_drug": "insulin aspart",
+      "measured_entity": "physiologic_response",
+      "population": "丹麥多中心第二型糖尿病試驗。餐前 insulin aspart 按餐後血糖調量。排除 NPH 及兩種口服藥同用的組別。",
+      "limits": "表一基線人數不能當表二安全性分母。兩項比較共用安慰劑組。主效應合併多組，不能移用其 P 值或推定固定劑量交互作用、協同與調藥建議。"
+    },
+    {
+      "pair": [
+        "insulin aspart",
+        "rosiglitazone"
+      ],
+      "pmid": "20929990",
+      "endpoint": "observed insulin dose after two years of titration with rosiglitazone versus shared placebo in the insulin aspart arms",
+      "locator": "Table 2, ASP + rosiglitazone and ASP + placebo; baseline counts in Table 1",
+      "source_sha256": "34938e83912fb7b12e295890f1711285de396e1bfae4d1ee35f6ec8f9fdac92c",
+      "index_drug": "insulin aspart",
+      "measured_entity": "physiologic_response",
+      "population": "丹麥多中心第二型糖尿病試驗。餐前 insulin aspart 按餐後血糖調量。排除 NPH 及兩種口服藥同用的組別。",
+      "limits": "表一基線人數不能當表二安全性分母。兩項比較共用安慰劑組。主效應合併多組，不能移用其 P 值或推定固定劑量交互作用、協同與調藥建議。"
+    }
+  ]
+}

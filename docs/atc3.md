@@ -2369,3 +2369,21 @@ uv run python scripts/atc3_preflight.py "$c" "$d/sweep-114-s68b.json" "$d/s68b-s
 ```
 
 在 `scripts/ddi_update.py pack` 加上 `--preflight docs/architecture/atc3/s70-preflight.json` 會先重播對照。來源變更、缺摘要、查詢不符及隔離項目都停止產出。未隔離的項目仍需人工核對物種、比較組、終點及劑型。
+
+## s70b
+
+### 同一個試驗，兩組加藥比較，共用一組對照
+
+用 `query_pharmacy` 查 `{"query":"insulin aspart","intent":"interaction","context":{"partner":"metformin"}}`。將夥伴換成 `rosiglitazone` 或反向查詢，均回傳 `partial`、`add_on_only` 與 `joint_response`，沒有指定受影響藥物。
+
+[丹麥糖尿病研究 20929990](https://pmc.ncbi.nlm.nih.gov/articles/PMC3005476/) 隨機分派 371 人，意向分析 369 人，依計畫分析 251 人。八組中僅列下列三組。表一有兩欄小計，表二沒有，因此按欄名核對，保留表中報告值。
+
+| 餐前 insulin aspart 組別 | 表一基線人數 | 表二兩年時胰島素劑量，平均 ± 標準差（IU） | 表二曾有低血糖人數（%） |
+| --- | ---: | ---: | ---: |
+| 共用安慰劑 | 48 | 89.6 ± 58.9 | 43（91%） |
+| 加 metformin | 45 | 61.2 ± 38.6 | 36（82%） |
+| 加 rosiglitazone | 47 | 53.6 ± 41.3 | 39（85%） |
+
+劑量依餐後血糖調整。表二百分比與表一基線人數不能直接互算，需核對安全性分析分母。主效應合併了其他組，沒有這兩項單獨比較的檢定。不可推論固定劑量的交互作用、協同、安全性或調藥方向。KC00823266 仍只有兩個直接研究夥伴。
+
+[新批](architecture/audits/ddi-20270101-s70b.json)透過收錄前檢查加入兩對及一篇原始研究，共 1177 對、[1087/1087 篇有收件](architecture/atc3/s70b-status.json)。[直接研究](architecture/atc3/progress-114-s70b.json)仍為至少一位 306 席、至少三位 **289/459（62.96%）**，距離 414 差 125。登記欄位一致且達標 187 席，額外高風險 10/10。[台灣產品增量為空](architecture/atc3/product-114-s70b.json)。[170 席待辦](architecture/atc3/triage-114-s70b.json)仍保留。[跨批](architecture/atc3/sweep-114-s70b.json)共 2802 組、23480 篇，226 個版本衝突。[新增 17 個閱讀線索](architecture/atc3/reading-changes-s70b.json)需再核對。

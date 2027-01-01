@@ -87,6 +87,7 @@ def test_refuse_wrong_trial_comparison(field):
         ("s62b", "s60b", 304, 287, 186, 1081),
         ("s66b", "s62b", 306, 288, 186, 1085),
         ("s68b", "s66b", 306, 289, 187, 1086),
+        ("s70b", "s68b", 306, 289, 187, 1087),
     ],
 )
 def test_protocol_receipts_and_sweep(tag, prev, one, three, matched, papers):
@@ -264,3 +265,20 @@ def test_glargine_does_not_inherit_trial_product_or_iv_route():
             json.loads(patch.read_bytes())["evidence"]["INSULIN GLARGINE"]["after"],
             wrong,
         )
+
+
+def test_factorial_arms_never_advance_the_product_queue():
+    product = runpy.run_path(str(ROOT / "scripts/atc3_product_evidence.py"))
+    patch, index, review = product["locations"]("s70b")
+    doc = json.loads(index.read_bytes())
+    assert not doc["records"]
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        assert product["capture"](Path(cache), "s70b") == doc
+    _, notes = product["extend_review"](json.loads(review.read_bytes()), batch="s70b")
+    assert "A10A-2" not in notes["seats"]
+    ledger = json.loads(patch.read_bytes())
+    assert ledger["seats"]["A10A-2"]["after"] == 2
+    assert set(ledger["evidence"]["INSULIN ASPART"]["after"]) == {
+        "insulin detemir",
+        "recombinant human hyaluronidase",
+    }

@@ -13,6 +13,8 @@ Updated: 2027-01-01
 
 [追溯 Requip 和 Lexapro](docs/atc3.md#s60b) 共四篇。續查 levodopa 峰值估計量、theophylline 單位及 escitalopram 鹽型。
 
+[丹麥試驗兩組加藥結果已收](docs/atc3.md#s70b)，追低血糖分析分母及固定劑量人體研究。
+
 [逐一重查七席](docs/atc3.md#s70)後，先取 20929990 表二，保留撤稿、加藥及分層資訊不足的停止條件。
 
 [兩份原文已取回](docs/atc3.md#s69)。續查 27682068 的預期暴露基準及 27813241 的清除率單位。
@@ -63,7 +65,7 @@ Updated: 2027-01-01
 
 [原表核對](docs/atc3.md#s51-tables)已綁定兩份開放全文。追查滲透濃度的標準差及降壓藥調整。
 
-[出版狀態](docs/atc3.md#s50-status)已回查 1,086 篇。接續追另刊公告、版本更新及五個待核題名，保留衝突。
+[出版狀態](docs/atc3.md#s50-status)已回查 1,087 篇。接續追另刊公告、版本更新及五個待核題名，保留衝突。
 
 [按篇核讀增量](docs/atc3.md#s49-reading)保留雙向配對。每批先排除名稱自指、兩組對照誤認合用與物理相容性資料，保留追查原因。
 
@@ -105,7 +107,7 @@ Updated: 2027-01-01
 
 [FDA 審評補查](docs/atc3.md#s35-fda)已有六組可查。先找 HFBL 試驗號及末次給藥紀錄、KMD-307-UK 的安慰劑人數及 MIRAPEX 未遮蔽試驗表。
 
-[閱讀清單](docs/architecture/atc3/triage-114-s68b.json)按 168 個名稱列出未滿三個直接夥伴的 170 席，23 席有待核讀的摘要，5 席須先取摘要，125 席須擴充名稱與夥伴，17 席須追其他來源。先做[檢索收件檢查](docs/atc3.md#s27b)，隔離警告與不完整頁，辨識已收研究的爭議配對，再重播固定分母差異。以[跨批去重清單](docs/architecture/atc3/sweep-114-s68b.json)優先查七個僅差一組的成分，包含 neomycin sulfate、insulin aspart 與 trazodone hydrochloride。另查眼用 atropine、口服 minoxidil 與 guanethidine、cefixime 觀察組原表。延伸逐篇途徑核對，先核實[名稱稽核](docs/architecture/atc3/name-audit-114.json)中原欄位一致但文字不同的 44 席，分開酯、鹽、含量與製劑，不更改凍結排名。
+[閱讀清單](docs/architecture/atc3/triage-114-s70b.json)按 168 個名稱列出未滿三個直接夥伴的 170 席，23 席有待核讀的摘要，5 席須先取摘要，125 席須擴充名稱與夥伴，17 席須追其他來源。先做[檢索收件檢查](docs/atc3.md#s27b)，隔離警告與不完整頁，辨識已收研究的爭議配對，再重播固定分母差異。以[跨批去重清單](docs/architecture/atc3/sweep-114-s70b.json)優先查七個僅差一組的成分，包含 neomycin sulfate、insulin aspart 與 trazodone hydrochloride。另查眼用 atropine、口服 minoxidil 與 guanethidine、cefixime 觀察組原表。延伸逐篇途徑核對，先核實[名稱稽核](docs/architecture/atc3/name-audit-114.json)中原欄位一致但文字不同的 44 席，分開酯、鹽、含量與製劑，不更改凍結排名。
 
 ## 1.1 研究交班
 

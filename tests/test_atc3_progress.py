@@ -227,6 +227,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s62", ("s62b",), 15, 6),
         ("s66", ("s66a", "s66b"), 16, 4),
         ("s68", ("s68b",), 12, 1),
+        ("s70", ("s70b",), 31, 1),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -2141,3 +2142,47 @@ def test_repeated_studies_survive_seat_completion():
             for pid, row in access["studies"].items()
         ]
         assert cli["study_access"](cache / "review", receipts, "s68", notes) == access
+
+
+def test_aspart_read_by_table_header_instead_of_column_index():
+    import xml.etree.ElementTree as ET
+
+    if not (cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR")):
+        pytest.skip("Local article XML")
+    xml = Path(cache) / "review/PMC3005476.xml"
+    batch = READ(REPO / "src/pharmacy_mcp/data/ddi_batches/20270101-s70b.json")
+    assert M["sha"](xml) == batch["papers"]["20929990"]["xml_sha256"]
+    root = ET.parse(xml)
+
+    def values(label, field):
+        (table,) = [
+            t
+            for t in root.findall("./body//table-wrap")
+            if t.findtext("label") == label
+        ]
+        header, *rows = [
+            ["".join(c.itertext()) for c in tr] for tr in table.findall(".//tr")
+        ]
+        assert len(set(header)) == len(header)
+        (row,) = [r for r in rows if r[0] == field]
+        return dict(zip(header[1:], row[1:], strict=True))
+
+    baseline = values("Table 1", "n")
+    dose = values("Table 2", "Insulin dose (IU)")
+    episodes = values("Table 2", "Hypoglycemia [Any (%)]")
+    assert baseline["NPH total"] == "183" and baseline["ASP total"] == "188"
+    for row in batch["decisions"]:
+        (partner,) = set(row["pair"]) - {"insulin aspart"}
+        (study,) = row["findings"]
+        assert study["design"] == "randomized_add_on" and not study["pathways"]
+        m = study["measurements"]
+        for name, key in ((partner, "add_on"), ("placebo", "shared_control")):
+            arm = "ASP + " + name
+            assert m[key + "_baseline_n"] == int(baseline[arm])
+            assert [m[key + "_insulin_mean_iu"], m[key + "_insulin_sd_iu"]] == [
+                float(v) for v in dose[arm].split(" ± ")
+            ]
+            assert (
+                episodes[arm]
+                == f"{m[key + '_any_hypoglycemia_n']:g} ({m[key + '_any_hypoglycemia_pct']:g})"
+            )

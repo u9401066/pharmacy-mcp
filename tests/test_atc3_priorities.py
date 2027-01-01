@@ -88,3 +88,32 @@ async def test_glargine_add_on_is_not_evidence_for_other_insulins():
         assert study["direction"] == "increased"
         assert "metformin" in study["study_condition"]["population"]
         assert "不推定協同" in study["study_condition"]["limits"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize(
+    "partner,mean,n,pct", [("metformin", 61.2, 36, 82), ("rosiglitazone", 53.6, 39, 85)]
+)
+async def test_aspart_factorial_trial_retains_shared_control(partner, mean, n, pct):
+    harness = PharmacyHarness()
+    for a, b in (("insulin aspart", partner), (partner, "insulin aspart")):
+        answer = await harness.query(a, intent="interaction", context={"partner": b})
+        page = answer.data["provider_results"]["ddi-evidence"]
+        assert answer.status == "partial" and page["resolution"] == "add_on_only"
+        assert set(page["research"]) == {"20929990"}
+        (claim,) = page["claims"]
+        assert claim["joint_response"] and "affected" not in claim
+        (study,) = claim["studies"]
+        assert study["direction"] == "reported"
+        assert "共用" in study["study_condition"]["limits"]
+        m = study["measurements"]
+        assert (
+            m["add_on_insulin_mean_iu"],
+            m["add_on_any_hypoglycemia_n"],
+            m["add_on_any_hypoglycemia_pct"],
+        ) == (mean, n, pct)
+        assert (
+            m["shared_control_insulin_mean_iu"],
+            m["shared_control_any_hypoglycemia_n"],
+            m["shared_control_any_hypoglycemia_pct"],
+        ) == (89.6, 43, 91)

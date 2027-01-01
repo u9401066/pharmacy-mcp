@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Separate two titrated insulin aspart arms](docs/atc3.md#s70b) from direct interaction evidence. Replay each arm against the original table headings.
 - [Check overlapping PubMed pages before packing](docs/atc3.md#s70). Quarantine an insulin aspart trial and its retraction notice. Preserve missing subgroup results for SAPPHIRE.
 - [Recover selected full texts](docs/atc3.md#s69) and separate antibiotic exposure, parent clearance and metabolite clearance. Preserve conflicting studies outside the scoring graph.
 - [Retain repeat hits when screening new searches](docs/atc3.md#s68b). Add the insulin glargine and investigational MK-0941 trial. Keep conflicting versions on hold.
