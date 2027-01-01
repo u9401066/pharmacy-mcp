@@ -3073,3 +3073,25 @@ python scripts/atc3_reading_review.py "$d/sweep-114-t03b.json" --changes-from "$
 python scripts/atc3_preflight.py "$c" "$d/sweep-114-t03b.json" "$d/t03b-status.json" "$d/t04-follow.json"
 python scripts/atc3_reading_review.py "$d/triage-114-t03b.json" --cache "$c" --changes "$d/reading-changes-t03b.json" --preflight "$d/t04-follow-preflight.json" --notes "$d/t04-notes.json"
 ```
+
+## t05
+
+[收件](architecture/atc3/t05all-receipts.json)有 43 頁，另兩頁 t05-pena、t05-penb 各僅收到預期 55 筆中的 54 筆，排除。1,364 筆共 1,274 個 PMID，323 個與舊頁重疊，只重讀 3,228 頁中的 207 頁。[預查](architecture/atc3/t05all-preflight.json)隔離四篇。這是核讀清單，三夥伴維持 305/459。
+
+原有 `--case-trials` 只查同一篇病例內的試驗線索。`--compare-cases` 另將同批不同 PMID 依 MeSH 反向索引。兩篇均須有 Humans 標記、可核摘要且未隔離。病例需有 Drug Interactions，試驗需有臨床試驗類型，排除兼具病例標記者。略過常見人口及設計詞後，至少兩項共同索引，其中至少一項要在雙方題名或摘要中以完整詞出現。缺乏索引可能漏查，共同詞可能只是指標。三個病例各查一次即可分流 21 組候選，不因符合條件新增藥對。
+
+|病例與試驗|判讀與下一步|
+|---|---|
+|[9621803](https://pubmed.ncbi.nlm.nih.gov/9621803/) 與 [12772396](https://pubmed.ncbi.nlm.nih.gov/12772396/)|72 歲病例合用 CoQ10 後 warfarin 反應較弱，停用後恢復。隨機交叉試驗 24 人入組、三人退出，可依 INR 2–4 調整 warfarin。CoQ10 100 mg/day 與安慰劑期幾何平均每週 36.5 與 36.0 mg。保留不一致，查原始調劑、採血與產品。Ginkgo 是另一時段。|
+|[19778232](https://pubmed.ncbi.nlm.nih.gov/19778232/) 對 19 篇試驗|兩例同用 simvastatin，分別合用 cyclosporin 或 itraconazole。Ubiquinone 是肌肉檢體指標，不能當作補充劑。另查 [17950797](https://pubmed.ncbi.nlm.nih.gov/17950797/) 實際補充組與遞增 statin 的劑量。|
+|[26968599](https://pubmed.ncbi.nlm.nih.gov/26968599/) 與 [19366850](https://pubmed.ncbi.nlm.nih.gov/19366850/)|慢性腎病病例合用 denosumab 和靜脈鐵。另一篇研究靜脈鐵與磷代謝，缺 denosumab 獨立對照，不能推定同一鐵劑或套用口服製劑。|
+
+[九次取文及下一步](architecture/atc3/t05-access.json)有三次可讀正文、三次權利提示、三次不可得。保留摘要和原文的分母及終點。
+
+- [18487480 摘要](https://pubmed.ncbi.nlm.nih.gov/18487480/)與 [PMC2494652 結果 ABP and HR](https://pmc.ncbi.nlm.nih.gov/articles/PMC2494652/)的 24 小時收縮壓變化均為 −3.4 mmHg，但分別報 ±0.09 和 ±0.9。交互項 P=.001，合用與安慰劑比較 P=.010。74 人隨機、69 人完成，八人拒絕監測、七人讀值不足。停止換算區間，查表四與勘誤。
+- [41261512](https://pmc.ncbi.nlm.nih.gov/articles/PMC12638730/) 的 doxorubicin 與 cyclophosphamide 療程中，六人完成 300 mg/day CoQ10 交叉比較，未能推及高劑量或心臟保護。[34854403](https://pmc.ncbi.nlm.nih.gov/articles/PMC8641739/) 的 methylcobalamin 試驗從 100 人到 84 人，三組完成數為 26、29、29，缺 pregabalin 和 duloxetine 各自單用的對照。
+
+```sh
+d=docs/architecture/atc3
+python scripts/atc3_preflight.py .cache/atc3 "$d/sweep-114-t03b.json" "$d/t03b-status.json" "$d/t05all-receipts.json" --case-trials --compare-cases
+```

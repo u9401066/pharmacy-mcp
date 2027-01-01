@@ -294,3 +294,72 @@ def test_s94_case_trial_review_and_registry_results():
         assert body["identifiers"]["pmid"] == pid
         assert body["identifiers"]["pmcid"] == artifact["pmc"]
         assert nct in body["content"] and len(body["content"]) == artifact["characters"]
+
+
+def test_cases_against_separate_trials_require_human_index_and_whole_words():
+    match = M["case_comparisons"]
+    papers = {
+        "1": {
+            "publication_types": ["Case Reports"],
+            "mesh_terms": ["Humans", "Drug Interactions", "Warfarin", "Ubiquinone"],
+            "abstract": "warfarin",
+        },
+        "2": {
+            "publication_types": ["Randomized Controlled Trial"],
+            "mesh_terms": ["Humans", "Warfarin", "Ubiquinone"],
+            "abstract": "WARFARIN.",
+        },
+    }
+    rows = {pid: {"abstract_sha256": "hash", "holds": []} for pid in papers}
+    (pair,) = match(papers, rows)
+    assert pair["case"] == "1" and pair["trial"] == "2"
+    assert pair["shared_literals"] == ["warfarin"]
+    assert not pair["credit"] and not pair["clinical_transfer"]
+    for change in [
+        {"abstract": "warfarinoid"},
+        {"mesh_terms": ["Humans", "Warfarin"]},
+        {"mesh_terms": ["Animals", "Warfarin", "Ubiquinone"]},
+        {"publication_types": ["Case Reports", "Clinical Trial"]},
+    ]:
+        assert not match({**papers, "2": {**papers["2"], **change}}, rows)
+    for pid in papers:
+        for change in [{"abstract_sha256": None}, {"holds": ["check_title"]}]:
+            assert not match(papers, {**rows, pid: {**rows[pid], **change}})
+
+
+def test_t05_shared_terms_do_not_establish_administration_or_resolve_conflicts():
+    preflight = D / "t05all-preflight.json"
+    report = read(preflight)
+    access = read(D / "t05-access.json")
+    receipts = D / "t05all-receipts.json"
+    assert (
+        access["receipts_sha256"]
+        == report["inputs"][receipts.name]
+        == M["sha"](receipts)
+    )
+    assert report["counts"]["pmids"] == 1274 and report["actions"]["quarantine"] == 4
+    pairs = report["case_comparisons"]
+    assert len(pairs) == 21 and not report["credit"] and not report["clinical_transfer"]
+    assert all(not p["credit"] and not p["clinical_transfer"] for p in pairs)
+    assert sum(p["case"] == "19778232" for p in pairs) == 19
+    assert {(p["case"], p["trial"]) for p in pairs if p["case"] != "19778232"} == {
+        ("9621803", "12772396"),
+        ("26968599", "19366850"),
+    }
+    rows = access["studies"]
+    assert len(rows) == 9 and rows["3899678"]["access"] == "notice"
+    assert all(num in rows["18487480"]["basis"] for num in ("±0.09", "±0.9"))
+    if folder := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(folder)
+        assert M["replay"](cache, preflight) == report
+        for pid, row in rows.items():
+            path = cache / "review" / f"t05-full-{pid}.json"
+            assert M["sha"](path) == row["response_sha256"]
+        body = read(cache / "review" / "t05-full-18487480.json")["content"]
+        assert "−3.4 ± 0.9 mmHg" in body
+        article = next(
+            i
+            for i in read(cache / "hits" / "t05-coqa.json")["items"]
+            if i["pmid"] == "18487480"
+        )
+        assert "-3.4 +/- 0.09 mmHg" in article["abstract"]

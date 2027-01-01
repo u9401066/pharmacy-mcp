@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Find related trials for a case report](docs/atc3.md#t05) with `--compare-cases`. Inspect exposure and control arms before drawing conclusions. Ubiquinone in a muscle biopsy does not establish supplement use.
+
 [Inspect different versions of a PubMed record](docs/atc3.md#t04) before interpreting a discrepancy. A matching snippet leaves the rest of the abstract unverified. All 227 records remain on hold.
 
 Query `nystatin` with `warfarin` to compare [three different INR results](docs/atc3.md#t03b). The discrepancy remains open. For oral iron with tetracycline, check which drug each study measured.

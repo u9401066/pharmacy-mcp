@@ -109,7 +109,94 @@ def participant_counts(outcome):
     }
 
 
-def collect(cache, prior, status, fresh, *, case_trials=False):
+def case_comparisons(papers, rows):
+    """Find separate human case and trial records with shared indexing for reading."""
+    cases = {}
+    trials = defaultdict(set)
+    terms = {}
+    excluded = {
+        "humans",
+        "animals",
+        "male",
+        "female",
+        "aged",
+        "adult",
+        "child",
+        "middle aged",
+        "adolescent",
+        "young adult",
+        "infant",
+        "aged, 80 and over",
+        "risk factors",
+        "drug interactions",
+        "treatment outcome",
+        "time factors",
+        "follow-up studies",
+        "double-blind method",
+        "cross-over studies",
+        "drug therapy, combination",
+        "dose-response relationship, drug",
+        "retrospective studies",
+        "prospective studies",
+    }
+    for pid, item in papers.items():
+        mesh = {v.casefold() for v in item.get("mesh_terms") or []}
+        if (
+            "humans" not in mesh
+            or not rows[pid]["abstract_sha256"]
+            or rows[pid]["holds"]
+        ):
+            continue
+        types = {v.casefold() for v in item.get("publication_types") or []}
+        terms[pid] = mesh - excluded
+        if types & {"case reports", "case report"}:
+            if "drug interactions" in mesh:
+                cases[pid] = terms[pid]
+        elif types & {
+            "clinical trial",
+            "randomized controlled trial",
+            "controlled clinical trial",
+        }:
+            for term in terms[pid]:
+                trials[term].add(pid)
+
+    def mentions(pid, term):
+        row = papers[pid]
+        return bool(
+            re.search(
+                r"(?<!\w)" + re.escape(term) + r"(?!\w)",
+                (row.get("title") or "") + " " + row["abstract"],
+                re.I,
+            )
+        )
+
+    matches = []
+    for case, keys in sorted(cases.items()):
+        candidates = Counter(pid for key in keys for pid in trials[key])
+        for trial, count in sorted(candidates.items()):
+            if count < 2:
+                continue
+            shared = sorted(keys & terms[trial])
+            literals = [
+                term
+                for term in shared
+                if mentions(case, term) and mentions(trial, term)
+            ]
+            if literals:
+                matches.append(
+                    {
+                        "case": case,
+                        "trial": trial,
+                        "shared_mesh": shared,
+                        "shared_literals": literals,
+                        "credit": False,
+                        "clinical_transfer": False,
+                    }
+                )
+    return matches
+
+
+def collect(cache, prior, status, fresh, *, case_trials=False, compare_cases=False):
     queue, alerts = read(prior), read(status)
     if (
         alerts["sweep_sha256"] != sha(prior)
@@ -209,6 +296,11 @@ def collect(cache, prior, status, fresh, *, case_trials=False):
             }
     return {
         "scope": "preflight_only",
+        **(
+            {"case_comparisons": case_comparisons(papers, rows)}
+            if compare_cases
+            else {}
+        ),
         **({"case_trial_hints": hints} if case_trials else {}),
         "credit": False,
         "clinical_transfer": False,
@@ -244,7 +336,14 @@ def replay(cache, path):
     status = files.pop(f"{tag}-status.json")
     (fresh,) = files.values()
     if (
-        collect(cache, prior, status, fresh, case_trials="case_trial_hints" in report)
+        collect(
+            cache,
+            prior,
+            status,
+            fresh,
+            case_trials="case_trial_hints" in report,
+            compare_cases="case_comparisons" in report,
+        )
         != report
     ):
         raise ValueError("Changed preflight")
@@ -277,6 +376,11 @@ if __name__ == "__main__":
         action="store_true",
         help="Flag trial mentions on case reports without changing eligibility",
     )
+    parser.add_argument(
+        "--compare-cases",
+        action="store_true",
+        help="Link separate case and trial PMIDs by shared human indexing for review",
+    )
     args = parser.parse_args()
     print(
         json.dumps(
@@ -286,6 +390,7 @@ if __name__ == "__main__":
                 args.status,
                 args.fresh,
                 case_trials=args.case_trials,
+                compare_cases=args.compare_cases,
             ),
             indent=2,
             ensure_ascii=False,

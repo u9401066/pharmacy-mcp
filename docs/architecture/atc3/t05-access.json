@@ -1,0 +1,103 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "5e8d468ab2ae6ce245dc87721e77f869816e6db7498ad352090ecf324f6f8f95",
+  "studies": {
+    "3899678": {
+      "searches": [
+        "t05-smea",
+        "t05-smeb"
+      ],
+      "basis": "摘要中兩種藥分別與 smectite 合用。Diazepam 峰值降至對照 91%，達峰時間原文為 prolonged by 153%，phenylbutazone 未見實質差異。",
+      "next_step": "未確認 dioctahedral smectite 身分及延長百分比定義，待取製劑資料及人體原表。",
+      "response_sha256": "89792686dd6113e3c40c9b4f6f863faf27df8e87b585e744baa8587c37bbc45d",
+      "observed": "2027-01-01T15:18:29.672483+00:00",
+      "access": "notice"
+    },
+    "7066165": {
+      "searches": [
+        "t05-dima",
+        "t05-meto"
+      ],
+      "basis": "六名健康男性分別用 phenytoin sodium、合用 activated dimethicone 或複方 Asilone。複方五人下降，三人超過 30%，整體未達顯著。",
+      "next_step": "活化製劑與複方分列，不映射台灣單方 dimethicone。核原表與製劑成分。",
+      "response_sha256": "6bb543318b703c94c61a9a8ce5482255bd0359758ca348648f61c074f00e6506",
+      "observed": "2027-01-01T15:19:40.520665+00:00",
+      "access": "unavailable"
+    },
+    "24504688": {
+      "searches": [
+        "t05-dima",
+        "t05-meto"
+      ],
+      "basis": "兩期交叉只比較 metoclopramide 7 mg 和另含 dimeticone 40 mg 及 pepsin 50 mg 的複方，Cmax 比 108.0%，末次可測 AUC 比 103.3%。",
+      "next_step": "需獨立對照，不能拆分兩個新增成分的作用。",
+      "response_sha256": "2e4dae7c8779aff00130119db6ce34792a44a8e0786038eb1e8196c462dd88fb",
+      "observed": "2027-01-01T15:20:14.006447+00:00",
+      "access": "unavailable"
+    },
+    "12732401": {
+      "searches": [
+        "t05-coqa",
+        "t05-coqb",
+        "t05-fen"
+      ],
+      "basis": "80 人四組，fenofibrate 與 CoQ10 各 200 mg/day，12 週。合用組對三種刺激的前臂血流反應改善。",
+      "next_step": "核交互項、製劑與分析人數。血流曲線面積不是藥物暴露量。",
+      "response_sha256": "8ee74b1960fc6c85220ddee9b6be23c6ae0bb345e3912549398c87044f0f900f",
+      "observed": "2027-01-01T15:21:05.159039+00:00",
+      "access": "unavailable"
+    },
+    "18487480": {
+      "searches": [
+        "t05-coqa",
+        "t05-fen"
+      ],
+      "basis": "PMC2494652。74 人分組，69 人完成，其中八人拒動態監測、七人讀值不足。24 小時收縮壓相對安慰劑改變 −3.4 mmHg，摘要 ±0.09，結果 ABP and HR 段 ±0.9。交互項 P=.001，合用對安慰劑 P=.010。",
+      "next_step": "保留兩個離散值，核表四、分組與更正，不換算信賴區間。勿把舒張功能未顯著改善和血壓終點混用。",
+      "response_sha256": "17523cddfb613a3452dd5a4fcd9d2decbfee8875901f0bfb24d6ff21368f567f",
+      "observed": "2027-01-01T15:21:12.921391+00:00",
+      "access": "preview"
+    },
+    "41261512": {
+      "searches": [
+        "t05-coqa",
+        "t05-fen"
+      ],
+      "basis": "PMC12638730。Doxorubicin 加 cyclophosphamide 療程。CoQ10 300 mg/day 與安慰劑交叉各順序三人，母藥與 doxorubicinol 的 24 小時藥動指標未見差異。600 mg/day 一人依從性不足，收案未達 18。",
+      "next_step": "核表二、時序及殘留效應，勿推及預計最高劑量或心臟保護。",
+      "response_sha256": "123dbeea9cf773442fbb916fe80a5308ea870ae1b9f3e9b85b0219d9aad6ddbd",
+      "observed": "2027-01-01T15:18:55.213014+00:00",
+      "access": "preview"
+    },
+    "34854403": {
+      "searches": [
+        "t05-vitaa"
+      ],
+      "basis": "PMC8641739。Methylcobalamin 單用或加 pregabalin 或 duloxetine，三組入組 32/34/34，完成 26/29/29。16 人退出，無緩解四人、不良作用五人、失訪七人。",
+      "next_step": "核各時間點分析集。缺兩種加用藥各自的單藥對照。",
+      "response_sha256": "23622ce28db3eab444d9a91d22e7614b3f34b825e25d79a749a315b610109305",
+      "observed": "2027-01-01T15:19:03.306357+00:00",
+      "access": "preview"
+    },
+    "17950797": {
+      "searches": [
+        "t05-coqa"
+      ],
+      "basis": "44 人接受 simvastatin 依耐受度加量，隨機加 CoQ10 或安慰劑。肌痛分數變化比較 P=.63。",
+      "next_step": "核逐人 statin 劑量及製劑氧化還原型態，與肌肉檢體 ubiquinone 量測分開。",
+      "response_sha256": "43fd8c0c1c027f838162dc75c1444b43fe3f52f5b006eb72abc73b55e8f3b520",
+      "observed": "2027-01-01T15:19:11.617239+00:00",
+      "access": "notice"
+    },
+    "7825420": {
+      "searches": [
+        "t05-pil"
+      ],
+      "basis": "兩種 timolol 和 pilocarpine HCl 複方比較，89 人入組，71 人完成。",
+      "next_step": "無單方對照，不能分離單一夥伴的影響。",
+      "response_sha256": "203702d405fd529e195ff0703785be71faf11aedf718e3621a270ac852d71bf3",
+      "observed": "2027-01-01T15:19:18.968293+00:00",
+      "access": "notice"
+    }
+  }
+}
