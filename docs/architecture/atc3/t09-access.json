@@ -1,0 +1,74 @@
+{
+  "scope": "review_only",
+  "receipts_sha256": "43663d4369cdcbf3063bc87dc6dbd2eb9f2301d0456f3e23fa61cddd8adbfba4",
+  "studies": {
+    "37560461": {
+      "searches": [
+        "t09-vitd",
+        "t09-nct"
+      ],
+      "basis": "PMC10407567 四組共 181 人，表二與表三主效應 N=132。結果段報告未見交互作用，期末資料 156 人。",
+      "next_step": "追補充表 8 與 9，區分主效應和交互項，不能把未見差異解讀為等效。",
+      "response_sha256": "58c4ab2ac35adb2739ef0e864732d6f86a7e2f35ee0f6055777078ca5f2fbee5",
+      "observed": "2027-01-01T15:49:27.004465+00:00",
+      "access": "preview"
+    },
+    "36038172": {
+      "searches": [
+        "t09-zinc2",
+        "t09-vitd",
+        "t09-zform",
+        "t09-zreg",
+        "t09-nct"
+      ],
+      "basis": "同一 NCT04641195 計畫摘要列 zinc gluconate。無療效分析。",
+      "next_step": "只核對製劑與預設終點，不當成第二批病人。",
+      "response_sha256": "af5ea7d656b60b1985e147482752f7f279a54f2e055286893c9e0a6943dea91f",
+      "observed": "2027-01-01T15:49:35.386695+00:00",
+      "access": "preview"
+    },
+    "39351495": {
+      "searches": [
+        "t09-zform",
+        "t09-zreg"
+      ],
+      "basis": "60 人隨機四組，正文列每日 30 mg 元素鋅與硒酵母 200 μg 硒，對照無營養補充或安慰劑。",
+      "next_step": "未辨明硒化合物，查各組主要終點與劑量基準，不能替代單一硒成分。",
+      "response_sha256": "f6927b4638856cffe68c1fd565c6f0b572cbecfe4f2697311f3e837962939dd2",
+      "observed": "2027-01-01T15:49:43.914353+00:00",
+      "access": "preview"
+    },
+    "10102147": {
+      "searches": [
+        "t09-vitd"
+      ],
+      "basis": "摘要的鋅為 acetate，另有維生素 A 和各組固定的維生素 C，分期更換鋅劑量。",
+      "next_step": "核實是否二水合物、兩期間分母與交互項，不轉給葡萄糖酸鋅。",
+      "response_sha256": "caaedae9b18d9893b5d8e664b853defe5d4a6d00d5e4bcce03a21b6c3a17ab56",
+      "observed": "2027-01-01T15:49:55.759161+00:00",
+      "access": "unavailable"
+    },
+    "23661841": {
+      "searches": [
+        "t09-zinc2",
+        "t09-zform",
+        "t09-zreg"
+      ],
+      "basis": "加用葡萄糖酸鋅對硫酸亞鐵背景的血色素變化，限初期鐵儲存不足者。",
+      "next_step": "核各亞組樣本及比較，不能推算吸收量或協同效果。",
+      "response_sha256": "12f3f3de03a8ad394e0d00f1e676a9bda424354b539714fca7cd30fb21e6a244",
+      "observed": "2027-01-01T15:50:48.555717+00:00",
+      "access": "unavailable"
+    },
+    "8524578": {
+      "searches": [
+        "t09-pil"
+      ],
+      "basis": "12 人，tropicamide 後 30 分鐘分別用 pilocarpine HCl 或 thymoxamine HCl，另有對照。摘要於 250 字截斷。",
+      "next_step": "查 DOI 10.1046/j.1475-1313.1995.9500076p.x 原文，核兩濃度的結果及色素差異，不能用給縮瞳劑前結果估算其作用。",
+      "response_sha256": "480c1311f814781ab90a01780429c581472eb2eaafc14dc68199125761a828aa",
+      "observed": "2027-01-01T15:51:13.517072+00:00",
+      "access": "unavailable"
+    }
+  }
+}

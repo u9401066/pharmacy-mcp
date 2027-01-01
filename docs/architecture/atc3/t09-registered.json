@@ -1,0 +1,51 @@
+{
+  "tag": "t09",
+  "nct": "NCT04641195",
+  "receipt": "t09-nct",
+  "protocol": "36038172",
+  "result": "37560461",
+  "registry_sha256": "2e2b67444baf9ee443c0a8196fa06dc030ffe56740a966a8b254316c06a63ef3",
+  "interventions": {
+    "Placebo- Placebo": [
+      "Other: Placebo"
+    ],
+    "Vitamin D- Placebo": [
+      "Dietary Supplement: Vitamin D3 (cholecalciferol)"
+    ],
+    "Placebo-Zinc": [
+      "Dietary Supplement: Zinc (zinc gluconate)"
+    ],
+    "Vitamin D- Zinc": [
+      "Dietary Supplement: Zinc (zinc gluconate) & Vitamin D (cholecalciferol)"
+    ]
+  },
+  "randomized": {
+    "Placebo- Placebo": 43,
+    "Vitamin D- Placebo": 46,
+    "Placebo-Zinc": 48,
+    "Vitamin D- Zinc": 44
+  },
+  "reported": 181,
+  "analyzed": 132,
+  "endpoint": "time to symptom resolution, tables 2 and 3",
+  "basis": "研究計畫及登錄明列 zinc gluconate。結果論文列 vitamin D3 與 zinc，不能把 40 mg 逕解讀為元素鋅或已查驗批次。",
+  "next_step": "核對製劑標示、個別交互項估計和補充表 8、9。未見顯著交互作用不能推出等效。",
+  "scope": "registration_review_only",
+  "credit": false,
+  "clinical_transfer": false,
+  "inputs": {
+    "t09all-receipts.json": "43663d4369cdcbf3063bc87dc6dbd2eb9f2301d0456f3e23fa61cddd8adbfba4",
+    "t09all-preflight.json": "2d0768d07ad343f83df6dc024ca517bebe9f86234b462097e8144f6a8d218ea1"
+  },
+  "url": "https://clinicaltrials.gov/api/v2/studies/NCT04641195",
+  "observed": "2027-01-01T15:49:58.056967+00:00",
+  "registered": {
+    "count": 181,
+    "type": "ACTUAL"
+  },
+  "enrollment_check": "same_total_only",
+  "last_update": {
+    "date": "2022-09-19",
+    "type": "ACTUAL"
+  }
+}

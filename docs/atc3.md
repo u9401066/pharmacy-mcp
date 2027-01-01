@@ -3155,3 +3155,20 @@ PYTHONPATH=src python scripts/atc3_contraindications.py t07b .cache/atc3/pklabel
 ```
 
 [沿用清單](architecture/atc3/t08-carry.json)比較 t05b 至 t07b，移出八筆，另有[三筆新線索](architecture/atc3/t08-assays.json)。[判讀](architecture/atc3/t08-notes.json)保留 PMID 20655118 水環境、2592737 甲狀腺功能、2732119 離體比較的排除依據。[閱讀佇列](architecture/atc3/t08-screen.json)追蹤 11 個僅差一位的名稱及 14 篇文章，12 篇已讀，15481 暫緩，30809820 缺摘要。無新增可計分藥對，維持 306/459。
+
+## t09
+
+[30 次查詢中的 27 頁](architecture/atc3/t09all-receipts.json)共 1,142 筆，1,102 個 PMID，623 個重見。[三頁回傳不足](architecture/atc3/t09-incomplete.json)另存來源與下一步。[預查](architecture/atc3/t09all-preflight.json)對照前批 3,283 頁，重讀 418 頁。29804469 標示撤稿，不能用來補鋅和維生素 E 的缺口。
+
+[登錄號分組](architecture/atc3/t09-links.json)只看已核摘要的完整 NCT 編號。同一篇同一編號重複出現只保留一次。九個編號連到多篇，25 個僅一篇。七篇提到多個編號，五篇隔離，28 篇缺摘要。共用編號只提示可能有關，仍應逐一核對計畫、主要分析與次分析的受試者是否重疊。
+
+例見 [NCT04641195](https://clinicaltrials.gov/study/NCT04641195)。[研究計畫](https://pubmed.ncbi.nlm.nih.gov/36038172/)與[結果](https://pmc.ncbi.nlm.nih.gov/articles/PMC10407567/)的登錄號一致，兩篇均列於登錄文獻，可用[核對輸入](architecture/atc3/t09-link-plan.json)重播[登錄比對](architecture/atc3/t09-registered.json)。計畫與登錄列 zinc gluconate，論文結果列 zinc，40 mg 的標示基準待查。研究目標 700 人，實際 181 人，合用 44、單用 D₃ 46、單用鋅 48、安慰劑 43 人。期末有資料 156 人，表二與表三主要終點各 132 人。登錄收案數只能核總數。論文的分組與各終點仍須看原表。
+
+[六筆取文判讀](architecture/atc3/t09-access.json)包含 pilocarpine HCl 的 8524578。摘要在報告縮瞳劑效果前截斷，原文未取得。另見 39351495 的硒酵母未確認單一硒化合物，10102147 的醋酸鋅不能轉給葡萄糖酸鋅。分組與取文不增加涵蓋率。
+
+本機需有對應的 PubMed 收件與登錄回應。省略最後的 `--plan` 及其參數可只列跨篇候選。收件變更、藥名或分組不符就停止。
+
+```sh
+d=docs/architecture/atc3
+PYTHONPATH=src python scripts/atc3_registration_links.py .cache/atc3 "$d/t09all-receipts.json" "$d/t09all-preflight.json" --plan "$d/t09-link-plan.json"
+```

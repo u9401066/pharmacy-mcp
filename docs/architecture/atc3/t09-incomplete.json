@@ -1,0 +1,38 @@
+[
+  {
+    "id": "t09-per",
+    "name": "t09-per",
+    "q": "(permethrin[tiab]) AND (placebo[tiab] OR topical[tiab] OR combination[tiab] OR combined[tiab] OR add-on[tiab] OR monotherapy[tiab] OR effect-of[tiab] OR adjunct*[tiab] OR efficacy[tiab] OR oral[tiab]) AND (patient*[tiab] OR adult*[tiab] OR crossover[tiab] OR placebo[tiab] OR randomized[tiab] OR randomised[tiab] OR double-blind[tiab] OR trials[tiab] OR volunteer*[tiab] OR subject*[tiab] OR humans[tiab] OR men[tiab] OR women[tiab] OR children[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+    "engine": "sdk",
+    "limit": 55,
+    "returned": 54,
+    "total": 491,
+    "sha256": "b8284e75ade1fbb21005cdf1b54be11aec59a565a252512f0506f509a5550d0f",
+    "reason": "incomplete_page",
+    "next_step": "按臨床終點細分後另存新收件。"
+  },
+  {
+    "id": "t09-pen",
+    "name": "t09-pen",
+    "q": "(d-penicillamine[tiab] OR penicillamine[tiab] OR cuprimine[tiab]) AND (ferrous-sulphate[tiab] OR ferrous-sulfate[tiab] OR zinc[tiab] OR iron[tiab] OR antacid*[tiab] OR aluminium[tiab] OR aluminum[tiab] OR pyridoxine[tiab] OR copper[tiab] OR absorption[tiab]) AND (patient*[tiab] OR adult*[tiab] OR crossover[tiab] OR placebo[tiab] OR randomized[tiab] OR randomised[tiab] OR double-blind[tiab] OR trials[tiab] OR volunteer*[tiab] OR subject*[tiab] OR humans[tiab] OR men[tiab] OR women[tiab] OR children[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+    "engine": "sdk",
+    "limit": 55,
+    "returned": 54,
+    "total": 578,
+    "sha256": "22d726c855a642056deec5719fef25812857186cd07d22f779bb70b139ff7330",
+    "reason": "incomplete_page",
+    "next_step": "按臨床終點細分後另存新收件。"
+  },
+  {
+    "id": "t09-tini2",
+    "name": "t09-tini2",
+    "q": "(tinidazole[tiab]) AND (warfarin[tiab] OR phenobarbital[tiab] OR rifampicin[tiab] OR phenytoin[tiab] OR chloroquine[tiab] OR albendazole[tiab] OR doxycycline[tiab] OR ciprofloxacin[tiab] OR metronidazole[tiab] OR norfloxacin[tiab] OR amoxicillin[tiab] OR ketoconazole[tiab] OR clarithromycin[tiab] OR omeprazole[tiab]) AND (patient*[tiab] OR adult*[tiab] OR crossover[tiab] OR placebo[tiab] OR randomized[tiab] OR randomised[tiab] OR double-blind[tiab] OR trials[tiab] OR volunteer*[tiab] OR subject*[tiab] OR humans[tiab] OR men[tiab] OR women[tiab] OR children[tiab]) NOT (review[pt] OR meta-analysis[pt] OR (animals[mh] NOT humans[mh]))",
+    "engine": "sdk",
+    "limit": 55,
+    "returned": 54,
+    "total": 494,
+    "sha256": "07e1c0c3a9ccb6b16ddf5858e2b7aa617b05cafbd2803ee877981a45a7b12ee3",
+    "reason": "incomplete_page",
+    "next_step": "按臨床終點細分後另存新收件。"
+  }
+]

@@ -28,6 +28,8 @@ If an interaction returns `role_scope=endpoint_only`, read the direction alongsi
 
 Query `pasireotide` with `metformin` to compare [the published glucose response with FDA Table 21](docs/atc3.md#s62b). Use `lookup AB47003221` to separate IV chemotherapy from bladder instillation.
 
+[Link a protocol to its results by trial ID](docs/atc3.md#t09). For NCT04641195, 181 participants were randomized, 156 provided endline data and 132 entered the primary outcome analysis. Count each trial once.
+
 [Replay 244 Taiwan contraindication sections](docs/atc3.md#t08). Review each mention in context. Three describe allergy history and one needs route clarification. Only the previously verified AC40042100 warning is served from this review.
 
 [Check section 4 when section 7 is empty](docs/atc3.md#t07b). Taiwan product AC40042100 lists warfarin under contraindications. Query `coq10` with `l-carnitine` to see two four-arm trials and their separate denominators.
