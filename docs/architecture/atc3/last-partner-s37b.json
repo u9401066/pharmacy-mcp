@@ -1,0 +1,132 @@
+{
+  "inputs": [
+    "5b355f1d6ed37f3a780c71b4fb3105a6fd4570ea648aaee2cefa5ae549facd7e",
+    "deceef83d227c77f6bd00d57167e30d779da32fa9b6fdabe75329063ffcc92e5",
+    "16413f4cd6ff64fe571950b2e19c4a16dfacb490717fa2437ce9bcd0b0328c62"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s37-follow-atom": [
+          "29573648"
+        ]
+      },
+      "reason": "物質使用障礙治療成效無法建立指定鹽型的交互作用。",
+      "next_step": "追原試驗調劑規格，保留 NCT00223691 與 HFBL 的停止條件。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s37-follow-clotr": [
+          "29991575"
+        ]
+      },
+      "reason": "酵素層級的比較不能當作新的人體合用組。",
+      "next_step": "查其他受質的全身暴露或有對照的局部反應。",
+      "added": []
+    },
+    "INSULIN ASPART": {
+      "searches": {
+        "s37-follow-aspart": [
+          "34580055"
+        ]
+      },
+      "reason": "pramlintide 組與對照組的給藥系統及餐點輸入不同，無法分離設定及藥物效應。",
+      "next_step": "追相同給藥系統與餐點演算法下的直接藥動比較。",
+      "added": []
+    },
+    "INSULIN GLARGINE": {
+      "searches": {
+        "s37-follow-glargine": [
+          "31050109",
+          "29473704"
+        ]
+      },
+      "reason": "lixisenatide 已收。exenatide 是調整胰島素基礎上的加藥試驗，不作直接比較。",
+      "next_step": "追固定基線的激發、吸收及血糖鉗夾結果。",
+      "added": []
+    },
+    "NEOMYCIN (SULFATE)": {
+      "searches": {
+        "s37-follow-neomycin": [
+          "7094972"
+        ]
+      },
+      "reason": "D-thyroxine 的加藥前後脂質變化不能分離兩藥作用。",
+      "next_step": "追藥物吸收與排泄，不以同組血脂變化補值。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s37-follow-nosca": [
+          "527635",
+          "3885387"
+        ]
+      },
+      "reason": "酸誘咳僅列其他藥對安慰劑的差異，另一試驗為止咳藥交叉比較。",
+      "next_step": "查激發各臂未合併數值。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s37-follow-prami": [
+          "16401653",
+          "16802163"
+        ]
+      },
+      "reason": "兩篇都有合用臂，摘要未分列直接對照，modafinil 研究的全文服務再次回傳存取通知。",
+      "next_step": "查原表交互項及各組清醒度。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s37-follow-risdi": [
+          "34347881"
+        ]
+      },
+      "reason": "模型外推不能代替同一母群中直接觀察。",
+      "next_step": "查外推所依據的直接受質臨床研究。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s37-follow-silo": [
+          "25261033"
+        ]
+      },
+      "reason": "與 tadalafil 的組織試驗不能增加另一名人體夥伴。",
+      "next_step": "核實眼用藥物及分組的瞳孔反應。",
+      "added": []
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "searches": {
+        "s37-follow-trazo": [
+          "1977931"
+        ]
+      },
+      "reason": "人類組以不同療法比較，α 致效劑逆轉為動物試驗。",
+      "next_step": "追明列鹽型及逆轉藥名的人體比較。",
+      "added": []
+    },
+    "TORSEMIDE": {
+      "searches": {
+        "s37-follow-tora": [
+          "25636696"
+        ]
+      },
+      "reason": "empagliflozin 已收，兩種利尿劑分別比較。",
+      "next_step": "追其他利尿劑或抑制劑及基線鈉攝取。",
+      "added": []
+    },
+    "TRICHLORMETHIAZIDE": {
+      "searches": {
+        "s37-follow-thiazide": [
+          "8338977"
+        ]
+      },
+      "reason": "已列 calcitriol，不以同一受質重複計算。",
+      "next_step": "追不同電解質補充的直接尿液測值。",
+      "added": []
+    }
+  }
+}

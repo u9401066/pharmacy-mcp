@@ -1,0 +1,203 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s37",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s37-carn-val": {
+      "query": "(L-carnitine[ti] OR levocarnitine[ti]) AND (valproic-acid[tiab] OR valproate[tiab] OR divalproex[tiab] OR VPA[tiab]) AND (randomized[tiab] OR placebo[tiab] OR cross-over[tiab] OR crossover[tiab] OR patients[tiab] OR volunteers[tiab] OR subjects[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 35,
+      "pmids": [
+        "28833236",
+        "15730349",
+        "34763268",
+        "29232283",
+        "20098226",
+        "8232957",
+        "41609368",
+        "22294053",
+        "34371461",
+        "2107456",
+        "20808854",
+        "21754985",
+        "15915405",
+        "11376200",
+        "9258962",
+        "8681902",
+        "9821988",
+        "18375641"
+      ],
+      "total": 18,
+      "warnings": []
+    },
+    "s37-carn-insulin": {
+      "query": "(L-carnitine[tiab] OR levocarnitine[tiab]) AND (hyperinsulinemia[tiab] OR hyperinsulinaemia[tiab] OR insulin-infusion[tiab] OR hyperinsulinemic[tiab] OR hyperinsulinaemic[tiab] OR glucose-clamp[tiab] OR insulin-clamp[tiab] OR euglycaemic[tiab] OR euglycemic[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 35,
+      "pmids": [
+        "40019115",
+        "26554714",
+        "16984983",
+        "18045815",
+        "33464721",
+        "32976523",
+        "31676389",
+        "18714152",
+        "19620516",
+        "23725973",
+        "16368715",
+        "17047160",
+        "9439542",
+        "24407920",
+        "10067662",
+        "10877193",
+        "3890131",
+        "3059823",
+        "36806708",
+        "26190559",
+        "41693194",
+        "17138832",
+        "39205396",
+        "31294953",
+        "21753065",
+        "29875472",
+        "41026176",
+        "21545677",
+        "20923481",
+        "2678305"
+      ],
+      "total": 30,
+      "warnings": []
+    },
+    "s37-carn-thyroid": {
+      "query": "(L-carnitine[ti] OR levocarnitine[ti]) AND (thyroid-hormone[tiab] OR levothyroxine[tiab] OR thyroxine[tiab] OR TSH-suppressive[tiab] OR thyrotoxicosis[tiab] OR triiodothyronine[tiab] OR L-thyroxine[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 35,
+      "pmids": [
+        "40871722",
+        "27432821",
+        "11502782",
+        "38505756",
+        "3890131",
+        "18508344",
+        "27580863",
+        "25079466"
+      ],
+      "total": 8,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "9258962": {
+      "pmid": "9258962",
+      "title": "Diet- and valproate-induced transient hyperammonemia: effect of L-carnitine.",
+      "year": "1997",
+      "doi": "10.1016/s0887-8994(97)00026-x",
+      "abstract_sha256": "a14565cce2ef20692e7c5476f2cc679d4e0a7c7fab888e256f342c49576a0c69"
+    },
+    "17047160": {
+      "pmid": "17047160",
+      "title": "A threshold exists for the stimulatory effect of insulin on plasma L-carnitine clearance in humans.",
+      "year": "2007",
+      "doi": "10.1152/ajpendo.00508.2006",
+      "abstract_sha256": "0b6aa87403474ae8dc910c5874521315cbc29d4a92bcb953ffec14b3544d004c"
+    },
+    "11502782": {
+      "pmid": "11502782",
+      "title": "Usefulness of L-carnitine, a naturally occurring peripheral antagonist of thyroid hormone action, in iatrogenic hyperthyroidism: a randomized, double-blind, placebo-controlled clinical trial.",
+      "year": "2001",
+      "doi": "10.1210/jcem.86.8.7747",
+      "abstract_sha256": "0f903c4f6d07ca12deb6bdb941ca2da261b0aaa5cca57bcba156d143fb8f6b73"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "l-carnitine",
+        "valproate"
+      ],
+      "searches": [
+        "s37-carn-val"
+      ],
+      "findings": [
+        {
+          "pmid": "9258962",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "postprandial ammonia response on valproate and trough concentrations",
+          "direction": "mixed",
+          "observation": "11 位使用 valproate 的癲癇兒童，標準 45 g 蛋白質餐。補充 L-carnitine 每日 50 mg/kg 七日前後，相對各期空腹值，餐後兩小時靜脈氨濃度上升 86% 與 38%，四小時均趨近基線。valproate 谷濃度未見顯著變化。無平行安慰劑組，不推論防止肝毒性。",
+          "pathways": [],
+          "measurements": {
+            "n": 11.0,
+            "protein_g": 45.0,
+            "mg_per_kg_day": 50.0,
+            "days": 7.0,
+            "ammonia_before_rise_pct": 86.0,
+            "ammonia_after_rise_pct": 38.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "insulin",
+        "l-carnitine"
+      ],
+      "searches": [
+        "s37-carn-insulin"
+      ],
+      "findings": [
+        {
+          "pmid": "17047160",
+          "design": "human_pk_pd",
+          "relation": "primary_source",
+          "endpoint": "end-infusion plasma total carnitine by insulin clamp",
+          "direction": "decreased",
+          "observation": "8 位男性四次隨機六小時正常血糖鉗夾試驗，合併五小時靜脈 L-carnitine。四組穩態胰島素平均 10.1、48.8、88.9、173.9 mU/L。總肉鹼均逾 450 μmol/L，兩個較高鉗夾組輸注末血漿總肉鹼低於兩個較低組。作者解讀為骨骼肌蓄積。未指定胰島素成分型別，不對應特定胰島素製劑或口服咀嚼錠。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "visits": 4.0,
+            "clamp_h": 6.0,
+            "infusion_h": 5.0,
+            "insulin_low_mU_l": 10.1,
+            "insulin_high_mU_l": 173.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "l-carnitine",
+        "levothyroxine"
+      ],
+      "searches": [
+        "s37-carn-thyroid"
+      ],
+      "findings": [
+        {
+          "pmid": "11502782",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "symptoms during fixed TSH-suppressive L-T4 with alternating placebo and L-carnitine",
+          "direction": "mixed",
+          "observation": "固定抑制 TSH 的 L-T4 治療女性 50 人，隨機雙盲五組各 10 人共六個月。口服 L-carnitine 每日 2 或 4 g，分前四個月或中間兩個月。相較安慰劑期，補充期多項症狀與敏感生化指標趨穩或改善，osteocalcin 及尿 OH-proline 例外。作者提出周邊拮抗，不能推論改變吸收、普遍安全或甲狀腺疾病治療成效。",
+          "pathways": [],
+          "measurements": {
+            "n": 50.0,
+            "groups": 5.0,
+            "per_group": 10.0,
+            "months": 6.0,
+            "low_g_day": 2.0,
+            "high_g_day": 4.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

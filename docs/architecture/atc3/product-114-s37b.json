@@ -1,0 +1,64 @@
+{
+  "patch_sha256": "deceef83d227c77f6bd00d57167e30d779da32fa9b6fdabe75329063ffcc92e5",
+  "snapshot": "21331382c7deeb9db26ebe1d795d0ff1deff7cff4562e072b435e70e5c145fc4",
+  "records": {
+    "A16A-1": {
+      "name": "CARNITINE L-",
+      "code": "VC00006100",
+      "ingredient": "CARNITINE L- 1 GM",
+      "form": "咀嚼錠",
+      "identity": "review",
+      "permit": "衛署罕藥輸字第000006號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "A16A-1",
+        "code": "VC00006100",
+        "permit": "衛署罕藥輸字第000006號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署罕藥輸字第000006號",
+        "observed": "2027-01-01T03:46:28.056270+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "5d5dfcf4b07c64a6feeb4175329c68233ca6e3c7f9edaaf46d385e1c284bd42b"
+      }
+    },
+    "H03A-1": {
+      "name": "LEVOTHYROXINE",
+      "code": "BC25533100",
+      "ingredient": "LEVOTHYROXINE SODIUM .05 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第025533號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025533號",
+          "sha256": "46aeb2abbd434119d01306933313185b3e2fed4af009562dc59cba147a424d4a",
+          "observed": "2026-12-31T15:12:54.883058+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC025533%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "ciprofloxacin",
+              "propylthiouracil",
+              "rifampin"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "5db1a7a9f13ebd14e6aadc08215a53d1a5a0b9fd66f695acb9971a322b4b3ef0",
+            "3": "e17e6fa148f19047836c303f9d77d2b369d4610d5c394cae46a613d7394a4fd4",
+            "7": "7e7bbc83334ef57905c1773f750bdc73f1ff49e2b5eefb0219d50fc10798efbc",
+            "11": "6b15799b3d93d84dcdc31cba1100d7f21067584afec2b0fd21b4b89718d1f5de"
+          },
+          "hits": [
+            "ciprofloxacin",
+            "propylthiouracil",
+            "rifampin"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -917,10 +917,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s36b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s37b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 1061 and result["counts"] == {"endpoint": 8, "signal": 39}
+    assert result["pairs"] == 1064 and result["counts"] == {"endpoint": 8, "signal": 39}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2988,3 +2988,24 @@ async def test_trial_alias_does_not_identify_the_dispensed_drug():
         json.loads(doc)["documents"]["NDA021411"]["application"]["sha256"]
         == record["application"]["sha256"]
     )
+
+
+@pytest.mark.asyncio
+async def test_l_carnitine_bound_spelling_and_endpoint_limits():
+    h = PharmacyHarness()
+    for partner, pmids, warning in (
+        ("insulin", {"17047160"}, "血漿總肉鹼"),
+        ("valproate", {"9258962", "8232957"}, "脂肪酸氧化"),
+        ("levothyroxine", {"11502782"}, "抑制 TSH"),
+    ):
+        r = await h.query(
+            "carnitine l-", intent="interaction", context={"partner": partner}
+        )
+        page = r.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == pmids
+        assert page["counts"]["claims"] == 1
+        assert any(warning in w for w in r.warnings)
+        assert any("藥證成分" in w for w in r.warnings)
+    assert not lookup("carnitine l-", partner="insulin aspart")["research"]
+    for name in ("acetyl-l-carnitine", "carnitine", "propionyl-l-carnitine"):
+        assert not lookup(name, partner="insulin")["research"]

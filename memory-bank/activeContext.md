@@ -16,7 +16,9 @@ A10B 與 C01A 新增 12 對。併用 acarbose 和 digoxin 保留兩篇研究，�
 已完成主名單及補充清單的檢索。收件 .cache/atc3 下 pub 與 hits，選測設 PHARMACY_ATC3_CAPTURE_DIR。以 20261231-glycemia-review 為本輪快照。17 個二輪空結果已逐項追查。下一步依每席 evidence.next 核對製劑、途徑及原文。
 已保存 18 份仿單收件於 .cache/atc3/labels，依 insert-review-114.json 的 SHA-256 核對，勿使用未拆分的 R05D-3.raw。先核對 25 項代表品項警示及 19 類排名差異。次批查三個正價情境新名稱及有 1–2 位直接研究夥伴的成分。
 
-最新圖譜 20270101-s36b，證據 2027.1.1.15。由 .cache/atc3/s36bresult.json、s36baudit.json 和產品 s36b 接續。254/459，距 414 差 160。用 intake --through 20270101-s36b --study-details。下一輪[十二項清單](../docs/architecture/atc3/last-partner-s36b.json)先追 PMID 16401653 合用臂 ANOVA、肝腎排泄與定量試驗表。[hCG](../docs/atc3.md#s36b) 的三對不同條件及 NCT00223691 實際產品均未解。B015458221 已註銷，不移除原席次。重播須保留 s36-NCT00223691.json、s36-021411s046lbl.pdf、agency35 及 review/full-30571543.json。
+最新圖譜 20270101-s37b，證據 2027.1.1.16。接續 .cache/atc3/s37bresult.json、s37baudit.json、產品 s37b。255/459，距 414 差 159。用 intake --through 20270101-s37b --study-details，沿用 --split-reviewed --challenges。先查[十二項清單](../docs/architecture/atc3/last-partner-s37b.json)中的新夥伴，重用已有 PMID。[全文收據](../docs/architecture/atc3/s37-access.json)兩篇均未讀到原表。保留 review/s37-*、s37retry-fail.jsonl。VC00006100 逾時，M01C-1 未見仿單連結，PMID 6831825 仍缺 D 型及制酸劑成分確認。未以模型補缺。
+
+前期圖譜 20270101-s36b，證據 2027.1.1.15。由 .cache/atc3/s36bresult.json、s36baudit.json 和產品 s36b 接續。254/459，距 414 差 160。用 intake --through 20270101-s36b --study-details。下一輪[十二項清單](../docs/architecture/atc3/last-partner-s36b.json)先追 PMID 16401653 合用臂 ANOVA、肝腎排泄與定量試驗表。[hCG](../docs/atc3.md#s36b) 的三對不同條件及 NCT00223691 實際產品均未解。B015458221 已註銷，不移除原席次。重播須保留 s36-NCT00223691.json、s36-021411s046lbl.pdf、agency35 及 review/full-30571543.json。
 
 前期圖譜 20270101-s35b，證據 2027.1.1.14。由 .cache/atc3/s35bresult.json、s35baudit.json 與產品 s35b 接續。253/459，距 414 差 161 席。用 intake --through 20270101-s35b --study-details。新增一篇五對，獨立附上同批 conditions。見[十三項回查](../docs/architecture/atc3/last-partner-s35b.json)與[激發候選](../docs/atc3.md#s35b)。先排除分期用藥、體外研究和無法分組的同句提及。HFBL、KMD-307-UK、原始 imatinib AUC 差異未解。
 

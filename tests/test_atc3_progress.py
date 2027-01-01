@@ -204,6 +204,7 @@ def test_pk_delta_replays_and_refuses_denominator_drift():
         ("s34", ("s34", "s34b"), 78, 13),
         ("s35", ("s35b",), 22, 1),
         ("s36", ("s36", "s36b"), 41, 15),
+        ("s37", ("s37", "s37b"), 30, 4),
     ],
 )
 def test_batch_receipts_and_optional_abstract_replay(tag, batches, count, n_papers):
@@ -1547,3 +1548,29 @@ def test_s36_hormone_stimulation_does_not_count_discrepancies():
             and p["active_ingredients"][0]["strength"].startswith("EQ 18MG BASE")
             for p in nda["products"]
         )
+
+
+def test_s37_carnitine_replay_counts_partners_not_endpoints():
+    patch = READ(ROOT / "progress-114-s37b.json")
+    counts = patch["counts"]
+    assert counts["seats"]["after"] == {"at_least_1": 278, "at_least_3": 255}
+    assert counts["seats"]["field_match_and_3"] == 161
+    assert counts["names"]["after"]["at_least_3"] == 234
+    assert patch["evidence"]["CARNITINE L-"]["after"] == {
+        "insulin": ["17047160"],
+        "valproate": ["9258962"],
+        "levothyroxine": ["11502782"],
+    }
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cli = runpy.run_path(str(REPO / "scripts/ddi_update.py"))
+        assert cli["replay_intake"](
+            Path(base) / "hits",
+            READ(ROOT / "s37-intake.json"),
+            READ(ROOT / "s37-receipts.json"),
+        ) == {
+            "ready": 30,
+            "zero_hits": 0,
+            "excluded": 1,
+            "replaced": 1,
+            "prior_pmids": 14,
+        }

@@ -142,6 +142,19 @@ REGISTRY_NAMES: list[tuple[str, dict[str, str], dict[str, tuple[str, str, str]]]
         },
         {"A09A-1": ("BC27421100", "衛部藥輸字第027421號", "腸溶微粒膠囊劑")},
     ),
+    (
+        "20270101-s37",
+        {
+            "basis": "registry_spelling",
+            "term": "carnitine l-",
+            "registered": "L-CARNITINE INNER SALT",
+            "target": "l-carnitine",
+            "pmid": "9258962",
+            "abstract_sha256": "a14565cce2ef20692e7c5476f2cc679d4e0a7c7fab888e256f342c49576a0c69",
+            "identity_sha256": "0dd5dbe3708e64c69093a6919754ce946d3ea1020e77f497ce970fa919bd62bb",
+        },
+        {"A16A-1": ("VC00006100", "衛署罕藥輸字第000006號", "咀嚼錠")},
+    ),
 ]
 
 

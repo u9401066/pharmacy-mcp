@@ -197,6 +197,18 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
         warnings.append(
             "限 hCG 激發研究。基礎濃度、峰值、積分及時點反應分開，不代表生殖療效，亦不證明歷史品項仍有供應。"
         )
+    if pmids & {"9258962", "8232957"}:
+        warnings.append(
+            "餐後血氨、谷濃度和脂肪酸氧化分屬不同終點，不能推論預防肝毒性。"
+        )
+    if "17047160" in pmids:
+        warnings.append(
+            "限靜脈鉗夾試驗的血漿總肉鹼，不能外推肌肉濃度、特定胰島素製劑或口服咀嚼錠。"
+        )
+    if "11502782" in pmids:
+        warnings.append(
+            "限固定抑制 TSH 劑量下的症狀及生化指標，未證實吸收改變或普遍安全。"
+        )
     if "4079381" in pmids:
         warnings.append("用藥前後組內顯著性不同，不能推定組間變化顯著。")
     if "11511790" in pmids:

@@ -1,0 +1,116 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s37b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s37-carn-val": {
+      "query": "(L-carnitine[ti] OR levocarnitine[ti]) AND (valproic-acid[tiab] OR valproate[tiab] OR divalproex[tiab] OR VPA[tiab]) AND (randomized[tiab] OR placebo[tiab] OR cross-over[tiab] OR crossover[tiab] OR patients[tiab] OR volunteers[tiab] OR subjects[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 35,
+      "pmids": [
+        "28833236",
+        "15730349",
+        "34763268",
+        "29232283",
+        "20098226",
+        "8232957",
+        "41609368",
+        "22294053",
+        "34371461",
+        "2107456",
+        "20808854",
+        "21754985",
+        "15915405",
+        "11376200",
+        "9258962",
+        "8681902",
+        "9821988",
+        "18375641"
+      ],
+      "total": 18,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "8232957": {
+      "pmid": "8232957",
+      "title": "Impaired fatty acid oxidation in children on valproic acid and the effect of L-carnitine.",
+      "year": "1993",
+      "doi": "10.1212/wnl.43.11.2362",
+      "abstract_sha256": "67711c5e3ef5612b1d84a2fec2b5c220a2a090d9d800d1b30f52b2faf152360e"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "l-carnitine",
+        "valproate"
+      ],
+      "searches": [
+        "s37-carn-val"
+      ],
+      "findings": [
+        {
+          "pmid": "8232957",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "fatty-acid oxidation and acyl-to-free carnitine ratios on valproic acid",
+          "direction": "mixed",
+          "observation": "12 人年齡 3 至 19 歲，多數單用 valproic acid。口服 L-carnitine 每日 50 mg/kg 一個月後，原先比值升高的 5 人醯基與游離肉鹼比值恢復正常，尿中二羧酸及醯基甘胺酸等異常未矯正。此為不同代謝終點，不與餐後氨濃度合併。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "high_ratio_n": 5.0,
+            "mg_per_kg_day": 50.0,
+            "months": 1.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "l-carnitine",
+        "valproate"
+      ],
+      "pmid": "9258962",
+      "endpoint": "postprandial ammonia response on valproate and trough concentrations",
+      "locator": "abstract",
+      "source_sha256": "a14565cce2ef20692e7c5476f2cc679d4e0a7c7fab888e256f342c49576a0c69",
+      "index_drug": "valproate",
+      "measured_entity": "physiologic_response",
+      "population": "服用 valproate 的癲癇兒童 11 人",
+      "limits": "限 45 g 蛋白質餐後兩小時及四小時氨濃度與谷濃度，不能外推肝毒性。"
+    },
+    {
+      "pair": [
+        "insulin",
+        "l-carnitine"
+      ],
+      "pmid": "17047160",
+      "endpoint": "end-infusion plasma total carnitine by insulin clamp",
+      "locator": "abstract",
+      "source_sha256": "0b6aa87403474ae8dc910c5874521315cbc29d4a92bcb953ffec14b3544d004c",
+      "index_drug": "l-carnitine",
+      "measured_entity": "physiologic_response",
+      "population": "8 位健康男性四次正常血糖鉗夾",
+      "limits": "血漿總肉鹼非骨骼肌濃度，實驗性靜脈輸注不同於口服咀嚼錠。未明示胰島素製劑。"
+    },
+    {
+      "pair": [
+        "l-carnitine",
+        "levothyroxine"
+      ],
+      "pmid": "11502782",
+      "endpoint": "symptoms during fixed TSH-suppressive L-T4 with alternating placebo and L-carnitine",
+      "locator": "abstract",
+      "source_sha256": "0f903c4f6d07ca12deb6bdb941ca2da261b0aaa5cca57bcba156d143fb8f6b73",
+      "index_drug": "levothyroxine",
+      "measured_entity": "physiologic_response",
+      "population": "固定抑制 TSH 的 L-T4 治療女性 50 人",
+      "limits": "分開症狀及敏感生化指標，未測藥物吸收。"
+    }
+  ]
+}

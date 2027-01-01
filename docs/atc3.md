@@ -1375,3 +1375,21 @@ python scripts/atc3_triage.py "$a/progress-114-s35b.json" .cache/atc3 .cache/atc
 [41 組檢索](architecture/atc3/s36-receipts.json)共 1,195 筆、1,127 個 PMID，[兩項警告](architecture/atc3/s36-intake.json)已保留替代檢索。[跨批](architecture/atc3/sweep-114-s36b.json)共 1,972 組，16,118 個 PMID 中 225 個版本差異隔離。[205 席待查](architecture/atc3/triage-114-s36b.json)，含[十二個差一位的名稱](architecture/atc3/last-partner-s36b.json)。使用 `python scripts/atc3_product_evidence.py study-delta --batch s36b` 重播變動。依上批指令改用 s36 收件、s36b 進度，並在跨批收據末尾加 s36。
 
 [後續處理清單](architecture/audits/ddi-20270101-actions-s36b.json)保留 8 組指定終點缺口。未解訊號由 36 增至 39 組，三個新增項目均為 hCG 激發差異，未刪除舊項。
+
+<a id="s37b"></a>
+
+## s37b 肉鹼的三種研究條件
+
+[固定分母](architecture/atc3/progress-114-s37b.json)從 254 增至 255/459（55.6%），距 414 差 159。至少一個夥伴由 277 增至 278 席，至少三個夥伴由 233 增至 234/436 個名稱。登記欄位一致且滿三位維持 161 席，高風險 10/10。[新增三對、四篇](architecture/audits/ddi-20270101-s37b.json)，累計 1,064 對、975 篇。[未解清單](architecture/audits/ddi-20270101-actions-s37b.json)保留 8 組指定終點缺口、39 組未解訊號。
+
+以 `CARNITINE L-` 作為查詢詞，使用 `intent="interaction"` 和 `context={"partner":"insulin"}`，再依下表替換夥伴。代表品項 VC00006100 登記 L-CARNITINE INNER SALT，綁定凍結品項與研究標題作名稱對照。[仿單逾時](architecture/atc3/insert-retry-s37b.json)，[產品紀錄](architecture/atc3/product-114-s37b-review.json)仍待核。達標席次共 201 份收件，53 席共 58 個網址逾時，另有一席無連結。
+
+| 夥伴 | 原始研究及限制 |
+|---|---|
+| valproate | [11 名兒童](https://pubmed.ncbi.nlm.nih.gov/9258962/)補充七天前後，45 g 蛋白質餐後兩小時血氨較各期基線上升 86% 和 38%，谷濃度未見顯著變化。[另 12 人](https://pubmed.ncbi.nlm.nih.gov/8232957/)補充一個月後，部分代謝異常持續。兩篇只計一名夥伴，不能推論預防肝毒性。 |
+| insulin | [8 人四次鉗夾](https://pubmed.ncbi.nlm.nih.gov/17047160/)，兩個較高胰島素組靜脈輸注末的血漿總肉鹼較低。肌肉蓄積屬作者解讀，未證實特定胰島素製劑或口服咀嚼錠。 |
+| levothyroxine | [50 人雙盲研究](https://pubmed.ncbi.nlm.nih.gov/11502782/)，固定抑制 TSH 劑量六個月。補充期多項症狀及敏感生化指標趨穩或改善，兩項骨代謝指標例外。不能推論改變吸收或普遍安全。 |
+
+[30 組檢索](architecture/atc3/s37-receipts.json)共 622 筆、617 個 PMID，[一組警告](architecture/atc3/s37-intake.json)有替代收據。[跨批](architecture/atc3/sweep-114-s37b.json)共 2,002 組，16,528 個 PMID 中隔離 225 個版本差異，留下 752 個閱讀候選。[204 席待查](architecture/atc3/triage-114-s37b.json)，含[十二個差一位的名稱](architecture/atc3/last-partner-s37b.json)。
+
+使用 `python scripts/atc3_product_evidence.py study-delta --batch s37b` 重播兩端產品變化。以 `python scripts/ddi_update.py replay-intake .cache/atc3/hits docs/architecture/atc3/s37-intake.json docs/architecture/atc3/s37-receipts.json` 重播本機收件。處理 PubMed Search MCP 回覆時用 `fulltext_receipt(path, pmid, detail=True)` 區分存取提示、缺章及僅有 PDF 指標。舊收據沿用原模式。[兩篇追查](architecture/atc3/s37-access.json)均未讀到原表。兩個 PDF 網址回傳 HTTP 200 的 HTML，不能作為可讀 PDF，暫停推算合用臂效果及白蛋白研究的 AUC 單位。

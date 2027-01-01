@@ -2071,3 +2071,68 @@ def test_s36_cancelled_ingredient_and_missing_label_do_not_establish_a_product()
     ]:
         item = notes["seats"][key]["route_screen"]["studies"][pid]
         assert item["route"] == route and item["status"] == "unknown"
+
+
+def test_s37_product_cannot_borrow_iv_or_other_oral_studies():
+    _, index, review = M["locations"]("s37b")
+    ledger = M["read"](M["ROOT"] / "insert-retry-s37b.json")
+    assert ledger["attempts"].keys() == {"A16A-1"}
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        raw = Path(cache).parent / "s37retry-fail.jsonl"
+        if raw.exists():
+            assert M["timeout_ledger"](raw, "s37b") == ledger
+        assert M["capture"](Path(cache), "s37b") == M["read"](index)
+    ix, notes = M["extend_review"](M["read"](review), batch="s37b")
+    assert len(notes["seats"]) == 255
+    assert ix["records"]["A16A-1"]["code"] == "VC00006100"
+    seat = notes["seats"]["A16A-1"]
+    assert not seat["pairs"] and seat["route"] == "pending"
+    assert seat["route_screen"]["studies"]["17047160"]["route"] == "intravenous"
+
+
+def test_s37_access_details_preserve_historical_preview_receipts(tmp_path):
+    import json
+
+    path = tmp_path / "response.json"
+    msg = "The Full Text of this article is available as a PDF (82.2 KB)."
+    body = {
+        "tool": "get_fulltext",
+        "identifiers": {"pmid": "1"},
+        "status": "complete",
+        "fulltext_available": True,
+        "content": "### Full Text\n\n" + msg,
+        "content_sections": [{"title": "Full Text", "content": msg}],
+    }
+    path.write_text(json.dumps(body))
+    receipt = M["fulltext_receipt"]
+    assert receipt(path, "1")["response"] == "preview_only"
+    assert receipt(path, "1", detail=True)["response"] == "pdf_pointer_only"
+    body["content"] += "\nFindings follow"
+    path.write_text(json.dumps(body))
+    assert receipt(path, "1", detail=True)["response"] == "preview_only"
+    body.update(content="", section_selection={"status": "not_found"})
+    path.write_text(json.dumps(body))
+    assert receipt(path, "1", detail=True)["response"] == "section_not_found"
+    with pytest.raises(ValueError, match="Wrong full text"):
+        receipt(path, "2", detail=True)
+    doc = M["read"](M["ROOT"] / "s37-access.json")
+    assert not doc["clinical_transfer"]
+    assert [r["response"] for r in doc["requests"]] == [
+        "access_notice",
+        "section_not_found",
+        "pdf_pointer_only",
+    ]
+    assert {r["response"] for r in doc["pdf_attempts"]} == {"html_only"}
+    if base := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        cache = Path(base) / "review"
+        for row in doc["requests"]:
+            pid = row["pmid"]
+            r = receipt(cache / f"s37-{row['request']}-{pid}.json", pid, detail=True)
+            assert r.items() <= row.items()
+        for prefix, row in zip(("s37-", "s37-pmc-"), doc["pdf_attempts"], strict=True):
+            raw = cache / (prefix + "11511790.pdf")
+            assert M["SHA"](raw) == row[
+                "sha256"
+            ] and raw.read_bytes().lstrip().lower().startswith(
+                (b"<!doctype html", b"<html")
+            )

@@ -1,0 +1,451 @@
+{
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "ready": {
+    "s37-dpen-metal": "88fe08dc2e249520f252b3e354fe6572cb4636dcd966176ce80b7a5404d08d5c",
+    "s37-dpen-chelate": "ff65ca24d1af7af61685ff0931051ae74fb969a69ede03216ed0c1e39036d1ca",
+    "s37-carn-thyroid": "49ac63524896d42d6fecef1e2fdc12d2f8f755870c4ba1f1cab61e773b31b14a",
+    "s37-carn-val": "05743cfc5562b4902fdb52916328cd902da82458144d3e95b0030b4259c1a621",
+    "s37-carn-insulin": "fbf107239c92a26eb0229758fc6fbbac91ab56d4734bd160e324ea72227f50b9",
+    "s37-carn-lipid": "41c035d7ac9faddb09777f3b02257eee2dad05e5842f6b62d4e07e7807a926ed",
+    "s37-carn-interf": "fc5877065e9b9e649084c4331d0095970b2662e660b382346ebfa5e79fd5da70",
+    "s37-carn-statin": "3001ef3fd8db59a01ac941e8f068a15081059b3716d46c2d36dd7e757626a88f",
+    "s37-carn-pk": "9ec871195f98ad3eda73c43b783b402d59271050a0ad4a57df4582f4558e7497",
+    "s37-albumin-drug": "c036a59159f95c7ecae2eb4c9042c450dd90bd4bbbad8645192c956af9116805",
+    "s37-albumin-rx": "6dee9b82671358eae27c3a8df03ca0abf0529b38e0fb2e043e4eab6bc2c75285",
+    "s37-albumin-ace": "de067a55bb688d289a2c56d1df87f1a3418f4e75c6ab39305431b4f5b317304f",
+    "s37-albumin-vaso": "80ed59cf72c1b0b0305a7ef887e6885dc8dc15570a87d06b0a90a583f4bcbce5",
+    "s37-griseo-sol": "d6a2d4c59835b224da95c62e0d4deafc9a6e44470ab38b87d230571af93e985c",
+    "s37-dant-muscle": "c8c973a5814387c532969334d9aa9e74b471cfc1ab8cea92ceb3cba5c071ae95",
+    "s37-thiamine-dose": "5880dcc0d86a7493b3bd04b831674d7b5b0418d5f3d09444d8ceaf8bac2aa295",
+    "s37-urea-skin": "445dc566067dcaa5add6b01155e2b2e9a8692b51936431a7fb69914fe1db2f6f",
+    "s37-carn-piv-redo": "990dccb547744e159985ad7c96bb4708c6cd885f91688925715831044bfc8b6c",
+    "s37-follow-atom": "9cd379fe0793044970c43f9177077d5300f494e6a6bf1c754b973fb3c8b79b2b",
+    "s37-follow-clotr": "4f8c7c299d1a493efd0a2f2d67e078d7da82809e5fcdc275928c168940848cd0",
+    "s37-follow-neomycin": "61509b65416347826709eef3f0c99c2b16ac4082f2fb2d80139d88245352fd0f",
+    "s37-follow-prami": "139e249d6fc7e1d7b259f011484d07ef4bd692c3b9b2328e1fd14e3ab983bce9",
+    "s37-follow-risdi": "7a39eede2fdee921fb9b018eb7856b1254da093e5285e997e74d58fc83342438",
+    "s37-follow-nosca": "e3b14f62658ef89f34eac8bbb2ed85adf09393fac9cbe477aaa862c30c510679",
+    "s37-follow-tora": "bbf30089c4c34435d38fe1fbe06cc00b2101990c2775e089fa5bf53425a60268",
+    "s37-follow-thiazide": "ef42cc134a22be82b64ce1d6764b0433a415a092bc0549edafe3349b9103a5ee",
+    "s37-follow-trazo": "e2be1af7a3767ec9bd29d3a1a1476b7cad2da1e0a54adbcb512a376098716e06",
+    "s37-follow-aspart": "79be30b14b895046ef21a8338f84d5c846b4de6d58192e8dfc643e508f03666b",
+    "s37-follow-glargine": "4c702c94da040fc0f6ebe0dabbed8e2ecba6c63612f8383028a38ab07754391d",
+    "s37-follow-silo": "7767cda5449952878939447b4b68e1f4a4251ea46e8f3b13b87e2d1123dc9db9"
+  },
+  "excluded": {
+    "s37-carn-piv": {
+      "id": "s37-carn-piv",
+      "q": "(L-carnitine[tiab] OR levocarnitine[tiab]) AND (pivampicillin[tiab] OR pivmecillinam[tiab] OR pivoxil[tiab] OR pivalate[tiab] OR pivalic-acid[tiab] OR pivaloyl[tiab] OR carnitine-depleting[tiab] OR cefditoren[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "limit": 35,
+      "reason": "query_warning",
+      "sha256": "0f24ea3bb15232585fcc443a6ce0da260f4e9c19036836c5e832cf432242d343",
+      "observed": "2027-01-01",
+      "warnings": [
+        "PubMed did not find term 'carnitine-depleting'; that clause matched nothing."
+      ],
+      "returned": 8,
+      "total": 8,
+      "replacement": "s37-carn-piv-redo"
+    }
+  },
+  "prior_studies": {
+    "through": "20270101-s36b",
+    "snapshot": "19792dd2033f729a3199de716e3adf2e4be7a5dc0387f814c154ac961646036e",
+    "matches": {
+      "11511790": {
+        "abstract_sha256": "37e475c9a012fbb5d4b5895c069827f20d0b168e98b7bf4bb2f4990401acfe34",
+        "arms": [
+          {
+            "pair": [
+              "furosemide",
+              "human albumin"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk_pd",
+                "relation": "primary_source",
+                "endpoint": "diuresis, natriuresis and kinetics following albumin preinfusion",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s37-albumin-rx": {
+            "abstract_sha256": "37e475c9a012fbb5d4b5895c069827f20d0b168e98b7bf4bb2f4990401acfe34",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "37151050": {
+        "abstract_sha256": "57339bed550707fe919643d2e19aebe9c9b80c0a53a23b477b6afc0841377816",
+        "arms": [
+          {
+            "pair": [
+              "thiamine",
+              "trimethoprim"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "thiamine plasma AUC",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s37-thiamine-dose": {
+            "abstract_sha256": "57339bed550707fe919643d2e19aebe9c9b80c0a53a23b477b6afc0841377816",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "7094972": {
+        "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7",
+        "arms": [
+          {
+            "pair": [
+              "d-thyroxine",
+              "neomycin (sulfate)"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_mechanistic",
+                "relation": "primary_source",
+                "endpoint": "cholesterol reduction after addition of d-thyroxine",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s37-follow-neomycin": {
+            "abstract_sha256": "21fe379b970440030956bc40bb89271dfee5101cf3f8babd72a90276e8dda9b7",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "950089": {
+        "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+        "arms": [
+          {
+            "pair": [
+              "digoxin",
+              "neomycin (sulfate)"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "absorption and cumulative urinary digoxin",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s37-follow-neomycin": {
+            "abstract_sha256": "e8e2b3813f37d2fce89b4317f66b6e711e3a8d9cc1953cb097883653359c349a",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "525647": {
+        "abstract_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92",
+        "arms": [
+          {
+            "pair": [
+              "neomycin (sulfate)",
+              "spironolactone"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "plasma and urinary canrenone after single oral spironolactone",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s37-follow-neomycin": {
+            "abstract_sha256": "f8133e7a9cc322525d705b121c6e5ca1d79970017c938dd273cfe5127c6d5f92",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "17578485": {
+        "abstract_sha256": "8076a1f9e34891c2848613e646ddd3ea54300faacd5f44f8c255c166d5ab5025",
+        "arms": [
+          {
+            "pair": [
+              "domperidone",
+              "pramipexole"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "pupillary effects and alertness",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s37-follow-prami": {
+            "abstract_sha256": "8076a1f9e34891c2848613e646ddd3ea54300faacd5f44f8c255c166d5ab5025",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "34347881": {
+        "abstract_sha256": "10755403fbba41552768ca28cc35bb7d324c031ccd5232ab3bdefe07ddfd47ec",
+        "arms": [
+          {
+            "pair": [
+              "midazolam",
+              "risdiplam"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "observed adult midazolam AUC",
+                "direction": "increased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s37-follow-risdi": {
+            "abstract_sha256": "10755403fbba41552768ca28cc35bb7d324c031ccd5232ab3bdefe07ddfd47ec",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "30302786": {
+        "abstract_sha256": "e631d0bbf8bcc445e956646f94b0826127cdf443b11f6121033a75a379c3310d",
+        "arms": [
+          {
+            "pair": [
+              "itraconazole",
+              "risdiplam"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "risdiplam plasma kinetics during CYP3A inhibition",
+                "direction": "undetermined",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s37-follow-risdi": {
+            "abstract_sha256": "e631d0bbf8bcc445e956646f94b0826127cdf443b11f6121033a75a379c3310d",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "25636696": {
+        "abstract_sha256": "40b438cb0e051d4d28b15840907427fa4b0cb4b40151c8d5daa6a8e9d7098353",
+        "arms": [
+          {
+            "pair": [
+              "empagliflozin",
+              "hydrochlorothiazide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "steady state diuretic AUC during a dosing interval and peak",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          },
+          {
+            "pair": [
+              "empagliflozin",
+              "torsemide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pk",
+                "relation": "primary_source",
+                "endpoint": "steady state diuretic AUC during a dosing interval and peak",
+                "direction": "reported",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s37-follow-tora": {
+            "abstract_sha256": "40b438cb0e051d4d28b15840907427fa4b0cb4b40151c8d5daa6a8e9d7098353",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "19229529": {
+        "abstract_sha256": "c8184d5d93a9aea4ff244aebaf7833c4273310cafbff714c4056d1f43a021ee8",
+        "arms": [
+          {
+            "pair": [
+              "hydrochlorothiazide",
+              "torsemide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "fractional potassium excretion and natriuresis after single and combined diuretics",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s37-follow-tora": {
+            "abstract_sha256": "c8184d5d93a9aea4ff244aebaf7833c4273310cafbff714c4056d1f43a021ee8",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "8338977": {
+        "abstract_sha256": "16b6ee9711e7bc43516e7d0731285acafdc5ef6e000798794600f0a924f72c44",
+        "arms": [
+          {
+            "pair": [
+              "calcitriol",
+              "trichlormethiazide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "urinary calcium and fractional intestinal calcium absorption on active vitamin D",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s37-follow-thiazide": {
+            "abstract_sha256": "16b6ee9711e7bc43516e7d0731285acafdc5ef6e000798794600f0a924f72c44",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "6380447": {
+        "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465",
+        "arms": [
+          {
+            "pair": [
+              "cocaine hydrochloride",
+              "trazodone hydrochloride"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "pressor and subjective responses after oral challenge",
+                "direction": "mixed",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s37-follow-trazo": {
+            "abstract_sha256": "99231ced2536070e6a42f6fe7a641657c273dcbbb6c7c05b8c6e37ee0f1ed465",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "29473704": {
+        "abstract_sha256": "73bcaccfc73afb5ce9623e04ff52a16510cbc24fbd33eb64c39cb7b49d679afe",
+        "arms": [
+          {
+            "pair": [
+              "exenatide",
+              "insulin glargine"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "randomized_add_on",
+                "relation": "primary_source",
+                "endpoint": "HbA1c and daily basal insulin changes with weekly exenatide versus placebo",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s37-follow-glargine": {
+            "abstract_sha256": "73bcaccfc73afb5ce9623e04ff52a16510cbc24fbd33eb64c39cb7b49d679afe",
+            "state": "same_abstract"
+          }
+        }
+      },
+      "31050109": {
+        "abstract_sha256": "c52edce4df5e107b22280f09cd7e792da7b4a595aff56bf1a0ee31a472212d11",
+        "arms": [
+          {
+            "pair": [
+              "insulin glargine",
+              "lixisenatide"
+            ],
+            "signals": [],
+            "findings": [
+              {
+                "design": "human_pd",
+                "relation": "primary_source",
+                "endpoint": "two-hour postprandial glucose AUC for fixed combination versus same glargine dose",
+                "direction": "decreased",
+                "locator": "abstract"
+              }
+            ]
+          }
+        ],
+        "captures": {
+          "s37-follow-glargine": {
+            "abstract_sha256": "c52edce4df5e107b22280f09cd7e792da7b4a595aff56bf1a0ee31a472212d11",
+            "state": "same_abstract"
+          }
+        }
+      }
+    }
+  }
+}

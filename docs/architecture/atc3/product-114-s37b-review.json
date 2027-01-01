@@ -1,0 +1,32 @@
+{
+  "index_sha256": "6e4fa55cb667d77bff25f2f77b45f489c15f9dd6ebe0d2141bfbe95540be17c8",
+  "prior_sha256": "32cfd9e70f6b310906e36f96ec738f9c2770f407fe28e02778c6dec1be724461",
+  "seats": {
+    "A16A-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核實 L-CARNITINE INNER SALT 咀嚼錠的用量及核准版次。實驗性輸注不外推口服。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "A16A-1": {
+      "code": "VC00006100",
+      "source_sha256s": [],
+      "studies": {
+        "9258962": {
+          "route": "unknown",
+          "basis": "列補充量及天數，摘要未載給藥途徑。"
+        },
+        "17047160": {
+          "route": "intravenous",
+          "basis": "五小時靜脈輸注，不能轉用咀嚼錠。"
+        },
+        "11502782": {
+          "route": "oral",
+          "basis": "每日口服 2 或 4 g，未列配方。"
+        }
+      },
+      "attempt_sha256": "5d5dfcf4b07c64a6feeb4175329c68233ca6e3c7f9edaaf46d385e1c284bd42b"
+    }
+  }
+}

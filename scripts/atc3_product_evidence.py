@@ -64,8 +64,9 @@ PREVIOUS = {
     "s34b": "s33b",
     "s35b": "s34b",
     "s36b": "s35b",
+    "s37b": "s36b",
 }
-LATEST = "s36b"
+LATEST = "s37b"
 CAPTURE_DATES = {
     "s22b": "20270101",
     "s23b": "20270101",
@@ -82,6 +83,7 @@ CAPTURE_DATES = {
     "s34b": "20270101",
     "s35b": "20270101",
     "s36b": "20270101",
+    "s37b": "20270101",
 }
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
@@ -374,6 +376,7 @@ def changed_products(seats, studies, batch, replay):
 # A timeout is an observation about transport only. Replay the original
 # attempt even if a later batch has retrieved the same permit successfully.
 RETRY_LOGS = {
+    "s37b": "99e1959b5dd36727162e7a475419f4777f74af7ac269a0c4e73fd781dd7d2f3b",
     "s34b": "872501fcf40a29709d309dd74bcf3c6ec9f2c85c520af1a49675685ef2e6b64f",
     "s35b": "d41325fef00034708f999276f45f663bc868b7e8e1a8ab658e09d8d4483075bb",
     "s36b": "4d30b505de167b013dd668c5b7f97fb21537b4a36d59b18a1177ab7a3b84f010",
@@ -735,7 +738,7 @@ def checked(index, notes, batch="pk2"):
     return records
 
 
-def fulltext_receipt(path, pmid):
+def fulltext_receipt(path, pmid, *, detail=False):
     """Summarize an MCP response without crediting an access notice as text."""
     response = read(path)
     if (
@@ -747,6 +750,17 @@ def fulltext_receipt(path, pmid):
     status = "unavailable"
     if body.casefold().startswith("not available for public api users"):
         status = "access_notice"
+    elif (
+        detail
+        and (response.get("section_selection") or {}).get("status") == "not_found"
+    ):
+        status = "section_not_found"
+    elif detail and re.fullmatch(
+        r"(?:#{1,6}\s*Full Text\s+)?The Full Text of this article is available as a PDF(?:\s*\([\d.]+\s*[KMG]?B\))?\.?",
+        " ".join(body.split()),
+        flags=re.IGNORECASE,
+    ):
+        status = "pdf_pointer_only"
     elif body:
         headings = {
             (s.get("title") or "").strip().casefold()

@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- Linked [four L-carnitine papers](docs/atc3.md#s37b) to three partners. The detailed retrieval log separates missing sections, access notices and PDF pointers.
 - Added [ten pairs from fifteen papers](docs/atc3.md#s36b). Four hCG partners meet the study criterion and three remain unresolved. The study registry and label do not establish the salt dispensed in the pressor trial.
 - Added [five skin challenge pairs](docs/atc3.md#s35b) from one paper. The fixed cohort reached 253/459. The optional challenge search keeps co-mentions outside evidence counts.
 - Added [seven FDA observations](docs/atc3.md#s35-fda) across six pairs, with separate trial counts, source hashes, a placebo group discrepancy and an unresolved dosing schedule.

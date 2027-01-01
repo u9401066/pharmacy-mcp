@@ -1,0 +1,58 @@
+{
+  "scope": "retrieval_only",
+  "clinical_transfer": false,
+  "engine": "PubMed Search MCP 0.12.0 get_fulltext",
+  "requests": [
+    {
+      "sha256": "4aa61cb7aecd1b81fc0f753291c09f39330d366618d36d09856e219d83efaf38",
+      "response": "access_notice",
+      "pmid": "16401653",
+      "request": "full",
+      "observed": "2027-01-01T03:43:28.025675+00:00",
+      "provider_status": "complete",
+      "provider_fulltext_flag": true
+    },
+    {
+      "sha256": "4eeb0e8847834cfafafef5c37339e624c8564f47def29a1993b89857fbce539c",
+      "response": "section_not_found",
+      "pmid": "11511790",
+      "request": "full",
+      "observed": "2027-01-01T03:43:49.679082+00:00",
+      "provider_status": "complete",
+      "provider_fulltext_flag": false
+    },
+    {
+      "sha256": "32b71f6c3b725d929658d6a5c74498748c7b8cd72646415b7b6d8af8479bfed2",
+      "response": "pdf_pointer_only",
+      "pmid": "11511790",
+      "request": "unfiltered",
+      "observed": "2027-01-01T03:44:29.063142+00:00",
+      "provider_status": "complete",
+      "provider_fulltext_flag": true
+    }
+  ],
+  "pdf_attempts": [
+    {
+      "pmid": "11511790",
+      "url": "https://jkms.org/Synapse/Data/PDFData/0063JKMS/jkms-16-448.pdf",
+      "status": "200",
+      "bytes": 1730,
+      "sha256": "ca47548539ee0d33689dc12fc248bc456f5a8cf5cea3ff8831a559a29258e77e",
+      "observed": "2027-01-01T03:44:48+00:00",
+      "response": "html_only"
+    },
+    {
+      "pmid": "11511790",
+      "url": "https://pmc.ncbi.nlm.nih.gov:443/articles/PMC3054772/pdf/11511790.pdf",
+      "status": "200",
+      "bytes": 1817,
+      "sha256": "0346910a26d10f5adbde24730ba12b9ec2f0fca3c64fb5abc474f3986bb39a2c",
+      "observed": "2027-01-01T03:45:31+00:00",
+      "response": "html_only"
+    }
+  ],
+  "next_steps": {
+    "16401653": "未取得合用臂 ANOVA 或直接比較資料，追合法可讀的原表。",
+    "11511790": "未讀到 AUC 原表。待取得可讀 PDF 後再核對量綱及各欄對照，停止換算。"
+  }
+}
