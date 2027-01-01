@@ -914,10 +914,10 @@ def test_follow_up_preserves_frozen_questions_and_adds_only_matched_evidence(tmp
     from hashlib import sha256
 
     cli = runpy.run_path(str(SCRIPT))
-    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s24b-queue.json"
+    path = SCRIPT.parents[1] / "docs/architecture/audits/ddi-20270101-s25b-queue.json"
     result = cli["follow_up"](path)
     prior = json.loads(path.read_bytes())
-    assert result["pairs"] == 935 and result["counts"] == {"endpoint": 8, "signal": 36}
+    assert result["pairs"] == 951 and result["counts"] == {"endpoint": 8, "signal": 36}
     assert result["queue_sha256"] == sha256(path.read_bytes()).hexdigest()
     assert result["actions_by_source"] == {
         "regulatory_review": 4,
@@ -2339,3 +2339,46 @@ def test_intake_preserves_other_arms_and_changed_or_missing_abstracts(tmp_path):
     assert [r["id"] for r in accepted] == ["changed", "missing"]
     assert report["excluded"]["excluded"]["reason"] == "query_warning"
     assert "prior_studies" not in cli["intake"](queries, tmp_path, [])[0]
+
+
+@pytest.mark.asyncio
+async def test_s25_salt_spelling_needs_a_bound_paper_and_is_not_a_tfda_claim():
+    h = PharmacyHarness()
+    for q, partner, field in [
+        ("Montelukast sodium", "mannitol", "query"),
+        ("mannitol", "montelukast sodium", "partner"),
+    ]:
+        result = await h.query(q, intent="interaction", context={"partner": partner})
+        page = result.data["provider_results"]["ddi-evidence"]
+        assert set(page["research"]) == {"11371412"}
+        link = page["name_match"]
+        assert link["fields"] == [field] and link["basis"] == "study_spelling"
+        assert not link["clinical_transfer"]
+        assert any(s.uri.endswith("/15776131/") for s in result.sources)
+        assert not any("fda.gov.tw" in s.uri for s in result.sources)
+        assert any("沒有兩者合用臂" in w for w in result.warnings)
+    for text in ("montelukast", "montelukast potassium", "montelukast sodium 10 mg"):
+        assert lookup(text, partner="mannitol")["resolution"] == "unknown"
+    with pytest.raises(ValueError, match="Invalid partner"):
+        lookup("montelukast sodium", partner="montelukast (sodium)")
+    assert (
+        lookup("montelukast sodium", partner="loratadine")["resolution"]
+        == "add_on_only"
+    )
+    g = load_graph.__wrapped__("20270101-s25b")
+    g.reports["research"]["15776131"]["abstract_sha256"] = "0" * 64
+    assert g.reviewed_name("montelukast sodium") is None
+    assert load_graph("20270101-s24b").reviewed_name("montelukast sodium") is None
+
+
+def test_s25_experimental_endpoints_and_routes_remain_separate():
+    from pharmacy_mcp.infrastructure.providers.ddi import kinetic_warnings
+
+    for q, partner, warning in [
+        ("terbutaline sulfate", "magnesium sulfate", "吸入用液劑"),
+        ("phenylephrine hcl", "prazosin", "點眼液"),
+        ("clonidine hcl", "carbachol", "汗腺"),
+        ("pyridoxine", "chlorpromazine", "分日"),
+        ("mannitol", "nedocromil sodium", "注射製劑"),
+    ]:
+        assert any(warning in w for w in kinetic_warnings(lookup(q, partner=partner)))

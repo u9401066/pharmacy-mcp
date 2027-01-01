@@ -160,6 +160,27 @@ def kinetic_warnings(page: dict[str, Any]) -> list[str]:
     )
     arms = [s["kinetic_arm"] for s in findings if s.get("kinetic_arm")]
     warnings = []
+    pmids = {s.get("pmid") for s in findings}
+    if pmids & {"11371412", "16135166", "20528598"}:
+        warnings.append(
+            "吸入 mannitol 激發試驗不能套用至注射製劑。請分開氣道敏感度、咳嗽和恢復時間。"
+        )
+    if "11371412" in pmids:
+        warnings.append(
+            "Fexofenadine 和 montelukast 分別與安慰劑比較，這篇研究沒有兩者合用臂。"
+        )
+    if pmids & {"9241098", "6319278", "39815060"}:
+        warnings.append("此處的 phenylephrine HCl 為靜脈試驗，不能直接套用至點眼液。")
+    if pmids & {"6148733", "8131528"}:
+        warnings.append(
+            "靜脈或皮下 terbutaline sulfate 的刺激試驗不支持直接推論吸入用液劑。"
+        )
+    if "6801073" in pmids:
+        warnings.append("六名閉經患者中五人分日接受刺激。未見顯著變化不能證明等效。")
+    if "2015177" in pmids:
+        warnings.append(
+            "Carbachol 的汗腺刺激反應與 yohimbine 的對光反射、血壓和警醒度分開判讀。"
+        )
     if any(s.get("pmid") == "6101508" for s in findings):
         warnings.append(
             "靜脈氯化鉀負荷研究中，propranolol 九人和 epinephrine 五人為不同實驗。不可借用對照值或套用口服緩釋錠。"
@@ -362,15 +383,16 @@ class DDIEvidenceProvider:
         for field in ("name_match", "partner_name_match"):
             if not (match := data.get(field)):
                 continue
-            sources.append(
-                SourceReference(
-                    provider=self.descriptor.id,
-                    title=f"TFDA · {match['permit']} · 第 1 節成分",
-                    uri="https://mcp.fda.gov.tw/exportpdf/"
-                    + quote(match["permit"], safe=""),
-                    version=match["section_sha256"],
+            if match.get("basis") != "study_spelling":
+                sources.append(
+                    SourceReference(
+                        provider=self.descriptor.id,
+                        title=f"TFDA · {match['permit']} · 第 1 節成分",
+                        uri="https://mcp.fda.gov.tw/exportpdf/"
+                        + quote(match["permit"], safe=""),
+                        version=match["section_sha256"],
+                    )
                 )
-            )
             if match["pmid"] not in data["research"]:
                 paper = graph.reports["research"][match["pmid"]]
                 sources.append(

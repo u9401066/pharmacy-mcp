@@ -1,0 +1,118 @@
+{
+  "inputs": [
+    "b12634abadf670068c0d6c3863f8cc4842bdf151c4a71da89e381ac222301e30",
+    "a6cf4f04d7c6f80f0418f74b57535c5e19c5ca0a6a7a1c03e3d865af22973369",
+    "23051ddf8b6d2c33af3450173d090773feefb613c5cbc1c2c9c6e7eba184ef1e"
+  ],
+  "records": {
+    "ATOMOXETINE (HYDROCHLORIDE)": {
+      "searches": {
+        "s25-atomoxetine": [
+          "14610241",
+          "23812961"
+        ]
+      },
+      "reason": "兩個既有探針及兩製劑相對生體相等性，沒有第三個藥物。",
+      "next_step": "查含鹽型標示及另一受質的合用臂。",
+      "added": []
+    },
+    "CALCIUM GLUCONATE": {
+      "searches": {
+        "s25-calcium-gluconate": [
+          "7083647"
+        ]
+      },
+      "reason": "單例同時有多種處置，無法分離升壓劑、葡萄糖酸鈣與 verapamil 的作用。",
+      "next_step": "追同一心律不整族群的時序與單一介入。",
+      "added": []
+    },
+    "CEFIXIME": {
+      "searches": {
+        "s25-cefixime": [
+          "1687593"
+        ]
+      },
+      "reason": "人空腸分離刷狀緣膜囊泡運輸研究，未直接比較人體合用。",
+      "next_step": "查人體轉運試驗的血中濃度與單藥對照。",
+      "added": []
+    },
+    "CLOTRIMAZOLE": {
+      "searches": {
+        "s25-clotrimazole": []
+      },
+      "reason": "特定前臂血流與阻斷條件的交集零命中。",
+      "next_step": "改追口含錠與腸道受質。",
+      "added": []
+    },
+    "MOSAPRIDE": {
+      "searches": {
+        "s25-mosapride": []
+      },
+      "reason": "本組酸抑制藥及藥動條件零命中，既有 omeprazole 爭議保留。",
+      "next_step": "核對 PMC3342890 圖一與勘誤。",
+      "added": []
+    },
+    "NEOMYCIN (SULFATE)": {
+      "searches": {
+        "s25-neomycin": [
+          "7094972",
+          "950089"
+        ]
+      },
+      "reason": "D-thyroxine 既有加藥研究缺直接組間檢定，digoxin 已收。",
+      "next_step": "查同鹽型人體併用吸收試驗，不用 levothyroxine 代替右旋體。",
+      "added": []
+    },
+    "NOSCAPINE": {
+      "searches": {
+        "s25-noscapine": [
+          "20668444",
+          "24046330"
+        ]
+      },
+      "reason": "兩個既有受質及 warfarin 羥化抑制研究，未補人體第三藥。",
+      "next_step": "查體內抗凝終點及劑量。",
+      "added": []
+    },
+    "PRAMIPEXOLE": {
+      "searches": {
+        "s25-pramipexole": [
+          "16401653",
+          "16802163"
+        ]
+      },
+      "reason": "兩個研究分別有 modafinil 和 amisulpride 併用臂，摘要未提供合用反應，全文未取得。",
+      "next_step": "查完整試驗分臂表和交互項。",
+      "added": []
+    },
+    "RISDIPLAM": {
+      "searches": {
+        "s25-risdiplam": [
+          "34347881",
+          "30302786"
+        ]
+      },
+      "reason": "既有 midazolam 和 itraconazole，模型不擴增夥伴。",
+      "next_step": "查人體轉運受質的原始表格。",
+      "added": []
+    },
+    "SILODOSIN": {
+      "searches": {
+        "s25-silodosin": []
+      },
+      "reason": "本輪限尿動力與特定併用條件零命中。",
+      "next_step": "改查受質濃度及 CYP 抑制劑。",
+      "added": []
+    },
+    "TRAZODONE HYDROCHLORIDE": {
+      "searches": {
+        "s25-trazodone": [
+          "41338217"
+        ]
+      },
+      "reason": "電子病歷模擬試驗比較 trazodone hydrochloride 與 paroxetine，未證實同時給藥。",
+      "next_step": "另查直接併用與受質濃度。",
+      "added": []
+    }
+  }
+}

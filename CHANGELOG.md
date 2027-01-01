@@ -7,6 +7,7 @@ and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Research after the 1.0.0 freeze
 
+- [Challenge studies](docs/atc3.md#s25b) add 16 pairs and 14 papers. Flag route limits, bind the exact spelling “montelukast sodium” to its published study and separate add-on outcomes. Generate TFDA timeout records from local receipts. Coverage rises to 218 of 459.
 - [ATC3 research](docs/atc3.md#s24b) adds 10 pairs and 10 papers. Flag previously reviewed study arms and unresolved signals at intake. Preserve the original TFDA timeout when new studies change the route review. Coverage reaches 213 of 459 ranked slots.
 - Add 17 pairs and 14 studies. Separate cohorts, formulations and routes for potassium chloride, insulin, tiotropium, nicorandil and palonosetron. Exclude incomplete or flagged PubMed pages before packing and retain explicit replacement IDs.
 - Add 11 study pairs and 15 papers. Link exact Results paragraphs, preserve two new unresolved signals, separate reviewed pairs within each PMID and chain repeat TFDA timeouts.

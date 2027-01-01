@@ -1625,3 +1625,64 @@ def test_s24_pending_insert_reused_for_changed_study_without_another_attempt():
     screen["attempt_sha256"] = "f" * 64
     with pytest.raises(ValueError, match="pending route"):
         M["screen_routes"](original, "pending", {}, screen)
+
+
+def test_timeout_export_rejects_duplicate_and_unexpected_fields(tmp_path):
+    import json
+
+    ledger = M["read"](M["ROOT"] / "insert-retry-s25b.json")
+    row = ledger["attempts"]["S01F-3"].copy()
+    row.pop("receipt_sha256")
+    row.pop("reason")
+    row["error"] = "curl: (28) Operation timed out after 30000 milliseconds"
+    path = tmp_path / "attempts.jsonl"
+    path.write_text(json.dumps(row) + "\n")
+    valid = M["timeout_attempts"](path)
+    assert "error" not in valid["S01F-3"]
+    for raw in [
+        "",
+        json.dumps(row) + "\n" + json.dumps(row),
+        json.dumps(row | {"error": "unrelated failure"}),
+        json.dumps(row | {"debug": "not public"}),
+    ]:
+        path.write_text(raw)
+        with pytest.raises(ValueError, match="timeout"):
+            M["timeout_attempts"](path)
+    seats = M["cohort"]("s25b")[0]
+    for change in [
+        {"code": "incorrect"},
+        {"bytes": 1},
+        {"bytes": False},
+        {"exit_code": 0},
+        {"observed": "2027-01-01"},
+    ]:
+        with pytest.raises(ValueError, match="Unbound"):
+            M["validate_attempts"]({"S01F-3": valid["S01F-3"] | change}, seats)
+
+
+def test_s25_timeout_ledger_replay_and_route_limits():
+    _, index, review = M["locations"]("s25b")
+    if cache := os.getenv("PHARMACY_ATC3_PK_LABELS"):
+        for batch in ("s22b", "s25b"):
+            raw = Path(cache).parent / f"{batch[:-1]}retry-fail.jsonl"
+            if raw.exists():
+                assert M["timeout_ledger"](raw, batch) == M["read"](
+                    M["ROOT"] / f"insert-retry-{batch}.json"
+                )
+        assert M["capture"](Path(cache), "s25b") == M["read"](index)
+    ix, notes = M["extend_review"](M["read"](review), batch="s25b")
+    assert len(notes["seats"]) == 218 and len(M["retry_plan"]("s25b")) == 18
+    assert sum(len(v["captures"]) for v in ix["records"].values()) == 200
+    assert sum(len(v["pairs"]) for v in notes["seats"].values()) == 258
+    assert "R03D-2" not in ix["records"]
+    for key, pmid, route in [
+        ("B05B-3", "11371412", "inhaled"),
+        ("S01F-3", "39815060", "intravenous"),
+        ("R03A-1", "8131528", "subcutaneous"),
+    ]:
+        case = notes["seats"][key]
+        study = case["route_screen"]["studies"][pmid]
+        assert not case["pairs"] and (study["route"], study["status"]) == (
+            route,
+            "unknown",
+        )

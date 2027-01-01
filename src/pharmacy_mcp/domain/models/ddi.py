@@ -43,6 +43,19 @@ CETUXIMAB_NAME = {
 }
 
 
+# These exact study spellings are backed by the publication alone.
+# Never remove salts or punctuation from an arbitrary query.
+STUDY_SPELLINGS = [
+    {
+        "term": "montelukast sodium",
+        "target": "montelukast (sodium)",
+        "basis": "study_spelling",
+        "pmid": "15776131",
+        "abstract_sha256": "44a4d01e74d22774eece5747f6c5973b1dacb58911cebcb16a083f1e4bcac8af",
+    }
+]
+
+
 # Reviewed ingredient identities. A salt, release form or dose must never be
 # removed by a general string transformation. The evidence ledger validates
 # the same entries against the frozen NHI exemplar and TFDA section.
@@ -334,16 +347,20 @@ class DDIGraph:
             return None
         matches = [
             row
-            for row in (CETUXIMAB_NAME, *NHI_STUDY_NAMES)
-            if term in (row["term"], row["registered"].casefold())
+            for row in (CETUXIMAB_NAME, *NHI_STUDY_NAMES, *STUDY_SPELLINGS)
+            if term in (row["term"], row.get("registered", "").casefold())
             or row.get("synonym") == term
         ]
         if len(matches) != 1:
             return None
         match = matches[0]
         pid = match["pmid"]
+        if match.get("basis") == "study_spelling" and term not in key(
+            self.reports["research"].get(pid, {}).get("title", "")
+        ):
+            return None
         digest = "xml_sha256" if "xml_sha256" in match else "abstract_sha256"
-        target = match.get("target", match["registered"])
+        target = match.get("target") or match["registered"]
         if self.reports["research"].get(pid, {}).get(digest) != match[
             digest
         ] or not any(
@@ -364,7 +381,7 @@ class DDIGraph:
                     matches.append(
                         {**link, "fields": [field], "clinical_transfer": False}
                     )
-                    target = link.get("target", link["registered"])
+                    target = link.get("target") or link["registered"]
                     if field == "query":
                         q = target
                     else:

@@ -1,0 +1,667 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s25",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s25-mannitol-broncho": {
+      "query": "mannitol[tiab] AND (PD15[tiab] OR \"provocative dose\"[tiab] OR bronchoprotection[tiab]) AND (placebo[tiab] OR crossover[tiab]) AND (salmeterol[tiab] OR salbutamol[tiab] OR albuterol[tiab] OR olodaterol[tiab] OR formoterol[tiab] OR indacaterol[tiab] OR montelukast[tiab] OR tiotropium[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "28665534",
+        "11371412",
+        "21636667"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "s25-mannitol-inhaled": {
+      "query": "mannitol[ti] AND (bronchoconstriction[tiab] OR bronchial[tiab] OR bronchoprotection[tiab]) AND (challenge[tiab] OR inhaled[tiab]) AND (montelukast[tiab] OR nedocromil[tiab] OR terbutaline[tiab] OR cromoglycate[tiab] OR salbutamol[tiab] OR fexofenadine[tiab] OR formoterol[tiab] OR budesonide[tiab] OR antihistamine*[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "24431080",
+        "29300533",
+        "20528598",
+        "16135166",
+        "9309990",
+        "22230412",
+        "25084607",
+        "16707393",
+        "15189912"
+      ],
+      "total": 9,
+      "warnings": []
+    },
+    "s25-montelukast-airway": {
+      "query": "\"montelukast sodium\"[tiab] AND (methacholine[tiab] OR adenosine[tiab] OR aspirin[tiab] OR lysine[tiab] OR histamine[tiab] OR challenge[tiab]) AND (placebo[tiab] OR randomized[tiab] OR crossover[tiab] OR cross-over[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "15776131",
+        "10979060",
+        "11371412"
+      ],
+      "total": 3,
+      "warnings": []
+    },
+    "s25-pyridoxine-trh": {
+      "query": "pyridoxine[ti] AND (prolactin[tiab] OR thyrotropin[tiab] OR pituitary[tiab] OR TRH[tiab]) AND (stimulation[tiab] OR response[tiab] OR inhibition[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "20170",
+        "474683",
+        "6801073",
+        "358720",
+        "6774657",
+        "1254699",
+        "872533"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s25-clonidine-antagonism": {
+      "query": "(\"clonidine hydrochloride\"[tiab] OR \"clonidine HCl\"[tiab]) AND (yohimbine[tiab] OR propranolol[tiab] OR labetalol[tiab] OR prazosin[tiab] OR atenolol[tiab] OR naloxone[tiab] OR phentolamine[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "6331336",
+        "2193493",
+        "6137526",
+        "10867980",
+        "7654109",
+        "2536539",
+        "2015177",
+        "7654129",
+        "2847667",
+        "3021083",
+        "361988",
+        "3813760",
+        "6716694",
+        "10923752",
+        "3008062",
+        "578267"
+      ],
+      "total": 20,
+      "warnings": []
+    },
+    "s25-terbutaline-sulfate": {
+      "query": "(\"terbutaline sulfate\"[tiab] OR \"terbutaline sulphate\"[tiab]) AND (propranolol[tiab] OR atenolol[tiab] OR metoprolol[tiab] OR pindolol[tiab] OR timolol[tiab] OR labetalol[tiab] OR sotalol[tiab] OR practolol[tiab] OR nadolol[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "9044471",
+        "3275861",
+        "2865780",
+        "6148733",
+        "242278"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s25-terbutaline-combo": {
+      "query": "(\"terbutaline sulfate\"[tiab] OR \"terbutaline sulphate\"[tiab]) AND (ipratropium[tiab] OR theophylline[tiab] OR aminophylline[tiab] OR budesonide[tiab] OR magnesium[tiab] OR betamethasone[tiab]) AND (additive[tiab] OR combined[tiab] OR combination[tiab] OR concomitant[tiab] OR interaction[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "30641621",
+        "8013609",
+        "30156361",
+        "6127964",
+        "40761058",
+        "8131528",
+        "7019641"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s25-phenylephrine-tamsulosin": {
+      "query": "\"phenylephrine hydrochloride\"[tiab] AND (tamsulosin[tiab] OR doxazosin[tiab] OR prazosin[tiab] OR propranolol[tiab] OR atropine[tiab] OR ketorolac[tiab]) AND (mydriasis[tiab] OR pupil*[tiab] OR blood pressure[tiab] OR pressor[tiab]) NOT (review[pt] OR (animals[mh] NOT humans[mh]))",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "39815060",
+        "28210543",
+        "6319278",
+        "37072300",
+        "25658979"
+      ],
+      "total": 5,
+      "warnings": []
+    },
+    "s25-phenylephrine-vaso": {
+      "query": "(\"phenylephrine hydrochloride\"[tiab] OR \"phenylephrine HCl\"[tiab]) AND (pressor[tiab] OR constriction[tiab] OR blood pressure[tiab]) AND (blockade[tiab] OR pretreatment[tiab] OR inhibition[tiab] OR attenuated[tiab] OR antagonism[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "39815060",
+        "6319278",
+        "11422018",
+        "12376416",
+        "9815084",
+        "3264128",
+        "9241098"
+      ],
+      "total": 7,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "11371412": {
+      "pmid": "11371412",
+      "title": "Fexofenadine decreases sensitivity to and montelukast improves recovery from inhaled mannitol.",
+      "year": "2001",
+      "doi": "10.1164/ajrccm.163.6.2006019",
+      "abstract_sha256": "12941ed4dbe1d2fbb76e26dc47966389acac5747c77e63c882c061ce1b14b4bb"
+    },
+    "16135166": {
+      "pmid": "16135166",
+      "title": "Dissociation in the effect of nedocromil on mannitol-induced cough or bronchoconstriction in asthmatic subjects.",
+      "year": "2005",
+      "doi": "10.1111/j.1440-1843.2005.00724.x",
+      "abstract_sha256": "c657bffde3a7f00590c31bc518ae3b4aad40bd10accbd893d1ac8640a4d05858"
+    },
+    "20528598": {
+      "pmid": "20528598",
+      "title": "Sodium cromoglycate alone and in combination with montelukast on the airway response to mannitol in asthmatic subjects.",
+      "year": "2010",
+      "doi": "10.3109/02770900903584043",
+      "abstract_sha256": "e26783dc71e7854d4670d50abc192b41236c1ed4aa02eb7aedf223205ae36662"
+    },
+    "15776131": {
+      "pmid": "15776131",
+      "title": "Effect of a single dose of montelukast sodium on methacholine chloride PC20.",
+      "year": "2005",
+      "doi": "10.1155/2005/284930",
+      "abstract_sha256": "44a4d01e74d22774eece5747f6c5973b1dacb58911cebcb16a083f1e4bcac8af"
+    },
+    "10979060": {
+      "pmid": "10979060",
+      "title": "Montelukast, a leukotriene receptor antagonist, in combination with loratadine, a histamine receptor antagonist, in the treatment of chronic asthma.",
+      "year": "2000",
+      "doi": "10.1001/archinte.160.16.2481",
+      "abstract_sha256": "7e782c8828f7f1ed6f1daa4435f04d309c27a556b0746cf21377f04a2f338956"
+    },
+    "6801073": {
+      "pmid": "6801073",
+      "title": "The effects of pyridoxine on pituitary hormone secretion in amenorrhea-galactorrhea syndromes.",
+      "year": "1982",
+      "doi": "10.1210/jcem-54-4-872",
+      "abstract_sha256": "6f01275a5d1d0070b58999e1c437fb09cff28fc65756fbbab8904370ec6d7550"
+    },
+    "2015177": {
+      "pmid": "2015177",
+      "title": "Effects of clonidine and yohimbine on the pupillary light reflex and carbachol-evoked sweating in healthy volunteers.",
+      "year": "1991",
+      "doi": "10.1111/j.1365-2125.1991.tb03864.x",
+      "abstract_sha256": "53440ca7ddb4d1d2166e747f1787457178db658e1058353de25275d632059ef8",
+      "pmcid": "PMC1368419"
+    },
+    "6148733": {
+      "pmid": "6148733",
+      "title": "Selectivity of bevantolol hydrochloride, a beta 1-adrenoceptor antagonist, in asthmatic patients.",
+      "year": "1984",
+      "doi": "10.1002/j.1875-9114.1984.tb03359.x",
+      "abstract_sha256": "872243a9c651eeb291eee94144c279f24e6b9a66d9886b46fa1fbdf5632be632"
+    },
+    "8131528": {
+      "pmid": "8131528",
+      "title": "Magnesium sulfate potentiates several cardiovascular and metabolic actions of terbutaline.",
+      "year": "1994",
+      "doi": "10.1378/chest.105.3.701",
+      "abstract_sha256": "e99076a056d649a7d776ee2c153be3cc4f4db4f1b781f22adf634819a79c7aaa"
+    },
+    "39815060": {
+      "pmid": "39815060",
+      "title": "Resting beat-to-beat blood pressure variability in humans: role of alpha-1 adrenergic receptors.",
+      "year": "2025",
+      "doi": "10.1007/s10286-024-01105-5",
+      "abstract_sha256": "82e092549ec64d11309d24eddc152c498ad53bf49bdb077d26d67f1be8a201d8"
+    },
+    "6319278": {
+      "pmid": "6319278",
+      "title": "5-HT, alpha-adrenoceptors, and blood pressure. Effects of ketanserin in essential hypertension and autonomic insufficiency.",
+      "year": "1984",
+      "doi": "10.1161/01.hyp.6.1.100",
+      "abstract_sha256": "1c36f9f6fe63cce92351dc9ee63ac4d98e88e658e6f9a9e8046dc85a6caefc7f"
+    },
+    "9241098": {
+      "pmid": "9241098",
+      "title": "Bisoprolol attenuates noradrenaline- and phenylephrine-evoked venoconstriction in man in vivo.",
+      "year": "1997",
+      "doi": "10.1046/j.1365-2125.1997.00624.x",
+      "abstract_sha256": "bb711eefa19f8f4cfec9daafb461e605523bb5275a23b3abeddeffeb318a8715",
+      "pmcid": "PMC2042804"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "fexofenadine hydrochloride",
+        "mannitol"
+      ],
+      "searches": [
+        "s25-mannitol-broncho"
+      ],
+      "findings": [
+        {
+          "pmid": "11371412",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "sensitivity and recovery after inhaled mannitol with H1 antagonism",
+          "direction": "mixed",
+          "observation": "氣喘患者分開研究抗組織胺與抗白三烯藥。Fexofenadine hydrochloride 180 mg 兩次，末劑五小時後吸入 mannitol。FEV1 降 15% 的激發量 PD15 為 138 mg，安慰劑 51 mg（P<0.001），最終降幅 20.8% 對 20.1%（P=0.7），恢復反而較慢（P<0.001）。限激發試驗。",
+          "pathways": [],
+          "measurements": {
+            "pd15_with_mg": 138.0,
+            "pd15_control_mg": 51.0,
+            "final_fall_pct": 20.8,
+            "control_fall_pct": 20.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "montelukast (sodium)",
+        "mannitol"
+      ],
+      "searches": [
+        "s25-mannitol-broncho"
+      ],
+      "findings": [
+        {
+          "pmid": "11371412",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "airway sensitivity and recovery after inhaled mannitol with leukotriene receptor blockade",
+          "direction": "mixed",
+          "observation": "同篇另一試驗，預處理途徑待核實。Montelukast sodium 10 mg 三次，末劑五小時後吸入 mannitol。PD15 71 對安慰劑 87 mg（P=0.35），FEV1 降幅與時間曲線下面積 220±121 對 513±182 %·min（P<0.001），恢復較快。兩種預處理藥未合用。",
+          "pathways": [],
+          "measurements": {
+            "pd15_with_mg": 71.0,
+            "pd15_control_mg": 87.0,
+            "fall_auc_with": 220.0,
+            "fall_auc_control": 513.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "nedocromil sodium",
+        "mannitol"
+      ],
+      "searches": [
+        "s25-mannitol-inhaled"
+      ],
+      "findings": [
+        {
+          "pmid": "16135166",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "cough versus bronchoconstriction at a constant inhaled mannitol dose",
+          "direction": "mixed",
+          "observation": "24 名氣喘患者隨機雙盲，吸入 nedocromil 8 mg 或安慰劑後接受 mannitol 粉末激發。固定劑量分析支氣管收縮保護率 55%，咳嗽 −1%。以每 100 mg 計算則 4.2 對 6.1 次咳嗽（P=0.037）。分母不同不能混用。",
+          "pathways": [],
+          "measurements": {
+            "n": 24.0,
+            "bronchoprotection_pct": 55.0,
+            "cough_protection_pct": -1.0,
+            "with_per_100mg": 4.2,
+            "placebo_per_100mg": 6.1
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "sodium cromoglycate",
+        "mannitol"
+      ],
+      "searches": [
+        "s25-mannitol-inhaled"
+      ],
+      "findings": [
+        {
+          "pmid": "20528598",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "airway protection over thirty minutes during inhaled mannitol challenge",
+          "direction": "increased",
+          "observation": "氣喘患者隨機三個激發日。Sodium cromoglycate 40 mg 單用在 30 分鐘 FEV1 曲線下面積的保護率為 81.8±14.0%（與安慰劑比 P<0.04）。十分鐘內回復至基準 95% 的比例 66%，安慰劑 0%。另加 montelukast 的試驗臂不合併。",
+          "pathways": [],
+          "measurements": {
+            "cromoglycate_mg": 40.0,
+            "auc_protection_pct": 81.8,
+            "recovered_by_10min_pct": 66.0,
+            "placebo_recovered_pct": 0.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "montelukast (sodium)",
+        "methacholine chloride"
+      ],
+      "searches": [
+        "s25-montelukast-airway"
+      ],
+      "findings": [
+        {
+          "pmid": "15776131",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "methacholine PC20 at one hour and twenty-five hours",
+          "direction": "no_significant_change",
+          "observation": "氣喘隨機雙盲交叉試驗，口服 montelukast sodium 10 mg 或安慰劑後吸入 methacholine chloride。一小時 PC20 為 1.0 對 1.3 mg/mL（12 人，P=0.17），25 小時為 1.4 對 1.9（11 人，P=0.15）。限單次用藥和此激發終點。",
+          "pathways": [],
+          "measurements": {
+            "n_1h": 12.0,
+            "n_25h": 11.0,
+            "pc20_1h_with": 1.0,
+            "pc20_1h_placebo": 1.3,
+            "pc20_25h_with": 1.4,
+            "pc20_25h_placebo": 1.9
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "montelukast (sodium)",
+        "loratadine"
+      ],
+      "searches": [
+        "s25-montelukast-airway"
+      ],
+      "findings": [
+        {
+          "pmid": "10979060",
+          "design": "randomized_add_on",
+          "relation": "primary_source",
+          "endpoint": "two-week asthma control on montelukast with loratadine versus placebo",
+          "direction": "increased",
+          "observation": "氣喘雙盲隨機交叉，montelukast sodium 10 mg 加 loratadine 20 mg 或安慰劑各兩週。FEV1 相較基準增加 13.86% 對 9.72%（P=0.001），最小平方法差 4.15 個百分點（95% CI 1.65 至 6.65）。只有加藥效應，無法歸因協同或藥動作用。",
+          "pathways": [],
+          "measurements": {
+            "weeks": 2.0,
+            "combination_pct": 13.86,
+            "control_pct": 9.72,
+            "ls_mean_difference": 4.15
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pyridoxine",
+        "chlorpromazine"
+      ],
+      "searches": [
+        "s25-pyridoxine-trh"
+      ],
+      "findings": [
+        {
+          "pmid": "6801073",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum prolactin response to chlorpromazine challenge after pyridoxine",
+          "direction": "no_significant_change",
+          "observation": "六名閉經患者，五名接受隔日分項刺激，chlorpromazine 25 mg 肌注。口服 pyridoxine 每日 600 mg，21 日後重做刺激試驗。未見泌乳素反應顯著改變。摘要未報各臂差值，不能以長期基準值代替。",
+          "pathways": [],
+          "measurements": {
+            "enrolled": 6.0,
+            "protocol_n": 5.0,
+            "days": 21.0,
+            "chlorpromazine_mg": 25.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "pyridoxine",
+        "thyrotropin-releasing hormone"
+      ],
+      "searches": [
+        "s25-pyridoxine-trh"
+      ],
+      "findings": [
+        {
+          "pmid": "6801073",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "serum prolactin and TSH responses to exogenous intravenous TRH",
+          "direction": "no_significant_change",
+          "observation": "同一閉經研究，五人接受 TRH 500 μg 靜脈刺激。每日口服 pyridoxine 600 mg，21 日後重測。泌乳素及 TSH 的 TRH 反應均未見顯著改變。僅限外源激發，不等於給予 TSH。",
+          "pathways": [],
+          "measurements": {
+            "protocol_n": 5.0,
+            "trh_ug": 500.0,
+            "days": 21.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "yohimbine hydrochloride",
+        "clonidine hcl"
+      ],
+      "searches": [
+        "s25-clonidine-antagonism"
+      ],
+      "findings": [
+        {
+          "pmid": "2015177",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "light reflex recovery time, systolic pressure and alertness in double-blind crossover",
+          "direction": "mixed",
+          "observation": "健康人雙盲交叉，clonidine hydrochloride 200 μg、yohimbine hydrochloride 22 mg、合用或安慰劑。Clonidine 延長對光反射恢復時間、降低收縮壓與主觀警醒度，yohimbine 可逆轉這些作用。未報人數與差值。",
+          "pathways": [],
+          "measurements": {
+            "clonidine_ug": 200.0,
+            "yohimbine_mg": 22.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "clonidine hcl",
+        "carbachol"
+      ],
+      "searches": [
+        "s25-clonidine-antagonism"
+      ],
+      "findings": [
+        {
+          "pmid": "2015177",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "sweat gland responsiveness during separate carbachol stimulation",
+          "direction": "no_significant_change",
+          "observation": "同一健康人雙盲交叉，包含 clonidine hydrochloride 200 μg 單用、yohimbine hydrochloride 22 mg 單用、合用與安慰劑。各處理未見改變汗腺對 carbachol 的反應。未報激發劑量及差值，不外推其他膽鹼性終點。",
+          "pathways": [],
+          "measurements": {
+            "clonidine_ug": 200.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "propranolol hydrochloride",
+        "terbutaline sulfate"
+      ],
+      "searches": [
+        "s25-terbutaline-sulfate"
+      ],
+      "findings": [
+        {
+          "pmid": "6148733",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "bronchodilator response to graded intravenous terbutaline after nonselective beta blockade",
+          "direction": "decreased",
+          "observation": "八名氣喘患者雙盲交叉。口服 propranolol hydrochloride 40 mg 後，依序提高靜脈 terbutaline sulfate 劑量四階，未見安慰劑後可見的 FEV1 增加。未報個別劑量變化量，限此 β 阻斷試驗。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "propranolol_mg": 40.0,
+            "dose_steps": 4.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "bevantolol hydrochloride",
+        "terbutaline sulfate"
+      ],
+      "searches": [
+        "s25-terbutaline-sulfate"
+      ],
+      "findings": [
+        {
+          "pmid": "6148733",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "shift in bronchodilator dose response after bevantolol exposure",
+          "direction": "mixed",
+          "observation": "同一雙盲交叉八名氣喘患者，口服 bevantolol hydrochloride 75 或 150 mg 後，靜脈 terbutaline sulfate 劑量反應曲線右移，仍可見 FEV1 上升。與 propranolol 是不同處理期。",
+          "pathways": [],
+          "measurements": {
+            "n": 8.0,
+            "low_mg": 75.0,
+            "high_mg": 150.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "magnesium sulfate",
+        "terbutaline sulfate"
+      ],
+      "searches": [
+        "s25-terbutaline-combo"
+      ],
+      "findings": [
+        {
+          "pmid": "8131528",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "cardiometabolic effects during intravenous magnesium versus saline after subcutaneous terbutaline",
+          "direction": "mixed",
+          "observation": "健康年輕男性隨機雙盲試驗，皮下 terbutaline sulfate 0.25 mg 兩次，相隔 30 分鐘，靜脈 magnesium sulfate 4 g 或鹽水。60 分鐘 QTc 延長效應增強 0.01 秒，血糖升高效應增強 9 mg/dL，收縮壓升高效應減弱 5 mmHg。摘要 P 值合併所有時點，未列人數。",
+          "pathways": [],
+          "measurements": {
+            "minutes": 60.0,
+            "qtc_s": 0.01,
+            "glucose_mg_dl": 9.0,
+            "sbp_attenuation_mmhg": 5.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "prazosin",
+        "phenylephrine hcl"
+      ],
+      "searches": [
+        "s25-phenylephrine-tamsulosin"
+      ],
+      "findings": [
+        {
+          "pmid": "39815060",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "pressor response to intravenous phenylephrine after oral alpha-1 blockade",
+          "direction": "decreased",
+          "observation": "十名健康成人，口服 prazosin 1 mg/20 kg 兩小時後，靜脈 phenylephrine hydrochloride 升壓反應較給藥前降低 80±15%（P=0.001），作為 α1 阻斷驗證。與靜息逐搏血壓變異分開。",
+          "pathways": [],
+          "measurements": {
+            "n": 10.0,
+            "hours": 2.0,
+            "pressor_reduction_pct": 80.0,
+            "p": 0.001
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "ketanserin",
+        "phenylephrine hcl"
+      ],
+      "searches": [
+        "s25-phenylephrine-tamsulosin"
+      ],
+      "findings": [
+        {
+          "pmid": "6319278",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "pressor response to bolus phenylephrine following intravenous ketanserin",
+          "direction": "no_significant_change",
+          "observation": "原發性高血壓患者研究共 30 人，靜脈 ketanserin 10 mg 後，未見改變靜脈 phenylephrine hydrochloride 25 至 200 μg 的升壓反應。未列接受激發者人數。Ketanserin 自身平均動脈壓降幅不作為此交互作用量。",
+          "pathways": [],
+          "measurements": {
+            "hypertensive_n": 30.0,
+            "ketanserin_mg": 10.0,
+            "low_ug": 25.0,
+            "high_ug": 200.0
+          }
+        }
+      ],
+      "new": true
+    },
+    {
+      "pair": [
+        "bisoprolol",
+        "phenylephrine hcl"
+      ],
+      "searches": [
+        "s25-phenylephrine-vaso"
+      ],
+      "findings": [
+        {
+          "pmid": "9241098",
+          "design": "human_pd",
+          "relation": "primary_source",
+          "endpoint": "local dorsal hand vein response to phenylephrine during bisoprolol treatment",
+          "direction": "decreased",
+          "observation": "12 名健康男性雙盲三期研究。口服 bisoprolol 5 或 10 mg 對照安慰劑，手背靜脈先後輸注去甲腎上腺素和 phenylephrine hydrochloride。兩劑量均減弱後者靜脈收縮（ANOVA P<0.001），logED50 增加（P<0.0025）。機制未確定，限局部反應。",
+          "pathways": [],
+          "measurements": {
+            "n": 12.0,
+            "low_mg": 5.0,
+            "high_mg": 10.0
+          }
+        }
+      ],
+      "new": true
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "version": "ddi-batch/1",
+  "batch_id": "20270101-s25b",
+  "observed": "2027-01-01",
+  "engine": "PubMed Search MCP 0.12.0 / PubMed",
+  "searches": {
+    "s25-pyridoxine-trh": {
+      "query": "pyridoxine[ti] AND (prolactin[tiab] OR thyrotropin[tiab] OR pituitary[tiab] OR TRH[tiab]) AND (stimulation[tiab] OR response[tiab] OR inhibition[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "20170",
+        "474683",
+        "6801073",
+        "358720",
+        "6774657",
+        "1254699",
+        "872533"
+      ],
+      "total": 7,
+      "warnings": []
+    },
+    "s25-clonidine-antagonism": {
+      "query": "(\"clonidine hydrochloride\"[tiab] OR \"clonidine HCl\"[tiab]) AND (yohimbine[tiab] OR propranolol[tiab] OR labetalol[tiab] OR prazosin[tiab] OR atenolol[tiab] OR naloxone[tiab] OR phentolamine[tiab]) AND humans[mh] NOT (review[pt] OR meta-analysis[pt])",
+      "observed": "2027-01-01",
+      "limit": 16,
+      "pmids": [
+        "6331336",
+        "2193493",
+        "6137526",
+        "10867980",
+        "7654109",
+        "2536539",
+        "2015177",
+        "7654129",
+        "2847667",
+        "3021083",
+        "361988",
+        "3813760",
+        "6716694",
+        "10923752",
+        "3008062",
+        "578267"
+      ],
+      "total": 20,
+      "warnings": []
+    }
+  },
+  "papers": {
+    "6774657": {
+      "pmid": "6774657",
+      "title": "Lack of effect of oral pyridoxine on TRH and chlorpromazine induced prolactin secretion.",
+      "year": "1980",
+      "doi": null,
+      "abstract_sha256": "1c604d0754bc8bbf6bdf79db7560e362d8cfd986a791704d9b8c3ecf3063e9d5"
+    },
+    "10867980": {
+      "pmid": "10867980",
+      "title": "Comparison of the effects of clonidine and yohimbine on spontaneous pupillary fluctuations in healthy human volunteers.",
+      "year": "2000",
+      "doi": "10.1007/s002130000398",
+      "abstract_sha256": "c63296c7df914250a82addff311474965448d727ed8e925bb2dd473c2a7d7020"
+    }
+  },
+  "decisions": [
+    {
+      "pair": [
+        "pyridoxine",
+        "chlorpromazine"
+      ],
+      "searches": [
+        "s25-pyridoxine-trh"
+      ],
+      "findings": [
+        {
+          "pmid": "6774657",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "prolactin stimulation by chlorpromazine after seven days of oral pretreatment in healthy adults",
+          "direction": "no_significant_change",
+          "observation": "健康成人口服 pyridoxine 每日 750 mg 一週前後，分開以 TRF 與 chlorpromazine 刺激，兩項均未見顯著抑制泌乳素反應。未載人數及差值，不與閉經組合併。",
+          "pathways": [],
+          "measurements": {
+            "days": 7.0,
+            "pyridoxine_mg_day": 750.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "pyridoxine",
+        "thyrotropin-releasing hormone"
+      ],
+      "searches": [
+        "s25-pyridoxine-trh"
+      ],
+      "findings": [
+        {
+          "pmid": "6774657",
+          "design": "human_pd",
+          "relation": "different_regimen",
+          "endpoint": "prolactin stimulation by thyrotropin-releasing hormone after seven days of oral pretreatment in healthy adults",
+          "direction": "no_significant_change",
+          "observation": "健康成人口服 pyridoxine 每日 750 mg 一週前後，分開以 TRF 與 chlorpromazine 刺激，兩項均未見顯著抑制泌乳素反應。未載人數及差值，不與閉經組合併。",
+          "pathways": [],
+          "measurements": {
+            "days": 7.0,
+            "pyridoxine_mg_day": 750.0
+          }
+        }
+      ]
+    },
+    {
+      "pair": [
+        "yohimbine hydrochloride",
+        "clonidine hcl"
+      ],
+      "searches": [
+        "s25-clonidine-antagonism"
+      ],
+      "findings": [
+        {
+          "pmid": "10867980",
+          "design": "human_pd",
+          "relation": "different_endpoint",
+          "endpoint": "pupillary fluctuations, autonomic effects and alertness two hours after oral administration",
+          "direction": "mixed",
+          "observation": "16 名健康男性，口服 clonidine hydrochloride 0.2 mg 和 yohimbine hydrochloride 22 mg，各單用或合用。兩小時後量測，兩者併用減弱彼此作用。摘要對部分瞳孔指標只述趨勢，未提供合用臂個別差值。",
+          "pathways": [],
+          "measurements": {
+            "n": 16.0,
+            "hours": 2.0
+          }
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "pair": [
+        "fexofenadine hydrochloride",
+        "mannitol"
+      ],
+      "pmid": "11371412",
+      "endpoint": "sensitivity and recovery after inhaled mannitol with H1 antagonism",
+      "locator": "abstract",
+      "source_sha256": "12941ed4dbe1d2fbb76e26dc47966389acac5747c77e63c882c061ce1b14b4bb",
+      "index_drug": "mannitol",
+      "measured_entity": "physiologic_response",
+      "population": "氣喘患者",
+      "limits": "限吸入 mannitol 激發，支氣管收縮、咳嗽和恢復時間為不同終點，不推論注射劑。"
+    },
+    {
+      "pair": [
+        "mannitol",
+        "montelukast (sodium)"
+      ],
+      "pmid": "11371412",
+      "endpoint": "airway sensitivity and recovery after inhaled mannitol with leukotriene receptor blockade",
+      "locator": "abstract",
+      "source_sha256": "12941ed4dbe1d2fbb76e26dc47966389acac5747c77e63c882c061ce1b14b4bb",
+      "index_drug": "mannitol",
+      "measured_entity": "physiologic_response",
+      "population": "氣喘患者",
+      "limits": "限吸入 mannitol 激發，支氣管收縮、咳嗽和恢復時間為不同終點，不推論注射劑。"
+    },
+    {
+      "pair": [
+        "mannitol",
+        "nedocromil sodium"
+      ],
+      "pmid": "16135166",
+      "endpoint": "cough versus bronchoconstriction at a constant inhaled mannitol dose",
+      "locator": "abstract",
+      "source_sha256": "c657bffde3a7f00590c31bc518ae3b4aad40bd10accbd893d1ac8640a4d05858",
+      "index_drug": "mannitol",
+      "measured_entity": "physiologic_response",
+      "population": "氣喘患者",
+      "limits": "限吸入 mannitol 激發，支氣管收縮、咳嗽和恢復時間為不同終點，不推論注射劑。"
+    },
+    {
+      "pair": [
+        "mannitol",
+        "sodium cromoglycate"
+      ],
+      "pmid": "20528598",
+      "endpoint": "airway protection over thirty minutes during inhaled mannitol challenge",
+      "locator": "abstract",
+      "source_sha256": "e26783dc71e7854d4670d50abc192b41236c1ed4aa02eb7aedf223205ae36662",
+      "index_drug": "mannitol",
+      "measured_entity": "physiologic_response",
+      "population": "氣喘患者",
+      "limits": "限吸入 mannitol 激發，支氣管收縮、咳嗽和恢復時間為不同終點，不推論注射劑。"
+    },
+    {
+      "pair": [
+        "methacholine chloride",
+        "montelukast (sodium)"
+      ],
+      "pmid": "15776131",
+      "endpoint": "methacholine PC20 at one hour and twenty-five hours",
+      "locator": "abstract",
+      "source_sha256": "44a4d01e74d22774eece5747f6c5973b1dacb58911cebcb16a083f1e4bcac8af",
+      "index_drug": "methacholine chloride",
+      "measured_entity": "physiologic_response",
+      "population": "氣喘患者，第一小時 12 人和第 25 小時 11 人",
+      "limits": "單次口服後吸入激發，無顯著差異不表示等效。"
+    },
+    {
+      "pair": [
+        "chlorpromazine",
+        "pyridoxine"
+      ],
+      "pmid": "6801073",
+      "endpoint": "serum prolactin response to chlorpromazine challenge after pyridoxine",
+      "locator": "abstract",
+      "source_sha256": "6f01275a5d1d0070b58999e1c437fb09cff28fc65756fbbab8904370ec6d7550",
+      "index_drug": "chlorpromazine",
+      "measured_entity": "physiologic_response",
+      "population": "六名閉經患者中五人接受刺激方案",
+      "limits": "不同日進行刺激，未報配對差值，不以長期基準值代替。"
+    },
+    {
+      "pair": [
+        "pyridoxine",
+        "thyrotropin-releasing hormone"
+      ],
+      "pmid": "6801073",
+      "endpoint": "serum prolactin and TSH responses to exogenous intravenous TRH",
+      "locator": "abstract",
+      "source_sha256": "6f01275a5d1d0070b58999e1c437fb09cff28fc65756fbbab8904370ec6d7550",
+      "index_drug": "thyrotropin-releasing hormone",
+      "measured_entity": "physiologic_response",
+      "population": "六名閉經患者中五人接受刺激方案",
+      "limits": "不同日進行刺激，未報配對差值，不以長期基準值代替。"
+    },
+    {
+      "pair": [
+        "clonidine hcl",
+        "yohimbine hydrochloride"
+      ],
+      "pmid": "2015177",
+      "endpoint": "light reflex recovery time, systolic pressure and alertness in double-blind crossover",
+      "locator": "abstract",
+      "source_sha256": "53440ca7ddb4d1d2166e747f1787457178db658e1058353de25275d632059ef8",
+      "index_drug": "clonidine hcl",
+      "measured_entity": "physiologic_response",
+      "population": "健康人雙盲交叉試驗",
+      "limits": "未報人數及個別終點差值。"
+    },
+    {
+      "pair": [
+        "carbachol",
+        "clonidine hcl"
+      ],
+      "pmid": "2015177",
+      "endpoint": "sweat gland responsiveness during separate carbachol stimulation",
+      "locator": "abstract",
+      "source_sha256": "53440ca7ddb4d1d2166e747f1787457178db658e1058353de25275d632059ef8",
+      "index_drug": "carbachol",
+      "measured_entity": "physiologic_response",
+      "population": "同一健康人雙盲交叉試驗",
+      "limits": "僅汗腺激發反應。未報激發劑量。"
+    },
+    {
+      "pair": [
+        "propranolol hydrochloride",
+        "terbutaline sulfate"
+      ],
+      "pmid": "6148733",
+      "endpoint": "bronchodilator response to graded intravenous terbutaline after nonselective beta blockade",
+      "locator": "abstract",
+      "source_sha256": "872243a9c651eeb291eee94144c279f24e6b9a66d9886b46fa1fbdf5632be632",
+      "index_drug": "terbutaline sulfate",
+      "measured_entity": "physiologic_response",
+      "population": "同一交叉試驗八名氣喘患者",
+      "limits": "兩種口服阻斷劑分開處理，terbutaline sulfate 為靜脈給藥。"
+    },
+    {
+      "pair": [
+        "bevantolol hydrochloride",
+        "terbutaline sulfate"
+      ],
+      "pmid": "6148733",
+      "endpoint": "shift in bronchodilator dose response after bevantolol exposure",
+      "locator": "abstract",
+      "source_sha256": "872243a9c651eeb291eee94144c279f24e6b9a66d9886b46fa1fbdf5632be632",
+      "index_drug": "terbutaline sulfate",
+      "measured_entity": "physiologic_response",
+      "population": "同一交叉試驗八名氣喘患者",
+      "limits": "兩種口服阻斷劑分開處理，terbutaline sulfate 為靜脈給藥。"
+    },
+    {
+      "pair": [
+        "magnesium sulfate",
+        "terbutaline sulfate"
+      ],
+      "pmid": "8131528",
+      "endpoint": "cardiometabolic effects during intravenous magnesium versus saline after subcutaneous terbutaline",
+      "locator": "abstract",
+      "source_sha256": "e99076a056d649a7d776ee2c153be3cc4f4db4f1b781f22adf634819a79c7aaa",
+      "index_drug": "terbutaline sulfate",
+      "measured_entity": "physiologic_response",
+      "population": "健康年輕男性",
+      "limits": "限皮下給藥後 60 分鐘數值，統計檢定合併所有時點。"
+    },
+    {
+      "pair": [
+        "phenylephrine hcl",
+        "prazosin"
+      ],
+      "pmid": "39815060",
+      "endpoint": "pressor response to intravenous phenylephrine after oral alpha-1 blockade",
+      "locator": "abstract",
+      "source_sha256": "82e092549ec64d11309d24eddc152c498ad53bf49bdb077d26d67f1be8a201d8",
+      "index_drug": "phenylephrine hcl",
+      "measured_entity": "physiologic_response",
+      "population": "十名健康成人",
+      "limits": "限口服阻斷後靜脈激發。不能外推點眼液。"
+    },
+    {
+      "pair": [
+        "ketanserin",
+        "phenylephrine hcl"
+      ],
+      "pmid": "6319278",
+      "endpoint": "pressor response to bolus phenylephrine following intravenous ketanserin",
+      "locator": "abstract",
+      "source_sha256": "1c36f9f6fe63cce92351dc9ee63ac4d98e88e658e6f9a9e8046dc85a6caefc7f",
+      "index_drug": "phenylephrine hcl",
+      "measured_entity": "physiologic_response",
+      "population": "高血壓研究 30 人",
+      "limits": "激發試驗分母未報，不推定所有患者參與。不能外推點眼液。"
+    },
+    {
+      "pair": [
+        "bisoprolol",
+        "phenylephrine hcl"
+      ],
+      "pmid": "9241098",
+      "endpoint": "local dorsal hand vein response to phenylephrine during bisoprolol treatment",
+      "locator": "abstract",
+      "source_sha256": "bb711eefa19f8f4cfec9daafb461e605523bb5275a23b3abeddeffeb318a8715",
+      "index_drug": "phenylephrine hcl",
+      "measured_entity": "physiologic_response",
+      "population": "12 名健康男性",
+      "limits": "局部手背靜脈反應，機制未定。不能外推點眼液。"
+    }
+  ]
+}

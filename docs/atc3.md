@@ -1043,3 +1043,37 @@ python scripts/atc3_product_evidence.py retry-plan --batch s24b
 ```
 
 29 組查詢含 3 次零命中，218 筆命中共 210 個 PMID。13 篇已有相同摘要，9 篇涉及帶訊號的配對。既有研究依 PMID 展列各藥對和訊號，摘要不同或缺少雜湊時須重新核讀。保留其他試驗組與全部有效查詢，不能由舊配對推定其他臂已審。[跨批清單](architecture/atc3/sweep-114-s24b.json)累計 1,464 次檢索、15,211 筆命中、12,000 個 PMID。隔離 223 個版本差異，491 篇候選待讀。追查[十一個尚差一位的成分](architecture/atc3/last-partner-s24b.json)與[全數 246 席缺口](architecture/atc3/triage-114-s24b.json)。
+
+<a id="s25b"></a>
+
+## s25b 刺激試驗、名稱核對與仿單重試
+
+2027-01-01。[固定分母](architecture/atc3/progress-114-s25b.json)由 213 增至 218/459（47.5%），距 414 席還差 196 席。登記欄位一致且滿三位由 144 增至 146 席，不同名稱由 197 增至 202/436，高風險清單另列 10/10。[新增 16 對](architecture/audits/ddi-20270101-s25b.json)與 14 篇，累計 951 對、851 篇。舊 935 對中有研究連結的 928 對仍可追溯。[8 項終點缺口與 36 項訊號](architecture/audits/ddi-20270101-actions-s25b.json)繼續追查。
+
+用 `query_pharmacy` 查 `{"intent":"interaction","query":"montelukast sodium","context":{"partner":"mannitol"}}`，會回傳 [11371412](https://pubmed.ncbi.nlm.nih.gov/11371412/) 的研究結果和 [15776131](https://pubmed.ncbi.nlm.nih.gov/15776131/) 的名稱依據。後者只支持對應圖譜中的 `montelukast (sodium)`。檢查題名、摘要雜湊及配對連結，未指定鈉鹽時停止。這筆名稱對照沒有仿單佐證。把夥伴改成 loratadine 會回傳 `add_on_only`，[10979060](https://pubmed.ncbi.nlm.nih.gov/10979060/) 僅比較加藥療效，不增加第三位夥伴。
+
+| 席次及原始文獻 | 觀察範圍與停止條件 |
+|---|---|
+| B05B-3 mannitol [11371412](https://pubmed.ncbi.nlm.nih.gov/11371412/)、[16135166](https://pubmed.ncbi.nlm.nih.gov/16135166/) | 吸入激發後，fexofenadine 降低敏感度，montelukast 加快恢復。兩藥分別比較安慰劑。咳嗽與支氣管收縮分開，不能直接套用至注射劑。 |
+| A11H-1 pyridoxine [6801073](https://pubmed.ncbi.nlm.nih.gov/6801073/) | 六名閉經患者中五人分日接受刺激。TRH 與 chlorpromazine 的泌乳素反應未見顯著變化，不推論等效。 |
+| C02A-1 clonidine HCl [2015177](https://pubmed.ncbi.nlm.nih.gov/2015177/) | Yohimbine 逆轉對光反射、血壓及警醒度變化。另測汗腺對 carbachol 的反應，未見改變。 |
+| R03A-1 terbutaline sulfate [6148733](https://pubmed.ncbi.nlm.nih.gov/6148733/)、[8131528](https://pubmed.ncbi.nlm.nih.gov/8131528/) | 兩種 β 阻斷劑是分期比較。靜脈或皮下試驗不能直接套用至吸入液。 |
+| S01F-3 phenylephrine HCl [39815060](https://pubmed.ncbi.nlm.nih.gov/39815060/)、[9241098](https://pubmed.ncbi.nlm.nih.gov/9241098/) | 全身升壓與手背靜脈反應分開。保留 ATC 欄位差異，不套用至點眼液。 |
+
+另有兩項結果暫不採計。[Mannitol 與 cisplatin](https://pmc.ncbi.nlm.nih.gov/articles/PMC9302254/) 的摘要及正文將 7/23 列為 37.4%，表二在 XML 中僅有圖檔連結，須核對原圖與更正紀錄。[Terbutaline 與 ipratropium](https://pubmed.ncbi.nlm.nih.gov/30156361/) 的入院百分比與分組人數不合，ICU 風險比信賴區間與 P 值也須回查。
+
+### 批次重播
+
+[檢索紀錄](architecture/atc3/s25-receipts.json)含 41 組查詢、4 次零命中，273 筆共 262 個 PMID。[收件核對](architecture/atc3/s25-intake.json)標出 12 篇既有研究，含 D-thyroxine 的 [7094972](https://pubmed.ncbi.nlm.nih.gov/7094972/)，排除異名重收。[前批差一位的十一個名稱](architecture/atc3/last-partner-s25b.json)仍待補。[跨批清單](architecture/atc3/sweep-114-s25b.json)共 1,505 次查詢、15,484 筆、12,173 個 PMID，隔離 224 個版本差異，467 篇待核讀。[241 席待查清單](architecture/atc3/triage-114-s25b.json)含 234 個名稱。
+
+以下指令使用本機原始收件與未占用輸出檔。先確認健保碼、證號、唯一來源、帶時區時間、逾時狀態及零位元組。拒收重複、非逾時及額外欄位，僅保存公開欄位與原始列雜湊。新批人工核對後將輸出 SHA-256 登記於 `RETRY_LOGS`，再執行產品收件與路徑核對。若已有收件，不可改記為逾時。
+
+```bash
+c=.cache/atc3
+python scripts/ddi_update.py intake "$c/hits" "$c/replay25.json" "$c/s25plan.json" "$c/s25more.json" "$c/s25last.json" --through 20270101-s24b
+python scripts/atc3_product_evidence.py timeout-ledger "$c/s25retry-fail.jsonl" "$c/retry25.json" --batch s25b
+python scripts/atc3_product_evidence.py retry-plan --batch s25b
+python scripts/atc3_product_evidence.py lookup AC30859421
+```
+
+[六筆新逾時](architecture/atc3/insert-retry-s25b.json)中的 R03D-2 僅列候選，其餘五席使待重試累計十八席。[產品審查](architecture/atc3/product-114-s25b-review.json)仍為 200 份收件、258 項對照、33 項暫停。38 席有三項以上對照，扣除 25 項來源差異後為 32 席。

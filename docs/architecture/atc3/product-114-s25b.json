@@ -1,0 +1,172 @@
+{
+  "patch_sha256": "a6cf4f04d7c6f80f0418f74b57535c5e19c5ca0a6a7a1c03e3d865af22973369",
+  "snapshot": "9c3415867e8f81e18ab0b6217bdd8e80f66cb83d153d7342b823802cf3c3b252",
+  "records": {
+    "A11H-1": {
+      "name": "PYRIDOXINE",
+      "code": "AC27940100",
+      "ingredient": "PYRIDOXINE HCL 50 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第027940號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "A11H-1",
+        "code": "AC27940100",
+        "permit": "衛署藥製字第027940號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第027940號",
+        "observed": "2027-01-01T00:49:14.431329+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "0a7100b39d9143f5ab0db75a389316f1296e2cba7889ecbf69e209c967d319e2"
+      }
+    },
+    "B05B-3": {
+      "name": "MANNITOL",
+      "code": "AC09633255",
+      "ingredient": "MANNITOL 200 MG/ML",
+      "form": "注射劑",
+      "identity": "review",
+      "permit": "衛署藥製字第009633號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "B05B-3",
+        "code": "AC09633255",
+        "permit": "衛署藥製字第009633號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第009633號",
+        "observed": "2027-01-01T00:48:42.401590+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "934ffb7bdaccf65739926ba54530e4cd75ed8933d4e202a4d0b8d22801ab268a"
+      }
+    },
+    "C02A-1": {
+      "name": "CLONIDINE HCL",
+      "code": "BC25391100",
+      "ingredient": "CLONIDINE HCL 75 MCG",
+      "form": "錠劑",
+      "identity": "review",
+      "permit": "衛署藥輸字第025391號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "C02A-1",
+        "code": "BC25391100",
+        "permit": "衛署藥輸字第025391號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第025391號",
+        "observed": "2027-01-01T00:49:47.931205+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "88f7bcd3d5c8df7af102ca81d97df647a6993ae0d4d7a7a0c508a16927cbe347"
+      }
+    },
+    "C07A-1": {
+      "name": "BISOPROLOL",
+      "code": "BC171251G0",
+      "ingredient": "BISOPROLOL FUMARATE 5 MG",
+      "form": "膜衣錠",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第017125號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第017125號",
+          "sha256": "684a2f65bda5afffe30aef888b0e694d02196f453a882d618cf51be905f49c67",
+          "observed": "2026-12-31T16:57:04.131891+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC017125%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "d2d51304e52ca9fcf11c7b314595f0089afc53523eb5f822cdd6a29595093aaf",
+            "3": "d6204bd7e253fb1efa1a1339788e7eebe52cbfdde6095c741f5ed908b62dca7a",
+            "7": "7ad2e5106beb5d26ae797c004925ae5d5f041bd3fbc27c1075646bd25239d32b",
+            "11": "2f70e64349c499c703635bcefc7b53277cb4dad39b9af9d106a586c5615f0b04"
+          },
+          "hits": []
+        }
+      ]
+    },
+    "R03A-1": {
+      "name": "TERBUTALINE SULFATE",
+      "code": "AB43735112",
+      "ingredient": "TERBUTALINE SULFATE 2.5 MG/ML",
+      "form": "吸入用液劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥製字第043735號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "R03A-1",
+        "code": "AB43735112",
+        "permit": "衛署藥製字第043735號",
+        "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥製字第043735號",
+        "observed": "2027-01-01T00:50:19.957686+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "edf05aa93153e531b94337f1e5239b23346fd1c84f4bae03b5f7b9147a218fa9"
+      }
+    },
+    "R06A-1": {
+      "name": "FEXOFENADINE HYDROCHLORIDE",
+      "code": "BC230161G0",
+      "ingredient": "FEXOFENADINE HYDROCHLORIDE 60 MG",
+      "form": "錠劑",
+      "identity": "concordant_fields",
+      "permit": "衛署藥輸字第023016號",
+      "captures": [
+        {
+          "source": "https://mcp.fda.gov.tw/exportpdf/衛署藥輸字第023016號",
+          "sha256": "9da82eda60d3ce63422ca1df69d92a57602b94289391dab58f7e240bf8e069c5",
+          "observed": "2026-12-31T17:12:57.051506+00:00",
+          "code": "200",
+          "url": "https://mcp.fda.gov.tw/im_detail_1/%E8%A1%9B%E7%BD%B2%E8%97%A5%E8%BC%B8%E5%AD%97%E7%AC%AC023016%E8%99%9F?export=opendata",
+          "mime": "text/html; charset=utf-8",
+          "section_hits": {
+            "7": [
+              "erythromycin",
+              "ketoconazole"
+            ],
+            "11": []
+          },
+          "scope": "html_section_7",
+          "section_sha256": {
+            "1": "26c12ae0740d5051da47b9f9041209d5f980042039eaf42fa1749817b10da8c4",
+            "3": "5abe4f2f2e1fddf3123951c56409f12b94b5a8f1f2eebef9cdc343cd6f4d5667",
+            "7": "8cc9687edce2999b4d3aadfb8a7882999d858d3ca0fb24ee56873c3b8f74066d",
+            "11": "d2989ca1c1c0a6e29380586c63a98b3cace02b8df7a3d5cc5852294714084646"
+          },
+          "hits": [
+            "erythromycin",
+            "ketoconazole"
+          ]
+        }
+      ]
+    },
+    "S01F-3": {
+      "name": "PHENYLEPHRINE HCL",
+      "code": "AC30859421",
+      "ingredient": "PHENYLEPHRINE HCL 100 MG/ML",
+      "form": "點眼液劑",
+      "identity": "review",
+      "permit": "衛署藥製字第030859號",
+      "captures": [],
+      "retrieval_pending": {
+        "key": "S01F-3",
+        "code": "AC30859421",
+        "permit": "衛署藥製字第030859號",
+        "source": "https://mcp.fda.gov.tw/insert/pdfcasefile/i_e46d4edd-4e35-4c5f-aafe-2300af9a9742?c=2",
+        "observed": "2027-01-01T00:50:37.335728+00:00",
+        "exit_code": 28,
+        "bytes": 0,
+        "reason": "timeout_no_response",
+        "receipt_sha256": "3bab0830ee2d1fa6d39d2175aaf15b8629dd8a0670136a8b52a5d41ef5c9d541"
+      }
+    }
+  }
+}

@@ -510,3 +510,21 @@ def test_s24_keeps_all_eleven_unresolved_and_replays_the_increment():
         paths = [ROOT / file for file in sweep["receipts"]]
         assert M["sweep"](patch, Path(cache), paths, split_reviewed=True) == sweep
         assert M["queue"](patch, Path(cache)) == queue
+
+
+def test_s25_backlog_replays_without_promoting_the_new_add_on():
+    patch = ROOT / "progress-114-s25b.json"
+    notes = M["read"](ROOT / "last-partner-s25b.json")
+    left = M["last_partner"](
+        ROOT / "progress-114-s24b.json", patch, ROOT / "s25-receipts.json", notes
+    )
+    assert len(left) == 11 and left.keys() == notes["records"].keys()
+    queue = M["read"](ROOT / "triage-114-s25b.json")
+    assert (queue["seats"], queue["names"]) == (241, 234)
+    assert queue["records"]["MONTELUKAST (SODIUM)"]["needed"] == 1
+    sweep = M["read"](ROOT / "sweep-114-s25b.json")
+    assert sweep["counts"]["candidate_pmids"] == 467
+    if cache := os.getenv("PHARMACY_ATC3_CAPTURE_DIR"):
+        files = [ROOT / file for file in sweep["receipts"]]
+        assert M["sweep"](patch, Path(cache), files, split_reviewed=True) == sweep
+        assert M["queue"](patch, Path(cache)) == queue

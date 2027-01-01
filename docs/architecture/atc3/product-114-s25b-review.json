@@ -1,0 +1,120 @@
+{
+  "index_sha256": "5d57663365b6040fbd7ed2b8cd1a5c989116ba3bc7abfcf3a29fbac668e2afac",
+  "prior_sha256": "2e5eec3cf46ca86cadb349fd8a0acccc3ca9ad551c5d28ec7be64842fb281833",
+  "seats": {
+    "B05B-3": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。注射製劑不得借用吸入粉末的激發試驗結果。",
+      "pairs": {}
+    },
+    "A11H-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對口服與靜脈的劑量、製劑及目的。",
+      "pairs": {}
+    },
+    "C02A-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。限自主神經與汗腺激發反應。",
+      "pairs": {}
+    },
+    "R03A-1": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。核對劑型，不沿用不同途徑的劑量。",
+      "pairs": {}
+    },
+    "S01F-3": {
+      "route": "pending",
+      "next_step": "仿單逾時，依原證號重試。手背靜脈和全身升壓研究均不能直接轉用至點眼液。",
+      "pairs": {}
+    }
+  },
+  "route_screens": {
+    "B05B-3": {
+      "code": "AC09633255",
+      "source_sha256s": [],
+      "studies": {
+        "23237936": {
+          "route": "unknown",
+          "basis": "腫瘤術中利尿研究，核對原文途徑。"
+        },
+        "11371412": {
+          "route": "inhaled",
+          "basis": "吸入 mannitol 激發，兩種預處理分開。"
+        },
+        "16135166": {
+          "route": "inhaled",
+          "basis": "吸入粉末激發，咳嗽和支氣管收縮分開。"
+        },
+        "20528598": {
+          "route": "inhaled",
+          "basis": "吸入 mannitol 乾粉。"
+        }
+      },
+      "attempt_sha256": "934ffb7bdaccf65739926ba54530e4cd75ed8933d4e202a4d0b8d22801ab268a"
+    },
+    "A11H-1": {
+      "code": "AC27940100",
+      "source_sha256s": [],
+      "studies": {
+        "20170": {
+          "route": "intravenous",
+          "basis": "靜脈 pyridoxine。"
+        },
+        "6801073": {
+          "route": "oral",
+          "basis": "刺激試驗的比較為長期口服 21 天前後，不借用單次輸注。"
+        }
+      },
+      "attempt_sha256": "0a7100b39d9143f5ab0db75a389316f1296e2cba7889ecbf69e209c967d319e2"
+    },
+    "C02A-1": {
+      "code": "BC25391100",
+      "source_sha256s": [],
+      "studies": {
+        "8380310": {
+          "route": "oral",
+          "basis": "兒童口服 clonidine hydrochloride。"
+        },
+        "2015177": {
+          "route": "unknown",
+          "basis": "摘要未明載給藥途徑。"
+        }
+      },
+      "attempt_sha256": "88f7bcd3d5c8df7af102ca81d97df647a6993ae0d4d7a7a0c508a16927cbe347"
+    },
+    "R03A-1": {
+      "code": "AB43735112",
+      "source_sha256s": [],
+      "studies": {
+        "6148733": {
+          "route": "intravenous",
+          "basis": "四階靜脈劑量試驗。"
+        },
+        "8131528": {
+          "route": "subcutaneous",
+          "basis": "皮下 terbutaline sulfate。"
+        }
+      },
+      "attempt_sha256": "edf05aa93153e531b94337f1e5239b23346fd1c84f4bae03b5f7b9147a218fa9"
+    },
+    "S01F-3": {
+      "code": "AC30859421",
+      "source_sha256s": [],
+      "studies": {
+        "9241098": {
+          "route": "intravenous",
+          "basis": "局部手背靜脈。"
+        },
+        "6319278": {
+          "route": "intravenous",
+          "basis": "靜脈推注。"
+        },
+        "39815060": {
+          "route": "intravenous",
+          "basis": "靜脈輸注驗證受體阻斷。"
+        }
+      },
+      "attempt_sha256": "3bab0830ee2d1fa6d39d2175aaf15b8629dd8a0670136a8b52a5d41ef5c9d541"
+    }
+  }
+}

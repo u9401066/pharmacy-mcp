@@ -52,9 +52,15 @@ PREVIOUS = {
     "s22b": "s21b",
     "s23b": "s22b",
     "s24b": "s23b",
+    "s25b": "s24b",
 }
-LATEST = "s24b"
-CAPTURE_DATES = {"s22b": "20270101", "s23b": "20270101", "s24b": "20270101"}
+LATEST = "s25b"
+CAPTURE_DATES = {
+    "s22b": "20270101",
+    "s23b": "20270101",
+    "s24b": "20270101",
+    "s25b": "20270101",
+}
 TITLES = ROOT / "title-114-r5b.json"
 BATCHES = ("pk2", "q3b", "r1b", "r2", *PREVIOUS)
 
@@ -271,6 +277,7 @@ def changed_products(seats, studies, batch):
 # A timeout is an observation about transport only. Replay the original
 # attempt even if a later batch has retrieved the same permit successfully.
 RETRY_LOGS = {
+    "s25b": "7dcc6283ba1c128f19c40d2a9dfe994439ddaa5b32cc715604cd7b56333a4800",
     "s24b": "c08155959877c86f067cc8355bcc88e5b0860552eb1e975043cb08a92befc4f2",
     "s23b": "f2b2f1d56030fd843126fce7d57882436eadfbeac70e91fc188b91c353ff5456",
     "s22b": "41087cdd82b5b2195571aa7f008e6b6c0530460c9a510040d3e9279f269215ec",
@@ -314,17 +321,43 @@ def append_attempts(notes, records, retries):
         history.append(attempt)
 
 
-def pending_inserts(batch, seats, cache=None):
-    if batch not in RETRY_LOGS:
-        return {}, {}
-    path = ROOT / f"insert-retry-{batch}.json"
+def timeout_attempts(raw):
+    """Keep the receipt hash and public fields only, never raw curl diagnostics."""
+    observed = {}
+    for line in raw.read_bytes().splitlines():
+        row = json.loads(line)
+        if set(row) != {
+            "key",
+            "code",
+            "permit",
+            "source",
+            "observed",
+            "exit_code",
+            "bytes",
+            "error",
+        }:
+            raise ValueError("Unexpected timeout fields")
+        key = row["key"]
+        if key in observed or not row.pop("error").startswith(
+            "curl: (28) Operation timed out"
+        ):
+            raise ValueError("Invalid timeout receipt")
+        observed[key] = {
+            **row,
+            "reason": "timeout_no_response",
+            "receipt_sha256": hashlib.sha256(line).hexdigest(),
+        }
+    if not observed:
+        raise ValueError("Empty timeout ledger")
+    return observed
+
+
+def validate_attempts(attempts, seats):
     identity = ROOT / "identity-114.json"
-    doc = read(path)
-    if SHA(path) != RETRY_LOGS[batch] or doc["identity_sha256"] != SHA(identity):
-        raise ValueError("Changed insert retry ledger")
     products = read(identity)["exemplars"]
-    attempts = doc["attempts"]
     for key, attempt in attempts.items():
+        if key not in seats:
+            raise ValueError("Unknown timeout seat")
         code = seats[key]["example_code"]
         product = products[code]
         if (
@@ -333,30 +366,60 @@ def pending_inserts(batch, seats, cache=None):
             or attempt["permit"] != product["permit"]
             or list(ATC["links"](product["inserts"])) != [attempt["source"]]
             or datetime.fromisoformat(attempt["observed"]).tzinfo is None
+            or type(attempt["exit_code"]) is not int
+            or type(attempt["bytes"]) is not int
             or attempt["exit_code"] != 28
             or attempt["bytes"] != 0
             or attempt["reason"] != "timeout_no_response"
         ):
             raise ValueError("Unbound insert timeout")
+
+
+def timeout_ledger(raw, batch):
+    """Classify new, repeated and below-threshold attempts against frozen products."""
+    attempts = timeout_attempts(raw)
+    seats = cohort(batch)[0]
+    validate_attempts(attempts, seats)
+    prior = PREVIOUS[batch]
+    index, notes = extend_review(read(locations(prior)[2]), batch=prior)
+    repeated = {}
+    candidates = []
+    for key in attempts:
+        if seats[key]["after"] < 3:
+            candidates.append(key)
+        elif key in index["records"]:
+            record = index["records"][key]
+            if "retrieval_pending" not in record:
+                raise ValueError("Cannot replace an existing insert with a timeout")
+            history = notes["seats"][key].get(
+                "attempt_history", [record["retrieval_pending"]]
+            )
+            repeated[key] = history[-1]["receipt_sha256"]
+    doc = {
+        "identity_sha256": SHA(ROOT / "identity-114.json"),
+        "attempts": attempts,
+        **({"retry_of": repeated} if repeated else {}),
+        **({"candidates": sorted(candidates)} if candidates else {}),
+    }
+    _, retries = split_attempts(doc, seats)
+    append_attempts(notes, index["records"], retries)
+    return doc
+
+
+def pending_inserts(batch, seats, cache=None):
+    if batch not in RETRY_LOGS:
+        return {}, {}
+    path = ROOT / f"insert-retry-{batch}.json"
+    identity = ROOT / "identity-114.json"
+    doc = read(path)
+    if SHA(path) != RETRY_LOGS[batch] or doc["identity_sha256"] != SHA(identity):
+        raise ValueError("Changed insert retry ledger")
+    attempts = doc["attempts"]
+    validate_attempts(attempts, seats)
     if cache:
         raw = cache.parent / f"{batch[:-1]}retry-fail.jsonl"
-        if raw.exists():
-            observed = {}
-            for line in raw.read_bytes().splitlines():
-                row = json.loads(line)
-                key = row.pop("key")
-                if key in observed or not row.pop("error").startswith(
-                    "curl: (28) Operation timed out"
-                ):
-                    raise ValueError("Invalid timeout receipt")
-                observed[key] = {
-                    "key": key,
-                    **row,
-                    "reason": "timeout_no_response",
-                    "receipt_sha256": hashlib.sha256(line).hexdigest(),
-                }
-            if observed != attempts:
-                raise ValueError("Changed timeout receipts")
+        if raw.exists() and timeout_attempts(raw) != attempts:
+            raise ValueError("Changed timeout receipts")
     return split_attempts(doc, seats)
 
 
@@ -1677,6 +1740,12 @@ if __name__ == "__main__":
     build.add_argument("cache", type=Path)
     build.add_argument("output", type=Path)
     build.add_argument("--batch", choices=BATCHES, default=LATEST)
+    ledger = sub.add_parser(
+        "timeout-ledger", help="Classify local TFDA download timeouts for review"
+    )
+    ledger.add_argument("raw", type=Path)
+    ledger.add_argument("output", type=Path)
+    ledger.add_argument("--batch", choices=PREVIOUS.keys(), required=True)
     query = sub.add_parser("lookup")
     query.add_argument("code")
     sub.add_parser("names")
@@ -1684,7 +1753,13 @@ if __name__ == "__main__":
         "--batch", choices=BATCHES, default=LATEST
     )
     args = parser.parse_args()
-    if args.mode == "names":
+    if args.mode == "timeout-ledger":
+        report = timeout_ledger(args.raw, args.batch)
+        with args.output.open("x", encoding="utf8") as f:
+            json.dump(report, f, indent=2, ensure_ascii=False)
+            f.write("\n")
+        print(SHA(args.output))
+    elif args.mode == "names":
         print(json.dumps(name_audit(), ensure_ascii=False, indent=2))
     elif args.mode == "retry-plan":
         print(json.dumps(retry_plan(args.batch), ensure_ascii=False, indent=2))
